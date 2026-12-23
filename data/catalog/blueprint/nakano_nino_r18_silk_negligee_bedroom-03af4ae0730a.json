@@ -1,58 +1,44 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_r18_silk_negligee_bedroom",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1863,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "nakano_nino_r18_silk_negligee_bedroom",
     "characterId": "nakano_nino",
-    "title": "中野二乃 · 深夜闺房暖灯下的静谧依枕",
+    "title": "中野二乃 · 深夜闺房丝绸睡裙的失控沉溺",
     "category": "私密情欲",
     "outfitId": "cozy_night_negligee",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
-    "description": "深夜私密卧室里，她侧卧于柔软双人床的枕堆之间，视线低垂望向床头暖灯与散开的杂志页，静谧柔和。",
-    "action": "侧卧在蓬松软枕上，单手轻抚床沿折起的薄毯，目光垂向侧方桌面与窗帘微光",
-    "location": "温馨私密的现代少女卧室大床",
+    "description": "深夜柔和昏暗的温馨卧室内，二乃身上的浅紫真丝睡裙细吊带滑落至双臂，胸前半遮半掩的饱满双峰剧烈起伏。少女侧卧在松软的鹅绒大床中央，纤细手指在湿润透湿的底裤边缘轻抚，眼波流转中满是抑制不住的渴求——「明明是你先撩拨我的……今晚休想逃走哦……」",
+    "action": "侧卧在双人床上，丝绸睡裙滑落露出双胸，手指探入内裤自抚挑逗",
+    "location": "中野家二乃私享温馨卧室大床",
     "timeOfDay": "深夜",
-    "mood": "慵懒、私密、柔和、静谧",
-    "lighting": "床头琥珀暖灯低照，窗外都市微光透过薄纱形成冷暖柔边对比",
-    "camera": "vertical gentle bedroom side angle framing blurred pillow edges and dim warm bedside lighting",
+    "mood": "极度渴求",
+    "lighting": "床头欧式台灯流淌的昏黄暖光与窗外夜色",
+    "camera": "from above, cowboy shot",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lying on side",
-      "resting hand",
-      "looking down",
-      "calm smile",
-      "plump pillow",
-      "knit blanket",
+      "lying",
+      "on side",
+      "spread legs",
+      "looking at viewer",
+      "heavy blush",
+      "parted lips",
       "bedroom",
-      "recessed lighting",
-      "sheer drapes",
-      "wooden vanity",
-      "frosted bottle",
-      "soft pastel folds",
-      "warm amber glow",
-      "cool blue haze",
-      "quiet evening",
-      "peaceful mood",
-      "cotton sheets",
-      "cozy corner",
-      "vertical composition",
-      "candid angle",
+      "bed",
+      "white sheets",
+      "night",
+      "warm lighting",
+      "from above",
+      "cowboy shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "gentle stillness",
-      "modern room",
-      "soft shadows",
-      "restful atmosphere"
+      "photo background"
     ],
     "sceneTags": [
       "bedroom",
@@ -66,13 +52,13 @@
       "seductive",
       "night"
     ],
-    "promptProse": "She lies relaxed on her side against plump soft pillows, resting one open hand lightly over a folded throw blanket along the mattress rim while lowering her gaze peacefully toward muted desk shadows. High overhead, soft recessed ceiling glow washes gently across pale plaster walls near slightly stirred sheer window drapes. Along the bottom left, softly knitted pastel folds drape cleanly down over smooth white cotton bedsheets. To the lower right, a minimalist wooden vanity corner catches subtle sheen off a frosted glass bottle. Warm amber bedroom illumination blends into cool pale blue window haze in a serene vertical candid view with soft shallow depth of field.",
+    "promptProse": "Viewed from above on a soft goose-down bed in a dimly lit bedroom at night, Nino turns toward the viewer with parted lips and a heated, insistent blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She rests sideways comfortably atop fluffy bed pillows, trailing one hand lightly over a folded throw blanket while gazing downward toward gentle bedroom lamplight. Muted warm ceiling light sweeps calmly across pale walls and soft drapes overhead. Pastel blanket folds and a small frosted glass bottle on a wooden corner ground the lower frame neatly. Warm golden shadows balance cool twilight tones in a peaceful vertical composition with creamy blurred background depth. Quiet warm illumination softens clean plaster walls and delicate pastel blanket folds nearby.",
+    "animaCaption": "Lying back across the plush bedroom bed under dim warm lamplight, she lets the thin straps of her lilac silk negligee slip down her arms to bare her breasts while her fingers slide beneath the damp edge of her panties between her parted thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "purple negligee",
@@ -86,39 +72,11 @@
     ],
     "nsfwProse": "Her lilac silk negligee with eyelash-lace trim has both spaghetti straps slipped down her arms to bare her breasts and pink nipples while her fingers trace beneath her panties between her spread legs.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "warm recessed bedroom ceiling lighting glowing softly beside sheer drapes",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "folded pastel knit throw blanket draped cleanly along mattress edge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "minimalist wooden vanity corner displaying a small frosted glass bottle",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

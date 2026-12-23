@@ -1,56 +1,42 @@
 {
   "kind": "blueprint",
   "id": "lemon_beach_cabana_sunlit_straddle",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2278,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "lemon_beach_cabana_sunlit_straddle",
     "characterId": "yakishio_lemon",
     "outfitId": "summer_citrus_yellow_bikini",
-    "title": "烧盐柠檬 · 海滨凉亭的午后海风",
+    "title": "烧盐柠檬 · 海滨凉亭里的夏日湿身交缠",
     "category": "私密温存",
     "description": "私密海滨遮阳凉亭内海浪声声，亮黄比基尼细带早已解开。浑身泛着晶莹海水的健康身躯紧密相贴，短发微湿，柠檬在急促的娇喘与浪潮声中紧抓你的双肩，眼神里全都是沦陷的爱恋。",
-    "recommendedSize": "1536x960",
-    "location": "面向碧海的私密木质海滨凉亭纱帘旁",
-    "action": "轻松坐在铺着柔软米白靠垫的凉亭木台上，单手轻撑木面微仰脸庞，迎着轻扬纱帘与海风舒展灿烂笑意远眺碧海。",
+    "recommendedSize": "832x1216",
+    "location": "private secluded beach cabana with wooden floorboards overlooking ocean",
+    "action": "浑身泛着晶莹海水的健康身躯紧密相贴，短发微湿，柠檬在急促的娇喘与浪潮声中紧抓你的双肩",
     "timeOfDay": "afternoon",
     "lighting": "dappled sea sunlight filtering through wooden slats onto glistening skin",
-    "camera": "宽幅海滨侧景，午后暖阳透过白纱柔化木纹，碧蓝海天冷调衬托层次，浅景深虚化。",
+    "camera": "medium shot, three-quarter view",
     "mood": "温存与柔媚",
-    "promptProse": "She sits cheerily along the breezy timber platform of a private seaside cabana, bracing one relaxed palm on plush ivory cushions while turning her beaming face sideways toward bright coastal breezes billowing through sheer curtains. Pale sunlit linen drapes billow softly across weathered cedar posts framing sparkling turquoise coves stretching cleanly outward. Golden sunlight gleams across woven seagrass matting resting neatly atop warm pale wooden decking boards. Beyond the shaded pavilion edge, gentle white waves kiss soft sandy shorelines beneath vivid summer skies. Warm honeyed pavilion shadows contrast crisp turquoise ocean brightness in a candid wide framing with shallow depth of field.",
+    "promptProse": "Inside a secluded timber beach cabana overlooking the sunlit afternoon surf, Lemon's bright yellow string bikini hangs untied as she straddles her partner's lap with glistening seawater still beading on her toned skin. Clinging tightly to his shoulders with damp short hair and breathless, heavy blushes, she moves earnestly in cowgirl position while dappled sunlight streams through the wooden roof slats. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "beach cabana",
-      "wooden pavilion",
-      "sheer curtains",
-      "seated pose",
-      "ivory cushions",
-      "hand braced",
-      "off-camera gaze",
-      "looking sideways",
-      "bright smile",
-      "sea breeze",
-      "seagrass mat",
-      "cedar posts",
-      "turquoise sea",
-      "white waves",
-      "sandy shore",
-      "summer sky",
-      "warm cool contrast",
-      "honey shade",
-      "cool azure glare",
-      "airy resort",
-      "sunny afternoon",
-      "candid framing",
-      "wide shot",
+      "1girl",
+      "1boy",
+      "hetero",
+      "straddling",
+      "arms around neck",
+      "wet hair",
+      "heavy blush",
+      "cabana",
+      "beach",
+      "ocean",
+      "dappled sunlight",
+      "three-quarter view",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft bokeh",
-      "relaxed getaway",
-      "natural fabric",
-      "high detail"
+      "photo background"
     ],
     "negativeTokens": [
       "extra hands",
@@ -58,7 +44,7 @@
       "hand on breast",
       "multiple hands"
     ],
-    "animaCaption": "She rests relaxed on soft cream cushions atop a wooden seaside gazebo deck, leaning one hand comfortably on warm timber while smiling brightly into salty afternoon gusts fluttering white linen curtains. Dappled sunlight glows gently across woven mats and smooth weathered cedar beams. Bright turquoise water and sandy beach arcs shimmer lazily beneath cloudless blue sky behind the airy drapes. Warm shaded timber hues offset cool azure seas inside a calm candid wide frame with shallow depth of field.",
+    "animaCaption": "Inside the sunlit wooden cabana, Lemon sits astride her male partner with both of her arms looped neatly around his neck, wet skin glowing in dappled sunlight with her untied yellow bikini. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -76,39 +62,13 @@
     ],
     "nsfwProse": "Her sporty citrus-yellow string bikini ties are undone so her damp bare breasts and glistening tanned curves press flush against her partner as she rides astride his lap.",
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "a clear tall glass carafe of chilled water sitting cleanly on the low tray",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "a small handwoven seagrass floor basket tucked calmly against the wooden post",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "a fluttering sheer white linen curtain panel billowing overhead in sea wind",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

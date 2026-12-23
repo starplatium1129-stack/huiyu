@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_r18_b8_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1552,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shinjou_akane_r18_b8_04",
-    "title": "新条茜 · 黎明微光下的床角静坐",
+    "title": "新条茜 · 假想世界崩塌后的被单失声痛哭",
     "category": "私密自持",
     "characterId": "shinjou_akane",
-    "description": "清晨微暗的凌乱卧室内，她抱膝蜷坐在床垫一角，侧头将目光投向窗帘缝隙透入的冷白晨光与桌上的空杯。",
-    "location": "黎明微亮的凌乱卧室床角",
-    "action": "抱膝缩坐在床角边缘，下巴轻抵膝头，视线安静落在散落着塑料模型盒的地板与晨光里",
+    "description": "整个房间被砸得粉碎。茜浑身赤裸蜷缩在床角的被单里，短发凌乱。手指在滚烫湿滑的私处急促抽送，眼泪崩溃般涌出，彻底褪去创世神的虚妄，流露出最真实的孤独与恐惧——「神明也好……怪兽也好……我全都不想要了……只要抱着我就好……」",
+    "location": "怪兽被消灭后的混乱卧室·凌晨",
+    "action": "蜷缩床角全裸自抚抽送，短发散乱泪如雨下，弓身颤抖绝望高潮",
     "timeOfDay": "dawn",
-    "lighting": "凌晨青灰的微弱天光斜切进凌乱室内，与未熄的显示屏蓝光形成微弱冷暖层差",
-    "camera": "微俯四分之三竖屏抓拍，以大面积留白强化孤寂与沉思感",
-    "mood": "疲惫、释然、微凉寂静",
+    "lighting": "pale dawn light entering the damaged bedroom window",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,41 +30,27 @@
       "pink_nipples",
       "spread_legs"
     ],
-    "promptProse": "She sits curled tightly at the corner of an unmade mattress with her chin propped softly on her drawn knees, her quiet gaze drifting downward toward dusty cardboard boxes off-camera. Above her stretches a wide pale bedroom wall painted gradually in soft pearly dawn blue rising toward the ceiling. In the lower left lie stacked cardboard plastic-model boxes resting quietly along scuffed laminate flooring. Across the lower right ripple rumpled grey cotton bedsheets catching cool early morning slivers through parted curtains. Quiet pale dawn blues blend softly with muted warm wood undertones in a vertical candid angle using shallow depth of field.",
+    "promptProse": "Akane curls on the mattress among shattered monster figures, touching herself while crying in the pale dawn light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
+      "adult",
       "1girl",
       "solo",
+      "nude",
       "curled up",
-      "hugging knees",
-      "chin on knee",
-      "looking down",
-      "pensive expression",
-      "unmade bed",
+      "masturbation",
+      "crying",
+      "mattress",
+      "broken figurines",
+      "bedroom",
+      "dawn",
+      "shattered figures",
       "dawn light",
-      "messy bedroom",
-      "model kit boxes",
-      "cardboard stacks",
-      "laminate floor",
-      "grey cotton sheets",
-      "pale bedroom wall",
-      "pearly blue light",
-      "parted curtains",
-      "early morning",
-      "quiet solitude",
-      "minimalist space",
-      "vertical composition",
-      "high candid angle",
       "shallow depth of field",
-      "soft bokeh",
-      "photo background",
       "blurred background",
-      "natural grain",
-      "soft shadows",
-      "reflective mood",
-      "high detail"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -80,41 +66,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Curled quietly in the corner of an unmade bed as dawn breaks, she rests her chin softly on her knees while gazing down toward scattered model boxes. Wide pale bedroom walls absorb soft pearly blue morning light overhead. Cardboard plastic-model boxes sit stacked in the lower left beside rumpled grey bedsheets bathed in cool early light. Gentle dawn blues pair with hushed interior stillness inside a reflective vertical candid framing using shallow depth of field.",
+    "animaCaption": "She curls among the shattered monster figures on the mattress. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "a wide pale bedroom wall brushed gently by pearly dawn blue light",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "stacked cardboard plastic-model boxes resting quietly on laminate flooring",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "rumpled grey cotton bedsheets lit faintly by early morning slivers",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

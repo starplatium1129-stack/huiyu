@@ -1,64 +1,48 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_hotel_mirror_reflection",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 787,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "坐在软垫方凳上轻倚镜台，双手轻掩微热双颊，视线偏往镜旁灯光",
+    "action": "对镜练习俄语情话，说完瞬间捂脸",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "竖构图微侧近拍，自木框梳妆镜暖光垂落至软垫方凳与台面微辉",
+    "camera": "medium shot",
     "category": "成人",
     "characterId": "alisa_mikhailovna_kujou",
-    "description": "深夜安静的旅馆梳妆镜前，她坐在软垫方凳上双手轻掩脸颊，微微偏头羞涩望向镜旁暖灯。",
+    "description": "温泉旅馆的更衣室里，艾莉莎对着落地镜一遍遍练习那句俄语。她清了清嗓子，声音越来越小——「Я люблю тебя……不行！太害羞了！换一句换一句！」她抓起浴巾捂住发烫的脸，镜子里映出她红透的耳尖和散开的银发。",
     "id": "alya_r18_hotel_mirror_reflection",
     "kreaStyleHint": "",
-    "lighting": "镜前两侧暖黄壁灯照亮细腻质感，房间后景浸在柔和暗蓝夜色中",
-    "location": "柔和暖光的旅馆房间梳妆镜前，精致木框镜映出微光",
-    "mood": "青涩、微羞、柔和而安静的夜晚",
+    "lighting": "warm bathhouse lantern glow, soft steam haze, gentle mirror reflections",
+    "location": "旅馆更衣镜前",
+    "mood": "羞恼可爱",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits poised on a cushioned square vanity stool leaning slightly toward the table edge, pressing both hands lightly against her warm flushed cheeks as her shy gaze drifts off toward the side sconce light. Above her, a finely carved walnut mirror frame catches soft amber radiance bouncing back from warm hotel wall lamps. Pale draped curtains and muted neutral wallpaper blur smoothly along both quiet sides of the intimate hotel room. At the bottom foreground, the smooth wooden vanity counter supports a small glass bottle glinting softly beside the pale linen stool cushion. Warm golden sconce glow balances cool twilight shadows in a candid vertical perspective shaped by shallow depth of field.",
+    "promptProse": "She hides her flushed face behind a bath towel; the mirror reflects her red ears and loose hair. Warm lantern light diffuses through the bathhouse steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "hotel room",
-      "vanity mirror",
-      "nighttime",
-      "cushioned stool",
-      "seated",
-      "hands on cheeks",
-      "flushed cheeks",
-      "shy gaze",
-      "off-camera gaze",
-      "walnut frame",
-      "wall sconce",
-      "glass bottle",
-      "wooden counter",
-      "pale linen",
-      "warm golden glow",
-      "cool twilight shadows",
+      "bathhouse",
+      "dressing room",
+      "mirror",
+      "towel held over face",
+      "holding towel",
+      "blush",
+      "night",
+      "medium shot",
+      "blushing ears",
       "mirror reflection",
-      "quiet hotel",
-      "soft ambiance",
+      "steam",
+      "lantern light",
+      "loose hair",
       "shallow depth of field",
-      "candid vertical",
-      "soft bokeh",
-      "intimate warmth",
-      "wood grain texture",
-      "warm-cool contrast",
-      "gentle blush",
-      "calm evening",
-      "refined room",
-      "cinematic indoor"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "mirror",
@@ -70,7 +54,7 @@
       "steam"
     ],
     "timeOfDay": "夜晚",
-    "title": "艾莉莎 · 旅馆镜前的微羞静语",
+    "title": "艾莉莎·九条 · 镜前练习的俄语情话",
     "identityTokensOverride": [
       "alisa_mikhailovna_kujou",
       "tokidoki_bosotto_roshia-go_de_dereru_tonari_no_alya-san",
@@ -82,41 +66,25 @@
       "hair_down"
     ],
     "identityProseOverride": "Alisa Mikhailovna Kujou (Alya) from Alya Sometimes Hides Her Feelings in Russian, with loose long silver hair, blue eyes and no hair ribbons.",
-    "animaCaption": "A tender vertical night portrait places her seated on a cushioned vanity stool before a carved wood-framed hotel mirror. Both hands rest shyly against her flushed cheeks while her eyes drift quietly sideways toward soft wall sconce glow. Warm amber hotel sconce light reflects gently across the finely carved walnut mirror frame glowing quietly above her. A delicate glass bottle atop the polished wooden vanity counter anchors the lower edge under warm-cool evening contrast and shallow depth of field.",
+    "animaCaption": "The towel hides her face while the mirror reveals her red ears and loose hair. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "carved walnut vanity mirror frame reflecting soft golden sconce light",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "cushioned square vanity stool upholstered smoothly in pale linen",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "polished wooden vanity counter holding a small glass perfume bottle",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

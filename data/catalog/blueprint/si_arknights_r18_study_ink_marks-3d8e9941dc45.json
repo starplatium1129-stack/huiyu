@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_r18_study_ink_marks",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1770,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "si_arknights_r18_study_ink_marks",
     "characterId": "si_arknights",
-    "title": "祀 · 深夜书斋的宣纸墨香",
+    "title": "祀 · 深夜案前宣纸玉体染墨",
     "category": "成人",
-    "action": "跪坐于铺开宣纸的矮几前，双臂轻撑桌沿微微俯身，凝思望着墨迹未干的宣纸",
-    "location": "烛火微摇的深夜案头书斋",
+    "action": "双臂微撑案头跪坐泛泪娇喘",
+    "location": "深夜案头书斋",
     "timeOfDay": "深夜",
     "lighting": "案头昏黄台灯聚焦与深邃幽暗阴影",
-    "camera": "竖屏低机位斜侧抓拍，人物居右俯身案前，左侧烛台与书卷纵深分明",
+    "camera": "cowboy shot",
     "mood": "羞耻沉沦",
     "adult": true,
     "sampleRating": "R15",
     "description": "万籁俱寂的深夜书斋，厚重的紫檀大案上铺开素白长卷。祀褪尽罗衣赤足跪坐于案头，雪白如玉的肌肤上不经意擦过几道淋漓淡墨，与雪肤形成跌宕起伏的对比。她双臂微撑案面，龙尾随着细促的喘息在案头游曳打翻了砚台，羞耻与快慰在美眸中交织泛泪——「别……别在案上……笔墨都弄脏了……」",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [],
     "sceneTags": [
       "study",
@@ -33,87 +33,40 @@
       "curved_back"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
+      "adult",
+      "cowboy shot",
+      "completely nude",
+      "on desk",
       "kneeling",
-      "low desk",
-      "calligraphy",
-      "leaning forward",
-      "looking down",
-      "xuan paper",
-      "ink marks",
-      "study room",
-      "late night",
-      "candlelight",
-      "bookshelf",
-      "bronze candlestick",
-      "parchment scroll",
-      "inkstone",
-      "bamboo brush",
-      "warm amber light",
-      "cool deep shadows",
+      "arms supporting",
+      "blush",
+      "ink marks on skin",
+      "messy desk",
+      "arching back",
+      "breasts",
+      "nipples",
+      "slender waist",
+      "tears in eyes",
+      "panting",
+      "dim desk lamp",
       "shallow depth of field",
-      "soft bokeh",
-      "contemplative mood",
-      "traditional china",
-      "low angle",
-      "candid framing",
-      "quiet evening",
-      "moody lighting"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She kneels attentively before a low lacquered calligraphy desk, bracing both forearms lightly along the smooth timber rim while leaning downward to gaze thoughtfully at freshly brushed dark ink drying across pale xuan paper. Above her, dark traditional bookshelves vanish softly into quiet amber shadow illuminated by flickering tall beeswax candles. Along the left side, a sleek bronze candlestick casts warm rippling highlights across rolled parchment scrolls stacked neatly by a porcelain brush rest. Down along the foreground desk edge sit a heavy carved inkstone gleaming darkly with wet ink and a slim bamboo calligraphy brush. Warm flickering candlelight contrasts cool deep midnight shadows in a contemplative vertical candid perspective defined by soft shallow depth of field.",
-    "animaCaption": "She kneels quietly at a low lacquered study desk during the late night, leaning lightly over spread white calligraphy paper while looking downward in calm contemplation at wet dark ink strokes. Shadowed wooden bookshelves rise upward behind gentle golden glow from tall flickering candles. To the left stand a bronze candlestick and neatly rolled paper scrolls above a smooth dark inkstone. Warm amber candle illumination balances cool nocturnal darkness in an atmospheric vertical candid scene with gentle shallow depth of field.",
+    "promptProse": "Kneeling completely bare atop the wooden desk amid scattered scrolls, faint streaks of dark ink contrast against Si's pale skin as she arches her back with glistening eyes and flushed cheeks under the warm desk lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "She kneels bare upon the writing desk under the warm lamp, faint ink traces marking her trembling curves. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "pussy"
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "shadowed traditional wooden bookshelf",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "flickering bronze candlestick holder",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "rolled parchment scroll bundle",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "smooth dark carved inkstone",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

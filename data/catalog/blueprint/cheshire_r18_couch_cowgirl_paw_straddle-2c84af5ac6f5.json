@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "cheshire_r18_couch_cowgirl_paw_straddle",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1099,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "cheshire_r18_couch_cowgirl_paw_straddle",
-    "title": "柴郡 · 绒面沙发扶手上的娇憨依偎",
+    "title": "柴郡 · 沙发戴爪跨坐骑乘与娇憨起伏",
     "category": "深层欢愉",
     "characterId": "cheshire_azur",
     "outfitId": "white_lace_maid_bikini",
@@ -15,11 +15,11 @@
       "cowgirl"
     ],
     "description": "成年柴郡独自跨坐沙发扶手，白蕾丝女仆比基尼松开，一手抓靠背、一手在腿间自抚。",
-    "location": "暮光柔和的私密休息室天鹅绒大沙发",
-    "action": "跪靠在天鹅绒沙发扶手上轻晃蓬松长尾，指尖轻戳软垫偏头望向窗边暖光浅笑",
+    "location": "私密休息室天鹅绒大沙发",
+    "action": "猫娘爪套扶着皮沙发靠背，毛茸茸猫尾摇晃，跨坐在扶手上娇喘低吟",
     "timeOfDay": "黄昏",
     "lighting": "遮光窗帘缝隙透入的一抹浓金落日余晖映照在雪肤与猫耳上",
-    "camera": "竖构图微侧近景，展现天鹅绒质感与暮光暖影纵深",
+    "camera": "from below, cowboy shot",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -33,41 +33,25 @@
       "smile",
       "heavy_blush"
     ],
-    "promptProse": "She kneels playfully against the plush armrest of a deep velvet sofa, letting her fingertip press softly into the tufted cushion while tilting her head with a warm gentle smile toward glowing twilight filtering from the distant window. Overhead, molded ceiling plaster frames soft golden dusk light grazing the top curve of the lounge wall. Subtle velvet highlights shimmer down the tall fluted chairback shadows behind her shoulders. Along the bottom frame, deep crushed velvet upholstery meets a turned dark walnut sofa leg resting on patterned parquet flooring. Warm amber dusk rays contrast cleanly with rich cool plum shadows at a candid vertical angle with shallow depth of field.",
+    "promptProse": "Seen from a low angle inside a quiet velvet-furnished lounge, Cheshire sits astride the broad sofa arm with one gloved hand gripping the backrest for balance. A warm ribbon of late sunset falls across the plush cushions and her flushed expression. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "kneeling on sofa",
-      "velvet armrest",
-      "pressing cushion",
-      "head tilted",
-      "gentle smile",
-      "off-camera gaze",
+      "straddling",
+      "sofa",
+      "hand on sofa",
+      "lounge",
+      "curtains",
+      "sunset",
       "window light",
-      "twilight lounge",
-      "dusk atmosphere",
-      "molded ceiling",
-      "cream wall",
-      "tufted velvet",
-      "walnut sofa leg",
-      "parquet flooring",
-      "warm amber dusk",
-      "cool plum shadow",
+      "heavy blush",
+      "parted lips",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "candid portrait",
-      "side angle",
-      "playful grace",
-      "plush texture",
-      "cozy luxury",
-      "soft glow",
-      "clean composition",
-      "warm mood"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -83,42 +67,14 @@
       "masturbation"
     ],
     "nsfwProse": "Her white lace-trimmed maid bikini is loosened off her bare breasts and pulled aside at the hip, while her other white-gloved hand works between her parted thighs.",
-    "animaCaption": "Kneeling comfortably against a plush velvet sofa armrest, she lightly taps the soft cushion and turns her head with a bright gentle smile toward warm window twilight. Above, molded cream ceiling edges catch soft golden evening light. Along the lower floor, deep velvet upholstery borders a dark walnut sofa leg over warm parquet planks. Warm dusk light meets cool plum lounge shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
+    "animaCaption": "Straddling the velvet lounge sofa armrest in sunset light through parted curtains, she grips the backrest with one white-gloved hand while slipping the other past her shifted white lace bikini between her thighs, her chest bare and cheeks deeply flushed. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "molded cream plaster ceiling border catching soft golden dusk light",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "turned dark walnut sofa leg anchored over patterned parquet flooring",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "plush tufted velvet cushion edge resting cleanly on the lower seat",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

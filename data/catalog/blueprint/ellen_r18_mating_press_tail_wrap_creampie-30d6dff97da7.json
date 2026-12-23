@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ellen_r18_mating_press_tail_wrap_creampie",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1065,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "慵懒地侧卧在松软白色大枕旁，双手紧紧环抱着一只蓬松抱枕轻蹭面颊，闭目带着安心惬意的淡笑享受安静夜晚",
+    "action": "侧卧大床半透黑吊带若隐若现，鲨鱼尾安稳贴在身侧，抱枕蹭脸单手在被底深层自抚娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖幅贴近静谧构图，柔和暖黄床头灯与清凉夜蓝窗影相映，浅景深虚化",
+    "camera": "from side, medium shot",
     "category": "深层欢愉",
     "characterId": "ellen_joe",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "ellen_r18_mating_press_tail_wrap_creampie",
     "kreaStyleHint": "r18_passionate_love",
     "lighting": "床头暖橙小夜灯洒在纯白棉被与半透明黑纱轻裹雪肌上的温馨浪漫光芒",
-    "location": "柔软洁白被褥铺就的主卧床畔",
+    "location": "主卧双人床洁白被褥正中央",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "She wears only a sheer black silk camisole edged in crimson lace that shows her chest and nipples faintly beneath the fabric, her free hand working slowly between her thighs under the sheets.",
@@ -33,41 +33,26 @@
       "masturbation"
     ],
     "outfitId": "black_silk_camisole",
-    "promptProse": "She curls comfortably on her side amid soft white pillows, hugging a plump cushioned pillow tightly against her cheek with peaceful closed eyes and a faint contented smile. Above the bed edge, a smooth matte taupe headboard glows softly beneath hushed golden light drifting from the bedside corner. At the lower left, thick fluffy white duvet folds gather smoothly in cool silver-blue shadows from the quiet night window. At the lower right, the rounded edge of a dark oak nightstand supports a small clear water glass catching faint warm glints. Intimate golden bedside warmth contrasts gently against crisp slate-blue evening shade, captured in vertical candid framing with shallow depth of field.",
+    "promptProse": "Viewed from the side across a wide white bed at night, Ellen curls under the soft bedding hugging a plush pillow against her face while her shark tail curves smoothly along the mattress beside her legs. A warm bedside nightlight glows softly across the quilt. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "blurred background",
-      "photo background",
-      "vertical composition",
-      "side lying",
+      "lying",
+      "on side",
       "curled up",
       "hugging pillow",
-      "eyes closed",
-      "content smile",
-      "white pillows",
-      "plush duvet",
-      "taupe headboard",
-      "oak nightstand",
-      "water glass",
+      "heavy blush",
+      "teary eyes",
       "bedroom",
-      "midnight",
-      "warm bedside lamp",
-      "slate blue shadows",
-      "warm-cool contrast",
-      "cozy mood",
-      "indoor",
-      "candid",
+      "bed",
+      "white sheets",
+      "night",
+      "warm lighting",
+      "from side",
+      "medium shot",
       "shallow depth of field",
-      "restful pose",
-      "soft textures",
-      "peaceful sleep",
-      "gentle light",
-      "quiet night",
-      "intimate warmth",
-      "1girl",
-      "solo",
-      "portrait"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -84,43 +69,15 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "艾莲·乔 · 温暖被窝边的安心小憩",
-    "animaCaption": "She curls peacefully on her side atop fluffy white pillows late at night, hugging a soft bolster pillow snugly against her cheek with relaxed closed eyes and a gentle smile. Above rises a smooth taupe headboard under hushed warm light. Below left, plush white duvet folds soften into cool blue shadows; below right, a small water glass rests steadily on a dark oak nightstand. Golden warmth meets cool midnight blue in vertical candid framing with shallow depth of field.",
+    "title": "艾莲·乔 · 温暖被窝半透黑真丝吊带与巨大鲨尾缠身安心深抚",
+    "animaCaption": "Curled on her side across the white bedsheets in a sheer black silk camisole with red lace trim, she hugs a soft pillow to her flushed tearful cheek while slipping her other hand beneath the bedding as her shark tail rests calmly beside her. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "soft matte taupe headboard bathed in warm haze",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "thick fluffy white duvet fold resting warmly",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "small dark oak nightstand edge holding glass",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

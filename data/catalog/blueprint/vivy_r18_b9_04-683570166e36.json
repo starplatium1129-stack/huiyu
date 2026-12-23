@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "vivy_r18_b9_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1708,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "vivy_r18_b9_04",
-    "title": "Vivy · 静止空间里的百年终曲",
+    "title": "Vivy · 百年使命终结后床单上的灵魂觉醒独奏",
     "category": "私密自持",
     "characterId": "vivy",
-    "description": "百年使命终结后的纯白静谧空间内，她仰倚在洁白柔软的织物长榻上，目光平静望向高处洒落的微光星尘。",
-    "location": "使命终结后的纯白静止空间长榻",
-    "action": "安静地仰靠在纯白长榻蓬松枕畔，一手轻放于微凉床面，另一手自然摊开，仰望浮动的细碎蓝金光尘。",
+    "description": "完全获得了人类之心的AI歌姬。Vivy赤裸地仰躺在纯白的床榻上，极长的水蓝秀发散落成海洋。手指在湿热滚烫的仿生密径中不断抽弄，伴随着情感代码的完全编译，眼角第一次自主流出了滚烫的人类泪水——「我的使命……终于完成了……现在的我……只为了你一个人……歌唱……哈啊……」",
+    "location": "使命结束后的静止空间·深夜",
+    "action": "仰卧白床全裸自抚抽送，水蓝长发散落，蓝眸流出人类泪水弓身高潮",
     "timeOfDay": "night",
-    "lighting": "柔和纯白穹顶天光与漂浮的淡蓝全息光尘交错，营造圣洁超现实氛围",
-    "camera": "竖构图略高斜向远景，留出极度纯净开阔的呼吸留白",
-    "mood": "释然空灵、宏大静谧",
+    "lighting": "silver_moonlight",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,41 +30,23 @@
       "pink_nipples",
       "android"
     ],
-    "promptProse": "She rests serenely on her back across the expansive pure-white daybed lined with soft plush pillows, laying one hand calmly beside her while letting the other open gently as she gazes upward toward floating specks of blue-gold light dust. Overhead, a boundless luminous alabaster horizon dissolves seamlessly upward into soft pearlescent sky veiled gently in drifting luminescent motes. Along the flanks, airy shimmering golden and pale cyan light particles drift gracefully across immaculate white ambient depth with zero harsh edges. Across the lower corners, crisp minimal white linen folds trail softly along the floating mattress rim fading effortlessly into pure mist below. Cool ethereal ice-blue luminescence balances whisper-soft golden dust warmth inside the serene realm, captured from a slightly elevated vertical candid angle with shallow depth of field.",
+    "promptProse": "Kneeling on a dressing stool before a warm vanity mirror, Vivy lifts her skirt and looks back over her shoulder with a deep blush under the soft incandescent bulbs. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lying on back",
-      "relaxed open hand",
-      "looking up",
-      "serene peaceful gaze",
-      "pure white space",
-      "timeless quiet realm",
-      "white minimalist daybed",
-      "plush white pillows",
-      "floating light dust",
-      "blue gold motes",
-      "boundless pearl sky",
-      "minimal white linen",
-      "soft luminous mist",
-      "ethereal ice blue",
-      "whisper golden warmth",
-      "zero harsh edges",
-      "expansive airy depth",
-      "transcendent calm mood",
-      "vertical composition",
-      "slightly elevated angle",
-      "candid framing",
+      "kneeling on stool",
+      "dressing room",
+      "vanity mirror",
+      "lifted skirt",
+      "bare ass",
+      "flushed face",
+      "looking back",
+      "warm vanity lighting",
+      "medium close-up",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "dreamy glowing bokeh",
-      "immaculate purity",
-      "soft diffused light",
-      "final finale"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -81,41 +63,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying serenely upon a boundless pure-white daybed inside a tranquil timeless space, she relaxes one open hand at her side gazing upward toward drifting specks of blue and gold light dust. An endless luminous pearl sky fills the serene upper space seamlessly. Lower corners dissolve crisp white linen folds effortlessly into pure mist below. Ethereal icy blue light blends delicately with warm golden motes in a slightly elevated vertical candid shot with dreamy bokeh and shallow depth of field.",
+    "animaCaption": "Her blue hair spreads across the white pillow beneath the moonlight. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "boundless luminous alabaster horizon glowing with drifting light motes",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "crisp minimal white linen fold softening into pale ambient mist",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "floating specks of warm gold light dust above mattress edge",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

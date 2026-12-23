@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_r18_b5_02",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 979,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "坐在湿润的石纹矮凳上，低头轻拂凝满水珠的镜面边缘",
+    "action": "淋浴下湿身赤裸手探腿间，水流冲刷短发，咬唇仰头带泪自抚",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "竖幅私密感人像构图，略偏侧方的平视近景，借助水雾与浅景深柔和虚化瓷砖背景。",
+    "camera": "intimate vertical medium shot",
     "category": "水光湿身",
     "characterId": "arima_kana",
     "coverageTags": [
@@ -17,12 +17,12 @@
       "wet",
       "special_nsfw"
     ],
-    "description": "深夜安静的现代公寓浴室里，她坐在雾气缭绕的磨砂玻璃门旁矮凳上，低头看着温水沿指尖滴落水面。",
+    "description": "卸掉舞台浓妆的加奈赤裸着站在花洒下。湿透的红色短发贴在颈项，温水顺着眼角冲刷走白天积攒的委屈。她的单手在水雾中探向腿心，饱满的红唇咬得泛白——「十秒就能哭出来的天才童星……为什么唯独在你面前……眼泪怎么也止不住啊……」",
     "id": "arima_kana_r18_b5_02",
     "kreaStyleHint": "",
-    "lighting": "柔和暖黄镜前灯穿透薄薄水汽，在浅色瓷砖上折射出宁静光晕",
-    "location": "深夜暖灯与水汽交融的公寓浴室",
-    "mood": "安静、舒缓且带夜色松弛感",
+    "lighting": "liquid_reflection_lighting",
+    "location": "加奈公寓浴室·深夜",
+    "mood": "湿身水光与私密自持",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -32,39 +32,29 @@
       "wet pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits quietly on a damp stone bath stool with one hand brushing gently across the beaded edge of a misted mirror frame, her gaze lowered calmly off-camera toward the glistening water droplets. High above, a frosted glass wall sconce diffuses warm amber illumination through drifting wisps of luminous evening steam across matte ceramic tiles. Cool condensation clings delicately along vertical grout lines and beveled glass partitions flanking the quiet apartment bathroom interior. Across the lower foreground, a glazed ceramic tray holds an amber pump bottle on the left while a neatly folded cotton towel rests beside damp slate flooring on the right. Warm sconce glow meets cool blue tiled shadows in an intimate candid vertical angle framed with velvety shallow depth of field.",
+    "promptProse": "She stands under the shower spray after removing her stage makeup, one hand between her thighs as tears mix with the water. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "looking down",
-      "off-camera gaze",
+      "shower",
       "bathroom",
-      "night",
-      "rising steam",
-      "condensation",
-      "misted mirror",
-      "stone stool",
-      "frosted sconce",
-      "ceramic tiles",
-      "glass partition",
-      "ceramic tray",
-      "amber bottle",
-      "folded towel",
-      "slate floor",
+      "nude",
+      "standing",
+      "wet hair",
+      "wet skin",
       "water droplets",
-      "warm light",
-      "cool shadows",
-      "intimate mood",
-      "side angle",
-      "candid realism",
-      "portrait framing",
+      "steam",
+      "masturbation",
+      "hand between legs",
+      "biting lip",
+      "crying",
+      "looking up",
+      "soft lighting",
+      "water reflection",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "wet",
@@ -80,42 +70,25 @@
       "completely_nude"
     ],
     "timeOfDay": "night",
-    "title": "有马加奈 · 深夜浴室的水雾",
-    "animaCaption": "A serene vertical portrait captures her seated on a damp stone stool inside a steamy late-night apartment bathroom, fingertips tracing the condensation along a mirror edge as her eyes rest downward off-camera. Overhead, a frosted wall sconce emits soft amber radiance that drifts through curling mist and reflects faintly off pale matte wall tiles. Fine droplets bead along vertical tiled surfaces and tempered glass edges around her calm posture. Below, a ceramic tray with an amber glass bottle balances against a neatly folded cotton towel resting near wet slate tiles. Warm lighting contrasts softly with cool shaded blues, framed in a candid side angle with lush shallow depth of field.",
+    "title": "有马加奈 · 淋浴间卸妆水雾中的湿身独奏",
+    "animaCaption": "Under the warm shower spray, she stands nude with soaked red hair clinging to her neck, biting her lip as one hand slides between her thighs. Tears mingle with water gleaming over her flushed skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "frosted glass wall sconce glowing softly through rising steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "glazed ceramic tray holding amber glass shampoo bottle",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "folded white cotton towel resting beside stone bench",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

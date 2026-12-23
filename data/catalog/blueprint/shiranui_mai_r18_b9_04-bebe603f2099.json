@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_r18_b9_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1750,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shiranui_mai_r18_b9_04",
-    "title": "不知火舞 · 道场后院榻榻米的静夜灯影",
+    "title": "不知火舞 · 婚纱愿望床褥深处的火热豪情自持",
     "category": "私密自持",
     "characterId": "shiranui_mai",
-    "description": "深夜的道场后院和室内，她优雅侧倚在铺展着素色薄被与折扇的榻榻米上，微侧头凝望纸拉门外摇曳的竹影与月光。",
-    "location": "道场后院和室榻榻米·深夜",
-    "action": "斜倚在叠好的软垫与折叠亚麻薄被间，一手轻握合拢的折扇置于榻榻米上，视线望向障子门外",
+    "description": "幻想着穿上纯白婚纱的幸福之夜。舞完全赤裸地仰躺在红缎被褥上，将一条纯白的新娘头纱抱在胸口。健美丰满的长腿大开，两根手指带着狂热的不知火之炎在泛滥的爱液深处疯狂抽送，嘴里发出断断续续的娇媚高潮喘息——「安迪……新娘头纱我都准备好了……什么时候……才肯真正占有我啊……哈啊……」",
+    "location": "道场后院起居室榻榻米·深夜",
+    "action": "仰卧红缎榻榻米抱新娘头纱全裸自抚抽送，健美长腿大开，豪情与娇媚交织绝顶",
     "timeOfDay": "night",
-    "lighting": "昏黄纸灯笼暖光铺满和室木格，与门外青冷月夜竹影形成优雅对比",
-    "camera": "微俯侧前方三分之二竖屏抓拍，强调纵深障子门与木质格栅",
-    "mood": "温婉、静谧、古雅深沉",
+    "lighting": "silver_moonlight",
+    "camera": "full body, high angle",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,41 +30,24 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She reclines sideways among neatly stacked floor cushions and folded linen bedding, holding a closed folding fan resting loosely against the straw mat while her serene gaze turns toward translucent doors off-camera. Above her glow crisp timber-framed shoji sliding doors illuminated faintly by cool nocturnal courtyard shadows. In the lower left rests a smooth low lacquered lamp stand casting hushed warm amber pools across tatami edges. Across the lower right fold soft neutral cotton linen sheets neatly aligned beside wooden lattice borders. Quiet amber lantern glow contrasts peacefully against cool night-paper blues in a vertical candid angle using shallow depth of field.",
+    "promptProse": "Mai holds a bridal veil across her chest while fingering herself on the scarlet futon under shoji-filtered moonlight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "holding closed fan",
-      "looking away",
-      "calm expression",
-      "backyard tatami room",
-      "dojo annex",
-      "stacked cushions",
-      "folded linen",
-      "shoji sliding doors",
-      "wooden lattice",
-      "lacquered floor lamp",
-      "warm amber pool",
-      "cool night shadow",
-      "woven straw tatami",
-      "quiet evening",
-      "traditional japan",
-      "minimalist elegance",
-      "soft stillness",
-      "vertical composition",
-      "high candid angle",
+      "bridal veil",
+      "on back",
+      "futon",
+      "tatami",
+      "moonlight",
+      "nude",
+      "masturbation",
+      "spread legs",
+      "full body",
+      "high angle",
       "shallow depth of field",
-      "soft bokeh",
-      "photo background",
       "blurred background",
-      "ambient light",
-      "wood texture",
-      "natural grain",
-      "high detail"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -80,41 +63,24 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Reclining comfortably between stacked cushions and folded linen late at night, she rests a closed folding fan on the tatami while looking quietly toward shoji doors. Timber-framed paper sliding doors glow softly with cool night air high overhead. A low lacquered floor lamp anchors the lower left beside crisp neutral linen folds lining the straw floor. Gentle golden lantern warmth offsets cool evening blue inside a serene vertical candid view using shallow focus across the natural vertical frame.",
+    "animaCaption": "Lying on her back with her legs parted, she holds the bridal veil across her chest beneath shoji-filtered moonlight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "timber-framed shoji sliding doors glowing with cool nocturnal garden shadows",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a low lacquered floor lamp casting warm amber pools across straw",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "folded neutral linen bedding resting cleanly beside woven tatami mats",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

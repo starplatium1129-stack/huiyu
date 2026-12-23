@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "rias_nsfw_desk_bent_over_prone",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1286,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "rias_nsfw_desk_bent_over_prone",
-    "title": "莉雅丝 · 深夜红木桌前的月光沉思",
+    "title": "莉雅丝 · 办公桌前的更衣自抚",
     "category": "私密承载",
     "characterId": "rias_gremory",
     "description": "空无一人的部长室内，月光透过落地窗倾泻在红木长桌上。莉雅丝上身制服半敞露出圆润雪胸与粉嫩乳头，下身百褶裙被撩至腰际，一掌撑在大理石桌面上俯身弓腰。她反弓起曼妙惹火的曲线，单手探入裙底拉开内裤边缘自抚花瓣，咬住下唇忍耐着娇喘，耳根红透——「水温和体温……都在升高……身体好奇怪……」",
-    "location": "深夜办公室宽大红木长桌旁",
-    "action": "单掌稳稳撑住光滑红木桌面微微前倾，另一手轻抚桌边陶瓷茶杯，侧脸望向窗外月色",
+    "location": "神秘学研究部办公室宽大红木长桌",
+    "action": "单掌撑桌俯身，另一手在提起的裙摆下自抚，回头凝视",
     "timeOfDay": "深夜月光",
     "lighting": "落地窗外清冷月色与桌边小暖灯",
-    "camera": "平视偏低竖屏抓拍，人物居右突出左侧长桌延伸与窗光，浅景深",
+    "camera": "side view, cowboy shot",
     "mood": "失控受力",
     "sceneTags": [
       "office",
@@ -32,38 +32,28 @@
       "looking_back",
       "horizontal_shot"
     ],
-    "promptProse": "She leans lightly forward pressing one palm against the gleaming mahogany desk surface while touching a porcelain teacup gently beside her and glancing sideways toward moonlight. High overhead, tall arched dark timber office windows frame glowing silver clouds across velvety midnight skies. Along the left side, an angled antique brass lamp casts soft golden illumination beside stacked thick leather volumes. Across the lower foreground, dark crimson mahogany grain stretches long and glossy beneath delicate silver moon reflections. Cool sapphire moonlight counters warm amber desk warmth in a refined vertical view with shallow depth of field.",
+    "promptProse": "Adult Rias braces one palm on the office desk and uses the other hand beneath her raised skirt, looking back over her shoulder in the moonlight. A small warm desk lamp contrasts with the cool moonlight through the tall window. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning forward",
-      "mahogany desk",
-      "looking away",
-      "touching cup",
-      "teacup",
-      "porcelain",
-      "office",
-      "study",
+      "white collared blouse",
+      "black fitted vest",
+      "black pleated skirt",
+      "magenta cross tie",
+      "uniform",
+      "bent over",
+      "looking back",
+      "desk",
       "moonlight",
-      "arched window",
-      "night sky",
-      "brass lamp",
-      "leather books",
-      "night",
-      "late night",
-      "indoor",
-      "warm light",
-      "cool moonlight",
-      "elegant",
-      "quiet",
-      "classic",
-      "serene",
+      "hands on desk",
+      "heavy blush",
+      "blushing ears",
+      "warm lighting",
+      "side view",
+      "cowboy shot",
       "shallow depth of field",
-      "cinematic lighting",
-      "candid",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [
       "dutch angle",
@@ -71,7 +61,7 @@
       "mangled hand",
       "twisted wrist"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "sampleRating": "R18",
     "outfitId": "official_kuoh_uniform",
@@ -89,49 +79,22 @@
       "skirt lift",
       "bare thighs"
     ],
-    "animaCaption": "She braces gracefully across the sleek mahogany desk grazing a warm teacup while turning calmly toward moonlit glass outside. Grand midnight windows soar high above the hushed classical study wall. A glowing antique brass lamp warms stacked books on the left corner while mirror-smooth mahogany spans the lower edge. Crisp silver moonbeams balance honeyed amber tones in a calm vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
+    "animaCaption": "Seen from a clean side view beside the moonlit desk, adult Rias braces both palms clearly on the desktop and looks back over her shoulder with deeply flushed cheeks and loosened uniform. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall arched night office window framed by silver moonlit clouds",
         "bbox": [
+          0.06,
           0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "glowing antique brass desk lamp lighting dark wooden wall",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "neat stack of thick dark leather-bound reference books",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "mirror-smooth reddish mahogany desk edge reflecting silver moonlight",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
     ]

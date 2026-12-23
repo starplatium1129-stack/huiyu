@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "yumiko_nsfw_grand_piano_moonlit_surrender",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1785,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yumiko_nsfw_grand_piano_moonlit_surrender",
-    "title": "榊由美子 · 月夜琴房的微光独处",
+    "title": "榊由美子 · 幽夜琴房三角钢琴上的月光失守",
     "characterId": "sakaki_yumiko",
     "outfitId": "nsfw_nude",
     "adult": true,
     "category": "私密失守",
     "description": "深夜万籁俱寂的美浜学园旧校舍音乐教室，高耸的复古彩色玻璃拱窗将冷冽圣洁的满月银辉倾洒在正中央的黑色九尺施坦威三角钢琴上。乐谱零落散乱，由美子完全褪去衣物，双腿微分坐在冰凉锃亮的钢琴盖边缘。如瀑如墨的漆黑长发凌乱铺散在琴键与琴身之上，白瓷般晶莹通透的肌肤在清冷月光下泛着象牙光泽，饱满坚挺的胸脯因急促呼吸而剧烈起伏，粉嫩茱萸娇艳欲滴。紫罗兰色的眼眸水雾迷蒙，眼角悬着屈辱与快感交织的泪珠，微张的檀口溢出压抑不住的甜腻喘息。",
     "location": "月华满溢的旧音乐教室三角钢琴前",
-    "action": "侧坐在黑色三角钢琴边沿，单手轻撑散落的乐谱边缘，身体微微后仰，目光朦胧静望倾泻入高窗的银色月华",
+    "action": "双腿微分坐在黑色钢琴盖边缘，单手撑在散落琴谱上，身体仰后微颤，紫眸水汽朦胧喘息",
     "timeOfDay": "深夜",
     "lighting": "清冷皎洁的纯净满月冷光与黑色琴漆的高亮反光交织",
-    "camera": "竖屏略低斜侧构图，映衬光洁三角钢琴倒影与高耸月夜窗棂",
+    "camera": "from below, medium shot",
     "mood": "沉沦凄艳",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -47,38 +47,25 @@
       "pant"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "perched",
-      "leaning back",
-      "looking up",
-      "dreamy",
-      "serene",
-      "indoor",
       "music room",
-      "night",
-      "moonlight",
       "grand piano",
-      "obsidian lacquer",
       "sheet music",
-      "arched window",
-      "silver beams",
-      "parquet floor",
-      "indigo sky",
-      "classical",
-      "romantic",
-      "quiet",
-      "dramatic light",
-      "reflections",
-      "poetic",
+      "sitting",
+      "leaning back",
+      "hand on piano",
+      "teary eyes",
+      "heavy blush",
+      "parted lips",
+      "stained glass",
+      "moonlight",
+      "night",
+      "from below",
+      "medium shot",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
-    "promptProse": "She perches delicately along the sleek edge of a dark grand piano, steadying one palm behind her beside scattered sheet music while leaning softly back to gaze dreamily into pouring silver moonbeams. Far overhead, towering arched windows open wide toward clear indigo skies lighting quiet classical architecture. Along the right flank, the mirror-gloss ebony piano lid reflects crisp bright window mullions above fanned ivory music pages. Beneath her, smooth aged wooden flooring stretches wide beneath dramatic diagonal moonlight slicing sharply across nocturnal stillness. Cool luminous silver contrasts rich obsidian piano reflections in a romantic vertical candid perspective with shallow depth of field.",
+    "promptProse": "Seen from a low angle inside the silent music room bathed in moonlight through arched stained-glass windows, Yumiko sits perched on the lacquered black grand piano with one hand steadying herself among scattered scores. Silver reflections cross the polished lid beneath her leaning silhouette. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "nsfwTokens": [
       "nude",
@@ -89,49 +76,22 @@
       "bare thighs"
     ],
     "nsfwProse": "Completely unclothed on the dark piano lid with her thighs slightly parted, moonlight traces her bare breasts, slender waist, and exposed hips.",
-    "animaCaption": "She sits sideways along a glossy black grand piano edge inside a quiet moonlit music room, bracing one hand beside scattered music sheets while leaning lightly back toward pouring silver light. Tall arched music-room windowpanes brightly illuminate shadowed high timber rafters overhead. Glossy ebony piano lacquer and scattered ivory sheets anchor the right side above moonlit parquet flooring below. Crisp silver moonlight offsets velvety black shadows in a dramatic vertical candid angle with shallow depth of field.",
+    "animaCaption": "Sitting completely nude along the glossy edge of the black grand piano with legs slightly parted and one hand braced on the scattered sheet music, she leans back with flushed cheeks and tearful parted lips in the silver moonlight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "tall arched music room windows flooding luminous silver moonbeams downward",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "smooth glossy obsidian grand piano lid reflecting shimmering midnight clouds",
-        "bbox": [
-          0.21,
-          0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "scattered ivory sheet music pages drifting loosely near black keys",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
         "caption": "aged herringbone parquet studio floorboards drenched in crisp silver moonlight",
         "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
     ]

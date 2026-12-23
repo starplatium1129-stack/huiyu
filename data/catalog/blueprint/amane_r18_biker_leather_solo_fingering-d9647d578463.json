@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "amane_r18_biker_leather_solo_fingering",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1189,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "amane_r18_biker_leather_solo_fingering",
-    "title": "周防天音 · 深夜车库的重型机车旁倚坐",
+    "title": "周防天音 · 车库独处机车旁私密自抚情愫",
     "category": "私密探索",
     "characterId": "suou_amane",
     "outfitId": "leather_riding_suit",
@@ -15,11 +15,11 @@
       "solo_nsfw"
     ],
     "description": "深夜私人车库里，成年天音靠着停放的机车，一只靴子踩在维修支架上；连体皮衣拉链松开，工作灯映在镀铬部件上。",
-    "location": "暖黄工业吊灯照亮的私人车库与重型机车旁",
-    "action": "斜坐在金属维修矮架上轻靠重型机车油箱，单手轻扶宽阔车把，另一手自然垂于膝侧，偏头凝望暖灯下的机械轮廓",
+    "location": "私人车库重型机车旁倚坐",
+    "action": "一手扶车把，另一手伸入松开的连体衣下，一脚踩维修架。",
     "timeOfDay": "深夜",
     "lighting": "车库昏黄工作灯与机车镀铬配件反射的温暖金属光泽",
-    "camera": "竖构图微低侧拍，收拢暖黄工业吊灯、重型机车轮廓与金属维修矮架",
+    "camera": "full body, eye level",
     "mood": "极乐沉沦",
     "sceneTags": [
       "masturbation",
@@ -30,43 +30,26 @@
       "heavy_blush",
       "teary_eyes"
     ],
-    "promptProse": "She perches angled atop a low metal workshop stool leaning lightly against a heavy motorcycle fuel tank, resting one hand steadily on the wide handlebar while her other relaxes beside her knee as she gazes quietly off-camera. Overhead, a caged industrial pendant lamp bathes the dark garage ceiling beams in rich pools of amber nocturnal glow. Hanging wrenches, weathered corrugated siding, and silent rubber tire stacks melt cleanly into deep cool shadows along both flanks. Along the bottom foreground, the compact rolling stool sits firmly beside gleaming dark metallic curves mirroring soft yellow light across the fuel tank. Warm amber tungsten glow contrasts dramatically with cool midnight garage steel in a candid vertical perspective with shallow depth of field.",
+    "promptProse": "Inside a quiet private garage at night, Amane leans beside her parked motorcycle with one knee-high boot planted on a metal service stand and one hand steadying the handlebar. Overhead work light glints off chrome parts and her flushed skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "private garage",
-      "late night",
+      "garage",
       "motorcycle",
-      "mechanic stool",
-      "perched seated",
-      "leaning on tank",
-      "hand on handlebar",
-      "relaxed arm",
-      "off-camera gaze",
-      "cage pendant lamp",
-      "dark rafters",
-      "fuel tank",
-      "amber highlights",
-      "corrugated siding",
-      "rubber tires",
-      "cool steel shadows",
-      "industrial calm",
-      "night workshop",
-      "mechanical curves",
+      "leaning",
+      "leg up",
+      "holding handlebar",
+      "heavy blush",
+      "teary eyes",
+      "parted lips",
+      "sweat",
+      "night",
+      "work light",
+      "full body",
       "shallow depth of field",
-      "candid vertical",
-      "soft bokeh",
-      "metallic texture",
-      "warm-cool contrast",
-      "quiet pause",
-      "tungsten glow",
-      "moody shadows",
-      "authentic garage",
-      "cinematic night"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -81,42 +64,14 @@
       "masturbation"
     ],
     "nsfwProse": "Her front-zip black leather riding bodysuit is unzipped wide to bare her breasts and waist, while her free hand slips down past the loosened leather between her thighs.",
-    "animaCaption": "A moody late-night vertical portrait captures her perched casually on a low steel workshop stool leaning gently against a heavy motorcycle. One hand rests securely along the wide handlebar while her serene head turns off-camera toward warm-lit mechanical contours. Above her, a caged industrial pendant lamp drops warm golden illumination across dark timber rafters and cool shadows. Gleaming dark metallic fuel tank curves and cool workshop steel anchor the lower frame under rich tungsten contrast and crisp shallow focus.",
+    "animaCaption": "Leaning against her parked motorcycle in the night garage with one booted foot propped on the service stand, she grips the handlebar with one hand while her other slips inside her unzipped black leather riding suit as her bare chest heaves. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "warm industrial cage pendant lamp glowing brightly beneath dark rafters",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "compact steel rolling mechanic stool positioned beside rubber tires",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "curved dark metallic motorcycle fuel tank gleaming with amber highlights",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

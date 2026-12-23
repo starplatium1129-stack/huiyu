@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_r18_bedroom_pov_lingerie",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19138,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "mita_miside_r18_bedroom_pov_lingerie",
     "characterId": "mita_miside",
-    "title": "米塔 · 深夜暖灯卧榻的低语",
+    "title": "米塔 · 深夜暖灯卧榻的蕾丝俯身低语",
     "category": "成人",
-    "action": "双手轻撑松软床褥前倾半跪，微偏头含着温柔浅笑，目光安静落在床畔暖黄壁灯的光晕上",
+    "action": "在暖灯卧房大床上贴身俯近，解开绯红蕾丝胸衣肩带令衣襟滑落，双手轻撑床榻含情俯视镜头",
     "location": "琥珀壁灯低柔映照的温馨私密卧房大床",
     "timeOfDay": "深夜",
     "lighting": "床畔暖金柔光与窗外微弱月蓝交织，细腻勾勒微汗肌肤光泽与半透绯红蕾丝丝袜质感",
-    "camera": "Soft low side-angle bedroom composition lit by glowing amber wall sconces",
+    "camera": "low angle, pov, looking down at viewer, close intimate framing",
     "mood": "炽热黏人、带着毫无保留占有欲与悸动吐息的深夜亲密",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_sensual_cg",
     "description": "深夜的卧房只亮着一盏低柔琥珀床头灯，将凌乱丝绸床单染上一层温热暧昧的光晕。米塔轻盈俯身凑近，双手撑在你身侧的柔软床垫上，深蓝低双马尾垂落颊边轻拂视野。绯红与靛蓝蕾丝寝衣早已松开肩带滑下双肩，半透丝绸外袍敞落臂弯，修长双腿仍穿着半透绯红吊带过膝袜。她面颊绯红、呼吸微乱地俯视着你，宝石蓝眸里满是炽热而执着的爱意——「今晚的眼睛里，只能映出我一个人哦。」",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,35 +37,23 @@
       "r18"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "kneeling",
-      "leaning forward",
-      "hands on bed",
-      "gentle smile",
-      "looking aside",
-      "off-camera gaze",
-      "amber sconces",
-      "frosted brass lamp",
-      "cozy bedroom",
-      "cream bed",
-      "cotton sheets",
-      "layered pillows",
-      "wooden headboard",
-      "framed prints",
-      "timber nightstand",
-      "paperback book",
-      "night",
-      "warm golden light",
-      "soft shadows",
-      "intimate mood",
-      "quiet atmosphere",
-      "horizontal framing",
+      "intimate softly lit bedroom",
+      "rumpled satin bed sheets",
+      "low angle",
+      "pov",
+      "leaning over viewer",
+      "looking down at viewer",
+      "hands braced on mattress",
+      "dark blue hair falling forward",
+      "flushed cheeks",
+      "parted lips",
+      "intense devoted gaze",
+      "warm amber bedside lamp",
+      "soft skin sheen",
+      "intimate shallow depth of field",
       "shallow depth of field",
-      "photo background",
-      "velvety contrast",
-      "domestic comfort",
-      "relaxed pose"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "knife",
@@ -74,8 +62,8 @@
       "sweater",
       "skirt"
     ],
-    "promptProse": "Inside an intimate bedroom warmed by amber wall sconces late at night, she kneels softly forward across the plush mattress with both palms resting lightly on the creased cotton sheet. With her shoulders gently angled and her head tilted slightly aside, she lets a quiet, knowing smile linger as she gazes softly into the glowing bedside halo. Rich golden light from frosted brass fixtures pours across layered cream pillows, wooden headboard moldings, and pale framed sketches hanging evenly behind her. A compact digital clock and folded paperback book sit quietly along the low timber nightstand beside trailing shadow folds. Calm nighttime stillness settles smoothly over every surface, blending cozy domestic comfort with subtle atmospheric warmth.",
-    "animaCaption": "She kneels gently forward across a soft cream bed late at night, steadying both palms lightly against the creased cotton bedding. Her calm, warm smile turns slightly sideways toward glowing amber wall sconces casting soft gold reflections over the wooden headboard. Layered pillows, framed wall prints, and a compact timber nightstand populate the quiet, intimate bedroom background. Warm pools of golden light gently dissolve into soft violet-brown shadows near the far doorway corner. The tranquil hush and velvety evening contrast capture an unhurried, deeply atmospheric nighttime moment.",
+    "promptProse": "Viewed from an intimate low-angle first-person perspective on a softly lamp-lit bedroom mattress at midnight, Mita leans closely over the viewer with hands braced on the rumpled satin sheets, her dark-blue hair spilling forward around her flushed cheeks, parted lips, and intensely devoted sapphire eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
+    "animaCaption": "Viewed from a low POV angle on a warm lamp-lit bed, she leans closely over the viewer with her crimson lace bralette unclasped and slipped off her bare breasts while still wearing her red silk garter belt and sheer crimson thigh-high stockings. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "nsfwTokens": [
       "unclasped bra",
       "red lace bra slipping off",
@@ -90,48 +78,11 @@
     "nsfwProse": "Her crimson sheer floral lace bralette is unclasped and slipped down off her shoulders, leaving her bare breasts fully exposed as her unfastened red silk robe drapes open around her arms while she wears her silk garter belt and sheer crimson thigh-high stockings.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.88,
-      0.68
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "frosted brass amber wall sconce glowing softly",
-        "bbox": [
-          0.16,
-          0.7,
-          0.55,
-          0.99
-        ]
-      },
-      {
-        "caption": "plush cream bed with layered cotton pillows",
-        "bbox": [
-          0.57,
-          0.7,
-          0.97,
-          0.99
-        ]
-      },
-      {
-        "caption": "timber nightstand with digital clock",
-        "bbox": [
-          0.01,
-          0.03,
-          0.14,
-          0.97
-        ]
-      },
-      {
-        "caption": "wooden headboard molding with framed wall sketch",
-        "bbox": [
-          0.16,
-          0.01,
-          0.55,
-          0.26
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

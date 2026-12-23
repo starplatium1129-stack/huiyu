@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "talulah_r18_snowfield_cabin_bed_intimacy",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1937,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "talulah_r18_snowfield_cabin_bed_intimacy",
     "characterId": "talulah_arknights",
@@ -12,13 +12,13 @@
     "description": "暴风雪呼啸的雪原避难木屋内，厚木大床上被褥凌乱。塔露拉不着一物侧卧在松软枕间，一手抱住被角遮在胸前，全身肌肤泛着运动后的健康微汗与绯红。她紧贴在你的胸膛前轻声喘息，龙角轻轻抵在你的颊边，在与世隔绝的静夜中享受最纯粹的彼此依偎。",
     "category": "成人",
     "location": "雪原猎人避难木屋厚重双人床",
-    "action": "侧卧于温暖厚枕与毛毯之间，双臂轻环靠枕，微合眼眸静享炉火暖意与窗外飞雪",
+    "action": "侧卧软枕相依，身躯微汗相贴，龙角轻碰颊侧，深情凝视",
     "mood": "极致依赖",
     "lighting": "床头一盏微弱煤油灯的温暖黄光与窗外冷蓝暴风雪",
     "timeOfDay": "深夜",
-    "camera": "竖屏微俯斜角抓拍，炉火暖光与窗外飞雪营造安宁纵深",
+    "camera": "intimate slightly high three-quarter bedside close angle in warm kerosene lamplight over tangled cabin quilt and frosty window, cowboy shot",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -36,40 +36,33 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "log cabin",
-      "bedroom",
-      "winter night",
-      "snowing",
+      "cabin bedroom",
+      "wooden bed",
+      "disheveled sheets",
+      "nude",
       "lying on side",
-      "hugging pillow",
-      "eyes closed",
-      "peaceful expression",
-      "looking away",
-      "heavy blankets",
-      "wool throw",
-      "timber bed",
-      "log beams",
-      "stone hearth",
-      "fireplace",
-      "embers",
-      "frosted window",
-      "falling snow",
-      "amber firelight",
-      "indigo night",
-      "rustic",
-      "cozy",
-      "candid",
+      "clutching pillow",
+      "bare shoulders",
+      "collarbone",
+      "glistening sweat",
+      "crimson blush",
+      "dragon horns touching viewer's cheek",
+      "dragon tail entwined in blankets",
+      "soft golden eyes",
+      "parted lips",
+      "cowboy shot",
+      "warm kerosene lamp glow",
+      "frosty window background",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field",
       "shallow depth of field",
-      "soft bokeh",
-      "warm glow",
       "blurred background",
       "photo background"
     ],
-    "promptProse": "She lies on her side nestled between thick wool blankets and plump pillows, wrapping both arms peacefully around a soft cushion with gently closed eyes while absorbing the warmth beside the snowy window. Overhead, dark notched log beams cross the low cabin ceiling bathed softly in dancing orange firelight. Quiet frost lines the timber pane corners where pale drifting snow falls steadily into deep indigo night. Beneath her resting arm, woven wool throws spill gently over the heavy timber bed frame beside a stone hearth glowing with embers. Warm crackling hearth amber contrasts cold winter blue outside in a vertical candid framing with shallow depth of field.",
-    "animaCaption": "She rests on her side among thick cabin blankets and fluffy pillows, hugging a soft cushion comfortably with eyes closed in calm relaxation. Heavy timber rafters cross the warm ceiling overhead washed gently in golden fireplace glow. Frost-trimmed windowpanes frame drifting winter snow opposite glowing stone embers along the cabin floor below. Warm crackling orange hearth light balances crisp indigo night snow across the rustic interior in a cozy vertical candid framing with shallow depth of field.",
+    "promptProse": "Captured from an intimate slightly high three-quarter perspective over the wooden cabin bed on a snowy night, nude Talulah lies close amid disheveled blankets with glistening flushed skin and parted lips as amber kerosene lamplight traces her dragon horns against the frosty window. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Captured from an intimate slightly high three-quarter angle beside the lamplit wooden cabin bed, nude Talulah lies tangled in heavy sheets with glistening flushed skin, resting her dragon horns gently against your cheek in warm kerosene light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -82,39 +75,12 @@
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "dark notched log ceiling beams bathed in orange firelight",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "stone hearth edge glowing warmly with low embers",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "heavy wool blanket folds draped over timber bed frame",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

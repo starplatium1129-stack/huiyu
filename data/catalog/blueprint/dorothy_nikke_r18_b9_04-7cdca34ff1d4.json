@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_r18_b9_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1740,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "dorothy_nikke_r18_b9_04",
-    "title": "寂静王座卧榻的羽落泪光",
+    "title": "桃乐丝 · 废弃王座被单上复仇天使的哭泣自持",
     "category": "私密自持",
     "characterId": "dorothy_nikke",
-    "description": "深夜空旷宏伟的废弃王座寝殿里，她斜倚在深色天鹅绒大床软枕间，低头望向散落床畔的洁白羽毛与微光。",
-    "location": "地表宏伟王座寝殿天鹅绒床榻",
-    "action": "斜倚在天鹅绒软枕之间，低头轻抚床面飘落的洁白羽毛，神情寂寥脆弱。",
+    "description": "孤立无援的复仇女神。桃乐丝浑身赤裸仰躺在破损的红色天鹅绒床单上，巨大的白翼无力散落在身旁。手指在湿热泥泞的下身深处狂乱抽弄，整个身体因为极度的高潮与心碎而剧烈痉挛，泪水彻底淹没了美丽的面庞——「指挥官……求求你……不要像方舟那样抛弃我……抱紧我……快抱紧我……哈啊……」",
+    "location": "地表王座寝宫·深夜",
+    "action": "仰卧天鹅绒大床全裸自抚抽送，白羽翼散落，长发凌乱泪流满面抽搐绝顶",
     "timeOfDay": "night",
-    "lighting": "高窗冷月照亮空旷石殿与散落羽翼，床边暖色灯盏投下孤寂金边。",
-    "camera": "竖幅微俯近景构图，沿床榻纵轴向下凝视人物倚枕抚羽的安静轮廓，虚化上方高挑帷幕与下方床褥暗影，凸显寂寥夜色",
-    "mood": "凄美、孤寂、破碎",
+    "lighting": "silver_moonlight",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,41 +30,28 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She reclines weakly against heaped plush pillows on a grand bed, bowing her head while her fingertips gently brush a single white feather resting on the dark bedspread beneath her. High above rises a vaulted carved canopy draped with heavy dark curtains catching faint silver moonlight. Down at the lower left edge sits a tarnished silver candelabrum resting steadily on the bedside table. Near the lower right corner rests a slender white feather lying motionless beside the carved bed frame. Cool moonlight filtering down contrasts with faint amber wax glow, captured in a candid vertical portrait frame with shallow depth of field.",
+    "promptProse": "She lies on the velvet bed with her wings spread beside her and one hand between her legs. Moonlight enters through the cracked skylights. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "reclining",
-      "leaning on pillows",
-      "head bowed",
-      "touching feather",
-      "melancholic expression",
-      "downcast gaze",
-      "off-camera gaze",
-      "plush pillows",
-      "white feather",
-      "bed canopy",
-      "heavy curtains",
-      "carved bed frame",
-      "silver candelabrum",
-      "nightstand",
-      "grand bedchamber",
-      "night",
+      "ruined bedroom",
+      "red velvet bed",
+      "nude",
+      "white wings",
+      "lying",
+      "on back",
+      "masturbation",
+      "crying",
       "moonlight",
-      "faint candlelight",
-      "cool blue light",
-      "warm glow",
-      "quiet atmosphere",
-      "candid angle",
+      "spread wings",
+      "hair spread out",
+      "hand between legs",
+      "skylight",
+      "medium shot",
       "shallow depth of field",
-      "soft bokeh",
-      "ornate interior"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -80,41 +67,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She leans back softly among tall plush pillows, head bowed as her fingertips stroke a stray white feather lying flat on the dark mattress cover. Above her stretches a grand carved canopy framed by heavy night drapes dusted in silver moonlight. Below on the left stands a silver candelabrum on a dark nightstand, while on the right another delicate white feather rests beside the gilded bed rail. Cool lunar blue meets faint candle warmth in this vertical candid frame with shallow depth of field.",
+    "animaCaption": "Her wings lie spread beside her on the velvet bed beneath the cracked skylights. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "carved bed canopy draped with heavy midnight curtains",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "tarnished silver candelabrum resting on dark nightstand",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "single white feather lying across dark bedspread",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

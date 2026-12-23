@@ -1,59 +1,47 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_intimate_holiday_onsen_steam",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2039,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "characterId": "shirai_kuroko",
     "outfitId": "winter_cape",
     "id": "shirai_kuroko_intimate_holiday_onsen_steam",
-    "title": "白井黑子 · 温泉旅馆水汽中的静谧回望",
+    "title": "白井黑子 · 温泉旅馆水汽中的娇羞回眸",
     "category": "私密温存",
     "description": "学园都市近郊的传统温泉旅馆内，热腾腾的桧木风吕升腾起迷离的白雾。黑子浸润在温润的泉水之中，平时一丝不苟的双马尾此刻被毛巾高高束起。水汽氤氲中她回过头，平日里威严从容的脸上尽是少女情窦初开的羞红，低声娇嗔对方不要一直盯着看。",
-    "recommendedSize": "1024x1536",
-    "location": "木质雪松传统露天温泉池畔，水雾氤氲",
-    "action": "屈膝靠坐在温泉池边的平滑青石台阶上，双手轻撩温热泉水，耳尖泛红地回过头望向缭绕热雾中的竹林夜色",
+    "recommendedSize": "832x1216",
+    "location": "traditional cedar wood hot spring",
+    "action": "水汽氤氲中她回过头，平日里威严从容的脸上尽是少女情窦初开的羞红，低声娇嗔对方不要一直盯着看",
     "timeOfDay": "night",
     "lighting": "steamy wooden lanterns glowing softly",
-    "camera": "低机位贴近水面竖屏抓拍，穿过袅袅蒸汽望向雪松隔屏与纸灯",
+    "camera": "three quarter view, medium shot",
     "mood": "温存与动情",
-    "promptProse": "She rests seated on a submerged smooth stone step at the edge of the steaming outdoor bath, gently scooping warm mineral ripples with both hands while glancing backward with a faint blush toward shadowy bamboo off-camera. High above rise tall slatted cedar privacy screens silhouetted neatly against dark swaying night bamboo groves. In the lower left glows a warm rustic paper lantern diffusing golden halos across curling pearly mist. Across the lower right ripple dark jade-green hot spring waters shimmering cleanly with scattered amber lantern reflections. Rich golden lantern light contrasts beautifully against cool bamboo night blue in a vertical candid angle using shallow depth of field.",
+    "promptProse": "Soaking nude up to her collarbone inside a traditional cedar-wood hot spring bath filled with drifting white steam at night, Kuroko wears a folded white bath towel pinned atop her head. Turning back over her glistening bare shoulder toward the viewer, she breaks from her usual stern poise into a flustered pout and deep crimson blush. Soft amber glow from wooden bathhouse lanterns shimmers across the rippling water and mist. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "scooping water",
+      "onsen",
+      "hot spring",
+      "in water",
+      "towel on head",
       "looking back",
-      "slight blush",
-      "outdoor hot spring",
-      "stone step",
-      "rising steam",
-      "cedar privacy screen",
-      "night bamboo",
-      "rustic paper lantern",
-      "jade mineral water",
-      "rippling reflections",
-      "amber halo",
-      "cool night blue",
-      "traditional inn",
-      "quiet evening",
-      "peaceful mood",
-      "wet stone texture",
-      "vertical composition",
-      "low candid angle",
+      "pout",
+      "heavy blush",
+      "steam",
+      "wood",
+      "lantern",
+      "indoors",
+      "night",
+      "warm lighting",
+      "three quarter view",
+      "medium shot",
       "shallow depth of field",
-      "foreground blur",
-      "photo background",
       "blurred background",
-      "ambient light",
-      "natural grain",
-      "serene vibe",
-      "high detail"
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Resting on a smooth stone step beside a steaming outdoor hot spring, she gently stirs warm ripples while looking back softly toward shadowed night bamboo. Slatted cedar privacy screens stand tall overhead against dark swaying leaves. A glowing rustic lantern anchors the lower left next to dark jade mineral water shimmering with soft golden reflections. Amber lantern warmth balances cool night air inside a tranquil vertical candid perspective rendered with shallow focus across the natural vertical frame.",
+    "animaCaption": "Soaking nude in a steaming cedar hot spring with a folded towel atop her head, Kuroko glances back over her wet bare shoulder with a deeply flustered blush and pout. Warm wooden bathhouse lanterns glow softly through the rising mist. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -71,39 +59,23 @@
     ],
     "nsfwProse": "She soaks nude up to her shoulders in the steaming cedar hot spring bath, a folded white bath towel balanced on her head while warm water and mist veil her lower body.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "tall slatted cedar screens silhouetted against dark swaying night bamboo",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
         "caption": "a rustic paper lantern diffusing warm golden light through white mist",
         "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "dark jade-green hot spring ripples catching flickering amber reflections",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

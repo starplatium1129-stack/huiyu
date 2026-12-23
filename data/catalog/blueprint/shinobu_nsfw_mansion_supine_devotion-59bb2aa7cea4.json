@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shinobu_nsfw_mansion_supine_devotion",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1458,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "安静仰靠在柔软的棉褥与低枕上，轻偏过头凝望纸拉门上柔和晃动的月下树影",
+    "action": "仰卧榻榻米双腿轻微分开自抚，渐变发丝散落，紫瞳含泪不再伪装微笑",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略高角度斜侧竖屏抓拍，呈现克制幽静的寝室层次与纸窗花影",
+    "camera": "vertical POV, supine, touching own body, futon bedding, lantern glow, emotional tears",
     "category": "成人私密",
     "characterId": "kochou_shinobu",
     "coverageTags": [
@@ -17,49 +17,30 @@
       "sensual_solo",
       "special_nsfw"
     ],
-    "description": "静谧微凉的蝶屋敷深夜寝室内，她安静地侧靠在宽大软垫与榻榻米床褥上，目光轻垂向庭院纸窗上晃动的紫藤花影。",
+    "description": "永远微笑的虫柱，在床上第一次收起了笑容。忍仰卧在大床上，黑紫渐变发丝散开，紫瞳湿润地仰视着你。没有了平日公式化的假笑，泪从眼角滑落，喉咙里溢出最真实的声音——「哈啊……呐、你知道吗……只有在你面前……我才、才不用一直笑……」",
     "id": "shinobu_nsfw_mansion_supine_devotion",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "庭院清冷月色穿过半透纸拉门洒落银白微光，与室内角落暖黄夜灯形成静谧反差",
-    "location": "深夜静谧的蝶屋敷传统寝室与榻榻米",
-    "mood": "静谧、微凉且卸下防备后流露真实柔软的深夜",
+    "lighting": "纸灯笼暖光在肌肤上流淌",
+    "location": "蝶屋敷寝室大床",
+    "mood": "卸下微笑、真心沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines calmly on her back atop plush cotton futon bedding with her head resting sideways on a low pillow, directing her serene tranquil gaze toward swaying leafy shadows on paper doors off-camera. Above her glow clean lattice shoji sliding screens illuminated quietly by pale silver moonlight outside. In the lower left rests a smooth small ceramic teacup placed neatly atop a dark wooden coaster tray. Across the lower right ripple crisp pale lavender-tinted cotton quilt folds spreading neatly over woven straw tatami. Hushed nocturnal moonlight blends smoothly with delicate warm indoor stillness in a vertical candid angle using shallow depth of field.",
+    "promptProse": "Shinobu touches herself while lying on the futon, her usual smile absent as loose black-purple hair spreads beneath warm lantern light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "resting on pillow",
-      "looking sideways",
-      "calm expression",
-      "traditional bedroom",
-      "japanese futon",
-      "shoji sliding doors",
-      "leafy shadows",
-      "silver moonlight",
-      "wooden lattice",
-      "ceramic teacup",
-      "coaster tray",
-      "woven tatami",
-      "lavender cotton quilt",
-      "quiet night",
-      "peaceful stillness",
-      "cool moonbeams",
-      "soft ambient warmth",
-      "vertical composition",
-      "high candid angle",
+      "on back",
+      "loose hair",
+      "crying",
+      "futon",
+      "lantern",
+      "japanese room",
+      "masturbation",
+      "from above",
       "shallow depth of field",
-      "soft bokeh",
-      "photo background",
       "blurred background",
-      "natural grain",
-      "gentle shadows",
-      "classic japan",
-      "high detail"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -72,46 +53,19 @@
       "tears"
     ],
     "timeOfDay": "深夜",
-    "title": "蝴蝶忍 · 蝶屋寝室的深夜心语",
+    "title": "蝴蝶忍 · 蝶屋寝室的真话夜",
     "nsfwTokens": [
       "hand between legs",
       "topless"
     ],
-    "animaCaption": "Resting peacefully on her back across soft cotton futon bedding, she turns her head quietly toward delicate moonlit tree shadows moving slowly across paper doors. Pale silver moonlight glows softly through clean lattice shoji panes high overhead. A small ceramic teacup sits on the lower left beside crisp lavender-tinted quilt folds atop woven tatami. Cool nocturnal moonbeams balance gentle hushed warmth inside a serene vertical candid perspective using shallow depth of field across the natural vertical frame.",
+    "animaCaption": "From above, she lies on her back and her loose hair spreads across the futon beneath the lantern as tears gather without her usual smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "lattice shoji sliding doors illuminated softly by pale silver moonlight",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a smooth small ceramic teacup resting atop a dark wooden coaster",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "crisp pale lavender cotton quilt folds over woven rush tatami",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

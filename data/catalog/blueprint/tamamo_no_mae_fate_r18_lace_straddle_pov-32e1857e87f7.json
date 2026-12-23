@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_r18_lace_straddle_pov",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19129,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_r18_lace_straddle_pov",
     "characterId": "tamamo_no_mae_fate",
-    "title": "玉藻前 · 暖灯卧房的绒榻静倚",
+    "title": "玉藻前 · 绯纱解扣与吊带丝袜的良妻跨坐",
     "category": "成人",
-    "action": "优雅跪坐在柔软宽大的床榻中央，双手轻按软枕前倾身姿，狐耳微微前倾，温柔含笑垂眸望向床头暖灯与花瓶",
-    "location": "暖色壁灯映照的和洋折衷私密卧房宽大床榻",
+    "action": "在柔暖床榻上俯身跨坐靠近，绯红纱袍敞开、白色蕾丝肩带滑落，双手轻撑床面深情俯视",
+    "location": "暖色壁灯映照的和洋折衷私密卧房大床",
     "timeOfDay": "深夜",
     "lighting": "暖琥珀床头灯勾勒柔润肌肤、微汗锁骨与半透象牙白丝袜光泽，深暖阴影凸显贴近感",
-    "camera": "soft low oblique angle across layered plush bedding toward the glowing amber wall sconce and antique wooden headboard",
+    "camera": "low angle, pov, looking down at viewer, intimate warm shadows",
     "mood": "热情主动、带着良妻占有欲与娇媚喘息的近距离拥吻前奏",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_sensual_cg",
     "description": "柔和的琥珀床头灯将整张大床浸在令人微醺的暖意里。玉藻前轻盈地跨坐俯身凑近，双手撑在你肩侧的丝绸床褥上，半透绯红真丝纱袍早已松散敞开滑落臂弯，象牙白蕾丝胸衣解开搭扣褪下，修长双腿间仍套着点缀红蝴蝶结的半透白丝吊带过膝袜。蜜桃樱粉长发垂落脸侧轻扫你的视野，她双颊滚烫、狐耳微垂，俯视着你轻声呢喃——「今晚的旦那様，从头到脚都只属于小玉一个人哦♡」",
     "outfitId": "fox_silk_negligee",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,41 +37,28 @@
       "r18"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "kneeling on bed",
-      "hands on mattress",
-      "leaning forward",
-      "animal ears",
-      "gentle smile",
-      "affectionate expression",
-      "looking sideways",
-      "night",
-      "eclectic bedroom",
-      "plush bed",
-      "layered bedding",
-      "dark wood headboard",
-      "folding screen",
-      "brass wall sconce",
-      "camellia vase",
-      "warm amber light",
-      "tungsten glow",
-      "velvet shadows",
-      "intimate calm",
-      "low oblique angle",
-      "soft focus background",
-      "cozy sanctuary",
-      "rich textures",
-      "warm palette",
-      "peaceful atmosphere"
+      "low angle",
+      "pov",
+      "looking down at viewer",
+      "leaning over on soft bed",
+      "hands braced on sheets beside viewer",
+      "long pink hair falling forward",
+      "flushed cheeks",
+      "parted lips",
+      "passionate affectionate gaze",
+      "warm amber bedside lamp glow",
+      "intimate modern Japanese bedroom",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "straw hat",
       "bikini",
       "armor"
     ],
-    "promptProse": "She kneels comfortably upon thick plush bedding inside an eclectic Japanese-Western bedroom illuminated by warm wall sconces late at night. Both hands rest lightly on the soft mattress ahead of her as her posture inclines gracefully forward with attentive warmth. Her ears perk delicately while she turns her head in a soft three-quarter angle, offering a tender, affectionate smile toward the glowing bedside lamp. A carved dark wood headboard, folded screens with subtle gold leaf, and a small glass vase holding camellias anchor the refined room. Amber tungsten glow caresses her hair and the textured quilts, keeping the distant paneled corners draped in quiet, velvet shadow.",
-    "animaCaption": "Late at night inside a warmly lit eclectic bedroom, she kneels gracefully on a wide plush bed with both hands resting softly on the quilt. Leaning forward with attentive poise, she angles her face slightly sideways with a warm, devoted smile toward the glowing sconce. Soft amber light from a brass wall fixture grazes her hair and highlights her perked ears. A dark wooden headboard, a gold-accented folding screen, and a small camellia vase frame the quiet sanctuary. Gentle evening shadows deepen the room edges and preserve an intimate, calm mood.",
+    "promptProse": "Viewed from a low-angle first-person perspective on a warmly lit bedroom mattress, Tamamo-no-Mae leans closely over the viewer with hands braced on the rumpled sheets, long peach-pink hair tumbling forward around her flushed face and passionate, devoted amber eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Seen from a low POV angle on a warmly lit bed, she straddles and leans over the viewer with her sheer crimson robe hanging open and her ivory lace bralette unclasped off her bare breasts while still wearing sheer white thigh-high stockings with red ribbon garters. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "sheer red silk robe open",
       "unclasped bra",
@@ -87,39 +74,11 @@
     "nsfwProse": "Her sheer crimson silk dressing robe hangs wide open off her arms and her ivory floral lace bralette is unclasped and slipped down off her bare breasts, while she still wears her red-ribbon garter belt and sheer ivory thigh-high stockings.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.86,
-      0.7
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "wide plush bed with soft pillows",
-        "bbox": [
-          0.57,
-          0.01,
-          0.97,
-          0.28
-        ]
-      },
-      {
-        "caption": "glowing brass wall sconce",
-        "bbox": [
-          0.16,
-          0.72,
-          0.55,
-          0.99
-        ]
-      },
-      {
-        "caption": "glass vase with camellias beside folding screen",
-        "bbox": [
-          0.16,
-          0.01,
-          0.55,
-          0.28
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

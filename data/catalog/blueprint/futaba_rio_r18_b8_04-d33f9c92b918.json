@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_r18_b8_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 71,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "futaba_rio_r18_b8_04",
     "title": "双叶理央 · 深夜卧室休息",
     "category": "日常休息",
     "characterId": "futaba_rio",
     "description": "成年理央独自在凌乱的床上休息，床单盖住身体，松开的马尾散在枕边，眼镜放在一旁。她眼中仍有泪光，暖色台灯照着安静的房间。",
-    "location": "深夜柔暗灯光下的整洁卧室床榻",
-    "action": "静静仰卧在松软床垫与轻薄被褥间休息，微偏着头凝望床头暖光与安静的木质床头柜",
+    "location": "理央卧室·深夜",
+    "action": "仰卧休息，床单盖住身体，眼镜放在枕旁",
     "timeOfDay": "night",
     "lighting": "warm desk lamp",
-    "camera": "竖构图床侧俯拍中近景，柔焦浅景深虚化床头暗墙与暖灯柔晕，营造安稳静谧夜感",
+    "camera": "high angle, medium shot",
     "mood": "独处与安静休息",
     "sceneTags": [
       "adult",
@@ -27,41 +27,28 @@
       "night",
       "lamplight"
     ],
-    "promptProse": "She lies peacefully supine across the soft mattress, turning her head slightly toward one side to gaze quietly at the soft amber glow of the bedside lamp without straining. Above her, a smooth matte dark headboard rises gently against a calm plaster wall bathed in soft shadows. On the bottom left, crisply folded cotton duvet layers drape neatly across the lower corner of the mattress. On the bottom right, a minimalist wooden nightstand supports a small shaded reading lamp glowing dimly. Warm amber lamplight contrasts gently with cool slate midnight tones from a vertical candid angle with shallow depth of field.",
+    "promptProse": "Lying quietly on her back across her rumpled bed at night with her glasses resting beside the pillow, Rio Futaba stays unclothed beneath a pure white linen sheet draped loosely below her bare shoulders and collarbone. Her loosened hair spreads across the pillow in the gentle glow of a warm bedside desk lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lying down",
+      "lying",
+      "on back",
       "on bed",
-      "supine",
-      "head turned",
-      "looking away",
-      "restful",
-      "calm expression",
-      "night",
-      "late night",
+      "pillow",
+      "no glasses",
+      "glasses on bed",
+      "loose hair",
+      "teary eyes",
       "bedroom",
-      "matte headboard",
-      "cotton duvet",
-      "soft pillow",
-      "wooden nightstand",
-      "bedside lamp",
-      "amber glow",
-      "cool indigo",
-      "minimalist room",
-      "dim lighting",
-      "peaceful silence",
-      "vertical composition",
-      "candid angle",
+      "desk lamp",
+      "warm lighting",
+      "night",
+      "high angle",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft shadows",
-      "fine grain",
-      "cozy"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "",
@@ -82,42 +69,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "A restful vertical composition finds her lying comfortably on a neat soft bed, head turned gently sideways toward a glowing bedside lamp in quiet late-night stillness. A clean matte headboard spans the upper edge beneath shaded bedroom plaster. At the bottom margin, smoothly folded light cotton bedding occupies the left while a minimalist wooden nightstand with a warm lamp occupies the right. Warm tungsten light balances cool midnight indigo shadows, captured with a candid vertical angle and softly blurred background.",
+    "animaCaption": "Lying on her back across rumpled bedding with her glasses set beside the pillow and her hair fanned loose, she rests nude beneath a white linen sheet slipping across her bare collarbone with glistening eyes. A quiet warm desk lamp softens the dark bedroom. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "smooth matte headboard against shaded wall",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "neatly folded cotton duvet corner edge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "minimalist wooden nightstand holding dim lamp",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

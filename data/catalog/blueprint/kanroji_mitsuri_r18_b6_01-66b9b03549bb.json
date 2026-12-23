@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_r18_b6_01",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 1468,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "安静坐在露天温泉池畔平滑的青灰石阶上，双手轻交叠在身旁石面微微前倾，微笑垂眸看水中漂浮樱瓣",
+    "action": "跨坐腰间开胸队服大敞露巨乳，粉绿麻花辫摇晃，双颊红霞眼含春水主动颠簸",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "竖屏平视偏侧抓拍，热雾与夜樱花瓣柔化浅景深",
+    "camera": "from below, pov, medium shot",
     "category": "主控骑乘",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -17,12 +17,12 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "description": "夜晚幽静的露天温泉热雾缭绕，山樱花瓣漂浮在温热泉水表面，她安静坐在池边青石上轻拨水面，柔和灯光与夜色相映出温暖氛围。",
+    "description": "八倍常人肌肉密度的恋柱大人。蜜璃跨坐在你的腰间，那件标志性的前胸完全敞开的鬼杀队服被推到两旁，无与伦比的宏伟巨乳在温泉水光下晃出惊人的乳浪。粉绿渐变的粗大麻花辫扫过你的胸口，双颊带着天然的红晕，主动摇晃着丰腴的腰身——「啊呜……心跳跳得好快……感觉整个人……都要被融化在里面了啦！」",
     "id": "kanroji_mitsuri_r18_b6_01",
     "kreaStyleHint": "",
-    "lighting": "池畔竹灯与石灯笼散发出柔和暖橘光晕，穿透浓密白雾与深蓝夜空交织出梦幻层次",
-    "location": "石灯微亮的露天竹篱温泉",
-    "mood": "温润治愈、夜色温泉的柔美安宁",
+    "lighting": "liquid_reflection_lighting",
+    "location": "刀匠村私人露天温泉·夜",
+    "mood": "主动亲密与失神",
     "negativeTokens": [],
     "nsfwProse": "Her open-front black uniform jacket and white collar are parted wide to either side, leaving her full breasts completely exposed as she moves in a cowgirl position.",
     "nsfwTokens": [
@@ -35,45 +35,32 @@
       "cowgirl position"
     ],
     "outfitId": "demon_slayer_uniform",
-    "promptProse": "She sits serenely atop a smooth slate stone step along the warm bath rim, folding both hands gently beside her as she leans slightly forward smiling down at floating blossoms. High above, arching cherry branches burst with soft pale petals faintly lit against the deep midnight indigo sky. At the lower left, a mossy granite garden lantern glows warmly through thick ribbons of drifting bath steam. At the lower right, delicate pink sakura petals glide peacefully across glassy warm ripples expanding softly outward. Warm amber lantern glow softens cool misty night blue in a gentle vertical candid perspective with shallow depth of field.",
+    "promptProse": "Seen from a low first-person angle at the private outdoor hot spring, Mitsuri rides astride her partner's lap beneath shifting reflections of water and rising steam. Her face glows with an affectionate, tearful smile as her heavy braids brush forward. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "sitting",
-      "leaning forward",
-      "smiling",
-      "gentle",
+      "1boy",
+      "hetero",
+      "pov",
+      "from below",
+      "medium shot",
+      "straddling",
       "looking down",
-      "outdoor",
+      "teary smile",
+      "heavy blush",
       "hot spring",
-      "onsen",
-      "night",
       "steam",
-      "mist",
-      "cherry blossoms",
-      "night sakura",
-      "indigo sky",
-      "stone lantern",
-      "granite lantern",
-      "bamboo fence",
-      "slate stones",
-      "floating petals",
-      "warm water",
-      "ripples",
-      "warm amber",
-      "cool blue",
+      "water reflection",
+      "warm lantern light",
+      "night",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -84,43 +71,15 @@
       "large_breasts"
     ],
     "timeOfDay": "night",
-    "title": "甘露寺蜜璃 · 温泉雾霭的夜樱微暖",
-    "animaCaption": "She perches gently on smooth damp stones along an outdoor hot spring rim at night, resting her hands calmly nearby while smiling softly downward at drifting cherry petals. Lush blooming night sakura branches arch gracefully high overhead beneath deep dark midnight sky. A glowing granite stone lantern peeks through mist at bottom left beside petal-strewn warm water on the right. Golden lantern warmth balances cool misty blue air in a tranquil vertical candid framing with shallow depth of field.",
+    "title": "甘露寺蜜璃 · 刀匠村露天温泉大号开胸队服主控跨坐",
+    "animaCaption": "Riding astride her partner in cowgirl position at the steaming hot spring, she parts her black jacket wide off her bare breasts and smiles down tearfully. Warm lantern light and water reflections shimmer in the night. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "lush night cherry blossom branches arching brightly against dark sky",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a weathered granite garden lantern glowing softly through rising steam",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "floating pale pink sakura petals drifting across warm rippling water",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

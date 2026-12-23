@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "megumi_nsfw_bed_supine_devotion",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 1450,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "megumi_nsfw_bed_supine_devotion",
-    "title": "合宿旅馆的深夜柔光",
+    "title": "加藤惠 · 创作合宿被单深处的柔情真心",
     "category": "私密自持",
     "characterId": "katou_megumi",
-    "description": "深夜合宿旅馆房间寂静安详，暖色纸灯低照榻榻米与纯白被褥，她侧倚在松软枕畔，安静望着窗帘缝隙间漏入的微弱月光。",
-    "location": "深夜暖灯低照的安静合宿旅馆客房",
-    "action": "侧卧在柔软的旅馆被褥边缘，指尖轻搭枕畔，偏头望向窗纱透出的安静夜色。",
+    "description": "同人社团截稿后的静谧房间。惠仰卧在白色床单上，解开束缚的长发披散如云。双腿微屈轻分，指尖陷在床单与大腿根部，棕瞳含水凝视着你——「脚本里的女主角终于完成了……那、那个原型……今晚全部属于你哦。」",
+    "location": "合宿旅馆·深夜",
+    "action": "仰卧床单双腿微屈展开自抚，长发铺散，动情含泪微张唇瓣",
     "timeOfDay": "深夜",
-    "lighting": "床头和纸灯笼发出温和柔黄光线，映出被褥柔和褶皱与淡淡冷青窗影",
-    "camera": "竖屏平视微斜抓拍，借矮桌茶具与屏风边缘打造静谧克制的旅馆夜间氛围，浅景深。",
-    "mood": "安静、坦诚、温和淡然却触动人心的深夜余韵",
+    "lighting": "柔和暖光与唯美阴影交错",
+    "camera": "medium shot, full-body shot, first-person view, from above",
+    "mood": "唯美动情、私密深情",
     "sceneTags": [
       "indoors",
       "bedroom",
@@ -25,42 +25,34 @@
       "warm_lighting",
       "medium_shot"
     ],
-    "promptProse": "She rests softly on her side near the folded edge of a pale inn quilt, letting her fingertips brush lightly beside the plump pillow while turning her calm gaze toward muted night blue filtering past the window gauze. High above, clean acoustic plaster ceiling slats hold a dim warm pendant globe casting soft rounded shadows across neutral walls. Along the lower left corner, a low varnished wooden table displays an empty ceramic teacup beside a quiet linen coaster. At the lower right margin, crisp white cotton bedding creases softly against the edge of a folding paper room divider. Gentle amber pendant light contrasts quietly with cool navy curtain shadows in a vertical candid angle with serene shallow depth of field.",
+    "promptProse": "Adult Megumi lies back on the lodge futon with her long brown hair loose across the bedding after finishing the game deadline, resting her fingers between her thighs as she looks toward the viewer. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwProse": "",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
+      "medium shot",
+      "indoors",
+      "bedroom",
+      "bed",
+      "night",
+      "warm lighting",
+      "hair down",
+      "nude",
+      "on back",
+      "spread legs",
+      "hand between legs",
+      "futon",
+      "tatami",
+      "adult",
+      "lying back",
+      "loose hair",
+      "looking at viewer",
+      "moonlight",
+      "soft lighting",
       "shallow depth of field",
-      "quiet inn room",
-      "soft bedding",
-      "plump pillow",
-      "window gauze",
-      "pendant globe",
-      "neutral walls",
-      "low wood table",
-      "ceramic teacup",
-      "linen coaster",
-      "folding screen",
-      "navy night",
-      "side resting",
-      "touching pillow",
-      "off camera gaze",
-      "candid framing",
-      "amber lamp",
-      "cool shadows",
-      "still evening",
-      "soft bokeh",
-      "minimalist inn",
-      "cotton folds",
-      "calm solitude",
-      "hushed atmosphere",
-      "peaceful night",
-      "gentle warmth",
-      "serene mood"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -74,41 +66,14 @@
       "nipples",
       "pussy"
     ],
-    "animaCaption": "Resting on her side along the edge of soft inn bedding, she touches her pillow lightly while gazing toward quiet blue night window gauze. Warm dim pendant light hangs overhead across neat neutral plaster walls and subtle timber trim. A small ceramic teacup waits silently atop a low dark table on the lower left. Crisp white duvet folds touch the base of a wooden folding screen on the right. Mellow golden lamp glow softens cool midnight blue in a hushed vertical composition.",
+    "animaCaption": "Lying on her back with her legs parted, her hair spreads across the futon as she looks toward the viewer. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "dim glowing warm pendant globe hanging near neutral plaster ceiling",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "low dark wooden table holding a quiet ceramic teacup",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "folded white cotton quilt resting beside wooden screen base",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_r18_mon3tr_guard",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 535,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "侧卧在整洁微皱的浅色床沿，单手支着脸颊，指尖轻点柔软床单，静静注视窗外沉暗的夜色轮廓",
+    "action": "侧卧床沿，指尖轻点床单",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏低角度斜侧抓拍，借窗外冷夜微光勾勒静谧轮廓",
+    "camera": "from above, from side, medium shot",
     "category": "成人",
     "characterId": "kaltsit_arknights",
     "description": "私密卧室宽大的床榻上，赤裸侧卧在床沿的凯尔希指尖轻点着被单，身侧微缩休眠的 Mon3tr 化作温和的荧光护卫在床前。她眼中泛起一丝柔情——「今夜这间屋子被严密隔离，不会有任何公务与警报打扰……把你的全部思绪，都交给我吧。」",
     "id": "kaltsit_arknights_r18_mon3tr_guard",
     "kreaStyleHint": "",
     "lighting": "窗侧月光照亮白床单，床脚护卫的绿色微光反射到地板与木床边",
-    "location": "深夜仅余微弱床头光的罗德岛办公室休息间",
+    "location": "罗德岛·凯尔希办公室休息间",
     "mood": "静谧亲密",
     "negativeTokens": [],
     "nsfwProse": "Completely nude on her side at the edge of the bed, her bare breasts, waist, and hip rest against the pale white sheet in cool moonlight.",
@@ -28,40 +28,27 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She lies gracefully along her side near the tidy bed edge, propping her cheek quietly on one hand while tapping her other fingertips gently on the sheet as she gazes out into the dark horizon. Above her, a crisp rectangular window frames faint industrial skyline silhouettes resting under muted charcoal clouds. At the lower left, clean pale cotton bedding holds gentle sculptural folds catching cool blue midnight light. At the lower right, a minimalist matte black sconce glows softly with faint amber warmth against the shadowed wall. Cool nocturnal blue window light balances restrained warm bedside shadows in a hushed vertical candid perspective with shallow depth of field.",
+    "promptProse": "In the private room behind the Rhodes Island office, Kal'tsit lies unclothed on her side at the edge of the bed and taps the pale sheet with her fingertips. Just below the bed frame the miniature Mon3tr sleeps near her hand, curled in on several small hooked limbs under its angular black crystalline shell. Its green light glances off the floor and the lower wood of the bed. Moonlight from the window makes the folds of the sheet and the drawn curtain cool blue. Use a slight downward angle from the side with the mattress edge as a clear divider between Kal'tsit and the little guard on the floor. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "lying",
       "on side",
-      "resting chin",
-      "looking away",
-      "calm",
-      "contemplative",
-      "indoor",
-      "rest room",
-      "bed edge",
-      "night",
-      "late night",
-      "rectangular window",
-      "skyline",
-      "pale sheets",
-      "cotton bedding",
-      "wall sconce",
-      "amber glow",
-      "cool blue",
-      "minimalist",
-      "quiet",
-      "nocturnal",
-      "soft shadow",
+      "bed",
+      "bed sheet",
+      "hand on bed",
+      "creature",
+      "monster",
+      "glowing",
+      "floor",
+      "window",
+      "moonlight",
       "dark room",
+      "from above",
+      "medium shot",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -75,42 +62,25 @@
     "characterTokens": [
       "mon3tr (summon) (arknights)"
     ],
-    "animaCaption": "She rests on her side along a quiet office cot late at night, supporting her cheek softly while watching dark skyline outlines beyond the windowpane. A tall rectangular night window quietly anchors the shadowed upper wall in faint silver gloom. Softly rumpled pale cotton sheets fill bottom left beside a dim amber wall sconce on the right. Cool steel night hues offset restrained bedside warmth in a serene vertical candid angle with shallow depth of field.",
+    "animaCaption": "Lying completely nude on her side at the mattress edge, Kal'tsit taps the pale white sheet with her fingertips in cool window moonlight. On the floor just below her hand, the miniature dormant Mon3tr curls its hooked limbs beneath its dark crystalline shell with a faint green glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "a tall rectangular night window revealing faint dark steel skyline",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "crisp pale gray cotton sheets creased softly along her fingertips",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "a minimal black reading sconce casting restrained warm amber edges",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": []
   }
 }

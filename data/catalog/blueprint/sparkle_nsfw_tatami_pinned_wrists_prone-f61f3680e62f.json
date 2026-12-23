@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "sparkle_nsfw_tatami_pinned_wrists_prone",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1054,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "sparkle_nsfw_tatami_pinned_wrists_prone",
-    "title": "花火 · 月夜茶室榻榻米侧卧静谧",
+    "title": "花火 · 榻榻米和风短裙半褪的更衣自抚",
     "category": "私密承载",
     "characterId": "sparkle_hsr",
     "description": "和风茶室的草席上，花火的和风短裙系带松脱，短裙被撩起堆在腰间。她双膝跪地俯身趴在榻榻米上弓起柔美曲线，单手探入裙底拉开内裤边缘自抚湿润的花瓣。小脸半埋在手臂弯里侧头回眸，耳根红透，眼角挂着羞耻的泪珠却还在嘴硬——「唔……笨蛋……看什么看啦……身体自己变得好奇怪……」",
-    "location": "深夜月光洒入的幽静和风茶室软席榻榻米",
-    "action": "侧卧于榻榻米软席之上，一肘支撑在席面，另一只手轻抵木质矮几边缘，偏头望向推拉门外",
+    "location": "幽静和风茶室铺满软席的榻榻米中央",
+    "action": "一手和前臂支撑在榻榻米上，另一手留在撩起的裙边，侧头回望。",
     "timeOfDay": "深夜月光",
     "lighting": "障子门外洒进来的银白月光照亮雪白翘臀",
-    "camera": "低机位宽幅横构图，柔焦前景与深浅景深分层，冷暖月灯对比",
+    "camera": "three-quarter rear view, cowboy shot",
     "mood": "嘴硬破防、唯美自抚",
     "sceneTags": [
       "tatami",
@@ -31,38 +31,21 @@
       "looking_back",
       "horizontal_shot"
     ],
-    "promptProse": "She reclines diagonally across woven reed mats, supporting her upper torso on one forearm while her opposite palm rests lightly against the edge of a low lacquered tea table, turning her head toward the side. Cool silvery moonlight pours through translucent shoji paper lattices, casting geometric bands across the pale golden rush weave and polished cypress floor borders. Behind her sits a recessed tokonoma alcove holding a ceramic tea caddy beside an unpainted wooden scroll dowel and folded cotton cushion. A dark cedar pillar divides the dim hallway from the quiet tea room, where delicate wood grain catches the faint sheen of night air. Warm amber lantern glow contrasts against cool blue lunar spill in candid wide horizontal framing with shallow depth of field.",
+    "promptProse": "Kneeling across the cool tatami mats beneath shoji moonlight, Sparkle braces her weight on both palms ahead of her and glances back over her shoulder with a flushed teasing gaze, her kimono skirt hiked up behind her. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "horizontal composition",
-      "wide shot",
-      "reclining",
-      "on side",
-      "elbow support",
-      "looking away",
-      "looking to the side",
-      "profile",
+      "red and black kimono dress",
+      "kneeling",
+      "leaning forward",
+      "looking back",
       "tatami",
-      "japanese room",
-      "shoji",
-      "wooden table",
-      "tea room",
       "moonlight",
-      "lantern light",
-      "warm and cool contrast",
-      "night",
-      "indoor",
-      "quiet atmosphere",
+      "three-quarter rear view",
+      "cowboy shot",
       "shallow depth of field",
-      "soft focus foreground",
-      "natural lighting",
-      "cinematic lighting",
-      "candid",
       "blurred background",
-      "photo background",
-      "detailed background",
-      "calm expression"
+      "photo background"
     ],
     "negativeTokens": [
       "extra hands",
@@ -70,7 +53,7 @@
       "disconnected arm",
       "dutch angle"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "sampleRating": "R18",
     "outfitId": "official_kimono_dress",
@@ -89,40 +72,22 @@
       "hand on hip",
       "heavy blush"
     ],
-    "animaCaption": "She rests on her side across woven tatami mats, one forearm braced firmly against the rush surface and her other hand steadying on a low wooden table edge as she gazes softly away toward the side screen. Silver moonlight filters through shoji paper grids, striping the pale floor boards and recessed cedar wall. A dim hallway and simple ceramic tea jar sit softly out of focus in the background depth. Warm paper lantern light balances cool blue moonlight in wide horizontal candid framing with shallow depth of field.",
+    "animaCaption": "Kneeling on the moonlit tatami with both palms supporting her slightly forward, Sparkle looks back over her shoulder with a teasing blush as the hem of her red-and-black kimono rides high. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "translucent shoji paper sliding screen",
         "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "low lacquered wooden tea table",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "wooden ceiling beam with soft shadows",
-        "bbox": [
+          0.06,
           0.01,
-          0.46,
-          0.14,
-          0.98
+          0.72,
+          0.17
         ]
       }
     ]

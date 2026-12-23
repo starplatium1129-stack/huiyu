@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yoshino_r18_bridal_futon_mating_press_creampie",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1153,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "端正侧坐在松软锦缎靠枕旁，双手轻捧一盏点亮的小巧纸灯，眼神温柔沉静凝望跳跃的微暖烛火",
+    "action": "侧卧大红织金锦被半裹半透绯红薄纱若隐若现，银白发铺散，双手托胸与下身自抚，含泪深情誓约",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖屏居中低光暖拍，小巧纸灯琥珀火影映照大红锦被与温柔眉眼",
+    "camera": "from side, medium shot",
     "category": "深层欢愉",
     "characterId": "tomotake_yoshino",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "yoshino_r18_bridal_futon_mating_press_creampie",
     "kreaStyleHint": "r18_passionate_love",
     "lighting": "朝武家寝殿和室古雅行灯暖红柔光与雕花屏风幽影",
-    "location": "朝武寝殿和室大红锦榻旁",
+    "location": "朝武寝殿和室大红锦缎被褥正中央",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Draped loosely in a sheer crimson silk-gauze robe that reveals her breasts and nipples transparently beneath, one hand cups her chest while the other touches herself beneath the parted fabric.",
@@ -33,40 +33,27 @@
       "masturbation"
     ],
     "outfitId": "crimson_sheer_robe",
-    "promptProse": "She sits neatly sideways beside plush crimson brocade cushions cradling a small illuminated paper lantern delicately in both palms, serene tender eyes lowered warmly toward the dancing golden flame inside. High above, dark carved cedar rafters soak quietly in gentle amber haze rising softly from the intimate lamp. Sliding shoji screens enclose both sides subtly with deep tranquil evening shadow. Along the lower edge, rich scarlet silk bedding creases meet smooth dark lacquered wood catching soft glowing highlights. Intimate golden candle-toned light balances velvety deep crimson night shadows in a solemn vertical perspective with shallow depth of field.",
+    "promptProse": "Viewed from the side across a traditional Japanese bedroom bathed in amber andon-lantern light, Yoshino lies curled on red-and-gold bridal bedding with her cheek nestled into the pillow and happy tears glistening on her flushed face. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "indoors",
-      "traditional bedroom",
-      "late night",
-      "crimson futon",
-      "silk cushions",
+      "lying",
+      "on side",
+      "curled up",
+      "hand on chest",
+      "teary eyes",
+      "heavy blush",
+      "futon",
+      "red sheets",
+      "tatami",
       "paper lantern",
-      "dancing flame",
-      "cedar ceiling",
-      "shoji screen",
-      "lacquer rim",
-      "sitting sideways",
-      "holding lantern",
-      "looking down",
-      "tender serenity",
-      "warm amber glow",
-      "deep crimson shadow",
+      "warm lighting",
+      "night",
+      "from side",
+      "medium shot",
       "shallow depth of field",
-      "intimate vow",
-      "solemn calm",
-      "soft glow",
-      "candid framing",
-      "silk texture",
-      "quiet night",
-      "peaceful atmosphere",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -84,41 +71,23 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "朝武芳乃 · 绯红锦榻上的烛影誓约",
-    "animaCaption": "She rests gracefully sideways against plush crimson silk cushions inside a quiet traditional chamber late at night, cradling a compact glowing paper lantern carefully in both hands while watching its gentle warm flame. Carved dark cedar beams glow softly overhead amid tranquil hushed shadows. Scarlet brocade folds and delicate paper lantern glow anchor the bottom edge cleanly. Intimate amber warmth balances deep midnight stillness inside the hushed traditional sleeping chamber in a tender vertical portrait with gentle blurred background.",
+    "title": "朝武芳乃 · 锦缎红被半裹朱红薄纱与银白长发铺散真情誓约深抚",
+    "animaCaption": "Curled on her side across the gold-brocade crimson bridal futon in warm paper-lantern glow, she wears only a translucent crimson silk robe half-draped over her body, cupping one breast while her other hand slips beneath the sheer fabric with tearful devotion. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "carved dark cedar chamber ceiling lit warmly by delicate paper glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "deep crimson silk futon pillow resting calmly across bright folds",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
         "caption": "glowing handheld paper lantern resting gently beside soft bedding",
         "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
     ]

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_r18_b8_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1688,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "tachibana_mikari_r18_b8_04",
-    "title": "深夜卧房的床头凝思",
+    "title": "橘美花莉 · 自家卧房的青梅竹马自持",
     "category": "私密自持",
     "characterId": "tachibana_mikari",
-    "description": "深夜幽静的卧室里灯光柔和，她侧身倚卧在柔软棉被中，长发散落在蓬松枕边，目光安静温柔地停留在床头柜的合照相框上。",
-    "location": "深夜微光流淌的温馨居家卧室",
-    "action": "安静侧卧在柔软的棉质被褥间，单手轻轻抵着脸颊下的枕角，微抬视线静静注视床头柜暖黄灯光照亮的木框合照。",
+    "description": "成年橘美花莉盖着棉质被单在自家床上休息，栗棕长发散在枕边。她望向床头柜上的童年合照，暖色夜灯照亮相框与被单。",
+    "location": "橘家卧房·深夜",
+    "action": "盖着棉质被单躺在床上，侧头望向床头合照，栗棕长发散在枕边",
     "timeOfDay": "night",
-    "lighting": "床头暖橘小夜灯柔和勾勒出相框与枕边轮廓，窗外深邃夜空带来静谧冷调反差",
-    "camera": "竖屏沿床沿斜切的微俯抓拍，以相框与夜灯作柔和前景引导，浅景深。",
-    "mood": "柔和静谧、深夜独处时的细微思念",
+    "lighting": "warm_cinematic_lighting",
+    "camera": "medium shot, eye level",
+    "mood": "安静回忆与休息",
     "sceneTags": [
       "adult",
       "solo",
@@ -29,41 +29,27 @@
       "brown hair",
       "lamplight"
     ],
-    "promptProse": "She lies gently on her side nestled between soft cotton blankets, tucking one palm quietly beneath the pillow corner under her cheek while lifting her calm eyes toward a warm wooden photo frame on the nightstand. High above, pale cream bedroom walls dissolve into deep indigo twilight shadows lit faintly by diffused golden bounce. Along the lower left corner, softly folded cream cotton sheet layers trace quiet horizontal curves across the bed corner. At the lower right margin, a warm rounded night lamp glows peacefully beside a small oak-framed photograph facing slightly inward. Cozy golden bedside radiance softens cool late-night shadows in a vertical candid angle with tender shallow depth of field.",
+    "promptProse": "In her quiet bedroom at night bathed in soft amber light from a bedside lamp, Mikari rests under crisp cotton sheets with her hair spread across the pillow, looking gently over at a framed childhood photo on the nightstand. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "shallow depth of field",
-      "cozy bedroom",
-      "cotton bedding",
-      "pillow corner",
+      "lying",
+      "on bed",
+      "under covers",
+      "looking aside",
+      "gentle smile",
+      "blush",
       "photo frame",
-      "oak frame",
-      "night lamp",
-      "cream wall",
-      "indigo shadow",
-      "folded sheets",
-      "wooden nightstand",
-      "side lying",
-      "hand under cheek",
-      "gentle gaze",
-      "candid framing",
-      "amber glow",
-      "cool night",
-      "home warmth",
-      "soft bokeh",
-      "tender memory",
-      "quiet solitude",
-      "soft folds",
-      "still evening",
-      "mellow light",
-      "intimate corner",
-      "peaceful rest",
-      "calm mood"
+      "nightstand",
+      "bedroom",
+      "bedside lamp",
+      "warm lighting",
+      "night",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "",
@@ -83,40 +69,22 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lying peacefully sideways amid soft pale cream cotton bedding, she cushions her cheek near the pillow edge while gazing toward a lit wooden photo frame. Smooth cream bedroom walls fade softly overhead into gentle late-night shadows. Softly folded white sheet layers rest warmly across the lower left mattress edge. A glowing rounded lamp illuminates a small oak picture frame on the lower right. Mellow amber nightlight brings tender warmth to quiet shadows in a vertical composition.",
+    "animaCaption": "Lying nude beneath a soft cotton sheet pulled neatly up over her chest with her hair fanned across the pillow, she gazes fondly toward the framed childhood photo on her nightstand in the warm amber glow of the bedside lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "smooth pale cream bedroom wall fading gently into indigo night shadow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "softly folded cream cotton bedsheets resting neatly along bed corner",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
         "caption": "small oak-framed photograph lit softly by warm rounded bedside lamp",
         "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
     ]

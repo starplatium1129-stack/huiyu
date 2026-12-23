@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3400,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "hiuchidani_mei_lingerie_whisper",
     "characterId": "hiuchidani_mei",
-    "title": "火打谷爱衣 · 阁楼软垫的拉伸休憩",
+    "title": "火打谷爱衣 · 压腿拉伸后的元气比耶",
     "category": "私密内衣",
-    "action": "盘坐在木地板瑜伽软垫上伸展手臂舒气，侧头向窗边露出元气V字手势。",
-    "location": "咖啡馆阁楼卧室瑜伽软垫",
+    "action": "坐在地板垫上双腿大劈叉正在做柔韧拉伸，汗水微光，看见你进来单手比出活力V字手势",
+    "location": "咖啡馆阁楼卧室地板瑜伽软垫上",
     "timeOfDay": "睡前",
     "lighting": "卧室内明亮活泼的白炽暖光，照亮健康的古铜透亮肌肤与丁香紫运动抹胸",
-    "camera": "竖构图微俯拍，斜顶木梁在上方汇聚，柔和夜光衬托轻松伸展姿态。",
+    "camera": "high angle, from above, diagonal composition, medium shot",
     "mood": "元气爽朗、活泼健康、青梅竹马般的无拘无束",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "咖啡馆阁楼二楼的夜晚。作为田径部王牌选手的火打谷爱衣，睡前必定要完成一套高难度柔韧拉伸。她穿着一套丁香紫无缝运动抹胸和宽松平角短裤，双腿在瑜伽垫上轻松做出一字马劈叉。额前细小的汗珠在灯光下闪闪发亮，看见推门进来的你，她毫无淑女矜持地仰起头，笑嘻嘻地比出一个大大的V字手势——「哟！今天店里的招待辛苦啦！看我这个劈叉，韧带是不是超厉害？等我拉伸完这组，我们一起吃冰箱里留的那块巧克力芭菲吧！」",
     "outfitId": "violet_lace_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,76 +39,36 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "shallow depth of field",
-      "candid framing",
-      "slightly high angle",
-      "sitting cross-legged",
-      "looking away",
-      "stretching arm",
+      "lilac bandeau top",
+      "boxer shorts",
+      "doing splits on mat",
       "peace sign",
-      "cheerful smile",
-      "relaxed pose",
-      "attic bedroom",
-      "wooden rafters",
-      "sloped ceiling",
-      "skylight",
-      "cedar paneling",
-      "exercise mat",
-      "hardwood floor",
-      "foam bolster",
-      "water bottle",
-      "warm amber glow",
-      "cool evening blue",
-      "cozy loft",
-      "bedtime stretch",
-      "playful energy",
-      "soft shadows",
-      "interior light"
+      "sweat glisten",
+      "short lavender hair",
+      "green eyes",
+      "tanned skin",
+      "energetic smile",
+      "warm lighting",
+      "high angle",
+      "from above",
+      "diagonal composition",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "Sitting cross-legged on a cushioned floor mat, she stretches one arm upward to unwind and turns her head cheerfully toward the window while flashing a playful peace sign with her raised fingers. Above her, sloped attic ceiling beams frame a skylight dotted with faint stars and soft evening haze. Warm cedar planking lines the attic walls, catching soft bounce light from the adjacent wooden stairs. Along the lower left rests a rolled foam bolster on the hardwood floor, while the lower right displays a ceramic water bottle set beside the mat edge. Cozy amber ceiling bounce contrasts with cool blue skylight air in a vertical candid angle with shallow depth of field.",
-    "animaCaption": "She sits cross-legged on a soft exercise mat, stretching one arm upward while turning her head toward the side window with a bright playful peace sign. Sloped wooden attic rafters rise overhead, framing a quiet skylight under deep evening tones. Warm cedar paneling softens the background space. A rolled foam bolster lies across the lower left floorboard corner, paired with a ceramic water bottle resting neatly on the lower right. Warm amber room light balances cool dusk air in a vertical candid shot with gentle blur.",
+    "promptProse": "Viewed from an energetic high-angle diagonal perspective above her bedroom yoga mat late in the evening, Hiuchidani Mei cools down in a flawless split wearing a seamless lilac bandeau crop top and athletic boxer shorts over her sun-tanned skin. Flashing an exuberant peace sign with light sweat glistening on her brow, she beams up under warm attic lamplight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Framed from an upbeat high-angle diagonal medium shot over her bedroom yoga mat at night, Mei holds a clean full split in a sporty lilac bandeau crop top and breathable boxer shorts, flashing a sweaty, high-spirited peace sign. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "Sloped wooden attic ceiling beam beneath a dark skylight",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "Rolled cushioned foam bolster on hardwood floorboards",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "Matte ceramic water bottle resting beside the mat",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

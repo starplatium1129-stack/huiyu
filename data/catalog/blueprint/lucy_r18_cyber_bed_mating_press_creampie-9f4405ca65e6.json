@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lucy_r18_cyber_bed_mating_press_creampie",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1109,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "轻柔侧卧在宽大纯白被褥中央放松双肩，右手轻触床畔微弱发光的桌面控光球，微垂眼眸望向都市夜幕",
+    "action": "侧卧悬浮大床半裹半透银丝睡袍若隐若现，脊柱接口泛粉光，双手托胸与深层自抚，紫眸流泪娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖构图略俯侧拍，冷调科技微光与柔软纯白织物交融，浅景深营造疏离温柔感",
+    "camera": "from side, medium shot",
     "category": "深层欢愉",
     "characterId": "lucy_cyberpunk",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "lucy_r18_cyber_bed_mating_press_creampie",
     "kreaStyleHint": "r18_passionate_love",
     "lighting": "悬浮床底冷蓝氛围灯与床头柔暖地灯交织在半透银丝与雪白肌肤上的未来浪漫流光",
-    "location": "柔和紫青微光笼罩的高科技公寓卧室大床",
+    "location": "高科技公寓悬浮大床纯白被褥正中央",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Wrapped loosely in a gossamer sheer silver silk robe parting over her bare thighs, her small breasts and pink nipples show faintly through the fabric as she cups her chest and masturbates beneath the hem.",
@@ -34,40 +34,27 @@
       "masturbation"
     ],
     "outfitId": "silver_silk_robe",
-    "promptProse": "She reclines gracefully on her side atop sleek white quilted bedding, letting her right fingertips rest lightly against a dim glowing glass orb perched stably on the low bed edge while gazing quietly out toward the night window. High above, smooth matte charcoal ceiling recesses emit a whisper of pale violet ambient glow. Cool metallic wall slats absorb muted city reflections from unseen tall glass panes beyond. Below along crisp tucked bedding folds, soft slate shadow troughs drift quietly beside a smooth dark floor margin. Cool pale cyan ambient haze balances soft warm amber glow from the bedside orb in tranquil vertical framing with shallow depth of field.",
+    "promptProse": "Curled softly on her side across the white sheets of a sleek levitating apartment bed at night, Lucy wears only a translucent silver silk robe clinging lightly over her bare skin while her spinal cyberware ports emit a faint pink glow. With her forehead pressed near the pillow and tender tears shining in her eyes, she cups one breast with one hand and slips her other hand under the sheer robe hem to touch herself. Cool blue under-bed illumination blends with warm bedside lamplight across the white bedding. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "blurred background",
-      "photo background",
-      "vertical composition",
-      "1girl",
-      "solo",
-      "lying on side",
-      "modern bedroom",
-      "late night",
-      "soft bedding",
-      "glowing orb",
-      "off-camera gaze",
-      "quiet expression",
-      "cool cyan ambient",
-      "warm amber glow",
-      "indoor",
-      "minimalist",
+      "lying",
+      "on side",
+      "curled up",
+      "hand on own breast",
+      "glowing",
+      "teary eyes",
+      "heavy blush",
+      "bed",
+      "white sheets",
+      "blue light",
+      "floor lamp",
+      "night",
+      "from side",
+      "medium shot",
       "shallow depth of field",
-      "natural posture",
-      "candid photography",
-      "soft bokeh",
-      "realistic texture",
-      "natural lighting",
-      "subtle film grain",
-      "balanced framing",
-      "depth layering",
-      "organic shadows",
-      "rich atmosphere",
-      "cinematic tones",
-      "crisp focus",
-      "gentle contrast"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -86,43 +73,15 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "露西 · 悬浮公寓深夜的静谧侧卧",
-    "animaCaption": "Inside a minimalist high-tech apartment bedroom late at night, she rests quietly on her side across crisp white bedding, her fingertips grazing a small faintly glowing glass orb placed steadily near the mattress edge while looking pensively off to the side. Sleek dark ceiling panels run calmly across the upper frame. Below, a smooth matte dock sits quietly on the left side beside a folded pale grey linen corner on the right. Cool cyan ambient glow contrasts gently with warm amber accents in candid vertical framing with shallow depth of field.",
+    "title": "露西 · 悬浮科技大床半透银丝睡袍与义体微光侧卧真情释放",
+    "animaCaption": "Curled on her side across the levitating white bed in a sheer silver silk robe with faintly glowing spinal ports, Lucy cups her breast with one hand and masturbates beneath the hem with the other. Cool blue under-bed light and warm floor lamplight trace her tearful, flushed face. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "matte charcoal recessed ceiling strip glowing pale violet",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "small glowing frosted glass orb resting on tray",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "neatly folded smooth slate-grey linen blanket edge",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

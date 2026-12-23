@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "caren_nsfw_bath_translucent_camisole_solo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 219,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "caren_nsfw_bath_translucent_camisole_solo",
-    "title": "卡莲 · 迷雾大理石浴池的深夜静谧",
+    "title": "卡莲 · 迷雾浴池的湿身黑丝自抚低吟",
     "category": "水光私语",
     "characterId": "caren_hortensia",
     "description": "热气缭绕的私密大理石浴缸中，温暖的清水荡漾着涟漪。卡莲身上仅穿一件极薄的黑色真丝吊带小睡裙斜靠在浴缸边缘，浸水的薄纱紧紧吸附在雪白胸脯与细腰上，粉嫩乳晕隐隐透现。银白发丝沾湿贴在白皙侧颈，她单手在温水下悄然探入双腿内侧自抚，指尖泛起圈圈微波，微昂起发烫的脸颊咬住下唇发出压抑不住的娇喘——「哈啊……水温太高了……心跳快得停不下来……」",
-    "location": "弥漫温暖白雾与烛影的欧式古朴大理石浴室",
-    "action": "斜倚在光滑微凉的雕花浴缸边缘，单手轻抚水面泛起涟漪，微仰头轻阖双眸感受水汽静静萦绕",
+    "location": "弥漫水汽白雾的欧式古朴大理石浴室",
+    "action": "斜靠在浴缸边缘，湿透黑吊带贴肤透肉，单手在水下自抚，微昂头咬唇娇喘",
     "timeOfDay": "深夜沐浴",
     "lighting": "烛台暖光在水面反射出的粼粼金波",
-    "camera": "竖构图微俯斜侧，柔和雾气框定大理石雕纹与烛影",
+    "camera": "cowboy shot, medium angle, intimate bath view",
     "mood": "唯美水光",
     "sceneTags": [
       "bathroom",
@@ -29,40 +29,28 @@
       "hand_between_legs",
       "sensual_solo"
     ],
-    "promptProse": "Reclining gently against the curved rim of a carved marble soaking tub, she trails one open hand lightly across the warm surface to stir delicate concentric ripples, her eyes softly closed and face tilted slightly upward into the mist. Upper framing shows arched fluted marble wall columns fading peacefully beneath curling ribbons of glowing white bath vapor. Below at the lower left, a brass cluster candlestick glows steadily beside melted wax perched securely on the tub ledge. Below at the lower right, dark veined green-white marble rim stones glisten faintly with clear condensation beads. Warm flickering candlelight softens cool bluish steam shadows in a graceful vertical candid angle with shallow depth of field.",
+    "promptProse": "She reclines against the tub rim with one hand beneath the water between her thighs and her head tilted back. Candlelight breaks into gold reflections across the steaming water. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning",
-      "marble tub",
-      "eyes closed",
-      "head tilted back",
-      "touching water",
-      "ripples",
       "bathroom",
-      "night",
+      "marble bathtub",
+      "black silk nightgown",
+      "spaghetti straps",
+      "wet clothes",
+      "see-through",
+      "masturbation",
       "steam",
-      "white mist",
-      "fluted column",
-      "candlestick",
-      "veined marble",
-      "water droplets",
-      "warm candlelight",
-      "cool mist",
-      "serene",
-      "slightly high angle",
-      "candid",
-      "vertical composition",
-      "portrait",
+      "cowboy shot",
+      "reclining",
+      "head back",
+      "hand between legs",
+      "candlelight",
+      "water reflection",
       "shallow depth of field",
-      "soft focus",
       "blurred background",
-      "photo background",
-      "classical interior",
-      "detailed"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -75,41 +63,24 @@
     ],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Resting quietly against the sculpted rim of a marble tub, she brushes one hand gently through the warm water. Her eyes remain softly closed with her face tilted slightly upward as delicate ripples expand across the surface. Above her fade tall fluted marble pilasters shrouded in soft curling plumes of warm white evening steam. At the lower left flicker warm brass candles beside cool veined marble glistening with droplets at lower right. Warm amber candlelight balances cool silver mist tones under a dreamy shallow depth of field.",
+    "animaCaption": "She reclines against the tub rim with one hand submerged between her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "fluted marble wall column fading behind curling white evening steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "brass candlestick glowing warmly beside melted wax on stone ledge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "polished veined marble tub rim beaded with delicate moisture droplets",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

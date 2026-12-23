@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_r18_armpit",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 83,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "tokisaki_kurumi_r18_armpit",
-    "title": "时崎狂三 · 月夜哥特卧房的慵懒",
+    "title": "时崎狂三 · 月夜的慵懒",
     "category": "成人",
     "characterId": "tokisaki_kurumi",
     "description": "狂三独自跪坐在哥特卧房的雕花床褥上，月光从高窗倾落。她把双臂交叠举过头顶，用黑色丝带松束手腕，腰背向侧面弯出柔软弧线；黑色薄纱胸衣滑到乳下，腋窝、胸线与腰腹在同一竖向画幅中完整展开。她的金色时钟瞳微微转动，带着潮湿笑意低语——「把时间停在我最毫无防备的一秒……您真的舍得让它继续吗？」",
-    "location": "银月透过拱窗洒入的哥特风古典卧房",
-    "action": "慵懒跪坐在松软丝绒暗红床榻间，优雅舒展双臂轻枕脑后，微微侧弯腰身露出一抹充满神秘魅力的幽魅浅笑望向月影",
+    "location": "哥特卧房",
+    "action": "跪坐床褥将双腕交叠举过头顶，以黑丝带松束手腕并侧弯腰身，黑色薄纱胸衣滑至乳下",
     "timeOfDay": "夜晚",
     "lighting": "cold moonlight and candle glow",
-    "camera": "竖屏略低斜拍抓拍，银月明暗对比营造哥特魅惑层次",
+    "camera": "full body, low angle",
     "mood": "危险魅惑",
     "sceneTags": [
       "gothic_bedroom",
@@ -26,41 +26,28 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She kneels languidly atop the plush dark crimson velvet bed, lifting both arms gracefully behind her head with a slight sideways curve while sending a mysterious playful smile toward the glowing moonlight. Overhead, pointed gothic arched windows open smoothly onto luminous silver moonbeams slicing sharply through dark sheer curtains. Deep charcoal wallpaper fades quietly along shadowed vintage corners enriched faintly with ruby velvet sheen. Beneath her knees, rumpled dark red bedding folds dramatically toward a carved black bedside table holding an ornate tall candle stand. Crisp silver moonlight contrasts rich crimson-amber shadows in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Kurumi crosses her wrists under a loose ribbon and bends sideways on the bed, black sheer bodice slipped below her breasts. Cold moonlight meets a soft candle glow across the bedding. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "gothic bedroom",
-      "classical room",
-      "night",
-      "moonlight",
+      "black sheer bodice",
+      "black ribbon around wrists",
       "kneeling",
-      "velvet bed",
-      "arms behind head",
-      "enigmatic smile",
-      "looking away",
-      "arched window",
-      "silver moonbeams",
-      "dark curtains",
-      "crimson bedding",
-      "charcoal wall",
-      "black nightstand",
-      "candle stand",
-      "chiaroscuro",
-      "lunar silver",
-      "ruby shadow",
-      "dramatic",
-      "gothic",
-      "elegant",
-      "candid",
+      "arms up",
+      "bed",
+      "moonlight",
+      "topless",
+      "full body",
+      "crimson ribbon edging",
+      "adult",
+      "crossed wrists",
+      "loose ribbon",
+      "side bend",
+      "candlelight",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -72,41 +59,24 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She kneels comfortably across thick dark crimson velvet covers, folding her arms lightly behind her head while tilting sideways with an enigmatic smile toward quiet silver moonlight. Tall arched gothic glass frames bright beams slicing cleanly through dark floating drapes overhead. Creased scarlet bedding spills neatly beside an ornate carved black side table below. Stark lunar silver contrasts rich ruby shadows across this dramatic vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
+    "animaCaption": "The ribbon stays loose around her crossed wrists above the bed. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall pointed gothic arched window glowing in silver moonlight",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "crumpled crimson velvet bedding draped softly over dark bed",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "carved black wooden nightstand supporting ornate candle stand",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_onsen_drowse_touch",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2845,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "eta_shadow_r18_onsen_drowse_touch",
     "characterId": "eta_shadow",
@@ -12,12 +12,12 @@
     "title": "埃塔 · 温泉里的半梦半醒",
     "category": "水光湿身",
     "description": "遗迹温泉泡到第七分钟，埃塔的意识开始融化。浴巾沉进水里，她靠在池边岩石上，双腿在热气腾腾的水下缓缓分开，指尖漫无目的地打着转。密纹也好、实验也好，都等睡醒再说——「唔……这个温度……刚好可以……做个好梦……」紫眸彻底阖上之前，她的手始终没有停。",
-    "recommendedSize": "1024x1536",
-    "location": "黄昏薄雾笼罩的古代遗迹露天温泉",
-    "action": "慵懒倚靠在温泉池畔平滑石壁上，半阖眼眸任指尖轻随温热涟漪荡漾",
+    "recommendedSize": "1152x1536",
+    "location": "古代遗迹旁露天温泉·黄昏",
+    "action": "靠在温泉池边岩石上，浴巾沉入水中，双腿在水下分开，指尖动作",
     "timeOfDay": "黄昏",
     "lighting": "dusk light melting into onsen steam",
-    "camera": "竖构图低位斜拍，人物居中微偏下，上方石拱与雾气留白，前景池水波纹虚化",
+    "camera": "medium shot, high-angle three-quarter view from above the steaming hot-spring rocks",
     "mood": "温泉沉溺",
     "sceneTags": [
       "onsen",
@@ -29,40 +29,24 @@
       "from_above",
       "three_quarter_view"
     ],
-    "promptProse": "She reclines drowsily against a smooth weathered stone ledge at the pool rim, eyelids half-lowered while her fingertips trail gently across warm rippling water. Above her, moss-draped ancient stone arches and crooked timber eaves frame a strip of pale violet dusk sky drifting with wispy steam. To both sides, damp carved basalt walls hold soft amber lantern reflections alongside clinging ferns and condensation beads. Below, translucent turquoise thermal water glimmers with delicate concentric ripples over submerged flat pebbles and smooth stepping stones. Warm amber stone-lantern glow contrasts against cool twilight blue mist in a candid vertical close angle with shallow depth of field.",
+    "promptProse": "Captured from an elevated high three-quarter angle peering through rising dusk steam at the ruin-side hot spring, adult Eta melts completely nude against the mossy rocks with her towel sunk, legs drifting open underwater and fingers wandering between her thighs as her sleepy eyes drift shut. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "eyes half-closed",
-      "drowsy",
-      "finger in water",
-      "looking away",
-      "off-camera gaze",
-      "profile view",
+      "onsen",
       "hot spring",
-      "open-air bath",
-      "ancient ruins",
-      "stone arch",
-      "rising steam",
-      "rippling water",
-      "mossy stone",
-      "basalt ledge",
-      "stone lantern",
-      "amber glow",
-      "twilight",
+      "steam",
+      "nude",
+      "wet hair",
+      "masturbation",
+      "hand between legs",
+      "sleepy",
       "dusk",
-      "violet sky",
-      "cool mist",
-      "warm-cool contrast",
-      "candid angle",
+      "medium shot",
+      "high angle",
+      "from above",
+      "three-quarter view",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition",
-      "cinematic lighting",
-      "realistic texture",
-      "serene mood"
+      "photo background"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -75,41 +59,14 @@
       "nipples"
     ],
     "nsfwProse": "",
-    "animaCaption": "A drowsy young woman reclines beside a smooth stone ledge inside a misty open-air ruin hot spring at dusk, eyes half-closed while trailing her fingertips through warm rippling water. Overhead, mossy carved arches open to a pale violet twilight sky filled with rising steam. Damp basalt ledges and gentle amber lantern reflections frame the lower edges over translucent turquoise water and smooth pebbles. Warm golden lantern light meets cool dusk blue mist in a vertical candid angle with soft shallow bokeh.",
+    "animaCaption": "Seen from a high three-quarter angle looking down through dusk hot-spring steam, adult Eta reclines completely nude against wet rocks with damp silver hair and bare breasts above the waterline. Her legs drift open underwater as her eyes close drowsily and her fingers pleasure herself beneath the surface. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "moss-draped ancient stone arch beneath a misty violet dusk sky",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "weathered stone ledge wet with warm thermal droplets",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "rippling turquoise hot spring water over submerged dark pebbles",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,98 +1,84 @@
 {
   "kind": "blueprint",
   "id": "la_folia_canopy_bed_royal_devotion",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2201,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "la_folia_canopy_bed_royal_devotion",
     "characterId": "la_folia_rihavein",
     "outfitId": "sheer_royal_silk_nightgown",
-    "title": "王家寝宫的纱幔夜灯",
+    "title": "拉·芙利亚 · 王家寝宫的纱幔凝视",
     "category": "私密温存",
-    "description": "深夜古堡雕花木床一隅，薄纱帷幔垂落如雾，她斜倚在深色丝绒靠枕间低垂视线，指尖轻触床沿的鎏金烛台底座。",
-    "recommendedSize": "1024x1536",
-    "location": "垂挂半透纱幔的古老王家城堡雕花寝宫",
-    "action": "侧倚在雕花大床的叠层软枕间，垂眸望向身旁摇曳的烛火与桌面茶盏",
+    "description": "阿尔迪基亚王宫深处的华丽寝殿内，重重叠叠的金色丝绸纱幔在晚风中低语。拉·芙利亚侧倚在雕花大床深处，一袭轻柔如烟的浅金白纱裙半露香肩。银发铺满了刺绣枕席，她单手轻点红唇，祖母绿眼眸中敛去了所有王家的伪装与计谋，只余下纯粹而坚定的心仪之情。",
+    "recommendedSize": "832x1216",
+    "location": "ancient royal castle bedchamber with gossamer silk canopy",
+    "action": "侧倚在雕花大床深处，金纱半露香肩，单手轻点红唇含情脉脉",
     "timeOfDay": "night",
-    "lighting": "床头枝形烛台的暖金微光与高窗透入的清冷月色交织，在纱幔褶皱间拉出柔和明暗层次",
-    "camera": "微俯角四分之三竖屏抓拍，透过前侧垂落纱幔边缘取景",
-    "mood": "静谧、典雅、微带私密暖意的古典夜色氛围",
-    "promptProse": "She reclines sideways among stacked plush bed pillows inside a carved bed frame, resting her cheek gently as her lowered gaze watches flickering candlelight off-camera. High above hang sheer ivory canopy drapes gathered around dark carved mahogany posts framed by pale stone arches. In the lower left glows a tall brass candelabra holding warm beeswax tapers above an inlaid side table. Across the lower right ripple thick champagne linen sheets softly tinted by cool moonlight drifting past stone casements. Warm golden candle flicker balances cool nocturnal stone blue in a vertical candid angle with shallow depth of field.",
+    "lighting": "golden candelabra glow illuminating translucent royal canopy drapes",
+    "camera": "medium_shot",
+    "mood": "温存与端庄",
+    "promptProse": "Reclining amidst luxurious silk bedding beneath a golden canopy in her royal chamber, La Folia rests in a delicate sheer nightgown. Her silver hair flows across embroidered pillows as she smiles with serene royal devotion. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "reclining",
-      "resting cheek",
-      "looking down",
-      "calm expression",
-      "castle bedchamber",
+      "long hair",
+      "nightgown",
+      "sheer clothing",
+      "bare shoulders",
+      "collarbone",
+      "cleavage",
+      "lying on bed",
       "canopy bed",
-      "carved wood posts",
-      "sheer ivory drapes",
-      "stacked pillows",
-      "stone arch",
-      "brass candelabra",
-      "beeswax candles",
-      "inlaid side table",
-      "champagne linen sheets",
-      "cool moonlight",
-      "warm candlelight",
-      "royal interior",
-      "quiet night",
-      "soft shadows",
-      "vertical composition",
-      "candid angle",
+      "pillows",
+      "castle",
+      "bedroom",
+      "candlelight",
+      "devoted smile",
+      "looking at viewer",
+      "medium shot",
       "shallow depth of field",
-      "foreground blur",
-      "photo background",
       "blurred background",
-      "ambient glow",
-      "classic texture",
-      "high detail"
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Resting quietly sideways against stacked pillows beneath a grand carved canopy, she looks gently downward toward warm flickering candlelight beside the bed. Sheer ivory bed drapes hang softly from carved dark wood posts overhead. A tall brass candelabra anchors the lower left next to soft champagne sheets touched by cool silver moonlight drifting through tall stone windows. Warm golden candle glow offsets cool castle shadows in a refined vertical candid frame with shallow focus across the natural vertical scene.",
+    "animaCaption": "La Folia reclining on an ornate canopy bed in a royal palace chamber, smiling with quiet devotion. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "sheer ivory canopy drapes gathered softly around carved mahogany posts",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
+          0.72,
+          0.17
         ]
       },
       {
         "caption": "a tall brass candelabra holding flickering warm beeswax tapers",
         "bbox": [
+          0.06,
           0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "folded champagne linen sheets brushed by cool stone moonlight",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.99
         ]
       }
-    ]
+    ],
+    "sceneTags": [],
+    "coverageTags": [],
+    "nsfwProse": "",
+    "nsfwTokens": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_r18_canopy_bed_blush",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 768,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_r18_canopy_bed_blush",
     "characterId": "zhuang_fangyi_arknights",
-    "title": "庄方宜 · 锦缎软榻的暮夜灯影",
-    "description": "典雅幽静的寝卧软榻之上，她半倚松软绣花靠枕侧望雕花木窗外渐沉夜色，案几上红烛微明、茶烟袅袅。",
+    "title": "庄方宜 · 软榻仰卧春潮泛颊",
+    "description": "仰卧在丝绸绣被上，修长玉腿微曲大开，纤手紧抓绸缎床单，碧绿眼眸含泪含羞凝视，玉肌泛起迷人春粉。",
     "category": "成人",
-    "location": "垂挂轻纱帷幔与雕花木窗的古典锦缎软榻寝卧",
-    "action": "斜倚锦缎软榻上层层堆叠的靠枕，微曲双膝，目光柔和望向窗棂外摇曳的竹影与月色",
-    "mood": "雅致缱绻、柔美幽宁",
-    "lighting": "案几暖橘烛火与窗棂透入的清冷月色形成温柔层次",
+    "location": "寝卧锦缎软榻",
+    "action": "仰卧在丝绸绣被上，修长玉腿微曲，碧绿眼眸含泪含羞凝视",
+    "mood": "动情娇喘",
+    "lighting": "床帐透入的朦胧月色与暗香壁灯",
     "timeOfDay": "夜晚",
-    "camera": "竖屏斜侧平视构图，前景垂落帷幔纱影营造古典画意",
+    "camera": "overhead high angle, intimate view, lying on back",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bed",
       "satin_sheets",
@@ -28,38 +28,27 @@
       "blush"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "bent knees",
-      "looking away",
-      "serene",
-      "gentle",
-      "indoor",
-      "classical bedroom",
-      "daybed",
+      "lying on back",
+      "grabbing sheets",
+      "both hands",
+      "knees up",
+      "looking up",
+      "teary eyes",
+      "heavy blush",
+      "satin sheets",
+      "canopy bed",
+      "indoors",
       "night",
       "moonlight",
-      "sheer drapes",
-      "silk canopy",
-      "carved window",
-      "lattice pane",
-      "bamboo shadow",
-      "brocade cushions",
-      "embroidered",
-      "warm lantern",
-      "cool silver",
-      "eastern aesthetic",
-      "poetic",
-      "quiet",
-      "elegant",
+      "wall lamp",
+      "warm lighting",
+      "from above",
+      "medium shot",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
-    "promptProse": "She reclines gracefully against layered brocade pillows atop a carved wooden daybed with knees lightly bent, turning her soft gentle gaze toward swaying bamboo silhouettes glowing quietly outside the moonlit lattice window. Above her, airy translucent silk drapes cascade downward past finely carved dark timber framing in muted nocturnal serenity. At the lower left, crisp shadowed bamboo leaves shift gently across cool moonlit window mullions. At the lower right, lush embroidered cushions fold calmly beneath subtle warm lantern light glowing softly inside the quiet chamber. Cool moonlit silver merges gently with warm eastern lantern amber in a poetic vertical candid perspective with shallow depth of field.",
+    "promptProse": "Zhuang Fangyi lies on the satin sheets with both hands gripping their folds, knees drawn up and thighs slightly apart. She looks upward through tears beneath the canopy’s soft moonlight and warm wall lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -76,41 +65,24 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She leans serenely back among stacked embroidered cushions on a classical wooden daybed at night, bending her knees softly while gazing calmly toward moonlit bamboo shadows outside carved lattice windows. Sheer layered pale silk canopy drapes fall gracefully across carved wooden upper frames high overhead. Swaying bamboo silhouettes glow at bottom left beside lush silk brocade cushions on the right. Soft amber lantern glow balances cool midnight silver in a graceful vertical candid framing with shallow depth of field.",
+    "animaCaption": "Viewed from above on the canopy bed, she lies completely nude on her back with knees bent and legs spread wide as both hands clutch the satin sheets. Hazy moonlight and warm wall lamplight soften her flushed, tearful gaze. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "layered sheer pale silk canopy drapes framed gently before carved wood windows",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "delicate shadowed bamboo silhouettes swaying outside moonlit wooden lattice panes",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "plush embroidered silk brocade cushions stacked softly across a warm daybed",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

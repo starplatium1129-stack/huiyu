@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "tamamo_no_mae_fate_r18_onsen_sakura_steam",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19126,
   "createdAt": "2026-12-06T07:11:12.252399300+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "tamamo_no_mae_fate_r18_onsen_sakura_steam",
     "characterId": "tamamo_no_mae_fate",
-    "title": "樱枫夜汤 · 石灯笼微明的秘境温泉",
+    "title": "玉藻前 · 露天红叶温泉的氤氲玉肌",
     "category": "水光湿身",
-    "action": "倚靠在露天岩池石沿，尾尖轻搭池畔石块，侧首望向浮花水面",
+    "action": "赤身倚靠月夜露天岩池温润石沿，湿润樱发贴附肩胸，尾尖轻搭池畔石块含情招手",
     "location": "漂浮红叶与樱瓣、石灯笼微明的秘境露天温泉",
     "timeOfDay": "深夜",
-    "lighting": "石灯笼暖金微光穿透乳白水雾，与夜月冷蓝交映",
-    "camera": "竖屏略高斜拍抓拍，浮花水汽与石灯笼营造梦幻秘境景深",
-    "mood": "梦幻温存、如梦似幻的古社夜泉仙境感",
+    "lighting": "石灯笼暖黄烛火穿透氤氲白雾形成柔和逆光，冷银月光与水波反光映亮湿润肌肤",
+    "camera": "wide medium shot, low water-level angle, glowing backlit steam",
+    "mood": "慵懒妩媚、雾气与暖泉包裹下的极致亲密放松",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
-    "description": "漂浮红叶与樱瓣的秘境露天温泉中，她慵懒倚靠在温润青石池沿，蓬松尾尖轻搭池畔平坦石块，侧目望向暖光石灯笼下缓缓飘过的花瓣涟漪。",
+    "description": "深山秘汤的露天岩池腾起细腻暖雾，水面漂浮着零星红枫叶与淡粉花瓣。卸下全部织袍的玉藻前将微湿的樱粉长发拢在肩头，饱满细腻的玉肌在温泉热气里透出诱人的桃红晕色，毛茸茸的大狐尾小心地搭在池畔暖石上免得彻底浸湿。她在水汽朦胧与石灯暖光中轻倚池沿，琥珀金瞳满含柔情与撒娇意韵，朝你伸出湿润微红的手臂。",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1216x832",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,34 +37,19 @@
       "r18"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "onsen",
-      "outdoor hot spring",
-      "night",
-      "steam",
-      "mist",
-      "reclining",
-      "rock rim",
-      "fox tail",
-      "looking away",
-      "peaceful expression",
-      "cherry blossoms",
-      "maple leaves",
-      "floating petals",
-      "stone lantern",
-      "mossy boulders",
-      "dark water",
-      "water ripples",
-      "amber glow",
-      "indigo night",
-      "secluded",
-      "magical",
-      "serene",
-      "candid",
+      "wide medium shot",
+      "low water-level angle",
+      "reclining against wet natural hot spring rocks",
+      "wet peach-pink hair clinging to bare shoulders",
+      "glistening water droplets on flushed skin",
+      "fluffy pink fox tail resting carefully on smooth poolside stone",
+      "warm inviting affectionate smile",
+      "parted lips",
+      "looking at viewer",
+      "steaming open-air Japanese onsen with floating red maple leaves",
+      "glowing stone garden lantern and moonlit mist",
+      "shimmering water light reflections",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
@@ -73,8 +58,8 @@
       "bikini",
       "towel"
     ],
-    "promptProse": "She reclines calmly against the mossy boulder edge of the secluded outdoor spring, letting her fluffy tail tip rest quietly beside smooth wet stone while turning her face toward flower petals floating across the steaming ripples. Overhead, slender autumn maple twigs intertwine softly with luminous night-lit cherry blossoms floating inside wisps of rising vapor. Shadowed mossy boulders enclose the quiet mountain hollow softened gently by glowing amber stone lantern haze. Below her shoulders, dark mirror-like thermal water carries crimson maple leaves drifting peacefully beside pale cherry petals. Warm stone lantern glow contrasts cool misty night indigo in a vertical candid framing with shallow depth of field.",
-    "animaCaption": "She rests serenely against a mossy boulder rim inside a hidden mountain hot spring, gazing quietly sideways across warm ripples covered in floating petals. Delicate illuminated branches arch gracefully overhead through swirling curls of white steam. Floating crimson leaves and pale blossoms drift cleanly across glowing dark water beside weathered rocks below. Warm lantern amber balances cool misty evening indigo inside this dreamy vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
+    "promptProse": "Framed at low water level across a secluded moonlit open-air Japanese hot spring dotted with floating crimson maple leaves, Tamamo-no-Mae leans against smooth wet boulders as warm stone-lantern light illuminates the rising mist and ripples across her glistening skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Reclining completely naked at the rocky edge of a steaming moonlit open-air onsen with her fluffy pink fox tail resting on the poolside stone, wet peach-pink hair clings to her flushed bare breasts and collarbones in warm lantern-lit mist. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "nude",
       "naked",
@@ -88,37 +73,28 @@
     "nsfwProse": "Completely naked in the steaming open-air hot spring wearing only her slender red hair cord beside her fox ears, her flushed bare breasts and glistening collarbones rise gracefully above the warm translucent water.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "illuminated cherry blossoms drifting softly above rising steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "dark thermal water rippled by drifting red maple leaves",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
+          0.72,
+          0.17
         ]
       },
       {
         "caption": "mossy wet boulders glowing softly under warm lantern light",
         "bbox": [
+          0.06,
           0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.99
         ]
       }
     ]

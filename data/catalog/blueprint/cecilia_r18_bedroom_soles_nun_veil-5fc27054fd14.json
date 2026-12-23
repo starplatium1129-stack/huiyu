@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "cecilia_r18_bedroom_soles_nun_veil",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 843,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "安静跪坐于彩绘窗前的石质矮台上，双手轻合胸前，视线微仰望向月光与彩窗纹样",
+    "action": "披着月光立于彩绘玻璃前轻声祈祷",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "低角度竖幅仰拍，冷银月色穿透高耸彩窗倾泻而下，前景石台柔和虚化",
+    "camera": "full body, eye level",
     "category": "私密写真",
     "characterId": "saint_cecilia",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜的教堂钟楼静谧庄严，她跪坐在冰凉的石台前仰望高耸的彩绘玻璃玫瑰窗，清冷白月光洒落周身，神情虔诚安详。",
+    "description": "小镇入夜后，塞西莉亚独自登上教堂钟楼。月光穿过彩绘玻璃，在她身上落下一片斑斓。她披着月光立在玻璃前，修女的头纱被夜风轻轻掀起，薄荷绿的长发在风中飘散。她双手交叠于胸前轻声祈祷，脸颊却悄悄泛红——「……主啊，请原谅塞西莉亚心里，那一点点不纯洁的思念。」",
     "id": "cecilia_r18_bedroom_soles_nun_veil",
     "kreaStyleHint": "",
-    "lighting": "皎洁银白月光穿透彩色玻璃，在石质地面投下斑斓柔和的蓝紫光斑",
-    "location": "洒满月光的小镇教堂钟楼彩绘玻璃前",
-    "mood": "圣洁、幽静、空灵澄澈",
+    "lighting": "moonlight through stained glass, rainbow refractions, soft silver glow",
+    "location": "小镇教堂钟楼彩绘玻璃前",
+    "mood": "圣洁悸动",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -30,39 +30,25 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She kneels quietly upon a smooth stone window bench, resting both joined hands softly over her chest while tilting her face upward toward drifting silver glow. Directly overhead, a circular rose window glows softly against the deep night sky, casting geometric jewel tones into the dusty tower air. On the left side, a weathered limestone arch curves upward beside faint lichen patches, balanced right by a silent bronze bell cradled in heavy timber beams. Below her seat, cool pale moonlight paints crisp translucent patterns across the worn stone sill. Luminous blue-silver rays temper warm residual lantern amber in peaceful vertical candid framing with shallow depth of field.",
+    "promptProse": "Cecilia stands with hands clasped before the bell-tower glass; colored moonlight crosses her mint hair and wind-lifted white veil. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "kneeling",
-      "hands together",
-      "looking up",
-      "looking away",
-      "gentle expression",
-      "bell tower",
-      "stone ledge",
-      "rose window",
+      "adult",
+      "nude",
+      "white veil",
+      "standing",
+      "hands clasped",
+      "church bell tower",
       "stained glass",
       "moonlight",
-      "night",
-      "indigo sky",
-      "limestone arch",
-      "bronze bell",
-      "timber beam",
-      "dusty air",
-      "light patterns",
-      "silver glow",
-      "cool lighting",
-      "soft warm bounce",
-      "quiet atmosphere",
-      "peaceful mood",
-      "candid framing",
+      "prayer",
+      "wind",
+      "stained glass light",
+      "full body",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "church",
@@ -86,50 +72,24 @@
       "emerald eyes"
     ],
     "identityProseOverride": "Cecilia from Shiro Seijo to Kuro Bokushi, with long mint-green hair worn loose and emerald eyes.",
-    "animaCaption": "She kneels gently on a low stone ledge before the window, hands held lightly together as she gazes upward toward the pale moonlight. Overhead, a circular stained-glass rose window shines with cool silver and deep indigo hues. Rough limestone arches curve down the left border while a silent bronze bell hangs in shadow on the right, over a dusty moonlit sill below. Cool lunar rays balance soft warm wood undertones inside a quiet vertical portrait with shallow depth of field.",
+    "animaCaption": "Colored moonlight crosses her clasped hands and wind-lifted veil. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.28,
+      0.06,
       0.18,
-      0.92,
-      0.84
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "circular rose stained glass window glowing softly in moonlight",
         "bbox": [
+          0.06,
           0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "weathered stone bell tower arch frame speckled with lichen",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
+          0.72,
           0.17
         ]
-      },
-      {
-        "caption": "hung bronze chapel bell resting quietly inside timber belfry",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "dusty carved stone window ledge illuminated by pale blue stripes",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

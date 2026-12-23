@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc10",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3910,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "侧坐在铺着纯白棉质被褥的床沿，双手轻按软绵的枕侧，微微转头望向窗台外洒满月色的校园树影",
+    "action": "全裸仰卧纯白棉质床单，双手轻按床单羞赧喘息",
     "adult": true,
-    "animaCaption": "She perches serenely sideways along the edge of her white cotton dorm bed, resting both hands lightly against a plump pillow while looking outward toward moonlit campus trees. Airy sheer white curtains drift softly across bright silver moonbeams high above. Crisp folded cotton bedding and soft pillow creases anchor the bottom corners gently. Cool silver-blue moonlight balances pale cream room shadows in a peaceful vertical composition featuring softly blurred dorm depth. Silent midnight air fills the quiet restful bedroom with delicate light.",
-    "camera": "vertical moonlit dorm bed framing highlighting billowing sheer curtains and soft silver window bands",
+    "animaCaption": "Lying completely nude on crisp white cotton sheets with her straight black hair spread out beneath her, she gazes up with teary red eyes, parted lips, and a bright crimson blush in soft moonlight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "camera": "中近景，俯视视角",
     "category": "深层欢愉",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜的学院宿舍十分宁静，淡蓝色月光斜照在洁白的床单与书桌上，桌角台灯已熄灭，只余夜风轻拂窗帘。",
+    "description": "月光静静洒进学生宿舍的纯白棉质床单上，全裸的千咲乌黑长发铺散枕畔，仅留发间绯红缎带，双颊绯红泛泪仰望镜头。",
     "id": "wuwa_chisa_sc10",
-    "lighting": "清冷月光斜铺在洁白床单与木地板上，与走廊门缝透出的极微弱暖光形成对比",
-    "location": "星炬学院宿舍卧室",
+    "lighting": "窗外清冷银月与床头小夜灯暖光",
+    "location": "星炬学院宿舍月光白床单",
     "mature": true,
-    "mood": "纯净、安静、略带深夜的温柔惆怅",
+    "mood": "纯情沉沦",
     "negativeTokens": [
       "clothes",
       "censored"
@@ -34,40 +34,34 @@
       "sweat"
     ],
     "outfitId": "dormitory_moonlight_nude_r18",
-    "promptProse": "She sits sideways calmly along the soft white cotton edge of a dorm bed, pressing both palms gently beside a plump pillow while turning softly sideways toward moonlit campus tree shadows outside. High above, pale sheer curtains billow quietly under luminous silver moonlight sweeping brightly across clean upper walls. Along the bottom left, smooth white pillow folds gather gentle cool shadows around soft creases. To the lower right, crisp cotton bedsheets catch clear pale blue bands flowing smoothly across the mattress rim. Cool silver moonlight dominates against soft muted cream tones in a tranquil vertical candid framing with soft shallow depth of field.",
+    "promptProse": "Resting completely unclothed on white cotton sheets in her moonlit dormitory room, Chisa spreads her long black hair across the pillow, wearing only her crimson hair ribbon as she blushes deeply. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting sideways",
-      "hands on pillow",
-      "looking away",
-      "thoughtful gaze",
-      "dorm bedroom",
-      "white bedding",
-      "cotton pillow",
-      "sheer curtains",
+      "long hair",
+      "hair spread out",
+      "blunt bangs",
+      "red hair ribbon",
+      "nude",
+      "completely nude",
+      "bare breasts",
+      "nipples",
+      "lying",
+      "on back",
+      "spread legs",
+      "heavy blush",
+      "teary eyes",
+      "parted lips",
+      "looking at viewer",
+      "bed",
+      "white cotton sheets",
       "moonlight",
-      "tree shadows",
-      "billowing drape",
-      "cool silver light",
-      "pale cream",
-      "quiet night",
-      "midnight stillness",
-      "soft creases",
-      "peaceful solitude",
-      "vertical composition",
-      "candid angle",
+      "soft lighting",
+      "from above",
+      "medium close-up",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "dreamy glow",
-      "calm mood",
-      "window light",
-      "gentle breeze",
-      "restful room"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -86,39 +80,21 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "千咲 · 星炬宿舍月光白床单的夜半沉思",
+    "title": "千咲 · 星炬宿舍月光白床单全裸仰躺",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "parted sheer white window curtains billowing softly in cool silver moonlight",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "soft white cotton pillow creased gently beneath quiet resting palms",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "crisp white cotton bedsheet edge washed softly by cool blue nightbeams",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
     ]

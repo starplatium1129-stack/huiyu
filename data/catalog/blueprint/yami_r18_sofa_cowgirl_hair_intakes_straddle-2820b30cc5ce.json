@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yami_r18_sofa_cowgirl_hair_intakes_straddle",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1232,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "安静斜靠在深色真皮沙发软垫间，双手轻抱一只松软毛绒抱枕，眼神柔和微带倦意望向落地窗灯火",
+    "action": "抹胸拉下跨坐骑乘，双手抵胸借力上下起伏，金发散落娇喘连连，红眸含羞凝视",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖屏居中夜景低光抓拍，落地窗灯海散景映照深色皮沙发",
+    "camera": "three-quarter view, cowboy shot",
     "category": "深层欢愉",
     "characterId": "golden_darkness",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "yami_r18_sofa_cowgirl_hair_intakes_straddle",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "dim warm floor-lamp light across the sofa and golden hair",
-    "location": "深夜微光柔和的客厅真皮大沙发",
+    "location": "客厅真皮大沙发中央骑乘姿态",
     "mood": "极乐沉沦",
     "negativeTokens": [
       "extra arms",
@@ -31,40 +31,29 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "gothic_dress",
-    "promptProse": "She leans softly slanted across deep dark leather sofa cushions hugging a fluffy gray plush pillow loosely before her, eyes gentle with faint sleepiness wandering outward toward shimmering midnight skyline lights. High above, expansive floor-to-ceiling apartment glass catches cool distant tower bokeh scattered quietly across deep indigo sky. Muted interior shadows soften both edges peacefully without distraction. Along the lower edge, smooth dark leather seams fold cleanly beside plush pillow textures gleaming faintly in night glow. Cool distant city bokeh balances warm subtle living room shadows in a tranquil vertical perspective with shallow depth of field.",
+    "promptProse": "Seen from a three-quarter angle on the leather sofa at night, adult Yami sits astride her male partner with both hands braced neatly on his shoulders. Her loosened black leather dress and flowing golden hair catch the dim floor-lamp light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
       "1girl",
-      "solo",
-      "indoors",
-      "modern living room",
-      "late night",
-      "leather sofa",
-      "plush pillow",
-      "city lights",
-      "floor-to-ceiling window",
-      "midnight skyline",
-      "indigo sky",
-      "bokeh lights",
-      "leaning",
-      "hugging pillow",
-      "sleepy gaze",
-      "looking away",
-      "quiet calm",
-      "cool urban glow",
-      "dark room shadow",
+      "1boy",
+      "hetero",
+      "adult",
+      "black leather strapless dress",
+      "open clothes",
+      "topless",
+      "black thigh boots",
+      "straddling",
+      "sofa",
+      "night",
+      "on lap",
+      "hands on shoulders",
+      "floor lamp",
+      "three-quarter view",
+      "cowboy shot",
       "shallow depth of field",
-      "intimate serenity",
-      "soft reflection",
-      "candid angle",
-      "leather texture",
-      "peaceful night",
-      "cozy rest",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl_position",
@@ -77,43 +66,15 @@
       "teary_eyes"
     ],
     "timeOfDay": "深夜",
-    "title": "金色暗影 · 深夜客厅皮沙发的静谧休憩",
-    "animaCaption": "She rests calmly leaning sideways inside a plush dark leather sofa late at night, cradling a soft gray cushion warmly while gazing sleepily toward glittering distant city lights. Floor-to-ceiling glass spans the upper margin softly glowing with blurred midnight skyline bokeh. Smooth leather cushions and fluffy pillow folds anchor the bottom edge cleanly. Cool indigo urban glow contrasts gently with warm dark room shadows across the quiet lounge in a soothing vertical portrait with gentle blurred background.",
+    "title": "金色暗影 · 沙发跨坐骑乘与金发凌乱起伏",
+    "animaCaption": "Seen from a three-quarter angle on the leather sofa, adult Yami straddles her male partner with both hands resting clearly on his shoulders as warm floor-lamp light catches her golden hair. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "tall living room window revealing distant glittering midnight city lights",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "fluffy dark gray throw pillow hugged softly against cushions",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "smooth dark leather sofa corner gleaming dimly in night haze",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

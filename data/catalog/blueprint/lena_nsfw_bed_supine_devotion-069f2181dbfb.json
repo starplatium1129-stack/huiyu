@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_nsfw_bed_supine_devotion",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1363,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "安静仰卧在微皱的浅色枕席间，双手轻轻叠放胸前，神情宁静温柔地望向窗外月色",
+    "action": "身着开档蕾丝睡袍柔情仰卧，双腿大开展示私密花瓣，双手抚胸轻揉乳晕，银眸迷离泛水光",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖屏柔和高斜角抓拍，突出月光百叶纹理与浅景深层次",
+    "camera": "full body, from above",
     "category": "成人私密",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -20,45 +20,32 @@
     "id": "lena_nsfw_bed_supine_devotion",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "床头暖黄小灯勾出香汗与潮红的湿润高光",
-    "location": "深夜拉帘、静谧月光洒落军官寝室的整洁床榻",
+    "location": "军官寝室军毯床褥",
     "mood": "深情奉献、失神沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "white_lace_babydoll",
-    "promptProse": "She lies peacefully on her back among soft rumpled pale pillows, folding both hands gently above her heart while her serene gaze turns sideways toward the silver moonlight across the tall window. Overhead, pale plaster wall panels catch sharp slanted stripes of moonlight filtered through partially parted curtains. Along the vertical sides, crisp military neatness gives way to quiet stillness bathed in pale nocturnal blue. At the foot of the bed, neatly turned linen folds rest next to a low timber nightstand holding a small glass carafe. Cool silvery lunar beams counterbalance the faint warm glow of a distant bedside lamp in a tender vertical candid composition with dreamy shallow depth of field.",
+    "promptProse": "Adult Lena reclines on the dark military blanket in her sheer babydoll and crotchless underwear, cupping one breast where the lace bodice has been pushed aside. A small warm-yellow bedside lamp lights the dark blanket. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "lying on back",
-      "bed",
-      "pillows",
-      "folded hands",
-      "looking away",
-      "gentle smile",
+      "white babydoll",
+      "see-through",
+      "breast slip",
+      "crotchless panties",
+      "on back",
+      "spread legs",
+      "hand on breast",
+      "military blanket",
       "bedroom",
-      "night",
-      "moonlight",
-      "silver light",
-      "window blinds",
-      "light stripes",
-      "linen bedding",
-      "nightstand",
-      "glass carafe",
-      "quiet atmosphere",
-      "cool blue tones",
-      "warm accent light",
+      "bed",
+      "lamplight",
+      "warm lighting",
+      "full body",
+      "from above",
       "shallow depth of field",
-      "soft bokeh",
-      "serene mood",
-      "candid framing",
-      "minimalist room",
-      "soft shadows",
-      "peaceful night"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nsfw",
@@ -73,43 +60,16 @@
       "hand_on_breast"
     ],
     "timeOfDay": "深夜",
-    "title": "芙拉蒂蕾娜 · 深夜寝室的柔光静卧",
+    "title": "芙拉蒂蕾娜 · 纯白蕾丝开档战袍与床褥柔情仰卧",
     "nsfwTokens": [],
-    "animaCaption": "She rests quietly on her back across pale rumpled bedding, hands folded calmly over her heart while turning her gentle gaze toward cool moonlight streaming through the window. Overhead, slanted silver beams stripe the plaster wall beneath softly draped bedroom curtains. Near the lower corner of the frame sit a folded cream sheet edge and a compact wooden nightstand supporting a glass water carafe. Cool blue night light meets faint warm lamp illumination in an understated vertical candid frame with smooth shallow depth of field.",
+    "animaCaption": "She lies on her back with her legs parted, the dark military blanket beneath her beside the small bedside lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "moonlit slatted window blind",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "folded pale linen edge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "glass bedside water carafe",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

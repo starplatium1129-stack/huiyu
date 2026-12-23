@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kisara_r18_apartment",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 509,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kisara_r18_apartment",
-    "title": "木更 · 公寓深夜的霓虹静望",
+    "title": "木更 · 契约者的深夜",
     "category": "成人",
     "characterId": "kisara_engage_kiss",
-    "description": "深夜都市公寓卧室里，两人安静坐在微暗床沿与低矮沙发之间，窗外霓虹微光映照着杯盏与凌乱却温馨的角落。",
-    "location": "窗外透进都市微光的现代高层公寓客厅",
-    "action": "安静坐在低矮布艺沙发边沿，双臂舒展轻搭扶手靠垫，微偏脸颊凝望落地窗外缓缓流动的都市夜景。",
+    "description": "昏暗狭窄的公寓卧室里，唯有窗外霓虹的残光斜斜照进。白衬衫纽扣完全敞开的木更跨坐在床边，恶魔的契约之痕在雪白胸口幽幽发亮，她深深吻上你的唇瓣——「把你的记忆和体温全部交给我……修，只要能永远留在我身边，无论什么代价我都甘之如饴。」",
+    "location": "契约者公寓卧室",
+    "action": "白衬衫半褪坐在床边",
     "timeOfDay": "深夜",
-    "lighting": "低矮暖橘床头灯勾勒室内轮廓，百叶窗缝隙透入冷粉与靛蓝城市夜光",
-    "camera": "宽幅侧景自然构图，室内台灯暖琥珀光与窗外冷青夜灯相互映衬，浅景深虚化。",
-    "mood": "微醺、安静、喧嚣都市深夜里的私密安宁",
+    "lighting": "faint city neon through the window, a subdued glow from the contract mark",
+    "camera": "front view, medium shot",
+    "mood": "恶魔契约与炽热独占欲",
     "sceneTags": [
       "apartment_bedroom",
       "bed",
@@ -27,41 +27,27 @@
       "neon_light",
       "night"
     ],
-    "promptProse": "She sits comfortably along the edge of the low fabric sofa, draping both arms loosely across plush backrest cushions while gazing sideways past tall glass toward glittering night avenues. Soft pale sheen from city lights brushes neatly stacked magazines across the glass coffee table beside her. Sheer linen curtains sway imperceptibly near cool aluminum window frames overlooking glowing distant harbor towers. Across the quiet studio interior, pale oak floorboards absorb amber radiance from a shaded corner floor lamp. Warm interior lamp tones contrast cool metropolitan night glow in a candid wide framing with shallow depth of field.",
+    "promptProse": "Inside a dim apartment bedroom lit by streaks of colored city neon through the window, Kisara leans closely from the edge of the bed to kiss her partner. The luminous demonic contract mark glimmers softly against her skin in the dark. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "modern apartment",
-      "night window",
-      "city skyline",
-      "fabric sofa",
-      "seated pose",
-      "relaxed posture",
-      "arm on cushion",
-      "off-camera gaze",
-      "looking outside",
-      "calm expression",
-      "sheer curtains",
-      "oak floorboards",
-      "glass coffee table",
-      "floor lamp",
-      "amber glow",
-      "cool night light",
-      "warm cool contrast",
-      "metropolitan view",
-      "quiet midnight",
-      "cozy room",
-      "soft shadows",
-      "candid framing",
-      "wide shot",
+      "1girl",
+      "1boy",
+      "hetero",
+      "sitting",
+      "leaning forward",
+      "kissing",
+      "bed",
+      "bedroom",
+      "glowing mark",
+      "neon lights",
+      "night",
+      "front view",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft bokeh",
-      "peaceful mood",
-      "subtle reflections",
-      "high detail"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -78,42 +64,15 @@
     "adultArtistHint": "@tsunako",
     "outfitId": "oversized_white_shirt",
     "sampleRating": "R15",
-    "animaCaption": "She rests relaxed against plush sofa cushions by the living room window, leaning her arm lightly along the padded armrest while gazing peacefully out toward shimmering skyline lights. Cool nocturnal reflections brush across the low glass coffee table and smooth pale oak flooring. Behind sheer linen drapes, sprawling distant apartment towers sparkle against a deep slate-blue sky. Soft amber floor-lamp warmth balances crisp blue night light inside a calm candid wide frame with shallow depth of field.",
+    "animaCaption": "Perched on the edge of the apartment bed in an unbuttoned oversized white shirt that bares her breasts and the faintly glowing contract mark on her chest, she leans in to press a deep kiss onto her partner's lips in the neon night glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "a shaded fabric floor lamp emitting gentle amber light beside the wall",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "a ceramic coffee mug resting quietly on the low glass table",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "a soft pale linen curtain track spanning the tall window frame",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": []
   }
 }

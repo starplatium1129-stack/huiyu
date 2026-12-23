@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_inspection_reward",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2844,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "eta_shadow_r18_inspection_reward",
     "characterId": "eta_shadow",
     "outfitId": "sleepy_pajama",
-    "title": "埃塔 · 深夜实验后的纸堆小憩",
+    "title": "埃塔 · 深夜实验后的奖励",
     "category": "私密休憩",
     "description": "实验室只亮着一盏灯。埃塔趴在图纸上睡了一会儿，醒来时睡衣已滑落在桌边。她揉揉眼睛，睡眼朦胧地靠着实验台，让手指缓缓探向腿间，决定先给自己一点奖励。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阴影庭园地下实验室·深夜",
-    "action": "独自倚靠堆满图纸的实验台边沿，睡眼朦胧地轻伏在卷起的羊皮纸卷旁，目光呆萌地望向微弱台灯",
+    "action": "独自在实验台旁醒来，睡衣滑落，睡眼朦胧地靠着图纸，指尖探向腿间",
     "timeOfDay": "深夜",
     "lighting": "single lab lamp and sleeping monitors glow",
-    "camera": "竖幅斜俯近景构图，沿堆满纸卷的实验台边缘斜向捕捉人物朦胧侧颜，虚化上方暗石穹顶与下方玻璃烧杯，凸显幽静深夜",
+    "camera": "cowboy shot, slightly high-angle three-quarter view across the cluttered drafting table",
     "mood": "困倦索求",
     "sceneTags": [
       "laboratory",
@@ -29,38 +29,21 @@
       "three_quarter_view",
       "from_above"
     ],
-    "promptProse": "She leans drowsily forward against the sturdy rim of a crowded wooden workbench, resting her cheek lightly beside a rolled parchment tube while her sleepy unfocused eyes stare sideways toward dim lamp glow. High above stretch rough underground stone vaults darkened deeply behind slender brass conduit pipes. At the lower left rests a round glass boiling flask placed firmly atop a cork ring stand. Down at the lower right corner sits a compact ticking brass lamp throwing gentle golden glare across ink smudges. Warm amber flame warmth balances cool slate subterranean shadows, shot from a candid vertical angle with shallow depth of field.",
+    "promptProse": "Viewed from a slightly high three-quarter angle over her cluttered midnight drafting table, adult Eta wakes beside scattered blueprints with her pajamas slipped completely off, leaning back nude under the warm lab lamp with drowsy eyes and one hand lingering between her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "leaning on bench",
-      "sleepy expression",
-      "drowsy gaze",
-      "looking sideways",
-      "off-camera gaze",
-      "wooden workbench",
-      "rolled parchment",
-      "stone vault",
-      "brass conduit pipes",
-      "glass flask",
-      "cork ring stand",
-      "brass oil lamp",
-      "underground lab",
-      "midnight",
-      "warm amber light",
-      "cool slate shadows",
-      "indoors",
-      "quiet atmosphere",
-      "late night",
-      "cluttered bench",
-      "cozy glow",
-      "candid angle",
+      "laboratory",
+      "drafting table",
+      "blueprints",
+      "night",
+      "lab lamp",
+      "sleepy",
+      "leaning on table",
+      "cowboy shot",
+      "slightly high angle",
+      "three-quarter view",
       "shallow depth of field",
-      "soft bokeh",
-      "intimate frame"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -77,42 +60,14 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She slumps sleepily against the solid edge of a cluttered lab bench, cheek propped near rolled parchment tubes while her hazy eyes stare lazily sideways into dim golden light. Overhead arch dark subterranean stone ceilings lined neatly with slender pipes. Below on the left sits a clear glass flask nested upon a cork ring, and on the right glows a small brass oil lamp. Warm golden glow balances cool stone shadows in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Framed from a slightly high three-quarter angle under the late-night lab lamp, adult Eta leans completely nude against her blueprint-covered drafting table with sleepy, half-lidded eyes. Her bare breasts catch the warm desk glow as one hand slips slowly between her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "underground stone ceiling vault lined with dark brass pipes",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "clear glass boiling flask resting securely on cork ring",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "compact brass oil lamp glowing softly across wooden desk",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

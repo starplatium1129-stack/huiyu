@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_iuno_sc09",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3709,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "跪坐在深蓝色星纹软垫上，双手轻扶展开在膝前的古老星盘卷轴，仰望斜上方拱窗外倾泻而下的银色月华",
+    "action": "跪坐丝绒软垫双臂被宝蓝丝带轻绕，双颊潮红含泪喘息",
     "adult": true,
-    "animaCaption": "She rests serenely on her knees upon a deep navy embroidered cushion, steadying an unrolled antique star scroll calmly across her lap while gazing upward into luminous moonlight streaming through tall tower stone. Slender arched window panes pour crisp silver beams brightly across quiet dark ceilings. Rich midnight-blue cushion folds and detailed parchment charts anchor both bottom edges evenly. Cool silver moonlight contrasts warm antique brass accents in a stately vertical composition featuring softly blurred tower depth. Tranquil celestial grace fills the lofty stone chamber.",
-    "camera": "vertical noble tower sanctuary angle framing arched moonlit window and unrolled antique star scroll",
+    "animaCaption": "Kneeling nude on velvet cushions wearing only her crescent hair ornament, white thigh-highs, and blue silk ribbons draped across her arms, she gazes at the viewer with teary eyes and a deep blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "camera": "中景，平视",
     "category": "深层欢愉",
     "characterId": "iuno_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "高耸的观星塔寝阁静谧而神圣，地面刻画着精致的黄铜星轨，宝蓝色丝绸软垫与浮空烛盏映照出淡淡星辉。",
+    "description": "月光如水倾泻的私密观星寝阁软垫上，尤诺神装尽褪，仅戴新月发冠、白丝过膝袜与缠绕臂间的宝蓝星纱丝带，雪白双峰在月光下泛起红晕。",
     "id": "wuwa_iuno_sc09",
-    "lighting": "清冷的银白月柱穿透高窗洒在星图上，与角落暖金油灯柔和相融",
+    "lighting": "清冷月光直照雪白肌肤与蓝丝带幽光",
     "location": "月轮观星塔私密神官寝阁",
     "mature": true,
-    "mood": "圣洁、神秘、充满星辰运转的宿命感",
+    "mood": "神官破戒",
     "negativeTokens": [
       "censored",
       "mosaic"
@@ -33,40 +33,32 @@
       "pussy"
     ],
     "outfitId": "unfastened_oracle_ribbons_r18",
-    "promptProse": "She kneels gracefully atop a deep blue embroidered cushion inside the tall moon tower chamber, steadying an unrolled antique astrolabe scroll lightly before her knees while tilting her gaze upward toward silver moonlight pouring through arched stone. High above, slim stone window tracery cuts bright clear lunar shafts cleanly across hushed vaulted walls. Along the bottom left, rich navy cushion weave catches delicate pale sheen glowing softly in quiet night stillness. To the lower right, crisp ink star diagrams shine gently over aged parchment weighted cleanly down. Pure cool lunar silver balances subtle warm antique brass highlights in a reverent vertical candid framing with soft shallow depth of field.",
+    "promptProse": "Having shed her oracle vestments in the moonlit chamber, Iuno kneels bare on velvet cushions wearing only her silver crescent tiara, white thigh-highs, and trailing blue silk ribbons. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "twin tails",
+      "long hair",
+      "crescent hair ornament",
+      "nude",
+      "blue ribbons",
+      "white thighhighs",
+      "bare breasts",
+      "nipples",
       "kneeling",
-      "looking up",
-      "holding scroll",
-      "star scroll",
-      "astrolabe chart",
-      "navy cushion",
-      "moonlit tower",
-      "arched window",
-      "stone tracery",
-      "silver moonbeam",
-      "parchment map",
-      "brass weights",
-      "vaulted ceiling",
-      "cool lunar silver",
-      "midnight blue",
-      "reverent mood",
-      "quiet night",
-      "vertical composition",
-      "candid angle",
+      "velvet cushions",
+      "spread legs",
+      "heavy blush",
+      "teary eyes",
+      "parted lips",
+      "looking at viewer",
+      "observatory bedroom",
+      "moonlight",
+      "blue glow",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "celestial grace",
-      "noble stillness",
-      "crisp light",
-      "ancient astronomy",
-      "dreamy atmosphere"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -84,39 +76,21 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "尤诺 · 月轮观星塔的星图与蓝丝微光",
+    "title": "尤诺 · 月光祭坛榻上褪去神装仅留星月丝带与白丝",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall arched stone tower window pouring radiant silver moonlight beams downward",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "deep navy star-embroidered floor cushion bathed gently in pale silver",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "unrolled antique parchment astrolabe scroll weighted quietly by brass corners",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
     ]

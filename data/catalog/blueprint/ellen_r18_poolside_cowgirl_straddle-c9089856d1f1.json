@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ellen_r18_poolside_cowgirl_straddle",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1066,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "独自坐在微暖的池边石阶上，一手轻撑池沿，低眸注视水面荡开的涟漪",
+    "action": "独自跨坐池阶，一手撑地、一手腿间自抚",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "wide three-quarter angle across the glossy tiled deck, low horizon line reflecting underwater cyan lights and quiet evening steam",
+    "camera": "from below, medium shot",
     "category": "深层欢愉",
     "characterId": "ellen_joe",
     "coverageTags": [
@@ -33,40 +33,25 @@
       "masturbation"
     ],
     "outfitId": "shark_swimsuit",
-    "promptProse": "Inside a hushed indoor heated pool hall at night, she sits relaxed on the top submerged stone step with one palm braced lightly against the damp tiled rim. Her other hand trails gently across the warm water surface, stirring slow concentric ripples that catch the glowing aqua reflections below. With her gaze lowered softly toward the shimmering pool, soft steam drifts upward around her shoulders and curls toward the dark vaulted ceiling. Deep cobalt lane tiles and diffused recessed wall sconces bathe the empty poolside in an intimate, velvety twilight glow. A quiet stillness fills the vaulted room, broken only by faint water lapping against the smooth concrete edge.",
+    "promptProse": "Seen from a low angle at the quiet poolside at night, Ellen sits astride a wide submerged stone step with one palm planted on the wet edge and her shark tail trailing cleanly into the water behind her. Underwater blue lamps cast shifting caustics across her flushed skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "indoor pool",
-      "nighttime",
-      "seated on steps",
-      "poolside rim",
-      "warm water",
-      "water ripples",
-      "submerged lights",
-      "cyan reflections",
-      "caustic light",
-      "rising steam",
-      "glossy tiles",
-      "hand on tile",
-      "trailed fingertips",
-      "downward gaze",
-      "relaxed posture",
-      "vaulted ceiling",
-      "wall sconces",
-      "dark windows",
-      "cobalt water",
-      "intimate mood",
-      "quiet atmosphere",
-      "wide shot",
-      "three-quarter angle",
-      "soft mist",
-      "low light",
-      "ambient glow",
-      "wet stone",
-      "evening solitude",
-      "cinematic lighting",
-      "anime illustration"
+      "straddling",
+      "hand on ground",
+      "poolside",
+      "water",
+      "wet skin",
+      "heavy blush",
+      "parted lips",
+      "caustics",
+      "blue lighting",
+      "night",
+      "from below",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "straddling",
@@ -77,43 +62,15 @@
       "heavy_blush"
     ],
     "timeOfDay": "夜间",
-    "title": "艾莲·乔 · 泳池台阶的微澜独处",
-    "animaCaption": "She rests seated on the warm stone steps of a quiet indoor swimming pool at night, leaning slightly with one hand pressed to the wet tile border. Her free fingertips skim the glossy surface of the water, watching gentle glowing ripples spread outward. Thin wisps of heated mist curl across the pool and fade into the shadowy glass windows along the far wall. Submerged cyan lights illuminate the rippling surface from beneath, casting dancing caustic patterns over her cheek and the pale poolside stones. The deserted nocturnal setting feels calm, intimate, and deeply atmospheric.",
+    "title": "艾莲·乔 · 泳池台阶的湿身独处",
+    "animaCaption": "Straddling the broad wet stone pool step with her dark crimson-and-black bikini pushed below her bare chest and aside at the hip, she braces one hand on the stone while touching herself between her thighs as her shark tail rests in the blue-lit water behind her. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.3,
-      0.86,
-      0.64
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tiled pool edge",
-        "bbox": [
-          0.58,
-          0.66,
-          0.97,
-          0.99
-        ]
-      },
-      {
-        "caption": "glowing water surface",
-        "bbox": [
-          0.58,
-          0.01,
-          0.97,
-          0.28
-        ]
-      },
-      {
-        "caption": "wall sconces",
-        "bbox": [
-          0.18,
-          0.66,
-          0.56,
-          0.99
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

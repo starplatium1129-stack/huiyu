@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_r18_b5_01",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1563,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "hori_kyouko_r18_b5_01",
-    "title": "堀京子 · 深夜客厅的安静亲密",
+    "title": "堀京子 · 弟妹入睡后客厅的主控跨坐",
     "category": "主控骑乘",
     "characterId": "hori_kyouko",
     "description": "创太终于睡熟。京子把宽大的居家T恤推到胸口以上，跨坐在你的腰间。她抓起你的领带缠在自己手腕上，那双琥珀色的眸子里闪烁着她特有的、只对宫村展露的轻度受虐欲望——「宫村……力气再大一点……掐住我的脖子……稍微粗暴一点也可以哦……」",
-    "location": "深夜微光温柔的客厅编织地毯与低矮沙发旁",
-    "action": "斜倚在温暖的客厅编织地毯与沙发靠垫旁，指尖轻抚软垫绒边，微侧脸庞望向微弱台灯光晕",
+    "location": "堀家客厅地毯·深夜",
+    "action": "跨坐腰间居家T恤高推露胸，抓领带自缚手腕，咬唇渴求粗暴对待",
     "timeOfDay": "night",
     "lighting": "warm_cinematic_lighting",
-    "camera": "横向宽幅柔暗居家构图，暖橙落地台灯与深蓝窗外夜影对比，家居角落柔焦虚化",
+    "camera": "low angle, pov, medium shot",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -30,42 +29,28 @@
       "bare_breasts",
       "bouncing_breasts"
     ],
-    "promptProse": "She sits comfortably sideways against the low cushioned sofa base atop a thick braided floor rug, trailing relaxed fingertips across a soft knit throw while casting a tender pensive gaze sideways toward gentle lamplight off-frame. Smooth low oak coffee tables hold a pair of ceramic mugs beside tidy stacked magazines dusted with dim golden reflections. Behind the peaceful living area, clean plaster walls frame quiet potted indoor plants catching muted amber highlights from a corner shade lamp. Across the distant curtained balcony door, deep midnight blue rests calmly behind softly gathered sheer linen folds. Warm amber home glow softens her tranquil profile against cool slate shadows, framed as a candid wide shot with shallow depth of field.",
+    "promptProse": "On the quiet living-room rug late at night, Hori shoves her oversized cream T-shirt up above her bare breasts and settles astride her partner's lap in cowgirl position. Winding his dark necktie tightly around her own raised wrists, she leans forward biting her lip with an ardent, deeply flushed plea under the dim warm living-room lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "sitting on rug",
-      "leaning on sofa",
-      "relaxed posture",
-      "looking away",
-      "gaze away",
-      "tender expression",
-      "quiet smile",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "bound wrists",
+      "necktie",
+      "leaning forward",
+      "biting lip",
+      "heavy blush",
       "living room",
-      "woven rug",
-      "low cushioned sofa",
-      "oak coffee table",
-      "ceramic mugs",
-      "potted indoor plant",
-      "corner shade lamp",
-      "plaster wall",
-      "sheer linen curtain",
-      "night window",
-      "late night",
-      "warm amber glow",
-      "cool slate shadows",
-      "warm-cool contrast",
-      "cozy intimacy",
-      "candid framing",
-      "wide shot",
-      "horizontal composition",
+      "warm lighting",
+      "from below",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft bokeh"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -87,42 +72,14 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She leans peacefully along the base of a low cushioned sofa on a thick woven rug, brushing her fingertips gently across soft knit fabric while looking calmly sideways off-frame. A compact oak coffee table holds two ceramic mugs catching faint golden lamplight. Smooth plaster walls sit quietly beside leafy potted plants in the cozy living room. Sheer linen curtains soften the calm midnight blue glowing beyond the balcony door. Warm amber home lighting balances cool night shadows in candid horizontal framing with soft bokeh.",
+    "animaCaption": "Riding astride her partner's lap on the living-room rug with her cream T-shirt bunched above her bare breasts, Hori winds his necktie around her own wrists and leans forward biting her lip in a heavy blush. Dim warm lamplight frames her urgent expression. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "warm corner fabric shade lamp",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "two ceramic mugs on oak table",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "leafy potted indoor corner plant",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

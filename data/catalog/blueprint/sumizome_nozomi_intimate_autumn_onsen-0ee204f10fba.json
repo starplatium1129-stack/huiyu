@@ -1,59 +1,45 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_intimate_autumn_onsen",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2011,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "characterId": "sumizome_nozomi",
     "outfitId": "shrine_miko",
     "id": "sumizome_nozomi_intimate_autumn_onsen",
-    "title": "墨染希 · 枫林私汤的暮色红叶",
+    "title": "墨染希 · 枫林私汤的绯红水汽",
     "category": "私密温存",
-    "description": "夕阳映照的枫林隐秘私汤中，她轻倚在温润石池内侧，指尖轻捧一汪暖泉，视线微微垂落望向随波飘过的鲜红枫叶与暮色水汽。",
-    "recommendedSize": "1024x1536",
-    "location": "夕阳枫林环抱的隐秘露天温泉池",
-    "action": "倚在石池边缘轻捧温热泉水，低眸望向漂过面前的鲜红枫叶",
+    "description": "后山深处的私人温泉被层层枫树环绕，绯红落叶铺满池畔。希浸泡在温热的泉水里，白皙的肩颈在水雾中泛着迷人的浅粉。当水声轻响时，她下意识将泉水捧起遮在身前，水滴自发梢滴落，眼中既有害羞也有期待已久的深情。",
+    "recommendedSize": "832x1216",
+    "location": "secluded autumn maple hot spring",
+    "action": "当水声轻响时，她下意识将泉水捧起遮在身前，水滴自发梢滴落，眼中既有害羞也有期待已久的深情",
     "timeOfDay": "sunset",
-    "lighting": "暮色火烧云余晖穿透红枫叶，映暖乳白泉雾",
-    "camera": "竖屏略高斜侧抓拍，温柔秋日浅景深展现红叶与暖雾层次",
-    "mood": "含蓄柔美、浸染秋枫暮香的静谧私密感",
-    "promptProse": "She leans serenely against the warm weathered stone wall of the secluded autumn hot spring, cupping a handful of steaming mineral water gently in her palms while lowering her tranquil gaze toward a bright crimson maple leaf drifting past her fingertips. High above, glowing scarlet and amber maple branches arch gently across fading dusk sky filtering soft golden rays into drifting white vapor. Smooth moss-flecked woodland stones cradle the quiet pool steeped in crisp soothing autumn evening air. Down along the foreground water border rest a bright floating red maple leaf and a small wooden bath bucket perched on dark damp rock. Warm golden sunset foliage blends lovingly with cool translucent rising steam in a poetic vertical candid perspective finished with silky shallow depth of field.",
+    "lighting": "golden dusk glowing through crimson maple leaves",
+    "camera": "medium shot, eye level",
+    "mood": "温存与明媚",
+    "promptProse": "Surrounded by crimson maple trees and fallen autumn leaves beside a quiet mountain spring, Nozomi pauses in the steaming water as golden sunset light filters through the branches. Water drips from her wet hair tips as she meets the viewer's gaze with shy warmth. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "reclining",
       "hot spring",
       "onsen",
-      "cupping water",
-      "looking down",
-      "maple leaf",
       "autumn",
-      "sunset",
-      "stone rim",
+      "maple leaves",
+      "soaking",
       "steam",
-      "water ripples",
-      "red foliage",
-      "wooden bucket",
-      "mossy rock",
-      "warm dusk light",
-      "cool mist",
+      "wet hair",
+      "wet skin",
+      "shy",
+      "blush",
+      "looking at viewer",
+      "sunset",
+      "medium shot",
       "shallow depth of field",
-      "soft bokeh",
-      "poetic mood",
-      "tranquil evening",
-      "candid framing",
-      "outdoor bath",
-      "vivid autumn",
-      "peaceful stillness",
-      "soft focus"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She rests peacefully along the mossy stone rim of a secluded woodland hot spring, gently cupping steaming water as she watches a vivid crimson maple leaf drift smoothly across the surface. Overhead glow layered scarlet and amber autumn maple branches beneath soft sunset skies. Along the lower stone edge rest a floating bright red leaf and a smooth small cedar wooden bucket. Warm autumn dusk light balances cool rising mineral steam in a serene vertical candid view shaped by delicate shallow depth of field.",
+    "animaCaption": "Soaking nude in a secluded mountain hot spring framed by red autumn maples at sunset, she lifts cupped water defensively before her chest and looks toward the viewer with a shy warm blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -70,39 +56,13 @@
     ],
     "nsfwProse": "Unclothed in the clear steaming hot spring up to her chest, she raises wet hands toward her collarbones while droplets glisten over her bare flushed shoulders.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "glowing red autumn maple canopy",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "floating crimson maple leaf",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "small smooth cedar wooden bucket",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

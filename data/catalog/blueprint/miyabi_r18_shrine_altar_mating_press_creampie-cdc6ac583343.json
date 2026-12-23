@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "miyabi_r18_shrine_altar_mating_press_creampie",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1076,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "侧卧在厚实朱红锦缎软垫上安静收敛呼吸，双手轻叠置于垫边柔顺织物旁，沉静双眸凝望案头摇曳烛光",
+    "action": "侧卧红缎垫半裹半透朱红薄纱若隐若现，双手托胸与深层自抚，红眸流泪娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖构图偏左俯侧拍，右侧预留朱红木柱与微光烛台，浅景深突显庄重静谧",
+    "camera": "from side, medium shot",
     "category": "深层欢愉",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "miyabi_r18_shrine_altar_mating_press_creampie",
     "kreaStyleHint": "r18_passionate_love",
     "lighting": "神殿长明烛台摇曳的金光与御神木幽幽磷光交织在朱红锦缎上的神圣光影",
-    "location": "深山古社内殿铺展朱红锦缎软垫的安静一角",
+    "location": "深山古社内殿朱红锦缎软垫正中央",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Half-wrapped in a gossamer see-through vermilion silk robe parted over her bare legs, her full breasts and nipples show through the sheer fabric as she cups her chest and masturbates beneath the hem.",
@@ -35,40 +35,26 @@
       "masturbation"
     ],
     "outfitId": "vermilion_silk_robe",
-    "promptProse": "She reclines calmly on her side upon a thick crimson silk floor cushion, resting her folded hands gently near the smooth woven border while her composed gaze holds steady toward a flickering shrine candle off to the right. Overhead, heavy aged dark timber beams span softly above pale smoked plaster shrine walls. Along the right alcove, a tall vermilion lacquered column glows warmly beside delicate hanging brass ornaments. Below across dark oiled floorboards, subtle warm candle reflections shimmer quietly beside woven rush matting. Warm golden candlelight contrasts deeply with cool mountain midnight shadow in solemn vertical framing with shallow depth of field.",
+    "promptProse": "Reclining barefoot on thick vermilion brocade cushions inside a secluded mountain shrine sanctuary at night, Miyabi wears only a gossamer see-through vermilion silk robe draped loosely over her curves. Cupping one full breast through the translucent red silk with one hand, she slips her other hand beneath the parted hem to masturbate slowly, biting her lip as tender tears gather in her eyes. Flickering golden altar candlelight blends with faint pale luminescence from the sacred tree. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "blurred background",
-      "photo background",
-      "vertical composition",
-      "1girl",
-      "solo",
-      "lying on side",
-      "shrine interior",
-      "crimson cushion",
+      "lying",
+      "on side",
+      "hand on own breast",
+      "teary eyes",
+      "heavy blush",
+      "biting lip",
+      "cushion",
+      "shrine",
       "candlelight",
-      "late night",
-      "off-camera gaze",
-      "calm expression",
-      "warm amber flame",
-      "cool dark shadow",
-      "indoor",
-      "solemn mood",
+      "glowing",
+      "night",
+      "from side",
+      "medium shot",
       "shallow depth of field",
-      "natural posture",
-      "candid photography",
-      "soft bokeh",
-      "realistic texture",
-      "natural lighting",
-      "subtle film grain",
-      "balanced framing",
-      "depth layering",
-      "organic shadows",
-      "rich atmosphere",
-      "cinematic tones",
-      "crisp focus",
-      "gentle contrast"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "shrine",
@@ -85,52 +71,15 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "星见雅 · 古社红缎软垫的静夜守心",
-    "animaCaption": "Inside the quiet sanctuary of an ancient mountain shrine late at night, she rests gracefully on her side upon a plush crimson silk cushion, placing both hands calmly near the woven edge while gazing thoughtfully toward a flickering brass candle. Heavy aged timber rafters run cleanly across the top margin. Along the right edge, a vermilion wooden pillar reflects warm amber glow down toward polished dark floorboards below. Warm shrine candlelight balances cool midnight gloom in candid vertical framing with shallow depth of field.",
+    "title": "星见雅 · 神社红缎与朱红薄纱",
+    "animaCaption": "Reclining on the crimson shrine cushions in a sheer vermilion silk robe revealing her curves, Miyabi cups her breast with one hand and slips the other beneath the parted hem to masturbate. Golden altar candlelight and faint sacred glow catch her tearful, heavily flushed face. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "heavy aged dark timber shrine ceiling beams",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "tall vermilion lacquered wooden sanctuary column",
-        "bbox": [
-          0.21,
-          0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "small brass candlestick glowing with warm flame",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "dark oiled shrine floorboards catching soft reflections",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

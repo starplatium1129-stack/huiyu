@@ -1,64 +1,50 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_r18_bubble_bath",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 503,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "舒适地半靠在满是洁白泡沫的浴缸内，指尖轻拨起一小撮漂浮气泡，歪头看着泡泡在微光中闪烁折射",
+    "action": "泡在泡泡浴里",
     "adult": true,
     "adultArtistHint": "@atdan",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "斜侧低俯竖屏抓拍，前景泡沫颗粒与漂浮小鸭子清晰灵动，镜面与窗帘柔和虚化，浅景深",
+    "camera": "intimate medium shot, low-angle three-quarter waterline perspective across the bath",
     "category": "成人",
     "characterId": "kitagawa_marin",
-    "description": "夜间浴室温暖湿润，白玉般的宽敞浴缸里堆满轻盈细腻的白色泡泡，水汽柔化了灯光边缘。",
+    "description": "宽敞奢华的圆形浴缸里注满了白色的香氛泡泡，海梦整个人泡在水里，双手捧起一大团泡沫吹向你，白皙曼妙的曲线在水下若隐若现——「呼——哈哈，吹到你脸上了！浴缸超级大哦，一个人泡太冷清了，快点脱掉衣服进来嘛！」",
     "id": "kitagawa_marin_r18_bubble_bath",
     "kreaStyleHint": "",
-    "lighting": "柔和暖白浴室顶灯穿过水汽，给洁白泡沫与浅色瓷砖映出通透粉暖光泽。",
-    "location": "水雾轻盈的现代家庭浴室",
-    "mood": "轻松、明亮、治愈",
+    "lighting": "soft warm light and steam",
+    "location": "海梦家浴室",
+    "mood": "元气娇羞",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines comfortably inside the foam-filled bathtub pinching a delicate cluster of floating bubbles upward while tilting her head curiously at the shimmering light. Overhead, faint wispy vapor softens sleek white subway wall tiles beneath a steamed rectangular mirror frame. At the lower left corner, a cheerful bright yellow rubber duck floats brightly amid pearly glossy bath suds. Across the lower right foreground, towering airy white bubble peaks catch rainbow reflections over rippled warm water. Warm ceiling downlights counter cool misty bathroom tones in a playful vertical capture with shallow depth of field and delicate ambient textures across the surrounding room.",
+    "promptProse": "Captured from a playful low three-quarter waterline perspective skimming the surface of the round bath, Marin sits nude surrounded by thick foam, cupping a cloud of bubbles in both hands and blowing them toward the viewer while warm light glows through rising steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "bathing",
-      "bathtub",
+      "nude",
       "bubble bath",
-      "foam",
-      "bubbles",
-      "head tilt",
-      "curious",
-      "touching bubbles",
-      "rubber duck",
+      "holding bubbles",
+      "blowing bubbles",
       "steam",
-      "bathroom",
-      "subway tiles",
-      "mirror",
-      "night",
-      "warm light",
-      "cool mist",
-      "playful",
-      "cozy",
-      "indoor",
-      "soft lighting",
-      "shiny",
-      "happy",
-      "relaxed",
+      "both hands",
+      "waterline",
+      "warm lighting",
+      "medium shot",
+      "low angle",
+      "three-quarter view",
       "shallow depth of field",
-      "candid",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -71,42 +57,16 @@
       "three_quarter_view"
     ],
     "timeOfDay": "夜晚",
-    "title": "喜多川海梦 · 夜晚绵密泡泡浴",
-    "animaCaption": "She relaxes deeply within the bubbly modern tub lifting a small clump of foam thoughtfully as she studies sparkling highlights. Light steam blurs the sleek white tiled wall and mirror edge soaring above her. A playful yellow rubber duck drifts warmly near lower left balanced by rich iridescent soap suds heaped across lower right. Soft amber bathroom glow balances cool misty highlights in a joyful vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes.",
+    "title": "喜多川海梦 · 泡泡浴",
+    "animaCaption": "Seen from a low three-quarter perspective right at the steaming waterline of the round tub, Marin sits nude amid thick white bubbles, cupping foam in both palms to playfully blow it toward the viewer. Warm bath lighting glows softly through the mist across her bare shoulders and chest. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "steamed white ceramic subway wall tiles beneath a bathroom mirror",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "bright yellow rubber duck floating smoothly amid dense suds",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "mounded iridescent white soap bubbles glistening over water",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

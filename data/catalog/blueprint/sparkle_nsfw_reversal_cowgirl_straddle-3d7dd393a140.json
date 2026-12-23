@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "sparkle_nsfw_reversal_cowgirl_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1053,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "sparkle_nsfw_reversal_cowgirl_straddle",
-    "title": "花火 · 奢华客房烛影软榻的微醺夜",
+    "title": "花火 · 反被客为主的小恶魔失控骑乘",
     "category": "主控骑乘",
     "characterId": "sparkle_hsr",
     "description": "客房柔软的大床上，原本想占据主动权戏弄你的花火，反被你牢牢扣住纤细的手腕按在胸膛上。她浑身赤裸跨坐在你的腰胯之间，随着腰肢的上下剧烈沉降，娇小柔嫩的身躯被填得满满当当。原本挺立微鼓的娇小雪乳随节奏剧烈震颤，粉红稚嫩的乳头挺立充血。她咬着嘴唇娇喘连连，眼角泛起生理性的泪花，声音微颤却依然逞强——「啊……哈……明明是我想逗你的……为什么……为什么会这么舒服啊……！」",
-    "location": "奢华客房宽大软榻中央",
-    "action": "安静跪坐在宽大柔软靠垫中央，双手轻抵身侧平滑床头矮柜边缘，微抬眼眸含笑望向摇曳霓虹",
+    "location": "匹诺康尼奢华客房真丝软榻中央",
+    "action": "双手被按在胸前跨坐腰间骑乘，娇小雪乳剧烈晃动，眼角含泪咬唇失神娇喘",
     "timeOfDay": "深夜",
     "lighting": "床头暧昧的粉紫调氛围壁灯与汗水光泽",
-    "camera": "竖屏平视斜侧抓拍，借窗外繁华霓虹夜景与暖光壁灯营造华丽层次",
+    "camera": "from below, pov, cowboy shot",
     "mood": "反被攻陷",
     "sceneTags": [
       "bedroom",
@@ -29,41 +29,29 @@
       "heavy_blush",
       "teary_eyes"
     ],
-    "promptProse": "She kneels with playful poise at the center of oversized plush cushions atop the luxury suite bed, resting both palms gently against the smooth bedside ledge while tilting her chin up with a bright teasing smile toward glowing neon lights outside the tall window. Above her, sleek dark fluted headboard panels rise smoothly beneath warm gilded wall sconces casting soft amber pools across the room. Along the glass perimeter, vibrant midnight city glare casts hints of magenta and cyan across crisp velvet drapery. Down beside the lower mattress edge sit a sleek marble side table and a chilled crystal flute gleaming softly with warm reflected amber. Warm suite sconce illumination clashes dramatically with cool glowing skyline neon in a glamorous vertical candid perspective shaped by silky shallow depth of field.",
+    "promptProse": "On silk sheets inside a luxury Penacony suite, a completely nude Sparkle rides her partner in cowgirl position with her wrists held pinned against his chest, tables turned on her teasing. Biting her lip with flushed cheeks and physiological tears in her eyes, she glows beneath dim pink-and-purple bedside wall lighting in first-person view from below. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "kneeling",
-      "luxury bed",
-      "cushions",
-      "looking away",
-      "playful smile",
-      "hotel suite",
-      "night",
-      "neon skyline",
-      "wall sconce",
-      "warm amber glow",
-      "magenta neon",
-      "cyan light",
-      "fluted headboard",
-      "marble table",
-      "crystal flute",
+      "1boy",
+      "hetero",
+      "cowgirl position",
+      "straddling",
+      "wrists held",
+      "biting lip",
+      "teary eyes",
+      "blush",
+      "silk sheets",
+      "bed",
+      "pink and purple light",
+      "from below",
+      "pov",
+      "cowboy shot",
       "shallow depth of field",
-      "soft bokeh",
-      "glamorous mood",
-      "high rise",
-      "candid framing",
-      "color contrast",
-      "quiet night",
-      "velvet curtain",
-      "soft shadows",
-      "intimate luxury"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "nsfw_nude",
@@ -86,42 +74,14 @@
       "vaginal",
       "sweat"
     ],
-    "animaCaption": "She kneels gracefully among large soft cushions on an opulent hotel bed, bracing her palms lightly along the smooth bedside edge while glancing playfully upward toward glittering neon cityscape light. Dark fluted wall paneling and gilded sconces glow warmly overhead in the quiet luxury suite. Near the lower frame rest a dark marble side table and a sparkling crystal flute glass. Warm golden lamp tones contrast cool vivid neon reflections in a rich vertical candid scene with lush shallow depth of field.",
+    "animaCaption": "Completely nude atop silk sheets, she rides astride the viewer while her wrists are held pinned against their chest, biting her lip through flushed tears and defiant breaths. Dim pink-and-purple wall lamplight shimmers across her sweat-glossy skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "gilded hotel wall sconce light",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "sleek dark marble side table",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "sparkling crystal flute glass",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

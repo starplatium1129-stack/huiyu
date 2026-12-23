@@ -1,56 +1,50 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_pure_nude_sheets",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1884,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "chizuru_r18_pure_nude_sheets",
     "characterId": "mizuhara_chizuru",
-    "title": "水原千鹤 · 深夜白褥的微光倾诉",
+    "title": "水原千鹤 · 纯白床单上的倾心绝顶",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
     "sampleRating": "R18",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
-    "description": "卸去白日所有忙碌的深夜主卧里，温暖微光映照着松软洁白的床褥。她安静侧卧在微乱的被褥间，长发自然散落枕畔，一手轻轻拉住柔软的薄被边缘，泛红的眼角垂向近旁亮着暖光的床头台灯。",
-    "action": "侧卧在微乱白色床褥间，一手轻握薄被边缘，视线垂向床头微光",
-    "location": "拉着遮光帘的深夜安静主卧纯白大床",
+    "description": "夜晚温馨整洁的单人公寓内，千鹤侧卧在蓬松的白被之间。脱去平日严防死守的伪装与防线，微卷的棕色秀发凌乱散在枕侧。她单手将薄被拉至锁骨下方，轻咬下唇，那双清亮的大眼睛泛着难以抑制的羞涩水雾，凝望着近在咫尺的恋人。",
+    "action": "侧卧在微乱的白色床褥中，褪去平日职业假面的长发披散，一手将薄被稍稍拉过胸前，咬着唇瓣双颊绯红，眼神湿润而真挚地凝望",
+    "location": "深夜主卧纯白大床",
     "timeOfDay": "深夜",
-    "mood": "卸下防备、细腻真挚的深夜私密氛围",
-    "lighting": "低亮度暖橘床头灯从左侧勾勒出柔润光影，床尾融入幽静夜色",
-    "camera": "略高于床面的斜侧广角抓拍，白被褶皱虚化前景，景深柔和",
+    "mood": "极致高潮",
+    "lighting": "床头台灯洒在雪白肌肤上的暖光",
+    "camera": "cowboy shot, slightly high-angle three-quarter bedside view, intimate warm lighting",
     "promptTokens": [
-      "reclining on bed",
-      "holding blanket edge",
-      "looking down",
-      "gazing aside",
-      "tousled white sheets",
-      "soft blanket",
-      "down pillows",
-      "oak bed frame",
-      "pleated fabric lamp",
-      "wooden nightstand",
-      "ceramic tea mug",
-      "script binder",
-      "sticky notes",
-      "hairpin on napkin",
-      "pale wallpaper",
-      "dark curtains",
-      "dust motes",
-      "amber bedside glow",
-      "charcoal shadows",
-      "quiet bedroom",
-      "soft cotton texture",
-      "intimate calm mood",
-      "subtle contrast",
-      "slightly elevated angle",
+      "long hair",
+      "hazel eyes",
+      "bare shoulders",
+      "collarbone",
+      "lying on side",
+      "holding sheets",
+      "pulling sheet to chest",
+      "heavy blush",
+      "biting lip",
+      "looking at viewer",
+      "white sheets",
+      "bed",
+      "bedroom",
+      "apartment",
+      "warm bedside lamp",
+      "soft lighting",
+      "cowboy shot",
+      "slightly high angle",
       "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "late night",
+      "from above",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
     "sceneTags": [
@@ -66,52 +60,25 @@
       "three_quarter_view",
       "from_above"
     ],
-    "promptProse": "She reclines sideways across softly tousled white sheets in a quiet bedroom, fingertips gently gathering the edge of a lightweight soft blanket as she looks thoughtfully downward toward the glowing bedside lamp. Plump down pillows and curved folds of cotton linen nestle around her shoulders across the minimalist oak frame. Realistic late-night details include a ceramic tea mug left on the nightstand, a script binder with sticky note tabs tucked beside it, and a delicate hairpin resting on a folded napkin. On the left a pleated fabric lamp casts intimate amber circles across pale wallpaper, while to the right dark draped curtains conceal the sleeping city street beyond. Warm golden light melts softly into cool charcoal bedroom shadows as faint dust floats near the shade in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "Framed from an intimate slightly high three-quarter angle beside the bed, Mizuhara Chizuru lies nude on her side across white bedsheets with her wavy chestnut hair spread over the pillow, pulling the sheet up to her chest while bare shoulders and slender legs peek out. Biting her lip with a heavy blush, she looks up softly under the warm bedside lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "She reclines on her side in tousled white sheets, holding the edge of a soft blanket while gazing down toward the warm bedside lamp. Plump pillows and deep cotton folds frame the minimalist oak bed. Everyday clutter includes a ceramic tea mug, a paper script binder with sticky tabs, and a hairpin resting on a napkin. A pleated lamp glows amber on the left, while dark curtains hush the window wall on the right. Soft golden lamplight blends smoothly into quiet charcoal shadows as faint dust motes drift in a slightly elevated candid wide shot.",
+    "animaCaption": "Captured from a slightly high three-quarter bedside angle under warm lamplight, Chizuru lies nude on her side across white bedsheets, drawing the linen up to her chest over her bare shoulders and legs. Biting her lip with a deep blush, she meets the viewer's gaze with candid vulnerability. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "cleavage",
       "bare legs"
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.24,
-      0.86,
-      0.72
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "pleated bedside lamp on wooden nightstand",
-        "bbox": [
-          0.24,
-          0.01,
-          0.6,
-          0.22
-        ]
-      },
-      {
-        "caption": "script binder with sticky tabs",
-        "bbox": [
-          0.62,
-          0.01,
-          0.97,
-          0.22
-        ]
-      },
-      {
-        "caption": "dark draped window curtains",
-        "bbox": [
-          0.24,
-          0.74,
-          0.6,
-          0.99
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "nsfwProse": ""
   }
 }

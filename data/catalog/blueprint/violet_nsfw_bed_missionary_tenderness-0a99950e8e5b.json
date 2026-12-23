@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "violet_nsfw_bed_missionary_tenderness",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1395,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "安静仰卧在洁白软毯与羽绒枕之间，双手自然轻叠在身前信笺上，视线偏往窗边拂动的晨曦轻纱。",
+    "action": "薄纱前襟敞开大开双腿仰卧展示私密处，机械手指轻抚雪胸与平坦小腹，晨光下含泪微笑",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖构图略高斜侧近景，柔亮浅景深展现轻纱帷幔通透质感",
+    "camera": "high angle, pov",
     "category": "成人私密",
     "characterId": "violet_evergarden",
     "coverageTags": [
@@ -17,49 +17,35 @@
       "h_cg",
       "pure_love"
     ],
-    "description": "柔和晨光穿透欧式轻纱帷幔洒满宽大床榻，她安静仰卧在软毯与枕头间，侧首望向随风轻晃的窗纱。",
+    "description": "纯白薄纱真丝睡裙前襟完全敞开，露出宛如初雪般无瑕的一对娇挺粉嫩双乳与挺立粉红乳头。下身身着纯白开档蕾丝，双腿在凌乱白床单上大开曲起，花瓣晶莹水润。薇尔莉特银白色的机械手指轻轻覆在自己丰盈的胸口与小腹上，感受着呼吸的急促起伏，金发如阳光散落满枕席，澄澈蓝眸泛着幸福水光。",
     "id": "violet_nsfw_bed_missionary_tenderness",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "柔和金白晨光穿透薄纱漫射整张床榻，空气温暖通透",
-    "location": "欧式古典高柱四帷双人床卧室，白色轻纱帷幔与高耸拱形长窗",
-    "mood": "纯净、圣洁、柔和、安宁",
+    "lighting": "穿透白色薄纱窗帘的柔白晨光，勾勒出雪白晶莹的娇躯曲线",
+    "location": "轻纱帷幔轻垂的宽大欧式双人床",
+    "mood": "圣洁无垢与情愫苏醒的极致纯爱",
     "negativeTokens": [],
     "nsfwProse": "Her lace-trimmed white silk nightgown falls completely open down the front to bare her breasts and pink nipples, while sheer white crotchless lace panties expose her glistening pussy between her spread knees.",
     "outfitId": "charming_nightgown_slip",
-    "promptProse": "She rests serenely on her back between crisp white down pillows and soft layered throws on the antique four-poster bed, folding both hands gently over a folded cream paper letter while gazing peacefully sideways toward drifting sheer curtains lit by early dawn. High above, tall carved wooden bedposts uphold airy white gauze canopy drapes billowing softly beneath pale golden morning sunbeams. Along the flanks, soaring arched classical windows flood luminous pastel morning light evenly across delicate cream wall moldings. Down at the lower corners, neat folded white cotton bedding drapes smoothly past dark parquet wood floors gleaming faintly in dawn warmth. Bright soft champagne sunrise balances delicate cool linen shadows inside the serene bedroom, shot from a slightly elevated vertical candid angle with shallow depth of field.",
+    "promptProse": "Lying on her back across the rumpled white sheets of a wide canopy bed, Violet lets her lace-trimmed white silk nightgown fall wide open to bare her breasts while her legs part widely in white crotchless lace panties. She rests her articulated silver prosthetic fingers lightly over her chest and belly, smiling through tender tears as she gazes up toward the viewer. Soft morning sunlight filters through the white sheer bed curtains across her pale skin and scattered hair. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lying on back",
-      "holding folded letter",
-      "looking to the side",
-      "serene tender gaze",
-      "classical bedroom",
-      "four poster bed",
-      "white gauze canopy",
-      "billowing sheer curtains",
-      "arched classical windows",
-      "early morning sunrise",
-      "cream wall molding",
-      "crisp white pillows",
-      "cotton layered bedding",
-      "dark parquet floor",
-      "champagne warm light",
-      "cool linen shadows",
-      "airy peaceful dawn",
-      "ethereal quiet mood",
-      "vertical composition",
-      "slightly elevated angle",
-      "candid framing",
+      "lying",
+      "on back",
+      "hand on own chest",
+      "teary eyes",
+      "gentle smile",
+      "blush",
+      "looking at viewer",
+      "canopy bed",
+      "white sheets",
+      "sheer curtains",
+      "morning light",
+      "from above",
+      "pov",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft luminous bokeh",
-      "refined vintage suite",
-      "gentle breeze",
-      "restful calm"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nsfw",
@@ -74,7 +60,7 @@
       "mechanical_hands"
     ],
     "timeOfDay": "清晨",
-    "title": "薇尔莉特 · 晨曦帷幔下的静谧寝榻",
+    "title": "薇尔莉特 · 纯白蕾丝开档战袍与晨曦帷幔柔情仰卧",
     "nsfwTokens": [
       "white nightgown",
       "open clothes",
@@ -96,42 +82,14 @@
       "mechanical hands"
     ],
     "identityProseOverride": "Violet Evergarden from Violet Evergarden, an Auto Memories Doll with loose golden-blonde hair, red hair ribbons, blue eyes and articulated silver prosthetic hands.",
-    "animaCaption": "Resting peacefully amidst crisp white down pillows on a grand four-poster bed at dawn, she folds both hands gently over a paper letter looking sideways toward billowing sheer curtains. White gauze canopy drapes catch luminous morning sunlight beneath carved posts overhead. Below, neat cream cotton bedding overhangs gracefully above polished dark parquet floorboards. Warm champagne dawn glow balances soft cool linen shadows in a slightly elevated vertical candid shot with airy bokeh and shallow depth of field.",
+    "animaCaption": "Lying on her back across the white canopy bed with her silk nightgown wide open and legs parted in white crotchless panties, Violet rests her silver mechanical fingers softly over her bare chest and belly. Soft morning sunlight through the sheer curtains lights her tearful smile and flushed skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "airy white gauze bed canopy glowing in soft dawn sunlight",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "crisp white layered cotton bedding overhanging carved bed frame",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "polished dark parquet floor catching gentle pastel morning light",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

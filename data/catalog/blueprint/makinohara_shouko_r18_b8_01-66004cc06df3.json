@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_r18_b8_01",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 64,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "makinohara_shouko_r18_b8_01",
-    "title": "牧之原翔子 · 七里滨海景房的海风柔情",
+    "title": "牧之原翔子 · 七里滨海景房白裙海风柔情",
     "category": "主控骑乘",
     "characterId": "makinohara_shouko",
     "description": "海浪声回荡的窗边。大翔子小姐解开纯白连衣裙的肩带，跨坐在你的腰间。深蓝色的长发如瀑布般倾泻在你的肩头，姬发式的鬓发扫过锁骨，那双承载了无数平行时空的深邃蓝瞳泛起动情的涟漪——「咲太君……这一次的未来，我们终于走到一起了呢……」",
-    "location": "深夜微风轻拂的海景民宿阳台边",
-    "action": "并肩安坐于临海木窗台软椅上，轻倾身姿海风拂发凝望远处银色海波",
+    "location": "江之岛海景民宿·深夜",
+    "action": "跨坐在画面外同伴腰间，白裙褪至腰际，长发垂落，温柔前倾。",
     "timeOfDay": "night",
     "lighting": "silver_moonlight",
-    "camera": "横向广角夜海景，人物居右安静依坐，左侧木窗框与月色海面徐徐展开",
+    "camera": "low angle, pov, medium shot",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -29,43 +28,28 @@
       "bare_shoulders",
       "bare_breasts"
     ],
-    "promptProse": "She sits peacefully near the open coastal window frame on a cushioned wooden chair, resting both hands lightly together on the smooth timber sill while gazing softly away across the moonlit bay. Sheer white curtains billow gently inward on the cool salty breeze past polished cedar floor planks. Outside the wide balcony railing, calm midnight swells roll steadily below a bright pale moon. Soft silver reflections dance continuously across dark blue water fading toward distant cape lights. Warm bedside lamp glow contrasts warmly against cool silver sea air in candid wide framing with shallow depth of field.",
+    "promptProse": "Beside the open window of a moonlit seaside room in Enoshima, Shouko slips the delicate straps of her white silk dress down to her waist and sits astride her partner's lap. Leaning tenderly forward over him in cowgirl position with her bare breasts pressed close, she smiles softly through glistening tears as cool silver moonlight from the coastal window rims her cascading hair. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "seaside room",
-      "open window",
-      "seated",
-      "hands on sill",
-      "moonlit ocean",
-      "sheer curtains",
-      "sea breeze",
-      "table lamp",
-      "timber frame",
-      "night bay",
-      "serene smile",
-      "coastal view",
-      "silver waves",
-      "peaceful night",
       "1girl",
-      "solo",
-      "blurred background",
-      "photo background",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "leaning forward",
+      "teary eyes",
+      "gentle smile",
+      "blush",
+      "window",
+      "ocean",
+      "moonlight",
+      "from below",
+      "medium shot",
       "shallow depth of field",
-      "cinematic lighting",
-      "natural pose",
-      "looking away",
-      "sideways gaze",
-      "candid wide shot",
-      "warm and cool contrast",
-      "environmental storytelling",
-      "fine texture",
-      "atmospheric perspective",
-      "soft bokeh",
-      "detailed background",
-      "wide angle",
-      "horizontal framing"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -87,42 +71,14 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "A serene woman sits gracefully beside a wide open coastal window at night, resting her hands calmly on the wooden sill while turning her gentle gaze out over the moonlit ocean. Billowing sheer curtains and a softly glowing ceramic lamp shape the left side of the wide horizontal room. Outside, gentle midnight waves shimmer smoothly with bright silver moonlight stretching toward the far dark horizon. Warm amber indoor light blends softly against cool nocturnal sea tones with shallow depth of field.",
+    "animaCaption": "Riding gently astride her partner's lap by the seaside window with her white silk dress gathered at her waist, Shouko leans forward baring her breasts with a tender, tearful smile. Silver moonlight from the ocean window outlines her falling hair. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "silvery moonlight path shimmering softly across dark rhythmic ocean waves",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "open pale timber window frame catching gentle translucent curtain movement",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "small warm ceramic table lamp glowing softly on a wooden sill",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

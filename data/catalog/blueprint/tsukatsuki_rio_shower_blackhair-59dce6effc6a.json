@@ -1,65 +1,56 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_shower_blackhair",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 889,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "安静斜倚在深色石材浴池平滑边沿，双手稳握发光的防水玻璃平板电脑，冷静专注地浏览屏幕上图表",
+    "action": "泡浴时举着平板查看数据",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "略低斜向宽幅构图，呈现冷静理智的现代科技质感",
+    "camera": "intimate medium shot",
     "category": "成人私密",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "极简冷冽的深夜私人浴间内，她安静倚靠在几何线条浴池边沿，单手托着防水平板冷静审视流动数据。",
+    "description": "研讨会办公室深处的私人浴室里，莉音把黑发挽起，泡在温水中，单手举着防水平板，屏幕上滚动着明天的预算数据。红瞳在蒸汽中依然锐利，她轻轻推了推滑落的眼镜——「……预算案还剩最后一页。泡完这十分钟，就把它改完。」",
     "id": "tsukatsuki_rio_shower_blackhair",
     "kreaStyleHint": "",
-    "lighting": "平板屏幕冷白微光与极简暗调墙面灯带交叠，映亮静谧水雾与水面折影",
-    "location": "极简现代的千年研讨会私人石材浴室",
-    "mood": "冷峻专注、极简孤寂",
+    "lighting": "cool tablet glow, warm dim bath light, gentle steam haze",
+    "location": "千年研讨会私人浴室",
+    "mood": "冷静疏离",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nude_state",
-    "promptProse": "She rests composedly against the sleek matte edge of a sunken dark granite soaking tub inside a minimalist private bathroom, steadying a glowing waterproof glass tablet with both hands while gazing off-camera across scrolling analytical diagrams. The crisp slate basin rim, a brushed steel faucet fixture, and faint misty ripples anchor the foreground. Subtle modern details include fine condensation droplets clinging to dark ceramic tile, a neat porcelain tray holding minimalist glass dispensers, and soft steam curling upward near the corner drain. To the left stands a tall smoked-glass partition reflecting pale geometry, to the right stretches a stark window overlooking distant blue city grid lights, and behind her fades a dimly illuminated concrete wall. Cool cyan tablet illumination clashes cleanly with restrained warm recessed floor strips as delicate steam drifts slowly across the surface, framed from a candid low wide diagonal angle.",
+    "promptProse": "Rio sits in the bath with her hair pinned up, waterproof tablet in one hand, the other adjusting her glasses; cool screen light meets warm bathroom light through steam. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "leaning against tub edge",
-      "holding glass tablet",
-      "off-camera gaze",
-      "reading data screen",
-      "minimalist modern bathroom",
-      "dark granite soaking tub",
-      "brushed steel faucet",
-      "waterproof tablet",
-      "analytical diagrams",
-      "tile condensation",
-      "porcelain tray",
-      "glass dispensers",
-      "smoked-glass partition",
-      "distant city grid lights",
-      "concrete wall",
-      "recessed floor lights",
-      "cyan screen glow",
-      "warm muted floor strip",
-      "delicate rising steam",
-      "still water ripples",
-      "analytical calm mood",
-      "solitary focus",
-      "low wide angle",
-      "diagonal composition",
-      "candid framing",
-      "depth of field",
-      "sleek geometry",
+      "adult",
+      "1girl",
+      "solo",
+      "nude",
+      "reclining",
+      "tablet",
+      "bathtub",
+      "night",
+      "updo",
+      "glasses",
+      "holding tablet",
+      "adjusting glasses",
+      "steam",
+      "screen light",
+      "warm lighting",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -71,42 +62,15 @@
       "smart_device"
     ],
     "timeOfDay": "深夜",
-    "title": "调月莉音 · 深夜研讨会浴室的冷光平板",
-    "animaCaption": "She rests composedly against a sunken dark granite tub edge, holding a glowing waterproof glass tablet while gazing off-camera at scrolling diagrams. The slate rim, brushed steel faucet, and misty ripples anchor the foreground. Tile condensation, a porcelain tray with glass dispensers, and corner steam add crisp detail. A smoked-glass partition rises left, distant blue city grid lights glow right, and a concrete wall fades behind. Cool cyan screen light meets warm floor strips as steam drifts, shot from a low wide angle.",
+    "title": "调月莉音 · 研讨会深夜的数据浴",
+    "animaCaption": "One hand holds the waterproof tablet while the other adjusts her glasses above the bath. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
-      0.18,
-      0.24,
-      0.9,
-      0.64
+      0.06,
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "glowing waterproof tablet held above slate rim",
-        "bbox": [
-          0.46,
-          0.5,
-          0.78,
-          0.8
-        ]
-      },
-      {
-        "caption": "smoked-glass partition reflecting geometry left",
-        "bbox": [
-          0.06,
-          0.02,
-          0.74,
-          0.26
-        ]
-      },
-      {
-        "caption": "stark window overlooking blue city grid lights",
-        "bbox": [
-          0.1,
-          0.7,
-          0.62,
-          0.96
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

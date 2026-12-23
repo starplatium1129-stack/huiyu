@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_r18_b5_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1526,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shiina_mashiro_r18_b5_04",
-    "title": "椎名真白 · 暴雨夜画室的静默被褥",
+    "title": "椎名真白 · 纯白床单上的身体画布深情独奏",
     "category": "私密自持",
     "characterId": "shiina_mashiro",
-    "description": "雨点敲窗的樱花庄榻榻米室内，她安静侧卧在雪白软被与素描本间，指尖轻握一只未削尖的炭笔，目光澄澈而安静地望向挂满雨痕的玻璃窗。",
+    "description": "暴雨敲打着窗框。真白毫无保留地赤裸躺在白色棉被上，金色的长发如瀑布般散开。指尖在湿热泥泞的下身深处缓慢抽送，平日波澜不惊的脸庞终于染上了高潮的动人潮红——「空太……这里好烫……这就是被你喜欢上的感觉吗……」",
     "location": "樱花庄榻榻米被单·暴雨夜",
-    "action": "安静侧躺在整洁素净的白色榻榻米被褥边缘，一手轻搭柔软被角，一手捏着细长铅笔，侧目静听窗外骤雨打在玻璃上的声响",
+    "action": "仰卧床单全裸手指插穴自抚，金发铺散，双腿大开失神高潮弓腰",
     "timeOfDay": "night",
-    "lighting": "窗外偶发冷灰雨夜天光与室内昏暖桌面台灯相映，勾勒被单褶皱与散落画纸。",
-    "camera": "略高斜侧竖屏抓拍，突出被单留白、散落素描纸与雨窗纵深",
-    "mood": "静谧、纯粹、诗意",
+    "lighting": "warm_cinematic_lighting",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,41 +30,31 @@
       "pink_nipples",
       "spread_legs"
     ],
-    "promptProse": "She lies serenely on her side along the edge of crisp white tatami bedding, one hand resting softly on the folded quilt corner while her fingers loosely hold a slender pencil as she listens toward the storm off-camera. Above her glow dark rain-streaked glass windowpanes pierced faintly by chilly silver stormlight outside. In the lower left scatter loose cream sketch sheets bearing faint graphite contours across woven straw mats. Across the lower right ripple thick minimal white cotton quilt folds lit gently by a hushed warm bedside bulb. Cold stormy indigo rainlight contrasts with soft amber indoor warmth in a vertical candid angle using shallow depth of field.",
+    "promptProse": "Mashiro arches on the white futon while touching herself, her long hair spread across the pillow as thunderstorm rain strikes the window. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
+      "adult",
       "1girl",
       "solo",
-      "lying on side",
-      "holding pencil",
-      "listening",
-      "looking sideways",
-      "calm expression",
-      "tatami bedroom",
-      "rainy night",
-      "heavy storm",
-      "rain-streaked window",
-      "white cotton bedding",
-      "folded quilt",
-      "sketch sheets",
-      "graphite drawing",
-      "woven straw mat",
-      "dim bedside bulb",
-      "cool storm blue",
-      "soft amber warmth",
-      "quiet solitude",
-      "minimalist mood",
-      "vertical composition",
-      "high candid angle",
+      "nude",
+      "on back",
+      "spread legs",
+      "arched back",
+      "masturbation",
+      "futon",
+      "rain",
+      "night",
+      "hair spread out",
+      "pillow",
+      "thunderstorm",
+      "window",
+      "warm lighting",
+      "medium shot",
       "shallow depth of field",
-      "soft bokeh",
-      "photo background",
       "blurred background",
-      "natural grain",
-      "wet window light",
-      "high detail"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -80,41 +70,24 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Resting peacefully on her side across neat white tatami bedding during a heavy night storm, she holds a slim pencil quietly while listening to raindrops hitting the glass. Rain-streaked dark windowpanes shimmer faintly with cold stormlight high overhead. Loose cream sketch sheets rest across woven straw on the lower left beside crisp white quilt folds. Chilly stormy indigo contrasts softly with muted warm lamp glow inside a calm vertical candid view using shallow focus across the natural vertical frame.",
+    "animaCaption": "Lying on her back with her legs parted, her hair spreads over the pillow as rain strikes the window beside the white futon. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "dark rain-streaked windowpanes shimmering dimly with cool silver stormlight",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "loose cream sketch sheets resting quietly across woven straw mats",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "crisp minimal white cotton quilt folds warmed by soft lamp light",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

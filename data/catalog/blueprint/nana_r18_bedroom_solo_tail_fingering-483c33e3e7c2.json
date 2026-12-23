@@ -1,64 +1,47 @@
 {
   "kind": "blueprint",
   "id": "nana_r18_bedroom_solo_tail_fingering",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1277,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "斜倚在厚实床边地毯与软垫上，一手轻撑地面，另一手无意识摩挲地毯边缘，垂眼望向暖灯微光。",
+    "action": "斜倚卧室地毯，一手扶着尾巴，另一手留在身前。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "vertical low bedroom rug angle emphasizing plush woven fibers and gentle warm bedside glow",
+    "camera": "medium shot, eye level, reclining figure and rug visible",
     "category": "私密探索",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜私密卧室的床边长毛地毯上，她慵懒地斜倚在床沿靠垫旁，指尖轻拨身旁的毛绒尾饰，神情微醺放空。",
+    "description": "深夜卧室里，娜娜穿着敞开的睡衣斜倚在地毯上，尾巴留在手边。床头小夜灯照亮她的粉色发梢与地毯边缘。",
     "id": "nana_r18_bedroom_solo_tail_fingering",
     "kreaStyleHint": "",
-    "lighting": "床头微弱琥珀色夜灯洒下暖雾般的轮廓光，室内大面积浸入深蓝暗影",
-    "location": "深夜柔和暗光的私密卧室床边地毯",
-    "mood": "慵懒、静谧、深夜独处的微醺氛围",
+    "lighting": "warm orange bedside lamp on the face, hair tips and rug edge",
+    "location": "深夜私密卧室床边地毯",
+    "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sleeping_shirt",
-    "promptProse": "She leans casually sideways onto thick plush bedside carpeting and soft floor cushions, supporting her weight gently with one palm while absentmindedly brushing soft rug edges and looking peacefully downward toward warm lamp light. High above, a muted wall sconce sends soft golden pools spilling downward across calm nighttime bedroom plaster. Along the bottom left, dense tufted rug fibers catch gentle highlights bordering dark corner shadows. To the lower right, a rounded cushion rests calmly atop polished warm oak floorboards. Warm amber lamp glow counterbalances cool slate midnight corners in a hushed vertical candid angle with soft shallow depth of field.",
+    "promptProse": "Adult Nana reclines on the bedroom rug in an open sleeping shirt, stroking her tail’s base with one hand and fingering herself with the other. A warm orange bedside lamp lights her face, pink hair tips and the rug edge. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "open shirt",
+      "topless",
+      "demon tail",
+      "fingering",
       "reclining",
-      "leaning on hand",
-      "looking down",
-      "calm expression",
-      "plush rug",
-      "woven carpet",
-      "floor cushion",
-      "oak floorboards",
-      "wall sconce",
-      "warm honey light",
-      "bedroom",
-      "midnight quiet",
-      "amber glow",
-      "cool slate shadow",
-      "soft fibers",
-      "tufted texture",
-      "dim lighting",
-      "peaceful rest",
-      "vertical composition",
-      "candid angle",
+      "rug",
+      "night",
+      "hand on tail",
+      "bedside lamp",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "calm mood",
-      "gentle shadows",
-      "cozy night",
-      "stillness"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R18",
     "sceneTags": [
       "bedroom",
@@ -70,42 +53,15 @@
       "lamplight"
     ],
     "timeOfDay": "深夜",
-    "title": "娜娜 · 深夜地毯边的静谧斜倚",
-    "animaCaption": "She reclines softly against thick woven bedside carpeting, propping herself easily on one hand while brushing the textured rug border and gazing quietly downward. A dim wall sconce sheds calm honeyed light across muted bedroom walls overhead. Plush carpet fibers and a round soft cushion rest steadily along the lower foreground. Golden nocturnal warmth blends into cool dark corners in a serene vertical composition featuring softly blurred room depth. Muted honey shadows pool gently inside thick woven fibers during the tranquil midnight hour.",
+    "title": "娜娜 · 闺房暗夜捏尾敏感点自慰",
+    "animaCaption": "One hand rests at the base of her tail while the other remains between her thighs above the rug. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "dimly glowing wall sconce diffusing warm honey light against plaster",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "thick plush woven bedside carpet textured softly under amber light",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "round soft floor cushion resting lightly beside warm oak floorboards",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

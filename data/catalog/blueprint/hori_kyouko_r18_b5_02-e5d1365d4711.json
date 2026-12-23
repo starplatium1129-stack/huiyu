@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_r18_b5_02",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1564,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "hori_kyouko_r18_b5_02",
-    "title": "堀京子 · 夜间浴缸水汽小憩",
+    "title": "堀京子 · 疲惫家事后浴室的水光湿身独奏",
     "category": "水光湿身",
     "characterId": "hori_kyouko",
-    "description": "结束忙碌日常的深夜安静浴室内，她靠坐在温热白色浴缸边沿，轻阖双眼或微垂视线望着漂浮水雾与木质小桶。",
-    "location": "夜间水雾柔和的家中瓷砖浴室",
-    "action": "安静斜靠在白色浴缸内壁，低头凝望温热水面涟漪与上升热雾。",
+    "description": "忙完一整天家务与做饭后。京子随手用鲨鱼夹把长发挽在脑后，浸泡在热水浴缸中。脖颈和锁骨上青紫的吻痕在白汽中分外显眼。她的手指探入两腿之间，满足而动情地弓起脚趾——「被宫村留下的痕迹……摸上去还是烫的呢……」",
+    "location": "堀家浴室·夜",
+    "action": "浴缸中鲨鱼夹挽发露锁骨吻痕，单手探入腿间自抚，弓起脚趾轻颤",
     "timeOfDay": "night",
-    "lighting": "柔和暖白顶灯照亮弥漫水汽，在浅色瓷砖上映射温柔光斑",
-    "camera": "竖构图微俯拍，水雾与白色瓷砖构成竖向柔和层次，浅景深虚化壁灯。",
-    "mood": "舒缓松弛",
+    "lighting": "liquid_reflection_lighting",
+    "camera": "intimate vertical medium shot",
+    "mood": "湿身水光与私密自持",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,41 +30,28 @@
       "water_droplets",
       "wet_skin"
     ],
-    "promptProse": "Reclining quietly against the smooth curved rim of a white soaking tub, she rests her forearms comfortably along the porcelain edge while lowering her gaze peacefully toward the gently rippling warm water. Along the upper matte tile wall, soft steam gathers lazily beneath a warm frosted globe sconce. Subtle waves of warm translucent vapor soften the neat grout lines behind her shoulders. In the lower left floats a neatly folded pale hand towel on the wooden bath tray, while the lower right frames a small ceramic bottle resting beside the rim. Soft golden bathroom light balances cool porcelain reflections in a vertical candid angle with shallow depth of field.",
+    "promptProse": "Adult Hori relaxes in the deep ceramic tub after housework, her hair clipped into a bun. One hand rests beneath the water between her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
+      "adult",
+      "bathroom",
+      "bathtub",
+      "bathing",
+      "topless",
+      "updo",
+      "hair clip",
+      "hickey",
+      "masturbation",
+      "biting lip",
+      "steam",
+      "water reflection",
+      "medium shot",
+      "soft lighting",
       "shallow depth of field",
-      "candid framing",
-      "slightly high angle",
-      "reclining in tub",
-      "looking down",
-      "resting arms",
-      "peaceful expression",
-      "soft smile",
-      "quiet rest",
-      "home bathroom",
-      "white bathtub",
-      "ceramic tile",
-      "rising steam",
-      "frosted wall sconce",
-      "water ripples",
-      "wooden bath tray",
-      "folded towel",
-      "ceramic bottle",
-      "warm amber glow",
-      "cool porcelain",
-      "soft mist",
-      "evening soak",
-      "calm mood",
-      "diffused light",
-      "delicate focus"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -77,41 +64,24 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She rests calmly against the inner wall of a white porcelain bathtub, letting her forearms relax on the smooth rim while gazing gently down at quiet ripples. Above her, pale ceramic wall tiles hold swirling wisps of warm steam beneath a soft frosted wall lamp. Delicate vapor softens the quiet interior behind her. A small wooden bath tray holds a pale folded towel in the lower left, opposite a minimalist ceramic bottle on the lower right. Warm amber glow meets cool porcelain tones in a vertical candid frame.",
+    "animaCaption": "She rests in the ceramic tub with her hair clipped into a bun. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "Frosted globe wall lamp glowing through rising steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "Wooden bath tray supporting a neatly folded pale towel",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "Minimalist ceramic bottle resting beside the tub rim",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_hotel_negligee_unlaced",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1883,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "chizuru_r18_hotel_negligee_unlaced",
     "characterId": "mizuhara_chizuru",
-    "title": "水原千鹤 · 温泉旅馆榻榻米的夜色",
+    "title": "水原千鹤 · 温泉旅馆丝绸吊带的释怀",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
@@ -16,43 +16,33 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "温泉旅馆和室榻榻米上，真丝吊带滑落至腰际，千鹤全裸半坐，修长结实的美腿大张。平日里不可接近的顶尖女演员，此刻满面酡红地伸手自抚在湿热的腿心，眼眸带着迷醉的湿润春水——「从一开始……我就已经无法自拔了……」",
-    "action": "优雅跪坐在温润榻榻米软垫旁轻理长发，微偏头望向障子纸门透出的庭院灯影，神情释然温柔",
-    "location": "静谧日式温泉旅馆和室榻榻米",
+    "action": "在榻榻米上衣衫尽褪，修长美腿大张，伸手自抚腿心迷醉喘息",
+    "location": "日式温泉旅馆和室榻榻米",
     "timeOfDay": "深夜",
     "mood": "迷离释怀",
     "lighting": "障子纸门透过的温润昏黄和室纸灯",
-    "camera": "竖构图侧面平视柔光，凸显和室木格障子门与榻榻米层次",
+    "camera": "cowboy shot, high angle from above, three-quarter intimate framing",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "kneeling gracefully",
-      "tatami mat",
-      "smoothing hair",
-      "head tilted",
-      "gentle smile",
-      "off-camera gaze",
-      "shoji paper door",
-      "lantern shadow",
-      "ryokan interior",
-      "late night",
-      "cedar ceiling",
-      "dark wood beams",
-      "wooden lattice",
-      "rush tatami border",
-      "lacquered tray",
-      "porcelain cup",
-      "warm amber light",
-      "cool cedar shadow",
+      "adult",
+      "nude",
+      "tatami",
+      "spread legs",
+      "female masturbation",
+      "slender legs",
+      "bare breasts",
+      "pink nipples",
+      "blush",
+      "intimate",
+      "cowboy shot",
+      "sitting",
+      "lantern light",
+      "hand on thigh",
+      "from above",
+      "high angle",
+      "three-quarter view",
       "shallow depth of field",
-      "candid portrait",
-      "eye-level vertical",
-      "serene relief",
-      "traditional calm",
-      "woven texture",
-      "peaceful warmth"
+      "blurred background",
+      "photo background"
     ],
     "sceneTags": [
       "japanese_room",
@@ -68,50 +58,24 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "She kneels gracefully beside a low woven floor cushion on warm golden tatami mats, fingers gently smoothing her long hair while she tilts her head slightly toward soft garden lantern shadows cast through translucent shoji paper doors with a serene relieved smile. Overhead, pale cedar ceiling planks run cleanly between slender dark structural beams in soft lantern glow. Vertical wooden lattice lines soften out of focus along the rear translucent screen glowing amber in the quiet night. Below her knees, tightly woven rush tatami borders align cleanly next to a low lacquered wooden tray holding a small porcelain cup resting flat. Warm amber shoji light contrasts softly with cool shadowed cedar corners at a candid vertical angle with shallow depth of field.",
+    "promptProse": "Seen from an elevated high angle looking down across the woven tatami mats of the hot-spring inn room, Chizuru sits completely nude with silky garments cast aside, her long legs parted wide as her trembling fingers touch herself between flushed inner thighs beneath warm lantern glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Kneeling gracefully beside a low cushion on warm tatami mats, she smooths her long hair gently while turning softly toward garden lantern shadows shining through shoji paper doors. Above, pale cedar ceiling boards span dark horizontal beams. At the bottom floor, crisp rush tatami edges frame a low lacquered tray holding a small ceramic cup. Warm amber paper glow offsets cool timber shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
+    "animaCaption": "Viewed from a high angle looking down onto the woven tatami mats under warm lantern light, Chizuru sits completely nude with bare breasts and pink nipples, spreading her slender legs wide. Deeply blushed, she caresses her inner thighs and sex with a trembling hand. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "pussy"
     ],
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "pale cedar ceiling planks bordered by slender dark wood beams",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "low dark lacquered tray holding a single small porcelain cup",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "tightly woven golden rush tatami mat corner border",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
   }
 }

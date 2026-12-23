@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "makina_r18_sniper_perch_doggystyle_rear_thrust",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1799,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "makina_r18_sniper_perch_doggystyle_rear_thrust",
-    "title": "入巢莳菜 · 废弃灯塔的傍晚瞭望",
+    "title": "入巢莳菜 · 隐蔽狙击阵地从后贯穿的禁忌战栗",
     "characterId": "irisu_makina",
     "outfitId": "tactical_sniper_gear",
     "adult": true,
     "category": "禁忌狂欢",
     "description": "废弃灯塔顶层的隐蔽战术狙击点，海风呼啸吹进破碎的窗框。莳菜上半身仍穿着紧身黑色工字背心与战术背心，下半身的迷彩裤与内裤被粗暴褪到脚踝。她双手按在架着巴雷特狙击枪的粗糙沙袋上，小小的白嫩翘臀高高撅起。雄二从后方牢牢掐住她纤细的窄胯骨，粗黑的肉棒在冷风中毫不留情地贯穿那湿漉漉的粉嫩后庭与紧窄花径。每一次凶狠撞击都在枪械与狂风呼啸中发出清脆刺耳的皮肉拍击声，莳菜的浅棕双马尾与蓝色发带随着狂野的频率激烈甩动，小嘴微张流着晶莹的涎水，陷入枪火与肉欲交织的狂乱沉沦中。",
-    "location": "海风凛冽的废弃灯塔混凝土哨位",
-    "action": "伏低身形稳靠在水泥沙袋垛后，双手交叠枕于臂上偏望海平面暮色",
+    "location": "海风凛冽、水泥与沙袋构筑的废弃灯塔隐蔽狙击哨位",
+    "action": "双手扶着沙袋俯身翘臀，下身赤裸承受强硬而深沉的后入撞击，在狂暴冲刺中娇啼呻吟颤抖",
     "timeOfDay": "暮色入夜",
     "lighting": "冷色深蓝海风暮色与枪身金属反光，配合粗糙沙袋上的局部硬朗轮廓光",
-    "camera": "竖屏海防哨位侧角抓拍，人物居右俯靠，左侧层叠海天晚霞与石壁",
+    "camera": "from behind, dramatic rear three-quarter angle",
     "mood": "禁断狂野",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "sensual",
       "action",
@@ -45,38 +45,33 @@
       "from_behind"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "crouching",
+      "abandoned lighthouse",
+      "sniper bunker",
       "sandbags",
-      "folded arms",
-      "looking away",
-      "lighthouse",
-      "abandoned tower",
-      "concrete wall",
-      "sunset",
-      "ocean horizon",
-      "twilight clouds",
-      "sea breeze",
-      "metal canteen",
-      "concrete floor",
-      "coastal cliff",
-      "orange glow",
-      "cool slate shadows",
+      "massive sniper rifle",
+      "ocean wind",
+      "dusk sky",
+      "leaning forward on sandbags",
+      "hands on sandbags",
+      "bottomless",
+      "bare ass",
+      "shapely petite hips",
+      "bare legs",
+      "shivering",
+      "arched spine",
+      "sweaty skin",
+      "heavy blush",
+      "drool at mouth",
+      "light brown twintails",
+      "blue ribbons",
+      "dramatic backlighting",
+      "from behind",
+      "three-quarter rear view",
       "shallow depth of field",
-      "soft bokeh",
-      "watchful mood",
-      "dramatic sky",
-      "weathered texture",
-      "candid framing",
-      "quiet dusk",
-      "windswept atmosphere",
-      "color contrast"
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She lowers her posture steadily behind a weathered stack of sandbags, folding her forearms cleanly under her chin while directing a calm watchful gaze westward across the glowing ocean horizon. Above her, crumbling concrete tower ceilings frame soaring streaks of deep violet and burnt-orange twilight clouds stretching over calm water. Along the left side, eroded coastal cliff walls drop sharply toward silver surf foaming far beneath the lookout ledge. Down below on the gritty concrete floor lie scattered windblown pebbles beside a worn metal canteen resting firmly against the wall base. Warm fiery sunset horizons clash against cool slate concrete shadows in a dramatic vertical candid angle defined by refined shallow depth of field.",
+    "promptProse": "Captured from a dramatic rear three-quarter angle inside an abandoned lighthouse observation perch with dusk wind rushing past broken parapets, Makina leans forward over rough sandbags beside her Barrett rifle wearing only her black tactical tank top while bare from the waist down. Dusk backlighting traces her arched back, trembling bare hips, and flying blue-ribboned light brown twintails. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "nsfwTokens": [
       "standing doggystyle",
@@ -90,51 +85,15 @@
       "wild thrusting"
     ],
     "nsfwProse": "Gripping Makina's narrow bare hips from behind beside the sniper post, Yuuji pounds brutally into her dripping wet pussy in a raw doggystyle pounding. Her tiny buttocks smack against his pelvic bone with wet slapping echoes, her tight channel milking his hardness until he fills her dripping hole to bursting, white cum dripping over the rough sandbags.",
-    "animaCaption": "She rests low behind weathered stacked sandbags inside an abandoned coastal lighthouse perch, folding her arms calmly as she gazes out toward the glowing dusk sea horizon. Broken concrete arches overhead frame dramatic violet and amber twilight clouds above distant waves. To the left, rugged coastal stone walls meet cool evening sea mist above gritty concrete flooring and a dented metal canteen. Warm sunset orange contrasts cool windswept concrete shadows in a sharp vertical candid perspective with soft background blur.",
+    "animaCaption": "Framed from a dramatic rear three-quarter angle in a windswept abandoned lighthouse sniper post at dusk, bottomless Makina braces both hands on sandbags beside her Barrett rifle in her black tactical tank top, arching her bare petite hips under fierce rear thrusts as her blue-ribboned light brown twintails whip in the ocean wind. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "crumbling concrete lookout arch",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "weathered coastal stone cliff",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "stacked burlap sandbag barrier",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "gritty concrete tower floor",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "group"
   }
 }

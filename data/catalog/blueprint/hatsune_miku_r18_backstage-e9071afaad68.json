@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_r18_backstage",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 321,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "hatsune_miku_r18_backstage",
-    "title": "初音未来 · 演唱会后台的静谧休憩",
+    "title": "初音未来 · 演唱会后台",
     "category": "成人",
     "characterId": "hatsune_miku",
-    "description": "热闹演出后的后台休息室渐归安静，她坐在化妆台前的高脚凳上侧身歇息，凝视台面饮品与花束。",
-    "location": "演唱会后台休息室的梳妆台前",
-    "action": "坐在化妆台前的软垫凳上微微后靠，一手轻扶桌面边缘，目光温柔地望向一旁粉丝送来的花束",
+    "description": "演唱会结束后的私人专属化妆间内，演出服半褪的初音未来坐在化妆镜前，饱满纤细的身躯在微弱的镜前灯下泛着柔嫩的光泽。她双颊绯红地转过身拉住你的领口——「在几万人面前唱完歌之后……现在的我，只想在 Master 一个人的怀里被好好疼爱呢。」",
+    "location": "演唱会后台更衣室",
+    "action": "演出服半褪坐在化妆台前",
     "timeOfDay": "夜晚",
-    "lighting": "镜框暖白灯泡与走廊漏入的青色舞台余光交织，营造演出落幕后的温情氛围",
-    "camera": "竖构图镜侧斜拍中近景，柔焦浅景深虚化暖黄灯泡与鲜花前景，凸显演后宁静放松氛围",
-    "mood": "释然、温暖、安静回味",
+    "lighting": "soft dressing room mirror bulb lights",
+    "camera": "intimate medium close-up",
+    "mood": "演出后的甜蜜与娇羞",
     "sceneTags": [
       "dressing_room",
       "mirror",
@@ -25,41 +25,28 @@
       "warm_bulbs",
       "intimate"
     ],
-    "promptProse": "She leans gently backward on the cushioned stool, anchoring one palm lightly against the smooth countertop edge while turning a soft, grateful gaze sideways toward fresh wrapped blooms resting nearby. Above her, a neat strip of frosted dressing-room bulbs paints warm cream light across pale acoustic wall panels. On the bottom left, a bright mixed bouquet of pale roses rests safely inside a clear glass pitcher filled with water. On the bottom right, a compact matte aluminum water flask sits upright beside a folded white hand towel. Warm theatrical mirror bulbs balance cool teal reflections along the metallic trim from a vertical candid angle with shallow depth of field.",
+    "promptProse": "Sitting sideways at the vanity after the concert, she keeps one hand on her unzipped stage top and catches the viewer's collar with the other; the mirror bulbs warm her flushed face. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "sitting",
-      "leaning back",
-      "padded stool",
-      "hand on table",
-      "gentle smile",
-      "side glance",
-      "looking away",
+      "backstage dressing room",
+      "vanity mirror",
+      "mirror bulbs",
+      "reaching out",
+      "tugging collar",
+      "looking at viewer",
+      "heavy blush",
+      "flushed",
       "night",
-      "backstage",
-      "dressing room",
-      "frosted bulbs",
-      "acoustic wall",
-      "rose bouquet",
-      "glass pitcher",
-      "metal flask",
-      "folded towel",
-      "warm golden light",
-      "cool teal glint",
-      "quiet relief",
-      "vertical composition",
-      "candid angle",
+      "warm vanity lighting",
+      "soft bulb light",
+      "three-quarter view",
+      "eye level",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft bokeh",
-      "intimate pause",
-      "fine grain",
-      "calm"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -77,41 +64,15 @@
     "adultArtistHint": "@rella",
     "outfitId": "backstage_zip_top",
     "sampleRating": "R15",
-    "animaCaption": "In a calm vertical composition, she relaxes slightly backward on a padded backstage stool, steadying one palm along the vanity edge while smiling softly sideways toward a bouquet of fresh roses. Warm frosted mirror bulbs illuminate pale acoustic wall panels across the upper edge. Along the bottom foreground, a glass pitcher holding pale flowers rests on the left while a matte metal flask stands beside a folded cloth on the right. Warm golden light contrasts gently with cool metallic reflections, rendered from a candid vertical angle with a blurred background.",
+    "animaCaption": "Seated at the backstage vanity with her unzipped silver top slipped off her bare breasts, she steadies the fabric and tugs your collar closer. Warm mirror bulbs glow over her damp, flushed skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "row of frosted dressing room bulbs",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "glass pitcher holding pale rose bouquet",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "matte metal flask beside folded cloth",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_r18_pov_silk_bed",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 714,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shu_arknights_r18_pov_silk_bed",
     "characterId": "shu_arknights",
-    "title": "黍 · 丝帐床榻的深夜花影",
-    "description": "静谧幽雅的访客舱卧房内，半透明青色轻纱幔帐低垂床边，她舒展侧倚在软枕与折叠薄毯上，目光轻柔落向桌畔插着绿稻穗的青瓷花瓶。",
+    "title": "黍 · 丝帐间的邀约",
+    "description": "私密卧房里，黍仰卧在微乱的丝被上，以第一人称视角望向镜头。她裸露的双腿抬起并向两侧分开，一只金色手指在湿润的私处间轻柔动作；另一只手抚着裸露胸口，泛红的脸上带着羞涩却主动的邀请。",
     "category": "成人",
-    "location": "垂着轻盈幔帐的访客舱静谧卧房",
-    "action": "悠然斜靠在叠起软枕上，一手轻抚床畔素净纱帘，静静望向花瓶与窗外月光",
-    "mood": "温婉、宁静、东方田园诗意中的夜半安眠",
-    "lighting": "温润壁灯暖光穿透青白薄纱化开层叠柔影，窗外月光洒出清雅冷青边光",
+    "location": "罗德岛访客舱的私密卧室",
+    "action": "仰卧张开双腿，以手指爱抚私处并注视镜头",
+    "mood": "羞涩主动、情欲高涨",
+    "lighting": "床头灯的暖光与柔和暗部",
     "timeOfDay": "夜晚",
-    "camera": "竖屏略高斜侧抓拍，借层层飘逸纱帐拉出诗意浅景深",
+    "camera": "full body, high angle, pov",
     "outfitId": "unclothed",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -30,38 +30,21 @@
       "rumpled_sheets"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "reclining",
-      "canopy bed",
-      "pillows",
-      "touching curtain",
-      "looking away",
-      "sheer drapery",
-      "moonlight",
-      "celadon vase",
-      "flower branch",
-      "wooden bed",
-      "linen folds",
-      "night",
-      "quiet bedroom",
-      "cool silver light",
-      "warm ambient glow",
+      "on back",
+      "knees up",
+      "bed",
+      "nude",
+      "masturbation",
+      "spread legs",
+      "full body",
+      "pov",
+      "high angle",
+      "warm lighting",
       "shallow depth of field",
-      "soft bokeh",
-      "serene mood",
-      "poetic atmosphere",
-      "soft shadows",
-      "candid framing",
-      "peaceful night",
-      "graceful posture",
-      "airy fabric",
-      "traditional elegance"
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She leans serenely back against stacked soft pale pillows, letting one hand glide gently across a sheer translucent bed curtain hanging along her side while her calm gaze rests toward a floral vase bathed in quiet moonlight. High above, slender curved canopy rails support airy pleated drapes glowing softly beneath silvery nocturnal rays streaming from the window. Delicate layered gauze textures soften the hushed wooden chamber interior filled with restful evening stillness. At the lower perimeter sit a slender celadon porcelain vase holding a single pale branch and a folded cream linen corner over dark timber flooring. Cool silver moonlight mixes softly with warm ambient lamp glow in a lyrical vertical candid view accented by creamy shallow depth of field.",
+    "promptProse": "Shu fingers herself with one hand and touches a nipple with the other, her tail clear of her body on the lamp-lit bed. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -75,41 +58,14 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She reclines gracefully against heaped soft pillows beneath sheer canopy drapery, lightly smoothing a translucent curtain edge while gazing serenely toward a moonlit flower vase. Airy pale drapes gather overhead along smooth wooden bed rails touched by silvery night beams. Near the lower floor edge stand a slender celadon ceramic vase and softly folded cream linen sheets. Cool lunar silver balances faint warm lamp haze in a poetic vertical candid composition with delicate shallow depth of field.",
+    "animaCaption": "Lying on her back with her knees raised, her tail stays clear of her body on the lamp-lit bedding. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "draped sheer canopy curtain",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "slender celadon porcelain vase",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "folded cream linen sheet",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

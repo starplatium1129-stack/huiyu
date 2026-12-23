@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3268,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kyouyama_kazusa_lingerie_whisper",
     "characterId": "kyouyama_kazusa",
-    "title": "杏山和纱 · 甜点残香后的暖灯偏首",
+    "title": "杏山和纱 · 甜点残香后的猫耳偏首",
     "category": "私密内衣",
-    "action": "侧身懒散靠坐在柔软的懒人沙发上，指尖轻轻把玩彩盒纸带，双颊微红偏过脸轻哼眼神悄悄流转",
+    "action": "侧身靠着懒人沙发，尾巴在羊毛毯上轻轻晃动，单手把玩着马卡龙缎带，猫耳微微抖动，偏过通红的脸轻哼，余光却悄悄黏在来人身上。",
     "location": "点缀着小彩灯的温馨单间，矮几上放着吃了一半的马卡龙盒与红茶杯",
     "timeOfDay": "深夜放学后的秘密私语",
     "lighting": "暖粉色与琥珀色的小彩灯提供主环境光，柔化了少女傲娇的神态轮廓",
-    "camera": "cozy intimate low framing across the low snack table toward warm string lights draped along the bedroom wall",
+    "camera": "from side, medium shot",
     "mood": "傲娇猫系少女的心动防御瓦解，既酷又甜的依恋",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "@atdan",
     "description": "点缀着小彩灯的温馨单间，矮几上放着吃了一半的马卡龙盒与红茶杯。侧身靠着懒人沙发，尾巴在羊毛毯上轻轻晃动，单手把玩着马卡龙缎带，猫耳微微抖动，偏过通红的脸轻哼，余光却悄悄黏在来人身上。 她微微抬眸轻语——“喂……别总是一脸傻样地盯着我看啊。吃完甜点……就快点过来陪我吹头发啦。”",
     "outfitId": "mauve_lace_camisole_set",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,41 +40,30 @@
       "side_view"
     ],
     "promptTokens": [
-      "cozy evening bedroom",
-      "amber fairy lights",
-      "oversized beanbag chair",
-      "pastel macaron box",
-      "low wooden table",
-      "porcelain teacups",
-      "woven coasters",
-      "plush floor rug",
-      "knitted throw blanket",
-      "soft wall shadows",
-      "slouched sideways",
-      "flushed cheeks",
-      "head turned shyly",
-      "guarded soft smirk",
-      "off-camera gaze",
-      "playful shy warmth",
-      "sweet dessert props",
-      "sparkling bokeh lights",
-      "intimate bedroom mood",
-      "warm golden palette",
-      "cozy comfort",
-      "low intimate angle",
+      "sitting",
+      "cross-legged",
+      "rug",
+      "low table",
+      "macaron",
+      "teacup",
+      "looking away",
+      "blush",
+      "fairy lights",
+      "bedroom",
+      "warm lighting",
+      "night",
+      "from side",
+      "medium shot",
       "shallow depth of field",
-      "tactile fabric texture",
-      "detailed tabletop",
-      "gentle reflections",
-      "photo background",
-      "1girl"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "Inside a snug evening apartment bedroom softened by glowing strings of tiny amber fairy lights along pale walls, warm shadows nestle comfortably across plush floor rugs. Slouched sideways effortlessly on an oversized soft beanbag chair, she shifts lazily with one cheek glowing faintly pink. Turning her face stubbornly slightly aside while hiding an amused shy smirk, her fingers play absently beside a half-opened pastel macaron box on the low wooden table. Two delicate ceramic teacups and glowing reflections of fairy bulbs shimmer calmly across the dark smooth tabletop beside woven coasters. The cozy intimate framing captures playful guarded shyness, sweet dessert warmth, and gentle sparkling bedroom comfort.",
-    "animaCaption": "She leans sideways comfortably inside a soft oversized beanbag chair in a cozy bedroom glowing with warm amber fairy lights at night. With faintly flushed cheeks, she turns her head shyly aside while her fingers rest playfully beside an open box of pastel macarons. A low wooden coffee table holds porcelain teacups, tiny crumbs, and warm bokeh reflections from overhead string bulbs. Soft knitted throw blankets and plush floor rugs wrap the intimate quiet space in gentle soothing warmth. The low cozy shot captures endearing tsundere softness, sweet late-night comfort, and glowing ambient charm.",
+    "promptProse": "Seated cross-legged on a fluffy bedroom rug beside a low wooden table holding an open box of macarons and a teacup, Kazusa wears her smoky mauve-and-grey lace camisole and ruffled lounge shorts. Toying with a ribbon from the pastry box while glancing away with a flustered crimson blush, she keeps one shy sidelong eye on the viewer beneath twinkling amber and rose fairy lights. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Seated cross-legged on the rug beside half-eaten macarons and tea in her smoky mauve-and-grey lace camisole and ruffled shorts, Kazusa turns away with a flustered blush and shy sidelong glance. Warm twinkling fairy lights glow softly behind her. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "purple camisole",
       "grey camisole",
@@ -88,39 +77,11 @@
     "nsfwProse": "She wears a smoky mauve-and-grey lace-trimmed camisole with a subtle cat-ear notched neckline and satin ribbon bows paired with ruffled tap-pant shorts, baring her shoulders and legs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.24,
-      0.88,
-      0.66
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "macaron box",
-        "bbox": [
-          0.58,
-          0.68,
-          0.97,
-          0.99
-        ]
-      },
-      {
-        "caption": "beanbag chair",
-        "bbox": [
-          0.58,
-          0.01,
-          0.97,
-          0.22
-        ]
-      },
-      {
-        "caption": "fairy lights",
-        "bbox": [
-          0.01,
-          0.03,
-          0.16,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_r18_b9_01",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1695,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_r18_b9_01",
-    "title": "艾尔菲利亚 · 魔导塔冰晶王座的深夜静语",
+    "title": "艾尔菲利亚 · 至高魔导塔冰晶王座主控跨坐",
     "category": "主控骑乘",
     "characterId": "elfaria_alvis_serfort",
     "description": "极冰的至高魔法使。艾尔菲利亚将繁复神圣的雪白法袍解开，跨坐在你的腰间。冰蓝色的长发垂落，冰蓝色的双眸温柔得让人心碎，那对神圣的雪峰在冰晶反光下剧烈颠簸——「为了追上我……吃了那么多苦……今晚就由艾尔菲来治愈你的一切疲惫吧，威尔。」",
-    "location": "至高魔导塔冰晶神殿·深夜",
-    "action": "她端坐在晶莹剔透的冰晶王座宽大扶手旁，一手轻搭冰凉光滑的水晶面，微垂眼眸望向漂浮在半空的寒霜微光，气场圣洁而温柔亲近。",
+    "location": "至高塔至高之杖神殿·深夜",
+    "action": "跨坐冰晶王座雪白法袍大敞，冰蓝长发垂落，冰蓝眼眸深情微颤主动下沉",
     "timeOfDay": "night",
     "lighting": "blue light from the ice throne and floating magical orbs, with soft reflections on the white robe",
-    "camera": "宽幅横向夜景奇幻，人物居于画面左侧，右侧铺展通透冰柱走廊、星辰拱窗与悬浮光粒，浅景深澄澈空灵。",
+    "camera": "from below, pov, medium shot",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -30,42 +29,29 @@
       "crystal",
       "robe"
     ],
-    "promptProse": "She sits gracefully along the smooth faceted seat of a towering crystal throne inside the high spire, steadying one delicate hand on the cool icy armrest while lowering her serene eyes sideways toward hovering frost lights drifting gently ahead. Translucent ice steps cascade downward across polished frosted marble patterned with faint pale silver geometry. Across the right hall, soaring glass-clear pillars line narrow arched windows overlooking distant snow-dusted peaks beneath a starry vault. Tiny shimmering ice crystals float effortlessly through the silent chamber like weightless nocturnal embers. Cool luminous azure glow from the frost merges gently with faint warm candlelight warming the far stone vestibule, framed candidly wide with a shallow depth of field.",
+    "promptProse": "Atop the silent tower sanctuary at night, Elfaria Alvis Serfort straddles her partner on a crystalline ice throne with her embroidered white ceremonial robe opened wide across her bare breasts. Cradling his face in both palms with deep, trembling affection, she is bathed in cool blue radiance from drifting magic orbs and glistening frost, seen from below. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "horizontal composition",
-      "wide angle",
-      "candid",
-      "off-center",
-      "seated on throne",
-      "hand on armrest",
-      "looking sideways",
-      "gentle expression",
-      "serene poise",
-      "crystal throne",
-      "frost motes",
-      "ice pillar",
-      "frosted marble",
-      "arched window",
-      "snowy peaks",
-      "starry sky",
-      "high spire",
-      "night",
-      "ethereal hall",
-      "cool azure glow",
-      "subtle warm light",
-      "crisp contrast",
+      "1boy",
+      "hetero",
+      "cowgirl position",
+      "straddling",
+      "hands on another's face",
+      "blush",
+      "tender gaze",
+      "ice throne",
+      "glowing orbs",
+      "frost",
+      "blue magic light",
+      "from below",
+      "pov",
+      "medium shot",
       "shallow depth of field",
-      "bokeh",
       "blurred background",
-      "photo background",
-      "faceted ice texture",
-      "weightless particles",
-      "film grain",
-      "sacred calm"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -86,42 +72,14 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "In a wide horizontal night photograph, she rests serenely on the wide translucent throne of a lofty crystal sanctuary, placing one hand gently along the smooth icy armrest while glancing sideways toward delicate hovering frost motes. Faceted pale ice stairs lead down onto frosted marble lined by slender translucent columns. Tall arched windows across the right wall look out over dark snowy peaks sparkling quietly beneath a deep starry sky. Cool ethereal blue luminescence balances faint warm glow from distant chamber lamps, finishing with a softly blurred background.",
+    "animaCaption": "Straddling the viewer atop the crystalline ice throne with her embroidered white robe parted wide to bare her chest, she cradles their face in both hands with trembling, devoted eyes. Floating blue magic orbs and frost light shimmer across the white fabric and her flushed cheeks. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "tall translucent ice spire column glowing softly with crisp azure rim",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "polished frosted marble dais step glistening subtly under cool starlight",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "high arched sanctuary window framing dark snow-capped peaks at night",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

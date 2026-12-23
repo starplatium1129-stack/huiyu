@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "rias_nsfw_silk_bed_supine_devotion",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1285,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "rias_nsfw_silk_bed_supine_devotion",
-    "title": "莉雅丝 · 深红软榻烛影间的静谧侧卧",
+    "title": "莉雅丝 · 丝绸床榻的深情仰卧",
     "category": "私密温存",
     "characterId": "rias_gremory",
-    "description": "深夜的古老城堡主卧内，她优雅地侧卧在厚实的深红软垫大床上，单手轻枕脸侧，目光柔和地望向床边跳跃的暖金烛火。",
-    "location": "古老欧式城堡深红丝绒与烛台环绕的奢华主卧软榻",
-    "action": "优雅侧卧在深红床褥之间，单手轻支在脸侧，视线安静地落在床边摇曳的金色烛光上",
+    "description": "奢华静谧的贵族卧室内，莉雅丝如红宝石般优雅地侧卧在深红真丝床榻上。浓郁如烈焰般的赤红长发在红绸被褥间蜿蜒铺展，雪白细腻的肌肤在暖金色烛光与壁灯下宛如温润凝脂。她单手枕在脸侧，另一手轻搭身前，碧蓝眼眸中洋溢着独一无二的深情与信赖。",
+    "location": "吉蒙里城堡深红丝绸主卧大床",
+    "action": "优雅侧卧在深红丝绸大床上，如烈焰般的赤红长发在红绸被褥间层层铺散，单手枕在脸侧，碧蓝眼眸含情脉脉，在暖金烛影中散发着毫无保留的信赖与倾心",
     "timeOfDay": "深夜",
-    "lighting": "成排黄铜烛台散发暖金色摇曳光晕，将深红床帐与暗胡桃木立柱染出浓郁的明暗戏剧感",
-    "camera": "略高四分之三竖屏抓拍，前景虚化床柱纱幔，景深柔和悠长",
-    "mood": "高贵、温存、深沉静谧的烛夜氛围",
+    "lighting": "床头暖色烛火与微弱月光交错",
+    "camera": "cowboy shot, lying on side on crimson silk bed, warm candlelight",
+    "mood": "深情交付",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -26,41 +26,34 @@
       "lying_on_side",
       "candlelight"
     ],
-    "promptProse": "She reclines elegantly on her side across plush crimson bedding propping her cheek lightly on one palm while watching golden bedside candlelight flicker quietly. High overhead, heavy draped burgundy velvet canopy fabrics hang softly from ornate carved wooden bedposts bathed in warm dim shadows. At the lower left corner, a tall antique brass floor candelabrum burns peacefully beside dark carved stone flooring. Across the lower right foreground, lustrous crimson silk sheets fold softly around plump tufted velvet pillows. Glowing golden amber flame contrasts deep cool castle shadows in a majestic vertical view with shallow depth of field.",
+    "promptProse": "Rias Gremory reclines gracefully on her side across crimson silk sheets, her long red hair fanning across the bedding as she props her head on one arm and rests her other hand lightly on the silk. Warm candelabra light glows over her bare shoulders, collarbone, and affectionate blushing smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "on side",
-      "on bed",
-      "chin rest",
-      "looking away",
-      "calm",
-      "crimson bedding",
-      "silk sheets",
-      "velvet pillow",
-      "canopy bed",
-      "castle",
-      "bedroom",
-      "candelabrum",
+      "crimson hair",
+      "very long hair",
+      "cyan eyes",
+      "ahoge",
+      "bare shoulders",
+      "collarbone",
+      "lying on side",
+      "resting head on arm",
+      "hand on sheets",
+      "soft blush",
+      "gentle smile",
+      "looking at viewer",
+      "red silk sheets",
+      "crimson bed",
+      "pillows",
+      "candelabra",
       "candlelight",
-      "brass",
-      "burgundy drapes",
-      "night",
-      "indoor",
-      "warm light",
-      "cool shadows",
-      "luxury",
-      "aristocratic",
-      "quiet",
+      "warm lighting",
+      "soft shadows",
+      "cowboy shot",
       "shallow depth of field",
-      "cinematic lighting",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "nsfw_nude",
@@ -74,42 +67,14 @@
       "cleavage",
       "bare legs"
     ],
-    "animaCaption": "She rests gracefully sideways across rich crimson sheets cupping her cheek thoughtfully while watching swaying golden candle flames. Heavy burgundy canopy curtains hang gracefully overhead inside the hushed castle chamber. An antique brass candelabrum warms the lower left corner balanced by glossy folded silk bedding across lower right. Deep ruby fabric glows tenderly against dark stone shadows in a calm vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
+    "animaCaption": "She rests gracefully on her side on crimson silk sheets. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "heavy draped burgundy velvet canopy curtains beneath dark rafters",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "tall antique brass candelabrum burning with golden taper flames",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "lustrous crimson silk bedsheet folds beside tufted velvet pillow",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3156,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "ptilopsis_arknights_lingerie_whisper",
     "characterId": "ptilopsis_arknights",
-    "title": "白面鸮 · 机房微光畔的静默待机",
+    "title": "白面鸮 · 机房散热口的体温异常",
     "category": "私密内衣",
-    "action": "规整端坐在控制台旁的矮凳上，双手安稳叠于膝前，目光微侧注视机柜跳动的蓝光指示灯",
-    "location": "幽蓝呼吸灯规律闪烁的中央主机机房辅室",
+    "action": "规整地坐在服务器终端边，双手自然置于膝上，头顶鸮羽微立，机械音调平缓但耳尖悄然泛红，直视着博士。",
+    "location": "罗德岛中央主机机房辅室，幽蓝色的机柜呼吸灯有节奏地明灭",
     "timeOfDay": "凌晨服务器例行重构时刻",
-    "lighting": "成排服务器机柜散发出幽蓝冷光，头顶应急暖灯在地面边缘留下一丝淡琥珀光带",
-    "camera": "微低斜侧广角构图，透过前景终端键盘与冷却线缆虚化取景",
-    "mood": "冷静、科技感、幽静、细腻微温",
+    "lighting": "机房矩阵蓝绿呼吸灯在少女纯白衣裙与淡色发丝上投下科技感强烈的交替光晕",
+    "camera": "eye level, medium shot",
+    "mood": "三无机械心智与真挚情感之间的萌系反差，精密而动人",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
-    "description": "凌晨主机重构时分的机房辅室内，她端坐在服务器终端旁，双手自然置于膝上，侧头静静望向规律明灭的幽蓝呼吸灯。",
+    "description": "罗德岛中央主机机房辅室，幽蓝色的机柜呼吸灯有节奏地明灭。规整地坐在服务器终端边，双手自然置于膝上，头顶鸮羽微立，机械音调平缓但耳尖悄然泛红，直视着博士。 她微微抬眸轻语——“报告博士：体温传感器显示升高0.8摄氏度，心率波动异常。经分析判定为……羞涩反应。请指示应对方案。”",
     "outfitId": "honeycomb_mesh_teddy",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,38 +40,27 @@
       "eye_level"
     ],
     "promptTokens": [
-      "sitting upright",
-      "low rolling stool",
-      "looking sideways",
-      "off-camera gaze",
+      "sitting",
+      "hands on lap",
+      "prim posture",
+      "faint blush",
+      "neutral expression",
+      "looking at viewer",
       "server room",
-      "mainframe racks",
-      "cerulean lights",
-      "brushed metal console",
-      "telemetry tablet",
-      "mechanical keypad",
-      "digital thermometer",
-      "fiber-optic cables",
-      "insulated thermos",
-      "diagnostic binders",
-      "glass partitions",
-      "amber floor strips",
-      "cooling vents",
-      "cyan glow",
-      "sparse amber",
-      "cold atmosphere",
-      "sci-fi interior",
-      "night shift",
-      "high contrast",
-      "depth of field",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "cinematic lighting"
+      "computer terminal",
+      "server racks",
+      "blue led lights",
+      "dim lighting",
+      "night",
+      "eye level",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She sits neatly upright on a low rolling stool beside a glowing diagnostic terminal, hands folded calmly over her lap while looking sideways toward rows of pulsing cerulean server lights. On the foreground brushed-metal console rest an angled glass telemetry tablet, a mechanical keypad, and a small digital thermometer flashing faint amber numerals. Technical late-night clutter spreads subtly along the aisle with coiled fiber-optic patch cables, a capped insulated thermos resting near her feet, and stacked diagnostic binders. To the left tower monolithic black mainframe racks humming softly in cool blue glare, while glass observation partitions and dim emergency amber floor strips stretch deep into the right background. Chilly cyan indicator glow contrasts cleanly against sparse amber highlights as tiny ventilation motes drift through cold server air from a low-angle three-quarter wide shot.",
-    "animaCaption": "She sits upright on a low stool beside a diagnostic terminal, hands folded calmly while looking sideways at pulsing cerulean server lights. A glass telemetry tablet, a mechanical keypad, and a digital thermometer rest on the metal console. Coiled fiber-optic cables, an insulated thermos near her feet, and diagnostic binders clutter the aisle. Black mainframe racks tower on the left while glass partitions and amber floor strips recede into the right background. Cool cyan glow contrasts sparse amber highlights in a low-angle three-quarter wide shot.",
+    "promptProse": "Ptilopsis sits with crisp posture beside a central server terminal late at night, hands folded neatly on her lap in an ice-grey sheer honeycomb-mesh teddy bodysuit with clean streamline piping. Beneath the steady pulse of blue-green server rack LEDs, her calm orange eyes meet the viewer as an uncharacteristic faint blush tints her cheeks. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
+    "animaCaption": "Seated neatly beside a mainframe terminal with both hands folded on her lap in an ice-grey sheer honeycomb-mesh teddy bodysuit, she meets the viewer's gaze calmly while a faint blush warms her cheeks and ears. Rhythmic blue and cyan server lights glow through the dim auxiliary room. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "nsfwTokens": [
       "grey bodysuit",
       "sheer mesh lingerie",
@@ -83,39 +72,12 @@
     ],
     "nsfwProse": "She wears a sleek ice-grey sheer honeycomb-mesh teddy bodysuit with minimalist streamline piping and wireless contour seams.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.86,
-      0.7
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "towering black server racks with cyan lights",
-        "bbox": [
-          0.04,
-          0.02,
-          0.78,
-          0.26
-        ]
-      },
-      {
-        "caption": "telemetry tablet",
-        "bbox": [
-          0.54,
-          0.7,
-          0.86,
-          0.94
-        ]
-      },
-      {
-        "caption": "coiled fiber-optic cables",
-        "bbox": [
-          0.7,
-          0.06,
-          0.92,
-          0.26
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

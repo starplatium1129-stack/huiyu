@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_r18_b6_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1606,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "fubuki_one_punch_r18_b6_04",
-    "title": "吹雪 · 深夜主卧天鹅绒床畔的静谧",
+    "title": "吹雪 · 奢华天鹅绒大床上的女王臣服宣泄",
     "category": "私密自持",
     "characterId": "fubuki_one_punch",
-    "description": "深夜高耸落地窗外的繁华夜景映照下，她慵懒仰靠在深色天鹅绒大床上，柔和望向窗外流光天际线。",
-    "location": "奢华高层顶楼卧室，深色天鹅绒大床与全景落地窗夜景",
-    "action": "慵懒仰靠在柔软天鹅绒枕边，指尖轻搭薄被边缘，侧眸望向落地窗外璀璨夜色",
+    "description": "卸下所有首领架子的沉沦时刻。吹雪赤裸着躺在深绿天鹅绒大床上，短发散在昂贵的枕头上。两根修长的手指在湿热泥泞的下身深处急速抽送，成熟妖艳的身体随着剧烈的高潮弓起，眼角泛着臣服与被征服的快乐泪水——「不用再逞强了……不用再维持体面了……只要被你彻底占有……哈啊……」",
+    "location": "吹雪顶层主卧·深夜",
+    "action": "仰卧天鹅绒大床全裸手指自抚抽送，巨乳狂颤，翡翠眸含泪失神绝顶",
     "timeOfDay": "night",
-    "lighting": "都市霓虹冷蓝微光透过巨幅落地窗，与床头暖琥珀台灯交融出高级层次",
-    "camera": "竖构图微俯斜拍，人物仰靠中景天鹅绒枕边，上方全景落地窗夜景留白，底部薄被边缘虚化",
-    "mood": "高贵、沉静、慵懒而充满都会电影感的深夜",
+    "lighting": "silver_moonlight",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,40 +30,27 @@
       "bare_breasts",
       "huge_breasts"
     ],
-    "promptProse": "She rests lazily back against plush dark velvet pillows with her fingertips resting effortlessly along the folded edge of a sleek duvet, casting a tranquil sideways glance toward glittering skyline towers outside. High above, sweeping panoramic black-mullioned windows frame vast charcoal-indigo sky glowing low with crisp golden urban luminescence. Subtle architectural ceiling coves cast smooth faint amber gradients along clean acoustic charcoal wall paneling. Below, rumpled silk-matte sheet folds settle softly against deep velvet upholstery near a slender dark nightstand lamp. Warm subdued cove amber contrasts starkly against cool indigo city skyline in a candid vertical slightly high angle with shallow depth of field.",
+    "promptProse": "Alone on the emerald velvet sheets, she touches herself while arching away from the mattress; silver moonlight falls across her face and the folds beneath her. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "reclining",
-      "resting fingers",
-      "looking away",
-      "off-camera gaze",
-      "calm expression",
-      "luxury bedroom",
-      "penthouse",
-      "velvet pillow",
-      "dark velvet",
-      "sleek duvet",
-      "panoramic window",
-      "city skyline",
-      "night sky",
-      "cove lighting",
-      "nightstand lamp",
-      "charcoal wall",
-      "late night",
-      "warm amber glow",
-      "cool indigo night",
-      "warm-cool contrast",
-      "slightly high angle",
-      "candid angle",
+      "nude",
+      "on back",
+      "on bed",
+      "spread legs",
+      "masturbation",
+      "arched back",
+      "blush",
+      "tears",
+      "green sheets",
+      "moonlight",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition",
-      "realistic texture"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -79,41 +66,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "A relaxed young woman reclines lazily against dark velvet pillows in a luxury high-rise bedroom at night, fingertips resting lightly on the duvet edge while gazing sideways toward sparkling city lights. Sweeping panoramic black-framed windows showcase vast charcoal-indigo sky glowing with urban lights overhead. Rumpled silk-matte sheet folds settle softly beside a slender dark nightstand lamp along the lower edge. Warm cove amber balances cool indigo skyline light in a candid vertical slightly high angle with shallow bokeh.",
+    "animaCaption": "Lying on her back with her legs parted, her back arches above the emerald velvet sheets while moonlight falls across her face. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "panoramic black-mullioned window overlooking glowing distant night skyline",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "sleek matte sheet corner draped softly over deep velvet upholstery",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "slender dark matte bedside lamp radiating subtle warm ambient glow",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

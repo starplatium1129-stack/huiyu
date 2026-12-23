@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "scathach_nsfw_throne_supine_devotion",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 250,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "scathach_nsfw_throne_supine_devotion",
-    "title": "斯卡哈 · 影之国石殿的冷焰静坐",
+    "title": "斯卡哈 · 影之国石殿·幽蓝魔火与足踝系带红宝石",
     "category": "私密写真",
     "characterId": "scathach_fate",
     "description": "影之国空旷深邃的玄武岩王城石殿内，古老石壁上雕刻着泛着微光的凯尔特卢恩符文，两侧铜鼎中幽蓝色的魔术冷焰长燃不息。褪去了那件标志性的紧身暗紫战衣，双柄猩红的魔枪「突穿死翔之枪 Gáe Bolg」斜倚在石阶之侧。武神毫无遮蔽地斜倚在一座古朴典雅的黑石长榻边缘，单腿微微屈起，线条紧致的腹肌与优美修长的健美大腿自然舒展。她全身上下不着寸缕，唯独左足踝上系着一条嵌有暗红宝石的极细金属脚链，在幽蓝魔火的映衬下闪烁着危险而妖异的赤芒。她单臂搭在石榻边缘，深邃的绯红眼眸平静从容地注视着你，唇角噙着一抹看不透的淡漠浅笑——「能够踏入这片死者之国的人类……就只有这种程度的气魄么？若不移开视线，便上前一步吧。」",
-    "location": "影之国玄武岩大殿的冷焰石榻旁",
-    "action": "斜倚在玄武岩石阶边缘，一手支着石面，冷峻双眸侧望远处幽蓝冷焰。",
+    "location": "影之国玄武岩王座大殿，幽蓝魔火冷焰石榻旁",
+    "action": "赤裸斜倚玄武岩石榻，单腿微屈，足系暗红宝石脚链，双红枪倚于石阶，赤瞳居高临下审视",
     "timeOfDay": "深夜",
     "lighting": "mystical blue magical flames from stone braziers, soft cold ambient light, sharp rim light, deep chiaroscuro",
-    "camera": "竖幅居中构图，上方穹顶石柱与下方长枪石阶呼应，浅景深虚化远景。",
+    "camera": "medium shot, eye level, stone couch and left anklet visible",
     "mood": "武神威严、孤高从容、神圣神秘与压迫感性张力",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -48,38 +48,26 @@
       "detailed_background",
       "intimate"
     ],
-    "promptProse": "She reclines gracefully sideways on a carved basalt stone ledge, supporting her weight on her right forearm with knees tucked neatly together as her gaze drifts calmly toward distant blue fire. High overhead, a massive vaulted basalt arch rises into cold mist where ancient carved facets catch dim radiance. At the lower left, a sleek crimson spear leans securely against the lower stone riser without obscuring her form. To the lower right, a low iron brazier holds quiet pale-blue embers illuminating dark polished flagstone. Cold cyan firelight contrasts subtly against muted crimson stone reflections in vertical candid framing with shallow depth of field.",
+    "promptProse": "Scathach reclines nude on the stone couch, supporting herself on one arm with a ruby anklet on her left ankle; blue braziers light her twin spears beside the dais. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "sitting",
-      "leaning on forearm",
-      "looking away",
-      "looking to the side",
-      "off-camera gaze",
-      "calm expression",
-      "basalt hall",
-      "stone seat",
-      "fantasy ruin",
-      "night",
-      "vaulted arch",
+      "stone couch",
+      "throne room",
+      "pillars",
+      "runes",
+      "blue fire",
       "spear",
-      "iron brazier",
-      "blue flame",
-      "flagstone floor",
-      "mist",
-      "cool light",
-      "warm reflection",
-      "warm cool contrast",
-      "moody lighting",
-      "quiet hall",
-      "candid",
+      "anklet",
+      "reclining",
+      "supporting arm",
+      "ruby anklet",
+      "blue braziers",
+      "twin spears",
+      "nude",
+      "soft lighting",
+      "medium shot",
       "shallow depth of field",
-      "depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [
@@ -87,41 +75,14 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She reclines sideways atop a carved basalt seat inside a vast shadowy hall, propping her torso lightly on one forearm while gazing calmly off to the side. Tall dark stone arches disappear into faint mist overhead. Below her on the left rests a crimson spear propped against the steps, while a small iron brazier burns with steady pale-blue flames on the right flagstone. Cool blue firelight balances faint warm stone reflections. Vertical candid framing with shallow depth of field and softly blurred background.",
+    "animaCaption": "The ruby anklet stays on her left ankle beside the blue-lit spears. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "vaulted dark basalt stone arch overhead",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "crimson ceremonial spear leaning beside the stone step",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "flickering pale-blue brazier resting on the floor ledge",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

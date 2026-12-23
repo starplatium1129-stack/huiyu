@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_r18_lingerie_velvet_straddle",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19115,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "dark_magician_girl_r18_lingerie_velvet_straddle",
     "characterId": "dark_magician_girl",
-    "title": "黑魔导女孩 · 星纱帷幔间的奇幻微光",
+    "title": "黑魔导女孩 · 午夜蓝蕾丝与丝袜的贴身俯视",
     "category": "成人",
-    "action": "跪坐在铺满绒毯的宽大床榻间，双肘轻撑柔软抱枕，托腮仰望半空飘浮的星辉光点微笑",
-    "location": "星纱帷幔低垂、悬灯轻晃的奇幻卧房床榻",
+    "action": "在垂挂星纱的床榻上跨俯靠近，解开蓝粉蕾丝肩带，双手撑榻面羞红俯视镜头",
+    "location": "星纱帷幔低垂的私密卧房大床",
     "timeOfDay": "深夜",
     "lighting": "床畔柔暖琥珀壁灯勾勒微汗肌肤与半透丝袜光泽，蓝纱帷幔柔化背景景深",
-    "camera": "竖构图低角度微仰，突出星纱帷幔与半空星辉光点纵深",
+    "camera": "low angle, pov, looking down at viewer, close intimate framing",
     "mood": "大胆粘人、带着小恶魔般撒娇占有欲的近距离心跳",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_sensual_cg",
     "description": "柔和的星纱帷幔隔绝了窗外夜色，床畔琥珀壁灯将卧榻映得暖意融融。黑魔导女孩轻盈地跨坐俯身凑近，双手撑在你身侧的丝绸床垫上，深蓝蕾丝内衣早已松开肩带滑落臂弯，修长双腿间仍穿着半透深蓝吊带过膝丝袜。金色长发垂落脸颊两侧轻拂你的视线，她面泛绯红、呼吸滚烫地俯视着你，嗓音软糯又带着几分得意——「这次可逃不掉了哦，要好好看着我才行。」",
     "outfitId": "velvet_silk_lingerie",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,44 +37,29 @@
       "r18"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "kneeling on bed",
-      "elbows on cushion",
-      "chin in palms",
-      "gentle smile",
-      "looking up",
-      "off-camera gaze",
-      "floating starlight",
-      "sheer gauze curtain",
-      "fantasy bedroom",
-      "late night",
-      "brass hanging lantern",
-      "indigo ceiling",
-      "golden motes",
-      "quilted throw",
-      "timber bed frame",
-      "warm amber lantern",
-      "cool indigo gauze",
-      "shallow depth of field",
-      "candid portrait",
       "low angle",
-      "whimsical wonder",
-      "cozy magic",
-      "plush cushion",
-      "soft glow",
-      "peaceful smile"
+      "pov",
+      "looking down at viewer",
+      "leaning over on canopy bed",
+      "hands braced on mattress",
+      "long blonde hair falling forward",
+      "flushed cheeks",
+      "parted lips",
+      "bold affectionate gaze",
+      "sheer starry bed curtains",
+      "warm amber bedside lamp lighting",
+      "intimate shallow depth of field",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "magic staff"
     ],
-    "promptProse": "She kneels comfortably atop plush layered bed throws with both elbows supported gently on a plump round cushion, resting her chin in her palms while smiling softly upward at shimmering golden starlight motes floating quietly overhead. High above, sheer starry gauze curtains drape gracefully from a suspended brass lantern glowing warmly in the nocturnal room. Delicate golden specks drift softly across the dark indigo ceiling shadows behind her head. Below the plush cushion seam, heavy quilted burgundy throw folds settle smoothly along the pale timber bed frame corner. Warm amber hanging lantern light contrasts whimsically with cool starry indigo gauze at a candid vertical angle with shallow depth of field.",
-    "animaCaption": "Kneeling comfortably on a wide cushioned bed, she rests both elbows on a plump round pillow and cradles her chin while smiling gently upward at floating golden light motes. Above, sheer starry curtains drape smoothly around a warm hanging brass lantern. Along the lower edge, quilted throw folds gather neatly over the wooden bed corner. Warm amber lantern glow contrasts playfully with cool indigo shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
+    "promptProse": "Viewed from a dramatic low-angle first-person perspective beneath sheer starry canopy curtains, Dark Magician Girl leans closely over the viewer with hands braced on the rumpled mattress, her long golden hair cascading forward around her flushed face and passionate emerald eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
+    "animaCaption": "Viewed from a low POV angle on a warmly lit canopy bed, she leans closely over the viewer with her blue lace bralette unclasped and slipped off her bare breasts while still wearing sheer midnight-blue garter thigh-high stockings. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "nsfwTokens": [
       "unclasped bra",
       "blue lace bra slipping off",
@@ -89,37 +74,19 @@
     "nsfwProse": "Her sapphire-and-pink sheer lace bralette is unclasped and slipped down off her shoulders, leaving her bare breasts fully exposed as she leans close wearing only her silk garter belt and sheer midnight-blue thigh-high stockings.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "sheer starry gauze canopy curtains gathered beneath a warm brass lantern",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "plush quilted burgundy throw corner folded along the lower bed edge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "pale carved timber bed frame corner meeting soft bedroom flooring",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
     ]

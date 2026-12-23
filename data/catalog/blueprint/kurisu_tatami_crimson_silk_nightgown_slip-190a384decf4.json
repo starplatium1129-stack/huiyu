@@ -1,59 +1,46 @@
 {
   "kind": "blueprint",
   "id": "kurisu_tatami_crimson_silk_nightgown_slip",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2326,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kurisu_tatami_crimson_silk_nightgown_slip",
     "characterId": "makise_kurisu",
     "outfitId": "crimson_silk_nightwear",
-    "title": "牧濑红莉栖 · 温泉旅馆的榻榻米静夜",
+    "title": "牧濑红莉栖 · 旅馆榻榻米上的真丝滑落",
     "category": "私密温存",
     "description": "离开学术会场的温泉旅馆夜里，深绯色的真丝睡裙滑过肩膀。平日里言辞锋利的理论派此刻完全卸下了武装，十指扣进床单，在被彻底占有时发出了断断续续的呜咽。",
-    "recommendedSize": "1024x1536",
-    "location": "障子拉门微闭的静谧传统温泉旅馆榻榻米和室",
-    "action": "安静跪坐在散发淡淡草香的榻榻米矮桌旁，单手轻托温热茶杯置于桌面，微偏脸颊凝望拉门纸面晕开的柔淡月色。",
+    "recommendedSize": "832x1216",
+    "location": "quiet traditional ryokan tatami room with sliding shoji paper doors",
+    "action": "平日里言辞锋利的理论派此刻完全卸下了武装，十指扣进床单，在被彻底占有时发出了断断续续的呜咽",
     "timeOfDay": "night",
     "lighting": "soft indirect bedside andon lantern glow casting warm gold over bare curves",
-    "camera": "竖屏和室侧景，桌面行灯暖黄微光与门外冷青夜色交融，浅景深虚化壁龛挂轴。",
+    "camera": "cowboy shot, from above",
     "mood": "动情与柔媚",
-    "promptProse": "She kneels serenely beside the low lacquered table on woven tatami mats, cradling a warm ceramic teacup gently while gazing sideways toward pale moonlight diffusing through paper doors. High above the quiet Japanese room, translucent shoji lattice screens catch cool silver moonlight drifting silently from the garden courtyard. Near the lower left corner, the smooth lacquered tabletop reflects faint rim light beneath the resting stoneware teacup. Beside the lower right edge, a traditional rectangular paper floor lantern radiates soft steady amber light across the straw weave. Warm golden lantern light blends tenderly against cool silver moonlit paper in a peaceful vertical candid perspective with soft shallow depth of field.",
+    "promptProse": "In a quiet hot-spring inn tatami room bathed in warm amber paper-lantern glow, Kurisu lies back on the futon clutching the rumpled bedding in her fists as her sharp composure dissolves into breathless whispers. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "ryokan",
-      "tatami room",
-      "japanese inn",
-      "night",
-      "shoji doors",
-      "moonlight",
-      "kneeling",
-      "seiza",
-      "low table",
-      "lacquered table",
-      "ceramic teacup",
-      "holding cup",
-      "looking away",
-      "serene",
-      "quiet",
+      "1boy",
+      "hetero",
+      "lying",
+      "on back",
+      "clutching sheets",
+      "heavy blush",
+      "parted lips",
+      "teary eyes",
+      "futon",
+      "tatami",
       "paper lantern",
-      "andon",
-      "warm amber",
-      "cool moonlight",
-      "straw mat",
-      "minimal",
-      "candid",
+      "warm lighting",
+      "cowboy shot",
       "shallow depth of field",
-      "indoors",
-      "tranquil"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She kneels peacefully beside a low lacquered table on tatami mats inside a quiet hot spring inn, holding a warm ceramic teacup while gazing toward moonlit shoji doors. Overhead, pale silver moonlight diffuses softly across the translucent lattice paper. Below, the dark wooden tea table sits beside a glowing rectangular paper floor lantern on the woven straw. Warm amber glow meets cool night blue in a vertical candid angle with shallow depth of field. Delicate shadows play softly across the woven straw mat, preserving the timeless hush of the traditional inn.",
+    "animaCaption": "Lying back across the lantern-lit ryokan tatami futon with her fingers digging tightly into the white sheet, she gasps with deeply flushed cheeks and parted lips as the thin straps of her crimson black-lace silk slip slide down off her bare shoulders. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -71,39 +58,13 @@
     ],
     "nsfwProse": "Her bias-cut crimson silk slip dress edged in fine black lace slips off both shoulders to bare her deep neckline and smooth waist as her partner leans close above her.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "translucent shoji lattice screen glowing with cool silver moonlight",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "low lacquered wood tea table holding warm ceramic cup",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "traditional rectangular paper floor lantern casting amber glow",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

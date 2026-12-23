@@ -1,64 +1,50 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_r18_jade_bath",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 656,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "慵懒地斜倚在温润白玉池沿，一手轻稳住石台上的青瓷酒杯，另一手指尖轻拨漂浮花瓣，眼波安静随花影流动",
+    "action": "倚在白玉池壁，一手稳住池沿酒杯，另一手轻拨水面桃花瓣。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏贴近水面斜侧低视角抓拍，前景青瓷杯与花瓣虚实交错",
+    "camera": "medium shot",
     "category": "成人",
     "characterId": "ling_arknights",
-    "description": "夜间古风白玉汤池热气袅袅，水面漂着零星粉白桃花瓣，窗棂外透进清冽月光。",
+    "description": "岁府汤室的玉池水汽氤氲，青瓷香炉吐着袅袅白烟。令倚着白玉池壁，全裸的身子浸在温水中，湿漉漉的蓝发贴着光裸的脊背垂入池面，指尖有一搭没一搭地拨弄着水面漂浮的桃花瓣。她眯起蓝瞳，声音懒洋洋的——「水温正好，雾气也正好……博士，要下来一起泡一会儿吗？」",
     "id": "ling_arknights_r18_jade_bath",
     "kreaStyleHint": "",
-    "lighting": "柔和宫灯暖黄微光与木格窗棂透入的银白月辉交错在水面。",
-    "location": "静谧典雅的古风白玉汤室",
-    "mood": "诗意、悠远、微醺",
+    "lighting": "warm candlelight through carved lattice, incense smoke, glistening jade pool reflections",
+    "location": "岁府玉池汤室",
+    "mood": "湿润微醺",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines gracefully along the smooth rim of a pale jade soaking pool, steadying a celadon cup on the carved stone ledge while her opposite fingertips drift lazily among floating blossoms, eyes following their quiet ripples. Above her, a circular lattice moon window reveals silvery night mist hovering over distant swaying bamboo silhouettes. Veils of aromatic steam curl lazily across finely carved dark wood folding screens along the chamber back. Along the water edge below, scattered pale petals float gently beside a warm stone lantern perched on damp slate. Golden candlelight caresses cool translucent jade tones in an atmospheric vertical candid perspective with soft shallow depth of field.",
+    "promptProse": "Ling rests against the jade bath wall, steadying the wine cup on the rim with one hand and moving a floating peach petal with the other. Candlelight through the carved lattice glimmers on the water; incense smoke rises beside the celadon burner. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
+      "nude",
       "reclining",
+      "wine cup",
+      "peach blossoms",
       "jade bath",
-      "looking down",
-      "floating petals",
-      "celadon cup",
       "steam",
-      "traditional bathhouse",
-      "moon window",
-      "bamboo silhouette",
-      "night mist",
-      "carved screen",
-      "stone lantern",
-      "warm candlelight",
-      "cool jade tones",
-      "water ripples",
-      "tranquil mood",
+      "holding cup",
+      "floating petal",
+      "candlelight",
+      "lattice shadows",
+      "incense burner",
       "shallow depth of field",
-      "soft bokeh",
-      "classical interior",
-      "damp slate",
-      "relaxed pose",
-      "low angle",
-      "candid framing",
-      "serene atmosphere",
-      "soft glow"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -71,42 +57,26 @@
       "incense"
     ],
     "timeOfDay": "夜晚",
-    "title": "令 · 白玉汤室夜话",
-    "animaCaption": "She leans lazily against the smooth rim of a pale jade soaking pool, steadying a celadon cup on the stone slab while gently brushing drifting flower petals across the steaming water. High above, a round moon window frames cool night mist and delicate bamboo silhouettes. Near the lower stone terrace sit floating blossoms beside a warmly glowing low stone lantern. Soft amber candlelight balances cool jade stone hues in a tranquil vertical candid scene with gentle shallow depth of field.",
+    "title": "令 · 玉池汤沐",
+    "animaCaption": "One hand steadies the cup on the rim while the other moves a floating petal. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "round carved lattice moon window",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "floating pale flower petal",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low carved stone lantern",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

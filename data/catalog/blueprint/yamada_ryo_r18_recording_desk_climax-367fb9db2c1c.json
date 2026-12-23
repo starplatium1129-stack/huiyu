@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_recording_desk_climax",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1844,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yamada_ryo_r18_recording_desk_climax",
     "characterId": "yamada_ryo",
-    "title": "山田凉 · 深夜调音台的声波余韵",
+    "title": "山田凉 · 录音调音台前的深情绝顶",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
@@ -16,43 +16,38 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "深夜关闭录音室的巨大数字调音台前，完全赤裸的成年凉坐在高脚皮转椅上，双手紧紧反抓着调音台边缘，双腿大张悬空。修长冷白的体态在仪器跳动的指示灯微光下泛着粉色潮红，泪痣下方的眼眸失神半睁、轻咬下唇迎接着汹涌而来的高潮战栗——「唔……身体深处……全部变成你的节奏了……」",
-    "action": "深陷坐于调音台转椅中微微后仰，双手轻扶扶手边缘，闭眼沉浸在玻璃隔音窗外透出的静谧音律里",
-    "location": "昏暗霓虹微光的专业录音室主控台前",
+    "action": "全裸坐在调音台转椅上，双手反抓台沿，双腿大张高潮痉挛",
+    "location": "专业录音室主控台前",
     "timeOfDay": "深夜",
     "mood": "极度绝顶",
     "lighting": "调音台LED指示灯五彩微光与微弱顶射暖光",
-    "camera": "竖屏居中霓虹暗调抓拍，调音台微光映照闭目沉思侧颜",
+    "camera": "tilted high three-quarter angle past glowing mixing console foreground, cowboy shot",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "indoors",
-      "recording studio",
-      "late night",
+      "adult",
+      "nude",
+      "sitting on chair",
+      "spread legs",
+      "grabbing edge",
       "mixing console",
-      "faders",
-      "tiny led lights",
-      "swivel chair",
-      "soundproof window",
-      "acoustic baffles",
-      "violet neon",
-      "dark booth",
-      "leaning back",
-      "eyes closed",
-      "relaxed hands",
-      "immersed calm",
-      "cool neon glow",
-      "deep studio shadow",
+      "recording studio",
+      "slender",
+      "blush",
+      "tears",
+      "climax",
+      "mole under eye",
+      "night",
+      "cowboy shot",
+      "arching back",
+      "LED lights",
+      "warm lighting",
+      "dutch angle",
+      "high angle",
+      "three-quarter view",
+      "blurred foreground",
+      "depth of field",
       "shallow depth of field",
-      "moody music",
-      "soft bokeh",
-      "candid framing",
-      "sleek gear",
-      "quiet resonance",
-      "night session",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "sceneTags": [
       "recording_studio",
@@ -71,51 +66,25 @@
       "blurred_foreground",
       "depth_of_field"
     ],
-    "promptProse": "She sinks deeply into a cushioned studio swivel chair leaning slightly back with both hands resting calmly along padded armrests, eyes peacefully shut as she absorbs lingering musical resonance silently. Towering overhead, thick angled glass separates the dim control room from soft violet and magenta neon glow spilling calmly inside the recording booth. Minimal acoustic baffles soften both margins neatly into quiet nocturnal depth. Along the lower edge, intricate mixing console faders gleam cleanly with rows of tiny turquoise and amber indicator LEDs. Moody cyberpunk-tinted neon highlights balance deep dark studio shadows in an atmospheric vertical perspective with shallow depth of field.",
+    "promptProse": "Framed from a tilted high three-quarter perspective past illuminated mixing-console faders in the foreground, she grips the desk edge naked in the leather studio chair, arching her slender body in intense climax beneath colored control LEDs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She leans calmly back inside a padded swivel chair before a quiet recording studio console late at night, hands draped effortlessly over the armrests with eyes peacefully closed inside lingering musical silence. Soft violet neon glows gently across the angled glass control window overhead. Detailed console faders lit by tiny colored LEDs anchor the lower foreground cleanly. Moody neon glow mixes smoothly with deep dark acoustics across the silent control room in a serene vertical portrait with gentle blurred background.",
+    "animaCaption": "Framed from an angled high three-quarter perspective past the glowing mixing console foreground, both hands grip the desk edge from the leather studio chair. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "nipples",
       "pussy"
     ],
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "angled soundproof studio window lit dimly by purple neon glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "sleek mixing console faders glowing with tiny colored LEDs",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "cushioned dark leather studio chair armrest resting in shadow",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
   }
 }

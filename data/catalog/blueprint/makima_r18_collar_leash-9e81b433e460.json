@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "makima_r18_collar_leash",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 421,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "makima_r18_collar_leash",
-    "title": "玛奇玛 · 幽暗客厅的静夜低语",
+    "title": "玛奇玛 · 支配者的游戏·项圈与温柔低语",
     "category": "成人",
     "characterId": "makima",
-    "description": "深夜微光的公寓起居室内，她优雅地屈膝坐在厚实深灰地毯上，一手轻搭身旁的真皮矮凳边缘，一手轻捻一段酒红丝带，神情沉静望向落地窗夜色。",
-    "location": "幽暗静谧铺着厚编织地毯的客厅",
-    "action": "端正跪坐在幽暗室内的厚实编织地毯上，双手轻扶身侧木质矮几边缘，侧首望向落地窗外城市夜景与微弱霓虹",
+    "description": "幽暗的卧房厚地毯上，颈间戴着皮质铆钉项圈的玛奇玛端正地跪坐在你面前，饱满的身段在微弱烛光下散发着极致的肉感与支配的反差。她将牵引绳递到你手里，唇角泛起玩味的弧度——「今晚……就把主导权暂时交到你的手里。可千万不要让我失望哦。」",
+    "location": "幽暗卧房厚地毯",
+    "action": "端正跪坐卧房厚地毯，一手将牵引绳末端递向画面外同伴，唇角含笑。",
     "timeOfDay": "深夜",
-    "lighting": "极简落地灯散出昏暖侧光，与落地窗透入的冰冷城市蓝光在深色地毯与墙面形成克制对比。",
-    "camera": "竖屏略低斜侧抓拍，拉长地面暗影与窗边冷暖光带",
-    "mood": "克制、神秘、沉静",
+    "lighting": "dim candlelight",
+    "camera": "cowboy shot, slightly low angle",
+    "mood": "极致掌控与支配",
     "sceneTags": [
       "bedroom",
       "thick_carpet",
@@ -29,41 +29,26 @@
       "dominant",
       "red_hair"
     ],
-    "promptProse": "She kneels with composed poise atop a thick woven wool rug inside the hushed darkened room, resting her slender fingertips lightly on a low dark wooden tray while turning her profile toward the distant glowing city skyline. High above, dark unlit ceiling beams fade into deep shadows framed by faint vertical strips of distant neon light filtering through tall windows. Along the uncluttered backdrop, deep charcoal wall panels absorb the quiet nocturnal hush. Down beside the woven carpet edge sit a heavy low glass tumbler and a matte ceramic candle holder glowing with a tiny steady flame. Cool midnight blue glass glare contrasts warm flickering candlelight in a moody vertical candid composition softened by rich shallow depth of field.",
+    "promptProse": "Makima kneels on the bedroom rug, offering her collar leash to the off-frame viewer. Candlelight catches its metal studs and her smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
+      "nude",
+      "black leather collar",
+      "metal studs",
+      "leash",
       "kneeling",
-      "woven rug",
-      "profile",
-      "looking away",
-      "dark room",
-      "night",
-      "tall window",
-      "city lights",
-      "dim neon",
+      "offering",
+      "carpet",
       "candlelight",
-      "glass tumbler",
-      "candle holder",
-      "wooden tray",
-      "charcoal wall",
-      "deep shadows",
-      "cool blue light",
-      "warm amber flame",
+      "offering leash",
+      "smile",
       "shallow depth of field",
-      "soft bokeh",
-      "composed posture",
-      "moody atmosphere",
-      "low angle",
-      "candid framing",
-      "quiet stillness",
-      "high contrast"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "leash, collar, dominant, seductive_smile, barefoot, 5_toes, city_night_view, soft lighting",
@@ -78,41 +63,14 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She kneels gracefully on a dense woven rug inside a dim quiet room, fingertips touching a low dark wooden tray while gazing aside toward faint neon lights outside the tall window. Deep shadowy walls rise upward toward subtle vertical window reflections of the sleeping city. Beside the lower rug border sit a heavy glass tumbler and a matte black candle holder casting a faint warm ember. Cool distant skyline blues balance dim golden candlelight in an atmospheric vertical candid perspective with soft shallow depth of field.",
+    "animaCaption": "She offers the collar leash toward the viewer outside the frame. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall dark city-view window",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "heavy clear glass tumbler",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "matte black ceramic candle holder",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

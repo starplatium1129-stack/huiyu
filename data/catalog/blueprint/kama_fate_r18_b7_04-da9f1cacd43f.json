@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kama_fate_r18_b7_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 316,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kama_fate_r18_b7_04",
-    "title": "虚空星海床榻的幽梦",
+    "title": "迦摩 · 虚无星空床褥上的爱欲堕落自持",
     "category": "私密自持",
     "characterId": "kama_fate",
-    "description": "深夜如梦似幻的虚空星海榻上，她斜倚在深紫丝滑软枕间，指尖轻触漂浮的星尘光点，侧眸望向无垠银河。",
-    "location": "宇宙虚空星海软榻",
-    "action": "斜倚在深紫星辉软枕间，轻伸指尖触碰飘浮光屑，侧眸凝望远方星云。",
+    "description": "神性彻底崩溃后的自持。迦摩赤裸着身躯躺在虚无星海般的黑色床单上，双颊泛红喘息。两根手指在暴涨的爱液深处抽送，眼角淌着屈辱又快乐的泪水——「啊啊……这就是人类所谓的快感吗……明明我是爱之神……为什么会这么渴望被你填满……哈啊……」",
+    "location": "宇宙虚空大床·深夜",
+    "action": "仰卧星海床单全裸手指插穴自抚，红眸失神弓腰绝顶高潮",
     "timeOfDay": "night",
-    "lighting": "深邃靛蓝与玫红星云光芒铺洒床面，周围飘浮柔和细碎的金色星尘。",
-    "camera": "略高俯拍斜侧广角，梦幻浅景深，宽画幅",
-    "mood": "神秘、梦幻、幽邃",
+    "lighting": "liquid_reflection_lighting",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -29,40 +29,30 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She reclines weightlessly across deep plum silk cushions on a floating astral bed suspended in a cosmic sea, looking away thoughtfully toward swirling distant nebulae. Beside her drift three tiny crystalline lotus lamps, a translucent glass chalice, and glowing ribbons of translucent stardust suspended midair. Faint shimmering constellations, delicate white lotus petals, and pale translucent ripples radiate slowly across the dark mirrored surface around the bed edge. On the left, towering indigo nebula clouds glow with faint magenta edges, while golden star clusters spiral brightly across the endless dark horizon on the right. Luminous rose-gold starlight contrasts with deep void indigo shadows as glowing motes drift steadily in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "promptProse": "Kama lies on the starlit sheets, fingering herself with her back arched and white hair floating around her. Tears gather beneath her red eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "reclining",
-      "looking away",
-      "plum cushions",
-      "floating bed",
-      "cosmic sea",
-      "swirling nebulae",
-      "crystal lotus",
-      "floating lamps",
-      "glass chalice",
-      "stardust ribbons",
-      "white petals",
-      "mirrored floor",
-      "water ripples",
-      "indigo clouds",
-      "magenta glow",
-      "golden stars",
-      "star clusters",
-      "endless horizon",
-      "rose-gold light",
-      "void shadows",
-      "floating motes",
-      "dreamy fantasy",
-      "late night",
-      "astral realm",
-      "depth of field",
-      "slightly elevated three-quarter view",
-      "candid wide shot"
+      "1girl",
+      "solo",
+      "nude",
+      "on back",
+      "spread legs",
+      "arched back",
+      "fingering",
+      "tears",
+      "floating hair",
+      "bed",
+      "space",
+      "tearful eyes",
+      "starlight",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "horns"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -78,41 +68,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines across deep plum cushions on a floating astral bed, looking away toward swirling cosmic nebulae. Glowing crystal lotus lamps, a glass chalice, and drifting stardust ribbons float nearby. White lotus petals and faint ripples spread across the dark mirrored floor. Indigo nebula clouds glow faintly magenta on the left, while golden star clusters shine on the right. Rose-gold starlight contrasts with void shadows in a slightly elevated three-quarter view, candid wide shot, depth of field.",
+    "animaCaption": "Lying on her back with her legs parted, her white hair floats around her face above the starlit sheets. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.22,
-      0.28,
-      0.88,
-      0.66
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "glowing crystal lotus lamp",
-        "bbox": [
-          0.48,
-          0.68,
-          0.78,
-          0.9
-        ]
-      },
-      {
-        "caption": "swirling indigo",
-        "bbox": [
-          0.1,
-          0.04,
-          0.56,
-          0.3
-        ]
-      },
-      {
-        "caption": "floating lotus petals on mirrored floor",
-        "bbox": [
-          0.74,
-          0.14,
-          0.92,
-          0.44
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

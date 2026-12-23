@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "sakura_r18_bathroom_steam_mirror",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 188,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "sakura_r18_bathroom_steam_mirror",
-    "title": "间桐樱 · 清晨雾气镜面微光",
+    "title": "间桐樱 · 卫宫家晨间雾气",
     "category": "私密写真",
     "characterId": "matou_sakura",
     "outfitId": "white_bath_towel",
     "adult": true,
-    "description": "清晨的家庭浴室暖雾氤氲，柔亮晨光照进高窗，洗漱镜面上凝着一层细腻雾气与水珠。",
-    "location": "晨雾缭绕的温馨家庭浴室",
-    "action": "轻倚在温凉瓷砖洗手台边缘，一手轻扶台面，另一手抬起轻拭开镜面水雾，静静凝望渐清晰的微光倒影。",
+    "description": "清晨的卫宫家浴室还浮着一层薄薄的水汽。樱抬手在起雾的镜面上擦出一道清晰的印子，映出她湿润的紫色长发和温柔的眼睛。她对着镜子里的自己笑了笑，声音轻轻的——「……今天也要加油，做前辈爱吃的早餐。」",
+    "location": "卫宫家浴室",
+    "action": "晨雾中抬手擦亮镜面",
     "timeOfDay": "清晨",
-    "lighting": "清晨淡金色日光穿过高窗，在浓厚水汽与白瓷台面之间散发出通透柔光。",
-    "camera": "斜侧偏近竖屏抓拍，擦亮的镜面一角与滑落水珠形成细腻前景，背景雾气柔和散开。",
-    "mood": "柔净、清晨、静谧",
+    "lighting": "soft diffused morning light through frosted window, gentle misty glow",
+    "camera": "medium shot, rear three-quarter view toward the mirror",
+    "mood": "温柔晨静",
     "sceneTags": [
       "bathroom",
       "mirror",
@@ -28,41 +28,25 @@
       "purple_hair",
       "window"
     ],
-    "promptProse": "She leans softly beside the cool tiled vanity counter, steadying one palm gently on the rim while lifting her other fingertips to wipe a clear arc across the foggy mirror. High above the cozy washbasin, warm glowing bulbs diffuse gently behind thick white sheets of rising bath steam across the glass. Near the lower left edge, the smooth pale porcelain basin gleams cleanly beneath scattered water droplets catching soft dawn light. Beside the lower right corner, cream wall tiles glisten faintly with clear trailing water beads fading softly into mist. Soft golden morning light balances cool wet porcelain tones inside a tender vertical candid perspective with gentle shallow depth of field.",
+    "promptProse": "Viewed from behind at a three-quarter angle toward the mirror, Adult Sakura sits on the vanity with the towel at her waist, one hand clearing a mirror patch, the other squeezing her wet hair. Her face reflects in the patch amid morning-lit mist. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
       "bathroom",
-      "morning",
+      "mirror",
       "steam",
-      "mist",
-      "foggy mirror",
+      "white towel",
+      "wet hair",
+      "sitting",
+      "morning light",
       "wiping mirror",
-      "leaning",
-      "sink counter",
-      "reflection",
-      "looking away",
-      "gentle",
-      "quiet",
-      "porcelain sink",
-      "cream tiles",
-      "water droplets",
-      "vanity light",
-      "warm glow",
-      "cool porcelain",
-      "soft focus",
-      "cozy",
-      "candid",
+      "squeezing hair",
+      "mirror reflection",
+      "towel at waist",
       "shallow depth of field",
-      "indoors",
-      "dawn",
-      "home"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
@@ -71,41 +55,25 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@rella",
     "sampleRating": "R15",
-    "animaCaption": "She leans gently against a tiled bathroom sink counter in morning steam, wiping a small clear arc across the foggy mirror to peer calmly at the reflection. Overhead, soft warm vanity lights glow weakly through rising plumes of vapor. Below, pale wet porcelain meets glistening cream ceramic tiles dotted with sliding droplets. Warm morning glow softens cool damp bathroom hues in a vertical candid angle with shallow depth of field. Delicate trails of water trace quietly down the glass, lending the private morning moment a gentle calm.",
+    "animaCaption": "One hand clears the mirror patch while the other squeezes her wet hair, her face reflected through the opening. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "steamed rectangular vanity mirror cleared at small corner",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "smooth pale porcelain sink rim wet with beads",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "warm cream tiled wall glistening with vertical droplets",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

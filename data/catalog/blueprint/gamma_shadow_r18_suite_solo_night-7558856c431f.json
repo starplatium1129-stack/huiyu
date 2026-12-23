@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_r18_suite_solo_night",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2837,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "gamma_shadow_r18_suite_solo_night",
     "characterId": "gamma_shadow",
@@ -12,12 +12,12 @@
     "title": "伽玛 · 会长套房的独处夜",
     "category": "私密自持",
     "description": "只有回到会长套房，露娜会长才允许自己卸下所有计算。靛蓝长发散落在天鹅绒沙发上，睡裙早被褪到脚踝，她闭着眼分开双腿，指尖在花园深处缓慢碾磨。白天里暗影大人那句“做得不错，伽玛”在脑海里循环了一整天——「嗯……暗影大人……再夸我一次……就一次……」成熟的身段在沙发上轻轻弓起，账目做得再准的人，也有算不清自己心跳的夜晚。",
-    "recommendedSize": "1024x1536",
-    "location": "深夜灯影低垂的会长套房客厅",
-    "action": "侧卧在深色软面长沙发上，闭眼放松指尖轻搭抱枕边缘，静享寂静深夜里的片刻歇息",
+    "recommendedSize": "1152x1536",
+    "location": "四越商会会长套房·深夜",
+    "action": "赤裸侧卧沙发，双腿分开，指尖在腿间碾磨，双眼紧闭",
     "timeOfDay": "深夜",
     "lighting": "velvet suite lamplight and city night glow through curtains",
-    "camera": "竖构图沙发侧前方俯拍中近景，柔焦浅景深虚化落地窗夜景与低垂吊灯，烘托静谧夜境",
+    "camera": "medium shot, side view",
     "mood": "独处沉溺",
     "sceneTags": [
       "suite",
@@ -26,37 +26,22 @@
       "nude",
       "solo"
     ],
-    "promptProse": "She rests curled sideways along the deep cushioned sofa, eyes gently closed and fingers resting relaxed against the edge of a soft lumbar pillow in quiet solitude. Above her, tall sheer drapes frame distant midnight city bokeh beside dark paneled office suite walls. On the bottom left, a low glass coffee table holds a crystal decanter gleaming faintly with warm amber reflections. On the bottom right, a heavy plush armrest anchors the tufted corner cushion in deep cool shadows. Warm amber floor-lamp glow contrasts with cool midnight blue window light from a vertical candid angle with shallow depth of field.",
+    "promptProse": "Alone in her president suite at night, adult Gamma lies naked on the velvet sofa, nightgown discarded, long indigo hair spilling everywhere, pleasuring herself while whispering for one more word of praise. Mellow lamplight inside the velvet executive suite blends with the glittering nocturnal glow of the capital through sheer curtains, setting a tranquil mood. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "on sofa",
-      "eyes closed",
-      "resting",
-      "relaxed fingers",
-      "late night",
-      "executive suite",
-      "dark velvet",
-      "throw pillow",
-      "tall window",
-      "sheer drapes",
-      "city bokeh",
-      "glass table",
-      "crystal decanter",
-      "plush armrest",
-      "amber floor lamp",
-      "cool midnight blue",
-      "quiet solitude",
+      "sofa",
+      "night",
+      "nude",
+      "long hair",
+      "masturbation",
+      "spread legs",
+      "closed eyes",
+      "blush",
+      "lamp",
+      "city lights",
       "dim lighting",
-      "vertical composition",
-      "candid angle",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft shadows",
-      "fine grain",
-      "calm mood"
+      "photo background"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -70,41 +55,14 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "A hushed vertical composition catches her reclining sideways on a dark velvet sofa, eyes closed peacefully with fingertips resting lightly on a soft throw pillow. Floor-to-ceiling sheer drapes span the upper wall against blurred midnight city lights beyond the glass. Along the bottom edge, a low glass table holding a crystal decanter sits on the left while the plush sofa armrest anchors the right. Warm floor-lamp amber contrasts cleanly against cool deep blue night tones, rendered from a candid vertical angle with a blurred background.",
+    "animaCaption": "The president who never miscalculates counts her own heartbeat wrong tonight — on purpose, with his words in her ears. Mellow lamplight inside the velvet executive suite blends with the glittering nocturnal glow of the capital through sheer curtains, setting a tranquil mood. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "sheer drapes framing distant city bokeh",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "crystal decanter sitting on glass table",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "tufted dark velvet sofa armrest corner",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

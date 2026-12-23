@@ -1,59 +1,48 @@
 {
   "kind": "blueprint",
   "id": "yukina_tatami_futon_drunken_pout",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2194,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yukina_tatami_futon_drunken_pout",
     "characterId": "himeragi_yukina",
     "outfitId": "pure_white_cotton_camisole",
-    "title": "姬柊雪菜 · 温泉旅馆的微醺轻嗔",
+    "title": "姬柊雪菜 · 温泉旅馆的吃醋撒娇",
     "category": "私密温存",
     "description": "温泉旅馆和风榻榻米上，喝了点甜酒的雪菜双颊染满绯红。纯白细吊带睡裙微微松散，她气鼓鼓地鼓着脸颊坐在被褥前，水润眼眸中含着委屈又娇蛮的醋意，轻轻扯着身旁前辈的衣角不依不饶。",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "和风温泉旅馆榻榻米障子房",
-    "action": "跪坐在铺好棉被的榻榻米上微微鼓起脸颊，眼神略带羞怯地偏向暖灯照亮的障子纸门",
+    "action": "跪坐榻榻米气鼓鼓嘟嘴撒娇，单手微扯衣角含泪轻嗔",
     "timeOfDay": "静谧深夜",
     "lighting": "和纸灯笼透出的暖金色温润光晕与榻榻米倒影",
-    "camera": "竖屏低角度榻榻米斜侧视角，暖灯透过障子纸格洒下柔光",
+    "camera": "半身中近景，焦点落在娇嗔绯红的面庞与微嘟红唇",
     "mood": "微醺娇嗔，甜意横生",
-    "promptProse": "She kneels gracefully atop neatly laid guest bedding inside a quiet inn room, puffing her cheeks lightly in shy annoyance while glancing sideways toward warm lantern glow shining through paper lattice doors. High above, crisp wooden grid frames diffuse golden hallway radiance peacefully across tranquil evening stillness. At the lower left, a low dark cedar table holds simple ceramic tableware reflecting muted warm tones. At the lower right, thick soft cotton futon folds settle neatly across pale woven tatami edges catching subtle amber rims. Cozy golden inn illumination contrasts cool midnight hallway shadows in a sweet vertical candid perspective with shallow depth of field.",
+    "promptProse": "Sitting on a comfortable futon in a traditional Japanese ryokan, Yukina pouts adorably with a flushed tipsy blush across her cheeks. Dressed in a delicate white cotton camisole with thin straps, her glossy amber-brown eyes glisten with playful jealous tears. Warm ambient light from paper lanterns illuminates her charming pouting expression as she leans forward. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
       "solo",
-      "kneeling",
+      "sitting",
+      "on futon",
+      "tatami",
       "pouting",
       "puffed cheeks",
-      "shy",
-      "looking away",
-      "indoor",
-      "hot spring inn",
+      "drunk blush",
+      "flushed face",
+      "teary eyes",
+      "white camisole",
+      "spaghetti straps",
+      "leaning forward",
       "ryokan",
-      "japanese room",
-      "night",
-      "tatami",
-      "shoji screen",
-      "lattice door",
-      "futon",
-      "cotton bedding",
-      "cedar table",
-      "ceramic vessel",
-      "warm lantern",
-      "amber glow",
-      "cozy",
-      "traditional",
-      "quiet",
-      "soft light",
+      "paper lantern",
+      "warm lighting",
+      "medium shot",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She kneels gently across plush futon bedding inside a quiet hot-spring inn room, puffing her cheeks softly while glancing shyly toward warm light glowing behind shoji paper doors. Crisp wooden lattice screens glow warmly overhead in hushed evening calm. A low cedar table anchors bottom left beside neatly folded white cotton bedding on woven tatami at bottom right. Soft amber lamp glow softens cool evening shadows in a charming vertical candid framing with shallow depth of field.",
+    "animaCaption": "Sitting on the tatami futon with an adorable tipsy pout and flushed cheeks, bathed in warm lantern glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -64,39 +53,24 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "glowing white paper shoji lattice doors bathed gently in warm inn lantern light",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a low dark cedar tea table holding subtle ceramic sake vessel silhouettes",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "plush folded white cotton guest futon bedding layered over pale tatami mats",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "sceneTags": [],
+    "nsfwProse": "",
+    "nsfwTokens": []
   }
 }

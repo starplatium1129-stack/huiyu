@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_r18_office_shadow_favor",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2838,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "gamma_shadow_r18_office_shadow_favor",
     "characterId": "gamma_shadow",
     "outfitId": "luna_president_dress",
-    "title": "伽玛 · 商会办公室的深夜余韵",
+    "title": "伽玛 · 办公室里的余韵",
     "category": "主君侍奉",
     "description": "深夜的会长办公室里只剩伽玛一人。她伏在账本边，礼服滑到腰间；想起暗影大人先前的赞许，她红着脸停下笔，让指尖沿着腿间缓缓移动。散开的账页上，数字也跟着乱了顺序。",
-    "recommendedSize": "1024x1536",
-    "location": "深夜烛光摇曳、堆满账册与金秤的宏伟商会会长办公室",
-    "action": "安静伏靠在宽大雕花红木办公桌边，一手轻按摊开的皮革账本，微仰脸庞闭目舒缓夜班后的疲惫",
+    "recommendedSize": "1152x1536",
+    "location": "四越商会会长办公室·深夜",
+    "action": "独自伏在办公桌沿，礼服褪至腰间，一手扶着账本，一手探向腿间",
     "timeOfDay": "深夜",
     "lighting": "single desk lamp in the dark office, gold coins glinting",
-    "camera": "竖屏偏右厚重暖光抓拍，金秤与账册铺陈复古商会质感",
+    "camera": "cowboy shot, rear three-quarter view",
     "mood": "侍奉沉沦",
     "sceneTags": [
       "office",
@@ -26,39 +26,20 @@
       "evening_gown",
       "solo"
     ],
-    "promptProse": "She rests quietly forward against the wide edge of a carved mahogany desk with one hand steadying an open leather account book, face tilted slightly upward and eyes closed in peaceful relief after long hours. High overhead, coffered dark wooden ceiling panels hold a dim bronze chandelier diffusing hazy gold across towering shadowed walls. Along the left edge, a gleaming brass balance scale rises above neat vertical columns of bound merchant ledgers. Across the lower desk edge, crisp cream parchment pages glow warmly against glossy dark mahogany grain. Deep golden taper light counters cool ebony office shadows in a refined vertical perspective with shallow depth of field.",
+    "promptProse": "Alone in her office at night, adult Gamma bends over the desk with her gown pooled at her waist, one hand on the open ledger and the other between her thighs, blushing in the lamplight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "indoors",
-      "guild office",
-      "late night",
-      "mahogany desk",
-      "leather account book",
-      "brass balance scale",
-      "coffered ceiling",
-      "bronze chandelier",
-      "stacked ledgers",
-      "parchment pages",
-      "leaning",
-      "eyes closed",
-      "tilted face",
-      "peaceful relief",
-      "warm golden light",
-      "deep ebony shadow",
+      "office",
+      "desk",
+      "night",
+      "evening gown",
+      "dress around waist",
+      "bent over",
+      "open book",
+      "blush",
+      "lamplight",
       "shallow depth of field",
-      "grand interior",
-      "intimate quiet",
-      "soft glow",
-      "candid angle",
-      "carved wood",
-      "vintage wealth",
-      "calm pause",
-      "rich texture",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -72,51 +53,14 @@
       "hand between legs"
     ],
     "nsfwProse": "",
-    "animaCaption": "She leans gently beside a grand carved mahogany desk inside a quiet merchant guild office late at night, resting one hand on an open leather ledger with her eyes peacefully shut. Coffered timber ceilings and a dim bronze chandelier span the upper area, casting muted warmth over dark walls. A polished brass balance scale and stacked account books rise neatly along the left edge. Glossy dark desk wood anchors the bottom foreground. Warm amber highlights offset deep evening shadows in a poised vertical portrait with blurred background.",
+    "animaCaption": "Gamma grips the open ledger as warm lamplight falls across the desk. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "ornate coffered mahogany ceiling with dim bronze chandelier",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "tall brass balance scale gleaming beside stacked ledger books",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "open leather-bound account book laid flat across mahogany",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "carved mahogany desk front reflecting warm golden rim light",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

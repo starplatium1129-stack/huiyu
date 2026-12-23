@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shiki_nsfw_wooden_desk_bent_over_prone",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1352,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "单手撑在古朴长木案边缘微俯身，另一手轻抚木雕底座，回眸望向窗外月色。",
+    "action": "一手撑木案俯身，另一手探入和服下摆自抚，回头望向身后",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖幅居中构图，上方暗色格栅与底部木地板形成纵深，浅景深虚化背景。",
+    "camera": "cowboy shot, three-quarter rear view",
     "category": "私密承载",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -22,44 +22,29 @@
     "id": "shiki_nsfw_wooden_desk_bent_over_prone",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "百叶窗斜投下来的月光银色横条光泽",
-    "location": "摆放古董木雕的伽蓝之堂长案旁",
+    "location": "伽蓝之堂深处摆放古董雕件的长木案台旁",
     "mood": "咬牙沉沦、唯美自抚",
     "negativeTokens": [],
     "outfitId": "sfw_white_kimono_without_jacket",
-    "promptProse": "She leans softly forward over a long antique wooden desk, bracing her left palm firmly on the polished grain while her right fingertips touch a small resting desk edge, looking off to the side toward moonlight. High above, dark traditional wooden lattice frames pale silver moonlight drifting quietly across textured plaster. Along the lower left corner rests a small weathered wood carving seated neatly on a low cedar plinth. Lower right displays a matte lacquered saucer resting upon dark tatami-bordered floorboards in crisp shadow. Cool silvery moonlight balances faint warm hallway amber in vertical candid framing with a shallow depth of field.",
+    "promptProse": "Shiki braces one hand on the wooden desk and touches herself beneath her loosened kimono with the other, the garment gathered at her waist as she glances back through striped moonlight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning",
-      "wooden desk",
-      "hand on table",
+      "white kimono",
+      "bent over",
+      "desk",
       "looking back",
-      "looking away",
-      "off-camera gaze",
-      "cool expression",
-      "antique hall",
-      "late night",
       "moonlight",
-      "wooden lattice",
-      "wood carving",
-      "lacquered saucer",
-      "tatami",
-      "dark wood",
-      "quiet room",
-      "minimalist",
-      "cool silver light",
-      "warm amber",
-      "warm cool contrast",
-      "soft shadows",
-      "serene",
-      "candid",
+      "masturbation",
+      "panties aside",
+      "hand under clothes",
+      "cowboy shot",
+      "hand on desk",
+      "blush",
+      "rear three-quarter view",
       "shallow depth of field",
-      "depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R18",
     "sceneTags": [
       "office",
@@ -78,44 +63,17 @@
       "horizontal_shot"
     ],
     "timeOfDay": "深夜月影",
-    "title": "两仪式 · 木案月影下的沉思",
+    "title": "两仪式 · 木案前和服半褪的更衣自抚",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She leans gently over a long dark wooden desk inside a quiet antique hall, bracing one hand on the smooth tabletop while turning her gaze calmly sideways toward faint moonlit shadows. Traditional timber latticework crosses the upper wall. On the lower left rests a small carved wooden figure beside a dark lacquered saucer on the right side near the floor. Cool silver moonlight offsets warm distant amber tones. Vertical candid framing with shallow depth of field and softly blurred background.",
+    "animaCaption": "One hand braces on the wooden desk beneath striped moonlight as she looks back. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "dark wooden transom lattice illuminated by pale moonlight",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "small carved wooden figurine resting on the far ledge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "lacquered teacup saucer resting beside the desk corner",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

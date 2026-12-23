@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yoshino_r18_shrine_altar_doggystyle_thrust",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1152,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "安静跪坐于神案前厚实朱红软垫上，双手轻扶身侧深色漆面矮案边缘，侧颜迎着烛火微光凝望飘渺升起的清香烟缕",
+    "action": "倚在神乐案旁，白衣敞开，一手抚胸，另一手探入撩起的红袴下摆，含泪望向前方",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖屏居中庄重低光抓拍，清香淡烟与朱红软垫营造神圣静谧感",
+    "camera": "three quarter view, cowboy shot",
     "category": "深层欢愉",
     "characterId": "tomotake_yoshino",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "yoshino_r18_shrine_altar_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "神案铜烛台微光与夜风烛影在庄严朱红与纯白巫女服上的幽玄光影",
-    "location": "神社内殿神乐案前铺着朱红软垫的静谧木榻",
+    "location": "神社内殿神案前软榻红垫上",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her white wide-sleeved miko kimono hangs open off her bare breasts and her crimson pleated hakama is hiked up over her thighs as one hand cups her chest and the other slips underneath.",
@@ -34,41 +34,25 @@
       "masturbation"
     ],
     "outfitId": "shrine_maiden",
-    "promptProse": "She kneels serenely atop a thick vermilion cushion before the inner sanctuary altar resting both palms lightly against a dark lacquered side table, turning her poised profile gently toward pale curls of rising incense smoke gleaming in warm flame light. Towering overhead, heavy carved dark timber rafters fade softly into sacred amber shadow drifting upward with quiet fragrance. Deep shadowed shrine screens enclose both edges peacefully without distraction. Along the lower edge, smooth red brocade padding rests cleanly beside a gleaming bronze incense burner curling translucent silver haze. Reverent warm taper light contrasts calmly against cool dark ebony sanctuary shadows in a hushed vertical framing with shallow depth of field.",
+    "promptProse": "Inside the dim inner shrine hall lit by flickering altar candles, Yoshino leans back against the kagura stand with flushed cheeks and misty tears as she bites her lower lip. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "indoors",
-      "inner shrine",
+      "reclining",
+      "hand on chest",
+      "biting lip",
+      "teary eyes",
+      "heavy blush",
+      "shrine",
+      "altar",
+      "candlelight",
+      "warm lighting",
       "night",
-      "vermilion cushion",
-      "lacquer altar table",
-      "incense burner",
-      "rising smoke",
-      "carved rafters",
-      "shrine screen",
-      "dark timber",
-      "taper glow",
-      "kneeling",
-      "braced hands",
-      "side profile",
-      "looking away",
-      "reverent calm",
-      "warm amber light",
-      "ebony shadow",
+      "three quarter view",
+      "cowboy shot",
       "shallow depth of field",
-      "sacred stillness",
-      "soft haze",
-      "candid angle",
-      "brocade texture",
-      "quiet night",
-      "peaceful focus",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "shrine",
@@ -85,43 +69,15 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "朝武芳乃 · 内殿神乐案前的幽灯",
-    "animaCaption": "She kneels gracefully on a plush vermilion cushion inside a sacred inner shrine sanctuary, resting hands softly upon a dark lacquered side table while gazing peacefully at wispy incense smoke glowing in soft warm flame light. Ornate carved wooden rafters soak gently in subdued golden radiance overhead. Smooth red brocade and a bronze incense burner ground the lower margin cleanly. Reverent amber glow balances quiet dark sanctuary shadows in a solemn vertical portrait with blurred background.",
+    "title": "朝武芳乃 · 内殿神乐案前巫女白衣半解露香肩酥胸与红袴自抚",
+    "animaCaption": "Reclining beside the candlelit inner-shrine kagura altar with her white miko top unfastened to bare her chest and her scarlet hakama gathered up, she presses one hand over her breast while sliding the other beneath the lifted skirt with tearful, flushed longing. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "ornate carved dark shrine rafters washed dimly by sacred candlelight",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "thick vermilion floor cushion resting neatly over polished timber",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "bronze incense burner curling pale wispy smoke near dark lacquer",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

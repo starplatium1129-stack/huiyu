@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_bedroom_soles_foreshortening",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 783,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "半坐倚靠于床头软枕，指尖轻绕发梢，目光微微低垂落向床头台灯与闹钟",
+    "action": "半坐床头用俄语低语，指尖绕着银色发梢",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "",
-    "camera": "竖构图微侧平拍，引出浅木北欧墙面、蓬松软枕与暖光台灯层次",
+    "camera": "eye level, medium shot",
     "category": "成人",
     "characterId": "alisa_mikhailovna_kujou",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜的北欧风卧室内柔和静谧，她半靠在浅灰床头板上，指尖轻绕银色发梢，视线安静地偏转望向床边的玻璃水杯。",
+    "description": "深夜的北欧风卧室，月光透过百叶窗洒在白色床铺上。艾莉莎裹着床单半坐床头，银色长发散在枕边，蓝色发带已经解开。她指尖绕着发梢，用俄语小声说着什么，说完才发现你在看她，瞬间涨红了脸。",
     "id": "alya_r18_bedroom_soles_foreshortening",
     "kreaStyleHint": "",
-    "lighting": "磨砂球形夜灯透出温润暖光，窗外冬夜蓝灰雪光淡淡洒入",
-    "location": "浅木色北欧极简风卧室床铺",
-    "mood": "柔和、细腻、安静惬意的睡前氛围",
+    "lighting": "cool moonlight through blinds, soft warm bedside lamp, silver rim light",
+    "location": "艾莉的北欧风卧室床铺",
+    "mood": "傲娇私密",
     "negativeTokens": [],
     "nsfwProse": "She is nude beneath a crisp white bedsheet drawn loosely around her torso, leaving her bare shoulders, collarbone, and feet uncovered.",
     "nsfwTokens": [
@@ -34,42 +34,27 @@
       "barefoot"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits propped comfortably against plump bed pillows lightly twirling a loose strand of hair around her fingertip, her downcast gaze resting quietly on a warm bedside lamp and small alarm clock. Above her, pale birch wall paneling and clean minimalist framing glow softly in gentle indirect evening warmth. Muted beige curtains and calm shadowed corners flank both sides of the tidy Nordic bedroom smoothly. Along the bottom edge, soft white cotton duvet layers lie beside a compact wooden nightstand holding a matte lamp and quiet round analog clock. Warm amber lamp glow balances cool night shadows from the window in a candid vertical perspective with shallow depth of field.",
+    "promptProse": "Propped upright against her bedroom headboard at night, Alya sits nude beneath a white bedsheet drawn loosely around her torso, winding a lock of silver hair around one finger with a quiet blush. Cool moonlight striped through the window blinds blends with a warm bedside lamp across the pale bedding. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "nordic bedroom",
-      "late night",
-      "propped on pillows",
-      "seated on bed",
+      "sitting",
+      "on bed",
+      "leaning on headboard",
       "twirling hair",
-      "downcast gaze",
-      "off-camera gaze",
-      "birch wall panel",
-      "white cotton duvet",
+      "blush",
+      "looking at viewer",
+      "bedroom",
+      "white sheets",
+      "window blinds",
+      "moonlight",
       "bedside lamp",
-      "analog clock",
-      "wooden nightstand",
-      "minimalist interior",
-      "warm amber glow",
-      "cool night shadows",
-      "beige curtains",
-      "quiet intimacy",
-      "relaxed posture",
-      "calm mood",
+      "night",
+      "eye level",
+      "medium shot",
       "shallow depth of field",
-      "candid vertical",
-      "soft bokeh",
-      "soft fabrics",
-      "warm-cool contrast",
-      "tidy space",
-      "gentle shadows",
-      "peaceful night",
-      "scandinavian style",
-      "cinematic indoor"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "All",
     "sceneTags": [
       "bed",
@@ -82,7 +67,7 @@
       "blush"
     ],
     "timeOfDay": "深夜",
-    "title": "艾莉莎 · 北欧卧室枕畔的深夜低语",
+    "title": "艾莉莎·九条 · 枕边俄语私语",
     "identityTokensOverride": [
       "alisa_mikhailovna_kujou",
       "tokidoki_bosotto_roshia-go_de_dereru_tonari_no_alya-san",
@@ -94,42 +79,14 @@
       "hair_down"
     ],
     "identityProseOverride": "Alisa Mikhailovna Kujou (Alya) from Alya Sometimes Hides Her Feelings in Russian, with loose long silver hair, blue eyes and no hair ribbons.",
-    "animaCaption": "A serene Nordic vertical portrait frames her propped casually against soft pillows on a pale-wood bedroom bed during late evening. One fingertip curls loosely through a strand of hair as her calm eyes drop quietly toward a bedside lamp and alarm clock. Minimalist birch wall panels glow smoothly overhead inside the tidy hushed room. Soft white cotton duvet folds and warm amber lamp glow anchor the lower margin against cool window shadows in delicate shallow focus.",
+    "animaCaption": "Propped against the headboard with a white sheet gathered loosely over her nude body, she winds a lock of hair around one fingertip and glances toward the viewer with a soft blush. Striped moonlight through the blinds meets the warm bedside lamp across the sheets. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "minimalist light-birch paneled bedroom wall lit softly from below",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "soft white cotton duvet bunched smoothly beneath resting knees",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "round matte desk lamp glowing warmly beside an analog clock",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

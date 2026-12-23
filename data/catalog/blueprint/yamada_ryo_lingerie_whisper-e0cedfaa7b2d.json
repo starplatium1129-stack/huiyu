@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3382,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yamada_ryo_lingerie_whisper",
     "characterId": "yamada_ryo",
-    "title": "山田凉 · 后台音箱间的深夜贝斯小憩",
+    "title": "山田凉 · 贝斯共振里的吃草日常",
     "category": "私密内衣",
-    "action": "大喇喇地斜靠在陈旧的皮质沙发上，单脚搭在黑色硬壳贝斯琴盒边，侧首望着角落堆叠的音箱指示灯与纠缠的音频线",
-    "location": "下北泽Livehouse后台乐器存放间",
+    "action": "大喇喇地靠坐在排练室旧皮沙发上，双脚翘在贝斯琴盒上，单手拿着一根野草模样的绿色草本零食在嘴边轻咬，三无冷漠的琥珀眼眸瞥向你，嘴角挑着一丝慵懒。",
+    "location": "下北泽Livehouse后台乐器存放间，四周靠放着音箱、效果器与纠缠的音频线",
     "timeOfDay": "深夜贝斯独奏练习结束后",
-    "lighting": "角落一盏暖色立式工作灯与音箱待机红绿指示灯交织出昏暗复古色调",
-    "camera": "竖屏居中暗调摇滚抓拍，音箱微光指示灯映照后台松弛氛围",
-    "mood": "慵懒、冷淡、带着独立音乐人的随性与不羁",
+    "lighting": "排练室昏暗的黄光与效果器面板上闪烁的红绿指示灯交相辉映，氛围慵懒深邃",
+    "camera": "slightly low dutch angle backstage framing amp, cables, and bass, medium shot",
+    "mood": "古怪怪人贝斯手的独特三无帅气，随性不羁又带着令人捉摸不透的奇妙魅力",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
-    "description": "深夜演出结束后的后台狭小而充满生活感，旧沙发、音箱堆栈、效果器与喝剩的罐装咖啡构成典型的地下乐队氛围。",
+    "description": "下北泽Livehouse后台乐器存放间，四周靠放着音箱、效果器与纠缠的音频线。大喇喇地靠坐在排练室旧皮沙发上，双脚翘在贝斯琴盒上，单手拿着一根野草模样的绿色草本零食在嘴边轻咬，三无冷漠的琥珀眼眸瞥向你，嘴角挑着一丝慵懒。 她微微抬眸轻语——“钱都拿去买中古贝斯了……所以今晚只能穿这件。后藤……要是可怜我的话，借我点钱买拉面吧。”",
     "outfitId": "indigo_tank_bralette_set",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -44,40 +44,29 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "indoors",
-      "backstage room",
-      "late night",
-      "worn leather sofa",
-      "bass guitar case",
-      "stacked amps",
-      "amp indicator led",
+      "sitting",
+      "amplifier",
+      "bass guitar",
       "audio cables",
-      "acoustic foam",
-      "scuffed floor",
-      "lounging",
-      "looking away",
-      "cool indifference",
-      "relaxed posture",
-      "dim green glow",
-      "deep moody shadow",
+      "eating",
+      "expressionless",
+      "looking at viewer",
+      "backstage",
+      "livehouse",
+      "dim lighting",
+      "stage lights",
+      "medium shot",
+      "dutch angle",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field",
       "shallow depth of field",
-      "underground vibe",
-      "quiet break",
-      "candid framing",
-      "leather texture",
-      "indie music",
-      "soft bokeh",
-      "night calm",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She lounges casually slanted across a worn dark leather sofa resting relaxedly near a hard black bass case, head turned calmly sideways toward glowing amplifier indicator lights glowing dimly in the quiet storage corner. High above, charcoal acoustic foam panels soak up faint green and amber LED reflections drifting from stacked gear walls. Dim cluttered backstage atmosphere wraps both edges softly into deep moody shadow. Along the lower foreground, coiled rubber audio cables weave neatly past scuffed leather seams and sturdy metal case latches. Cool desaturated backstage shadows offset crisp glowing indicator pinpoints in an effortlessly cool vertical perspective with shallow depth of field.",
-    "animaCaption": "She sprawls relaxedly across a weathered leather couch inside a hushed livehouse instrument room late at night, turning her head calmly toward glowing indicator lights across stacked guitar amps. Dark acoustic wall panels absorb subtle green and amber pinpoint reflections overhead. A black hardshell bass case and coiled rubber audio cables ground the lower edge cleanly. Moody underground lighting contrasts smoothly against cool relaxed shadows throughout the quiet backstage room in a stylish vertical portrait with gentle blurred background.",
+    "promptProse": "Caught from a slightly low, gently tilted three-quarter backstage angle with tangled audio cables and her bass guitar framing the foreground, Ryo perches lazily atop a livehouse amplifier munching a snack with an unfazed deadpan gaze. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Caught from a slightly low tilted backstage angle past coiled cables and her bass guitar, she perches on an amp nibbling a snack in a dark-teal bralette and boy-shorts. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "dark green tank top",
       "bralette",
@@ -89,39 +78,11 @@
     "nsfwProse": "She wears an androgynous minimalist dark indigo-teal athletic tank bralette with raw hem accents and matching relaxed boy-shorts baring her shoulders, midriff, and legs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "acoustic foam backstage wall glowing dimly with tiny green amp LEDs",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "hardshell black bass guitar case resting beside worn floor cables",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "scuffed dark leather couch cushion indented smoothly in shadow",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

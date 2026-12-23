@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_r18_b6_01",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1599,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "tatsumaki_r18_b6_01",
-    "title": "战栗的龙卷 · 暴雨夜高层公寓的浮空静望",
+    "title": "战栗的龙卷 · 英雄协会高层公寓念动力浮空主控跨坐",
     "category": "主控骑乘",
     "characterId": "tatsumaki",
     "description": "S级2位最强超能力者的绝对傲娇。龙卷用念动力掀开标志性的黑色高叉开衩长裙，完全浮空跨坐在你的腰间。翠绿色卷曲短发在念动风暴中飘舞，绿色眼眸带着居高临下的凶狠与掩盖不住的浓郁红晕，双手环抱胸前，娇小却极度诱人的身躯被超能力压制着重重下沉——「看清楚了！我的身体……哪里像小孩子了！……给我好好记住这份重量！」",
-    "location": "暴风雨夜电闪雷鸣的高层现代公寓落地窗前",
-    "action": "双臂轻抱胸前悠然悬浮于窗前低矮沙发上方半尺处，微微侧首骄傲望向窗外划破乌云的冷白雷光",
+    "location": "A市高层防核公寓·暴风雨夜",
+    "action": "念动力浮空跨坐黑开衩裙掀起，双臂抱胸翠绿卷发飘扬，傲娇怒视主动重压",
     "timeOfDay": "night",
     "lighting": "绿色念动力照亮近处轮廓，窗外暴雨夜的冷光透入房间",
-    "camera": "竖屏低机位斜拍抓拍，雨痕玻璃与闪电营造强烈高空纵深",
+    "camera": "low angle, medium shot",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -30,40 +29,29 @@
       "green_aura",
       "black_dress"
     ],
-    "promptProse": "She floats effortlessly just above the low sofa cushions with arms lightly folded, tilting her proud head sideways to observe sharp forks of white lightning tearing through midnight storm clouds. Towering overhead, soaring floor-to-ceiling apartment glass streams heavily with silver raindrops illuminated brilliantly by stormy flashes. Along both slim flanks, sleek dark steel window mullions divide turbulent city skyline clouds from quiet recessed ceiling spots. Below her floating posture, the plush charcoal sofa sits neatly across dark slate flooring reflecting flickering blue storm light. Cold electric lightning flashes contrast warm dim interior amber in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Inside a high-rise A-City penthouse on a stormy night, Tatsumaki uses her green telekinetic aura to ride astride her partner with her high-slit black dress lifted and parted across her chest. Folding her arms across her ribs while glaring down with a flushed, defiant pout, she glows in emerald psychic light against cold rain-streaked window reflections. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "vertical composition",
-      "high-rise apartment",
-      "storm",
-      "rain",
-      "lightning",
-      "night",
+      "1boy",
+      "hetero",
+      "cowgirl position",
+      "straddling",
+      "crossed arms",
       "floating",
-      "levitating",
-      "arms crossed",
-      "proud expression",
-      "looking out window",
-      "looking away",
-      "floor-to-ceiling window",
-      "raindrops on glass",
-      "storm clouds",
-      "steel mullions",
-      "city skyline",
-      "charcoal sofa",
-      "slate floor",
-      "white lightning",
-      "cool blue flash",
-      "warm indoor accent",
-      "dramatic",
-      "candid",
+      "green aura",
+      "glare",
+      "blush",
+      "penthouse",
+      "rainy window",
+      "cold storm light",
+      "low angle",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -85,51 +73,14 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She hovers calmly above a minimalist sofa inside a towering apartment, folding her arms lightly while glancing proudly sideways at bright lightning arcing beyond tall glass walls. Rain-streaked panes rise high overhead revealing dense midnight storm clouds flashing white. Slender dark frames border moody skyline silhouettes cleanly along each narrow side. Plush sofa cushions and shadowed slate flooring rest below illuminated sharply by cold storm glare against faint indoor amber in a striking vertical candid framing with shallow depth of field.",
+    "animaCaption": "Using green telekinetic aura to ride astride her partner with her high-slit black dress lifted and opened across her chest, she folds her arms haughtily and shoots down a flushed, tsundere glare. Cold storm light from the penthouse window clashes with her luminous green psychic glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.28,
-      0.18,
-      0.92,
-      0.84
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "tall rain-streaked glass panes lit by bright white lightning",
-        "bbox": [
-          0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "sleek dark steel window frame overlooking stormy city clouds",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
-          0.17
-        ]
-      },
-      {
-        "caption": "recessed ceiling light casting faint amber line near glass",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "plush low charcoal sofa resting calmly on dark slate floor",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_r18_bath_moon",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 82,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "tokisaki_kurumi_r18_bath_moon",
-    "title": "时崎狂三 · 血月石阶的古罗马浴池",
+    "title": "时崎狂三 · 血月浴池",
     "category": "成人",
     "characterId": "tokisaki_kurumi",
-    "description": "哥特式石砌浴池内薄雾轻浮，绯红月光透过拱顶高窗倾泻在水面，她侧倚在石阶边缘静望水波。",
-    "location": "哥特式古罗马风石砌浴池，雕花拱柱、铁艺烛架与穹顶高窗",
-    "action": "侧倚在浸没于温热清泉的石砌阶梯边缘，指尖轻触缓缓荡开的水波，视线低垂望向倒映月影的池面",
+    "description": "血色月光透过落地穹顶洒入石砌温泉池，玫瑰花瓣在微烫的热水中浮沉。狂三倚靠在池边石阶上，水雾升腾中白皙滑腻的肌肤娇艳如初生，异色双瞳波光潋滟——「水温正好呢……站在岸边发呆可是会被当作猎物抓下水的哦。要一起进来吗？」",
+    "location": "哥特浴室",
+    "action": "侧倚在月光倾泻的石砌古罗马浴池阶梯上，任由温热清泉漫过纤细腰际",
     "timeOfDay": "夜晚",
-    "lighting": "绯红与银紫月光斜穿过高窗水雾，与铁艺烛台的暖黄微光交映",
-    "camera": "竖屏略高斜拍抓拍，雕花拱柱与铁艺烛架拉出深邃景深",
-    "mood": "神秘、诡丽、静谧、幽邃",
+    "lighting": "cold moonlight and floating candles",
+    "camera": "cowboy shot, eye level",
+    "mood": "幽艳危险",
     "sceneTags": [
       "bathroom",
       "stone_bathtub",
@@ -25,41 +25,26 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She reclines sideways along submerged smooth carved stone steps, dragging slender fingertips calmly across slow widening ripples while casting a quiet downward gaze toward silver-red moonlight mirrored on the pool. Overhead, soaring Romanesque stone arches frame high vaulted windows veiled softly by rising wisps of warm bath vapor. Wrought-iron candle stands flicker warmly along shadowy mossy column bases inside the hushed stone sanctuary. Beneath her wrist, crystal thermal ripples glow delicately with mirrored scarlet moonlight lapping softly against submerged marble stairs. Mysterious ruby-silver moonlight contrasts warm flickering candle amber in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Kurumi reclines on the stone step in the rose-petal bath, turning toward the viewer through mist; blood-moon light meets floating candlelight. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "roman bath",
-      "stone pool",
-      "night",
-      "red moon",
-      "steam",
-      "mist",
       "reclining",
-      "stone steps",
-      "touching water",
-      "looking down",
-      "looking away",
-      "calm expression",
-      "stone arches",
-      "vaulted window",
-      "iron candle stand",
+      "bath",
+      "rose petals",
+      "steam",
+      "wet hair",
+      "looking at viewer",
+      "indoors",
+      "night",
+      "moonlight",
       "candlelight",
-      "water ripples",
-      "moon reflection",
-      "scarlet sheen",
-      "amber flame",
-      "gothic",
-      "dramatic",
-      "candid",
+      "cowboy shot",
+      "eye level",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -74,41 +59,25 @@
     "adultArtistHint": "@xinzoruo",
     "outfitId": "black_lace",
     "sampleRating": "R15",
-    "animaCaption": "She rests calmly sideways along submerged stone steps inside a grand classical bathhouse, touching delicate widening ripples gently while gazing down at glowing moon reflections. Tall carved stone arches rise beneath vaulted misty windows far overhead. Flickering wrought-iron candle racks warm mossy stone edges above dark mirrored water below. Eerie ruby-silver lunar glow balances warm amber candlefire in a theatrical vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
+    "animaCaption": "Reclining on the stone step of a rose-strewn gothic bath, she wears soaked black lace clinging transparently over her bare breasts in warm steam. Cold moonlight and floating candles catch her teasing gaze. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "soaring carved stone arches beneath misty vaulted night windows",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
         "caption": "dark thermal pool water mirroring faint ruby-silver moonlight",
         "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "flickering wrought-iron candle rack perched beside mossy stone edge",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

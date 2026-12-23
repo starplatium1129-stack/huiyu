@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "yvonne_arknights_r18_fashion_fitting",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 744,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "侧身坐在试衣间丝绒圆凳上，对着落地全身镜低头仔细挑选摆放整齐的耳饰与手袋",
+    "action": "试衣间镜前半褪上衣回眸坏笑",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略高角度四分之三侧视，自然纪实宽幅景深镜头",
+    "camera": "cowboy shot, side view",
     "category": "成人",
     "characterId": "yvonne_arknights",
     "coverageTags": [],
-    "description": "明亮精致的VIP试衣间内，她侧身坐在丝绒圆凳上对着落地全身镜低头挑选耳饰与小手袋，柔和的化妆镜暖光与干净空间感营造出精致松弛的时尚日常。",
+    "description": "明亮的精品店试衣间全身镜前，伊冯半褪下紧身上衣回眸征询，沙漏般的火辣辣妹腰臀比与挺拔双峰在环形柔光下极具视觉冲击力。",
     "id": "yvonne_arknights_r18_fashion_fitting",
     "kreaStyleHint": "",
-    "lighting": "全身镜两侧柔和的无影暖白灯带照亮空间，与天花板微凉环境光交织出质感",
-    "location": "明亮宽敞的现代VIP精品店试衣间",
-    "mood": "精致、轻松、优雅、时尚日常",
+    "lighting": "全身镜环绕高显色柔光与暖白天幕",
+    "location": "VIP 试衣间",
+    "mood": "火辣心动",
     "negativeTokens": [
       "clear reflection"
     ],
@@ -31,41 +31,28 @@
       "undressing"
     ],
     "outfitId": "fashion_casual",
-    "promptProse": "She sits sideways on a round velvet ottoman inside a bright boutique fitting room, looking down at an open jewelry tray while inspecting a tiny metallic earring near a full-length mirror. A sculptural leather handbag and a ceramic vase with a white calla lily rest on a marble side table. Tissue-filled shopping bags near her feet, a folded linen cloth, and a stray price tag on the pale rug add realistic afternoon detail. Backlit shelves and framed prints line the cream wall to the left, while a tall brass-framed mirror glows with warm dressing lights on the right. Warm vanity light accentuates pearlescent surfaces against cool corner shadows as metallic glints catch the tray, shot from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
+    "promptProse": "Yvonne reaches behind to free the zipper while pressing her other hand to her inner thigh beside an opaque mirror, her tail curled clear of her legs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "looking down",
-      "horns",
-      "pointy ears",
-      "velvet ottoman",
-      "round stool",
-      "full-length mirror",
-      "brass frame",
-      "jewelry tray",
-      "earring",
-      "leather handbag",
-      "marble side table",
-      "calla lily",
-      "ceramic vase",
-      "shopping bags",
-      "tissue paper",
-      "linen cloth",
-      "plush rug",
-      "boutique fitting room",
-      "vanity lights",
+      "standing",
+      "fitting room",
+      "mirror",
+      "grey skirt",
+      "belt",
+      "sunglasses on head",
+      "hand behind back",
+      "hand on thigh",
+      "smirk",
+      "looking at viewer",
+      "indoors",
+      "bright lighting",
       "warm lighting",
-      "clean interior",
-      "daytime",
-      "photo background",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field"
+      "cowboy shot",
+      "from side",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "fitting_room",
@@ -79,42 +66,25 @@
       "bright_room"
     ],
     "timeOfDay": "白天",
-    "title": "伊冯 · 时尚试衣间圆凳上的配饰试搭",
-    "animaCaption": "She sits sideways on a velvet ottoman in a bright fitting room, looking down at a jewelry tray while inspecting an earring beside a tall mirror. A leather handbag and vase with a calla lily sit on a marble table. Shopping bags near her feet, a folded linen cloth, and a stray tag add realistic detail. Backlit shelves line the left wall, while a brass-framed mirror glows on the right. Warm mirror light meets cool corner shadows with subtle glints, in a slightly elevated three-quarter candid wide shot.",
+    "title": "伊冯 · 时尚试衣间全身镜心跳",
+    "animaCaption": "In profile before the VIP fitting-room mirror, she pulls her black top down completely off her bare breasts with one hand at the zipper and the other on her thigh. Bright mirror vanity lighting catches her teasing smirk. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.16,
-      0.28,
-      0.87,
-      0.62
+      0.06,
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall brass-framed full-length mirror with warm vanity lights",
         "bbox": [
           0.06,
-          0.65,
-          0.86,
-          0.96
-        ]
-      },
-      {
-        "caption": "marble side table holding leather handbag",
-        "bbox": [
-          0.42,
-          0.04,
-          0.66,
-          0.25
-        ]
-      },
-      {
-        "caption": "shopping bags with tissue paper resting on pale plush rug",
-        "bbox": [
-          0.68,
-          0.06,
-          0.92,
-          0.27
+          0.01,
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

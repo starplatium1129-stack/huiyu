@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "sachi_r18_maid_table_doggystyle_thrust",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1197,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "sachi_r18_maid_table_doggystyle_thrust",
-    "title": "小岭幸 · 休息室木凳午后茶歇",
+    "title": "小岭幸 · 休息室长凳古典女仆围裙系带解开与顺从自抚破防",
     "category": "深层欢愉",
     "characterId": "komine_sachi",
     "outfitId": "maid_uniform",
@@ -15,11 +15,11 @@
       "special_nsfw"
     ],
     "description": "夕阳下的休息室长凳上，幸穿着围裙系带松开的女仆装，低头坐在木凳边。百叶窗的光落在白色围裙与长袜上，凳脚后方留下安静的暗影。",
-    "location": "午后安静的木质休息室长凳上",
-    "action": "端坐在实木长凳边缘，双手轻握瓷茶杯置于膝前，微笑望向窗外树影。",
+    "location": "美滨成人工作区休息室内实木长凳上",
+    "action": "坐在休息室长凳上，围裙系带松开，两只手分别放在身前与裙边。",
     "timeOfDay": "下午",
     "lighting": "百叶窗透入的金色夕阳逆光与木质长椅阴影形成的强烈私密主仆氛围",
-    "camera": "竖幅抓拍构图，人物偏右，左侧窗格与茶盘形成纵深，浅景深虚化背景。",
+    "camera": "three quarter view, cowboy shot",
     "mood": "极乐沉沦",
     "sceneTags": [
       "lounge",
@@ -37,41 +37,26 @@
       "masturbation",
       "heavy_blush"
     ],
-    "promptProse": "She perches neatly on a solid oak bench, cupping a small ceramic teacup with both hands resting steadily against her lap while gazing off to the left toward sunlit window panes. Along the upper edge, exposed timber ceiling beams run parallel beneath pale plaster panels glowing softly in afternoon light. To the mid-left, a tall frosted window frame softens bright outdoor greenery into hazy warm-gold reflections. Lower left shows a porcelain teapot on a wooden tray beside the gleaming oak floorboards stretching beneath the bench. Golden afternoon highlights balance cool shaded timber recesses in vertical candid framing with a shallow depth of field.",
+    "promptProse": "Seated on a solid wooden bench inside the quiet afternoon lounge, Sachi wears her maid headdress and white thighhighs with garter straps while her white apron ties hang undone and her black bodice opens across her heaving cleavage. Cupping her chest with one hand, she slips her other hand beneath the lifted hem of her maid skirt to masturbate with obedient, tearful blushes. Golden sunset light slanting through the Venetian blinds stripes her apron, stockings, and the dark floor beneath the bench. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "sitting",
       "bench",
-      "holding teacup",
-      "both hands",
-      "looking away",
-      "looking to the side",
-      "off-camera gaze",
-      "gentle smile",
-      "lounge interior",
-      "afternoon",
-      "wooden beams",
-      "frosted window",
-      "teapot",
-      "wooden tray",
-      "oak floor",
-      "daylight",
-      "sunbeams",
-      "warm light",
-      "cool shadows",
-      "warm cool contrast",
-      "peaceful atmosphere",
-      "natural grain",
-      "candid",
+      "hand on own chest",
+      "teary eyes",
+      "heavy blush",
+      "looking down",
+      "window blinds",
+      "blinds shadows",
+      "sunset",
+      "indoors",
+      "three quarter view",
+      "cowboy shot",
       "shallow depth of field",
-      "depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -88,49 +73,22 @@
       "masturbation"
     ],
     "nsfwProse": "Her maid bodice is unfastened over deep cleavage with her white apron ties hanging loose and her black skirt lifted above her garter-held white thighhighs as she touches herself on the bench.",
-    "animaCaption": "She sits calmly on a smooth oak bench in a quiet afternoon lounge, cradling a warm porcelain teacup with both hands on her lap as her gaze drifts toward a sunlit window. Timber beams cross the ceiling overhead, while a frosted glass pane glows gently on the left side beside a ceramic teapot on a wooden tray. Warm honey-colored light meets cool interior shadows across the polished floor. Vertical candid framing with shallow depth of field and softly blurred background.",
+    "animaCaption": "Seated on the wooden lounge bench with her maid apron untied and bodice opened over deep cleavage, Sachi cups her chest with one hand while reaching beneath her lifted skirt to masturbate. Golden sunset through the blinds stripes her apron and garter-held white thighhighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "wooden ceiling beams lining the sunlit lounge",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
         "caption": "tall frosted glass window panel casting afternoon haze",
         "bbox": [
-          0.21,
+          0.06,
           0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "ceramic teapot resting on a round wooden tray",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "polished oak floorboards with warm sunlit grain",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
     ]

@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_r18_fitz_unbuttoned_desk",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 468,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "侧坐在书桌沿，低头静静望向羊皮手稿与暖光油灯。",
+    "action": "半解白色执事衬衫坐在书桌沿，墨镜滑落鼻梁",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "竖屏略高斜侧抓拍，古典学院景深突出橡木书桌与油灯暖光。",
+    "camera": "medium shot, side view",
     "category": "私密写真",
     "characterId": "sylphiette",
-    "description": "深夜幽静的古典宅邸书房内，她侧坐在宽大橡木书桌边缘，鼻梁上的细框墨镜微微滑落，视线低垂望向桌面上摊开的羊皮手稿与暖光油灯。",
+    "description": "魔法大学空无一人的书房里，希露菲半解开白色的执事衬衫坐在厚重的书桌边缘，平日遮掩身份的墨镜滑落至鼻梁。她胸前雪白的风光因剧烈的喘息而起伏——「在这里被别人撞见的话……菲兹学长的身份就彻底暴露了……鲁迪，快抱紧我……」",
     "id": "sylphiette_r18_fitz_unbuttoned_desk",
     "kreaStyleHint": "",
-    "lighting": "黄铜桌灯散发暖黄光圈，满墙书架沉入安静阴影",
-    "location": "深夜宅邸书房宽大橡木书桌旁",
-    "mood": "文静含蓄、带着墨香与烛灯余温的深夜书房",
+    "lighting": "desk_lamp_light",
+    "location": "宅邸书房宽大书桌",
+    "mood": "柔媚诱人",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,40 +29,26 @@
       "parted lips"
     ],
     "outfitId": "silent_fitz_uniform",
-    "promptProse": "She sits sideways perched gracefully on the beveled edge of a massive oak study desk, resting one palm lightly on smooth polished wood while lowering her attentive gaze quietly toward spread parchment manuscripts and glowing lamp light. High above, tall dark carved bookshelves filled with aged leather volumes vanish quietly into hushed midnight ceiling shadows. Along the mid-left side, a vintage brass desk oil lamp casts a warm golden pool across rolled parchment scrolls and ink pots. Across the lower left and bottom edge, worn dark hardwood planks gleam softly beneath heavy carved desk legs. Rich golden oil-lamp glow contrasts softly against cool deep mahogany shadows in a vertical candid angle with scholarly shallow depth of field.",
+    "promptProse": "Sylphiette sits on the heavy desk’s edge, white shirt partly unbuttoned and sunglasses low on her nose, looking toward the viewer in lamplight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
+      "sitting",
+      "desk",
+      "white shirt",
+      "white shorts",
+      "sunglasses",
+      "looking at viewer",
+      "study room",
+      "indoors",
+      "night",
+      "desk lamp",
+      "warm lighting",
+      "medium shot",
+      "from side",
       "shallow depth of field",
-      "classic study",
-      "oak desk",
-      "parchment scrolls",
-      "brass oil lamp",
-      "dark bookshelves",
-      "leather bindings",
-      "ink pot",
-      "hardwood floor",
-      "desk legs",
-      "midnight study",
-      "seated pose",
-      "perched edge",
-      "downward gaze",
-      "candid framing",
-      "amber lamplight",
-      "mahogany shadow",
-      "scholarly mood",
-      "soft bokeh",
-      "antique desk",
-      "quiet evening",
-      "aged paper",
-      "warm pool",
-      "calm focus",
-      "timber grain",
-      "noble interior",
-      "still night"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "study_room",
@@ -75,51 +61,26 @@
       "sunglasses"
     ],
     "timeOfDay": "night",
-    "title": "书房夜灯的橡木桌沿",
-    "animaCaption": "Perched calmly on the edge of a broad oak desk, she leans slightly downward to inspect aged parchment pages under warm lamplight. Towering dark wood bookshelves lined with old leather bindings recede quietly above into midnight shadow. A glowing brass oil lamp illuminates rolled scrolls neatly along the left corner. Dark varnished floorboards reflect subtle golden light beneath heavy desk legs below. Intimate amber radiance warms quiet deep study shadows in a classic vertical shot.",
+    "title": "希露菲叶特 · 书房课桌·半解执事衬衫与私密暴露",
+    "animaCaption": "Perched on the study desk under a warm lamp, she lets her unbuttoned white shirt fall open to bare her breasts as her sunglasses slip down her nose. Flushed and breathless, she looks up at you through parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "tall dark carved library bookshelves disappearing into midnight ceiling shadow",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
         "caption": "vintage brass oil lamp emitting warm golden light pool",
         "bbox": [
-          0.21,
+          0.06,
           0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "rolled cream parchment manuscripts tied near glass ink bottle",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "worn dark hardwood floor gleaming faintly under carved desk edge",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "maomao_r18_b9_02",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1716,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "maomao_r18_b9_02",
-    "title": "猫猫 · 后宫药草温泉的雾中沉思",
+    "title": "猫猫 · 后宫药草温泉水雾中的水光湿身独奏",
     "category": "水光湿身",
     "characterId": "maomao",
-    "description": "深夜的后宫药草温泉池内，她安静斜坐在温热的青石池阶上，指尖轻拈一瓣飘浮的干药草细闻香气，目光微垂看着水雾弥漫的池面。",
-    "location": "后宫深处药草温泉池的深夜静谧角落",
-    "action": "斜靠在青石池壁内沿，一手轻舀起浮着药草花瓣的温水，目光专注落在水面纹路上",
+    "description": "飘散着浓郁药草苦香的热泉。猫猫穿着薄透的白色中衣浸在深褐色药汤中，衣料被药水染透贴在娇嫩的躯体上。单手在热气腾腾的药汤深处抚摸着自己湿热的私密处，小舌舔过嘴唇上微苦的药汁，神情古怪又沉醉——「春药的成分已经渗透进血液了……哈啊……壬氏大人那张美丽的脸……为什么老在眼前晃来晃去……」",
+    "location": "后宫深处药草温泉池·夜",
+    "action": "斜坐药草汤池薄衣湿透贴身，手探水底自抚，舔唇尝药汁眼神迷离娇喘",
     "timeOfDay": "night",
-    "lighting": "暖红宫灯穿透袅袅水雾洒在水面，与青灰假山夜影形成幽雅冷暖对照",
-    "camera": "竖屏微俯四分之三抓拍，展现石灯、竹篱与水汽层次",
-    "mood": "静谧、古雅、药香弥漫",
+    "lighting": "liquid_reflection_lighting",
+    "camera": "intimate vertical medium shot",
+    "mood": "湿身水光与私密自持",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,41 +30,28 @@
       "medicinal_herbs",
       "steam"
     ],
-    "promptProse": "She leans calmly against the mossy blue-grey stone rim of the secluded herbal bath, cupping a handful of warm glistening water carrying drifting dried petals while her quiet gaze studies the delicate concentric ripples. Above her, tall woven bamboo fences silhouette gently against dark midnight garden foliage veiled in swirling fragrant steam. Muted moonlight softens damp slate stones enclosing the quiet palace courtyard sanctuary. Along the lower water margin rest a softly glowing carved stone lantern and a small cloth-tied herbal sachet steaming beside flat wet rock. Warm lantern amber offsets cool blue nocturnal mist in a tranquil vertical candid perspective shaped by silky shallow depth of field.",
+    "promptProse": "Maomao touches herself beneath the herbal bathwater, tasting residue on her lips as the soaked linen clings to her. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
       "reclining",
+      "hot spring",
       "herbal bath",
-      "scooping water",
-      "looking down",
-      "floating petals",
       "steam",
+      "herbs",
+      "white linen undergarment",
+      "crossed collar",
+      "wet clothes",
+      "licking lips",
+      "dazed expression",
       "night",
-      "palace courtyard",
-      "bluestone rim",
-      "bamboo fence",
-      "stone lantern",
-      "herbal sachet",
-      "water ripples",
-      "misty air",
-      "warm glow",
-      "cool night tones",
+      "dim lighting",
+      "water reflection",
+      "medium shot",
       "shallow depth of field",
-      "soft bokeh",
-      "thoughtful mood",
-      "quiet evening",
-      "wet slate",
-      "candid framing",
-      "traditional garden",
-      "tranquil atmosphere",
-      "soft light"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -83,41 +70,14 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She rests peacefully along the dark stone edge of an enclosed herbal hot spring, gently scooping shimmering water flecked with floating botanical petals as she examines the ripples below. Above her, tall woven bamboo screens fade quietly into misty night sky illuminated by faint moonlight. Along the lower ledge sit a glowing stone lantern and a small tied herbal pouch resting beside wet stone. Warm golden lantern light balances cool steamy night shadows in a serene vertical candid view framed with smooth shallow depth of field.",
+    "animaCaption": "Soaking in the steaming palace herbal bath with her wet white linen undergarment clinging transparently to her nipples, Maomao fingers herself beneath the dark water while licking bitter drops from her lips in a flushed daze. Dim nightlight ripples softly off the fragrant surface. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall woven bamboo privacy fence",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "carved glowing stone lantern",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "tied cloth herbal bath sachet",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_r18_studio_night",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 325,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "hatsune_miku_r18_studio_night",
-    "title": "初音未来 · 深夜录音室的调音微光",
+    "title": "初音未来 · 录音室深夜",
     "category": "成人",
     "characterId": "hatsune_miku",
-    "description": "深夜幽静的录音室里只有调音台指示灯闪烁着柔和彩光，她坐在控制台边一手撑着台面，目光专注落在微调的推子与跳动的电平表上。",
-    "location": "深夜微光闪烁的专业录音室控制台旁",
-    "action": "斜坐在调音控制台边缘的高脚凳上，一手撑住木质台面支撑身体，另一手轻拨金属推子，神情专注凝视着亮起青绿色荧光的波形屏幕",
+    "description": "深夜录音室中，初音戴着监听耳机坐在调音台边，一只脚放在空椅上，一手撑住身旁台面；台灯的青绿色微光照亮她的脸。",
+    "location": "录音室",
+    "action": "坐在调音台边，一脚放在空椅上，一手撑住台面。",
     "timeOfDay": "深夜",
-    "lighting": "调音台LED推子与监控屏幕发出迷幻青蓝微光，背景吸音海绵墙在昏暗暖灯下形成冷暖反差",
-    "camera": "竖构图控制台斜侧平视中近景，浅景深虚化吸音墙面与双屏柔光，营造专业深夜纵深",
-    "mood": "专注沉静、深夜创作的孤寂浪漫、电子微光",
+    "lighting": "dim mixing console lights",
+    "camera": "intimate medium shot, low angle",
+    "mood": "演出后的慵懒",
     "sceneTags": [
       "recording_studio",
       "mixing_console",
@@ -24,41 +24,27 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She perches sideways on the tall cushioned studio stool, bracing one palm securely on the warm walnut desk edge while sliding a tiny metal fader knob carefully with her other hand, eyes fixed on glowing teal waveforms beside her. Above her, dark geometric acoustic diffuser panels line the studio wall beneath a dim warm ceiling track rail. Along the mid-right, a glowing studio monitor screen displays blurred cyan audio waves, while the lower right shows a neat row of analog equalizer knobs twinkling softly. Across the bottom margin, the dark padded stool cushion and brushed steel armrest anchor her poised working posture. Warm amber desk accents contrast vividly against cool teal console illumination from a vertical candid angle with shallow depth of field.",
+    "promptProse": "She sits at the mixing-console edge with one foot resting on an empty chair, one hand braced on the surface beside her and the other resting on her knee. Dim teal console lights illuminate her monitoring headphones and face. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "adult",
+      "nude",
+      "headphones",
       "sitting",
-      "studio stool",
-      "sideways",
-      "hand on desk",
-      "adjusting fader",
-      "looking away",
-      "focused",
-      "late night",
-      "recording studio",
-      "acoustic panel",
-      "track rail",
-      "monitor screen",
-      "cyan waveforms",
-      "mixer knobs",
-      "walnut edge",
-      "steel armrest",
-      "warm amber wood",
-      "cool teal glow",
-      "creative focus",
-      "vertical composition",
-      "candid angle",
+      "blush",
+      "mixing console",
+      "studio",
+      "night",
+      "teal lighting",
+      "chair",
+      "hand on knee",
+      "medium shot",
+      "low angle",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft bokeh",
-      "moody lighting",
-      "fine grain",
-      "calm"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -70,50 +56,15 @@
     "adultArtistHint": "@rella",
     "outfitId": "nsfw_nude",
     "sampleRating": "R15",
-    "animaCaption": "A crisp vertical composition frames her seated sideways on a tall studio stool, bracing one palm on the walnut desk edge while adjusting a metal fader knob with focused attention toward glowing teal waveforms. Dark acoustic diffuser panels span the upper wall under muted track light. Along the right edge, a glowing monitor screen drops toward twinkling analog mixer knobs, while the cushioned stool edge spans the bottom. Warm amber wood tones pop against cool cyan console glow, captured from a candid vertical angle with a blurred background.",
+    "animaCaption": "One foot rests on an empty chair and one hand braces on the console edge. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "dark geometric acoustic diffuser wall panels",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "glowing studio monitor displaying cyan waveforms",
-        "bbox": [
-          0.21,
-          0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "analog mixer panel with glowing knobs",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "padded dark leather studio stool cushion",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

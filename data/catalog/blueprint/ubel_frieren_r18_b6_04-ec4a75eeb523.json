@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_r18_b6_04",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 136,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "ubel_frieren_r18_b6_04",
-    "title": "尤贝尔 · 迷宫营帐里的烛火夜色",
+    "title": "尤贝尔 · 迷宫毛毯上的狂气共鸣宣泄",
     "category": "私密自持",
     "characterId": "ubel_frieren",
-    "description": "深夜的迷宫营帐内，她慵懒倚靠在旅行毛毯与行囊上，低头凝望摇曳的黄铜提灯与地图上的墨迹。",
-    "location": "幽深迷宫中的帆布营帐毛毯旁",
-    "action": "微仰斜倚毛毯与行囊，指尖轻拽毛毯边缘，目光偏望摇曳灯火。",
+    "description": "同调了兰托的心智之后。尤贝尔赤裸着仰躺在粗糙的羊毛毯上，绿色马尾散落在沙石间。手指在泛滥的爱液中疯狂抽插，身体因为共鸣到的庞大情感而剧烈抽搐，紫眸失焦流出狂喜的泪水——「原来你的心里……一直藏着这种软弱的感情啊……哈啊……好想要……好想把这颗心完全切碎吞下去……」",
+    "location": "迷宫帐篷内·深夜",
+    "action": "仰卧迷宫营帐内的旅行毯，一手自抚，另一手抓住毯边，背部拱起",
     "timeOfDay": "night",
-    "lighting": "帐内单盏黄铜提灯投出摇晃暖影，帐帘缝隙渗入幽暗石窟冷光。",
-    "camera": "竖构图略低角度斜侧近景，帆布褶皱与灯影强化密闭静谧感",
-    "mood": "松弛、幽暗、带着些许危险而静谧的迷宫夜息。",
+    "lighting": "帐内低处提灯照亮旅行毯近端，帐布与远侧地面逐渐落入暗部",
+    "camera": "full body, high angle",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,41 +30,25 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "She reclines lazily back against a rugged travel pack layered with thick camp blankets inside the quiet dungeon tent, tugging gently at the woven blanket rim with her fingertips while glancing sideways toward the flickering lantern flame. Overhead, slanted cream canvas tent panels droop softly beneath a taut rope ridge illuminated dimly in warm wavering amber shadows. Along the flanks, heavy stitched leather luggage rests neatly beside a small brass oil lantern casting soft rippling light across damp fabric seams. Across the lower corners, folded rough wool camping blankets drape casually over smooth cold stone dungeon flagstones edging the tent floor. Flickering golden lantern warmth contrasts sharply with deep cool subterranean shadows, framed vertically from a low candid angle with shallow depth of field.",
+    "promptProse": "Ubel fingers herself on a blanket inside the maze campsite tent, her free hand gripping the blanket edge and her back arched beneath a low lantern's glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining back",
-      "leaning on pack",
-      "touching blanket edge",
-      "looking to the side",
-      "relaxed sly gaze",
-      "dungeon camp tent",
-      "slanted canvas ceiling",
-      "taut rope ridge",
-      "brass oil lantern",
-      "flickering amber flame",
-      "rough wool blanket",
-      "leather travel pack",
-      "stitched canvas seams",
-      "cold stone flagstones",
-      "subterranean shadows",
-      "warm lantern glow",
-      "intimate shelter mood",
-      "quiet campsite night",
-      "vertical composition",
-      "low candid angle",
+      "on back",
+      "travel blanket",
+      "tent",
+      "crying",
+      "arched back",
+      "nude",
+      "masturbation",
+      "spread legs",
+      "full body",
+      "hand on blanket",
+      "lantern light",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft flame bokeh",
-      "rugged texture",
-      "restful pause",
-      "natural realism",
-      "calm evening"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -80,41 +64,24 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lounging calmly against soft travel packs inside a quiet canvas tent deep in a stone labyrinth, she pulls lightly at the blanket corner while watching a flickering brass lantern. Slanted canvas walls droop softly under dim warm lantern shadows high overhead. Lower corners reveal rough wool camping blankets resting cleanly above cold stone dungeon tiles. Warm amber flame light balances deep cool shadows in a low vertical candid shot with soft bokeh and shallow depth of field.",
+    "animaCaption": "Lying on her back with her legs parted, her free hand grips the blanket edge inside the campsite tent. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "slanted canvas tent roof glowing softly under warm shadows",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "rough woven wool camp blanket piled beside stitched pack",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
         "caption": "cold stone dungeon flagstones glowing faintly near brass lantern",
         "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

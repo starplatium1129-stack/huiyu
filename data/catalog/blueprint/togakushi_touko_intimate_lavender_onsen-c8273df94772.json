@@ -1,59 +1,45 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_intimate_lavender_onsen",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2005,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "characterId": "togakushi_touko",
     "outfitId": "evening_robe",
     "id": "togakushi_touko_intimate_lavender_onsen",
-    "title": "户隐憧子 · 薰衣草私汤的夜色水汽",
+    "title": "户隐憧子 · 薰衣草私汤的水汽回眸",
     "category": "私密温存",
-    "description": "夜色静谧的露天私汤旁，她安静坐在温润的岩石池边，指尖轻拨漂浮的薰衣草花束，侧首望向随微风荡开的紫色花瓣。",
-    "recommendedSize": "1024x1536",
-    "location": "蒸汽袅袅、花香弥漫的夜间露天薰衣草私汤",
-    "action": "斜坐在铺满细腻石板的池畔边缘，一手轻扶石沿，一手轻揽漂近的薰衣草水波。",
+    "description": "热气蒸腾的露天私汤木桶中，飘浮着淡紫色的薰衣草干花。憧子学姐浸泡在温热的泉水中，水汽将她白皙的面颊蒸腾得宛如盛开的花瓣。她转过身来，长发挽在胸前，眼波流转中尽显成熟学姐罕见的妩媚与羞怯。",
+    "recommendedSize": "832x1216",
+    "location": "private outdoor lavender hot spring",
+    "action": "她转过身来，长发挽在胸前，眼波流转中尽显成熟学姐罕见的妩媚与羞怯",
     "timeOfDay": "night",
-    "lighting": "木质灯箱透出柔暖琥珀光，照亮水面紫色倒影与飘散的白色水雾",
-    "camera": "竖屏低斜角抓拍，漂浮薰衣草与木桶营造含蓄雅致私汤",
-    "mood": "温婉、静谧、略带羞涩的夜晚松弛",
-    "promptProse": "She sits angled calmly along the damp slate pool edge, bracing one palm gently on smooth dark stone while sweeping her other hand softly through drifting lavender blossoms floating across the water. Overhead, dark slatted cedar garden fencing rises quietly beneath soft purple twilight skies veiled gently in thick rising steam. Faint warm amber shadows soften wooden bath buckets resting neatly along mossy shadowed corners. Below her fingertips, clear glistening ripples scatter delicate purple lavender sprigs against smooth dark stone coping lit warmly by lantern glow. Soft twilight violet balances amber lantern warmth in a vertical candid framing with shallow depth of field.",
+    "lighting": "soft wooden lanterns through thick warm mist",
+    "camera": "three quarter view, medium shot",
+    "mood": "端庄与水光",
+    "promptProse": "Inside a private outdoor cedar bath infused with dried lavender flowers at night, Touko turns back through the rising warm mist beneath a glowing paper lantern. Steam softens the shadows around her flushed face and gentle gaze. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "onsen",
-      "private bath",
-      "night",
+      "hot spring",
+      "wooden tub",
       "lavender",
-      "purple flowers",
+      "soaking",
       "steam",
-      "mist",
-      "sitting",
-      "stone edge",
-      "touching water",
-      "looking away",
-      "calm expression",
-      "cedar fence",
-      "wooden bucket",
-      "slate coping",
-      "water ripples",
-      "lantern glow",
-      "twilight violet",
-      "amber light",
-      "fragrant",
-      "serene",
-      "luxurious",
-      "candid",
+      "wet hair",
+      "wet skin",
+      "looking back",
+      "blush",
+      "paper lantern",
+      "night",
+      "three quarter view",
+      "medium shot",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She perches relaxed on smooth wet slate bordering a quiet private hot spring, brushing gently across floating purple lavender blooms riding warm swirling ripples. Dark cedar slats rise behind pale evening steam overhead. Smooth stone edges beside a traditional wooden bucket frame the glistening lavender-tinted water below. Soft twilight violet balances muted lantern gold inside this serene vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
+    "animaCaption": "Soaking nude in a steaming outdoor wooden tub scattered with floating lavender blossoms, she draws her wet hair forward across her chest and glances back over her shoulder with flushed cheeks under the paper lantern. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -70,39 +56,23 @@
     ],
     "nsfwProse": "Completely unclothed in the deep wooden tub, she gathers her wet dark locks across her bare chest while water gleams over her bare shoulders and collarbones.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "dark cedar garden fencing framed softly by rising white steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "clear steaming bathwater swirled with purple lavender sprigs",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "traditional hinoki wooden bucket resting on damp slate stone",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

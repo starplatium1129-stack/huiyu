@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "yamada_nsfw_oversized_tee_straddle",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1502,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yamada_nsfw_oversized_tee_straddle",
-    "title": "山田杏奈 · 午后书房矮桌旁的放松小憩",
+    "title": "山田杏奈 · 模特大身段的大号T恤跨坐",
     "category": "主控骑乘",
     "characterId": "yamada_anna",
     "description": "172cm 超模身材的山田只套着市川的一件宽大黑色印花短袖T恤，修长笔直的白皙美腿将你整个人完全笼罩。T恤下摆堪堪遮住臀部，随着她有些害羞却大胆的主动下沉，饱满结实的雪乳在薄棉布料下剧烈颠簸——「市川……好小一只……但是……全部都进来了……」",
-    "location": "午后阳光洒满的温暖起居室",
-    "action": "盘腿放松坐在柔软坐垫上微微前倾，双手捧着温热麦茶杯轻吹热气，脸颊微红望向窗边斜阳",
+    "location": "市川房间·放学后",
+    "action": "跨坐腰间长腿包裹，大号T恤颠簸溢出雪乳，脸颊泛红动情低头吻",
     "timeOfDay": "afternoon",
     "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "竖屏偏右午后暖拍，斜阳穿过白纱帘洒满矮桌与温热茶杯",
+    "camera": "low angle, pov, cowboy shot",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "indoors",
@@ -25,43 +25,29 @@
       "cowboy_shot",
       "afternoon"
     ],
-    "promptProse": "She sits cross-legged comfortably on a plush floor cushion leaning lightly forward with both hands cradling a warm ceramic tea cup, cheeks softly flushed as she blows gentle steam away while gazing peacefully toward golden window sunlight. High above, smooth cream living room walls catch soft diagonal shafts of late afternoon brightness. Along the left edge, translucent white curtains billow gently framing brilliant amber sky glow behind soft dust motes. Across the lower foreground, a low oak coffee table supports a simple wooden tray beside woven floor cushions warmed by direct rays. Rich golden afternoon warmth contrasts gently against cool interior shadows in a cozy vertical framing with shallow depth of field.",
+    "promptProse": "In the quiet bedroom on a warm after-school afternoon, Anna wears only a borrowed oversized black graphic T-shirt with nothing beneath, its hem barely brushing her upper thighs as she straddles her partner's lap. Wrapping her long slender legs around his hips and leaning close with shy, heavily flushed affection, she moves earnestly in cowgirl position while striped afternoon sunlight filters through the window blinds. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwProse": "Wearing only an oversized black graphic T-shirt with no bra and completely bottomless underneath, her long bare legs wrap around her partner's hips as she rides astride his lap.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
       "1girl",
-      "solo",
-      "indoors",
-      "living room",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "leaning forward",
+      "heavy blush",
+      "parted lips",
+      "bedroom",
+      "window blinds",
       "afternoon",
-      "floor cushion",
-      "barley tea cup",
-      "steam",
-      "low wooden table",
-      "oak tray",
-      "sheer curtain",
-      "sunbeams",
-      "cream wall",
-      "sitting cross-legged",
-      "blowing steam",
-      "flushed cheeks",
-      "looking away",
-      "relaxed calm",
-      "warm golden sun",
-      "cool soft shadow",
+      "warm lighting",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "cozy afternoon",
-      "candid framing",
-      "wood grain",
-      "dust motes",
-      "peaceful rest",
-      "soft glow",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -83,50 +69,13 @@
       "sex"
     ],
     "compositionIntent": "group",
-    "animaCaption": "She relaxes cross-legged upon a soft cushion inside a sunlit living room during late afternoon, cradling a warm cup of barley tea while softly blowing away steam with rosy cheeks turned toward the glowing window. Sheer white curtains filter brilliant sunshine down across smooth pale walls above and to the left. A low wooden table and woven seat anchor the lower margin cleanly. Inviting golden rays soften quiet shadows in a peaceful vertical portrait with blurred background.",
+    "animaCaption": "Riding astride her partner's lap in the sunlit afternoon bedroom wearing only an oversized black graphic T-shirt with nothing underneath, Anna wraps her long bare legs around his hips and leans down with a shy, heavy blush. Striped afternoon light filters across them through the blinds. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "sunlit cream living room wall softly bathed in diagonal gold",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "tall sheer window curtain diffusing bright late afternoon rays",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "warm ceramic barley tea cup steaming gently on oak tray",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "low wooden coffee table resting across thick woven cushion",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

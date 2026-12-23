@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_r18_b8_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1677,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yanami_anna_r18_b8_04",
-    "title": "八奈见杏菜 · 深夜被单间的安静失眠",
+    "title": "八奈见杏菜 · 假装不在意后的被单失恋独奏",
     "category": "私密自持",
     "characterId": "yanami_anna",
-    "description": "深夜静悄悄的卧室大床上，她斜倚在微微凌乱的浅色被褥与软枕间，双臂抱着圆滚滚的玩偶抱枕，目光微垂呆呆望向床头柜上空了的汽水罐。",
-    "location": "深夜柔和微光的少女卧室大床",
-    "action": "斜倚被褥抱紧玩偶抱枕，目光呆呆望向床头空罐。",
+    "description": "白天在大家面前笑嘻嘻地吃着特盛芭菲，夜晚回到房间终于忍不住崩溃。她脱光了所有衣服躺在被窝里，手指带着暴食过后的悔恨与失落用力抽插着湿热的下体。眼泪把枕头哭得透湿——「草介那个笨蛋……我明明陪了他那么多年……温水……你也不会突然不要我吧……」",
+    "location": "杏菜房间大床·深夜",
+    "action": "仰卧床褥赤裸自抚抽送，双腿大开失神高潮，泪流满面哽咽自语",
     "timeOfDay": "night",
-    "lighting": "暖橙色床头小夜灯柔和照亮乱糟糟的被角，与窗外深蓝夜色呼应",
-    "camera": "竖屏居中低光夜拍，冷蓝夜光与微弱暖影衬托可爱失眠感",
-    "mood": "微酸、呆萌、带着深夜失眠的真实少女感",
+    "lighting": "silver_moonlight",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,42 +30,26 @@
       "large_breasts",
       "pink_nipples"
     ],
-    "promptProse": "She reclines idly amid soft rumpled bedding hugging a plush pillow tightly against herself, wide quiet eyes staring blankly sideways toward an empty drink can resting silently on the nightstand. High above, matte plaster walls wash gently in cool indigo moonlight drifting softly from an unseen bedroom window. Peaceful nocturnal shadows wrap smoothly around both margins creating hushed stillness. Along the lower edge, crumpled pale cotton folds meet sleek metallic aluminum catching dim silver reflections atop dark wood grain. Cool sleepless midnight blue balances subtle soft bedside shadow in a relatable vertical perspective with shallow depth of field.",
+    "promptProse": "Yanami lies on the mattress and touches herself while crying over romantic disappointment, moonlight crossing the discarded snack wrappers nearby. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
+      "adult",
       "1girl",
       "solo",
-      "indoors",
-      "bedroom",
-      "late night",
-      "plush pillow",
-      "rumpled bedsheets",
-      "empty drink can",
-      "wooden nightstand",
-      "matte wall",
-      "moonlight glow",
-      "indigo shadow",
-      "reclining",
-      "hugging pillow",
-      "blank stare",
-      "looking away",
-      "sleepless mood",
-      "cool blue night",
-      "soft shadow",
+      "nude",
+      "on back",
+      "arched back",
+      "masturbation",
+      "crying",
+      "bed",
+      "snack wrappers",
+      "moonlight",
+      "lying",
       "shallow depth of field",
-      "quiet bedroom",
-      "relatable calm",
-      "candid angle",
-      "cotton texture",
-      "aluminum gleam",
-      "late hours",
-      "peaceful stillness",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -81,41 +65,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She leans sleeplessly inside plush rumpled sheets late at night, hugging a soft stuffed cushion closely while gazing blankly sideways at an empty drink can on the nightstand. Dim matte walls catch faint indigo moonlight glowing peacefully overhead. Soft cotton folds and the gleaming aluminum can anchor the lower foreground cleanly. Cool nocturnal blues soften quiet late-night shadows inside this cozy silent sleeping room late at night in a serene vertical portrait with gentle blurred background.",
+    "animaCaption": "Moonlight crosses the discarded snack wrappers beside the mattress. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "dim bedroom wall washed softly by cool blue midnight window glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "fluffy white plush pillow squeezed tightly near rumpled sheets",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "empty aluminum drink can resting quietly on wooden nightstand",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

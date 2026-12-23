@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_wedding_supine_devotion",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1405,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "仰卧在层叠柔软的雪白床榻上，墨黑长发铺散在枕面之间，微微仰头望向飘洒窗影的夜空，笑意温婉微颤",
+    "action": "仰卧床榻双膝微屈，黑发铺散枕面，抬头望向近处，泪笑交织",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖屏柔美斜俯角构图，突出雪白枕席与深蓝星夜静谧",
+    "camera": "cowboy shot, from above",
     "category": "成人私密",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -21,45 +21,30 @@
     "id": "kaguya_nsfw_wedding_supine_devotion",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "床头暖灯勾出香汗与泪光的湿润高光",
-    "location": "洒满银白月光与暖烛微光的新婚寝室大床",
+    "location": "新婚寝室大床",
     "mood": "胜负放下、深情沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "nsfw_nude",
-    "promptProse": "She lies gently back across layered snow-white pillows, tilting her chin faintly upward toward shadowed windowpanes with a tender hesitant smile gleaming in soft silence. Far above the soft bed, an arched tall window reveals deep indigo night sky speckled faintly with quiet stars drifting past sheer drapes. At the lower left, crisp stacked linen pillows hold smooth silver shadows sculpted by cool moonbeams. At the lower right, a delicate glass votive candle pools faint amber warmth along the bedside border. Silver moonlight offsets subtle candlelit gold in an intimate vertical candid perspective with shallow depth of field.",
+    "promptProse": "Adult Kaguya lies with bent knees and hair spread on the pillow, removed bridal kimono beside the bed. She lifts a tearful smile toward the viewer in lamplight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lying",
-      "on back",
-      "gentle smile",
+      "cowboy shot",
+      "from above",
+      "lying on back",
+      "bent knees",
+      "hair spread out",
       "looking up",
-      "looking away",
-      "tender",
-      "indoor",
-      "bedroom",
+      "tears",
+      "happy smile",
+      "bed",
+      "bedside lamp",
+      "warm lighting",
       "night",
-      "starry sky",
-      "arched window",
-      "moonlight",
-      "white pillows",
-      "linen bedding",
-      "candlelight",
-      "glass holder",
-      "silver light",
-      "indigo sky",
-      "warm amber",
-      "quiet",
-      "romantic",
-      "serene",
-      "soft bokeh",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -72,7 +57,7 @@
       "bridal"
     ],
     "timeOfDay": "深夜",
-    "title": "四宫辉夜 · 星夜新室的静谧誓约",
+    "title": "四宫辉夜 · 花嫁初夜的 conceded 誓约",
     "nsfwTokens": [
       "nude",
       "breasts",
@@ -90,41 +75,14 @@
       "red eyes"
     ],
     "identityProseOverride": "Kaguya Shinomiya from Kaguya-sama: Love Is War, with loose black hair, parted bangs, sidelocks, red eyes and gently downturned eye corners",
-    "animaCaption": "She rests softly supine among layered white pillows on a moonlit night, raising her gaze gently toward shadowed window mullions with a delicate tender smile. A tall arched bedroom window neatly frames the deep starry night sky across the upper edge. Crisp white pillows anchor bottom left while a small glass candle glows softly on the right. Cool silver moonbeams blend gently with warm amber flicker in a quiet vertical candid framing with shallow depth of field.",
+    "animaCaption": "Lying completely nude on the bridal bed beside her shed white kimono, she bends and parts her knees with her bare breasts and sex open to view. Warm bedside lamplight glistens on her tears and surrendered smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "a tall arched balcony window framing a starry midnight sky",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "stacked crisp white linen pillows casting soft moonlight contours",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "a delicate glass candle holder radiating faint golden warmth",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_r18_study_midnight_nude",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 767,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_r18_study_midnight_nude",
     "characterId": "zhuang_fangyi_arknights",
-    "title": "庄方宜 · 深夜书斋烛案前的静心研墨",
-    "description": "深夜幽静的古风书斋内，她端坐在烛火摇曳的红木书案前，低头轻握墨条在端砚中缓缓研磨，书卷墨香与跳动的暖烛光影交织出沉静而极具东方韵味的深夜。",
+    "title": "庄方宜 · 深夜书斋纯粹玉肌",
+    "description": "卸去一切衣物独立案前，羊脂白玉般的修长身段与挺拔胸脯暴露在幽微烛光下，墨黑渐青绿长发自然垂落，纯粹形态摄人心魄。",
     "category": "成人",
-    "location": "藏满书卷的古风书斋幽静内室",
-    "action": "端坐在深夜烛火摇曳的红木书案前，低头沉静地手执墨条在端砚中缓缓研墨",
-    "mood": "沉静、典雅、幽微、墨香",
-    "lighting": "案头黄铜烛台跃动的暖橙烛光，与木格窗外深青色夜色形成典雅明暗对比",
+    "location": "书斋幽静内室",
+    "action": "独立于书案正前方，墨黑渐青绿长发垂落，微红着脸凝视镜头，身姿沐浴在温润烛火中",
+    "mood": "圣洁而羞赧，含情脉脉",
+    "lighting": "案头烛台与幽微灯影交织的暖调光线，柔和勾勒身形轮廓金边",
     "timeOfDay": "夜晚",
-    "camera": "竖屏略高斜侧视角，呈现古典暗调书斋静谧纵深",
+    "camera": "full body, slightly low-angle three-quarter candlelit view in the quiet midnight study",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "indoors",
       "study",
@@ -35,38 +35,29 @@
       "full_body"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "upright",
-      "grinding ink",
-      "inkstone",
-      "inkstick",
-      "looking down",
-      "serene",
-      "focused",
-      "indoor",
-      "classical study",
-      "night",
-      "late night",
-      "mahogany desk",
+      "standing",
+      "in front of desk",
+      "looking at viewer",
+      "blush",
+      "shy",
+      "barefoot",
+      "wooden desk",
+      "study",
       "bookshelf",
-      "scrolls",
+      "scroll",
       "candlelight",
-      "brass holder",
-      "black ink",
-      "amber glow",
-      "cool shadow",
-      "scholarly",
-      "eastern aesthetic",
-      "quiet",
+      "warm lighting",
+      "rim light",
+      "soft glow",
+      "depth of field",
+      "full body",
+      "three-quarter view",
+      "slightly low angle",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
-    "promptProse": "She sits upright and poised before a dark mahogany scholar desk late at night, holding a matte inkstick smoothly in one hand to grind slow circles across a carved slate inkstone with lowered serene focus. Far overhead, towering wooden study shelves filled with neatly rolled scrolls fade quietly into velvety nocturnal gloom. Along the left flank, a glowing brass taper candle casts warm flickering halos gently across glossy black ink pooling cleanly inside the stone well. Beneath her wrists, polished deep mahogany tabletop wood mirrors soft golden candle reflections across undisturbed scholarly peace. Rich amber candlelight balances cool midnight ink shadows in a contemplative vertical candid perspective with shallow depth of field.",
+    "promptProse": "Framed from an intimate slightly low three-quarter full-body perspective inside her hushed midnight study, Zhuang Fangyi stands barefoot and completely nude before her polished desk and scroll-lined shelves, warm candlelight and soft golden rim light caressing her porcelain skin and shy, tender blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -83,50 +74,14 @@
       "pussy"
     ],
     "nsfwProse": "Completely unclad, her slender jade-smooth porcelain skin is softly bathed in warm candlelight as she faces forward.",
-    "animaCaption": "She sits composed before a classical mahogany desk inside a quiet midnight study, slowly grinding an inkstick across a dark carved slate inkstone with tranquil lowered eyes. Towering ancient wooden bookshelves stacked with scroll cases vanish quietly into dim midnight darkness overhead. A flickering brass candle and glossy inkstone anchor the left flank above polished mahogany grain below. Warm trembling candle gold offsets deep nocturnal study shadows in a serene vertical candid angle with shallow depth of field.",
+    "animaCaption": "Captured from a reverent slightly low three-quarter full-body angle inside her candlelit midnight study before wooden bookshelves and scrolls, Zhuang Fangyi stands barefoot and completely nude in front of the polished wooden desk with jade-smooth porcelain skin, bare shoulders, and delicate blush. Warm candlelight and golden rim glow trace her slender unclad form softly. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall ancient dark timber study bookshelves rising quietly into midnight shadow",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "a slender antique brass candleholder glowing steadily beside stacked scroll tubes",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "a carved dark slate inkstone filled smoothly with glossy black liquid ink",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "a polished deep mahogany scholar desk reflecting warm trembling candle light",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

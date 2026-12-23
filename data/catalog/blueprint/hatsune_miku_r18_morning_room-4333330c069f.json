@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_r18_morning_room",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 326,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "hatsune_miku_r18_morning_room",
-    "title": "初音未来 · 晨光公寓的慵懒苏醒",
+    "title": "初音未来 · 清晨的房间",
     "category": "成人",
     "characterId": "hatsune_miku",
-    "description": "清晨阳光洒满的录音室公寓卧室里，她半靠在松软被褥边缘伸展手臂，偏头望向百叶窗外亮起的街景与树影，室内安静而明媚。",
+    "description": "清晨温暖的金色阳光洒在大床上，初音未来光着身子端坐在被单间伸了个大大的懒腰，挺翘紧致的身材曲线在晨光下一览无余。她转过头冲你甜甜一笑——「Master 早安！今天也是属于我们两个人的崭新一天哦！」",
     "location": "录音室公寓卧室",
-    "action": "坐在凌乱松软的床铺边缘微微伸懒腰，侧头望向透进晨光的百叶窗方向，身旁床头柜放着温水杯",
+    "action": "跪坐在床上伸懒腰",
     "timeOfDay": "清晨",
-    "lighting": "明亮暖白的清晨日光透过半开百叶窗，在被褥褶皱、木地板与墙面上切出细长光栅。",
-    "camera": "竖构图床侧平视微仰中近景，柔焦浅景深虚化百叶窗条纹晨光与床头柜小物，突出慵懒晨意",
-    "mood": "慵懒、清新、日常",
+    "lighting": "bright morning light and white curtains",
+    "camera": "intimate medium close-up, front view",
+    "mood": "元气娇羞",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -24,41 +24,27 @@
       "morning_light",
       "intimate"
     ],
-    "promptProse": "She sits lazily at the edge of the soft rumpled mattress, raising her shoulders in a slow morning stretch while glancing sideways toward crisp stripes of sunlight slipping through angled window blinds. Above her, pale slatted aluminum blinds paint rhythmic golden bands across calm eggshell plaster walls. On the bottom left, tousled pale cotton duvet layers spill gently over the wooden bedframe edge. On the bottom right, a compact oak nightstand supports a clear glass tumbler filled halfway with cool morning water. Warm dawn sun stripes balance cool cyan room shadows from a vertical candid angle with shallow depth of field.",
+    "promptProse": "Kneeling on the bedding, she stretches both arms behind her; morning light through the white curtains catches her twin-tails across the pillows. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "bed edge",
+      "adult",
+      "nude",
+      "kneeling",
       "stretching",
       "sleepy",
-      "side glance",
-      "looking away",
+      "blush",
+      "bed",
       "morning",
-      "sunrise",
-      "studio apartment",
-      "window blinds",
-      "light stripes",
-      "eggshell wall",
-      "cotton duvet",
-      "bedframe",
-      "oak nightstand",
-      "glass tumbler",
-      "morning water",
-      "warm sun",
-      "cool cyan shade",
-      "vertical composition",
-      "candid angle",
+      "sunlight",
+      "curtains",
+      "pillow",
+      "medium close up",
+      "front view",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "natural light",
-      "soft grain",
-      "fresh waking",
-      "cozy"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -69,41 +55,15 @@
     "adultArtistHint": "@jazz_jack",
     "outfitId": "nsfw_nude",
     "sampleRating": "R15",
-    "animaCaption": "In a bright vertical composition, she sits relaxed along the edge of a soft rumpled bed, stretching gently as she looks sideways toward sunlight filtering through slatted blinds. Crisp horizontal morning rays sweep across eggshell plaster along the top edge. At the bottom margin, tousled white bedding tumbles on the left while a glass tumbler of water rests neatly on the right oak nightstand. Warm sunrise stripes meet cool pale cyan shadows, rendered from a candid vertical angle with a softly blurred background.",
+    "animaCaption": "She stretches both arms behind her while kneeling on the bedding. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "slatted aluminum blinds filtering morning stripes",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "tousled pale cotton duvet edge folds",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "glass tumbler of water on nightstand",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

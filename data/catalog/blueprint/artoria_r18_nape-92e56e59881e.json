@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "artoria_r18_nape",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 146,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "artoria_r18_nape",
-    "title": "阿尔托莉雅 · 寝宫灯下的整理长发",
+    "title": "阿尔托莉雅 · 解发时分",
     "category": "成人",
     "characterId": "artoria_pendragon",
     "description": "卧房内烛光柔和，阿尔托莉雅抬起双手轻轻解开发带，整齐盘起的金色长发如瀑布般披散而下，将修长白皙的后颈展露在你面前。她耳根微红轻声低语——「解开发带的模样……唯独只允许你一人注视。今晚，就请不要移开你的视线。」",
-    "location": "夜晚安静温暖的古典王城寝宫梳妆角",
-    "action": "端坐在雕花木凳上，双手自然轻抬拢住脑后长发，侧首回望温暖烛光流露出罕见的柔情",
+    "location": "王城寝宫",
+    "action": "双手解开盘发的蓝色发带，露出后颈并回头望向镜头",
     "timeOfDay": "夜晚",
     "lighting": "warm candlelight in the royal bedchamber",
-    "camera": "竖幅偏左构图，右侧留出高窗月光与壁灯虚化，暖金烛影与冷蓝夜辉自然交融",
+    "camera": "cowboy shot, rear three-quarter view",
     "mood": "卸甲后的温柔",
     "sceneTags": [
       "royal_bedchamber",
@@ -26,43 +26,30 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She sits composedly on a carved oak stool, lifting both hands gracefully behind her head to gather her flowing golden strands while turning her face softly aside toward warm candlelit radiance. Overhead, high timber-beamed ceilings hover above draped crimson room hangings fading into deep evening shadow. Along the upper right margin, a tall arched stone window reveals crisp pale sapphire moonlight outside; below it on the lower right side, a quiet brass candelabrum radiates soft golden flicker atop a side console. Across the bottom border, warm polished dark walnut floorboards catch dim amber reflections. Soft golden candle glow offsets chilly blue night air through the window in vertical candid framing with shallow depth of field.",
+    "promptProse": "Seated in a rear three-quarter view with her hair just released, she looks over her shoulder. The blue ribbon rests at her wrist and Excalibur's scabbard lies across the stool; the opaque mirror reflects only candlelight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "seated",
-      "oak stool",
-      "tying hair",
-      "looking away",
-      "gentle expression",
-      "royal chamber",
-      "timber ceiling",
-      "crimson drape",
-      "arched window",
-      "moonlight",
-      "brass candelabrum",
-      "walnut floor",
-      "warm candlelight",
-      "cool blue night",
-      "quiet intimacy",
-      "elegant poise",
-      "evening mood",
-      "candid portrait",
+      "bedroom",
+      "vanity",
+      "nude",
+      "blue ribbon",
+      "raised arms",
+      "looking back",
+      "candlelight",
+      "cowboy shot",
+      "hair down",
+      "nape",
+      "back focus",
+      "sitting",
+      "mirror",
+      "scabbard",
       "shallow depth of field",
-      "cinematic lighting",
-      "soft bokeh",
-      "rich wood",
-      "vertical composition",
-      "photo background",
       "blurred background",
-      "high detail",
-      "peaceful night",
-      "soft reflections"
+      "photo background"
     ],
     "negativeTokens": [
       "reflected face"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -86,50 +73,14 @@
       "ahoge",
       "fate/stay_night"
     ],
-    "animaCaption": "She sits poised upon a carved wooden stool, raising both hands gently to gather her long hair behind her neck while glancing softly aside toward glowing candle warmth. Overhead, dark ceiling timbers frame deep crimson wall drapes in evening shade. A tall arched stone window frames cool moonlight along the upper right above a brass candelabrum below. Polished dark walnut floorboards anchor the bottom edge. Warm amber candlelight contrasts smoothly against crisp blue lunar tones in vertical candid framing with shallow depth of field.",
+    "animaCaption": "The blue ribbon rests at her wrist; the mirror reflects only candlelight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "dark timber-beamed chamber ceiling",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "arched moonlit stone window",
-        "bbox": [
-          0.21,
-          0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "glowing brass table candelabrum",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "polished dark walnut floorboard",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

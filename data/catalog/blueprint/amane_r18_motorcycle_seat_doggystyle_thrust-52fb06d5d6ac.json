@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "amane_r18_motorcycle_seat_doggystyle_thrust",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1186,
   "createdAt": null,
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "amane_r18_motorcycle_seat_doggystyle_thrust",
-    "title": "周防天音 · 深夜海滨公路的重机微憩",
+    "title": "周防天音 · 海滨公路机车皮夹克拉链大敞露深邃巨乳与鞍座自抚",
     "category": "深层欢愉",
     "characterId": "suou_amane",
     "outfitId": "biker_jacket",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜海滨公路旁，她斜倚在熄火的重型机车鞍座边仰望远方海平线，头盔搁在油箱上，海风带着微凉水汽吹过寂静的柏油路面。",
-    "location": "深夜寂静的海滨公路观景护栏与重型机车旁",
-    "action": "侧坐在熄火重型机车的宽大鞍座上，一手轻搭着镀铬车把，另一手托腮偏头望向漆黑海面上的点点渔火。",
+    "description": "海滨公路幽静避风处，重型机车的红色烤漆在月光下泛着光泽，引擎余温犹存。天音身上的黑色短款机车皮夹克拉链被拉开大半，内衬的深红抹胸吊带被极其硕大丰挺的雪白双峰撑得半落（cleavage spill），浑圆饱满的乳肉挤出跌宕起伏的深邃乳沟，锁骨泛着健康性感的小麦色光泽。牛仔超短热裤解扣推在胯间，黑丝皮靴包裹着修长健美的大腿。她跨坐在微热的机车真皮鞍座上，单手按在镀铬后视镜上，另一只手探入鞍座缝隙深处自我抚弄，大腿相缠，两颊泛起极度甜腻的酡红，眼角挂着动情泪花发出诱人的娇喘——「雄二……终于只有我们两个人了……天音姐整副身体……全部都在渴望着你呢……哈啊……！」",
+    "location": "海滨公路旁熄火重型机车鞍座上",
+    "action": "跨坐机车鞍座皮夹克拉链大开露大胸，牛仔短裤解开，单手扶车把另一手深层自抚娇喘",
     "timeOfDay": "深夜",
-    "lighting": "头顶公路钠灯在机身镀铬件上洒下冷暖交织的高光，远处海面月色微弱清冷",
-    "camera": "低角度斜侧广角近景构图，以金属排气管与护栏线条延伸向深邃海岸线",
-    "mood": "自由松弛、深夜兜风后的沉思与海风微凉",
+    "lighting": "海滨公路水银路灯与月光交织在红色机车烤漆与丰腴雪肌上的火辣反差光晕",
+    "camera": "medium shot, eye level",
+    "mood": "极乐沉沦",
     "sceneTags": [
       "motorcycle",
       "highway",
@@ -36,38 +36,26 @@
       "masturbation",
       "heavy_blush"
     ],
-    "promptProse": "She perches sideways across the padded seat of a parked heavy motorcycle, one hand resting lightly on the chrome handlebar while her chin leans on the other palm as she gazes off toward distant ocean lights. Nearby rest the dark fuel tank with a full-face helmet, the painted steel coastal guardrail, and twin cooling exhaust pipes. Everyday clutter appears as a small canned coffee on the curb, a crinkled convenience-store receipt pinned beneath a pebble, and sea salt grains along the shoulder. To the left, dark waves shimmer beneath a cloudy night sky; to the right, steep coastal hills and glowing highway reflector posts trace the curving road into the background. Warm overhead sodium lamps throw sharp amber rims against cool moonlight along the sea as sea breeze ripples her hair, in a candid angled low shot.",
+    "promptProse": "Parked in a quiet turnout along a moonlit coastal highway, Amane sits astride her red heavy motorcycle with one hand braced on the chrome handlebar. Roadlamps and silver moonlight reflect across the glossy red paint and her flushed face. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "sitting on motorcycle seat",
-      "hand on handlebar",
-      "chin resting on palm",
-      "looking out at sea",
-      "off-camera gaze",
-      "parked heavy motorcycle",
-      "chrome details",
-      "full-face helmet",
-      "steel coastal guardrail",
-      "exhaust pipes",
-      "canned coffee",
-      "concrete curb",
-      "highway reflector posts",
-      "curving coastal road",
-      "dark ocean waves",
-      "distant fishing lights",
-      "cloudy night sky",
-      "overhead sodium lamp",
-      "amber rim light",
-      "cool moonlight",
-      "windy sea breeze",
-      "candid angled shot",
-      "low angle perspective",
+      "coastal road",
+      "red motorcycle",
+      "straddling",
+      "holding handlebar",
+      "heavy blush",
+      "teary eyes",
+      "parted lips",
+      "sweat",
+      "night",
+      "streetlight",
+      "moonlight",
+      "medium shot",
       "shallow depth of field",
-      "contemplative night mood",
-      "solitary freedom vibe",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -83,42 +71,14 @@
       "masturbation"
     ],
     "nsfwProse": "Her cropped black leather biker jacket hangs unzipped over a low-cut crimson tank top straining with deep cleavage, while her denim shorts are unbuttoned at the hips above knee-high leather boots as her free hand slips between her thighs.",
-    "animaCaption": "She sits sideways on the seat of a parked heavy motorcycle, one hand on the chrome handlebar and her chin resting on her palm as she gazes toward distant ocean lights. A glossy helmet rests on the dark fuel tank beside a steel coastal guardrail and cooling exhaust pipes. A canned coffee sits on the curb beside a pinned paper receipt and scattered asphalt grit. Dark ocean waves stretch left beneath clouds, while highway reflectors curve along dark hills rightward. Warm sodium lamplight contrasts cool sea moonlight in a candid angled low-side frame.",
+    "animaCaption": "Astride the leather seat of her parked red motorcycle on the moonlit coastal road, she holds the handlebar with one hand and reaches past her unbuttoned denim shorts with the other as her unzipped leather jacket falls open over her crimson tank top. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.34,
-      0.88,
-      0.66
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "glossy full-face motorcycle helmet resting on the fuel tank",
-        "bbox": [
-          0.42,
-          0.14,
-          0.64,
-          0.34
-        ]
-      },
-      {
-        "caption": "painted steel coastal guardrail overlooking the dark ocean",
-        "bbox": [
-          0.48,
-          0.68,
-          0.78,
-          0.96
-        ]
-      },
-      {
-        "caption": "small canned coffee resting on the concrete roadside curb",
-        "bbox": [
-          0.76,
-          0.16,
-          0.92,
-          0.28
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

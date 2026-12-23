@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_r18_bath_flowers",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 603,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "舒缓靠在温水浴缸边缘，指尖轻拨水面漂浮的淡粉花瓣，半阖双眸享受暖雾",
+    "action": "靠在浴缸里，指尖拨弄花瓣",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖构图浴缸斜侧俯拍中近景，柔焦浅景深虚化水雾瓷砖与漂浮花瓣，营造柔和治愈质感",
+    "camera": "intimate overhead",
     "category": "成人",
     "characterId": "goldenglow_arknights",
     "description": "洒满新鲜玫瑰花瓣的温热浴缸里，苏茜赤身泡在清澈的水中，纤细娇柔的双臂搭在浴缸边沿，湿漉漉的粉色猫耳害羞地紧紧贴在头顶。她红着脸将下巴藏在水面下——「博士……水里漂着好多香香的花瓣呢。能进来……帮苏茜洗头发吗？」",
     "id": "goldenglow_arknights_r18_bath_flowers",
     "kreaStyleHint": "",
     "lighting": "soft candlelit bathroom",
-    "location": "蒸汽氤氲、漂满花瓣的安静瓷砖浴室",
+    "location": "罗德岛干员浴室",
     "mood": "芬芳慵懒",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -25,40 +25,26 @@
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She rests comfortably back against the smooth ceramic tub rim, dipping her fingertips gently into warm bathwater to swirl drifting pink petals while her eyes half-close in quiet relaxation. Above her, soft clouds of white steam float upward past warm cream wall tiles glowing under a frosted sconce. On the bottom left, rippling warm water shimmers with pastel pink flower petals drifting cleanly near the curved inner wall. On the bottom right, a neatly folded pastel towel rests flat atop a small waterproof cedar bath stool. Warm amber sconce reflections contrast softly with cool misty blue highlights from a vertical candid angle with shallow depth of field.",
+    "promptProse": "She rests one forearm on the tub rim and stirs the floating rose petals with the fingertips of her other hand, lowering her flushed face near the water. Candlelight glints between the petals and the wet pink folds of her ears. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning back",
-      "bathtub",
-      "touching water",
+      "adult",
+      "nude",
+      "reclining",
       "flower petals",
-      "half closed eyes",
-      "relaxed",
-      "peaceful",
-      "night",
-      "bathroom",
-      "rising steam",
-      "cream tiles",
-      "frosted sconce",
-      "water ripples",
-      "pink petals",
-      "cedar stool",
-      "folded cloth",
-      "warm amber glow",
-      "cool mist",
-      "soothing atmosphere",
-      "vertical composition",
-      "candid angle",
+      "bath",
+      "steam",
+      "candlelight",
+      "blush",
+      "hand on tub rim",
+      "looking down",
+      "from above",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft bokeh",
-      "delicate light",
-      "cozy steam",
-      "serene"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -68,42 +54,26 @@
       "candle"
     ],
     "timeOfDay": "夜晚",
-    "title": "澄闪 · 暖雾花瓣浴",
-    "animaCaption": "A soothing vertical composition shows her leaning comfortably against a ceramic tub edge, fingertips trailing softly through floating pink petals as she rests with half-closed eyes. Delicate steam drifts upward over cream ceramic tiles lit warmly from above. Across the lower frame, gently rippling water dotted with petals spans the left while a small cedar stool topped with a folded cloth anchors the right. Warm golden sconce glow meets cool misty highlights, rendered from a candid vertical angle with a blurred background.",
+    "title": "澄闪 · 花瓣浴",
+    "animaCaption": "One forearm rests on the rim while her free fingertips stir the floating rose petals. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "cream wall tiles veiled in rising steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "warm rippling water with pink petals",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "small cedar stool holding folded cloth",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_r18_b7_01",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 38,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yae_miko_r18_b7_01",
-    "title": "八重神子 · 神樱月夜的狐尾低语",
+    "title": "八重神子 · 鸣神大社神樱树下巫女服主动诱惑",
     "category": "主控骑乘",
     "characterId": "yae_miko",
     "description": "鸣神大社大宫司的绝对戏谑。神子将红白相间的巫女服完全褪到腰间，粉色的狐耳高高竖起，五条毛茸茸的粉白狐尾在身后妖娆舒展。跨坐在你的腰间，那对傲人的丰满雪乳毫无保留地压下，紫水晶般的眸子里带着标志性的狡黠与浓郁的情欲，主动沉腰研磨——「若是不能让本宫司尽兴……明天的八重堂轻小说，就拿你的糗事当主角哦♪」",
-    "location": "鸣神大社神樱树巅月夜石栏",
-    "action": "优雅倚坐在神樱树旁的石栏边缘，轻晃手中小巧纸扇，嘴角微扬狡黠侧眸望向夜色樱瓣",
+    "location": "鸣神大社神樱树巅·月夜",
+    "action": "跨坐腰间红白巫女服半敞露巨乳，粉狐耳抖动五尾缠腰，狡黠挑逗主动起伏",
     "timeOfDay": "night",
     "lighting": "moonlight through the sacred sakura canopy",
-    "camera": "横向宽幅唯美侧景，浅景深虚化前景垂落樱枝与远处灯火，冷银月光对比暖橙纸灯",
+    "camera": "low angle, medium shot",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -30,44 +29,29 @@
       "open_clothes",
       "fox_ears"
     ],
-    "promptProse": "She perches effortlessly along the mossy stone railing with one shoulder tilted back against a thick cherry trunk, holding a folded lacquered paper fan lightly between her fingers while glancing sideways with a playful, knowing smile toward drifting petals. Thick gnarled roots and weathered stone lanterns crowd the elevated terrace, softly blanketed in pale fallen sakura blossoms. Below the cliffside balustrade, layered wooden shrine eaves and faint glowing mountain paths fade into silver night mist. Lush arching branches loaded with luminous pale pink blooms spill downward across the upper frame, catching delicate breezes in the moonlight. Cool silvery moonlight mingles with warm amber lantern glow across the hilltop sanctuary, captured in candid wide framing with shallow depth of field.",
+    "promptProse": "Beneath the towering Sacred Sakura of Grand Narukami Shrine at night, Yae Miko rides astride her partner in cowgirl position with her white miko kimono opened to bare her breasts and her red hakama gathered at her hips. Five plush pink fox tails curl possessively around his thighs as she smiles down with sly amusement in cool moonlight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "sakura tree",
-      "moonlit night",
-      "stone railing",
-      "lacquered fan",
-      "stone lantern",
-      "falling petals",
-      "misty valley",
-      "shrine terrace",
-      "playful smile",
-      "perched gracefully",
-      "side gaze",
-      "cherry blossoms",
-      "silver moonlight",
-      "warm lantern glow",
-      "night breeze",
       "1girl",
-      "solo",
-      "landscape composition",
-      "wide framing",
-      "candid moment",
-      "off-camera gaze",
-      "blurred background",
-      "photo background",
+      "1boy",
+      "hetero",
+      "cowgirl position",
+      "straddling",
+      "multiple tails",
+      "smug smile",
+      "blush",
+      "cherry blossoms",
+      "shrine",
+      "sakura tree",
+      "moonlight",
+      "night",
+      "low angle",
+      "medium shot",
       "shallow depth of field",
-      "natural lighting",
-      "warm cool contrast",
-      "cinematic atmosphere",
-      "soft bokeh",
-      "detailed textures",
-      "natural posture",
-      "expressive face",
-      "ambient light",
-      "rich environment"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -99,42 +83,14 @@
       "upright ears"
     ],
     "identityProseOverride": "Yae Miko from Genshin Impact, with long pink hair tied low, violet eyes and fox ears held upright.",
-    "animaCaption": "A woman lounges gracefully against a mossy stone railing beneath a towering cherry tree at night, holding a closed lacquered fan steadily as she casts a playful sideways smile toward drifting petals. Pale fallen blossoms blanket the weathered granite terrace alongside a softly glowing stone lantern. Misty wooden shrine roofs rest far below the quiet cliffside perch while blossoming branches arch gently overhead. Cool silver moonlight contrasts enchantingly with warm amber lantern light across the blurred hilltop in candid wide framing.",
+    "animaCaption": "Riding astride her partner beneath the Sacred Sakura at night, she lets her white shrine kimono fall open from her shoulders while five fluffy tails curl around their thighs and she looks down with a sly, teasing smirk. Cool silver moonlight filters through drifting sakura petals. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "a glowing weathered stone lantern draped in pale petals",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "a distant misty hillside dotted with tiny shrine lights",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "a lush arching branch of moonlit pale pink sakura blossoms",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

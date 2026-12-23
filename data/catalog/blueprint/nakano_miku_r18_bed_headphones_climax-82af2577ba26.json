@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_r18_bed_headphones_climax",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1854,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "nakano_miku_r18_bed_headphones_climax",
     "characterId": "nakano_miku",
-    "title": "中野三玖 · 深夜月光与纯白床褥",
+    "title": "中野三玖 · 纯白床单戴着耳机的私密潮涌",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
@@ -16,43 +16,33 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "深夜主卧室凌乱的大床上，完全赤裸的成年三玖脖颈上依然依恋地挂着那副标志性的蓝黑耳机。少女仰卧在纯白床单上，双腿大大张开、脚趾因快感蜷缩紧绷，双手探入泥泞湿热的腿间拼命指交。被快感淹没的群青水眸噙着泪花，断断续续地呼唤着心上人的名字——「耳机里……全是你说话的声音……身体……已经完全停不下来了……」",
-    "action": "慵懒仰卧在蓬松纯白床褥间，闭目轻听空气里的余韵，一手轻抓身侧枕边",
-    "location": "深夜拉帘、静谧温暖的主卧纯白大床",
+    "action": "全裸仰卧白床单，脖挂耳机双腿大张自抚至高潮抽搐",
+    "location": "深夜主卧纯白大床",
     "timeOfDay": "深夜",
     "mood": "深情溺亡",
     "lighting": "床头柔和台灯侧照暖光与幽暗卧室夜色",
-    "camera": "vertical soft bedroom angle sweeping across plush white bedding and dim blue nocturnal window glow",
+    "camera": "full-body shot, from above, intimate framing",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "lying on back",
-      "closed eyes",
-      "gentle grasp",
-      "white bedding",
-      "plush pillow",
-      "crumpled linen",
-      "dark curtains",
-      "midnight room",
-      "moonlight",
-      "music player",
-      "dim bedside lamp",
-      "cool indigo blue",
-      "warm soft shadows",
-      "quiet bedroom",
-      "peaceful listening",
-      "serene face",
-      "late night",
-      "vertical composition",
-      "candid angle",
+      "adult",
+      "nude",
+      "headphones around neck",
+      "on back",
+      "spread legs",
+      "white sheets",
+      "female masturbation",
+      "fingering",
+      "curled toes",
+      "blush",
+      "tears",
+      "climax",
+      "night",
+      "full body",
+      "bedside lamp",
+      "warm lighting",
+      "from above",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "calm stillness",
-      "gentle mood",
-      "cotton folds",
-      "restful night"
+      "photo background"
     ],
     "sceneTags": [
       "bedroom",
@@ -67,51 +57,25 @@
       "teary_eyes",
       "night"
     ],
-    "promptProse": "She reclines softly upward against plump white bedding in the silent midnight room, closing her eyes serenely while curling one hand gently into the folded edge of a pillow beside her. High above, dark parted curtains frame pale cool moonlight filtering gently across muted cream bedroom walls. Along the bottom left, a small matte music player rests calmly atop crisp rumpled white cotton folds. To the lower right, a plump creased pillow softens dim shadow pools gathered neatly along the quiet mattress. Cool silver moonlight balances faint warm bedside lamp warmth in a hushed vertical candid framing with soft shallow depth of field.",
+    "promptProse": "Lying back naked across crisp white sheets with her dark headphones resting around her throat, she parts her thighs wide and touches herself in overwhelmed, weeping ecstasy as her toes curl in deep climax. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She rests languidly on her back atop plush white bedsheets during a quiet late night, eyes softly shut while fingers curl lightly around a pillow border. Slightly parted dark curtains let cool indigo moonlight sweep softly overhead. A compact music device and softly wrinkled cotton pillow edges frame the bottom corners peacefully. Muted amber lamp warmth blends smoothly with cool blue night tones in a serene vertical composition featuring blurred bedroom depth. Soft silver highlights trace folded cotton textures throughout the hushed midnight bedroom.",
+    "animaCaption": "Lying on her back with her legs parted, her headphones remain around her neck above the white sheets as her toes curl. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "nipples",
       "pussy"
     ],
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "parted dark bedroom curtains revealing faint indigo moonlight haze",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "compact matte audio player glowing faintly on crumpled linen",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "fluffy white cotton bed pillow creased softly beside warm shadows",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
   }
 }

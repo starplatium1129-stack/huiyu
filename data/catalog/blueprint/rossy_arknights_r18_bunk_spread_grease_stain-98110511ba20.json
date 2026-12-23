@@ -1,67 +1,62 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_bunk_spread_grease_stain",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 776,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "rossy_arknights_r18_bunk_spread_grease_stain",
     "characterId": "rossy_arknights",
-    "title": "洛茜 · 车间单人床夜灯小憩",
+    "title": "洛茜 · 休息单人床慵懒绽放",
     "description": "全身赤裸仰卧在车间单人折叠床上，修长双腿大开，腿心机油指痕与娇羞春意交织，俏皮吐舌含情脉脉。",
     "category": "成人",
-    "location": "夜间工坊角落的折叠单人床铺旁",
-    "action": "侧坐在折叠床沿，单手轻抚枕边扳手，目光安静望向一旁的台灯暖光。",
+    "location": "车间角落折叠休息单人铺",
+    "action": "全身赤裸仰卧在车间单人折叠床上，修长双腿大开，腿心机油指痕与娇羞春意交织",
     "mood": "慵懒放纵",
     "lighting": "床头暖橙小夜灯与工坊昏暗背景",
     "timeOfDay": "夜晚",
-    "camera": "竖幅居中构图，上方金属管架与床底工具箱形成层次，浅景深虚化背景。，电影景深",
+    "camera": "intimate overhead high-angle view looking down at the narrow workshop folding cot as she reclines nude with legs parted under warm amber night-lamp glow, full body, depth of field",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bed",
       "on_back",
       "spread_legs",
       "full_nude",
       "blush",
-      "night_lamp"
+      "night_lamp",
+      "from_above",
+      "looking_up",
+      "depth_of_field"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "sideways",
-      "looking away",
-      "looking to the side",
-      "off-camera gaze",
-      "relaxed posture",
-      "holding wrench",
-      "hand on mattress",
+      "nude",
+      "lying on back",
+      "spread legs",
+      "knees up",
+      "stretching",
+      "grease stain",
+      "folding cot",
       "workshop",
-      "folding bed",
-      "night",
-      "industrial interior",
-      "conduit pipes",
-      "toolbox",
-      "concrete floor",
-      "rubber hose",
-      "desk lamp",
-      "warm light",
-      "cool shadows",
-      "warm cool contrast",
-      "dim lighting",
-      "quiet atmosphere",
-      "candid",
-      "shallow depth of field",
+      "warm orange night lamp",
+      "looking up",
+      "playful smile",
+      "tongue out",
+      "blush",
+      "from above",
+      "high angle",
+      "full body",
       "depth of field",
+      "shallow depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
-    "promptProse": "She sits sideways on the edge of a folding bunk bed, her left hand resting on the mattress while her right fingers steady a small wrench against her thigh, gazing off to the side toward a low work lamp. Above her, weathered steel conduit pipes span the dark workshop ceiling, casting faint linear shadows across the plaster wall. Below on the left sits a scarred metal toolbox on oil-darkened concrete beside the thin tubular bunk frame. To the lower right, a coiled black rubber hose rests neatly next to the steel bed leg on worn gray flooring. Warm amber work-lamp light contrasts against cool slate-blue shadows in vertical candid framing with a shallow depth of field.",
+    "promptProse": "Viewed from an intimate overhead high-angle perspective in a dim workshop corner at night, adult Rossi lies completely nude on her back across a narrow folding cot, stretching lazily with her knees raised and legs spread apart, a faint grease fingerprint on her inner thigh as she looks up with a flushed playful smile and sticking out her tongue beneath a warm orange bedside lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
-    "coverageTags": [],
+    "coverageTags": [
+      "special_nsfw"
+    ],
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -71,42 +66,15 @@
       "nipples",
       "pussy"
     ],
-    "nsfwProse": "",
-    "animaCaption": "She sits relaxed on a folding bunk bed inside a quiet night workshop, one hand resting on the mattress and the other holding a small wrench gently against her leg. Her gaze drifts sideways toward a warm desk lamp out of frame. Overhead industrial pipes cross the dim ceiling while a battered steel toolbox and coiled hose sit on the concrete floor below. Amber practical light balances cool blue nocturnal shadows across the scene. Vertical candid composition with shallow depth of field and softly blurred background details.",
+    "nsfwProse": "Completely nude on her back with legs spread wide and knees raised, revealing her breasts, pink nipples, and smooth pussy marked by a faint dark grease smudge near her inner thigh.",
+    "animaCaption": "Viewed from an intimate overhead high angle above the narrow workshop folding cot at night, adult Rossi lies nude on her back stretching lazily with knees raised and legs spread apart, a grease fingerprint on her inner thigh as she looks up blushing with a playful tongue-out smile under warm orange lamplight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "overhead rusted industrial conduit pipes across the workshop ceiling",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "weathered steel toolbox resting on the concrete floor",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "coiled rubber air hose beside the bunk leg",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

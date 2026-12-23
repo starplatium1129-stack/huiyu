@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_r18_b6_04",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1386,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "asada_shino_r18_b6_04",
-    "title": "朝田诗乃 · 深夜床褥间的安静依偎",
+    "title": "朝田诗乃 · 抱紧模型枪床褥深处的安全感宣泄",
     "category": "私密自持",
     "characterId": "asada_shino",
     "description": "将用来做脱敏治疗的模型手枪紧紧搂在胸前。诗乃完全赤裸地仰躺在单人床上，灰棕色中长发散乱。手指在滚烫泥泞的私处深处疯狂抽送，身体随着剧烈的快感一阵阵挺起，眼角流出战胜恐惧后的幸福泪水——「桐人……是你拯救了我……现在换我……把整颗心都交给你……哈啊……」",
-    "location": "安静卧室小床·深夜",
-    "action": "侧卧在微皱棉被中，手指轻搭床边折起的小型金属模型旁，偏头凝望夜色窗帘寻求安稳",
+    "location": "诗乃卧室小床·深夜",
+    "action": "仰卧小床抱模型手枪全裸自抚抽送，长腿分开展露湿润，眼泛泪光绝顶高潮",
     "timeOfDay": "night",
     "lighting": "silver_moonlight",
-    "camera": "竖幅夜晚卧房人像构图，低机位贴近床面的柔和侧拍，以浅景深保留棉被折痕与窗帘微光。",
+    "camera": "three-quarter view, cowboy shot",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
@@ -30,44 +30,33 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She lies peacefully on her side nestled within gently wrinkled cotton bedding, fingertips resting lightly beside the mattress edge near a small folded metal model while she turns her gaze off-camera toward the darkened curtains. High across the upper frame, sheer charcoal drapes filter quiet indigo streetlight casting soft vertical folds down the muted bedroom wall. Still evening air settles across subtle wallpaper grain and quiet pillow contours enveloping the small private room. Along the lower corners, a compact matte steel scale model rests securely atop the bedside table to the left while soft rumpled cotton layers drape off the right edge. Muted cool moonlight blends against faint warm hallway light through a candid low vertical side angle with shallow depth of field.",
+    "promptProse": "Lying on her back across the narrow moonlit bed, Sinon keeps a model handgun resting on the wooden nightstand while holding one hand softly over her heart under cool light through the curtains. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "lying on side",
-      "curled up",
-      "looking away",
-      "off-camera gaze",
       "bedroom",
-      "night",
-      "cotton bedding",
-      "wrinkled blanket",
-      "charcoal curtains",
-      "indigo streetlight",
-      "muted wall",
-      "bedside table",
-      "metal model",
-      "soft pillow",
-      "quiet solitude",
-      "cool moonlight",
-      "warm shadow hint",
-      "low angle",
-      "side view",
-      "candid realism",
-      "portrait framing",
-      "soft textures",
+      "nude",
+      "lying",
+      "on back",
+      "bed",
+      "handgun on nightstand",
+      "nightstand",
+      "tears",
+      "moonlight",
+      "hand on chest",
+      "curtains",
+      "three-quarter view",
+      "cowboy shot",
       "shallow depth of field",
-      "peaceful mood",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [
       "gun on body",
       "gun between legs",
       "gun near crotch"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -84,42 +73,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Viewed vertically from near mattress height, she curls gently on her side amid softly wrinkled cotton bedding, fingertips resting near a small metal model beside the bed while her quiet eyes look off-camera toward the night curtains. Translucent charcoal drapes span the upper frame, catching soft cool indigo glow from distant streetlights. Below, a compact matte steel model rests solidly on the wooden bedside edge opposite layered folds of cream cotton blanket. Gentle cool moonlight meets whisper-soft warm shadows, captured with an intimate low side angle and dreamy shallow depth of field.",
+    "animaCaption": "Lying on her back on the moonlit bed with a model handgun resting safely aside on the nightstand, Sinon keeps one hand over her chest with misty eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "translucent charcoal curtain panels softly diffused by cool streetlight",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "compact matte steel scale model resting securely on bedside table",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "softly wrinkled cream cotton blanket folded along pillow edge",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

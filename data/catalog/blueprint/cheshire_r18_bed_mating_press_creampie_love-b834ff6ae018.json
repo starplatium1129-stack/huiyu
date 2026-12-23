@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "cheshire_r18_bed_mating_press_creampie_love",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1098,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "cheshire_r18_bed_mating_press_creampie_love",
-    "title": "柴郡 · 深夜寝室软毯上的安静依恋",
+    "title": "柴郡 · 指挥官寝室大床半裹半透真丝粉纱睡裙与猫咪撒娇深抚",
     "category": "深层欢愉",
     "characterId": "cheshire_azur",
     "outfitId": "pink_silk_negligee",
     "coverageTags": [
       "intimate_embrace"
     ],
-    "description": "深夜柔光弥漫的卧房大床上，她侧倚在蓬松的纯白软毯间低头轻抚怀中抱枕，暖黄床头灯映出安心柔和的轮廓。",
-    "location": "铺有纯白软毯的宽大卧房床铺中央",
-    "action": "侧卧于蓬松软毯与靠枕间，双手轻抱毛绒软枕，低垂眼眸安静小憩。",
+    "description": "指挥官寝室宽大柔软的纯白大床被褥间，全裸的柴郡身上仅裹着一袭薄如蝉翼的半透明粉白真丝吊带睡裙（sheer negligee）。如晨雾般的透光粉纱若隐若现贴在她极其丰满肉感的白皙娇躯上，饱满宏伟的巨大双峰与粉嫩乳晕呼之欲出。她像只粘人的温顺小猫咪般侧卧蜷缩在松软枕席间，头顶毛茸茸的猫耳发箍软软耷拉。柴郡双手一手托按着自己沉甸甸的玉乳揉抚，另一只小手在薄纱下摆深处缓慢而深情地自我抚弄，甜美小脸红透如熟苹果，眼角泛着感动幸福的泪光，把头埋在松软枕头间满足娇哼——「哈啊……好舒服……只要想着亲爱的……柴郡就觉得自己是世界上最幸福的小猫了喵……！」",
+    "location": "指挥官寝室宽大双人床纯白被褥正中央",
+    "action": "侧卧大床半裹半透粉纱睡裙若隐若现，猫耳轻耷，双手托胸与下身深层自抚，含泪撒娇娇喘",
     "timeOfDay": "深夜",
-    "lighting": "暖杏色床头灯柔和扩散，在褶皱床单与窗帘间投下温柔浅影。",
-    "camera": "竖构图微俯床畔近景，突出白色软毯与静夜暖光层次",
-    "mood": "柔软、安心、带着猫咪般慵懒撒娇的夜意。",
+    "lighting": "床头暖橙壁灯洒在纯白丝绸与半透明粉纱轻裹雪肌上的温馨浪漫光芒",
+    "camera": "from side, medium shot",
+    "mood": "极乐沉沦",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -36,41 +36,28 @@
       "teary_eyes",
       "heavy_blush"
     ],
-    "promptProse": "She lies curled gently on her side amidst fluffy white fleece throws and plump pillows, both arms cradling a soft plush cushion close to her chest while her lowered eyes rest peacefully in quiet slumber. Overhead, tall soft cream bedroom paneling rises calmly into a smooth white ceiling bathed in gentle dim nightlight. Layered shadows drape down the matte headboard wall behind the softly rumpled bedding. Below her knees, deep woven fleece folds overhang the plush bed edge beside a pale wool bedside rug on quiet timber flooring. Warm muted bedside amber contrasts gently with cool moonlit cream tones at a candid vertical angle with shallow depth of field.",
+    "promptProse": "Viewed from the side across a soft white bed lit by a warm orange bedside lamp, Cheshire curls affectionately into the pillows with glistening tears and rosy cheeks. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "lying on side",
-      "curled posture",
-      "hugging pillow",
-      "plush cushion",
-      "eyes lowered",
-      "off-camera gaze",
-      "quiet sleep",
-      "white fleece throw",
-      "plump pillows",
-      "bedroom interior",
-      "late night",
-      "cream wall panel",
-      "white ceiling",
-      "bed edge folds",
-      "wool bedside rug",
-      "timber floor",
-      "warm bedside amber",
-      "cool moonlit cream",
+      "lying",
+      "on side",
+      "curled up",
+      "pillow",
+      "hand on chest",
+      "teary eyes",
+      "heavy blush",
+      "bedroom",
+      "white sheets",
+      "bedside lamp",
+      "warm lighting",
+      "night",
+      "from side",
+      "medium shot",
       "shallow depth of field",
-      "candid portrait",
-      "slightly high angle",
-      "serene comfort",
-      "soft textures",
-      "cozy stillness",
-      "restful mood"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_passionate_love",
@@ -85,42 +72,14 @@
       "masturbation"
     ],
     "nsfwProse": "Wearing only a gossamer pink-and-ivory silk negligee with thin shoulder straps that leaves her breasts and nipples faintly visible through the fabric, she cups her chest with one hand while touching herself beneath the hem with the other.",
-    "animaCaption": "Resting on her side amidst fluffy white throws and plump cushions, she hugs a soft plush pillow gently while her eyes stay softly lowered in quiet rest. Overhead, smooth cream bedroom walls rise toward a dimly lit white ceiling. Along the lower edge, deep fleece blanket folds drape over the bed side above a pale wool rug. Warm night-lamp glow offsets cool moonlit linen tones in a candid vertical frame with shallow depth of field.",
+    "animaCaption": "Curled on her side on the white bedroom sheets with her flushed face buried against the pillow, she cups her chest through a sheer pale-pink silk negligee while sliding her other hand beneath its translucent hem in the warm bedside lamplight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "smooth cream plaster wall meeting a softly lit white bedroom ceiling",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "draped white fleece blanket folds hanging beside the bed corner",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "pale textured wool bedside rug resting on warm timber flooring",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_r18_kitchen_apron_tease",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19139,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "mita_miside_r18_kitchen_apron_tease",
     "characterId": "mita_miside",
-    "title": "深夜厨房的暖灯台畔",
+    "title": "米塔 · 深夜厨房台畔的绯红围裙独处",
     "category": "成人",
-    "action": "斜倚在石材料理台边缘，单手轻扶台沿，垂眸望向散发微弱白雾的热茶壶",
+    "action": "微倚在深夜暖灯厨房料理台边，纤手轻扯松开绯红裸体围裙侧边缎带，绯红脸颊含笑凝视你",
     "location": "橱柜暖光低照的安静午夜公寓开放式厨房",
     "timeOfDay": "深夜",
-    "lighting": "橱柜下方暖黄灯带映亮石材台面与玻璃器皿，后景餐厅区域沉浸在安静冷灰暗影里",
-    "camera": "竖屏略高斜拍抓拍，台面暖灯反光勾勒真实居家夜景",
-    "mood": "柔和、亲切、带有一丝静谧悬念感的深夜厨房独处氛围",
+    "lighting": "橱柜底灯流淌出温润琥珀暖光，柔和描绘白皙裸肩、胸侧弧度与绯红荷叶边织物光泽",
+    "camera": "medium shot, intimate counter-side framing, warm depth of field",
+    "mood": "大胆居家诱惑、甜蜜黏人又让人心跳失控的专属夜宵时光",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_sensual_cg",
     "animaStyleHint": "r18_sensual_cg",
-    "description": "橱柜底灯温暖低照的午夜公寓开放式厨房里，她斜倚在光滑石材料理台旁，偏头低眸望向刚煮沸冒泡的玻璃茶壶与瓷杯。",
+    "description": "午夜的公寓厨房安静得只剩冰箱轻响，橱柜下方的暖黄灯带在料理台面铺出一片柔软光晕。米塔微倚在台边，全身只在白皙肌肤外系着一件绯红白边心形围裙与红色过膝袜。见你推门走进厨房，她唇角扬起又甜又坏的笑意，纤细手指轻轻一拉便松开腰侧缎带，围裙衣襟顺势偏滑露出柔润雪白的胸口弧线，面颊微红地朝你轻声低语——「夜宵已经准备好啦……不过，你最先想品尝的，应该是我吧？」",
     "outfitId": "kitchen_naked_apron",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,35 +37,19 @@
       "r18"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "kitchen",
-      "apartment",
-      "midnight",
-      "night",
-      "leaning on counter",
-      "stone countertop",
-      "hand on counter",
-      "looking down",
-      "looking away",
-      "calm expression",
-      "ceramic teapot",
-      "rising steam",
-      "pendant lamp",
-      "dark cabinets",
-      "under-cabinet light",
-      "spice jars",
-      "matte drawers",
-      "tiled floor",
-      "amber glow",
-      "cool stone",
-      "quiet midnight",
-      "cozy",
-      "modern home",
-      "candid",
+      "quiet midnight apartment kitchen",
+      "clean marble countertop",
+      "leaning back against counter",
+      "pulling apron ribbon loose",
+      "flushed cheeks",
+      "sweet seductive smile",
+      "parted lips",
+      "looking at viewer",
+      "warm under-cabinet amber light",
+      "soft indoor bokeh",
+      "medium shot",
+      "three-quarter view",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
@@ -77,8 +61,8 @@
       "skirt",
       "shirt"
     ],
-    "promptProse": "She leans easily against the cool stone countertop edge, bracing one palm lightly on the polished surface while lowering her calm eyes toward faint wisps of steam curling from a warm kettle. Overhead, minimal matte hanging pendants glow softly amber beneath clean dark upper cabinetry shadowed in quiet midnight stillness. To the left, a ceramic teapot sits beside neatly aligned spice jars bathed gently in warm under-cabinet strip light. Below the overhanging marble slab, smooth matte lower drawers meet dark tiled flooring reflecting subtle pools of gold. Warm amber pendant glow balances cool slate stone reflections in a vertical candid framing with shallow depth of field.",
-    "animaCaption": "She rests calmly sideways along a sleek stone kitchen island, steadying one hand gently on the smooth counter while gazing downward at steam rising from a ceramic teapot. Warm low pendant lamps light matte cabinets softly overhead. Spice jars and mugs gather tidily along the glowing left counter space. Cool slate tiles lie quietly underneath in a cozy vertical midnight scene. Warm amber pendant glow balances cool dark stone reflections along the quiet midnight counter in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Framed in an intimate warm medium shot inside a quiet midnight apartment kitchen, Mita leans gently back against the smooth countertop under amber cabinet lighting, tugging loose the ribbon of her crimson apron as she gazes at the viewer with flushed cheeks and a sweet, bold smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "In a warm midnight kitchen medium shot against the counter, she leans back tugging open the side ties of her red naked apron, letting the fabric slip aside to reveal her bare breasts and bare waist while wearing only crimson thigh-high stockings. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "naked apron",
       "apron pulled aside",
@@ -93,48 +77,11 @@
     "nsfwProse": "Wearing nothing underneath her frilled crimson apron except her red choker and crimson thigh-high stockings, she tugs the side ribbon loose so the apron slips aside, exposing her bare breasts, bare waist, and bare hips in the warm amber kitchen glow.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "minimal matte pendant lamps glowing softly beneath dark cabinets",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "steaming ceramic teapot resting neatly under warm counter light",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "aligned glass spice jars glowing along polished slate backsplash",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "cool tiled kitchen floor catching faint pools of amber light",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

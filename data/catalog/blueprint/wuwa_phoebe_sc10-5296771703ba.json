@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phoebe_sc10",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3310,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "侧蜷坐在洁白亚麻铺就的木床边，双手轻抱一只柔软的亚麻靠枕，低垂眼帘望向床头暖黄的烛焰",
+    "action": "全裸仰躺纯白床单，双手轻按胸口潮红喘息",
     "adult": true,
-    "animaCaption": "She curls peacefully sideways on a humble wooden abbey bed draped in crisp white linen, hugging a soft pillow loosely while gazing quietly downward toward a warm glowing bedside candle. Simple whitewashed stone arches catch gentle amber flickering radiance overhead. Natural linen pillow weave and a steady beeswax candle frame both lower corners calmly. Honeyed golden warmth contrasts cool muted night shadows in a serene vertical composition featuring softly blurred stone depth. Restful quiet stillness wraps tenderly around the simple candlelit room.",
-    "camera": "vertical serene abbey bedchamber angle highlighting simple white linen textures and warm glowing candle flame",
+    "animaCaption": "Lying completely nude on white linen sheets with her golden hair spread across the pillow, she gazes up with teary blue eyes, parted lips, and a deep crimson blush in warm candlelight. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
+    "camera": "中近景，俯视视角",
     "category": "深层欢愉",
     "characterId": "phoebe_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "修道院朴素而温暖的寝室里，厚实的石墙隔绝了海风寒意，矮桌上的小蜡烛与洋甘菊热茶散发着安神香气。",
+    "description": "纯白亚麻床单上，全裸的菲比金发铺散在枕间，颈间金色圣徽随急促呼吸轻晃，她双颊潮红、眼角挂着晶莹泪珠仰望镜头。",
     "id": "wuwa_phoebe_sc10",
-    "lighting": "温和的单一烛火在粗糙石墙与亚麻织物上营造出包裹感极强的光圈",
+    "lighting": "床畔暖金烛火勾勒雪白肌肤柔和光晕",
     "location": "修道院烛光亚麻床榻",
     "mature": true,
-    "mood": "温和、朴素、令人安心的宁静",
+    "mood": "纯真沉沦",
     "negativeTokens": [
       "clothes",
       "censored"
@@ -34,40 +34,33 @@
       "sweat"
     ],
     "outfitId": "candlelight_sanctuary_nude_r18",
-    "promptProse": "She sits curled gently sideways along the border of a white linen wooden abbey bed, cradling a soft plain pillow warmly in both arms while lowering her eyelids serenely toward a glowing bedside candle flame. High above, simple whitewashed arched stone walls catch calm fluttering pools of honeyed golden light. Along the bottom left, natural crisp linen pillow weave shows delicate warm creases tucked neatly inside soft twilight shadows. To the lower right, a slender beeswax candle glows peacefully atop a plain unadorned oak bedside table. Warm amber candlelight balances cool quiet stone blues in a peaceful vertical candid framing with soft shallow depth of field.",
+    "promptProse": "Resting completely nude upon soft white linen sheets in a candlelit chamber, Phoebe spreads her golden hair across the pillow, her bare chest rising and falling with tearful, overwhelmed breath. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "curled sitting",
-      "hugging pillow",
-      "looking down",
-      "calm eyelids",
-      "white linen",
-      "abbey bedroom",
-      "beeswax candle",
+      "long hair",
+      "hair spread out",
+      "necklace",
+      "nude",
+      "completely nude",
+      "bare breasts",
+      "nipples",
+      "lying",
+      "on back",
+      "spread legs",
+      "heavy blush",
+      "teary eyes",
+      "parted lips",
+      "looking at viewer",
+      "bed",
+      "white linen sheets",
       "candlelight",
-      "whitewashed arch",
-      "oak nightstand",
-      "humble room",
-      "simple textures",
-      "warm amber glow",
-      "cool night blue",
-      "peaceful rest",
-      "quiet evening",
-      "serene mood",
-      "vertical composition",
-      "candid angle",
+      "warm lighting",
+      "from above",
+      "medium close-up",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "tender stillness",
-      "natural linen",
-      "gentle flame",
-      "cozy warmth",
-      "soft shadows"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -86,41 +79,13 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "菲比 · 修道院烛光亚麻床榻的安眠夜",
+    "title": "菲比 · 烛光亚麻床榻全裸蜷身轻颤",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "simple whitewashed arched stone abbey wall lit gently by warm candlelight",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "crisp white woven linen pillow hugged lightly in soft evening shadows",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "tiny glowing beeswax bedside candle resting calmly on plain oak",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

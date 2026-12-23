@@ -1,67 +1,51 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_r18_bed_hands",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 584,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "侧倚靠在简朴床铺软枕上，双手轻轻交叠放松，低头注视在微弱床灯下泛暖的掌心。",
+    "action": "侧卧床上脱下最后一只手套，手指贴着大腿内侧，石盾靠在墙边",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖构图略低平视斜角，沿床沿折线向墙角柔和延展",
+    "camera": "medium shot, side view",
     "category": "成人",
     "characterId": "mudrock_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜的罗德岛私人舱室一片安宁，她侧卧在简朴床榻上静静舒展双手，垂眸端详着微暖的掌心，沉重石盾安静靠在墙边。",
+    "description": "温暖的被窝里，侧卧在床铺中央的泥岩握住你伸过去的手，将你的指尖紧紧贴在她雪白柔软的胸口上。她眼神深情而专注——「我的掌心因为常年握锤长满了粗茧……但博士的手掌总是这么温暖细腻。请就这样一直握着我，不要松开。」",
     "id": "mudrock_arknights_r18_bed_hands",
     "kreaStyleHint": "",
-    "lighting": "低矮壁灯倾泻柔和琥珀色暖光，在简朴金属舱壁与厚重石盾上拉出柔和明暗",
-    "location": "私人舱室深夜",
-    "mood": "卸下重担、安心静谧、温柔内敛",
+    "lighting": "dim night light",
+    "location": "罗德岛·泥岩私人舱室",
+    "mood": "笨拙温情",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "wrist_wraps_gloves",
-    "promptProse": "She leans softly sideways against stacked pillows along the modest cabin bunk, resting her hands loosely overlapped together while gazing thoughtfully downward at her palms glowing warmly under the dim bedside lamp. Overhead, brushed matte steel bulkhead panels curve gently beneath a quiet overhead reading strip casting faint cool shadows across the compact room. Along the flanks, an unpretentious wall shelf holds a neat tin mug beside the solid curved edge of a heavy stone shield resting peacefully in the corner. Down at the lower corners, crisp cotton sheets drape lightly across the bunk frame above cool matte cabin deck plates. Warm amber bedside lamplight contrasts softly against cool slate bulkhead shadows, shot vertically from a slightly low candid angle with shallow depth of field.",
+    "promptProse": "Lying on her side, she draws off the last glove with her bare hand while the ungloved fingers rest against her inner thigh; the stone shield stands against the wall. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning sideways",
-      "cabin bunk bed",
-      "hands loosely clasped",
-      "looking at palms",
-      "thoughtful calm gaze",
-      "quiet private cabin",
-      "late night",
-      "matte steel bulkhead",
-      "reading strip light",
-      "dim bedside lamp",
-      "wall shelf mug",
-      "heavy stone shield",
-      "cotton bedsheets",
-      "stacked soft pillows",
-      "cabin deck plates",
-      "warm amber glow",
-      "cool slate shadows",
-      "peaceful solitude",
-      "vertical composition",
-      "slightly low angle",
-      "candid framing",
+      "adult",
+      "nude",
+      "wrist wraps",
+      "on side",
+      "crossed legs",
+      "removing gloves",
+      "inner thigh",
+      "bed",
+      "night",
+      "moonlight",
+      "soft lighting",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "compact cozy room",
-      "soft night lighting",
-      "quiet reflection",
-      "natural grain"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -73,42 +57,15 @@
       "lying_on_side"
     ],
     "timeOfDay": "深夜",
-    "title": "泥岩 · 私人舱室的掌心温热",
-    "animaCaption": "Resting quietly against pillows on a simple cabin bunk late at night, she loosely clasps her hands together gazing gently at her warm palms lit by the dim bedside lamp. Curved matte steel bulkhead panels enclose the peaceful upper space. Below, folded cotton bedsheets frame cool matte deck plates beside the corner of her resting stone shield. Warm amber lamp glow balances chilly slate shadows in a slightly low vertical candid shot with soft misty shadows and shallow depth of field.",
+    "title": "泥岩 · 掌心温热",
+    "animaCaption": "Lying nude on her side on the bed in wrist wraps with legs crossed, she slips off her last glove while her bare fingers rest against her inner thigh. Soft moonlight traces her exposed nipples and the stone shield leaning by the wall. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "curved brushed steel bulkhead panels dimly lit overhead",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "folded cotton bunk bedsheet corner above deck plates",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "heavy carved stone shield resting peacefully against wall",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

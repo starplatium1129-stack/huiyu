@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_r18_b8_01",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1685,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "tachibana_mikari_r18_b8_01",
-    "title": "高层酒店夜灯下的微憩",
+    "title": "橘美花莉 · 漫展后酒店更衣室Cos服主控跨坐",
     "category": "主控骑乘",
     "characterId": "tachibana_mikari",
     "description": "褪下一半的恶魔 Cosplay 战衣。美花莉佩戴着米莉艾拉的紫粉双色长双马尾假发与白色小恶魔角，主动跨坐在你的大腿上。过紧的皮质胸甲半褪露出丰满白腻的双乳，肩头白色饰翼随着动作微微颤动，青梅竹马的眼神满溢着病态的独占欲——「把所有的镜头和视线……全部从那帮2D纸片人身上收回来……看着我！」",
-    "location": "夜色城市灯火朦胧的高层酒店套房客厅",
-    "action": "放松陷坐在宽大柔软的长沙发里，一手搭在靠背软垫，一手轻托下巴，眉眼弯起柔和望向落地窗外。",
+    "location": "漫展酒店套房·散场后",
+    "action": "佩戴紫粉双色双马尾假发与白色小角，跨坐腰间恶魔皮甲半褪溢乳，饰翼微颤主动起伏",
     "timeOfDay": "night",
     "lighting": "warm_cinematic_lighting",
-    "camera": "竖屏略低斜侧抓拍，窗外虚化光海铺底，暖台灯与冷蓝夜色交融，浅景深。",
+    "camera": "low angle, pov, medium shot",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -36,41 +35,28 @@
       "demon_horns",
       "leather_outfit"
     ],
-    "promptProse": "She sinks comfortably into a wide plush fabric suite sofa, resting one arm along the cushioned backrest while propping her chin softly in her palm as she smiles gently out toward panoramic city night lights. High above, towering floor-to-ceiling glass panes reveal a shimmering sea of blurred golden and cobalt skyscrapers glowing across midnight skies. Along the lower left corner, rich velvet sofa upholstery folds smoothly beside a warm brushed-brass end table lamp. At the lower right margin, a dark polished marble coffee table reflects tiny glittering window bokeh beside a silent glass coaster. Warm golden table-lamp glow melts smoothly against cool cobalt urban night hues in a vertical candid angle with luxurious shallow depth of field.",
+    "promptProse": "In the quiet hotel suite after the convention wraps up, Mikari remains in her purple-and-pink Miriella cosplay wig, white costume horns, white shoulder wings, and black thighhighs while peeling her tight leather bodice down below her full bare breasts. Sitting astride her partner's thighs in cowgirl position, she leans forward with possessive intensity and flushed cheeks under warm hotel lamplight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
+      "1girl",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "heavy blush",
+      "intense gaze",
+      "parted lips",
+      "hotel room",
+      "bed",
+      "warm lighting",
+      "night",
+      "from below",
+      "medium shot",
       "shallow depth of field",
-      "hotel suite",
-      "plush sofa",
-      "city skyline",
-      "panoramic window",
-      "cobalt night",
-      "golden bokeh",
-      "brass lamp",
-      "marble table",
-      "glass coaster",
-      "luxury lounge",
-      "relaxed seating",
-      "propped chin",
-      "gentle smile",
-      "off camera gaze",
-      "candid framing",
-      "warm lamp",
-      "cool skyline",
-      "evening calm",
-      "soft bokeh",
-      "metropolitan view",
-      "deep cushions",
-      "quiet luxury",
-      "reflective marble",
-      "poised rest",
-      "sparkling night",
-      "serene mood"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -108,42 +94,14 @@
       "long hair"
     ],
     "identityProseOverride": "Mikari Tachibana from 2.5 Dimensional Seduction, with pink eyes and a purple-and-pink long twintail wig for her Miriella cosplay.",
-    "animaCaption": "Settled comfortably into a deep suite sofa, she props her chin gently on one palm while smiling softly toward distant city bokeh. Tall panoramic glass windows overhead reveal shimmering golden and blue metropolitan skylines. Plush textured sofa cushions curve smoothly near a warm brass lamp on the lower left. Glossy dark marble tabletop reflections mirror tiny sparkling lights at the lower right. Cozy golden lamp warmth offsets deep sapphire urban night in a serene vertical view.",
+    "animaCaption": "Riding astride her partner's lap in the hotel suite with her Miriella cosplay wig, white costume horns, and shoulder wings still in place, Mikari lowers her tight black corset to bare her breasts. Warm hotel lighting glows across her possessive, deeply flushed gaze. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "tall floor-to-ceiling glass window showing blurred golden midnight city skyline",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "plush textured sofa edge glowing beside warm brass table lamp",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "polished dark marble coffee table mirroring sparkling window lights",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

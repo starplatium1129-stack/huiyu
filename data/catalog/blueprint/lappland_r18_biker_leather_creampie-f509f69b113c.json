@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "lappland_r18_biker_leather_creampie",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 680,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "斜坐在停泊的重型机车皮革鞍座上，一手轻搭车把，偏头望向远处公路霓虹",
+    "action": "跨坐机车鞍座皮衣大敞露酥胸与渔网袜，狼尾摇摆，单手握车把另一手在鞍座深抚娇喘",
     "adult": true,
     "adultArtistHint": "@urakata",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "低机位仰拍宽画幅斜角构图，拉出公路尽头纵深与夜空星幕",
+    "camera": "three quarter view, medium shot",
     "category": "深层欢愉",
     "characterId": "lappland_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "午夜寂静荒原公路边，重型机车引擎尚带余温，她斜倚在温热的皮革鞍座上，单手扶着金属车把望向漆黑延伸的远方路灯。",
+    "description": "午夜荒原公路边，刚熄火的重型机车引擎依然散发着阵阵热浪。拉普兰德身上的黑色铆钉机车皮夹克拉链拉开大半，紧身深灰小吊带滑落至腰际，露出欺霜赛雪的饱满双峰与诱人锁骨（cleavage），牛仔超短裤被解开推在胯骨两侧，黑色渔网连裤袜（fishnet stockings）紧紧包裹着结实性感的大腿。她跨坐在发烫微震的机车皮鞍座上，单腿踩在脚踏板，单手搭在镀铬车把手上借力。另一只手探入鞍座缝隙与湿热深处做着大胆的深层律动，蓬松的灰白狼尾在车尾欢快摆动，银发随荒原夜风狂舞，深灰色的双眸泛起迷离又挑逗的浓烈水汽，咬唇发出断续动人的低喘——「怎样……看呆了吗？今晚这辆机车和我……你想先支配哪一个呢……哈啊……！」",
     "id": "lappland_r18_biker_leather_creampie",
     "kreaStyleHint": "r18_sensual_cg",
-    "lighting": "头灯暖白光束与远方公路路标琥珀灯晕映亮铬合金排气管与柏油路面微光",
-    "location": "夜色苍茫且停着重型机车的午夜荒原公路边",
-    "mood": "不羁、冷峻、带着午夜旷野引擎余热的自由气息",
+    "lighting": "公路水银路灯与机车仪表盘冷红荧光交织在光滑皮革与雪肌上的狂野光效",
+    "location": "午夜荒原公路边重型机车发烫鞍座上",
+    "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her studded black biker jacket hangs wide open with her camisole lowered to bare her breasts, while her unbuttoned denim shorts and torn fishnet thighhighs expose her thighs as she masturbates on the saddle.",
     "nsfwTokens": [
@@ -36,39 +36,26 @@
       "masturbation"
     ],
     "outfitId": "casual_leather",
-    "promptProse": "She perches sideways on the warm contoured seat of a heavy parked motorcycle, one hand resting loosely on the chrome handlebar as she looks away down the empty desert highway. The gleaming dark chassis and twin exhaust pipes anchor the center foreground beside a battered metal helmet resting upright on the gravel shoulder. Loose pebbles, a crumpled paper road map, and an empty tin beverage can glint faintly near the kickstand shadow. On the left weathered milepost markers recede along the cracked asphalt lane, on the right sparse scrub brush borders the sandy embankment, and distant mesa silhouettes meet a starry horizon in the background. Harsh amber highway lamps contrast with cool indigo moonlight as wind sweeps faint dust across the headlight beam, captured in a low-angle candid wide shot with cinematic depth of field.",
+    "promptProse": "Astride the warm leather saddle of a parked heavy motorcycle along a deserted midnight highway, Lappland wears her studded black leather jacket unzipped wide and her camisole pushed down to expose her bare breasts above unbuttoned denim shorts and fishnet thighhighs. Planting one booted foot on the peg and gripping the chrome handlebar with one hand, she reaches into her open shorts with the other to masturbate, biting her lip with a wild, flushed gaze as night wind whips her hair and tail. Cold mercury streetlamps clash with the red glow of the instrument cluster across leather and skin. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "perching sideways",
-      "looking away",
-      "off-camera gaze",
-      "heavy motorcycle",
-      "chrome handlebar",
-      "exhaust pipes",
-      "metal helmet",
-      "gravel shoulder",
-      "cracked asphalt",
-      "desert highway",
-      "paper road map",
-      "tin can",
-      "scattered pebbles",
-      "kickstand shadow",
-      "milepost marker",
-      "desert scrub brush",
-      "distant mesas",
-      "starry night sky",
-      "headlight beam",
-      "amber roadside lamp",
-      "cool indigo moonlight",
-      "windblown dust",
-      "midnight wasteland",
-      "low-angle wide shot",
-      "three-quarter view",
-      "candid framing",
-      "depth of field",
-      "cinematic grit",
+      "straddling",
+      "motorcycle",
+      "hand on handlebar",
+      "biting lip",
+      "heavy blush",
+      "looking at viewer",
+      "road",
+      "streetlight",
+      "red light",
+      "wind",
+      "night",
+      "three quarter view",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "motorcycle",
@@ -86,43 +73,15 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "荒原公路的午夜机车鞍座",
-    "animaCaption": "She perches sideways on a parked motorcycle seat, resting one hand on the chrome handlebar while looking down the empty midnight highway. Polished dark bodywork and twin exhaust pipes dominate the midground next to a scuffed metal helmet placed on the gravel. Scattered pebbles, a folded paper map, and an empty tin can catch faint light near the kickstand. Cracked asphalt and mileposts recede on the left, dry desert brush sits on the right, and dark mesa silhouettes span the starry background. Amber roadside lamps contrast with cool moonlight as wind blows dust through the headlight cone, shot from a low-angle wide perspective.",
+    "title": "拉普兰德 · 机车鞍座皮革短夹克拉链大开露渔网袜与鞍座深抚",
+    "animaCaption": "Straddling the parked motorcycle saddle with her studded biker jacket open over her bare breasts and denim shorts unbuttoned over fishnet thighhighs, Lappland grips the handlebar while masturbating with her other hand. Streetlamp glow and red instrument lights trace her flushed, biting-lip tease. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.84,
-      0.66
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "a scuffed metal motorcycle helmet resting on the gravel shoulder",
-        "bbox": [
-          0.54,
-          0.01,
-          0.84,
-          0.32
-        ]
-      },
-      {
-        "caption": "chrome front wheel",
-        "bbox": [
-          0.22,
-          0.01,
-          0.52,
-          0.32
-        ]
-      },
-      {
-        "caption": "dry desert scrub brush beside a weathered roadside milepost",
-        "bbox": [
-          0.54,
-          0.68,
-          0.84,
-          0.99
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

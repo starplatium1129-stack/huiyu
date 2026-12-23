@@ -1,67 +1,57 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_shower_steam_nude",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 775,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "rossy_arknights_r18_shower_steam_nude",
     "characterId": "rossy_arknights",
-    "title": "洛茜 · 淋浴室水汽与温水",
-    "description": "夜晚工坊淋浴隔间内水汽氤氲，温水自金属喷头倾泻而下，她扶墙微微蹲身，闭目感受水流带来的松弛。",
+    "title": "洛茜 · 淋浴室水汽纯真娇躯",
+    "description": "工坊狭窄淋浴隔间内喷头倾泻温水，水珠滑过娇嫩粉红肌肤与可爱元气曲线，仰首甩开发丝，纯洁如初生小兽。",
     "category": "成人",
     "location": "工程兵团公共淋浴间隔断",
-    "action": "侧身轻靠在湿润的瓷砖隔墙旁，微微弯腰蹲坐于矮石凳上，一手轻触滴水龙头，垂眸看着水珠沿瓷砖滑落。",
-    "mood": "安静、松弛、蒸腾着夜色暖意的独处时刻",
-    "lighting": "顶灯透过厚重白雾形成暖黄光晕，与瓷砖上反射的冷蓝微光交错",
+    "action": "工坊狭窄淋浴隔间内喷头倾泻温水，水珠滑过娇嫩粉红肌肤与可爱元气曲线",
+    "mood": "纯真欢快",
+    "lighting": "淋浴间暖光灯透过水汽漫射",
     "timeOfDay": "夜晚",
-    "camera": "稍高的三分之二侧面竖屏构图，雾气柔化前景景深。",
+    "camera": "intimate slightly low three-quarter angle inside the narrow steamy workshop shower stall as warm spray beads down her wet skin under diffused warm ceiling light, full body, depth of field",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "shower_(place)",
+      "standing",
       "water_stream",
       "steam",
       "full_nude",
       "bare_skin",
-      "soapy"
+      "soapy",
+      "depth_of_field"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "shower room",
-      "steam",
-      "mist",
-      "tiled wall",
-      "stone bench",
-      "crouching",
-      "sitting",
-      "touching faucet",
-      "dripping water",
-      "looking down",
-      "quiet",
-      "relaxed",
-      "frosted glass",
-      "chrome faucet",
+      "nude",
+      "standing",
+      "head back",
+      "shower",
       "water droplets",
-      "wet surface",
-      "cool slate",
-      "warm steam",
-      "soft light",
-      "high angle",
-      "candid",
+      "wet hair",
+      "steam",
+      "rubbing soap",
+      "warm diffused light",
+      "slightly low angle",
+      "three-quarter view",
+      "full body",
+      "depth of field",
       "shallow depth of field",
-      "indoors",
-      "dim lighting",
-      "tranquil"
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She rests slightly crouched upon a low stone bench leaning sideways against damp tiled partition walls, reaching one hand to touch a dripping chrome faucet while watching water droplets slide downward. High above the quiet stall, thick pale clouds of rising steam soften frosted glass panels illuminated weakly from overhead. Near the lower left edge, the wet grey stone bench glistens cleanly with scattered droplets catching faint metallic reflections. Beside the lower right corner, a brushed chrome wall faucet drips clear water beads onto pale ceramic floor tiles. Cool tiled slate tones soften under warm misty bath bulbs in a slightly elevated vertical candid perspective with gentle shallow depth of field.",
+    "promptProse": "Framed from an intimate slightly low three-quarter perspective inside a narrow engineering-dorm shower stall at night, adult Rossi stands completely nude beneath the warm pouring showerhead, tilting her head back to toss her wet hair as soapy water droplets glide over her flushed skin through dense glowing steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
-    "coverageTags": [],
+    "coverageTags": [
+      "special_nsfw"
+    ],
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "",
@@ -71,42 +61,25 @@
       "nipples",
       "pussy"
     ],
-    "nsfwProse": "",
-    "animaCaption": "She perches quietly on a low stone bench inside a steamy tiled shower stall, gently touching a dripping chrome faucet while watching water slide down the wall. Overhead, rising mist softens the frosted partition glass in dim light. Below, the damp grey bench sits opposite glistening droplets beneath the brushed metal fixture. Cool wet slate tones soften beneath warm foggy ceiling glow in a vertical candid angle with shallow depth of field. Rising vapor softens the hard edges around her, creating a hushed and restorative pause.",
+    "nsfwProse": "Standing fully nude in the warm shower stream with soapy water and glistening droplets tracing her bare breasts, pink nipples, slender waist, and smooth pussy.",
+    "animaCaption": "Framed from an intimate slightly low three-quarter angle inside the narrow engineering-dorm shower stall at night, adult Rossi stands nude beneath the warm showerhead, tilting her head back with wet hair and rubbing soap across her collarbone as water droplets glide over her flushed skin through glowing steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "clouded shower partition frosted thickly with rising steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "low smooth grey stone bench wet with droplets",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "brushed chrome wall faucet dripping clear water beads",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "platinum_private_boudoir_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3109,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "platinum_private_boudoir_allure",
     "characterId": "platinum_arknights",
     "outfitId": "ivory_floral_lingerie",
-    "title": "白金 · 柔绒帷帐间的静夜微声",
+    "title": "白金 · 丝绒被褥间的心跳距离",
     "category": "深层欢愉",
-    "description": "子夜寂静的深闺被褥间，她半倚层叠软枕侧过脸庞，指尖轻抚床沿雕花木纹，望向窗口漏入的一线银白月光。",
-    "location": "层叠软枕与深色木雕围绕的静谧主卧",
-    "action": "半倚于蓬松软枕之间，手指轻触身旁叠好的软毯边角，目光沉静地望向远方窗棂月色",
+    "description": "【私密寝居·夜色正浓】月光如水穿过半掩的窗扉，与床头暖灯交汇。白金轻倚在靠枕上，纯白蕾丝与如雪银发交融，青蓝眼眸中泛着温润的水光。她微微倾身，呼吸温热可触，等待着仅属于两人的漫长夜晚。",
+    "location": "主卧深闺被褥之间",
+    "action": "半倚软枕微启双唇近身倾诉",
     "timeOfDay": "子夜时分",
-    "lighting": "窗外冷银月色轻洒床尾，床侧暗灯泛起温柔微黄，形成强烈冷暖张力",
-    "camera": "竖屏微低斜侧抓拍，透过前景雕花床柱虚化营造深邃私密空间感",
-    "mood": "深邃、典雅、静谧、微凉",
+    "lighting": "清冷窗月与床畔温润壁灯冷暖交融",
+    "camera": "pov, close-up",
+    "mood": "情动动人",
     "sceneTags": [
       "reclining",
       "on bed",
@@ -29,42 +29,29 @@
       "parted lips",
       "intimate"
     ],
-    "promptProse": "She leans halfway back among fluffy pillows, brushing her fingertips gently along the folded corner of a soft throw while turning a tranquil gaze toward moonlit window lattices. Above her, tall carved walnut bedposts rise beneath softly billowing drapery framing quiet nocturnal shadow. At the lower left, a neatly folded woven blanket catches delicate silver ridges across the edge of crisp bedding. At the lower right, dark paneled timber cabinetry absorbs faint diffused moonlight radiating gently across the hushed suite. Cool silver moonbeams meet muted warm interior shadows in a serene vertical candid perspective with shallow depth of field.",
-    "animaCaption": "She reclines calmly amid stacked soft pillows in a shadowed classical bedroom, lightly touching a folded blanket corner while gazing serenely toward pale moonlight along distant window frames. Tall carved dark walnut bedposts rise gracefully into softly draped canopy fabric high overhead. A soft folded throw anchors bottom left beside quiet paneled timber walls on the right. Cool pale moonlight balances restrained nocturnal warmth in a hushed vertical candid angle with shallow depth of field.",
+    "promptProse": "In a quiet midnight bedroom, Platinum reclines against soft pillows and leans forward toward the viewer with a gentle blush and parted lips. Dressed in a pure white floral lace lingerie set with delicate ribbon bows and sheer lace thigh-high stockings, she glows where silver window moonlight meets the warm bedside wall lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
+    "animaCaption": "Reclining against plush pillows in white floral lace lingerie and sheer thigh-high stockings, she leans close toward the viewer with flushed cheeks and softly parted lips. Cool window moonlight blends with warm bedside lamplight across the sheets. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "reclining",
-      "resting",
-      "touching blanket",
-      "looking away",
-      "serene",
-      "calm",
-      "indoor",
+      "leaning forward",
+      "on bed",
+      "pillows",
+      "sheets",
+      "blush",
+      "parted lips",
+      "looking at viewer",
       "bedroom",
-      "night",
+      "window",
       "moonlight",
-      "carved bedpost",
-      "walnut wood",
-      "draped curtains",
-      "fluffy pillows",
-      "woven throw",
-      "paneled wall",
-      "quiet mood",
-      "silver glow",
-      "cool blue",
-      "warm shadow",
-      "elegant",
-      "nocturnal",
-      "peaceful",
+      "warm wall lamp",
+      "pov",
+      "close-up",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R18",
     "coverageTags": [
@@ -83,39 +70,11 @@
     ],
     "nsfwProse": "She wears a pure white floral lace lingerie set with a sheer mesh bralette, delicate ribbon bows, and matching white lace thigh-high stockings.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "carved dark walnut bedpost finials beneath moonlit draped curtains",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a neatly folded plush woven throw resting along the soft mattress",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "tall paneled dark wood bedroom walls bathed faintly in pale silver light",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

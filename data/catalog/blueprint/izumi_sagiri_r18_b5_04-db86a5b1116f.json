@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_r18_b5_04",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1536,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "izumi_sagiri_r18_b5_04",
-    "title": "和泉纱雾 · 壁橱深处抱枕自持的安静独处",
+    "title": "和泉纱雾 · 壁橱深处抱枕自持的哭腔宣泄",
     "category": "私密自持",
     "characterId": "izumi_sagiri",
     "description": "躲在最安心的小壁橱里。纱雾整个人抱紧了画有正宗小说的抱枕，光着下身仰躺在柔软的备用被褥上。手指在湿成一片的私处急速抽弄，泪水止不住地从蓝眼睛里涌出来——「笨蛋哥哥……为什么就是不懂成年女性子的心思……哈啊……哥哥……正宗哥哥……」",
-    "location": "午夜微光透入的卧室宽大壁橱软垫角落",
-    "action": "安静蜷卧在柔软被褥铺就的壁橱深处，双臂环抱松软大抱枕，闭眼倾听夜色中的细微声响",
+    "location": "纱雾房间大壁橱·午夜",
+    "action": "仰卧壁橱被褥抱紧抱枕自抚，双腿微屈大开，眼角泪崩哭腔娇喘",
     "timeOfDay": "night",
     "lighting": "liquid_reflection_lighting",
-    "camera": "竖屏微低俯侧视角，透过半掩木门柔和虚化前景边缘",
+    "camera": "high angle, from above, intimate medium shot",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "closet",
@@ -29,41 +29,32 @@
       "from_above",
       "medium_shot"
     ],
-    "promptProse": "She curls quietly across soft bedding inside a deep closet alcove, hugging a plump pillow close to her chest with eyes gently closed in stillness. Overhead, a cedar storage shelf supports neat linen boxes tucked beneath the shadowed upper wall. At the lower corners, a plush corner cushion sits beside a smoothly rumpled cotton futon lining the narrow wooden floor. Soft slivers of pale night light slip between slightly ajar closet doors, tracing delicate highlights across the inner timber paneling. Cool midnight blue spill balances warm interior shadows in a hushed vertical candid perspective with shallow depth of field.",
+    "promptProse": "Captured from an intimate high angle above the secluded closet futon piled with soft blankets, unclothed adult Sagiri lies on her back with bent, parted knees and teary flushed cheeks. One arm hugs a body pillow tightly against her bare chest while her other hand rests between her thighs in quiet, breathless release. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "curled up",
-      "lying",
-      "eyes closed",
-      "hugging pillow",
-      "pillow",
-      "futon",
-      "bedding",
+      "adult",
       "closet",
-      "alcove",
-      "indoor",
-      "bedroom",
-      "night",
-      "midnight",
-      "wooden paneling",
-      "cedar shelf",
-      "linen box",
-      "cozy",
-      "quiet mood",
-      "serene",
-      "soft light",
-      "dim lighting",
-      "blue light",
-      "warm shadow",
+      "futon",
+      "dakimakura",
+      "hugging pillow",
+      "topless",
+      "bottomless",
+      "on back",
+      "spread legs",
+      "masturbation",
+      "tears",
+      "hand between legs",
+      "bent knees",
+      "blankets",
+      "soft lighting",
+      "high angle",
+      "from above",
+      "medium shot",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -78,41 +69,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She lies curled inside a cozy cushioned closet nook, embracing a large soft pillow tightly while keeping her eyes closed in quiet solitude. A cedar shelf loaded with linen storage boxes spans the shadowed upper recess. Below her, a quilted floor futon and an extra soft cushion fill the confined timber alcove lit faintly through cracked doors. Subtle cool moonlight merges with warm dim room tones from a gentle vertical candid angle with shallow depth of field.",
+    "animaCaption": "Viewed from an intimate high angle inside the softly lit closet futon, unclothed adult Sagiri lies back among spare blankets with bare breasts and spread knees, clinging to a body pillow with one arm while her tear-flushed face trembles as her other hand touches between her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "a smooth cedar closet ceiling shelf holding folded linen boxes",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a plush striped throw pillow nestled against a quilted corner",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "a softly rumpled cotton futon mat lining the alcove floor",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

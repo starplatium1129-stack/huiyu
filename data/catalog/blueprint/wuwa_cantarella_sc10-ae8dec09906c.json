@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc10",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3410,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "侧倚在浅蓝色花瓣水池的弧形石沿旁，一手轻点水面泛起细微涟漪，望向玻璃穹顶外清澈的月色",
+    "action": "全裸仰靠花瓣浴池边缘，双臂舒展水珠滑落胸口",
     "adult": true,
-    "animaCaption": "She rests against the curved white rim of a mirror-still indoor pool, touching the warm water while looking upward and away toward the glass dome. Shell-shaped candleholders, a glass essence flask on brass, and a folded linen cloth sit on the stone steps. Pale violet petals float on the ripples beside tiny beads of moisture and wax drips on the ledge. Sea-green tiled columns curve along the left, misty glass doors line the right, and a vaulted dome fills the background. Silver moonlight meets warm candle glow as water ripples spread in a slightly elevated three-quarter wide shot.",
-    "camera": "微俯拍广角斜视构图，充分展现水镜倒影与穹顶结构",
+    "animaCaption": "Reclining completely nude against the marble rim of a steaming bath scattered with violet petals, her wet hair floats around her bare breasts as she gazes up with flushed cheeks and parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "camera": "中近景，水面斜俯视视角",
     "category": "深层欢愉",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "空旷典雅的浴殿宛如水镜，圆形天窗倾泻下清冷月华，水面上漂浮着淡紫花瓣，四周摆放着贝壳造型的烛台。",
+    "description": "飘满紫罗兰与白玫瑰花瓣的大理石香氛浴殿内，全裸的坎特蕾拉仰靠在池壁软枕上，湿润紫发散开在水面，双峰浮出温热花汤。",
     "id": "wuwa_cantarella_sc10",
-    "lighting": "月光穿透玻璃穹顶照亮整片水镜，与水面零星烛光形成静谧冷暖对比",
-    "location": "翡萨烈月光珍珠水镜浴殿",
+    "lighting": "拱顶月光倾泻在水面与香薰烛火暖辉",
+    "location": "翡萨烈月光珍珠浴殿",
     "mature": true,
-    "mood": "空灵、清澈、充满梦幻般的宁静",
+    "mood": "慵懒极乐",
     "negativeTokens": [
       "swimsuit",
       "towel",
@@ -33,37 +33,33 @@
       "explicit"
     ],
     "outfitId": "pearl_bath_sanctum_nude_r18",
-    "promptProse": "She reclines gracefully along the curved white stone rim of a mirror-still indoor bath, trailing one fingertip lightly across the warm water while gazing upward and away toward the open oculus above. Grouped along the stepped stone deck stand pearl-tinted shell candleholders, a clear glass essence flask on a brass saucer, and a folded linen cloth on a low bench. Pale violet petals drifting on the ripples, tiny condensation beads on the marble steps, and faint waxy drips on the stone edge ground the ethereal space. Tiled columns curve left, glass doors open to a terrace right, and a pale dome rises behind. Silver moonlight pours down against pinpoint amber candle flames as concentric ripples expand slowly, framed from a slightly elevated three-quarter wide shot.",
+    "promptProse": "Floating completely unclothed in a steaming marble bath strewn with lavender and white rose petals, Cantarella leans her head back against the rim, glistening water droplets clinging to her full bare breasts. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "reclining at pool edge",
-      "touching water",
-      "looking upward",
-      "looking away",
-      "off-camera gaze",
-      "indoor mirror pool",
-      "warm water",
-      "concentric ripples",
-      "violet petals",
-      "shell candleholders",
-      "glass flask",
-      "brass saucer",
-      "folded linen cloth",
-      "alabaster bench",
-      "marble steps",
-      "tiled columns",
-      "arched glass doors",
-      "glass dome",
-      "silver moonlight",
-      "amber candlelight",
-      "water reflections",
-      "condensation beads",
-      "coastal terrace",
-      "slightly elevated three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "ethereal light"
+      "very long hair",
+      "wet hair",
+      "mole under eye",
+      "large breasts",
+      "nude",
+      "completely nude",
+      "wet skin",
+      "bare breasts",
+      "nipples",
+      "lying back in bath",
+      "flower petals",
+      "steam",
+      "heavy blush",
+      "parted lips",
+      "looking at viewer",
+      "marble bathhouse",
+      "candlelight",
+      "moonlight",
+      "from above",
+      "medium close-up",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -83,41 +79,13 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "坎特蕾拉 · 月光珍珠水镜浴殿的静谧倒影",
+    "title": "坎特蕾拉 · 月光珍珠水镜浴殿全裸仰卧花瓣浴池",
     "mossCharacterBox": [
-      0.16,
-      0.27,
-      0.85,
-      0.67
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "shell candleholders",
-        "bbox": [
-          0.52,
-          0.69,
-          0.85,
-          0.99
-        ]
-      },
-      {
-        "caption": "alabaster bench with folded linen cloth",
-        "bbox": [
-          0.52,
-          0.01,
-          0.85,
-          0.25
-        ]
-      },
-      {
-        "caption": "mirror pool surface with drifting violet petals",
-        "bbox": [
-          0.87,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

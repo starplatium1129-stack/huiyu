@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_r18_bed_pov_surrender",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 493,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "aisha_greyrat_r18_bed_pov_surrender",
-    "title": "爱夏 · 锦衾夜半的静谧倚靠",
+    "title": "爱夏·锦衾微醺献媚",
     "outfitId": "nsfw_nude",
-    "action": "半卧在蓬松被褥间轻拉柔软薄被边缘，侧过脸庞安静望向床畔烛台",
-    "location": "古典宅邸主卧宽大木柱床铺",
+    "action": "主观视角仰卧在凌乱的白色丝绸大床上，修长双腿大开呈M字姿态，完全展露润泽私密处，胸脯剧烈起伏，眼眸含泪羞怯承迎",
+    "location": "宅邸主卧丝绸大床",
     "timeOfDay": "深夜",
-    "lighting": "低照度暖黄烛光自床头柜漫开，深木色床帷阴影深沉温和",
-    "mood": "温存、恬静、微醺柔和的深夜氛围",
-    "camera": "竖构图微低侧拍，收拢高耸木柱帷帐、蓬松枕被与床畔烛光暖影",
+    "lighting": "床头罩壁灯投射的浓郁暖金聚光与床单阴影",
+    "mood": "极度娇羞、奉献与情欲交织",
+    "camera": "full-body shot, first-person view from above",
     "category": "成人",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "adult_only",
       "pov",
@@ -31,41 +31,26 @@
       "night",
       "lamp"
     ],
-    "description": "深夜的主卧安静柔和，她侧身倚靠在蓬松的白色羽绒枕间，视线偏转望向床边晃动的烛影，指尖轻拢被角。",
-    "promptProse": "She reclines half-propped among plush bed pillows with one hand resting softly along the folded edge of a light quilt, turning her face peacefully toward flickering candlelight beside the bed. High above, carved mahogany canopy posts and sweeping sheer bed drapery frame the nocturnal chamber in graceful vertical height. Dark wood wainscoting and quiet shadowed corners envelop both sides, softened by delicate golden halos drifting outward from the bedside flame. Along the bottom foreground, embroidered cream pillow folds meet a gleaming brass candlestick perched securely on a dark walnut nightstand. Warm dancing candlelight balances cool midnight indigo shadows in a candid vertical perspective rendered with shallow depth of field.",
+    "description": "深夜卧房的主卧大床上，第一人称主观视角（POV）俯视着卸下所有防线的爱夏。她全裸仰卧在微乱的象牙白真丝床单上，修长丰润的双腿顺应着视线大大敞开呈诱人的M字曲膝姿态，毫无遮掩地将晶莹润泽的花径幽谷全然奉献在明亮视线下。饱满高耸的雪峰随急促喘息剧烈起伏，粉嫩乳尖挺立颤动。她满面红霞、泪眼汪汪地仰视着镜头，双手紧紧抓着两侧的褶皱床单，唇瓣微启，低吟溢出。",
+    "promptProse": "She lies on the bed gripping the sheets with both hands and looking up toward the viewer, her knees raised and apart. Warm bedside light falls across the ivory sheets, leaving the canopy in shadow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "classic bedroom",
-      "four-poster bed",
-      "late night",
-      "reclining",
-      "plush pillows",
-      "hand on quilt",
-      "off-camera gaze",
-      "side profile",
-      "mahogany canopy",
-      "draped linen",
-      "brass candlestick",
-      "flickering candle",
-      "embroidered pillow",
-      "walnut nightstand",
-      "dark wainscoting",
-      "warm candlelight",
-      "cool indigo shadows",
-      "quiet rest",
-      "serene expression",
+      "bedroom",
+      "canopy bed",
+      "ivory silk sheets",
+      "nude",
+      "lying",
+      "on back",
+      "knees up",
+      "spread legs",
+      "night",
+      "lying on back",
+      "grabbing sheets",
+      "looking up",
+      "looking at viewer",
+      "bedside lamp",
       "shallow depth of field",
-      "candid vertical",
-      "soft bokeh",
-      "intimate warmth",
-      "classic manor",
-      "rich wood grain",
-      "gentle glow",
-      "peaceful night",
-      "warm-cool contrast",
-      "cinematic interior"
+      "blurred background",
+      "photo background"
     ],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -81,41 +66,14 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "A peaceful vertical portrait captures her reclining softly against plush pillows inside a classic four-poster bed, one hand resting along the edge of a light quilt. Her head turns calmly off-camera toward the gentle warmth of a bedside candlestick. Above, carved mahogany canopy rails and airy draped linen rise into shadowed ceiling height. Soft embroidered cream pillows and glowing brass candlelight anchor the lower plane under rich warm-cool nocturnal contrast and shallow depth of field.",
+    "animaCaption": "Lying on her back with her knees raised, her hands grip the sheets while she looks up toward the viewer. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "carved dark mahogany canopy bed frame draped with airy linen",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "fluffed embroidered cream pillow indented beneath warm candlelight",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "brass bedside candlestick casting gentle flickering amber glow",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

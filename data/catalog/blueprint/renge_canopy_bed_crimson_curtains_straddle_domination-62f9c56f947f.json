@@ -1,59 +1,45 @@
 {
   "kind": "blueprint",
   "id": "renge_canopy_bed_crimson_curtains_straddle_domination",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2361,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "renge_canopy_bed_crimson_curtains_straddle_domination",
     "characterId": "renge_mangekyou",
     "outfitId": "crimson_chiffon_babydoll",
-    "title": "莲华 · 猩红床幔里的优雅静坐",
+    "title": "莲华 · 猩红床幔里的颠倒众生",
     "category": "私密温存",
     "description": "垂挂着重重猩红纱幔的闺房深处，薄如蝉翼的睡裙早已遮掩不住凝脂般的肌肤。莲华反客为主地跨坐上来，双手按住对方的胸口，在炽热的占有中仰头吐出带着颤音的娇吟。",
-    "recommendedSize": "1536x960",
-    "location": "悬挂厚重猩红天鹅绒床幔的典雅暗调卧室",
-    "action": "侧坐在雕花四柱床柔软锦缎被面上，一手轻托垂落的金色流苏床幔，微扬下颌柔和偏望烛火方向",
+    "recommendedSize": "832x1216",
+    "location": "luxurious dark bedroom surrounded by heavy crimson velvet bed drapes and tassels",
+    "action": "反客为主地跨坐上来，双手按住对方的胸口，在炽热的占有中仰头吐出带着颤音的娇吟",
     "timeOfDay": "night",
     "lighting": "flickering beeswax candles casting deep scarlet shadows through translucent canopy gauze",
-    "camera": "低机位宽幅横构图，人物偏左，右侧展开厚重猩红床幔与摇曳暖金烛光",
+    "camera": "close-up, eye level",
     "mood": "柔媚与端庄",
-    "promptProse": "Seated gracefully sideways atop the plush brocade mattress, she gathers a hanging golden tassel gently in one hand while resting her other palm firmly on the bedsheet, glancing calmly sideways toward the flickering candlelight. Heavy pleated crimson velvet drapes sweep richly down around tall dark carved mahogany bedposts. A brass candelabra glows softly upon the far right console table casting warm dancing highlights. Deep moody indigo shadows gather softly behind antique wall paneling in serene nocturnal calm. Warm crimson and gold candlelight contrasts cleanly with cool deep violet room shadows in a candid wide frame with shallow depth of field.",
+    "promptProse": "Surrounded by layered scarlet canopy drapes on a dim boudoir bed, Renge sits astride her partner with both hands braced against his chest and tilts her head back in warm candlelight. Shadows from the curtains frame her arched neck and intense, flushed expression. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "horizontal composition",
-      "wide shot",
-      "candid",
-      "sitting",
+      "1boy",
+      "hetero",
+      "straddling",
+      "hands on chest",
+      "arched back",
+      "head back",
+      "biting lip",
       "canopy bed",
-      "crimson curtain",
-      "velvet drape",
-      "golden tassel",
-      "mahogany",
-      "brocade",
-      "candelabra",
+      "red curtains",
       "candlelight",
-      "bedroom",
-      "luxury",
-      "night",
-      "dim lighting",
-      "indoor",
-      "warm gold",
-      "cool violet",
-      "looking away",
-      "gentle smile",
-      "poised",
-      "elegant",
-      "rich texture",
-      "moody",
-      "depth of field",
+      "warm lighting",
+      "close-up",
+      "shallow depth of field",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated serenely sideways on rich brocade sheets inside a dark carved canopy bed, she cradles a drooping golden curtain tassel lightly in one hand while steadying herself on the mattress, gazing softly sideways toward the warm light. Lush crimson velvet drapes cascade down tall mahogany posts framing the dim luxury bedroom. Flickering brass candlelight bathes textured wall panels in rich amber glow. Warm crimson gold highlights balance cool dark violet shadows in a candid wide horizontal view with shallow depth of field.",
+    "animaCaption": "Straddling her partner's lap amid heavy crimson canopy curtains, she presses both palms against his chest and arches back with flushed cheeks and bitten lip as her sheer crimson lace babydoll slips loose over her bare breasts in the candlelight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -72,39 +58,13 @@
     ],
     "nsfwProse": "Her translucent crimson chiffon babydoll trimmed with black lace is slipped off her shoulders and transparent over her body, leaving her bare breasts exposed as she rides in a cowgirl position.",
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "a glowing brass candelabra",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "a carved dark mahogany bedpost",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "a pleated crimson velvet valance",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

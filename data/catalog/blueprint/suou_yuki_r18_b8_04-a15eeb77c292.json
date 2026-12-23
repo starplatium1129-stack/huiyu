@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_r18_b8_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 803,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "蜷坐柔软被褥间抱着软枕微微别脸，目光望向窗台琉璃瓶。",
+    "action": "仰卧被褥深嗅白衬衫手探腿心自抚，双腿大开失神高潮，眼角带泪动情喘息",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏略高斜侧抓拍，舒展呈现柔软床铺与精致室内陈设，浅景深。",
+    "camera": "cowboy shot, high angle",
     "category": "私密自持",
     "characterId": "suou_yuki",
     "coverageTags": [
@@ -17,50 +17,35 @@
       "self_control",
       "special_nsfw"
     ],
-    "description": "深夜微凉的精致闺房里，她蜷坐在厚实柔软的米白被褥中央，抱紧怀里叠得整齐的柔软织物，耳根泛红微微别过脸望向窗台静立的琉璃瓶。",
+    "description": "把政近换洗下来的成年礼服白衬衫紧紧抱在怀里。有希完全赤裸下半身躺在羽绒被中，鼻尖深吸着衬衫领口的肥皂香气，手指在湿成一片的私处急速抽送，双腿剧烈颤抖——「政近君的衬衫……政近君的味道……哈啊……好想要哥哥……全部填满我……」",
     "id": "suou_yuki_r18_b8_04",
     "kreaStyleHint": "",
-    "lighting": "床头暖金壁灯映照米白床品与深胡桃木墙板，窗外透出清浅夜蓝",
-    "location": "深夜微光柔和的精致少女卧房大床中央",
-    "mood": "静谧、含蓄、带着一丝小秘密的柔和夜意",
+    "lighting": "silver_moonlight",
+    "location": "有希闺房大床·深夜",
+    "mood": "独处沉沦与情绪释放",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "undressed_state",
-    "promptProse": "She sits curled lightly amid lofty ruffled cotton bedding, cradling a plush bolster cushion softly while turning her face sideways toward a tinted glass bottle gleaming dimly along the window ledge. High above, pale cream wall molding encircles delicate framed floral prints lit faintly by hushed midnight ambient glow. Along the lower left corner, softly layered ivory blanket folds drape smoothly across the upholstered bed corner. At the lower right edge, a slender iridescent glass bottle sits beside a tiny brass trinket tray catching stray silver light. Warm faint bedside glow softens cool twilight blue window shadows in a vertical candid angle with tender shallow depth of field.",
+    "promptProse": "Yuki holds her brother's discarded shirt to her face while touching herself beneath the silk sheets on her canopy bed. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
+      "adult",
+      "bottomless",
+      "on back",
+      "holding shirt",
+      "smelling clothes",
+      "masturbation",
+      "tears",
+      "canopy bed",
+      "silk sheets",
+      "moonlight",
+      "cowboy shot",
+      "shirt against face",
       "shallow depth of field",
-      "quiet bedroom",
-      "soft bedding",
-      "plush cushion",
-      "glass bottle",
-      "brass tray",
-      "cream molding",
-      "framed print",
-      "midnight glow",
-      "ivory blanket",
-      "window ledge",
-      "curled posture",
-      "hugging pillow",
-      "side glance",
-      "candid framing",
-      "amber shadow",
-      "cool moonlight",
-      "refined room",
-      "soft bokeh",
-      "intimate rest",
-      "gentle mood",
-      "soft folds",
-      "still evening",
-      "delicate glass",
-      "calm solitude",
-      "tender warmth",
-      "peaceful night"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",
@@ -76,42 +61,15 @@
       "bare_breasts"
     ],
     "timeOfDay": "night",
-    "title": "闺房深处的微光小憩",
-    "animaCaption": "Curled softly among thick pleated blankets, she hugs a plump cushion while turning her eyes quietly toward a glowing glass bottle. Delicate cream wall paneling overhead frames muted shadows inside the tranquil late-night bedroom. Plush layered bedding folds spill gracefully across the lower left corner of the bed. A tinted glass bottle gleams delicately beside a small brass tray at the lower right. Warm dim lamplight offsets cool moonlight drifting past curtains in a gentle vertical shot.",
+    "title": "周防有希 · 偷藏哥哥衬衫床褥深处的深情自持",
+    "animaCaption": "She holds the discarded shirt against her face above the silk sheets. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "delicate cream wall molding illuminated by hushed midnight room glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "thick pleated ivory cotton bedding folds draped cleanly across bed",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "iridescent tinted glass bottle standing beside small brass dish",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

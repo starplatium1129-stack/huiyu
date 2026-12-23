@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "kaoruko_nsfw_bakery_attic_straddle",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1513,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kaoruko_nsfw_bakery_attic_straddle",
-    "title": "和栗薰子 · 甜品店阁楼的晨光草莓",
+    "title": "和栗薰子 · 甜品店阁楼的晨光主控跨坐",
     "category": "主控骑乘",
     "characterId": "waguri_kaoruko",
     "description": "空气中飘散着新烤面包与黄油香气。小吃货薰子套着淡黄色开襟开衫，跨坐在你的腰间。平日里甜美可人的千金小姐此刻满脸通红，把一粒草莓轻轻含在你唇边，娇小丰满的身体主动起伏——「凛太郎做蛋糕的手艺那么好……那、那要不要尝尝……比蛋糕还要甜的东西呢？」",
-    "location": "晨光洒满的蛋糕店二楼木质阁楼",
-    "action": "屈膝坐在阁楼斜窗下的柔软坐垫上，双手稳托一盘鲜红草莓，侧脸微笑望向窗外初升晨曦",
+    "location": "和栗家蛋糕店二楼阁楼·清晨",
+    "action": "跨坐腰间针织衫半敞溢乳，含草莓喂吻，黑紫长发轻拂娇羞动情起伏",
     "timeOfDay": "morning",
     "lighting": "柔和暖光与唯美阴影交错",
-    "camera": "平视偏低宽画幅取景，尘埃光柱虚化，浅景深",
+    "camera": "low angle, pov, cowboy shot",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "attic",
@@ -26,44 +26,29 @@
       "low_angle",
       "morning"
     ],
-    "promptProse": "She sits cozy on a thick knitted floor cushion beneath the sloped timber eaves of a quiet attic nook, holding a small white ceramic plate of fresh red strawberries carefully in both hands while smiling sideways toward warm dawn panes. Slanted diagonal sunbeams sweep across pale pine floorboards, stacked cardboard recipe boxes, and small potted mint herbs. Exposed cedar rafters frame angled dormer skylights revealing crisp pale cerulean sky drifting overhead. In the quiet shaded corner, antique brass cake stands gleam faintly beneath soft cream linen cloths. Honey-gold morning sunlight contrasts gently with cool pale blue attic shadows in a candid wide horizontal view with shallow depth of field.",
+    "promptProse": "In the cozy sunlit attic above the family bakery in the morning, Kaoruko wears her oversized pale-yellow knit cardigan unbuttoned over her bare breasts and ivory thighhighs as she sits astride her partner's lap. Leaning close with deeply flushed cheeks while rocking gently in cowgirl position, she holds a ripe red strawberry tenderly at his lips in warm golden morning light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwProse": "Her oversized pale-yellow chunky knit cardigan hangs open over her bare breasts and nipples while she wears ivory thighhighs and rides astride her partner's lap.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "horizontal composition",
-      "wide shot",
-      "eye level",
-      "sitting",
-      "on cushion",
-      "holding plate",
-      "both hands",
-      "looking away",
-      "gentle smile",
-      "side profile",
-      "wooden attic",
-      "sloped eaves",
-      "strawberry plate",
-      "fresh berries",
-      "pine floor",
-      "recipe box",
-      "mint herb",
-      "cedar rafter",
-      "dormer skylight",
-      "cake stand",
-      "linen cloth",
-      "cerulean sky",
-      "sunbeams",
-      "morning light",
-      "warm cool contrast",
-      "cozy nook",
-      "candid",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "leaning forward",
+      "strawberry",
+      "heavy blush",
+      "parted lips",
+      "attic",
+      "morning",
+      "sunlight",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -84,41 +69,13 @@
       "sex"
     ],
     "compositionIntent": "group",
-    "animaCaption": "Seated warmly on a thick floor cushion under sloped attic beams, she cradles a small ceramic dish of bright red strawberries carefully in both hands and smiles softly toward sunlit dormer windows. Bright morning beams glow across pine floorboards beside stacked recipe boxes and small potted herbs. A crisp pale cerulean sky shines brightly above angled wooden rafters framing the quiet cozy nook. Warm amber morning light offsets soft cool corner shadows in a wide candid composition with shallow depth of field.",
+    "animaCaption": "Riding astride her partner's lap in the sunlit bakery attic with her pale-yellow knit cardigan parted over her bare breasts, Kaoruko leans close with a deep blush to offer a fresh strawberry to his lips. Warm morning sunlight fills the quiet wooden loft. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "ceramic strawberry plate",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "potted mint herb",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "angled dormer skylight",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

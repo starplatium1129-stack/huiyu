@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_r18_b7_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 308,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "chloe_von_einzbern_r18_b7_04",
-    "title": "克洛伊 · 城堡天鹅绒床畔的夜歇",
+    "title": "克洛伊 · 城堡天鹅绒床铺上的极乐补魔独奏",
     "category": "私密自持",
     "characterId": "chloe_von_einzbern",
-    "description": "深夜温暖的古堡客房内，她斜靠在深色天鹅绒大床的软枕堆里，指尖轻搭在床畔的雕花木栏上，目光微抬望向高窗外的冷蓝月色。",
-    "location": "燃着壁炉与银色烛台的古堡天鹅绒客房",
-    "action": "斜靠大床软枕堆间安静休憩，目光侧望高窗夜月。",
+    "description": "魔力消耗殆尽后的强烈渴求。小黑赤裸地躺在红色天鹅绒大床上，褐色的双腿高高抬起折向胸口。两根手指疯狂在暴洪般的爱液中抽插，嘴里发出断断续续的娇媚啼鸣——「哈啊……好想要……好想要士郎的全部……快点来吻我……」",
+    "location": "爱因兹贝伦城堡客房·深夜",
+    "action": "仰卧天鹅绒大床双腿架起手指抽送，褐肤浅粉长发汗湿，失神高潮娇啼",
     "timeOfDay": "night",
-    "lighting": "暖金烛火在酒红天鹅绒褶皱间起伏，与高窗漏下的银白月光相映",
-    "camera": "竖构图微俯床畔近景，凸显天鹅绒枕堆与高窗月影纵深",
-    "mood": "慵懒、华贵、带着深夜静谧的微热",
+    "lighting": "天鹅绒床榻暖黄台灯与月夜幽香",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,41 +30,25 @@
       "pink_hair",
       "completely_nude"
     ],
-    "promptProse": "She reclines peacefully against a generous mound of plush velvet pillows across the wide castle bed, letting her hands rest effortlessly on the embroidered throw while her quiet gaze drifts sideways toward cool silver moonlight at the high gothic window. Overhead, deep carved oak beams cross shadowed stone ceiling coffers touched faintly by distant hearth warmth. Tall velvet canopy drapery descends softly down the rear stone wall out of focus. Below the overhanging mattress base, polished dark walnut floorboards catch faint silver gleams beside a low silver bedside table edge holding a dormant glass goblet. Cool silver moonbeams contrast harmoniously with warm deep burgundy velvet shadows at a candid vertical angle with shallow depth of field.",
+    "promptProse": "Adult Chloe lies across scarlet velvet with one hand between her legs. Moonlight from the Gothic window crosses the bedding. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "reclining on bed",
-      "velvet pillows",
-      "relaxed posture",
-      "looking sideways",
-      "off-camera gaze",
-      "gothic window",
-      "moonlight night",
-      "castle bedroom",
-      "oak ceiling beams",
-      "stone coffers",
-      "velvet drapery",
-      "embroidered throw",
-      "walnut floor",
-      "silver bedside table",
-      "glass goblet",
-      "cool silver moonbeam",
-      "warm burgundy shadow",
+      "lying on bed",
+      "spread legs",
+      "heavy blush",
+      "drooling",
+      "fingering",
+      "red velvet sheets",
+      "warm bedside lamp",
+      "soft ambient lighting",
+      "pillows",
+      "romantic atmosphere",
+      "rim light",
       "shallow depth of field",
-      "candid portrait",
-      "slightly high angle",
-      "quiet luxury",
-      "peaceful rest",
-      "historic mood",
-      "rich drapery",
-      "soft contrast"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -77,41 +61,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Resting peacefully among plush velvet pillows on a wide castle bed, she keeps her hands relaxed atop the coverlet while glancing calmly toward moonlight through the tall gothic window. Above, dark carved oak beams cross shadowed ceiling stone. Near the bottom floor, polished walnut planks border a low ornate table edge with a glass goblet. Cool window moonlight balances warm velvet shadows through candid vertical portrait framing and softly blurred background depth with delicate tonal contrast.",
+    "animaCaption": "Soft bedside lamplight warms the plush velvet mattress as she succumbs to sweet mana-deprived ecstasy. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "dark carved oak ceiling beams crossing shadowed stone castle coffers",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "ornate low silver side table corner resting on dark walnut floorboards",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "empty crystal glass goblet resting steadily on the bedside table corner",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

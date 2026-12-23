@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "alice_r18_mating_press_thermal_heat_squirt",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1810,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "alice_r18_mating_press_thermal_heat_squirt",
-    "title": "爱丽丝 · 粉色微光静室夜憩",
+    "title": "爱丽丝 · 恒温过载折叠按压的滚烫潮吹",
     "category": "极乐沉沦",
     "characterId": "alice_nikke",
     "outfitId": "nsfw_nude",
     "adult": true,
-    "description": "深夜柔和粉色微光流转的私人卧室内，她安静蜷靠在松软靠垫与暖灯床畔，垂眸轻看玻璃灯罩中的温润光影。",
-    "location": "深夜粉色微光流转的静谧卧室",
-    "action": "蜷坐在松软靠垫旁轻倚床畔，低头凝望暖色夜灯与茶杯热气",
+    "description": "被梦幻粉色小夜灯笼罩的卧室大床上，完全赤裸的爱丽丝被指挥官将双腿高高对折压向胸口（折叠传教士位）。妮姬机体内部的高热让她的雪白肌肤泛着滚烫灼人的诱人绯红，沉甸甸的饱满巨乳被大腿紧紧挤压变形，粉嫩充血的乳头微颤。指挥官粗大的肉棒一记重顶直贯最深处的宫房，极度滚烫而紧缩的粉嫩花径仿佛要将肉棒熔化一般。在快感过载的瞬间，爱丽丝湛蓝的大眼睛失焦泛起白雾泪水，张大嘴无声喘息，娇嫩的花穴深处骤然剧烈痉挛喷射出大量滚烫清澈的高潮潮吹爱液，将两人交合的腹部与床单彻底淋透。",
+    "location": "夜深人静、童话粉色微光流转的极温私人卧室",
+    "action": "双腿被折叠压向胸口深顶承受撞击，浑身滚烫通红，在绝顶潮吹中失神呜咽尖叫",
     "timeOfDay": "深夜",
-    "lighting": "温润粉橘氛围灯晕染白墙，与窗外深邃午夜蓝形成梦幻对比",
-    "camera": "竖构图低角度侧拍，串连柔粉夜光壁面、蓬松靠垫与床畔温茶热雾",
-    "mood": "梦幻温馨",
-    "recommendedSize": "1024x1536",
+    "lighting": "床头梦幻粉紫色童话小夜灯与两人汗津津肌肤上的湿滑反光",
+    "camera": "close-up, upper body, from above",
+    "mood": "极度融化",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "sensual",
       "character_featured"
@@ -43,40 +43,26 @@
       "blue_eyes"
     ],
     "promptTokens": [
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "quiet bedroom",
-      "late night",
-      "curled seated",
-      "leaning on bed",
-      "plush cushions",
-      "downcast gaze",
-      "off-camera gaze",
-      "ambient pink glow",
-      "ceiling molding",
-      "ceramic teacup",
-      "warm steam",
-      "nightstand",
-      "cool lavender shadows",
-      "drawn curtains",
-      "serene rest",
-      "soft atmosphere",
-      "blush nightlight",
-      "intimate calm",
-      "cozy textures",
+      "1girl",
+      "solo",
+      "lying",
+      "on back",
+      "pillow",
+      "bed",
+      "nude",
+      "sweat",
+      "tears",
+      "heavy blush",
+      "parted lips",
+      "pink lighting",
+      "from above",
+      "upper body",
+      "close-up",
       "shallow depth of field",
-      "candid vertical",
-      "soft bokeh",
-      "muted night",
-      "warm-cool contrast",
-      "peaceful silence",
-      "soft highlights",
-      "warm tea",
-      "nocturnal mood",
-      "cinematic indoor"
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She sits curled comfortably beside plush cushions leaning gently against the side of the bed, her lowered gaze resting serenely on a glowing night lamp and curling ribbons of warm tea steam. Overhead, soft rose-tinted ambient glow washes peacefully across smooth matte ceiling molding inside the hushed nighttime room. Subtle lavender shadows and softly drawn curtains enclose both sides without disturbing the quiet midnight stillness. Along the bottom margin, thick cream cushion folds sit neatly opposite a small ceramic teacup steaming gently atop a low nightstand. Warm blush nightlight balances cool lavender shadows in a candid vertical perspective rendered with shallow depth of field.",
+    "promptProse": "Seen closely from above across the pink-lit bed pillows, Alice lies on her back with flushed cheeks, glistening sweat, and misty tear-bright eyes gazing upward. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [
       "1boy",
       "lower body",
@@ -90,42 +76,14 @@
       "collarbone"
     ],
     "nsfwProse": "Framed cleanly from the chest up on soft pink-lit bedding, bare shoulders and collarbone glow under warm lamplight.",
-    "animaCaption": "A serene late-night vertical portrait shows her curled softly against plump cushions beside a quiet bed, gazing thoughtfully downward. Soft rose ambient light glows peacefully across the room while faint steam rises from a warm ceramic teacup nearby. Cool lavender nocturnal shadows soften both quiet edges along neatly drawn curtains beside the silent bed. Overstuffed cream cushions and delicate curling tea steam atop the low nightstand anchor the lower plane in soft blush lighting and creamy shallow focus.",
+    "animaCaption": "Framed closely from above on the soft pink-lit bed pillows, nude Alice lies on her back flushed and damp with sweat, looking up with misty eyes and parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "soft blush ambient glow diffusing cleanly across matte ceiling molding",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "overstuffed cream cushion resting firmly against padded bed framing",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "round ceramic teacup radiating faint wisps of warm steam",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

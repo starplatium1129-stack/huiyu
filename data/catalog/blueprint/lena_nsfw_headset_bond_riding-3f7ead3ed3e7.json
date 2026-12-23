@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lena_nsfw_headset_bond_riding",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1364,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "静坐于微凉床褥上微微前倾，双手轻搭膝头，目光静静望向窗边微蓝晨曦与桌旁通讯器",
+    "action": "独自跨坐床褥，身体前倾，双手撑在自己的膝头",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖屏静谧寝室俯侧抓拍，突出高窗微蓝晨光与浅景深层次",
+    "camera": "from below, cowboy shot",
     "category": "主控骑乘",
     "characterId": "vladilena_milize",
     "coverageTags": [
@@ -21,45 +21,31 @@
     "id": "lena_nsfw_headset_bond_riding",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "耳机幽蓝辉光与窗外微明星光勾勒汗珠轮廓",
-    "location": "天色将亮未亮的简洁军官寝室床铺",
+    "location": "军官寝室床上",
     "mood": "深情主控、痴缠沉溺",
     "negativeTokens": [],
     "nsfwProse": "Completely unclothed apart from white thigh-high stockings fastened to delicate garter straps, her bare breasts and hips are softly outlined in the cool blue light.",
     "outfitId": "white_stockings_headset",
-    "promptProse": "She sits upright near the edge of the cool neatly made bed, leaning slightly forward with both hands resting calmly near her lap as her quiet gaze turns toward the pale dawn glow beside the window. High above, tall pale curtains catch the first slate-blue shimmer of daybreak entering the quiet room. Along the uncluttered plaster walls, minimal architectural lines reinforce the hushed pre-dawn stillness. Below along the room perimeter, a matte desk console rests beside the dark oak floor edge and a small metal desk clock. Cool twilight blues fade gently toward faint warm indoor reflections in a restrained vertical candid composition with delicate shallow depth of field.",
+    "promptProse": "Seen from a low angle in a quiet officer's bedroom before dawn, Lena leans forward astride the rumpled bedsheets with both hands steadying on her knees as faint starlight meets the pale blue glow at her collar. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "sitting",
-      "bed edge",
+      "straddling",
+      "hands on knees",
       "leaning forward",
-      "looking away",
-      "calm mood",
-      "pre-dawn",
-      "bedroom",
-      "minimalist interior",
-      "tall window",
+      "headset",
       "blue light",
-      "pale curtain",
-      "plaster wall",
-      "desk console",
-      "analog clock",
-      "dark wood floor",
-      "quiet morning",
-      "cool tones",
-      "soft light",
+      "heavy blush",
+      "parted lips",
+      "bedroom",
+      "bed",
+      "starlight",
+      "night",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "soft bokeh",
-      "serene expression",
-      "candid framing",
-      "hushed atmosphere",
-      "subtle shadows",
-      "clean lines"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -74,7 +60,7 @@
       "sweat"
     ],
     "timeOfDay": "黎明前",
-    "title": "芙拉蒂蕾娜 · 黎明寝室的静默连结",
+    "title": "芙拉蒂蕾娜 · 同调状态下的主控跨坐骑乘",
     "nsfwTokens": [
       "nude",
       "white thighhighs",
@@ -83,40 +69,22 @@
       "pussy",
       "bare thighs"
     ],
-    "animaCaption": "She sits still on the edge of a cool bed just before sunrise, resting her hands calmly as she looks thoughtfully toward the growing blue light at the tall window. Above her, pale minimalist curtains frame the quiet early sky against clean matte walls. Down below near the dark wood floor stand a compact communications console and a quiet analog desk clock. Cool pre-dawn tones soften the austere room in a poised vertical candid view with gentle shallow depth of field.",
+    "animaCaption": "Holding a solitary straddling pose atop her predawn quarters bed with both palms braced on her knees, she wears only white thigh-high stockings, garter straps, and her neck-worn Para-RAID glowing soft blue against the window starlight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall dawn bedroom window",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "compact matte communications console",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "small round analog clock",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
     ]

@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "mita_miside_r18_steamy_bath_glass",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19140,
   "createdAt": "2026-12-20T05:36:44.128094600+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "mita_miside_r18_steamy_bath_glass",
     "characterId": "mita_miside",
-    "title": "雾气浴室的暖灯瓷沿",
+    "title": "米塔 · 雾气浴室暖灯下的湿发回眸",
     "category": "水光湿身",
-    "action": "安静坐在温润的白色瓷砖浴池边缘，单手轻触微凉水面，视线望向水雾弥漫的玻璃门",
-    "location": "暖灯朦胧且弥漫细腻白雾的私密瓷砖公寓浴室",
+    "action": "在氤氲热气萦绕的暖灯浴池边赤身坐于池沿，任湿润深蓝长发轻贴裸背，绯红双颊回眸望向你",
+    "location": "暖灯朦胧、弥漫细腻白雾的私密瓷砖公寓浴室",
     "timeOfDay": "夜晚",
-    "lighting": "顶部防雾暖黄壁灯穿透轻柔白雾，在湿润釉面瓷砖与水珠玻璃上晕开温润高光",
-    "camera": "竖屏微俯斜角抓拍，细腻白雾与瓷砖水光营造静谧层次",
-    "mood": "朦胧、温暖、彻底放松而静谧的夜晚沐浴时光",
+    "lighting": "磨砂壁灯暖光穿透薄雾洒落水珠与润泽肌肤，形成如珍珠般柔和通透的湿光高光",
+    "camera": "medium shot, over shoulder back view turning toward camera, steamy dreamy depth of field",
+    "mood": "卸下所有防备后的温润柔情、水汽氤氲的唯美私密独处",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
-    "description": "暖灯朦胧且白雾氤氲的私密瓷砖公寓浴室内，她安静坐在温润浴池沿边，目光轻偏望向凝满水珠的磨砂玻璃隔断。",
+    "description": "私密浴室里氤氲着温润绵密的白色水汽，磨砂壁灯将柔和暖光铺洒在瓷砖与荡漾的浴池水面。卸下全部束缚的米塔静静坐在温热浴池边缘，被水汽打湿的深蓝长发不再束成双马尾，而是柔顺披散轻贴在微红的雪白肩背之间。细密晶莹的水珠沿着锁骨与腰际滑落，听到脚步声的她缓缓回过眸来，雾气里那双湿润发亮的宝石蓝眼眸褪去了所有锋芒，只剩满心依赖与柔声邀请——「水温刚刚好……要过来帮我擦一擦背吗？」",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,35 +37,21 @@
       "r18"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "bathroom",
-      "apartment",
-      "steam",
-      "mist",
-      "night",
-      "sitting",
-      "tub rim",
-      "touching water",
-      "looking away",
-      "quiet expression",
-      "frosted glass door",
-      "white subway tiles",
-      "condensation",
-      "recessed light",
-      "warm haze",
-      "bathwater",
-      "water ripples",
-      "pump bottles",
-      "porcelain reflection",
-      "amber mist",
-      "cool white tile",
-      "serene",
-      "cozy",
-      "candid",
+      "private tiled apartment bathroom",
+      "steaming warm bath tub",
+      "soft rising bath steam",
+      "sitting on tub edge",
+      "looking back over shoulder",
+      "looking at viewer",
+      "wet dark blue hair clinging to shoulders",
+      "glistening water droplets on skin",
+      "soft rosy blush",
+      "gentle tender expression",
+      "frosted warm bathroom sconce light",
+      "pearlescent wet skin highlights",
+      "medium shot",
+      "dreamy shallow depth of field",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
@@ -78,8 +64,8 @@
       "twintails",
       "hairband"
     ],
-    "promptProse": "She sits quietly upon the smooth white tiled tub rim, dipping her fingertips gently into calm lukewarm water while directing a quiet gaze sideways toward the fogged glass partition. Overhead, soft recessed ceiling fixtures diffuse gently into warm golden haze curling through thick clouds of drifting bath mist. Glossy ivory subway tiles line the hushed chamber catching tiny luminous beads of condensed evening vapor. Below her wrist, serene bathwater ripples softly beside minimalist pump bottles resting neatly along the dry tile ledge. Soft amber mist balances cool porcelain reflections in a vertical candid framing with shallow depth of field.",
-    "animaCaption": "She rests poised along the tiled edge of a peaceful apartment tub, brushing calm water gently with one hand while looking off toward a steamy frosted glass door. Soft overhead light diffuses warmly through dense white bath vapor above. Crisp porcelain tiles and neat pump bottles border the calm shimmering water below. Quiet hazy tones fill this tranquil vertical indoor scene. Soft amber hazy lighting balances cool porcelain tile reflections inside the misty bathroom in a serene vertical candid framing with shallow depth of field.",
+    "promptProse": "Composed as an intimate, luminous medium shot inside a steam-filled tiled apartment bathroom at night, Mita sits gracefully along the edge of the steaming tub looking back over her bare shoulder toward the viewer, her wet dark-blue hair clinging softly against her flushed skin as pearlescent droplets glisten in warm frosted sconce light. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
+    "animaCaption": "In a luminous steamy bathroom medium shot, she sits completely nude along the steaming tub edge looking back over her bare shoulder with wet loose dark-blue hair, glistening water droplets, and a tender flushed smile in warm frosted light. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "nsfwTokens": [
       "completely nude",
       "nude",
@@ -96,39 +82,11 @@
     "nsfwProse": "Completely unclothed along the edge of the warm steaming bath, her bare back, bare shoulders, side breast curve, and bare hips glisten with fine water droplets as soft translucent steam drifts gently through the warm bathroom light.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "soft recessed ceiling light glowing gently through thick steam",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "calm shimmering bathwater rippling quietly beneath tiled ledge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "minimalist ceramic pump bottles resting neatly along damp tile",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

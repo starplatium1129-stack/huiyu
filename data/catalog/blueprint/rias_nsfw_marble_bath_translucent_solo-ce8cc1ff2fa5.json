@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "rias_nsfw_marble_bath_translucent_solo",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1288,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "rias_nsfw_marble_bath_translucent_solo",
-    "title": "莉雅丝 · 玫瑰大理石浴池的水光私语",
+    "title": "莉雅丝 · 玫瑰浴池的水光湿身私语",
     "category": "水光私语",
     "characterId": "rias_gremory",
     "description": "洒满深红玫瑰花瓣的大理石温泉浴池中，温热的白雾弥漫升腾。莉雅丝仅穿着极薄的半透明深红真丝薄纱晨袍斜靠在池壁边，浸水的丝绸紧紧吸附在她饱满胸脯与大腿曲线上，透出粉嫩诱人的肌肤肉色。她眼眸含羞，单手在清澈的水波下悄然探入腿心，因羞耻与愉悦而娇喘微微——「水温刚刚好……但不知为什么，被你看着，身体反而变得更烫了呢……」",
-    "location": "洒满新鲜花瓣的奢华大理石私密浴室",
-    "action": "优雅斜倚在浮满深红花瓣的温热大理石浴池边缘，指尖轻拨涟漪凝望烛光浅笑",
+    "location": "洒满新鲜玫瑰花瓣的奢华大理石私密浴室",
+    "action": "斜靠在浴池边缘，湿透的半透明薄纱紧贴娇躯，单手在水波下自抚，咬唇娇羞喘息",
     "timeOfDay": "深夜沐浴",
     "lighting": "水波荡漾的金色水下射灯与朦胧水汽",
-    "camera": "柔和低角度竖屏抓拍，暖烛微光与氤氲水汽交织，浅景深",
+    "camera": "cowboy shot, side view",
     "mood": "唯美水光",
     "sceneTags": [
       "onsen",
@@ -30,41 +30,29 @@
       "heavy_blush",
       "sensual_solo"
     ],
-    "promptProse": "She reclines gracefully inside the warm marble bath brushing floating crimson flower petals lightly across shimmering ripples while smiling softly toward flickering candlelight. High overhead, soaring veined white marble columns disappear gradually behind fragrant curling bath steam bathed in soft amber radiance. At the lower left corner, a gilded brass candelabrum radiates golden halos across smooth damp stone steps. Across the lower right foreground, vivid deep crimson petals float serenely upon glowing translucent warm turquoise ripples. Rich warm candlelight pairs luxuriously with cool misty stone tones in an alluring vertical capture with shallow depth of field.",
+    "promptProse": "Adult Rias reclines against the marble bath ledge in her soaked robe, sliding one hand between her thighs beneath the rose-strewn water. Golden underwater spotlights shine through the rippling water and rising steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bathing",
-      "marble bath",
+      "red robe",
+      "wet clothes",
+      "see-through",
+      "hand between legs",
       "bathtub",
-      "smiling",
-      "looking away",
-      "touching water",
-      "flower petals",
-      "crimson petals",
+      "rose petals",
       "steam",
-      "candles",
-      "candelabrum",
-      "candlelight",
-      "marble columns",
-      "luxury",
-      "bathroom",
-      "water ripples",
-      "night",
-      "indoor",
-      "warm glow",
-      "cool mist",
-      "serene",
-      "elegant",
+      "silk robe",
+      "reclining",
+      "heavy blush",
+      "biting lip",
+      "water reflection",
+      "spotlight",
+      "cowboy shot",
+      "side view",
       "shallow depth of field",
-      "cinematic lighting",
-      "candid",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "crimson_silk_bath_robe",
     "coverageTags": [
       "nsfw",
@@ -78,41 +66,24 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She lounges serenely against smooth marble rim tracing floating crimson petals across shimmering warm bathwater with gentle smile. Tall veined marble pillars rise gracefully through billowing steam overhead. Glowing golden candles brighten damp steps at lower left while scattered deep red petals drift across lower right ripples. Warm amber flame shimmer enriches cool misted stone in a regal vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
+    "animaCaption": "She rests against the marble ledge above water scattered with rose petals. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "soaring veined white marble columns veiled in glowing warm steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "gilded brass candelabrum burning warmly beside damp stone ledge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "vivid crimson flower petals floating gently across rippling bathwater",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

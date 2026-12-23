@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuria_r18_hotel_bed_mating_press_creampie",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1209,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yuria_r18_hotel_bed_mating_press_creampie",
-    "title": "春寺由梨亚 · 深夜酒店套房的枕畔静憩",
+    "title": "春寺由梨亚 · 豪华套房半透真丝薄纱睡袍与卸下心防的深层自抚",
     "category": "深层欢愉",
     "characterId": "harudera_yuria",
     "outfitId": "black_silk_negligee",
@@ -15,11 +15,11 @@
       "intimate_embrace"
     ],
     "description": "高星级酒店套房宽大奢华的大床被褥中，彻底卸下了眼镜与所有心防的由梨亚，身上仅着一袭薄如蝉翼的半透明深黑真丝蕾丝情趣睡袍。轻薄如烟的黑纱若隐若现地勾勒出她极其丰腴雪白的成熟胴体，饱满高耸的酥胸与深邃乳沟在透光薄纱下呼之欲出。她侧卧在纯白丝绸枕席间，蜂蜜金色的大波浪秀发倾泻铺散，修长匀称的美腿温柔蜷曲，一只手透过薄纱托抚着发烫成熟的乳肉，另一只手在薄纱下摆深处缓慢而深情地自我抚慰。摘下眼镜后的容颜显得极其清秀纯真，眼角泛起安心感动的晶莹泪花，把脸颊深埋在枕间满足低语——「终于……可以在你面前卸下所有防备……好温暖……」",
-    "location": "深夜柔和壁灯映照的高层酒店套房大床枕畔",
-    "action": "侧卧在蓬松的白色羽绒枕旁，双手轻拢一只温热的陶瓷花茶杯底座稳稳置在床沿木托盘上，微垂眼帘望向窗外远景",
+    "location": "高星级酒店套房宽大奢华的大床洁白被褥正中",
+    "action": "摘掉眼镜侧卧在大床上，半透明真丝睡袍若隐若现，指尖探入薄纱深处自我抚慰，咬唇含泪娇喘",
     "timeOfDay": "深夜",
     "lighting": "床头暖橙壁灯洒在纯白丝绸与半透黑纱轻裹雪肌上的温馨浪漫光芒",
-    "camera": "竖构图平视近中取景，侧方柔和暖灯勾勒轮廓，背景轻度虚化",
+    "camera": "from side, medium shot",
     "mood": "极乐沉沦",
     "sceneTags": [
       "hotel_suite",
@@ -34,43 +34,30 @@
       "glasses_removed",
       "teary_eyes"
     ],
-    "promptProse": "She reclines sideways against plump white pillows, cradling the base of a warm ceramic teacup resting steadily on a wooden bed tray as her calm gaze drifts off-camera toward the side wall. Behind her rests an upholstered headboard paneled in muted slate fabric, framed by smooth matte plaster that catches soft ambient shadows. Across the broad foreground surface lie neatly folded linen sheets with subtle woven creases beside a low polished walnut nightstand. Overhead hangs a minimalist recessed ceiling cove casting an even, restful glow across the suite's quiet geometry. Warm golden bedside lamplight contrasts gently with cool midnight blue dusk entering along the tall drapery, captured in candid framing with shallow depth of field.",
+    "promptProse": "Viewed from the side across a wide hotel bed bathed in warm orange wall-lamp glow, Yuria lies curled on white silk sheets with her glasses removed and tearful relief warming her flushed cheeks. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "reclining",
+      "lying",
       "on side",
-      "pillow",
-      "teacup",
-      "wooden tray",
-      "looking away",
-      "off-camera gaze",
-      "calm expression",
-      "hotel suite",
-      "headboard",
-      "nightstand",
-      "bedding",
-      "indoor",
+      "curled up",
+      "hand on chest",
+      "teary eyes",
+      "heavy blush",
+      "hotel room",
+      "bed",
+      "white sheets",
+      "wall lamp",
+      "warm lighting",
       "night",
-      "warm lamplight",
-      "cool blue shadows",
-      "lighting contrast",
-      "soft shadows",
-      "candid",
-      "minimalist interior",
-      "plaster wall",
-      "linen texture",
-      "quiet mood",
+      "from side",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition",
-      "1girl",
-      "solo",
-      "resting"
+      "photo background"
     ],
     "negativeTokens": [
       "glasses worn"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_passionate_love",
@@ -85,42 +72,14 @@
       "masturbation"
     ],
     "nsfwProse": "Wearing only a whisper-thin sheer black silk negligee trimmed in fine lace that reveals her breasts and curves underneath, she rests one hand against her chest and touches herself beneath the hem with the other.",
-    "animaCaption": "Resting sideways against plump white pillows, she holds the base of a warm ceramic teacup seated steadily on a wooden bed tray while gazing softly off-camera. The quiet hotel suite features a slate-upholstered headboard, smooth matte plaster walls, and crisp layered bedding spread neatly across the mattress. A recessed ceiling cove casts an understated ambient glow over the room's clean lines. Warm bedside lamplight meets cool midnight blue shadows drifting from the curtained window, photographed candidly with a shallow depth of field.",
+    "animaCaption": "Curled on her side across white silk hotel sheets without her glasses, she cups one breast through a sheer black lace negligee while slipping her other hand beneath the translucent hem, her tearful face pressed into the pillow under warm lamplight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "a minimalist recessed ceiling cove light panel",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a polished walnut bedside table lamp",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "a sleek ceramic carafe resting on a tray",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

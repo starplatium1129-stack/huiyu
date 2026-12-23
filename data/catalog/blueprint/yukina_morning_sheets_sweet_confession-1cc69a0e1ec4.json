@@ -1,56 +1,48 @@
 {
   "kind": "blueprint",
   "id": "yukina_morning_sheets_sweet_confession",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2195,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yukina_morning_sheets_sweet_confession",
     "characterId": "himeragi_yukina",
     "outfitId": "pure_white_cotton_camisole",
-    "title": "姬柊雪菜 · 晨光白被单里的温柔初醒",
+    "title": "姬柊雪菜 · 晨光被单的永恒监视誓言",
     "category": "私密温存",
-    "description": "清晨初醒的卧室宁静清透，淡金色阳光穿过白纱帘在浅木地板上铺开，空气中隐约浮动着细微的尘埃光点。",
-    "recommendedSize": "1536x960",
+    "description": "初升的清晨薄光漫过纱帘，柔和洒在凌乱松软的白亚麻被单上。雪菜侧卧在枕畔，柔顺的黑发如缎般散落。她眼角含着幸福的动情泪光，单手轻按在心口，对视着身旁苏醒的前辈，唇边绽放出极尽温柔又郑重的誓言微笑。",
+    "recommendedSize": "1152x1536",
     "location": "晨光微明的卧室双人床榻",
-    "action": "侧卧在蓬松的纯白棉质枕畔，一手轻抚柔软的被角，微转眼眸望向百叶窗缝隙间洒落的温暖晨光",
+    "action": "侧卧白被单枕畔单手轻抚心口，眼含泪光温柔微笑对视",
     "timeOfDay": "清晨初醒",
-    "lighting": "柔和明亮的清晨自然光穿透白纱帘，在纯白床品上形成通透层次",
-    "camera": "微俯拍斜角广角构图，突出轻盈的晨光与清爽色调",
-    "mood": "纯净、温柔、充满新一天开始的安然",
-    "promptProse": "She reclines gently on her side against fluffy white pillows on a sunlit bed, resting one hand softly along the edge of the folded cotton blanket while looking aside toward the morning window blinds. On a birch nightstand sit a water glass, an analog alarm clock, and a tiny vase with baby's breath. Softly creased linen near her shoulders, a closed paperback novel laid neatly below the clock, and a woven mat near the bed add morning calm. Airy white curtains line the left glass doors, a watercolor print hangs right, and sunlight washes the oak floor. Bright honeyed morning light offsets soft sky-blue shadow folds as fine dust motes float calmly in the sunbeam, framed from a slightly elevated oblique wide shot.",
+    "lighting": "白纱帘透射进来的纯净柔和晨曦顺光与空气感光尘",
+    "camera": "枕边第一人称侧卧视线特写，景深柔和",
+    "mood": "圣洁深情，幸福温存",
+    "promptProse": "Lying peacefully on her side in tangled white linen sheets at early morning, Yukina smiles radiantly with soft tears of joy sparkling at the corners of her eyes. Golden morning sunbeams filter through sheer curtains, highlighting her silky black hair spread across the pillow and her delicate white camisole. Her gaze is filled with boundless love and devotion as she looks at the viewer. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "reclining on side",
-      "looking aside",
-      "off-camera gaze",
-      "white pillows",
-      "cotton blanket",
-      "birch nightstand",
-      "water glass",
-      "analog alarm clock",
-      "tiny ceramic vase",
-      "baby's breath sprig",
-      "paperback novel",
-      "woven floor mat",
-      "white voile curtains",
-      "window blinds",
-      "watercolor print",
-      "light oak floor",
-      "bright morning sunlight",
-      "cool shadow folds",
-      "dust motes",
-      "airy bedroom",
-      "clean pastel tones",
-      "soft natural light",
-      "slightly elevated wide shot",
-      "oblique angle",
-      "depth of field",
-      "peaceful awakening",
+      "solo",
+      "lying on side",
+      "in bed",
+      "pillow",
+      "white sheets",
+      "tangled sheets",
+      "white camisole",
+      "looking at viewer",
+      "gentle smile",
+      "happy tears",
+      "soft blush",
+      "morning light",
+      "sunbeams",
+      "window light",
+      "romantic atmosphere",
+      "close-up",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She lies gently on her side against white pillows, resting a hand along the cotton blanket while looking aside toward the bright morning blinds. A birch nightstand holds a glass of water, an analog alarm clock, and a tiny vase with baby's breath. Softly rumpled blankets, a paperback book, and a woven floor mat add quiet morning detail. Airy white curtains filter sunlight on the left, a watercolor print hangs right, and oak floorboards fill the background. Bright morning light meets soft cool shadows as dust floats in a slightly elevated oblique wide shot.",
+    "animaCaption": "Lying on her side in white morning sheets with a joyful tearful smile, radiant sunlight filtering across the bed. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -61,39 +53,14 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.25,
-      0.84,
-      0.67
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "birch nightstand with water glass",
-        "bbox": [
-          0.42,
-          0.68,
-          0.82,
-          0.9
-        ]
-      },
-      {
-        "caption": "airy white voile curtains lit by morning sun",
-        "bbox": [
-          0.04,
-          0.02,
-          0.72,
-          0.26
-        ]
-      },
-      {
-        "caption": "tiny vase holding white baby's breath",
-        "bbox": [
-          0.32,
-          0.76,
-          0.48,
-          0.86
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "nsfwProse": "",
+    "nsfwTokens": []
   }
 }

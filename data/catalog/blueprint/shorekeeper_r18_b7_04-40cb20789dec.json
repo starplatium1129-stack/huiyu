@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_r18_b7_04",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1662,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shorekeeper_r18_b7_04",
-    "title": "守岸人 · 彼岸神殿石榻的星蝶微光",
+    "title": "守岸人 · 彼岸神殿石床上的终极回响自持",
     "category": "私密自持",
     "characterId": "shorekeeper",
-    "description": "深夜幽静的彼岸神殿内，她静静仰靠在微凉的黑色晶石榻上，无数淡蓝光蝶环绕，目光望向漂浮星屑。",
-    "location": "彼岸神殿深处，黑色晶石榻与流动星光石廊",
-    "action": "静卧倚靠在黑色晶石榻上，指尖微抬触碰低飞光蝶，目光静静望向半空星尘",
+    "description": "数据与肉体彻底融合的极乐时刻。守岸人赤裸着仰躺在黑色晶石床上，蓝色长发在虚空中漂浮。手指在滚烫泥泞的私密深处急速抽弄，整个神殿的黑白蝴蝶因为她的高潮而剧烈飞舞，眼角滑落神性的泪水——「漂泊者……这具为了等待你而诞生的身体……终于……有了真正的灵魂……哈啊……」",
+    "location": "彼岸神殿黑色石榻·深夜",
+    "action": "仰卧黑晶石榻全裸自抚抽送，长发浮空蝴蝶环绕，眼角流出神性泪水绝顶痉挛",
     "timeOfDay": "night",
-    "lighting": "幽蓝星光与发光蝶翼在漆黑石材上投下梦幻涟漪",
-    "camera": "竖屏略高斜侧抓拍，凸显黑晶石榻与环绕光蝶空灵层次",
-    "mood": "神圣、孤寂、梦幻而深邃的静夜",
+    "lighting": "彼岸神殿幽蓝终极回响荧光与黑曜石榻柔和漫射",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,41 +30,23 @@
       "glowing_butterflies",
       "completely_nude"
     ],
-    "promptProse": "She reclines peacefully along the smooth dark crystal couch, raising one slender fingertip gently toward a glowing blue light butterfly hovering softly above while gazing dreamily upward into drifting celestial stardust. High above, dark cavernous temple vaults glisten faintly with suspended pale luminescent motes shimmering across cool indigo space. Along the tranquil stone sanctuary sides, faint streams of liquid starlight flow silently through recessed shallow floor channels. Down beside the smooth obsidian dais sit a small glowing crystalline cluster and a quiet reflective water stream edging dark stone tiles. Cool azure butterfly luminescence contrasts deep velvet obsidian shadows in a tranquil vertical candid perspective accented by dreamy shallow depth of field.",
+    "promptProse": "She fingers herself on the obsidian altar, luminous butterflies rising above her in the dark dome. Her long blue hair floats above the black stone. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "reclining",
-      "crystal daybed",
-      "reaching up",
-      "light butterfly",
-      "looking up",
-      "stardust",
-      "obsidian temple",
-      "dark vault",
-      "glowing motes",
-      "reflective channel",
-      "crystal cluster",
-      "cyan light",
-      "cool blue tones",
-      "deep shadows",
-      "mystical mood",
+      "lying on black stone altar",
+      "glowing blue patterns",
+      "temple interior",
+      "ambient blue light",
+      "warm accent glow",
+      "flowing white hair",
+      "blush",
+      "intimate devotion",
+      "volumetric lighting",
       "shallow depth of field",
-      "soft bokeh",
-      "ethereal atmosphere",
-      "quiet sanctuary",
-      "graceful pose",
-      "candid framing",
-      "serene expression",
-      "translucent glow",
-      "midnight indigo",
-      "peaceful moment"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -83,41 +65,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She rests gracefully on a dark carved crystal daybed inside a hushed temple chamber, lifting one hand slightly toward a luminous blue butterfly while peering thoughtfully up at drifting stardust. Towering shadowed stone vaults rise overhead dusted with pale shimmering light specks. Along the lower stone base rest a delicate glowing crystal cluster and a narrow stream of reflective starry water. Cool cerulean glow illuminates dark obsidian planes in a serene vertical candid composition framed with silky shallow depth of field.",
+    "animaCaption": "Soft azure celestial patterns pulse along the obsidian dais, illuminating the Shorekeeper's radiant silver silhouette. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "starlit dark temple vault",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "glowing blue crystal cluster",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "narrow reflective starlight channel",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

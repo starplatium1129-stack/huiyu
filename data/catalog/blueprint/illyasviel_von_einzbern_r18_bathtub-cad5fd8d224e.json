@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_r18_bathtub",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 165,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_r18_bathtub",
-    "title": "伊莉雅丝菲尔 · 古堡铜浴缸的温暖夜雾",
+    "title": "伊莉雅丝菲尔 · 城堡浴缸",
     "category": "成人",
     "characterId": "illyasviel_von_einzbern",
-    "description": "静谧奢华的欧式古堡浴室夜晚，蒸汽从宽大的圆形锤纹铜浴缸缓缓升腾，她安静倚在温热池沿轻拨浮在水面的橘瓣与花瓣，神情恬淡惬意。",
-    "location": "欧式古堡圆形铜浴缸浴室",
-    "action": "安静斜倚在古堡圆形锤纹铜浴缸光滑温热的卷边沿上，双手轻轻捧起飘浮水面的一片玫瑰花瓣微晃水波，侧首望向高窗外飘落的静谧雪花",
+    "description": "二十岁以上成年后的伊莉雅独自在复古铜浴缸中泡着温热花瓣水。成熟修长的身体贴着弧形缸壁，一条长腿屈起穿过泡沫，银发盘在湿润肩头；她一手托住胸口，另一手在水下缓慢自抚，红瞳因热气泛湿——「城堡这么安静，正好让我听清自己的呼吸……不需要任何人替我决定。」",
+    "location": "城堡浴室",
+    "action": "泡在圆形铜浴缸里",
     "timeOfDay": "夜晚",
-    "lighting": "成排壁灯与浴边矮烛洒下柔和金琥珀暖光，与拱形高窗透入的苍白冬夜雪光交相辉映。",
-    "camera": "竖构图微俯拍侧面取景，上方纳入高拱石窗与袅袅蒸汽，下方呈现铜浴缸卷边与水波倒影",
-    "mood": "童话静谧、温暖水汽、冬夜雪光、恬淡松弛",
+    "lighting": "warm firelight and candlelight",
+    "camera": "intimate medium shot, waterline view",
+    "mood": "纯真与温存",
     "sceneTags": [
       "castle_bathroom",
       "copper_bathtub",
@@ -26,41 +26,28 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Resting peacefully against the warm rolled rim of a circular hammered copper tub veiled in soft white steam, she cups a single floating rose petal gently in both hands while turning her head aside off-camera toward silent snowfall. Above her, pale stone arches frame a tall frosted mullioned window opening onto deep blue winter darkness with curling vapor drifting upward. Along the flanking margins, weathered limestone bathroom walls and brass wall sconces soften behind hazy mist. Below her, rippling steamy bathwater glints against the curved copper rim above warm slate floor tiles. Warm amber wall-sconce light reflects across shimmering copper and steam while cool icy moonlight enters from the high window in a vertical candid angle with shallow depth of field.",
+    "promptProse": "The age-twenty-plus Illyasviel reclines against the tub rim, one hand at her chest and the other underwater as a long leg rises through the foam. Warm firelight and candlelight reflect on the copper rim. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "1girl",
-      "solo",
-      "resting",
+      "nude",
+      "bathing",
+      "leg up",
+      "covering breasts",
+      "hand between legs",
       "copper bathtub",
-      "thick white steam",
-      "holding rose petal",
-      "gentle ripples",
-      "head turned",
-      "off-camera gaze",
-      "calm smile",
-      "stone arch",
-      "high frosted window",
-      "snowfall night",
-      "hammered copper",
-      "slate floor tiles",
-      "brass sconce",
-      "warm amber glow",
-      "cool blue moonlight",
-      "warm-cool contrast",
-      "misty atmosphere",
+      "foam",
+      "rose petals",
+      "candlelight",
+      "adult",
+      "reclining",
+      "hand on chest",
+      "hand underwater",
+      "firelight",
       "shallow depth of field",
-      "soft bokeh",
-      "candid framing",
       "blurred background",
-      "photo background",
-      "castle bathroom",
-      "peaceful night",
-      "realistic texture",
-      "soft haze"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -69,41 +56,15 @@
     "adultArtistHint": "@anmi",
     "outfitId": "nsfw_nude",
     "sampleRating": "R15",
-    "animaCaption": "In a misty vertical frame, she rests beside the rolled rim of a round hammered copper tub filled with steamy water, gently cupping a floating rose petal in her palms while gazing sideways off-camera toward snowfall. Overhead, tall stone arches hold a frosted arched window against deep blue night. Below her, gentle water ripples catch warm light above dark slate tiles and the hammered copper rim. Warm amber candlelight contrasts softly with cool wintry moonlight through shallow depth of field.",
+    "animaCaption": "Her raised leg passes through the foam beside the copper rim. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall frosted arched stone window glowing with blue night",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "curved hammered copper bathtub rolled rim with water reflections",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "damp dark grey slate bathroom floor tile edge",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

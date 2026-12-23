@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "sparkle_nsfw_fitting_room_disheveled_solo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1056,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "sparkle_nsfw_fitting_room_disheveled_solo",
-    "title": "花火 · 试衣间暖灯下的羞怯微语",
+    "title": "花火 · 试衣间和风短裙半褪的微喘自抚",
     "category": "更衣事故",
     "characterId": "sparkle_hsr",
     "description": "狭窄的更衣室布帘内，花火原本在试穿改良和风短裙，宽大的衣襟却因系带脱落而滑至双臂两侧。小巧可爱的粉色内衣完全弹开，一对娇嫩白皙的雪乳暴露在镜前，粉红乳头在试衣间微光中轻颤。她单手捂住发烫的脸颊，另一只纤细小手下意识探入黑色蕾丝内裤边缘拨开布料，指尖陷入湿漉漉的花瓣中，透过布帘缝隙看着外面等候的你，咬着嘴唇无声喘息——「呜……明明是那家伙在外面……为什么我下面会湿成这样啊……」",
-    "location": "精品店柔和暖光私密私享小隔间",
-    "action": "微倚在木质隔间矮凳旁，单手轻掩绯红脸颊，目光害羞斜望落着暖光的半掩镜面",
+    "location": "匹诺康尼精品服装店私密试衣小隔间",
+    "action": "和风短裙半滑落露胸，单手捂脸，另一手探入内裤拨开自抚，咬唇羞耻微喘",
     "timeOfDay": "傍晚",
     "lighting": "试衣间头顶暖光小射灯与试衣镜反光",
-    "camera": "竖屏镜角暖光私密抓拍，突出琥珀灯光与柔美浅景深",
+    "camera": "cowboy shot, fitting room mirror and curtain gap visible",
     "mood": "羞耻自抚",
     "sceneTags": [
       "dressing_room",
@@ -30,41 +30,25 @@
       "heavy_blush",
       "sensual_solo"
     ],
-    "promptProse": "She leans shyly beside a cushioned wooden stool inside the compact warm boutique alcove, lifting one hand lightly to veil her flushed cheek while glancing sideways toward the softly lit gilded mirror frame. Above her, warm golden vanity bulbs cast luminous amber halos across heavily pleated velvet divider curtains rising smoothly to the ceiling. Quiet soft shadows gather gracefully across textured warm plaster corners of the snug glowing booth. Down along the foreground carpet border rest a sleek padded wooden ottoman and a smooth glass tray shimmering faintly with warm light. Warm honeyed bulb glare blends tenderly with deep muted plum curtain shadows in an intimate vertical candid perspective finished with silky shallow depth of field.",
+    "promptProse": "Sparkle covers one flushed cheek with a hand while the other draws her panties aside and touches herself beside the fitting-room mirror, her kimono slipped from her shoulders as she glances at the curtain gap. Warm overhead spotlight and reflected mirror light meet around her. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "leaning",
-      "hand on cheek",
+      "red and black kimono dress",
+      "mirror",
+      "dressing room",
+      "looking aside",
       "blush",
-      "shy expression",
-      "looking away",
-      "mirror corner",
-      "boutique alcove",
-      "velvet curtain",
-      "warm amber light",
-      "vanity bulbs",
-      "padded stool",
-      "glass tray",
-      "carpet floor",
-      "deep shadows",
+      "cowboy shot",
+      "open clothes",
+      "hand on face",
+      "biting lip",
+      "warm lighting",
+      "spotlight",
       "shallow depth of field",
-      "soft bokeh",
-      "intimate mood",
-      "quiet interior",
-      "golden glow",
-      "candid framing",
-      "warm tones",
-      "soft focus",
-      "cozy space",
-      "delicate pose",
-      "evening warmth"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "official_kimono_dress",
     "coverageTags": [
       "nsfw",
@@ -82,41 +66,24 @@
       "masturbation",
       "panties aside"
     ],
-    "animaCaption": "She leans delicately beside a padded wooden stool inside a warm cozy alcove, raising one hand gently near her blushing cheek while looking shyly sideways toward the glowing mirror edge. Soft amber vanity lights shine warmly overhead across tall heavy velvet curtains. Near the lower carpeted floor sit a cushioned wooden stool base and a small reflective glass tray. Warm golden mirror light softens deep velvet shadows in an intimate vertical candid composition with creamy shallow depth of field.",
+    "animaCaption": "She covers one flushed cheek while glancing toward the fitting-room curtain gap. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "warm glowing vanity mirror bulb",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "cushioned wooden boutique stool",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "clear reflective glass tray",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

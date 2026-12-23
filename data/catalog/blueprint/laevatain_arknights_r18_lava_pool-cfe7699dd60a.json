@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_r18_lava_pool",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 735,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "斜坐在高出熔池边缘的黑曜岩台上，单手撑住微热玄武岩面，偏头安静眺望翻涌的岩浆脉络",
+    "action": "赤身伫立在沸腾熔池边，红光勾勒身姿",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "低角度仰拍竖屏抓拍，放大炽热岩浆与黑石溶洞纵向压迫感",
+    "camera": "intimate dramatic angle",
     "category": "成人",
     "characterId": "laevatain_arknights",
-    "description": "夜晚的炽热熔池岩岸赤红映天，她斜坐在黑曜岩峭壁边微靠岩柱，单手轻撑微烫石面，偏头静静凝望池中缓慢翻涌的橘红流光。",
+    "description": "地热工坊沸腾的红光照亮了整座岩洞，赤身伫立在池边的莱万汀身姿婀娜挺拔，火光在她紧致无暇的胴体上勾勒出动人心魄的完美轮廓。她向你张开双臂——「这里没有寒冷也没有顾虑……来吧，管理员，让我们在这片熔光之中尽情燃烧！」",
     "id": "laevatain_arknights_r18_lava_pool",
     "kreaStyleHint": "",
-    "lighting": "炙热熔池自下方仰射出强烈橘红与金黄火光，在黑曜石断面勾勒出炽烈冷暖边缘",
-    "location": "赤焰翻涌的塔罗斯黑曜岩熔池岸边",
-    "mood": "炽烈庄严、末世史诗、沉静力量",
+    "lighting": "deep lava glow",
+    "location": "塔罗斯熔池",
+    "mood": "危险旖旎",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -26,40 +26,23 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits angled upon a raised dark obsidian shelf, bracing one palm securely against warm basalt rock while turning her head quietly to watch glowing molten veins drift off-camera. High above arch rugged cavernous black rock ceilings faintly painted by drifting orange heat haze and sparse embers. Along the left side churns a vivid river of incandescent magma cracking brightly between jagged cooled rock crusts. Beneath her lie faceted dark obsidian ledges reflecting sharp crimson and amber light along their glassy edges. Intense molten orange radiance balances cool deep charcoal shadow in a vertical candid angle with shallow depth of field.",
+    "promptProse": "Laevatain opens both arms toward the viewer from the basalt beside the molten pool. Low red lava glow outlines her figure and the near rock edge against the shadowed cavern walls. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "sitting",
-      "bracing hand",
-      "looking away",
-      "contemplative expression",
-      "volcanic cavern",
-      "obsidian ledge",
-      "basalt rock",
-      "lava pool",
-      "molten veins",
-      "incandescent magma",
-      "cooled rock crust",
-      "drifting embers",
-      "heat haze",
-      "jagged cave ceiling",
-      "crimson reflections",
-      "charcoal shadows",
-      "fiery orange glow",
-      "dramatic contrast",
-      "quiet mood",
-      "vertical composition",
-      "low candid angle",
+      "nude",
+      "standing",
+      "open arms",
+      "lava",
+      "basalt",
+      "cavern",
+      "red glow",
+      "rim light",
       "shallow depth of field",
-      "soft bokeh",
-      "photo background",
       "blurred background",
-      "ambient heat glow",
-      "rock texture",
-      "high detail"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "lava",
@@ -69,51 +52,16 @@
       "standing"
     ],
     "timeOfDay": "夜晚",
-    "title": "莱万汀 · 熔池畔的炽焰沉思",
-    "animaCaption": "Seated quietly atop an elevated obsidian rock shelf inside a volcanic cavern, she props one hand against warm basalt while gazing sideways at glowing rivers of molten stone. Towering jagged cave ceilings glow dimly with rising heat haze and drifting embers above her. Bright incandescent lava cracks along the left side beside glossy dark rock ledges catching crimson reflections. Fiery orange glow counters deep charcoal shadows inside a vertical candid angle using shallow depth of field.",
+    "title": "莱万汀 · 熔池畔",
+    "animaCaption": "She opens both arms toward the viewer from the basalt beside the molten pool. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "rugged dark cavern rock ceilings lit dimly by drifting orange heat haze",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "bright incandescent lava veins churning between dark cooled basalt crusts",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "rising golden sparks drifting quietly above molten rock cracks",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "faceted black obsidian rock ledges reflecting sharp crimson magma light",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

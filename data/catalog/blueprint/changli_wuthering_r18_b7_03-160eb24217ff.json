@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_r18_b7_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1657,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "changli_wuthering_r18_b7_03",
-    "title": "长离 · 书阁棋案的深夜浅笑",
+    "title": "长离 · 弈棋书阁羽衣系带被棋笥勾住的更衣事故",
     "category": "更衣事故",
     "characterId": "changli_wuthering",
-    "description": "深夜烛光摇曳的雅致书阁内，她双手轻撑在摆满黑白棋子的木案前微倾身子，目光含笑落在未完的残局上。",
-    "location": "深夜灯火通明的古风弈棋书阁",
-    "action": "微倾身子倚靠在雕花棋案边缘，双手轻撑住温润桌面，指尖旁放着铜扣棋笥，偏头望向散开的书卷露出玩味浅笑",
+    "description": "整理古籍时不慎被雕花棋笥的铜扣勾住了羽衣系带。长离双手撑在黄花梨书案上，身体前倾塌腰，华丽的羽衣从后背整条滑脱，露出滑腻如脂的白皙背脊与完全暴露的浑圆蜜桃臀，胸口羽毛被挤压得几乎遮掩不住高耸的雪峰。她侧脸回头，嘴角噙着玩味的浅笑——「看了这么久……不帮本座解围的话，可是要被抓去大理寺受罚的哦？」",
+    "location": "今州书阁·深夜",
+    "action": "双手撑在书案上前倾回眸，羽衣系带被棋笥铜扣勾住，衣料滑落，神情带着玩味浅笑",
     "timeOfDay": "night",
-    "lighting": "案上烛台与朱红宫灯投下浓暖金光，与雕花窗外清冷蓝夜交融。",
-    "camera": "竖构图平视略俯，展现古风书阁棋案与暖黄灯影纵深",
-    "mood": "从容、睿智、透出一股运筹帷幄间的从容与玩味。",
+    "lighting": "warm_cinematic_lighting",
+    "camera": "intimate horizontal medium shot",
+    "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,39 +30,28 @@
       "feathers",
       "stuck_clothes"
     ],
-    "promptProse": "Leaning gracefully forward beside a carved rosewood game table, she supports her poise lightly with both palms resting near a brass-clasped stone bowl and tilts her head aside with a knowing gentle smile toward unrolled scrolls off-frame. Upper framing shows ornate dark lattice wood screens softly lit from behind by warm silk palace lanterns. Below at the lower left, a lidded dark lacquer game bowl rests firmly atop polished wood beside gleaming white stones. Below at the lower right, a ruled wooden board corner shows crisp carved grid lines gleaming under soft amber light. Warm golden lantern radiance balances cool deep rosewood shadows in an elegant vertical candid framing with shallow depth of field.",
+    "promptProse": "Her robe tassel catches on the go bowl clasp as she leans forward with both hands braced on the desk. She looks back, the loosened fabric lit by the warm study lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning forward",
-      "hands on table",
-      "rosewood table",
-      "knowing smile",
-      "head tilt",
-      "looking away",
-      "classical study",
+      "study",
+      "wooden desk",
+      "go bowl",
       "night",
-      "lattice screen",
-      "silk lantern",
-      "lacquer bowl",
-      "game board",
-      "grid lines",
-      "warm amber",
-      "cool shadows",
-      "elegant",
-      "slightly high angle",
-      "candid",
-      "vertical composition",
-      "portrait",
+      "leaning forward",
+      "hands on desk",
+      "arched back",
+      "looking back",
+      "teasing smile",
+      "white robe",
+      "feather trim",
+      "warm lamp light",
+      "soft lighting",
+      "medium shot",
       "shallow depth of field",
-      "soft focus",
       "blurred background",
-      "photo background",
-      "east asian interior",
-      "detailed"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -81,41 +70,14 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Leaning lightly beside a carved rosewood table, she rests both graceful hands squarely near a small brass-clasped game bowl. Her poised head turns softly aside with a knowing faint smile directed toward scattered scrolls off-frame. Overhead glow carved wooden lattice screens warmed gently by diffused amber palace lantern light. At the lower left sits a lacquered game bowl beside carved board grid lines gleaming at the lower right. Warm lantern highlights contrast smoothly against cool deep timber shadows in a refined vertical frame with shallow depth of field.",
+    "animaCaption": "Bracing both hands on the study desk, she leans forward as her feathered robe slips down from the go bowl clasp, exposing her bare back and curves. Warm lamp light catches her playful over-the-shoulder smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "carved wooden lattice screen glowing warmly with amber lantern light",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "lidded dark lacquer stone bowl with brass clasp on rosewood",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "polished wooden game board corner incised with crisp dark grid lines",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

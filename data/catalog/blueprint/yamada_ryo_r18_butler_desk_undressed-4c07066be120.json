@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_butler_desk_undressed",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1842,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yamada_ryo_r18_butler_desk_undressed",
     "characterId": "yamada_ryo",
-    "title": "山田凉 · 文化祭后的夕阳讲台",
+    "title": "山田凉 · 文化祭后的执事台前放纵",
     "category": "私密情欲",
     "outfitId": "cultural_festival_butler",
     "adult": true,
@@ -16,43 +16,34 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "文化祭闭门后黄昏的讲台上，黑白执事西装外套被随意扔在一旁，修身白衬衫扣子完全解开，露出冷白纤瘦的胸膛与粉嫩乳头。黑色西裤褪至大腿根，凉散漫地倚在讲桌边缘分腿而坐，琥珀色眼眸带着微醺的挑逗——「执事的服务还没结束哦……现在才是VIP特别专场。」",
-    "action": "慵懒坐在木质讲桌边缘轻晃小腿，单手撑在桌面托腮望向窗外晚霞，神态淡定随性",
-    "location": "黄昏无人的秀华高中封闭教室木质讲台前",
+    "action": "坐在讲桌边缘，衬衫敞开露出胸部，西裤半褪，双腿大张神情挑逗",
+    "location": "秀华高中黄昏封闭教室讲台",
     "timeOfDay": "黄昏",
     "mood": "不羁诱惑",
     "lighting": "斜照在讲台上的金红落日余晖",
-    "camera": "竖屏偏左黄昏逆光抓拍，夕阳拉长教室木桌与窗框阴影",
+    "camera": "low dutch angle looking up at classroom podium, three-quarter cowboy shot",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "indoors",
-      "empty classroom",
-      "sunset",
-      "wooden podium",
-      "chalkboard wall",
-      "multi-pane window",
-      "orange clouds",
-      "long shadows",
-      "scuffed wood floor",
-      "dust motes",
+      "adult",
+      "butler suit",
+      "open shirt",
+      "bare breasts",
+      "pink nipples",
+      "pants pulled down",
       "sitting on desk",
-      "resting chin",
-      "looking away",
-      "cool calm",
-      "effortless poise",
-      "warm sunset glow",
-      "cool twilight shadow",
+      "spread legs",
+      "blush",
+      "mole under eye",
+      "sunset",
+      "cowboy shot",
+      "smirk",
+      "from below",
+      "low angle",
+      "dutch angle",
+      "three-quarter view",
+      "depth of field",
       "shallow depth of field",
-      "afterschool mood",
-      "candid angle",
-      "wood grain",
-      "quiet room",
-      "nostalgic light",
-      "peaceful moment",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "sceneTags": [
       "empty_classroom",
@@ -71,56 +62,22 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She perches lazily along the edge of a wooden teacher podium bracing one palm flat while resting her cheek lightly against the other hand, cool calm eyes wandering outward toward rich glowing sunset clouds. High above, tall green chalkboards absorb soft diagonal shafts of amber dusk light spreading quietly across dusty plaster walls. To the right, wide multi-pane classroom windows open onto dramatic orange sky silhouetting distant city rooftops. Across the lower foreground, long golden shadows streak cleanly across scuffed wooden floorboards beneath empty desks. Vivid golden sunset rays balance cool dusky blue shadows in an effortless vertical framing with shallow depth of field.",
+    "promptProse": "Shot from a bold low dutch angle looking up toward the wooden classroom podium in red sunset light, she lounges with her butler shirt unbuttoned over bare breasts and trousers pulled down her thighs, gazing down with a lazy, teasing smirk. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits leisurely on the rim of a wooden podium inside an empty quiet classroom after sunset, cheek resting lazily on one hand as her cool gaze drifts toward vibrant clouds outside the glass. Long amber rays slice softly across tall chalkboards above, while expansive right-hand windows glow brightly with evening sky. Scuffed classroom floorboards capture long dramatic shadows below. Rich golden sunset warmth contrasts calmly with cool twilight corners in a relaxed vertical portrait with blurred background.",
+    "animaCaption": "Shot from a bold low tilted three-quarter angle below the classroom podium, she lounges with her butler shirt unbuttoned and trousers resting at her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall sunlit school chalkboard wall bathed softly in amber sunset",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "open classroom window revealing vivid orange evening clouds",
-        "bbox": [
-          0.21,
-          0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "weathered oak podium desk corner warmed clearly by dusk light",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "scuffed wooden classroom floor streaked with long golden rays",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "nsfwProse": "",
+    "nsfwTokens": [],
+    "compositionIntent": "single"
   }
 }

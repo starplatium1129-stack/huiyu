@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "jalter_r18_hotel_mirror_back_curves",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 174,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "jalter_r18_hotel_mirror_back_curves",
     "characterId": "jeanne_alter",
-    "title": "贞德[Alter] · 暗黑圣堂告解镜前的雾气",
-    "description": "幽暗寂静的古老圣堂告解室镜前，她斜倚在深色橡木雕花台沿，指尖轻划过覆着薄雾的玻璃镜面。",
+    "title": "贞德[Alter] · 暗黑圣堂的告解镜前",
+    "description": "暗黑圣堂告解室的雾镜前，成年黑贞一手扶镜框，另一只戴手套的手指划过水雾；不透明的镜面只映烛光，没有第二张面孔。",
     "outfitId": "black_lace_gloves",
     "sceneTags": [
       "mirror",
@@ -19,36 +19,21 @@
       "shadow",
       "confessional"
     ],
-    "promptProse": "She leans slightly against a dark wooden ledge, steadying one hand on an ornate bronze frame while tracing a single slow line across the fogged mirror surface with her fingertip. Above her, a pointed gothic stone arch rises into muted charcoal darkness along the quiet sanctuary wall. At the lower left, tarnished metal scrollwork anchors the antique mirror edge beneath drifting ribbons of cool mist. At the lower right, the polished mahogany vanity reflects faint amber candlelight beading across light moisture. Cool silver glass mist contrasts warm bronze highlights in an atmospheric vertical candid perspective with shallow depth of field.",
+    "promptProse": "Adult Jeanne Alter traces a line through the fogged mirror with one gloved finger, bracing her other hand on its frame. The opaque glass shows candlelight without another face. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning",
-      "indoor",
-      "gothic interior",
-      "sanctuary",
+      "nude",
+      "black lace gloves",
       "mirror",
-      "fogged glass",
       "condensation",
-      "finger trace",
-      "looking at mirror",
-      "profile",
-      "bronze frame",
-      "ornate frame",
-      "stone arch",
-      "mahogany ledge",
-      "vanity",
-      "mist",
-      "dark atmosphere",
-      "moody lighting",
-      "cool silver",
-      "warm highlight",
+      "looking back",
+      "candlelight",
+      "from behind",
+      "hand on frame",
       "night",
-      "mysterious",
-      "reflections",
+      "medium shot",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
@@ -61,51 +46,35 @@
     "nsfwTokens": [],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "幽暗古老的圣堂雕花镜台前",
-    "action": "微前倾倚靠深色木质台沿，一手扶住古铜雕花镜框，另一手食指缓缓在凝结水雾的镜面划出一道细线",
+    "location": "暗黑大圣堂告解室镜前",
+    "action": "一手扶镜框，一根戴手套的手指在雾镜上划线。",
     "timeOfDay": "深夜",
-    "lighting": "低矮烛台摇曳的暖橙火光与高窗冷灰月色交织，映亮镜面水雾轨迹",
-    "camera": "竖屏越过肩侧斜向构图，突出镜面划痕与深邃哥特氛围",
-    "mood": "冷冽深沉、孤傲静谧",
-    "recommendedSize": "1024x1536",
+    "lighting": "single flickering candle, deep violet shadows, dim mirror reflections",
+    "camera": "medium shot, from behind",
+    "mood": "孤傲暗燃",
+    "recommendedSize": "1152x1536",
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
     "sampleRating": "R15",
-    "animaCaption": "She leans lightly over a shadowed vanity ledge, bracing her palm against a carved bronze mirror frame while dragging one fingertip down the condensation-filmed glass. A tall pointed gothic stone arch dominates the dim quiet sanctuary wall high above her. Tarnished metal scrollwork borders the lower left corner while a glossy mahogany ledge glints on the right. Muted cool mist balances faint warm candle reflections in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "One gloved finger traces the opaque mirror, which shows candlelight without another face. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "a pointed gothic stone arch spanning the shadowy upper wall",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
         "caption": "an ornate bronze mirror frame tarnished along sculpted scrollwork",
         "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "a polished mahogany vanity ledge glistening with light condensation",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

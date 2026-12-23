@@ -1,60 +1,45 @@
 {
   "kind": "blueprint",
   "id": "miku_penthouse_jacuzzi_passion",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2218,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "miku_penthouse_jacuzzi_passion",
     "characterId": "izayoi_miku",
     "outfitId": "diva_astral_dress",
-    "title": "高空露台的紫晶水汽",
+    "title": "诱宵美九 · 高空按摩浴缸的紫晶水汽",
     "category": "私密温存",
-    "description": "俯瞰万家灯火的高空无边按摩池畔，紫金微光映照升腾白雾，她斜倚在温热池沿内侧，闭目倾听微风与远处都市低鸣。",
-    "recommendedSize": "1024x1536",
-    "location": "俯瞰繁华都市夜景的顶层无边按摩浴池",
-    "action": "安静斜倚在玻璃围栏边的温热池沿上，轻偏头闭目聆听夜风与水面轻响",
+    "description": "豪华高层公寓的空中全景观景浴池内，温热水流打着旋泛起绵密的薰衣草精油泡沫。美九靠在浴池边的大理石枕台上，湿漉的银紫发丝贴在发烫微红的锁骨处。落地窗外是万家灯火的繁华都市，歌姬闭起双目轻哼着柔美的旋律，随后缓缓睁开含水的美眸，向你递出盛满温情的邀请。",
+    "recommendedSize": "832x1216",
+    "location": "rooftop penthouse infinity jacuzzi overlooking city skyline",
+    "action": "落地窗外是万家灯火的繁华都市，歌姬闭起双目轻哼着柔美的旋律，随后缓缓睁开含水的美眸",
     "timeOfDay": "night",
-    "lighting": "水下淡紫与暖金灯带穿透朦胧水汽，与落地玻璃外繁华都市霓虹交相辉映",
-    "camera": "竖屏微低斜角抓拍，通透玻璃围栏凸显高空夜景纵深",
-    "mood": "梦幻、奢华、微醺而悠然的高空夜晚旋律感",
-    "promptProse": "She reclines peacefully against the smooth rim beside the glass balustrade, tilting her head lightly with closed eyes to listen to the cool breeze and softly lapping water. Overhead, an indigo night sky stretches far above distant glittering skyline towers smeared gently into soft pastel bokeh orbs. Faint lavender ambient glow washes quietly across the rising translucent curls of warm balcony steam. Below her shoulders, gently rippling pool water mirrors shimmering amber and violet city sparks along wet dark stone coping. Luminous violet-amber night glow balances crisp high-altitude twilight in a vertical candid framing with shallow depth of field.",
+    "lighting": "soft underwater purple LED pool lighting blending with panoramic night city views",
+    "camera": "medium shot, eye level",
+    "mood": "华丽空灵",
+    "promptProse": "In a intimate medium view high-rise bathroom overlooking the illuminated night skyline, Miku leans back against the marble edge of the steaming jacuzzi surrounded by swirling lavender bubbles. Water beads across her flushed cheeks as she opens her eyes with an inviting smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "rooftop",
-      "penthouse",
-      "infinity pool",
-      "night",
-      "city skyline",
-      "reclining",
-      "pool rim",
-      "eyes closed",
-      "tilted head",
-      "peaceful expression",
-      "listening",
-      "glass balustrade",
+      "jacuzzi",
+      "bathtub",
+      "bubbles",
       "steam",
-      "mist",
-      "indigo sky",
+      "soaking",
+      "wet hair",
+      "wet skin",
+      "seductive smile",
+      "blush",
+      "looking at viewer",
       "city lights",
-      "bokeh orbs",
-      "violet glow",
-      "amber light",
-      "water ripples",
-      "dark stone coping",
-      "high-altitude",
-      "serene",
-      "candid",
+      "night",
+      "medium shot",
       "shallow depth of field",
-      "atmospheric",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She rests effortlessly along the warm stone ledge of a rooftop infinity tub, eyes gently closed and head angled softly into the cool evening breeze. Far beyond the upper glass rail, distant city skyscrapers shimmer in colorful night bokeh. Steaming mineral ripples reflect city lights brightly across the foreground coping stones. Dreamy urban night warmth defines this tranquil vertical portrait. Luminous violet-amber skyline glow balances crisp high-altitude twilight air above the terrace in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "Reclining nude against the marble rim of the penthouse jacuzzi beneath thick lavender bath foam, she looks toward the viewer with a warm seductive smile as night city lights glow beyond the glass. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -71,39 +56,13 @@
     ],
     "nsfwProse": "Unclothed beneath the dense bath foam and steaming water, her bare shoulders, wet collarbones, and upper cleavage catch the dim warm interior glow.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "indigo night sky hovering over distant glowing city towers",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "rippling rooftop pool water catching shimmering violet sparks",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "wet dark stone coping along the clear glass rail",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

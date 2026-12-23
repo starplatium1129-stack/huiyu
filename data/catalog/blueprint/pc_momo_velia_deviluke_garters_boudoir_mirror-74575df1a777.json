@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "pc_momo_velia_deviluke_garters_boudoir_mirror",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19054,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "pc_momo_velia_deviluke_garters_boudoir_mirror",
     "characterId": "momo_velia_deviluke",
     "outfitId": "black_lace_garters",
-    "title": "梦梦 · 烛光闺房的镜前静思",
-    "description": "暖金烛光摇曳的私密卧室床沿，她优雅坐于软垫边，指尖轻触妆台上的银质小盒，目光斜向镜面跳动的烛影。",
-    "location": "暖金烛光摇曳、设有古典镜台的私密卧室",
-    "action": "安静坐在床沿，一手轻撑柔软床垫，另一手轻拨妆盒银扣，目光斜向侧方镜面烛火",
+    "title": "梦梦 · 烛光闺房的吊袜带巧思",
+    "description": "点着柑橘香薰蜡烛的卧室里，梦梦赤足坐在床沿，纤指轻巧地扣好黑色花卉蕾丝吊袜带上的银色小扣，身后的粉色细尾欢快地晃出一道弧度。她抬眸投来一个兼具优雅王女与小恶魔神采的笑意，轻声问你对今晚的特别安排是否满意。",
+    "location": "暖金烛光摇曳的私密卧室床沿",
+    "action": "赤足坐于床沿轻扣黑蕾丝吊袜带银扣，抬眼含笑凝视",
     "timeOfDay": "深夜",
-    "lighting": "多支暖金蜡烛投下柔和摇曳的阴影，镜面反射出层叠暖光",
-    "camera": "竖屏居中古典低光抓拍，金色暖光折射镜面与丝绒质感",
-    "mood": "暧昧、优雅、柔和、私密",
+    "lighting": "香薰蜡烛暖橘微光与床幔柔影勾勒身段",
+    "camera": "three-quarter view, medium shot",
+    "mood": "娇媚、笃定、充满小恶魔式主动",
     "category": "私密内衣",
     "compositionIntent": "single",
     "adult": true,
     "sampleRating": "R18",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "896x1152",
     "sceneTags": [
       "bedroom",
       "sitting_on_bed",
@@ -33,40 +33,26 @@
       "night"
     ],
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
       "1girl",
       "solo",
-      "indoors",
-      "classic bedroom",
-      "night",
-      "bed edge",
-      "plum velvet",
-      "wooden jewelry box",
-      "silver clasp",
-      "gilded wall sconce",
-      "vanity mirror",
-      "flickering glow",
-      "wall molding",
-      "sitting",
-      "braced hand",
-      "touching clasp",
-      "side glance",
-      "looking away",
-      "poised calm",
-      "warm amber light",
-      "deep plum shadow",
+      "dim bedroom",
+      "sitting on bed edge",
+      "fastening garter clasp",
+      "single demon tail",
+      "one tail",
+      "barefoot",
+      "teasing smile",
+      "candlelight",
+      "warm shadows",
+      "looking at viewer",
+      "three-quarter view",
+      "medium shot",
       "shallow depth of field",
-      "intimate elegance",
-      "soft reflection",
-      "candid framing",
-      "velvet texture",
-      "quiet night",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She sits poised along the soft edge of a bed bracing one palm lightly against the mattress while delicate fingers flip the cool silver clasp of a wooden box, eyes glancing sideways toward shimmering golden reflections across the nearby vanity mirror. High overhead, ornate gilded sconces diffuse soft flickering amber warmth across antique cream wall molding. Dark shadowed curtains soften the edges into intimate boudoir depth. Along the lower foreground, smooth plum velvet stitching frames the ornate box resting quietly beside soft sheets. Rich golden taper radiance contrasts against deep cool plum shadows in an elegant vertical perspective with shallow depth of field.",
-    "animaCaption": "She sits calmly upon a plush bed edge inside a quiet antique-styled bedroom, bracing one hand while her fingers gently toy with the silver clasp of a wooden box. Her eyes drift playfully sideways toward flickering warm light echoed inside a classic vanity mirror. Ornate gilded sconces glow softly overhead across textured plaster molding. Rich velvet bedding and the gleaming box anchor the bottom edge cleanly. Warm golden glow balances deep evening shadows in an intimate vertical portrait with blurred background.",
+    "promptProse": "Seated barefoot on the edge of the candlelit bed, Momo deftly fastens the small silver clasp of her black floral-lace garter straps while her slender devil tail curls playfully behind her. She looks up beneath her lashes with a poised, mischievous smile bathed in warm amber glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Sitting barefoot on the candlelit bed edge, Momo adjusts her black lace garter clasp with her single slender black demon tail resting neatly behind her. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [
       "extra tail",
       "two tails",
@@ -84,39 +70,11 @@
       "boudoir"
     ],
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "ornate gilded wall sconce casting soft golden flame reflections",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "wooden jewelry box fastened with a gleaming silver clasp",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "soft dark plum velvet mattress edge lined with neat stitching",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

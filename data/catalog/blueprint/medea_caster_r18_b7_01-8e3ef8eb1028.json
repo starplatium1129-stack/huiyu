@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_r18_b7_01",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 309,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "medea_caster_r18_b7_01",
-    "title": "美狄亚 · 地下工房深夜术式",
+    "title": "美狄亚 · 柳洞寺魔术工房紫袍主控跨坐",
     "category": "主控骑乘",
     "characterId": "medea_caster",
-    "description": "深夜地下神殿工房寂静神秘，古老石台上烛火跳动，淡紫色符文微光在空气中明灭。",
-    "location": "幽静神秘的地下神殿魔术工房",
-    "action": "端坐于雕花石座边缘，一手轻抚羊皮古籍页角，另一手悬于微亮符文上方",
+    "description": "魔术结界笼罩的密室。美狄亚脱下兜帽，华丽的深紫色魔女长袍滑落至臂弯，露出精灵般的尖耳与成熟高挑的丰腴肉体。她跨坐在你的腰间，双手环绕你的脖颈，那双蓝色的眸子里盛满了执着深切的爱意与甘愿沉沦——「为了宗一郎大人……神明也好世界也罢，我都可以背叛……请狠狠占有我吧。」",
+    "location": "柳洞寺地下神殿工房·深夜",
+    "action": "跨坐腰间紫袍半褪露尖耳，双峰饱满压下，蓝眸深情凝视主动沉腰",
     "timeOfDay": "night",
-    "lighting": "跳动的橙红烛台光影与石台浮现的冷紫色魔力微光交织。",
-    "camera": "横向广角古神殿景，人物居右端坐石座，左侧微光法阵与石柱纵深神秘",
-    "mood": "神秘、幽雅、肃静",
+    "lighting": "warm_cinematic_lighting",
+    "camera": "from below, pov, medium shot",
+    "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -30,43 +29,28 @@
       "off_shoulder",
       "elf_ears"
     ],
-    "promptProse": "She sits composed upon the carved edge of the pale marble seat, steadying an open leather-bound parchment book firmly across her lap while hovering her free hand delicately above faint glowing runes suspended nearby. Tall fluted marble pillars soar gracefully upward along the quiet deeply shadowed underground sanctum perimeter. Smooth polished dark flagstones show subtle etched geometric inlays catching dim turquoise and violet luminescence. Twin bronze braziers burn steadily in the far corners, softly warming textured ancient masonry. Warm amber flame glow balances cool mystical violet tones in candid wide framing with shallow depth of field.",
+    "promptProse": "Seen from below beside the stone altar of a secluded temple workshop illuminated by glowing arcane runes, Medea sits astride her partner with her hood removed and both arms looped closely around his neck. Soft warm light reflects across her devoted expression. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "underground temple",
-      "stone seat",
-      "seated",
-      "open tome",
-      "glowing runes",
-      "hovering hand",
-      "marble column",
-      "bronze brazier",
-      "ancient workshop",
-      "violet light",
-      "calm focus",
-      "dark flagstones",
-      "mystic ambiance",
-      "side gaze",
       "1girl",
-      "solo",
-      "blurred background",
-      "photo background",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "arms around neck",
+      "looking down",
+      "blush",
+      "altar",
+      "magic circle",
+      "glowing",
+      "warm lighting",
+      "from below",
+      "medium shot",
       "shallow depth of field",
-      "cinematic lighting",
-      "natural pose",
-      "looking away",
-      "sideways gaze",
-      "candid wide shot",
-      "warm and cool contrast",
-      "environmental storytelling",
-      "fine texture",
-      "atmospheric perspective",
-      "soft bokeh",
-      "detailed background",
-      "wide angle",
-      "horizontal framing"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -87,42 +71,14 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "A serene woman sits gracefully on the carved edge of a stone seat inside an ancient underground temple workshop, steadying an open parchment tome on her lap while guiding one poised hand above softly glowing geometric runes. Weathered marble columns and a tall flickering bronze brazier frame the left half of the wide horizontal chamber. Pale violet rune luminescence reflects calmly across polished dark floor flagstones in quiet depth. Warm golden flame contrasts smoothly with cool mystic shadows and soft shallow depth of field.",
+    "animaCaption": "Straddling her partner's waist inside the rune-lit temple workshop with her silver-trimmed purple witch robe slipped down to her elbows, she wraps both arms around his neck and gazes down at him with devoted flushed eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "ancient fluted marble temple column carved with subtle weathered geometric bands",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "floating pale lavender geometric rune circle hovering calmly above dark stone",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "tall bronze brazier emitting a steady soft amber flame in darkness",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

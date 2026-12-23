@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_camellya_sc10",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3110,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "伏坐在温热的天然玄武岩池边，双手轻按湿润的石沿，微垂眼帘注视着漂浮在身前水面的红山茶花瓣",
+    "action": "全裸浸于花瓣温泉池边，双手撑石俯身湿发垂落",
     "adult": true,
-    "animaCaption": "She settles quietly along the wet stone rim of a secluded dark rock hot spring, resting both hands smoothly over damp basalt while gazing calmly downward at floating red camellia petals. Soft curling night steam drifts steadily against shadowy volcanic rock walls overhead. Crimson blossoms and shimmering dark water anchor the lower foreground cleanly. Amber lantern warmth contrasts cool slate night tones in a soothing vertical composition featuring softly blurred misty depth. Glistening dark basalt edges frame the hushed peaceful mineral bath.",
-    "camera": "vertical tranquil basalt hot spring framing highlighting crimson floating petals against dark wet rock",
+    "animaCaption": "Leaning completely nude on the wet stone rim of a steaming hot spring strewn with red petals, she glistens with water across her bare breasts. Cool moonlight and warm lantern light soften her flushed, parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
+    "camera": "中近景，水齐腰际视角",
     "category": "深层欢愉",
     "characterId": "camellya_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "夜幕下的海边私密温泉被深色礁石环抱，水面漂浮着点点红花，微凉海风吹过热气腾腾的池面，带来湿润与静谧。",
+    "description": "雾气氤氲的露天赤花温泉池畔，水面漂浮着层层绯红山茶花瓣，全裸的椿湿发贴在肩头，双臂搭在池边石阶上俯身凝视。",
     "id": "wuwa_camellya_sc10",
-    "lighting": "幽蓝月色笼罩岩壁与远处海面，池边暖黄石灯在水波上投下碎金倒影",
-    "location": "黑海岸私密岩壁花瓣温泉池",
+    "lighting": "月光冷蓝与池畔石灯暖橙水波反光",
+    "location": "黑海岸私密花瓣温泉池",
     "mature": true,
-    "mood": "神秘、寂静、带着微凉的诗意",
+    "mood": "炙热迷离",
     "negativeTokens": [
       "swimsuit",
       "towel",
@@ -36,40 +36,29 @@
       "explicit"
     ],
     "outfitId": "petal_bath_unclad_r18",
-    "promptProse": "She rests gently against the warm damp rim of a dark basalt mineral bath, pressing both open palms calmly along wet stone while lowering her eyelashes peacefully to watch crimson camellia petals float nearby. High above, thick plumes of pale mist rise quietly past dark craggy volcanic cliff walls glowing dimly in night air. Along the bottom left, rippling warm bathwater carries vibrant red blossoms shimmering cleanly across dark liquid depth. To the lower right, glossy rounded basalt boulders reflect muted pools of amber garden lantern light. Warm amber stone glow counterbalances cool slate midnight water in a serene vertical candid framing with soft shallow depth of field.",
+    "promptProse": "Soaking in a steam-veiled stone hot spring blanketed with crimson camellia petals, Camellya leans forward completely unclothed against the wet pool edge, water droplets beading over her bare breasts. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "resting",
-      "hands on rock",
-      "looking down",
-      "calm eyelashes",
       "hot spring",
-      "basalt rock",
-      "floating petals",
-      "red camellia",
-      "rising steam",
-      "dark water",
-      "water ripples",
-      "wet volcanic stone",
-      "lantern glow",
-      "cool slate night",
-      "warm amber reflection",
-      "secluded bath",
-      "quiet night",
-      "vertical composition",
-      "candid angle",
+      "outdoor bath",
+      "wet hair",
+      "wet skin",
+      "leaning forward",
+      "red petals",
+      "steam",
+      "heavy blush",
+      "parted lips",
+      "looking at viewer",
+      "stone lantern",
+      "night",
+      "moonlight",
+      "warm lighting",
+      "upper body",
+      "high angle",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "serene stillness",
-      "color contrast",
-      "misty atmosphere",
-      "relaxing mood",
-      "dark stone"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -89,39 +78,21 @@
       "medium close-up"
     ],
     "timeOfDay": "夜晚",
-    "title": "椿 · 黑海岸花瓣温泉的夜雾涟漪",
+    "title": "椿 · 红椿花瓣温泉池全裸湿身依偎",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "steaming night air drifting softly beneath shadowed dark volcanic rock walls",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "rippling mineral hot spring water dotted with crimson floating camellia petals",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
         "caption": "smooth wet dark basalt stone ledge glistening warmly in lantern glow",
         "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
     ]

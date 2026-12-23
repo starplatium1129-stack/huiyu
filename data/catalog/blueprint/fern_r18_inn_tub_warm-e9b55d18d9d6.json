@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "fern_r18_inn_tub_warm",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 126,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "fern_r18_inn_tub_warm",
-    "title": "菲伦 · 雪夜旅店的温热木桶",
+    "title": "菲伦 · 雪夜旅店的魔法木桶浴",
     "category": "私密写真",
     "characterId": "fern_frieren",
     "outfitId": "nsfw_nude",
     "adult": true,
     "description": "风雪夜，旅店的木桶浴池蒸汽氤氲。菲伦把紫色长发盘起来，闭着眼靠在桶沿，脸颊被热水蒸得粉红。桶边的小凳上搁着翻开的魔法书，她一边泡澡一边默念着咒语，火烛在壁龛里轻轻摇晃——「……水温刚刚好。再泡一会儿，就一会儿。」",
-    "location": "风雪之夜的木质旅店浴室圆木桶旁",
-    "action": "安静坐靠在温热木桶内侧沿上轻闭双眼，桶旁矮凳上搁着一本摊开的厚皮魔法书",
+    "location": "雪夜旅店浴室木桶",
+    "action": "闭眼靠在木桶沿，桶边搁着魔法书",
     "timeOfDay": "风雪夜",
     "lighting": "warm candlelight from alcove, rising steam, soft snow-glow from window",
-    "camera": "竖构图微俯斜拍，人物坐靠中景圆木桶内沿，上方木壁水汽与暖灯留白，前景矮凳书本虚化",
+    "camera": "intimate close shot",
     "mood": "宁静慵懒",
     "sceneTags": [
       "bathroom",
@@ -28,40 +28,28 @@
       "snow",
       "magic_book"
     ],
-    "promptProse": "She leans serenely inside a warm cedar soaking tub with her back against curved wooden staves, eyes gently closed while soft rising steam drifts upward past her relaxed shoulders. Above her, dark aromatic timber wall slats glisten with fine moisture droplets beneath an iron-framed warm lantern casting golden haze. Through a frosted corner pane, muted blue snow-night chill lingers softly beyond the quiet steam-filled refuge. Below, steaming bath ripples lap gently inside smooth iron-banded wood beside a sturdy stool holding an open leather-bound spellbook. Warm amber lantern glow contrasts deeply against cool frosted winter blue in a candid vertical slightly high angle with shallow depth of field.",
+    "promptProse": "She reclines against the wooden tub with her eyes closed, quietly reciting a spell. The open spellbook rests on a dry stool beside her. Alcove candlelight warms the steam against the cool snowlight at the window. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "resting",
-      "eyes closed",
-      "relaxed posture",
+      "adult",
+      "nude",
+      "reclining",
       "wooden tub",
-      "cedar soaking tub",
-      "rising steam",
-      "rippling water",
-      "timber wall",
-      "iron lantern",
-      "wooden stool",
-      "open spellbook",
-      "leather book",
-      "snowy night",
-      "frosted glass",
-      "warm amber glow",
-      "cool winter blue",
-      "warm-cool contrast",
-      "slightly high angle",
-      "candid angle",
+      "magic",
+      "steam",
+      "candlelight",
+      "book on stool",
+      "closed eyes",
+      "open book",
+      "stool",
+      "snowlight",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition",
-      "realistic texture",
-      "quiet mood",
-      "peaceful atmosphere",
-      "cozy inn"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
@@ -82,41 +70,25 @@
       "sidelocks",
       "purple_eyes"
     ],
-    "animaCaption": "A peaceful young woman leans comfortably inside a warm cedar soaking tub on a snowy night, eyes gently closed as fragrant steam curls around her relaxed shoulders. Wet dark timber slats and a softly glowing iron lantern shine warmly through vapor overhead. Steaming ripples fill the round wood tub beside a wooden stool holding an open leather-bound tome below. Warm amber light contrasts with cool snowy-night blue in a candid vertical slightly high angle with shallow bokeh.",
+    "animaCaption": "The spellbook stays open on a dry stool beside the tub. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "iron-framed warm bath lantern glowing softly through rising cedar steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "wet curved cedar tub stave bound cleanly with dark matte iron hoop",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low wooden bath stool holding a thick open leather-bound book",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_r18_den_restless_night",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2840,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "zeta_shadow_r18_den_restless_night",
     "characterId": "zeta_shadow",
     "outfitId": "slime_bodysuit",
-    "title": "泽塔 · 暗影据点的静夜休憩",
+    "title": "泽塔 · 金豹的燥热夜",
     "category": "私密自持",
     "description": "金豹族的血脉到了某些夜里会自己烧起来。泽塔反锁了据点单间的门，战服褪得干干净净，赤裸着蜷在毯子上，尾巴不受控制地缠紧自己的大腿。她咬住手背不让声音漏出去，指尖在腿间又快又狠——脑子里全是白天他望过来的那一眼。「……只有一眼……就够我烧一整晚了……」",
-    "recommendedSize": "1024x1536",
-    "location": "深夜微光的隐秘木质据点单间，窗口洒入清冷月色",
-    "action": "安静蜷卧在铺着厚实毛毯的木榻上，下巴轻枕在弯曲前臂间，半眯双眸凝望窗缝透入的月光尘埃",
+    "recommendedSize": "1152x1536",
+    "location": "阴影庭园据点单间·深夜",
+    "action": "赤裸蜷卧在毯子上，尾巴缠住大腿，咬着手背，指尖在腿间动作",
     "timeOfDay": "深夜",
     "lighting": "thin moonlight through a narrow window",
-    "camera": "竖屏幽暗夜间室内构图，映衬厚毯褶皱与月光木窗细缝",
+    "camera": "medium shot, low angle",
     "mood": "燥热压抑",
     "sceneTags": [
       "hideout_room",
@@ -28,36 +28,23 @@
       "tail",
       "solo"
     ],
-    "promptProse": "She curls quietly prone across thick blankets atop a rustic wooden cot, resting her chin softly on crossed forearms while half-closed eyes follow delicate dust motes floating through slender slivers of moonlight. Above her, narrow timber shutter slats divide quiet nocturnal darkness with sharp silver blades shining silently inside. At the lower left, crisp tiny dust particles sparkle peacefully across faint blue light suspended quietly above dark boards. At the lower right, thick charcoal wool blankets wrap smoothly around restful shadows keeping the midnight hideout warm. Cool silver moonbeams contrast deep cozy cabin darkness in a hushed vertical candid perspective with shallow depth of field.",
+    "promptProse": "On the nights her leopard blood runs hot, adult Zeta locks her hideout door, strips off her slime suit and curls naked on the blanket, tail coiling around her thigh, biting her hand quiet as she touches herself. A narrow shaft of cool moonlight cuts through the hideout grate, casting a sharp silvery beam across her restless posture and golden feline gaze. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "lying",
-      "curled up",
-      "chin on arm",
-      "half-closed eyes",
-      "looking away",
-      "calm",
-      "quiet",
-      "indoor",
-      "wooden hideout",
-      "cot",
+      "small room",
+      "blanket",
+      "tail around leg",
+      "biting hand",
+      "heavy blush",
+      "sweat",
+      "indoors",
       "night",
-      "late night",
       "moonlight",
-      "window slats",
-      "dust motes",
-      "charcoal blanket",
-      "wool throw",
-      "silver beam",
-      "deep shadow",
-      "restful",
-      "nocturnal",
-      "cozy",
-      "minimalist",
+      "window light",
+      "dim lighting",
+      "medium shot",
+      "low angle",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
@@ -79,41 +66,24 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She lies curled quietly on a thick blanket atop a wooden hideout cot late at night, propping her chin softly along her bent forearms while half-closing her eyes toward drifting dust inside moonlight. Narrow dark wooden window shutters slice cool silver midnight moonlight cleanly across upper walls overhead. Sparkling dust motes drift at bottom left beside heavy charcoal blankets on the right. Icy moonlight softens velvety room shadows in a peaceful vertical candid framing with shallow depth of field.",
+    "animaCaption": "Curled completely nude on the hideout blanket with her tail wrapped tight around her thigh, she bites her hand quiet while touching herself between spread legs. A narrow beam of cool moonlight cuts across her flushed skin. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "narrow slatted dark timber window shutters leaking pale silver moonlight beams",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "floating luminous dust motes drifting softly inside slender midnight moonbeams",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "heavy charcoal woven wool blankets folded loosely along a rustic wooden cot",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "lappland_r18_training_room_floor_ravish",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 677,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "单膝屈起斜倚在厚实木质训练长凳上，一手撑住凳沿，另一手轻抚额前碎发，侧首扬起桀骜不羁的冷笑",
+    "action": "踩在长凳上风衣背心大敞露伤痕紧致胸腹，战术皮带勒大腿，一手抓胸另一手深层自抚娇喘狂笑",
     "adult": true,
     "adultArtistHint": "@mizuryu kei",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "戏剧性低机位侧斜竖屏抓拍，冷月光与顶灯金属杆纵向切分",
+    "camera": "cowboy shot",
     "category": "深层欢愉",
     "characterId": "lappland_arknights",
     "coverageTags": [
@@ -20,46 +20,32 @@
     "id": "lappland_r18_training_room_floor_ravish",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "训练室冷灰低照度防眩光灯带与金属墙壁高反光的狂野氛围",
-    "location": "深夜反锁、冷光投射在厚木长凳上的空旷训练室",
+    "location": "深夜反锁的训练室内长木凳上",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "standard_mercenary",
-    "promptProse": "She leans back along a scarred heavy wooden gym bench with one knee bent upward, bracing one hand on the timber edge while brushing stray hair with the other and turning sideways with a defiant smirk off-camera. Overhead hang steel truss beams mounting long flickering cool-white fluorescent tubes deep in the high dark ceiling. Along the left side stand tall caged clerestory windows pouring crisp angled bands of silvery moonlight across dust motes. Beneath her lie scuffed matte grey rubber gym mats streaked with pale chalk dust and stark diagonal shadow bars. Cold sterile fluorescent blue meets warm scuffed timber tones in a vertical candid angle with shallow depth of field.",
+    "promptProse": "Lappland props a boot on the bench with her coat open, kneading her chest while her other hand moves beneath her shorts. Low cool-gray strip lights reflect from the metal walls beside the bench. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning back",
-      "one knee up",
-      "brushing hair",
-      "defiant smirk",
-      "looking sideways",
-      "empty training room",
-      "wooden gym bench",
-      "steel ceiling beams",
-      "fluorescent tubes",
-      "clerestory windows",
-      "silvery moonlight",
-      "dust motes",
-      "grey rubber mats",
-      "chalk dust",
-      "diagonal shadows",
-      "cold fluorescent light",
-      "warm timber tones",
-      "late night",
-      "dramatic mood",
-      "vertical composition",
-      "low candid angle",
+      "open gray trench coat",
+      "torn white tank top",
+      "bare breasts",
+      "boot on bench",
+      "hand on own breast",
+      "masturbation",
+      "training room",
+      "black shorts",
+      "thigh harness",
+      "strip lighting",
+      "metal wall",
       "shallow depth of field",
-      "soft bokeh",
-      "photo background",
       "blurred background",
-      "industrial grit",
-      "natural grain",
-      "high detail"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "training_room",
@@ -78,51 +64,15 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "拉普兰德 · 深夜训练室长凳的狂气独处",
-    "animaCaption": "Reclining boldly on a scuffed wooden training bench with one knee pulled up, she brushes back loose strands while flashing a sharp defiant smirk sideways into the dim room. Long overhead steel beams carry cool-white fluorescent bars high above her. Tall moonlight-washed windows border the left flank above dusty grey gym mats crossed by crisp diagonal shadows. Icy moonlight contrasts against warm weathered wood grain inside a dramatic vertical candid angle with crisp shallow depth of field.",
+    "title": "拉普兰德 · 训练室长凳破损风衣大敞露伤痕美胸腹与狂野自抚",
+    "animaCaption": "Her raised boot rests on the bench beside the cool-lit metal wall. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "overhead steel truss beams holding flickering cool-white fluorescent tubes",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "tall caged clerestory windows streaming crisp silvery moonlight beams",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "scuffed iron weight racks shadowed quietly along a concrete wall",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "matte grey rubber gym mats lightly streaked with pale chalk dust",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_r18_royal_chamber",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 655,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "慵懒斜倚在宽大乌木床榻的堆叠锦枕上，一手轻举温润白玉酒盏微晃酒光，另一手自然搭在软被边缘，微醺凝望窗外圆月",
+    "action": "斜倚锦被，一手举酒盏，另一手向画面外同伴招手，烟气绕过榻柱。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏微低斜侧视角抓拍，借半透纱幔虚化营造古雅朦胧意境",
+    "camera": "intimate medium shot",
     "category": "成人",
     "characterId": "ling_arknights",
     "coverageTags": [
       "daily"
     ],
-    "description": "沉静古雅的岁府寝殿里，檀香青烟绕着雕花榻柱缓缓升起，她慵懒斜倚在锦绣软枕间举起青瓷酒盏，眼波柔和望向雕窗外明月。",
+    "description": "岁府寝殿内红烛高照，锦帐半垂。全裸的令斜倚在堆叠的锦被之间，蓝发如月光般铺满枕席，龙角在烛光下泛着温润的光。她慵懒地朝你招手，声音带着微醺的笑意——「春宵苦短，博士还在等什么呢？过来，与我对饮这最后一杯。」",
     "id": "ling_arknights_r18_royal_chamber",
     "kreaStyleHint": "",
-    "lighting": "案头红烛暖光勾勒青烟与白玉酒盏通透质感，与雕窗透入的清冷银白月辉交错成诗。",
-    "location": "岁府古雅寝殿雕花床榻",
-    "mood": "微醺豪迈、诗意幽玄、古雅月夜、慵懒松弛",
+    "lighting": "warm candlelight, flickering red candle glow, soft silk shadows",
+    "location": "岁府寝殿",
+    "mood": "慵懒私密",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,40 +29,25 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She lounges comfortably against stacked embroidered bolsters on the broad carved ebony bed, raising a luminous white jade cup gently to catch the light while her free hand rests upon the folded quilt edge, her gaze lingering toward the bright moon outside. Above her, sweeping canopy beams support softly draped translucent gauze curtains catching delicate silver shimmer. Along the chamber rear, intricate wooden latticework frames cool indigo sky behind wisps of evening cloud. Beside the lower bed rail sit a lacquered bedside tray and a gently smoking bronze incense burner resting on dark flagstones. Warm lantern amber offsets cool moonlight across carved timber in a graceful vertical candid view with dreamy shallow depth of field.",
+    "promptProse": "Ling reclines among layered silk cushions, raising a wine cup and beckoning to her off-frame companion with her free hand. Dragon smoke curls around the bedposts in red candlelight beyond the half-drawn curtains. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
+      "nude",
       "reclining",
-      "canopy bed",
-      "holding cup",
-      "jade cup",
-      "looking away",
-      "traditional bedroom",
-      "ebony wood",
-      "sheer canopy",
-      "lattice window",
-      "full moon",
-      "night sky",
-      "lacquered tray",
-      "incense burner",
-      "curling smoke",
-      "warm lamp glow",
-      "cool moonlight",
+      "beckoning",
+      "wine cup",
+      "daybed",
+      "dragon smoke",
+      "raising cup",
+      "silk cushions",
+      "red candlelight",
+      "curtains",
       "shallow depth of field",
-      "soft bokeh",
-      "relaxed pose",
-      "classical elegance",
-      "quiet night",
-      "carved wood",
-      "candid framing",
-      "dreamy atmosphere",
-      "soft shadows"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bed",
@@ -74,42 +59,15 @@
       "lamp"
     ],
     "timeOfDay": "深夜",
-    "title": "令 · 岁府寝殿的月夜酒盏",
-    "animaCaption": "She reclines effortlessly against plush bolsters on an ornate ebony canopy bed, tilting a pale jade wine cup gently in one hand while resting the other on the dark patterned quilt, gazing out toward the luminous moon. Translucent canopy gauze drapes softly from high dark beams above intricate lattice windows. Down beside the lower rail rest a lacquered wooden tray and a delicate bronze incense burner emitting thin curling smoke. Warm golden lamp tones mingle with cool silver moonlight in a serene vertical candid composition with soft shallow depth of field.",
+    "title": "令 · 寝殿春宵",
+    "animaCaption": "She raises the cup and beckons to her off-frame companion. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "carved ebony canopy beam",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "lacquered wooden tea tray",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "bronze tripod incense burner",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

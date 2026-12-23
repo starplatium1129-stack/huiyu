@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_shower_steam_translucent",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 785,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "坐在湿润的瓷砖矮凳上，低头静看落在手心的温热水珠",
+    "action": "全裸立于花洒水幕下，水珠顺着白皙肩颈与胸腹流淌，仰头轻抚锁骨",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "竖构图微俯侧拍，收拢高处雾气瓷砖、暖色防潮顶灯与手心水珠",
+    "camera": "cowboy shot, eye level",
     "category": "成人",
     "characterId": "alisa_mikhailovna_kujou",
-    "description": "夜晚充满水汽的现代浴室里，她坐在磨砂玻璃门旁的温润瓷砖长凳上，低头看着指尖接住的温热细水珠。",
+    "description": "被浓郁水汽包裹的玻璃淋浴间内，温热的花洒水幕顺着艾莉银白湿发与玲珑曼妙的娇躯流淌而下。她抬手轻轻抚过优美的锁骨，眼波流转满是动情——「水流好舒服……但被你隔着玻璃这么一直看着，身体……反而变得更烫了。」",
     "id": "alya_r18_shower_steam_translucent",
     "kreaStyleHint": "",
-    "lighting": "顶部暖色防雾嵌灯穿透浓密水汽，在浅灰石纹瓷砖上晕出柔光",
-    "location": "水雾氤氲的现代瓷砖淋浴间",
-    "mood": "静谧、温润而放松",
+    "lighting": "soft diffused warm bathroom light filtered through steam",
+    "location": "现代浴室淋浴间",
+    "mood": "温润湿热与纯净诱惑",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -26,42 +26,26 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits quietly on a low tiled bath stool holding one palm open before her lap, lowering her serene gaze gently to watch warm glistening water droplets pool smoothly across her hand. Above her, a warm recessed ceiling lamp glows softly through drifting plumes of translucent steam filling the modern tiled space. Fogged glass partition walls and damp matte gray tiles wrap both sides quietly, softening stray reflections into gentle ambient shimmer. Along the bottom foreground, wet ceramic tile seams sparkle cleanly with warm condensation beads around the sleek bench corner. Warm amber lamp mist counters cool blue-gray wet tile shadows in a candid vertical perspective shaped by shallow depth of field.",
+    "promptProse": "Viewed through the steamy shower glass, she tilts her face upward beneath the water with one hand at her collarbone. Warm bathroom light diffuses through the steam and outlines her wet hair. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "modern bathroom",
-      "steamy shower",
-      "nighttime",
-      "tiled stool",
-      "seated",
-      "open palm",
+      "nude",
+      "shower",
+      "frosted glass",
+      "steam",
+      "wet hair",
+      "standing",
+      "looking up",
+      "hand on collarbone",
+      "cowboy shot",
+      "wet skin",
       "water droplets",
-      "downcast gaze",
-      "off-camera gaze",
-      "dense steam",
-      "recessed ceiling lamp",
-      "matte gray tile",
-      "fogged glass",
-      "condensation beads",
-      "warm amber mist",
-      "cool blue tile",
-      "quiet pause",
-      "serene mood",
-      "wet surface",
+      "warm lighting",
+      "backlighting",
       "shallow depth of field",
-      "candid vertical",
-      "soft bokeh",
-      "atmospheric vapor",
-      "warm-cool contrast",
-      "minimalist tiles",
-      "soft reflection",
-      "gentle light",
-      "peaceful calm",
-      "cinematic mist"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "shower",
@@ -73,42 +57,26 @@
       "intimate"
     ],
     "timeOfDay": "夜晚",
-    "title": "艾莉莎 · 浴室水汽与暖灯",
-    "animaCaption": "A quiet vertical portrait captures her seated calmly on a low damp tiled stool inside a steam-filled modern shower room. Her serene downcast eyes rest softly on warm glistening water droplets gathering quietly across her relaxed open palm. Warm recessed shower ceiling light diffuses serenely through dense drifting white mist and quiet tiled walls overhead. Fogged shower glass and condensation-beaded matte gray tiles anchor the lower frame under warm amber mist and gentle shallow focus.",
+    "title": "艾莉莎·米哈伊洛夫娜·九条 · 浴室水汽·湿发与薄透水痕",
+    "animaCaption": "Her face tilts into the water, one hand resting at her collarbone behind the steamy glass. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "warm recessed shower ceiling lamp shining softly through dense mist",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "matte gray ceramic tile bench beaded with sparkling droplets",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
         "caption": "glass shower enclosure corner fogged gently by rising steam",
         "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

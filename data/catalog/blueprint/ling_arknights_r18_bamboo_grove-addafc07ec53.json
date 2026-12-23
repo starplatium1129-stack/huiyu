@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_r18_bamboo_grove",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 658,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "斜倚在竹林青石台锦垫上放松身形，一手轻晃温润酒盏，侧眸望向竹叶间洒下的清冷月色。",
+    "action": "侧卧竹林石台锦垫，一手轻勾画面外同伴衣角，散落酒盏在身旁。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "略低斜侧构图，借前景竹影与散落酒盏营造诗意留白",
+    "camera": "intimate medium shot",
     "category": "成人",
     "characterId": "ling_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "月夜的岁府后山竹林清幽如画，她斜卧在青石台软垫上，指尖轻拈青瓷酒盏，微醺的目光望向林间倾泻的碎银月光。",
+    "description": "月下竹林的石台上铺着锦垫，酒盏东倒西歪。全裸的令半醉半醒地侧卧在锦垫上，脸颊浮着薄红，龙角沾着夜色，蓝发散落在竹叶间。她伸手勾住你的衣角，声音软得像化开的酒——「今夜月色这么好……陪我再喝一杯，好不好？」",
     "id": "ling_arknights_r18_bamboo_grove",
     "kreaStyleHint": "",
-    "lighting": "清透月光穿过摇曳翠竹洒下斑驳银辉，与石台边微弱红泥小灯相映",
-    "location": "岁府后山月夜竹林青石台",
-    "mood": "微醺疏朗、月夜诗意、潇洒超然",
+    "lighting": "moonlight filtered through bamboo leaves, dappled silver shadows, soft mist",
+    "location": "岁府后山竹林",
+    "mood": "迷离微醺",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,37 +29,26 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines across a woven cushion resting atop a mossy stone platform inside a bamboo grove, propping her head on one bent wrist while her relaxed dreamy gaze drifts toward a delicate celadon wine cup resting near her fingers. A slender clay wine flask leans beside two overturned porcelain cups and a bronze lantern glowing dimly on the stone slab. Scattered bamboo leaves cling across damp moss crevices, droplets of wine glisten on the smooth rim, and a rolled calligraphy scroll lies partially unfurled near the platform corner. Dense stalks of towering emerald bamboo frame the left side in silver-blue shadow, while the right background dissolves into drifting mountain mist illuminated by a bright full moon rising beyond jagged ridges. Cool lunar rays slice across amber lantern bounce as high bamboo fronds sway in night breeze, framed from a candid oblique angle.",
+    "promptProse": "Ling lies on her side on the cushioned stone platform, catching her off-frame companion's sleeve beside scattered wine cups. Moonlight through bamboo leaves breaks across the cushion and low mist. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "reclining on stone platform",
-      "off-camera gaze",
-      "looking at wine cup",
-      "woven seating cushion",
-      "celadon wine cup",
-      "slender clay wine flask",
-      "overturned porcelain cups",
-      "dim bronze lantern",
-      "rolled calligraphy scroll",
-      "fallen bamboo leaves",
-      "mossy stone slab",
-      "dense emerald bamboo",
-      "drifting mountain mist",
-      "bright full moon",
-      "jagged distant ridges",
-      "silver lunar rays",
-      "warm lantern bounce",
-      "swaying bamboo fronds",
-      "gentle night breeze",
-      "poetic tranquil mood",
-      "carefree serene vibe",
-      "low oblique angle",
-      "candid side framing",
+      "1girl",
+      "solo",
+      "nude",
+      "on side",
+      "wine cups",
+      "stone platform",
+      "cushion",
+      "bamboo grove",
+      "moonlight",
+      "lying on side",
+      "holding sleeve",
+      "leaf shadows",
+      "mist",
       "shallow depth of field",
-      "cinematic moonlit palette",
-      "misty nocturnal atmosphere",
-      "textured moss stone"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "bamboo",
@@ -71,42 +60,34 @@
       "mist"
     ],
     "timeOfDay": "月夜",
-    "title": "令 · 竹林月夜的微醺雅意",
-    "animaCaption": "She reclines comfortably on a woven cushion atop a stone platform in a bamboo grove, looking dreamily toward a celadon wine cup. A clay wine flask, overturned porcelain cups, and a dim bronze lantern share the broad mossy slab. Fallen bamboo leaves gather in damp crevices, wine droplets catch soft light, and a calligraphy scroll lies partially open. Towering bamboo stalks crowd the left while moonlit mountain mist drifts past jagged distant ridges on the right. Silver moonlight balances faint amber lantern glow as bamboo leaves sway lightly, shot from a candid low side angle.",
+    "title": "令 · 竹林微醺",
+    "animaCaption": "She catches her off-frame companion's sleeve beside the scattered wine cups. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.3,
-      0.24,
-      0.86,
-      0.68
+      0.06,
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "slender clay wine flask beside overturned celadon wine cups on stone",
-        "bbox": [
-          0.65,
-          0.7,
-          0.97,
-          0.99
-        ]
-      },
-      {
         "caption": "low bronze lantern glowing dimly beside scattered bamboo leaves",
         "bbox": [
-          0.65,
+          0.06,
           0.01,
-          0.97,
-          0.22
+          0.72,
+          0.17
         ]
       },
       {
         "caption": "tall swaying bamboo stalks illuminated by pale misty moonlight",
         "bbox": [
-          0.3,
-          0.01,
-          0.63,
-          0.22
+          0.06,
+          0.83,
+          0.72,
+          0.99
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

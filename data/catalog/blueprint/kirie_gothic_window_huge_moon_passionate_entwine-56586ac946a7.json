@@ -1,60 +1,45 @@
 {
   "kind": "blueprint",
   "id": "kirie_gothic_window_huge_moon_passionate_entwine",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2369,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kirie_gothic_window_huge_moon_passionate_entwine",
     "characterId": "kagari_no_kirie",
     "outfitId": "crimson_silk_peignoir",
-    "title": "篝之雾枝 · 月夜落地窗前的温柔相依",
+    "title": "篝之雾枝 · 月夜落地窗前的交颈缠绵",
     "category": "私密温存",
     "description": "巨大哥特式拱窗外是一轮硕大的圆月。真丝睡袍完全敞开滑落在脚踝处，雾枝双手环抱住对方的脖颈，双腿紧紧盘在腰间，眼底带着被彻底征服的迷离与无尽的依恋。",
-    "recommendedSize": "1024x1536",
-    "location": "巨型圆月映照的高塔石拱落地窗前",
-    "action": "倚坐在冰凉的石质窗台边沿，双臂轻环膝前放松肩膀，微合双眸侧脸迎向倾泻而入的磅礴月华与静谧夜风",
+    "recommendedSize": "832x1216",
+    "location": "tower ballroom before towering stone arched window framing an enormous luminous full moon",
+    "action": "真丝睡袍完全敞开滑落在脚踝处，雾枝双手环抱住对方的脖颈，双腿紧紧盘在腰间",
     "timeOfDay": "night",
     "lighting": "magnificent silver full moon backlighting their intertwined silhouette with ethereal silver glow",
-    "camera": "竖屏远侧构图，冷冽满月逆光勾勒柔和轮廓，石廊深处点缀暖色壁灯，浅景深",
+    "camera": "medium shot, side view",
     "mood": "温存与神圣",
-    "promptProse": "She sits perched along the cool carved stone window ledge wrapping her arms gently around her knees, closing her eyes softly into billowing moonlight. High above her, a monumental full moon dominates a soaring pointed stone arch overlooking drifting silver mist. Along the left edge, weathered gothic stone mullions rise sharply beside trailing dark velvet drapery. To the right, an ancient wrought-iron wall sconce radiates a tiny ember of warm amber light across deep masonry shadows. Cold pearlescent moonbeams balance faint golden indoor glow in a poetic vertical capture with shallow depth of field and delicate ambient textures across the surrounding room.",
+    "promptProse": "Framed against a vast full moon outside a tall gothic window, Kirie clings to her partner with arms looped around his neck and legs wrapped tightly around his waist as they share a lingering kiss. Cool silver moonlight rims both figures against the dark chamber. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "sitting",
-      "hugging knees",
-      "closed eyes",
-      "leaning",
-      "stone sill",
-      "arched window",
-      "gothic",
-      "tower",
-      "castle",
-      "giant moon",
+      "1boy",
+      "hetero",
+      "carrying",
+      "arms around neck",
+      "kissing",
+      "gothic window",
       "full moon",
       "moonlight",
-      "backlight",
-      "night sky",
-      "clouds",
-      "wall sconce",
-      "velvet curtain",
-      "stone wall",
+      "backlighting",
       "night",
-      "wind",
-      "peaceful",
-      "cool lighting",
-      "silver glow",
-      "warm accent",
+      "from side",
+      "medium shot",
       "shallow depth of field",
-      "cinematic",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She leans calmly on the wide limestone ledge hugging her knees gently with closed eyes turned to pouring lunar glow. An enormous radiant full moon fills the pointed stone archway towering high above her. Dark vertical stone framing defines the left side while a dim glowing sconce softens shadows along the right tower wall. Pale moonlight pools across the carved sill floor below in an ethereal vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes.",
+    "animaCaption": "Held aloft before the tall gothic arched window under a giant full moon, she wraps her arms around her partner's neck and locks both bare legs around his waist in a deep kiss as her crimson silk peignoir falls open to her ankles. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -72,48 +57,13 @@
     ],
     "nsfwProse": "Her floor-length blood-red silk peignoir with black lace trim hangs completely open and slipped off her shoulders, leaving her breasts, back, and hips bare in the moonlight.",
     "mossCharacterBox": [
-      0.28,
-      0.18,
-      0.92,
-      0.84
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "colossal luminous full moon filling a soaring pointed stone arch",
-        "bbox": [
-          0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "weathered vertical stone window mullion draped by dark velvet",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
-          0.17
-        ]
-      },
-      {
-        "caption": "dim glowing wrought iron wall sconce mounted on masonry",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "cool carved limestone window ledge flooded with pale moonbeams",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

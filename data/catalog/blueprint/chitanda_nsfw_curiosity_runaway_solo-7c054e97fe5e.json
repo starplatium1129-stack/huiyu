@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "chitanda_nsfw_curiosity_runaway_solo",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1494,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "chitanda_nsfw_curiosity_runaway_solo",
-    "title": "千反田爱瑠 · 藏书楼深夜的星图沉思",
+    "title": "千反田爱瑠 · 藏书楼深夜的好奇心失控",
     "category": "私密自持",
     "characterId": "chitanda_eru",
     "description": "私人工作室的静谧深夜。被好奇心驱使的爱瑠反锁了门，只穿着解开衣襟的水手服长裙，独自躺在拼起的书桌上。手指在腿间探索出湿润的水声，紫瞳彻底失去焦点——「平时被奉太郎注视着的地方……只要碰一下就会颤抖……这就是所谓的……恋爱心理吗？」",
-    "location": "熄灯后的私人地学与古籍工作室长桌前",
-    "action": "趴伏在拼合木桌边缘轻托下巴，手指轻点泛黄星图与笔记页，望向窗外静夜微露憧憬",
+    "location": "神山毕业后地学私人工作室·熄灯后",
+    "action": "仰卧拼合课桌制服裙掀起自抚，另一手停在发间，双腿大开失神高潮",
     "timeOfDay": "深夜",
     "lighting": "窗外冷色月光与书桌暖台灯交错，桌沿下保留柔和阴影",
-    "camera": "竖构图微侧近景，凸显桌面星图与窗外深蓝夜空层次",
+    "camera": "cowboy shot, first-person view from above",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "indoors",
@@ -25,42 +25,37 @@
       "warm_lighting",
       "cowboy_shot"
     ],
-    "promptProse": "She leans forward with her forearms resting gently across the smooth wooden study table, propping her chin on one palm while her other fingertip rests lightly on a faded folded star chart beside her open notebook, looking wistfully out toward the dark window sky. Overhead, quiet timber crossbeams frame a tall darkened mullion window tinged with deep cobalt moonlight. Soft blue reflections trace down the upper plaster wall above shelves of rolled parchment scrolls. Along the bottom table edge, smooth pale oak grain supports a brass magnifying lens beside the edge of the paper chart. Cool cobalt moonlight contrasts delicately with warm faded parchment tones at a candid vertical angle with shallow depth of field.",
+    "promptProse": "She lies across two joined desks with one hand between her thighs and the other in her hair, which falls over the edge beneath the studio windows. Cool moonlight meets a warm desk lamp, leaving soft shadows below the desk edges. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "nsfwProse": "",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "leaning on table",
-      "chin on palm",
-      "star chart",
-      "touching paper",
-      "open notebook",
-      "looking out window",
-      "off-camera gaze",
-      "wistful expression",
-      "study room",
-      "late night",
-      "mullion window",
-      "timber beams",
-      "cobalt moonlight",
-      "rolled scrolls",
-      "oak tabletop",
-      "brass magnifier",
-      "warm parchment",
-      "cool blue night",
+      "cowboy shot",
+      "indoors",
+      "bedroom",
+      "night",
+      "moonlight",
+      "warm lighting",
+      "private studio",
+      "desks",
+      "sailor uniform",
+      "white blouse",
+      "navy pleated skirt",
+      "open clothes",
+      "topless",
+      "skirt lift",
+      "crotchless panties",
+      "lying",
+      "on back",
+      "masturbation",
+      "hand in hair",
+      "spread legs",
+      "desk lamp",
+      "from above",
       "shallow depth of field",
-      "candid portrait",
-      "side angle",
-      "quiet curiosity",
-      "vintage charm",
-      "soft shadows",
-      "reflective mood"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -71,41 +66,14 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "Resting her forearms casually on a long wooden study table, she props her chin lightly and places a fingertip atop a vintage star chart while gazing wistfully off toward the night window. Overhead, dark ceiling beams meet tall mullion glass tinted deep cobalt blue. Along the lower edge, smooth oak planks support a brass magnifying glass beside the curled chart corner. Cool moonlight balances warm old paper hues in a candid vertical portrait frame with softly blurred background depth and gentle tonal balance.",
+    "animaCaption": "Lying on her back with her legs parted, her hair falls over the joined desk edges beneath the studio windows. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "dark timber ceiling crossbeams above a cobalt-tinted mullion window",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "small antique brass magnifying lens resting flat on oak wood",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "curled corner edge of the faded parchment chart on the table",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

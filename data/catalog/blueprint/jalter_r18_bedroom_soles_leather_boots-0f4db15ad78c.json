@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "jalter_r18_bedroom_soles_leather_boots",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 173,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "jalter_r18_bedroom_soles_leather_boots",
     "characterId": "jeanne_alter",
-    "title": "贞德[Alter] · 新宿雨夜窗边的静坐小憩",
+    "title": "贞德[Alter] · 新宿雨夜的傲娇卸甲",
     "description": "成年黑贞坐在公寓床沿，皮夹克松开，一只靴子放在床垫上，双手解开靴侧拉链；雨夜霓虹沿银发与衣缘映出蓝紫光。",
     "outfitId": "leather_jacket_boots_only",
     "sceneTags": [
@@ -20,38 +20,26 @@
       "wet_hair",
       "leather_jacket"
     ],
-    "promptProse": "She sits perched along the cushioned edge of a low modern bed leaning forward slightly, both hands resting loosely against the quilted mattress edge while her guarded gaze tracks raindrop trails across the dark glass. Overhead, tall matte black window mullions divide the upper rain-streaked glass overlooking distant misty glows. Heavy charcoal drapery hangs neatly down the outer sides, framing muted steel-blue urban reflections. At the bottom edge, smooth pale oak flooring reflects faint violet neon ripples from far below. Cool rain-washed blue window light balances warm dim bedside amber in moody vertical framing with shallow depth of field.",
+    "promptProse": "Adult Jeanne Alter sits at the bed edge with one boot on the mattress, unzipping it with both hands. Neon rainlight outlines her open leather jacket and silver hair. Dim warm apartment light mixes with the blue and magenta city reflections. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "blurred background",
-      "photo background",
-      "vertical composition",
       "1girl",
       "solo",
-      "seated",
-      "bedside",
-      "rainy night",
-      "city window",
-      "off-camera gaze",
-      "calm expression",
-      "cool blue light",
-      "warm amber bounce",
-      "indoor",
-      "moody atmosphere",
-      "quiet room",
+      "open black leather jacket",
+      "nude",
+      "black boots",
+      "sitting",
+      "bed",
+      "unzipping",
+      "rain",
+      "neon lights",
+      "full body",
+      "night",
+      "wet hair",
+      "warm lighting",
+      "low angle",
       "shallow depth of field",
-      "natural posture",
-      "candid photography",
-      "soft bokeh",
-      "realistic texture",
-      "natural lighting",
-      "subtle film grain",
-      "balanced framing",
-      "depth layering",
-      "organic shadows",
-      "rich atmosphere",
-      "cinematic tones",
-      "crisp focus",
-      "gentle contrast"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -63,63 +51,37 @@
     ],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "高层公寓暴雨拍打落地窗的深夜卧室",
-    "action": "侧坐在宽大床沿微微弯腰前倾，双手交叠轻轻搭在膝侧软垫边缘，冷峻侧眸望向窗外蜿蜒雨痕",
+    "location": "新宿高层公寓落地窗前",
+    "action": "坐床沿，一只靴子放在床上，双手解开靴侧拉链。",
     "timeOfDay": "深夜",
     "lighting": "rainy neon city glow, blue and magenta street reflections, dim warm apartment light",
-    "camera": "竖构图略低平视微居中，左右保留落地窗框与暗色帘幕，浅景深聚焦雨夜氛围",
+    "camera": "full body, slightly low angle",
     "mood": "傲娇冷冽",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Inside a quiet high-rise bedroom during a rainy night, she sits poised along the bed edge leaning gently forward, resting both hands lightly on the smooth bedding while gazing sideways at raindrops streaking down the glass. Tall dark window frames cross the upper glass pane. Heavy charcoal curtains drape along both left and right edges above smooth oak floorboards below. Cool blue rainy light balances a faint warm bedside lamp glow in candid vertical framing with shallow depth of field.",
+    "animaCaption": "Both hands unzip the boot resting on the mattress beside the bed edge. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
-      0.28,
+      0.06,
       0.18,
-      0.92,
-      0.84
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall rain-streaked apartment window pane against night mist",
         "bbox": [
+          0.06,
           0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "heavy dark charcoal curtain panel hanging straight down",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
+          0.72,
           0.17
         ]
-      },
-      {
-        "caption": "sleek matte black bedside table edge in shadow",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "smooth pale oak floorboards reflecting cool night glow",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

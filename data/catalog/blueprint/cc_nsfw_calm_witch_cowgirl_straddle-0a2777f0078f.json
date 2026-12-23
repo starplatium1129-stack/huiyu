@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "cc_nsfw_calm_witch_cowgirl_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1320,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "她从容盘坐在深色木框软榻中央的松软靠枕旁，一手轻撑在柔软织物表面，微倾肩头半垂眼帘，嘴角噙着一抹深邃温柔的淡笑望向一侧。",
+    "action": "全裸正面跨坐缓慢起伏骑乘，双手按在膝头，俯身凝视低语，眼神充满深邃爱意",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "宽幅横向夜景抓拍，人物居于画面右侧，左侧延展素色纱幔、暖光壁灯与矮木茶几，浅景深营造宁静私密氛围。",
+    "camera": "from below, pov, cowboy shot",
     "category": "主控骑乘",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -22,46 +22,32 @@
     "id": "cc_nsfw_calm_witch_cowgirl_straddle",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "壁炉幽暗的暖红炭火微光",
-    "location": "深夜柔和灯火笼罩的宽阔厚垫软榻",
+    "location": "柔软厚垫床榻中央",
     "mood": "从容魅惑",
     "negativeTokens": [],
     "nsfwProse": "Completely unclothed in a slow cowgirl position, her bare chest leans forward over her partner as her hips move in deliberate, unhurried rhythm.",
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits unhurriedly among plush woven pillows on the wide cushioned daybed, bracing one palm gently into the soft linen mattress while she tilts her face away with a calm, knowing half-smile toward the quiet lamplight. Layered textured throws spill softly over the dark timber platform frame beside low wooden floorboards. Across the left side of the alcove, sheer pale curtains diffuse faint city glow behind a small brass floor lamp. A low side table holds a stoneware teapot and two resting ceramic cups catching soft warm highlights. Warm amber bedside light contrasts delicately against cool indigo shadows near the windowpane, rendered in candid wide framing with a shallow depth of field.",
+    "promptProse": "Seen from a low first-person angle on silk bedding beside a smoldering hearth, C.C. sits astride her partner's lap with both hands braced composedly on her knees and leans down toward him. The dim red fireplace light catches her calm, intimate gaze and the faint glowing mark on her forehead. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "horizontal composition",
-      "wide angle",
-      "candid",
-      "off-center",
-      "seated on daybed",
-      "hand on mattress",
-      "looking sideways",
-      "gentle smile",
-      "serene expression",
-      "wooden daybed",
-      "plush pillows",
-      "linen throw",
-      "sheer curtain",
-      "brass floor lamp",
-      "low side table",
-      "stoneware teapot",
-      "ceramic cup",
-      "dark floorboards",
-      "night",
-      "indoor",
-      "warm amber lamp",
-      "cool indigo shadow",
-      "soft contrast",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "hands on knees",
+      "leaning forward",
+      "forehead mark",
+      "looking down",
+      "bedroom",
+      "fireplace",
+      "red lighting",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "bokeh",
       "blurred background",
-      "photo background",
-      "woven fabric texture",
-      "intimate calm",
-      "film grain"
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -76,8 +62,8 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "C.C. · 深夜软榻上的从容低语",
-    "animaCaption": "A candid wide horizontal night photo shows her seated gracefully among soft cushions on a wide wooden daybed, resting one hand gently on the textured mattress while offering a serene, tender smile off to the side. Draped pale curtains and a compact brass floor lamp frame the left side of the hushed alcove. A low timber table nearby holds a quiet stoneware teapot under subtle amber glare. Warm golden lamp illumination balances cool blue window shadows, maintaining tactile fabric depth and a softly blurred background.",
+    "title": "C.C. · 不老魔女的从容低语骑乘",
+    "animaCaption": "Completely nude on the silk-sheeted bedroom bed in the dim crimson ember glow of the fireplace, she straddles her partner's waist with both hands resting calmly on her knees and leans close to whisper as the faint red Geass sigil shines on her forehead. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "nude",
       "sex",
@@ -89,39 +75,11 @@
     ],
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "slender brushed brass floor lamp crowned by a glowing linen shade",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "matte stoneware teapot resting steadily on a low dark wooden table",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "translucent pale window curtain swaying softly against cool midnight blue",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_r18_b7_02",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1660,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shorekeeper_r18_b7_02",
-    "title": "守岸人 · 寂静之海的黑石水镜",
+    "title": "守岸人 · 寂静之海黑石水镜水光湿身独奏",
     "category": "水光湿身",
     "characterId": "shorekeeper",
-    "description": "无垠寂静的黑石水镜中央，她静静坐靠在光滑的浅水黑石台阶上，目光微垂注视水面荡开的星屑光晕与悬浮晶石。",
-    "location": "如镜面般静止的深夜黑石海岸浅水区",
-    "action": "安静斜坐于浅水黑石平台上，指尖轻划澄澈微凉镜面海水，垂眸凝视微光晶石",
+    "description": "漂浮着发光晶石的宁静水镜。守岸人赤裸着身体浸泡在如镜面般的水面中，湿透的蓝发如蛛网般在水底散开。单手在温凉的水波下抚摸着自己为漂泊者而觉醒的花核，紫色眼眸倒映着天空中的星旋——「数据里没有记载这种刺痛……心跳的频率……已经超出安全阈值了……」",
+    "location": "黑石海洋静止水域·夜",
+    "action": "水镜中全裸沉浸发丝如网，手探水底自抚，晶石微光闪烁，神性双眸迷离轻喘",
     "timeOfDay": "night",
-    "lighting": "穹顶星海与微光晶石洒下幽蓝银紫交错的冷冽微光，水面如玻璃般清晰倒映",
-    "camera": "竖屏贴近水面略俯斜侧抓拍，突出辽阔镜面星光倒影",
-    "mood": "神性、空灵、静谧而略带幽邃梦境感的星海之夜",
+    "lighting": "liquid_reflection_lighting",
+    "camera": "intimate vertical medium shot",
+    "mood": "湿身水光与私密自持",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,41 +30,26 @@
       "night",
       "crystals"
     ],
-    "promptProse": "She sits sideways with serene grace atop a flat black basalt shoal, brushing one fingertip lightly across glassy shallow seawater to wake luminous circular ripples while gazing downward at a faintly glowing crystal resting nearby. Overhead, an infinite dark indigo sky brims with crisp silver starlight descending quietly toward a glassy unbroken horizon. To the left and right, jagged silhouettes of dark volcanic tide rocks emerge silently from hushed nocturnal mists. Below her resting palm, crystalline midnight water mirrors glittering pale stars alongside shimmering translucent blue droplets. Cool silvery starlight balances soft cyan crystal radiance in an expansive vertical candid composition refined with soft shallow depth of field.",
+    "promptProse": "She touches herself beneath the calm ocean surface, her blue hair fanned out underwater while floating crystals light the surrounding ripples. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "sitting",
-      "sideways",
-      "touching water",
-      "looking down",
-      "glowing crystal",
-      "black stone",
-      "shallow sea",
-      "mirror water",
-      "starry sky",
-      "indigo night",
-      "volcanic rock",
+      "Shorekeeper",
+      "sea",
+      "crystals",
+      "long hair",
+      "night",
+      "glowing water",
+      "nude",
+      "masturbation",
+      "hand between legs",
+      "floating hair",
       "water ripples",
-      "silver starlight",
-      "cyan glow",
-      "cool tones",
-      "reflective surface",
+      "medium shot",
       "shallow depth of field",
-      "soft bokeh",
-      "serene mood",
-      "quiet coast",
-      "mystical night",
-      "candid framing",
-      "misty horizon",
-      "calm expression",
-      "ethereal atmosphere"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -79,50 +64,14 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She sits calmly sideways on a smooth black stone tidal ledge, trailing her fingertips quietly through clear shallow seawater while gazing down toward a softly shining crystal. Above her stretches a vast indigo night sky glowing richly with mirrored starlight. Dark basalt sea rocks flank either edge over mirror-calm water shimmering with silver reflections below. Cool celestial blues weave around delicate cyan glow in an ethereal vertical candid view shaped by smooth shallow depth of field.",
+    "animaCaption": "Her hair fans out beneath the calm water while floating crystals illuminate the surrounding ripples. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.28,
-      0.18,
-      0.92,
-      0.84
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "starlit indigo night sky",
-        "bbox": [
-          0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "dark volcanic basalt rock",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
-          0.17
-        ]
-      },
-      {
-        "caption": "distant misty sea horizon",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "star-mirroring shallow black water",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

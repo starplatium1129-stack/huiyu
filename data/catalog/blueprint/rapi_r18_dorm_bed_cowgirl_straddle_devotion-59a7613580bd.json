@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "rapi_r18_dorm_bed_cowgirl_straddle_devotion",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1805,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "rapi_r18_dorm_bed_cowgirl_straddle_devotion",
-    "title": "拉毗 · 深夜宿舍床畔柔光",
+    "title": "拉毗 · 宿舍软床跨坐乘骑的深情忠诚献身",
     "category": "终极温存",
     "characterId": "rapi_nikke",
     "outfitId": "nsfw_nude",
     "adult": true,
-    "description": "昏黄温暖的宿舍卧室内夜色静谧，柔和床头灯洒在略带褶皱的棉麻床单与木桌茶杯上。",
-    "location": "灯光温润柔和的私密宿舍卧室",
-    "action": "安静盘坐在柔软床沿，指尖轻搭在身旁抱枕上，微垂眼帘望向床头暖光映亮的闹钟与水杯",
+    "description": "前哨基地温暖的宿舍大床上，拉毗全裸跨坐在仰卧的指挥官身上，主动摆动腰肢起伏套弄。解开束缚的长发如丝缎般披散在雪白香肩，被汗水微湿。雄伟丰挺的硕大乳房随着每一次向下重重坐实而剧烈波涛汹涌，挺立充血的粉红乳头让人垂涎欲滴。紧致而温热的妮姬内部肉壁贪婪地将指挥官死死绞紧。拉毗双手撑在指挥官胸膛，眼神如水般温柔沉沦，微张的红唇吐出灼热喘息，眼角含着快感到达巅峰的满足泪光，向心爱之人全心全意献出自己的一切。",
+    "location": "昏黄温暖、床单凌乱的私密宿舍卧室",
+    "action": "跨坐在指挥官身上起伏乘骑，双手抚在指挥官胸口，眼神沉醉依恋，娇喘连连",
     "timeOfDay": "深夜",
-    "lighting": "床头小台灯投出昏黄安心的暖晕，窗外深沉夜蓝静静停驻在窗帘边缘。",
-    "camera": "平视宽幅横构图，人物偏左，右侧展现暖光床头柜上的小闹钟与整洁玻璃水杯",
-    "mood": "温和、安然、静谧",
-    "recommendedSize": "1536x960",
+    "lighting": "柔和浪漫的床头暖光，阴影在两人相贴的身体间交织",
+    "camera": "from below, pov, medium shot",
+    "mood": "深情极致",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "sensual",
       "character_featured"
@@ -44,37 +44,24 @@
     ],
     "promptTokens": [
       "1girl",
-      "solo",
-      "horizontal composition",
-      "wide shot",
-      "candid",
-      "sitting",
-      "cross-legged",
-      "bed",
-      "pillow",
-      "cushion",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "hands on chest",
+      "looking down",
       "bedroom",
-      "dormitory",
-      "nightstand",
-      "alarm clock",
-      "water glass",
-      "bedside lamp",
-      "curtains",
-      "night",
-      "indoor",
-      "warm glow",
-      "cool shadows",
-      "looking away",
-      "calm expression",
-      "gentle",
-      "quiet",
-      "cozy",
-      "soft focus",
-      "depth of field",
+      "messy bed",
+      "sweat",
+      "candlelight",
+      "warm lighting",
+      "from below",
+      "medium shot",
+      "shallow depth of field",
       "blurred background",
       "photo background"
     ],
-    "promptProse": "Seated peacefully cross-legged near the soft edge of the neatly made bed, she rests her fingertips gently atop a plump side cushion beside her, looking calmly sideways toward the glowing bedside lamp. Smooth pale linen sheets catch warm amber gradients along the tranquil dormitory mattress. A compact oak nightstand on the right holds a round analog alarm clock beside a clear glass of water. Cool dark night air presses quietly against drawn blackout drapes framing the far bedroom window. Warm intimate bedside lamp glow contrasts with cool muted blue room shadows in a candid wide frame with shallow depth of field.",
+    "promptProse": "Viewed from a low first-person angle on a rumpled dorm bed lit by amber candlelight, Rapi rides astride her partner with both palms steadied against his chest. Drops of sweat trace down her waist as she gazes down with quiet, unguarded affection. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "nsfwTokens": [
       "nude",
@@ -87,42 +74,14 @@
       "parted lips"
     ],
     "nsfwProse": "Unclothed in a cowgirl position over her partner's hips, her bare breasts sway with each motion and her skin flushes warmly in the dim candlelight.",
-    "animaCaption": "Seated quietly cross-legged at the soft edge of a tidy dormitory bed, she rests her fingers lightly upon a cushioned pillow while looking peacefully sideways toward the bedside light. Smooth pale bed linens reflect gentle amber warmth beside a neat oak nightstand holding a small round clock and clear water glass. Drawn curtains darken the quiet night window across the serene bedroom. Warm glowing lamp light balances cool shadowy edges in a candid wide horizontal view with shallow depth of field.",
+    "animaCaption": "Completely nude atop the tangled dark sheets in warm candlelight, she straddles her partner's lap with both hands pressed to his chest and looks down at him with a flushed, devoted gaze and parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "a warm glowing bedside lamp",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "a clear glass water tumbler",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "a dark drawn window curtain",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_r18_b9_02",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1759,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "togawa_sakiko_r18_b9_02",
-    "title": "丰川祥子 · 窄小浴室的静夜微光",
+    "title": "丰川祥子 · 廉价出租屋狭窄浴缸冷水浸泡水光湿身",
     "category": "水光湿身",
     "characterId": "togawa_sakiko",
-    "description": "深夜旧公寓狭窄的浴室里，她蜷坐在微凉的搪瓷浴缸内，双臂环抱膝前静静低头，目光凝视水面上不断滴落形成的细小同心圆。",
-    "location": "深夜冷清的旧公寓瓷砖浴室",
-    "action": "蜷坐在狭窄浴缸内低头凝视水滴涟漪，姿态安静内敛。",
+    "description": "打完一整天客服兼职后的冰冷水洼。祥子赤裸着身体蜷缩在泛黄狭窄的塑料小浴缸里，水龙头滴答滴答漏水。她把头埋在膝盖间，单手在微凉的水流中自虐般抽弄着自己干涩的花径，咬破嘴唇哭出声——「什么大小姐……什么钢琴天才……连给爸爸买酒的钱都拿不出来……哈啊……」",
+    "location": "没落后的廉价破旧出租屋浴室·深夜",
+    "action": "蜷缩窄小浴缸冷水浸泡，单手探入腿间自虐自抚，咬唇哭泣泪水混杂水滴",
     "timeOfDay": "night",
-    "lighting": "顶灯暗淡发白，泛出潮湿瓷砖的冷灰反光与细微水滴高光",
-    "camera": "竖屏略高俯拍抓拍，窄小冷瓷砖放大静谧情绪",
-    "mood": "冷冽、孤寂、克制而细腻",
+    "lighting": "liquid_reflection_lighting",
+    "camera": "intimate vertical medium shot",
+    "mood": "湿身水光与私密自持",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,39 +30,26 @@
       "cold_water",
       "water_droplets"
     ],
-    "promptProse": "She curls quietly inside the narrow aging porcelain bathtub, hugging herself calmly while lowering her composed gaze steadily toward faint concentric ripples formed by a dripping faucet. Overhead, yellowed matte ceramic tiles rise tightly under a single cool ceiling bulb veiled faintly in sparse evening condensation. Rust-spotted metal pipes run sparsely along dim damp grout lines inside the quiet compact washroom. Below her folded wrist, pale translucent bathwater reflects stark cool bulb glare near peeling caulk along the curved enamel tub rim. Cold sterile fluorescent blue contrasts muted damp gray shadow in a vertical candid framing with shallow depth of field.",
+    "promptProse": "After her call-center shift, Sakiko huddles in the narrow bathtub, touching herself while crying beneath the flickering fluorescent tube. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
+      "adult",
       "1girl",
       "solo",
-      "vertical composition",
-      "small bathroom",
-      "old apartment",
-      "night",
-      "bathtub",
-      "curled up",
-      "looking down",
-      "looking away",
-      "quiet mood",
-      "melancholic",
-      "ceramic tiles",
-      "single bulb",
-      "metal pipes",
-      "condensation",
-      "enamel tub",
-      "water ripples",
-      "faucet drip",
-      "cool blue light",
-      "damp gray",
-      "solitary",
-      "restrained",
-      "candid",
+      "nude",
+      "huddled",
+      "masturbation",
+      "crying",
+      "plastic bathtub",
+      "cold water",
+      "apartment",
+      "fluorescent light",
+      "medium shot",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -78,41 +65,14 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She rests curled quietly inside a tight old-fashioned bathtub, gazing softly downward at gentle water ripples widening beneath a slow faucet drip. Small matte ceramic tiles line the cramped walls brightly beneath a plain cool bulb overhead. Dim pale bathwater mirrors stark ceiling glow cleanly near the smooth curved enamel edge below. Quiet cold tones shape this restrained solitary vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
+    "animaCaption": "After the call-center shift, she huddles beneath the narrow bath's flickering fluorescent tube. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "bare cool ceiling bulb illuminating small matte ceramic tiles",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "pale glistening bathwater rippled gently by a slow faucet drip",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "curved enamel bathtub edge showing faint damp reflections",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

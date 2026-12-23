@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "asuna_nsfw_bedroom_missionary_sweet",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1374,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "asuna_nsfw_bedroom_missionary_sweet",
-    "title": "结城明日奈 · 木屋二楼枕畔的深夜温存",
+    "title": "结城明日奈 · 毛衣褪半与开档蕾丝战袍床褥仰卧",
     "category": "成人私密",
     "characterId": "asuna_yuuki",
-    "description": "木屋二楼的卧室安静温暖，她侧倚在松软的羽绒枕间轻拢柔软薄被，目光温柔地望向床头暖灯投下的柔和木影。",
-    "location": "温馨双层木屋二楼私人卧室羽绒大床",
-    "action": "侧倚于羽绒大床枕褥间，手指轻抚温暖被角，视线安静地落在床畔台灯微光上",
+    "description": "米白色的居家针织毛衣被推高堆在锁骨之上，露出一对饱满粉润、青筋微透的丰盈双乳与挺立粉红乳头。下身身着半透明细带开档蕾丝内裤，双腿曲起大开，毫无保留地展现着水汽润泽的粉嫩小穴。亚丝娜双手轻捧丰乳，指尖陷进软肉，栗色长发散成一泓春水铺满羽绒枕，双眸蒙着迷离泪光与极致纯爱的深情。",
+    "location": "22层木屋二楼私人卧室羽绒大床",
+    "action": "毛衣推高露乳身着开档蕾丝，仰卧大开双腿展示粉嫩花瓣，双手捧乳抚弄，深情迷离含泪",
     "timeOfDay": "深夜",
-    "lighting": "暖琥珀色床头小灯映亮原木墙面与白色床品，窗外森林夜色沉静",
-    "camera": "竖幅木屋夜色人像构图，低机位贴近枕褥的柔和侧角，以暖灯微晕与浅景深柔和虚化木墙。",
-    "mood": "温柔、安心、宁静而甜蜜的深夜氛围",
+    "lighting": "床头昏暗壁灯投射下的温暖蜜色光芒，香汗在肌肤上闪耀",
+    "camera": "from above, pov, cowboy shot",
+    "mood": "新婚初夜般的纯爱眷恋、极致柔情奉献",
     "sceneTags": [
       "nsfw",
       "solo",
@@ -29,41 +29,28 @@
       "pink_nipples",
       "hand_on_breast"
     ],
-    "promptProse": "She reclines sideways amid plush down pillows in the cozy upstairs cabin bedroom, her fingertips brushing gently along the warm folded corner of a soft duvet while her tender gaze drifts off-camera toward the bedside lamp glow. High across the upper frame, slanted knotty pine loft beams glow softly under quiet amber evening bounce lighting. Muted wooden plank walls create an intimate cocoon of warmth and gentle nocturnal hush around her restful posture. Near the lower corners, a fabric drum bedside lamp emits a mellow golden halo from the left beside plump down pillows framed neatly in folded cotton on the right. Warm amber lamp glow harmonizes gracefully with cool midnight blue attic shadows, captured from a candid low vertical side angle with shallow depth of field.",
+    "promptProse": "Viewed from above across the white linen cabin bed warmed by a bedside lamp, Asuna lies on her back with her long hair fanned over the pillow and her knees bent apart, gazing upward with tearful, tender affection. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwProse": "Her oversized cream ribbed turtleneck sweater is pushed high above her bare breasts and erect nipples while sheer crotchless lace panties frame her spread thighs and exposed pussy.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "sideways posture",
-      "looking away",
-      "off-camera gaze",
-      "loft bedroom",
-      "log cabin",
-      "night",
-      "down pillows",
-      "soft duvet",
-      "slanted ceiling",
-      "pine wood",
+      "lying",
+      "on back",
+      "knees up",
+      "hands on chest",
+      "teary eyes",
+      "heavy blush",
+      "looking at viewer",
+      "bedroom",
+      "white sheets",
       "bedside lamp",
-      "fabric shade",
-      "warm glow",
-      "cozy hush",
-      "amber lamplight",
-      "cool blue shadows",
-      "low side angle",
-      "candid realism",
-      "portrait framing",
-      "gentle warmth",
-      "plush textures",
+      "warm lighting",
+      "from above",
+      "cowboy shot",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -93,40 +80,22 @@
       "brown_eyes"
     ],
     "identityProseOverride": "Asuna Yuuki from Sword Art Online, with waist-length chestnut hair worn loose and hazel-brown eyes.",
-    "animaCaption": "In a cozy vertical portrait inside a timber loft bedroom, she rests sideways among fluffy down pillows, fingertips brushing the folded edge of a soft duvet while gazing calmly off-camera toward soft bedside lamplight. Slanted pine ceiling boards stretch overhead, softly reflecting gentle evening warmth across natural wood grain. Below, a glowing fabric bedside lamp anchors the left corner opposite plump white pillows resting cleanly along the right edge. Golden lamp radiance softens against cool nocturnal blue shadows through a candid low side angle and dreamy shallow depth of field.",
+    "animaCaption": "Lying back across the white bedroom sheets with knees raised wide apart and a chunky cream knit sweater bunched above her bare breasts, she cups her chest tenderly with tear-misted eyes while sheer crotchless lace panties leave her pussy openly exposed. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "slanted pine wood loft ceiling glowing gently beneath dusk light",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
         "caption": "fabric drum bedside lamp casting soft golden pool",
         "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "plump white down pillow resting softly against folded quilt",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
     ]

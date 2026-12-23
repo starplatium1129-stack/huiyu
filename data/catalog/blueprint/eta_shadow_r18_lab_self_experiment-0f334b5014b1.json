@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_lab_self_experiment",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2843,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "eta_shadow_r18_lab_self_experiment",
     "characterId": "eta_shadow",
     "outfitId": "researcher_lab_coat",
-    "title": "埃塔 · 地下实验室的深夜记录",
+    "title": "埃塔 · 自体愉悦反应实验",
     "category": "私密自持",
     "description": "《实验记录·第玖拾柒号：自体愉悦反应测定》。埃塔赤裸着躺在实验台上，白大褂垫在身下，双腿在无影灯下分开，指尖有条不紊地碾磨着自己，另一只手还举着秒表。她盯着天花板面无表情地读数：「心率一百三十二……分泌量，超出预期……结论——」笔尖顿了顿，「……暗影的智慧，果然什么都包括。」",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "location": "阴影庭园地下实验室·深夜",
-    "action": "斜倚在宽大的实验台边缘，手持怀表与羽毛笔静静核对深夜观测数据",
+    "action": "赤裸仰躺实验台，双腿分开，指尖在腿间动作，一手举着秒表读数",
     "timeOfDay": "深夜",
     "lighting": "shadowless surgical lamp over the lab table",
-    "camera": "竖幅微侧近景构图，沿实验台面纵线切入人物核对数据的安静身影，虚化上方吊架仪器与下方笔记墨瓶，营造深夜研究氛围",
+    "camera": "medium shot, slightly high-angle side three-quarter view beside the lab table",
     "mood": "平淡疯狂",
     "sceneTags": [
       "laboratory",
@@ -30,38 +30,25 @@
       "high_angle",
       "three_quarter_view"
     ],
-    "promptProse": "She leans calmly sideways along the thick edge of a wide stone workbench, balancing an open brass pocket watch firmly in one palm while holding a feather quill gently near her notes and gazing downward quietly. Overhead hang dark iron instrument racks catching dim amber reflections beneath arched cellar masonry. At the lower left rests an open leather field journal weighted flat across the bench edge. Down at the lower right sits a faceted glass inkwell gleaming quietly beside scattered brass fittings. Warm desk lamp radiance contrasts smoothly against cool deep slate basement shadows, photographed from a candid vertical angle with shallow depth of field.",
+    "promptProse": "Captured from a slightly high side three-quarter perspective beside her stainless laboratory table under a stark shadowless lamp, adult Eta lies completely naked with legs spread wide, steadily pleasuring herself with one hand while timing her own pulse on a stopwatch in the other with clinical deadpan focus. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "leaning on table",
-      "holding pocket watch",
-      "holding quill",
-      "downcast gaze",
-      "focused expression",
-      "off-camera gaze",
-      "stone workbench",
-      "iron ceiling racks",
-      "arched masonry",
-      "leather journal",
-      "glass inkwell",
-      "brass fittings",
-      "underground lab",
-      "midnight",
-      "warm lamplight",
-      "cool slate shadows",
-      "indoors",
-      "quiet research",
-      "late night",
-      "moody lighting",
-      "antique gear",
-      "candid angle",
+      "laboratory",
+      "lab table",
+      "nude",
+      "masturbation",
+      "spread legs",
+      "stopwatch",
+      "clipboard",
+      "deadpan",
+      "lamp",
+      "shadow",
+      "medium shot",
+      "side view",
+      "slightly high angle",
+      "three-quarter view",
       "shallow depth of field",
-      "soft bokeh",
-      "serene scene"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -75,41 +62,14 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She rests diagonally against a broad stone laboratory table, cradling an open brass pocket watch securely in one hand while steadying a feather quill over silent notes with calm lowered eyes. Above her loom dark iron ceiling racks silhouetted against arched cellar stone. Below on the left lies a worn leather journal opened flat, while on the right stands a square glass ink bottle beside metal weights. Warm golden lamplight meets cool subterranean shadows in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Seen from a slightly high side three-quarter angle beneath the stark shadowless lab lamp, adult Eta lies completely nude on her laboratory table with legs spread, one hand masturbating with clinical steadiness while the other holds a stopwatch. She keeps a totally deadpan, analytical gaze beside her clipboard. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "dark iron ceiling instrument rack under arched stone masonry",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "open leather field journal lying flat on stone workbench",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "faceted glass ink bottle resting firmly on bench corner",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

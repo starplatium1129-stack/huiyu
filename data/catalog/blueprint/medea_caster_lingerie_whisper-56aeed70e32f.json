@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "medea_caster_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3343,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "medea_caster_lingerie_whisper",
     "characterId": "medea_caster",
-    "title": "紫罗兰工坊的魔力蝶影",
+    "title": "美狄亚 · 紫罗兰工坊的魔女幽会",
     "category": "私密内衣",
-    "action": "斜倚在铺着暗紫软垫的低矮长榻上，指尖微抬，低头注视浮游的幽紫光蝶。",
-    "location": "案台摆放未拼装城堡模型的后山秘密魔术工坊",
+    "action": "优雅倚坐在低矮长榻上，指尖凝结出一只幽紫的魔力蝴蝶，金发挽起露出优美颈项，狭长美眸带着成熟魅惑的浅笑，静静看着步入工坊的丈夫。",
+    "location": "柳洞寺后山秘密魔术工坊，一侧案台上整齐摆放着未拼装的城堡手办",
     "timeOfDay": "午夜魔术研习之时",
-    "lighting": "幽紫魔力微光映亮木质长榻与四周古籍书卷，墙边纸灯笼散出柔和温黄底光",
-    "camera": "竖屏略低斜侧抓拍，借木格障子门与案台模型营造神秘典雅的奇幻纵深，浅景深。",
-    "mood": "神秘、温婉、带着夜间私密工坊专注与优雅的微光氛围",
+    "lighting": "指尖魔力蝴蝶散发神秘幽紫冷光，工坊四角的古铜烛台提供跳跃的暖橙底光",
+    "camera": "from side, medium shot",
+    "mood": "神代魔女的成熟高雅、深邃知性与私下对待爱侣的无尽柔情",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
-    "description": "午夜秘密魔术工坊静谧深邃，案台上整齐摆着未拼装的木质城堡模型，她斜倚在低矮木榻上，凝神望向指尖浮起的幽紫微光蝶影。",
+    "description": "柳洞寺后山秘密魔术工坊，一侧案台上整齐摆放着未拼装的城堡手办。优雅倚坐在低矮长榻上，指尖凝结出一只幽紫的魔力蝴蝶，金发挽起露出优美颈项，狭长美眸带着成熟魅惑的浅笑，静静看着步入工坊的丈夫。 她微微抬眸轻语——“宗一郎大人的品味果然最深得我心……不过今晚，这间魔术工房就只属于你我二人哦。”",
     "outfitId": "royal_purple_velvet_slip",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -40,43 +40,30 @@
       "side_view"
     ],
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
+      "sitting",
+      "couch",
+      "butterfly",
+      "magic",
+      "glowing",
+      "gentle smile",
+      "looking at viewer",
+      "workbench",
+      "scroll",
+      "candelabra",
+      "candlelight",
+      "night",
+      "from side",
+      "medium shot",
       "shallow depth of field",
-      "magic workshop",
-      "plum daybed",
-      "violet butterfly",
-      "glowing wisps",
-      "dark rafters",
-      "lattice panels",
-      "castle model",
-      "wooden workbench",
-      "brass tweezers",
-      "open spellbook",
-      "parchment pages",
-      "reclining posture",
-      "raised hand",
-      "focused gaze",
-      "candid framing",
-      "mystical light",
-      "timber shadow",
-      "secret chamber",
-      "soft bokeh",
-      "lilac glow",
-      "enchanted mood",
-      "quiet focus",
-      "rich plum",
-      "ancient craft",
-      "fantasy study",
-      "elegant night"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "She reclines gracefully upon a low daybed piled with plum velvet cushions, raising one delicate hand gently upward while keeping her fascinated eyes fixed on a glowing violet butterfly hovering above her palm. High overhead, dark timber rafters cross beside translucent paper lattice panels brushed with cool night shadow. Along the lower left corner, an unfinished miniature castle model sits neatly beside fine brass tweezers on a wooden workbench. At the lower right edge, glowing lilac energy wisps curl silently upward from an open leather-bound spellbook. Mystical violet illumination cuts cleanly through warm lantern shadows in a vertical candid angle with enchanting shallow depth of field.",
-    "animaCaption": "Lounging back on deep plum velvet cushions, she lifts her fingertips delicately toward a luminous glowing violet butterfly floating silently nearby. Heavy dark timber rafters span overhead above pale lattice paper doors filled with cool evening stillness. An unassembled miniature wooden castle sits neatly across the desk corner at the lower left. Open parchment spellbook pages glimmer with delicate purple light wisps along the lower right. Ethereal violet magic contrasts elegantly with warm timber shadows in a vertical frame.",
+    "promptProse": "Reclining gracefully on a low divan inside her candlelit secret workshop behind Ryuudou Temple at midnight, Medea wears a deep royal-purple velvet slip dress with a sheer black spiderweb chest panel and gold runic trim. Conjuring a glowing violet magical butterfly above her upturned fingertips beside a workbench holding scrolls and a half-assembled model castle, she gazes affectionately toward her partner in warm bronze candlelight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Seated gracefully in her candlelit temple workshop wearing a deep-purple velvet and sheer black lace slip dress, Medea balances a glowing violet magical butterfly over her fingertips with an affectionate smile. Bronze candelabras illuminate scrolls and her model workbench behind her. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "purple dress",
       "velvet",
@@ -90,39 +77,11 @@
     "nsfwProse": "She wears a deep royal-purple velvet sweetheart slip dress paneled with sheer black spiderweb lace across the chest and edged in gold runic embroidery, baring her shoulders and cleavage.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "dark wooden rafters arching over shadowed paper lattice screens",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "unfinished miniature wooden castle model standing on desk corner",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "open leather-bound grimoire radiating faint glowing violet wisps",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

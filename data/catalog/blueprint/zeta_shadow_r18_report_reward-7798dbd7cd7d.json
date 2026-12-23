@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_r18_report_reward",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2841,
   "createdAt": "2026-10-31T04:42:34.298429+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "zeta_shadow_r18_report_reward",
     "characterId": "zeta_shadow",
     "outfitId": "spy_trench_coat",
-    "title": "泽塔 · 地下谒见厅的深夜余温",
+    "title": "泽塔 · 汇报后的余温",
     "category": "主君侍奉",
     "description": "泽塔独自留在谒见厅，风衣还带着夜里的寒气。她坐在椅上，任敞开的衣襟滑向两侧；想起暗影大人的赞许，耳尖悄悄泛红，手也从椅沿移向腿间。",
-    "recommendedSize": "1536x960",
-    "location": "幽暗石柱环绕的地下谒见厅深夜",
-    "action": "独自端坐于高背雕花石椅上，一手轻扶椅沿微微俯身，目光沉静地望向幽蓝火盆跃动的光影",
+    "recommendedSize": "1152x1536",
+    "location": "阴影庭园地下谒见厅·深夜",
+    "action": "独自坐在椅上，风衣敞开，战服拉链拉开，一手扶着椅沿，一手探向腿间",
     "timeOfDay": "深夜",
     "lighting": "cold blue magic-stone light of the audience chamber",
-    "camera": "wide dramatic chamber framing emphasizing soaring vaulted pillars and glowing braziers",
+    "camera": "cowboy shot, eye level",
     "mood": "冷面破防",
     "sceneTags": [
       "audience_chamber",
@@ -26,35 +26,19 @@
       "solo",
       "report"
     ],
-    "promptProse": "Deep beneath carved stone vaults at midnight, twin iron braziers bathe an expansive underground audience chamber in quiet amber and slate-blue shadows. She rests seated alone on a high-backed sculpted throne chair, one palm poised calmly along the polished stone armrest as she leans slightly forward. Her composed gaze lingers off to the side toward the flickering hearth flames reflecting faintly across the wet marble floor. Massive gothic columns, hanging woven banners, and recessed archways vanish into velvety subterranean gloom behind her. Warm ember sparks float slowly upward into the dark air, creating hushed regal tension and stillness.",
+    "promptProse": "Alone after her report, adult Zeta sits on a chair in the dim audience chamber, her trench coat open and bodysuit unzipped, one hand on the chair and the other between her thighs as she blushes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "underground hall",
-      "vaulted stone ceiling",
-      "iron brazier",
-      "flickering flames",
-      "carved throne chair",
-      "seated pose",
-      "hand on armrest",
-      "leaning forward",
-      "off-camera gaze",
-      "composed expression",
-      "massive columns",
-      "polished marble floor",
-      "floating embers",
-      "subterranean gloom",
-      "amber firelight",
-      "slate-blue shadows",
-      "wide dramatic framing",
-      "regal stillness",
-      "detailed stonework",
-      "dramatic contrast",
-      "quiet tension",
-      "depth of field",
-      "cinematic mood",
-      "warm rim light",
-      "fantasy architecture",
-      "nocturnal chamber",
-      "fine textures"
+      "audience chamber",
+      "chair",
+      "sitting",
+      "open trench coat",
+      "unzipped bodysuit",
+      "blush",
+      "night",
+      "blue light",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "coverageTags": [],
@@ -68,42 +52,14 @@
       "hand between legs"
     ],
     "nsfwProse": "",
-    "animaCaption": "An expansive subterranean stone hall glows faintly with flickering iron braziers deep at night. She sits alone on a tall carved chair, leaning softly forward with one hand braced calmly along the armrest. Looking sideways toward the dancing warm firelight, her expression holds quiet poise and lingering calm. Towering shadowed columns, arched recesses, and polished dark marble floors extend widely behind the throne. Floating ember sparks and deep slate-indigo contrast deliver rich nocturnal fantasy atmosphere.",
+    "animaCaption": "Zeta sits alone with her finished report beside the chair. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.36,
-      0.86,
-      0.64
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall high-backed carved stone chair in warm glow",
-        "bbox": [
-          0.24,
-          0.01,
-          0.6,
-          0.34
-        ]
-      },
-      {
-        "caption": "iron brazier glowing with flickering flames",
-        "bbox": [
-          0.62,
-          0.01,
-          0.97,
-          0.34
-        ]
-      },
-      {
-        "caption": "towering shadowed gothic stone column receding behind",
-        "bbox": [
-          0.24,
-          0.66,
-          0.6,
-          0.99
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

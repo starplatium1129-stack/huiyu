@@ -1,65 +1,52 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_bath_bubbles",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 633,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "放松伏在装满丰盈泡沫的白色陶瓷浴缸边沿，一手垫在缸沿下巴旁，另一手伸出指尖轻轻戳破一颗闪烁彩光的肥皂泡泡，笑眯眯望着四散飘浮的彩虹水膜。",
+    "action": "趴在浴缸边，指尖戳着泡泡",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖构图微俯斜拍，人物伏靠中景浴缸边缘，上方雾面瓷砖与暖灯留白，前景泡沫虚化",
+    "camera": "side view, medium shot, horizontal framing",
     "category": "成人",
     "characterId": "exusiai_arknights",
-    "description": "热闹温馨的安全屋浴室夜晚，浴缸堆满软绵绵的洁白泡沫，她趴在温热缸沿兴致勃勃地戳着飘浮泡泡，脸上满是轻松满足。",
+    "description": "装满丰富泡沫的宽大浴缸里，能天使整个人趴在浴缸沿旁，指尖欢快地戳破一个又一个飞起的七彩肥皂泡。白皙滑腻的香肩在水雾中泛着红晕——「老板快来看！这个泡泡吹得超级大！……一个人洗澡好无聊啊，要不要进来和我一起打水仗？」",
     "id": "exusiai_arknights_r18_bath_bubbles",
     "kreaStyleHint": "",
-    "lighting": "柔和暖黄浴室顶灯与香薰小蜡烛映照五彩肥皂泡光泽，与雾气缭绕的瓷砖暗角形成温柔对比。",
-    "location": "安全屋温馨夜晚泡泡浴缸畔",
-    "mood": "轻松俏皮、泡泡治愈、深夜解压、安全屋暖意",
+    "lighting": "warm bathroom glow",
+    "location": "企鹅物流安全屋浴室",
+    "mood": "俏皮放松",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She rests her chin on one forearm draped along a glossy white ceramic tub rim, reaching her other fingertip outward to pop a floating iridescent bubble with an amused smile fixed on the drifting shimmer. Above her, pale cream ceramic tiles glisten with fine steam beads beneath a frosted warm ceiling globe casting cozy glow. Around the corners, delicate floating soap bubbles catch soft peach highlights against cool tiled shadow. Below, thick mounds of snowy bath foam crest cleanly over smooth porcelain edges beside a folded dry towel resting securely on a low stool. Warm golden globe light contrasts against cool pastel-blue steam reflections in a candid vertical slightly high angle with shallow depth of field.",
+    "promptProse": "She rests against the tub rim and reaches up with one fingertip to pop a floating soap bubble, her other forearm supported on the rim. Warm bathroom light shines through the bubbles and steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning on rim",
-      "chin on arm",
-      "reaching out",
-      "popping bubble",
-      "smile",
-      "looking away",
-      "off-camera gaze",
-      "playful expression",
-      "bathroom",
-      "ceramic bathtub",
-      "bath foam",
+      "nude",
+      "bubble bath",
+      "wet hair",
       "soap bubbles",
-      "iridescent shimmer",
-      "white tile",
+      "reaching",
+      "smile",
+      "blush",
+      "bathtub rim",
+      "raised finger",
       "steam",
-      "ceiling globe",
-      "wooden stool",
-      "folded towel",
-      "night",
-      "indoor lighting",
-      "warm golden light",
-      "cool pastel blue",
-      "warm-cool contrast",
-      "slightly high angle",
+      "warm lighting",
+      "medium shot",
+      "from side",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition",
-      "realistic texture"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -69,42 +56,16 @@
       "playful"
     ],
     "timeOfDay": "夜晚",
-    "title": "能天使 · 企鹅安全屋的泡泡浴时光",
-    "animaCaption": "A cheerful young woman rests her chin on one arm along a glossy white ceramic bathtub rim at night, reaching her fingertip to tap a floating iridescent soap bubble while smiling brightly. Steamy cream tiles and a frosted ceiling globe glow warmly overhead. Mounds of snowy bath foam fill the lower tub beside a wooden stool holding a folded towel. Warm golden light contrasts with cool pastel steam in a candid vertical slightly high angle with shallow bokeh.",
+    "title": "能天使 · 泡泡浴",
+    "animaCaption": "One forearm rests on the rim while a fingertip of her other hand reaches for a floating bubble. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "frosted glass ceiling lamp diffusing warm glow over steamy tiles",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "thick mound of white soap foam cresting glossy ceramic edge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low wooden bath stool holding a neatly folded cotton towel",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

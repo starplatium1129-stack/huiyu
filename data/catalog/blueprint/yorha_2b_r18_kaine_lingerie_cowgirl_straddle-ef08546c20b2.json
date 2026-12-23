@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_r18_kaine_lingerie_cowgirl_straddle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1121,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yorha_2b_r18_kaine_lingerie_cowgirl_straddle",
-    "title": "2B · 营地行军榻的静夜休憩",
+    "title": "2B · 凯妮蕾丝战装跨坐骑乘与上下轻摇",
     "category": "深层欢愉",
     "characterId": "yorha_2b",
     "outfitId": "leotard_kaine",
@@ -16,10 +16,10 @@
     ],
     "description": "成年2B独自跨坐折叠软垫，蓝白战斗内衣松开，一手撑住床褥、一手在腿间自抚，武器与Pod均关闭置于远处。",
     "location": "抵抗军营地帐篷行军榻",
-    "action": "独自斜坐于行军榻软垫上，一手撑住榻沿，另一手轻抚额前微垂，目光落向帐外摇曳篝火",
+    "action": "独自跨坐软垫，一手撑床、一手腿间自抚",
     "timeOfDay": "夜间",
     "lighting": "营火透过帐篷帆布透射的暖橙光晕照亮玉体",
-    "camera": "竖屏居中营火暗调抓拍，帐外暖橙火光映衬安静疲惫侧颜",
+    "camera": "from below, cowboy shot",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -30,42 +30,26 @@
       "mole_under_mouth",
       "heavy_blush"
     ],
-    "promptProse": "She sits slanted quietly upon a firm canvas camp cot bracing one palm against the wooden frame while her other hand brushes softly near her forehead, tired calm eyes lowered gently toward flickering campfire glow beyond the open flap. High above, draped olive canvas ceiling panels catch warm undulating orange shadows shifting silently across tight support poles. Dim rugged shelter depth encloses both edges peacefully without distraction. Along the lower foreground, folded coarse wool blankets pool cleanly beside glowing golden light seeping from outside embers. Warm crackling firelight offsets cool midnight canvas shadows in an intimate vertical perspective with shallow depth of field.",
+    "promptProse": "Viewed from a low angle inside a quiet canvas tent lit by warm orange campfire glow, 2B sits astride a folded futon with one hand steadying herself on the cloth while her sword and powered-down Pod rest out of reach behind her. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "indoors",
-      "camp tent",
+      "straddling",
+      "futon",
+      "hand on futon",
+      "katana",
+      "tent",
+      "firelight",
+      "warm lighting",
+      "heavy blush",
+      "parted lips",
       "night",
-      "camp cot",
-      "canvas roof",
-      "wool blanket",
-      "wooden frame",
-      "tent flap",
-      "campfire glow",
-      "amber flicker",
-      "shadowed pole",
-      "sitting sideways",
-      "touching brow",
-      "looking away",
-      "tired calm",
-      "warm firelight",
-      "cool night shadow",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "quiet shelter",
-      "intimate rest",
-      "candid view",
-      "coarse fabric",
-      "camp evening",
-      "soft glow",
-      "peaceful pause",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -81,42 +65,14 @@
       "masturbation"
     ],
     "nsfwProse": "Her ice-blue floral lace combat leotard is pulled open off her bare chest and shifted aside at the crotch above sheer black thigh-high stockings as her free hand touches herself.",
-    "animaCaption": "She rests calmly sideways atop a simple camp cot inside a quiet resistance tent late at night, bracing one palm while lightly touching her brow as her gaze drifts toward warm firelight outside the canvas flap. Dim overhead shelter fabric ripples softly with amber shadows cast by distant embers. Folded wool blankets and timber rails ground the bottom margin cleanly. Cozy campfire warmth balances cool dark night stillness in a serene vertical portrait with blurred background.",
+    "animaCaption": "Straddling a folded futon inside the firelit camp tent with her sword and powered-down Pod resting behind her, she braces one hand on the bedding while sliding the other past her loosened ice-blue lace leotard between her stockinged thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "canvas resistance tent roof glowing dimly with warm campfire flicker",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "wooden camp cot edge lined neatly with folded wool blanket",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "glowing embers casting amber shimmer past parted tent flap",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

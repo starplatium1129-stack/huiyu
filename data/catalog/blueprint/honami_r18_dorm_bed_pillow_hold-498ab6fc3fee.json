@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "honami_r18_dorm_bed_pillow_hold",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1891,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "honami_r18_dorm_bed_pillow_hold",
     "characterId": "ichinose_honami",
-    "title": "一之濑帆波 · 宿舍床畔的柔暖微光",
+    "title": "一之濑帆波 · 宿舍单人床上的丰腴温存",
     "category": "私密情欲",
     "outfitId": "private_dorm_pink_camisole",
     "adult": true,
@@ -16,43 +16,33 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "深夜反锁的宿舍卧室内，粉色吊带睡衣被推至胸口上方，丰满白嫩的胸部在暖光下随呼吸起伏，粉嫩乳尖轻颤。帆波怀抱着枕头侧卧在床上，丰腴迷人的双腿微张，眼含秋水娇喘微张樱唇——「只要是清隆君想要的……帆波的一切……都可以全都给你……」",
-    "action": "侧卧在柔软蓬松的浅色床榻上，双臂温柔环抱着大号抱枕，长发散落在枕畔，眼神柔情温和望向微暗窗边。",
-    "location": "深夜亮着暖黄小夜灯的私人温馨宿舍床铺",
+    "action": "抱着枕头侧卧在床上，吊带半褪露出饱满双胸，双腿微张深情求欢",
+    "location": "一之濑私人温馨宿舍单人床",
     "timeOfDay": "深夜",
     "mood": "温润顺从",
     "lighting": "床头台灯洒在丰润肌肤上的柔和暖黄色调",
-    "camera": "竖构图平视贴近床沿，营造安静松弛的纵向层次，柔焦虚化背景夜光。",
+    "camera": "cowboy shot, from above, intimate framing",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "shallow depth of field",
-      "candid framing",
-      "eye level",
-      "lying on side",
-      "looking away",
+      "adult",
+      "camisole lift",
+      "large breasts",
+      "bare breasts",
+      "pink nipples",
       "hugging pillow",
-      "large pillow",
-      "tender gaze",
-      "calm smile",
-      "dorm bedroom",
-      "plush bed",
-      "plaster wall",
-      "cotton pillowcase",
-      "ivory comforter",
-      "bedside stand",
-      "warm nightlamp",
-      "amber glow",
-      "cool night blue",
-      "quiet room",
-      "soft shadows",
-      "peaceful rest",
-      "gentle warmth",
-      "late night",
-      "interior light",
-      "delicate focus"
+      "lying on bed",
+      "spread legs",
+      "blush",
+      "bedroom",
+      "intimate",
+      "cowboy shot",
+      "lying on side",
+      "heavy blush",
+      "bedside lamp",
+      "warm lighting",
+      "from above",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "sceneTags": [
       "bedroom",
@@ -65,47 +55,22 @@
       "spread_legs",
       "heavy_blush"
     ],
-    "promptProse": "Lying softly on her side atop the plush bed, she wraps both arms affectionately around a large puffy pillow while gazing tenderly across the mattress toward the dim window. Above the bed frame, a clean pastel plaster wall holds a softly diffused glow from the warm nightlight below. Long strands of hair fan lightly over the crisp cotton pillowcase beside her cheek. Along the lower left, folded ivory comforter edges soften the foreground, while the lower right shows a small bedside nightlamp glowing amber on a pale wooden stand. Honey-toned nightlight warmth balances cool blue night air outside in a vertical candid angle with shallow depth of field.",
+    "promptProse": "Hugging a plush pillow while reclining on her private dorm bed, her soft pink camisole pushed up to reveal lush bare breasts and curvaceous hips in warm, devoted surrender. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She lies gently on her side atop soft light bedding, embracing a large fluffy pillow with both arms while looking peacefully sideways toward the darkened window. Above her, the smooth plaster wall catches faint amber gradients from the bedside light. Soft hair spreads naturally across the pillow surface. Folded ivory comforter layers anchor the lower left, opposite a tiny glowing nightlamp resting on a pale wooden stand at the lower right. Warm honey light contrasts softly with cool midnight tones in a vertical candid shot.",
+    "animaCaption": "From above, she holds the pillow against herself while lying on her side on the bed with her legs parted beneath the bedside lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "Smooth pale bedroom wall lit by diffused warm glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "Softly folded ivory comforter draped along the bed edge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "Tiny amber nightlamp glowing on a pale wooden stand",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "nsfwProse": "",
+    "nsfwTokens": [],
+    "compositionIntent": "single"
   }
 }

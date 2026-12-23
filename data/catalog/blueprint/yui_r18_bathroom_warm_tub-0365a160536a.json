@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "yui_r18_bathroom_warm_tub",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 357,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yui_r18_bathroom_warm_tub",
-    "title": "由比滨结衣 · 暖雾浴缸里的泡泡歌谣",
+    "title": "由比滨结衣 · 结衣家浴缸的泡泡歌谣",
     "category": "私密写真",
     "characterId": "yuigahama_yui",
     "outfitId": "nsfw_nude",
     "adult": true,
-    "description": "夜晚温暖的家庭浴室里，她安坐于满是绵密泡沫的温水浴缸边缘，低头笑着把泡沫堆成小狗形状。",
-    "location": "明亮温馨的现代家庭浴室温水浴缸旁",
-    "action": "安静斜倚浴缸边沿，指尖轻拨蓬松白沫，目光低垂望向水面泡泡",
+    "description": "二十岁以上成年后的结衣独自在暖黄灯光的浴缸里哼歌。她让一条腿屈膝露出泡沫，一手托住丰满裸胸，另一手在大腿上堆出一只歪歪的泡泡小狗；水珠沿桃色发丝和肩颈滚落，浴室音箱闪着节拍灯。她发现自己又唱跑调，红着脸笑道——「这首只有我听见……所以跑调和现在的样子都不准外传。」",
+    "location": "由比滨家浴室",
+    "action": "独自斜倚浴缸屈膝露出泡沫，一手托胸、一手在大腿上堆泡泡小狗并哼歌",
     "timeOfDay": "夜晚",
-    "lighting": "柔和暖白吸顶灯映照乳白瓷砖与绵密泡沫，水雾散发温和光晕。",
-    "camera": "竖屏略高斜侧抓拍，利用瓷砖反光与泡沫质感营造轻快氛围",
-    "mood": "轻松、治愈、充满居家温暖感。",
+    "lighting": "warm bathroom lamp glow, glistening water reflections, soft steam haze",
+    "camera": "medium shot, eye level, raised knee and both hands visible",
+    "mood": "松弛微醺",
     "sceneTags": [
       "bathroom",
       "bathtub",
@@ -27,41 +27,25 @@
       "warm_light",
       "steam"
     ],
-    "promptProse": "She leans comfortably back against the smooth rim of a warm bath, trailing one fingertip lightly through fluffy white bubbles while lowering her cheerful gaze toward tiny iridescent spheres popping gently. Above her, bright pastel ceramic wall tiles gleam softly beneath warm diffused bathroom lighting veiled by delicate steam. At the lower left, dense clouds of snowy foam drift playfully across tranquil ripples catching soft pearl highlights. At the lower right, curved glossy white porcelain edges frame crisp clean water reflections glowing peacefully in evening calm. Warm cozy vanity glow softens cool misty white highlights in a playful vertical candid perspective with shallow depth of field.",
+    "promptProse": "Yui shapes a bubble dog on her raised thigh with one hand and cups a breast with the other; a speaker and towel sit beside the tub. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning",
-      "sitting",
-      "touching foam",
-      "soap bubbles",
-      "looking down",
-      "gentle smile",
-      "cheerful",
-      "indoor",
-      "bathroom",
-      "bathtub",
-      "warm water",
-      "steam",
-      "mist",
-      "pastel tiles",
-      "porcelain tub",
+      "adult",
+      "nude",
+      "bubble bath",
+      "knee up",
+      "hand on own breast",
       "foam",
-      "soft glow",
-      "warm light",
-      "clean",
-      "cozy",
-      "bright",
-      "playful",
-      "relaxed",
+      "bathtub",
+      "warm lighting",
+      "speaker beside tub",
+      "towel",
+      "steam",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
@@ -70,41 +54,15 @@
     "animaStyleHint": "r18_sensual_cg",
     "adultArtistHint": "@rella",
     "sampleRating": "R15",
-    "animaCaption": "She rests cheerfully against the curved edge of a modern warm bathtub, brushing one fingertip lightly across mounds of fluffy white soap bubbles while smiling softly downward at the sparkling foam. Bright pastel tiles shine gently behind soft drifting mist overhead. Thick white foam fills bottom left beside the gleaming porcelain tub rim on the right. Warm cozy bathroom lighting balances pale steam tones in a lighthearted vertical candid framing with shallow depth of field.",
+    "animaCaption": "One hand shapes a bubble dog on her raised thigh while the other rests at her chest. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "bright pastel ceramic bathroom wall tiles reflecting soft warm vanity glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "fluffy drifting white soap bubble foam piling brightly across warm water",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "a sleek curved porcelain bathtub rim gleaming smoothly under gentle mist",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

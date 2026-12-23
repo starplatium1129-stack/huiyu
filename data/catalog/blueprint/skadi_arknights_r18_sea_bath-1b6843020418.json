@@ -1,62 +1,46 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_r18_sea_bath",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 613,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "侧坐在半浸于清澈夜海中的平滑礁石上，一手轻撑粗糙岩面，垂眸静看在指尖碎裂的银白月影",
+    "action": "站在浅水中，湿发贴着背",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "微高斜侧三分之二宽幅构图，广阔夜海与温柔浪花延展至地平线",
+    "camera": "side view, medium shot, horizontal framing",
     "category": "成人",
     "characterId": "skadi_arknights",
-    "description": "夜晚静谧近海波光粼粼，她坐在浅水礁石边缘，指尖轻拨银白月光涟漪，远望深邃夜空。",
+    "description": "夜色下波光粼粼的幽静浅海中，赤裸伫立在清凉海水中的斯卡蒂回眸凝视着你，湿漉漉的银发紧贴着光洁无瑕的后背与饱满挺翘的臀线。她向你伸出雪白的手臂——「海水的温度正好……敢脱掉衣服，和我一起沉入这片安静的海底吗？」",
     "id": "skadi_arknights_r18_sea_bath",
     "kreaStyleHint": "",
-    "lighting": "清冷满月将海面铺满碎银，背光岩礁沉入深邃蓝黑阴影",
-    "location": "泰拉近海浅水礁湾",
-    "mood": "寂静、冷冽、仿佛与深海融为一体的月夜独处",
+    "lighting": "moonlit water",
+    "location": "泰拉近海",
+    "mood": "清冷幽美",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits calmly atop a smooth submerged stone shelf inside a secluded moonlit cove, leaning one hand on cool dark rock looking down at silver water ripples. Nearby drift ribbons of sea foam, smooth underwater pebbles, and a dry folded linen cloth on a boulder. Coastal night details include damp barnacle ridges along tidal lines, drifting strands of dark kelp moving with surge, and faint starry reflections glimmering near her feet. On the left, towering cliff silhouettes rise quietly beneath pale drifting clouds, while on the right open night sea stretches smoothly toward a crisp silver horizon bathed in moonlight. Cool alabaster moonlight contrasts deep obsidian rock shadows as gentle swells slide rhythmically around the shelf, framed in a slightly elevated three-quarter candid wide shot with soft nocturnal depth of field.",
+    "promptProse": "Skadi looks back from the shallows, extending one hand toward the viewer; wet silver hair lies against her back above moonlit water. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "moonlit cove",
+      "nude",
+      "standing",
+      "shallow water",
+      "looking back",
+      "outstretched arm",
       "night",
-      "sitting",
-      "looking down",
-      "shallow sea",
-      "rock shelf",
-      "ripples",
-      "silver moonlight",
-      "sea foam",
-      "underwater pebbles",
-      "folded linen cloth",
-      "barnacles",
-      "dark kelp",
-      "starry reflections",
-      "cliff silhouette",
-      "drifting clouds",
-      "night horizon",
-      "obsidian shadows",
-      "cool alabaster light",
-      "gentle swells",
-      "quiet solitude",
-      "fantasy ocean",
-      "serene night",
-      "slightly elevated angle",
-      "three-quarter view",
-      "wide shot",
-      "candid",
-      "depth of field"
+      "reaching",
+      "wet hair",
+      "moonlight",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "sea",
@@ -67,41 +51,15 @@
     ],
     "timeOfDay": "夜晚",
     "title": "斯卡蒂 · 月光海浴",
-    "animaCaption": "She sits calmly on a smooth rock shelf inside a moonlit cove, supporting one hand on stone while looking down at silver ripples. Luminous sea foam, gleaming underwater pebbles, and a dry folded linen cloth on a higher ledge accent the scene. Barnacle lines, swaying dark kelp, and starry reflections appear near her feet. Cliff silhouettes tower leftward while endless night sea stretches beneath bright clouds on the right. Cool moonlight contrasts obsidian shadows as ripples glide smoothly in a slightly elevated candid wide shot.",
+    "animaCaption": "Her hand reaches toward the viewer above the shallow water. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.2,
-      0.34,
-      0.86,
-      0.64
+      0.06,
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "folded linen cloth resting dry on higher coastal boulder",
-        "bbox": [
-          0.48,
-          0.08,
-          0.68,
-          0.28
-        ]
-      },
-      {
-        "caption": "towering dark sea cliff silhouetted beneath pale clouds",
-        "bbox": [
-          0.06,
-          0.04,
-          0.42,
-          0.26
-        ]
-      },
-      {
-        "caption": "shimmering silver moon path across calm night waves",
-        "bbox": [
-          0.16,
-          0.68,
-          0.56,
-          0.94
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

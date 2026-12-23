@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "amane_r18_living_room_couch_cowgirl_straddle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1188,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "amane_r18_living_room_couch_cowgirl_straddle",
-    "title": "周防天音 · 沙发夜色间的慵懒倚靠",
+    "title": "周防天音 · 沙发跨坐主动骑乘与豪乳轻摇",
     "category": "深层欢愉",
     "characterId": "suou_amane",
     "outfitId": "pink_apron",
@@ -15,11 +15,11 @@
       "cowgirl"
     ],
     "description": "夜晚的客厅里，成年天音穿着松开的围裙衣装跨坐沙发扶手，一手扶靠背，桌上放着机车钥匙；落地灯照暖沙发。",
-    "location": "昏暖客厅宽大布艺沙发中央",
-    "action": "斜倚于布艺沙发靠背与扶手间，一手轻搭靠背软枕，另一手支着下颌微笑望向窗外夜景",
+    "location": "客厅宽大布艺沙发中央骑乘姿态",
+    "action": "跨坐沙发扶手，一手握靠背，另一手放在腿间。",
     "timeOfDay": "夜间",
     "lighting": "客厅暖黄色落地灯打在泛红雪肌与起伏丰满双峰上的温润反光",
-    "camera": "竖构图微微俯拍的半身肖像视角，浅景深柔化前后景层次，捕捉夜间客厅松弛暖光与窗外微凉夜色",
+    "camera": "from below, cowboy shot",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -30,43 +30,27 @@
       "bouncing_breasts",
       "heavy_blush"
     ],
-    "promptProse": "She reclines diagonally against the cushioned backrest and armrest of a plush sofa, resting one hand atop a soft throw pillow while propping her chin on the other palm with a gentle smile directed toward the dark window. Above her, a warm glowing pendant fixture suspends from the matte plaster ceiling and casts soft amber illumination downward across the upper wall. Along both flanks, heavy linen drapery frames tall dark window glass reflecting faint distant city lights against cool midnight shadows. Below, a woven jute area rug lies smoothly across polished dark oak floorboards beside a low walnut coffee table supporting a single ceramic coaster. Balanced warm indoor lamplight meets cool nocturnal window glow in a candid vertical perspective with shallow depth of field.",
+    "promptProse": "Seen from a slightly low angle in a dim nighttime living room, Amane sits astride the broad sofa armrest gripping the backrest for balance, motorcycle keys resting on the side table nearby. Warm light from the standing floor lamp washes across the couch. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lounging",
-      "reclining",
-      "sofa",
-      "hand on chin",
-      "gentle smile",
-      "looking away",
-      "off-camera gaze",
-      "throw pillow",
       "living room",
-      "night",
-      "pendant light",
-      "plaster ceiling",
-      "tall window",
-      "linen drapery",
-      "city glow",
-      "jute rug",
-      "oak floor",
-      "walnut table",
-      "ceramic coaster",
-      "warm indoor light",
-      "cool blue shadows",
-      "warm cool contrast",
-      "candid portrait",
-      "slightly high angle",
+      "sofa",
+      "straddling",
+      "hand on sofa",
+      "keys",
+      "table",
+      "heavy blush",
+      "parted lips",
+      "sweat",
+      "floor lamp",
+      "warm lighting",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "cinematic lighting",
-      "soft bokeh",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -82,42 +66,14 @@
       "masturbation"
     ],
     "nsfwProse": "Her pastel-pink frilled apron hangs loose and open with nothing beneath it, leaving her breasts and hips bare as her free hand works between her thighs.",
-    "animaCaption": "A candid vertical anime portrait captures her lounging comfortably against the padded corner of a cozy living room sofa at night. One hand rests softly on a plump backrest cushion while the other supports her chin as she gazes off-camera toward the dim window. Overhead hangs a warm pendant lamp illuminating pale plaster, flanked by dark windowpanes draped in muted woven curtains. Beneath the sofa sits a textured jute rug over rich dark oak boards next to a low walnut coffee table. Golden interior glow contrasts against cool blue midnight tones under shallow depth of field.",
+    "animaCaption": "Straddling the living-room sofa arm in only a loosened pastel-pink frilled apron slipped off her chest, she grips the backrest with one hand and slips the other between her thighs under the warm floor lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "warm glowing ceiling pendant light casting soft amber illumination across textured plaster",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "woven jute area rug resting cleanly across dark oak floorboards",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low walnut coffee table supporting a ceramic coaster",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

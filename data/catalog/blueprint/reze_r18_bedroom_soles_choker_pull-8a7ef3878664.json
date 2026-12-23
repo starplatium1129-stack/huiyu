@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "reze_r18_bedroom_soles_choker_pull",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 426,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "reze_r18_bedroom_soles_choker_pull",
     "characterId": "reze_chainsaw",
-    "title": "蕾塞 · 破旧公寓的月光窗台",
-    "description": "深夜的破旧公寓静谧幽微，她坐在微凉的木质窗台上轻撑窗框，微偏头望向窗外夜雨后泛光的街道与冷月。",
+    "title": "蕾塞 · 破旧公寓的月光陷阱",
+    "description": "破旧公寓的深夜，蕾塞赤脚坐在窗台上，月光把她的影子拉得很长。她颈间的 pin choker 在月光下泛着冷光，绿瞳里盛着危险又甜蜜的笑意。她像布置陷阱一样，慢悠悠地朝你勾了勾手指——「……过来呀。炸弹的引信，可已经点着了哦。」",
     "outfitId": "nsfw_nude",
     "sceneTags": [
       "window",
@@ -20,36 +20,24 @@
       "barefoot",
       "dramatic_shadows"
     ],
-    "promptProse": "She sits with knees bent along the peeling wooden apartment windowsill resting one hand calmly on weathered framing while gazing silently toward cool moonlight. High overhead, pale glowing moonbeams pierce thin hazy clouds far above darkened urban apartment towers. Along the left edge, thin faded cotton curtains sway faintly against cracked matte plaster bedroom walls. To the right, slender black window mullions frame twinkling distant amber streetlamps glowing softly below. Cool pale silver moonbeams offset muted dark apartment shadows in a hushed vertical perspective with shallow depth of field and delicate ambient textures across the surrounding scene emphasizing natural spatial depth between foreground layers.",
+    "promptProse": "Adult Reze sits barefoot on the sill, one hand braced beside her, the other beckoning. Moonlight glints on her choker pin and casts a long shadow, faintly filled by streetlight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "adult",
+      "nude",
+      "choker",
       "sitting",
-      "knees up",
-      "windowsill",
-      "looking away",
-      "old apartment",
-      "peeling paint",
-      "wooden window",
+      "barefoot",
+      "beckoning",
+      "window sill",
+      "apartment",
       "moonlight",
-      "night sky",
-      "clouds",
-      "city lights",
-      "curtains",
-      "plaster wall",
-      "night",
-      "late night",
-      "quiet",
-      "melancholic",
-      "cool light",
-      "warm bokeh",
-      "indoor",
-      "solitude",
+      "hand on sill",
+      "streetlight",
+      "long shadow",
+      "medium shot",
       "shallow depth of field",
-      "candid",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -61,63 +49,37 @@
     ],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "深夜老旧公寓斑驳木窗台旁",
-    "action": "屈膝坐在老旧公寓木质窗台上，一手轻搭剥落漆面的窗框，侧眸安静望向窗外清冷月色与城市微光",
+    "location": "破旧公寓窗台床铺",
+    "action": "赤脚坐在窗台上，危险地笑着勾手指",
     "timeOfDay": "深夜",
-    "lighting": "银白冷月与远处霓虹微光穿透玻璃窗，在室内墙面与旧地板上投下清冷斜影",
-    "camera": "微低斜侧竖屏抓拍，借前景旧铁床架边缘自然取景，浅景深",
-    "mood": "神秘危险、寂寥清冷、电影夜色",
-    "recommendedSize": "1024x1536",
+    "lighting": "cold blue moonlight, faint street lamp glow, long dramatic shadows",
+    "camera": "medium shot, slightly low angle",
+    "mood": "危险甜美",
+    "recommendedSize": "1536x1152",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She perches thoughtfully on the worn timber sill resting fingertips on peeling paint while watching moonlit rooftops outside. Thin cloudy midnight skies glow pale silver far above cramped dark apartment glass. Aged pale drapery borders the left edge while distant amber city dots shimmer through dark window frames on the right. Scuffed wooden ledge paint grounds the bottom edge in a quiet vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
+    "animaCaption": "One hand braces beside her on the sill while the other beckons toward the viewer. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.28,
+      0.06,
       0.18,
-      0.92,
-      0.84
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "pale glowing moonlight drifting behind thin clouds over city roofs",
         "bbox": [
+          0.06,
           0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "thin faded cotton curtain hanging beside cracked plaster wall",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
+          0.72,
           0.17
         ]
-      },
-      {
-        "caption": "distant amber streetlamp dots framed by dark wooden mullions",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "scuffed wooden apartment windowsill ledge streaked with pale light",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

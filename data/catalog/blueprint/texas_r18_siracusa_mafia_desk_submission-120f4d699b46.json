@@ -1,67 +1,55 @@
 {
   "kind": "blueprint",
   "id": "texas_r18_siracusa_mafia_desk_submission",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 667,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "慵懒陷坐在深色真皮沙发里，一手搭在扶手，偏头静望百叶窗光影",
+    "action": "西装大衣敞开露蕾丝内衣与酥胸，陷坐沙发单腿搭扶手，狼尾轻扫单手自抚低吟娇喘",
     "adult": true,
     "adultArtistHint": "@asakura shou",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖屏略低斜拍抓拍，百叶窗光条与深皮沙发营造电影暗调",
+    "camera": "intimate medium shot, lounging sofa perspective, focus on unbuttoned shirt and soft wolf ears",
     "category": "深层欢愉",
     "characterId": "texas_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜安静的复古密室里，她陷坐在深色真皮大沙发中，轻搭扶手偏过头，安静望着雨后街灯映入百叶窗的斑驳光影。",
+    "description": "叙拉古家族隐秘密室内，壁炉烛火在静谧中噼啪作响。德克萨斯笔挺华贵的深黑黑帮双排扣大衣纽扣全开，白色丝绸衬衫微敞露出成熟雪白的起伏酥胸与精致的黑色吊袜带内衣边缘（black lace lingerie）。平日里冷峻少言的家族首领，整个人深陷在柔软的真皮沙发深处。她修长的黑色狼耳向后贴附，毛茸茸的蓬松狼尾在沙发上无意识地轻扫。德克萨斯单手扯松领带，另一只手探入西裤下摆缝隙深处自我抚弄，卸下所有家族与杀戮的沉重枷锁，深褐色眼眸泛着动情的水雾与化不开的柔情，咬唇发出低沉性感的娇喘——「呼……在没有任务的这个房间里……终于可以只做属于你的德克萨斯了……哈啊……」",
     "id": "texas_r18_siracusa_mafia_desk_submission",
     "kreaStyleHint": "r18_passionate_love",
-    "lighting": "墨绿玻璃台灯洒下幽暗暖光，百叶窗条纹切过深红木书架",
-    "location": "复古家族密室真皮大沙发深处",
-    "mood": "冷峻、沉静、带着黑帮电影氛围的深夜",
+    "lighting": "壁炉跳跃的暖橙火光与室内复古暗调形成的奢华深沉光晕",
+    "location": "叙拉古家族密室真皮大沙发深处",
+    "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "hand under clothes"
     ],
     "outfitId": "omertosa_mafia",
-    "promptProse": "She sinks comfortably into the deep dark leather sofa, resting one arm effortlessly across the smooth bolstered armrest while turning her head quietly toward slanted shafts of light filtering through wooden blinds. Overhead, dark coffered timber ceiling panels enclose tall mahogany bookshelves packed with leather-bound ledgers. Quiet midnight drafts drift smoothly across vintage brass wall sconces casting warm amber pools down shadowed corners. Beneath her folded knees, tufted espresso leather cushions edge cleanly onto an ornate crimson rug striped by crisp pale streetlamp slats. Warm vintage amber contrasts cool midnight louver shadows in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Texas loosens her red ascot and touches herself beneath her trousers while reclining on the leather sofa before the fireplace, one leg draped over its arm. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "vintage study",
-      "private office",
-      "night",
-      "leather sofa",
-      "sitting",
+      "suit",
+      "open white shirt",
+      "black lingerie",
+      "red ascot",
+      "sofa",
+      "fireplace",
+      "open charcoal overcoat",
+      "crimson lining",
+      "black pinstripe vest",
       "reclining",
-      "arm on armrest",
-      "looking away",
-      "calm expression",
-      "wooden blinds",
-      "light stripes",
-      "mahogany bookshelf",
-      "leather books",
-      "coffered ceiling",
-      "brass sconce",
-      "espresso leather",
-      "ornate rug",
-      "amber light",
-      "cool shadows",
-      "moody",
-      "noir",
-      "cinematic",
-      "candid",
+      "leg on sofa arm",
+      "loosening tie",
+      "masturbation",
+      "firelight",
+      "medium shot",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "mafia_office",
@@ -79,42 +67,15 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "家族密室沙发的深夜余温",
-    "animaCaption": "She lounges quietly deep inside a tufted leather sofa, resting one hand lazily on the armrest while gazing sideways across light stripes falling through wooden blinds. Dark timber paneling and tall classic bookshelves rise heavily overhead. An ornate vintage rug receives pale window slats cleanly beside the dark sofa base below. Muted amber lamplight balances cool midnight blinds in a cinematic vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
+    "title": "德克萨斯 · 家族密室沙发深黑西装半敞露蕾丝与独处真情深抚",
+    "animaCaption": "One leg drapes over the sofa arm as she loosens the red ascot before the fireplace. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "dark coffered timber ceiling above shadowed mahogany bookshelves",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "tufted espresso leather sofa edge catching soft brass glow",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "ornate crimson woven rug striped by pale window slats",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,59 +1,46 @@
 {
   "kind": "blueprint",
   "id": "renge_steaming_folding_screen_hitch_passionate_entwine",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2363,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "renge_steaming_folding_screen_hitch_passionate_entwine",
     "characterId": "renge_mangekyou",
     "outfitId": "inn_bath_yukata",
-    "title": "莲华 · 屏风暗处的热气相依",
+    "title": "莲华 · 屏风暗处的热气纠缠",
     "category": "私密温存",
     "description": "更衣间绘有百鬼夜行的屏风背后，潮湿的浴衣被撩至腰腹。莲华被反扣着双手抵在温热的木屏上，纤细的小腿紧紧缠上对方的腰身，任由最深沉的爱欲将彼此彻底吞没。",
-    "recommendedSize": "1536x960",
-    "location": "雾气缭绕的雪松浴堂古漆屏风后方阴影处",
-    "action": "安静倚坐在古漆木屏风前，背靠温热漆木屏面，指尖轻抵身旁木地板，微红着脸温柔望向弥漫水汽",
+    "recommendedSize": "832x1216",
+    "location": "shadow behind antique lacquered folding screen inside steamy cedar bathhouse",
+    "action": "被反扣着双手抵在温热的木屏上，纤细的小腿紧紧缠上对方的腰身，任由最深沉的爱欲将彼此彻底吞没",
     "timeOfDay": "night",
     "lighting": "dim steamy glow from warm onsen lanterns filtering through cedar lattice",
-    "camera": "低机位宽幅横构图，人物偏右，左侧铺展水汽弥漫的古漆屏风折面与暖灯木影",
+    "camera": "from side, medium shot",
     "mood": "温存与水光",
-    "promptProse": "Seated peacefully with her back resting lightly against the warm lacquered folding screen, she braces one palm gently upon the damp cedar plank beside her while gazing tenderly sideways through drifting vapor. Fine translucent wisps of warm steam swirl smoothly past painted dark timber panels catching amber glow. Glistening hinoki floorboards recede quietly leftward toward a dim glowing stone water basin. Cool evening blue light filters softly past high wooden louvers creating calm atmospheric depth. Warm amber screen reflections contrast softly with cool misty twilight air in a candid wide frame with shallow depth of field.",
+    "promptProse": "Tucked behind an antique painted folding screen inside a steam-filled cedar bathhouse at night, Renge is pressed back with her wrists pinned against the warm lacquered panels as her damp pale-blue yukata rides high around her waist. Wrapping her slender bare legs tightly around her partner's hips, she arches her spine with parted lips and a deep crimson flush in breathless surrender. Warm amber glow from a paper lantern filters through the dense onsen steam and cedar lattice. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "horizontal composition",
-      "wide shot",
-      "candid",
-      "sitting",
-      "leaning back",
+      "1boy",
+      "hetero",
+      "standing sex",
+      "against wall",
+      "arched back",
+      "heavy blush",
+      "open mouth",
       "folding screen",
-      "lacquer wood",
-      "bathhouse",
-      "cedar",
       "steam",
-      "mist",
-      "water vapor",
-      "wooden floor",
-      "stone basin",
-      "night",
-      "lantern",
-      "indoor",
-      "warm glow",
-      "cool mist",
-      "looking away",
-      "blush",
-      "gentle smile",
-      "serene",
-      "traditional",
-      "atmospheric",
-      "depth of field",
+      "bathhouse",
+      "paper lantern",
+      "from side",
+      "medium shot",
+      "shallow depth of field",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Seated calmly leaning back against a dark lacquered folding screen inside a steamy cedar bathhouse, she rests one palm lightly on the warm wet floorboards while gazing softly sideways through curling mist. Translucent plumes of aromatic vapor drift gently across painted wooden panels catching soft lantern light. Distant stone water basins glimmer weakly beneath dim cool twilight coming through high louvers. Warm amber reflections balance cool blue mist in a candid wide horizontal view with shallow depth of field.",
+    "animaCaption": "Pinned against the painted folding screen in dense bathhouse steam with her damp pale-blue yukata hiked to her waist, Renge locks her bare legs tightly around her partner's hips in passionate standing sex. Warm paper-lantern light filters through the steam across her arched back and flushed, parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -72,39 +59,13 @@
     ],
     "nsfwProse": "Her damp pale-blue ryokan yukata is hiked high around her waist and parted at the collar as she is pinned back against the folding screen with her bare legs locked tightly around her partner's waist during standing intercourse.",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "a lacquered wooden folding screen panel",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "a dim stone water basin",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "a wooden ventilation louver beam",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

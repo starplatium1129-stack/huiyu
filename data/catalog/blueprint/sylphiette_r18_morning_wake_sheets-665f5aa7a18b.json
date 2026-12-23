@@ -1,62 +1,47 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_r18_morning_wake_sheets",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 473,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "半靠在柔软的棉麻枕堆上轻揉眼角，另一只手搭在蓬松软被边缘，神情惺忪地望向窗边。",
+    "action": "慵懒苏醒，薄被滑落，揉着眼睛",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "竖屏略高斜侧抓拍，将宽敞木床、晨光窗户与木质家具自然纳入，浅景深。",
+    "camera": "cowboy shot, side view, face and rubbing hand visible",
     "category": "私密写真",
     "characterId": "sylphiette",
-    "description": "柔和晨曦洒满的主卧木床上，她半靠在松软的亚麻床枕间刚刚苏醒，抬手轻揉睡眼，目光安静地落向洒满阳光的窗台绿植。",
+    "description": "清晨柔和温暖的阳光洒在宽大的双人床上，希露菲慵懒地翻了个身，滑落的薄被下展露出玲珑剔透的雪白胴体。她揉着惺忪的眼眸，软软地将脸颊贴在你的胸膛上——「唔……鲁迪的味道好安心……今天可以让我再赖床五分钟吗？」",
     "id": "sylphiette_r18_morning_wake_sheets",
     "kreaStyleHint": "",
-    "lighting": "清透温柔的金色晨光穿透米白薄帘，在蓬松床褥上勾勒柔和亮边",
-    "location": "采光充沛、铺设温暖木地板的主卧大床",
-    "mood": "温暖、纯净、安心且富有生活温度的清晨",
+    "lighting": "morning_sunlight",
+    "location": "主卧大床",
+    "mood": "柔媚诱人",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_nude",
-    "promptProse": "She leans half-upright against stacked soft cotton pillows, brushing one sleepy eye lightly with the back of her hand while resting her other palm atop a fluffy comforter edge as she gazes dimly toward morning window light. High above, tall sunlit casement windows flood the airy timber-floored bedroom with bright warm pale gold rays. Along the lower left corner, billowing cream quilted duvet creases catch radiant morning glare over pale wooden floorboards. At the lower right margin, a low slatted oak chest holds a neat folded linen cloth edge bathed in crisp sunshine. Warm golden morning sunlight balances soft airy cream shadows in a vertical candid angle with fresh shallow depth of field.",
+    "promptProse": "Sylphiette lies on her side beneath a slipping sheet, rubbing one eye, cheek against her companion’s chest in warm morning light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "shallow depth of field",
-      "sunny bedroom",
-      "cotton pillows",
-      "casement window",
-      "morning sun",
-      "quilted duvet",
-      "oak chest",
-      "wooden floor",
-      "golden rays",
-      "soft creases",
-      "airy room",
-      "half upright",
+      "adult",
+      "on side",
+      "rubbing eyes",
+      "bed",
+      "sheets",
+      "dawn",
+      "topless",
+      "cowboy shot",
+      "lying on side",
       "rubbing eye",
-      "sleepy gaze",
-      "candid framing",
-      "warm sunlight",
-      "cream shadow",
-      "quiet awakening",
-      "soft bokeh",
-      "fresh morning",
-      "calm comfort",
-      "soft bedding",
-      "natural warmth",
-      "peaceful start",
-      "luminous air",
-      "bright mood",
-      "gentle stillness"
+      "sheet",
+      "morning light",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -69,42 +54,16 @@
       "intimate"
     ],
     "timeOfDay": "morning",
-    "title": "晨光苏醒与软枕",
-    "animaCaption": "Propped lazily against fluffy soft cream cotton pillows, she rubs one sleepy eye gently while looking toward bright dawn sunshine past the window. Tall airy casement windows overhead wash smooth warm wooden walls with golden light. Thick pleated cream duvet layers billow softly across the lower left mattress edge. A neat low oak bedside chest gleams warmly along the lower right corner. Bright radiant morning rays fill the quiet room in a serene vertical composition.",
+    "title": "希露菲叶特 · 晨光苏醒",
+    "animaCaption": "Her cheek rests against her companion's chest beneath the slipping sheet. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall sunlit wooden casement window glowing brightly with morning rays",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "billowing cream quilted duvet folds catching warm sunrise glare",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low slatted pale oak chest resting peacefully in golden light",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

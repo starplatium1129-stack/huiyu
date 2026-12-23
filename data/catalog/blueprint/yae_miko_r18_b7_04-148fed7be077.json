@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_r18_b7_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 41,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yae_miko_r18_b7_04",
-    "title": "八重神子 · 宫司寝室红绸榻畔的深夜阅读",
+    "title": "八重神子 · 宫司寝室榻榻米上的千岁狐影",
     "category": "成人",
     "characterId": "yae_miko",
-    "description": "深夜的大社私寝安详而暖意融融，紫檀木屏风上绘着金色祥云，行灯透出温柔光晕，茶具与书卷错落摆放。",
+    "description": "深夜鸣神大社宫司私寝内，褪去了白日的威仪与戏谑。八重神子身着素雅轻柔的红白巫女寝衣，侧卧在铺着红绸被褥的榻榻米上。蓬松柔软的粉白狐尾轻拢在身旁，她一手轻抚着长长的粉发，另一手自然舒展，清冷月光透过障子门洒落在她白皙的脖颈与锁骨上。紫眸中敛去了所有伪装，只剩下跨越漫长岁月的缱绻深情。",
     "location": "鸣神大社大宫司私寝·深夜",
-    "action": "侧卧在铺着绯红锦被的榻榻米上，一手轻支头侧，另一手翻阅摊开在矮案上的古雅轻小说卷册",
+    "action": "侧卧于榻榻米红绸被褥，狐尾轻拢身侧，长发散落，眼神深情专注注视观众",
     "timeOfDay": "night",
-    "lighting": "低矮和纸行灯发出浓郁暖黄光辉，柔和照亮红绸织物与古纸书页",
-    "camera": "竖屏居中低光暖拍，纸灯暖晕晕染绯红锦被与翻开的书卷",
-    "mood": "惬意、幽雅、带着书卷气与淡淡戏谑",
+    "lighting": "障子纸门透入的清冷月光与床头香炉微芒",
+    "camera": "from front, facing viewer, intimate cowboy shot, eye level",
+    "mood": "洗尽千年轻浮后的真情流露与长情守护",
     "sceneTags": [
       "miko_chamber",
       "tatami",
@@ -27,46 +27,39 @@
       "moonlight",
       "facing_viewer"
     ],
-    "promptProse": "She reclines gracefully sideways across plush crimson brocade bedding supporting her head loosely on one palm while slender fingers turn yellowed pages of a thread-bound novel resting on a low side table. High above, dark carved cedar ceiling slats absorb tranquil honey glow cast upward by a hushed nocturnal paper lantern. Sliding shoji screens softly frame the deep shadowed edges with understated elegance. Along the lower foreground, rich scarlet brocade creases meet smooth dark lacquered wood displaying the open bound volume clearly. Intimate golden lantern warmth contrasts serenely against deep crimson midnight shadows in a relaxed vertical framing with shallow depth of field.",
+    "promptProse": "Yae Miko reclines across the crimson silk tatami facing the viewer in a loose white miko sleeping robe that drapes open to reveal her delicate collarbone, deep cleavage, and slender bare legs; her fluffy pink fox tails curl gracefully around her as she casts an intoxicating, teasing gaze. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "indoors",
-      "shrine bedroom",
-      "late night",
-      "crimson brocade",
-      "tatami bed",
-      "open novel",
-      "low wooden table",
-      "paper lantern",
-      "cedar ceiling",
-      "shoji screen",
-      "lacquer tray",
-      "reclining",
-      "side lying",
-      "turning page",
-      "looking down",
-      "relaxed smile",
-      "warm lantern glow",
-      "deep crimson shadow",
+      "from front",
+      "facing viewer",
+      "looking at viewer",
+      "eye contact",
+      "fox ears",
+      "fluffy fox tails",
+      "white miko sleeping robe",
+      "loose robe",
+      "open robe",
+      "plunging neckline",
+      "cleavage",
+      "bare shoulders",
+      "delicate collarbone",
+      "bare legs",
+      "reclining on red silk tatami",
+      "propped on elbow",
+      "fox tail curled around waist",
+      "teasing smile",
+      "golden paper screen",
+      "candlelight",
+      "medium shot",
       "shallow depth of field",
-      "intimate serenity",
-      "luxurious quiet",
-      "candid framing",
-      "silk texture",
-      "night reading",
-      "peaceful calm",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -77,41 +70,14 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She rests leisurely on her side atop rich crimson brocade bedding inside a quiet private shrine bedroom late at night, propping her head softly with one hand while turning pages of an open novel across a low wooden tray. Carved cedar rafters glow dimly overhead under mellow lantern light. Crimson silk folds and the open thread-bound book anchor the lower margin cleanly. Cozy amber glow balances velvety midnight shadows in a tranquil vertical portrait with blurred background.",
+    "animaCaption": "Reclining on crimson tatami facing the viewer, her open miko sleeping robe reveals her delicate collarbone, cleavage, and slender bare legs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "carved dark cedar canopy ceiling dimly lit by glowing paper lamp",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "crimson brocade bedding folds layered generously across tatami",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "open thread-bound novel resting flat on low lacquered table",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

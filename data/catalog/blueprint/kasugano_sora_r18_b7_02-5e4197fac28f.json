@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_r18_b7_02",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1624,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kasugano_sora_r18_b7_02",
-    "title": "春日野穹 · 老宅深处柏木浴盆的静谧水光",
+    "title": "春日野穹 · 乡村老宅深处柏木浴盆的水光湿身",
     "category": "水光湿身",
     "characterId": "kasugano_sora",
-    "description": "深夜的乡村老宅浴室悄然无声，她安静斜倚在温热的柏木浴盆边，垂眸望着水面泛开的柔和光晕与轻盈水汽。",
-    "location": "春日野老宅柏木浴室·夜",
-    "action": "斜倚在柏木浴盆边缘放松肩膀，指尖轻触温热微漾的水面，神情安静而略带出神",
+    "description": "古旧木桶浴缸中水汽弥漫。穹苍白瘦弱的身体浸在温水中，被水泡湿的黑色发带散落开来，银发如浮萍飘在水面。她将单手探入大腿之间，指尖碰触着泛滥的花瓣，灰眸蒙上一层脆弱的水雾——「悠的味道……还留在身体里面呢……哈啊……好想马上见到悠……」",
+    "location": "春日野老宅浴室·夜",
+    "action": "斜坐柏木浴盆水光透白身段，银发浮水，单手探入腿间娇喘，灰眸失神泛泪",
     "timeOfDay": "night",
-    "lighting": "老式磨砂壁灯透出柔和微黄光晕，映亮清澈水面与木纹壁面",
-    "camera": "略高斜侧竖屏抓拍，透过薄薄水汽与木桶边缘克制取景，浅景深",
-    "mood": "静谧微凉、私密沉思、旧宅余韵",
+    "lighting": "liquid_reflection_lighting",
+    "camera": "intimate vertical medium shot",
+    "mood": "湿身水光与私密自持",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,41 +30,23 @@
       "steam",
       "water_droplets"
     ],
-    "promptProse": "She leans lightly against the smooth cypress tub rim with relaxed shoulders, dipping her fingertips softly across shimmering bathwater while gazing dreamily aside. High overhead, translucent white steam hangs beneath dark cedar paneling and a small barred transom window glowing faintly outside. In the lower left corner, a neatly folded white cotton hand cloth rests atop a low wooden slatted bath stool. Across the lower right foreground, delicate golden ripples radiate across the clear steaming surface inside the warm timber basin. Warm amber wall sconce light contrasts cool moonlit mist in a hushed vertical portrait with shallow depth of field.",
+    "promptProse": "Adult Sora reclines in the wooden tub and touches herself beneath the water while longing for her brother. Her loosened white hair floats on the water in its reflected light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "bathing",
+      "nude",
+      "masturbation",
+      "hand between legs",
       "wooden bathtub",
-      "hinoki",
-      "cypress",
-      "looking away",
-      "touching water",
-      "relaxed",
       "steam",
-      "bathroom",
-      "japanese bath",
-      "cedar wall",
-      "transom window",
-      "wooden stool",
-      "water ripples",
-      "warm glow",
-      "night",
-      "indoors",
-      "cool shadows",
-      "quiet",
-      "dreamy",
-      "serene",
-      "soft lighting",
-      "traditional",
+      "adult",
+      "reclining",
+      "floating hair",
+      "reflected light",
       "shallow depth of field",
-      "candid",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -89,41 +71,14 @@
       "hair down"
     ],
     "identityProseOverride": "Sora Kasugano from Yosuga no Sora, with long loose white hair, antenna-like hair strands and grey eyes.",
-    "animaCaption": "She rests softly against the pale cypress rim trailing fingertips through warm rippling bathwater with a distant off-camera gaze. Rising vapor veils the cedar wall paneling and high transom window above the tub. Along the lower left sits a low wooden bath stool, countered on the lower right by softly glowing water ripples within the curved stave edge. Golden indoor light mingles with cool night mist in a tranquil vertical shot with shallow depth of field.",
+    "animaCaption": "Her loosened hair floats on the bathwater beside the wooden rim. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "steamed cedar wood wall paneling below a dim transom window",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "low slatted cypress wooden bath stool on wet stone tiles",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "warm rippling bathwater surface reflecting soft amber light",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

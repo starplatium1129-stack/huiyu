@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_r18_b9_02",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1748,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shiranui_mai_r18_b9_02",
-    "title": "不知火舞 · 山间秘汤的夜雾折扇",
+    "title": "不知火舞 · 秘境温泉折扇掩胸水光湿身独奏",
     "category": "水光湿身",
     "characterId": "shiranui_mai",
-    "description": "静谧的天然岩石温泉笼罩在袅袅夜雾里，她斜倚在光滑温热的黑岩边缘，手中红白折扇轻掩半面笑意，望向山林间飘落的红叶。",
-    "location": "后山天然岩石露天温泉",
-    "action": "斜倚在天然岩石温泉光滑微湿的巨石边，一手轻摇红白漆骨折扇扇去面上热气，另一手轻抚漂浮着红叶的水面，侧首微笑望着林梢月光",
+    "description": "月光下的温泉水波荡漾。舞赤裸着靠在池边的巨石上，一把折扇半掩住挺拔丰满的一侧乳房，湿漉漉的深棕色长马尾贴在背脊。单手在温热的泉水中豪迈又多情地抚摸着自己湿成一片的花穴，健美饱满的肉感大腿微微分开——「安迪那个木头人……到底什么时候才肯向我求婚啊……哈啊……」",
+    "location": "伊贺后山天然岩石温泉·夜",
+    "action": "斜靠巨石手持折扇半遮巨乳，单手探入水底深抚，健美身段水光泛红娇喘",
     "timeOfDay": "night",
-    "lighting": "池畔竹筒油灯散发暖橙火光映红水雾与落叶，与高大松林间的清冷青月色交织出幽深层次。",
-    "camera": "微低斜侧竖屏抓拍，透过前景水汽与枫叶枝梢营造静谧秘境感",
-    "mood": "幽静野趣、温润夜雾、山林秘汤、从容惬意",
+    "lighting": "silver_moonlight",
+    "camera": "medium shot",
+    "mood": "湿身水光与私密自持",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,41 +30,26 @@
       "folding_fan",
       "steam"
     ],
-    "promptProse": "She leans lazily beside a smooth damp boulder rim inside the natural mountain hot spring, waving an open red-and-white lacquered fan gently to cool steam while her other hand brushes floating maple leaves off-camera. Overhead arch graceful dark mountain maple boughs lit subtly by crisp silver moonlight above curling steam. In the lower left glow mossy river boulders catching warm amber glints from a hidden bamboo torch. Across the lower right ripple deep emerald spring waters carrying scattered bright crimson autumn maple leaves. Warm torch amber plays against crisp moonlit mountain blues in a vertical candid angle using shallow depth of field.",
+    "promptProse": "Mai leans against a large rock at the pool edge, holding her fan across one breast and touching herself beneath the mountain hot spring's moonlit water, her wet ponytail resting against her back. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning back",
-      "waving folding fan",
-      "touching water",
-      "smiling",
-      "looking sideways",
-      "mountain hot spring",
-      "natural boulder",
-      "maple branches",
-      "crimson autumn leaves",
-      "floating leaves",
-      "rising steam",
-      "mossy stones",
-      "bamboo torch glow",
-      "emerald spring water",
-      "silver moonlight",
-      "cool mountain air",
-      "secluded nature",
-      "warm amber glint",
-      "vertical composition",
-      "low candid angle",
+      "fan",
+      "onsen",
+      "steam",
+      "night",
+      "nude",
+      "masturbation",
+      "hand between legs",
+      "medium shot",
+      "leaning",
+      "rock",
+      "wet hair",
+      "moonlight",
       "shallow depth of field",
-      "foreground blur",
-      "photo background",
       "blurred background",
-      "natural grain",
-      "wet rock texture",
-      "serene night",
-      "high detail"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -80,41 +65,24 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Resting comfortably against smooth wet boulders inside a secluded mountain spring, she waves a lacquered fan lightly through steam while touching drifting crimson maple leaves. Graceful moonlit maple boughs arch cleanly overhead through curling mist. Mossy dark stones catch hidden amber torchlight at the lower left beside emerald water dotted with autumn leaves. Warm golden highlights offset cool mountain night air inside a tranquil vertical candid perspective using shallow focus across the natural vertical frame.",
+    "animaCaption": "Her fan covers one breast while her wet ponytail rests against her back beside the pool rock. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "moonlit dark mountain maple boughs arching cleanly above curling steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "mossy dark river boulders catching warm amber bamboo torchlight",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "emerald hot spring ripples carrying scattered crimson autumn maple leaves",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

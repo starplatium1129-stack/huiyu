@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yor_r18_shower_steam_wet_hair",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 813,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yor_r18_shower_steam_wet_hair",
     "characterId": "yor_forger",
-    "title": "约尔·福杰 · 浴室水汽中的温柔夜色",
-    "description": "雾气弥漫的居家浴室夜晚，暖灯穿透白雾柔和散开，她靠着洗手台轻轻拭去雾镜上的水痕，把精致的金属发针收进小抽屉里。",
+    "title": "约尔·福杰 · 浴室水汽中的荆棘玫瑰",
+    "description": "夜晚的福杰家浴室蒸汽弥漫，约尔站在淋浴下，湿透的黑发贴着脊背，水珠沿着锁骨滚落。她回眸的瞬间，浴巾边缘露出了半截荆棘针——那是她藏了一整天的习惯。她慌忙把针藏进抽屉，红着脸若无其事——「……什么都没有哦。只是普通的沐浴时间而已。」",
     "outfitId": "nsfw_nude",
     "sceneTags": [
       "bathroom",
@@ -20,39 +20,20 @@
       "spy",
       "mirror"
     ],
-    "promptProse": "She sits quietly sideways on a round wooden stool beside the washbasin steadying one palm softly against the misted ceramic edge while delicately placing two slim golden hairpins into an open wooden drawer box, smiling tenderly downward. Overhead, diffused amber washroom bulbs blur peacefully behind translucent ribbons of cooling steam clinging to the tall mirror pane. Quiet pale wall tiles absorb soft warm bounce light smoothly along both edges. Along the lower foreground, gleaming white porcelain rim meets polished golden hairpins resting inside rustic wood. Cozy warm steam glow contrasts cleanly against cool tiled evening stillness in a tender vertical perspective with shallow depth of field.",
+    "promptProse": "Adult Yor looks back from beside the steaming shower while slipping the golden needle from the towel’s edge into a drawer. Her wet hair rests against her back in the warm bathroom light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "indoors",
-      "washroom",
-      "night",
-      "wooden stool",
-      "steamy mirror",
-      "ceramic counter",
-      "golden pins",
-      "wooden drawer box",
-      "warm steam",
-      "water droplets",
-      "wall tile",
-      "sitting sideways",
-      "placing pins",
-      "gentle smile",
-      "looking down",
-      "warm amber haze",
-      "cool ceramic shadow",
+      "Yor Forger",
+      "shower",
+      "steam",
+      "wet hair",
+      "looking back",
+      "drawer",
+      "golden needle at towel edge",
+      "needle in drawer",
+      "warm lighting",
       "shallow depth of field",
-      "intimate calm",
-      "soft mist",
-      "candid view",
-      "wood grain",
-      "quiet evening",
-      "tender gesture",
-      "peaceful home",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -65,13 +46,13 @@
     ],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "居家雾气浴室洗手台旁",
-    "action": "安静坐在浴室洗手台旁的木圆凳上微微侧身，一手轻扶起雾的陶瓷台面边缘，另一手将两枚金色发针轻放进拉开的小抽屉木盒中，垂眸浅笑。",
+    "location": "福杰家浴室",
+    "action": "淋浴旁湿发贴背回眸，一手把浴巾边的荆棘针收进抽屉",
     "timeOfDay": "夜晚",
-    "lighting": "镜前暖白壁灯透过氤氲水汽散出柔和光晕，与瓷砖暗影形成温暖朦胧的居家夜景。",
-    "camera": "竖屏居中暖雾低光抓拍，起雾镜面与金针木盒呈现温柔细节",
-    "mood": "柔和私密、朦胧水汽、深夜放松、细腻温柔",
-    "recommendedSize": "1024x1536",
+    "lighting": "warm bathroom lamp glow, dense steam, soft water reflections",
+    "camera": "medium shot",
+    "mood": "温柔杀机",
+    "recommendedSize": "1152x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
@@ -87,41 +68,25 @@
       "spy x family"
     ],
     "identityProseOverride": "Adult Yor Forger from SPY x FAMILY, with long wet black hair resting against her back, red eyes and gold rose earrings.",
-    "animaCaption": "She rests calmly sideways on a small wooden stool beside a steamy washbasin counter, gently placing two slender golden pins inside an open wooden drawer box while smiling softly downward. Soft amber bulbs glow diffused overhead behind frosted steam clinging across the mirror glass. Wet ceramic rims and rustic wood textures anchor the lower margin cleanly. Warm hazy bath light balances cool tiled shadows inside this quiet evening washroom space in a serene vertical portrait with gentle blurred background.",
+    "animaCaption": "She looks back while slipping the golden needle from the towel edge into the drawer. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "steamed-over washroom mirror blurred warmly by drifting pale mist",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "wooden drawer box opened softly holding two golden pins",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "misted ceramic counter edge dotted gently with water droplets",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

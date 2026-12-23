@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "albedo_nsfw_marble_table_bent_over_prone",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1308,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "albedo_nsfw_marble_table_bent_over_prone",
-    "title": "雅儿贝德 · 大理石案台的深夜月色",
+    "title": "雅儿贝德 · 大理石案台的白裙更衣自抚",
     "category": "私密承载",
     "characterId": "albedo_overlord",
     "description": "总管书房深处冰凉的黑色大理石案几前，雅儿贝德纯白礼服半解拉至胸下，饱满雪乳溢出，雪白丰臀在月色中弓起动人曲线。她一手按在大理石桌面上俯身弓腰，漆黑的巨大羽翼在身后因燥热微微颤抖。单手探入裙底拉开薄透内裤边缘自抚水润花瓣，咬着下唇回眸，金色竖瞳泛着被爱意与快感填满的狂热春水——「啊……哈……身体好热……雅儿贝德的心与身体……全部只属于您一个人……」",
-    "location": "深夜月光照耀的黑曜石与白大理石雕刻长案台旁",
-    "action": "俯身微靠在宽阔光滑的大理石案台边缘，双手交叠稳稳支撑在桌面一本厚重精装典籍上，回眸望向窗外静谧月光",
+    "location": "黑曜石与大理石精工雕刻的长案几旁",
+    "action": "一手按案几俯身翘臀，白裙半解羽翼微颤，单手探入自抚敏感花瓣，回眸含情喘息",
     "timeOfDay": "深夜月光",
     "lighting": "透过彩色穹顶照在大理石上的幽冷月色",
-    "camera": "横构图平视略低机位，清冷月光映亮大理石细腻纹理",
+    "camera": "dutch angle, cowboy shot",
     "mood": "狂热自抚、痴缠动情",
     "sceneTags": [
       "office",
@@ -34,41 +34,27 @@
       "looking_back",
       "horizontal_shot"
     ],
-    "promptProse": "She leans gently forward beside a sculpted white marble console table, resting both hands folded atop a thick closed leather ledger lying flat on the cool stone surface while looking calmly off-camera toward the moonlit window. Delicate natural veining ripples across the polished marble slab supported by fluted dark stone legs. Tall arched stone casements frame wisps of drifting night clouds under a quiet pale moon. Unlabeled antique brass candleholders and a folded parchment scroll occupy the far end of the gallery table. Cool silvery moonlight contrasts subtly with warm flickering taper light from a nearby wall bracket, captured in candid framing with shallow depth of field.",
+    "promptProse": "In the quiet study beneath a glazed dome, Albedo bends over a cold black marble table with one palm flat against the polished stone and her dark wings trembling behind her. Cool moonlight falls across the desk and outlines her figure as she glances back over her shoulder. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "leaning forward",
+      "study",
       "marble table",
-      "leather ledger",
-      "hands folded",
-      "looking away",
-      "off-camera gaze",
-      "calm expression",
-      "stone veining",
-      "arched window",
-      "night clouds",
-      "parchment scroll",
-      "brass candleholder",
-      "indoor",
-      "night",
+      "bent over",
+      "hand on table",
+      "looking back",
+      "blush",
+      "biting lip",
+      "spread wings",
+      "glass dome",
       "moonlight",
-      "warm taper light",
-      "cool silver light",
-      "lighting contrast",
-      "gallery interior",
-      "quiet mood",
-      "candid",
-      "polished stone",
-      "soft shadows",
-      "serene",
-      "classic architecture",
+      "night",
+      "dutch angle",
+      "cowboy shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "1girl",
-      "solo"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "sampleRating": "R18",
     "outfitId": "official_white_dress",
@@ -81,7 +67,7 @@
     "kreaStyleHint": "r18_explicit_h_cg",
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwProse": "Her white evening gown with its gold web necklace is loosened down to her waist to bare her chest, while the hem is gathered high so her free hand can slide past the edge of her sheer panties to touch herself.",
-    "animaCaption": "Leaning gently beside a polished white marble table, she folds her hands over a closed leather ledger resting flat on the stone while gazing serenely off-camera. Natural veining crosses the cool slab above dark fluted stone legs in a hushed gallery chamber. Tall arched windows reveal pale moonlight and drifting clouds across the night sky. Cool silvery moonlight balances warm golden taper glow, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "animaCaption": "Leaning forward over the dark marble table with her white gown lowered past her chest and skirt gathered at her hips, she braces one hand on the stone while her other hand slips beneath her shifted panties as she looks back with a flushed, lip-biting gaze. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "white dress",
@@ -94,39 +80,11 @@
       "gold necklace"
     ],
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "a tall arched leaded-glass stone window",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "an antique brass taper candleholder on a saucer",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "a rolled cream parchment scroll tied with twine",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

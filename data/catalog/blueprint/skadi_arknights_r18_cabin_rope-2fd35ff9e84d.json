@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_r18_cabin_rope",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 612,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "微微低头安静坐在整洁舱室床沿，双手抬至发侧轻拢松散长发，视线落在床边木箱",
+    "action": "坐在床沿，解开发绳",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏略偏斜侧抓拍，借床沿与金属储物柜建立安静私密空间",
+    "camera": "intimate medium shot",
     "category": "成人",
     "characterId": "skadi_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "夜色低垂的金属舱室内，她安静坐在床沿轻缓解开发绳，银白发丝顺肩垂落，暖黄壁灯在铁壁上投出柔和光圈。",
+    "description": "昏暗的船舱大床上，褪去厚重风衣与皮手套的斯卡蒂坐在床沿，抬手解开发绳，瀑布般的银发如银河倾泻铺满雪白的香肩。她深红色的眼眸中泛起醉人的柔光——「深海的血脉让我力大无穷……但面对你的时候，我只想把最柔软脆弱的一面献给你。」",
     "id": "skadi_arknights_r18_cabin_rope",
     "kreaStyleHint": "",
-    "lighting": "低亮度暖橘壁灯照亮床沿与发梢，四周金属舱壁沉入静谧青灰暗部。",
-    "location": "夜间柔和灯光的舰船单人舱室",
-    "mood": "柔和、疲惫中带着彻底放松的安宁。",
+    "lighting": "dim warm lamp",
+    "location": "罗德岛舱室",
+    "mood": "卸下警惕",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -30,40 +30,21 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits calmly at the edge of her tidy narrow ship bunk, tilting her head gently downward while lifting both hands gracefully to gather loose strands of hair near her cheek, her serene gaze resting on a weathered wooden chest beside the mattress. Above her, soft warm illumination from a recessed brass ceiling fixture brushes gently over clean painted steel bulkheads. Along the enclosed room perimeter, quiet compact marine carpentry frames the hushed intimacy of late night at sea. Down beside the lower frame edge sit a latched timber storage crate and a smooth matte ceramic mug resting over dark cabin matting. Warm amber cabin lamp glow balances cool blue midnight porthole haze in a tender vertical candid perspective shaped by soft shallow depth of field.",
+    "promptProse": "Skadi sits on the cabin bunk’s edge, lifting a loosened hair tie with both hands as silver hair falls over her shoulders; the warm lamp catches her fingers and red eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
+      "holding hair tie",
       "sitting",
-      "bed edge",
-      "adjusting hair",
-      "looking down",
-      "ship cabin",
+      "bunk",
+      "cabin",
       "night",
-      "wooden crate",
-      "ceramic mug",
-      "brass light",
-      "steel bulkhead",
-      "warm cabin glow",
-      "cool blue shadows",
+      "sitting on bunk",
+      "both hands",
+      "warm lamp",
       "shallow depth of field",
-      "soft bokeh",
-      "quiet evening",
-      "serene mood",
-      "intimate space",
-      "compact interior",
-      "candid framing",
-      "calm expression",
-      "soft focus",
-      "maritime quarters",
-      "neat bed",
-      "muted tones",
-      "peaceful moment"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cabin",
@@ -73,42 +54,25 @@
       "lamp"
     ],
     "timeOfDay": "夜晚",
-    "title": "斯卡蒂 · 舱室床沿的安静夜色",
-    "animaCaption": "She sits quietly along the neat edge of a ship cabin bed, lowering her head softly as she lifts both hands to smooth loose hair beside her face, gazing calmly down toward a wooden storage box. Warm recessed bulkhead lights shine gently over clean painted steel walls overhead. Near the lower floor edge rest a compact latched timber crate and a simple ceramic mug. Warm amber interior light offsets cool night shadows in a serene vertical candid scene with gentle shallow depth of field.",
+    "title": "斯卡蒂 · 舱室解发",
+    "animaCaption": "Both hands lift the loosened tie as her hair falls over her shoulders. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "recessed warm brass cabin lamp",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "latched weathered wooden crate",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "simple matte ceramic mug",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_r18_b8_02",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1550,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shinjou_akane_r18_b8_02",
-    "title": "新条茜 · 深夜浴室的裂纹镜影",
+    "title": "新条茜 · 幽暗浴室卸下伪装的水光湿身",
     "category": "水光湿身",
     "characterId": "shinjou_akane",
-    "description": "幽暗寂静的深夜浴室中，她安静抱膝倚靠在冰凉白色浴缸外壁，副镜边缘挂着淡淡水雾，目光垂向地面瓷砖上反光的碎水迹。",
-    "location": "深夜微光昏暗、水雾未散的家用瓷砖浴室",
-    "action": "屈膝靠坐在冷暗浴缸侧沿微微低头，双手环抱膝前安静出神，眼神落向地砖水渍反光",
+    "description": "没有开主灯的阴暗浴缸。茜戴着裂纹眼镜坐在冷热交替的温水里，湿透的白衬衫半透明贴身。她的指尖在水下带着近乎自虐的力道刺激着自己，自嘲又绝望地发出笑声——「真是丑陋啊……制造了那么多怪兽……最后却连一个人的心都控制不了……哈啊……」",
+    "location": "新条家幽暗浴室·夜",
+    "action": "靠浴缸冷水湿透白衬衫自抚，裂纹眼镜挂鼻梁，惨笑带泪自虐高潮",
     "timeOfDay": "night",
-    "lighting": "头顶老旧冷白灯管微微闪动映出青冷质感，雾面窗缝透入一缕暗橙街灯",
-    "camera": "略高斜角竖屏抓拍，冷调瓷砖空间衬出微妙孤独感",
-    "mood": "脆弱、寂静、卸下喧闹面具后的独处时刻",
+    "lighting": "liquid_reflection_lighting",
+    "camera": "intimate vertical medium shot",
+    "mood": "湿身水光与私密自持",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,41 +30,29 @@
       "wet_skin",
       "wet_clothes"
     ],
-    "promptProse": "She sits huddled with drawn knees beside the cold damp rim of an empty bathtub, wrapping both arms loosely around her legs while her quiet distracted gaze rests upon shimmering floor puddles off-camera. Overhead loom glossy pale grey tile walls veiled thinly by lingering damp mist beneath a dim cool fluorescent tube. In the lower left rests a small frosted plastic stool glistening faintly with stray beads of condensed water. Across the lower right stretch cool damp ceramic floor tiles catching distorted pale reflections inside shallow puddles. Bleak cool fluorescent blue offsets subtle muted shadows inside a vertical candid angle shaped by shallow depth of field.",
+    "promptProse": "Akane slumps in the overflowing bathtub, touching herself beneath the water with cracked glasses askew. Hallway light enters through the partly open door. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
+      "adult",
       "1girl",
       "solo",
-      "sitting huddled",
-      "hugging knees",
-      "looking down",
-      "absent expression",
-      "dim bathroom",
-      "ceramic tiles",
-      "empty bathtub",
-      "lingering mist",
-      "fluorescent light",
-      "wet floor tiles",
-      "water puddles",
-      "plastic bath stool",
-      "condensation droplets",
-      "pale grey wall",
-      "cool blue tone",
-      "late night",
-      "lonely mood",
-      "quiet room",
-      "vertical composition",
-      "high candid angle",
+      "white shirt",
+      "wet clothes",
+      "see-through",
+      "cracked glasses",
+      "sitting",
+      "masturbation",
+      "crying",
+      "bathtub",
+      "lavender buttons",
+      "slumped",
+      "hand underwater",
+      "doorway light",
       "shallow depth of field",
-      "soft bokeh",
-      "photo background",
       "blurred background",
-      "ambient light",
-      "wet tile texture",
-      "natural grain",
-      "high detail"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -77,41 +65,14 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Huddled silently with arms wrapped around her knees beside the damp rim of a bathtub, she gazes absently down toward watery tile reflections in the dim room. Pale glossy wall tiles loom overhead beneath faint mist and cold flickering fluorescent light. A small damp bath stool sits in the lower left beside wet ceramic tiles mirroring shallow grey puddles. Stark cool bathroom blues convey quiet solitude inside a moody vertical candid framing using shallow depth of field.",
+    "animaCaption": "Her glasses stay askew beside the partly open bathroom door. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "glossy pale grey bathroom tiles lit dimly by cool fluorescent bulbs",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a small frosted plastic bath stool speckled with condensation beads",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "wet ceramic floor tiles mirroring pale distorted puddle reflections",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

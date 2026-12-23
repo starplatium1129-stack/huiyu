@@ -1,65 +1,54 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_apron_only",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 865,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "坐在低矮木方凳上微侧身体，双手轻握叠放的洁净亚麻布，略显局促地将视线转向窗外夕阳",
+    "action": "只穿围裙慌乱遮掩",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "微俯斜侧竖屏抓拍，前景自然虚化烘焙纸箱与面粉罐",
+    "camera": "slightly high three-quarter doorway angle catching flustered turn, medium shot, depth of field",
     "category": "成人私密",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "放学后安静的甜点部储物与准备室内，斜阳照亮整齐的木质置物柜与料理台，她坐在低矮方凳上微微侧身，双手轻握折好的亚麻布，目光避开一侧。",
+    "description": "甜点部更衣室里，换装发生意外的和纱身上只套着一件雪白的烘焙围裙，光洁无暇的肩头与修长双腿毫无防备地暴露在外。她慌乱地按紧围裙下摆，头顶猫耳紧紧贴在发间，粉瞳水汪汪地泛着羞愤红晕——「老、老师？！为什么不敲门就进来了……！不许看……呜，绝对不准当成甜点一样盯着我看啦……！」",
     "id": "kyouyama_kazusa_apron_only",
     "kreaStyleHint": "",
-    "lighting": "放学后的暖橙斜阳从高窗洒落瓷砖与木柜，营造温暖安静的校园余晖",
-    "location": "放学后的甜点部准备室与木质置物柜旁",
-    "mood": "局促、含羞、温暖而带有放学后私密感",
+    "lighting": "更衣室暖灯",
+    "location": "崔尼蒂甜点部更衣室",
+    "mood": "慌乱羞耻",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_apron_only",
-    "promptProse": "She sits slightly angled on a low wooden stool, her fingers holding a neatly folded linen cloth while she turns her shy gaze off-camera toward the warm sunset light beyond the glass. High above line clean cream prep-room cupboards catching dusty amber streaks from the late afternoon sun. Along the left side rises a tall oak pantry cabinet stocked with sealed glass flour canisters and measuring tins. Beneath her extend pale speckled tile floors softened by long cool blue shadows stretching past cardboard baking boxes. Golden sunset rays balance cool shaded tiles in a vertical candid angle captured with shallow depth of field.",
+    "promptProse": "Caught from a slightly elevated three-quarter doorway angle inside the warmly lit changing room, adult Kazusa presses both hands over the hem of her white baking apron and turns back with wide pink eyes and a deep flustered blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
+      "white apron",
       "1girl",
       "solo",
-      "sitting",
-      "holding folded cloth",
-      "looking away",
-      "shy expression",
-      "prep room",
-      "bakery kitchen",
-      "wooden stool",
-      "linen cloth",
-      "oak pantry cabinet",
-      "glass flour canisters",
-      "upper cupboards",
-      "speckled tile floor",
-      "cardboard boxes",
-      "after school",
-      "sunset rays",
-      "amber light",
-      "cool long shadows",
-      "quiet room",
-      "vertical composition",
-      "candid angle",
+      "adult Kazusa",
+      "naked apron",
+      "blush",
+      "changing room",
+      "hands on apron",
+      "looking at viewer",
+      "flustered",
+      "warm lamp",
+      "three-quarter view",
+      "slightly high angle",
+      "looking back",
+      "medium shot",
+      "depth of field",
       "shallow depth of field",
-      "foreground blur",
-      "photo background",
       "blurred background",
-      "natural lighting",
-      "warm contrast",
-      "detailed interior",
-      "high detail"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "trinity",
@@ -72,51 +61,15 @@
       "depth_of_field"
     ],
     "timeOfDay": "放学后",
-    "title": "杏山和纱 · 放学后甜点部准备室的羞涩整理",
-    "animaCaption": "Seated quietly on a low wooden stool in the after-school prep room, she clasps a folded linen cloth while turning her face away toward warm late-afternoon sunset light glowing gently off-camera. Cream upper cupboards catch dusty streaks of amber glow above her. Tall oak shelving filled with glass flour jars borders the left above pale tiled flooring crossed by long shadows. Rich golden sunset hues soften cool interior shades inside a vertical candid perspective with shallow focus.",
+    "title": "杏山和纱 · 甜点部更衣室·裸身围裙的害羞契约",
+    "animaCaption": "Caught from a slightly elevated three-quarter doorway angle, adult Kazusa presses both hands over her white baking apron edge and turns back in flustered embarrassment. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "cream upper prep-room cupboards illuminated by dusty amber sunset streaks",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "a tall oak pantry cabinet holding sealed glass flour canisters",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "neatly stacked cardboard baking boxes beside cool shaded tile corners",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "pale speckled kitchen tile flooring crossed by long afternoon shadows",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

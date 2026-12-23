@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "zero_two_r18_b6_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1586,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "zero_two_r18_b6_04",
-    "title": "深夜卧房绘本旁的静谧梦境",
+    "title": "02 · 绘本床单上叫龙本能觉醒的深情狂野独奏",
     "category": "私密自持",
     "characterId": "zero_two",
-    "description": "深夜个人卧房的柔软床褥上，她安静倚卧在蓬松被枕间，怀中抱着一本摊开的彩绘故事书，低头注视纸页微光。",
-    "location": "科幻宿舍个人卧房床榻",
-    "action": "半倚在柔软被枕之间双手捧着绘本，低头安静阅读泛黄纸页",
+    "description": "抱着染血童话绘本的思念之夜。02浑身赤裸躺在柔软的被褥上，头顶的红角发出妖异的血色强光。双腿大开，手指在温热如火的蜜穴深处狂暴抽动，身体剧烈痉挛弓起，眼角滑落野性而纯真的泪珠——「达令……好想要你……好想吸食你的血液和骨髓……把你全部融进我的身体里……哈啊……」",
+    "location": "13部队个人卧房·深夜",
+    "action": "仰卧被褥抱绘本全裸自抚，红角血光流转，双腿大开野性抽搐绝顶高潮",
     "timeOfDay": "night",
-    "lighting": "床头温暖小夜灯照亮绘本纸页，与窗外清冷星蓝夜色交织出柔和对比。",
-    "camera": "竖屏略高俯拍斜侧抓拍，柔和浅景深营造温馨梦境",
-    "mood": "安静、柔软、眷恋",
+    "lighting": "红角发出的红色微光照亮近处被褥和绘本，卧房其余区域较暗",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,41 +30,29 @@
       "red_horns",
       "glowing_horns"
     ],
-    "promptProse": "She reclines gently halfway back among plush bedroom pillows, cradling an open vintage picture book carefully in both hands while reading its yellowed illustrated pages with quiet lowered wonder. Above her, curved minimalist white ceiling panels absorb soft warm glow radiating gently from bedside lighting. At the lower left, crisp aged storybook pages display soft faded color artwork resting steadily beneath her fingers. At the lower right, fluffy snow-white quilts pile neatly across dark calm evening folds creating tranquil comfort. Warm bedside amber balances cool sleek interior walls in a tender vertical candid perspective with shallow depth of field.",
+    "promptProse": "Zero Two clutches the illustrated beast-princess book to her chest while touching herself on the bed, her glowing red horns lighting the sheets. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
+      "adult",
       "1girl",
       "solo",
-      "reclining",
-      "reading",
-      "holding book",
+      "nude",
+      "glowing horns",
+      "fangs",
+      "on back",
+      "arched back",
       "picture book",
-      "open book",
-      "looking down",
-      "calm",
-      "serene",
-      "indoor",
-      "sci-fi dorm",
-      "bedroom",
+      "masturbation",
+      "tears",
+      "bed",
       "night",
-      "curved ceiling",
-      "white panels",
-      "yellowed pages",
-      "illustration",
-      "white quilt",
-      "plush pillow",
-      "warm amber",
-      "minimalist",
-      "cozy",
-      "quiet",
-      "tender",
+      "holding book",
+      "medium shot",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -80,41 +68,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She rests comfortably against plush pillows inside a sleek minimalist dorm bedroom late at night, holding an open illustrated storybook carefully while reading its yellowed pages peacefully. Sleek curved white ceiling panels glow gently with muted warm amber bedside light high overhead. The open vintage book anchors bottom left beside crisp rumpled white quilts on the right. Soft golden reading light balances cool quiet walls in a gentle vertical candid framing with shallow depth of field.",
+    "animaCaption": "She clutches the beast-princess picture book to her chest beneath the red glow of her horns. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "sleek curved futuristic white dorm ceiling panels washed gently in pale amber",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "an open worn vintage illustrated picture book glowing softly on yellowed pages",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "plush rumpled snow-white cotton quilts folded cozily around dark pillow edges",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

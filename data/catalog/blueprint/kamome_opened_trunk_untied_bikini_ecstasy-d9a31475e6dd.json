@@ -1,59 +1,44 @@
 {
   "kind": "blueprint",
   "id": "kamome_opened_trunk_untied_bikini_ecstasy",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2350,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kamome_opened_trunk_untied_bikini_ecstasy",
     "characterId": "kushima_kamome",
     "outfitId": "marine_striped_bikini",
-    "title": "久岛鸥 · 航海秘密基地的旧皮箱之约",
+    "title": "久岛鸥 · 旧皮箱上的亲密约定",
     "category": "私密温存",
     "description": "在铺着厚绒毯的秘密基地内，巨大的复古皮箱被当成了临时桌榻。比基尼的系带被一根根解开，鸥双手支撑在箱体两角，仰起脖颈在接连不断的亲吻中娇声喘息。",
-    "recommendedSize": "1024x1536",
-    "location": "挂满粗麻船绳、彩旗与厚织地毯的木质秘密小屋",
-    "action": "安静斜倚在敞开的复古木质皮箱边沿，双手向后轻撑箱角，微仰脖颈望向屋顶斜射的午后阳光",
+    "recommendedSize": "832x1216",
+    "location": "secret wooden hideout decorated with ship ropes, nautical flags, and velvet rugs",
+    "action": "比基尼的系带被一根根解开，鸥双手支撑在箱体两角，仰起脖颈在接连不断的亲吻中娇声喘息",
     "timeOfDay": "afternoon",
     "lighting": "warm dust-mote beams streaming through secret knotholes highlighting bare curves",
-    "camera": "竖屏斜侧温暖视角，展现木质小屋高耸梁架与斜射日光",
+    "camera": "cowboy shot, eye level",
     "mood": "温存与柔媚",
-    "promptProse": "She leans back calmly against the open rim of a vintage steamer trunk, bracing both hands behind her along the corners while lifting her chin toward bright afternoon sunbeams slicing through the ceiling. High above, slatted timber roof boards carry faded triangular pennants swaying faintly inside the bright attic hush. Along the right flank, thick coils of hemp nautical rope hang neatly against weathered planks above gleaming brass trunk corners. Beneath her, a richly woven patterned rug anchors warm geometric light bars stretched lazily across the cozy hideout floor. Sun-drenched honeyed timber contrasts soft cool corner shadows in a breezy vertical candid perspective with shallow depth of field.",
+    "promptProse": "Inside her warm sunlit secret hideout laid with thick rugs, Kamome perches on a large antique suitcase supporting herself with both hands on its corners and tilting her head back in breathless, flushed emotion. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning back",
       "sitting",
-      "looking up",
-      "relaxed",
-      "peaceful",
-      "indoor",
-      "wooden cabin",
-      "secret base",
-      "afternoon",
-      "sunbeams",
-      "timber slats",
-      "bunting",
-      "hemp rope",
-      "nautical",
-      "vintage trunk",
-      "steamer trunk",
-      "brass studs",
-      "patterned rug",
-      "cozy",
-      "nostalgic",
-      "warm sunlight",
-      "cool shadow",
-      "rustic",
+      "suitcase",
+      "hands behind back",
+      "arched back",
+      "head back",
+      "heavy blush",
+      "parted lips",
+      "attic",
+      "rug",
+      "sunlight",
+      "warm lighting",
+      "cowboy shot",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She rests leaning lightly back along an open vintage steamer trunk inside a sunlit wooden hideout, supporting herself with both hands while turning her face upward toward warm diagonal rays. Faded bunting hangs gently beneath slatted ceiling beams high overhead. Coiled hemp ropes line the right wall beside brass-trimmed trunk edges above a thick patterned rug below. Warm afternoon sun contrasts cool cabin shadows in a playful vertical candid angle with shallow depth of field.",
+    "animaCaption": "Seated atop her vintage leather trunk on the plush hideout rug with both hands braced back on the corners, she arches her neck with heavy blush and parted lips as the loose ties of her sky-blue striped halter bikini slip away from her bare chest. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -70,48 +55,13 @@
     ],
     "nsfwProse": "The halter strings of her sky-blue and white striped nautical bikini have been untied, letting the top slip free off her bare breasts while the matching side-tie bottoms rest low on her hips.",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "angled timber roof slats draped softly with faded triangular bunting",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "heavy coiled hemp ship ropes hung cleanly against planked walls",
-        "bbox": [
-          0.21,
-          0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "an open vintage leather steamer trunk lined with brass corner studs",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "a thickly woven patterned cabin rug glowing with dappled afternoon light",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

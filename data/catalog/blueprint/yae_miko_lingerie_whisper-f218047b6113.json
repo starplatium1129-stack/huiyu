@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3347,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yae_miko_lingerie_whisper",
     "characterId": "yae_miko",
     "title": "八重神子 · 鸣神大社的狐影醉卧",
     "category": "私密内衣",
-    "action": "慵懒斜卧在神樱树下的朱红回廊榻榻米上，单手托腮，微眯双眸含笑远眺飘落花海",
-    "location": "影向山鸣神大社殿宇回廊，古老神樱树散落发光花瓣",
+    "action": "慵懒斜卧在神樱树下的朱红回廊榻榻米上，单手托腮，修长白皙的食指挑逗般绕着粉色狐耳下的垂穗耳坠，紫眸微眯，尽显宫司大人的倾城媚态。",
+    "location": "影向山鸣神大社最高殿宇回廊，古老神樱树在夜空中散落万千发光花瓣",
     "timeOfDay": "月上中天微风拂樱之刻",
     "lighting": "神樱树散发的荧光粉紫微光与满月清霜交融，在朱红回廊与白皙如雪的胴体上流淌",
-    "camera": "竖屏神樱高景抓拍，发光花瓣与朱红木柱营造梦幻黄昏氛围",
+    "camera": "medium shot, full body",
     "mood": "千年狐妖的极度从容与玩世不恭，兼具神圣威仪与惊心动魄的肉食系诱惑",
     "adult": true,
     "sampleRating": "R15",
@@ -22,7 +22,7 @@
     "adultArtistHint": "",
     "description": "影向山鸣神大社最高殿宇回廊，古老神樱树在夜空中散落万千发光花瓣。慵懒斜卧在神樱树下的朱红回廊榻榻米上，单手托腮，修长白皙的食指挑逗般绕着粉色狐耳下的垂穗耳坠，紫眸微眯，尽显宫司大人的倾城媚态。 她微微抬眸轻语——“哎呀呀……小家伙，这么晚偷偷溜进大社后院，是想要向本宫司祈求签文呢，还是……祈求本宫司自己呢？”",
     "outfitId": "shrine_sacred_silk_robe",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -41,41 +41,26 @@
       "full_body"
     ],
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "outdoors",
-      "shrine corridor",
-      "twilight",
-      "sakura tree",
-      "glowing petals",
-      "vermilion eaves",
-      "shrine pillar",
-      "tatami mat",
-      "lavender sky",
-      "misty air",
       "reclining",
-      "resting chin",
-      "half-lidded eyes",
-      "amused smile",
-      "looking away",
-      "pink luminescence",
-      "rich red shadow",
+      "chin on hand",
+      "touching earring",
+      "smirk",
+      "seductive smile",
+      "shrine",
+      "veranda",
+      "sakura tree",
+      "cherry blossoms",
+      "sake cup",
+      "full moon",
+      "night",
+      "full body",
       "shallow depth of field",
-      "dreamy elegance",
-      "soft bokeh",
-      "candid framing",
-      "wood lacquer",
-      "sacred shrine",
-      "evening breeze",
-      "magical calm",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She reclines languidly sideways across warm corridor tatami beneath blooming sacred boughs resting her cheek lazily in one palm, half-lidded eyes smiling softly away toward drifting glowing petals. Towering overhead, ancient pale pink sakura branches sweep across deep vermilion shrine eaves glowing brightly against lavender mountain twilight. To the left, tall lacquered shrine pillars rise calmly in dim amber shadow, balanced on the right by swirling luminous petals cascading through cool evening mist. Along the bottom foreground, woven straw tatami frames scattered pink blossoms gently. Magical soft sakura luminescence contrasts beautifully with rich vermilion shrine shadows in a dreamy vertical perspective with shallow depth of field.",
-    "animaCaption": "She rests indolently along a vermilion shrine corridor beneath glowing sacred cherry branches, propping her cheek comfortably on one palm while watching drifting petals with an amused soft smile. Ancient luminous blossoms crown the upper frame above tall painted eaves, flanked by rich red shrine columns on the left and drifting petals on the right. Woven tatami dotted with pink petals anchors the bottom margin cleanly. Enchanting pink glow balances cool mountain twilight shadows in a serene vertical portrait with blurred background.",
+    "promptProse": "In a full-body wide view along the vermilion wooden veranda of the mountaintop shrine beneath the glowing Sacred Sakura and full moon, Yae Miko lounges beside a lacquer sake cup playing with her pendant earring and watching the visitor with amused, teasing poise. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Reclining languidly across the lacquered Grand Narukami Shrine veranda beneath swirling glowing sakura petals and a bright full moon, she props her chin in one hand and toys with her tassel earring with a sly teasing smirk in a scarlet-and-white kimono-cut silk slip robe parted high along her bare legs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "red robe",
       "white kimono",
@@ -88,48 +73,11 @@
     "nsfwProse": "She wears a scarlet-and-white silk kimono-cut slip robe with sheer flowing peignoir sleeves, a red sacred cord knotted across her cleavage, and a waist-high open slit baring her legs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.28,
-      0.18,
-      0.92,
-      0.84
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "ancient glowing sakura boughs arching across vermilion shrine eaves",
-        "bbox": [
-          0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "carved vermilion shrine corridor pillar draped softly in shadow",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
-          0.17
-        ]
-      },
-      {
-        "caption": "luminous pink cherry petals drifting across misty mountain twilight",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "woven tatami corridor border scattered with delicate glowing blossoms",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

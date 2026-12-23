@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ikaros_r18_futon_collar_chain_mating_press",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1220,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "侧卧在柔软白色棉被上，右手轻握一枚断开的哑光金属环饰贴近枕边，侧眸温柔望向障子门微光",
+    "action": "纯裸侧卧棉被半裹半透白纱若隐若现，巨大羽翼环护，手握断链另一手在下身深层自抚，含泪微笑娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖构图俯侧低机位，左侧留出柔和人物轮廓，右侧虚化拉门格栅与台灯",
+    "camera": "from side, medium shot",
     "category": "深层欢愉",
     "characterId": "ikaros",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "ikaros_r18_futon_collar_chain_mating_press",
     "kreaStyleHint": "r18_passionate_love",
     "lighting": "床头暖橙壁灯洒在纯白丝绸棉被、羽翼柔羽与半透白纱轻裹雪肌上的圣洁浪漫光芒",
-    "location": "和室中央铺展厚实素白棉被的静谧角落",
+    "location": "榻榻米厚纯白棉被正中央",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Completely unclothed save for a gossamer white sheer shawl half-draped across her torso, her breasts and hips show through the translucent fabric as her free hand works gently between her thighs.",
@@ -33,40 +33,26 @@
       "masturbation"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines softly on her side atop a thick white quilted futon, her right fingers resting lightly against a small unclasped matte metal ring on the pillow while she gazes gently toward the glowing paper screen off to the right. Overhead, pale cedar ceiling planks run parallel beneath a slender dark structural crossbeam. Along the right wall, translucent shoji sliding screens filter muted silver moonlight through delicate wooden lattice grids. At the bottom edge, woven green tatami mats meet the neatly tucked hem of the crisp cotton quilt. Warm amber bedside lantern glow contrasts with cool moonlit shoji paper in serene vertical framing with shallow depth of field.",
+    "promptProse": "Viewed from the side across a soft white futon at night, Ikaros lies curled within the shelter of her curved white wings, pressing the broken link of her collar chain against her chest with a tearful, serene smile in the warm wall-lamp light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "blurred background",
-      "photo background",
-      "vertical composition",
-      "1girl",
-      "solo",
-      "lying on side",
+      "lying",
+      "on side",
+      "curled up",
+      "holding chain",
+      "tears",
+      "gentle smile",
+      "heavy blush",
       "futon",
-      "tatami room",
-      "shoji screen",
-      "paper lantern",
-      "off-camera gaze",
-      "gentle expression",
-      "late night",
-      "warm amber glow",
-      "cool moonlight",
-      "serene mood",
+      "white sheets",
+      "lamp",
+      "warm lighting",
+      "from side",
+      "medium shot",
       "shallow depth of field",
-      "natural posture",
-      "candid photography",
-      "soft bokeh",
-      "realistic texture",
-      "natural lighting",
-      "subtle film grain",
-      "balanced framing",
-      "depth layering",
-      "organic shadows",
-      "rich atmosphere",
-      "cinematic tones",
-      "crisp focus",
-      "gentle contrast"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "futon",
@@ -87,52 +73,15 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "伊卡洛斯 · 榻榻米棉被的静夜守候",
-    "animaCaption": "Inside a quiet traditional tatami room late at night, she rests comfortably on her side on a plush white futon, her hand loosely touching a small matte metal ring resting on the folded pillow as she gazes calmly toward the side screen. Cedar ceiling boards span neatly across the upper edge. On the right, a warm paper floor lantern sits softly beside the sliding shoji grid above woven tatami matting below. Soft amber light balances cool silver moonlight in intimate vertical framing with shallow depth of field.",
+    "title": "伊卡洛斯 · 纯白棉被半裹半透白纱与断裂锁链奉献深情侧卧深抚",
+    "animaCaption": "Curled nude on her side across the white futon with her white wings folded gently around her, she clutches her broken collar chain to her bare chest under a translucent white shawl while her other hand slips beneath the sheer fabric with tearful devotion. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "pale cedar ceiling planks crossed by a dark beam",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "translucent shoji sliding door lattice glowing softly",
-        "bbox": [
-          0.21,
-          0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "small warm glowing Japanese paper floor lantern",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "woven green tatami mat border along the floor",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

@@ -1,98 +1,67 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_silk_nightgown_bedroom_dawn",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2746,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "la_folia_rihavein_silk_nightgown_bedroom_dawn",
     "characterId": "la_folia_rihavein",
     "outfitId": "sheer_royal_silk_nightgown",
-    "title": "王宫寝殿的晨曦卧榻",
+    "title": "拉·芙利亚 · 王女寝宫的晨曦真丝卧榻",
     "category": "私密温存",
-    "description": "破晓柔光穿透轻盈白纱窗帘，她侧卧在叠满软枕的宫廷大床上，视线望向飘动的窗纱与晨光里浮动的微尘。",
-    "action": "侧卧在堆叠丝绒与亚麻软枕的床榻中央，偏头望向被微风吹起的落地窗纱",
-    "recommendedSize": "1024x1536",
-    "location": "晨光轻透薄纱窗帘的华丽王宫寝殿",
+    "description": "清晨的薄阳洒在王女寝殿柔软的纯白大床上。拉·芙利亚侧躺在雕花丝绸枕席之间，轻薄半透的浅绿真丝睡裙滑落一侧，展现出天鹅般修长的玉颈与优雅锁骨。银白色的长发在被单间如水银般流淌，这位在政坛翻云覆雨的第一王女，此刻眸光泛着动人的晨曦微澜，嘴角带着猫咪般的狡黠与宠溺浅笑。",
+    "action": "lying on side amidst silk pillows in palace bedchamber, sheer green silk slip nightgown, bare shoulders and collarbone,银发 cascading over sheets, teasing tender morning gaze",
+    "recommendedSize": "832x1216",
+    "location": "luxurious royal bedchamber with sheer curtains and golden morning light",
     "timeOfDay": "morning",
-    "lighting": "金色晨曦自高窗斜洒床面与木地板，背光处保留清雅柔和的淡蓝阴影",
-    "camera": "平视微斜竖屏抓拍，以软枕褶皱与床头花瓶作前景",
-    "mood": "慵懒、纯净、宛如油画般的破晓宁静",
-    "promptProse": "She lies gracefully on her side across stacked velvet and linen bed pillows, resting her arm comfortably while turning her head gently toward swaying sheer curtains catching dawn light off-camera. Overhead rises pale ivory wall molding softened by pearly morning rays filtering across the upper chamber. In the lower left rests a delicate crystal vase holding fresh pale garden blooms atop a carved white nightstand. Across the lower right ripple lush cream linen sheets glowing faintly with cool early dawn blue shadows. Gentle golden sunrise rays contrast softly with cool morning shades in a vertical candid angle using shallow depth of field.",
+    "lighting": "warm pristine morning sunbeams pouring through tall palace arched windows",
+    "camera": "medium_shot",
+    "mood": "温存与动情",
+    "promptProse": "Reclining on a lavish palace bed in the golden morning light, La Folia wears a sheer silk slip nightgown. Her silver hair flows across white pillows as she looks up with an enigmatic, deeply affectionate gaze. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "lying on side",
-      "resting arm",
-      "looking away",
-      "peaceful expression",
-      "palace bedroom",
-      "stacked pillows",
-      "linen bedding",
-      "sheer curtains",
-      "morning breeze",
-      "crystal flower vase",
-      "pale garden blooms",
-      "white carved nightstand",
-      "wall molding",
-      "dawn light",
-      "golden sunrise rays",
-      "cool morning shadow",
-      "airy room",
-      "quiet morning",
-      "soft texture",
-      "vertical composition",
-      "candid angle",
+      "long hair",
+      "nightgown",
+      "slip dress",
+      "sheer clothing",
+      "bare shoulders",
+      "collarbone",
+      "cleavage",
+      "lying on bed",
+      "bed sheets",
+      "pillow",
+      "morning light",
+      "sunbeam",
+      "bedroom",
+      "blush",
+      "teasing smile",
+      "looking at viewer",
+      "medium shot",
       "shallow depth of field",
-      "foreground blur",
-      "photo background",
       "blurred background",
-      "natural lighting",
-      "serene mood",
-      "high detail"
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Resting gracefully on her side among plush layered pillows inside a sunlit palace chamber, she turns toward pale translucent sheer curtains lifting softly into sunlit air in the early breeze. Pearly dawn light washes across ivory carved wall molding overhead. A clear crystal flower vase anchors the lower left beside softly folded cream linen bedding. Airy golden morning rays balance delicate cool shadows in a tranquil vertical candid frame with shallow focus across the natural vertical scene.",
+    "animaCaption": "La Folia waking up on a palace bed in a sheer silk slip nightgown, smiling softly. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "adult": true,
     "sampleRating": "R15",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "ivory carved palace molding illuminated by soft pearly morning light",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a clear crystal vase holding pale blooms on a white nightstand",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "layered cream linen bedding creased smoothly in cool dawn shadows",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": [],
+    "nsfwProse": "",
+    "nsfwTokens": [],
+    "compositionIntent": "single"
   }
 }

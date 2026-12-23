@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "vivy_r18_b9_02",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1706,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "vivy_r18_b9_02",
-    "title": "Vivy · 维护水舱的排热蒸汽",
+    "title": "Vivy · 维护休眠水舱排热蒸汽中的水光湿身",
     "category": "水光湿身",
     "characterId": "vivy",
-    "description": "深夜地下维护中心内，幽蓝冷却液微微波动，白汽自排热阀轻溢，她安静倚在玻璃水舱内壁闭目或垂眸小憩。",
-    "location": "近未来地下AI维护中心，圆筒形发光玻璃修整舱、金属管线与蒸汽阀",
-    "action": "放松倚靠在注满幽蓝透明液体的修整水舱内，双臂轻垂在水面下方，视线低垂望向舱壁缓缓上升的气泡。",
+    "description": "排解百年记忆的冷却液池。Vivy赤裸着身躯沉浸在幽蓝色的导电营养液中，透明的液体顺着她完美无瑕的仿生肌肤滑落。水蓝色的发丝在液体中浮动，单手在导电液中抚弄着自己因为运算过载而滚烫的仿生秘核，排热口溢出缕缕白汽——「警告：检测到未知情感代码正在自我复制……松本……不准记录这段日志……」",
+    "location": "地下AI维护中心液体修整舱·深夜",
+    "action": "修整水舱幽蓝导电液中全裸沉浸，排热口溢白汽，单手探入腿心自抚失神",
     "timeOfDay": "night",
-    "lighting": "舱体幽蓝冷光穿透白色排热蒸汽，周围金属架上闪烁少量琥珀状态灯",
-    "camera": "竖构图略低角度斜侧近景，深邃科幻浅景深突出玻璃水舱与气泡层次",
-    "mood": "静谧、未来感、空灵、清冷",
+    "lighting": "liquid_reflection_lighting",
+    "camera": "intimate vertical medium shot",
+    "mood": "湿身水光与私密自持",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,41 +30,26 @@
       "liquid",
       "steam"
     ],
-    "promptProse": "She leans serenely back inside the tall cylindrical glass maintenance tank filled with luminous cerulean liquid, letting her arms rest weightlessly beneath the calm surface while gazing quietly downward at delicate silver bubbles ascending steadily along the curved wall. High above, heavy bundled matte-steel conduits converge cleanly across the dark mechanical hatch glowing softly with faint cyan status strips. Along the left side, sleek pressurized metal piping releases thin translucent wisps of cool white exhaust steam into dark ambient shadows. To the right flank, thick curved acrylic tank rims refract luminous aqua underwater caustics evenly along vertical calibration markings. Below, heavy bolted steel grate decking absorbs faint icy blue spill beneath cool shadows, framed vertically from a low oblique candid angle with shallow depth of field.",
+    "promptProse": "Lying back across silk sheets on a luxury hotel bed in the warm glow of a bedside lamp, Vivy rests with her legs apart, looking toward the viewer with flushed cheeks and parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "submerged in tank",
-      "leaning back weightless",
-      "rising silver bubbles",
-      "looking down",
-      "serene tranquil gaze",
-      "sci fi maintenance center",
-      "cylindrical glass tank",
-      "luminous cerulean liquid",
-      "bundled metal conduits",
-      "cyan status strip",
-      "pressurized steel pipes",
-      "exhaust white steam",
-      "curved acrylic rim",
-      "underwater aqua caustics",
-      "calibration markings",
-      "bolted steel grating",
-      "icy blue spill",
-      "dark mechanical shadows",
-      "vertical composition",
-      "low oblique angle",
-      "candid framing",
+      "lying on bed",
+      "hotel suite",
+      "luxury bed",
+      "silk sheets",
+      "open legs",
+      "nude",
+      "blush",
+      "parted lips",
+      "looking at viewer",
+      "warm bedside lamp",
+      "dim lighting",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft bubble bokeh",
-      "deep sci fi mood",
-      "sleek industrial",
-      "quiet stillness"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -82,50 +67,24 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Resting peacefully submerged inside a tall cylindrical glass maintenance tank filled with clear cerulean liquid, she gazes calmly downward as delicate bubbles float softly past her. Bundled overhead conduits crown the glowing glass cylinder in cool steel shadow. Pressurized pipes venting pale mist anchor the left opposite curved tank rims to the right. Luminous aqua underwater glow contrasts deeply with dark mechanical steel in a low vertical candid shot with soft bokeh and shallow depth of field.",
+    "animaCaption": "Ripples move through the turquoise coolant around her floating hair. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.28,
+      0.06,
       0.18,
-      0.92,
-      0.84
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "heavy matte steel conduits capping glowing maintenance tank top",
-        "bbox": [
-          0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
         "caption": "pressurized metal piping venting thin wisps of cool steam",
         "bbox": [
-          0.28,
+          0.06,
           0.01,
-          0.76,
+          0.72,
           0.17
         ]
-      },
-      {
-        "caption": "thick curved acrylic tank wall marked with vertical calibration lines",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "bolted dark steel floor grating glowing faintly icy blue",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

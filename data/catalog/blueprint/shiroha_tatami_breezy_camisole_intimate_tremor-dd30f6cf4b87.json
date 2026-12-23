@@ -1,59 +1,47 @@
 {
   "kind": "blueprint",
   "id": "shiroha_tatami_breezy_camisole_intimate_tremor",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2337,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shiroha_tatami_breezy_camisole_intimate_tremor",
     "characterId": "naruse_shiroha",
     "outfitId": "pure_white_negligee",
-    "title": "鸣濑白羽 · 夏夜老屋榻榻米上的微风陪伴",
+    "title": "鸣濑白羽 · 老屋榻榻米上的初次袒露",
     "category": "私密温存",
-    "description": "海岛老屋面向晚庭的榻榻米室内，她安静地侧卧在微凉草席与薄棉垫上，身旁同伴轻声守护在侧，她微垂眼眸望向敞开拉门外随风摇曳的夏夜草木。",
-    "recommendedSize": "1536x960",
-    "location": "面向夏夜庭院敞开拉门的传统海边老屋",
-    "action": "安静侧卧在微凉的榻榻米草席上，指尖轻攥着身旁的软被边缘，偏头望向庭院晚风拂动的树影",
+    "description": "海风吹拂着老旧和室的风铃。白羽咬着自己的银白发丝侧躺在席上，单薄的纯白睡衣被推至腰际，纤弱的锁骨与腹部剧烈起伏，任由灼热的手掌寸寸探索。",
+    "recommendedSize": "832x1216",
+    "location": "traditional seaside Japanese tatami room with open sliding doors to evening garden",
+    "action": "白羽咬着自己的银白发丝侧躺在席上，单薄的纯白睡衣被推至腰际，纤弱的锁骨与腹部剧烈起伏",
     "timeOfDay": "night",
-    "lighting": "室内暖黄旧灯与庭院清冷月色在门槛交汇，晚风拂过悬挂的玻璃风铃泛出细碎反光",
-    "camera": "横向宽幅平视构图，人物居右展开左侧敞开拉门与夏夜微光萤影，浅景深虚化",
-    "mood": "纤细、温柔、满溢海岛夏夜微风与青涩陪伴感",
-    "promptProse": "She lies comfortably on her side across the cool woven tatami floor with her fingers resting lightly along the corner edge of a folded cotton quilt, gazing quietly sideways toward breezy garden silhouettes outside. Broad sliding wooden doors stand wide open to the quiet seaside yard where dark pine needles whisper gently over mossy stones. Tiny golden fireflies drift sporadically above low damp fern fronds glowing faintly against shadowed cedar fencing. Far beyond the garden wall, faint slate blue waves shimmer softly under sparse late-summer stars. Warm faint indoor floor-lamp light contrasts tenderly against cool cobalt night breezes in this candid wide shot with shallow depth of field.",
+    "lighting": "soft moonlight filtering through bamboo blinds mixed with faint wind chime tinkling",
+    "camera": "eye level, medium close-up",
+    "mood": "温存与动情",
+    "promptProse": "Lying on her side across the woven tatami of an old seaside Japanese room with sliding doors open to the night breeze, Shiroha bites a stray lock of her silver-white hair to quiet her uneven breathing. Her semi-sheer white lace-trimmed camisole is pushed up to her bust above frilled shorts as warm hands trace slowly across her bare midriff and waist, bringing tears and a deep flush to her cheeks. Cool moonlight filters through bamboo blinds into the quiet room. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "lying on side",
-      "resting",
-      "tatami mat",
-      "looking away",
-      "calm expression",
-      "summer night",
-      "seaside house",
-      "open sliding door",
-      "cotton quilt",
-      "fireflies",
-      "pine silhouettes",
-      "garden ferns",
-      "mossy stones",
-      "cedar fence",
-      "starry night",
-      "amber lamp",
-      "cobalt night",
-      "warm-cool contrast",
-      "nostalgic atmosphere",
-      "breezy night",
-      "wide shot",
-      "horizontal composition",
-      "off-center composition",
-      "candid framing",
+      "1boy",
+      "lying",
+      "on side",
+      "biting hair",
+      "heavy blush",
+      "teary eyes",
+      "looking at viewer",
+      "tatami",
+      "japanese room",
+      "bamboo blinds",
+      "moonlight",
+      "night",
+      "eye level",
+      "medium close-up",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "natural lighting"
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She rests peacefully on her side atop the cool woven tatami mat, fingers touching lightly along the folded edge of a soft cotton quilt as she gazes calmly toward the dark summer garden. Wide open wooden sliding doors frame whispering pine silhouettes and mossy courtyard stones bathed in gentle evening air. Tiny warm glowing fireflies float sparsely above damp garden ferns against deep indigo shadows. Soft amber room light balances tenderly with cool coastal night tones, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "animaCaption": "Lying on her side on the tatami mat with her sheer white sleep camisole pushed up above her waist, Shiroha bites a strand of hair with teary, flushed eyes as her partner's hands caress her bare midriff. Soft moonlight filters through bamboo blinds across the quiet room. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -73,39 +61,13 @@
     ],
     "nsfwProse": "Her semi-sheer white cotton-gauze sleep camisole is pushed up toward her chest above frilled sleep shorts, leaving her shoulders and trembling midriff bare beneath her partner's caressing hands.",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "open wooden veranda sliding door",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "glowing tiny summer firefly light",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "folded soft woven cotton quilt",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

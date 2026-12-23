@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "scathach_nsfw_dominant_straddle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 251,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "scathach_nsfw_dominant_straddle",
-    "title": "斯卡哈 · 古城寝室的静夜沉思",
+    "title": "斯卡哈 · 师匠的主控反客为主骑乘特训",
     "category": "主控骑乘",
     "characterId": "scathach_fate",
     "description": "斯卡哈独自在床榻中央跨坐狭长训练软垫。黑色蕾丝胸衣褪至胸下，吊袜带绷紧修长有力的大腿；她双手撑膝，以缓慢腰部动作压住软垫并磨蹭自己的敏感处。挺拔胸线随呼吸起伏，湿润私密处对准低机位，灼热赤瞳仍像训练时一样发出不容退缩的挑战。",
-    "location": "石砌古城寝室的低矮软垫榻旁，壁炉余烬微明",
-    "action": "单膝半跪倚靠在铺着深色软垫的矮榻边沿，一手轻扶榻面支撑身体，目光沉静望向壁炉火光。",
+    "location": "居城寝室大床",
+    "action": "独自跨坐狭长训练软垫，黑蕾丝半褪、吊袜带绷腿，双手撑膝以腰部动作自我磨蹭并俯视镜头",
     "timeOfDay": "深夜",
     "lighting": "床头幽暗暖光与蕾丝黑红的诱惑光泽",
-    "camera": "略低斜侧竖屏构图，突出石砌拱门阴影与壁炉暖橙余烬。",
+    "camera": "low angle, medium shot",
     "mood": "女王主控、好胜撩拨",
     "sceneTags": [
       "nsfw",
@@ -28,42 +28,28 @@
       "exposed_pussy",
       "dominant"
     ],
-    "promptProse": "She rests on one knee leaning steadily along the dark cushioned daybed edge, bracing one palm calmly on the smooth surface while turning her composed gaze toward flickering hearth embers. High above her ancient stone chamber, vaulted medieval arches dissolve silently into dense slate midnight shadow lined with faint amber bounce. Near the lower left edge, glowing orange logs crackle quietly inside the low stone fireplace casting dancing warm arcs across cold floor slabs. Beside the lower right corner, thick dark fabric edges catch sharp golden rim highlights fading gently toward cool shadows. Warm glowing ember orange clashes dramatically against cold slate stone in a low vertical candid perspective with soft shallow depth of field.",
+    "promptProse": "Alone in her castle bedroom at night, Scathach kneels astride a long training cushion on the bed with both hands braced on her knees. Her black lace bra is pulled down beneath her bare breasts, garter straps pull tight over black thighhighs, and her panties are shifted aside as she presses against the cushion and glares down at the low camera in dim warm bedside light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwProse": "Her black lace bra is tugged down beneath her bare breasts, taut garter straps hold black thighhighs along her thighs, and her strappy panties are shifted aside as she presses against the cushion.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "castle bedroom",
-      "stone chamber",
+      "straddling",
+      "cushion",
+      "hands on knees",
+      "looking down",
+      "sweat",
+      "intense gaze",
+      "bedroom",
+      "large bed",
+      "bedside lamp",
+      "dim warm light",
       "night",
-      "midnight",
-      "fireplace",
-      "embers",
-      "half kneeling",
-      "daybed",
-      "palm on bed",
-      "looking away",
-      "composed",
-      "calm",
-      "stone arch",
-      "vaulted ceiling",
-      "orange firelight",
-      "cool slate",
-      "dark shadows",
-      "dramatic light",
       "low angle",
-      "solitude",
-      "candid",
+      "medium shot",
       "shallow depth of field",
-      "indoors",
-      "medieval",
-      "quiet"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -85,42 +71,14 @@
       "panties aside",
       "pussy"
     ],
-    "animaCaption": "She rests gracefully on one knee beside a dark cushioned daybed inside an ancient stone castle chamber, gazing calmly toward flickering orange embers in the hearth. Overhead, vaulted stone arches vanish softly into deep midnight shadow. Below, glowing fireplace logs sit opposite the dark cushioned ledge rimmed warmly by firelight. Rich ember orange contrasts richly against cold slate stone in a low vertical candid angle with shallow depth of field. Heavy masonry walls frame the quiet night vigil with austere, timeless poise.",
+    "animaCaption": "Alone on the big bed, she kneels astride a long training cushion with both hands braced on her knees, black lace bra pulled below her breasts and garters taut, staring down with a fierce challenging gaze. Dim bedside lamplight warms her flushed skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "dark vaulted stone castle arch receding into midnight shadow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "low stone hearth radiating glowing orange fireplace embers",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "dark cushioned daybed edge catching subtle ember rim light",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

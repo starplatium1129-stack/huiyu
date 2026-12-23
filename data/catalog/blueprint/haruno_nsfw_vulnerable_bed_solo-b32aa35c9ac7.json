@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "haruno_nsfw_vulnerable_bed_solo",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 379,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "haruno_nsfw_vulnerable_bed_solo",
-    "title": "雪之下阳乃 · 黎明床褥间的卸防时刻",
+    "title": "雪之下阳乃 · 卸下伪装的床褥动情独奏",
     "category": "私密自持",
     "characterId": "yukinoshita_haruno",
     "description": "酒意未散的空虚黎明。阳乃完全卸下了平日里那副无懈可击的笑容，浑身赤裸躺在凌乱的丝绸被褥上。双腿大开，手指在湿热的爱液中疯狂抽插，嘴唇颤抖着流出真心的眼泪——「大家都怕我、大家都讨厌我……只有在你面前……我才觉得自己还活着……哈啊……」",
-    "location": "晨光微透的静谧公寓主卧床铺",
-    "action": "静卧于柔软微凉的床褥上微微侧首，一手轻按心口位置，闭眼迎接破晓穿透纱帘的第一缕凉蓝晨光",
+    "location": "公寓主卧·黎明",
+    "action": "仰卧丝绸床褥双腿大开剧烈自抚，及肩黑发散乱失神高潮，泪水滑落胸口",
     "timeOfDay": "dawn",
     "lighting": "卧室暗色调暖黄床头台灯与落地窗外冷冽夜色",
-    "camera": "竖构图床畔侧俯拍中近景，柔焦浅景深虚化破晓纱帘与浅蓝晨光，凸显静谧治愈氛围",
+    "camera": "from above, cowboy shot",
     "mood": "唯美动情、私密深情",
     "sceneTags": [
       "apartment",
@@ -25,41 +25,28 @@
       "cowboy_shot",
       "dawn"
     ],
-    "promptProse": "She lies peacefully across the cool crisp mattress with her head turned lightly to one side, resting one open hand calmly over her upper chest while closing her eyes to welcome pale dawn light. Above her, tall sheer linen curtains filter crisp first rays of pre-sunrise blue across smooth bedroom plaster. On the bottom left, softly rumpled cream sheets carry delicate shadow creases shaped by early light. On the bottom right, a minimalist wooden bedside edge holds a clear half-filled glass water carafe gleaming softly. Cool silver-blue dawn rays contrast delicately against faint warm bedside shadows from a vertical candid angle with shallow depth of field.",
+    "promptProse": "Viewed from above on a rumpled apartment bed as cool blue dawn blends with the muted amber bedside lamp, Haruno lies back with tangled shoulder-length hair and trembling lips, shedding her usual polished smile in tearful vulnerability. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "nsfwProse": "Completely unclothed on the tumbled silk sheets with her legs spread wide, her bare breasts heave while her fingers work intimately between her thighs.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lying down",
-      "on bed",
-      "eyes closed",
-      "hand on chest",
-      "peaceful rest",
+      "lying",
+      "on back",
+      "messy hair",
+      "tears",
+      "heavy blush",
+      "parted lips",
+      "bedroom",
+      "bed",
+      "silk sheets",
+      "bedside lamp",
       "dawn",
-      "early morning",
-      "master bedroom",
-      "sheer curtains",
-      "linen drapes",
-      "pale blue light",
-      "rumpled sheets",
-      "cream bedding",
-      "glass carafe",
-      "wooden edge",
-      "cool morning blue",
-      "faint warm shadow",
-      "quiet solace",
-      "vertical composition",
-      "candid angle",
+      "from above",
+      "cowboy shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft grain",
-      "ethereal light",
-      "calm mood",
-      "minimalist"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -77,42 +64,14 @@
       "hand between legs",
       "masturbation"
     ],
-    "animaCaption": "A serene vertical composition catches her resting peacefully across smooth bed sheets, eyes gently closed and one palm resting softly over her upper chest as pale dawn breaks. Translucent linen curtains across the upper wall diffuse cool pre-sunrise blue across the quiet room. Along the bottom margin, soft cream sheet folds span the left while a clear glass water carafe sits quietly on the right wooden edge. Cool misty morning blue balances faint warm shadows, captured from a candid vertical angle with a softly blurred background.",
+    "animaCaption": "Lying completely nude across disheveled silk bedsheets at dawn with her composure shattered, she parts her thighs wide and touches herself between her legs as silent tears slide down her flushed cheeks in the dim bedside lamp light. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "sheer linen curtains filtering pale dawn",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "softly rumpled cream mattress sheet folds",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "clear glass water carafe resting flat",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

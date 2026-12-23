@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_augusta_sc09",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3609,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "侧坐在雕花石榻边缘，一手轻扶身侧厚重的暗红织毯，微微侧首望向窗外燃着火盆的露台与远山夜色",
+    "action": "坐于床沿双臂向后撑开任由红披风滑落，全裸坦露喘息",
     "adult": true,
-    "animaCaption": "She perches serenely along the carved rim of a private stone chamber bed, pressing one palm lightly onto a thick crimson blanket while turning sideways toward glowing terrace braziers outside. Tall arched openings display dark mountain silhouettes beneath quiet starry skies overhead. Heavy crimson weaving and flickering bronze firelight balance the bottom corners warmly. Amber ember glow contrasts cool nocturnal blues in a stately vertical composition featuring softly blurred architectural depth. Gentle night wind stirs glowing sparks beyond the calm stone threshold.",
-    "camera": "vertical noble nocturnal chamber angle framed along carved stone dais toward flickering terrace braziers",
+    "animaCaption": "Sitting on the edge of her bed wearing only her golden laurel crown and an unclasped crimson cloak draped off her shoulders, she leans back completely nude with flushed cheeks and parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "camera": "中景，平视",
     "category": "深层欢愉",
     "characterId": "augusta_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜的执政官寝殿静谧而威严，青铜灯台与壁炉微火照亮大理石地面，折迭整齐的织毯与案几上的羊皮卷轴诉说着漫长政务后的歇息。",
+    "description": "深夜私密寝殿的红金丝绒床沿上，奥古斯塔解开战甲与礼裙，仅戴日轮黄金桂冠与猩红天鹅绒披风，披风向两侧滑落露出全裸丰盈躯体。",
     "id": "wuwa_augusta_sc09",
-    "lighting": "暖金色烛火与冷青色月光在石柱和地面形成强烈明暗对比",
-    "location": "七丘执政官私密石砌寝殿",
+    "lighting": "暖金烛火与壁炉火光映照古铜高光肌肤",
+    "location": "七丘执政官私密寝殿",
     "mature": true,
-    "mood": "庄重、深沉、内敛而静谧",
+    "mood": "霸气沦陷",
     "negativeTokens": [
       "censored",
       "mosaic"
@@ -34,40 +34,32 @@
       "sweat"
     ],
     "outfitId": "unclasped_crimson_cloak_r18",
-    "promptProse": "She sits sideways cleanly on the carved edge of a stone chamber dais, resting one hand gently upon a heavy dark crimson woven blanket while turning her head softly out toward flickering terrace braziers and distant moonlit peaks. High above, tall arched limestone openings frame crisp starry sky silhouetted against quiet mountain ridges. Along the bottom left, thick woven crimson tapestry drapes smoothly across chilled pale stone carving. To the lower right, a glowing bronze outdoor brazier casts dancing amber sparks across the dusky stone balcony. Warm bronze fire glow offsets cool midnight mountain blues in a serene vertical candid angle with soft shallow depth of field.",
+    "promptProse": "Having unclasped her armor and ceremonial dress in the privacy of her chamber, Augusta sits on the bed wearing only her golden sun-laurel crown and open crimson cloak, baring her full breasts and body in warm firelight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting sideways",
-      "resting hand",
-      "looking away",
-      "calm dignity",
-      "stone chamber",
-      "crimson blanket",
-      "arched window",
-      "terrace brazier",
-      "bronze fire",
-      "mountain silhouette",
-      "night sky",
-      "ember sparks",
-      "carved stone",
-      "warm amber light",
-      "cool midnight blue",
-      "regal stillness",
-      "evening breeze",
-      "vertical composition",
-      "candid angle",
+      "long hair",
+      "gold laurel crown",
+      "tall",
+      "nude",
+      "open cloak",
+      "red cape",
+      "bare breasts",
+      "nipples",
+      "sitting on bed",
+      "leaning back",
+      "hands on bed",
+      "spread legs",
+      "heavy blush",
+      "parted lips",
+      "looking at viewer",
+      "bedroom",
+      "red velvet curtains",
+      "warm firelight",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "quiet majesty",
-      "dramatic glow",
-      "architectural arch",
-      "serene night",
-      "deep shadows"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -84,41 +76,13 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "奥古斯塔 · 暮夜寝殿中的黄金桂冠余晖",
+    "title": "奥古斯塔 · 卸甲披风下全裸与日轮黄金桂冠",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall arched stone chamber opening revealing distant moonlit mountain silhouettes",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "heavy dark crimson woven bed blanket draped neatly across stone",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "glowing bronze terrace brazier flickering warmly beyond arched stone threshold",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

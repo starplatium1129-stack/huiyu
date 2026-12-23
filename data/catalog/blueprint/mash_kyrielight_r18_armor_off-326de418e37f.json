@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_r18_armor_off",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 208,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
     "sampleRating": "R15",
     "id": "mash_kyrielight_r18_armor_off",
-    "title": "训练室长凳的午后小憩",
+    "title": "玛修 · 训练室木长凳卸甲休整",
     "category": "成人",
     "characterId": "mash_kyrielight",
     "description": "明亮训练室更衣区的木长凳上，玛修卸下沉重战甲并拉开紧身作战内衣拉链，健美丰腴的体态、平坦小腹、修长美腿与饱满双峰展露无遗，擦拭微汗回眸浅笑。",
-    "location": "阳光透过高窗洒入的明亮更衣室木质长凳旁",
-    "action": "安静坐在抛光木质长凳边缘，双手轻叠在膝前放松肩膀，微偏头望向斜照进室内的柔和日光。",
+    "location": "明亮更衣室",
+    "action": "训练室长凳上拉开紧身内衣拉链",
     "timeOfDay": "白天",
     "lighting": "通透高显色天顶光与柔和漫射白光",
-    "camera": "竖屏清晰斜侧抓拍，沿 sunlit 木质长凳展开金属柜反光与高窗光带，浅景深。",
+    "camera": "cowboy shot",
     "mood": "安心卸防",
     "sceneTags": [
       "gym",
@@ -32,90 +32,41 @@
       "sitting",
       "bright_room"
     ],
-    "promptProse": "She sits calmly along the smoothed edge of a polished hardwood bench, letting her shoulders drop with hands folded softly on her lap while tilting her head sideways toward warm afternoon sunbeams. High above, tall frosted transom windows project crisp diagonal bands of bright white sunlight across pale concrete walls. Along the mid-right side, rows of brushed silver storage lockers catch soft golden flares beside narrow ventilation slits. Across the lower foreground, matte rubberized floor tiles run beneath sturdy black steel bench legs in clean perspective. Crisp afternoon daylight balances cool metallic locker shadows in a vertical candid angle with gentle shallow depth of field.",
+    "promptProse": "Adult Mash sits on the bench, one hand gripping her undersuit zipper, the other wiping sweat from her inner thigh; removed armor rests beside her. Even overhead white light fills the training-room changing area. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
+      "1girl",
+      "solo",
+      "adult Mash",
+      "open combat bodysuit",
+      "bare breasts",
+      "sitting",
+      "zipper",
+      "sweat",
+      "locker bench",
+      "adult",
+      "hand on zipper",
+      "wiping sweat",
+      "removed armor",
+      "overhead light",
       "shallow depth of field",
-      "locker room",
-      "wooden bench",
-      "high windows",
-      "diagonal sunlight",
-      "metal lockers",
-      "ventilation slits",
-      "concrete wall",
-      "matte flooring",
-      "steel bench legs",
-      "seated pose",
-      "folded hands",
-      "relaxed posture",
-      "side glance",
-      "candid framing",
-      "afternoon rest",
-      "cool steel",
-      "warm wood",
-      "clean space",
-      "soft bokeh",
-      "quiet break",
-      "bright interior",
-      "sunbeam dust",
-      "minimalist room",
-      "calm breath",
-      "natural reflection",
-      "crisp daylight"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "combat_undersuit",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [],
-    "animaCaption": "Resting calmly on the edge of a warm wooden bench, she folds her hands lightly and turns slightly toward bright afternoon window light. High frosted transom windows overhead cast clean angled sunbeams across smooth pale concrete walls. Brushed metallic storage lockers stand in neat rows along the right side of the quiet room. Dark matte flooring anchors the sturdy steel bench legs across the lower edge of the frame. Bright natural daylight softens cool metallic reflections in a peaceful vertical shot.",
+    "animaCaption": "One hand grips the undersuit zipper beside the armor resting on the bench. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "high frosted transom window pouring diagonal bright afternoon sunbeams",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "tall brushed silver metal storage lockers catching soft glare",
-        "bbox": [
-          0.21,
-          0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "sturdy matte black steel bench leg resting on floor",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "clean dark rubberized floor tiles lined with crisp shadows",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

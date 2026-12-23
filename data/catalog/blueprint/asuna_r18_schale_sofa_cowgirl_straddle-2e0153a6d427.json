@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "asuna_r18_schale_sofa_cowgirl_straddle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 947,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "慵懒跨倚在宽厚真皮沙发扶手边缘，一手轻扶沙发靠背稳住身形，微笑闭目感受夕阳余温与室内静谧",
+    "action": "独自跨坐沙发扶手，一手抓靠背、一手腿间自抚",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖幅暮色人像构图，略偏低角度斜拍，借助百叶窗斜阳与真皮质感烘托温暖浅景深。",
+    "camera": "from below, cowboy shot",
     "category": "深层欢愉",
     "characterId": "ichinose_asuna",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "asuna_r18_schale_sofa_cowgirl_straddle",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "窗外夕照余晖在流金长发与饱满雪肤上泛起温暖金芒",
-    "location": "傍晚暮色透过落地玻璃窗洒入的办公室真皮长沙发",
+    "location": "夏莱办公室真皮长沙发",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her black maid dress is opened and bunched at her waist, baring her full breasts above sheer black thigh-high stockings while her free hand works between her thighs.",
@@ -34,39 +34,24 @@
       "masturbation"
     ],
     "outfitId": "cleaning_maid",
-    "promptProse": "She leans languidly over the wide cushioned armrest of a plush leather office sofa with one hand braced lightly against the smooth backrest for balance, her eyes peacefully closed in a warm serene smile turned softly off-camera toward the evening breeze. High across the upper frame, expansive office window panes frame vivid golden sunset clouds softening slowly into twilight violet. Long diagonal sunbeams glide calmly over sleek architectural columns and quiet neutral wall paneling throughout the silent room. Near the lower corners, a polished mahogany table holds a clear glass carafe to the left beside supple dark leather cushions catching rich amber rim highlights on the right. Golden sunset warmth contrasts gently with cool slate-blue office shadows, captured from a candid slightly low vertical angle with shallow depth of field.",
+    "promptProse": "Seen from a low angle in the quiet sunset-lit office, Asuna sits astride the leather sofa armrest gripping a cushion for balance as amber window light washes across her flushed face and faint glowing halo. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning",
-      "resting hand",
-      "closed eyes",
-      "off-camera gaze",
-      "leather sofa",
-      "armrest",
-      "office lounge",
+      "straddling",
+      "sofa",
+      "holding cushion",
+      "office",
+      "window",
       "sunset",
-      "golden dusk",
-      "glass wall",
-      "twilight clouds",
-      "mahogany table",
-      "glass carafe",
-      "leather cushion",
-      "peaceful smile",
-      "quiet evening",
-      "warm amber rays",
-      "cool slate shadows",
-      "slightly low angle",
-      "candid realism",
-      "portrait framing",
-      "rich textures",
+      "warm lighting",
+      "heavy blush",
+      "parted lips",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl_position",
@@ -79,43 +64,15 @@
       "smile"
     ],
     "timeOfDay": "傍晚",
-    "title": "一之濑明日奈 · 傍晚办公长椅的慵懒倚靠",
-    "animaCaption": "In a calm vertical sunset portrait, she rests gracefully over the wide leather armrest of an office sofa, one hand bracing lightly against the backrest while smiling peacefully with closed eyes turned off-camera into the fading light. Expansive windows above glow warmly with golden dusk clouds settling into soft twilight violet. Below, a mahogany coffee table corner supports a clear glass carafe opposite supple dark brown leather cushions gleaming in amber light. Warm sunset rays balance cool slate interior shadows through a candid slightly low angle and velvety shallow depth of field.",
+    "title": "一之濑明日奈 · 夏莱沙发跨坐骑乘与欢悦起伏",
+    "animaCaption": "Straddling the leather office sofa arm with her combat maid dress unfastened and gathered at her waist to bare her chest, she grips a back cushion with one hand while sliding the other between her stockinged thighs in the warm sunset glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall office glass wall glowing warmly with golden dusk clouds",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "polished mahogany coffee table edge holding quiet glass carafe",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "supple dark brown leather cushion catching low amber highlights",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

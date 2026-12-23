@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "miyabi_r18_yukata_untied_cowgirl_straddle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1077,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "静坐在和室柔软的坐垫中央，双手轻搭膝侧平稳呼吸，微偏脸颊凝望角落和纸落地灯映出的暖黄光晕。",
+    "action": "独自跨坐软垫，一手扶腿、一手腿间自抚",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖构图低机位榻榻米视角，和纸落地灯暖光柔和晕染空间",
+    "camera": "from below, cowboy shot",
     "category": "深层欢愉",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "miyabi_r18_yukata_untied_cowgirl_straddle",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "和纸灯笼透出的暖黄柔光打在渗汗的玉肌上",
-    "location": "深夜纸灯柔和的温泉旅馆榻榻米和室",
+    "location": "温泉旅馆榻榻米和室",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her navy silk yukata patterned with golden spider lilies is untied and gathered below her waist, baring her breasts as her free hand slips between her thighs to pleasure herself.",
@@ -33,40 +33,25 @@
       "masturbation"
     ],
     "outfitId": "moonlight_yukata",
-    "promptProse": "She sits composed upon a thick square floor cushion in the center of the quiet tatami room, resting both hands lightly by her knees while tilting her face toward the warm amber glow of a corner paper lantern. Overhead, coffered dark cedar ceiling slats hover softly above a quiet plaster alcove framed with a hanging ink landscape scroll. To the flanks, translucent shoji sliding doors filter faint indigo night silence beside slender vertical timber posts in the dim room. Down across the bottom corners, the low corner of a dark lacquer tea tray sits beside neatly braided rush tatami edges glowing faintly amber. Soft warm washi luminescence balances deep cool night tones, composed from a quiet low vertical candid perspective with shallow depth of field.",
+    "promptProse": "Viewed from a slightly low angle inside a quiet tatami room lit by a warm paper lantern, Miyabi sits astride a floor cushion with one hand resting on her thigh and a deep flush warming her composed expression. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "seated",
-      "floor cushion",
-      "hands on lap",
-      "looking to the side",
-      "calm breathing",
-      "serene gaze",
-      "japanese inn room",
-      "tatami mats",
-      "washi paper lantern",
-      "warm amber glow",
-      "coffered cedar ceiling",
-      "hanging ink scroll",
-      "plaster alcove",
-      "shoji sliding doors",
-      "timber room pillar",
-      "lacquer tea tray",
-      "quiet late night",
-      "cool indigo shadows",
-      "vertical composition",
-      "low tatami level",
-      "candid framing",
+      "straddling",
+      "cushion",
+      "hand on thigh",
+      "tatami",
+      "japanese room",
+      "paper lantern",
+      "warm lighting",
+      "heavy blush",
+      "parted lips",
+      "night",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft luminescence",
-      "peaceful atmosphere",
-      "traditional interior",
-      "warm lighting"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "cowgirl_position",
@@ -78,41 +63,23 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "星见雅 · 和室榻榻米的静夜灯影",
-    "animaCaption": "Within a tranquil hot-spring inn suite at night, she sits serenely on a padded floor cushion gazing toward the soft golden light of a paper floor lantern. A wooden coffered ceiling arches over a quiet hanging scroll in the upper frame. Below, a low lacquer tray rests near woven tatami mats along the bottom corners. Gentle amber washi glow contrasts against cool indigo shadows in a low vertical candid shot with shallow depth of field.",
+    "title": "星见雅 · 浴衣半解跨坐骑乘与娇喘起伏",
+    "animaCaption": "Sitting astride a tatami floor cushion with her midnight-blue spider-lily yukata untied and pushed below her bare chest, she steadies one hand on her thigh while the other fingers herself between her legs under the warm lantern glow. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "coffered dark cedar ceiling above hanging ink scroll",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
         "caption": "glowing square washi paper floor lantern corner",
         "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low dark lacquer tea tray resting on tatami",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
     ]

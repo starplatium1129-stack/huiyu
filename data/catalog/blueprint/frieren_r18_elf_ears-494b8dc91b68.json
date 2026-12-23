@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "frieren_r18_elf_ears",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 115,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "frieren_r18_elf_ears",
-    "title": "芙莉莲 · 旅店午夜的轻羽小憩",
+    "title": "芙莉莲 · 耳尖的触碰",
     "category": "成人",
     "characterId": "frieren",
     "description": "静谧卧房里烛光柔和，成年精灵芙莉莲独自侧卧在床褥间，用一根白羽沿自己最敏感的尖耳缓慢描过。每次羽梢越过耳尖，她的脚趾便蜷紧，另一只手也不自觉探进松开的法袍。银发贴上潮红脸颊，她呼吸微乱地自言自语——「活了这么久，居然还会被这种小动作扰乱魔力……这可不能让菲伦知道。」",
-    "location": "夜间微光安静的木质旅店客房",
-    "action": "侧卧在柔软白色床褥上，单手轻轻拈着一柄洁白羽毛轻扫面颊旁，闭目微微笑出惬意神情",
+    "location": "旅店房间",
+    "action": "侧卧床褥用白羽轻扫自己的精灵尖耳，法袍敞开，另一手随魔力颤动探向腿间",
     "timeOfDay": "夜晚",
     "lighting": "warm fireplace glow and soft candlelight",
-    "camera": "竖屏居中静谧近景抓拍，床头壁灯柔光晕染白褥与绒羽",
+    "camera": "top-down high angle, from above, intimate bedside close-up, depth of field",
     "mood": "空灵慵懒",
     "sceneTags": [
       "inn_room",
@@ -30,42 +30,37 @@
       "high_angle",
       "depth_of_field"
     ],
-    "promptProse": "She lies comfortably on her side across plush white cotton bedding with eyes peacefully closed and a faint contented smile, one hand delicately holding a crisp white feather poised lightly beside her cheek. Overhead, rustic spruce timber ceiling boards soak up faint amber radiance from a compact wooden wall lamp. Quiet plastered inn walls and dark framed window shutters settle gently into restful nocturnal blue behind her. Below, softly rumpled white linen spreads horizontally beside a tiny bedside trinket tray. Gentle golden lamplight balances cool quiet midnight shadow in a serene vertical framing with shallow depth of field.",
+    "promptProse": "Captured from an intimate top-down high angle over the candlelit bedding, she lies on her side drawing a feather along one pointed ear while her other hand follows the magic tremor between her thighs in warm fireplace and candlelight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
       "1girl",
       "solo",
-      "indoors",
-      "wooden inn",
-      "midnight",
-      "white bedding",
-      "cotton pillow",
-      "white feather",
-      "spruce ceiling",
-      "wall lamp",
-      "plaster wall",
-      "dark shutter",
-      "side lying",
-      "eyes closed",
-      "soft smile",
-      "relaxed posture",
-      "holding feather",
-      "warm amber glow",
-      "cool night blue",
+      "adult",
+      "open robe",
+      "nude",
+      "reclining",
+      "on side",
+      "feather",
+      "hand between legs",
+      "blush",
+      "magic",
+      "bed",
+      "candlelight",
+      "white robe",
+      "gold trim",
+      "lying on side",
+      "feather at ear",
+      "fireplace",
+      "from above",
+      "top-down",
+      "high angle",
+      "close-up",
+      "depth of field",
       "shallow depth of field",
-      "intimate quiet",
-      "restful sleep",
-      "soft shadow",
-      "candid angle",
-      "linen texture",
-      "cozy shelter",
-      "serene night",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -80,41 +75,14 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She rests comfortably on her side atop fluffy white bedding inside a hushed wooden inn room late at night, eyes softly shut in a contented smile. One slender hand gently holds a pale white feather near her cheek. Warm spruce timber ceiling panels anchor the upper edge, illuminated softly by a tiny wall lamp. Rumpled cotton pillows and crisp sheets fill the lower foreground cleanly. Mellow amber glow meets cool nocturnal shadows in a tranquil vertical portrait with blurred background.",
+    "animaCaption": "Shot from an intimate top-down bedside angle, the feather touches one elf ear while her other hand stays between her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "aged spruce timber ceiling beside a small glowing wall lamp",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "rumpled white cotton duvet pillow near the bed edge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "single snowy white feather resting against soft linen",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_morning_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1407,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "跪坐在浅色软毯上略微前倾，双手轻搭在身前木质早茶托盘边缘，低头凝视杯中热气",
+    "action": "跪坐床上略向前倾，散发垂落，神情含羞。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖屏略高三分之二侧角抓拍，虚化前景花瓶与窗边微风",
+    "camera": "from below, cowboy shot",
     "category": "主控骑乘",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -17,49 +17,35 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "description": "假日清晨的宽敞卧室内，柔和阳光透过落地窗纱洒落床面，她跪坐在整洁软毯上微微前倾，低垂目光整理身旁的信笺与茶盘。",
+    "description": "假日晨光中的床上，成年辉夜跪坐前倾，绯红蕾丝衣装半褪，散开的黑发垂落；她在窗帘滤光中保持着专注而含羞的神情。",
     "id": "kaguya_nsfw_morning_straddle",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "清澈的假日晨光穿过白色窗纱洒满床头与木地板，冷暖光影细腻柔和",
-    "location": "四宫家宽敞寝室的大床与窗边晨光中",
-    "mood": "柔和、克制、微暖而带有晨间静谧感",
+    "lighting": "晨光透过窗帘缝隙在肌肤上勾出柔光",
+    "location": "四宫家寝室大床",
+    "mood": "傲娇主控、不服输的心动",
     "negativeTokens": [],
     "nsfwProse": "Her crimson silk dressing gown slips open off her shoulders and her scalloped red lace bra is pushed beneath her bare breasts above delicate garter straps.",
     "outfitId": "sensual_lace_lingerie",
-    "promptProse": "She kneels gently forward across a soft pale blanket, resting both hands lightly against the rim of a wooden breakfast tray while gazing downward into delicate curls of morning tea steam. High above, airy sheer curtains ripple gently beside wide sunlit panes flooding the upper wall with luminous clarity. At the lower left, a pale cedar tray holds a warm ceramic teapot casting tiny quiet shadows across the weave. At the lower right, crisp ivory linens fold gracefully across the sunlit corner of the wide bed. Fresh cool morning air softens warm honeyed sunlight in a peaceful vertical candid perspective with shallow depth of field.",
+    "promptProse": "Seen from a slightly low angle on a silk-sheeted bed washed in curtain-filtered morning light, Kaguya kneels leaning slightly forward with her unbound hair spilling around her deeply flushed cheeks. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "kneeling",
       "leaning forward",
-      "indoor",
+      "hair down",
+      "looking at viewer",
+      "shy",
+      "heavy blush",
       "bedroom",
+      "bed",
+      "curtains",
       "morning",
-      "morning light",
-      "wooden tray",
-      "teapot",
-      "steam",
-      "looking down",
-      "serene",
-      "gentle",
-      "sheer curtains",
-      "white curtains",
       "sunlight",
-      "ivory blanket",
-      "linen bed",
-      "cedar tray",
-      "calm",
-      "airy",
-      "warm honey",
-      "cool shadow",
-      "peaceful",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -72,7 +58,7 @@
       "morning"
     ],
     "timeOfDay": "假日早晨",
-    "title": "四宫辉夜 · 假日晨光中的静谧床榻",
+    "title": "四宫辉夜 · 假日晨光的主动诱惑",
     "nsfwTokens": [
       "red robe",
       "open robe",
@@ -93,42 +79,14 @@
       "red eyes"
     ],
     "identityProseOverride": "Kaguya Shinomiya from Kaguya-sama: Love Is War, with loose black hair, parted bangs, sidelocks, red eyes and gently downturned eye corners",
-    "animaCaption": "She kneels comfortably forward on pale bedding during a bright holiday morning, lightly touching the edge of a wooden tea tray while watching delicate steam rise quietly. Bright sunlit sheer white morning curtains float softly high overhead in a gentle breeze. A warm ceramic teapot rests on the cedar tray at bottom left beside neat ivory linens on the right. Clear golden morning light softens cool shadows in a tender vertical candid framing with shallow depth of field.",
+    "animaCaption": "Kneeling forward across the sunlit silk bed with her dark hair let loose down her shoulders, she holds a shy, focused gaze while her crimson silk robe falls open and her scalloped red lace bra rests lowered below her bare breasts. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "billowing sheer white morning curtains catching soft pale sunlight",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a pale cedar breakfast tray holding a steaming ceramic teapot",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "soft ivory woven bed blankets arranged neatly across smooth linen",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

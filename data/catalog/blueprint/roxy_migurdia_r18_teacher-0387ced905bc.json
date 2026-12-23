@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_r18_teacher",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 456,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "安静侧卧在软垫床榻上，脸颊贴近摊开的皮面魔导书边缘，偏头望向桌角微弱摇曳的油灯火光",
+    "action": "侧卧在床上，头枕摊开的魔导书，望向成年同伴",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略低角度的四分之三斜侧广角构图，前景桌角堆叠书册形成柔和遮挡层次",
+    "camera": "intimate medium shot, side view",
     "category": "成人",
     "characterId": "roxy_migurdia",
-    "description": "静谧的夜晚教师宿舍里，她侧卧在温暖的木床软垫上，头轻枕着合拢的厚皮笔记旁，目光安静地望向书桌上摇曳的琥珀色油灯。",
+    "description": "昏暗的单身宿舍里，成年洛琪希褪去衣装侧卧在床上，头枕摊开的魔导书，水蓝发辫散在枕间。油灯旁的小型水系法术轻轻颤动；她红着脸望向成年同伴——「身为导师……却在成年同事面前露出这种毫无防备的模样……请不要一直盯着我看，太令人害羞了。」",
     "id": "roxy_migurdia_r18_teacher",
     "kreaStyleHint": "",
-    "lighting": "一盏铜制油灯洒出温润橘光，在昏蓝的石墙与深木家具间勾勒出温柔静谧的弧光",
-    "location": "魔法研修院安静的教师宿舍，高背木书架与温暖油灯相伴",
-    "mood": "静谧、温润、带有深夜思索与放松气息的书斋",
+    "lighting": "warm oil lamp and soft fireplace glow",
+    "location": "魔法成人研修院教师宿舍",
+    "mood": "小巧玲珑与成熟教师反差",
     "negativeTokens": [
       "long ears"
     ],
@@ -28,37 +28,25 @@
       "pussy"
     ],
     "outfitId": "unclothed",
-    "promptProse": "She rests on her side along the cushioned wooden bed, tucking one hand beneath her cheek beside an open leather notebook while looking off to the side at the steady amber flame of an oil lamp. In the immediate midground sit a carved study desk, a brass astrolabe tilted slightly, and a steaming ceramic cup resting on a cork coaster. Quiet scholarly clutter includes rolled parchment maps held by pebbles, a small wooden box of chalk sticks, and wax-sealed letters piled near the lamp base. To the left, heavy timber beams frame a curtained stone alcove, while on the right tall shelves filled with glass jars and aged books fade into soft blue background shadow. Warm oil-lamp light contrasts with cool midnight blue shadows as thin steam curls upward, shot in a low-angle three-quarter candid wide view with shallow depth of field.",
+    "promptProse": "Roxy rests her head on the open grimoire and looks toward her companion from the study bed. A small water spell trembles beside the warm oil lamp, its light joined by a soft fireplace glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "lying on side",
-      "cheek resting on hand",
-      "off-camera gaze",
-      "looking at oil lamp",
-      "cushioned wooden bed",
-      "open leather notebook",
-      "brass oil lamp",
-      "warm amber flame",
-      "carved wooden desk",
-      "brass astrolabe",
-      "steaming ceramic cup",
-      "rolled parchment maps",
-      "wooden chalk box",
-      "wax-sealed letters",
-      "timber ceiling beams",
-      "curtained stone alcove",
-      "tall apothecary shelves",
-      "small glass jars",
-      "aged leather books",
-      "cool midnight shadows",
-      "rising cup steam",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "peaceful night study",
-      "fantasy dormitory"
+      "nude",
+      "on side",
+      "grimoire",
+      "magic",
+      "bed",
+      "oil lamp",
+      "head on book",
+      "looking at viewer",
+      "water magic",
+      "firelight",
+      "medium shot",
+      "from side",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "magic_study",
@@ -70,42 +58,16 @@
       "night"
     ],
     "timeOfDay": "夜晚",
-    "title": "洛琪希 · 深夜灯影下的魔导教师榻畔",
-    "animaCaption": "She lies on her side on a wooden bed, cheek propped by one hand near an open notebook while gazing toward an amber oil lamp. A carved desk, tilted brass astrolabe, and steaming ceramic cup stand in the midground. Rolled maps, chalk sticks, and wax-sealed letters clutter the tabletop. Timber beams frame a stone alcove on the left, while tall shelves with glass jars recede into dim blue background shadows on the right. Warm lamp light meets cool night depths as gentle steam curls, seen in a low-angle three-quarter candid wide shot.",
+    "title": "洛琪希 · 魔导教师的私人时间",
+    "animaCaption": "Her head rests on the open grimoire as a small water spell trembles beside the oil lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.12,
-      0.24,
-      0.86,
-      0.66
+      0.06,
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "glowing brass oil lamp on carved wooden desk",
-        "bbox": [
-          0.32,
-          0.72,
-          0.68,
-          0.9
-        ]
-      },
-      {
-        "caption": "brass astrolabe",
-        "bbox": [
-          0.62,
-          0.68,
-          0.9,
-          0.94
-        ]
-      },
-      {
-        "caption": "tall wooden shelf lined with aged books",
-        "bbox": [
-          0.06,
-          0.02,
-          0.82,
-          0.21
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

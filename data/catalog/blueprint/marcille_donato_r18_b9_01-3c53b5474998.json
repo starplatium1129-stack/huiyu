@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_r18_b9_01",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1726,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "marcille_donato_r18_b9_01",
-    "title": "玛露希尔 · 迷宫营地篝火帐篷",
+    "title": "玛露希尔 · 迷宫营地帐篷魔法睡袍主控跨坐",
     "category": "主控骑乘",
     "characterId": "marcille_donato",
-    "description": "地下迷宫深层的安全营地安静温暖，帐篷内挂着柔和魔法提灯，石锅汤气带着安心暖意。",
-    "location": "地下迷宫深处的安全营地帐篷旁",
-    "action": "屈膝盘坐于厚实毛毯铺就的营地垫上，双手稳抱温热木碗轻吹热气",
+    "description": "金发精灵的崩溃与自我妥协。玛露希尔解开蓝色法师长袍，跨坐在你的腰间。长长的金发双马尾垂落，尖尖的精灵耳朵通红发烫，丰满白皙的胸脯随着剧烈的起伏而晃动。她一边流着委屈的眼泪，一边主动摇晃着丰润的腰肢——「魔物料理也好……这种事也好……为什么要让我这个名门魔法成人研修院的高材生……做这种不知羞耻的事情啊！」",
+    "location": "地下迷宫深层安全营地·深夜",
+    "action": "跨坐腰间法袍半解露丰满双峰，精灵尖耳通红，金发双马尾摇晃委屈主动起伏",
     "timeOfDay": "night",
-    "lighting": "魔法营灯散发金黄暖光，帐外幽冷蓝色洞窟石壁在暗部隐约显现。",
-    "camera": "横向广角营地夜景，人物居右倚坐毛毯，左侧篝火暖光与石壁洞穴映衬",
-    "mood": "安心、温暖、旅途",
+    "lighting": "warm_cinematic_lighting",
+    "camera": "from below, pov, medium shot",
+    "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -29,43 +28,28 @@
       "camp",
       "robe"
     ],
-    "promptProse": "She sits curled comfortably cross-legged atop the thick woven wool blanket spread near the shelter entrance, cradling a brimming carved wooden soup bowl firmly in both palms while leaning forward to blow gently across the rising steam. Rough canvas tent flaps frame her warm alcove just beside sturdy staked birch poles. Close by, glowing firewood crackles within a low ring of smooth darkened river stones. Cool damp limestone cavern walls recede far behind into deep echoing blue-grey shadows. Warm orange campfire light meets cool underground stone shadows in candid wide framing with shallow depth of field.",
+    "promptProse": "Viewed from a low seated perspective inside a cramped dungeon camp tent, Marcille sits astride her partner while warm light from the nearby camp stove washes across her tear-streaked, blushing face. Her long hair tumbles forward as she moves hesitantly over his lap. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "camp tent",
-      "campfire",
-      "cross-legged",
-      "wooden bowl",
-      "holding bowl",
-      "blowing steam",
-      "cave interior",
-      "woven blanket",
-      "stone ring",
-      "glowing embers",
-      "mossy wall",
-      "warm firelight",
-      "cozy night",
-      "underground",
       "1girl",
-      "solo",
-      "blurred background",
-      "photo background",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "looking down",
+      "tears",
+      "heavy blush",
+      "tent",
+      "dungeon",
+      "camp stove",
+      "warm lighting",
+      "from below",
+      "medium shot",
       "shallow depth of field",
-      "cinematic lighting",
-      "natural pose",
-      "looking away",
-      "sideways gaze",
-      "candid wide shot",
-      "warm and cool contrast",
-      "environmental storytelling",
-      "fine texture",
-      "atmospheric perspective",
-      "soft bokeh",
-      "detailed background",
-      "wide angle",
-      "horizontal framing"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -97,42 +81,14 @@
       "pointy ears"
     ],
     "identityProseOverride": "Marcille Donato from Delicious in Dungeon, with long blonde twintails, a high forehead, pointed ears and green eyes.",
-    "animaCaption": "A cozy woman sits cross-legged on a thick woven blanket inside the edge of a camp tent deep underground, supporting a steaming wooden soup bowl carefully in both hands while blowing gently away from the rim. A glowing stone-ringed campfire and damp mossy cavern walls fill the left half of the wide horizontal scene. Sturdy canvas flaps catch dancing golden sparks against cool shadowy limestone receding into quiet depths. Warm firelight balances cool cave darkness with crisp shallow depth of field.",
+    "animaCaption": "Straddling her partner inside the dungeon camp tent with her blue travel robe parted wide off her bare breasts, she looks down with deeply flushed cheeks, reddened elf ears, and embarrassed tears in the warm glow of the camp stove. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "crackling stone-ringed campfire casting lively warm amber sparks upward",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "rough damp cavern wall gleaming softly with deep mossy mineral hues",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "weathered canvas camp tent pitched neatly beside pale timber poles",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

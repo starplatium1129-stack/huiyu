@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_r18_b6_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1601,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "tatsumaki_r18_b6_03",
-    "title": "战栗的龙卷 · 黄昏废墟窗框的翠绿念力",
+    "title": "战栗的龙卷 · 高叉黑裙被念动风压撕扯的走光事故",
     "category": "更衣事故",
     "characterId": "tatsumaki",
-    "description": "黄昏余晖洒满的破损高楼废墟窗前，她轻扶着裂纹钢制窗框侧望远方渐暗的天际，周身淡翠念力微光与浮尘缓缓升腾。",
-    "location": "黄昏夕阳笼罩的破损高楼废墟落地窗前",
-    "action": "单手轻撑破损高楼的金属窗框边缘，偏头俯望黄昏下弥漫尘雾的城市天际与废墟碎石",
+    "description": "消灭龙级怪人后念力风暴将自己的高叉黑裙两侧彻底扯碎。龙卷双手撑在残破的落地窗框上，裙摆两侧的高叉直接裂到了腋下，整条白嫩纤细的玉腿与完全真空无内裤的私密沟壑毫无遮挡地暴露在外，胸前布料紧贴勒出凸点。她猛然回头，眼角带泪咬牙切齿——「你刚才绝对看到了吧！给我把记忆消除掉啊笨蛋！」",
+    "location": "战斗后废墟落地窗前·黄昏",
+    "action": "撑残破窗框塌腰回眸黑裙撕裂至腋下，无内裤全露雪臀玉腿，羞怒交加念力爆发",
     "timeOfDay": "afternoon",
-    "lighting": "血橙色黄昏夕阳斜穿残破窗框，与淡翠色超能微光形成强烈碰撞",
-    "camera": "竖屏略低斜拍抓拍，悬浮碎石与黄昏尘雾拉出宏大纵深",
-    "mood": "冷傲凌厉、余烬沧桑",
+    "lighting": "warm_cinematic_lighting",
+    "camera": "intimate horizontal medium shot",
+    "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,40 +30,23 @@
       "torn_clothes",
       "open_clothes"
     ],
-    "promptProse": "She perches poised against the fractured steel window frame, bracing one palm calmly on the bent ledge while tilting her head to survey the hazy sunset skyline and drifting debris below. Towering overhead, jagged concrete ceiling girders silhouette dramatically against glowing amber-crimson dusk clouds drifting over shattered skyline towers. Along both slim flanks, crumpled metal window mullions catch vibrant sunset flare next to faint emerald energy dust suspended in air. Below her resting position, broken concrete slabs scatter cleanly over dusty floors where tiny rubble fragments hover weightlessly. Fiery sunset orange contrasts cool dusty twilight shadow in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Tatsumaki braces both palms against the broken window frame and looks back angrily above the smoking city, her black gown split along both sides to the underarms while the front fabric still covers her chest. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "ruins",
-      "abandoned building",
+      "torn black dress",
+      "bent over",
+      "looking back",
+      "observation deck",
       "sunset",
-      "dusk",
-      "broken window",
-      "leaning on frame",
-      "metal ledge",
-      "looking down",
-      "looking away",
-      "composed",
-      "floating debris",
-      "emerald particles",
-      "concrete girders",
-      "crimson clouds",
-      "hazy skyline",
-      "crumbled concrete",
-      "dust",
-      "fiery orange",
-      "cool shadow",
-      "post-apocalyptic",
-      "dramatic",
-      "cinematic",
-      "candid",
+      "hands on window frame",
+      "angry",
+      "smoke",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -78,50 +61,24 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans effortlessly along a shattered steel skyscraper frame, one hand steadying on bent metal while surveying dusty ruined streets illuminated beneath glowing sunset clouds. Broken concrete beams silhouette starkly against intense crimson dusk sky overhead. Crumpled steel frames border both narrow edges catching golden rays beside tiny levitating dust particles. Scattered floor rubble sits quietly below under fiery amber sunset contrasting cool slate shadow in a dramatic vertical candid framing with shallow depth of field.",
+    "animaCaption": "The gown splits at both sides to the underarms while its front still covers her chest. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.28,
+      0.06,
       0.18,
-      0.92,
-      0.84
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "jagged concrete girders silhouetted against crimson sunset clouds",
-        "bbox": [
-          0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
         "caption": "bent steel window mullion catching bright golden dusk flare",
         "bbox": [
-          0.28,
+          0.06,
           0.01,
-          0.76,
+          0.72,
           0.17
         ]
-      },
-      {
-        "caption": "suspended rubble dust glowing softly in faint emerald haze",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "broken concrete floor slabs dusted with tiny scattered stones",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

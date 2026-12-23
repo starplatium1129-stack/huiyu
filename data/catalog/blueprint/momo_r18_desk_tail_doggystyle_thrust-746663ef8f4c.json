@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "momo_r18_desk_tail_doggystyle_thrust",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1252,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "优雅斜倚在落地窗前的天鹅绒软榻上，纤细长尾轻绕软垫边缘，单手轻支面颊微偏头望向窗外璀璨夜景，眉眼灵动微弯。",
+    "action": "身穿透视紫纱蕾丝睡裙斜坐软榻，尾巴抚腿，单手揉胸另一手在薄纱下自抚，小恶魔娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖构图沿天鹅绒软榻斜侧取景，高空落地窗城市霓虹尽展纵深",
+    "camera": "cowboy shot, eye level",
     "category": "深层欢愉",
     "characterId": "momo_velia_deviluke",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "momo_r18_desk_tail_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "窗外清冷月华与室内紫色香薰烛台微光交融的梦幻光晕",
-    "location": "深夜高空落地窗前的柔软天鹅绒软榻与城市霓虹旁",
+    "location": "深夜落地窗前天鹅绒软榻上",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her whisper-thin sheer lavender silk negligee with deep floral-lace trim reveals her full cleavage and faint briefs underneath while one hand kneads her breast and the other slips under the hem.",
@@ -33,40 +33,25 @@
       "masturbation"
     ],
     "outfitId": "harem_negligee",
-    "promptProse": "She reclines gracefully across the plush velvet chaise lounge before the floor-to-ceiling glass, resting her cheek softly on one hand while her slender tail curls quietly along the cushion edge as she gazes out toward twinkling city lights with a gentle smile. Overhead, tall dark window mullions soar past high glossy panes reflecting cool sapphire twilight and faint drifting midnight clouds. Along the flanks, shimmering distant tower beacons paint soft magenta and cyan bokeh across the curved velvet backrest. Across the lower corners, dark polished walnut floorboards gleam faintly beside a low brass side table holding a stemmed crystal glass. Cool neon urban twilight contrasts delicately with warm recessed lounge lighting, composed from a vertical candid angle with shallow depth of field.",
+    "promptProse": "On a velvet daybed beside a moonlit floor-to-ceiling window glowing with soft violet candlelight, Momo leans back with one leg tucked beneath her and a shy, teasing flush across her cheeks as her demon tail strokes along her inner thigh. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "reclining",
-      "velvet chaise lounge",
-      "cheek on hand",
-      "gentle smile",
-      "looking out window",
-      "tall window glass",
-      "midnight cityscape",
-      "twinkling skyscrapers",
-      "black window mullions",
-      "sapphire night sky",
-      "neon city bokeh",
-      "recessed lounge lighting",
-      "polished walnut floor",
-      "brass side table",
-      "crystal glass",
-      "high rise apartment",
-      "quiet luxury mood",
-      "cool cyan highlights",
-      "vertical composition",
-      "candid framing",
+      "bent leg",
+      "hand on chest",
+      "heavy blush",
+      "smirk",
+      "parted lips",
+      "daybed",
+      "window",
+      "moonlight",
+      "candlelight",
+      "night",
+      "cowboy shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "subtle warm glow",
-      "urban night view",
-      "elegant atmosphere",
-      "soft reflections",
-      "serene night"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -83,41 +68,23 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "梦梦 · 深夜落地窗软榻的静夜浅笑",
-    "animaCaption": "Reclining calmly on a plush velvet chaise lounge overlooking the midnight city, she props her cheek gently while looking past the tall floor-to-ceiling glass toward glowing skyscrapers. Soaring window mullions frame the deep sapphire night sky and drifting clouds above. Below, dark walnut floorboards reflect soft ambient light beside a small brass side table. Cool urban neon tones blend smoothly with subtle warm interior glow in a vertical candid shot with airy soft bokeh and shallow depth of field.",
+    "title": "梦梦 · 窗边软榻紫色薄纱蕾丝睡裙若隐若现与小恶魔独处挑弄",
+    "animaCaption": "Reclining sideways on the velvet window daybed with one leg tucked beneath her, she wears a sheer lavender silk negligee with white floral lace while her tail brushes her inner thigh, one hand cupping her chest and the other slipping beneath the sheer hem. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "tall floor-to-ceiling window mullions framing starry midnight sky",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
         "caption": "dark polished walnut floorboards catching soft window glow",
         "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low brass side table holding clear crystal glass",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
     ]

@@ -1,59 +1,47 @@
 {
   "kind": "blueprint",
   "id": "shiroha_locker_room_muffled_gasp_corner",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2338,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shiroha_locker_room_muffled_gasp_corner",
     "characterId": "naruse_shiroha",
     "outfitId": "torishiro_school_uniform",
-    "title": "鸣濑白羽 · 更衣室幽暗角落的静听",
+    "title": "鸣濑白羽 · 更衣室柜门后的无声缠绵",
     "category": "私密温存",
-    "description": "午后空旷更衣室的高大铁柜夹角，她蹲坐在长凳阴影里低头屏息，侧目望向门缝微光。",
-    "recommendedSize": "1536x960",
-    "location": "空荡体育馆更衣室内高大储物柜旁",
-    "action": "轻声蹲伏在金属储物柜旁的木质长凳角落，一手轻轻掩住唇边静听动静，垂眸望向门缝漏出的斜光",
+    "description": "体育馆幽暗的更衣柜狭缝中，水手裙被径直掀起堆叠在小腹。为了不被外面的巡查人员发现，白羽死死捂住自己的嘴唇，在猛烈的侵入下眼角渗出了甜腻的泪水。",
+    "recommendedSize": "832x1216",
+    "location": "shadowed narrow space between tall steel school lockers in an empty gym",
+    "action": "为了不被外面的巡查人员发现，白羽死死捂住自己的嘴唇，在猛烈的侵入下眼角渗出了甜腻的泪水",
     "timeOfDay": "afternoon",
-    "lighting": "高窗斜光与门缝细芒刺破青灰阴影，在磨砂钢板与地板上拉出狭长亮线",
-    "camera": "横向宽幅平视偏低构图，人物居右留白左侧高大储物柜阵列与地面光束，浅景深虚化",
-    "mood": "静谧、紧绷、屏息静听的幽暗午后角落",
-    "promptProse": "She crouches quietly beside the low slatted wooden bench tucked next to the locker corner, raising one hand gently near her chin while bracing the other palm on the cool plank edge as she watches a bright shaft of floor light. Tall matte steel storage lockers rise in tight parallel lines marked with narrow ventilation louvers casting crisp slatted shadows. Scuffed gray linoleum flooring reflects thin strips of dusty afternoon sunlight slipping through a slightly ajar exit doorway. Deep across the empty changing room, overhead fluorescent tubes stay unlit within calm dusty twilight stillness. Warm golden doorway sunbeams slice clearly against cool slate room shadows in this candid wide shot with shallow depth of field.",
+    "lighting": "slanted dusty sunbeams through high transom windows highlighting tear tracks on flushed cheeks",
+    "camera": "three quarter view, medium shot",
+    "mood": "专注坚毅",
+    "promptProse": "Pressed into the shadowed corner between tall steel lockers in an empty school gym locker room, Shiroha has her navy pleated sailor skirt lifted high above her waist while her partner takes her from behind. Clamping one hand tightly over her own mouth to muffle every gasp lest anyone pass outside, she trembles against the metal locker with flushed cheeks and tear-rimmed eyes. Slanted afternoon sunbeams from high transom windows catch fine dust and the tear tracks along her cheek. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "crouching",
+      "1boy",
+      "hetero",
+      "standing",
+      "against wall",
+      "hand over mouth",
+      "heavy blush",
+      "tears",
       "locker room",
-      "hand near chin",
-      "looking away",
-      "looking down",
-      "quiet expression",
-      "afternoon",
-      "gym changing room",
-      "steel lockers",
-      "wooden bench",
-      "doorway light",
+      "lockers",
       "sunbeam",
-      "linoleum floor",
-      "slatted shadows",
-      "dust motes",
-      "empty room",
-      "warm light beam",
-      "cool gray shadow",
-      "warm-cool contrast",
-      "hushed atmosphere",
-      "wide shot",
-      "horizontal composition",
-      "off-center composition",
-      "candid framing",
+      "indoors",
+      "afternoon",
+      "three quarter view",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "natural lighting"
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She crouches softly beside the low slatted wooden bench tucked against the steel locker corner, bringing one hand gently near her chin while steadying her other palm on the wood edge and gazing toward floor sunlight. Tall rows of quiet steel lockers cast linear slatted shadows across scuffed gray linoleum flooring. A narrow bright wedge of golden afternoon sun streams cleanly through a partially open exit door. Warm stray daylight contrasts starkly with cool muted shadow tones, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "animaCaption": "Pressed between steel gym lockers with her navy sailor skirt lifted and panties pushed aside, Shiroha clamps a hand over her mouth to stifle gasps as her partner takes her from behind, tears spilling down her flushed cheeks. Slanted afternoon sunbeams cut across the dim alcove. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -72,39 +60,13 @@
     ],
     "nsfwProse": "Her navy pleated sailor skirt is lifted up over her waist and her panties are pulled aside as her partner thrusts into her from behind against the narrow locker-room wall.",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "row of muted steel storage lockers",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "low slatted wooden changing bench",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "slanted bright doorway light beam",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

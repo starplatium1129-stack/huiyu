@@ -1,64 +1,46 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_r18_bed_sword_side",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 614,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "静静侧卧在微皱深色床榻上，指尖自然垂落床边金属长柄，目光望向窄窗夜空",
+    "action": "侧卧在大床上，手垂向床边的巨剑剑柄",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏低机位斜侧抓拍，借冷冽金属线条突出空间寂静",
+    "camera": "medium shot, side view, reclining figure and hand on the nearby sword visible",
     "category": "成人",
     "characterId": "skadi_arknights",
-    "description": "深夜幽暗的舰船舱室内，她安静地侧卧在厚实床榻边缘，一手轻垂向靠在床边的沉重巨剑剑柄，凝望窗外微光。",
+    "description": "私密卧房中，斯卡蒂侧卧在床单间，黑色连衣裙在腰际松拢，暗红领缘映着月光。她的一只手垂向床边入鞘巨剑的剑柄，神情安静而依恋。",
     "id": "skadi_arknights_r18_bed_sword_side",
     "kreaStyleHint": "",
-    "lighting": "舷窗透入清冷蓝白光晕，与床头极暗的琥珀阅读灯形成深海般层次。",
-    "location": "深夜微光的舰船舱室与床边角落",
-    "mood": "孤寂、沉稳、宛如深海潮汐退去后的悠长夜晚。",
+    "lighting": "thin moonlight",
+    "location": "罗德岛舱室",
+    "mood": "警惕下的柔软",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
     ],
     "outfitId": "black_rest_dress",
-    "promptProse": "She lies calmly on her side across rumpled dark navy cabin sheets, letting her relaxed fingertips drop softly over the cold metallic pommel resting alongside the bed while gazing silently toward a narrow high window overlooking the midnight sky. Overhead, painted dark steel cabin ceiling ribs vanish quietly into hushed indigo gloom lit dimly by faint starlight. Along the uncluttered bulkhead walls, stark minimalist seams echo the solemn solitude of deep-sea voyages. Down beside the lower bed frame rest heavy dark metal scabbard edges and a neatly squared wool blanket fold over cool floor plating. Cool icy silver metal highlights clash softly with faint warm reading-lamp glow in a quiet vertical candid perspective accented by silky shallow depth of field.",
+    "promptProse": "Skadi lies on her side with the black dress gathered at her waist, one hand reaching toward the sheathed greatsword beside the bed; moonlight traces the red neckline and her profile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
+      "black dress",
+      "on side",
+      "bed",
+      "sheathed sword",
+      "moonlight",
+      "medium shot",
+      "red trim",
       "lying on side",
-      "dark bed",
-      "ship cabin",
-      "looking away",
-      "narrow window",
-      "night sky",
-      "steel bulkhead",
-      "metal hilt",
-      "cold lighting",
-      "wool blanket",
-      "dark deck floor",
-      "indigo gloom",
-      "warm accent light",
+      "reaching",
       "shallow depth of field",
-      "soft bokeh",
-      "solitary mood",
-      "quiet night",
-      "minimalist cabin",
-      "low angle",
-      "candid framing",
-      "serene expression",
-      "soft shadows",
-      "metallic texture",
-      "deep sea",
-      "calm atmosphere"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "cabin",
@@ -68,42 +50,16 @@
       "moonlight"
     ],
     "timeOfDay": "深夜",
-    "title": "斯卡蒂 · 剑侧长夜的静谧呼吸",
-    "animaCaption": "She rests peacefully on her side over rumpled dark bedding inside a dim ship cabin, her relaxed hand drifting softly near a cold metal hilt beside the mattress while peering toward the dark night window. Austere steel ceiling beams fade quietly overhead into deep midnight gloom. Along the lower metal deck sit the dark edge of a heavy sheath and folded wool blanket layers. Cool silver moonlight balances faint warm lamp warmth in a hushed vertical candid view with smooth shallow depth of field.",
+    "title": "斯卡蒂 · 剑侧长夜",
+    "animaCaption": "She reaches toward the sheathed greatsword beside the bed. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "narrow high night cabin window",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "cold dark metallic sword hilt",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "folded dark navy wool blanket",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_r18_private_spring_bath",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 712,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shu_arknights_r18_private_spring_bath",
     "characterId": "shu_arknights",
-    "title": "黍 · 晨光庭院写生",
-    "description": "炎国庭院内的独立画室晨光融融，她侧坐在低木台上静享微风，转头望向窗外青翠竹影。",
+    "title": "黍 · 晨光人体写生",
+    "description": "晨光透过炎国画室的亚麻窗帘，落在低矮木台与旧木地板上。黍未着衣，仅穿烟灰色长筒丝袜，以自然的人体写生站姿立在台上：重心落在右腿，左膝稍松，双臂垂于身侧，转头望向窗外。银灰长发中的金色挑染与钴蓝发梢清晰可见，白金龙角迎着窗光，浅色龙尾绕开双脚沿台面弯开。画面关注完整人体的比例、重心、光影和丝袜材质。",
     "category": "人体艺术",
     "location": "炎国庭院中的独立画室",
-    "action": "安静侧坐在铺着软垫的低木台上，双手轻搭膝侧，微微转头望向窗外摇曳竹林",
-    "mood": "宁静、温雅、充满东方美学韵味与生机的清晨",
-    "lighting": "温润清晨日光穿过镂空木格窗洒满画室，尘埃与画布纹理在金光中清晰显现",
+    "action": "自然站在低木台上，双臂垂落，重心偏向右腿，转头望向窗外",
+    "mood": "平静从容",
+    "lighting": "侧窗晨光与浅色墙面柔和反光",
     "timeOfDay": "早晨",
-    "camera": "竖屏略低斜侧抓拍，人物居右倚台望竹，左侧画架与窗景构成和谐平衡",
+    "camera": "artistic slightly low three-quarter full-body studio angle emphasizing contrapposto poise, grey thigh-highs, and side window light",
     "outfitId": "grey_stockings",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "figure_study",
       "art_studio",
@@ -34,38 +34,26 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "sitting",
-      "sideways",
-      "wooden platform",
-      "looking away",
-      "bamboo grove",
-      "art studio",
+      "grey thighhighs",
+      "contrapposto",
+      "arms at sides",
+      "studio",
+      "daylight",
+      "nude",
+      "full body",
+      "standing",
+      "looking toward window",
       "morning light",
-      "wooden easel",
-      "brush holder",
-      "inkstone",
-      "courtyard window",
-      "open transom",
-      "pale wood floor",
-      "warm sunlight",
-      "cool green shade",
+      "side lighting",
+      "from side",
+      "slightly low angle",
+      "three-quarter view",
+      "depth of field",
       "shallow depth of field",
-      "soft bokeh",
-      "serene mood",
-      "calm expression",
-      "traditional studio",
-      "candid framing",
-      "creative space",
-      "quiet morning",
-      "natural light",
-      "balanced composition"
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She sits sideways calmly on a cushioned low timber dais inside the quiet courtyard studio, resting both hands lightly near her lap while turning her head softly toward green bamboo groves swaying outside the open window. Above her, tall open wooden transoms bathe the clean pale rafters in crisp gentle morning sunshine filtered cleanly through delicate foliage. To the left, a sturdy wooden easel holds a half-finished ink landscape scroll beside neatly arranged ceramic brush holders. Down along the foreground floorboards sit a small wooden palette dish and a smooth inkstone gleaming faintly in pale daylight. Warm honeyed morning sunbeams mingle with cool jade bamboo shade in a tranquil vertical candid perspective defined by gentle shallow depth of field.",
+    "promptProse": "Captured from an artistic slightly low three-quarter full-body perspective inside the quiet morning art studio, nude Shu stands contrapposto in grey thigh-high stockings with weight on her right leg and left knee relaxed, gazing toward the side window as soft morning light sculpts her silhouette. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -79,50 +67,24 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "She perches quietly sideways on a padded wooden studio platform, resting her hands calmly as she turns toward sunlit green bamboo swaying outside the window. Open timber rafters overhead catch bright crisp morning rays filtering through delicate courtyard leaves. At left stand a wooden painting easel and ceramic brush pots above pale floorboards holding a smooth dark inkstone. Warm morning sunlight balances cool bamboo shade in a peaceful vertical candid scene softened by delicate shallow depth of field.",
+    "animaCaption": "Captured from an artistic slightly low three-quarter full-body studio angle in curtain-filtered morning side light, nude Shu stands contrapposto in grey thigh-high stockings turning gently toward the window with her tail curving clear of both feet. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "open sunlit wooden studio window",
         "bbox": [
+          0.06,
           0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "sturdy wooden painting easel",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "ceramic brush holder pot",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "smooth dark stone inkstone",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

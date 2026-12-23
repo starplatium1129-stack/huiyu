@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "violet_nsfw_chair_straddle_ecstasy",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1397,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "端坐在高背红丝绒扶手椅上，双手轻扶两侧木质扶手微微前倾，视线望向一旁壁炉中明亮跳动的炭火",
+    "action": "独自跨坐红丝绒扶手椅，机械双手握住两侧扶手，身体向前倾。",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略低角度斜侧广角取景，浓郁电影浅景深",
+    "camera": "low angle, cowboy shot",
     "category": "成人私密",
     "characterId": "violet_evergarden",
     "coverageTags": [
@@ -17,44 +17,35 @@
       "h_cg",
       "cowgirl"
     ],
-    "description": "古典暖炉房中央高背红丝绒扶手椅上，她轻轻前倾握住雕花扶手，凝神望向壁炉里跳跃的橘红火焰。",
+    "description": "壁炉柴火跳跃着暖光。薇尔莉特全身无暇赤裸，正面跨坐在宽大的红丝绒扶手椅座上，双手扶着椅背两侧主动弓起身段。雪白柔嫩的丰盈双乳完全挺立，粉红乳尖随急促呼吸轻轻起伏，晶莹湿润的小穴毫无遮掩地居高临下对准镜头。金色长发随动作披散在椅背两侧，银白色机械手臂泛着金属光泽，迷离的蓝眸中是人偶初懂情欲后的极致执着与动人娇啼。",
     "id": "violet_nsfw_chair_straddle_ecstasy",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "温暖橘红炉火自侧前方照亮丝绒肌理，高耸房间四周退入深沉棕褐暗影",
-    "location": "古典欧式暖炉起居室，高背红丝绒扶手椅、石砌壁炉与暗木地板",
-    "mood": "典雅、沉思、温暖、庄重",
+    "lighting": "壁炉柴火跳跃的温暖赤红火光与幽暗阴影交织",
+    "location": "暖炉房中央高背红丝绒复古扶手椅",
+    "mood": "人偶初懂情欲后的主动求欢、极乐交融",
     "negativeTokens": [],
     "nsfwProse": "Completely nude astride the broad crimson velvet armchair, her bare breasts lift forward and her glistening pussy opens directly toward the low viewpoint as she arches her back.",
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits perched gently forward on a high-backed crimson velvet wingback armchair with both hands resting steadily along the curved wooden armrests, looking off to the side toward crackling logs inside the hearth. A small round mahogany pedestal table beside her holds a gilt porcelain teacup, a brass snuffer resting beside a burning taper, and a folded linen cloth. A neat stack of bound correspondence tied with twine, a brass letter opener, and a dropped leather bookmark clutter the edge of the woven Persian rug near her feet. A blazing stone fireplace framed by carved wainscoting commands the left wall, while tall dark drapery and antique oil portraits fade quietly into the right background. Rich amber firelight plays across plush velvet against cool deep shadow as golden sparks rise slowly in a low-angle wide shot, candid three-quarter framing, depth of field.",
+    "promptProse": "Completely nude in the hearth-lit parlor at night, Violet sits astride the wide crimson velvet armchair, gripping both curved armrests firmly with her silver mechanical hands as she arches forward. Firelight from the hearth dances over her bare breasts, flushed belly, and exposed pussy while she looks down toward the viewer with parted lips and glazed eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "sitting",
+      "straddling",
       "leaning forward",
-      "hands on armrests",
-      "looking to the side",
-      "crimson velvet armchair",
-      "vintage parlor",
-      "mahogany side table",
-      "porcelain teacup",
-      "brass candle snuffer",
-      "burning taper",
-      "folded linen cloth",
-      "bound letters",
-      "letter opener",
-      "persian rug",
-      "stone fireplace",
-      "crackling logs",
-      "wood wainscoting",
-      "dark drapery",
-      "oil portraits",
-      "amber firelight",
-      "deep shadows",
-      "rising sparks",
-      "low-angle wide shot",
-      "three-quarter framing",
-      "depth of field"
+      "arched back",
+      "looking at viewer",
+      "parted lips",
+      "blush",
+      "armchair",
+      "velvet",
+      "fireplace",
+      "firelight",
+      "night",
+      "from below",
+      "cowboy shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -68,7 +59,7 @@
       "mechanical_hands"
     ],
     "timeOfDay": "深夜",
-    "title": "薇尔莉特 · 红丝绒扶手椅的暖炉夜话",
+    "title": "薇尔莉特 · 红丝绒扶手椅上的反客为主主控姿态",
     "nsfwTokens": [
       "nude",
       "bare breasts",
@@ -86,42 +77,14 @@
       "blue eyes",
       "mechanical hands"
     ],
-    "animaCaption": "She sits forward on a crimson velvet wingback armchair with hands on the armrests, looking aside at the hearth. A round mahogany table holds a porcelain teacup, a brass candle snuffer, a taper, and a folded linen cloth. Bound letters tied with twine, a letter opener, and a bookmark rest on the rug near her feet. A blazing stone fireplace dominates the left wall, while dark drapes and portraits recede on the right. Warm firelight glides across velvet against deep shadow as sparks rise in a low-angle wide shot, candid framing.",
+    "animaCaption": "Completely nude astride the crimson velvet armchair, Violet grips both armrests with her mechanical hands and arches forward, exposing her bare breasts and wet pussy toward the low camera. Warm hearth firelight flickers across her flushed skin and parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.14,
-      0.25,
-      0.88,
-      0.72
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "Blazing stone fireplace framed by carved wood wainscoting",
-        "bbox": [
-          0.1,
-          0.02,
-          0.82,
-          0.24
-        ]
-      },
-      {
-        "caption": "Round mahogany table with porcelain teacup",
-        "bbox": [
-          0.52,
-          0.74,
-          0.86,
-          0.95
-        ]
-      },
-      {
-        "caption": "Antique framed oil portrait in softly shadowed background",
-        "bbox": [
-          0.06,
-          0.74,
-          0.42,
-          0.95
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

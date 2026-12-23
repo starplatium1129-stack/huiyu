@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_morning_light",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 450,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "emilia_rezero_r18_morning_light",
-    "title": "爱蜜莉雅 · 晨光寝宫的初醒时刻",
+    "title": "爱蜜莉雅 · 晨光寝宫",
     "category": "成人",
     "characterId": "emilia_rezero",
-    "description": "清透晨光洒落的古典王城寝宫内，她坐在柔软宽大的床沿轻揉睡眼，微微侧首望向随风轻拂的薄纱窗幔。",
-    "location": "采光通透的古典王城优雅寝宫",
-    "action": "坐在宽大的雕花床沿轻轻揉着眼睛，神态带着刚醒的慵懒与柔和，望向洒满金色晨光的窗畔。",
+    "description": "清晨温暖的金色阳光洒在大床上，爱蜜莉雅光着身子坐在床沿慢吞吞地揉着睡眼，薄被滑落露出纤细柔美的腰线与白皙后背——「唔……早安，昴。昨晚梦到了很长很温暖的梦呢……今天也请继续留在我身边哦。」",
+    "location": "王城寝宫",
+    "action": "清晨坐在床沿揉睡眼，薄被滑落露出纤细后背与双峰",
     "timeOfDay": "清晨",
-    "lighting": "清亮柔和的金色晨光穿过长纱窗帘洒满地毯与床褥，角落保留浅紫蓝色清凉暗影",
-    "camera": "竖幅斜侧近景构图，沿沐浴晨光的床沿向明亮高窗延伸，虚化顶部飘逸窗幔与下方软枕书册，突出通透金色朝光",
-    "mood": "纯净、朦胧、静谧高雅的清晨苏醒气息",
+    "lighting": "soft dawn light",
+    "camera": "soft three-quarter side horizontal bedside angle bathed in golden dawn window rays as sleepy topless Emilia gathers sheet between thighs, medium shot",
+    "mood": "晨起的纯真",
     "sceneTags": [
       "royal_bedroom",
       "white_bed",
@@ -29,41 +29,32 @@
       "horizontal_composition",
       "depth_of_field"
     ],
-    "promptProse": "She sits drowsily along the edge of a broad carved bed, gently rubbing one eye with her curled knuckles while her soft waking gaze drifts sideways toward bright morning sunlight flooding the floor. Overhead billow airy pale curtains drawn wide across tall arched windowpanes washed in gold. At the lower left rests a small glass water carafe placed steadily on a pale marble nightstand. Down at the lower right corner sits a plump embroidered cushion pressed softly into the thick mattress. Bright warm morning sunlight contrasts gently with cool pale blue shadow hollows under the pillows, shot from a candid vertical angle with shallow depth of field.",
+    "promptProse": "Framed in a soft three-quarter side horizontal perspective across the sunlit royal bedroom, sleepy topless adult Emilia sits on the mattress edge rubbing one eye with bedhead silver hair as golden morning light washes over the sheet gathered at her hips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "sitting on bed",
-      "rubbing eye",
-      "sleepy expression",
-      "looking sideways",
-      "off-camera gaze",
-      "just woken up",
-      "carved bed",
-      "airy curtains",
-      "arched window",
-      "golden sunlight",
-      "glass carafe",
-      "marble nightstand",
-      "plump cushion",
-      "morning",
-      "classic bedroom",
-      "warm morning light",
-      "cool pale shadows",
-      "bright interior",
-      "indoors",
-      "fresh mood",
-      "natural light",
-      "candid angle",
+      "adult",
+      "topless",
+      "sheet",
+      "sitting",
+      "on bed",
+      "rubbing eyes",
+      "bedhead",
+      "morning light",
+      "medium shot",
+      "sleepy",
+      "gathering sheet",
+      "from side",
+      "side view",
+      "three-quarter view",
+      "horizontal composition",
+      "depth of field",
       "shallow depth of field",
-      "soft bokeh",
-      "airy atmosphere"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -72,41 +63,15 @@
     "adultArtistHint": "@atdan",
     "outfitId": "nsfw_nude",
     "sampleRating": "R15",
-    "animaCaption": "She sits sleepily on the edge of a tall ornate bed, lightly rubbing one eye with her hand as her gentle face angles toward crisp golden sunlight pouring across the chamber. Above her, tall drawn curtains flank wide arched morning windows. Below on the left sits a clear glass carafe upon a nightstand, and on the right rests a soft plump cushion on the mattress. Warm sunrise brilliance balances cool airy shadows in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Framed in a soft three-quarter side horizontal shot bathed in golden dawn rays, sleepy topless adult Emilia sits at the bed edge with tousled silver hair rubbing one eye while gathering the white sheet loosely between her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "tall arched morning windows framed by airy drawn curtains",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "clear glass water carafe resting on marble nightstand",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "plump embroidered cushion nestled smoothly on thick mattress",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

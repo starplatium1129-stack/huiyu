@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "miyabi_r18_tatami_fox_tail_lift_doggystyle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1075,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "安静侧坐在道场实木长凳边缘，一手轻按温润木面，另一手轻理身畔漆木收纳盒，目光低垂望向榻榻米月影。",
+    "action": "站在木凳旁，一腿踏凳，一手扶松开的衣襟，另一手留在袴内",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖构图略低角度斜侧近景，纸窗几何光影与深色木柱层次井然",
+    "camera": "three quarter view, full body",
     "category": "深层欢愉",
     "characterId": "hoshimi_miyabi",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜的道场偏室幽寂清凉，月光透过障子纸窗铺在榻榻米与实木长凳上，她端坐于长凳边缘，一手轻扶木面，另一手轻抚木盒，神情肃穆沉静。",
+    "description": "深夜道场更衣室里，成年雅一腿踏上木长凳，练功服系带松开。她一手扶住衣襟，另一手留在袴内，纸窗月光与暖色壁灯照亮身侧的衣料。",
     "id": "miyabi_r18_tatami_fox_tail_lift_doggystyle",
     "kreaStyleHint": "r18_sensual_cg",
-    "lighting": "清冽银白月光穿透纸窗格栅在地板投下规整方影，角落幽暗沉稳",
-    "location": "深夜月光照耀的道场实木长凳旁",
-    "mood": "静谧、克制、极具禅意与凛冽气质",
+    "lighting": "道场日式纸窗透入的清冷月光与更衣室暖黄壁灯交织的典雅禁忌氛围",
+    "location": "深夜道场更衣室内实木长凳上",
+    "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her white dojo keikogi is untied and parted to reveal deep cleavage while her bare foot steps onto the bench and one hand reaches inside her indigo hakama shorts to masturbate.",
     "nsfwTokens": [
@@ -34,40 +34,26 @@
       "masturbation"
     ],
     "outfitId": "dojo_training",
-    "promptProse": "She sits calmly sideways along the polished edge of a dark hardwood dojo bench, pressing one palm gently on the timber while tidying a glossy lacquer storage box with her other hand as she gazes down at moonlit shadows. High above, dark cedar roof beams intersect pale plaster transoms framed cleanly by soft silvery moonlight streaming through high clerestory openings. Along the right flank, translucent shoji lattice screens glow with cool nocturnal silver casting crisp geometric bars beside a vertical hinoki pillar. Across the lower frame, woven rush tatami mats meet darkened edge borders streaked gently by pale rectangular moonlight patterns. Crisp silver moonlight contrasts sharply with deep warm cedar shadows, photographed from a low vertical candid angle with shallow depth of field.",
+    "promptProse": "Standing barefoot inside the hushed dojo changing room late at night, Miyabi plants one bare foot up onto the solid wooden bench with the ties of her white keikogi loosened. Holding the parted collar open over her flushed cleavage with one wrapped hand, she slips her other hand inside her indigo split hakama to touch herself in breathless quiet. Cool moonlight filtering through the shoji paper screen meets warm yellow wall lamplight across the fabric. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "seated sideways",
-      "hardwood dojo bench",
-      "hand on wood",
-      "lacquer storage box",
-      "looking down",
-      "serene expression",
-      "midnight dojo",
-      "shoji lattice screens",
-      "silver moonlight",
-      "geometric window shadows",
-      "dark cedar beams",
-      "hinoki wooden pillar",
-      "pale plaster wall",
-      "woven tatami mats",
-      "tatami border trim",
-      "quiet contemplation",
-      "cool moonlight",
-      "warm dark wood",
-      "vertical composition",
-      "low angle",
-      "candid framing",
+      "standing",
+      "leg up",
+      "bench",
+      "heavy blush",
+      "parted lips",
+      "dojo",
+      "shoji",
+      "moonlight",
+      "wall lamp",
+      "warm lighting",
+      "night",
+      "three quarter view",
+      "full body",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "minimalist interior",
-      "crisp shadows",
-      "still night mood",
-      "traditional architecture"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dojo",
@@ -82,50 +68,32 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "星见雅 · 深夜道场长凳的静思",
-    "animaCaption": "In the stillness of a moonlit midnight dojo, she perches sideways on a smooth hardwood bench resting one hand on a lacquer box while contemplating pale floor shadows. Dark timber rafters cross the upper plaster wall above translucent shoji lattice windows. Along the right side, cool silver light filters past dark pillars down onto woven rush tatami mats below. Chilly moonlight balances rich cedar wood tones in a low vertical candid composition with soft natural bokeh and shallow depth of field.",
+    "title": "星见雅 · 道场更衣长凳练功服系带松开",
+    "animaCaption": "Standing barefoot by the wooden dojo bench with one foot raised, Miyabi holds her loosened white keikogi open across her cleavage while sliding her other hand inside her indigo hakama to masturbate. Cool shoji moonlight and warm wall lamplight trace her flushed cheeks. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "dark cedar ceiling beams crossing pale plaster wall",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
         "caption": "translucent shoji lattice screen glowing with silver moonlight",
         "bbox": [
-          0.21,
+          0.06,
+          0.01,
           0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "vertical hinoki wood pillar beside sliding screen track",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
+          0.17
         ]
       },
       {
         "caption": "woven rush tatami mats patterned with geometric moonlight",
         "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
+          0.06,
+          0.83,
+          0.72,
+          0.99
         ]
       }
     ]

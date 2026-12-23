@@ -1,61 +1,53 @@
 {
   "kind": "blueprint",
   "id": "cc_nsfw_white_bed_supine_intertwined",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1318,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "侧卧在松软纯白床榻上，长发散落枕畔，目光越过床沿望向窗外夜空",
+    "action": "侧卧在纯白真丝床榻上，翠绿长发如瀑散落枕畔，单手轻抵心口，金眸在清冷月色与床头微光中柔和凝视",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖构图微俯平视，柔和白纱帘与月色铺陈纵向层次",
+    "camera": "intimate slightly high three-quarter bedside angle looking down across moonlit white silk sheets, bare shoulders, and tender golden gaze, cowboy shot",
     "category": "私密温存",
     "characterId": "cc_code_geass",
     "coverageTags": [
       "daily"
     ],
-    "description": "拉着轻薄白纱帘的私密主卧里，清冷月色与床头微光交织在纯白床榻上。她安静侧卧在软枕间，长发如瀑散落枕畔，一手轻抵心口附近，目光柔和越过床沿投向窗外静谧夜空。",
+    "description": "洁白无瑕的真丝床榻上，C.C.优雅地侧卧其中。如瀑布般的翠绿长发在纯白枕被上肆意流淌，泛着如玉光泽的肌肤在柔和光影中若隐若现。她一手轻抚在胸前，另一手自然枕在脸侧，金色眼眸中翻涌着漫长岁月未曾有过的温存依恋，微启双唇发出轻柔温和的微叹。",
     "id": "cc_nsfw_white_bed_supine_intertwined",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "清冷银月透过白纱帘洒在床面，左侧床头暖灯提供克制的金色补光",
-    "location": "拉上白纱帘、月光透入的主卧纯白大床",
-    "mood": "空灵静谧、温柔内敛的深夜私密氛围",
+    "lighting": "白纱帘透进来的朦胧银白月色",
+    "location": "拉上白纱帘的私密主卧纯白大床",
+    "mood": "温存深情",
     "negativeTokens": [],
     "nsfwProse": "Unclothed beneath the loosely drawn white silk sheet, her bare shoulders, collarbone, smooth back, and slender legs catch the cool silver moonlight.",
     "outfitId": "nsfw_nude",
-    "promptProse": "Resting serenely on her side across crisp white bedding, she tucks one soft forearm loosely beneath her cheek while her hair fans across the plump pillow, her distant gaze wandering over the bed edge toward the night sky off-frame. Upper framing shows translucent billowing white sheer drapes glowing dimly beneath pale indigo moonlight. Below at the lower left, a sculpted white porcelain bedside carafe sits solidly atop a smooth pale marble top. Below at the lower right, crisp ruffled linen duvet folds ripple delicately into cool silver midnight shadows. Soft warm hallway glow far behind meets expansive cool moonlight in a hushed vertical candid angle with shallow depth of field.",
+    "promptProse": "Viewed from an intimate slightly high three-quarter perspective over smooth white silk bedding washed in silver moonlight and warm bedside rim light, nude C.C. rests on her side with one palm lightly over her chest, meeting the viewer with rare unguarded warmth. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lying on side",
-      "on bed",
-      "white bedding",
-      "hair spread",
-      "looking away",
-      "night",
-      "moonlight",
+      "lying",
+      "on side",
+      "resting head on arm",
+      "hand on chest",
+      "looking at viewer",
+      "blush",
+      "parted lips",
       "bedroom",
-      "sheer curtain",
-      "porcelain carafe",
-      "marble table",
-      "linen duvet",
-      "cool silver light",
-      "soft warm accent",
-      "contemplative",
-      "quiet mood",
+      "white sheets",
+      "moonlight",
+      "warm lighting",
+      "night",
+      "cowboy shot",
+      "from above",
       "slightly high angle",
-      "candid",
-      "vertical composition",
-      "portrait",
+      "three-quarter view",
+      "depth of field",
       "shallow depth of field",
-      "soft focus",
       "blurred background",
-      "photo background",
-      "airy",
-      "minimal"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -71,7 +63,7 @@
       "depth_of_field"
     ],
     "timeOfDay": "深夜",
-    "title": "C.C. · 月色白床的柔和凝思",
+    "title": "C.C. · 纯白床榻的深情仰卧交付",
     "nsfwTokens": [
       "nude",
       "bed sheet",
@@ -80,40 +72,22 @@
       "collarbone",
       "bare legs"
     ],
-    "animaCaption": "Resting peacefully on her side across a wide white bed, she lets her hair spill softly across the plump pillow. Her contemplative gaze drifts steadily across the edge of the mattress toward the pale moonlit sky off-frame. Above her glow tall sheer white window drapes bathed quietly in cool indigo midnight light. At the lower left rests a porcelain water carafe beside rippled white linen duvet folds on the lower right. Subtle distant warm highlights offset radiant cool moonlight in a serene vertical composition with shallow depth of field.",
+    "animaCaption": "Nude beneath a white silk sheet draped low over her waist, she lies on her side resting one palm gently over her chest with parted lips. Silver moonlight and warm bedside light trace her bare shoulders and legs. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall translucent white sheer curtain glowing under pale indigo moonlight",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "white porcelain bedside carafe resting firmly on pale veined marble",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "rippled crisp white linen duvet corner shaded in silver moonlight",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
     ]

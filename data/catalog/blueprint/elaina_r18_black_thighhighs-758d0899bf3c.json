@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "elaina_r18_black_thighhighs",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 389,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "elaina_r18_black_thighhighs",
-    "title": "伊雷娜 · 旅店木窗的夜灯驻足",
+    "title": "伊雷娜 · 黑丝的旅夜",
     "category": "成人",
     "characterId": "elaina",
-    "description": "异国风情的古老旅店客房内，黄铜小灯照亮简朴而精致的木桌与床沿。她安静坐在床边微侧着身，视线落向窗台上的铜制提灯与远方小镇屋顶的零星灯火，神情恬静而带着旅人的淡淡诗意。",
-    "location": "异国风情旅店二楼带木窗与暖灯的客房床边",
-    "action": "端坐在木床边微微侧身，目光越过桌面望向窗台铜提灯与小镇夜景",
+    "description": "旅馆昏暗的壁灯下，伊蕾娜斜坐在床沿，被半透明黑丝包裹的修长美腿优雅地交叠在一起。她用指尖轻轻划过自己的足尖，眼神带着毫不掩饰的戏谑——「总是盯着我的腿看……既然这么喜欢的话，今晚就允许你更近一点仔细观察哦。」",
+    "location": "旅店房间",
+    "action": "黑丝长腿交叠坐在床边",
     "timeOfDay": "夜晚",
-    "lighting": "床头油灯暖黄辉光映亮原木墙板，窗外深蓝夜空透入微凉星色",
-    "camera": "竖幅微侧近景构图，沿床边木桌向窗台铜灯斜向取景，虚化上方梁木窗棂与下方行李皮箱，营造异乡夜色纵深",
-    "mood": "静谧惬意、带着旅行日记感的异乡夜色氛围",
+    "lighting": "warm magic lantern light",
+    "camera": "full-body shot, first-person view",
+    "mood": "俏皮自恋",
     "sceneTags": [
       "inn_room",
       "bed",
@@ -26,41 +26,27 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She sits neatly poised along the edge of a carved wooden bed, twisting her torso slightly so her calm eyes gaze past a compact table toward an uncurtained window outside. Overhead span exposed oak ceiling beams framing dark plaster walls and the upper latch of a rustic timber window. At the lower left sits a glowing brass oil lantern resting solidly atop the wooden windowsill. Down at the lower right corner rests a weathered leather travel trunk latched shut against the baseboard. Warm lantern amber contrasts softly against cool indigo night air outside the panes, captured from a candid vertical angle with shallow depth of field.",
+    "promptProse": "She sits at the bed edge with her stockinged legs crossed, touching one pointed toe with a fingertip and looking toward the viewer with a teasing smile. Warm lantern light catches the fabric and bedside wood. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "sitting on bed",
-      "turned torso",
-      "calm expression",
-      "looking sideways",
-      "off-camera gaze",
-      "wooden bed frame",
-      "rustic inn room",
-      "oak ceiling beams",
-      "wooden window",
-      "brass lantern",
-      "windowsill",
-      "leather suitcase",
-      "wooden table",
+      "inn room",
+      "bed",
       "night",
+      "sitting",
+      "crossed legs",
+      "touching foot",
+      "looking at viewer",
+      "teasing smile",
+      "blush",
       "warm lantern light",
-      "cool indigo night",
-      "cozy atmosphere",
-      "indoors",
-      "travel mood",
-      "plaster walls",
-      "candid angle",
+      "dim lighting",
+      "pov",
+      "full body",
       "shallow depth of field",
-      "soft bokeh",
-      "quiet scene",
-      "vintage interior"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -77,41 +63,24 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits composed on the side of a timber bed, pivoting lightly to gaze past a narrow table toward the warm light of a brass lantern and quiet town roofs outside. Above her stretch dark oak ceiling rafters framing rustic wooden window shutters. Below on the left sits a glowing brass lantern upon the wide windowsill, and on the right rests a sturdy vintage leather suitcase on floorboards. Amber flame glow balances cool midnight blue from a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Completely nude save for sheer black thighhighs, she sits sideways along the inn bed edge with long legs crossed, trailing one fingertip over her pointed toe. Warm lantern light grazes her bare breasts and teasing smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "exposed oak ceiling beams above rustic timber window frame",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
         "caption": "glowing brass lantern resting solidly on wooden windowsill",
         "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "weathered leather travel trunk resting against wood baseboard",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

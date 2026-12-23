@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "remielle_dan_r18_moonlit_bath_wings",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19150,
   "createdAt": "2026-12-20T05:54:20.851373600+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "remielle_dan_r18_moonlit_bath_wings",
     "characterId": "remielle_dan",
-    "title": "蕾米埃尔·丹 · 月夜蒸汽浴池的微光静坐",
+    "title": "蕾米埃尔·丹 · 月夜蒸汽浴池的展翼回眸",
     "category": "水光湿身",
-    "action": "安静坐在大理石蒸汽浴池边沿，单手轻触微凉池沿，目光柔和侧望窗外澄明月色与流动水雾",
-    "location": "拱窗映月、白雾缭绕的私密大理石云端浴室",
+    "action": "在月光与暖烛交映的大理石蒸汽浴池边赤身静坐，半展微湿洁白羽翼回眸柔声望向你",
+    "location": "落地拱窗映入月色、白雾氤氲的私密大理石云端浴室",
     "timeOfDay": "夜晚",
-    "lighting": "清冷皎洁月光穿过拱窗洒满水面，与池畔暖金烛光交融出梦幻双色辉光",
-    "camera": "微低斜侧竖屏抓拍，透过前景水雾与烛台虚化，呈现宏伟空灵的空间纵深，浅景深",
-    "mood": "空灵、静谧、月夜浪漫、圣洁柔和",
+    "lighting": "清冷月光与池畔暖烛穿透柔和白雾，在湿润肌肤与白色羽毛间洒下珍珠般柔润湿光",
+    "camera": "medium shot, over-shoulder back view turning toward camera, dreamy steam depth of field",
+    "mood": "卸下百年重担与神秘面具后的极尽柔美与纯粹私密依恋",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
-    "description": "落地拱窗映入清澈月色、白雾氤氲的私密大理石云端浴室里，她静坐于温热池沿轻垂目光，任微湿白羽在月光与烛火间泛起柔辉。",
+    "description": "云端套房的私密大理石浴池腾起细腻白雾，银白月光透过落地拱窗与池畔暖烛轻轻交织。褪去所有礼装与伪装的蕾米埃尔·丹赤足坐在温热池沿，洁白羽翼在水汽中柔顺微展，樱粉短发贴着泛红的颈侧滴落细碎水珠。听到你走近的脚步声，她缓缓转过头来，粉紫双眸褪去了惯常的锋芒与戏谑，只余温润如水的柔情——「难得连时间都慢下来了……过来陪我一起泡泡吧？」",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,36 +37,24 @@
       "r18"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "marble bath",
-      "looking away",
-      "touching ledge",
-      "steam",
-      "vapor",
-      "moonlight",
-      "full moon",
-      "arched window",
-      "bathroom",
-      "columns",
-      "candles",
-      "candlelight",
-      "water ripples",
-      "night",
-      "indoor",
-      "ethereal",
-      "serene",
-      "cool silver",
-      "warm accent",
-      "luxury",
-      "classic",
-      "quiet",
+      "luxury marble arched-window bathroom",
+      "steaming warm bath pool",
+      "soft glowing rising steam",
+      "moonlight through tall window",
+      "warm poolside candles",
+      "sitting on marble bath edge",
+      "looking back over bare shoulder",
+      "looking at viewer",
+      "damp pink short hair",
+      "glistening water droplets on skin and white wings",
+      "soft rosy blush",
+      "tender intimate smile",
+      "pearlescent wet skin highlights",
+      "medium shot",
+      "dreamy shallow depth of field",
       "shallow depth of field",
-      "cinematic lighting",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [
       "clothes",
@@ -74,8 +62,8 @@
       "swords",
       "armor"
     ],
-    "promptProse": "She sits gracefully along the smooth marble bath ledge touching cool stone gently while gazing softly sideways toward radiant moonlight and swirling vapor. High above her, towering classical stone arches frame a crisp full moon glowing peacefully behind thin billowing bath steam. Along the left edge, carved fluted marble pilasters rise cleanly beside slender glowing ivory taper candles. To the right, drifting translucent clouds of warm vapor soften tall arched panes illuminated silver by night skies. Cool luminous moonlight balances faint golden candlelight in an ethereal vertical view with shallow depth of field and delicate ambient textures across the surrounding scene.",
-    "animaCaption": "She rests serenely on the wide marble rim glancing thoughtfully toward glowing lunar skies drifting past steaming arches. Monumental stone windows soar high overhead framing bright silver clouds above the quiet bath. Fluted marble pilasters catch delicate taper flames down the left side while misty vapor fills the right frame. Rippling glowing bathwater anchors the bottom edge in an airy vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
+    "promptProse": "Composed as an ethereal, luminous medium shot inside a moonlit marble bath suite filled with drifting steam, Remielle Dan sits gracefully on the warm pool edge looking back over her bare shoulder toward the viewer, her damp pink hair, glistening bare skin, and softly unfurled white wings catching both silver moonlight and warm candle glow. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
+    "animaCaption": "In a dreamy moonlit marble bath medium shot filled with soft steam, she sits completely nude along the warm bath edge with her white wings softly unfurled, looking back over her bare shoulder with glistening water droplets and a tender flushed smile. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "nsfwTokens": [
       "completely nude",
       "nude",
@@ -92,46 +80,28 @@
     "nsfwProse": "Completely unclothed along the edge of the steaming marble bath, her bare back, bare shoulders, side breast curve, and bare hips glisten with pearlescent water droplets beneath her softly spread white wings in the warm candlelit steam.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.28,
+      0.06,
       0.18,
-      0.92,
-      0.84
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "towering arched marble bathroom window flooded with silver moonlight",
         "bbox": [
+          0.06,
           0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "fluted classical stone pilaster warmed by slender taper candles",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
+          0.72,
           0.17
         ]
       },
       {
         "caption": "billowing translucent white steam drifting against cool night glass",
         "bbox": [
-          0.28,
-          0.85,
-          0.76,
+          0.06,
+          0.83,
+          0.72,
           0.99
-        ]
-      },
-      {
-        "caption": "smooth gleaming marble pool rim meeting calm moonlit bathwater",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
         ]
       }
     ]

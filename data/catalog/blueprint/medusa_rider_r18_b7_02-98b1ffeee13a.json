@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_r18_b7_02",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 302,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "medusa_rider_r18_b7_02",
-    "title": "古神殿温水池的静夜浮光",
+    "title": "美杜莎 Rider · 希腊古神殿温水池",
     "category": "水光湿身",
     "characterId": "medusa_rider",
-    "description": "深夜的古希腊地下石殿温水池中，她静静斜倚在光滑大理石池壁旁，修长指尖轻拨浮水涟漪，侧眼凝望池畔青铜灯盏的跳跃火光。",
+    "description": "静谧的大理石池边。美杜莎赤裸着身体浸在温热的水中，极长的紫发漂浮在水面犹如蛇群。锁链武器静静躺在池边，单手在水底轻抚着自己饱满滚烫的密核，修长的美腿在水波中微微张开——「曾经被诸神诅咒的身体……在Master的抚摸下……竟然会如此灼热……」",
     "location": "古希腊神殿地下温水池·夜",
-    "action": "斜靠在大理石池壁内沿，一手轻托浮动橄榄叶水面，目光静望神殿高柱间透入的月辉。",
+    "action": "斜靠大理石池壁极长紫发浮水，水下自抚修长美腿微张，魔眼含水动情轻喘",
     "timeOfDay": "night",
-    "lighting": "摇曳青铜火盆的暖金光芒倒映在翡翠水面上，与上方冷蓝天窗月色交错",
-    "camera": "竖屏略低斜侧抓拍，强调宏伟多立克柱廊与水面反光，浅景深。",
-    "mood": "神秘、优雅、古雅静谧",
+    "lighting": "liquid_reflection_lighting",
+    "camera": "intimate vertical medium shot",
+    "mood": "湿身水光与私密自持",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,41 +30,26 @@
       "marble",
       "steam"
     ],
-    "promptProse": "She reclines gracefully along the cool inner rim of a carved white marble pool, lifting one pale palm gently beneath floating olive leaves while gazing calmly sideways toward moonlight streaming between tall columns. Far above, colossal fluted Doric columns support massive stone lintels open to a clear silver-lit midnight sky. To the left side, wet marble steps descend gradually into shimmering dark turquoise water bordered by ancient bronze braziers. Along the right edge and bottom, glistening ripple patterns reflect pale lunar light across veined submerged stonework. Cool silver moonlight balances faint golden brazier glow in a vertical candid angle with timeless shallow depth of field.",
+    "promptProse": "Medusa reclines against the marble pool edge, touching herself underwater with her long violet hair floating across the surface. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "shallow depth of field",
-      "ancient temple",
+      "1girl",
+      "solo",
+      "nude",
+      "reclining",
+      "head back",
+      "masturbation",
+      "hand between legs",
       "marble pool",
-      "doric columns",
-      "stone lintel",
-      "olive leaves",
-      "silver moonlight",
-      "midnight sky",
-      "marble steps",
-      "turquoise water",
-      "bronze brazier",
-      "rippling reflection",
-      "reclining posture",
-      "floating hand",
-      "side glance",
-      "candid framing",
-      "cool moonlight",
-      "faint amber glow",
-      "classical grandeur",
-      "soft bokeh",
-      "wet stone",
-      "quiet sanctuary",
-      "timeless night",
-      "submerged veining",
-      "serene stillness",
-      "mythic atmosphere",
-      "calm depth"
+      "torchlight",
+      "floating hair",
+      "water reflection",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -79,50 +64,14 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "Leaning serenely against smooth carved white marble, she lifts delicate fingertips beside floating olive leaves while watching moonlight slice between tall pillars. Monumental fluted white marble Doric columns tower overhead beneath a dark star-dusted midnight sky. Wet carved marble steps drop calmly into dark reflective turquoise water along the left margin. Shimmering pale ripples glide across submerged stone veining along the bottom edge. Cool silver moonbeams soften faint distant brazier reflections in a classical vertical shot.",
+    "animaCaption": "Her long violet hair floats across the surface beside the marble pool edge. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.28,
-      0.18,
-      0.92,
-      0.84
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "massive carved stone temple lintel silhouetted beneath midnight sky",
-        "bbox": [
-          0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "towering fluted white marble Doric column bathed in silver light",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
-          0.17
-        ]
-      },
-      {
-        "caption": "flickering ancient bronze brazier resting upon damp stone ledge",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "dark turquoise pool surface rippling with pale moonlight reflections",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

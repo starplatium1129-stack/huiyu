@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_workbench_tanktop_blush",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 774,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "rossy_arknights_r18_workbench_tanktop_blush",
     "characterId": "rossy_arknights",
-    "title": "洛茜 · 深夜操作台的微赧歇息",
+    "title": "洛茜 · 操作台背心卷起撩拨",
     "description": "工字背心卷至胸口上方露出雪白双峰，坐在金属操作台上红着脸咬唇看着你，修长双腿晃荡，满溢青春元气的羞涩诱惑。",
     "category": "成人",
-    "location": "暖黄灯带照亮的私人车间操作台前",
-    "action": "侧坐在宽大金属操作台边缘，一手轻撑台面支撑微仰的身体，另一手轻抚微微发热的脸颊，双眸水润微赧斜望身旁工具架。",
+    "location": "车间私人工作操作台",
+    "action": "工字背心卷至胸口上方露出雪白双峰，坐在金属操作台上红着脸咬唇看着你",
     "mood": "挑逗羞怯",
     "lighting": "操作台射灯微聚光与车间暗角",
     "timeOfDay": "夜晚",
-    "camera": "moody side-angle industrial framing illuminated by a single warm amber swing-arm lamp",
+    "camera": "three-quarter view, medium shot",
     "outfitId": "engineer_tank_top",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "workbench",
       "shirt_lift",
@@ -32,33 +32,26 @@
       "depth_of_field"
     ],
     "promptTokens": [
-      "private workshop",
-      "steel workbench",
-      "perched pose",
-      "leaning hand",
-      "flushed cheeks",
-      "off-camera gaze",
-      "bashful expression",
-      "swing-arm lamp",
-      "amber pool light",
-      "rolled blueprints",
-      "precision tools",
-      "pegboard wall",
-      "metallic reflections",
-      "cool teal shadows",
-      "late night",
-      "chiaroscuro",
-      "intimate mood",
-      "dramatic lighting",
-      "side angle",
-      "hushed stillness",
-      "warm highlights",
-      "industrial texture",
-      "quiet tension",
-      "shallow depth",
-      "sci-fi workshop"
+      "1girl",
+      "solo",
+      "adult",
+      "orange ribbed racerback tank",
+      "shirt lift",
+      "gloves",
+      "sitting on table",
+      "workbench",
+      "blush",
+      "grey side panels",
+      "dark work shorts",
+      "one hand on bench",
+      "spotlight",
+      "three-quarter view",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She perches sideways along the front edge of a brushed steel workbench inside a hushed private workshop after midnight. One palm presses firmly against the cool metal surface to support her slightly arched posture while her other hand brushes lightly near her flushed cheek. Turning her gaze shyly off-camera toward the shadowed pegboard wall, she carries a quiet, bashful warmth in the soft gloom. A single swing-arm desk lamp spills rich amber light across precision screwdrivers, schematic rolls, and metallic reflections, fading quickly into cool teal industrial darkness. Dramatic chiaroscuro, warm highlights, and hushed workshop intimacy replace busy daylight with quiet tension.",
+    "promptProse": "Seated on the steel workbench under an overhead shop spotlight, adult Rossi braces one gloved hand firmly on the bench edge while using her other hand to lift her orange racerback tank above her chest, looking toward the viewer with a bright embarrassed blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [
       "extra arms",
       "disconnected arm"
@@ -74,42 +67,14 @@
       "nipples"
     ],
     "nsfwProse": "",
-    "animaCaption": "She perches sideways on a wide brushed steel workbench inside a hushed late-night private workshop. One hand braces flat against the cool metallic edge while the other touches lightly near her softly flushed cheek. Her gaze drifts bashfully off-camera toward the dim pegboard wall under low warm amber light. Precision hand tools, rolled blueprints, and metallic surfaces catch golden pools from a single swing-arm lamp. Warm shadows and deep teal darkness evoke intimate after-hours stillness.",
+    "animaCaption": "Seated on the steel workbench under warm spotlight, adult Rossi steadies herself with one gloved palm on the bench while her other hand lifts the hem of her orange tank top, blushing shyly toward the viewer. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.2,
-      0.3,
-      0.88,
-      0.62
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "steel workbench",
-        "bbox": [
-          0.6,
-          0.64,
-          0.97,
-          0.99
-        ]
-      },
-      {
-        "caption": "swing-arm lamp",
-        "bbox": [
-          0.2,
-          0.64,
-          0.58,
-          0.99
-        ]
-      },
-      {
-        "caption": "rolled blueprints",
-        "bbox": [
-          0.2,
-          0.01,
-          0.58,
-          0.28
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

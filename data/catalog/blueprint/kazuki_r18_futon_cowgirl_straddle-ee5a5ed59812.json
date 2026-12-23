@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kazuki_r18_futon_cowgirl_straddle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1177,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kazuki_r18_futon_cowgirl_straddle",
-    "title": "风见一姬 · 纯白棉被上的静夜沉思",
+    "title": "风见一姬 · 纯白棉被跨坐骑乘与娇羞起伏",
     "category": "深层欢愉",
     "characterId": "kazami_kazuki",
     "outfitId": "blouse_skirt_stockings",
@@ -15,11 +15,11 @@
       "cowgirl"
     ],
     "description": "成年一姬独自跨坐被褥长枕，衬衣松开，裙摆收在腰间；一手放在腿上，另一手留在衣料下，暖灯照着散开的银发。",
-    "location": "静谧柔和的纯白棉被卧房",
-    "action": "屈腿端坐在松软的纯白长枕旁，双手轻搭在身前柔软抱枕上，冷静偏首望向窗外静谧月色",
+    "location": "纯白棉被坐席中央骑乘姿势",
+    "action": "独自跨坐长枕，一手放腿上，另一手留在衣料下。",
     "timeOfDay": "深夜",
     "lighting": "床头暖橙地灯照耀在起伏的雪肤与银白发丝上的温润反光",
-    "camera": "平视偏侧竖屏抓拍，月光柔晕虚化，浅景深",
+    "camera": "from below, cowboy shot",
     "mood": "极乐沉沦",
     "sceneTags": [
       "cowgirl_position",
@@ -30,41 +30,27 @@
       "red_eyes",
       "heavy_blush"
     ],
-    "promptProse": "She sits composed beside a fluffy white bolster pillow with hands resting calmly on a soft cushion, turning her cool gaze sideways toward tranquil moonlight. Overhead, luminous silver moonbeams stream down across pale textured wallpaper framed by billowing translucent window drapes. Along the lower left edge, a smooth curved bedside ceramic vase stands quietly beside a dimmed brass switch plate. Across the lower right foreground, plump folds of pure white cotton bedding ripple under cool nocturnal sheen. Silver moonlight balances faint amber interior echoes in a serene vertical portrait with shallow depth of field and delicate ambient textures across the surrounding room.",
+    "promptProse": "Astride a long futon bolster in a dimly lit bedroom at night, Kazuki parts her unbuttoned blouse wide over her bare breasts and gathers her pleated skirt up around her waist above her black stockings. Bracing one hand against her thigh, she slips her other hand beneath the bunched skirt hem to touch herself, her cheeks deeply flushed as her floor-length hair spills around her shoulders. Warm orange glow from the bedside floor lamp bathes her pale skin and trembling breath. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "on bed",
-      "composed",
-      "looking away",
-      "pillow",
-      "cushion",
-      "white bedding",
+      "straddling",
+      "bolster",
+      "hand on own thigh",
+      "heavy blush",
+      "parted lips",
       "futon",
+      "bed",
+      "floor lamp",
+      "warm lighting",
       "bedroom",
-      "moonlight",
-      "window",
-      "sheer curtains",
       "night",
-      "serene",
-      "calm",
-      "minimalist",
-      "cool lighting",
-      "silver light",
-      "soft shadows",
-      "indoor",
-      "quiet",
-      "peaceful",
-      "pure white",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "candid",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -81,42 +67,14 @@
       "masturbation"
     ],
     "nsfwProse": "Her unbuttoned white blouse parts wide to expose her bare breasts and nipples, while her pleated skirt is gathered high around her waist above her black stockings as she masturbates astride the bolster.",
-    "animaCaption": "She sits calmly next to a plush white bolster pillow looking thoughtfully aside toward pale moonlit air. Soft silver beams filter across sheer curtains along the quiet upper wall. A delicate ceramic vase sits near the lower left edge while billowing white cotton folds sweep across the lower right bed surface. Cool pearlescent shadows soften gentle room warmth in a still vertical frame shaped by shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
+    "animaCaption": "Straddling the futon bolster with her blouse parted over her bare breasts and her pleated skirt gathered above her black stockings, Kazuki braces one hand on her thigh while masturbating beneath the skirt hem. Warm orange floor-lamp light glows across her flushed cheeks and loose hair. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall pale sheer curtains washed with bright silver moonlight",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "minimalist matte white ceramic vase resting on a low ledge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "rippled folds of plush pure white cotton bedding",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

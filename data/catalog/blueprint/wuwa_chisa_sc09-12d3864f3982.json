@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_chisa_sc09",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3909,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "端正跪坐在柔和的榻榻米垫上，双手轻扶身前尚带余温的陶土茶碗，低眉看着碗面漂浮的抹茶泡沫与窗外斜阳",
+    "action": "跪坐榻榻米敞开水手服上衣露出雪白双峰，含泪潮红",
     "adult": true,
-    "animaCaption": "She sits politely upright on her knees inside the school tea room at sunset, resting both hands lightly around a warm earthenware bowl while gazing peacefully downward at green matcha foam. Golden dusk light floods tall shoji paper grids overhead across clean dark beams. Textured ceramic stoneware and sun-striped tatami mats frame the lower corners symmetrically. Warm burnt-amber sunlight contrasts cool quiet wood shadows in a contemplative vertical composition featuring softly blurred room depth. After-school stillness wraps softly around the sunlit traditional sanctuary.",
-    "camera": "vertical symmetric dusk tea room framing emphasizing slanted amber sunlight lines across tatami",
+    "animaCaption": "Kneeling on tatami mats with her black sailor uniform pulled open off her shoulders, she exposes her bare breasts while still wearing her red neck ribbon and black thigh-highs, blushing with teary eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "camera": "中景，平视",
     "category": "深层欢愉",
     "characterId": "chisa_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "黄昏的学院茶道社安静无人，拉门木格将夕阳切分成金黄色条纹洒在榻榻米上，茶釜与竹制茶筅静静摆放于一侧。",
+    "description": "夕阳西沉的茶道社和室榻榻米上，千咲的黑红水手服上衣敞开滑落肩头，仅留颈间绯红领结与黑色过膝袜，雪白双峰袒露在暮光中。",
     "id": "wuwa_chisa_sc09",
-    "lighting": "浓郁的黄昏斜阳穿过障子纸门，在室内拉出温暖柔和的长影",
+    "lighting": "格子障子门透入的暖橙夕阳余晖",
     "location": "放学后学院茶道社榻榻米和室",
     "mature": true,
-    "mood": "静谧、温润、带着放学后的怀旧余韵",
+    "mood": "优等生破戒",
     "negativeTokens": [
       "censored",
       "mosaic"
@@ -34,40 +34,33 @@
       "spread legs"
     ],
     "outfitId": "unbuttoned_sailor_uniform_r18",
-    "promptProse": "She kneels neatly upright across soft woven tatami mats after school, steadying a warm earthenware tea bowl gently in front of her with both hands while gazing calmly downward at delicate green foam. High above, tall paper shoji grids glow brilliantly with burnt-amber sunset rays slicing warmly across dark timber lintels. Along the bottom left, earthy stoneware textures radiate subtle heat beside soft pale wisps of fragrant tea steam. To the lower right, crisp diagonal evening shadows divide warm golden patches across braided straw weave. Rich amber sunset light balances cool shadowed wood corners in a serene vertical candid angle with soft shallow depth of field.",
+    "promptProse": "Kneeling on the tatami floor as sunset light filters through the shoji screens, Chisa lets her black sailor top fall open off her shoulders, revealing her bare breasts, crimson neckerchief, and black thigh-highs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "long hair",
+      "blunt bangs",
+      "red hair ribbon",
+      "open clothes",
+      "sailor collar",
+      "red neckerchief",
+      "black thighhighs",
+      "nude",
+      "bare breasts",
+      "nipples",
       "kneeling",
-      "looking down",
-      "cupping bowl",
-      "earthenware bowl",
-      "matcha foam",
-      "tea room",
-      "tatami floor",
-      "shoji screen",
-      "golden sunset",
-      "diagonal sunbeam",
-      "amber light",
-      "cool wood shadow",
-      "after school",
-      "symmetric lines",
-      "woven straw",
-      "calm expression",
-      "quiet stillness",
-      "vertical composition",
-      "candid angle",
+      "tatami",
+      "heavy blush",
+      "teary eyes",
+      "parted lips",
+      "looking at viewer",
+      "sliding shoji doors",
+      "sunset light",
+      "warm lighting",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "nostalgic dusk",
-      "traditional room",
-      "gentle steam",
-      "peaceful pause",
-      "warm glow"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -86,39 +79,21 @@
       "medium shot"
     ],
     "timeOfDay": "黄昏",
-    "title": "千咲 · 放学后茶道和室的黄昏余光",
+    "title": "千咲 · 放学后社团和室褪下水手服与红丝带黑丝",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "warm amber sunset shoji grid glowing brightly above dark cedar lintels",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "earthenware ceramic matcha bowl steaming softly with green tea foam",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "woven tatami mat floor striped cleanly by warm diagonal dusk light",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
     ]

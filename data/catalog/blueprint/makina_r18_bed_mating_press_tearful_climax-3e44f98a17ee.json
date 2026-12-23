@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "makina_r18_bed_mating_press_tearful_climax",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1798,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "makina_r18_bed_mating_press_tearful_climax",
-    "title": "入巢莳菜 · 深夜卧房的幽微暖光",
+    "title": "入巢莳菜 · 军毯软床交叠折腿的极致潮吹",
     "characterId": "irisu_makina",
     "outfitId": "nsfw_nude",
     "adult": true,
     "category": "私密温存",
     "description": "幽暗静谧的卧室内，墨绿色的军用厚毛毯散乱铺展。完全赤裸的莳菜被雄二将双腿高高抬起、向内折压在大腿根部紧贴着小巧的胸口（折叠对折位）。娇小纤细的身躯被雄二沉重的身躯完全笼罩，雪白平坦的腹部随着粗大肉棒的狂猛捣弄而剧烈起伏凸起轮廓。浅棕双马尾被泪水与汗水沾湿散乱铺在枕上。娇嫩幼小的粉色花核被撞得红肿发烫，内壁贪婪地死死咬住肉棒疯狂吸吮。在极致快感的剧烈冲击下，莳菜眼角滚落快感过载的泪水，娇嫩的小穴深处骤然剧烈痉挛，大股滚烫透明的爱液如喷泉般潮吹失禁而出，溅湿了两人紧密交叠的腹部与床毯。",
-    "location": "昏暗静谧散发幽微木香的私密卧房",
-    "action": "安静蜷卧在松软深色被褥间，双手轻攥软枕边角，微阖双眸望向摇曳着暖黄微光的床头小灯",
+    "location": "昏暗静谧、散发着雄性荷尔蒙与幽微檀香的私密卧房",
+    "action": "纤细白嫩的双腿被高高对折压紧向胸口，娇小身躯承受强有力的深顶，在快感痉挛中紧咬唇角泪流满面",
     "timeOfDay": "深夜",
     "lighting": "幽微冷月光透过窗隙在两人交合的肌肤上流淌出如玉的光泽与戏剧性阴影",
-    "camera": "竖屏柔和高低床侧视角抓拍，突出褶皱被褥与暖黄微光",
+    "camera": "close-up, upper body, three-quarter view",
     "mood": "极乐失控",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "sensual",
       "character_featured"
@@ -47,36 +47,28 @@
     "promptTokens": [
       "1girl",
       "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "lying on side",
-      "curled up",
-      "dark bedding",
+      "dark bedroom",
+      "green wool blanket",
+      "lying",
+      "on back",
       "pillow",
-      "looking away",
-      "sleepy expression",
-      "dim bedroom",
-      "night",
-      "bedside lamp",
-      "warm glow",
-      "wood paneling",
-      "deep shadows",
-      "linen folds",
-      "diffuser bottle",
-      "nightstand",
-      "quiet atmosphere",
-      "cozy warmth",
-      "cool dark tones",
+      "nude",
+      "petite frame",
+      "small breasts",
+      "sweaty skin",
+      "heavy blush",
+      "tears",
+      "light brown twintails",
+      "red-violet eyes",
+      "moonlight",
+      "three-quarter view",
+      "upper body",
+      "close-up",
       "shallow depth of field",
-      "soft bokeh",
-      "serene mood",
-      "candid framing",
-      "soft light",
-      "wooden scent",
-      "restful night"
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She curls softly sideways among deep plush bedding, gripping a crinkled pillow corner lightly with both hands while gazing drowsily toward the flickering warm halo of a small bedside lamp. Above her, dark grain wood paneling rises quietly into gentle shadow softened by diffused amber light spreading across the ceiling corner. Around the serene room, hushed silence settles deeply over textured dark linen drapes. Across the lower frame edge rest deep folded quilt ridges beside a low wooden nightstand holding a frosted glass diffuser bottle. Warm intimate honey glow offsets cool deep indigo shadows in a tranquil vertical candid perspective featuring creamy shallow depth of field.",
+    "promptProse": "Seen closely in cool moonlight across the dark wool blanket and soft pillow, Makina lies on her back with tousled light brown twintails, deeply flushed cheeks, and tear-bright red-violet eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [
       "1boy",
       "lower body",
@@ -89,42 +81,14 @@
       "parted lips"
     ],
     "nsfwProse": "Framed cleanly from the chest up on the wool blanket under soft moonlight.",
-    "animaCaption": "She curls peacefully inside soft dark bedding, holding a plump pillow corner lightly between both hands as her gentle drowsy eyes look toward the faint golden bedside lamp. Dark warm-toned cedar wood walls rise overhead into hushed quiet evening shadows. Along the lower mattress edge lie folded dark linen layers next to a small frosted glass diffuser bottle. Warm glowing amber light contrasts cool dark shadows in a restful vertical candid scene with lush shallow depth of field.",
+    "animaCaption": "Framed closely across the moonlit wool blanket and pillow, nude Makina lies on her back with damp light brown twintails fanned out, red-violet eyes glistening with tears and a deep blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "shadowed dark wood wall panel",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "folded dark linen quilt",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "frosted glass diffuser bottle",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

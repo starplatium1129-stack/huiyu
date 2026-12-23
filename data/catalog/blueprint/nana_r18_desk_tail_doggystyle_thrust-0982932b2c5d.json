@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "nana_r18_desk_tail_doggystyle_thrust",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1274,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "屈膝靠坐于夕照窗台软垫上，微偏羞红侧脸望向窗外渐暗的玫瑰色晚霞",
+    "action": "水手服解扣露浅紫抹胸靠坐窗台，百褶裙撩起尾巴缠腿，单手探入自抚含泪傲娇娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "vertical sunlit studio window seat angle looking along soft cushions into rose dusk sky",
+    "camera": "cowboy shot, seated window perspective, focus on blushing tsundere face and twintails",
     "category": "深层欢愉",
     "characterId": "nana_asta_deviluke",
     "coverageTags": [
@@ -19,46 +19,35 @@
     "id": "nana_r18_desk_tail_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "夕阳穿透窗户倾泻的浓郁金红逆光与教室桌椅长阴影形成的强烈氛围感",
-    "location": "黄昏夕阳洒照的私人工作室宽敞窗台软垫上",
+    "location": "黄昏夕阳洒照的私人工作室窗台软垫上",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "sainan_uniform",
-    "promptProse": "She rests curled gracefully with knees drawn upon thick studio window seat cushions, turning her softly flushed profile aside to gaze peacefully out toward fading rose dusk clouds. High above, tall arched window panes frame vivid magenta and soft peach twilight sky melting quietly into indigo. Along the bottom left, smooth fabric window cushions gather warm golden remnants of fading late sunlight. To the lower right, neat leather sketchbooks sit calmly beside a compact brass table lamp waiting quietly for night. Warm rose sunset hues counterbalance cool evening cobalt shadows in a poetic vertical candid view with soft shallow depth of field.",
+    "promptProse": "Adult Nana sits on the studio sill with one leg folded, lifting her skirt to touch herself while her tail curls around her thighs; a tube top remains beneath her open shirt. Golden-hour backlight enters through the window, casting long desk and chair shadows across the floor. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "teal pleated skirt",
+      "school uniform",
+      "open white sailor shirt",
+      "lavender tube top",
+      "skirt lift",
+      "demon tail",
+      "masturbation",
       "sitting",
-      "drawn up knees",
-      "looking away",
-      "soft blush",
-      "profile view",
-      "window seat",
-      "arched window",
-      "rose dusk",
-      "sunset clouds",
-      "twilight sky",
-      "padded cushion",
-      "sketchbooks",
-      "brass lamp",
-      "studio room",
-      "peach glow",
-      "cool cobalt shadow",
-      "golden sunset",
-      "poetic mood",
-      "vertical composition",
-      "candid angle",
+      "windowsill",
+      "sunset",
+      "bent leg",
+      "tail around thighs",
+      "heavy blush",
+      "backlighting",
+      "long shadows",
+      "cowboy shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "calm solitude",
-      "evening glow",
-      "warm light",
-      "dreamy atmosphere"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "private_studio",
@@ -74,42 +63,25 @@
       "heavy_blush"
     ],
     "timeOfDay": "黄昏",
-    "title": "娜娜 · 黄昏工作室窗台软垫的静谧依靠",
-    "animaCaption": "She sits comfortably with bent knees along a cushioned studio window bench, turning her rosy cheek gently aside to watch rosy sunset clouds darken outdoors. Tall arched glass panes reveal rich peach and violet dusk skies high above. Padded bench cushions, stacked sketchbooks, and a brass lamp anchor the bottom edges neatly. Rose-gold twilight balances cool interior shadows in a dreamy vertical composition with creamy blurred background depth. Soft rose twilight reflects faintly off brass lamp metal and neat stacked sketchbook covers.",
+    "title": "娜娜 · 课后私人工作室窗台水手服微解露浅紫抹胸与敏感尾巴轻颤",
+    "animaCaption": "One leg folds along the sill as she lifts her skirt, her tail curled around her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall arched studio window glowing richly with fading rose dusk clouds",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "soft padded window seat cushions bathed warmly in golden sunset",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "small brass desk lamp switched off softly beside neat sketchbooks",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

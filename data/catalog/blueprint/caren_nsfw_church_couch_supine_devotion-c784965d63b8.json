@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "caren_nsfw_church_couch_supine_devotion",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 216,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "caren_nsfw_church_couch_supine_devotion",
-    "title": "卡莲 · 祷告室绒榻的静谧仰息",
+    "title": "卡莲 · 教会软榻的深情仰卧索吻",
     "category": "私密温存",
     "characterId": "caren_hortensia",
-    "description": "幽静的哥特式教会祷告室深处，烛光摇曳在深蓝天鹅绒长榻上。她安静侧卧在厚实软垫间，手指轻搭靠垫边缘，琥珀色眼眸微微转向高耸彩绘玻璃窗下飘落的浮尘与银色十字烛台。",
-    "location": "幽静哥特式教会祷告室深处的深蓝天鹅绒长榻",
-    "action": "侧卧在深蓝天鹅绒长榻上，指尖轻搭靠垫，目光望向高窗微光与烛影",
+    "description": "幽静的教会祷告室内，卡莲侧倚在华丽的深蓝天鹅绒长榻上。纯白的礼装纽扣解开，露出白皙锁骨与纤细颈项。鲜红的圣骸布缎带静静垂在身侧靠垫上作为点缀，银色短发散落，琥珀色的双眸在温暖的壁灯与烛火中倒映着近在咫尺的身影。",
+    "location": "教会幽静祷告室深处天鹅绒长榻中央",
+    "action": "侧卧在圣堂深蓝天鹅绒软榻上，解开衣领的白礼服微敞，红色圣骸布如缎带般垂落在沙发靠垫旁，琥珀眼眸微润含羞凝望",
     "timeOfDay": "深夜",
-    "lighting": "彩色玻璃窗漏下微弱蓝紫月光，与近旁成排白烛的暖黄火光交织",
-    "camera": "竖构图微俯斜侧，收入高窗夜光与深蓝绒榻质感",
-    "mood": "庄重幽寂、暗含柔情与虔敬的深夜圣堂氛围",
+    "lighting": "昏暗柔和的壁灯与烛火勾勒娇躯线条",
+    "camera": "cowboy shot, lying on side on velvet couch, warm church candlelight",
+    "mood": "深情交付",
     "sceneTags": [
       "church",
       "velvet_couch",
@@ -27,40 +27,32 @@
       "lying_on_side",
       "candlelight"
     ],
-    "promptProse": "Resting peacefully on her side atop a deep navy velvet settee, she lets her fingertips rest softly against a plump tufted bolster cushion while turning her quiet upward gaze toward faint moonlight slipping through the high window off-frame. Upper framing shows towering dark stone gothic wall ribs lit softly by pale blue night rays piercing a small rose window. Below at the lower left, a tall wrought-iron candle stand holds a single ivory taper burning steady golden light. Below at the lower right, curved carved walnut settee legs meet cold checkerboard marble chapel flooring. Warm solitary candle flame contrasts dramatically with cool midnight blue window light in a hushed vertical frame with shallow depth of field.",
+    "promptProse": "Caren Hortensia reclines gracefully on her side across a navy-blue velvet couch in a quiet church prayer room, her white ceremonial dress unbuttoned at the collar to reveal bare shoulders and collarbone while crimson shroud ribbons trail over the cushions. Warm candlelight and dim wall lamps catch her gentle blush as she meets the viewer with soft amber eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "short hair",
+      "amber eyes",
+      "white dress",
+      "unbuttoned collar",
+      "bare shoulders",
+      "collarbone",
       "lying on side",
-      "velvet settee",
-      "bolster cushion",
-      "looking up",
-      "looking away",
+      "resting on couch",
+      "hand touching collarbone",
+      "red ribbon draped on couch",
+      "velvet couch",
+      "church room",
       "prayer room",
-      "chapel",
-      "night",
-      "gothic window",
-      "moonlight",
-      "iron candle stand",
-      "taper candle",
-      "deep blue velvet",
-      "walnut wood",
-      "marble floor",
-      "warm candlelight",
-      "cool blue",
-      "slightly high angle",
-      "candid",
-      "vertical composition",
-      "portrait",
+      "candlelight",
+      "soft blush",
+      "looking at viewer",
+      "warm indoor lighting",
+      "cowboy shot",
       "shallow depth of field",
-      "soft focus",
       "blurred background",
-      "photo background",
-      "quiet mood",
-      "solemn"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -74,42 +66,14 @@
       "cleavage",
       "bare legs"
     ],
-    "animaCaption": "Lying peacefully on her side along a deep navy velvet settee, she rests her fingertips gently atop a bolster cushion. Her calm gaze drifts upward away from the frame toward faint moonlight entering from the high stone window. Above her rise dark vaulted Gothic ribs lit gently by pale silver rays from a small circular window. At the lower left glows a wrought-iron taper stand beside carved walnut legs on checkerboard marble at lower right. Warm amber candlelight balances cool midnight stone shadows in a solemn vertical frame with shallow depth of field.",
+    "animaCaption": "She lies on her side on the velvet couch with red ribbons draped beside her. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "small Gothic rose window diffusing pale silver night rays onto stone",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "tall wrought-iron stand supporting a single burning ivory taper candle",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "carved dark walnut settee leg resting firmly on marble floor tile",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

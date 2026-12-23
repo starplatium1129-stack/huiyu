@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "lappland_r18_moonlit_nude_wolf_mating",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 679,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "安静侧卧在洒满银白月辉的大理石台阶上，单手轻枕颊下另一手舒展搭于石阶沿边，银眸微抬望向高悬夜空的圆月。",
+    "action": "纯裸侧卧月光石阶银发狂舞，狼尾缠裹腰腿，单手托胸另一手深层自抚，含泪娇喘抽泣",
     "adult": true,
     "adultArtistHint": "@mizuryu kei",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "宽幅荒原侧景，清冷满月银辉与远处遗迹石盆残火暖橙辉映，浅景深虚化断壁残垣。",
+    "camera": "three-quarter view, full body",
     "category": "深层欢愉",
     "characterId": "lappland_arknights",
     "coverageTags": [
@@ -35,40 +35,30 @@
       "blush"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She reclines peacefully sideways across pale carved marble steps washed in luminous moonlight, pillowing her cheek lightly against one bent arm while resting her other hand relaxed along the cool stone bevel and gazing softly upward toward the night sky. Weathered cracks along ancient travertine slabs cradle fine dry wild grass sprouting softly between moonlit joints. Broken fluted classical columns rise stoically around the deserted amphitheater ridge framed against swirling slate midnight clouds. Far across the stone terrace, a small iron brazier glows faintly with dying amber coals softening deep shadows. Cool icy silver moonlight contrasts faint warm brazier embers in a candid wide framing with shallow depth of field.",
+    "promptProse": "Seated on the cool marble steps of the moonlit ruins with her legs drawn together and her single silver wolf tail resting neatly along the stone beside her, Lappland looks toward the viewer with one hand over her chest and glistening eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "ancient ruins",
+      "1girl",
+      "solo",
+      "nude",
+      "sitting",
+      "legs together",
+      "single wolf tail",
+      "tail resting beside",
+      "windblown hair",
+      "ruins",
       "marble steps",
-      "moonlit night",
-      "reclining sideways",
-      "arm as pillow",
-      "off-camera gaze",
-      "looking up",
-      "calm expression",
-      "silver moonlight",
-      "cracked stone",
-      "wild grass",
-      "broken columns",
-      "amphitheater",
-      "midnight clouds",
-      "iron brazier",
-      "fading embers",
-      "warm cool contrast",
-      "cool silver glow",
-      "amber coals",
-      "desolate beauty",
-      "quiet night",
-      "candid framing",
-      "wide shot",
+      "full moon",
+      "tears",
+      "biting lip",
+      "moonlight",
+      "night",
+      "three-quarter view",
+      "full body",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft bokeh",
-      "serene pause",
-      "aged marble",
-      "high detail"
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "ruins",
@@ -87,43 +77,15 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "拉普兰德 · 狂月之夜的白理石小憩",
-    "animaCaption": "She lies gracefully sideways along broad ancient white marble stairs, resting her head gently upon one folded arm while turning quiet silver eyes upward into glowing lunar brilliance. Cracked stone edges and dry tufts of pale grass trace tranquil patterns beside her. Ruined stone arches and broken classical pillars fade softly beneath dramatic silver clouds drifting overhead. Faint warm amber embers from a distant iron bowl balance icy moonlight inside a calm candid wide frame with shallow depth of field.",
+    "title": "拉普兰德 · 狂月之夜荒原废墟纯裸侧卧与狼尾缠腿深层真情释放",
+    "animaCaption": "Seated upright on the moonlit marble ruin steps with both legs neatly together and her single fluffy wolf tail resting beside her on the stone, nude Lappland rests one hand over her heart with a tearful blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "a weathered wrought-iron brazier bowl glowing softly with fading amber coals",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "a broken fluted marble column capital resting peacefully beside dry grass",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "a radiant silver full moon gleaming softly through thin torn midnight clouds",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

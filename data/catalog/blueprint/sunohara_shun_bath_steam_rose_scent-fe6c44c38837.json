@@ -1,59 +1,46 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_bath_steam_rose_scent",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2670,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "sunohara_shun_bath_steam_rose_scent",
     "characterId": "sunohara_shun",
     "outfitId": "nsfw_nude",
-    "title": "梅林私汤的白汽回眸",
+    "title": "春原瞬 · 私家温泉的白汽红晕回首",
     "category": "私密温存",
     "description": "隐秘竹林私汤内泉水滚烫，水面上漂着初绽的梅花花瓣。瞬浸在清澈的水波中，双手轻搭在池边岩石上。湿润的长长黑发贴在白玉般滑腻的脊背上，蒸汽将她成熟妩媚的面庞蒸得如桃花般绯红娇艳。虎耳垂在水雾中轻颤，她侧过脸颊回首凝视，绿色眼眸中满是令人心醉的缠绵情意。",
-    "recommendedSize": "1024x1536",
-    "location": "梅花与翠竹环绕的私家露天岩石温泉池",
-    "action": "轻倚在圆润光滑的温泉岩石边缘，侧过脸庞望向枝头梅花，眼眸满含温润笑意。",
+    "recommendedSize": "832x1216",
+    "location": "private outdoor hot spring surrounded by plum blossom trees and bamboo",
+    "action": "虎耳垂在水雾中轻颤，她侧过脸颊回首凝视，绿色眼眸中满是令人心醉的缠绵情意",
     "timeOfDay": "night",
     "lighting": "warm lantern glow piercing through rising steam and night air",
-    "camera": "竖屏略低斜侧抓拍，跨过蒸汽缭绕的岩石温泉望向盛开梅枝，浅景深。",
+    "camera": "from behind, three quarter view, cowboy shot",
     "mood": "温存与柔媚",
-    "promptProse": "She leans serenely against a smooth warm boulder edging an outdoor rocky thermal bath, turning her smiling face softly sideways toward pale pink plum blossoms arching above drifting milky steam. High overhead, delicate flowering plum branches mingle with slender green bamboo stalks against a soft pale twilight sky. Along the lower left corner, glistening dark wet river stones edge curling ribbons of milky white thermal water. At the lower right margin, fallen pink plum petals float gently across shimmering amber reflections from a quiet garden lantern. Warm amber lantern shimmer softens cool misty twilight air in a vertical candid angle with poetic shallow depth of field.",
+    "promptProse": "In a secluded outdoor hot spring bordered by dark bamboo and floating plum blossoms, Shun rests her hands on the smooth poolside rocks and turns back over her shoulder with a warm, captivating gaze under moonlight and lantern glow. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "shallow depth of field",
-      "outdoor hot spring",
-      "rocky pool",
+      "hot spring",
+      "onsen",
+      "bamboo",
       "plum blossoms",
-      "green bamboo",
-      "milky steam",
-      "wet boulders",
-      "floating petals",
-      "garden lantern",
-      "twilight sky",
-      "thermal water",
-      "leaning posture",
-      "gentle smile",
-      "side glance",
-      "candid framing",
-      "amber shimmer",
-      "cool mist",
-      "private bath",
-      "soft bokeh",
-      "serene retreat",
-      "floral canopy",
-      "humid haze",
-      "calm ripples",
-      "poetic evening",
-      "natural stone",
-      "tranquil mood",
-      "warm contrast"
+      "soaking",
+      "steam",
+      "wet hair",
+      "wet skin",
+      "looking back",
+      "blush",
+      "lantern",
+      "moonlight",
+      "from behind",
+      "cowboy shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Leaning gracefully beside smooth heated boulders in a private rocky hot spring, she turns with a gentle smile toward overhead blossoms. Delicate blooming plum branches intertwine with tall green bamboo against soft pale evening skies. Wet rounded river rocks anchor rising curling wisps of white steam at the lower left. Floating pale pink petals drift calmly through amber reflections near the lower right edge. Warm lantern radiance blends poetically with cool misty twilight in a vertical frame.",
+    "animaCaption": "Soaking nude in a steaming bamboo-ringed private hot spring scattered with drifting plum petals under moonlight, she rests both hands on the wet stone rim and glances back over her bare wet shoulder with flushed, affectionate eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -70,39 +57,23 @@
     ],
     "nsfwProse": "Completely unclothed in the steaming clear hot spring up to her chest, wet hair clings along her bare flushed back and bare shoulders.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "flowering pale pink plum branches arching beside slender green bamboo",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "smooth wet dark river boulder rimming misty thermal pool",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "fallen pink plum petals floating across warm rippled water",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

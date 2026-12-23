@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "typhoeus_arknights_r18_morning_blanket",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19092,
   "createdAt": "2026-11-27T02:39:02.455123100+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "typhoeus_arknights_r18_morning_blanket",
     "characterId": "typhoeus_arknights",
-    "title": "提弗洛斯 · 晨光毛毯间的苏醒",
+    "title": "提弗洛斯 · 晨光羊毛毯间慵懒苏醒",
     "category": "成人",
-    "action": "斜倚在松软枕头与厚实羊毛毯之间，双手轻拢毯角，视线望向窗边斜照进室内的金色晨光。",
-    "location": "温馨清晨私密卧室，原木床头板、浅米纱帘与柔软羊毛毯",
+    "action": "斜倚清晨被褥间以柔软羊毛毯半掩身姿回眸",
+    "location": "清晨私密卧房床榻",
     "timeOfDay": "清晨",
-    "lighting": "清透温暖的清晨阳光透过薄纱漫射室内，阴影柔软明亮",
-    "camera": "竖构图略高斜侧近景，柔亮晨光与羊毛毯质感温柔通透",
-    "mood": "慵懒、温暖、清新、宁静",
+    "lighting": "穿过薄纱窗帘的柔和淡金晨光",
+    "camera": "cowboy shot",
+    "mood": "慵懒亲密",
     "adult": true,
     "sampleRating": "R18",
-    "description": "清晨柔和阳光穿透纱帘洒上床榻，她斜倚在柔软羊毛毯与枕头间，安静望着空气中漂浮的微尘。",
+    "description": "淡金色的晨曦透过薄纱帘漫进卧房，薰衣草色长发散落在枕畔。尚未着衣的提弗洛斯慵懒地半撑起上身，柔软的浅色羊毛毯仅随意搭在腰际与腿间，露出温润圆滑的肩背与胸口轮廓。她揉了揉惺忪的粉紫眼眸，带着刚醒时的低哑笑意拉住你的手腕。",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "832x1216",
     "coverageTags": [],
     "sceneTags": [
       "bedroom",
@@ -32,79 +32,39 @@
       "intimate"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "holding blanket edge",
-      "waking up",
-      "looking toward window",
-      "sleepy gentle gaze",
-      "cozy morning bedroom",
-      "oak wooden headboard",
-      "sheer cream curtains",
-      "golden morning sunbeams",
-      "floating dust motes",
-      "plush down pillows",
-      "thick wool blanket",
-      "crisp cotton sheets",
-      "wooden nightstand",
-      "ceramic morning mug",
-      "sunlit floorboards",
-      "warm honey light",
-      "cool linen shadows",
-      "vertical composition",
-      "slightly elevated angle",
-      "candid framing",
+      "adult",
+      "r18",
+      "cowboy shot",
+      "bedroom",
+      "lying on bed",
+      "partially covered by blanket",
+      "bare breasts",
+      "blush",
+      "sleepy smile",
+      "looking at viewer",
+      "soft morning sunlight",
+      "messy hair",
+      "white bedsheets",
+      "intimate",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "airy soft bokeh",
-      "peaceful awakening",
-      "bright calm interior",
-      "natural light"
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She reclines sleepily among plush down pillows and a heavy woven wool blanket, gathering the soft folded edge gently between both hands while gazing serenely sideways toward bright golden morning light streaming across the bedroom window. Overhead, airy pale cream sheer curtains glow luminously across warm plaster framed above a solid horizontal oak headboard. Along the flanks, soft diagonal morning sunbeams illuminate floating dust motes beside a minimalist wooden nightstand holding a ceramic mug. Down across the lower corners, deep cozy folds of thick cream wool drape smoothly across pale cotton bedding beside sunlit floorboards. Radiant golden morning sunshine balances airy cool linen shadows inside the peaceful room, shot from a slightly elevated vertical candid angle with shallow depth of field.",
-    "animaCaption": "Waking gently in a sunlit private bedroom, she leans comfortably against soft pillows pulling the corner of a thick wool blanket close while looking toward golden window rays. Sheer cream curtains glow warmly above the solid oak headboard high overhead. Below, thick folded wool blanket pleats rest cleanly against crisp cotton bedding. Warm bright morning sunshine balances soft cool shadows in a slightly elevated vertical candid shot with airy bokeh and shallow depth of field.",
+    "promptProse": "Reclining lazily among sunlit white bedsheets with a soft wool blanket draped loosely across her hips, Typhoeus props herself up on one elbow, bare skin glowing in the pale morning light as she looks at the viewer with a tender, sleepy smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "She rests naked among sunlit morning sheets with a blanket draped loosely at her hips, looking warmly at the viewer with a sleepy blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "nude",
       "nipples"
     ],
     "nsfwProse": "Her unadorned upper body is bathed in warm morning sunlight with a soft blanket resting lightly across her lower hips.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "luminous sheer cream curtains diffusing golden morning window light",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "thick cream woven wool blanket folded across bed edge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "minimalist oak nightstand corner catching warm morning sunbeam",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_r18_b7_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1658,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "changli_wuthering_r18_b7_04",
-    "title": "听涛别院的红烛夜栖",
+    "title": "长离 · 听涛别院云丝大床上的离火焚身自持",
     "category": "私密自持",
     "characterId": "changli_wuthering",
-    "description": "深夜安静的古风别院卧房中，她斜倚在铺着软绸被褥的雕花木榻边，目光低垂望向案头摇曳的红烛微光。",
-    "location": "古风私邸主卧雕花木榻",
-    "action": "斜倚在铺着深红软毯的雕花木榻上，一手轻托下颌，低眸凝望烛火",
+    "description": "彻底卸下谋士面具后的真情爆发。长离浑身赤裸仰躺在红绸云丝大床上，粉色长发如火焰般铺满被褥。手指在滚烫泥泞的私处深处疯狂抽插，身上泛起离火的高温红晕，凤眸中溢出压抑多年的深情泪水——「什么天下大势……什么今州安危……如果不能与你共白头……这一切又有什么意义……哈啊……」",
+    "location": "今州长离私邸主卧·深夜",
+    "action": "仰卧红绸大床全裸自抚抽送，长发如焰散落，巨乳剧烈起伏含泪娇啼绝顶",
     "timeOfDay": "night",
-    "lighting": "雕花窗前暖红烛影映照屏风金纹，与窗外深蓝月夜形成温润而幽静的反差。",
-    "camera": "竖构图微俯斜侧，红烛暖光映衬深色雕花木榻层次",
-    "mood": "典雅、幽静、温暖",
+    "lighting": "warm_firelight",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,39 +30,25 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "Reclining gracefully sideways against a carved rosewood day-bed layered with a deep crimson woven throw, she props her chin serenely on one delicate palm and lowers her poised gaze toward flickering red candlelight off-frame. Upper framing blurs dark intricately carved wooden bed canopy beams warmed faintly by rising golden candle haze. Below at the lower left, a tall crimson pillar candle burns cleanly inside a sculpted bronze lotus dish. Below at the lower right, thick deep-red woven wool blanket folds drape softly along the rounded timber frame edge. Warm crimson candle shimmer contrasts deeply against cool ebony chamber shadows in a serene vertical candid angle with shallow depth of field.",
+    "promptProse": "She lies across the silk bed with one hand between her legs. Her long pink hair spreads over the pillows beneath the phoenix glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "sideways",
-      "carved daybed",
-      "chin rest",
-      "looking down",
-      "serene",
-      "classical bedroom",
-      "night",
-      "crimson candle",
-      "bronze dish",
-      "red blanket",
-      "canopy beam",
-      "warm candlelight",
-      "cool shadows",
-      "refined",
-      "quiet mood",
-      "slightly high angle",
-      "candid",
-      "vertical composition",
-      "portrait",
+      "bedroom",
+      "red silk sheets",
+      "nude",
+      "lying",
+      "on back",
+      "masturbation",
+      "tears",
+      "firelight",
+      "on bed",
+      "pillow",
+      "medium shot",
       "shallow depth of field",
-      "soft focus",
       "blurred background",
-      "photo background",
-      "east asian interior",
-      "detailed"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -88,41 +74,14 @@
       "orange_eyes"
     ],
     "identityProseOverride": "Changli from Wuthering Waves, with long pink hair worn loose, an ahoge and orange eyes.",
-    "animaCaption": "Reclining serenely on her side across a carved wooden daybed, she supports her chin gently in one poised hand. Her calm downcast eyes gaze quietly toward warm crimson candlelight glowing steadily off-frame. Above her fade ornate dark carved canopy beams bathed lightly in soft amber candle haze. At the lower left burns a crimson candle in bronze beside deep red wool blanket folds at the lower right. Warm red-gold candlelight balances cool shadowy timber depth in a calm vertical composition with shallow depth of field.",
+    "animaCaption": "Her long hair spreads over the pillows beneath the phoenix glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "ornate dark carved wooden canopy beam warmed by soft candle haze",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "tall crimson pillar candle burning steadily in a bronze lotus dish",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "deep red woven wool throw corner draped over carved dark wood",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

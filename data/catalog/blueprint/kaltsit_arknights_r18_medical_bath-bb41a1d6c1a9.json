@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_r18_medical_bath",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 533,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "半靠在温热的池内石阶长凳上，一手轻搭微湿的瓷砖池沿，侧过头静静望向漂浮在蒸汽里的玻璃监测灯",
+    "action": "靠在浴池水下长凳，一手撑住瓷砖，另一手沿大腿内侧检查治疗线。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏略高斜侧抓拍，借瓷砖水波反光与轻雾营造清冷层次",
+    "camera": "from side, medium shot",
     "category": "成人",
     "characterId": "kaltsit_arknights",
     "description": "成年凯尔希穿着湿白内衫靠在浴池的水下长凳，一手撑住瓷砖，另一手沿大腿内侧检查治疗线；蓝光映着水汽。",
     "id": "kaltsit_arknights_r18_medical_bath",
     "kreaStyleHint": "",
     "lighting": "侧窗冷蓝光穿过水汽，在水下长凳和瓷砖接缝留下折射条纹",
-    "location": "夜间水汽微漫的罗德岛医疗部白色瓷砖浴池",
+    "location": "罗德岛医疗部浴间",
     "mood": "疲惫而放松",
     "negativeTokens": [
       "nude"
@@ -33,40 +33,27 @@
       "wet skin"
     ],
     "outfitId": "white_bath_undershirt",
-    "promptProse": "She leans halfway back along a warm submerged stone bench, resting one calm hand against the damp tiled rim while turning her head softly toward a glowing glass monitor drifting through mist. High above, indirect ceiling strip lights diffuse cleanly through quiet tendrils of rising thermal vapor. At the lower left, crisp pale ceramic pool edging glistens smoothly with neat trails of clear water droplets. At the lower right, serene aquamarine water ripples faintly with cool reflected telemetry light across submerged steps. Clinical cool turquoise brightness softens into velvety quiet night shadows in a crisp vertical candid perspective with shallow depth of field.",
+    "promptProse": "In the Rhodes Island medical bath, Kal'tsit reclines along the built-in underwater bench in a wet white cotton undershirt. Set the view slightly above the waterline, looking along the bench through the clear water. One palm bears her weight on the broad tiled ledge, and she uses the tips of her other hand to trace the narrow blue treatment strip on the inside of her thigh above the knee. Blue light through frosted glass ripples over the tile joints at the front of the pool. Steam gathers along the farther wall around a metal handrail, with a small patch of warm light above the water. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "reclining",
-      "sitting",
-      "indoor",
-      "tiled bath",
-      "thermal basin",
-      "night",
-      "steam",
-      "mist",
-      "white tile",
-      "ceramic ledge",
-      "calm water",
-      "aquamarine",
+      "knee up",
+      "hand on wall",
+      "hand on own thigh",
+      "bath",
+      "partially submerged",
+      "tiles",
+      "water",
       "ripples",
-      "looking away",
-      "profile",
-      "composed",
-      "serene",
-      "strip lighting",
-      "minimalist",
-      "cool blue",
-      "soft diffusion",
-      "glass light",
-      "quiet",
+      "steam",
+      "blue light",
+      "night",
+      "from side",
+      "medium shot",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -79,43 +66,16 @@
       "night"
     ],
     "timeOfDay": "夜晚",
-    "title": "凯尔希 · 医疗部静水间",
-    "animaCaption": "She rests calmly half-reclining on a submerged bench inside a quiet tiled thermal room, placing one hand lightly along the wet rim while looking aside toward faint mist-wrapped indicator lights. Soft indirect ceiling light strips glow evenly through pale drifting thermal steam overhead. Pale damp ceramic edges frame bottom left beside tranquil rippled aquamarine water on the right. Cool sterile blues harmonize with soft tranquil night shadows in a serene vertical candid angle with shallow depth of field.",
+    "title": "凯尔希 · 医疗部浴间",
+    "animaCaption": "Reclining along the submerged stone bench in her clinging see-through wet white shirt, Kal'tsit braces one palm on the tiled ledge and traces a narrow blue treatment mark along her raised inner thigh. Cool blue light through the steam ripples over the clear water and ceramic tiles. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "sleek matte ceiling light strips diffused gently through swirling mist",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a pale ceramic pool ledge glistening with neat droplets of steam",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "calm aquamarine thermal water rippling beneath glowing glass indicators",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": []
   }
 }

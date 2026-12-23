@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "anis_r18_shower_steam_wall_press_passion",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1902,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "anis_r18_shower_steam_wall_press_passion",
     "characterId": "anis_nikke",
-    "title": "阿尼斯 · 沐浴温汤热气升腾的静谧凝望",
+    "title": "阿尼斯 · 沐浴温汤热气升腾的贴壁深情凝视",
     "description": "结束了一整天繁忙事务后的私密淋浴室，温热的水蒸气弥漫整个空间。阿尼斯背靠着湿漉漉的磨砂瓷砖，水珠顺着饱满优美的胴体滑落，她一手撑在墙面，喘息着迎上靠近的你，眼神从疲惫化作滚烫的渴望。",
     "category": "成人",
-    "location": "前哨基地套房独立淋浴室",
-    "action": "倚坐于温润瓷砖台阶上，背靠雾气蒙蒙的墙面，仰首微闭眼眸感受水流与热气拂面",
+    "location": "前哨基地指挥官套房独立淋浴室",
+    "action": "背靠湿润瓷砖墙面，水流冲刷身躯，手抵墙壁深情凝视",
     "mood": "热气蒸腾",
     "lighting": "淋浴间柔和顶灯与透过水雾的朦胧折射",
     "timeOfDay": "夜晚",
-    "camera": "竖构图平视略俯的柔焦浴室视角，借瓷砖线条与水汽制造垂直景深，色调温润含蓄",
+    "camera": "slightly low angle, three-quarter view, cowboy shot",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "shower",
       "steam",
@@ -32,41 +32,30 @@
       "cowboy_shot"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "seated",
-      "tiled bench",
-      "leaning back",
-      "head tilted up",
-      "closed eyes",
-      "peaceful expression",
-      "rising steam",
-      "warm mist",
       "shower room",
-      "night",
-      "rain showerhead",
-      "brushed chrome",
-      "water droplets",
-      "stoneware tile",
-      "frosted glass",
-      "slate ledge",
-      "running water",
-      "tile seams",
-      "quiet spa",
-      "diffused amber glow",
-      "cool blue tile",
-      "warm cool contrast",
-      "candid portrait",
-      "slightly high angle",
+      "tiled wall",
+      "steam",
+      "nude",
+      "wet skin",
+      "water droplets dripping",
+      "leaning against wall",
+      "hand on wall",
+      "bare shoulders",
+      "collarbone",
+      "cleavage",
+      "flushed face",
+      "parted lips",
+      "heavy breathing",
+      "soft diffused lighting",
+      "slightly low angle",
+      "three-quarter view",
+      "cowboy shot",
       "shallow depth of field",
-      "misty atmosphere",
-      "soft bokeh",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
-    "promptProse": "She rests quietly seated upon a warm tiled shower bench with her back braced comfortably against glossy ceramic wall tile, tilting her head gently upward with softly closed eyes to enjoy the soothing drifting steam. Above her, a brushed chrome rain showerhead spreads fine glistening mist softly through clouds of warm rising vapor. Cool frosted glass panels and tall vertical stoneware tile seams enclose both sides of the calm enclosed sanctuary. Lower down, a smooth slate tile bench glistens cleanly with running water beside the translucent lower corner of a frosted glass partition. Soft amber light filtering through vapor contrasts with cool pale blue tile reflections in a serene vertical candid shot with shallow depth of field.",
-    "animaCaption": "Resting peacefully seated on a smooth tiled bench inside a quiet steam-filled shower room, she leans back gently against warm tile. Her head tilts softly upward with gently closed eyes, breathing calmly amid fine warm mist. High above gleams a brushed chrome overhead showerhead releasing soft glistening droplets through dense curling steam. At the bottom edge sit glistening slate bench tiles beside a soft frosted glass partition panel. Diffused warm amber light balances cool pale blue tile reflections in a tranquil vertical frame with shallow focus.",
+    "promptProse": "Captured from a heated slightly low three-quarter angle through swirling shower steam, unclothed Anis braces one palm against the glistening wet tiles as warm water cascades over her bare shoulders and full curves. Diffused bathroom light highlights her flushed skin and breathless, half-parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Framed from a steamy slightly low three-quarter angle inside a softly lit tiled shower, completely nude Anis leans back against the wet wall with one hand braced on the tiles, water rivulets gleaming over her flushed breasts and parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -79,39 +68,12 @@
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "brushed chrome overhead rain showerhead releasing fine glistening streams through warm steam",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "smooth glazed slate tile ledge shimmering softly with clear running water",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "frosted glass partition panel catching diffused amber glow from outside",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

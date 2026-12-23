@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3520,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "mash_kyrielight_lingerie_whisper",
     "characterId": "mash_kyrielight",
-    "title": "灵子光海的星云寝室",
+    "title": "玛修 · 灵子光海的誓约守候",
     "category": "私密内衣",
-    "action": "跪坐在整洁的单人床沿，抱着白色盾形抱枕，安静望向书桌上的星图全息屏",
-    "location": "天花板投影绚烂星云的迦勒底个人生活间",
+    "action": "跪在单人床沿，双手抱着白色盾形靠枕挡在胸前，淡粉紫短发掩映着泛红的脸颊，紫色眼眸闪烁着信任与依赖，静静等待着御主靠近。",
+    "location": "迦勒底个人生活间，天花板模拟出绚烂而深邃的星云宇宙投影",
     "timeOfDay": "深夜灵子模拟演练后",
-    "lighting": "头顶靛紫星云光海柔洒整间寝室，书桌小台灯投出一点安心的暖白光晕",
-    "camera": "略高斜角广角取景，完整收录星云穹顶光影与整洁简洁的生活舱细节，宽画幅",
-    "mood": "纯净、安心、宛如漂浮在温柔宇宙中的静夜陪伴感",
+    "lighting": "星云投影散发的深蓝与紫粉色微光流转在床单上，提供如梦似幻的轮廓冷光",
+    "camera": "eye level, medium shot",
+    "mood": "纯洁忠诚的学妹情怀，科幻孤独中的绝对信任与温情羁绊",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
-    "description": "深夜演练结束后的个人生活间内，天花板投影出深邃星云，她跪坐在单人床沿，双臂轻环白色盾形抱枕，偏头望向桌边微亮的终端。",
+    "description": "迦勒底个人生活间，天花板模拟出绚烂而深邃的星云宇宙投影。跪在单人床沿，双手抱着白色盾形靠枕挡在胸前，淡粉紫短发掩映着泛红的脸颊，紫色眼眸闪烁着信任与依赖，静静等待着御主靠近。 她微微抬眸轻语——“前辈……今晚迦勒底的巡逻已经交接完毕了。如果可以的话……能再听我说一会儿话吗？”",
     "outfitId": "lilac_star_lace_teddy",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -39,41 +39,30 @@
       "medium_shot"
     ],
     "promptTokens": [
-      "kneeling on bed",
-      "holding cushion",
-      "looking to the side",
-      "off-camera gaze",
-      "single bed",
-      "shield-shaped cushion",
-      "soft blanket",
-      "nebula ceiling projection",
-      "white desk",
-      "desk terminal",
-      "reading lamp",
-      "water glass",
-      "framed star chart",
-      "folded linen cloth",
-      "tablet stylus",
-      "model kit tray",
-      "metal bulkhead",
-      "storage lockers",
-      "corner stool",
-      "violet starlight",
-      "warm desk glow",
-      "drifting star particles",
-      "sci-fi living quarters",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "serene atmosphere"
+      "kneeling",
+      "on bed",
+      "hugging pillow",
+      "pillow",
+      "blush",
+      "gentle smile",
+      "looking at viewer",
+      "bedroom",
+      "starry sky",
+      "nebula",
+      "blue light",
+      "night",
+      "eye level",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "nude",
       "topless"
     ],
-    "promptProse": "She kneels near the edge of a neat single bed, hugging a soft white shield-shaped cushion close while turning her gaze sideways toward a softly glowing desk terminal. A compact white laminate desk stands beside the bed holding a sleek reading lamp, a glass of water, and a small framed star chart. A neat folded linen cloth rests on the corner stool next to a clipped tablet stylus and a half-finished plastic model kit resting inside its cardboard tray. On the left metallic bulkhead panels catch iridescent reflections, on the right tall vertical storage lockers line the aisle, and a sweeping nebula projection blankets the curved ceiling and upper background. Cool violet-blue starlight contrasts gently with a warm desk bulb as tiny simulated star particles drift overhead, captured in a slightly elevated three-quarter wide shot with soft depth of field.",
-    "animaCaption": "She kneels along the edge of a neat single bed, embracing a white shield-shaped cushion while gazing sideways at a glowing desk terminal. A compact white desk holds a reading lamp, a clear water glass, and a small framed star chart nearby. A folded linen cloth, a tablet stylus, and an unfinished model kit tray sit neatly on the corner stool. Metallic panels reflect light on the left, vertical lockers stand on the right, and a glowing nebula projection fills the curved background ceiling. Soft violet starlight meets a warm desk lamp as simulated particles drift gently, shot from a slightly elevated wide angle.",
+    "promptProse": "Kneeling quietly at the edge of her bed inside her Chaldea quarters after late-night simulation training, Mash wears a lilac sheer lace teddy bodysuit adorned with a tiny silver star pendant. Hugging a soft white cushion modestly near her chest with a warm, devoted blush, she looks straight toward the viewer beneath the simulated deep-blue and violet cosmic nebula glowing across the ceiling. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
+    "animaCaption": "Kneeling at the edge of her Chaldea bunk in her lilac sheer lace teddy bodysuit with a white cushion hugged gently against her chest, Mash smiles warmly with flushed cheeks. Simulated deep-blue cosmic starlight from the ceiling bathes the quiet room. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "nsfwTokens": [
       "purple lingerie",
       "lace",
@@ -87,39 +76,11 @@
     "nsfwProse": "She wears a fitted lilac sheer lace teddy bodysuit accented with a small silver star pendant at the chest and criss-cross back straps, baring her shoulders and legs.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.24,
-      0.3,
-      0.86,
-      0.64
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "a glowing white desk terminal",
-        "bbox": [
-          0.46,
-          0.68,
-          0.82,
-          0.94
-        ]
-      },
-      {
-        "caption": "a sweeping violet",
-        "bbox": [
-          0.04,
-          0.14,
-          0.28,
-          0.88
-        ]
-      },
-      {
-        "caption": "vertical metallic storage lockers lined along the right wall",
-        "bbox": [
-          0.16,
-          0.78,
-          0.56,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

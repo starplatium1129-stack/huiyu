@@ -1,58 +1,50 @@
 {
   "kind": "blueprint",
   "id": "firefly_r18_pure_nude_starlight",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1874,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "firefly_r18_pure_nude_starlight",
     "characterId": "firefly_hsr",
-    "title": "流萤 · 星穹阁楼的宁静微梦",
+    "title": "流萤 · 星海辉映下的纯白私密高潮",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
-    "description": "透光的观星穹顶卧室内，漫天银河与青蓝星辉洒满整张纯白大床。她安静侧卧在松软枕畔，单手轻枕在脸颊下，如梦似幻的双眸带着释然安稳的微微笑意，静静仰望高处天窗外的流动星海。",
-    "action": "侧卧在星辉倾泻的床榻上单手枕颊，安稳柔和地仰望高处天窗星海",
-    "location": "透光观星穹顶卧室的纯白大床",
+    "description": "能够仰望漫天银河的阁楼卧室内，流萤恬静地侧卧在蓬松的大床上。浅银色的长发铺散在羽枕间，在巨大玻璃天窗倾泻的星光下泛着清透的微蓝。她单手枕在微红的面颊下，青紫渐变的明眸倒映着绚烂星河与心爱之人，嘴角带着释怀而温柔的甜美微笑。",
+    "action": "侧卧在仰望夜空的阁楼床榻上，银发在透光天窗下染着星辉，单手枕在颊边，如梦似幻的双眸带着安稳而深情的笑意，卸去一切沉重负担",
+    "location": "观星穹顶卧室纯白大床",
     "timeOfDay": "深夜",
-    "mood": "梦幻澄净、仿佛卸下所有重负的星夜安眠氛围",
-    "lighting": "穹顶天窗倾泻出青蓝与银白交织的星海冷光，床畔小灯点缀微弱暖金",
-    "camera": "竖构图微俯平拍，人物侧卧中景纯白床榻，上方观星穹顶与星海留白，底部白被虚化",
+    "mood": "炽烈绝顶",
+    "lighting": "穹顶流淌的璀璨群星冷辉与床头柔暖微光",
+    "camera": "cowboy shot, lying on side beneath skylight, starlight and warm bedside glow",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "silver hair",
+      "long hair",
+      "purple eyes",
+      "bare shoulders",
+      "collarbone",
       "lying on side",
-      "head on hand",
-      "looking up",
-      "off-camera gaze",
-      "serene expression",
-      "attic bedroom",
-      "skylight dome",
-      "glass roof",
+      "resting head on arm",
+      "hand near face",
+      "soft blush",
+      "sweet smile",
+      "looking at viewer",
+      "white sheets",
+      "bed",
+      "glass skylight",
       "starry sky",
-      "stardust",
-      "steel mullions",
-      "white bed",
-      "cotton bedding",
-      "oak nightstand",
-      "amber lamp",
-      "moonlight",
-      "night",
-      "cool silver-indigo",
-      "warm amber glow",
-      "warm-cool contrast",
-      "slightly high angle",
-      "candid angle",
+      "starlight",
+      "bedside lamp",
+      "warm lighting",
+      "cowboy shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition",
-      "realistic texture",
-      "dreamy mood"
+      "photo background"
     ],
     "sceneTags": [
       "bedroom",
@@ -64,51 +56,24 @@
       "lying_on_side",
       "sweet_smile"
     ],
-    "promptProse": "She lies peacefully on her side across a broad white attic bed with one palm tucked softly beneath her cheek, gazing serenely upward toward twinkling stars drifting across high sloped glass above. Overhead, slender steel skylight mullions arch smoothly beneath deep sapphire midnight sky dusted lightly with glowing pale stardust. Soft cool moonbeams wash clean matte plaster attic walls in calm silver tranquility. Below, rumpled cloud-soft white cotton bedding folds smoothly beside a low pale-oak nightstand holding a warm low amber lamp. Cool silver-indigo starlight balances subtle amber bedside warmth in a candid vertical slightly high angle with shallow depth of field.",
+    "promptProse": "Firefly rests peacefully on her side beneath a wide glass skylight, her silver hair fanned over the white pillows as she props her cheek on one hand and gazes at the viewer with a gentle, unburdened smile. Cool starlight from the night sky above blends with the soft glow of a warm bedside lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "daily"
     ],
-    "animaCaption": "A peaceful young woman lies on her side atop a broad white attic bed, resting her cheek softly on one palm while gazing calmly up at a star-filled glass skylight. Slender arched steel mullions frame deep sapphire midnight sky dusted lightly with faint glowing stardust overhead. Cloud-soft white cotton bedding folds gently beside a low pale-oak nightstand glowing warmly below. Cool silver-indigo starlight balances soft amber bedside glow in a candid vertical slightly high angle with shallow bokeh.",
+    "animaCaption": "She rests on her side looking up toward the starry skylight. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "nsfwTokens": [
       "bare legs"
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "arched glass skylight mullions framing deep sapphire starry night sky",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "cloud-soft white cotton duvet folded loosely across mattress edge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low pale-oak nightstand glowing gently with tiny amber lamp",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "nsfwProse": ""
   }
 }

@@ -1,64 +1,49 @@
 {
   "kind": "blueprint",
   "id": "shinobu_nsfw_uniform_desk_rear",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1459,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "微微俯身倚靠在深色木质诊疗桌边缘，一手轻扶桌面摊开的草药处方册，一手捻起小小量勺，专注端详瓶中的淡紫药液。",
+    "action": "撑诊疗桌塌腰翘臀更衣整理受力，队服微敞羽织滑落，咬唇回眸微嗔喘息",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略高斜侧广角构图，透过药瓶与烛火营造静谧细腻景深。",
+    "camera": "horizontal POV, leaning over treatment desk, arched spine, haori slipping, looking back",
     "category": "成人私密",
     "characterId": "kochou_shinobu",
     "coverageTags": [
       "special_nsfw",
       "h_cg"
     ],
-    "description": "熄灯后寂静的蝶屋敷诊疗间内，她侧倚在摆满玻璃药瓶的深色木质诊疗桌边，一手轻按摊开的药方册页，目光沉静落在摇曳烛光下的青瓷药臼。",
+    "description": "「今晚的药，要用特别的方式服用。」忍双手撑在诊疗桌上，队服的下摆被推到腰际，白 belt 松开垂落。指尖抠紧了桌面，毒舌却还在逞强——「呼啊……这、这一剂有点烈哦……嘶哈、明明是医师……却被弄得……最没有形象……」",
     "id": "shinobu_nsfw_uniform_desk_rear",
     "kreaStyleHint": "r18_explicit_h_cg",
-    "lighting": "桌角一盏昏黄油灯照亮浅色玻璃药瓶与纸页，与窗格透入的冷白月色交织出幽静氛围。",
+    "lighting": "药柜烛台的暖黄微光",
     "location": "蝶屋敷诊疗间诊疗桌",
-    "mood": "幽静、温柔、严谨",
+    "mood": "医师失守、毒舌逞强",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "skirt_uniform_variant",
-    "promptProse": "She leans forward quietly against the edge of a dark wooden apothecary desk inside a hushed clinic room at night, looking down carefully at an open handwritten herbal formula book while holding a tiny brass measuring spoon. Stoppered glass vials filled with pale violet tincture, a porcelain mortar and pestle, and a glowing oil lantern crowd the smooth timber surface. Dried wisteria sprigs, rolled bandage spools, and faint ink blots add grounded late-night authenticity beside the lantern base. Tall wooden medicine drawers line the left wall, pale moonlit shoji doors glow softly on the right, and hanging botanical scrolls fade into the quiet rear hall. Warm amber lamplight mixes gently with cool silver moonlight across glistening glass in a slightly elevated three-quarter candid wide shot.",
+    "promptProse": "Shinobu braces both hands on the treatment table and glances back, her belt loosened and haori slipping from one shoulder in candlelight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "leaning on desk",
-      "leaning forward",
-      "looking down",
-      "off-camera gaze",
-      "brass spoon",
-      "herbal formula book",
-      "apothecary desk",
-      "glass vials",
-      "violet tincture",
-      "mortar and pestle",
-      "oil lantern",
-      "dried wisteria",
-      "rolled gauze",
-      "ink blots",
-      "medicine drawers",
-      "moonlit shoji",
-      "botanical scrolls",
-      "wooden clinic",
-      "amber lamplight",
-      "silver moonlight",
-      "warm and cool contrast",
-      "glass reflections",
-      "late night quiet",
-      "historic fantasy",
-      "slightly elevated view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "tranquil focus",
-      "detailed props"
+      "black skirt",
+      "white belt",
+      "black uniform jacket",
+      "butterfly haori",
+      "bent over",
+      "table",
+      "looking back",
+      "candlelight",
+      "hands on table",
+      "loose belt",
+      "off shoulder",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -71,46 +56,19 @@
       "biting_lip"
     ],
     "timeOfDay": "熄灯后深夜",
-    "title": "蝴蝶忍 · 深夜诊疗桌的静谧药方",
+    "title": "蝴蝶忍 · 诊疗桌上的药方",
     "nsfwTokens": [
       "skirt lift",
       "crotchless panties"
     ],
-    "animaCaption": "Leaning softly against a dark wooden apothecary desk at night, she looks down at an open herbal recipe book with a small brass spoon in hand. Stoppered violet vials, a porcelain mortar, and a glowing oil lantern crowd the tabletop. Dried wisteria sprigs, rolled gauze spools, and faint ink drops detail the workspace. Medicine drawers rise on the left, moonlit shoji doors glow right, and botanical scrolls recede behind. Warm lamplight meets cool moonlight on glass bottles in a candid elevated wide shot.",
+    "animaCaption": "Both hands brace on the treatment table as she glances back, her haori slipping from one shoulder. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.22,
-      0.29,
-      0.89,
-      0.62
+      0.06,
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "glowing oil lantern beside stoppered glass vials",
-        "bbox": [
-          0.5,
-          0.62,
-          0.86,
-          0.9
-        ]
-      },
-      {
-        "caption": "tall wooden apothecary cabinet with labeled herb drawers on left",
-        "bbox": [
-          0.06,
-          0.01,
-          0.84,
-          0.24
-        ]
-      },
-      {
-        "caption": "moonlit translucent shoji doors glowing softly in right background",
-        "bbox": [
-          0.08,
-          0.72,
-          0.48,
-          0.96
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "shorekeeper_r18_b7_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1661,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shorekeeper_r18_b7_03",
-    "title": "守岸人 · 神殿控制台前的晨光回眸",
+    "title": "守岸人 · 概念投影礼服流光锁链卡壳事故",
     "category": "更衣事故",
     "characterId": "shorekeeper",
     "description": "概念投影校准时，黑白流光长裙的能量锁链意外在腰臀处咬死。守岸人双手撑在全息控制台上，身体前倾塌腰，紧绷的能量束将纤细的腰身与饱满丰挺的胸脯勒出道道青蓝色的数据光痕，裙摆卡在一半露出毫无防备的雪白蜜桃臀。她回头眼神空灵却泛起诱人红晕——「漂泊者……这不是故障……是身体因你而产生的未知异常……」",
-    "location": "早晨微光中的神殿中枢控制台前",
-    "action": "轻轻倚靠在透明全息台边缘，手指轻触台面微光，回眸静望右侧流动光尘。",
+    "location": "神殿中枢控制台前·早晨",
+    "action": "撑全息台塌腰回眸数据链勒肉溢乳，裙摆卡死露雪臀，空灵眸子染上红晕娇喘",
     "timeOfDay": "morning",
     "lighting": "全息控制台的青蓝光照亮前侧，侧窗晨光提供较柔和的环境补光",
-    "camera": "竖幅居中构图，上方穹顶天光与下方结晶地面呼应，浅景深虚化背景。",
+    "camera": "medium shot, horizontal composition, holographic console visible",
     "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,41 +30,26 @@
       "data_cable",
       "energy_chain"
     ],
-    "promptProse": "She leans softly sideways against the glowing edge of a translucent glass console, resting both palms gently on the cool surface while turning her head calmly off to the side toward floating morning light. High overhead, a smooth domed skylight channels pristine pale-cyan dawn radiance down into the serene sanctum. Lower left reveals a delicate crystalline prism hovering quietly beside the dark metallic pedestal corner. Lower right displays mirror-like white marble slabs softly reflecting gentle ripples of cool sky illumination. Ethereal pale-gold morning rays balance deep cyan crystal shadows in vertical candid framing with a shallow depth of field.",
+    "promptProse": "The dress's data chains tighten during recalibration, holding its skirt high as she braces both palms on the holographic console and looks back for assistance. Cyan console light reaches her front, with softer morning fill from the side window. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning",
-      "console table",
-      "hands on surface",
+      "Shorekeeper",
+      "black and white long dress",
+      "energy chains",
+      "bent over",
+      "hologram",
+      "console",
       "looking back",
-      "looking away",
-      "off-camera gaze",
-      "serene expression",
-      "morning",
-      "sanctum",
-      "futuristic interior",
-      "skylight",
-      "glass console",
-      "crystal shard",
-      "marble floor",
-      "light motes",
-      "pale cyan",
-      "dawn glow",
-      "warm morning light",
-      "cool shadows",
-      "warm cool contrast",
-      "ethereal",
-      "clean architecture",
-      "candid",
+      "hands on console",
+      "raised skirt",
+      "cyan light",
+      "window light",
+      "medium shot",
       "shallow depth of field",
-      "depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -80,41 +65,14 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans lightly against a sleek glass console inside a serene morning sanctum, hands resting calmly along the translucent edge as she looks sideways toward drifting light motes. A vast domed skylight filters crisp dawn radiance from overhead. On the lower left floor glows a small floating crystal shard beside smooth white marble tiles reflecting cool sky hues on the right. Soft warm morning glints contrast with cool cyan shadows. Vertical candid framing with shallow depth of field and blurred background.",
+    "animaCaption": "Both palms brace on the holographic console as the recalibrating data chains hold the skirt high. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "translucent domed skylight pouring crisp dawn cyan light",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "floating crystalline data shard beside the console base",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "smooth white marble floor slab reflecting sky glow",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

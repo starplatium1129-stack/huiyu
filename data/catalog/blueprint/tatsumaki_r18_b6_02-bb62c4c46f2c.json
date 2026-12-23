@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_r18_b6_02",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1600,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "tatsumaki_r18_b6_02",
-    "title": "战栗的龙卷 · 顶层套房浴池的浮水微光",
+    "title": "战栗的龙卷 · 私人豪华顶层浴缸念动力水波水光湿身",
     "category": "水光湿身",
     "characterId": "tatsumaki",
-    "description": "深夜的顶层套房浴室内，她靠坐在温热的大理石浴池边，侧眼望向水面漂浮的微光水波与窗外城市霓虹。",
-    "location": "高层套房大理石浴室·深夜",
-    "action": "斜靠在大理石浴池内侧，指尖轻触水面牵动悬浮的细小水珠，目光低垂落在涟漪上",
+    "description": "超能力失控的自抚时刻。龙卷赤裸着浮在水波翻滚的巨大按摩浴缸中，念动力让水流如触手般环绕着她娇小雪白的躯体。单手在被念力激荡的热水中深掐自己的花核，翠绿短发微卷飘散，嘴里发出断断续续羞耻的怒哼——「可恶……为什么脑子里全是那家伙救我时的脸……哈啊……身体擅自……」",
+    "location": "英雄协会顶层套房浴室·夜",
+    "action": "念力浮空水流环绕全裸自抚，翠绿卷发飘散，单手深掐下体咬牙娇吟",
     "timeOfDay": "night",
-    "lighting": "低色温壁灯与窗外冷蓝城市夜景交错，在水汽与玻璃面上拉出柔和反光",
-    "camera": "竖屏微俯斜拍抓拍，浮空水珠与大理石营造冷艳夜感",
-    "mood": "静谧、克制、微光浮动",
+    "lighting": "liquid_reflection_lighting",
+    "camera": "intimate vertical medium shot",
+    "mood": "湿身水光与私密自持",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,42 +30,22 @@
       "green_aura",
       "bathtub"
     ],
-    "promptProse": "She reclines poised against the cool inner rim of the dark marble bath, brushing fingertips smoothly across the surface to lift shimmering floating water droplets while gazing downward toward tiny concentric ripples. Overhead, high dark granite walls meet faint emerald-tinted recessed ceiling lighting softened by rising wisps of cool mist. Sleek brass wall spouts glint softly across shadowy steam-veiled corners inside the silent penthouse spa. Beneath her wrist, glistening black bathwater catches sparkling jade highlights around suspended droplets hovering cleanly above the stone ledge. Cool emerald-silver reflections contrast muted amber bath shadow in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Tatsumaki touches herself while levitating in the marble bath, psychic currents curling around her limbs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "marble bath",
-      "penthouse bathroom",
-      "night",
+      "floating",
+      "green aura",
+      "jacuzzi",
       "steam",
-      "mist",
-      "reclining",
-      "pool rim",
-      "touching water",
-      "floating water",
-      "water droplets",
-      "looking down",
-      "looking away",
-      "calm expression",
-      "dark granite",
-      "emerald glow",
-      "recessed lighting",
-      "brass spout",
-      "black bathwater",
-      "water ripples",
-      "cool highlights",
-      "amber shadow",
-      "luxurious",
-      "mystical",
-      "candid",
+      "masturbation",
+      "water reflection",
+      "medium shot",
+      "soft lighting",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -83,41 +63,14 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She rests calmly inside a sleek dark marble soaking pool, lifting delicate shimmering droplets mid-air above the ripples with gentle fingertips while looking down quietly. Tall granite walls fade smoothly into soft emerald ceiling glow overhead. Calm dark water mirrors delicate floating spheres beside polished coping stones across the lower frame. Cool glowing emerald highlights balance deep midnight shadows inside this atmospheric vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
+    "animaCaption": "Psychic currents curl around her limbs as she levitates in the marble bath. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall dark granite wall washed gently in soft emerald glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "glistening black bathwater rippled under tiny hovering droplets",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "polished stone coping catching faint shimmering jade reflections",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

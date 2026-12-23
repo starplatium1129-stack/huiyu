@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_r18_b8_01",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1549,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "shinjou_akane_r18_b8_01",
-    "title": "新条茜 · 深夜怪兽工作室的微光对谈",
+    "title": "新条茜 · 怪兽工作室粉紫长开衫主控跨坐",
     "category": "主控骑乘",
     "characterId": "shinjou_akane",
     "description": "粘土雕刻刀与半成品怪兽模型散落一地。茜套着松垮的粉紫长袖开衫，下半身完全真空，跨坐在你的腰间。深粉色的短发下，红宝石般的瞳孔带着病娇神性与极致的自毁脆弱，指尖划破你的颈项，主动剧烈下压腰肢——「如果不按我喜欢的样子回应我……把你变成怪兽吃掉哦？」",
-    "location": "堆满手办原型与设计草图的深夜工作室",
-    "action": "安静坐在宽大工作台前的软垫椅上，单手托腮另一指轻点桌面模型零件，露出若有所思的神秘浅笑",
+    "location": "怪兽制作地下室·深夜",
+    "action": "跨坐腰间开衫半敞赤足踩踏，美工刀抵颈病态浅笑，红瞳闪耀主动压下",
     "timeOfDay": "night",
     "lighting": "warm_cinematic_lighting",
-    "camera": "横向宽幅平视构图，人物居右留白左侧精密桌面与戏剧性台灯光影，浅景深虚化",
+    "camera": "low angle, pov, medium shot",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -30,41 +29,28 @@
       "bottomless",
       "barefoot"
     ],
-    "promptProse": "She sits comfortably on a padded swivel chair beside the cluttered workbench, resting her chin lightly on one palm while her other fingertip steadies a small resin figurine piece placed flat on the desk surface. A gridded green cutting mat anchors orderly rows of tiny brushes, capped pigment jars, and precision hobby files beneath focused light. Tall dark shelving rises behind the table packed densely with cardboard storage boxes and unpainted sculpted prototypes in deep relief. Cool blue city glow seeps quietly past narrow high basement windows overlooking darkened utility alleys. Sharp warm tungsten illumination from the articulated desk lamp cuts dramatically against cool midnight shadows in this candid wide shot with shallow depth of field.",
+    "promptProse": "In her cluttered basement workshop surrounded by kaiju sculptures late at night, Akane wears only an unbuttoned slouchy lavender cardigan with nothing beneath as she straddles her partner's lap barefoot. Pressing one pale hand possessively against his throat while riding hard in cowgirl position, she looks down with an eerie, flushed smile lit by the pale green glow of nearby computer monitors. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "sitting",
-      "desk chair",
-      "chin resting on hand",
-      "looking away",
-      "slight smile",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "hand on another's neck",
+      "smirk",
+      "blush",
+      "cluttered room",
+      "monitor",
+      "green light",
       "night",
-      "hobby studio",
-      "workbench",
-      "cutting mat",
-      "resin model",
-      "swing arm lamp",
-      "paint jars",
-      "hobby brushes",
-      "storage shelves",
-      "tungsten light",
-      "basement window",
-      "cool blue shadows",
-      "warm-cool contrast",
-      "creative desk",
-      "quiet night",
-      "wide shot",
-      "horizontal composition",
-      "off-center composition",
-      "candid framing",
+      "from below",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "cinematic lighting"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -87,42 +73,14 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She sits relaxed in a cushioned desk chair beside the cluttered studio workbench, propping her chin on one palm while gently touching a small resin model part flat on the cutting mat. Tiny paint bottles, fine hobby brushes, and precision tools line the illuminated surface beneath stacked shelves of unpainted miniature prototypes. Cool blue ambient evening tones filter dimly past a high narrow basement window in the quiet background. Dramatic warm desk lamp light contrasts sharply with cool deep room shadows, captured in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "animaCaption": "Riding barefoot astride her partner's lap in the cluttered workshop wearing only an open lavender cardigan with nothing underneath, Akane presses one hand against his throat with an eerie, flushed smirk. Pale green monitor light outlines her bare curves in the dark room. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "articulated metal swing arm lamp",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "unpainted resin miniature figure model",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "green self-healing hobby cutting mat",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

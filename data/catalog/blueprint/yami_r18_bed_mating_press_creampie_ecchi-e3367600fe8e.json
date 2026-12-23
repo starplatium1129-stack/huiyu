@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "yami_r18_bed_mating_press_creampie_ecchi",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1231,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "安静侧卧在柔软白色枕头旁，一手轻搭身侧被沿，双眸安静而微带温柔地望向窗外夜色。",
+    "action": "侧卧在大床上半透真丝吊带睡裙若隐若现，发丝触手轻缠腿间，单手探入睡裙自抚含泪喘息",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖幅居中构图，上方浅色吊灯与下方床沿织纹呼应，浅景深虚化背景。",
+    "camera": "intimate medium shot, reclining side perspective across white sheets",
     "category": "深层欢愉",
     "characterId": "golden_darkness",
     "coverageTags": [
@@ -19,46 +19,37 @@
     "id": "yami_r18_bed_mating_press_creampie_ecchi",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "床头暖橙壁灯洒在纯白丝绸与半透明薄纱轻裹雪肌上的温馨浪漫光芒",
-    "location": "深夜静谧卧室的纯白大床中央",
+    "location": "深夜卧室纯白大床丝绸被褥正中",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "white_silk_camisole",
-    "promptProse": "She reclines gracefully sideways against crisp white pillows across a quiet bed, tucking one relaxed hand neatly near her cheek while turning her calm gentle gaze off to the right toward midnight shadows. High above, minimalist pale plaster ceiling molding catches faint blue moonlight drifting quietly over blank bedroom walls. Lower left reveals a slender open paperback book lying peacefully flat atop a compact pale timber bedside stand. Lower right features the clean folded edge of a breathable cream cotton blanket resting smoothly over the mattress. Soft warm night-lamp amber contrasts gently against cool starry blue window light in vertical candid framing with a shallow depth of field.",
+    "promptProse": "Yami rests one hand on her sheer bodice and touches herself beneath its hem with the other, golden hair tendrils curling around her thighs on the white bed. A warm orange bedside wall lamp lights the silk sheets. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
+      "adult",
       "1girl",
       "solo",
-      "reclining",
-      "white bed",
-      "sideways",
-      "hand near face",
-      "calm expression",
-      "looking away",
-      "off-camera gaze",
-      "late night",
-      "quiet bedroom",
-      "pillows",
-      "plaster ceiling",
-      "open book",
-      "wooden stand",
-      "cotton blanket",
-      "minimalist",
-      "moonlight",
-      "tranquil",
-      "warm night light",
-      "cool blue moonlight",
-      "warm cool contrast",
-      "soft shadows",
-      "serene",
-      "candid",
+      "white silk camisole nightdress",
+      "see-through",
+      "on side",
+      "curled up",
+      "prehensile hair",
+      "masturbation",
+      "tears",
+      "bed",
+      "lamplight",
+      "hand on chest",
+      "hair around thighs",
+      "heavy blush",
+      "white sheets",
+      "bedside lamp",
+      "medium shot",
       "shallow depth of field",
-      "depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -75,42 +66,15 @@
       "teary_eyes"
     ],
     "timeOfDay": "深夜",
-    "title": "金色暗影 · 纯白床榻深夜轻憩",
-    "animaCaption": "She rests calmly sideways on a clean white bed late at night, propping one relaxed hand near her cheek as her serene gaze drifts sideways toward soft window moonlight. Smooth plaster ceiling trim glows faintly overhead. On the lower left rests an open paperback book atop a small wooden stand beside neatly folded cream cotton bedding along the right. Gentle warm lamp tones balance cool midnight blue shadows. Vertical candid framing with shallow depth of field and softly blurred background.",
+    "title": "金色暗影 · 纯白床榻半透真丝吊带与触手发丝失控自抚",
+    "animaCaption": "One hand rests on the sheer bodice as her hair tendrils curl around her thighs above the white sheets. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "smooth cream ceiling cornice glowing with faint night haze",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "open small paperback book resting flat on a low table",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "neatly folded pale cotton blanket edge near the corner",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "artoria_r18_royal_chamber",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 140,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "artoria_r18_royal_chamber",
-    "title": "阿尔托莉雅 · 壁炉旁的古典沙龙",
+    "title": "阿尔托莉雅 · 卡美洛沙龙·贵妃榻与誓约蓝宝石",
     "category": "成人",
     "characterId": "artoria_pendragon",
-    "description": "夜晚古老城堡私密沙龙里炉火噼啪作响，她从容斜倚在深绿天鹅绒贵妃榻上，安静注视着壁炉中跃动的暖橙火焰。",
-    "location": "卡美洛王城夜色中燃烧着壁炉的古典沙龙",
-    "action": "优雅斜倚在墨绿色天鹅绒贵妃榻上，单手轻支侧颊，目光沉静悠远地停留在跳动的石砌壁炉火光中。",
+    "description": "卡美洛王城私密沙龙内，石砌壁炉跳跃着温暖的木炭明火。褪下了繁复沉重的纯白誓约礼裙与头纱，长剑 Excalibur 连同阿瓦隆黄金剑鞘静静倚放在一旁的雕花胡桃木几上。骑士王完全放松地侧卧斜倚在维多利亚墨绿色天鹅绒贵妃榻上，单手优雅地支着下颌。她身上毫无衣物遮蔽，唯有颈间佩戴着象征王室与唯一信赖的深蓝宝石水滴项链，垂落在雪白起伏的胸前。壁炉的暖橙色火光在她的金发、紧致背脊与柔韧腰臀曲线上镀上一层温润的明暗交界。她碧绿的眼眸平静、从容且深情地注视着你，带着卸下千钧重担后的释然与独属于你的信赖。",
+    "location": "卡美洛王城私密沙龙，燃烧的石砌壁炉旁",
+    "action": "斜倚在墨绿色天鹅绒贵妃榻上，单手支头从容注视，身躯赤裸唯戴深蓝宝石水滴项链，壁炉火光勾勒身体起伏",
     "timeOfDay": "夜晚",
-    "lighting": "噼啪燃烧的石砌壁炉洒下浓烈琥珀火光，与窗外清冷幽蓝夜色形成极富油画感的明暗对比。",
-    "camera": "竖幅古典人像构图，略偏右侧的斜拍视角，以壁炉暖光勾勒天鹅绒纹理与石砌拱窗层次。",
-    "mood": "从容、庄严、温暖、夜色沙龙",
-    "recommendedSize": "1024x1536",
+    "lighting": "warm flickering fireplace glow, rich chiaroscuro, soft golden rim lighting",
+    "camera": "medium shot, from the side",
+    "mood": "古典圣洁、从容信赖、卸下重担的释然与深情",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -40,37 +40,28 @@
       "oil_painting_aesthetic",
       "intimate"
     ],
-    "promptProse": "She reclines gracefully upon a deep emerald velvet chaise lounge, resting one cheek lightly against her poised fingertips as her calm, distant gaze lingers off-camera toward the flickering hearth flames. Across the upper frame, a grand carved stone mantel with gilded classical moldings glows softly beneath warm evening candlelight. Along the left side, a tall arched fireplace crackles brightly with amber flames above stacked split oak firewood resting neatly beside the wrought-iron grate. Across the lower floor, a patterned burgundy wool rug anchors the dark flagstone chamber beneath heavy velvet shadows. Rich crackling hearth warmth contrasts dramatically with cool midnight stone shadows, framed from a candid oblique vertical angle with shallow depth of field.",
+    "promptProse": "She rests her chin on one hand on the emerald chaise. Warm orange firelight edges her silhouette while the far side remains in shadow; beside her, the table holds Excalibur, the golden Avalon scabbard and discarded lace. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "castle",
+      "velvet chaise longue",
+      "nude",
+      "sapphire necklace",
       "reclining",
-      "resting cheek",
-      "looking sideways",
-      "off-camera gaze",
-      "velvet chaise lounge",
-      "emerald velvet",
-      "classical salon",
+      "on side",
+      "smile",
+      "fireplace",
+      "chin rest",
+      "table",
+      "sword",
+      "scabbard",
       "night",
-      "stone mantel",
-      "gilded molding",
-      "arched fireplace",
-      "amber flames",
-      "oak firewood",
-      "iron grate",
-      "burgundy wool rug",
-      "flagstone floor",
-      "crackling firelight",
-      "cool stone shadows",
-      "oblique angle",
-      "candid realism",
-      "portrait framing",
-      "rich textures",
+      "firelight",
+      "rim light",
+      "medium shot",
+      "side view",
       "shallow depth of field",
-      "cinematic mood",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [
@@ -79,50 +70,14 @@
     ],
     "nsfwProse": "",
     "outfitId": "unclothed",
-    "animaCaption": "In a regal vertical portrait, she reclines elegantly along an emerald velvet chaise lounge, one hand lightly supporting her cheek while her tranquil gaze stays fixed off-camera on the dancing fire. A carved stone mantel accented with gilded moldings crowns the upper chamber in soft warm glow. On the left, an arched stone hearth blazes brightly above stacked oak firewood tucked neatly beside an iron grate. A rich burgundy wool rug spreads over dark flagstones along the bottom edge, pairing blazing amber firelight against cool shadowy stone walls with a candid oblique angle and shallow depth of field.",
+    "animaCaption": "The table beside the chaise holds Excalibur and Avalon's golden scabbard. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "carved stone fireplace mantel draped with warm gilded moldings",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "tall arched stone hearth framing flickering amber flames",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "stacked split oak firewood neatly arranged beside iron grate",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "patterned burgundy wool rug spreading across dark stone floor",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,60 +1,46 @@
 {
   "kind": "blueprint",
   "id": "izumi_bedroom_bed_flustered_drawing_material",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2313,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "izumi_bedroom_bed_flustered_drawing_material",
     "characterId": "hashima_izumi",
     "outfitId": "striped_cute_cotton_camisole_loungewear",
-    "title": "波岛出海 · 卧室书桌旁的画稿灵感",
+    "title": "波岛出海 · 卧室单人床上的取材借口交托",
     "category": "私密温存",
     "description": "反锁的单人卧室内，条纹吊带睡衣被推至丰满胸口上方。被你按在被单上的出海双手捂着通红的脸颊，眼角泛起幸福的泪花，断断续续地喘息：“如果是为了新连载的取材……前辈想做什么……都可以哦。”",
-    "recommendedSize": "1024x1536",
-    "location": "摆满数位板与画材的温馨卧室",
-    "action": "屈腿坐在床畔软垫上，双手轻轻捧起摊开的素描本贴近身前，微红侧脸望向桌面暖灯",
+    "recommendedSize": "832x1216",
+    "location": "cozy private bedroom with drawing tablets on desk nearby",
+    "action": "双手捂着通红脸颊，眼角泛起泪花娇羞仰望",
     "timeOfDay": "night",
     "lighting": "warm bedside reading lamp glowing softly on porcelain curves",
-    "camera": "竖屏居中暖光抓拍，桌面台灯勾勒素描本纸页与柔和轮廓",
+    "camera": "close-up, from above",
     "mood": "神圣与坚毅",
-    "promptProse": "She sits curled comfortably on a soft cushion beside the bed holding an open sketchbook gently in both hands before her, cheeks lightly flushed as she turns sideways toward the glowing warmth of her desk lamp. High above, matte cream bedroom walls display neatly pinned color swatches and pale reference postcards under dim ceiling light. Soft folded bedding and tidy bookshelves enclose the warm personal corner with restful depth. Along the lower edge, crisp graphite pages meet a sleek pen tablet resting beside a brushed metal desk lamp base. Cozy golden task lighting contrasts smoothly against cool evening shadows in a candid vertical perspective with shallow depth of field.",
+    "promptProse": "Seen in a close overhead view on a rumpled single bedroom bed glowing in soft lamp light, Izumi lies back beneath her partner with both hands pressed over her deeply flushed cheeks, her tear-bright eyes looking up in shy surrender. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
       "1girl",
-      "solo",
-      "indoors",
+      "1boy",
+      "hetero",
+      "lying",
+      "on back",
+      "hands on face",
+      "teary eyes",
+      "heavy blush",
+      "parted lips",
       "bedroom",
-      "evening",
-      "bedside cushion",
-      "open sketchbook",
-      "graphite drawing",
-      "pen tablet",
-      "desk lamp",
-      "reference notes",
-      "matte wall",
-      "pastel postcards",
-      "curled sitting",
-      "holding sketchbook",
-      "looking away",
-      "flushed cheeks",
-      "creative calm",
-      "warm task light",
-      "cool evening shadow",
+      "messy bed",
+      "warm lighting",
+      "from above",
+      "close-up",
       "shallow depth of field",
-      "cozy studio",
-      "intimate room",
-      "candid framing",
-      "paper texture",
-      "soft glow",
-      "personal space",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She rests curled beside her bed in a cozy creative bedroom, lifting an open sketchbook delicately with both hands while glancing toward her warm desk lamp with softly flushed cheeks. Reference notes and muted postcards decorate the matte upper wall dimly behind her. A sleek drawing tablet and glowing lamp fixture finish the lower margin cleanly. Warm golden task illumination balances soft twilight corners across the cluttered creative bedroom in an intimate vertical portrait with gentle blurred background.",
+    "animaCaption": "Pinned gently back on the rumpled single bed under warm lamplight with her pink-and-white striped camisole pushed up above her bare breasts, she covers her crimson cheeks with both hands and gazes up through happy, flustered tears. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -71,39 +57,13 @@
     ],
     "nsfwProse": "Her pink-and-white striped ribbed cotton camisole is pushed high above her bare breasts while matching lounge shorts remain low on her hips.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "soft matte bedroom wall pinned with neat pastel reference notes",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "open cream sketchbook showing light graphite line art",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "warm articulated desk lamp glowing beside a pen tablet",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

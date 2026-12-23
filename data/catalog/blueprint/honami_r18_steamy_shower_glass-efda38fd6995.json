@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "honami_r18_steamy_shower_glass",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1893,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "honami_r18_steamy_shower_glass",
     "characterId": "ichinose_honami",
-    "title": "一之濑帆波 · 水雾玻璃后的朦胧夜影",
+    "title": "一之濑帆波 · 浴室水雾玻璃后的朦胧痴缠",
     "category": "私密情欲",
     "outfitId": "nsfw_nude",
     "adult": true,
@@ -16,43 +16,35 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tony taka",
     "description": "水汽弥漫的浴室磨砂玻璃门前，湿漉漉的粉金长发贴在白嫩如玉的双肩上。全裸的帆波单手按在泛着水雾的玻璃上，丰满柔润的饱满胸部紧贴着玻璃挤压出诱人弧度，水珠从腰窝滑落，眼波迷离地回眸娇啼——「不要光在外面看……进来……抱抱我嘛……」",
-    "action": "微倚在温热瓷砖壁旁，指尖轻抚凝满水珠的半透玻璃门，低垂目光静看滑落的水痕。",
-    "location": "水汽氤氲的浴室磨砂玻璃移门内",
+    "action": "全裸在水雾弥漫的浴室中手按玻璃，胸部微压，湿发贴身回眸索吻",
+    "location": "水汽氤氲的私人淋浴间玻璃前",
     "timeOfDay": "夜晚",
     "mood": "湿润痴缠",
     "lighting": "浴室顶灯穿透浓厚水雾与水珠折射的光芒",
-    "camera": "竖构图隔着微透水雾平拍，纵向水痕与雾光自然层次分明，柔焦虚化背景瓷砖。",
+    "camera": "cowboy shot, slightly low-angle three-quarter view from behind through frosted shower steam",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "shallow depth of field",
-      "candid framing",
-      "eye level",
-      "leaning on wall",
-      "looking down",
-      "fingertips on glass",
-      "quiet gaze",
-      "calm mood",
-      "serene posture",
-      "steamy bathroom",
-      "frosted glass door",
+      "adult",
+      "nude",
+      "shower",
+      "steam",
+      "wet body",
+      "wet hair",
+      "hand on glass",
+      "large breasts",
+      "pink nipples",
+      "blush",
+      "intimate",
+      "cowboy shot",
       "water droplets",
-      "condensation streaks",
-      "ceramic tile",
-      "aluminum track",
-      "rising mist",
-      "porcelain ledge",
-      "slate floor tile",
-      "warm ceiling glow",
-      "cool glass reflection",
-      "soft mist",
-      "diffused light",
-      "evening quiet",
-      "soft focus",
-      "minimal interior"
+      "looking back",
+      "heavy blush",
+      "overhead lighting",
+      "from behind",
+      "three-quarter view",
+      "slightly low angle",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "sceneTags": [
       "shower",
@@ -70,50 +62,24 @@
       "low_angle",
       "looking_back"
     ],
-    "promptProse": "Leaning gently against the warm ceramic tile wall, she touches the condensation-beaded sliding glass door lightly with her fingertips while lowering her gaze quietly toward the trailing water droplets. Along the upper edge, brushed aluminum door tracks meet soft clouds of warm vapor under recessed ceiling lights. Frosted glass textures soften her outline, dotted with sparkling vertical streaks of condensing moisture. In the lower left gleams a smooth wet porcelain ledge, while the lower right displays pale slate bathroom tiles catching diffused warm light. Warm diffused ceiling glow meets cool misty glass reflections in a vertical candid angle with shallow depth of field.",
+    "promptProse": "Captured from a misty slightly low three-quarter angle from behind inside the steamy shower, adult Honami presses one palm to the fogged glass completely nude with warm droplets tracing her wet hair and voluptuous bare curves, glancing back over her shoulder with flushed, parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She leans softly beside a warm ceramic bathroom wall, brushing her fingertips gently over a steamed sliding glass door while looking down peacefully at rolling droplets. Overhead, brushed aluminum door tracks dissolve into billowing warm mist lit by recessed ceiling lamps. Condensation streaks trace delicate vertical patterns down the frosted pane. A damp porcelain ledge rests in the lower left, balanced by muted slate floor tiles on the lower right. Warm steam glow contrasts with cool glass reflections in a vertical candid composition.",
+    "animaCaption": "Seen from a steamy slightly low three-quarter angle from behind inside the shower, adult Honami stands completely nude with water beads glistening down her wet skin, large bare breasts, and pink nipples as she presses one palm against frosted glass. She looks back over her wet shoulder with a deep blush and yearning lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "pussy"
     ],
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "Brushed aluminum sliding door track wrapped in warm mist",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "Smooth damp porcelain corner ledge catching soft light",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "Pale slate bathroom tiles reflecting diffused warm vapor",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "nsfwProse": "",
+    "compositionIntent": "single"
   }
 }

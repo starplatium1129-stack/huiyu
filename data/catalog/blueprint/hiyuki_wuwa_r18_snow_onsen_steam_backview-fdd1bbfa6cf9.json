@@ -1,28 +1,28 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_r18_snow_onsen_steam_backview",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19160,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "hiyuki_wuwa_r18_snow_onsen_steam_backview",
     "characterId": "hiyuki_wuwa",
-    "title": "绯雪 · 飞雪露天温泉的雾气侧影",
+    "title": "绯雪 · 飞雪露天温泉雾气中的赤裸回眸",
     "category": "水光湿身",
-    "action": "安静坐在被温水浸润的平坦岩泉石阶上，一手轻搭微温石面，侧首望向雪雾中的竹林石灯笼。",
-    "location": "白雪覆石、竹影灯笼暖光穿透热雾的露天雪见温泉",
+    "action": "在飘雪与暖雾交织的露天岩泉池边赤身坐于温石之上，湿润霜白长发披贴裸背回眸温柔凝望",
+    "location": "白雪覆石、竹影灯笼暖光穿透热雾的私密露天雪见温泉",
     "timeOfDay": "夜晚",
-    "lighting": "石灯笼暖橘火光穿透浓厚白色水雾，与冷冽雪夜蓝灰暗部构成极致冷暖交融",
-    "camera": "竖构图微俯拍，上方雪竹垂影与下方雾气水面上下呼应，浅景深营造氤氲氛围。",
-    "mood": "清冷、静美、雾气氤氲",
+    "lighting": "木格灯笼琥珀暖光与冷蓝夜雪穿透温润白雾，在湿滑雪肌与细密水珠间勾勒珍珠般通透高光",
+    "camera": "medium shot, over-shoulder back view turning toward camera, steamy dreamy snow depth of field",
+    "mood": "冰霜消融于热泉之中的极境唯美、毫无防备的温柔凝视",
     "adult": true,
     "sampleRating": "R18",
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
-    "description": "飘雪与暖雾交织的露天岩泉池边，她静坐于温润池石之上，长发微湿侧首凝望竹影间的暖灯。",
+    "description": "冬夜细雪静静落入氤氲着浓密白雾的露天岩泉，池畔竹灯笼透出融融暖光。卸下全部礼装的绯雪赤身坐在温热平滑的泉边青石上，未束起的湿润霜白长发柔顺贴在泛红雪白的裸背与香肩间，颈间唯余那枚冰蓝宝石吊坠映着水光。细密水珠沿背脊与腰线缓缓滑落，察觉你走近的她回过眸来，清冷眉眼彻底化作一池温柔春水——「泉水很暖……别站在风雪里了，下来吧。」",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,36 +37,23 @@
       "r18"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
+      "secluded open-air snowy japanese rock onsen at night",
+      "gentle falling snowflakes",
+      "warm glowing wooden bamboo lantern",
+      "soft rising hot spring steam",
+      "sitting on smooth wet hot spring rock edge",
+      "looking back over bare shoulder",
+      "looking at viewer",
+      "wet long silver-white hair clinging softly to bare back",
+      "glistening water droplets on warm flushed skin",
+      "soft tender blush",
+      "gentle melting crimson eyes",
+      "warm lantern glow and cool snowy night contrast",
+      "medium shot",
+      "dreamy shallow depth of field",
       "shallow depth of field",
-      "candid framing",
-      "slightly high angle",
-      "sitting on rock",
-      "profile view",
-      "looking away",
-      "hand on stone",
-      "calm expression",
-      "relaxed posture",
-      "outdoor hot spring",
-      "rising steam",
-      "falling snow",
-      "bamboo grove",
-      "winter night",
-      "stone lantern",
-      "granite boulder",
-      "rippling water",
-      "mineral pool",
-      "snow-dusted rock",
-      "warm lantern glow",
-      "cool winter blue",
-      "serene mood",
-      "misty atmosphere",
-      "soft contrast",
-      "nighttime calm"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "clothes",
@@ -74,8 +61,8 @@
       "katana",
       "high ponytail"
     ],
-    "promptProse": "Seated peacefully on a flat wet boulder step along the warm mineral pool, she rests one hand lightly against the smooth stone surface while turning her head in profile toward the misty bamboo grove. High overhead, snow-dusted bamboo fronds arch beneath a deep navy winter night sky. Thick ribbons of rising thermal steam soften the dark cedar privacy fence and drifting flakes of snow behind her. Along the lower left, a weathered granite stone lantern glows with warm candlefire, while the lower right frames smooth snow-capped river stones beside rippling hot water. Warm golden lantern light cuts softly through cool icy steam in a vertical candid angle with shallow depth of field.",
-    "animaCaption": "She rests calmly on a flat wet rock step at the edge of a steaming outdoor hot spring, placing one hand gently on the warm stone while turning her head toward the snowy bamboo grove. Above her, snow-laden bamboo stalks bend beneath a quiet midnight sky. Rising thermal mist wraps the dark wooden enclosure and falling snowflakes in soft haze. A glowing granite stone lantern anchors the lower left, opposite smooth snow-dusted boulders on the lower right. Warm amber candlelight meets cool winter mist in a vertical candid frame.",
+    "promptProse": "Composed as an ethereal, luminous medium shot beside a secluded snowy open-air rock onsen at night, Hiyuki sits gracefully on the smooth steaming pool edge looking back over her bare shoulder toward the viewer, her wet unbound silver-white hair clinging softly against her warm flushed back as gentle steam and falling snowflakes catch amber lantern light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "In a dreamy snowy open-air onsen medium shot filled with glowing steam, she sits completely nude on the wet rock edge looking back over her bare shoulder with wet long silver-white hair, glistening water droplets, and a tender flushed gaze. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "completely nude",
       "nude",
@@ -92,37 +79,28 @@
     "nsfwProse": "Completely unclothed along the steaming rock edge of the snowy open-air hot spring, wearing only her slender blue teardrop gem necklace, her bare back, bare shoulders, side breast curve, and bare hips glisten with fine water droplets amid translucent rising steam.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "Snow-dusted bamboo fronds against a midnight winter sky",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
+          0.72,
+          0.17
         ]
       },
       {
         "caption": "Weathered granite stone lantern glowing with warm light",
         "bbox": [
+          0.06,
           0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "Smooth snow-capped river boulder beside rippling water",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.99
         ]
       }
     ]

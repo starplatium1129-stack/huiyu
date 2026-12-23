@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_r18_cabin_robe",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 532,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "端坐在柔软床边微微低头，一手平托手腕，一手轻划发光的便携诊断平板核查监测数值。",
+    "action": "坐在床边，持诊断平板检查手腕。",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "Intimate close-angle three-quarter framing centered on her calm profile and glowing tablet screen inside the warmly shadowed cabin.",
+    "camera": "three quarter view, medium shot",
     "category": "成人",
     "characterId": "kaltsit_arknights",
     "description": "成年凯尔希坐在私人舱室床边，黑色长袍松开，一手拿诊断平板，另一手检查手腕；闭合的舱门上落着抽象的 Mon3tr 轮廓影。",
     "id": "kaltsit_arknights_r18_cabin_robe",
     "kreaStyleHint": "",
     "lighting": "暖阅读灯从左上照到腕带与丝袍，圆舷窗给舱门上抽象的影子一点冷光",
-    "location": "深夜柔和壁灯亮起的罗德岛私人舱室床沿",
+    "location": "罗德岛私人舱室床边",
     "mood": "高贵清冷与私密",
     "negativeTokens": [],
     "nsfwProse": "Her loosely belted black silk cabin robe parts open down the front to bare her breasts and pale legs as she sits barefoot at the bed edge.",
@@ -31,37 +31,26 @@
       "barefoot"
     ],
     "outfitId": "black_cabin_robe",
-    "promptProse": "Seated calmly along the cushioned side of a narrow berth inside a quiet shipboard cabin at midnight, she holds a sleek glowing diagnostic tablet angled slightly toward her lap. One slender hand steadies her raised wrist while her thumb glides lightly across crisp teal telemetry graphs flashing faint biometric readouts. Cool digital light illuminates the delicate edge of her cheek, silver-green locks, and focused downward gaze. Behind her, a warm recessed headboard lamp washes honey-colored gradients across pale matte wall paneling, a neatly tucked charcoal pillow, and a small glass water carafe on the ledge. Soft silence surrounds the tidy sanctuary as she completes one final quiet check before rest.",
+    "promptProse": "Kal'tsit sits upright at the corner of her Rhodes Island cabin bed in her loosely belted black silk robe with its front open. The diagnostic tablet rests against the mattress beside her. With her left forearm supported across her lap, she turns the wrist so she can press the sensor clasp with the fingers of her right hand. A warm reading lamp lights the edge of her hair and the silver band. Beyond her, cold light from the round porthole defines an abstract Mon3tr shadow over the shut slate-gray cabin door. Frame her from an oblique angle across the bed, including her full face and the hands at her lap. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "private ship cabin",
-      "midnight",
-      "seated on bed edge",
-      "diagnostic tablet",
-      "teal screen glow",
-      "checking wrist",
-      "biometric charts",
-      "feline ears",
-      "silver-green hair",
-      "downward gaze",
-      "focused expression",
-      "headboard lamp",
-      "warm amber glow",
-      "cool digital light",
-      "pale wall panels",
-      "charcoal pillow",
-      "water carafe",
-      "minimalist berth",
-      "quiet solitude",
-      "intimate close-angle",
-      "three-quarter framing",
-      "soft shadows",
+      "sitting",
+      "on bed",
+      "holding own wrist",
+      "smartwatch",
+      "looking at hand",
+      "tablet pc",
+      "lamp",
+      "porthole",
+      "door",
+      "shadow",
+      "night",
+      "three quarter view",
+      "medium shot",
       "shallow depth of field",
-      "warm cool contrast",
-      "clean lines",
-      "late night calm",
-      "anime illustration"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "private_cabin",
@@ -76,42 +65,25 @@
     ],
     "timeOfDay": "深夜",
     "title": "凯尔希 · 舱室灯下的腕部复查",
-    "animaCaption": "Seated on the edge of a quiet shipboard cabin bed at midnight, she tilts a glowing diagnostic tablet close to inspect faint teal biometric charts. One hand rests steadily along her wrist as her thumb swipes across fine illuminated metrics. Screen glow softly lights her cheek, feline ears, and lowered attentive eyes. Behind her, a recessed warm headboard lamp bathes pale wall panels, neatly folded pillows, and a small water carafe in gentle amber light. Close-angle three-quarter framing captures calm nocturnal solitude.",
+    "animaCaption": "Seated barefoot at the cabin bed edge with her black silk robe parted open across her bare chest, Kal'tsit lifts her wrist from her lap and presses the silver sensor clasp with two fingertips. Warm reading lamplight illuminates her face and the tablet beside her while cold porthole light casts an abstract Mon3tr shadow over the shut door. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.88,
-      0.7
+      0.06,
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "diagnostic tablet",
-        "bbox": [
-          0.57,
-          0.01,
-          0.97,
-          0.28
-        ]
-      },
-      {
-        "caption": "water carafe",
-        "bbox": [
-          0.57,
-          0.72,
-          0.97,
-          0.99
-        ]
-      },
-      {
         "caption": "headboard lamp",
         "bbox": [
-          0.16,
+          0.06,
           0.01,
-          0.55,
-          0.28
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": []
   }
 }

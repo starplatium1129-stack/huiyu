@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "viviana_r18_marble_bath_candle_creampie",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 691,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "安静斜靠在大理石池边，一手轻搭温润石沿，侧眸带着温柔微笑望向飘散的花瓣与烛影。",
+    "action": "斜靠大理石池边白衬衫湿透贴肉大胸毕露，单腿浮水，单手在水下深层自抚，金鹿角滴水娇喘",
     "adult": true,
     "adultArtistHint": "@reDrop",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖幅居中构图，上方蒸腾雾气与底部玫瑰水面呼应，浅景深虚化背景。",
+    "camera": "from side, medium shot",
     "category": "深层欢愉",
     "characterId": "viviana_arknights",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "viviana_r18_marble_bath_candle_creampie",
     "kreaStyleHint": "r18_passionate_love",
     "lighting": "温泉池边成排雕花烛台洒在蒸腾水汽、水面波光与光滑湿透雪肌上的梦幻光晕",
-    "location": "散落玫瑰花瓣的深夜大理石温泉浴池中",
+    "location": "大理石温泉浴池内散落玫瑰花瓣的温水中",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Soaking in the rose-strewn bath wearing only a completely soaked see-through white silk shirt with no bra beneath, her bare breasts and pink nipples show vividly through the clinging wet fabric as she masturbates underwater.",
@@ -35,40 +35,27 @@
       "masturbation"
     ],
     "outfitId": "white_bath_shirt",
-    "promptProse": "She leans calmly sideways against the rounded edge of a warm marble soaking bath, resting her left arm smoothly along the coping while her gentle off-camera gaze follows pale petals drifting past her. High overhead, delicate wisps of warm steam drift quietly beneath arched cream stone walls brushed with amber glow. Lower left features a graceful cluster of soft pink rose petals floating undisturbed across calm dark water. Lower right displays a squat ivory pillar candle burning steadily atop a dry stepped marble pool corner. Warm golden candlelight contrasts cleanly with cool slate-blue steam shadows in vertical candid framing with a shallow depth of field.",
+    "promptProse": "Reclining sideways against the submerged marble steps of a steamy bath scattered with crimson rose petals, Viviana wears only a pearl-buttoned white silk shirt soaked transparent against her full breasts and nipples. Lifting one slender bare leg slightly above the warm water, she reaches beneath the rippling surface with one hand to touch herself slowly, glistening water droplets clinging to her golden antlers as tearful breaths escape her lips. Rows of carved poolside candelabras cast warm shimmering gold through the rising steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning",
-      "marble pool",
-      "arm on edge",
-      "gentle smile",
-      "looking away",
-      "off-camera gaze",
-      "late night",
-      "indoor bath",
-      "steam",
-      "arched ceiling",
+      "reclining",
+      "leg up",
+      "bath",
+      "partially submerged",
       "rose petals",
-      "floating petals",
-      "pillar candle",
-      "stone ledge",
-      "calm water",
-      "elegant",
-      "tranquil",
-      "warm candlelight",
-      "cool misty shadow",
-      "warm cool contrast",
-      "soft focus",
-      "serene",
-      "candid",
+      "water",
+      "ripples",
+      "steam",
+      "marble",
+      "candlelight",
+      "teary eyes",
+      "heavy blush",
+      "from side",
+      "medium shot",
       "shallow depth of field",
-      "depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "hot_springs",
@@ -86,43 +73,15 @@
       "water_droplets"
     ],
     "timeOfDay": "深夜",
-    "title": "薇薇安娜 · 玫瑰温汤的深夜幽光",
-    "animaCaption": "She rests serenely against the smooth edge of a warm marble soaking pool scattered with drifting petals, draping one arm comfortably along the curved stone while gazing gently sideways into the quiet mist. Arched pale stone walls glow dimly overhead. Below on the left, pink rose petals float peacefully on still water beside a lit ivory pillar candle resting on the dry marble ledge to the right. Soft amber flame light balances cool hazy shadows. Vertical candid framing with shallow depth of field and blurred background.",
+    "title": "薇薇安娜 · 大理石玫瑰温汤白衬衫湿透贴肉与水下波光私密探索",
+    "animaCaption": "Reclining along the submerged marble bath steps scattered with rose petals in a clinging see-through wet white shirt, Viviana raises one leg and reaches underwater to masturbate. Flickering poolside candlelight warms the steam, her wet antlers, and her tearful blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "soft steam glowing beneath arched pale marble ceiling",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "cluster of pale pink rose petals floating in still water",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "short pillar candle burning safely on a stone ledge",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

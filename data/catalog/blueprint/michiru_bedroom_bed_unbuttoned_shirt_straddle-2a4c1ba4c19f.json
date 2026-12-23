@@ -1,61 +1,45 @@
 {
   "kind": "blueprint",
   "id": "michiru_bedroom_bed_unbuttoned_shirt_straddle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2319,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "michiru_bedroom_bed_unbuttoned_shirt_straddle",
     "characterId": "hyoudou_michiru",
     "outfitId": "oversized_boyfriend_white_shirt",
-    "title": "冰堂美智留 · 柔光卧室的深夜凝望",
+    "title": "冰堂美智留 · 卧室床榻上的白衬衫强势跨坐",
     "category": "私密温存",
     "description": "昏暗的同居卧室内，白衬衫纽扣完全敞开，露出健美诱人的修长玉体。美智留帅气而霸道地跨坐在你腰间，修长双腿紧紧钳住，俯下身咬住你的下唇，在粗重而炽热的呼吸中彻底沉沦。",
-    "recommendedSize": "1536x960",
-    "location": "暖暗柔和的深夜卧室",
-    "action": "侧倚靠在柔软床头软垫上安坐，单手轻抚发梢，神色慵懒偏望台灯微光",
+    "recommendedSize": "832x1216",
+    "location": "warm dim bedroom with disheveled white duvet",
+    "action": "美智留帅气而霸道地跨坐在你腰间，修长双腿紧紧钳住，俯下身咬住你的下唇",
     "timeOfDay": "night",
     "lighting": "dim bedside table lamp casting warm sensual shadows on bare curves",
-    "camera": "横向广角室内景，人物居右倚坐侧望，左侧床头暖灯与整洁墙面留出景深",
+    "camera": "close-up, eye level",
     "mood": "柔媚诱人",
-    "promptProse": "She leans comfortably back seated against the plush upholstered headboard pillows, resting one relaxed wrist effortlessly atop her folded knee while smoothing loose strands of dark hair and glancing coolly aside toward the dim lamp. Crisp matte cotton sheets hold gentle shadowed creases bathed in soft amber twilight pools. Smooth dark plaster walls frame the quiet minimalist room away from outside city noise. Cool midnight blue light slips softly around the edge of heavy pulled linen window drapes. Warm amber lamp light contrasts cleanly against cool midnight window tones in candid wide framing with shallow depth of field.",
+    "promptProse": "In a dimly lit shared bedroom, Michiru sits boldly astride her partner's waist on the tangled sheets and leans down to catch his lower lip in an intense kiss. Warm glow from the desk lamp traces her flushed cheeks and bare shoulders. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "dim bedroom",
-      "leaning back",
-      "seated",
-      "headboard cushion",
-      "brushing hair",
-      "bedside lamp",
-      "dark window",
-      "linen drapes",
-      "calm confidence",
-      "looking aside",
-      "soft creases",
-      "minimalist room",
-      "warm amber light",
-      "night stillness",
       "1girl",
-      "solo",
-      "blurred background",
-      "photo background",
+      "1boy",
+      "hetero",
+      "straddling",
+      "kissing",
+      "leaning forward",
+      "bedroom",
+      "messy bed",
+      "heavy blush",
+      "sweat",
+      "desk lamp",
+      "warm lighting",
+      "close-up",
       "shallow depth of field",
-      "cinematic lighting",
-      "natural pose",
-      "looking away",
-      "sideways gaze",
-      "candid wide shot",
-      "warm and cool contrast",
-      "environmental storytelling",
-      "fine texture",
-      "atmospheric perspective",
-      "soft bokeh",
-      "detailed background",
-      "wide angle",
-      "horizontal framing"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "A relaxed woman leans back comfortably seated against plush headboard cushions in a quiet dimmed bedroom, resting one wrist lightly on her bent knee while brushing her dark hair and looking sideways toward the lamp. A glowing cream bedside lamp and tall dark window frame the left half of the wide horizontal composition. Cool deep blue night light filters softly past heavy drapes onto neat shadowed wall textures. Warm golden lamp radiance balances cool quiet evening tones with soft shallow depth of field.",
+    "animaCaption": "Straddling her partner's waist across the rumpled bed in a wide-open white collared shirt with nothing underneath, she pins his thighs between her legs and leans down to bite and kiss his lower lip under the warm bedside lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -73,39 +57,13 @@
     ],
     "nsfwProse": "Her oversized white boyfriend shirt hangs completely unbuttoned off her shoulders with no bra beneath, exposing her cleavage and bare thighs as she straddles him.",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "pleated cream bedside table lamp casting warm diffused evening radiance",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "textured pale charcoal wall holding a neat minimalist framed sketch",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "tall dark window pane catching faint distant cool indigo night glow",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

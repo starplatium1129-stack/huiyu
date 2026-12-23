@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_high_heels_bondage",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 890,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "安静坐在黑色皮质扶手椅中，双手轻搭在扶手边缘，视线垂向侧方桌面微亮的金属台灯",
+    "action": "坐在皮质扶手椅上，双手搭在扶手，穿红底黑色高跟鞋抬眼凝视",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "竖屏略高斜拍抓拍，哑光灰墙与金属台灯营造冷峻层次",
+    "camera": "medium shot, dramatic light",
     "category": "成人私密",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜幽暗的私人房间内，她端坐在深色皮质扶手椅上，双手轻搭扶手，侧眸望向地面投射的微光。",
+    "description": "秘密控制室的皮质扶手椅上，莉音脚踩纤细的黑色红底高跟鞋，双手轻轻搭在扶手上。她扬起动人而傲慢的下颌，红瞳直勾勾地锁住你的视线——「在这个封闭的房间里，权力的天平完全倾斜到了你的手上……来吧，老师，让我看看你会如何行使你的特权。」",
     "id": "tsukatsuki_rio_high_heels_bondage",
     "kreaStyleHint": "",
-    "lighting": "极简暖白侧光自低处洒开，深灰墙面与地面保留大面积利落阴影",
-    "location": "极简现代私密房间，哑光深灰墙面、皮质扶手椅与隐约的落地百叶窗",
-    "mood": "冷峻、克制、深邃、静谧",
+    "lighting": "顶部暖灯",
+    "location": "秘密房间",
+    "mood": "傲慢受缚",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,40 +29,27 @@
       "pussy"
     ],
     "outfitId": "black_red_sole_heels",
-    "promptProse": "She sits composedly centered inside the sleek black leather armchair, resting both hands lightly along the curved matte armrests while lowering her calm gaze toward a softly gleaming metallic desk lamp. Overhead, deep matte charcoal walls rise seamlessly beneath recessed linear ceiling slots glowing subtly cool gray. Pale silver hints filter sharply behind barely parted dark vertical blinds hidden inside shadowed corners. Beneath the chrome chair legs, smooth dark slate flooring mirrors crisp slender halos of pale tungsten light spilling quietly off the low desk edge. Cool slate minimalism contrasts hushed muted metallic amber in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Rio sits upright in the leather armchair, both hands on its armrests and black red-soled heels on the floor, meeting the viewer’s gaze in warm overhead light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
+      "red soles",
+      "adult",
       "1girl",
       "solo",
-      "vertical composition",
-      "minimalist room",
-      "private room",
-      "night",
+      "nude",
+      "black high heels",
       "sitting",
-      "leather armchair",
+      "armchair",
+      "smirk",
+      "lamplight",
       "hands on armrests",
-      "looking down",
-      "looking away",
-      "composed",
-      "calm expression",
-      "charcoal wall",
-      "vertical blinds",
-      "metal desk lamp",
-      "chrome legs",
-      "slate floor",
-      "recessed light",
-      "cool gray tint",
-      "amber accent",
-      "sleek",
-      "restrained",
-      "modern",
-      "moody",
-      "candid",
+      "looking at viewer",
+      "overhead light",
+      "medium shot",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "room",
@@ -72,42 +59,15 @@
       "intimate"
     ],
     "timeOfDay": "深夜",
-    "title": "调月莉音 · 密室皮椅的冷寂沉思",
-    "animaCaption": "She sits upright inside a sleek dark leather armchair, fingers poised calmly along the smooth armrests while directing her steady gaze downward toward a dim metallic lamp. Matte charcoal architectural walls ascend cleanly behind subtle silver blinds overhead. Smooth slate floor slabs reflect crisp pale shadows framing chrome chair legs cleanly below. Cool restrained lighting defines this minimalist moody vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
+    "title": "调月莉音 · 高跟鞋与红瞳凝视",
+    "animaCaption": "Both hands rest on the armrests and both red-soled heels stay on the floor. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "matte charcoal wall meeting subtle recessed linear ceiling glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "chrome armchair base anchored cleanly over smooth slate tiles",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low metallic desk edge catching soft pale amber reflections",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

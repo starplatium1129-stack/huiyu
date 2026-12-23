@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "mako_r18_engawa_cowgirl_straddle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1143,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "安稳跪坐在柔软圆形草编坐垫上挺直上身，双手平稳轻撑身侧干燥木板边缘，微偏头望向庭前竹影",
+    "action": "独自跨坐缘侧坐垫，一手撑木边，另一手留在身下",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖构图平视略偏侧，屋内透出的暖黄纸门光映衬清冷夜风，浅景深自然",
+    "camera": "from below, cowboy shot",
     "category": "深层欢愉",
     "characterId": "hitachi_mako",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "mako_r18_engawa_cowgirl_straddle",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "庭院月光与檐角纸灯笼透出的暖金光晕勾勒出汗湿胴体",
-    "location": "庭院虫鸣轻响的夜间木质回廊缘侧",
+    "location": "庭院木质走廊夜间私密处",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her black sleeveless ninja top is unfastened to bare her breasts and nipples, while her pleated wrap skirt and black bike shorts are shifted aside as she fingers herself astride the cushion.",
@@ -35,40 +35,26 @@
       "fingering"
     ],
     "outfitId": "ninja_suit",
-    "promptProse": "She kneels poised upon a round woven floor cushion along the wooden veranda, bracing both hands gently against the smooth dark floorboards while turning her calm gaze sideways toward gently swaying garden bamboo. Overhead, deep weathered cedar eaves frame a quiet slice of cool midnight indigo sky above the courtyard. Soft glowing amber light spills gently out from behind translucent interior shoji screen panels. Down below, narrow polished timber veranda planks meet neat stepped stone garden edging in dim shadow. Warm indoor paper-screen radiance contrasts cleanly with cool blue midnight garden air in peaceful vertical framing with shallow depth of field.",
+    "promptProse": "Straddling a flat floor cushion along the quiet wooden garden veranda at night, Mako has unclasped her sleeveless black ninja top to expose her bare breasts while shifting her wrap skirt and bike shorts aside. Bracing one hand firmly on the timber veranda edge, she reaches between her parted legs with her other hand to finger herself, cheeks darkly flushed beneath the eaves. Cool garden moonlight mixes with the warm golden glow of a hanging paper lantern. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "blurred background",
-      "photo background",
-      "vertical composition",
-      "1girl",
-      "solo",
-      "kneeling",
+      "straddling",
+      "cushion",
+      "heavy blush",
+      "parted lips",
       "veranda",
-      "night garden",
-      "woven cushion",
-      "summer breeze",
-      "off-camera gaze",
-      "calm expression",
-      "warm shoji glow",
-      "cool indigo night",
-      "outdoor",
-      "quiet mood",
+      "wooden floor",
+      "paper lantern",
+      "garden",
+      "moonlight",
+      "warm lighting",
+      "night",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "natural posture",
-      "candid photography",
-      "soft bokeh",
-      "realistic texture",
-      "natural lighting",
-      "subtle film grain",
-      "balanced framing",
-      "depth layering",
-      "organic shadows",
-      "rich atmosphere",
-      "cinematic tones",
-      "crisp focus",
-      "gentle contrast"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl_position",
@@ -80,41 +66,23 @@
       "ninja_clothes"
     ],
     "timeOfDay": "深夜",
-    "title": "常陆茉子 · 缘侧夜风里的静坐乘凉",
-    "animaCaption": "On a quiet wooden veranda during a cool summer night, she kneels gracefully on a round woven cushion, resting both hands lightly beside her on the smooth wood planks while gazing out toward swaying dark bamboo shadows. Aged timber eaves span cleanly across the upper edge. Below, a small matte ceramic windchime dish rests on the left beside a glowing paper lantern base on the right. Warm amber shoji light contrasts with cool indigo night air in candid vertical framing with shallow depth of field.",
+    "title": "常陆茉子 · 缘侧夜风跨坐骑乘与主动轻晃",
+    "animaCaption": "Straddling the veranda cushion with her sleeveless ninja top opened over her bare breasts, Mako grips the wooden floor edge with one hand while fingering herself beneath her pulled-aside skirt and bike shorts. Garden moonlight and warm eaves lantern light illuminate her heavy blush. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "deep weathered cedar roof eaves against midnight sky",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "small matte ceramic mosquito coil holder resting flat",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
         "caption": "low wooden lantern base glowing warm amber light",
         "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
     ]

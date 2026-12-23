@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_r18_b7_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1626,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kasugano_sora_r18_b7_04",
-    "title": "春日野穹 · 深夜玄关隔门的寂寥独处",
+    "title": "春日野穹 · 禁忌门扉榻榻米上的绝望独奏",
     "category": "私密自持",
     "characterId": "kasugano_sora",
-    "description": "深夜的老宅玄关榻榻米边，她蜷坐于微凉的门扉阴影下，低头望着散落在草席边缘的浅色发饰与月光。",
-    "location": "老宅玄关隔门旁的榻榻米边缘",
-    "action": "屈膝蜷坐在玄关木框旁的草席上，单手轻靠门棂，目光落在地面长长倾斜的纸门影子上",
+    "description": "所有禁忌打破后的执迷之夜。穹完全赤裸地仰躺在玄关铺就的草席上，银白长发披散如雪。双手毫无节制地在泥泞泛滥的私处疯狂抽动，泪水打湿了脸颊，流露出对世俗伦理的绝对背叛与献身——「悠……穹的身体……已经彻底变成悠的形状了……哈啊……」",
+    "location": "老宅玄关隔门·深夜",
+    "action": "仰卧玄关草席全裸自抚抽送，银发如雪散落，双腿大开失神高潮痛哭",
     "timeOfDay": "night",
-    "lighting": "走廊微弱的琥珀壁灯从门缝透入，与院外冷白月色在草席上切出狭长明暗带",
-    "camera": "低角度斜向竖屏抓拍，突出空旷寂静的空间感，浅景深",
-    "mood": "孤寂清冷、深沉静谧",
+    "lighting": "silver_moonlight",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,42 +30,25 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "She curls quietly with knees drawn close beside the sliding door frame, bracing one palm against the wooden lattice while watching long shadows slanted across the floor. Overhead, high dark timber lintels frame tall frosted paper panels tinted cool silver by faint hallway light. Along the right edge, clean vertical lattice slats recede beside a narrow plaster alcove wall casting sharp stripes. Across the lower floor, crisp woven tatami seams intersect pale angled shadows cast by the screen grid. Cool slate midnight light meets a dim amber hall glow in a quiet vertical angle with shallow depth of field.",
+    "promptProse": "Adult Sora lies on the tatami by the sliding door, fingering herself and calling her brother’s name in the moonlight. Her loose white hair spreads across the mat. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "hugging knees",
-      "leaning",
-      "looking down",
-      "japanese room",
-      "shoji",
-      "sliding door",
-      "wooden lattice",
+      "nude",
+      "masturbation",
+      "fingering",
+      "on back",
+      "spread legs",
       "tatami",
-      "entryway",
-      "shadows",
-      "long shadows",
-      "night",
-      "late night",
-      "solitude",
-      "quiet",
-      "minimalist",
-      "traditional",
-      "plaster wall",
+      "shoji",
       "moonlight",
-      "dim lighting",
-      "cool shadows",
-      "warm glow",
+      "adult",
+      "lying on back",
+      "loose hair",
       "shallow depth of field",
-      "indoor",
-      "candid",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -91,50 +74,24 @@
       "hair down"
     ],
     "identityProseOverride": "Sora Kasugano from Yosuga no Sora, with long loose white hair, antenna-like hair strands and grey eyes.",
-    "animaCaption": "She huddles calmly beside the wooden screen frame, leaning lightly against the lattice as her gaze traces shadows on the floor. Tall translucent paper panels stretch upward beneath dark timber framing overhead. On the right, narrow vertical slats guide depth along a hushed plaster wall, while long diagonal light bands cut across the woven tatami floor below. Cool silver moonlight blends with faint amber warmth in a restrained vertical capture with shallow depth of field.",
+    "animaCaption": "Lying on her back with her legs parted, her loose hair spreads across the tatami beside the sliding door. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "tall dark timber lintel crowning luminous translucent paper panels",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
         "caption": "vertical wooden shoji lattice grid beside a dim plaster wall",
         "bbox": [
-          0.21,
+          0.06,
+          0.01,
           0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "empty shaded wooden threshold strip along the sliding track",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "diagonal screen shadows stretched across woven tatami floor",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

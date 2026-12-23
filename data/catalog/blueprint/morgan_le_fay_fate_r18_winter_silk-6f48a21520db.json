@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_r18_winter_silk",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 198,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
     "sampleRating": "R15",
     "id": "morgan_le_fay_fate_r18_winter_silk",
-    "title": "摩根 · 冬宫暖阁的雪光私享",
+    "title": "摩根 · 冬之王座阳光殿堂露背私享",
     "category": "成人",
     "characterId": "morgan_le_fay_fate",
     "description": "晴空天光倾泻的王座殿堂内，摩根身着细肩带露背黑缎礼服，裙缘带着窄窄的深蓝滚边，王冠置于王座扶手旁，明亮高光勾勒出她无瑕的美背脊线、优美侧乳与傲人腰臀轮廓，独占威严而深情。",
-    "location": "阳光洒满的冬宫雪景暖阁",
-    "action": "优雅倚坐在雕花冰晶王座边沿，一手轻扶温润扶手，侧首静望高大拱窗外纷飞素雪与澄澈冬阳。",
+    "location": "冬宫雪景暖阁",
+    "action": "王座殿堂日光下展露露背礼服与侧乳",
     "timeOfDay": "白天",
     "lighting": "落地窗纯净雪光与室内明亮暖光",
-    "camera": "竖构图微低仰角对称斜拍，金色室内暖光映衬窗外素雪",
+    "camera": "intimate medium shot, bright palace daylight rim lighting",
     "mood": "威严独占",
     "sceneTags": [
       "throne_room",
@@ -32,40 +32,30 @@
       "daylight",
       "rim_lighting"
     ],
-    "promptProse": "She perches gracefully along the edge of a carved pale crystal throne inside the sunlit winter conservatory, resting one hand gently upon the smooth armrest while turning her face serenely toward swirling snow and clear winter sunbeams outside the arched glass. High above, sweeping gilded iron ribs arch cleanly across soaring glass conservatory domes sparkling softly with drifting white flakes. Along the left side, carved frosted stone urns hold slender white winter blooms resting calmly beneath cool blue glass reflections. To the right flank, thick snow-dusted evergreen boughs lean softly past glowing pale panes into warm golden sunlit dust. Beneath her, inlaid pale alabaster tiles shimmer gently beneath crisp diagonal rays, captured from a slightly low vertical candid perspective with shallow depth of field.",
+    "promptProse": "Adult Morgan steadies the crown on the throne arm with one hand and lowers a side strap with the other, turning back in her silk gown. Snow-bright daylight from the tall windows rims her back and gown while warm hall light fills the throne recess. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "seated sideways",
-      "carved crystal throne",
-      "hand on armrest",
-      "looking out window",
-      "serene regal gaze",
-      "winter conservatory",
-      "gilded iron arches",
-      "soaring glass dome",
-      "falling white snow",
-      "winter sunbeams",
-      "frosted stone urn",
-      "white winter blooms",
-      "snow dusted pine",
-      "inlaid alabaster tiles",
-      "golden indoor rays",
-      "cool frosty blue",
-      "majestic quiet mood",
-      "sparkling atmosphere",
-      "vertical composition",
-      "slightly low angle",
-      "candid framing",
+      "adult Morgan",
+      "backless dress",
+      "strap slip",
+      "sideboob",
+      "looking back",
+      "crown",
+      "throne",
+      "winter light",
+      "black dress",
+      "blue piping",
+      "adult",
+      "holding crown",
+      "lowering strap",
+      "window light",
+      "warm fill light",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "natural winter sun",
-      "soft snowfall bokeh",
-      "refined palace",
-      "elegant calm"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "black_backless_gown",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -74,50 +64,24 @@
     "coverageTags": [
       "intimate"
     ],
-    "animaCaption": "Seated with quiet poise on the sculpted crystal throne inside a luminous winter conservatory, she rests one hand on the smooth armrest while gazing out toward swirling snow outside. Soaring gilded conservatory glass arches span the upper frame beneath drifting snowflakes. White winter blooms sit on the left opposite snow-dusted pine branches outside the right panes. Warm golden sunbeams contrast crisply with cool frosty blue air in a slightly low vertical candid shot with soft misty shadows and shallow depth of field.",
+    "animaCaption": "One hand steadies the crown on the throne arm while the other lowers a strap. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.28,
+      0.06,
       0.18,
-      0.92,
-      0.84
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "soaring gilded glass conservatory arch framing falling snow",
         "bbox": [
+          0.06,
           0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "frosted carved stone urn holding pale white winter blooms",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
+          0.72,
           0.17
         ]
-      },
-      {
-        "caption": "snow dusted evergreen pine branch visible outside tall glass",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "inlaid pale alabaster conservatory floor reflecting warm sunbeams",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

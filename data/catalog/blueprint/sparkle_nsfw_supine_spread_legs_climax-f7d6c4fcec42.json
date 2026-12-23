@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "sparkle_nsfw_supine_spread_legs_climax",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1055,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "sparkle_nsfw_supine_spread_legs_climax",
-    "title": "花火 · 丝绸卧榻的绯红微醺",
+    "title": "花火 · 丝绸卧榻的双腿大开高潮失神",
     "category": "私密温存",
     "characterId": "sparkle_hsr",
     "description": "深红丝绸被单上，花火全裸仰卧其中。两条修长娇嫩的双腿被高高曲起大大分开，娇嫩粉软的密处完全向你敞开，晶莹爱液顺着大腿根部滴落。小恶魔平日里所有的戏虐与游刃有余在此刻彻底粉碎，双手十指紧紧抓皱身侧的床单，雪白小腹随呼吸剧烈起伏，粉嫩乳头挺立泛红。她眼神涣散迷离失神，嘴角挂着晶莹的涎水不断娇吟求饶——「啊……不行了……脑子里全变成你的形状了……全都给我……」",
-    "location": "奢华客房深红卧榻",
-    "action": "慵懒斜卧于深红软枕间，指尖轻捻散落金箔纸片，眉眼含笑望向天花板垂落暖光",
+    "location": "匹诺康尼奢华客房深红大床",
+    "action": "全裸仰卧被单上，双腿大开曲膝，双手抓紧床单，眼神涣散失神流口水娇喘",
     "timeOfDay": "深夜",
     "lighting": "匹诺康尼幻梦卧榻迷幻朱红纸灯与微醺柔光",
-    "camera": "竖屏略高斜侧抓拍，深红床榻与金色吊灯微光交相辉映",
+    "camera": "high angle, from above, pov, cowboy shot",
     "mood": "彻底失神",
     "sceneTags": [
       "bedroom",
@@ -30,41 +30,31 @@
       "from_above",
       "pov"
     ],
-    "promptProse": "She reclines playfully among sumptuous crimson bolsters across the wide ornate bedstead, rolling a delicate flutter of shiny gold-foil confetti between her fingertips while gazing dreamily upward with a mischievous smile toward warm chandelier glow. High above, sweeping gilded ceiling moldings frame crystal chandelier drops twinkling richly against warm shadowed plaster. Deep ruby bed curtains frame the opulent chamber bathed in soft amber celebration ambience. Down along the foreground bed border scatter bright shimmering metallic confetti flakes beside a sleek lacquered bedside tray. Warm golden chandelier light illuminates rich crimson hues against deep nocturnal shadows in a lavish vertical candid perspective accented by creamy shallow depth of field.",
+    "promptProse": "Captured from an intimate high-angle POV looking down over crimson silk bedding under dim warm lantern glow, unclothed Sparkle arches back with knees bent and spread wide, fingers gripping the sheets through breathless climax while her fox mask rests beside her pillow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "reclining",
-      "crimson bed",
-      "pillows",
-      "gold confetti",
-      "looking up",
-      "mischievous smile",
-      "luxury suite",
-      "chandelier",
-      "gilded ceiling",
-      "warm golden light",
-      "deep red tones",
-      "night",
-      "lacquered tray",
-      "crystal drops",
-      "shallow depth of field",
-      "soft bokeh",
-      "opulent mood",
-      "relaxed pose",
-      "candid framing",
-      "celebration atmosphere",
-      "rich shadows",
-      "soft focus",
+      "adult",
+      "lying on bed",
+      "on back",
+      "spread legs",
+      "bent knees",
+      "bare breasts",
+      "heavy blush",
+      "parted lips",
+      "heavy breathing",
+      "fox mask beside",
+      "traditional red lanterns",
+      "warm ambient glow",
+      "soft silk sheets",
       "high angle",
-      "dramatic warmth",
-      "glamorous interior"
+      "from above",
+      "pov",
+      "cowboy shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "nsfw_nude",
@@ -83,41 +73,14 @@
       "nipples",
       "pussy"
     ],
-    "animaCaption": "She lounges lazily across plush crimson pillows on an ornate suite bed, gently spinning a shiny scrap of gold confetti between her fingers while smiling softly upward at chandelier lights. Elaborate gilded ceiling moldings and sparkling crystal drops radiate warm honeyed light high overhead. Along the lower mattress edge rest scattered bright gold flakes beside a dark lacquered bedside tray. Warm golden reflections melt into deep crimson shadows in an opulent vertical candid view framed with smooth shallow depth of field.",
+    "animaCaption": "Viewed from an intimate high-angle POV above rumpled crimson silk sheets bathed in warm amber lantern light, completely nude Sparkle lies back with knees bent and legs spread wide, clutching the bedding with parted lips and intoxicated, breathless blush beside her discarded fox mask. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "gilded crystal suite chandelier",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "scattered shiny gold confetti",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "dark lacquered bedside tray",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

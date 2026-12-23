@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_r18_lava_glow",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 525,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "倚靠在光滑黑石壁上，侧脸安静望向石隙间流动的暖红熔光。",
+    "action": "赤身倚靠光滑黑石壁，熔岩火光勾勒曼妙身段",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏略低斜侧抓拍，强烈戏剧景深突出黑曜石壁与暖红熔岩缝隙。",
+    "camera": "medium shot, three-quarter view, black stone wall visible",
     "category": "成人",
     "characterId": "surtr_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜幽深的火山遗迹石室内，她倚靠在温热光滑的黑色石壁上，一手轻触起伏的玄武岩裂隙，视线侧望向远处裂缝中缓缓流动的熔金火光。",
+    "description": "地热密室内暗红色的熔岩矿脉散发着微弱的暖光，赤身倚靠在光滑黑石壁上的史尔特尔曲线毕露，火光的阴影在曼妙身躯上流转。她眼神迷离地轻咬下唇——「看着我……今夜在此处燃烧的，可不仅仅是魔剑的火焰哦。」",
     "id": "surtr_arknights_r18_lava_glow",
     "kreaStyleHint": "",
-    "lighting": "低处熔岩暗橙火光自下而上勾勒轮廓，石窟深处沉入冷暗",
-    "location": "熔岩火光映照的火山遗迹黑曜石室",
-    "mood": "炽热孤高、带着古老遗迹沉寂气息的震撼美感",
+    "lighting": "deep red lava glow",
+    "location": "火山遗迹石室",
+    "mood": "炽烈魅惑",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,40 +29,20 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She leans calmly against a smooth glossy pillar of fractured black obsidian, turning her composed profile sideways toward glowing crimson magma veins pulsing slowly deep inside narrow volcanic rock fissures. High above, jagged vaulted cavern ceilings reflect undulating orange heat waves drifting through hazy charcoal mineral smoke. Along the lower left corner, cracked volcanic basalt slabs shimmer with sharp ember-red highlights along chipped dark edges. At the lower right edge, glowing orange fissures thread brightly beneath curling pale ash wisps resting on dark stone. Intense vermilion magma glow contrasts dramatically against obsidian-black shadows in a vertical candid angle with striking shallow depth of field.",
+    "promptProse": "Surtr leans against smooth black stone, looking toward the viewer; red geothermal light traces her silhouette against the chamber’s shadowed recesses. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
+      "nude",
+      "leaning",
+      "black stone wall",
+      "lava glow",
+      "medium shot",
+      "looking at viewer",
+      "rim light",
       "shallow depth of field",
-      "volcanic chamber",
-      "black obsidian",
-      "magma glow",
-      "rock fissures",
-      "vaulted cavern",
-      "mineral smoke",
-      "basalt slabs",
-      "crimson highlights",
-      "ash wisps",
-      "ember light",
-      "leaning posture",
-      "calm profile",
-      "side glance",
-      "candid framing",
-      "vermilion glow",
-      "obsidian shadow",
-      "dramatic contrast",
-      "soft bokeh",
-      "ancient ruins",
-      "intense warmth",
-      "glossy stone",
-      "heat haze",
-      "powerful mood",
-      "dark rock",
-      "still focus",
-      "deep cavern"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "ruins",
@@ -72,42 +52,15 @@
       "red_glow"
     ],
     "timeOfDay": "夜晚",
-    "title": "熔光石室的灼热微影",
-    "animaCaption": "Leaning steadily against glossy black obsidian stone, she turns her serene face toward glowing red magma veins inside narrow fissures. Jagged cavern arches overhead absorb drifting waves of orange heat light through hazy smoke. Chipped basalt floor slabs catch sharp crimson highlights along the lower left edge. Thin glowing lava threads shimmer brightly through dark stone cracks on the lower right. Fiery vermilion light slices cleanly across deep obsidian darkness in a dramatic vertical shot.",
+    "title": "史尔特尔 · 熔光之下",
+    "animaCaption": "She looks toward the viewer from the smooth stone wall, lava light outlining her near side. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "jagged vaulted volcanic rock ceiling reflecting undulating orange glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "cracked black basalt floor slab edged with crimson highlights",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "narrow stone fissure pulsing brightly with glowing molten red magma",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

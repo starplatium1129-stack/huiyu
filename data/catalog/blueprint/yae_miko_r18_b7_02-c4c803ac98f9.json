@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_r18_b7_02",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 39,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yae_miko_r18_b7_02",
-    "title": "八重神子 · 影向山夜樱汤池的微澜",
+    "title": "八重神子 · 影向山露天汤池神樱落花水光",
     "category": "成人",
     "characterId": "yae_miko",
-    "description": "深夜的影向山山巅温泉静谧雅致，古老的朱红鸟居与神樱树影掩映在缭绕热气中，水面倒映着点点暖黄纸灯。",
+    "description": "影向山顶的露天私汤里，热汽蒸腾，水面上漂浮着几瓣粉嫩的神樱落花。八重神子优雅地斜倚在池边的朱红栏杆上，身裹一条洁白濡湿的温泉浴巾，长长的粉色狐耳惬意地微微耷拉。粉色秀发散落在清澈微澜的水波中，她单手支颐，紫水晶般的狐眸含着三分调侃与七分情致，波光流转地注视着走来的你——「哎呀呀……偷看神明沐浴的小家伙，怎么站在那儿发呆呢？」",
     "location": "影向山山巅秘境温泉·夜",
-    "action": "倚坐在温泉池畔的朱红木栏边，单手托腮，微侧脸庞注视着随水雾飘落在池面的粉白神樱花瓣",
+    "action": "倚在汤池朱栏边，单手托腮，白浴巾浸水贴身，狐耳微动，紫眸流转轻笑",
     "timeOfDay": "night",
-    "lighting": "暖橙色和纸灯笼照亮朱栏与水雾，与清冷的深蓝山夜天空形成柔美对比",
-    "camera": "竖屏居中夜樱雾气抓拍，粉白花瓣漂浮暖雾温泉映衬柔媚侧颜",
-    "mood": "慵懒、雅致、带着神明特有的从容与仙气",
+    "lighting": "神樱荧光与露天温泉月色柔光",
+    "camera": "from front, facing viewer, eye level medium shot",
+    "mood": "千年狐仙神明的高贵优雅与从容戏谑",
     "sceneTags": [
       "onsen",
       "cherry_blossoms",
@@ -27,46 +27,41 @@
       "bath_towel",
       "facing_viewer"
     ],
-    "promptProse": "She leans gracefully seated beside a vermilion wooden rail at the edge of a mountain hot spring resting her cheek lightly against one palm, watching pale pink petals float lazily through swirling warm steam. High above, luminous night sakura boughs sweep gracefully across deep indigo mountain sky framed in misty air. Soft drifting vapor softens rocky outcrops along both shadowed margins calmly. Along the lower edge, smooth lacquered red railing meets dark thermal water glistening with floating blossoms and amber lantern reflections. Warm steam haze contrasts poetically with cool midnight cherry glow in an intimate vertical perspective with shallow depth of field.",
+    "promptProse": "Yae Miko sits immersed in the mountain hot spring facing the viewer, wrapped in a sheer wet towel that reveals her delicate collarbone, cleavage, and shoulders kissed by sakura petals and water droplets; warm lantern light illuminates her enchanting, playful fox smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "outdoors",
-      "hot spring",
-      "night",
-      "night sakura",
-      "floating petals",
-      "vermilion rail",
-      "warm steam",
-      "dark thermal water",
-      "indigo sky",
-      "mountain rock",
-      "amber reflection",
-      "leaning",
-      "resting chin",
-      "looking away",
-      "gentle smile",
-      "warm vapor glow",
-      "cool night blue",
+      "from front",
+      "facing viewer",
+      "looking at viewer",
+      "eye contact",
+      "fox ears",
+      "white bath towel wrap",
+      "wrapped in towel",
+      "wet towel",
+      "wet skin",
+      "water droplets",
+      "plunging neckline",
+      "cleavage",
+      "bare shoulders",
+      "delicate collarbone",
+      "bare legs",
+      "onsen",
+      "steamy water",
+      "floating pink sakura petals",
+      "sacred mountain rocks",
+      "warm lantern light",
+      "alluring smile",
+      "flushed cheeks",
+      "upper body",
       "shallow depth of field",
-      "intimate serenity",
-      "dreamy mist",
-      "candid angle",
-      "lacquer wood",
-      "blossoming night",
-      "soft ripple",
-      "secluded calm",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "from behind",
       "looking away",
       "female masturbation"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -77,41 +72,14 @@
     "coverageTags": [
       "iconic"
     ],
-    "animaCaption": "She rests comfortably near the vermilion rail of a secluded mountaintop hot spring at night, chin nestled softly in one hand while observing pink petals drift gently across steaming water. Glowing cherry branches arch overhead against dark indigo night sky softened by rising mist. Painted red timber and shimmering blossom-dotted water ground the lower margin cleanly. Soft amber vapor light blends peacefully with cool nocturnal blues inside the serene spring in an alluring vertical portrait with gentle blurred background.",
+    "animaCaption": "Facing the viewer in the mountain onsen, her wet towel wrap showcases her delicate collarbone, cleavage, and sakura-kissed skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "blossoming night sakura branches overhanging warm misty hot spring",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "vermilion wooden deck rail dotted with soft pale petals",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "steaming dark stone hot spring water reflecting glowing blossoms",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

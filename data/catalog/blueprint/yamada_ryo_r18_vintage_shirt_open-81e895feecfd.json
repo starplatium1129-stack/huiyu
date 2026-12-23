@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_r18_vintage_shirt_open",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1843,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yamada_ryo_r18_vintage_shirt_open",
     "characterId": "yamada_ryo",
-    "title": "山田凉 · 昏暗复古公寓的深夜独坐",
+    "title": "山田凉 · 宽大古着衬衫下的真空诱惑",
     "category": "私密情欲",
     "outfitId": "shimokitazawa_vintage",
     "adult": true,
@@ -16,43 +16,33 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "下北泽昏暗合租公寓的旧榻榻米上，凉仅穿着一件宽大的橄榄绿古着纽扣衬衫，扣子敞开露出锁骨、平坦微凹的小腹和白皙挺立的胸尖。修长双腿懒散交叠，一手撑着地板一手随意揉抚湿润的腿间，三白眼眸透着难以抗拒的禁欲与反差色气——「看傻了吗？今天被你看到了，那借我的钱就一笔勾销吧。」",
-    "action": "慵懒半卧于铺着素色薄垫的榻榻米上，一手轻撑地板，另一手轻搭膝边，神情淡然望向墙角黑胶唱片架",
-    "location": "深夜灯光微黄、摆放着旧音响与榻榻米的下北泽复古单间",
+    "action": "仅穿宽大衬衫半卧榻榻米，扣子全敞，一手撑地一手抚弄腿心",
+    "location": "下北泽昏暗复古公寓单间",
     "timeOfDay": "夜晚",
     "mood": "散漫妖娆",
     "lighting": "复古暖色落地纸灯与阴影边缘",
-    "camera": "竖屏居中胶片暖暗抓拍，旧灯泡昏黄光影烘托复古独居松弛感",
+    "camera": "cowboy shot, slightly high angle, intimate framing",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "indoors",
-      "vintage apartment",
-      "late night",
-      "tatami room",
-      "thin mattress",
-      "vinyl records",
-      "wooden crate",
-      "bare bulb",
-      "plaster wall",
-      "old stereo",
+      "adult",
+      "open oversized shirt",
+      "green shirt",
+      "topless",
+      "bare breasts",
+      "pink nipples",
+      "exposed pussy",
+      "female masturbation",
+      "tatami floor",
+      "blush",
+      "mole under eye",
+      "night",
+      "cowboy shot",
       "reclining",
-      "braced arm",
-      "looking away",
-      "cool indifference",
-      "laid-back calm",
-      "warm tungsten glow",
-      "cool night shadow",
+      "hand on floor",
+      "warm lighting",
+      "high angle",
       "shallow depth of field",
-      "nostalgic indie",
-      "soft grain",
-      "candid angle",
-      "woven straw",
-      "quiet solitude",
-      "minimal clutter",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "sceneTags": [
       "apartment",
@@ -66,47 +56,22 @@
       "mole_under_eye",
       "flushed"
     ],
-    "promptProse": "She reclines lazily propped on one arm across a thin plain mattress laid over woven tatami straw, cool relaxed gaze wandering idly toward a corner crate stuffed with vintage vinyl record sleeves. High overhead, textured aged plaster apartment walls soak softly in dim honey light from a single bare warm filament bulb. Quiet cluttered vintage nostalgia wraps both sides smoothly into deep evening shadow. Along the lower edge, wooden record crates line worn straw mats beside neat stereo speaker corners. Warm tungsten nostalgia contrasts gently with cool slate midnight corners in a laid-back vertical framing with shallow depth of field.",
+    "promptProse": "Sprawled lazily on the apartment floor wearing only an open oversized vintage shirt that parts over bare breasts and porcelain skin, she slips one hand between her parted thighs with an aloof, captivating gaze. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She lounges comfortably on a thin plain mat over tatami flooring inside a dim vintage apartment late at night, leaning softly on one palm while gazing indifferently toward stacked vinyl record crates. Aged plaster walls glow faintly overhead under a solitary warm bulb casting nostalgic amber shadows. Wooden crates packed with sleeves anchor the lower margin cleanly. Cozy muted tungsten light balances cool night shadows across this quiet vintage living space in a stylish vertical portrait with gentle blurred background.",
+    "animaCaption": "One hand supports her on the tatami beneath the open vintage shirt. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "aged apartment wall lit faintly by warm vintage amber bulb",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "wooden crate corner packed neatly with vintage vinyl records",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "plain thin cotton mattress pad resting on woven tatami straw",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "nsfwProse": "",
+    "nsfwTokens": [],
+    "compositionIntent": "single"
   }
 }

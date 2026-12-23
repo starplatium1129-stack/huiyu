@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_r18_canopy_night",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 81,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "tokisaki_kurumi_r18_canopy_night",
-    "title": "时崎狂三 · 钟表陈列室与满月银辉",
+    "title": "时崎狂三 · 钟表陈列室·满月银辉与黑丝绒项圈",
     "category": "私密写真",
     "characterId": "tokisaki_kurumi",
     "description": "深夜静谧的哥特式古董钟表陈列室深处，无数座巨大的红木落地摆钟与黄铜齿轮在暗影中悄无声息地规律咬合。冰冷纯净的银色满月月光穿透挑高的哥特尖顶彩绘玻璃倾泻而下，在黑白大理石地面上拉出长长的冷色投影。狂三完全褪下了那件层层叠叠的黑红神威灵装，无瑕如冷玉的雪白身躯毫无保留地沐浴在皎洁月华之中。她全身不着寸缕，唯独修长白皙的颈间紧紧扣着那条精致的黑丝绒蝴蝶结项圈。她慵懒地斜倚在一座古董巨钟的雕花钟柜边缘，单腿屈膝踩在石阶上，修长的指尖轻轻抵在丰润娇艳的下唇上。左眼中金色的古代时钟符文在月色下逆时针幽幽流转，右侧赤瞳流转着魅惑与危险的波光，嘴角勾勒出一抹难以捉摸的从容浅笑——「滴答、滴答……今晚的时间，可是全属于你我的私密剧目呢。」",
-    "location": "哥特古董钟表陈列室的巨型摆钟与尖顶花窗前",
-    "action": "斜倚在古董机械钟柜边缘，单腿微屈轻踏石阶，单指轻抵下唇望向高窗银色满月微笑",
+    "location": "哥特古董钟表陈列室，巨大摆钟与尖顶花窗前",
+    "action": "赤裸斜倚古董机械钟柜，单腿曲起踩在石阶，单指轻抵下唇，异色双瞳在满月银光中魅惑微笑",
     "timeOfDay": "深夜",
     "lighting": "哥特古董钟表陈列室巨大花窗银色月华与壁炉柔光",
-    "camera": "竖幅微仰构图，浅景深虚化巨型齿轮与月光窗棂，银冷月光与古铜暖反光形成戏剧对比",
+    "camera": "full body, low angle, side view",
     "mood": "哥特魅惑、优雅病娇、宿命感性张力",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -43,86 +43,44 @@
       "detailed_background",
       "intimate"
     ],
-    "promptProse": "She leans effortlessly back against the dark carved edge of an antique clock cabinet, resting one raised hand near her chin while bracing her lower palm solidly on the polished walnut ledge and glancing upward toward the silver moonlight off-frame. Far overhead, an immense pointed circular stained window frames bright nocturnal silver light filtering faintly across dark ribbed ceiling timbers. Ornate dark mahogany pendulum cases line the outer left and right margins, gleaming faintly along muted brass bezels. Down across the bottom edge, cool checkered slate tiles catch long angled bars of pale lunar reflection. Cool silvery moonshine contrasts richly against subtle warm bronze sheen in vertical candid framing with shallow depth of field.",
+    "promptProse": "Kurumi reclines nude against the clock casing with one foot on the step and a finger at her lips beneath silver window light. The clock's faint amber glow catches its gears against long cold shadows on the black-and-white marble floor. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning",
-      "antique cabinet",
-      "subtle smile",
-      "looking away",
-      "gothic gallery",
-      "circular stained window",
-      "moonlight",
-      "dark timber",
-      "pendulum clock",
-      "brass accents",
-      "checkered floor",
-      "slate tiles",
-      "silver light",
-      "bronze highlights",
-      "mysterious mood",
-      "nocturnal atmosphere",
-      "dramatic contrast",
-      "candid portrait",
+      "on bed",
+      "canopy bed",
+      "lingerie",
+      "black choker",
+      "stained glass window",
+      "bright moonlight",
+      "antique grandfather clocks",
+      "warm fireplace",
+      "heavy blush",
+      "seductive gaze",
+      "soft shadows",
       "shallow depth of field",
-      "cinematic lighting",
-      "soft bokeh",
-      "detailed wood",
-      "vertical composition",
-      "photo background",
       "blurred background",
-      "high detail",
-      "refined elegance",
-      "deep shadows"
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She leans gracefully against an antique wooden clock cabinet, one finger resting lightly near her chin and her other palm braced against the polished ledge while gazing upward toward off-camera moonlight with a quiet smile. High overhead, a soaring gothic window radiates pale nocturnal glow across dark timber rafters. Tall mahogany pendulum cases frame the left and right edges softly. Checkered slate tiles line the lower foreground. Silver lunar light plays richly against muted warm bronze glints in vertical candid framing with shallow depth of field.",
+    "animaCaption": "Silver full moonlight filtering through gothic arched windows sparkles against Kurumi's black lace and seductive smile. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
-      0.28,
+      0.06,
       0.18,
-      0.92,
-      0.84
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall moonlit gothic circular stained window",
         "bbox": [
+          0.06,
           0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "antique mahogany pendulum case",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
+          0.72,
           0.17
         ]
-      },
-      {
-        "caption": "ornate brass clockwork frame",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "dark checkered slate tile",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

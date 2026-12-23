@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_nsfw_bed_supine_devotion",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 271,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "ereshkigal_nsfw_bed_supine_devotion",
-    "title": "埃列什基伽勒 · 冥府寝宫的微光夜思",
+    "title": "埃列什基伽勒 · 冥府床褥的奉献夜",
     "category": "成人私密",
     "characterId": "ereshkigal_fate",
-    "description": "深夜的冥府黑石寝宫内，她侧倚在垂落深蓝纱幔的宽大石床上，指尖轻抚床畔盛开的幽白微光花枝，侧望壁炉跳跃的青色烛火。",
-    "location": "冥府寝宫宽大床畔·深夜",
-    "action": "斜倚在叠起的柔软暗色枕垫间，单手轻触床头插着幽光花朵的青铜瓶，视线投向远方石柱烛火",
+    "description": "亡者的国度第一次有了体温。埃列什基伽勒仰卧在铺满蓝色薄纱的大床上，双腿轻微分开，金发散落如流淌的月光——「人类与女神……生前与死后……哈啊……全部、全部都重叠在一起……灵魂也要、一起重叠……这种温暖……啊……比整个冥界都要重……」",
+    "location": "冥界寝宫大床",
+    "action": "仰卧冥界床褥双腿轻微分开自抚，超长金发如月光散落，红瞳失神泛起动情泪光",
     "timeOfDay": "深夜",
-    "lighting": "幽暗青灰的寝宫被温暖金色的悬浮魂灯照亮，勾勒出庄严神秘的冷暖对比",
-    "camera": "竖幅斜俯近景构图，沿暗色软枕向青铜幽花延伸，虚化上方高耸石梁与下方暗影床框，营造庄重而柔和的深夜氛围",
-    "mood": "庄严、温柔、微凉深沉",
+    "lighting": "魂火幽光与床褥纱幔的柔光",
+    "camera": "cowboy shot, first-person view from above",
+    "mood": "灵魂相叠、深情沉沦",
     "sceneTags": [
       "nsfw",
       "lying_on_back",
@@ -28,42 +28,29 @@
       "glowing",
       "tears"
     ],
-    "promptProse": "She reclines gracefully sideways against stacked dark pillows on a wide carved bed, resting her fingertips lightly along the rim of a bronze vase beside her while her contemplative gaze drifts across the dark hall toward distant candle flicker. Overhead soar heavy chiseled stone arches partially veiled by drifting pale dust motes. At the lower left rests an antique bronze vessel containing a softly glowing pale blossom seated securely on a low shelf. Down at the lower right gathers smooth charcoal bedding trimmed delicately by faint amber rim light. Cool stony indigo shadows contrast gracefully against warm distant candlelight, captured from a candid vertical angle with shallow depth of field.",
+    "promptProse": "She lies among pale-blue bed curtains, touching herself with her hair spread over the pillows in the soul glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwProse": "",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "reclining",
-      "leaning on pillows",
-      "touching vase",
-      "contemplative gaze",
-      "looking away",
-      "off-camera gaze",
-      "dark pillows",
-      "charcoal bedding",
-      "stone arches",
-      "bronze vase",
-      "glowing blossom",
-      "bedside shelf",
-      "distant candlelight",
-      "midnight",
-      "cool indigo shadows",
-      "warm amber light",
-      "underworld chamber",
-      "indoors",
-      "quiet night",
-      "solemn mood",
-      "ancient stone",
-      "candid angle",
+      "topless",
+      "on back",
+      "on bed",
+      "spread legs",
+      "hand between legs",
+      "blush",
+      "tears",
+      "blue light",
+      "masturbation",
+      "hair spread out",
+      "bed curtains",
+      "pillow",
+      "cowboy shot",
+      "from above",
       "shallow depth of field",
-      "soft bokeh",
-      "ethereal glow"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -86,41 +73,14 @@
       "hair_down",
       "red_eyes"
     ],
-    "animaCaption": "She leans comfortably among dark piled pillows on a grand stone-framed bed, gently touching the cool bronze rim of a bedside flower vessel while looking quietly past the frame toward dim distant candlelight. Above her arch towering carved stone beams fading smoothly into dark ceiling shadows. Below on the left sits a weathered bronze vase holding a faintly glowing bloom, while on the right charcoal blankets catch gentle amber rim glow. Cool deep slate contrasts with warm candle warmth in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Lying on her back with her legs parted, her hair spreads over the pillows beneath the pale-blue bed curtains. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "towering chiseled stone arches disappearing into dark ceiling",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "antique bronze vase holding glowing pale blossom on shelf",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "charcoal bedding edge catching soft warm amber rim light",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "lappland_r18_gothic_bedchamber_domination",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 678,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "斜倚在高背雕花木椅上，一手搭在扶手边缘，侧目望向桌角燃尽的红烛",
+    "action": "独自跨坐木椅咬住腿带，一手抓椅背、一手腿间自抚，黑蕾丝褪至胸下",
     "adult": true,
     "adultArtistHint": "@asakura shou",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略低机位偏轴竖屏抓拍，借前侧椅背与挂毯边沿营造哥特纵深",
+    "camera": "low angle, cowboy shot",
     "category": "豪门极乐",
     "characterId": "lappland_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "深夜古堡卧室内暗红床幔低垂，她斜坐在厚重雕花胡桃木高背椅上，手指轻扣扶手木纹，目光冷淡转向摇曳的铁艺烛灯。",
+    "description": "成年拉普兰德独自跨坐雕花木椅，破损黑外套与蕾丝上衣褪至胸下。她咬住腿带，一手抓紧椅背，另一手在腿间自抚；白发、狼耳与躁动尾巴被红月勾出锋利轮廓。",
     "id": "lappland_r18_gothic_bedchamber_domination",
     "kreaStyleHint": "",
-    "lighting": "昏暗铁艺壁灯与高桌烛火在深红帷幔与暗色木地板间投下戏剧性斜影",
-    "location": "后方垂落深红床幔的叙拉古古堡雕花卧室",
-    "mood": "冷冽、危殆、华丽而暗潮涌动的哥特夜色",
+    "lighting": "red moonlight from the side outlines hair and tail; low warm candlelight fills the carved chair and nearby curtains",
+    "location": "叙拉古古堡卧室内雕花木椅旁，深红床幔在后方",
+    "mood": "狂暴支配",
     "negativeTokens": [],
     "nsfwProse": "Her ragged black coat and lace bustier are dragged down below her chest to bare her breasts and nipples, while she wears black thighhighs and masturbates astride the carved chair.",
     "nsfwTokens": [
@@ -36,40 +36,26 @@
       "masturbation"
     ],
     "outfitId": "black_lace_coat",
-    "promptProse": "She leans lazily across a tall carved dark walnut armchair, draping one wrist effortlessly over the wooden armrest while glancing sideways toward a dying red candle flickering off-camera. Above her cascade heavy deep-crimson velvet bed drapes descending from ornate gilded wood cornices into deep shadow. Along the right flank stands a narrow gothic stone mullion window letting slivers of cool pale moonlight pierce the gloom. Beneath her extend dark aged herringbone floorboards reflecting small flickering puddles of crimson candle glow. Smoldering ruby candlelight contrasts against icy gothic blue moonlight in a vertical candid angle using shallow depth of field.",
+    "promptProse": "Straddling a carved wooden chair inside a gothic castle bedchamber with crimson canopy drapes behind her, Lappland has pushed her distressed black duster and lace bustier down below her bare breasts. Clenching a leather thigh strap between her sharp teeth and gripping the carved chair back with one hand, she reaches between her parted legs with the other to masturbate with feral poise. Red moonlight from the side window edges her wild hair and tail while low candlelight warms the wood and crimson curtains. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "slouched",
-      "resting wrist",
-      "looking sideways",
-      "composed expression",
-      "gothic bedchamber",
-      "carved armchair",
-      "crimson velvet drapes",
-      "ornate cornice",
-      "gothic stone window",
-      "pale moonlight",
-      "red taper candle",
-      "wax drips",
-      "herringbone wood floor",
-      "dark walnut",
-      "ruby candlelight",
-      "icy blue shadow",
-      "moody atmosphere",
-      "classic gothic",
-      "dramatic depth",
-      "vertical composition",
-      "low candid angle",
+      "straddling",
+      "chair",
+      "biting",
+      "leather strap",
+      "heavy blush",
+      "looking at viewer",
+      "canopy bed",
+      "red curtains",
+      "candlelight",
+      "red moon",
+      "night",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "foreground blur",
-      "photo background",
       "blurred background",
-      "ambient glow",
-      "rich texture",
-      "high detail"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -85,50 +71,23 @@
       "candlelight"
     ],
     "timeOfDay": "深夜",
-    "title": "恶兆红帐的古堡雕椅",
-    "animaCaption": "Slouched elegantly inside a tall carved wooden armchair, she rests one arm casually across the edge while looking sideways toward the faint glow of a dying red taper candle. Heavy crimson velvet drapes fall richly from high ornate bed cornices overhead. A narrow stone gothic window borders the right flank above aged dark herringbone wooden floorboards. Warm ruby flicker balances piercing cool silver moonlight inside a moody vertical candid frame with shallow focus across the natural vertical scene.",
+    "title": "拉普兰德 · 恶兆红帐中的反客为主",
+    "animaCaption": "Straddling the carved wooden chair with her black coat and lace bustier pulled below her bare breasts, Lappland bites a leather strap between her teeth and grips the chair back while masturbating. Red moonlight rims her wild hair and tail above warm candlelit crimson drapes. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "heavy deep-crimson velvet drapes hanging from ornate dark wood cornices",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
         "caption": "a narrow gothic stone mullion window admitting cool pale moonlight",
         "bbox": [
-          0.21,
+          0.06,
+          0.01,
           0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "a dying red taper candle melting smoothly on a dark side table",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "aged dark herringbone wooden floorboards lit faintly by warm ruby flicker",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
+          0.17
         ]
       }
     ]

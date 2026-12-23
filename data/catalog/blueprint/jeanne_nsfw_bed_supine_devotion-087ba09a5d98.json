@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "jeanne_nsfw_bed_supine_devotion",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 239,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "jeanne_nsfw_bed_supine_devotion",
-    "title": "圣女贞德 · 锦缎华盖床榻的柔光静卧",
+    "title": "圣女贞德 · 纯白花嫁床褥与开档战袍柔情仰卧",
     "category": "成人私密",
     "characterId": "jeanne_d_arc",
     "description": "纯白婚纱半褪堆在腰际，头纱散乱铺展在床褥上。贞德身着纯白开档蕾丝内裤柔情仰卧，修长白皙的双腿曲起大开，毫无保留地展现着水光盈盈的粉嫩私密处。她双手轻捧着自己饱满微颤的雪白双乳，金发散乱如融化的金河，在烛光下双眸含泪泛着幸福微光，发出深情细碎的轻喘。",
-    "location": "垂落轻柔纱幔、摇曳烛火的古典寝室锦缎大床",
-    "action": "安静仰卧在铺满白色花瓣的锦缎枕席间，一手轻按胸前心口，微仰下巴闭目噙着温柔含泪的浅笑",
+    "location": "新婚寝室锦缎大床",
+    "action": "婚纱半褪身着开档蕾丝仰卧大开双腿，双手捧胸轻揉乳晕，金发散铺枕席，含泪浅笑",
     "timeOfDay": "深夜",
     "lighting": "床头烛光暖焰勾勒香汗与泪光的高光",
-    "camera": "竖屏柔美斜俯角抓拍，突出纱幔层叠与白色花瓣散景",
+    "camera": "full-body shot, first-person view, from above",
     "mood": "圣洁奉献、深情沉沦",
     "sceneTags": [
       "nsfw",
@@ -29,42 +29,33 @@
       "bare_breasts",
       "hand_on_breast"
     ],
-    "promptProse": "She lies peacefully back among lush pillows dusted with pale blossoms, resting one open hand over her chest with eyes softly closed and a gentle smile lifting her chin. Above her, sheer ivory canopy drapes cascade downward from a gilded classical frame into muted shadow. At the lower left, crisp white rose petals lie scattered loosely across luminous satin bedding. At the lower right, a slender silver candelabra holds warm glowing tapers beside the carved post. Soft cream candlelight merges with cool twilight shadows in a tender vertical candid perspective with shallow depth of field.",
+    "promptProse": "Jeanne lies on the bridal bed with her gown loosened at her waist and veil across the pillows. She cups her bare breasts with her legs parted, candlelight catching happy tears in her eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwProse": "",
     "promptTokens": [
+      "square neckline",
+      "princess seams",
       "1girl",
       "solo",
-      "lying",
+      "white wedding dress",
+      "bridal veil",
+      "partially clothed",
+      "white crotchless panties",
+      "bare breasts",
+      "hands on own breasts",
+      "spread legs",
       "on back",
-      "eyes closed",
-      "gentle smile",
-      "hand on chest",
-      "pillow",
-      "canopy bed",
-      "sheer curtains",
-      "ivory drapes",
-      "white petals",
-      "rose petals",
-      "satin sheets",
-      "indoor",
-      "classical bedroom",
-      "night",
-      "candelabra",
+      "bed",
+      "blush",
       "candlelight",
-      "gilded frame",
-      "tender mood",
-      "serene",
-      "soft glow",
-      "warm light",
-      "cool shadow",
+      "lying on back",
+      "veil on pillows",
+      "happy tears",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -74,41 +65,15 @@
       "h_cg",
       "special_nsfw"
     ],
-    "animaCaption": "She reclines gently upon petal-strewn pillows inside a classical canopy bed, placing one hand over her heart with closed eyes and a serene tender smile. Sheer ivory curtains hang in airy layers across the upper shadow. Below, scattered white rose petals dot glossy satin sheets on the left beside a glowing silver candelabra on the right. Warm amber candle halos soften cool dusk blues in a quiet vertical candid framing with shallow depth of field.",
+    "animaCaption": "Lying on her back with her legs parted, the loosened gown stays at her waist while the veil lies across the pillows. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "billowing sheer ivory canopy curtains draped beneath a gilded ceiling",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "scattered white rose petals resting across luminous satin sheets",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "a slender silver candelabra flickering softly beside the bedpost",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "nsfwTokens": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shiki_nsfw_bathhouse_wet_lingerie_solo",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1354,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "微倚着湿润的木桶浴池边缘闭目休憩，温热泉水轻没肩侧，水珠沿发梢滑落，神色冷峻中带着难得的松弛",
+    "action": "斜靠在木桶浴池边缘，湿透黑蕾丝贴肤，单手在水下自抚，微仰头咬唇娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "贴近水面的低机位竖屏抓拍，穿过袅袅蒸汽映出暗杉木墙与纸壁灯",
+    "camera": "steamy slightly high three-quarter bath-edge angle peering down through lantern reflections onto translucent wet black lace, cowboy shot",
     "category": "水光私语",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -22,44 +22,34 @@
     "id": "shiki_nsfw_bathhouse_wet_lingerie_solo",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "水面反射出的古朴纸灯笼暖黄烛光",
-    "location": "弥漫温暖杉木香气与厚重水汽的和风私密温泉浴室",
+    "location": "弥漫温暖杉木与水汽的和风私密温泉浴室",
     "mood": "唯美水光",
     "negativeTokens": [],
     "outfitId": "black_lace_sensual_lingerie",
-    "promptProse": "She leans back silently against the damp wooden curve of a deep cedar soaking tub, eyes closed softly as warm mineral water ripples around her and glistening droplets rest near her temple off-camera. Above her glow dark vertical cedar wall slats softly illuminated by a recessed flickering paper wall lantern. In the lower left drifts thick pearly steam curving calmly across damp slatted wooden bathhouse decking. Across the lower right ripple dark amber-lit mineral pool waters mirroring hushed flickering paper-lamp reflections. Warm amber lantern glow contrasts cleanly against deep shadowed cedar wood in a vertical candid angle with shallow depth of field.",
+    "promptProse": "Viewed from a steamy slightly high three-quarter perspective over the wooden bathhouse tub, Shiki reclines against the cedar rim touching herself beneath the steaming surface as wet black lace clings translucently to her skin in warm yellow paper-lantern reflections. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning back",
-      "closed eyes",
-      "resting",
-      "wet hair",
-      "cedar soaking tub",
-      "private bathhouse",
-      "thick rising steam",
-      "dark cedar walls",
-      "paper wall lantern",
-      "amber lantern glow",
-      "rippling mineral water",
-      "damp wood decking",
-      "quiet contemplation",
-      "late night",
-      "serene mood",
-      "cool wood shadows",
-      "warm flickering light",
-      "traditional japan",
-      "vertical composition",
-      "low candid angle",
+      "black lingerie",
+      "wet clothes",
+      "bath",
+      "steam",
+      "head back",
+      "masturbation",
+      "hand between legs",
+      "see-through",
+      "cowboy shot",
+      "reclining",
+      "biting lip",
+      "paper lantern",
+      "warm lighting",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field",
       "shallow depth of field",
-      "foreground blur",
-      "photo background",
       "blurred background",
-      "ambient light",
-      "wet wood texture",
-      "natural grain",
-      "high detail"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "onsen",
@@ -78,44 +68,36 @@
       "depth_of_field"
     ],
     "timeOfDay": "深夜沐浴",
-    "title": "两仪式 · 氤氲木浴池畔的深夜沉思",
+    "title": "两仪式 · 氤氲古风浴池的湿身黑丝自抚",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "Resting quietly with closed eyes against the wet rim of a cedar soaking tub, she unwinds calmly inside thick curling plumes of warm mineral bath steam. Dark cedar wall slats glow dimly beneath a flickering paper wall lantern overhead. Thick white mist curls across the lower left beside dark pool waters catching soft amber lantern reflections. Hushed golden warmth counters cool shadowed wood inside an atmospheric vertical candid perspective using shallow focus across the natural vertical frame.",
+    "animaCaption": "Viewed from a steamy slightly high three-quarter angle above the cedar bath rim, Shiki leans her head back biting her lip in wet translucent black lace lingerie while touching herself beneath lantern-lit steaming water. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "dark vertical cedar wall slats lit by a flickering paper lantern",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
+          0.72,
+          0.17
         ]
       },
       {
         "caption": "thick pearly steam drifting softly across damp cedar decking",
         "bbox": [
+          0.06,
           0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "dark mineral pool water catching hushed amber lantern reflections",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.99
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

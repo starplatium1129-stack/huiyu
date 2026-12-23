@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "chitanda_nsfw_tatami_straddle",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1491,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "chitanda_nsfw_tatami_straddle",
-    "title": "千反田爱瑠 · 深夜和室的灯影微澜",
+    "title": "千反田爱瑠 · 千反田家和室的主控跨坐",
     "category": "主控骑乘",
     "characterId": "chitanda_eru",
-    "description": "深夜幽静的日式和室中，纸门拉窗滤过清浅月光，她端跪在草席软垫上微微前倾，好奇清亮的眼神映着低矮地灯的暖光。",
-    "location": "深夜幽静的传统大宅和室",
-    "action": "她安静跪坐在草席中央的素色坐垫上，双手轻轻交叠在身前榻面，微微歪头专注打量低矮木几上摇曳的暖色和纸行灯。",
+    "description": "豪农千反田家的深宅幽静无声。爱瑠把和服浴衣解到肩下，跨坐在你的腰间，巨大的紫色瞳孔在月光下闪烁着无尽的求知欲——「折木同学……平时总是说节能……可是今晚……请让我见识一下你不再节能的样子……我、我很好奇！」",
+    "location": "千反田家大宅和室·深夜",
+    "action": "跨坐腰间浴衣半敞双乳全露，黑长直垂落两颊，紫瞳闪耀好奇红晕",
     "timeOfDay": "深夜",
-    "lighting": "地面和纸行灯发出温润橘黄微光，透过障子门洒入的冷白月色在草席上拉出修长影子",
-    "camera": "宽幅横向室内夜景，人物居于画面左侧，右侧铺展格栅障子门、摇曳行灯与映出庭院月光的深廊，浅景深沉静雅致。",
-    "mood": "雅致静谧、夜色和室的朦胧诗意",
+    "lighting": "柔和暖光与唯美阴影交错",
+    "camera": "from below, pov, medium shot",
+    "mood": "唯美动情、私密深情",
     "sceneTags": [
       "tatami",
       "japanese_room",
@@ -26,43 +26,29 @@
       "blush",
       "medium_shot"
     ],
-    "promptProse": "She kneels gracefully upon a flat woven cushion in the middle of the quiet tatami room, folding her hands softly in front of her knees while tilting her head sideways with calm curiosity toward the glowing paper floor lantern. Tightly bound rush mats run in crisp geometric lines toward recessed dark wood baseboards. To the right, a low lacquered cedar table supports a slender timber-framed lamp radiating warm honey light across delicate shoji screen paper. Through the narrow cracked veranda shutter, cool moonlight glints silently off dark garden stones outside. Warm amber lantern glow contrasts peacefully with frigid blue night shadows across the wood panels, framed candidly wide with a shallow depth of field.",
+    "promptProse": "Viewed from a low first-person angle inside a silent traditional Japanese room at night, Eru sits astride her partner's hips and leans forward eagerly, her flushed face lit by silver moonlight and warm glow filtering through the shoji screens. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "nsfwProse": "Her white cotton yukata printed with purple hydrangeas hangs open off both shoulders to bare her breasts completely as she lowers herself in a cowgirl position.",
     "promptTokens": [
       "1girl",
-      "horizontal composition",
-      "wide angle",
-      "candid",
-      "off-center",
-      "kneeling on cushion",
-      "hands folded",
-      "looking sideways",
-      "curious tilt",
-      "serene mood",
-      "tatami room",
-      "paper lantern",
-      "shoji screen",
-      "lacquered table",
-      "rush matting",
-      "wood lattice",
-      "veranda shutter",
-      "garden moonlight",
-      "night",
-      "traditional house",
-      "indoor",
-      "warm amber glow",
-      "cool blue shadow",
-      "peaceful contrast",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "leaning forward",
+      "looking down",
+      "heavy blush",
+      "tatami",
+      "japanese room",
+      "moonlight",
+      "warm lighting",
+      "from below",
+      "medium shot",
       "shallow depth of field",
-      "bokeh",
       "blurred background",
-      "photo background",
-      "woven straw texture",
-      "quiet stillness",
-      "film grain"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -81,42 +67,14 @@
       "sex",
       "cowgirl position"
     ],
-    "animaCaption": "In a wide horizontal night interior, she kneels poised on a woven floor cushion across smooth tatami matting, resting her hands neatly ahead of her while gazing gently sideways at a glowing paper floor lantern. Crisp wooden lattice shoji doors line the quiet wall beside a low lacquered tea table. Through a narrow opening along the corridor, cool silver moonlight hints at dark silent garden stones outside. Warm golden lantern glow contrasts gracefully against cool midnight shadows, ending in tranquil texture and a softly blurred background.",
+    "animaCaption": "Straddling her partner's waist on the quiet tatami floor with her white hydrangea-print yukata loosened past her shoulders to bare her breasts, she leans down with glowing curious eyes and a deep blush between silver moonlight and warm screen light. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "slender timber-framed paper floor lantern glowing warm honey amber",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "low lacquered cedar tea table resting cleanly on woven rush mat",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "crisp geometric shoji lattice wall framing faint cool moonlight seam",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "akeno_nsfw_veranda_bent_over_prone",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1297,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "akeno_nsfw_veranda_bent_over_prone",
-    "title": "姬岛朱乃 · 神社缘侧的月夜凭栏",
+    "title": "姬岛朱乃 · 神社缘侧的罗裳半褪自抚",
     "category": "私密承载",
     "characterId": "akeno_himejima",
     "description": "夜幕降临的神社回廊外，清凉的夜风吹拂竹林。朱乃上身巫女白衣半敞露出丰满白皙的胸脯，红色绯袴系带解脱堆在腰间。她一手轻扶在木制栏杆上俯身弓腰，单手探入裙底拉开薄透内裤边缘轻揉水润敏感的花瓣。回廊灯笼映照下，朱乃眼角泛着羞耻泪光，回眸轻咬下唇娇喘连连——「啊啦……在神明面前……身体反而比平时更加敏感了呢……」",
     "location": "神社僻静后院木质走廊缘侧栏杆旁",
-    "action": "优雅斜靠在温润木质走廊栏杆上，双手轻扶栏沿借力，侧首望着庭院石灯笼与清冷月色温柔浅笑",
+    "action": "一手扶木质走廊栏杆俯身翘臀，绯袴半解单手探入自抚花瓣，回头含羞潮红喘息",
     "timeOfDay": "深夜月明",
     "lighting": "庭院月光与廊下微弱纸灯笼光晕",
-    "camera": "竖幅微侧构图，浅景深虚化庭院竹影与纸门，清凉月白与暖黄石灯形成层次",
+    "camera": "side view, cowboy shot",
     "mood": "禁忌自抚、唯美心动",
     "sceneTags": [
       "shrine_veranda",
@@ -32,45 +32,32 @@
       "looking_back",
       "horizontal_shot"
     ],
-    "promptProse": "She leans gracefully against the smooth cypress veranda railing, supporting both forearms gently along the rounded timber rail while turning her head softly aside to admire the moonlit garden with a tranquil smile. High above, deep overhanging shrine cedar eaves frame drifting nocturnal clouds across a quiet slate-blue sky. Along the bottom-left corner, a weathered mossy stone lantern rests quietly beside the gravel garden edge. At the bottom-right corner, dark raked courtyard pebbles catch faint pools of warm amber lantern reflection. Cool silver moonlight sweeps over warm honeyed cypress wood in vertical candid framing with shallow depth of field.",
+    "promptProse": "Along the wooden veranda outside the shrine hall at night, Akeno leans over the railing with one hand steadying herself against the timber. Cool silver moonlight blends with warm paper-lantern glow as she looks back over her shoulder. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning",
-      "wooden veranda",
-      "cypress railing",
-      "looking away",
-      "gentle smile",
-      "shrine garden",
-      "night sky",
+      "shrine",
+      "veranda",
+      "railing",
+      "bent over",
+      "hands on railing",
+      "looking back",
+      "heavy blush",
+      "biting lip",
       "moonlight",
-      "cedar eaves",
-      "stone lantern",
-      "mossy stone",
-      "raked pebbles",
-      "warm amber glow",
-      "cool silver light",
-      "serene mood",
-      "traditional wood",
-      "quiet evening",
-      "candid portrait",
+      "paper lantern",
+      "side view",
+      "cowboy shot",
       "shallow depth of field",
-      "cinematic lighting",
-      "soft bokeh",
-      "organic textures",
-      "vertical composition",
-      "photo background",
       "blurred background",
-      "high detail",
-      "peaceful night",
-      "soft reflections"
+      "photo background"
     ],
     "negativeTokens": [
       "dutch angle",
       "futa",
       "protrusion"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "official_miko_robe",
@@ -83,7 +70,7 @@
     "kreaStyleHint": "r18_explicit_h_cg",
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwProse": "Her white miko robe falls open across her bare chest and her loosened scarlet hakama is gathered at her waist, allowing her free hand to reach underneath and shift her panties aside.",
-    "animaCaption": "She leans softly against a polished cypress veranda rail, bracing both arms calmly along the rounded timber bar while gazing off across a quiet moonlit shrine garden with a gentle smile. Overhead, dark cedar eaves overhang a calm slate-blue night sky. A weathered mossy stone lantern rests in the bottom-left garden corner above dark raked pebbles on the bottom-right. Silvery lunar light contrasts softly against muted warm wood tones in vertical candid framing with shallow depth of field.",
+    "animaCaption": "Seen from a clean side view on the moonlit shrine veranda, Akeno grips the wooden railing with both hands and looks back over her shoulder with flushed cheeks as her miko robe slips partly open. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "miko",
@@ -94,37 +81,19 @@
       "bare thighs"
     ],
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "deep shrine cedar overhang",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
         "caption": "mossy carved stone lantern",
         "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "raked dark courtyard gravel",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
     ]

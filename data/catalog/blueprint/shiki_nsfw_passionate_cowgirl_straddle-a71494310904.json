@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "shiki_nsfw_passionate_cowgirl_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1353,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "端正跪坐在柔和米白软榻中央，双手轻按在平滑软垫上，微垂眼帘凝望纸灯笼洒下的暖影",
+    "action": "全裸跨坐腰间起伏主导骑乘，双手按在胸肩，俯身轻喘，眼神水润情动",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "横向宽幅柔和构图，人物居右留白左侧木格纸门与暖黄和灯，浅景深虚化",
+    "camera": "from below, pov, cowboy shot",
     "category": "主控骑乘",
     "characterId": "ryougi_shiki",
     "coverageTags": [
@@ -22,44 +22,32 @@
     "id": "shiki_nsfw_passionate_cowgirl_straddle",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "昏暗温暖的壁灯勾勒出白皙后背的线条",
-    "location": "和室深处安静软榻中央",
+    "location": "和室深处安静被单铺设的床榻中央",
     "mood": "热情相融",
     "negativeTokens": [],
     "outfitId": "nsfw_nude",
-    "promptProse": "She kneels serenely near the center of the soft off-white futon mat with both palms resting lightly flat against the calm quilted surface, lowering her eyes softly toward warm pools of lantern shadow. Smooth woven tatami borders frame the sleeping platform beside a low cedar tray holding a dark ceramic cup. On the floor nearby, a cylindrical washi paper floor lamp diffuses tranquil amber light across subtle plaster wall textures. Along the outer hallway, dark wooden lattice screens silhouette cool indigo night air creeping quietly past frosted glass panels. Warm honeyed paper-lamp radiance contrasts delicately against cool midnight blue shadows in this candid wide shot with shallow depth of field.",
+    "promptProse": "On a white-sheeted futon deep in a quiet Japanese room, a completely nude and sweat-dewed Ryougi Shiki rides her partner in cowgirl position, both hands gripping his shoulders. Leaning forward with breathless parted lips and tears of affection brimming in her eyes, she is softly lit by a dim warm wall lamp from below in first-person view. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "kneeling",
-      "futon mat",
-      "hands resting",
-      "looking down",
-      "calm expression",
-      "night",
-      "japanese bedroom",
-      "washi paper lamp",
-      "lattice screen",
-      "tatami border",
-      "plaster wall",
-      "cedar tray",
-      "ceramic cup",
-      "soft bedding",
-      "amber glow",
-      "indigo shadow",
-      "warm-cool contrast",
-      "tranquil mood",
-      "intimate stillness",
-      "minimalist room",
-      "wide shot",
-      "horizontal composition",
-      "off-center composition",
-      "candid framing",
+      "1boy",
+      "hetero",
+      "cowgirl position",
+      "straddling",
+      "hands on another's shoulders",
+      "leaning forward",
+      "tears",
+      "blush",
+      "futon",
+      "tatami room",
+      "warm wall lamp",
+      "from below",
+      "pov",
+      "cowboy shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft lighting"
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -73,7 +61,7 @@
       "teary_eyes"
     ],
     "timeOfDay": "深夜",
-    "title": "两仪式 · 和室深处夜灯下的静谧独处",
+    "title": "两仪式 · 卸下防备的深情主动骑乘",
     "nsfwTokens": [
       "nude",
       "completely nude",
@@ -86,41 +74,13 @@
     ],
     "nsfwProse": "She is completely nude and flushed with sweat, riding her partner with both hands gripping his shoulders while leaning forward panting through happy tears.",
     "compositionIntent": "group",
-    "animaCaption": "She kneels calmly atop a soft pale futon mat, resting both hands lightly on the smooth quilted surface as her gaze drops quietly toward warm shadows across the floor. A cylindrical washi paper lamp casts gentle amber light beside cedar sliding lattice screens and woven tatami borders. Cool midnight blue tones filter faintly through frosted hallway glass along the quiet outer perimeter. Warm indoor lantern glow balances gently against cool evening shadow, rendered in candid wide horizontal framing with shallow depth of field and softly blurred background.",
+    "animaCaption": "Nude and flushed on a white futon, she rides astride the viewer with both hands braced on their shoulders and leans forward panting with tear-bright eyes. Dim warm wall light outlines her slender waist and bare shoulders. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "soft glowing washi paper lamp",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "dark cedar sliding lattice screen",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "folded crisp cotton futon bolster",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

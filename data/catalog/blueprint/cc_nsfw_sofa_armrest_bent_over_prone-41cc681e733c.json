@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "cc_nsfw_sofa_armrest_bent_over_prone",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1319,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "双膝跪在柔软沙发坐垫上，双臂交叠慵懒地枕着厚实扶手，侧过脸颊望向窗外闪烁霓虹，唇角带一抹若有若无的淡笑",
+    "action": "双膝跪在沙发上俯身贴扶手，拘束服解带单手探入自抚花瓣，回头咬唇娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖幅贴近侧面视角，冷绿夜色微光与暖橙落地灯交融，浅景深虚化",
+    "camera": "dutch angle, cowboy shot",
     "category": "私密承载",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -22,46 +22,31 @@
     "id": "cc_nsfw_sofa_armrest_bent_over_prone",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "单盏暖光地灯照亮雪白后背与腰臀曲线",
-    "location": "昏暗客厅深色真皮长沙发旁",
+    "location": "昏暗客厅真皮长沙发扶手旁",
     "mood": "受力沉沦、唯美自抚",
     "negativeTokens": [],
     "nsfwProse": "Her buckled white straitjacket is unfastened and parted while her white leggings are pulled down to bare her hips as she kneels over the sofa armrest touching herself.",
     "outfitId": "official_straitjacket",
-    "promptProse": "She kneels comfortably across the plush leather cushions, resting folded forearms along the broad armrest while turning her head softly toward distant off-frame city glow with a faint knowing smile. Above the sofa back, a warm brass wall sconce spills subdued amber haze across textured matte plaster. Along the lower left corner, a dark glass coffee table holds a pale ceramic teacup beneath faint urban reflections. To the lower right, dark walnut hardwood floorboards gleam softly with muted cool highlights fading into evening shadows. Intimate amber wall light balances cool emerald-tinted twilight drifting through the room, framed vertically with candid shallow depth of field.",
+    "promptProse": "Kneeling on both knees atop a dark leather sofa in a shadowed living room at night, C.C. bends forward over the armrest with her white straitjacket straps unbuckled and white leggings pulled down. Gripping the armrest with one hand while masturbating between her thighs with the other, she glances back over her shoulder biting her lip under a single warm floor lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "blurred background",
-      "photo background",
-      "vertical composition",
       "kneeling",
-      "leaning on armrest",
-      "side glance",
-      "off-frame gaze",
-      "subtle smile",
+      "bent over",
       "leather sofa",
-      "wall sconce",
-      "glass coffee table",
-      "ceramic teacup",
-      "walnut floor",
-      "dim living room",
+      "hand on armrest",
+      "looking back",
+      "biting lip",
+      "heavy blush",
+      "living room",
+      "floor lamp",
+      "warm lighting",
       "night",
-      "amber glow",
-      "cool shadows",
-      "warm-cool contrast",
-      "emerald tint",
-      "relaxed pose",
-      "languid mood",
-      "indoor",
-      "candid",
+      "dutch angle",
+      "cowboy shot",
       "shallow depth of field",
-      "soft reflections",
-      "intimate atmosphere",
-      "plush texture",
-      "quiet evening",
-      "1girl",
-      "solo",
-      "portrait"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "living_room",
@@ -79,8 +64,8 @@
       "horizontal_shot"
     ],
     "timeOfDay": "深夜",
-    "title": "C.C. · 昏暗客厅沙发扶手前的慵懒回眸",
-    "animaCaption": "She kneels comfortably on a plush dark leather sofa in a dim living room, leaning her folded forearms across the wide armrest while looking sideways toward distant off-frame light with a subtle smile. Above, a warm brass wall sconce glows quietly against dark plaster. Below on the left, a dark glass coffee table supports a pale ceramic teacup, while walnut floorboards shimmer softly on the right. Amber lamplight meets cool midnight shadows in vertical candid framing with shallow depth of field.",
+    "title": "C.C. · 沙发扶手前的拘束服解带自抚",
+    "animaCaption": "Kneeling on the leather sofa bent forward over its armrest with her white straitjacket unbuckled and white leggings tugged down, she grips the leather with one hand while slipping the other between her thighs and looking back with bitten lip. A single warm floor lamp illuminates the curve of her back. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "white straitjacket",
@@ -93,39 +78,11 @@
       "hand between legs"
     ],
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "warm brass wall sconce casting subdued glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "dark glass coffee table holding a pale teacup",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "soft dark walnut hardwood floor glowing faintly",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

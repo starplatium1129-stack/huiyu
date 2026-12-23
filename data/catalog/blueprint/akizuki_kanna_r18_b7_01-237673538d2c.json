@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_r18_b7_01",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1162,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:23:53.987985600+00:00",
   "data": {
-    "action": "斜坐在吧台前的高脚木凳上，单手轻托腮边，另一手指尖轻搭瓷碟里的小银勺，目光安静落在微凉的咖啡杯沿",
+    "action": "跨坐吧台死神女仆装半敞，黑羽翼微展粉色眼眸傲娇挑逗，小腰主动起伏",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "横构图平视微侧取景，吧台暖黄吊灯与深蓝夜街窗影柔和交织",
+    "camera": "from below, pov, medium shot",
     "category": "主控骑乘",
     "characterId": "akizuki_kanna",
     "coverageTags": [
@@ -17,12 +17,12 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "description": "打烊熄灯后的复古咖啡馆宁静柔和，只有吧台上方保留一盏低垂暖灯，木纹泛着温润光泽。",
+    "description": "死神成年女性的专属打工时光。栞那把黑白死神女仆裙推到腰部，跨坐在你的腰间。头顶标志性的巨大红色蝴蝶结微晃，黑色死神羽翼在身后轻轻张开。粉色的眸子里带着柚子社标志性的傲娇与魅惑，双手撑在你的胸膛主动摆动细腰——「作为让你死而复生的代价……今晚不把我喂饱的话……可不准走哦！」",
     "id": "akizuki_kanna_r18_b7_01",
     "kreaStyleHint": "",
-    "lighting": "吧台正上方琥珀吊灯投下集中暖光，四周座椅与书架沉入柔和蓝灰暗影。",
-    "location": "打烊熄灯后仅留一盏暖灯的木质咖啡馆吧台前",
-    "mood": "慵懒、静谧、复古",
+    "lighting": "warm_cinematic_lighting",
+    "location": "Cafe Stella吧台·打烊熄灯",
+    "mood": "主动亲密与失神",
     "negativeTokens": [],
     "nsfwProse": "Her black maid dress and white ruffled apron are opened and gathered down at her waist above gartered black thigh-high stockings, baring her breasts as she moves in a cowgirl position.",
     "nsfwTokens": [
@@ -36,45 +36,31 @@
       "cowgirl position"
     ],
     "outfitId": "black_maid_uniform",
-    "promptProse": "She perches angled on a tall timber barstool, resting one cheek lightly against her palm while her other hand steadies a tiny silver spoon inside a porcelain saucer resting on the counter, her quiet gaze lowered off-camera. Behind the long dark oak counter sit neat rows of unlabelled glass syrup bottles and matte ceramic mugs beneath dim shelves. A polished espresso machine and stacked saucers rest softly out of focus along the workspace. Dark windowpanes across the room hold muted reflections of cool blue streetlamps after closing time. Warm tungsten pendant light contrasts cleanly with cool nocturnal slate shadows, captured in candid framing with shallow depth of field.",
+    "promptProse": "Seen from a low first-person angle at the closed cafe counter lit by warm hanging pendant lamps, Kanna sits astride her partner with both palms planted on his chest and her dark wings unfurled behind her, looking down with a teasing, flushed smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "sitting",
-      "barstool",
-      "hand on cheek",
-      "silver spoon",
-      "porcelain saucer",
-      "coffee cup",
-      "looking away",
-      "off-camera gaze",
-      "quiet expression",
-      "cafe counter",
-      "oak wood",
-      "espresso machine",
-      "ceramic mug",
-      "after hours",
-      "night",
-      "indoor",
+      "1girl",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "hands on chest",
+      "black wings",
+      "spread wings",
+      "looking down",
+      "cafe",
+      "counter",
       "pendant lamp",
-      "warm tungsten",
-      "cool slate shadows",
-      "lighting contrast",
-      "calm mood",
-      "soft bokeh",
-      "candid",
-      "minimalist cafe",
+      "from below",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "1girl",
-      "solo",
-      "resting"
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -84,43 +70,15 @@
       "demon_wings"
     ],
     "timeOfDay": "night",
-    "title": "明月栞那 · 打烊咖啡馆微光吧台",
-    "animaCaption": "Seated angled on a wooden barstool, she rests her chin softly in one hand while touching a small silver spoon seated in a porcelain saucer on the oak counter, gazing quietly off-camera. The after-hours cafe counter features clean ceramic mugs, unlabeled glass bottles, and a softly blurred espresso machine. Dark street-facing windows reflect cool midnight hues from outside. Warm tungsten pendant lighting balances deep slate shadows throughout the quiet interior, photographed candidly with shallow depth of field.",
+    "title": "明月栞那 · 咖啡馆打烊吧台的女仆装主控跨坐",
+    "animaCaption": "Straddling her partner's waist atop the closed cafe counter with her black shinigami wings spread behind her under warm pendant lamps, she braces both palms on his chest as her black maid dress and ruffled apron hang parted off her bare breasts. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "a glowing amber glass pendant lamp",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "a gleaming brushed-steel espresso machine",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "a neatly stacked pile of matte ceramic mugs",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

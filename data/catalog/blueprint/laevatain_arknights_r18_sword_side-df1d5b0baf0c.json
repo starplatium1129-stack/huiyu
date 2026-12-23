@@ -1,64 +1,47 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_r18_sword_side",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 734,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "侧卧在床榻深处，偏头望向身旁大剑剑柄泛起的暗橙微光",
+    "action": "赤身侧卧在床单上，指尖搭在床头大剑熔光剑柄上",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "低机位侧斜竖屏抓拍，突出床畔武器轮廓与狭长舱室纵深",
+    "camera": "intimate close shot",
     "category": "成人",
     "characterId": "laevatain_arknights",
-    "description": "深夜私人舱室安静无声，暗红壁灯低垂，她侧卧在深灰软被上，指尖轻轻搭在床头立着的炽热大剑剑柄护手上。",
+    "description": "昏暗的卧室床单上，赤身侧卧的莱万汀指尖搭在床头大剑的熔光剑柄上，修长丰满的大腿毫无防备地大开。她微眯起紫色的眼眸拉近你的身躯——「在战场上我是你最锋利的剑刃……而在今夜的床上，我只想做被你征服的女人。」",
     "id": "laevatain_arknights_r18_sword_side",
     "kreaStyleHint": "",
-    "lighting": "床头大剑金属刃缘透出的余烬红光与门缝微弱冷光在深灰床单上交叠",
-    "location": "昏暗静谧且放置着巨剑的终末地私人舱室",
-    "mood": "克制、深沉、伴随余烬微光的深夜独处感",
+    "lighting": "thin ember light",
+    "location": "终末地私人舱室",
+    "mood": "警戒下的柔软",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She lies quietly on her side near the back edge of the narrow cabin bunk, resting her cheek softly while turning her calm gaze toward a faint orange glint glowing off-camera beside the bed. Above her runs matte steel bulkhead plating lined with subtle recessed emergency light strips glowing dim amber. In the lower left rests the dark matte hilt of a heavy greatblade leaning securely beside the bunk frame. Across the lower right ripple deep slate cotton bedsheets softly washed by cool metallic blue cabin air. Subtle dark orange metallic glow counters hushed steel-blue shadows in a vertical candid angle with shallow depth of field.",
+    "promptProse": "Laevatain lies on her side, one hand on the glowing greatsword hilt beside the bed, turning toward her off-frame companion. Ember light catches her fingers and the nearest sheet folds. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "lying on side",
-      "resting cheek",
-      "looking sideways",
-      "calm expression",
-      "dark ship cabin",
-      "narrow bunk",
-      "matte steel bulkhead",
-      "recessed light strip",
-      "greatblade hilt",
-      "dark metal weapon",
-      "orange ember glint",
-      "slate cotton sheets",
-      "metallic blue air",
-      "quiet quarters",
-      "late night",
-      "subdued glow",
-      "cool steel shadows",
-      "warm orange accent",
-      "still mood",
-      "vertical composition",
-      "low candid angle",
+      "nude",
+      "on side",
+      "greatsword",
+      "bed",
+      "ember glow",
+      "hand on hilt",
+      "looking at viewer",
+      "close up",
       "shallow depth of field",
-      "soft bokeh",
-      "photo background",
       "blurred background",
-      "ambient light",
-      "industrial texture",
-      "high detail"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "quarters",
@@ -68,42 +51,16 @@
       "ember"
     ],
     "timeOfDay": "深夜",
-    "title": "剑侧夜话的余温舱室",
-    "animaCaption": "Lying peacefully on her side inside a quiet darkened ship cabin, she directs her calm gaze toward the faint orange ember glimmer radiating from a resting weapon hilt beside the bunk. Matte steel bulkhead paneling spans overhead with hushed amber strip lights. A heavy dark sword hilt rests cleanly on the lower left beside slate-blue rumpled dark cotton bedding inside the quiet berth. Subdued warm orange glow offsets crisp metallic shadows inside a vertical candid perspective using shallow focus.",
+    "title": "莱万汀 · 剑侧夜话",
+    "animaCaption": "Her hand rests on the glowing sword hilt beside the bed as she turns toward her offscreen companion. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "matte steel bulkhead plating lined with hushed amber emergency strip lights",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a heavy dark metal sword hilt glowing faintly with orange embers",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "slate-blue cotton bedsheets folded smoothly along the narrow bunk",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kafka_r18_rainy_hotel_window_doggystyle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1043,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kafka_r18_rainy_hotel_window_doggystyle",
-    "title": "卡芙卡 · 雨夜车厢·倾盆暴雨车窗与深紫微光",
+    "title": "卡芙卡 · 雨夜车厢·倾盆暴雨车窗与微透紫色蛛丝吊带",
     "category": "私密写真",
     "characterId": "kafka",
-    "description": "深夜飞驰的私密车厢内，暴雨拍打全景玻璃，她侧靠深色皮革座椅轻握红酒杯，目光静静望向窗外掠过的雨痕与城市光带。",
+    "description": "暴雨倾盆的深夜，飞驰在星际都市高架轨道上的私密头等车厢内，窗外千万道冷蓝与绯红的霓虹在水流淌过的玻璃上融化成斑斓光斑。卡芙卡褪去了沉重的星核猎手风衣与白衬衫，慵懒地侧倚在深色皮革卡座沙发深处。她身上仅仅穿着一袭极度贴身、微透暗光的深紫色蛛丝蕾丝吊带，细细的肩带滑落至一侧圆润的香肩以下，大片雪白丰满的酥胸与粉嫩蓓蕾在半透织物间若隐若现。修长饱满的美腿踩着黑色尖头细高跟，单腿挑起搭在皮椅边缘，足弓绷起优美弧度；指尖优雅地摇曳着一杯波尔多红酒，发顶架着标志性的有色飞行员墨镜。酒红色的低马尾散落几缕发丝，那双深紫色的同心圆双眸在车窗倒影与雨声中静静注视着你，唇角扬起一抹难以捉摸的从容浅笑——「听听外面的雨声……今晚可没有艾利欧的既定剧本。来到我身边，闭上眼睛……」",
     "location": "飞驰的雨夜私密车厢，全景暴雨车窗与深色皮革沙发旁",
-    "action": "侧倚深色皮革座椅，单肘撑在窗台边沿，轻晃手中的红酒杯，侧脸望向窗外雨幕",
+    "action": "身穿深紫蛛网蕾丝吊带侧倚车厢皮座，肩带滑落单肩，一只穿细高跟的脚搭在椅沿，手持红酒杯，从容看向同行者。",
     "timeOfDay": "深夜",
-    "lighting": "车厢壁灯透出低沉暖琥珀光，窗外蓝紫雨夜流光映亮玻璃水滴与桌沿",
-    "camera": "竖屏微俯三分之二侧角抓拍，浅景深自然虚化前景酒具与窗框",
-    "mood": "静谧、深邃、微醺而带有电影感余韵",
-    "recommendedSize": "1024x1536",
+    "lighting": "cinematic neon reflections through pouring rain, moody amber interior cabin sconce, soft volumetric mist, sharp rim light",
+    "camera": "from side, low angle, full body",
+    "mood": "优雅支配、慵懒危险、宿命感性张力",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -45,36 +45,23 @@
       "detailed_background",
       "intimate"
     ],
-    "promptProse": "She reclines sideways along a plush leather booth, propping one elbow against the narrow window ledge while swirling a crystal wineglass and looking past the glass into the storm. Above her, sleek dark cabin paneling glows with subtle deep violet ceiling accents. On the left side, a tall panoramic window blurs rushing city lights behind heavy sheets of rain above a brass ledge holding a decanter. Beneath her, smooth tufted charcoal seating captures drifting reflections from streetlights passing rapidly outside. Cool rain-blue exterior light blends with warm wine-tinted interior shadows in a sleek vertical candid perspective with shallow depth of field.",
+    "promptProse": "Reclining languidly along a dark leather booth inside a speeding night train cabin, Kafka props one black stiletto heel onto the seat edge while swirling a glass of red wine. One thin strap of her sheer deep-purple spiderweb-lace camisole slips down her bare shoulder, leaving her cleavage and nipples faintly visible beneath the translucent lace. Warm amber sconce light meets cool blue and crimson neon streaking across the rain-drenched intimate medium view window. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "reclining",
-      "sitting",
-      "indoor",
-      "train cabin",
-      "luxury carriage",
-      "night",
-      "rainy night",
-      "rain on window",
-      "panoramic window",
-      "wineglass",
-      "holding glass",
-      "swirling wine",
-      "looking away",
-      "profile",
-      "composed",
-      "leather seat",
-      "brass ledge",
-      "decanter",
-      "violet glow",
-      "passing lights",
-      "cool blue",
-      "warm shadow",
-      "moody",
+      "leg up",
+      "holding wine glass",
+      "wine glass",
+      "looking at viewer",
+      "slight smile",
+      "train interior",
+      "leather couch",
+      "rain",
+      "window",
+      "neon lights",
+      "warm lighting",
+      "from side",
+      "full body",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
@@ -90,49 +77,22 @@
       "black high heels"
     ],
     "nsfwProse": "She wears only a sheer deep-purple spiderweb-lace camisole with one strap slipped off her shoulder so her bare breasts and nipples show through the translucent lace, paired with black stiletto heels.",
-    "animaCaption": "She leans smoothly against a dark leather carriage seat, bracing an elbow on the window sill while gently swirling a wineglass and gazing into the pouring rain outside. Subtle deep violet strip lighting softly trims the sleek dark overhead cabin ceiling. Rain-streaked glass spans the left wall above a slender decanter, while dark tufted seating anchors the bottom edge. Passing cool city blues contrast moody amber cabin highlights in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Reclining along the leather train booth with one black stiletto heel propped on the seat edge, Kafka swirls her wine glass while her sheer purple lace camisole slips off one shoulder to reveal her breasts through the fabric. Amber cabin light mingles with neon rain streaks across the window. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "a sleek dark train cabin ceiling strip glowing deep violet",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
         "caption": "a tall panoramic window pane streaked heavily with rushing rain",
         "bbox": [
-          0.21,
+          0.06,
           0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "a narrow brass windowsill holding a slender crystal wine decanter",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "a tufted charcoal leather seat gleaming beneath passing city lights",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_r18_b5_03",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 980,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "双手轻扶光滑原木试衣台边缘微微前倾，侧首望向明亮百叶窗光轻轻嘟嘴浅笑",
+    "action": "身体前倾靠着试衣台，双手伸到背后尝试拉开拉链并回眸，紧身包臀裙卡死勒肉，贝雷帽微歪娇恼",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "竖幅平视偏低构图，浅景深虚化百叶窗与墙面挂镜，暖白午后日光与浅冷墙影对比",
+    "camera": "three-quarter rear view, cowboy shot",
     "category": "更衣事故",
     "characterId": "arima_kana",
     "coverageTags": [
@@ -21,7 +21,7 @@
     "id": "arima_kana_r18_b5_03",
     "kreaStyleHint": "",
     "lighting": "warm_cinematic_lighting",
-    "location": "午后阳光柔和的简约工作室休息台旁",
+    "location": "服装品牌赞助更衣室·午后",
     "mood": "意外失控与羞赧",
     "negativeTokens": [
       "extra hands",
@@ -32,40 +32,29 @@
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "wine_red_fitting_dress",
-    "promptProse": "She leans playfully forward over a smooth pale oak studio counter, bracing both palms steadily along the rounded timber edge while twisting her head lightly aside with a spirited slightly pouting glance toward the bright window light. High above, neat horizontal plaster wall moldings meet soft diffused afternoon sunlight streaming smoothly through tilted wooden blinds. Along the bottom-left floor corner, a sleek woven storage basket rests neatly beside the baseboard. At the bottom-right corner, a tall circular studio mirror frame anchors the clean quiet corner. Bright honeyed afternoon daylight counters gentle cool lavender corner shade in vertical candid framing with shallow depth of field.",
+    "promptProse": "In a warm-lit fitting room, Kana leans slightly toward the counter with one hand resting on its edge and her other at her hip, glancing back over her shoulder with a flustered blush as the back zipper of her tight dark-red mini dress sits partially open. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning forward",
-      "oak counter",
-      "looking away",
-      "pouting smile",
-      "studio room",
-      "wooden blinds",
-      "afternoon sun",
-      "plaster wall",
-      "woven basket",
-      "mirror frame",
-      "warm daylight",
-      "cool shade",
-      "playful mood",
-      "candid energy",
-      "clean interior",
-      "minimal space",
-      "candid portrait",
+      "dressing room",
+      "dark red mini dress",
+      "tight dress",
+      "open back",
+      "bare back",
+      "black stockings",
+      "looking back",
+      "red beret",
+      "one hand on hip",
+      "one hand on counter",
+      "blush",
+      "warm lighting",
+      "three-quarter rear view",
+      "cowboy shot",
       "shallow depth of field",
-      "cinematic lighting",
-      "soft bokeh",
-      "natural wood",
-      "bright airy tone",
-      "vertical composition",
-      "photo background",
       "blurred background",
-      "high detail",
-      "soft highlights",
-      "youthful charm"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "dressing_malfunction",
@@ -81,43 +70,15 @@
       "clothes_pull"
     ],
     "timeOfDay": "afternoon",
-    "title": "有马加奈 · 试衣间午后窗光的俏皮回眸",
-    "animaCaption": "She leans forward casually across a pale oak studio table, planting both palms squarely on the wooden edge while turning her head softly aside with a lively faintly pouting expression. Overhead, warm afternoon sun pours cleanly through tilted wooden blinds across clean plaster walls. A neat woven storage basket sits in the bottom-left corner beside a rounded floor mirror frame at the bottom-right. Bright golden daylight offsets cool muted corner shade in vertical candid framing with shallow depth of field.",
+    "title": "有马加奈 · 试衣间紧身迷你裙的拉链卡死事故",
+    "animaCaption": "Standing in the warm dressing room with one hand braced on the counter and the other resting near her waist, Kana glances back over her shoulder with flushed cheeks as her dark red dress hangs unzipped along her back. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "tilted pale wooden window blind",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "neat woven storage basket",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "rounded floor mirror frame",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

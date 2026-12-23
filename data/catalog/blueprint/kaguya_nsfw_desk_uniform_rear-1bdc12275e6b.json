@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_desk_uniform_rear",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1406,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "屈腿侧坐在宽大红木长桌沿旁，一手轻撑桌沿稳住重心，另一手按住摊开的会议记事簿",
+    "action": "撑长桌塌腰翘臀更衣整理受力，裙摆掀起黑丝勒大腿，咬手背回眸羞怯隐忍",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖屏平视偏低视角抓拍，窗棂斜影柔化呈现浅景深",
+    "camera": "horizontal POV, leaning over desk, arched spine, skirt lift, looking back",
     "category": "成人私密",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
@@ -20,45 +20,29 @@
     "id": "kaguya_nsfw_desk_uniform_rear",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "窗外路灯光在制服与白皙肌肤上勾出明暗",
-    "location": "晚霞映照的学生会室长桌旁",
+    "location": "秀知院成年同事会室长桌",
     "mood": "优等生崩坏、秘密放学后",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "official_shuchiin_uniform",
-    "promptProse": "She perches sideways along the sturdy edge of a wide mahogany table, steadying one palm against the wood while pressing her free hand lightly atop an open meeting ledger as she glances off toward the sunset. Overhead, tall arched windows flood the upper room with deep tangerine and amber afternoon sky. Along the left side, towering oak bookshelves hold neatly aligned council binders above the open ledger and resting fountain pen. Below her, glossy dark tabletop wood mirrors long geometric window mullions cutting across warm floorboards. Rich golden sunset glows contrast cool interior corner shadows in a refined vertical candid perspective with shallow depth of field.",
+    "promptProse": "Adult Kaguya leans over the council desk with her skirt raised to her waist and her tights lowered to her thighs. One hand grips the desk while she bites the back of the other and looks over her shoulder. One side of her folded ponytail has come loose; streetlight enters through the window and edges the uniform. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "perched",
-      "sitting",
-      "indoor",
-      "student council room",
-      "after school",
-      "sunset",
-      "golden hour",
-      "mahogany table",
-      "open ledger",
-      "fountain pen",
-      "looking away",
-      "calm",
-      "poised",
-      "arched windows",
-      "orange sky",
-      "bookshelf",
-      "binders",
-      "glossy wood",
-      "window shadows",
-      "long shadows",
-      "warm amber",
-      "cool corner",
-      "refined",
+      "cowboy shot",
+      "pov",
+      "from behind",
+      "looking back",
+      "bent over",
+      "hand on desk",
+      "biting hand",
+      "black uniform dress",
+      "wooden desk",
+      "window light",
+      "dim night lighting",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -72,7 +56,7 @@
       "biting_hand"
     ],
     "timeOfDay": "放学后深夜",
-    "title": "四宫辉夜 · 放学后学生会室的晚霞",
+    "title": "四宫辉夜 · 成年同事会室的秘密放学后",
     "nsfwTokens": [
       "skirt lift",
       "pantyhose pull",
@@ -81,50 +65,14 @@
       "ass",
       "heavy blush"
     ],
-    "animaCaption": "She sits sideways against a polished student council table after hours, bracing one hand along the edge while keeping the other on an open ledger as her eyes drift toward golden windows. Tall sunset-lit casement panes crown the room high overhead. Organized oak bookshelves frame the left wall above the cream notebook, while glossy mahogany reflects diagonal shadows below. Warm amber dusk light meets quiet indigo shadows in a crisp vertical candid angle with shallow depth of field.",
+    "animaCaption": "Bent over the council desk with her uniform skirt lifted and black pantyhose pulled to her thighs, she bares her crotchless panties while biting her hand and glancing back. Pale streetlight edges her flushed face. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "tall arched classroom windows glowing with fiery orange sunset",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "tall polished oak bookshelves stacked cleanly with council binders",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "an open cream meeting ledger pinned by a sleek fountain pen",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "a glossy mahogany conference table reflecting warm angled sunbeams",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

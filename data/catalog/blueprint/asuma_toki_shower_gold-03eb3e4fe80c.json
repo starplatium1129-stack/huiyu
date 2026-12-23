@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_shower_gold",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 879,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "坐于平滑石凳边缘，微垂双眸抬手捋开被水打湿的长发，水雾在暖黄灯光下安静升腾",
+    "action": "一脚放在石凳上，一手抬起湿发，另一手沿身前水流冲洗。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "竖幅暖雾人像构图，略微俯拍的柔和侧角，以金黄蒸汽光晕与浅景深柔和虚化石壁。",
+    "camera": "three-quarter side full-body angle through misty industrial shower spray, slightly low perspective",
     "category": "成人私密",
     "characterId": "asuma_toki",
     "coverageTags": [
@@ -20,7 +20,7 @@
     "id": "asuma_toki_shower_gold",
     "kreaStyleHint": "",
     "lighting": "cool industrial washroom light, spray mist, metallic reflections",
-    "location": "千年据点水汽氤氲的清洗间",
+    "location": "千年 C&C 据点清洗间",
     "mood": "清爽飒爽",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -29,39 +29,27 @@
       "pussy"
     ],
     "outfitId": "nude_state",
-    "promptProse": "She sits calmly atop a smooth wet stone bench inside the quiet washroom, raising one hand gently to brush damp strands away from her cheek while keeping her serene gaze lowered off-camera toward the glistening floor. High overhead, a warm amber recessed ceiling lamp illuminates thick rising plumes of water vapor with a soft golden glow. Pale limestone wall panels vanish delicately into curling mist, lending serene atmospheric depth behind her poised resting silhouette. Across the lower foreground, a gleaming chrome shower fixture glints softly from the left edge while dark slate floor tiles shimmer with warm beads of water on the right. Radiant amber steam light balances cool slate stone shadows, framed from a candid slightly high vertical angle with shallow depth of field.",
+    "promptProse": "Viewed from a slightly low three-quarter side angle inside the misty maintenance shower bay, Toki rests one foot on the stone bench lifting her damp blonde hair with one hand while her other traces the stream between her thighs under cool metallic reflections. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "brushing hair",
-      "looking down",
-      "off-camera gaze",
-      "washroom",
+      "shower",
+      "nude",
+      "wet hair",
+      "raised leg",
+      "hand between legs",
+      "closed eyes",
+      "steam",
       "stone bench",
-      "rising steam",
-      "golden mist",
-      "amber lamp",
-      "limestone wall",
-      "chrome fixture",
-      "slate tiles",
-      "water droplets",
-      "damp hair",
-      "quiet rest",
-      "warm golden glow",
-      "cool charcoal shadows",
-      "slightly high angle",
-      "candid realism",
-      "portrait framing",
-      "atmospheric haze",
-      "soft reflections",
+      "cool lighting",
+      "full body",
+      "from side",
+      "three-quarter view",
+      "slightly low angle",
+      "depth of field",
       "shallow depth of field",
-      "peaceful mood",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -77,42 +65,25 @@
       "depth_of_field"
     ],
     "timeOfDay": "黄昏",
-    "title": "飞鸟马时 · 任务归来的水汽休憩",
-    "animaCaption": "Captured vertically amid glowing steam, she rests gracefully on a smooth stone washroom bench, one hand brushing damp hair aside as her tranquil eyes lower off-camera toward wet floor tiles. Overhead, a recessed amber fixture bathes swirling clouds of warm vapor in rich honeyed radiance. Below, a subtle chrome fixture edge glints on the left opposite dark slate floor stones glistening cleanly with droplets. Golden hazy warmth contrasts softly with cool charcoal stone shadows, rendered via a candid slightly high angle and silky shallow depth of field.",
+    "title": "飞鸟马时 · 任务归来的装甲清洗",
+    "animaCaption": "Viewed from a slightly low three-quarter side angle through misty shower spray, she rests one foot on the stone bench lifting her wet hair while her other hand follows the warm stream. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "warm amber recessed washroom lamp glowing through golden steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "polished chrome rainfall showerhead glinting above drifting vapor",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "matte dark slate floor stone beaded finely with warm water",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

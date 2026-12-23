@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_r18_bunker_bed_mating_press_creampie",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1120,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yorha_2b_r18_bunker_bed_mating_press_creampie",
-    "title": "2B · 水没都市清泉浅滩的波光沉思",
+    "title": "2B · 水没都市清泉浅滩半透湿白衬衫与解下眼罩波光深抚",
     "category": "深层欢愉",
     "characterId": "yorha_2b",
     "outfitId": "sfw_morning_white_cotton_shirt",
@@ -16,10 +16,10 @@
     ],
     "description": "水没都市残破建筑环抱的隐秘浅滩上，清澈见底的泉水波光粼粼。全裸的 2B 卸下了战斗眼罩，银白短发在水光与微风中挂满水珠。她身上仅松松套着一件被清泉完全浸透的半透明薄白衬衫（wet translucent shirt）。冰凉的泉水将薄薄的白布完全紧贴在她极其结实丰腴的成熟胴体上，两只傲然挺拔的饱满双峰与粉嫩乳晕在透明湿布下纤毫毕现。她侧身斜靠在浅水石阶上，修长结实的美腿微屈浮出水面，单手在水波下探入私密处深抚，温热爱液与清澈泉水交融激起层层细碎涟漪，深邃蓝眸泛着动情依恋的水雾轻叹——「只要能留在你身边……这副人造人身躯的心跳……就会永远为你跃动……哈啊……」",
     "location": "水没都市清澈泉水浅滩石阶上",
-    "action": "安静斜靠在水边青苔石阶上，单手轻触泛起涟漪的清澈水面，清冷眸光静静望向沉没高楼倒影",
+    "action": "斜靠水边石阶湿白衬衫紧贴露大胸，解下眼罩蓝眸如钻，单手在水下深层自抚，泉水涟漪娇喘",
     "timeOfDay": "深夜",
     "lighting": "水没都市清泉浅滩月色波光粼粼与废墟幽蓝苔藓微光",
-    "camera": "横向宽幅空灵侧拍，浅景深虚化前景水草与波光，暖白晴光对比清透碧蓝浅水",
+    "camera": "from side, medium shot",
     "mood": "极乐沉沦",
     "sceneTags": [
       "ruins",
@@ -36,44 +36,27 @@
       "masturbation",
       "water_droplets"
     ],
-    "promptProse": "She reclines gracefully along a smooth submerged stone step with her shoulders braced lightly against the mossy ledge, dipping her extended fingertips gently into the cool clear stream to trace widening ripples while gazing pensively off across the flooded ruins. Dappled silver pebbles and sunken concrete blocks lie crisp beneath shallow turquoise water ringed by delicate floating lily pads. Ahead across the calm lagoon, weathered skyscrapers draped in cascading green vines lean quietly against drifting pale mist. Soft sunlight filters through broken glass arches high above, casting sparkling caustic ribbons across every damp stone surface. Warm golden sunbeams pierce cool slate-blue water reflections throughout the quiet city, captured in candid wide framing with shallow depth of field.",
+    "promptProse": "Viewed from the side across a moonlit shallow pool framed by moss-grown ruins and glowing pale flowers, 2B leans back against wet stone without her blindfold, water beads clinging to her face and tear-bright eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "flooded city",
-      "mossy stone steps",
-      "clear shallow water",
+      "reclining",
+      "shallow water",
       "water ripples",
-      "sunken ruins",
-      "vine-draped towers",
-      "floating leaves",
-      "touching water",
-      "pensive gaze",
-      "looking aside",
-      "caustic light",
-      "pale mist",
-      "turquoise lagoon",
-      "quiet serenity",
-      "daylight reflections",
-      "1girl",
-      "solo",
-      "landscape composition",
-      "wide framing",
-      "candid moment",
-      "off-camera gaze",
-      "blurred background",
-      "photo background",
+      "no blindfold",
+      "teary eyes",
+      "heavy blush",
+      "moss",
+      "ruins",
+      "glowing flowers",
+      "moonlight",
+      "night",
+      "from side",
+      "medium shot",
       "shallow depth of field",
-      "natural lighting",
-      "warm cool contrast",
-      "cinematic atmosphere",
-      "soft bokeh",
-      "detailed textures",
-      "natural posture",
-      "expressive face",
-      "ambient light",
-      "rich environment"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_passionate_love",
@@ -100,42 +83,14 @@
       "nier:automata"
     ],
     "identityProseOverride": "YoRHa No.2 Type B from NieR:Automata, an adult android with a silver-white bob, uncovered sapphire-blue eyes and a beauty mark below the left corner of her lips.",
-    "animaCaption": "A woman lounges quietly along smooth mossy stone steps beside a crystal-clear flooded ruin, trailing her fingertips lightly through cool shimmering ripples while gazing pensively off toward distant sunken towers. Rounded silver pebbles and broken concrete blocks show sharply beneath tranquil turquoise water near delicate floating green leaves. Weathered vine-draped skyscraper ruins rise peacefully out of soft pale mist under a bright overcast afternoon sky. Warm sunlight flickers across cool aqua water reflections in candid wide framing.",
+    "animaCaption": "Reclining unblindfolded along a mossy stone step in the moonlit flooded ruins, she wears only a soaked white shirt clinging transparently over her chest while one hand slips beneath the rippling shallow water between her thighs with misty, flushed emotion. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "a weathered vine-draped concrete tower rising from mist",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "a cluster of smooth mossy pebbles beneath rippling water",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "a drifting veil of bright sunlit mist across the sky",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_r18_b6_01",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 100,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "tobiichi_origami_r18_b6_01",
-    "title": "鸢一折纸 · 深夜公寓的数据终端",
+    "title": "鸢一折纸 · AST紧身战甲绝灭天使主控跨坐",
     "category": "主控骑乘",
     "characterId": "tobiichi_origami",
-    "description": "深夜单身公寓里，她与身旁同伴并肩靠坐在低矮沙发与地毯边缘，低头核对悬浮与桌面上的监测终端读数。",
-    "location": "深夜现代极简风单身公寓起居区",
-    "action": "屈膝靠坐在厚实灰色地毯与矮沙发之间，双手稳稳托持发光平板终端置于膝前，专注垂眸浏览屏幕数据",
+    "description": "极度痴女的主动出击。折纸身上只穿着AST装甲服拆卸后的紧身白色乳胶连体衣，拉链彻底敞开到底。银色短发下的一对天蓝眼眸平静无波却散发着极度痴狂的执念，跨坐在你腰间毫不犹豫地全根没入，毫无表情地报出精密数据——「士道的心率已经到达142……请不要忍耐，全部射在里面是唯一的最优解。」",
+    "location": "折纸单身公寓·深夜",
+    "action": "跨坐腰间紧身胶衣全敞露双峰，银短发三无表情，狂热报数据疯狂沉腰",
     "timeOfDay": "night",
-    "lighting": "屏幕冷白蓝光映亮桌面与近处墙面，落地窗外城市霓虹微光补足层次",
-    "camera": "低机位宽幅横构图，冷白屏光映亮前景，暖壁灯与冷夜幕反差",
-    "mood": "冷峻、专注、紧凑、静谧",
+    "lighting": "warm_cinematic_lighting",
+    "camera": "low angle, pov, cowboy shot",
+    "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -30,41 +29,28 @@
       "open_clothes",
       "bare_breasts"
     ],
-    "promptProse": "She sits comfortably against the front cushion of a low gray sofa on plush carpeting, holding a slim illuminated tablet steadily against her knees with both hands while gazing calmly downward at the pale glow. Cool bluish screen light reflects softly off her poised fingertips and across the clear edge of a minimalist tempered-glass coffee table. Floor-to-ceiling sheer window panels frame blurred midnight apartment towers shimmering peacefully across the quiet urban horizon. A recessed amber wall strip casts soft warmth behind matte charcoal shelving holding neatly aligned ceramic vessels. Warm recessed wall glow contrasts against cool cyan tablet illumination in candid wide horizontal framing with shallow depth of field.",
+    "promptProse": "Astride her partner's lap on the bed of her quiet apartment late at night, Origami has pulled the front zipper of her tight white latex AST pilot suit completely open down to her hips. Baring her pale breasts and nipples, she rides intently in cowgirl position while keeping her gaze fixed straight down with a composed, faintly flushed deadpan expression under soft warm bedroom lamplight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "horizontal composition",
-      "wide shot",
-      "sitting",
-      "on floor",
-      "leaning on sofa",
-      "holding tablet",
-      "tablet",
-      "glowing screen",
-      "looking down",
-      "focused",
-      "modern apartment",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "expressionless",
+      "looking at viewer",
+      "blush",
+      "bed",
+      "bedroom",
+      "warm lighting",
       "night",
-      "carpet",
-      "glass table",
-      "city lights",
-      "warm and cool contrast",
-      "indoor",
-      "quiet",
-      "minimalist",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "cinematic lighting",
-      "candid",
-      "calm",
-      "soft glow",
-      "blue light",
       "blurred background",
-      "photo background",
-      "detailed background"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -96,41 +82,13 @@
       "hair_ornament"
     ],
     "identityProseOverride": "Origami Tobiichi from Date A Live, with short snow-white hair, pale blue eyes and a hair ornament.",
-    "animaCaption": "She sits calmly upon soft gray carpeting leaning lightly against the sofa edge, cradling an illuminated tablet firmly across her knees while studying the screen quietly below. A sleek glass coffee table and neat ceramic vase sit dimly lit beside the wide apartment window. Cool distant city towers glow peacefully behind sheer vertical window shades in midnight stillness. Warm amber wall lighting balances cool cyan screen glow in candid wide framing with shallow depth of field.",
+    "animaCaption": "Riding astride her partner's lap on the bedroom bed with her white latex pilot suit unzipped to her hips, Origami keeps a composed, faintly flushed expression as she moves above him. Warm night room light reflects softly across her bare breasts and glossy white suit. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "clear minimalist glass coffee table",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "tall dark apartment window city glow",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "recessed warm amber ceiling light strip",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

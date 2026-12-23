@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "chizuru_r18_apartment_bed_surrender",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 1881,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "chizuru_r18_apartment_bed_surrender",
     "characterId": "mizuhara_chizuru",
-    "title": "水原千鹤 · 隔壁单间的深夜轻语",
+    "title": "水原千鹤 · 隔壁单间的真情沦陷",
     "category": "私密情欲",
     "outfitId": "apartment_cozy_sweatshirt",
     "adult": true,
@@ -16,43 +16,33 @@
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@hisasi",
     "description": "深夜合租公寓私密卧室内，宽松的卫衣被推至胸上，露出雪白饱满的柔软双峰与粉嫩乳尖。千鹤侧躺在柔软的床垫上，修长笔直的黑丝长腿微曲分开，眼眶泛红噙着动情泪水——「别用租借女友的眼神看着我……现在的我……只是属于你的千鹤……」",
-    "action": "侧卧在柔软白色床单间，单手轻拥抱枕另一手抚开鬓发，望向窗帘微缝轻叹浅笑",
-    "location": "月色轻渗的私人单人公寓卧室床榻上",
+    "action": "侧卧在公寓床上，卫衣掀起露出胸部，修长美腿微曲分开，含泪娇喘求欢",
+    "location": "千鹤私人单人公寓卧室内",
     "timeOfDay": "深夜",
     "mood": "真情沦陷",
     "lighting": "昏黄床头台灯洒在肌肤上的温软侧光",
-    "camera": "竖构图低角度柔光近景，展现月色窗缝与白床单纵深",
+    "camera": "cowboy shot, high angle from above, three-quarter intimate framing",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "lying on side",
-      "white bedsheets",
-      "hugging bolster",
-      "brushing hair",
-      "gentle smile",
-      "off-camera gaze",
-      "curtain moonlight",
-      "quiet bedroom",
-      "late night",
-      "plaster ceiling",
-      "silver shadow",
-      "curtain slit",
-      "sheet folds",
-      "oak bed frame",
-      "woven runner",
-      "cool silver moonlight",
-      "warm ambient shadow",
+      "adult",
+      "sweatshirt lift",
+      "bare breasts",
+      "pink nipples",
+      "lying on bed",
+      "spread legs",
+      "blush",
+      "tears",
+      "bedroom",
+      "intimate",
+      "cowboy shot",
+      "high angle",
+      "from above",
+      "three-quarter view",
+      "reclining",
+      "desk lamp",
+      "warm lighting",
       "shallow depth of field",
-      "candid portrait",
-      "low angle",
-      "serene sigh",
-      "intimate calm",
-      "soft linen",
-      "relaxed posture",
-      "peaceful night"
+      "blurred background",
+      "photo background"
     ],
     "sceneTags": [
       "bedroom",
@@ -68,47 +58,22 @@
       "from_above",
       "three_quarter_view"
     ],
-    "promptProse": "She rests on her side nestled into crisp white cotton sheets, hugging a soft bolster pillow lightly with one arm while her other hand brushes loose strands behind her ear as she gazes calmly toward a thin slit of moonlight between the curtains with a faint gentle smile. Overhead, pale plaster ceiling corners fade smoothly into silver-blue nocturnal shadows above the wall trim. Soft vertical light bands drift down from the upper curtain track across the quiet bedroom backdrop. Below her resting hip, soft ruffled white sheet folds meet the simple oak bed platform corner above a quiet woven floor runner. Cool silver moonlight balances subtle warm lamp spill at a candid vertical angle with shallow depth of field.",
+    "promptProse": "Framed from a softly elevated high angle looking down across her private apartment bed, Chizuru reclines with her loose sweatshirt gathered above her bare breasts and rosy nipples, parting her slender thighs in tearful, deeply flushed surrender beneath warm desk-lamp lighting. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Lying comfortably on her side on crisp white bedsheets, she cradles a soft bolster pillow while brushing hair softly from her cheek and gazing calmly toward a moonlit curtain slit with a quiet smile. Above, pale ceiling corners fall softly into cool night shadow. Along the lower edge, smooth sheet folds overhang the low oak bed frame beside a woven floor runner. Cool silver moonlight softens warm interior shadows through candid vertical portrait framing and softly blurred background depth with delicate tonal contrast.",
+    "animaCaption": "Seen from an intimate high angle looking down over her apartment bed, Chizuru reclines with her loose pullover lifted above her bare breasts and pink nipples while parting her slender thighs. Tears shimmer in her eyes alongside a deep blush under the warm desk lamp glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "pale plaster bedroom ceiling softened by silver-blue nocturnal shadows",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "neat crisp white cotton sheet folds draping off the bed corner",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low oak bed platform edge resting beside a pale woven floor runner",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "nsfwProse": "",
+    "nsfwTokens": [],
+    "compositionIntent": "single"
   }
 }

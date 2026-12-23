@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "akeno_nsfw_hot_spring_translucent_solo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1299,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "akeno_nsfw_hot_spring_translucent_solo",
-    "title": "姬岛朱乃 · 竹林秘汤雾夜低语",
+    "title": "姬岛朱乃 · 露天温泉的湿身紫纱低语",
     "category": "水光私语",
     "characterId": "akeno_himejima",
-    "description": "深夜竹林掩映的露天石池热雾缭绕，灯笼微光照亮水波与湿润石沿。",
-    "location": "深山竹林深处的露天石砌温泉池。",
-    "action": "斜倚在温热温泉石池边缘，指尖轻拨浮在水面的红叶与涟漪，目光安静垂向荡漾的水面。",
+    "description": "夜雾缭绕的露天秘境温泉中，天然岩石池水冒着温暖蒸汽。朱乃身上仅穿一件极薄的半透明深紫蕾丝晨袍斜靠在光滑石壁上，温水浸透薄纱紧紧吸附在胸脯与细腰上，粉嫩乳晕若隐若现。她的单手轻按在浸在水下的两腿之间，水珠顺着下巴与修长的锁骨滴落，微张樱唇发出按捺不住的甜美喘息——「啊啦……泡得太久，身体都要被热气化掉了……要不要进来，帮朱乃好好降一降温呢？」",
+    "location": "深山竹林深处的露天秘境温泉石池",
+    "action": "斜靠在温泉池壁边，浸水半透明紫纱吸附在娇躯上，单手在水面下自抚，眼神迷离微喘",
     "timeOfDay": "深夜温泉",
-    "lighting": "岸边石灯笼的暖橘烛光穿透乳白雾气，在深青水面与竹叶间晕出柔和光斑。",
-    "camera": "竖构图微俯侧拍，上方竹影夜雾垂落至池沿青石与飘落红叶水面",
-    "mood": "朦胧、静谧、幽微",
+    "lighting": "岩石旁竹制油灯与月色交织的光雾",
+    "camera": "steamy slightly high three-quarter rock-pool angle peering through night vapor over clinging translucent purple lace negligee, medium shot",
+    "mood": "唯美水光",
     "sceneTags": [
       "onsen",
       "hot_springs",
@@ -34,43 +34,31 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She leans comfortably along the smooth rim of a thermal stone bath, trailing her fingertips across delicate ripples around a floating red maple leaf while her eyes rest quietly on the water. High above, slender bamboo stalks sway silently into wisps of translucent steam drifting beneath the deep indigo mountain sky. Moss-tufted volcanic boulders and soft lantern glow enclose both flanks of the secluded outdoor spring with natural forest calm. At the bottom edge, wet granite rim stones meet glassy amber-lit ripples carrying scattered autumn leaves across the tranquil surface. Warm paper-lantern light balances cool forest mist in a serene vertical candid perspective shaped by shallow depth of field.",
+    "promptProse": "Captured from a steamy slightly high three-quarter perspective above the secluded stone hot spring ringed by bamboo at night, Akeno reclines against smooth wet rocks as cool moonlight and amber lanterns glint over water droplets and her clinging translucent purple lace negligee. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "bamboo forest",
-      "outdoor hot spring",
-      "late night",
-      "leaning on rim",
-      "touching water",
-      "downcast gaze",
-      "off-camera gaze",
-      "red maple leaf",
-      "water ripples",
-      "tall bamboo",
-      "drifting steam",
-      "mossy granite",
-      "stone bath",
-      "warm lantern glow",
-      "indigo night sky",
-      "forest mist",
-      "calm surface",
-      "autumn leaves",
-      "secluded nature",
-      "tranquil mood",
+      "hot spring",
+      "steam",
+      "rock",
+      "bamboo",
+      "reclining",
+      "wet hair",
+      "wet skin",
+      "blush",
+      "parted lips",
+      "moonlight",
+      "lantern",
+      "night",
+      "medium shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field",
       "shallow depth of field",
-      "candid vertical",
-      "soft bokeh",
-      "wet stone texture",
-      "warm-cool contrast",
-      "atmospheric vapor",
-      "serene night",
-      "natural setting",
-      "gentle reflections"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "purple_lace_negligee",
     "coverageTags": [
       "nsfw",
@@ -82,7 +70,7 @@
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
     "animaStyleHint": "r18_explicit_h_cg",
-    "animaCaption": "In a tranquil midnight vertical portrait, she rests comfortably against the wet stone rim of a secluded bamboo-forest hot spring. Her fingertips softly disturb calm ripples around a floating crimson maple leaf while her gaze stays quietly downcast toward the water. Tall bamboo trunks fade above her into curling pale steam under cool night sky tones. Mossy wet granite edges and lantern-lit crimson autumn leaves anchor the bottom edge in serene warm-cool contrast and gentle shallow focus.",
+    "animaCaption": "Captured from a steamy slightly high three-quarter angle over the moonlit bamboo rock spring, Akeno leans back in her soaked see-through purple-and-black lace negligee clinging transparently to her nipples while slipping one hand beneath steaming water between her thighs with parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "purple negligee",
@@ -95,37 +83,19 @@
     ],
     "nsfwProse": "Her sheer violet silk negligee with black lace trim is soaked through and clings transparently over her chest and waist, while one hand rests submerged between her parted thighs.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall bamboo stalks rising into drifting white mountain steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "rough mossy granite pool rim wet from rising thermal mist",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "crimson maple leaf floating gently across rippled spring water",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
     ]

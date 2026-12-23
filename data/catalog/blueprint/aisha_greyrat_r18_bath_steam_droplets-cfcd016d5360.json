@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_r18_bath_steam_droplets",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 492,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "aisha_greyrat_r18_bath_steam_droplets",
-    "title": "雾气私汤的石阶夜色",
+    "title": "爱夏·雾气私汤凝脂",
     "outfitId": "nsfw_nude",
-    "action": "坐在温汤石砌阶梯上，手指轻拢湿润发梢，偏头望向暖雾与水纹",
+    "action": "全裸坐在石砌温汤阶梯上，双膝微微分开，晶莹水珠沿锁骨与丰满双乳滚落，单手挽住湿润马尾回眸轻喘",
     "location": "宅邸私人石砌温汤浴室",
     "timeOfDay": "深夜",
-    "lighting": "壁挂铜灯透出暖金光芒，水汽折射出柔美朦胧的高光",
-    "mood": "温热、静谧、略带私密诗意的深夜",
-    "camera": "竖构图微俯近侧拍，串联上方暖雾木梁、湿润石阶与荡漾汤面",
+    "lighting": "悬挂防风铜壁灯散发的温润暖光与水面漫反射",
+    "mood": "湿热潮红与纯粹肉感",
+    "camera": "medium shot, three-quarter view, high angle",
     "category": "成人",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "adult_only",
       "bathhouse",
@@ -29,41 +29,26 @@
       "night",
       "lantern"
     ],
-    "description": "深夜幽静的宅邸石砌温汤里，她坐在微暖的石阶边缘，双手轻撩湿润发尾，侧头静望飘散在空气里的柔白水雾。",
-    "promptProse": "She sits gracefully on a submerged stone bath step with one hand lifting damp strands of hair away from her cheek, turning her head calmly toward glowing mist and water ripples. Above her, warm cypress ceiling beams soften behind dense curling plumes of rising vapor tinted pale gold by high recessed wall sconces. Textured dark slate stonework encloses both sides of the private chamber, softened by tiny gleaming beads of condensation along carved stone ledges. Along the lower margin, wet slate steps merge into tranquil rippling bath water reflecting diffused amber arcs across the surface. Warm amber sconce radiance softens cool misty shadows in a quiet vertical candid perspective shaped by shallow depth of field.",
+    "description": "在深夜静谧的宅邸私密浴池中，温热的水汽在古朴石壁间徐徐蒸腾。爱夏褪去所有衣物全裸坐在浸没于温水中的青石阶梯上，双膝自然微分。滚烫的温泉水汽将雪白剔透的肌肤蒸透成诱人的淡绯色，晶莹剔透的水珠顺着优美锁骨、饱满娇挺的双乳与粉色乳头缓缓滑下，在紧致小腹与修长腿根凝聚滴落。她一手轻挽因吸饱水汽而服帖在颈侧的深栗红马尾，微张樱唇呼出微热白汽，眼神湿润而动情。",
+    "promptProse": "She sits on submerged stone steps, gathering her wet ponytail with one hand as she glances back. Warm wall-lamp light reflects from the water through the steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "private bath",
-      "nighttime",
-      "masonry walls",
-      "stone step",
-      "seated",
-      "touching damp hair",
-      "side gaze",
-      "off-camera gaze",
-      "dense steam",
-      "rising vapor",
-      "cedar ceiling",
-      "wet slate",
-      "condensation droplets",
-      "rippling water",
-      "amber sconce light",
-      "warm mist",
-      "cool shadows",
-      "water reflection",
-      "tranquil solitude",
-      "tactile stone",
+      "hot spring",
+      "stone bath",
+      "steam",
+      "nude",
+      "sitting",
+      "wet hair",
+      "lantern",
+      "night",
+      "wet skin",
+      "water droplets",
+      "hair gathering",
+      "looking back",
+      "stone steps",
+      "warm lighting",
       "shallow depth of field",
-      "candid vertical",
-      "soft bokeh",
-      "atmospheric haze",
-      "warm-cool contrast",
-      "late night",
-      "quiet chamber",
-      "serene mood",
-      "cinematic steam"
+      "blurred background",
+      "photo background"
     ],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -78,41 +63,14 @@
     "coverageTags": [
       "intimate"
     ],
-    "animaCaption": "A serene vertical night portrait frames her seated on a smooth stone step inside a private masonry bath chamber, veiled by warm drifting steam. One hand gently gathers damp strands of hair near her shoulder as her gaze turns off-camera toward shimmering water ripples. Overhead cypress beams disappear softly into pale golden vapor lit by quiet wall sconces. Glistening dark slate and rippling warm water fill the lower edge under shallow depth of field and soft contrast.",
+    "animaCaption": "She gathers her wet ponytail while seated on the submerged steps. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "warm cedar bathhouse ceiling beam shrouded in curling vapor",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "smooth wet slate bath step sparkling with warm condensation",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "rippling thermal bath water reflecting amber wall sconces",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

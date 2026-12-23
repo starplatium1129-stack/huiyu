@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_phrolova_sc09",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3509,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "侧坐在黑色三角钢琴前的琴凳上，一只手轻触象牙琴键，微仰下颌望向洒满月光的高耸彩绘玻璃窗",
+    "action": "坐于钢琴琴凳敞开白衬衫衣襟，双腿微张喘息仰望",
     "adult": true,
-    "animaCaption": "She perches gently sideways on a piano bench inside a quiet moonlit rehearsal hall, letting fingertips brush lightly across ivory keys while lifting her chin toward a towering stained-glass window. Brilliant silver moonlight beams overhead through muted arched panes into deep hall shadows. Carved stone pillars anchor the left side cleanly, mirrored by dark mahogany wood on the right. Glossy piano keys finish the lower margin. Cool lunar brilliance balances deep evening quiet in a poetic vertical portrait with blurred background.",
-    "camera": "竖屏高彩窗对称低光抓拍，冷银月光洒向黑漆钢琴与白键",
+    "animaCaption": "Sitting on a grand piano bench in moonlight with her unbuttoned white shirt falling open off her shoulders, she exposes her bare breasts and black thigh-highs while gazing at the viewer with teary eyes and parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "camera": "中景，平视",
     "category": "深层欢愉",
     "characterId": "phrolova_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "空旷的弦乐排练厅万籁俱寂，月光顺着琴盖滑落在泛黄的乐谱纸上，角落放着大提琴盒与散落的红色彼岸花。",
+    "description": "深夜月光洒进排练厅，弗洛洛坐在三角钢琴琴凳上，宽大的指挥白衬衫纽扣尽数解开滑落双肩，露出雪白双峰与黑色过膝袜，异色赤瞳迷离含泪。",
     "id": "wuwa_phrolova_sc09",
-    "lighting": "银白月光形成斜向光柱照亮钢琴与琴凳，其余空间隐入深沉阴影",
+    "lighting": "高窗银色月光与地上烛台暖辉",
     "location": "月光弦乐排练厅钢琴前",
     "mature": true,
-    "mood": "忧郁、优雅、充满孤独的艺术张力",
+    "mood": "克制崩解",
     "negativeTokens": [
       "censored",
       "mosaic"
@@ -33,41 +33,34 @@
       "pussy"
     ],
     "outfitId": "unbuttoned_conductor_shirt_r18",
-    "promptProse": "She sits sideways along a cushioned piano bench resting slender fingertips gently atop smooth ivory keys, chin lifted delicately upward as her quiet gaze drifts toward shimmering moonlight pouring through stained glass. Towering overhead, a tall arched hall window filled with muted painted glass casts luminous silver-blue radiance across high stone vaults. To the left, carved pale columns catch cool moonlight cleanly, balanced on the right by deep dark mahogany acoustic panels fading into shadow. Along the bottom foreground, glossy ebony piano lacquer mirrors crisp silver highlights along the keyboard edge. Cool radiant moonlight offsets hushed shadowy concert wood in a lyrical vertical framing with shallow depth of field.",
+    "promptProse": "Seated on the bench before a moonlit grand piano, Phrolova lets her unbuttoned white Victorian shirt slip off her shoulders, baring her breasts and black thigh-highs as her composure melts into a breathless blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "indoors",
-      "rehearsal hall",
-      "moonlit night",
-      "stained glass",
-      "arched window",
-      "grand piano",
-      "ivory keys",
+      "long hair",
+      "eyepatch",
+      "red flower",
+      "unbuttoned shirt",
+      "white shirt",
+      "open clothes",
+      "black thighhighs",
+      "nude",
+      "bare breasts",
+      "nipples",
+      "sitting",
       "piano bench",
-      "stone pillar",
-      "mahogany panel",
-      "silver moonlight",
-      "sitting sideways",
-      "touching keys",
-      "looking up",
-      "poised longing",
-      "cool lunar blue",
-      "deep dark shadow",
+      "grand piano",
+      "spread legs",
+      "heavy blush",
+      "teary eyes",
+      "parted lips",
+      "looking at viewer",
+      "rehearsal hall",
+      "moonlight",
+      "medium shot",
       "shallow depth of field",
-      "lyrical night",
-      "architectural height",
-      "soft shimmer",
-      "candid view",
-      "glossy lacquer",
-      "peaceful hall",
-      "ethereal glow",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -87,48 +80,21 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "弗洛洛 · 月光排练厅琴凳上的低吟乐章",
+    "title": "弗洛洛 · 排练厅琴凳敞开指挥白衬衫与彼岸红花眼罩",
     "mossCharacterBox": [
-      0.28,
+      0.06,
       0.18,
-      0.92,
-      0.84
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall arched stained-glass window glowing brightly with silver moonlight",
         "bbox": [
+          0.06,
           0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "carved stone rehearsal hall pillar catching pale blue gleam",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
+          0.72,
           0.17
-        ]
-      },
-      {
-        "caption": "arched mahogany panel frame receding softly into dark corner",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "glossy black piano edge lined with glowing ivory keys",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
         ]
       }
     ]

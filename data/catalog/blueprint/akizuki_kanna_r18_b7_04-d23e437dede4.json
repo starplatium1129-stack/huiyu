@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_r18_b7_04",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1165,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "斜倚在柔软床榻与靠枕上，侧脸望向微亮窗外，呼吸平缓沉静",
+    "action": "仰卧床榻全裸自抚抽送，黑羽拍打被单，粉色眼眸含泪弓腰失神高潮",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖构图低角度侧拍，沿半透窗帘夜光垂落至蓬松靠枕与柔和床沿",
+    "camera": "medium shot",
     "category": "私密自持",
     "characterId": "akizuki_kanna",
     "coverageTags": [
@@ -17,12 +17,12 @@
       "self_control",
       "special_nsfw"
     ],
-    "description": "深夜幽暗的单身公寓卧房内，她侧身倚靠在蓬松软枕与叠起薄毯之间，目光垂向窗棂外寂静街灯，指尖轻搭凉意床单边缘。",
+    "description": "摘下巨大红色发带与死神镰刀。栞那浑身赤裸躺在凌乱的羽绒被上，银白长发披散。手指在湿成一片的私处急速抽送，死神羽翼在床头无意识地拍打着，粉色眼眸满溢动情的泪水——「什么掌管死亡的神明啊……现在的我……明明只想做你一个人的可爱女仆……哈啊……」",
     "id": "akizuki_kanna_r18_b7_04",
     "kreaStyleHint": "",
-    "lighting": "窗外冷青街灯透过帘缝铺洒床尾，床头小台灯晕开柔和琥珀暖光",
-    "location": "深夜拉着半透窗帘的单身公寓卧房",
-    "mood": "静谧、克制、微凉夜色中的私密独处",
+    "lighting": "silver_moonlight",
+    "location": "栞那单身公寓卧房·深夜",
+    "mood": "独处沉沦与情绪释放",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -33,42 +33,29 @@
       "spread legs"
     ],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "She leans softly back against stacked bed pillows resting one hand casually beside her hip, turning her profile peacefully toward the faintly luminous curtains across the quiet room. High above, tall translucent curtains filter silvery midnight glow across the quiet ceiling corner and soft plaster wall. Minimal apartment shelving and faint distant street silhouettes dissolve into peaceful indigo haze along the shadowed perimeter. At the bottom edge, soft folded gray duvet layers rest cleanly beside a matte table lamp radiating a faint ember-like warm aura. Warm bedside ember light counters pale moonlight cyan in a serene vertical candid perspective shaped by shallow depth of field.",
+    "promptProse": "She lies on rumpled sheets with her wings against the headboard, one hand between her legs. Moonlight crosses her hair and the pillows. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "apartment bedroom",
-      "late night",
-      "sheer curtain",
-      "moonlight filter",
-      "leaning on pillows",
-      "side profile",
-      "off-camera gaze",
-      "calm expression",
-      "gray duvet",
-      "bedside lamp",
-      "ember glow",
-      "dim bedroom",
-      "indigo shadows",
-      "cool moonlight",
-      "warm lamp accent",
-      "minimalist interior",
-      "quiet breathing",
-      "serene night",
-      "soft fabrics",
+      "bedroom",
+      "nude",
+      "lying",
+      "on back",
+      "on bed",
+      "bed sheet",
+      "pillow",
+      "black wings",
+      "masturbation",
+      "arched back",
+      "tears",
+      "blush",
+      "moonlight",
+      "night",
+      "medium shot",
+      "high angle",
       "shallow depth of field",
-      "candid vertical",
-      "soft bokeh",
-      "muted palette",
-      "intimate calm",
-      "warm-cool contrast",
-      "night stillness",
-      "translucent light",
-      "peaceful rest",
-      "cinematic shadows"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",
@@ -84,7 +71,7 @@
       "pink_nipples"
     ],
     "timeOfDay": "night",
-    "title": "明月栞那 · 深夜卧房的余烬与微光",
+    "title": "明月栞那 · 死神公寓床单上的贪心宣泄独奏",
     "identityProseOverride": "Kanna Akizuki from Cafe Stella and the Reapers' Butterflies, with long white hair worn loose, an ahoge and pink eyes.",
     "identityTokensOverride": [
       "akizuki_kanna",
@@ -95,41 +82,24 @@
       "ahoge",
       "pink_eyes"
     ],
-    "animaCaption": "In a calm late-night vertical portrait, she leans peacefully against plump pillows on a modest apartment bed, turning her side profile toward a softly lit window. Her breathing looks unhurried as faint moonlight filters gently through translucent curtains overhead. Dim quiet apartment walls melt softly away into cool indigo shadows around her relaxed resting frame. Folded gray duvet layers and a warm ember-glowing bedside lamp anchor the bottom plane against cool midnight shadows in gentle shallow focus.",
+    "animaCaption": "Nude on rumpled sheets with black wings splayed against the headboard, she arches her back and fingers her wet sex. Silver moonlight catches tears brimming in her flushed, overwhelmed eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "translucent sheer window curtain filtering dim pale city moonlight",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "soft quilted gray duvet folded smoothly along the bed edge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "round matte nightstand lamp glowing softly with ember warmth",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

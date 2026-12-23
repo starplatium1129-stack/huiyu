@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_intimate_villa_hot_spring",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2034,
   "createdAt": "2026-10-26T13:01:02.369Z",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "characterId": "sawamura_spencer_eriri",
     "outfitId": "weekend_apron",
@@ -12,48 +12,36 @@
     "title": "英梨梨 · 那须高原私家温泉的水汽微醺",
     "category": "私密温存",
     "description": "在泽村家那须高原的度假别墅内，私人露天风吕水汽蒸腾。英梨梨将标志性的长金发盘在脑后，浸泡在温热的泉水中。当听到屏风后传来的呼唤时，她整个人像熟透的红苹果般沉进水里只露出眼睛，水珠顺着白皙滑腻的肩头滑落，羞愤地娇叱对方不许转过身来。",
-    "recommendedSize": "1024x1536",
-    "location": "暮色苍茫、水汽蒸腾的高原私家露天温泉",
-    "action": "坐靠在温热平滑的石砌泉池边缘，双臂轻搭青苔岩边，侧眸静望暮色山林。",
+    "recommendedSize": "832x1216",
+    "location": "private mountain villa outdoor onsen",
+    "action": "家那须高原的度假别墅内，私人露天风吕水汽蒸腾，英梨梨将标志性的长金发盘在脑后",
     "timeOfDay": "dusk",
     "lighting": "steamy dusk light with pine trees silhouetted",
-    "camera": "暮色露天温泉竖屏构图，氤氲青灰水面延伸至雾蒙蒙杉木群山。",
+    "camera": "slightly high angle, three-quarter view, medium shot",
     "mood": "动情与水光",
-    "promptProse": "She leans comfortably against the smooth heated granite rim of the outdoor spring, draping her arms lightly across mossy rocks while gazing serenely sideways toward misty mountain silhouettes. High above the elevated Nasu plateau, twilight clouds drift dimly over dark cedar mountain ridges fading gently into dusk. Flanking her left side, weathered granite boulders dotted with green moss hold steady heat along the quiet pool curve. Opposite on the right, translucent white plumes of warm steam float gracefully over rippling turquoise-slate mineral water below. Cool fading twilight mountain blues contrast richly with muted warm lantern steam in a serene vertical candid perspective with soft shallow depth of field.",
+    "promptProse": "Captured from a slightly high three-quarter angle beside a private highland outdoor hot spring at sunset, Eriri pins her damp blonde hair into a bun and sinks hastily up to her collarbone in the steaming ripples. Warm dusk light glows through rising mist as she glares up in flustered, blushing protest. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "outdoor onsen",
       "hot spring",
-      "highland",
-      "twilight",
-      "dusk",
+      "onsen",
       "steam",
-      "mist",
-      "mossy rocks",
-      "granite pool",
-      "resting arms",
-      "leaning",
-      "looking away",
-      "serene",
-      "relaxed",
-      "cedar mountains",
-      "turquoise water",
-      "ripples",
-      "cool twilight",
-      "warm vapor",
-      "secluded",
-      "candid",
+      "soaking",
+      "hair bun",
+      "wet hair",
+      "wet skin",
+      "fang",
+      "heavy blush",
+      "embarrassed",
+      "looking up",
+      "sunset",
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
       "shallow depth of field",
-      "outdoors",
-      "evening",
-      "tranquil"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She rests calmly beside mossy stone boulders along a private outdoor highland hot spring at dusk, looking sideways across steaming slate-blue water toward distant mountains. Overhead, misty cedar ridges silhouette cleanly beneath pale fading twilight sky. On both sides, dark granite stones and drifting vapor plumes frame the gently rippling pool below. Cool evening mountain blues blend softly against faint warm bath glow in a vertical candid angle with shallow depth of field. Rising vapor softens the mountain horizon, deepening the secluded hush of the highland sanctuary.",
+    "animaCaption": "Viewed from a warm slightly high three-quarter angle in a steaming highland villa hot spring at dusk, Eriri soaks nude up to her collarbone with her blonde hair pinned in a damp bun, sinking low and glaring upward with a crimson blush and tiny fang. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": false,
     "rating": "R15",
     "mature": false,
@@ -81,48 +69,12 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.28,
-      0.18,
-      0.92,
-      0.84
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "misty cedar mountain ridges silhouetted beneath pale twilight sky",
-        "bbox": [
-          0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "weathered mossy granite boulder framing steaming pool edge",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
-          0.17
-        ]
-      },
-      {
-        "caption": "rising pale plumes of warm vapor floating over water",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "steaming turquoise-slate spring water rippling gently below",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": []
   }
 }

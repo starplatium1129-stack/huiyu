@@ -1,64 +1,48 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_r18_hot_spring",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 523,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "半沉在冒着白雾的温泉池水里，斜靠黑岩边仰头望向落雪夜空。",
+    "action": "泡在温泉中仰头望雪",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏略高斜侧抓拍，突出黑岩积雪与飘雪夜色蒸汽，浅景深。",
+    "camera": "intimate medium shot",
     "category": "成人",
     "characterId": "surtr_arknights",
-    "description": "飘雪的北境露天温泉池中，她斜倚在覆雪的黑岩边缘，微仰起头静静望向夜空中缓缓飘落的细雪。",
+    "description": "北境山谷被白雪覆盖的露天天然温泉中，史尔特尔将整个人浸泡在滚烫的泉水里，仰头凝望着漫天落雪。湿透的红发散落于泉面，雪白饱满的胸脯在水汽中起伏——「这池热水的温度勉强能让我感到舒服……别站在岸上吹冷风了，下来和我一起泡。」",
     "id": "surtr_arknights_r18_hot_spring",
     "kreaStyleHint": "",
-    "lighting": "池畔木灯暖红火光映亮蒸汽，与北境清冷蓝白雪色形成鲜明反差",
-    "location": "覆雪北境露天温泉·夜",
-    "mood": "冷艳、静谧、冷暖交织的雪夜",
+    "lighting": "steam and moonlight",
+    "location": "北境温泉",
+    "mood": "松弛温热",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
     ],
     "outfitId": "black_camisole",
-    "promptProse": "She rests half-submerged in steaming outdoor thermal water, leaning her back softly against smooth wet volcanic black basalt while tilting her head upward toward pale drifting snowflakes tumbling from midnight skies. High above, snow-blanketed dark jagged cliffs silhouette boldly beneath swirling white flakes against deep slate indigo darkness. Along the lower left corner, thick glistening frost coats flat black basalt ledges framing luminous pools of curling vapor. At the lower right margin, dark rippling steaming water reflects a solitary faint amber glow from a distant shore lantern. Icy indigo snowfall contrasts sharply against warm curling steam in a vertical candid angle with dramatic shallow depth of field.",
+    "promptProse": "Surtr tilts her head toward falling snow in the hot spring, wet red hair spreading beside her black satin camisole; moonlight catches steam above the rocks. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "shallow depth of field",
-      "northern hot spring",
-      "black basalt",
+      "black satin camisole",
+      "wet clothes",
+      "onsen",
+      "rocks",
+      "steam",
+      "red piping",
+      "head back",
       "falling snow",
-      "snowy cliff",
-      "indigo night",
-      "rising steam",
-      "thermal water",
-      "frosted rock",
-      "shore lantern",
-      "rippling surface",
-      "leaning back",
-      "upward gaze",
-      "candid framing",
-      "icy blue",
-      "warm steam",
-      "winter night",
-      "soft bokeh",
-      "volcanic stone",
-      "wild retreat",
-      "moody night",
-      "snowflakes",
-      "steaming pool",
-      "dramatic contrast",
-      "quiet solitude",
-      "cold air",
-      "serene depth"
+      "wet hair",
+      "moonlight",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "hot_spring",
@@ -68,7 +52,7 @@
       "steam"
     ],
     "timeOfDay": "夜晚",
-    "title": "北境温泉的飞雪夜色",
+    "title": "史尔特尔 · 北境温泉",
     "identityProseOverride": "Surtr from Arknights, with long wine-red hair worn loose, a black headband, amber-orange eyes and curved black-red horns.",
     "identityTokensOverride": [
       "surtr (arknights)",
@@ -83,41 +67,34 @@
       "curved black-red horns",
       "arknights"
     ],
-    "animaCaption": "Partially submerged in rising thermal mist, she leans smoothly against smooth wet dark volcanic rock while gazing upward into soft falling midnight snow. Snow-capped jagged dark rock cliffs loom overhead against deep dark slate indigo night skies. White frosted basalt ledges frame thick steaming ripples across the lower left corner. Dark shimmering water catches faint distant golden lantern glow along the lower right edge. Crisp northern snowfall balances curling warm steam in a moody vertical composition.",
+    "animaCaption": "She tilts her head toward the falling snow as wet hair spreads beside the camisole in the spring. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "snow-blanketed jagged black basalt cliff beneath swirling night snow",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
+          0.72,
+          0.17
         ]
       },
       {
         "caption": "frosted flat volcanic basalt rock rimming thick white steam",
         "bbox": [
+          0.06,
           0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "dark steaming thermal water reflecting faint distant amber glow",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.99
         ]
       }
-    ]
+    ],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

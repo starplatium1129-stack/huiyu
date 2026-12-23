@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakura_r18_bedroom_soles_tights_peel",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 179,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "sakura_r18_bedroom_soles_tights_peel",
     "characterId": "matou_sakura",
@@ -20,38 +20,21 @@
       "tights",
       "window"
     ],
-    "promptProse": "She sits sideways along the soft futon edge beside the window, resting her fingertips lightly within a bright patch of silver moonlight while gazing serenely out toward the quiet garden. High across the traditional bedroom wall, a wooden casement stands ajar revealing faint midnight clouds hovering silently over dark foliage. Near the lower left edge, gentle folded bedding creases settle cleanly against woven straw mats tinted deep slate blue. Beside the lower right corner, the smooth cedar windowsill gleams crisply with silver glow contrasting dark timber corners. Cool liquid moonlight slices cleanly through muted warm wood shadows in a poetic vertical candid perspective with soft shallow depth of field.",
+    "promptProse": "Seen from a low three-quarter angle, Adult Sakura sits on the bed, rolling one leg of her tights toward her ankle with both hands; the other leg stays covered and one bare foot faces the camera. Cold moonlight and soft violet shadows fall across the bedding. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "japanese bedroom",
-      "tatami",
-      "night",
+      "bedroom",
+      "plum knit cardigan",
+      "black pantyhose",
+      "sitting",
+      "bed",
       "moonlight",
-      "futon",
-      "sitting on edge",
-      "touching light",
-      "looking away",
-      "serene",
-      "quiet",
-      "wooden window",
-      "garden night",
-      "cedar sill",
-      "silver light",
-      "straw mat",
-      "soft bedding",
-      "cool moonlight",
-      "warm wood",
-      "poetic",
-      "solitude",
-      "candid",
+      "both hands on tights",
+      "one bare foot",
+      "rolled tights",
+      "from below",
       "shallow depth of field",
-      "indoors",
-      "dim lighting",
-      "peaceful"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
     "adult": true,
@@ -63,54 +46,46 @@
     ],
     "nsfwProse": "",
     "category": "私密写真",
-    "location": "月光如水的日式卧房榻榻米与木窗畔",
-    "action": "侧坐在柔和被褥边缘，指尖轻抚窗台洒落的银白月辉，目光沉静望向庭院夜色。",
+    "location": "卫宫家寝室月光下",
+    "action": "成年樱坐在床沿，开衫敞开，双手将一侧黑丝从大腿卷至脚踝，另一腿保持完整薄纱",
     "timeOfDay": "月夜",
     "lighting": "cold silver moonlight, soft violet shadows, gentle window glow",
-    "camera": "诗意低光竖屏构图，冷银月光与温润木质阴影交织。",
+    "camera": "medium shot, low three-quarter view, bent legs and both hands on the tights visible",
     "mood": "温柔幽深",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "sampleRating": "R15",
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits calmly at the edge of a soft futon in a quiet moonlit Japanese bedroom, tracing silver moonlight across the wooden sill while looking toward the dark garden. Overhead, the wooden window frames faint night clouds above shadowed trees. Below, folded cotton bedding rests on woven tatami beside the bright cedar windowsill. Crisp silver moonlight contrasts gently against dark timber warmth in a vertical candid angle with shallow depth of field. Hushed stillness fills the traditional room, turning the late hour into a tender and reflective pause.",
+    "animaCaption": "Both hands roll one leg of her tights toward the ankle while the other leg stays covered. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "half-open wooden bedroom window bathed in silver moonlight",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "soft pale futon corner resting on woven tatami",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
+          0.72,
+          0.17
         ]
       },
       {
         "caption": "smooth cedar windowsill streaked with cool moonlight",
         "bbox": [
+          0.06,
           0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.99
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

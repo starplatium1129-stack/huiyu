@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "cartethyia_r18_b9_03",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1665,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "cartethyia_r18_b9_03",
-    "title": "卡提希娅 · 午后器物室的整理",
+    "title": "卡提希娅 · 骑士礼装锁扣卡死在佩剑绑带上的事故",
     "category": "更衣事故",
     "characterId": "cartethyia",
-    "description": "午后阳光照入宁静的石砌器物室，她倚靠在厚重的橡木武器架边缘微微前倾，目光侧向架上整齐陈列的银质剑具。",
-    "location": "骑士团石砌器物室·午后",
-    "action": "单手轻撑橡木架面微微前倾，侧身低头整理桌面细绳与黄铜小扣，视线望向器物架",
+    "description": "更换仪式礼服时，后背的白银锁甲搭扣死死咬住了重剑佩带。卡提希娅一手撑在武器架上，另一手伸向背后卡住的搭扣，身体前倾塌腰，紧绷的战袍将丰满的胸部勒得高高隆起，后背银甲滑脱露出一整片雪白背脊与圆润翘臀。她回头满面通红咬唇抗议——「漂泊者……请以骑士的名义立誓闭上双眼……再帮我把锁扣解开！」",
+    "location": "骑士团更衣室·午后",
+    "action": "一手撑武器架前倾回眸，另一手伸到背后解卡住的锁甲搭扣，银甲滑脱，咬唇羞赧",
     "timeOfDay": "afternoon",
-    "lighting": "高处窄窗透入金色午后斜光，照亮悬浮微尘、抛光木纹与暗哑金属反光",
-    "camera": "竖构图微俯平视，展现石墙木架与午后斜阳尘光",
-    "mood": "专注、轻巧、午后闲适",
+    "lighting": "warm_cinematic_lighting",
+    "camera": "three-quarter rear view, cowboy shot",
+    "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
       "adult",
@@ -30,44 +30,36 @@
       "clothes_pull",
       "hand_behind_back"
     ],
-    "promptProse": "Leaning slightly forward beside a sturdy oak workbench, she steadies her balance with one flat palm pressed against the smooth timber and arranges fine braided cord beside small brass clasps with her other hand, gazing quietly toward the shelf. Upper framing shows heavy stone storeroom lintels and upper cedar shelving bathed quietly in dusty slanted afternoon sunbeams. Below at the lower left, a coiled spool of natural linen twine sits solidly atop a weathered leather work pad. Below at the lower right, a shallow tarnished brass dish neatly holds several tiny polished metal buckles. Warm golden afternoon window shafts illuminate cool recessed stone shadows in a focused vertical candid angle with shallow depth of field.",
+    "promptProse": "She braces one hand on the weapon rack while the other reaches behind for the armor buckle caught in her scabbard straps. Afternoon window light reaches the silver armor and open back. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning forward",
-      "hand on table",
-      "organizing",
-      "oak table",
-      "looking down",
-      "focused",
-      "stone room",
-      "workshop",
+      "armory",
+      "silver armor",
+      "white tunic",
+      "open back",
+      "bare back",
+      "standing",
+      "bent over",
+      "looking back",
+      "hands on weapon rack",
+      "weapon rack",
+      "biting lip",
+      "blush",
+      "window light",
       "afternoon",
-      "sunbeams",
-      "dust motes",
-      "linen twine",
-      "brass dish",
-      "small clasps",
-      "wooden shelf",
-      "warm daylight",
-      "cool stone",
-      "slightly high angle",
-      "candid",
-      "vertical composition",
-      "portrait",
+      "three-quarter rear view",
+      "cowboy shot",
       "shallow depth of field",
-      "soft focus",
       "blurred background",
-      "photo background",
-      "medieval interior",
-      "detailed"
+      "photo background"
     ],
     "negativeTokens": [
       "extra arms",
       "asymmetric armor",
       "glitched armor"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -80,42 +72,14 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "Leaning slightly over a solid oak worktable, she supports herself with one hand while tidying cords and small brass hardware. Her calm gaze stays directed downward toward the neatly arranged items along the sunlit timber shelf. High above rise heavy stone lintels and wooden storage racks framed inside hazy afternoon sunbeams. At the lower left sits a spool of linen twine beside a tarnished brass tray of small clasps on the lower right. Warm diagonal daylight offsets cool gray storeroom masonry in a tidy vertical frame with shallow depth of field.",
+    "animaCaption": "Standing in the sunlit armory with both palms braced neatly on the wooden weapon rack, Cartethyia glances back over her shoulder blushing as her loosened back armor clasps hang open. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "heavy stone storeroom lintel crossed by dusty golden afternoon sunbeams",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "spooled natural linen twine resting solidly on a worn work pad",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "shallow tarnished brass dish holding small polished metal clasps",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

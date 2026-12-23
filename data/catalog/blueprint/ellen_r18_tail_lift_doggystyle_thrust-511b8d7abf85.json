@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ellen_r18_tail_lift_doggystyle_thrust",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1064,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "斜坐于皮质长椅上嘴叼彩色棒棒糖，鲨尾轻摆懒散偏头望向窗边绿植",
+    "action": "女仆裙解开露黑蕾丝内衣与酥胸，鲨鱼尾轻摆，嘴叼棒棒糖单手在短裙深处自抚娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖幅偏右构图，将人物沿右侧皮质长椅纵向安放，左侧留出落地绿植与茶几矮柜，微低角度虚化上方吊灯暖光与前景长椅皮面",
+    "camera": "cowboy shot, eye level",
     "category": "深层欢愉",
     "characterId": "ellen_joe",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "ellen_r18_tail_lift_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "更衣室内暖白日光灯与储物柜金属光泽交织的清冷私密光感",
-    "location": "光影柔和的维多利亚家政休息室皮质长椅上",
+    "location": "维多利亚家政更衣室皮质长椅上",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her black maid dress is unbuttoned down the bodice with her white apron lowered to her waist, revealing a sheer black lace bra above gartered black thigh-high stockings as one hand rests at her chest and the other touches herself beneath her raised skirt.",
@@ -34,40 +34,25 @@
       "masturbation"
     ],
     "outfitId": "maid_uniform",
-    "promptProse": "She lounges diagonally across a deep leather lounge sofa, resting one arm lazily over the bolster while holding a colorful lollipop stick against her lips and tilting her sleepy gaze sideways toward bright window greenery. High above hangs a warm brass pendant lamp framed against muted paneled cream plaster walls. On the middle left stands a potted indoor fern overflowing softly inside a matte ceramic planter, beside a wooden coffee table holding a glazed ceramic mug firmly on a coaster. Across the bottom gleams polished dark leather upholstery creased softly along the seat cushion. Warm afternoon window light contrasts against cool shaded mahogany corners, shot from a candid vertical angle with shallow depth of field.",
+    "promptProse": "In a quiet locker room lined with metal cupboards, Ellen reclines against a leather bench with one leg propped up and a lollipop resting between her parted lips. Warm overhead light reflects across the lockers and her deeply flushed cheeks as her shark tail sways beside the bench. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "lounging on sofa",
-      "holding lollipop",
-      "sleepy expression",
-      "looking sideways",
-      "off-camera gaze",
-      "leather sofa",
-      "bolster cushion",
-      "brass pendant lamp",
-      "paneled wall",
-      "potted fern",
-      "ceramic planter",
-      "coffee table",
-      "ceramic mug",
-      "afternoon",
-      "warm sunlight",
-      "cool wood shadows",
-      "cozy lounge",
-      "indoors",
-      "right-weighted frame",
-      "relaxed mood",
-      "candid angle",
+      "sitting",
+      "leaning back",
+      "leg up",
+      "bench",
+      "lollipop",
+      "hand on chest",
+      "heavy blush",
+      "teary eyes",
+      "locker room",
+      "lockers",
+      "warm lighting",
+      "cowboy shot",
       "shallow depth of field",
-      "soft bokeh",
-      "natural light",
-      "quiet break"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "locker_room",
@@ -85,52 +70,15 @@
       "heavy_blush"
     ],
     "timeOfDay": "下午",
-    "title": "艾莲·乔 · 休息室皮椅上的午后小憩",
-    "animaCaption": "She reclines lazily across a smooth dark leather sofa, holding a bright lollipop stick gently at her lips while glancing sideways with relaxed drowsiness toward sunlit indoor plants. Above her glows a simple brass pendant lamp beneath paneled cream walls. Along the left side sits a potted green fern beside a compact wooden side table holding a ceramic mug. Smooth creased leather stretches across the lower frame. Warm afternoon light balances cool wood shadows in a vertical candid angle with shallow depth of field.",
+    "title": "艾莲·乔 · 更衣室长凳女仆裙纽扣解开露黑白内衣与鲨尾轻摆自抚",
+    "animaCaption": "Lounging back on the locker-room bench with one leg raised and a lollipop between her lips, she wears her black maid dress unbuttoned over a black lace bra with the white apron slipped to her waist, one hand on her chest and the other slipping beneath her skirt while her shark tail drapes over the bench edge. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "warm brass pendant lamp hanging against cream paneled wall",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "potted indoor green fern resting in matte ceramic planter",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "glazed ceramic mug resting securely on wooden coffee table",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "smooth dark leather sofa seat creased softly along edge",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

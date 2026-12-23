@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_r18_b9_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1761,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "togawa_sakiko_r18_b9_04",
-    "title": "丰川祥子 · 深夜窄室窗畔孤灯",
+    "title": "丰川祥子 · 破旧公寓单薄床褥上的崩溃绝顶独奏",
     "category": "私密自持",
     "characterId": "togawa_sakiko",
-    "description": "简朴安静的深夜出租屋内，她独自斜坐于铺开的薄褥边，垂眸望着膝旁散落的乐谱手稿与昏暗台灯。",
-    "location": "深夜微光的简朴出租屋榻榻米边",
-    "action": "斜坐在简朴被褥边缘，低头安静凝视散落手稿与木箱边缘",
+    "description": "醉鬼父亲在隔壁昏睡后的寂静时刻。祥子完全赤裸地仰躺在散发着潮湿气息的薄被单上，深蓝色的长发散落一地。手指带着绝望的疯狂在滚烫泥泞的私处剧烈抽送，身体弓起剧烈痉挛，眼泪如决堤般倾泻而出——「CRYCHIC也好……睦也好……为什么要把我一个人丢在这种地狱里……哈啊……快救我……谁来救救我……」",
+    "location": "破旧出租屋单人被褥·深夜",
+    "action": "仰卧破被全裸手指狂乱抽送，蓝发如瀑散落，双腿大开失声痛哭绝顶抽搐",
     "timeOfDay": "night",
-    "lighting": "孤单的暖橙旧台灯在昏暗房间内勾勒出淡淡轮廓与长影",
-    "camera": "竖屏略高斜拍抓拍，散落手稿与孤灯渲染孤寂夜意",
-    "mood": "沉郁安静",
+    "lighting": "透过纸窗的微弱街灯光落在榻榻米边缘，室内保留低照度暗部",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,40 +30,27 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She sits angled quietly on the border of sparse folded bedding, lowering her serene melancholic gaze softly toward scattered sheet manuscripts beside an old wooden crate. Overhead, dim plain apartment walls frame quiet darkened timber window frames glowing faintly with cold distant moonlight. A single small desk lamp casts a fragile cone of warm amber light across uneven paper stacks hidden inside hushed corners. Beneath her folded position, faded woven tatami matting catches pale golden lamp dust contrasting steeply against deep slate room shadows. Fragile warm amber lamp light contrasts cool midnight loneliness in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Sakiko lies crying on the worn futon and touches herself, her indigo hair spread over the tatami while streetlight enters through the paper window. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
+      "adult",
       "1girl",
       "solo",
-      "vertical composition",
-      "small room",
-      "tatami room",
+      "nude",
+      "on back",
+      "spread legs",
+      "masturbation",
+      "crying",
+      "futon",
+      "tatami",
+      "streetlight",
       "night",
-      "sitting",
-      "futon edge",
-      "looking down",
-      "looking away",
-      "melancholic",
-      "quiet mood",
-      "manuscripts",
-      "scattered papers",
-      "wooden crate",
-      "small lamp",
-      "amber pool",
-      "dark window",
-      "faint moonlight",
-      "faded tatami",
-      "deep shadow",
-      "solitary",
-      "humble",
-      "poignant",
-      "candid",
+      "medium shot",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -79,41 +66,24 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She perches quietly on the edge of humble floor bedding, gazing thoughtfully downward at scattered handwritten music sheets next to an old wooden crate. Dark timber window frames stand silent against pale faint moonlight overhead. A solitary small lamp brightens uneven papers and faded tatami matting below. Fragile warm amber light pierces deep midnight stillness across this poignant solitary vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
+    "animaCaption": "Lying on her back with her legs parted, her indigo hair spreads over the tatami beside the worn futon and paper window. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "dim plain apartment wall beside darkened midnight window frame",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "scattered handwritten manuscript sheets fanned over faded tatami",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "weathered wooden crate corner bathed in fragile amber lamp glow",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

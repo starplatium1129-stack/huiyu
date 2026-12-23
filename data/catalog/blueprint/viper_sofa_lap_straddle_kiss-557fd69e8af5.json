@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_sofa_lap_straddle_kiss",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2169,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "viper_sofa_lap_straddle_kiss",
     "characterId": "viper_nikke",
@@ -12,47 +12,34 @@
     "title": "毒蛇 · 客厅沙发的微醺依偎",
     "category": "私密温存",
     "description": "暖色调的静谧客厅内，毒蛇侧坐在宽大的真丝沙发上。贴身的粉白露脐短上衣衬托出纤细柔韧的腰肢，粉色波浪卷发散落在白皙胸口。她单手托腮，翡翠般的碧绿眼眸含着狡黠而甜美的笑意，微咬着下唇向镜头俏皮地眨了眨眼，散发着让人难以抵挡的恶魔系女友魅力。",
-    "recommendedSize": "1536x960",
-    "location": "夜间柔光昏暗的现代客厅真丝沙发",
-    "action": "侧坐在宽大柔软的沙发坐垫上，一手轻托下巴微歪脑袋，目光懒散地望向茶几上摇曳的暖色灯影",
+    "recommendedSize": "832x1216",
+    "location": "dimly lit modern living room with soft ambient light",
+    "action": "侧坐在宽大的真丝沙发上，贴身的粉白露脐短上衣衬托出纤细柔韧的腰肢",
     "timeOfDay": "night",
     "lighting": "soft warm indoor downlights paired with pink neon mood strip along baseboards",
-    "camera": "wide intimate living-room angle slightly angled past the low glass coffee table toward the plush sofa",
+    "camera": "slightly high angle, three-quarter view, medium shot",
     "mood": "温存与俏皮",
-    "promptProse": "In a dimly lit modern living room wrapped in velvety night ambience, she lounges sideways across the deep cushions of a plush velvet sofa. Resting one elbow along the padded armrest, she cradles her chin lightly in her palm while her languid gaze lingers on warm lamp reflections dancing across the glass coffee table. A soft floor lamp behind sheer curtains bathes her silhouette in honeyed amber glow, drawing delicate contours across her relaxed posture and tangled throw pillows. Two stemmed goblets beside a half-empty decanter catch tiny highlights on the dark marble tray below. Deep plum shadows, gentle bokeh from distant city windows, and rich fabric textures shape a sultry yet tasteful quiet-night sanctuary.",
+    "promptProse": "Framed from an alluring slightly high three-quarter angle beside a wide velvet living-room sofa, Viper lounges sideways in her fitted pink crop top, cropped bolero jacket, and pleated miniskirt. Resting her chin in one palm as warm ambient light softens the room, she delivers a teasing wink while biting her lower lip. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "lounging",
-      "seated sideways",
-      "velvet sofa",
-      "resting chin on hand",
-      "relaxed posture",
-      "looking away",
-      "languid expression",
-      "throw pillows",
-      "glass coffee table",
-      "marble tray",
-      "crystal glassware",
-      "floor lamp",
-      "amber glow",
-      "sheer curtains",
-      "modern living room",
-      "dim lighting",
-      "city bokeh",
-      "nighttime",
+      "sitting",
+      "sofa",
+      "hand on cheek",
+      "winking",
+      "biting lip",
+      "smirk",
+      "looking up",
+      "living room",
+      "warm lighting",
       "soft shadows",
-      "wide angle",
-      "depth of field",
-      "high detail",
-      "intimate atmosphere",
-      "warm tones",
-      "subtle rim light",
-      "photo background",
-      "plush texture",
-      "quiet night"
+      "slightly high angle",
+      "three-quarter view",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She relaxes sideways across a wide, deep-cushioned velvet sofa inside a quiet modern living room lit only by soft ambient lamps. Supporting her elbow on the rounded armrest, she rests her cheek lightly on one hand while gazing calmly toward glowing reflections on the coffee table. Warm amber light filters through sheer drapes behind her, highlighting tumbled throw pillows and fine textures across the upholstered backrest. Crystal glassware rests neatly on a dark tray along the foreground glass surface. Soft shadows and muted evening warmth cultivate an intimate, unhurried late-night atmosphere.",
+    "animaCaption": "Viewed from a sultry slightly high three-quarter angle across a plush velvet sofa, Viper lounges sideways in her fitted pink crop top, open cropped bolero, pleated miniskirt, and thigh-high stockings, propping her cheek on one hand to wink and lightly bite her lower lip in warm light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -83,39 +70,12 @@
       "medium_shot"
     ],
     "mossCharacterBox": [
-      0.18,
-      0.24,
-      0.86,
-      0.66
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "velvet sofa",
-        "bbox": [
-          0.58,
-          0.68,
-          0.97,
-          0.99
-        ]
-      },
-      {
-        "caption": "glass coffee table",
-        "bbox": [
-          0.58,
-          0.01,
-          0.97,
-          0.22
-        ]
-      },
-      {
-        "caption": "floor lamp",
-        "bbox": [
-          0.18,
-          0.68,
-          0.56,
-          0.99
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": []
   }
 }

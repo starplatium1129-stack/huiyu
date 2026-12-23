@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_r18_queen_chamber",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 195,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
     "sampleRating": "R15",
     "id": "morgan_le_fay_fate_r18_queen_chamber",
-    "title": "冬宫晨殿的雪霁晴光",
+    "title": "摩根 · 冬宫晴光羊毛地毯",
     "category": "成人",
     "characterId": "morgan_le_fay_fate",
-    "description": "雪霁初晴的冬宫晨殿内银白阳光洒满羊毛地毯，她斜倚在厚实软毯与抱枕上，平静望向落地拱窗外覆盖新雪的庭院。",
-    "location": "雪霁阳光照入的冬宫王后晨殿羊毛地毯",
-    "action": "安静斜倚在厚实米白羊毛地毯与靠枕间，单手轻支侧身，视线望向窗外积雪庭院。",
+    "description": "冬宫高大透光穹顶下，明亮雪霁阳光倾泻在厚实纯白羊毛地毯上，摩根银白长发铺展，斜倚凝视，冰蓝眼眸化为对夫婿无尽的深情，无瑕雪肤与优美起伏的王后胴体在明澈天光中圣洁晶莹。",
+    "location": "冬宫王后晨殿",
+    "action": "雪霁阳光前羊毛地毯上斜倚凝视",
     "timeOfDay": "清晨",
-    "lighting": "雪地反射的清透银白晨光盈满殿堂，淡金光束在雕花地面与瓷具边缘勾出冷雅光辉",
-    "camera": "竖构图略高斜角自然抓拍，雪光窗廊与地毯质感尽显清冷高雅",
-    "mood": "高洁、宁静、宛如雪后清晨般澄明疏离的宫廷气息",
+    "lighting": "高窗倾泻的透亮晨曦与银雪天光",
+    "camera": "medium shot, reclining gracefully on white wool rug in sunlit winter palace dome",
+    "mood": "绝对深情",
     "sceneTags": [
       "palace",
       "wool_carpet",
@@ -33,40 +33,24 @@
       "lying",
       "daylight"
     ],
-    "promptProse": "She reclines gracefully upon a thick ivory wool rug surrounded by plush cushions inside the bright winter chamber, supporting herself lightly on one hand while gazing calmly past tall glass toward the sunlit snow-covered courtyard. Overhead, pale soaring crown moldings curve softly above tall arched palace windows reflecting dazzling crisp morning snow light. Along the flanks, pale frost-painted stucco pilasters stand serenely beside tall silver-trimmed velvet curtains billowing lightly in cool indoor air. Down at the lower corners, delicate tufted ivory wool fibers border polished pale marble slabs crossed cleanly by long golden morning sunbeams. Crisp snow-bright daylight balances gentle champagne warmth across the regal morning hall, framed from a slightly elevated vertical candid angle with shallow depth of field.",
+    "promptProse": "Morgan reclines on the white wool rug, black silk mantle at her waist, looking toward the viewer. Snow-softened morning light descends through the high palace windows. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
+      "adult Morgan",
+      "black silk mantle",
+      "bare breasts",
       "reclining",
-      "supporting on hand",
-      "looking out window",
-      "calm regal gaze",
-      "winter palace chamber",
-      "ivory wool rug",
-      "plush cushions",
-      "arched palace windows",
-      "fresh morning snow",
-      "crown molding",
-      "pale stucco pilasters",
-      "silver trimmed curtains",
-      "polished marble slabs",
-      "long morning sunbeams",
-      "crisp snow light",
-      "champagne warm glow",
-      "airy serene atmosphere",
-      "refined elegance",
-      "vertical composition",
-      "slightly elevated angle",
-      "candid framing",
+      "rug",
+      "blue lining",
+      "morning light",
+      "looking at viewer",
+      "wool rug",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "bright winter morning",
-      "soft wool texture",
-      "clean cool highlights",
-      "peaceful hall"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "black_silk_mantle",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -76,41 +60,24 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "Lounging serenely upon a thick ivory wool rug among plush pillows in a bright winter palace room, she leans comfortably on one hand gazing out over the fresh sunlit snow courtyard. Soaring arched palace windows fill the upper background with dazzling clear morning light. Lower edges show soft wool carpet texture bordering polished pale marble tiles below. Crisp snow glare contrasts gently with warm morning rays in a slightly elevated vertical candid shot with soft bokeh and shallow depth of field.",
+    "animaCaption": "The silk mantle rests at her waist on the white wool rug. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall arched palace window glowing with crisp morning snow light",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "thick tufted ivory wool carpet edge beside plush pillow",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "polished pale marble floor slab crossed by golden sunbeam",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

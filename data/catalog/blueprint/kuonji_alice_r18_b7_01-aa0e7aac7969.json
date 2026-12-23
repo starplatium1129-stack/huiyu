@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_r18_b7_01",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1633,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kuonji_alice_r18_b7_01",
-    "title": "久远寺有珠 · 维多利亚洋馆的午夜炉光",
+    "title": "久远寺有珠 · 维多利亚洋馆安乐椅的主控跨坐",
     "category": "主控骑乘",
     "characterId": "kuonji_alice",
     "description": "古董壁炉泛着暗红的余烬。高冷纯洁的黑魔女解开厚重黑色风衣，跨坐在你的腰间。黑色细褶长袖睡裙半褪，平素冰冷如霜的黑发下，深黑如墨的眸子凝视着你，纤细的腰肢带着生涩却绝对主控的魔性缓缓起伏——「草十郎……魔女的契约……一旦缔结就至死方休哦。」",
-    "location": "维多利亚风格图书洋馆深红安乐椅旁",
-    "action": "静坐于深红天鹅绒高背安乐椅中，单手轻搭雕花木扶手，微侧洁白脸庞望向摇曳壁炉火光，神态静谧清冷。",
+    "location": "久远寺邸图书洋馆·午夜",
+    "action": "跨坐安乐椅黑裙半褪露雪肌，黑短发垂落，黑眸冰冷化水主动起伏",
     "timeOfDay": "night",
     "lighting": "洋馆主卧欧式壁炉暖红炭火与蕾丝帷幔幽香",
-    "camera": "竖屏古典侧景，壁炉暖橙火光与高窗冷青月光形成雅致对比，浅景深虚化满墙旧书。",
+    "camera": "low angle, medium shot",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -30,41 +29,29 @@
       "victorian_clothes",
       "bare_breasts"
     ],
-    "promptProse": "She sits composed inside the deep crimson velvet wingback chair, resting one delicate hand along the carved walnut armrest while turning her serene face toward flickering hearth flames. High above her midnight library, dark mahogany shelves soar packed with weathered leather-bound tomes fading into shadowed rafters. Near the lower left edge, glowing embers flicker inside the stone fireplace casting rippling amber arcs across thick woven rugs. Opposite near the lower right corner, cool cyan moonlight threads quietly across the polished chair arm in delicate balance. Warm orange firelight plays vividly against cool cyan midnight tones in a poised vertical candid perspective with soft shallow depth of field.",
+    "promptProse": "Inside the candlelit study of the Kuonji mansion at midnight, Alice Kuonji straddles her partner in a deep velvet armchair with her sheer front-buttoned black dress undone to her waist above black thighhighs. Resting both hands on his shoulders as her usually icy gaze softens with flushed devotion, she glows in warm dying fireplace embers. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "victorian library",
-      "manor",
-      "midnight",
-      "velvet chair",
-      "wingback chair",
-      "crimson chair",
-      "sitting",
-      "looking away",
-      "composed",
-      "serene",
+      "1boy",
+      "hetero",
+      "cowgirl position",
+      "straddling",
+      "hands on another's shoulders",
+      "blush",
+      "velvet armchair",
+      "mansion study",
       "fireplace",
-      "hearth glow",
-      "orange firelight",
-      "moonlight",
-      "mahogany shelves",
-      "old books",
-      "carved wood",
-      "warm vs cool",
-      "elegant",
-      "quiet",
-      "classical mood",
-      "candid",
+      "warm firelight",
+      "lace curtains",
+      "night",
+      "low angle",
+      "medium shot",
       "shallow depth of field",
-      "indoors",
-      "night"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -86,42 +73,14 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She sits serenely in a crimson velvet wingback chair inside a Victorian library, resting one hand on the carved armrest while looking sideways toward flickering hearth light. Overhead, tall mahogany bookshelves vanish softly into midnight shadow. Below, a warm glowing stone fireplace balances cool cyan window light along the polished wood armrest. Orange embers contrast richly with cool midnight blue in a vertical candid angle with shallow depth of field. Flickering embers cast gentle dancing ripples over the dark rugs, balancing the cool moonlight beyond the glass.",
+    "animaCaption": "Straddling her partner in a velvet armchair inside the mansion study with her sheer buttoned black dress lowered to her waist over black thighhighs, she rests both hands on their shoulders as her cool gaze melts with flushed warmth. Dying hearth firelight flickers softly across the lace curtains. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "floor-to-ceiling mahogany library shelves filled with old tomes",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "flickering stone hearth radiating warm orange firelight",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "carved walnut chair armrest gleaming in soft embers",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

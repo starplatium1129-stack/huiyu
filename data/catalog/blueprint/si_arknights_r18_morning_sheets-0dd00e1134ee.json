@@ -1,26 +1,26 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_r18_morning_sheets",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1771,
   "createdAt": "2026-10-25T10:00:00+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "si_arknights_r18_morning_sheets",
     "characterId": "si_arknights",
-    "title": "祀 · 晨光凌乱被单间的静谧",
+    "title": "祀 · 晨光凌乱被单间的温存缠绵",
     "category": "成人",
-    "action": "安静侧卧于松软明亮白色被褥间，半阖双眸迎着窗棂斜射晨光浅浅微笑",
-    "location": "阳光洒照的温暖主卧大床",
+    "action": "侧卧在床龙尾缠绕依恋回眸",
+    "location": "阳光洒照的主卧大床",
     "timeOfDay": "清晨",
     "lighting": "薄纱窗透射的明亮晨光与通透微尘",
-    "camera": "竖屏柔和低机位床侧抓拍，金色晨光铺洒白色床单层次柔和",
+    "camera": "cowboy shot",
     "mood": "极致温柔欢愉",
     "adult": true,
     "sampleRating": "R15",
     "description": "初晨明媚的阳光透过薄纱窗帘散落一床凌乱，祀慵懒无力地伏在白色床单深处，长发如绿藻般散开。龙尾亲昵无间地卷住你的大腿，身上微汗渐退、留下点点红痕。感受到你的轻抚，她回眸绽开极尽柔媚的甜笑，在被单下悄悄向你贴近——「早上好……今天哪也不准去，就在床上陪我……」",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "coverageTags": [],
     "sceneTags": [
       "morning",
@@ -33,79 +33,40 @@
       "sunlight"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "lying on side",
-      "white bed",
-      "pillows",
-      "half-closed eyes",
-      "gentle smile",
-      "morning light",
-      "sunbeams",
-      "bedroom",
-      "rumpled sheets",
-      "cream curtain",
-      "wooden clock",
-      "warm golden light",
-      "cool pale shadows",
+      "adult",
+      "cowboy shot",
+      "lying in bed",
+      "white sheets",
+      "looking back",
+      "tangled sheets",
+      "completely nude",
+      "bare back",
+      "bare buttocks",
+      "blush",
+      "sweet smile",
+      "morning sunlight",
+      "love bites",
+      "tail curled",
+      "sensual intimacy",
       "shallow depth of field",
-      "soft bokeh",
-      "peaceful mood",
-      "cozy warmth",
-      "low angle",
-      "candid framing",
-      "bright interior",
-      "soft focus",
-      "domestic stillness",
-      "clean room",
-      "dawn glow",
-      "restful morning"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "promptProse": "She lies peacefully on her side across bright rumpled white bedding, curling her fingers loosely near a plump pillow edge while smiling faintly with half-closed eyes toward warm golden sunbeams slanting across the room. Overhead, crisp cream curtains part slightly to let luminous amber dawn light flood warmly across smooth matte plaster walls. Along the airy serene bedroom space, soft pale morning shadows evoke effortless warmth and tranquil comfort. At the lower mattress edge rest soft cascading folds of sunlit cotton sheet beside a small minimalist wooden bedside clock. Warm sunrise gold counters crisp cool pale-blue linen shadows in a luminous vertical candid perspective framed with creamy shallow depth of field.",
-    "animaCaption": "She rests softly on her side atop bright rumpled white sheets, tucking her relaxed fingers beside a plump pillow while smiling gently toward warm morning sunlight through the window. Pale airy curtains open overhead to flood the quiet matte bedroom walls with golden dawn glow. Near the lower frame edge sit sunlit cotton sheet folds beside a small minimalist wooden clock. Warm honeyed sunlight balances cool crisp shadows in a tender vertical candid scene with silky shallow depth of field.",
+    "promptProse": "Curled under tangled white sheets bathed in warm morning sun, Si glances over her bare shoulder with a radiant, affectionate smile as her dragon tail rests entwined with the viewer. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "She looks back over her shoulder with a loving smile from the tangled morning sheets as sunlight washes over her skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "nipples",
       "pussy"
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "sunlit parted cream curtain",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "rumpled white cotton sheet",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "small minimalist wooden clock",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

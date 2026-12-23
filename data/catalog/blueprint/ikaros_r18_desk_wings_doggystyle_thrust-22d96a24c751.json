@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ikaros_r18_desk_wings_doggystyle_thrust",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1219,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "跪坐在和室软垫上轻抚胸口，身后半透明羽翼泛起微弱粉光轻颤，偏头安静凝望窗棂月影",
+    "action": "坐在榻榻米胸甲解开大露大胸，羽翼泛粉光轻颤共振，单手护胸另一手在裙下自抚娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖构图偏左主体取景，右侧预留月光障子窗与矮几层次，柔和浅景深营造宁静夜色",
+    "camera": "intimate slightly high three-quarter angle looking down onto lamplit tatami cushion as pink core glow trembles across her wings, cowboy shot",
     "category": "深层欢愉",
     "characterId": "ikaros",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "ikaros_r18_desk_wings_doggystyle_thrust",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "动力炉过载散发的粉红微光与室内柔和暖黄壁灯交织在雪肌上的梦幻光晕",
-    "location": "静谧和室软垫中央与微透月色的障子窗前",
+    "location": "榻榻米和室内软垫正中央",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "The metal front clasp of her white-and-pink combat dress is unfastened and parted wide, exposing her full breasts as one hand cups her chest and the other slips beneath her short skirt.",
@@ -34,40 +34,29 @@
       "masturbation"
     ],
     "outfitId": "white_pink_battle_dress",
-    "promptProse": "Kneeling gracefully on a quilted floor cushion with one palm resting lightly over her heart, she turns her head off-camera toward soft lunar shadows while delicate translucent pink-lit wings tremble behind her shoulders. Overhead, exposed dark timber ceiling beams cross pale plastered panels inside the hushed Japanese room. Along the right side, translucent shoji lattice screens glow with silvery moonlight above a low lacquered tea table holding a warm ceramic teacup. Beneath her, finely woven rush tatami mats frame neat dark cloth borders stretching toward the quiet corner. Cool silver moonlight filtering through paper panes meets soft rose ambient luminescence in a vertical candid angle with shallow depth of field.",
+    "promptProse": "Captured from an intimate slightly high three-quarter perspective looking down over the night-lit tatami floor cushion, Ikaros sits dazed and deeply flushed with parted lips and tear-misted eyes as warm lamplight and soft pink core glow wash over her vibrating wings. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "1girl",
-      "solo",
-      "kneeling",
-      "floor cushion",
+      "sitting",
+      "tatami",
+      "cushion",
       "hand on chest",
-      "head turned",
-      "off-camera gaze",
-      "calm expression",
-      "translucent wings",
-      "soft pink glow",
-      "japanese room",
-      "tatami mats",
-      "shoji screen",
-      "wooden lattice",
-      "timber ceiling",
-      "low tea table",
-      "ceramic teacup",
-      "moonlight",
-      "silver glow",
-      "rose luminescence",
-      "warm-cool contrast",
-      "late night",
-      "quiet atmosphere",
+      "heavy blush",
+      "teary eyes",
+      "tongue out",
+      "parted lips",
+      "pink lighting",
+      "warm lighting",
+      "night",
+      "cowboy shot",
+      "from above",
+      "slightly high angle",
+      "three-quarter view",
+      "depth of field",
       "shallow depth of field",
-      "candid framing",
       "blurred background",
-      "photo background",
-      "delicate texture",
-      "ethereal mood"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "tatami",
@@ -91,52 +80,15 @@
       "depth_of_field"
     ],
     "timeOfDay": "深夜",
-    "title": "伊卡洛斯 · 榻榻米上轻颤的粉光羽翼",
-    "animaCaption": "In a hushed vertical composition shifted softly left, she kneels upon a quilted floor cushion with one hand resting over her heart, turning her gaze off-camera while luminous translucent pink wings faintly glow behind her. Dark timber beams span the ceiling overhead. On the right stand glowing shoji paper lattice screens above a low lacquered tea table, resting upon finely woven tatami mats below. Cool moonlight contrasts delicately against warm rose light with shallow depth of field.",
+    "title": "伊卡洛斯 · 动力炉过热战斗裙胸甲半敞与粉色羽翼轻颤共振自抚",
+    "animaCaption": "Captured from an intimate slightly high three-quarter angle over the dim lamplit tatami cushion, Ikaros unlatches her white-and-pink battle dress chestplate to bare her full breasts, cupping one warm breast while slipping her other hand beneath her skirt as pink heat light shimmers across her trembling wings. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "exposed dark timber ceiling beam across pale plaster",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "glowing shoji paper lattice window diffusing cool moonlight",
-        "bbox": [
-          0.21,
-          0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "low dark lacquered tea table beside tatami edge",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "finely woven rush tatami mat flooring with dark border",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

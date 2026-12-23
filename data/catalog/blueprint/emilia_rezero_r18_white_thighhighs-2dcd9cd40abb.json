@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_r18_white_thighhighs",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 451,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "emilia_rezero_r18_white_thighhighs",
-    "title": "爱蜜莉雅 · 冰晶摇曳的王城寝宫",
+    "title": "爱蜜莉雅 · 白丝与冰晶",
     "category": "成人",
     "characterId": "emilia_rezero",
     "description": "成年爱蜜莉雅坐在月光下的帷幔床上，收起一条腿，双手缓缓卷下另一条腿的白色长袜，裸足朝向画面前景。",
-    "location": "月华倾泻的王城安静寝宫大床边",
-    "action": "静坐在松软的床榻边缘，微微收起双腿，一手轻托窗台飞落的微凉冰晶，另一手撑在绣纹床垫上，垂眸露出温柔浅笑",
+    "location": "王城寝宫",
+    "action": "坐床边收腿，双手卷下另一条腿的长袜。",
     "timeOfDay": "夜晚",
     "lighting": "pale moonlight and soft magical glow",
-    "camera": "竖幅斜侧近景构图，沿月光床沿拍向人物垂眸托晶的柔和姿态，虚化上方高挑月窗与下方花纹床褥，突出清澈银蓝氛围",
+    "camera": "intimate slightly low three-quarter full-body moonlight angle emphasizing foreshortened bare toes and hands slowly rolling down white thigh-high stocking",
     "mood": "圣洁羞赧",
     "sceneTags": [
       "royal_bedroom",
@@ -31,41 +31,34 @@
       "foreshortening",
       "depth_of_field"
     ],
-    "promptProse": "She sits poised along the soft edge of a tall bed, tucking her knees close while bracing one palm flat on the embroidered mattress and cradling a tiny glowing ice crystal safely above her other open hand with a tender downward smile. Overhead stretches a tall arched window flooding crisp silver moonbeams across pale paneled stone. At the lower left rests a frosted crystal candle dish resting firmly on the wooden side table. Down at the lower right gathers smooth quilted bedding edged with cool silver moonlight. Cool icy moonbeams balance faint warm candle shimmer across the headboard, photographed from a candid vertical angle with shallow depth of field.",
+    "promptProse": "Captured from an intimate slightly low three-quarter full-body perspective beside the moonlit canopy bed, nude adult Emilia sits blushing with one knee drawn close rolling down her white thigh-high stocking with both hands while pointing bare toes forward. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "sitting on bed",
-      "holding ice crystal",
-      "hand on mattress",
-      "gentle smile",
-      "downcast gaze",
-      "off-camera gaze",
-      "embroidered mattress",
-      "arched window",
-      "silver moonlight",
-      "stone paneling",
-      "crystal candle dish",
-      "side table",
-      "quilted bedding",
-      "royal bedroom",
-      "night",
-      "cool lunar blue",
-      "faint warm shimmer",
-      "magical atmosphere",
-      "indoors",
-      "quiet night",
-      "pure mood",
-      "candid angle",
+      "adult",
+      "nude",
+      "white thighhighs",
+      "sitting",
+      "on bed",
+      "knee up",
+      "removing stockings",
+      "blush",
+      "canopy bed",
+      "moonlight",
+      "both hands",
+      "bare toes",
+      "from below",
+      "slightly low angle",
+      "three-quarter view",
+      "foreshortening",
+      "full body",
+      "depth of field",
       "shallow depth of field",
-      "soft bokeh",
-      "delicate light"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -80,41 +73,33 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She sits delicately at the edge of an ornate bed, supporting herself with one hand on the mattress while gently cradling a floating crystal flake above her opposite palm with a soft downward smile. Above her rises a tall window streaming crisp silver moonlight across stone moldings. Below on the left sits a crystal candle dish on a side table, and on the right soft quilted bedding catches pale blue glare. Silvery lunar blue contrasts with faint warm amber in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Captured from an intimate slightly low three-quarter full-body angle in silver canopy-bed moonlight, nude adult Emilia draws one knee up rolling down a white thigh-high stocking with both hands as bare toes point subtly into the foreground. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall arched window streaming silver moonbeams across pale stone",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "crystal candle dish resting firmly on dark side table",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
+          0.72,
+          0.17
         ]
       },
       {
         "caption": "smooth quilted bedding rimmed softly with silver moonlight",
         "bbox": [
+          0.06,
           0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.99
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

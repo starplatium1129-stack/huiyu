@@ -1,64 +1,47 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_r18_cabin_night",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 522,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "半倚在床沿靠垫间，微侧头望向窄舷窗外深蓝夜空与微光。",
+    "action": "半倚床沿，回眸相望",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏微高斜侧抓拍，幽静科技景深突出金属舱壁与深蓝舷窗。",
+    "camera": "intimate medium shot, front view",
     "category": "成人",
     "characterId": "surtr_arknights",
-    "description": "深夜幽静的私人舱室内，她半倚在床沿与靠垫间，指尖轻搭金属扶栏边缘，视线安静望向窄舷窗外掠过的微弱星光与深蓝云层。",
+    "description": "深夜锁闭的私人舱室内，卸下战术装甲的史尔特尔半倚在床沿，黑衬衫与红衬外套半敞，雪白滑腻的肌肤因体内涌动的源石热流而泛着诱人的绯红。她回眸斜睨着你——「身体里很烫……魔剑的热度压不下去。博士，你的手很凉……靠近一点，替我降温。」",
     "id": "surtr_arknights_r18_cabin_night",
     "kreaStyleHint": "",
-    "lighting": "舱顶暖琥珀阅读灯与舷窗冷蓝星光勾勒安静层次",
-    "location": "深夜幽静的舰船私人金属舱室床沿",
-    "mood": "冷清克制、深夜独处的微温静谧感",
+    "lighting": "warm candlelight and dim blue night light",
+    "location": "罗德岛·史尔特尔私人舱室",
+    "mood": "慵懒诱惑",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
     ],
     "outfitId": "cabin_shirt_coat",
-    "promptProse": "She leans half-reclined along the edge of a narrow berth piled with charcoal cushions, tilting her head gently sideways toward cool distant stars visible through a slim recessed cabin porthole. High above, smooth matte bulkhead panels carry thin horizontal blue status strips glowing faintly over deep graphite shadows. Along the lower left corner, thick folded dark slate bedding catches delicate cool rim light from the recessed window slot. At the lower right edge, a compact brushed-aluminum wall ledge holds a dark matte mug beside coiled black cord edges. Muted sapphire night illumination balances crisp slate steel geometry in a vertical candid angle with hushed shallow depth of field.",
+    "promptProse": "Surtr reclines at the cabin bunk’s edge in a loose black shirt and red-lined coat, looking toward the viewer; warm candlelight meets blue night at the bedside. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
+      "black coat",
+      "open black shirt",
+      "reclining",
+      "bunk",
+      "red coat lining",
+      "metal buckle belt",
+      "looking at viewer",
+      "candlelight",
+      "blue night light",
+      "medium shot",
       "shallow depth of field",
-      "metal cabin",
-      "narrow berth",
-      "recessed porthole",
-      "night sky",
-      "bulkhead panels",
-      "blue light strip",
-      "charcoal cushions",
-      "slate bedding",
-      "aluminum ledge",
-      "matte mug",
-      "reclining posture",
-      "tilted head",
-      "side glance",
-      "candid framing",
-      "sapphire light",
-      "graphite shadow",
-      "quiet night",
-      "soft bokeh",
-      "sci fi cabin",
-      "minimalist room",
-      "cool steel",
-      "still solitude",
-      "hushed mood",
-      "sleek geometry",
-      "midnight calm",
-      "subtle rim light"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -68,42 +51,16 @@
       "intimate"
     ],
     "timeOfDay": "夜晚",
-    "title": "舱室夜色的舷窗微光",
-    "animaCaption": "Resting back against dark bunk cushions, she turns her calm face toward faint starlight gleaming past a narrow metal porthole. Smooth matte cabin panels overhead trace quiet cool shadows beneath thin faint light strips. Deep charcoal bedding creases gently along the lower left edge in muted window glow. A compact metal shelf holds a matte ceramic mug on the lower right margin. Chilly sapphire night tones accentuate hushed metallic minimalism in a vertical night shot.",
+    "title": "史尔特尔 · 舱室夜色",
+    "animaCaption": "She looks toward the viewer from the cabin bunk's edge between warm candlelight and blue night light. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "matte metal cabin bulkhead edged with thin faint blue light strip",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "folded dark charcoal bunk bedding catching cool window light",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "compact brushed-aluminum wall ledge holding matte ceramic mug",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

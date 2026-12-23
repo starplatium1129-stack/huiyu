@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_r18_b7_04",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1636,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kuonji_alice_r18_b7_04",
-    "title": "久远寺有珠 · 高柱四柱床畔的静夜沉思",
+    "title": "久远寺有珠 · 纯白高柱四柱床的冰雪融化独奏",
     "category": "私密自持",
     "characterId": "kuonji_alice",
-    "description": "深夜的欧式主卧内，她斜倚在垂落素白纱幔的高柱四柱床上，怀抱柔软抱枕，侧望窗外冷冽月色与庭院树影。",
-    "location": "久远寺宅邸主卧四柱床·深夜",
-    "action": "侧倚在厚实软枕与折叠亚麻薄被之间，指尖轻搭抱枕边缘，视线投向半掩的雕花木窗。",
+    "description": "重重帷幔掩映的古典大床。有珠褪去所有魔女的防具，赤裸地躺在厚重的天鹅绒被褥上。手指深陷在湿润滚烫的私处深处抽送，平日里沉静如古井的心跳彻底失控，眼泪静静划过白皙的脸颊——「母亲……童话里的魔女……终于也学会爱一个人了……」",
+    "location": "久远寺主卧四柱大床·深夜",
+    "action": "仰卧四柱床帷幔深处全裸自抚，黑发散落枕间，黑眸噙泪动情高潮",
     "timeOfDay": "night",
-    "lighting": "清冷月光穿过纱幔与窗棂，与床头暖黄烛台形成柔美冷暖对比",
-    "camera": "微俯侧前方四分之三竖屏构图，柔和暗角与浅景深。",
-    "mood": "清冷、典雅、寂静幽微",
+    "lighting": "深夜书斋复古煤油铜灯暖光与雨夜窗棂",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,41 +30,24 @@
       "bare_breasts",
       "pink_nipples"
     ],
-    "promptProse": "She leans sideways amid thick embroidered pillows and folded linen bedding, resting her fingertips softly against a cushion seam while gazing thoughtfully toward the half-open window. High above the stately mattress, tall carved mahogany bedposts support deep indigo silk drapery falling into silent vertical shadows. Near the lower left corner, folded pale linen sheets layer softly against crisp dark wool piping in dim room glow. Along the lower right edge, a carved timber casement stands slightly ajar inviting faint midnight mist across the quiet room. Cool silver night air blends gently with deep muted amber interior warmth in a slightly elevated vertical candid framing with soft shallow depth of field.",
+    "promptProse": "Adult Alice lies across the velvet bedding and fingers herself within the four-poster bed’s heavy curtains. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "master bedroom",
-      "four-poster bed",
-      "canopy bed",
-      "night",
-      "indigo drapes",
-      "leaning",
-      "pillows",
-      "folded linen",
-      "touching pillow",
-      "looking away",
-      "pensive",
-      "quiet",
-      "carved window",
-      "half open window",
-      "night mist",
-      "mahogany wood",
-      "cool moonlight",
-      "warm shadows",
-      "elegant",
-      "solitude",
-      "high angle",
-      "candid",
+      "on armchair",
+      "legs spread",
+      "intimate touch",
+      "heavy blush",
+      "vintage brass lamp",
+      "study room",
+      "antique books",
+      "rain on window",
+      "soft amber lighting",
+      "volumetric lighting",
       "shallow depth of field",
-      "indoors",
-      "dim lighting"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -80,41 +63,24 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She leans peacefully between thick pillows and folded linen on a tall four-poster bed, looking softly toward a half-open carved wooden window. Overhead, dark mahogany posts support draped indigo silk canopy fabric fading into quiet night shadows. Below, pale folded linen sits beside faint moonlight drifting across the window sill. Cool silver midnight air balances subtle warm bedroom shadows in a vertical candid angle with shallow depth of field. Muted shadows drape softly across the tall carved posts, maintaining a calm and timeless midnight stillness.",
+    "animaCaption": "Soft amber light from the desktop brass lamp illuminates Alice's delicate shiver in the secluded rain-swept study. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "tall carved four-poster canopy draped in deep indigo silk",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "folded pale linen quilt layered near embroidered pillow",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
         "caption": "half-open carved wooden window framing misty night sky",
         "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

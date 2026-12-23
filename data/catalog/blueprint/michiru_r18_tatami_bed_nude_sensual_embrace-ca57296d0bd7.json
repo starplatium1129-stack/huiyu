@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "michiru_r18_tatami_bed_nude_sensual_embrace",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 1914,
   "createdAt": "2026-10-24T16:47:42.715918+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "michiru_r18_tatami_bed_nude_sensual_embrace",
     "characterId": "matsushima_michiru",
-    "title": "松岛满 · 宿舍床榻软被间的娇羞夜话",
+    "title": "松岛满 · 宿舍床榻软被间的金发散落娇羞缠绵",
     "description": "夜深人静的美浜宿舍卧房，满不着一物侧卧在凌乱松软的被褥间。如瀑的金色发丝如水般散落在雪白枕头上，她双手拉起薄被遮在胸前，全身泛着微汗与动情的粉润。她咬着下唇偷偷望向靠拢过来的你，眼底闪烁着毫无防备的全然交付。",
     "category": "成人",
-    "location": "美浜学园私人寝室软床",
-    "action": "侧卧于柔软枕头间，轻拥蓬松被角，面泛淡淡潮红，羞怯地侧眸望向床头暖灯",
+    "location": "美浜学园满的私人寝室软床",
+    "action": "侧卧拉被掩胸，金发散落枕间，面泛潮红咬唇偷瞄",
     "mood": "春心荡漾",
     "lighting": "床头小夜灯泛出的柔和鹅黄色温润微光",
     "timeOfDay": "深夜",
-    "camera": "竖屏微俯斜角抓拍，柔光浅景深呈现宁静寝室夜感",
+    "camera": "cowboy shot, high-angle three-quarter bedside view from above across rumpled white sheets",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "bed",
@@ -34,39 +34,30 @@
       "three_quarter_view"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
       "bedroom",
-      "dorm room",
-      "night",
+      "soft bed",
+      "disheveled white sheets",
+      "nude",
       "lying on side",
-      "bed",
-      "pillows",
-      "quilt",
-      "holding blanket",
-      "blush",
-      "shy expression",
-      "looking away",
-      "bedside lamp",
-      "warm amber light",
-      "moonlight",
-      "wooden blinds",
-      "timber ceiling",
-      "nightstand",
-      "ceramic mug",
-      "wrinkled sheets",
-      "soft shadows",
-      "quiet atmosphere",
-      "candid",
+      "holding sheet over chest",
+      "bare shoulders",
+      "collarbone",
+      "blonde hair spread across pillow",
+      "glistening sweat",
+      "crimson blush",
+      "parted lips",
+      "teary blue eyes",
+      "cowboy shot",
+      "warm nightstand lamp",
+      "high angle",
+      "from above",
+      "three-quarter view",
       "shallow depth of field",
-      "dreamy",
-      "intimate",
       "blurred background",
       "photo background"
     ],
-    "promptProse": "She lies on her side nestled between plump pillows, drawing the fluffy quilt corner softly close while turning her flushed face away toward the glowing bedside lamp. Overhead, pale timber beams cross the shadowy bedroom ceiling above half-drawn wooden window blinds tinted with cool moonlight. Soft wall paneling and quiet framed sketches frame the dim sleeping alcove around her resting silhouette. Beneath her elbow, deeply wrinkled cream bedsheets drape gracefully beside a small walnut nightstand holding a ceramic mug. Soft golden lamp glow meets silver lunar rays in a vertical candid framing with shallow depth of field.",
-    "animaCaption": "She rests on her side among plump pillows, gently holding the corner of a thick quilt while glancing shyly toward a warm lamp beside the bed. Dim wooden ceiling beams and moonlit blinds hover softly across the upper background. Creased pale bedding spreads cleanly underneath toward a compact nightstand. Warm amber light balances cool midnight shadows in a tender vertical portrait with delicate bokeh. Warm amber lamplight meets pale silver lunar rays across the sleeping alcove in a serene vertical candid framing with soft shallow depth of field.",
+    "promptProse": "Framed from an elevated high three-quarter bedside perspective over rumpled white sheets, adult Michiru lies nude on her side with long golden hair fanned across the pillows, clutching the linen against her bare, sweat-glistening shoulders with flushed cheeks and breathless teary blue eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
+    "animaCaption": "Captured from an intimate high three-quarter angle looking down over disheveled white dorm sheets under warm nightstand lamplight, adult Michiru lies nude on her side with golden hair fanned across the pillow and glistening skin peeking out as she clutches a sheet edge to her chest. Crimson cheeks, teary blue eyes, and parted lips tremble with shy anticipation. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -79,39 +70,12 @@
     ],
     "nsfwProse": "",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "pale wooden ceiling beams above moonlit blinds",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "walnut bedside nightstand with a ceramic mug",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "deeply wrinkled cream quilt draped softly across mattress",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

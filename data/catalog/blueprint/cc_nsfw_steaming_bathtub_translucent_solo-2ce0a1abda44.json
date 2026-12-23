@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "cc_nsfw_steaming_bathtub_translucent_solo",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1321,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "慵懒斜靠在温热浴缸边缘，单手轻轻撩拨水面涟漪，微仰头闭目感受袅袅水汽与柔和灯光",
+    "action": "斜靠在浴缸边缘，湿透白吊带贴肤透肉，单手在水下自抚，微仰头闭目娇喘",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖构图微俯斜侧，柔和蒸汽与暖烛笼罩大理石浴池",
+    "camera": "cowboy shot, medium angle, intimate bath view",
     "category": "水光私语",
     "characterId": "cc_code_geass",
     "coverageTags": [
@@ -22,43 +22,29 @@
     "id": "cc_nsfw_steaming_bathtub_translucent_solo",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "水面反射出的柔和烛光与水汽光雾",
-    "location": "深夜弥漫温暖水汽与烛光的复古欧式大理石浴室",
+    "location": "弥漫温暖水汽的欧式复古大理石浴室",
     "mood": "唯美水光",
     "negativeTokens": [],
     "outfitId": "white_bath_camisole",
-    "promptProse": "Leaning effortlessly against the smooth curved ledge of a vintage marble tub, she skims one relaxed fingertip gently through the warm water to trace silver ripples, her eyes softly closed and chin lifted calmly into drifting steam. Upper framing melts pale cream plaster arches and gilt wall moldings smoothly behind thick floating ribbons of warm evening vapor. Below at the lower left, a clustered brass sconce tray steadies three glowing ivory pillar candles on dark stone. Below at the lower right, carved marble lion-paw edge molding gleams dimly under tiny clear beads of bath condensation. Warm golden candle flicker balances cool silver nocturnal steam in a tranquil vertical candid framing with shallow depth of field.",
+    "promptProse": "She reclines in the tub with green hair floating on the water and one hand beneath the water between her thighs, her head tilted back. Candlelight glimmers across the water beneath the rising steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "marble tub",
-      "eyes closed",
-      "head tilted back",
-      "touching water",
-      "ripples",
-      "vintage bathroom",
-      "night",
+      "bathroom",
+      "marble bathtub",
+      "white camisole",
+      "wet clothes",
+      "see-through",
+      "floating hair",
+      "masturbation",
       "steam",
-      "mist",
-      "gilded molding",
-      "pillar candles",
-      "brass tray",
-      "water droplets",
-      "warm candlelight",
-      "cool mist",
-      "relaxed",
-      "slightly high angle",
-      "candid",
-      "vertical composition",
-      "portrait",
+      "closed eyes",
+      "reclining",
+      "head tilted back",
+      "candlelight",
       "shallow depth of field",
-      "soft focus",
       "blurred background",
-      "photo background",
-      "classical",
-      "serene"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -74,42 +60,17 @@
       "sensual_solo"
     ],
     "timeOfDay": "深夜沐浴",
-    "title": "C.C. · 氤氲大理石浴缸的深夜静憩",
-    "animaCaption": "Reclining lazily along the curved ledge of an antique marble tub, she stirs gentle water ripples with one relaxed hand. Her eyes remain peacefully closed with her face tilted upward into the drifting clouds of warm mist. Above her fade gilded wall moldings and cream plaster arches softened behind curling bath steam. At the lower left flicker ivory pillar candles beside gleaming carved marble beaded with droplets on the lower right. Warm amber candlelight balances cool bluish mist shadows in a restful vertical composition with shallow depth of field.",
+    "title": "C.C. · 氤氲浴缸的水波自抚低吟",
+    "animaCaption": "One hand stays beneath the bathwater as her hair floats on the surface. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "gilded classical wall molding veiled behind curling white evening steam",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "three glowing ivory pillar candles resting steadily on a brass tray",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "carved cream marble tub rim gleaming with delicate water droplets",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "nsfwProse": "",
+    "nsfwTokens": [],
+    "compositionIntent": "single"
   }
 }

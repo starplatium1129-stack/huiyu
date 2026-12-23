@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "utaha_nsfw_senpai_straddle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1436,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "utaha_nsfw_senpai_straddle",
-    "title": "霞之丘诗羽 · 深夜书房的转椅小憩",
+    "title": "霞之丘诗羽 · 深夜书房·半解黑蕾丝与踩椅褪袜",
     "category": "私密写真",
     "characterId": "kasumigaoka_utaha",
-    "description": "深夜温暖台灯照亮的书房内，她斜倚在真皮转椅上，单脚轻抵椅沿，侧眸望向桌面上铺开的稿纸。",
-    "location": "深夜现代公寓书房，真皮转椅、胡桃木书桌与暖黄台灯",
-    "action": "斜倚在真皮转椅靠背上，单腿自然屈起轻靠在椅沿旁，视线偏往书桌上摊开的笔记本与台灯。",
+    "description": "截稿后的深夜书房静谧无声，桌边散落着厚厚的手稿与半杯红酒，黄铜台灯散发着温暖柔和的琥珀色光芒。诗羽有些慵懒地深陷在深色真皮转椅中，身上的纯黑蕾丝吊带微松，细肩带滑落至一侧臂弯，勾勒出丰满雪白的胸脯与精致锁骨。她一条修长饱满的美腿踩在转椅边缘，大腿内侧受力陷出极其迷人的软肉弧度；白皙修长的指尖正优雅地卷着薄透的黑色连裤袜边缘，顺着小腿线条缓缓褪至脚踝。另一只脚半勾着黑色尖头细高跟鞋，红酒般的绯红双瞳在微乱的黑长直发丝间带着三分醉意与狡黠微笑着注视着你——「霞诗子老师今晚的特别取材……可不准移开视线哦，后辈君。」",
+    "location": "深夜公寓书房，暖黄台灯照亮的真皮转椅旁",
+    "action": "斜倚真皮转椅，单腿屈膝踩在椅沿，大腿受力微陷，修长指尖将透肉黑丝缓缓褪至脚踝，红瞳微醺戏谑回眸",
     "timeOfDay": "深夜",
-    "lighting": "暖黄台灯集中照亮稿纸与桌案，窗外深蓝夜色柔和退入背景",
-    "camera": "竖构图略高斜侧近景，细腻浅景深凸显皮面质感与暖灯氛围",
-    "mood": "慵懒、知性、微暖、沉静",
-    "recommendedSize": "1024x1536",
+    "lighting": "warm amber brass desk lamp, soft atmospheric shadow, golden skin highlights",
+    "camera": "from below, full body",
+    "mood": "知性微醺、毒舌慵懒、压倒性进攻与从容挑逗",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "adultEligibility": "adult",
     "sampleRating": "R15",
@@ -43,38 +43,25 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She reclines gracefully back into the supple dark leather swivel chair inside the quiet midnight study, drawing one bent knee lazily beside the smooth padded edge while directing her calm gaze sideways toward the open notebook under the warm desk lamp. High above, tall dark wooden bookcases loaded neatly with novels rise silently into dim ceiling shadows warmed faintly by indirect amber glow. Along the left side, a classic brass banker lamp sheds golden pools across an open lined notebook resting beside a sleek black fountain pen. Down across the bottom edge, dark brushed steel chair casters rest peacefully over quiet walnut floorboards glowing dimly in lamplight. Intimate golden desk lighting balances cool late-night study shadows, captured from a slightly elevated vertical candid angle with shallow depth of field.",
+    "promptProse": "Viewed from a low vertical angle in a hushed late-night study bathed in amber light from a brass desk lamp, Utaha leans back in her leather swivel chair beside stacked manuscripts and red wine, eyeing the viewer with a tipsy, teasing smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining in chair",
-      "leather swivel chair",
-      "looking to the side",
-      "calm resting gaze",
-      "midnight apartment study",
-      "walnut wooden desk",
-      "brass desk lamp",
-      "open lined notebook",
-      "black fountain pen",
-      "tall dark bookshelves",
-      "orderly novels",
-      "warm golden pool",
-      "steel chair casters",
-      "walnut floorboards",
-      "indirect amber light",
-      "cool night shadows",
-      "quiet writer break",
-      "refined cozy study",
-      "vertical composition",
-      "slightly elevated angle",
-      "candid framing",
+      "reclining",
+      "office chair",
+      "leg up",
+      "smirk",
+      "blush",
+      "looking at viewer",
+      "study",
+      "manuscripts",
+      "wine glass",
+      "desk lamp",
+      "warm lighting",
+      "night",
+      "from below",
+      "full body",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft lamp bokeh",
-      "supple leather grain",
-      "serene night",
-      "natural realism"
+      "photo background"
     ],
     "negativeTokens": [],
     "nsfwTokens": [
@@ -88,51 +75,14 @@
       "dangling shoe"
     ],
     "nsfwProse": "Her black eyelash-lace camisole has slipped below her bare breasts while both hands slowly peel sheer black pantyhose down her raised leg and her other foot dangles a pointed black stiletto heel.",
-    "animaCaption": "Relaxing sideways inside a dark leather swivel chair late at night, she glances calmly toward an open notebook bathed beneath the golden pool of a glowing study lamp. Tall dark wooden bookshelves filled with neat volumes climb softly into shadow overhead. To the left, a brass desk lamp highlights crisp notebook pages over smooth walnut flooring below. Warm amber light contrasts softly against cool midnight study tones in a slightly elevated vertical candid shot with shallow depth of field.",
+    "animaCaption": "Reclining lazily in a dark leather study chair beside scattered manuscripts and a half-finished glass of red wine, she props one foot on the seat edge to roll her sheer black pantyhose toward her ankle while her black lace camisole rests slipped below her bare breasts. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall dark wooden bookshelves rising quietly into dim shadow",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "classic brass desk lamp casting warm golden tabletop glow",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "open lined notebook resting cleanly beside black fountain pen",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "smooth walnut study floorboards beneath brushed steel chair base",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

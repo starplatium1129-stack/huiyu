@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "caren_nsfw_deadpan_cowgirl_straddle",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 218,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "caren_nsfw_deadpan_cowgirl_straddle",
-    "title": "卡莲 · 深夜寝室烛影下的冷淡低语",
+    "title": "卡莲 · 小恶魔修女的毒舌主控骑乘",
     "category": "主控骑乘",
     "characterId": "caren_hortensia",
     "description": "温暖床榻上，卡莲褪去祭服全裸跨坐在你的腰跨之上。她身体挺直，银白短发随身体起伏在耳畔轻摇，双手傲慢地按在你的胸口上，主动沉腰主导着狂热的深沉挺进。娇嫩坚挺的雪乳随着动作上下起伏，粉红乳头娇艳挺拔。她低头注视着你，嘴角扬起毒舌的小恶魔浅笑——「嘴上说着不要，身体却诚实得像条发情的野狗呢……就由我来彻底净化你吧。」",
-    "location": "深夜幽静的私密卧房软床边",
-    "action": "她端坐在柔软白色亚麻床垫边缘，双手轻搭在身侧折叠的厚实棉被上，微微偏头半垂眼帘，神情淡漠地望向窗边摇曳的烛光与暗夜。",
+    "location": "私密寝室铺着柔软白被单的床铺中央",
+    "action": "全裸跨坐腰间起伏主导骑乘，双手按在胸膛，眼神半阖毒舌轻笑，娇躯泛红起伏",
     "timeOfDay": "深夜",
     "lighting": "床头昏黄氛围灯勾勒出白皙娇躯的汗珠光泽",
-    "camera": "竖屏居中静谧抓拍，烛火暖橙微光对比窗外深蓝夜色",
+    "camera": "from below, pov, cowboy shot",
     "mood": "小恶魔主控",
     "sceneTags": [
       "bedroom",
@@ -30,42 +30,29 @@
       "deadpan",
       "heavy_blush"
     ],
-    "promptProse": "She sits composed on the edge of a soft white linen mattress with both hands resting lightly atop a thick folded cotton quilt beside her, head tilted subtly with half-lidded eyes turned away toward the flickering taper light near the window. Overhead, draped pale voile fabric hangs dimly across the tall shadowy bedroom ceiling. Deep twilight blue sweeps across the frosted window glass along the rear wall behind faint dust motes. Below, crumpled ivory sheets pool near a brass saucer supporting a single warm wax taper. Intimate flickering amber glow cuts gently against cool nocturnal slate in a hushed vertical perspective with shallow depth of field.",
+    "promptProse": "On crisp white bedsheets inside a dim private room, a completely nude Caren Hortensia rides her partner in cowgirl position with both palms pressed firmly on his chest. Looking down through half-lidded eyes with a sharp teasing smirk, her flushed skin and stigmata catch the warm amber bedside lamp in first-person view from below. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
       "1girl",
-      "solo",
-      "indoors",
-      "bedroom",
-      "late night",
-      "white linen bed",
-      "folded cotton quilt",
-      "wax taper",
-      "brass saucer",
-      "voile canopy",
-      "frosted window",
-      "dust motes",
-      "sitting",
-      "hands resting",
-      "head tilt",
-      "half-lidded eyes",
-      "looking away",
-      "cool calm expression",
-      "warm taper glow",
-      "cool slate blue",
+      "1boy",
+      "hetero",
+      "cowgirl position",
+      "straddling",
+      "hands on another's chest",
+      "looking down",
+      "smirk",
+      "half-closed eyes",
+      "white sheets",
+      "bed",
+      "amber lamp",
+      "from below",
+      "pov",
+      "cowboy shot",
       "shallow depth of field",
-      "quiet room",
-      "intimate stillness",
-      "soft shadow",
-      "candid framing",
-      "linen texture",
-      "serene night",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -88,42 +75,14 @@
       "blush"
     ],
     "nsfwProse": "She has shed her vestments completely nude, riding her partner on white sheets with stigmata visible and pressing both hands against his chest with a cool, mocking smirk.",
-    "animaCaption": "She sits upright on the border of a white linen bed inside a hushed bedroom late at night, hands laid calmly over a folded cotton quilt. With her head turned softly aside and eyelids half lowered, she watches distant flickers of wax light against the dark window. Draped ceiling fabric fades into quiet shadows above, while cool night blue presses against the glass. Crumpled sheets and a glowing brass saucer anchor the bottom edge. Warm amber taper light balances cold midnight tones in a softly blurred vertical portrait.",
+    "animaCaption": "Completely nude on white sheets, she rides astride the viewer with both hands pressed on their chest and looks down through half-closed eyes with a barbed little smirk. A dim amber bedside lamp highlights beads of sweat along her flushed skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "tall shadowy chamber ceiling with draped pale voile fabric",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "thick folded white cotton quilt resting across mattress",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "brass saucer holding a tall flickering wax taper",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

@@ -1,58 +1,45 @@
 {
   "kind": "blueprint",
   "id": "misuzu_tatami_moonlight_wings_surrender",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2356,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "misuzu_tatami_moonlight_wings_surrender",
     "characterId": "kamio_misuzu",
     "outfitId": "airy_gauze_negligee",
-    "title": "神尾观铃 · 榻榻米上的月夜纯白羽翼",
+    "title": "神尾观铃 · 榻榻米上的纯白羽翼",
     "category": "私密温存",
     "description": "夜风吹开虚掩的木格窗，月光洒满整张席面。观铃顺从地任由细带睡裙滑落至腰际，纤弱的脊背弓起优雅的弧度，在一次次深情的温柔占有中发出了如释重负的啼鸣。",
-    "recommendedSize": "1536x960",
-    "location": "障子门敞向海平面的静谧月夜榻榻米和室",
-    "action": "屈膝侧卧于月光流淌的榻榻米上，仰望敞开木廊外的浩瀚海面微扬淡笑",
+    "recommendedSize": "832x1216",
+    "location": "quiet moonlit tatami room with sliding screen open to the ocean horizon",
+    "action": "观铃顺从地任由细带睡裙滑落至腰际，纤弱的脊背弓起优雅的弧度",
     "timeOfDay": "night",
     "lighting": "ethereal silver moonlight illuminating pure golden hair and glistening tears of pleasure",
-    "camera": "ethereal low-angle three-quarter shot across the moonlit tatami toward the ocean horizon",
+    "camera": "high angle, cowboy shot",
     "mood": "温存与神圣",
-    "promptProse": "Resting quietly sideways across woven tatami mats inside a hushed seaside Japanese room, she curls gently within cool pools of moonlight spilling through wide-open sliding screens. One hand rests softly near her cheek while delicate white feathers catch luminous silver glow floating lazily above the quiet floorboard edge. Her tranquil, wistful eyes gaze outward and off-camera across the endless midnight ocean shimmering calmly beneath a starry horizon. Weathered cedar pillars and fluttering sheer door curtains frame the expansive night vista with poetic simplicity. Quiet celestial silver and deep indigo silence evoke fragile beauty, serene surrender, and timeless summer peace.",
+    "promptProse": "Lying on her back across the tatami floor beside an open screen overlooking the moonlit sea, Misuzu lets her thin-strapped white cotton-gauze nightdress slip down to her waist to bare her chest. Arching her slender back with parted lips and glistening tears, she glows in cool silver moonlight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lying on side",
-      "resting on tatami",
-      "floating feathers",
-      "white feathers",
-      "off-camera gaze",
-      "wistful smile",
-      "moonlit room",
-      "open sliding screen",
-      "ocean horizon",
-      "starry sky",
-      "tatami mats",
-      "cedar pillars",
+      "lying",
+      "on back",
+      "arched back",
+      "heavy blush",
+      "teary eyes",
+      "parted lips",
+      "tatami",
+      "open sliding door",
+      "ocean view",
       "silver moonlight",
-      "indigo night",
-      "sea breeze",
-      "sheer screen",
-      "quiet coast",
-      "fragile beauty",
-      "low-angle three-quarter shot",
+      "night",
+      "high angle",
+      "cowboy shot",
       "shallow depth of field",
-      "ethereal mood",
-      "cool palette",
-      "poetic stillness",
-      "soft reflections",
-      "serene atmosphere",
-      "minimalist composition",
-      "summer night"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She reclines peacefully sideways on cool tatami mats inside a hushed seaside room with sliding screens opened wide to the moonlit ocean. Loose pale feathers drift gently across the floorboards around her as she rests one soft palm near her chin. Her serene gaze drifts off-camera across the quiet shimmering horizon glowing softly beneath midnight stars. Silvery moonlight pools cleanly over timber pillars and pale sheer screens swaying gently in the sea breeze. A dreamy low-angle three-quarter view conveys poetic stillness and quiet coastal wonder.",
+    "animaCaption": "Lying back across the quiet tatami floor with her delicate white gauze nightdress slipped down to her waist, she arches her slim back with a heavy blush and glistening tears. Ethereal silver moonlight pours through the open sliding screen from the ocean horizon. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -71,39 +58,13 @@
     ],
     "nsfwProse": "Her thin-strapped double-gauze white cotton nightdress has slipped down to her waist, baring her breasts in the silver moonlight as she arches her back on the tatami.",
     "mossCharacterBox": [
-      0.22,
-      0.24,
-      0.88,
-      0.66
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "open sliding wooden screen framing moonlit ocean horizon",
-        "bbox": [
-          0.22,
-          0.68,
-          0.59,
-          0.99
-        ]
-      },
-      {
-        "caption": "floating pale white feathers drifting across woven tatami",
-        "bbox": [
-          0.61,
-          0.01,
-          0.97,
-          0.22
-        ]
-      },
-      {
-        "caption": "weathered cedar pillar silhouetted in silver night light",
-        "bbox": [
-          0.22,
-          0.01,
-          0.59,
-          0.22
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

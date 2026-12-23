@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "hiyuki_wuwa_r18_futon_crimson_ribbon_pov",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19158,
   "createdAt": "2026-12-20T05:54:21.967297500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "hiyuki_wuwa_r18_futon_crimson_ribbon_pov",
     "characterId": "hiyuki_wuwa",
-    "title": "绯雪 · 雪夜和室暖灯下的融冰静靠",
+    "title": "绯雪 · 雪夜和室绯红蕾丝与丝带的融冰俯视",
     "category": "成人",
-    "action": "跪坐于暖灯白绸被褥间轻俯微靠，羞赧垂眸望向障子窗外飘落的静谧细雪",
+    "action": "在暖灯和室被褥间俯身贴近，绯红雪白蕾丝胸衣肩带滑落敞开，双手轻撑被面含羞俯视镜头",
     "location": "暖灯微明、铺着柔软白绸被褥的雪夜私密和室卧榻",
     "timeOfDay": "深夜",
     "lighting": "床畔和纸暖灯温柔勾勒微汗雪肤、眼角泪痣与半透蕾丝丝袜光泽，深雪夜色柔化背景",
-    "camera": "soft low-angle three-quarter shot across the warm futon toward snowy shoji",
+    "camera": "low angle, pov, looking down at viewer, close intimate framing",
     "mood": "冷艳冰雪彻底融化后的炽热依赖、羞红微颤的贴身私密",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_sensual_cg",
     "description": "雪夜和室里暖炉融融，柔和纸灯光晕漫过雪白丝绸被褥。素日清冷如冰的绯雪此刻双颊泛起浓烈绯红，双手轻撑在你身侧缓缓俯身靠近，霜白发丝垂落颊边轻拂视野。绯红与雪白蕾丝胸衣早已解开肩带滑下圆润肩头，半透白丝外袍敞落臂弯，修长雪腿仍穿着蕾丝边白丝过膝袜。她微抿湿润红唇、眼角泪痣在暖光下格外动人，绯红双眸满是卸下所有防备后的柔情与渴望——「说好要一起迎来春天的……此刻，请再靠近我一点。」",
     "outfitId": "crimson_lace_lingerie",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "832x1216",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,35 +37,23 @@
       "r18"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "kneeling on futon",
-      "leaning forward",
-      "hands on quilt",
-      "shy blush",
-      "off-camera gaze",
-      "downcast eyes",
-      "snowy night",
-      "japanese room",
-      "white futon",
-      "tatami mats",
-      "amber floor lamp",
-      "shoji screen",
-      "falling snow",
-      "midnight indigo",
-      "warm honey light",
-      "frost shadows",
-      "winter stillness",
-      "quiet intimacy",
-      "low-angle three-quarter shot",
+      "intimate softly lit japanese bedroom futon",
+      "rumpled white silk bedding",
+      "warm glowing bedside paper lantern",
+      "low angle",
+      "pov",
+      "leaning closely over viewer",
+      "looking down at viewer",
+      "hands braced on bedding",
+      "silver-white hair cascading forward around flushed face",
+      "deep rosy blush",
+      "parted lips",
+      "tender passionate crimson eyes",
+      "soft warm skin glow",
+      "intimate shallow depth of field",
       "shallow depth of field",
-      "warm vs cool",
-      "plush bedding",
-      "serene mood",
-      "traditional architecture",
-      "soft glow",
-      "peaceful winter",
-      "crisp contrast"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "katana",
@@ -73,8 +61,8 @@
       "snowstorm",
       "coat"
     ],
-    "promptProse": "On a plush white futon spread across quiet tatami flooring during a snowy midnight, she kneels and leans softly forward with both palms pressed into the padded quilt. A faint flush rises over her cheeks as her downcast gaze turns gently sideways toward faint pale shadows flickering on the rice-paper shoji screen. Outside the frosted garden veranda, silent winter snow drifts slowly down through deep midnight indigo. A low amber floor lamp beside the dark tokonoma alcove paints warm honey highlights along her brow, folded bedding, and delicate wrist posture. The quiet contrast between icy falling snow and glowing indoor warmth builds hushed, intimate harmony.",
-    "animaCaption": "She kneels gently forward upon a plush white silk futon laid across a hushed tatami room on a snowy winter night. Both palms rest softly against the quilted bedding while a shy flush warms her cheeks and her eyes drift off-camera. A glowing amber floor lamp bathes the interior in comforting gold against pale frost shadows along the shoji screen. Beyond the half-slid lattice edge, silent snowflakes drift steadily down into cool midnight indigo air. A soft low-angle three-quarter composition highlights warm intimacy framed by winter stillness.",
+    "promptProse": "Viewed from a deeply intimate low-angle first-person perspective on soft white silk bedding inside a lantern-lit Japanese bedroom at midnight, Hiyuki leans closely over the viewer with hands braced on the rumpled sheets, her silver-white hair spilling around her deeply flushed face and meltingly tender crimson eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Viewed from a low POV angle on warm lantern-lit silk bedding, she leans closely over the viewer with her crimson-and-white lace bralette unclasped and slipped off her bare breasts while still wearing her white garter belt and sheer white thigh-high stockings. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "unclasped bra",
       "red lace bra slipping off",
@@ -89,39 +77,11 @@
     "nsfwProse": "Her crimson-and-ivory sheer floral lace bralette is unclasped and slipped down off her shoulders, leaving her bare breasts fully exposed beneath her open white silk robe while she wears only her blue teardrop pendant, white silk garter belt, and sheer white thigh-high stockings.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.26,
-      0.9,
-      0.66
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "plush white quilted futon laid across tatami mats",
-        "bbox": [
-          0.58,
-          0.68,
-          0.97,
-          0.99
-        ]
-      },
-      {
-        "caption": "glowing amber paper floor lamp casting warm light",
-        "bbox": [
-          0.18,
-          0.01,
-          0.56,
-          0.24
-        ]
-      },
-      {
-        "caption": "shoji lattice screen revealing quiet falling snow",
-        "bbox": [
-          0.18,
-          0.68,
-          0.56,
-          0.99
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

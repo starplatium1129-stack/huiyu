@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_r18_b9_04",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1698,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_r18_b9_04",
-    "title": "至高塔顶的雪夜微眠",
+    "title": "艾尔菲利亚 · 塔顶羽绒大床上的纯白融化独奏",
     "category": "私密自持",
     "characterId": "elfaria_alvis_serfort",
-    "description": "极夜雪花纷飞的高塔顶层寝殿内，她轻倚在厚实蓬松的纯白羽绒床褥间，侧首静看高窗外缓缓飘落的冰蓝细雪。",
-    "location": "至高魔法塔顶层寝殿羽绒大床",
-    "action": "半倚在蓬松纯白羽绒软枕间，侧首静看高窗外纷飞雪影，神情纯净安宁。",
+    "description": "孤独统治塔顶的思念之夜。艾尔菲利亚赤裸地躺在纯白羽绒大床上，冰蓝长发铺满床榻。手指在湿热滑腻的穴肉深处急速抽送，冰雪魔力在四周凝聚成雪花飞舞，泪水顺着冰蓝色的眼眸滑落——「威尔……威尔……只要能和你重聚……哪怕从至高塔坠落也无所谓……哈啊……」",
+    "location": "至高塔顶层寝殿·极夜",
+    "action": "仰卧羽绒大床全裸自抚抽送，雪花环绕长发飘散，泪洒枕巾弓身绝顶",
     "timeOfDay": "night",
-    "lighting": "冰蓝色极夜星月光芒洒满床榻，与案头水晶夜灯柔和的浅白微光交织。",
-    "camera": "竖幅微俯近景构图，沿纯白软枕纵轴捕捉人物静看窗雪的纯净侧颜，虚化上方高窗落雪与下方暗色床柱，呈现静谧冬夜",
-    "mood": "纯净、清冷、梦幻",
+    "lighting": "cool aurora light through the skylight and faint glow from magical snowflakes",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,41 +30,29 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She reclines semi-upright among plump white down pillows, turning her head quietly to one side while her calm unhurried gaze follows gentle snow drifting past high window glass off-camera. Above her stretches a tall dark-framed lancet window glowing with swirling winter snowfall against deep indigo sky. Down at the lower left sits a glowing pale glass nightlight resting securely on a frosted wooden stand. Near the lower right edge piles plush white quilt fabric folded softly beside the bed post. Soft cool moonlight contrasts delicately against warm cream bedside glow, captured from a candid vertical angle with shallow depth of field.",
+    "promptProse": "She touches herself alone beneath the aurora skylight, with her hair spread across the white down bedding and faintly glowing magical snowflakes drifting above. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "semi-reclining",
-      "leaning on pillows",
-      "head turned",
-      "serene expression",
-      "looking sideways",
-      "off-camera gaze",
-      "white pillows",
-      "folded quilt",
-      "lancet window",
-      "falling snow",
-      "night sky",
-      "glass nightlight",
-      "wooden stand",
-      "tower bedchamber",
+      "bedroom",
+      "bed",
+      "white bedding",
+      "skylight",
       "night",
-      "winter mood",
-      "cool blue moonlight",
-      "warm cream lamp",
-      "indoors",
-      "pure atmosphere",
-      "quiet scene",
-      "candid angle",
+      "aurora",
+      "snowflakes",
+      "lying",
+      "on back",
+      "hair spread out",
+      "tears",
+      "cool moonlight",
+      "aurora light",
+      "from above",
+      "medium shot",
       "shallow depth of field",
-      "soft bokeh",
-      "peaceful night"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -84,41 +72,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She rests quietly propped against plump white pillows, angling her face sideways toward soft snow swirling past tall tower glass in serene silence. Overhead, a narrow arched window glows cool blue against dark winter night. Below on the left sits a small warm glass lamp on a wooden nightstand, and on the right soft folded quilt fabric gathers beside the bed frame. Cool snowy indigo meets faint warm bedside light in a vertical candid angle with shallow depth of field.",
+    "animaCaption": "Lying nude on white down bedding with legs parted and back arched, she fingers herself in tearful longing while her hair fans across the pillows. Cool aurora light from the skylight glints off drifting snowflakes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall arched lancet window glowing with drifting night snow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "pale glass nightlight resting securely on wooden stand",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "folded white down quilt gathered beside carved bedpost",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

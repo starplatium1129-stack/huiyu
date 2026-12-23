@@ -1,59 +1,45 @@
 {
   "kind": "blueprint",
   "id": "modernia_bath_bubbles_pampering",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2135,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "modernia_bath_bubbles_pampering",
     "characterId": "modernia",
     "outfitId": "pilgrim_bodysuit",
-    "title": "神罚 · 玫瑰烛影私汤",
+    "title": "神罚 · 玫瑰水汽的静谧私汤",
     "category": "私密温存",
-    "description": "静谧奢华的私人浴室内水汽缭绕，暖黄烛火映着漂浮的粉红花瓣与绵密白沫。",
-    "recommendedSize": "1024x1536",
-    "location": "点满香薰蜡烛的奢华私人浴室。",
-    "action": "安静坐浸在温热浴池之中，双手合拢捧起一掬飘满花瓣的温水，垂眼望着水珠从指缝缓缓滴落。",
+    "description": "水汽氤氲的热石浴池中漂浮着绯红的玫瑰花瓣。神罚浸在清澈温热的泉水中，湿漉微卷的银白发丝贴在发烫微红的雪白肩头。她双手合拢捧起一掬温水，目光羞怯而含情脉脉地抬起视线，水珠顺着精致的锁骨滑落，呈现出毫无防备的动人风致。",
+    "recommendedSize": "832x1216",
+    "location": "luxury private bathroom with steam and warm candlelight",
+    "action": "浸在温热泉水中，双手合拢捧起一掬温水，羞怯又依恋地仰望",
     "timeOfDay": "night",
-    "lighting": "池边高低错落的烛台散出金红暖光，与大理石墙壁反射的柔和微光交融。",
-    "camera": "竖构图低角度斜侧近景，飘浮花瓣与烛影在前景泛起金光",
-    "mood": "柔和、治愈、安心",
-    "promptProse": "She sits calmly immersed in the warm steaming bath pool, cupping a handful of clear petal-filled water in both palms while gazing gently downward as droplets fall back toward the ripples. Overhead, soft rising steam curls across glossy dark marble wall panels warmed by a dim recessed cove light glowing softly along the ceiling line. Along the flanks, dozens of small glowing glass votive candles twinkle across wide stone bath ledges beside folded white cotton towels. Across the lower frame, pale pink rose petals drift lazily over rippling amber water reflected near the curved dark stone rim. Flickering golden candlelight balances cool misty shadow hues inside the quiet spa suite, shot vertically from a low candid angle with shallow depth of field.",
+    "lighting": "warm flickering candlelight reflecting on steamy water ripples",
+    "camera": "from above, medium shot",
+    "mood": "柔媚与宁静",
+    "promptProse": "Viewed slightly from above in a warm stone bath strewn with floating crimson rose petals, Modernia holds a small scoop of water in her cupped hands and looks up shyly. Soft candlelight flickers across the steam and water droplets on her skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "soaking in bath",
-      "cupping water",
-      "falling water droplets",
-      "looking down",
-      "gentle expression",
-      "luxury private bathroom",
-      "warm bath pool",
-      "rising steam",
-      "dark marble wall",
-      "recessed cove light",
-      "glowing votive candles",
-      "stone bath ledge",
-      "floating rose petals",
-      "rippling water",
-      "amber reflections",
-      "folded cotton towel",
-      "flickering candlelight",
-      "cool misty shadows",
-      "vertical composition",
-      "low candid angle",
+      "bathtub",
+      "soaking",
+      "rose petals",
+      "steam",
+      "cupped hands",
+      "wet hair",
+      "wet skin",
+      "shy",
+      "blush",
+      "looking up",
+      "candlelight",
+      "from above",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "golden bokeh",
-      "tranquil spa mood",
-      "serene relaxation",
-      "warm glow",
-      "intimate interior"
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "Soaking peacefully inside a candlelit private marble bath, she cups floating petals and warm water in both hands while watching droplets slip gently through her fingers. Wisps of soft steam rise across dark stone tiles below warm recessed ceiling lighting. Along the bottom corners, glowing votive candles and drifting pink rose petals shimmer over rippling amber water. Warm golden candlelight blends with cool misty shadows in a low vertical candid shot with shallow depth of field.",
+    "animaCaption": "Soaking nude in a candlelit stone bath scattered with red rose petals, she cups warm water in both palms and gazes shyly upward through the steam with deeply flushed cheeks. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -70,39 +56,23 @@
     ],
     "nsfwProse": "Completely unclothed in the clear bathwater up to her chest, her bare shoulders, damp collarbones, and gentle cleavage gleam warmly among the drifting petals.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "dark glossy marble wall veiled in soft rising steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "cluster of glowing glass votive candles on stone rim",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "floating pale rose petals over rippling amber water",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

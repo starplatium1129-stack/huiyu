@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_r18_black_thighhighs",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 156,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "tohsaka_rin_r18_black_thighhighs",
-    "title": "远坂凛 · 月夜窗台的沉思",
+    "title": "远坂凛 · 月夜窗台的魔术师",
     "category": "成人",
     "characterId": "tohsaka_rin",
-    "description": "月色如水洒入古典卧室窗台，她屈膝坐在宽阔木质窗台上，侧身望向窗外静谧庭院。",
-    "location": "古典欧式卧室宽木窗台，深色窗帘与月光照亮的庭院树影",
-    "action": "侧坐在宽阔的木质窗台软垫上，双手轻扶膝前一本合上的皮革笔记，视线望向窗外月夜庭院",
+    "description": "成年凛坐在月光照亮的窗台上，双手整理一侧长袜，红色毛衣的下摆卷起。她微微偏开目光，窗框在身旁留下清晰的银白轮廓。",
+    "location": "远坂邸典雅卧室窗台",
+    "action": "坐在窗台上，双手将一侧长袜整理至大腿，视线偏向旁边。",
     "timeOfDay": "月夜",
-    "lighting": "银白月光自窗外斜洒，室内仅留远处一盏暖黄小夜灯补光",
-    "camera": "竖屏略低斜拍抓拍，月光庭院与宽木窗台拉出柔和景深",
-    "mood": "清冷、静谧、诗意、悠然",
+    "lighting": "远坂邸卧室窗棂洒入的清朗满月与暖黄床头壁灯",
+    "camera": "medium shot",
+    "mood": "傲娇月色",
     "sceneTags": [
       "window",
       "moonlight",
@@ -26,41 +26,25 @@
       "standing",
       "tsundere"
     ],
-    "promptProse": "She sits angled gracefully upon the broad padded wooden window seat, resting both palms gently atop a closed leather notebook before her knees while gazing thoughtfully outside toward the moonlit manor courtyard. Overhead, heavy dark velvet drapes frame soaring arched windowpanes washed smoothly in cool silver lunar glow. Intricate swaying garden tree shadows drift quietly across muted plaster walls steeped inside peaceful evening stillness. Beneath her knees, tufted window cushions line polished dark wood paneling glowing subtly beside faint amber indoor hall light. Cool silver courtyard moonlight balances soft warm wood shadows in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Rin rolls one stocking to mid-thigh with both hands on the moonlit window seat, sweater lifted and gaze aside. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "european bedroom",
-      "classical room",
-      "night",
-      "moonlight",
-      "sitting",
-      "window seat",
-      "wooden sill",
-      "leather notebook",
-      "looking out window",
-      "looking away",
-      "thoughtful",
-      "calm expression",
-      "dark velvet drapes",
-      "arched window",
-      "tree shadows",
-      "plaster wall",
-      "tufted cushion",
-      "wood paneling",
-      "silver moonlight",
-      "warm accent",
-      "serene",
-      "elegant",
-      "candid",
+      "sitting on windowsill",
+      "black thighhighs",
+      "red skirt",
+      "twintails",
+      "looking at viewer",
+      "bright moonlight",
+      "warm sconce",
+      "curtains",
+      "bedroom interior",
+      "soft rim light",
+      "starry sky outside",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "sitting_on_bed, bent_knees, black_thighhighs, barefoot, 5_toes, detailed_toes, blushing, moonlight",
@@ -74,41 +58,24 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She rests calmly sideways across a wide cushioned wooden window seat, steadying a closed leather journal gently on her lap while looking out toward swaying moonlit trees. Tall dark curtains rise smoothly beside arched leaded glass glowing silver overhead. Smooth wood paneling below catches quiet blue lunar reflections contrasting faint warm hall light across this serene vertical candid framing with shallow depth of field. Soft natural ambient contrast defines the quiet vertical depth with gentle background blur.",
+    "animaCaption": "Silver full moonlight washes over the open windowsill, tracing the curves of her black thighhighs with gentle clarity. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall arched windowpanes framed by dark velvet drapes in moonlight",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "tufted window seat cushion washed softly in silver lunar tint",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "polished dark wood paneling catching faint warm interior glow",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

@@ -1,25 +1,25 @@
 {
   "kind": "blueprint",
   "id": "cinderella_r18_crystal_throne_straddle_cowgirl",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 1817,
   "createdAt": "2026-10-22T00:00:00.000000000+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "cinderella_r18_crystal_throne_straddle_cowgirl",
-    "title": "灰姑娘 · 冰晶王座上的静夜凝霜",
+    "title": "灰姑娘 · 冰晶王座上的优雅骑乘深陷",
     "category": "禁断沉溺",
     "characterId": "cinderella_nikke",
     "outfitId": "translucent_crystal_babydoll",
     "adult": true,
     "description": "极地宫殿顶端巍峨圣洁的巨大冰晶王座之上，灰姑娘身上仅披着一层半透明的浅紫水晶吊带短裙，薄如蝉翼的轻纱完全遮挡不住饱满挺拔的丰乳与诱人挺翘的粉色乳头。她跨坐在仰坐王座上的指挥官大腿上，主动将指挥官滚烫高昂的肉棒对准自己泥泞湿滑的蜜穴，优雅地沉下纤腰尽数吞入。灰姑娘双手按在指挥官坚实的胸膛上，长长的大波浪银发如瀑布般从削肩垂落，红宝石美眸微眯着俯视指挥官，伴随着起伏骑乘的动作发出甜腻娇媚的喘息「看着我……只注视我一个人……只有在王座上的你和我，才是这世界上最完美的景象……」，直至在爱液狂喷中瘫软在指挥官怀中。",
     "location": "极地水晶宫殿顶端的巨大寒冰王座",
-    "action": "她安静端坐在晶莹剔透的冰晶王座宽大扶手旁，一手轻搭冰凉光滑的水晶表面，微垂眼帘注视着身前悬浮晃动的寒霜微光，神情清雅宁静。",
+    "action": "身穿透视吊带短裙主动跨坐骑乘，双手按在胸膛上下起伏沉溺，俯眸娇媚喘息",
     "timeOfDay": "极夜",
     "lighting": "冰晶王座内部散发的幽蓝荧光与清冽月光，透光吊带裙泛着紫晶折射",
-    "camera": "宽幅横向奇幻夜景，人物居于画面右侧，左侧延展高耸棱角冰柱、极光天幕与通透冰阶，浅景深冷暖映衬。",
+    "camera": "from below, pov, cowboy shot",
     "mood": "高傲炽烈",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "coverageTags": [
       "nsfw",
       "sensual",
@@ -47,38 +47,24 @@
     ],
     "promptTokens": [
       "1girl",
-      "horizontal composition",
-      "wide angle",
-      "candid",
-      "off-center",
-      "seated on throne",
-      "hand on armrest",
-      "looking sideways",
-      "serene expression",
-      "calm poise",
-      "crystal throne",
-      "faceted ice",
-      "glacial pillar",
-      "frost motes",
-      "polar sky",
-      "ice steps",
-      "silver sconce",
-      "polar palace",
-      "night",
-      "ethereal hall",
-      "cool cyan glow",
-      "subtle warm prism",
-      "crisp contrast",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "hands on chest",
+      "arched back",
+      "looking down",
+      "throne",
+      "crystal",
+      "palace",
+      "blue lighting",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "bokeh",
       "blurred background",
-      "photo background",
-      "translucent ice texture",
-      "sparkling air",
-      "film grain",
-      "silent majesty"
+      "photo background"
     ],
-    "promptProse": "She sits composedly on the broad translucent seat of a towering crystal throne, resting one palm flat along the smoothly cut armrest while lowering her calm gaze sideways toward drifting frost motes shimmering above the steps. Faceted glacial ice blocks interlock cleanly across the elevated dais, catching razor-sharp blue highlights at every beveled edge. To the left, slender crystalline pillars climb past wide open arches overlooking shimmering ribbons of pale green polar light. Fine sparkling frost dust hangs quietly in the crisp polar air around unlit silver floor sconces. Frigid cyan ice glow contrasts subtly against faint warm starlight reflections glimmering deep inside the facets, captured in candid wide framing with a shallow depth of field.",
+    "promptProse": "Seen from a low first-person perspective atop a tall crystalline throne inside a frozen palace, Cinderella sits astride her partner with both hands resting on his chest and her spine gracefully arched. Cool sapphire light catches her cascading hair and flushed gaze as she looks down at him. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "nsfwTokens": [
       "babydoll",
@@ -92,42 +78,14 @@
       "parted lips"
     ],
     "nsfwProse": "Wearing only an ultra-sheer pale-lavender silk babydoll with a plunging neckline that leaves her nipples and hips visible through the thin fabric, she rides in a cowgirl position with her parted thighs lowered over his lap.",
-    "animaCaption": "A candid wide horizontal night scene shows her seated gracefully inside a soaring crystal throne, keeping one hand poised against the sculpted translucent armrest while looking calmly sideways toward floating frost particles. Sharp faceted ice stairs descend smoothly across the polished palace dais toward tall crystalline colonnades. Beyond wide frosted arches, delicate ribbons of northern light drift serenely across the polar night sky. Cool glacial cyan luminescence balances faint warm highlights within the prism edges, leaving a softly blurred background.",
+    "animaCaption": "Straddling her partner atop the towering ice-crystal throne in a sheer pale-lavender babydoll that reveals her bare breasts beneath the gauze, she braces both palms on his chest and looks down with flushed cheeks and parted lips in the sapphire glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "soaring faceted ice pillar refracting delicate pale cyan highlights",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "ornate unlit silver pedestal sconce resting solidly on frosted steps",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "shimmering ribbon of pale green polar light drifting across dark sky",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

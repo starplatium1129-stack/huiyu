@@ -1,57 +1,51 @@
 {
   "kind": "blueprint",
   "id": "himeragi_yukina_white_bikini_beach_parasol",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2739,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "himeragi_yukina_white_bikini_beach_parasol",
     "characterId": "himeragi_yukina",
     "outfitId": "summer_resort_white_bikini",
-    "title": "姬柊雪菜 · 弦神岛海滨的晴午伞影",
+    "title": "姬柊雪菜 · 弦神岛海滨的纯白比基尼娇羞",
     "category": "盛夏海滨",
-    "description": "晴朗午后的海滨沙滩遮阳伞下，她坐在浅色沙滩垫上轻轻抱膝低头，微风拂动发梢望向浪花。",
-    "action": "坐在遮阳伞下的浅色沙滩垫上双臂轻环膝头，略微低头侧目注视远处拍岸的白色海浪",
-    "recommendedSize": "1536x960",
+    "description": "弦神岛人工海滩的遮阳伞下，蔚蓝海浪轻轻翻涌。雪菜身穿一袭纯白色的荷叶边褶皱比基尼，双手羞怯地掩在胸前。湿润乌黑的长发在骄阳下泛着健康的水光，纤细锁骨与娇小香肩因害羞而微缩。平日威风凛凛的剑巫少女，此刻从耳尖红到了面颊，微低着清澈的褐瞳，羞涩又期待地注视着身侧的你。",
+    "action": "坐在沙滩垫上双臂微抱香肩害羞低头，双眸微抬羞怯注视",
+    "recommendedSize": "1152x1536",
     "location": "弦神岛人工海滨沙滩遮阳伞下",
     "timeOfDay": "晴朗午后",
-    "lighting": "盛夏午后明亮日光被遮阳伞滤成柔和凉影，周边白沙与碧海闪耀清亮高光",
-    "camera": "略高斜侧广角抓拍，将伞下静谧与广阔海天一线自然衔接",
-    "mood": "羞怯、清澈、盛夏微风",
-    "promptProse": "She sits modestly on a woven straw beach mat beneath a wide cream parasol, wrapping her arms loosely around her bent knees while looking down and away toward the foaming shoreline. A small insulated cooler box, a clear bottle of cold tea, and a folded linen cloth rest cleanly on the mat edge beside her. A pair of rounded sunglasses, scattered pale pebbles, and small windswept sand drifts mark the border of the shaded patch. Sunlit turquoise water and faint island ridges stretch across the left horizon, the angled parasol pole and beach bag sit right, and pale clouds drift lazily overhead in the background. Crisp afternoon sunlight contrasts sharply against soft blue parasol shade as gentle sea breeze ripples the fabric fringe, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
+    "lighting": "碧海蓝天正午艳阳与遮阳伞投下的凉爽漫射阴影",
+    "camera": "俯视角中景，勾勒沙滩垫、白花边比基尼与纤细身姿",
+    "mood": "纯情娇羞，夏日心动",
+    "promptProse": "Lounging on a straw beach mat under a colorful striped parasol, Yukina is clad in a modest pure white ruffled frill bikini. The vibrant tropical sun glints across the turquoise ocean in the background, contrasting with the cool shade of the umbrella. Clasping her slender arms shyly across her chest, she looks up with a flustered full-face blush and demure, sparkling eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "sitting on beach mat",
-      "hugging knees",
-      "looking down",
-      "looking away",
-      "shy posture",
-      "woven beach mat",
-      "cream parasol",
-      "cooler box",
-      "cold tea bottle",
-      "folded linen cloth",
-      "sunglasses",
-      "pale pebbles",
-      "windswept sand",
-      "turquoise sea",
-      "foaming waves",
-      "distant island ridge",
-      "soft summer clouds",
-      "afternoon sunlight",
-      "cool blue shade",
-      "parasol pole",
-      "gentle sea breeze",
-      "rippling fringe",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "bright coastal mood",
+      "solo",
+      "sitting",
+      "on beach mat",
+      "white bikini",
+      "frilled bikini",
+      "ruffled bikini",
+      "bare shoulders",
+      "collarbone",
+      "arms crossed shyly",
+      "beach",
+      "ocean",
+      "parasol",
+      "palm trees",
+      "tropical beach",
+      "summer sunlight",
+      "heavy blush",
+      "shy smile",
+      "looking at viewer",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She sits on a woven beach mat under a cream parasol, hugging her bent knees lightly while glancing away toward the rolling surf. A small cooler box, a cold tea bottle, and a folded linen cloth rest along the mat beside her. Sunglasses, pale pebbles, and wind-blown sand cluster near the edge of the cool shadow. Turquoise waves meet distant island hills on the left, a parasol pole anchors the right, and soft clouds fill the bright sky. Bright summer sun contrasts against cool blue shade as ocean breeze moves the fringe, captured in a slightly elevated three-quarter candid wide shot.",
+    "animaCaption": "Sitting on the beach under a parasol in her ruffled white bikini, crossing her arms with an adorable shy blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -62,39 +56,14 @@
     ],
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.16,
-      0.3,
-      0.87,
-      0.68
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "small cooler box",
-        "bbox": [
-          0.56,
-          0.7,
-          0.88,
-          0.94
-        ]
-      },
-      {
-        "caption": "shaded parasol canopy",
-        "bbox": [
-          0.02,
-          0.62,
-          0.42,
-          0.96
-        ]
-      },
-      {
-        "caption": "scattered pebbles",
-        "bbox": [
-          0.68,
-          0.06,
-          0.94,
-          0.3
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "nsfwProse": "",
+    "nsfwTokens": []
   }
 }

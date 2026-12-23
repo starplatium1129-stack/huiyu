@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "akeno_nsfw_dominant_tatami_straddle",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1296,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:23:53.987985600+00:00",
   "data": {
     "id": "akeno_nsfw_dominant_tatami_straddle",
-    "title": "姬岛朱乃 · 榻榻米和室的深夜茶韵",
+    "title": "姬岛朱乃 · 榻榻米上的雷光恶魔骑乘",
     "category": "主控骑乘",
     "characterId": "akeno_himejima",
-    "description": "深夜的日式和室内纸灯微亮，她跪坐在铺开的深色织锦软席旁，身后羽翼微展，目光低垂落在木托盘上的清茶与茶筅上。",
-    "location": "深夜安静的日式和室榻榻米与木框障子长廊",
-    "action": "端坐于织锦软垫上，右手轻按深色木质茶托边缘，低头安静注视温热瓷盏中荡开的浅纹，神情沉静温和",
+    "description": "紧闭的和室内，朱乃浑身赤裸跨坐在你的大腿上。黑色高马尾随剧烈动作晃荡，一对堕天使黑翼在背后微微张开维持平衡。她双手按在你的双肩上，腰肢主动而狂热地下沉研磨，饱满圆润的豪乳在昏黄烛光下拉扯出极具冲击力的晃动。她低头凑在你的颈边娇喘轻笑——「啊啦啊啦……表情变得这么舒服呢……今晚，可不会轻易放过你哦……」",
+    "location": "私密日式和室榻榻米软席中央",
+    "action": "全裸跨坐在腰间主导骑乘，双手按住肩膀，长马尾与黑翼在背后晃动，咬唇喘息娇笑",
     "timeOfDay": "深夜",
-    "lighting": "低置和纸地灯发出暖琥珀光，与纸门外微弱的青蓝月色形成冷暖对照",
-    "camera": "横构图平视略低机位，纸灯柔光映衬和室木格与庭院夜色",
-    "mood": "神秘、沉静、暗潮涌动的深夜和风氛围",
+    "lighting": "烛台摇曳的暖黄光与堕天使羽翼黑影",
+    "camera": "three-quarter view, cowboy shot",
+    "mood": "恶魔主导",
     "sceneTags": [
       "tatami",
       "bedroom",
@@ -29,38 +29,24 @@
       "dominant_smile",
       "heavy_blush"
     ],
-    "promptProse": "She kneels gracefully on a woven floor cushion beside a low lacquer table, steadying the rim of a dark wooden saucer with one hand while her calm gaze lowers off-camera toward the gentle ripples in a warm ceramic teacup. Crisp translucent paper shoji screens line the back wall, filtering faint midnight blues from the outer veranda. Freshly woven tatami mats patterned with dark cloth borders span the tranquil interior floor. Overhead, exposed cedar rafters and a slatted wooden ceiling anchor the traditional room geometry. Warm honey-colored paper lantern light contrasts with cool indigo night tones outside the lattice, rendered in candid framing with shallow depth of field.",
+    "promptProse": "Seen from a low perspective on a closed tatami room floor, Akeno sits astride her partner with both palms braced on his shoulders. Her black wings unfurl behind her, casting broad shadows across the woven mats in the flickering candlelight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "kneeling",
-      "floor cushion",
-      "low table",
-      "wooden saucer",
-      "teacup",
-      "looking away",
-      "off-camera gaze",
-      "calm expression",
+      "1girl",
+      "1boy",
+      "hetero",
+      "straddling",
+      "hands on shoulders",
+      "black wings",
+      "spread wings",
+      "looking at viewer",
       "tatami",
-      "shoji screen",
-      "japanese room",
-      "cedar ceiling",
-      "paper lantern",
-      "indoor",
+      "candlelight",
       "night",
-      "warm honey light",
-      "cool indigo",
-      "lighting contrast",
-      "tranquil",
-      "minimalist",
-      "lacquer tray",
-      "soft shadows",
-      "candid",
-      "peaceful mood",
+      "three-quarter view",
+      "cowboy shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "1girl",
-      "solo",
-      "resting"
+      "photo background"
     ],
     "negativeTokens": [
       "large flames",
@@ -68,7 +54,7 @@
       "extra hands",
       "merged limbs"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "nsfw_nude",
@@ -90,42 +76,14 @@
       "heavy blush",
       "smirk"
     ],
-    "animaCaption": "Kneeling gracefully on a woven cushion beside a low lacquer table, she steadies a dark wooden saucer while gazing calmly off-camera at a warm ceramic teacup. Translucent shoji screens line the room, admitting muted blue shadows from the outer garden veranda. Clean tatami mats and dark cedar ceiling beams frame the peaceful interior space. Warm glowing paper lantern light balances cool indigo midnight tones, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "animaCaption": "Seen from a clean three-quarter angle on the candlelit tatami, nude Akeno straddles her male partner with both hands braced neatly on his shoulders and her black wings spread behind her. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "a glowing tall upright paper floor lantern",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "a translucent lattice shoji sliding screen panel",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "a dark cast-iron teapot resting on a trivet",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

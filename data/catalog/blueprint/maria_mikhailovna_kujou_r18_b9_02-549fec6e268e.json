@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_r18_b9_02",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 805,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "靠坐在温热的桧木桶内壁，手臂轻搭在覆着薄雪的木缘上，侧头静看夜空中缓缓飘落的雪花。",
+    "action": "斜靠木桶浴池雪落巨乳融化，单手探入水底轻抚丰腴身段，仰头呼出白汽",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏略低斜侧抓拍，拉出积雪松枝与远山夜雾，柔焦飘雪景深。",
+    "camera": "intimate vertical medium shot",
     "category": "水光湿身",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
@@ -17,50 +17,37 @@
       "wet",
       "special_nsfw"
     ],
-    "description": "深夜飘雪的山间温泉旅馆内，她斜靠在热气蒸腾的露天桧木圆桶边缘，仰头微偏看着漫天轻盈落雪融化在木沿上。",
+    "description": "飘着鹅毛大雪的露天汤池。玛夏整个丰腴饱满的身躯浸在滚烫的温泉中，雪花落在她雪白宏伟的乳丘上瞬间化成水珠。单手在热气弥漫的水底缓缓抚弄着丰润的私处，棕眸迷醉地仰望着夜空——「小萨夏……要是知道姐姐在这里想你……一定会害羞得说俄语吧……」",
     "id": "maria_mikhailovna_kujou_r18_b9_02",
     "kreaStyleHint": "",
-    "lighting": "昏黄纸灯笼暖光穿过浓密蒸汽，与冷蓝雪夜松林形成极致的冷暖交映",
-    "location": "雪山温泉旅馆露天木桶池·深夜",
-    "mood": "温润、宁静、冬夜治愈",
+    "lighting": "liquid_reflection_lighting",
+    "location": "雪山温泉旅馆·深夜",
+    "mood": "湿身水光与私密自持",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "She leans comfortably inside a steaming round cypress tub, resting one forearm along the damp wooden rim dusted with frost while turning her gaze sideways toward drifting snowflakes in the night sky. High overhead, dark pine boughs bowed under fresh white snow overhang a deep navy midnight sky filled with falling flakes. Along the lower left edge, frosted flat stepping stones sit beside wisps of rising steam above dark mossy soil. At the lower right corner, a warm cedar stone lantern casts golden reflections across tiny ripples in the thermal water. Golden lantern light contrasts magically with icy blue snowfall in a vertical candid angle with soft shallow depth of field.",
+    "promptProse": "Adult Masha touches herself beneath the hot-spring water and tilts her head back as snow falls through the steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "shallow depth of field",
-      "outdoor hot spring",
-      "cypress tub",
+      "topless",
+      "masturbation",
+      "hand between legs",
+      "head back",
+      "onsen",
+      "steam",
+      "snow",
+      "night",
+      "reclining",
       "falling snow",
-      "snowy pine branches",
-      "midnight sky",
-      "wooden rim",
-      "rising steam",
-      "thermal water",
-      "stone lantern",
-      "stepping stones",
-      "frosted wood",
-      "reclining posture",
-      "side glance",
-      "candid framing",
-      "amber glow",
-      "icy blue",
-      "winter night",
-      "mountain inn",
-      "quiet atmosphere",
-      "soft bokeh",
-      "rippling surface",
-      "fresh snow",
-      "steam haze",
-      "serene retreat",
-      "cold air",
-      "warm contrast"
+      "water reflection",
+      "medium shot",
+      "moonlight",
+      "soft lighting",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "wet",
@@ -76,42 +63,25 @@
       "snowfall"
     ],
     "timeOfDay": "night",
-    "title": "飘雪露天木桶汤池的静夜",
-    "animaCaption": "Seated calmly inside a round cedar cypress tub, she rests an arm on the snow-dusted wood edge while watching flakes drift downward. Heavy evergreen pine branches bowed with fresh snow frame the dark indigo night sky above. Frosted flat stepping stones line the misty lower left perimeter beside quiet damp garden moss. A warm stone lantern illuminates gentle surface ripples along the lower right water corner. Warm amber glow balances crisp winter blues in a tranquil vertical view.",
+    "title": "玛夏 · 飘雪露天木桶汤池的水光湿身独奏",
+    "animaCaption": "She tilts her head back as snow falls through the steam above the bathwater. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "snow-laden dark pine branches reaching across indigo night sky",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "frosted flat garden stepping stone rimmed with white snow",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "lit stone garden lantern reflecting amber onto rippling water",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "cecilia_r18_church_dorm_moonlight",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 848,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "她蜷卧在铺着干净白色棉被的木床边，双手轻抱柔软枕头边缘，侧脸安静迎着窗外洒落的银白月光，神情恬淡安详。",
+    "action": "睡梦中翻身，薄被滑落",
     "adult": true,
     "adultArtistHint": "@rella",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "宽幅横向夜景抓拍，人物居于画面右侧，左侧延展高耸格栅木窗、飘动白纱窗帘与整齐木质书桌，浅景深营造宁静氛围。",
+    "camera": "cowboy shot, from above",
     "category": "私密写真",
     "characterId": "saint_cecilia",
     "description": "清幽月光透过高窗洒落在教堂小寝室的大床上，睡梦中的塞西莉亚翻了个身，薄被滑落露出洁白无瑕的曼妙身躯。她迷迷糊糊地伸出手抱住身旁的你，嘴角带着甜甜的梦呓——「唔……劳伦斯……明天的司康饼……要加双倍红茶果酱哦……」",
     "id": "cecilia_r18_church_dorm_moonlight",
     "kreaStyleHint": "",
     "lighting": "moonlight",
-    "location": "月光洒满的安静教堂宿舍木窗与软床旁",
+    "location": "教堂寝室",
     "mood": "柔媚诱人",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -26,41 +26,29 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She curls peacefully onto her side atop a crisp white linen bed, folding both hands gently near the soft corner of her pillow while her serene resting profile faces sideways toward silver moonlight entering the room. Smooth pale bedding settles across the simple oak frame beside dark plank flooring dusted with windowpane shadows. To the left, a tall mullioned window with fluttering sheer curtains opens onto quiet slate rooftops and starlit courtyard trees. A narrow writing desk stands under the sill, holding a brass reading lamp switched off and a small ceramic vase. Cool pearlescent moonbeams mingle with faint warm hallway radiance seeping under the far door, framed candidly wide with a shallow depth of field.",
+    "promptProse": "Half asleep, mint-haired Cecilia turns on her side beneath the loose blanket and reaches toward Lawrence. He lies beside her with short sandy-brown hair, rectangular glasses and the shoulder of a dark sleep shirt visible above the sheet. Cold moonlight touches Cecilia's curls and glints on his glasses. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "horizontal composition",
-      "wide angle",
-      "candid",
-      "off-center",
-      "sleeping on side",
-      "resting on pillow",
-      "closed eyes",
-      "peaceful expression",
-      "serene profile",
-      "oak bed",
-      "white linen",
-      "mullioned window",
-      "sheer curtain",
-      "wooden desk",
-      "ceramic vase",
-      "plank floor",
-      "window shadow",
+      "1boy",
+      "adult",
+      "nude",
+      "on side",
+      "hugging",
+      "blanket slip",
+      "dormitory",
+      "bed",
+      "moonlight",
+      "sleepy",
+      "reaching out",
       "night",
-      "dormitory room",
-      "cool moonlight",
-      "subtle warm shadow",
-      "quiet mood",
+      "window light",
+      "cowboy shot",
+      "from above",
       "shallow depth of field",
-      "bokeh",
       "blurred background",
-      "photo background",
-      "soft cotton texture",
-      "gentle grain",
-      "stillness",
-      "atmospheric depth"
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -73,43 +61,16 @@
       "soft_light"
     ],
     "timeOfDay": "night",
-    "title": "塞西莉亚 · 教堂寝室的月光静眠",
-    "animaCaption": "A candid wide horizontal night photo captures her sleeping quietly on her side against a soft pale pillow, hands tucked gently near the linen edge while moonlight rests peacefully across her cheek. The simple oak bed sits beside a tall wooden-framed window veiled by airy sheer curtains moving slightly in the breeze. A neat study desk and dark timber floorboards stretch quietly across the left half of the dormitory room. Cool silvery moonlight meets subtle warm tones inside the shadowed doorway, preserving peaceful grain and a softly blurred background.",
+    "title": "塞西莉亚 · 教堂寝室月光",
+    "animaCaption": "Half asleep as the blanket slips off her nude body and bare breasts, she turns on her side reaching drowsily to hug Lawrence beside her. Cold moonlight through the high dorm window catches her curls and his glasses. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "tall arched mullioned window glowing softly with crisp silver moonlight",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "small ceramic vase resting steadily on a neat wooden desk",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "airy white sheer curtain rippling gently across dark upper frame",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": []
   }
 }

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_r18_bedroom_mating_press",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1033,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "侧卧在松软白色枕垫间，双手轻轻抱紧怀中棉枕，微蹙秀眉侧望窗外冷蓝夜光神情柔软",
+    "action": "侧卧大床半透红真丝吊带若隐若现，赭红双马尾散落，单手托胸另一手在裙下深层自抚，含泪娇喘抽泣",
     "adult": true,
     "adultArtistHint": "@tony taka",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖幅低机位斜侧构图，浅景深凸显织物褶皱与月光光晕，冷蓝夜色与微暖壁灯交织",
+    "camera": "from side, slightly high angle, medium shot",
     "category": "深层欢愉",
     "characterId": "asuka_langley",
     "coverageTags": [
@@ -20,46 +20,37 @@
     "id": "asuka_langley_r18_bedroom_mating_press",
     "kreaStyleHint": "r18_passionate_love",
     "lighting": "床头暖橙柔和台灯洒在纯白丝绸被单与半透明红纱轻裹雪肌上的温馨浪漫光芒",
-    "location": "午夜宁静的卧室纯白软枕边",
+    "location": "宿舍双人床纯白丝绸被褥正中央",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "red_sleep_camisole",
-    "promptProse": "She rests calmly on her side atop plump white pillows, clutching a soft cotton bolster securely against her shoulder with both hands while gazing pensively aside toward quiet nocturnal window light. Overhead, simple modern bedroom walls catch cool silver bands of diffused moonlight seeping neatly past the blinds. At the bottom-left corner, a sleek dark walnut bedside table anchors faint ambient lamp reflections. At the bottom-right corner, a matte ceramic nightlight glows steadily with dim honeyed warmth. Cool slate lunar tones blend softly against muted amber bedside light in vertical candid framing with shallow depth of field.",
+    "promptProse": "Captured from an intimate slightly high intimate medium side shot beside a warmly lit night bed, Asuka curls across white silk bedding in a sheer translucent red sleep camisole. Pressing her flushed forehead into the pillow with teary eyes and spread auburn twintails, she rests one hand against her chest and slips the other beneath the silky hem. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lying on side",
-      "hugging pillow",
-      "looking away",
-      "pensive expression",
-      "white pillows",
-      "plaster wall",
-      "moonlit blinds",
-      "walnut nightstand",
-      "ceramic nightlight",
-      "soft folds",
-      "cool moonlight",
-      "dim amber glow",
-      "quiet midnight",
-      "vulnerable calm",
-      "relaxed pose",
-      "bedroom sanctuary",
-      "candid portrait",
+      "bedroom",
+      "red silk camisole",
+      "see-through",
+      "lying",
+      "on side",
+      "curled up",
+      "masturbation",
+      "tears",
+      "night",
+      "bed",
+      "white sheets",
+      "hand on chest",
+      "heavy blush",
+      "bedside lamp",
+      "warm lighting",
+      "from side",
+      "slightly high angle",
+      "medium shot",
       "shallow depth of field",
-      "cinematic lighting",
-      "soft bokeh",
-      "textured cotton",
-      "peaceful silence",
-      "vertical composition",
-      "photo background",
       "blurred background",
-      "high detail",
-      "tender night",
-      "balanced tone"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -74,42 +65,15 @@
       "wide_shot"
     ],
     "timeOfDay": "深夜",
-    "title": "惣流·明日香 · 静夜卧室的微光依靠",
-    "animaCaption": "She lies quietly curled on her side across plush white pillows, hugging a soft bolster closely in both hands as she looks pensively off toward pale moonlight entering the bedroom. Overhead, cool night shadows stripe softly across neutral plaster walls. A dark walnut nightstand corners the bottom-left edge opposite a small glowing ceramic nightlight on the bottom-right. Silvery moonlit blue balances dim amber bedside lamp warmth evenly across the quiet room in vertical candid framing with shallow depth of field.",
+    "title": "惣流·明日香 · 宿舍大床半裹微透红真丝吊带与心防崩溃娇羞深抚",
+    "animaCaption": "Viewed from a quiet slightly high side angle across white silk sheets under warm bedside lamplight, Asuka curls on her side in a sheer red silk camisole with teary crimson cheeks, pressing her forehead to the pillow with one hand over her chest and the other slipping beneath the thin fabric. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "moonlit horizontal bedroom blind",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "sleek dark walnut nightstand",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "glowing matte ceramic nightlight",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

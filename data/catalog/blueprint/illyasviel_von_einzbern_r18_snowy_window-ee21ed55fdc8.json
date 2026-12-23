@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_r18_snowy_window",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 166,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_r18_snowy_window",
-    "title": "伊莉雅丝菲尔 · 雪夜窗边的静谧微光",
+    "title": "伊莉雅丝菲尔 · 雪夜窗边",
     "category": "成人",
     "characterId": "illyasviel_von_einzbern",
-    "description": "冬夜大雪悄然飘落城堡窗外，她安静跪坐在厚实的窗台软垫上，一手轻贴冰凉玻璃，目光追随漫天雪花。",
-    "location": "古典城堡卧室的宽大雪夜窗台",
-    "action": "跪坐在铺着绒毯的宽大窗台软垫上，一手轻贴起雾的玻璃窗面，神情安静地凝望窗外飘雪的冬夜",
+    "description": "二十岁以上成年后的伊莉雅独自跪坐在城堡飘窗的深红软垫上，羊毛毯从成熟肩头滑落并聚在腰际。她一手贴住冰冷玻璃，一手将毛毯压进分开的腿间，银色长发和修长身体被雪光描亮；红瞳含着克制笑意——「外面很冷，但我早已学会自己选择要保留的温度。」",
+    "location": "城堡卧室",
+    "action": "跪坐在窗台软垫上，一手贴玻璃，另一手将毛毯拢在腿间",
     "timeOfDay": "夜晚",
-    "lighting": "窗外雪夜泛出清冷的湛蓝微光，与室内角落壁炉及床头暖黄台灯形成鲜明冷暖对比。",
-    "camera": "竖构图偏左构图取景，右侧大面积展开起雾雪夜拱窗，下方衔接厚绒窗台垫与木质护墙板",
-    "mood": "纯净、静谧、思念、冬夜微暖",
+    "lighting": "cold moonlight and warm firelight",
+    "camera": "medium shot",
+    "mood": "雪夜温柔",
     "sceneTags": [
       "castle_bedroom",
       "window_sill",
@@ -25,41 +25,25 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Kneeling gently on a thick plush window seat cushion, she presses one open palm delicately against frosted glass while turning her serene gaze off-camera toward softly drifting snowflakes outside. Above her, the curved stone lintel of a tall castle window frames drifting winter cloud glow behind draped velvet curtains. Along the right flank, frost-edged windowpanes shimmer with distant icy blue snowfall above a small brass candlestick holder resting on the wooden ledge. Below her, a folded fleece throw blanket rests atop the broad oak windowsill seating bench. Cool sapphire winter twilight through the glass contrasts warmly with soft golden interior candlelight in a vertical candid angle with shallow depth of field.",
+    "promptProse": "The age-twenty-plus Illyasviel kneels on the velvet cushion, one palm on the cold window and the other drawing the blanket between her thighs. Cold moonlight from the window meets warm firelight on the cushion and blanket. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "vertical composition",
-      "1girl",
-      "solo",
+      "nude",
+      "blanket",
       "kneeling",
-      "window seat",
+      "looking back",
       "hand on glass",
-      "foggy window",
-      "snowy night",
-      "off-camera gaze",
-      "calm expression",
-      "falling snow",
-      "stone window arch",
-      "velvet drape",
-      "brass candleholder",
-      "fleece blanket",
-      "oak windowsill",
-      "castle interior",
-      "cool sapphire light",
-      "warm candlelight",
-      "warm-cool contrast",
-      "winter stillness",
+      "window seat",
+      "snow",
+      "moonlight",
+      "adult",
+      "velvet cushion",
+      "firelight",
       "shallow depth of field",
-      "soft bokeh",
-      "candid framing",
       "blurred background",
-      "photo background",
-      "frost texture",
-      "gentle grain",
-      "quiet evening",
-      "detailed glass"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -71,50 +55,25 @@
     "adultArtistHint": "@tiv",
     "outfitId": "cozy_wool_blanket",
     "sampleRating": "R15",
-    "animaCaption": "Positioned softly left in a vertical frame, she kneels on a padded window bench with one hand pressed lightly to frosted glass, quietly watching snowfall off-camera. Overhead curves the carved stone arch of the window frame. On the right shine icy blue snowy panes above a small brass candle holder, with a plush folded throw covering the oak bench below. Cool winter twilight meets warm interior candlelight under shallow depth of field. Delicate frost edges and dreamy distant snowfall deepen the quiet wintry atmosphere.",
+    "animaCaption": "One hand rests on the glass while the other gathers the blanket. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "curved stone window arch lintel against winter night sky",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
         "caption": "frost-rimmed castle glass pane showing softly falling snow",
         "bbox": [
-          0.21,
+          0.06,
+          0.01,
           0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "small antique brass candlestick holder resting on ledge",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "folded plush cream throw blanket covering oak bench",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
+          0.17
         ]
       }
-    ]
+    ],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

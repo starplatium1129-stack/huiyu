@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuria_r18_leather_chair_cowgirl_glasses_straddle",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1210,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yuria_r18_leather_chair_cowgirl_glasses_straddle",
-    "title": "春寺由梨亚 · 深夜办公转椅上的倦意小憩",
+    "title": "春寺由梨亚 · 办公转椅西装半褪与摘镜单人深层自抚",
     "category": "深层欢愉",
     "characterId": "harudera_yuria",
     "outfitId": "executive_suit",
@@ -16,10 +16,10 @@
     ],
     "description": "深夜空无一人的监护官办公室内，由梨亚将眼镜摘下放在手边。她身上的深黑西装短裙被自己拉起推至腰腹，露出雪白平坦的小腹与紧贴大腿的黑色丝袜，吊袜带扣紧勒在丰腴软肉上陷出迷人凹痕。独自坐在高背真皮转椅上的成熟女上司，将修长匀称的单腿大胆搭在转椅扶手上，双手一手托揉着自己沉甸甸的丰挺酥胸，另一只手在泛起水泽的底裤深处做着深层的指尖律动。转椅随着动作微微晃动，摘掉眼镜后的双眸迷离泛水，咬唇发出断续甜糯的娇喘——「哈啊……平时总要摆出严厉上司的样子……私底下这副身躯……早就已经敏感得一塌糊涂了……」",
     "location": "深夜监护官办公室内高背真皮转椅上",
-    "action": "斜蜷在高背真皮转椅中单腿轻搭扶手，指尖轻抵太阳穴低眸望向微光桌面",
+    "action": "摘掉眼镜斜坐在真皮转椅上，西装短裙推至腰间，单腿跨在扶手上手指自抚，双乳摇曳嬌喘",
     "timeOfDay": "深夜",
     "lighting": "办公桌台灯柔和金光照耀在起伏的雪肤与高背真皮转椅上的流光",
-    "camera": "竖屏低角度斜侧抓拍，聚焦午夜微光桌面与高背皮椅质感",
+    "camera": "from below, cowboy shot",
     "mood": "极乐沉沦",
     "sceneTags": [
       "office",
@@ -34,43 +34,28 @@
       "masturbation",
       "heavy_blush"
     ],
-    "promptProse": "She curls sideways deep inside a high-back executive leather chair, hooking one knee casually over the armrest while pressing her fingertips lightly to her temple and lowering weary eyes toward the faintly glowing desk. Above her, muted dark ceiling panels absorb hushed stillness hanging heavy over midnight working hours. Along the left flank, dark horizontal blinds frame distant glittering city specks above a dimly lit tablet screen resting cleanly on wood. Beneath her, smooth espresso leather cushions capture soft subtle sheen tracing fatigued late-night comfort. Cool digital screen glow balances quiet warm wood shadows in a moody vertical candid perspective with shallow depth of field.",
+    "promptProse": "Seen from a slightly low angle in the empty night office lit by a warm desk lamp, Yuria leans back in her leather swivel chair with one leg slung boldly over the armrest and her red glasses set aside, biting her lip with flushed, misty eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "curled up",
       "sitting",
-      "swivel chair",
-      "leather chair",
-      "finger to temple",
-      "tired",
-      "looking down",
-      "indoor",
+      "office chair",
+      "leg up",
+      "hand on chest",
+      "glasses on table",
+      "biting lip",
+      "heavy blush",
       "office",
-      "night",
-      "late night",
-      "executive desk",
-      "mahogany",
-      "tablet",
-      "glowing screen",
-      "window blinds",
-      "city lights",
-      "espresso leather",
-      "moody",
-      "cool glow",
-      "warm shadow",
-      "quiet",
-      "intimate",
+      "desk lamp",
+      "warm lighting",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [
       "glasses worn"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -86,51 +71,14 @@
       "masturbation"
     ],
     "nsfwProse": "Her white blouse hangs open at the chest and her charcoal suit skirt is pushed high around her waist to expose garter straps and black thigh-high stockings as one hand cups her breast and the other works inside her panties.",
-    "animaCaption": "She slouches sideways in a tall espresso leather swivel chair late at night, resting one fingertip gently against her temple while looking wearily down at the glowing desktop surface. Dark ceiling panels float quietly into midnight shadow high overhead. Window blinds and a lit tablet anchor the left side above smooth leather cushioning below. Restrained cool blue display light softens deep warm mahogany tones in a moody vertical candid angle with shallow depth of field.",
+    "animaCaption": "Slouched in her high-backed leather office chair with one stockinged leg propped across the armrest and her folded glasses resting nearby, she gathers her dark pencil skirt to her waist and cups her chest while her other hand slips between her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "dark executive office ceiling recessed dimly with cool midnight shadows",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "tall dark blinds revealing faint glowing urban office tower silhouettes",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "a softly illuminated sleek modern tablet resting across mahogany desk grain",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "smooth espresso leather swivel chair cushion gleaming gently in dim glow",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

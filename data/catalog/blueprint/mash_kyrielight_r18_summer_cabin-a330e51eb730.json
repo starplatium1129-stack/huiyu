@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_r18_summer_cabin",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 206,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "negativeTokens": [],
     "adult": true,
     "sampleRating": "R15",
     "id": "mash_kyrielight_r18_summer_cabin",
-    "title": "玛修 · 露天温泉石阶的晴日微风",
+    "title": "玛修 · 露天温泉单薄浴巾微遮",
     "category": "成人",
     "characterId": "mash_kyrielight",
     "description": "阳光明媚的露天温泉池畔，玛修仅裹一条单薄白浴巾坐在木栈道石阶上，单眼微闭娇羞浅笑，水汽凝结的水珠沿着锁骨、丰满双峰与修长玉腿滑落，脸颊泛着诱人潮红。",
-    "location": "海岛晴日水雾轻漾的木构露天温泉池畔",
-    "action": "安静坐在温泉池边光滑的青石台阶上，双手轻撑身侧温热石面，双颊微红，面带温柔浅笑地注视着水面摇曳的阳光与波纹",
+    "location": "海岛晴日露天温泉",
+    "action": "温泉池边石阶上裹单薄浴巾娇羞微笑",
     "timeOfDay": "白天",
     "lighting": "温泉水面折射的明媚日光与海岛清爽天光",
-    "camera": "airy sunlit horizontal framing across steaming mineral pool water and bamboo fencing",
+    "camera": "cowboy shot",
     "mood": "湿身娇媚",
     "sceneTags": [
       "hot_spring",
@@ -35,80 +35,41 @@
       "blush",
       "daylight"
     ],
-    "promptProse": "Seated gracefully along smooth wet flagstones bordering an open-air island hot spring, she rests both palms gently against the sun-warmed rock ledge beside her hips. Delicate translucent steam drifts upward across the shimmering turquoise mineral water, softening the bright glare of midday sunlight sparkling on concentric ripples. Her cheeks hold a delicate healthy flush and a warm, tender smile as her calm gaze watches sunlit water reflections dance across the mossy boulders. A woven bamboo privacy fence, lush tropical palm fronds peeking over weathered cedar eaves, and a wooden bucket floating quietly in the shallow corner frame the sanctuary. Clear sea breezes carry away thin plumes of mist beneath a brilliant blue summer sky, evoking serene, rejuvenating island warmth.",
+    "promptProse": "Adult Mash holds the wet towel at her chest with one hand and smooths water from her inner thigh with the other on the spring steps. Bright daylight reflects from the hot-spring surface across the steps and towel. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "solo",
       "1girl",
-      "seated",
-      "stone steps",
-      "hands on rock",
-      "looking down",
-      "gentle smile",
-      "soft blush",
-      "relaxed pose",
-      "serene",
-      "open-air onsen",
+      "solo",
+      "adult Mash",
+      "wet white towel",
+      "see-through",
+      "sitting",
+      "bent leg",
       "hot spring",
-      "steaming water",
-      "rising vapor",
-      "mineral pool",
-      "mossy boulders",
-      "bamboo fence",
-      "wooden bucket",
-      "palm fronds",
-      "cedar eaves",
-      "daytime",
-      "summer sun",
-      "bright sky",
-      "sparkling ripples",
-      "warm highlights",
-      "island retreat",
-      "tranquil atmosphere",
-      "fantasy resort",
-      "depth of field"
+      "steam",
+      "adult",
+      "holding towel",
+      "hand on thigh",
+      "water reflections",
+      "daylight",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "outfitId": "white_bath_towel",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
     "nsfwTokens": [],
     "nsfwProse": "",
     "coverageTags": [],
-    "animaCaption": "She sits quietly along wet smooth flagstones bordering a bright open-air hot spring beneath a clear island sky. Resting her palms lightly against the warm stone ledge, she smiles tenderly down at shimmering mineral ripples and drifting steam. A soft flush warms her cheeks as calm sunlight filters through lush green palm fronds overhead. Weathered bamboo fencing, mossy volcanic boulders, and a simple wooden bath bucket line the peaceful sunlit pool. Crisp summer brightness blends gently with hazy rising vapor to shape a soothing, tranquil retreat.",
+    "animaCaption": "One hand keeps the towel at her chest on the spring steps. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.2,
-      0.28,
-      0.86,
-      0.64
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "a steaming turquoise hot spring pool cradling a floating wooden bucket",
-        "bbox": [
-          0.6,
-          0.66,
-          0.97,
-          0.99
-        ]
-      },
-      {
-        "caption": "a weathered bamboo privacy fence topped by lush sunlit palm fronds",
-        "bbox": [
-          0.2,
-          0.01,
-          0.58,
-          0.26
-        ]
-      },
-      {
-        "caption": "wet mossy boulders glowing warmly beneath drifting white mist",
-        "bbox": [
-          0.2,
-          0.66,
-          0.58,
-          0.99
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

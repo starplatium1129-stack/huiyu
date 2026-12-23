@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "misaki_nsfw_throne_straddle",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 408,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "优雅端坐在高背天鹅绒扶手椅中，双腿轻叠靠向椅背，指尖轻拈金色小巧遥控器抵在胸前，星瞳含笑微睨侧方。",
+    "action": "提裙跨坐缓缓沉腰，遥控器抵胸如加冕，星瞳迷离",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "竖屏略低斜拍抓拍，高背丝绒椅与暖色落地灯凸显层次",
+    "camera": "cowboy shot, first-person view, low angle",
     "category": "主控骑乘",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
@@ -21,46 +21,33 @@
     "id": "misaki_nsfw_throne_straddle",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "台灯暖光与蕾丝黑金的诱惑光泽",
-    "location": "深夜窗帘半垂、仅亮暖色落地灯的宿舍扶手椅",
+    "location": "宿舍房间扶手椅",
     "mood": "女王加冕、主控沉溺",
     "negativeTokens": [],
     "nsfwProse": "",
     "outfitId": "black_gold_wrap_skirt",
-    "promptProse": "She sits poised inside the high-backed velvet armchair, legs lightly crossed against the plush cushion while holding a tiny golden remote gently near her chest and glancing playfully toward the shadowed side. Overhead, half-drawn heavy drapes rise along quiet midnight windowpanes pierced by faint silver city twilight. A tall brass floor lamp casts a focused amber halo softly warming tufted velvet upholstery and carved wood trim. Beneath the dark curved chair legs, patterned woven rug edges rest neatly across shadowed floorboards gleaming softly in dim gold. Warm amber halo contrasts cool midnight curtain shadows in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Misaki straddles the offscreen viewer in the armchair, one hand gathering her skirt, the other holding the remote against their chest. Warm table-lamp light catches the black-and-gold lace. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "dorm room",
-      "night",
       "armchair",
-      "velvet chair",
-      "tufted upholstery",
-      "sitting",
-      "legs crossed",
-      "holding remote",
-      "golden remote",
-      "playful smile",
-      "looking away",
-      "floor lamp",
-      "amber halo",
-      "heavy drapes",
-      "midnight window",
-      "silver twilight",
-      "carved wood",
-      "patterned rug",
-      "wood floor",
-      "dramatic light",
-      "poised",
-      "elegant",
-      "cozy darkness",
-      "candid",
+      "bedroom",
+      "skirt lift",
+      "holding remote control",
+      "gold trim",
+      "satin wrap skirt",
+      "smirk",
+      "looking down",
+      "night",
+      "lamp",
+      "warm lighting",
+      "dim lighting",
+      "pov",
+      "cowboy shot",
+      "low angle",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "nsfw",
@@ -73,7 +60,7 @@
       "lamp"
     ],
     "timeOfDay": "深夜",
-    "title": "食蜂操祈 · 星光扶手椅上的夜半沉思",
+    "title": "食蜂操祈 · 女王的主控王座",
     "nsfwTokens": [
       "black lingerie",
       "corset",
@@ -82,42 +69,14 @@
       "cowgirl position",
       "heavy blush"
     ],
-    "compositionIntent": "single",
-    "animaCaption": "She settles gracefully inside a tall tufted velvet armchair, holding a small golden remote delicately near her front while sending a playful side glance toward the dim room. Heavy midnight drapes frame cool glass panes above her seat. Warm golden glow from a tall lamp lights the patterned rug and carved chair legs below. Rich evening shadows sculpt this poised vertical portrait. Focused golden lamp light balances deep midnight curtain shadows across the quiet room in a poised vertical candid framing with shallow depth of field.",
+    "compositionIntent": "group",
+    "animaCaption": "Straddling the viewer's lap in the dorm armchair in a black-and-gold lace corset bustier, Misaki gathers her high-slit silk skirt with one hand and presses a remote to their chest as she lowers her hips with a teasing smirk. Warm bedside lamplight glints across her lace lingerie and flushed skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "half-drawn heavy drapes shadowing tall midnight windowpanes",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "tall floor lamp pole casting soft golden circles",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "patterned woven rug resting beneath carved chair legs",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

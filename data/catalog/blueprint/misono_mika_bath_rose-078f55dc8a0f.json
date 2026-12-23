@@ -1,68 +1,53 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_bath_rose",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 901,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "仰靠在温热石池壁边，指尖轻拨漂浮的蔷薇花瓣，低头静看水面波纹",
+    "action": "靠池壁浸泡于花瓣浴",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "竖屏微俯斜角抓拍，拱窗水汽与漂浮花瓣呈现柔和层次",
+    "camera": "medium shot, eye level",
     "category": "成人私密",
     "characterId": "misono_mika",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "温热静谧的私人大理石浴场内，她仰靠在雕花池壁边，视线温柔垂向漂浮着玫瑰花瓣的水面。",
+    "description": "飘满淡粉与纯白蔷薇花瓣的私密浴池中，温热的水汽蒸得未花的脸颊绯红一片。湿漉漉的粉色长发贴在柔嫩的香肩上，水珠沿着精致的锁骨滚落。她向你伸出娇嫩的手臂——「水温刚刚好哦～老师，要不要一起进来泡个舒服的热水澡呢？」",
     "id": "misono_mika_bath_rose",
     "kreaStyleHint": "r18_elegant_boudoir",
-    "lighting": "暖黄壁灯与高窗透入的柔蓝月色在水雾中交融",
-    "location": "米白大理石私人浴场，温暖水汽萦绕着拱形窗棂",
-    "mood": "温柔、静谧、优雅而充满松弛感",
+    "lighting": "烛光与水汽",
+    "location": "崔尼蒂私人浴场",
+    "mood": "湿发圣洁",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She leans calmly back against the heated marble pool wall, brushing drifting pink rose petals across the water with relaxed fingertips while gazing quietly downward at soft concentric ripples. Overhead, high arched stone windows filter luminous daylight through thick drifting ribbons of pale bath steam. Soft cream marble pilasters line the warm chamber gently reflecting golden stone veins and hushed echoes. Below her shoulders, glistening turquoise water holds scattered pink petals clustering peacefully beside polished marble coping stones. Warm misty daylight balances cool pale jade reflections in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Mika reclines in the rose bath, reaching toward the off-frame viewer with one arm. Her wings rest along the rim; candlelight catches petals and steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "vertical composition",
-      "marble bath",
-      "private bath",
-      "daylight",
-      "steam",
-      "mist",
+      "nude",
       "reclining",
-      "pool edge",
-      "touching water",
+      "reaching out",
+      "wings",
+      "halo",
+      "rose bath",
+      "steam",
+      "reaching",
       "rose petals",
-      "pink petals",
-      "looking down",
-      "looking away",
-      "calm expression",
-      "arched window",
-      "cream marble",
-      "stone pilasters",
-      "turquoise water",
-      "water ripples",
-      "polished stone",
-      "soft daylight",
-      "jade reflection",
-      "serene",
-      "elegant",
-      "airy",
-      "candid",
+      "candlelight",
+      "wings on rim",
       "shallow depth of field",
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bath",
@@ -73,41 +58,24 @@
     ],
     "timeOfDay": "夜晚",
     "title": "圣园未花 · 蔷薇花瓣浴池",
-    "animaCaption": "She reclines against the smooth stone rim of a cream marble bath, trailing her fingertips delicately among floating rose petals while gazing calmly at gentle ripples. Tall arched windows glow softly behind swirling bath vapor overhead. Scattered pink petals drift cleanly across clear turquoise water near polished ledge stones below. Airy serene lighting shapes this delicate vertical bath scene. Warm misty daylight softens cool pale jade stone reflections across the serene marble pool in a vertical candid framing with shallow depth of field.",
+    "animaCaption": "Her wings rest along the rim as she reaches toward the off-frame viewer. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall arched marble windows veiled in luminous drifting steam",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "clear turquoise bathwater rippled by gentle floating petals",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "polished cream marble ledge gleaming beneath soft water mist",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

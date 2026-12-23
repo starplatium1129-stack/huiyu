@@ -1,64 +1,50 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_r18_morning_grimoire",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 463,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "安静俯卧在松软的床铺间，双手轻托下颌翻看摊开的厚重魔导书，低头专注凝视泛黄书页。",
+    "action": "晨光里趴在床上翻看魔法书，双腿翘起",
     "adult": true,
     "adultArtistHint": "@kousaki rui",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略高角度的四分之三斜侧竖屏抓拍，凸显古书细节与虚化的宿舍书架背景。",
+    "camera": "side view, medium shot, horizontal framing",
     "category": "成人",
     "characterId": "roxy_migurdia",
-    "description": "柔和清晨阳光照入研修院宿舍，她安静地俯卧在松软床榻上，双肘支在摊开的厚重皮面魔导书旁，低头专注地研读泛黄书页上的符文注释。",
+    "description": "清晨的第一抹金色晨曦透过窗帘缝隙洒在大床上，洛琪希光着身子趴在松软的棉被里翻看魔法书，雪白圆润的翘臀与修长小腿在晨光下一览无遗。她侧过头软软一笑——「早上好。昨晚折腾得那么晚……今天早上的魔术课，我们一起翘掉好不好？」",
     "id": "roxy_migurdia_r18_morning_grimoire",
     "kreaStyleHint": "",
-    "lighting": "清透的金色晨光穿过菱形窗格斜洒在书页与木地板上，浮尘在光束中缓慢旋转",
-    "location": "古老魔法研修院的木质学生宿舍，窗格透入斜射晨光",
-    "mood": "宁静、勤勉、带有魔法学院晨曦气息的私密独处",
+    "lighting": "soft morning light",
+    "location": "成人研修院宿舍",
+    "mood": "认真慵懒",
     "negativeTokens": [
       "long ears"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "unclothed",
-    "promptProse": "She lies comfortably prone across soft sunlit bedding, propping her chin on both palms while looking down absorbed in an open antique grimoire resting before her. High above the cozy timber dorm, wooden lattice panes stream slanted morning sunlight brightly over aged plank walls and quiet shelves. Near the lower left edge, thick leather binding cradles yellowed parchment pages etched faintly with delicate faded diagrams. Beside the lower right corner, a plump white cotton pillow softens warm golden rays pooling cleanly across smooth sheets. Bright golden morning sun lifts cool wood wall shadows inside a slightly elevated vertical candid perspective with soft shallow depth of field.",
+    "promptProse": "Roxy lies prone with feet raised, one hand holding the grimoire open as she turns toward the viewer; morning light crosses book and bedding. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "dorm room",
-      "morning",
-      "sunrise",
-      "sunbeams",
-      "lattice window",
-      "lying on bed",
-      "prone",
-      "resting chin",
-      "open book",
+      "nude",
+      "on stomach",
+      "feet up",
+      "crossed ankles",
       "grimoire",
-      "looking down",
-      "focused",
       "reading",
-      "yellowed pages",
-      "white pillow",
-      "wooden wall",
-      "dust motes",
-      "warm sunlight",
-      "cool shadows",
-      "high angle",
-      "candid",
+      "bed",
+      "morning",
+      "holding book",
+      "looking at viewer",
+      "morning light",
+      "medium shot",
+      "from side",
       "shallow depth of field",
-      "indoors",
-      "cozy",
-      "daytime"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "wooden_bedroom",
@@ -69,42 +55,16 @@
       "intimate"
     ],
     "timeOfDay": "清晨",
-    "title": "洛琪希 · 晨光魔导书与宿舍枕榻",
-    "animaCaption": "She lies comfortably on her stomach across bright morning bedding, resting her chin in her palms while reading a thick open grimoire. Overhead, a wooden lattice window pours golden sunrise beams softly across the aged timber room. Below, yellowed parchment pages sit opposite a soft white cotton pillow bathed in morning warmth. Crisp golden light softens cool dorm shadows in a vertical candid angle with shallow depth of field. Faint dust motes drift slowly across the open book, preserving the calm focus of a quiet morning study.",
+    "title": "洛琪希 · 晨光魔导书",
+    "animaCaption": "One hand holds the grimoire open as she turns toward the viewer, both feet raised behind her. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "lattice wood dorm window pouring crisp morning sunbeams",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "thick open leather grimoire revealing yellowed parchment pages",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "soft white pillow folded smoothly beneath morning rays",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_r18_b5_01",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 978,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "卸下疲惫端坐在软垫长椅上，双手轻扶身旁搁着的一束浅色鲜花牛皮纸包装，微抿嘴角安静望向化妆台柔暖灯珠",
+    "action": "跨坐腰间红白偶像服半褪露双峰，贝雷帽斜戴，红瞳带泪娇蛮起伏",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "竖屏居中偏近抓拍，化妆台球形暖灯形成柔和散景光斑",
+    "camera": "low angle, pov, medium shot",
     "category": "主控骑乘",
     "characterId": "arima_kana",
     "coverageTags": [
@@ -21,7 +21,7 @@
     "id": "arima_kana_r18_b5_01",
     "kreaStyleHint": "",
     "lighting": "warm_cinematic_lighting",
-    "location": "巡演散场后安静柔和的后台软垫休息室",
+    "location": "偶像巡演休息室·散场后",
     "mood": "主动亲密与失神",
     "negativeTokens": [],
     "nsfwProse": "Her scarlet B-Komachi idol dress and white cropped bolero are pushed open with her front-tie bra undone over her bare breasts and her ruffled skirt gathered high above her black thighhighs as she rides astride her partner's lap.",
@@ -38,46 +38,31 @@
       "sex"
     ],
     "outfitId": "sfw_stage",
-    "promptProse": "She sits poised yet relaxed on a cushioned backstage bench with both hands resting gently against the kraft paper wrapping of a pastel flower bouquet beside her, lips softly pressed as she looks toward the glowing vanity bulbs off axis. Above, a long row of round amber vanity lamps lines the top of the mirror wall, casting velvety highlights across acoustic foam panels. Dimly lit backstage curtains and dark wood trim soften both edges into deep quiet shadow. Below, the bouquet stems and a small matte table carrying a sealed drink bottle complete the resting space. Warm tungsten vanity glow meets cool empty corridor shadow in an intimate vertical perspective with shallow depth of field.",
+    "promptProse": "Behind the locked door of the backstage tour dressing room after the show, Kana sits astride her partner's lap with her beret tilted on her head, her scarlet idol skirt bunched high around her waist above her black thighhighs, and her red-and-white bra untied over her bare breasts. Clutching his shirt collar tightly with glistening teary eyes and a proud, vulnerable blush, she moves earnestly in cowgirl position under warm vanity bulbs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
       "1girl",
-      "solo",
-      "indoors",
-      "backstage lounge",
-      "evening",
-      "padded bench",
-      "flower bouquet",
-      "kraft paper wrap",
-      "round vanity bulbs",
-      "dark mirror frame",
-      "acoustic panel",
-      "matte side table",
-      "drink bottle",
-      "sitting",
-      "hands resting",
-      "looking away",
-      "calm expression",
-      "tired relief",
-      "warm tungsten",
-      "cool shadow",
-      "bokeh bulbs",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "grabbing collar",
+      "beret",
+      "teary eyes",
+      "heavy blush",
+      "dressing room",
+      "warm lighting",
+      "night",
+      "from below",
+      "medium shot",
       "shallow depth of field",
-      "intimate mood",
-      "quiet room",
-      "candid angle",
-      "soft glow",
-      "aftershow calm",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -88,43 +73,15 @@
       "bouncing_breasts"
     ],
     "timeOfDay": "night",
-    "title": "有马加奈 · 后台休息室的暖灯静憩",
-    "animaCaption": "She takes a quiet breath seated on a padded bench inside a calm backstage lounge after the show, her hands resting on a bouquet wrapped in brown kraft paper. Her gentle gaze drifts toward the row of warm round bulbs reflecting off the vanity mirror. Soft amber lighting spans the upper frame, enclosing dark paneled walls and hushed shadows. A bouquet and a drink bottle on a low table anchor the bottom edge. Warm tungsten light blends with cool stillness in a softly blurred vertical portrait.",
+    "title": "有马加奈 · 演出现场休息室的主控跨坐",
+    "animaCaption": "Riding astride her partner's lap in the backstage dressing room with her scarlet idol skirt bunched up and her untied bra exposing her bare breasts, Kana grips his collar with glistening teary eyes and a proud blush. Warm vanity light traces her beret and black thighhighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "glowing row of round warm vanity bulbs along a dark mirror",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "kraft-wrapped flower bouquet resting beside a bench cushion",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "minimal matte tabletop holding a bottled drink",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

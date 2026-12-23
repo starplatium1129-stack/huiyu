@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_r18_b7_01",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1655,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "changli_wuthering_r18_b7_01",
-    "title": "长离 · 听涛水阁棋盘旁的深夜对弈",
+    "title": "长离 · 今州城观景阁红白华服羽衣主控跨坐",
     "category": "主控骑乘",
     "characterId": "changli_wuthering",
     "description": "离火赤焰的绝对掌控。长离将华贵的红白羽衣长袍解开，跨坐在你的腰间。粉色极长秀发在炽热的气流中轻舞，那双含笑带挑衅的凤眸如秋水般动人，饱满雪白的大白兔在羽衣掩映下剧烈晃动。双手按在棋盘上，主动沉腰研磨，离火真气从肌肤缝隙中丝丝升腾——「棋差一着……便要任人宰割……不知漂泊者大人，打算如何惩罚输棋的老师呢？」",
-    "location": "深夜月影映照的临水古风观景阁",
-    "action": "她斜倚在漆木矮榻旁的雕花木棋盘边，一手稳稳轻扶光滑榻沿，另一手轻捏一枚温润白玉棋子悬停于棋盘上方，眼含笑意望向水阁外映月的波动莲池。",
+    "location": "今州城听涛水阁·深夜",
+    "action": "棋盘旁跨坐视角腿上红白羽衣大敞露巨乳，粉色长发飘拂，凤眸含春戏谑主动沉腰",
     "timeOfDay": "night",
     "lighting": "离火余烬提供暖色主光，水阁外池面映出微弱反光",
-    "camera": "宽幅横向古风夜景，人物居于画面右侧，左侧延展精致木格窗棂、微光纸灯笼与浮着荷叶的月下池水，浅景深诗意优雅。",
+    "camera": "low angle, medium shot",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -30,42 +29,29 @@
       "open_clothes",
       "feathers"
     ],
-    "promptProse": "She reclines gracefully beside a low lacquered wooden game board, bracing one palm smoothly on the carved couch rail while her other fingers suspend a pale jade stone cleanly above the grid as she glances away toward the moonlit pond with a knowing smile. Polished wooden bowls holding neatly piled jade and slate stones sit steady on either corner of the dark timber board. Beyond the open lattice balcony, quiet ripples glide softly past broad lotus pads floating across mirror-dark water. Hanging oiled-paper lanterns shed delicate amber rings onto wet cedar posts along the outer veranda. Warm lantern gold balances frigid silver moonlight drifting off the pond surface, rendered in candid wide framing with a shallow depth of field.",
+    "promptProse": "Inside a quiet Jinzhou waterside pavilion at night, Changli straddles her partner's lap beside a low wooden Go board, resting both palms along its rim with a languid, teasing smile. Her feather-trimmed white robe and high-slit crimson cheongsam slip open to bare her breasts above sheer black thighhighs, lit by warm drifting embers and faint pond reflections. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "horizontal composition",
-      "wide angle",
-      "candid",
-      "off-center",
-      "leaning on couch",
-      "holding game stone",
-      "looking sideways",
-      "knowing smile",
-      "composed poise",
-      "lacquered board",
-      "wooden pavilion",
-      "carved railing",
-      "lotus pond",
-      "moonlit water",
-      "paper lantern",
-      "cedar post",
-      "stone bowl",
-      "night",
-      "traditional interior",
-      "warm lantern gold",
-      "cool silver moonlight",
-      "serene contrast",
+      "1boy",
+      "hetero",
+      "cowgirl position",
+      "straddling",
+      "hands on table",
+      "go board",
+      "teasing smile",
+      "blush",
+      "pavilion",
+      "water reflection",
+      "embers",
+      "warm glow",
+      "low angle",
+      "medium shot",
       "shallow depth of field",
-      "bokeh",
       "blurred background",
-      "photo background",
-      "polished wood grain",
-      "water ripples",
-      "delicate grain",
-      "poetic stillness"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -87,42 +73,14 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "A candid wide horizontal night photograph shows her leaning poised beside a lacquered game board inside an open waterside pavilion, holding a smooth pale stone just above the wood grid while glancing thoughtfully toward a moonlit lotus pond. Two carved stone bowls sit steadily on opposite corners of the board near folded dark silk cushions. Beyond the cedar railing, dark water mirrors pale moonbeams and softly glowing paper lanterns hung beneath timber eaves. Warm golden lantern light contrasts delicately against cool midnight pond reflections, leaving a softly blurred background.",
+    "animaCaption": "Straddling the viewer's lap beside a low Go board in the waterside pavilion, she rests both hands on the wooden board edge as her feathered red-and-white robe falls open to bare her chest. Warm floating embers glow over her teasing smile and reflect off the dark pond outside. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "glowing oiled-paper lantern hanging steadily beneath dark cedar eaves",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "small lacquered bowl holding smooth pale jade stones on timber edge",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "calm patch of dark lotus leaves glistening under silver moonlight",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

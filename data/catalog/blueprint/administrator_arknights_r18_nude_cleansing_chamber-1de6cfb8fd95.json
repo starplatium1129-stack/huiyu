@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_r18_nude_cleansing_chamber",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 772,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "administrator_arknights_r18_nude_cleansing_chamber",
     "characterId": "administrator_arknights",
-    "title": "管理员 · 中枢光浴净化圆厅静坐",
-    "description": "柔和暖白光柱自穹顶倾泻而下，她端坐在中枢净化圆厅石台边缘，低头感受清澈微光与静谧空气。",
+    "title": "管理员 · 中枢净身纯粹权威",
+    "description": "纯粹全裸形态无瑕玉躯立于中枢光浴净身台，双眼带着无上冷傲与隐秘情愫，饱满双峰与修长美腿在神圣光晕下彻底展示。",
     "category": "成人",
     "location": "中枢光浴净化圆厅",
-    "action": "端坐在净化圆厅石台边缘低头感受穹顶倾泻的暖白光柱",
-    "mood": "纯净空灵、静谧肃穆、柔和洗礼",
-    "lighting": "穹顶垂直洒下纯净暖白光柱，与环形浅蓝科技墙面暗影形成洁净高反差",
+    "action": "纯粹全裸形态无瑕玉躯立于中枢光浴净身台，双眼带着无上冷傲与隐秘情愫",
+    "mood": "尊贵圣洁",
+    "lighting": "穹顶洒下的纯白天神级光柱",
     "timeOfDay": "白天",
-    "camera": "竖构图微仰对称拍摄，引出高耸穹顶光柱与脚下浅池倒影",
+    "camera": "full body standing, low angle, pristine goddess pose",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "rotunda",
       "light_beam",
@@ -28,40 +28,20 @@
       "standing"
     ],
     "promptTokens": [
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "circular rotunda",
-      "domed skylight",
+      "indoors",
+      "rotunda",
+      "nude",
+      "standing",
+      "looking at viewer",
+      "full body",
       "light beam",
-      "daytime",
-      "seated on stone",
-      "composed posture",
-      "hands resting",
-      "downcast gaze",
-      "off-camera gaze",
-      "drifting mist",
-      "travertine bench",
-      "shallow basin",
-      "gentle ripples",
-      "alabaster walls",
-      "diffused daylight",
-      "warm white glow",
-      "cool silver shadows",
-      "architectural seams",
-      "mirror reflection",
-      "tranquil mood",
-      "vertical symmetry",
+      "platform",
+      "low angle",
       "shallow depth of field",
-      "soft atmospheric haze",
-      "minimalist interior",
-      "serene light",
-      "polished stone",
-      "cinematic glow",
-      "peaceful silence",
-      "clean geometry"
+      "blurred background",
+      "photo background"
     ],
-    "promptProse": "She sits composed along the smooth edge of a pale curved stone bench, hands resting lightly beside her hips as she lowers her head calmly into the falling warmth. High overhead, a circular domed skylight funnels a serene column of diffused warm-white radiance downward through wispy floating vapor. Curved alabaster-toned rotunda walls wrap smoothly around her on both sides, etched with faint architectural seams catching soft indirect bounce light. At the base, glistening pale travertine stone meets a shallow mirror-still water basin traced with delicate concentric ripples. Luminous warm-white skylight balances cool silver wall shadows in a tranquil vertical candid perspective rendered with shallow depth of field.",
+    "promptProse": "She stands on the central purification platform beneath a white beam descending from the dome. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -74,41 +54,14 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "A serene vertical composition captures her seated composedly on the curved stone rim of a circular light-filled rotunda, head tilted gently downward. A tall pillar of diffused warm-white daylight streams steadily from the domed circular skylight overhead through delicate drifting mist and quiet air. Smooth pale alabaster walls curve quietly outward behind soft drifting mist and diffused ambient light. Below, polished travertine stone and a shallow rippled cleansing pool catch radiant warm-white bounce light with crisp shallow focus.",
+    "animaCaption": "The white beam descends from the dome onto the central platform. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "circular domed ceiling skylight pouring a diffused warm-white light column",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "smooth pale travertine stone ledge polished by subtle mist",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "shallow reflective cleansing basin shimmering with gentle ripples",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

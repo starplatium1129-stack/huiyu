@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_r18_barefoot_sofa",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 327,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "hatsune_miku_r18_barefoot_sofa",
-    "title": "初音未来 · 午后阳光布艺沙发小憩",
+    "title": "初音未来 · 赤足沙发",
     "category": "成人",
     "characterId": "hatsune_miku",
-    "description": "明朗午后阳光倾泻在温馨客厅，她盘腿陷在柔软布艺沙发里伸懒腰，惬意望向窗外微风。",
-    "location": "阳光通透的现代客厅布艺沙发",
-    "action": "盘腿坐在阳光客厅布艺沙发里微微伸展肩膀，侧眸望向窗外晴朗天空",
+    "description": "午后阳光洒满客厅，初音未来赤着一双雪白娇嫩的玉足踩在柔软的布艺沙发上舒展腰肢，圆润的脚趾在阳光下可爱地蜷缩着。她偏过头娇嗔地调侃——「Master 一直盯着我的脚看呢……是不是想偷偷抓我的脚心？我可是超级怕痒的哦！」",
+    "location": "阳光客厅布艺沙发",
+    "action": "光脚踩在沙发上伸懒腰",
     "timeOfDay": "午后",
-    "lighting": "午后暖白自然日光透过薄纱窗帘铺满沙发，明暗过渡轻盈通透",
-    "camera": "竖构图沙发斜前方平视中近景，浅景深虚化通透落地窗与室内绿植，营造清新午后纵深",
-    "mood": "慵懒惬意、清爽明朗、午后慢时光",
+    "lighting": "明媚午后阳光",
+    "camera": "full body, side view",
+    "mood": "午后慵懒俏皮",
     "sceneTags": [
       "living_room",
       "sofa",
@@ -26,41 +26,29 @@
       "sunlight",
       "intimate"
     ],
-    "promptProse": "She sits cross-legged deep in the cushioned fabric sofa, lifting both arms softly in a gentle stretch while turning her face sideways to enjoy bright clear sky beyond the sunlit window. Above her, tall sheer white drapes billow softly across minimalist ceiling tracks flooding the living room with daylight. On the bottom left, textured light-gray woven upholstery bunches smoothly beneath a soft throw blanket corner. On the bottom right, a plump rounded linen pillow rests tucked against the pale oak sofa armrest. Warm afternoon sunbeams contrast lightly against cool sky-blue window highlights from a vertical candid angle with shallow depth of field.",
+    "promptProse": "She stands barefoot on the soft sofa cushions and stretches both arms, turning a playful glance toward the viewer. Her open teal jacket catches the bright afternoon window light, and the compressed cushions support both feet. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "cross legged",
-      "fabric sofa",
-      "stretching",
-      "side glance",
-      "looking away",
-      "relaxed smile",
+      "adult",
+      "nude",
+      "open jacket",
+      "teal cropped jacket",
+      "barefoot",
+      "sofa",
       "afternoon",
-      "living room",
-      "sheer curtains",
-      "ceiling track",
-      "bright daylight",
-      "woven fabric",
-      "throw blanket",
-      "linen pillow",
-      "oak armrest",
-      "warm sunbeams",
-      "cool sky blue",
-      "airy mood",
-      "vertical composition",
-      "candid angle",
+      "magenta zipper",
+      "standing",
+      "stretching",
+      "looking at viewer",
+      "playful expression",
+      "window light",
+      "full body",
+      "side view",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "natural light",
-      "soft bokeh",
-      "fresh interior",
-      "peaceful"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -75,41 +63,14 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "A bright vertical composition catches her sitting cross-legged on a cozy fabric sofa, stretching her arms lazily while gazing sideways toward sunlit sky through sheer curtains. Tall airy white drapes span the upper frame beneath clean minimalist ceiling molding. Across the lower edge, textured woven sofa fabric meets soft blanket folds on the left while a plump linen cushion anchors the right armrest. Warm afternoon sunlight balances cool pale blue window air, captured from a candid vertical angle with a softly blurred background.",
+    "animaCaption": "Both feet compress the sofa cushions as she stretches her arms. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "tall sheer white curtains billowing brightly",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "light gray woven sofa blanket folds",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "plump linen pillow against oak armrest",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

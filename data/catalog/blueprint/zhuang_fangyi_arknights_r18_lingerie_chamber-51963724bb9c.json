@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "zhuang_fangyi_arknights_r18_lingerie_chamber",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 765,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "zhuang_fangyi_arknights_r18_lingerie_chamber",
     "characterId": "zhuang_fangyi_arknights",
     "title": "庄方宜 · 罗帷幽闺私语",
     "description": "深夜闺阁内，庄方宜半倚雕花软榻，薄纱罗袍滑落香肩，粉晕覆颊，露出饱满挺拔的雪白双峰与柔嫩粉红乳晕，轻咬朱唇低吟。",
     "category": "成人",
-    "location": "中枢私人居所的雕花软榻与垂幔花窗前",
-    "action": "半倚在雕花木榻软枕上，单手轻拈温玉茶杯，微红双颊望向帷幔外摇曳竹影低语",
+    "location": "中枢私人居所绣榻",
+    "action": "半倚雕花软榻，薄纱罗袍滑落香肩，粉晕覆颊低吟",
     "mood": "羞涩魅惑",
     "lighting": "罗帷内暖黄宫灯与柔和烛光",
     "timeOfDay": "夜晚",
-    "camera": "竖屏柔和构图，透过层叠轻纱垂幔捕捉暖灯照亮的雕花木榻",
+    "camera": "intimate close-up, slightly high-angle three-quarter view over the vermilion silk cushions",
     "outfitId": "lingerie_silk_robe",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "bedroom",
       "canopy_bed",
@@ -32,38 +32,25 @@
       "close_up"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "holding teacup",
-      "jade cup",
-      "blushing",
-      "looking away",
-      "gentle",
-      "indoor",
-      "private chamber",
-      "daybed",
-      "evening",
-      "sheer drapes",
-      "gauze curtains",
-      "carved rosewood",
-      "bamboo shadow",
-      "warm lantern",
-      "amber wash",
-      "soft pillows",
-      "eastern aesthetic",
-      "intimate",
-      "refined",
-      "quiet",
-      "serene",
-      "elegant",
+      "sheer silk robe",
+      "open clothes",
+      "topless",
+      "bare shoulders",
+      "leaning back",
+      "blush",
+      "silk cushions",
+      "carved couch",
+      "lantern light",
+      "leaning",
+      "slipping robe",
+      "close-up",
+      "slightly high angle",
+      "three-quarter view",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
-    "promptProse": "She leans gently halfway back across soft cushions upon a carved rosewood daybed, lifting a translucent pale jade teacup lightly in one hand while blushing softly and whispering toward swaying bamboo shadows beyond sheer gauze drapes. High above, flowing translucent curtains soften muted golden lantern light pouring peacefully across the ornate private sanctuary. At the lower left, delicate pale jade ceramic catches gentle amber luminescence shimmering calmly against quiet wood shadows. At the lower right, sculpted dark timber lattice edges frame lush soft bedding glowing quietly in evening calm. Warm honeyed lantern radiance blends softly with cool twilight shadows in a refined vertical candid perspective with shallow depth of field.",
+    "promptProse": "Captured from a hushed slightly high three-quarter close-up across the carved canopy couch, Zhuang Fangyi sinks back against vermilion silk pillows while her sheer robe slides off her bare shoulders and parts over her chest in warm, romantic lantern light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "coverageTags": [
       "special_nsfw"
@@ -75,41 +62,24 @@
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "animaCaption": "She reclines gracefully amid soft pillows on a carved rosewood daybed, holding a pale jade teacup delicately while glancing softly with slightly blushing cheeks toward bamboo silhouettes beyond sheer gauze curtains. Layered translucent drapes glow gently under warm lantern wash high overhead. The pale jade cup anchors bottom left beside carved dark wood framing on the right. Warm golden lamplight softens quiet evening shadows in an intimate vertical candid framing with shallow depth of field.",
+    "animaCaption": "Seen from an intimate slightly high three-quarter close-up beside the lantern-lit carved canopy bed, Zhuang Fangyi leans back into vermilion silk cushions as her sheer silk robe slips off her bare shoulders and parts topless across her chest. Warm amber lantern glow softens her delicate blush. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "sheer layered pale gauze chamber drapes glowing softly with warm lantern wash",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "a translucent pale jade teacup cradled lightly near warm carved armrests",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "intricately carved dark rosewood daybed rails cushioned with soft pale pillows",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

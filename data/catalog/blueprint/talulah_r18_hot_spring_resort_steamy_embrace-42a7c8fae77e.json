@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "talulah_r18_hot_spring_resort_steamy_embrace",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 1936,
   "createdAt": "2026-10-25T03:46:32.566833200+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "talulah_r18_hot_spring_resort_steamy_embrace",
     "characterId": "talulah_arknights",
-    "title": "塔露拉 · 庭院露天汤池的夜雾凝眸",
+    "title": "塔露拉 · 温泉旅馆私人汤池微雾岩石畔的缠绵相依",
     "description": "日式温泉度假旅馆的私人庭院木桶汤池内，水汽在竹影间袅袅升腾。塔露拉褪尽衣物半浸在温热的泉水中，双臂轻搭在桧木池沿上。水珠顺着微湿的银灰长发滑落光洁玉背，她回首望向身侧靠近的你，金瞳中泛着水雾与娇羞，龙尾在温水中轻轻缠上你的脚踝。",
     "category": "成人",
-    "location": "夜晚静谧的日式温泉旅馆露天木桶汤池边",
-    "action": "双臂轻搭在温润木桶池沿，侧身回眸带着柔和笑意，望向庭院石头灯笼的暖光。",
+    "location": "日式温泉旅馆私人庭院露天木桶汤池边",
+    "action": "双臂搭在木桶池沿，湿身回眸，水雾缭绕中龙尾轻缠",
     "mood": "湿热缠绵",
     "lighting": "庭院石灯笼的暖黄烛光与温润水气反射",
     "timeOfDay": "夜晚",
-    "camera": "竖幅居中构图，上方枫叶夜雾与下方池畔卵石呼应，浅景深虚化背景。",
+    "camera": "from behind, cowboy shot",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "onsen",
       "hot_spring",
@@ -33,39 +33,26 @@
       "blush"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "resting",
-      "outdoor bath",
-      "arms on rim",
       "looking back",
-      "gentle smile",
-      "looking away",
-      "off-camera gaze",
-      "night",
-      "hot spring",
+      "blush",
+      "parted lips",
+      "wet hair",
+      "onsen",
       "wooden tub",
+      "partially submerged",
+      "water",
       "steam",
-      "maple branch",
-      "garden lantern",
-      "mossy rocks",
-      "river pebbles",
-      "misty air",
-      "mountain resort",
-      "tranquil",
-      "warm lantern glow",
-      "cool night air",
-      "warm cool contrast",
-      "peaceful",
-      "candid",
+      "stone lantern",
+      "bamboo",
+      "night",
+      "from behind",
+      "cowboy shot",
       "shallow depth of field",
-      "depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
-    "promptProse": "She rests peacefully inside the edge of a steaming outdoor wooden tub, folding both forearms comfortably along the smooth damp rim while turning her calm gentle gaze sideways toward glowing lantern mist. Above her, autumn maple boughs hang silhouetted against cool indigo night sky and rising wisps of white steam. Lower left reveals a low stone garden lantern casting warm amber shimmer across damp mossy boulders. Lower right features smooth dark river pebbles arranged neatly beside the base of the timber soaking tub. Warm honey lantern light contrasts against cool misty mountain air in vertical candid framing with a shallow depth of field.",
-    "animaCaption": "She rests quietly with both forearms draped over the smooth rim of a steaming outdoor wooden tub, turning her head calmly sideways with a soft serene smile. Autumn maple branches overhang the misty night sky above. Below on the left, a glowing stone garden lantern warms mossy rocks beside smooth dark river pebbles edging the tub base on the right. Amber lantern light balances crisp cool nocturnal steam. Vertical candid framing with shallow depth of field and softly blurred background.",
+    "promptProse": "Half-submerged in a private outdoor cedar hot-spring tub ringed by dark garden bamboo at night, Talulah rests both bare arms along the warm wet rim. Water droplets trickle down her glistening bare back and curved waist as she looks back over her shoulder with flushed cheeks and parted wet lips, her slender tail curling beneath the steaming surface. Warm amber light from a stone garden lantern glows softly through the rising mist. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Soaking completely nude in the steaming cedar onsen tub with both arms resting on the rim, Talulah looks back over her glistening bare shoulder with flushed cheeks and parted lips. Warm stone-lantern light drifts through the night mist and dark bamboo. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -83,37 +70,19 @@
     "nsfwProse": "Completely nude in the steaming outdoor cedar hot-spring tub, water droplets trail down her glistening bare back, curved waist, and bare shoulders as she leans against the rim.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "dark crimson maple branches arching through misty night air",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
         "caption": "glowing paper garden lantern nestled beside mossy rocks",
         "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "smooth river pebbles edging the steaming wooden tub base",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
     ]

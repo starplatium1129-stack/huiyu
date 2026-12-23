@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_r18_white_thighhighs",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 167,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_r18_white_thighhighs",
-    "title": "伊莉雅丝菲尔 · 冬夜暖炉与微光",
+    "title": "伊莉雅丝菲尔 · 白丝与暖炉",
     "category": "成人",
     "characterId": "illyasviel_von_einzbern",
-    "description": "冬夜的城堡起居卧室里，她蜷坐在厚绒地毯上靠近铸铁暖炉取暖，双眸专注地凝视着炉格内跳跃的橘红火光。",
-    "location": "冬夜点着暖炉的城堡卧室壁炉旁",
-    "action": "抱膝侧坐在炉前厚绒地毯上，微微伸手烤暖指尖，目光被暖炉跃动的火焰吸引",
+    "description": "二十岁以上成年后的伊莉雅独坐在古堡壁炉前软榻上，只穿白色蕾丝过膝袜。她把一条修长腿伸向炉火，双手将另一条袜口从成熟大腿卷到脚踝，勒痕与蜷起足尖被火光照亮；银发垂过丰满胸线，她红着耳朵轻笑——「在雪地里走了这么久，先让我自己把每一寸温度找回来。」",
+    "location": "城堡卧室",
+    "action": "白丝长腿伸向暖炉",
     "timeOfDay": "冬夜",
-    "lighting": "铸铁暖炉散发出浓郁琥珀色暖光，与窗外深蓝雪夜冷光形成鲜明冷暖对比",
-    "camera": "竖构图侧面低角度抓拍，上方呈现雕花石壁炉台与烛台微光，下方铺开厚绒炉前地毯",
-    "mood": "温暖、私密且充满冬日炉火气息的静夜",
+    "lighting": "warm fireplace glow",
+    "camera": "full-body shot, low angle",
+    "mood": "纯真温存",
     "sceneTags": [
       "castle_bedroom",
       "fireplace",
@@ -26,41 +26,24 @@
       "night",
       "intimate"
     ],
-    "promptProse": "Sitting sideways on a thick hearth rug with her knees hugged gently against her chest, she extends her fingertips lightly toward dancing firelight while gazing softly off-camera into the glowing hearth. Above her, a heavy carved limestone fireplace mantel holds flickering shadows stretching across dark oak paneling. Along the sides, warm orange reflections play over stacked firewood logs and wrought-iron screen mesh out of focus. Beneath her, a lush shaggy ivory carpet spreads across smooth dark slate hearthstones catching gentle ember shine. Rich warm orange firelight contrasts softly with cool indigo winter shadows trailing from the dark room behind in a vertical candid angle with shallow depth of field.",
+    "promptProse": "The age-twenty-plus Illyasviel extends one long leg toward the hearth while rolling the other stocking to her ankle with both hands. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "1girl",
-      "solo",
-      "sitting sideways",
-      "hugging knees",
-      "warming hands",
-      "hearthside",
-      "off-camera gaze",
-      "gentle expression",
-      "fireplace glow",
-      "dancing flames",
-      "stone mantel",
-      "oak paneling",
-      "ivory shag rug",
-      "slate hearthstone",
-      "winter night",
-      "warm firelight",
-      "cool dark shadows",
-      "warm-cool contrast",
-      "cozy atmosphere",
+      "nude",
+      "white lace-cuffed thighhighs",
+      "removing stockings",
+      "sitting",
+      "feet",
+      "chaise longue",
+      "fireplace",
+      "adult",
+      "both hands",
+      "extended leg",
       "shallow depth of field",
-      "soft bokeh",
-      "candid framing",
       "blurred background",
-      "photo background",
-      "amber reflections",
-      "peaceful moment",
-      "realistic texture",
-      "soft grain",
-      "intimate warmth"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -75,41 +58,14 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "In a cozy vertical frame, she sits sideways upon a fluffy rug hugging her knees, reaching her fingertips softly toward warm fireplace embers while looking off-camera at the flames. Overhead rises a carved stone fireplace mantel cast in dancing amber glow. Beneath her, an ivory shag rug borders dark slate hearthstones reflecting faint orange light. Warm flickering firelight balances cool winter shadows behind her with shallow depth of field. Soft natural grain and warm glowing ember reflections enrich the cozy winter hearthside stillness.",
+    "animaCaption": "She rolls one stocking down while extending the opposite leg toward the hearth. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "carved limestone fireplace mantel illuminated by dancing shadows",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "thick shaggy ivory hearth rug spread flat over floor",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "dark polished slate hearthstone reflecting faint orange embers",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "yor_r18_bedroom_silk_robe",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 817,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yor_r18_bedroom_silk_robe",
-    "title": "约尔·福杰 · 夜色床畔微光",
+    "title": "约尔·福杰 · 浴后睡袍",
     "category": "私密写真",
     "characterId": "yor_forger",
     "outfitId": "black_silk_robe",
     "adult": true,
-    "description": "深夜安静的主卧床畔，暖黄床头灯映亮木质床沿与柔软薄被，她轻靠床头斜坐歇息，指尖轻抚温热茶杯，目光安静望向窗外月影。",
-    "location": "暖灯柔和的主卧床边",
-    "action": "放松斜坐在床沿软垫与薄被之间，一手轻托床头木柜上的温热陶瓷杯，偏头安静望向微暗的百叶窗外",
+    "description": "卧房内烛影微光，刚沐浴出来的约尔站在床边，薄透的真丝睡袍从雪白的香肩缓缓滑落，露出无瑕的后背与饱满诱人的身体曲线。她低着头轻声细语——「劳埃德先生……今晚阿尼亚已经睡得很熟了……接下来的时间，就只有我们两个人了呢。」",
+    "location": "主卧床边",
+    "action": "浴后站在床边，睡袍滑落肩头",
     "timeOfDay": "night",
-    "lighting": "床头布艺台灯洒下柔和暖琥珀微光，与窗缝透入的清冷月蓝色调在墙面形成静谧层次",
-    "camera": "竖屏居中低光暖拍，百叶窗微光与床头陶瓷杯营造温柔夜意",
-    "mood": "放松、柔谧、卸下一整天疲惫后的温暖夜晚",
+    "lighting": "卧房烛光在真丝睡袍边缘形成柔和暖亮部",
+    "camera": "side view, medium shot, horizontal framing",
+    "mood": "柔媚诱人",
     "sceneTags": [
       "bedroom",
       "silk_robe",
@@ -29,42 +29,25 @@
       "night",
       "soft_glow"
     ],
-    "promptProse": "She sits relaxed diagonally along the soft bed edge resting one hand lightly against a warm ceramic cup perched on the wooden nightstand, head turned peacefully toward darkened slatted blinds. High above, horizontal window louvers filter faint cool moonlight gently across smooth cream plaster walls soaked in dim golden lamp haze. Quiet domestic privacy envelops both sides cleanly without clutter. Along the lower edge, soft ivory bedding folds meet smooth dark walnut wood grain warming subtly under amber bedside radiance. Cozy golden lamplight contrasts softly against cool nocturnal window tones in a serene vertical perspective with shallow depth of field.",
+    "promptProse": "Adult Yor stands beside the bed after her bath, the black silk robe slipping from one shoulder as she lowers her gaze. Candlelight traces the soft fabric folds. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "1girl",
-      "solo",
-      "indoors",
-      "master bedroom",
-      "late night",
-      "bed edge",
-      "ivory bedding",
-      "ceramic cup",
-      "wooden nightstand",
-      "window blinds",
-      "cream wall",
-      "bedside glow",
-      "dark headboard",
-      "sitting sideways",
-      "touching cup",
-      "looking away",
-      "gentle calm",
-      "warm amber light",
-      "cool night blue",
+      "Yor Forger",
+      "black silk robe",
+      "off shoulder",
+      "standing",
+      "bedroom",
+      "candlelight",
+      "wet hair",
+      "looking down",
+      "night",
+      "medium shot",
+      "from side",
       "shallow depth of field",
-      "intimate serenity",
-      "quiet home",
-      "soft shadow",
-      "candid framing",
-      "wood grain",
-      "restful mood",
-      "peaceful night",
-      "no text"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "nsfwProse": "",
     "nsfwTokens": [
       "topless"
@@ -73,41 +56,15 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "adultArtistHint": "@rella",
     "sampleRating": "R15",
-    "animaCaption": "She rests comfortably on the side of a soft bed inside a quiet master bedroom late at night, one hand steadying a warm ceramic cup on the wooden nightstand while glancing peacefully toward dim window blinds. Slatted wooden louvers cast soft night stripes faintly across pale plaster above. Gentle ivory bedding and dark nightstand wood ground the lower margin cleanly. Warm amber glow balances cool nocturnal shadows in a tranquil vertical portrait with blurred background.",
+    "animaCaption": "She lowers her gaze beside the bed as the robe slips from one shoulder after her bath. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "slatted wooden bedroom blinds filtering dim midnight street shadow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "wooden nightstand edge holding a warm ceramic bedside cup",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "soft ivory bedding folds nestled gently against dark headboard",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

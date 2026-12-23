@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_r18_b5_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1428,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "安静伏卧在松软床枕之间，微侧首将视线藏入阴影与柔软枕畔",
+    "action": "俯卧床榻双腿大开反手插穴自抚，金发披散埋枕痛哭，汗水淋漓高潮抽搐",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "竖构图床侧低角度俯拍中近景，柔焦浅景深虚化床头暗墙与柔软枕畔，营造安稳静谧夜感",
+    "camera": "intimate vertical medium shot",
     "category": "私密自持",
     "characterId": "hayasaka_ai",
     "coverageTags": [
@@ -17,12 +17,12 @@
       "self_control",
       "special_nsfw"
     ],
-    "description": "深夜安静的单身公寓卧房内，她伏卧在松软床榻枕靠间，将面庞轻埋进柔软臂弯，床头微光照亮凌乱被角。",
+    "description": "没有窃听器，没有大小姐，没有角色扮演。早坂爱彻底赤裸地趴在凌乱的大床上，金色长发全散。她将整根手指毫无节制地插进爱液横流的小穴深处，脸颊埋在被子里痛哭出声——「伪装了这么多年……连自己喜欢谁都快不知道了……只有这里的快感……是真的啊……」",
     "id": "hayasaka_ai_r18_b5_04",
     "kreaStyleHint": "",
-    "lighting": "床头暖色小灯照亮浅灰被面褶皱，窗外霓虹城市透出冷蓝色微弱轮廓光。",
-    "location": "单身公寓深夜卧房床榻",
-    "mood": "疲惫、宣泄、静谧",
+    "lighting": "warm_cinematic_lighting",
+    "location": "早坂自己的单身公寓·深夜",
+    "mood": "独处沉沦与情绪释放",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -37,40 +37,26 @@
       "wet skin"
     ],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "She rests prone and completely relaxed among stacked bed pillows, turning her head gently sideways so her eyes half-close toward the soft shadowed hollow beside the headboard. Above her, smooth slate-gray bedroom walls fade calmly under faint indirect baseboard nightglow. On the bottom left, softly dented cream cotton pillowcases carry deep quiet shadows around smooth stitched seams. On the bottom right, a minimalist folded charcoal throw blanket rests flat over the corner mattress sheet. Warm subtle amber room glow contrasts softly with cool charcoal midnight shadows from a vertical candid angle with shallow depth of field.",
+    "promptProse": "She lies across the tangled sheets with her face in a pillow, one hand between her thighs and her hair spread over the mattress. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "lying down",
-      "prone",
-      "on bed",
-      "head turned",
-      "eyes half closed",
-      "relaxed",
-      "exhausted calm",
-      "late night",
-      "apartment",
-      "slate gray wall",
-      "dim stillness",
-      "cream pillowcase",
-      "stitched seams",
-      "charcoal throw",
-      "soft mattress",
-      "faint amber glow",
-      "cool charcoal",
-      "quiet solitude",
-      "cozy rest",
-      "vertical composition",
-      "candid angle",
+      "lying on stomach",
+      "bedroom",
+      "rumpled bedsheets",
+      "face in pillow",
+      "messy blonde hair",
+      "crying",
+      "tears",
+      "sweat",
+      "night",
+      "moonlight",
+      "soft warm lighting",
+      "high angle",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft grain",
-      "minimalist room",
-      "peaceful",
-      "deep rest"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",
@@ -86,42 +72,15 @@
       "spread_legs"
     ],
     "timeOfDay": "night",
-    "title": "深夜公寓里的卸下疲惫",
-    "animaCaption": "A hushed vertical composition frames her resting quietly prone across plush pillows, turning her head sideways toward soft late-night shadows in peaceful exhaustion. Smooth slate-gray bedroom walls span the upper background in muted dim stillness. Along the bottom edge, softly indented cream pillowcases border the left while a neatly folded charcoal throw blanket anchors the right. Warm faint ambient highlights meet cool deep midnight tones, rendered from a candid vertical angle with a softly blurred background.",
+    "title": "早坂爱 · 褪去所有假面的床单泪眼宣泄",
+    "animaCaption": "Lying nude on her stomach across tangled sheets, she buries her crying face in a pillow and arches her back while fingering herself between spread thighs. Soft moonlight and warm shadows trace her damp skin. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "smooth slate gray bedroom wall shadow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "softly dented cream cotton pillowcase edge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "folded charcoal throw blanket over sheet",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

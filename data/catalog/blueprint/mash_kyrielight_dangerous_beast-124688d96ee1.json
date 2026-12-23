@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "mash_kyrielight_dangerous_beast",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 202,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "negativeTokens": [],
     "id": "mash_kyrielight_dangerous_beast",
-    "title": "黄昏休息廊的天鹅绒时光",
+    "title": "玛修 · Dangerous Beast 灵衣私演",
     "category": "成人",
     "characterId": "mash_kyrielight",
     "description": "玛修独自在迦勒底庭院休息廊试穿狼系灵衣。毛绒耳朵与尾饰仍保留可爱轮廓，开襟紧身衣却滑到乳下，开档蕾丝完整露出腿间；她蜷腿坐在天鹅绒长椅上，一手紧张地摸着狼耳，另一手在高叉边缘内自抚。夕光照亮眼镜后的湿润紫眸与从锁骨蔓延的深红羞意。",
-    "location": "晚霞映照的私人庭院休息廊",
-    "action": "屈膝蜷坐于深紫色天鹅绒长椅上，一手轻托腮边，目光安静望向廊外沉落的琥珀色夕阳。",
+    "location": "迦勒底庭院私人休息廊",
+    "action": "独自蜷腿坐在天鹅绒长椅，灵衣滑至乳下，一手摸狼耳、一手从高叉开档处自抚",
     "timeOfDay": "黄昏",
     "lighting": "庭院夕照与室内暖灯交织",
-    "camera": "竖屏略低斜侧抓拍，石拱廊道框出晚霞庭院与天鹅绒长椅层次，浅景深。",
+    "camera": "vertical cowboy shot, compact seated pose",
     "mood": "成年后辈试穿大胆灵衣的羞涩信赖",
     "sceneTags": [
       "chaldea",
@@ -27,40 +27,31 @@
       "warm_lighting",
       "wolf_ears"
     ],
-    "promptProse": "She curls gracefully onto a deep plum velvet settee, tucking her knees lightly while resting one cheek against her palm as her quiet gaze drifts toward amber sunset light beyond the stone arches. Overhead, carved sandstone archways curve symmetrically across a vaulted gallery open to rich crimson twilight clouds. To the left side, sturdy fluted stone columns catch warm glowing edges against deep cool courtyard shadows. Along the right edge and bottom floor, dark mosaic stone paving glistens softly with reflected golden sky hues. Lush warm sunset light balances cool violet dusk shadows in a vertical candid angle with cinematic shallow depth of field.",
+    "promptProse": "Adult Mash sits with folded legs on the velvet bench, one hand touching a costume ear, the other moving through the bodysuit opening. Courtyard sunset meets warm indoor lamplight across her glasses and the plush costume tail. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
+      "1girl",
+      "solo",
+      "adult Mash",
+      "Dangerous Beast",
+      "fake wolf ears",
+      "open bodysuit",
+      "bare breasts",
+      "crotchless lingerie",
+      "folded legs",
+      "masturbation",
+      "velvet bench",
+      "glasses",
+      "costume tail",
+      "adult",
+      "sitting",
+      "hand on costume ear",
+      "lamplight",
+      "sunset",
       "shallow depth of field",
-      "courtyard arcade",
-      "stone arches",
-      "velvet settee",
-      "plum velvet",
-      "sunset clouds",
-      "amber dusk",
-      "fluted columns",
-      "mosaic floor",
-      "vaulted gallery",
-      "curled posture",
-      "hand on cheek",
-      "off camera gaze",
-      "candid framing",
-      "warm sunset",
-      "violet shadows",
-      "quiet evening",
-      "courtyard view",
-      "carved sandstone",
-      "soft bokeh",
-      "reflective paving",
-      "twilight glow",
-      "noble lounge",
-      "peaceful moment",
-      "crimson sky",
-      "cool stone",
-      "atmospheric depth"
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "outfitId": "dangerous_beast",
     "coverageTags": [],
     "adult": true,
@@ -69,50 +60,14 @@
     "nsfwProse": "",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
-    "animaCaption": "Curled comfortably on a plush deep plum velvet bench, she props her cheek on one palm while looking softly toward the dusk garden. High carved sandstone arches above frame brilliant amber and crimson sunset clouds drifting past. Thick fluted stone columns line the left edge while deep purple shadows gather inside the courtyard. Polished mosaic flagstones reflect warm twilight colors across the lower floor edge. Rich golden rays soften cool evening tones in a serene vertical composition.",
+    "animaCaption": "One hand touches the costume ear beside the plush tail. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.28,
-      0.18,
-      0.92,
-      0.84
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "carved sandstone gallery archway framing glowing amber dusk clouds",
-        "bbox": [
-          0.01,
-          0.03,
-          0.26,
-          0.97
-        ]
-      },
-      {
-        "caption": "fluted limestone column edged with warm golden sunset light",
-        "bbox": [
-          0.28,
-          0.01,
-          0.76,
-          0.17
-        ]
-      },
-      {
-        "caption": "trimmed courtyard hedge catching fading crimson evening rays",
-        "bbox": [
-          0.28,
-          0.85,
-          0.76,
-          0.99
-        ]
-      },
-      {
-        "caption": "dark mosaic stone paving gleaming with soft twilight reflections",
-        "bbox": [
-          0.93,
-          0.05,
-          0.99,
-          0.95
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

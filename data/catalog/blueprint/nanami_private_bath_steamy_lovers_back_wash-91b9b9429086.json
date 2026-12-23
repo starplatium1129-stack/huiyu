@@ -1,59 +1,46 @@
 {
   "kind": "blueprint",
   "id": "nanami_private_bath_steamy_lovers_back_wash",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2290,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "nanami_private_bath_steamy_lovers_back_wash",
     "characterId": "aoyama_nanami",
     "outfitId": "summer_resort_navy_bikini",
-    "title": "青山七海 · 雪松浴室水汽中的温柔休憩",
+    "title": "青山七海 · 浴室水汽中的温柔人妻擦背",
     "category": "私密温存",
     "description": "水汽升腾的木质浴室里，深蓝比基尼早已解开漂在水面。马尾微湿垂在胸前，七海跪坐在你身后，满手细腻泡沫温柔为你擦拭后背，在贴身心跳中娇羞轻喘，满是专属于你的小妻子温存。",
-    "recommendedSize": "1024x1536",
-    "location": "暖雾缭绕的传统雪松木浴室",
-    "action": "安静跪坐在木质浴凳旁，双手轻捧温热的木水瓢掬起清水，眉眼轻柔地望向飘散水汽",
+    "recommendedSize": "832x1216",
+    "location": "steamy traditional cedar bathroom filled with warm water vapor",
+    "action": "马尾微湿垂在胸前，七海跪坐在你身后，满手细腻泡沫温柔为你擦拭后背，在贴身心跳中娇羞轻喘",
     "timeOfDay": "night",
     "lighting": "warm diffused lantern light glowing through dense bath steam",
-    "camera": "vertical tranquil cedar bathhouse angle emphasizing warm rising mist and glowing timber grain",
+    "camera": "three quarter view, cowboy shot",
     "mood": "温存与神圣",
-    "promptProse": "She kneels gently beside a low timber bath stool inside a warm steamy bathhouse, cupping a smooth wooden ladle brimming with clear water in both hands while gazing softly sideways through curling mist. High above, pale cedar plank ceilings soften behind thick rising veils of translucent white vapor. Along the bottom left, a bound cypress wooden wash bucket holds shimmering warm water reflecting dim lamp glow. To the lower right, damp slatted cedar floorboards gleam quietly with soft amber highlights gathered along wooden grooves. Warm amber lantern radiance offsets cool wet timber shadows in a restful vertical candid framing with velvety shallow depth of field.",
+    "promptProse": "Inside a steam-veiled traditional cedar bathroom at night with her untied navy bikini floating across the warm tub water nearby, Nanami kneels completely nude behind her seated partner on the wet wooden floor. Her damp ponytail drapes forward over her shoulder as she lathers soap foam across his bare back with tender, trembling hands and a deeply flushed, devoted smile under soft lantern glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
+      "1boy",
       "kneeling",
-      "wooden ladle",
-      "scooping water",
-      "gentle smile",
-      "looking away",
-      "cedar bathhouse",
-      "traditional bath",
-      "rising steam",
-      "white mist",
-      "cypress bucket",
-      "clear water",
-      "slatted wood floor",
-      "cedar ceiling",
-      "warm lantern",
-      "amber reflections",
-      "cool damp shadow",
-      "peaceful break",
-      "steam curls",
-      "vertical composition",
-      "candid angle",
+      "washing",
+      "soap bubbles",
+      "heavy blush",
+      "wet hair",
+      "bathroom",
+      "wooden tub",
+      "steam",
+      "lantern",
+      "warm lighting",
+      "three quarter view",
+      "cowboy shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "relaxing mood",
-      "wood grain",
-      "serene warmth",
-      "quiet stillness"
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She kneels quietly beside a small wooden bath stool, scooping clear warm water softly in a cedar ladle while watching gentle steam clouds swirl peacefully around her. Smooth cedar ceiling planks fade softly behind luminous white mist overhead. A round wooden bucket filled with clear water and wet slatted floorboards anchor the bottom corners evenly. Golden lamp glow contrasts cool damp shadows in a soothing vertical composition featuring softly blurred bathhouse depth. Soft amber glow shimmers gently along damp cedar wood slats wrapped in drifting white steam.",
+    "animaCaption": "Kneeling nude behind her seated partner in the steamy cedar bathroom with her untied navy bikini floating nearby, Nanami lathers soap bubbles tenderly across his back with heavily flushed cheeks. Warm diffused lantern light glows through the bath steam across her wet ponytail and glistening skin. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -70,39 +57,13 @@
     ],
     "nsfwProse": "Completely nude with her untied navy bikini left floating on the bathwater nearby, her soap-slicked bare breasts press gently near her partner's back as she kneels behind him to wash his shoulders.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "warm cedar plank ceiling softened behind drifting clouds of white steam",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "round wooden cypress wash bucket filled with clear shimmering water",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low damp slatted cedar floor reflecting muted golden lantern light",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "sceneTags": [],
+    "coverageTags": []
   }
 }

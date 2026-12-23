@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "akeno_nsfw_miko_robe_disheveled_supine",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1298,
   "createdAt": null,
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "akeno_nsfw_miko_robe_disheveled_supine",
-    "title": "姬岛朱乃 · 神社内殿红毡的深夜静卧",
+    "title": "姬岛朱乃 · 巫女罗裳半褪的仰卧心意",
     "category": "私密温存",
     "characterId": "akeno_himejima",
-    "description": "神社内殿深处烛火摇曳，她侧卧在铺开的深红织锦草席上，单手轻托面颊，目光柔和地望向神龛旁燃烧的红烛。",
-    "location": "神社内殿神龛前的深红织锦草席",
-    "action": "侧卧于深红草席间轻抚脸颊，侧目静观木案上摇曳的烛光与飘散香烟",
+    "description": "神社静谧内殿的和室草席上，朱乃侧卧在铺展开的绯红绒毡上。纯白巫女上衣松解散开，展现出丰润白皙的肩颈与锁骨。浓密的黑色单马尾如墨色锦缎铺在红毡旁，单手轻托微热的面颊，眼角的泪痣与迷离紫眸相映，在摇曳的和风纸灯暖光下轻诉脉脉深情。",
+    "location": "神社内殿神龛前铺着的深红织锦草席",
+    "action": "侧卧在铺开红毡的和室榻榻米上，纯白巫女衣襟散敞，黑发马尾如墨铺散，单手轻抚微烫脸颊，紫眸流转着微醺般的情动笑意",
     "timeOfDay": "深夜",
-    "lighting": "暖红灯笼与长明烛火勾勒木构纹理，幽暗殿角沉入深蓝夜影",
-    "camera": "低机位斜侧广角构图，浅景深凸显红毡绒面与背景木格神龛",
-    "mood": "幽静、庄重中透着柔和温存的深夜气氛",
+    "lighting": "神前长明灯的柔和微光照耀肌肤",
+    "camera": "sensual high-angle three-quarter shrine-tatami view looking down across crimson felt cloth and slipped white miko robe, cowboy shot",
+    "mood": "深情交付",
     "sceneTags": [
       "shrine",
       "tatami",
@@ -31,37 +31,31 @@
       "looking_up",
       "depth_of_field"
     ],
-    "promptProse": "She reclines on her side atop a deep crimson woven mat laid before the shrine altar, gazing sideways toward a pair of flickering tall beeswax candles. A carved wooden offering table rests beside a brass bell and a folded linen cloth near her feet. A porcelain sake cup, a wooden charm packet, and fallen dried pine needles sit neatly clustered by the mat border. On the left, dark cypress pillars lead toward a quiet veranda, while on the right gilded lattice doors guard the shadowed inner sanctuary in the background. Warm orange candlelight meets deep navy temple shadows as thin smoke threads drift sideways, photographed from a low-angle candid wide view with shallow depth of field.",
+    "promptProse": "Seen from a sensual high-angle three-quarter perspective looking down over a crimson felt cloth laid on shrine tatami, Akeno lies on her side propping her cheek in one hand with a warm flushed smile as warm paper-lantern light traces her slipped white miko robe and bare shoulders. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "reclining on side",
-      "looking to the side",
-      "off-camera gaze",
-      "crimson woven mat",
-      "shrine altar",
-      "beeswax candles",
-      "flickering flame",
-      "wooden offering table",
-      "brass bell",
-      "folded linen cloth",
-      "porcelain cup",
-      "wooden charm",
-      "pine needles",
-      "cypress pillars",
-      "quiet veranda",
-      "gilded lattice doors",
-      "inner sanctuary",
-      "orange candlelight",
-      "navy shadows",
-      "drifting smoke",
-      "lighting contrast",
-      "low-angle view",
-      "wide shot",
-      "candid framing",
+      "lying",
+      "on side",
+      "hand on cheek",
+      "looking at viewer",
+      "seductive smile",
+      "blush",
+      "red cloth",
+      "tatami",
+      "shrine",
+      "paper lantern",
+      "warm lighting",
+      "cowboy shot",
+      "from above",
+      "high angle",
+      "three-quarter view",
+      "looking up",
       "depth of field",
-      "japanese shrine"
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "official_miko_robe",
@@ -80,42 +74,14 @@
       "bare shoulders",
       "cleavage"
     ],
-    "animaCaption": "She reclines sideways on a crimson woven mat before the altar, looking toward flickering tall beeswax candles. A carved offering table sits beside a brass bell and a folded linen cloth near her feet. A porcelain cup, a wooden charm, and fallen pine needles scatter lightly along the mat border. Cypress pillars lead to a veranda on the left, while gilded lattice doors frame the shadowed sanctuary background on the right. Orange candlelight clashes with deep navy shadows as incense smoke drifts in a low-angle candid wide shot.",
+    "animaCaption": "Seen from a sensual high-angle three-quarter perspective over the lamplit crimson felt blanket, Akeno reclines on her side resting one cheek in her hand with a flushed seductive smile as her unfastened white miko robe slips off her bare shoulders above her scarlet hakama exposing deep cleavage. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.22,
-      0.2,
-      0.84,
-      0.68
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall flickering beeswax candles on wooden pedestal",
-        "bbox": [
-          0.34,
-          0.72,
-          0.78,
-          0.92
-        ]
-      },
-      {
-        "caption": "carved wooden offering table with brass bell",
-        "bbox": [
-          0.16,
-          0.04,
-          0.56,
-          0.26
-        ]
-      },
-      {
-        "caption": "gilded lattice sanctuary doors in background",
-        "bbox": [
-          0.06,
-          0.64,
-          0.42,
-          0.96
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

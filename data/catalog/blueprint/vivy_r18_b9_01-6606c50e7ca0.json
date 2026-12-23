@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "vivy_r18_b9_01",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1705,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "vivy_r18_b9_01",
-    "title": "Vivy · 闭馆大剧院钢琴台的夜色余音",
+    "title": "Vivy · 歌姬主题公园钢琴台礼服主控跨坐",
     "category": "主控骑乘",
     "characterId": "vivy",
     "description": "AI歌姬的情感回路上线。Vivy解开华丽白青拼接舞台礼服的前襟，跨坐在你的腰间。水蓝色的极长秀发如流光披散，冷艳动人的AI面庞上头一次染上了名为恋慕的绯红高热，双手按在你的胸口，机械骨骼带动完美的人体曲线精准而执着地下沉起伏——「将心意注入歌声中的使命……此刻正在通过身体传递给你。」",
-    "location": "闭馆深夜、星光聚光灯垂落的大剧院钢琴台",
-    "action": "安静坐在漆黑三角钢琴台边缘，双手轻搭琴盖，侧眸凝望微亮舞台灯影与空气尘埃",
+    "location": "尼亚兰德主题乐园大剧院·闭馆深夜",
+    "action": "跨坐钢琴台礼服半解露雪乳，水蓝长发流光垂落，冷艳AI染红主动起伏",
     "timeOfDay": "night",
     "lighting": "theater spotlights on the piano with dim stage fill",
-    "camera": "横向宽幅仰俯适中侧拍，浅景深虚化远处空旷剧场坐席，冷蓝星光光束对比舞台暖金脚灯",
+    "camera": "low angle, medium shot",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -30,44 +29,28 @@
       "dress",
       "white_dress"
     ],
-    "promptProse": "She perches gracefully near the polished edge of the grand piano bench with her torso angled toward the dark hall, resting her fingertips lightly along the glossy lid edge while her distant gaze follows faint drifting light beams. Glossy ebony lacquer reflects tiny pinpricks of stage light across the open piano body, revealing brass pedals and delicate ivory keys nearby. Wide wooden floorboards stretch outward into the cavernous theater, bordered by low amber footlights humming softly in the silence. Rows of dark red auditorium seats fade gently into deep shadow beneath tiered balconies glowing with faint blue emergency accents. Cool silver spotlight beams pierce warm golden stage reflections across the empty venue, captured in candid wide framing with shallow depth of field.",
+    "promptProse": "Atop the grand piano on the darkened stage of a closed theater at midnight, Vivy rides astride her partner with both hands braced against his chest and an uncharacteristic crimson blush warming her cheeks. Her white-and-teal geometric paneled gown is unzipped open to bare her breasts beneath cool overhead stage spotlights. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "grand piano",
-      "empty theater",
-      "stage footlights",
-      "spotlight beam",
-      "ebony lacquer",
-      "wooden stage",
-      "auditorium seats",
-      "quiet night",
-      "perched gracefully",
-      "contemplative mood",
-      "side gaze",
-      "floating dust",
-      "curved balcony",
-      "music hall",
-      "silver light",
       "1girl",
-      "solo",
-      "landscape composition",
-      "wide framing",
-      "candid moment",
-      "off-camera gaze",
-      "blurred background",
-      "photo background",
+      "1boy",
+      "hetero",
+      "cowgirl position",
+      "straddling",
+      "hands on another's chest",
+      "blush",
+      "parted lips",
+      "grand piano",
+      "theater stage",
+      "spotlight",
+      "night",
+      "low angle",
+      "medium shot",
       "shallow depth of field",
-      "natural lighting",
-      "warm cool contrast",
-      "cinematic atmosphere",
-      "soft bokeh",
-      "detailed textures",
-      "natural posture",
-      "expressive face",
-      "ambient light",
-      "rich environment"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -88,42 +71,14 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "A woman sits gracefully beside a glossy black grand piano on an empty theater stage, resting one hand gently against the lacquered edge while gazing softly off into the darkened hall. Low warm footlights trace the polished wooden planks and catch faint brass details near the piano frame. Curved rows of dimly lit seating recede beneath towering balconies bathed in quiet midnight shadow. Cool silver spotlight rays cut through soft stage dust against subtle amber reflections in candid wide framing.",
+    "animaCaption": "Riding astride her partner atop the grand piano on the dark theater stage, she presses both palms to their chest with flushed cheeks and parted lips as her white-and-teal stage gown hangs open to bare her chest. Overhead spotlights pool softly across the glossy piano lid. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "a shadowed tier of curved theater balconies",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "a row of glowing amber stage footlights along the floor",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "a steel lighting truss bathed in faint blue mist overhead",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

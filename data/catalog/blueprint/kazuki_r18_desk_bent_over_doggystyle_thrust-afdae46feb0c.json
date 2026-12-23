@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "kazuki_r18_desk_bent_over_doggystyle_thrust",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1175,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kazuki_r18_desk_bent_over_doggystyle_thrust",
-    "title": "风见一姬 · 黄昏画室讲台边的静思",
+    "title": "风见一姬 · 讲台边缘白裙肩带滑落与绝对理性崩溃深抚",
     "category": "深层欢愉",
     "characterId": "kazami_kazuki",
     "outfitId": "white_dress",
@@ -15,11 +15,11 @@
       "special_nsfw"
     ],
     "description": "黄昏后空无一人的废弃私人工作室讲台前，金色斜阳在粉笔灰浮动的空气中投下长长的影子。一姬身上纯白的无袖修身连身裙从单侧滑落（off shoulder），露出欺霜赛雪的白皙香肩与小巧匀称的微平酥胸，粉嫩乳晕在轻薄麻布领口下若隐若现。及膝的雪白长发如银瀑般垂落在讲台木质边缘，她坐在讲台边缘单腿微屈，单手扶额无奈苦笑，另一只纤细手掌探入轻薄白裙下摆深处做着羞耻而深情的自我抚弄。平日里以超凡绝对理性著称的天才成年女性，深红如血的双眸泛起罕见的动情水雾，贝齿轻咬下唇微弱低喘——「只要一想到你……超凡的绝对理性就会彻底失效……雄二……哈啊……」",
-    "location": "黄昏暖橙余晖斜照的私人木质工作室",
-    "action": "侧坐在宽大木质画案边缘微微低头，双手平稳撑住干燥木面保持平衡，银白发梢随微风垂落凝望桌面",
+    "location": "黄昏废弃私人工作室木质讲台边缘",
+    "action": "坐在讲台边纯白连身裙单肩滑落半露香肩小胸，银白长发垂落，单手探入裙摆深层自抚，红瞳泛泪娇喘",
     "timeOfDay": "黄昏",
     "lighting": "夕阳透过教室玻璃倾泻的浓金逆光与讲台阴影形成的强烈对比",
-    "camera": "竖构图偏左平视侧拍，右侧预留黄昏高窗与光尘，浅景深虚化背景木架",
+    "camera": "three quarter view, cowboy shot",
     "mood": "极乐沉沦",
     "sceneTags": [
       "private_studio",
@@ -36,41 +36,27 @@
       "masturbation",
       "heavy_blush"
     ],
-    "promptProse": "She sits thoughtfully along the smooth edge of a tall oak drafting table leaning slightly inward, bracing both palms steadily against the polished wood surface while her quiet gaze drifts downward toward the floor light. High overhead, exposed dark roof trusses cross smoothly above soft pale dusk-lit clerestory glass. Along the right wall, tall frosted glass panes glow softly with amber sunset light drifting across drifting dust motes. Down on the worn timber floorboards below, tidy cardboard storage tubes rest quietly beside a wooden stool leg. Warm sunset orange rays contrast cleanly with cool slate shadows inside the quiet room in serene vertical framing with shallow depth of field.",
+    "promptProse": "Seated on the wooden edge of an empty studio podium at dusk with one knee drawn up, Kazuki lets one thin strap of her fitted white linen sundress slip down off her bare shoulder. Resting one hand lightly against her forehead in flustered surrender, she slides her other hand deep under the linen skirt hem to touch herself, biting her lower lip with glistening teary eyes. Rich golden sunset rays stream through the classroom windows behind her, rimming her long cascading hair. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "blurred background",
-      "photo background",
-      "vertical composition",
-      "1girl",
-      "solo",
-      "seated",
-      "wooden desk",
-      "dusk light",
-      "art studio",
-      "off-camera gaze",
-      "pensive mood",
-      "sunset glow",
-      "cool indoor shadow",
-      "dust motes",
-      "indoor",
-      "quiet atmosphere",
+      "sitting",
+      "leg up",
+      "hand on forehead",
+      "heavy blush",
+      "teary eyes",
+      "biting lip",
+      "podium",
+      "classroom",
+      "window",
+      "sunset",
+      "backlighting",
+      "three quarter view",
+      "cowboy shot",
       "shallow depth of field",
-      "natural posture",
-      "candid photography",
-      "soft bokeh",
-      "realistic texture",
-      "natural lighting",
-      "subtle film grain",
-      "balanced framing",
-      "depth layering",
-      "organic shadows",
-      "rich atmosphere",
-      "cinematic tones",
-      "crisp focus",
-      "gentle contrast"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -86,49 +72,22 @@
       "masturbation"
     ],
     "nsfwProse": "One thin strap of her sleeveless white linen sundress slips off her shoulder to bare her shoulder and upper chest, while her hand reaches deep beneath the raised skirt hem to masturbate.",
-    "animaCaption": "Inside a quiet wooden studio at dusk, she sits gracefully on the broad edge of an oak desk, resting both palms calmly on the smooth tabletop while gazing pensively off to the side. Tall dusk-lit rafters run cleanly across the upper frame. Along the right wall, tall glowing windows pour golden sunset light down toward smooth worn floorboards below. Rich amber evening glow balances cool muted studio shadows in candid vertical framing with shallow depth of field.",
+    "animaCaption": "Seated on the wooden podium edge with one knee raised and her white sundress slipping off one bare shoulder, Kazuki presses a hand to her brow while reaching beneath the skirt hem to masturbate. Golden sunset backlighting catches her flushed cheeks and teary eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "exposed timber roof trusses beneath pale dusk glass",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
         "caption": "tall frosted studio window glowing warm sunset amber",
         "bbox": [
-          0.21,
+          0.06,
+          0.01,
           0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "wooden drafting stool frame in soft shadow",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "worn pine floorboards bathed in diagonal sunset stripes",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
+          0.17
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_r18_b6_02",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1469,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "安静地斜倚在露天硫磺温泉边缘的木质护栏旁，双手轻搭在温热的石阶与水面之间，微红脸颊望向被晚霞映照的升腾水汽",
+    "action": "靠木栏湿透绿条纹长袜裹腿，上身赤裸单手探水底自抚，眼泛水光娇声呻吟",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏略低斜侧视角，借湿润木栏与水纹营造梦幻黄昏层次",
+    "camera": "intimate vertical medium shot",
     "category": "水光湿身",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
@@ -17,52 +17,39 @@
       "wet",
       "special_nsfw"
     ],
-    "description": "黄昏暮色染红的刀匠村露天温泉边，她安心倚靠着温润木栏凝望雾气氤氲的乳白泉水，四周枫影随晚风轻晃。",
+    "description": "只穿着伊黑先生送的草绿色条纹过膝长袜泡在水里。蜜璃赤裸着上身靠在光滑的木栏边，被水泡湿的绿色长袜紧紧包裹着丰满强健的修长大腿。单手在热水中探入湿漉漉的花径快速抽弄，整个人舒服得眼角挂泪——「哈啊……温泉好舒服……樱饼好好吃……还有你……最喜欢了……」",
     "id": "kanroji_mitsuri_r18_b6_02",
     "kreaStyleHint": "",
-    "lighting": "落日余晖将升腾白汽染成蜜桃粉与琥珀金，远处木墙与山林沉入蓝紫暮色。",
-    "location": "黄昏时分的刀匠村露天硫磺温泉",
-    "mood": "温暖、放松、带着山村黄昏独有的温柔治愈感。",
+    "lighting": "liquid_reflection_lighting",
+    "location": "刀匠村天然硫磺温泉·黄昏",
+    "mood": "湿身水光与私密自持",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
       "nipples"
     ],
     "outfitId": "green_striped_stockings",
-    "promptProse": "She leans softly against a smooth damp cypress rail bordering the open-air bath, resting her hands lightly between warm stone steps and water while looking dreamily toward sunlit clouds rising in steam. Far overhead, dusk skies wash across coral and peach clouds resting gently above shadowed mountain pine silhouettes. Along the left side, sturdy dark timber posts glisten smoothly with moisture above opaque steaming mineral waters tucked by rough boulders. Below her, rounded glistening river stones show softly beneath pale ripples shimmering faintly with rose evening light. Warm sunset coral melts gently into cool mountain mist in a soothing vertical candid perspective with shallow depth of field.",
+    "promptProse": "Mitsuri reclines in the outdoor spring wearing only her green striped stockings, touching herself beneath the water with her back against the smooth wooden railing, reflected water light crossing her wet stockings. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "leaning",
-      "looking away",
-      "blushing",
-      "serene",
-      "dreamy",
-      "outdoor",
+      "nude",
+      "striped thighhighs",
+      "wet skin",
+      "masturbation",
+      "hand between legs",
       "hot spring",
-      "onsen",
-      "dusk",
-      "sunset",
       "steam",
-      "vapor",
-      "cypress railing",
-      "wooden rail",
-      "coral clouds",
-      "pine ridge",
-      "mountain view",
-      "mineral water",
-      "river stones",
-      "ripples",
-      "warm sunset",
-      "cool mist",
-      "tranquil",
+      "twilight",
+      "reclining",
+      "wooden railing",
+      "water reflection",
+      "medium shot",
       "shallow depth of field",
-      "vertical composition",
-      "candid angle",
       "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "wet",
@@ -78,51 +65,15 @@
       "water_droplets"
     ],
     "timeOfDay": "黄昏",
-    "title": "甘露寺蜜璃 · 黄昏硫磺温泉的木栏微汽",
-    "animaCaption": "She rests softly leaning by the weathered wooden railing of an outdoor mountain hot spring at dusk, keeping her hands relaxed near warm stones as she gazes up toward rosy drifting steam. Coral twilight clouds drift across pine ridges overhead. Damp timber rails line the left flank above steaming mineral pools and submerged river stones below. Warm sunset peach tones blend smoothly with cool alpine twilight in a vertical candid angle with shallow depth of field.",
+    "title": "甘露寺蜜璃 · 绿白条纹过膝袜未脱的水光湿身",
+    "animaCaption": "Her back rests against the smooth wooden railing beneath the spring water. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
-      0.3,
-      0.87,
-      0.94
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "drifting clouds glowing coral orange above silhouetted pine ridges",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "dark damp cypress railing posts gleaming faintly in dusk vapor",
-        "bbox": [
-          0.21,
-          0.01,
-          0.64,
-          0.28
-        ]
-      },
-      {
-        "caption": "steaming pale mineral hot spring water pooling against rough rock",
-        "bbox": [
-          0.66,
-          0.01,
-          0.86,
-          0.28
-        ]
-      },
-      {
-        "caption": "smooth glistening river stones immersed beneath swirling dusk ripples",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

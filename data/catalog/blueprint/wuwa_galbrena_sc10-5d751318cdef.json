@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_galbrena_sc10",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3810,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "侧靠在深灰色亚麻枕头与软毯之间，一只手轻搁在窗台边沿，望向玻璃上不断滑落的雨滴与城市远光",
+    "action": "全裸仰卧深灰亚麻床单，单手轻捂唇角潮红喘息",
     "adult": true,
-    "animaCaption": "She leans comfortably sideways against soft dark grey linen pillows, resting one open hand calmly along the window ledge while gazing silently at raindrops gliding past blurred city lights. Wet dark panes glisten brightly with golden distant bokeh circles high above. Charcoal linen folds and woven wool throw edges ground both bottom corners peacefully. Cool storm blues contrast warm distant city amber in a serene vertical composition featuring softly blurred rainy depth. Quiet restful stillness wraps softly around the warm sheltered loft bed.",
-    "camera": "vertical quiet dark linen bed angle framed softly past rain-streaked glass into blurred city lights",
+    "animaCaption": "Lying completely nude on dark grey linen sheets beside a rain-streaked window, she brings one hand near her parted lips and gazes up with teary blue eyes and a deep flush in warm candlelight. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
+    "camera": "中近景，俯视视角",
     "category": "深层欢愉",
     "characterId": "galbrena_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "深夜雨点密密麻麻敲打着铁框玻璃窗，室内仅靠床头微弱的暖橙小灯照明，深灰亚麻纹理显得格外沉静。",
+    "description": "雨点敲打玻璃窗的深夜床榻上，全裸的嘉贝莉娜卸下所有防备仰卧在深灰亚麻床单上，银蓝发丝微乱，冰蓝双眸泛着水雾仰望镜头。",
     "id": "wuwa_galbrena_sc10",
-    "lighting": "窗外冷青色雨夜霓虹反射与室内微弱暖灯形成细腻冷暖对照",
+    "lighting": "床头暖烛微光勾勒纤细紧致腰身与高光",
     "location": "安全屋雨夜深灰亚麻床榻",
     "mature": true,
-    "mood": "孤寂、沉稳、雨夜独处的安然",
+    "mood": "完全信任",
     "negativeTokens": [
       "clothes",
       "censored"
@@ -34,40 +34,33 @@
       "sweat"
     ],
     "outfitId": "safehouse_linen_nude_r18",
-    "promptProse": "She reclines sideways nestled softly among dark grey linen pillows and thick blankets, resting one hand lightly upon the cool window ledge while gazing peacefully out at sliding raindrops and distant city light. High above, tall glass panes glisten darkly with dense silver rain trails blurred smoothly over distant golden tower orbs. Along the bottom left, charcoal linen pillow folds hold delicate cool twilight highlights across soft fabric creases. To the lower right, textured wool blanket edges rest warmly along the quiet bed border. Cool rainy slate blues counterbalance subtle distant amber bokeh in a restful vertical candid framing with velvety shallow depth of field.",
+    "promptProse": "Stretched completely nude across dark grey linen sheets while rain streaks the loft window, Galbrena rests one hand near her parted lips, her icy composure replaced by tear-brimmed eyes and a deep blush. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "reclining",
-      "lying on side",
-      "hand on sill",
-      "looking away",
-      "listening to rain",
-      "grey linen",
-      "linen pillow",
-      "wool blanket",
-      "raindrops on glass",
-      "amber bokeh",
-      "city skyline",
-      "dark window",
-      "safe house",
-      "cool storm blue",
-      "warm distant glow",
-      "quiet night",
-      "peaceful rest",
-      "vertical composition",
-      "candid angle",
+      "blue streaks",
+      "medium hair",
+      "necklace",
+      "nude",
+      "completely nude",
+      "bare breasts",
+      "nipples",
+      "lying",
+      "on back",
+      "spread legs",
+      "hand near mouth",
+      "heavy blush",
+      "teary eyes",
+      "looking at viewer",
+      "bed",
+      "dark grey sheets",
+      "rainy window",
+      "candlelight",
+      "from above",
+      "medium close-up",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "moody calm",
-      "soft folds",
-      "night rain",
-      "cozy refuge",
-      "stillness"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -86,39 +79,21 @@
       "medium close-up"
     ],
     "timeOfDay": "深夜",
-    "title": "嘉贝莉娜 · 雨夜安全屋的灰亚麻床榻听雨",
+    "title": "嘉贝莉娜 · 雨夜安全屋深灰亚麻床榻全裸仰躺",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "dark rain-beaded window panes revealing soft shimmering amber tower bokeh",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "deep charcoal linen bed pillow creased softly in muted twilight",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "folded woven wool throw blanket resting calmly along mattress edge",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
     ]

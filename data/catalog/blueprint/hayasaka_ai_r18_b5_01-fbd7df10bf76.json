@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_r18_b5_01",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1425,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "优雅斜靠在深色软皮沙发上，指尖轻晃透明矮脚玻璃杯，另一手轻托下巴偏首露出狡黠浅笑",
+    "action": "在酒店床上跨坐视角腿间侧马尾轻晃，挑起下巴坏笑，开衫大敞饱满双峰主动下压",
     "adult": true,
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "横向宽幅都市夜景构图，落地窗霓虹冷蓝光与室内暖金壁灯辉映，街景光斑柔焦虚化",
+    "camera": "low angle, pov, medium shot",
     "category": "主控骑乘",
     "characterId": "hayasaka_ai",
     "coverageTags": [
@@ -21,7 +21,7 @@
     "id": "hayasaka_ai_r18_b5_01",
     "kreaStyleHint": "",
     "lighting": "warm_cinematic_lighting",
-    "location": "涩谷高层景观套房的落地窗边沙发，窗外灯火璀璨",
+    "location": "涉谷高层情侣酒店·夜",
     "mood": "主动亲密与失神",
     "negativeTokens": [],
     "nsfwProse": "Her chunky beige knit cardigan hangs wide open and her azure lace bustier is pushed down beneath her bare breasts and nipples as she rides astride her partner's lap.",
@@ -37,46 +37,31 @@
       "sex"
     ],
     "outfitId": "beige_cardigan_blue_lace",
-    "promptProse": "She leans comfortably sideways against the plush charcoal leather sofa, swirling clear ice gently inside a heavy low glass resting on her palm while supporting her chin lightly with a witty smile angled off-frame. Low brushed brass coffee tables glimmer smoothly across rich dark floorboards near crisp folded napkins and faint glowing reflections. Behind the seating nook, tall dark walnut slat panels absorb soft amber indirect light from slender ceiling recesses. Outside the vast floor-to-ceiling panes, shimmering waves of cool electric blue and magenta urban beacons blanket the midnight sprawl below. Warm amber lounge accents contrast effortlessly against vivid midnight skyline tones, framed as a candid wide shot with shallow depth of field.",
+    "promptProse": "Astride her partner's lap across a plush Shibuya hotel bed at night, Hayasaka lets her slouchy oatmeal knit cardigan hang open and pushes her azure lace bustier down below her bare breasts. Leaning forward confidently in cowgirl position, she hooks a playful fingertip beneath his chin with a teasing, flushed smirk while her side ponytail swings forward under warm hotel lamplight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "reclining",
-      "sitting on sofa",
-      "holding glass",
-      "chin on hand",
-      "playful smirk",
-      "looking away",
-      "looking to the side",
-      "gaze away",
-      "high-rise suite",
-      "leather sofa",
-      "brass coffee table",
-      "dark wood floor",
-      "walnut slat wall",
-      "cove lighting",
-      "panoramic window",
-      "neon city skyline",
-      "nighttime",
-      "urban glow",
-      "warm amber lighting",
-      "cool blue neon",
-      "warm-cool contrast",
-      "stylish night",
-      "candid framing",
-      "wide shot",
-      "horizontal composition",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "leaning forward",
+      "hand on another's chin",
+      "smirk",
+      "blush",
+      "hotel room",
+      "bed",
+      "warm lighting",
+      "from below",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "creamy bokeh"
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -85,43 +70,15 @@
       "open_clothes"
     ],
     "timeOfDay": "night",
-    "title": "早坂爱 · 涩谷高层夜景下的微醺笑语",
-    "animaCaption": "She reclines playfully along a dark leather sofa, swirling a chilled low tumbler in one hand while propping her chin softly with a clever sideways smile off-frame. A sleek brushed brass table catches soft amber highlights atop smooth dark flooring. Vertical walnut slat walls glow gently under warm hidden cove lighting. Expansive night glass overlooks glittering blue urban horizons melting smoothly into darkness. Warm golden glow balances vivid cool city lights in candid horizontal framing with lush bokeh.",
+    "title": "早坂爱 · 涩谷辣妹形态的酒店大床魅惑",
+    "animaCaption": "Riding astride her partner's lap on the hotel bed with her beige cardigan wide open and azure lace bra pushed beneath her bare breasts, Hayasaka leans down to lift his chin with a teasing smirk. Warm amber hotel lighting glows across her flushed cheeks and swaying ponytail. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "low brushed brass coffee table",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "vertical walnut cove-lit slat wall",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "glittering midnight urban glass vista",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

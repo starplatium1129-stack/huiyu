@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "asuna_nsfw_cabin_desk_bent_over",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1373,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "asuna_nsfw_cabin_desk_bent_over",
-    "title": "结城明日奈 · 湖畔木屋午后的凭桌回眸",
+    "title": "结城明日奈 · 湖畔木屋更衣拉链卡壳事故",
     "category": "成人私密",
     "characterId": "asuna_yuuki",
     "description": "刚结束战斗准备换上便服时，血盟骑士团红白战袍后背的紧身拉链在纤细腰际死死卡住。亚丝娜一手伸到背后努力去够拉链，胸口被紧紧挤压，雪白丰满的双乳呼之欲出，挺立的粉红乳头完全弹露在微风中。因羞耻与燥热，她俯身靠在窗边长桌上，单手撩开短裙拨开蕾丝内裤边缘轻揉敏感花瓣，栗色长发散乱垂落，侧脸娇红如霞。",
-    "location": "22层湖畔木屋窗前温润原木长桌",
-    "action": "双手稳撑在洒满午后阳光的原木长桌边缘微微前倾，侧首回望窗外湖面柔光羞涩浅笑",
+    "location": "22层湖畔木屋窗前原木长桌",
+    "action": "一手伸到背后拉扯卡死拉链致胸部溢出挺立乳头，俯身木桌撩裙拨开内裤轻抚花瓣，羞涩潮红喘息",
     "timeOfDay": "午后阳光",
     "lighting": "穿透木屋窗帘的温暖金色阳光在雪白肌肤上勾勒出透亮高光",
-    "camera": "竖幅低机位斜侧构图，浅景深虚化木窗与湖景，金黄阳光与温润木纹形成层次",
+    "camera": "revealing three-quarter side slightly high cabin angle catching her bent over sunlit desk wrestling jammed rear tunic zipper, cowboy shot",
     "mood": "更衣事故、羞耻悸动",
     "sceneTags": [
       "nsfw",
@@ -33,42 +33,34 @@
       "three_quarter_view",
       "depth_of_field"
     ],
-    "promptProse": "She leans gently forward across a broad honeyed oak cabin table, bracing both palms solidly upon the smooth wooden surface while turning her softly blushing face aside toward the bright lake breeze outside. Overhead, warm pine ceiling beams frame open wooden casement panes drenched in crisp golden afternoon sun. At the bottom-left floor corner, a smooth pale ceramic mug casts quiet long diagonal afternoon shadows. At the bottom-right corner, a simple woven table mat anchors calm warm sunlight near the table edge. Bright sunlit oak warmth balances cool pale forest reflections outside in vertical candid framing with shallow depth of field.",
+    "promptProse": "Caught from a revealing slightly high three-quarter side perspective beside the sunlit lake window, Asuna leans across the cabin table struggling with a stuck rear zipper on her parted Knights of the Blood tunic while her other hand slips her panties aside. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwProse": "",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "cabin",
+      "table",
+      "white tunic",
+      "stuck zipper",
+      "open clothes",
+      "topless",
+      "skirt lift",
+      "panties aside",
+      "red cross",
+      "red pleated skirt",
+      "white thighhighs",
       "leaning forward",
-      "oak table",
-      "shy smile",
-      "soft blush",
-      "looking away",
-      "log cabin",
-      "pine beams",
-      "casement window",
-      "ceramic mug",
-      "woven mat",
-      "golden sunlight",
-      "forest shade",
-      "afternoon calm",
-      "warm grain",
-      "peaceful interior",
-      "tender expression",
-      "candid portrait",
+      "zipper pull",
+      "window light",
+      "from side",
+      "slightly high angle",
+      "three-quarter view",
+      "cowboy shot",
+      "depth of field",
       "shallow depth of field",
-      "cinematic lighting",
-      "soft bokeh",
-      "natural textures",
-      "bright warmth",
-      "vertical composition",
-      "photo background",
       "blurred background",
-      "high detail",
-      "quiet afternoon",
-      "clean lighting"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -79,41 +71,14 @@
       "h_cg"
     ],
     "nsfwTokens": [],
-    "animaCaption": "She leans gracefully forward over a wide sunlit oak cabin desk, supporting both hands firmly on the smooth plank surface while turning her flushed face softly aside with a shy warm smile. High above, exposed pine roof beams frame bright casement windows glowing with afternoon light. A ceramic mug rests along the bottom-left corner opposite a textured woven table mat at the bottom-right. Golden sunlight balances soft pale green forest shade in vertical candid framing with shallow depth of field.",
+    "animaCaption": "Caught from a revealing slightly high three-quarter side angle inside the sunlit lakeside cabin, Asuna bends over the wooden table reaching back for her jammed white tunic zipper topless while her other hand draws panties aside beneath her lifted red pleated skirt and white thigh-highs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "exposed warm pine ceiling beam",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "smooth pale ceramic teacup",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "textured woven table mat",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

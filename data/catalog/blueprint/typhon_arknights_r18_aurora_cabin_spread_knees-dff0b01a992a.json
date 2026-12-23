@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_r18_aurora_cabin_spread_knees",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 705,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "typhon_arknights_r18_aurora_cabin_spread_knees",
     "characterId": "typhon_arknights",
-    "title": "提丰 · 极光木屋的雪夜天窗",
-    "description": "北境木质观测小屋外极光流动，她仰卧在厚实软毯与圆木床榻间，抬眸静望倾斜天窗上的幽绿天幕。",
+    "title": "提丰 · 极光木屋曲膝含羞",
+    "description": "极光倾泻的木屋窗前仰卧，修长双腿大开曲膝，纯天然娇躯在幽绿极光与火光交映下春水初泛，粉紫眼眸凝望满是依恋。",
     "category": "成人",
-    "location": "北境雪山观测木屋，倾斜玻璃天窗、粗犷原木梁与铸铁火炉",
-    "action": "安静仰卧在铺满软毯的木屋矮榻上，双手轻交叠在身侧，视线仰望玻璃天窗外缓缓流动的极光带。",
-    "mood": "梦幻、宁静、苍茫、温暖",
-    "lighting": "天窗透入的幽绿极光辉光与木屋角落壁炉的暖橙火光交织映照",
+    "location": "北境观测木屋极光天窗下",
+    "action": "极光倾泻的木屋窗前仰卧，修长双腿大开曲膝，纯天然娇躯在幽绿极光与火光交映下春水初泛",
+    "mood": "动情依恋",
+    "lighting": "天窗极光绿芒与室内暖融炉火",
     "timeOfDay": "夜晚",
-    "camera": "竖构图略高斜侧俯拍，深邃极光天窗与温暖木屋对比鲜明",
+    "camera": "high angle, raised knees and skylight visible",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "log_cabin",
       "skylight",
@@ -28,38 +28,26 @@
       "blush"
     ],
     "promptTokens": [
+      "adult",
       "1girl",
       "solo",
-      "lying on back",
-      "daybed lounge",
-      "hands loosely folded",
-      "looking up",
-      "calm awe gaze",
-      "aurora viewing cabin",
-      "slanted glass skylight",
-      "emerald aurora lights",
-      "cyan sky ribbons",
-      "starry arctic sky",
-      "dark cedar beams",
-      "cast iron stove",
-      "frosted window edge",
-      "patterned wool throw",
-      "rough pine floorboards",
-      "celestial green glow",
-      "warm amber stove",
-      "quiet mountain shelter",
-      "vertical composition",
-      "slightly elevated angle",
-      "candid framing",
+      "nude",
+      "on back",
+      "knees up",
+      "spread legs",
+      "bunk bed",
+      "skylight",
+      "aurora",
+      "cabin",
+      "looking at viewer",
+      "green light",
+      "firelight",
+      "from above",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft starlight bokeh",
-      "serene winter night",
-      "cozy contrast",
-      "natural wonder"
+      "photo background"
     ],
-    "promptProse": "She rests peacefully on her back across the low cabin daybed layered with soft wool blankets, folding her hands gently near her side while gazing upward in quiet awe at shimmering aurora ribbons gliding across the sloped glass skylight. Overhead, slanted dark cedar window beams frame luminous emerald and cyan curtains rippling silently across a starry arctic night sky. Along the flanks, frosted glass panes catch faint green shimmer beside a dark cast-iron wood stove glowing softly orange inside. Down across the lower corners, folded patterned wool throws pile snugly beside warm rough-sawn pine floorboards illuminated faintly from below. Cool celestial aurora greens balance gentle warm stove glow inside the hushed mountain shelter, captured from a slightly elevated vertical candid angle with shallow depth of field.",
+    "promptProse": "Typhon lies on the wooden bunk with her knees raised and legs apart beneath the skylight, looking toward the viewer as green aurora light mingles with the cabin's warm hearth glow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "negativeTokens": [],
     "coverageTags": [],
     "adult": true,
@@ -72,41 +60,14 @@
       "pussy"
     ],
     "nsfwProse": "",
-    "animaCaption": "Lying peacefully on a blanket-lined low daybed inside a northern mountain cabin, she folds her hands calmly while gazing upward through a slanted glass skylight at drifting aurora lights. Dark timber beams frame glowing emerald and cyan ribbons across the starry sky overhead. Below, thick wool throws rest cleanly beside a glowing cast-iron stove corner and pine planks. Cool green aurora glow contrasts delicately with warm amber stove light in a slightly elevated vertical candid shot with shallow depth of field.",
+    "animaCaption": "She lies on her back and looks toward the viewer with knees raised beneath the skylight between green aurora and warm hearth light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "slanted cedar skylight framing glowing emerald aurora sky ribbons",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "folded patterned wool throw piled neatly over soft daybed",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "dark cast iron stove corner glowing warmly beside pine floor",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

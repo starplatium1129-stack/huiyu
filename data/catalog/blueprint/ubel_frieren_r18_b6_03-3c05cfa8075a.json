@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_r18_b6_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 135,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "ubel_frieren_r18_b6_03",
-    "title": "尤贝尔 · 废弃要塞石桌前的午后回眸",
+    "title": "尤贝尔 · 斩击魔法割裂黑色斗篷的走光事故",
     "category": "更衣事故",
     "characterId": "ubel_frieren",
     "description": "测试「什么都能切开的魔法」时不慎将自己的黑色紧身斗篷正面整条切开。尤贝尔一手握着法杖，另一手撑在残破的石桌上，斗篷彻底从胸前裂开滑落，饱满高耸的雪乳与毫无防护的下腹部完全暴露在废墟阳光下。她偏头戏谑冷笑——「哎呀呀……防御彻底归零了哦？眼镜仔……要不要试试看能不能杀死我？」",
-    "location": "午后斑驳阳光下的废弃要塞石室",
-    "action": "单手撑在残破石桌边缘微俯身，另一手稳稳握住法杖底座，回头带着玩味笑意望向一侧。",
+    "location": "废弃要塞更衣室·午后",
+    "action": "一手撑残破石桌俯身，另一手握法杖，裂开的裙缝垂落，回头望向身后",
     "timeOfDay": "afternoon",
     "lighting": "午后阳光从废弃要塞窗洞照入，石桌下保留较深阴影",
-    "camera": "竖幅居中构图，上方拱顶裂光与下方碎石地面呼应，浅景深虚化背景。",
+    "camera": "cowboy shot, three-quarter rear view",
     "mood": "意外失控与羞赧",
     "sceneTags": [
       "dressing_malfunction",
@@ -30,41 +30,26 @@
       "open_clothes",
       "bare_breasts"
     ],
-    "promptProse": "She leans playfully sideways against a weathered limestone table, bracing one palm firmly on the dusty stone while her other hand steadies the shaft of a resting staff, glancing back off to the left with a sly grin. High overhead, a cracked vaulted ceiling arch admits diagonal dusty shafts of crisp afternoon sunshine into the chamber. Along the lower left corner rests the carved lower end of a wooden staff propped against the heavy stone base. Lower right features scattered pale limestone chips resting calmly upon cracked stone floor tiles in cool shade. Warm golden sun shafts cut sharply across cool slate ruin shadows in vertical candid framing with a shallow depth of field.",
+    "promptProse": "Ubel braces one hand on the broken stone table and holds her staff in the other, looking back as sunlight falls through the cut seam of her dress. Afternoon light enters through the ruined window opening, leaving the space beneath the stone table in shadow. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning",
-      "stone table",
+      "torn black dress",
+      "staff",
+      "bent over",
+      "looking back",
+      "ruins",
+      "sunlight",
+      "topless",
+      "bottomless",
+      "cowboy shot",
       "hand on table",
       "holding staff",
-      "looking back",
-      "sly smile",
-      "looking away",
-      "off-camera gaze",
-      "afternoon",
-      "fortress ruin",
-      "stone arch",
-      "sun shafts",
-      "dust motes",
-      "wooden staff",
-      "limestone rubble",
-      "cracked floor",
-      "abandoned",
-      "warm sunbeams",
-      "cool slate shadow",
-      "warm cool contrast",
-      "moody",
-      "playful",
-      "candid",
+      "afternoon light",
       "shallow depth of field",
-      "depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -77,41 +62,14 @@
       "dressing_malfunction",
       "special_nsfw"
     ],
-    "animaCaption": "She leans comfortably against a cracked stone table inside an abandoned afternoon fortress room, resting one palm on the rough surface while steadying her staff with the other hand and looking back with a sly smile. Sun shafts pierce a broken stone arch high overhead. Below on the left sits the carved base of a wooden staff beside pale limestone rubble across cool shadowed flagstones on the right. Crisp afternoon gold contrasts against deep slate shadows. Vertical candid framing with shallow depth of field and blurred background.",
+    "animaCaption": "One hand braces on the stone table while the other holds her staff. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "cracked stone ceiling arch letting down dusty sun shafts",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "weathered wooden staff leaning safely against the side",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "scattered pale limestone rubble resting on floor tiles",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

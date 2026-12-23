@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_r18_cabin_hearth",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 988,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "安静倚坐在铺有厚垫的宽大木窗台上，单手轻托下颌，视线越过窗棂望向晨林",
+    "action": "木屋阳光窗台边解衣倚坐回眸凝视",
     "adult": true,
     "adultArtistHint": "@jazz_jack",
     "animaStyleHint": "r18_elegant_boudoir",
-    "camera": "略斜平视广角取景，以窗前热茶与原木梁柱构成自然田园景深",
+    "camera": "cowboy shot, three-quarter view, seated at the cabin window",
     "category": "成人",
     "characterId": "mikasa_ackerman",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "清晨阳光穿透松林洒入木屋窗台，她斜倚在铺着软垫的宽大木窗台边，偏头望向窗外染上金光的层叠林海。",
+    "description": "宁静木屋的晨光窗台旁，三笠红色围巾松散地挂在颈间，薄衫已褪下，瓷白平坦的小腹、优美纤细的腰线与挺拔饱满的胸型在充沛阳光下极具美感，眼眸流淌着独属于你的温柔。",
     "id": "mikasa_ackerman_r18_cabin_hearth",
     "kreaStyleHint": "",
-    "lighting": "金色朝阳斜切原木墙板与地板，在林间薄雾与窗边水雾间勾出柔和光柱",
-    "location": "阳光洒满窗台的晨光森林木屋",
-    "mood": "澄澈、温暖、远离喧嚣的林间晨光独处感",
+    "lighting": "morning window light as the key, low hearth glow as warm cabin fill",
+    "location": "晨光木屋",
+    "mood": "深情依恋",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -29,39 +29,25 @@
       "pussy"
     ],
     "outfitId": "scarf_boots_only",
-    "promptProse": "She leans softly against the paneled frame of a wide cushioned wooden window seat, resting her hand beneath her chin while gazing out toward the sunlit pine forest. A rustic timber table occupies the foreground left carrying a steaming enameled mug, a small ceramic saucer, and a hand-carved wooden spoon. A folded linen cloth rests on the bench corner beside a pair of pinecones, a closed field notebook, and dried twigs inside a plain clay jug. Wide paned windows dominate the center and left overlooking morning mist weaving between tall evergreens, on the right a cast-iron stove stands cooled by a stacked log rack, and raw cedar walls fill the background. Golden sunrise beams pierce cool forest shadows as light steam curls from the mug, captured in a slightly angled candid wide shot with soft depth of field.",
+    "promptProse": "Mikasa sits at the cabin window, red scarf loose at her neck, looking toward the viewer. Morning sunlight shapes her profile; low hearth glow fills the shaded room. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "leaning on window seat",
-      "looking out window",
-      "off-camera gaze",
-      "wooden cabin",
-      "cushioned bench",
-      "pine forest",
-      "morning mist",
-      "rustic timber table",
-      "enameled mug",
-      "steam wisps",
-      "wooden spoon",
-      "ceramic saucer",
-      "folded linen cloth",
-      "pinecones",
-      "field notebook",
-      "clay jug",
-      "dried twigs",
-      "cast-iron stove",
-      "stacked firewood",
-      "cedar walls",
-      "golden sunrise beams",
-      "cool cabin shadow",
-      "tranquil woods",
-      "angled framing",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "natural light",
+      "1girl",
+      "solo",
+      "nude",
+      "red scarf",
+      "black boots",
+      "sitting",
+      "window sill",
+      "cabin",
+      "morning light",
+      "firelight",
+      "looking at viewer",
+      "hearth glow",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cabin",
@@ -75,42 +61,15 @@
       "daylight"
     ],
     "timeOfDay": "清晨",
-    "title": "森林木屋的晨光窗台",
-    "animaCaption": "She leans against the wooden frame of a wide cushioned window seat, resting her chin lightly while gazing out at the sunlit pine forest. A rustic timber table carries a steaming enameled mug, a ceramic saucer, and a carved wooden spoon in the foreground. A folded linen cloth, two pinecones, a closed notebook, and dried twigs in a clay jug sit quietly nearby. Tall windows reveal misty evergreens across the left and back, while a cast-iron stove and stacked logs anchor the right cedar wall. Warm golden sunbeams contrast with cool cabin shadows as gentle steam rises, shot in a candid angled wide view.",
+    "title": "三笠 · 森林木屋阳光窗台红围巾",
+    "animaCaption": "Morning light shapes her profile beside the low cabin hearth. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.22,
-      0.34,
-      0.86,
-      0.68
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "a rustic table holding a steaming enameled mug",
-        "bbox": [
-          0.61,
-          0.01,
-          0.97,
-          0.32
-        ]
-      },
-      {
-        "caption": "wide paned windows looking out onto a misty sunlit pine forest",
-        "bbox": [
-          0.01,
-          0.03,
-          0.2,
-          0.97
-        ]
-      },
-      {
-        "caption": "a cast-iron stove beside the right cedar wall",
-        "bbox": [
-          0.61,
-          0.7,
-          0.97,
-          0.99
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

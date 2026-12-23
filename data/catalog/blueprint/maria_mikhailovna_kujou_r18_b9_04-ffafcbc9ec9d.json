@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_r18_b9_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 807,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "斜倚蓬松厚被环抱靠枕休憩，目光温柔侧望霜花窗格。",
+    "action": "仰卧厚被抱枕自抚，巨乳挤压深沟，双腿轻分爱液湿透床单，柔情高潮",
     "adult": true,
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖屏略高斜侧抓拍，呈现柔软床铺与冰霜窗景冷暖对比，浅景深。",
+    "camera": "intimate vertical medium shot",
     "category": "私密自持",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
@@ -17,50 +17,34 @@
       "self_control",
       "special_nsfw"
     ],
-    "description": "窗外雪花飞舞的冬夜卧房里，她舒展地斜倚在蓬松厚实的白色羽绒被与软枕间，双臂环抱着柔软靠枕，目光温柔望向被霜花映亮的窗格。",
+    "description": "在温暖厚重的羽绒被深处。玛夏浑身赤裸躺在床上，将枕头紧紧搂在丰满的双峰之间。指尖在湿热甘甜的爱液深处轻柔揉按，浅棕卷发如云雾散开，嘴唇溢出包容一切的深情喘息——「哪怕艾莉也喜欢你……玛夏姐姐也绝对不会退让的哦……因为政近君……是我最宝贝的人……」",
     "id": "maria_mikhailovna_kujou_r18_b9_04",
     "kreaStyleHint": "",
-    "lighting": "床头暖金台灯与壁挂串灯照亮厚实软被，窗外漫出幽冷雪夜蓝光",
-    "location": "窗外暴风雪漫天的温暖冬夜公寓卧房",
-    "mood": "柔软、温暖、充满被冬夜包裹的安全感",
+    "lighting": "warm_cinematic_lighting",
+    "location": "玛夏公寓卧房·暴风雪夜",
+    "mood": "独处沉沦与情绪释放",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [],
     "outfitId": "nsfw_boudoir",
-    "promptProse": "She reclines against a lofty stack of pale linen cushions, looping both arms around a fluffy bolster pillow while turning her gaze peacefully toward frost-rimmed window glass off to the side. High above, tall dark window panes patterned with delicate silver ice crystals overlook swirling blizzard snow beneath pale streetlamps. Across the lower left edge, heavily tufted white down duvet folds billow warmly around soft braided knit edges. At the lower right corner, a low wooden nightstand supports a dim amber reading lamp casting tranquil golden light. Warm bedside illumination contrasts sharply against icy sapphire storm light in a vertical candid angle with gentle shallow depth of field.",
+    "promptProse": "Adult Masha holds a pillow against her chest and touches herself beneath the down comforter while a blizzard rages outside. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "shallow depth of field",
-      "winter bedroom",
-      "blizzard night",
-      "frosted window",
-      "ice crystals",
-      "swirling snow",
-      "white duvet",
-      "linen cushions",
-      "bolster pillow",
-      "wooden nightstand",
-      "bedside lamp",
-      "amber light",
-      "sapphire storm",
-      "reclining posture",
+      "nude",
+      "masturbation",
+      "on back",
+      "spread legs",
+      "pillow",
+      "under covers",
+      "bed",
+      "blizzard",
       "hugging pillow",
-      "side glance",
-      "candid framing",
-      "cozy shelter",
-      "warm contrast",
-      "soft bedding",
-      "quiet solitude",
-      "gentle bokeh",
-      "dim interior",
-      "winter evening",
-      "calm mood",
-      "frost pattern",
-      "snug refuge"
+      "warm lighting",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "self_control",
@@ -76,42 +60,15 @@
       "pink_nipples"
     ],
     "timeOfDay": "night",
-    "title": "暴雪夜羽绒被畔的温暖独处",
-    "animaCaption": "Nestled back into thick pale pillows, she hugs a soft bolster cushion while looking quietly toward the frosted window. Dark glass panes above shimmer with intricate ice crystals against swirling blizzard snow outside. Fluffy pleated duvet layers curve softly along the lower left side of the mattress. A compact bedside lamp radiates cozy golden light from the lower right wooden table. Warm interior tones offset the chilly blue winter storm in a peaceful vertical shot.",
+    "title": "玛夏 · 冬日厚羽绒被下的深情母性独奏",
+    "animaCaption": "Lying on her back with her legs parted, one arm holds the pillow against her chest while her other hand stays beneath the down comforter. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall bedroom window glass etched with delicate silver frost crystals",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "fluffy pleated white down duvet draped along mattress edge",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low wooden nightstand glowing with warm amber bedside lamp",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

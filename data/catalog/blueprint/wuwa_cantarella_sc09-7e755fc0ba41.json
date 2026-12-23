@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "wuwa_cantarella_sc09",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3409,
   "createdAt": "2026-11-18T03:37:51.689363900+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
-    "action": "跪坐在铺满海蓝与浅紫软毯的圆榻边缘，指尖轻拨矮几上垂落的天然珍珠串链，低眉凝视珠面反射的微光",
+    "action": "跪坐丝绸床榻敞开薄纱外袍，指尖轻拨胸前珍珠链",
     "adult": true,
-    "animaCaption": "She kneels calmly beside the rounded rim of a serene sea-blue draped bed, brushing fingertips softly along gleaming pearl strands arranged on a low wooden tray while looking peacefully downward. Sheer layered ocean-blue canopies hang lightly across quiet shadows overhead. Soft lavender folds and lustrous white pearls frame both bottom corners cleanly. Cool deep marine blues balance delicate warm pearl reflections in a dreamy vertical composition featuring softly blurred canopy depth. Muted ambient sheen ripples gently across smooth layered bedroom fabrics.",
-    "camera": "vertical dreamy oceanic chamber angle framing layered blue-violet drapes and lustrous pearl strands",
+    "animaCaption": "Kneeling on purple silk sheets with her sheer organza veil falling open off her shoulders, she trails one hand along the pearl body chains draped across her bare breasts with a flushed, intoxicating gaze. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "camera": "中景，平视",
     "category": "深层欢愉",
     "characterId": "cantarella_wuwa",
     "compositionIntent": "single",
     "coverageTags": [
       "solo_nsfw"
     ],
-    "description": "幽谧的深海风格寝殿中，透亮的琉璃吊灯与珠帘散落柔和紫蓝光晕，贝壳纹样的银盘与玻璃香瓶静静陈列。",
+    "description": "深夜寝殿的深紫丝绸床榻上，海月薄纱外袍完全敞开滑落肘弯，发光珍珠身体链垂落在丰盈雪白的双乳之间，坎特蕾拉媚眼如丝。",
     "id": "wuwa_cantarella_sc09",
-    "lighting": "水波般的冷紫蓝环境光与床头暖白珠光灯交织出梦幻层次",
-    "location": "翡萨烈深海主题丝绸寝殿",
+    "lighting": "香薰炉幽紫微光与床头暖烛勾勒丰腴曲线",
+    "location": "翡萨烈深海丝绸寝殿",
     "mature": true,
-    "mood": "华丽、幽静、带着深海般的优雅与神秘",
+    "mood": "蛊惑沉溺",
     "negativeTokens": [
       "censored",
       "mosaic"
@@ -34,40 +34,34 @@
       "spread legs"
     ],
     "outfitId": "open_jellyfish_veil_r18",
-    "promptProse": "She kneels serenely along the soft edge of a circular bed draped in ocean-blue and pale lavender blankets, lightly brushing fingertips over gleaming natural pearl strands resting on a low side tray while looking peacefully downward. High above, sheer translucent blue canopy curtains sway lightly across dim oceanic shadows. Along the bottom left, smooth folded lavender blankets catch delicate cool indigo reflections across soft creases. To the lower right, clustered lustrous white pearls shimmer gently against dark lacquered wood grain. Cool deep sea blues offset subtle iridescent ivory pearl sheen in a tranquil vertical candid angle with soft shallow depth of field.",
+    "promptProse": "Kneeling amid deep violet silk sheets, Cantarella lets her iridescent jellyfish veil fall open off her shoulders, leaving her full bare breasts adorned only by shimmering pearl body chains. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
+      "very long hair",
+      "wavy hair",
+      "mole under eye",
+      "large breasts",
+      "open robe",
+      "sheer veil",
+      "body chain",
+      "pearl jewelry",
+      "nude",
+      "bare breasts",
+      "nipples",
       "kneeling",
-      "looking down",
-      "touching pearls",
-      "pearl strand",
-      "circular bed",
-      "sea blue drapes",
-      "sheer canopy",
-      "lavender blanket",
-      "lacquered tray",
-      "iridescent sheen",
-      "deep marine blue",
-      "cool indigo light",
-      "soft ivory highlight",
-      "quiet chamber",
-      "oceanic theme",
-      "dreamy mood",
-      "peaceful stillness",
-      "vertical composition",
-      "candid angle",
+      "bed",
+      "purple silk sheets",
+      "hand on chest",
+      "heavy blush",
+      "parted lips",
+      "looking at viewer",
+      "candlelight",
+      "dim purple light",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft focus",
-      "calm expression",
-      "layered fabrics",
-      "refined elegance",
-      "serene night",
-      "soft shadows"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R18",
     "sceneTags": [
       "nude",
@@ -85,41 +79,13 @@
       "medium shot"
     ],
     "timeOfDay": "深夜",
-    "title": "坎特蕾拉 · 深海丝寝的珍珠与紫影",
+    "title": "坎特蕾拉 · 深海丝绸寝殿敞开海月紫纱与珍珠身体链",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "layered sheer sea-blue canopy drapes drifting lightly above dark rafters",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "soft lavender woven throw blanket layered cleanly across circular bed",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low dark bedside tray holding lustrous white natural pearl strands",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

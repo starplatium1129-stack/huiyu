@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "platinum_morning_sunlight_stretch",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 3106,
   "createdAt": "2026-11-08T12:40:12.822104+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "platinum_morning_sunlight_stretch",
     "characterId": "platinum_arknights",
     "outfitId": "morning_boyfriend_shirt",
-    "title": "白金 · 晨光微醺的飘窗",
+    "title": "白金 · 晨光微醺的落地窗前",
     "category": "闺房温存",
-    "description": "清晨日出的主卧飘窗旁，落地白纱被微风轻轻托起，她慵懒屈膝坐在铺着软垫的窗台边，双手向上轻展伸腰，侧眸望向窗外初升晨曦。",
-    "location": "主卧宽大飘窗与半透明落地白纱窗帘前，木地板洒落斜照金光",
-    "action": "屈膝坐在飘窗软垫上，双臂高举舒展懒腰，微微侧首望向窗外明亮的晨光",
+    "description": "【主卧落地窗前·清晨】初升的薄暖朝阳透过白纱帘洒在厚地毯上。白金微仰着头舒展着纤细双臂伸懒腰，宽大的白衬衫领口自然滑落半边，银白长发如瀑散落，带着初醒时慵懒迷蒙的轻吟。",
+    "location": "主卧飘窗与落地白纱前",
+    "action": "高举双臂舒展懒腰轻微回眸",
     "timeOfDay": "清晨日出",
-    "lighting": "金色朝阳穿透白纱形成明亮逆光与柔和室内阴影层次",
-    "camera": "略微侧仰的宽幅自然光构图，保留飘窗与室内空气感",
-    "mood": "慵懒、清新、明亮温暖",
+    "lighting": "逆光白纱透射的柔金晨雾光晕",
+    "camera": "eye level, medium shot",
+    "mood": "慵懒亲昵",
     "sceneTags": [
       "stretching",
       "standing",
@@ -27,41 +27,30 @@
       "off shoulder",
       "intimate"
     ],
-    "promptProse": "She sits cross-legged on the cushioned bay window seat beside fluttering sheer white curtains, looking away toward the sunrise outside while lifting both arms in a slow morning stretch. A ceramic teacup on a cork coaster, an open hardcover book, and a crumpled soft blanket rest nearby along the wide oak sill. Subtle everyday touches include a small potted fern, a coiled phone charger cable, and a pair of glass reading frames set on the side table. Along the left side, textured cream plaster walls hold a minimalist framed botanical print, while the right opens through tall glass panes toward sunlit treetops and pastel morning clouds. Warm golden sunbeams stream across drifting dust motes and billowing curtain folds, captured in a candid three-quarter wide shot with soft natural depth of field.",
-    "animaCaption": "She sits cross-legged on the cushioned bay window seat by sheer curtains, looking outside toward sunrise while stretching both arms upward. A ceramic teacup, open book, and soft blanket rest along the wide oak sill. A potted fern, charger cable, and reading frames sit on the nearby side table. Cream plaster walls hold a botanical print on the left while sunlit treetops appear beyond the right glass. Golden morning beams sweep billowing fabric in a candid three-quarter wide shot.",
+    "promptProse": "Standing beside floor-to-ceiling sheer curtains in a tranquil sunlit bedroom at dawn, Platinum raises both arms in a languid stretch and looks back with drowsy affection and a soft blush. Her oversized unbuttoned white shirt slips off one shoulder over her bare legs as golden morning sunbeams rim her white hair. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
+    "animaCaption": "Standing before fluttering white sheer curtains with both arms raised in a sleepy morning stretch, she glances back with a faint blush as her oversized white shirt slips off one shoulder. Golden sunrise backlighting outlines her hair and sheer silhouettes through the fabric. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "sitting cross-legged",
-      "stretching arms",
-      "looking out window",
-      "off-camera gaze",
-      "bay window seat",
-      "sheer white curtains",
-      "billowing fabric",
-      "soft blanket",
-      "ceramic teacup",
-      "cork coaster",
-      "open hardcover book",
-      "oak window sill",
-      "potted fern",
-      "charger cable",
-      "reading frames",
-      "side table",
-      "cream plaster wall",
-      "botanical wall print",
-      "tall glass panes",
-      "sunlit treetops",
-      "golden morning sunbeams",
-      "soft indoor shadows",
-      "floating dust motes",
-      "photo background",
-      "modern bedroom interior",
-      "slightly low angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field"
+      "standing",
+      "stretching",
+      "arms up",
+      "looking back",
+      "sleepy",
+      "blush",
+      "messy hair",
+      "bedroom",
+      "sheer curtains",
+      "window",
+      "morning",
+      "backlighting",
+      "sunbeams",
+      "eye level",
+      "medium shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R18",
     "coverageTags": [
@@ -80,39 +69,11 @@
     ],
     "nsfwProse": "She wears only an oversized unbuttoned crisp white dress shirt slipping off one shoulder to reveal her collarbone and bare legs.",
     "mossCharacterBox": [
-      0.14,
-      0.34,
-      0.88,
-      0.64
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "open book",
-        "bbox": [
-          0.51,
-          0.66,
-          0.97,
-          0.99
-        ]
-      },
-      {
-        "caption": "billowing sheer white curtains in sunlight",
-        "bbox": [
-          0.03,
-          0.66,
-          0.49,
-          0.99
-        ]
-      },
-      {
-        "caption": "framed botanical print on plaster wall",
-        "bbox": [
-          0.03,
-          0.01,
-          0.49,
-          0.32
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

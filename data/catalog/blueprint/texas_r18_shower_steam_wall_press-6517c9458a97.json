@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "texas_r18_shower_steam_wall_press",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 669,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "坐在低矮浴室木凳上轻靠湿润玻璃隔断，侧首望向弥漫水雾的墙面",
+    "action": "独自靠住淋浴湿墙，一脚踩低凳，一手撑墙、一手随水流在腿间自抚，湿衬衫敞开",
     "adult": true,
     "adultArtistHint": "@urakata",
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "略微抬高的四分之三角度广角构图，隔着朦胧水汽自然取景",
+    "camera": "from side, full body",
     "category": "浴室缠绵",
     "characterId": "texas_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "夜晚的现代浴室水汽氤氲，她背倚着挂满水珠的磨砂玻璃隔断，微微坐在低矮木凳边缘，偏头避开温热蒸汽，目光落在朦胧的瓷砖水痕上。",
+    "description": "成年德克萨斯独自在私人淋浴间靠住湿墙，一脚踩上低凳。湿白色府绸衬衫半透明敞开，她一手撑墙、一手循水流探向腿间，黑色狼尾在身后避开双腿，琥珀眼睛于雾气里保持克制。",
     "id": "texas_r18_shower_steam_wall_press",
     "kreaStyleHint": "",
-    "lighting": "顶置暖白嵌入式灯具穿过浓厚蒸汽，在湿润瓷砖与水珠间晕出柔和光环",
-    "location": "水汽缭绕的现代磨砂玻璃浴室",
-    "mood": "私密、安静、温热氤氲",
+    "lighting": "顶灯柔光穿过磨砂隔扇和水雾，深色石板与低凳上的水滴反光",
+    "location": "现代豪华浴室磨砂玻璃淋浴房",
+    "mood": "炽热缠绵",
     "negativeTokens": [
       "kneeling"
     ],
@@ -33,37 +33,29 @@
       "masturbation"
     ],
     "outfitId": "white_shirt",
-    "promptProse": "She sits resting on a low teak bathroom bench with one shoulder leaning lightly against a frosted wet glass partition, looking down to the side as warm water trickles softly across the slate tile behind her. A sleek chrome rainfall fixture glistens above a recessed stone niche holding amber glass soap bottles and a damp natural sea sponge. Stray water droplets, misty streaks along the frosted pane, and a folded linen cloth rest near the dry outer threshold. Dark textured slate walls dominate the left enclosure while glowing warm vanity mirrors fade faintly behind swirling steam to the right. Soft overhead tungsten light diffuses through rising vapor in a slightly elevated three-quarter candid wide shot with dreamy depth of field.",
+    "promptProse": "A side-on view through the open edge of a frosted shower partition keeps the stone floor and the low teak stool in frame. Texas braces one hand against the tile and touches herself with the other, one foot on a low shower bench; her tail stays behind her, clear of both legs. The wet white poplin shirt falls open in heavy folds, its hidden button placket catching the drops under the ceiling light. A dull reflection runs along the dark slate beneath her planted foot. The chrome shower head and the frosted glass give the room a clear edge through the steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "sitting on bench",
-      "leaning on glass",
-      "looking to the side",
+      "standing",
+      "leg up",
+      "hand on wall",
+      "white shirt",
+      "wet clothes",
+      "wet hair",
+      "shower",
+      "stool",
+      "steam",
       "frosted glass",
-      "bathroom interior",
-      "slate tile",
-      "warm water",
-      "rising steam",
-      "teak bench",
-      "chrome fixture",
-      "stone niche",
-      "amber bottles",
-      "sea sponge",
-      "folded linen cloth",
-      "water droplets",
-      "misty streaks",
-      "glowing mirror",
-      "recessed lighting",
-      "warm tungsten",
-      "soft diffusion",
-      "serene mood",
-      "slightly elevated angle",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
+      "indoors",
+      "night",
+      "soft lighting",
+      "ceiling light",
+      "from side",
+      "full body",
+      "shallow depth of field",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "bathroom",
@@ -76,42 +68,25 @@
       "leg up"
     ],
     "timeOfDay": "夜晚",
-    "title": "德克萨斯 · 浴室水汽中的静谧时刻",
-    "animaCaption": "She sits on a low teak bench leaning gently against frosted wet glass, looking down aside as warm water beads down slate tiles. A chrome fixture sits above a stone niche holding amber soap bottles and a sea sponge. Water droplets, misty streaks, and a folded linen cloth dot the threshold. Dark slate walls line the left, while a glowing mirror fades behind steam on the right. Warm overhead light diffuses through rising vapor in a slightly elevated three-quarter candid wide shot.",
+    "title": "德克萨斯 · 浴室水汽中的炽热贴合",
+    "animaCaption": "Bracing one hand on the wet shower wall with a foot propped on a low stool, she leaves her soaked white shirt open over bare breasts while touching between her thighs. Soft ceiling light filters through dense steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.14,
-      0.28,
-      0.89,
-      0.62
+      0.06,
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "a recessed stone niche holding amber glass soap bottles",
-        "bbox": [
-          0.03,
-          0.64,
-          0.49,
-          0.99
-        ]
-      },
-      {
-        "caption": "a folded linen cloth resting neatly near the dry outer threshold",
-        "bbox": [
-          0.51,
-          0.01,
-          0.97,
-          0.26
-        ]
-      },
-      {
         "caption": "a glowing vanity mirror softened behind swirling warm steam",
         "bbox": [
-          0.51,
-          0.64,
-          0.97,
-          0.99
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

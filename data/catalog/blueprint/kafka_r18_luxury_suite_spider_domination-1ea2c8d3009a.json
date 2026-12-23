@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "kafka_r18_luxury_suite_spider_domination",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1042,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "kafka_r18_luxury_suite_spider_domination",
-    "title": "卡芙卡 · 奢华套房的紫绒夜语",
+    "title": "卡芙卡 · 奢华套房的蛛网支配",
     "category": "魅惑支配",
     "characterId": "kafka",
-    "description": "深夜高空奢华套房灯影迷离，她斜倚在深紫丝绒躺椅上轻搭椅背，悠然侧眸望向窗外绚烂霓虹。",
-    "location": "奢华套房内紧邻落地窗的深紫丝绒躺椅",
-    "action": "斜倚在深紫丝绒躺椅上，一手轻搭雕刻椅背，一手轻摇高脚杯，从容侧首望向落地窗外的夜色霓虹",
+    "description": "成年卡芙卡独自跨坐紫色绒榻，一手抓靠背、一手在腿间指交，幽紫蛛丝只环绕她自己的腰臀。",
+    "location": "匹诺康尼奢华套房的紫色丝绒躺椅",
+    "action": "独自跨坐绒榻，一手抓靠背、一手指交自抚",
     "timeOfDay": "深夜",
-    "lighting": "暖琥珀色壁灯与窗外洋红、靛蓝霓虹辉光交错，映出丝绒细腻光泽与深邃层次",
-    "camera": "略低斜侧广角抓拍，利用前景酒杯高脚反光与远方高楼霓虹营造电影感",
-    "mood": "优雅、从容、电影感十足",
+    "lighting": "匹诺康尼奢华套房暗金壁灯与晶莹酒杯反光",
+    "camera": "low angle, cowboy shot",
+    "mood": "女王支配",
     "sceneTags": [
       "luxury_suite",
       "velvet_chaise",
@@ -25,38 +25,28 @@
       "straddling",
       "solo"
     ],
-    "promptProse": "She reclines effortlessly across an opulent deep purple velvet lounge chair inside a high-rise suite, resting one hand along the curved tufted backrest while lightly holding a stemmed glass and gazing sideways toward the distant neon skyline. Dark lacquered marble side tables, glowing brass floor lamps, and plush plum cushions anchor the sophisticated midnight interior. A half-empty crystal decanter, a resting brass bookmark, and a neat vinyl record cover sit casually near the edge of the low table. Tall panoramic windows flood the left wall with magenta and sapphire city glow, shadowed geometric paneling lines the right, and a grand framed abstract painting recedes quietly into the background. Warm amber sconce reflections contrast boldly with cool neon twilight outside as fine dust floats slowly through the light beams, framed in a slightly low three-quarter candid wide shot with cinematic depth of field.",
+    "promptProse": "Completely nude in a dim luxury penthouse suite at night, Kafka straddles a deep purple velvet chaise with glowing violet spectral threads looping loosely around her waist and hips. She grips the velvet backrest firmly with one hand while slipping the fingers of her other hand between her parted thighs to masturbate, watching the viewer with a commanding, breathless smile. Faint bedside candlelight and purple ambient suite light trace her curves against the distant city skyline. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "reclining in lounge chair",
-      "arm on backrest",
-      "holding stemmed glass",
-      "looking sideways",
-      "purple velvet chair",
-      "tufted backrest",
-      "dark marble table",
-      "brass floor lamp",
-      "plum cushions",
-      "crystal decanter",
-      "brass bookmark",
-      "vinyl record cover",
-      "panoramic window",
-      "neon city skyline",
-      "magenta city glow",
-      "sapphire night lights",
-      "geometric wall panel",
-      "framed abstract art",
-      "luxury high-rise suite",
-      "amber sconce light",
-      "warm and cool contrast",
-      "floating dust",
-      "low-angle view",
-      "three-quarter view",
-      "candid wide shot",
-      "depth of field",
-      "cinematic noir mood"
+      "straddling",
+      "couch",
+      "velvet",
+      "glowing threads",
+      "seductive smile",
+      "blush",
+      "looking at viewer",
+      "luxury room",
+      "window",
+      "city lights",
+      "candlelight",
+      "night",
+      "from below",
+      "cowboy shot",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -76,40 +66,22 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She lounges gracefully in a deep purple velvet chair, resting one arm on the backrest while holding a stemmed glass and looking away toward glowing city lights. A dark marble table, brass floor lamps, and plum velvet cushions define the upscale suite interior. A crystal decanter, a brass bookmark, and a vinyl record cover rest casually near the table edge. Panoramic windows glow magenta and blue on the left, geometric paneling spans the right, and abstract art hangs behind. Amber sconce light contrasts vividly against neon twilight glow, captured in a low three-quarter candid wide shot.",
+    "animaCaption": "Completely nude astride the purple velvet chaise with glowing violet threads looping around her hips, Kafka grips the backrest with one hand and fingers herself between her legs with the other. Dim purple suite light and warm candlelight catch her commanding, flushed smile. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.15,
-      0.3,
-      0.87,
-      0.7
+      0.06,
+      0.18,
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "panoramic window bathed in magenta",
         "bbox": [
-          0.05,
-          0.02,
-          0.82,
-          0.28
-        ]
-      },
-      {
-        "caption": "dark marble side table holding crystal decanter",
-        "bbox": [
-          0.5,
+          0.06,
+          0.01,
           0.72,
-          0.9,
-          0.96
-        ]
-      },
-      {
-        "caption": "brass floor lamp positioned beside geometric wall panel",
-        "bbox": [
-          0.1,
-          0.76,
-          0.56,
-          0.94
+          0.17
         ]
       }
     ]

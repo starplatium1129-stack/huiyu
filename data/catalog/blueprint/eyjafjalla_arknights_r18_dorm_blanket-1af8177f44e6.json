@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_r18_dorm_blanket",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 553,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "蜷坐在宿舍床角，柔软薄毯搭在身旁，低眸望向抱枕与床头暖光",
+    "action": "裹着薄毯蜷在床角",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖构图平视略俯，人物蜷坐中景床角薄毯旁，上方串灯与木架留白，底部抱枕虚化",
+    "camera": "eye level, medium shot",
     "category": "成人",
     "characterId": "eyjafjalla_arknights",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "柔和的小夜灯照亮温馨窄小的宿舍床角，她安静蜷坐在床尾角落里，柔软的针织薄毯轻轻搭在肩背旁，怀里揽着一只软绵抱枕，目光微垂看向床头书架上的绘本与发光小台灯。",
+    "description": "私密宿舍温暖的大床上，艾雅法拉裹着薄薄的羊毛毯蜷缩在床角，单薄的睡裙滑落露出圆润可爱的香肩与雪白小腿。她怯生生地掀开毛毯的一角——「前辈……屋子里有点冷呢。可以钻进毛毯里抱紧小羊吗？我想和前辈贴在一起。」",
     "id": "eyjafjalla_arknights_r18_dorm_blanket",
     "kreaStyleHint": "",
-    "lighting": "暖黄色小夜灯从右侧低处投射温柔光晕，四周墙面柔和昏暗",
-    "location": "小夜灯柔亮、充满生活气息的温馨宿舍床角",
-    "mood": "安心软糯、被暖光温柔包裹的深夜宿舍氛围",
+    "lighting": "床头小灯的暖光擦亮毯子流苏，窗后留暗蓝夜色",
+    "location": "罗德岛·艾雅法拉宿舍",
+    "mood": "柔软困倦",
     "negativeTokens": [
       "nude",
       "topless"
@@ -37,40 +37,26 @@
       "white socks"
     ],
     "outfitId": "soft_nightdress",
-    "promptProse": "She curls softly into the cozy corner of a tidy dorm bed with a lightweight woven throw resting beside her knees, looking gently downward toward a plush cushion illuminated by warm bedside light. Above her, pale matte wall space glows beneath a delicate string of warm micro-bulbs draped beside a compact timber wall shelf. Soft dusk shadows pool quietly along the plaster corner framing a peaceful restful retreat from the cool night outside. Below, rumpled cotton pillowcases tuck neatly beside a small ceramic nightlight sitting firmly on a bedside ledge. Warm golden nightlight balances cool lavender-blue room shadow in a candid vertical slightly high angle with shallow depth of field.",
+    "promptProse": "Eyjafjalla curls up against the pillow at the back corner of her Rhodes Island dorm bed. Her pale pink cardigan has slipped from one shoulder over the white cotton nightdress. She pinches a loose corner of a thin wool blanket and lifts it toward the person beside the bed, its short fringe hanging from her fingertips. A small bedside lamp lights her hand and the crease where the blanket leaves the rumpled white sheet. A muted blue window behind the headboard suggests the cold evening outside. Frame the near mattress edge, the lifted blanket and her shy glance at the same height. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "promptTokens": [
-      "1girl",
-      "solo",
       "curled up",
-      "sitting",
-      "looking down",
-      "off-camera gaze",
-      "gentle expression",
-      "sleepy mood",
-      "cozy dorm",
-      "bed corner",
-      "woven throw",
-      "plush cushion",
-      "cotton pillow",
-      "string lights",
-      "timber shelf",
-      "ceramic nightlight",
-      "plaster wall",
+      "on bed",
+      "holding blanket",
+      "blanket",
+      "pillow",
+      "looking at viewer",
+      "blush",
+      "bedroom",
+      "lamp",
+      "nightstand",
       "night",
-      "indoor lighting",
-      "warm golden glow",
-      "cool lavender shadow",
-      "warm-cool contrast",
-      "slightly high angle",
-      "candid angle",
+      "eye level",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition",
-      "realistic texture",
-      "peaceful atmosphere"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "dorm",
@@ -80,43 +66,15 @@
       "lamp"
     ],
     "timeOfDay": "夜晚",
-    "title": "艾雅法拉 · 宿舍角落的薄毯暖眠",
-    "animaCaption": "A peaceful young woman curls into the cozy corner of a dorm bed at night, a woven throw resting softly beside her as she gazes downward toward a plush cushion bathed in warm light. Tiny warm string lights and a timber shelf decorate the pale wall above. Soft cotton pillows tuck beside a small glowing nightlight along the lower edge. Warm golden glow balances cool lavender night shadow in a candid vertical slightly high angle with shallow bokeh.",
+    "title": "艾雅法拉 · 宿舍薄毯",
+    "animaCaption": "Curled up against the pillows at the corner of her dorm bed, she pinches a corner of the fringed wool blanket and lifts it shyly toward the viewer with a soft blush. Warm bedside lamplight traces the pale pink cardigan slipping from her bare shoulder over her white nightgown. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "delicate warm string lights draped loosely below compact wood shelf",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "soft woven knit throw folded carelessly against mattress corner",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "small ceramic bedside nightlight radiating soft warm amber glow",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

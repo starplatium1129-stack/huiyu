@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "ishtar_nsfw_throne_supine_devotion",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 260,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "ishtar_nsfw_throne_supine_devotion",
-    "title": "伊什塔尔 · 星辉神座下的静夜憩息",
+    "title": "伊什塔尔 · 神座下的奉献夜",
     "category": "成人私密",
     "characterId": "ishtar_fate",
     "description": "女神在圣座上仰起头，婚纱般的薄纱散落在台阶上。动情的欢愉让她的十指扣紧了王座扶手，金环耳饰在散发间摇晃，红瞳里泛起诸神都不曾见过的泪光——「哈啊……这里、这里可是本女神的圣座……要、要对圣座温柔一点……凡、凡人的大胆……也太越权了……」",
-    "location": "铺满金色星纹大理石的宏伟神殿圣座台阶",
-    "action": "仰倚在凉滑的深色大理石圣座台阶上，单手轻抬指尖仿佛触碰高空垂落的星光，双眸微阖神情恍惚宁静",
+    "location": "神殿圣座台阶",
+    "action": "仰卧神殿圣座台阶双腿轻微分开自抚，金纱散落金环摇晃，红瞳含泪恍惚喘息",
     "timeOfDay": "深夜",
     "lighting": "圣座烛台的暖光与金饰反光",
-    "camera": "竖构图微俯拍纵向取景，上方纳入高空星辉与深邃穹顶，下方呈现金纹深色大理石台阶",
+    "camera": "full-body shot, first-person view, from above",
     "mood": "女神失守、越权甜蜜",
     "sceneTags": [
       "nsfw",
@@ -27,42 +27,31 @@
       "tears",
       "jewelry"
     ],
-    "promptProse": "Reclining serenely back against smooth dark marble throne steps, she raises one delicate hand slightly upward as if reaching toward drifting silver starlight while her half-closed eyes rest calmly off-camera in quiet reverie. Above her, monumental gilded sanctuary ceilings open onto a vast glittering cosmos gleaming with faint golden star-dust streaks. Along the side edges, towering carved pillars vanish upward into deep sapphire nocturnal stillness out of focus. Beneath her, cool polished obsidian marble steps display inlaid gold star motifs reflecting subtle ambient twilight. Cool silvery celestial glow contrasts warmly with low amber brazier reflections skirting the distant steps in a vertical candid angle with shallow depth of field.",
+    "promptProse": "Adult Ishtar reclines against the throne steps, one hand gripping the armrest and the other resting at her inner thigh. Thin veils lie around her in the candlelight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwProse": "",
     "promptTokens": [
-      "vertical composition",
-      "1girl",
-      "solo",
-      "reclining",
+      "adult",
+      "temple",
+      "throne",
       "marble steps",
-      "hand raised",
-      "reaching upward",
-      "eyes half-closed",
-      "peaceful reverie",
-      "off-camera gaze",
-      "dark marble",
-      "gold star inlay",
-      "temple throne",
-      "starry cosmos",
-      "sapphire night",
-      "tall pillars",
-      "gilded ceiling",
-      "cool silver starlight",
-      "warm amber bounce",
-      "warm-cool contrast",
-      "late night",
-      "serene majesty",
+      "veil",
+      "topless",
+      "on back",
+      "spread legs",
+      "arched back",
+      "hand between legs",
+      "hoop earrings",
+      "tears",
+      "candlelight",
+      "lying on back",
+      "hand on armrest",
+      "hand on thigh",
       "shallow depth of field",
-      "soft bokeh",
-      "candid framing",
       "blurred background",
-      "photo background",
-      "natural grain",
-      "polished stone",
-      "dreamy mood"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
@@ -84,41 +73,14 @@
       "red_eyes"
     ],
     "identityProseOverride": "Ishtar from Fate/Grand Order, a goddess with loose black hair and red eyes.",
-    "animaCaption": "In a majestic vertical night frame, she reclines calmly across smooth dark marble steps, lifting one hand lightly upward toward sparkling starlight while her eyes remain softly half-closed off-camera. Overhead rise tall gilded sanctuary walls fading into a deep starry dome. Below shine polished dark marble steps etched with delicate golden star inlays. Cool silvery starlight balances faint warm amber reflections under shallow depth of field. Fine cosmic bokeh and luminous stone sheen enrich the hushed majestic nocturnal rest.",
+    "animaCaption": "Lying on her back with her legs parted, one hand grips the throne armrest while the other rests at her inner thigh. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "deep starry sapphire night sky above gilded temple ceiling",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "polished dark obsidian marble step inlaid with gold star",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "smooth carved stone riser reflecting faint warm brazier light",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

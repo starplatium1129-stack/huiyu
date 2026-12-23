@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_r18_river_dusk",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 593,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "坐在苔藓河石上，指尖轻划缓缓流淌的浅水，侧头望向河湾尽头的暮霭与垂藤",
+    "action": "站在浅水回望，湿发贴在颊边",
     "adult": true,
     "adultArtistHint": "@anmi",
     "animaStyleHint": "r18_sensual_cg",
-    "camera": "竖构图偏左构图，人物坐于左侧苔石，右侧留出河湾与垂藤层次，底部流水波纹虚化",
+    "camera": "intimate medium shot",
     "category": "成人",
     "characterId": "eunectes_arknights",
-    "description": "雨林河湾被夕照染成琥珀与绛紫，她半坐在温润青苔巨石上轻拂水面波纹，湿润发梢贴在颊侧，静静侧望远方薄雾。",
+    "description": "夕阳西下的热带河湾里，赤身沐浴的森蚺从清凉的水中站起身，湿漉漉的墨绿长发贴在锁骨两旁，水流顺着她完美无瑕的健美身材曲线滴落。她回眸露出充满野性魅力的微笑——「萨贡的夜晚来得很快哦……博士，再不过来抱紧我的话，我可就要游走咯。」",
     "id": "eunectes_arknights_r18_river_dusk",
     "kreaStyleHint": "",
-    "lighting": "低垂晚霞铺满水面，林荫处化作深青冷暗阴影",
-    "location": "阿卡胡拉雨林河湾暮色浅滩",
-    "mood": "潮湿、静谧又带着暮色余温的秘境氛围",
+    "lighting": "golden dusk on water",
+    "location": "阿卡胡拉雨林河湾",
+    "mood": "爽朗魅惑",
     "negativeTokens": [],
     "nsfwProse": "",
     "nsfwTokens": [
@@ -26,41 +26,23 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits calmly atop a broad mossy river boulder, brushing her fingertips through cool shallow current while turning her head toward distant mist drifting along the bend. Overhead, tangled rainforest canopy branches and dangling pale vines hang beneath a fading apricot and indigo twilight sky. To the right, dark glossy reeds lean over glassy river water reflecting soft lavender clouds around far misty banks. Below, clear shallow ripples slide across rounded ochre pebbles and wet patches of emerald moss clinging to the stone. Warm fading sunset coral reflects against cool deep teal shadows in a candid vertical off-center angle with shallow depth of field.",
+    "promptProse": "She stands in the shallow river and looks back with a smile, her wet hair resting beside her face in the sunset light. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "sitting",
-      "finger in water",
-      "looking away",
-      "off-camera gaze",
-      "profile view",
-      "calm expression",
-      "rainforest",
-      "river bend",
-      "mossy boulder",
+      "nude",
+      "standing",
+      "looking back",
+      "wet hair",
+      "river",
+      "sunset",
+      "smile",
       "shallow water",
-      "flowing ripples",
-      "hanging vines",
-      "tree canopy",
-      "river reeds",
-      "smooth pebbles",
-      "emerald moss",
-      "misty bank",
-      "dusk",
-      "twilight",
-      "apricot sky",
-      "indigo cloud",
-      "warm-cool contrast",
-      "candid angle",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition",
-      "realistic texture",
-      "serene mood"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "sampleRating": "R15",
     "sceneTags": [
       "river",
@@ -71,50 +53,15 @@
     ],
     "timeOfDay": "黄昏",
     "title": "森蚺 · 河湾暮色",
-    "animaCaption": "A serene young woman sits on a mossy river boulder in a rainforest bend at dusk, trailing her fingertips across shallow flowing water while gazing off toward distant mist and hanging vines. Tangled canopy branches frame a fading apricot twilight sky above. Tall dark reeds border the right bank above smooth ochre pebbles submerged in clear rippling water below. Warm sunset coral meets cool teal river shadows in a candid vertical angle with shallow bokeh.",
+    "animaCaption": "Her wet hair rests beside her face in the shallow river. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.19,
       0.06,
-      0.87,
-      0.7
+      0.14,
+      0.96,
+      0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "tangled rainforest branches draped with long hanging green vines",
-        "bbox": [
-          0.01,
-          0.03,
-          0.17,
-          0.97
-        ]
-      },
-      {
-        "caption": "dark slender river reeds leaning gently over glassy current",
-        "bbox": [
-          0.21,
-          0.72,
-          0.64,
-          0.99
-        ]
-      },
-      {
-        "caption": "smooth wet river stone partially submerged along shallow edge",
-        "bbox": [
-          0.66,
-          0.72,
-          0.86,
-          0.99
-        ]
-      },
-      {
-        "caption": "clear shallow river ripples gliding over rounded ochre pebbles",
-        "bbox": [
-          0.88,
-          0.03,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

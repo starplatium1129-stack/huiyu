@@ -1,27 +1,27 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_locker_mirror",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 857,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "安静坐在储物柜前的木质长椅上，一手轻搭身旁铁柜边缘，神色放松地垂眼望向夕阳拉长的地面光斑。",
+    "action": "坐在长椅上一手扶衣柜，另一手留在腿侧。",
     "adult": true,
     "adultArtistHint": "",
     "animaStyleHint": "",
-    "camera": "斜侧低位抓拍，透过前景长椅边缘与柜门线条打造纵深感。",
+    "camera": "medium shot, side view",
     "category": "成人私密",
     "characterId": "sorasaki_hina",
     "coverageTags": [
       "special_nsfw"
     ],
-    "description": "放学后的委员会更衣室格外安静，她坐在长木椅上单手轻扶金属柜门，垂眼看着地面斜洒的夕照长影。",
+    "description": "更衣室内，成年日奈坐在长椅上收起一条腿，一手扶住衣柜，另一手轻触腿侧；长发收在一肩，不透明镜面只映出柔散的光环亮光。",
     "id": "sorasaki_hina_locker_mirror",
     "kreaStyleHint": "",
-    "lighting": "低角度斜阳透过高处气窗射入，在金属柜门与木长椅表面投出明晰而安静的琥珀色光块。",
-    "location": "放学后夕阳斜照的委员会更衣室",
-    "mood": "疲惫、放松、静谧、放学黄昏",
+    "lighting": "冷白更衣室灯",
+    "location": "风纪委员会更衣室",
+    "mood": "羞耻对峙",
     "negativeTokens": [
       "reflected face"
     ],
@@ -31,36 +31,30 @@
       "pussy"
     ],
     "outfitId": "locker_stockings",
-    "promptProse": "She sits quietly on a worn wooden bench between rows of tall steel lockers, bracing one hand gently along the locker edge while lowering her gaze toward the amber sunlight pooling across the scuffed floor. A small canvas gym bag, a frosted water bottle, and a neat clipboard rest nearby on the bench planks. Subtle after-school details include tiny numbered metal tags, faint scuffs on the rubber baseboards, and a narrow silver bench leg catching warm reflections. To the left steel locker doors stretch down the aisle, to the right a tall framed mirror catches soft twilight light, and high louvered vents glow dimly in the background. Warm late-afternoon sun beams pierce cool shadowed aisles as dust drifts lazily in the stillness, captured from a candid low side angle.",
+    "promptProse": "Hina braces one hand against the locker and traces her inner thigh with the other, hair over one shoulder; the opaque mirror holds only diffuse halo light. Cool white changing-room lamps light the bench and lockers. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "sitting on wooden bench",
-      "hand on locker edge",
-      "off-camera gaze",
-      "looking at floor light",
-      "quiet locker room",
-      "tall steel lockers",
-      "after-school sunlight",
-      "amber light pool",
-      "worn wooden bench",
-      "canvas bag",
-      "frosted water bottle",
-      "clipboard",
-      "numbered metal tags",
-      "scuffed floor",
-      "tall wall mirror",
-      "high louvered vents",
-      "cool aisle shadows",
-      "floating dust motes",
-      "warm dusk rays",
-      "quiet respite",
-      "weary calm mood",
-      "candid low angle",
-      "diagonal locker depth",
+      "adult",
+      "1girl",
+      "solo",
+      "nude",
+      "black thighhighs",
+      "sitting",
+      "knee up",
+      "bench",
+      "opaque mirror",
+      "locker room",
+      "halo",
+      "hand on locker",
+      "hair over shoulder",
+      "diffuse reflection",
+      "fluorescent lighting",
+      "medium shot",
+      "from side",
       "shallow depth of field",
-      "cinematic shadows",
+      "blurred background",
       "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "locker_room",
@@ -69,42 +63,25 @@
       "intimate"
     ],
     "timeOfDay": "放学后",
-    "title": "空崎日奈 · 放学后更衣室的安静小憩",
-    "animaCaption": "She sits on a wooden bench beside tall steel lockers, one hand resting on the cabinet edge as she watches sunlight pool on the floor. A canvas bag, water bottle, and clipboard sit neatly on the planks. Numbered locker tags, floor scuffs, and metal reflections add realism. Locker rows line the left, a tall framed mirror gleams on the right, and high vents glow behind. Late-afternoon light cuts through cool shadows in a candid low angle.",
+    "title": "空崎日奈 · 更衣室镜前的娇羞对视",
+    "animaCaption": "One hand braces on the locker while the opaque mirror holds only diffuse halo light behind her. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.34,
-      0.89,
-      0.65
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
-        "caption": "tall steel locker doors running down the left aisle",
-        "bbox": [
-          0.18,
-          0.01,
-          0.56,
-          0.32
-        ]
-      },
-      {
-        "caption": "wooden bench with canvas bag, water bottle",
-        "bbox": [
-          0.58,
-          0.67,
-          0.97,
-          0.99
-        ]
-      },
-      {
         "caption": "tall framed mirror reflecting amber light on the right wall",
         "bbox": [
-          0.18,
-          0.67,
-          0.56,
-          0.99
+          0.06,
+          0.01,
+          0.72,
+          0.17
         ]
       }
-    ]
+    ],
+    "compositionIntent": "single"
   }
 }

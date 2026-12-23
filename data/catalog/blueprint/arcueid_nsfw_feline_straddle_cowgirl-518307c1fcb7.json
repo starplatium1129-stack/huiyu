@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "arcueid_nsfw_feline_straddle_cowgirl",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1331,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
-    "action": "端坐于松软褶皱的白色床垫边缘，双手轻按身旁软绵羽绒枕边沿，微偏侧首望向月光静静流淌的宽大窗面",
+    "action": "全裸跨坐腰间起伏主导骑乘，双手按在胸膛，俯身贴颈轻磨犬齿，眼眸赤红泛着痴情",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "横构图平视略低机位，清澈月华与床头暖灯营造柔和宁静层次",
+    "camera": "from below, pov, cowboy shot",
     "category": "主控骑乘",
     "characterId": "arcueid_brunestud",
     "coverageTags": [
@@ -21,44 +21,30 @@
     "id": "arcueid_nsfw_feline_straddle_cowgirl",
     "kreaStyleHint": "r18_explicit_h_cg",
     "lighting": "摇曳的暖黄烛台火光勾勒出晶莹汗珠",
-    "location": "深夜月光洒落的安静主卧蓬松被褥旁",
+    "location": "松软被单散乱的主卧大床中央",
     "mood": "痴情狂热",
     "negativeTokens": [],
     "outfitId": "nsfw_nude",
-    "promptProse": "She sits peacefully along the soft edge of a thick white duvet, resting both palms gently atop an adjacent plump feather pillow while her serene, affectionate gaze turns off-camera toward the silver window light. Crisp woven cotton sheets fall in calm natural folds across the quiet modern bedroom bed. Pale matte linen drapery frames tall dark window glass glowing faintly under a calm clear night sky. A low minimalist timber nightstand supports a small shaded dome lamp casting gentle ambient warmth. Cool silvery moonlight contrasts delicately with warm honey bedside lamplight, rendered in candid framing with shallow depth of field.",
+    "promptProse": "Viewed from below on the rumpled bedroom sheets, Arcueid sits astride her partner's hips with both hands planted on his chest and leans down close to his neck. Warm candlelight flickers across the bedding and highlights her flushed cheeks. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "sitting",
-      "bed edge",
-      "white duvet",
-      "feather pillow",
-      "serene smile",
-      "looking away",
-      "off-camera gaze",
+      "1girl",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "hands on chest",
+      "leaning forward",
+      "fang",
       "bedroom",
-      "linen curtain",
-      "cotton sheets",
-      "nightstand",
-      "dome lamp",
-      "indoor",
-      "night",
-      "moonlight",
-      "warm honey light",
-      "cool silver light",
-      "lighting contrast",
-      "soft folds",
-      "minimalist",
-      "quiet mood",
-      "candid",
-      "peaceful",
-      "soft shadows",
-      "calm",
+      "messy bed",
+      "candlelight",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "1girl",
-      "solo"
+      "photo background"
     ],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -74,8 +60,8 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "爱尔奎特 · 深夜月色主卧的枕畔凝望",
-    "animaCaption": "Seated serenely along the edge of a soft white duvet, she rests her hands gently on a plump feather pillow while gazing calmly off-camera toward the moonlit window. Layered cotton sheets settle softly beside tall linen curtains framing a clear midnight sky. A small shaded dome lamp rests on the pale timber nightstand nearby. Cool silvery moonlight balances warm honey lamplight across the quiet bedroom, captured candidly with shallow depth of field. Natural material textures and soft atmospheric depth complete the calm, unposed composition.",
+    "title": "爱尔奎特 · 白猫真祖的痴情跨坐骑乘",
+    "animaCaption": "Nude and glistening with sweat, she straddles her partner's waist with both hands braced against his chest, leaning close toward his neck with parted lips and a glimpse of her fang in the candlelight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "nsfwTokens": [
       "nude",
       "sex",
@@ -88,39 +74,11 @@
     "compositionIntent": "group",
     "nsfwProse": "Completely unclothed in a cowgirl position, she moves her hips with bare breasts swaying above her partner, her skin dewy with sweat and her fang catching the dim glow.",
     "mossCharacterBox": [
-      0.16,
-      0.46,
-      0.94,
-      0.96
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "a small shaded ceramic dome bedside lamp",
-        "bbox": [
-          0.02,
-          0.02,
-          0.46,
-          0.44
-        ]
-      },
-      {
-        "caption": "a billowing pale linen floor-length curtain",
-        "bbox": [
-          0.48,
-          0.02,
-          0.96,
-          0.44
-        ]
-      },
-      {
-        "caption": "a plump crisp white woven cotton sleeping pillow",
-        "bbox": [
-          0.01,
-          0.46,
-          0.14,
-          0.98
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

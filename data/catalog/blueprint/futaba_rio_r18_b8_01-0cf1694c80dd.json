@@ -1,26 +1,25 @@
 {
   "kind": "blueprint",
   "id": "futaba_rio_r18_b8_01",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 68,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "futaba_rio_r18_b8_01",
-    "title": "双叶理央 · 物理实验室夜灯下的近身对谈",
+    "title": "双叶理央 · 物理实验室长桌的白大褂秘密探究",
     "category": "主控骑乘",
     "characterId": "futaba_rio",
     "description": "试管架与酒精灯被推到桌角。理央的白大褂敞开挂在两肩，内里只剩一套深蓝色的蕾丝文胸。她摘掉厚重的圆框眼镜，跨坐在你的腰间，那对与她冷淡理科人设极不相符的隐乳在剧烈晃动——「根据热力学第二定律……熵增是不可逆的……所以……不准停下……梓川……」",
-    "location": "夜晚熄灯后的物理实验室，黑胶实验长台在月光下泛着微光",
-    "action": "在寂静的实验长台边轻俯身躯，一手稳按摊开的笔记本边缘，目光借着台灯微光专注审视公式",
+    "location": "物理实验室·熄灯后",
+    "action": "跨坐视角腿上，敞开的白大褂披在肩头，眼镜已经放在实验长桌上",
     "timeOfDay": "night",
     "lighting": "silver_moonlight",
-    "camera": "横向宽幅夜景室内构图，暖黄台灯与冷蓝月光交织，黑板与玻璃器皿柔焦虚化",
+    "camera": "low angle, pov, medium shot",
     "mood": "主动亲密与失神",
     "sceneTags": [
       "cowgirl",
       "adult",
-      "solo",
       "straddling",
       "cowgirl_position",
       "on_lap",
@@ -29,42 +28,28 @@
       "large_breasts",
       "bouncing_breasts"
     ],
-    "promptProse": "She sits perched lightly along the tall laboratory stool leaning gently over the dark matte benchtop, anchoring the crisp corner of an open spiral notebook with one calm palm while studying faint unlabelled diagrams downward off-frame. A sleek articulated brass desk lamp throws a tight pool of warm golden light across smooth rubber surfaces and clear glass beakers. Further back across the hushed room, tall dark slate chalkboards hold faint powdery geometric curves blurred smoothly in twilight shadow. High industrial casement windows admit pale silver moonlight streaking silently over rows of unoccupied steel stools. Warm focused task light contrasts calmly against cold midnight-blue moon shadows, framed as a candid wide shot with shallow depth of field.",
+    "promptProse": "After lights out beside the cleared physics laboratory workbench, Rio rests her removed round glasses next to the test-tube rack and sits astride her partner's lap. Her open white lab coat slips along her shoulders over a dark blue lace bra framing her full cleavage as she rocks rhythmically in cowgirl position, cheeks deeply flushed under cool silver window moonlight. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
-      "solo",
-      "sitting",
-      "leaning over desk",
-      "hand on notebook",
-      "looking down",
-      "gaze away",
-      "focused expression",
-      "calm demeanor",
-      "physics laboratory",
-      "dark lab bench",
-      "spiral notebook",
-      "glass beaker",
-      "desk lamp",
-      "slate chalkboard",
-      "empty lab stools",
-      "tall windows",
+      "1boy",
+      "hetero",
+      "pov",
+      "straddling",
+      "heavy blush",
+      "parted lips",
+      "laboratory",
+      "test tube",
+      "glasses",
       "moonlight",
-      "nighttime",
-      "quiet campus",
-      "warm task light",
-      "cool blue moonlight",
-      "warm-cool contrast",
-      "academic serenity",
-      "candid framing",
-      "wide shot",
-      "horizontal composition",
+      "night",
+      "from below",
+      "medium shot",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "soft bokeh"
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -86,42 +71,14 @@
       "cowgirl",
       "special_nsfw"
     ],
-    "animaCaption": "She rests gently on a laboratory stool leaned slightly over a dark matte bench, holding the corner of an open notebook calmly while glancing down at faint sketches off-frame. An articulated desk lamp casts warm golden light across clean glass beakers and polished bench edges. Behind the worktable, dark slate chalkboards dissolve into quiet twilight shadows. Cool silver moonlight filters cleanly through tall windows over empty classroom stools. Warm amber desk illumination balances smoothly against crisp nocturnal moonlight in candid wide framing with soft bokeh.",
+    "animaCaption": "Riding astride her partner's lap beside the moonlit lab workbench where her removed glasses sit next to a test-tube rack, Rio wears her open white lab coat over a dark blue lace bra. Silver moonlight catches her flushed cheeks and parted lips. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "group",
     "mossCharacterBox": [
-      0.16,
-      0.04,
-      0.94,
-      0.54
+      0.06,
+      0.08,
+      0.96,
+      0.92
     ],
-    "mossObjects": [
-      {
-        "caption": "articulated warm amber desk lamp",
-        "bbox": [
-          0.02,
-          0.56,
-          0.46,
-          0.98
-        ]
-      },
-      {
-        "caption": "clear lab glass beaker cluster",
-        "bbox": [
-          0.48,
-          0.56,
-          0.96,
-          0.98
-        ]
-      },
-      {
-        "caption": "dark slate wall chalkboard",
-        "bbox": [
-          0.01,
-          0.02,
-          0.14,
-          0.54
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

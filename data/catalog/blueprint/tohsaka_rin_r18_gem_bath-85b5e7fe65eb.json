@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_r18_gem_bath",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 154,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "tohsaka_rin_r18_gem_bath",
-    "title": "远坂凛 · 宝石汤浴的氤氲夜色",
+    "title": "远坂凛 · 宝石汤浴",
     "category": "成人",
     "characterId": "tohsaka_rin",
-    "description": "古典洋馆石砌浴室内水汽缭绕，她倚在温热浴池边缘，低头端详掌心折射烛光的水晶宝石。",
-    "location": "古典洋馆典雅石砌浴室，深色瓷砖、铜制水龙头与浮着花瓣的温热浴缸",
-    "action": "倚靠在装满温热清水的古典浴缸内缘，指尖轻拈一枚透亮水晶宝石，视线垂向水面上闪烁的折射光斑",
+    "description": "热气缭绕的奢华大理石浴缸中，赤裸的凛将后背靠在浴缸边缘，修长的双腿抬出水面，指尖把玩着一颗折射着水光的红色宝石。她双颊滚烫地转过头——「偷看魔术师沐浴可是死罪哦！……不过，如果只是你的话，本小姐可以破例允许你进来帮我擦背。」",
+    "location": "远坂宅浴室",
+    "action": "泡在浴缸里把玩宝石",
     "timeOfDay": "夜晚",
-    "lighting": "暖色蜡烛光穿透升腾水雾，与高窗透入的幽蓝夜色柔美交织",
-    "camera": "竖屏略高俯拍抓拍，铜制龙头与浮瓣折射光构成典雅夜感",
-    "mood": "氤氲、松弛、奢雅、静谧",
+    "lighting": "warm candles and faint gem glow",
+    "camera": "side view, medium shot, horizontal framing",
+    "mood": "傲娇大小姐的松弛",
     "sceneTags": [
       "mansion_bathroom",
       "clawfoot_tub",
@@ -25,42 +25,25 @@
       "night",
       "intimate"
     ],
-    "promptProse": "She reclines calmly inside the deep vintage clawfoot bath brimming with warm clear water, pinching a glowing translucent crystal gemstone lightly between her fingers while gazing downward at shimmering prismatic light dancing across the surface. Overhead, dark glazed ceramic subway tiles rise toward antique frosted wall sconces softened inside drifting layers of translucent steam. Polished vintage brass pipes and classic cross-handle faucets gleam warmly across shadowy quiet corners. Beneath her wrist, sparkling bathwater carries scattered crimson rose petals floating peacefully near smooth white porcelain rims. Warm golden brass highlights balance cool dark ceramic shadows in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Rin reclines at the marble tub rim, turning a red jewel between her fingers and looking toward the viewer; candlelight and gem reflections ripple through steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "vintage bathroom",
-      "european bath",
-      "night",
+      "nude",
+      "ruby",
+      "bathtub",
       "steam",
-      "mist",
+      "candlelight",
       "reclining",
-      "porcelain tub",
-      "holding crystal",
-      "gemstone",
-      "looking down",
-      "looking away",
-      "calm expression",
-      "dark ceramic tiles",
-      "brass faucet",
-      "copper pipes",
-      "rose petals",
-      "water ripples",
-      "refraction light",
-      "wall sconce",
-      "warm brass glow",
-      "cool dark tile",
-      "elegant",
-      "luxurious",
-      "candid",
+      "holding gem",
+      "looking at viewer",
+      "water reflection",
+      "medium shot",
+      "from side",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "adult": true,
     "kreaStyleHint": "r18_elegant_boudoir",
     "animaStyleHint": "r18_elegant_boudoir",
@@ -72,41 +55,15 @@
     "adultArtistHint": "@kousaki rui",
     "outfitId": "nsfw_nude",
     "sampleRating": "R15",
-    "animaCaption": "She leans comfortably back inside a deep classical porcelain bath filled with steaming clear water, examining a gleaming crystal prism softly while watching shimmering reflections ripple downward. Dark glossy tiles frame glowing frosted wall lamps rising through soft vapor above. Scattered crimson petals drift gently near gleaming vintage brass taps along the lower rim. Warm golden reflections balance cool dark shadows in this serene vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
+    "animaCaption": "She turns the ruby between her fingers from the marble tub rim and looks toward the viewer. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
+      0.06,
       0.14,
-      0.82,
+      0.96,
       0.86
     ],
-    "mossObjects": [
-      {
-        "caption": "dark glazed ceramic tiles rising beneath frosted glowing sconces",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "clear steaming bathwater sparkling with floating crimson petals",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "polished antique brass cross-handle faucet gleaming inside mist",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": [],
+    "compositionIntent": "single"
   }
 }

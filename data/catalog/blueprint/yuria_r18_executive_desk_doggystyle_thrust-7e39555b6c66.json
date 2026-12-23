@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "yuria_r18_executive_desk_doggystyle_thrust",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1208,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.388511500+00:00",
   "data": {
     "id": "yuria_r18_executive_desk_doggystyle_thrust",
-    "title": "春寺由梨亚 · 深夜红木桌旁的静谧小憩",
+    "title": "春寺由梨亚 · 长官桌前西装窄裙拉链卡死与摘镜私密自抚",
     "category": "深层欢愉",
     "characterId": "harudera_yuria",
     "outfitId": "executive_suit",
@@ -15,11 +15,11 @@
       "special_nsfw"
     ],
     "description": "深夜反锁的 CIRS 监护官办公室内，由梨亚将鼻梁上的眼镜摘下叠好放在桌角，深黑职业西装外套纽扣全开，白色衬衫微敞露出淡紫色的性感蕾丝内衣与极其丰盈起伏的雪白酥胸。紧身包臀窄裙的后背侧拉链意外卡死，将她曼妙成熟的身段紧紧束缚。双手反剪拉扯无果后，这位平日威严的长官独自坐在红木桌边，黑丝长腿微屈，单手探入窄裙缝隙深处自我抚弄，摘下眼镜后的清秀面庞满是动情酡红，咬唇低吟——「哈啊……在这个房间里……没有特工也没有任务……只有属于由梨亚的真实渴求……」",
-    "location": "深夜安静反锁的办公室红木长桌旁",
-    "action": "单手轻撑在宽大红木桌沿微微俯身，另一手轻抚桌角，微红脸颊侧望一旁台灯暖光。",
+    "location": "深夜反锁的 CIRS 监护官办公室内红木长官桌旁",
+    "action": "摘下眼镜放在桌角，深黑西装窄裙拉链卡死，白衬衫敞开露出紫色蕾丝内衣，单手自抚嬌喘",
     "timeOfDay": "深夜",
     "lighting": "桌上复古绿罩台灯柔暖金光打在成熟雪肌与金发上的高贵光晕",
-    "camera": "竖幅居中构图，上方暗色吊顶与下方红木桌面边缘呼应，浅景深虚化背景。",
+    "camera": "cowboy shot, slightly low-angle three-quarter desk view in green desk-lamp light",
     "mood": "极乐沉沦",
     "sceneTags": [
       "office",
@@ -36,43 +36,28 @@
       "three_quarter_view",
       "low_angle"
     ],
-    "promptProse": "She leans calmly sideways against the rounded edge of a massive mahogany executive desk, resting one open palm steadily on the polished wood while looking softly off to the right toward warm brass desk-lamp light. High above, dark recessed office ceiling panels absorb midnight quiet above faint vertical streaks of window city glow. Lower left reveals a slender brass fountain pen resting peacefully atop a smooth dark green desk blotter. Lower right features a closed dark leather portfolio lying neatly parallel to the gleaming beveled mahogany edge. Warm golden banker-lamp light balances cool midnight blue skyline reflections in vertical candid framing with a shallow depth of field.",
+    "promptProse": "Seen from a seductive slightly low three-quarter perspective beside her locked midnight office desk bathed in green desk-lamp glow, Yuria sits on the mahogany edge with folded glasses laid aside, her opened suit and blouse revealing a lavender lace bra while her hand slips under her tight charcoal pencil skirt. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "leaning",
-      "mahogany desk",
-      "hand on desk",
-      "looking away",
-      "looking to the side",
-      "off-camera gaze",
-      "calm expression",
-      "late night",
+      "sitting",
+      "desk",
+      "glasses on table",
+      "biting lip",
+      "heavy blush",
       "office",
-      "executive desk",
-      "acoustic ceiling",
-      "fountain pen",
-      "desk blotter",
-      "leather folder",
-      "city skyline",
-      "quiet office",
-      "after hours",
-      "warm lamp light",
-      "cool midnight blue",
-      "warm cool contrast",
-      "subtle sheen",
-      "mature calm",
-      "candid",
+      "desk lamp",
+      "warm lighting",
+      "night",
+      "cowboy shot",
+      "three-quarter view",
+      "slightly low angle",
       "shallow depth of field",
-      "depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [
       "glasses worn"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_sensual_cg",
@@ -88,42 +73,14 @@
       "masturbation"
     ],
     "nsfwProse": "Her tailored dark suit jacket and white blouse hang open to reveal a sheer lavender lace bra and deep cleavage, while her free hand slips into the gap of her tight charcoal pencil skirt above sheer black tights.",
-    "animaCaption": "She leans lightly against the polished rim of a heavy mahogany desk inside a quiet late-night office, bracing one palm calmly on the wood while turning a relaxed slightly flushed gaze sideways toward warm desk lighting. Dark acoustic ceiling panels recede overhead against faint window city light. On the lower left sits a brass fountain pen resting on a dark blotter pad beside a closed leather portfolio aligned cleanly along the right edge. Warm amber lamp glow contrasts cleanly with cool midnight shadows. Vertical candid framing with shallow depth of field and blurred background.",
+    "animaCaption": "Framed from a tense slightly low three-quarter angle beside the locked late-night executive desk with her folded red glasses set aside on the corner, Yuria perches on the mahogany edge with her dark suit jacket and white blouse opened wide over a sheer lavender lace bra. Biting her lip with a heavy blush, she slips one hand into the jammed zipper gap of her tight pencil skirt above sheer black pantyhose. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "dark acoustic office ceiling reflecting faint brass lamp glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "brass fountain pen resting neatly on blotter pad",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "closed leather folder lying flat near the desk corner",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

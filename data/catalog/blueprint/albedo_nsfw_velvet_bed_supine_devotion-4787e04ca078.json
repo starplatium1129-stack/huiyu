@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "albedo_nsfw_velvet_bed_supine_devotion",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1307,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "albedo_nsfw_velvet_bed_supine_devotion",
-    "title": "雅儿贝德 · 天鹅绒大床的静夜仰卧",
+    "title": "雅儿贝德 · 天鹅绒大床的深情仰卧",
     "category": "私密温存",
     "characterId": "albedo_overlord",
     "description": "成年雅儿贝德靠卧在黑色丝绒床上，礼服半褪，羽翼沿床垫铺开；烛光映着床单。",
-    "location": "深夜烛影摇曳的黑色天鹅绒大床中央",
-    "action": "屈膝靠卧在松软深邃的黑色天鹅绒床褥间，一手轻按胸口，另一手优雅搭在锦被褶皱上，侧眸望向跳动的银质烛台",
+    "location": "总管卧室黑色天鹅绒大床中央",
+    "action": "屈膝靠卧，一手放在胸前，另一手留在腿间。",
     "timeOfDay": "深夜",
     "lighting": "温暖烛台幽光与黑丝绒床单反射的微光",
-    "camera": "竖构图微微侧俯拍，收拢暗夜床幔、深邃床褥褶皱与银质烛台暖焰",
+    "camera": "from above, cowboy shot",
     "mood": "痴狂献身",
     "sceneTags": [
       "bedroom",
@@ -30,43 +30,27 @@
       "teary_eyes",
       "parted_lips"
     ],
-    "promptProse": "She reclines softly against stacked dark pillows with her knees gently bent, resting one palm near her heart while the other lies gracefully along plush folded bedding as she glances sideways toward flickering candlelight. High above, dark draped bed curtains rise smoothly toward shadowed ceiling arches touched delicately by pale silvery moonlight. Ornamental wall molding and hushed indigo shadows enclose both sides with serene nocturnal grandeur. Along the bottom foreground, deeply creased dark bedding textures glow dimly beside an ornate silver candelabra radiating warm amber flame. Warm candlelight gold balances cool obsidian moonlight in a candid vertical perspective shaped by shallow depth of field.",
+    "promptProse": "Viewed from above on a wide black velvet bed, Albedo reclines with bent knees and her dark wings fanned out across the mattress. Warm candlelight flickers along the velvet folds and catches the green gemstone at her waist. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "grand bedroom",
-      "late night",
-      "reclining",
-      "knees bent",
+      "bedroom",
+      "bed",
+      "black sheets",
+      "lying",
+      "on back",
+      "knees up",
       "hand on chest",
-      "resting hand",
-      "side glance",
-      "off-camera gaze",
-      "dark bedding",
-      "canopy curtains",
-      "silver candelabra",
-      "warm candlelight",
-      "silver moonlight",
-      "obsidian shadows",
-      "tufted cushions",
-      "bedside table",
-      "plaster molding",
-      "serene poise",
-      "nocturnal mood",
+      "blush",
+      "parted lips",
+      "candlelight",
+      "night",
+      "from above",
+      "cowboy shot",
       "shallow depth of field",
-      "candid vertical",
-      "soft bokeh",
-      "rich fabric texture",
-      "warm-cool contrast",
-      "classic luxury",
-      "quiet devotion",
-      "soft flicker",
-      "layered darks",
-      "cinematic night"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "sampleRating": "R15",
     "outfitId": "official_white_dress",
@@ -79,7 +63,7 @@
     "kreaStyleHint": "r18_explicit_h_cg",
     "animaStyleHint": "r18_explicit_h_cg",
     "nsfwProse": "Her white backless gown and gold necklace are pulled down off her torso, leaving her breasts bare as one hand cups her chest and the other lingers between her parted thighs.",
-    "animaCaption": "A serene vertical night portrait depicts her reclining gracefully amidst plush dark bedding with knees loosely bent, one hand resting calmly over her heart. Her other hand trails elegantly over deep folds of quilt as she looks sideways off-camera toward warm silver candlelight. Tall charcoal canopy drapery rises quietly overhead into moonlit ceiling shadows. Warm amber candlelight reflections from the silver candelabra graze rich dark bedding textures along the lower edge in gentle shallow focus.",
+    "animaCaption": "Reclining on her back across the black velvet bed with knees drawn up and wings spread along the mattress, she wears her white gown lowered to her waist while one hand rests on her bare chest and the other reaches between her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "nsfwTokens": [
       "white dress",
@@ -91,39 +75,11 @@
       "gold necklace"
     ],
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "tall arched charcoal bed canopy framed in faint silver moonlight",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "plush dark tufted bedding creased deeply beneath resting fingers",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "ornate silver candelabra glowing softly atop a bedside table",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

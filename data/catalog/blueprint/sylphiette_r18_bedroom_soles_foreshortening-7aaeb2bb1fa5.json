@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_r18_bedroom_soles_foreshortening",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 467,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
-    "action": "安静仰卧在松软的亚麻床褥与羽毛枕间，双手轻拢抱住枕角，微偏头望向床头暖灯。",
+    "action": "仰卧床褥，双膝屈起，双手紧抓枕头，足底朝向镜头",
     "adult": true,
     "adultArtistHint": "@rella",
     "adultEligibility": "adult",
     "animaStyleHint": "lying_on_bed, bent_knees, barefoot, 5_toes, detailed_toes, elf_ears, blushing, soft lighting",
-    "camera": "竖屏略高斜侧抓拍，突出亚麻床品与暖黄床头灯温柔层次，浅景深。",
+    "camera": "full body, view from the foot of the bed, foreshortened feet and face visible",
     "category": "私密写真",
     "characterId": "sylphiette",
     "coverageTags": [
@@ -21,7 +21,7 @@
     "id": "sylphiette_r18_bedroom_soles_foreshortening",
     "kreaStyleHint": "",
     "lighting": "soft morning window light across the bedding",
-    "location": "烛光摇曳的温馨木质宅邸主卧大床",
+    "location": "格雷拉特宅邸温馨主卧",
     "mood": "温柔依恋与私密",
     "negativeTokens": [],
     "nsfwProse": "",
@@ -30,40 +30,27 @@
       "pussy"
     ],
     "outfitId": "nsfw_nude",
-    "promptProse": "She rests peacefully on her back nestled amid soft linen bedding and fluffy feather pillows, cradling the edge of one pillow lightly with both hands while turning her gentle gaze sideways toward a glowing bedside lamp. High above, warm tongue-and-groove cedar bedroom walls catch soft diffused golden light rising cleanly from the dim room corner. Along the lower left corner, plush rumpled oatmeal linen duvet folds drape smoothly across crisp white cotton sheets. At the lower right margin, a low walnut nightstand supports a glowing frosted amber table lamp casting calm soothing circles. Tender warm lamp illumination softens cool indigo night shadows in a vertical candid angle with intimate shallow depth of field.",
+    "promptProse": "Viewed from the foot of the bed, Sylphiette lies back with bent knees and both hands gripping the pillow, her feet closer to the camera than her flushed ears and face; morning window light crosses the sheets. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
-      "shallow depth of field",
-      "wooden bedroom",
-      "linen bedding",
-      "feather pillows",
-      "bedside lamp",
-      "cedar walls",
-      "oatmeal duvet",
-      "walnut nightstand",
-      "amber glow",
-      "cotton sheets",
-      "soothing light",
-      "resting posture",
+      "adult",
+      "on back",
+      "knees up",
+      "sole",
+      "foreshortening",
+      "bed",
+      "nude",
+      "spread legs",
+      "full body",
+      "high angle",
       "holding pillow",
-      "side glance",
-      "candid framing",
-      "warm lamp",
-      "indigo shadow",
-      "quiet night",
-      "soft bokeh",
-      "cozy refuge",
-      "intimate warmth",
-      "soft folds",
-      "peaceful rest",
-      "gentle calm",
-      "wood grain",
-      "tender evening",
-      "still comfort"
+      "lying on back",
+      "bent knees",
+      "morning light",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",
@@ -78,42 +65,15 @@
       "blushing"
     ],
     "timeOfDay": "夜晚",
-    "title": "木屋主卧的温柔夜色",
-    "animaCaption": "Resting quietly amid lofty soft cream feather pillows and soft linen, she clasps a pillow corner gently while turning toward warm bedside light. Warm wood-paneled bedroom walls overhead absorb soft golden glow in hushed evening stillness. Rumpled pale oatmeal duvet folds curve comfortably along the lower left mattress edge. A compact amber glass lamp sheds gentle radiance from the lower right wooden table. Cozy golden light balances calm twilight shadows in an intimate vertical composition.",
+    "title": "希露菲叶特 · 新婚私密·希露菲的透视足底与绯红尖耳",
+    "animaCaption": "Lying on her back with her knees raised, her feet stay nearer the camera than her flushed ears and face. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "warm slatted cedar bedroom paneling washed in dim amber glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "softly rumpled oatmeal linen duvet folds resting over white sheets",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low walnut nightstand holding glowing frosted amber bedside lamp",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

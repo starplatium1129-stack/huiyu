@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_r18_maid_desk_unbutton",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 490,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "aisha_greyrat_r18_maid_desk_unbutton",
-    "title": "爱夏 · 夜阑账房的烛光小憩",
+    "title": "爱夏·夜阑账房解衣",
     "outfitId": "maid_uniform",
-    "action": "倚坐于厚重木质账桌边沿，单手托腮，桌上摊开账簿与羽笔，柔和浅笑望向摇曳烛光",
-    "location": "格雷拉特宅邸静谧账务室",
+    "action": "在深夜账房反锁房门后倚坐桌沿，解开女仆连衣裙前襟与围裙系带，大敞衣襟露出饱满双乳与粉嫩乳头，单手撩起长裙裙摆展示大腿与吊袜带",
+    "location": "格雷拉特宅邸账务室",
     "timeOfDay": "深夜",
     "lighting": "桌上暖色遮罩油灯与冷色窗棂月光",
     "mood": "隐秘羞涩与解脱放松",
-    "camera": "wide warm study framing across the carved oak ledger desk, stacked parchment scrolls, and flickering brass candelabra",
+    "camera": "cowboy shot, eye level",
     "category": "成人",
-    "recommendedSize": "1536x960",
+    "recommendedSize": "1152x1536",
     "sceneTags": [
       "adult_only",
       "office",
@@ -28,37 +28,25 @@
       "night"
     ],
     "description": "夜深人静，爱夏在核验完最后一叠账卷后反锁了书房。松懈下日间的严谨克制，她倚坐在坚实的胡桃木书桌边缘，解开深色女仆连衣裙的前襟，把白色围裙推到腰侧，任由薄棉衣料向两侧大敞，饱满雪白的双乳与娇嫩的粉红乳头完全袒露在微凉空气中。她一手轻抚锁骨下起伏的胸脯，另一手撩起深褐裙裾，展示出紧勒着吊袜带与黑色过膝袜的大腿线条，面泛潮红，目光微转。",
-    "promptProse": "She sits perched gracefully along the corner edge of a broad oak accounting desk inside a quiet estate study lit softly by late-night candles. One hand rests delicately beneath her chin while her other fingers linger near the brass handle of a closed ledger beside a feathered quill pen. A relaxed playful smile softens her warm expression as she looks sideways at flickering tallow flames casting amber halos across dark bookshelves. Stacked parchment scrolls, wooden abacus beads, brass inkwells, and wax-sealed letters cover the tidy desktop beneath high vaulted wood beams. The generous horizontal framing pairs tactile historical study warmth with cozy midnight intimacy and composed quiet charm.",
+    "promptProse": "She sits on the desk edge with the bodice open and the white apron gathered to one side at her waist, one hand near her throat and the other lifting the skirt hem. A shaded oil lamp lights the ledgers; moonlight enters from behind. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "manor study",
-      "oak ledger desk",
-      "perched on desk",
-      "chin on hand",
-      "gentle smile",
-      "looking sideways",
-      "brass candelabra",
-      "flickering candles",
-      "ledger books",
-      "feather quill",
-      "inkwell",
-      "parchment scrolls",
-      "wooden abacus",
-      "wax-sealed letters",
-      "tall bookshelves",
-      "heavy curtains",
-      "amber candlelight",
-      "mahogany shadows",
-      "wide shot",
-      "desk level",
-      "historical fantasy",
-      "cozy study",
-      "midnight calm",
-      "tactile wood",
-      "soft bokeh",
-      "intimate stillness",
-      "warm glow"
+      "office",
+      "dark brown maid dress",
+      "white apron",
+      "open clothes",
+      "topless",
+      "skirt lift",
+      "black thighhighs",
+      "garter straps",
+      "desk",
+      "oil lamp",
+      "moonlight",
+      "sitting on desk",
+      "hand near neck",
+      "night",
+      "shallow depth of field",
+      "blurred background",
+      "photo background"
     ],
     "nsfwProse": "",
     "nsfwTokens": [],
@@ -71,41 +59,14 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "animaCaption": "She perches easily along a carved oak ledger table inside an old manor study glowing under soft late-night candlelight. Cushioning her cheek lazily on one palm, she smiles warmly while glancing sideways toward golden flames flickering atop a brass candelabra. Open leather account books, a feather quill, ceramic inkwells, and tidy stacks of parchment scrolls crowd the warm tabletop. Floor-to-ceiling wooden shelves and heavy velvet curtains recede peacefully into deep mahogany shadows behind her. Framed widely at desk level, the inviting fantasy interior exudes quiet diligent charm and rich candlelit stillness.",
+    "animaCaption": "One hand stays near her throat while the other gathers the skirt hem. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.2,
-      0.24,
-      0.88,
-      0.64
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "flickering brass candelabra illuminating open leather ledgers",
-        "bbox": [
-          0.2,
-          0.66,
-          0.58,
-          0.99
-        ]
-      },
-      {
-        "caption": "broad carved oak desk stacked with parchment scrolls",
-        "bbox": [
-          0.6,
-          0.66,
-          0.97,
-          0.99
-        ]
-      },
-      {
-        "caption": "tall wooden manor bookshelf fading into warm mahogany candlelight shadows",
-        "bbox": [
-          0.2,
-          0.01,
-          0.58,
-          0.22
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

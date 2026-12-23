@@ -1,59 +1,47 @@
 {
   "kind": "blueprint",
   "id": "stella_onsen_steam_passionate_embrace",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2188,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "stella_onsen_steam_passionate_embrace",
     "characterId": "stella_vermillion",
     "outfitId": "summer_crimson_bikini",
-    "title": "史黛拉 · 山间露天汤的午后青石",
+    "title": "史黛菈 · 露天温泉的绯红水汽",
     "category": "私密温存",
-    "description": "午后山林环抱的私密露天温泉池中，她轻倚在被水汽打湿的青色岩石上，湿润发梢轻贴肩侧，视线安静望向水面漂浮的几片落叶。",
-    "recommendedSize": "1024x1536",
-    "location": "午后山林岩石环抱的私密露天温泉池",
-    "action": "倚靠在泉边青石上，低垂视线望向漂浮落叶的温热泉水涟漪",
+    "description": "深山温泉旅馆的私人露天浴池，周围枫叶如火。史黛菈浸泡在腾起白茫茫水汽的温泉水中，湿透的深红秀发贴在光洁玉背与丰满胸口前。水波泛着微光，热气将她雪白的肌肤蒸得如晚霞般绯红娇艳。她单手掬起一捧温水，转头看向岸边，眼神中透着皇女特有的骄傲与极尽深情。",
+    "recommendedSize": "832x1216",
+    "location": "secluded private outdoor hot spring bath surrounded by rocks",
+    "action": "在温泉水汽中倚着青石，深红秀发贴在肩胸，回眸凝望爱人",
     "timeOfDay": "afternoon",
-    "lighting": "午后斑驳暖阳斜穿林梢，照亮乳白水汽与湿石反光",
-    "camera": "竖屏略高斜侧抓拍，清透自然浅景深展现林间水汽",
-    "mood": "温润放松、带有山风草木清香的午后私汤",
-    "promptProse": "She leans peacefully against the warm rounded bluestone rock edge of the secluded mountain hot spring, resting her relaxed forearms softly along the damp rim while gazing quietly down at drifting autumn leaves floating across steaming mineral ripples. High above, sunlit forest branches arch smoothly over the clearing filtering crisp dappled afternoon rays into pale drifting mist. Smooth weathered grey boulders cradle the serene woodland bath wrapped in tranquil natural quietude. Down along the foreground rock ledge rest a neat wooden soaking bucket and a solitary crimson leaf floating gently across glassy water. Warm sunlit foliage glows softly against cool translucent mountain steam in a restorative vertical candid perspective defined by soft shallow depth of field.",
+    "lighting": "dappled sunlight through red autumn leaves hitting steamy water surface",
+    "camera": "three quarter view, cowboy shot",
+    "mood": "热烈温存",
+    "promptProse": "Soaking nude inside a secluded mountain hot spring framed by fiery red autumn maples, Stella leans near the mossy pool rocks as damp crimson strands cling to her bare shoulders and chest. Scooping a handful of warm spring water while turning toward the shore, she gazes back with a proud yet deeply affectionate blush. Dappled afternoon sunlight filters through the scarlet maple leaves and sparkles over the rising steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "reclining",
-      "hot spring",
       "onsen",
-      "looking down",
-      "fallen leaves",
+      "hot spring",
+      "in water",
+      "cupped hands",
+      "wet hair",
       "steam",
-      "mountain forest",
-      "afternoon light",
-      "bluestone rim",
-      "water ripples",
+      "blush",
+      "looking over shoulder",
+      "looking at viewer",
+      "maple leaves",
+      "autumn",
+      "outdoors",
       "dappled sunlight",
-      "wooden bucket",
-      "natural boulder",
-      "warm daylight",
-      "cool steam",
+      "three quarter view",
+      "cowboy shot",
       "shallow depth of field",
-      "soft bokeh",
-      "tranquil mood",
-      "peaceful atmosphere",
-      "candid framing",
-      "quiet nature",
-      "outdoor bath",
-      "soft focus",
-      "fresh air",
-      "serene moment"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "animaCaption": "She rests serenely against a smooth bluestone boulder inside a quiet mountain hot spring, peering calmly downward at drifting fallen leaves gliding across steaming water ripples. Dappled afternoon sunlight filters through forest foliage above curling pale mineral mist. Near the lower stone ledge sit a small cedar wooden bucket and a bright fallen leaf on calm water. Warm forest daylight balances cool hazy steam in a refreshing vertical candid view shaped by delicate shallow depth of field.",
+    "animaCaption": "Soaking nude in a maple-ringed mountain hot spring, Stella scoops warm water in one hand and glances back over her flushed bare shoulder with proud affection. Dappled afternoon sunlight glints through crimson autumn leaves and rising steam. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
@@ -73,39 +61,12 @@
     ],
     "nsfwProse": "She soaks nude in the steaming outdoor stone hot spring, warm misty water veiling her lower body while her flushed bare shoulders, back, and collarbone glisten above the surface.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "sunlit mountain forest canopy",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "small cedar wooden bucket",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "floating red autumn leaf",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "coverageTags": []
   }
 }

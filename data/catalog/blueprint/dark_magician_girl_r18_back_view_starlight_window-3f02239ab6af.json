@@ -1,20 +1,20 @@
 {
   "kind": "blueprint",
   "id": "dark_magician_girl_r18_back_view_starlight_window",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19116,
   "createdAt": "2026-12-06T06:03:59.787249700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T14:24:44.354795+00:00",
   "data": {
     "id": "dark_magician_girl_r18_back_view_starlight_window",
     "characterId": "dark_magician_girl",
-    "title": "黑魔导女孩 · 星夜高塔窗棂的静谧回眸",
+    "title": "黑魔导女孩 · 星夜窗棂前的全裸回眸剪影",
     "category": "私密温存",
-    "action": "静坐在高大拱形石窗宽阔的窗台上，双手轻抵微凉石面支撑侧身，回眸含笑望向窗外璀璨流转的深蓝星河",
-    "location": "繁星满天的高塔静谧卧房拱窗畔",
+    "action": "赤足立于高大拱形星夜落地窗前，长发偏垂一侧裸背，月色逆光中含羞回眸浅笑",
+    "location": "高窗外繁星满天的高塔静谧卧房窗畔",
     "timeOfDay": "深夜",
     "lighting": "澄澈银蓝星月逆光勾勒柔美背脊、腰窝与发丝金边，室内残留微弱暖烛漫反射",
-    "camera": "竖幅偏低机位构图，上方高大拱形窗棂囊括深蓝星河，室内烛光形成温暖轮廓光",
+    "camera": "from behind, looking back over shoulder, wide medium shot, cinematic silhouette rim light",
     "mood": "唯美静谧、如艺术油画般纯粹动人的深夜余韵",
     "adult": true,
     "sampleRating": "R18",
@@ -22,7 +22,7 @@
     "animaStyleHint": "r18_elegant_boudoir",
     "description": "深夜微风吹动高大拱窗旁的半透白纱，窗外是清澈无云的璀璨星河。彻底褪去衣物的黑魔导女孩赤足立在冰凉木地板上，璀璨亮金长发顺着一侧肩头滑落，将纤细优美的背脊、腰窝与臀线毫无保留地映在银蓝月华之中。察觉到你从背后轻轻唤她名字，她缓缓偏过肩头回眸，绿瞳倒映星火，唇角漾开温柔而羞赧的浅笑。",
     "outfitId": "nsfw_nude",
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1536x1152",
     "coverageTags": [
       "special_nsfw"
     ],
@@ -37,43 +37,29 @@
       "r18"
     ],
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting",
-      "perched",
-      "hands on ledge",
-      "looking over shoulder",
-      "gentle smile",
-      "looking away",
-      "tower room",
-      "arched window",
-      "starry sky",
-      "constellations",
-      "deep blue night",
-      "windowsill",
-      "limestone",
-      "brass lamp",
-      "warm oil light",
-      "wooden shutter",
-      "starlight",
-      "warm cool contrast",
-      "soft rim light",
-      "cozy interior",
-      "dreamy atmosphere",
-      "quiet night",
-      "candid framing",
+      "wide medium shot",
+      "from behind",
+      "looking back over shoulder",
+      "standing barefoot by tall arched leaded window",
+      "long blonde hair swept to one shoulder",
+      "soft tender blush",
+      "gentle affectionate smile",
+      "billowing sheer white curtains",
+      "vast starry night sky outside window",
+      "luminous silver moonlight rim light",
+      "subtle warm interior candle fill",
+      "cinematic artistic framing",
       "shallow depth of field",
       "blurred background",
-      "photo background",
-      "vertical composition"
+      "photo background"
     ],
     "negativeTokens": [
       "wizard hat",
       "witch hat",
       "magic staff"
     ],
-    "promptProse": "She perches relaxed along a broad arched stone windowsill, resting both palms gently on the cool carved ledge while turning her smiling profile out toward the glittering night expanse. Above her, a towering gothic window arch opens onto deep sapphire skies crowded with luminous constellations and drifting cosmic mist. Along the lower left corner, textured pale limestone glows faintly under silver starlight brushing across the sill. On the lower right, a small brass oil lamp casts warm honeyed highlights over aged timber shutter grooves. Golden lamplight kisses cool midnight-blue starlight in dreamy vertical candid framing with shallow depth of field.",
-    "animaCaption": "She sits perched upon a wide arched stone sill, bracing both hands casually against the smooth stone as she smiles out toward the glowing night sky. High above, the stone window frame opens onto a brilliant deep-blue expanse filled with countless stars. Cool silver starlight brushes weathered limestone on the lower left, while a tiny brass lamp glows warmly near dark wooden shutters on the lower right. Cozy amber bounce light balances crisp indigo night shadows inside a serene vertical portrait with shallow depth of field.",
+    "promptProse": "Composed in a cinematic gallery widescreen frame beside a tall arched leaded-glass window opening onto a crystal-clear starry night, Dark Magician Girl stands barefoot amidst drifting sheer curtains and turns gently back over her shoulder in luminous lunar rim light with a tender, blushing smile. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
+    "animaCaption": "Standing completely naked and barefoot before a tall arched window opening to a starry night sky, she sweeps her long golden hair over one shoulder and turns back with a gentle blushing smile as silver moonlight traces her bare back and silhouette. Captured in intimate framing with shallow depth of field, softly blurred background, and warm-cool lighting contrast highlighting natural skin and fabric textures.",
     "nsfwTokens": [
       "nude",
       "completely nude",
@@ -87,37 +73,19 @@
     "nsfwProse": "Completely naked and barefoot before the moonlit window with her long golden hair swept over one shoulder, silver starlight traces the graceful curve of her bare back, slender waist, sideboob, and bare hips.",
     "compositionIntent": "single",
     "mossCharacterBox": [
+      0.06,
       0.18,
-      0.14,
-      0.82,
-      0.86
+      0.96,
+      0.82
     ],
     "mossObjects": [
       {
         "caption": "tall arched stone window framing deep sapphire starry sky",
         "bbox": [
+          0.06,
           0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "weathered limestone windowsill catching cool pale starlight",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "small brass oil lamp glowing softly beside dark wood shutter",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
+          0.72,
+          0.17
         ]
       }
     ]

@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "lala_r18_sofa_cowgirl_tail_wrap_straddle",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1243,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
-    "action": "盘坐在宽大真皮沙发靠垫上，一手轻握自己摇晃的细长尾巴，明朗纯真地偏头微笑",
+    "action": "跨坐沙发靠垫，一手握尾巴，另一手留在身下",
     "adult": true,
     "animaStyleHint": "r18_explicit_h_cg",
-    "camera": "明亮客厅斜侧竖屏抓拍，柔软真皮沙发与傍晚窗景自然分层",
+    "camera": "from below, cowboy shot",
     "category": "深层欢愉",
     "characterId": "lala_satalin_deviluke",
     "coverageTags": [
@@ -19,7 +19,7 @@
     "id": "lala_r18_sofa_cowgirl_tail_wrap_straddle",
     "kreaStyleHint": "r18_sensual_cg",
     "lighting": "客厅暗调落地灯照耀在起伏的雪肤与桃心恶魔尾巴上的温润反光",
-    "location": "温馨客厅真皮沙发中央",
+    "location": "客厅真皮沙发中央骑乘姿态",
     "mood": "极乐沉沦",
     "negativeTokens": [],
     "nsfwProse": "Her white laboratory coat with yellow fasteners hangs completely open with nothing underneath, baring her breasts and hips as her free hand touches herself.",
@@ -33,40 +33,25 @@
       "masturbation"
     ],
     "outfitId": "white_science_coat",
-    "promptProse": "She sits cross-legged atop deep supple sofa cushions, holding the tip of her swaying slender tail lightly in one hand while tilting her head aside with an innocent bright smile off-camera. High above stretches a clean cream living-room wall decorated with warm golden evening light spilling softly across frames. In the lower left nestle two plump mustard-yellow accent cushions angled playfully against the rounded leather armrest. Across the lower right gleams the broad caramel leather seat cushion catching cool twilight reflections from a nearby window. Warm golden floor-lamp glow contrasts softly with cool dusk window air in a vertical candid angle with shallow depth of field.",
+    "promptProse": "Viewed from a slightly low angle in a quiet nighttime living room, Lala sits astride a plush sofa cushion gripping her slender tail in one hand with flushed cheeks and parted lips. Soft amber light from the floor lamp warms the couch fabric. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "sitting cross-legged",
-      "holding tail",
-      "head tilt",
-      "bright smile",
+      "straddling",
+      "cushion",
+      "sofa",
       "living room",
-      "leather sofa",
-      "caramel leather",
-      "mustard cushions",
-      "cream wall",
-      "evening window",
-      "golden floor lamp",
-      "soft reflections",
-      "cozy home",
-      "innocent expression",
-      "playful mood",
-      "warm evening glow",
-      "cool twilight blue",
-      "rounded armrest",
-      "supple texture",
-      "vertical composition",
-      "candid angle",
+      "holding own tail",
+      "heavy blush",
+      "parted lips",
+      "floor lamp",
+      "warm lighting",
+      "night",
+      "from below",
+      "cowboy shot",
       "shallow depth of field",
-      "soft bokeh",
-      "photo background",
       "blurred background",
-      "natural lighting",
-      "ambient warmth",
-      "high detail"
+      "photo background"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "sampleRating": "R15",
     "sceneTags": [
       "cowgirl_position",
@@ -78,43 +63,15 @@
       "heavy_blush"
     ],
     "timeOfDay": "深夜",
-    "title": "菈菈 · 客厅沙发上的尾巴轻摇与天真笑意",
-    "animaCaption": "Seated cross-legged on a cozy caramel leather sofa in a warm living room, she holds her swaying tail playfully while smiling brightly toward the evening light off-camera. Soft cream wall tones glow warmly above her from a nearby floor lamp. Plump mustard accent cushions rest at the lower left beside smooth sunlit leather cushions tinged with twilight blue. Cheerful golden warmth balances cool evening window reflections inside a vertical candid framing with soft shallow depth of field.",
+    "title": "菈菈 · 尾巴缠腰跨坐主动起伏与天真爱意",
+    "animaCaption": "Straddling a sofa cushion in the dim living room wearing only her unbuttoned white lab coat slipped off her bare chest, she curls one hand around her heart-tipped tail while the other reaches between her thighs under the warm floor lamp. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "a smooth cream living-room wall bathed in soft golden evening glow",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "plump mustard-yellow accent cushions leaning against a leather armrest",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "supple caramel leather seat cushions reflecting cool dusk window light",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }

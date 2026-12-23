@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_r18_b6_02",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 101,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T14:24:45.039243600+00:00",
   "data": {
     "id": "tobiichi_origami_r18_b6_02",
-    "title": "鸢一折纸 · 基地水雾中的夜间歇息",
+    "title": "鸢一折纸 · 淋浴间白乳胶战衣水光湿身透肉",
     "category": "水光湿身",
     "characterId": "tobiichi_origami",
-    "description": "深夜的基地淋浴间安静空旷，她坐在靠墙的窄长金属长凳上，微微仰靠在冰凉的磁砖墙面，目光垂落在脚边积水倒映的冷白灯影里。",
-    "location": "夜间的AST基地金属瓷砖淋浴间",
-    "action": "坐在贴墙的金属长凳上静静倚靠墙面，目光低垂望向地面水纹",
+    "description": "执行任务后的战术冷水浴。折纸穿着透明度极高的白色强化服站在水流下，冷水将贴身纳米布料完全浸泡得如同第二层皮肤，乳头与下体轮廓纤毫毕现。单手在流水中面无表情却极度熟练地刺激着自己的敏感带——「记录……心率上升伴随下体分泌物增多……诊断结果：想念士道。」",
+    "location": "AST基地淋浴房·夜",
+    "action": "淋浴下紧身纳米衣透肉，面无表情手探腿间极速自抚，蓝眸理性崩塌微喘",
     "timeOfDay": "night",
-    "lighting": "天花板冷白防爆灯透过氤氲水雾洒落，不锈钢管道与湿砖泛着清冷高光",
-    "camera": "竖屏略低斜拍抓拍，金属长凳与冷瓷砖营造利落克制感",
-    "mood": "清冷、静谧、理性与倦意交织",
+    "lighting": "liquid_reflection_lighting",
+    "camera": "cowboy shot",
+    "mood": "湿身水光与私密自持",
     "sceneTags": [
       "wet",
       "adult",
@@ -30,41 +30,29 @@
       "water_droplets",
       "wet_clothes"
     ],
-    "promptProse": "She sits composedly on the wall-mounted metallic bench, resting her straight shoulders gently against cool tiled panels while casting a quiet downward gaze toward thin water ripples across the floor. Overhead, harsh cool recessed fixtures soften subtly through pale rising drifts of warm evening steam. Matte stainless piping and sharp geometric square tiles align precisely down the shadowy chamber walls. Beneath her resting legs, damp pale stone flooring holds clear reflective puddles trailing steadily toward a recessed metallic floor drain. Cool sterile cyan lighting balances delicate misty steam highlights in a vertical candid framing with shallow depth of field.",
+    "promptProse": "Origami stands under the AST shower and touches herself beneath the soaked pilot suit, maintaining her composed stare as water runs over her silver bangs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "1girl",
-      "solo",
-      "vertical composition",
-      "shower room",
-      "tiled bathroom",
-      "night",
-      "steam",
-      "mist",
-      "sitting",
-      "metal bench",
-      "leaning on wall",
-      "looking down",
-      "looking away",
-      "calm expression",
-      "square tiles",
-      "stainless piping",
-      "recessed light",
-      "wet floor",
-      "puddles",
-      "water ripples",
-      "floor drain",
-      "cool cyan light",
-      "sterile",
-      "minimalist",
-      "quiet",
-      "candid",
+      "adult",
+      "white bodysuit",
+      "wet clothes",
+      "see-through",
+      "standing",
+      "expressionless",
+      "masturbation",
+      "shower",
+      "frosted glass",
+      "cowboy shot",
+      "wet pilot suit",
+      "water stream",
+      "composed stare",
+      "water reflection",
+      "soft lighting",
       "shallow depth of field",
-      "soft bokeh",
       "blurred background",
       "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -77,41 +65,14 @@
       "wet",
       "special_nsfw"
     ],
-    "animaCaption": "She rests calmly against the cool tiled wall on a sturdy steel shower bench, watching gentle puddles ripple softly downward across the wet floor. Bright cool ceiling lamps glow softly through drifting clouds of steam overhead. Crisp square ceramic tiles and clean steel fixtures line the narrow washroom cleanly down to the recessed floor drain below. Cool metallic lighting softens pale mist across this crisp vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
+    "animaCaption": "Water runs over her silver bangs beneath the AST shower. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "cool recessed bathroom lights softened by drifting white steam",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "wet stone floor tiles gleaming with thin water puddles",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "recessed brushed steel floor drain framed in crisp tiles",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

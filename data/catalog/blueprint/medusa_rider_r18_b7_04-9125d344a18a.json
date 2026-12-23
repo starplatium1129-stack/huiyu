@@ -1,22 +1,22 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_r18_b7_04",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 304,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "medusa_rider_r18_b7_04",
-    "title": "深夜和室榻榻米的静谧书影",
+    "title": "美杜莎 Rider · 卫宫家和室床褥上的魔物情欲释放",
     "category": "私密自持",
     "characterId": "medusa_rider",
-    "description": "深夜幽暗的和室客房内，她侧身倚卧在厚软被褥与草席边沿，身旁摊开着一本旧书，目光穿过半开的纸门缝隙凝望庭院夜色。",
-    "location": "深夜微光透入纸门的和室榻榻米客房",
-    "action": "侧卧倚靠在叠起的柔软枕边，一手轻压微卷书页，目光安静转向微亮障子门外庭院。",
+    "description": "封印了所有从者杀气的静谧之夜。美杜莎浑身赤裸躺在和式被褥上，紫发铺满了整间屋子。手指在湿热滑腻的穴口深处急速揉按抽送，长腿难耐地来回磨蹭，喉咙里溢出宛如蛇类嘶鸣般的甜腻高潮喘息——「Master……您的气味……在我的每一个角落里扩散……哈啊……」",
+    "location": "卫宫邸客房榻榻米·深夜",
+    "action": "仰卧榻榻米全裸自抚抽送，极长紫发铺满草席，双腿缠绕被单失神高潮",
     "timeOfDay": "night",
-    "lighting": "矮脚行灯晕开极淡暖橘光圈，庭院青灰月光透过障子纸映出竹叶剪影",
-    "camera": "竖屏略高斜侧抓拍，借深邃榻榻米透视营造静谧夜意，浅景深。",
-    "mood": "沉静、幽雅、深夜和室的孤独与安宁",
+    "lighting": "silver_moonlight",
+    "camera": "intimate vertical medium shot",
+    "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
       "adult",
@@ -30,41 +30,26 @@
       "bare_breasts",
       "large_breasts"
     ],
-    "promptProse": "She reclines gracefully on her side against stacked soft linen pillows, anchoring the curling edge of an open paperback with one hand while turning her serene gaze toward faint pale glow beyond the sliding shoji door. High above, slender wooden ceiling battens run neatly over softly shadowed translucent paper panels. Along the lower left corner, open cream paper pages catch gentle pale light beside dark woven tatami edging. At the lower right margin, a low walnut tray holds a silent stoneware teacup resting beside folded cotton cloth. Cool lunar paper-door glow balances faint warm amber indoor shadow in a vertical candid angle with restful shallow depth of field.",
+    "promptProse": "Medusa fingers herself on the futon with her back arched, her long hair spread across the floor and tears in her uncovered eyes. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
-      "vertical composition",
-      "photo background",
-      "blurred background",
+      "1girl",
+      "solo",
+      "nude",
+      "on back",
+      "spread legs",
+      "arched back",
+      "fingering",
+      "tears",
+      "futon",
+      "moonlight",
+      "hair spread",
+      "medium shot",
       "shallow depth of field",
-      "tatami guestroom",
-      "linen pillows",
-      "open paperback",
-      "curling pages",
-      "shoji door",
-      "ceiling battens",
-      "woven edging",
-      "walnut tray",
-      "stoneware teacup",
-      "pale moonlight",
-      "quiet night",
-      "reclining posture",
-      "pressing page",
-      "side glance",
-      "candid framing",
-      "silver glow",
-      "warm timber",
-      "restful stillness",
-      "soft bokeh",
-      "japanese inn",
-      "minimalist calm",
-      "late reading",
-      "straw texture",
-      "deep shadow",
-      "peaceful solitude",
-      "serene night"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -80,41 +65,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "Lounging sideways on soft stacked pillows, she holds down a curling book page while looking calmly toward the softly glowing shoji door. Neat timber ceiling strips span overhead above hushed translucent wall screens. Pale open paperback pages catch quiet silver light along the lower left mat edge. A small ceramic teacup rests undisturbed upon a dark wooden tray on the lower right. Cool moonlight contrasts delicately with warm wood shadows in a tranquil vertical shot.",
+    "animaCaption": "Lying on her back with her legs parted, her uncovered eyes hold tears as her long hair spreads across the floor beside the futon. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "neat wooden ceiling battens hovering above glowing shoji paper screens",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "open paperback book with curling cream pages on tatami mat",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "low dark walnut tray holding a quiet matte stoneware teacup",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": [],
+    "compositionIntent": "single"
   }
 }

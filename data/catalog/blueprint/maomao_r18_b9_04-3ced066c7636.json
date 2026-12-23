@@ -1,21 +1,21 @@
 {
   "kind": "blueprint",
   "id": "maomao_r18_b9_04",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1718,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T14:24:44.707224700+00:00",
   "data": {
     "id": "maomao_r18_b9_04",
-    "title": "猫猫 · 深夜草席间的药香静卧",
+    "title": "猫猫 · 药草堆床褥上试毒发情的理性崩塌独奏",
     "category": "私密自持",
     "characterId": "maomao",
     "description": "为了测试新型烈性媚毒以身试药。猫猫完全赤裸地仰躺在铺满晒干药草的草席床上，双腿大开折向腹部。两根手指疯狂在暴涨的爱液深处抽弄，原本理智克制的大脑彻底被药物与情欲攻陷，眼泪失禁般溢出，嘴里发出猫咪般的娇啼——「啊啊……这就是壬氏大人平时的感受吗……好烫……要融化了……」",
-    "location": "花街旧宅深夜灯影下的草席卧房",
-    "action": "侧倚在铺满晒干药草的竹席边闭目轻嗅瓷钵草药，发丝散落枕畔，四周笼罩着昏黄烛影",
+    "location": "花街绿青馆老家寝室·深夜",
+    "action": "仰卧药草草席全裸手指插穴自抚，双腿大开剧烈抽送，理性崩塌失神猫啼",
     "timeOfDay": "night",
     "lighting": "warm_cinematic_lighting",
-    "camera": "竖屏低矮草席平视视角抓拍，昏黄灯影与晒干草药层层烘托",
+    "camera": "three-quarter view, cowboy shot",
     "mood": "独处沉沦与情绪释放",
     "sceneTags": [
       "self_control",
@@ -30,38 +30,24 @@
       "completely_nude",
       "bare_breasts"
     ],
-    "promptProse": "She reclines sideways atop a smooth woven bamboo mat surrounded by neatly spread dried herbs, cradling a small ceramic bowl near her nose with closed eyes to inhale its quiet earthy fragrance. Above her, dark low wooden rafters soften under wavering golden warmth from a simple flickering oil dish resting on a high shelf. Soft aged plaster walls frame the hushed nostalgic chamber drenched in calm midnight quietude. Along the foreground mat border sit a neat bundle of twine-tied dried herbs and a tiny clay dish overflowing with loose pale blossoms. Warm amber candlelight balances deep cool indigo corner shadows in an intimate vertical candid composition rendered with creamy shallow depth of field.",
+    "promptProse": "On a soft linen futon in her dim apothecary room lined with shelves of ceramic herb jars, Maomao lies on her back under warm amber lantern light, flushed and breathing hard with one hand near her collarbone and the other resting between her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "promptTokens": [
       "1girl",
       "solo",
-      "vertical composition",
-      "blurred background",
-      "photo background",
-      "lying on side",
-      "bamboo mat",
-      "closed eyes",
-      "ceramic bowl",
-      "dried herbs",
-      "smelling herbs",
-      "night",
-      "old wooden room",
-      "candlelight",
-      "oil lamp",
-      "warm amber glow",
-      "cool shadows",
-      "herb bundle",
-      "clay dish",
-      "aged plaster",
-      "low angle",
+      "nude",
+      "lying",
+      "on back",
+      "spread legs",
+      "masturbation",
+      "futon",
+      "wooden shelf",
+      "medicine jars",
+      "warm lantern light",
+      "three-quarter view",
+      "cowboy shot",
       "shallow depth of field",
-      "soft bokeh",
-      "peaceful mood",
-      "serene expression",
-      "candid framing",
-      "nostalgic interior",
-      "quiet evening",
-      "soft light",
-      "earthy tones"
+      "blurred background",
+      "photo background"
     ],
     "negativeTokens": [
       "herbs on body",
@@ -69,7 +55,7 @@
       "red monochrome",
       "flat shading"
     ],
-    "recommendedSize": "1024x1536",
+    "recommendedSize": "1152x1536",
     "adult": true,
     "kreaStyleHint": "",
     "animaStyleHint": "r18_sensual_cg",
@@ -87,42 +73,14 @@
       "self_control",
       "special_nsfw"
     ],
-    "animaCaption": "She lies gently on her side across a cool woven bamboo mat, cradling a ceramic herb bowl calmly beneath her closed eyes to enjoy the soothing evening aroma. Dim amber oil-lamp glow washes softly overhead across aged timber rafters and quiet plaster walls. Down beside the woven mat border rest a twine-tied herb bundle and a shallow clay dish holding loose dried petals. Warm golden candle hues contrast cool midnight shadows in a restful vertical candid scene with lush shallow depth of field.",
+    "animaCaption": "Lying on her back on the linen futon beside shelves of medicine jars in warm lantern light, Maomao parts her legs slightly with one hand resting on her chest and the other between her thighs. Captured in intimate framing with shallow depth of field, softly blurred background, and natural skin and fabric highlights.",
     "compositionIntent": "single",
     "mossCharacterBox": [
-      0.18,
-      0.14,
-      0.82,
-      0.86
+      0.06,
+      0.1,
+      0.96,
+      0.9
     ],
-    "mossObjects": [
-      {
-        "caption": "aged dark timber ceiling rafter",
-        "bbox": [
-          0.01,
-          0.04,
-          0.16,
-          0.96
-        ]
-      },
-      {
-        "caption": "twine-tied dried herb bundle",
-        "bbox": [
-          0.83,
-          0.03,
-          0.99,
-          0.48
-        ]
-      },
-      {
-        "caption": "shallow clay petal dish",
-        "bbox": [
-          0.83,
-          0.52,
-          0.99,
-          0.97
-        ]
-      }
-    ]
+    "mossObjects": []
   }
 }
