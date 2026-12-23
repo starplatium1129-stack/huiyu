@@ -19,10 +19,8 @@ import {
   type Live2DModelInfo,
   type Live2DStatus,
 } from '@/composables/live2d/context'
-import {
-  normalizeCompanionOutfit,
-  resolveCompanionAvatar,
-} from '@/utils/companionRegistry'
+import { normalizeCompanionOutfit } from '@/utils/companionRegistry'
+import { resolveCompanionAvatar } from '@/utils/companionAvatarProfiles'
 import { tComposablesLive2d } from '@/i18n/composablesLive2d'
 
 function errorMessage(error: unknown): string {

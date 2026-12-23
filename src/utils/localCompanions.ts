@@ -1,6 +1,7 @@
 import { runtimeFetch } from '../platform/runtimeUrl.ts'
 import { isLocalStudioHost } from '../platform/desktop/hostApi.ts'
-import { registerCompanionAvatar, registerCompanionCharacter, type CompanionAvatarDefinition, type CompanionCharacterDefinition } from './companionRegistry.ts'
+import { registerCompanionCharacter, type CompanionAvatarDefinition, type CompanionCharacterDefinition } from './companionRegistry.ts'
+import { registerCompanionAvatar } from './companionAvatarProfiles.ts'
 import { validateAdapterProfile, type Live2DAdapterProfile } from '../live2d/adapterProfile.ts'
 import { tUtilsCompanionLazy } from '../i18n/utilsCompanionLazy.ts'
 

@@ -6,7 +6,7 @@ import {
   type GeneratedArtworkInput, type LegacyArtworkDefaults, type SaveGeneratedArtworkDependencies,
   type SaveGeneratedArtworkResult,
 } from './artworkSaveInput'
-import { parseOutfitOverride } from '@/utils/wardrobeContent'
+import { parseOutfitOverride } from '@/utils/wardrobeFilter'
 import { readStoryOrigin } from '@/utils/artworkNavigation'
 import { DIRECTOR_CONTROL_KEYS, normalizeDirectorSources } from '@/utils/promptPrimitives'
 import type { HistoryEntry } from '@/types/prompt'

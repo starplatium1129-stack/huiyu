@@ -1,7 +1,6 @@
 import { readAtelierBoot } from './desktop/bootVisuals'
 import { tPlatformCore } from '../i18n/platformCore'
 import { configureArtworkRepository } from '@/storage/artworkRepository'
-import { createWebArtworkRepository } from './web/artworkRepository'
 import { assertMigrationAuthority, hasPendingArtworkSource, initializeMigrationParticipant, retireWebArtworkWrites } from './web/migrationBarrier'
 import { activateProfileStorage, hasPendingProfileWrites, hasProfileRecoveryData, profileRuntimeActive, profileWriteStatus, refreshProfileStorage, setProfileConnectionBlocked, setProfileLegacyImportIncomplete } from './web/profileStorage'
 import { createProfilePort } from './desktop/profilePort'
@@ -66,6 +65,7 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
         if (!selected) { configureArtworkRepository(createDesktopArtworkRepository()); retireWebArtworkWrites() }
         selected = session.workspaceId
       } else if (!selected && !webSelected && !isNativeDesktopOrigin(location.origin)) {
+        const { createWebArtworkRepository } = await import('./web/artworkRepository')
         configureArtworkRepository(createWebArtworkRepository())
         webSelected = true
       }

@@ -259,12 +259,9 @@ export function parseShmSlotMeta(raw: unknown): ShmSlotMeta | null {
   }
 }
 
-export const SHM_PREVIEW_TOKEN_PREFIX = 'shm-preview:'
+import { SHM_PREVIEW_TOKEN_PREFIX, isShmPreviewToken } from './shmPreviewToken.ts'
+export { SHM_PREVIEW_TOKEN_PREFIX, isShmPreviewToken }
 
 export function formatShmPreviewToken(generation: number, slotIndex: number, seq: number, version: string): string {
   return `${SHM_PREVIEW_TOKEN_PREFIX}${generation}:${slotIndex}:${seq}:${version}`
-}
-
-export function isShmPreviewToken(value: string): boolean {
-  return value.startsWith(SHM_PREVIEW_TOKEN_PREFIX)
 }

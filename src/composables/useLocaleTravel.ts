@@ -1,7 +1,16 @@
-import { nextTick, readonly, shallowRef } from 'vue'
+import { nextTick } from 'vue'
 import type { UiLocale } from '@/i18n/locales'
 import { listenMotionChanges, prefersReducedMotion } from '@/utils/motionPreference'
 import { interruptViewTransition, ownViewTransition } from '@/utils/viewTransitionOwner'
+import {
+  activeJourney,
+  liveAnnouncement,
+  useLocaleTravel,
+  type LocaleDestination,
+  type LocaleJourney,
+  type LocaleJourneyPhase,
+} from './localeTravelState'
+export { useLocaleTravel, type LocaleDestination, type LocaleJourney, type LocaleJourneyPhase }
 
 let travelStyles: Promise<void> | undefined
 function loadTravelStyles(): Promise<void> {
@@ -9,17 +18,6 @@ function loadTravelStyles(): Promise<void> {
     travelStyles = undefined
   })
   return travelStyles
-}
-
-export interface LocaleDestination {
-  readonly locale: UiLocale
-  readonly order: number
-  readonly code: string
-  readonly endonym: string
-  readonly place: string
-  readonly coords: string
-  readonly stamp: string
-  readonly greeting: string
 }
 
 export const LOCALE_DESTINATIONS: Readonly<Record<UiLocale, LocaleDestination>> = {
@@ -55,23 +53,10 @@ export const LOCALE_DESTINATIONS: Readonly<Record<UiLocale, LocaleDestination>> 
   },
 } as const
 
-export type LocaleJourneyPhase = 'boarding' | 'arrived' | 'leaving'
-
-export interface LocaleJourney {
-  readonly id: number
-  readonly from: LocaleDestination
-  readonly to: LocaleDestination
-  readonly direction: 1 | -1
-  readonly phase: LocaleJourneyPhase
-}
-
 const HORIZON_MS = 380
 const ARRIVE_DELAY_MS = 520
 const LEAVE_DELAY_MS = 1140
 const CLEAR_DELAY_MS = 1440
-
-const activeJourney = shallowRef<LocaleJourney | null>(null)
-const liveAnnouncement = shallowRef('')
 
 let journeySeq = 0
 let timers: Array<ReturnType<typeof setTimeout>> = []
@@ -247,13 +232,6 @@ export function runLocaleTravel(
   } catch {
     finish()
     launchBoardingCard(seq, from, to, direction)
-  }
-}
-
-export function useLocaleTravel() {
-  return {
-    journey: readonly(activeJourney),
-    announcement: readonly(liveAnnouncement),
   }
 }
 

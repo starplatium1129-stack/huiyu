@@ -3,8 +3,8 @@ import { useCompanionAffection } from '../useCompanionAffection.ts'
 import type { Live2DInteraction } from '../../live2d/adapterProfile.ts'
 import type { Live2DCtx, Live2DStatus } from './context.ts'
 import { prefersReducedMotion } from './context.ts'
-import { resolveCompanionAvatar } from '../../utils/companionRegistry.ts'
-import { hasAffectionMotionRules } from '../../utils/companionAffection.ts'
+import { resolveCompanionAvatar } from '../../utils/companionAvatarProfiles.ts'
+import { hasAffectionMotionRules, pickAffectionMotion } from '../../utils/companionAffection.ts'
 import { tComposablesLive2d } from '../../i18n/composablesLive2d.ts'
 
 /** 分区带映射：舞台归一化坐标（x/y ∈ [0,1]）→ 互动动作。 */
@@ -218,7 +218,14 @@ export function createInteractionController(
     // 结合好感度调度系统按规则选择动作索引，并获取原装台词与加分反馈。
     // 基础调用契约保持 model.motion(interaction.group, undefined, 3) 兼容性
     const affection = useCompanionAffection()
-    const dispatched = affection.dispatchInteractiveMotion(ctx.character.value, interaction.group)
+    const picked = pickAffectionMotion(ctx.character.value, interaction.group, affection.getScore(ctx.character.value))
+    const dispatched = picked
+      ? {
+          index: picked.index,
+          entry: picked.entry,
+          bonusAwarded: picked.entry.bonus && picked.entry.bonus > 0 ? affection.addScore(ctx.character.value, picked.entry.bonus) : undefined,
+        }
+      : null
     if (!dispatched && hasAffectionMotionRules(ctx.character.value, interaction.group)) {
       ctx.interactionHint.value = tComposablesLive2d('interactionLocked')
       return

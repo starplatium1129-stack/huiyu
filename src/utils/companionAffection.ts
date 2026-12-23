@@ -1,4 +1,5 @@
 import { tUtilsCompanion } from '../i18n/utilsCompanion.ts'
+export { getAffectionLevel, type AffectionLevelInfo } from './companionAffectionLevels.ts'
 /**
  * 桌宠好感度与互动动作规则系统
  *
@@ -23,22 +24,6 @@ export interface AffectionMotionEntry {
   /** 权重 (缺省 1) */
   weight?: number
 }
-
-export interface AffectionLevelInfo {
-  level: number
-  title: string
-  minScore: number
-  maxScore: number
-  description: string
-}
-
-const AFFECTION_LEVELS: readonly AffectionLevelInfo[] = [
-  { level: 1, get title() { return tUtilsCompanion('affectionL1Title') }, minScore: 0, maxScore: 24, get description() { return tUtilsCompanion('affectionL1Desc') } },
-  { level: 2, get title() { return tUtilsCompanion('affectionL2Title') }, minScore: 25, maxScore: 49, get description() { return tUtilsCompanion('affectionL2Desc') } },
-  { level: 3, get title() { return tUtilsCompanion('affectionL3Title') }, minScore: 50, maxScore: 74, get description() { return tUtilsCompanion('affectionL3Desc') } },
-  { level: 4, get title() { return tUtilsCompanion('affectionL4Title') }, minScore: 75, maxScore: 99, get description() { return tUtilsCompanion('affectionL4Desc') } },
-  { level: 5, get title() { return tUtilsCompanion('affectionL5Title') }, minScore: 100, maxScore: 100, get description() { return tUtilsCompanion('affectionL5Desc') } },
-]
 
 /** 夏目（Natsume）Live2D 原作者动作与亲密度映射规则 */
 const NATSUME_AFFECTION_RULES: Record<string, readonly AffectionMotionEntry[]> = {
@@ -111,13 +96,6 @@ const NENE_AFFECTION_RULES: Record<string, readonly AffectionMotionEntry[]> = {
   TapBody: [
     { get name() { return tUtilsCompanion('neneBody1Name') }, file: 'motions/TapBody_0.motion3.json', sound: '/assets/live2d/nene/sounds/tap_body_come.mp3', get text() { return tUtilsCompanion('neneBody1Text') }, bonus: 4, weight: 2 },
   ],
-}
-
-/** 获取好感度等级信息 */
-export function getAffectionLevel(score: number): AffectionLevelInfo {
-  const normalized = Math.max(0, Math.min(100, Math.round(score)))
-  const found = AFFECTION_LEVELS.find(lvl => normalized >= lvl.minScore && normalized <= lvl.maxScore)
-  return found || AFFECTION_LEVELS[0]
 }
 
 interface PickedAffectionMotion {

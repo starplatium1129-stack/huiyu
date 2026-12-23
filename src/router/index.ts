@@ -12,7 +12,7 @@ import { prefersReducedMotion } from '@/utils/motionPreference'
 import { hasUnifiedDocumentPolicy, needsDocumentReload } from './documentPolicy'
 import { captureScrollAnchor, restoreScrollAnchor, watchForUserScroll } from '@/utils/scrollAnchor'
 import { loadRoom, type RoomPage } from './roomResources'
-import { releaseShmOnRouteLeave } from '@/platform/desktop/webviewShm'
+import { releaseShmOnRouteLeave } from '@/platform/desktop/webviewShmLazy'
 
 /** Keep a bounded window-scroll snapshot for explicit SPA returns to cached pages. */
 const SCROLL_MEMORY_ROUTES = new Set(['/scene-explorer', '/popular-scenes', '/showcase', '/gallery', '/prompt-builder', '/video-studio'])

@@ -43,8 +43,7 @@ import AppToast from '@/components/AppToast.vue'
 import { resolveConfirm, useConfirmState } from '@/composables/useConfirm'
 import { startupProfilePending } from '@/platform/startupProfile'
 import AppearanceHost from '@/components/AppearanceHost.vue'
-import { useLocaleTravel } from '@/composables/useLocaleTravel'
-import TaskCenter from '@/components/tasks/TaskCenter.vue'
+import { useLocaleTravel } from '@/composables/localeTravelState'
 import GlobalSearch from '@/components/GlobalSearchHost.vue'
 import DesktopTitleBar from '@/components/DesktopTitleBar.vue'
 import RuntimeConnectionNotice from '@/components/RuntimeConnectionNotice.vue'
@@ -152,6 +151,7 @@ const ConfirmDialog = defineAsyncComponent(() => import('@/components/ConfirmDia
 const DesktopUpdateBanner = defineAsyncComponent(() => import('@/components/DesktopUpdateBanner.vue'))
 const MediaPacksOnboardingModal = defineAsyncComponent(() => import('@/components/MediaPacksOnboardingModal.vue'))
 const LocaleTravelOverlay = defineAsyncComponent(() => import('@/components/LocaleTravelOverlay.vue'))
+const TaskCenter = defineAsyncComponent(() => import('@/components/tasks/TaskCenter.vue'))
 const { journey: localeJourney } = useLocaleTravel()
 const localeTravelMounted = ref(false)
 watch(localeJourney, current => { if (current) localeTravelMounted.value = true }, { immediate: true })

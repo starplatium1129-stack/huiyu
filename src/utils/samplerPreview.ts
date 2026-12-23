@@ -1,4 +1,4 @@
-import { isShmPreviewToken } from './webviewShmProtocol.ts'
+import { isShmPreviewToken } from './shmPreviewToken.ts'
 
 export interface SamplerPreviewShmPort {
   isSupported(): boolean

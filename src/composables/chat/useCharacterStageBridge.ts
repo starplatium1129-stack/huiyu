@@ -9,8 +9,8 @@ import {
   listCompanionOutfits,
   listCompanionUiCharacters,
   normalizeCompanionOutfit,
-  resolveCompanionAvatar,
 } from '@/utils/companionRegistry'
+import { resolveCompanionAvatar } from '@/utils/companionAvatarProfiles'
 import { useLive2D } from '@/composables/live2d/useLive2D'
 import { useMotionPreference } from '@/composables/useMotionPreference'
 import { useLive2DPreferences } from '@/composables/live2d/preferences'

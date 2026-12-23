@@ -1,7 +1,7 @@
 import { isMossAcceleration, isMossSampler, validMossSpectrumFlexWindow } from '@/config/directImageModels'
 import type { ArtworkRecord } from '@/types/artwork'
 import { normalizeDirectorSources } from '@/utils/promptPrimitives'
-import { parseOutfitOverride } from '@/utils/wardrobeContent'
+import { parseOutfitOverride } from '@/utils/wardrobeFilter'
 import { parseReferenceInput, readArtworkCastSnapshot } from '@/utils/promptBuilderPersistence'
 import { readStoryOrigin } from '@/utils/artworkNavigation'
 

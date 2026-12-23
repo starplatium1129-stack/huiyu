@@ -1,11 +1,5 @@
 import { shallowReactive } from 'vue'
 import {
-  type Live2DAdapterProfile,
-  NENE_BUILTIN_PROFILE,
-  NATSUME_BUILTIN_PROFILE,
-  validateAdapterProfile,
-} from '../live2d/adapterProfile.ts'
-import {
   CHARACTERS,
   DEFAULT_LIVE2D_OUTFIT,
   DEFAULT_NATSUME_OUTFIT,
@@ -14,6 +8,9 @@ import {
   type CharacterConfig,
 } from '../config/characters.ts'
 import { tUtilsCompanion } from '../i18n/utilsCompanion.ts'
+
+const NENE_BUILTIN_PROFILE_ID = 'nene-builtin-v1'
+const NATSUME_BUILTIN_PROFILE_ID = 'natsume-builtin-v1'
 
 export const DEFAULT_COMPANION_CHARACTER_ID = 'nene'
 
@@ -57,7 +54,6 @@ export interface CompanionAvatarDefinition {
 
 const characters = shallowReactive(new Map<string, CompanionCharacterDefinition>())
 const avatars = new Map<string, CompanionAvatarDefinition>()
-const profiles = new Map<string, Live2DAdapterProfile>()
 
 function initBuiltins(): void {
   const nene = CHARACTERS.nene
@@ -80,11 +76,10 @@ function initBuiltins(): void {
     get name() { return tUtilsCompanion('defaultPortraitName') },
     modelPath: '/assets/live2d-current/nene/nene.model3.json',
     version: '1.0.0',
-    profileId: NENE_BUILTIN_PROFILE.profileId,
+    profileId: NENE_BUILTIN_PROFILE_ID,
     defaultOutfitId: DEFAULT_LIVE2D_OUTFIT,
     outfits: LIVE2D_OUTFITS,
   })
-  profiles.set(NENE_BUILTIN_PROFILE.profileId, NENE_BUILTIN_PROFILE)
 
   const natsume = CHARACTERS.natsume
   characters.set('natsume', {
@@ -106,11 +101,10 @@ function initBuiltins(): void {
     get name() { return tUtilsCompanion('defaultPortraitName') },
     modelPath: '/assets/live2d-current/natsume/natsume.model3.json',
     version: '1.0.0',
-    profileId: NATSUME_BUILTIN_PROFILE.profileId,
+    profileId: NATSUME_BUILTIN_PROFILE_ID,
     defaultOutfitId: DEFAULT_NATSUME_OUTFIT,
     outfits: NATSUME_OUTFITS,
   })
-  profiles.set(NATSUME_BUILTIN_PROFILE.profileId, NATSUME_BUILTIN_PROFILE)
 }
 
 initBuiltins()
@@ -176,60 +170,28 @@ export function registerCompanionCharacter(character: CompanionCharacterDefiniti
   characters.set(character.id, character)
 }
 
-export function registerCompanionAvatar(
-  avatar: CompanionAvatarDefinition,
-  profile?: Live2DAdapterProfile,
-): void {
-  if (!avatar.id || typeof avatar.id !== 'string') {
-    throw new Error('Invalid companion avatar ID')
-  }
-  if (!avatar.characterId || !characters.has(avatar.characterId)) {
-    throw new Error(`Companion avatar references unknown characterId: "${avatar.characterId}"`)
-  }
-  if (!avatar.profileId || typeof avatar.profileId !== 'string') {
-    throw new Error('profileId is required on avatar')
-  }
-  const targetProfile = profile || profiles.get(avatar.profileId)
-  if (!targetProfile) {
-    throw new Error(`Companion avatar references unknown profileId: "${avatar.profileId}"`)
-  }
-  if (targetProfile.profileId !== avatar.profileId || targetProfile.avatarId !== avatar.id) {
-    throw new Error('Adapter profile identity must match its avatar')
-  }
-  if (profile) {
-    const { valid, errors } = validateAdapterProfile(profile)
-    if (!valid) {
-      throw new Error(`Invalid adapter profile: ${errors.join(', ')}`)
-    }
-    profiles.set(profile.profileId, profile)
-  }
+export function registerCompanionAvatarEntry(avatar: CompanionAvatarDefinition): void {
   avatars.set(avatar.id, avatar)
 }
 
-export function resolveCompanionAvatar(
+export function getCompanionAvatar(
   characterId: string,
   avatarId?: string,
-): { character: CompanionCharacterDefinition; avatar: CompanionAvatarDefinition; profile: Live2DAdapterProfile } | null {
+): CompanionAvatarDefinition | null {
   const character = characters.get(characterId)
   if (!character) return null
-
   const targetAvatarId = avatarId || character.defaultAvatarId
   const avatar = avatars.get(targetAvatarId)
   if (!avatar || avatar.characterId !== characterId) return null
-
-  const profile = profiles.get(avatar.profileId)
-  if (!profile || profile.avatarId !== avatar.id) return null
-
-  return { character, avatar, profile }
+  return avatar
 }
 
 export function getCompanionDefaultOutfit(characterId: string): string {
-  const resolved = resolveCompanionAvatar(characterId)
-  return resolved?.avatar.defaultOutfitId || ''
+  return getCompanionAvatar(characterId)?.defaultOutfitId || ''
 }
 
 export function listCompanionOutfits(characterId: string): readonly CompanionOutfitDefinition[] {
-  return resolveCompanionAvatar(characterId)?.avatar.outfits || []
+  return getCompanionAvatar(characterId)?.outfits || []
 }
 
 export function normalizeCompanionOutfit(characterId: string, value: unknown): string {

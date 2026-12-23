@@ -3,7 +3,6 @@ import { tApiTasks } from '../../i18n/apiTasks'
 import { base, epoch } from './transport'
 import type { TaskRecord } from '../../../types/tasks'
 import type { TaskRequestDraft } from '@/storage/taskRequestDraft'
-import { fetchResultImage, jobPath } from '../directImageApi'
 import type { BatchDrawPlan } from '@/types/batchDraw'
 import { taskMessage } from './messages'
 import { runtimeResultPath, fetchRuntimeResult } from './results'
@@ -26,6 +25,7 @@ export const imageTaskMessage = (task: ImageTask) => task.runtimeTask ? task.run
 export async function fetchImageTaskResult(task: ImageTask, signal: AbortSignal, index = 0): Promise<Blob> {
   if (!task.outputs.includes(index)) throw new Error(tApiTasks('imageOutputMissing'))
   if (task.runtimeTask) return fetchRuntimeResult(runtimeResultPath(task.runtimeTask, index), signal, task.runtimeTask)
+  const { fetchResultImage, jobPath } = await import('../directImageApi')
   return fetchResultImage(`${jobPath(task.kind === 'lineart' ? 'manga' : task.kind as 'anima' | 'qwen' | 'moss' | 'manga', task.taskId)}/${index === 1 ? 'lineart' : 'result'}`, signal)
 }
 

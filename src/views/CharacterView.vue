@@ -213,11 +213,10 @@ import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import SensitivePreviewVeil from '@/components/visual/SensitivePreviewVeil.vue'
-import { ref, computed, nextTick, onActivated, onBeforeUnmount, onMounted, toRaw, watch } from 'vue'
+import { ref, computed, defineAsyncComponent, nextTick, onActivated, onBeforeUnmount, onMounted, toRaw, watch } from 'vue'
 import { useSceneStore } from '@/stores/sceneStore'
 import CharacterBookshelf from '@/components/library/CharacterBookshelf.vue'
 import CharacterContextNav from '@/components/library/CharacterContextNav.vue'
-import BrowsingCharacterDirectory from '@/components/library/BrowsingCharacterDirectory.vue'
 import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
@@ -235,6 +234,7 @@ import {
 } from '@/i18n/dataDisplay'
 import { uiLocale } from '@/i18n/runtime'
 
+const BrowsingCharacterDirectory = defineAsyncComponent(() => import('@/components/library/BrowsingCharacterDirectory.vue'))
 const sceneStore = useSceneStore()
 const characters = computed(() => parseCharacterProfiles(sceneStore.archiveProfiles))
 const relationProfiles = computed(() => parseCharacterProfiles(toRaw(sceneStore.characters)))

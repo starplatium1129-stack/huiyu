@@ -165,7 +165,7 @@ import { useCompanionDialogueSurface } from '@/composables/chat/useCompanionDial
 import { useChatMessageArrival } from '@/composables/chat/chatWindowHelpers'
 import { useChatRpSettings } from '@/composables/chat/useChatRpSettings'
 import { characterArtEntry } from '@/platform/characterArtState'
-import { resolveCompanionAvatar } from '@/utils/companionRegistry'
+import { getCompanionAvatar } from '@/utils/companionRegistry'
 import { companionChatAvatars as chibiAvatars } from '@/config/companionChatAvatars'
 import '@/assets/css/companion-dialogue.css'
 
@@ -196,7 +196,7 @@ const displayedMessages = computed(() => (historyOpen.value ? visibleMessages.va
   .map(message => ({ message, bubbles: chatMessageBubbles(message, rpSettings.activePreset.value.disableBubbleSplit) })))
 const arrivingMessages = useChatMessageArrival(() => visibleMessages.value, () => `${activeChar.value}:${branchId.value}`, () => replyPending.value)
 const interruptible = computed(() => replyPending.value || liveState.speaking || liveState.voiceActive || attachments.sendingImage.value)
-const avatar = computed(() => chibiAvatars[activeChar.value] || characterArtEntry(activeChar.value)?.thumbnailUrl || resolveCompanionAvatar(activeChar.value)?.avatar.thumbnailUrl || currentCharacter.value.image)
+const avatar = computed(() => chibiAvatars[activeChar.value] || characterArtEntry(activeChar.value)?.thumbnailUrl || getCompanionAvatar(activeChar.value)?.thumbnailUrl || currentCharacter.value.image)
 const latestReply = computed(() => {
   const last = visibleMessages.value.at(-1)
   return last?.role === 'assistant' ? last : undefined

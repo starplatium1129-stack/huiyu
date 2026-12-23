@@ -219,7 +219,6 @@ import ArtworkViewerStage, { prewarmArtworkViewer } from '@/components/gallery/A
 import { loadAsyncPanel, scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 import { warmCharacterPortraits } from '@/components/library/CharacterPortrait.vue'
-import GalleryVirtualRows from '@/components/gallery/GalleryVirtualRows.vue'
 import { buildMasonryGroups, useMasonryColumns } from '@/composables/gallery/useGalleryListMotion'
 import { showcasePreviewDimensions, type ShowcaseEntry } from '@/utils/showcaseManifest'
 import ShowcaseAlbums from '@/components/showcase/ShowcaseAlbums.vue'
@@ -229,6 +228,7 @@ import { useShowcaseView } from '@/composables/useShowcaseView'
 import { glassOptics as vGlassOptics } from '@/utils/fluidGlass'
 
 const StudioSelect = defineAsyncComponent(() => import('@/components/ui/StudioSelect.vue'))
+const GalleryVirtualRows = defineAsyncComponent(() => import('@/components/gallery/GalleryVirtualRows.vue'))
 const loadCharacterDirectoryDialog = () => import('@/components/library/CharacterDirectoryDialog.vue')
 type CharacterDirectoryDialogComponent = Awaited<ReturnType<typeof loadCharacterDirectoryDialog>>['default']
 const characterDirectoryDialogComp = shallowRef<CharacterDirectoryDialogComponent | null>(null)

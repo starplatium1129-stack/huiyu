@@ -3,7 +3,7 @@ import type { HistoryEntry, DirectorControlSources } from '@/types/prompt'
 import type { AnimaResultContext } from '@/types/anima'
 import type { ArtworkRecord } from '@/types/artwork'
 import { historyFromResultContext } from '@/utils/resultContext'
-import { parseOutfitOverride } from '@/utils/wardrobeContent'
+import { parseOutfitOverride } from '@/utils/wardrobeFilter'
 import { parseReferenceInput, readArtworkCastSnapshot } from '@/utils/promptBuilderPersistence'
 import { normalizeDirectorSources } from '@/utils/promptPrimitives'
 

@@ -1,5 +1,6 @@
 import type { EmotionRuntime } from '@/utils/emotionRuntime'
-import { resolveCompanionAvatar, getCompanionCharacterConfig } from '@/utils/companionRegistry'
+import { getCompanionCharacterConfig } from '@/utils/companionRegistry'
+import { resolveCompanionAvatar } from '@/utils/companionAvatarProfiles'
 import { profileExpressionOptions } from '@/live2d/companionEmotion'
 import {
   createLive2DCtx, prefersReducedMotion, type Live2DStatus, isStageHidden, type Live2DCtx,

@@ -1,6 +1,6 @@
 import { kreaStyleSnapshot } from '@/utils/kreaStyleSelection'
 import type { ArtworkRecord } from '@/types/artwork'
-import { parseOutfitOverride } from './wardrobeContent'
+import { parseOutfitOverride } from './wardrobeFilter'
 import { parseReferenceInput, readPromptCastSnapshot } from './promptBuilderPersistence'
 import { normalizeDirectorSources } from './promptPrimitives'
 import { readStoryOrigin } from '@/utils/artworkNavigation'

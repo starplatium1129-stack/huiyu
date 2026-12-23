@@ -365,7 +365,7 @@ import { CHATGPT_USAGE_SETTINGS_URL } from '@/composables/chat/useChatGptAuth'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import { companionChatAvatars } from '@/config/companionChatAvatars'
 import { characterArtEntry } from '@/platform/characterArtState'
-import { resolveCompanionAvatar } from '@/utils/companionRegistry'
+import { getCompanionAvatar } from '@/utils/companionRegistry'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useChatSpeechInteraction } from '@/composables/chat/useChatSpeechInteraction'
 import { copyText } from '@/utils/clipboard'
@@ -649,7 +649,7 @@ const {
   handleSend: accepted => handleSend(undefined, undefined, accepted),
 })
 bindSpeechSettingsOpen(speechSettingsOpen)
-const avatar = computed(() => companionChatAvatars[activeChar.value] || characterArtEntry(activeChar.value)?.thumbnailUrl || resolveCompanionAvatar(activeChar.value)?.avatar.thumbnailUrl || currentCharacter.value.image)
+const avatar = computed(() => companionChatAvatars[activeChar.value] || characterArtEntry(activeChar.value)?.thumbnailUrl || getCompanionAvatar(activeChar.value)?.thumbnailUrl || currentCharacter.value.image)
 const activityText = computed(() => illustrateStatus.value || toolActivity.value || (thinkingActivity.value ? c('thinking') : '')
   || (speechState.value === 'error' ? speechError.value : '')
   || (voiceActive.value ? voiceStatusText.value : '') || (isSpeaking.value ? c('speaking') : '') || (busy.value ? c('responding') : '')

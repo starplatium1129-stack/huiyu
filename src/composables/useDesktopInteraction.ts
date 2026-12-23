@@ -11,7 +11,6 @@ import { applyUiLocale, preloadLocaleBook, preloadRouteLocales, uiLocale } from 
 import { preloadDataDisplay } from '@/i18n/dataDisplay'
 import { shellText } from '@/i18n/shell'
 import { isUiLocale, type UiLocale } from '@/i18n/locales'
-import { runLocaleTravel } from './useLocaleTravel'
 import { applyThemeTokenPack, parseThemeTokenPack, type ThemeTokenPack } from './themeTokenPack'
 
 type ThemeMode = 'system' | 'dark' | 'light' | 'daylight'
@@ -189,7 +188,7 @@ export function setUiLocale(value: unknown): void {
     return
   }
   const routeKey = currentRouteName?.()
-  runLocaleTravel(previous, value, async () => {
+  const commit = async () => {
     if (value !== 'zh-CN') {
       await Promise.race([
         Promise.allSettled([
@@ -201,7 +200,10 @@ export function setUiLocale(value: unknown): void {
       ])
     }
     applyUiLocale(value)
-  })
+  }
+  void import('./useLocaleTravel')
+    .then(({ runLocaleTravel }) => runLocaleTravel(previous, value, commit))
+    .catch(() => { void commit() })
 }
 
 export function useDesktopPreferences() {

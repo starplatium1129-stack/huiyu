@@ -7,7 +7,7 @@ import {
   readDesktopCatalogSlice,
   readDesktopPreviewFrame,
   releaseShmChannel,
-} from './webviewShm.ts'
+} from './webviewShmLazy.ts'
 import { configureSamplerPreviewShmPort, type SamplerPreviewShmPort } from '../../utils/samplerPreview.ts'
 
 const desktopPreviewShmPort: SamplerPreviewShmPort = {

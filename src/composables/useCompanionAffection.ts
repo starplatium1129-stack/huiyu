@@ -6,10 +6,8 @@ import {
 } from '@/utils/storageKeys'
 import {
   getAffectionLevel,
-  pickAffectionMotion,
   type AffectionLevelInfo,
-  type AffectionMotionEntry,
-} from '@/utils/companionAffection'
+} from '@/utils/companionAffectionLevels'
 
 const DEFAULT_SCORES: Record<string, number> = {
   natsume: 15,
@@ -53,37 +51,9 @@ export function useCompanionAffection() {
     return next - current
   }
 
-  /**
-   * 针对点击互动挑选合适的动作并应用好感度加成
-   */
-  function dispatchInteractiveMotion(character: string, group: string): {
-    index: number
-    entry?: AffectionMotionEntry
-    bonusAwarded?: number
-  } | null {
-    const currentScore = getScore(character)
-    const picked = pickAffectionMotion(character, group, currentScore)
-
-    if (!picked) {
-      return null
-    }
-
-    let bonusAwarded: number | undefined
-    if (picked.entry.bonus && picked.entry.bonus > 0) {
-      bonusAwarded = addScore(character, picked.entry.bonus)
-    }
-
-    return {
-      index: picked.index,
-      entry: picked.entry,
-      bonusAwarded,
-    }
-  }
-
   return {
     getScore,
     getLevelInfo,
     addScore,
-    dispatchInteractiveMotion,
   }
 }

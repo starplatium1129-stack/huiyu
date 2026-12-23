@@ -162,10 +162,9 @@ import { useBrowseSearch } from '@/composables/useBrowseSearch'
 import { popularPortraitSrc } from '@/utils/popularPortraitSource'
 import { isPortraitWarmed, warmCharacterPortraits } from '@/components/library/CharacterPortrait.vue'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
-import { ref, shallowRef, computed, nextTick, onActivated, onDeactivated, onUnmounted, watch } from 'vue'
+import { ref, shallowRef, computed, defineAsyncComponent, nextTick, onActivated, onDeactivated, onUnmounted, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
 import { useSceneStore } from '@/stores/sceneStore'
-import BrowsingCharacterDirectory from '@/components/library/BrowsingCharacterDirectory.vue'
 import type { SceneBlueprint } from '@/utils/popularContent'
 import {
   adultCategoryId, popularCategoryId, RATING_OPTS,
@@ -192,6 +191,7 @@ import {
 } from '@/i18n/dataDisplay'
 import { uiLocale } from '@/i18n/runtime'
 
+const BrowsingCharacterDirectory = defineAsyncComponent(() => import('@/components/library/BrowsingCharacterDirectory.vue'))
 const route = useRoute()
 const router = useRouter()
 const inLibrary = computed(() => route.path === '/popular-scenes')

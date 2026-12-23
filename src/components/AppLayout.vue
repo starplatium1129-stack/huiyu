@@ -55,13 +55,13 @@ import { useRouteTransition } from '@/composables/useRouteTransition'
 import { useNavigationFeedback } from '@/composables/useNavigationFeedback'
 import AppNav from './AppNav.vue'
 import RouteAtmosphere from './visual/RouteAtmosphere.vue'
-import GuestGuide from './GuestGuide.vue'
 import StudioPageSkeleton from './ui/StudioPageSkeleton.vue'
 import { useRoute } from 'vue-router'
 import { computed, defineAsyncComponent } from 'vue'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 import { startupHomePreview, startupProfilePending } from '@/platform/startupProfile'
 
+const GuestGuide = defineAsyncComponent(() => import('./GuestGuide.vue'))
 const ThemeClickFeedback = defineAsyncComponent(() => import('./visual/ThemeClickFeedback.vue'))
 const currentRoute = useRoute()
 // Only the public home surface can mount early. Editor drafts, galleries and
