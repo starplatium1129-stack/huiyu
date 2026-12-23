@@ -3,6 +3,7 @@ const require = createRequire(import.meta.url);
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { precompress } from './precompress.ts';
+import { checkBundleBudget } from './check-bundle-budget.ts';
 import { stageUiOutput, syncSummary } from '../lib/desktop-ui-stage.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -18,11 +19,7 @@ async function buildWeb() {
       stdio: 'inherit',
       windowsHide: true,
     });
-    execFileSync(process.execPath, [path.join(ROOT, 'scripts/maintenance/check-bundle-budget.ts'), directory], {
-      cwd: ROOT,
-      stdio: 'inherit',
-      windowsHide: true,
-    });
+    checkBundleBudget(directory);
     const relative = path.relative(ROOT, directory);
     if (await precompress(ROOT, [], relative) !== 0) {
       throw Error('Web UI precompression failed');

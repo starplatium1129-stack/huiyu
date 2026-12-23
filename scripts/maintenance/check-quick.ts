@@ -185,8 +185,7 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   if (process.platform === 'win32') env.TMP = env.TEMP = fs.realpathSync.native(tmpdir());
   const eslintBin = path.join(ROOT, 'node_modules/eslint/bin/eslint.js');
   const eslintCache = ['--cache', '--cache-location', path.join(ROOT, '.cache/eslint')];
-  const vueTscBin = path.join(ROOT, 'node_modules/vue-tsc/bin/vue-tsc.js');
-  const tscBin = path.join(ROOT, 'node_modules/typescript/bin/tsc');
+  const verifiedTypecheckBin = path.join(ROOT, 'scripts/lib/verified-typecheck.ts');
   const contractTests = single({ name: 'test:contracts', cmd: node, args: ['--test', 'scripts/contracts/*.test.ts'] });
   const rustClippyArgs = ['clippy', '--manifest-path', 'runtime-rs/Cargo.toml', '--workspace', '--all-targets', '--', '-A', 'warnings', '-D', 'clippy::correctness'];
   const rustTestArgs = ['test', '--manifest-path', 'runtime-rs/Cargo.toml', '--workspace', '-q'];
@@ -208,8 +207,8 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
     return {
       scopeNote: '全量静态检查 (--all)',
       tasks: [
-        single({ name: 'typecheck:app', cmd: node, args: [vueTscBin, '-p', 'tsconfig.app.json', '--noEmit'] }),
-        single({ name: 'typecheck:node', cmd: node, args: [tscBin, '-p', 'tsconfig.node.json', '--noEmit'] }),
+        single({ name: 'typecheck:app', cmd: node, args: [verifiedTypecheckBin, '--project', 'app', '--quiet'] }),
+        single({ name: 'typecheck:node', cmd: node, args: [verifiedTypecheckBin, '--project', 'node', '--quiet'] }),
         single({ name: 'typecheck:browser', cmd: node, args: [path.join(ROOT, 'scripts/build-node.mts'), '--project', 'browser', '--check'] }),
         single({ name: 'lint:js', cmd: node, args: [eslintBin, '-c', 'eslint.config.mts', ...eslintCache, 'src', 'scripts', 'tools'] }),
         single({ name: 'lint:python', cmd: pythonBin, args: ['-I', '-B', path.join(ROOT, 'scripts/maintenance/check-python.py')] }),
@@ -260,7 +259,7 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   );
 
   if (srcTyped) {
-    tasks.push(single({ name: 'typecheck:app', cmd: node, args: [vueTscBin, '-p', 'tsconfig.app.json', '--noEmit'] }));
+    tasks.push(single({ name: 'typecheck:app', cmd: node, args: [verifiedTypecheckBin, '--project', 'app', '--quiet'] }));
     tasks.push(single({ name: 'audit:dead-code', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/audit-dead-code.ts'), '--check'] }));
   }
   if (lintFiles.length) tasks.push(single({ name: `eslint(${lintFiles.length})`, cmd: node, args: [eslintBin, '-c', 'eslint.config.mts', ...eslintCache, ...lintFiles] }));
@@ -274,7 +273,7 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
     tasks.push(single({ name: 'lint:ui-contracts', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/lint-ui-contracts.ts')] }));
   }
   if (scriptsChanged) {
-    tasks.push(single({ name: 'typecheck:node', cmd: node, args: [tscBin, '-p', 'tsconfig.node.json', '--noEmit'] }));
+    tasks.push(single({ name: 'typecheck:node', cmd: node, args: [verifiedTypecheckBin, '--project', 'node', '--quiet'] }));
     tasks.push(single({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] }));
     tasks.push(single({ name: 'audit:orphans', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/detect-orphan-scripts.ts'), '--check'] }));
     tasks.push(contractTests);

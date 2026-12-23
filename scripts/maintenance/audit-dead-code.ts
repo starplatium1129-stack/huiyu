@@ -52,7 +52,7 @@ function extractSpecifiers(content: string): string[] {
   return [...specs];
 }
 
-function resolveImport(fromFile: string, spec: string): string | null {
+function resolveImport(fromFile: string, spec: string, knownFiles?: ReadonlySet<string>): string | null {
   const clean = spec.split('?')[0].split('#')[0];
   let base: string;
   if (clean.startsWith('@/')) {
@@ -65,12 +65,26 @@ function resolveImport(fromFile: string, spec: string): string | null {
     return null;
   }
 
-  const candidates = [base];
-  for (const ext of EXTENSIONS) candidates.push(base + ext);
-  for (const ext of EXTENSIONS) candidates.push(path.join(base, 'index' + ext));
+  const resolvedBase = path.resolve(base);
+  if (knownFiles) {
+    if (knownFiles.has(resolvedBase)) return resolvedBase;
+    for (const ext of EXTENSIONS) {
+      const c = resolvedBase + ext;
+      if (knownFiles.has(c)) return c;
+    }
+    for (const ext of EXTENSIONS) {
+      const c = path.join(resolvedBase, 'index' + ext);
+      if (knownFiles.has(c)) return c;
+    }
+    return null;
+  }
+
+  const candidates = [resolvedBase];
+  for (const ext of EXTENSIONS) candidates.push(resolvedBase + ext);
+  for (const ext of EXTENSIONS) candidates.push(path.join(resolvedBase, 'index' + ext));
 
   for (const c of candidates) {
-    if (fs.existsSync(c) && fs.statSync(c).isFile()) return path.resolve(c);
+    if (fs.existsSync(c) && fs.statSync(c).isFile()) return c;
   }
   return null;
 }
@@ -103,7 +117,7 @@ interface DeadExport {
   lines: number;
 }
 
-function analyzeSymbols(srcTsFiles: string[]) {
+function analyzeSymbols(srcTsFiles: string[], cachedTexts?: ReadonlyMap<string, string>) {
   const corpusFiles = [
     ...walk(SRC),
     ...walk(path.join(ROOT, 'scripts')),
@@ -118,11 +132,13 @@ function analyzeSymbols(srcTsFiles: string[]) {
 
   for (const raw of corpusFiles) {
     const f = path.resolve(raw);
-    let text = '';
-    try {
-      text = fs.readFileSync(f, 'utf8');
-    } catch {
-      continue;
+    let text = cachedTexts?.get(f);
+    if (text === undefined) {
+      try {
+        text = fs.readFileSync(f, 'utf8');
+      } catch {
+        continue;
+      }
     }
     corpus.set(f, text);
     const seen = new Set<string>();
@@ -148,8 +164,8 @@ function analyzeSymbols(srcTsFiles: string[]) {
   for (const f of srcTsFiles) {
     if (f.endsWith('.d.ts') || f.endsWith('.test.ts')) continue;
     const text = corpus.get(f);
-    if (!text) continue;
-    const sf = ts.createSourceFile(f, text, ts.ScriptTarget.ES2022, true);
+    if (!text || !text.includes('export')) continue;
+    const sf = ts.createSourceFile(f, text, ts.ScriptTarget.ES2022, false);
 
     const inspect = (name: string, node: ts.Node, kind: string) => {
       const count = idCount.get(name) || 0;
@@ -188,11 +204,19 @@ function analyzeSymbols(srcTsFiles: string[]) {
 }
 
 function analyze() {
-  const allSrcFiles = walk(SRC)
-    .filter(f => /\.(?:ts|tsx|mts|js|mjs|vue|css)$/.test(f))
-    .map(f => path.resolve(f));
+  const walkedSrc = walk(SRC).map(f => path.resolve(f));
+  const allSrcFiles = walkedSrc.filter(f => /\.(?:ts|tsx|mts|js|mjs|vue|css)$/.test(f));
+  const knownFiles = new Set<string>(walkedSrc);
+  for (const dir of ['scripts', 'tools', 'types', 'data']) {
+    for (const f of walk(path.join(ROOT, dir))) knownFiles.add(path.resolve(f));
+  }
+  for (const name of fs.readdirSync(ROOT)) {
+    const full = path.resolve(ROOT, name);
+    try { if (fs.statSync(full).isFile()) knownFiles.add(full); } catch { /* ignore */ }
+  }
 
   const visited = new Set<string>();
+  const fileTexts = new Map<string, string>();
   const queue = findEntrypoints();
   const bareImports = new Set<string>();
 
@@ -206,6 +230,7 @@ function analyze() {
     } catch {
       continue;
     }
+    fileTexts.set(cur, text);
     for (const spec of extractSpecifiers(text)) {
       if (spec.includes('*')) {
         const prefix = spec.split('*')[0];
@@ -217,7 +242,7 @@ function analyze() {
         }
         continue;
       }
-      const resolved = resolveImport(cur, spec);
+      const resolved = resolveImport(cur, spec, knownFiles);
       if (resolved) {
         if (!visited.has(resolved)) queue.push(resolved);
       } else if (!spec.startsWith('.') && !spec.startsWith('/') && !spec.startsWith('node:') && !spec.startsWith('http')) {
@@ -231,12 +256,12 @@ function analyze() {
     .filter(f => !visited.has(f))
     .map(f => ({
       file: toPosix(f),
-      lines: fs.readFileSync(f, 'utf8').split(/\r?\n/).length,
+      lines: (fileTexts.get(f) ?? fs.readFileSync(f, 'utf8')).split(/\r?\n/).length,
     }))
     .sort((a, b) => b.lines - a.lines);
 
   const srcTsFiles = allSrcFiles.filter(f => f.endsWith('.ts'));
-  const { deadExports, internalOnlyExports } = analyzeSymbols(srcTsFiles);
+  const { deadExports, internalOnlyExports } = analyzeSymbols(srcTsFiles, fileTexts);
 
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {
     dependencies?: Record<string, string>;

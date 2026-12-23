@@ -393,3 +393,5 @@ if (import.meta.main) {
     process.exitCode = 1;
   }
 }
+
+export { run as checkBundleBudget };

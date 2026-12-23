@@ -253,10 +253,14 @@ function manualStylesPlugin(cache: TailwindComponentCache): Plugin {
     name: 'studio-manual-styles',
     apply: 'build',
     async generateBundle() {
-      for (const fileName of ['src/assets/css/design-system.css', 'src/assets/css/light-theme.css', 'css/docs.css']) {
+      const files = ['src/assets/css/design-system.css', 'src/assets/css/light-theme.css', 'css/docs.css']
+      const compiled = await Promise.all(files.map(async fileName => {
         const file = fileURLToPath(new URL(`./${fileName}`, import.meta.url))
         this.addWatchFile(file)
         const { code } = await cache.transformCss(await readFile(file, 'utf8'), file, false, dep => this.addWatchFile(dep))
+        return { fileName, code }
+      }))
+      for (const { fileName, code } of compiled) {
         this.emitFile({ type: 'asset', fileName, source: code })
       }
       cache.flush()
@@ -307,11 +311,14 @@ function dataVersionPlugin(): Plugin {
       handler(id) {
         if (id !== resolvedId) return undefined
         const root = process.cwd()
+        const dataVersionMod = runtimeRequire('./scripts/lib/data-version.ts') as typeof import('./scripts/lib/data-version.ts')
         // Fresh checkouts do not carry ignored aggregate products. Rebuild only
-        // missing products here; stale products remain the responsibility of the
-        // content gate and are never silently corrected by a read-only check.
-        runtimeRequire('./scripts/lib/ensure-data-build.ts').ensureAll({ onlyIfMissing: true })
-        const version = runtimeRequire('./scripts/lib/data-version.ts').expectedDataVersion(root)
+        // missing products here without paying the full catalog-snapshot import
+        // cost when all versioned data products are already present on disk.
+        if (dataVersionMod.VERSIONED_FILES.some(name => !existsSync(join(root, 'data', name)))) {
+          runtimeRequire('./scripts/lib/ensure-data-build.ts').ensureAll({ onlyIfMissing: true })
+        }
+        const version = dataVersionMod.expectedDataVersion(root)
         return `export const DATA_VERSION = ${version}\n`
       },
     },
@@ -412,8 +419,10 @@ function lifecycleChunks(root: string) {
           continue
         }
         if (id.endsWith('View.vue')) continue
-        result.set(id, many ? 'catalog-common' : ({[CHARACTER]:'character-browser',[POPULAR]:'popular-scenes-browser',
-          [SCENE]:'scene-browser',[LORA]:'lora-browser'})[route]!)
+        result.set(id, many
+          ? (route === (CHARACTER | POPULAR) ? 'character-directory' : 'catalog-common')
+          : ({[CHARACTER]:'character-browser',[POPULAR]:'popular-scenes-browser',
+            [SCENE]:'scene-browser',[LORA]:'lora-browser'})[route]!)
         continue
       }
       // Feature i18n catalogs that are not imported by the app shell (MAIN/FRAME/LAYOUT)

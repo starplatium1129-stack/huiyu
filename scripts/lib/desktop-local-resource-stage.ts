@@ -144,8 +144,17 @@ export class LocalResourceStage {
 
   /** The caller built this tree in a private sibling on this volume. Consume only
    * differing candidate files; identical output paths retain their file identity. */
-  takeGenerated(source: string, destination: string) {
-    const identity = this.source(source);
+  takeGenerated(source: string, destination: string, preverified?: BytesIdentity) {
+    let identity: BytesIdentity;
+    if (preverified) {
+      const name = rel(this.root, source);
+      const checked = this.sourceScan(name);
+      if (!checked.stat.isFile() || checked.stat.nlink !== 1n) throw Error('Staging refuses non-regular or linked files: ' + source);
+      if (checked.stat.size !== BigInt(preverified.bytes)) throw Error('Source changed during desktop staging: ' + name);
+      identity = preverified;
+    } else {
+      identity = this.source(source);
+    }
     this.plan(destination, identity, candidate => fs.renameSync(source, candidate));
   }
 

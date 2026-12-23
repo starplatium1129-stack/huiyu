@@ -3,9 +3,11 @@ import { once } from 'node:events'
 import path from 'node:path'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
+const forceArgs = process.argv.includes('--force') ? ['--force'] : []
+const verifiedTypecheck = path.join(ROOT, 'scripts/lib/verified-typecheck.ts')
 const tasks = [
-  [path.join(ROOT, 'node_modules/vue-tsc/bin/vue-tsc.js'), '-p', 'tsconfig.app.json', '--noEmit'],
-  [path.join(ROOT, 'node_modules/typescript/bin/tsc'), '-p', 'tsconfig.node.json', '--noEmit'],
+  [verifiedTypecheck, '--project', 'app', ...forceArgs],
+  [verifiedTypecheck, '--project', 'node', ...forceArgs],
   [path.join(ROOT, 'scripts/build-node.mts'), '--project', 'browser', '--check'],
 ]
 
