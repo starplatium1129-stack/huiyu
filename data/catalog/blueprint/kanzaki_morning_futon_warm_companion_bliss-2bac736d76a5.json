@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_morning_futon_warm_companion_bliss",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2303,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kanzaki_morning_futon_warm_companion_bliss",
     "characterId": "kanzaki_kaori",
@@ -58,18 +58,11 @@
     "isNsfw": true,
     "rating": "R18",
     "mature": true,
-    "adult": true,
+    "adult": false,
     "sampleRating": "All",
     "compositionIntent": "group",
-    "nsfwTokens": [
-      "blue nightgown",
-      "silk slip",
-      "lace trim",
-      "bare shoulders",
-      "collarbone",
-      "bed sheet"
-    ],
-    "nsfwProse": "Her loose midnight-indigo silk slip nightgown with delicate white lace trim hangs relaxed off her bare shoulders beneath the tangled morning sheets.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

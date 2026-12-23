@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "changli_wuthering_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3348,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "changli_wuthering_lingerie_whisper",
     "characterId": "changli_wuthering",
@@ -16,7 +16,7 @@
     "lighting": "紫铜镂空香炉内升起的袅袅青烟，被暖红宫灯的光芒镀上一层温润的朱砂暖意",
     "camera": "竖幅典雅偏侧视角，暖琥珀灯笼光辉与冷青竹影交织，浅景深虚化",
     "mood": "优雅知性、运筹帷幄、深谋远虑中的温柔私语",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

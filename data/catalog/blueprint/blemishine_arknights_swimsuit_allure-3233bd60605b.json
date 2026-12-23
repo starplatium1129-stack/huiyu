@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3147,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "blemishine_arknights_swimsuit_allure",
     "characterId": "blemishine_arknights",
     "category": "夏日海滩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -19,16 +19,8 @@
       "daily"
     ],
     "negativeTokens": [],
-    "nsfwTokens": [
-      "yellow bikini",
-      "halterneck",
-      "open shirt",
-      "white shirt",
-      "sheer shirt",
-      "hip straps",
-      "bare midriff"
-    ],
-    "nsfwProse": "She wears a golden-yellow and ivory halter bikini with metallic buckles and hip cords under a sheer unbuttoned buttercup-yellow linen camp shirt.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "title": "瑕光 · 椰子树荫下的工匠夏日改件",
     "action": "她盘腿坐在厚实的条纹帆布垫上，俯身一手稳稳扶住机械冲浪板外壳，另一手握着小号金属扳手认真拧紧推进喷口侧的螺栓，额间带着专注微光。",
     "location": "临海木屋工坊外铺满细沙的椰林前庭",

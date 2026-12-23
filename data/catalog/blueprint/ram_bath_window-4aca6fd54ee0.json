@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_bath_window",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2056,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ram_bath_window",
     "title": "拉姆 · 雨夜露天汤池试水",
@@ -54,18 +54,12 @@
     "characterId": "ram",
     "recommendedSize": "1024x1536",
     "negativeTokens": [],
-    "adult": true,
+    "adult": false,
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
     "sampleRating": "R15",
-    "nsfwTokens": [
-      "white towel",
-      "towel around body",
-      "bare shoulders",
-      "wet skin",
-      "barefoot"
-    ],
+    "nsfwTokens": [],
     "mossCharacterBox": [
       0.19,
       0.3,
@@ -109,6 +103,7 @@
           0.97
         ]
       }
-    ]
+    ],
+    "nsfwProse": ""
   }
 }

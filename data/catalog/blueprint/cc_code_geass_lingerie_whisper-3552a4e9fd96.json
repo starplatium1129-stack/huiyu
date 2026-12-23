@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "cc_code_geass_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3303,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "cc_code_geass_lingerie_whisper",
     "characterId": "cc_code_geass",
@@ -16,7 +16,7 @@
     "lighting": "房间角落的暖黄落地灯与屏幕散落的淡蓝微光交错，层次慵懒",
     "camera": "低角度略斜广角抓拍，前景披萨盒角微虚，景深自然",
     "mood": "慵懒随性、带着一丝洞悉与松弛感的深夜氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -70,16 +70,8 @@
     "negativeTokens": [],
     "promptProse": "She lounges on her stomach across a thick cream shag rug, propping her chin on one palm while holding a warm slice of cheese pizza and gazing lazily sideways toward the window. An open cardboard pizza box and a soft round yellow plush mascot rest immediately beside her folded elbow. Everyday living room clutter includes two half-empty soda cans, scattered folded napkins, and a low glass coffee table holding a remote control. On the left a worn leather sofa anchors the dim corner beneath a framed cityscape print, while to the right dark floor-to-ceiling blinds show faint city streetlights glimmering outside. Warm tungsten floor lamp glow blends into cool blue screen reflection as faint steam curls from the pizza crust in a low-angle candid wide shot.",
     "animaCaption": "She lounges on a thick shag rug, resting her chin in one hand while holding a slice of cheese pizza and looking lazily sideways toward the dark window. An open cardboard pizza box and a round yellow plush toy lie right beside her. Clutter includes two soda cans, crumpled paper napkins, and a television remote on a low glass table. A worn leather sofa rests on the left, while dark window blinds filter distant streetlights on the right. Warm lamp light mixes with cool blue reflection as gentle steam drifts upward in a low-angle candid wide shot.",
-    "nsfwTokens": [
-      "white wrap nightgown",
-      "restraint ribbons",
-      "loose sleeves",
-      "cotton nightdress",
-      "bare shoulders",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a pure white relaxed cotton wrap nightgown styled with long trailing restraint ribbons and wide loose sleeves.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.24,

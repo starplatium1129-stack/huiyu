@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3335,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kanroji_mitsuri_lingerie_whisper",
     "characterId": "kanroji_mitsuri",
@@ -16,7 +16,7 @@
     "lighting": "低矮木框地灯散发暖蜜色光晕，把榻榻米与樱饼叶片染得柔和通透",
     "camera": "矮桌侧斜前方低机位取景，借前景热茶杯与叠放的坐垫营造安心居家感",
     "mood": "甜美、明朗、纯粹治愈的睡前小确幸",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -70,15 +70,8 @@
     "negativeTokens": [],
     "promptProse": "Seated comfortably cross-legged atop a plush heart-shaped floor cushion on woven tatami mats, she gazes blissfully downward away from the camera at an oversized pink cherry-blossom sweet cradled carefully in both hands. Resting immediately ahead on the low wooden table sit a ceramic plate stacked with neatly wrapped sweets, a round clay teapot, and two small matching teacups. Crinkled sweet wrappers, faint powdered sugar specks, and a stray wooden toothpick lend cozy authentic warmth. Sliding shoji paper doors glow faintly along the left wall, folded floral bedding stacks softly on the right, and a hanging decorative scroll fades gently across the dim alcove background. Warm honey-colored floor lamp light softens deep interior shadows as delicate steam rises lazily from the teapot inside a low diagonal candid frame.",
     "animaCaption": "Seated cross-legged on a plush floor cushion over woven tatami, she gazes happily downward at a large cherry-blossom sweet held tenderly in both hands. A ceramic plate of wrapped sweets, a round clay teapot, and two tiny teacups occupy the low wood table. Crinkled wrappers, sugar specks, and a small toothpick add cozy detail. Shoji paper doors glow left, stacked bedding rests right, and a hanging scroll softens the alcove behind. Honey-warm lamp light blends into quiet evening shadows as steam rises through a low diagonal candid shot.",
-    "nsfwTokens": [
-      "pink loungewear",
-      "pink camisole",
-      "sweetheart neckline",
-      "cleavage",
-      "pink shorts",
-      "bare thighs"
-    ],
-    "nsfwProse": "She wears a soft pastel peach-pink combed-cotton lounge set with delicate cherry-blossom embroidery along its generous sweetheart neckline and comfortable sleep shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.16,

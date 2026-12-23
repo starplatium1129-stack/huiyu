@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamome_storm_cabin_candlelight_trembling_clasp",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2349,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kamome_storm_cabin_candlelight_trembling_clasp",
     "characterId": "kushima_kamome",
@@ -57,18 +57,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "group",
-    "nsfwTokens": [
-      "white nightgown",
-      "see-through",
-      "ruffles",
-      "lace trim",
-      "off shoulder",
-      "bare shoulders"
-    ],
-    "nsfwProse": "Her delicate white heirloom cotton nightgown with ruffled sleeves and scalloped lace trim hangs sheer and loose off one bare shoulder in the warm candlelight.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

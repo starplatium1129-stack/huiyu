@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3443,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "scarlet_nikke_lingerie_whisper",
     "characterId": "scarlet_nikke",
@@ -16,7 +16,7 @@
     "lighting": "皎洁满月的冷银霜光照亮古樱与白皙双肩，红木酒盏反射出温润的朱红光斑",
     "camera": "夜色檐廊竖屏构图，古樱花枝自上方垂落。",
     "mood": "流浪剑客的旷达不羁与醉眼看人间的无尽风流，孤傲而浪漫",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",

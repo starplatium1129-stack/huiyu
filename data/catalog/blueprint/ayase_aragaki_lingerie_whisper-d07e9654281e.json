@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_aragaki_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3468,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ayase_aragaki_lingerie_whisper",
     "characterId": "ayase_aragaki",
@@ -16,7 +16,7 @@
     "lighting": "柔和的吸顶暖白光与床头粉调台灯叠加，阴影轻浅自然",
     "camera": "竖构图微俯近景，柔焦浅景深烘托暖灯与床面层次",
     "mood": "略带羞涩戒备、清新日常的晚间居所氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

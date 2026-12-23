@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3149,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "entelechia_arknights_swimsuit_allure",
     "characterId": "entelechia_arknights",
     "category": "夏日海滩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -19,16 +19,8 @@
       "daily"
     ],
     "negativeTokens": [],
-    "nsfwTokens": [
-      "black bikini",
-      "cutout bikini",
-      "strappy waist",
-      "gold rings",
-      "sheer black robe",
-      "open kimono",
-      "bare midriff"
-    ],
-    "nsfwProse": "She wears a matte-black cutout bikini accented with burnished gold ring hardware and crossing torso straps beneath an open sheer black linen duster.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "title": "隐德来希 · 海岸灯塔的傍晚独酌",
     "action": "斜倚坐于斑驳的灯塔石质基座边，单手轻转高脚杯，侧脸望向翻涌的暮色海潮",
     "location": "孤悬海岬的废弃石造灯塔基座旁",

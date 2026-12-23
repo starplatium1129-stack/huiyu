@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3188,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "mikasa_ackerman_swimsuit_allure",
     "characterId": "mikasa_ackerman",
@@ -16,7 +16,7 @@
     "lighting": "一轮红日从海平面喷薄而出，浓烈橙红晨曦投射在被海浪打湿的健美腹肌与岩石纹理上，光影轮廓分明",
     "camera": "heroic low-angle wide framing, crisp dawn sea spray",
     "mood": "坚毅专注、健美力量与毫无保留的守护意志",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

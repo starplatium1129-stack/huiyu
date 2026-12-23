@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arihara_nanami_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3504,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "arihara_nanami_lingerie_whisper",
     "characterId": "arihara_nanami",
@@ -16,7 +16,7 @@
     "lighting": "公寓走廊温暖的吸顶灯暖光，在粉色珊瑚绒睡衣的毛绒质感上打出蓬松可爱的微光",
     "camera": "竖构图平视略俯的门前走廊视角，凸显上方壁灯与下方木托盘层次，浅景深",
     "mood": "甜美狡黠、家庭温情与秘密特工的灵动亲昵",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

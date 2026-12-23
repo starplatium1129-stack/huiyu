@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3425,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "iino_miko_lingerie_whisper",
     "characterId": "iino_miko",
@@ -16,7 +16,7 @@
     "lighting": "床角小夜灯泛出柔和暖橘微光，房间其余处沉入静谧青蓝夜影",
     "camera": "竖构图微俯拍，柔软床品包裹睡颜，上方微暗夜墙留白营造宁静助眠感。",
     "mood": "治愈、安心、安静柔软",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "Curled safely in the quiet corner of her single bed, she hugs a soft plush bear pillow close against her chest with her eyes gently closed in peaceful rest. Rising above the pale headboard, muted evening walls absorb faint warm bounce from the dim hallway. Delicate crumpled cotton bedsheet folds wrap snugly around her peaceful silhouette. Along the lower left rests a small wireless audio speaker box on the bed tray, while the lower right holds a glowing amber nightlight resting on a wooden shelf. Soft warm nightlight warmth balances cool blue bedtime shadows in a vertical candid angle with shallow depth of field.",
     "animaCaption": "She curls securely inside the soft corner of her single bed, hugging a plush bear cushion close with her eyes peacefully shut in tranquil sleepiness. Above the pale headboard, calm bedroom walls stay bathed in gentle nocturnal shadow. Cozy cotton folds encircle her resting figure. A sleek minimalist audio speaker rests quietly on the lower left, paired with a warm glowing nightlight on a wooden ledge at the lower right. Warm amber glow contrasts cool blue night air in a vertical candid composition.",
-    "nsfwTokens": [
-      "white nightgown",
-      "long sleeves",
-      "high collar",
-      "buttons",
-      "frills",
-      "pajamas"
-    ],
-    "nsfwProse": "She wears a prim, double-layered white cotton nightdress with delicate chest pintucks, frilled cuffs, and a modest high collar buttoned neatly to her throat.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

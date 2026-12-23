@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mayuri_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3480,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shiina_mayuri_swimsuit_allure",
     "characterId": "shiina_mayuri",
@@ -16,7 +16,7 @@
     "lighting": "明亮上午阳光穿透半透明遮阳伞边缘，在细沙与草席上投下清晰光影切线",
     "camera": "略高角度四分之三侧视，轻快宽幅海岸景深镜头",
     "mood": "明快、甜美、轻松、夏日",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -72,17 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits comfortably on a woven straw mat beneath a bright beach umbrella, looking down happily while cradling a melting two-tone soda popsicle in both hands for a small bite. A small cooler box, a chilled bottle of barley tea, and a seashell bucket rest near the mat rim. Drifted white sand, a folded linen cloth near her feet, and colorful paper pinwheels planted nearby add cheerful seaside clutter. The striped umbrella pole anchors cool shade to the left, while translucent turquoise shallows and a green headland shimmer brightly on the right. Crisp morning sun contrasts sharply with canopy shade as tiny droplets drip off the popsicle into the sand, shot from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
     "animaCaption": "She sits on a woven straw mat under a beach umbrella, looking down cheerfully while holding a melting soda popsicle in both hands. A cooler box, chilled tea bottle, and seashell bucket rest near the mat edge. Drifted white sand, a folded linen cloth near her feet, and paper pinwheels add playful beach detail. The umbrella pole anchors cool shade to the left, while turquoise shallows shimmer on the right. Morning glare contrasts with canopy shade as melting drops fall, in a slightly elevated three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "blue swimsuit",
-      "swimdress",
-      "daisy print",
-      "frills",
-      "sweetheart neckline",
-      "bare shoulders",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a vintage pastel sky-blue one-piece swimdress patterned with tiny white daisies, layered ruffled hems, and a sweetheart neckline.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

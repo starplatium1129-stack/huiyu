@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kotori_itsuka_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3467,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kotori_itsuka_lingerie_whisper",
     "characterId": "kotori_itsuka",
@@ -16,7 +16,7 @@
     "lighting": "午后暖金色斜阳穿过窗帘缝隙，在绒面沙发与地毯上投射出柔和亮斑",
     "camera": "微俯三分之二侧角竖屏构图，前景自然虚化茶几果盘。",
     "mood": "慵懒、惬意、甜暖而略带孩子气",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tsunako",
@@ -74,15 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She reclines sideways across the plush velvet chaise lounge, lightly holding a slender candy stick while turning her gaze toward the sunlit living room table. High above the cozy sofa, a sunlit cream wall displays a framed minimalist pastel print softened by airy afternoon glare. Along the lower left edge, a plush strawberry-shaped cushion rests neatly against folded fleece throws draped across the seat edge. Near the lower right corner, a low glass coffee table gleams beneath a small ceramic dessert plate holding sliced fruit. Warm golden afternoon sun contrasts with cool shaded living room corners in a slightly elevated vertical candid perspective with gentle shallow depth of field.",
     "animaCaption": "She leans sideways on a plush velvet chaise lounge, holding a thin candy stick while glancing calmly toward the sunlit coffee table. Above her, a bright cream wall holds a framed pastel print in soft afternoon light. Below, a strawberry throw cushion sits opposite a low glass coffee table with a ceramic dessert plate. Warm sunlight softens cool interior shadows in a vertical candid angle with shallow depth of field. Soft highlights across the velvet cushions and glass tabletop create a relaxed and welcoming afternoon mood.",
-    "nsfwTokens": [
-      "red babydoll",
-      "strawberry print",
-      "white ribbon",
-      "ruffles",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a short crimson strawberry-print linen babydoll nightdress laced with criss-cross white satin ribbons at the bust and a ruffled hem revealing her bare legs and bare feet.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

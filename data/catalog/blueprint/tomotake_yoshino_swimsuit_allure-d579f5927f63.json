@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tomotake_yoshino_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3295,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T17:43:08.394097600+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "tomotake_yoshino_swimsuit_allure",
     "characterId": "tomotake_yoshino",
@@ -16,7 +16,7 @@
     "lighting": "黎明初升的粉金色晨霞穿透薄雾，在镜面般的海水与朱漆木柱上泛出柔和灵光",
     "camera": "略高角度四分之三侧视，空灵宽幅景深构图",
     "mood": "静谧、圣洁、空灵、黎明",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -71,12 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She crouches lightly on mossy stone steps emerging from mirror-calm shallows beneath a majestic vermilion torii gate, looking down as her fingertip ripples the glassy water. A weathered stone lantern rests beside the lower step alongside a small wooden offering tray drifting near the tide edge. Barnacles on damp stone cracks, a folded linen cloth on a dry ledge, and fallen floating leaves add quiet authenticity. Misty pine-covered shoreline rocks fade gently to the left, while soaring vermilion pillars mirror unbroken across pink dawn water on the right. Soft rose-gold sunrise glow pierces cool indigo mist as concentric rings expand outward, framed from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
     "animaCaption": "She crouches on mossy stone steps in calm shallows beneath a vermilion torii gate, looking down as her fingertip ripples the glassy water. A weathered stone lantern and floating wooden offering tray rest nearby. Barnacles on damp stone, a folded linen cloth, and drifting leaves add tranquil detail. Misty pine rocks fade to the left, while vermilion torii pillars mirror across dawn water on the right. Rose-gold sunrise pierces cool mist as delicate ripples expand, in a slightly elevated three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "purple bikini",
-      "wrap bikini",
-      "bare shoulders",
-      "thighs"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.17,

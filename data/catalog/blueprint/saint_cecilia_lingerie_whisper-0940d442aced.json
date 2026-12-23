@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saint_cecilia_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3266,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "saint_cecilia_lingerie_whisper",
     "characterId": "saint_cecilia",
@@ -16,7 +16,7 @@
     "lighting": "金灿灿的初升晨光从高耸拱窗穿透而入，给纯白被褥镀上一层温暖的天使金晕",
     "camera": "竖幅中轴偏下构图，上方拱窗晨光与两侧花器衬托，浅景深虚化远景。",
     "mood": "备受宠溺的呆萌圣女日常，圣洁与无防备的娇憨完美融合",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -73,15 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She leans lazily against plump pillows in morning bedding, lifting her right hand near her temple to rub away sleep while smiling gently off to the left toward bright window light. High above, an arched stone window transom channels crisp Sunday morning brightness across smooth cream plaster walls. To the left stands a slender glass vase holding a fresh white lily against soft drifting light. Along the right ledge rests a small carved wooden box, above a woven beige rug warmed by early sun. Creamy morning radiance contrasts with cool stone-blue shadows in vertical candid framing with a shallow depth of field.",
     "animaCaption": "She lounges half-buried among soft pillows on a Sunday morning, raising one hand gently near her eyes with a sleepy smile turned toward off-camera dawn light. An arched stone window glows softly overhead against clean plaster walls. On the left, a tall glass vase holds a white lily, while a carved wooden box rests on the right sill above a warm woven rug. Golden sunrise highlights balance cool shaded stone corners. Vertical candid composition with shallow depth of field and blurred background.",
-    "nsfwTokens": [
-      "white nightgown",
-      "cotton nightdress",
-      "frills",
-      "buttons",
-      "loose clothes",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a soft ivory-white pure cotton ruffled nightdress with tiny pearlescent front buttons and a scalloped collar, half-tucked beneath a fluffy white duvet.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.28,

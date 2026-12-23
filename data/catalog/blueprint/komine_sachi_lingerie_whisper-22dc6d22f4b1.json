@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komine_sachi_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3298,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "komine_sachi_lingerie_whisper",
     "characterId": "komine_sachi",
@@ -16,7 +16,7 @@
     "lighting": "清凉晨曦透过随风起伏的白色纱帘洒落室内，整体明亮柔和而端庄",
     "camera": "略微抬高的三分之二侧角竖屏构图，前景自然虚化床边拖柜。",
     "mood": "安静、端庄、柔和而充满信任感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -75,16 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She sits upright along the tidy bed edge with her hands calmly folded together, tilting her head gently sideways toward the rising morning light beyond the glass. Across the upper frame, sheer white curtains drift inward along the tall window frame in the pale breeze. Along the middle right side, clear windowpanes reveal a calm dawn sky streaked with faint apricot haze. Down at the lower right, a small porcelain vase holds fresh white freesia stems near a neat woven rug lining the floorboards. Crisp pale morning daylight balances soft cool indoor shadows in a slightly elevated vertical candid perspective with gentle shallow depth of field.",
     "animaCaption": "She sits neatly on the edge of a tidy bed with folded hands, tilting her head toward soft morning light outside the window. Above her, sheer white curtains sway slightly across the bright frame. To the right, clear glass reveals a pale dawn sky above a small porcelain vase of white flowers and a woven rug below. Soft cool shadows blend with crisp sunrise glow in a vertical candid angle with shallow depth of field. Subtle morning haze softens the distant skyline beyond the glass, lending the room an airy peaceful clarity.",
-    "nsfwTokens": [
-      "white lingerie",
-      "lace bra",
-      "ruffles",
-      "see-through",
-      "white choker",
-      "white panties",
-      "bare thighs"
-    ],
-    "nsfwProse": "She wears a pure white maid-inspired sheer ruffled lace bralette with delicate apronette trim, a sheer frilled lace choker, and matching sheer high-cut panties.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

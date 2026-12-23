@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tomotake_yoshino_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3296,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "tomotake_yoshino_lingerie_whisper",
     "characterId": "tomotake_yoshino",
@@ -16,7 +16,7 @@
     "lighting": "温泉水面反光的柔和水波光斑，与木栈道旁挂着的昏黄纸提灯交相辉映",
     "camera": "graceful wide horizontal framing under cascading wisteria blossoms overlooking the lantern-lit koi pond",
     "mood": "古风巫女的绝对温婉与奉献精神，清幽高雅中透着极致柔媚",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

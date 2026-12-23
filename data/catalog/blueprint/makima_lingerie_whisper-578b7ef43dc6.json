@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makima_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3176,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "makima_lingerie_whisper",
     "characterId": "makima",
@@ -16,7 +16,7 @@
     "lighting": "玻璃幕墙透入的冷灰雨夜城市光与室内隐藏暖白灯带形成极度克制的高反差",
     "camera": "竖屏平视微偏斜角抓拍，借雨水玻璃幕墙拉出冷峻建筑秩序感",
     "mood": "冷静、压抑、极简而深不可测的雨夜氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -77,17 +77,8 @@
     ],
     "promptProse": "She sits centered with composed stillness on a sleek charcoal leather sofa, interlacing her slender fingers neatly over her lap as her quiet gaze rests downward on a solitary ceramic cup upon the table. Towering overhead, seamless floor-to-ceiling glass curtain walls glisten with vertical rivulets of torrential rain framed against a cold steel-grey skyline. Strict minimalist lines along concrete columns impose stark architectural symmetry across the hushed penthouse. Below the sofa edge, a dark polished stone coffee table holds a matte white espresso cup beside a low brushed-steel tray. Cool overcast storm light cuts sharply against faint warm recessed ceiling strips in an austere vertical candid perspective with crisp shallow depth of field.",
     "animaCaption": "She sits motionless at the center of a dark minimalist leather sofa, hands folded calmly over her lap while looking down toward a white cup resting on the low table. Soaring glass curtain walls streak vertically with heavy rain against a moody slate-grey sky above. Below, a sleek stone coffee table carries a solitary matte cup and a slim metallic tray. Cool storm daylight contrasts crisp warm interior downlights in a stark vertical candid composition refined with shallow depth of field.",
-    "nsfwTokens": [
-      "black lingerie",
-      "black lace",
-      "corset",
-      "babydoll",
-      "see-through",
-      "choker",
-      "cleavage",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a razor-tailored pure-black sheer floral lace corset babydoll with contoured underwire cups and a slender black velvet choker, revealing her pale shoulders and crossed bare legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

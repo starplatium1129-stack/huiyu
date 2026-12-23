@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_chika_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3472,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "komari_chika_lingerie_whisper",
     "characterId": "komari_chika",
@@ -16,7 +16,7 @@
     "lighting": "桌面小台灯的暖黄色聚光笼罩周身，房间其余角落沉浸在蓝调暮霭中",
     "camera": "竖屏略高斜侧抓拍，借高叠精装书与黄铜台灯暖光营造局促幽静的书房氛围。",
     "mood": "内向文学少女的极度害羞，安静怯弱却让人怜惜",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

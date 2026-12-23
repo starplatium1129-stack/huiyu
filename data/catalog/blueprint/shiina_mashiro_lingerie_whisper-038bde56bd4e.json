@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3324,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shiina_mashiro_lingerie_whisper",
     "characterId": "shiina_mashiro",
@@ -16,7 +16,7 @@
     "lighting": "清晨窗外渗入的淡金色破晓柔光斜洒在满地画布与微尘空气中",
     "camera": "略高角度四分之三侧视，自然宽幅景深镜头",
     "mood": "宁静、纯澈、专注、清晨微凉",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -73,17 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged on the paint-speckled wooden floor of the Sakura Hall art room at dawn, looking down quietly while dipping a fine brush into paint for a small unfinished canvas beside her knee. A tall wooden easel stands nearby among dented paint tins, a stained palette, and cloudy brush jars. Baumkuchen wrappers beside an open sketchbook, leaning stretched canvases, and a folded linen cloth near her feet fill the room with daily life. A sliding paper screen door rests in shadow to the left, while a broad eastern window glowing with rose-gold morning sky opens on the right. Gentle dawn light slices through cool interior shadows as dust motes drift upward, photographed from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
     "animaCaption": "She sits cross-legged on a paint-flecked wooden floor at dawn, looking down while dipping a brush to outline a small canvas. A tall wooden easel, dented paint tins, a stained palette, and brush jars surround her. Baumkuchen wrappers, leaning canvases, and a linen cloth near her feet add studio clutter. A sliding screen door sits in shadow to the left, while a dawn-lit window glows on the right. Soft morning sun meets cool shade with floating dust motes, in a slightly elevated three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "white nightgown",
-      "slip dress",
-      "see-through",
-      "sheer",
-      "spaghetti straps",
-      "bare shoulders",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a featherweight pure white semi-translucent double-layer chiffon slip dress with ultra-thin straps, standing barefoot on the studio floor.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.16,

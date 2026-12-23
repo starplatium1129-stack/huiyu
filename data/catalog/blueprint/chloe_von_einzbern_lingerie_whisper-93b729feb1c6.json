@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chloe_von_einzbern_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3342,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "chloe_von_einzbern_lingerie_whisper",
     "characterId": "chloe_von_einzbern",
@@ -16,7 +16,7 @@
     "lighting": "月光从阳台飘窗射入，在深粉镂空蕾丝吊带与诱惑古铜肌肤上勾勒出惹火的银亮高光",
     "camera": "竖构图低角度微侧近景，捕捉床尾垂发与软绒地毯层次",
     "mood": "魅惑挑逗、小恶魔玩味、令人心惊肉跳的索求",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
@@ -71,12 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She lounges playfully across the cushioned foot of the bed with her head tilted slightly back so her long reddish-brown hair cascades down toward the plush floor rug, curving her lips into a mischievous smile as her gaze drifts calmly toward the night window. Overhead, quiet pastel ceiling moldings reflect faint silver moonbeams coming from high window glass. Soft bedroom wall shadows stretch gently downward behind the padded footboard curve. Below her cascading locks, deep shag cream rug fibers rest smoothly across warm hardwood floorboards near the lower frame edge. Cool silver moonlight offsets warm dusty amber bedroom shadows at a candid vertical angle with shallow depth of field.",
     "animaCaption": "Lounging lazily across the foot of the bed, she tilts her head slightly back so her long hair drapes above the plush floor rug, wearing a playful smile while looking toward the quiet night window. Overhead, delicate ceiling molding catches pale moonlit reflections. Along the bottom floor, deep cream rug fibers soften warm hardwood planks beneath the footboard. Cool midnight light balances warm interior shadows in a candid vertical portrait frame with softly blurred background depth and gentle tonal balance.",
-    "nsfwTokens": [
-      "pink babydoll",
-      "sheer lace",
-      "lingerie",
-      "bare legs"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,

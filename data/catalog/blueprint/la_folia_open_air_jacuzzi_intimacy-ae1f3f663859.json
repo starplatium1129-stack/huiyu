@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_open_air_jacuzzi_intimacy",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2200,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "la_folia_open_air_jacuzzi_intimacy",
     "characterId": "la_folia_rihavein",
@@ -57,7 +57,7 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
       0.18,

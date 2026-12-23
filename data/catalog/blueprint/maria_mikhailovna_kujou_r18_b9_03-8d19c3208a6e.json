@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_r18_b9_03",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 806,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "轻靠并双手撑在梳妆木桌边缘，微偏头温柔望向桌上的鲜花花瓶与柔和镜影。",
-    "adult": true,
-    "animaStyleHint": "r18_elegant_boudoir",
+    "adult": false,
+    "animaStyleHint": "",
     "camera": "竖屏斜侧微低抓拍，借前景花瓶与柔焦窗帘营造优雅纵深，浅景深。",
-    "category": "更衣事故",
+    "category": "私密温存",
     "characterId": "maria_mikhailovna_kujou",
     "coverageTags": [
       "nsfw",

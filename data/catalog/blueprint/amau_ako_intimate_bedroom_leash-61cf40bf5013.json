@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_intimate_bedroom_leash",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2099,
   "createdAt": "2026-10-27T16:23:09.430+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "amau_ako_intimate_bedroom_leash",
     "characterId": "amau_ako",
     "outfitId": "silk_camisole_nightwear",
     "title": "居室床榻的柔和夜光",
-    "category": "深层欢愉",
+    "category": "私密温存",
     "description": "安静私密的居室深夜里，她半跪在柔软床榻的蓬松枕间，微低头闭目浅笑，侧颊轻靠在松软被褥边缘。",
     "recommendedSize": "1024x1536",
     "location": "柔和温暖的私密居室床榻",
@@ -60,11 +60,8 @@
     "rating": "R15",
     "sampleRating": "R15",
     "mature": false,
-    "adult": true,
-    "nsfwTokens": [
-      "cleavage",
-      "bare thighs"
-    ],
+    "adult": false,
+    "nsfwTokens": [],
     "mossCharacterBox": [
       0.18,
       0.14,
@@ -99,6 +96,7 @@
           0.97
         ]
       }
-    ]
+    ],
+    "nsfwProse": ""
   }
 }

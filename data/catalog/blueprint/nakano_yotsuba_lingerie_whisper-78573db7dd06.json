@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3391,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nakano_yotsuba_lingerie_whisper",
     "characterId": "nakano_yotsuba",
@@ -16,7 +16,7 @@
     "lighting": "明艳的初夏晨光自侧面泼洒而入，在紧致白皙的小腹与修长四肢上泛起健康光芒",
     "camera": "bright airy low-angle three-quarter shot framed through sunlit terrace plants",
     "mood": "如向日葵般灿烂纯净的治愈活力，毫无保留的开朗与健美魅力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

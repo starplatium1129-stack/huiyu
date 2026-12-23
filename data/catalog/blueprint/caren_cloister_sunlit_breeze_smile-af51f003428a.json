@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_cloister_sunlit_breeze_smile",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 214,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "caren_cloister_sunlit_breeze_smile",
     "title": "修道院回廊的午后微风",
@@ -69,7 +69,7 @@
       "serene",
       "cloister"
     ],
-    "adult": true,
+    "adult": false,
     "sampleRating": "All",
     "animaCaption": "Leaning calmly against a carved limestone cloister pillar, she folds her hands lightly and turns toward the garden. Her serene side profile gazes softly across the sunlit green lawn and distant courtyard fountain off-frame. Above her arch weathered Gothic stone vaults framing crisp blue afternoon sky and delicate tracery. To her left gleam a tiered stone fountain and trimmed boxwood hedges above striped limestone corridor slabs below. Warm afternoon sunbeams cut richly across cool shaded cloister stone in a tranquil vertical composition with shallow depth of field.",
     "mossCharacterBox": [

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3168,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "swire_arknights_lingerie_whisper",
     "characterId": "swire_arknights",
@@ -16,7 +16,7 @@
     "lighting": "室内暖金暗灯与窗外绚烂霓虹冷蓝光影交映",
     "camera": "略高机位斜侧广角构图，奢华夜景散景",
     "mood": "骄傲慵懒、尽享高空夜色与静谧松弛感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She reclines confidently on a plush charcoal velvet chaise lounge beside a penthouse pool at midnight, holding a glass of ruby juice while looking toward the neon skyline. On the polished black marble side table sit a crystal ice bucket with silver tongs, a small ceramic saucer of sliced citrus, and a neatly folded linen cloth draped beside a brass candle holder. Condensation beads on the chilled glass bowl, gentle pool reflections ripple across the tiled ceiling, and a pair of glossy magazines lie slightly fanned on the lower shelf. Left, golden sconces warm dark wood panels; right, tall windows reveal bright skyscrapers and night traffic. Warm amber interior lamps balance electric cyan-and-magenta city glow as light glimmers across the water surface in a slightly elevated candid wide shot with lush bokeh.",
     "animaCaption": "She reclines on a velvet chaise lounge beside a penthouse pool at midnight, holding a glass of ruby juice while looking away toward the neon skyline. A crystal ice bucket, sliced citrus on a saucer, and a folded linen cloth beside a brass candle rest on the marble table. Cold droplets bead on the glass, shimmering water ripples reflect overhead, and two magazines lie on the lower shelf. Warm golden sconces glow along dark wood panels on the left, while tall windows overlook bright skyscrapers on the right. Warm amber accents meet vivid city neon glow in a slightly elevated candid wide shot.",
-    "nsfwTokens": [
-      "black slip dress",
-      "silk nightgown",
-      "gold embroidery",
-      "chain straps",
-      "high-slit dress",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears an ink-black heavy silk slip gown with delicate gold chain straps, metallic gold tiger embroidery, and a thigh-high slit.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.14,
       0.28,

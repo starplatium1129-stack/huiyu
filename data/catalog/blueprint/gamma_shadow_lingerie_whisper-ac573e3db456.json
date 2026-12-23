@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gamma_shadow_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3513,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "gamma_shadow_lingerie_whisper",
     "characterId": "gamma_shadow",
@@ -16,7 +16,7 @@
     "lighting": "商会顶层水晶吊灯散发出的奢华暖白光束，照亮知性深蓝真丝高开叉睡裙与丰腴优雅身段",
     "camera": "竖幅典雅偏侧构图，暖琥珀台灯辉光与落地窗冷蓝夜色对照，浅景深虚化",
     "mood": "知性干练、大商贾自信、千钧一发平地摔的反差萌",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits poised in the high-backed office chair, cradling a neat plain folder steadily atop her knee while touching her free fingertips lightly against the desk rim with a confident off-frame smile. High overhead, an ornate brass chandelier casts mellow amber pools across dark paneled ceiling moldings. At the lower left, neatly stacked plain leather folders sit squared solidly against quiet cool sapphire night shadows. At the lower right, a polished dark mahogany desk edge mirrors faint crisp reflections of distant evening glow. Warm golden chandelier light contrasts richly with chilly slate-blue office shadows, captured in vertical candid framing with shallow depth of field.",
     "animaCaption": "She sits composed in a tall office chair beside a mahogany desk late at night, balancing a plain leather folder calmly across her lap while smiling wisely sideways off-frame. Overhead, a brass chandelier glows softly amber against dark moldings. Below left rest neat stacked leather folders; below right gleams polished mahogany wood under cool window shadows. Rich golden warmth meets crisp midnight slate blue in vertical candid framing with shallow depth of field and softly blurred background details.",
-    "nsfwTokens": [
-      "navy silk wrap gown",
-      "satin nightgown",
-      "high-slit dress",
-      "waist sash",
-      "gold-rimmed glasses",
-      "bare legs",
-      "slippers"
-    ],
-    "nsfwProse": "She wears a heavyweight navy-blue silk satin wrap nightgown with an empire waist sash and sweeping high side slit, styled with gold-rimmed glasses and heeled slippers.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

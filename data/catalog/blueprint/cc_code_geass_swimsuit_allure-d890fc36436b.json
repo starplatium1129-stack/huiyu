@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "cc_code_geass_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3302,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "cc_code_geass_swimsuit_allure",
     "characterId": "cc_code_geass",
     "category": "夏日海滩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

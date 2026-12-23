@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asia_argento_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3464,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "asia_argento_lingerie_whisper",
     "characterId": "asia_argento",
@@ -16,7 +16,7 @@
     "lighting": "纯净暖白的清晨阳光透过薄纱倾泻，室内阴影柔和通透",
     "camera": "竖幅晨光人像构图，略微俯拍的温柔侧角，借柔和光束与浅景深烘托安宁纯净的氛围。",
     "mood": "纯净、温柔、充满治愈感的清晨氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

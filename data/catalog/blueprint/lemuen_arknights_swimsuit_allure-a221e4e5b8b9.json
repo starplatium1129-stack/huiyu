@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3183,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "lemuen_arknights_swimsuit_allure",
     "characterId": "lemuen_arknights",
@@ -16,7 +16,7 @@
     "lighting": "温润明亮的热带下午光线，穿过头顶天使光环在纯白连体泳装与膝头毛毯上勾勒出柔和圣洁的金边",
     "camera": "wide coastal horizon shot along the wooden boardwalk toward sparkling turquoise surf",
     "mood": "恬淡安详、温柔通透与经历风霜后的绝对释怀",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

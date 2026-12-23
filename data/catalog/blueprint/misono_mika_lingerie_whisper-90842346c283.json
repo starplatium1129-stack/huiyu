@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3185,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "misono_mika_lingerie_whisper",
     "characterId": "misono_mika",
@@ -16,7 +16,7 @@
     "lighting": "清冷星辉洒满白色石栏与雕花长椅，回廊壁灯散出微弱温金暖光柔化边缘",
     "camera": "竖屏略低仰拍抓拍，汉白玉拱廊与璀璨星海拉出辽阔纵深",
     "mood": "纯净、梦幻、带着祈愿与静夜温柔期待的童话诗意",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -76,16 +76,8 @@
     "negativeTokens": [],
     "promptProse": "She sits gracefully upon the carved white marble bench, propping her cheek thoughtfully against one palm while tilting her face upward toward a bright shooting star arcing across the night sky. Towering overhead, lofty chalk-white arches open directly onto a vast glittering starfield brushed faintly with delicate silver nebula wisps. Along the narrow left and right flanks, fluted stone balustrades catch cool stellar sheen beside quiet iron terrace lanterns. Beneath her knees, pale smooth marble flagstones mirror gentle amber lantern glow against long cool indigo night shadows. Crisp starlight silver contrasts warm flickering lantern gold in a vertical candid framing with shallow depth of field.",
     "animaCaption": "She rests calmly upon an ornate white marble terrace bench, resting her cheek softly on one hand while gazing upward toward a radiant shooting star crossing the cosmos. Tall carved stone arches silhouette cleanly beneath a vast starry night sky overhead. Fluted balustrades and warm iron lanterns frame both narrow sides neatly. Luminous marble paving stretches smoothly below in a magical vertical composition. Crisp stellar silver sheen contrasts warm flickering lantern gold across the marble terrace in a serene vertical candid framing with shallow depth of field.",
-    "nsfwTokens": [
-      "pink babydoll",
-      "lilac sheer dress",
-      "star print",
-      "feather straps",
-      "see-through",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a pearly pink-and-lilac double-layered sheer chiffon babydoll dusted with tiny silver stars and trimmed with white feathers along the straps.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.28,

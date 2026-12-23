@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshiguma_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3144,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hoshiguma_arknights_lingerie_whisper",
     "characterId": "hoshiguma_arknights",
@@ -16,7 +16,7 @@
     "lighting": "矮几和纸提灯泛出暖橘光晕，巨盾漆面与远处屏风浸在深青夜色中",
     "camera": "竖构图微俯拍，漆面巨盾靠在后侧壁面，低矮木几与暖灯构成沉稳层次。",
     "mood": "豪爽、松弛又富有江湖侠气的深夜小酌",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -71,16 +71,8 @@
     "negativeTokens": [],
     "promptProse": "Sitting cross-legged comfortably on a thick tatami floor cushion, she holds a wide ceramic sake bowl steadily in one hand while turning her head with an easygoing confident smile toward the warm lantern side. Rising against the rear plaster wall, a grand dark-lacquered shield frame leans securely beneath subtle timber trim. Quiet woven tatami textures and warm paper-screen reflections envelop the calm private room. Along the lower left sits a low rustic wooden side table resting flat, while the lower right holds a dark ceramic sake carafe beside the cushion edge. Warm amber lantern light balances cool deep shadow across lacquer wood in a vertical candid angle with shallow depth of field.",
     "animaCaption": "She sits cross-legged comfortably on a thick tatami cushion, raising a wide ceramic sake bowl lightly with one hand while smiling warmly off to the side. Behind her, a tall dark-lacquered shield rests against quiet plaster walls beneath warm timber beams. Muted woven mats frame the peaceful late-night room. A low rustic wooden table anchors the lower left, paired with a dark ceramic sake bottle on the lower right. Warm amber glow contrasts cool lacquer shadows in a vertical candid view.",
-    "nsfwTokens": [
-      "black robe",
-      "open robe",
-      "wide sleeves",
-      "rope belt",
-      "silk linen",
-      "toned abs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a loose open-collar ink-black silk-linen lounging robe with wide raglan sleeves and a thick rope tie, parted casually at the front over her toned waist.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_r18_actor_dressing",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 968,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "跪坐在整洁明亮的烤箱前木质地垫上，一手轻握木勺一手轻拭膝边微白面粉，望向炉窗微笑",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@rella",
-    "animaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "",
     "camera": "暖调低机位三分之二侧角竖屏抓拍，清透晨光勾勒轮廓",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "kurokawa_akane",
     "coverageTags": [
       "special_nsfw"

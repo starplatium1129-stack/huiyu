@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3172,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "roxy_migurdia_lingerie_whisper",
     "characterId": "roxy_migurdia",
@@ -16,7 +16,7 @@
     "lighting": "悬浮在空中的温和水系照明光球，散发着如水波般轻柔晃动的海蓝光晕",
     "camera": "竖屏暖调近景构图，旁侧石墙窗框与古老魔法典籍营造静谧氛围。",
     "mood": "老师身份与娇小体型的反差萌，害羞、认真又透着深切爱意",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -76,17 +76,8 @@
     ],
     "promptProse": "She sits quietly along the wooden bed edge hugging a polished wooden staff close against her side, flushing faintly as she lowers her gaze toward warm taper light over the wood grain. High above her peaceful chamber, rough-cut stone walls frame muted twilight shadows rising toward dark timber ceiling beams. Near the lower left edge, stacked leather arcane tomes rest heavily atop a worn desk edge catching faint golden rim sheen. Beside the lower right corner, a glowing wax taper casts soft rippling amber warmth across smooth floor planks. Warm flickering golden flame contrasts richly against cool stone shadows in a gentle vertical candid perspective with soft shallow depth of field.",
     "animaCaption": "She sits calmly on the edge of a wooden bed holding a smooth wooden staff, looking down shyly toward warm taper glow against dark wood grain. Overhead, rough stone bedroom walls hold quiet midnight shadows beneath timber beams. Below, stacked antique leather books sit opposite a glowing cream wax taper casting warm amber light. Golden flame balances cool stone blues in a vertical candid angle with shallow depth of field. Subtle reflections glint along the carved wood grain, keeping the study bedroom cozy and mysterious.",
-    "nsfwTokens": [
-      "blue nightgown",
-      "camisole",
-      "slip dress",
-      "sheer",
-      "pleated",
-      "ribbon",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears an ocean-blue double-layered sheer chiffon camisole slip with fine accordion pleats, tiny white ribbon bows, and a scalloped hem, barefoot on the wool rug.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

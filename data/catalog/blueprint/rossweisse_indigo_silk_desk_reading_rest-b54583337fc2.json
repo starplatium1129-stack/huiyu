@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_indigo_silk_desk_reading_rest",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 2766,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rossweisse_indigo_silk_desk_reading_rest",
     "characterId": "rossweisse",
@@ -58,7 +58,7 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
       0.19,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3159,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "mon3tr_arknights_swimsuit_allure",
     "characterId": "mon3tr_arknights",
@@ -16,7 +16,7 @@
     "lighting": "暗礁荧光海藻泛起冷冽幽绿微光，月蚀微光自洞口斜洒在潮湿岩壁与浪花上",
     "camera": "低机位仰拍宽画幅斜角构图，借溶洞拱顶轮廓与飞溅潮雾构建宏大奇幻空间感",
     "mood": "冷冽、神秘、充满荒野深海寂静张力的夜间伏击感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -70,15 +70,8 @@
     "negativeTokens": [],
     "promptProse": "She crouches on one knee atop the slick black basalt ledge of a sea cave, pressing one palm flat against the wet stone while gazing outward across the surging dark tide. Jagged tide pools shimmer in the foreground ringed by luminous emerald algae clinging to barnacle-encrusted rocks and glistening salt spray. Driftwood splinters, smooth sea-worn pebbles, and a cluster of pale seashells lodge in the rocky crevices near her feet. To the left a towering natural rock arch opens toward churning moonlit ocean waves, on the right dripping stalactites descend into deep cavern shadows, and misty sea horizons recede into the dark background. Cold bioluminescent green light contrasts sharply with pale lunar highlights as frothy sea spray drifts inward, captured in a low-angle three-quarter wide shot with dramatic depth of field.",
     "animaCaption": "She crouches on one knee along a slick black basalt ledge, bracing one palm on wet rock while gazing out over the surging night tide. Foreground tide pools glow with bioluminescent green algae beside barnacle-covered stones and damp sea spray. Driftwood fragments, worn pebbles, and pale seashells settle into rocky crevices near her feet. A jagged cave arch frames moonlit waves on the left, dripping stalactites hang on the right, and misty sea horizons darken the background. Emerald algae glow contrasts against pale lunar light as ocean mist drifts inside, framed in a low-angle wide view.",
-    "nsfwTokens": [
-      "black one-piece swimsuit",
-      "highleg",
-      "cutout swimsuit",
-      "glowing green lines",
-      "tight swimsuit",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a form-fitting black textured high-leg aquatic one-piece suit traced with luminescent emerald seams and geometric cutouts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.24,
       0.34,

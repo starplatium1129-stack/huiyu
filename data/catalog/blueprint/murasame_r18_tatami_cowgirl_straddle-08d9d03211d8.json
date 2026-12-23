@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "murasame_r18_tatami_cowgirl_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1132,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "安静坐于榻榻米软垫上，双手轻搭矮几边缘低头凝视茶杯升起的白烟。",
-    "adult": true,
+    "adult": false,
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "vertical peaceful tatami room framing capturing low wooden table steam and soft paper lantern glow",
-    "category": "深层欢愉",
+    "category": "私密温存",
     "characterId": "murasame",
     "coverageTags": [
       "cowgirl"
     ],
     "description": "静谧的和室夜晚，她端坐在榻榻米中央的软垫上，低头轻触面前的木质茶盘与和纸灯笼，暖光漫过草席纹理。",
     "id": "murasame_r18_tatami_cowgirl_straddle",
-    "kreaStyleHint": "r18_sensual_cg",
+    "kreaStyleHint": "",
     "lighting": "低矮和纸行灯散发柔和暖黄光晕，与缘侧窗外清冷竹影形成柔和对比。",
     "location": "铺有榻榻米与纸灯的和室中央",
     "mood": "安详、古朴、带着淡淡幽静氛围的日式夜晚。",

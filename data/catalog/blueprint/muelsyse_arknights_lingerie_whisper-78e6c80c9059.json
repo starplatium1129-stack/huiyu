@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3123,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "muelsyse_arknights_lingerie_whisper",
     "characterId": "muelsyse_arknights",
@@ -16,7 +16,7 @@
     "lighting": "水池底部的青碧色防水射灯向上投射，在少女肌肤与周围水生植物上泛起粼粼水纹",
     "camera": "ethereal low environmental shot skimming over the glowing water lilies toward the sunlit glass dome",
     "mood": "水灵剔透、狡黠俏皮的精灵魅力，充满湿润清新的浪漫感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -74,16 +74,8 @@
     "negativeTokens": [],
     "promptProse": "Inside a tranquil botanical glasshouse after closing hours, warm humid light filters through arched glass panels onto a shallow mirror-still hydroponic pool. Seated gracefully on smooth pale stone steps bordering the water, she rests one palm casually beside her while dipping gentle ripples across the glowing surface. Luminous pale-green water lilies drift effortlessly between floating mist wisps, casting delicate turquoise caustics across curved ferns and limestone edges. Turning her head slightly with bright playful eyes and a mischievous gentle smile, she seems to enjoy the serene private sanctuary entirely. The low skimming framing highlights liquid glass clarity, soft botanical luminescence, and enchanting aquatic poise.",
     "animaCaption": "She sits on pale stone steps edging a calm shallow pool inside a luminous botanical glasshouse after dusk. Trailing one hand lightly near the surface to stir tiny sparkling ripples, she turns her head slightly with a playful sparkling smile. Softly glowing water lilies float amid gentle drifting mist while emerald ferns arch delicately along the humid stone borders. Pale turquoise water caustics dance thinly across overhead glass ribs and smooth marble steps around her. The low wide angle blends magical aquatic shimmer with serene botanical elegance.",
-    "nsfwTokens": [
-      "sheer nightgown",
-      "aqua slip dress",
-      "halterneck",
-      "see-through",
-      "wet clothes",
-      "bare back",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a translucent aqua-gradient sheer chiffon halter slip dress with an open back whose damp ruffled hem clings lightly and floats along the water.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.16,
       0.26,

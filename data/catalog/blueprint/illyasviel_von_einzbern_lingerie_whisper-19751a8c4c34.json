@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3225,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_lingerie_whisper",
     "characterId": "illyasviel_von_einzbern",
@@ -16,7 +16,7 @@
     "lighting": "床畔暖金壁灯辉映柔软白色羽绒与木雕床柱，与高窗外幽蓝夜色形成童话对比",
     "camera": "竖构图微低角度正侧取景，顶部收进雕花床幔顶架，底部铺展蓬松绒被与床边软毯",
     "mood": "童真、温馨、古典梦幻",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "Sitting nestled in the middle of a grand cushioned bed, she hugs a giant fluffy white plush bear tightly against her chest with both arms, tilting her head aside to gaze off-camera toward the glowing snowy night. Above her, dark carved wooden canopy bedposts support softly gathered pale cream fabric valances curving across the ceiling height. Along both flanks, dim paneled castle walls and distant arched frost-rimmed panes dissolve into rich winter shadow. Below her, thick quilted ivory bedding spills over a tufted mattress edge next to a plush bedside rug. Warm golden bedside candlelight contrasts delicately with crisp icy blue starlight outside in a vertical candid angle with shallow depth of field.",
     "animaCaption": "In a cozy vertical view, she sits comfortably on a large canopy bed hugging an oversized fluffy white bear plush with both arms while tilting her head sideways off-camera. Overhead, carved wooden canopy beams drape with softly gathered pale valances. Beneath her, billowing ivory quilting meets a plush woven rug resting beside the bedframe. Warm golden interior glow meets cool frosty blue winter light through a shallow depth of field. Soft out-of-focus shadows and delicate plush texture complete the serene winter evening atmosphere.",
-    "nsfwTokens": [
-      "purple nightgown",
-      "velvet",
-      "fur trim",
-      "pom pom",
-      "ruffles",
-      "pajamas"
-    ],
-    "nsfwProse": "She wears a fairytale pastel-lilac crushed-velvet camisole nightdress bordered with soft white faux-fur trim, satin bows, and fluffy pom-pom accents.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

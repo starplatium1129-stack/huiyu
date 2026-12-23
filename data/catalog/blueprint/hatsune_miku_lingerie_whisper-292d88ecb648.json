@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hatsune_miku_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3214,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hatsune_miku_lingerie_whisper",
     "characterId": "hatsune_miku",
@@ -16,7 +16,7 @@
     "lighting": "柔和青蓝与粉紫全息光辉自底座向上漫射，与深邃夜空工作室背景形成鲜明层次",
     "camera": "竖构图微俯斜拍中近景，浅景深虚化半透明全息光环与夜空工坊，突出清透垂直纵深",
     "mood": "梦幻、轻快、科技诗意",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,14 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged on the glowing circular dais, tapping a gentle rhythm softly against her knee with one hand while smiling down warmly at floating cyan soundwave rings spinning ahead. Above her, sweeping translucent holographic arcs shimmer silently against dark curved glass workshop rafters. On the bottom left, glowing teal acrylic edge trim borders the smooth circular stage deck cleanly. On the bottom right, a compact matte wireless audio interface emits faint cyan pulse bars beside the platform rim. Cool electric teal projection light balances tiny warm amber ceiling beacons from a vertical candid angle with shallow depth of field.",
     "animaCaption": "A luminous vertical composition finds her seated cross-legged on a glowing circular platform, tapping a soft beat lightly on her knee while smiling down at spinning cyan waveform arcs. Translucent holographic rings hover quietly across dark glass rafters along the upper frame. At the bottom edge, illuminated teal platform trim sweeps left while a compact matte audio unit glows dimly on the right rim. Cool cyan projection glow balances tiny warm amber ambient accents, captured from a candid vertical angle with a blurred background.",
-    "nsfwTokens": [
-      "black silk camisole",
-      "luminescent cyan seams",
-      "black sleep shorts",
-      "bare shoulders",
-      "bare legs",
-      "barefoot"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,

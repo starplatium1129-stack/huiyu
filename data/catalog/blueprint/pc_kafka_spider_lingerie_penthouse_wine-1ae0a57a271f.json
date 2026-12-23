@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_kafka_spider_lingerie_penthouse_wine",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19032,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_kafka_spider_lingerie_penthouse_wine",
     "characterId": "kafka",
@@ -19,7 +19,7 @@
     "mood": "慵懒、掌控、危险而醉人的诱惑",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -68,14 +68,8 @@
     "promptProse": "She reclines poised sideways against the curved backrest of the plush lounge sofa, gently swirling a slender stemmed wine glass between two fingertips while gazing off with an amused smile toward the shimmering horizon. High above, tall dark glass window mullions frame a deep midnight skyline scattered with hazy turquoise and rose light bokeh. Down at the lower left, a polished dark marble side table supports a weighted glass wine decanter catching thin neon reflections. At the lower right, a brushed brass floor lamp stands squarely beside the sofa corner, casting warm amber highlights over soft cushions. Cool electric skyline blues balance warm indoor lamplight in a sleek candid vertical frame with shallow depth of field.",
     "animaCaption": "A young woman reclines gracefully on a plush dark sofa inside a high-rise suite at night, gently swirling a wine glass by its stem while glancing knowingly toward the city lights outside. Overhead, tall dark window frames reveal soft midnight skyline bokeh. Below, a glass decanter rests on a dark marble side table opposite the glowing base of a brass floor lamp. Cool blue city glow contrasts warm amber room light in a moody candid vertical frame with shallow depth of field.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "velvet corset",
-      "garter belt",
-      "sheer thighhighs",
-      "cleavage",
-      "seductive"
-    ],
-    "nsfwProse": "Ribbon-laced crimson velvet, matching silk briefs, and sculpted suspender straps accentuate her curves across the dark sofa.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

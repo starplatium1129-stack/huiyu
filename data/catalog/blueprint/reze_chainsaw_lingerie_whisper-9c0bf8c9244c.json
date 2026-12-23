@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_chainsaw_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3260,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "reze_chainsaw_lingerie_whisper",
     "characterId": "reze_chainsaw",
@@ -16,7 +16,7 @@
     "lighting": "远处花火转瞬即逝的橙金与玫红闪光掠过轮廓，与室内幽蓝昏暗的夜影形成强烈反差",
     "camera": "微低角度斜侧竖屏抓拍，借前景窗框构出幽深电影景深层次，浅景深",
     "mood": "慵懒、危险而浪漫的夏夜余温",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits sideways along the cool apartment window ledge leaning slightly back with fingertips touching the painted iron rail while admiring distant festival fireworks. High overhead, vivid golden and crimson firework bursts blossom brilliantly across velvety deep navy summer night skies. Along the left edge, peeling dark window frame timber anchors dim faded apartment walls softly tinted by distant explosions. To the right, rusted iron balcony bars silhouette crisp urban apartment rooftops against glowing festival smoke. Vivid amber firework sparkles contrast deep cool nocturnal blues in an evocative vertical view with shallow depth of field.",
     "animaCaption": "She rests relaxed on the old window ledge touching the weathered iron railing as her face turns softly toward bursting fireworks. Bright golden spark trails flower high across deep midnight summer skies overhead. Aged wooden window molding frames the left edge while silhouetted urban roofs glow warmly past iron bars on the right. Cool concrete sill edges anchor the lower base in a dreamy vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
-    "nsfwTokens": [
-      "purple lace bra",
-      "sheer bralette",
-      "purple panties",
-      "see-through",
-      "black velvet choker",
-      "bare midriff",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a smoky-violet sheer floral-lace cropped bralette and low-rise cheeky briefs paired with her black velvet pin-ring choker.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.28,

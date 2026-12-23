@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "matou_sakura_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3257,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "matou_sakura_lingerie_whisper",
     "characterId": "matou_sakura",
@@ -16,7 +16,7 @@
     "lighting": "皎洁月光穿透障子纸形成大面积柔白漫射，与走廊投进的微弱暖光形成静谧对比",
     "camera": "竖屏略低斜侧抓拍，横跨月光铺陈的榻榻米纹路望向木格障子门，浅景深。",
     "mood": "传统大和抚子的极致顺从与深藏于心底的炽烈执念",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
@@ -75,17 +75,8 @@
     ],
     "promptProse": "She sits formally upright on tightly woven tatami mats, placing both hands delicately together in front of her knees while lowering her eyes quietly toward pale silver moonlight spilling past the sliding door. Above her, dark cedar transoms and delicate latticework wood screens glow faintly under cool luminescent night skies. Along the lower left corner, crisp geometric lattice shadows cast from the sliding shoji door stripe the pale green straw matting. At the lower right edge, a low dark lacquered floor tray rests silently beside a slender unlit brass candlestick. Cool silver moonlight contrasts poetically against deep warm cedar shadows in a vertical candid angle with hushed shallow depth of field.",
     "animaCaption": "Seated with quiet poise on woven tatami, she folds both hands softly before her while looking toward silver light near the sliding door. Delicate wooden shoji latticework above filters pale blue moonlight across the quiet chamber. Sharp square screen shadows pattern the pale straw mat along the lower left side. A dark lacquered tray sits untouched beside a quiet floor border on the lower right. Cool moonbeams balance deep cedar timber shadows in a serene vertical composition.",
-    "nsfwTokens": [
-      "pink nightgown",
-      "silk",
-      "see-through",
-      "wide sleeves",
-      "open collar",
-      "ribbon",
-      "collarbone",
-      "cleavage"
-    ],
-    "nsfwProse": "She wears a cherry-blossom pink double-layered sheer silk yukata-style camisole with a parted cross-over neckline, translucent wide sleeves, and a delicate side-tie ribbon.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

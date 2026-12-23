@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_r18_hot_spring_steam_towel",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 702,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "typhon_arknights_r18_hot_spring_steam_towel",
     "characterId": "typhon_arknights",
     "title": "提丰 · 萨米暖泉的黄昏水汽",
     "description": "黄昏暮色笼罩冰雪边缘的隐秘地热暖泉，乳白水汽缭绕在青灰火山岩之间，她安静坐在温热泉畔的扁平岩石上微偏着头倾听水声。",
-    "category": "成人",
+    "category": "私密温存",
     "location": "黄昏水汽氤氲的极北隐秘火山地热暖泉",
     "action": "安静侧坐在地热暖泉边缘光滑的火山岩上，一手轻浸在微微晃动的温热泉水中拨起涟漪，目光悠然望向远方雪峰上渐沉的暮霞。",
     "mood": "静谧辽阔、雪国地热温泉的悠远暖意",
@@ -67,10 +67,10 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "adultArtistHint": "@anmi",
     "nsfwTokens": [],
     "nsfwProse": "",

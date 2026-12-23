@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "texas_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3288,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "texas_arknights_swimsuit_allure",
     "characterId": "texas_arknights",
@@ -16,7 +16,7 @@
     "lighting": "阴沉傍晚的低垂天光与远处码头橙黄航标灯形成冷峻层次",
     "camera": "偏低的四分之三角度广角抓拍，突出混凝土块与大海的开阔对比",
     "mood": "冷峻、克制、海风中的沉默",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -70,12 +70,8 @@
     ],
     "promptProse": "She sits quietly perched along the broad flank of a weathered concrete tetrapod, looking away across the choppy harbor water with a thin chocolate biscuit stick resting between her lips. A rusted iron bollard stands nearby beside a coiled damp mooring rope and a chipped enamel mug holding cold tea. Scattered sea salt crusts, tiny gray barnacles, and a crumpled paper wrapper cling to the rough concrete seams. Weathered shipping cranes and dark corrugated containers anchor the left pier while slate-blue waves and distant breakwater beacons stretch across the right horizon. Cool overcast evening light meets faint amber harbor glow and windblown spray in a low-angle three-quarter candid wide shot with crisp depth of field.",
     "animaCaption": "She sits on a weathered concrete tetrapod, looking away over choppy water with a chocolate biscuit stick at her lips. A rusted bollard, coiled mooring rope, and an enamel mug sit close by. Salt crusts, barnacles, and a paper wrapper dot the stone. Shipping cranes and containers line the left pier, while slate waves and harbor beacons stretch right. Cool overcast dusk light meets amber harbor glow and blowing sea spray in a low-angle three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "black bikini",
-      "black shorts",
-      "belt buckle"
-    ],
-    "nsfwProse": "She wears a matte black two-piece with understated leather buckles and low-waisted utility swim shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.14,
       0.28,

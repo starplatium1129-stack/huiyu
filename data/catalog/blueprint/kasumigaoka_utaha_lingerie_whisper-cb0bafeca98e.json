@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasumigaoka_utaha_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3198,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kasumigaoka_utaha_lingerie_whisper",
     "characterId": "kasumigaoka_utaha",
@@ -16,7 +16,7 @@
     "lighting": "写字台暖黄灯罩洒下集中光圈，窗外夜色城市霓虹在玻璃上泛起微弱冷光",
     "camera": "微俯斜侧竖屏抓拍，前景自然虚化桌面咖啡杯与暖灯，浅景深",
     "mood": "知性、微倦、沉静而带有夜晚私语感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

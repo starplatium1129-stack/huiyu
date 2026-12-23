@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3518,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "misaka_mikoto_lingerie_whisper",
     "characterId": "misaka_mikoto",
@@ -16,7 +16,7 @@
     "lighting": "学园都市璀璨的蓝白霓虹远景，伴随指间电火花跳跃出的瞬间冷蓝辉光",
     "camera": "竖屏略低斜拍抓拍，夜风与远方风车烘托城市高处层次",
     "mood": "王牌超能力者的羞涩少女心事，微电跃动的傲娇恋爱感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

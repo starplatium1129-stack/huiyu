@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hashima_izumi_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3476,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hashima_izumi_lingerie_whisper",
     "characterId": "hashima_izumi",
@@ -16,7 +16,7 @@
     "lighting": "巨大液晶数位屏散发的高色准白光，将房间照得通明，桌上散落着喝空的能量饮料罐",
     "camera": "竖构图桌侧斜拍中近景，柔焦浅景深虚化暖光台灯与堆叠草稿，突出夜间伏案专注感",
     "mood": "截稿狂化、热血执着、同人女战士的燃烧之夜",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She rests her chin lightly near her folded arm along the cluttered desk edge, gripping a slender digital stylus firmly while peering down intently at the softly glowing drawing display with a mild frown. Above her, a jointed metal desk lamp casts a focused amber pool against shadowy pinned sketch sheets on the bedroom wall. On the bottom left, fanned stacks of penciled draft sheets spread haphazardly across the pale laminate desk surface. On the bottom right, a heavy ceramic mug filled with cooled tea sits safely beside a neat wooden pen cup. Warm amber lamp brightness contrasts sharply with cool cyan screen glow from a vertical candid angle with shallow depth of field.",
     "animaCaption": "In a focused vertical composition, she rests lightly against a cluttered drawing desk gripping a digital stylus, brow slightly knitted as she gazes closely toward a glowing screen. An articulated desk lamp pours warm light across pinned sketches along the upper wall. Along the bottom edge, scattered draft sheets blanket the left desktop while a ceramic mug beside a pen cup anchors the right corner. Warm amber lamplight meets cool cyan monitor reflections, rendered from a candid vertical angle with a softly blurred background.",
-    "nsfwTokens": [
-      "oversized shirt",
-      "blue t-shirt",
-      "off shoulder",
-      "bare shoulder",
-      "collarbone",
-      "loungewear"
-    ],
-    "nsfwProse": "She wears an oversized boyfriend-fit cobalt-blue graphic jersey t-shirt dress whose wide boatneck slips loosely off one bare shoulder and collarbone.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

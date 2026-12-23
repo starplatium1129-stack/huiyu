@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "si_arknights_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3373,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "si_arknights_swimsuit_allure",
     "characterId": "si_arknights",
@@ -16,7 +16,7 @@
     "lighting": "晨曦初破的冷灰色微光，海平线泛着一抹淡金",
     "camera": "airy coastal architectural framing looking through the stone pavilion pillars toward calm silver morning sea",
     "mood": "清冷理性、学术沉静",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

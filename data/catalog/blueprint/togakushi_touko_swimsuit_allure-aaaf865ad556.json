@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3395,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "togakushi_touko_swimsuit_allure",
     "characterId": "togakushi_touko",
@@ -16,7 +16,7 @@
     "lighting": "明亮上午海边阳光被木栅栏切成斑驳条影，海面反光柔和提亮暗部",
     "camera": "略高角度四分之三广角取景，自然浅景深",
     "mood": "明朗、从容、惬意、沉稳",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -67,16 +67,8 @@
     "negativeTokens": [],
     "promptProse": "She sits composed in a slatted teak deck chair beneath a shaded coastal pergola, looking off to the side toward the sunlit ocean horizon while resting a rolled paper schedule lightly near her chin. A low woven rattan side table beside her holds a chilled glass carafe with lemon slices, a ceramic tumbler, and a folded linen cloth. A small brass clipboard with clipped notes, a wooden coaster damp with condensation, and a woven basket resting near her feet add practical summer clutter. Whitewashed wooden pergola posts line the left side with trailing bougainvillea vines, while calm turquoise waves and pale sand stretch far across the right background. Bright morning sunlight filters through overhead slats as sea breeze ruffles the loose paper edges in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "animaCaption": "She sits in a teak deck chair under a shaded pergola, looking to the side toward the sea with a rolled schedule. A rattan side table holds a glass carafe of lemon water, a ceramic tumbler, and a folded linen cloth. A brass clipboard, a damp wooden coaster, and a woven basket near her feet add natural clutter. White wooden posts with vines frame the left, while turquoise waves and pale sand extend across the right background. Morning sun filters through overhead slats as breeze stirs the paper in a slightly elevated three-quarter view, candid wide shot.",
-    "nsfwTokens": [
-      "blue swimsuit",
-      "swimdress",
-      "white trim",
-      "halterneck",
-      "sweetheart neckline",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a refined nautical navy-blue swimdress piped with crisp white trim, a tailored sweetheart halter bodice, and a modest flared skirt over bare legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.14,

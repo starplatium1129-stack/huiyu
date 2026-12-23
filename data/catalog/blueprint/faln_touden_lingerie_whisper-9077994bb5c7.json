@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "faln_touden_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3419,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "faln_touden_lingerie_whisper",
     "characterId": "faln_touden",
@@ -16,7 +16,7 @@
     "lighting": "迷宫营地篝火跳跃的橙红火光与魔力防卫结界透出的淡金微芒交相辉映",
     "camera": "low hearth-level wide shot framing campfire glow and cavern arch",
     "mood": "质朴温馨、心满意足、吃饱喝足后的幸福微醺",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -69,15 +69,8 @@
     "negativeTokens": [],
     "promptProse": "Inside a sheltered stone cavern camp before rest, she sits comfortably on a thick woven camp mat beside a crackling campfire, cradling a heavy clay soup bowl with both hands. Rising steam warms her cheeks into a soft content flush as she gently squints with a relaxed smile aimed into the rising broth aroma. Flat river stones ring the glowing embers beneath a blackened iron pot suspended from wooden tripods. Coarse cavern walls flicker with dancing orange light while deep blue shadows gather near the dark tunnel mouth behind her. Sparks float lazily upward toward the rocky ceiling, filling the quiet subterranean refuge with cozy hearth warmth.",
     "animaCaption": "In a quiet cavern camp by night, she sits relaxed on a thick woven mat beside a glowing ring of fire stones, holding a warm clay soup bowl. Wisps of fragrant steam drift upward past her softly flushed cheeks and peaceful squinting smile. A hanging iron pot simmers over crackling timber embers that wash orange light across rough rock walls. Cool slate shadows settle into the deeper cave archway behind the warm hearth circle. Floating embers and soft flickering highlights create a deeply comforting fantasy shelter.",
-    "nsfwTokens": [
-      "yellow nightgown",
-      "cotton nightdress",
-      "lace collar",
-      "loose sleeves",
-      "gathered cuffs",
-      "pajamas"
-    ],
-    "nsfwProse": "She wears a roomy unbleached wheat-yellow cotton campfire nightdress with a scalloped lace collar and soft gathered elastic cuffs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

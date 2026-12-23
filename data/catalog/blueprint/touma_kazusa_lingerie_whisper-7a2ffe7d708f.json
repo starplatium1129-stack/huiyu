@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3491,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "touma_kazusa_lingerie_whisper",
     "characterId": "touma_kazusa",
@@ -16,7 +16,7 @@
     "lighting": "落地窗外冷蓝雪光映亮黑色钢琴漆面，与乐谱架上柔暖小灯形成鲜明冷暖对照",
     "camera": "竖屏略低斜拍抓拍，黑白琴键与飘雪落地窗拉出孤寂纵深",
     "mood": "深沉、孤独、雪夜练琴时难以言说的情感张力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She sits angled pensively on the cushioned leather piano bench, resting one palm lightly across dark bass keys while propping her brow softly with the other hand and gazing toward silent snow falling outside. Towering overhead, vast dark-framed studio windows frame thick swirling midnight snowflakes glowing softly silver above distant streetlights. Along both slim flanks, acoustic timber wall slats catch cool glossy reflections beside shadowy sheet-music stands. Below her resting posture, dark polished floorboards mirror crisp white piano pedal reflections bathed faintly in pale winter glow. Cool icy snowfall blue balances hushed glossy ebony shadows in a vertical candid framing with shallow depth of field.",
     "animaCaption": "She perches thoughtfully on a leather piano bench inside a quiet midnight studio, resting one hand gently over glossy bass keys while steadying her brow and looking out toward falling snow. Tall dark glass panes frame thick swirling winter flakes glowing pale silver overhead. Acoustic timber walls line both slender edges neatly above gleaming dark wood floors below. Cool snowy moonlight contrasts rich ebony lacquer in a poignant vertical candid framing with shallow depth of field.",
-    "nsfwTokens": [
-      "black dress",
-      "silk slip",
-      "spaghetti straps",
-      "high slit",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a minimalist inky-black heavy liquid-silk slip gown with ultra-thin straps and a fluid bias-cut thigh-high slit draping beside the piano bench.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.28,

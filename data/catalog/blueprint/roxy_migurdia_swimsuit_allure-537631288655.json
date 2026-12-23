@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "roxy_migurdia_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3171,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "roxy_migurdia_swimsuit_allure",
     "characterId": "roxy_migurdia",
@@ -16,7 +16,7 @@
     "lighting": "明澈晴空日光直射浅海碎石，水环折射出清亮虹彩与细碎水波反光",
     "camera": "微低贴近海面的斜角构图，收入湛蓝天空与透明浅滩",
     "mood": "认真沉静、清澈梦幻",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

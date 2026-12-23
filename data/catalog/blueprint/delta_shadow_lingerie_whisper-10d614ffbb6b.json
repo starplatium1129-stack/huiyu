@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "delta_shadow_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3507,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "delta_shadow_lingerie_whisper",
     "characterId": "delta_shadow",
@@ -16,7 +16,7 @@
     "lighting": "墙壁铁艺火把状暖灯投下明亮橘光，深木梁柱间阴影浓重",
     "camera": "竖幅低机位近景构图，沿软垫床沿斜向仰拍俯卧起身的动态姿态，虚化上方暖色壁灯与下方床褥褶皱，强化私密暖夜纵深感",
     "mood": "野性欢脱、直白充满生命力的睡前玩闹氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -74,16 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She crouches playfully on hands and knees atop thick cushioned bedding, lifting her chin slightly with an eager gaze directed sideways toward a plush bolster pillow off to the side. Overhead hangs a warm amber wall sconce glowing against dark timber beams and textured plaster paneling. Along the lower left corner rests a plump quilted throw pillow pressed firmly into the mattress seam. At the lower right edge lies a coiled wooden training baton placed squarely across a sturdy side stool. Soft amber lamplight contrasts with cool slate shadows along the far paneling, framed as a candid vertical low-angle portrait with shallow depth of field.",
     "animaCaption": "She perches playfully on all fours across thick padded bedding, arching her back slightly as her excited gaze shifts sideways toward a bolster pillow. Above her, a dim amber wall sconce casts warm light across dark wood ceiling beams and textured wall panels. Below on the left sits a quilted cushion embedded in the mattress fold, while on the right a wooden baton rests on a compact stool. Warm lamplight balances cool evening shadows in a vertical candid angle with shallow depth of field.",
-    "nsfwTokens": [
-      "leopard print bandeau",
-      "strapless crop top",
-      "black shorts",
-      "fur-trimmed shorts",
-      "bare midriff",
-      "bare shoulders",
-      "toned"
-    ],
-    "nsfwProse": "She wears a fitted cheetah-print stretch bandeau crop top and black faux-fur trimmed sleep shorts cut for her athletic figure.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

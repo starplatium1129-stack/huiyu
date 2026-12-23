@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_golden_darkness_black_negligee_reading_couch",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19027,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_golden_darkness_black_negligee_reading_couch",
     "characterId": "golden_darkness",
@@ -19,7 +19,7 @@
     "mood": "沉静、私密、温暖、专注",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -68,13 +68,8 @@
     "promptProse": "She curls softly into the corner of a plush sofa with knees tucked close and fingers turning yellowed book pages carefully, gaze lowered serenely inside the calm circle of light. High above, matte charcoal plaster fades silently beyond the soft upward halo of a nearby floor lamp casting mellow amber glow. Quiet heavy shadows wrap smoothly around both ends of the cozy evening room without clutter. Along the lower edge, open cream pages sit comfortably near a folded dark knit throw resting against the sofa arm. Intimate golden lamplight contrasts peacefully with deep midnight shadow in a hushed vertical perspective with shallow depth of field.",
     "animaCaption": "She nestles quietly in the cushioned corner of a cozy living room sofa late at night, turning the yellowed pages of an open hardcover volume with calm focus. A tall floor lamp washes soft amber light upward across the dark matte wall above her. Soft cushions and a folded dark throw blanket anchor the lower edge cleanly. Warm golden glow balances deep nocturnal stillness across the hushed living room corner in a tranquil vertical portrait with gentle blurred background.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "sheer black lace",
-      "negligee",
-      "bare thighs",
-      "delicate"
-    ],
-    "nsfwProse": "Soft lamplight catches the translucent scalloped edges of her black floral-lace negligee and satin waist ribbon.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

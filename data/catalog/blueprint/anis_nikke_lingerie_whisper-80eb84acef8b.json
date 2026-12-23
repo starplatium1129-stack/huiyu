@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "anis_nikke_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3378,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "anis_nikke_lingerie_whisper",
     "characterId": "anis_nikke",
@@ -16,7 +16,7 @@
     "lighting": "电视机屏幕频闪的荧白光线与冰箱开门溢出的冷白灯影，映照出真实接地气的深夜生活感",
     "camera": "竖构图平视略偏侧的客厅人像视角，保留上方吊灯与下方地毯茶几纵深，浅景深",
     "mood": "完全放松、毫无防备的熟络与老友般的温馨",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",

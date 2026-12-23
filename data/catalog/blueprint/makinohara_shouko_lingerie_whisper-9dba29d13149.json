@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makinohara_shouko_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3200,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "makinohara_shouko_lingerie_whisper",
     "characterId": "makinohara_shouko",
@@ -16,7 +16,7 @@
     "lighting": "破晓淡金晨曦穿透轻纱与海雾，在旧木地板上铺开微凉柔和的逆光与细碎光斑",
     "camera": "竖屏阳台斜向抓拍，轻纱帘幕虚化框住海天远景",
     "mood": "静谧、治愈、带着淡淡怀旧气息",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

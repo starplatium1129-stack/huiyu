@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3366,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "administrator_arknights_lingerie_whisper",
     "characterId": "administrator_arknights",
@@ -16,7 +16,7 @@
     "lighting": "全息屏幕柔和的浅蓝微光与床头暖黄应急灯在墙角交汇",
     "camera": "竖构图微微侧倾近拍，将上方控制台冷光与床沿软垫收纳于纵深框内",
     "mood": "理智内敛、卸下重担的松弛与无声信任",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",

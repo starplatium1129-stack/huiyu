@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vivy_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3356,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "vivy_lingerie_whisper",
     "characterId": "vivy",
@@ -16,7 +16,7 @@
     "lighting": "全息青蓝光波与环形梳妆灯的柔和暖白光交织出梦幻舞台后台感",
     "camera": "竖构图略高斜侧近景，细腻科技感浅景深突出全息波形光影",
     "mood": "纯净、震颤、梦幻、安宁",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -73,15 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She sits poised on a minimalist brushed-metal vanity stool inside the futuristic dome dressing room, resting one hand lightly near her heart while turning her serene gaze sideways toward a softly pulsing cyan holographic waveform rising beside the mirror. High above, smooth white curved composite panels meet glowing linear recessed LED strips brightening the clean quiet backstage room. Along the right flank, translucent floating musical wave projections ripple delicately beside a sleek illuminated vanity mirror frame. Across the lower edge, seamless matte pale-gray resin flooring reflects faint icy cyan glow cleanly around the minimalist metal stool base. Cool luminous holographic cyan balances warm subtle vanity edge lighting, shot from a slightly elevated vertical candid angle with shallow depth of field.",
     "animaCaption": "Seated gracefully on a sleek metal stool inside a futuristic concert dressing room, she rests one hand gently over her heart watching a pulsing cyan holographic sound wave beside the mirror. Smooth curved white panels glow under clean linear lighting high overhead. To the right, floating translucent waveform light shimmers cleanly over pale resin flooring below. Cool digital cyan balances soft white vanity light in a slightly elevated vertical candid shot with clean bokeh and shallow depth of field.",
-    "nsfwTokens": [
-      "cyan bodysuit",
-      "sheer bodysuit",
-      "lace",
-      "glowing trim",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a futuristic crystalline-cyan sheer lace and mesh teddy bodysuit traced along the waist with glowing fiber-optic soundwave piping.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

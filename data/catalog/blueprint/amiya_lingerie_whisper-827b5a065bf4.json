@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amiya_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3402,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "amiya_lingerie_whisper",
     "characterId": "amiya",
@@ -16,7 +16,7 @@
     "lighting": "暖黄台灯照亮桌面木纹与琴盒铜扣，与舷窗外幽蓝夜色形成温柔反差",
     "camera": "竖构图微俯的桌前人像视角，保留上方壁灯与下方琴盒木纹层次，浅景深凸显专注动作",
     "mood": "宁静温情、夜深卸倦、专注柔和",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -73,15 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She sits upright on a wooden desk chair with her head angled gently downward, fingers carefully pressing shut the small brass clasp of a dark violin case resting flat upon the desk surface. Above her, a warm brass cabin wall sconce casts a focused golden halo across matte wall paneling and subtle brushed rivet lines. Neat shelves lined with slim bound folders and cool metallic trim enclose both vertical margins in quiet late-night order. Lower down, the dark lacquered violin case rests squarely across the warm oak desktop beside a folded sheet music folio tucked near a small ceramic pen holder. Intimate golden desk light contrasts softly against cool slate room shadows in a candid vertical perspective with shallow depth of field.",
     "animaCaption": "Seated calmly at a private cabin desk late at night, she bows her head slightly over a dark violin case. Both hands rest securely on the desktop as her fingers carefully fasten a gleaming brass latch shut. Overhead hangs a warm brass wall sconce casting soft golden light across smooth matte cabin walls and slim vertical shelving. Below, the lacquered violin case lies neatly beside a folded music folio and a small ceramic pen holder. Focused warm lamplight contrasts with cool slate shadows in a quiet vertical portrait with shallow depth of field.",
-    "nsfwTokens": [
-      "nightgown",
-      "light blue dress",
-      "lace collar",
-      "short sleeves",
-      "drawstring",
-      "cotton"
-    ],
-    "nsfwProse": "She wears a modest pastel sky-blue cotton-linen nightdress with a rounded lace collar, elbow-length sleeves, and soft waist drawstrings.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

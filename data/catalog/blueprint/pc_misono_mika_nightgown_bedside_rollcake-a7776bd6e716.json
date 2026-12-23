@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_misono_mika_nightgown_bedside_rollcake",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19049,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T20:00:26.571264700+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_misono_mika_nightgown_bedside_rollcake",
     "characterId": "misono_mika",
@@ -19,7 +19,7 @@
     "mood": "甜美、调皮、充满亲密分享欲",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -66,12 +66,8 @@
     "promptProse": "She sits cheerfully cross-legged amid plush white bedding inside a cozy bedroom lit warmly by a shaded midnight bedside lamp. With bright playful excitement, she lifts a tiny silver fork spearing a fresh bite of strawberry cream roll cake right beside her delighted smile. Her other palm balances a small gold-rimmed porcelain plate cradling the remaining fluffy pastry slice and ruby berries on her lap. Soft amber lamplight pools over ruffled linen pillows, a tucked ceramic mug, and a quiet starry night window glimpsed beyond lace curtains. The generous horizontal composition blends whimsical late-night snack charm with glowing pastel warmth and soft comforting shadow.",
     "animaCaption": "She perches cross-legged atop fluffy white pillows on a wide bedroom bed, glowing in the soft amber circle of a bedside lamp. Raising a small silver fork holding a creamy bite of strawberry Swiss roll, she flashes a joyful mischievous grin toward the sweet treat. Her other hand steadies a dainty porcelain plate lined with fresh strawberries resting safely over the folded duvet. Lace-edged curtains frame a sliver of dark starry midnight sky while warm shadows tuck quietly behind stacked pastel cushions. Composed widely beside the bed, the charming nocturnal scene feels wonderfully cozy, playful, and delightfully indulgent.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "ivory silk nightgown",
-      "spaghetti straps",
-      "soft intimacy"
-    ],
-    "nsfwProse": "The ivory silk nightgown with its delicate chest bow and floral lace trim clings lightly as she leans forward.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_shiiba_tsumugi_sleepwear_bedroom_ribbon_box",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19063,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_shiiba_tsumugi_sleepwear_bedroom_ribbon_box",
     "characterId": "shiiba_tsumugi",
@@ -19,7 +19,7 @@
     "mood": "温馨、纯真、细腻、安静",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -73,13 +73,8 @@
     "promptProse": "She kneels softly across a fluffy cream bedroom rug delicately lifting a pale silk band from an open wooden keepsake box with both hands, gaze lowered tenderly toward the shimmering texture in her palms. High overhead, soft matte plaster walls catch mellow upward light from a nearby table lamp fading gently into cozy evening corners. Along the left edge, the carved wooden keepsake box reveals neatly arranged pastel trinkets resting peacefully inside velvet compartments. Across the lower floor, plush cream rug fibers pool warmly around subtle lamp shadows. Cozy golden lamp radiance balances soft cool evening corners in a tender vertical framing with shallow depth of field.",
     "animaCaption": "She kneels quietly on a soft plush rug beside her bed in a warm cozy bedroom, lifting a delicate pale silk strip from an open wooden keepsake box with careful fingers while looking peacefully downward. Mellow ambient light glows smoothly across the matte upper wall behind her. The carved wooden box sits neatly along the left side, while fluffy cream rug fibers stretch cleanly across the bottom margin. Warm golden illumination softens gentle twilight shadows in an intimate vertical portrait with blurred background.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "sheer cotton gauze sleepwear",
-      "puff sleeves",
-      "bare legs",
-      "shy"
-    ],
-    "nsfwProse": "The soft translucent apricot cotton-gauze nightdress drapes lightly around her shoulders and upper thighs in the warm lamp glow.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

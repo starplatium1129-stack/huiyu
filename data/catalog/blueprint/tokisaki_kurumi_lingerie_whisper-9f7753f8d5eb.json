@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3517,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "tokisaki_kurumi_lingerie_whisper",
     "characterId": "tokisaki_kurumi",
@@ -16,7 +16,7 @@
     "lighting": "血月般猩红的背景光芒与金色时计光纹交织，在哥特蕾丝裙上投下瑰丽阴影",
     "camera": "Theatrical wide Gothic composition framed by hovering antique clock faces and drifting crimson feathers.",
     "mood": "梦魇精灵的致命魅惑与危险魔性，华丽哥特式的狂乱浪漫",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tsunako",
@@ -70,15 +70,8 @@
     "negativeTokens": [],
     "promptProse": "She reclines gracefully along a tufted crimson velvet chaise longue floating inside a surreal timeless chamber filled with towering suspended antique clocks. One hand gently veils her right eye while her left golden clock-patterned iris gleams sharply through deep shadow, curving her lips into an enigmatic, playful smile. Countless drifting red and obsidian feathers swirl lazily around monumental rotating brass gears and faintly luminous Roman numerals suspended in mist. Rich burgundy light radiates upward from the ornate carved frame, throwing dramatic chiaroscuro silhouettes across dark hanging drapes behind her. The ornate surreal realm pulses with timeless theatrical elegance and mesmerizing crimson intrigue.",
     "animaCaption": "Resting languidly across a Gothic crimson velvet chaise inside an ethereal realm of suspended antique clocks, she gently covers one eye with a poised hand. Her glowing golden eye peeks softly through dark shadows as a knowing, mischievous smile touches her lips. Drifting red and black feathers float past giant hovering clock faces and shimmering bronze gears vanishing into deep smoky twilight. Rich ruby backlight gilds the carved wooden curves and plush upholstery with hypnotic warmth. Surreal Gothic grandeur, dramatic crimson and gold palette, theatrical chiaroscuro, captivating fantasy atmosphere.",
-    "nsfwTokens": [
-      "red babydoll",
-      "black corset",
-      "black lace",
-      "see-through",
-      "cleavage",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears an opulent crimson-and-black gothic corseted babydoll slip layered with black rose lace over a boned waist cincher and a sheer trailing chiffon hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.24,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_albedo_overlord_nightgown_vanity_comb",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19011,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_albedo_overlord_nightgown_vanity_comb",
     "characterId": "albedo_overlord",
@@ -19,7 +19,7 @@
     "mood": "慵懒、亲昵、带着克制的挑逗",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -69,13 +69,8 @@
     "promptProse": "She sits poised upright on a cushioned vanity stool drawing a smooth wooden comb slowly through her long hair, turning her calm gaze sideways toward the softly lit mirror frame. High overhead, an ornate gilded top crest catches shimmering reflections from twin crystal wall sconces glowing along dark paneled walls. At the lower left, a faceted glass bottle rests squarely on the dark walnut vanity tabletop beside subtle inlaid curves. At the lower right, the rounded edge of the padded stool anchors neatly over polished dark herringbone parquet planks. Warm amber sconce light balances deep cool shadow recesses in a composed candid vertical frame with shallow depth of field.",
     "animaCaption": "A young woman sits gracefully on a round padded vanity stool at night, combing her long hair gently while looking sideways toward the warm mirror reflection. Overhead gleams a carved gilded mirror crest catching bright crystal sconce glow. Below, a glass perfume bottle rests on the walnut desk edge opposite the smooth curved corner of the wooden stool. Rich amber lamplight contrasts cool dark room shadows in a refined vertical candid frame with shallow depth of field.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "bare back",
-      "sheer lace",
-      "parted lips",
-      "intimate"
-    ],
-    "nsfwProse": "Fine web-patterned lace clings across her bust while the open back of her silk nightgown reveals her pale spine down to the base of her wings.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

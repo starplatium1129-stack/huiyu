@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_shiina_mahiru_lingerie_evening_lamp_robe",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19057,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_shiina_mahiru_lingerie_evening_lamp_robe",
     "characterId": "shiina_mahiru",
@@ -19,7 +19,7 @@
     "mood": "纯洁、羞涩、鼓足勇气的深情交付",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -66,13 +66,8 @@
     "promptProse": "Inside an immaculate, cozy bedroom softened by late-evening lamplight, she sits poised along the edge of a neatly made bed draped in warm ivory sheets. One slender hand rests softly against the plump corner of a linen cushion while a delicate blush warms her cheeks and her gentle gaze drifts toward the glowing fabric lampshade beside her. Honeyed amber light radiates across fine woven textiles, framed botanical prints, and a tidy timber desk lined with neat paperbacks. Beyond sheer pleated curtains, faint indigo dusk hushes the quiet residential street outside. Luminous warm shadows and effortless domestic harmony wrap the tranquil evening moment in understated intimacy.",
     "animaCaption": "Seated gracefully on the side of a soft bed in a tidy evening bedroom, she leans subtly toward the comforting glow of a cream fabric bedside lamp. Her fingers rest gently along the corner of a plump pillow, cheeks touched with soft warmth as her tender gaze lingers near the golden light. Ivory cotton bedding folds smoothly across the mattress beside a neat timber nightstand holding a small ceramic vase. Sheer pale curtains soften the deep indigo night sky fading quietly outside the window. Warm ambient illumination and gentle textures create a serene, heartfelt intimate atmosphere.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "white lace lingerie",
-      "champagne trim",
-      "garter belt",
-      "white thighhighs"
-    ],
-    "nsfwProse": "The parted ivory silk robe reveals white eyelash lace trimmed in champagne gold alongside a matching garter belt and white thigh-high stockings.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

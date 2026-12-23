@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3217,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yukinoshita_yukino_lingerie_whisper",
     "characterId": "yukinoshita_yukino",
@@ -16,7 +16,7 @@
     "lighting": "书桌台灯温暖聚焦一角，窗外冬夜冷蓝微光安静洒在深色地板上",
     "camera": "竖屏微俯拍斜侧面构图，凸显书架纵深与整洁克制的空间美感",
     "mood": "清冷、静谧、独处时的柔和与纯粹",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -77,15 +77,8 @@
     "negativeTokens": [],
     "promptProse": "She sits composed along the crisp edge of a neatly made bed, gently stroking a soft plush cat doll in both hands while turning a quiet thoughtful gaze toward towering bookshelves across the room. Far overhead, smooth neutral bedroom walls soak up muted silver light reflecting cold winter stillness outside. Along the right flank, orderly walnut shelves hold neat rows of classic hardcover novels beside a single pale ceramic teacup. Beneath her, smooth slate-gray woven throws rest impeccably across crisp cool bedding without a stray crease. Cool restrained winter blue offsets gentle warm reading-lamp glow in a refined vertical candid perspective with shallow depth of field.",
     "animaCaption": "She sits serenely on a tidy bed edge inside a winter apartment bedroom, gently petting a cute plush cat doll while glancing sideways toward a wall of neatly arranged classic books. Smooth plaster walls rise quietly into dim nocturnal shadow high overhead. Orderly walnut bookshelves and a pale ceramic cup line the right side above crisp slate-gray bedding below. Cool winter quiet balances restrained warm room glow in an elegant vertical candid angle with shallow depth of field.",
-    "nsfwTokens": [
-      "blue dress",
-      "silk slip",
-      "spaghetti straps",
-      "bare shoulders",
-      "collarbone",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears an unadorned ice-blue bias-cut liquid-silk slip gown with ultra-thin straps gliding smoothly over her bare shoulders and slender silhouette.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

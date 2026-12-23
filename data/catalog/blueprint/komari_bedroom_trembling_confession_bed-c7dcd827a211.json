@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "komari_bedroom_trembling_confession_bed",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2283,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "komari_bedroom_trembling_confession_bed",
     "characterId": "komari_chika",
@@ -58,15 +58,9 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
-    "nsfwTokens": [
-      "biting lip",
-      "heavy blush",
-      "tears",
-      "looking up",
-      "panting"
-    ],
+    "nsfwTokens": [],
     "mossCharacterBox": [
       0.18,
       0.14,
@@ -101,6 +95,7 @@
           0.97
         ]
       }
-    ]
+    ],
+    "nsfwProse": ""
   }
 }

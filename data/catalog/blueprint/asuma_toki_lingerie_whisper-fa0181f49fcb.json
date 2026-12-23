@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3269,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "asuma_toki_lingerie_whisper",
     "characterId": "asuma_toki",
@@ -16,7 +16,7 @@
     "lighting": "整备室内工业冷灰壁灯，与金属货架反射出的整齐光影，构成充满科技感的静止画面",
     "camera": "竖幅简约人像构图，端正略偏微侧的平视视角，借助舱壁灯带柔和虚化整洁的休息仓。",
     "mood": "无口呆萌、忠实执行、令人忍俊不禁的可爱反差",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",

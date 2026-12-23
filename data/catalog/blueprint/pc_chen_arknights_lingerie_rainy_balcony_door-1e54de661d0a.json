@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_chen_arknights_lingerie_rainy_balcony_door",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19023,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_chen_arknights_lingerie_rainy_balcony_door",
     "characterId": "chen_arknights",
@@ -19,7 +19,7 @@
     "mood": "微凉、宁静、柔和、深邃",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -65,13 +65,8 @@
     "promptProse": "She leans sideways against the sleek frame of a tall sliding glass door while seated on its low window bench, looking calmly out toward neon-lit rain streaking the night sky. In her hand rests a half-full clear water glass, while a brushed metal tray and a sleek coaster sit on the low side table nearby. Subtle apartment clutter fills the lower frame with a folded linen cloth near her feet, an unread newspaper clipped neatly, and a charging dock glowing faintly amber. To the left spreads the wide rain-speckled panorama of distant glowing skyscrapers, while a muted linen sofa and warm floor lamp anchor the dim right background. Cool magenta and cyan city reflections shimmer across warm interior tungsten light as raindrops slide slowly down the pane from a low-angle three-quarter wide shot.",
     "animaCaption": "She leans against a tall sliding glass door on a low window bench, looking out toward neon-lit rain streaking the night sky. She holds a clear water glass beside a brushed metal tray and coaster on the side table. A folded linen cloth near her feet, a folded newspaper, and a faint amber dock add realistic clutter. Rain-speckled skyscrapers fill the left window while a muted sofa and warm floor lamp recede into the right background. Cool cyan and magenta reflections meet warm tungsten glow in a low-angle three-quarter wide shot.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "satin lingerie",
-      "bare midriff",
-      "high-leg briefs",
-      "intimate"
-    ],
-    "nsfwProse": "The charcoal satin bralette with deep-teal ribbons and high-leg briefs catch the dim indoor lamp and cool window reflections.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

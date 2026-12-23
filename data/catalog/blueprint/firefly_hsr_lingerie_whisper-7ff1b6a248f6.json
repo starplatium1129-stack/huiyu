@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_hsr_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3387,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "firefly_hsr_lingerie_whisper",
     "characterId": "firefly_hsr",
@@ -16,7 +16,7 @@
     "lighting": "匹诺康尼梦境天空中漫布的金粉星尘与极光色霓虹，在薄荷青白羽翼蕾丝分体睡衣上洒下璀璨星芒",
     "camera": "竖构图低位斜拍，人物坐于中景矮护栏上，上方流光星海夜空留白，底部水泥边缘虚化",
     "mood": "纯真动人、凄美梦幻、只想作为‘流萤’活着的深情约定",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,14 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She sits lightly atop a low painted concrete parapet edge, swinging her ankles gently while holding the last half of a soft cake roll carefully in one hand and smiling tenderly sideways toward shimmering night sky. Overhead, luminous lavender-cyan starlight arcs sweep high above distant blurred skyline silhouettes dissolving softly into midnight haze. Crisp cool rooftop breeze carries quiet freedom beside subtle golden twinkle glowing deep across faraway city streets below. Below her, coarse brushed concrete coping edges cleanly beside a small open cardboard cake box resting securely flat on the ledge. Cool celestial cyan-violet sky contrasts tenderly against faint warm city amber in a candid vertical low angle with shallow depth of field.",
     "animaCaption": "A gentle young woman sits on a low rooftop parapet beneath a radiant starry sky, holding half of a soft cake roll carefully in one hand while smiling warmly sideways toward drifting night clouds. Luminous sweeping lavender-cyan starlight stretches high above distant blurred skyline silhouettes overhead. Coarse brushed concrete coping frames a small open paper cake box along the bottom parapet ledge. Cool celestial cyan-violet balances faint warm city lights below in a candid vertical low angle with shallow bokeh.",
-    "nsfwTokens": [
-      "mint chiffon camisole",
-      "white lace trim",
-      "ruffled shorts",
-      "bare shoulders",
-      "bare thighs",
-      "barefoot"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,

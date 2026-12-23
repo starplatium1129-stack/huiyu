@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "ishtar_nsfw_bath_gold_solo",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 263,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ishtar_nsfw_bath_gold_solo",
     "title": "伊什塔尔 · 神泉沐浴的金砂流光",
-    "category": "单人成人",
+    "category": "私密温存",
     "characterId": "ishtar_fate",
     "description": "宏伟古神殿的神泉池夜色静谧，她侧坐在金砂大理石池阶上，指尖轻划温水凝望星光倒影。",
     "location": "宏伟神殿内的金砂神泉池",
@@ -66,7 +66,7 @@
       "female masturbation"
     ],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
@@ -74,16 +74,7 @@
     "coverageTags": [
       "iconic"
     ],
-    "nsfwTokens": [
-      "sheer gold wrap",
-      "wet clothes",
-      "see-through",
-      "wet skin",
-      "cleavage",
-      "bare shoulders",
-      "navel",
-      "bare thighs"
-    ],
+    "nsfwTokens": [],
     "animaCaption": "In a celestial vertical frame, she sits gracefully sideways on a warm sandstone pool step, one hand braced on marble as her fingertips trace gentle water ripples while looking off-camera toward the stars. Overhead tower tall columns opening onto a deep sapphire starry sky. Below glow shimmering turquoise spring waters along submerged golden sandstone steps. Warm amber brazier reflections meet cool midnight starlight with shallow depth of field. Delicate curling vapor and soft starlit bokeh elevate the serene nocturnal sanctuary mood.",
     "adultArtistHint": "",
     "mossCharacterBox": [

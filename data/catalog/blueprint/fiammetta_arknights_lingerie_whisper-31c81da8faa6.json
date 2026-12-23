@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3142,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "fiammetta_arknights_lingerie_whisper",
     "characterId": "fiammetta_arknights",
@@ -16,7 +16,7 @@
     "lighting": "走廊门缝透出暖黄灯光，与外侧高空深蓝夜风形成冷暖对比",
     "camera": "竖构图偏斜微低拍，人物倚靠中景金属栏杆，上方甲板顶棚与夜空留白，底部防滑钢板虚化",
     "mood": "微凉、松弛、口嫌体正直般的晚间放空",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She leans comfortably back against a cool tubular steel balcony railing, holding a condensation-beaded chilled glass soda bottle securely in one hand while tilting her face sideways into the evening breeze. Overhead, painted industrial deck girders frame recessed corridor lamps glowing warm amber beneath a broad deep-indigo night sky. Brushed metallic bulkheads and quiet ventilation louvers absorb faint drifting harbor lights scattered far across the horizon. Below, matte diamond-plate steel decking holds clean night shadows beside a small painted bollard anchor. Cool electric evening breeze blues balance soft amber deck lamp warmth in a candid vertical slightly low angle with shallow depth of field.",
     "animaCaption": "A relaxed young woman leans against a steel deck balcony railing at night, gripping a frosted glass soda bottle in one hand while turning her face sideways into the cool breeze. Painted industrial deck girders and recessed warm amber corridor lamps glow overhead against deep indigo night sky. Diamond-plate steel decking carries soft shadows beneath the railing below. Cool night blue air balances warm amber deck light in a candid vertical slightly low angle with shallow bokeh.",
-    "nsfwTokens": [
-      "red camisole",
-      "strappy top",
-      "black boyshorts",
-      "athletic wear",
-      "bare shoulders",
-      "bare midriff"
-    ],
-    "nsfwProse": "She wears a fiery crimson athletic camisole with metal D-ring strap hardware paired with fitted black compression sleep shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

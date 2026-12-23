@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_swimsuit_allure",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3247,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "suzuran_arknights_swimsuit_allure",
     "characterId": "suzuran_arknights",
@@ -16,7 +16,7 @@
     "lighting": "清透上午阳光照亮波纹水洼与贝壳虹彩反光",
     "camera": "微低机位斜侧广角构图，清新海边景深",
     "mood": "纯真明亮、充满海风与惊喜的上午时光",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

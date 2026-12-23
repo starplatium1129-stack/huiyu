@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "firefly_hsr_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3386,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "firefly_hsr_swimsuit_allure",
     "characterId": "firefly_hsr",
@@ -16,7 +16,7 @@
     "lighting": "幽蓝深邃的夜空银河星光与海浪中翻滚的莹蓝生物荧光，在身躯与发丝边缘点亮梦幻微芒",
     "camera": "横向宽幅星空海景构图，深邃星河与幽蓝荧光浪花辉映，远海地平线柔和虚化",
     "mood": "梦幻纯真、深情依恋与珍惜每分每秒的温柔",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

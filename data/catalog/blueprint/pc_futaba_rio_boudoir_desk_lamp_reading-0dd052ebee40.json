@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_futaba_rio_boudoir_desk_lamp_reading",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19025,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_futaba_rio_boudoir_desk_lamp_reading",
     "characterId": "futaba_rio",
@@ -19,7 +19,7 @@
     "mood": "理智外表下的反差诱惑、静谧亲密",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -65,13 +65,8 @@
     "promptProse": "Inside a hushed bedroom long after midnight, a vintage brass desk lamp throws a rich golden pool across neat stacks of science journals and open graph notebooks. Seated sideways on a simple low wooden stool beside the desk edge, she rests one open page across her hand while turning the paper slowly. Cool indigo moonlight edges faintly past dark window curtains behind her, balancing the cozy amber circle glowing over pencils, bookmarks, and a ceramic mug. Her gaze lifts quietly toward the soft shadow beyond the lamp shade in calm, introspective late-night focus. The intimate wide framing celebrates quiet studious solitude, tactile paper warmth, and gentle nocturnal serenity.",
     "animaCaption": "She sits sideways on a low wooden stool in a darkened bedroom lit softly by a warm brass desk lamp past midnight. Holding an open notebook delicately across her hands, she pauses mid-page with a thoughtful serene gaze toward the dimly lit wall. Neat stacks of textbooks, wooden pencils, and a matte ceramic mug gather within the soft golden pool of light on the oak desk. Deep indigo night shadows hug closed bedroom curtains and quiet framed bookshelves in the background. The moody wide framing captures hushed nocturnal introspection, warm-cool lighting harmony, and peaceful studious calm.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "black lace corset",
-      "garter belt",
-      "sheer black stockings",
-      "cleavage"
-    ],
-    "nsfwProse": "Geometric black lace straps and a fitted corset emphasize her curves above sheer black stockings and bare feet.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

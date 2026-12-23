@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_2b_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3292,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yorha_2b_swimsuit_allure",
     "characterId": "yorha_2b",
@@ -16,7 +16,7 @@
     "lighting": "清晨明亮清冷的淡金阳光洒在透明浅海与金属剑身上，折射出晶莹波光与青蓝影调",
     "camera": "略微抬高的辽阔斜侧广角，突出水天相接的寂静沉没都市氛围",
     "mood": "清冷、澄澈、废墟浸入蔚蓝浅海的静谧休整时刻",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

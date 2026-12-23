@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "alya_r18_sofa_morning_shirt",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 786,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "坐在藤编椅上轻倚栏杆，侧头静看城市初醒的晨曦",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@rella",
-    "animaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "",
     "camera": "竖构图居中偏低仰拍，高空晨曦天色与玻璃阳台纵深垂直舒展",
-    "category": "成人",
+    "category": "日常生活",
     "characterId": "alisa_mikhailovna_kujou",
     "coverageTags": [
       "special_nsfw"

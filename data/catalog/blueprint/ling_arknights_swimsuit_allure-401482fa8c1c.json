@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3186,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ling_arknights_swimsuit_allure",
     "characterId": "ling_arknights",
@@ -16,7 +16,7 @@
     "lighting": "炽烈日光被两岸苍翠山竹层层滤过，化作点点翡翠光斑在墨绿水潭上浮动，泛起粼粼水汽",
     "camera": "serene wide river-level angle capturing the drifting bamboo raft, emerald canyon pool, and cascading white waterfall",
     "mood": "豪迈不羁、飘逸旷达与浮生半日闲的惬意",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

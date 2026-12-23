@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3128,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ray_arknights_lingerie_whisper",
     "characterId": "ray_arknights",
@@ -16,7 +16,7 @@
     "lighting": "浓烈暖橙金红的夕阳余晖直穿圆形舷窗，在狭小木质车舱内投射出温暖光柱",
     "camera": "略高斜侧竖屏抓拍，透过前景便携炉具与帆布包边角虚化取景，浅景深",
     "mood": "惬意、野趣、温暖、慵懒黄昏",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -75,16 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She lies comfortably on her stomach across the wide camper bed propping her chin on folded hands while watching a crimson wilderness sunset through the round porthole. Overhead, compact pale plywood cabin cabinetry curves tightly beside a circular brass-rimmed window pouring fiery orange rays. At the lower left corner, a compact metal camping stove sits stowed beside a rolled olive canvas duffel strap. Across the lower right foreground, quilted charcoal camp blankets gather warmly under bright copper sunset streaks. Intense amber desert dusk offsets cool shaded steel cabin corners in a cozy vertical perspective with shallow depth of field.",
     "animaCaption": "She lounges prone on the plush camper mattress cradling her chin while admiring blazing sunset clouds outside the circular window. Curved pale wood storage lockers line the upper ceiling of the snug overland vehicle. A tucked metal camp stove rests at lower left balanced by quilted dark camp bedding across lower right. Fiery orange sunset contrasts deep cool cabin shadows in a relaxed vertical capture with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
-    "nsfwTokens": [
-      "peach camisole",
-      "linen sleepwear",
-      "open back",
-      "ruffled shorts",
-      "pom-pom ties",
-      "bare back",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears an apricot-peach crinkled linen open-back ruffled camisole tied with tiny white pom-pom cords and matching flutter-hem sleep shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

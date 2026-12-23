@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3396,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "togakushi_touko_lingerie_whisper",
     "characterId": "togakushi_touko",
@@ -16,7 +16,7 @@
     "lighting": "清冷银白月光穿透帘缝，与角落壁灯的微弱暖橙光影交织",
     "camera": "略低角度斜侧广角构图，自然浅景深",
     "mood": "从容、微醺、幽静、典雅",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits angled sideways on a dark tufted leather lounge bench with one arm resting along the padded backrest, looking to the side toward a tall stemmed wine glass gently balanced in her fingers. A dark walnut conference table stands in the foreground holding a corked wine bottle, a folded linen cloth, and a brass desk lamp dimmed low. Neat stacks of meeting binders, an uncapped fountain pen beside an open ledger, and a small coaster sit scattered near the table edge. Floor-length heavy curtains part along the left wall letting silver moonlight slice across polished floorboards, while mahogany filing cabinets and a cork noticeboard occupy the right background. Cool lunar highlights rim the glassware against warm amber lamplight shadows as wine swirls softly in a low-angle wide shot, candid three-quarter framing, depth of field.",
     "animaCaption": "She sits sideways on a dark leather bench with one arm along the backrest, looking to the side at a stemmed wine glass. A walnut conference table holds a corked wine bottle, a folded linen cloth, and a dim brass lamp. Meeting binders, an open ledger, and a fountain pen sit near a coaster on the table edge. Heavy curtains on the left let moonlight stripe the floorboards, while wooden cabinets fill the right background. Cool moonlight rims the glass against warm amber shadows as wine ripples in a low-angle wide shot, candid framing.",
-    "nsfwTokens": [
-      "red dress",
-      "velvet dress",
-      "black lace",
-      "plunging neckline",
-      "backless",
-      "bare back",
-      "cleavage"
-    ],
-    "nsfwProse": "She wears a wine-red velvet slip dress featuring a deep V-neckline edged in fine black eyelash lace and an open back dipping to her lower spine.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.15,

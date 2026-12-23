@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yakishio_lemon_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3471,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yakishio_lemon_lingerie_whisper",
     "characterId": "yakishio_lemon",
@@ -16,7 +16,7 @@
     "lighting": "远端一盏体育场高杆灯投下清冷白光，与夜空深蓝形成明暗层次",
     "camera": "略低的四分之三广角取景，凸显木阶线条与延伸向夜色的跑道弧度",
     "mood": "畅快、清凉、挥洒汗水后的自在夜晚",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_backless_gown_balcony_breeze",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2656,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "amau_ako_backless_gown_balcony_breeze",
     "characterId": "amau_ako",
@@ -59,18 +59,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "dark blue evening gown",
-      "backless dress",
-      "bare back",
-      "bare shoulders",
-      "high-slit dress",
-      "high heels"
-    ],
-    "nsfwProse": "She wears a midnight-blue backless evening gown with a dramatic bare back, high side slit, and a slender silver necklace.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.28,
       0.18,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3329,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hori_kyouko_swimsuit_allure",
     "characterId": "hori_kyouko",
@@ -16,7 +16,7 @@
     "lighting": "落日余晖穿透松枝与烤架升腾的橙红炭火辉光交相映照",
     "camera": "微低斜侧构图，借烤架轻烟与远方海岸线拉开空间层次",
     "mood": "自在欢快、烟火海韵、温暖黄昏",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

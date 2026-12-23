@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_relaxed_hoodie_floor_cuddle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2695,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "iino_miko_relaxed_hoodie_floor_cuddle",
     "characterId": "iino_miko",
@@ -57,7 +57,7 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "sceneTags": [
       "living_room",

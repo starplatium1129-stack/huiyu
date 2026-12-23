@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mouri_ran_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3340,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "mouri_ran_lingerie_whisper",
     "characterId": "mouri_ran",
@@ -16,7 +16,7 @@
     "lighting": "客厅日光灯与电视荧幕交织出温暖的生活气息，水汽蒸腾使空气带着柔焦感",
     "camera": "竖构图平视略偏侧，电视柔光与客厅暖灯自然融合，浅景深生活感十足",
     "mood": "健康的青梅竹马日常感与突如其来的少女羞涩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_r18_b7_03",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1164,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "双手轻撑在木质休息长椅边缘放松肩膀，微垂视线望向矮桌上的温热杯盏与手写排班本。",
-    "adult": true,
-    "animaStyleHint": "r18_elegant_boudoir",
+    "adult": false,
+    "animaStyleHint": "",
     "camera": "竖构图微侧拍，将休息室吊灯暖光、木质长椅与矮桌器皿串连纵深",
-    "category": "更衣事故",
+    "category": "日常生活",
     "characterId": "akizuki_kanna",
     "coverageTags": [
       "nsfw",

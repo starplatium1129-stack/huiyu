@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_bath_steam",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2074,
   "createdAt": "2026-10-27T14:52:35.635383+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "belfast_bath_steam",
     "title": "贝尔法斯特 · 港区浴室氤氲热雾",
@@ -53,7 +53,7 @@
     "characterId": "belfast_azur",
     "recommendedSize": "1024x1536",
     "negativeTokens": [],
-    "adult": true,
+    "adult": false,
     "isNsfw": true,
     "rating": "R15",
     "mature": false,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sparkle_hsr_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3524,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sparkle_hsr_lingerie_whisper",
     "characterId": "sparkle_hsr",
@@ -16,7 +16,7 @@
     "lighting": "暖金礼花与霓虹流光交映，夜空泛着紫红奢靡微光",
     "camera": "略低机位斜侧广角构图，华丽舞台景深",
     "mood": "华丽俏皮、带着梦境狂欢余韵的捉弄感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,18 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She perches sideways on a plush velvet-cushioned ledge on an ornate theater balcony at night, twirling a fox mask while looking aside at golden confetti. On the marble side table rest a tall fluted glass of sparkling juice, a small gilded lantern, and an unopened carnival invitation sealed with red wax. Curled metallic ribbons litter the floor tiles, a few stray rose petals gather beneath the carved balustrade, and fine droplets glisten on the chilled glass rim. Left, crimson drapes tie with gold tassels; right, fountains and spires glow beneath golden sparks. Bright warm gold highlights play against deep magenta shadows as confetti flutters downward in a low-angle three-quarter candid wide shot with crisp depth of field.",
     "animaCaption": "She perches sideways on a velvet ledge of an ornate theater balcony at night, twirling a painted fox mask while looking sideways at falling golden confetti. A fluted glass of sparkling juice, a gilded lantern, and a wax-sealed invitation rest on the marble side table. Curled ribbons scatter across the tiles, stray petals collect along the balustrade, and condensation beads on the glass. Crimson drapes tied with gold tassels frame the left, while glowing fountains and art-deco spires shimmer across the right sky. Warm gold sparkles contrast with deep magenta shadows in a low-angle three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "red dress",
-      "tube dress",
-      "cutout",
-      "high slit",
-      "gold lace-up",
-      "sheer",
-      "bare shoulders",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a scarlet-red and lacquer-gold geometric cutout tube sleep dress laced at the sides with gold cords and falling into an asymmetrical sheer high-slit hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.14,

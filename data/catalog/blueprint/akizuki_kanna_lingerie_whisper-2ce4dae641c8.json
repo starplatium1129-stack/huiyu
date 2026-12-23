@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "akizuki_kanna_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3346,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "akizuki_kanna_lingerie_whisper",
     "characterId": "akizuki_kanna",
@@ -16,7 +16,7 @@
     "lighting": "窗外街灯初上透入的幽蓝暮色，与室内小壁炉投射在摇椅上的金红炭火形成冷暖交织",
     "camera": "竖构图微侧近拍，自阁楼斜梁暖灯向下收束至木摇椅与茶杯热气",
     "mood": "哥特慵懒、傲娇内向与心跳微颤的陪伴",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -73,10 +73,7 @@
     "negativeTokens": [],
     "promptProse": "She curls softly inside a wooden rocking chair hugging a plush cat-shaped pillow securely against her side, tilting her head gently as she takes a quiet sip from a warm porcelain teacup. Overhead, slanted dark attic rafters and beadboard paneling frame a warm vintage pendant bulb casting soft honeyed light across the loft. Retro framed prints and warm bookshelves blur smoothly along the cozy side walls, lending nostalgic quietness to the dusk retreat. Along the lower margin, curved bentwood chair runners rest firmly across aged oak floorboards beside soft amber wisps from the hot tea. Warm amber bulb light offsets cool twilight window blue in a candid vertical perspective rendered with shallow depth of field.",
     "animaCaption": "A cozy dusk vertical portrait captures her curled comfortably inside a wooden rocking chair in a vintage cafe attic, holding a plush cat pillow close. She tilts her head calmly off-camera while sipping gently from a warm porcelain teacup supported smoothly in hand. Above her, sloped timber rafters glow softly beneath a warm hanging filament bulb. Curved bentwood rocking runners and worn oak floorboards ground the lower frame in warm honeyed tones and creamy shallow focus.",
-    "nsfwTokens": [
-      "bare thighs",
-      "collarbone"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,

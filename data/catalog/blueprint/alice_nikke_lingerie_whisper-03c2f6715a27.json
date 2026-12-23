@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_nikke_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3377,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "alice_nikke_lingerie_whisper",
     "characterId": "alice_nikke",
@@ -16,7 +16,7 @@
     "lighting": "暖粉色串灯与床头星形夜灯散发均匀柔光，角落泛着淡淡冷灰阴影",
     "camera": "竖构图微微俯拍，自温暖串灯天花垂落至粉白绒毯、玩偶与绘本角落",
     "mood": "柔软、童趣、安心治愈的睡前氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She kneels comfortably on a fluffy pastel rug cradling a soft square cushion against her torso, gazing fondly downward toward small scattered keepsakes and a closed storybook. Overhead, delicate warm fairy lights hang cleanly in soft arcs across low timber rafters inside the snug hidden nook. Stacked cushions and faint pastel storage cubbies soften both flanking edges with quiet bedtime comfort. Along the bottom plane, plush pale pink rug fibers cushion a small stuffed rabbit tucked neatly beside an illustrated hardcover book. Warm amber string-light glow blends gently with cool muted room shadows in a candid vertical perspective with shallow depth of field.",
     "animaCaption": "A cozy bedtime vertical portrait captures her kneeling calmly on a fluffy pastel rug inside a secret underground playroom, cradling a soft cushion. Her gentle gaze drifts downward off-camera toward a small plush rabbit and storybook resting nearby. Delicate warm fairy string lights drape calmly overhead across low timber rafters inside the snug hidden nook. Soft pastel pink rug textures and the small stuffed rabbit anchor the lower composition under tender warm-cool contrast and shallow depth of field.",
-    "nsfwTokens": [
-      "pink hoodie",
-      "bunny ear hood",
-      "fleece loungewear",
-      "pom-pom ties",
-      "pink shorts",
-      "pajamas",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a pastel-pink and marshmallow-white fleece loungewear set with an oversized bunny-eared hood, pom-pom drawstrings, and plush sleep shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

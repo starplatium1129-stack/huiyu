@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "d_killer_wife_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3452,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "d_killer_wife_lingerie_whisper",
     "characterId": "d_killer_wife",
@@ -16,7 +16,7 @@
     "lighting": "窗隙漏入斜切阳光，在深色大理石纹理与金属厨具上勾勒冷冽高光",
     "camera": "侧向略高三分之二广角抓拍，前景果盘虚化，景深层次清晰",
     "mood": "日常温婉表面下暗藏克制与张力的午后氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -70,11 +70,7 @@
     "negativeTokens": [],
     "promptProse": "She leans sideways against a cool marble kitchen counter, holding a ceramic saucer of freshly sliced apple wedges while looking down quietly toward a wooden cutting board. A gleaming stainless steel paring knife rests neatly beside half a cored red apple and a small glass bowl of pale lemon water. Everyday kitchen clutter includes a matte black espresso mug, a folded linen dishcloth near the sink edge, and a spice rack tucked along the backsplash. On the left sunlit Venetian blinds slice crisp light bands across the cabinets, while to the right dark hallway shadows retreat behind a hanging ceramic pendant lamp. Warm diagonal sunbeams clash against cool slate countertop reflections as dust motes hover in the still air in a slightly elevated three-quarter candid wide shot.",
     "animaCaption": "She leans casually against a marble kitchen counter, holding a saucer of sliced apples while gazing down at the wooden cutting board. A stainless paring knife rests beside half a red apple and a small bowl of lemon water. Everyday details include a black espresso mug, a folded linen dishcloth, and a tidy spice rack. Sunlit Venetian blinds streak light across the left cabinets, while a shadowed hallway recedes beneath a pendant lamp on the right. Crisp warm sunbeams balance cool marble reflections as faint dust drifts in a slightly elevated candid wide shot.",
-    "nsfwTokens": [
-      "white chemise",
-      "sheer apron",
-      "cleavage"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.14,

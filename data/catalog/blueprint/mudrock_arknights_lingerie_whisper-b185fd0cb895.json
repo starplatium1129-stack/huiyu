@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3238,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "mudrock_arknights_lingerie_whisper",
     "characterId": "mudrock_arknights",
@@ -16,7 +16,7 @@
     "lighting": "暖橙色地脚工作灯自下而上照射，柔和化解了机械库的冰冷，为白发披上蜜色光芒",
     "camera": "竖构图平视略俯拍，暖黄工作灯与冷灰钢构阴影交错，浅景深虚化背景",
     "mood": "惊人反差的极度娇柔，粗粝战具与柔弱美人的强烈对照",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -76,16 +76,8 @@
     "negativeTokens": [],
     "promptProse": "She sits curled on a thick cushioned pad with both arms wrapped loosely around her raised knees, turning her shy gaze downward toward the nearby floor. High above, dark exposed steel pipes run beside a dim caged ceiling lamp casting a faint amber pool across the upper bay. Near the lower left corner, a heavy folded canvas blanket sits neatly atop a low grey storage crate beside rivets and scuffed edges. To the lower right, a matte metal canteen rests upright on dusty concrete slabs flecked with fine mineral grit. Warm overhead lamp glow balances cool blue-grey workshop shadows inside a quiet vertical candid composition with shallow depth of field.",
     "animaCaption": "A young woman sits tucked on a floor cushion in a quiet industrial bay, hugging her knees gently and glancing shyly toward the side floor. Overhead, painted steel piping crosses near a dim caged work light emitting a soft amber glow. Along the bottom corners, a folded canvas blanket lies on a low crate opposite a sturdy metal canteen resting on concrete tiles. Warm pool light contrasts cool slate shadows in a calm late-night vertical frame with shallow depth of field.",
-    "nsfwTokens": [
-      "black lingerie",
-      "mesh bralette",
-      "strappy bra",
-      "side ties",
-      "black boyshorts",
-      "bare shoulders",
-      "cleavage"
-    ],
-    "nsfwProse": "She wears a fitted basalt-black breathable mesh bralette with industrial side-rib lacing and matching low-rise black boyshorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

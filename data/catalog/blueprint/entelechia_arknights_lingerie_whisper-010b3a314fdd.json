@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "entelechia_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3150,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "entelechia_arknights_lingerie_whisper",
     "characterId": "entelechia_arknights",
@@ -16,7 +16,7 @@
     "lighting": "复古落地暖灯斜照黄铜大喇叭，在深棕木墙与唱片封套间铺开柔和暗影",
     "camera": "竖幅微俯近景构图，沿红木矮几向下捕捉人物蹲坐调试黑胶唱片的安静姿态，虚化上方黄铜喇叭与前景唱片纸套，呈现复古深夜",
     "mood": "幽邃怀旧、静谧优雅、余音未歇",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -71,16 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She crouches quietly beside a low mahogany table, steadying one fingertip lightly against the outer rim of a resting black vinyl record while her focused eyes lower calmly toward the poised brass needle off-center. Overhead curves the flared brass horn of a vintage gramophone gleaming dimly beneath warm recessed lamplight. At the lower left rests a worn cardboard record sleeve leaning gently against the wooden leg. Down at the lower right gleams dark polished wood paneling reflecting soft amber highlights. Warm golden lamp tones contrast sharply against cool deep midnight shadows around the shelf corners, shot from a candid vertical angle with shallow depth of field.",
     "animaCaption": "She crouches softly beside a low mahogany stand, fingertips poised carefully along the smooth rim of a vinyl disc as her absorbed eyes examine the resting needle arm below. Above her arcs the gleaming brass horn of a vintage gramophone glowing softly under warm lamplight. Below on the left leans a matte cardboard record sleeve, and on the right polished dark wood reflects amber glare. Warm nostalgic gold balances cool midnight shadows in a vertical candid angle with shallow depth of field.",
-    "nsfwTokens": [
-      "black slip dress",
-      "charcoal silk chemise",
-      "asymmetric strap",
-      "handkerchief hem",
-      "silk nightgown",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears an asymmetric charcoal-grey and black silk jacquard chemise with brass ring clasps and a flowing handkerchief hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

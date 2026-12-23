@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "administrator_arknights_r18_silk_slip_night",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 769,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "administrator_arknights_r18_silk_slip_night",
     "characterId": "administrator_arknights",
     "title": "管理员 · 私人寝舱夜半静谧",
     "description": "深夜的私人卧舱内灯光低沉，她斜倚在柔软的床褥边缘，目光低垂落在床头温热的茶杯上，四周弥漫着安静而克制的松弛氛围。",
-    "category": "成人",
+    "category": "私密温存",
     "location": "高层私人卧舱，落地舷窗与弧形木质墙面",
     "action": "斜倚在床铺边缘，指尖轻抵床单褶皱，视线安静地落在窗外微光与桌面器皿上",
     "mood": "私密、沉静、微醺般的深夜松弛感",
@@ -71,10 +71,10 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
     "nsfwProse": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mahiru_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3314,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shiina_mahiru_swimsuit_allure",
     "characterId": "shiina_mahiru",
@@ -16,7 +16,7 @@
     "lighting": "明媚炽烈的盛夏正午日光被宽大白色阳伞柔化为清凉阴影，玻璃杯壁折射出通透金黄光斑",
     "camera": "略高角度的四分之三斜侧广角视角，前景冰凉柠檬饮品与远景碧海层次明快",
     "mood": "清爽、温柔、满溢盛夏果香的宁静度假时光",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -71,17 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She sits comfortably on the edge of a shaded wooden beach lounger beneath a wide canvas parasol, steadying a light oak tray holding two tall glasses of iced honey lemonade while looking sideways toward the sparkling bay. Sunlight glints softly through floating lemon slices, clear ice cubes, and chilled condensation trickling onto paper coasters. A woven basket sits near her feet beside a weighted paperback and folded linen cloth. To the left, curving pale sand and low wooden boardwalk posts frame the quiet shoreline, while bright turquoise waves roll gently toward a distant cloudless horizon on the right background. Crisp midday sunlight creates cool clean shade beneath the umbrella as heat shimmer flickers over the far sand, captured in a slightly elevated three-quarter candid wide shot with bright depth of field.",
     "animaCaption": "She sits on the edge of a shaded beach lounger, holding a wooden tray with two iced honey lemonades while gazing toward the sunlit bay. Clear ice cubes, lemon slices, and cool droplets catch bright light on the glass rims. A woven basket sits near her feet beside a weighted paperback and a folded linen cloth. Pale sand and wooden posts frame the left side, while calm turquoise waves stretch toward a clear horizon in the right background. Clean parasol shade softens vivid midday sunlight as faint breezes ruffle the canvas, framed in a slightly elevated three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "white swimsuit",
-      "swimdress",
-      "floral print",
-      "frills",
-      "sheer sleeves",
-      "bare shoulders",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a milky-white and soft apricot floral ruffled swimdress paired with sheer elbow-length white sun sleeves, walking barefoot over the sand.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.1,

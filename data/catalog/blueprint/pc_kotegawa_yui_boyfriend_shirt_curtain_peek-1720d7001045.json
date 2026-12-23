@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_kotegawa_yui_boyfriend_shirt_curtain_peek",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19044,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_kotegawa_yui_boyfriend_shirt_curtain_peek",
     "characterId": "kotegawa_yui",
@@ -19,7 +19,7 @@
     "mood": "慌乱、羞耻、口嫌体正直的窘迫",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -67,13 +67,8 @@
     "promptProse": "Inside a spotless traditional Japanese bedroom flooded with crisp early morning light, she kneels flustered along the neat edge of a pale futon beside the window. One hand reaches quickly up to draw the sheer white curtain slightly tighter against the glowing glass panes. Her cheeks burn a vivid bashful crimson as she turns her embarrassed gaze briskly away toward the quiet interior sliding door. Warm golden sunbeams pour through the translucent fabric, painting luminous diagonal stripes across the woven tatami mats and tidy low wooden desk. The bright, spotless morning room sparkles with fresh air, playful shyness, and gentle dawn warmth.",
     "animaCaption": "Kneeling shyly on the edge of a freshly morning-lit futon by a wide window, she reaches hurriedly to pull the billowing white curtain closed. Her flustered face flushes deep pink as she turns her eyes sharply away toward the shaded corner of the spotless bedroom. Crisp sunrise light glows cleanly through the delicate curtains, illuminating warm wooden window frames and woven tatami flooring. A small neat study desk, alarm clock, and folded bedding frame the calm uncluttered Japanese interior behind her. The fresh morning moment feels lively, bright, and charmingly modest.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "unbuttoned shirt",
-      "frilled pink bra",
-      "sheer black pantyhose",
-      "embarrassed blush"
-    ],
-    "nsfwProse": "The unbuttoned white shirt parts to reveal pastel-pink lace frills above glossy sheer black pantyhose.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

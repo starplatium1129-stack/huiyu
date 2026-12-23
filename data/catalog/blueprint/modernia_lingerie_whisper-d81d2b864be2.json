@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "modernia_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3441,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "modernia_lingerie_whisper",
     "characterId": "modernia",
@@ -16,7 +16,7 @@
     "lighting": "清透温柔的清晨微光洒满被面与床头玩偶，角落金属框架隐入柔和灰蓝暗影",
     "camera": "略高斜角广角构图，借玩偶与积木前景凸显纯真安心的日常基地质感",
     "mood": "纯净、安心、带着初醒时分柔和依恋的宁静清晨",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -71,16 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She kneels gently in the center of a sunlit bed, hugging a plush cream cushion securely while turning her gaze sideways toward pale dawn light entering the window. A compact metallic bedside shelf holds a worn plush teddy bear, stacked colorful mechanical building blocks, and a glowing digital morning clock. A soft blanket bunches casually beside her knees next to a folded linen cloth and a stray wooden puzzle piece resting near the pillow seam. To the left frosted outpost window slats filter soft horizon light, on the right simple industrial wall lockers stand in calm shade, and clean ribbed ceiling panels span the upper background. Gentle golden morning rays contrast softly with cool steel-blue room shadows as fine dust drifts across the light shaft, captured in a slightly elevated candid wide shot with soft depth of field.",
     "animaCaption": "She kneels in the center of a sunlit bed, hugging a plush cushion while gazing sideways toward pale morning light through the window. A metallic bedside shelf displays a worn teddy bear, colorful mechanical building blocks, and a glowing digital clock. A soft blanket, a folded linen cloth, and a stray wooden puzzle piece rest casually along the bed surface. Frosted window slats glow on the left, steel wall lockers sit in shade on the right, and ribbed ceiling panels span the background. Warm dawn rays contrast with cool steel shadows as tiny dust motes drift gently, shot from a slightly elevated wide angle.",
-    "nsfwTokens": [
-      "white slip dress",
-      "sheer nightgown",
-      "white satin ribbons",
-      "bandage wrap",
-      "ruffled hem",
-      "see-through",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a pure white sheer chiffon slip dress wrapped with criss-crossing white satin ribbons and a light layered ruffled hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.22,

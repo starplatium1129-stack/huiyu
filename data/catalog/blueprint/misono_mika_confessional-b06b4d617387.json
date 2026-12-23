@@ -1,24 +1,24 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_confessional",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 899,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "安静跪坐在忏悔室深色木台前，指尖轻轻贴在雕花木格窗棂上，眼眶微润低声向窗扉彼端倾诉",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
     "camera": "低角度竖幅近景构图，雕花木格窗与清冷月光构成斜向光束，深色木质阴影柔和虚化",
-    "category": "成人私密",
+    "category": "私密温存",
     "characterId": "misono_mika",
     "coverageTags": [
       "special_nsfw"
     ],
     "description": "深夜静谧的圣堂忏悔室内，未花隔着木格窗跪坐，眼角泛着泪光，指尖轻轻贴在窗扉上低语——「老师……大家都说我是罪人……但只要老师还愿意相信我、摸摸我的头，我就永远都有勇气去面对一切……」",
     "id": "misono_mika_confessional",
-    "kreaStyleHint": "r18_elegant_boudoir",
+    "kreaStyleHint": "",
     "lighting": "烛火与帘影",
     "location": "深夜肃穆的圣堂忏悔室内部，雕花木格窗透进清冷月光",
     "mood": "禁忌圣洁",
@@ -26,16 +26,8 @@
       "nude",
       "topless"
     ],
-    "nsfwProse": "She wears her sleeveless gold-embroidered white Tea Party ballgown draped with a soft white silk shawl, white evening gloves, and white tights.",
-    "nsfwTokens": [
-      "white dress",
-      "sleeveless dress",
-      "gold embroidery",
-      "white shawl",
-      "white gloves",
-      "bare shoulders",
-      "white tights"
-    ],
+    "nsfwProse": "",
+    "nsfwTokens": [],
     "outfitId": "tea_party_dress",
     "promptProse": "She kneels softly upon a worn kneeling pad, pressing delicate fingertips lightly against the cool wooden lattice screen while whispering quietly sideways with glistening softened eyes. Overhead, the low arched vault of aged walnut wood closes peacefully around hushed midnight silence. Along the left side, intricately carved grille patterns glow faintly with diagonal shafts of icy silver moonlight entering from beyond the booth. To the right, dark paneled timber reflects subtle warm amber undertones while plush crimson velvet cushions the floor beneath her knees. Cool moonlight slicing through the lattice counters soft warm wood shadows in intimate vertical candid framing with shallow depth of field.",
     "promptTokens": [

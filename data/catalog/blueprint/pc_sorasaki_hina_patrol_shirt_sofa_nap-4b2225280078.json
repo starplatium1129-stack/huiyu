@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_patrol_shirt_sofa_nap",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19072,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_sorasaki_hina_patrol_shirt_sofa_nap",
     "characterId": "sorasaki_hina",
@@ -19,7 +19,7 @@
     "mood": "疲惫、柔软、卸下重担后的安心依赖",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -73,12 +73,8 @@
     "promptProse": "She sinks wearily into a deep dark brown leather sofa holding a warm ceramic cocoa mug gently with both hands against the cushion, eyes half closed as she watches soft golden light glowing quietly nearby. Overhead, dim matte office walls fade seamlessly into restful late-night shadow punctuated only by warm upward lamp haze. Quiet empty space surrounds her resting silhouette without visual clutter. Along the lower edge, rich leather crease lines meet a wooden coaster catching subtle amber shimmer beside the warm mug. Cozy golden lamp glow offsets cool midnight office shadow in a soothing vertical framing with shallow depth of field.",
     "animaCaption": "She rests heavily inside a soft dark leather sofa in a hushed office lounge late at night, cradling a steaming cocoa mug warmly with sleepy half-lidded eyes turned toward a nearby lamp. Muted matte walls recede into peaceful darkness above her. Deep leather cushions and a small wooden coaster ground the bottom edge cleanly. Intimate amber lamp light balances cool late-night gloom inside the hushed office lounge in a tender vertical portrait with gentle blurred background.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "unbuttoned oversized shirt",
-      "gartered black thighhighs",
-      "bare collarbones"
-    ],
-    "nsfwProse": "The crisp white shirt parts loosely at the collar and falls past her hips above gartered sheer black stockings.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

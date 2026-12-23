@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misaki_nsfw_bed_supine_devotion",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 410,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "侧卧于蓬松白床铺间，一手轻搭身侧软枕边缘，金发散落床单，星眸微垂凝望床前柔光",
-    "adult": true,
+    "adult": false,
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "竖屏微俯斜角抓拍，半透床幔柔化寝室静谧夜光",
-    "category": "单人成人",
+    "category": "私密温存",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
       "iconic"

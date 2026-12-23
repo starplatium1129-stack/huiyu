@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "belfast_azur_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3206,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "belfast_azur_lingerie_whisper",
     "characterId": "belfast_azur",
@@ -16,7 +16,7 @@
     "lighting": "壁炉内熊熊炭火投射出的暖红火光，在深蓝高开叉真丝衬裙与银发上激荡出奢华的金色光芒",
     "camera": "竖幅平视偏低构图，浅景深凸显银器高光与壁炉火影，暖橙炉火与深蓝夜色交织",
     "mood": "优雅端庄、忠诚奉献、无可挑剔的英伦皇家魅力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorakado_ao_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3483,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sorakado_ao_lingerie_whisper",
     "characterId": "sorakado_ao",
@@ -16,7 +16,7 @@
     "lighting": "透过纸拉门的皎洁银月光直直照在地板上，与旧油灯的暖微红光形成梦幻映照",
     "camera": "竖屏低机位柔和抓拍，突出月光洒入尘埃与古籍卷宗层次",
     "mood": "随性慵懒的岛屿少女日常，带着灵异传说的神秘与邻家女孩的亲昵",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -76,17 +76,8 @@
     "negativeTokens": [],
     "promptProse": "She curls drowsily on a soft woven blanket across the wooden archive floor, cradling a thick bound antique tome loosely against her chest while rubbing one sleepy eye and looking sideways toward pale moonlight spilling through the lattice window. High above, tall towering timber shelves crowd tightly with weathered parchment scrolls illuminated gently by floating sunlit dust motes turned silver by night. Hushed fragrance of old paper and cedar permeates the serene shrine library hidden quietly behind the hillside. Down along the foreground floorboards rest a glossy white porcelain fox mask and neatly tied stacks of faded archival scrolls. Cool silvery lunar beams soften faint warm amber lantern reflections in a dreamy vertical candid perspective finished with creamy shallow depth of field.",
     "animaCaption": "She curls comfortably on a floor blanket inside an old shrine archive, hugging a thick antique book loosely while rubbing one sleepy eye and glancing toward bright moonlight through wooden lattice panes. Towering dark bookshelves rise upward crowded with aged scrolls under drifting silver dust specks. Along the lower wood planks rest a white porcelain fox mask and neatly stacked faded parchment scrolls. Cool moonlit silver softens faint warm shadows in a cozy vertical candid view shaped by delicate shallow depth of field.",
-    "nsfwTokens": [
-      "lavender camisole",
-      "polka dot",
-      "cotton",
-      "tap shorts",
-      "pajamas",
-      "bare shoulders",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a pale lavender white-polka-dot cotton camisole paired with soft gathered bubble tap shorts, barefoot on the wooden floor.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

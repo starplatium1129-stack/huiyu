@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3440,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sunaookami_shiroko_lingerie_whisper",
     "characterId": "sunaookami_shiroko",
@@ -16,7 +16,7 @@
     "lighting": "阿拜多斯初升的沙漠晨曦穿透玻璃，将纯白银发与白皙肌肤照耀得如同初雪发亮",
     "camera": "竖幅居中构图，上方百叶晨曦与下方公路车轮影呼应，浅景深虚化背景。",
     "mood": "冷酷干练中带着极度直球的依恋，晨曦中健美无暇的少女身姿",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -75,17 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She sits calmly on a low wooden bench in early dawn quiet, resting both forearms neatly on her thighs while turning her focused serene gaze off to the right toward rising morning light. High above, pale blue desert dawn sky slips past raised classroom blinds, brightening textured ceiling plaster. Lower left reveals the gleaming silver rim and thin tire of a road bicycle leaning steadily against the far wall. Lower right features a dark rubber training mat resting flat along cool pale school flooring in crisp shadow. Cool cerulean dawn air balances faint warm hallway amber in vertical candid framing with a shallow depth of field.",
     "animaCaption": "She sits quietly on a low wooden bench inside an empty club room at early dawn, resting her hands calmly on her lap while looking steadily off to the side toward bright window light. Pale desert morning sky shines softly above classroom blinds. Along the lower left corner rests the crisp tire of a parked road bicycle beside a flat rubber mat on the right floor. Cool blue dawn tones contrast softly with faint warm interior shadows. Vertical candid framing with shallow depth of field and blurred background.",
-    "nsfwTokens": [
-      "athletic camisole",
-      "grey tank top",
-      "blue trim",
-      "racerback",
-      "boyleg shorts",
-      "midriff",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a form-fitting light-grey and cyan-blue stretch athletic racerback camisole paired with snug boyleg workout shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

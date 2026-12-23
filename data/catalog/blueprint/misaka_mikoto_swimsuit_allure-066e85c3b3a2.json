@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "misaka_mikoto_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3174,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "misaka_mikoto_swimsuit_allure",
     "characterId": "misaka_mikoto",
@@ -16,7 +16,7 @@
     "lighting": "顶空耀眼夏阳穿透玻璃穹顶钢架，在水面泛起耀眼反光，微弱电火花在短发与指尖隐约流窜",
     "camera": "High-angle dramatic architectural shot emphasizing dizzying height over the sparkling turquoise pool lanes below.",
     "mood": "神采飞扬、元气飒爽与竞技求胜的朝气",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mimori_byakuya_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3263,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "mimori_byakuya_swimsuit_allure",
     "characterId": "mimori_byakuya",
@@ -16,7 +16,7 @@
     "lighting": "上午澄澈柔光穿过遮阳布，在细白沙滩与粉蓝毯面投下明亮而轻透的阴影。",
     "camera": "略低角度斜侧构图，借由遮阳棚流苏与前景贝壳增添童话质感。",
     "mood": "纯真、明亮、如海风吹过铃铛般清脆欢快。",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

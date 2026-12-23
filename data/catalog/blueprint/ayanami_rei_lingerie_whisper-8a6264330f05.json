@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayanami_rei_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3280,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ayanami_rei_lingerie_whisper",
     "characterId": "ayanami_rei",
@@ -16,7 +16,7 @@
     "lighting": "窗外路灯穿过破损纱窗投下的苍白死寂光斑，与空旷水泥墙面的冷灰阴影融为一体",
     "camera": "竖幅寂静夜色人像构图，略偏侧面的平视近景，借窗外孤灯暖晕与冷夜底色打造克制浅景深。",
     "mood": "疏离空灵、脆弱神秘、直击心灵的纯粹孤独",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

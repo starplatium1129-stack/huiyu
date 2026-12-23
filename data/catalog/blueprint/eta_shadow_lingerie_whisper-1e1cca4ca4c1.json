@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3516,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "eta_shadow_lingerie_whisper",
     "characterId": "eta_shadow",
@@ -16,7 +16,7 @@
     "lighting": "荧光显微镜与多排培养皿发出的冷翠绿微光，与实验台暖白工作灯将沉睡的少女笼罩",
     "camera": "竖幅微俯近景构图，沿软塌懒人沙发向下拍摄人物抱图熟睡侧颜，虚化上方悬吊灯罩与下方散落纸卷，营造深夜实验室反差感",
     "mood": "深度嗜睡、天然呆萌、无防备的科研天才日常",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -74,15 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She curls fast asleep deep inside an oversized beanbag chair, hugging a thick roll of blueprint charts snugly against her chest while her relaxed head leans toward soft amber light with eyes peacefully shut. High overhead loom dark ceiling pipes supporting a warm low-hanging green-shaded industrial lamp. At the lower left rests an open porcelain coffee mug grounded safely on a low crate table. Down at the lower right corner spills a curled parchment sheet pinned flat by a heavy brass paperweight. Warm amber desk light contrasts softly with cool deep slate shadows filling the back shelving, captured from a candid vertical angle with shallow depth of field.",
     "animaCaption": "She slumbers curled deeply within a plush beanbag chair, clutching thick rolled blueprints firmly to her side while her head tilts peacefully toward gentle lamp warmth with shut eyes. Above her run dark exposed ceiling pipes holding a glowing industrial pendant lamp. Below on the left sits a ceramic mug atop a wooden crate, and on the right curls a parchment scroll pinned down by a brass weight. Warm amber light balances cool midnight shadows in a vertical candid angle with shallow depth of field.",
-    "nsfwTokens": [
-      "lavender onesie",
-      "fleece kigurumi",
-      "cat ear hood",
-      "oversized sleeves",
-      "baggy pajamas",
-      "hood up"
-    ],
-    "nsfwProse": "She wears an ultra-oversized slouchy lavender fleece kigurumi onesie with a cat-ear hood pulled loosely over her head and extra-long drooping sleeves.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ikaros_slip_morning_pillow_wake",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19038,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_ikaros_slip_morning_pillow_wake",
     "characterId": "ikaros",
@@ -19,7 +19,7 @@
     "mood": "纯真、温柔、毫无保留的信赖",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -73,12 +73,8 @@
     "promptProse": "She sits gently with knees tucked softly inside plush white futon bedding cradling a pale cotton pillow against herself, head tilted peacefully toward rosy dawn glow with a delicate quiet smile. Overhead, translucent paper shoji screens illuminate smoothly with pale peach morning radiance casting airy warmth across wooden transoms. Quiet traditional earthen walls soften effortlessly into gentle diffused shadow behind her silhouette. Along the lower edge, crisp white duvet creases settle comfortably over woven tatami straw warmed by sunrise. Soft coral morning light offsets cool pale blue folds inside the sheets in an ethereal vertical framing with shallow depth of field.",
     "animaCaption": "She rests calmly with knees tucked across fluffy white futon bedding in a Japanese room bathed in gentle pink sunrise, hugging a soft white pillow while smiling warmly sideways toward the morning light. Translucent shoji screens glow softly with pale peach dawn across the upper wall. Crisp cotton bedding and woven tatami mats anchor the bottom margin cleanly. Rosy morning sunshine contrasts gently with cool pale shadows in a serene vertical portrait with blurred background.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "strapless nightdress",
-      "bare shoulders",
-      "soft cleavage"
-    ],
-    "nsfwProse": "The sheer white silk georgette bodice fits closely over her chest while the pillow presses gently against the soft fabric.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

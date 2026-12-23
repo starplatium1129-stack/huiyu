@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_pendragon_alter_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3521,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "artoria_pendragon_alter_lingerie_whisper",
     "characterId": "artoria_pendragon_alter",
@@ -16,7 +16,7 @@
     "lighting": "头顶低照度冷白灯带与屏幕青蓝微光交错，真皮表面泛起锐利暗哑高光",
     "camera": "竖幅工业风人像构图，略偏侧面的平视近景，借暖暗对比与浅景深衬托皮革纹理与暗调空间。",
     "mood": "冷峻、慵懒、反差感十足的深夜独处氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She leans back languidly across a deep black leather armchair, one hand cradling a half-eaten cheeseburger wrapped in crisp parchment paper while her cool sideways gaze rests off-camera toward the low table. High overhead, a matte black steel pendant lamp hangs from a raw poured concrete ceiling, casting a focused pool of warm tungsten light. Textured dark brick walls and understated industrial paneling frame the moody late-night lounge behind her quiet silhouette. Across the lower foreground, a dark walnut coffee table displays a frosted soda cup on the left beside a glowing tablet resting solidly against a slate coaster on the right. Focused warm lamp light cuts sharply against cool slate-blue monitor reflections, captured in a candid vertical side angle with shallow depth of field.",
     "animaCaption": "Captured in vertical portrait framing, she reclines casually in a dark leather armchair, holding a half-eaten cheeseburger wrapped neatly in paper while glancing coolly off-camera toward the coffee table. Above her, a matte black pendant lamp suspends from raw concrete, throwing a tight cone of warm light across moody industrial walls. At the bottom corners, a dark walnut table holds a chilled soda cup opposite a faintly glowing tablet propped on a slate coaster. Rich amber tungsten highlights play off cool blue screen reflections through a candid eye-level vertical angle and smooth shallow depth of field.",
-    "nsfwTokens": [
-      "black corset camisole",
-      "black lace lingerie",
-      "scalloped lace",
-      "black silk shorts",
-      "tap shorts",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a gothic boned black satin corset camisole trimmed with sheer scalloped lace and metal eyelets, paired with tailored black silk tap shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

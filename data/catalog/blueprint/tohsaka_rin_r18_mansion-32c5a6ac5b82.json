@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_r18_mansion",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 150,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "tohsaka_rin_r18_mansion",
     "title": "远坂凛 · 魔术工房与暖炉夕照",
@@ -18,7 +18,7 @@
     "camera": "Rich dusk-lit workshop interior centered between hearth glow and desk",
     "mood": "知性大小姐的私密卸防与傲娇反差",
     "recommendedSize": "1536x960",
-    "adult": true,
+    "adult": false,
     "adultEligibility": "adult",
     "sampleRating": "R15",
     "coverageTags": [
@@ -26,7 +26,7 @@
     ],
     "adultArtistHint": "@rella",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "outfitId": "virgin_killer_sweater",
     "sceneTags": [
       "workshop",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_violet_babydoll_bed_moonlight",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19076,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_sorasaki_hina_violet_babydoll_bed_moonlight",
     "characterId": "sorasaki_hina",
@@ -19,7 +19,7 @@
     "mood": "脆弱、依赖、只对一人流露的撒娇与深情",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -74,13 +74,8 @@
     "promptProse": "She sits quietly sideways along the soft border of a moonlit bed pressing one palm gently onto a fluffy pillow corner, head tilted slightly upward with soft tired warmth in her eyes looking toward the silver moon outside. High above, tall bedroom windows draped in sheer translucent fabric filter cool silvery midnight beams across matte plaster walls. Calm velvety shadows soften both sides peacefully without harsh edges. Along the lower foreground, soft pale linen folds pool gently across the mattress absorbing delicate lunar highlights. Cool silvery moonlight blends poetically with faint ambient warmth in a hushed vertical perspective with shallow depth of field.",
     "animaCaption": "She sits peacefully along the soft edge of a quiet bed bathed in late-night moonlight, pressing one hand softly into a plush pillow while looking upward gently toward the bright silent window. Sheer translucent curtains drape softly across the tall upper panes, filtering pale silver rays into calm shadow. Rumpled pale linen sheets ground the bottom edge cleanly. Cool lunar blue balances subtle intimate room stillness beside the quiet midnight window in a tender vertical portrait with gentle blurred background.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "sheer violet chiffon babydoll",
-      "open back",
-      "black satin bow",
-      "intimate"
-    ],
-    "nsfwProse": "Double-layer translucent violet chiffon drifts lightly across her shoulders and thighs under the pale bedroom moonlight.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

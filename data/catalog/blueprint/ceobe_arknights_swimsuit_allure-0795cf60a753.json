@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3157,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ceobe_arknights_swimsuit_allure",
     "characterId": "ceobe_arknights",
     "category": "夏日海滩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -19,16 +19,8 @@
       "daily"
     ],
     "negativeTokens": [],
-    "nsfwTokens": [
-      "red bikini",
-      "string bikini",
-      "wooden beads",
-      "seashell necklace",
-      "leather bracers",
-      "wet skin",
-      "bare midriff"
-    ],
-    "nsfwProse": "She wears a scarlet-red and khaki cord-tie bikini fastened with wooden beads, paired with a seashell choker and waterproof leather arm guards.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "title": "刻俄柏 · 卵石浅滩的盛夏水花",
     "action": "跪俯在清澈浅水区里，双手紧抱扑腾的大鱼，专注低头盯着鱼身与水花",
     "location": "正午阳光璀璨的热带海岛卵石浅滩与红树林出海口",

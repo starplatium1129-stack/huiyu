@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3429,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ushio_noa_lingerie_whisper",
     "characterId": "ushio_noa",
@@ -16,7 +16,7 @@
     "lighting": "电子屏幕柔和冷白光与窗外远方都市灯海交织出清朗层次",
     "camera": "竖构图略高斜侧近景，落地窗城市散景与浅景深干净通透",
     "mood": "柔和、知性、安静、纯净",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She perches neatly upon the broad upholstered armrest of the light gray lounge sofa, cradling a slim glowing digital tablet steadily in one hand while directing her focused calm gaze down toward the crisp luminous screen notes. High above, tall dark minimalist window mullions frame a cool sapphire night sky glittering softly above distant sleek office towers. Along the right flank, shimmering golden and cyan urban bokeh blooms brightly across tall glass panes beside a sleek architectural wall column. Across the lower edge, smooth pale polished concrete flooring reflects subtle cool screen light beneath the neat rounded edge of the modern sofa. Cool luminous tablet glow balances distant warm urban lights in the quiet lounge, shot from a slightly elevated vertical candid angle with shallow depth of field.",
     "animaCaption": "Perched calmly on the wide armrest of a light gray sofa inside a modern night lounge, she holds a slim glowing tablet gently while reading her digital archive notes. Soaring black mullions frame twinkling city towers against deep midnight blue overhead. To the right, soft colorful skyline bokeh glows beyond tall panes above smooth concrete flooring below. Crisp cool screen light balances warm distant city reflections in a slightly elevated vertical candid shot with shallow depth of field.",
-    "nsfwTokens": [
-      "white dress",
-      "chiffon slip",
-      "pleated",
-      "see-through",
-      "spaghetti straps",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a pure white translucent double-layer pleated chiffon slip dress with ultra-thin spaghetti straps and a delicate micro-pleated bodice over bare shoulders and legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

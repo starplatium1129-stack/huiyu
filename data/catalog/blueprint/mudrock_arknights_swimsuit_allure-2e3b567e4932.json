@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mudrock_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3237,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "mudrock_arknights_swimsuit_allure",
     "characterId": "mudrock_arknights",
@@ -16,7 +16,7 @@
     "lighting": "午后阳光将厚重的岩石晒得滚烫，明亮的白光在纯白短发与灰白泳装上投下立体清晰的柔和阴影",
     "camera": "gentle side three-quarter framing, warm tropical afternoon light",
     "mood": "卸下重甲后的质朴安详、宁静温柔与大地的庇佑",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

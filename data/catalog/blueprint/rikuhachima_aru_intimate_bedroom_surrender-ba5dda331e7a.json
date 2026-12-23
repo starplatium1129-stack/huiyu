@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_intimate_bedroom_surrender",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2111,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rikuhachima_aru_intimate_bedroom_surrender",
     "characterId": "rikuhachima_aru",
     "outfitId": "silk_camisole_nightwear",
     "title": "陆八魔阿露 · 柔光居室的枕畔浅歇",
-    "category": "深层欢愉",
+    "category": "私密温存",
     "description": "暖灯轻柔的私密居室里，她慵懒侧卧在松软的枕畔，微红的双颊轻蹭着柔和布面，眉眼褪去平日强撑的威严，露出安静依赖的温柔神色。",
     "recommendedSize": "1024x1536",
     "location": "暖光静谧、枕被柔和的居家主卧床畔",
@@ -57,7 +57,7 @@
     "rating": "R15",
     "sampleRating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sceneTags": [
       "bedroom",
       "on_bed",

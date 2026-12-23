@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "touma_kazusa_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3490,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "touma_kazusa_swimsuit_allure",
     "characterId": "touma_kazusa",
@@ -16,7 +16,7 @@
     "lighting": "阴天傍晚清冷的漫射冷光，天边一线暗橙余晖",
     "camera": "竖幅抓拍构图，人物偏右，左侧冷海暮色与潮线形成纵深，浅景深虚化远景。",
     "mood": "孤高冷艳、内敛执拗、让人心疼的隐忍温柔",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -71,12 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She sits alone cross-legged atop dark coastal pebbles, resting one hand atop her knee while her other fingers press down a single crisp sheet of music paper against her thigh, gazing coolly off to the left. High above, low steel-gray clouds break along a faint amber dusk horizon above the quiet northern ocean. To the mid-left, slow pale surf rolls steadily across dark shingle beaches softened by coastal sea mist. Lower left reveals a weathered piece of pale driftwood lying among glistening wet basalt cobbles near the shore. Muted golden sunset remnants contrast cleanly with icy slate ocean shadows in vertical candid framing with a shallow depth of field.",
     "animaCaption": "She sits quietly cross-legged on dark smooth beach pebbles along a solitary northern headland, holding a sheet of music paper steady against her leg while gazing pensively off to the left across rolling waves. Overcast dusk clouds carry a thin band of pale amber overhead. Along the left shore, frothy pale surf laps dark stones beside a piece of weathered driftwood. Cool steel ocean hues contrast softly with faint warm horizon glow. Vertical candid framing with shallow depth of field and blurred background.",
-    "nsfwTokens": [
-      "one-piece swimsuit",
-      "one-shoulder swimsuit",
-      "black choker",
-      "bare legs"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.19,

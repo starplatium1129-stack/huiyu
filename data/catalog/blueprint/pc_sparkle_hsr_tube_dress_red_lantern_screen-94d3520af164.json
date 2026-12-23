@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sparkle_hsr_tube_dress_red_lantern_screen",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19077,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_sparkle_hsr_tube_dress_red_lantern_screen",
     "characterId": "sparkle_hsr",
@@ -19,7 +19,7 @@
     "mood": "戏谑、魅惑、危险而令人目眩的欢愉气息",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -68,13 +68,8 @@
     "promptProse": "She reclines playfully on her side across the plush low divan, tapping a tiny brass bell resting along the cushion edge while glancing sideways with a mischievous half-closed smile. High overhead, a plump crimson paper lantern hangs beneath dark wooden ceiling beams shedding warm rosy light across the upper edge. At the lower left, a gilded folding screen panel angles quietly behind thin shadows accented by subtle metallic shimmer. At the lower right, a plain black lacquered tray sits neatly flat on the dark woven floor mat catching soft red reflections. Warm scarlet lantern radiance contrasts deep cool plum shadows in an alluring candid vertical frame with shallow depth of field.",
     "animaCaption": "A young woman reclines mischievously on a low cushioned divan inside a dim traditional room, lightly tapping a small brass bell beside the armrest while smiling sideways. Overhead hangs a glowing red paper lantern beneath dark timber rafters. At the bottom corners, an ornate gold folding screen edges the left opposite a sleek dark lacquered tray resting on the floor mat. Rich crimson lantern glow balances deep cool shadows in a dramatic candid vertical frame with shallow depth of field.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "strapless cutout tube dress",
-      "high-slit sheer hem",
-      "bare thighs",
-      "teasing allure"
-    ],
-    "nsfwProse": "Laced gold cords trace the geometric side cutouts of her scarlet-and-gold tube dress above the asymmetrical high-slit sheer hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

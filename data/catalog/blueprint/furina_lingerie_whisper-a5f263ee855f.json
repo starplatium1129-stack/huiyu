@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3283,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "furina_lingerie_whisper",
     "characterId": "furina",
@@ -16,7 +16,7 @@
     "lighting": "梳妆镜旁数盏柔和灯泡投下温暖的光圈，在深海群青丝缎吊带礼服睡裙上折射出水波般的流动光泽",
     "camera": "竖构图镜侧偷拍感中近景，浅景深自然虚化华丽镜框与台面烛光，营造私密剧场氛围",
     "mood": "脆弱凄美、卸下面具的释然、渴望被拥抱的真实自我",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

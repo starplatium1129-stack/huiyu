@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiammetta_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3141,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "fiammetta_arknights_swimsuit_allure",
     "characterId": "fiammetta_arknights",
@@ -16,7 +16,7 @@
     "lighting": "夹道阴影清凉偏蓝，远端出口刺目正午白光洒在水泥地与锈板上",
     "camera": "竖构图低位平拍，人物坐于中景木箱边缘，上方集装箱与烈日天光留白，左右锈铁箱壁收边",
     "mood": "焦躁又带点喜剧反差的盛夏午休",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -72,15 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits comfortably on the edge of stacked timber shipping crates, gripping a slightly dented chilled soda can lightly in one hand while turning her head sideways toward bright noon sky above the harbor. High overhead, corrugated steel container corners slice sharp diagonal shadows across crisp cerulean summer sky flecked with faint glare. Flanking both sides, weathered teal and rust-orange steel container panels trap a welcome narrow breezeway of cool shade. Below her, dry pale-gray concrete ground gathers crisp windblown grit beside painted pallet slats resting firmly flat. Intense golden midday glare outside contrasts sharply with cool deep-teal container shade in a candid vertical low angle with shallow depth of field.",
     "animaCaption": "A relaxed young woman sits on stacked wooden shipping crates inside a shaded harbor alley at noon, holding a chilled soda can in one hand while glancing sideways toward the bright sunlit sky. Corrugated steel container corners slice sharp shadows against vivid blue overhead. Weathered teal and rust metal walls flank both sides above dry concrete and pallet wood below. Bright midday glare balances cool teal shade in a candid vertical low angle with shallow bokeh.",
-    "nsfwTokens": [
-      "black bikini",
-      "criss-cross straps",
-      "red trim",
-      "sports bikini",
-      "toned",
-      "bare midriff"
-    ],
-    "nsfwProse": "She wears a black and crimson cross-strap athletic bikini with reinforced military webbing and matte alloy clasps.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.28,
       0.18,

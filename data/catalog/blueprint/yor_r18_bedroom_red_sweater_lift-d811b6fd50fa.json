@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_r18_bedroom_red_sweater_lift",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 811,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yor_r18_bedroom_red_sweater_lift",
     "characterId": "yor_forger",
@@ -58,12 +58,12 @@
       "looking away",
       "female masturbation"
     ],
-    "adult": true,
+    "adult": false,
     "adultEligibility": "adult",
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "category": "成人",
+    "category": "私密温存",
     "location": "温馨主卧双人床沿",
     "action": "端坐在温暖的主卧床沿，双手轻轻交叠放在柔软的被面上，脸颊泛着柔和红晕，微微侧首望向床头柜上的红酒杯",
     "timeOfDay": "night",
@@ -72,7 +72,7 @@
     "mood": "温柔、含蓄、带着微醺后的放松与安心",
     "recommendedSize": "1536x960",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "sampleRating": "R15",
     "animaCaption": "She sits neatly on a cozy double bed draped in cream quilted blankets, folding her hands gently while looking aside toward a wine glass. An oak side table holds a red wine bottle, a ceramic lamp, and a small vase of white carnations. A paperback book, a ceramic coaster, and a soft woven throw on the armchair add homey detail. Cream curtains cover the left window, a botanical print hangs on the right, and warm wallpaper fills the background. Honeyed amber lamplight softens deep evening shadows in a slightly elevated three-quarter wide shot.",
     "coverageTags": [

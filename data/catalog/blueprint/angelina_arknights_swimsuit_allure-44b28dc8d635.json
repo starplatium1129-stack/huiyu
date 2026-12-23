@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3161,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "angelina_arknights_swimsuit_allure",
     "characterId": "angelina_arknights",
     "category": "夏日海滩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -19,16 +19,8 @@
       "daily"
     ],
     "negativeTokens": [],
-    "nsfwTokens": [
-      "orange bikini",
-      "side-tie bikini bottom",
-      "waist straps",
-      "detached sleeves",
-      "sheer sleeves",
-      "bare shoulders",
-      "bare midriff"
-    ],
-    "nsfwProse": "She wears a vibrant coral-orange and apricot bikini with criss-cross waist ties and detached semi-sheer chiffon sun sleeves.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "title": "安洁莉娜 · 浮空戏水圈上的盛夏平衡术",
     "action": "悠闲趴卧在明黄色充气泳圈上漂浮水面，微抬手掌逗弄在阳光下悬浮起舞的晶莹水珠",
     "location": "盛夏正午棕榈环绕的度假露天浅水泳池",

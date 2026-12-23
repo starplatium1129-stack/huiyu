@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "charlotte_dunois_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3454,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "charlotte_dunois_lingerie_whisper",
     "characterId": "charlotte_dunois",
@@ -16,7 +16,7 @@
     "lighting": "书桌小台灯粉嫩的暖色光晕，将少女雪白的肌肤与蜜桃粉色丝绸映照得宛如熟透的水蜜桃",
     "camera": "竖构图微俯侧拍，聚焦床沿人物与上下暖光寝室层次",
     "mood": "极度羞涩、纯情悸动、温柔甜美中带着小撒娇",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

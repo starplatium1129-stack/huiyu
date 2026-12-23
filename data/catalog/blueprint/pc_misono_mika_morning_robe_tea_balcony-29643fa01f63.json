@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_misono_mika_morning_robe_tea_balcony",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19048,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:35:12.108795500+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_misono_mika_morning_robe_tea_balcony",
     "characterId": "misono_mika",
@@ -19,7 +19,7 @@
     "mood": "明媚、优雅、带着公主般的娇俏温柔",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -67,12 +67,8 @@
     "promptProse": "On an ornate sunlit terrace draped with climbing white roses, she sits gracefully at a wrought-iron garden table overlooking bright morning clouds. Her fingertips hold the delicate handle of a porcelain teacup as gentle wisps of steam lift into the crisp golden breeze. With a radiant, serene smile, she turns her gaze softly outward toward the sunlit courtyard gardens framed by the pale stone balustrade. A tiered silver tray with fresh scones, a white teapot, and scattered fallen rose petals decorate the lacy iron tabletop. Soft morning light washes across the marble floor and pastel sky, filling the elevated balcony with airy grace and warmth.",
     "animaCaption": "She rests seated in a curved white wrought-iron chair beside a round terrace tea table surrounded by blooming white roses. Lifting a fine gold-rimmed porcelain cup near her lips, she gazes peacefully off-camera across the sunlit horizon with a gentle smile. Fresh pastries, a matching ceramic teapot, and drifting rose petals brighten the table beneath translucent morning sunlight. Carved pale stone railings frame distant sunlit spires and softly blurred sky clouds below the high balcony. The bright morning atmosphere feels refined, peaceful, and quietly luminous.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "translucent silk robe",
-      "loosely belted",
-      "soft allure"
-    ],
-    "nsfwProse": "Morning sunlight shines gently through the translucent white silk robe loosely tied at her waist with a satin sash.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

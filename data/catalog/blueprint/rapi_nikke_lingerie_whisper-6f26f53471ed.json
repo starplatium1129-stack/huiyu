@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rapi_nikke_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3376,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rapi_nikke_lingerie_whisper",
     "characterId": "rapi_nikke",
@@ -16,7 +16,7 @@
     "lighting": "仅余角落暗红低照度夜勤灯与冷灰金属反光，烘托出克制而静谧的战前夜色",
     "camera": "微低斜侧竖屏抓拍，透过前景折叠箱边缘与通讯耳麦虚化取景，浅景深",
     "mood": "克制、坚定、孤寂、柔和喘息",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits poised on a canvas folding chair resting both hands steadily on the dark metal desk rim while gazing softly down toward the dormant console surface. Overhead, reinforced gray steel ceiling ribs frame muted ventilation ducts lit dimly by low emergency strips. Along the right edge, dark matte holographic display panels rest powered down beside a coiled communications headset resting quietly. Across the lower floor, rugged olive equipment cases align tightly along scuffed slate industrial deck plates. Cool cyan console standby glow contrasts soft amber overhead strips in a hushed vertical perspective with shallow depth of field.",
     "animaCaption": "She rests upright on the field chair steadying her hands along the cool metal table as her gaze settles downward. Heavy industrial steel rafters span overhead inside the silent dormant command room. Inactive dark display panels border the right flank next to a coiled headset resting near the desk corner. Rugged military storage crates line the lower slate floor in a calm vertical frame with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
-    "nsfwTokens": [
-      "red and black lingerie",
-      "sheer bralette",
-      "harness straps",
-      "high-waist boyshorts",
-      "open black robe",
-      "cleavage",
-      "bare midriff"
-    ],
-    "nsfwProse": "Beneath a parted black sleep robe she wears a structured scarlet-silk and carbon-weave sheer tactical bralette with harness clasps and matching high-waist boyleg briefs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

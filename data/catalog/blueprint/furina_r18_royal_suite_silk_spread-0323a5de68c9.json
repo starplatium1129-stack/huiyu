@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "furina_r18_royal_suite_silk_spread",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 17,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "furina_r18_royal_suite_silk_spread",
     "title": "芙宁娜 · 贵宾套房的深蓝缎榻",
-    "category": "私密情欲",
+    "category": "私密温存",
     "characterId": "furina",
     "description": "歌剧院顶层贵宾套房灯影摇曳，她斜倚在深蓝缎面床榻上屈膝抱腿，侧眸望向阳台夜色。",
     "location": "歌剧院顶层贵宾套房的宽大雕花床榻",
@@ -70,7 +70,7 @@
       "female masturbation"
     ],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3501,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "mitsukasa_ayase_lingerie_whisper",
     "characterId": "mitsukasa_ayase",
@@ -16,7 +16,7 @@
     "lighting": "暖橘梳妆台灯形成集中柔光，推拉门外透出微凉走廊暗影，反差鲜明",
     "camera": "竖构图略微斜侧角度，借助微敞推拉门框营造私密生活空间",
     "mood": "紧张、慌乱、充满青春喜剧感的私密瞬间",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

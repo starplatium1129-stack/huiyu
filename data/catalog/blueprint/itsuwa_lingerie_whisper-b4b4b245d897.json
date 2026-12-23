@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3474,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "itsuwa_lingerie_whisper",
     "characterId": "itsuwa",
@@ -16,7 +16,7 @@
     "lighting": "走廊暖白吸顶灯映照在蒸腾的热水雾气上，衬出少女刚出浴粉嫩通红的白皙肌肤",
     "camera": "竖构图侧面微俯拍视角，上方带出走廊暖色壁灯，下方呈现木地板纹路与矮凳边缘",
     "mood": "极度羞涩、慌乱笨拙、暗恋至深的纯情侍奉少女",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

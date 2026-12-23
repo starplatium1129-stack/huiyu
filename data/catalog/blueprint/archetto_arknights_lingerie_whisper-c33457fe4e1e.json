@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "archetto_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3130,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "archetto_arknights_lingerie_whisper",
     "characterId": "archetto_arknights",
@@ -16,7 +16,7 @@
     "lighting": "两支粗黄铜烛台点燃的明暖烛光，照亮圣洁蓝白睡袍与修道院木雕十字架",
     "camera": "竖构图平视略俯的烛光祷告视角，突出上方烛焰与下方木凳层次，浅景深",
     "mood": "虔诚神圣与精明修道院商业头脑的奇妙反差萌",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She kneels lightly on one knee before a worn timber prayer bench, clasping her hands reverently near her chin while her mischievous eyes peek sideways toward a parchment note resting flat beside her. Above her, a slender wrought iron stand holds slim ivory taper candles casting trembling golden radiance over shadowed stone arches. Cool plastered stone alcoves and carved wooden pilasters enclose both vertical sides of the hushed evening chapel corner. Lower down, an unrolled parchment scroll lies securely weighted by a clear glass paperweight beside the sturdy kneeling bench base resting over slate slabs. Dancing warm candle flames play against cool deep slate shadows in a charming vertical candid angle with shallow depth of field.",
     "animaCaption": "Kneeling lightly on one knee before a quiet timber prayer bench, she folds both hands neatly near her chin. Despite her devout posture, her playful gaze peeks subtly off-camera toward an intriguing parchment note lying nearby. Overhead gleams a wrought iron stand bearing flickering ivory taper candles against dim arched stone walls. At the bottom sit a weighted parchment scroll and the weathered wooden bench resting over smooth slate slabs. Warm trembling candlelight contrasts nicely with cool evening stone shadows under shallow depth of field.",
-    "nsfwTokens": [
-      "light blue robe",
-      "white linen robe",
-      "wide sleeves",
-      "hood",
-      "rope belt",
-      "gold cross",
-      "nightgown"
-    ],
-    "nsfwProse": "She wears a sky-blue and bleached-white monastic linen night robe with wide flowing sleeves, a loose hood, and a gold-stitched rope belt with a small cross clasp.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

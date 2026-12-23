@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mon3tr_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3160,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "mon3tr_arknights_lingerie_whisper",
     "characterId": "mon3tr_arknights",
@@ -16,7 +16,7 @@
     "lighting": "荧光绿控制台仪表投射出冷冽幽光，在漆黑地面上映出修长的几何投影",
     "camera": "wide sci-fi observation room shot framing the metallic bench, glowing emerald monitors, and crystalline glow",
     "mood": "非人存在的冰冷孤傲与被驯服边界处的危险吸引力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -71,16 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She reclines gracefully forward along a sleek brushed-steel observation bench deep inside a quiet subterranean medical bay during the midnight sleep cycle. Sharp jagged formations of translucent dark-emerald crystal sprout elegantly beside her posture, catching sharp pale reflections from overhead diagnostic bars. Across curved glass walls behind her, dim green monitor screens pulse rhythmically with steady glowing waveform lines in cool dark blue shadow. Resting her chin lightly near one bent forearm, she turns calm sharp eyes sideways toward the flickering emerald data panels. The sterile sci-fi composition balances sleek metallic chill, dangerous mineral beauty, and hushed midnight vigilance.",
     "animaCaption": "Resting low and poised along a cool metallic bench inside an underground medical observation bay at night, she stays surrounded by rhythmic emerald light. Faceted obsidian-green crystal shards shimmer sharply beside her form beneath dim clinical ceiling strips. Glow-lit waveform monitors pulse calmly along shadowed glass consoles behind the sleek platform. Her sharp, composed gaze angles sideways toward the steady green telemetry rather than outward. The wide sci-fi framing merges cold brushed steel, crystalline reflections, and quiet midnight intrigue.",
-    "nsfwTokens": [
-      "black lingerie",
-      "leather bralette",
-      "green mesh",
-      "cutout lingerie",
-      "open back",
-      "black panties",
-      "bare back"
-    ],
-    "nsfwProse": "She wears a structured obsidian leather-and-emerald micro-mesh cutout bralette with an open back clearing her spine crystals, paired with matching black briefs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.24,
       0.22,

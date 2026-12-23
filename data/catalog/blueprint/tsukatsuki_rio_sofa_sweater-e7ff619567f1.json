@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_sofa_sweater",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 891,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "侧身斜倚在真皮沙发扶手旁，双腿优雅交叠在靠垫侧边，视线垂向茶几上热气微升的玻璃茶壶",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
     "camera": "竖屏略高斜拍抓拍，真皮沙发与玻璃茶壶呈现静谧夜感",
-    "category": "成人私密",
+    "category": "私密温存",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
       "daily"

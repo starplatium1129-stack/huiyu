@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3235,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "eyjafjalla_arknights_lingerie_whisper",
     "characterId": "eyjafjalla_arknights",
@@ -16,7 +16,7 @@
     "lighting": "床头阅读灯散发出温润柔和的米白光晕，与窗外夜色形成宁静反差",
     "camera": "竖构图平视斜拍，人物坐于中景洁白床沿，上方柔和帘幕与壁灯留白，底部床头桌角虚化",
     "mood": "令人怜惜、专注温婉又安心的睡前静谧氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -71,13 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She sits lightly on the tidy edge of a white observation bed, leaning forward slightly with one hand raised gently near her ear while gazing softly toward a handwritten note resting on the table beside her. Overhead, soft cream privacy curtains glide along a curved ceiling track beneath gentle diffused linear lighting casting calm warmth. Surrounding walls carry pale clean matte paint touched lightly by faint cool blue moonlight filtering across the room. Below, smooth cotton bedsheets crease neatly over a clean white side cabinet holding a ceramic teacup on a coaster. Warm bedside glow balances cool slate twilight tones in a candid vertical eye-level angle with shallow depth of field.",
     "animaCaption": "A soft-spoken young woman sits gently on the edge of a tidy single-room bed, leaning forward slightly with one hand tucked near her ear as she watches a handwritten note on the bedside table. Pale privacy curtains and diffused ceiling lights soften the upper frame. Crisp white cotton sheets edge down beside a clean side cabinet holding a ceramic teacup below. Warm interior light balances cool evening shadows in a candid vertical eye-level angle with shallow bokeh.",
-    "nsfwTokens": [
-      "pastel pink knit cardigan",
-      "white cotton slip",
-      "lace neckline",
-      "bare shoulders",
-      "collarbone"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,

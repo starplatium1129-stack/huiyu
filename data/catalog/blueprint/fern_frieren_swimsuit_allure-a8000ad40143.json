@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_frieren_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3261,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "fern_frieren_swimsuit_allure",
     "characterId": "fern_frieren",
@@ -16,7 +16,7 @@
     "lighting": "凉亭编织顶棚透下的柔和漫射日光，衬托出白里透红的饱满脸颊与沉静的紫发光泽",
     "camera": "cozy shaded gazebo shot framing vibrant sunlit beach beyond timber eaves",
     "mood": "外冷内热、老成持重中掩饰不住的少女贪吃娇嗔",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

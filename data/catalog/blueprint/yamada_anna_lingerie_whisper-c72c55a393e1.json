@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_anna_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3320,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yamada_anna_lingerie_whisper",
     "characterId": "yamada_anna",
@@ -16,7 +16,7 @@
     "lighting": "床头暖黄台灯照亮局部床面与零食袋，窗外深蓝夜色形成柔和冷暖反差",
     "camera": "竖屏居中暖光抓拍，床头暖灯营造深夜悄悄享用点心的可爱氛围",
     "mood": "慵懒惬意、俏皮温馨、深夜独处的小确幸",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -76,16 +76,8 @@
     "negativeTokens": [],
     "promptProse": "She sits curled sideways along the plush edge of a modern bed hugging an opened family-sized cookie bag happily against herself, delicate fingers holding one small biscuit beneath her nose with shyly flushed cheeks and a playful secret smile. Overhead, clean cream bedroom walls absorb soft golden wash spilling warmly from a minimal bedside sconce. Cozy quiet bedroom depth frames both edges calmly without clutter. Along the lower foreground, crisp white sheets meet a wooden nightstand stacked high with unopened snack boxes glowing faintly in amber light. Warm late-night bedside radiance offsets cool soft wall shadows in a charming vertical perspective with shallow depth of field.",
     "animaCaption": "She curls happily on the soft edge of her bed late at night, hugging an opened bag of cookies closely while sniffing a small biscuit with rosy cheeks and a cheeky shy smile. Smooth cream plaster glows gently overhead under a minimal wall lamp. White cotton bedding and a nightstand crowded with snack boxes anchor the bottom edge cleanly. Cozy amber room light softens cool evening shadows in a sweet vertical portrait with blurred background.",
-    "nsfwTokens": [
-      "green slip",
-      "striped dress",
-      "oversized clothes",
-      "spaghetti straps",
-      "ruffles",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a breezy oversized pale-mint pinstriped cotton slip dress with thin shoulder straps and a soft ruffled hem over her bare shoulders and legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

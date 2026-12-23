@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_r18_b8_04",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 1424,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "侧卧趴在柔软薄被褥上双手轻揽抱枕，眼神悄悄转向木格纸门外寂静的暗色走廊",
-    "adult": true,
+    "adult": false,
     "animaStyleHint": "",
     "camera": "略高侧角竖屏抓拍，紧凑私密空间展现真实生活感",
-    "category": "私密自持",
+    "category": "私密温存",
     "characterId": "shirogane_kei",
     "coverageTags": [
       "nsfw",

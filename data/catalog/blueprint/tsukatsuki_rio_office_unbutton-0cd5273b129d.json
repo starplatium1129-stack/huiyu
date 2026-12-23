@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_office_unbutton",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 887,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "安静坐在办公椅中，双腿优雅交叠在桌侧，头顶悬浮微光光环，视线望向落地窗外沉睡的城市夜景",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
     "camera": "略高角度四分之三广角取景，清晰浅景深",
-    "category": "成人私密",
+    "category": "日常生活",
     "characterId": "tsukatsuki_rio",
     "coverageTags": [
       "daily"
@@ -24,9 +24,7 @@
     "mood": "理性、静谧、从容、疏离",
     "negativeTokens": [],
     "nsfwProse": "",
-    "nsfwTokens": [
-      "bare shoulders"
-    ],
+    "nsfwTokens": [],
     "outfitId": "seminar_uniform",
     "promptProse": "She sits composed in a tall swivel office chair with her legs crossed smoothly beside the desk corner and a faint geometric halo glowing above her head, looking out the wide glass window toward distant city towers. A broad polished walnut desk holds a slim aluminum laptop, a tall glass of sparkling water, and a neatly folded linen cloth. Stacked financial binders, a brass fountain pen lying diagonally across an open folder, and a cool-down espresso cup clutter the desk surface. Built-in glass display cabinets line the left wall behind tall potted foliage, while expansive night windows frame gleaming distant skyscrapers across the right background. Cool indigo city glow balances a warm directional desk lamp pool as faint air-conditioning currents stir blind cords in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "promptTokens": [

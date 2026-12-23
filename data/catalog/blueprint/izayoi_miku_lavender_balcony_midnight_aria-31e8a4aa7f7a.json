@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izayoi_miku_lavender_balcony_midnight_aria",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 2758,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "izayoi_miku_lavender_balcony_midnight_aria",
     "characterId": "izayoi_miku",
@@ -57,7 +57,7 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
       0.19,

@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_r18_bedroom_nightfall_fantasy",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 826,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "fiona_frost_r18_bedroom_nightfall_fantasy",
     "characterId": "fiona_frost",
     "title": "菲奥娜 · 深夜安全屋的静谧依枕",
     "description": "深夜的安全屋主卧里，她侧卧在深色床褥上抱紧长枕，微微合眼将视线移向床头昏暗的台灯微光。",
     "outfitId": "cozy_nightfall_knit",
-    "category": "成人",
+    "category": "私密温存",
     "location": "安全屋主卧床畔·深夜",
     "action": "侧卧在厚实的床垫上，双臂环抱一只素色长枕，侧头望向床头柜上低亮度的暖光灯罩",
     "timeOfDay": "深夜",
@@ -66,10 +66,10 @@
     "nsfwTokens": [],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "",
     "coverageTags": [
       "special_nsfw"
     ],

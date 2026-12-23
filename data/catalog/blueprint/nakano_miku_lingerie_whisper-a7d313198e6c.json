@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3384,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nakano_miku_lingerie_whisper",
     "characterId": "nakano_miku",
@@ -16,7 +16,7 @@
     "lighting": "桌面小阅读灯在书页与发丝上投下一圈温暖的橘黄光晕，其余环境柔和沉静",
     "camera": "竖构图微俯侧拍，昏黄台灯暖光与青灰夜色交织，浅景深虚化书脊",
     "mood": "内向三妹的无声告白，温柔、克制而满怀深情",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She kneels snugly on a padded floor cushion clutching a plush rectangular pillow against her chest, burying her lower face lightly while glancing sideways toward the open pages. Above her, a wooden lattice sliding window reveals deep indigo night tones framed by dark cedar trim. Down at the lower left, a thick hardcover history book lies open flat on the woven straw mat with crisp paper edges curled gently. At the lower right, a glazed ceramic teacup rests securely on a small round wooden saucer beside delicate woven stitching. Warm low desk lamp glow contrasts cool indigo window light in a quiet candid vertical composition with shallow depth of field.",
     "animaCaption": "A young woman kneels on a soft floor cushion in a quiet tatami room, hugging a thick pillow close and peeking shyly over the edge toward an open book nearby. Overhead, wooden window lattice frames the dark indigo night air. Below, an open hardcover volume rests on the woven mat opposite a ceramic teacup seated on a small wooden saucer. Soft amber indoor glow meets cool night shadow in an intimate candid vertical frame with shallow depth of field.",
-    "nsfwTokens": [
-      "light blue halter slip",
-      "cable-knit nightgown",
-      "halterneck",
-      "ribbed knit",
-      "bare shoulders",
-      "collarbone"
-    ],
-    "nsfwProse": "She wears a soft mist-blue cable-knit halter camisole slip dress with bare open shoulders and a relaxed ribbed hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

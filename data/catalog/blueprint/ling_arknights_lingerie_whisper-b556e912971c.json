@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ling_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3187,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ling_arknights_lingerie_whisper",
     "characterId": "ling_arknights",
@@ -16,7 +16,7 @@
     "lighting": "饱满月光洒满亭台与湖面，暖橙色纸灯笼自檐角晕开柔光，冷暖映照层次分明",
     "camera": "竖屏略俯侧角抓拍，纵向延展亭檐月影与池水层次",
     "mood": "微醺、闲适、诗意洒脱",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -79,17 +79,8 @@
     ],
     "promptProse": "She lounges languidly against the carved dark timber balustrade, dangling a delicate white porcelain cup softly over the outer rail while her other palm rests on a painted pillar, gazing down toward lotus shadows across the lake. Far above, sweeping upturned pavilion eaves arch beneath a luminous silver moon nestled in wispy nocturnal clouds. On either flank, slender vermilion columns anchor latticework screens glowing dimly with lantern warmth. Down below, rippling dark pond water mirrors scattered pale moonlit lotus leaves drifting silently past the stone pier. Warm red lantern highlights weave across cool silver moonlight in a lyrical vertical candid angle rendered with soft shallow depth of field.",
     "animaCaption": "She leans leisurely against a carved wooden lakeside railing, dangling a small porcelain wine cup outward while steadying her other hand on a column, looking dreamily down at floating lotus shadows. Overhead, curved classical pavilion eaves lift toward a glowing moon surrounded by delicate night clouds. Vermilion columns rise along either side above dark rippling water dotted with pale lotus pads. Warm lantern accents contrast cool moonlit water in a poetic vertical candid composition with creamy background blur.",
-    "nsfwTokens": [
-      "green robe",
-      "silk robe",
-      "open robe",
-      "wide sleeves",
-      "bandeau",
-      "bare shoulders",
-      "collarbone",
-      "cleavage"
-    ],
-    "nsfwProse": "She wears a flowing celadon-green wide-sleeved silk robe parted open in front over a jade-teal embroidered bandeau bra, exposing her pale collarbone and graceful curves.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.28,

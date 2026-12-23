@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kakudate_karin_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3433,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kakudate_karin_lingerie_whisper",
     "characterId": "kakudate_karin",
@@ -16,7 +16,7 @@
     "lighting": "书桌旁的护眼台灯斜照出温暖光锥，房间其余角落浸在柔和蓝灰夜影中",
     "camera": "竖屏略微俯拍斜侧抓拍，前景自然虚化床边工具盒",
     "mood": "专注、放松、真实而富有日常气息",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",

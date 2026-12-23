@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_golden_darkness_boyfriend_shirt_kitchen_morning",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19028,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_golden_darkness_boyfriend_shirt_kitchen_morning",
     "characterId": "golden_darkness",
@@ -19,7 +19,7 @@
     "mood": "安静温润、晨间治愈、轻缓日常",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -66,13 +66,8 @@
     "promptProse": "She sits quietly on a pale oak chair beside a sunlit wooden kitchen table in crisp morning daylight, looking down calmly as she stirs a steaming ceramic mug of warm milk with a porcelain spoon. Nearby sit a toasted slice of bread on a speckled plate, a glass honey jar, and a folded linen cloth. Tiny crumbs beside the plate, faint morning glare on the honey lid, and a parted sheer curtain lend everyday calm. Minimalist pale cabinetry and a brushed kettle sit softly out of focus to the left, while a bright morning window revealing sunlit greenery opens wide on the right. Crisp morning rays contrast softly against cool wood shadows as delicate steam rises above the mug in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "animaCaption": "She sits on a pale oak chair beside a sunlit kitchen table at morning, looking down while stirring a steaming mug of warm milk with a porcelain spoon. A speckled plate with toast, a honey jar, and a folded linen cloth sit nearby. Fine crumbs, sunlit glass glare, and a parted curtain add everyday calm. Minimalist cabinets and a kettle recede to the left, while a bright window showing greenery opens on the right. Crisp morning sunlight balances cool indoor shadows as steam curls upward in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "off shoulder shirt",
-      "pastel pink bra peek",
-      "bare legs",
-      "shy"
-    ],
-    "nsfwProse": "The unbuttoned crisp white shirt slips loosely over her bare shoulders and upper thighs, revealing a glimpse of pastel-pink lace trim.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

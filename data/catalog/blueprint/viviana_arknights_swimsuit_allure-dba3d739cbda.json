@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viviana_arknights_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3289,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "viviana_arknights_swimsuit_allure",
     "characterId": "viviana_arknights",
@@ -16,7 +16,7 @@
     "lighting": "玻璃灯罩暖金烛光映亮桌面与近处白沙，背景是深紫暮蓝海天交界",
     "camera": "略高角度四分之三广角取景，柔美电影浅景深",
     "mood": "梦幻、优雅、浪漫、宁静",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -68,15 +68,8 @@
     "negativeTokens": [],
     "promptProse": "She sits gracefully on a wooden beach chair draped with a white linen cloth, shielding a hurricane lantern's trembling amber flame while looking down toward the candlelight. A rustic driftwood table before her displays a second glowing candle jar, a tall goblet of sparkling water, and a folded linen cloth. An open book of poetry weighted by a pale shell, a braided straw basket near her feet, and scattered cool sand decorate the corner. Timber cabana poles strung with warm bulbs frame the left edge, while indigo waves lap beneath a twilight horizon across the right background. Golden lantern glow contrasts with velvety dusk blue as sea breeze flickers the flame in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "animaCaption": "She sits on a wooden beach chair with white linen, shielding a hurricane lantern flame while looking down softly. A driftwood table holds another candle jar, a sparkling water goblet, and a folded linen cloth. An open poetry book under a seashell, a straw basket near her feet, and scattered sand add coastal detail. Cabana poles with string lights frame the left, while calm twilight waves stretch across the right background. Golden lantern light contrasts with dusk sea blue as breeze sways the flame in a slightly elevated three-quarter view, candid wide shot.",
-    "nsfwTokens": [
-      "white swimsuit",
-      "corset",
-      "gold chiffon",
-      "sheer skirt",
-      "bare shoulders",
-      "cleavage"
-    ],
-    "nsfwProse": "She wears a structured pearl-white silk swim corset draped with translucent golden chiffon sashes and a flowing sheer skirt train.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.15,

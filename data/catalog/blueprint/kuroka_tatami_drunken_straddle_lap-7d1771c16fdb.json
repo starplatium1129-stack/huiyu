@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroka_tatami_drunken_straddle_lap",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2205,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kuroka_tatami_drunken_straddle_lap",
     "characterId": "kuroka",
@@ -60,20 +60,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "black kimono",
-      "gold trim",
-      "open clothes",
-      "wide sleeves",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "barefoot"
-    ],
-    "nsfwProse": "She lounges barefoot in a loosely draped black-and-gold silk kimono whose wide collar slips open across her pale bare shoulders, collarbone, and generous cleavage.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

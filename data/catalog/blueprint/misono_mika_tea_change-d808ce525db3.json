@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_tea_change",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 898,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "侧身坐在雕花丝绒扶手椅上，双手微抬轻理脑后散落发梢，目光微微偏开投向一旁的鎏金穿衣镜框",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
     "camera": "略微侧后的四分之三角度广角，前景茶具与古典壁炉丰富画面层次",
-    "category": "成人私密",
+    "category": "私密温存",
     "characterId": "misono_mika",
     "coverageTags": [
       "special_nsfw"
@@ -23,17 +23,8 @@
     "location": "崔尼蒂茶话会古典休息室梳妆镜前",
     "mood": "典雅、私密、带着甜美俏皮的夜色氛围",
     "negativeTokens": [],
-    "nsfwProse": "Her sleeveless gold-embroidered white tea-party ballgown has both straps slipped off her shoulders and its back zipper caught halfway down her bare back.",
-    "nsfwTokens": [
-      "white ballgown",
-      "gold embroidery",
-      "off shoulder",
-      "strap slip",
-      "open zipper",
-      "bare back",
-      "bare shoulders",
-      "white gloves"
-    ],
+    "nsfwProse": "",
+    "nsfwTokens": [],
     "outfitId": "tea_party_dress",
     "promptProse": "She perches delicately on a tufted velvet armchair beside the ornate gilded vanity, raising one hand to adjust a pearl hairpin while looking to the side toward the quiet doorway. A round marble tea table holds a delicate porcelain teapot, twin gilt-rimmed cups, and a two-tiered pastry tray. Scattered pink macaron crumbs, a folded linen cloth, and a tiny perfume atomizer decorate the polished surface. On the left, tall arched windows draped in sheer ivory curtains reveal deep midnight blue sky; on the right, classic paneled walls frame a glowing crystal sconce and an antique wooden wardrobe in the background. Soft golden lamplight illuminates warm dust motes in a slightly elevated three-quarter candid wide shot with rich depth of field.",
     "promptTokens": [

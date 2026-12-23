@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pozyomka_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3132,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pozyomka_arknights_lingerie_whisper",
     "characterId": "pozyomka_arknights",
@@ -16,7 +16,7 @@
     "lighting": "绿罩复古银行家台灯投射温润琥珀光池，高窗外雨夜冷蓝微光衬托书堆剪影",
     "camera": "竖屏略高斜侧抓拍，透过前景精装书脊柔和虚化取景",
     "mood": "典雅、诗意、静谧、醇厚",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -74,16 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She sits sideways in a cushioned study chair before a mahogany desk, tapping the nib of a fountain pen lightly along paper margins while gazing tenderly toward an unfinished poem inside a typewriter. Above her, warm timber wall panels display muted botanical sketches receding smoothly into quiet late-evening stillness. Along the left side, a black vintage typewriter holds a crisp ivory page beside a small glistening glass inkwell. Beneath her, deep mahogany tabletop grain pools golden light reflected gently off antique brass hardware and stacked journals. Warm amber reading-lamp illumination balances deep espresso wood shadows in a poetic vertical candid perspective with shallow depth of field.",
     "animaCaption": "She perches gently in a padded study chair at a vintage desk, resting a fountain pen lightly against paper edges while gazing affectionately down toward a sheet loaded inside a mechanical typewriter. Framed botanical sketches line quiet wood-paneled walls high overhead. The black typewriter and glass inkwell anchor the left flank above glossy mahogany grain below. Warm golden lamp pools soften deep dark wood shadows in a contemplative vertical candid angle with shallow depth of field.",
-    "nsfwTokens": [
-      "burgundy slip dress",
-      "velvet nightgown",
-      "corset dress",
-      "white lace trim",
-      "high-slit dress",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a deep raspberry-burgundy velvet corseted slip dress trimmed with vintage cream lace and a high side slit showing her bare legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.19,
       0.3,

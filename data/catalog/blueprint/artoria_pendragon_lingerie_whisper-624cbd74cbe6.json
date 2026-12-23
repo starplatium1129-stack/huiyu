@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "artoria_pendragon_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3212,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "artoria_pendragon_lingerie_whisper",
     "characterId": "artoria_pendragon",
@@ -16,7 +16,7 @@
     "lighting": "走廊悬挂的竹编暖灯将温润光晕洒在青石台阶与少女身上，背景是夜色沉寂的枯山水庭院",
     "camera": "竖幅和风人像构图，柔和侧拍视角，以浅景深保留廊柱木纹与月下庭院的纵深静谧感。",
     "mood": "圣洁高雅、骑士从容、静谧心安的伴侣时光",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",

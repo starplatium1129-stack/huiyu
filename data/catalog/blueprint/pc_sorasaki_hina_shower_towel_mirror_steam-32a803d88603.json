@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_shower_towel_mirror_steam",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 19073,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_sorasaki_hina_shower_towel_mirror_steam",
     "characterId": "sorasaki_hina",
@@ -19,7 +19,7 @@
     "mood": "温润、微羞、松弛安心的日常亲近",
     "category": "浴后微光",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -72,12 +72,8 @@
     "promptProse": "She leans softly beside a smooth porcelain vanity counter gently lifting damp hair strands near her cheek, gazing serenely with flushed features into the hazy misted reflection across the glass. Overhead, a warm glowing vanity fixture blurs smoothly behind translucent ribbons of cooling steam clinging to the tall mirror pane. Quiet pale wall tiles recede softly into warm damp shadows along both margins. Along the lower edge, gleaming white ceramic curves catch scattered water droplets beside a neatly folded white cotton towel. Soft golden steam glow balances cool ceramic tile reflections in an intimate vertical perspective with shallow depth of field.",
     "animaCaption": "She rests gently against a porcelain washbasin edge inside a steamy bathroom bathed in muted warm lamp light, fingertips lifting damp hair gently as she gazes calmly through misted mirror reflections. Soft amber bulbs glow diffused overhead against frosted white steam clinging smoothly to the glass. Gleaming porcelain and a neatly folded damp towel anchor the lower margin cleanly. Cozy warm vapor light softens cool tiled shadows in a dreamy vertical portrait with blurred background.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "bath towel wrap",
-      "damp skin",
-      "steamy intimacy"
-    ],
-    "nsfwProse": "Warm bath steam softens her damp bare shoulders and collarbones above the securely knotted white waffle-weave towel.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

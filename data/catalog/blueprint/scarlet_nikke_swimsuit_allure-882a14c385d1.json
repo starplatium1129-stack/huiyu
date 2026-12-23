@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3442,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "scarlet_nikke_swimsuit_allure",
     "characterId": "scarlet_nikke",
@@ -16,7 +16,7 @@
     "lighting": "海天交际处汹涌澎湃的金红晚霞，将万丈波涛与石桥悬崖照得如金铸一般，豪迈开阔的侧光雕琢出流动的肌理",
     "camera": "heroic low-angle panoramic framing, fiery sunset sea cliffs",
     "mood": "豪情万丈、醉饮江湖与超脱尘俗的洒脱快意",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

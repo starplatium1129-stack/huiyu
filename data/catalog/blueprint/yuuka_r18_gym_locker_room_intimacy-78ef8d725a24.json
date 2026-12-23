@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "yuuka_r18_gym_locker_room_intimacy",
-  "revision": 18,
+  "revision": 19,
   "sortOrder": 924,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "坐在长木凳边缘微喘歇息，双手轻握凉爽运动水壶递向桌前空位，脸颊微红目光含笑偏望窗光",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "camera": "Warm late-afternoon horizontal framing across wooden equipment room bench",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "hayase_yuuka",
     "coverageTags": [
       "iconic"

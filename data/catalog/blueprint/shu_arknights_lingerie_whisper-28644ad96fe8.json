@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3372,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shu_arknights_lingerie_whisper",
     "characterId": "shu_arknights",
@@ -16,7 +16,7 @@
     "lighting": "夕阳余晖洒满金黄稻穗，暮色蓝紫渐染远山",
     "camera": "竖屏微高斜侧抓拍，人物居左倚廊侧望，右侧金黄稻海与远山暮霭舒展",
     "mood": "丰收宁静、温暖包容的黄昏归家感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -74,17 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She sits sideways comfortably upon the warm timber walkway overlooking wide terraced paddies, bracing one hand gently along the wooden balustrade while turning her peaceful gaze outward across golden waves of swaying autumn rice. High above, sweeping dusk clouds glow in soft apricot and faded violet over distant hazy mountain ridges draped in gentle evening mist. Along the right side, tall ripe golden stalks bend gracefully in rhythmic patterns beside still shimmering irrigation water reflecting sunset warmth. Down beneath her seat edge, weathered wooden boardwalk planks meet warm damp stones dusted gently with stray fallen husks. Warm sunset gold blends harmoniously with cool misty mountain blues in a serene vertical candid perspective shaped by delicate shallow depth of field.",
     "animaCaption": "She rests sideways on a weathered wooden boardwalk bordering golden rice paddies, steadying one hand on the timber rail while looking gently out over swaying autumn grain fields. Soft apricot dusk clouds float gracefully above hazy distant mountain hills overhead. To the right stretch dense sunlit rice stalks above warm timber planks lining still glowing paddy water. Warm harvest gold balances cool twilight shadows in a poetic vertical candid composition with gentle shallow depth of field.",
-    "nsfwTokens": [
-      "yellow robe",
-      "linen robe",
-      "open robe",
-      "green tube top",
-      "bare shoulders",
-      "collarbone",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a warm wheat-yellow rustic linen wrap robe embroidered with golden grain tassels draped loosely over a jade-green tube top, barefoot above the paddy water.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

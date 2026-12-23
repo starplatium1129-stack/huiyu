@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_hortensia_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3277,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "caren_hortensia_lingerie_whisper",
     "characterId": "caren_hortensia",
@@ -16,7 +16,7 @@
     "lighting": "破晓冷蓝天光穿透高拱窗，与祭坛远角残留的微弱烛光形成寂静反差",
     "camera": "竖构图平视略低，突出破晓斜光与洗礼池石阶",
     "mood": "冷寂圣洁、克制安宁、破晓初明",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "Seated sideways along a cool carved stone step beside the baptismal basin, she rolls smooth dark rosary beads slowly between her fingertips over her lap, her serene gaze lowered quietly toward the wooden prayer beads. Upper framing shows a narrow pointed lancet stained-glass window radiating crisp pale rose and blue dawn light. Below at the lower left, calm dark water inside the carved stone font mirrors faint silver morning highlights. Below at the lower right, worn gray chapel flagstones catch slanted pale gold rays stretching cleanly toward the nave. Warm early dawn sunbeams balance cool stone chapel shadows in a solemn vertical candid framing with shallow depth of field.",
     "animaCaption": "Seated sideways on a cool chapel stone step, she slides smooth dark prayer beads gently between her fingertips. Her calm downcast eyes stay focused quietly on the wooden beads resting securely against her lap. High above rises a slender arched lancet window glowing with pale rose and cool blue dawn light. At the lower left ripples quiet water in a carved basin beside sunlit chapel flagstones along the lower right. Warm first-light beams offset cool shadowed stone masonry in a poised vertical composition with shallow depth of field.",
-    "nsfwTokens": [
-      "black and white robe",
-      "sleeveless robe",
-      "cowl neck",
-      "high-slit dress",
-      "white rope belt",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a severe obsidian-and-white sleeveless monastic linen sleep robe cinched with a white rope belt and split with daring hip-high side slits.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

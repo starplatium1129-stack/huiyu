@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinano_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3444,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shinano_swimsuit_allure",
     "characterId": "shinano",
@@ -16,7 +16,7 @@
     "lighting": "清冷银白月光洒在肩头与水面，海水泛着幽蓝生物荧光",
     "camera": "横向宽幅平视构图，人物居左呼应右侧辽阔夜海与胧月倒影，浅景深虚化",
     "mood": "朦胧空灵、如梦似幻、清雅沉静",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

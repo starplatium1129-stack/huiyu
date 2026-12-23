@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_r18_rooftop_cooldown",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2829,
   "createdAt": "2026-10-31T04:39:58.773044+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "zeta_shadow_r18_rooftop_cooldown",
     "characterId": "zeta_shadow",
@@ -62,14 +62,12 @@
     ],
     "negativeTokens": [],
     "coverageTags": [],
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "adultArtistHint": "@yoneyama_mai",
-    "nsfwTokens": [
-      "bodysuit pull"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "animaCaption": "She sits crouching peacefully in the cool shadow of a stone rooftop wall on a quiet summer night, resting crossed arms lightly along the ledge while lifting her face toward fresh evening breeze. Vast starry sky opens brightly across the upper margin overhead. Distant town lights and weathered stone coping line the right flank above dark flat rooftop concrete below. Crisp cool night air softens tiny warm city sparkles in a serene vertical candid angle with shallow depth of field.",
     "mossCharacterBox": [

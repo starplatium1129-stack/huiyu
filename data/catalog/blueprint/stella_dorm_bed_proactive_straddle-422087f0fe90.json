@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "stella_dorm_bed_proactive_straddle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2187,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "stella_dorm_bed_proactive_straddle",
     "characterId": "stella_vermillion",
@@ -60,22 +60,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "school uniform",
-      "black jacket",
-      "open jacket",
-      "white shirt",
-      "open collar",
-      "loosened necktie",
-      "collarbone",
-      "red skirt",
-      "high slit",
-      "black thighhighs"
-    ],
-    "nsfwProse": "She wears her Hagun Academy uniform with her black blazer left unbuttoned, her red necktie loosened, and her white blouse collar parted to show her bare collarbone above her high-slit red pleated skirt and black thighhighs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

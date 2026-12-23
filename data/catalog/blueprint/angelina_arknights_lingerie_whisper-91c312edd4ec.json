@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "angelina_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3162,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "angelina_arknights_lingerie_whisper",
     "characterId": "angelina_arknights",
@@ -16,7 +16,7 @@
     "lighting": "天花板投射的星空投影灯打出旋转的淡蓝星系流光，烘托出梦幻私密的少女房间",
     "camera": "竖构图略偏侧的平视取景，突出轻盈浮空距离与床品纵深，浅景深烘托梦幻晚间气息",
     "mood": "奇幻灵动、元气可爱、俏皮浪漫的心动日常",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -77,16 +77,8 @@
     "negativeTokens": [],
     "promptProse": "She floats weightlessly a few inches above the soft mattress with knees loosely bent, hugging a round celestial-patterned cushion tightly to her chest while offering a relaxed sideways smile toward the wall glow. Above her, delicate warm string lights drape across the smooth pastel dormitory wall and sparkle gently against calm evening shade. Slender hanging wall shelves and crisp window blinds frame both sides of the vertical composition with cozy single-room warmth. Below, the pale cotton mattress cover displays a crisp subtle shadow beneath her floating posture beside a wooden desk chair tucked near a compact desk corner. Honey-toned string lights play against cool twilight hues filtering through blinds in a whimsical vertical candid view with shallow depth of field.",
     "animaCaption": "Gently suspended a few inches above her dormitory bed by faint weightless magic, she hugs a soft celestial cushion tightly. A dreamy sideways smile curves her lips as she gazes quietly off-camera toward warm glowing wall lights. Above, delicate fairy string lights drape softly along a smooth pastel bedroom wall bordered by tidy slim shelves. Below lies the pale cotton mattress casting a faint floating shadow beside a neat wooden desk chair. Warm amber string glow contrasts softly against cool evening blue tones under shallow depth of field.",
-    "nsfwTokens": [
-      "pink camisole",
-      "polka dot",
-      "frilled shorts",
-      "silk",
-      "pajamas",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a breezy coral-pink silk camisole and frilled tap shorts patterned with tiny white starlight polka dots that billow lightly in zero gravity.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

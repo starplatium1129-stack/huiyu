@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yanami_anna_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3351,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yanami_anna_lingerie_whisper",
     "characterId": "yanami_anna",
@@ -16,7 +16,7 @@
     "lighting": "夕阳暖橘余晖透过阳台窗棂斜洒进房间，室内暖白吸顶灯增添生活感与柔和对比",
     "camera": "竖屏居中暖光生活抓拍，黄昏暖光勾勒冰淇淋桶与少女满足神情",
     "mood": "幽默生动、俏皮委屈的居家疗伤日常",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -75,16 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged on a woven straw mat behind a low wooden table cradling a generous strawberry ice cream tub cheerfully while pausing with a shiny metal spoon, bright eyes lowered happily over colorful empty pastry boxes. High above, warm cream plaster walls soak gently in honeyed evening glow spilling peacefully from a low bedroom fixture. Cozy tidy shelves fade dimly into calm shadows around both margins. Along the lower edge, smooth wooden tabletop grain displays the frosted ice cream carton beside crumpled pastel snack bags. Cozy golden evening warmth contrasts cleanly with cool frosted dessert tones in a lively vertical perspective with shallow depth of field.",
     "animaCaption": "She sits cross-legged at a low wooden table inside a cozy bedroom at duskline evening, hugging a big tub of strawberry ice cream closely while pausing happily with a metal spoon over scattered snack wrappers. Warm honey glow softens pale matte walls overhead across calm domestic stillness. The frosted ice cream tub and pastry boxes ground the bottom edge cleanly. Cozy amber light mixes pleasantly with playful pastel tones in a charming vertical portrait with blurred background.",
-    "nsfwTokens": [
-      "pink camisole",
-      "ruffles",
-      "pink shorts",
-      "bloomers",
-      "pink ribbon",
-      "bare shoulders",
-      "loungewear"
-    ],
-    "nsfwProse": "She wears a cozy powder-pink double-cotton ruffled camisole accented with a pastel ribbon bow and matching gathered bubble bloomer tap shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

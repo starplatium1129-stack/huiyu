@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "morgan_le_fay_fate_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3276,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "morgan_le_fay_fate_lingerie_whisper",
     "characterId": "morgan_le_fay_fate",
@@ -16,7 +16,7 @@
     "lighting": "苍白清冷的月华穿透高耸彩绘花窗，与墙边幽蓝冰晶灯火构成孤高而冷冽的明暗层次",
     "camera": "竖构图微低仰角斜向取景，拉出高耸哥特石拱与深邃殿堂纵深",
     "mood": "冷艳、孤高、带着永恒凛冬与王者威严的寂静夜色",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
@@ -74,16 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She leans serenely back against a dark obsidian carved post and plush cushions inside the quiet chamber, touching the cool stone ridge gently with her fingertips while glancing sideways toward chalk-white fog drifting past the tall window. High above, towering pointed gothic arches frame tall leaded lancet glass glowing dimly with pale winter mist and icy blue sky light. Along the left side, sculpted dark marble pillars climb sharply upward beside delicate iron sconce brackets resting dimly in cool shadow. To the right flank, heavy stone mullions catch faint frosty luminescence filtering inward across tall carved wall reliefs. Below, polished dark slate floor tiles stretch cleanly beneath faint cold window reflections, shot vertically from a slightly low candid angle with shallow depth of field.",
     "animaCaption": "Resting quietly against an ornate dark carved bedpost in a soaring gothic palace chamber, she lightly presses her fingertips to the stone while gazing sideways toward misty winter glass. Pointed stone arches crown tall leaded windows glowing pale blue overhead. Sculpted marble pillars anchor the left side opposite frosty stone mullions on the right above dark slate flooring. Chilly chalk-white mist contrasts deeply with solemn stone shadows in a slightly low vertical candid shot with soft misty shadows and shallow depth of field.",
-    "nsfwTokens": [
-      "light blue sheer robe",
-      "layered peignoir",
-      "black bandeau",
-      "silver embroidery",
-      "high-slit dress",
-      "see-through",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears an ice-blue sheer layered floor-length peignoir with a thigh-high slit draped over a dark silver-embroidered filigree bandeau.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.28,

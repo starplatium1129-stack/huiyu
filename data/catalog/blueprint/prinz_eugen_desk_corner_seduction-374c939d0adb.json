@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_desk_corner_seduction",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2151,
   "createdAt": "2026-10-27T17:37:36.364693800+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "prinz_eugen_desk_corner_seduction",
     "characterId": "prinz_eugen",
@@ -57,19 +57,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "white shirt",
-      "open collar",
-      "off shoulder",
-      "jacket off",
-      "black thighhighs",
-      "cleavage",
-      "bare shoulders"
-    ],
-    "nsfwProse": "With her black-and-red officer jacket draped aside, she wears a fitted white shirt unbuttoned wide at the collar above sleek black thighhighs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.19,
       0.06,

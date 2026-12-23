@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_r18_harvest_boudoir",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 713,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shu_arknights_r18_harvest_boudoir",
     "characterId": "shu_arknights",
     "title": "黍 · 丰年夜的暖灯与稻香",
     "description": "收获庆典散场后，黍独自在木屋寝间换下礼服，只穿半褪的薄纱寝衣与蕾丝内裤斜倚在丝绸床铺上。寝衣滑到腰间，裸露的胸口与内裤旁若隐若现；她带着微红脸颊，用指尖勾住内裤边缘，侧身回望。",
-    "category": "成人",
+    "category": "私密温存",
     "location": "收获节深夜灯火温煦的木屋寝间",
     "action": "斜倚在松软床榻软枕间，指尖轻触窗台摆放的新鲜稻穗，目光温婉望向摇曳灯影",
     "mood": "慵懒而诱人",
@@ -69,10 +69,10 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "",
     "nsfwTokens": [],
     "nsfwProse": "",
     "animaCaption": "She reclines warmly against plush pillows on a rustic wooden bed, brushing her fingertips gently over harvested golden rice stalks beside her while gazing peacefully at glowing lantern shadows. Carved dark lattice windows and heavy timber rafters rise calmly overhead against quiet indigo night sky. Along the lower bedside rest a warm paper lantern and a shallow bamboo tray holding ripe grain stalks. Warm amber indoor tones offset cool autumn midnight air in a cozy vertical candid scene with lush shallow depth of field.",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_cruise_suite_bed_proactive_kiss",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2199,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "la_folia_cruise_suite_bed_proactive_kiss",
     "characterId": "la_folia_rihavein",
@@ -60,20 +60,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "white military uniform",
-      "open jacket",
-      "epaulets",
-      "open collar",
-      "collarbone",
-      "miniskirt",
-      "black thighhighs",
-      "gloves"
-    ],
-    "nsfwProse": "She wears her immaculate white Aldikia royal parade uniform with gold epaulets, its front jacket and collar loosened to show her collarbone above her tailored miniskirt and black thighhighs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.22,
       0.22,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_cabana_sunbed_straddle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2164,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "st_louis_cabana_sunbed_straddle",
     "characterId": "st_louis_azur",
@@ -60,20 +60,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "blue bikini",
-      "halter bikini",
-      "string bikini",
-      "cross straps",
-      "side-tie bikini bottom",
-      "cleavage",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a daring sapphire-and-lavender halter string bikini with criss-cross torso straps and low side-tie strings, barefoot on the sunbed with sunglasses pushed up on her hair.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.15,
       0.28,

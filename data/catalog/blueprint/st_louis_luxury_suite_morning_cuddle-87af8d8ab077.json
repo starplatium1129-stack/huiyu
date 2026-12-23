@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_luxury_suite_morning_cuddle",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2165,
   "createdAt": "2026-10-27T17:49:11.242159300+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "st_louis_luxury_suite_morning_cuddle",
     "characterId": "st_louis_azur",
@@ -57,20 +57,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "military uniform",
-      "blue jacket",
-      "off shoulder",
-      "bare shoulders",
-      "white skirt",
-      "pleated skirt",
-      "white thighhighs",
-      "gloves"
-    ],
-    "nsfwProse": "She wears her signature Eagle Union uniform with the cropped navy jacket resting off her bare shoulders, paired with a short white pleated skirt, gloves, and white thigh-high stockings.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.14,
       0.29,

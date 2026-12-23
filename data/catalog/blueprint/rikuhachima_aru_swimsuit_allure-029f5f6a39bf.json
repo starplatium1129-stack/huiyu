@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3434,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rikuhachima_aru_swimsuit_allure",
     "characterId": "rikuhachima_aru",
@@ -16,7 +16,7 @@
     "lighting": "正午海面折射出耀眼蔚蓝与金白反光，宽大遮阳伞在沙滩投下清晰清凉的阴影",
     "camera": "沙滩侧前方略低机位斜拍，借前景虚化的贝壳与凉饮杯带出夏日明快张力",
     "mood": "反差、逗趣、阳光灿烂的盛夏海滨喜剧感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

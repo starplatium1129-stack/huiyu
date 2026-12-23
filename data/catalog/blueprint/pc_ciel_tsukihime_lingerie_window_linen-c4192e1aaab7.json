@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ciel_tsukihime_lingerie_window_linen",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19024,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_ciel_tsukihime_lingerie_window_linen",
     "characterId": "ciel_tsukihime",
@@ -19,7 +19,7 @@
     "mood": "素净、安静、温柔、清透",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -67,13 +67,8 @@
     "promptProse": "She sits gracefully on the edge of a neatly made bed draped in crisp white linen, looking softly down toward her hands resting beside a folded edge of fabric. On the foreground bedside table sit a small ceramic tray, a ceramic teacup on a saucer, and a slender brass bookmark sticking out of an open book. Quiet morning clutter appears along the floor with a woven basket holding a folded linen cloth near her feet, a small pocket watch, and an alarm clock ticking calmly. To the left rise tall casement windows framed by billowing translucent curtains, while a pale paneled wall and simple wooden wardrobe recede into the right background. Bright diffused daylight washes across soft cool linen shadows as a gentle breeze lifts the curtain edge from a slightly elevated three-quarter wide shot.",
     "animaCaption": "She sits on the edge of a bed draped in crisp white linen, looking down toward her hands beside the mattress edge. A ceramic teacup, a wooden bookmark, and an open book rest on the foreground bedside table. A woven basket with a folded linen cloth near her feet, a pocket watch, and a small alarm clock add subtle clutter. Tall casement windows with translucent curtains frame the left while a paneled wall and wooden wardrobe stand in the right background. Soft diffused morning light sweeps across cool shadows as curtains drift in a slightly elevated three-quarter wide shot.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "white lace lingerie",
-      "garter belt",
-      "white thighhighs",
-      "shy blush"
-    ],
-    "nsfwProse": "Delicate white floral lace and matching garter straps frame her figure cleanly in the translucent morning light.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

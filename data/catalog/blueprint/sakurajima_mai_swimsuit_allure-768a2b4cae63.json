@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3207,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sakurajima_mai_swimsuit_allure",
     "characterId": "sakurajima_mai",
@@ -16,7 +16,7 @@
     "lighting": "落日将富士山海平线染成梦幻绝伦的紫金与橘红色调，强逆光在麻衣修长的模特身线上勾勒出耀眼的金色边缘",
     "camera": "golden-hour wide side framing, vibrant sunset ocean haze",
     "mood": "成熟优雅、明星气场与专属于一人的戏谑深情",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

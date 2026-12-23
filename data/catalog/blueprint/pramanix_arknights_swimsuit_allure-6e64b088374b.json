@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3116,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pramanix_arknights_swimsuit_allure",
     "characterId": "pramanix_arknights",
@@ -16,7 +16,7 @@
     "lighting": "上午纯澈透亮的阳光穿透椰林枝叶，在银白长发与毛茸茸的雪豹长尾上泛起银粉般的晶莹高光",
     "camera": "wide coastal sunlight framing low across the sparkling wet sand, capturing gentle turquoise waves and palm silhouettes",
     "mood": "卸下圣女重担的少女天真、纯净羞怯与难得的自由安宁",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "Along a secluded tropical shoreline bathed in clear morning sunshine, translucent turquoise ripples curl softly across smooth pale sand. She sits sideways near the water's edge with her legs tucked calmly to one side, cradling a chilled green coconut gently between both hands. Tiny droplets of condensation sparkle along the fresh shell while bright sea breeze brushes softly across her serene expression. Curving palm fronds sway against drifting summer clouds in the distance, scattering delicate dappled shadows beside smooth seashells and foamy surf. The low wide framing captures open horizon warmth, crystalline water clarity, and gentle unguarded tranquility.",
     "animaCaption": "She sits sideways on smooth white sand along a quiet tropical beach glowing in bright morning sunlight. Holding a chilled green coconut carefully with both hands, she tilts her head slightly with a soft shy smile toward the sunlit drink. Clear turquoise waves wash gently near the shoreline while palm fronds arch gracefully across the pale blue horizon. Crisp sunlight dances across seafoam ripples, tiny water droplets, and scattered bleached shells resting beside her. The wide coastal composition balances airy ocean brightness with serene, intimate summertime calm.",
-    "nsfwTokens": [
-      "white swimdress",
-      "light blue trim",
-      "one-piece swimsuit",
-      "fur trim",
-      "lace trim",
-      "silver bells",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a snow-white and pale icy-cyan swimdress with soft white fur trim along the sweetheart neckline, frost-pattern lace, and tiny silver bells at the waist.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.22,
       0.28,

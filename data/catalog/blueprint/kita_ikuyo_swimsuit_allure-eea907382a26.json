@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3379,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kita_ikuyo_swimsuit_allure",
     "characterId": "kita_ikuyo",
@@ -16,7 +16,7 @@
     "lighting": "无懈可击、极高饱和度的正午艳阳，将飞溅的每一颗水滴都打磨成璀璨钻石，整个人如同自带圣光",
     "camera": "dynamic low bright splash-level coastal shot glittering in peak midday sun",
     "mood": "现充光环全开、元气爆棚与让人睁不开眼的绝顶灿烂",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

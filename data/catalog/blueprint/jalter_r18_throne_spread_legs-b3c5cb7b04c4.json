@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jalter_r18_throne_spread_legs",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 172,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "jalter_r18_throne_spread_legs",
     "characterId": "jeanne_alter",
@@ -58,12 +58,12 @@
       "looking away",
       "female masturbation"
     ],
-    "adult": true,
+    "adult": false,
     "adultEligibility": "adult",
     "adultArtistHint": "",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "category": "单人成人",
+    "category": "私密温存",
     "location": "暗黑大圣堂漆黑王座",
     "action": "斜倚于黑曜石王座扶手，单手托腮，腿部放松交叠，侧目冷傲俯瞰昏暗殿堂深处",
     "timeOfDay": "深夜",

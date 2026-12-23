@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ceobe_arknights_lingerie_whisper",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 3158,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ceobe_arknights_lingerie_whisper",
     "characterId": "ceobe_arknights",
@@ -16,7 +16,7 @@
     "lighting": "冰箱微启时流淌出的幽冷白光，照亮少女嘴角残留的蜂蜜渣与警惕晃动的大耳朵",
     "camera": "竖构图微俯斜侧，温暖门缝微光勾勒厨房木柜与点心",
     "mood": "憨萌单纯、活泼贪吃、毫无心机的可爱本能",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -74,16 +74,8 @@
     "negativeTokens": [],
     "promptProse": "Crouching snugly on the timber kitchen floor beside the lower pantry cabinet, she holds a half-eaten golden honey cake safely with both hands and tilts her head playfully aside, sneaking a mischievous grin toward the doorway off-frame. Upper framing shows matte painted timber cabinet doors dimly edged with cool midnight blue pantry shadows. Below at the lower left, a small stoneware honey pot rests securely on the baseboard next to a wooden dipper. Below at the lower right, a scatter of tiny golden cake crumbs speckles the warm grain of polished cedar planks. Warm honey-amber hallway light spilling from off-frame balances cool midnight kitchen shadows under shallow depth of field.",
     "animaCaption": "Crouching playfully on the kitchen floor beside a pantry cabinet, she cradles a bitten golden honey cake with both hands. Her mischievous eyes peek sideways with a delighted grin toward the shadowed kitchen doorway off-frame. Above her rise dark painted pantry cabinet doors silhouetted quietly in the cool midnight kitchen. At the lower left sits a stoneware honey pot beside golden crumbs scattered over wood planks at lower right. Warm amber doorway light contrasts cheerfully against cool night shadows in a candid vertical frame with shallow depth of field.",
-    "nsfwTokens": [
-      "yellow tank top",
-      "paw print",
-      "grey shorts",
-      "drawstring shorts",
-      "pajamas",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a sunny-yellow ribbed cotton tank top printed with puppy paw motifs and soft charcoal-grey drawstring athletic sleep shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

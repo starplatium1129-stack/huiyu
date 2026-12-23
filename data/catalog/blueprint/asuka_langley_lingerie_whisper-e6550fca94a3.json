@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3281,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "asuka_langley_lingerie_whisper",
     "characterId": "asuka_langley",
@@ -16,7 +16,7 @@
     "lighting": "卧室内明亮热烈的白炽灯光，照亮飞扬的发丝与亮红背心下紧致的身形",
     "camera": "竖幅傍晚人像构图，略微仰拍的活泼侧角，以暖橘夕照与浅景深衬托生动发丝动态。",
     "mood": "自信好胜、傲娇张扬、绝不服输的青春活力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

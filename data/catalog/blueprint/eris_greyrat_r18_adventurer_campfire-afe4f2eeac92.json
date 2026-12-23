@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_r18_adventurer_campfire",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 481,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "跪坐在温暖铺盖与营火旁，低头专注整理行囊与铁制水壶",
-    "adult": true,
-    "animaStyleHint": "r18_sensual_cg",
+    "adult": false,
+    "animaStyleHint": "",
     "camera": "竖屏林冠高景抓拍，篝火橙光与林间晨蓝冷光形成鲜明对比",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "eris_greyrat",
     "coverageTags": [
       "intimate"

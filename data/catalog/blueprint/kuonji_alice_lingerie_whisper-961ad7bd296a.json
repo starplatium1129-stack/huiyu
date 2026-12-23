@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuonji_alice_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3345,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kuonji_alice_lingerie_whisper",
     "characterId": "kuonji_alice",
@@ -16,7 +16,7 @@
     "lighting": "彩色花窗透入清冷月光，桌面低矮烛台摇曳微弱琥珀火苗，形成经典哥特冷暖对比",
     "camera": "略微低仰的三分之二侧角竖屏构图，前景自然虚化黄铜烛台。",
     "mood": "幽静、古典、冷冽而充满神秘童话感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -74,15 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She sits poised upright in a tall velvet armchair, brushing both fingertips softly over an ancient gilt-edged grimoire while lowering her calm gaze toward the quiet pages. High above her attic chamber, a tall gothic stained glass window silhouettes dark lead tracery against a glowing silver full moon. Near the lower left edge, heavy antique leather binding glistens faintly beside velvet cushions tucked cleanly against carved wood. Beside the lower right corner, an ornate brass taper holder radiates a tiny steady amber flame into cool midnight haze. Cool silver moonlight clashes poetically against warm amber flame in a slightly low vertical candid framing with soft shallow depth of field.",
     "animaCaption": "She sits composed in a tall velvet armchair inside a Victorian attic room, resting her fingertips softly on an antique gilt-edged book while looking down at the pages. Overhead, a gothic stained glass window frames a luminous silver moon. Below, worn leather binding gleams softly opposite an ornate brass taper holder glowing faintly in the dark. Silver moonlight balances amber flame in a low vertical candid angle with shallow depth of field. Faint moonlight traces delicate colored reflections across the velvet cushions, enhancing the quiet nocturnal charm.",
-    "nsfwTokens": [
-      "dark green dress",
-      "velvet dress",
-      "black lace",
-      "high collar",
-      "sleeveless",
-      "cameo brooch"
-    ],
-    "nsfwProse": "She wears a sleeveless midnight-teal velvet Victorian gothic sleep dress featuring a high black web-lace illusion neckline pinned with an antique silver cameo brooch.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

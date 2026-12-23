@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_r18_pinafore_evening",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 971,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "坐在试衣室软垫长凳上微微侧身，一手轻扶垂落的丝绒更衣帘，偏头安静望向墙角暖灯",
-    "adult": true,
-    "animaStyleHint": "r18_elegant_boudoir",
+    "adult": false,
+    "animaStyleHint": "",
     "camera": "略微斜侧的竖屏抓拍构图，突出典雅室内陈设与温柔光影层次",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "kurokawa_akane",
     "coverageTags": [
       "intimate"

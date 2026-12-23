@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asuna_yuuki_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3308,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "asuna_yuuki_lingerie_whisper",
     "characterId": "asuna_yuuki",
@@ -16,7 +16,7 @@
     "lighting": "屋内透过格窗溢出的暖橙色炉火光映亮摇椅与杯沿，湖面笼罩在静谧靛蓝暮色中",
     "camera": "竖幅露台人像构图，略偏侧面的平视近景，借夕湖暮色与原木暖光打造治愈浅景深。",
     "mood": "温馨、安心、归家般的松弛与眷恋",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -77,15 +77,8 @@
     "negativeTokens": [],
     "promptProse": "She settles gently into a carved wooden rocking chair along the cabin balcony, both hands cradling a steaming glazed ceramic mug of cocoa while her warm smiling gaze turns sideways off-camera toward the tranquil twilight lake. Overhead, rough-hewn cedar roof eaves frame soft ribbons of cooling indigo and faint lavender spreading smoothly across the dusk sky. Calm evening air drifts quietly over timber cabin siding as distant pine shorelines dissolve softly into misty twilight horizons. Near the lower corners, a wrought-iron balcony lantern radiates warm golden flicker on the left beside weathered pine deck railings overlooking glassy evening water on the right. Cozy golden lantern warmth contrasts tenderly with cool twilight lake blues, shot from a candid vertical side angle with shallow depth of field.",
     "animaCaption": "In a tender vertical dusk portrait, she rests comfortably in a timber rocking chair on a lakeside balcony, cradling a warm ceramic cocoa mug with both hands while smiling sideways off-camera across the quiet water. Rough cedar eaves span the upper frame beneath calm twilight blues fading gently into soft lavender clouds. Below, a glowing wrought-iron lantern illuminates the left corner opposite weathered pine railings facing glassy dusk ripples. Warm amber lantern light balances cool lakeside shadows through a candid side angle and silky shallow depth of field.",
-    "nsfwTokens": [
-      "white silk slip dress",
-      "red ribbon trim",
-      "spaghetti straps",
-      "empire waist",
-      "knit shawl",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears an ivory mulberry-silk slip dress accented with scarlet satin ribbon trim beneath a soft knit shawl draped across her shoulders.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

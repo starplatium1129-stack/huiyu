@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "shiki_nsfw_tatami_kimono_supine_devotion",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1351,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "安静侧卧在松软的和室被褥上，单手轻搭身旁折起的软被一角，偏首静静注视窗纸摇曳的清冷竹影",
-    "adult": true,
+    "adult": false,
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "略高三分之二斜侧竖屏抓拍，前景虚化茶器托盘凸显空灵纵深",
     "category": "私密温存",
@@ -74,9 +74,7 @@
     ],
     "timeOfDay": "深夜",
     "title": "两仪式 · 蔺草和室月影间的静谧侧卧",
-    "nsfwTokens": [
-      "bare legs"
-    ],
+    "nsfwTokens": [],
     "animaCaption": "Lying serenely on her side across neat Japanese futon bedding, she rests one hand on a folded quilt corner while watching swaying bamboo shadows on paper doors. Cool silver moonlight paints crisp leafy silhouettes across translucent shoji panes overhead. A lacquered tray with an earthenware teapot anchors the lower left beside crisp ivory futon folds. Chilly moonlight balances subtle warm interior stillness inside an ethereal vertical candid view using shallow focus across the natural vertical frame.",
     "compositionIntent": "single",
     "mossCharacterBox": [

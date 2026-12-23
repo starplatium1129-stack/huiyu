@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3416,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "saten_ruiko_swimsuit_allure",
     "characterId": "saten_ruiko",
@@ -16,7 +16,7 @@
     "lighting": "盛夏海滨明快透亮的大晴天，万里无云，强烈的日光在健康紧致的少女雪肤与排球上洒满金色活力",
     "camera": "bright dynamic low-angle three-quarter shot beneath the sunlit volleyball net",
     "mood": "充满生机、豪爽元气与无所畏惧的青春活力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

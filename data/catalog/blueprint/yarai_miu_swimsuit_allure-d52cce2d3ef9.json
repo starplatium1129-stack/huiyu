@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3492,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yarai_miu_swimsuit_allure",
     "characterId": "yarai_miu",
@@ -16,7 +16,7 @@
     "lighting": "冷白皎洁月光洒在酒红丝绒泳衣上，反射出幽幽光泽",
     "camera": "atmospheric low-angle three-quarter shot framed inside the moonlit sea cave",
     "mood": "傲娇妖魅、吸血鬼浪漫、危险心跳",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

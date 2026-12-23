@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mayuri_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3481,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shiina_mayuri_lingerie_whisper",
     "characterId": "shiina_mayuri",
@@ -16,7 +16,7 @@
     "lighting": "落日余晖斜穿过窗台百叶窗，在杂乱桌面与旧织物沙发上铺开温暖怀旧的金橙光带",
     "camera": "略高角度的四分之三斜侧广角抓拍，利用前景电子零件盒营造熟悉而温馨的秋叶原日常",
     "mood": "纯真、温暖、带着夕阳蝉鸣尾声的温柔怀旧感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -74,16 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She perches gently along the padded armrest of a faded secondhand sofa, cradling an open silver pocket watch in both palms while gazing downward at the ticking hands bathed in sunset glow. On the cluttered wooden coffee table beside her sit a green plastic plate with a small bunch of bananas, a half-empty juice carton, and a neatly folded paper napkin. Clutter includes coiled cables, a round tin box, and a soft cushion near the seat. To the left, overloaded metal shelves display dusty electronics and old paperback manuals, while dusty window blinds on the right slice bright golden-orange twilight beams across the background wall. Warm amber dusk light contrasts softly with cool interior shadows as tiny dust motes float slowly in the quiet air, captured in a slightly elevated three-quarter candid wide shot with soft depth of field.",
     "animaCaption": "She perches on the armrest of a faded sofa, cupping an open silver pocket watch in both hands while looking down at the ticking dial. A small plate of bananas, a juice carton, and a folded napkin sit on the low table. Coiled cables, a round tin box, and a soft cushion clutter the cozy corner. Metal shelves lined with manuals crowd the left side, while dusty blinds on the right cast warm sunset stripes across the background wall. Golden-orange twilight softens cool evening shadows as dust drifts gently, seen in a slightly elevated three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "babydoll",
-      "blue camisole",
-      "cotton",
-      "frills",
-      "floral applique",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a breezy sky-blue cotton babydoll camisole trimmed with hand-sewn white daisy appliques, a smocked bodice, and a soft flared ruffled hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.1,

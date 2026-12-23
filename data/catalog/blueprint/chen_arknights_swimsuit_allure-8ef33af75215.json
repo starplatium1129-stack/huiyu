@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "chen_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3227,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "chen_arknights_swimsuit_allure",
     "characterId": "chen_arknights",
     "category": "夏日海滩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -22,14 +22,8 @@
       "nude",
       "topless"
     ],
-    "nsfwTokens": [
-      "one-piece swimsuit",
-      "high collar",
-      "front zipper",
-      "black trim",
-      "tassel"
-    ],
-    "nsfwProse": "She wears a dark-cyan high-collar one-piece swimsuit with black seams, a front zipper and a small red tassel at the hip.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "title": "陈 · 观海栈桥的傍晚海风",
     "action": "轻坐于栈桥木栏旁的长凳边缘，单手按住木质扶手，侧脸平静望向翻涌海浪",
     "location": "海滨悬崖木质栈桥观景台尽头",

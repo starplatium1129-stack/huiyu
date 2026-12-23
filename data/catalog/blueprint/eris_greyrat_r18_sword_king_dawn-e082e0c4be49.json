@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_r18_sword_king_dawn",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 480,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "侧身坐在旅店木桌边低头擦拭短剑并翻看冒险地图",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@anmi",
-    "animaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "",
     "camera": "竖幅偏左构图，人物安坐左侧木桌边，右侧留出朝阳窗棂与剑鞘木架，虚化上方梁柱与底部木地板，凸显晨光整备氛围",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "eris_greyrat",
     "coverageTags": [
       "special_nsfw"

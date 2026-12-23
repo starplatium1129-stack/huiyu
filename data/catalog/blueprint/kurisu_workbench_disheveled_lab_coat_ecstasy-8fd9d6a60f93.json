@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurisu_workbench_disheveled_lab_coat_ecstasy",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2327,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kurisu_workbench_disheveled_lab_coat_ecstasy",
     "characterId": "makise_kurisu",
@@ -57,20 +57,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "group",
-    "nsfwTokens": [
-      "white lab coat",
-      "open coat",
-      "white shirt",
-      "open shirt",
-      "red necktie",
-      "disheveled clothes",
-      "shorts",
-      "black thighhighs"
-    ],
-    "nsfwProse": "Her tailored white lab coat hangs wide open over her unbuttoned white shirt and loosened red tie, with dark shorts and sheer black thighhighs framing her parted legs on the workbench.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.16,
       0.46,

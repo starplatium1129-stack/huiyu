@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "frieren_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3210,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "frieren_lingerie_whisper",
     "characterId": "frieren",
@@ -16,7 +16,7 @@
     "lighting": "清晨柔和无暇的日光穿透木百叶窗在棉被上投下条纹光斑，照亮凌乱的白发与半露的白色亚麻睡袍",
     "camera": "竖幅贴近慵懒构图，清晨柔和暖阳与枕间清凉淡蓝阴影交错，浅景深虚化",
     "mood": "呆萌赖床、极度嗜睡、充满慢节奏长寿精灵的幽默日常",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

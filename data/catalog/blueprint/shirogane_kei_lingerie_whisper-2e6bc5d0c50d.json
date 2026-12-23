@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirogane_kei_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3350,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shirogane_kei_lingerie_whisper",
     "characterId": "shirogane_kei",
@@ -16,7 +16,7 @@
     "lighting": "小书桌台灯柔和的白光打在银发与侧脸轮廓上，照亮泛红的脸颊与白皙双肩",
     "camera": "低机位床畔三分之二斜侧竖屏抓拍，柔和浅景深突出侧颜与台灯",
     "mood": "青春期叛逆妹妹的极致傲娇与笨拙的爱意，让人心生怜爱",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

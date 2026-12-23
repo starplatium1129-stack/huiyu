@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yui_r18_sofa_morning_hoodie",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 353,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yui_r18_sofa_morning_hoodie",
     "characterId": "yuigahama_yui",
@@ -54,7 +54,7 @@
       "photo background"
     ],
     "negativeTokens": [],
-    "adult": true,
+    "adult": false,
     "adultEligibility": "adult",
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
@@ -68,7 +68,7 @@
     "mood": "憨厚可爱、轻松暖意",
     "recommendedSize": "1024x1536",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "",
     "sampleRating": "R15",
     "animaCaption": "She curls sleepily inside a sunlit living room sofa corner, carefully steadying a ceramic plate holding golden berry-jam toast while looking down with puffed cheeks at a slipping knife. Bright golden morning sunlight pours warmly past clean window blinds high overhead. The breakfast plate sits softly at bottom left beside cozy oat-colored fabric cushions on the right. Warm morning radiance offsets crisp indoor shadows in a playful vertical candid framing with shallow depth of field.",
     "mossCharacterBox": [

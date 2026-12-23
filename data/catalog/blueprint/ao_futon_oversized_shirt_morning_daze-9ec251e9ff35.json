@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ao_futon_oversized_shirt_morning_daze",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2343,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ao_futon_oversized_shirt_morning_daze",
     "characterId": "sorakado_ao",
@@ -59,19 +59,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "oversized shirt",
-      "blue shirt",
-      "open shirt",
-      "bare shoulders",
-      "cleavage",
-      "bare thighs",
-      "bare legs"
-    ],
-    "nsfwProse": "Several buttons of her oversized pale-blue men's shirt have come undone, exposing her bare shoulders, collarbones, and upper thighs with no bottoms visible beneath the rumpled hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3137,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rosmontis_arknights_swimsuit_allure",
     "characterId": "rosmontis_arknights",
@@ -16,7 +16,7 @@
     "lighting": "清亮通透的初夏晨光穿透浅海，在细白沙底折射出细碎跳跃的金色波纹网",
     "camera": "略低角度的四分之三斜侧广角抓拍，捕捉晶莹肥皂泡与近景水花的灵动景深",
     "mood": "纯真、明亮、微咸海风与童趣初夏",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -70,16 +70,8 @@
     "negativeTokens": [],
     "promptProse": "She crouches quietly in clear ankle-deep coastal shallows, cupping both hands upward carefully while looking off to the side at iridescent soap bubbles drifting on the morning breeze. Sunlight sparkles across rippling translucent waves, smooth sand ripples, and a bright plastic bubble wand resting near a floating wooden ring in the foreground. Beachside clutter visible along the dry strip behind her includes a small tin bucket, a neatly folded striped blanket, and a pair of clear water goggles tucked on a pebble. On the left, curving pale sand dunes with sparse green sea grass frame the cove, while on the right calm sapphire water widens toward distant hazy headlands in the background. Crisp early-summer sunlight reflects dazzling caustic patterns across the shallow floor as bubbles wobble upward, captured in a low-angle three-quarter candid wide shot with soft depth of field.",
     "animaCaption": "She crouches in clear ankle-deep shallows, cupping both hands upward while looking sideways at floating iridescent soap bubbles. Translucent ripples gleam over fine sand beside a bubble wand and a light wooden ring. A small tin bucket, folded blanket, and clear goggles sit further back on dry sand. Low pale dunes with sea grass frame the left shore, while calm sapphire water stretches toward distant headlands in the right background. Bright morning sun paints shimmering patterns across the water as bubbles drift upward, seen in a low-angle three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "white swimdress",
-      "light blue trim",
-      "ruffled swimsuit",
-      "sheer cape",
-      "silver bells",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a snow-white cotton-feel ruffled swimdress piped in baby blue with small silver bell ties and a drifting sheer sun cape.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.13,
       0.3,

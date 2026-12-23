@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kanroji_mitsuri_r18_b6_03",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 1470,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "坐在打磨温润的木质长凳上，一手轻扶凳面稳住重心，另一手微掩颊边，偏头循声望向凳脚旁的木地板",
-    "adult": true,
-    "animaStyleHint": "r18_elegant_boudoir",
+    "adult": false,
+    "animaStyleHint": "",
     "camera": "竖屏微低斜侧视角，前景木凳边缘与纸窗格栅营造安静纵深",
-    "category": "更衣事故",
+    "category": "私密温存",
     "characterId": "kanroji_mitsuri",
     "coverageTags": [
       "nsfw",

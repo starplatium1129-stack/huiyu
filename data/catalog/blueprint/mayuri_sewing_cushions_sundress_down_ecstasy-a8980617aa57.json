@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mayuri_sewing_cushions_sundress_down_ecstasy",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2333,
   "createdAt": "2026-10-28T02:37:16.448525800+00:00",
-  "updatedAt": "2026-12-22T18:57:29.068390400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "mayuri_sewing_cushions_sundress_down_ecstasy",
     "characterId": "shiina_mayuri",
@@ -57,7 +57,7 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
       0.24,

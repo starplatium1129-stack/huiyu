@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_morning_futon_tea_fragrance_cuddle",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2297,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "itsuwa_morning_futon_tea_fragrance_cuddle",
     "characterId": "itsuwa",
@@ -59,18 +59,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "group",
-    "nsfwTokens": [
-      "white towel",
-      "bed sheet",
-      "bare shoulders",
-      "collarbone",
-      "bare arms",
-      "messy sheets"
-    ],
-    "nsfwProse": "Her loose white cotton wrap and tangled white sheets sit slipped down past her flushed bare shoulders and collarbones as she presses tightly against him.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "sceneTags": [
       "tatami",
       "futon",

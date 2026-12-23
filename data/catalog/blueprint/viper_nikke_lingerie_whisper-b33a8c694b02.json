@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3450,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "viper_nikke_lingerie_whisper",
     "characterId": "viper_nikke",
@@ -16,7 +16,7 @@
     "lighting": "床头粉红霓虹灯与冷白化妆镜补光灯交织，将肌肤渲染上浓烈的蜜桃粉与晶莹高光",
     "camera": "竖构图略高斜侧近景，粉红霓虹与青色冷光柔和交融",
     "mood": "致命毒蛇的甜美陷阱，极致火辣、危险心机与无可抗拒的肉体狂欢",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She reclines gracefully sideways across a plush round bed surrounded by soft pink velvet throw pillows, holding a bright glowing smartphone loosely in one hand while tilting her head playfully with a faint smile toward nearby neon ambience. Overhead, sleek dark mirrored ceiling accents reflect subtle strips of glowing magenta and cool cyan ambient lighting curving smoothly across the walls. Along the flanks, padded charcoal acoustic panels catch rich neon rim glows beside a tinted glass side table holding two clear tumblers. Across the lower corners, smooth plush pink velvet cushion edges meet dark luxury carpeting bathed softly in magenta-blue twilight. Vibrant rose neon warmth contrasts sharply with cool electric cyan shadows, captured from a slightly elevated vertical candid angle with shallow depth of field.",
     "animaCaption": "Lounging sideways across a plush round bed heaped with soft pink velvet pillows, she holds a glowing phone loosely while glancing playfully toward ambient magenta neon lights. Sleek dark walls mirror vivid pink and cyan LED strips high overhead. Lower corners frame plush velvet cushion folds opposite dark luxury carpet bathed in cool neon shadows. Vibrant rose illumination balances electric cyan glow in a slightly elevated vertical candid shot with smooth bokeh and shallow depth of field.",
-    "nsfwTokens": [
-      "pink lingerie",
-      "black lace",
-      "strap pull",
-      "criss-cross straps",
-      "thong",
-      "see-through",
-      "cleavage"
-    ],
-    "nsfwProse": "She wears a hot-pink and sheer black lace plunge underwire bralette with criss-cross waist harness straps and cheeky thong briefs, tugging one narrow strap playfully down her shoulder.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

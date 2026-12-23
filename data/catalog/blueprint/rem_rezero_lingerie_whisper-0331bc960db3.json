@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rem_rezero_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3221,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rem_rezero_lingerie_whisper",
     "characterId": "rem_rezero",
@@ -16,7 +16,7 @@
     "lighting": "一盏黄铜烛台在深沉夜色中映出温暖橙金光圈，四周沉入温柔静谧的蓝灰暗影",
     "camera": "略高斜侧广角构图，透过前景雕花木椅背与垂帘虚化取景",
     "mood": "虔诚、温柔、静谧、纯真依恋",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -75,16 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She kneels serenely in the center of a plush guest room bed with both hands clasped gently together, looking downward peacefully toward the warm steady flame of a bedside brass candlestick. On the foreground dark wooden nightstand sit the white taper candle dripping smooth wax tears, a small porcelain saucer holding matches, and a tidy ceramic water pitcher. Quiet evening details rest nearby with a folded soft blanket near her feet, a tiny linen handkerchief embroidered subtly, and a closed leather prayer book. To the left loom tall mullioned windows veiled by dim midnight drapes, while floral wallpaper and a carved oak door recede calmly into the shadowy right background. Warm amber candlelight glows gently against cool slate blue night shadows as soft wax smoke wisps upward in the quiet room from a slightly elevated three-quarter wide shot.",
     "animaCaption": "She kneels serenely on a plush guest bed with hands clasped gently, looking downward toward a bedside brass candlestick. A white taper candle dripping wax, a porcelain match saucer, and a ceramic water pitcher rest on the nightstand. A folded soft blanket near her feet, a small handkerchief, and a leather book add quiet detail. Dark draped windows frame the left while floral wallpaper and an oak door recede into the right background. Warm amber candlelight meets cool blue night shadows in a slightly elevated three-quarter wide shot.",
-    "nsfwTokens": [
-      "light blue babydoll",
-      "sheer floral lace",
-      "see-through",
-      "white ribbon bow",
-      "spaghetti straps",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a sky-blue semi-sheer floral-lace babydoll nightdress tied at the ruffled empire waist with pure white satin ribbon bows.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.16,

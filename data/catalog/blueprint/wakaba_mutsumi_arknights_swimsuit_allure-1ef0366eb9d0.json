@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3139,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_swimsuit_allure",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,7 +16,7 @@
     "lighting": "阴天傍晚清淡柔和的冷光，无多余阴影",
     "camera": "quiet wide coastal twilight framing looking along weathered pine trunks toward the calm grey-blue sea",
     "mood": "沉默孤僻、寡言淡然、内向笨拙的真诚",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -69,15 +69,8 @@
     "negativeTokens": [],
     "promptProse": "At the shadowed edge of a coastal pine windbreak just before dusk, tall swaying needles filter cool fading sunlight across a simple weathered wooden bench. Seated quietly upright with neat composed posture, she cradles a small clear food container resting safely across both hands. Taking a tiny quiet bite of a crisp chilled cucumber slice, she gazes out calmly toward the wide serene grey-blue ocean horizon. Gentle evening wind drifts softly through fallen pine needles, coarse sandy soil, and pale dune grasses framing the silent overlook. The understated wide composition conveys delicate solitude, quiet understated rhythm, and poetic coastal melancholy.",
     "animaCaption": "She sits quietly alone on a weathered wooden bench beneath a coastal pine windbreak overlooking calm evening sea waves. Holding a clear container of crisp chilled cucumber slices carefully with both hands, she chews gently with a serene blank expression. Pale grey-blue ocean light stretches smoothly behind swaying pine trunks, sandy paths, and tall tufts of coastal grass. Cool dusk shadows softly veil the wooden slats while gentle breeze brushes calmly across the silent overlook. The wide understated shot captures tranquil solitude, muted natural harmony, and quiet poetic charm.",
-    "nsfwTokens": [
-      "sage green tankini",
-      "high-neck crop top",
-      "layered swimsuit",
-      "grey swim shorts",
-      "boyshorts",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears an understated sage-green and slate-grey high-neck layered crop-top tankini paired with matching boy-cut swim shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.28,

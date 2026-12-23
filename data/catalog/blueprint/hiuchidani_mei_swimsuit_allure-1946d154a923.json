@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3399,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hiuchidani_mei_swimsuit_allure",
     "characterId": "hiuchidani_mei",
@@ -16,7 +16,7 @@
     "lighting": "热烈明朗的盛夏纯白阳光，透过遮阳伞在亮红色泳装与水珠杯壁上打出明快的剔透反光",
     "camera": "横向宽幅夏日海景构图，正午暖金沙滩与薄荷绿车体及蔚蓝海水对比，棕榈树影柔焦虚化",
     "mood": "元气俏皮、邻家青梅般的亲密与毫不做作的开朗可爱",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

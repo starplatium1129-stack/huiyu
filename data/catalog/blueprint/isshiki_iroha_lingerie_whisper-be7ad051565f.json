@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "isshiki_iroha_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3318,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "isshiki_iroha_lingerie_whisper",
     "characterId": "isshiki_iroha",
@@ -16,7 +16,7 @@
     "lighting": "室内暖黄落地灯与百叶窗漏出的暮色微光交织，在地毯与木地板上留下温和阴影",
     "camera": "竖构图微俯拍柔和取景，上方纳入室内暖灯与沙发靠背，下方带出羊毛地毯与茶几边角",
     "mood": "灵动、俏皮、轻松日常",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

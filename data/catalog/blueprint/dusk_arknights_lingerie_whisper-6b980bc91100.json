@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3229,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "dusk_arknights_lingerie_whisper",
     "characterId": "dusk_arknights",
@@ -16,7 +16,7 @@
     "lighting": "悬挂的宣纸灯笼投射下温润微暗的墨黄色烛光，在浓淡交织的真丝睡袍与泼墨山水上形成浑然天成的意境",
     "camera": "竖幅高机位俯斜构图，自画室梁柱下方斜摄宣纸中央独坐身影，虚化上方悬垂卷轴与下方砚台墨池，强化纵深水墨意境",
     "mood": "隐逸避世、慵懒孤傲、水墨丹青中的仙家真意",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",

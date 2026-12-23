@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kanzaki_kaori_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3475,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kanzaki_kaori_lingerie_whisper",
     "characterId": "kanzaki_kaori",
@@ -16,7 +16,7 @@
     "lighting": "昏黄纸灯与微弱月光交织，在漆面长鞘与榻榻米纹理间拉出冷暖分明的反光",
     "camera": "侧前方低机位竖屏抓拍，将修长刀鞘作前景斜线引导，凸显静谧庄严气场，浅景深",
     "mood": "庄重、克制、自律而清澈的深夜冥想",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,15 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She kneels upright in quiet stillness across the tatami mat, one hand resting gently on a lacquered sword scabbard while looking downward in thought. High above her, dark timber ceiling beams frame a plaster wall brushed by faint flickering shadows. Along the right edge, a recessed wooden alcove holds a hanging calligraphy scroll beside a tall iron floor candleholder. Across the lower floor, woven rush tatami mats align in geometric seams around a low dark timber platform. Warm candlelight meets deep indigo night shadows in an intimate vertical perspective softened by shallow depth of field.",
     "animaCaption": "She kneels serenely on woven tatami, steadying a long black lacquered scabbard across the mat as her gaze rests quietly downward. Exposed dark ceiling rafters crown the solemn wooden meditation room above her. On the right side, a modest alcove displays a vertical scroll illuminated by a tall flickering candle. Below her, crisp tatami borders anchor the lower edge of the vertical space. Amber flame light contrasts with cool midnight darkness in a calm vertical composition with shallow depth of field.",
-    "nsfwTokens": [
-      "white tank top",
-      "one-shoulder",
-      "asymmetrical pants",
-      "bare shoulder",
-      "barefoot",
-      "loungewear"
-    ],
-    "nsfwProse": "She wears a minimalist martial loungewear set of a seamless pure-white modal one-shoulder tank top paired with asymmetrical single-legged stretch lounge pants.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

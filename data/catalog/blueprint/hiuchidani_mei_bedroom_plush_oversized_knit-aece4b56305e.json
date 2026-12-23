@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hiuchidani_mei_bedroom_plush_oversized_knit",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2636,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hiuchidani_mei_bedroom_plush_oversized_knit",
     "characterId": "hiuchidani_mei",
@@ -57,7 +57,7 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "sceneTags": [
       "bedroom",

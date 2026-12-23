@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_shiiba_tsumugi_sleepwear_window_plush_hug",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19064,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_shiiba_tsumugi_sleepwear_window_plush_hug",
     "characterId": "shiiba_tsumugi",
@@ -19,7 +19,7 @@
     "mood": "柔软、害羞、被珍视的安心感",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -73,12 +73,8 @@
     "promptProse": "She curls snugly into a soft corner of warm bedding hugging a fluffy bunny plush gently against her chin, eyes peeking tenderly sideways toward the quiet nocturnal window with soft affection. High above, pale sheer curtains part subtly along the dark glass windowpane glowing with faint silver moonlight against calm plaster walls. Dim ambient bedroom warmth wraps softly around the cozy sheets creating hushed depth. Along the lower edge, plush cream comforter folds cushion the soft toy comfortably in warm shadows. Cozy amber bedside haze contrasts sweetly with cool midnight blue window air in a tender vertical framing with shallow depth of field.",
     "animaCaption": "She nestles quietly into a warm corner of fluffy bedding late at night, hugging a soft bunny plush tightly half across her face while peeking sideways gently toward the calm dark window. Translucent curtains filter faint silver moonlight across the upper wall, softly outlining quiet evening shadow. Warm cream comforter folds anchor the bottom edge cleanly. Intimate amber glow balances cool nocturnal blue light across the quiet sleeping corner in a cozy vertical portrait with gentle blurred background.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "translucent apricot nightdress",
-      "bare legs",
-      "soft vulnerability"
-    ],
-    "nsfwProse": "Soft ruffled double-gauze fabric rests gently over her collarbones and tucked knees in the warm dim light.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

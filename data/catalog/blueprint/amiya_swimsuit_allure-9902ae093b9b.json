@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "amiya_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3401,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "amiya_swimsuit_allure",
     "characterId": "amiya",
     "category": "夏日海滩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -19,16 +19,8 @@
       "daily"
     ],
     "negativeTokens": [],
-    "nsfwTokens": [
-      "green bikini",
-      "halterneck",
-      "criss-cross halter",
-      "open shirt",
-      "tied shirt",
-      "bare midriff",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a mint-green and terracotta crossover halter bikini with bronze rings under a loose natural-linen shirt tied at the waist.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "title": "阿米娅 · 细浪退沙时的海角欢声",
     "action": "坐在海边光滑浅色礁石上，双手轻扶身旁搁着的一只小巧藤编野餐篮提手，仰首微偏望向辽阔明亮的晨间海天",
     "location": "上午阳光柔和的平缓白沙滩与清浅退浪区",

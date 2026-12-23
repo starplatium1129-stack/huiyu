@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_r18_sweaty_camisole_workshop",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 773,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rossy_arknights_r18_sweaty_camisole_workshop",
     "characterId": "rossy_arknights",
     "title": "洛茜 · 重型机修车间的午后小憩",
     "description": "闷热明亮的重型机修车间里，她疲惫地坐在滚轮工具凳上靠着工作台，握着微凉的金属水壶仰头喘息，阳光照亮空气中浮动的尘埃。",
-    "category": "成人",
+    "category": "日常生活",
     "location": "设备林立、光线充沛的重型机修封闭车间",
     "action": "坐在工具凳上微靠金属工作台，一手握住不锈钢水壶一手拭去额角细汗，目光望向高窗光束。",
     "mood": "劳作后的酣畅、工业硬朗",
@@ -68,10 +68,10 @@
     "coverageTags": [
       "special_nsfw"
     ],
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "adultArtistHint": "@tsunako",
     "nsfwTokens": [],
     "nsfwProse": "",

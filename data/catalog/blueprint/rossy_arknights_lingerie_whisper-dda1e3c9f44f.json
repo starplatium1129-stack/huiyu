@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3368,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rossy_arknights_lingerie_whisper",
     "characterId": "rossy_arknights",
@@ -16,7 +16,7 @@
     "lighting": "仪表盘泛出的淡琥珀暖光与窗外矿脉的幽蓝冷光交相辉映",
     "camera": "略低角度斜侧竖屏构图，框入高耸观测窗与金属仪器箱。",
     "mood": "科技前哨站的硬朗冰冷与研究员少女的知性温存碰撞",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -73,17 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She sits perched upon a tall metal equipment crate beside the viewport, adjusting a slender detector antenna lightly while steadying her free palm and gazing toward flickering mineral veins. High above her quiet watch, a reinforced outpost window frames the stark alien sky fading into cool dusk haze. Along the middle right distance, glowing turquoise crystal seams shimmer dimly across barren rocky ridges outside. Lower down near the right corner, a compact metallic sensor box flashes faint green telemetry above scuffed steel deck plating. Cool cyan mineral radiance contrasts sharply with muted warm interior diodes in a slightly low vertical candid perspective with soft shallow depth of field.",
     "animaCaption": "She perches on a metal equipment crate beside a tall outpost viewport, adjusting a thin detector antenna while looking out toward glowing mineral veins. Overhead, reinforced glass reveals the bleak dusky alien horizon. To the right, shimmering turquoise mineral seams descend toward a small metallic sensor unit and scuffed steel deck floor below. Cool cyan crystal light contrasts with dim amber console glows in a low vertical candid angle with shallow depth of field. Stark metallic textures sharpen the quiet isolation of the remote observation post.",
-    "nsfwTokens": [
-      "lingerie",
-      "bralette",
-      "gold lingerie",
-      "black mesh",
-      "straps",
-      "low-rise shorts",
-      "midriff",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a bronze-gold silk strappy bralette with sheer black mesh side panels, miniature tactical buckles, and matching low-rise boyleg briefs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

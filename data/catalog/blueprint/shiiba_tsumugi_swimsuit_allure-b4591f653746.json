@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3496,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shiiba_tsumugi_swimsuit_allure",
     "characterId": "shiiba_tsumugi",
@@ -16,7 +16,7 @@
     "lighting": "木质遮阳顶棚投射出条条分明的光影，金色的海滩强光在墨绿背心边缘打出柔和的反光",
     "camera": "shaded pavilion side framing contrasting cool wooden bench slats against bright sunlit ocean surf beyond",
     "mood": "假小子内心的娇羞、猝不及防的心动与可爱的局促",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -69,17 +69,8 @@
     "negativeTokens": [],
     "promptProse": "Beneath the slatted timber roof of a quiet seaside rest pavilion, she sits perched modestly on a weathered wooden bench. Both hands grip the curved edges of a deep-blue foam kickboard hugged snugly in front of her chest. Bright coastal afternoon sunlight slants sharply onto the sandy boardwalk, casting crisp striped pergola shadows across the timber decking and her resting knees. Her shy, faintly blushing gaze turns gently sideways toward distant white sails gliding across calm turquoise water, completely off-camera. Cool pavilion shade and sunlit sea breeze blend seamlessly into wholesome summer coastal calm.",
     "animaCaption": "She sits neatly on a wooden bench beneath a shaded seaside pavilion, hugging a deep-blue foam kickboard gently to her chest. Both hands grip the rounded edges of the board while her shy gaze drifts sideways toward shimmering ocean waves. Slatted overhead beams cast crisp golden afternoon stripes across the timber decking and sandy ground. Distant bright sea foam and pale coastal sky glow warmly behind the quiet wooden pillars. Soft bashful energy blends naturally with breezy sunlit beach charm.",
-    "nsfwTokens": [
-      "swimsuit",
-      "green tankini",
-      "crop top",
-      "board shorts",
-      "black trim",
-      "bare shoulders",
-      "midriff",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a sporty olive-green and charcoal two-piece tankini with a cropped racerback top, black trim, and low-rise board shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.14,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3426,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yorha_a2_swimsuit_allure",
     "characterId": "yorha_a2",
@@ -16,7 +16,7 @@
     "lighting": "暴风雨前夕浓烈暗沉的紫红晚霞与金红裂缝",
     "camera": "竖幅抓拍构图，人物偏左，右侧暮色海面与海崖峭壁形成层次，浅景深虚化远景。",
     "mood": "狂野叛逆、孤狼独行、嘴硬心软的冷峻",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -71,11 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged calmly atop a jagged flat granite cliff ledge, resting her right elbow solidly on her knee while propping her chin lazily in her hand, looking coolly off to the right across stormy waves. High above, dramatic amber sunset streaks cut boldly across brooding indigo storm clouds sweeping over the sea. To the mid-right, sheer dark sea cliffs plunge steeply into churning white surf far below the dizzying ledge. Lower right features hardy windswept blades of dry grass rooted tightly inside cracks along rough weathered granite. Warm copper sunset highlights contrast starkly against cool dark slate ocean shadows in vertical candid framing with shallow depth of field.",
     "animaCaption": "She sits cross-legged calmly atop a windswept rocky cliff edge at dusk, propping one elbow firmly on her knee to rest her chin in her hand while staring indifferently out toward rolling ocean waves. Heavy evening clouds glow copper along the upper horizon. To the right, jagged cliff walls drop swiftly into white surf above hardy coastal grass clinging to rough granite rock. Warm sunset firelight balances cool slate sea shadows. Vertical candid framing with shallow depth of field and blurred background.",
-    "nsfwTokens": [
-      "midriff",
-      "cleavage",
-      "bare shoulders"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.19,

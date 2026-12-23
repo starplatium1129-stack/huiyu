@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3398,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sumizome_nozomi_lingerie_whisper",
     "characterId": "sumizome_nozomi",
@@ -16,7 +16,7 @@
     "lighting": "红色鸟居旁常夜石灯笼的暖红火光，将少女白皙的双腿与侧脸笼罩在古朴温存的光影中",
     "camera": "竖幅中轴偏下构图，上方星夜鸟居与两侧灯笼林影呼应，浅景深虚化远景。",
     "mood": "青梅竹马纯真温暖的陪伴感，夏夜微风般的清爽自然与怦然心动",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,17 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She sits relaxed atop the upper granite step, leaning back onto both palms pressed steadily against the cool stone as she turns her smiling face upward toward distant starlight off to the left. Above her, the curved wooden crossbeam of an aged shrine gate silhouettes cleanly against a deep starry summer sky. To the left stands a mossy carved stone lantern glowing softly warm amber beneath dark cypress needles. Along the right, rustling cedar foliage frames worn granite steps bordered by faint cool moonlight below. Soft golden lantern warmth contrasts cleanly with crisp midnight-blue sky tones in vertical candid framing with shallow depth of field.",
     "animaCaption": "She sits peacefully atop a high stone staircase beneath an old mountain shrine gate, leaning back on both hands braced against the granite while smiling gently up toward the starry night sky. A weathered vermilion crossbeam spans high overhead. On the left, a stone lantern casts a warm amber pool beside dark cedar branches along the right over mossy granite steps below. Gentle golden lantern light contrasts against cool starlit navy shadows. Vertical candid framing with shallow depth of field and blurred background.",
-    "nsfwTokens": [
-      "cream romper",
-      "cotton",
-      "camisole",
-      "drawstring",
-      "lace trim",
-      "bare shoulders",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a breathable pale-cream cotton camisole romper sleepsuit with a drawstring waist and delicate daisy eyelet lace trim, barefoot on the stone steps.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.28,

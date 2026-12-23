@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3393,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "inaba_meguru_swimsuit_allure",
     "characterId": "inaba_meguru",
@@ -16,7 +16,7 @@
     "lighting": "盛夏阳光穿过棕榈叶片，在碧蓝池面洒下跃动波纹",
     "camera": "略高俯拍的三分之四角度，广角自然抓拍，柔和景深",
     "mood": "明亮、慵懒、满溢假日气息的午后",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

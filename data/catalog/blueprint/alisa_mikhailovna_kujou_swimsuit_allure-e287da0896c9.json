@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "alisa_mikhailovna_kujou_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3249,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "alisa_mikhailovna_kujou_swimsuit_allure",
     "characterId": "alisa_mikhailovna_kujou",
     "category": "夏日海滩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -19,10 +19,7 @@
       "daily"
     ],
     "negativeTokens": [],
-    "nsfwTokens": [
-      "cleavage",
-      "bare shoulders"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "title": "艾莉莎 · 盛夏午后冰镇汽水与微嗔",
     "action": "侧坐在遮阳凉棚下松软藤编躺椅边缘，双手握着冒着冷雾的玻璃汽水瓶轻轻贴在微红脸颊旁降温，微偏头掩饰羞赧",

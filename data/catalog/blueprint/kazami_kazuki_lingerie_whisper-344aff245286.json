@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kazami_kazuki_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3297,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kazami_kazuki_lingerie_whisper",
     "characterId": "kazami_kazuki",
@@ -16,7 +16,7 @@
     "lighting": "百叶窗漏入的清冷银白月光在木地板与棋盘上切割出利落光栅，角落微灯低暖点缀",
     "camera": "微俯三分之二侧角广角构图，浅景深虚化前景棋盒",
     "mood": "清冷、理性、静谧而充满悬念",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -74,16 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She reclines partially on a dark velvet chaise lounge inside a quiet private study, lifting one obsidian chess piece lightly between her fingertips while looking down intently at the unfinished game board. Nearby rest a low mahogany side table holding an inlaid black-and-white chessboard and two open wooden piece boxes. Clutter includes a slender silver fountain pen beside a ruled scorecard, a glass tumbler containing melting ice, and a folded slate linen cloth near her feet. To the left rise floor-to-ceiling bookshelves packed with dark cloth-bound volumes, to the right horizontal Venetian blinds filter cool silver moonlight across the polished floor, and a tall arched doorway recedes behind her. Crisp blue-silver moonbeams slice through warm dim reading shadows as faint chill vapor rises from the glass, in a slightly elevated three-quarter candid wide shot with depth of field.",
     "animaCaption": "She reclines on a dark velvet chaise lounge, holding an obsidian chess piece while gazing down at the chessboard before her. A low mahogany table supports the inlaid board and wooden piece boxes in the midground. Clutter includes a silver pen, a ruled scorecard, a glass tumbler with ice, and a folded linen cloth. Dark bookshelves line the left wall, moonlit Venetian blinds cross the right side, and an arched doorway recedes behind her. Cool silver light cuts across warm shadows, captured in a slightly elevated three-quarter candid wide shot with depth of field.",
-    "nsfwTokens": [
-      "grey camisole",
-      "silk slip",
-      "sheer mesh",
-      "see-through",
-      "spaghetti straps",
-      "bare shoulders",
-      "collarbone"
-    ],
-    "nsfwProse": "She wears an understated charcoal-grey silk slip nightdress with ultra-thin spaghetti straps, a silver clasp, and geometric sheer-mesh chest cutouts over her bare collarbones.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.15,

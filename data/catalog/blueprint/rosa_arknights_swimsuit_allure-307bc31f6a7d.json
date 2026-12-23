@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3135,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rosa_arknights_swimsuit_allure",
     "characterId": "rosa_arknights",
@@ -16,7 +16,7 @@
     "lighting": "明亮通透的午后海边日光被遮阳伞柔化成清凉碎影，白石地面泛出轻盈的反光",
     "camera": "略高角度的四分之三斜侧广角视角，前景石栏花盆形成自然框景与通透景深",
     "mood": "从容、明媚、海风轻拂的优雅午后",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -71,16 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She sits poised on a white wrought-iron terrace chair beneath a wide garden parasol, turning its smooth wooden shaft lightly with one hand while looking off to the side toward the sunlit bay. Across the round mosaic tabletop rest a frosted glass iced tea pitcher, two porcelain cups on saucers, and a small silver tray holding sliced citrus. Relaxed afternoon clutter includes a half-read paperback weighted down by a smooth pebble, a folded linen napkin fluttering slightly, and tortoiseshell sunglasses near the rim. To the left, pale limestone balustrades draped in blooming bougainvillea border the patio, while on the right sunlit turquoise sea stretches beneath scattered white clouds in the background. Bright coastal sunlight filters through the canopy into cool dappled shadows as leaves tremble in the breeze, captured from a slightly elevated three-quarter candid wide shot with airy depth of field.",
     "animaCaption": "She sits on a white wrought-iron chair under a terrace parasol, holding its wooden shaft while looking sideways toward the bright bay. A round mosaic table holds an iced tea pitcher, two porcelain cups, and a silver tray of citrus slices. A weighted paperback, a fluttering linen napkin, and tortoiseshell sunglasses sit nearby. Limestone balustrades lined with flowers frame the left edge, while sunlit turquoise waves meet white clouds across the right background. Crisp afternoon light creates soft dappled shade under the parasol, shot in a slightly elevated three-quarter candid wide view.",
-    "nsfwTokens": [
-      "blue bikini",
-      "bandeau bikini",
-      "white fur trim",
-      "gold braid",
-      "pearl jewelry",
-      "bare shoulders",
-      "bare midriff"
-    ],
-    "nsfwProse": "She wears an imperial-navy and ivory bandeau bikini accented with gold frogging braids, soft white trim, and delicate pearl strands.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.1,
       0.28,

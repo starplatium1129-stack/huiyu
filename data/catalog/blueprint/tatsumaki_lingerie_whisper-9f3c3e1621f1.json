@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tatsumaki_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3338,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "tatsumaki_lingerie_whisper",
     "characterId": "tatsumaki",
@@ -16,7 +16,7 @@
     "lighting": "城市霓虹透过落地玻璃洒入冷蓝微光，与身周淡淡翠绿荧光形成清冷幻想感",
     "camera": "低角度广角斜拍，展现漂浮的家具与窗外城市天际线的空间张力",
     "mood": "傲娇、空灵、寂静深夜的超然气息",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -66,15 +66,8 @@
     "negativeTokens": [],
     "promptProse": "Reclining weightlessly just inches above the edge of a cushioned modern sofa as faint green luminescence ripples beneath her, she gazes disdainfully off-camera toward the sprawling night skyline outside the tall glass wall while lightly directing a drifting teacup with one raised finger. Suspended in mid-air around the low coffee table float an open paperback book, a crystal saucer, and several softly tilting glass coasters. Scattered magazine pages, a half-full water carafe, and small cushion indentations bring grounded domestic texture to the floor below. A sleek minimalist shelving unit stands along the left wall, panoramic floor-to-ceiling windows dominate the right, and dim kitchen counters recede far into the background. Pale emerald energy glows cleanly against deep indigo city reflections as fine suspended dust sparkles inside a low wide diagonal candid frame.",
     "animaCaption": "Reclining lightly just above a cushioned sofa with soft emerald luminescence glowing beneath her, she gazes off-camera toward night city lights while tilting a floating teacup with one finger. An open book, crystal saucer, and glass coasters hover effortlessly above the low coffee table. Scattered magazine pages, a water carafe, and cushion creases ground the room below. Minimalist shelves line the left wall, panoramic night windows dominate the right, and dark counters fade behind. Pale green glow contrasts cool urban blue light as sparkling dust hangs in a low wide candid shot.",
-    "nsfwTokens": [
-      "black dress",
-      "black slip",
-      "see-through",
-      "high slit",
-      "spaghetti straps",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a minimalist inky-black sheer slip dress with slender straps and waist-high floating side slits revealing her bare shoulders and legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

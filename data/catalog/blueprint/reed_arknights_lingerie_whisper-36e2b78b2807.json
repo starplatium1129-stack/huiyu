@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3164,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "reed_arknights_lingerie_whisper",
     "characterId": "reed_arknights",
@@ -16,7 +16,7 @@
     "lighting": "壁炉橙金暖火与高窗冷蓝暴风雨后微光形成鲜明冷暖对比",
     "camera": "略高角度四分之三竖屏侧拍，柔焦浅景深",
     "mood": "静谧、温存、神秘、治愈",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -76,16 +76,8 @@
     "negativeTokens": [],
     "promptProse": "She kneels quietly beside the carved castle stone basin, lowering her gaze softly toward glowing floating reeds near a warm flickering spark hovering above her fingertips. High above her, vaulted damp granite masonry recedes beneath dim iron wall rings brushed by hushed silver shadows. At the lower left corner, a slender glowing cluster of aquatic reeds drifts smoothly along mossy basin stones. Across the lower right foreground, dark mirror-like basin water captures dancing amber reflections beside delicate floating embers. Warm tangerine flame light contrasts cool slate dungeon stone in a mystical vertical portrait with shallow depth of field.",
     "animaCaption": "She kneels gently at the carved stone pool edge gazing down at glowing floating reeds illuminated by tiny hovering flame sparks. Ancient arched castle stone vaults darken quietly overhead in hushed evening shadows. Mossy basin masonry cradles soft glowing reeds at lower left while rippling dark water reflects warm gold across lower right. Radiant amber fire offsets cool damp stone hues in a poetic vertical shot with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
-    "nsfwTokens": [
-      "red slip dress",
-      "gradient dress",
-      "sheer chiffon",
-      "see-through",
-      "high-slit dress",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a semi-sheer double-layered chiffon slip gown fading from deep wine red to warm gold, with a thigh-high side slit for her tail.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

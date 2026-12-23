@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "chitanda_eru_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3315,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "chitanda_eru_swimsuit_allure",
     "characterId": "chitanda_eru",
     "category": "夏日海滩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -19,16 +19,8 @@
       "daily"
     ],
     "negativeTokens": [],
-    "nsfwTokens": [
-      "white swimdress",
-      "purple trim",
-      "eyelet lace",
-      "pleated skirt",
-      "straw hat",
-      "lavender ribbon",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a modest white and wisteria-purple eyelet-lace pleated swimdress topped with a wide-brim straw hat tied in lavender ribbon.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "title": "千反田爱瑠 · 潮池深处的好奇发现",
     "action": "她安静蹲坐在平整微湿的浅色礁石边缘，一手稳稳按在粗糙干燥石面保持平衡，微微俯低身躯好奇凝视着清澈见底的天然潮池水面。",
     "location": "退潮后露出的平整青苔潮石与透亮浅水坑",

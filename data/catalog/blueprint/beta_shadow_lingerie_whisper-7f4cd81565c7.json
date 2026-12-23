@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "beta_shadow_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3505,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "beta_shadow_lingerie_whisper",
     "characterId": "beta_shadow",
@@ -16,7 +16,7 @@
     "lighting": "床头欧式古董玻璃罩油灯发出柔和的蜜黄暖光，映照在丰腴傲人的身材与银灰真丝睡衣上",
     "camera": "竖构图微俯斜侧，展现床面日记与暖灯古典氛围",
     "mood": "狂热崇拜、花痴心动、丰腴魅惑下的少女情怀",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -73,15 +73,8 @@
     "negativeTokens": [],
     "promptProse": "Resting comfortably on her stomach across the thick velvet bed, she props her chin lightly on one palm while guiding a slender peacock feather quill across an open gilt-edged journal supported directly by the mattress, her lively eyes focused on the ink. Upper framing blurs dark paneled wainscoting topped by an antique gilded sconce radiating steady amber candlelight. Below at the lower left, a faceted crystal inkwell rests securely inside a recessed saucer beside the heavy journal spine. Below at the lower right, deep midnight-blue velvet folds bunch softly around an embroidered gold-tasseled bed corner. Warm flickering sconce highlights contrast richly against cool shadowed velvet in a vertical candid angle with shallow depth of field.",
     "animaCaption": "Resting on her stomach across a plush velvet bed, she props her cheek on one hand while writing with a feather quill. Her eager gaze stays fixed on the open gilt-edged journal lying securely against the quilted mattress. Above her glows an antique gilded wall sconce mounted against dark classical timber paneling. Below, a crystal inkwell anchors the lower left beside rich midnight-blue velvet folds at the lower right. Warm golden candlelight balances cool deep shadows in a refined vertical composition with shallow depth of field.",
-    "nsfwTokens": [
-      "grey satin slip dress",
-      "plunging neckline",
-      "ruffled neckline",
-      "silk nightgown",
-      "cleavage",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a fluid silver-grey stretch satin slip chemise with a deep plunging ruffled neckline and high side gather ties.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

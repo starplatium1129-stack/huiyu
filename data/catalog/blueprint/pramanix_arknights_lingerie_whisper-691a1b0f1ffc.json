@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pramanix_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3117,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pramanix_arknights_lingerie_whisper",
     "characterId": "pramanix_arknights",
@@ -16,7 +16,7 @@
     "lighting": "室内暖黄炉火与纸灯微光映照银香炉，窗外幽蓝雪夜光透入冷冽反差",
     "camera": "竖屏略高斜侧抓拍，透过前景银质香炉与细烟虚化取景",
     "mood": "圣洁、静谧、卸下重担、温柔",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -73,17 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She kneels quietly across a thick white sanctuary blanket, folding both arms softly around a plump cushion while tilting her head to listen to wind chimes beyond the snowy night. High above, dark lattice sanctuary windows frame silent curtains of crisp falling snow floating softly across deep blue twilight. At the lower left, a carved silver incense censer releases fragile ribbons of translucent pale smoke drifting lazily upward. At the lower right, lush ivory bedding rests warmly across smooth timber flooring bathed faintly by quiet lamp amber. Cool silver snowlight balances gentle golden candle haze in a hushed vertical candid perspective with shallow depth of field.",
     "animaCaption": "She kneels calmly on a thick pale blanket inside a quiet temple chamber, embracing a soft pillow gently while listening peacefully toward falling snow outside the lattice windows. Drifting indigo snowfall shimmers gently beyond dark sanctuary screens overhead. A carved silver incense burner releases faint smoke at bottom left beside lush ivory bedding on the right. Cool wintry blue light softens warm interior amber in a serene vertical candid framing with shallow depth of field.",
-    "nsfwTokens": [
-      "white slip dress",
-      "sheer nightgown",
-      "silk",
-      "fur trim",
-      "anklet",
-      "bell",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a translucent silver-white silk slip dress edged with soft white fur trim along the neckline and hem, plus a small silver bell ribbon tied at her ankle.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "virtuosa_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3166,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "virtuosa_arknights_lingerie_whisper",
     "characterId": "virtuosa_arknights",
@@ -16,7 +16,7 @@
     "lighting": "冷白月光经由哥特花窗滤成幽紫与暗红光柱，将少女白皙的身躯与黑色大提琴融为一体",
     "camera": "竖幅居中偏低构图，浅景深凸显木质琴身与月色光泽，冷蓝月辉与暗暖木色相映",
     "mood": "引导人们直面内心深层欲望与本能的魔性演奏家，优雅、深邃而极度蛊惑",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -74,16 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She sits slightly angled on a carved dark oak chair, cradling a glossy ebony cello braced firmly between her knees and the stone floor while holding the wooden bow poised cleanly across the strings with her eyes softly closed in serene focus. Far overhead, an enormous stone-framed gothic circular stained window diffuses cool silver-blue nocturnal moonlight across high vaulted shadows. Across the bottom-left floor corner, a polished dark marble tile mirrors soft fractured lunar glare. At the bottom-right corner, a tall antique wrought-iron sheet-music lectern waits quietly beside the smooth stone edge. Pale icy moonlight sweeps against warm varnished walnut reflections in vertical candid framing with shallow depth of field.",
     "animaCaption": "She sits delicately angled on a carved wooden chair, holding a glossy black cello anchored firmly against the floor and steadying a poised bow across the taut strings with softly closed eyes and a faint serene smile. High overhead, a monumental circular stained window pours cool blue moonlight through vaulted stone shadows. Polished dark marble tiles gleam along the bottom-left floor while a slender wrought-iron lectern sits on the bottom-right. Cold lunar glow balances warm wood varnish in vertical candid framing with shallow depth of field.",
-    "nsfwTokens": [
-      "dark purple slip dress",
-      "silk nightgown",
-      "black lace trim",
-      "high-slit dress",
-      "open back",
-      "bare legs",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a deep midnight-purple watered-silk slip gown trimmed with black lace, featuring an open back and a thigh-high side slit parting around her knees.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

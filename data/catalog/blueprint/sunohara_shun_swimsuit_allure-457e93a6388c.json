@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3436,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sunohara_shun_swimsuit_allure",
     "characterId": "sunohara_shun",
@@ -16,7 +16,7 @@
     "lighting": "过滤竹帘的柔和斜光与茶室内部阴影",
     "camera": "竖幅抓拍构图，人物偏左，右侧竹帘茶几与海风绿影形成层次，浅景深虚化背景。",
     "mood": "丰腴成熟、温柔包容、知性优雅",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

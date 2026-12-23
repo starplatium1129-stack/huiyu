@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_sorasaki_hina_locker_stockings_bench_tie",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19070,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_sorasaki_hina_locker_stockings_bench_tie",
     "characterId": "sorasaki_hina",
@@ -19,7 +19,7 @@
     "mood": "安静、害羞、毫无戒备的依赖",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -68,13 +68,8 @@
     "promptProse": "She sits quietly at the edge of a smooth wooden bench resting both hands lightly folded along the timber rim, turning her head slightly sideways with faintly flushed ears and calm lowered shoulders. Overhead, dim recessed cove lighting casts soft amber wash across matte plaster ceiling corners. To the right, tall brushed metal locker doors recede neatly into soft desaturated room shadow. Along the lower edge, warm slatted oak grain rests cleanly over cool pale gray tile flooring beside a neatly folded towel. Intimate warm interior lighting contrasts gently against cool steel locker tones in a quiet vertical perspective with shallow depth of field.",
     "animaCaption": "She takes a peaceful pause along a smooth wooden bench inside a quiet private lounge, hands lightly braced over the seat edge as she turns sideways with a faint shy blush warming her ears. Soft recessed ceiling glow spreads dimly overhead, while brushed steel lockers line the shadowed right wall. Warm oak slats contrast calmly against matte floor tile below. Muted amber light offsets cool interior shadows in a restrained vertical portrait with blurred background.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "black satin camisole",
-      "deep purple lace",
-      "garter belt",
-      "sheer black thighhighs"
-    ],
-    "nsfwProse": "Delicate purple lace edging and tiny satin bows frame her camisole above the matching garter belt and sheer black stockings.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

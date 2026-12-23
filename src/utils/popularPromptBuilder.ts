@@ -186,6 +186,18 @@ function proseWithoutOutfit(prose: string): string {
 
 const GENERIC_STYLE_LEAD_RE = /^(?:an?\s+)?(?:exquisite|high-craft|intricate|polished|vibrant|warm,\s*luminous|refined|mature)\s+(?:modern\s+)?(?:2d\s+)?(?:mature\s+)?(?:japanese\s+)?(?:anime|light novel|visual novel)/i
 
+const ADULT_WARDROBE_STATE_RE = /(?:^|_)(?:nude|naked|unclothed|topless|bottomless|undressed|no_clothes|no_panties|no_bra|bare_breasts?|nipples?|pussy|open_clothes|clothes_lift|shirt_lift|skirt_lift|dress_lift|panties_aside|bodysuit_aside|zipper_down|unbuttoned|unzipped)(?:_|$)/i
+
+/** Only suppress a blueprint's bound outfit when its adult fields actually own clothing or nudity. */
+function blueprintDeclaresAdultWardrobe(blueprint: SceneBlueprint | null): boolean {
+  if (!blueprint?.adult) return false
+  if (String(blueprint.nsfwProse || '').trim()) return true
+  return (blueprint.nsfwTokens || []).some(token => {
+    const key = normalizeProseKey(token)
+    return isGarmentToken(key) || isOutfitToken(token) || ADULT_WARDROBE_STATE_RE.test(key)
+  })
+}
+
 export function buildPopularPromptPlan(options: PopularPromptOptions): PopularPromptResult {
   const { character, outfit, blueprint, engine } = options
   const profile = engine === 'moss' ? null : options.profile ?? null
@@ -202,9 +214,15 @@ export function buildPopularPromptPlan(options: PopularPromptOptions): PopularPr
   const outfitTokens = overridden ?? wardrobeTokens(outfit.tokens)
   const sourceOutfit = character.outfits.find(item => item.id === blueprint?.outfitId)
     ?? character.outfits.find(item => item.default) ?? character.outfits[0]
-  // Adult blueprints own their clothing unless the user explicitly changes it.
+  // Adult blueprints own their clothing via nsfwTokens/nsfwProse unless the user
+  // explicitly changes it; if neither declares a wardrobe or nudity state, keep
+  // the blueprint's bound outfit so the character is not left without clothing.
   const adultOutfitOverride = adult && Boolean(overridden
     || (options.outfitExplicit && blueprint && sourceOutfit && sourceOutfit.id !== outfit.id))
+  const suppressBlueprintOutfit = Boolean(
+    adult && !adultOutfitOverride
+    && ((engine === 'krea2' && style?.adult) || blueprintDeclaresAdultWardrobe(blueprint)),
+  )
   // 服装是否参与注入（2026-08-29 基础提示词瘦身，对标 studio 的「场景驱动」）：
   //   1) 反推顶替 → 一定注入（参考图服装必须出来）
   //   2) 有蓝图/场景 → 注入（用户已选中某个具体场面）
@@ -213,7 +231,7 @@ export function buildPopularPromptPlan(options: PopularPromptOptions): PopularPr
   const outfitActive = Boolean(overridden) || Boolean(blueprint) || options.outfitExplicit === true
   // 手动和参考服装的 Mature 词条共同联动分级与负向，不参与访问控制。
   const manualR18 = isManualR18Tags([...manual, ...(overridden ?? [])], options.matureTokens)
-  const outfitAppearance = outfitActive && (!adult || adultOutfitOverride) && !overridden ? outfit : null
+  const outfitAppearance = outfitActive && !suppressBlueprintOutfit && !overridden ? outfit : null
   const outfitIdentity = wardrobeTokens(outfitAppearance?.identityTokensOverride ?? [])
   const identitySource = blueprint?.identityTokensOverride?.length ? blueprint.identityTokensOverride
     : outfitIdentity.length ? outfitIdentity : character.identityTokens
@@ -262,7 +280,7 @@ export function buildPopularPromptPlan(options: PopularPromptOptions): PopularPr
           ? (overridden || engine === 'moss' ? proseWithoutOutfit(identityProse) : identityWithoutOutfit(identityProse))
           : proseWithoutOutfit(identityProse))
   // An explicit wardrobe choice takes precedence over the scene's clothing.
-  const outfitProse = ((adult && !adultOutfitOverride) || !outfitActive)
+  const outfitProse = (suppressBlueprintOutfit || !outfitActive)
     ? ''
     : wardrobeProse(overridden ? options.outfitOverrideProse : outfit.prose, outfitTokens)
 
@@ -270,7 +288,7 @@ export function buildPopularPromptPlan(options: PopularPromptOptions): PopularPr
   const manualViewpoint = manual.map(mutualGroupWithCategory).find(h => h?.category === 'viewpoint')
   const stableIdentity = new Set([...character.exactTokens, ...identitySource.filter(token =>
     !isGarmentToken(normalizeProseKey(token)) && mutualGroupWithCategory(token)?.category !== 'outfit')].map(normalizeProseKey))
-  const outfitChanged = Boolean(outfitActive && (!adult || adultOutfitOverride)
+  const outfitChanged = Boolean(outfitActive && !suppressBlueprintOutfit
     && sourceOutfit && (overridden || sourceOutfit.id !== outfit.id))
   const replacedOutfit = outfitChanged && sourceOutfit
     ? new Set(wardrobeTokens(sourceOutfit.tokens).map(normalizeProseKey).filter(key => !stableIdentity.has(key)))
@@ -306,7 +324,7 @@ export function buildPopularPromptPlan(options: PopularPromptOptions): PopularPr
   // 不选场景时，身份词里混入的服装一并去掉（数据遗留：不少角色把 pleated_skirt /
   // qipao / green_clothes / coat 等写进了 identityTokens，而它是无条件注入的，
   // 不过滤则瘦身对它们无效）。双保险：互斥族判定 + 普通衣物名单。
-  const referenceIdentity = Boolean(overridden) && (!adult || adultOutfitOverride)
+  const referenceIdentity = Boolean(overridden) && !suppressBlueprintOutfit
   const identityTokens = (!blueprint ? standaloneIdentityTokens(identitySource) : outfitActive && !referenceIdentity
     ? identitySource
     : identitySource.filter(token =>
@@ -332,16 +350,22 @@ export function buildPopularPromptPlan(options: PopularPromptOptions): PopularPr
       })
     : outfitTokens
   const exactControls = [...new Set([
-    ...(((adult && !adultOutfitOverride) || !outfitActive) ? [] : appliedOutfitTokens),
+    ...((suppressBlueprintOutfit || !outfitActive) ? [] : appliedOutfitTokens),
     ...exactIdentity,
     ...nsfwTokens,
   ])]
   // Resolve shared content once. Model projections below choose tags or prose;
   // Krea must not acquire every Anima identity/outfit token as a second description.
+  const animaSceneSource = blueprint?.animaCaption
+    ? [
+        nsfwProse && !blueprint.animaCaption.includes(nsfwProse) ? nsfwProse : '',
+        blueprint.animaCaption,
+      ].filter(Boolean).join(' ')
+    : ''
   const commonInput: PromptCompilerInput = {
     subjectProse, outfitProse,
-    sceneProse: engine === 'anima' && blueprint?.animaCaption
-      ? (outfitChanged && sourceOutfit ? sceneProseWithChangedOutfit(blueprint.animaCaption, sourceOutfit, selectedClothing) : blueprint.animaCaption)
+    sceneProse: engine === 'anima' && animaSceneSource
+      ? (outfitChanged && sourceOutfit ? sceneProseWithChangedOutfit(animaSceneSource, sourceOutfit, selectedClothing) : animaSceneSource)
       : sceneProse,
     characterTokens,
     copyrightTokens: character.copyrightTokens,

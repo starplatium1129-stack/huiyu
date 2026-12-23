@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maomao_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3357,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "maomao_lingerie_whisper",
     "characterId": "maomao",
@@ -16,7 +16,7 @@
     "lighting": "油灯微弱而温暖的红黄火光，在木质墙壁与散发微光的药草间摇曳晃动",
     "camera": "rich horizontal framing beneath hanging dried herb bundles toward the warm brass-lit apothecary table",
     "mood": "东方宫廷的神秘药香，清冷理智却又带着猫一般的俏皮野趣",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,16 +71,8 @@
     ],
     "promptProse": "She sits cross-legged upon a worn floor cushion directly before a low wooden apothecary table inside a secluded herb chamber late at night. Lifting a small sprig of dried medicinal leaves close to her nose, she carefully inhales the crisp earthy aroma with quiet focus. Her dark cool eyes narrow slightly like a curious cat as she glances sideways off-camera toward neatly arranged wooden medicine drawers. Bundles of fragrant herbs hang upside down from dark ceiling beams above a gleaming brass mortar and small porcelain jars. Warm flickering candle glow carves rich amber warmth across timber shelves and curling incense wisps, evoking clever nocturnal curiosity.",
     "animaCaption": "She sits cross-legged on a soft cushion before a low apothecary table in a dim rustic herb room at night. Holding a dry sprig of medicinal herbs beneath her nose, she tests its scent with sharp half-lidded curiosity. Her keen gaze slides thoughtfully off-camera across polished wooden drawers and small ceramic specimen bottles. Inverted bundles of dried herbs sway faintly overhead while a heavy brass mortar gleams beside candlelight. Warm golden flame paints rich shadows over aged wood, capturing serene focus and quiet apothecary intrigue.",
-    "nsfwTokens": [
-      "green dudou",
-      "silk",
-      "yellow robe",
-      "open robe",
-      "see-through",
-      "bare shoulders",
-      "bare back"
-    ],
-    "nsfwProse": "She wears a jade-green floral jacquard silk dudou bodice beneath an open gossamer pale-yellow sheer silk robe, showing her slender shoulders and narrow waist.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.2,

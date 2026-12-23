@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "marcille_donato_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3528,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "marcille_donato_lingerie_whisper",
     "characterId": "marcille_donato",
@@ -16,7 +16,7 @@
     "lighting": "发光的魔法矿石散发出柔和的暖黄天光，驱散了地底原本的阴暗湿冷",
     "camera": "竖屏略低斜侧抓拍，晶石灯与琥珀壁灯柔化古老壁画，前景毛皮虚化。",
     "mood": "高傲精灵少女沦落搞笑境地的羞恼与可爱，充满冒险营地的生动趣味",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -74,17 +74,8 @@
     ],
     "promptProse": "She sits perched upon a fur-draped stone bench, pressing both palms against her flushed cheeks while her pointed ears droop and her eyes dart irritably to the side. High overhead, a vaulted underground stone ceiling displays weathered carved murals dimly lit by recessed mineral veins. On the left foreground below, thick folded pelt throws spill over the jagged edge of the carved limestone ledge. Beside the right lower margin, a wrought iron sconce tray holds an amber glowing crystal cluster beside a small clay bowl. Warm amber wall light offsets the cool mineral dampness in a vertical candid angle with intimate shallow depth of field.",
     "animaCaption": "Seated on a padded limestone ledge, she cups both hands to her warm cheeks with her gaze angled sharply aside. The arched stone chamber ceiling above shows faint ancient carvings under dim ambient light. Dense plush pelt folds drape across the lower left corner of the stone bench. A glowing amber crystal cluster rests near a small clay dish on the right. Cozy golden shadows contrast with cool cavern stone in a vertical shallow-focus frame.",
-    "nsfwTokens": [
-      "green nightgown",
-      "chiffon",
-      "see-through",
-      "embroidery",
-      "gold trim",
-      "bare shoulders",
-      "collarbone",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a delicate forest-green sheer chiffon elven slip dress embroidered with gold ivy vines and secured by tiny leaf clasps over her bare shoulders and legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

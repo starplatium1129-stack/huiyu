@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "iori_r18_tactical_stocking_fingering",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 937,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "紧贴集装箱铁壁蹲伏，一手轻按冰冷金属墙面稳住身形，偏头警觉望向通道深处",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@urakata",
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "低角度贴地斜向广角视角，狭窄夹缝向远方亮光出口收束",

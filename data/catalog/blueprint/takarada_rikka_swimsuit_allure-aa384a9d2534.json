@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "takarada_rikka_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3327,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "takarada_rikka_swimsuit_allure",
     "characterId": "takarada_rikka",
@@ -16,7 +16,7 @@
     "lighting": "暖橘与淡紫晚霞映照水泥阶梯与碎波银光",
     "camera": "略低机位斜侧广角构图，怀旧海岸景深",
     "mood": "慵懒随性、带着海风咸味与夏日余温的青春黄昏",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -71,12 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She sits casually on concrete breakwater steps at dusk, holding a cold soda can while looking sideways across the glowing sea. On the step beside her rest a small canvas tote bag, a portable music player with coiled earphones, and a neatly folded linen cloth pinned by a pebble. Fine water droplets bead along the aluminum can, dried salt patches crust the cracked concrete lip, and a stray dandelion tuft leans from a narrow joint beside scattered shells. Left, tetrapods meet purple waves near a red beacon; right, pink clouds float above a hillside town. Soft peach twilight tones balance cool slate ocean shadows as breeze gently ripples loose hair in a slightly low-angle candid wide shot with natural focus.",
     "animaCaption": "She sits casually on concrete breakwater steps at dusk, holding a chilled soda can while looking away across the glowing sea. A canvas tote bag, a small music player with coiled earphones, and a folded linen cloth beside a pebble sit nearby. Cold droplets bead on the can, pale salt crusts the cracks, and tiny shells rest along the weathered ledge. Tetrapod blocks face a red harbor beacon on the left, while pink-orange clouds stretch over a quiet hillside town on the right. Soft twilight glow meets cool ocean shadows in a low-angle three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "black bikini",
-      "off shoulder",
-      "bare shoulders",
-      "thighs"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.15,

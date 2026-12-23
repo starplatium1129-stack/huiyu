@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_abandoned_classroom",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 858,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "坐在宽大的旧木桌边缘微微前倾，双手细致卷好一卷干净绷带，目光沉静落在桌角的医药铁盒上。",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
     "camera": "略低斜侧近景，借前景旧木桌与窗棂投影增强寂静氛围",
-    "category": "成人私密",
+    "category": "日常生活",
     "characterId": "sorasaki_hina",
     "coverageTags": [
       "special_nsfw"

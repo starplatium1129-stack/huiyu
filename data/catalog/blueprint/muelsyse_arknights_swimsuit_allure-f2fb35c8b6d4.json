@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "muelsyse_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3122,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "muelsyse_arknights_swimsuit_allure",
     "characterId": "muelsyse_arknights",
@@ -16,7 +16,7 @@
     "lighting": "透过温室玻璃穹顶的明澈阳光在清澈泳池中打出无数道跳跃的波光光网，水珠在空气中如钻石般耀眼",
     "camera": "平视宽幅横构图，人物偏右，左侧展现碧绿热带植物与明亮玻璃穹顶",
     "mood": "灵动俏皮、水波烂漫与不羁的亲近依恋",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "Immersed waist-deep in the calm sunlit pool water, she cups both hands just above the surface to lift shimmering droplets into floating water spheres, smiling brightly toward the splashing arc off-frame. Wide concentric ripples expand smoothly across crystal-clear aqua water dotted with floating pale green lily pads. Lush broad tropical foliage arches gracefully along the wet carved stone rim beneath tall curved glass panes. Bright morning sunlight refracts through the soaring greenhouse dome, scattering dancing caustics across the tiles. Warm tropical sunbeams contrast with cool turquoise pool reflections in a candid wide frame with shallow depth of field.",
     "animaCaption": "Submerged waist-deep inside a bright conservatory pool, she gently lifts shimmering water droplets between her open palms to form floating clear spheres, smiling playfully sideways toward the splashing water. Clear aqua ripples spread past floating lily pads toward broad tropical leaves lining the stone edge. Sunlight filters down through a towering curved glass dome, casting rippling light reflections over wet stone. Warm sunbeams balance cool turquoise tones in a candid wide horizontal view with shallow depth of field.",
-    "nsfwTokens": [
-      "cyan bikini",
-      "halterneck",
-      "sheer fabric",
-      "beads",
-      "translucent pareo",
-      "wet skin",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a shimmering gradient cyan sheer-layered halter bikini trimmed with dewdrop glass beads and a translucent floating pareo.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.16,
       0.46,

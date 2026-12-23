@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "quillpen_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3242,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "quillpen_arknights_lingerie_whisper",
     "characterId": "quillpen_arknights",
@@ -16,7 +16,7 @@
     "lighting": "吧台顶上一盏孤零零的暖橙色小射灯，将昏暗的小酒馆烘托得如归宿般温暖",
     "camera": "竖屏温暖昏暗后室视角，映衬皮质卡座与柔黄台灯",
     "mood": "天然呆少女的极度困倦与信赖，安心、静谧而充满软糯感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -75,16 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She curls lazily inside a corner leather booth after closing hours, holding a soft cushion loosely against her chest with drowsy half-closed eyelids gazing softly nowhere in particular. Above her, dark wood-paneled tavern walls soak up restrained pools radiating gently from a warm vintage wall sconce. At the lower left, clean empty crystal tumblers glimmer dimly along glossy mahogany surfaces in undisturbed midnight calm. At the lower right, curved dark brown leather cushions fold smoothly beneath plush resting shadows glowing faintly amber. Warm hushed lamp glow offsets velvety nocturnal shadow in an intimate vertical candid perspective with shallow depth of field.",
     "animaCaption": "She rests drowsily curled in a curved leather tavern booth late after closing, embracing a soft pillow gently with drooping lashes watching the quiet dimly lit room. A warm vintage wall lamp casts gentle amber glow down shadowed dark timber walls overhead. Empty glass tumblers sit softly at bottom left beside deep brown leather seating on the right. Mellow golden light softens rich midnight shadows in a cozy vertical candid framing with shallow depth of field.",
-    "nsfwTokens": [
-      "lilac slip dress",
-      "strapless nightgown",
-      "chiffon dress",
-      "white lace trim",
-      "shirred bodice",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a dusty-lilac crinkled chiffon strapless tube slip dress topped with feathery white lace ruffles along its shirred bodice.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

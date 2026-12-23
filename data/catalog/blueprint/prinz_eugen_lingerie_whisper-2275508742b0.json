@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "prinz_eugen_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3446,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "prinz_eugen_lingerie_whisper",
     "characterId": "prinz_eugen",
@@ -16,7 +16,7 @@
     "lighting": "复古壁灯投下浓醇暖金光辉，在红色天鹅绒与水晶折射面间跳跃柔光",
     "camera": "略高斜侧广角构图，透过前景水晶高脚杯与酒瓶折射虚化取景",
     "mood": "醇美、慵懒、戏谑、私密奢华",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -69,17 +69,8 @@
     "negativeTokens": [],
     "promptProse": "She reclines languidly sideways across a tufted crimson velvet chaise lounge, curling a stray lock of hair softly around one fingertip while looking sideways toward an amber glow passing through a crystal decanter. On the foreground marble side table sit the heavy faceted bottle half-full of clear liquor, a crystal glass glistening with warm reflections, and a small brass dish holding olives. Refined late-night clutter adds warmth with a folded soft blanket near her feet, a discarded matchbook beside a glass ashtray, and a coaster damp with chilled rings. To the left loom dark wainscoting walls lit by a shaded brass sconce, while heavy pleated drapes and a shadowed fireplace mantel anchor the rich right background. Deep amber wall light sculpts lush crimson folds against velvety charcoal shadows as faint dust glints overhead from a slightly elevated three-quarter wide shot.",
     "animaCaption": "She reclines sideways across a tufted crimson velvet chaise, curling a strand of hair while looking sideways at a crystal decanter. The half-full faceted bottle, a crystal glass, and a brass dish rest on the marble side table. A folded soft blanket near her feet, a matchbook, and a damp coaster add intimate late-night clutter. Dark wainscoting with a brass sconce lines the left while heavy drapes and a fireplace mantel stand in the right background. Rich amber light sculpts crimson folds against charcoal shadows in a slightly elevated three-quarter wide shot.",
-    "nsfwTokens": [
-      "black lace chemise",
-      "plunging neckline",
-      "strappy lingerie",
-      "sheer mesh cutouts",
-      "highleg",
-      "cross pendant",
-      "cleavage",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears an ink-black deep-plunge strappy lace chemise with sheer mesh waist cutouts, high-leg styling, and a tiny silver iron cross pendant.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.22,

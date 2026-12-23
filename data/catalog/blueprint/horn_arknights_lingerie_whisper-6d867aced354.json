@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3146,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "horn_arknights_lingerie_whisper",
     "characterId": "horn_arknights",
@@ -16,7 +16,7 @@
     "lighting": "清晨冷白日光穿过高侧窗，与头顶昏黄防潮灯形成硬朗克制的军事质感",
     "camera": "竖构图侧面平拍，上方高窗晨光与金属水槽形成冷暖对比，浅景深虚化营房墙面。",
     "mood": "自律沉稳、清晨清冽、简洁坚毅",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "Bending slightly beside the utilitarian galvanized metal sink, she twists a damp coarse linen washcloth firmly with both hands while directing her steady gaze downward into the running basin. High above her, a narrow steel-framed clerestory window pours crisp pale dawn light across concrete wall panels. Clean brushed metal surfaces and faint rising mist from cool running water define the quiet early morning space. Along the lower left sits a matte metal canteen resting upright on the dry concrete ledge, while the lower right shows neatly dampened stone tiles beside the drain. Cool blue dawn daylight meets faint warm utility bulb glow in a vertical candid angle with shallow depth of field.",
     "animaCaption": "She leans softly forward at a galvanized metal wash sink, wringing out a damp coarse linen cloth with both hands while looking calmly down into the basin. Overhead, a narrow clerestory window spills crisp pale morning light across utilitarian concrete walls. Fine droplets glint near the brushed metal rim. A matte metal canteen stands upright on the lower left ledge, balanced by damp grey floor tiles on the lower right. Cool dawn light contrasts subtly with warm utility lighting in a vertical candid frame.",
-    "nsfwTokens": [
-      "white tank top",
-      "ribbed tank top",
-      "camouflage shorts",
-      "bare shoulders",
-      "bare legs",
-      "athletic wear"
-    ],
-    "nsfwProse": "She wears a regulation ribbed white cotton tank top and desert camouflage stretch sleep shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

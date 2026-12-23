@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "matou_sakura_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3256,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "matou_sakura_swimsuit_allure",
     "characterId": "matou_sakura",
@@ -16,7 +16,7 @@
     "lighting": "上午十点的澄澈阳光穿透透亮浪花，在细腻雪白肌肤与脚踝涟漪上泛起晶莹剔透的水纹光网",
     "camera": "eye-level coastal wide framing, sparkling early summer sun",
     "mood": "温婉依恋、纯净释怀与盛夏微甜",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

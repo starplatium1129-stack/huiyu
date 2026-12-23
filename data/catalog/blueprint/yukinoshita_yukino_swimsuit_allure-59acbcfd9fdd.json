@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yukinoshita_yukino_swimsuit_allure",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3216,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yukinoshita_yukino_swimsuit_allure",
     "characterId": "yukinoshita_yukino",
@@ -16,7 +16,7 @@
     "lighting": "柔和明亮的上午海天反射光均匀笼罩阴影区域，与外侧耀眼沙面形成明暗对比",
     "camera": "微俯拍斜侧面广角构图，突出纯白天幕、碧海与静谧阅读氛围",
     "mood": "清朗、高雅、远离喧嚣的夏日惬意",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -69,11 +69,7 @@
     "negativeTokens": [],
     "promptProse": "She sits upright in a minimalist white folding canvas chair tucked deep beneath a billowing shade canopy, pressing one hand gently across an open paperback book while looking down at the sunlit pages. On a bamboo stool sit a sparkling water bottle, a clear glass cup, and a woven tray with bookmarks. Fine sand grains clinging to the stool legs, a neatly folded linen cloth draped across a spare corner crate, and pale seashells near the edge add coastal detail. Left curves the sunlit shoreline toward grassy dunes, right stretches the sapphire ocean, and summer clouds drift across the background sky. Crisp diffused shade contrasts with brilliant sunlit sand as the white canopy corners ripple gently in the sea breeze, framed from a slightly elevated three-quarter wide shot.",
     "animaCaption": "She sits neatly in a white folding chair under a beach canopy, steadying an open paperback book while looking down at the text. A bamboo side stool holds a chilled water bottle, a clear glass cup, and a woven tray with bookmarks. Wind-blown sand grains, a folded linen cloth on a crate, and small seashells rest around the chair. Empty sandy dunes curve left, gentle blue ocean stretches right, and wispy clouds float across the background sky. Cool canopy shade meets dazzling sunlit sand as white canvas corners ripple in a slightly elevated wide shot.",
-    "nsfwTokens": [
-      "highleg swimsuit",
-      "bare legs",
-      "bare shoulders"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.15,

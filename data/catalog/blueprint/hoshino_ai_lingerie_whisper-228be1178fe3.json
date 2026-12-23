@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshino_ai_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3273,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hoshino_ai_lingerie_whisper",
     "characterId": "hoshino_ai",
@@ -16,7 +16,7 @@
     "lighting": "化妆镜环形暖白灯泡的聚光，在闪耀紫粉亮片真丝吊带裙上激荡出如舞台聚光灯般的璀璨星光",
     "camera": "竖构图平视略偏侧方近景抓拍，浅景深虚化暖光灯泡与桌面器物",
     "mood": "究极谎言、绝对魅力、令人沉沦的偶像魔力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

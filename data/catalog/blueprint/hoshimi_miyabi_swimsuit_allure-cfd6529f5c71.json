@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshimi_miyabi_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3193,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hoshimi_miyabi_swimsuit_allure",
     "characterId": "hoshimi_miyabi",
@@ -16,7 +16,7 @@
     "lighting": "初升冷白朝阳从海平面地平线平射而来，在倒映着天空的水面镜面上拉出极长而凌厉的幽深影子",
     "camera": "wide cinematic low coastal angle emphasizing the sweeping mirror-wet sand and frozen wave crest",
     "mood": "极度专注、宗师般的超脱冷冽与内敛深邃的心绪",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

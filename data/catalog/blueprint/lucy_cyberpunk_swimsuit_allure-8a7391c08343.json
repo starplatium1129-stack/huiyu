@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lucy_cyberpunk_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3195,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "lucy_cyberpunk_swimsuit_allure",
     "characterId": "lucy_cyberpunk",
@@ -16,7 +16,7 @@
     "lighting": "水下青蓝霓虹光管照亮池底，天际线五彩斑斓的赛博全息投影与巨幅广告荧光在潮湿肌肤上折射冷艳光晕",
     "camera": "breathtaking wide nocturnal rooftop panorama spanning glowing skyline fog and infinity glass",
     "mood": "冷艳疏离、孤寂向往与短暂卸防的平静",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

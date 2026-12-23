@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "kyouyama_kazusa_classroom_dessert",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 869,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "优雅坐在木桌边缘轻舀小盘里的奶油蛋糕，微红着脸把目光轻柔移向洒满晚霞的窗外",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
     "camera": "午后斜侧竖屏抓拍，越过木桌呈现草莓奶油蛋糕与晚霞光线",
-    "category": "成人私密",
+    "category": "日常生活",
     "characterId": "kyouyama_kazusa",
     "coverageTags": [
       "special_nsfw"

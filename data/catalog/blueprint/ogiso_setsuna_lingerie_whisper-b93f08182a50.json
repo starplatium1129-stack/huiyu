@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3489,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ogiso_setsuna_lingerie_whisper",
     "characterId": "ogiso_setsuna",
@@ -16,7 +16,7 @@
     "lighting": "窗外白雪反射的清冷微光与室内走廊投进的微暖泛光交织，形成透明冷艳的空气感",
     "camera": "竖屏居中低光抒情抓拍，雪夜蓝光衬托木吉他温润琥珀色",
     "mood": "经典白学冬日恋曲的深情与哀愁，纯粹至极的依恋",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She sits gracefully on a piano bench cradling a warm wooden acoustic guitar softly against herself, head bowed gently as slender fingers pluck muted chords with tender affection in her lowered gaze. High overhead, tall frost-rimmed classroom windows reveal silent falling snowflakes glowing softly against deep cobalt winter darkness. Dark acoustic paneling and shadowed upright piano edges enclose the hushed musical corner quietly. Below, neat stacks of unfinished staff paper rest peacefully beside the gleaming spruce guitar soundboard. Intimate warm classroom glow contrasts poignantly with crisp snowy blue night outside in a lyrical vertical perspective with shallow depth of field.",
     "animaCaption": "She sits quietly on a wooden bench inside a snowy music classroom at night, holding a smooth acoustic guitar tenderly while lowering her gaze softly to pluck gentle strings. Tall frost-touched glass windows fill the upper space with drifting winter snow against deep midnight blue. Stacked music staff sheets and gleaming spruce wood anchor the lower margin cleanly. Warm golden room light balances cold winter blues inside the quiet snowy classroom in a poignant vertical portrait with gentle blurred background.",
-    "nsfwTokens": [
-      "white knit slip dress",
-      "long nightgown",
-      "spaghetti straps",
-      "pom-pom ribbon bow",
-      "ribbed knit",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a pure snow-white fine-knit ankle-length slip dress tied with a soft white pom-pom ribbon bow at the neckline.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

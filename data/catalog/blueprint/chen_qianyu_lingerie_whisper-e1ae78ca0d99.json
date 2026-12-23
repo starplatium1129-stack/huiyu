@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "chen_qianyu_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3404,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "chen_qianyu_lingerie_whisper",
     "characterId": "chen_qianyu",
@@ -16,7 +16,7 @@
     "lighting": "基地通风窗透射入的一束清冽晨光，在金属刀鞘与黑色修身莫代尔背心上切出利落反光",
     "camera": "竖构图侧面微俯，突出木刀架与练功软垫的晨光纵深",
     "mood": "严苛自律、清爽利落、武者内心的沉静自持",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",

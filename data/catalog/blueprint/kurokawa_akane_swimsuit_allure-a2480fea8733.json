@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3274,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kurokawa_akane_swimsuit_allure",
     "characterId": "kurokawa_akane",
@@ -16,7 +16,7 @@
     "lighting": "天空与地面水镜融为一体的梦幻粉紫与深金晚霞，在身姿周围形成如油画般无边界的空灵光环",
     "camera": "wide serene reflection composition stretching toward glowing pastel twilight",
     "mood": "入戏极深的敏锐沉浸、深情专注与令人惊叹的天才感知力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

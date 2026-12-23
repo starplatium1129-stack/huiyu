@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mitsukasa_ayase_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3500,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "mitsukasa_ayase_swimsuit_allure",
     "characterId": "mitsukasa_ayase",
@@ -16,7 +16,7 @@
     "lighting": "下午两点的热烈夏阳洒在浅粉浮排上，水面折射出粉晶般粼粼波纹，光线柔和清透",
     "camera": "high-angle sunlit coastal framing across crystal-clear shallow turquoise water",
     "mood": "可人娇羞、偶像包袱与暗自慌张的真实反差",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

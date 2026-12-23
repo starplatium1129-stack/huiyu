@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "viper_nikke_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3449,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "viper_nikke_swimsuit_allure",
     "characterId": "viper_nikke",
@@ -16,7 +16,7 @@
     "lighting": "吧台粉紫霓虹与水底射灯交相辉映，肌肤泛着晶莹光泽",
     "camera": "低机位宽幅横构图，水面霓虹倒影晃动，暖桃粉与冷青水色对比",
     "mood": "极致魅惑、撩人危险、甜蜜陷阱",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

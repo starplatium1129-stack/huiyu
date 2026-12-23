@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kafka_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3285,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kafka_swimsuit_allure",
     "characterId": "kafka",
@@ -16,7 +16,7 @@
     "lighting": "浓烈橘红与紫罗兰交织的落日余晖洒满木质栈台与酒液，海面波光映出迷离暖金倒影。",
     "camera": "略低广角斜侧视角，突出悬崖高差、开阔海平线与她从容慵懒的气场。",
     "mood": "优雅神秘、日落微醺、海风晚霞、奢华松弛",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

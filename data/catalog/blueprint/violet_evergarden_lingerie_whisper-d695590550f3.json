@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "violet_evergarden_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3525,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "violet_evergarden_lingerie_whisper",
     "characterId": "violet_evergarden",
@@ -16,7 +16,7 @@
     "lighting": "暖黄煤油风桌灯柔和照亮纸面与木纹，斜窗外洒入幽蓝月光",
     "camera": "竖构图略高斜侧近景，典雅浅景深烘托复古木质阁楼书房氛围",
     "mood": "纯净、温柔、怀旧、宁静",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -74,15 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She sits upright upon a round wooden stool before the vintage desk inside the quiet attic study, resting her fingertips gently along a freshly typed parchment letter sheet while gazing softly downward beside a small glass vase of lavender blossoms. Overhead, slanted dark timber roof beams frame a tall peaked dormer window revealing tranquil silver twilight clouds drifting over slate rooftops. Along the flanks, an antique black mechanical typewriter gleams faintly under warm brass desk lamp rays glowing warmly over aged dark walnut wood. Across the lower corners, delicate lavender flower petals rest quietly beside the dark wood desk trim above warm aged floorboards. Warm amber lamp glow contrasts gracefully with cool evening skylight through the attic dormer, captured from a slightly elevated vertical candid angle with shallow depth of field.",
     "animaCaption": "Seated gracefully before an antique desk inside a vintage attic study at dusk, she touches a freshly typed parchment letter gently while looking down beside a vase of lavender. Slanted dark timber rafters frame a peaked dormer window glowing softly twilight blue overhead. Lower corners reveal an antique typewriter edge opposite dark wooden floorboards below. Warm amber lamp light balances cool dusk shadows in a slightly elevated vertical candid shot with soft bokeh and shallow depth of field.",
-    "nsfwTokens": [
-      "white nightgown",
-      "ivory dress",
-      "lace trim",
-      "green ribbon",
-      "spaghetti straps",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a floor-length Victorian ivory slip gown edged with delicate lace and a small forest-green velvet ribbon bow at the bust.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

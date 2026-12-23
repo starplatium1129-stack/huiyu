@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "mikasa_ackerman_r18_snow_blanket",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 991,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "静坐温水池边平整岩石上，目光低垂看着水面飘散的热雾与浮冰。",
-    "adult": true,
-    "animaStyleHint": "r18_elegant_boudoir",
+    "adult": false,
+    "animaStyleHint": "",
     "camera": "竖屏微俯斜角抓拍，远山雪林与蒸汽形成层次分明的景深",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "mikasa_ackerman",
     "coverageTags": [
       "intimate"

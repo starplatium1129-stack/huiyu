@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "katou_megumi_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3312,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "katou_megumi_swimsuit_allure",
     "characterId": "katou_megumi",
@@ -16,7 +16,7 @@
     "lighting": "午后树冠将强光滤成柔软碎金，淡蓝绣球花与远海反光带来清爽气息。",
     "camera": "略偏侧面的自然平视微斜构图，保留长椅另一侧的呼吸留白。",
     "mood": "淡然、治愈、如海边午后一阵轻柔的凉风。",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

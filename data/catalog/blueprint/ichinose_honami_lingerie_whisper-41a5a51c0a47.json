@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ichinose_honami_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3390,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ichinose_honami_lingerie_whisper",
     "characterId": "ichinose_honami",
@@ -16,7 +16,7 @@
     "lighting": "客厅茶几上的香薰蜡烛散发出柔和淡雅的柑橘香与温暖光晕，照亮治愈温润的面容",
     "camera": "竖构图侧面平拍，柔和台灯自上方洒下暖晕，浅景深虚化整洁客厅背景。",
     "mood": "温婉包容、春风化雨、无私倾听的治愈圣光",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

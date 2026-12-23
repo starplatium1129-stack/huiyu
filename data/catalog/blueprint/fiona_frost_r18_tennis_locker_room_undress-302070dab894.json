@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_r18_tennis_locker_room_undress",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 825,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "fiona_frost_r18_tennis_locker_room_undress",
     "characterId": "fiona_frost",
     "title": "菲奥娜 · 深夜球馆长凳的赛后余温",
     "description": "深夜闭馆后的网球场更衣间安静昏暗，她坐在长凳上放松歇息，单手轻搭球拍手柄，目光安静落在微凉的地面瓷砖上。",
     "outfitId": "tennis_sportswear",
-    "category": "成人",
+    "category": "私密温存",
     "location": "深夜昏暗的网球馆更衣休息间",
     "action": "坐在木质换衣长凳上放松双肩，一手轻搭网球拍手柄，垂眸注视脚边运动水壶。",
     "timeOfDay": "深夜",
@@ -68,10 +68,10 @@
     "nsfwTokens": [],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "coverageTags": [
       "intimate"
     ],

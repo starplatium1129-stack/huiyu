@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "illyasviel_von_einzbern_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3224,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "illyasviel_von_einzbern_swimsuit_allure",
     "characterId": "illyasviel_von_einzbern",
@@ -16,7 +16,7 @@
     "lighting": "明媚的午后海滨阳光从斜上方倾泻，白沙与清澈碧蓝浅浪反射出耀眼而柔和的高光。",
     "camera": "低机位斜侧广角抓拍，将精致沙雕城堡、碧蓝内湾与晴朗云海完整纳入画面。",
     "mood": "明快、灿烂、成就感、盛夏海风",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -67,15 +67,8 @@
     "negativeTokens": [],
     "promptProse": "She kneels cheerfully on fine white coral sand beside an elaborate multi-tiered sandcastle, resting her sand-dusted palms gently near the outer moat while turning her bright gaze toward the sunlit spires. A small plastic bucket, a wooden carving spatula, and tiny spiral seashells rest along the foreground beach. Lively coastal details include damp handprints pressed into the sand, glistening tide foam creeping near the castle base, and scattered bits of bleached driftwood. To the left translucent turquoise shallows lap calmly, to the right a striped beach umbrella casts crisp shade, and distant rocky headlands meet puffy cumulus clouds in the background. Radiant afternoon sun sparkles across gentle ripples as sea breeze lifts fine sand grains, framed from a candid low beach angle.",
     "animaCaption": "She kneels cheerfully on white coral sand beside a detailed sandcastle, sand-dusted hands near the moat while smiling at the sunlit spires. A small plastic bucket, wooden spatula, and spiral seashells dot the foreground. Damp handprints, gentle white foam, and bleached driftwood scatter across the sand. Turquoise shallows lap on the left, a striped beach umbrella shades the right, and coastal headlands sit beneath clouds behind. Bright afternoon sun sparkles on calm ripples in a candid low angle.",
-    "nsfwTokens": [
-      "white swimsuit",
-      "swimdress",
-      "purple trim",
-      "ruffles",
-      "pleated skirt",
-      "sheer capelet"
-    ],
-    "nsfwProse": "She wears a snow-white and royal-violet ruffled swimdress accented with snowflake embroidery, ribbon bows, and a breezy sheer lilac chiffon beach capelet.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.2,

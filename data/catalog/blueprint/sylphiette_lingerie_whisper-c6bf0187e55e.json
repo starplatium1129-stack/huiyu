@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3252,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sylphiette_lingerie_whisper",
     "characterId": "sylphiette",
@@ -16,7 +16,7 @@
     "lighting": "柔和午后阳光透过嫩绿叶隙洒进温暖木质房间",
     "camera": "竖屏略高斜侧抓拍，温柔治愈浅景深突出浅绿窗帘与林间溪光。",
     "mood": "柔顺幸福、宛如林间童话般的静谧午后",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -75,16 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She sits relaxed near the wooden headboard resting one palm softly against a sheer sage-green curtain, turning her gentle face sideways toward sunlit woodland trees swaying above a clear forest stream. High above, pale timber window casings frame bright dappled greenery glowing softly beneath crisp spring daylight. Along the lower left corner, folded warm ivory cotton bedding catches gentle breezy sunlight beside soft linen creases. At the lower right margin, a smooth carved oak bedside table holds a plain glass jar filled with fresh wildflowers. Fresh cool woodland green balances warm golden interior timber in a vertical candid angle with tender shallow depth of field.",
     "animaCaption": "Seated calmly near the smooth timber bedhead, she brushes a sheer green curtain gently while looking out toward swaying forest trees. Bright natural daylight pours cleanly through pale window frames surrounded by dappled leaves above. Soft cream cotton bedding gathers light golden shadows across the lower left corner. A clear glass jar of fresh woodland flowers sits quietly on the right bedside ledge. Breezy sage greens harmonize softly with cozy wooden warmth in a tranquil vertical shot.",
-    "nsfwTokens": [
-      "green camisole",
-      "chiffon dress",
-      "see-through",
-      "white lace",
-      "spaghetti straps",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a delicate pale-mint sheer double-chiffon camisole slip with thin double straps, white clover lace applique at the bust, and a scalloped short hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

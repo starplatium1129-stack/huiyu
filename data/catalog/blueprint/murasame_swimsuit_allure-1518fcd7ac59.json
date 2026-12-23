@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3293,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "murasame_swimsuit_allure",
     "characterId": "murasame",
@@ -16,7 +16,7 @@
     "lighting": "穿透翠绿林荫的斑驳朝阳洒在红桥漆面与清冽溪流上，水光潋滟跳跃",
     "camera": "略低斜角广角取景，贴近水面捕捉飞溅水花与朱红拱桥的林间纵深",
     "mood": "清凉、活泼、充满盛夏山林朝露气息的治愈画卷",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -71,16 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She sits happily along the weathered edge of a vermilion wooden footbridge, pressing both hands lightly onto the planks while looking down at ripples splashing gently around her feet. Crystal-clear mountain water rushes over smooth mossy river stones in the foreground beneath dangling bamboo leaves and a floating cedar twig. A folded linen cloth rests safely behind her on the dry red railing beside a bamboo water flask and two fallen camellia petals clinging to the damp timber. To the left lush emerald cedar trunks climb a misty sunlit hillside, on the right ancient moss-covered stone lanterns stand quietly beside the bank, and the winding brook vanishes under sunlit foliage in the background. Warm dappled morning sunlight contrasts with cool teal stream shadows as sparkling water droplets hang in midair, captured in a low-angle candid wide shot with crisp depth of field.",
     "animaCaption": "She sits on the edge of a vermilion bridge, bracing her hands while looking down at clear water splashing near her feet. Mountain stream water flows over mossy stones below bamboo leaves and a floating cedar twig. A folded linen cloth, a bamboo flask, and fallen camellia petals rest cleanly beside her. Cedar trees rise on the left slope, mossy stone lanterns stand on the right, and sunlit foliage frames the brook behind. Dappled morning rays meet cool teal shadows as droplets jump upward, framed in a low-angle wide shot.",
-    "nsfwTokens": [
-      "white and red swimdress",
-      "one-piece swimsuit",
-      "shrine maiden swimsuit",
-      "rope waist tie",
-      "frilled shoulders",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a crisp snow-white and crimson shrine-maiden swimdress detailed with sheer shoulder frills, miniature rope waist cords, and tiny white paper tassels.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.22,

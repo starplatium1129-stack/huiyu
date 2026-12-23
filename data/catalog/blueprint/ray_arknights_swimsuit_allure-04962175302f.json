@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ray_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3127,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ray_arknights_swimsuit_allure",
     "characterId": "ray_arknights",
@@ -16,7 +16,7 @@
     "lighting": "晨曦穿透红树林湿润浓雾，一道道笔直的丁达尔光柱直插浅水，泥沼与树根在逆光中呈现深沉剪影",
     "camera": "竖构图低角度微仰侧拍，清冽晨雾蓝绿与破晓金光相映，浅景深",
     "mood": "沉稳机警、荒野猎人的敏锐与毫无杂念的专注",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -75,16 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She crouches balanced solidly atop a gnarled arching root above calm shallow water, bracing one steady hand downward on damp bark while lifting her other palm gently near her brow to scan far sideways across the bay. High overhead, interlocking mangrove branches filter soft white morning mist catching the very first glint of pale sunrise. Along the right side rises a mossy leaning trunk anchored into wet root clusters rippling gently inside the tide. Across the lower edge, glassy greenish-grey shallow water reflects delicate drifting fog beside calm concentric rings. Warm pale dawn streaks balance cool misty forest greens in a crisp candid vertical frame with shallow depth of field.",
     "animaCaption": "A young woman crouches balanced atop damp mangrove roots over calm shallow water at dawn, steadying one palm against rough bark while shading her brow to gaze off across the misty bay. Overhead, thick green mangrove leaves filter pale morning fog glow. Along the right side rise arching mossy trunks rooted into gentle rippling water. Soft dawn light balances cool misty shadows over reflective tidewater in an atmospheric candid vertical frame with shallow depth of field.",
-    "nsfwTokens": [
-      "khaki bikini",
-      "camouflage swimwear",
-      "sports bikini",
-      "tactical straps",
-      "wristband",
-      "bare midriff",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a desert-khaki and muted brush-camo neoprene sports bikini with reinforced tactical straps and a wrist rangefinder strap.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.19,
       0.06,

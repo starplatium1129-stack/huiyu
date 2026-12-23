@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakaki_yumiko_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3374,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sakaki_yumiko_lingerie_whisper",
     "characterId": "sakaki_yumiko",
@@ -16,7 +16,7 @@
     "lighting": "黄铜落地阅读灯洒出偏暖聚光，四周红木书架与厚重窗帘沉入克制的深棕暗影",
     "camera": "略高角度的四分之三斜侧广角抓拍，前景精装书盒与深色地毯建立沉稳层次",
     "mood": "冷冽、克制、安静而锋利的高雅午夜氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -70,17 +70,8 @@
     "negativeTokens": [],
     "promptProse": "She leans back into a tall tufted leather armchair, casually rolling a closed silver pocket cutter between her fingers while glancing sideways toward an open hardcover novel on the nearby side table. On the polished mahogany table sit a porcelain espresso cup, a crystal glass with melting ice, and a sleek brass bookmark resting across the crisp pages. Refined clutter collects around the base: neatly stacked collector box sets of novels, a rolled architectural magazine, and a small velvet-lined pen tray. To the left, floor-to-ceiling mahogany bookshelves cast deep shadows across a plush patterned rug, while on the right tall pleated drapes frame city night glints in the background. Focused warm floor-lamp light contrasts sharply with cool shadowed wood paneling as subtle reflections glint off the metal cutter, shot from a slightly elevated three-quarter candid wide angle with soft depth of field.",
     "animaCaption": "She leans into a tall tufted leather armchair, rolling a closed silver pocket cutter while looking sideways at an open novel. A mahogany side table holds an espresso cup, a glass with ice, and a brass bookmark. Stacked collector book boxes, a rolled magazine, and a small pen tray gather nearby. Floor-to-ceiling mahogany bookshelves line the left wall, while tall pleated drapes frame distant city lights on the right background. Warm focused lamplight cuts across deep shadows with metallic glints on the cutter, seen in a slightly elevated three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "lingerie",
-      "purple camisole",
-      "velvet",
-      "black lace",
-      "sheer",
-      "cleavage",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a deep royal-purple velvet camisole slip inset with a sheer black spiderweb lace chest panel and delicate gold clasps.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.1,

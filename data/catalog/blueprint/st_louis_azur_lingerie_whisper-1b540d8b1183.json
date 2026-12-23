@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "st_louis_azur_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3448,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "st_louis_azur_lingerie_whisper",
     "characterId": "st_louis_azur",
@@ -16,7 +16,7 @@
     "lighting": "暖色路灯与仪表盘微光映照出夜海冷蓝背景",
     "camera": "竖屏微高斜侧抓拍，人物居左倚车，右侧港口灯火散景层次分明",
     "mood": "慵懒优雅、微风拂面的私密夜游氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -70,16 +70,8 @@
     "negativeTokens": [],
     "promptProse": "She leans effortlessly back against the plush leather seat of a parked convertible sports car, resting one forearm casually across the sleek car door while gazing smoothly aside toward shimmering harbor lights twinkling across calm night waves. High above, deep navy coastal skies open broadly over softly drifting clouds kissed by faint urban glow along the distant headland. Along the right side, glowing distant port cranes and bridge lights dissolve beautifully into creamy golden bokeh shimmering over dark ocean water. Down beneath the curved door frame, smooth dark overlook asphalt catches faint warm reflections from the glowing rear taillights. Warm dashboard amber glow contrasts cool breezy ocean night blues in an alluring vertical candid perspective framed with velvety shallow depth of field.",
     "animaCaption": "She lounges comfortably inside a sleek parked convertible overlooking a night harbor, draping one arm across the smooth door rim while peering calmly sideways toward twinkling coastal city lights. Deep midnight skies rise cleanly overhead above hazy distant headland silhouettes. To the right blur warm glowing harbor lights mirrored over dark calm water above glossy coastal asphalt. Warm car tail-light accents contrast cool sea-breeze blues in a glamorous vertical candid scene with rich shallow depth of field.",
-    "nsfwTokens": [
-      "blue nightgown",
-      "silk slip dress",
-      "deep v-neck",
-      "sheer panels",
-      "cleavage",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears an ice-blue watered-silk slip gown with a deep plunging V-neckline and sheer gossamer side panels clinging smoothly to her curves.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

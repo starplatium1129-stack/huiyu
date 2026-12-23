@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lappland_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3192,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "lappland_arknights_lingerie_whisper",
     "characterId": "lappland_arknights",
@@ -16,7 +16,7 @@
     "lighting": "远处猩红霓虹街灯倒映湿滑地面，与冷青夜空形成浓郁黑帮电影反差",
     "camera": "略高角度三分之二侧面竖屏抓拍，冷冽电影感浅景深",
     "mood": "冷峻不羁、雨夜霓虹、暗涌张力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -77,17 +77,8 @@
     ],
     "promptProse": "She perches atop a damp concrete parapet with one knee drawn close, spinning a compact metal blade casually between her fingertips while casting a sharp sideways glance into rainy mist off-camera. Overhead broods a heavy slate-grey storm sky glowing dimly with distant sodium-amber city haze along low clouds. Along the left side rise silhouetted brick chimneys and old iron water towers disappearing into cool falling drizzle. Beneath her glisten slick wet rooftop concrete slabs mirroring inverted neon-amber reflections in shallow rainwater puddles. Stark cold storm blue meets distant warm streetlamp amber in a vertical candid angle using shallow depth of field.",
     "animaCaption": "Perched nonchalantly on a rain-slicked concrete rooftop wall with one knee raised, she twirls a small steel blade between her fingers while gazing sideways across the misty skyline. Heavy storm clouds glow dimly overhead above weathered brick chimneys fading into cool falling drizzle. Wet concrete rooftop slabs fill the lower foreground with shimmering amber puddle reflections. Chilly rain-drenched blues contrast sharply with distant warm city lights in a vertical candid view with moody shallow depth of field.",
-    "nsfwTokens": [
-      "black dress",
-      "slip dress",
-      "silk",
-      "asymmetrical clothes",
-      "bare shoulders",
-      "side slit",
-      "belt",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a charcoal-black asymmetrical single-strap raw-edge silk slip dress cinched with a narrow black leather belt and high sheer side slits over her bare shoulders and legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

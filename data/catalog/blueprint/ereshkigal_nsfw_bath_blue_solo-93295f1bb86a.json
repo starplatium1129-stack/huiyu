@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "ereshkigal_nsfw_bath_blue_solo",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 274,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ereshkigal_nsfw_bath_blue_solo",
     "title": "埃列什基伽勒 · 冥界魂泉的幽蓝静坐",
-    "category": "单人成人",
+    "category": "私密温存",
     "characterId": "ereshkigal_fate",
     "description": "幽邃宁静的冥界魂泉池畔，清澈的幽蓝泉水倒映着漂浮的点点灵魂微光。她屈膝安静坐在微湿的深色池边石台上，双手轻抱双膝，双颊泛起淡粉，目光略带羞赧地垂向水面上荡开的细碎涟漪。",
     "location": "幽蓝荧光流转的冥界魂泉池畔",
@@ -67,7 +67,7 @@
       "female masturbation"
     ],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
@@ -75,16 +75,7 @@
     "coverageTags": [
       "iconic"
     ],
-    "nsfwTokens": [
-      "crimson lace slip",
-      "spaghetti straps",
-      "sheer fabric",
-      "plunging neckline",
-      "cleavage",
-      "bare shoulders",
-      "bare thighs",
-      "wet skin"
-    ],
+    "nsfwTokens": [],
     "animaCaption": "She sits gently perched upon a smooth wet stone step, hugging her folded knees lightly while gazing calmly downward into luminous dark spring water. Above her rise soaring shadowy rock vaults dotted with faint shimmering mineral light. Along the left side looms an obsidian column lit by soft cyan reflections above a glowing carved stone brazier. Concentric blue ripples spread across the calm bottom surface. Cool cyan bioluminescence meets faint warm ember glow in a vertical candid angle with shallow depth of field.",
     "adultArtistHint": "",
     "mossCharacterBox": [

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3411,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "aozaki_aoko_lingerie_whisper",
     "characterId": "aozaki_aoko",
@@ -16,7 +16,7 @@
     "lighting": "清亮斜射的清晨天窗日光洒在旧木地板纹理上，角落保留温和暗部",
     "camera": "竖构图平视略俯的阁楼晨景取景，利用斜顶梁柱与地板木纹制造纵深，浅景深",
     "mood": "爽朗、自在、充满朝气的清晨松弛感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -76,16 +76,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged upon warm sunlit floorboards, raising both arms high overhead in a crisp morning stretch while turning her bright relaxed gaze sideways toward the low dormer window. Above her, sloped timber rafters angle sharply toward a compact attic window flooding clear daylight across dusty beams. Simple whitewashed knee walls and exposed wooden posts flank both vertical edges with rustic unhurried charm. Along the bottom foreground, worn pine floorboards catch neat bright rectangles of sunlight beside a tidy vintage cardboard storage box. Fresh golden daylight balances cool timber shadows tucked under the eaves in a breezy vertical candid angle with shallow depth of field.",
     "animaCaption": "Seated cross-legged on sunlit old wooden floorboards in a rustic attic room, she reaches both arms high for a refreshing morning stretch. Her head turns casually off-camera toward cheerful daylight streaming through a low sloped dormer window. Above angle dark exposed rafters across a whitewashed ceiling sloping cleanly toward the bright window opening. Below shine warm worn pine floorboards beside a neat cardboard storage box resting against the knee wall. Crisp morning sun contrasts gently with cool rafter shadows in a candid vertical frame with shallow focus.",
-    "nsfwTokens": [
-      "navy tank top",
-      "racerback crop top",
-      "grey shorts",
-      "boxer shorts",
-      "bare midriff",
-      "toned abs",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a deep navy ribbed cotton racerback crop tank revealing her toned midriff paired with loose heather-grey jersey sleep boxers.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

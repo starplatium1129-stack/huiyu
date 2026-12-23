@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_r18_desk_night",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 534,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "斜坐在宽大红木办公桌一角，一手稳按摊开的厚重研究卷宗，另一手轻托下颌冷静偏首沉思",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@anmi",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "camera": "平视偏侧宽画幅取景，灯影层次虚化，浅景深",
-    "category": "成人",
+    "category": "日常生活",
     "characterId": "kaltsit_arknights",
     "coverageTags": [
       "special_nsfw"
@@ -26,16 +26,8 @@
       "nude",
       "topless"
     ],
-    "nsfwProse": "She wears a loosened black velvet evening gown with a plunging open back and high hip slit, paired with sheer black thighhighs over her crossed legs.",
-    "nsfwTokens": [
-      "black dress",
-      "evening gown",
-      "open back",
-      "high slit",
-      "cleavage",
-      "black thighhighs",
-      "sheer legwear"
-    ],
+    "nsfwProse": "",
+    "nsfwTokens": [],
     "outfitId": "evening_gown",
     "promptProse": "She sits composed on the polished corner of a wide mahogany desk, holding one palm calmly over an open archival binder while propping her chin thoughtfully upon her opposite hand. Stacked diagnostic folders, sleek glass sample vials, and a brushed steel gooseneck lamp crowd the quiet workspace. Minimalist concrete pillars and floor-to-ceiling archive cabinets recede smoothly across the dim corridor glass. Through horizontal storm shutters behind her, cool icy city floodlights sweep silently across distant industrial towers. Focused warm desk light contrasts sharply against sterile slate-blue night shadows in a candid wide horizontal view with shallow depth of field.",
     "promptTokens": [

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irisu_makina_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3375,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "irisu_makina_lingerie_whisper",
     "characterId": "irisu_makina",
@@ -16,7 +16,7 @@
     "lighting": "美滨学园海风吹动窗帘透进的月光，与室内鹅黄色小夜灯，照耀在宽大白衬衫下纤细幼态的身躯上",
     "camera": "竖构图侧面微仰抓拍视角，上方囊括双层木梯顶部结构，下方呈现柔软沙发坐垫与地毯",
     "mood": "天真依赖、娇憨可爱、毫无防备的亲情依恋",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

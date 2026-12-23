@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_r18_quarters_flame",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 732,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "安静坐在简约舱室软垫床沿，单手稳撑身侧金属床架，另一手掌心跃动微弱琥珀色火光，微红脸颊凝望指间火星",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@anmi",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "camera": "舱室斜侧竖屏抓拍，指间暖橙微光与舷窗星辉纵向交错",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "laevatain_arknights",
     "coverageTags": [
       "special_nsfw"
@@ -26,16 +26,8 @@
       "nude",
       "topless"
     ],
-    "nsfwProse": "She wears only a minimal lightweight bandeau wrap across her chest and matching briefs, leaving her heated shoulders, midriff, and bare legs exposed on the bed edge.",
-    "nsfwTokens": [
-      "bandeau",
-      "bare shoulders",
-      "collarbone",
-      "midriff",
-      "cleavage",
-      "bare legs",
-      "panties"
-    ],
+    "nsfwProse": "",
+    "nsfwTokens": [],
     "outfitId": "light_bandeau",
     "promptProse": "She sits calmly at the edge of a compact padded bunk, bracing one palm against the metal rail while cradling a tiny flickering amber spark in her other hand as she gazes gently at it off-camera. Overhead spans brushed gunmetal ship paneling accented by a dim narrow warm wall sconce glowing softly. Along the right flank opens a rounded spacecraft porthole showing crisp deep indigo starlight across distant cosmos. Beneath her fold crisp charcoal utility sheets draped cleanly across a dark riveted cabin floor mat. Warm amber flame glow counters cool cosmic indigo light in a vertical candid angle with shallow depth of field.",
     "promptTokens": [

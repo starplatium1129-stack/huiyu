@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3279,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "gotoh_hitori_swimsuit_allure",
     "characterId": "gotoh_hitori",
@@ -16,7 +16,7 @@
     "lighting": "外面是刺眼眩晕、人群欢腾的白炽烈日，木塔底下是阴暗冰冷、与世隔绝的绝对死角阴影",
     "camera": "contrasting low-angle framing shooting from bright sunlit sand directly into the cool blue shadow beneath the wooden tower",
     "mood": "社恐狂暴化、临界崩溃融化与拼尽全力的卑微求生",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

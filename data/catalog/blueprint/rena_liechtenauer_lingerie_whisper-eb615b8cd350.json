@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3499,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rena_liechtenauer_lingerie_whisper",
     "characterId": "rena_liechtenauer",
@@ -16,7 +16,7 @@
     "lighting": "清冷的银白月光从海面洒入窗台，与室内角落暖黄台灯形成温柔的冷暖明暗对比",
     "camera": "略高角度的四分之三斜侧广角抓拍，浅景深自然虚化窗外海平线与前景桌面",
     "mood": "自在、宁静、微凉海风与深夜余韵",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,16 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She sits sideways on the wide wooden windowsill with one hand resting lightly against the weathered frame, looking out toward the moonlit night sea in quiet off-camera reflection. On the interior ledge beside her sit a cool glass of water, a folded linen cloth, and a small brass desk lamp glowing softly. Nearby everyday clutter includes coiled charging cables, a scuffed training notebook left open, and a pair of ceramic mugs near the edge of a low desk. To the left, sheer pale curtains billow inward with the sea breeze, while the dark windowpanes open right toward the shimmering silver horizon and a distant lighthouse blinking faintly in the background. Cool silver moonlight contrasts sharply with the warm amber interior glow as curtains sway in passing air, captured from a slightly elevated three-quarter view in a candid wide shot with natural depth of field.",
     "animaCaption": "She sits sideways on a wide wooden windowsill, one hand steadying the painted frame while looking out over the dark moonlit ocean. Beside her rest a glass of water, a folded linen cloth, and a small warm lamp. A cluttered low desk holds an open notebook, coiled cables, and two ceramic mugs. Billowing sheer curtains frame the left side, while open glass panels reveal silver ripples and a distant lighthouse along the background horizon. Cool moonlight meets warm amber glow as the curtains drift, seen in a slightly elevated three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "blue mesh camisole",
-      "racerback tank top",
-      "white trim",
-      "striped boyshorts",
-      "athletic sleepwear",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a sky-blue and white breathable sports-mesh racerback camisole paired with sporty side-striped sleep boyshorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.1,

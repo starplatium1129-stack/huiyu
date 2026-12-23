@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "kotegawa_r18_bedroom_solo_fingering_tsundere",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1266,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "安静地跪坐在床褥边缘，双手合拢轻按一本合上的笔记本，偏头望向紧闭的窗帘缝隙。",
-    "adult": true,
+    "adult": false,
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "斜侧四分之三竖屏构图，突出安详内敛的室内层次。",
-    "category": "私密探索",
+    "category": "私密温存",
     "characterId": "kotegawa_yui",
     "coverageTags": [
       "solo_nsfw"
     ],
     "description": "深夜微暗的卧房内，她端坐在软垫床沿轻握折角笔记本，微垂视线避开亮起的台灯。",
     "id": "kotegawa_r18_bedroom_solo_fingering_tsundere",
-    "kreaStyleHint": "r18_sensual_cg",
+    "kreaStyleHint": "",
     "lighting": "书桌台灯投下柔和暖黄光晕，窗帘边缘漏入微弱蓝灰夜色",
     "location": "私密卧房床褥边缘与木质书桌旁",
     "mood": "含蓄沉静、轻微局促",

@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_r18_candlelight_bed_creampie",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 31,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hu_tao_r18_candlelight_bed_creampie",
     "title": "胡桃 · 暖烛房中的幽蝶清梦",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "hu_tao",
     "description": "古色古香的卧房内红烛轻摇，她侧蜷在暖色木榻间手捧幽灵木雕，侧眸微笑着凝望跳动的烛焰。",
     "location": "暖红烛光下的古风卧室木榻",
@@ -68,20 +68,12 @@
       "female masturbation"
     ],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
-    "nsfwTokens": [
-      "unbuttoned black shirt",
-      "off shoulder",
-      "red lace bra",
-      "red string panties",
-      "cleavage",
-      "bare shoulders",
-      "bare thighs"
-    ],
-    "nsfwProse": "She wears an unbuttoned oversized black shirt slipped off one shoulder to reveal a red lace bra, matching red string panties, and bare thighs.",
+    "animaStyleHint": "",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "adultArtistHint": null,
     "outfitId": "black_shirt_red_underwear",
     "coverageTags": [

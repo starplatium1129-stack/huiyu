@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoshimi_miyabi_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3194,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hoshimi_miyabi_lingerie_whisper",
     "characterId": "hoshimi_miyabi",
@@ -16,7 +16,7 @@
     "lighting": "道场外新艾利都空洞结界折射出的淡紫荧光与室内极简和风地灯交融，冷艳出尘",
     "camera": "竖构图平视端正拍摄，上方木梁与素雅纸屏纵向对称，静谧柔光营造禅意氛围。",
     "mood": "空灵孤绝、剑心入定、超脱凡尘的清冷神性",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -73,15 +73,8 @@
     "negativeTokens": [],
     "promptProse": "Sitting upright in composed meditation on the dojo mat, she closes her eyes peacefully with her hands resting steadily near the lacquered sheathed katana laid horizontally across the floor in front of her knees. High above, dark cedar dojo beams stretch symmetrically across the pale ceiling line beneath faint night shadows. Quiet shoji paper panels glow softly behind her, free of distraction to emphasize complete stillness. Along the lower left sits a neatly folded bamboo meditation mat corner, while the lower right displays a small ceramic incense holder sending up a single slender thread of smoke. Warm faint lantern light balances cool moonlight filtering through shoji panels in a vertical candid angle with shallow depth of field.",
     "animaCaption": "She sits upright in calm meditation upon a woven dojo mat, eyes gently closed and hands poised serenely beside a sheathed katana resting horizontally on the floor before her. Overhead, dark cedar beams frame pale ceiling timber in quiet symmetry. Softly diffused shoji screens form an uncluttered nocturnal backdrop. A neat tatami border anchors the lower left, opposite a tiny ceramic incense holder trailing delicate smoke on the lower right. Subtle warm amber meets cool night silver in a vertical candid composition.",
-    "nsfwTokens": [
-      "black dress",
-      "one-shoulder",
-      "asymmetrical clothes",
-      "bare shoulder",
-      "bare legs",
-      "cord"
-    ],
-    "nsfwProse": "She wears a minimalist matte-black bamboo-silk asymmetrical one-shoulder boudoir wrap secured with traditional cords, leaving one shoulder and her long legs cleanly bare.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

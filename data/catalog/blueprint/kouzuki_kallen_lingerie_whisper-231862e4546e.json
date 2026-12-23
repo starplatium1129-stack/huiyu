@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kouzuki_kallen_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3415,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kouzuki_kallen_lingerie_whisper",
     "characterId": "kouzuki_kallen",
@@ -16,7 +16,7 @@
     "lighting": "窗外残留的琥珀晚霞与渐亮的冷蓝霓虹映亮玻璃与室内木地板",
     "camera": "微低斜侧广角构图，前景自然虚化地毯与马克杯",
     "mood": "沉静、略带倔强、苍茫而富有都市电影感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits on the hardwood floor leaning back against a towering floor-to-ceiling apartment window, resting one forearm casually across her raised knee watching the city skyline awaken below. Nearby lie a soft woven rug near her feet, a folded dark linen cloth, and a ceramic mug resting on a wooden coaster. Clutter includes a discarded paperback magazine, a small wireless speaker, and a half-full water bottle. To the left extends an open living room draped in long evening shadows, to the right the panoramic glass stretches wide across glowing amber clouds and distant cyan neon grids, and a sleek low sofa recedes into the background. Fiery sunset embers contrast vividly with cooling twilight blues as subtle reflections shimmer across the floorboards, in a low-angle three-quarter candid wide shot with depth of field.",
     "animaCaption": "She sits on the floor leaning against a tall apartment window, resting one arm on her raised knee and looking out at the city skyline. A woven rug, a folded dark linen cloth, and a ceramic mug sit in the midground. Clutter includes a magazine, a small speaker, and a half-full water bottle. Dim living-room shadows stretch left, glowing sunset clouds and neon fill the right window, and a low sofa sits behind her. Warm dusk light meets cool twilight blue across the wood floor, framed in a low-angle three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "red lingerie",
-      "criss-cross straps",
-      "sheer mesh",
-      "bralette",
-      "boyleg briefs",
-      "midriff",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a deep scarlet silk-and-mesh athletic lingerie set with wide criss-cross waist straps across her toned midriff and fitted boyleg briefs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.14,

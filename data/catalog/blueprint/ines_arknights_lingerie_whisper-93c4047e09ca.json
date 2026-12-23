@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3121,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ines_arknights_lingerie_whisper",
     "characterId": "ines_arknights",
@@ -16,7 +16,7 @@
     "lighting": "窗外微弱月光与桌上单支暗红防风烛光，在哑光黑皮纹弹性背心上切割出冷冽肃杀的硬朗光影",
     "camera": "竖构图略低侧面机位，明暗对比强烈，浅景深虚化百叶窗条纹与地板",
     "mood": "冷酷敏锐、深藏不露、致命信使的刀尖温柔",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She leans back calmly inside a deep dark leather armchair, her right hand resting steadily on a small glass tumbler supported by the broad armrest as she looks sharply sideways toward the slatted shutter light. Across the upper concrete wall, muted ventilation ducts lie faintly illuminated by thin cool ambient bounce. Soft diagonal shadow stripes spill across the distant matte wall from an unseen louvered window panel. On the dark slate floor below, low brass table legs anchor a compact tray resting quietly in cool gloom. Warm narrow desk lamp accent slices through cool steel-blue room shadows in taut vertical framing with shallow depth of field.",
     "animaCaption": "In a dimly lit quiet study room late at night, she relaxes back into a heavy dark leather armchair, resting one hand calmly against a glass tumbler placed on the wide armrest while looking intently toward the side shadows. Overhead, minimalist concrete ceiling ducts fade softly into dusk. Below, a matte black metal tray rests on the dark floor to the left and a compact leather folio lies flat to the right. Focused warm accent light contrasts with cool slate darkness in candid vertical framing with shallow depth of field.",
-    "nsfwTokens": [
-      "black tank top",
-      "leather top",
-      "strappy top",
-      "black micro shorts",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a form-fitting matte-black faux-leather stretch tank top with reinforced straps and low-rise black micro sleep shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

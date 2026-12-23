@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_yotsuba_intimate_spring_dew",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1968,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nakano_yotsuba_intimate_spring_dew",
     "title": "中野四叶 · 清晨竹林露天风吕池畔",
@@ -57,18 +57,11 @@
     "rating": "R15",
     "mature": false,
     "characterId": "nakano_yotsuba",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "white bath towel",
-      "towel around body",
-      "wet skin",
-      "water drop",
-      "bare shoulders",
-      "collarbone"
-    ],
-    "nsfwProse": "She wears a thick white cotton bath towel wrapped securely around her athletic chest with glistening droplets along her bare shoulders.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

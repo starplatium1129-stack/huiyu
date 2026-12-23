@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3201,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ram_swimsuit_allure",
     "characterId": "ram",
@@ -16,7 +16,7 @@
     "lighting": "雕花石柱阻挡了盛夏烈日，柔和的石阶阴影中，泳池反光在粉色短发与精致锁骨上折射出浅浅碧波",
     "camera": "refined poolside veranda framing under breezy cream sun canopy shadows",
     "mood": "骄傲毒舌、不怒自威与深藏心底的温情关照",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "la_folia_rihavein_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3457,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "la_folia_rihavein_lingerie_whisper",
     "characterId": "la_folia_rihavein",
@@ -16,7 +16,7 @@
     "lighting": "穹顶落下的璀璨冷色星辉与舱内壁炉散发的金色暖光交相辉映",
     "camera": "expansive royal airship cabin shot framing the curved plush lounge sofa beneath a monumental star-filled skylight dome",
     "mood": "高贵王女从容不迫的挑逗与尊崇魅力，奢华而如梦如幻",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -69,13 +69,7 @@
     "negativeTokens": [],
     "promptProse": "She reclines gracefully along a curved royal chaise draped in soft silver faux-fur throws beneath an enormous glass skylight inside a high-altitude airship suite. Supporting her chin effortlessly upon one slender palm, she gazes upward with an amused regal smile toward ribbons of glowing milky stars turning outside. Cool starlight silvers the sculpted brass mullions overhead, spilling pale blue luminescence across polished mahogany decking and velvet pillows. On a gilded low side table rest an ornate crystal decanter, two slender flutes, and an open leather-bound star chart reflecting warm candle tones. The expansive horizontal composition fuses majestic cosmic wonder with aristocratic poise and quiet midnight luxury.",
     "animaCaption": "She lounges elegantly on a plush curved chaise lined with silky pale fur inside a soaring royal airship stateroom at night. One hand lightly cushions her cheek while a poised teasing smile curves her lips as she gazes up into the brilliant star-strewn dome. Monumental brass-ribbed skylights reveal the sweeping glowing Milky Way suspended over tranquil nocturnal cloud decks far below. A small gilded table holds crystal stemware and rolled celestial maps warmed gently by soft recessed cabin lamps. Framed widely beneath the panoramic arch, the scene blends serene celestial grandeur with effortless aristocratic elegance.",
-    "nsfwTokens": [
-      "sheer lingerie",
-      "bandeau bra",
-      "cleavage",
-      "bare shoulders",
-      "see-through"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.3,

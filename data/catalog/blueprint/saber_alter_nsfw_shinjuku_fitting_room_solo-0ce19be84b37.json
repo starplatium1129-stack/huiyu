@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "saber_alter_nsfw_shinjuku_fitting_room_solo",
-  "revision": 19,
+  "revision": 20,
   "sortOrder": 230,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "saber_alter_nsfw_shinjuku_fitting_room_solo",
     "title": "黑呆 · 新宿黄昏巷隅的冷傲回眸",
-    "category": "单人成人",
+    "category": "私密温存",
     "characterId": "artoria_pendragon_alter",
     "description": "新宿热闹商场的更衣室内，试衣镜映照出冷峻而诱人的身形。阿尔托莉雅[Alter]身着一身帅气的黑色皮夹克，内衬紧身黑色无袖抹胸与深色牛仔短裤，修长结实的双腿与纤细腰线尽显无遗。她单手将皮夹克利落地甩在单肩上，另一手拿着刚买的快餐汉堡纸袋，金色眼眸带着居高临下的傲然与一丝冷艳审视，嘴角勾起不羁的弧度——「怎么，连试衣间都要跟进来巡视吗？……站好了，陪我把这顿快餐吃完再走。」",
     "location": "新宿街头傍晚余晖映照的窄静砖墙角落",
@@ -67,7 +67,7 @@
       "female masturbation"
     ],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",

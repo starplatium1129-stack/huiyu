@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "asada_shino_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3337,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "asada_shino_lingerie_whisper",
     "characterId": "asada_shino",
@@ -16,7 +16,7 @@
     "lighting": "窗外路灯昏黄的暖光与室内幽冷月色交错，在狙击镜镜片上反射出一抹神秘的幽蓝镀膜光泽",
     "camera": "竖幅夜景人像构图，略偏侧方的平视近景，借助窗外冷蓝街灯与室内微暖光源营造安静浅景深。",
     "mood": "冷峻深邃、独立坚韧、孤独狙击手的内心宁静",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -70,10 +70,7 @@
     "negativeTokens": [],
     "promptProse": "She sits sideways along the cushioned ledge of a bay window with one knee tucked comfortably up, both hands carefully polishing a precision optical scope lens using a soft microfiber cloth as her composed gaze stays lowered off-camera. Overhead, tall apartment window panes frame deep indigo night air dappled with distant amber streetlamp bokeh. A gentle breeze stirs cool shadows across the dark aluminum window frame and quiet interior drywall. Near the bottom corners, an open foam-padded instrument case rests solidly on the wooden sill to the left while a matte black lens cover waits beside a fine brush to the right. Cool midnight street light contrasts crisply with subtle warm desk-lamp bounce, shot from a candid vertical side angle with shallow depth of field.",
     "animaCaption": "Framed vertically along a quiet apartment bay window, she sits sideways with one knee drawn comfortably up, polishing a precision optical scope lens with a microfiber cloth while keeping her calm gaze lowered off-camera. Above, dark glass panes mirror soft amber streetlights glowing across the cool blue city night. On the wooden ledge below, an open foam-lined case anchors the left corner opposite a matte black lens cover resting on the right. Subtle warm room light meets crisp nocturnal blue shadows across her hands and the glass optics, rendered from a candid side angle with shallow depth of field.",
-    "nsfwTokens": [
-      "bare shoulders",
-      "bare thighs"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,

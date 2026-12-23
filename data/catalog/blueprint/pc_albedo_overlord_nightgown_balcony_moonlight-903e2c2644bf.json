@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_albedo_overlord_nightgown_balcony_moonlight",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19010,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_albedo_overlord_nightgown_balcony_moonlight",
     "characterId": "albedo_overlord",
@@ -19,7 +19,7 @@
     "mood": "妩媚、静谧、隐隐炽烈的依恋",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -68,13 +68,8 @@
     "promptProse": "She rests seated diagonally along the cool carved terrace ledge, steadying one graceful palm against the stone edge while raising the other hand to sweep loose hair aside as she gazes sideways toward the sky. High above, a luminous pale full moon illuminates delicate drifting night clouds over silent deep blue darkness. Down at the lower left, ornate carved marble balusters reflect crisp silver highlights along smooth weathered edges. At the lower right, a wrought iron lantern bracket glows warmly with a steady candle flame flickering softly near the corner wall. Cool silver moonlight contrasts warm amber candlelight in a stately candid vertical frame with shallow depth of field.",
     "animaCaption": "A young woman leans seated against a carved stone balcony ledge at midnight, resting one hand on the smooth stone and brushing her hair aside as she looks toward the moonlit sky. Overhead, a bright full moon shines through thin dark clouds. At the bottom corners, gleaming marble balusters sit on the left opposite a warm flickering candle sconce on the right. Cool silver moonlight contrasts warm gold candlelight in a serene candid vertical photograph with shallow depth of field.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "strap slip",
-      "bare back",
-      "cleavage",
-      "seductive"
-    ],
-    "nsfwProse": "The thin lace strap slips slightly off one shoulder, tracing the pale curve of her open back and deep neckline in the soft moonlight.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

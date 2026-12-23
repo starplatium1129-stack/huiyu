@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aozaki_aoko_bedroom_morning_sheet_stretch",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2682,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "aozaki_aoko_bedroom_morning_sheet_stretch",
     "characterId": "aozaki_aoko",
@@ -59,7 +59,7 @@
     "isNsfw": true,
     "rating": "R18",
     "mature": true,
-    "adult": true,
+    "adult": false,
     "sampleRating": "All",
     "sceneTags": [
       "bedroom",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kagari_no_kirie_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3487,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kagari_no_kirie_swimsuit_allure",
     "characterId": "kagari_no_kirie",
@@ -16,7 +16,7 @@
     "lighting": "清冷幽邃的银白高空满月直射平滑潮池水面，泛起如同水银镜面般的纯净反光，烟雾在冷光中缭绕如梦",
     "camera": "竖屏低角度静谧视角，突出月光海雾与水面银波",
     "mood": "凄美空灵、超脱凡世的幽艳与永恒岁月的寂寥",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

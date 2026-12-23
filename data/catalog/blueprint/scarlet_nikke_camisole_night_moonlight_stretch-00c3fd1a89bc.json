@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "scarlet_nikke_camisole_night_moonlight_stretch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2703,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "scarlet_nikke_camisole_night_moonlight_stretch",
     "characterId": "scarlet_nikke",
@@ -57,7 +57,7 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
       0.19,

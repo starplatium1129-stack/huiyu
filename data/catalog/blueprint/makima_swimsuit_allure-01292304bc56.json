@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makima_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3175,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "makima_swimsuit_allure",
     "characterId": "makima",
@@ -16,7 +16,7 @@
     "lighting": "黄昏低角度金色斜阳与渐变紫蓝海面冷光交相辉映。",
     "camera": "略偏侧方的宽幅电影感斜构图，展现开阔海景与露台纵深。",
     "mood": "从容、高远、带着一丝静谧而神秘的距离感。",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

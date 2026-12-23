@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saten_ruiko_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3417,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "saten_ruiko_lingerie_whisper",
     "characterId": "saten_ruiko",
@@ -16,7 +16,7 @@
     "lighting": "蓝紫色夏夜与暖黄都市灯火交织，在铁丝网与天台水泥上洒下通透微光",
     "camera": "微仰角三分之二侧面竖屏构图，远方风车与星空开阔延展。",
     "mood": "爽朗、自由、浸透着夏夜凉风与轻盈笑意的夜晚",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -74,16 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She sits lightly atop the concrete rooftop block beside the fence, pressing both palms gently down onto a fluttering soft blanket edge while gazing sideways toward giant spinning turbines. High overhead across the open dormitory roof, a crisp starry summer sky deepens toward indigo horizons brushed by soft cool wind. Along the middle right distance, tall white wind turbine blades rise starkly above twinkling urban lights scattered across the distant valley. Lower down near the right corner, chain-link wire catches delicate amber city bokeh above weathered concrete deck slabs below. Cool breezy midnight blues blend smoothly with warm distant city lights in a slightly low vertical candid perspective with soft shallow depth of field.",
     "animaCaption": "She sits perched comfortably on a concrete rooftop ledge beside a tall fence, holding down a fluttering soft blanket while gazing toward giant wind turbines in the distance. Overhead, deep indigo summer sky glitters faintly with high stars. To the right, tall white turbines rise above glowing city lights and chain-link railing below. Crisp cool breeze meets warm horizon bokeh in a low vertical candid angle with shallow depth of field. Wide nocturnal openness lends the quiet rooftop hangout a refreshing, carefree calm.",
-    "nsfwTokens": [
-      "white nightgown",
-      "cotton slip dress",
-      "spaghetti straps",
-      "frills",
-      "floral embroidery",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a breezy pure white cotton spaghetti-strap slip dress embroidered with tiny plum blossoms and finished with a light ruffled hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

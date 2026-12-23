@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "medusa_rider_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3341,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "medusa_rider_lingerie_whisper",
     "characterId": "medusa_rider",
@@ -16,7 +16,7 @@
     "lighting": "暖黄落地灯在地板上晕开柔光，与窗外清冷夜色形成明暗对比",
     "camera": "竖屏略低斜侧抓拍，兼顾镜面空间延展与木地板质感，浅景深。",
     "mood": "静谧、温柔、放松而私密的深夜",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3180,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kitagawa_marin_lingerie_whisper",
     "characterId": "kitagawa_marin",
@@ -16,7 +16,7 @@
     "lighting": "环形补光灯散发清亮柔白光晕，与房间角落暗暖台灯形成生动立体感",
     "camera": "微俯斜侧竖屏抓拍，前景自然虚化化妆刷筒与镜边小灯，浅景深",
     "mood": "明快、俏皮、放松而富有生活烟火气",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits facing backward on the padded vanity stool resting her chin comfortably atop crossed hands along the chair back while smiling toward tabletop palettes. Overhead, round glowing Hollywood mirror bulbs cast warm luminous halos around pale framed vanity glass. At the lower left corner, a ceramic cup packed with soft wooden makeup brushes sits neatly beside scattered lip palettes. Across the lower right foreground, small pastel storage trays hold tiny silver craft scissors beside thread spools. Radiant warm vanity light counters cool blue evening room shadows in a vibrant vertical view with shallow depth of field.",
     "animaCaption": "She lounges playfully across the cushioned vanity chair propping her chin on stacked hands as she smiles toward cosmetic palettes. Bright round vanity mirror bulbs glow cheerfully above the cluttered tabletop space. Ceramic brush holders rest cleanly at lower left while small craft trays sit arranged neatly along lower right. Luminous golden mirror lighting pairs crisply with muted evening shadows in a lively vertical shot with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
-    "nsfwTokens": [
-      "leopard print",
-      "black lace",
-      "bralette",
-      "black choker",
-      "panties",
-      "see-through",
-      "cleavage"
-    ],
-    "nsfwProse": "She wears a trendy leopard-print and sheer black lace underwire crop bustier with criss-cross straps, a narrow black ribbon choker, and matching cheeky low-rise briefs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

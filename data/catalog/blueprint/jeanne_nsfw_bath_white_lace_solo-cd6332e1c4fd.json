@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "jeanne_nsfw_bath_white_lace_solo",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 241,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "jeanne_nsfw_bath_white_lace_solo",
     "title": "圣女贞德 · 圣泉岩洞的静夜祈祷",
-    "category": "单人成人",
+    "category": "私密温存",
     "characterId": "jeanne_d_arc",
     "description": "教堂后院清澈的圣泉岩洞静谧神圣，她静坐于浅水岩阶上双手合十按于胸前，轻垂眼帘虔诚默祷。",
     "location": "教堂后院清澈幽静的圣泉岩洞池",
@@ -67,7 +67,7 @@
       "female masturbation"
     ],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
@@ -76,15 +76,7 @@
       "iconic"
     ],
     "animaCaption": "She sits calmly on carved stone steps inside a peaceful spring grotto, clasping her hands lightly near her chest while glancing aside at glowing water ripples. A damp vaulted natural limestone ceiling curves quietly overhead in soft deep cavern shadow. Floating wax candles illuminate the lower left surface beside mossy submerged rock tiers along the right edge. Gentle golden candle reflections meet cool blue cavern air in a reverent vertical candid framing with shallow depth of field.",
-    "nsfwTokens": [
-      "white lace camisole",
-      "wet clothes",
-      "see-through",
-      "wet skin",
-      "water droplets",
-      "cleavage",
-      "bare shoulders"
-    ],
+    "nsfwTokens": [],
     "adultArtistHint": "",
     "mossCharacterBox": [
       0.18,

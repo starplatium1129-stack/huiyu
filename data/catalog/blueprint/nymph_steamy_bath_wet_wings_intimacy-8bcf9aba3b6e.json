@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_steamy_bath_wet_wings_intimacy",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2272,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nymph_steamy_bath_wet_wings_intimacy",
     "characterId": "nymph",
@@ -58,7 +58,7 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
       0.18,

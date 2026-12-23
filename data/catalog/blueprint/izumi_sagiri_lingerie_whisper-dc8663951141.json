@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izumi_sagiri_lingerie_whisper",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 3326,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "izumi_sagiri_lingerie_whisper",
     "characterId": "izumi_sagiri",
@@ -16,7 +16,7 @@
     "lighting": "二楼阴暗走廊与房间内大开的冷白数位屏强光形成强烈反差，将门缝照得宛如神秘维度",
     "camera": "竖构图平视略偏斜，门框形成自然画中画遮挡，浅景深虚化走廊壁纸",
     "mood": "死宅自闭、傲娇炸毛、绝对不承认身份的经典名场面",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,15 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She crouches low just inside a slightly ajar wooden bedroom door, bracing her right fingers holding a sleek dark stylus against the painted jamb while peeking cautiously sideways down the empty hallway. High overhead, a minimalist warm recessed ceiling downlight casts a soft pool across cream hallway plaster. Soft ambient glow filters outward around the narrow hinge seam against muted matte wooden trim. Along the bottom polished oak hallway floor, faint pale light spills across smooth wood grain planks. Warm interior room glow contrasts softly against cool pale hallway tones in playful vertical framing with shallow depth of field.",
     "animaCaption": "Just behind a slightly opened wooden bedroom door late at night, she crouches on the floor inside, gripping a slender matte stylus against the wooden door edge while peeking shyly down the quiet corridor. Smooth cream plaster ceiling trim runs cleanly along the top edge. Below, polished pale oak floorboards stretch across the left side beside a soft woven floor mat edge on the right. Warm room glow meets cool hallway ambient light in candid vertical framing with shallow depth of field.",
-    "nsfwTokens": [
-      "pink romper",
-      "striped clothes",
-      "short sleeves",
-      "buttons",
-      "pajamas",
-      "loungewear"
-    ],
-    "nsfwProse": "She wears a comfy, loose-fitting pastel-pink and white striped jersey cotton sleep romper with short sleeves and a neat front button placket.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

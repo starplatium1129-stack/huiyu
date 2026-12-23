@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiina_mashiro_swimsuit_allure",
-  "revision": 5,
+  "revision": 6,
   "sortOrder": 3323,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shiina_mashiro_swimsuit_allure",
     "characterId": "shiina_mashiro",
@@ -16,7 +16,7 @@
     "lighting": "清透柔和的清晨阳光低斜铺满海面，在湿沙水膜上拉出柔和淡金反光",
     "camera": "极低贴近沙滩的斜向广角构图，突出无垠空旷的诗意",
     "mood": "纯净空灵、安静入神",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

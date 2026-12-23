@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aurora_shadow_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3511,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "aurora_shadow_lingerie_whisper",
     "characterId": "aurora_shadow",
@@ -16,7 +16,7 @@
     "lighting": "紫红色晶石幽光与暮色天光交织，在断裂石柱间投下锐利长影",
     "camera": "竖幅奇幻人像构图，略偏侧面的平视近景，借紫晶冷辉与古代石柱层次烘托神秘浅景深。",
     "mood": "诡谲优雅、幽邃神秘的古代遗迹氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She leans gracefully against a hovering faceted amethyst pillar along the quiet temple corridor, one fingertip idly twirling a soft lock of hair while her serene gaze lowers off-camera toward glowing runes carved into the floor. High overhead, soaring ancient colonnade arches disappear into drifting twilight mist brushed with soft dusk lavender. Translucent crystalline dust motes float quietly between smooth marble columns inside the sacred otherworldly sanctuary. Near the lower corners, a faceted amethyst crystal radiates gentle purple luminescence on the left while a weathered marble flagstone etched with delicate silver runes rests cleanly on the right. Cool twilight violet crystal light balances faint warm gilded reflections along the stone arches, framed from a candid vertical side angle with shallow depth of field.",
     "animaCaption": "Framed vertically inside an ancient twilight temple, she leans gracefully beside a hovering amethyst crystal, fingers gently twirling a strand of hair as her calm eyes lower off-camera toward faint glowing floor runes. Carved stone arches soar overhead through drifting dusk mist shimmering softly with crystal dust. Below, a glowing faceted amethyst column illuminates the left edge opposite weathered marble flagstones inscribed with quiet silver lines. Cool luminous lavender light harmonizes subtly with muted amber dusk tones through a candid side angle and silky shallow depth of field.",
-    "nsfwTokens": [
-      "purple velvet bodysuit",
-      "plunging neckline",
-      "sheer mesh",
-      "highleg bodysuit",
-      "thigh garters",
-      "cleavage",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a deep-purple crushed velvet and sheer mesh plunge bodysuit fastened with antique obsidian clasps and paired with delicate thigh garters.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

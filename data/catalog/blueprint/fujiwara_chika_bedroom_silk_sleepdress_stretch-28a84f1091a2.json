@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_bedroom_silk_sleepdress_stretch",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2634,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "fujiwara_chika_bedroom_silk_sleepdress_stretch",
     "characterId": "fujiwara_chika",
@@ -58,7 +58,7 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
       0.18,

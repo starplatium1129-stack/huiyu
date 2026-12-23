@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hyoudou_michiru_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3477,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hyoudou_michiru_lingerie_whisper",
     "characterId": "hyoudou_michiru",
@@ -16,7 +16,7 @@
     "lighting": "房间吸顶吊灯与插线板音箱工作指示灯散发的蓝红电光，营造出纯粹的地下车库摇滚狂热",
     "camera": "竖构图微仰侧拍，保留床头木板与地面琴盒，浅景深虚化顶部斜梁",
     "mood": "摇滚不羁、狂放率真、青梅竹马间的肆无忌惮",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

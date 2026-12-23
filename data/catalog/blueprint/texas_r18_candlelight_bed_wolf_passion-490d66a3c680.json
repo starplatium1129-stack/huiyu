@@ -1,13 +1,13 @@
 {
   "kind": "blueprint",
   "id": "texas_r18_candlelight_bed_wolf_passion",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 668,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "侧卧在深色床榻与软毯间，狼耳微微放松，视线垂向床头摇曳的烛焰与搁置的茶杯",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@mizuryu kei",
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "竖屏略高俯拍抓拍，深木床架与烛火营造沉稳夜感",
@@ -18,17 +18,13 @@
     ],
     "description": "深夜私人卧室里，她侧卧在深色丝绸床榻边，烛光与窗外微光交织出沉静而温柔的氛围。",
     "id": "texas_r18_candlelight_bed_wolf_passion",
-    "kreaStyleHint": "r18_elegant_boudoir",
+    "kreaStyleHint": "",
     "lighting": "低照度暖色烛火与窗帘缝隙漏入的冷蓝夜色形成柔和冷暖对比",
     "location": "现代典雅私人卧室，深色木质床架、厚重遮光窗帘与床头烛台",
     "mood": "静谧、放松、温润、私密",
     "negativeTokens": [],
     "nsfwProse": "",
-    "nsfwTokens": [
-      "cleavage",
-      "bare legs",
-      "partially unbuttoned"
-    ],
+    "nsfwTokens": [],
     "outfitId": "black_lounge_shirt",
     "promptProse": "She rests quietly on her side amid dark plush blankets on the broad bed, ears relaxed gently as her calm gaze lowers toward a flickering bedside candle flame beside an untouched ceramic teacup. Overhead, heavy blackout curtains frame shadowed walnut wall paneling illuminated dimly by warm upward candle shimmer. Quiet midnight shadows pool smoothly around sleek metal picture frames and quiet bedroom corners. Beneath her resting forearm, rumpled slate bedding folds neatly near a low dark wooden nightstand supporting tall brass candlesticks and pale wax drips. Warm golden candle glow balances cool charcoal bedroom shadows in a vertical candid framing with shallow depth of field.",
     "promptTokens": [

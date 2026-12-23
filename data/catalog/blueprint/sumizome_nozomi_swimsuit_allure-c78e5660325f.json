@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sumizome_nozomi_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3397,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sumizome_nozomi_swimsuit_allure",
     "characterId": "sumizome_nozomi",
@@ -16,7 +16,7 @@
     "lighting": "树冠漏下的明朗晨光打在透明水花上",
     "camera": "竖幅抓拍构图，人物偏左，右侧翠竹溪水与跃动水珠形成层次，浅景深虚化背景。",
     "mood": "元气活泼、治愈欢快、青梅竹马般的无拘无束",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

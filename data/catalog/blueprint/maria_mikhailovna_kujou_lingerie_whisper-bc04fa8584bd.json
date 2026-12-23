@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "maria_mikhailovna_kujou_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3354,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "maria_mikhailovna_kujou_lingerie_whisper",
     "characterId": "maria_mikhailovna_kujou",
@@ -16,7 +16,7 @@
     "lighting": "壁炉橘红火光温暖映亮地毯与雕花护板，双层玻璃窗外深蓝飘雪形成鲜明冷暖对比",
     "camera": "略俯角斜向广角构图，借地毯纹理与炉边柴架营造包裹感极强的冬夜室内氛围",
     "mood": "柔和、温暖、充满安全感与包容力的冬夜围炉感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -75,17 +75,8 @@
     ],
     "promptProse": "She kneels comfortably on a thick cream wool rug before the hearth, cradling a warm ceramic mug gently while gazing sideways into the crackling fireplace flames. A carved stone mantelpiece anchors the foreground edge beside a woven basket of split birch logs and a brass poker set gleaming in the firelight. A soft blanket sits loosely folded beside her knees, next to an open paperback novel and a small knitted coaster holding a cinnamon stick. To the left double-paned arched windows frame gently falling winter snow, on the right a tufted upholstered bed sits in warm dimness, and classic wainscot paneling lines the background wall. Rich orange hearth light contrasts warmly with frosty blue snowlight outside as glowing embers drift upward, captured in a slightly elevated candid wide shot with soft depth of field.",
     "animaCaption": "She kneels on a plush cream wool rug beside the hearth, holding a warm ceramic mug while gazing softly into the fireplace flames. A carved stone mantel stands nearby with a woven basket of birch logs and a brass fireplace tool set. A folded soft blanket, an open paperback novel, and a knitted coaster rest casually near the rug corner. Double-paned windows reveal falling snow on the left, a shadowed upholstered bed fills the right, and paneled walls span the background. Warm amber firelight meets icy blue winter night as embers flicker upward, captured in a slightly elevated candid wide shot.",
-    "nsfwTokens": [
-      "blue nightgown",
-      "chiffon",
-      "deep v",
-      "frills",
-      "cleavage",
-      "bare shoulders",
-      "spaghetti straps",
-      "long dress"
-    ],
-    "nsfwProse": "She wears a soft mist-blue double-layered chiffon nightgown with a deep-V ruffled neckline, empire waist, and flowing floor-length hem showing her bare shoulders and cleavage.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.24,

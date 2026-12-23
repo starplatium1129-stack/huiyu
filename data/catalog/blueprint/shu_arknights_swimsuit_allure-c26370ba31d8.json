@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shu_arknights_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3371,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shu_arknights_swimsuit_allure",
     "characterId": "shu_arknights",
@@ -16,7 +16,7 @@
     "lighting": "暖融融的金色晚霞与水波交辉，温润柔和",
     "camera": "wide breezy wetland framing stretching along the weathered wooden boardwalk into golden dusk paddy reflections",
     "mood": "温润母性、丰饶恬静、踏实从容",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

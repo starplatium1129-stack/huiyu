@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_nino_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3385,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nakano_nino_swimsuit_allure",
     "characterId": "nakano_nino",
@@ -16,7 +16,7 @@
     "lighting": "明艳晴朗的上午海滨阳光洒在躺椅与玻璃护栏上，折射通透海天蓝光",
     "camera": "斜侧角低机位户外抓拍，前景玻璃冷饮杯与热带盆栽虚化",
     "mood": "自信张扬、盛夏惬意",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

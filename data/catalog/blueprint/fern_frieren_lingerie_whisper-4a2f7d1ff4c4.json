@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fern_frieren_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3262,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "fern_frieren_lingerie_whisper",
     "characterId": "fern_frieren",
@@ -16,7 +16,7 @@
     "lighting": "旅馆旧煤油灯散发的静谧暖黄光，照亮厚重饱满的深紫发丝与朴素的深紫高领棉睡袍",
     "camera": "竖构图平视斜拍，人物坐于中景圆木凳上，上方旧木镜框与暖灯留白，底部梳妆桌面虚化",
     "mood": "嘟嘴赌气、老成持重、让人想捏脸颊的可爱管家婆日常",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

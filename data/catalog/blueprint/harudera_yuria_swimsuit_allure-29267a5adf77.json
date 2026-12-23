@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "harudera_yuria_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3299,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "harudera_yuria_swimsuit_allure",
     "characterId": "harudera_yuria",
@@ -16,7 +16,7 @@
     "lighting": "深红苍凉的落日晚霞照在防波石与沥青路面上，打火机橙红的小火苗在逆光阴影中格外醒目",
     "camera": "moody coastal three-quarter shot angled past jagged tetrapods and asphalt highway rails toward rolling dusk surf",
     "mood": "成熟沧桑、洒脱从容与特工难得的片刻放空",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

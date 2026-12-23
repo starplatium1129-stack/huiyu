@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_morning_sunlight_arm_nuzzle",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2273,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nymph_morning_sunlight_arm_nuzzle",
     "characterId": "nymph",
@@ -55,19 +55,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "oversized light blue shirt",
-      "sheer shirt",
-      "off shoulder",
-      "no pants",
-      "bare shoulders",
-      "bare thighs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears only an oversized sheer pastel-blue cotton nightshirt slipping off one bare shoulder over bare thighs and bare feet.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.24,
       0.24,

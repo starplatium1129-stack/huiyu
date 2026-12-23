@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_alisa_mikhailovna_kujou_slip_evening_curtain",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19016,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_alisa_mikhailovna_kujou_slip_evening_curtain",
     "characterId": "alisa_mikhailovna_kujou",
@@ -19,7 +19,7 @@
     "mood": "矜持、娇羞、藏不住的少女心动",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -66,13 +66,8 @@
     "promptProse": "She rests seated on the cushioned sill beside tall floor-to-ceiling bedroom windows swept by gentle late-evening air. Translucent white sheer curtains billow softly inward around her shoulder as her fingers gather a delicate ripple of pale fabric. Cool indigo twilight washes across the quiet room from the sparkling skyline beyond, contrasting faintly with a warm lamp tucked across the room. Her head angles delicately away from the pane with flushed ears and parted lips holding back a whispered murmur. The tranquil blue-hour composition captures airy movement, poetic stillness, and tender midnight reserve.",
     "animaCaption": "Seated gently beside tall floor-to-ceiling bedroom windows at night, she leans her shoulder lightly against the cool frame. Soft evening breeze lifts sheer white curtains around her while her fingertips lightly catch the drifting edge. Deep indigo twilight fills the glass behind her, speckled with distant soft city lights against muted indoor amber glow. Turning her face quietly sideways with faint blush across her ears, she stays lost in hushed thought. The wide atmospheric shot highlights billowing translucent fabric, blue-hour depth, and delicate nocturnal poise.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "sheer slip",
-      "bare shoulders",
-      "shy blush",
-      "lingerie"
-    ],
-    "nsfwProse": "The frosted white lace neckline frames her collarbone and slender shoulders while the soft silk slip follows her waist in the dim lamp light.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

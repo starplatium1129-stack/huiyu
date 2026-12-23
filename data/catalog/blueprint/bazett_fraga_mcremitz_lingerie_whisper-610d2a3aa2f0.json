@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "bazett_fraga_mcremitz_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3495,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "bazett_fraga_mcremitz_lingerie_whisper",
     "characterId": "bazett_fraga_mcremitz",
@@ -16,7 +16,7 @@
     "lighting": "和式庭院晨光从纸拉门穿透而入，打在汗水微光的古铜白皙皮肤上，线条充满张力与力量感",
     "camera": "竖构图微低角度平视，框入透光拉门与木地板纵深",
     "mood": "干练利落、严于律己、武者英武下的天然迟钝",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "Resting on one knee atop a rolled-out slate exercise mat, she presses a folded small cotton towel lightly against her brow with one hand while breathing steadily, her calm gaze fixed on the glowing paper window off-frame. Upper framing displays tall cedar-framed shoji sliding screens diffused with crisp cool-white early morning daylight. Below at the lower left, a matte stainless steel water flask sits upright firmly on the natural hardwood plank floor. Below at the lower right, the textured navy edge of the foam exercise mat curls slightly along gleaming timber grain. Soft golden sunrise beams cut across cool pale wood shadows in a calm vertical candid angle with shallow depth of field.",
     "animaCaption": "Kneeling on one knee atop a dark exercise mat, she dabs her forehead gently with a small folded cotton towel. Her steady, composed gaze looks outward toward the bright translucent sliding screens beyond the frame. Overhead, tall wooden shoji lattices glow softly with filtered early morning sunlight. At the lower left rests an upright steel water flask, while the textured mat edge meets warm timber floorboards at lower right. Warm diagonal morning light contrasts with cool interior shadows in a clean vertical frame with shallow depth of field.",
-    "nsfwTokens": [
-      "dark grey tank top",
-      "ribbed athletic camisole",
-      "black boxing shorts",
-      "drawstring shorts",
-      "toned muscle",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a ribbed charcoal-grey tactical athletic camisole and black drawstring boxing sleep shorts fitted cleanly over her toned martial frame.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

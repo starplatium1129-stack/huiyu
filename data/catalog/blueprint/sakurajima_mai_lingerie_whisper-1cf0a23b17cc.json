@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sakurajima_mai_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3208,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sakurajima_mai_lingerie_whisper",
     "characterId": "sakurajima_mai",
@@ -16,7 +16,7 @@
     "lighting": "清透的清晨阳光斜照浅色木地板，海面反射出细碎银白波光",
     "camera": "略高的三分之二侧面竖屏构图，落地窗框出开阔海景。",
     "mood": "慵懒、清冽、带着海风咸味与咖啡香气的晨间安宁",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits sideways on a round wooden stool beside the soaring oceanfront glass, cupping a warm ceramic mug gently in both palms while lifting her gaze toward sparkling morning waves. High across the airy coastal apartment, clear window panes stretch upward revealing pastel dawn clouds floating far over the sea. Along the middle right distance, shimmering turquoise ocean swells glisten brightly beneath the early golden sun rising over the rim. Lower down near the right corner, smooth pale oak floorboards mirror crisp rectangular panes of bright sunrise light. Crisp ocean blue light balances warm honey morning sheen in a slightly elevated vertical candid perspective with soft shallow depth of field.",
     "animaCaption": "She sits calmly on a wooden stool beside towering floor-to-ceiling windows overlooking the sea, holding a warm ceramic mug while gazing out toward sparkling water. Overhead, clear glass frames pastel dawn clouds above the ocean. To the right, shimmering turquoise waves gleam above smooth pale hardwood flooring catching crisp sunrise reflections below. Cool coastal blue blends harmoniously with warm morning gold in a vertical candid angle with shallow depth of field. Clean modern lines keep the airy oceanfront apartment serene and bright.",
-    "nsfwTokens": [
-      "black nightgown",
-      "silk slip dress",
-      "high slit",
-      "spaghetti straps",
-      "bare shoulders",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears an inky-black watered-silk slip dress with ultra-thin straps and a high thigh side slit that frames her slender bare legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

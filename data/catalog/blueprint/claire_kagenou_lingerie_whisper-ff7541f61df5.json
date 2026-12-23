@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "claire_kagenou_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3510,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "claire_kagenou_lingerie_whisper",
     "characterId": "claire_kagenou",
@@ -16,7 +16,7 @@
     "lighting": "壁灯暖橘火光在深色橡木护墙板上投下修长柔影，与深夜门缝暗影形成强烈对比",
     "camera": "竖构图低角度微侧，拉升宅邸高挑木廊与壁灯阴影纵深",
     "mood": "矜持、关切、深夜静谧",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,10 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She leans gently sideways against an antique carved wooden doorway, resting one hand lightly atop the rounded brass doorknob while turning her watchful gaze smoothly down the hall toward a glowing warm wall sconce. Overhead, tall dark timber ceiling beams frame recessed aged plaster panels bathed in dim flickering candlelight. Deep vertical wood paneling lines both sides of the corridor fading quietly into nocturnal shadow behind the door jamb. Below her resting posture, dark polished oak hallway planks catch quiet amber reflections beside a narrow woven hall runner border. Warm golden wall-sconce glow contrasts cleanly with cool charcoal hallway shadows at a candid vertical angle with shallow depth of field.",
     "animaCaption": "Leaning sideways against a classic wooden doorframe, she rests one hand on the rounded brass doorknob while glancing down the corridor toward a warm glowing sconce. Overhead, dark timber beams span aged ceiling plaster in soft dim glow. Along the lower frame, polished oak floorboards meet the edge of a narrow woven hallway runner. Warm sconce amber balances cool night shadows through candid vertical framing and softly blurred vertical background depth with balanced tonal separation.",
-    "nsfwTokens": [
-      "side slit",
-      "bare shoulders"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,

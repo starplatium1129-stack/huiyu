@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "raiden_shogun_tenshukaku",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 0,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "raiden_shogun_tenshukaku",
     "title": "雷电将军 · 天守阁矮几的晨茶私享",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "raiden_shogun",
     "description": "清晨静谧的高阁雅室里，她端庄跪坐在素雅草席上双手轻捧温热茶盏，侧首凝望庭外随风轻落的绯红枫叶。",
     "location": "雅致庄严的天守阁顶层木质私寝",
@@ -73,10 +73,10 @@
     "coverageTags": [
       "iconic"
     ],
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "",
     "nsfwTokens": [],
     "nsfwProse": "",
     "animaCaption": "She sits formally kneeling at a polished lacquered tea table high inside a noble chamber, cradling a warm ceramic cup gently while gazing peacefully toward falling leaves beyond open screens. Bright morning sky glows serenely beyond tall shoji doors overhead. Floating leaves and steaming ceramic tea anchor the right edge above crisp sunlit tatami matting below. Gentle golden dawn rays soften deep dark wood shadows in a poetic vertical candid angle with shallow depth of field.",

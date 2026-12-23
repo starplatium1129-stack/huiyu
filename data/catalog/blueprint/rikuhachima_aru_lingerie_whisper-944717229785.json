@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rikuhachima_aru_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3435,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rikuhachima_aru_lingerie_whisper",
     "characterId": "rikuhachima_aru",
@@ -16,7 +16,7 @@
     "lighting": "头顶老旧黄铜吊灯投下偏暖的局促聚光，四周高柜与百叶窗后透入冷青色夜街霓虹",
     "camera": "微低角度四分之三斜侧竖屏抓拍，前景散落账本与咖啡杯，层次鲜明，浅景深",
     "mood": "诙谐、烟火气十足的深夜加班独处感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -77,17 +77,8 @@
     "negativeTokens": [],
     "promptProse": "She leans casually against the worn red velvet sofa armrest resting one hand near stacked paper receipts while examining expense slips beside her thoughtfully. High overhead, weathered dark wood office paneling rises smoothly beneath soft humming fluorescent strip tubes. At the lower left corner, a messy stack of crinkled receipt papers sits beside a half-empty dark ceramic coffee cup. Across the lower right foreground, open dog-eared brown ledger notebooks sprawl across a scratched vintage wooden coffee table. Warm amber desk lamp light offsets cool shadowy late-night office tones in a grounded vertical perspective with shallow depth of field.",
     "animaCaption": "She lounges comfortably beside the deep red velvet sofa arm scrutinizing messy paper receipts spread along the low table. Classic worn wood paneling stretches upward beneath hushed late-night office ceiling glow. Piled crinkled invoices anchor lower left near a ceramic cup while open brown accounting ledgers cover lower right. Moody golden shadows emphasize late-night toil in a lively vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
-    "nsfwTokens": [
-      "lingerie",
-      "bustier",
-      "magenta bra",
-      "black lace",
-      "frills",
-      "cleavage",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a magenta-and-black lace ruffle-trimmed push-up bustier lingerie set with velvet accents and a deep sweetheart neckline.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

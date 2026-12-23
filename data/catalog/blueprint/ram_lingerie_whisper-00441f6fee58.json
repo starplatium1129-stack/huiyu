@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ram_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3202,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ram_lingerie_whisper",
     "characterId": "ram",
@@ -16,7 +16,7 @@
     "lighting": "床头暖橙台灯斜照帷幔褶皱，在木门与地板上拉出温柔阴影",
     "camera": "竖屏略低侧向抓拍，借半垂帷幔营造柔和私密纵深",
     "mood": "矜持、傲娇、静谧中的 subtle 温柔",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -70,16 +70,8 @@
     "negativeTokens": [],
     "promptProse": "She leans sideways against a half-open walnut armoire door, crossing both arms lightly while raising her chin softly and glancing aside with cool composure touched faintly by warmth. Above her, pale cream linen curtains hang in soft layered folds beneath muted carved ceiling moldings. Along the right flank, dark satin-finished timber doors reflect gentle golden glow radiating nearby from a small frosted table lamp. Beneath her, fine woven parlor carpet fibers absorb soft amber shadows fading gently into peaceful evening hush. Warm honeyed lamplight softens cool twilight shadows in a composed vertical candid perspective with shallow depth of field.",
     "animaCaption": "She rests casually leaning beside a partially open walnut armoire door, folding both arms lightly while lifting her chin with cool composure softened by a gentle sideways glance. Pale linen drapes hang gracefully across the upper wall overhead. Carved dark walnut doors and a warm frosted table lamp line the right edge above a woven parlor rug below. Cozy golden lamplight balances cool quiet evening tones in an intimate vertical candid angle with shallow depth of field.",
-    "nsfwTokens": [
-      "crimson corset nightdress",
-      "sheer nightgown",
-      "square neckline",
-      "black lace-up ties",
-      "scalloped hem",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a deep crimson-berry square-neck sheer corset nightdress cinching her waist with black underbust lace-up cords and a scalloped hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

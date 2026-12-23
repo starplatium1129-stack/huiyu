@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "swire_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3167,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "swire_arknights_swimsuit_allure",
     "characterId": "swire_arknights",
@@ -16,7 +16,7 @@
     "lighting": "夕阳金红余晖映亮柚木甲板、金属护栏与海面碎光",
     "camera": "略高机位斜侧广角构图，开阔海上景深",
     "mood": "明快骄傲、微醺惬意的豪华海上假期",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -71,16 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She leans back stylishly on a cushioned cream leather sun lounger on a yacht foredeck at sunset, nudging sunglasses up while holding a champagne flute and gazing toward the horizon. On the low teak deck table sit a polished silver champagne chiller, a small bowl of fresh tropical berries, and a neatly folded linen cloth kept ready beside a folded sun visor. Tiny salty droplets speckle the gleaming chrome railing, condensation slides down the glass stem, and a coiled white mooring rope rests cleanly near the deck hatch. Left, curved glass reflects orange clouds; right, coral waves lap beneath a rose-gold sky. Warm low-angle sunlight highlights sparkling bubbles and polished wood planks against cool deep sea shadows in a slightly elevated candid wide shot with soft bokeh.",
     "animaCaption": "She leans back on a cream leather lounger on a yacht foredeck at sunset, lifting sunglasses while holding a bubbly flute and looking toward the horizon. A silver champagne chiller, fresh berries, and a folded linen cloth rest on the low teak table nearby. Sea spray dots the chrome rail, condensation streaks the glass, and a coiled white rope sits near the hatch. Curved cabin glass reflects fiery clouds on the left, while coral waves stretch toward a rose-gold sky on the right. Warm sunset light sparkles across teak wood and bubbles in a slightly elevated candid wide shot.",
-    "nsfwTokens": [
-      "green bikini",
-      "high-waist bikini",
-      "gold trim",
-      "gold chain",
-      "sheer sarong",
-      "bare midriff",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a rich emerald-green velvet high-waisted bikini trimmed with metallic gold embroidery, gold chain clasps, and a sheer silk sarong.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.14,
       0.28,

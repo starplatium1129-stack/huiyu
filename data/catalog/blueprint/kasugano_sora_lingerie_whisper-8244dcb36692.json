@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kasugano_sora_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3344,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kasugano_sora_lingerie_whisper",
     "characterId": "kasugano_sora",
@@ -16,7 +16,7 @@
     "lighting": "玄关旧木顶灯投下清冷泛黄的微光，与门外乡间田野的沉寂夜色交织，衬出少女单薄如纸的身影",
     "camera": "quiet low entryway perspective capturing wood steps and paper screen，宽画幅",
     "mood": "脆弱孤寂、深情依恋、只属于一个人的永恒守候",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

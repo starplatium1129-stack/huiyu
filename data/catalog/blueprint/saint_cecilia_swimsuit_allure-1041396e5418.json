@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "saint_cecilia_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3265,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "saint_cecilia_swimsuit_allure",
     "characterId": "saint_cecilia",
@@ -16,7 +16,7 @@
     "lighting": "浓密海松树枝筛落圆形金斑，微风吹动裙角，阳光在浅金色的松针与柔顺金发上镀满温暖蜜意",
     "camera": "bright horizontal framing under overhanging coastal pine branches overlooking the shimmering blue bay",
     "mood": "纯真娇憨、无忧无虑与满溢而出的甜美幸福感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -69,16 +69,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged upon a cheerful pale-yellow picnic blanket spread beneath the cool shade of coastal pine trees on a grassy bluff. Both hands cradle a golden baked scone taken from an open basket, her cheeks puffing slightly in pure delight as she savors the sweet bite. With softly squinted happy eyes, she gazes off-camera toward the sparkling turquoise sea bay curving calmly below the cliff edge. A woven wicker picnic basket, chilled glass lemonade bottle, and scattered pine needles rest neatly beside her across the sunlit meadow edge. Bright early-summer noon sun filters crisply through the fragrant green needles, creating dappled amber-green joy across the serene headland.",
     "animaCaption": "She sits cross-legged on a soft pale-yellow picnic mat nestled beneath cool pine shade overlooking a calm ocean bay. Holding a fresh golden scone carefully in both hands, she chews happily with lightly puffed cheeks. Her sparkling eyes drift cheerfully off-camera toward bright azure sea waves shimmering far below the green grassy cliff. An open wicker basket, cool glass drink bottle, and small linen napkin rest neatly along the blanket edge. Crisp early summer sunlight dances through tall pine branches, bathing the breezy coastal picnic in effortless warmth.",
-    "nsfwTokens": [
-      "white swimsuit",
-      "swimdress",
-      "gold trim",
-      "sheer skirt",
-      "modest",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a modest ivory cathedral-style swimdress accented with pale gold embroidery, an empire waist, and a sheer flowing chiffon skirt.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.22,

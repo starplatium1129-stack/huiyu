@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "kaguya_nsfw_bath_lingerie_solo",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 1408,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "斜倚在柔软床榻边沿，手指轻轻摩挲温热瓷杯的杯壁，垂眸望向被月色照亮的桌面一角",
-    "adult": true,
+    "adult": false,
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "竖屏四分之三低斜角抓拍，保留大面积夜色静谧留白",
-    "category": "单人成人",
+    "category": "私密温存",
     "characterId": "shinomiya_kaguya",
     "coverageTags": [
       "nsfw",

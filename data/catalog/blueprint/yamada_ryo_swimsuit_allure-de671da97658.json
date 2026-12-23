@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yamada_ryo_swimsuit_allure",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3381,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yamada_ryo_swimsuit_allure",
     "characterId": "yamada_ryo",
@@ -16,7 +16,7 @@
     "lighting": "树岩浓荫中的冷影与外围刺目沙滩形成对比",
     "camera": "Sun-dappled coastal shade shot framing cool blue rock shadows against blazing bright turquoise summer surf.",
     "mood": "死鱼眼天然黑、草食系怪人、冷面喜感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

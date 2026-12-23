@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sylphiette_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3251,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sylphiette_swimsuit_allure",
     "characterId": "sylphiette",
@@ -16,7 +16,7 @@
     "lighting": "树叶筛过的柔和光斑，森林绿意与温暖日光平衡",
     "camera": "侧面宽幅横构图，前景树叶虚化，林荫冷绿与午后暖阳交映",
     "mood": "羞涩柔美、温存依恋、纯净空灵",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

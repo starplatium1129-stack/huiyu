@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alice_sao_lingerie_whisper",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3423,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "alice_sao_lingerie_whisper",
     "characterId": "alice_sao",
@@ -16,7 +16,7 @@
     "lighting": "清澈晨曦穿透木窗帘幔，在原木家具与金色长发上镀上一层神圣的暖金微芒",
     "camera": "竖幅低机位构图，浅景深虚化原木梁柱与林间朝雾，金黄晨曦与温润木色柔和相融",
     "mood": "庄重澄澈、田园宁静与深情守护",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

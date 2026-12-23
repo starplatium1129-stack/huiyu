@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reed_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3163,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "reed_arknights_swimsuit_allure",
     "characterId": "reed_arknights",
@@ -16,7 +16,7 @@
     "lighting": "残阳绛紫橘红余晖与掌心金橙火苗温暖呼应，海风卷起微光火星",
     "camera": "略低斜拍的宏大广角海岸构图，凸显悬崖陡峭与晚霞苍茫",
     "mood": "温柔、静谧、蕴含生命守望的微光",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -69,16 +69,8 @@
     "negativeTokens": [],
     "promptProse": "She sits carefully on a flat weathered ledge of the crimson cliffside promontory, looking gently to the side across the rolling ocean while cupping a small luminous golden flame floating above her palms. Nearby on the warm red rock rest a woven rush mat, a dark glass flask, and a smooth piece of sun-bleached driftwood. Natural coastal clutter enriches the ledge: tufts of salt-hardy sea grass bending inland, small tidal droplets clinging to dark basalt cracks, and tiny glowing embers drifting off into the dusk wind. On the left, jagged layered sandstone cliffs plunge steeply toward foaming white breakers, while the right and background stretch across vast mirror-like waves beneath glowing violet-and-amber sunset clouds. Warm flickering firelight softens her hands against expansive cool dusk sea shadows, captured in a low-angle three-quarter wide shot with dramatic depth of field.",
     "animaCaption": "She sits on a flat crimson cliff ledge above the ocean, looking sideways across the waves while cupping a small floating golden flame. A woven rush mat, dark flask, and driftwood rest beside her on the rock. Bending sea grass, dark cracks, and drifting embers mark the edge. Jagged sandstone cliffs drop toward white foam on the left while violet-and-amber sunset waves fill the right background. Warm firelight meets cool dusk shadows in a low-angle three-quarter wide shot.",
-    "nsfwTokens": [
-      "red monokini",
-      "one-piece swimsuit",
-      "high neck",
-      "cutout swimsuit",
-      "gold trim",
-      "tail ornament",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a crimson-and-gold gradient high-neck monokini with flame-shaped waist cutouts and ornate gold rings clasping her dragon tail.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.16,
       0.3,

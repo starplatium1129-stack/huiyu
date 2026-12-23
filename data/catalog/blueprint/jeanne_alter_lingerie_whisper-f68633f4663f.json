@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "jeanne_alter_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3255,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "jeanne_alter_lingerie_whisper",
     "characterId": "jeanne_alter",
@@ -16,7 +16,7 @@
     "lighting": "黑贞掌心因羞怒下意识燃起的暗黑狱火红光，将焦黑暗红紧身吊带与通红的面容映照得如同魔王降世",
     "camera": "playful slightly elevated diagonal shot over the ruffled duvet showing the hidden manga volume and flickering dark-violet sparks",
     "mood": "恼羞成怒、极度傲娇、嘴硬到底的少女心反差萌",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged deep inside a fortress of rumpled dark pillows and fluffy cream blankets atop her private double bed late at night. Clutching a slightly crumpled romance comic with its paper cover nervously torn away tightly against her lap, she twists abruptly sideways with wide startled eyes. A furious crimson blush burns across both cheeks as tiny wisps of crackling dark-violet flame dance playfully around her clenched fist off-camera. Warm bedside lamp glow illuminates the messy stacked pillows, wooden headboard, and scattered hardcover volumes along the nightstand. Dramatic flickering indigo sparks contrast brightly against cozy bedroom shadows for a charmingly flustered comedic moment.",
     "animaCaption": "Tucked deep within fluffy blankets on a dimly lit bedroom bed at night, she sits cross-legged while clutching a hidden paperback manga tightly with both hands. Startled mid-page, she turns sharply away with furiously flushed cheeks, wide embarrassed eyes, and a sputtering grimace of flustered pride. Small flickering tongues of violet-black flame crackle dramatically beside her shoulder in playful magical protest. Rumpled pillows, warm bedside lamp pools, and stacked books on a dark side table frame the cozy bedroom hideout. Sharp warm amber light and eerie glowing violet sparks balance comedic embarrassment with cozy intimacy.",
-    "nsfwTokens": [
-      "black camisole",
-      "black shorts",
-      "bare shoulders",
-      "cleavage",
-      "bare thighs",
-      "loungewear"
-    ],
-    "nsfwProse": "She wears a matte-black flame-resistant compression camisole accented with subtle crimson dragon-crest details and low-rise black athletic sleep shorts showing her bare shoulders and thighs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

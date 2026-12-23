@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3170,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "goldenglow_arknights_lingerie_whisper",
     "characterId": "goldenglow_arknights",
@@ -16,7 +16,7 @@
     "lighting": "暖色台灯与头顶柔光灯打亮桌面工具与发梢，背景卧室沐浴在静谧蓝夜微光中",
     "camera": "竖构图镜前侧拍中近景，柔焦浅景深虚化暖光圆镜与睡前壁灯，营造温馨可爱居家氛围",
     "mood": "可爱、手忙脚乱、温暖治愈",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -71,13 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She sits perched on the cushioned round stool with brows gently knitted, gripping a small wooden brush firmly to smooth out static-puffed strands while glancing down anxiously toward her lap. Above her, a warm glowing vanity mirror frame casts soft peach light across pale patterned bedroom wallpaper. On the bottom left, a small porcelain dish holds tiny wooden hairbrushes resting cleanly on the matte desk surface. On the bottom right, a soft plush throw sits tucked neatly across the round stool rim beside the desk corner. Warm amber bedtime lamplight contrasts gently with cool lavender wall shadows from a vertical candid angle with shallow depth of field.",
     "animaCaption": "In a cozy vertical composition, she sits on a padded stool with a mildly flustered brow, grasping a small wooden comb to gently tame puffy strands while looking down. A round glowing vanity mirror illuminates the upper wallpaper in soft warm light. Across the lower frame, a small porcelain dish rests neatly on the left desk edge while plush cushion folds soften the right corner. Warm peach lamplight contrasts against cool lavender shadows, captured from a candid vertical angle with a softly blurred background.",
-    "nsfwTokens": [
-      "yellow floral camisole",
-      "daisy print",
-      "frilled straps",
-      "matching shorts",
-      "bare shoulders"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,

@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_locker_room",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 876,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "坐于长凳边缘轻按凳面，侧头安静望着半开的金属储物柜与挂灯微光",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
     "camera": "竖幅更衣室人像构图，略偏侧面的平视近景，借长廊灯影与浅景深保留金属柜门线条。",
-    "category": "成人私密",
+    "category": "私密温存",
     "characterId": "asuma_toki",
     "coverageTags": [
       "daily"

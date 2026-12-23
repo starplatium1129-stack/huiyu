@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "karuizawa_kei_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3465,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "karuizawa_kei_lingerie_whisper",
     "characterId": "karuizawa_kei",
@@ -16,7 +16,7 @@
     "lighting": "梳妆台暖黄射灯照亮刚洗完吹干的金色长卷发，在香槟米色丝缎蕾丝细带吊带短裙上泛起温柔的光泽",
     "camera": "Cozy elevated bedroom framing across soft bedside carpet and bed edge",
     "mood": "纯真娇羞、完全信赖、初恋少女的深情交付",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3284,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hu_tao_swimsuit_allure",
     "characterId": "hu_tao",
@@ -16,7 +16,7 @@
     "lighting": "灿烂明亮的夏日纯白强日光照亮清澈水花，半透明的水幽灵在阳光下折射出水晶般的彩色虹光",
     "camera": "wide playful coastal framing across sparkling coral shallows and glowing blue sky",
     "mood": "古灵精怪、狡黠顽皮与让人无可奈何的欢脱可爱",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

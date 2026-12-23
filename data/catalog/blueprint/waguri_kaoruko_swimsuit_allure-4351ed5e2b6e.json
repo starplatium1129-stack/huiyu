@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_kaoruko_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3321,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "waguri_kaoruko_swimsuit_allure",
     "characterId": "waguri_kaoruko",
@@ -16,7 +16,7 @@
     "lighting": "明亮上午阳光穿透半透明遮阳伞布，在桌面与玻璃器皿上形成斑驳柔光与通透高光",
     "camera": "微俯拍四分之三侧面广角构图，浅景深，背景海平面略微虚化",
     "mood": "清新、惬意、充满夏日甜美气息",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -69,10 +69,7 @@
     "negativeTokens": [],
     "promptProse": "She sits on a timber chair under a canvas parasol, holding a glass bowl of strawberry shaved ice and looking down at the spoon. On the slatted table stand a condensation-beaded iced tea glass, a small porcelain saucer holding extra fruit slices, and a striped paper napkin tucked beneath a wooden menu block. A pair of sunglasses, a woven straw bag resting on the edge of an empty chair, and paper wrappers add seaside clutter. To the left sits the bright pastel counter of the boardwalk dessert kiosk, to the right stretches a low rope railing overlooking pale sand, and in the background gentle whitecaps roll across the turquoise sea. Bright morning sunlight filters softly through the overhead canopy while a coastal breeze stirs loose hair strands, framed from a slightly elevated three-quarter wide shot with depth of field.",
     "animaCaption": "She sits at a wooden patio table under a beach parasol, cradling a glass bowl of strawberry shaved ice while looking down at the dessert spoon. A chilled tea glass, a small ceramic dish of sliced strawberries, and folded paper napkins sit near the bowl. Sunglasses, a woven bag on the neighboring chair, and droplets of condensation mark the table surface. Left shows the painted dessert hut window, right reveals a wooden fence, and the sparkling ocean fills the background. Filtered morning sun creates crisp shadows as a breeze drifts by, captured in a slightly elevated three-quarter wide shot.",
-    "nsfwTokens": [
-      "cleavage",
-      "midriff"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.12,

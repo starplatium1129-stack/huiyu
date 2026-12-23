@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_stigmata_fever_hugged_blush",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 212,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "caren_stigmata_fever_hugged_blush",
     "title": "卡莲 · 烛光忏悔室的静谧依偎",
@@ -74,19 +74,12 @@
       "fragile",
       "sweet"
     ],
-    "adult": true,
+    "adult": false,
     "sampleRating": "All",
     "animaCaption": "In a wide horizontal interior scene, she rests curled on a dark oak bench inside a quiet wooden booth, leaning gently near the carved lattice divider with lowered eyes and softly flushed cheeks illuminated by candlelight. Worn floorboards catch delicate crisscross shadows thrown through the fine timber screen. Opposite her seat, a wrought-iron wall sconce holds slender beeswax candles beside aged rough limestone masonry. Warm golden flame tones meet deep cool stone shadows, creating hushed emotional intimacy and a softly blurred background.",
     "compositionIntent": "group",
-    "nsfwTokens": [
-      "black and white vestments",
-      "gold embroidery",
-      "white cross collar",
-      "detached sleeves",
-      "sweat",
-      "flushed skin"
-    ],
-    "nsfwProse": "She wears her black-and-white gold-embroidered clerical vestments with white cross collar and detached sleeves, trembling with fever as she presses into her partner's shoulder.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.16,
       0.04,

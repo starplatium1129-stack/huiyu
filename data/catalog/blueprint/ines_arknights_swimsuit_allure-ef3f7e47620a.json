@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ines_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3120,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ines_arknights_swimsuit_allure",
     "characterId": "ines_arknights",
@@ -16,7 +16,7 @@
     "lighting": "低垂晚霞将海面与浪花染成炽热琥珀与紫红，背光黑礁石形成凌厉冷暗剪影边缘",
     "camera": "低角度广角构图，放大汹涌浪花与辽阔海岸线的戏剧纵深感",
     "mood": "冷冽辽阔、黄昏苍茫、暗潮涌动",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -67,16 +67,8 @@
     "negativeTokens": [],
     "promptProse": "She perches sideways on a high ledge of dark volcanic sea rock, bracing one hand against the rough basalt while looking away toward the glowing tidal horizon. Foreground details feature jagged wet stones, clinging white sea foam, and glistening tide pool ripples near her feet. Natural coastal clutter includes dried tangled kelp strands, scattered pale mussel shells, and salt-bleached driftwood wedged in crevices. Towering craggy sea stacks frame the left edge while deep violet ocean swells roll under fiery sunset clouds across the right background. Warm magenta horizon light clashes sharply with cool slate rock shadows as wind whips sea spray upward, captured in a dramatic low-angle wide shot.",
     "animaCaption": "She perches on a ledge of dark volcanic rock, bracing one hand on the stone and looking away at the sunset sea horizon. Jagged wet rocks and foaming tide pools fill the foreground. Tangled kelp, mussel shells, and driftwood cling to crevices. Craggy sea stacks rise on the left while magenta waves sweep across the right background. Fiery dusk horizon light outlines jagged dark basalt as fine white sea spray drifts upward, framed in a dramatic low-angle three-quarter wide shot.",
-    "nsfwTokens": [
-      "black bikini",
-      "highleg bikini",
-      "strappy bikini",
-      "underbust straps",
-      "sheer black robe",
-      "open robe",
-      "bare midriff"
-    ],
-    "nsfwProse": "She wears an obsidian-black and dark-violet high-leg strappy bikini with crossing underbust cords beneath an open, billowing sheer black beach robe.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.14,
       0.34,

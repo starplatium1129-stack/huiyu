@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "isshiki_iroha_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3317,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "isshiki_iroha_swimsuit_allure",
     "characterId": "isshiki_iroha",
@@ -16,7 +16,7 @@
     "lighting": "炎热的纯白正午光线被伞面过滤成温软粉润的室内调漫射光，照亮泛红的腮帮与光洁锁骨",
     "camera": "Bright sunlit three-quarter framing under crisp striped canvas shade, turquoise ocean sparkles dancing across the wooden deck behind her.",
     "mood": "假装防备、刻意撩拨中透出毫无掩饰的少女心动",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

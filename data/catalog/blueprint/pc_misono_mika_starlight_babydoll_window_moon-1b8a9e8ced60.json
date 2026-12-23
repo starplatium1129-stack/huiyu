@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_misono_mika_starlight_babydoll_window_moon",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19047,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_misono_mika_starlight_babydoll_window_moon",
     "characterId": "misono_mika",
@@ -19,7 +19,7 @@
     "mood": "梦幻、宁静、温柔、浪漫",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -65,12 +65,8 @@
     "promptProse": "She sits with knees tucked gracefully atop a cushioned stone window seat inside a grand arched opening, turning her head sideways to gaze out toward a luminous crescent moon and dense starfield. On the foreground ledge sit a delicate glass vase holding pale wildflowers, a small brass candle holder with a warm taper, and an open leather-bound diary. Soft bedtime clutter rests nearby with a folded soft blanket near her feet, a tiny porcelain trinket dish, and a stray silk-like ribbon resting beside the stone mullion. To the left spans the sweeping starry sky framed by carved gothic stonework, while tall velvet drapes and a warm gilded room glow softly in the right background. Silver-blue moonlight contrasts against the intimate candle flicker as sheer gauze drifts gently inside the frame from a low-angle three-quarter wide shot.",
     "animaCaption": "She sits with knees tucked on a cushioned arched window seat, turning her head aside to gaze at the crescent moon and starry sky. A glass vase of pale wildflowers, a lit brass candle holder, and an open diary rest on the foreground ledge. A folded soft blanket near her feet, a porcelain trinket dish, and a loose ribbon sit by the stone mullion. Carved stonework frames the starry left sky while dark drapes and a gilded chamber sit in the right background. Cool silver moonlight meets warm candle glow with drifting gauze in a low-angle three-quarter wide shot.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "sheer chiffon babydoll",
-      "bare legs",
-      "delicate shoulder straps"
-    ],
-    "nsfwProse": "Translucent pastel chiffon layers and feather-trimmed straps drape airily over her shoulders and thighs in the moonlight.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

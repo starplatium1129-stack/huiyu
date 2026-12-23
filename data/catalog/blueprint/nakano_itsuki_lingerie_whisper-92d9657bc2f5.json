@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_itsuki_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3392,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:38.612935400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nakano_itsuki_lingerie_whisper",
     "characterId": "nakano_itsuki",
@@ -16,7 +16,7 @@
     "lighting": "突兀按开的厨房顶灯白光，照亮了餐桌上的蒸笼与少女通红的双颊",
     "camera": "竖构图平视近距侧拍，暖黄台灯与冷蓝夜窗形成鲜明反差，浅景深，电影景深",
     "mood": "五妹特有的贪吃反差萌与认真被撞破时的极致羞涩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -73,15 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She sits upright on the cushioned dining chair holding a warm fluffy steamed bun in both hands, her cheeks puffed slightly as her flushed gaze flicks nervously toward the side doorway. High overhead, a minimalist matte pendant lamp casts a soft circular amber glow down over the darkened kitchen ceiling. Near the lower left corner, a round bamboo steamer sits on the counter corner releasing a single faint wisp of curling white steam. To the lower right, a plain clear glass filled with warm milk rests squarely on a round cork coaster atop smooth stone. Warm kitchen illumination contrasts cool midnight window shadows in a playful candid vertical frame with shallow depth of field.",
     "animaCaption": "A young woman sits on a kitchen chair late at night, holding a warm steamed bun between both hands with puffed cheeks and a surprised glance toward the doorway. Above her hangs a simple matte pendant lamp spreading warm golden light across the upper counter. In the lower corners, a bamboo steamer trails thin vapor on the left while a glass of milk rests on a cork coaster on the right. Warm amber lighting contrasts cool night shadows in a candid vertical photograph with shallow depth of field.",
-    "nsfwTokens": [
-      "red cotton camisole",
-      "buttoned nightgown",
-      "star embroidery",
-      "spaghetti straps",
-      "pajamas",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a cozy scarlet-red cotton button-front camisole nightdress embroidered with tiny golden stars along the neckline and fastened with pearl buttons.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosmontis_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3138,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rosmontis_arknights_lingerie_whisper",
     "characterId": "rosmontis_arknights",
@@ -16,7 +16,7 @@
     "lighting": "床头小蘑菇夜灯散发的温润浅粉暖光，柔化了悬浮金属战术构件的冰冷感",
     "camera": "gentle elevated wide view framing plush pillows and floating panels",
     "mood": "纯洁无垢的幼小依恋，被残酷实验伤害后在避风港中找到的极致安宁",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "Inside a peaceful sci-fi bedroom late at night, she nestles deeply into a mound of oversized plush pillows, cradling a small well-worn notebook gently against her chest. Her soft cat ears fold slightly downward in sleepy reassurance while her clear pale blue eyes gaze serenely toward a gentle night lamp on the corner sill. Around the upper corners of the quiet room, three sleek monolithic defensive panels hover motionless in mid-air, tracing faint soothing teal light rings against matte wall panels. Soft woven throws, rounded shelving, and cool moonlight drifting past blinds soften the metallic silhouettes into comforting stillness. Subtle ambient particles twinkle near the bedside lamp, wrapping the tranquil sanctuary in safe bedtime quiet.",
     "animaCaption": "Late at night in a quiet personal cabin, she nestles inside a soft mound of plush pillows cradling a small cherished notebook. Her relaxed cat ears droop gently as her clear pale blue eyes drift softly toward a dim bedside glow. Sleek tactical monolith panels hover quietly in the air around her, rimmed with faint soothing teal rings. Soft woven blankets and filtered cool moonlight balance the calm futuristic architecture. Tender amber lamp glow and floating light specks establish a deeply reassuring, sleepy stillness.",
-    "nsfwTokens": [
-      "light green babydoll",
-      "mint cotton nightgown",
-      "spaghetti straps",
-      "scalloped trim",
-      "pajamas",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a soft cloud-like pale mint-green cotton babydoll slip dress with white scalloped trim and tiny embroidered paw details.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.24,
       0.3,

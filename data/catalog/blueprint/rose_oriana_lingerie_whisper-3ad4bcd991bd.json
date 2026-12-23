@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rose_oriana_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3509,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rose_oriana_lingerie_whisper",
     "characterId": "rose_oriana",
@@ -16,7 +16,7 @@
     "lighting": "满月无暇的银白冷光如聚光灯般笼罩全身，在白金长发与透光衣裙上形成圣洁光晕",
     "camera": "majestic horizontal framing across the moonlit reflection pool toward broken marble columns and starlit sky",
     "mood": "高洁剑姬褪去王冠后的纯粹忠诚与圣洁献身精神",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -69,16 +69,8 @@
     "negativeTokens": [],
     "promptProse": "She kneels solemnly upon pale carved stone steps beside a still moonlit temple terrace pool deep at midnight. One graceful hand presses softly over her heart in quiet devotion while her other palm steadies lightly beside her knee. Long golden hair ripples gently like silk in the cool night breeze as her resolute eyes look off-camera toward shadowed marble pillars. An elegant slender sword leans silently against a fractured stone pedestal along the edge of the glassy reflecting pool. Silver moonlight cascades cleanly across shimmering water and weathered ruins, giving her silent vow an awe-inspiring, timeless grace.",
     "animaCaption": "She kneels poised on ancient stone steps overlooking a calm reflecting pool on a ruined temple terrace at night. Pressing one hand earnestly against her chest, she holds a solemn vow while golden hair billows gently in the breeze. Her resolute tender gaze reaches off-camera across cool moonlit shadows between tall broken marble pillars. A sleek slender sword stands resting quietly against a carved stone edge beside the mirror-clear water. Brilliant silver moonlight pours over stone and ripples alike, bathing the nocturnal oath in serene majesty.",
-    "nsfwTokens": [
-      "white nightgown",
-      "slip dress",
-      "one-shoulder",
-      "sheer",
-      "gold trim",
-      "bare shoulder",
-      "collarbone"
-    ],
-    "nsfwProse": "She wears a semi-sheer pure white Grecian one-shoulder chiffon slip nightgown fastened at the right shoulder with an antique gold wing clasp.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.16,

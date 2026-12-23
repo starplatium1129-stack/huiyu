@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kurokawa_akane_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3275,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kurokawa_akane_lingerie_whisper",
     "characterId": "kurokawa_akane",
@@ -16,7 +16,7 @@
     "lighting": "床头柔和阅读灯集中照亮剧本纸页与枕面，周围夜色温馨静谧",
     "camera": "微俯三分之二侧角竖屏抓拍，前景自然虚化荧光笔盒",
     "mood": "沉浸、细腻、柔和而充满专注魅力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -79,17 +79,8 @@
     ],
     "promptProse": "She lies prone across soft piled bedding with her chin propped gently against a plush pillow, one fingertip pausing along an open script page as her gaze studies the text intently off-camera. Above her stretches a smooth matte bedroom wall washed in soft amber glow from a warm wall sconce. Toward the lower left rests an open plastic stationery box filled with pastel highlighter markers beside crumpled sticky notes. Across the lower right spread textured ivory linen sheets softened by cool blue moonlight filtering past closed blinds. Warm desk-lamp amber balances crisp midnight blue shadow in a vertical candid angle with shallow depth of field.",
     "animaCaption": "Stretched comfortably on her stomach across a plush mattress, she rests her chin on a soft pillow with one fingertip marking a line inside a thick open script resting across soft folds. A soft warm wall sconce lights the pale bedroom wall high overhead. Pastel highlighters sit near the lower foreground beside rumpled ivory bedsheets brushed by faint cool window light. Warm reading glow plays against quiet night shadows in a vertical candid framing rendered with shallow focus.",
-    "nsfwTokens": [
-      "purple nightgown",
-      "silk",
-      "slip dress",
-      "spaghetti straps",
-      "open back",
-      "bare shoulders",
-      "bare back",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a pearlescent lavender watered-silk camisole slip with delicate double straps and a deep-V open back over her bare shoulders and bare legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

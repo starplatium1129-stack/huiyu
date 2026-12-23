@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_r18_bed_late",
-  "revision": 17,
+  "revision": 18,
   "sortOrder": 634,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "斜靠在松软床头靠枕间，双手轻抱软枕，头顶微光映亮微卷发梢，目光柔和望向窗外夜色",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@anmi",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "camera": "竖构图平视斜拍，人物斜倚中景床头靠枕，上方微光与窗棂留白，底部被褥虚化",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "exusiai_arknights",
     "coverageTags": [
       "iconic"

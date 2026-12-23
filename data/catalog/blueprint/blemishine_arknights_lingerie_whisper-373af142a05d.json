@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "blemishine_arknights_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3148,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "blemishine_arknights_lingerie_whisper",
     "characterId": "blemishine_arknights",
@@ -16,7 +16,7 @@
     "lighting": "桌面放大镜环形暖光灯照亮齿轮零件，在少女专注发光的脸庞上投下清晰的轮廓光",
     "camera": "竖幅贴近视角，暖黄台灯与冷蓝夜色对比，浅景深虚化背景",
     "mood": "工匠专注、元气阳光、毫无距离感的温暖亲近",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -72,15 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged beside a low wooden table, holding a tiny brass gear steadily between her fingers while guiding precision tweezers with a focused downward gaze. Above her, a warm brass workshop pendant lamp casts a gentle amber pool across the quiet timber ceiling. Beside the low table edge, neatly arranged wooden trays display small metallic springs, tiny screws, and dark walnut grain softened by dim shadows. Below her on the thick woven carpet, scattered brass clock gears sit near an open wooden compartment toolbox resting flat against the floor. Warm amber lamplight contrasts with cool slate-blue midnight light from the room interior, captured in vertical candid framing with shallow depth of field.",
     "animaCaption": "She sits cross-legged beside a low wooden table late at night, holding a tiny brass gear steadily while adjusting it with fine metal tweezers and looking downward intently. Above, a warm brass pendant lamp illuminates the dim ceiling beams. On the floor nearby, small brass gears rest next to an open wooden toolbox against a softly patterned woven rug. Cool slate shadows balance the golden worklight across wood and metal textures. Framed vertically with shallow depth of field and a softly blurred background.",
-    "nsfwTokens": [
-      "yellow jumpsuit",
-      "plaid",
-      "buttoned pajamas",
-      "rolled-up sleeves",
-      "pajamas",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a roomy golden-yellow gingham cotton-linen lounge jumpsuit with a buttoned front and rolled cuffs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

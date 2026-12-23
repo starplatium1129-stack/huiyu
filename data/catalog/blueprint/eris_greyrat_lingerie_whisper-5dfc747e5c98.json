@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eris_greyrat_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3272,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "eris_greyrat_lingerie_whisper",
     "characterId": "eris_greyrat",
@@ -16,7 +16,7 @@
     "lighting": "庭院穿透月光与室内单柄火把的烈光，照亮汗津津的结实腹部与绯红棉质运动短背心",
     "camera": "竖幅贴近柔和构图，温润木光与微凉傍晚蓝影交融，浅景深虚化",
     "mood": "野性不羁、筋疲力尽、不服输的傲娇与依赖",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -76,16 +76,8 @@
     "negativeTokens": [],
     "promptProse": "She rests flat on her back across the thick floor rug, flinging both relaxed arms overhead while turning her flushed cheek sideways off-frame toward quiet twilight air to catch her breath. Above her head level, warm honey cedar wall panels glow softly with the last lingering streaks of late evening radiance. At the lower left, a dark wooden practice sword lies flat and steady parallel to the baseboard under gentle matte sheen. At the lower right, a neatly folded cream cotton towel sits undisturbed in crisp cool slate shadows near the rug fringe. Golden fading sunlight balances cool twilight blue shadows across polished floorboards, captured in vertical candid framing with shallow depth of field.",
     "animaCaption": "She sprawls comfortably on her back atop a thick woven rug after practice, extending both tired arms loosely while turning her flushed face sideways off-frame to rest quietly. Warm cedar wall panels glow softly overhead. Below left, a dark wooden practice sword lies flat; below right, a neatly folded cream towel rests in cool shadow. Lingering golden twilight light meets slate-blue evening shade in vertical candid framing with shallow depth of field and softly blurred background details, natural candid film texture.",
-    "nsfwTokens": [
-      "red crop top",
-      "ribbed tank top",
-      "grey shorts",
-      "boxing shorts",
-      "bare midriff",
-      "toned abs",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a sweat-wicking crimson ribbed cotton crop tank revealing her toned midriff paired with loose heather-grey boxing sleep shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

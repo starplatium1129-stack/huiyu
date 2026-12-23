@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rena_liechtenauer_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3498,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rena_liechtenauer_swimsuit_allure",
     "characterId": "rena_liechtenauer",
@@ -16,7 +16,7 @@
     "lighting": "外海强烈的明亮日光在洁白甲板与镀铬栏杆上反射出耀眼星芒，香槟杯在阳光下折射出琥珀金光",
     "camera": "wide exhilarating bow-deck framing tilted gently with sunlit open sea spray",
     "mood": "自信开朗、异国贵族的落落大方与豪情万丈的夏日浪漫",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuigahama_yui_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3253,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yuigahama_yui_swimsuit_allure",
     "characterId": "yuigahama_yui",
@@ -16,7 +16,7 @@
     "lighting": "盛夏上午饱满通透的明亮日光，波光四射",
     "camera": "横向宽幅明快侧拍，浅景深虚化前景飞溅水花与远处沙滩伞阵，暖金阳光对比清澈天蓝",
     "mood": "元气开朗、热情洋溢、直率真诚的青春心动",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

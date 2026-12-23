@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3363,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "fiona_frost_lingerie_whisper",
     "characterId": "fiona_frost",
@@ -16,7 +16,7 @@
     "lighting": "百叶窗透入的城市冷灰月光，在墨灰色莫代尔修身吊带裙上勾勒出冷酷特工的高冷线条",
     "camera": "竖幅克制冷峻构图，室内清冷蓝灰日光与红茶暖琥珀反光对照，浅景深虚化",
     "mood": "扑克脸冷面、内心狂热痴情、极致反差的单相思特工",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

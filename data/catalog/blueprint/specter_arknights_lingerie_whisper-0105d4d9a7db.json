@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "specter_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3152,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "specter_arknights_lingerie_whisper",
     "characterId": "specter_arknights",
@@ -16,7 +16,7 @@
     "lighting": "顶灯暖光与月夜冷蓝光斜照石粉与雕塑棱角",
     "camera": "竖屏略高斜侧抓拍，人物居右轻坐，左侧雕塑与月窗形成艺术纵深",
     "mood": "冷冽优雅、狂想褪去后的静谧专注",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -76,16 +76,8 @@
     "negativeTokens": [],
     "promptProse": "She sits calmly upon a weathered timber studio bench, resting cool fingertips softly against the smooth curve of a pale carved marble sculpture while turning her quiet gaze aside toward silvery moonlight streaming across the studio window. Above her, tall industrial skylights reveal deep indigo night skies dusted faintly with pale nocturnal haze. Along the left side, an unfinished classical marble bust rests solidly atop a flour-dusted wooden plinth shimmering quietly in cool lunar light. Down across the concrete floor lie scattered fine pale marble shavings beside a worn wooden mallet resting near the bench foot. Cool icy silvery moonlight balances faint warm interior shadows in a poetic vertical candid perspective sculpted by gentle shallow depth of field.",
     "animaCaption": "She rests serenely on a plain wooden bench inside a quiet sculpture workshop, touching a pale carved marble statue softly as she gazes aside toward cool window moonlight. Tall skylight panes open overhead toward deep indigo night skies draped in faint mist. To the left stands a finished marble bust above pale stone-dusted concrete flooring and a wooden mallet. Cool silvery moonlight carves soft shadows across pale stone in an artistic vertical candid view with delicate shallow depth of field.",
-    "nsfwTokens": [
-      "black lingerie",
-      "black lace bra",
-      "black panties",
-      "strappy panties",
-      "sheer mesh",
-      "cutout",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a gothic ink-black sheer coral-lace underwire bralette and strappy hip-cutout briefs trimmed with fine black mesh.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.19,
       0.3,

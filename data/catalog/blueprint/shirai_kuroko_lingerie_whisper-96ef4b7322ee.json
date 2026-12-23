@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3413,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shirai_kuroko_lingerie_whisper",
     "characterId": "shirai_kuroko",
@@ -16,7 +16,7 @@
     "lighting": "书桌台灯洒出清晰偏暖的局部光束，床角与窗外校园夜景浸在微凉的蓝灰夜影中",
     "camera": "略高三分之二斜侧竖屏抓拍，前景青蛙抱枕与散落小件增添生活气息",
     "mood": "俏皮、慌张、充满少女宿舍烟火气的深夜小插曲",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,17 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She half-kneels hurriedly along the edge of her dormitory mattress, gathering a compact metal spray canister neatly against a folded cloth with both hands while glancing alertly sideways toward the wooden door off-camera. Overhead rise pale cream dorm walls taped casually with colorful pop posters glowing dimly beneath warm ceiling fixtures. Along the left side waits a neat polished student desk stacked with tidy binders glowing softly in lamp light. Beneath her sit fluffy white cotton sheets beside a bright cheerful green frog plushie tilted playfully near the corner. Warm amber dorm lighting balances cool late-night doorway shadows in a vertical candid angle using shallow depth of field.",
     "animaCaption": "Half-kneeling hurriedly at the edge of her dorm bed late at night, she gathers a small metal canister with a folded towel while glancing nervously toward the door. Poster-covered cream walls glow warmly below ceiling fixtures high overhead. A tidy student desk anchors the left side above crisp white sheets beside a cheerful green frog plushie. Cozy amber indoor glow contrasts with cool shadowed corners inside a lively vertical candid framing using shallow focus across the natural vertical frame.",
-    "nsfwTokens": [
-      "lingerie",
-      "red bra",
-      "sheer lace",
-      "garter belt",
-      "garter straps",
-      "stockings",
-      "cleavage",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a crimson sheer lace underwire bra set paired with intricate black garter belt straps and lace-topped stockings.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

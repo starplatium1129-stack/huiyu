@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_hotel_poolside_steamy_straddle",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2242,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kei_hotel_poolside_steamy_straddle",
     "characterId": "karuizawa_kei",
@@ -57,19 +57,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "pink bikini",
-      "striped bikini",
-      "halterneck",
-      "side-tie bikini bottom",
-      "cleavage",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a pink-and-white striped halterneck string bikini with side-tie bottoms, water droplets glistening across her collarbone, cleavage, and bare thighs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "sceneTags": [
       "indoor_pool",
       "poolside_steps",

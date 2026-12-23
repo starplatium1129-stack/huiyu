@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "alisa_mikhailovna_kujou_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3250,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "alisa_mikhailovna_kujou_lingerie_whisper",
     "characterId": "alisa_mikhailovna_kujou",
@@ -16,7 +16,7 @@
     "lighting": "落地窗外东京繁华灯海的远景冷光，与室内床头淡天蓝色柔光相映成趣",
     "camera": "竖幅微俯构图，浅景深虚化玻璃窗棂与远方城市光晕，冷蓝夜色与室内暖灯柔美对比",
     "mood": "极度娇羞、欲盖弥彰的傲娇与深藏的情愫",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,10 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She sits softly hugging both knees close on a plush cream wool floor cushion, resting her chin comfortably atop her crossed forearms while turning her blushing face gently aside toward the quiet starlit window. High above, tall dark aluminum window mullions frame sweeping indigo night skies tinted with faint horizon glow. Heavy neutral linen curtain folds gather neatly along the far left and right margins, catching faint ambient room warmth. Across the bottom edge, smooth pale ash floorboards meet the soft rounded fringe of the plush woven mat. Cool nocturnal indigo reflections soften warmly against dim ivory interior lamplight in vertical candid framing with shallow depth of field.",
     "animaCaption": "She sits curled comfortably hugging her knees on a thick wool window cushion, resting her chin softly on her folded arms while turning her slightly flushed face off toward the night glass. Overhead, slender dark mullions frame a vast deep-blue evening sky. Soft gathered linen curtains flank both left and right edges. Smooth pale ash floorboards anchor the lower edge. Cool twilight blue contrasts subtly with gentle warm room lamp glow in vertical candid framing with shallow depth of field.",
-    "nsfwTokens": [
-      "bare thighs",
-      "collarbone"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.28,

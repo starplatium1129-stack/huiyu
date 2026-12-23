@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_ikaros_slip_night_veranda_stars",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19037,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_ikaros_slip_night_veranda_stars",
     "characterId": "ikaros",
@@ -19,7 +19,7 @@
     "mood": "空灵、静谧、温柔",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -67,12 +67,8 @@
     "promptProse": "She sits serenely along the edge of a quiet Japanese wooden veranda beneath a star-filled sky, resting one palm gently over her chest while lifting her gaze off-camera toward shimmering constellations. A small glass wind chime, a low wooden step stone, and a ceramic tea cup on a saucer anchor the peaceful foreground. Fallen garden leaves, faint dew sheen, and dark grass tips clutter the mossy border below. Dimly lit shoji sliding doors frame the left corridor, while dark cedar silhouettes open wide toward a vast glittering Milky Way across the right night sky. Cool starlit indigo contrasts softly against faint warm lantern glow inside as gentle breeze nudges the glass chime, framed from a candid low angle.",
     "animaCaption": "She sits calmly on a wooden engawa under brilliant stars, resting one hand gently over her heart while looking upward off-camera. A glass wind chime, a garden stone, and a small teacup sit peacefully nearby. Dewey grass blades and fallen leaves dot the shadowed edge. Softly glowing shoji doors anchor the left wall, while tall cedar shadows frame a bright starry expanse on the right. Crisp silver starlight balances faint amber interior glow as delicate breeze sways the chime, shot from a candid low angle.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "strapless silk slip",
-      "bare shoulders",
-      "ethereal allure"
-    ],
-    "nsfwProse": "The feather-trimmed strapless white silk georgette bodice hugs her figure softly, leaving her shoulders and open back bare around her wings.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

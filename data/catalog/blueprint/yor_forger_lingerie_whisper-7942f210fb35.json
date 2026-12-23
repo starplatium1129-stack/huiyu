@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yor_forger_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3259,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yor_forger_lingerie_whisper",
     "characterId": "yor_forger",
@@ -16,7 +16,7 @@
     "lighting": "梳妆镜两侧暖黄灯珠发出温和光晕，窗外深沉蓝夜与室内温润木色相融",
     "camera": "竖屏居中暖光静拍，梳妆台柔光晕染苹果盘与精致木盒",
     "mood": "温婉安宁、卸下日常疲惫后的温柔从容",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -75,16 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She sits gracefully poised on a padded round stool before a wooden vanity table gently smoothing brushed dark hair tips with slender fingertips, tender eyes lowered peacefully toward a carved sewing box and glossy apples beside the mirror. High above, matte cream plaster walls soak softly in mellow amber sconce light fading cleanly into deep restful evening shadow. Cozy domestic quiet frames both vertical margins gracefully without distraction. Along the lower edge, smooth polished tabletop lacquer highlights the rustic wooden keepsake box beside a ceramic plate cradling crisp red fruit. Warm golden late-night light balances cool tranquil bedroom corners in a serene vertical perspective with shallow depth of field.",
     "animaCaption": "She rests calmly upon a cushioned round stool at a wooden bedroom vanity late at night, fingertips gently smoothing loose hair ends while her soft gaze drifts toward a wooden sewing box and red apples resting beside the mirror. Warm sconce light washes smooth cream walls softly overhead into quiet shadow. Rustic wood textures and glossy red fruit anchor the lower foreground cleanly. Cozy amber glow offsets gentle evening shadows in a graceful vertical portrait with blurred background.",
-    "nsfwTokens": [
-      "red nightgown",
-      "knit dress",
-      "halterneck",
-      "backless",
-      "black lace",
-      "bare back",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a body-skimming scarlet soft-knit halter slip gown trimmed with subtle black floral lace and criss-cross open-back straps across her bare shoulders and back.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "mimori_byakuya_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3264,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "mimori_byakuya_lingerie_whisper",
     "characterId": "mimori_byakuya",
@@ -16,7 +16,7 @@
     "lighting": "吧台上方悬挂的一盏复古小吊灯，散发浓郁甜润的暖黄色光晕",
     "camera": "Intimate warm kitchen counter view lit by low overhead pendant lamp",
     "mood": "魔法少女与恶之参谋的荒诞甜蜜日常，纯真无邪又直球心动",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

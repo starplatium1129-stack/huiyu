@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3133,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "w_arknights_swimsuit_allure",
     "characterId": "w_arknights",
@@ -16,7 +16,7 @@
     "lighting": "正午明烈海边日光直晒，铁锈橙红与碧蓝海水形成鲜明高反差",
     "camera": "略低角度斜侧广角取景，开阔通透浅景深",
     "mood": "狂放、明朗、戏谑、燥热",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -66,16 +66,8 @@
     "negativeTokens": [],
     "promptProse": "She sits perched casually atop a massive rusted orange steel mooring buoy resting in shallow foaming surf, balancing a chunky plastic water blaster over one shoulder while looking off to the side toward crashing waves. A weathered driftwood plank nearby holds an open insulated cooler box, a crushed soda can, and a folded linen cloth pinned beneath a smooth stone. Barnacle-encrusted chain links, tangled blue fishing rope, and scattered sea-glass shards litter the wet pebbled shoreline near her feet. A half-submerged corroded naval mine shell tilts dramatically along the left shallows, while sunlit rocky headlands and bright drifting clouds dominate the right background. Blazing midday sunlight creates sharp shadows and sparkling sea spray as bright waves surge across the pebbles in a low-angle wide shot, candid three-quarter framing, depth of field.",
     "animaCaption": "She perches casually on a rusted orange buoy in shallow surf, balancing a water blaster while looking toward waves. A driftwood plank holds a cooler box, a crushed soda can, and a folded linen cloth weighted by a stone. Barnacled chain links, tangled fishing rope, and sea glass clutter the wet pebbles near her feet. A corroded mine shell tilts in the left shallows, while rocky headlands and bright clouds fill the right background. Blazing midday sun sparks sea spray across waves in a low-angle wide shot, candid framing.",
-    "nsfwTokens": [
-      "cropped rashguard",
-      "black and red jacket",
-      "unzipped",
-      "red bikini bottom",
-      "side-tie bikini bottom",
-      "bare midriff",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a carbon-black cropped zip-up rashguard sprayed with crimson graffiti, worn partly unzipped over red tie-side micro bikini bottoms.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.14,
       0.25,

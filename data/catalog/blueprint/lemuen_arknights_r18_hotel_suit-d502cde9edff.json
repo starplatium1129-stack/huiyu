@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "lemuen_arknights_r18_hotel_suit",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 565,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "安静坐在落地窗前的轮椅上微微侧身，一手轻搭扶手，视线越过窗棂望向层叠的城市灯火",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@anmi",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "camera": "竖屏挑高窗侧抓拍，借半透帘幕框出纵深夜景与浅景深层次",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "lemuen_arknights",
     "description": "五星级酒店落地窗前俯瞰着城市璀璨夜色，蕾缪安穿着松开的西装与长裤坐在轮椅上侧身回眸，夜色与头顶光环交织成梦幻的光晕。她轻咬朱唇低语——「今夜的巡逻与职责已经全部结束了……抱我到床上去吧，我的指挥官。」",
     "id": "lemuen_arknights_r18_hotel_suit",
@@ -23,16 +23,8 @@
       "nude",
       "topless"
     ],
-    "nsfwProse": "Her tailored hotel trouser suit jacket hangs open with her shirt unbuttoned at the collar, revealing her bare collarbone and soft cleavage above matching loose trousers.",
-    "nsfwTokens": [
-      "suit",
-      "open jacket",
-      "unbuttoned shirt",
-      "open collar",
-      "collarbone",
-      "cleavage",
-      "pants"
-    ],
+    "nsfwProse": "",
+    "nsfwTokens": [],
     "outfitId": "hotel_trouser_suit",
     "promptProse": "She sits calmly in a wheelchair before the tall arched window, turning her shoulders slightly as one hand rests softly on the armrest while her gaze drifts outward across the distant glittering skyline. High above, tall dark wooden mullions rise toward a heavy carved cornice draped with pale sheer curtains. To the left and right, fluted classical columns frame long cascades of heavy pleated drapery catching faint room glow. Beneath the chair wheels, polished herringbone parquet reflects scattered pinpoints of amber city light. Warm interior wall lamp glow contrasts against the deep indigo urban night through a candid vertical composition softened by delicate shallow depth of field.",
     "promptTokens": [

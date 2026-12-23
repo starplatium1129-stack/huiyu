@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "renge_mangekyou_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3486,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "renge_mangekyou_swimsuit_allure",
     "characterId": "renge_mangekyou",
@@ -16,7 +16,7 @@
     "lighting": "深紫与绛红交融的暮色霞光倾泻在镜面浅滩上，折射出梦幻冷冽的万花筒反光",
     "camera": "略低角度的四分之三斜侧广角构图，浅景深凸显指尖涟漪与虚化的暮色海面",
     "mood": "神秘、幽邃、超然静谧的逢魔余晖",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -70,16 +70,8 @@
     "negativeTokens": [],
     "promptProse": "She sits calmly on a smooth wet obsidian rock at the edge of the shallow tide, hovering her fingertips just above the surface while gazing downward at the fractured dusk reflections. In the foreground, shallow rippling seawater scatters iridescent crimson and violet light across rounded pebbles and small driftwood fragments. Scattered nearby sit a weathered glass prism resting on flat stone, translucent sea shells tucked into crevices, and a faint line of pale foam clinging to the dark sand. Dark jagged sea stacks rise on the left framing the glowing lagoon, while on the right the endless twilight ocean recedes beneath layered purple clouds in the deep background. Deep magenta twilight contrasts with obsidian shadow as subtle ripples spread outward from her lowered fingers, framed in a low-angle three-quarter candid wide shot with soft depth of field.",
     "animaCaption": "She sits quietly on a smooth wet obsidian rock, hovering her fingertips over shallow water while looking down at shimmering twilight reflections. Rippling tide pools scatter crimson and violet glints across dark pebbles and pale driftwood. A small glass prism, scattered sea shells, and damp foam clutter the rocky shore. Jagged sea stacks frame the left edge while the endless dusk ocean stretches right beneath heavy purple clouds in the background. Rich magenta twilight contrasts with dark stone as gentle ripples drift outward, captured in a low-angle three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "black and purple swimdress",
-      "gothic swimsuit",
-      "corset lacing",
-      "spiderweb lace",
-      "frilled skirt",
-      "velvet choker",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears an ornate jet-black and midnight-violet gothic corset swimdress with antique spiderweb lace hem ruffles and a velvet spider-lily choker.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.11,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3243,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "skadi_arknights_swimsuit_allure",
     "characterId": "skadi_arknights",
@@ -16,7 +16,7 @@
     "lighting": "灼热黄昏斜阳将湿砂与礁石染上赤金光泽，背光崖壁沉入深紫暮影",
     "camera": "略低的斜侧三分之二宽幅构图，展现孤悬崖湾的壮丽与宁静",
     "mood": "静谧、壮美、带着潮汐退却余温的黄昏守望",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -72,17 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits calmly on damp volcanic shingle near the lapping tide line of a secluded cliff cove, one hand resting lightly against a sleek surfboard planted firmly in wet sand gazing out at glowing surf. Nearby rest a mesh beach bag, an aluminum bottle beside basalt rock, and a dry soft blanket. Natural cove clutter includes wet kelp ribbons curling gracefully along foam rims, scattered smooth sea glass flecks catching sunset fire, and faint sliding water trails near her feet. On the left, jagged dark sea cliffs tower upward catching warm crimson highlights, while on the right vast twilight ocean glimmers brightly under streaky gold and lavender clouds. Rich copper sunset light clashes with cool indigo cliff shadows as gentle evening breeze cools spray overhead, captured in a slightly low three-quarter candid wide shot with sweeping depth of field.",
     "animaCaption": "She sits on damp volcanic shingle beside lapping tides, resting one hand on a sleek surfboard planted upright while gazing out at glowing surf. A mesh beach bag, aluminum bottle, and dry soft blanket rest nearby. Curling kelp, smooth sea glass flecks, and fading water trails scatter near her feet. Jagged cliffs glow red on the left while golden twilight waves roll rightward beneath lavender clouds. Copper sunset light contrasts deep cliff shadows in a slightly low candid wide shot.",
-    "nsfwTokens": [
-      "black swimsuit",
-      "one-piece swimsuit",
-      "cutout",
-      "highleg",
-      "straps",
-      "bare shoulders",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a matte-black tactical cutout monokini swimsuit accented with asymmetric side openings, gunmetal alloy rings, and a shark-tooth cord.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.2,

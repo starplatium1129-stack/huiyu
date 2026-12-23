@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "dusk_arknights_r18_studio_scrolls",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 572,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "侧卧于宽大软榻上，单手轻支面颊，另一手指尖凝着淡淡墨痕悬于宣纸画卷上方，金色眼眸含笑垂望卷面山水",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@anmi",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "camera": "竖幅偏右构图，将人物安置在右侧软榻纵轴，左侧留给立式灯笼与砚台画具，虚化上方挂轴与前景草席纹理",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "dusk_arknights",
     "coverageTags": [
       "iconic"

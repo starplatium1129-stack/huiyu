@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yorha_a2_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3427,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yorha_a2_lingerie_whisper",
     "characterId": "yorha_a2",
@@ -16,7 +16,7 @@
     "lighting": "末日落日的血红余晖照亮废墟工厂，在破损的人工皮肤与金属接缝处拉出长长的冷影",
     "camera": "竖屏高空钢架俯拍，落日尘埃金光衬托锈蚀钢铁与孤傲背影",
     "mood": "孤独叛逆人造人的苍凉与野性，饱经背叛与杀戮后的冰冷孤傲与内在脆弱",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -75,16 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She perches coolly along the rim of a rusted steel I-beam resting one hand steadily against a weathered greatsword hilt, wind-swept hair stirring sharply as her stoic gaze surveys the ruined city skyline far below. Towering overhead, thick golden dust clouds glow brilliantly across expansive orange evening sky shrouding distant concrete skeletons. On the left, heavy oxidized factory girders frame sharp industrial silhouettes, balanced on the right by crumbled high-rises dissolving into misty haze. Along the bottom foreground, flaking rusted steel edge anchors the dramatic elevated ledge cleanly. Blazing sunset amber contrasts starkly with cool deep rusted iron shadows in an epic vertical framing with shallow depth of field.",
     "animaCaption": "She sits composed along a rusted steel beam high atop an abandoned ruined factory at sunset, one hand resting calmly on a weathered sword hilt while gazing coolly over endless dusty city ruins below. Brilliant amber sunset clouds swirl grandly overhead across fading evening sky, flanked by towering oxidized steel supports and misty collapsed towers. Flaking iron girder grain grounds the lower edge cleanly. Dramatic golden dust light offsets deep cool metal shadows in a striking vertical portrait with blurred background.",
-    "nsfwTokens": [
-      "black tube top",
-      "leather",
-      "strapless",
-      "black shorts",
-      "boy shorts",
-      "midriff",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a battle-worn charcoal faux-leather tube top and matching utility boy-shorts fitted with small metal ring clips, exposing her toned midriff, bare shoulders, and weathered android skin.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.28,

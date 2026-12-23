@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "texas_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3523,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "texas_arknights_lingerie_whisper",
     "characterId": "texas_arknights",
@@ -16,7 +16,7 @@
     "lighting": "车旅店壁灯把旧地图和炭灰真丝染暖，午夜蓝光从推拉窗落在皮箱边缘",
     "camera": "竖屏略低斜拍抓拍，玻璃窗景与远方暮色公路形成层次",
     "mood": "冷酷干练的信使私下流露的松弛与默契，烟火气与杀手气质的奇妙融合",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -74,13 +74,8 @@
     ],
     "promptProse": "She sits casually with knees drawn up atop a scuffed leather suitcase, listening quietly to the wind outside with a chocolate stick held delicately at her lips while gazing toward dark distant hills. Overhead, faded plaster motel ceilings meet humming fluorescent trim dimmed deeply inside the quiet roadside hideout. To the right, wide sliding glass reveals a lonely twilight highway winding smoothly into dusky mountain silhouettes beneath pale fading orange horizon streaks. Beneath the sturdy brass luggage latches, worn geometric carpet absorbs faint amber street glow spilling past dusty window tracks. Cool twilight mountain blue balances muted motel amber in a vertical candid framing with shallow depth of field.",
     "animaCaption": "She rests quietly atop a vintage leather suitcase beside a motel window, nibbling a chocolate stick calmly while gazing sideways out toward lonely dusk hills. Faded ceiling plaster softens dimly inside the hushed roadside room overhead. Beyond the right glass panes, an empty highway fades softly into twilight mountains. Worn carpet and dusty metal tracks rest neatly below where cool evening blue balances warm interior amber in a moody vertical candid framing with shallow depth of field.",
-    "nsfwTokens": [
-      "black camisole",
-      "black shorts",
-      "silk",
-      "robe"
-    ],
-    "nsfwProse": "She wears charcoal silk sleepwear with a narrow-strapped camisole, straight-cut tap shorts and a soft robe with pockets.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.19,
       0.06,

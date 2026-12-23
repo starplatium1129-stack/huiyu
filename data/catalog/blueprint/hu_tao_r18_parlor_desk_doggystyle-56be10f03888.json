@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "hu_tao_r18_parlor_desk_doggystyle",
-  "revision": 15,
+  "revision": 16,
   "sortOrder": 30,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hu_tao_r18_parlor_desk_doggystyle",
     "title": "胡桃 · 红木书案的墨香与暖灯",
-    "category": "成人",
+    "category": "日常生活",
     "characterId": "hu_tao",
     "description": "深夜的往生堂书房墨香幽远，她端坐于红木书案旁的木凳上，一手轻握毛笔抵在唇边望向宣纸诗笺。",
     "location": "往生堂红木书案边缘的长椅旁",
@@ -70,20 +70,12 @@
       "female masturbation"
     ],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
-    "nsfwTokens": [
-      "red bra",
-      "black lace",
-      "red panties",
-      "garter straps",
-      "black stockings",
-      "cleavage",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears crimson-and-black lace lingerie fastened with a butterfly clasp, matching red panties, garter straps, and sheer black stockings.",
+    "animaStyleHint": "",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "adultArtistHint": "@cacao:79%",
     "outfitId": "spicy_lingerie",
     "coverageTags": [

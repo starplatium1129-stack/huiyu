@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_lingerie_whisper",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 3459,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "astraea_lingerie_whisper",
     "characterId": "astraea",
@@ -16,7 +16,7 @@
     "lighting": "拉开被窝一角透入的手电筒聚光与羽翼上微弱的金光，形成滑稽可爱的明暗对比",
     "camera": "playful low horizontal framing right across plush crumpled bedding inside the cozy moonlit tatami room",
     "mood": "天然呆、呆萌贪吃、让人忍俊不禁的可爱撒娇",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -67,9 +67,7 @@
     "negativeTokens": [],
     "promptProse": "She lies sprawled guiltily on her stomach atop soft rumpled futon bedding inside a quiet tatami room in the middle of the night. Clutching a crinkled snack bag tightly behind her elbow, she nibbles the remaining half of a fluffy dorayaki pancake with startled haste. Her luminous translucent wings flare half-open in flustered surprise, shedding tiny golden motes across the crumpled quilt as she looks off-camera toward the door. A small low wooden table, folded floor cushions, and soft blue midnight shadows frame the humorous domestic catch. Faint hallway lantern light slips obliquely across the bedding folds, turning a cheeky midnight raid into an adorable glowing snapshot.",
     "animaCaption": "She rests on her stomach tangled inside cozy futon covers on a quiet tatami floor late at night. Hiding a crinkly snack pouch near her side while holding half a sweet pancake, she freezes mid-bite in comic panic. Glowing translucent wings puff open clumsily behind her, scattering faint golden sparkles as her eyes dart off-camera. Soft crumpled quilts, a low timber side tray, and hushed midnight wall shadows complete the playful room. Warm stray light from the doorway illuminates her guilty teary expression against cool peaceful indigo darkness.",
-    "nsfwTokens": [
-      "cleavage"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.24,

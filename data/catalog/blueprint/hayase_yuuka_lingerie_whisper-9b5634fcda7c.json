@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hayase_yuuka_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3286,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hayase_yuuka_lingerie_whisper",
     "characterId": "hayase_yuuka",
@@ -16,7 +16,7 @@
     "lighting": "研讨会办公桌上的高色温白炽荧光灯，在深蓝细条纹纯棉睡衣上投下清晰干练的投影",
     "camera": "竖幅贴近柔和构图，暖黄台灯与窗外冷青夜色形成对比，浅景深虚化",
     "mood": "理财管家、气恼抓狂、充满烟火气的生活式宠溺",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",

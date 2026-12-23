@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "matsushima_michiru_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3530,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "matsushima_michiru_lingerie_whisper",
     "characterId": "matsushima_michiru",
@@ -16,7 +16,7 @@
     "lighting": "夹式小台灯散发出温暖鹅黄光圈，窗外校园路灯透过米白窗帘染上淡青夜色",
     "camera": "竖屏略高斜侧抓拍，借可爱书桌小物与软垫前景传递生活化青春气息，浅景深。",
     "mood": "俏皮、轻快、带着深夜偷吃零食小秘密的松弛感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -78,16 +78,8 @@
     ],
     "promptProse": "She sits with knees tucked against the padded mattress edge, hugging a soft pale yellow cushion close while tilting her head sideways toward a buzzing alarm clock and chilled soda can across the room. Overhead, pale wallpaper framed with cork memo squares glows warmly beneath the amber halo of a round paper ceiling shade. Along the lower left corner, a bright metallic lemon soda can stands beside a crinkled wrapper and pastel snack bowl. At the lower right margin, a retro twin-bell bedside alarm clock rests beside coiled white charging cord edges. Cozy golden nightlight warmth contrasts with cool moonlight peeking past blinds in a vertical candid angle with playful shallow depth of field.",
     "animaCaption": "Perching on her soft mattress edge, she hugs a sunny yellow cushion and glances sideways toward the cluttered night desk. A glowing paper ceiling lamp above bathes pale pastel dorm walls in gentle warmth. A chilled lemon soda can sits beside a ceramic snack dish at the lower left edge. A rounded retro alarm clock rests cleanly along the lower right table corner. Warm amber lamp glow mixes with cool late-night shadows in a lively vertical frame.",
-    "nsfwTokens": [
-      "yellow camisole",
-      "polka dot",
-      "frills",
-      "bloomers",
-      "yellow shorts",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a bright lemon-yellow white-polka-dot ruffled camisole paired with high-waisted ruffled bloomer shorts, showing her bare shoulders and legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ubel_frieren_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3334,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ubel_frieren_lingerie_whisper",
     "characterId": "ubel_frieren",
@@ -16,7 +16,7 @@
     "lighting": "深渊底部浮起清冷青绿荧光，与高处清冽月光交织，在旧石砖上刻出锐利轮廓",
     "camera": "竖构图桥侧低角度对角线仰拍，将断桥裂口与雾气深渊纳入景深",
     "mood": "神秘、从容、暗藏锋芒的午夜气息",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -74,16 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She perches casually sideways along the crumbling parapet of an ancient ruined stone bridge, dangling her feet gently over the mossy drop while brushing one hand carelessly against her resting wooden staff and gazing thoughtfully into the misty night chasm. High above, broken weathered stone arches climb upward against drifting pale moonlit fog beneath a deep midnight sky speckled with stars. Along the left side, fractured limestone pillars draped in thick ivy catch faint eerie bioluminescent teal glow rising softly from damp crevices. To the right flank, swirling canyon mist conceals distant mossy bridge piers gleaming faintly in cool silver moonlight. Below, cracked mossy flagstones crumble softly toward pale glowing night spores, captured vertically from a low oblique candid angle with shallow depth of field.",
     "animaCaption": "Perched calmly on the low crumbling wall of an ancient ruined bridge at midnight, she carelessly brushes her wooden staff while gazing thoughtfully into rising misty depths below. Broken stone arches silhouette dramatically against starry night clouds high overhead. Ivy-draped limestone pillars frame the left flank opposite distant glowing chasm fog to the right. Cool silver moonlight blends subtly with pale teal spore glow in a low vertical candid shot with soft bokeh and shallow depth of field.",
-    "nsfwTokens": [
-      "black dress",
-      "halterneck",
-      "plunging neckline",
-      "cutout",
-      "see-through",
-      "bare legs",
-      "cleavage"
-    ],
-    "nsfwProse": "She wears a body-hugging sheer inky-black halter mini slip with a deep plunging neckline, jagged raw hemline, and daring asymmetrical side cutouts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.28,

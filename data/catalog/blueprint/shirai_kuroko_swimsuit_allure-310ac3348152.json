@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shirai_kuroko_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3412,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shirai_kuroko_swimsuit_allure",
     "characterId": "shirai_kuroko",
@@ -16,7 +16,7 @@
     "lighting": "正午顶光与粼粼波光在瓷砖与白皙肌肤上反射出的碎钻光斑",
     "camera": "横向宽幅微低视角，人物居左呼应右侧碧蓝泳池与正午晴空倒影，浅景深虚化",
     "mood": "活泼狡黠、自信张扬",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

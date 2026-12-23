@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ichinose_asuna_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3291,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ichinose_asuna_lingerie_whisper",
     "characterId": "ichinose_asuna",
@@ -16,7 +16,7 @@
     "lighting": "柔和暖色床头灯与窗外晴朗晚霞余光共同铺满白色床单，气氛明朗温暖",
     "camera": "竖构图微俯拍，蓬松床品与温暖窗光形成明亮纵向层次，柔焦虚化背景墙面。",
     "mood": "元气、温暖、轻松欢快",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",

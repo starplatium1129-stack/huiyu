@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togakushi_touko_quiet_silk_robe_candlelight",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2649,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "togakushi_touko_quiet_silk_robe_candlelight",
     "characterId": "togakushi_touko",
@@ -56,7 +56,7 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
       0.18,

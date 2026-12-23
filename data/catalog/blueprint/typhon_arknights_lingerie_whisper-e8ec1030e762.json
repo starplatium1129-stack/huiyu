@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "typhon_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3370,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "typhon_arknights_lingerie_whisper",
     "characterId": "typhon_arknights",
@@ -16,7 +16,7 @@
     "lighting": "火塘跳跃的金红火舌在原木墙壁与白皙健美的肌肤上泼洒出一层金蜜色的暖辉",
     "camera": "竖构图低角度火塘平视近景，跳动炉火映照粗犷原木墙面",
     "mood": "冰原猎手脱下防寒重袄后的纯净质朴，极北严寒与木屋温存的极致对比",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -77,15 +77,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged on a thick plush padded mat beside the crackling firepit, cradling a carved wooden bowl of steaming berry tea in both hands while blowing gently across the rim and watching dancing hearth flames. High above, rough-hewn spruce cabin logs converge under dark soot-warmed rafters radiating quiet shelter from the icy wilderness beyond. Along the flanks, a sturdy curved wooden hunting arc leans quietly against the timber corner beside stacked birch firewood gleaming faintly amber. Across the lower corners, rounded river stones ring bright glowing embers next to warm handwoven wool rug borders on dark planks. Rich crackling amber firelight contrasts warmly with chilly blue frost creeping near the tiny window, shot vertically at low hearth level with shallow depth of field.",
     "animaCaption": "Resting warmly inside a snowbound timber hunting cabin, she sits cross-legged holding a carved wooden bowl of steaming berry tea while watching lively hearth flames. Rough-hewn dark spruce logs rise cleanly overhead beside a resting wooden hunting arc resting in the corner. Below, glowing hearth stones sit near thick woven rug borders on aged planks. Warm amber firelight balances frosty blue cabin shadows in a low vertical candid shot with soft firelight bokeh and shallow depth of field.",
-    "nsfwTokens": [
-      "green camisole",
-      "linen",
-      "white fur trim",
-      "green shorts",
-      "bare shoulders",
-      "bare thighs"
-    ],
-    "nsfwProse": "She wears a rustic hunter-green linen camisole set with criss-cross back cords and matching tap shorts trimmed softly with white faux-fur edging.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

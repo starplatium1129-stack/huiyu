@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sorasaki_hina_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3267,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sorasaki_hina_lingerie_whisper",
     "characterId": "sorasaki_hina",
@@ -16,7 +16,7 @@
     "lighting": "台灯散发出昏暗柔和的暖黄光芒，将小巧面颊与巨大黑翼的边缘镀上一圈金边",
     "camera": "竖屏黎明前斜侧抓拍，人物居右伏案休憩，左侧高叠公文与暗影层次分明",
     "mood": "背负一校安危的幼小统领的极致疲惫，唯独在老师面前展现的柔弱依赖",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -75,17 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She rests wearily inside a large padded office chair behind the expansive wooden desk, folding both arms softly along the cool surface to cushion her cheek while her tired gaze settles calmly sideways across the quiet room. High above, tall dark windows reveal the faint cobalt blue tint of pre-dawn creeping quietly over shadowed office molding. To the left, towering neat stacks of paperwork folders stand sentinel beside a dimmed brass desk lamp radiating subtle golden warmth. Down along the foreground desk edge sit a worn fountain pen resting atop an open logbook and a half-finished cool teacup. Warm amber lamp glow offsets cold slate-blue dawn window light in an empathetic vertical candid composition softened by gentle shallow depth of field.",
     "animaCaption": "She leans tiredly in a wide office chair after long hours of work, resting her cheek gently over folded arms along the desk rim while looking softly aside in quiet exhaustion. Pre-dawn indigo sky shows through tall windows overhead across hushed dark office walls. At left rise tall neat stacks of document folders beside a resting fountain pen and open logbook on polished timber. Warm dim lamp light balances cool early morning blues in a tender vertical candid scene with soft shallow depth of field.",
-    "nsfwTokens": [
-      "purple nightgown",
-      "babydoll",
-      "sheer",
-      "chiffon",
-      "black bow",
-      "frills",
-      "open back",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a deep violet sheer double-layer chiffon babydoll slip tailored with an open back for her wings, a tiny black satin chest bow, and a ruffled hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

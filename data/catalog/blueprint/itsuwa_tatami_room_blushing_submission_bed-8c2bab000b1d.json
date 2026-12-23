@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "itsuwa_tatami_room_blushing_submission_bed",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2295,
   "createdAt": "2026-10-28T02:00:46.167399500+00:00",
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "itsuwa_tatami_room_blushing_submission_bed",
     "characterId": "itsuwa",
@@ -59,18 +59,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "group",
-    "nsfwTokens": [
-      "white nightgown",
-      "cotton dress",
-      "off shoulder",
-      "strap slip",
-      "bare shoulders",
-      "cleavage"
-    ],
-    "nsfwProse": "Her soft white cotton camisole nightdress slips down off both shoulders, uncovering her bare collarbones and upper cleavage as she clings closely.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "sceneTags": [
       "tatami_room",
       "futon",

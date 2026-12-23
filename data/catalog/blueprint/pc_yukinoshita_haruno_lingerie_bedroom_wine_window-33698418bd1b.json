@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_yukinoshita_haruno_lingerie_bedroom_wine_window",
-  "revision": 2,
+  "revision": 3,
   "sortOrder": 19082,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_yukinoshita_haruno_lingerie_bedroom_wine_window",
     "characterId": "yukinoshita_haruno",
@@ -19,7 +19,7 @@
     "mood": "成熟、戏谑、游刃有余的成人魅力",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -68,14 +68,8 @@
     "promptProse": "She settles gracefully askew inside the tall cushioned armchair resting one fingertip lightly near the corner of her smiling lips, her playful gaze drifting sideways across the distant glass. High above, expansive dark window panes frame glittering urban midnight lights dissolving into cool cerulean bokeh. At the lower left, a narrow round glass side table holds a clear wine goblet catching delicate amber gleams. At the lower right, a brushed bronze corner lamp glows quietly beside heavy pleated window drapery fading into shadow. Cool electric midnight window hues contrast warm subdued lamp glow in an elegant candid vertical frame with shallow depth of field.",
     "animaCaption": "A young woman leans gracefully sideways in a tall cushioned armchair at night, touching one fingertip lightly to her lip while smiling playfully toward the high window. Overhead, wide dark glass panes reveal shimmering blue city lights across the midnight horizon. Below, a wine goblet rests on a round glass side table opposite a dimly lit bronze lamp beside heavy curtains. Cool skyline blue contrasts warm indoor glow in a poised candid vertical frame with shallow depth of field.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "black lace balconette bra",
-      "garter belt",
-      "sheer black thighhighs",
-      "open silk robe",
-      "mature allure"
-    ],
-    "nsfwProse": "The parted silk dressing gown reveals black French floral lace lingerie, garter straps, and sheer black thigh-high stockings in dim warm light.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

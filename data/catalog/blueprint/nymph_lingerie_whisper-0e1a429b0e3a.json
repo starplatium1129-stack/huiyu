@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3470,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nymph_lingerie_whisper",
     "characterId": "nymph",
@@ -16,7 +16,7 @@
     "lighting": "浓烈的夕阳橙紫反光照亮电子翅膀，在半透明翅膜上折射出虹彩数码光效",
     "camera": "竖构图低角度仰视侧拍，炽热橘红晚霞与深褐铁锈剪影对比，浅景深",
     "mood": "傲娇电子天使的纯情与执拗，暮色下让人怦然心动的脆弱",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -70,17 +70,8 @@
     "negativeTokens": [],
     "promptProse": "She sits perched securely along the curved steel rim, both hands resting around a crinkled snack foil pouch in her lap while turning her flushed face shyly away toward the horizon. High overhead, dramatic crimson sunset clouds sweep across a cooling twilight sky glowing with deep amber streaks. At the lower left, a weathered iron safety bar bolts solidly onto the rounded tank edge with rough flaking paint. At the lower right, a riveted metal hatch plate catches bright horizontal orange glare along dusty rusted seams. Warm fiery sunset rays contrast cool violet dusk shadows in a nostalgic candid vertical frame with shallow depth of field.",
     "animaCaption": "A young woman sits carefully on the curved rim of an old steel water tower at sunset, cradling a snack pouch in her lap while glancing shyly away toward the glowing horizon. Overhead, sweeping crimson clouds stretch brightly through the evening sky. At the bottom corners, weathered iron safety bars sit opposite a riveted rusted metal plate catching warm orange sunlight. Fiery dusk light contrasts cool violet shadows in an emotional candid vertical photograph with shallow depth of field.",
-    "nsfwTokens": [
-      "light blue playsuit",
-      "sheer chiffon",
-      "see-through",
-      "frilled shorts",
-      "open back",
-      "gold bell choker",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a sky-blue translucent chiffon frilled playsuit with an open back for her wings, ruffled boyleg shorts, and a golden bell choker.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "emilia_rezero_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3223,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "emilia_rezero_lingerie_whisper",
     "characterId": "emilia_rezero",
@@ -16,7 +16,7 @@
     "lighting": "客房壁灯暖黄的柔和光圈，洒在银发与雪白薄纱睡裙上，烘托出纯白无瑕的梦幻氛围",
     "camera": "竖幅微俯近景构图，沿松软床沿斜拍人物轻叠双手的羞涩笑颜，虚化上方高挑月窗与下方花瓶床头柜，凸显纯净夜色",
     "mood": "纯洁无瑕、温柔治愈、宛如天使般的纯真爱意",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

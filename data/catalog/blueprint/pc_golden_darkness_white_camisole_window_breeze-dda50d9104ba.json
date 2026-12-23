@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_golden_darkness_white_camisole_window_breeze",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19030,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_golden_darkness_white_camisole_window_breeze",
     "characterId": "golden_darkness",
@@ -19,7 +19,7 @@
     "mood": "澄澈、静谧、略带柔弱依恋",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -68,12 +68,8 @@
     "promptProse": "She kneels serenely atop a cushioned window ledge resting her chin gently against one palm, eyes drifting peacefully outward toward crisp summer constellations twinkling beyond the open wooden frame. Overhead, open dark casement shutters reveal deep indigo midnight sky dusted cleanly with distant shimmering stars. Soft night breeze lifts pale translucent curtain folds quietly along the recessed plaster jamb. Along the lower edge, smooth pale cushions catch faint silver lunar sheen over cool shadowed floorboards. Cool starry night blues balance subtle warm interior room shadows gracefully in a tranquil vertical perspective with shallow depth of field.",
     "animaCaption": "She kneels peacefully on a soft cushion beside an open wooden bedroom window on a breezy summer night, chin resting lightly on one hand as she gazes quietly toward shimmering stars. The deep indigo sky spans the upper frame cleanly between open shutters, while soft night air ripples translucent curtains below. Pale cushion folds catch delicate moonlight along the bottom margin. Cool lunar twilight balances cozy indoor darkness in a serene vertical portrait with blurred background.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "sheer white silk",
-      "spaghetti straps",
-      "delicate lingerie"
-    ],
-    "nsfwProse": "The thin satin straps and sheer white silk fabric drape softly over her shoulders and waist under the silver moonlight.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

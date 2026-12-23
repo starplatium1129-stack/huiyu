@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_r18_lab_night",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 552,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "坐在宽大实验台边微侧身微笑，指尖轻指桌面上展开的荧光岩石图表，身旁摆着温热陶瓷马克杯",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@anmi",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "camera": "横向宽幅室内夜景构图，暖黄台灯与幽蓝仪表微光交错，后排样品架柔焦虚化",
-    "category": "成人",
+    "category": "日常生活",
     "characterId": "eyjafjalla_arknights",
     "description": "深夜无人的地质实验室内，外套大衣半褪的艾雅法拉坐在实验台边缘，雪白娇小的身躯在暖黄色的台灯下透着诱人的粉红。她红着脸将头埋进你的胸口——「前辈……实验室的门已经锁好了。听力不好的我……只能通过前辈剧烈的心跳，来感受前辈有多喜欢我了……」",
     "id": "eyjafjalla_arknights_r18_lab_night",
@@ -23,16 +23,8 @@
       "nude",
       "topless"
     ],
-    "nsfwProse": "Her lightweight white lab coat is slipped off both shoulders to reveal her ivory lace-trimmed camisole, bare shoulders, short pleated skirt, and dark thighhighs.",
-    "nsfwTokens": [
-      "white lab coat",
-      "off shoulder",
-      "open coat",
-      "camisole",
-      "bare shoulders",
-      "pleated skirt",
-      "black thighhighs"
-    ],
+    "nsfwProse": "",
+    "nsfwTokens": [],
     "outfitId": "lab_coat_camisole",
     "promptProse": "She sits comfortably on a swivel lab stool leaned lightly toward the wide slate workbench, resting one fingertip gently on an illuminated geological chart while looking sideways with a warm encouraging smile off-frame. Neat clusters of rough volcanic rock specimens and a steaming ceramic mug occupy the clean matte tabletop beside small brass calipers. Behind the work zone, steel storage racks hold orderly glass specimen jars catching soft cyan reflections from quietly humming diagnostic monitors. Tall dark laboratory windows show cool midnight blue pressing against the silent corridor beyond the frosted partitions. Warm golden desk lamp glow contrasts crisply against faint cool blue monitor light, captured as a candid wide shot with shallow depth of field.",
     "promptTokens": [

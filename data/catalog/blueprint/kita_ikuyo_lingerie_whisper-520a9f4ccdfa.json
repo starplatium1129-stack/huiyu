@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kita_ikuyo_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3380,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kita_ikuyo_lingerie_whisper",
     "characterId": "kita_ikuyo",
@@ -16,7 +16,7 @@
     "lighting": "清晨金黄色阳光斜铺过窗户与地毯，整体明亮通透且层次柔和",
     "camera": "微俯三分之二竖屏抓拍，前景自然虚化散落的乐谱边缘，浅景深",
     "mood": "明亮、青春、温暖而充满活力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -78,15 +78,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged upon the thick cream wool rug hugging a soft pale bear cushion while looking downward toward open sheet music pages. Above her, bright sunlit cream wallpaper rises neatly beneath a small framed poster bathed in clear morning glow. Along the right edge, a glossy sunburst acoustic guitar rests steadily upright against the smooth wooden baseboard corner. Down across the lower floor, crisp penciled sheet music pages scatter loosely across plush ivory carpet fibers. Cheerful honeyed morning sunshine softens gentle neutral room shadows in a cozy vertical portrait with shallow depth of field.",
     "animaCaption": "She sits comfortably cross-legged on the fluffy rug hugging a cute bear pillow while studying scattered music sheets below. Sunlit pale walls climb neatly toward the bright ceiling above her cozy practice spot. An acoustic wooden guitar leans calmly along the right baseboard while penciled score sheets fan across the textured rug along the bottom. Warm morning light balances soft cool shadows in a sweet vertical frame with shallow depth of field capturing quiet atmosphere across vertical planes.",
-    "nsfwTokens": [
-      "pink camisole",
-      "knit top",
-      "ruffles",
-      "pink shorts",
-      "bare shoulders",
-      "loungewear"
-    ],
-    "nsfwProse": "She wears a sweet peach-pink ribbed knit camisole trimmed with dainty scalloped ruffles along the neckline and hem, paired with matching ruffled sleep boy-shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

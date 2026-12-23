@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kitagawa_marin_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3179,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kitagawa_marin_swimsuit_allure",
     "characterId": "kitagawa_marin",
@@ -16,7 +16,7 @@
     "lighting": "艳阳穿过木屋屋檐的竹帘投下斜向金斑，照耀在黑色交叉绑带泳衣与白嫩细腻的肌肤上",
     "camera": "bright energetic low-angle three-quarter shot framed against the sunlit beach hut",
     "mood": "自信大方、狂热心动与毫不做作的纯粹辣妹魅力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

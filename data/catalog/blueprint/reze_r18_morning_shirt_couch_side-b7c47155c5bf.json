@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_r18_morning_shirt_couch_side",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 427,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "reze_r18_morning_shirt_couch_side",
     "characterId": "reze_chainsaw",
@@ -54,7 +54,7 @@
       "vertical composition"
     ],
     "negativeTokens": [],
-    "adult": true,
+    "adult": false,
     "adultEligibility": "adult",
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
@@ -68,7 +68,7 @@
     "mood": "慵懒温柔、淡淡怀旧",
     "recommendedSize": "1024x1536",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "",
     "sampleRating": "R15",
     "animaCaption": "She perches lazily at the sunlit bed edge propping her cheek playfully while smiling gently toward glowing balcony glass. Bright morning rays flood thin vintage curtains hanging high above the humble bedroom wall. A warm ceramic mug rests on the scratched nightstand at lower left while rumpled cotton sheets drape across lower right. Radiant dawn gold offsets calm pale blue room shade in a fresh vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes.",
     "mossCharacterBox": [

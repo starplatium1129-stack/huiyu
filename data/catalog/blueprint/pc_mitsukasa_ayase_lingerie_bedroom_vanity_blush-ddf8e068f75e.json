@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mitsukasa_ayase_lingerie_bedroom_vanity_blush",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19050,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_mitsukasa_ayase_lingerie_bedroom_vanity_blush",
     "characterId": "mitsukasa_ayase",
@@ -19,7 +19,7 @@
     "mood": "腼腆、柔静、安心",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -73,12 +73,8 @@
     "promptProse": "She sits sideways on a padded round vanity stool gently brushing loose hair strands near her ear with delicate fingertips, eyes resting quietly on soft golden light glimmering along the mirror frame. High above, the tall slender brass-framed mirror reflects velvety warm bulb glow against hushed bedroom plaster walls. Dim ambient shadows envelop distant room corners calmly, creating quiet depth around the luminous glass edge. Along the lower foreground, soft velvet stool upholstery sits beside a delicate glass perfume bottle gleaming subtly. Intimate amber vanity glow contrasts gently against cool midnight shadows in a poised vertical perspective with shallow depth of field.",
     "animaCaption": "She perches gently sideways upon a cushioned round stool beside a slender framed mirror late at night, fingers brushing softly against loose hair while gazing quietly at luminous amber reflections along the glass border. Tall mirror edges catch subtle glowing bulbs overhead inside the dim hushed bedroom. Soft pale velvet seating and a tiny glass perfume bottle ground the bottom margin cleanly. Warm golden glow offsets calm evening shadows in a refined vertical portrait with blurred background.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "translucent blue lace camisole",
-      "matching sleep shorts",
-      "shy blush"
-    ],
-    "nsfwProse": "Sheer deep-blue floral lace with scalloped edging highlights her slender silhouette and fair skin under the warm bedroom lamp.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ogiso_setsuna_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3488,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ogiso_setsuna_swimsuit_allure",
     "characterId": "ogiso_setsuna",
@@ -16,7 +16,7 @@
     "lighting": "泛着淡紫与深橘的晚霞倒映在渐渐平静的海面上，斜阳给黑发与水手领镀上一层柔和感伤的金色轮廓",
     "camera": "melancholic wide coastal sunset angle stretching along the receding white timber pier and glassy peach sea reflections",
     "mood": "温婉落寞、欲言又止与渴望三人时光停驻的感伤",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

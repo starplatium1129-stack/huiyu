@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "skadi_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3244,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "skadi_arknights_lingerie_whisper",
     "characterId": "skadi_arknights",
@@ -16,7 +16,7 @@
     "lighting": "海上冷月勾亮发丝与飞沫，旧灯塔的一格残灯在背后留下微弱暖点",
     "camera": "竖幅居中构图，上方灯塔光束与下方湿润木板形成纵深，浅景深虚化远景。",
     "mood": "凄美深沉",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -75,14 +75,8 @@
     ],
     "promptProse": "She sits composedly on a thick weathered wooden bollard at the edge of the pier, resting one palm steady against the damp grain while her calm gaze drifts sideways over dark rolling waves. High above, a pale lighthouse beam sweeps silently through drifting sea fog against a stormy indigo sky. To the lower left, a massive dark greatsword stands securely planted upright between the outer timber beams. Lower right features damp salt-worn pier planks glistening subtly with stray ocean mist and faint silver light. Muted silver beacon rays balance icy deep-sea shadows in vertical candid framing with a shallow depth of field.",
     "animaCaption": "She sits quietly upon a thick wooden piling along an abandoned coastal pier, bracing one hand on the weathered timber while looking serenely out toward the stormy sea off-camera. High overhead, a distant lighthouse beam slices through drifting fog. Down on the lower left, a heavy dark blade rests upright beside wet salt-stained floorboards glistening on the right. Cool silver moonlight meets deep slate ocean shadows. Vertical candid framing with shallow depth of field and softly blurred background.",
-    "nsfwTokens": [
-      "black bra",
-      "black panties",
-      "criss-cross straps",
-      "lace",
-      "clasp"
-    ],
-    "nsfwProse": "She is in her dark navy and black layered strappy lingerie set with a small silver fishbone clasp and narrow cross-back straps.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

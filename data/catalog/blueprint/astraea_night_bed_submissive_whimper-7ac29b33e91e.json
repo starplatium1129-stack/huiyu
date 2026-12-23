@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "astraea_night_bed_submissive_whimper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2212,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "astraea_night_bed_submissive_whimper",
     "characterId": "astraea",
@@ -56,7 +56,7 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
       0.18,

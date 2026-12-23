@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zero_two_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3336,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "zero_two_lingerie_whisper",
     "characterId": "zero_two",
@@ -16,7 +16,7 @@
     "lighting": "床头暖粉霓虹小灯与窗外冷青夜色交织，映亮涂鸦墙面",
     "camera": "竖屏微低斜侧抓拍，前景床栏与糖果包装纸柔和虚化",
     "mood": "顽皮不羁、绚烂孤高",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -75,16 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She perches playfully atop a cool metal headboard bar with bent knees, twirling a colorful swirled lollipop lightly between her fingertips while turning her head quietly toward vibrant storybook murals painted across the wall. High above, vivid crimson and turquoise illustrations pop boldly beneath restrained evening room illumination. At the lower left, glossy fruit candy shines softly beside faintly crinkled wrappers resting near crisp bedding folds. At the lower right, matte steel bedframe tubing collects gentle shimmering pink highlights along smooth curves. Vivid mural colors clash playfully against cool nocturnal room shadows in a spirited vertical candid perspective with shallow depth of field.",
     "animaCaption": "She sits playfully perched along a metal bed rail late at night, gently twirling a glossy swirled lollipop between her fingers while glancing quietly toward colorful storybook murals painting the bedroom wall. Bold painted illustrations glow vividly under dim evening lighting high overhead. The bright red lollipop anchors bottom left beside brushed steel bedframe tubing on the right. Vibrant playful accents balance cool night shadows in a stylish vertical candid framing with shallow depth of field.",
-    "nsfwTokens": [
-      "red lingerie",
-      "black leather",
-      "bralette",
-      "harness",
-      "criss-cross straps",
-      "panties",
-      "midriff"
-    ],
-    "nsfwProse": "She wears a striking crimson-red and black patent-leather strappy bralette with crisp white piping, paired with matching briefs and high-cut black hip harness cords across her waist and thighs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

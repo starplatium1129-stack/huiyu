@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hoolheyak_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3126,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hoolheyak_arknights_swimsuit_allure",
     "characterId": "hoolheyak_arknights",
@@ -16,7 +16,7 @@
     "lighting": "明澈午后日光穿透清浅海水投下闪烁焦散光斑，古石柱影与蔚蓝海面层次分明",
     "camera": "竖构图低角度贴近水面拍摄，水波折射阳光向上铺陈，浅景深虚化古老石柱。",
     "mood": "神秘、慵懒、古韵清朗",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -74,17 +74,8 @@
     ],
     "promptProse": "Reclining gracefully on her side across a broad sun-warmed white stone step dipped in shallow tidewater, she props her chin on one hand while trailing her other fingertips gently over the clear rippling surface. Rising above the water, weathered ancient temple lintels cut against a brilliant azure afternoon sky with drifting cirrus clouds. Carved limestone pillars flank the left margin, mirrored by turquoise sea horizon foam curling quietly on the right. Along the lower edge, crystalline shallow water shimmers with rippling golden caustic lines over pale submerged stone. Warm sunlit ivory stone contrasts vividly with cool turquoise sea tones in a vertical candid low angle with shallow depth of field.",
     "animaCaption": "She reclines gracefully on a wide white stone temple step washed by shallow tidewater, resting her chin lightly on one palm while brushing her other fingers through clear ripples. Above her, weathered ancient stone lintels rise against a crisp azure afternoon sky. Eroded limestone pillars frame the left side, opposite sparkling sea foam drifting along the right horizon. Golden caustic light dances over pale submerged stone along the bottom border. Warm sunlit ivory meets cool turquoise water in a vertical candid low-angle frame.",
-    "nsfwTokens": [
-      "blue swimsuit",
-      "one-piece swimsuit",
-      "cutout",
-      "highleg",
-      "cleavage",
-      "bare shoulders",
-      "gold trim",
-      "shawl"
-    ],
-    "nsfwProse": "She wears a fitted metallic peacock-blue cutout highleg monokini clasped with slender gold snake ornaments, draped with a translucent turquoise silk shawl across her bare arms.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.28,

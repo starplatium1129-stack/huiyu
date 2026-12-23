@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suzuran_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3248,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "suzuran_arknights_lingerie_whisper",
     "characterId": "suzuran_arknights",
@@ -16,7 +16,7 @@
     "lighting": "破晓金暖阳光斜照进花窗，把花瓣与柔软靠垫染出温柔蜜糖色泽",
     "camera": "竖屏略低斜侧抓拍，借前景虚化的向日葵叶片烘托纯真暖意，浅景深。",
     "mood": "纯真、温柔、充满治愈感与破晓希望",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -74,15 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She sits tidily atop a cushioned cream armchair, gathering both hands softly together near her lap while looking warmly sideways toward bright golden sunflowers glowing along the sunlit windowsill. High above, tall pale-framed glass windows invite clear cheerful morning light flooding across clean whitewashed plaster walls. Along the lower left corner, broad green sunflower leaves catch soft golden edge light beside a terracotta flower pot rim. At the lower right margin, bright marigold blossoms peek cheerfully from a small glazed ceramic planter bathed in sunlight. Radiant golden morning sunshine balances fresh airy pale interior tones in a vertical candid angle with gentle shallow depth of field.",
     "animaCaption": "Seated neatly in a plush cream armchair, she folds her hands calmly while gazing warmly toward sunlit golden sunflowers by the window. Tall airy glass panes overhead flood pale plaster walls with bright cheerful morning light. Broad green sunflower leaves glow warmly at the lower left beside a clay pot edge. Vibrant orange marigolds rest tidily inside a small glazed planter along the lower right. Bright natural sunbeams fill the gentle room in a cheerful vertical shallow-focus frame.",
-    "nsfwTokens": [
-      "yellow nightgown",
-      "cotton dress",
-      "white lace",
-      "floral trim",
-      "ruffles",
-      "pajamas"
-    ],
-    "nsfwProse": "She wears a modest pale-yellow double-layer cotton nightgown trimmed with crocheted white daisies along the neckline and wide ruffled hem, tailored open at the back for her nine tails.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "iino_miko_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3424,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "iino_miko_swimsuit_allure",
     "characterId": "iino_miko",
@@ -16,7 +16,7 @@
     "lighting": "明朗的上午日光斜穿过木质栏杆缝隙，在沙面与纸页上投下清晰条纹阴影，海面反光轻轻映亮木纹",
     "camera": "略微抬高的四分之三广角抓拍视角，浅景深自然虚化远处的沙滩遮阳伞与海浪",
     "mood": "认真拘谨、海风轻快、夏日明亮",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -69,16 +69,8 @@
     "negativeTokens": [],
     "promptProse": "She perches sideways on a weathered wooden windbreak rail, gripping a waterproof clipboard close and looking down at the clipped checklist. Foreground details feature a plastic whistle on a braided lanyard, a metal folding ruler, and a small bottle of clear water resting on the rail. Scattered beside the timber posts sit drifted dry sand, a coiled hemp rope, and a fallen beach pamphlet. To the left stretches a shaded boardwalk ramp while bright open sand and turquoise surf extend across the right background. Crisp mid-morning sunlight stripes the boards as salt wind ruffles the clipped papers, captured in a slightly elevated three-quarter wide shot with soft depth of field.",
     "animaCaption": "She perches on a wooden windbreak rail, holding a waterproof clipboard and looking down at the paper checklist. A whistle lanyard and a water bottle rest near her on the weathered beam. Drifted sand, coiled rope, and a stray pamphlet clutter the timber base. A shaded boardwalk runs along the left while sunlit beach sand and rolling waves fill the right background. Bright morning sunlight casts slat shadows as wind flutters the pages, framed in a slightly elevated three-quarter wide shot.",
-    "nsfwTokens": [
-      "white swimsuit",
-      "tankini",
-      "ruffles",
-      "boy shorts",
-      "peach cardigan",
-      "open cardigan",
-      "orange ribbon"
-    ],
-    "nsfwProse": "She wears a modest white double-ruffled tankini with high-waisted boy-short bottoms under an open pastel-peach sun cardigan, her low pigtails tied with orange ribbons.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.14,

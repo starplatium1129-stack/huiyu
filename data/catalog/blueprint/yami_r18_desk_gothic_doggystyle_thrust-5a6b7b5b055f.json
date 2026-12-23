@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yami_r18_desk_gothic_doggystyle_thrust",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1230,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "侧身蜷坐在窗前软垫上，双手轻轻环抱膝头，微仰下巴将视线静静投向窗外高悬的银月，发梢随夜风轻拂。",
-    "adult": true,
+    "adult": false,
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "竖屏居中月光低光抓拍，银月冷辉勾勒哥特窗棂与安静侧颜",
-    "category": "深层欢愉",
+    "category": "日常生活",
     "characterId": "golden_darkness",
     "coverageTags": [
       "special_nsfw"
     ],
     "description": "清冷月光洒满静谧的哥特式卧室，她蜷坐在窗前厚软垫上微低着头，指尖轻抵木质床柱，周遭暗影与月色交织出克制而神秘的氛围。",
     "id": "yami_r18_desk_gothic_doggystyle_thrust",
-    "kreaStyleHint": "r18_sensual_cg",
+    "kreaStyleHint": "",
     "lighting": "银白冷月光从落地窗倾泻而下，与室内角落微弱的琥珀壁灯形成鲜明冷暖对比",
     "location": "月光洒入的静谧哥特风卧室窗前软垫",
     "mood": "静谧清冷、神秘温柔、月夜独处的微澜",

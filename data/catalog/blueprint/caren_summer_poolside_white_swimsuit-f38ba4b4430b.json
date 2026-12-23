@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_summer_poolside_white_swimsuit",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 276,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "caren_summer_poolside_white_swimsuit",
     "title": "盛夏泳池畔的晴光午后",
@@ -62,7 +62,7 @@
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "anime_portrait_sharp",
     "animaStyleHint": "anime_portrait_sharp",

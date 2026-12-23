@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nymph_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3125,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nymph_arknights_lingerie_whisper",
     "characterId": "nymph_arknights",
@@ -16,7 +16,7 @@
     "lighting": "桌角暖黄台灯与冷灰监测屏光交错，暗镜折射出双层幽微光影",
     "camera": "略高斜侧广角构图，隔着观测台边缘与档案夹虚化取景",
     "mood": "幽深、狡黠、静谧、悬疑",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She sits backward on a dark swivel chair with her chin resting lightly atop the backrest, looking sideways toward the amber reflection across a wide one-way glass wall. On the foreground steel desk sit a glowing amber desk lamp, a thick clipboard of lined notes, and a sleek voice recorder with a tiny red standby light. Realistic workspace clutter spreads beside her with half-empty paper coffee cups, tangled audio cables, and stacked manila folders resting on the side shelf near her feet. To the left spans the glossy dark observation mirror framed in brushed metal, while recessed ceiling vents and a locked steel door anchor the dim right background. Warm tungsten desk glow slices across cool slate shadows as tiny dust particles hang suspended inside the beam from an angled three-quarter wide shot.",
     "animaCaption": "She sits backward on a dark swivel chair, chin resting on the backrest while looking sideways at reflections on a one-way glass wall. An amber desk lamp, a clipboard of notes, and a voice recorder sit on the foreground steel desk. Paper coffee cups, tangled audio cables, and stacked manila folders clutter the shelf near her feet. The glossy observation mirror spans the left wall while ceiling vents and a steel door recede into the right background. Warm tungsten light cuts cool slate shadows with suspended dust motes in a candid three-quarter wide shot.",
-    "nsfwTokens": [
-      "wine red lingerie",
-      "velvet bra",
-      "strappy bra",
-      "black fishnet",
-      "rose gold buckles",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a deep wine-red velvet strappy bralette set accented with tiny rose-gold buckles and black fishnet insets.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.16,
       0.3,

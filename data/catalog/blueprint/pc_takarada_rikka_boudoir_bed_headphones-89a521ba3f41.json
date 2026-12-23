@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_takarada_rikka_boudoir_bed_headphones",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19058,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_takarada_rikka_boudoir_bed_headphones",
     "characterId": "takarada_rikka",
@@ -19,7 +19,7 @@
     "mood": "慵懒、清凉、日常、松弛",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -68,13 +68,8 @@
     "promptProse": "She lounges lazily leaning back against plush pillows with knees drawn loosely upward, holding a quiet smartphone near her side while letting her unfocused gaze drift toward cool afternoon sky slipping past blackout curtains. High overhead, heavy slate-colored drapes block summer heat leaving a crisp luminous blue band across matte plaster walls. Cool air-conditioned stillness softens shadowy room corners calmly. Along the lower edge, crumpled cool cotton sheets pool smoothly beside a plush gray cushion absorbing crisp blue sky bounce. Cool desaturated blue-gray afternoon light contrasts gently against soft pale skin tones in an effortless vertical framing with shallow depth of field.",
     "animaCaption": "She sits lazily reclined among soft pillows in a cool air-conditioned bedroom during a bright summer afternoon, holding a smartphone casually nearby while gazing idly toward light slipping past blackout curtains. Dark slate drapes span the upper wall, trapping quiet cool shade broken only by bright sky blue along the seam. Cool cotton sheets and a gray cushion ground the lower margin cleanly. Crisp blue-gray tones soften muted interior shadows in a relaxed vertical portrait with blurred background.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "slate-blue lace lingerie",
-      "black lace trim",
-      "bare midriff",
-      "intimate"
-    ],
-    "nsfwProse": "The understated slate-blue lingerie with fine black lace edging and a small ribbon rests naturally against her relaxed posture.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

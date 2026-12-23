@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "asuma_toki_base_after_mission",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 877,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "坐于合金操作台边缘轻晃双腿，指尖轻调耳边通讯器，视线平静地偏转望向一旁监控屏",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
     "camera": "竖幅工坊人像构图，略偏侧面的平视近景，借金属冷光与台面浅景深呈现科技安静氛围。",
-    "category": "成人私密",
+    "category": "日常生活",
     "characterId": "asuma_toki",
     "coverageTags": [
       "daily"

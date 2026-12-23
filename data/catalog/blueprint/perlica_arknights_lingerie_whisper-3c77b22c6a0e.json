@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3240,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "perlica_arknights_lingerie_whisper",
     "characterId": "perlica_arknights",
@@ -16,7 +16,7 @@
     "lighting": "全息投影淡蓝冷光与角落琥珀指示灯冷暖对冲",
     "camera": "略微俯拍的四分之三广角侧景，景深层次分明",
     "mood": "静谧、克制、微带私密松弛感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She leans casually against the curved edge of the holographic command console, looking down to the side as she slips off a matte communications headset with one hand. A translucent pale blue planetary holo-map hovers in the midground alongside a frosted glass data slate and a docked stylus tray. Scattered beside the console rim lie a coiled power cable, an empty ceramic coffee mug with faint ring marks, and folded diagnostic printouts. Along the left side rises a sloped dark alloy bulkhead lined with status gauges, while the right opens toward angled viewport ribs revealing faint starlight. Crisp cyan holographic light contrasts with warm amber instrument pips as suspended dust motes drift through the beam, captured in a slightly elevated three-quarter wide shot with shallow depth of field.",
     "animaCaption": "She leans against the curved holographic command console, looking down sideways while holding a detached communications headset. A pale blue planetary holo-map floats beside a glass data slate and stylus tray. A coiled cable, ceramic mug, and folded diagnostic sheets rest near the rim. Dark alloy gauges line the left wall while ribbed viewport glass frames faint starlight on the right. Cyan projection glow meets warm amber pips as dust motes drift, shot in a slightly elevated three-quarter wide view.",
-    "nsfwTokens": [
-      "blue mesh bustier",
-      "crop top",
-      "deep v-neck",
-      "black straps",
-      "blue boyshorts",
-      "bare back",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a sleek slate-blue nano-mesh deep-V crop bustier trimmed with black carbon-fiber straps and matching fitted boyleg shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.14,

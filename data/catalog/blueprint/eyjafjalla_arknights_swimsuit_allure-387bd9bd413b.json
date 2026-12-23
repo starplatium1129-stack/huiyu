@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3234,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:39:55.247938300+00:00",
+  "updatedAt": "2026-12-23T13:25:16.982542900+00:00",
   "data": {
     "id": "eyjafjalla_arknights_swimsuit_allure",
     "characterId": "eyjafjalla_arknights",
@@ -16,7 +16,7 @@
     "lighting": "斜射金色午后日光映亮细沙水膜与透明浪花边缘",
     "camera": "微低斜三分之二广角构图，温柔浅景深",
     "mood": "柔和、宁静、充满海风温度的午后时光",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -72,15 +72,8 @@
     ],
     "promptProse": "She kneels gently on warm dark volcanic sand along the quiet tide line, cradling a small woven basket filled with pastel shells while tilting her head sideways toward the surf. Smooth sea glass shards, a curled conch shell, and a brass field loupe sit on a folded cream cloth beside her knee. Damp foam ribbons, tiny sand ripples, and stray bits of dried kelp trace the wet shore near her feet. Low rounded volcanic stones rise on the left, gentle white-capped waves sweep from the right, and a shimmering amber horizon fades under drifting summer clouds. Warm four-o'clock sunlight glints off retreating tidewater while light sea breeze stirs fine grains in a softly angled candid wide shot.",
     "animaCaption": "She kneels on warm volcanic sand by the tide line, holding a woven basket of small shells while tilting her head toward the surf. Sea glass shards, a conch shell, and a brass loupe rest on a folded cream cloth nearby. Foam ribbons, sand ripples, and flecks of dried kelp dot the damp shore. Rounded volcanic rocks mark the left edge, curling waves roll in from the right, and sunlit clouds drift behind. Golden afternoon light glints across retreating tidewater in a low-angle three-quarter wide shot.",
-    "nsfwTokens": [
-      "pink bikini",
-      "frilled bikini",
-      "side-tie bikini bottom",
-      "bare shoulders",
-      "midriff",
-      "shawl"
-    ],
-    "nsfwProse": "She wears a coral-pink two-piece ruffled bikini with side-tie strings, baring her shoulders and midriff under a loose cream crochet beach capelet.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.24,

@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "yuuka_r18_onsen_steam_creampie",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 926,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "侧坐在温热的桧木池沿与石阶旁，一手轻握冰凉的玻璃冷饮瓶，微微低头看着水雾中漂浮的几片红枫叶",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "camera": "竖屏微俯斜侧构图，兼顾红叶、桧木纹理与蒸汽层次",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "hayase_yuuka",
     "coverageTags": [
       "iconic"
@@ -27,17 +27,8 @@
       "looking away",
       "female masturbation"
     ],
-    "nsfwProse": "She wears a dark blue bath towel wrap tucked snug across her chest, glistening with warm steam droplets across her bare shoulders, cleavage, and legs.",
-    "nsfwTokens": [
-      "blue bath towel",
-      "towel around body",
-      "wet skin",
-      "water drop",
-      "cleavage",
-      "bare shoulders",
-      "bare legs",
-      "barefoot"
-    ],
+    "nsfwProse": "",
+    "nsfwTokens": [],
     "outfitId": "blue_bath_wrap",
     "promptProse": "She perches sideways calmly along a warm hinoki bath rim, holding a chilled condensation-beaded glass drink bottle lightly in one hand while gazing softly downward at crimson maple leaves drifting across steaming ripples. High above, glowing red autumn maple branches arch gently against pale misty sky fading toward cool dusk. Along the left flank, delicate white steam curls steadily upward beside dark boulders near the glistening cold bottle glass. Beneath her, smooth damp cypress boards shimmer warmly catching faint crimson reflections along subtle water edges. Cool crisp autumn air softens rich warm wooden bath tones in a soothing vertical candid perspective with shallow depth of field.",
     "promptTokens": [

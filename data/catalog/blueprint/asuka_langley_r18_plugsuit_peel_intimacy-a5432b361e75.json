@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "asuka_langley_r18_plugsuit_peel_intimacy",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 1031,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "坐在钢制维护平台边缘轻倚舱壁，侧头端详墙面数据面板",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@urushihara satoshi",
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "略低角度四分之三宽幅构图，强调庞大机械结构与深邃纵深",
-    "category": "私密情欲",
+    "category": "私密温存",
     "characterId": "asuka_langley",
     "coverageTags": [
       "special_nsfw"

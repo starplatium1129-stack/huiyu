@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "amau_ako_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3431,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "amau_ako_lingerie_whisper",
     "characterId": "amau_ako",
@@ -16,7 +16,7 @@
     "lighting": "办公室内仅留一盏绿罩复古台灯与走廊漏入的幽暗微光，投下长长的影子",
     "camera": "竖幅平视偏低构图，浅景深虚化百叶窗与堆叠文档，微暖台灯光与凌晨冷蓝窗光相衬",
     "mood": "傲娇疲惫、小声抱怨、难以掩饰的依赖感",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",

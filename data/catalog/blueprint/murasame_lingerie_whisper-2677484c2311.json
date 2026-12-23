@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "murasame_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3294,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "murasame_lingerie_whisper",
     "characterId": "murasame",
@@ -16,7 +16,7 @@
     "lighting": "窗外如霜的皎洁月色，配合神刀散发的淡淡金白灵力辉光，将整座木殿笼罩在神话氛围中",
     "camera": "竖构图低角度仰拍微斜，清冷月光与暖色纸灯余韵交织，浅景深",
     "mood": "灵动可爱、童颜神明的傲娇与跨越数百年的亲昵依恋",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged on the smooth raised platform with her arms folded neatly across her chest, cheeks puffed slightly as her golden eyes dart sideways past the pillar. High above, a carved dark cypress lintel supports a thick twisted sacred straw rope catching thin silver moonlight. At the lower left, a polished dark wooden stand rests securely along the braided border of the woven mat. At the lower right, a round paper floor lantern sits squarely on dark floorboards, emitting a warm honeyed glow across nearby grain lines. Cool silver moonlight contrasts warm lantern warmth in a quiet vertical candid composition with shallow depth of field.",
     "animaCaption": "A young woman sits cross-legged on a raised shrine platform with arms folded playfully, cheeks puffed gently as she glances sideways toward the timber pillar. Overhead, a dark carved lintel beam holds a thick sacred straw rope lit softly by night moonlight. At the bottom left sits an empty lacquered wooden stand while a glowing round paper lantern rests on the floorboards to the right. Cool moonlight contrasts warm amber glow in an atmospheric vertical frame with shallow depth of field.",
-    "nsfwTokens": [
-      "red short haori",
-      "gold embroidery",
-      "white sarashi",
-      "tube top",
-      "sheer wide sleeves",
-      "red tassels",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a crimson gold-embroidered short spirit haori with sheer wide sleeves and red tassel cords over a snug white linen sarashi bodice.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

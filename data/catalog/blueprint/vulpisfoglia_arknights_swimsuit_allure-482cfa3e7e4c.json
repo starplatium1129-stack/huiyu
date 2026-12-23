@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3118,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_swimsuit_allure",
     "characterId": "vulpisfoglia_arknights",
@@ -16,7 +16,7 @@
     "lighting": "午后晴朗日光穿透黑松枝叶，在浅色石灰岩矮墙上摇曳出明暗斑驳的碎影",
     "camera": "略高角度四分之三侧视，开阔海崖宽幅景深镜头",
     "mood": "慵懒、优雅、惬意、地中海午后",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -72,15 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She leans sideways against a sun-warmed limestone parapet beneath coastal black pines, looking out toward the Mediterranean horizon while sipping an iced espresso from a heavy glass. A ceramic saucer with a tiny spoon, tortoiseshell sunglasses, and a chilled glass water carafe rest along the stone ledge. Fallen pine needles, a folded linen cloth near her feet, and wild rosemary tucked into cracks add authentic seaside calm. The gnarled trunk and needle canopy of an old pine cast dappled shade to the left, while steep sunlit cliffs plunge toward sapphire sea on the right. Crisp afternoon glare contrasts with cool branch shadow as condensation runs down the glass, captured from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
     "animaCaption": "She leans against a sun-warmed limestone wall under coastal black pines, looking over the Mediterranean while sipping an iced espresso. A ceramic saucer, sunglasses, and chilled water carafe sit on the ledge. Pine needles, a folded linen cloth near her feet, and wild rosemary add natural texture. A gnarled pine casts dappled shade to the left, while sunlit cliffs drop to deep blue water on the right. Bright sun contrasts with pine shadow as condensation beads on the glass, in a slightly elevated three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "olive green monokini",
-      "one-piece swimsuit",
-      "highleg",
-      "brass buckles",
-      "sheer grey sarong",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a sharply tailored deep olive-green high-cut monokini with brushed brass ring buckles and a sheer charcoal-grey linen sarong knotted at her hip.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.15,
       0.28,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_morning_kitchen_apron_only",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 2231,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rossweisse_morning_kitchen_apron_only",
     "characterId": "rossweisse",
@@ -58,7 +58,7 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "mossCharacterBox": [
       0.1,

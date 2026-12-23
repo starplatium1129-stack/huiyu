@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "w_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3134,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T18:25:23.845388900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "w_arknights_lingerie_whisper",
     "characterId": "w_arknights",
@@ -16,7 +16,7 @@
     "lighting": "工业铁笼工作灯洒下刺眼暖橙光束，残破掩体角落沉入深灰冷影",
     "camera": "略低角度斜侧广角取景，粗粝电影浅景深",
     "mood": "不羁、玩味、粗粝、紧张",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -70,16 +70,8 @@
     "negativeTokens": [],
     "promptProse": "She sits astride a weathered olive military supply crate with both forearms resting casually across her knees, looking down sideways with an amused expression as she twirls a small red-and-white fuse mechanism in her fingers. A battered steel folding table beside her holds a caged amber work lamp, a spread tactical paper map, and a folded linen cloth. Scattered empty brass casings, a scratched tin canteen, and a coil of insulated wire clutter the dusty concrete floor near her feet. Stacked yellow hazard crates marked with stencil warnings rise along the left rubble wall, while jagged broken rebar frames a hazy dusk wasteland sky in the right background. Harsh warm work-lamp glow carves stark contrast against dusty slate shadows as drifting grit glints mid-air in a low-angle wide shot, candid three-quarter framing, depth of field.",
     "animaCaption": "She sits astride a weathered supply crate with forearms on her knees, looking aside while twirling a fuse part. A steel folding table holds a caged amber work lamp, a tactical map, and a folded linen cloth. Empty brass casings, a dented canteen, and coiled wire clutter the dusty floor near her feet. Stacked yellow crates line the left rubble wall, while jagged concrete frames a dusk sky on the right. Harsh amber glow contrasts with dusty slate shadows in a low-angle wide shot, candid framing.",
-    "nsfwTokens": [
-      "red and black lingerie",
-      "cutout bralette",
-      "hazard stripes",
-      "metal studs",
-      "black boyshorts",
-      "bare midriff",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a crimson-and-black industrial cutout bralette detailed with yellow hazard stripes and metal rivets paired with black boyleg briefs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.15,
       0.25,

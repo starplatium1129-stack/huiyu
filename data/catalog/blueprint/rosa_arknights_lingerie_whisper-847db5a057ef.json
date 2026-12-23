@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rosa_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3136,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rosa_arknights_lingerie_whisper",
     "characterId": "rosa_arknights",
@@ -16,7 +16,7 @@
     "lighting": "壁炉跃动的琥珀橙火光与角落玻璃阅读灯交织，柔和勾勒出温暖而微带忧郁的室内光影",
     "camera": "略高角度四分之三斜侧竖屏抓拍，虚化的书脊与清晰茶具营造典雅纵深，浅景深",
     "mood": "典雅、沉静、微带怀旧余温的冬夜",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -74,16 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She reclines poised among velvet chaise cushions gripping a delicate bone-china teaspoon edge lightly while watching soft steam rise warmly from her tea. High overhead, a framed winter landscape oil painting hangs serenely above ornate cream salon wainscoting washed in soft hearthlight. At the lower left corner, a petite gilded side table holds a gleaming bone-china teapot beside delicate scalloped saucers. Across the lower right foreground, soft crimson velvet lounge folds shimmer gently beneath warm flickering firelight. Cozy amber fireplace radiance counters cool snowy salon highlights in a refined vertical view with shallow depth of field.",
     "animaCaption": "She rests gracefully on the crimson velvet chaise delicately holding a fine china spoon while studying curling tea steam softly. A quiet winter oil painting hangs framed above classic paneled salon walls overhead. Fine porcelain teaware shines warmly at lower left balanced by rich crimson velvet folds sweeping across lower right. Glowing hearth warmth tempers crisp snowy elegance in an aristocratic vertical portrait with shallow depth of field capturing quiet atmosphere across vertical planes with gentle tonal transitions fading toward distant edges.",
-    "nsfwTokens": [
-      "champagne slip dress",
-      "gold embroidery",
-      "silk nightgown",
-      "sheer fabric",
-      "empire waist",
-      "spaghetti straps",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a pale champagne-gold double-layered sheer silk empire-waist slip gown embroidered with fine gold scrollwork along the neckline.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

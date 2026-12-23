@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ikaros_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3300,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ikaros_lingerie_whisper",
     "characterId": "ikaros",
@@ -16,7 +16,7 @@
     "lighting": "后院月光穿透纸拉门，在纯白羽翼轻纱无缝抹胸衬裙与粉红羽翼上晕开神圣超脱的银光",
     "camera": "竖构图平视偏侧抓拍，保留上方深色廊檐与下方编织凉席纹路，柔和浅景深突出安静氛围",
     "mood": "无口呆萌、忠贞不二、西瓜至上的天真执念",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

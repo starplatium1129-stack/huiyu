@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fujiwara_chika_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3407,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "fujiwara_chika_swimsuit_allure",
     "characterId": "fujiwara_chika",
@@ -16,7 +16,7 @@
     "lighting": "盛夏上午明亮阳光洒满海面，水花折射出晶莹彩虹光点",
     "camera": "略高的斜侧三分之四广角抓拍，欢快抓拍景深",
     "mood": "元气、闹腾、满满幸福感的夏日海滩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

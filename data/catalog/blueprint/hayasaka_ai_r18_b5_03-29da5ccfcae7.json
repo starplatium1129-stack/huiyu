@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "hayasaka_ai_r18_b5_03",
-  "revision": 16,
+  "revision": 17,
   "sortOrder": 1427,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "安静跪坐在更衣室软垫矮凳上，一手轻搭身旁木质梳妆台边沿，略带困意地侧望透过窗帘缝隙洒入的清晨微光",
-    "adult": true,
-    "animaStyleHint": "r18_elegant_boudoir",
+    "adult": false,
+    "animaStyleHint": "",
     "camera": "竖构图窗侧斜拍中近景，柔焦浅景深虚化厚重窗帘缝光与古典木雕，突出安静破晓层次",
-    "category": "更衣事故",
+    "category": "私密温存",
     "characterId": "hayasaka_ai",
     "coverageTags": [
       "nsfw",

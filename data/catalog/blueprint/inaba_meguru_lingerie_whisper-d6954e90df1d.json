@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "inaba_meguru_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3394,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "inaba_meguru_lingerie_whisper",
     "characterId": "inaba_meguru",
@@ -16,7 +16,7 @@
     "lighting": "梳妆镜带柔光灯泡的粉白补光，照亮樱花粉镂空绑带蕾丝睡衣与通红的耳尖",
     "camera": "竖构图侧面微俯拍视角，上方带出梳妆镜暖光灯泡，下方呈现木质桌面与圆凳坐垫",
     "mood": "真实羞赧、秘密共享、彻底卸下辣妹包袱的纯情悸动",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

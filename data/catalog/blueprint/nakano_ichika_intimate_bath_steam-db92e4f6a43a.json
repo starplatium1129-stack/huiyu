@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_ichika_intimate_bath_steam",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1958,
   "createdAt": "2026-10-26T12:01:52.509Z",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nakano_ichika_intimate_bath_steam",
     "title": "中野一花 · 温泉雾气中的温软回眸",
@@ -57,18 +57,11 @@
     "rating": "R15",
     "mature": false,
     "characterId": "nakano_ichika",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "white bath towel",
-      "towel around body",
-      "wet skin",
-      "water drop",
-      "bare shoulders",
-      "collarbone"
-    ],
-    "nsfwProse": "She wears a pure white bath towel wrapped snugly around her chest while her bare shoulders and collarbone glisten with warm droplets in the steam.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

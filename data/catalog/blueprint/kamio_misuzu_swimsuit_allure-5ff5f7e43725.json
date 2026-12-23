@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kamio_misuzu_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3485,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kamio_misuzu_swimsuit_allure",
     "characterId": "kamio_misuzu",
@@ -16,7 +16,7 @@
     "lighting": "耀眼纯净、充满怀旧昭和风情的强烈盛夏阳光，将海天之间染成如梦似幻的蔚蓝与纯白",
     "camera": "nostalgic wide midsummer horizon shot beneath towering cumulonimbus clouds",
     "mood": "纯净无暇、令人心碎的治愈与永不褪色的千之夏回忆",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

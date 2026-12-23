@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3178,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "tohsaka_rin_lingerie_whisper",
     "characterId": "tohsaka_rin",
@@ -16,7 +16,7 @@
     "lighting": "温暖橘红壁炉火光自侧方照亮房间，与窗外深蓝夜空形成古典油画般对比",
     "camera": "竖屏略高斜拍抓拍，古典壁炉与宝石书桌构成厚重纵深",
     "mood": "典雅、沉静、微暖、专注",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
@@ -78,16 +78,8 @@
     "negativeTokens": [],
     "promptProse": "She sits poised inside the antique upholstered armchair with legs lightly crossed, holding a faceted crimson gemstone delicately between her fingertips while glancing sideways toward leaping hearth flames. Overhead, tall carved mahogany bookshelves rise beneath rich dark wood molding illuminated softly by flickering orange firelight. Quiet cool indigo twilight drifts faintly past draped velvet curtains opposite glowing warm fireplace bricks. Below her resting position, a dark antique study rug frames heavy carved wood chair feet beside gleaming crimson facets catching tiny sparks of amber. Warm crackling firelight balances cool deep manor shadows in a vertical candid framing with shallow depth of field.",
     "animaCaption": "She settles gracefully inside an antique study armchair, holding a faceted red gem lightly upward while turning her gaze peacefully toward dancing fireplace flames. Dark carved bookshelves tower silently overhead washed dimly by flickering amber glow. Classic patterned carpet spreads neatly across shadowed timber beneath carved wooden chair legs below. Warm crackling orange hearth light contrasts cool indigo room corners inside this rich vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
-    "nsfwTokens": [
-      "red lingerie",
-      "red bra",
-      "black lace",
-      "red panties",
-      "black thighhighs",
-      "thighhighs pull",
-      "zettai ryouiki"
-    ],
-    "nsfwProse": "She wears a heavy crimson silk bralette trimmed in black eyelash lace, matching low-rise briefs, and lace-topped black over-knee thigh-high stockings.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3519,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kaltsit_arknights_lingerie_whisper",
     "characterId": "kaltsit_arknights",
@@ -16,7 +16,7 @@
     "lighting": "全息病历档案发出的冷绿微光与医疗无影灯柔光交融，在冷绿高领收腰真丝睡袍上切出冷峻的学者气场",
     "camera": "竖构图略偏侧平视，桌面器物自然虚化，营造冷暖交错的深夜思索感",
     "mood": "博学冷峻、古老宿命、永恒守望者的深层孤独",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuigahama_yui_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3254,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yuigahama_yui_lingerie_whisper",
     "characterId": "yuigahama_yui",
@@ -16,7 +16,7 @@
     "lighting": "温和的粉橘色黄昏余光透过白纱窗帘，与床头小夜灯融成一片柔暖",
     "camera": "微俯拍斜角广角构图，贴近地毯高度展现温馨生活细节",
     "mood": "明快、温暖、充满少女特有的细腻真情",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,15 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged on a plush cream circular rug beside her bed, holding a soft heart-shaped cushion gently in her arms while looking down toward a framed snapshot of a cheerful dog on the nightstand. Nearby sit a low round pastel table holding a ceramic strawberry mug, an open fashion magazine, and a bright pink hairbrush lying next to a small porcelain trinket dish. Colorful sticker sheets, neatly tucked plush charms dangling off a basket rim, and a folded blanket on the bed foot add clutter. A pillow-lined bed sits left, a white desk rests right, and light curtains glow in the background. Warm apricot dusk light blends seamlessly with gentle bedside lamp glow as soft shadows stretch across the rug, framed from a slightly elevated three-quarter wide shot.",
     "animaCaption": "She sits cross-legged on a plush cream rug beside her bed, hugging a soft heart cushion while looking down at a dog photo frame. A pastel side table holds a strawberry ceramic mug, an open magazine, and a small trinket dish. Sticker sheets, plush charms on a basket, and a folded blanket across the bed add cozy clutter. A pillow-lined bed occupies the left, a white stationery desk rests right, and glowing curtains fill the background. Soft apricot dusk light mixes with gentle bedside lamplight in a slightly elevated three-quarter wide shot.",
-    "nsfwTokens": [
-      "pink camisole",
-      "cotton",
-      "ruffles",
-      "pink shorts",
-      "bare shoulders",
-      "cleavage"
-    ],
-    "nsfwProse": "She wears a soft peach-pink double-cotton camisole edged with dainty lettuce-edge ruffles and matching elastic paperbag sleep shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.16,

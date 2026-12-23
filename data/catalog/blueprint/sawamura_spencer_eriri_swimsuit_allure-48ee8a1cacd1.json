@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_swimsuit_allure",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3408,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_swimsuit_allure",
     "characterId": "sawamura_spencer_eriri",
@@ -16,7 +16,7 @@
     "lighting": "条纹遮阳伞下的几何阴影与伞外炽烈白光形成鲜明反差，金发双马尾在光影交界处闪烁着耀眼金芒",
     "camera": "sunny low-angle three-quarter framing beneath the striped beach parasol, crisp ocean turquoise gleaming beyond soft sand",
     "mood": "恼羞成怒、傲娇气结与暗自想被夸奖的真实少女心",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

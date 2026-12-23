@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elaina_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3219,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "elaina_lingerie_whisper",
     "characterId": "elaina",
@@ -16,7 +16,7 @@
     "lighting": "桌上一盏铜油灯投射出温暖跳跃的金黄火苗，映照着灰白长发与薰衣草紫真丝吊带裙",
     "camera": "竖幅贴近温暖视角，暖橙小桌灯与阁楼斜窗清蓝夜色对照，浅景深虚化",
     "mood": "自恋机灵、俏皮活泼、无拘无束的旅人日常",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,11 +72,7 @@
     "negativeTokens": [],
     "promptProse": "She lounges cheerfully forward at the compact wooden desk, propping her chin on one palm while poised fingertips twirl a fluffy white feather quill gently over an open blank diary with a smug sideward smile. Overhead, slanted dark timber attic rafters slope gently above hushed midnight shadows tinted softly slate-blue. At the lower left, a small brass desk lamp casts a cozy golden pool directly across smooth honey wood grain. At the lower right, a rounded glass inkwell gleams softly beside the open blank page edges free of any clutter. Warm amber lamp radiance balances crisp cool twilight spilling down from an unseen skylight, framed vertically with candid shallow depth of field.",
     "animaCaption": "She leans playfully across a small wooden attic desk late at night, resting her chin in one palm while turning a crisp white feather quill over an open blank diary with a cheeky off-frame smile. Slanted timber ceiling beams rise overhead in cool midnight shadow. Below left, a brass desk lamp shines warmly; below right, a round glass inkwell catches amber glints. Golden light meets cool skylight tones in vertical candid framing with shallow depth of field and softly blurred background details.",
-    "nsfwTokens": [
-      "lavender silk slip",
-      "lace trim",
-      "bare shoulders"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,

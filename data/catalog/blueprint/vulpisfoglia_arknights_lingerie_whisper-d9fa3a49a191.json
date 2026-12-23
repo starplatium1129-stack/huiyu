@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "vulpisfoglia_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3119,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "vulpisfoglia_arknights_lingerie_whisper",
     "characterId": "vulpisfoglia_arknights",
@@ -16,7 +16,7 @@
     "lighting": "庭院外昏黄街灯斜照湿润红砖，与残夜冷青色雨光在金属刀锋上交汇",
     "camera": "竖构图略高斜侧俯拍，暗调景深凸显雨后石砌庭院纵深",
     "mood": "冷冽、克制、警觉、雨夜",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -75,16 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She sits sideways on a damp carved stone garden bench inside the quiet deserted courtyard after rain, drawing a folded oiled cloth calmly across the sleek steel blade in her hands while keeping her composed gaze steady downward. High above, tall weathered stone courtyard walls and dark iron balcony eaves silhouette dimly against drifting slate-blue midnight clouds. Along the left side, mossy limestone columns climb silently upward into shadow illuminated faintly by a distant cool streetlamp beyond the archway. To the right flank, creeping dark wet ivy drapes over cracked stone niches glistening softly with fresh rainwater droplets. Below, rain-slicked courtyard cobblestones mirror pale blue overcast sky reflections in cool stillness, captured from a slightly elevated vertical candid angle with shallow depth of field.",
     "animaCaption": "Seated calmly upon a damp stone bench inside a quiet abandoned courtyard after midnight rain, she carefully wipes a sleek steel blade with an oiled cloth gazing steadily downward. Weathered stone walls silhouette against drifting dark midnight clouds high overhead. Mossy pillars rise along the left opposite glistening wet ivy draped on the right. Cool silver streetlight balances deep wet stone shadows in a slightly elevated vertical candid shot with soft bokeh and shallow depth of field.",
-    "nsfwTokens": [
-      "olive grey lingerie",
-      "sports bra",
-      "mesh bralette",
-      "leather harness",
-      "boyshorts",
-      "bare midriff",
-      "toned"
-    ],
-    "nsfwProse": "She wears a sleek olive-grey athletic mesh bralette fitted with crossed leather harness straps and matching sporty boyleg briefs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.28,
       0.18,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "waguri_kaoruko_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3322,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "waguri_kaoruko_lingerie_whisper",
     "characterId": "waguri_kaoruko",
@@ -16,7 +16,7 @@
     "lighting": "傍晚琥珀色余晖与厨房暖黄吊灯交融，在糖霜甜点与不锈钢烤盘边缘映出诱人光泽。",
     "camera": "斜侧贴近木桌面的柔和抓拍，前景虚化面粉罐与打蛋器，烘托温暖治愈感。",
     "mood": "纯真、甜蜜、明朗、烘焙余温",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -70,15 +70,8 @@
     "negativeTokens": [],
     "promptProse": "She perches comfortably along the edge of a sturdy wooden bakery table after closing, cupping a small ceramic plate piled with pastel strawberry macarons in both hands while smiling down warmly at the fresh pastries. A wire cooling rack holding golden biscuits, a glass jar of vanilla sugar, and a wooden rolling pin fill the foreground counter. Everyday pastry clutter includes faint dustings of white flour, a crumpled parchment liner, and a small stainless piping nozzle beside a ceramic bowl. To the left glass display shelves catch fading amber dusk light, to the right tiled kitchen walls support hanging whisks and copper pans, and a warm oven alcove glows softly in the background. Golden pendant lamps illuminate drifting flour motes above warm woodgrain, captured from a candid angled tabletop view.",
     "animaCaption": "She perches on a wooden bakery table edge, holding a small ceramic plate of strawberry macarons while smiling down at the sweets. A cooling rack of biscuits, vanilla sugar jar, and rolling pin fill the foreground. Light flour dusting, crumpled parchment, and a piping nozzle scatter across the counter. Glass shelves glow dimly on the left, hanging whisks line the tiled right wall, and an oven alcove warms the rear. Golden pendant lamps illuminate drifting flour dust in a candid angled shot.",
-    "nsfwTokens": [
-      "white slip",
-      "cotton dress",
-      "strawberry print",
-      "white lace",
-      "spaghetti straps",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a soft cream-white double-cotton slip nightdress patterned with tiny strawberry prints and trimmed in dainty cotton eyelet lace.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.16,

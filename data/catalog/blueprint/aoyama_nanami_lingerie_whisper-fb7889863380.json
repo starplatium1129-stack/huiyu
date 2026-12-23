@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aoyama_nanami_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3473,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "aoyama_nanami_lingerie_whisper",
     "characterId": "aoyama_nanami",
@@ -16,7 +16,7 @@
     "lighting": "矮桌上小台灯聚焦在翻开的剧本上，暖色光圈衬托出少女素颜的清秀白皙",
     "camera": "竖构图平视略俯的和室取景，利用拉门格子与榻榻米线条构建纵深，浅景深",
     "mood": "刻苦坚韧、青涩倔强与让人心疼的努力",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She kneels neatly upright upon a square quilted floor cushion, holding an open script booklet steadily with both hands while her earnest gaze concentrates quietly on lines across the page. Above her, a square wooden paper pendant fixture casts warm golden light smoothly across timber ceiling beams and calm plaster walls. Tidy sliding shoji lattice screens flank both vertical sides, softening midnight coolness outside into faint translucent ivory planes. Lower down, a freshly woven tatami mat stretches neatly beneath her cushion beside a compact low cedar table holding a capped highlighter pen. Golden lantern warmth balances cool quiet indigo shadows along the paper screens in a diligent candid vertical view with shallow depth of field.",
     "animaCaption": "Kneeling neatly upright on a soft floor cushion in a serene tatami room, she studies late into the quiet night. Both hands hold an open script booklet steady as her focused gaze tracks quietly across marked lines. Overhead hangs a square wood-and-paper pendant lamp bathing ceiling beams and shoji lattice screens in warm golden glow. Below stretches a crisp woven tatami floor beside a low cedar table supporting a single capped highlighter pen. Amber lantern warmth contrasts softly with cool nighttime screen shadows under shallow depth of field.",
-    "nsfwTokens": [
-      "peach nightgown",
-      "white stripes",
-      "cotton nightdress",
-      "henley collar",
-      "loose dress",
-      "pajamas",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a loose peach-and-white striped cotton dorm nightdress with a modest buttoned henley neckline and side pockets.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3153,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nightingale_arknights_swimsuit_allure",
     "characterId": "nightingale_arknights",
@@ -16,7 +16,7 @@
     "lighting": "初升红日的万道金光穿透晨雾，在广阔平静的海滩水膜上打出长长的金色倒影，如梦似幻",
     "camera": "竖构图低角度侧拍，金色朝霞水镜与淡青晨空遥相呼应，浅景深",
     "mood": "重获自由的圣洁释怀、宁静感动与梦醒般的平静",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -75,15 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She sits gracefully on a low rounded shoreline rock with her hands resting loosely on her knees, eyes gently closed as she tilts her serene face sideways into the sea breeze. High overhead, delicate pastel sunrise clouds drift across a brightening pale morning sky reflected far down the water. Along the left side, a smooth damp boulder rises from gentle ripples near a tiny pale seashell tucked halfway into wet shore sand. Across the lower edge, shallow mirror-like tidewater carries unbroken ribbons of soft gold and rose light over smooth ripples. Warm peach sunrise illumination contrasts cool slate-blue sea tones in a serene candid vertical frame with shallow depth of field.",
     "animaCaption": "A young woman sits peacefully on a smooth shoreline stone at sunrise, hands folded softly on her knees with eyes closed as she faces the morning ocean breeze. Overhead, soft pastel clouds glow faintly across a widening dawn sky. On the left rests a wet sea boulder beside a small pale seashell nestled in damp sand. Calm shallow water across the bottom mirrors golden morning reflections against cool blue ripples in a tranquil candid vertical frame with shallow depth of field.",
-    "nsfwTokens": [
-      "white swimdress",
-      "floral lace",
-      "one-piece swimsuit",
-      "empire waist",
-      "sheer shawl",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a pure white embossed floral-lace empire-waist swimdress paired with a floating sheer mint-green chiffon shoulder shawl.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.19,
       0.3,

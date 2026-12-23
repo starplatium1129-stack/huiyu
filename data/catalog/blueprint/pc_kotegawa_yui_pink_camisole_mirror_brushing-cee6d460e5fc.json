@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_kotegawa_yui_pink_camisole_mirror_brushing",
-  "revision": 4,
+  "revision": 5,
   "sortOrder": 19045,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_kotegawa_yui_pink_camisole_mirror_brushing",
     "characterId": "kotegawa_yui",
@@ -19,7 +19,7 @@
     "mood": "柔和、卸下防备后的少女娇羞",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -67,14 +67,8 @@
     "promptProse": "Seated neatly on a small tufted stool before a low wooden vanity mirror glowing softly after an evening bath, she pauses with a smooth boxwood comb resting in her hand. Her shy, gentle eyes glance sideways off-camera toward the warm amber bedside lamp casting mellow honey light across crisp cream walls. Neat glass skincare bottles, a folded lace mat, and a tiny porcelain trinket dish line the polished tabletop cleanly beside her reflection. Soft muted shadows gather along drawn curtains behind her chair, enveloping the cozy corner in quiet bedtime serenity. Gentle warm tones and unhurried stillness capture an endearing, softly candid evening ritual.",
     "animaCaption": "She sits poised on a small cushioned stool before a low wooden vanity mirror in a quiet, warmly lit bedroom at night. Pausing with a smooth wooden comb held lightly near her lap, she turns sideways off-camera with a shy, delicate flush. Glass lotion bottles and a tiny porcelain dish sit neatly arranged along the glowing tabletop surface beside her reflection. Warm amber lamp glow wraps the cream walls and soft drawn curtains in peaceful bedtime comfort. A soft eye-level three-quarter view celebrates hushed femininity and quiet nightly calm.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "pink camisole",
-      "sheer fabric",
-      "lace trim",
-      "thin straps",
-      "bare shoulders"
-    ],
-    "nsfwProse": "Slender shoulder straps and white lace neckline trim trace her collarbone over the translucent pale-pink silk.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shinjou_akane_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3527,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shinjou_akane_lingerie_whisper",
     "characterId": "shinjou_akane",
@@ -16,7 +16,7 @@
     "lighting": "电脑显示器惨白的光芒正面打在脸上，背景房间沉浸在暗淡阴郁的冷灰阴影中",
     "camera": "略低斜侧竖屏抓拍，满墙怪兽手办架与散落工具纵向入镜",
     "mood": "病态、寂寞、渴望被爱又企图毁灭世界的创世神明魅力，极具中毒性",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "goldenglow_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3169,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "goldenglow_arknights_swimsuit_allure",
     "characterId": "goldenglow_arknights",
@@ -16,7 +16,7 @@
     "lighting": "明亮清透的上午阳光穿过条纹遮阳伞洒下斑驳阴影，海面反光提亮椅边细节",
     "camera": "略高斜侧广角抓拍，将伞下阴凉与远方碧海沙滩融于同一画面",
     "mood": "清新、明亮、悠闲惬意",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -70,13 +70,7 @@
     "negativeTokens": [],
     "promptProse": "She sits comfortably on a white folding beach chair draped with a soft woven blanket beneath a striped parasol, holding a small wooden comb to untangle wind-blown hair while looking away toward the shimmering ocean. A tall iced citrus drink with a paper straw, a woven straw tote, and a pair of rounded sunglasses rest beside her on the low wooden slat table. Scattered seashells, a half-open paperback, and fine grains of dry sand collect around the chair legs near her feet. Calm turquoise waves break softly along the left shoreline, the angled parasol pole and shadowed sand patch stretch right, and faint coastal cliffs sit along the sunlit horizon. Crisp mid-morning sunlight contrasts against cool parasol shade as ocean breeze flutters the umbrella fringe, framed in a slightly elevated three-quarter candid wide shot with depth of field.",
     "animaCaption": "She sits on a white folding chair covered with a soft blanket beneath a beach parasol, combing wind-tousled hair while gazing sideways toward the sea. An iced citrus glass, a woven tote, and resting sunglasses crowd the low wooden table next to her. Tiny seashells, an open book, and patches of dry sand gather near her feet beneath the frame. Turquoise surf rolls along the left, the parasol pole anchors the right, and sunlit cliffs line the far horizon. Bright morning sun contrasts sharply with cool shade as sea breeze moves the fringe, captured in a slightly elevated three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "apricot halter bikini",
-      "ruffled bikini",
-      "open white cardigan",
-      "cleavage",
-      "bare shoulders"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.14,

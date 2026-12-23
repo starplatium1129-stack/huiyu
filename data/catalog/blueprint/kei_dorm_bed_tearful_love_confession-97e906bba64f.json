@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kei_dorm_bed_tearful_love_confession",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 2241,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kei_dorm_bed_tearful_love_confession",
     "characterId": "karuizawa_kei",
@@ -57,20 +57,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "school uniform",
-      "red blazer",
-      "open jacket",
-      "white shirt",
-      "open collar",
-      "white skirt",
-      "pleated skirt",
-      "black thighhighs"
-    ],
-    "nsfwProse": "Her tailored red school blazer hangs completely unbuttoned over a relaxed open-collar white shirt showing her bare collarbone, paired with a short white pleated skirt and black thigh-high stockings.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "sceneTags": [
       "dorm_bedroom",
       "on_bed",

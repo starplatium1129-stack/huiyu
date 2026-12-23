@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "laevatain_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3181,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "laevatain_arknights_swimsuit_allure",
     "characterId": "laevatain_arknights",
@@ -16,7 +16,7 @@
     "lighting": "拂晓冰蓝天色与地热蒸汽隙间透出的淡橘晨光形成强烈冷暖对撞。",
     "camera": "低角度斜侧宽幅构图，借由黑岩与白汽勾勒出极具史诗感的静谧画面。",
     "mood": "凛冽、宏阔、带着核心冷却后的宁静与超然。",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

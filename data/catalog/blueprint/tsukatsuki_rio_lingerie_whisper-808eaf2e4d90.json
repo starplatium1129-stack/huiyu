@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tsukatsuki_rio_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3270,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "tsukatsuki_rio_lingerie_whisper",
     "characterId": "tsukatsuki_rio",
@@ -16,7 +16,7 @@
     "lighting": "多面全息屏冷青蓝辉光环绕四周，控制台红色微弱指示灯点缀暗部",
     "camera": "略低角度斜侧广角取景，纵深电影景深",
     "mood": "冷静、精密、孤独、紧张",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",
@@ -69,16 +69,8 @@
     "negativeTokens": [],
     "promptProse": "She sits deep in an ergonomic dark command chair with her fingers interlocked thoughtfully beneath her chin, looking off to the side at cascading blue telemetry graphs hovering ahead. A sweeping curved steel console holds two glowing tablet displays, a matte ceramic mug of black coffee, and a folded linen cloth. A pair of thin-framed spare glasses resting on a blueprint sheet, loose fiber-optic patch cables, and a brushed aluminum stylus clutter the workspace edge. Towering walls of illuminated holographic surveillance screens curve across the left perimeter, while recessed server racks blinking faint amber LEDs stretch into the right background. Cold cyan screen radiance clashes with tiny pulsing amber lights as faint cooling-fan haze drifts across the floor in a low-angle wide shot, candid three-quarter framing, depth of field.",
     "animaCaption": "She sits in an ergonomic command chair with fingers beneath her chin, looking aside at floating blue telemetry screens. A curved steel console holds twin tablet displays, a ceramic coffee mug, and a folded linen cloth. Spare thin-framed glasses, blueprint sheets, loose cables, and a metal stylus clutter the console edge. Curved holographic monitors tower on the left, while blinking server racks fade into the right background. Cold cyan glow contrasts with tiny amber LEDs as haze drifts in a low-angle wide shot, candid framing.",
-    "nsfwTokens": [
-      "black lingerie",
-      "leather bustier",
-      "sheer mesh",
-      "high collar",
-      "black shorts",
-      "cleavage",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a structured matte-black faux-leather and translucent geometric tech-mesh underwire bustier set with a sleek collar strap and matching low-rise boy-shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.15,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossweisse_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3463,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rossweisse_lingerie_whisper",
     "characterId": "rossweisse",
@@ -16,7 +16,7 @@
     "lighting": "暖白色的客厅吸顶灯，照亮了少女白皙泛着酒晕的红润双颊与微敞的衣领",
     "camera": "竖构图微俯侧拍，昏黄顶灯暖光与深夜窗影柔和对比，浅景深",
     "mood": "成熟知性女武神的生活化反差萌，既好笑又让人心动不已的恋爱烦恼",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

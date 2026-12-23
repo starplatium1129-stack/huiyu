@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_r18_trench_unbutton_interrogation",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 824,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "fiona_frost_r18_trench_unbutton_interrogation",
     "characterId": "fiona_frost",
     "title": "安全屋地下室的冷光对峙",
     "description": "深夜安静的安全屋地下室里，她冷峻地斜倚在冰凉的铁皮更衣柜旁，微偏过头望向高处铁窗透下的惨白路灯。",
     "outfitId": "wise_agent_trench",
-    "category": "成人",
+    "category": "日常生活",
     "location": "安全屋地下室铁皮更衣柜前",
     "action": "斜倚在金属更衣柜边缘，双臂轻抱于前，视线冷峻投向侧上方通风窗",
     "timeOfDay": "深夜",
@@ -65,10 +65,10 @@
     "nsfwTokens": [],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "coverageTags": [
       "intimate"
     ],

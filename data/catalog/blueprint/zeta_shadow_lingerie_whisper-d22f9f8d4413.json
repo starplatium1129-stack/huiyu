@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "zeta_shadow_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3514,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "zeta_shadow_lingerie_whisper",
     "characterId": "zeta_shadow",
@@ -16,7 +16,7 @@
     "lighting": "苍白银蓝月柱穿过破损高窗斜照大厅地面，横梁深处隐匿着幽深冷暗与微弱金色眸光。",
     "camera": "竖屏略高斜侧俯拍，借高处横梁阴影拉出辽阔神殿纵深",
     "mood": "暗夜静谧、灵猫潜行、月光神殿、锐利专注",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -74,15 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She crouches lightly poised atop a moss-covered ancient stone beam high above the sanctuary hall, pressing one calm hand gently along the carved edge for balance while watching moonlit stone stairs far below from silent shadow. Far overhead, massive vaulted temple stonework fades completely into velvety deep nocturnal gloom untouched by light. To her left, carved granite columns drop steeply downward beside dramatic silver moonbeams slicing boldly across the right void. Below her perch, distant stone altar steps glimmer softly in pale icy moonlight far beneath quiet dark rafters. Icy moonlit silver cuts sharply through dense temple darkness in a stealthy vertical candid perspective with shallow depth of field.",
     "animaCaption": "She crouches effortlessly atop a mossy ancient stone beam high inside a dark temple at night, steadying one palm against the carved ledge while watching distant moonlit stairs below from silent shadow. Vaulted stone ceilings disappear into deep blackness high overhead. Carved temple columns anchor the left side opposite dramatic diagonal moonbeams on the right above faint distant altar steps below. Stark silver moonlight slices sharply across deep darkness in a mysterious vertical candid angle with shallow depth of field.",
-    "nsfwTokens": [
-      "black monokini",
-      "black bodysuit",
-      "sheer fabric",
-      "criss-cross straps",
-      "backless",
-      "bare thighs"
-    ],
-    "nsfwProse": "She wears a sleek inky-black tactical elastic sheer monokini bound with criss-cross harness cords and cut open at the back for her tail, highlighting her agile silhouette.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.28,

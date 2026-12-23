@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hori_kyouko_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3330,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hori_kyouko_lingerie_whisper",
     "characterId": "hori_kyouko",
@@ -16,7 +16,7 @@
     "lighting": "客厅吊灯温馨明亮的暖黄家常光晕，映照在洗旧墨绿棉质大版T恤与白皙修长的双腿上",
     "camera": "竖幅温馨明亮构图，窗外暖金晚照与客厅淡蓝阴影对照，浅景深虚化",
     "mood": "居家贤惠、温柔人妻感、自然温馨的恋人日常",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

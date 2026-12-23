@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tobiichi_origami_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3333,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "tobiichi_origami_lingerie_whisper",
     "characterId": "tobiichi_origami",
@@ -16,7 +16,7 @@
     "lighting": "床头台灯投下柔和暖黄光晕，与房间阴影角落的冷灰月光形成层次",
     "camera": "竖屏略高斜拍抓拍，整洁墙面便签与床铺营造克制夜感",
     "mood": "冷静、专注、克制、安静",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tsunako",
@@ -71,16 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She sits impeccably centered atop the neatly made bed, holding a folded white letter gently against a hardcover notebook with both hands while lowering her composed gaze steadily toward the crisp paper. Overhead, pale minimalist walls display tidy symmetrical rows of handwritten schedule notes lit softly by a cool overhead lamp. Quiet evening shadows settle sharply along plain matte white corners free of clutter. Below her folded palms, smooth crisp white cotton sheets show minimal creases beside a sleek pale wooden nightstand holding a digital clock. Cool minimalist fluorescent white balances subtle warm bedside shadow in a vertical candid framing with shallow depth of field.",
     "animaCaption": "She sits upright upon a flawlessly tidy bed, cradling a neatly folded letter beside a closed hardcover notebook while reading calmly downward. Symmetrical rows of handwritten routine notes cover the pale bedroom wall neatly overhead. Crisp white sheets stretch smoothly down beside a sparse wooden nightstand displaying a dim digital clock below. Clean cool night lighting balances soft room shadows across this quiet vertical candid framing with shallow depth of field. Crisp vertical framing and soft shallow depth of field separate the resting figure gently from the glowing atmospheric environment.",
-    "nsfwTokens": [
-      "white lingerie",
-      "lace bra",
-      "white panties",
-      "garter straps",
-      "sheer gloves",
-      "see-through",
-      "bare thighs"
-    ],
-    "nsfwProse": "She wears a pure white scalloped bridal lace bralette set with matching sheer panties, lace leg garters, and sheer white tulle fingerless gloves.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

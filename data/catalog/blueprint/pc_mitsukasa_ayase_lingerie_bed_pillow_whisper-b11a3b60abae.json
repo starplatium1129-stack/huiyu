@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_mitsukasa_ayase_lingerie_bed_pillow_whisper",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19051,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_mitsukasa_ayase_lingerie_bed_pillow_whisper",
     "characterId": "mitsukasa_ayase",
@@ -19,7 +19,7 @@
     "mood": "卸防、依赖、真挚而微颤的心动",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1024x1536",
     "sceneTags": [
@@ -68,13 +68,8 @@
     "promptProse": "She reclines sideways against plush headboard pillows hugging a soft ivory cushion loosely against herself, eyes lowered gently toward the velvety amber pool spreading from a bedside lamp. Overhead, matte cream plaster walls absorb smooth gradient light fading effortlessly into calm evening shadow. Quiet bedroom depth frames both margins without clutter, keeping the focus serene and hushed. Along the lower edge, crumpled soft cotton sheets meet the minimal glowing round lamp casting warm highlights. Soft golden lamplight contrasts intimately with cool shadowed linen folds across the quiet room in a relaxed vertical perspective with shallow depth of field.",
     "animaCaption": "She leans comfortably sideways against tall soft pillows inside a quiet dimly lit bedroom late at night, cradling a plush ivory cushion gently while gazing peacefully downward toward warm bedside glow. Smooth cream wall plaster glows softly above her, fading into restful shadow. Crumpled cotton bedding and a glowing minimal lamp anchor the bottom edge cleanly. Warm amber radiance balances soft evening shadows across this calm resting bedroom in a serene vertical portrait with gentle blurred background.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "sheer blue lace",
-      "camisole and shorts",
-      "bare shoulders",
-      "intimate"
-    ],
-    "nsfwProse": "Delicate scalloped deep-blue lace rests lightly against her collarbone and waist amid the rumpled pale sheets.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

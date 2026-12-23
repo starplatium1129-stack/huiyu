@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yarai_miu_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3493,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yarai_miu_lingerie_whisper",
     "characterId": "yarai_miu",
@@ -16,7 +16,7 @@
     "lighting": "强劲的银蓝满月光辉穿透落地玻璃洒满室内，形成锐利冷调光影",
     "camera": "竖屏居中月海夜景抓拍，满月银辉洒满床沿与波光海面",
     "mood": "冷艳、克制、带着午夜满月下的紧张与神秘",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -76,16 +76,8 @@
     "negativeTokens": [],
     "promptProse": "She sits poised along the soft edge of an upholstered bed gripping clean white cotton sheets lightly on both sides, turning her profile peacefully away toward rolling silver ocean waves beneath a radiant full moon. High above, tall panoramic apartment windows reveal deep indigo midnight sky pouring crisp silver moonlight across smooth modern ceilings. Sleek minimalist curtains frame both shadowed edges calmly with hushed depth. Along the lower edge, crisp snowy linen folds rest cleanly against pale padded headboard contours catching faint lunar shimmer. Cool luminous moonlight balances soft dark interior shadows in a serene vertical perspective with shallow depth of field.",
     "animaCaption": "She rests calmly on the padded edge of a modern bedroom bed late at night, hands lightly clutching clean white cotton sheets while turning sideways to admire silver moonlit waves sparkling across the sea. Panoramic glass spans the upper background cleanly, glowing brightly with deep night sky and luminous lunar water reflections. Soft white linen folds anchor the lower edge cleanly. Cool silver moonlight offsets hushed chamber shadows in an ethereal vertical portrait with blurred background.",
-    "nsfwTokens": [
-      "black lingerie",
-      "corset bra",
-      "red lace",
-      "criss-cross straps",
-      "see-through",
-      "cleavage",
-      "bare thighs"
-    ],
-    "nsfwProse": "She wears an inky-black silk underwire corset bralette embroidered with crimson rose lace, sheer side panels, and sleek strappy harness cords framing her waist and hips.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

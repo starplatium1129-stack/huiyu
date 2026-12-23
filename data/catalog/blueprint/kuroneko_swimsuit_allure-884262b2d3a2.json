@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kuroneko_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3469,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kuroneko_swimsuit_allure",
     "characterId": "kuroneko",
@@ -16,7 +16,7 @@
     "lighting": "皎洁清冷的苍白满月高悬，在墨黑连体泳装与雪白皮肤上勾勒出极具反差的哥特式幽光",
     "camera": "wide nocturnal coastal framing emphasizing dark hexagonal basalt cliffs and silver moonlit tide",
     "mood": "中二傲娇、内心极度害羞与纯情少女的深层执念",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

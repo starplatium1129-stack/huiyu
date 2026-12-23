@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "furina_r18_rainy_bedroom_missionary",
-  "revision": 18,
+  "revision": 19,
   "sortOrder": 20,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "furina_r18_rainy_bedroom_missionary",
     "title": "芙宁娜 · 暴雨夜的窗畔低语",
-    "category": "成人单人",
+    "category": "私密温存",
     "characterId": "furina",
     "description": "雨夜的枫丹公寓卧房灯光柔和，两人相伴倚坐在凌乱床榻的软枕间，静听窗外细密雨声。",
     "location": "枫丹公寓卧房内紧邻雨窗的柔软床铺",
@@ -67,21 +67,12 @@
       "topless"
     ],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",
-    "nsfwTokens": [
-      "blue dress",
-      "chiffon",
-      "see-through",
-      "spaghetti straps",
-      "bare shoulders",
-      "collarbone",
-      "cleavage",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a sheer blue-and-white chiffon stage nightdress with thin shoulder straps and a low neckline revealing her bare shoulders, delicate collarbone, and soft cleavage.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "adultArtistHint": "@rella",
     "outfitId": "blue_white_chiffon_gown",
     "coverageTags": [

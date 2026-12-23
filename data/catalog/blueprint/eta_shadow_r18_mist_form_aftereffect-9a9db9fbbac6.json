@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eta_shadow_r18_mist_form_aftereffect",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 2834,
   "createdAt": "2026-10-31T04:39:58.773044+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "eta_shadow_r18_mist_form_aftereffect",
     "characterId": "eta_shadow",
@@ -64,21 +64,13 @@
     ],
     "negativeTokens": [],
     "coverageTags": [],
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "adultArtistHint": "@rella",
-    "nsfwTokens": [
-      "black slime bodysuit",
-      "see-through",
-      "wardrobe malfunction",
-      "misaligned clothes",
-      "pleated skirt",
-      "garter straps",
-      "black thighhighs"
-    ],
-    "nsfwProse": "Her black slime bodysuit and pleated skirt have reformed half-translucent and misaligned over her torso, paired with slim garter straps and black thighhighs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "animaCaption": "She sits angled slightly forward upon a smooth stone stool, steadying a wooden clipboard cleanly across one arm as her drowsy focused gaze lowers onto delicate swirling mist nearby. High above arches a misty stone cellar ceiling wrapped faintly in cool glowing vapor. Flanking the left stands a tall glass reaction cylinder, and on the right rises a shelf holding frosted bottles. Damp dark flagstones span the lower frame under soft amber reflection. Cool cyan mist contrasts with warm lamp glow in a vertical candid angle with shallow depth of field.",
     "compositionIntent": "single",
     "mossCharacterBox": [

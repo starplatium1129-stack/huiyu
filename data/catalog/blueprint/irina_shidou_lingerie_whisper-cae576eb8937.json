@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_shidou_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3462,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "irina_shidou_lingerie_whisper",
     "characterId": "irina_shidou",
@@ -16,7 +16,7 @@
     "lighting": "床畔暖黄小灯柔柔洒落在发梢与被褥褶皱上，远端窗外泛着静谧深蓝月光",
     "camera": "竖构图侧面微俯取景，上方纳入温暖夜灯壁光，下方呈现柔软棉被与木质地板纹理",
     "mood": "纯真、虔诚、安静温柔",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

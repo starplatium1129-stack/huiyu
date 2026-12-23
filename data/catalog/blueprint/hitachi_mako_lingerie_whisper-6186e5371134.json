@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "hitachi_mako_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3197,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "hitachi_mako_lingerie_whisper",
     "characterId": "hitachi_mako",
@@ -16,7 +16,7 @@
     "lighting": "障子门外庭院月光从窗格透入，在墨黑缠胸布与健美修长的腹部线条上勾勒出冷冽的银霜",
     "camera": "竖幅沉静平衡构图，暖橙廊灯与深邃冷蓝梁影交织，浅景深虚化",
     "mood": "忠诚机敏、贴身死士、内敛坚毅下的少女羞怯",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

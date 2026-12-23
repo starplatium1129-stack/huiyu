@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "suou_yuki_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3353,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "suou_yuki_lingerie_whisper",
     "characterId": "suou_yuki",
@@ -16,7 +16,7 @@
     "lighting": "低矮和纸地灯投出温暖橘光，四周融入深沉木影",
     "camera": "竖屏略高斜侧抓拍，呈现生活化书房角落与暖黄阅读灯层次，浅景深。",
     "mood": "狡黠惬意、充满深夜偷偷放松趣味的私密氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -74,15 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She lies relaxed on her stomach atop a woven bamboo cooling mat spread over tatami, turning the crisp page of a small paperback novel lightly while keeping her engrossed gaze lowered toward the text. High above, tall painted folding screen panels shield neat stacked cardboard hobby boxes tucked quietly inside dim warm shadow. Along the lower left corner, a compact wooden clip reading lamp projects a bright butter-yellow cone across pale straw matting. At the lower right edge, crisp edges of stacked paperback volumes rest beside a flat bamboo weave border. Cozy amber reading-lamp warmth offsets cool late-night cedar shadows in a vertical candid angle with playful shallow depth of field.",
     "animaCaption": "Stretched comfortably across a cool woven mat over tatami, she flips a paperback page carefully with lowered focused eyes. A painted folding screen overhead partially conceals neatly stacked cardboard boxes in quiet shadow. A small warm reading lamp beams cozy golden light onto the lower left corner. Neatly stacked pocket paperback novels rest tidily beside straw borders at the lower right. Amber lamplight contrasts softly with cool quiet midnight room shadows in a vertical shot.",
-    "nsfwTokens": [
-      "black slip",
-      "black lace",
-      "see-through",
-      "black ribbon",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a smoky-charcoal sheer lace slip dress with tiny black velvet ribbon bows at the empire bustline and a semi-sheer layered hem revealing her bare shoulders and legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

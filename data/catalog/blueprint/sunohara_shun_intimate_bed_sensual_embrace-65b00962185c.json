@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sunohara_shun_intimate_bed_sensual_embrace",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 2117,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sunohara_shun_intimate_bed_sensual_embrace",
     "characterId": "sunohara_shun",
     "outfitId": "silk_lingerie_nightdress",
     "title": "暖灯主卧软榻上的安然小憩",
-    "category": "深层欢愉",
+    "category": "私密温存",
     "description": "静谧奢华的主卧夜晚，她侧倚在蓬松羽绒靠枕之间，目光温柔垂落于被暖灯映亮的窗台白玫瑰。",
     "recommendedSize": "1024x1536",
     "location": "暖灯笼罩的静谧奢华主卧软榻",
@@ -58,7 +58,7 @@
     "rating": "R15",
     "sampleRating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "mossCharacterBox": [
       0.18,
       0.14,

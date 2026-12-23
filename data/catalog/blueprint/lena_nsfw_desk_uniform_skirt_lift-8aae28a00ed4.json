@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "lena_nsfw_desk_uniform_skirt_lift",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1362,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "安静坐在宽大原木办公桌前微微前倾，一手轻撑桌沿另一手轻抚摊开的纸质地图，垂眸专注审阅",
-    "adult": true,
+    "adult": false,
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "竖屏办公室侧角抓拍，暖绿台灯与冷蓝夜幕对比鲜明",
-    "category": "成人私密",
+    "category": "日常生活",
     "characterId": "vladilena_milize",
     "coverageTags": [
       "special_nsfw",

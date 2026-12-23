@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "eunectes_arknights_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3231,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "eunectes_arknights_lingerie_whisper",
     "characterId": "eunectes_arknights",
@@ -16,7 +16,7 @@
     "lighting": "整备架高悬的工业射灯光芒从机甲钢铁骨架缝隙穿透，在热带蛇纹抹胸与结实腹肌上投下硬朗暗影",
     "camera": "竖构图低位平拍，人物倚坐中景金属履带旁，上方垂落悬臂灯与管线，底部工具与油渍虚化",
     "mood": "专注执着、热带野性、醉心钢铁巨兽的纯粹少女心",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged on the concrete floor leaning against a massive steel tread, gripping a heavy wrench firmly in both hands while gazing intently downward at an open mechanical assembly resting on a wooden crate before her. High overhead, suspended gantry cables and low-hung industrial cage lamps cast pools of warm tungsten glow beneath steel rafters. Surrounding the bay, riveted hull plates and dark hydraulic hoses rise upward into deep slate shadows smelling faintly of coolant. Across the lower floor, oil-stained concrete holds neat socket trays alongside a coiled rubber air hose. Warm amber work-lamp light contrasts sharply with cool blue hangar shadow in a candid vertical low angle with shallow depth of field.",
     "animaCaption": "A focused young woman sits on concrete leaning against a massive steel tread inside a quiet late-night maintenance bay, gripping a heavy wrench while gazing down at an open mechanical assembly on a wooden crate. Suspended cables and low cage lamps hang from dark steel rafters above. Oil-stained concrete, metal socket trays, and a coiled air hose occupy the lower frame beside cool hangar shadows. Warm amber task lighting contrasts with deep blue industrial dusk in a vertical low angle with shallow bokeh.",
-    "nsfwTokens": [
-      "green bandeau",
-      "snakeskin print",
-      "strapless top",
-      "wrap miniskirt",
-      "bare midriff",
-      "toned abs",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a supportive deep-green python-scaled stretch bandeau top and a side-tie wrap micro skirt fitted around her toned waist and snake tail.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

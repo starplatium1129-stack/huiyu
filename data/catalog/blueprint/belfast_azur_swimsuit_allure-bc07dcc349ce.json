@@ -1,15 +1,15 @@
 {
   "kind": "blueprint",
   "id": "belfast_azur_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3205,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "belfast_azur_swimsuit_allure",
     "characterId": "belfast_azur",
     "category": "夏日海滩",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -19,16 +19,8 @@
       "daily"
     ],
     "negativeTokens": [],
-    "nsfwTokens": [
-      "navy blue swimdress",
-      "white lace trim",
-      "corset swimsuit",
-      "peplum skirt",
-      "detached lace cuffs",
-      "silver bell choker",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a Victorian navy-blue and white lace-corseted swimdress with a scalloped peplum hem, detached white lace wrist cuffs, and a silver bell choker.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "title": "贝尔法斯特 · 私人游艇露台的海景红茶",
     "action": "微微俯身游艇柚木茶几旁将冰柠檬红茶斟入骨瓷茶杯",
     "location": "静谧蔚蓝海湾豪华游艇飞桥露台",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "lucy_cyberpunk_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3196,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "lucy_cyberpunk_lingerie_whisper",
     "characterId": "lucy_cyberpunk",
@@ -16,7 +16,7 @@
     "lighting": "窗外品红与青蓝色的巨幅全息霓虹广告，将冰冷反光切进室内黑暗中",
     "camera": "低角度竖幅偏侧构图，巨大落地玻璃框出深蓝圆月与霓虹流光，前景窗台柔化虚化",
     "mood": "赛博朋克的末世孤寂与属于两人的纯净浪漫",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -76,17 +76,8 @@
     ],
     "promptProse": "She sits curled comfortably with arms wrapped gently around her tucked knees, resting her cheek softly aside to watch pale moonlight and sweeping city trails beyond the expansive glass. High overhead, towering floor-to-ceiling window mullions frame a crisp distant full moon suspended above hazy midnight smog. Along the lower left sill, a plush charcoal cushion catches faint icy cyan bounce across soft shadowed folds. On the lower right glass plane, distant vertical magenta neon glints scatter softly through faint atmospheric mist. Electric neon rose highlights counterbalance cool sapphire moonlight in dreamy vertical candid framing with shallow depth of field.",
     "animaCaption": "She sits quietly hugging her knees atop a wide high-rise window ledge, leaning her head sideways to gaze out at the luminous full moon and distant city lights. Above her, sleek dark mullions frame a vast panoramic midnight sky. A soft charcoal cushion anchors the lower left sill in faint cyan light, while blurred magenta neon streaks shimmer across the lower right pane. Cool lunar silver contrasts warmly against subtle rose neon highlights inside a nostalgic vertical portrait with shallow depth of field.",
-    "nsfwTokens": [
-      "bodysuit",
-      "iridescent",
-      "see-through",
-      "cutout",
-      "highleg",
-      "bare back",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a holographic iridescent sheer monokini bodysuit with bold geometric waist and back cutouts and a high-cut leg line shimmering under the neon skyline.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

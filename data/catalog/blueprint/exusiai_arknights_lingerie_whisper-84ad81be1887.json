@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3233,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "exusiai_arknights_lingerie_whisper",
     "characterId": "exusiai_arknights",
@@ -16,7 +16,7 @@
     "lighting": "吧台吊灯温馨明朗的暖橙光芒与身后龙门不夜城的繁华霓虹交相辉映",
     "camera": "dynamic wide lounge framing across the polished wooden bar counter with glowing neon signage reflecting through rainy glass",
     "mood": "欢快元气、朝气蓬勃、永远带来好运的乐天信使",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",

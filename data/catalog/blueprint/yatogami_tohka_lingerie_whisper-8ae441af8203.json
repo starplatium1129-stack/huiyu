@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yatogami_tohka_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3332,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yatogami_tohka_lingerie_whisper",
     "characterId": "yatogami_tohka",
@@ -16,7 +16,7 @@
     "lighting": "明亮清透的午后阳光从宽敞阳台窗洒满地毯与木几，整体显得温暖明亮",
     "camera": "竖屏偏右暖光抓拍，午后柔光清晰呈现面包糖霜与纯真笑容",
     "mood": "纯真幸福、午后点心分享时的明朗温暖",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tsunako",
@@ -76,15 +76,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged happily upon a soft woven rug beside a low oak table cradling a golden sugar-dusted bread roll delicately in both hands, head bowed softly with a bright joyful smile focused completely on the afternoon treat. High overhead, crisp cream living room walls catch cheerful diagonal weekend sunshine pouring warmly across quiet domestic shelves. Along the left edge, light translucent curtains stir gently over bright sunlit balcony panes. Across the lower foreground, warm oak tabletop grain rests peacefully beside fluffy rug fibers absorbing bright afternoon rays. Warm cheerful daylight balances soft indoor shadows in a cozy vertical framing with shallow depth of field.",
     "animaCaption": "She sits cross-legged comfortably across a soft living room rug on a sunny Saturday afternoon, holding a golden sugar-dusted sweet bread roll carefully in both hands while smiling brightly downward at her treat. Bright sunlit walls and sheer fluttering curtains anchor the upper and left margins warmly. A low wooden coffee table and fluffy rug finish the bottom edge cleanly. Cheerful golden afternoon sunlight softens quiet shadows in a heartwarming vertical portrait with blurred background.",
-    "nsfwTokens": [
-      "purple babydoll",
-      "chiffon dress",
-      "see-through",
-      "spaghetti straps",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears an airy royal-violet double-layer chiffon babydoll nightdress fastened at the bust with a delicate silver starburst clasp and a light fluttering hem.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

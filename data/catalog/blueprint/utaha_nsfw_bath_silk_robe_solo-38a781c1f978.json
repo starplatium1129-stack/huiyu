@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "utaha_nsfw_bath_silk_robe_solo",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 1439,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "utaha_nsfw_bath_silk_robe_solo",
     "title": "深夜静谧浴室里的温水独处",
-    "category": "单人成人",
+    "category": "私密温存",
     "characterId": "kasumigaoka_utaha",
     "description": "深夜公寓浴室中，她斜倚在陶瓷浴缸边缘，指尖轻划过冒着热气的水面，目光低垂落在浮动的花瓣与倒影上。",
     "location": "公寓浴室陶瓷浴缸",
@@ -63,7 +63,7 @@
     ],
     "negativeTokens": [],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "r18_explicit_h_cg",
     "animaStyleHint": "r18_explicit_h_cg",
@@ -73,9 +73,7 @@
       "solo",
       "special_nsfw"
     ],
-    "nsfwTokens": [
-      "hand between legs"
-    ],
+    "nsfwTokens": [],
     "animaCaption": "Resting peacefully against the smooth white rim of a warm ceramic bathtub late at night, she trails her fingertips gently over steaming water watching quiet concentric ripples widen. Soft wisps of steam curl upward across pale matte wall tiles overhead. Below, rounded porcelain bath edges frame shimmering warm water reflections along the lower corners. Gentle amber bath lighting balances cool misty ceramic shadows in a slightly elevated vertical candid shot with shallow depth of field.",
     "mossCharacterBox": [
       0.18,

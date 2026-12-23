@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "caren_blizzard_shroud_magdalene_exorcism",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 209,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "caren_blizzard_shroud_magdalene_exorcism",
     "title": "卡莲 · 暴雪教会的赤红圣骸布",
@@ -68,7 +68,7 @@
       "iconic",
       "combat"
     ],
-    "adult": true,
+    "adult": false,
     "sampleRating": "All",
     "animaCaption": "Kneeling solidly on snow-drifted stone steps before a remote gothic church in a raging midnight blizzard, she sweeps a long crimson ceremonial shroud wildly through the air. Billowing scarlet arcs cut dramatically across howling icy-blue snowstorms like burning flame against whiteout darkness. Her long pale hair whips sharply behind her as cool amber eyes focus fiercely toward the distant storm-choked trees. Faint warm light glows inside narrow arched chapel windows framed by heavy snow-laden pines. Low-angle wide framing heightens stark crimson contrast and fierce sacred poise.",
     "mossCharacterBox": [

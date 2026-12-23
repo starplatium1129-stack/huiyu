@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tokisaki_kurumi_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3173,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "tokisaki_kurumi_swimsuit_allure",
     "characterId": "tokisaki_kurumi",
@@ -16,7 +16,7 @@
     "lighting": "浓郁暮色琥珀斜阳穿过拱门拉长影子，冷紫海雾自崖下缓缓漫上",
     "camera": "略低角度斜侧广角构图，开阔电影景深",
     "mood": "复古、神秘、苍凉、魅惑",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -66,13 +66,7 @@
     "negativeTokens": [],
     "promptProse": "She leans sideways against the weathered balustrade of a crumbling cliffside stone archway at dusk, looking out across distant darkening waves while steadying an ornate brass pocket watch in her hand. A rusted iron lantern hangs from a bracket beside a weathered wooden stool holding a leather-bound ledger and a folded linen cloth. Broken terracotta shards, dry windblown sea grass tucked into masonry cracks, and scattered fallen ivy leaves clutter the damp stone floor near her feet. Weathered gothic arches and massive exposed clockwork gears rise along the left wall, while a steep rocky cliff plunges toward a flaming amber sunset over the ocean in the right background. Fiery twilight rays slice against cool indigo sea mist as distant gulls glide past in a low-angle wide shot, candid three-quarter framing, depth of field.",
     "animaCaption": "She leans sideways on a weathered stone archway balustrade at dusk, looking out over the sea with a pocket watch. A rusted iron lantern hangs above a wooden stool holding a leather ledger and a folded linen cloth. Terracotta shards, dry grass in cracks, and ivy leaves clutter the stone floor near her feet. Exposed clockwork gears and gothic arches rise on the left, while a cliffside sunset burns across the right background. Amber twilight cuts cool indigo mist as gulls drift in a low-angle wide shot, candid framing.",
-    "nsfwTokens": [
-      "corset swimsuit",
-      "crimson lace",
-      "strap slip",
-      "cleavage",
-      "seductive smile"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.14,

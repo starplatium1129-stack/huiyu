@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ijichi_nijika_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3406,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ijichi_nijika_lingerie_whisper",
     "characterId": "ijichi_nijika",
@@ -16,7 +16,7 @@
     "lighting": "头顶暖黄排练灯洒落在金属鼓架与木地板上，墙角音响与霓虹灯牌泛出微弱冷光",
     "camera": "竖构图侧面微低角度抓拍，上方突出悬挂照明与隔音天花板，下方虚化鼓踏板与地毯边缘",
     "mood": "元气、松弛、青春洋溢",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

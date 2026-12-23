@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "tohsaka_rin_r18_rooftop_sunset",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 155,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "tohsaka_rin_r18_rooftop_sunset",
     "title": "远坂凛 · 天台夕照",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "tohsaka_rin",
     "description": "二十岁以上成年后的凛独自在魔术研究院屋顶露台检查结界。宝石扣修身红衬衫被安全铁网勾住并从胸前扯开，她一手抓住网格保持平衡，一手反剪到腰后试图解开线头；一膝踩上设备箱让成熟身体折入中近景。落日点燃双马尾和宝石耳坠，她蓝眸含泪地咬唇——「只是结界事故……在我自己解开之前，不许笑。」",
     "location": "晚霞漫天、铁丝网拉出长影的高处研究院天台",
@@ -57,12 +57,10 @@
     ],
     "negativeTokens": [],
     "recommendedSize": "1536x960",
-    "adult": true,
+    "adult": false,
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
-    "nsfwTokens": [
-      "breast slip"
-    ],
+    "animaStyleHint": "",
+    "nsfwTokens": [],
     "nsfwProse": "",
     "adultArtistHint": "@atdan",
     "outfitId": "red_blouse",

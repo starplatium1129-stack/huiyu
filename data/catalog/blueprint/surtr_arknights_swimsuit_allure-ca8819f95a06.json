@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "surtr_arknights_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3245,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "surtr_arknights_swimsuit_allure",
     "characterId": "surtr_arknights",
@@ -16,7 +16,7 @@
     "lighting": "正午烈日将海面与红岩照得通透鲜明，礁石凹槽投下利落深影",
     "camera": "稍低的四分之三广角抓拍，海浪与礁石线条自然延展",
     "mood": "炽夏、随性、清爽明快",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -71,14 +71,8 @@
     ],
     "promptProse": "She sits relaxed along the smooth ledge of a sun-baked red coastal rock, looking down to the side while holding a melting waffle cone ice cream near her lips. A flat woven beach mat lies nearby beside a dark sunglasses case and a chilled glass soda bottle beading with condensation. Stray seashells, wet pebbles, and a crumpled paper napkin cluster in a shallow rock crevice. Layered crimson cliffs frame the left shoreline while sparkling turquoise shallows and distant sea spray expand toward the right horizon. Bright midday sun carves sharp shadows across rippling water, captured in a low-angle three-quarter candid wide shot with crisp depth of field.",
     "animaCaption": "She sits on a sun-baked red coastal rock, looking down to the side while holding a melting ice cream cone. A woven mat, a sunglasses case, and a chilled glass bottle rest beside her. Stray shells, wet pebbles, and a crumpled napkin fill a crevice. Crimson cliffs line the left shore, while turquoise shallows and sea spray open to the right. Strong midday sun casts crisp dark shadows across sparkling rippling water in a low-angle three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "black bikini",
-      "halterneck",
-      "criss-cross straps",
-      "orange trim",
-      "belt buckle"
-    ],
-    "nsfwProse": "Surtr wears her carbon-black athletic halter bikini, with crossed straps, bright magma-orange piping and small metal buckles.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.14,
       0.25,

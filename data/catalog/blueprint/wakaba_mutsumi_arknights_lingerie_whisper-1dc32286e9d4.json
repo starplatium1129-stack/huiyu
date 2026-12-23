@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "wakaba_mutsumi_arknights_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3140,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "wakaba_mutsumi_arknights_lingerie_whisper",
     "characterId": "wakaba_mutsumi_arknights",
@@ -16,7 +16,7 @@
     "lighting": "城市远景的冷白高楼光线与阳台暗处形成静止的剪影，绿叶反光透出淡淡生机",
     "camera": "vertical balcony conservatory framing peeking softly past lush green trailing cucumber vines",
     "mood": "沉默寡言吉他手的内向孤寂与笨拙真挚的心意，带着独特的植物系忧郁",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -73,16 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She sits curled quietly on a low wooden folding balcony chair, cradling a fresh slender green cucumber loosely against her chest while looking serenely out toward quiet evening city haze. High above, vibrant green cucumber vines weave across slender bamboo trellises brushed softly by cool nocturnal breezes. Along the bottom left, earthy terracotta pots hold rich damp soil reflecting soft indoor room glow. To the lower right, crisp wooden chair slats rest evenly above dark matte balcony tiles. Cool midnight city blues offset fresh muted leaf greens in a hushed vertical candid framing with soft shallow depth of field.",
     "animaCaption": "She rests curled calmly on a small wooden balcony chair, holding one fresh green cucumber gently against her arms while gazing peacefully outward into dark evening stillness. Thick green vines climb neatly over bamboo trellises silhouetted quietly overhead. Earthy clay pots and slatted wooden chair edges ground the lower corners evenly. Fresh botanical greens balance cool midnight blue shadows in a serene vertical composition featuring softly blurred leaf depth. Gentle evening breezes stir trailing balcony foliage above quiet dark tiles.",
-    "nsfwTokens": [
-      "sage green slip dress",
-      "linen nightgown",
-      "spaghetti straps",
-      "square neckline",
-      "short dress",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a minimalist pale sage-green raw linen short slip dress with ultra-thin straps and a clean square neckline.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

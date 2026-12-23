@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fubuki_one_punch_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3339,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "fubuki_one_punch_lingerie_whisper",
     "characterId": "fubuki_one_punch",
@@ -16,7 +16,7 @@
     "lighting": "窗外金色与青色城市霓虹透入室内，与一侧暖黄落地灯共同勾勒立体光影",
     "camera": "竖构图低位斜拍，人物斜倚中景天鹅绒贵妃榻，上方落地窗与璀璨夜景留白，底部大理石虚化",
     "mood": "优雅强势、带着都市夜色微醺感与气场的氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,16 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She reclines gracefully across a deep-emerald velvet chaise lounge, swirling a delicate crystal wine glass gently with one hand while turning her poised gaze sideways past the ruby shimmer toward glittering skyline lights outside. Overhead, soaring floor-to-ceiling black steel window frames display a sprawling carpet of twinkling metropolitan gold beneath deep slate-blue midnight sky. Soft indirect cove lighting kisses fluted plaster columns framing cool nighttime penthouse tranquility. Below, veined white marble flooring reflects warm amber chandelier bounce beside a slim brass side table holding an open dark bottle. Warm ruby-and-gold interior bounce contrasts sharply with cool sapphire city night in a candid vertical low angle with shallow depth of field.",
     "animaCaption": "A poised young woman reclines gracefully on a deep-emerald velvet chaise lounge in a penthouse living room at night, gently swirling a crystal wine glass while gazing sideways toward glittering city lights. Tall black-framed windows showcase a starry urban skyline overhead. Veined white marble flooring meets a slim brass side table holding a dark bottle below. Warm amber interior light contrasts sharply with cool sapphire night in a candid vertical low angle with shallow bokeh.",
-    "nsfwTokens": [
-      "dark green velvet gown",
-      "plunging neckline",
-      "high-slit dress",
-      "cleavage",
-      "bare shoulders",
-      "bare legs",
-      "silk nightgown"
-    ],
-    "nsfwProse": "She wears an emerald-green crushed velvet plunge boudoir gown tailored to her hourglass waist with a daring décolletage and high-leg side slit.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

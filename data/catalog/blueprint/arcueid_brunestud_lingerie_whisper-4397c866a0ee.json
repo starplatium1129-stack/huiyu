@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "arcueid_brunestud_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3306,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "arcueid_brunestud_lingerie_whisper",
     "characterId": "arcueid_brunestud",
@@ -16,7 +16,7 @@
     "lighting": "清冷明亮的银白月光铺满床面，四周暗色木梁与墙角沉入静谧深蓝",
     "camera": "竖构图平视略俯的床畔夜景视角，借天窗斜光构建垂直纵深，浅景深凸显柔和月华",
     "mood": "空灵、纯净、带着猫般好奇与宁静的深夜氛围",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@reDrop",
@@ -73,10 +73,7 @@
     "negativeTokens": [],
     "promptProse": "She lies prone across plush white bedsheets, propping her elbows steadily on the mattress to cup her cheeks lazily while turning her face upward toward luminous moonlight above. Overhead, a slanted dark-framed skylight pours a crisp diagonal column of silver moonlight straight down across calm matte plaster walls. Clean minimalist beams and soft shadowed room corners frame both vertical margins in quiet late-night stillness. Lower down, billowy white linen folds pool cleanly around the platform mattress beside a smooth pale hardwood floor edge. Crisp cool moonbeams balance gentle warm ambient bounce in a dreamy vertical candid perspective with shallow depth of field.",
     "animaCaption": "Lying casually on her stomach across soft white bedsheets, she props both elbows down and cradles her cheeks lazily. A serene, dreamy smile softens her profile as she looks upward off-camera toward glowing moonlight overhead. High above opens a slanted dark-framed skylight pouring silver moonbeams cleanly onto calm bedroom walls. Below ripple plush white linen creases beside the sleek wooden base of the platform bed. Cool silvery lunar light contrasts delicately with faint warm room glow under shallow depth of field.",
-    "nsfwTokens": [
-      "bare back",
-      "bare thighs"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,

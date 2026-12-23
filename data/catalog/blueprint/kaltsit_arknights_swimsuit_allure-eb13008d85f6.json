@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "kaltsit_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3236,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "kaltsit_arknights_swimsuit_allure",
     "characterId": "kaltsit_arknights",
@@ -16,7 +16,7 @@
     "lighting": "清晨冷光扫过叠层岩面，潮沟的反光沿白亚麻下摆抬亮前景",
     "camera": "broad horizontal framing low beside glistening tidal pools and layered coastal strata under crisp dawn sky",
     "mood": "绝对理性、超凡脱俗与历经千百年岁月的医者沉思",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -71,17 +71,8 @@
     ],
     "promptProse": "She crouches carefully on one knee beside a glistening tide pool nestled along stratified coastal sedimentary cliffs at crisp early dawn. Holding slender stainless-steel forceps with steady surgical precision, she lifts a delicate wet algae specimen from the shallow mineral water. Her stern analytical gaze remains locked intently off-camera on the labeled glass vial waiting upright in her portable field rack. Striped ancient rock ledges, scattered wet barnacles, and pale foaming ocean swells sweep across the rugged uninhabited shoreline. Cool silver-pink morning rays break softly over misty horizon cliffs, honoring austere scientific discipline amidst raw elemental beauty.",
     "animaCaption": "She crouches steadily beside a shallow clear tide pool ringed by ancient layered cliff rocks during cool misty dawn. Using fine steel forceps carefully, she extracts a tiny green marine sample from glistening wet stone crevices. Her calm serious eyes focus intensely downward off-camera on a neat portable rack holding clear glass sample vials. Striated sedimentary walls, slick dark pebbles, and gentle sea foam surround her rugged coastal workspace. Pale pink-silver morning light slices cleanly through ocean haze, elevating quiet solitary fieldwork into serene majesty.",
-    "nsfwTokens": [
-      "one-piece swimsuit",
-      "competition swimsuit",
-      "grey swimsuit",
-      "high collar",
-      "zipper",
-      "white coat",
-      "open coat",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a sleek charcoal-gray high-collar zipped competition one-piece swimsuit beneath an open white linen duster gathered near her knees, leaving her slender thighs bare.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.22,

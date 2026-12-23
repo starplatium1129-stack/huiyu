@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiranui_mai_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3360,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shiranui_mai_lingerie_whisper",
     "characterId": "shiranui_mai",
@@ -16,7 +16,7 @@
     "lighting": "庭院石灯笼散发温柔暖红火光，映照夜樱粉瓣与暗色回廊木梁，形成妖娆而典雅的夜景反差",
     "camera": "略低三分之二斜侧竖屏抓拍，前景飘落樱瓣与远方石灯拉开景深",
     "mood": "妩媚、典雅、樱吹雪与春夜石灯交融的古典风情",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,18 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits angled beside a carved dark wooden veranda railing, lifting an open red-and-white folding fan delicately near her lips while gazing sideways across drifting blossom petals off-camera. Above her arch flowering nocturnal cherry branches glowing warmly against deep midnight indigo skies. Along the left side stands a traditional weathered stone garden lantern emitting rich reddish-amber flame pools through swaying petals. Beneath her gleam polished dark cedar veranda planks dusted sparsely with fallen pale pink sakura blossoms. Warm crimson-amber lantern glow balances cool midnight blossom blues in a vertical candid angle using shallow depth of field.",
     "animaCaption": "Resting elegantly beside a carved wooden dojo railing at night, she lifts an open folding fan near her lips while watching cherry blossoms drift through warm garden air. Flowering night sakura branches arch heavily beneath deep indigo skies overhead. A stone lantern casts reddish-amber light along the left side above polished dark cedar planks dusted with fallen petals. Rich crimson warmth offsets cool nocturnal blue inside a poetic vertical candid view rendered with shallow focus.",
-    "nsfwTokens": [
-      "red lingerie",
-      "silk",
-      "halterneck",
-      "open back",
-      "high slit",
-      "sheer",
-      "cleavage",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a scarlet silk open-back halter dudou nightgown tied at the waist with fine gold cords and flowing into sheer high-slit side panels.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

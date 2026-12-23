@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "shinobu_nsfw_onsen_wisteria_solo",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 1461,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "斜倚温热池边石沿，轻拨水面花瓣，目光侧移注视水中花影",
-    "adult": true,
+    "adult": false,
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "略高斜侧竖屏抓拍，前景蒸汽轻柔虚化保留池畔与花棚空间",
-    "category": "单人成人",
+    "category": "私密温存",
     "characterId": "kochou_shinobu",
     "coverageTags": [
       "nsfw",

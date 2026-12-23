@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "eyjafjalla_arknights_r18_hot_spring_private",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 554,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "伏靠在温热的玄武岩池沿上，潮湿的发梢贴着肩颈，侧脸微偏凝望漂浮在热气中的红枫叶。",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@anmi",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "camera": "竖构图低位平拍，人物伏靠中景玄武岩池沿，上方竹篱与夜枫留白，底部热气水面虚化",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "eyjafjalla_arknights",
     "description": "私人风吕热气蒸腾的石砌池边，艾雅法拉整个人趴在光滑的池石上，湿漉漉的卷发紧贴着纤弱白皙的肩颈，羊耳因水温而泛着红晕。她微红着脸回头看你——「前辈……水温好舒服。能麻烦前辈帮我把背上够不到的地方轻轻揉一揉吗？」",
     "id": "eyjafjalla_arknights_r18_hot_spring_private",
@@ -22,15 +22,8 @@
     "negativeTokens": [
       "nude"
     ],
-    "nsfwProse": "She is wrapped only in a damp white bath towel clinging tightly across her chest and dipping into the hot spring water, leaving her wet shoulders and collarbone bare.",
-    "nsfwTokens": [
-      "white towel",
-      "bath towel",
-      "wet towel",
-      "see-through",
-      "bare shoulders",
-      "wet skin"
-    ],
+    "nsfwProse": "",
+    "nsfwTokens": [],
     "outfitId": "white_bath_wrap",
     "promptProse": "She rests her forearms comfortably along a warm dark basalt pool rim, turning her face gently in profile to watch a crimson maple leaf drifting softly across steaming ripples. Overhead, woven split-bamboo fencing meets overhanging autumn maple branches silhouetted gently against a clear indigo night sky. Soft billowing vapor curls around damp stacked garden stones absorbing golden flicker from a tucked stone lantern nearby. Below, mirror-like thermal water shimmers with crimson floating leaves and warm bronze lantern reflections across smooth submerged rock. Warm amber lantern glow contrasts against cool sapphire night sky in a candid vertical low angle with shallow depth of field.",
     "promptTokens": [

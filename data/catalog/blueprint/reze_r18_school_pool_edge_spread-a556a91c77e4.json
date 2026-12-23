@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "reze_r18_school_pool_edge_spread",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 425,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:11:49.063075300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "reze_r18_school_pool_edge_spread",
     "characterId": "reze_chainsaw",
@@ -59,12 +59,12 @@
       "looking away",
       "female masturbation"
     ],
-    "adult": true,
+    "adult": false,
     "adultEligibility": "adult",
     "adultArtistHint": "",
     "nsfwTokens": [],
     "nsfwProse": "",
-    "category": "成人",
+    "category": "夏日海滩",
     "location": "深夜露天泳池瓷砖台阶边",
     "action": "侧坐在微凉的池边瓷砖台阶上，双掌向后撑住干爽池沿，偏头望向池面荡漾的月光涟漪",
     "timeOfDay": "night",
@@ -73,7 +73,7 @@
     "mood": "夏夜泳池的清凉秘密与致命浪漫",
     "recommendedSize": "1536x960",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "sampleRating": "R15",
     "animaCaption": "She sits sideways along the wet poolside tile step, bracing both palms against the dry stone coping edge while gazing calmly off toward the moonlit ripples. Silver reflections shimmer across the dark swimming pool beside a gleaming chrome ladder railing beaded with evening condensation. Pale concrete decking recedes into quiet shadowed hedges along the far perimeter of the outdoor terrace. Cool silver moonlight contrasts gently against a distant amber wall lamp, captured in candid wide horizontal framing with shallow depth of field and soft atmospheric bokeh.",
     "coverageTags": [

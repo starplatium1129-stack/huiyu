@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "exusiai_arknights_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3232,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "exusiai_arknights_swimsuit_allure",
     "characterId": "exusiai_arknights",
@@ -16,7 +16,7 @@
     "lighting": "纯净明澈的热带上午艳阳，海面泛起跃动的银光，头顶天使光环在空气中折射出金色暖芒",
     "camera": "energetic low water-level perspective angled along the bright diving platform edge toward sunlit coastal swells",
     "mood": "热情奔放、元气满载与充满派对精神的绝对快乐",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

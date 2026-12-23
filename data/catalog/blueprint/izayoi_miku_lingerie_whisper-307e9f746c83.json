@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "izayoi_miku_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3461,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "izayoi_miku_lingerie_whisper",
     "characterId": "izayoi_miku",
@@ -16,7 +16,7 @@
     "lighting": "混音调音台数千枚LED光柱跳跃出的炫彩流光，与落地窗外暗蓝夜景在深紫真丝长袍上交织出奢华乐章",
     "camera": "竖构图侧面微俯柔和取景，上方纳入声学木格顶与都市夜景微光，下方带出软榻靠垫与金丝纹理",
     "mood": "自恋沉醉、华丽优雅、只有女孩子能靠近的傲然歌姬",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@tsunako",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "Reclining comfortably on her side amid plush velvet cushions with eyes softly closed and lips curved in a gentle hum, she steadies the outer shell of a sleek studio monitor headphone cup gently against her ear with her slender fingertips. Above her, warm slatted acoustic cedar ceiling panels catch subtle ambient reflections beside panoramic twilight city skyline glass. Along the side edges, quiet mixing console silhouettes and distant amber skyscraper glows soften gracefully into lush bokeh. Beneath her, rich cream tufted lounge upholstery meets a smooth walnut platform edge holding a coiled braided audio cable. Warm golden studio lighting contrasts richly against cool indigo cityscape night glow outside in a vertical candid angle with shallow depth of field.",
     "animaCaption": "In a luxurious vertical night frame, she reclines on her side against plush lounge cushions with eyes closed in a soft hum, fingertips steadying a sleek studio headphone shell gently at her ear. Overhead stretch warm slatted acoustic ceiling panels beside glowing city night glass. Below rest tufted cream lounge upholstery and a walnut trim edge holding a coiled audio cable. Warm amber studio light balances cool indigo skyline tones under shallow depth of field.",
-    "nsfwTokens": [
-      "purple dress",
-      "silk nightgown",
-      "halterneck",
-      "high slit",
-      "bare legs",
-      "cleavage"
-    ],
-    "nsfwProse": "She wears a sumptuous deep-violet damask silk lounging gown with an empire halter bustier, amethyst clasps, trailing hem, and a dramatic high side slit exposing her bare legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ayase_violet_slip_dressing_table_perfume",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 2786,
   "createdAt": "2026-10-29T16:00:05.839+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ayase_violet_slip_dressing_table_perfume",
     "characterId": "ayase_aragaki",
@@ -56,12 +56,9 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
-    "nsfwTokens": [
-      "cleavage",
-      "collarbone"
-    ],
+    "nsfwTokens": [],
     "mossCharacterBox": [
       0.14,
       0.25,
@@ -96,6 +93,7 @@
           0.23
         ]
       }
-    ]
+    ],
+    "nsfwProse": ""
   }
 }

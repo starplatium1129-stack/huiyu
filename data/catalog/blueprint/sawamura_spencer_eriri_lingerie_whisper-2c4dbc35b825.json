@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "sawamura_spencer_eriri_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3409,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sawamura_spencer_eriri_lingerie_whisper",
     "characterId": "sawamura_spencer_eriri",
@@ -16,7 +16,7 @@
     "lighting": "数位屏青白冷光与左侧复古台灯暖黄光交织在散落的画纸上",
     "camera": "略高角度四分之三俯视竖屏构图，纪实景深。",
     "mood": "专注、紧迫、私密、沉浸",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -74,16 +74,8 @@
     "negativeTokens": [],
     "promptProse": "She leans closely forward over the cluttered studio desk, gripping a sleek stylus firmly to trace delicate monochrome linework across the glowing pen display with focused lowered eyes. High above the quiet second-floor study, tall arched windows frame deep indigo midnight sky dotted weakly by distant starlight. Along the middle right side, the large angled tablet glows softly with crisp bright white light illuminating fine pencil sketches nearby. Lower down near the right corner, crumpled rough drafts lie scattered beside a small glowing desk lamp over dark mahogany planks. Cool blue screen glow clashes sharply against warm amber desk lamplight in an elevated vertical candid perspective with soft shallow depth of field.",
     "animaCaption": "She leans intently over a crowded art desk late at night, gripping a digital stylus firmly to refine crisp linework on a glowing angled display screen. Overhead, tall arched studio windows frame deep indigo midnight sky. To the right, bright monitor glow illuminates neat draft sketches beside a warm desk lamp on dark mahogany below. Cool white screen brightness contrasts vividly with warm amber lamp shadows in a vertical candid angle with shallow depth of field. Crumpled papers and scattered tools ground the quiet, relentless dedication of a late-night deadline.",
-    "nsfwTokens": [
-      "lingerie",
-      "green bra",
-      "black lace",
-      "gold trim",
-      "ribbon",
-      "cleavage",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a forest-green silk and black lace underwire bralette edged with fine gold trim and tiny velvet ribbon bows.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.19,

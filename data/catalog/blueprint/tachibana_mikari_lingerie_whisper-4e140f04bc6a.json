@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "tachibana_mikari_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3352,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "tachibana_mikari_lingerie_whisper",
     "characterId": "tachibana_mikari",
@@ -16,7 +16,7 @@
     "lighting": "客房床头壁灯投下暖白色的聚光，勾勒出娇小紧致的身材轮廓与金发的亮泽",
     "camera": "竖屏略高斜侧抓拍，框出整洁床铺、敞开行李箱与都市夜窗，浅景深。",
     "mood": "默默守护十年的青梅竹马的心痛与执着，从容少女私下彻底袒露的脆弱真情",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits with knees tucked neatly at the center of a crisp white hotel bed, folding both hands gently in front of her lap while gazing wistfully sideways toward an open suitcase and distant glowing city night windows. High above, smooth neutral hotel wallpaper meets soft recessed ceiling downlights shining calmly through quiet evening air. Along the lower left corner, a dark hard-shell wheeled suitcase lies open across a wooden luggage rack beside neatly folded packaging. At the lower right margin, sheer evening curtains frame shimmering amber and blue city lights twinkling far outside the glass. Warm muted hotel lighting contrasts quietly against cool indigo skyline glow in a vertical candid angle with intimate shallow depth of field.",
     "animaCaption": "Curled quietly in the middle of smooth white hotel sheets, she clasps both hands softly while gazing toward the open suitcase and city lights. Clean neutral walls overhead glow faintly under dim recessed hotel ceiling fixtures. An open dark hard-shell suitcase rests steadily along the lower left luggage stand. Distant city towers sparkle dimly beyond sheer night curtains at the lower right. Warm muted indoor glow softens cool midnight urban tones in a tender vertical frame.",
-    "nsfwTokens": [
-      "pink lingerie",
-      "lace bra",
-      "ruffles",
-      "see-through",
-      "pink shorts",
-      "bare shoulders",
-      "bare thighs"
-    ],
-    "nsfwProse": "She wears a cherry-blossom pink sheer double-lace bralette set trimmed with layered flutter ruffles and matching low-rise ruffled tap shorts.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "misaki_nsfw_dress_fitting_malfunction",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 409,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "微侧身子倚靠在试衣间丝绒圆凳边缘，单手轻扶墙面扶手，偏头望向三面镜中斜影，唇边带着略显困扰却可爱的浅笑。",
-    "adult": true,
+    "adult": false,
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "竖屏略偏斜拍抓拍，厚重幕帘与三面镜打造私密纵深",
-    "category": "单人成人",
+    "category": "私密温存",
     "characterId": "shokuhou_misaki",
     "coverageTags": [
       "nsfw",

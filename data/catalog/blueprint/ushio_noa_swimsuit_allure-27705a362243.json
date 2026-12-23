@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ushio_noa_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3428,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ushio_noa_swimsuit_allure",
     "characterId": "ushio_noa",
@@ -16,7 +16,7 @@
     "lighting": "明亮午后阳光穿透白色遮阳篷形成通透柔和的漫射自然光",
     "camera": "略高角度四分之三广角取景，明亮浅景深",
     "mood": "清新、温柔、知性、惬意",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -66,12 +66,7 @@
     "negativeTokens": [],
     "promptProse": "She sits sideways with her legs neatly together on a whitewashed wooden bench beneath a bright coastal veranda, holding a slim digital stylus thoughtfully as she looks out toward the sparkling turquoise bay. A small round metal table beside her carries a sleek slate tablet, a tall glass of iced water with mint, and a folded linen cloth. A light canvas tote bag resting near her feet, a pair of paper index cards weighted by a smooth seashell, and damp condensation rings add breezy realism. Tall painted timber columns draped in fluttering white shade cloth line the left side, while shimmering ocean swells and distant headland cliffs stretch across the right background. Crisp afternoon sunlight filters softly into airy cool shadows as sea breeze ripples the overhead canopy in a slightly elevated three-quarter view, candid wide shot, depth of field.",
     "animaCaption": "She sits sideways on a white wooden bench under a veranda, holding a stylus and looking out toward the turquoise bay. A round metal table carries a slate tablet, iced mint water, and a folded linen cloth. A canvas tote near her feet, paper cards under a seashell, and water rings add breezy detail. White timber columns and shade cloth frame the left, while ocean waves and cliffs fill the right background. Crisp afternoon sun softens cool shade as breeze stirs the canopy in a slightly elevated three-quarter view, candid wide shot.",
-    "nsfwTokens": [
-      "lilac swimsuit",
-      "cutout swimsuit",
-      "sheer sarong",
-      "thighs"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.16,

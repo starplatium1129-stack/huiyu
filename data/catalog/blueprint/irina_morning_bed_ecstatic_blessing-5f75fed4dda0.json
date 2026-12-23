@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "irina_morning_bed_ecstatic_blessing",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2225,
   "createdAt": "2026-10-27T18:09:35.534022700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "irina_morning_bed_ecstatic_blessing",
     "characterId": "irina_shidou",
@@ -57,19 +57,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "white camisole",
-      "silk",
-      "gold embroidery",
-      "off shoulder",
-      "bare shoulders",
-      "collarbone",
-      "cross necklace"
-    ],
-    "nsfwProse": "Her pure white mulberry-silk camisole accented with delicate gold crest embroidery and a small cross pendant hangs loose off her bare shoulders and collarbones above matching tie-side sleep briefs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

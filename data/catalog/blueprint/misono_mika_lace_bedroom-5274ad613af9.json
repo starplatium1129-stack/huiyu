@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "misono_mika_lace_bedroom",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 902,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "跪坐在床榻柔软靠垫间，双手轻搭床单褶皱，侧脸望向窗外月光",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "",
     "animaStyleHint": "",
     "camera": "竖屏略高斜拍抓拍，梦幻月光浅景深凸显高塔夜静",
-    "category": "成人私密",
+    "category": "私密温存",
     "characterId": "misono_mika",
     "coverageTags": [
       "special_nsfw"

@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "arima_kana_r18_b5_04",
-  "revision": 13,
+  "revision": 14,
   "sortOrder": 981,
   "createdAt": null,
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "侧靠在柔软床畔枕头上，低头安静凝望窗外微光与床头水杯",
-    "adult": true,
-    "animaStyleHint": "r18_elegant_boudoir",
+    "adult": false,
+    "animaStyleHint": "",
     "camera": "竖幅柔和人像构图，低机位侧拍近景，以浅景深温柔虚化夜色窗帘与床头桌面。",
-    "category": "私密自持",
+    "category": "私密温存",
     "characterId": "arima_kana",
     "coverageTags": [
       "nsfw",

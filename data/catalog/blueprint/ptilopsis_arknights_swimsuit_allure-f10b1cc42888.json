@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "ptilopsis_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3155,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "ptilopsis_arknights_swimsuit_allure",
     "characterId": "ptilopsis_arknights",
@@ -16,7 +16,7 @@
     "lighting": "明亮人工天窗日光透过清澈碧水折射出灵动焦散光纹，温润且富有科研清澈感",
     "camera": "略高斜侧广角构图，透过前景水波纹与实验浮标虚化取景",
     "mood": "专注、清透、宁静、实验日常",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits neatly upright along the submerged first marble step of a crystal-clear research pool, resting a rugged waterproof tablet across her knees while looking down thoughtfully at glowing temperature graphs. In the foreground beside the pool coping sit a floating sensor probe tethered by a yellow line, a white clipboard sealed in plastic, and a pair of green-tinted protective frames laid flat. Orderly laboratory clutter dots the dry tile with a folded linen cloth near her feet, a capped sample vial rack, and a small aluminum thermometer case. To the left shimmer glassy turquoise ripples beneath a towering greenhouse glass dome, while lush simulated tropical ferns and sleek steel walkway railings span the bright right background. Clean midday skylight dances through moving aqua water caustics onto cool pale marble as faint ripples lap gently against the step from a slightly elevated three-quarter wide shot.",
     "animaCaption": "She sits neatly on the first marble step of a clear research pool, looking down at temperature graphs on a waterproof tablet. A tethered sensor probe, a sealed clipboard, and a folded dark frame rest beside the pool coping. A folded linen cloth near her feet, sample vials, and an aluminum thermometer case line the dry tile. Turquoise ripples shimmer left beneath a glass dome while tropical ferns and steel railings fill the right background. Crisp skylight projects aqua water caustics across pale marble in a slightly elevated three-quarter wide shot.",
-    "nsfwTokens": [
-      "white one-piece swimsuit",
-      "sage green trim",
-      "cutout swimsuit",
-      "green visor",
-      "transparent visor",
-      "bare shoulders",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears an ivory-white and sage-green ergonomic cutout one-piece swimsuit with crisp seam lines and a translucent green visor pushed onto her brow.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.28,

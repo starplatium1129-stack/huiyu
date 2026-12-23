@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "togawa_sakiko_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3361,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "togawa_sakiko_lingerie_whisper",
     "characterId": "togawa_sakiko",
@@ -16,7 +16,7 @@
     "lighting": "窗外电车疾驰而过的一道道冷白电光，在狭窄阴暗的房间内割裂出瞬息明灭的明暗对比",
     "camera": "竖屏略低斜拍抓拍，斑驳高架桥光影凸显逼仄孤傲氛围",
     "mood": "昔日千金大小姐跌落尘埃的绝望、自尊与执念，凄美、决绝而撕心裂肺",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,15 +71,8 @@
     "negativeTokens": [],
     "promptProse": "She sits rigidly upright along the sagging edge of the old iron bed, lifting one trembling hand delicately to shield half her face while lowering tear-rimmed eyes toward dim shadows across the floor. Overhead, plain faded drywall shows faint cracks crossed diagonally by striped sodium light passing through cheap bent blinds from the elevated train tracks. Dim cluttered shadows hush a cramped wooden desk pushed tight against the narrow corner wall. Beneath her rigid posture, thin worn blankets droop softly toward scuffed linoleum floorboards glowing faintly in cool blue-amber streetlight bands. Harsh cool streetlight contrasts deep drab apartment shadow in a vertical candid framing with shallow depth of field.",
     "animaCaption": "She sits straight along an aging iron bedframe inside a narrow dim rental room, raising one hand gently over half her face while looking down quietly toward floor shadows. Faded plaster walls carry stark diagonal light stripes cast through plain window blinds from passing elevated tracks above. Worn scuffed flooring sits beneath a thin faded blanket below. Cold amber street stripes pierce heavy shadows inside this poignant vertical candid framing with shallow depth of field.",
-    "nsfwTokens": [
-      "black nightgown",
-      "chiffon dress",
-      "see-through",
-      "spaghetti straps",
-      "bare shoulders",
-      "collarbone"
-    ],
-    "nsfwProse": "She wears a worn inky-black double-layer sheer chiffon nightgown with faded crest embroidery at the bust and delicate straps resting over her slender bare shoulders.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

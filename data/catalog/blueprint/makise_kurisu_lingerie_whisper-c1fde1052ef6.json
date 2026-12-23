@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makise_kurisu_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3479,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "makise_kurisu_lingerie_whisper",
     "characterId": "makise_kurisu",
@@ -16,7 +16,7 @@
     "lighting": "显像管显示器的绿色文字与单侧工作台灯在昏暗房间里勾勒出暖黄与微绿光影",
     "camera": "warm horizontal framing across the cluttered cramped sofa nook toward glowing vintage CRT monitors",
     "mood": "经典傲娇天才少女的防线崩溃，极度羞涩可爱",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,17 +72,8 @@
     ],
     "promptProse": "She curls up tightly inside a worn cushioned sofa tucked within a cramped dimly lit research room late at night. Both hands gather the soft edge of a woven throw blanket up close beneath her chin while messy chestnut hair spills loosely across her shoulders. With crimson-flushed ear tips, she turns her face sharply sideways to gaze off-camera toward the warm amber glow of an old cathode-ray monitor. Stacked reference books, dangling cables, and a cooling ceramic coffee mug crowd the small wooden crate serving as a side table. Subtle phosphor screen light mixes with faint corridor shadows, giving the secretive hideout a vulnerable, warmly nostalgic late-night charm.",
     "animaCaption": "She sits curled neatly into the corner of an old plush sofa in a cluttered midnight laboratory lounge. Holding a soft woven blanket loosely up near her chin, she pulls slightly inward with rosy reddened ear tips. Long chestnut hair cascades carelessly around her shoulders as she averts her violet eyes toward an amber CRT screen. Tangled wires, towering paper stacks, and a lone mug fill the shadowed workspace edge behind her. Warm glowing screen phosphor softly illuminates the dim room, balancing nervous fluster with cozy late-night quiet.",
-    "nsfwTokens": [
-      "red lingerie",
-      "satin",
-      "black lace",
-      "camisole",
-      "bra",
-      "ribbon",
-      "bare shoulders",
-      "collarbone"
-    ],
-    "nsfwProse": "She wears a deep crimson satin camisole and bralette trimmed with black eyelash lace and tiny black bows, clutching a thin throw blanket partway across her chest over bare shoulders.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.16,

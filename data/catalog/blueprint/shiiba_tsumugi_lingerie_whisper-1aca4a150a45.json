@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shiiba_tsumugi_lingerie_whisper",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3497,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shiiba_tsumugi_lingerie_whisper",
     "characterId": "shiiba_tsumugi",
@@ -16,7 +16,7 @@
     "lighting": "床头暖色小台灯在金茶色短发上投下温暖的金芒，室内光线柔和而私密",
     "camera": "竖幅居中构图，上方斜顶木梁与底部地毯边角衬托，浅景深虚化背景。",
     "mood": "假小子脱去伪装后的惊人纯美与极致害羞，令人无比心动",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -72,16 +72,8 @@
     "negativeTokens": [],
     "promptProse": "She sits gently on the edge of a low attic bed, her fingers loosely clasped on her lap as she inclines her head and gazes shyly off to the right toward starlit glass. Above her, sloped cedar attic rafters frame a narrow skylight dotted with faint midnight stars and cool sky glow. Lower left reveals a compact frosted glass lamp sitting on a wooden crate casting soft golden shimmer. Lower right features the curved edge of a braided cream floor mat laid cleanly across pale pine boards. Warm amber lamplight contrasts gently with cool starry indigo in vertical candid framing with shallow depth of field.",
     "animaCaption": "She sits quietly on the edge of a low bed inside a cozy attic room, hands resting clasped together on her lap while looking softly toward an off-camera window. Sloped timber rafters frame a small skylight above. On the lower left floor, a frosted glass lamp emits a warm amber pool beside a braided cotton mat on the right. Soft golden indoor glow contrasts with cool blue night air outside. Vertical candid framing with shallow depth of field and blurred background.",
-    "nsfwTokens": [
-      "babydoll",
-      "apricot nightgown",
-      "sheer",
-      "puff sleeves",
-      "gathered neckline",
-      "bare legs",
-      "barefoot"
-    ],
-    "nsfwProse": "She wears a sheer pale-apricot double-gauze babydoll nightgown with delicate puff sleeves and a softly gathered pastel neckline.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

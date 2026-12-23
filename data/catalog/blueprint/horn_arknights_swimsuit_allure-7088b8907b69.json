@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "horn_arknights_swimsuit_allure",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3145,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "horn_arknights_swimsuit_allure",
     "characterId": "horn_arknights",
@@ -16,7 +16,7 @@
     "lighting": "破晓第一束冷金晨光劈开海雾，在潮湿铁环与白浪上拉出锐利高光",
     "camera": "略低斜角广角构图，拉阔悬崖与深海气势",
     "mood": "凛冽、孤高而充满警戒感的破晓海岬",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -66,16 +66,8 @@
     "negativeTokens": [],
     "promptProse": "She perches firmly on a weathered stone parapet atop a sheer coastal bastion ruin, resting one palm against the rusted iron artillery ring while looking sideways across churning deep-sea swells. On the rough granite ledge sit a brass spyglass case, a rolled weatherproof map tube, and loose sea-worn iron rivets. Wind-blown spray beads, pale salt crusts, and tufts of tough coastal grass cling to cracked stone fissures near her feet. Crumbling concrete bunker walls rise on the left cliff, crashing white surf erupts far below on the right, and low storm clouds split along the glowing dawn horizon. Cold silver-gold morning light cuts through salty ocean haze while wind whips sea mist upward in a low-angle candid wide shot.",
     "animaCaption": "She perches on a weathered parapet at a coastal bastion ruin, hand on the rusted artillery ring while looking sideways across rough sea swells. A brass spyglass case, rolled map tube, and iron rivets rest on the rough granite. Sea spray beads, salt crusts, and coastal grass tuck into stone fissures nearby. Bunker ruins anchor the left, crashing surf foams far right, and breaking clouds glow behind. Cold dawn light slices through salty sea mist in a low-angle three-quarter wide shot.",
-    "nsfwTokens": [
-      "white one-piece swimsuit",
-      "competition swimsuit",
-      "high collar",
-      "front zipper",
-      "gold trim",
-      "white capelet",
-      "toned"
-    ],
-    "nsfwProse": "She wears a platinum-white and gold high-collar racing swimsuit with a front gold zipper and a crisp white capelet.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.2,
       0.34,

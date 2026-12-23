@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3239,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-22T19:13:34.380656300+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "perlica_arknights_swimsuit_allure",
     "characterId": "perlica_arknights",
@@ -16,7 +16,7 @@
     "lighting": "清朗的上午海面阳光洒下锐利白金光辉，在湿润黑礁石与装备箱上泛起清澈反光",
     "camera": "略低斜侧构图，借前景展开的硬壳装备箱与远方海浪拉开纵深",
     "mood": "利落专注、海风凛冽、探索序曲",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

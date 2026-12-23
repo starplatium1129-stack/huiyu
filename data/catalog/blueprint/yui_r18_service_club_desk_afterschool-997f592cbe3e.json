@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yui_r18_service_club_desk_afterschool",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 351,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yui_r18_service_club_desk_afterschool",
     "characterId": "yuigahama_yui",
@@ -56,7 +56,7 @@
     "negativeTokens": [
       "school uniform"
     ],
-    "adult": true,
+    "adult": false,
     "adultEligibility": "adult",
     "adultArtistHint": "@rella",
     "nsfwTokens": [],
@@ -70,7 +70,7 @@
     "mood": "怀旧、明快、带着青春黄昏特有的温柔与微涩",
     "recommendedSize": "1536x960",
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "",
     "sampleRating": "R15",
     "animaCaption": "She perches on the edge of a light-wood desk, bracing both palms behind her while looking sideways out the window at the sunset. An orange juice carton, an open spiral notebook, and a pastel pencil pouch rest near the corner. Eraser shavings, stacked clipboards, and a folded linen cloth near a small herb pot add student detail. Tall glass windows flood the left in amber glare, empty wooden chairs face a chalkboard right, and lockers fill the background. Golden-hour sunbeams illuminate drifting chalk dust in a slightly elevated three-quarter wide shot.",
     "mossCharacterBox": [

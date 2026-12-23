@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nakano_miku_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3383,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nakano_miku_swimsuit_allure",
     "characterId": "nakano_miku",
@@ -16,7 +16,7 @@
     "lighting": "树影斑驳的午后阳光照在水蓝色的泳池与瓷砖上，柔和漫射光为少女白皙的香肩与脸颊镀上柔粉色",
     "camera": "wide sunlit summer courtyard shot across shimmering turquoise pool ripples and tropical palm shadows",
     "mood": "羞涩内敛、纯情守护与悄然萌动的少女情愫",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

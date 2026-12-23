@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "pc_momo_velia_deviluke_boyfriend_shirt_kitchen_coffee",
-  "revision": 3,
+  "revision": 4,
   "sortOrder": 19055,
   "createdAt": "2026-11-26T15:28:54.466147500+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "pc_momo_velia_deviluke_boyfriend_shirt_kitchen_coffee",
     "characterId": "momo_velia_deviluke",
@@ -19,7 +19,7 @@
     "mood": "宠溺、狡黠、甜蜜亲昵",
     "category": "私密内衣",
     "compositionIntent": "single",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "recommendedSize": "1536x960",
     "sceneTags": [
@@ -67,13 +67,8 @@
     "promptProse": "Inside a sunlit open-plan modern kitchen during quiet early morning, she perches gracefully on a cushioned high stool at the marble breakfast counter. Both hands cradle a warm ceramic mug of freshly brewed coffee, lifting subtle curling wisps of fragrant steam toward her chin. With a gentle, playful morning smile, she turns her gaze serenely outward toward soft dawn rays illuminating potted herbs on the windowsill. A sleek drip coffee maker, a small glass milk pitcher, and neatly stacked plates rest cleanly along the bright stone counter surface. Warm apricot morning light pours across pale wooden cabinets, filling the airy kitchen with tender intimacy and cheerful calm.",
     "animaCaption": "Perched comfortably on a high stool behind a sleek stone kitchen counter at dawn, she leans slightly forward cradling a steaming ceramic coffee mug. A soft knowing smile plays gently across her lips as she gazes warmly toward the bright morning garden window off-camera. Fresh golden sunlight reflects off the coffee carafe, stainless kettle, and tiny potted basil leaves lining the bright sill. Pale wood cabinetry and soft morning shadows complete the inviting, airy breakfast space behind her shoulder. The tranquil dawn moment feels warm, charming, and effortlessly affectionate.",
     "negativeTokens": [],
-    "nsfwTokens": [
-      "off shoulder white shirt",
-      "pink lace bra",
-      "sheer black pantyhose",
-      "alluring"
-    ],
-    "nsfwProse": "The loose white shirt hangs open over her pale-pink lace lingerie and glossy sheer black pantyhose in the morning glow.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "coverageTags": [
       "boudoir"
     ],

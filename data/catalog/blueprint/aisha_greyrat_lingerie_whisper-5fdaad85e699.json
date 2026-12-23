@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "aisha_greyrat_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3529,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "aisha_greyrat_lingerie_whisper",
     "characterId": "aisha_greyrat",
@@ -16,7 +16,7 @@
     "lighting": "桌上防风铜油灯的暖橙火苗映照在木质地板上，营造出温暖慵懒的室内氛围",
     "camera": "竖幅低机位近景构图，浅景深凸显书页与木质书桌，台灯暖黄与窗外深蓝夜色交融",
     "mood": "机敏灵巧、家庭温暖与毫无防备的依赖",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,10 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She reclines playfully on her stomach across a plush woven rug, propping her chin firmly upon both hands with elbows planted steadily on the cushioned floor while glancing aside toward an open ledger resting neatly beside her. Overhead, soft cream wainscoting meets a framed brass wall sconce casting gentle amber warmth across the quiet bedroom wall. On the bottom-left corner, a thick leather-bound ledger lies open flat against the textured woven wool pile. On the bottom-right corner, a brass inkwell sits upright securely beside a smooth wooden desk leg. Cozy honeyed lamplight contrasts gently with cool twilight shadows near the baseboard in vertical candid framing with shallow depth of field.",
     "animaCaption": "She lies comfortably on her stomach atop a thick woven rug, resting her chin playfully on both cupped palms with elbows braced firmly on the floor, smiling brightly off-frame near an open account book. Overhead, warm cream wall paneling surrounds a glowing brass wall lamp. An open leather ledger rests on the bottom-left rug edge beside a sturdy brass inkwell on the bottom-right. Warm golden lamp light offsets soft cool corner shadows in vertical candid framing with shallow depth of field.",
-    "nsfwTokens": [
-      "bare shoulders",
-      "bare thighs"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,

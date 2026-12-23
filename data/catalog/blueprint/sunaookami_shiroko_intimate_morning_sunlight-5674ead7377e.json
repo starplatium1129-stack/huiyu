@@ -1,16 +1,16 @@
 {
   "kind": "blueprint",
   "id": "sunaookami_shiroko_intimate_morning_sunlight",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 2129,
   "createdAt": "2026-10-27T17:05:47.468913800+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "sunaookami_shiroko_intimate_morning_sunlight",
     "characterId": "sunaookami_shiroko",
     "outfitId": "cotton_camisole_loungewear",
     "title": "晨光微澜的卧室浅眠",
-    "category": "深层欢愉",
+    "category": "私密温存",
     "description": "明朗通透的清晨阳光洒满白色床单，她安稳地侧卧在松软枕头旁，柔和呼吸着带着微风的清新晨光。",
     "recommendedSize": "1024x1536",
     "location": "阳光通透的清晨现代卧室大床",
@@ -58,7 +58,7 @@
     "rating": "R15",
     "sampleRating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sceneTags": [
       "bedroom",
       "on_bed",

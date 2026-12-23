@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "yae_miko_r18_b7_03",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 40,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yae_miko_r18_b7_03",
     "title": "八重神子 · 神社内殿更衣室黄昏丝带",
-    "category": "更衣事故",
+    "category": "私密温存",
     "characterId": "yae_miko",
     "description": "黄昏微光穿透鸣神大社木格子窗，她轻靠在朱漆梳妆台旁坐下，双手撑着桌面微微侧头，身后蓬松狐尾俏皮地缠住了垂落的朱红丝带。",
     "location": "鸣神大社内殿更衣室·黄昏",
@@ -71,14 +71,11 @@
       "extra arms"
     ],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "kreaStyleHint": "",
-    "animaStyleHint": "r18_elegant_boudoir",
+    "animaStyleHint": "",
     "sampleRating": "R15",
-    "nsfwTokens": [
-      "off shoulder",
-      "cleavage"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "outfitId": "sfw_shrine",
     "coverageTags": [

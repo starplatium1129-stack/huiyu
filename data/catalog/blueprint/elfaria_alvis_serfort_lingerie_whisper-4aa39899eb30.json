@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "elfaria_alvis_serfort_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3355,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:49:08.651974+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "elfaria_alvis_serfort_lingerie_whisper",
     "characterId": "elfaria_alvis_serfort",
@@ -16,7 +16,7 @@
     "lighting": "寝宫万年玄冰柱散发的淡蓝寒芒，与毛皮床榻旁柔和的暖金魔法壁炉火光形成极致冷暖对冲",
     "camera": "竖幅微侧俯拍近景构图，沿铺满白绒的卧榻斜向捕捉人物凝望掌心冰晶的柔和瞬间，虚化上方冰柱拱窗与前景霜花边缘",
     "mood": "至高孤绝、纯真痴情、冰雪融化般的深层温柔",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -71,11 +71,7 @@
     "negativeTokens": [],
     "promptProse": "She reclines gracefully on her side across plush white fur cushions draped over a high-backed daybed, cradling a tiny carved ice figurine gently above her upturned palm as her softened gaze lingers lovingly downward on the crystal form. Overhead curve towering translucent ice arches filtering crisp moonlight across frosty palace pillars. At the lower left rests a delicate frost-rimed crystal chalice resting firmly on a carved ice pedestal. Down at the lower right spreads dense white faux-fur trim dusted with tiny sparkling frost flecks. Pale glacial blues contrast subtly with delicate warm silver reflections across the figurine, framed from a candid vertical angle with shallow depth of field.",
     "animaCaption": "She lies elegantly on her side across a white fur-draped daybed, supporting a miniature glowing ice figurine gently in her upturned hand while gazing down tenderly upon it. Above her rise vaulted crystal arches filtering pale blue moonbeams into the lofty tower chamber. Below on the left sits a frosted crystal goblet atop an ice side table, and on the right soft white fur curls across the mattress edge. Glacial blue shadows contrast with faint silver sparkle in a vertical candid angle with shallow depth of field.",
-    "nsfwTokens": [
-      "pale azure silk slip",
-      "frosted lace",
-      "bare shoulders"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.18,

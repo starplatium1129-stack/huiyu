@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "makise_kurisu_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3478,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "makise_kurisu_swimsuit_allure",
     "characterId": "makise_kurisu",
@@ -16,7 +16,7 @@
     "lighting": "烈日被宽大帆布遮阳伞温柔挡去，周遭细白沙滩泛着耀眼清爽的碧海反光。",
     "camera": "略偏侧的平视微斜构图，前景杯壁水珠与阳光光斑充满夏日活力。",
     "mood": "微羞、清爽、带着一点傲娇可爱的盛夏海滨气息。",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

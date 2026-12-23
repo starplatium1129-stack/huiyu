@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "furina_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3282,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "furina_swimsuit_allure",
     "characterId": "furina",
@@ -16,7 +16,7 @@
     "lighting": "壮丽耀眼的赤金与紫红色舞台级晚霞光芒，如同聚光灯般精准打在古老柱石与深蓝泳装上",
     "camera": "grand dramatic low seaside shot framing the carved marble ruin column against soaring sunset clouds and shimmering waves",
     "mood": "戏剧夸张中蕴含的真实释怀、优雅尊贵与真情流露",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

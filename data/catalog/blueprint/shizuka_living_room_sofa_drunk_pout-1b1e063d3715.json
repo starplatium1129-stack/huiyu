@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_living_room_sofa_drunk_pout",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 2247,
   "createdAt": "2026-10-28T01:27:02.624647100+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shizuka_living_room_sofa_drunk_pout",
     "characterId": "shizuka_hiratsuka",
@@ -55,19 +55,11 @@
     "isNsfw": true,
     "rating": "R15",
     "mature": false,
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "compositionIntent": "single",
-    "nsfwTokens": [
-      "grey sweatshirt",
-      "oversized sweater",
-      "off shoulder",
-      "bare shoulders",
-      "collarbone",
-      "shorts",
-      "bare legs"
-    ],
-    "nsfwProse": "Her oversized heather-grey sweatshirt hangs loosely off one shoulder to reveal her collarbone and bare shoulder above casual lounge shorts and bare legs.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.1,
       0.24,

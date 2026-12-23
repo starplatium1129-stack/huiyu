@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "rossy_arknights_swimsuit_allure",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3367,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "rossy_arknights_swimsuit_allure",
     "characterId": "rossy_arknights",
@@ -16,7 +16,7 @@
     "lighting": "正午晴朗高光穿透碧蓝浪尖与飞溅水雾，在湿润黑页岩上反射出锐利亮点",
     "camera": "略高角度四分之三侧视，开阔纪实海岸景深镜头",
     "mood": "飒爽、自由、野性、明朗",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -75,17 +75,8 @@
     "negativeTokens": [],
     "promptProse": "She crouches on one knee across wet dark shale sand beside a leaning yellow-and-black surfboard, looking down while rubbing a white wax block along the deck. A coiled black leash trails toward an open canvas gear bag and a scuffed aluminum water flask resting on flat rock. A damp linen cloth near her feet, wet pebbles, and dark kelp ribbons scatter along the rough tide line. Jagged volcanic cliffs and windswept scrub rise steeply to the left, while towering turquoise breakers roll toward the horizon on the right. Harsh midday sunlight glints across wet black shale as sea spray drifts past, framed from a slightly elevated three-quarter view in a candid wide shot with depth of field.",
     "animaCaption": "She crouches on one knee on dark shale sand beside a yellow-and-black surfboard, looking down while waxing the deck. A coiled leash, open gear bag, and scratched aluminum flask rest on nearby stone. A sandy linen cloth near her feet, wet pebbles, and kelp ribbons scatter along the tide line. Volcanic cliffs rise to the left, while towering turquoise breakers crash across the open sea on the right. Bright midday sun glints on wet rock as sea spray drifts past, in a slightly elevated three-quarter candid wide shot.",
-    "nsfwTokens": [
-      "one-piece swimsuit",
-      "yellow swimsuit",
-      "black trim",
-      "front zipper",
-      "unzipped",
-      "wetsuit",
-      "wet clothes",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a wet lemon-yellow and carbon-black ergonomic wetsuit monokini with its front zipper pulled partly open over her athletic figure.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.16,

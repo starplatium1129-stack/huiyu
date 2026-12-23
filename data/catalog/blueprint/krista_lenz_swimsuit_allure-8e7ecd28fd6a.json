@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "krista_lenz_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3190,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "krista_lenz_swimsuit_allure",
     "characterId": "krista_lenz",
@@ -16,7 +16,7 @@
     "lighting": "广袤无际、纯净通透的高空艳阳，将初次见到的大海照耀得如同琉璃仙境，金色发丝在风中宛如圣光",
     "camera": "wide sunlit horizon shot low above foaming turquoise ripples and endless sky",
     "mood": "纯真圣洁、重获自由的震撼感动与天使般的治愈微光",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

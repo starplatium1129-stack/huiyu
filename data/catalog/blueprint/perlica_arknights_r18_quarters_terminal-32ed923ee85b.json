@@ -1,17 +1,17 @@
 {
   "kind": "blueprint",
   "id": "perlica_arknights_r18_quarters_terminal",
-  "revision": 12,
+  "revision": 13,
   "sortOrder": 722,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "安静坐在铺着深色床单的窄床边沿，一手轻扶床沿微凉的金属边框，另一手抬起轻拢耳侧发丝，侧首凝视悬浮在一旁的淡青色全息终端数据。",
-    "adult": true,
+    "adult": false,
     "adultArtistHint": "@anmi",
-    "animaStyleHint": "r18_sensual_cg",
+    "animaStyleHint": "",
     "camera": "竖屏居中全息低光抓拍，青色数据光映照暗调舱室与侧颜",
-    "category": "成人",
+    "category": "私密温存",
     "characterId": "perlica_arknights",
     "coverageTags": [
       "special_nsfw"

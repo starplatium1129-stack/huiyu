@@ -1,14 +1,14 @@
 {
   "kind": "blueprint",
   "id": "scathach_nsfw_training_hall_bent",
-  "revision": 14,
+  "revision": 15,
   "sortOrder": 249,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "scathach_nsfw_training_hall_bent",
     "title": "斯卡哈 · 幽暗地下道场的战后休憩",
-    "category": "单人成人",
+    "category": "私密温存",
     "characterId": "scathach_fate",
     "description": "课后寂静的影之国地下道场内，她斜倚坐在粗糙的木柱基座旁，手边靠放着赤红魔枪，微偏过头静静望向空旷训练场尽头跳跃的火把余烬。",
     "location": "影之国幽暗辽阔的古老地下木石道场",
@@ -67,7 +67,7 @@
       "female masturbation"
     ],
     "recommendedSize": "1024x1536",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "kreaStyleHint": "",
     "animaStyleHint": "r18_explicit_h_cg",

@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "acheron_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3204,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "acheron_lingerie_whisper",
     "characterId": "acheron",
@@ -16,7 +16,7 @@
     "lighting": "清冷如霜的银白月光洒在深紫真丝缎面上，室内只有一盏快燃尽的纸质行灯泛着微弱红晕",
     "camera": "竖幅低机位斜侧构图，浅景深虚化纸拉门与夜色，冷蓝月光与室内微暖茶灯形成对比",
     "mood": "清冷静穆、旅途归客的释然与静谧温存",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",

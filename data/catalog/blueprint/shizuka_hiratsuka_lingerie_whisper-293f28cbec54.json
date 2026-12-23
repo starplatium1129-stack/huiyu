@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "shizuka_hiratsuka_lingerie_whisper",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 3466,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:02:30.624406900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "shizuka_hiratsuka_lingerie_whisper",
     "characterId": "shizuka_hiratsuka",
@@ -16,7 +16,7 @@
     "lighting": "厨房顶灯溢出冷白余光，与客厅角落低矮落地灯的暖黄光晕交融出微醺而写实的都市深夜感",
     "camera": "竖屏略高斜侧抓拍，前景啤酒罐与矮几还原深夜居家生活质感",
     "mood": "微醺、洒脱、略带一丝都市孤独感与幽默烟火气",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -76,17 +76,8 @@
     "negativeTokens": [],
     "promptProse": "She sits cross-legged casually on a soft woven living room rug beside the low wooden table, holding a chilled aluminum beer can loosely in one hand while turning her wistful gaze sideways toward open magazines spread across the surface. Above her, soft warm illumination from a modest ceiling dome fades calmly across pale cream walls painted with faint late-night shadows. Around the cozy studio corner, quiet uncluttered stillness surrounds the comfortable floor seating area. Along the foreground edge below rest a condensation-beaded aluminum can and a thick glossy automotive magazine splayed calmly over smooth dark wood. Warm golden apartment light contrasts cool midnight window reflections in an understated vertical candid perspective shaped by creamy shallow depth of field.",
     "animaCaption": "She sits casually cross-legged on a living room rug next to a low coffee table, holding a cool aluminum can gently while looking thoughtfully toward spread paper magazines on the tabletop. Soft domestic light glows overhead across muted cream apartment walls hushed by midnight stillness. Near the lower wood edge sit a frosted metal drink can and an open glossy magazine resting on the polished table. Warm interior tones soften cool evening shadows in a candid vertical home scene with delicate shallow depth of field.",
-    "nsfwTokens": [
-      "red nightgown",
-      "silk slip dress",
-      "sheer robe",
-      "open robe",
-      "deep v-neck",
-      "cleavage",
-      "bare shoulders",
-      "bare legs"
-    ],
-    "nsfwProse": "She wears a wine-red heavyweight silk slip gown with a deep plunging V-neckline under a matching sheer belted silk robe hanging loose off her shoulders.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

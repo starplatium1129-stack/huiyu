@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "yuzuriha_inori_swimsuit_allure",
-  "revision": 8,
+  "revision": 9,
   "sortOrder": 3215,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "yuzuriha_inori_swimsuit_allure",
     "characterId": "yuzuriha_inori",
@@ -16,7 +16,7 @@
     "lighting": "梦幻晚霞的粉紫与金橙色漫射光，地平线上下浑然一体",
     "camera": "low-angle wide panoramic framing across mirror-like shallow tidewater toward the sunset horizon",
     "mood": "空灵凄美、如梦如幻、纯洁无瑕的梦境歌姬",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",
@@ -67,11 +67,7 @@
     "negativeTokens": [],
     "promptProse": "She rests seated on a smooth submerged sandbar within a surreal shallow sea that mirrors the painted twilight sky. One hand hovers low to skim the glassy water surface, sending concentric golden ripples across the reflected clouds and fading stars. Her pale pink gradient twintails drift outward in the gentle salt breeze while her ruby-red eyes follow the distant horizon glow off-camera. Translucent orange-pink seafoam droplets and drifting luminous motes hang above the tidal mirror like delicate goldfish fins in mid-motion. Warm apricot dusk transitions into deep indigo overhead, bathing the entire crystalline expanse in dreamlike, hushed wonder.",
     "animaCaption": "She sits gracefully on a shallow sandbar surrounded by mirror-clear tidal water at dusk. Her fingertips brush the glassy surface, sending thin golden ripples outward across reflections of drifting clouds. Pink gradient twintails float softly on the sea breeze as her ruby eyes gaze toward the distant sunset horizon. Luminous amber droplets and tiny drifting sea sparkles linger above the water in rhythmic arcs. Pastel apricot twilight melts into deep violet sky, creating a serene, otherworldly aquatic reflection.",
-    "nsfwTokens": [
-      "bare shoulders",
-      "bare legs",
-      "highleg swimsuit"
-    ],
+    "nsfwTokens": [],
     "nsfwProse": "",
     "mossCharacterBox": [
       0.24,

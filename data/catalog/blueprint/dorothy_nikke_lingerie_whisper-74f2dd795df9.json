@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "dorothy_nikke_lingerie_whisper",
-  "revision": 7,
+  "revision": 8,
   "sortOrder": 3359,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "dorothy_nikke_lingerie_whisper",
     "characterId": "dorothy_nikke",
@@ -16,7 +16,7 @@
     "lighting": "清冷皎洁的圆月照亮喷泉溅落的水沫，在薄纱羽毛高定睡袍上泛起冰晶般高贵凄美的光芒",
     "camera": "竖幅清冷典雅构图，清银月辉洒落石阶与远处暖金庭灯对照，浅景深虚化",
     "mood": "高贵悲凉、执念深种、优雅绝美的复仇者孤影",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@atdan",

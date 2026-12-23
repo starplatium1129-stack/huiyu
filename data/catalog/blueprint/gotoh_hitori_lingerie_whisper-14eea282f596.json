@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "gotoh_hitori_lingerie_whisper",
-  "revision": 9,
+  "revision": 10,
   "sortOrder": 3522,
   "createdAt": "2026-11-04T16:06:57.351500400+00:00",
-  "updatedAt": "2026-12-23T04:03:22.778687900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "gotoh_hitori_lingerie_whisper",
     "characterId": "gotoh_hitori",
@@ -16,7 +16,7 @@
     "lighting": "壁橱拉门缝隙漏进的一线微弱房间吸顶灯光，与手机屏幕的荧光将纸箱照得宛如地下掩体",
     "camera": "竖幅贴近私密视角，纸箱内暗青蓝阴影与箱口渗入暖黄灯影形成鲜明对照，浅景深虚化",
     "mood": "社交恐惧、极度自闭、阴暗爬行但又可爱到极致的喜剧反差",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "",
@@ -76,15 +76,8 @@
     "negativeTokens": [],
     "promptProse": "She curls tightly into a small ball inside the spacious cardboard nook, wrapping both arms snugly around her bent knees while peeking shyly sideways off-frame toward soft outside light. Directly overhead, thick folded flaps of corrugated brown cardboard form a cozy dim shelter tinted cool shadow-blue. At the lower left, a neatly coiled dark audio cable rests quietly along the textured bottom crease of the box. At the lower right, a soft dark blue mat cushions the corner beneath a thin wedge of inviting warm amber light. Chilly enclosed shadow tones contrast charmingly with golden hallway light creeping through the seam, captured in vertical candid framing with shallow depth of field.",
     "animaCaption": "She curls nervously into a compact ball inside a cozy brown cardboard hideout, hugging both knees close against her frame while peeking timidly sideways off-frame toward faint room light. Overhead, folded corrugated cardboard flaps cast snug dim shadows. Below left lies a coiled dark audio cable; below right rests a soft blue floor mat catching amber seam light. Cool shelter shadows balance warm golden highlights in vertical candid framing with shallow depth of field and softly blurred background details.",
-    "nsfwTokens": [
-      "pink tracksuit",
-      "baggy jersey",
-      "zip-up jacket",
-      "high collar",
-      "oversized sleeves",
-      "loungewear"
-    ],
-    "nsfwProse": "She wears her heavily washed, baggy rose-pink zip-up tracksuit with slouchy sleeves and its high collar zipped all the way up to her chin.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "compositionIntent": "single",
     "mossCharacterBox": [
       0.18,

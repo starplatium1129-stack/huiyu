@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "fiona_frost_swimsuit_allure",
-  "revision": 6,
+  "revision": 7,
   "sortOrder": 3362,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "fiona_frost_swimsuit_allure",
     "characterId": "fiona_frost",
@@ -16,7 +16,7 @@
     "lighting": "上午十一点清透海风日光打亮白色遮阳伞与细沙，椅面笼罩清爽冷蓝阴影",
     "camera": "略低斜向广角构图，保留宽阔海平面与优雅度假氛围",
     "mood": "冷峻反差、明媚克制",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "soft_light_portrait",
     "adultArtistHint": "",

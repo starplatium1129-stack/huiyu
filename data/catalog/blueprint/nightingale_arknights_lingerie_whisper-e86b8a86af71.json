@@ -1,10 +1,10 @@
 {
   "kind": "blueprint",
   "id": "nightingale_arknights_lingerie_whisper",
-  "revision": 10,
+  "revision": 11,
   "sortOrder": 3154,
   "createdAt": "2026-11-04T16:05:38.663285700+00:00",
-  "updatedAt": "2026-12-23T05:00:04.787702400+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "id": "nightingale_arknights_lingerie_whisper",
     "characterId": "nightingale_arknights",
@@ -16,7 +16,7 @@
     "lighting": "破晓冷白晨光穿过玻璃穹顶，与金色微粒和室内暖烛交织出朦胧光晕",
     "camera": "竖屏居中梦幻低饱和抓拍，晨雾冷白与金笼暖光形成温柔反差",
     "mood": "空灵、脆弱、温柔、宁静",
-    "adult": true,
+    "adult": false,
     "sampleRating": "R15",
     "animaStyleHint": "r18_explicit_h_cg",
     "adultArtistHint": "@rella",
@@ -73,15 +73,8 @@
     "negativeTokens": [],
     "promptProse": "She reclines sideways against plush soft cushions with slender fingertips reaching gently toward warm light glittering near a hanging brass cage, gaze drifting peacefully away toward pale morning mist outside the glass. Towering overhead, an ornate gilded birdcage hangs amid delicate trailing greenhouse vines bathed in translucent dawn luminance. Tall arched conservatory mullions frame misty garden silhouettes washing softly into pale silver fog along the rear panes. Below, deep white pillows pool serenely beside cool misted glass reflections catching gentle golden highlights. Soft amber morning glimmer balances cool airy mist tones in a hushed vertical perspective with shallow depth of field.",
     "animaCaption": "She leans gracefully against fluffy pillows inside a quiet sunlit conservatory chamber, fingertips touching soft gilded reflections while gazing serenely toward pale morning mist beyond the glass. Trailing greenhouse vines curl around an ornate hanging brass birdcage overhead, silhouetted softly against luminous dawn light. Soft white pillows and misted glass panes ground the lower margin cleanly. Gentle golden warmth blends smoothly with cool silver fog throughout this tranquil conservatory space in a dreamy vertical portrait with gentle blurred background.",
-    "nsfwTokens": [
-      "white silk robe",
-      "ivory nightgown",
-      "sheer fabric",
-      "silver ribbons",
-      "loose sleeves",
-      "bare shoulders"
-    ],
-    "nsfwProse": "She wears a gossamer ivory-white double-layer silk slip robe woven with subtle feather jacquard and fastened by slender silver ribbons.",
+    "nsfwTokens": [],
+    "nsfwProse": "",
     "mossCharacterBox": [
       0.18,
       0.14,

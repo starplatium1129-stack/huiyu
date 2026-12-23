@@ -1,23 +1,23 @@
 {
   "kind": "blueprint",
   "id": "yami_r18_night_balcony_solo_fingering",
-  "revision": 11,
+  "revision": 12,
   "sortOrder": 1233,
   "createdAt": null,
-  "updatedAt": "2026-12-23T05:03:48.979185900+00:00",
+  "updatedAt": "2026-12-23T13:22:51.824244600+00:00",
   "data": {
     "action": "斜坐在铺设软垫的阳台藤椅旁，背靠金属栏杆，一手轻抵额角侧首望向远方城市夜色。",
-    "adult": true,
+    "adult": false,
     "animaStyleHint": "r18_explicit_h_cg",
     "camera": "阳台斜角低机位侧拍，借前景盆栽绿叶虚化边角，展现夜色开阔感与静谧情绪",
-    "category": "私密探索",
+    "category": "日常生活",
     "characterId": "golden_darkness",
     "coverageTags": [
       "solo_nsfw"
     ],
     "description": "深夜微凉的高层露天阳台上，她安静蜷坐在软垫扶手边，一手轻托下颌仰望明月，神情沉静而带着柔和思绪。",
     "id": "yami_r18_night_balcony_solo_fingering",
-    "kreaStyleHint": "r18_sensual_cg",
+    "kreaStyleHint": "",
     "lighting": "清冷银白月光勾勒出金属栏杆与远方灯火轮廓，与室内透出的柔暖壁灯形成对照",
     "location": "月色清朗、微风拂面的高层公寓露天阳台",
     "mood": "清冷、沉静、深夜独处时的微暖慰藉",
