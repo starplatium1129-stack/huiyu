@@ -181,6 +181,42 @@ impl Catalog {
         store.ensure_schema(&marker, !marker.exists())?;
         Ok(store)
     }
+
+    /// On packaged desktop upgrades, merge updated bundled defaults from
+    /// `app_root/data/catalog/seed.sqlite` into an existing user authority once
+    /// per seed digest while preserving all local user edits.
+    pub fn sync_bundled_seed(&mut self) -> Result<bool> {
+        let Some(seed_root) = self.options.seed_source.clone() else {
+            return Ok(false);
+        };
+        let seed_dir = seed_root.join("data/catalog");
+        let seed_file = seed_dir.join(huiyu_core::config::CATALOG_SEED_FILE);
+        if !seed_file.is_file() {
+            return Ok(false);
+        }
+        let mut hasher = blake3::Hasher::new();
+        let mut reader = std::fs::File::open(&seed_file)?;
+        std::io::copy(&mut reader, &mut hasher)?;
+        let digest = hasher.finalize().to_hex().to_string();
+        let current_digest: Option<String> = self
+            .connection
+            .query_row(
+                "SELECT value FROM catalog_meta WHERE key='bundledSeedBlake3'",
+                [],
+                |row| row.get(0),
+            )
+            .optional()?;
+        if current_digest.as_deref() == Some(digest.as_str()) {
+            return Ok(false);
+        }
+        let (records, retired) = snapshots::read(&seed_dir)?;
+        self.import_records_with_policy(records, retired, false, ImportPolicy::SyncBundle)?;
+        self.connection.execute(
+            "INSERT OR REPLACE INTO catalog_meta(key,value) VALUES('bundledSeedBlake3',?1)",
+            params![digest],
+        )?;
+        Ok(true)
+    }
     pub fn open_existing(options: Options) -> Result<Self> {
         if !options.database.is_file() {
             return Err(ApiError::new(

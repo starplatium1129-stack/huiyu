@@ -103,7 +103,15 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
         if prepare_cancel.is_cancelled() {
             return Ok(aggregate_ok);
         }
-        crate::catalog::Catalog::open(catalog_options)?;
+        let mut catalog = crate::catalog::Catalog::open(catalog_options)?;
+        match catalog.sync_bundled_seed() {
+            Ok(true) => eprintln!("Synced bundled catalog seed into local workspace"),
+            Ok(false) => {}
+            Err(error) => eprintln!(
+                "Bundled catalog sync skipped ({}): {}",
+                error.code, error.message
+            ),
+        }
         Ok(aggregate_ok)
     });
     let workspace_task = async move {

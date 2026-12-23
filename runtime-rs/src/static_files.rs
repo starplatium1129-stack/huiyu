@@ -379,11 +379,12 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
         if !PUBLIC_DATA_FILES.contains(&name) {
             return StatusCode::NOT_FOUND.into_response();
         }
-        (
-            state.config.content_root().join("data"),
-            name.to_owned(),
-            false,
-        )
+        let data_root = if name.starts_with("l10n/") {
+            root.join("data")
+        } else {
+            state.config.content_root().join("data")
+        };
+        (data_root, name.to_owned(), false)
     } else if let Some(name) = path.strip_prefix("/assets/") {
         if name
             .split('/')

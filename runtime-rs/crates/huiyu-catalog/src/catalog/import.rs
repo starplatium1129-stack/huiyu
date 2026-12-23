@@ -48,7 +48,7 @@ impl Catalog {
         }
         self.import_records_with_policy(snapshot.records, snapshot.retired, preview, policy)
     }
-    fn import_records_with_policy(
+    pub(super) fn import_records_with_policy(
         &mut self,
         records: Vec<Record>,
         retired: Vec<Record>,
