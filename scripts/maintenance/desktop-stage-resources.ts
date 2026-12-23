@@ -27,7 +27,7 @@ const directIO: StagingIO = { directory: file => { fs.mkdirSync(file, { recursiv
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const ENTRIES = ['docs', 'data', 'dist', 'assets', 'tools'];
 const DATA_ROOTS=new Set(['character-reference-standards.json','character-reference-view.json','characters.json','curation.json','loras.json','popular-characters.json','popular-onboarding.json','presets.json','prompt-pinned-scenes.json','retired-scenes.json','scene-blueprints.json','scenes-core.json','scenes-index.json','scenes-natsume.json','scenes-nene.json','scenes-shared.json','scenes.json','tags-dictionary.json','tags.json']);
-const DATA_SHARDS=new Set(['catalog','blueprints','popular','references','scenes','tags']);
+const DATA_SHARDS=new Set(['catalog','blueprints','l10n','popular','references','scenes','tags']);
 // Served from SQLite via Catalog::projection when catalogSnapshot is enabled.
 // Skip both raw and precompressed copies in snapshot-backed desktop bundles.
 const CATALOG_PROJECTED_DATA=new Set(['characters.json','popular-characters.json','scene-blueprints.json','curation.json','tags.json','tags-dictionary.json','loras.json','scenes.json','scenes-nene.json','scenes-natsume.json','scenes-shared.json','scenes-core.json','scenes-index.json']);

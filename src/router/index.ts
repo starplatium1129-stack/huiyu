@@ -155,8 +155,8 @@ registerRouteLocalePreloader('popular-scenes', async locale => {
   await Promise.all([preloadDataDisplay(locale), preloadOutfitL10n(locale), preloadBlueprintL10n(locale)])
 })
 registerRouteLocalePreloader('character', async locale => {
-  const { preloadDataDisplay, preloadProfileL10n } = await import('@/i18n/dataDisplay')
-  await Promise.all([preloadDataDisplay(locale), preloadProfileL10n(locale)])
+  const { preloadDataDisplay, preloadOutfitL10n, preloadProfileL10n } = await import('@/i18n/dataDisplay')
+  await Promise.all([preloadDataDisplay(locale), preloadOutfitL10n(locale), preloadProfileL10n(locale)])
 })
 registerRouteLocalePreloader('showcase', async locale => {
   const { preloadDataDisplay, preloadProfileL10n } = await import('@/i18n/dataDisplay')

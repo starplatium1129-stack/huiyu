@@ -18,6 +18,7 @@ const desktopPreviewShmPort: SamplerPreviewShmPort = {
   releaseChannel: () => releaseShmChannel('preview'),
 }
 import { setRuntimeOrigin, setRuntimeFetch, resolveRuntimeUrl } from '../runtimeUrl.ts'
+import { reloadPendingDataDisplay } from '../../i18n/dataDisplay.ts'
 import { readDesktopBootstrap } from './bootstrap.ts'
 import { hostApi, waitForStartupListeners } from './hostApi.ts'
 import { observeWindowVisibility } from '../windowVisibility'
@@ -80,6 +81,7 @@ export function refreshDesktopRuntime(force = false): Promise<void> {
       configureCatalogSliceReader(next.connection === 'ready' ? readDesktopCatalogSlice : null)
       configureSamplerPreviewShmPort(next.connection === 'ready' ? desktopPreviewShmPort : null)
       publish(next)
+      if (next.connection === 'ready') reloadPendingDataDisplay()
     } catch {
       if (sequence !== refreshSequence) return refreshPending ?? undefined
       setRuntimeOrigin(null, true)

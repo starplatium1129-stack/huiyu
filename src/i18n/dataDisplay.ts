@@ -174,13 +174,17 @@ function currentDomainPack<T>(store: DomainStore<T>): T | undefined {
 }
 
 // When the user switches UI locale, automatically preload any domain packs already activated in this session.
-watch(uiLocale, locale => {
+export function reloadPendingDataDisplay(locale: UiLocale = uiLocale.value): void {
   if (locale === 'zh-CN') return
   for (const store of allStores) {
     if (store.activated && !store.packs[locale].value && !store.pending.has(locale)) {
       void loadDomainPack(store, locale)
     }
   }
+}
+
+watch(uiLocale, locale => {
+  reloadPendingDataDisplay(locale)
 })
 
 export function preloadDataDisplay(locale: UiLocale = uiLocale.value): Promise<void> {
