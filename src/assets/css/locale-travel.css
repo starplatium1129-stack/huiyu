@@ -1,0 +1,471 @@
+/* Language Journey — Horizon View Transition & Top-Layer Boarding Stamp */
+
+:root[data-locale-travel]::view-transition {
+  pointer-events: none;
+}
+:root[data-locale-travel]::view-transition-group(root) {
+  animation: none;
+}
+:root[data-locale-travel]::view-transition-old(root),
+:root[data-locale-travel]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root[data-locale-travel]::view-transition-new(root) {
+  z-index: var(--z-canvas);
+}
+
+.locale-travel-layer {
+  --lt-card-max: 27.5rem;
+  --lt-stamp-rot: -7deg;
+  --lt-plane-path: path("M 14 34 Q 90 4 166 34");
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--s-4) var(--s-4);
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.locale-travel-layer:popover-open {
+  display: flex;
+}
+
+.locale-travel-layer::backdrop {
+  background: transparent;
+  pointer-events: none;
+}
+
+.locale-travel-card {
+  position: relative;
+  width: min(var(--lt-card-max), calc(100vw - var(--s-6)));
+  margin-block-start: var(--s-2);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-xl);
+  border: var(--line-hairline) solid color-mix(in srgb, var(--accent) 34%, var(--border-strong));
+  background: color-mix(in srgb, var(--bg-elevated) 92%, var(--bg-deep));
+  color: var(--text-primary);
+  box-shadow: var(--shadow-glass-elevated);
+  backdrop-filter: var(--glass-filter-popover);
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+:root[data-theme-style="terraria"] .locale-travel-card {
+  border-radius: var(--r-md);
+  border-width: 2px;
+  backdrop-filter: none;
+}
+
+:root[data-theme-style="manga"] .locale-travel-card {
+  border-radius: var(--r-sm);
+  border-width: 2px;
+  border-color: var(--text-primary);
+  backdrop-filter: none;
+}
+
+.locale-travel-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 18%,
+    color-mix(in srgb, var(--accent) 14%, transparent) 48%,
+    color-mix(in srgb, var(--accent-violet) 12%, transparent) 58%,
+    transparent 82%
+  );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.locale-travel-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-block-end: var(--s-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-xs);
+  line-height: var(--lh-flush);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.locale-travel-coords {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-inline-size: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.locale-travel-coords-arrow {
+  color: var(--accent);
+}
+
+.locale-travel-stamp {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-xs);
+  border: var(--line-hairline) solid color-mix(in srgb, var(--accent) 72%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-xs);
+  font-weight: 700;
+  line-height: var(--lh-flush);
+  letter-spacing: 0.1em;
+  transform: rotate(var(--lt-stamp-rot));
+  opacity: 0;
+}
+
+.locale-travel-route {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11.25rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-2);
+  padding-block: var(--s-2);
+}
+
+.locale-travel-station {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-inline-size: 0;
+}
+
+.locale-travel-station--to {
+  align-items: flex-end;
+  text-align: end;
+}
+
+.locale-travel-code {
+  font-family: var(--font-mono);
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: var(--lh-flush);
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.locale-travel-station--to .locale-travel-code {
+  color: var(--text-primary);
+}
+
+.locale-travel-endonym {
+  font-size: var(--fs-label-sm);
+  line-height: var(--lh-flush);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.locale-travel-station--to .locale-travel-endonym {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.locale-travel-arc-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 3rem;
+}
+
+.locale-travel-arc-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.locale-travel-arc-guide {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+  stroke-linecap: round;
+}
+
+.locale-travel-arc-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+}
+
+.locale-travel-dot {
+  fill: var(--text-muted);
+}
+
+.locale-travel-dot--to {
+  fill: var(--accent);
+}
+
+.locale-travel-plane {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--accent);
+  offset-path: var(--lt-plane-path);
+  offset-rotate: auto;
+  offset-distance: 0%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.locale-travel-plane svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.locale-travel-divider {
+  position: relative;
+  block-size: var(--line-hairline);
+  margin-block: var(--s-2) var(--s-3);
+  border-block-start: var(--line-hairline) dashed var(--border-strong);
+}
+
+.locale-travel-footer {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.locale-travel-greeting {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-title-sm);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  color: var(--text-primary);
+}
+
+.locale-travel-greeting:lang(ja) {
+  font-family: var(--font-serif-jp);
+}
+
+.locale-travel-place {
+  flex: none;
+  font-size: var(--fs-label-xs);
+  line-height: var(--lh-flush);
+  color: var(--text-secondary);
+}
+
+.locale-travel-sr {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .locale-travel-card[data-direction="forward"] {
+    animation: localeTravelEnterForward var(--spring-gentle-duration) var(--spring-gentle-ease) both;
+  }
+
+  .locale-travel-card[data-direction="backward"] {
+    animation: localeTravelEnterBackward var(--spring-gentle-duration) var(--spring-gentle-ease) both;
+  }
+
+  .locale-travel-card[data-phase="leaving"] {
+    animation: localeTravelExit var(--motion-control) var(--ease-out) forwards;
+  }
+
+  .locale-travel-sheen {
+    animation: localeTravelSheen 960ms var(--ease-out) both;
+  }
+
+  .locale-travel-arc-progress {
+    animation: localeTravelArcDraw 520ms var(--ease-out) 110ms forwards;
+  }
+
+  .locale-travel-plane {
+    animation: localeTravelPlaneFly 560ms var(--ease-out) 90ms forwards;
+  }
+
+  .locale-travel-card[data-phase="arrived"] .locale-travel-stamp,
+  .locale-travel-card[data-phase="leaving"] .locale-travel-stamp {
+    animation: localeTravelStampIn var(--spring-press-duration) var(--spring-press-ease) forwards;
+  }
+
+  .locale-travel-card[data-phase="arrived"] .locale-travel-station--to .locale-travel-code {
+    animation: localeTravelArrivePop var(--spring-press-duration) var(--spring-press-ease) both;
+  }
+
+  .locale-travel-greeting {
+    animation: localeTravelGreetingIn var(--motion-surface) var(--ease-out) 140ms both;
+  }
+}
+
+@keyframes localeTravelEnterForward {
+  0% {
+    opacity: 0;
+    transform: translate3d(28px, -8px, 0) scale(0.96);
+  }
+  42% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes localeTravelEnterBackward {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28px, -8px, 0) scale(0.96);
+  }
+  42% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes localeTravelExit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.975);
+  }
+}
+
+@keyframes localeTravelSheen {
+  from {
+    opacity: 0;
+    transform: translate3d(-45%, 0, 0);
+  }
+  45% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(45%, 0, 0);
+  }
+}
+
+@keyframes localeTravelArcDraw {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes localeTravelPlaneFly {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  16% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  84% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes localeTravelStampIn {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(1.28);
+  }
+  65% {
+    opacity: 1;
+    transform: rotate(-5deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(var(--lt-stamp-rot)) scale(1);
+  }
+}
+
+@keyframes localeTravelArrivePop {
+  0% {
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes localeTravelGreetingIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .locale-travel-card,
+  .locale-travel-sheen,
+  .locale-travel-arc-progress,
+  .locale-travel-plane,
+  .locale-travel-stamp,
+  .locale-travel-greeting {
+    animation: none;
+  }
+
+  .locale-travel-arc-progress {
+    stroke-dashoffset: 0;
+  }
+
+  .locale-travel-stamp {
+    opacity: 1;
+  }
+
+  :root[data-locale-travel]::view-transition-group(*),
+  :root[data-locale-travel]::view-transition-old(*),
+  :root[data-locale-travel]::view-transition-new(*) {
+    animation: none;
+  }
+}

@@ -7,8 +7,11 @@ import { installActionPressFeedback } from './usePressRipple'
 import { THEME_SETTING } from '@/storage/settingsRepository'
 import { createSettingWriter } from '@/storage/settingWrites'
 import { terrariaDaylightRefreshMs, terrariaDaylightTheme } from '@/utils/terrariaDaylight'
-import { applyUiLocale } from '@/i18n/runtime'
+import { applyUiLocale, preloadLocaleBook, preloadRouteLocales, uiLocale } from '@/i18n/runtime'
+import { preloadDataDisplay } from '@/i18n/dataDisplay'
+import { shellText } from '@/i18n/shell'
 import { isUiLocale, type UiLocale } from '@/i18n/locales'
+import { runLocaleTravel } from './useLocaleTravel'
 import { applyThemeTokenPack, parseThemeTokenPack, type ThemeTokenPack } from './themeTokenPack'
 
 type ThemeMode = 'system' | 'dark' | 'light' | 'daylight'
@@ -33,6 +36,7 @@ let displayedTokenPack: ThemeTokenPack | null = null
 let initialized = false
 let lastAppearance: string | null | undefined
 let storedUiLocale: UiLocale | undefined
+let currentRouteName: (() => string | undefined) | undefined
 
 // i18n-ignore: fallback label only; appearance labelKind is translated reactively in settingWrites/UI
 export const appearanceWriter = createSettingWriter(KEY, '外观设置', 'appearance')
@@ -175,10 +179,29 @@ export function initializeDesktopPreferences(preview?: DesktopBootVisuals['appea
 }
 
 export function setUiLocale(value: unknown): void {
-  if (!isUiLocale(value) || value === storedUiLocale) return
+  if (!isUiLocale(value)) return
+  const previous = uiLocale.value
+  if (value === previous && value === storedUiLocale) return
   storedUiLocale = value
-  applyUiLocale(value)
   save()
+  if (value === previous) {
+    applyUiLocale(value)
+    return
+  }
+  const routeKey = currentRouteName?.()
+  runLocaleTravel(previous, value, async () => {
+    if (value !== 'zh-CN') {
+      await Promise.race([
+        Promise.allSettled([
+          preloadLocaleBook(shellText, value),
+          preloadDataDisplay(value),
+          routeKey ? preloadRouteLocales(routeKey, value) : Promise.resolve(),
+        ]),
+        new Promise<void>(resolve => setTimeout(resolve, 140)),
+      ])
+    }
+    applyUiLocale(value)
+  })
 }
 
 export function useDesktopPreferences() {
@@ -231,6 +254,7 @@ export function desktopShortcutAllowed(event: KeyboardEvent) {
 
 /** Installs local document shortcuts; never registers operating-system hotkeys. */
 export function installDesktopInteraction(router: Router, actionFeedback = false) {
+  currentRouteName = () => typeof router.currentRoute.value.name === 'string' ? router.currentRoute.value.name : undefined
   const remembered = new Map<string, { element: WeakRef<HTMLElement>; id: string }>()
   const stopFeedback = actionFeedback ? installActionPressFeedback() : undefined
   let keyboardNavigation = false, disposed = false, focusRevision = 0

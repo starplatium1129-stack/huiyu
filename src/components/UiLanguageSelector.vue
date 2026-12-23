@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref, useId } from 'vue'
+import { nextTick, onMounted, ref, useId } from 'vue'
 import { RadioGroupItem, RadioGroupRoot } from 'reka-ui'
 import { appearanceWriter, setUiLocale } from '@/composables/useDesktopInteraction'
 import { appearanceText as t } from '@/i18n/appearance'
@@ -11,6 +11,10 @@ defineProps<{ showSaveStatus?: boolean }>()
 const id = useId()
 const choices = ref<InstanceType<typeof RadioGroupRoot> | null>(null)
 const saveState = appearanceWriter.state
+onMounted(() => {
+  void import('./LocaleTravelOverlay.vue')
+  void import('@/assets/css/locale-travel.css')
+})
 async function resolveSave(action: 'retry' | 'discard') {
   appearanceWriter[action]()
   await nextTick()

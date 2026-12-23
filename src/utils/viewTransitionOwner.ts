@@ -1,6 +1,6 @@
 // A document can display only one native snapshot pair. Relinquish the owner's
 // *semantic* work (e.g. a pending palette change), not just its animation.
-type Owner = 'route' | 'theme' | 'director-focus'
+type Owner = 'route' | 'theme' | 'director-focus' | 'locale'
 let current: { owner: Owner; interrupt: () => void } | undefined
 
 export function interruptViewTransition(owner?: Owner): boolean {

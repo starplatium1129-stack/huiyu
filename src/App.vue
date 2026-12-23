@@ -17,6 +17,7 @@
     <ConfirmDialog v-if="confirmation.visible" />
     <MediaPacksOnboardingModal v-if="!isCompanion && mediaOnboardingMounted" />
     <AppearanceHost />
+    <LocaleTravelOverlay v-if="!isCompanion && localeTravelMounted" />
     <TaskCenter v-if="!isCompanion" />
     <GlobalSearch v-if="!isCompanion" />
   </TooltipProvider>
@@ -42,6 +43,7 @@ import AppToast from '@/components/AppToast.vue'
 import { resolveConfirm, useConfirmState } from '@/composables/useConfirm'
 import { startupProfilePending } from '@/platform/startupProfile'
 import AppearanceHost from '@/components/AppearanceHost.vue'
+import { useLocaleTravel } from '@/composables/useLocaleTravel'
 import TaskCenter from '@/components/tasks/TaskCenter.vue'
 import GlobalSearch from '@/components/GlobalSearchHost.vue'
 import DesktopTitleBar from '@/components/DesktopTitleBar.vue'
@@ -149,6 +151,10 @@ const ConfirmDialog = defineAsyncComponent(() => import('@/components/ConfirmDia
 }))
 const DesktopUpdateBanner = defineAsyncComponent(() => import('@/components/DesktopUpdateBanner.vue'))
 const MediaPacksOnboardingModal = defineAsyncComponent(() => import('@/components/MediaPacksOnboardingModal.vue'))
+const LocaleTravelOverlay = defineAsyncComponent(() => import('@/components/LocaleTravelOverlay.vue'))
+const { journey: localeJourney } = useLocaleTravel()
+const localeTravelMounted = ref(false)
+watch(localeJourney, current => { if (current) localeTravelMounted.value = true }, { immediate: true })
 useCharacterArtRefresh()
 const router = useRouter()
 onErrorCaptured((error, instance, info) => {
