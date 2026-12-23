@@ -85,7 +85,7 @@ pub(super) fn prepare_record<'a>(record: &'a Record, removed: bool) -> Result<Pr
     let payload = serde_json::to_string(&record.data)?;
     let (title, character, category, rating, search) = fields(record, &payload);
     let search = if removed { String::new() } else { search };
-    let encoded_blob = codec::encode_record_fast(record)?;
+    let encoded_blob = codec::encode_record_with_payload(record, &payload)?;
     Ok(PreparedRecord {
         record,
         removed,
@@ -99,8 +99,27 @@ pub(super) fn prepare_record<'a>(record: &'a Record, removed: bool) -> Result<Pr
     })
 }
 
-pub(super) fn put_prepared(connection: &Connection, item: &PreparedRecord<'_>) -> Result<()> {
-    connection.prepare_cached("INSERT INTO content_records(kind,id,revision,sort_order,created_at,updated_at,payload,title,character_id,category,rating,search_text,deleted) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13) ON CONFLICT(kind,id) DO UPDATE SET revision=excluded.revision,sort_order=excluded.sort_order,created_at=excluded.created_at,updated_at=excluded.updated_at,payload=excluded.payload,title=excluded.title,character_id=excluded.character_id,category=excluded.category,rating=excluded.rating,search_text=excluded.search_text,deleted=excluded.deleted")?.execute(params![item.record.kind,item.record.id,item.record.revision,item.record.sort_order,item.record.created_at,item.record.updated_at,item.payload,item.title,item.character,item.category,item.rating,item.search,item.removed])?;
+pub(super) const UPSERT_RECORD_SQL: &str = "INSERT INTO content_records(kind,id,revision,sort_order,created_at,updated_at,payload,title,character_id,category,rating,search_text,deleted) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13) ON CONFLICT(kind,id) DO UPDATE SET revision=excluded.revision,sort_order=excluded.sort_order,created_at=excluded.created_at,updated_at=excluded.updated_at,payload=excluded.payload,title=excluded.title,character_id=excluded.character_id,category=excluded.category,rating=excluded.rating,search_text=excluded.search_text,deleted=excluded.deleted";
+
+pub(super) fn put_prepared_with(
+    statement: &mut rusqlite::CachedStatement<'_>,
+    item: &PreparedRecord<'_>,
+) -> Result<()> {
+    statement.execute(params![
+        item.record.kind,
+        item.record.id,
+        item.record.revision,
+        item.record.sort_order,
+        item.record.created_at,
+        item.record.updated_at,
+        item.payload,
+        item.title,
+        item.character,
+        item.category,
+        item.rating,
+        item.search,
+        item.removed
+    ])?;
     Ok(())
 }
 
@@ -109,7 +128,7 @@ pub(super) fn put(connection: &Connection, record: &Record, removed: bool) -> Re
     let (title, character, category, rating, search) = fields(record, &payload);
     // Retired rows are excluded by all active queries (`deleted=0`), so keep search_text empty.
     let search = if removed { "" } else { search.as_str() };
-    connection.prepare_cached("INSERT INTO content_records(kind,id,revision,sort_order,created_at,updated_at,payload,title,character_id,category,rating,search_text,deleted) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13) ON CONFLICT(kind,id) DO UPDATE SET revision=excluded.revision,sort_order=excluded.sort_order,created_at=excluded.created_at,updated_at=excluded.updated_at,payload=excluded.payload,title=excluded.title,character_id=excluded.character_id,category=excluded.category,rating=excluded.rating,search_text=excluded.search_text,deleted=excluded.deleted")?.execute(params![record.kind,record.id,record.revision,record.sort_order,record.created_at,record.updated_at,payload,title,character,category,rating,search,removed])?;
+    connection.prepare_cached(UPSERT_RECORD_SQL)?.execute(params![record.kind,record.id,record.revision,record.sort_order,record.created_at,record.updated_at,payload,title,character,category,rating,search,removed])?;
     Ok(())
 }
 pub(super) fn history(

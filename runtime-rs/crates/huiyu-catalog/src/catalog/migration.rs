@@ -198,7 +198,7 @@ impl Catalog {
         Ok(())
     }
 
-    pub(super) fn initialize(&mut self) -> Result<()> {
+    pub(super) fn initialize(&mut self, build_fts: bool) -> Result<()> {
         use rayon::prelude::*;
         let snapshot = self.options.source.join("data/catalog");
         let has_snapshot = huiyu_core::config::has_catalog_snapshot(&snapshot);
@@ -266,54 +266,75 @@ impl Catalog {
                 Vec::new()
             };
 
-        let transaction = self
+        // Temporarily expand the SQLite page cache and use NORMAL sync while
+        // seeding a brand-new uninitialized database (before `schema='1'` and
+        // `identity.json` exist), then restore FULL durability right after commit.
+        let _ = self
             .connection
-            .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
-        if transaction.query_row(
-            "SELECT count(*) FROM catalog_meta WHERE key='schema'",
-            [],
-            |r| r.get::<_, i64>(0),
-        )? > 0
-        {
-            return Ok(());
-        }
-        let batch = "migration";
-        let at = now();
-        {
-            let mut history_stmt = transaction.prepare_cached(
-                "INSERT INTO content_history(batch,kind,id,revision,at,record,deleted) VALUES(?1,?2,?3,?4,?5,?6,?7)",
-            )?;
-            let mut seed_stmt = transaction.prepare_cached(
-                "INSERT INTO content_seed(kind,id,record,deleted) VALUES(?1,?2,?3,?4)",
-            )?;
-            for item in &prepared_records {
-                write::put_prepared(&transaction, item)?;
-                history_stmt.execute(params![
-                    batch,
-                    item.record.kind,
-                    item.record.id,
-                    item.record.revision,
-                    &at,
-                    &item.encoded_blob,
-                    item.removed
-                ])?;
-                if same_as_records {
-                    seed_stmt.execute(params![
+            .execute_batch("PRAGMA synchronous=NORMAL; PRAGMA cache_size=-65536;");
+        let init_result = (|| -> Result<()> {
+            let transaction = self
+                .connection
+                .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+            if transaction.query_row(
+                "SELECT count(*) FROM catalog_meta WHERE key='schema'",
+                [],
+                |r| r.get::<_, i64>(0),
+            )? > 0
+            {
+                return Ok(());
+            }
+            let batch = "migration";
+            let at = now();
+            {
+                let mut record_stmt = transaction.prepare_cached(write::UPSERT_RECORD_SQL)?;
+                let mut history_stmt = transaction.prepare_cached(
+                    "INSERT INTO content_history(batch,kind,id,revision,at,record,deleted) VALUES(?1,?2,?3,?4,?5,?6,?7)",
+                )?;
+                let mut seed_stmt = transaction.prepare_cached(
+                    "INSERT INTO content_seed(kind,id,record,deleted) VALUES(?1,?2,?3,?4)",
+                )?;
+                for item in &prepared_records {
+                    write::put_prepared_with(&mut record_stmt, item)?;
+                    history_stmt.execute(params![
+                        batch,
                         item.record.kind,
                         item.record.id,
+                        item.record.revision,
+                        &at,
                         &item.encoded_blob,
                         item.removed
                     ])?;
+                    if same_as_records {
+                        seed_stmt.execute(params![
+                            item.record.kind,
+                            item.record.id,
+                            &item.encoded_blob,
+                            item.removed
+                        ])?;
+                    }
+                }
+                for (record, removed, encoded) in &prepared_separate_seeds {
+                    seed_stmt.execute(params![record.kind, record.id, encoded, removed])?;
                 }
             }
-            for (record, removed, encoded) in &prepared_separate_seeds {
-                seed_stmt.execute(params![record.kind, record.id, encoded, removed])?;
+            // Build base and derived B-tree indexes bottom-up in this same atomic
+            // transaction after all rows are loaded. Server cold-start can defer
+            // the ~3s FTS5 trigram rebuild to a background task after `ready`.
+            transaction.execute_batch(BASE_INDEXES_SQL)?;
+            indexes::create_btree_in_transaction(&transaction)?;
+            if build_fts {
+                indexes::create_fts_in_transaction(&transaction)?;
             }
-        }
-        transaction.execute("INSERT INTO catalog_meta(key,value) VALUES('schema','1'),('seedPolicy','2'),('version','1'),('importedAt',?1)",[at])?;
-        // Initial import preserves legacy content exactly. Editing subsequently
-        // validates the affected relationships; no normalizer rewrites the seed.
-        transaction.commit()?;
-        Ok(())
+            transaction.execute("INSERT INTO catalog_meta(key,value) VALUES('schema','1'),('seedPolicy','2'),('version','1'),('importedAt',?1)",[at])?;
+            // Initial import preserves legacy content exactly. Editing subsequently
+            // validates the affected relationships; no normalizer rewrites the seed.
+            transaction.commit()?;
+            Ok(())
+        })();
+        let _ = self
+            .connection
+            .execute_batch("PRAGMA synchronous=FULL; PRAGMA cache_size=-16384;");
+        init_result
     }
 }

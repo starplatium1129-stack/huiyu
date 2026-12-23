@@ -8,7 +8,7 @@ use std::{
     sync::{Arc, Mutex, OnceLock},
 };
 
-const MAX_BYTES: usize = 16 * 1024 * 1024;
+const MAX_BYTES: usize = 48 * 1024 * 1024;
 type Identity = (crate::file_identity::Identity, Vec<i64>);
 type Observation = (uuid::Uuid, i64);
 
@@ -92,6 +92,7 @@ enum Read {
     Hit(Projection),
     Wait,
     Unprojected,
+    ReadyGzip(Identity, Bytes),
     Encode(Identity, Bytes, bool),
 }
 
@@ -146,6 +147,13 @@ impl ProjectionCache {
                     return Ok(Read::Wait);
                 }
                 let stamp = projection_snapshot::identity(&identity.0, &identity.1);
+                if accepts_gzip
+                    && let Some(gz_bytes) =
+                        projection_snapshot::read(&options.database, &format!("{name}.gz"), &stamp)
+                {
+                    transaction.commit()?;
+                    return Ok(Read::ReadyGzip(identity, gz_bytes));
+                }
                 if let Some(bytes) = projection_snapshot::read(&options.database, name, &stamp) {
                     transaction.commit()?;
                     return Ok(Read::Encode(identity, bytes, false));
@@ -156,29 +164,44 @@ impl ProjectionCache {
                 transaction.commit()?;
                 Ok(Read::Encode(identity, Bytes::from(raw), true))
             })?;
-            let (identity, bytes, persist) = match read {
+            let (identity, body, gzip, vary) = match read {
                 Read::Hit(projection) => return Ok(Some(projection)),
                 Read::Unprojected => return Ok(None),
                 Read::Wait => {
                     guard = Some(flight.lock().unwrap());
                     continue;
                 }
-                Read::Encode(identity, bytes, persist) => (identity, bytes, persist),
-            };
-            // Compress after returning the connection to readers.
-            if persist {
-                let stamp = projection_snapshot::identity(&identity.0, &identity.1);
-                let _ = projection_snapshot::write(&options.database, name, &stamp, &bytes);
-            }
-            let vary = bytes.len() >= 32 * 1024;
-            let packed = if accepts_gzip && vary {
-                let mut encoder =
-                    flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
-                encoder.write_all(&bytes)?;
-                let packed = encoder.finish()?;
-                (packed.len() < bytes.len()).then(|| Bytes::from(packed))
-            } else {
-                None
+                Read::ReadyGzip(identity, gz_bytes) => (identity, gz_bytes, true, true),
+                Read::Encode(identity, bytes, persist) => {
+                    // Compress after returning the connection to readers.
+                    let stamp = projection_snapshot::identity(&identity.0, &identity.1);
+                    if persist {
+                        let _ = projection_snapshot::write(&options.database, name, &stamp, &bytes);
+                    }
+                    let vary = bytes.len() >= 32 * 1024;
+                    let packed = if accepts_gzip && vary {
+                        let mut encoder =
+                            flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::fast());
+                        encoder.write_all(&bytes)?;
+                        let packed = encoder.finish()?;
+                        if packed.len() < bytes.len() {
+                            let gz_bytes = Bytes::from(packed);
+                            let _ = projection_snapshot::write(
+                                &options.database,
+                                &format!("{name}.gz"),
+                                &stamp,
+                                &gz_bytes,
+                            );
+                            Some(gz_bytes)
+                        } else {
+                            None
+                        }
+                    } else {
+                        None
+                    };
+                    let gzip = packed.is_some();
+                    (identity, packed.unwrap_or(bytes), gzip, vary)
+                }
             };
             // The same authority key already governs byte-cache validity. Bind
             // validators to this encoder lifetime as well, so a changed binary
@@ -191,8 +214,8 @@ impl ProjectionCache {
             );
             let projection = Projection {
                 tag: hex::encode(Sha256::digest(stamp.as_bytes())),
-                gzip: packed.is_some(),
-                bytes: packed.unwrap_or(bytes),
+                gzip,
+                bytes: body,
                 vary,
             };
             self.encoded

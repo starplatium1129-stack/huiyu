@@ -1,13 +1,68 @@
 use super::*;
 use huiyu_core::search_semantics::TermGroup;
+use rayon::prelude::*;
 use std::{
     collections::HashMap,
+    hash::{BuildHasher, Hasher},
     io::{self, Write},
     sync::{Arc, Mutex},
 };
 
 const MAX_BYTES: usize = 1024 * 1024;
-const MAX_SEARCH_BYTES: usize = 32 * 1024 * 1024;
+const MAX_SEARCH_BYTES: usize = 96 * 1024 * 1024;
+
+#[derive(Default, Clone, Copy)]
+struct FxBuildHasher;
+
+struct FxHasher(u64);
+
+impl BuildHasher for FxBuildHasher {
+    type Hasher = FxHasher;
+    #[inline]
+    fn build_hasher(&self) -> Self::Hasher {
+        FxHasher(0)
+    }
+}
+
+impl Hasher for FxHasher {
+    #[inline]
+    fn write(&mut self, bytes: &[u8]) {
+        for &b in bytes {
+            self.0 = (self.0.rotate_left(5) ^ (b as u64)).wrapping_mul(0x517cc1b727220a95);
+        }
+    }
+    #[inline]
+    fn write_u32(&mut self, i: u32) {
+        self.0 = (self.0.rotate_left(5) ^ (i as u64)).wrapping_mul(0x517cc1b727220a95);
+    }
+    #[inline]
+    fn write_u64(&mut self, i: u64) {
+        self.0 = (self.0.rotate_left(5) ^ i).wrapping_mul(0x517cc1b727220a95);
+    }
+    #[inline]
+    fn finish(&self) -> u64 {
+        self.0
+    }
+}
+
+type FxMap<K, V> = HashMap<K, V, FxBuildHasher>;
+
+#[inline]
+fn ascii_word_code(b: u8) -> Option<u32> {
+    match b {
+        b'a'..=b'z' => Some((b - b'a') as u32),
+        b'0'..=b'9' => Some((b - b'0' + 26) as u32),
+        b'_' => Some(36),
+        _ => None,
+    }
+}
+
+const ASCII_TRIGRAM_SLOTS: usize = 37 * 37 * 37; // 50,653 exact slots
+
+#[inline]
+fn trigram_slot(a: u32, b: u32, c: u32) -> u32 {
+    (a * 37 + b) * 37 + c
+}
 
 pub(super) struct SearchDoc {
     pub(super) rowid: i64,
@@ -20,13 +75,15 @@ pub(super) struct SearchDoc {
     pub(super) rating: Box<str>,
 }
 
-/// Bounded in-memory 2-gram + CJK inverted index per catalog kind/generation.
-/// Covers 1–2 char CJK terms that SQLite's trigram FTS cannot narrow, and
-/// scores semantic relevance directly in RAM without full-table B-tree scans.
+/// Bounded in-memory 2-gram + CJK + ASCII-word-trigram inverted index per
+/// catalog kind/generation. Covers 1–2 char CJK terms that SQLite's trigram FTS
+/// cannot narrow, narrows ASCII semantic terms in RAM, and scores relevance
+/// directly without full-table B-tree scans.
 pub(super) struct SearchIndex {
     pub(super) docs: Vec<SearchDoc>,
-    bigrams: HashMap<u64, Vec<u32>>,
-    cjk_chars: HashMap<char, Vec<u32>>,
+    bigrams: FxMap<u64, Vec<u32>>,
+    cjk_chars: FxMap<char, Vec<u32>>,
+    ascii_trigrams: Box<[Vec<u32>]>,
     bytes: usize,
 }
 
@@ -52,6 +109,18 @@ fn intersect_sorted(a: &[u32], b: &[u32]) -> Vec<u32> {
     out
 }
 
+fn intersect_posting_lists(mut lists: Vec<&[u32]>) -> Vec<u32> {
+    lists.sort_unstable_by_key(|list| list.len());
+    let mut acc = lists[0].to_vec();
+    for list in &lists[1..] {
+        acc = intersect_sorted(&acc, list);
+        if acc.is_empty() {
+            break;
+        }
+    }
+    acc
+}
+
 impl SearchIndex {
     pub(super) fn build(
         connection: &Connection,
@@ -63,19 +132,16 @@ impl SearchIndex {
              FROM content_records WHERE kind IN (?1,?2) AND deleted=0",
         )?;
         let mut rows = stmt.query([first_kind, second_kind])?;
-        let mut docs = Vec::new();
-        let mut bigrams: HashMap<u64, Vec<u32>> = HashMap::new();
-        let mut cjk_chars: HashMap<char, Vec<u32>> = HashMap::new();
+        let mut raw_rows = Vec::new();
         let mut bytes = 0usize;
         while let Some(row) = rows.next()? {
-            let idx = match u32::try_from(docs.len()) {
-                Ok(idx) => idx,
-                Err(_) => return Ok(None),
-            };
+            if raw_rows.len() > u32::MAX as usize {
+                return Ok(None);
+            }
             let rowid: i64 = row.get(0)?;
             let sort_order: i64 = row.get(1)?;
             let id: Box<str> = text_column(row, 2)?.into();
-            let title_lower: Box<str> = text_column(row, 3)?.to_lowercase().into();
+            let title: String = text_column(row, 3)?.to_owned();
             let character_id: Box<str> = text_column(row, 4)?.into();
             let category: Box<str> = text_column(row, 5)?.into();
             let rating: Box<str> = text_column(row, 6)?.into();
@@ -83,57 +149,166 @@ impl SearchIndex {
             bytes = bytes.saturating_add(
                 std::mem::size_of::<SearchDoc>()
                     + id.len()
-                    + title_lower.len()
+                    + title.len()
                     + character_id.len()
                     + category.len()
                     + rating.len()
                     + search_text.len(),
             );
-            let mut prev: Option<char> = None;
-            for ch in search_text.chars() {
-                if !ch.is_ascii() {
-                    let entry = cjk_chars.entry(ch).or_insert_with(|| {
-                        bytes = bytes.saturating_add(48);
-                        Vec::new()
-                    });
-                    if entry.last() != Some(&idx) {
-                        entry.push(idx);
-                        bytes = bytes.saturating_add(4);
-                    }
-                }
-                if let Some(p) = prev
-                    && (!p.is_ascii() || !ch.is_ascii())
-                {
-                    let key = bigram_key(p, ch);
-                    let entry = bigrams.entry(key).or_insert_with(|| {
-                        bytes = bytes.saturating_add(48);
-                        Vec::new()
-                    });
-                    if entry.last() != Some(&idx) {
-                        entry.push(idx);
-                        bytes = bytes.saturating_add(4);
-                    }
-                }
-                prev = Some(ch);
-            }
-            docs.push(SearchDoc {
-                rowid,
-                sort_order,
-                id,
-                title_lower,
-                search_text,
-                character_id,
-                category,
-                rating,
-            });
             if bytes > MAX_SEARCH_BYTES {
                 return Ok(None);
             }
+            raw_rows.push((rowid, sort_order, id, title, character_id, category, rating, search_text));
         }
+
+        // Extract per-document unique n-grams in parallel. ASCII word trigrams
+        // use an exact 37^3 (50,653) epoch table per worker for O(1) dedup with zero sorting.
+        let extracted: Vec<(SearchDoc, Vec<char>, Vec<u64>, Vec<u32>)> = raw_rows
+            .into_par_iter()
+            .map_init(
+                || (vec![0u32; ASCII_TRIGRAM_SLOTS], 0u32),
+                |(seen_tri, epoch), (rowid, sort_order, id, title, character_id, category, rating, search_text)| {
+                    *epoch = epoch.wrapping_add(1);
+                    if *epoch == 0 {
+                        seen_tri.fill(0);
+                        *epoch = 1;
+                    }
+                    let mark = *epoch;
+                    let title_lower: Box<str> = title.to_lowercase().into();
+                    let mut doc_cjk = Vec::new();
+                    let mut doc_bi = Vec::new();
+                    let mut doc_tri = Vec::new();
+                    let mut prev: Option<char> = None;
+                    for ch in search_text.chars() {
+                        if !ch.is_ascii() {
+                            doc_cjk.push(ch);
+                        }
+                        if let Some(p) = prev
+                            && (!p.is_ascii() || !ch.is_ascii())
+                        {
+                            doc_bi.push(bigram_key(p, ch));
+                        }
+                        prev = Some(ch);
+                    }
+                    let mut c0 = 0u32;
+                    let mut c1 = 0u32;
+                    let mut run = 0u8;
+                    for &b in search_text.as_bytes() {
+                        if let Some(code) = ascii_word_code(b) {
+                            if run >= 2 {
+                                let slot = trigram_slot(c0, c1, code);
+                                let cell = &mut seen_tri[slot as usize];
+                                if *cell != mark {
+                                    *cell = mark;
+                                    doc_tri.push(slot);
+                                }
+                                c0 = c1;
+                                c1 = code;
+                            } else if run == 1 {
+                                c1 = code;
+                                run = 2;
+                            } else {
+                                c0 = code;
+                                run = 1;
+                            }
+                        } else {
+                            run = 0;
+                        }
+                    }
+                    doc_cjk.sort_unstable();
+                    doc_cjk.dedup();
+                    doc_bi.sort_unstable();
+                    doc_bi.dedup();
+                    (
+                        SearchDoc {
+                            rowid,
+                            sort_order,
+                            id,
+                            title_lower,
+                            search_text,
+                            character_id,
+                            category,
+                            rating,
+                        },
+                        doc_cjk,
+                        doc_bi,
+                        doc_tri,
+                    )
+                },
+            )
+            .collect();
+
+        let doc_count = extracted.len();
+        // Build the 3 independent inverted tables concurrently in doc-id order.
+        let ((cjk_chars, cjk_bytes), ((bigrams, bi_bytes), (ascii_trigrams, tri_bytes))) =
+            rayon::join(
+                || {
+                    let mut map: FxMap<char, Vec<u32>> =
+                        HashMap::with_capacity_and_hasher(2048, FxBuildHasher);
+                    let mut b = 0usize;
+                    for (idx, (_, doc_cjk, _, _)) in extracted.iter().enumerate() {
+                        let doc_id = idx as u32;
+                        for &ch in doc_cjk {
+                            let entry = map.entry(ch).or_insert_with(|| {
+                                b = b.saturating_add(48);
+                                Vec::new()
+                            });
+                            entry.push(doc_id);
+                            b = b.saturating_add(4);
+                        }
+                    }
+                    (map, b)
+                },
+                || {
+                    rayon::join(
+                        || {
+                            let mut map: FxMap<u64, Vec<u32>> = HashMap::with_capacity_and_hasher(
+                                doc_count.min(32768),
+                                FxBuildHasher,
+                            );
+                            let mut b = 0usize;
+                            for (idx, (_, _, doc_bi, _)) in extracted.iter().enumerate() {
+                                let doc_id = idx as u32;
+                                for &key in doc_bi {
+                                    let entry = map.entry(key).or_insert_with(|| {
+                                        b = b.saturating_add(48);
+                                        Vec::new()
+                                    });
+                                    entry.push(doc_id);
+                                    b = b.saturating_add(4);
+                                }
+                            }
+                            (map, b)
+                        },
+                        || {
+                            let mut table = vec![Vec::<u32>::new(); ASCII_TRIGRAM_SLOTS];
+                            let mut b = ASCII_TRIGRAM_SLOTS * std::mem::size_of::<Vec<u32>>();
+                            for (idx, (_, _, _, doc_tri)) in extracted.iter().enumerate() {
+                                let doc_id = idx as u32;
+                                for &slot in doc_tri {
+                                    table[slot as usize].push(doc_id);
+                                    b = b.saturating_add(4);
+                                }
+                            }
+                            (table.into_boxed_slice(), b)
+                        },
+                    )
+                },
+            );
+
+        bytes = bytes
+            .saturating_add(cjk_bytes)
+            .saturating_add(bi_bytes)
+            .saturating_add(tri_bytes);
+        if bytes > MAX_SEARCH_BYTES {
+            return Ok(None);
+        }
+        let docs: Vec<SearchDoc> = extracted.into_iter().map(|(doc, _, _, _)| doc).collect();
         Ok(Some(Self {
             docs,
             bigrams,
             cjk_chars,
+            ascii_trigrams,
             bytes,
         }))
     }
@@ -150,13 +325,59 @@ impl SearchIndex {
                 }
             }
             len => {
-                // Only non-ASCII bigrams are indexed; pure-ASCII variants scan
-                // the compact in-RAM doc vector directly (much faster than SQLite).
                 let non_ascii_positions: Vec<usize> = (0..len - 1)
                     .filter(|&pos| !chars[pos].is_ascii() || !chars[pos + 1].is_ascii())
                     .collect();
                 if non_ascii_positions.is_empty() {
-                    return None;
+                    // Pure ASCII variant: use exact 37^3 word-byte trigram slots when present.
+                    let raw = variant.as_bytes();
+                    if raw.len() < 3 {
+                        return None;
+                    }
+                    let mut tri_slots = Vec::new();
+                    let mut c0 = 0u32;
+                    let mut c1 = 0u32;
+                    let mut run = 0u8;
+                    for &b in raw {
+                        if let Some(code) = ascii_word_code(b) {
+                            if run >= 2 {
+                                tri_slots.push(trigram_slot(c0, c1, code));
+                                c0 = c1;
+                                c1 = code;
+                            } else if run == 1 {
+                                c1 = code;
+                                run = 2;
+                            } else {
+                                c0 = code;
+                                run = 1;
+                            }
+                        } else {
+                            run = 0;
+                        }
+                    }
+                    if tri_slots.is_empty() {
+                        return None;
+                    }
+                    let sampled: Vec<u32> = if tri_slots.len() <= 4 {
+                        tri_slots
+                    } else {
+                        let last = tri_slots.len() - 1;
+                        vec![
+                            tri_slots[0],
+                            tri_slots[last / 3],
+                            tri_slots[(2 * last) / 3],
+                            tri_slots[last],
+                        ]
+                    };
+                    let mut lists: Vec<&[u32]> = Vec::with_capacity(sampled.len());
+                    for slot in sampled {
+                        let list = &self.ascii_trigrams[slot as usize];
+                        if list.is_empty() {
+                            return Some(Vec::new());
+                        }
+                        lists.push(list.as_slice());
+                    }
+                    return Some(intersect_posting_lists(lists));
                 }
                 let positions: Vec<usize> = if non_ascii_positions.len() <= 4 {
                     non_ascii_positions
@@ -177,15 +398,7 @@ impl SearchIndex {
                         _ => return Some(Vec::new()),
                     }
                 }
-                lists.sort_unstable_by_key(|list| list.len());
-                let mut acc = lists[0].to_vec();
-                for list in &lists[1..] {
-                    acc = intersect_sorted(&acc, list);
-                    if acc.is_empty() {
-                        break;
-                    }
-                }
-                Some(acc)
+                Some(intersect_posting_lists(lists))
             }
         }
     }
@@ -320,13 +533,36 @@ pub(super) struct Generation {
     stamps: Vec<i64>,
 }
 
-#[derive(Default)]
+impl Generation {
+    /// Derives a single-kind generation from a multi-kind ("media") generation
+    /// so `media` queries share cached `scene` and `blueprint` search indexes.
+    pub(super) fn for_slot(&self, index: usize) -> Self {
+        Self {
+            database: self.database.clone(),
+            file: self.file.clone(),
+            stamps: vec![self.stamps[index]],
+        }
+    }
+}
+
 struct Entries {
     generations: HashMap<String, Generation>,
     kinds: HashMap<String, (Facets, usize)>,
     bytes: usize,
-    search_indexes: HashMap<String, (Option<Arc<SearchIndex>>, usize)>,
+    search_indexes: lru::LruCache<String, (Generation, Option<Arc<SearchIndex>>, usize)>,
     search_bytes: usize,
+}
+
+impl Default for Entries {
+    fn default() -> Self {
+        Self {
+            generations: HashMap::new(),
+            kinds: HashMap::new(),
+            bytes: 0,
+            search_indexes: lru::LruCache::unbounded(),
+            search_bytes: 0,
+        }
+    }
 }
 
 /// Owned by AppState, not the per-request connection. Six independently versioned
@@ -362,7 +598,7 @@ impl FacetCache {
             if let Some((_, bytes)) = entries.kinds.remove(kind) {
                 entries.bytes -= bytes;
             }
-            if let Some((_, bytes)) = entries.search_indexes.remove(kind) {
+            if let Some((_, _, bytes)) = entries.search_indexes.pop(kind) {
                 entries.search_bytes -= bytes;
             }
             entries.generations.insert(kind.into(), generation.clone());
@@ -380,14 +616,18 @@ impl FacetCache {
         generation: &Generation,
         kind: &str,
     ) -> Option<Option<Arc<SearchIndex>>> {
-        let entries = self.0.lock().unwrap();
-        if entries.generations.get(kind) != Some(generation) {
+        let mut entries = self.0.lock().unwrap();
+        let matches = entries
+            .search_indexes
+            .peek(kind)
+            .is_some_and(|(stored, _, _)| stored == generation);
+        if !matches {
             return None;
         }
         entries
             .search_indexes
             .get(kind)
-            .map(|(index, _)| index.clone())
+            .map(|(_, index, _)| index.clone())
     }
 
     pub(super) fn publish_search_index(
@@ -401,17 +641,24 @@ impl FacetCache {
             return;
         }
         let mut entries = self.0.lock().unwrap();
-        if entries.generations.get(kind) != Some(generation)
-            || entries.search_indexes.contains_key(kind)
+        if let Some((stored, _, _)) = entries.search_indexes.peek(kind)
+            && stored == generation
         {
             return;
         }
-        if entries.search_bytes + bytes > MAX_SEARCH_BYTES {
-            entries.search_indexes.clear();
-            entries.search_bytes = 0;
+        if let Some((_, _, old_bytes)) = entries.search_indexes.pop(kind) {
+            entries.search_bytes -= old_bytes;
+        }
+        while entries.search_bytes + bytes > MAX_SEARCH_BYTES {
+            let Some((_, (_, _, evicted))) = entries.search_indexes.pop_lru() else {
+                break;
+            };
+            entries.search_bytes -= evicted;
         }
         entries.search_bytes += bytes;
-        entries.search_indexes.insert(kind.to_owned(), (index, bytes));
+        entries
+            .search_indexes
+            .put(kind.to_owned(), (generation.clone(), index, bytes));
     }
 
     pub(super) fn publish(

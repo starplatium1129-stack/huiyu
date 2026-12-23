@@ -1,4 +1,63 @@
 use super::*;
+use rayon::prelude::*;
+
+fn parse_json_rows_parallel(raw: Vec<String>) -> Result<Vec<Value>> {
+    raw.into_par_iter()
+        .map(|s| serde_json::from_str::<Value>(&s).map_err(ApiError::from))
+        .collect()
+}
+
+#[derive(Deserialize)]
+struct DirectoryRecordPayload<'a> {
+    #[serde(borrow)]
+    popular: Option<DirectoryPopular<'a>>,
+    #[serde(borrow)]
+    profile: Option<DirectoryProfile<'a>>,
+}
+
+#[derive(Deserialize)]
+struct DirectoryPopular<'a> {
+    #[serde(borrow)]
+    id: Option<&'a serde_json::value::RawValue>,
+    #[serde(rename = "displayName", borrow)]
+    display_name: Option<&'a serde_json::value::RawValue>,
+    #[serde(rename = "originalName", borrow)]
+    original_name: Option<&'a serde_json::value::RawValue>,
+    #[serde(borrow)]
+    franchise: Option<&'a serde_json::value::RawValue>,
+    #[serde(borrow)]
+    aliases: Option<&'a serde_json::value::RawValue>,
+    #[serde(rename = "characterTokens", borrow)]
+    character_tokens: Option<&'a serde_json::value::RawValue>,
+}
+
+#[derive(Deserialize)]
+struct DirectoryProfile<'a> {
+    #[serde(borrow)]
+    portrait: Option<DirectoryPortrait<'a>>,
+}
+
+#[derive(Deserialize)]
+struct DirectoryPortrait<'a> {
+    #[serde(borrow)]
+    image: Option<std::borrow::Cow<'a, str>>,
+}
+
+#[derive(Serialize)]
+struct DirectoryOutput<'a> {
+    id: Option<&'a serde_json::value::RawValue>,
+    #[serde(rename = "displayName")]
+    display_name: Option<&'a serde_json::value::RawValue>,
+    #[serde(rename = "originalName")]
+    original_name: Option<&'a serde_json::value::RawValue>,
+    franchise: Option<&'a serde_json::value::RawValue>,
+    aliases: Option<&'a serde_json::value::RawValue>,
+    #[serde(rename = "characterTokens")]
+    character_tokens: Option<&'a serde_json::value::RawValue>,
+    #[serde(rename = "portraitPending")]
+    portrait_pending: bool,
+}
+
 fn join_json_array(
     statement: &mut rusqlite::CachedStatement<'_>,
     params: impl rusqlite::Params,
@@ -232,16 +291,49 @@ impl Catalog {
         }
         if name == "popular-directory.json" {
             let mut statement = self.connection.prepare_cached(
-                "SELECT json_object(
-                    'id', payload->>'$.popular.id', 'displayName', payload->>'$.popular.displayName',
-                    'originalName', payload->>'$.popular.originalName', 'franchise', payload->>'$.popular.franchise',
-                    'aliases', payload->'$.popular.aliases', 'characterTokens', payload->'$.popular.characterTokens',
-                    'portraitPending', json(CASE WHEN payload->>'$.profile.portrait.image'='../assets/characters/portrait-pending.svg'
-                        THEN 'true' ELSE 'false' END))
-                 FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.popular')='object'
+                "SELECT payload FROM content_records
+                 WHERE kind='character' AND deleted=0
                  ORDER BY sort_order,id",
             )?;
-            return Ok(Some(join_json_array(&mut statement, [], b"[", b"]")?));
+            let raw_payloads: Vec<String> = statement
+                .query_map([], |row| row.get::<_, String>(0))?
+                .collect::<rusqlite::Result<Vec<_>>>()?;
+            let encoded_items: Vec<Option<Vec<u8>>> = raw_payloads
+                .par_iter()
+                .map(|raw| -> Result<Option<Vec<u8>>> {
+                    let parsed: DirectoryRecordPayload<'_> = serde_json::from_str(raw)?;
+                    let Some(pop) = parsed.popular else {
+                        return Ok(None);
+                    };
+                    let portrait_pending = parsed
+                        .profile
+                        .and_then(|p| p.portrait)
+                        .and_then(|p| p.image)
+                        .is_some_and(|img| img == "../assets/characters/portrait-pending.svg");
+                    let out = DirectoryOutput {
+                        id: pop.id,
+                        display_name: pop.display_name,
+                        original_name: pop.original_name,
+                        franchise: pop.franchise,
+                        aliases: pop.aliases,
+                        character_tokens: pop.character_tokens,
+                        portrait_pending,
+                    };
+                    Ok(Some(serde_json::to_vec(&out)?))
+                })
+                .collect::<Result<Vec<_>>>()?;
+            let mut out = Vec::with_capacity(encoded_items.len().saturating_mul(256) + 2);
+            out.push(b'[');
+            let mut first = true;
+            for item in encoded_items.into_iter().flatten() {
+                if !first {
+                    out.push(b',');
+                }
+                first = false;
+                out.extend_from_slice(&item);
+            }
+            out.push(b']');
+            return Ok(Some(out));
         }
         if name == "characters.json" {
             let mut statement = self.connection.prepare_cached(
@@ -498,56 +590,77 @@ impl Catalog {
                  WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile') IS NOT NULL
                  ORDER BY sort_order,id",
             )?;
-            let profiles = statement
-                .query_map([], |row| json_column(row, 0))?
+            let raw = statement
+                .query_map([], |row| row.get::<_, String>(0))?
                 .collect::<rusqlite::Result<Vec<_>>>()?;
-            return Ok(Some(Value::Array(profiles)));
+            return Ok(Some(Value::Array(parse_json_rows_parallel(raw)?)));
         }
         if name == "popular-characters.json" {
+            let raw_outfits: Vec<(String, String)> = {
+                let mut statement = self.connection.prepare_cached(
+                    "SELECT payload->>'$.characterId', payload->'$.outfit' FROM content_records
+                     WHERE kind='outfit' AND deleted=0 ORDER BY sort_order,id",
+                )?;
+                statement
+                    .query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?)))?
+                    .collect::<rusqlite::Result<Vec<_>>>()?
+            };
+            let parsed_outfits: Vec<(String, Value)> = raw_outfits
+                .into_par_iter()
+                .map(|(char_id, raw)| -> Result<(String, Value)> {
+                    Ok((char_id, serde_json::from_str(&raw)?))
+                })
+                .collect::<Result<Vec<_>>>()?;
             let mut outfits = std::collections::HashMap::<String, Vec<Value>>::new();
-            let mut statement = self.connection.prepare_cached(
-                "SELECT payload->>'$.characterId', payload->'$.outfit' FROM content_records
-                 WHERE kind='outfit' AND deleted=0 ORDER BY sort_order,id",
-            )?;
-            let mut rows = statement.query([])?;
-            while let Some(row) = rows.next()? {
-                let char_id: String = row.get(0)?;
-                outfits
-                    .entry(char_id)
-                    .or_default()
-                    .push(json_column(row, 1)?);
+            for (char_id, outfit) in parsed_outfits {
+                outfits.entry(char_id).or_default().push(outfit);
             }
-            let mut statement = self.connection.prepare_cached(
-                "SELECT id, payload->'$.popular',
-                    CASE WHEN payload->>'$.profile.portrait.image'='../assets/characters/portrait-pending.svg'
-                        THEN 1 ELSE 0 END
-                 FROM content_records
-                 WHERE kind='character' AND deleted=0 AND json_type(payload,'$.popular') IS NOT NULL
-                 ORDER BY sort_order,id",
-            )?;
-            let characters = statement
-                .query_map([], |row| {
-                    let id: String = row.get(0)?;
-                    let mut value = json_column(row, 1)?;
-                    let portrait_pending = row.get::<_, i64>(2)? != 0;
+            let raw_chars: Vec<(String, String, bool)> = {
+                let mut statement = self.connection.prepare_cached(
+                    "SELECT id, payload->'$.popular',
+                        CASE WHEN payload->>'$.profile.portrait.image'='../assets/characters/portrait-pending.svg'
+                            THEN 1 ELSE 0 END
+                     FROM content_records
+                     WHERE kind='character' AND deleted=0 AND json_type(payload,'$.popular') IS NOT NULL
+                     ORDER BY sort_order,id",
+                )?;
+                statement
+                    .query_map([], |row| {
+                        Ok((
+                            row.get::<_, String>(0)?,
+                            row.get::<_, String>(1)?,
+                            row.get::<_, i64>(2)? != 0,
+                        ))
+                    })?
+                    .collect::<rusqlite::Result<Vec<_>>>()?
+            };
+            let parsed_chars: Vec<(String, Value, bool)> = raw_chars
+                .into_par_iter()
+                .map(|(id, raw, pending)| -> Result<(String, Value, bool)> {
+                    Ok((id, serde_json::from_str(&raw)?, pending))
+                })
+                .collect::<Result<Vec<_>>>()?;
+            let characters: Vec<Value> = parsed_chars
+                .into_iter()
+                .map(|(id, mut value, portrait_pending)| {
                     value["portraitPending"] = portrait_pending.into();
                     value["outfits"] = outfits.remove(&id).unwrap_or_default().into();
-                    Ok(value)
-                })?
-                .collect::<rusqlite::Result<Vec<_>>>()?;
+                    value
+                })
+                .collect();
             let mut value = json!({"version":1,"characters":null});
             value["characters"] = Value::Array(characters);
             return Ok(Some(value));
         }
         if name == "scene-blueprints.json" {
-            let mut statement = self.connection.prepare(
+            let mut statement = self.connection.prepare_cached(
                 "SELECT payload FROM content_records WHERE kind='blueprint' AND deleted=0 ORDER BY sort_order,id",
             )?;
-            let blueprints = statement
-                .query_map([], |row| json_column(row, 0))?
+            let raw = statement
+                .query_map([], |row| row.get::<_, String>(0))?
                 .collect::<rusqlite::Result<Vec<_>>>()?;
             let mut value = json!({"version":2,"blueprints":null});
-            value["blueprints"] = Value::Array(blueprints);
+            value["blueprints"] = Value::Array(parse_json_rows_parallel(raw)?);
             return Ok(Some(value));
         }
         if [

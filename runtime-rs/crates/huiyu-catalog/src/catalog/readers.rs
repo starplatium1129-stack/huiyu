@@ -157,18 +157,29 @@ impl Reader {
 
 impl OpenReader {
     fn open(options: Options, expected: &Identity, skip_repair: bool) -> Result<Self> {
-        // Retain the one-time migration and identity-marker contract of older
-        // catalogs. The reused serving connection itself is read-only.
-        if !skip_repair {
-            drop(Catalog::open_existing(options.clone())?);
-        }
-        let catalog = Catalog::open_readonly(options)?;
-        if skip_repair && !schema_policy_current(&catalog)? {
-            let options = catalog.options.clone();
-            drop(catalog);
-            drop(Catalog::open_existing(options.clone())?);
-            return Self::open(options, expected, false);
-        }
+        // Fast path: open read-only directly when the authority is already
+        // migrated, WAL-enabled, marker-present, and B-tree indexed. Only fall
+        // back to a read-write repair pass for older or unmigrated databases.
+        let catalog = match Catalog::open_readonly(options.clone()) {
+            Ok(catalog) if read_schema_ready(&catalog)? => catalog,
+            Ok(catalog) if !skip_repair => {
+                let options = catalog.options.clone();
+                drop(catalog);
+                drop(Catalog::open_existing(options.clone())?);
+                return Self::open(options, expected, true);
+            }
+            Ok(catalog) => {
+                let options = catalog.options.clone();
+                drop(catalog);
+                drop(Catalog::open_existing(options.clone())?);
+                Catalog::open_readonly(options)?
+            }
+            Err(_) if !skip_repair => {
+                drop(Catalog::open_existing(options.clone())?);
+                Catalog::open_readonly(options)?
+            }
+            Err(error) => return Err(error),
+        };
         catalog.connection.set_prepared_statement_cache_capacity(64);
         // Keep mmap disabled on Windows so external catalog replacement/restore never hits ERROR_USER_MAPPED_FILE.
         #[cfg(windows)]
@@ -206,6 +217,19 @@ fn pragma(catalog: &Catalog, name: &str) -> Result<i64> {
     Ok(catalog
         .connection
         .pragma_query_value(None, name, |row| row.get(0))?)
+}
+
+fn read_schema_ready(catalog: &Catalog) -> Result<bool> {
+    if !catalog.options.database.with_extension("identity.json").exists() {
+        return Ok(false);
+    }
+    let journal: String = catalog
+        .connection
+        .query_row("PRAGMA journal_mode", [], |row| row.get(0))?;
+    if journal != "wal" {
+        return Ok(false);
+    }
+    Ok(schema_policy_current(catalog)? && indexes::btree_ready(&catalog.connection)?)
 }
 
 fn schema_policy_current(catalog: &Catalog) -> Result<bool> {

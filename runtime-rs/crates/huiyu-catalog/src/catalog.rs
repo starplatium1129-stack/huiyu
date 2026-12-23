@@ -122,6 +122,14 @@ fn row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Record> {
         })?,
     })
 }
+const BASE_INDEXES_SQL: &str = "
+    CREATE INDEX IF NOT EXISTS catalog_browse ON content_records(kind,deleted,character_id,category,rating,sort_order,id);
+    CREATE INDEX IF NOT EXISTS catalog_newest ON content_records(kind,deleted,created_at DESC,sort_order,id);
+    DROP INDEX IF EXISTS catalog_recent;
+    CREATE INDEX IF NOT EXISTS catalog_order ON content_records(kind,deleted,sort_order,id);
+    CREATE INDEX IF NOT EXISTS catalog_character_newest ON content_records(kind,deleted,character_id,created_at DESC,sort_order,id);
+    CREATE INDEX IF NOT EXISTS catalog_character_updated ON content_records(kind,deleted,character_id,updated_at DESC,sort_order,id);";
+
 const COLUMNS: &str = "kind,id,revision,sort_order,created_at,updated_at,payload";
 impl Catalog {
     pub fn open_readonly(options: Options) -> Result<Self> {
@@ -165,6 +173,39 @@ impl Catalog {
     }
 
     pub fn open(options: Options) -> Result<Self> {
+        Self::open_internal(options, true)
+    }
+
+    /// Server startup path: initializes all tables, records, and B-tree indexes
+    /// synchronously, returning whether the optional derived FTS5 table still
+    /// needs a background backfill after the HTTP listener signals ready.
+    pub fn open_for_server(options: Options) -> Result<(Self, bool)> {
+        let store = Self::open_internal(options, false)?;
+        let needs_fts = !indexes::fts_ready(&store.connection)?;
+        Ok((store, needs_fts))
+    }
+
+    /// Builds the derived FTS5 trigram table and triggers on an existing catalog
+    /// without blocking initial server readiness.
+    pub fn ensure_fts_index(options: Options) -> Result<()> {
+        if !options.database.is_file() {
+            return Ok(());
+        }
+        let connection = Connection::open_with_flags(
+            &options.database,
+            OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NO_MUTEX,
+        )?;
+        let store = Self::connected(connection, options)?;
+        if indexes::fts_ready(&store.connection)? {
+            return Ok(());
+        }
+        let _ = store.connection.execute_batch("PRAGMA cache_size=-65536;");
+        let result = indexes::ensure_fts(&store.connection);
+        let _ = store.connection.execute_batch("PRAGMA cache_size=-16384;");
+        result
+    }
+
+    fn open_internal(options: Options, build_fts: bool) -> Result<Self> {
         let marker = options.database.with_extension("identity.json");
         if marker.exists() && !options.database.is_file() {
             return Err(ApiError::new(
@@ -178,7 +219,7 @@ impl Catalog {
         }
         let connection = Connection::open(&options.database)?;
         let mut store = Self::connected(connection, options)?;
-        store.ensure_schema(&marker, !marker.exists())?;
+        store.ensure_schema(&marker, !marker.exists(), build_fts)?;
         Ok(store)
     }
 
@@ -233,7 +274,7 @@ impl Catalog {
         )?;
         let marker = options.database.with_extension("identity.json");
         let mut store = Self::connected(connection, options)?;
-        store.validate_schema(false)?;
+        store.validate_schema(false, true)?;
         let tables: i64 = store.connection.query_row(
             "SELECT count(*) FROM sqlite_schema WHERE type='table' AND name IN ('catalog_meta','content_records','content_seed','content_history')",
             [],
@@ -257,7 +298,7 @@ impl Catalog {
         if !indexed || journal != "wal" || !indexes::ready(&store.connection)? {
             // Old/restored snapshots retain the additive index upgrade contract;
             // current authorities skip all DDL on ordinary reads and cache hits.
-            store.ensure_schema(&marker, false)?;
+            store.ensure_schema(&marker, false, true)?;
         } else {
             store.ensure_marker(&marker)?;
         }
@@ -280,30 +321,40 @@ impl Catalog {
             indexes_ready: std::cell::Cell::new(false),
         })
     }
-    fn ensure_schema(&mut self, marker: &Path, initialize: bool) -> Result<()> {
-        self.connection.execute_batch("PRAGMA journal_mode=WAL;
+    fn ensure_schema(&mut self, marker: &Path, initialize: bool, build_fts: bool) -> Result<()> {
+        // When creating a brand-new database (no marker yet), keep DELETE journal
+        // mode until initial bulk seed finishes so SQLite writes the ~100 MiB DB
+        // directly to the main file instead of writing WAL and checkpointing it twice.
+        if !initialize {
+            self.connection.execute_batch("PRAGMA journal_mode=WAL;")?;
+        }
+        self.connection.execute_batch("
             CREATE TABLE IF NOT EXISTS catalog_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS content_records (
                 kind TEXT NOT NULL,id TEXT NOT NULL,revision INTEGER NOT NULL,sort_order INTEGER NOT NULL,
                 created_at TEXT,updated_at TEXT,payload TEXT NOT NULL CHECK(json_valid(payload)),
                 title TEXT NOT NULL,character_id TEXT NOT NULL,category TEXT NOT NULL,rating TEXT NOT NULL,search_text TEXT NOT NULL,
                 deleted INTEGER NOT NULL DEFAULT 0 CHECK(deleted IN(0,1)),PRIMARY KEY(kind,id));
-            CREATE INDEX IF NOT EXISTS catalog_browse ON content_records(kind,deleted,character_id,category,rating,sort_order,id);
-            CREATE INDEX IF NOT EXISTS catalog_newest ON content_records(kind,deleted,created_at DESC,sort_order,id);
-            DROP INDEX IF EXISTS catalog_recent;
-            CREATE INDEX IF NOT EXISTS catalog_order ON content_records(kind,deleted,sort_order,id);
-            CREATE INDEX IF NOT EXISTS catalog_character_newest ON content_records(kind,deleted,character_id,created_at DESC,sort_order,id);
-            CREATE INDEX IF NOT EXISTS catalog_character_updated ON content_records(kind,deleted,character_id,updated_at DESC,sort_order,id);
             CREATE TABLE IF NOT EXISTS content_seed (kind TEXT NOT NULL,id TEXT NOT NULL,record TEXT NOT NULL,deleted INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(kind,id));
             CREATE TABLE IF NOT EXISTS content_history (
                 sequence INTEGER PRIMARY KEY AUTOINCREMENT, batch TEXT NOT NULL,kind TEXT NOT NULL,id TEXT NOT NULL,
                 revision INTEGER NOT NULL,at TEXT NOT NULL,record TEXT NOT NULL,deleted INTEGER NOT NULL,
                 UNIQUE(kind,id,revision));")?;
-        self.validate_schema(initialize)?;
-        indexes::ensure(&self.connection)?;
+        // Defer secondary indexes during initial bulk seed so SQLite builds them
+        // bottom-up inside initialize(); existing DBs ensure them immediately.
+        self.validate_schema(initialize, build_fts)?;
+        if initialize {
+            self.connection.execute_batch("PRAGMA journal_mode=WAL;")?;
+        }
+        self.connection.execute_batch(BASE_INDEXES_SQL)?;
+        if build_fts {
+            indexes::ensure(&self.connection)?;
+        } else {
+            indexes::ensure_btree(&self.connection)?;
+        }
         self.ensure_marker(marker)
     }
-    fn validate_schema(&mut self, initialize: bool) -> Result<()> {
+    fn validate_schema(&mut self, initialize: bool, build_fts: bool) -> Result<()> {
         let initialized: Option<String> = self
             .connection
             .query_row(
@@ -320,7 +371,7 @@ impl Catalog {
                     "内容库结构缺失，请恢复备份",
                 ));
             }
-            None => self.initialize()?,
+            None => self.initialize(build_fts)?,
             Some("1") => self.migrate_seed_provenance()?,
             _ => {
                 return Err(ApiError::new(

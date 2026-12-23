@@ -295,24 +295,39 @@ impl Catalog {
             && !search.is_empty()
             && query.created_from.is_empty()
             && query.created_to.is_empty();
-        let resolve_search_index = || -> Result<Option<Arc<facet_cache::SearchIndex>>> {
+        let resolve_search_indexes = || -> Result<Option<Vec<Arc<facet_cache::SearchIndex>>>> {
             let (Some(cache), Some(generation)) = (cache, search_generation.as_ref()) else {
                 return Ok(None);
             };
-            if let Some(cached) = cache.search_index(generation, &query.kind) {
-                return Ok(cached);
+            let resolve_single = |single_kind: &str, single_gen: &facet_cache::Generation| -> Result<Option<Arc<facet_cache::SearchIndex>>> {
+                if let Some(cached) = cache.search_index(single_gen, single_kind) {
+                    return Ok(cached);
+                }
+                let built =
+                    facet_cache::SearchIndex::build(&self.connection, single_kind, single_kind)?
+                        .map(Arc::new);
+                cache.publish_search_index(single_gen, single_kind, built.clone());
+                Ok(built)
+            };
+            if query.kind == "media" {
+                let scene_gen = generation.for_slot(0);
+                let blueprint_gen = generation.for_slot(1);
+                let (Some(scene_idx), Some(bp_idx)) = (
+                    resolve_single("scene", &scene_gen)?,
+                    resolve_single("blueprint", &blueprint_gen)?,
+                ) else {
+                    return Ok(None);
+                };
+                Ok(Some(vec![scene_idx, bp_idx]))
+            } else {
+                Ok(resolve_single(&query.kind, generation)?.map(|idx| vec![idx]))
             }
-            let built =
-                facet_cache::SearchIndex::build(&self.connection, first_kind, second_kind)?
-                    .map(Arc::new);
-            cache.publish_search_index(generation, &query.kind, built.clone());
-            Ok(built)
         };
         let indexed_semantic = if can_use_search_index
             && query.sort == "relevance"
             && groups.is_some()
         {
-            resolve_search_index()?
+            resolve_search_indexes()?
         } else {
             None
         };
@@ -343,29 +358,34 @@ impl Catalog {
             )?;
             if !used_fts
                 && can_use_search_index
-                && let Some(index) = resolve_search_index()?
+                && let Some(indexes) = resolve_search_indexes()?
             {
-                let candidate_docs = match groups.as_deref() {
-                    Some(groups) => index.candidates_for_groups(groups),
-                    None => index.candidates_for_literal(&search),
-                };
-                if let Some(doc_ids) = candidate_docs {
-                    let rowids: Vec<i64> = doc_ids
-                        .into_iter()
-                        .filter_map(|idx| {
-                            let doc = &index.docs[idx as usize];
-                            if (!query.character.is_empty()
-                                && doc.character_id.as_ref() != query.character)
-                                || (!query.category.is_empty()
-                                    && doc.category.as_ref() != query.category)
-                                || (!query.rating.is_empty()
-                                    && doc.rating.as_ref() != query.rating)
-                            {
-                                return None;
-                            }
-                            Some(doc.rowid)
-                        })
-                        .collect();
+                let mut rowids = Vec::new();
+                let mut all_narrowed = true;
+                for index in &indexes {
+                    let candidate_docs = match groups.as_deref() {
+                        Some(groups) => index.candidates_for_groups(groups),
+                        None => index.candidates_for_literal(&search),
+                    };
+                    let Some(doc_ids) = candidate_docs else {
+                        all_narrowed = false;
+                        break;
+                    };
+                    for idx in doc_ids {
+                        let doc = &index.docs[idx as usize];
+                        if (!query.character.is_empty()
+                            && doc.character_id.as_ref() != query.character)
+                            || (!query.category.is_empty()
+                                && doc.category.as_ref() != query.category)
+                            || (!query.rating.is_empty()
+                                && doc.rating.as_ref() != query.rating)
+                        {
+                            continue;
+                        }
+                        rowids.push(doc.rowid);
+                    }
+                }
+                if all_narrowed {
                     if rowids.is_empty() {
                         filter.push_str(" AND 0");
                     } else if rowids.len() <= 512 {
@@ -408,8 +428,8 @@ impl Catalog {
         let (items, total, selected_page) = if let Some(groups) =
             groups.as_deref().filter(|_| query.sort == "relevance")
         {
-            if let Some(index) = indexed_semantic.as_deref() {
-                self.ranked_page_indexed(index, query, groups, additional, page, size)?
+            if let Some(indexes) = indexed_semantic.as_deref() {
+                self.ranked_page_indexed(indexes, query, groups, additional, page, size)?
             } else {
                 self.ranked_page(&filter, &values, groups, additional, page, size)?
             }
@@ -486,7 +506,7 @@ impl Catalog {
 
     fn ranked_page_indexed(
         &self,
-        index: &facet_cache::SearchIndex,
+        indexes: &[Arc<facet_cache::SearchIndex>],
         query: &Query,
         groups: &[TermGroup],
         additional: &[Value],
@@ -515,27 +535,21 @@ impl Catalog {
             {
                 return;
             }
-            if !groups.iter().all(|group| {
-                group
-                    .variants
-                    .iter()
-                    .any(|variant| doc.search_text.contains(variant.as_str()))
-            }) {
-                return;
-            }
             if let Some(score) = score_text(&doc.search_text, Some(&doc.title_lower), groups) {
                 consider(score, doc.sort_order, &doc.id, PageRow::Catalog(doc.rowid));
             }
         };
-        match index.candidates_for_groups(groups) {
-            Some(candidates) => {
-                for idx in candidates {
-                    eval_doc(&index.docs[idx as usize]);
+        for index in indexes {
+            match index.candidates_for_groups(groups) {
+                Some(candidates) => {
+                    for idx in candidates {
+                        eval_doc(&index.docs[idx as usize]);
+                    }
                 }
-            }
-            None => {
-                for doc in &index.docs {
-                    eval_doc(doc);
+                None => {
+                    for doc in &index.docs {
+                        eval_doc(doc);
+                    }
                 }
             }
         }

@@ -87,33 +87,69 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
 
     type StartupError = Box<dyn std::error::Error + Send + Sync>;
 
-    // Overlap independent cold-start I/O: data preparation + catalog open,
-    // task workspace open, and native image bootstrap.
-    let catalog_task = tokio::task::spawn_blocking(move || -> Result<bool, StartupError> {
-        let prepared = crate::bootstrap::ensure(&prepare_config, &prepare_cancel);
-        let aggregate_ok = prepared.is_ok();
-        if let Err(error) = prepared {
-            // Source-mode startup retains the Node warning/degraded behavior. An
-            // unresolved maintenance journal still blocks data reads in the router.
-            eprintln!(
-                "Data preparation incomplete ({}): {}",
-                error.code, error.message
-            );
+    // Overlap independent cold-start I/O: reference/data preparation, catalog open,
+    // task workspace open, and native image bootstrap. When a catalog snapshot
+    // exists, Catalog::open reads `data/catalog` while bootstrap::ensure only
+    // checks/writes reference products, so both can safely run concurrently.
+    let can_overlap_catalog = huiyu_core::config::has_catalog_snapshot(
+        &prepare_config.content_root().join("data/catalog"),
+    );
+    let fts_options = catalog_options.clone();
+    let catalog_task = async move {
+        let open_catalog = move |options: crate::catalog::Options, cancel: CancellationToken| -> Result<bool, StartupError> {
+            if cancel.is_cancelled() {
+                return Ok(false);
+            }
+            let (mut catalog, needs_fts) = crate::catalog::Catalog::open_for_server(options)?;
+            match catalog.sync_bundled_seed() {
+                Ok(true) => eprintln!("Synced bundled catalog seed into local workspace"),
+                Ok(false) => {}
+                Err(error) => eprintln!(
+                    "Bundled catalog sync skipped ({}): {}",
+                    error.code, error.message
+                ),
+            }
+            Ok(needs_fts)
+        };
+        if can_overlap_catalog {
+            let cancel_for_catalog = prepare_cancel.clone();
+            let bootstrap_handle = tokio::task::spawn_blocking(move || {
+                let prepared = crate::bootstrap::ensure(&prepare_config, &prepare_cancel);
+                let aggregate_ok = prepared.is_ok();
+                if let Err(error) = prepared {
+                    eprintln!(
+                        "Data preparation incomplete ({}): {}",
+                        error.code, error.message
+                    );
+                }
+                aggregate_ok
+            });
+            let open_handle = tokio::task::spawn_blocking(move || {
+                open_catalog(catalog_options, cancel_for_catalog)
+            });
+            let (bootstrap_res, open_res) = tokio::join!(bootstrap_handle, open_handle);
+            let aggregate_ok = bootstrap_res.map_err(|e| -> StartupError { Box::new(e) })?;
+            let needs_fts = open_res.map_err(|e| -> StartupError { Box::new(e) })??;
+            Ok::<(bool, bool), StartupError>((aggregate_ok, needs_fts))
+        } else {
+            tokio::task::spawn_blocking(move || -> Result<(bool, bool), StartupError> {
+                let prepared = crate::bootstrap::ensure(&prepare_config, &prepare_cancel);
+                let aggregate_ok = prepared.is_ok();
+                if let Err(error) = prepared {
+                    // Source-mode startup retains the Node warning/degraded behavior. An
+                    // unresolved maintenance journal still blocks data reads in the router.
+                    eprintln!(
+                        "Data preparation incomplete ({}): {}",
+                        error.code, error.message
+                    );
+                }
+                let needs_fts = open_catalog(catalog_options, prepare_cancel)?;
+                Ok((aggregate_ok, needs_fts))
+            })
+            .await
+            .map_err(|e| -> StartupError { Box::new(e) })?
         }
-        if prepare_cancel.is_cancelled() {
-            return Ok(aggregate_ok);
-        }
-        let mut catalog = crate::catalog::Catalog::open(catalog_options)?;
-        match catalog.sync_bundled_seed() {
-            Ok(true) => eprintln!("Synced bundled catalog seed into local workspace"),
-            Ok(false) => {}
-            Err(error) => eprintln!(
-                "Bundled catalog sync skipped ({}): {}",
-                error.code, error.message
-            ),
-        }
-        Ok(aggregate_ok)
-    });
+    };
     let workspace_task = async move {
         match (workspace_root, workspace_id) {
             (Some(root), Some(id)) => Ok::<_, StartupError>((
@@ -137,7 +173,8 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     });
     let (catalog_res, workspace_res, images_res) =
         tokio::join!(catalog_task, workspace_task, images_task);
-    let aggregate_ok = catalog_res?.map_err(|e| -> Box<dyn std::error::Error> { e })?;
+    let (aggregate_ok, needs_fts_backfill) =
+        catalog_res.map_err(|e| -> Box<dyn std::error::Error> { e })?;
     timing.mark("aggregate");
     if shutdown.is_cancelled() {
         signal_task.abort();
@@ -267,6 +304,20 @@ pub async fn run() -> Result<(), Box<dyn std::error::Error>> {
     }
     timing.mark("candidateWritten");
     timing.finish(state.config.is_packaged(), aggregate_ok);
+    if needs_fts_backfill && !shutdown.is_cancelled() {
+        let cancel_fts = shutdown.clone();
+        tokio::task::spawn_blocking(move || {
+            if cancel_fts.is_cancelled() {
+                return;
+            }
+            if let Err(error) = crate::catalog::Catalog::ensure_fts_index(fts_options) {
+                eprintln!(
+                    "Background catalog search index backfill skipped ({}): {}",
+                    error.code, error.message
+                );
+            }
+        });
+    }
     let signal = shutdown.clone();
     let host = state.host.clone();
     // Interactive JSON and token streams must not wait for Nagle's batch timer.

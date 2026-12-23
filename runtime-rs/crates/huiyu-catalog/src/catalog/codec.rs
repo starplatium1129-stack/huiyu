@@ -64,6 +64,28 @@ pub(super) fn encode_record_fast(record: &Record) -> Result<Vec<u8>> {
     encode_zlib_bytes(&json_bytes)
 }
 
+/// Reuses an already serialized `record.data` JSON string to avoid walking the
+/// payload `Value` tree a second time during bulk initialization or writes.
+pub(super) fn encode_record_with_payload(record: &Record, payload_json: &str) -> Result<Vec<u8>> {
+    let mut json_bytes = Vec::with_capacity(payload_json.len() + 192);
+    json_bytes.extend_from_slice(br#"{"kind":"#);
+    serde_json::to_writer(&mut json_bytes, &record.kind)?;
+    json_bytes.extend_from_slice(br#","id":"#);
+    serde_json::to_writer(&mut json_bytes, &record.id)?;
+    json_bytes.extend_from_slice(br#","revision":"#);
+    serde_json::to_writer(&mut json_bytes, &record.revision)?;
+    json_bytes.extend_from_slice(br#","sortOrder":"#);
+    serde_json::to_writer(&mut json_bytes, &record.sort_order)?;
+    json_bytes.extend_from_slice(br#","createdAt":"#);
+    serde_json::to_writer(&mut json_bytes, &record.created_at)?;
+    json_bytes.extend_from_slice(br#","updatedAt":"#);
+    serde_json::to_writer(&mut json_bytes, &record.updated_at)?;
+    json_bytes.extend_from_slice(br#","data":"#);
+    json_bytes.extend_from_slice(payload_json.as_bytes());
+    json_bytes.push(b'}');
+    encode_zlib_bytes(&json_bytes)
+}
+
 pub(super) fn encode_delta_brotli(
     base_revision: i64,
     delta: &Value,
