@@ -382,7 +382,7 @@ export function useMediaPacks() {
     } catch { /* non-blocking */ }
   }
 
-  async function saveSettings(patch: { mirrorOrigin?: string; manifestUrl?: string }) {
+  async function saveSettings(patch: { mirrorOrigin?: string; manifestUrl?: string; autoUpdate?: boolean }) {
     if (!isLocal || busy.value) return
     const owner = runtimeResourceIdentity()
     beginMutation()
@@ -394,7 +394,7 @@ export function useMediaPacks() {
       // Saving and checking the remote index are separate outcomes.
       const latest = await readMediaPacksStatus(true)
       if (owner !== runtimeResourceIdentity()) return
-      return { saved: true as const, mirrorOrigin: result.settings.mirrorOrigin, checked: !!latest?.remoteReady && !latest.remoteError, matchedOnRead: false }
+      return { saved: true as const, mirrorOrigin: result.settings.mirrorOrigin, autoUpdate: result.settings.autoUpdate, checked: !!latest?.remoteReady && !latest.remoteError, matchedOnRead: false }
     } catch (err) {
       if (owner !== runtimeResourceIdentity()) return
       if (rejectedByService(err)) return { saved: false as const, message: err.message }
@@ -402,10 +402,14 @@ export function useMediaPacks() {
       // normalized values as the runtime; matching state is not a POST receipt.
       const latest = await readMediaPacksStatus(true)
       if (owner !== runtimeResourceIdentity()) return
-      if (latest && patch.mirrorOrigin !== undefined
-        && latest.settings?.mirrorOrigin === patch.mirrorOrigin.trim().replace(/\/+$/, '')
-        && (patch.manifestUrl === undefined || patch.manifestUrl.trim() === latest.settings.manifestUrl)) {
-        return { saved: true as const, mirrorOrigin: latest.settings.mirrorOrigin, checked: latest.remoteReady && !latest.remoteError, matchedOnRead: true }
+      const mirrorMatches = patch.mirrorOrigin === undefined
+        || latest?.settings?.mirrorOrigin === patch.mirrorOrigin.trim().replace(/\/+$/, '')
+      const manifestMatches = patch.manifestUrl === undefined
+        || patch.manifestUrl.trim() === latest?.settings?.manifestUrl
+      const autoMatches = patch.autoUpdate === undefined
+        || patch.autoUpdate === latest?.settings?.autoUpdate
+      if (latest && mirrorMatches && manifestMatches && autoMatches) {
+        return { saved: true as const, mirrorOrigin: latest.settings.mirrorOrigin, autoUpdate: latest.settings.autoUpdate, checked: latest.remoteReady && !latest.remoteError, matchedOnRead: true }
       }
       return { saved: false as const, message: tComposablesRoot('mpSourceSaveUnconfirmed') }
     } finally {

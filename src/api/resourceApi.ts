@@ -105,6 +105,7 @@ interface MediaPacksSettings {
   manifestUrl: string
   defaultManifestUrl: string
   onboardingDismissed: boolean
+  autoUpdate?: boolean
 }
 
 export interface MediaPacksStatus {
@@ -144,7 +145,7 @@ export const mediaPacksApi = {
   uninstall(packId: MediaPackId, signal?: AbortSignal) {
     return mediaPackAction<{ ok: true }>('uninstall', { packId }, signal)
   },
-  updateSettings(patch: { mirrorOrigin?: string; manifestUrl?: string; onboardingDismissed?: boolean }, signal?: AbortSignal) {
+  updateSettings(patch: { mirrorOrigin?: string; manifestUrl?: string; onboardingDismissed?: boolean; autoUpdate?: boolean }, signal?: AbortSignal) {
     return mediaPackAction<{ ok: true; settings: MediaPacksSettings }>('settings', patch, signal)
   },
 }

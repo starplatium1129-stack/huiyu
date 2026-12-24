@@ -220,7 +220,7 @@
 <br>
 
 - **Anima 底模**：Base 1.0、Aesthetic 1.1、Yume 1.0、MiaoMiao 1.2、MiaoMiao Harem 1.6、2.9B，并支持自主登记自定义 Anima 底模与 LoRA（自动探测权重文件头架构兼容性）。
-- **角色 LoRA**：适配作者训练的绫地宁宁与四季夏目 Anima v21，以及终末地角色合集。
+- **角色 LoRA**：适配作者训练的绫地宁宁、四季夏目（Anima v21）与祀（托管于 `huiyu-assets`），以及第三方终末地角色合集与诀（李织烟，提供 Civitai 原页链接），详见[角色与风格 LoRA 下载指南](docs/guides/setup-and-models.md#角色与风格-lora)。
 - **兼容说明**：SD / WAI 不再支持新生图，历史任务与作品仍可正常查看。
 
 </details>
@@ -268,7 +268,7 @@ npm run start:run
 
 <p align="center">
   <a href="docs/INDEX.md">文档索引</a> &nbsp;·&nbsp;
-  <a href="docs/releases/v0.2.0.md">v0.2.0 更新说明</a> &nbsp;·&nbsp;
+  <a href="docs/releases/v0.2.1.md">v0.2.1 更新说明</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/releases">发行记录</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/issues">问题反馈</a>
 </p>

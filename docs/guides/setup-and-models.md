@@ -100,10 +100,22 @@ D:\HuiyuAI\
 
 ### 角色与风格 LoRA
 
-| 角色 / 范围 | 文件名 | 放置路径 | 说明 |
-|---|---|---|---|
-| **宁宁 / 夏目** | `ayachi_nene_v21_anima.safetensors`<br>`shiki_natsume_v21_anima.safetensors` | `ComfyUI/models/loras/` | 官方训练 v21 LoRA (~88 MB 各自，固定托管于 [huiyu-assets](https://github.com/starplatium1129-stack/huiyu/releases/tag/huiyu-assets)) |
-| **终末地角色合集** | `endfield_all_v3-000012.safetensors` | `ComfyUI/models/loras/` | wwyhahaha 制作合集 (~184 MB)，支持管理员、莱万汀、洛茜等 |
+角色 LoRA 的**放置路径**取决于所选引擎：
+- **原生推理引擎（推荐）**：`<AI 工作区>\loras\`（可在桌面端「控制室 → 推理配置 → 资源准备」查看并按需下载）
+- **ComfyUI 引擎**：`ComfyUI\models\loras\`
+
+| 归属 | 角色 / 范围 | 文件名 | 体积 | 来源 / 下载链接 | 说明 |
+|---|---|---|---|---|---|
+| **自训** | **绫地宁宁** (`L_NENE_V21_ANIMA`) | `ayachi_nene_v21_anima.safetensors` | ~88 MB | [huiyu-assets](https://github.com/starplatium1129-stack/huiyu/releases/tag/huiyu-assets)（[直链](https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/ayachi_nene_v21_anima.safetensors)） | 官方训练 Anima v21，适用 Anima 2B 底模 |
+| **自训** | **四季夏目** (`L_NAT_V21_ANIMA`) | `shiki_natsume_v21_anima.safetensors` | ~88 MB | [huiyu-assets](https://github.com/starplatium1129-stack/huiyu/releases/tag/huiyu-assets)（[直链](https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/shiki_natsume_v21_anima.safetensors)） | 官方训练 Anima v21，适用 Anima 2B 底模 |
+| **自训** | **祀** (`L_SI_ANIMA_BASE_V1`) | `si_arknights_anima_base_r32_v1.safetensors` | ~88 MB | [huiyu-assets](https://github.com/starplatium1129-stack/huiyu/releases/tag/huiyu-assets)（[直链](https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/si_arknights_anima_base_r32_v1.safetensors)） | 官方训练 Anima Base LoRA v1，建议强度 `0.8` |
+| **第三方** | **终末地角色合集** (`L_ENDFIELD_ALL_V1_ANIMA`) | `endfield_all_v3-000012.safetensors` | ~175 MB | [Civitai #2935110](https://civitai.com/models/2935110?modelVersionId=3322345) | wwyhahaha 制作，覆盖管理员、莱万汀、佩丽卡、洛茜、提弗洛斯、伊冯、庄方宜；**需登录 Civitai 下载** |
+| **第三方** | **诀 / 李织烟** (`L_ARCANE_ANIMA_V2`) | `arcane_anima_v2.safetensors` | ~44 MB | [Civitai #2696000](https://civitai.com/models/2696000?modelVersionId=3201375) | 第三方角色 LoRA v2，建议强度 `0.95`；**若直链受限请登录 Civitai 在模型页手动下载** |
+
+> [!TIP]
+> - 完整 SHA-256 校验值与下载接口见 [setup-models.json](../../runtime-rs/src/control/setup-models.json)；Krea 2 风格 LoRA 清单与 HuggingFace 下载源见 [managed-image-resources.json](../../tools/inference/managed-image-resources.json)。
+> - 第三方 Civitai LoRA 需手动放入上述 `loras\` 目录（保持文件名不变）后重启检测，或在控制室「推理配置 → 资源准备」里核对来源并完成校验。
+> - 其余未单独列出的角色无需角色 LoRA，直接使用 Anima 底模原生生成即可；如有自备 LoRA，也可通过专业模式的自定义 LoRA 登记功能导入。
 
 ---
 

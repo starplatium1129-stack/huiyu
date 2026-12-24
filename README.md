@@ -220,7 +220,7 @@ Low on VRAM? Compose characters and scenes on a thin laptop, then offload render
 <br>
 
 - **Anima checkpoints:** Base 1.0, Aesthetic 1.1, Yume 1.0, MiaoMiao 1.2, MiaoMiao Harem 1.6, 2.9B, plus custom user-registered checkpoints &amp; LoRAs with automatic weight-header compatibility probing.
-- **Character LoRAs:** Author-trained Anima v21 LoRAs for Ayachi Nene and Shiki Natsume, plus the Endfield character collection.
+- **Character LoRAs:** Author-trained Anima LoRAs for Ayachi Nene, Shiki Natsume, and Si (hosted on `huiyu-assets`), plus third-party Endfield character collection and Arcane / Li Zhiyan (with Civitai model-page links). See the [character & style LoRA guide](docs/guides/setup-and-models.md#角色与风格-lora).
 - **Legacy note:** SD and WAI no longer accept new generations; historical tasks and artworks remain viewable.
 
 </details>
@@ -268,7 +268,7 @@ HUIYU is a personal, non-commercial hobby project shared with friends, with no a
 
 <p align="center">
   <a href="docs/INDEX.md">Documentation</a> &nbsp;·&nbsp;
-  <a href="docs/releases/v0.2.0.md">v0.2.0 Release Notes</a> &nbsp;·&nbsp;
+  <a href="docs/releases/v0.2.1.md">v0.2.1 Release Notes</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/releases">All Releases</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/issues">Report an Issue</a>
 </p>

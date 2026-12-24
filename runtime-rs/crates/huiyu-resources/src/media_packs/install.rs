@@ -113,7 +113,7 @@ impl MediaPacksService {
         }
 
         // Automatically dismiss onboarding once user completed an install run.
-        let _ = self.update_settings(None, None, Some(true));
+        let _ = self.update_settings(None, None, Some(true), None);
         self.finish_task("completed", "所选资源包已下载并生效，无需重启软件", None);
     }
 

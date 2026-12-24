@@ -114,6 +114,19 @@
           </article>
         </div>
 
+        <label class="media-auto-update">
+          <input
+            type="checkbox"
+            :checked="mediaPacks.status.value?.settings?.autoUpdate === true"
+            :disabled="!canToggleAutoUpdate"
+            @change="onToggleAutoUpdate"
+          />
+          <span class="media-auto-update-copy">
+            <strong>{{ resourceLibraryText('autoUpdateLabel') }}</strong>
+            <span>{{ resourceLibraryText('autoUpdateHint') }}</span>
+          </span>
+        </label>
+
         <details class="media-mirror-details">
           <summary><ArchiveIcon name="gear" />{{ resourceLibraryText('mirrorSettings') }}</summary>
           <div class="media-mirror-form">
@@ -418,10 +431,31 @@ const libraryRegion = ref<HTMLElement | null>(null)
 const downloadActive = computed(() => mediaPacks.task.value?.state === 'running' || mediaPacks.task.value?.state === 'cancelling')
 const mirrorDraft = ref('')
 const savingMirror = ref(false)
+const savingAutoUpdate = ref(false)
 const { source: mirrorProblem, message: mirrorIssue } = useDisplayNotice()
 const { source: mirrorFeedback, message: mirrorNotice } = useDisplayNotice()
 const mirrorRevision = ref(0)
 const savedRevision = ref(0)
+const canToggleAutoUpdate = computed(() => isLocal && !savingAutoUpdate.value && !mediaPacks.loading.value && !mediaPacks.busy.value && Boolean(mediaPacks.status.value?.settings))
+async function onToggleAutoUpdate(event: Event) {
+  const input = event.target as HTMLInputElement
+  const next = Boolean(input.checked)
+  if (savingAutoUpdate.value || !canToggleAutoUpdate.value) {
+    input.checked = mediaPacks.status.value?.settings?.autoUpdate === true
+    return
+  }
+  savingAutoUpdate.value = true
+  mirrorProblem.value = ''
+  try {
+    const result = await mediaPacks.saveSettings({ autoUpdate: next })
+    if (!result?.saved) {
+      input.checked = mediaPacks.status.value?.settings?.autoUpdate === true
+      mirrorProblem.value = result?.message ?? (() => resourceLibraryText('autoUpdateSaveFailed'))
+    }
+  } finally {
+    savingAutoUpdate.value = false
+  }
+}
 // A blank input before the first read is not an instruction to clear the mirror.
 // Still allow a deliberate edit to recover when the inventory is unavailable.
 const canSaveMirror = computed(() => !mediaPacks.loading.value && !mediaPacks.busy.value
@@ -553,6 +587,11 @@ onUnmounted(() => {
 @media (prefers-reduced-motion:reduce) { .media-panel-progress { --progress-bar-indeterminate-duration:10s; } }
 .media-task-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-2); font-size:var(--fs-label-xs); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
 .media-task-ok { display:flex; align-items:center; gap:var(--s-2); margin:0; padding:var(--s-3); border:1px solid var(--success-text); border-radius:var(--r-md); color:var(--success-text); font-size:var(--fs-label-sm); }
+.media-auto-update { display:flex; align-items:flex-start; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-deep); cursor:pointer; }
+.media-auto-update input { margin-top:2px; flex-shrink:0; accent-color:var(--accent); }
+.media-auto-update-copy { display:grid; gap:2px; font-size:var(--fs-label-sm); }
+.media-auto-update-copy strong { font-weight:600; color:var(--text-primary); }
+.media-auto-update-copy span { color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:1.5; }
 .media-mirror-details { border:1px solid var(--border-soft); border-radius:var(--r-md); padding:var(--s-3); background:var(--bg-deep); }
 .media-mirror-details summary { display:inline-flex; align-items:center; gap:var(--s-2); cursor:pointer; font-size:var(--fs-label-sm); color:var(--text-secondary); }
 .media-mirror-form { display:grid; gap:var(--s-2); margin-top:var(--s-3); }

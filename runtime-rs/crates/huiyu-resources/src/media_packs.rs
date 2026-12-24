@@ -101,6 +101,7 @@ impl MediaPacksService {
         mirror_origin: Option<String>,
         manifest_url: Option<String>,
         onboarding_dismissed: Option<bool>,
+        auto_update: Option<bool>,
     ) -> Result<PackSettings, String> {
         let _guard = self.settings_write.lock().unwrap();
         let mut current = self.settings();
@@ -121,7 +122,15 @@ impl MediaPacksService {
         if let Some(dismissed) = onboarding_dismissed {
             current.onboarding_dismissed = dismissed;
         }
+        if let Some(auto) = auto_update {
+            current.auto_update = auto;
+        }
         write_json_atomic(&self.root.join("settings.json"), &current)?;
+        if auto_update == Some(true) {
+            let mut inner = self.inner.lock().unwrap();
+            inner.auto_update_attempted_at = None;
+            inner.auto_update_key.clear();
+        }
         Ok(current)
     }
 
@@ -196,9 +205,44 @@ impl MediaPacksService {
         total
     }
 
-    pub(super) async fn status(&self, refresh_remote: bool) -> Value {
+    pub(super) async fn status(self: &Arc<Self>, refresh_remote: bool) -> Value {
+        let (mut payload, auto_targets, target_key) = self.status_inner(refresh_remote, true).await;
+        if !auto_targets.is_empty() {
+            let allow = {
+                let mut inner = self.inner.lock().unwrap();
+                let recently_attempted = inner.auto_update_key == target_key
+                    && inner
+                        .auto_update_attempted_at
+                        .is_some_and(|at| at.elapsed() < Duration::from_secs(600));
+                if inner.closed || self.shutdown.is_cancelled() || recently_attempted {
+                    false
+                } else {
+                    inner.auto_update_key = target_key;
+                    inner.auto_update_attempted_at = Some(Instant::now());
+                    true
+                }
+            };
+            if allow && self.start_install_inner(auto_targets, None, None).await.is_ok() {
+                let inner = self.inner.lock().unwrap();
+                payload["busy"] = json!(inner.task.as_ref().is_some_and(|t| matches!(t.state.as_str(), "running" | "cancelling")));
+                payload["task"] = serde_json::to_value(&inner.task).unwrap_or(Value::Null);
+            }
+        }
+        payload
+    }
+
+    async fn status_inner(&self, refresh_remote: bool, allow_auto_update: bool) -> (Value, Vec<String>, String) {
+        let settings_before = self.settings();
         if refresh_remote {
             let _ = self.fetch_remote_index(true).await;
+        } else if allow_auto_update && settings_before.auto_update {
+            let should_check = {
+                let inner = self.inner.lock().unwrap();
+                inner.remote_fetched_at.is_none_or(|at| at.elapsed() >= Duration::from_secs(300))
+            };
+            if should_check {
+                let _ = self.fetch_remote_index(false).await;
+            }
         }
         let settings = self.settings();
         let (remote_index, remote_error, task) = {
@@ -321,9 +365,29 @@ impl MediaPacksService {
             "画册与场景浏览的高清成品样张与缩略图，离线秒看所有推荐场景成图。",
         );
 
+        // Opt-in automatic update: only updates already-downloaded packs (never forces uninstalled
+        // packs or overrides local/offline directories), with a 10-minute retry cooldown per target.
+        let mut auto_targets: Vec<String> = Vec::new();
+        let mut key_parts: Vec<String> = Vec::new();
+        if allow_auto_update && settings.auto_update && !busy {
+            for (id, source, installed_ver, remote_val) in [
+                ("portraits", portraits_source, portraits_ver.as_deref(), &portraits_remote),
+                ("showcase", showcase_source, downloaded_showcase.as_ref().map(|r| r.version.as_str()).or(showcase_ver.as_deref()), &showcase_remote),
+            ] {
+                if source == "downloaded"
+                    && installed_ver.is_some_and(|v| !matches!(v, "bundled" | "local" | "offline"))
+                    && remote_val["updateAvailable"].as_bool() == Some(true)
+                    && let Some(ver) = remote_val["version"].as_str()
+                {
+                    auto_targets.push(id.to_owned());
+                    key_parts.push(format!("{id}:{ver}"));
+                }
+            }
+        }
+
         let should_prompt = !settings.onboarding_dismissed && (!portraits_installed || !showcase_installed);
 
-        json!({
+        let payload = json!({
             "ok": true,
             "busy": busy,
             "storageRoot": self.root.to_string_lossy(),
@@ -335,6 +399,7 @@ impl MediaPacksService {
                 "manifestUrl": settings.manifest_url,
                 "defaultManifestUrl": DEFAULT_MANIFEST_URL,
                 "onboardingDismissed": settings.onboarding_dismissed,
+                "autoUpdate": settings.auto_update,
             },
             "onboarding": {
                 "shouldPrompt": should_prompt,
@@ -371,7 +436,8 @@ impl MediaPacksService {
                 },
             ],
             "task": task,
-        })
+        });
+        (payload, auto_targets, key_parts.join(","))
     }
 
     /// Offline lookup for a reviewed first-run item. Bind both the exact published
@@ -388,7 +454,7 @@ impl MediaPacksService {
     }
 
     pub async fn first_run_offers(&self, refresh: bool) -> Vec<Value> {
-        let status = self.status(refresh).await;
+        let (status, _, _) = self.status_inner(refresh, false).await;
         status["packs"].as_array().into_iter().flatten().filter_map(|item| {
             let id = item["id"].as_str()?;
             let reviewed = self.reviewed_pack(id);

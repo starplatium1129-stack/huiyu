@@ -130,6 +130,7 @@ struct SettingsBody {
     mirror_origin: Option<String>,
     manifest_url: Option<String>,
     onboarding_dismissed: Option<bool>,
+    auto_update: Option<bool>,
 }
 
 async fn update_settings(
@@ -142,7 +143,12 @@ async fn update_settings(
     if let Err(resp) = authorize(&host, &headers, peer) {
         return resp;
     }
-    match service.update_settings(body.mirror_origin, body.manifest_url, body.onboarding_dismissed) {
+    match service.update_settings(
+        body.mirror_origin,
+        body.manifest_url,
+        body.onboarding_dismissed,
+        body.auto_update,
+    ) {
         Ok(settings) => (
             [("cache-control", "no-store")],
             Json(json!({ "ok": true, "settings": settings })),

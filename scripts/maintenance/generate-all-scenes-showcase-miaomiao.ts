@@ -29,16 +29,17 @@ type Options = CandidateOptions & { character?: string; franchise?: string; limi
 type SceneTask = {
   id: string; characterId: string; title: string; prompt: string; negative: string;
   width: number; height: number; seed: number; type?: 'popular'; standardId?: string;
-  story?: string; category?: string; rating?: 'All' | 'R18'; outfitId?: string; adult?: boolean;
+  story?: string; category?: string; rating?: 'All' | 'R15' | 'R18'; outfitId?: string; adult?: boolean;
 };
-const MODEL_ID = 'anima-miaomiao-v1.6';
+const MODEL_ID = 'anima-miaomiao-v1.6-sdcpp';
+const PROFILE_MODEL_ID = 'anima-miaomiao-v1.6';
 const PROFILE_ID = 'anima_miaomiao_v16';
 
 function resolveProfile(presets: unknown) {
   const { parsePresetCatalog }: typeof import('../../src/utils/modelProfileDefaults.ts') = require('../../src/utils/modelProfileDefaults.ts');
   const profile = parsePresetCatalog(presets).modelProfiles.find(item =>
-    item.id === PROFILE_ID && item.model_id === MODEL_ID && item.engine === 'anima');
-  if (!profile) throw new Error(`presets.json missing profile ${PROFILE_ID} for ${MODEL_ID}`);
+    item.id === PROFILE_ID && item.model_id === PROFILE_MODEL_ID && item.engine === 'anima');
+  if (!profile) throw new Error(`presets.json missing profile ${PROFILE_ID} for ${PROFILE_MODEL_ID}`);
   return profile;
 }
 
@@ -141,9 +142,14 @@ function collectAllSceneTasks(opts: Options, input: ReturnType<typeof safety.sna
         loraMeta: loraData,
       });
 
+      const sceneRating = sc.rating === 'R18' ? 'R18' : sc.rating === 'R15' ? 'R15' : 'All';
       tasks.push({
         id: sc.id,
         title: sc.title,
+        story: sc.story || '',
+        category: sc.category || '日常',
+        rating: sceneRating,
+        adult: sceneRating === 'R18',
         characterId: sc.char || 'generic',
         prompt: plan.prompt,
         negative: plan.negative,
@@ -214,7 +220,7 @@ function candidateTasks(tasks: SceneTask[]): CandidateTask[] {
         outfitId: task.outfitId, adult: task.adult,
         title: task.title, story: task.story || '',
         category: task.category || (task.type === 'popular' ? '热门角色' : '日常'),
-        rating: task.rating || 'All', checkpoint: 'miaomiaoHarem_anima16.safetensors',
+        rating: task.rating || 'All', checkpoint: MODEL_ID,
         ...(binding ? { loraId: binding.loraId, loraStrength: binding.loraStrength } : {}),
         intendedEntryId: task.standardId || task.id },
       payload: () => buildPayload(task),

@@ -24,6 +24,8 @@ pub(crate) struct PackSettings {
     pub manifest_url: String,
     #[serde(default)]
     pub onboarding_dismissed: bool,
+    #[serde(default)]
+    pub auto_update: bool,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -155,6 +157,8 @@ pub(super) struct Inner {
     pub(super) remote_index: Option<RemoteIndex>,
     pub(super) remote_fetched_at: Option<Instant>,
     pub(super) remote_error: Option<String>,
+    pub(super) auto_update_key: String,
+    pub(super) auto_update_attempted_at: Option<Instant>,
 }
 
 pub(super) fn now_ms() -> u64 {
