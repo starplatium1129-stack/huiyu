@@ -278,9 +278,9 @@ onScopeDispose(() => controller?.abort())
 .available-models {
   container-type: inline-size;
   display: grid;
-  gap: var(--s-3);
-  margin-block-start: var(--s-4);
-  padding: 0 0 var(--s-4);
+  gap: var(--s-2);
+  margin-block-start: var(--s-3);
+  padding: 0 0 var(--s-3);
   border-bottom: 1px solid var(--border-soft);
 }
 .available-models-head {
@@ -313,7 +313,7 @@ onScopeDispose(() => controller?.abort())
   position: relative;
   display: grid;
   gap: var(--s-2);
-  padding: var(--s-4);
+  padding: var(--s-3);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-lg);
   background: var(--bg-base);

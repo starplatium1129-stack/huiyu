@@ -173,9 +173,28 @@ const adapterMemorySegments = computed(() => [
 
 <style scoped>
 .inference-group > .inference-core-note { margin-block-start: var(--s-2); }
-.inference-acceleration { border-top: 1px solid var(--border-soft); padding-block-start: var(--s-1); }
-.inference-acceleration > summary { cursor: pointer; color: var(--text-secondary); }
-.inference-acceleration > fieldset { margin-block-start: var(--s-2); }
+.inference-acceleration {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  transition: border-color var(--motion-hover) var(--ease-out);
+}
+.inference-acceleration:hover,
+.inference-acceleration[open] { border-color: var(--border-strong); }
+.inference-acceleration > summary {
+  cursor: pointer;
+  min-height: var(--control-height-sm);
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--fs-label-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.inference-acceleration[open] > summary { color: var(--text-primary); }
+.inference-acceleration > fieldset {
+  margin: 0;
+  padding: var(--s-3);
+  border-top: 1px solid var(--border-soft);
+}
 .inference-settings .inference-acceleration::details-content { transition: none; }
 
 .inference-settings .inference-accel-grid.studio-segments[role] {

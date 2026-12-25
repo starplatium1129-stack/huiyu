@@ -13,7 +13,7 @@ export default {
   pythonTiers: "Python Anima acceleration tiers",
   animaAcceleration: "Anima acceleration",
   animaTiers: "Anima acceleration tier",
-  scope: "Applies to Python Anima (PyTorch). Native models (sd.cpp) use hardware acceleration automatically.",
+  scope: "Python Anima only; native sd.cpp models enable hardware acceleration automatically.",
   legacy: "Current legacy tier: ",
   switchAuto: "Switch to automatic selection",
   auto: "Auto",

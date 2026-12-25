@@ -16,7 +16,7 @@ const kinds = computed(() => [
 ] as const)
 const colors: Record<string, string> = {
   models: 'var(--accent)', artwork: 'var(--palette-teal-400, var(--accent))',
-  video: 'var(--palette-violet-500, var(--info))', cache: 'var(--warn)',
+  video: 'var(--palette-violet-500, var(--info))', cache: 'var(--warning)',
   database: 'var(--success)', logs: 'var(--text-muted)', otherMedia: 'var(--border-strong)',
 }
 type Size = { path: string; bytes: number }
@@ -72,10 +72,22 @@ function releasePreview() {
   preview.value = null; selected.value = []; confirmed.value = false
 }
 const numberFormat = computed(() => new Intl.NumberFormat(uiLocale.value, { maximumFractionDigits: 2 }))
+const integerFormat = computed(() => new Intl.NumberFormat(uiLocale.value))
 function size(bytes: number) {
   if (bytes < 1024) return `${bytes} B`
   return numberFormat.value.format(bytes / (bytes < 1024 ** 2 ? 1024 : bytes < 1024 ** 3 ? 1024 ** 2 : 1024 ** 3))
     + (bytes < 1024 ** 2 ? ' KiB' : bytes < 1024 ** 3 ? ' MiB' : ' GiB')
+}
+function formatPercent(percent: number) {
+  if (percent <= 0) return '0%'
+  if (percent < 1) return '<1%'
+  return `${Math.round(percent)}%`
+}
+function splitPath(raw: string) {
+  const parts = raw.replaceAll('\\', '/').split('/').filter(Boolean)
+  const name = parts.pop() || raw
+  const dir = parts.length ? parts[parts.length - 1] : ''
+  return { dir, name }
 }
 async function call(action: string, signal: AbortSignal, body?: object) {
   const res = await desktopRuntimeFetch('/api/workspace/storage-diagnostics/' + action, {
@@ -220,54 +232,71 @@ onScopeDispose(() => request?.abort())
 </script>
 
 <template>
-  <section class="panel-card disk-panel" :aria-busy="Boolean(busy)">
-    <header>
-      <h2 class="panel-heading">{{ controlStoragePanelText('title') }}</h2>
-      <p>{{ controlStoragePanelText('intro') }}</p>
-    </header>
-    <div v-if="data" v-memo="[data, shown, uiLocale]" class="disk-details">
-      <div class="disk-overview-hero">
-        <strong class="disk-total-figure">{{ controlStoragePanelText('fileCount', { value: size(data.totalBytes), totalFiles: data.totalFiles }) }}</strong>
-        <div v-if="data.totalBytes" class="disk-meter" :aria-label="controlStoragePanelText('categoryUsage')">
-          <span v-for="item in shown" :key="item.key" :title="`${item.label} · ${size(item.bytes)} · ${item.percent.toFixed(1)}%`"
-            :style="{ flexGrow: item.bytes, backgroundColor: colors[item.key] }" />
-        </div>
-        <div v-if="shown.length" class="disk-legend">
-          <span v-for="item in shown" :key="item.key" class="disk-legend-chip">
-            <span class="disk-swatch" :style="{ backgroundColor: colors[item.key] }" aria-hidden="true" />
-            <span>{{ item.label }}</span>
-            <strong>{{ size(item.bytes) }}</strong>
-          </span>
-        </div>
+  <section class="panel-card disk-panel" :aria-label="controlStoragePanelText('title')" :aria-busy="Boolean(busy)">
+    <div v-if="data" v-memo="[data, shown, uiLocale]" class="disk-overview-hero">
+      <div class="disk-overview-head">
+        <strong class="disk-total-figure">{{ size(data.totalBytes) }}</strong>
+        <span class="disk-total-files">{{ controlStoragePanelText('fileCount', { totalFiles: integerFormat.format(data.totalFiles) }) }}</span>
       </div>
+      <div v-if="data.totalBytes" class="disk-meter" :aria-label="controlStoragePanelText('categoryUsage')">
+        <span v-for="item in shown" :key="item.key" :title="`${item.label} · ${size(item.bytes)} · ${item.percent.toFixed(1)}%`"
+          :style="{ flexGrow: item.bytes, backgroundColor: colors[item.key] }" />
+      </div>
+      <div v-if="shown.length" class="disk-legend">
+        <span v-for="item in shown" :key="item.key" class="disk-legend-item">
+          <span class="disk-swatch" :style="{ backgroundColor: colors[item.key] }" aria-hidden="true" />
+          <span class="disk-legend-name">{{ item.label }}</span>
+          <strong>{{ size(item.bytes) }}</strong>
+        </span>
+      </div>
+    </div>
+    <div class="disk-actions">
+      <button class="btn btn-primary btn-sm" type="button" v-bind="scanButton('preview')" @click="inspect">{{ busy === 'preview' ? controlStoragePanelText('scanning') : controlStoragePanelText('previewCleanup') }}</button>
+      <button class="btn btn-ghost btn-sm" type="button" v-bind="scanButton('duplicates')" @click="checkDuplicates">{{ busy === 'duplicates' ? controlStoragePanelText('checkingDuplicates') : controlStoragePanelText('findDuplicates') }}</button>
+      <button class="btn btn-ghost btn-sm" type="button" v-bind="scanButton('overview')" @click="refresh">{{ busy === 'overview' ? controlStoragePanelText('refreshing') : controlStoragePanelText('refresh') }}</button>
+      <button class="btn btn-quiet btn-sm disk-export-btn" type="button" :disabled="Boolean(busy)" @click="download"><ArchiveIcon name="download" />{{ controlStoragePanelText('export') }}</button>
+    </div>
+    <div v-if="data" v-memo="[data, shown, uiLocale]" class="disk-details">
       <div class="disk-categories">
         <details v-for="item in shown" :key="item.key" class="disk-category">
           <StudioDisclosureSummary>
-            <span class="disk-category-label">
+            <span class="disk-category-main">
               <span class="disk-swatch" :style="{ backgroundColor: colors[item.key] }" aria-hidden="true" />
-              <span>{{ controlStoragePanelText('categorySummary', { label: item.label, value: size(item.bytes), value2: item.percent.toFixed(1), files: item.files }) }}</span>
+              <span class="disk-category-name">{{ item.label }}</span>
+              <small class="disk-category-count">{{ controlStoragePanelText('itemCount', { files: integerFormat.format(item.files) }) }}</small>
+            </span>
+            <span class="disk-category-stats">
+              <strong>{{ size(item.bytes) }}</strong>
+              <small>{{ formatPercent(item.percent) }}</small>
             </span>
           </StudioDisclosureSummary>
-          <ul><li v-for="file in item.largest" :key="file.path"><span>{{ file.path }}</span><strong>{{ size(file.bytes) }}</strong></li></ul>
+          <ul v-if="item.largest.length" class="disk-file-list">
+            <li v-for="file in item.largest" :key="file.path">
+              <span class="disk-file-path" :title="file.path"><span v-if="splitPath(file.path).dir" class="disk-file-dir">{{ splitPath(file.path).dir }}/</span>{{ splitPath(file.path).name }}</span>
+              <strong>{{ size(file.bytes) }}</strong>
+            </li>
+          </ul>
         </details>
       </div>
-      <p v-if="data.partial">{{ controlStoragePanelText('partial') }}</p>
-    </div>
-    <div class="disk-actions">
-      <button class="btn btn-primary" type="button" v-bind="scanButton('preview')" @click="inspect">{{ busy === 'preview' ? controlStoragePanelText('scanning') : controlStoragePanelText('previewCleanup') }}</button>
-      <button class="btn btn-ghost" type="button" v-bind="scanButton('overview')" @click="refresh">{{ busy === 'overview' ? controlStoragePanelText('refreshing') : controlStoragePanelText('refresh') }}</button>
-      <button class="btn btn-ghost" type="button" v-bind="scanButton('duplicates')" @click="checkDuplicates">{{ busy === 'duplicates' ? controlStoragePanelText('checkingDuplicates') : controlStoragePanelText('findDuplicates') }}</button>
-      <button class="btn btn-ghost" type="button" :disabled="Boolean(busy)" @click="download"><ArchiveIcon name="download" />{{ controlStoragePanelText('export') }}</button>
+      <p v-if="data.partial" class="disk-note">{{ controlStoragePanelText('partial') }}</p>
     </div>
     <details class="disk-convert">
       <StudioDisclosureSummary>{{ controlStoragePanelText('convertOldPng') }}</StudioDisclosureSummary>
-      <p>{{ controlStoragePanelText('conversionPolicy') }}</p>
-      <label>{{ controlStoragePanelText('minAge') }}<input v-model.number="minimumAge" type="number" step="1" min="7" max="3650" :disabled="Boolean(busy)" />{{ controlStoragePanelText('days') }}</label>
-      <button class="btn btn-quiet" type="button" v-bind="scanButton('convert')" @click="inspectConversion">{{ busy === 'convert' ? controlStoragePanelText('checkingConversion') : controlStoragePanelText('previewConversion') }}</button>
+      <div class="disk-convert-body">
+        <p class="disk-note">{{ controlStoragePanelText('conversionPolicy') }}</p>
+        <div class="disk-convert-controls">
+          <label class="disk-convert-age">
+            <span>{{ controlStoragePanelText('minAge') }}</span>
+            <input v-model.number="minimumAge" class="input" type="number" step="1" min="7" max="3650" :disabled="Boolean(busy)" />
+            <span>{{ controlStoragePanelText('days') }}</span>
+          </label>
+          <button class="btn btn-ghost btn-sm" type="button" v-bind="scanButton('convert')" @click="inspectConversion">{{ busy === 'convert' ? controlStoragePanelText('checkingConversion') : controlStoragePanelText('previewConversion') }}</button>
+        </div>
+      </div>
     </details>
-    <p v-if="busy" role="status">{{ busy === 'apply' ? controlStoragePanelText('applying') : busy === 'bundle' ? controlStoragePanelText('bundling') : controlStoragePanelText('reading') }}</p>
-    <p v-if="error && !dialog" role="alert">{{ error }}</p>
-    <p v-if="notice" role="status">{{ notice }}</p>
+    <p v-if="busy" class="disk-note" role="status">{{ busy === 'apply' ? controlStoragePanelText('applying') : busy === 'bundle' ? controlStoragePanelText('bundling') : controlStoragePanelText('reading') }}</p>
+    <p v-if="error && !dialog" class="disk-error" role="alert">{{ error }}</p>
+    <p v-if="notice" class="disk-note" role="status">{{ notice }}</p>
     <div v-if="duplicates" class="disk-duplicates">
       <div class="disk-dup-head">
         <h3>{{ controlStoragePanelText('duplicatesTitle') }}</h3>
@@ -278,8 +307,8 @@ onScopeDispose(() => request?.abort())
           </button>
         </div>
       </div>
-      <p v-if="duplicatesPartial">{{ controlStoragePanelText('duplicateLimit') }}</p>
-      <p v-if="!duplicates.length">{{ controlStoragePanelText('noDuplicates') }}</p>
+      <p v-if="duplicatesPartial" class="disk-note">{{ controlStoragePanelText('duplicateLimit') }}</p>
+      <p v-if="!duplicates.length" class="disk-note">{{ controlStoragePanelText('noDuplicates') }}</p>
       <details v-for="group in duplicates" :key="group.id" class="disk-dup-group" :open="group.defaultOpen">
         <StudioDisclosureSummary>
           <span class="disk-dup-group-title">
@@ -332,47 +361,68 @@ onScopeDispose(() => request?.abort())
 </template>
 
 <style scoped>
-.disk-panel,.disk-details,.disk-duplicates { display:grid; gap:var(--s-4); }
+.disk-panel,.disk-details,.disk-duplicates { display:grid; gap:var(--s-3); }
 .disk-overview-hero { display:grid; gap:var(--s-3); padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); }
-.disk-total-figure { font-size:var(--fs-title-xs); font-weight:600; font-variant-numeric:tabular-nums; color:var(--text-primary); }
-.disk-legend { display:flex; flex-wrap:wrap; gap:var(--s-2); }
-.disk-legend-chip { display:inline-flex; align-items:center; gap:var(--s-1); padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); font-size:var(--fs-label-xs); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
-.disk-legend-chip strong { color:var(--text-primary); font-weight:600; }
-.disk-swatch { inline-size:8px; block-size:8px; border-radius:var(--r-pill); flex:none; }
-.disk-categories { display:grid; gap:var(--s-2); }
-.disk-category-label { display:inline-flex; align-items:center; gap:var(--s-2); min-width:0; }
-.disk-panel > header { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2) var(--s-4); }
-.disk-panel > header h2 { margin:0; }
-.disk-panel > header p { max-inline-size:48rem; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
-.disk-panel p { color:var(--text-secondary); margin:0; }
-.disk-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); }
-.disk-meter { display:flex; block-size:0.875rem; overflow:hidden; border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-elevated); }
+.disk-overview-head { display:flex; align-items:baseline; gap:var(--s-3); flex-wrap:wrap; }
+.disk-total-figure { font-size:var(--fs-title-sm); font-weight:600; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--text-primary); }
+.disk-total-files { font-size:var(--fs-label-sm); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.disk-meter { display:flex; block-size:0.625rem; overflow:hidden; border-radius:var(--r-pill); background:var(--bg-elevated); }
 .disk-meter span { flex-basis:0; min-width:0; }
-.disk-category ul,.disk-select { list-style:none; padding:0; }
-.disk-category li,.disk-select label { display:flex; gap:var(--s-2); align-items:start; justify-content:space-between; }
-.disk-category span,.disk-select span,.disk-duplicates li { overflow-wrap:anywhere; }
-.disk-select { display:grid; gap:var(--s-3); }
-.disk-dup-head { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2) var(--s-3); }
-.disk-dup-head h3 { margin:0; }
-.disk-dup-summary { font-size:var(--fs-label-sm); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.disk-legend { display:grid; grid-template-columns:repeat(auto-fill, minmax(12.5rem, 1fr)); gap:var(--s-2) var(--s-5); }
+.disk-legend-item { display:flex; align-items:center; gap:var(--s-2); min-width:0; font-size:var(--fs-label-xs); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.disk-legend-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.disk-legend-item strong { color:var(--text-primary); font-weight:600; flex-shrink:0; }
+.disk-swatch { inline-size:8px; block-size:8px; border-radius:var(--r-pill); flex:none; }
+.disk-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); }
+.disk-export-btn { margin-inline-start:auto; }
+@media (max-width:540px) { .disk-export-btn { margin-inline-start:0; } }
+.disk-categories { display:grid; gap:var(--s-2); }
+.disk-category,.disk-convert { border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); transition:border-color var(--motion-hover) var(--ease-out); }
+.disk-category:hover,.disk-convert:hover { border-color:var(--border-strong); }
+.disk-category > summary,.disk-convert > summary { padding:var(--s-2) var(--s-3); font-size:var(--fs-body-sm); color:var(--text-primary); cursor:pointer; }
+.disk-category-main { display:inline-flex; align-items:center; gap:var(--s-2); min-width:0; flex:1; }
+.disk-category-name { font-weight:500; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.disk-category-count { font-size:var(--fs-label-xs); color:var(--text-muted); font-variant-numeric:tabular-nums; flex-shrink:0; }
+.disk-category-stats { display:inline-flex; align-items:baseline; gap:var(--s-2); margin-inline-start:auto; padding-inline-end:var(--s-1); font-variant-numeric:tabular-nums; flex-shrink:0; }
+.disk-category-stats strong { font-size:var(--fs-body-sm); font-weight:600; color:var(--text-primary); }
+.disk-category-stats small { min-inline-size:2.4rem; text-align:right; font-size:var(--fs-label-xs); color:var(--text-muted); }
+.disk-file-list { list-style:none; margin:0 var(--s-3) var(--s-3); padding:var(--s-1) var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-sm); background:var(--bg-surface); }
+.disk-file-list li { display:flex; align-items:center; justify-content:space-between; gap:var(--s-3); padding:var(--s-1) 0; font-size:var(--fs-label-sm); border-bottom:1px solid var(--border-soft); }
+.disk-file-list li:last-child { border-bottom:0; }
+.disk-file-path { min-width:0; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text-primary); font-family:var(--font-mono); font-size:var(--fs-mono-xs); }
+.disk-file-dir { color:var(--text-muted); }
+.disk-file-list strong { flex-shrink:0; font-variant-numeric:tabular-nums; font-size:var(--fs-label-xs); font-weight:600; color:var(--text-secondary); }
+.disk-convert-body { display:grid; gap:var(--s-2); padding:0 var(--s-3) var(--s-3); }
+.disk-convert-controls { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3); }
+.disk-convert-age { display:inline-flex; align-items:center; gap:var(--s-2); font-size:var(--fs-label-sm); color:var(--text-secondary); }
+.disk-convert-age input { inline-size:5rem; min-block-size:2rem; padding:var(--s-1) var(--s-2); font-variant-numeric:tabular-nums; }
+.disk-note { color:var(--text-secondary); font-size:var(--fs-label-sm); margin:0; }
+.disk-error { color:var(--danger); font-size:var(--fs-label-sm); margin:0; }
+/* Duplicate cleanup (from main e46148bd0), aligned with the compact category cards. */
+.disk-dup-head { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2) var(--s-3); padding-inline:var(--s-1); }
+.disk-dup-head h3 { margin:0; font-size:var(--fs-body-sm); font-weight:600; color:var(--text-primary); }
+.disk-dup-summary { font-size:var(--fs-label-xs); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
 .disk-dup-bulk { margin-inline-start:auto; }
-.disk-dup-group { border:1px solid var(--border-soft); border-radius:var(--r-md); padding:var(--s-2) var(--s-3); background:var(--bg-base); }
+.disk-dup-group { border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); transition:border-color var(--motion-hover) var(--ease-out); }
+.disk-dup-group:hover { border-color:var(--border-strong); }
+.disk-dup-group > summary { padding:var(--s-2) var(--s-3); font-size:var(--fs-body-sm); color:var(--text-primary); cursor:pointer; }
 .disk-dup-group-title { display:inline-flex; align-items:center; gap:var(--s-2); min-width:0; flex:1; }
-.disk-dup-reclaim { margin-inline-start:auto; font-size:var(--fs-label-xs); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
-.disk-dup-files { list-style:none; padding:var(--s-2) 0 0; margin:0; display:grid; gap:var(--s-1); }
+.disk-dup-group-title input[type='checkbox'] { flex:none; margin:0; }
+.disk-dup-reclaim { margin-inline-start:auto; padding-inline-end:var(--s-1); font-size:var(--fs-label-xs); font-weight:600; color:var(--text-secondary); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.disk-dup-files { list-style:none; margin:0 var(--s-3) var(--s-3); padding:var(--s-1); border:1px solid var(--border-soft); border-radius:var(--r-sm); background:var(--bg-surface); display:grid; gap:2px; }
 .disk-dup-files li label { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:var(--s-2); align-items:center; padding:var(--s-1) var(--s-2); border-radius:var(--r-sm); cursor:pointer; font-size:var(--fs-label-sm); }
 .disk-dup-files li[data-keep='true'] label { background:color-mix(in srgb, var(--success) 10%, transparent); }
 .disk-dup-files li[data-remove='true'] label { background:color-mix(in srgb, var(--danger) 10%, transparent); }
-.disk-dup-path { overflow-wrap:anywhere; font-family:var(--font-mono); font-size:var(--fs-label-xs); }
+.disk-dup-path { min-width:0; overflow-wrap:anywhere; font-family:var(--font-mono); font-size:var(--fs-mono-xs); color:var(--text-primary); }
 .disk-dup-tag { font-size:var(--fs-label-xs); font-weight:600; color:var(--text-muted); white-space:nowrap; }
 .disk-dup-files li[data-keep='true'] .disk-dup-tag { color:var(--success-text); }
 .disk-dup-files li[data-remove='true'] .disk-dup-tag { color:var(--danger-text); }
-.disk-dup-footer { display:grid; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-surface); }
+.disk-dup-footer { display:grid; gap:var(--s-2); padding:var(--s-2) var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-surface); font-size:var(--fs-label-sm); }
 .disk-dup-footer-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); }
-.disk-select label span { flex:1; }
-.disk-select strong,.disk-category strong { flex-shrink:0; }
-.disk-convert { display:grid; gap:var(--s-2); padding:var(--s-2) var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }
-.disk-convert input { inline-size:6rem; margin:var(--s-2); }
+.disk-select { list-style:none; padding:0; display:grid; gap:var(--s-3); }
+.disk-select label { display:flex; gap:var(--s-2); align-items:start; justify-content:space-between; }
+.disk-select label span { flex:1; overflow-wrap:anywhere; }
+.disk-select strong { flex-shrink:0; }
 .disk-total { margin-inline-end:auto; font-variant-numeric:tabular-nums; }
 @media (max-width:540px) { .disk-total { flex-basis:100%; } }
 .disk-confirm { display:flex; align-items:center; gap:var(--s-2); }

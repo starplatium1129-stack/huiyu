@@ -1,16 +1,35 @@
 <template>
   <section class="catalog-editor" :aria-label="recordEditorText('editor')">
-    <header class="catalog-editor-head"><span class="catalog-editor-kind"><ArchiveIcon :name="icon" /></span><div><p>{{ CATALOG_LABELS[record.kind] }}<template v-if="record.id"> · {{ record.id }}</template></p><h2>{{ title }}</h2></div><small class="catalog-revision">{{ record.revision ? recordEditorText('revision', { revision: record.revision }) : recordEditorText('newItem') }}</small></header>
+    <header class="catalog-editor-head">
+      <span class="catalog-editor-thumb">
+        <RuntimeImage v-if="previewImage" :src="previewImage" v-slot="{ image, failed }">
+          <img v-if="image.src && !failed" v-bind="image" alt="" :class="{ 'is-mature': previewAdult }" />
+          <ArchiveIcon v-else :name="icon" />
+        </RuntimeImage>
+        <ArchiveIcon v-else :name="icon" />
+      </span>
+      <div class="catalog-editor-head-copy">
+        <div class="catalog-editor-meta">
+          <span class="catalog-preview-badge">{{ CATALOG_LABELS[record.kind] }}</span>
+          <span v-if="characterLabel" class="catalog-preview-badge is-character">{{ characterLabel }}</span>
+          <span v-if="categoryLabel" class="catalog-preview-badge">{{ categoryLabel }}</span>
+          <span v-if="previewAdult && adultLabel" class="catalog-preview-badge is-adult">{{ adultLabel }}</span>
+          <code v-if="record.id" class="catalog-editor-id">{{ record.id }}</code>
+        </div>
+        <h2>{{ title }}</h2>
+      </div>
+      <small class="catalog-revision">{{ record.revision ? recordEditorText('revision', { revision: record.revision }) : recordEditorText('newItem') }}</small>
+    </header>
     <template v-if="record.kind !== 'document'">
       <details v-for="section in sections" :key="section" class="catalog-writing-section" :open="defaultOpen(section) || forcedOpen.has(section)" @toggle="toggleSection(section, $event)">
         <StudioDisclosureSummary>{{ sectionLabel(section) }}</StudioDisclosureSummary>
         <div data-disclosure-content class="form-grid">
           <template v-if="defaultOpen(section) || revealedSections.has(section) || forcedOpen.has(section)">
-          <label v-for="field in fields.filter(f => f.section === section && !technicalPaths.has(f.path) && !derivedPaths.has(f.path))" :key="field.path" class="form-group" :class="{ 'form-group-full': field.type === 'long' || field.type === 'list' }" :data-catalog-field="field.path">
+          <label v-for="field in sectionFields(section)" :key="field.path" class="form-group" :class="{ 'form-group-full': isFullWidthField(field, sectionFields(section)) }" :data-catalog-field="field.path">
             <span class="field-label">{{ field.label }}</span>
             <ToggleSwitch v-if="field.type === 'boolean'" :model-value="Boolean(fieldValue(record.data, field.path))" :label="field.label" :disabled="fieldsDisabled || locked(field.path)" @update:model-value="update(field, $event)" />
             <StudioSelect v-else-if="fieldOptions.get(field.path)?.length" :model-value="String(fieldValue(record.data, field.path) ?? '')" :label="field.label" :disabled="fieldsDisabled || locked(field.path)" :options="fieldOptions.get(field.path)" :aria-invalid="fieldError?.field === field.path || undefined" :aria-describedby="fieldError?.field === field.path ? fieldErrorId : undefined" @update:model-value="update(field, String($event))" />
-            <textarea v-else-if="field.type === 'long' || field.type === 'list'" class="input" :value="text(field)" :rows="field.path === 'story' || field.path === 'profile.bg_story' ? 7 : 4" :disabled="fieldsDisabled || locked(field.path)" :placeholder="placeholder(field)" :aria-invalid="fieldError?.field === field.path || undefined" :aria-describedby="fieldError?.field === field.path ? fieldErrorId : undefined" @input="update(field, ($event.target as HTMLTextAreaElement).value)"></textarea>
+            <textarea v-else-if="field.type === 'long' || field.type === 'list'" class="input" :value="text(field)" :rows="field.path === 'profile.bg_story' ? 4 : 3" :disabled="fieldsDisabled || locked(field.path)" :placeholder="placeholder(field)" :aria-invalid="fieldError?.field === field.path || undefined" :aria-describedby="fieldError?.field === field.path ? fieldErrorId : undefined" @input="update(field, ($event.target as HTMLTextAreaElement).value)"></textarea>
             <input v-else class="input" :value="text(field)" :disabled="fieldsDisabled || locked(field.path)" :placeholder="placeholder(field)" :aria-invalid="fieldError?.field === field.path || undefined" :aria-describedby="fieldError?.field === field.path ? fieldErrorId : undefined" @input="update(field, ($event.target as HTMLInputElement).value)" />
             <span v-if="field.type === 'list'" class="catalog-field-note">{{ recordEditorText('perLine') }}</span>
             <span v-if="field.path === 'rating'" class="catalog-field-note">{{ recordEditorText('ratingSync') }}</span>
@@ -60,6 +79,7 @@ import { recordEditorText } from '@/i18n/recordEditor'
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
+import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import CatalogDocumentEditor from './CatalogDocumentEditor.vue'
@@ -69,7 +89,7 @@ import { catalogApi } from '@/api/catalogApi'
 import { CATALOG_FIELDS, fieldValue, setField, type CatalogField } from '@/composables/scene/catalogFields'
 import { CATALOG_LABELS, recordTitle } from '@/composables/scene/catalogFields'
 import type { CatalogFieldError } from '@/composables/scene/useCatalogMaintenance'
-const props = defineProps<{ disabled: boolean; characterNames: Record<string, string>; pending: CatalogChange[]; dirty: boolean; advanced: string | null; advancedError: string; fieldError: CatalogFieldError | null; editorSession: number }>()
+const props = defineProps<{ disabled: boolean; characterNames: Record<string, string>; pending: CatalogChange[]; dirty: boolean; advanced: string | null; advancedError: string; fieldError: CatalogFieldError | null; editorSession: number; previewImage?: string; previewAdult?: boolean; characterLabel?: string; categoryLabel?: string; adultLabel?: string }>()
 const fieldErrorId = `catalog-field-error-${useId()}`
 const record = defineModel<CatalogRecord>('record', { required: true })
 const emit = defineEmits<{ stage: []; duplicate: []; remove: []; fieldInput: []; advanced: [text: string, owner: number]; applyAdvanced: [owner: number]; discardAdvanced: [owner: number] }>()
@@ -78,6 +98,18 @@ const title = computed(() => recordTitle(record.value, recordEditorText('start')
 const icon = computed<ArchiveIconName>(() => ({ character: 'character', outfit: 'wardrobe', scene: 'scene', blueprint: 'spark', document: 'manager' } as const)[record.value.kind])
 const technicalPaths = new Set(['outfit.id', 'popular.exactTokens', 'popular.exactPrefixes', 'popular.supportedEngines', 'profile.portrait', 'compositionIntent', 'coverageTags'])
 const derivedPaths = new Set(['mature'])
+const pairedLongPaths = new Set(['story', 'storyJa', 'prompt', 'negative', 'animaCaption', 'promptProse', 'promptTokens', 'negativeTokens', 'nsfwProse', 'nsfwTokens'])
+function sectionFields(section: CatalogFieldsMessageKey) {
+  return fields.value.filter(f => f.section === section && !technicalPaths.has(f.path) && !derivedPaths.has(f.path))
+}
+function isFullWidthField(field: CatalogField, list: CatalogField[]) {
+  if (field.type === 'long' || field.type === 'list') return !pairedLongPaths.has(field.path)
+  if (field.path === 'title') {
+    const shortCount = list.filter(f => f.type !== 'long' && f.type !== 'list').length
+    return shortCount % 2 === 1
+  }
+  return false
+}
 const error = ref(''), advancedRevealed = ref(props.advanced !== null), advancedOpen = ref(props.advanced !== null)
 const owner = props.editorSession
 let disposed = false

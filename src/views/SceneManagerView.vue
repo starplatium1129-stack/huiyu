@@ -105,29 +105,11 @@
             <StudioPagination v-if="totalPages > 1" v-model="page" :pages="totalPages" :disabled="loading" :label="managerPageText('pagination')" />
           </section>
           <section v-show="showEditor" ref="editorPane" v-content-motion:fade="detailLoading ? false : editorSession" class="catalog-editor-pane" tabindex="-1" :aria-label="managerPageText('editor')" :aria-busy="detailLoading">
-            <button class="btn btn-quiet btn-sm catalog-back" type="button" @click="returnToList"><ArchiveIcon name="chevron-down" />{{ managerPageText('back') }}</button>
+            <button v-if="!libraryVisible" class="btn btn-quiet btn-sm catalog-back" type="button" @click="returnToList"><ArchiveIcon name="chevron-down" />{{ managerPageText('back') }}</button>
             <ArchiveStatePanel v-if="detailLoading" compact kind="loading" :title="managerPageText('opening')" />
             <template v-else-if="selected">
-              <div class="catalog-editor-preview-strip" :aria-label="managerPageText('recordPreview')">
-                <span class="catalog-preview-strip-thumb">
-                  <RuntimeImage v-if="selectedPreviewImage" :src="selectedPreviewImage" v-slot="{ image, failed }">
-                    <img v-if="image.src && !failed" v-bind="image" alt="" :class="{ 'is-mature': selectedPreviewAdult }" />
-                    <ArchiveIcon v-else :name="kindIcon(selected.kind)" />
-                  </RuntimeImage>
-                  <ArchiveIcon v-else :name="kindIcon(selected.kind)" />
-                </span>
-                <div class="catalog-preview-strip-copy">
-                  <div class="catalog-preview-strip-badges">
-                    <span class="catalog-preview-badge">{{ kindLabel(selected.kind) }}</span>
-                    <span v-if="selectedCharacterLabel" class="catalog-preview-badge is-character">{{ selectedCharacterLabel }}</span>
-                    <span v-if="selectedCategoryLabel" class="catalog-preview-badge">{{ selectedCategoryLabel }}</span>
-                    <span v-if="selectedPreviewAdult" class="catalog-preview-badge is-adult">{{ managerPageText('adultRating') }}</span>
-                  </div>
-                  <strong class="catalog-preview-strip-title">{{ recordTitle(selected) }}</strong>
-                </div>
-              </div>
               <p v-if="editorPendingNotice" class="catalog-feedback" role="status">{{ editorPendingNotice }}</p>
-              <CatalogRecordEditor :key="editorSession" v-model:record="selected" :advanced="advanced" :advanced-error="advancedError" :field-error="fieldError" :editor-session="editorSession" @advanced="updateAdvanced" @apply-advanced="applyAdvanced" @discard-advanced="discardAdvanced" @field-input="clearFieldError" :disabled="busy || !!editorPendingNotice" :character-names="characterNames" :pending="pending" :dirty="dirtyEditor" @stage="stage" @duplicate="add(true)" @remove="archiveContent" />
+              <CatalogRecordEditor :key="editorSession" v-model:record="selected" :preview-image="selectedPreviewImage" :preview-adult="selectedPreviewAdult" :character-label="selectedCharacterLabel" :category-label="selectedCategoryLabel" :adult-label="managerPageText('adultRating')" :advanced="advanced" :advanced-error="advancedError" :field-error="fieldError" :editor-session="editorSession" @advanced="updateAdvanced" @apply-advanced="applyAdvanced" @discard-advanced="discardAdvanced" @field-input="clearFieldError" :disabled="busy || !!editorPendingNotice" :character-names="characterNames" :pending="pending" :dirty="dirtyEditor" @stage="stage" @duplicate="add(true)" @remove="archiveContent" />
               <details v-if="selected.revision" class="catalog-history" :aria-busy="historyLoading">
                 <StudioDisclosureSummary>{{ managerPageText('history') }}</StudioDisclosureSummary>
                 <p v-if="historyLoading" role="status">{{ managerPageText('historyLoading') }}</p>
