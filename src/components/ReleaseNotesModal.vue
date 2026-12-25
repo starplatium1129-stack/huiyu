@@ -20,7 +20,7 @@ const props = defineProps<{
 const open = defineModel<boolean>('open', { default: false })
 
 const updater = getDesktopUpdater()
-const fallbackVersion = RELEASE_NOTES[0]?.version ?? '0.2.1'
+const fallbackVersion = RELEASE_NOTES[0]?.version ?? '0.2.5'
 const activeVersion = ref(fallbackVersion)
 
 function pickInitialVersion() {

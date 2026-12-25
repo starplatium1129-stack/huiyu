@@ -268,7 +268,7 @@ HUIYU is a personal, non-commercial hobby project shared with friends, with no a
 
 <p align="center">
   <a href="docs/INDEX.md">Documentation</a> &nbsp;·&nbsp;
-  <a href="docs/releases/v0.2.1.md">v0.2.1 Release Notes</a> &nbsp;·&nbsp;
+  <a href="docs/releases/v0.2.5.md">v0.2.5 Release Notes</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/releases">All Releases</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/issues">Report an Issue</a>
 </p>
