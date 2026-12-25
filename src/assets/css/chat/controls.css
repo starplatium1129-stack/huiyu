@@ -54,10 +54,9 @@
   letter-spacing: .025em;
 }
 
-.chat-page .room-model-settings { @apply tw:min-w-0 tw:max-w-full; }
-.chat-page .room-model-settings[open] { flex:1 0 100%; }
+.chat-page .room-model-settings { @apply tw:min-w-0 tw:max-w-full; flex:1 0 100%; }
+.chat-page .room-model-settings .model-controls { @apply tw:flex-wrap; }
 .chat-page .room-model-settings > summary { @apply tw:cursor-pointer; padding: var(--s-2) var(--s-3); @apply tw:text-secondary tw:text-label; border: 1px solid var(--border-soft); @apply tw:rounded-md; }
-.chat-page .room-model-settings[open] .model-controls { @apply tw:mt-s-3 tw:flex-wrap; }
 .chat-page .room-model-settings > summary:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
 .chat-page .model-controls {
   @apply tw:flex tw:items-center tw:justify-start tw:gap-s-2 tw:min-w-0;

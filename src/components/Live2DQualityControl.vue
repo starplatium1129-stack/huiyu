@@ -2,7 +2,6 @@
   <fieldset class="live2d-quality-control">
     <legend>
       <span>{{ tStageAvatarControls('qualityTitle') }}</span>
-      <small>{{ qualityHint }}</small>
     </legend>
     <StudioTooltip :content="tStageAvatarControls('qualityTip')">
       <div
@@ -41,7 +40,6 @@ const options = computed(() => [
   { value: 'standard' as const, label: tStageAvatarControls('qualityStandard'), caption: tStageAvatarControls('qualityStandardCaption') },
   { value: 'compact' as const, label: tStageAvatarControls('qualityCompact'), caption: tStageAvatarControls('qualityCompactCaption') },
 ])
-const qualityHint = computed(() => options.value.find(option => option.value === quality.value)?.caption || tStageAvatarControls('qualityOriginalCaption'))
 </script>
 
 <style scoped>

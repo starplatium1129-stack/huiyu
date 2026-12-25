@@ -16,26 +16,29 @@
       </div>
     </div>
 
-    <div class="api-provider-row">
-      <div class="api-field">
-        <label :for="id + '-vendor'">{{ chatRoomApiText('provider') }}</label>
-        <StudioSelect :id="id + '-vendor'" :model-value="vendor" :label="chatRoomApiText('provider')" :groups="providerGroups" :disabled="locked"
-          @update:model-value="selectVendor($event as ApiVendor)" />
-      </div>
-      <div v-if="preset.keyUrl || preset.docsUrl" class="api-provider-help api-help-links">
-        <a v-if="preset.keyUrl" :href="preset.keyUrl" target="_blank" rel="noopener noreferrer" :aria-label="chatRoomApiText('getKeyNewWindow')">{{ chatRoomApiText('getKey') }}</a>
-        <a v-if="preset.docsUrl" :href="preset.docsUrl" target="_blank" rel="noopener noreferrer" :aria-label="chatRoomApiText('docsNewWindow')">{{ chatRoomApiText('docs') }}</a>
-      </div>
+    <div class="api-field">
+      <span class="api-field-head api-provider-head">
+        <span class="api-field-label-group">
+          <label :for="id + '-vendor'">{{ chatRoomApiText('provider') }}</label>
+          <StudioTooltip side="bottom" :content="chatRoomApiText(providerHelp[preset.value])">
+            <button type="button" class="api-help-dot" :aria-label="chatRoomApiText('providerHelp')">?</button>
+          </StudioTooltip>
+        </span>
+        <span v-if="preset.keyUrl || preset.docsUrl" class="api-help-links">
+          <a v-if="preset.keyUrl" :href="preset.keyUrl" target="_blank" rel="noopener noreferrer" :aria-label="chatRoomApiText('getKeyNewWindow')">{{ chatRoomApiText('getKey') }}</a>
+          <a v-if="preset.docsUrl" :href="preset.docsUrl" target="_blank" rel="noopener noreferrer" :aria-label="chatRoomApiText('docsNewWindow')">{{ chatRoomApiText('docs') }}</a>
+        </span>
+      </span>
+      <StudioSelect :id="id + '-vendor'" :model-value="vendor" :label="chatRoomApiText('provider')" :groups="providerGroups" :disabled="locked"
+        @update:model-value="selectVendor($event as ApiVendor)" />
     </div>
-
-    <p class="api-provider-description">{{ chatRoomApiText(providerHelp[preset.value]) }}</p>
 
     <div v-if="needsKey" class="api-field">
       <label :for="id + '-key'">{{ chatRoomApiText('apiKey') }}</label>
       <div class="api-key-field">
         <input :id="id + '-key'" v-model.trim="apiKeyProxy" class="input" :type="showApiKey ? 'text' : 'password'" :disabled="locked"
           maxlength="1000" :placeholder="chatRoomApiText('pasteKey')" autocomplete="off" required spellcheck="false" />
-        <button class="btn btn-quiet btn-sm" type="button" :disabled="locked" :aria-label="showApiKey ? chatRoomApiText('hideKey') : chatRoomApiText('showKey')" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? chatRoomApiText('hide') : chatRoomApiText('show') }}</button>
+        <button class="btn btn-ghost btn-sm" type="button" :disabled="locked" :aria-label="showApiKey ? chatRoomApiText('hideKey') : chatRoomApiText('showKey')" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? chatRoomApiText('hide') : chatRoomApiText('show') }}</button>
       </div>
     </div>
 
@@ -56,22 +59,22 @@
     <details class="api-connection-settings" :open="connectionOpen" @toggle="onConnectionToggle">
       <StudioDisclosureSummary>
         <span>{{ chatRoomApiText('connection') }}</span>
-        <span class="api-disclosure-meta" :data-error="Boolean(addressError) || undefined">{{ addressError ? chatRoomApiText('invalidAddress') : connectionHostLabel }}</span>
+        <span class="api-disclosure-meta" :data-error="Boolean(visibleAddressError) || undefined">{{ visibleAddressError ? chatRoomApiText('invalidAddress') : connectionHostLabel }}</span>
       </StudioDisclosureSummary>
       <div class="api-connection-body" data-disclosure-content>
         <label class="api-field">
           <span>{{ chatRoomApiText('endpoint') }}</span>
           <input v-model.trim="baseUrlProxy" class="input" type="url" maxlength="500" :disabled="locked"
-            placeholder="https://api.example.com/v1" autocomplete="url" required :aria-invalid="Boolean(addressError)"
-            :aria-describedby="addressError ? id + '-address-help' : undefined" />
-          <small v-if="addressError" :id="id + '-address-help'" class="api-address-error">{{ addressError }}</small>
+            placeholder="https://api.example.com/v1" autocomplete="url" required :aria-invalid="Boolean(visibleAddressError)"
+            :aria-describedby="visibleAddressError ? id + '-address-help' : undefined" @blur="endpointTouched = true" />
+          <small v-if="visibleAddressError" :id="id + '-address-help'" class="api-address-error">{{ visibleAddressError }}</small>
         </label>
         <div v-if="!needsKey" class="api-field">
           <label :for="id + '-key'">{{ chatRoomApiText('accessKey') }}<small>{{ chatRoomApiText('optional') }}</small></label>
           <div class="api-key-field">
             <input :id="id + '-key'" v-model.trim="apiKeyProxy" class="input" :type="showApiKey ? 'text' : 'password'" :disabled="locked"
               maxlength="1000" :placeholder="chatRoomApiText('optionalHint')" autocomplete="off" spellcheck="false" />
-            <button class="btn btn-quiet btn-sm" type="button" :disabled="locked" :aria-label="showApiKey ? chatRoomApiText('hideKey') : chatRoomApiText('showKey')" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? chatRoomApiText('hide') : chatRoomApiText('show') }}</button>
+            <button class="btn btn-ghost btn-sm" type="button" :disabled="locked" :aria-label="showApiKey ? chatRoomApiText('hideKey') : chatRoomApiText('showKey')" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? chatRoomApiText('hide') : chatRoomApiText('show') }}</button>
           </div>
         </div>
         <div class="api-connection-actions">
@@ -85,8 +88,7 @@
       <p v-if="hint" class="api-test-status" role="status">{{ hint }}</p>
       <p v-if="statusText" class="api-test-status" :data-state="state" role="status">{{ statusText }}</p>
       <div class="api-settings-buttons">
-        <p v-if="!preset.local" class="api-model-note">{{ usageNote }}</p>
-        <StudioTooltip :content="saveHint || undefined" :anchor="!canSave">
+        <StudioTooltip :content="saveHint || (!preset.local ? usageNote : undefined)" :anchor="!canSave">
           <button class="btn btn-primary" type="submit" :disabled="!canSave">{{ chatRoomApiText('save') }}</button>
         </StudioTooltip>
       </div>
@@ -359,13 +361,15 @@ const providerHelp = {
 const id = useId()
 const showApiKey = ref(false)
 const desktopCredentials = Boolean(getDesktopCapabilities())
+const endpointTouched = ref(false)
 onUnmounted(registerMaintenanceParticipant(() => { throw new Error('OPEN_API_SETTINGS') }))
-watch(() => props.vendor, () => { showApiKey.value = false })
+watch(() => props.vendor, () => { showApiKey.value = false; endpointTouched.value = false })
 const { preset, needsKey, providerGroups, addressError, baseUrlProxy, modelProxy, apiKeyProxy, locked, connectionOpen,
   fetchingModels, clearingKey, state, statusText, modelOptions, freeModelsOnly, filteringFreeModels, usageNote, connectionHint, saveHint, canFetchModels, canSave,
   selectVendor, fetchModels, cancelFetch, clearPersonalKey } = useChatApiEditor(props, emit)
+const visibleAddressError = computed(() => (endpointTouched.value || props.baseUrl.trim().length > 0) ? addressError.value : '')
 const readinessBadge = computed<{ tone: 'ready' | 'warning' | 'danger'; label: string }>(() => {
-  if (addressError.value) return { tone: 'danger', label: chatRoomApiText('invalidAddress') }
+  if (visibleAddressError.value) return { tone: 'danger', label: chatRoomApiText('invalidAddress') }
   if (needsKey.value && !props.apiKey.trim()) return { tone: 'warning', label: chatRoomApiText('needsKey') }
   if (!props.model.trim()) return { tone: 'warning', label: chatRoomApiText('needsModel') }
   return { tone: 'ready', label: chatRoomApiText('ready') }
@@ -385,6 +389,7 @@ function handleSubmit(event: Event) {
   }
   const form = event.currentTarget as HTMLElement
   if (addressError.value) {
+    endpointTouched.value = true
     connectionOpen.value = true
     void nextTick(() => {
       const el = form.querySelector<HTMLInputElement>('input[type="url"]')
@@ -408,7 +413,7 @@ function handleSubmit(event: Event) {
 </script>
 
 <style scoped>
-.api-settings { container:chat-api / inline-size; }
+.api-settings { container:chat-api / inline-size; gap:var(--s-3); }
 .api-head-badges { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); }
 .api-ready-pill { display:inline-flex; align-items:center; gap:var(--s-1); padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); font-size:var(--fs-label-xs); font-weight:500; line-height:var(--lh-label); color:var(--text-secondary); }
 .api-ready-pill[data-state='ready'] { color:var(--success-text); }
@@ -419,12 +424,14 @@ function handleSubmit(event: Event) {
 .api-disclosure-meta[data-error='true'] { color:var(--danger-text); font-family:var(--font-sans); }
 .api-disclosure-meta[data-active='true'] { color:var(--success-text); font-family:var(--font-sans); }
 .api-disclosure-meta + :deep(.studio-disclosure-chevron) { margin-inline-start:0; }
-.api-provider-row { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--s-2); align-items:end; }
-.api-provider-help { min-height:var(--control-height-sm); align-items:center; }
-.api-provider-description { margin:0; color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:1.6; }
-.api-provider-help, .api-host-advanced { color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:1.6; }
-.api-help-links { display:flex; flex-wrap:wrap; gap:var(--s-2) var(--s-4); }
-.api-help-links a { color:var(--character-ink, var(--accent)); text-decoration:underline; text-underline-offset:3px; }
+.api-field-head { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); width:100%; }
+.api-field-label-group { display:inline-flex; align-items:center; gap:var(--s-1); }
+.api-help-dot { display:inline-grid; place-items:center; width:16px; height:16px; padding:0; border:1px solid var(--border-strong); border-radius:var(--r-pill); background:transparent; color:var(--text-muted); font-size:10px; line-height:1; cursor:help; }
+.api-help-dot:hover, .api-help-dot:focus-visible { color:var(--text-primary); border-color:var(--text-secondary); outline:none; }
+.api-provider-head { min-height:20px; }
+.api-host-advanced { color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:1.6; }
+.api-help-links { display:inline-flex; flex-wrap:wrap; gap:var(--s-2) var(--s-3); font-size:var(--fs-label-xs); font-weight:400; }
+.api-help-links a { color:var(--character-ink, var(--accent)); text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
 .api-model-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s-3); align-items:end; }
 .api-model-row > :last-child { align-self:end; }
 .api-fetch-models { white-space:nowrap; }
@@ -432,16 +439,11 @@ function handleSubmit(event: Event) {
 .api-connection-settings > summary, .api-host-advanced > summary { cursor:pointer; padding:var(--s-2) 0; }
 .api-connection-body { display:grid; gap:var(--s-3); padding-top:var(--s-2); }
 .api-connection-actions { display:flex; flex-wrap:wrap; gap:var(--s-2); }
-.api-settings-buttons { align-items:center; }
-.api-settings-buttons .api-model-note { margin:0 auto 0 0; }
+.api-settings-buttons { align-items:center; justify-content:flex-end; }
 .api-host-advanced p { margin:var(--s-2) 0; }
 .api-test-status[data-state="warning"] { color:var(--warning-text); }
 .api-field .api-address-error { color:var(--danger-text); }
 .api-field > label small { font-weight:400; }
-@container chat-api (min-width:25rem) {
-  .api-provider-row:has(.api-provider-help) { grid-template-columns:minmax(0,1fr) auto; gap:var(--s-3); }
-  .api-provider-help { min-height:var(--control-height); }
-}
 @container chat-api (max-width:20rem) {
   .api-model-row { grid-template-columns:minmax(0,1fr); }
   .api-model-row > :last-child { justify-self:start; }

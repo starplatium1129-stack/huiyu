@@ -1,7 +1,6 @@
 <template>
-  <details class="room-model-settings" open>
-    <StudioDisclosureSummary>{{ chatRoomModelsText('model') }}</StudioDisclosureSummary>
-    <div data-disclosure-content class="model-controls">
+  <section class="room-model-settings" :aria-label="chatRoomModelsText('model')">
+    <div class="model-controls">
       <div class="provider-switch studio-segments studio-segments--compact" data-fluid-glass role="group" :aria-label="chatRoomModelsText('source')">
         <AnimatedSelection />
         <button v-if="isLocalHost" type="button" :class="{ active: chatProvider === 'strata' }"
@@ -116,7 +115,7 @@
         </div>
       </details>
     </div>
-  </details>
+  </section>
 </template>
 
 <script setup lang="ts">
@@ -288,8 +287,9 @@ const emit = defineEmits<{
 .model-select[aria-busy='true'] :deep(.async-panel-loading) { width:100%; min-width:0; overflow:hidden; line-height:inherit; white-space:nowrap; }
 .model-select[aria-busy='true'] :deep(.studio-orbit-spinner) { flex:none; width:22px; height:22px; }
 @media (pointer:coarse) { .model-select[aria-busy='true'] :deep(.async-panel-feedback) { min-height:46px; } }
-.api-model-controls > :deep(.studio-tooltip-anchor) { width:100%; min-width:0; }
-.api-settings-toggle { width:100%; min-width:0; max-width:100%; justify-content:space-between; text-align:left; }
+.api-model-controls { width:100%; min-width:0; }
+.api-model-controls > :deep(.studio-tooltip-anchor) { display:flex; width:100%; min-width:0; }
+.api-settings-toggle { box-sizing:border-box; width:100%; min-width:0; max-width:100%; margin:0; justify-content:space-between; text-align:left; }
 .api-settings-toggle > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .local-model-help { flex-basis:100%; margin:0; color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:1.6; }
 .model-more-settings { flex-basis:100%; color:var(--text-secondary); font-size:var(--fs-label-sm); }

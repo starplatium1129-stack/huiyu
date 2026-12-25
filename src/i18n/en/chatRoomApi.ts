@@ -7,6 +7,7 @@ export default {
   savedLocally: "Saved locally",
   sessionOnly: "This session only",
   provider: "Provider",
+  providerHelp: "Provider notes",
   getKeyNewWindow: "Get a key (opens in a new window)",
   getKey: "Get a key",
   docsNewWindow: "Official documentation (opens in a new window)",

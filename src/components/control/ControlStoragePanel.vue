@@ -24,11 +24,18 @@ type Disk = { totalBytes: number; totalFiles: number; partial: boolean;
   categories: Record<string, { files: number; bytes: number; largest: Size[] }> }
 type Entry = Size & { id: string; reason: string; outputBytes?: number }
 type Preview = { planId: string; items: Entry[]; partial: boolean }
-type Duplicate = { files: string[]; bytes: number }
+type DuplicateFile = { id: string; path: string }
+type Duplicate = { id: string; files: DuplicateFile[]; bytes: number; defaultOpen?: boolean }
+type DuplicatePlan = { planId: string; groups: Duplicate[]; partial: boolean }
 const data = shallowRef<Disk | null>(null)
 const preview = shallowRef<Preview | null>(null)
 const duplicates = shallowRef<Duplicate[] | null>(null)
+const duplicatePlanId = ref('')
 const duplicatesPartial = ref(false)
+const keepByGroup = ref<Record<string, string>>({})
+const selectedDupGroups = shallowRef<string[]>([])
+const dupConfirmed = ref(false)
+const selectedDupGroupSet = computed(() => new Set(selectedDupGroups.value))
 const selected = shallowRef<string[]>([])
 const checkedIds = computed(() => new Set(selected.value))
 const dialog = ref(false), confirmed = ref(false)
@@ -121,9 +128,74 @@ function apply() {
     data.value = null
   })
 }
+const duplicateFilesToRemove = computed(() => {
+  const list = duplicates.value ?? []
+  const groupSet = selectedDupGroupSet.value
+  const ids: string[] = []
+  let bytes = 0
+  for (const group of list) {
+    if (!groupSet.has(group.id)) continue
+    const keepId = keepByGroup.value[group.id] || group.files[0]?.id
+    for (const file of group.files) {
+      if (file.id !== keepId) {
+        ids.push(file.id)
+        bytes += group.bytes
+      }
+    }
+  }
+  return { ids, bytes }
+})
+const totalDuplicateReclaim = computed(() => (duplicates.value ?? []).reduce((sum, g) => sum + g.bytes * Math.max(0, g.files.length - 1), 0))
+function toggleDupGroup(groupId: string, event: Event) {
+  const next = new Set(selectedDupGroups.value)
+  if ((event.currentTarget as HTMLInputElement).checked) next.add(groupId)
+  else next.delete(groupId)
+  selectedDupGroups.value = [...next]
+  dupConfirmed.value = false
+}
+function setDupKeeper(groupId: string, fileId: string) {
+  keepByGroup.value = { ...keepByGroup.value, [groupId]: fileId }
+  dupConfirmed.value = false
+}
+function selectAllDuplicates() {
+  selectedDupGroups.value = (duplicates.value ?? []).map(g => g.id)
+  dupConfirmed.value = false
+}
+function clearDupSelection() {
+  selectedDupGroups.value = []
+  dupConfirmed.value = false
+}
 function checkDuplicates() {
-  return run('duplicates', async signal => (await call('duplicates', signal)).json() as Promise<{ groups: Duplicate[]; partial: boolean }>, result => {
-    duplicates.value = result.groups; duplicatesPartial.value = result.partial
+  return run('duplicates', async signal => (await call('duplicates', signal, { dryRun: true })).json() as Promise<DuplicatePlan>, result => {
+    duplicatePlanId.value = result.planId
+    const defaultOpen = result.groups.length <= 5
+    duplicates.value = result.groups.map(group => ({ ...group, defaultOpen }))
+    duplicatesPartial.value = result.partial
+    const keepers: Record<string, string> = {}
+    for (const group of result.groups) keepers[group.id] = group.files[0]?.id ?? ''
+    keepByGroup.value = keepers
+    selectedDupGroups.value = []
+    dupConfirmed.value = false
+  })
+}
+function applyDuplicates() {
+  const planId = duplicatePlanId.value
+  const ids = duplicateFilesToRemove.value.ids
+  if (!planId || !ids.length || !dupConfirmed.value) return
+  return run('applyDuplicates', async signal => (await call('duplicates', signal, {
+    dryRun: false, planId, confirmation: storageConfirmationToken(false), selected: ids,
+  })).json() as Promise<{ removed: string[]; skipped: string[]; freedBytes: number }>, result => {
+    notice.value = controlStoragePanelText('applied', {
+      value: controlStoragePanelText('cleaned'),
+      count: result.removed.length,
+      value2: size(result.freedBytes),
+      value3: result.skipped.length ? controlStoragePanelText('skipped', { length: result.skipped.length }) : '',
+    })
+    duplicates.value = null
+    duplicatePlanId.value = ''
+    selectedDupGroups.value = []
+    dupConfirmed.value = false
+    data.value = null
   })
 }
 function download() {
@@ -185,7 +257,7 @@ onScopeDispose(() => request?.abort())
       <button class="btn btn-primary" type="button" v-bind="scanButton('preview')" @click="inspect">{{ busy === 'preview' ? controlStoragePanelText('scanning') : controlStoragePanelText('previewCleanup') }}</button>
       <button class="btn btn-ghost" type="button" v-bind="scanButton('overview')" @click="refresh">{{ busy === 'overview' ? controlStoragePanelText('refreshing') : controlStoragePanelText('refresh') }}</button>
       <button class="btn btn-ghost" type="button" v-bind="scanButton('duplicates')" @click="checkDuplicates">{{ busy === 'duplicates' ? controlStoragePanelText('checkingDuplicates') : controlStoragePanelText('findDuplicates') }}</button>
-      <button class="btn btn-quiet" type="button" :disabled="Boolean(busy)" @click="download"><ArchiveIcon name="download" />{{ controlStoragePanelText('export') }}</button>
+      <button class="btn btn-ghost" type="button" :disabled="Boolean(busy)" @click="download"><ArchiveIcon name="download" />{{ controlStoragePanelText('export') }}</button>
     </div>
     <details class="disk-convert">
       <StudioDisclosureSummary>{{ controlStoragePanelText('convertOldPng') }}</StudioDisclosureSummary>
@@ -197,13 +269,45 @@ onScopeDispose(() => request?.abort())
     <p v-if="error && !dialog" role="alert">{{ error }}</p>
     <p v-if="notice" role="status">{{ notice }}</p>
     <div v-if="duplicates" class="disk-duplicates">
-      <h3>{{ controlStoragePanelText('duplicatesTitle') }}</h3>
+      <div class="disk-dup-head">
+        <h3>{{ controlStoragePanelText('duplicatesTitle') }}</h3>
+        <span v-if="duplicates.length" class="disk-dup-summary">{{ controlStoragePanelText('duplicateGroupCount', { groups: duplicates.length, value: size(totalDuplicateReclaim) }) }}</span>
+        <div v-if="duplicates.length" class="disk-dup-bulk">
+          <button class="btn btn-quiet btn-sm" type="button" :disabled="Boolean(busy)" @click="selectedDupGroups.length === duplicates.length ? clearDupSelection() : selectAllDuplicates()">
+            {{ selectedDupGroups.length === duplicates.length ? controlStoragePanelText('duplicateClearSelection') : controlStoragePanelText('duplicateSelectAll') }}
+          </button>
+        </div>
+      </div>
       <p v-if="duplicatesPartial">{{ controlStoragePanelText('duplicateLimit') }}</p>
       <p v-if="!duplicates.length">{{ controlStoragePanelText('noDuplicates') }}</p>
-      <details v-for="group in duplicates" :key="group.files[0]">
-        <StudioDisclosureSummary>{{ controlStoragePanelText('copies', { value: size(group.bytes), length: group.files.length }) }}</StudioDisclosureSummary>
-        <ul><li v-for="file in group.files" :key="file">{{ file }}</li></ul>
+      <details v-for="group in duplicates" :key="group.id" class="disk-dup-group" :open="group.defaultOpen">
+        <StudioDisclosureSummary>
+          <span class="disk-dup-group-title">
+            <input type="checkbox" :checked="selectedDupGroupSet.has(group.id)" :disabled="Boolean(busy)" :aria-label="controlStoragePanelText('copies', { value: size(group.bytes), length: group.files.length })" @click.stop @change="toggleDupGroup(group.id, $event)" />
+            <span>{{ controlStoragePanelText('copies', { value: size(group.bytes), length: group.files.length }) }}</span>
+            <strong class="disk-dup-reclaim">{{ controlStoragePanelText('duplicateReclaimable', { value: size(group.bytes * Math.max(0, group.files.length - 1)) }) }}</strong>
+          </span>
+        </StudioDisclosureSummary>
+        <ul class="disk-dup-files">
+          <li v-for="file in group.files" :key="file.id" :data-keep="keepByGroup[group.id] === file.id || undefined" :data-remove="selectedDupGroupSet.has(group.id) && keepByGroup[group.id] !== file.id || undefined">
+            <label>
+              <input type="radio" :name="`keep-${group.id}`" :checked="keepByGroup[group.id] === file.id" :disabled="Boolean(busy)" @change="setDupKeeper(group.id, file.id)" />
+              <span class="disk-dup-path">{{ file.path }}</span>
+              <span v-if="keepByGroup[group.id] === file.id || selectedDupGroupSet.has(group.id)" class="disk-dup-tag">{{ keepByGroup[group.id] === file.id ? controlStoragePanelText('duplicateKeep') : controlStoragePanelText('duplicateRemove') }}</span>
+            </label>
+          </li>
+        </ul>
       </details>
+      <div v-if="duplicateFilesToRemove.ids.length" class="disk-dup-footer">
+        <label class="disk-confirm">
+          <input v-model="dupConfirmed" type="checkbox" :disabled="Boolean(busy)" />
+          {{ controlStoragePanelText('agreeDeleteDuplicates') }}
+        </label>
+        <div class="disk-dup-footer-actions">
+          <span class="disk-total" role="status">{{ controlStoragePanelText('totalSelected', { length: duplicateFilesToRemove.ids.length, value: size(duplicateFilesToRemove.bytes) }) }}</span>
+          <button class="btn btn-danger btn-sm" type="button" :disabled="!dupConfirmed || Boolean(busy)" @click="applyDuplicates">{{ busy === 'applyDuplicates' ? controlStoragePanelText('applying') : controlStoragePanelText('duplicateCleanupBtn') }}</button>
+        </div>
+      </div>
     </div>
   </section>
   <StudioDialog v-model:open="dialog" :title="conversion ? controlStoragePanelText('previewConversion') : controlStoragePanelText('cleanupTitle')" size="lg" :closedby="busy === 'apply' ? 'none' : 'closerequest'" :show-close="busy !== 'apply'" @close="releasePreview">
@@ -248,8 +352,26 @@ onScopeDispose(() => request?.abort())
 .disk-category li,.disk-select label { display:flex; gap:var(--s-2); align-items:start; justify-content:space-between; }
 .disk-category span,.disk-select span,.disk-duplicates li { overflow-wrap:anywhere; }
 .disk-select { display:grid; gap:var(--s-3); }
+.disk-dup-head { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2) var(--s-3); }
+.disk-dup-head h3 { margin:0; }
+.disk-dup-summary { font-size:var(--fs-label-sm); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.disk-dup-bulk { margin-inline-start:auto; }
+.disk-dup-group { border:1px solid var(--border-soft); border-radius:var(--r-md); padding:var(--s-2) var(--s-3); background:var(--bg-base); }
+.disk-dup-group-title { display:inline-flex; align-items:center; gap:var(--s-2); min-width:0; flex:1; }
+.disk-dup-reclaim { margin-inline-start:auto; font-size:var(--fs-label-xs); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.disk-dup-files { list-style:none; padding:var(--s-2) 0 0; margin:0; display:grid; gap:var(--s-1); }
+.disk-dup-files li label { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:var(--s-2); align-items:center; padding:var(--s-1) var(--s-2); border-radius:var(--r-sm); cursor:pointer; font-size:var(--fs-label-sm); }
+.disk-dup-files li[data-keep='true'] label { background:color-mix(in srgb, var(--success) 10%, transparent); }
+.disk-dup-files li[data-remove='true'] label { background:color-mix(in srgb, var(--danger) 10%, transparent); }
+.disk-dup-path { overflow-wrap:anywhere; font-family:var(--font-mono); font-size:var(--fs-label-xs); }
+.disk-dup-tag { font-size:var(--fs-label-xs); font-weight:600; color:var(--text-muted); white-space:nowrap; }
+.disk-dup-files li[data-keep='true'] .disk-dup-tag { color:var(--success-text); }
+.disk-dup-files li[data-remove='true'] .disk-dup-tag { color:var(--danger-text); }
+.disk-dup-footer { display:grid; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-surface); }
+.disk-dup-footer-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); }
 .disk-select label span { flex:1; }
 .disk-select strong,.disk-category strong { flex-shrink:0; }
+.disk-convert { display:grid; gap:var(--s-2); padding:var(--s-2) var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }
 .disk-convert input { inline-size:6rem; margin:var(--s-2); }
 .disk-total { margin-inline-end:auto; font-variant-numeric:tabular-nums; }
 @media (max-width:540px) { .disk-total { flex-basis:100%; } }

@@ -439,6 +439,38 @@ pub struct Duplicate {
     bytes: u64,
 }
 
+#[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DuplicateFileView {
+    pub id: String,
+    pub path: String,
+}
+
+#[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DuplicateGroupView {
+    pub id: String,
+    pub bytes: u64,
+    pub files: Vec<DuplicateFileView>,
+}
+
+#[derive(Clone)]
+struct PinnedDuplicateFile {
+    id: String,
+    display: String,
+    base: PathBuf,
+    relative: PathBuf,
+    identity: file_identity::FileId,
+    version: file_identity::Version,
+    bytes: u64,
+}
+
+#[derive(Clone)]
+pub struct PinnedDuplicateGroup {
+    pub public: DuplicateGroupView,
+    files: Vec<PinnedDuplicateFile>,
+}
+
 #[derive(Default)]
 pub struct DiskSources {
     pub models: Option<PathBuf>,
@@ -469,6 +501,21 @@ fn display(row: &Row, scope: &str) -> String {
 }
 
 fn duplicates(root: &Path, extra: Option<&Path>) -> Result<(Vec<Duplicate>, bool)> {
+    let (groups, partial) = duplicate_groups(root, extra)?;
+    let list = groups
+        .into_iter()
+        .map(|group| Duplicate {
+            files: group.files.into_iter().map(|f| f.display).collect(),
+            bytes: group.public.bytes,
+        })
+        .collect();
+    Ok((list, partial))
+}
+
+fn duplicate_groups(
+    root: &Path,
+    extra: Option<&Path>,
+) -> Result<(Vec<PinnedDuplicateGroup>, bool)> {
     let (rows, mut partial) = inspect_all(root)?;
     let (external, additional, capped) = supplemental_models(root, extra)?;
     partial |= capped;
@@ -492,9 +539,9 @@ fn duplicates(root: &Path, extra: Option<&Path>) -> Result<(Vec<Duplicate>, bool
         }
     }
     let mut remaining = 32u64 << 30;
-    let mut duplicate = Vec::new();
+    let mut groups = Vec::new();
     for (bytes, group) in sizes.into_iter().filter(|(_, group)| group.len() > 1) {
-        let mut hashes: HashMap<[u8; 32], Vec<(String, file_identity::FileId)>> = HashMap::new();
+        let mut hashes: HashMap<[u8; 32], Vec<PinnedDuplicateFile>> = HashMap::new();
         for (base, row, prefix) in group {
             if bytes > remaining {
                 partial = true;
@@ -524,29 +571,123 @@ fn duplicates(root: &Path, extra: Option<&Path>) -> Result<(Vec<Duplicate>, bool
                 continue;
             }
             remaining -= bytes;
+            let display_path = display(&row, prefix);
             hashes
                 .entry(sha.finalize().into())
                 .or_default()
-                .push((display(&row, prefix), id));
-        }
-        for mut files in hashes.into_values() {
-            files.sort_by(|a, b| a.0.cmp(&b.0));
-            if files.iter().skip(1).any(|(_, id)| id != &files[0].1) {
-                duplicate.push(Duplicate {
-                    files: files.into_iter().map(|(name, _)| name).collect(),
+                .push(PinnedDuplicateFile {
+                    id: uuid::Uuid::new_v4().to_string(),
+                    display: display_path,
+                    base: base.to_path_buf(),
+                    relative: row.relative,
+                    identity: id,
+                    version,
                     bytes,
                 });
+        }
+        for mut files in hashes.into_values() {
+            files.sort_by(|a, b| a.display.cmp(&b.display));
+            if files.iter().skip(1).any(|f| f.identity != files[0].identity) {
+                let public = DuplicateGroupView {
+                    id: uuid::Uuid::new_v4().to_string(),
+                    bytes,
+                    files: files
+                        .iter()
+                        .map(|f| DuplicateFileView {
+                            id: f.id.clone(),
+                            path: f.display.clone(),
+                        })
+                        .collect(),
+                };
+                groups.push(PinnedDuplicateGroup { public, files });
             }
         }
     }
-    duplicate.sort_by(|a, b| {
-        b.bytes
-            .cmp(&a.bytes)
-            .then_with(|| a.files[0].cmp(&b.files[0]))
+    groups.sort_by(|a, b| {
+        b.public
+            .bytes
+            .cmp(&a.public.bytes)
+            .then_with(|| a.files[0].display.cmp(&b.files[0].display))
     });
-    partial |= duplicate.len() > 100;
-    duplicate.truncate(100);
-    Ok((duplicate, partial))
+    partial |= groups.len() > 100;
+    groups.truncate(100);
+    Ok((groups, partial))
+}
+
+fn duplicate_matches(row: &PinnedDuplicateFile) -> bool {
+    let Ok((meta, identity, version)) = inspect(&row.base, &row.relative) else {
+        return false;
+    };
+    identity == row.identity && version == row.version && meta.len() == row.bytes
+}
+
+fn apply_duplicates(
+    groups: Vec<PinnedDuplicateGroup>,
+    selected: Vec<String>,
+) -> Result<DiskCleanupReceipt> {
+    if selected.is_empty() || selected.len() > 500 {
+        return Err(ApiError::invalid("确认清理必须选择 1–500 项"));
+    }
+    let choices: HashSet<_> = selected.iter().map(String::as_str).collect();
+    if choices.len() != selected.len() {
+        return Err(ApiError::invalid("清理选择与预览不一致"));
+    }
+    let all_ids: HashSet<_> = groups
+        .iter()
+        .flat_map(|g| g.files.iter().map(|f| f.id.as_str()))
+        .collect();
+    if !choices.iter().all(|id| all_ids.contains(id)) {
+        return Err(ApiError::invalid("清理选择与预览不一致"));
+    }
+    let mut receipt = DiskCleanupReceipt::default();
+    for group in groups {
+        let to_remove: Vec<&PinnedDuplicateFile> = group
+            .files
+            .iter()
+            .filter(|f| choices.contains(f.id.as_str()))
+            .collect();
+        if to_remove.is_empty() {
+            continue;
+        }
+        let keepers: Vec<&PinnedDuplicateFile> = group
+            .files
+            .iter()
+            .filter(|f| !choices.contains(f.id.as_str()))
+            .collect();
+        if keepers.is_empty() {
+            return Err(ApiError::invalid("每组重复文件至少需要保留 1 份"));
+        }
+        // Verify at least one unselected copy is still intact on disk before deleting anything.
+        let keeper_intact = keepers.iter().any(|k| duplicate_matches(k));
+        if !keeper_intact {
+            for row in to_remove {
+                receipt.skipped.push(row.id.clone());
+            }
+            continue;
+        }
+        let mut deleted_identities: Vec<file_identity::FileId> = Vec::new();
+        for row in to_remove {
+            // Never delete a path whose underlying inode is also one of the kept copies.
+            if keepers.iter().any(|k| k.identity == row.identity) {
+                receipt.skipped.push(row.id.clone());
+                continue;
+            }
+            if duplicate_matches(row)
+                && managed_path(&row.base, &row.relative)
+                    .ok()
+                    .is_some_and(|p| fs::remove_file(p).is_ok())
+            {
+                if !deleted_identities.contains(&row.identity) {
+                    deleted_identities.push(row.identity);
+                    receipt.freed_bytes += row.bytes;
+                }
+                receipt.removed.push(row.id.clone());
+            } else {
+                receipt.skipped.push(row.id.clone());
+            }
+        }
+    }
+    Ok(receipt)
 }
 
 async fn blocking<T: Send + 'static>(
@@ -649,6 +790,20 @@ impl Storage {
         let root = self.root.clone();
         blocking(move || duplicates(&root, models.as_deref())).await
     }
+    pub async fn disk_duplicates_preview_for(
+        &self,
+        models: Option<PathBuf>,
+    ) -> Result<(Vec<PinnedDuplicateGroup>, bool)> {
+        let root = self.root.clone();
+        blocking(move || duplicate_groups(&root, models.as_deref())).await
+    }
+    pub async fn disk_duplicates_apply(
+        &self,
+        groups: Vec<PinnedDuplicateGroup>,
+        selected: Vec<String>,
+    ) -> Result<DiskCleanupReceipt> {
+        blocking(move || apply_duplicates(groups, selected)).await
+    }
 }
 
 #[cfg(test)]
@@ -698,6 +853,40 @@ mod tests {
         assert!(leased.is_file(), "an intervening lease must protect the file");
         assert_eq!(receipt.freed_bytes, 6);
         assert!(!orphan.exists() && raced.exists() && models.join("test.safetensors").exists());
+        storage.close().await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn duplicate_cleanup_keeps_at_least_one_copy_and_removes_selected() {
+        let root = tempfile::tempdir().unwrap();
+        let storage = Storage::open(root.path().to_owned(), "dup-fixture".into(), true)
+            .await
+            .unwrap();
+        let models = root.path().join("inference/models");
+        fs::create_dir_all(&models).unwrap();
+        let keep = models.join("a.safetensors");
+        let extra = models.join("b.safetensors");
+        fs::write(&keep, b"identical-bytes").unwrap();
+        fs::write(&extra, b"identical-bytes").unwrap();
+
+        let (groups, _) = storage.disk_duplicates_preview_for(None).await.unwrap();
+        assert_eq!(groups.len(), 1);
+        assert_eq!(groups[0].public.files.len(), 2);
+
+        // Attempting to delete every copy in a group must be rejected.
+        let both: Vec<String> = groups[0].public.files.iter().map(|f| f.id.clone()).collect();
+        assert!(storage.disk_duplicates_apply(groups.clone(), both).await.is_err());
+        assert!(keep.exists() && extra.exists());
+
+        // Deleting one copy succeeds and leaves the other intact.
+        let target = groups[0].public.files[1].id.clone();
+        let receipt = storage
+            .disk_duplicates_apply(groups, vec![target.clone()])
+            .await
+            .unwrap();
+        assert_eq!(receipt.removed, vec![target]);
+        assert_eq!(receipt.freed_bytes, 15);
+        assert!(keep.exists() && !extra.exists());
         storage.close().await.unwrap();
     }
 

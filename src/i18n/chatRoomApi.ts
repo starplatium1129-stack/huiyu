@@ -7,6 +7,7 @@ const messages = {
   savedLocally: "本机保存",
   sessionOnly: "仅本次会话",
   provider: "服务商",
+  providerHelp: "服务商说明",
   getKeyNewWindow: "获取密钥，在新窗口打开",
   getKey: "获取密钥",
   docsNewWindow: "官方说明，在新窗口打开",

@@ -70,5 +70,9 @@ defineExpose({ open, close })
 .character-settings-close { @apply tw:grid; place-items: center; flex: 0 0 44px; @apply tw:h-[44px]; border: 1px solid var(--border-soft); @apply tw:rounded-md; background: var(--bg-surface); @apply tw:text-primary tw:cursor-pointer; }
 .character-settings-close svg { @apply tw:w-[20px] tw:h-[20px]; }
 .character-settings-dialog .character-controls-panel { @apply tw:static tw:min-h-0; max-height: none; @apply tw:overflow-auto; overscroll-behavior: contain; @apply tw:p-s-4; border: 0; border-radius: 0; box-shadow: none; }
+.character-controls-panel :deep(.stage-settings-stack) { display: grid; gap: var(--s-3); }
+.character-controls-panel :deep(.stage-settings-card) { display: grid; gap: var(--s-3); padding: var(--s-3); border: 1px solid var(--border-soft); border-radius: var(--r-lg); background: var(--bg-surface); margin: 0; }
+.character-controls-panel :deep(.stage-settings-card .live2d-quality-control) { margin: 0; }
+.character-controls-panel :deep(.stage-settings-row-actions) { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .character-settings-dialog :focus-visible { outline: none; box-shadow: var(--focus-shadow); }
 </style>

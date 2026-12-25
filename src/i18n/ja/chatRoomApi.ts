@@ -7,6 +7,7 @@ export default {
   savedLocally: "ローカルに保存",
   sessionOnly: "このセッションのみ",
   provider: "プロバイダー",
+  providerHelp: "プロバイダー補足",
   getKeyNewWindow: "キーを取得（新しいウィンドウで開く）",
   getKey: "キーを取得",
   docsNewWindow: "公式ドキュメント（新しいウィンドウで開く）",

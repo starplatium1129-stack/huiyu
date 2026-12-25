@@ -6,7 +6,7 @@ use crate::{
     host::Session,
     storage::{
         Storage,
-        disk_diagnostics::{Conversion, DiskSources, PinnedCandidate},
+        disk_diagnostics::{Conversion, DiskSources, PinnedCandidate, PinnedDuplicateGroup},
     },
 };
 use axum::{
@@ -29,6 +29,7 @@ struct Plan {
 enum Rows {
     Cleanup(Vec<PinnedCandidate>),
     Convert(Vec<Conversion>),
+    Duplicates(Vec<PinnedDuplicateGroup>),
 }
 static PLANS: LazyLock<Mutex<Vec<Plan>>> = LazyLock::new(|| Mutex::new(Vec::new()));
 static SCANS: LazyLock<tokio::sync::Semaphore> = LazyLock::new(|| tokio::sync::Semaphore::new(2));
@@ -83,7 +84,78 @@ pub(crate) async fn perform(
             let (rows, partial) = storage
                 .disk_duplicates_for(Some(state.config.ai_workspace_root.clone()))
                 .await?;
-            Json(json!({ "groups":rows,"partial":partial,"readOnly":true })).into_response()
+            Json(json!({ "groups":rows,"partial":partial,"readOnly":false })).into_response()
+        }
+        (&Method::POST, "duplicates") if body.len() <= 64 * 1024 => {
+            let input: Cleanup = serde_json::from_slice(body)?;
+            if input.dry_run {
+                if input.plan_id.is_some()
+                    || !input.selected.is_empty()
+                    || input.confirmation.is_some()
+                    || input.days.is_some()
+                {
+                    return Err(ApiError::invalid("预览请求不能包含执行参数"));
+                }
+                let _permit = SCANS
+                    .try_acquire()
+                    .map_err(|_| ApiError::new(409, "DISK_SCAN_BUSY", "存储扫描正在运行"))?;
+                let (groups, partial) = storage
+                    .disk_duplicates_preview_for(Some(state.config.ai_workspace_root.clone()))
+                    .await?;
+                let view = groups
+                    .iter()
+                    .map(|g| serde_json::to_value(&g.public).expect("duplicate group serializes"))
+                    .collect::<Vec<_>>();
+                let plan_id = uuid::Uuid::new_v4().to_string();
+                if !groups.is_empty() {
+                    let mut plans = PLANS.lock().map_err(|_| plan_missing())?;
+                    plans.retain(|plan| {
+                        plan.expires > Instant::now()
+                            && (plan.principal != session.principal_id
+                                || plan.epoch != session.runtime_epoch)
+                    });
+                    if plans.len() >= 8 {
+                        plans.remove(0);
+                    }
+                    plans.push(Plan {
+                        key: plan_id.clone(),
+                        workspace: session.workspace_id.clone(),
+                        epoch: session.runtime_epoch.clone(),
+                        principal: session.principal_id.clone(),
+                        expires: Instant::now() + Duration::from_secs(300),
+                        rows: Rows::Duplicates(groups),
+                    });
+                }
+                Json(json!({"dryRun":true,"planId":plan_id,"groups":view,"partial":partial}))
+                    .into_response()
+            } else {
+                if input.confirmation.as_deref() != Some("确认清理")
+                    || input.selected.is_empty()
+                    || input.days.is_some()
+                {
+                    return Err(ApiError::invalid("请先预览，再逐项确认清理"));
+                }
+                let key = input.plan_id.as_deref().ok_or_else(plan_missing)?;
+                let plan = {
+                    let mut plans = PLANS.lock().map_err(|_| plan_missing())?;
+                    plans.retain(|plan| plan.expires > Instant::now());
+                    let index = plans
+                        .iter()
+                        .position(|plan| {
+                            plan.key == key
+                                && plan.workspace == session.workspace_id
+                                && plan.principal == session.principal_id
+                                && plan.epoch == session.runtime_epoch
+                        })
+                        .ok_or_else(plan_missing)?;
+                    plans.remove(index)
+                };
+                let Rows::Duplicates(groups) = plan.rows else {
+                    return Err(plan_missing());
+                };
+                let receipt = storage.disk_duplicates_apply(groups, input.selected).await?;
+                Json(serde_json::to_value(receipt)?).into_response()
+            }
         }
         (&Method::POST, "cleanup" | "convert") if body.len() <= 24 * 1024 => {
             let conversion = action == "convert";

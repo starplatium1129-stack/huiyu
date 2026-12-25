@@ -1,8 +1,10 @@
 @reference "./tailwind.css";
 /* Shared, borderless character presentation; view chrome belongs to each surface. */
-.open-character-stage .stage-framing { @apply tw:grid tw:gap-s-2 tw:min-w-0; padding: var(--s-3) 0; border: 0; @apply tw:text-primary; }
-.open-character-stage .stage-framing legend { @apply tw:text-secondary tw:text-label; }
-.open-character-stage .stage-framing .stage-framing-row { @apply tw:grid; grid-template-columns: 2em minmax(0, 1fr); @apply tw:items-center tw:gap-s-3 tw:whitespace-nowrap; }
+.open-character-stage .stage-framing { @apply tw:grid tw:gap-s-2 tw:min-w-0; margin: 0; padding: var(--s-3); border: 1px solid var(--border-soft); border-radius: var(--r-lg); background: var(--bg-surface); @apply tw:text-primary; }
+.open-character-stage .stage-framing-head { @apply tw:flex tw:items-center tw:justify-between tw:gap-s-2; }
+.open-character-stage .stage-framing legend { padding: 0; @apply tw:text-primary tw:text-label-sm; font-weight: 600; }
+.open-character-stage .stage-framing .stage-framing-row { @apply tw:grid; grid-template-columns: 3.5em minmax(0, 1fr) 3.4em; @apply tw:items-center tw:gap-s-2 tw:whitespace-nowrap; font-size: var(--fs-label-xs); color: var(--text-secondary); }
+.open-character-stage .stage-framing .stage-framing-val { text-align: end; font-variant-numeric: tabular-nums; color: var(--text-primary); font-family: var(--font-mono); }
 .open-character-stage .character-controls-panel { @apply tw:text-primary; }
 .open-character-stage .character-about summary { @apply tw:text-secondary; }
 
@@ -12,7 +14,6 @@
 .open-character-stage .live2d-wardrobe {
   @apply tw:relative;
   z-index: var(--z-raised);
-  @apply tw:mt-s-2;
 }
 
 .open-character-stage .wardrobe-trigger {
@@ -145,7 +146,7 @@
 
 /* Settings travel through Teleport: controls own their styles independently of the route. */
 .open-character-stage .character-controls-panel { @apply tw:grid tw:gap-s-3; }
-.open-character-stage .character-about { @apply tw:text-secondary tw:text-label-sm; }
+.open-character-stage .character-about { padding: var(--s-2) var(--s-3); border: 1px solid var(--border-soft); border-radius: var(--r-lg); background: var(--bg-surface); @apply tw:text-secondary tw:text-label-sm; }
 .open-character-stage .character-about summary { width: fit-content; @apply tw:min-h-[32px] tw:cursor-pointer; }
 .open-character-stage .character-caption,
 .open-character-stage .character-description { margin: var(--s-2) 0 0; @apply tw:text-secondary tw:text-label-sm tw:leading-body tw:whitespace-normal; }

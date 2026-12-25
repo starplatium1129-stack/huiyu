@@ -72,13 +72,7 @@
         </div>
       </div>
       <CharacterStageSettings ref="controlsRef" :companion="surface === 'companion'" :character-id="activeId">
-      <button v-if="localStudio" type="button" class="btn btn-ghost" @click="openModelStudio">{{ chatRoomStageText('studio') }}</button>
-      <Anime25DSettings :runtime="anime" />
-      <details class="character-about">
-        <StudioDisclosureSummary>{{ chatRoomStageText('about', { name: character.name }) }}</StudioDisclosureSummary>
-        <p class="character-caption">{{ character.caption }}</p>
-        <p class="character-description">{{ character.description }}</p>
-      </details>
+      <div class="stage-settings-stack">
       <div
         v-if="live2d.ready.value"
         class="live2d-wardrobe"
@@ -136,16 +130,30 @@
         </div>
       </div>
       <Live2DExtensionNotice v-if="live2d.extension.value && live2d.extension.value.state !== 'ready'" :extension="live2d.extension.value" />
-      <Live2DQualityControl />
-      <button v-if="live2d.ready.value" type="button" class="btn btn-ghost" @click="handleAvatarAction">{{ chatRoomStageText('switchStatic') }}</button>
-      <fieldset v-if="live2d.ready.value || anime.active.value" class="stage-framing">
-        <legend>{{ chatRoomStageText('framing') }}</legend>
-        <div class="stage-framing-row"><span>{{ chatRoomStageText('size') }}</span><StudioSlider compact :show-value="false" :min="0.65" :max="2.2" :step="0.05" :model-value="framing.zoom" :aria-label="chatRoomStageText('characterSize')" @update:model-value="updateFraming('zoom', $event)" /></div>
-        <div class="stage-framing-row"><span>{{ chatRoomStageText('horizontal') }}</span><StudioSlider compact :show-value="false" :min="-25" :max="25" :step="1" :model-value="framing.x" :aria-label="chatRoomStageText('horizontalPos')" @update:model-value="updateFraming('x', $event)" /></div>
-        <div class="stage-framing-row"><span>{{ chatRoomStageText('vertical') }}</span><StudioSlider compact :show-value="false" :min="-25" :max="25" :step="1" :model-value="framing.y" :aria-label="chatRoomStageText('verticalPos')" @update:model-value="updateFraming('y', $event)" /></div>
-        <button class="btn btn-ghost" type="button" @click="resetFraming">{{ chatRoomStageText('reset') }}</button>
+      <section class="stage-settings-card">
+        <Live2DQualityControl />
+        <div v-if="live2d.ready.value || localStudio" class="stage-settings-row-actions">
+          <button v-if="live2d.ready.value" type="button" class="btn btn-ghost btn-sm" @click="handleAvatarAction">{{ chatRoomStageText('switchStatic') }}</button>
+          <button v-if="localStudio" type="button" class="btn btn-ghost btn-sm" @click="openModelStudio">{{ chatRoomStageText('studio') }}</button>
+        </div>
+      </section>
+      <fieldset v-if="live2d.ready.value || anime.active.value" class="stage-framing stage-settings-card">
+        <div class="stage-framing-head">
+          <legend>{{ chatRoomStageText('framing') }}</legend>
+          <button class="btn btn-quiet btn-sm" type="button" @click="resetFraming">{{ chatRoomStageText('reset') }}</button>
+        </div>
+        <div class="stage-framing-row"><span>{{ chatRoomStageText('size') }}</span><StudioSlider compact :show-value="false" :min="0.65" :max="2.2" :step="0.05" :model-value="framing.zoom" :aria-label="chatRoomStageText('characterSize')" @update:model-value="updateFraming('zoom', $event)" /><output class="stage-framing-val">{{ framing.zoom.toFixed(2) }}×</output></div>
+        <div class="stage-framing-row"><span>{{ chatRoomStageText('horizontal') }}</span><StudioSlider compact :show-value="false" :min="-25" :max="25" :step="1" :model-value="framing.x" :aria-label="chatRoomStageText('horizontalPos')" @update:model-value="updateFraming('x', $event)" /><output class="stage-framing-val">{{ framing.x }}%</output></div>
+        <div class="stage-framing-row"><span>{{ chatRoomStageText('vertical') }}</span><StudioSlider compact :show-value="false" :min="-25" :max="25" :step="1" :model-value="framing.y" :aria-label="chatRoomStageText('verticalPos')" @update:model-value="updateFraming('y', $event)" /><output class="stage-framing-val">{{ framing.y }}%</output></div>
       </fieldset>
+      <Anime25DSettings :runtime="anime" />
       <Live2DCapabilityReport v-if="live2d.adapterReport.value" :report="live2d.adapterReport.value" />
+      <details class="character-about">
+        <StudioDisclosureSummary>{{ chatRoomStageText('about', { name: character.name }) }}</StudioDisclosureSummary>
+        <p class="character-caption">{{ character.caption }}</p>
+        <p class="character-description">{{ character.description }}</p>
+      </details>
+      </div>
       </CharacterStageSettings>
     </div>
   </aside>
