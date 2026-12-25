@@ -3,6 +3,7 @@
 import { computed, nextTick, onActivated, onDeactivated, onScopeDispose, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useMotionPreference } from '@/composables/useMotionPreference'
+import { cssTimeToMilliseconds } from '@/utils/motionPreference'
 import { suppressAccidentalStop } from '@/utils/drawingFeedback'
 import { tUiControls } from '@/i18n/uiControls'
 
@@ -57,6 +58,14 @@ function flightFrames(): Keyframe[] {
 }
 
 const reduced = useMotionPreference(), plane = ref<HTMLElement | null>(null)
+function readMotionToken(name: string, fallback: string) {
+  if (typeof document === 'undefined') return fallback
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
+}
+function readMotionMs(name: string, fallbackMs: number) {
+  const parsed = cssTimeToMilliseconds(readMotionToken(name, `${fallbackMs}ms`))
+  return Number.isFinite(parsed) ? parsed : fallbackMs
+}
 const flying = ref(false), feedback = ref<'idle' | 'done' | 'back'>('idle')
 let active = true, revision = 0, flightId = '', busyStartedAt = props.busy ? Date.now() : 0
 let animations: Animation[] = []
@@ -79,18 +88,19 @@ watch(() => props.turnId, async (id, previous) => {
   await nextTick()
   if (!active || request !== revision || !plane.value || reduced.value) return
   flying.value = true
-  animations.push(plane.value.animate(flightFrames(), { duration: 1500, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'both' }))
+  const flightDuration = 1500
+  animations.push(plane.value.animate(flightFrames(), { duration: flightDuration, easing: readMotionToken('--ease-in-out', 'ease-in-out'), fill: 'both' }))
   const bubble = [...(props.messageHost?.querySelectorAll<HTMLElement>('[data-mid]') ?? [])].find(element => element.dataset.mid === id)
   if (bubble) animations.push(bubble.animate([
     { opacity: 0, transform: 'translate(10px,18px) scale(.6)', transformOrigin: '100% 100%' },
     { opacity: 1, transform: 'none', transformOrigin: '100% 100%' },
-  ], { duration: 500, easing: 'cubic-bezier(.3,1.5,.5,1)' }))
+  ], { duration: readMotionMs('--motion-route-cut', 520), easing: readMotionToken('--spring-bounce', 'ease-out') }))
   flightTimer = setTimeout(() => {
     if (request !== revision) return
     flying.value = false
     for (const animation of animations) animation.cancel()
     animations = []
-  }, 1580)
+  }, flightDuration + readMotionMs('--motion-press-in', 80))
 })
 watch(() => props.busy, busy => {
   busyStartedAt = busy ? Date.now() : 0
@@ -101,7 +111,7 @@ watch(() => props.busy, busy => {
     feedback.value = 'done'
     resetTimer = setTimeout(() => {
       feedback.value = 'back'
-      resetTimer = setTimeout(() => { feedback.value = 'idle' }, 600)
+      resetTimer = setTimeout(() => { feedback.value = 'idle' }, readMotionMs('--motion-atmosphere', 620))
     }, 900)
   }
 })
@@ -141,7 +151,7 @@ onScopeDispose(deactivate)
 <style scoped>
 .u005 { --control-press-transform:none; position:relative; display:grid; place-items:center; flex:none; width:var(--control-height); height:var(--control-height); border:0; padding:0; border-radius:var(--r-md); background:linear-gradient(140deg,var(--accent-violet),var(--accent)); color:var(--text-inverse); cursor:pointer; isolation:isolate; }
 .u005 .archive-icon { width:20px; height:20px; }
-.u005-idle { display:grid; place-items:center; transform:translate(-1px,1px) rotate(-18deg); transition:transform var(--motion-route-cut) var(--spring-bounce),opacity var(--motion-control); }
+.u005-idle { display:grid; place-items:center; transform:translate(-1px,1px) rotate(-18deg); transition:transform var(--motion-route-cut) var(--spring-bounce),opacity var(--motion-control) var(--ease-out); }
 .u005[data-busy='true'] { background:var(--bg-elevated); color:var(--text-primary); }
 .u005[data-busy='true'] .u005-idle { opacity:0; transform:translate(10px,-10px) rotate(-30deg) scale(.6); }
 .u005-stop,.u005-check { position:absolute; }
@@ -153,15 +163,15 @@ onScopeDispose(deactivate)
 .u005[data-busy='true'] .u005-ring { opacity:1; animation:u005-ring 1.4s linear infinite; }
 .u005-check { opacity:0; }
 /* compositor-exempt: One short success stroke in a fixed-size icon; reduced motion disables the transition. */
-.u005-check :deep(path) { stroke-dasharray:24; stroke-dashoffset:24; transition:stroke-dashoffset .35s .05s; }
+.u005-check :deep(path) { stroke-dasharray:24; stroke-dashoffset:24; transition:stroke-dashoffset var(--motion-surface) var(--motion-press-in); }
 .u005[data-feedback='done']:not([data-busy='true']) { background:var(--success); color:var(--text-inverse); }
 .u005[data-feedback='done']:not([data-busy='true']) .u005-check { opacity:1; }
 .u005[data-feedback='done'] .u005-check :deep(path) { stroke-dashoffset:0; }
 .u005[data-feedback='done'] .u005-idle { opacity:0; }
-.u005[data-feedback='back'] .u005-idle { animation:u005-back .6s var(--spring-soft) both; }
+.u005[data-feedback='back'] .u005-idle { animation:u005-back var(--motion-atmosphere) var(--spring-soft) both; }
 .u005-plane { position:absolute; left:calc(50% - 17px); top:calc(50% - 15px); width:34px; height:30px; opacity:0; color:var(--accent); pointer-events:none; }
 .u005-plane .archive-icon { width:100%; height:100%; }
-.u005-trail { position:absolute; right:calc(50% - 140px); bottom:calc(50% - 10px); width:340px; height:340px; overflow:visible; opacity:0; pointer-events:none; transition:opacity .6s; }
+.u005-trail { position:absolute; right:calc(50% - 140px); bottom:calc(50% - 10px); width:340px; height:340px; overflow:visible; opacity:0; pointer-events:none; transition:opacity var(--motion-atmosphere) var(--ease-out); }
 .u005-trail path { fill:none; stroke:var(--accent); stroke-width:1.6; stroke-linecap:round; stroke-dasharray:1.5 6; }
 .u005[data-flying='true'] .u005-trail { opacity:.7; }
 @media (hover:hover) and (pointer:fine) { .u005:where(:hover:not(:focus-visible):not(:disabled):not([data-busy='true']):not([data-feedback='done']):not([data-reduced-motion='true'])) .u005-idle { transform:translate(2px,-2px) rotate(-8deg) scale(1.12); } }

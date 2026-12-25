@@ -78,15 +78,15 @@
 .pb .stage-feedback-enter-from,.pb .stage-feedback-leave-to { opacity:0; }
 .pb .stage-idle-copy-slot { display:grid; justify-items:center; }
 .pb .stage-idle-copy-frame { grid-area:1/1; width:100%; }
-.pb .stage-copy-swap-enter-active { transition:opacity 200ms var(--ease-out), transform 220ms var(--ease-out); }
-.pb .stage-copy-swap-leave-active { transition:opacity 160ms var(--ease-out), transform 180ms var(--ease-out); }
+.pb .stage-copy-swap-enter-active { transition:opacity var(--motion-hover) var(--ease-out), transform var(--motion-hover) var(--ease-out); }
+.pb .stage-copy-swap-leave-active { transition:opacity var(--motion-hover) var(--ease-out), transform var(--motion-hover) var(--ease-out); }
 .pb .stage-copy-swap-enter-from { opacity:0; transform:translateY(5px); }
 .pb .stage-copy-swap-leave-to { opacity:0; transform:translateY(-4px); }
 :root[data-reduced-motion='true'] .pb :is(.stage-copy-swap-enter-active,.stage-copy-swap-leave-active) { transition:none; }
 @media (prefers-reduced-motion:reduce) {
   :root:not([data-motion='full']) .pb :is(.stage-copy-swap-enter-active,.stage-copy-swap-leave-active) { transition:none; }
 }
-.pb .result-art-plane .result-image.is-arriving { animation:stage-result-arrival 460ms cubic-bezier(.16,1,.3,1) both; }
+.pb .result-art-plane .result-image.is-arriving { animation:stage-result-arrival var(--motion-route) var(--ease-out) both; }
 @keyframes stage-result-arrival {
   from { opacity:.22; transform:scale(.978) translateY(6px); }
   to { opacity:1; transform:none; }
@@ -106,17 +106,17 @@
   100% { opacity:0; transform:scale(1.05); }
 }
 :root[data-theme-style='terraria'] .pb .result-art-plane .result-image.is-arriving {
-  animation:stage-result-arrival-terraria 340ms steps(5,end) both;
+  animation:stage-result-arrival-terraria var(--motion-surface) steps(5,end) both;
 }
 :root[data-theme-style='manga'] .pb .result-art-plane .result-image.is-arriving {
-  animation:stage-result-arrival-manga 380ms var(--m-flip,var(--ease-out)) both;
+  animation:stage-result-arrival-manga var(--motion-surface) var(--m-flip,var(--ease-out)) both;
 }
-.pb .result-art-plane .result-arrival-sheen { --cel-sheen-duration:440ms; }
+.pb .result-art-plane .result-arrival-sheen { --cel-sheen-duration:var(--motion-route); }
 .pb .result-art-plane .result-arrival-focus { border-radius:inherit; }
 .pb .result-art-plane .result-arrival-pixel-glint {
   position:absolute; inset:0; z-index:var(--z-raised); pointer-events:none;
   border:3px solid var(--editorial-gold);
-  animation:stage-result-pixel-glint 320ms steps(5,end) both;
+  animation:stage-result-pixel-glint var(--motion-control) steps(5,end) both;
 }
 @media (prefers-reduced-motion:reduce) {
   :root:not([data-motion='full']) .pb .result-art-plane .result-image.is-arriving { animation:none; }
@@ -151,7 +151,7 @@
 .pb .stage-live-preview.is-standby .stage-preview-ambient,
 .pb .stage-live-preview.is-handover .stage-preview-ambient {
   opacity:0;
-  transition:opacity 360ms var(--ease-out);
+  transition:opacity var(--motion-surface) var(--ease-out);
 }
 .pb .stage-preview-ambient-layer {
   width:100%; height:100%; object-fit:cover;
@@ -167,7 +167,7 @@
   overflow:hidden;
   box-shadow:var(--shadow-lg);
   background:var(--preview-paper);
-  transition:box-shadow 320ms var(--ease-out);
+  transition:box-shadow var(--motion-control) var(--ease-out);
 }
 .pb .stage-preview-frame::after {
   content:"";
@@ -175,7 +175,7 @@
   border-radius:inherit;
   border:1px solid color-mix(in srgb, var(--preview-live-accent, var(--preview-ink)) 18%, var(--border-soft));
   pointer-events:none;
-  transition:opacity 280ms var(--ease-out), border-color 240ms var(--ease-out);
+  transition:opacity var(--motion-control) var(--ease-out), border-color var(--motion-hover) var(--ease-out);
 }
 .pb .stage-live-preview.is-handover .stage-preview-frame {
   box-shadow:none;
@@ -203,7 +203,7 @@
     contrast(calc(1.04 + var(--preview-sketch, 0) * .08));
 }
 .pb .stage-preview-surface--curr.is-morphing {
-  animation:stage-preview-morph 260ms var(--ease-out) both;
+  animation:stage-preview-morph var(--motion-hover) var(--ease-out) both;
 }
 @keyframes stage-preview-morph {
   from { opacity:0; }
@@ -213,14 +213,14 @@
   position:absolute; inset:0; pointer-events:none;
   opacity:calc(var(--preview-mist, 0) * .24);
   background:radial-gradient(ellipse at 50% 48%, transparent 50%, color-mix(in srgb, var(--preview-paper) 54%, transparent) 100%);
-  transition:opacity 280ms var(--ease-out);
+  transition:opacity var(--motion-control) var(--ease-out);
 }
 .pb .stage-preview-progress {
   position:absolute; left:0; right:0; bottom:0; z-index:3; height:2px;
   overflow:hidden;
   background:color-mix(in srgb, var(--preview-ink) 8%, transparent);
   pointer-events:none;
-  transition:opacity 180ms var(--ease-out);
+  transition:opacity var(--motion-hover) var(--ease-out);
 }
 .pb .stage-live-preview.is-handover .stage-preview-progress {
   opacity:0;
@@ -230,7 +230,7 @@
   background:linear-gradient(90deg, color-mix(in srgb, var(--preview-live-accent, var(--preview-accent)) 64%, var(--preview-ink)), color-mix(in srgb, var(--preview-live-accent, var(--preview-accent)) 58%, var(--preview-accent)));
   transform-origin:left center;
   transform:scaleX(0);
-  transition:transform 280ms var(--ease-out), opacity 240ms var(--ease-out), background 320ms var(--ease-out);
+  transition:transform var(--motion-control) var(--ease-out), opacity var(--motion-hover) var(--ease-out), background var(--motion-control) var(--ease-out);
 }
 .pb .stage-preview-progress.is-indeterminate .stage-preview-progress-bar {
   width:38%;
@@ -249,8 +249,8 @@
   0%, 100% { opacity:.42; }
   50% { opacity:.92; }
 }
-.pb .stage-preview-reveal-enter-active { transition:opacity 240ms var(--ease-out); }
-.pb .stage-preview-reveal-leave-active { transition:opacity 180ms var(--ease-out); }
+.pb .stage-preview-reveal-enter-active { transition:opacity var(--motion-hover) var(--ease-out); }
+.pb .stage-preview-reveal-leave-active { transition:opacity var(--motion-hover) var(--ease-out); }
 .pb .stage-live-preview.is-handover.stage-preview-reveal-leave-active { transition:none; }
 .pb .stage-preview-reveal-enter-from,
 .pb .stage-preview-reveal-leave-to { opacity:0; }

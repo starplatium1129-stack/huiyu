@@ -274,10 +274,44 @@
 /* The portrait keeps one fixed frame; only its visibility changes on selection. */
 .hero-fallback { @apply tw:absolute; z-index:var(--z-base); inset:0; @apply tw:grid; place-content:center; justify-items:center; @apply tw:gap-s-3 tw:p-s-4 tw:text-center; background:transparent; color:var(--text-secondary); opacity:0; transition:opacity var(--motion-hover) var(--ease-out); }
 .hero-fallback.is-current { opacity: 1; }
-.hero-fallback .archive-icon { @apply tw:w-[40px] tw:h-[40px]; --icon-stroke:var(--icon-stroke-xl); }
-.hero-fallback .btn .archive-icon { @apply tw:w-[16px] tw:h-[16px]; }
+.hero-fallback .archive-icon { @apply tw:w-[40px] tw:h-[40px]; --icon-stroke:var(--icon-stroke-xl); color:var(--character-accent, var(--accent)); }
+.hero-fallback .btn .archive-icon { @apply tw:w-[16px] tw:h-[16px]; color:inherit; }
 .hero-fallback-text { @apply tw:text-primary tw:text-body-sm; }
+.hero-fallback-copy { max-inline-size: 28ch; }
 .hero-fallback-copy p { margin:var(--s-2) 0 0; @apply tw:text-secondary tw:text-label tw:leading-body; }
+.hero-orbit.has-fallback {
+  background:
+    radial-gradient(ellipse 72% 64% at 58% 38%, color-mix(in srgb, var(--character-accent) 28%, transparent), transparent 70%),
+    var(--stage-violet);
+}
+.home-hero[data-muse="natsume"] .hero-orbit.has-fallback {
+  background:
+    radial-gradient(ellipse 72% 64% at 58% 38%, color-mix(in srgb, var(--natsume-amber) 26%, transparent), transparent 70%),
+    var(--stage-amber);
+}
+.hero-fallback:not(.over-art) {
+  isolation: isolate;
+  padding: var(--s-5);
+  background:
+    radial-gradient(ellipse 72% 64% at 50% 36%, color-mix(in srgb, var(--character-accent) 22%, transparent), transparent 68%),
+    var(--stage-violet);
+}
+.hero-fallback.natsume:not(.over-art) {
+  background:
+    radial-gradient(ellipse 72% 64% at 50% 36%, color-mix(in srgb, var(--natsume-amber) 20%, transparent), transparent 68%),
+    var(--stage-amber);
+}
+.hero-fallback:not(.over-art)::before {
+  content: '';
+  position: absolute;
+  inset: 16% 14%;
+  z-index: var(--z-below);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+}
 .hero-fallback.over-art { z-index:var(--z-raised); inset:auto var(--s-4) var(--s-4) auto; max-width:min(360px, 46%); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-surface); }
 .hero-fallback.over-art > .archive-icon { display:none; }
 .hero-loading { @apply tw:absolute tw:m-0 tw:text-secondary tw:text-label; z-index:var(--z-raised); inset:0; display:grid; place-items:center; }
@@ -438,6 +472,18 @@
   .hero-character.nene { object-position: 90% 24%; }
   .hero-character.natsume { object-position: 94% 12%; }
   .hero-fallback, .hero-loading { inset: 0; }
+  .hero-fallback:not(.over-art) { padding: var(--s-4); }
+  .hero-fallback:not(.over-art)::before { inset: var(--s-3); }
+  .hero-orbit.has-fallback {
+    background:
+      radial-gradient(ellipse 86% 70% at 50% 42%, color-mix(in srgb, var(--character-accent) 26%, transparent), transparent 72%),
+      var(--stage-violet);
+  }
+  .home-hero[data-muse="natsume"] .hero-orbit.has-fallback {
+    background:
+      radial-gradient(ellipse 86% 70% at 50% 42%, color-mix(in srgb, var(--natsume-amber) 24%, transparent), transparent 72%),
+      var(--stage-amber);
+  }
   .hero-orbit::after { background:linear-gradient(180deg,var(--bg-deep),transparent 28%); }
   .hero-title { font-size:clamp(1.85rem,calc(.85rem + 6cqw),3.8rem); }
   .recent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -446,6 +492,10 @@
   .home-opening { @apply tw:pt-s-4; }
   .tools-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-orbit { aspect-ratio: 16 / 9; height: auto; min-height: 200px; }
+  .hero-fallback:not(.over-art) { gap: var(--s-2); padding: var(--s-3); }
+  .hero-fallback:not(.over-art) > .archive-icon { width: 32px; height: 32px; }
+  .hero-fallback:not(.over-art)::before { inset: var(--s-2); border-radius: var(--r-md); }
+  .hero-fallback-copy { max-inline-size: 24ch; }
   .tools-grid { @apply tw:gap-s-2; }
   .home-section-head { align-items: start; @apply tw:flex-col tw:gap-s-1; }
   .pop-strip { padding: var(--s-4) 0; }

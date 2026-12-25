@@ -167,11 +167,11 @@ onMounted(() => {
 }
 
 .atelier-art-fade-enter-active {
-  transition: opacity 220ms var(--ease-out), transform 240ms var(--ease-out);
+  transition: opacity var(--motion-hover) var(--ease-out), transform var(--motion-hover) var(--ease-out);
 }
 
 .atelier-art-fade-leave-active {
-  transition: opacity 180ms var(--ease-out), transform 200ms var(--ease-out);
+  transition: opacity var(--motion-hover) var(--ease-out), transform var(--motion-hover) var(--ease-out);
 }
 
 .atelier-art-fade-enter-from {

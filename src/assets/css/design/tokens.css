@@ -267,7 +267,7 @@
   --spring-gentle-ease: var(--spring-soft);
   --spring-gentle-duration: var(--motion-surface);
   --spring-press-ease: var(--spring-bounce);
-  --spring-press-duration: var(--motion-surface);
+  --spring-press-duration: var(--motion-hover);
 
   /* ---- z-index scale(唯一来源,禁止页面内写魔法数字) ---- */
   --z-below: -1;      /* 背景光斑 / 装饰层 */
@@ -363,12 +363,12 @@
 }
 
 :root {
-    /* Apple SwiftUI Smooth (critically damped ζ=1.0, 420ms) & Snappy (ζ=0.78, +2% micro-settle, 320ms). */
+    /* Apple SwiftUI Smooth (critically damped ζ=1.0, 420ms) & Snappy (ζ=0.78, +2% micro-settle). */
     --spring-gentle-ease: linear(0, 0.0478 5%, 0.1534 10%, 0.2788 15%, 0.4033 20%, 0.5168 25%, 0.6150 30%, 0.6971 35%, 0.7641 40%, 0.8179 45%, 0.8604 50%, 0.8936 55%, 0.9193 60%, 0.9391 65%, 0.9542 70%, 0.9657 75%, 0.9744 80%, 0.9809 85%, 0.9858 90%, 0.9895 95%, 1);
     --spring-gentle-duration: 420ms;
     /* Crisp tactile release settle — refined macOS damping without exaggerated bounce. */
     --spring-press-ease: linear(0, 0.0793 5%, 0.2495 10%, 0.4407 15%, 0.6152 20%, 0.7566 25%, 0.8614 30%, 0.9333 35%, 0.9784 40%, 1.0040 45%, 1.0161 50%, 1.0198 55%, 1.0189 60%, 1.0157 65%, 1.0119 70%, 1.0083 75%, 1.0054 80%, 1.0031 85%, 1.0016 90%, 1.0006 95%, 1);
-    --spring-press-duration: 320ms;
+    --spring-press-duration: var(--motion-hover);
   }
 }
 

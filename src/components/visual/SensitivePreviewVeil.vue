@@ -49,8 +49,8 @@ defineProps<{ src?: string; crossorigin?: '' | 'anonymous' | 'use-credentials' }
   --sensitive-preview-position:center;
 }
 @media (prefers-reduced-motion:reduce) {
-  :root:not([data-motion='full']) .sensitive-preview-veil { transition-duration:120ms; }
+  :root:not([data-motion='full']) .sensitive-preview-veil { transition-duration:var(--motion-press); }
 }
-:root:is([data-motion='reduce'],[data-motion='reduced']) .sensitive-preview-veil { transition-duration:120ms; }
+:root:is([data-motion='reduce'],[data-motion='reduced']) .sensitive-preview-veil { transition-duration:var(--motion-press); }
 @media (hover:none), (pointer:coarse), (pointer:none) { .sensitive-preview-veil { transition:none; } }
 </style>

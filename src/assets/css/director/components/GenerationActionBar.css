@@ -83,13 +83,13 @@
 .pb .generation-action[data-state="cancelling"] .generation-action-icon .archive-icon { transform:scale(.7); }
 .pb .gen-icon-enter-active,
 .pb .gen-icon-leave-active {
-  transition:opacity 200ms var(--ease-out), transform 240ms var(--ease-out);
+  transition:opacity var(--motion-hover) var(--ease-out), transform var(--motion-hover) var(--ease-out);
 }
 .pb .gen-icon-enter-from { opacity:0; transform:scale(.58) rotate(14deg); }
 .pb .gen-icon-leave-to { opacity:0; transform:scale(.58) rotate(-14deg); }
 .pb .gen-spinner-enter-active,
 .pb .gen-spinner-leave-active {
-  transition:opacity 180ms var(--ease-out), transform 220ms var(--ease-out);
+  transition:opacity var(--motion-hover) var(--ease-out), transform var(--motion-hover) var(--ease-out);
 }
 .pb .gen-spinner-enter-from,
 .pb .gen-spinner-leave-to { opacity:0; transform:scale(.72); }
@@ -102,7 +102,7 @@
 .pb .gen-caption-up-leave-active,
 .pb .gen-caption-down-enter-active,
 .pb .gen-caption-down-leave-active {
-  transition:opacity 200ms var(--ease-out), transform 240ms var(--ease-out);
+  transition:opacity var(--motion-hover) var(--ease-out), transform var(--motion-hover) var(--ease-out);
 }
 .pb .gen-caption-up-enter-from { opacity:0; transform:translateY(10px); }
 .pb .gen-caption-up-leave-to { opacity:0; transform:translateY(-10px); }
@@ -110,13 +110,13 @@
 .pb .gen-caption-down-leave-to { opacity:0; transform:translateY(10px); }
 .pb .gen-percent-enter-active,
 .pb .gen-percent-leave-active {
-  transition:opacity 180ms var(--ease-out), transform 220ms var(--ease-out);
+  transition:opacity var(--motion-hover) var(--ease-out), transform var(--motion-hover) var(--ease-out);
 }
 .pb .gen-percent-enter-from,
 .pb .gen-percent-leave-to { opacity:0; transform:scale(.88) translateY(2px); }
 .pb .gen-status-enter-active,
 .pb .gen-status-leave-active {
-  transition:opacity 160ms var(--ease-out), transform 180ms var(--ease-out);
+  transition:opacity var(--motion-hover) var(--ease-out), transform var(--motion-hover) var(--ease-out);
 }
 .pb .gen-status-enter-from { opacity:0; transform:translateY(4px); }
 .pb .gen-status-leave-to { opacity:0; transform:translateY(-4px); }
