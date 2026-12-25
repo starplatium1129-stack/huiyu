@@ -45,6 +45,7 @@ class Session:
         self.deadline = time.monotonic() + 4 * 60 * 60
         self.value = 0.0
         self.last = None
+        self._progress_lock = threading.Lock()
 
     def check(self):
         if self.cancelled.is_set():
@@ -54,11 +55,12 @@ class Session:
 
     def progress(self, stage, index, total, value):
         self.check()
-        self.value = max(self.value, min(.999, max(0., value)))
-        update = (stage, index, total, round(self.value, 4))
-        if update != self.last:
-            self.emit("progress", stage=stage, index=index, total=total, value=update[-1])
-            self.last = update
+        with self._progress_lock:
+            self.value = max(self.value, min(.999, max(0., value)))
+            update = (stage, index, total, round(self.value, 4))
+            if update != self.last:
+                self.emit("progress", stage=stage, index=index, total=total, value=update[-1])
+                self.last = update
 
     def run(self, args, cwd, progress=None, ffmpeg=False, tick=None, report_frames=False):
         import subprocess
@@ -605,15 +607,32 @@ def compose(session, data):
 
 
 def assemble(session, paths, options, target, models, tools, encoder):
+    import concurrent.futures
     import hashlib
     import tempfile
     total = len(paths)
     with tempfile.TemporaryDirectory(prefix=".huiyu-export-", dir=target.parent) as temporary:
         work = Path(temporary)
-        clips = []
-        for n, (video, audio) in enumerate(paths, 1):
-            session.progress("probe", n, total, .05*(n-1)/total)
-            clips.append(read_clip(session, tools, work, video, audio))
+        if total <= 1:
+            clips = []
+            for n, (video, audio) in enumerate(paths, 1):
+                session.progress("probe", n, total, .05*(n-1)/total)
+                clips.append(read_clip(session, tools, work, video, audio))
+        else:
+            # Probe multiple frozen shots concurrently while preserving exact shot order.
+            session.progress("probe", 1, total, 0.0)
+            clips = [None] * total
+            completed = 0
+            with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, total)) as pool:
+                future_map = {
+                    pool.submit(read_clip, session, tools, work, video, audio): idx
+                    for idx, (video, audio) in enumerate(paths)
+                }
+                for future in concurrent.futures.as_completed(future_map):
+                    idx = future_map[future]
+                    clips[idx] = future.result()
+                    completed += 1
+                    session.progress("probe", completed, total, .05 * completed / total)
         enhance = Enhancement(models, options["upscale"], options["interpolate"])
         copy = not options["upscale"] and not options["interpolate"] and can_copy_video(clips)
         wanted_audio = any(clip["audio"] for clip in clips)

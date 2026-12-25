@@ -95,6 +95,11 @@ struct Visual {
     const Source &src;
     B *x,*a,*b,*c,*param;
     float *tmp;
+    uint8_t *pinned[2] = {nullptr, nullptr};
+    size_t pinnedCap[2] = {0, 0};
+    Event copied[2];
+    bool copiedActive[2] = {false, false};
+    int copySlot = 0;
     Visual(const Source &src,int n) : src(src) {
         x = g.get<B>(n*V);
         a = g.get<B>(n*4608);
@@ -103,9 +108,28 @@ struct Visual {
         tmp = g.get<float>(n*4608);
         param = g.get<B>(4608*5120+5120);
     }
+    ~Visual() {
+        for (int s = 0; s < 2; ++s) {
+            if (copiedActive[s]) cudaEventSynchronize(copied[s].value);
+            if (pinned[s]) cudaFreeHost(pinned[s]);
+        }
+    }
     void copy(B *p, const string &key, std::vector<int> dims) {
         Blob data = src.tensor("visual."+key,"BF16",dims);
-        check(cudaMemcpy(p,data.data,data.bytes,cudaMemcpyHostToDevice));
+        int s = copySlot;
+        copySlot ^= 1;
+        if (copiedActive[s]) check(cudaEventSynchronize(copied[s].value));
+        if (data.bytes > pinnedCap[s]) {
+            if (pinned[s]) cudaFreeHost(pinned[s]);
+            pinned[s] = nullptr;
+            pinnedCap[s] = 0;
+            check(cudaMallocHost(&pinned[s], data.bytes));
+            pinnedCap[s] = data.bytes;
+        }
+        std::memcpy(pinned[s], data.data, data.bytes);
+        check(cudaMemcpyAsync(p, pinned[s], data.bytes, cudaMemcpyHostToDevice));
+        copied[s].record(nullptr);
+        copiedActive[s] = true;
     }
     void linear(const string &key, const B *in, B *out, int n, int from, int to) {
         if (from == 1536) copy(param,key+".weight",{1152,3,2,16,16});

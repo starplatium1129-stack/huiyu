@@ -15,10 +15,22 @@
 #include <mutex>
 #include <numeric>
 #include <thread>
+#include <unordered_map>
 
 namespace h3 {
 using Json = nlohmann::json;
 using Handle = std::unique_ptr<void, decltype(&CloseHandle)>;
+
+struct TrustedStamp {
+    uint64_t bytes = 0;
+    int64_t mtimeNs = 0;
+    int64_t changed100ns = 0;
+    uint64_t volume = 0;
+    uint64_t indexLo = 0;
+    uint64_t indexHi = 0;
+    uint32_t links = 0;
+};
+using TrustedMap = std::unordered_map<string, TrustedStamp>;
 
 struct Mapping final : Reader {
     Handle file{nullptr, CloseHandle}, section{nullptr, CloseHandle};
@@ -57,6 +69,30 @@ struct Mapping final : Reader {
         at.OffsetHigh = DWORD(offset >> 32);
         DWORD done = 0;
         require(ReadFile(file.get(),dst,DWORD(bytes),&done,&at) && done == bytes, "short weight read");
+    }
+
+    // Verify that the already-opened deny-write handle matches a gateway-verified
+    // fast-trust NTFS receipt (volume, 128-bit FileId, link count, size, write & change times).
+    bool matchesTrusted(const TrustedStamp &stamp) const {
+        if (stamp.links != 1 || stamp.bytes != length) return false;
+        BY_HANDLE_FILE_INFORMATION info{};
+        if (!GetFileInformationByHandle(file.get(), &info)) return false;
+        if (info.nNumberOfLinks != 1) return false;
+        uint64_t writeTicks = (uint64_t(info.ftLastWriteTime.dwHighDateTime) << 32) | info.ftLastWriteTime.dwLowDateTime;
+        constexpr int64_t EPOCH_DIFF = 116444736000000000LL;
+        int64_t mtimeNs = (int64_t(writeTicks) - EPOCH_DIFF) * 100LL;
+        if (mtimeNs != stamp.mtimeNs) return false;
+        FILE_BASIC_INFO basic{};
+        if (!GetFileInformationByHandleEx(file.get(), FileBasicInfo, &basic, sizeof(basic))) return false;
+        if (basic.ChangeTime.QuadPart != stamp.changed100ns) return false;
+        FILE_ID_INFO idInfo{};
+        if (!GetFileInformationByHandleEx(file.get(), FileIdInfo, &idInfo, sizeof(idInfo))) return false;
+        uint64_t idxLo = 0, idxHi = 0;
+        std::memcpy(&idxLo, idInfo.FileId.Identifier, 8);
+        std::memcpy(&idxHi, idInfo.FileId.Identifier + 8, 8);
+        return uint64_t(idInfo.VolumeSerialNumber) == stamp.volume
+            && idxLo == stamp.indexLo
+            && idxHi == stamp.indexHi;
     }
 
     void checkHash(const string &expected) const {
@@ -186,9 +222,20 @@ struct Tensors final : Source {
     Json index;
     size_t start;
 
-    Tensors(const fs::path &root, Revision model) : Tensors(root/model.path,model.bytes,model.sha256) {}
-    Tensors(const fs::path &path, size_t exact = 0, const string &digest = "") : file(path, exact) {
-        if (exact) file.checkHash(digest);
+    Tensors(const fs::path &root, Revision model, const TrustedMap *trusted = nullptr)
+        : Tensors(root/model.path, model.bytes, model.sha256, trusted) {}
+    Tensors(const fs::path &path, size_t exact = 0, const string &digest = "", const TrustedMap *trusted = nullptr)
+        : file(path, exact) {
+        if (exact) {
+            bool fastHit = false;
+            if (trusted && !digest.empty()) {
+                auto it = trusted->find(digest);
+                if (it != trusted->end() && file.matchesTrusted(it->second)) {
+                    fastHit = true;
+                }
+            }
+            if (!fastHit) file.checkHash(digest);
+        }
         uint64_t length;
         std::memcpy(&length, file.data(), 8);
         require(length >= 2 && length <= (2 << 20) && length <= file.length - 8, "invalid safetensors header");

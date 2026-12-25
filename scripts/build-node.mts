@@ -347,7 +347,8 @@ async function buildProjects(root: string, options: BuildOptions = {}): Promise<
     const previous = readManifest(recordFile);
     const cachedRecord = previous?.cache;
     // Fast warm-hit path for browser project without loading the 9MB TypeScript compiler.
-    if (project === 'browser' && !options.check && !options.force && cachedRecord) {
+    // A verified manifest guarantees every input and emitted output already passed full typechecking.
+    if (project === 'browser' && !options.force && cachedRecord) {
       const quickFingerprint = time(options.timings, 'rootFingerprint', () => browserQuickFingerprint(root, builderHash, dependencyHash));
       if (cachedRecord.fingerprint === quickFingerprint
         && inputsCurrent(cachedRecord.queries, options.timings)

@@ -152,6 +152,7 @@ windows-sys.workspace = true
 huiyu-inference = { workspace = true, features = ["test-support"] }
 
 [features]
+default = ["fast-allocator"]
 fast-allocator = ["dep:mimalloc"]
 
 [profile.dev]
@@ -166,8 +167,18 @@ lto = "fat"
 codegen-units = 1
 strip = "symbols"
 
-# Preserve peak throughput for image/compression hot loops while shrinking gateway .text.
+# Preserve peak throughput for image/compression/storage/catalog hot loops while shrinking gateway .text.
 [profile.release.package.huiyu-core]
+opt-level = 3
+[profile.release.package.huiyu-inference]
+opt-level = 3
+[profile.release.package.huiyu-sd-cpp]
+opt-level = 3
+[profile.release.package.huiyu-media]
+opt-level = 3
+[profile.release.package.huiyu-catalog]
+opt-level = 3
+[profile.release.package.huiyu-storage]
 opt-level = 3
 [profile.release.package.image]
 opt-level = 3
@@ -176,6 +187,34 @@ opt-level = 3
 [profile.release.package.flate2]
 opt-level = 3
 [profile.release.package.brotli]
+opt-level = 3
+[profile.release.package.zlib-rs]
+opt-level = 3
+[profile.release.package.fdeflate]
+opt-level = 3
+[profile.release.package.zune-jpeg]
+opt-level = 3
+[profile.release.package.zune-core]
+opt-level = 3
+[profile.release.package.image-webp]
+opt-level = 3
+[profile.release.package.miniz_oxide]
+opt-level = 3
+[profile.release.package.crc32fast]
+opt-level = 3
+[profile.release.package.simd-adler32]
+opt-level = 3
+[profile.release.package.serde_json]
+opt-level = 3
+[profile.release.package.rusqlite]
+opt-level = 3
+[profile.release.package.blake3]
+opt-level = 3
+[profile.release.package.rkyv]
+opt-level = 3
+[profile.release.package.regex]
+opt-level = 3
+[profile.release.package.aho-corasick]
 opt-level = 3
 
 [profile.desktop-local]

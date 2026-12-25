@@ -201,7 +201,7 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   const pythonBin = process.platform === 'win32' ? 'python' : 'python3';
 
   const i18nAudit = single({ name: 'i18n:audit', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/i18n-audit.mts'), '--check', '--all'] });
-  const i18nAuditChanged = single({ name: 'i18n:audit', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/i18n-audit.mts'), '--check', '--all'] });
+  const i18nAuditChanged = single({ name: 'i18n:audit', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/i18n-audit.mts'), '--check', '--changed'] });
   const dataL10nCheck = single({ name: 'data-l10n:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/build-data-l10n.ts'), '--check'] });
   if (all) {
     return {

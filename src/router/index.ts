@@ -164,14 +164,14 @@ registerRouteLocalePreloader('showcase', async locale => {
 registerRouteLocalePreloader('director', async locale => {
   const {
     preloadDataDisplay, preloadTagL10n, preloadOutfitL10n,
-    preloadProfileL10n, preloadBlueprintL10n, preloadStudioCatalogL10n,
+    preloadProfileL10n, preloadStudioCatalogL10n,
   } = await import('@/i18n/dataDisplay')
+  // Blueprint l10n (1.5-2.2 MB) loads lazily on demand when popular blueprints render.
   await Promise.all([
     preloadDataDisplay(locale),
     preloadTagL10n(locale),
     preloadOutfitL10n(locale),
     preloadProfileL10n(locale),
-    preloadBlueprintL10n(locale),
     preloadStudioCatalogL10n(locale),
   ])
 })

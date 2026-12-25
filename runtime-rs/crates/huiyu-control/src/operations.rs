@@ -35,13 +35,27 @@ impl Journal {
         // This connection owns the journal until shutdown. SQLite releases the
         // exclusive OS lock after a crash, so another runtime cannot recover
         // records while their original owner is still executing.
+        // Avoid rewriting PRAGMA user_version=1 (page 1 + rollback journal fsync)
+        // on every warm boot once schema v1 already exists.
         db.execute_batch(
             "PRAGMA locking_mode=EXCLUSIVE; PRAGMA journal_mode=DELETE;
-            PRAGMA synchronous=FULL; BEGIN EXCLUSIVE;
-            CREATE TABLE IF NOT EXISTS operations(id TEXT PRIMARY KEY, body TEXT NOT NULL);
-            PRAGMA user_version=1;
-            COMMIT;",
+            PRAGMA synchronous=FULL;",
         )?;
+        let table_exists: bool = db.query_row(
+            "SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='operations')",
+            [],
+            |row| row.get(0),
+        )?;
+        if version == 0 || !table_exists {
+            db.execute_batch(
+                "BEGIN EXCLUSIVE;
+                CREATE TABLE IF NOT EXISTS operations(id TEXT PRIMARY KEY, body TEXT NOT NULL);
+                PRAGMA user_version=1;
+                COMMIT;",
+            )?;
+        } else {
+            db.execute_batch("BEGIN EXCLUSIVE; COMMIT;")?;
+        }
         let mut journal = Self { db };
         let interrupted = {
             let mut query = journal.db.prepare(

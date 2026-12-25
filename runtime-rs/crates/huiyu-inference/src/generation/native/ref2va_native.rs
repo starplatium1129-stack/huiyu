@@ -275,6 +275,115 @@ pub fn selected(input: &Value, settings: &Settings) -> bool {
     false
 }
 
+const H3_TRUSTED_WEIGHTS: &[(&str, &str)] = &[
+    (
+        "accelerators/lightvae-lite-h3-decoder-fp16.safetensors",
+        "effb1286095dbbd8b9c62300d99ace8d113ad43a53c35fc290d73d219d3e0bde",
+    ),
+    (
+        "audio_vae/comfy.safetensors",
+        "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+    ),
+    (
+        "vae/comfy.safetensors",
+        "52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e",
+    ),
+    (
+        "vae/comfy.safetensors",
+        "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522",
+    ),
+    (
+        "text_encoder/comfy.safetensors",
+        "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
+    ),
+    (
+        "transformer_ref/comfy.safetensors",
+        "9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779",
+    ),
+    (
+        "accelerators/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+        "5b9ab5ade15d0775676d01a907268a69a1468dc6033b3b0d3ded5502f3ebb84c",
+    ),
+    (
+        "transformer/comfy.safetensors",
+        "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a",
+    ),
+    (
+        "loras/turbo-4.safetensors",
+        "c396a9a06f58399e9df9754b18299818d84a2ddd371724ba48fe4a41221437dc",
+    ),
+    (
+        "accelerators/minimax_h3_fl2v_turbo_4step_v0.1_768p_sla_comfyui_bf16.safetensors",
+        "5cae6df40a06ea825f85fc8876c9ea1c9692c833a9af07bb8b3bac9ce2a71bac",
+    ),
+];
+
+pub(super) fn trusted_weight_receipts(model_dir: &Path) -> serde_json::Map<String, Value> {
+    let mut receipts = serde_json::Map::new();
+    if crate::fast_trust::strict() {
+        return receipts;
+    }
+    for &(rel, sha) in H3_TRUSTED_WEIGHTS {
+        let path = model_dir.join(rel);
+        let Some(fp) = crate::fast_trust::trusted_fingerprint(&path, sha) else {
+            continue;
+        };
+        let id = fp.file_id();
+        let Ok(mtime_ns) = i64::try_from(fp.mtime_ns()) else {
+            continue;
+        };
+        let Ok(changed_100ns) = i64::try_from(fp.changed_ns() / 100) else {
+            continue;
+        };
+        receipts.insert(
+            sha.to_owned(),
+            serde_json::json!({
+                "bytes": fp.bytes(),
+                "mtimeNs": mtime_ns,
+                "changed100ns": changed_100ns,
+                "volume": id.volume,
+                "indexLo": id.index as u64,
+                "indexHi": (id.index >> 64) as u64,
+                "links": id.links,
+            }),
+        );
+    }
+    receipts
+}
+
+pub(super) fn snapshot_weight_fingerprints(
+    model_dir: &Path,
+) -> Vec<(PathBuf, &'static str, crate::fast_trust::Fingerprint)> {
+    let mut snapshots = Vec::new();
+    if crate::fast_trust::strict() {
+        return snapshots;
+    }
+    for &(rel, sha) in H3_TRUSTED_WEIGHTS {
+        let path = model_dir.join(rel);
+        let Ok(file) = File::open(&path) else {
+            continue;
+        };
+        if let Ok(fp) = crate::fast_trust::Fingerprint::of(&file) {
+            snapshots.push((path, sha, fp));
+        }
+    }
+    snapshots
+}
+
+pub(super) fn record_verified_weights(
+    snapshots: &[(PathBuf, &'static str, crate::fast_trust::Fingerprint)],
+    verified_digests: &[String],
+) {
+    if crate::fast_trust::strict() || verified_digests.is_empty() {
+        return;
+    }
+    for (path, sha, fp) in snapshots {
+        if verified_digests.iter().any(|digest| digest == sha) {
+            crate::fast_trust::record_verified(path, sha, fp);
+        }
+    }
+}
+
 pub(super) fn command(settings: &Settings) -> Result<(Command, Vec<File>)> {
     let resolved = resolve(settings).ok_or_else(invalid)?;
     let mut command = Command::new(&resolved.engine);

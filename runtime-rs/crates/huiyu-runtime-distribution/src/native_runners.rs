@@ -133,6 +133,10 @@ pub struct PinnedBinary {
     pub name: String,
     pub bytes: u64,
     pub sha256: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub archive_bytes: Option<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub archive_sha256: Option<String>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
@@ -381,6 +385,12 @@ fn validate_dlls(dlls: &[PinnedBinary]) -> bool {
             || !valid_sha256(&dll.sha256)
         {
             return false;
+        }
+        match (dll.archive_bytes, dll.archive_sha256.as_deref()) {
+            (None, None) => {}
+            (Some(bytes), Some(sha))
+                if (1..=MAX_DLL_BYTES).contains(&bytes) && valid_sha256(sha) => {}
+            _ => return false,
         }
     }
     true
@@ -2060,9 +2070,9 @@ mod tests {
             let b2 = [b"MZ-cublasLt-".as_slice(), tag].concat();
             let b3 = [b"MZ-cudart-".as_slice(), tag].concat();
             let dlls = vec![
-                PinnedBinary { name: "cublas64_12.dll".into(), bytes: b1.len() as u64, sha256: sha_hex(&b1) },
-                PinnedBinary { name: "cublasLt64_12.dll".into(), bytes: b2.len() as u64, sha256: sha_hex(&b2) },
-                PinnedBinary { name: "cudart64_12.dll".into(), bytes: b3.len() as u64, sha256: sha_hex(&b3) },
+                PinnedBinary { name: "cublas64_12.dll".into(), bytes: b1.len() as u64, sha256: sha_hex(&b1), archive_bytes: None, archive_sha256: None },
+                PinnedBinary { name: "cublasLt64_12.dll".into(), bytes: b2.len() as u64, sha256: sha_hex(&b2), archive_bytes: None, archive_sha256: None },
+                PinnedBinary { name: "cudart64_12.dll".into(), bytes: b3.len() as u64, sha256: sha_hex(&b3), archive_bytes: None, archive_sha256: None },
             ];
             let zip = build_zip(&[
                 ("cublas64_12.dll", &b1, 8, 0),
@@ -2257,9 +2267,9 @@ mod tests {
         fs::write(legacy_sdcpp.join("cublasLt64_12.dll"), b2).unwrap();
         fs::write(legacy_sdcpp.join("cudart64_12.dll"), b3).unwrap();
         let dlls = vec![
-            PinnedBinary { name: "cublas64_12.dll".into(), bytes: b1.len() as u64, sha256: sha_hex(b1) },
-            PinnedBinary { name: "cublasLt64_12.dll".into(), bytes: b2.len() as u64, sha256: sha_hex(b2) },
-            PinnedBinary { name: "cudart64_12.dll".into(), bytes: b3.len() as u64, sha256: sha_hex(b3) },
+            PinnedBinary { name: "cublas64_12.dll".into(), bytes: b1.len() as u64, sha256: sha_hex(b1), archive_bytes: None, archive_sha256: None },
+            PinnedBinary { name: "cublasLt64_12.dll".into(), bytes: b2.len() as u64, sha256: sha_hex(b2), archive_bytes: None, archive_sha256: None },
+            PinnedBinary { name: "cudart64_12.dll".into(), bytes: b3.len() as u64, sha256: sha_hex(b3), archive_bytes: None, archive_sha256: None },
         ];
         let bundle = sha_hex(b"adopted-legacy");
         let cancel = CancellationToken::new();

@@ -54,6 +54,22 @@ impl Fingerprint {
     pub fn same_after_rename(&self, other: &Self) -> bool {
         self.id == other.id && self.bytes == other.bytes && self.mtime_ns == other.mtime_ns
     }
+
+    pub fn bytes(&self) -> u64 {
+        self.bytes
+    }
+
+    pub fn mtime_ns(&self) -> i128 {
+        self.mtime_ns
+    }
+
+    pub fn changed_ns(&self) -> i128 {
+        self.changed_ns
+    }
+
+    pub fn file_id(&self) -> file_identity::FileId {
+        self.id
+    }
 }
 
 #[derive(Serialize, Deserialize)]
@@ -380,16 +396,25 @@ pub fn trusted_graph(path: &Path, file: &File, model_sha256: &str) -> bool {
         && lookup(&CACHE, &path, &fingerprint, None, Some(model_sha256)).is_some()
 }
 
+fn lookup_fingerprint(path: &Path, sha256: &str) -> Option<Fingerprint> {
+    let lease = FileLease::open(path).ok()?;
+    let canonical = canonical_path(path).ok()?;
+    let fingerprint = Fingerprint::of(&lease.file).ok()?;
+    lookup(&CACHE, &canonical, &fingerprint, Some(sha256), None).map(|_| fingerprint)
+}
+
 /// Metadata-bound receipt lookup for passive status; never reads file contents.
 pub fn has_file_receipt(path: &Path, sha256: &str) -> bool {
-    let Ok(lease) = FileLease::open(path) else {
-        return false;
-    };
-    let (Ok(canonical), Ok(fingerprint)) = (canonical_path(path), Fingerprint::of(&lease.file))
-    else {
-        return false;
-    };
-    lookup(&CACHE, &canonical, &fingerprint, Some(sha256), None).is_some()
+    lookup_fingerprint(path, sha256).is_some()
+}
+
+/// Returns the live handle fingerprint when the file matches an HMAC-verified
+/// local receipt and strict hashing is disabled; never reads file contents.
+pub fn trusted_fingerprint(path: &Path, sha256: &str) -> Option<Fingerprint> {
+    if strict() {
+        return None;
+    }
+    lookup_fingerprint(path, sha256)
 }
 
 #[cfg(test)]

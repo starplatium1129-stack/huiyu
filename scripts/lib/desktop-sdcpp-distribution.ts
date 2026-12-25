@@ -14,14 +14,14 @@ function distribution(root: string) {
   };
 }
 
-export function packDesktopAccelerator(root: string, dll: string, architecture: string) {
-  return packNativeRunner(root, 'sd-cpp', dll, architecture);
+export function packDesktopAccelerator(root: string, dll: string, architecture: string, dllPaths: string[] = []) {
+  return packNativeRunner(root, 'sd-cpp', dll, architecture, dllPaths);
 }
 
 if (import.meta.main) {
-  const [dll, architecture] = process.argv.slice(2);
+  const [dll, architecture, ...dllPaths] = process.argv.slice(2);
   if (!dll || !architecture) throw Error('Pass a built stable-diffusion.dll and an architecture such as sm89');
-  packDesktopAccelerator(path.resolve(import.meta.dirname, '../..'), dll, architecture);
+  packDesktopAccelerator(path.resolve(import.meta.dirname, '../..'), dll, architecture, dllPaths);
 }
 
 export function desktopAcceleratorManifest(root: string) {

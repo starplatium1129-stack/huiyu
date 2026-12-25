@@ -87,13 +87,13 @@ fn stage_from_bundled(
     candidate: &adapters::SdCppInstalledVariant,
     cancel: &CancellationToken,
 ) -> Option<(PathBuf, Vec<FileLease>)> {
-    stage_overlay(&cache.join(DIRECTORY), stock_dir, bundled, candidate, cancel)
+    stage_overlay(&cache.join(DIRECTORY), stock_dir, &[(LIBRARY, bundled)], candidate, cancel)
 }
 
 fn stage_overlay(
     target: &Path,
     stock_dir: &Path,
-    bundled: &Path,
+    overlays: &[(&str, &Path)],
     candidate: &adapters::SdCppInstalledVariant,
     cancel: &CancellationToken,
 ) -> Option<(PathBuf, Vec<FileLease>)> {
@@ -106,23 +106,34 @@ fn stage_overlay(
     reject_reparse_chain(cache, cache).ok()?;
 
     // Fast path: if the cached directory already exists and is a regular
-    // directory, refresh only stable-diffusion.dll when upgrading releases.
+    // directory, refresh only overlay DLLs when upgrading releases.
     if target.is_dir() && reject_reparse_chain(cache, target).is_ok() {
-        let tmp_dll = target.join(format!(".{LIBRARY}.tmp-{}", uuid::Uuid::new_v4().simple()));
-        if std::fs::copy(bundled, &tmp_dll).is_ok() {
-            let dest_dll = target.join(LIBRARY);
-            let _ = std::fs::remove_file(&dest_dll);
-            if std::fs::rename(&tmp_dll, &dest_dll).is_ok()
-                && let Ok(verified) = verify_runtime_dir(target, candidate, "sd-server.exe", cancel)
-            {
-                return Some(verified);
+        let mut refreshed = true;
+        for &(name, src) in overlays {
+            let tmp_dll = target.join(format!(".{name}.tmp-{}", uuid::Uuid::new_v4().simple()));
+            if std::fs::copy(src, &tmp_dll).is_ok() {
+                let dest_dll = target.join(name);
+                let _ = std::fs::remove_file(&dest_dll);
+                if std::fs::rename(&tmp_dll, &dest_dll).is_err() {
+                    let _ = std::fs::remove_file(&tmp_dll);
+                    refreshed = false;
+                    break;
+                }
+            } else {
+                let _ = std::fs::remove_file(&tmp_dll);
+                refreshed = false;
+                break;
             }
-            let _ = std::fs::remove_file(&tmp_dll);
+        }
+        if refreshed
+            && let Ok(verified) = verify_runtime_dir(target, candidate, "sd-server.exe", cancel)
+        {
+            return Some(verified);
         }
     }
 
-    // Full clean staging: copy the 22 verified stock files + bundled DLL into
-    // a temporary directory under cache, verify all 23 files, then swap in.
+    // Full clean staging: copy the verified stock files + overlay DLLs into
+    // a temporary directory under cache, verify every pinned file, then swap in.
     let staging = cache.join(format!(".{directory}.stage-{}", uuid::Uuid::new_v4().simple()));
     std::fs::create_dir_all(&staging).ok()?;
     let copy_all = (|| -> std::io::Result<()> {
@@ -130,11 +141,10 @@ fn stage_overlay(
             if cancel.is_cancelled() {
                 return Err(std::io::Error::new(std::io::ErrorKind::Interrupted, "cancelled"));
             }
-            let src = if name == LIBRARY {
-                bundled.to_path_buf()
-            } else {
-                stock_dir.join(name)
-            };
+            let src = overlays
+                .iter()
+                .find_map(|&(overlay_name, path)| (overlay_name == name).then(|| path.to_path_buf()))
+                .unwrap_or_else(|| stock_dir.join(name));
             // A hard link changes the identity of the already leased stock file.
             std::fs::copy(&src, staging.join(name))?;
         }
@@ -172,15 +182,28 @@ fn downloaded_runner(
         .or_else(|| std::env::current_exe().ok()?.parent().map(Path::to_owned))?;
     let accelerator = sd_cpp_distribution::for_device(&app, capability)?;
     if !compressed_driver_supported() { return None; }
-    let candidate = variant_with_pin(stock, &accelerator.sha256)?;
+    let mut candidate = variant_with_pin(stock, &accelerator.sha256)?;
     let runners = stock_dir.parent()?;
-    let supplied = accelerator.path(runners).join(LIBRARY);
-    let lease = acquire_file_lease(&supplied, &accelerator.sha256, cancel).ok()?;
+    let supplied_dir = accelerator.path(runners);
+    let primary_lease = acquire_file_lease(&supplied_dir.join(LIBRARY), &accelerator.sha256, cancel).ok()?;
+    let mut companion_leases = Vec::with_capacity(accelerator.dlls.len());
+    for dll in &accelerator.dlls {
+        candidate
+            .server_files
+            .insert(dll.name.clone(), dll.sha256.clone().into());
+        let lease = acquire_file_lease(&supplied_dir.join(&dll.name), &dll.sha256, cancel).ok()?;
+        companion_leases.push((dll.name.as_str(), lease));
+    }
     let dir = runners.join(format!("sd-cpp-{}-{}", accelerator.architecture, &accelerator.sha256[..24]));
     if let Ok(verified) = verify_runtime_dir(&dir, &candidate, "sd-server.exe", cancel) {
         return Some(verified);
     }
-    stage_overlay(&dir, stock_dir, lease.path(), &candidate, cancel)
+    let mut overlays: Vec<(&str, &Path)> = Vec::with_capacity(1 + companion_leases.len());
+    overlays.push((LIBRARY, primary_lease.path()));
+    for (name, lease) in &companion_leases {
+        overlays.push((*name, lease.path()));
+    }
+    stage_overlay(&dir, stock_dir, &overlays, &candidate, cancel)
 }
 
 pub(super) fn verified_runner(

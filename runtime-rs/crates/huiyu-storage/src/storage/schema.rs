@@ -57,6 +57,46 @@ pub(super) fn safe(root: &Path, relative: impl AsRef<Path>) -> Result<PathBuf> {
     }
     Ok(target)
 }
+pub(super) fn safe_below_verified_root(root: &Path, relative: impl AsRef<Path>) -> Result<PathBuf> {
+    let relative = relative.as_ref();
+    if relative
+        .components()
+        .any(|c| !matches!(c, Component::Normal(_) | Component::CurDir))
+    {
+        return Err(conflict("MEDIA_INVALID", "Workspace path escapes its root"));
+    }
+    #[cfg(windows)]
+    if relative.components().any(|part| match part {
+        Component::Normal(name) => {
+            let name = name.to_string_lossy();
+            name.contains(':') || name.ends_with(['.', ' '])
+        }
+        _ => false,
+    }) {
+        return Err(conflict(
+            "MEDIA_INVALID",
+            "Workspace path has an unsupported Windows component",
+        ));
+    }
+    let mut current = root.to_path_buf();
+    for part in relative.components() {
+        if matches!(part, Component::CurDir) {
+            continue;
+        }
+        current.push(part);
+        match fs::symlink_metadata(&current) {
+            Ok(stat) if reparse(&stat) => {
+                return Err(conflict(
+                    "MEDIA_INVALID",
+                    "Workspace symlinks and reparse points are not supported",
+                ));
+            }
+            Err(error) if error.kind() != std::io::ErrorKind::NotFound => return Err(error.into()),
+            _ => {}
+        }
+    }
+    Ok(current)
+}
 fn reparse(stat: &fs::Metadata) -> bool {
     #[cfg(windows)]
     {
@@ -345,6 +385,12 @@ pub(super) fn open(
         sync_dir(&root)?;
     }
     verify_identity(&db, &workspace_id, VERSION)?;
+    // Switch WAL writer to crash-safe NORMAL sync + warm page cache before
+    // running idempotent index/subsystem initialization to avoid redundant boot fsyncs.
+    db.execute_batch(
+        "PRAGMA synchronous=NORMAL; PRAGMA temp_store=MEMORY;
+         PRAGMA cache_size=-32768; PRAGMA mmap_size=134217728;",
+    )?;
     // Reapply access paths on open so upgraded workspaces and restored older snapshots
     // receive live/deleted artwork, reverse deletion/FK and unsettled task access paths.
     db.execute_batch(
@@ -376,10 +422,6 @@ pub(super) fn open(
     );
     migration::repair_activated(&mut context)?;
     super::verification::recover_staging(&context)?;
-    context.db.execute_batch(
-        "PRAGMA synchronous=NORMAL; PRAGMA temp_store=MEMORY;
-         PRAGMA cache_size=-32768; PRAGMA mmap_size=134217728;",
-    )?;
     Ok(context)
 }
 
@@ -403,7 +445,7 @@ pub(super) fn open_reader(
     db.busy_timeout(std::time::Duration::from_secs(5))?;
     db.set_prepared_statement_cache_capacity(32);
     db.execute_batch(
-        "PRAGMA query_only=ON; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-4096;
+        "PRAGMA query_only=ON; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-16384;
          PRAGMA mmap_size=33554432; PRAGMA temp_store=MEMORY;",
     )?;
     verify_identity(&db, &workspace_id, VERSION)?;

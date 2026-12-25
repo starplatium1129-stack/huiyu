@@ -76,7 +76,10 @@ int serve(const fs::path &ffmpeg, int budget) {
             bool reused = active && root==model;
             if (!reused) {
                 root = model;
-                active = std::make_unique<Session>(root,budget,false);
+                // Retain resident DiT blocks across consecutive desktop jobs;
+                // reclaim/unload, model switches, low-RAM trim, and small-VRAM
+                // guards in Session/infer release them automatically.
+                active = std::make_unique<Session>(root,budget,false,true);
             }
             Json metadata;
             {
@@ -113,6 +116,7 @@ int serve(const fs::path &ffmpeg, int budget) {
                          {"h3Decoder","lightvae-lite-fp16"},
                          {"h3Steps",4},{"turboSteps",4},{"h3VideoShift",12},{"h3AudioShift",3},
                          {"videoAcceleration",{{"device","cuda"},{"requested",reqAttn},{"selected",selAttn},{"encoder",encName}}},
+                         {"verifiedDigests",metadata.value("verifiedDigests",Json::array())},
                          {"h3ReferenceImages",refCount},{"h3Conditioning",conditioning}};
             event({{"event","result"},{"outputPath",job.at("outputPath")},{"nativeRuntime",info}});
         } catch (const Cancelled &) {

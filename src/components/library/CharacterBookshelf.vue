@@ -16,11 +16,11 @@
     <div v-content-motion:[shelfMotionDir]="`${showingShelf}:${series}:${page}`">
     <template v-if="showingShelf">
       <div v-if="groups.length" ref="shelfGrid" class="bookshelf-grid tw:grid" role="group" :aria-label="t('seriesShelf')">
-        <article v-for="group in visibleGroups" :key="group.key" class="bookshelf-work tw:min-w-0 tw:flex tw:flex-col tw:items-center tw:rounded-lg tw:cursor-pointer">
+        <article v-for="(group, groupIndex) in visibleGroups" :key="group.key" class="bookshelf-work tw:min-w-0 tw:flex tw:flex-col tw:items-center tw:rounded-lg tw:cursor-pointer">
         <button type="button" class="bookshelf-open tw:w-full tw:flex tw:flex-col tw:items-center tw:p-0 tw:rounded-lg tw:cursor-pointer" :data-franchise="group.key" :aria-label="t('seriesCount', { series: group.label, count: group.count })" @click="enterGroup(group.key)">
           <span class="bookshelf-cover-stage tw:relative tw:block tw:w-full tw:mb-s-4 tw:isolate" :class="{ 'is-empty': !group.covers.length }" aria-hidden="true">
             <span v-for="(cover, index) in group.covers" :key="cover.id" class="bookshelf-cover tw:absolute tw:left-[21%] tw:top-[5%] tw:w-[58%] tw:h-[86%] tw:rounded-lg tw:overflow-hidden" :data-slot="coverSlot(group.key, index, group.covers.length)">
-              <CharacterPortrait :preview="shelfPortrait(cover.image)" :src="cover.image" :fallback="cover.fullImage" :name="cover.name" :eager="index === 0" />
+              <CharacterPortrait :preview="shelfPortrait(cover.image)" :src="cover.image" :fallback="cover.fullImage" :name="cover.name" :eager="groupIndex < 8 && index === 0" />
             </span>
             <span v-if="!group.covers.length" class="bookshelf-cover-placeholder tw:absolute tw:flex tw:flex-col tw:items-center tw:justify-center tw:gap-s-3 tw:rounded-lg tw:text-muted tw:text-label-xs"><ArchiveIcon name="gallery" /><span>{{ t('coverPending') }}</span></span>
           </span>
@@ -43,8 +43,8 @@
         <span role="status">{{ t('characterCount', { count: results.length }) }}</span>
       </div>
       <div ref="characterGrid" class="bookshelf-characters tw:grid" role="group" :aria-label="t('characterList')">
-        <button v-for="item in visibleResults" :key="item.id" type="button" class="bookshelf-character tw:relative tw:flex tw:flex-col tw:items-stretch tw:min-w-0 tw:p-s-2 tw:rounded-lg tw:text-primary tw:text-left tw:cursor-pointer" :data-character="item.id" :data-list-key="item.id" :aria-pressed="selectedId === item.id" @click="emit('select', item.id)">
-          <CharacterPortrait :preview="shelfPortrait(item.image)" :src="item.image" :fallback="item.fullImage" :name="item.name" eager />
+        <button v-for="(item, itemIndex) in visibleResults" :key="item.id" type="button" class="bookshelf-character tw:relative tw:flex tw:flex-col tw:items-stretch tw:min-w-0 tw:p-s-2 tw:rounded-lg tw:text-primary tw:text-left tw:cursor-pointer" :data-character="item.id" :data-list-key="item.id" :aria-pressed="selectedId === item.id" @click="emit('select', item.id)">
+          <CharacterPortrait :preview="shelfPortrait(item.image)" :src="item.image" :fallback="item.fullImage" :name="item.name" :eager="itemIndex < 8" />
           <span class="bookshelf-character-copy tw:grid tw:gap-s-1"><strong>{{ item.name }}</strong><small>{{ franchiseLabel(franchiseKey(item.source)) || t('unknownSeries') }}</small></span>
           <span v-if="selectedId === item.id" class="bookshelf-selected tw:absolute tw:right-s-3 tw:top-s-3 tw:grid tw:w-[28px] tw:h-[28px] tw:rounded-pill tw:text-primary"><ArchiveIcon name="success" /><span class="sr-only">{{ t('selectedCharacter') }}</span></span>
           <CardEdgeLight />

@@ -183,14 +183,27 @@ impl ControlService {
         let runners = dir.parent().ok_or_else(|| ApiError::invalid("原生核心目录无效"))?;
         let target = extra.path(runners);
         plan::safe_directory(&target)?;
-        let spec = Artifact::plain(sd_cpp_distribution::ARCHIVE.into(), extra.url(), extra.archive_bytes, extra.archive_sha256.clone());
+        let mut specs = vec![Artifact::plain(
+            sd_cpp_distribution::ARCHIVE.into(),
+            extra.url(),
+            extra.archive_bytes,
+            extra.archive_sha256.clone(),
+        )];
+        for dll in &extra.dlls {
+            specs.push(Artifact::plain(
+                format!("{}.br", dll.name),
+                extra.companion_url(&dll.name),
+                dll.archive_bytes,
+                dll.archive_sha256.clone(),
+            ));
+        }
         let mut transfer = operation.clone();
         transfer["downloadOffset"] = json!(if base_installed { 0 } else { variant.download_bytes });
         self.native_progress(&transfer, json!({
             "stage":"downloading","phase":"downloading",
             "message":format!("正在准备 {} 单架构加速包", extra.architecture),
         }));
-        self.download_native_files(&target, &[spec], &transfer, cancel).await?;
+        self.download_native_files(&target, &specs, &transfer, cancel).await?;
         let artifact = extra.clone();
         let root = runners.to_owned();
         let installation_cancel = cancel.clone();

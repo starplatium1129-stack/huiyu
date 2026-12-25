@@ -6,7 +6,7 @@ use super::{
 use serde_json::{Value, json};
 use std::{
     path::{Path, PathBuf},
-    sync::Mutex,
+    sync::{Arc, Mutex},
     time::SystemTime,
 };
 
@@ -220,7 +220,7 @@ struct CachedFence {
 }
 
 #[derive(Default)]
-pub struct ReadFence(Mutex<Option<CachedFence>>);
+pub struct ReadFence(Mutex<Option<Arc<CachedFence>>>);
 
 fn is_reparse(meta: &std::fs::Metadata) -> bool {
     if meta.file_type().is_symlink() {
@@ -257,8 +257,13 @@ impl ReadFence {
     }
 
     fn fast_check(&self, options: &Options) -> Option<Option<String>> {
-        let guard = self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        let cached = guard.as_ref()?;
+        // Clone Arc and immediately release the mutex so concurrent readers
+        // perform filesystem stat checks in parallel instead of serializing.
+        let cached = self
+            .0
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()?;
         if cached.root != options.root
             || cached.runtime != options.runtime
             || cached.showcase != options.showcase
@@ -314,7 +319,7 @@ impl ReadFence {
                 .and_then(|meta| file_stamp(&epoch_path, &meta).ok());
             if token.is_none() == epoch_stamp.is_none() {
                 *self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner) =
-                    Some(CachedFence {
+                    Some(Arc::new(CachedFence {
                         root: options.root.clone(),
                         runtime: options.runtime.clone(),
                         showcase: options.showcase.clone(),
@@ -322,7 +327,7 @@ impl ReadFence {
                         state_stamp,
                         epoch_stamp,
                         token: token.clone(),
-                    });
+                    }));
             }
         }
         Ok(token)

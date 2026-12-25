@@ -1,5 +1,5 @@
 use std::io::{Read, Write};
-use std::net::{TcpStream, ToSocketAddrs};
+use std::net::TcpStream;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use huiyu_desktop_protocol::gateway::{self as protocol, HOST_PATH, HOST_PROOF_HEADER};
 use ring::digest;
@@ -166,7 +166,8 @@ fn request_once(
     let body = serde_json::to_string(&payload).map_err(|_| "HOST_REQUEST")?;
     let proof = protocol::sign_host_body(secret, body.as_bytes());
     let host = base.strip_prefix("http://127.0.0.1:").ok_or("HOST_ORIGIN")?;
-    let address = format!("127.0.0.1:{host}").to_socket_addrs().map_err(|_| "HOST_ADDRESS")?.next().ok_or("HOST_ADDRESS")?;
+    let port: u16 = host.parse().map_err(|_| "HOST_ADDRESS")?;
+    let address = std::net::SocketAddr::from(([127, 0, 0, 1], port));
     let timeout = match payload["action"].as_str() {
         Some("prepare-candidate" | "portable-activate") => Duration::from_secs(225),
         Some(protocol::SHUTDOWN) => Duration::from_secs(30),
@@ -178,6 +179,7 @@ fn request_once(
     };
     let mut stream = TcpStream::connect_timeout(&address, cap_timeout(Duration::from_secs(2))?)
         .map_err(|_| "HOST_UNAVAILABLE")?;
+    let _ = stream.set_nodelay(true);
     let request = format!("POST {HOST_PATH} HTTP/1.1\r\nHost: 127.0.0.1:{host}\r\nContent-Type: application/json\r\nContent-Length: {}\r\n{HOST_PROOF_HEADER}: {proof}\r\nConnection: close\r\n\r\n{body}", body.len());
     let mut pending = request.as_bytes();
     while !pending.is_empty() {

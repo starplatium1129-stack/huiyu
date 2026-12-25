@@ -124,8 +124,8 @@
         <template v-for="group in masonryGroups" :key="group.key">
           <h2 class="gallery-section">{{ group.key }}</h2>
             <GalleryVirtualRows
-              :rows="group.rows" :ratio-of="ratioOf" :enabled="visible.length >= 120"
-              :defer-offscreen="visible.length >= 60" @rendered="scheduleWallScan"
+              :rows="group.rows" :ratio-of="ratioOf" :enabled="visible.length >= 40"
+              :defer-offscreen="visible.length >= 24" @rendered="scheduleWallScan"
             >
               <template #default="{ item }">
               <GalleryArtworkCard

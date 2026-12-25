@@ -66,17 +66,19 @@
         <button class="btn btn-ghost btn-sm" type="button" :disabled="assetsLoading" @click="retryAssets">{{ popularScenesText('reloadSamples') }}</button>
       </ArchiveStatePanel>
       <!-- 场景卡片网格 -->
-      <div ref="listRoot" class="pop-grid">
-        <article v-for="(blueprint, index) in paged" :key="blueprint.id" class="pop-card"
+      <div ref="listRoot" class="pop-grid is-virtual">
+        <GalleryVirtualRows :rows="popularRows" :ratio-of="previewRatio" :enabled="paged.length > 24" :defer-offscreen="paged.length > 16">
+        <template #default="{ item: blueprint }">
+        <article class="pop-card"
           data-reveal :data-reveal-key="`bp:${blueprint.id}`"
-          :class="{ adult: blueprint.adult }" :data-blueprint-id="blueprint.id" :data-list-key="blueprint.id"
+          :class="{ adult: blueprint.adult }" :data-blueprint-id="blueprint.id" :data-card-id="blueprint.id" :data-list-key="blueprint.id"
           :style="{ '--scene-preview-ratio': previewRatio(blueprint) }">
           <!-- 样张缩略图：与灵感场景一致的真实样张预览；仅角色专属蓝图有样张 -->
           <ShowcasePreviewSource v-if="thumbSrc(blueprint)" :src="thumbSrc(blueprint)" :full-src="imageUrl(showcaseId(blueprint))" responsive-landscape v-slot="{ image, loaded, failed, preview, previewReady }" @load="measurePreview(blueprint, $event)">
           <button class="pop-thumb" :class="{ 'is-missing': failed, 'is-r18': visibleSampleRating(blueprint) === 'R18' }" type="button"
             :aria-label="popularScenesText('viewScene', { title: localizeBlueprintTitle(blueprint.id, blueprint.title) })" @click="openPreview(blueprint, $event)">
             <span class="pop-thumb-skeleton" :class="{ visible: !loaded && !failed }" aria-hidden="true"></span>
-            <img v-if="image.src" v-bind="image" alt="" :loading="index < 6 ? 'eager' : 'lazy'" :fetchpriority="index < 6 ? undefined : 'low'" decoding="async"
+            <img v-if="image.src" v-bind="image" alt="" :loading="popularEager.has(blueprint.id) ? 'eager' : 'lazy'" :fetchpriority="popularEager.has(blueprint.id) ? undefined : 'low'" decoding="async"
               :class="{
                 'pop-thumb-r18': visibleSampleRating(blueprint) === 'R18',
                 'pop-thumb-missing': failed,
@@ -116,6 +118,8 @@
           </div>
           <CardEdgeLight />
         </article>
+        </template>
+        </GalleryVirtualRows>
       </div>
       <div v-if="paged.length < filtered.length" ref="loadSentinel" class="tw:mt-s-5 tw:text-center">
         <button class="btn btn-ghost" type="button" @click="loadMore">{{ popularScenesText('more') }}</button>
@@ -190,8 +194,10 @@ import {
   localizeOutfitName, localizeSceneCategory,
 } from '@/i18n/dataDisplay'
 import { uiLocale } from '@/i18n/runtime'
+import { buildMasonryGroups, useMasonryColumns } from '@/composables/gallery/useGalleryListMotion'
 
 const BrowsingCharacterDirectory = defineAsyncComponent(() => import('@/components/library/BrowsingCharacterDirectory.vue'))
+const GalleryVirtualRows = defineAsyncComponent(() => import('@/components/gallery/GalleryVirtualRows.vue'))
 const route = useRoute()
 const router = useRouter()
 const inLibrary = computed(() => route.path === '/popular-scenes')
@@ -366,6 +372,7 @@ const filteredCountParts = computed(() => {
   return { before: text.slice(0, at), value, after: text.slice(at + token.length) }
 })
 const listRoot = ref<HTMLElement | null>(null)
+const { columnCount } = useMasonryColumns(listRoot)
 useListTransition(listRoot, () => paged.value.map(blueprint => blueprint.id))
 useScrollReveal()
 const imageRatios = ref<Record<string, { src: string; ratio: number }>>({})
@@ -377,6 +384,9 @@ function previewRatio(blueprint: SceneBlueprint) {
   const [width, height] = blueprint.recommendedSize.split('x').map(Number)
   return width / height
 }
+const popularRows = computed(() =>
+  buildMasonryGroups([{ key: 'popular', items: paged.value }], previewRatio, columnCount.value)[0]!.rows)
+const popularEager = computed(() => new Set(paged.value.slice(0, 6).map(blueprint => blueprint.id)))
 function measurePreview(blueprint: SceneBlueprint, event: Event) {
   const image = event.target as HTMLImageElement
   if (!image.naturalWidth || !image.naturalHeight) return

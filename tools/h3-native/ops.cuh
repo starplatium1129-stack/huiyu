@@ -56,32 +56,47 @@ __global__ void addTurbo(B *dst, const B *delta, float loraScale) {
     dst[i] = B(float(dst[i])+float(delta[i])*loraScale);
 }
 // Fused bit-exact ConvRot (256-wide butterfly) + row-absmax + INT8 quantization.
-// Eliminates global `rot` buffer writes and reads across all 50 DiT layers (width <= F = 14336).
+// Keeps rotated BF16 values in per-thread registers (0 B SMEM vs 28.7 KB sRot)
+// and uses warp shuffles for intra-warp butterfly steps (halving __syncthreads).
 __global__ void rotateQuantize(const B *x, int8_t *out, float *scales, int width) {
-    __shared__ B sRot[F];
     __shared__ float tmp[256];
+    B rReg[F / 256];
     int t = threadIdx.x;
     int first = blockIdx.x * width;
     float peak = 0;
-    for (int base = 0; base < width; base += 256) {
+    int chunk = 0;
+    for (int base = 0; base < width; base += 256, ++chunk) {
         float v = float(x[first + base + t]);
+        // Steps 1 and 4 stay strictly within a 32-thread warp: use shuffles, zero barriers.
+        {
+            float v1 = __shfl_xor_sync(0xffffffffu, v, 1);
+            float v2 = __shfl_xor_sync(0xffffffffu, v, 2);
+            float v3 = __shfl_xor_sync(0xffffffffu, v, 3);
+            v = (v + v1) + (v2 - v3);
+        }
+        {
+            float v1 = __shfl_xor_sync(0xffffffffu, v, 4);
+            float v2 = __shfl_xor_sync(0xffffffffu, v, 8);
+            float v3 = __shfl_xor_sync(0xffffffffu, v, 12);
+            v = (v + v1) + (v2 - v3);
+        }
         #pragma unroll
-        for (int step = 1; step <= 64; step *= 4) {
+        for (int step = 16; step <= 64; step *= 4) {
             tmp[t] = v;
             __syncthreads();
             v = (v + tmp[t ^ step]) + (tmp[t ^ (2 * step)] - tmp[t ^ (3 * step)]);
             __syncthreads();
         }
         B r = B(v * (1.f / 16));
-        sRot[base + t] = r;
+        rReg[chunk] = r;
         peak = fmaxf(peak, fabsf(float(r)));
     }
     float s = fmaxf(reduce<true>(peak) / 127.f, 1.e-30f);
     if (!t) scales[blockIdx.x] = s;
     float sBf = bf(s);
-    for (int i = t; i < width; i += 256) {
-        int v = __float2int_rn(bf(float(sRot[i]) / sBf));
-        out[first + i] = int8_t(min(127, max(-128, v)));
+    for (int c = 0, base = 0; base < width; base += 256, ++c) {
+        int v = __float2int_rn(bf(float(rReg[c]) / sBf));
+        out[first + base + t] = int8_t(min(127, max(-128, v)));
     }
 }
 // Fused bit-exact INT32 dequant + Turbo LoRA delta addition (eliminates extra BF16 global round-trip).

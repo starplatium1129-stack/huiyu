@@ -57,7 +57,8 @@ impl Worker {
         deadline: Instant,
     ) -> Result<Self> {
         let mut command = Command::new(&launch.executable);
-        let threads = std::thread::available_parallelism().map_or(1, |v| v.get().min(4));
+        let max_threads = if prefer_gpu { 4 } else { 8 };
+        let threads = std::thread::available_parallelism().map_or(1, |v| v.get().min(max_threads));
         command
             .arg("worker")
             .arg(&launch.model)
@@ -110,8 +111,8 @@ impl Worker {
             device: String::new(),
             process,
             input,
-            output: BufReader::new(output),
-            partial_line: Vec::new(),
+            output: BufReader::with_capacity(256 * 1024, output),
+            partial_line: Vec::with_capacity(256 * 1024),
             request: None,
             reusable: false,
             lifetime,

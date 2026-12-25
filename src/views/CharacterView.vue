@@ -213,7 +213,8 @@ import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import RuntimeImage from '@/components/visual/RuntimeImage.vue'
 import SensitivePreviewVeil from '@/components/visual/SensitivePreviewVeil.vue'
-import { ref, computed, defineAsyncComponent, nextTick, onActivated, onBeforeUnmount, onMounted, toRaw, watch } from 'vue'
+import { ref, computed, defineAsyncComponent, nextTick, onActivated, onBeforeUnmount, onMounted, shallowReactive, toRaw, watch } from 'vue'
+import { catalogApi } from '@/api/catalogApi'
 import { useSceneStore } from '@/stores/sceneStore'
 import CharacterBookshelf from '@/components/library/CharacterBookshelf.vue'
 import CharacterContextNav from '@/components/library/CharacterContextNav.vue'
@@ -237,17 +238,61 @@ import { uiLocale } from '@/i18n/runtime'
 const BrowsingCharacterDirectory = defineAsyncComponent(() => import('@/components/library/BrowsingCharacterDirectory.vue'))
 const sceneStore = useSceneStore()
 const characters = computed(() => parseCharacterProfiles(sceneStore.archiveProfiles))
-const relationProfiles = computed(() => parseCharacterProfiles(toRaw(sceneStore.characters)))
+interface LoadedRelationGraph { ownerId: string | null; hasGraph: boolean; graph: unknown }
+const relationsByCharacter = shallowReactive(new Map<string, LoadedRelationGraph>())
+const relationsInflight = new Map<string, Promise<void>>()
+async function ensureRelationsFor(id?: string): Promise<void> {
+  if (!id) return
+  if (!isLocalStudioHost()) {
+    await sceneStore.loadCharacterProfiles()
+    return
+  }
+  if (relationsByCharacter.has(id)) return
+  const existing = relationsInflight.get(id)
+  if (existing) return existing
+  const version = sceneStore.version
+  const task = catalogApi.relations(id)
+    .then(reply => {
+      if (version === sceneStore.version) {
+        relationsByCharacter.set(id, { ownerId: reply.ownerId, hasGraph: reply.hasGraph, graph: reply.graph })
+      }
+    })
+    .catch(() => sceneStore.loadCharacterProfiles())
+    .finally(() => { if (relationsInflight.get(id) === task) relationsInflight.delete(id) })
+  relationsInflight.set(id, task)
+  return task
+}
+const relationProfiles = computed(() => {
+  if (!isLocalStudioHost() || sceneStore.characters.length) {
+    return parseCharacterProfiles(toRaw(sceneStore.characters))
+  }
+  const activeId = current.value?.id
+  const loaded = activeId ? relationsByCharacter.get(activeId) : undefined
+  if (!loaded || !loaded.hasGraph) return characters.value
+  const ownerId = loaded.ownerId || activeId
+  const rawList = toRaw(sceneStore.archiveProfiles)
+  const ownerIndex = rawList.findIndex(item => item.id === ownerId)
+  if (ownerIndex < 0) return characters.value
+  const patched = parseCharacterProfiles([{ ...rawList[ownerIndex], relationshipGraph: loaded.graph }])[0]
+  if (!patched) return characters.value
+  return characters.value.map(profile => profile.id === patched.id ? patched : profile)
+})
 const archiveSection = ref<'profile' | 'relations'>('profile')
 const profileMotionDir = ref<'left' | 'up'>('up')
 watch(archiveSection, (next, prev) => {
   profileMotionDir.value = next === 'profile' && prev === 'relations' ? 'left' : 'up'
 }, { flush: 'sync' })
 async function loadRelationsPanel() {
-  const [panel] = await Promise.all([import('@/components/library/CharacterRelationsPanel.vue'), sceneStore.loadCharacterProfiles()])
+  const [panel] = await Promise.all([
+    import('@/components/library/CharacterRelationsPanel.vue'),
+    ensureRelationsFor(current.value?.id),
+  ])
   return panel
 }
-function prewarmRelations() { prefetchAsyncPanel(loadRelationsPanel) }
+function prewarmRelations() {
+  prefetchAsyncPanel(loadRelationsPanel)
+  void ensureRelationsFor(current.value?.id)
+}
 async function openRelatedProfile(id: string) {
   archiveSection.value = 'profile'; selectCharacter(id)
   await nextTick()
@@ -473,11 +518,16 @@ async function loadProfiles() {
   if (version === sceneStore.version) loading.value = false
 }
 
-watch(() => current.value?.id, () => {
+watch(() => current.value?.id, id => {
   bgExpanded.value = false
   recommendationStoryDialog.close()
+  if (archiveSection.value === 'relations' && id) void ensureRelationsFor(id)
 })
-watch(() => sceneStore.version, () => { void loadProfiles() })
+watch(() => sceneStore.version, () => {
+  relationsByCharacter.clear()
+  relationsInflight.clear()
+  void loadProfiles()
+})
 onMounted(() => {
   void loadProfiles()
 })

@@ -196,7 +196,13 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
     }
     const outfitChanged = next.kind === 'popular' && old.kind === 'popular'
       && (next.outfitId !== old.outfitId || next.outfitExplicit !== old.outfitExplicit)
-    if (outfitChanged || JSON.stringify(override?.tokens) !== JSON.stringify(oldOverride?.tokens)) {
+    const nextTokens = override?.tokens
+    const oldTokens = oldOverride?.tokens
+    const tokensChanged = nextTokens !== oldTokens && (
+      !nextTokens || !oldTokens || nextTokens.length !== oldTokens.length
+      || nextTokens.some((token, idx) => token !== oldTokens[idx])
+    )
+    if (outfitChanged || tokensChanged) {
       const source = next.kind === 'popular' ? sceneBlueprints.value.find(item => item.id === next.blueprintId) ?? null : activeScene.value
       const variation = activeRandomVariation(randomVariation.value, { char: oldChar, sceneId: oldScene, subject: old }, source)
       if (!variation) { clearRandomVariation(); return }

@@ -906,94 +906,126 @@ pub(super) async fn encode_video_clip(
     }
 
     let log_path = work.path().join("ffmpeg.log");
-    let log_file = File::create(&log_path)?;
     let progress_path = work.path().join("progress.txt");
-    let mut command = tokio::process::Command::new(&ffmpeg);
-    command.args(["-nostdin", "-hide_banner", "-loglevel", "error", "-xerror", "-n"]);
-    if preserve_audio {
-        // H3's core can report 24 fps even when asked for 25. Keep every frame
-        // and retime the soundtrack by the same ratio, preserving pitch.
-        command.args(["-protocol_whitelist", "file,pipe", "-f", "avi", "-r"])
-            .arg(expected_fps.to_string());
-    }
-    command.arg("-i").arg(&source).args(["-map", "0:v:0"]);
-    if preserve_audio {
-        command.args(["-map", "0:a:0?", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-            "-map_metadata", "-1", "-vf", "scale=out_range=tv", "-color_range", "tv",
-            "-fps_mode", "passthrough", "-progress", "pipe:1"]);
-        let samples = expected_frames * 48_000 / expected_fps;
-        let tempo = expected_fps as f64 / source_fps as f64;
-        command.arg("-af").arg(format!(
-            "atempo={tempo},aresample=48000,apad,atrim=end_sample={samples}"
-        ));
+    let disable_nvenc = std::env::var_os("HUIYU_DISABLE_NVENC").as_deref() == Some(std::ffi::OsStr::new("1"));
+    let encoders: &[&str] = if disable_nvenc {
+        &["libx264"]
     } else {
-        command.arg("-an");
-    }
-    command
-        .args([
-            "-c:v",
-            "libx264",
-            "-pix_fmt",
-            "yuv420p",
-            "-crf",
-            "17",
-            "-preset",
-            "fast",
-            "-movflags",
-            "+faststart",
-        ])
-        .arg(&encoded)
-        .stdin(Stdio::null())
-        .stdout(if preserve_audio { Stdio::from(File::create(&progress_path)?) } else { Stdio::null() })
-        .stderr(Stdio::from(log_file));
-
-    // Spawn FFmpeg inside the owned process pool + Windows Job Object tree so
-    // cancellation and timeout always confirm full tree termination.
-    let process = engine.processes.spawn(&mut command).map_err(|e| {
-        ApiError::new(
-            503,
-            "NATIVE_VIDEO_ENCODER_MISSING",
-            format!("无法启动 ffmpeg：{}", e.message),
-        )
-    })?;
-    #[cfg(windows)]
-    let tree = match process.own_worker_tree() {
-        Ok(tree) => tree,
-        Err(err) => {
-            process.stop().await?;
-            return Err(err);
-        }
+        &["h264_nvenc", "libx264"]
     };
-
     let deadline = Instant::now() + Duration::from_secs(150);
-    let outcome = loop {
-        if cancel.is_cancelled() {
-            break Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
+
+    for (attempt_idx, &encoder) in encoders.iter().enumerate() {
+        let has_fallback = attempt_idx + 1 < encoders.len();
+        let _ = tokio::fs::remove_file(&encoded).await;
+        let log_file = File::create(&log_path)?;
+        let mut command = tokio::process::Command::new(&ffmpeg);
+        command.args(["-nostdin", "-hide_banner", "-loglevel", "error", "-xerror", "-n"]);
+        if preserve_audio {
+            // H3's core can report 24 fps even when asked for 25. Keep every frame
+            // and retime the soundtrack by the same ratio, preserving pitch.
+            command.args(["-protocol_whitelist", "file,pipe", "-f", "avi", "-r"])
+                .arg(expected_fps.to_string());
         }
-        if Instant::now() >= deadline {
-            break Err(ApiError::new(
-                504,
-                "NATIVE_VIDEO_ENCODE_TIMEOUT",
-                "MP4 编码超时。",
+        command.arg("-i").arg(&source).args(["-map", "0:v:0"]);
+        if preserve_audio {
+            command.args(["-map", "0:a:0?", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                "-map_metadata", "-1", "-vf", "scale=out_range=tv", "-color_range", "tv",
+                "-fps_mode", "passthrough", "-progress", "pipe:1"]);
+            let samples = expected_frames * 48_000 / expected_fps;
+            let tempo = expected_fps as f64 / source_fps as f64;
+            command.arg("-af").arg(format!(
+                "atempo={tempo},aresample=48000,apad,atrim=end_sample={samples}"
             ));
+        } else {
+            command.arg("-an");
         }
-        match process.exit_status() {
-            Ok(Some(status)) => break Ok(status),
-            Err(error) => break Err(error),
-            Ok(None) => {}
+        if encoder == "h264_nvenc" {
+            command.args([
+                "-c:v",
+                "h264_nvenc",
+                "-pix_fmt",
+                "yuv420p",
+                "-preset",
+                "p5",
+                "-cq",
+                "19",
+                "-b:v",
+                "0",
+                "-movflags",
+                "+faststart",
+            ]);
+        } else {
+            command.args([
+                "-c:v",
+                "libx264",
+                "-pix_fmt",
+                "yuv420p",
+                "-crf",
+                "17",
+                "-preset",
+                "fast",
+                "-movflags",
+                "+faststart",
+            ]);
         }
-        tokio::select! {
-            _ = cancel.cancelled() => break Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消")),
-            _ = tokio::time::sleep(Duration::from_millis(50)) => {}
-        }
-    };
+        command
+            .arg(&encoded)
+            .stdin(Stdio::null())
+            .stdout(if preserve_audio { Stdio::from(File::create(&progress_path)?) } else { Stdio::null() })
+            .stderr(Stdio::from(log_file));
 
-    #[cfg(windows)]
-    tree.retire().await?;
-    process.stop().await?;
+        // Spawn FFmpeg inside the owned process pool + Windows Job Object tree so
+        // cancellation and timeout always confirm full tree termination.
+        let process = engine.processes.spawn(&mut command).map_err(|e| {
+            ApiError::new(
+                503,
+                "NATIVE_VIDEO_ENCODER_MISSING",
+                format!("无法启动 ffmpeg：{}", e.message),
+            )
+        })?;
+        #[cfg(windows)]
+        let tree = match process.own_worker_tree() {
+            Ok(tree) => tree,
+            Err(err) => {
+                process.stop().await?;
+                return Err(err);
+            }
+        };
 
-    let status = outcome?;
-    if !status.success() {
+        let outcome = loop {
+            if cancel.is_cancelled() {
+                break Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
+            }
+            if Instant::now() >= deadline {
+                break Err(ApiError::new(
+                    504,
+                    "NATIVE_VIDEO_ENCODE_TIMEOUT",
+                    "MP4 编码超时。",
+                ));
+            }
+            match process.exit_status() {
+                Ok(Some(status)) => break Ok(status),
+                Err(error) => break Err(error),
+                Ok(None) => {}
+            }
+            tokio::select! {
+                _ = cancel.cancelled() => break Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消")),
+                _ = tokio::time::sleep(Duration::from_millis(50)) => {}
+            }
+        };
+
+        #[cfg(windows)]
+        tree.retire().await?;
+        process.stop().await?;
+
+        let status = outcome?;
+        if status.success() {
+            break;
+        }
+        if has_fallback && !cancel.is_cancelled() {
+            continue;
+        }
         let detail = tokio::fs::read(&log_path)
             .await
             .map(|b| String::from_utf8_lossy(&b[..b.len().min(2048)]).into_owned())

@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <condition_variable>
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
@@ -673,6 +674,85 @@ bool try_load_file_tensors(
     std::mutex upload_mutex;
     const int worker_count = std::max(1, std::min(n_threads, 8));
 
+    // Keep one persistent worker pool per file so scratch/conversion buffers and OS
+    // threads are reused across all 64 MiB slabs instead of spawning per batch.
+    struct BatchWork {
+        const uint8_t* slab_base = nullptr;
+        size_t item_begin = 0;
+        size_t count = 0;
+        std::atomic<size_t> cursor{0};
+        std::atomic<bool> failed{false};
+    };
+    BatchWork current_work;
+    std::mutex pool_mu;
+    std::condition_variable pool_cv;
+    std::condition_variable done_cv;
+    uint64_t batch_gen = 0;
+    int active_in_batch = 0;
+    bool pool_stop = false;
+    std::vector<std::thread> pool_threads;
+
+    auto run_worker_body = [&](std::vector<uint8_t>& scratch_buf, std::vector<uint8_t>& convert_buf) {
+        while (true) {
+            const size_t local = current_work.cursor.fetch_add(1);
+            if (local >= current_work.count || current_work.failed.load(std::memory_order_relaxed)) {
+                break;
+            }
+            const auto& item = items[current_work.item_begin + local];
+            if (!process_tensor_cb(*item.storage, item.dst, current_work.slab_base + item.slab_offset, item.nbytes,
+                                   scratch_buf, convert_buf, upload_mutex)) {
+                current_work.failed.store(true, std::memory_order_relaxed);
+                break;
+            }
+            bytes_processed.fetch_add(static_cast<uint64_t>(item.nbytes), std::memory_order_relaxed);
+        }
+    };
+
+    if (worker_count > 1) {
+        pool_threads.reserve(static_cast<size_t>(worker_count));
+        for (int w = 0; w < worker_count; ++w) {
+            pool_threads.emplace_back([&]() {
+                std::vector<uint8_t> scratch_buf;
+                std::vector<uint8_t> convert_buf;
+                uint64_t seen_gen = 0;
+                while (true) {
+                    {
+                        std::unique_lock<std::mutex> lk(pool_mu);
+                        pool_cv.wait(lk, [&]() { return pool_stop || batch_gen != seen_gen; });
+                        if (pool_stop) break;
+                        seen_gen = batch_gen;
+                    }
+                    run_worker_body(scratch_buf, convert_buf);
+                    {
+                        std::lock_guard<std::mutex> lk(pool_mu);
+                        if (--active_in_batch == 0) {
+                            done_cv.notify_one();
+                        }
+                    }
+                }
+            });
+        }
+    }
+    struct PoolGuard {
+        std::mutex& mu;
+        std::condition_variable& cv;
+        bool& stop;
+        std::vector<std::thread>& threads;
+        ~PoolGuard() {
+            if (threads.empty()) return;
+            {
+                std::lock_guard<std::mutex> lk(mu);
+                stop = true;
+            }
+            cv.notify_all();
+            for (auto& t : threads) {
+                if (t.joinable()) t.join();
+            }
+        }
+    } pool_guard{pool_mu, pool_cv, pool_stop, pool_threads};
+    std::vector<uint8_t> single_scratch_buf;
+    std::vector<uint8_t> single_convert_buf;
+
     for (size_t b = 0; b < batches.size(); ++b) {
         const int slot = static_cast<int>(b % static_cast<size_t>(num_slabs));
         LARGE_INTEGER wt0{}, wt1{};
@@ -699,44 +779,28 @@ bool try_load_file_tensors(
         }
 
         const auto& batch = batches[b];
-        const uint8_t* slab_base = rt.slab(slot).ptr;
-        const size_t count = batch.item_end - batch.item_begin;
-        std::atomic<size_t> cursor(0);
-        std::atomic<bool> batch_failed(false);
+        current_work.slab_base = rt.slab(slot).ptr;
+        current_work.item_begin = batch.item_begin;
+        current_work.count = batch.item_end - batch.item_begin;
+        current_work.cursor.store(0, std::memory_order_relaxed);
+        current_work.failed.store(false, std::memory_order_relaxed);
 
-        const int active_workers = static_cast<int>(std::min<size_t>(static_cast<size_t>(worker_count), count));
-        auto run_worker = [&]() {
-            std::vector<uint8_t> scratch_buf;
-            std::vector<uint8_t> convert_buf;
-            while (true) {
-                const size_t local = cursor.fetch_add(1);
-                if (local >= count || batch_failed.load(std::memory_order_relaxed)) {
-                    break;
-                }
-                const auto& item = items[batch.item_begin + local];
-                if (!process_tensor_cb(*item.storage, item.dst, slab_base + item.slab_offset, item.nbytes,
-                                       scratch_buf, convert_buf, upload_mutex)) {
-                    batch_failed.store(true, std::memory_order_relaxed);
-                    break;
-                }
-                bytes_processed.fetch_add(static_cast<uint64_t>(item.nbytes), std::memory_order_relaxed);
-            }
-        };
-
-        if (active_workers <= 1) {
-            run_worker();
+        if (worker_count <= 1 || current_work.count <= 1) {
+            run_worker_body(single_scratch_buf, single_convert_buf);
         } else {
-            std::vector<std::thread> threads;
-            threads.reserve(static_cast<size_t>(active_workers));
-            for (int w = 0; w < active_workers; ++w) {
-                threads.emplace_back(run_worker);
+            {
+                std::lock_guard<std::mutex> lk(pool_mu);
+                active_in_batch = worker_count;
+                ++batch_gen;
             }
-            for (auto& t : threads) {
-                t.join();
+            pool_cv.notify_all();
+            {
+                std::unique_lock<std::mutex> lk(pool_mu);
+                done_cv.wait(lk, [&]() { return active_in_batch == 0; });
             }
         }
 
-        if (batch_failed.load()) {
+        if (current_work.failed.load()) {
             // Drain any in-flight next batch before returning so DirectStorage never writes freed buffers.
             if (b + 1 < batches.size() && num_slabs > 1) {
                 WaitForSingleObject(rt.event_handle(static_cast<int>((b + 1) % static_cast<size_t>(num_slabs))), 10000);

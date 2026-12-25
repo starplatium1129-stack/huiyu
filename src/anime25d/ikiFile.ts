@@ -18,8 +18,8 @@ export async function importIkiOrPsdFile(file: File): Promise<IkiBuildResult> {
     return parseIkiText(await file.text())
   }
   if (lower.endsWith('.psd')) {
-    const [{ buildIkiFromPsd }, buffer] = await Promise.all([import('./ikiLoader'), file.arrayBuffer()])
-    return buildIkiFromPsd(buffer)
+    const [{ buildIkiFromPsdAsync }, buffer] = await Promise.all([import('./ikiLoader'), file.arrayBuffer()])
+    return buildIkiFromPsdAsync(buffer)
   }
   throw new Error(tAnime25d('unsupportedFileType'))
 }

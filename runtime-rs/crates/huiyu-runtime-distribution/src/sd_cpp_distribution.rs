@@ -13,6 +13,16 @@ const MANIFEST: &str = "sdcpp-accelerators.json";
 pub const LIBRARY: &str = "stable-diffusion.dll";
 pub const ARCHIVE: &str = "stable-diffusion.dll.br";
 
+#[derive(Clone, Debug, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct CompanionDll {
+    pub name: String,
+    pub bytes: u64,
+    pub sha256: String,
+    pub archive_bytes: u64,
+    pub archive_sha256: String,
+}
+
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct Accelerator {
@@ -21,6 +31,8 @@ pub struct Accelerator {
     pub sha256: String,
     pub archive_bytes: u64,
     pub archive_sha256: String,
+    #[serde(default)]
+    pub dlls: Vec<CompanionDll>,
     #[serde(skip)]
     version: String,
 }
@@ -46,6 +58,12 @@ fn parse(bytes: &[u8]) -> Option<Manifest> {
     }
     let valid_sha256 = |hash: &str| hash.len() == 64
         && hash.bytes().all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte));
+    let valid_dll_name = |name: &str| !name.is_empty()
+        && name.len() <= 128
+        && name.to_ascii_lowercase().ends_with(".dll")
+        && !name.contains(['/', '\\', ':', '\0'])
+        && !name.contains("..")
+        && name.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'));
     let mut seen = HashSet::new();
     for entry in &mut manifest.variants {
         if !matches!(entry.architecture.as_str(), "sm80" | "sm86" | "sm89" | "sm120")
@@ -54,8 +72,21 @@ fn parse(bytes: &[u8]) -> Option<Manifest> {
             || !(1..=256 * 1024 * 1024).contains(&entry.archive_bytes)
             || !valid_sha256(&entry.sha256)
             || !valid_sha256(&entry.archive_sha256)
+            || entry.dlls.len() > 16
         {
             return None;
+        }
+        let mut seen_dlls = HashSet::new();
+        for dll in &entry.dlls {
+            if !valid_dll_name(&dll.name)
+                || !seen_dlls.insert(dll.name.to_ascii_lowercase())
+                || !(1..=256 * 1024 * 1024).contains(&dll.bytes)
+                || !(1..=256 * 1024 * 1024).contains(&dll.archive_bytes)
+                || !valid_sha256(&dll.sha256)
+                || !valid_sha256(&dll.archive_sha256)
+            {
+                return None;
+            }
         }
         entry.version.clone_from(&manifest.version);
     }
@@ -91,12 +122,26 @@ pub fn for_device(app: &Path, capability: (i32, i32)) -> Option<Accelerator> {
             .into_iter()
             .find(|v| v.architecture == required)
     {
+        let mut dlls = Vec::with_capacity(entry.dlls.len());
+        for dll in entry.dlls {
+            let (Some(archive_bytes), Some(archive_sha256)) = (dll.archive_bytes, dll.archive_sha256) else {
+                return None;
+            };
+            dlls.push(CompanionDll {
+                name: dll.name,
+                bytes: dll.bytes,
+                sha256: dll.sha256,
+                archive_bytes,
+                archive_sha256,
+            });
+        }
         return Some(Accelerator {
             architecture: entry.architecture,
             bytes: entry.bytes,
             sha256: entry.sha256,
             archive_bytes: entry.archive_bytes,
             archive_sha256: entry.archive_sha256,
+            dlls,
             version: unified.version,
         });
     }
@@ -133,13 +178,42 @@ impl Accelerator {
         )
     }
 
+    pub fn companion_url(&self, dll_name: &str) -> String {
+        format!(
+            "https://github.com/starplatium1129-stack/huiyu/releases/download/v{0}/HUIYU-sdcpp-{1}-{0}-{2}.br",
+            self.version, self.architecture, dll_name
+        )
+    }
+
+    pub fn total_download_bytes(&self) -> u64 {
+        self.archive_bytes
+            .saturating_add(self.dlls.iter().map(|d| d.archive_bytes).sum())
+    }
+
+    pub fn total_installed_bytes(&self) -> u64 {
+        self.bytes
+            .saturating_add(self.dlls.iter().map(|d| d.bytes).sum())
+    }
+
     pub fn path(&self, runners: &Path) -> PathBuf {
         runners.join("sd-cpp-acceleration").join(&self.architecture).join(&self.sha256)
     }
 
     pub fn installed(&self, runners: &Path, cancel: &CancellationToken) -> bool {
+        let dir = self.path(runners);
         let file = PinnedFile { path: LIBRARY.into(), bytes: self.bytes, sha256: self.sha256.clone() };
-        file.verify(&self.path(runners), cancel).is_ok()
+        if file.verify(&dir, cancel).is_err() {
+            return false;
+        }
+        self.dlls.iter().all(|dll| {
+            PinnedFile {
+                path: dll.name.clone(),
+                bytes: dll.bytes,
+                sha256: dll.sha256.clone(),
+            }
+            .verify(&dir, cancel)
+            .is_ok()
+        })
     }
 
     pub fn install(&self, runners: &Path, cancel: &CancellationToken) -> Result<()> {
@@ -147,10 +221,33 @@ impl Accelerator {
         let archive = PinnedFile {
             path: ARCHIVE.into(), bytes: self.archive_bytes, sha256: self.archive_sha256.clone(),
         }.verify_full(&target, cancel)?;
-        self.unpack(&archive.file, &target, cancel)
+        self.unpack_one(&archive.file, &target, LIBRARY, self.bytes, &self.sha256, cancel)?;
+        for dll in &self.dlls {
+            let comp = PinnedFile {
+                path: format!("{}.br", dll.name),
+                bytes: dll.archive_bytes,
+                sha256: dll.archive_sha256.clone(),
+            }
+            .verify_full(&target, cancel)?;
+            self.unpack_one(&comp.file, &target, &dll.name, dll.bytes, &dll.sha256, cancel)?;
+        }
+        Ok(())
     }
 
+    #[cfg(test)]
     fn unpack(&self, source: impl Read, target: &Path, cancel: &CancellationToken) -> Result<()> {
+        self.unpack_one(source, target, LIBRARY, self.bytes, &self.sha256, cancel)
+    }
+
+    fn unpack_one(
+        &self,
+        source: impl Read,
+        target: &Path,
+        dest_name: &str,
+        expected_bytes: u64,
+        expected_sha256: &str,
+        cancel: &CancellationToken,
+    ) -> Result<()> {
         let invalid = || ApiError::new(409, "ACCELERATOR_UNVERIFIED", "单架构加速包解压后校验不符");
         let mut decoder = brotli::Decompressor::new(source, 128 * 1024);
         let mut staging = tempfile::NamedTempFile::new_in(target)?;
@@ -162,17 +259,17 @@ impl Accelerator {
             let count = decoder.read(&mut buf).map_err(|_| invalid())?;
             if count == 0 { break; }
             written += count as u64;
-            if written > self.bytes { return Err(invalid()); }
+            if written > expected_bytes { return Err(invalid()); }
             let chunk = &buf[..count];
             digest.update(chunk);
             staging.write_all(chunk)?;
         }
-        if written != self.bytes || hex::encode(digest.finalize()) != self.sha256 {
+        if written != expected_bytes || hex::encode(digest.finalize()) != expected_sha256 {
             return Err(invalid());
         }
         staging.as_file_mut().sync_all()?;
         stopped(cancel)?;
-        staging.persist(target.join(LIBRARY)).map_err(|failure| failure.error)?;
+        staging.persist(target.join(dest_name)).map_err(|failure| failure.error)?;
         Ok(())
     }
 }

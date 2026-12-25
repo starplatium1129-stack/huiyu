@@ -236,8 +236,14 @@ impl Catalog {
             return Ok(false);
         }
         let mut hasher = blake3::Hasher::new();
-        let mut reader = std::fs::File::open(&seed_file)?;
-        std::io::copy(&mut reader, &mut hasher)?;
+        let meta = std::fs::metadata(&seed_file)?;
+        if meta.len() <= 128 * 1024 * 1024 {
+            let bytes = std::fs::read(&seed_file)?;
+            hasher.update_rayon(&bytes);
+        } else {
+            let mut reader = std::fs::File::open(&seed_file)?;
+            std::io::copy(&mut reader, &mut hasher)?;
+        }
         let digest = hasher.finalize().to_hex().to_string();
         let current_digest: Option<String> = self
             .connection

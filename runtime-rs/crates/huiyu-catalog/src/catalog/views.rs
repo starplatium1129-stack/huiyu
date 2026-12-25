@@ -228,6 +228,149 @@ impl Catalog {
         transaction.commit()?;
         Ok(value)
     }
+
+    /// Returns only the relationshipGraph relevant to a single character
+    /// (~10 KB) instead of requiring clients to download the 8+ MB characters.json.
+    pub fn character_relations(&self, id: &str) -> Result<Value> {
+        let transaction = self.connection.unchecked_transaction()?;
+        let version = self.version()?;
+        let mut character = self.get("character", id)?;
+        let mut profile = character
+            .data
+            .get_mut("profile")
+            .and_then(Value::as_object_mut);
+        if let Some(graph) = profile
+            .as_deref_mut()
+            .and_then(|map| map.remove("relationshipGraph"))
+        {
+            transaction.commit()?;
+            return Ok(json!({
+                "ok": true,
+                "version": version,
+                "characterId": id,
+                "ownerId": id,
+                "hasGraph": true,
+                "graph": graph,
+            }));
+        }
+
+        let source = character.data["profile"]["source"]
+            .as_str()
+            .unwrap_or("")
+            .trim()
+            .to_lowercase();
+        let franchise = character.data["popular"]["franchise"]
+            .as_str()
+            .unwrap_or("")
+            .trim()
+            .to_lowercase();
+        let mut names = vec![id.to_lowercase()];
+        for candidate in [
+            character.data["profile"]["name"].as_str(),
+            character.data["popular"]["originalName"].as_str(),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            let norm = candidate.trim().to_lowercase();
+            if !norm.is_empty() && !names.contains(&norm) {
+                names.push(norm);
+            }
+        }
+        for list in [
+            character.data["profile"]["alias"].as_array(),
+            character.data["popular"]["aliases"].as_array(),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            for item in list.iter().filter_map(Value::as_str) {
+                let norm = item.trim().to_lowercase();
+                if !norm.is_empty() && !names.contains(&norm) {
+                    names.push(norm);
+                }
+            }
+        }
+
+        let mut stmt = self.connection.prepare(
+            "SELECT id, json_extract(payload, '$.profile.relationshipGraph'),
+                    COALESCE(json_extract(payload, '$.profile.source'), ''),
+                    COALESCE(json_extract(payload, '$.popular.franchise'), '')
+             FROM content_records
+             WHERE kind='character' AND deleted=0
+               AND json_type(payload, '$.profile.relationshipGraph') = 'object'
+             ORDER BY sort_order, id",
+        )?;
+        let rows = stmt
+            .query_map([], |row| {
+                let owner: String = row.get(0)?;
+                let raw: String = row.get(1)?;
+                let row_source: String = row.get(2)?;
+                let row_franchise: String = row.get(3)?;
+                Ok((owner, raw, row_source, row_franchise))
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+
+        let mut matched: Option<(String, Value)> = None;
+        let mut work_fallback: Option<(String, Value)> = None;
+        for (owner, raw, row_source, row_franchise) in rows {
+            let Ok(graph) = serde_json::from_str::<Value>(&raw) else {
+                continue;
+            };
+            let graph_work = graph["work"].as_str().unwrap_or("").trim().to_lowercase();
+            let same_work = (!source.is_empty()
+                && (row_source.trim().eq_ignore_ascii_case(&source) || graph_work == source))
+                || (!franchise.is_empty()
+                    && (row_franchise.trim().eq_ignore_ascii_case(&franchise)
+                        || graph_work == franchise));
+            let mentions_person = graph["people"].as_array().is_some_and(|people| {
+                people.iter().any(|person| {
+                    let pid = person["id"].as_str().unwrap_or("").trim().to_lowercase();
+                    let pname = person["name"].as_str().unwrap_or("").trim().to_lowercase();
+                    if (!pid.is_empty() && names.contains(&pid))
+                        || (!pname.is_empty() && names.contains(&pname))
+                    {
+                        return true;
+                    }
+                    person["aliases"].as_array().is_some_and(|aliases| {
+                        aliases.iter().filter_map(Value::as_str).any(|alias| {
+                            let norm = alias.trim().to_lowercase();
+                            !norm.is_empty() && names.contains(&norm)
+                        })
+                    })
+                })
+            });
+            if mentions_person && same_work {
+                matched = Some((owner, graph));
+                break;
+            }
+            if matched.is_none() && mentions_person {
+                matched = Some((owner, graph));
+            } else if work_fallback.is_none() && same_work {
+                work_fallback = Some((owner, graph));
+            }
+        }
+        transaction.commit()?;
+        if let Some((owner_id, graph)) = matched.or(work_fallback) {
+            Ok(json!({
+                "ok": true,
+                "version": version,
+                "characterId": id,
+                "ownerId": owner_id,
+                "hasGraph": true,
+                "graph": graph,
+            }))
+        } else {
+            Ok(json!({
+                "ok": true,
+                "version": version,
+                "characterId": id,
+                "ownerId": Value::Null,
+                "hasGraph": false,
+                "graph": Value::Null,
+            }))
+        }
+    }
     pub fn projection(&self, name: &str) -> Result<Option<Value>> {
         let transaction = self.connection.unchecked_transaction()?;
         let value = self.projection_owned(name)?;

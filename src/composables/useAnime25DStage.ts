@@ -319,9 +319,11 @@ export function useAnime25DStage(
         return
       }
       try {
-        const { buildIkiFromPsd } = await import('@/anime25d/ikiLoader')
+        const { buildIkiFromPsdAsync } = await import('@/anime25d/ikiLoader')
         if (!current()) return
-        await saveModel(target, stored.name || tComposablesRoot('a25MigratedPsd'), buildIkiFromPsd(stored.file))
+        const built = await buildIkiFromPsdAsync(stored.file)
+        if (!current()) return
+        await saveModel(target, stored.name || tComposablesRoot('a25MigratedPsd'), built)
       } catch (err) {
         if (current()) error.value = tComposablesRoot('a25LegacyMigrateFailed', { reason: formatError(err) })
       }

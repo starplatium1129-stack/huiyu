@@ -37,9 +37,14 @@ impl FrameOperator for CpuFrameOperator {
             return Err(invalid());
         }
         let mut png = Vec::new();
-        for quality in [CompressionType::Fast, CompressionType::Default] {
+        // Fast pass uses FilterType::Up (3-5x faster than brute-force Adaptive);
+        // only fall back to Default+Adaptive when output exceeds the byte budget.
+        for (quality, filter) in [
+            (CompressionType::Fast, FilterType::Up),
+            (CompressionType::Default, FilterType::Adaptive),
+        ] {
             png.clear();
-            PngEncoder::new_with_quality(&mut png, quality, FilterType::Adaptive)
+            PngEncoder::new_with_quality(&mut png, quality, filter)
                 .write_image(frame.pixels, frame.width, frame.height, color)
                 .map_err(|_| invalid())?;
             if png.len() <= limit {

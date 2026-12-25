@@ -96,12 +96,13 @@ class Session {
     std::vector<uint16_t> embedding;
     ReferenceCache samples;
 
-    const Tensors &acquire(std::unique_ptr<Tensors> &slot, Revision revision, string *loadedSha = nullptr) {
+    const Tensors &acquire(std::unique_ptr<Tensors> &slot, Revision revision, string *loadedSha = nullptr,
+                           const TrustedMap *trusted = nullptr) {
         if (!slot || (loadedSha && *loadedSha != revision.sha256)) {
             if (loadedSha && (*loadedSha != revision.sha256) && (&slot == &dit || &slot == &lora)) {
                 resident.reset();
             }
-            slot = std::make_unique<Tensors>(root,revision);
+            slot = std::make_unique<Tensors>(root,revision,trusted);
             if (loadedSha) *loadedSha = revision.sha256;
         }
         if (!slot->file.address) slot->file.map();
@@ -142,10 +143,26 @@ Json Session::render(const Json &data, const fs::path &folder, const EncodeTarge
     const Revision ditRev = job.fl2va ? fl2vaTransformer : transformer;
     const Revision loraRev = job.fl2va ? (job.useSlaLora ? fl2vaSla4 : fl2vaTurbo4) : turbo;
     const Revision vaeRev = job.fl2va ? fl2vaImageEncoder : imageEncoder;
+    TrustedMap trusted;
+    if (data.contains("verifiedFiles") && data.at("verifiedFiles").is_object()) {
+        for (const auto &[sha, entry] : data.at("verifiedFiles").items()) {
+            if (!entry.is_object()) continue;
+            TrustedStamp stamp;
+            stamp.bytes = entry.value("bytes", uint64_t(0));
+            stamp.mtimeNs = entry.value("mtimeNs", int64_t(0));
+            stamp.changed100ns = entry.value("changed100ns", int64_t(0));
+            stamp.volume = entry.value("volume", uint64_t(0));
+            stamp.indexLo = entry.value("indexLo", uint64_t(0));
+            stamp.indexHi = entry.value("indexHi", uint64_t(0));
+            stamp.links = entry.value("links", uint32_t(0));
+            if (stamp.links == 1 && stamp.bytes > 0) trusted.emplace(sha, stamp);
+        }
+    }
+    const TrustedMap *trustedPtr = trusted.empty() ? nullptr : &trusted;
     stage("fingerprint");
     auto modelReady = std::async(std::launch::async,[&] {
-        acquire(dit,ditRev,&ditSha);
-        acquire(lora,loraRev,&loraSha);
+        acquire(dit,ditRev,&ditSha,trustedPtr);
+        acquire(lora,loraRev,&loraSha,trustedPtr);
     });
     Options opt;
     opt.budgetMiB = budget;
@@ -158,7 +175,7 @@ Json Session::render(const Json &data, const fs::path &folder, const EncodeTarge
         x.text = embedding;
         x.textRows = int(job.ids.size());
     } else {
-        auto &encoder = acquire(text,textEncoder);
+        auto &encoder = acquire(text,textEncoder,nullptr,trustedPtr);
         double qwenVerify = seconds(tick);
         stage("encoding");
         conditionText(encoder,job,x,opt);
@@ -172,15 +189,15 @@ Json Session::render(const Json &data, const fs::path &folder, const EncodeTarge
         EmptySource empty;
         encodeReferences(empty,job,x,samples);
     } else {
-        encodeReferences(acquire(vae,vaeRev,&vaeSha),job,x,samples);
+        encodeReferences(acquire(vae,vaeRev,&vaeSha,trustedPtr),job,x,samples);
         vae->file.address.reset();
     }
     opt.sinkTokens = x.textRows + x.referenceRows + x.audioRows;
     fprintf(metrics,"reference_s=%.4f\n",seconds(tick));
     if (capture) savePacket(folder/"input.safetensors",x);
     auto decoderReady = std::async(std::launch::async,[&] {
-        acquire(decoder,videoDecoder);
-        acquire(sound,audioDecoder);
+        acquire(decoder,videoDecoder,nullptr,trustedPtr);
+        acquire(sound,audioDecoder,nullptr,trustedPtr);
     });
     {
         modelReady.get();
@@ -233,10 +250,18 @@ Json Session::render(const Json &data, const fs::path &folder, const EncodeTarge
         writeNew(folder/"audio.pcm",{{stereo.pcm.data(),stereo.pcm.size()*2}});
         audioSeconds = seconds(tick);
     }
+    std::vector<string> verifiedDigests;
+    if (dit) verifiedDigests.push_back(ditRev.sha256);
+    if (lora) verifiedDigests.push_back(loraRev.sha256);
+    if (text) verifiedDigests.push_back(textEncoder.sha256);
+    if (vae) verifiedDigests.push_back(vaeRev.sha256);
+    if (decoder) verifiedDigests.push_back(videoDecoder.sha256);
+    if (sound) verifiedDigests.push_back(audioDecoder.sha256);
     auto metadata = Json{{"width",job.w},{"height",job.h},{"frames",job.frames},{"fps",24},
                         {"audioHz",32000},{"engine",job.fl2va ? "huiyu-h3" : "huiyu-h3-ref2va"},
                         {"modelId",job.fl2va ? "minimax-h3" : "minimax-h3-ref2va"},
                         {"modelSha256",ditRev.sha256},
+                        {"verifiedDigests",verifiedDigests},
                         {"attentionMode",job.attentionMode},
                         {"videoEncoder",videoEncoder},
                         {"textHit",sameText},{"imageHit",sameImages}};

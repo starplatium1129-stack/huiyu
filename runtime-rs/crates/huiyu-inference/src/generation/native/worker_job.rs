@@ -182,9 +182,33 @@ async fn attempt(
         return Err(error);
     }
     *worker.current_temp.lock().unwrap_or_else(|error| error.into_inner()) = Some(files.clone());
+    // Attach HMAC-verified fast-trust NTFS handle stamps for H3 native weights
+    // so cold-start / post-reclaim runs skip re-hashing 43.65 GB without weakening integrity.
+    let h3_model_dir = if worker.ref2va.is_some() {
+        request["modelDir"].as_str().map(std::path::PathBuf::from)
+    } else {
+        None
+    };
+    let h3_snapshots = h3_model_dir
+        .as_deref()
+        .map(super::ref2va_native::snapshot_weight_fingerprints)
+        .unwrap_or_default();
+    let mut request_with_trust;
+    let wire_request = if let Some(dir) = h3_model_dir.as_deref() {
+        let receipts = super::ref2va_native::trusted_weight_receipts(dir);
+        if receipts.is_empty() {
+            request
+        } else {
+            request_with_trust = request.clone();
+            request_with_trust["verifiedFiles"] = Value::Object(receipts);
+            &request_with_trust
+        }
+    } else {
+        request
+    };
     // Do not interrupt a partially written JSONL request with another command.
     // The stdin reader operates independently of loading and CUDA execution.
-    let mut wire = serde_json::to_vec(request)?;
+    let mut wire = serde_json::to_vec(wire_request)?;
     wire.push(b'\n');
     let sent = tokio::time::timeout(Duration::from_secs(10), async {
         worker.input.write_all(&wire).await?;
@@ -258,6 +282,15 @@ async fn attempt(
                         worker.begin_result(&event, output)?;
                         produced = true;
                         png = worker.read_png().await?;
+                        if !h3_snapshots.is_empty()
+                            && let Some(digests) = event["nativeRuntime"]["verifiedDigests"].as_array()
+                        {
+                            let verified: Vec<String> = digests
+                                .iter()
+                                .filter_map(|v| v.as_str().map(str::to_owned))
+                                .collect();
+                            super::ref2va_native::record_verified_weights(&h3_snapshots, &verified);
+                        }
                         runtime_observation = observations::capture(&event["nativeRuntime"]);
                         if png.is_some() {
                             runtime_observation["imageTransport"] = json!(if event.get("rawFrame").is_some() { "python-shared-frame" } else { "python-png-pipe" });

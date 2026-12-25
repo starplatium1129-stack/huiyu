@@ -196,7 +196,10 @@ pub async fn read_barrier(
             "/api/maintenance/home-hero",
         ]
         .iter()
-        .any(|prefix| path == *prefix || path.starts_with(&format!("{prefix}/")))
+        .any(|prefix| {
+            path == *prefix
+                || (path.starts_with(prefix) && path.as_bytes().get(prefix.len()) == Some(&b'/'))
+        })
     {
         return next.run(request).await;
     }

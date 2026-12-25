@@ -81,10 +81,6 @@ fn copy_tree(source: &Path, target: &Path) -> Result<()> {
             permissions.set_mode(0o600);
         }
         fs::set_permissions(target, permissions)?;
-        fs::OpenOptions::new()
-            .write(true)
-            .open(target)?
-            .sync_all()?;
     } else {
         return Err(ApiError::invalid("Unsupported content seed entry"));
     }

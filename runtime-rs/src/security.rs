@@ -7,7 +7,14 @@ use axum::{
 };
 use std::net::{IpAddr, SocketAddr};
 
-pub(crate) use huiyu_core::local_request::{host_allowed, is_direct_local};
+pub(crate) use huiyu_core::local_request::{host_allowed, is_direct_local, is_direct_local_with};
+
+const CSP_STRICT: HeaderValue = HeaderValue::from_static(
+    "default-src 'self'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' data: blob: https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+);
+const CSP_DESKTOP_OR_CHAT: HeaderValue = HeaderValue::from_static(
+    "default-src 'self'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' data: blob: https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+);
 
 pub async fn guard(
     State(state): State<AppState>,
@@ -107,17 +114,13 @@ pub async fn guard(
             "camera=(), microphone=(), geolocation=()"
         }),
     );
-    let script = if desktop_page || matches!(path.as_str(), "/chat" | "/companion") {
-        "'self' 'unsafe-eval'"
-    } else {
-        "'self'"
-    };
-    let csp = format!(
-        "default-src 'self'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; script-src {script}; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' data: blob: https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
-    );
     headers.insert(
         "content-security-policy",
-        HeaderValue::from_str(&csp).expect("static CSP is a valid header"),
+        if desktop_page || matches!(path.as_str(), "/chat" | "/companion") {
+            CSP_DESKTOP_OR_CHAT.clone()
+        } else {
+            CSP_STRICT.clone()
+        },
     );
     if !headers.contains_key("cache-control") {
         headers.insert("cache-control", HeaderValue::from_static("no-store"));
@@ -161,15 +164,13 @@ fn native_resource_origin(
     {
         return None;
     }
-    let origin = HeaderValue::from_str(&origin).ok()?;
-    let mut projected = headers.clone();
-    projected.insert("origin", origin.clone());
-    (is_direct_local(&projected, peer)
+    let origin_value = HeaderValue::from_str(&origin).ok()?;
+    (is_direct_local_with(headers, peer, Some(&origin), false)
         && headers
             .get("host")
             .and_then(|s| s.to_str().ok())
             .is_some_and(host_allowed))
-    .then_some(origin)
+    .then_some(origin_value)
 }
 fn local_document_navigation(
     headers: &HeaderMap,
@@ -186,7 +187,5 @@ fn local_document_navigation(
     {
         return false;
     }
-    let mut projected = headers.clone();
-    projected.remove("sec-fetch-site");
-    is_direct_local(&projected, peer)
+    is_direct_local_with(headers, peer, None, true)
 }

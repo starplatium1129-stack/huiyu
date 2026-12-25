@@ -1,5 +1,6 @@
 import { readPsd, type Layer } from 'ag-psd'
 import { tAnime25d } from '../i18n/anime25d'
+import { uiLocale } from '../i18n/runtime'
 import {
   ATLAS_PADDING,
   EditorDocument,
@@ -254,10 +255,21 @@ function findHorizontalCenter(rgba: Uint8ClampedArray, width: number, height: nu
   let minX = width
   let maxX = -1
   for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      if (rgba[(y * width + x) * 4 + 3] >= 16) {
-        if (x < minX) minX = x
+    const row = y * width
+    const leftLimit = minX < width ? minX : width
+    for (let x = 0; x < leftLimit; x++) {
+      if (rgba[(row + x) * 4 + 3] >= 16) {
+        minX = x
         if (x > maxX) maxX = x
+        break
+      }
+    }
+    const rightLimit = maxX >= 0 ? maxX : -1
+    for (let x = width - 1; x > rightLimit; x--) {
+      if (rgba[(row + x) * 4 + 3] >= 16) {
+        maxX = x
+        if (x < minX) minX = x
+        break
       }
     }
   }
@@ -270,7 +282,26 @@ function encodeAtlasCanvas(canvas: HTMLCanvasElement): string {
   return canvas.toDataURL('image/png')
 }
 
-export function buildIkiFromPsd(buffer: ArrayBuffer): IkiBuildResult {
+function bytesToBase64(bytes: Uint8Array): string {
+  const chunkSize = 0x8000
+  const chunks: string[] = []
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    chunks.push(String.fromCharCode(...bytes.subarray(i, i + chunkSize)))
+  }
+  return btoa(chunks.join(''))
+}
+
+async function encodeOffscreenAtlas(canvas: OffscreenCanvas): Promise<string> {
+  let blob = await canvas.convertToBlob({ type: 'image/webp', quality: 0.92 })
+  if (blob.type !== 'image/webp') {
+    blob = await canvas.convertToBlob({ type: 'image/png' })
+  }
+  const bytes = new Uint8Array(await blob.arrayBuffer())
+  const mime = blob.type || 'image/png'
+  return `data:${mime};base64,${bytesToBase64(bytes)}`
+}
+
+function parsePsdLayers(buffer: ArrayBuffer): { width: number; height: number; rawLayers: RawLayerEntry[] } {
   const psd = readPsd(buffer, {
     useImageData: true,
     skipThumbnail: true,
@@ -287,13 +318,58 @@ export function buildIkiFromPsd(buffer: ArrayBuffer): IkiBuildResult {
   if (!rawLayers.length) {
     throw new Error(tAnime25d('psdNoVisibleLayers'))
   }
+  return { width, height, rawLayers }
+}
 
+export function buildIkiFromPsd(buffer: ArrayBuffer): IkiBuildResult {
+  const { width, height, rawLayers } = parsePsdLayers(buffer)
   return buildIkiFromLayers(width, height, rawLayers, 'psd')
 }
 
-export function buildIkiFromLayers(
+export async function buildIkiFromPsdOffscreen(buffer: ArrayBuffer): Promise<IkiBuildResult> {
+  const { width, height, rawLayers } = parsePsdLayers(buffer)
+  return buildIkiFromLayersOffscreen(width, height, rawLayers, 'psd')
+}
+
+/** Offloads heavy PSD parsing, pixel compositing, and atlas encoding to a dedicated Web Worker. */
+export function buildIkiFromPsdAsync(buffer: ArrayBuffer): Promise<IkiBuildResult> {
+  if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') {
+    return Promise.resolve().then(() => buildIkiFromPsd(buffer))
+  }
+  return new Promise<IkiBuildResult>((resolve, reject) => {
+    let worker: Worker
+    try {
+      worker = new Worker(new URL('./psdIki.worker.ts', import.meta.url), { type: 'module' })
+    } catch {
+      try {
+        resolve(buildIkiFromPsd(buffer))
+      } catch (err) {
+        reject(err)
+      }
+      return
+    }
+    const cleanup = () => {
+      worker.onmessage = null
+      worker.onerror = null
+      worker.terminate()
+    }
+    worker.onmessage = (event: MessageEvent<{ ok: true; result: IkiBuildResult } | { ok: false; message: string }>) => {
+      cleanup()
+      const data = event.data
+      if (data?.ok) resolve(data.result)
+      else reject(new Error(data?.message || tAnime25d('psdCanvasFailed')))
+    }
+    worker.onerror = (event: ErrorEvent) => {
+      cleanup()
+      reject(new Error(event.message || tAnime25d('psdCanvasFailed')))
+    }
+    worker.postMessage({ buffer, locale: uiLocale.value }, [buffer])
+  })
+}
+
+function prepareIkiAtlas(
   width: number, height: number, rawLayers: RawLayerEntry[], sourceKind: IkiSourceKind, warnings: string[] = [],
-): IkiBuildResult {
+) {
   const roleBuffers = new Map<string, Uint8ClampedArray>()
   const splitPending: Array<{ target: SplitTarget; entry: RawLayerEntry }> = []
   const skippedNames: string[] = []
@@ -392,23 +468,23 @@ export function buildIkiFromLayers(
     throw new Error(tAnime25d('psdAtlasOverflow', { maxSide: MAX_ATLAS_SIDE }))
   }
 
-  const atlasCanvas = document.createElement('canvas')
-  atlasCanvas.width = layout.pageWidth
-  atlasCanvas.height = layout.pageHeight
-  const ctx = atlasCanvas.getContext('2d')
-  if (!ctx) throw new Error(tAnime25d('psdCanvasFailed'))
+  return { width, sourceKind, warnings, skippedNames, roleBuffers, measuredByRole, measurement, rawModel, layout }
+}
 
+function renderAtlasToContext(
+  ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D,
+  prepared: ReturnType<typeof prepareIkiAtlas>,
+): AtlasAssignment[] {
   const assignments: AtlasAssignment[] = []
-  const page = { width: layout.pageWidth, height: layout.pageHeight }
-
-  for (const placement of layout.placements) {
-    const layer = measuredByRole.get(placement.id)
-    const rgba = roleBuffers.get(placement.id)
+  const page = { width: prepared.layout.pageWidth, height: prepared.layout.pageHeight }
+  for (const placement of prepared.layout.placements) {
+    const layer = prepared.measuredByRole.get(placement.id)
+    const rgba = prepared.roleBuffers.get(placement.id)
     if (!layer || !rgba) continue
     const { x: bx, y: by, w: bw, h: bh } = layer.bbox
     const crop = ctx.createImageData(bw, bh)
     for (let row = 0; row < bh; row++) {
-      const srcOffset = ((by + row) * width + bx) * 4
+      const srcOffset = ((by + row) * prepared.width + bx) * 4
       crop.data.set(rgba.subarray(srcOffset, srcOffset + bw * 4), row * bw * 4)
     }
     ctx.putImageData(crop, placement.x, placement.y)
@@ -418,27 +494,59 @@ export function buildIkiFromLayers(
       assignments.push({ partId, uv })
     }
   }
+  return assignments
+}
 
-  const doc = new EditorDocument(rawModel)
+function finalizeIkiBuild(
+  prepared: ReturnType<typeof prepareIkiAtlas>,
+  atlasSource: string,
+  assignments: AtlasAssignment[],
+): IkiBuildResult {
+  const doc = new EditorDocument(prepared.rawModel)
   doc.applyAtlas({
-    textures: [{ source: encodeAtlasCanvas(atlasCanvas) }],
+    textures: [{ source: atlasSource }],
     partTextureAssignments: assignments,
   })
   const serialized = doc.serialize()
 
-  if (skippedNames.length) {
-    const sample = skippedNames.slice(0, 4).join('、')
-    warnings.push(tAnime25d('warnSkippedLayers', {
-      count: skippedNames.length,
+  if (prepared.skippedNames.length) {
+    const sample = prepared.skippedNames.slice(0, 4).join('、')
+    prepared.warnings.push(tAnime25d('warnSkippedLayers', {
+      count: prepared.skippedNames.length,
       sample,
-      more: skippedNames.length > 4 ? tAnime25d('warnSkippedMore') : '',
+      more: prepared.skippedNames.length > 4 ? tAnime25d('warnSkippedMore') : '',
     }))
   }
 
   return {
     serialized,
-    sourceKind,
-    layerCount: measurement.layers.length,
-    warnings,
+    sourceKind: prepared.sourceKind,
+    layerCount: prepared.measurement.layers.length,
+    warnings: prepared.warnings,
   }
+}
+
+export function buildIkiFromLayers(
+  width: number, height: number, rawLayers: RawLayerEntry[], sourceKind: IkiSourceKind, warnings: string[] = [],
+): IkiBuildResult {
+  const prepared = prepareIkiAtlas(width, height, rawLayers, sourceKind, warnings)
+  const atlasCanvas = document.createElement('canvas')
+  atlasCanvas.width = prepared.layout.pageWidth
+  atlasCanvas.height = prepared.layout.pageHeight
+  const ctx = atlasCanvas.getContext('2d')
+  if (!ctx) throw new Error(tAnime25d('psdCanvasFailed'))
+  const assignments = renderAtlasToContext(ctx, prepared)
+  return finalizeIkiBuild(prepared, encodeAtlasCanvas(atlasCanvas), assignments)
+}
+
+async function buildIkiFromLayersOffscreen(
+  width: number, height: number, rawLayers: RawLayerEntry[], sourceKind: IkiSourceKind, warnings: string[] = [],
+): Promise<IkiBuildResult> {
+  const prepared = prepareIkiAtlas(width, height, rawLayers, sourceKind, warnings)
+  const atlasCanvas = new OffscreenCanvas(prepared.layout.pageWidth, prepared.layout.pageHeight)
+  const ctx = atlasCanvas.getContext('2d')
+  if (!ctx) throw new Error(tAnime25d('psdCanvasFailed'))
+  const assignments = renderAtlasToContext(ctx, prepared)
+  const atlasSource = await encodeOffscreenAtlas(atlasCanvas)
+  return finalizeIkiBuild(prepared, atlasSource, assignments)
 }

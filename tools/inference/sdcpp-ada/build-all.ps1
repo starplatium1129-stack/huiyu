@@ -31,7 +31,7 @@ param(
     [bool]$BuildDll = $true,
     [switch]$BuildPngServer,
     [switch]$CudaExtension,
-    [switch]$DirectStorage,
+    [bool]$DirectStorage = $true,
     [switch]$KernelsOnly,
     [int]$NvccThreads = 1,
     [switch]$UseSccache,

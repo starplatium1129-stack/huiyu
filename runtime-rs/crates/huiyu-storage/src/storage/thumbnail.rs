@@ -223,10 +223,10 @@ pub(super) async fn read_binary(
             Err(err) => return Err(err.into()),
         };
         if source_missing || !source_ok {
-            let cache = schema::safe(&cache_root, Path::new(&cache_relative))?;
+            let cache = schema::safe_below_verified_root(&cache_root, Path::new(&cache_relative))?;
             return Ok::<_, ApiError>((cache, None, source_ok, source_missing, reader, owner));
         }
-        let cache = schema::safe(&cache_root, Path::new(&cache_relative))?;
+        let cache = schema::safe_below_verified_root(&cache_root, Path::new(&cache_relative))?;
         let cached = read_cached(&cache)?;
         if read_cancel.is_cancelled() {
             return Err(super::unavailable());

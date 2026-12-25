@@ -5,6 +5,28 @@ pub fn host_allowed(host: &str) -> bool {
     if host == "::1" {
         return true;
     }
+    // Zero-allocation fast path for standard loopback Host headers.
+    let (name, port) = if let Some(rest) = host.strip_prefix("[::1]") {
+        ("[::1]", rest)
+    } else if let Some(rest) = host.strip_prefix("127.0.0.1") {
+        ("127.0.0.1", rest)
+    } else if let Some(rest) = host.strip_prefix("localhost") {
+        ("localhost", rest)
+    } else {
+        ("", "")
+    };
+    if !name.is_empty() {
+        if port.is_empty() {
+            return true;
+        }
+        if let Some(digits) = port.strip_prefix(':')
+            && !digits.is_empty()
+            && digits.bytes().all(|b| b.is_ascii_digit())
+            && digits.parse::<u16>().is_ok()
+        {
+            return true;
+        }
+    }
     url::Url::parse(&format!("http://{host}")).is_ok_and(|url| {
         url.username().is_empty()
             && url.password().is_none()
@@ -16,6 +38,15 @@ pub fn host_allowed(host: &str) -> bool {
 }
 
 pub fn is_direct_local(headers: &HeaderMap, peer: IpAddr) -> bool {
+    is_direct_local_with(headers, peer, None, false)
+}
+
+pub fn is_direct_local_with(
+    headers: &HeaderMap,
+    peer: IpAddr,
+    origin_override: Option<&str>,
+    ignore_sec_fetch_site: bool,
+) -> bool {
     let loopback = peer.is_loopback()
         || matches!(peer, IpAddr::V6(ip) if ip.to_ipv4_mapped().is_some_and(|v| v.is_loopback()));
     if !loopback
@@ -32,11 +63,17 @@ pub fn is_direct_local(headers: &HeaderMap, peer: IpAddr) -> bool {
     {
         return false;
     }
+    if let Some(origin) = origin_override {
+        return local_origin(origin);
+    }
     match headers.get("origin") {
         Some(origin) => origin.to_str().is_ok_and(local_origin),
-        None => headers
-            .get("sec-fetch-site")
-            .is_none_or(|site| site != "cross-site"),
+        None => {
+            ignore_sec_fetch_site
+                || headers
+                    .get("sec-fetch-site")
+                    .is_none_or(|site| site != "cross-site")
+        }
     }
 }
 

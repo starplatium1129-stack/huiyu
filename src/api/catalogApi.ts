@@ -71,6 +71,12 @@ export const catalogApi = {
   character(id: string, signal?: AbortSignal) {
     return apiClient.request<{ ok: true; version: number; character: unknown; profile: unknown; blueprints: unknown[] }>(`/api/catalog/character?${queryString({ id })}`, { ...options(signal), validate: v => success(v) && Array.isArray(v.blueprints) })
   },
+  relations(id: string, signal?: AbortSignal) {
+    return apiClient.request<{ ok: true; version: number; characterId: string; ownerId: string | null; hasGraph: boolean; graph: unknown }>(`/api/catalog/relations?${queryString({ id })}`, {
+      ...options(signal),
+      validate: v => success(v) && Number.isSafeInteger(v.version) && typeof v.characterId === 'string' && typeof v.hasGraph === 'boolean',
+    })
+  },
   blueprints(id: string, signal?: AbortSignal) {
     return apiClient.request<{ ok: true; version: number; blueprints: unknown[] }>(`/api/catalog/blueprints?${queryString({ id })}`, { ...options(signal), validate: v => success(v) && Number.isSafeInteger(v.version) && Array.isArray(v.blueprints) })
   },

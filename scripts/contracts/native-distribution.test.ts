@@ -311,3 +311,41 @@ test('runtime-rs workspace crates preserve domain dependency boundaries', () => 
     assert.deepEqual(forbidden, [], `${crate} has disallowed internal crate dependency: ${forbidden.join(', ')}`)
   }
 })
+
+test('sd-cpp distribution packs companion CUDA extension and DirectStorage DLLs and rejects tampering', () => {
+  const root = setupTempDistributionRoot()
+  try {
+    const binDir = path.join(root, 'tmp-sd')
+    fs.mkdirSync(binDir, { recursive: true })
+    const sdDll = path.join(binDir, 'stable-diffusion.dll')
+    const extDll = path.join(binDir, 'huiyu-cuda-ext.dll')
+    const dsDll = path.join(binDir, 'dstorage.dll')
+    fs.writeFileSync(sdDll, Buffer.from('MZ-sdcpp-host'))
+    fs.writeFileSync(extDll, Buffer.from('MZ-cuda-ext-kernels'))
+    fs.writeFileSync(dsDll, Buffer.from('MZ-directstorage-dll'))
+
+    const mainArchive = packDesktopAccelerator(root, sdDll, 'sm89', [extDll, dsDll])
+    const unifiedRaw = desktopNativeRunnersManifest(root)
+    const unified = JSON.parse(unifiedRaw)
+    const variant = unified.engines['sd-cpp'].variants[0]
+    assert.equal(variant.architecture, 'sm89')
+    assert.deepEqual(variant.dlls.map((d: { name: string }) => d.name), ['huiyu-cuda-ext.dll', 'dstorage.dll'])
+    assert.ok(variant.dlls.every((d: { archiveBytes: number; archiveSha256: string }) => d.archiveBytes > 0 && d.archiveSha256.length === 64))
+
+    const staged = path.join(root, 'staged-unified.json')
+    fs.writeFileSync(staged, unifiedRaw)
+    const releaseFiles = releaseNativeRunners(root, staged)
+    assert.equal(releaseFiles.length, 3)
+    assert.ok(releaseFiles.includes(mainArchive))
+    assert.ok(releaseFiles.some(f => f.endsWith('HUIYU-sdcpp-sm89-1.4.0-huiyu-cuda-ext.dll.br')))
+    assert.ok(releaseFiles.some(f => f.endsWith('HUIYU-sdcpp-sm89-1.4.0-dstorage.dll.br')))
+
+    const extArchive = releaseFiles.find(f => f.endsWith('huiyu-cuda-ext.dll.br'))!
+    const bytes = fs.readFileSync(extArchive)
+    bytes[bytes.length - 1] ^= 0xff
+    fs.writeFileSync(extArchive, bytes)
+    assert.throws(() => desktopNativeRunnersManifest(root), /companion DLL bytes differ/)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})

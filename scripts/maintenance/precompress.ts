@@ -28,6 +28,18 @@ const gunzip = promisify(zlib.gunzip);
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
+// Legacy data shards are read locally as raw JSON by maintenance/build scripts;
+// no HTTP route or desktop client serves their precompressed sidecars.
+const UNCONSUMED_DATA_SHARD_DIRS = ['blueprints', 'popular', 'scenes', 'references'] as const;
+
+function unconsumedDataShardPrefixes(root: string): string[] {
+  return UNCONSUMED_DATA_SHARD_DIRS.map(name => path.join(root, 'data', name) + path.sep);
+}
+
+function isUnconsumedDataShard(file: string, prefixes: readonly string[]): boolean {
+  return prefixes.some(prefix => file.startsWith(prefix));
+}
+
 function walk(dir: string, skipDir?: string): string[] {
   if (dir === skipDir || !fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
@@ -116,13 +128,13 @@ async function checkFileArtifacts(root: string, file: string): Promise<string[]>
  */
 function listStaleArtifacts(root: string, targetDirs: string[]) {
   const stale: string[] = [];
-  const catalog = path.join(root, 'data', 'catalog') + path.sep;
+  const catalogDir = path.join(root, 'data', 'catalog');
+  const unconsumedPrefixes = unconsumedDataShardPrefixes(root);
   for (const dir of targetDirs) {
-    for (const file of walk(path.join(root, dir))) {
+    for (const file of walk(path.join(root, dir), catalogDir)) {
       if (!/\.(?:br|gz)$/i.test(file)) continue;
+      if (isUnconsumedDataShard(file, unconsumedPrefixes)) { stale.push(file); continue; }
       const source = file.replace(/\.(?:br|gz)$/i, '');
-      // SQLite is seeded from raw catalog JSON. The gateway never serves these sidecars.
-      if (file.startsWith(catalog) && source.endsWith('.json')) { stale.push(file); continue; }
       if (!fs.existsSync(source)) { stale.push(file); continue; }
       if (!COMPRESSIBLE.test(source) || fs.statSync(source).size < MIN_BYTES) stale.push(file);
     }
@@ -151,12 +163,13 @@ export async function precompress(root = ROOT, argv = process.argv.slice(2), out
   const missing: string[] = [];
   const pending: string[] = [];
 
+  const catalogDir = path.join(root, 'data', 'catalog');
+  const unconsumedPrefixes = unconsumedDataShardPrefixes(root);
   const allFiles: string[] = [];
   for (const dir of targetDirs) {
-    for (const file of walk(path.join(root, dir))) allFiles.push(file);
+    for (const file of walk(path.join(root, dir), catalogDir)) allFiles.push(file);
   }
   const existingFiles = new Set(allFiles);
-  const catalogPrefix = path.join(root, 'data', 'catalog') + path.sep;
   const sourceStats = new Map<string, fs.BigIntStats>();
   const getSourceStat = (file: string) => {
     let stat = sourceStats.get(file);
@@ -171,9 +184,8 @@ export async function precompress(root = ROOT, argv = process.argv.slice(2), out
     const stale: string[] = [];
     for (const file of allFiles) {
       if (!/\.(?:br|gz)$/i.test(file)) continue;
+      if (isUnconsumedDataShard(file, unconsumedPrefixes)) { stale.push(file); continue; }
       const source = file.replace(/\.(?:br|gz)$/i, '');
-      // SQLite is seeded from raw catalog JSON. The gateway never serves these sidecars.
-      if (file.startsWith(catalogPrefix) && source.endsWith('.json')) { stale.push(file); continue; }
       if (fast && /\.gz$/i.test(file) && COMPRESSIBLE.test(source)) { stale.push(file); continue; }
       if (!existingFiles.has(source)) { stale.push(file); continue; }
       if (!COMPRESSIBLE.test(source) || getSourceStat(source).size < BigInt(MIN_BYTES)) stale.push(file);
@@ -188,7 +200,7 @@ export async function precompress(root = ROOT, argv = process.argv.slice(2), out
   }
 
   for (const file of allFiles) {
-    if (file.startsWith(catalogPrefix)) continue;
+    if (isUnconsumedDataShard(file, unconsumedPrefixes)) continue;
     if (!COMPRESSIBLE.test(file)) continue;
     if (/\.(?:br|gz)$/i.test(file)) continue;
     if (getSourceStat(file).size < BigInt(MIN_BYTES)) continue;

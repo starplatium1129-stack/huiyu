@@ -181,17 +181,8 @@ impl OpenReader {
             Err(error) => return Err(error),
         };
         catalog.connection.set_prepared_statement_cache_capacity(64);
-        // Keep mmap disabled on Windows so external catalog replacement/restore never hits ERROR_USER_MAPPED_FILE.
-        #[cfg(windows)]
-        catalog.connection.execute_batch(
-            "PRAGMA query_only=ON; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-16384;
-             PRAGMA mmap_size=0; PRAGMA temp_store=MEMORY;",
-        )?;
-        #[cfg(not(windows))]
-        catalog.connection.execute_batch(
-            "PRAGMA query_only=ON; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-16384;
-             PRAGMA mmap_size=67108864; PRAGMA temp_store=MEMORY;",
-        )?;
+        // PRAGMAs (query_only, synchronous, cache_size, mmap_size, temp_store)
+        // are already configured inside Catalog::open_readonly.
         let (identity, modified) = file_stamp(&catalog.options.database)?;
         if &identity != expected {
             return Err(ApiError::new(

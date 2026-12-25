@@ -127,6 +127,10 @@ struct VoxCPM2Engine::Impl {
     BF16 *dGraphDequant = nullptr;             // 8 MiB scratch for DiT/LocEnc I8_ROW -> cuBLAS BF16 Tensor Core
     size_t graphDequantElems = 0;
     BF16 *dPrefillDequant = nullptr;           // temporary [maxN*maxK] BF16 only during prefill
+    void *dPrefillArena = nullptr;             // reusable contiguous prefill scratch arena
+    size_t prefillArenaBytes = 0;
+    uint16_t *hTextEmbPinned = nullptr;        // reusable pinned host staging for hostEmbedTokens
+    size_t hTextEmbPinnedElems = 0;
 
     // Base model weights (BF16 on GPU when not using host lookup)
     BF16 *embedTokens = nullptr; // [vocab_size, 2048]
@@ -299,6 +303,10 @@ struct VoxCPM2Engine::Impl {
         dGraphDequant = nullptr;
         graphDequantElems = 0;
         dPrefillDequant = nullptr;
+        if (dPrefillArena) { cudaFree(dPrefillArena); dPrefillArena = nullptr; }
+        prefillArenaBytes = 0;
+        if (hTextEmbPinned) { cudaFreeHost(hTextEmbPinned); hTextEmbPinned = nullptr; }
+        hTextEmbPinnedElems = 0;
         if (hNoisePinned) { cudaFreeHost(hNoisePinned); hNoisePinned = nullptr; }
         if (hStopPinned) { cudaFreeHost(hStopPinned); hStopPinned = nullptr; }
         if (hPcmPinned) { cudaFreeHost(hPcmPinned); hPcmPinned = nullptr; }
@@ -1133,57 +1141,88 @@ struct VoxCPM2Engine::Impl {
         for (int i = 0; i < promptPatches; ++i) hAudioMask[cursor + i] = 1;
         cursor += promptPatches;
 
-        // Allocate temporary prefill buffers on GPU
-        int *dTokens = nullptr, *dTextMask = nullptr, *dAudioMask = nullptr;
-        BF16 *dFeat = nullptr, *dEncProj = nullptr, *dEncSeqPre = nullptr, *dEncClsPre = nullptr;
-        BF16 *dFeatEmb = nullptr, *dTextEmb = nullptr, *dCombined = nullptr;
-        BF16 *dFsqIn = nullptr, *dFsqOut = nullptr, *dResIn2H = nullptr, *dResIn = nullptr;
-        BF16 *pNorm = nullptr, *pQ = nullptr, *pK = nullptr, *pV = nullptr;
-        BF16 *pAttn = nullptr, *pProj = nullptr, *pGate = nullptr, *pUp = nullptr, *pLora = nullptr;
-
+        // Slice all temporary prefill buffers from a single reusable 256B-aligned GPU arena
+        // to eliminate 48 synchronous WDDM cudaMalloc/cudaFree calls per utterance.
         int maxEncM = totalSeq * (P + 1);
         int maxM = std::max(totalSeq, maxEncM);
-        BF16 *pDequant = nullptr;
         size_t maxWeightElems = size_t(std::max(F, H * 2)) * size_t(std::max(H, cfg.dit.ffn_dim));
-        if (activeQuant != "bf16") {
-            CUDA_CHECK(cudaMalloc(&pDequant, maxWeightElems * sizeof(BF16)));
+        auto align256 = [](size_t n) -> size_t { return (n + 255u) & ~size_t(255u); };
+        size_t arenaBytes = 0;
+        auto reserve = [&](size_t bytes) -> size_t {
+            size_t off = arenaBytes;
+            arenaBytes += align256(bytes);
+            return off;
+        };
+        const bool needDequant = activeQuant != "bf16";
+        size_t offDequant = needDequant ? reserve(maxWeightElems * sizeof(BF16)) : 0;
+        size_t offTokens = reserve(size_t(totalSeq) * sizeof(int));
+        size_t offTextMask = reserve(size_t(totalSeq) * sizeof(int));
+        size_t offAudioMask = reserve(size_t(totalSeq) * sizeof(int));
+        size_t offFeat = reserve(size_t(totalSeq) * P * D * 2);
+        size_t offEncProj = reserve(size_t(totalSeq) * P * encH * 2);
+        size_t offEncSeqPre = reserve(size_t(maxEncM) * encH * 2);
+        size_t offEncClsPre = reserve(size_t(totalSeq) * encH * 2);
+        size_t offFeatEmb = reserve(size_t(totalSeq) * H * 2);
+        size_t offTextEmb = reserve(size_t(totalSeq) * H * 2);
+        size_t offCombined = reserve(size_t(totalSeq) * H * 2);
+        size_t offFsqIn = reserve(size_t(totalSeq) * cfg.fsq_latent_dim * 2);
+        size_t offFsqOut = reserve(size_t(totalSeq) * H * 2);
+        size_t offResIn2H = reserve(size_t(totalSeq) * 2 * H * 2);
+        size_t offResIn = reserve(size_t(totalSeq) * H * 2);
+        size_t offPNorm = reserve(size_t(maxM) * H * 2);
+        size_t offPQ = reserve(size_t(maxM) * H * 2);
+        size_t offPK = reserve(size_t(maxM) * 256 * 2);
+        size_t offPV = reserve(size_t(maxM) * 256 * 2);
+        size_t offPAttn = reserve(size_t(maxM) * H * 2);
+        size_t offPProj = reserve(size_t(maxM) * H * 2);
+        size_t offPGate = reserve(size_t(maxM) * F * 2);
+        size_t offPUp = reserve(size_t(maxM) * F * 2);
+        size_t offPLora = reserve(size_t(maxM) * 256 * 2);
+
+        if (arenaBytes > prefillArenaBytes) {
+            if (dPrefillArena) {
+                CUDA_CHECK(cudaStreamSynchronize(stream));
+                cudaFree(dPrefillArena);
+                dPrefillArena = nullptr;
+                prefillArenaBytes = 0;
+            }
+            CUDA_CHECK(cudaMalloc(&dPrefillArena, arenaBytes));
+            prefillArenaBytes = arenaBytes;
         }
-        CUDA_CHECK(cudaMalloc(&dTokens, size_t(totalSeq) * sizeof(int)));
-        CUDA_CHECK(cudaMalloc(&dTextMask, size_t(totalSeq) * sizeof(int)));
-        CUDA_CHECK(cudaMalloc(&dAudioMask, size_t(totalSeq) * sizeof(int)));
-        CUDA_CHECK(cudaMalloc(&dFeat, size_t(totalSeq) * P * D * 2));
-        CUDA_CHECK(cudaMalloc(&dEncProj, size_t(totalSeq) * P * encH * 2));
-        CUDA_CHECK(cudaMalloc(&dEncSeqPre, size_t(maxEncM) * encH * 2));
-        CUDA_CHECK(cudaMalloc(&dEncClsPre, size_t(totalSeq) * encH * 2));
-        CUDA_CHECK(cudaMalloc(&dFeatEmb, size_t(totalSeq) * H * 2));
-        CUDA_CHECK(cudaMalloc(&dTextEmb, size_t(totalSeq) * H * 2));
-        CUDA_CHECK(cudaMalloc(&dCombined, size_t(totalSeq) * H * 2));
-        CUDA_CHECK(cudaMalloc(&dFsqIn, size_t(totalSeq) * cfg.fsq_latent_dim * 2));
-        CUDA_CHECK(cudaMalloc(&dFsqOut, size_t(totalSeq) * H * 2));
-        CUDA_CHECK(cudaMalloc(&dResIn2H, size_t(totalSeq) * 2 * H * 2));
-        CUDA_CHECK(cudaMalloc(&dResIn, size_t(totalSeq) * H * 2));
-        CUDA_CHECK(cudaMalloc(&pNorm, size_t(maxM) * H * 2));
-        CUDA_CHECK(cudaMalloc(&pQ, size_t(maxM) * H * 2));
-        CUDA_CHECK(cudaMalloc(&pK, size_t(maxM) * 256 * 2));
-        CUDA_CHECK(cudaMalloc(&pV, size_t(maxM) * 256 * 2));
-        CUDA_CHECK(cudaMalloc(&pAttn, size_t(maxM) * H * 2));
-        CUDA_CHECK(cudaMalloc(&pProj, size_t(maxM) * H * 2));
-        CUDA_CHECK(cudaMalloc(&pGate, size_t(maxM) * F * 2));
-        CUDA_CHECK(cudaMalloc(&pUp, size_t(maxM) * F * 2));
-        CUDA_CHECK(cudaMalloc(&pLora, size_t(maxM) * 256 * 2));
+        auto *arenaBase = static_cast<uint8_t *>(dPrefillArena);
+        auto slice = [&](size_t off) -> void * { return arenaBase + off; };
+        BF16 *pDequant = needDequant ? static_cast<BF16 *>(slice(offDequant)) : nullptr;
+        int *dTokens = static_cast<int *>(slice(offTokens));
+        int *dTextMask = static_cast<int *>(slice(offTextMask));
+        int *dAudioMask = static_cast<int *>(slice(offAudioMask));
+        BF16 *dFeat = static_cast<BF16 *>(slice(offFeat));
+        BF16 *dEncProj = static_cast<BF16 *>(slice(offEncProj));
+        BF16 *dEncSeqPre = static_cast<BF16 *>(slice(offEncSeqPre));
+        BF16 *dEncClsPre = static_cast<BF16 *>(slice(offEncClsPre));
+        BF16 *dFeatEmb = static_cast<BF16 *>(slice(offFeatEmb));
+        BF16 *dTextEmb = static_cast<BF16 *>(slice(offTextEmb));
+        BF16 *dCombined = static_cast<BF16 *>(slice(offCombined));
+        BF16 *dFsqIn = static_cast<BF16 *>(slice(offFsqIn));
+        BF16 *dFsqOut = static_cast<BF16 *>(slice(offFsqOut));
+        BF16 *dResIn2H = static_cast<BF16 *>(slice(offResIn2H));
+        BF16 *dResIn = static_cast<BF16 *>(slice(offResIn));
+        BF16 *pNorm = static_cast<BF16 *>(slice(offPNorm));
+        BF16 *pQ = static_cast<BF16 *>(slice(offPQ));
+        BF16 *pK = static_cast<BF16 *>(slice(offPK));
+        BF16 *pV = static_cast<BF16 *>(slice(offPV));
+        BF16 *pAttn = static_cast<BF16 *>(slice(offPAttn));
+        BF16 *pProj = static_cast<BF16 *>(slice(offPProj));
+        BF16 *pGate = static_cast<BF16 *>(slice(offPGate));
+        BF16 *pUp = static_cast<BF16 *>(slice(offPUp));
+        BF16 *pLora = static_cast<BF16 *>(slice(offPLora));
 
         dPrefillDequant = pDequant;
         struct PrefillGuard {
             BF16 **dqRef;
-            std::vector<void *> ptrs;
             ~PrefillGuard() {
                 if (dqRef) *dqRef = nullptr;
-                for (void *p : ptrs) { if (p) cudaFree(p); }
             }
-        } pguard{&dPrefillDequant,
-                 {pDequant, dTokens, dTextMask, dAudioMask, dFeat, dEncProj, dEncSeqPre, dEncClsPre,
-                  dFeatEmb, dTextEmb, dCombined, dFsqIn, dFsqOut, dResIn2H, dResIn,
-                  pNorm, pQ, pK, pV, pAttn, pProj, pGate, pUp, pLora}};
+        } pguard{&dPrefillDequant};
 
         CUDA_CHECK(cudaMemcpyAsync(dTokens, hTokens.data(), size_t(totalSeq) * sizeof(int), cudaMemcpyHostToDevice, stream));
         CUDA_CHECK(cudaMemcpyAsync(dTextMask, hTextMask.data(), size_t(totalSeq) * sizeof(int), cudaMemcpyHostToDevice, stream));
@@ -1202,12 +1241,22 @@ struct VoxCPM2Engine::Impl {
         // Prefill 2: text embed + mask combine -> base_lm prefill (fills baseKv)
         float scaleEmb = cfg.lm.use_mup ? cfg.lm.scale_emb : 1.0f;
         if (hostEmbedTokens != nullptr) {
-            std::vector<uint16_t> hTextEmb(size_t(totalSeq) * H);
+            size_t embElems = size_t(totalSeq) * H;
+            if (embElems > hTextEmbPinnedElems) {
+                if (hTextEmbPinned) {
+                    CUDA_CHECK(cudaStreamSynchronize(stream));
+                    cudaFreeHost(hTextEmbPinned);
+                    hTextEmbPinned = nullptr;
+                    hTextEmbPinnedElems = 0;
+                }
+                CUDA_CHECK(cudaMallocHost(&hTextEmbPinned, embElems * sizeof(uint16_t)));
+                hTextEmbPinnedElems = embElems;
+            }
             for (int t = 0; t < totalSeq; ++t) {
                 int tok = hTokens[size_t(t)];
                 require(tok >= 0 && tok < cfg.lm.vocab_size, "Token ID out of range");
                 const uint16_t *srcRow = hostEmbedTokens + size_t(tok) * H;
-                uint16_t *dstRow = hTextEmb.data() + size_t(t) * H;
+                uint16_t *dstRow = hTextEmbPinned + size_t(t) * H;
                 if (scaleEmb == 1.0f) {
                     std::memcpy(dstRow, srcRow, size_t(H) * sizeof(uint16_t));
                 } else {
@@ -1219,9 +1268,9 @@ struct VoxCPM2Engine::Impl {
                     }
                 }
             }
-            CUDA_CHECK(cudaMemcpyAsync(dTextEmb, hTextEmb.data(), hTextEmb.size() * 2,
+            // Pinned host staging stays alive across stream execution: no mid-prefill sync needed.
+            CUDA_CHECK(cudaMemcpyAsync(dTextEmb, hTextEmbPinned, embElems * sizeof(uint16_t),
                                        cudaMemcpyHostToDevice, stream));
-            CUDA_CHECK(cudaStreamSynchronize(stream));
         } else {
             kEmbedLookup<<<(totalSeq * H + 255) / 256, 256, 0, stream>>>(
                 dTokens, embedTokens, dTextEmb, totalSeq, H, scaleEmb);
@@ -1268,10 +1317,13 @@ struct VoxCPM2Engine::Impl {
         stats.cuda_graph_used = enableCudaGraph && graphsCaptured;
         stats.quant_mode = activeQuant;
 
-        // Free prefill buffers before AR decode loop
+        // Release unusually large prefill arenas (>64 MiB) to keep peak VRAM bounded;
+        // normal utterances reuse dPrefillArena with zero cudaMalloc/cudaFree calls.
         dPrefillDequant = nullptr;
-        for (void *p : pguard.ptrs) {
-            if (p) cudaFree(p);
+        if (prefillArenaBytes > (64ull << 20) && dPrefillArena) {
+            cudaFree(dPrefillArena);
+            dPrefillArena = nullptr;
+            prefillArenaBytes = 0;
         }
         pguard.ptrs.clear();
 

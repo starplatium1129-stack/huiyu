@@ -243,12 +243,12 @@ impl ControlService {
                 let dir = sd_cpp_runtime::runtime_dir(&service.config.ai_workspace_root)?;
                 let installed = dir.parent().is_some_and(|runners|
                     extra.installed(runners, &CancellationToken::new()));
-                let download = if installed { 0 } else { extra.archive_bytes };
+                let download = if installed { 0 } else { extra.total_download_bytes() };
                 sd_cpp_core["acceleration"] = json!({
                     "architecture":extra.architecture,"installed":installed,"downloadBytes":download,
                 });
                 sd_cpp_core["downloadBytes"] = json!(sd_cpp_core["downloadBytes"].as_u64().unwrap_or_default() + download);
-                let required = if installed { 0 } else { extra.bytes + download };
+                let required = if installed { 0 } else { extra.total_installed_bytes() + download };
                 sd_cpp_core["requiredBytes"] = json!(sd_cpp_core["requiredBytes"].as_u64().unwrap_or_default() + required);
             }
             let sd_cpp_variant = sd_cpp_selected.then_some(&recommended_variant);

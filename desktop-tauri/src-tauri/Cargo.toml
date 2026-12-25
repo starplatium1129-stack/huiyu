@@ -72,6 +72,31 @@ lto = "fat"
 codegen-units = 1
 strip = "symbols"
 
+[profile.release.package.live2d-native]
+opt-level = 3
+[profile.release.package.wgpu]
+opt-level = 3
+[profile.release.package.wgpu-core]
+opt-level = 3
+[profile.release.package.wgpu-hal]
+opt-level = 3
+[profile.release.package.naga]
+opt-level = 3
+[profile.release.package.image]
+opt-level = 3
+[profile.release.package.png]
+opt-level = 3
+[profile.release.package.flate2]
+opt-level = 3
+[profile.release.package.zlib-rs]
+opt-level = 3
+[profile.release.package.fdeflate]
+opt-level = 3
+[profile.release.package.serde_json]
+opt-level = 3
+[profile.release.package.rusqlite]
+opt-level = 3
+
 [profile.desktop-local]
 inherits = "release"
 opt-level = 2

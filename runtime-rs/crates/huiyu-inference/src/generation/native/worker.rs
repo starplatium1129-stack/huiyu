@@ -54,7 +54,7 @@ pub(super) struct Worker {
     family: String,
     pub model_loaded: bool,
     settings: Settings,
-    ref2va: Option<Vec<std::fs::File>>,
+    pub(super) ref2va: Option<Vec<std::fs::File>>,
 }
 struct PngFrame {
     bytes: Vec<u8>,

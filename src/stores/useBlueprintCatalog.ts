@@ -10,10 +10,12 @@ export function useBlueprintCatalog(fetchFallback: () => Promise<unknown>) {
   const sceneBlueprints = computed(() => Array.from(byCharacter.values()).flat())
   let epoch = 0
   const requests = new Map<string, Promise<void>>()
+  const REMOTE_FALLBACK_TTL_MS = 60_000
   let fallback: Promise<Map<string, SceneBlueprint[]>> | null = null
+  let fallbackExpiresAt = 0
 
   function fallbackGroups() {
-    if (fallback) return fallback
+    if (fallback && Date.now() < fallbackExpiresAt) return fallback
     const request = fetchFallback().then(async raw => {
       const groups = new Map<string, SceneBlueprint[]>()
       for (const blueprint of await parseSceneBlueprintsAsync(requireDataCollection(raw, 'blueprints'))) {
@@ -21,11 +23,16 @@ export function useBlueprintCatalog(fetchFallback: () => Promise<unknown>) {
         if (!groups.has(id)) groups.set(id, [])
         groups.get(id)!.push(blueprint)
       }
+      if (fallback === request) fallbackExpiresAt = Date.now() + REMOTE_FALLBACK_TTL_MS
       return groups
-    }).finally(() => { if (fallback === request) fallback = null })
-    // Do not retain an entire remote catalog across requests: each subsequent
-    // uncached character must still pass the server's live publication checks.
+    }).catch(error => {
+      if (fallback === request) { fallback = null; fallbackExpiresAt = 0 }
+      throw error
+    })
+    // Retain the parsed remote catalog briefly (60s or until invalidate) so
+    // switching characters does not re-download and re-parse 15 MB every click.
     fallback = request
+    fallbackExpiresAt = Date.now() + REMOTE_FALLBACK_TTL_MS
     return request
   }
 
@@ -47,7 +54,7 @@ export function useBlueprintCatalog(fetchFallback: () => Promise<unknown>) {
   }
 
   function invalidate(ids?: ReadonlySet<string>) {
-    ++epoch; requests.clear(); fallback = null
+    ++epoch; requests.clear(); fallback = null; fallbackExpiresAt = 0
     if (!ids) byCharacter.clear()
     else for (const id of ids) byCharacter.delete(id)
   }

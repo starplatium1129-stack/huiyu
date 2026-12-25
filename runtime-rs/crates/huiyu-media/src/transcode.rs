@@ -80,35 +80,57 @@ impl Queue {
         audio: bool,
         cancel: &CancellationToken,
     ) -> Result<bool> {
+        use futures_util::stream::{self, StreamExt};
         use tokio::io::AsyncReadExt;
         let _guard = self.acquire(cancel).await?;
-        let mut first = None;
+        let mut paths = Vec::with_capacity(outputs.len());
         for output in outputs {
             let Output::File { path, .. } = output else {
                 return Ok(false);
             };
-            let mut cmd = tokio::process::Command::new("ffprobe");
-            cmd.args("-v error -protocol_whitelist file -show_entries stream=codec_type,codec_name,width,height,pix_fmt,sample_aspect_ratio,time_base,r_frame_rate,avg_frame_rate,profile,level,extradata_hash,sample_rate,channel_layout,color_space,color_range,color_transfer,color_primaries:stream_side_data=rotation -show_data_hash sha256 -of json".split_whitespace()).arg(path).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null());
-            let mut child = match self.runner.processes.spawn(&mut cmd) {
-                Ok(child) => child,
-                Err(e) if e.code == "PROCESS_UNAVAILABLE" => return Ok(false),
-                Err(e) => return Err(e),
-            };
-            let mut bytes = Vec::new();
-            let status = tokio::select! {
-                _=cancel.cancelled()=>Err(error(499,"VIDEO_BATCH_CANCELLED","视频处理已取消")),
-                _=tokio::time::sleep(Duration::from_secs(30))=>Err(error(504,"FFMPEG_TIMEOUT","视频探测超时")),
-                result=async{
-                    if let Some(out)=child.take_output().0 {out.take(65537).read_to_end(&mut bytes).await?;}
-                    if bytes.len()>65536{return Ok(false)}
-                    Ok(child.wait_status().await?.success())
-                }=>result,
-            };
-            child.stop().await?;
-            if !status? {
-                return Ok(false);
+            paths.push(path.clone());
+        }
+        if paths.is_empty() {
+            return Ok(false);
+        }
+        let processes = self.runner.processes.clone();
+        let probe_one = |path: PathBuf| {
+            let processes = processes.clone();
+            let cancel = cancel.clone();
+            async move {
+                let mut cmd = tokio::process::Command::new("ffprobe");
+                cmd.args("-v error -protocol_whitelist file -show_entries stream=codec_type,codec_name,width,height,pix_fmt,sample_aspect_ratio,time_base,r_frame_rate,avg_frame_rate,profile,level,extradata_hash,sample_rate,channel_layout,color_space,color_range,color_transfer,color_primaries:stream_side_data=rotation -show_data_hash sha256 -of json".split_whitespace())
+                    .arg(&path)
+                    .stdin(Stdio::null())
+                    .stdout(Stdio::piped())
+                    .stderr(Stdio::null());
+                let mut child = match processes.spawn(&mut cmd) {
+                    Ok(child) => child,
+                    Err(e) if e.code == "PROCESS_UNAVAILABLE" => return Ok(None),
+                    Err(e) => return Err(e),
+                };
+                let mut bytes = Vec::new();
+                let status = tokio::select! {
+                    _=cancel.cancelled()=>Err(error(499,"VIDEO_BATCH_CANCELLED","视频处理已取消")),
+                    _=tokio::time::sleep(Duration::from_secs(30))=>Err(error(504,"FFMPEG_TIMEOUT","视频探测超时")),
+                    result=async{
+                        if let Some(out)=child.take_output().0 {out.take(65537).read_to_end(&mut bytes).await?;}
+                        if bytes.len()>65536{return Ok(false)}
+                        Ok(child.wait_status().await?.success())
+                    }=>result,
+                };
+                child.stop().await?;
+                if !status? {
+                    return Ok(None);
+                }
+                Ok(serde_json::from_slice::<Value>(&bytes).ok())
             }
-            let Ok(info) = serde_json::from_slice::<Value>(&bytes) else {
+        };
+        // Probe up to 4 clips concurrently while preserving exact order and validation.
+        let mut probed = stream::iter(paths.into_iter().map(probe_one)).buffered(4);
+        let mut first: Option<Vec<Value>> = None;
+        while let Some(item) = probed.next().await {
+            let Some(info) = item? else {
                 return Ok(false);
             };
             let Some(tracks) = info["streams"].as_array() else {

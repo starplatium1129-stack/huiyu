@@ -9,6 +9,8 @@ export type PinnedDll = {
   name: string;
   bytes: number;
   sha256: string;
+  archiveBytes?: number;
+  archiveSha256?: string;
 };
 
 export type NativeRunnerVariant = {
@@ -104,8 +106,26 @@ function validateDllPins(raw: unknown): PinnedDll[] {
     const lower = item.name.toLowerCase();
     if (seen.has(lower)) throw Error('Duplicate native runner DLL pin: ' + item.name);
     seen.add(lower);
+    const hasArchive = item.archiveBytes !== undefined || item.archiveSha256 !== undefined;
+    if (hasArchive) {
+      if (typeof item.archiveBytes !== 'number' || !Number.isSafeInteger(item.archiveBytes) || item.archiveBytes <= 0
+        || typeof item.archiveSha256 !== 'string' || !HASH_PATTERN.test(item.archiveSha256)) {
+        throw Error('Invalid native runner DLL archive pin: ' + item.name);
+      }
+      return {
+        name: item.name,
+        bytes: item.bytes,
+        sha256: item.sha256,
+        archiveBytes: item.archiveBytes,
+        archiveSha256: item.archiveSha256,
+      };
+    }
     return { name: item.name, bytes: item.bytes, sha256: item.sha256 };
   });
+}
+
+function sdCppCompanionArchiveName(architecture: string, version: string, dllName: string): string {
+  return `HUIYU-sdcpp-${architecture}-${version}-${dllName}.br`;
 }
 
 function sharedCudaDescriptor(root: string) {
@@ -158,6 +178,25 @@ export function collectEngineDistribution(root: string, id: NativeRunnerId) {
     };
     if (spec.includeDlls) {
       variant.dlls = validateDllPins(pin.dlls);
+    } else if (id === 'sd-cpp' && Array.isArray(pin.dlls) && pin.dlls.length > 0) {
+      const companionDlls = validateDllPins(pin.dlls);
+      for (const dll of companionDlls) {
+        if (!dll.archiveBytes || !dll.archiveSha256) {
+          throw Error(`sd-cpp companion DLL missing archive pin: ${dll.name}`);
+        }
+        const compRel = `${dir}/${sdCppCompanionArchiveName(architecture, version, dll.name)}`;
+        const compEntry = safe.fileEntry(root, compRel);
+        if (compEntry.status !== 'file' || compEntry.bytes !== dll.archiveBytes || compEntry.sha256 !== dll.archiveSha256) {
+          throw Error(`sd-cpp companion DLL bytes differ from build pins: ${compRel}`);
+        }
+        const compArchive = safe.resolveSafe(root, compRel);
+        const compRaw = brotliDecompressSync(fs.readFileSync(compArchive), { maxOutputLength: spec.maximumBytes });
+        if (compRaw.toString('ascii', 0, 2) !== 'MZ' || compRaw.length !== dll.bytes || safe.sha256(compRaw) !== dll.sha256) {
+          throw Error(`sd-cpp companion DLL payload mismatch: ${compRel}`);
+        }
+        files.push(compArchive);
+      }
+      variant.dlls = companionDlls;
     }
     variants.push(variant);
     files.push(archive);
@@ -187,17 +226,36 @@ export function packNativeRunner(
       [constants.BROTLI_PARAM_SIZE_HINT]: raw.length,
     },
   });
-  const dlls = dllPaths.map((dllPath) => {
+  const output = safe.resolveSafe(root, `${spec.distributionPrefix}/${version}`, true);
+  fs.mkdirSync(output, { recursive: true });
+  const dlls: PinnedDll[] = dllPaths.map((dllPath) => {
     const name = path.basename(dllPath);
     if (!DLL_NAME_PATTERN.test(name)) throw Error('Invalid DLL name: ' + name);
     const dllRaw = fs.readFileSync(dllPath);
     if (dllRaw.toString('ascii', 0, 2) !== 'MZ') throw Error('Expected a Windows DLL: ' + name);
+    if (id === 'sd-cpp') {
+      const dllCompressed = brotliCompressSync(dllRaw, {
+        params: {
+          [constants.BROTLI_PARAM_QUALITY]: 9,
+          [constants.BROTLI_PARAM_SIZE_HINT]: dllRaw.length,
+        },
+      });
+      const dllArchive = path.join(output, sdCppCompanionArchiveName(architecture, version, name));
+      fs.writeFileSync(dllArchive, dllCompressed);
+      console.log(`[native-distribution:${id}] ${dllArchive} · ${dllRaw.length} -> ${dllCompressed.length} bytes`);
+      return {
+        name,
+        bytes: dllRaw.length,
+        sha256: safe.sha256(dllRaw),
+        archiveBytes: dllCompressed.length,
+        archiveSha256: safe.sha256(dllCompressed),
+      };
+    }
     return { name, bytes: dllRaw.length, sha256: safe.sha256(dllRaw) };
   });
-  const output = safe.resolveSafe(root, `${spec.distributionPrefix}/${version}`, true);
-  fs.mkdirSync(output, { recursive: true });
   const archive = path.join(output, spec.archiveName(architecture, version));
-  const pin = spec.includeDlls
+  const includeDllField = spec.includeDlls || (id === 'sd-cpp' && dlls.length > 0);
+  const pin = includeDllField
     ? {
         bytes: raw.length,
         sha256: safe.sha256(raw),

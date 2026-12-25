@@ -174,11 +174,13 @@
       <template #chibi><AtelierEmptyArt :character="companionId" variant="chibi" /></template>
       <button class="btn btn-primary" type="button" @click="sortBy === 'favorite' && !showHidden && !searchQuery ? showAllScenes() : resetFilters()">{{ sortBy === 'favorite' && !showHidden && !searchQuery ? t('browseAll') : t('reset') }}</button>
     </ArchiveStatePanel>
-    <div v-else ref="listRoot" data-route-arrive class="scene-grid" :aria-busy="loading">
-      <SceneCard v-for="(s, index) in paged" :key="s.id" :scene="s" mode="grid" completePreview suppressTags :eager="index < 6"
+    <div v-else ref="listRoot" data-route-arrive class="scene-grid is-virtual" :aria-busy="loading">
+      <GalleryVirtualRows :rows="sceneRows" :ratio-of="sceneRatio" :enabled="paged.length > 24" :defer-offscreen="paged.length > 16">
+      <template #default="{ item: s }">
+      <SceneCard :scene="s" mode="grid" completePreview suppressTags :eager="sceneEager.has(s.id)"
           data-reveal :data-reveal-key="`scene:${s.id}`"
           :thumb-url="thumbUrl(s.id)" :image-url="imageUrl(s.id)" :preview-pending="samplesPending" :preview-dimensions="thumbDimensions(s.id)" :sample-rating="entryFor(s.id)?.rating"
-          :class="{ 'scene-selected': drawerScene?.id === s.id }" :data-scene-id="s.id" :data-list-key="s.id"
+          :class="{ 'scene-selected': drawerScene?.id === s.id }" :data-scene-id="s.id" :data-card-id="s.id" :data-list-key="s.id"
           :aria-label="t('readSceneStory', { title: localizeSceneTitle(s.id, s.title || t('untitled')) })" :aria-expanded="drawerScene?.id === s.id" @pick="drawerScene = s">
           <template #body="{ scene: s2 }">
             <div class="ex-scene-line">
@@ -222,6 +224,8 @@
             </details>
           </template>
       </SceneCard>
+      </template>
+      </GalleryVirtualRows>
     </div>
     <p v-if="!loading && !loadError && paged.length" ref="loadSentinel" class="scene-load">
       {{ visible < filtered.length ? t('keepScrolling') : t('allShown') }}
@@ -266,8 +270,10 @@ import { CHARACTERS } from '@/config/characters'
 import { useSceneExplorerWorkspace } from '@/composables/scene/useSceneExplorerWorkspace'
 import { useListTransition } from '@/composables/useListTransition'
 import { useScrollReveal } from '@/composables/useScrollReveal'
+import { buildMasonryGroups, useMasonryColumns } from '@/composables/gallery/useGalleryListMotion'
 
 const StudioSelect = defineAsyncComponent(() => import('@/components/ui/StudioSelect.vue'))
+const GalleryVirtualRows = defineAsyncComponent(() => import('@/components/gallery/GalleryVirtualRows.vue'))
 
 const {
   companionId, activeFilters, activeThemeLabel, scenes, manualCompanion, moodRails, applyMoodRail,
@@ -288,6 +294,14 @@ const displayedActiveFilters = computed(() => {
 })
 const popoverFacetCount = computed(() => activeFacetCount.value + Number(activeTheme.value !== 'all'))
 const { entryFor, thumbUrl, imageUrl, thumbDimensions, initialLoading: samplesPending } = useShowcaseAssets()
+const { columnCount } = useMasonryColumns(listRoot)
+function sceneRatio(scene: { id: string }) {
+  const size = thumbDimensions(scene.id)
+  return size ? size.width / size.height : .75
+}
+const sceneRows = computed(() =>
+  buildMasonryGroups([{ key: 'scenes', items: paged.value }], sceneRatio, columnCount.value)[0]!.rows)
+const sceneEager = computed(() => new Set(paged.value.slice(0, 6).map(scene => scene.id)))
 useListTransition(listRoot, () => paged.value.map(scene => scene.id))
 useScrollReveal()
 const loadStoryDialog = () => import('@/components/scene/SceneStoryDialog.vue')
