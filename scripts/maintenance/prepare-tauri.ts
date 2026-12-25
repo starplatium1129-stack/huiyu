@@ -19,7 +19,11 @@ type PrepareOptions = {
   buildWeb?: boolean;
   direct?: boolean;
   reuseUi?: Snapshot;
+  reuseWebUi?: Snapshot;
+  reuseShellUi?: Snapshot;
   uiVerificationMs?: number;
+  webUiVerificationMs?: number;
+  shellUiVerificationMs?: number;
   refreshDataSidecars?: boolean;
   /** Optional hook run once web UI outputs are built, overlapping with Rust runtime compilation. */
   onUiReady?: () => Promise<void> | void;
@@ -69,7 +73,13 @@ async function prepareTauri(options: PrepareOptions = {}) {
       if (desktop) purgeWoffFonts(root, relative);
       else {
         await runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/check-bundle-budget.ts'), directory], root, true, webEnvironment);
-        if (await precompress(root, ['--fast'], relative) !== 0) throw Error('Desktop UI precompression failed');
+        if (local) {
+          // Desktop local deployment serves raw dist/ over loopback and desktop-stage-resources
+          // skips dist/*.br|*.gz; keep woff pruning while skipping redundant dist precompression.
+          purgeWoffFonts(root, relative);
+        } else if (await precompress(root, ['--fast'], relative) !== 0) {
+          throw Error('Desktop UI precompression failed');
+        }
       }
     };
     await timeDesktopBuild(phase, async () => {
@@ -79,14 +89,36 @@ async function prepareTauri(options: PrepareOptions = {}) {
     });
   };
   const prepareWeb = async () => {
-    if (options.reuseUi) {
-      const count = options.reuseUi.entries.filter(item => item.status === 'file').length;
+    const reuseWeb = options.reuseWebUi ?? options.reuseUi;
+    const reuseShell = options.reuseShellUi ?? options.reuseUi;
+    if (reuseWeb && reuseShell) {
+      const count = (options.reuseUi
+        ? options.reuseUi.entries
+        : [...reuseWeb.entries, ...reuseShell.entries]).filter(item => item.status === 'file').length;
       console.log(syncSummary('dist + desktop-tauri/web（整体验证复用）', count, 0, 0, options.uiVerificationMs ?? 0));
       if (options.refreshDataSidecars) await timeDesktopBuild('data precompression', () =>
         runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/precompress.ts'), '--data-only'], root, true, webEnvironment));
     } else {
-      if (options.buildWeb) await Promise.all([renderUi('dist'), renderUi('desktop-tauri/web')]);
-      else await renderUi('desktop-tauri/web');
+      const tasks: Promise<unknown>[] = [];
+      if (options.buildWeb) {
+        if (reuseWeb) {
+          const count = reuseWeb.entries.filter(item => item.status === 'file').length;
+          console.log(syncSummary('dist（整体验证复用）', count, 0, 0, options.webUiVerificationMs ?? 0));
+        } else {
+          tasks.push(renderUi('dist'));
+        }
+      }
+      if (reuseShell) {
+        const count = reuseShell.entries.filter(item => item.status === 'file').length;
+        console.log(syncSummary('desktop-tauri/web（整体验证复用）', count, 0, 0, options.shellUiVerificationMs ?? 0));
+      } else {
+        tasks.push(renderUi('desktop-tauri/web'));
+      }
+      if (options.refreshDataSidecars) {
+        tasks.push(timeDesktopBuild('data precompression', () =>
+          runBuildTool(process.execPath, [path.join(root, 'scripts/maintenance/precompress.ts'), '--data-only'], root, true, webEnvironment)));
+      }
+      await Promise.all(tasks);
     }
     if (options.onUiReady) await options.onUiReady();
   };

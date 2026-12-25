@@ -67,9 +67,15 @@ function msvcLinker(root: string, env: NodeJS.ProcessEnv, profile: DesktopBuildP
 async function prepareLocalBuild(root: string, source: Snapshot, sdk: string, args: string[], env: NodeJS.ProcessEnv,
     useCachedOutputs: boolean, direct: boolean, cli: string, mode: string) {
   const frontend = binding.frontendInput(root, source, env);
+  const webFrontend = binding.webFrontendInput(root, source, env);
+  const shellFrontend = binding.shellFrontendInput(root, source, env);
   const previous = useCachedOutputs ? binding.readLocalReuse(root) : undefined;
   let reusedUi: Snapshot | undefined;
+  let reusedWebUi: Snapshot | undefined;
+  let reusedShellUi: Snapshot | undefined;
   let uiVerificationMs: number | undefined;
+  let webUiVerificationMs: number | undefined;
+  let shellUiVerificationMs: number | undefined;
   if (previous?.inputs.frontend === frontend) {
     const started = performance.now();
     const existing = await timeDesktopBuild('cached frontend verification', () => identity.snapshotParallel(root, binding.uiOutputs));
@@ -77,6 +83,29 @@ async function prepareLocalBuild(root: string, source: Snapshot, sdk: string, ar
       reusedUi = existing;
       uiVerificationMs = Math.round(performance.now() - started);
     }
+  } else if (previous) {
+    const [webCheck, shellCheck] = await Promise.all([
+      previous.inputs.webFrontend === webFrontend
+        ? (async () => {
+          const started = performance.now();
+          const existing = await timeDesktopBuild('cached web UI verification', () => identity.snapshotParallel(root, binding.webUiOutputs));
+          return binding.matchOutputs(existing, previous.build, binding.webUiOutputs)
+            ? { snapshot: existing, ms: Math.round(performance.now() - started) }
+            : undefined;
+        })()
+        : Promise.resolve(undefined),
+      previous.inputs.shellFrontend === shellFrontend
+        ? (async () => {
+          const started = performance.now();
+          const existing = await timeDesktopBuild('cached desktop shell verification', () => identity.snapshotParallel(root, binding.shellUiOutputs));
+          return binding.matchOutputs(existing, previous.build, binding.shellUiOutputs)
+            ? { snapshot: existing, ms: Math.round(performance.now() - started) }
+            : undefined;
+        })()
+        : Promise.resolve(undefined),
+    ]);
+    if (webCheck) { reusedWebUi = webCheck.snapshot; webUiVerificationMs = webCheck.ms; }
+    if (shellCheck) { reusedShellUi = shellCheck.snapshot; shellUiVerificationMs = shellCheck.ms; }
   }
   let ui: Snapshot | undefined;
   let host: string | undefined;
@@ -89,15 +118,32 @@ async function prepareLocalBuild(root: string, source: Snapshot, sdk: string, ar
   const canOverlapHost = fs.existsSync(path.join(root, 'desktop-tauri/src-tauri/resources/Engine'));
   await prepareTauri({
     root, buildProfile: 'desktop-local', source, buildWeb: true, direct,
-    reuseUi: reusedUi, uiVerificationMs,
-    refreshDataSidecars: Boolean(reusedUi) && previous?.inputs.data !== binding.dataCompressionState(root),
+    reuseUi: reusedUi, reuseWebUi: reusedWebUi, reuseShellUi: reusedShellUi,
+    uiVerificationMs, webUiVerificationMs, shellUiVerificationMs,
+    refreshDataSidecars: previous?.inputs.data !== binding.dataCompressionState(root),
     onUiReady: async () => {
       if (binding.frontendInput(root, source, env) !== frontend) {
         throw Error('前端输入在构建期间发生变化，请重新构建');
       }
-      ui = reusedUi ?? await timeDesktopBuild('frontend artifact identity', () => identity.snapshotParallel(root, binding.uiOutputs));
-      if (ui.status !== 'complete') throw Error('桌面前端产物不完整，请重新构建');
-      host = binding.hostInput(root, source, sdk, ui, args, env);
+      let currentUi: Snapshot;
+      if (reusedUi) {
+        currentUi = reusedUi;
+      } else if (reusedWebUi || reusedShellUi) {
+        const freshWeb = reusedWebUi ?? await timeDesktopBuild('web UI artifact identity', () => identity.snapshotParallel(root, binding.webUiOutputs));
+        const freshShell = reusedShellUi ?? await timeDesktopBuild('desktop shell artifact identity', () => identity.snapshotParallel(root, binding.shellUiOutputs));
+        if (freshWeb.status !== 'complete' || freshShell.status !== 'complete') throw Error('桌面前端产物不完整，请重新构建');
+        currentUi = {
+          status: 'complete',
+          sha256: '',
+          selectors: [...freshWeb.selectors, ...freshShell.selectors],
+          entries: [...freshWeb.entries, ...freshShell.entries],
+        };
+      } else {
+        currentUi = await timeDesktopBuild('frontend artifact identity', () => identity.snapshotParallel(root, binding.uiOutputs));
+      }
+      if (currentUi.status !== 'complete') throw Error('桌面前端产物不完整，请重新构建');
+      ui = currentUi;
+      host = binding.hostInput(root, source, sdk, currentUi, args, env);
       if (host && previous?.inputs.host === host) {
         const existing = await identity.snapshotParallel(root, binding.hostOutputs);
         if (binding.matchOutputs(existing, previous.build, binding.hostOutputs)) reusedHost = existing;
@@ -119,7 +165,7 @@ async function prepareLocalBuild(root: string, source: Snapshot, sdk: string, ar
     reusedHost,
     hostBuilt,
     hostExitCode,
-    inputs: host ? { frontend, host, data: binding.dataCompressionState(root) } : undefined,
+    inputs: host ? { frontend, webFrontend, shellFrontend, host, data: binding.dataCompressionState(root) } : undefined,
     verifyOutputs: (build: Snapshot) => binding.assertBoundOutputs(build, ui!, reusedHost),
   };
 }

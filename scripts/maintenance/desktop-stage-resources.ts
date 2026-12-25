@@ -80,17 +80,48 @@ function copyDir(src: string, dest: string, include: (file: string, entry: fs.Di
   }
 }
 function stageDesktopCli(root: string, destination: string, io = directIO, trace?: DesktopStageTrace,
-  buildProfile: DesktopBuildProfile = 'release') {
+  buildProfile: DesktopBuildProfile = 'release', runtimeSourceSha?: string) {
   const cwd = path.join(root, 'runtime-rs');
   const env = desktopBuildEnvironment(root);
   env.CARGO_TARGET_DIR = path.join(cwd, 'target');
   // Use the gateway's incremental profile only for local deployments. Cargo
   // still checks the package graph, and every staged alias is self-tested.
   const profile = buildProfile === 'desktop-local' && env.AICS_DESKTOP_CLI_RELEASE !== '1' ? 'desktop-local' : 'release';
-  const build = () => execFileSync('cargo', ['build', '--locked', '--profile', profile, '-p', 'huiyu-cli', '--bin', 'huiyu-cli-shim'],
-    { cwd, env, windowsHide: true, stdio: 'inherit' });
-  if (trace) trace.time('cliCargoBuild', build); else build();
-  const shim = safe.resolveSafe(root, `runtime-rs/target/${profile}/huiyu-cli-shim.exe`);
+  const shimRel = `runtime-rs/target/${profile}/huiyu-cli-shim.exe`;
+  const receiptPath = path.join(root, 'runtime/rust-evidence/cli-desktop-local.json');
+  let reusedCli = false;
+  if (profile === 'desktop-local' && runtimeSourceSha && process.env.AICS_DESKTOP_FORCE_BUILD !== '1'
+    && fs.existsSync(receiptPath) && fs.existsSync(path.join(root, shimRel))) {
+    try {
+      const previous = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
+      if (previous?.formatVersion === 1 && previous?.buildProfile === profile && previous?.sourceSha === runtimeSourceSha) {
+        const entry = safe.fileEntry(root, shimRel);
+        if (entry.status === 'file' && entry.bytes === previous.binary?.bytes && entry.sha256 === previous.binary?.sha256) {
+          reusedCli = true;
+        }
+      }
+    } catch {
+      // Stale or corrupt receipt: fall through to a fresh Cargo build.
+    }
+  }
+  if (!reusedCli) {
+    const build = () => execFileSync('cargo', ['build', '--locked', '--profile', profile, '-p', 'huiyu-cli', '--bin', 'huiyu-cli-shim'],
+      { cwd, env, windowsHide: true, stdio: 'inherit' });
+    if (trace) trace.time('cliCargoBuild', build); else build();
+    if (profile === 'desktop-local' && runtimeSourceSha) {
+      const entry = safe.fileEntry(root, shimRel);
+      if (entry.status === 'file') {
+        fs.mkdirSync(path.dirname(receiptPath), { recursive: true });
+        fs.writeFileSync(receiptPath, JSON.stringify({
+          formatVersion: 1,
+          buildProfile: profile,
+          sourceSha: runtimeSourceSha,
+          binary: { path: shimRel, bytes: entry.bytes, sha256: entry.sha256 },
+        }, null, 2) + '\n');
+      }
+    }
+  }
+  const shim = safe.resolveSafe(root, shimRel);
   const bin = path.join(destination, 'Bin');
   io.directory(bin);
   for (const name of ['huiyu-cli.exe', 'huiyu-mcp.exe', 'cli-anything-huiyu.exe']) io.copy(shim, path.join(bin, name));
@@ -295,7 +326,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     }
     if (!runners.voiceFiles.length) logger('[stage] 未提供 VoxCPM2 执行器或分发包；此构建仅可使用工作区已有的兼容执行器。');
     if (process.env.AICS_BUNDLE_QQ_SDK === '1') stageQqExtension(root, path.join(destination, 'Extensions'), io);
-    trace.time('cliStaging', () => stageDesktopCli(root, destination, io, trace, buildProfile));
+    trace.time('cliStaging', () => stageDesktopCli(root, destination, io, trace, buildProfile, report.source));
     if (process.env.AICS_REQUIRE_SDCPP_ADA === '1') stageSdCppAdaLibrary(root, destination, io, logger);
     stageSdCppPngServer(root, destination, io);
     io.directory(path.join(destination, 'System/Installer'));

@@ -1,0 +1,326 @@
+/* Custom desktop system-tray popup menu — matches 绘遇 (HUIYU) design tokens. */
+:root {
+  --tm-bg: rgba(21, 24, 31, 0.95);
+  --tm-bg-glow: rgba(235, 164, 184, 0.12);
+  --tm-border: rgba(248, 240, 232, 0.14);
+  --tm-highlight: rgba(255, 250, 245, 0.08);
+  --tm-shadow: 0 14px 34px rgba(0, 0, 0, 0.46), 0 2px 8px rgba(0, 0, 0, 0.28);
+  --tm-divider: linear-gradient(90deg, transparent, rgba(248, 240, 232, 0.11) 14%, rgba(248, 240, 232, 0.11) 86%, transparent);
+
+  --tm-text: #f4efe9;
+  --tm-text-muted: #9b958e;
+  --tm-disabled: #9a948e;
+  --tm-ink-inverse: #1b181a;
+  --tm-accent: #eba4b8;
+  --tm-accent-alt: #c59df8;
+  --tm-accent-soft: rgba(235, 164, 184, 0.14);
+  --tm-accent-border: rgba(235, 164, 184, 0.28);
+  --tm-hover: rgba(248, 240, 232, 0.075);
+  --tm-active: rgba(248, 240, 232, 0.12);
+  --tm-focus-ring: rgba(235, 164, 184, 0.65);
+
+  --tm-on: #5eead4;
+  --tm-on-soft: rgba(94, 234, 212, 0.14);
+  --tm-off: rgba(248, 240, 232, 0.32);
+
+  --tm-danger: #f87171;
+  --tm-danger-soft: rgba(248, 113, 113, 0.14);
+}
+
+:root[data-theme='light'] {
+  --tm-bg: rgba(252, 249, 246, 0.96);
+  --tm-bg-glow: rgba(214, 112, 145, 0.10);
+  --tm-border: rgba(54, 42, 46, 0.12);
+  --tm-highlight: rgba(255, 255, 255, 0.85);
+  --tm-shadow: 0 14px 32px rgba(34, 24, 28, 0.16), 0 2px 8px rgba(34, 24, 28, 0.08);
+  --tm-divider: linear-gradient(90deg, transparent, rgba(54, 42, 46, 0.10) 14%, rgba(54, 42, 46, 0.10) 86%, transparent);
+
+  --tm-text: #221c1f;
+  --tm-text-muted: #766c71;
+  --tm-disabled: #7d7378;
+  --tm-ink-inverse: #fff8f4;
+  --tm-accent: #c95f82;
+  --tm-accent-alt: #8f64d6;
+  --tm-accent-soft: rgba(201, 95, 130, 0.11);
+  --tm-accent-border: rgba(201, 95, 130, 0.26);
+  --tm-hover: rgba(45, 32, 38, 0.06);
+  --tm-active: rgba(45, 32, 38, 0.10);
+  --tm-focus-ring: rgba(201, 95, 130, 0.55);
+
+  --tm-on: #0f8a76;
+  --tm-on-soft: rgba(15, 138, 118, 0.12);
+  --tm-off: rgba(54, 42, 46, 0.28);
+
+  --tm-danger: #dc3f4b;
+  --tm-danger-soft: rgba(220, 63, 75, 0.11);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--tm-text);
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.tray-card {
+  width: 100%;
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 70% at 15% 0%, var(--tm-bg-glow), transparent 62%),
+    var(--tm-bg);
+  border: 1px solid var(--tm-border);
+  box-shadow: inset 0 1px 0 var(--tm-highlight), var(--tm-shadow);
+  padding: 7px;
+  transform-origin: bottom center;
+}
+
+.tray-card.is-entering {
+  animation: tray-pop 140ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tray-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tray-card.is-entering {
+    animation: none;
+  }
+}
+
+.tray-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px 8px;
+}
+
+.tray-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.tray-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--tm-accent), var(--tm-accent-alt));
+  color: var(--tm-ink-inverse);
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px var(--tm-accent-soft);
+}
+
+.tray-mark svg {
+  width: 11px;
+  height: 11px;
+}
+
+.tray-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--tm-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tray-version {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--tm-text-muted);
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  background: var(--tm-hover);
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.tray-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tray-divider {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--tm-divider);
+}
+
+.tray-item {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--tm-text);
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 110ms ease,
+    border-color 110ms ease,
+    color 110ms ease,
+    transform 90ms ease;
+}
+
+.tray-item:hover:not(:disabled) {
+  background: var(--tm-hover);
+}
+
+.tray-item:active:not(:disabled) {
+  background: var(--tm-active);
+  transform: scale(0.985);
+}
+
+.tray-item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--tm-focus-ring);
+  background: var(--tm-hover);
+}
+
+.tray-item:disabled {
+  color: var(--tm-disabled);
+  cursor: not-allowed;
+}
+
+.tray-item:disabled .tray-icon {
+  color: var(--tm-disabled);
+}
+
+.tray-item--primary {
+  background: var(--tm-accent-soft);
+  border-color: var(--tm-accent-border);
+}
+
+.tray-item--primary .tray-icon {
+  color: var(--tm-accent);
+}
+
+.tray-item--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--tm-accent-soft) 135%, var(--tm-hover));
+  border-color: color-mix(in srgb, var(--tm-accent) 44%, transparent);
+}
+
+.tray-item--danger:hover:not(:disabled),
+.tray-item--danger:focus-visible:not(:disabled) {
+  background: var(--tm-danger-soft);
+  color: var(--tm-danger);
+}
+
+.tray-item--danger:hover:not(:disabled) .tray-icon,
+.tray-item--danger:focus-visible:not(:disabled) .tray-icon {
+  color: var(--tm-danger);
+}
+
+.tray-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tm-text-muted);
+  flex-shrink: 0;
+  transition: color 110ms ease;
+}
+
+.tray-item:hover:not(:disabled) .tray-icon {
+  color: var(--tm-text);
+}
+
+.tray-icon svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tray-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 450;
+}
+
+.tray-item--primary .tray-label {
+  font-weight: 600;
+}
+
+.tray-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--tm-hover);
+  color: var(--tm-text-muted);
+  flex-shrink: 0;
+}
+
+.tray-badge.is-on {
+  background: var(--tm-on-soft);
+  color: var(--tm-on);
+}
+
+.tray-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tm-off);
+}
+
+.tray-badge.is-on .tray-dot {
+  background: var(--tm-on);
+  box-shadow: 0 0 6px var(--tm-on);
+}

@@ -140,6 +140,23 @@ pub fn offline_ui_locale(root: &Path, profile: &str, bundled: bool) -> Option<&'
     known(&prefs["uiLocale"], &["zh-CN", "en", "ja"])
 }
 
+pub fn offline_ui_shell_seed(
+    root: &Path,
+    profile: &str,
+    bundled: bool,
+) -> (Option<&'static str>, Option<bool>) {
+    let Some(prefs) = bounded_preferences(root, profile, bundled) else {
+        return (None, None);
+    };
+    let locale = known(&prefs["uiLocale"], &["zh-CN", "en", "ja"]);
+    let dark = match prefs["theme"].as_str() {
+        Some("light" | "daylight") => Some(false),
+        Some("dark") => Some(true),
+        _ => None,
+    };
+    (locale, dark)
+}
+
 pub fn script(
     root: &Path,
     profile: &str,

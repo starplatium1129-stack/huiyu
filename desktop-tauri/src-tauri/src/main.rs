@@ -145,6 +145,9 @@ fn main() {
             desktop_shell::desktop_shell_take_action,
             desktop_shell::taskbar::desktop_shell_task_progress,
             desktop_shell::taskbar::desktop_shell_notify_task,
+            tray::tray_menu_state,
+            tray::tray_menu_action,
+            tray::tray_menu_hide,
             bridge::companion_mark_ready,
             companion_window::start_companion_move,
             bridge::companion_set_interactive_regions,
@@ -211,13 +214,14 @@ fn main() {
             move |invoke: tauri::ipc::Invoke| {
                 let view = invoke.message.webview();
                 let assistant = resource_assistant::trusted(&view) && resource_assistant::command(invoke.message.command());
+                let tray_menu = tray::trusted(&view) && tray::command(invoke.message.command());
                 let trusted = matches!(view.label(), "atelier" | "companion" | "companion-chat")
                     && view.url().map(|url| main_shared::is_gateway_origin(view.app_handle(), &url)).unwrap_or(false);
-                if !trusted && !assistant {
+                if !trusted && !assistant && !tray_menu {
                     invoke.resolver.reject("IPC requires the current authenticated gateway origin");
                     return true;
                 }
-                if !assistant && !maintenance::admits(view.app_handle(), invoke.message.command()) {
+                if !assistant && !tray_menu && !maintenance::admits(view.app_handle(), invoke.message.command()) {
                     invoke.resolver.reject("DESKTOP_MAINTENANCE: new host operations are frozen");
                     return true;
                 }
@@ -372,8 +376,12 @@ fn main() {
                 }
             });
 
-            if let Some(locale) = atelier_boot::offline_ui_locale(&state.paths.config_root, &state.paths.source_profile_id, state.bundled_ui) {
+            let (locale, dark) = atelier_boot::offline_ui_shell_seed(&state.paths.config_root, &state.paths.source_profile_id, state.bundled_ui);
+            if let Some(locale) = locale {
                 i18n::set_ui_locale(locale);
+            }
+            if let Some(dark) = dark {
+                window_presentation::set_dark_theme(dark);
             }
             desktop_shell::initialize(app.handle());
             let _ = tray::create_tray(app.handle());
@@ -437,6 +445,9 @@ fn main() {
                     } else if label == "companion-chat" {
                         api.prevent_close();
                         main_shared::hide_companion_chat(app_handle);
+                    } else if label == "tray-menu" {
+                        api.prevent_close();
+                        tray::hide_tray_menu(app_handle);
                     }
                 }
                 tauri::WindowEvent::Destroyed => {

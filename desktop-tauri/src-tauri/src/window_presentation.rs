@@ -1,11 +1,22 @@
 //! Native WebView zoom belongs to reading windows only. The Companion's separate
 //! Live2D overlay has a different coordinate contract and cannot use this bridge.
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicBool, Ordering};
 use serde::Serialize;
 use tauri::{Manager, WebviewWindow};
 
 use crate::state::AppState;
 use crate::window_state::{bounded_window_zoom, load_window_presentation, save_window_presentation};
+
+static DARK_THEME: AtomicBool = AtomicBool::new(true);
+
+pub fn is_dark_theme() -> bool {
+    DARK_THEME.load(Ordering::Acquire)
+}
+
+pub fn set_dark_theme(dark: bool) {
+    DARK_THEME.store(dark, Ordering::Release);
+}
 
 #[derive(Serialize)]
 pub struct WindowBackdropReply {
@@ -117,6 +128,9 @@ pub fn window_backdrop_set(window: WebviewWindow, mode: String, dark: bool) -> R
     }
     if mode != "mica" && mode != "none" {
         return Err("WINDOW_BACKDROP_INVALID: expected 'mica' or 'none'".into());
+    }
+    if DARK_THEME.swap(dark, Ordering::AcqRel) != dark {
+        crate::tray::refresh_tray_menu(window.app_handle());
     }
     #[cfg(windows)]
     {

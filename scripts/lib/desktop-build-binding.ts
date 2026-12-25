@@ -16,12 +16,26 @@ import { hasPendingStaticRetirements } from './desktop-output-ownership.ts';
 import * as installerBinding from './desktop-installer-binding.ts';
 import { voiceBuildInputs, h3BuildInputs } from './desktop-native-distribution.ts';
 
-const uiOutputs: Selection[] = ['dist', 'desktop-tauri/web'].map(path => ({ kind: 'tree', path }));
+const webUiOutputs: Selection[] = [{ kind: 'tree', path: 'dist' }];
+const shellUiOutputs: Selection[] = [{ kind: 'tree', path: 'desktop-tauri/web' }];
+const uiOutputs: Selection[] = [...webUiOutputs, ...shellUiOutputs];
 const hostOutputs: Selection[] = [{ kind: 'file', path: desktopHostExecutable('desktop-local') }];
 const uiSections = ['src/', 'public/', 'css/', 'assets/chibi/', 'types/'];
+const trayOnlyFiles = new Set(['tray-menu.html', 'src/tray-menu.ts', 'src/assets/css/tray-menu.css']);
+const shellOnlySections = ['public/', 'types/', 'src/assets/css/', 'src/platform/', 'src/api/'];
+const shellOnlyFiles = new Set([
+  'package.json', 'package-lock.json', 'vite.config.ts', 'tsconfig.json', 'tsconfig.app.json',
+  'resource-assistant.html', 'tray-menu.html',
+  'src/tray-menu.ts', 'src/resource-assistant.ts', 'src/views/ResourceAssistantView.vue',
+  'src/composables/usePressRipple.ts', 'src/utils/scrollbarVisibility.ts',
+  'src/i18n/runtime.ts', 'src/i18n/locales.ts', 'src/i18n/shell.ts',
+  'src/i18n/resourceAssistant.ts', 'src/i18n/en/resourceAssistant.ts', 'src/i18n/ja/resourceAssistant.ts',
+  'scripts/maintenance/precompress.ts', 'scripts/maintenance/prepare-tauri.ts',
+  'scripts/lib/desktop-ui-stage.ts', 'scripts/lib/desktop-output-ownership.ts', 'scripts/lib/desktop-local-resource-stage.ts',
+]);
 const uiFiles = new Set([
   'package.json', 'package-lock.json', 'vite.config.ts', 'tsconfig.json', 'tsconfig.app.json',
-  'index.html', 'companion.html', 'resource-assistant.html', 'try.html',
+  'index.html', 'companion.html', 'resource-assistant.html', 'tray-menu.html', 'try.html',
   'assets/favicon.svg', 'assets/logo.svg', 'assets/logo-light.svg', 'assets/theme-bootstrap.ts', 'assets/theme-bootstrap.js',
   'data/popular-onboarding.json', 'data/presets.json', 'data/tags-dictionary.json',
   'scripts/lib/data-version.ts', 'scripts/lib/precompressed-artifacts.ts', 'scripts/lib/route-byte-hints.mts',
@@ -33,7 +47,7 @@ const viteEnvFiles = ['.env', '.env.local', '.env.production', '.env.production.
 const viteEnvPattern = /^(?:VITE_|BROWSERSLIST|NODE_ENV$|NODE_OPTIONS$)/i;
 const nativeEnvPattern = /^(?:TAURI_|AICS_BUNDLED_UI_VERIFIED$|CARGO_(?:HOME$|BUILD_|TARGET_|PROFILE_)|RUST(?:FLAGS|C|UP_TOOLCHAIN$)|(?:CC|CXX|AR|CFLAGS|CXXFLAGS|LDFLAGS)(?:_|$)|LIB(?:PATH)?$|INCLUDE$|LINK$)/i;
 
-type LocalBuildInputs = { frontend: string; host: string; data?: string };
+type LocalBuildInputs = { frontend: string; webFrontend?: string; shellFrontend?: string; host: string; data?: string };
 type LocalReuse = { build: Snapshot; inputs: LocalBuildInputs };
 
 function digest(value: unknown) {
@@ -66,6 +80,26 @@ function frontendInput(root: string, source: Snapshot, env: NodeJS.ProcessEnv) {
   if (publicFiles.status !== 'complete') throw Error('Unsafe or missing frontend public inputs');
   return digest({ entries, publicFiles: publicFiles.sha256, external: frontendEnvAndData(root),
     versions: process.versions, env: relevantEnv(env, viteEnvPattern) });
+}
+
+function webFrontendInput(root: string, source: Snapshot, env: NodeJS.ProcessEnv) {
+  const entries = source.entries.filter(({ path }) => !trayOnlyFiles.has(path)
+    && (uiFiles.has(path) || uiSections.some(prefix => path.startsWith(prefix))
+      || (/^(runtime-rs\/src\/|tools\/inference\/).*\.json$/i.test(path))));
+  const publicFiles = identity.snapshot(root, [{ kind: 'tree', path: 'public' }]);
+  if (publicFiles.status !== 'complete') throw Error('Unsafe or missing frontend public inputs');
+  return digest({ entries, publicFiles: publicFiles.sha256, external: frontendEnvAndData(root),
+    versions: process.versions, env: relevantEnv(env, viteEnvPattern) });
+}
+
+function shellFrontendInput(root: string, source: Snapshot, env: NodeJS.ProcessEnv) {
+  if (env.AICS_BUNDLED_UI_VERIFIED === '1') return frontendInput(root, source, env);
+  const entries = source.entries.filter(({ path }) => shellOnlyFiles.has(path)
+    || shellOnlySections.some(prefix => path.startsWith(prefix)));
+  const publicFiles = identity.snapshot(root, [{ kind: 'tree', path: 'public' }]);
+  if (publicFiles.status !== 'complete') throw Error('Unsafe or missing frontend public inputs');
+  return digest({ entries, publicFiles: publicFiles.sha256, external: fileInputs(root, viteEnvFiles),
+    versions: process.versions, env: relevantEnv(env, viteEnvPattern), shellOnly: true });
 }
 
 function dataCompressionState(root: string) {
@@ -129,7 +163,16 @@ function readLocalReuse(root: string): LocalReuse | undefined {
       || typeof inputs.host !== 'string' || !identity.HASH.test(inputs.host)) return;
     const build = identity.validateSnapshot(value.build);
     if (build.status !== 'complete') return;
-    return { build, inputs: { frontend: inputs.frontend, host: inputs.host, data: typeof inputs.data === 'string' ? inputs.data : undefined } };
+    return {
+      build,
+      inputs: {
+        frontend: inputs.frontend,
+        webFrontend: typeof inputs.webFrontend === 'string' && identity.HASH.test(inputs.webFrontend) ? inputs.webFrontend : undefined,
+        shellFrontend: typeof inputs.shellFrontend === 'string' && identity.HASH.test(inputs.shellFrontend) ? inputs.shellFrontend : undefined,
+        host: inputs.host,
+        data: typeof inputs.data === 'string' ? inputs.data : undefined,
+      },
+    };
   } catch { return; }
 }
 
@@ -499,8 +542,9 @@ async function main() {
 if (import.meta.main) void main().catch(error => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode=1; });
 
 export {
-  assertBoundOutputs, dataCompressionState, frontendInput, hostInput, hostOutputs, matchOutputs, readLocalReuse,
-  uiOutputs, receiptPath, sourceIdentity, sourceIdentityParallel, sdkIdentity, recordBuild, recordBuildParallel,
+  assertBoundOutputs, dataCompressionState, frontendInput, webFrontendInput, shellFrontendInput,
+  hostInput, hostOutputs, matchOutputs, readLocalReuse,
+  uiOutputs, webUiOutputs, shellUiOutputs, receiptPath, sourceIdentity, sourceIdentityParallel, sdkIdentity, recordBuild, recordBuildParallel,
   verifyBuild, verifyBuildParallel, verifyBuildPayloads, extendBuild, bindDerivedPayloads, bindDistribution,
   verifyDistribution, verifyDistributionParallel,
 };

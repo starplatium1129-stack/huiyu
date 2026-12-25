@@ -596,11 +596,15 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
     target: ['chrome111', 'edge111', 'firefox128', 'safari16.4'],
     rolldownOptions: {
       input: desktopShellOnly
-        ? { 'resource-assistant': resolve(projectRoot, 'resource-assistant.html') }
+        ? {
+          'resource-assistant': resolve(projectRoot, 'resource-assistant.html'),
+          'tray-menu': resolve(projectRoot, 'tray-menu.html'),
+        }
         : {
           main: resolve(projectRoot, 'index.html'),
           companion: resolve(projectRoot, 'companion.html'),
           'resource-assistant': resolve(projectRoot, 'resource-assistant.html'),
+          'tray-menu': resolve(projectRoot, 'tray-menu.html'),
         },
       preserveEntrySignatures: false,
       output: {
