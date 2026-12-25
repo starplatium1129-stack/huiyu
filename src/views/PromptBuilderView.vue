@@ -6,7 +6,10 @@ import { drawingNavigationKey, useDeferredToolLauncher, type DrawingEngine } fro
 import { canvasSourceFile, readDrawingSource } from '@/utils/drawingImage'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { pendingDesktopFileAction, takeDesktopFiles } from '@/composables/useDesktopFileDrop'
+import { asyncPanelText } from '@/i18n/asyncPanel'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
+import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
+import StudioPageSkeleton from '@/components/ui/StudioPageSkeleton.vue'
 import { loadPromptDrawingWorkspace, prefetchDrawingResources } from '@/router/routeFeatures'
 
 function useDrawingWorkspace() {
@@ -114,7 +117,21 @@ const { editorPanel, editorOpen, editorEntry, sourceImage, opener, closeEditor }
 
 <template>
   <div class="drawing-workspace">
-    <AsyncPanel class="drawing-workspace-panel" :loader="loadPromptDrawingWorkspace" cache-key="director:workspace" skeleton="director" :label="t('studio')" v-slot="{ component }"><component :is="component" /></AsyncPanel>
+    <AsyncPanel class="drawing-workspace-panel" :loader="loadPromptDrawingWorkspace" cache-key="director:workspace" skeleton="director" :label="t('studio')">
+      <template #default="{ component }"><component :is="component" /></template>
+      <template #feedback="{ failed, retried, retry, reload }">
+        <ArchiveStatePanel
+          v-if="failed"
+          class="drawing-workspace-failure"
+          kind="error"
+          :title="t('studio')"
+          :message="asyncPanelText(retried ? 'panelReload' : 'panelLoadFailed', { name: t('studio') })"
+        >
+          <button class="btn btn-primary" type="button" @click="retried ? reload() : retry()">{{ asyncPanelText(retried ? 'reloadApp' : 'retry') }}</button>
+        </ArchiveStatePanel>
+        <StudioPageSkeleton v-else variant="director" :label="asyncPanelText('panelOpening', { name: t('studio') })" />
+      </template>
+    </AsyncPanel>
     <component v-if="editorOpen && editorPanel" :is="editorPanel" :key="editorEntry" :source-image="sourceImage" :opener="opener" @closed="closeEditor" @source-consumed="sourceImage = null" />
   </div>
 </template>
@@ -122,7 +139,14 @@ const { editorPanel, editorOpen, editorEntry, sourceImage, opener, closeEditor }
 <style scoped>
 .drawing-workspace { min-width:0; }
 .drawing-workspace-panel {
+  display:grid;
   min-block-size:clamp(18rem,60dvh,48rem);
+}
+.drawing-workspace-failure {
+  justify-self:center;
+  width:min(100%, 40rem);
+  min-block-size:inherit;
+  margin:0 auto;
 }
 @media (min-width:1024px) {
   .drawing-workspace-panel {

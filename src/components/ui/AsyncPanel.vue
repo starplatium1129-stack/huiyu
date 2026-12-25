@@ -4,6 +4,7 @@ import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref, shallowRef
 import { loadAsyncPanel, peekAsyncPanel, type AsyncPanelLoader } from '@/utils/asyncPanelCache'
 import StudioOrbitSpinner from './StudioOrbitSpinner.vue'
 import StudioPageSkeleton from './StudioPageSkeleton.vue'
+import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 
 const props = defineProps<{
   loader: AsyncPanelLoader
@@ -71,10 +72,13 @@ onBeforeUnmount(() => { disposed = true })
     <slot v-else name="feedback" :failed="failed" :retried="retried" :retry="retry" :reload="reload">
       <div class="async-panel-feedback-shell" :class="{ 'is-deferred': !failed && !showFeedback }">
         <StudioPageSkeleton v-if="!failed && skeleton" :variant="skeleton" :label="t('panelOpening', { name: label })" />
+        <div v-else-if="failed" class="async-panel-feedback async-panel-failure">
+          <ArchiveStatePanel compact kind="error" heading-level="h3" :title="t(retried ? 'panelReload' : 'panelLoadFailed', { name: label })">
+            <button class="btn btn-primary" type="button" @click="retried ? reload() : retry()">{{ retried ? t('reloadApp') : t('retry') }}</button>
+          </ArchiveStatePanel>
+        </div>
         <div v-else class="async-panel-feedback">
-          <p v-if="failed" role="alert">{{ t(retried ? 'panelReload' : 'panelLoadFailed', { name: label }) }}</p>
-          <p v-else class="async-panel-loading" role="status"><span class="async-panel-spinner-slot" aria-hidden="true"><StudioOrbitSpinner v-if="showSpinner" /></span>{{ t('panelOpening', { name: label }) }}</p>
-          <button v-if="failed" class="btn btn-ghost btn-sm" type="button" @click="retried ? reload() : retry()">{{ retried ? t('reloadApp') : t('retry') }}</button>
+          <p class="async-panel-loading" role="status"><span class="async-panel-spinner-slot" aria-hidden="true"><StudioOrbitSpinner v-if="showSpinner" /></span>{{ t('panelOpening', { name: label }) }}</p>
         </div>
       </div>
     </slot>
@@ -90,6 +94,8 @@ onBeforeUnmount(() => { disposed = true })
 .async-panel-feedback { display:grid; align-content:center; justify-items:start; min-height:180px; gap:var(--s-3); padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-surface); color:var(--text-primary); }
 .async-panel-feedback p { margin:0; line-height:var(--lh-body); }
 .async-panel-loading { display:flex; align-items:center; gap:var(--s-3); }
+.async-panel-failure { justify-items:center; padding:var(--s-4); border:0; background:transparent; }
+.async-panel-failure :deep(.archive-state-panel) { width:min(100%, 40rem); margin:0; }
 .async-panel-spinner-slot { display:block; flex:none; inline-size:40px; block-size:40px; }
 @media (forced-colors:active) { .async-panel:focus-visible { outline:2px solid Highlight; outline-offset:2px; box-shadow:none; } }
 </style>

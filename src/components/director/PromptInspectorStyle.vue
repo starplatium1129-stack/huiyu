@@ -113,6 +113,9 @@ function selectArtists(ids: string[]) {
 @media (hover:hover) and (pointer:fine) { .inspector-atmosphere-chip:hover { border-color:var(--border-strong); color:var(--text-primary); } }
 .inspector-artist-entry.is-pro,.inspector-artist-entry :deep(.async-panel-feedback) { min-height:var(--control-height); }
 .inspector-artist-entry :deep(.async-panel-feedback) { padding:var(--s-2); }
+.inspector-artist-entry :deep(.async-panel-failure) { min-height:0; padding:0; }
+.inspector-artist-entry :deep(.async-panel-failure .archive-state-panel) { min-height:0; margin:0; padding:var(--s-2); }
+.inspector-artist-entry :deep(.async-panel-failure .archive-state-mark) { display:none; }
 .inspector-artist-entry :deep(.studio-orbit-spinner) { width:24px; height:24px; }
 .inspector-artist-basic-trigger { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); width:100%; min-height:var(--control-height); padding:var(--s-2) 0; border:0; border-radius:var(--r-md); background:transparent; color:var(--text-primary); font:600 var(--fs-label)/var(--lh-label) var(--font-sans); cursor:pointer; }
 .inspector-artist-basic-title { display:inline-flex; align-items:center; gap:var(--s-2); }

@@ -285,6 +285,9 @@ const emit = defineEmits<{
 .provider-model-controls .model-select { flex:1; min-width:min(180px,100%); max-width:none; }
 /* This deferred panel becomes one model field; keep its loading frame at that field's size. */
 .model-select[aria-busy='true'] :deep(.async-panel-feedback) { min-height:var(--control-height); padding:var(--s-2) var(--s-3); border-radius:var(--r-md); font:500 var(--fs-body-sm)/var(--lh-label) var(--font-sans); }
+.model-select :deep(.async-panel-failure) { min-height:var(--control-height); padding:0; }
+.model-select :deep(.async-panel-failure .archive-state-panel) { min-height:0; margin:0; padding:var(--s-2) var(--s-3); }
+.model-select :deep(.async-panel-failure .archive-state-mark) { display:none; }
 .model-select[aria-busy='true'] :deep(.async-panel-loading) { width:100%; min-width:0; overflow:hidden; line-height:inherit; white-space:nowrap; }
 .model-select[aria-busy='true'] :deep(.studio-orbit-spinner) { flex:none; width:22px; height:22px; }
 @media (pointer:coarse) { .model-select[aria-busy='true'] :deep(.async-panel-feedback) { min-height:46px; } }

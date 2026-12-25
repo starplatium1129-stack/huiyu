@@ -103,6 +103,7 @@ watch([owner, () => portraitCloudIdentity(props.characterId), retryVersion], asy
 .particle-theatre { height:100%; background:var(--bg-base); }
 .particle-module-panel { height:100%; }
 .particle-module-panel :deep(.async-panel-feedback) { min-height:100%; align-content:center; justify-items:center; border:0; border-radius:0; background:var(--bg-base); text-align:center; }
+.particle-module-panel :deep(.async-panel-failure .archive-state-panel) { width:min(100%, 40rem); }
 .particle-theatre :deep(.semantic-particle-field) { @apply tw:w-full tw:h-full tw:min-h-0; }
 .particle-loading { inset:0; }
 .stage-original { height:100%; }

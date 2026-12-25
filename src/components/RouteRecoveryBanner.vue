@@ -1,22 +1,30 @@
 <template>
-  <section v-if="routeRecovery" class="route-recovery tw:sticky tw:top-0 tw:flex tw:gap-s-3 tw:m-s-4 tw:p-s-4 tw:rounded-lg tw:text-primary" role="alert" :aria-label="t(panelFailure ? 'panelRecovery' : 'pageRecovery')">
-    <ArchiveIcon name="warning" />
-    <div><h2>{{ panelFailure ? t('panelsUnavailable') : t('cantOpen', { page: targetTitle }) }}</h2><p>{{ t('draftRetained') }}</p>
-      <div class="route-recovery-actions tw:flex tw:flex-wrap tw:gap-s-2">
-        <button v-if="recoverInAtelier && !panelFailure" class="btn btn-primary" type="button" :aria-disabled="retrying || undefined" :aria-busy="retrying || undefined" @click="retryRoute">{{ t(retrying ? 'openingPage' : 'reopenPage', { page: targetTitle }) }}</button>
-        <button v-else-if="panelFailure" class="btn btn-primary" type="button" @click="reloadCurrent">{{ t('reloadCurrent') }}</button>
-        <a v-else class="btn btn-primary" :href="targetHref">{{ t('reopenPage', { page: targetTitle }) }}</a>
-        <button v-if="hasCurrentPage" class="btn btn-ghost" type="button" @click="continueCurrent">{{ t('stayCurrent') }}</button>
-        <RouterLink v-if="recoverInAtelier" class="btn btn-ghost" to="/">{{ t('backHome') }}</RouterLink>
-        <a v-else class="btn btn-ghost" :href="homeHref">{{ t('backHome') }}</a>
-      </div>
+  <div
+    v-if="routeRecovery"
+    class="route-recovery-host"
+    :class="hasCurrentPage ? 'is-overlay' : 'is-standalone'"
+    :aria-label="t(panelFailure ? 'panelRecovery' : 'pageRecovery')"
+  >
+    <ArchiveStatePanel
+      class="route-recovery"
+      kind="error"
+      heading-level="h2"
+      :title="panelFailure ? t('panelsUnavailable') : t('cantOpen', { page: targetTitle })"
+      :message="t('draftRetained')"
+    >
+      <button v-if="recoverInAtelier && !panelFailure" class="btn btn-primary" type="button" :aria-disabled="retrying || undefined" :aria-busy="retrying || undefined" @click="retryRoute">{{ t(retrying ? 'openingPage' : 'reopenPage', { page: targetTitle }) }}</button>
+      <button v-else-if="panelFailure" class="btn btn-primary" type="button" @click="reloadCurrent">{{ t('reloadCurrent') }}</button>
+      <a v-else class="btn btn-primary" :href="targetHref">{{ t('reopenPage', { page: targetTitle }) }}</a>
+      <button v-if="hasCurrentPage" class="btn btn-ghost" type="button" @click="continueCurrent">{{ t('stayCurrent') }}</button>
+      <RouterLink v-if="recoverInAtelier" class="btn btn-ghost" to="/">{{ t('backHome') }}</RouterLink>
+      <a v-else class="btn btn-ghost" :href="homeHref">{{ t('backHome') }}</a>
       <details v-if="retryFailed" class="route-recovery-details">
         <summary>{{ t('notOpened') }}</summary>
         <p>{{ t('reloadAssets') }}</p>
         <a class="btn btn-ghost" :href="targetHref">{{ t('reloadPage', { page: targetTitle }) }}</a>
       </details>
-    </div>
-  </section>
+    </ArchiveStatePanel>
+  </div>
 </template>
 <script setup lang="ts">
 import { shellText as t } from '@/i18n/shell'
@@ -25,7 +33,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { routeRecovery } from '@/router/navigationRequests'
 import { getDesktopWindowRole } from '@/platform/desktop/runtime'
-import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import ArchiveStatePanel from '@/components/visual/ArchiveStatePanel.vue'
 const router = useRouter()
 const recoverInAtelier = getDesktopWindowRole() === 'atelier'
 const hasCurrentPage = computed(() => router.currentRoute.value.matched.length > 0)
@@ -60,11 +68,32 @@ function continueCurrent() {
 </script>
 <style scoped>
 @reference "../assets/css/tailwind.css";
-.route-recovery { z-index: var(--z-overlay); border: 1px solid var(--border-strong); background: var(--bg-surface); }
-.route-recovery > .archive-icon { @apply tw:shrink-0 tw:text-warning-text; }
-.route-recovery > div { @apply tw:min-w-0; }
-.route-recovery h2 { @apply tw:m-0 tw:text-body tw:leading-body; }
-.route-recovery p { margin: var(--s-2) 0; @apply tw:text-secondary tw:text-label tw:leading-body; }
-.route-recovery-details { margin-top:var(--s-2); color:var(--text-secondary); font-size:var(--fs-label); }
-.route-recovery-details summary { cursor:pointer; }
+.route-recovery-host {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: var(--s-4);
+  z-index: var(--z-overlay);
+}
+.route-recovery-host.is-standalone,
+.route-recovery-host.is-overlay {
+  position: fixed;
+  inset: var(--desktop-chrome-height, 0px) 0 0;
+}
+.route-recovery-host.is-standalone { background: var(--bg-base); }
+.route-recovery-host.is-overlay { background: color-mix(in srgb, var(--bg-base) 78%, transparent); }
+.route-recovery { width: min(100%, 40rem); margin: 0; }
+.route-recovery-details {
+  flex-basis: 100%;
+  margin-top: var(--s-2);
+  color: var(--text-secondary);
+  font-size: var(--fs-label);
+  text-align: center;
+}
+.route-recovery-details summary { cursor: pointer; }
+.route-recovery-details p { margin: var(--s-2) 0; }
+@media (forced-colors: active) {
+  .route-recovery-host.is-standalone,
+  .route-recovery-host.is-overlay { background: Canvas; }
+}
 </style>
