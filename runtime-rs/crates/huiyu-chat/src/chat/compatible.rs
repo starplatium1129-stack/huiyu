@@ -82,7 +82,7 @@ pub async fn prepare(
     let destination = target(&api, &api.pathname)?;
     let japanese_voice = input.japanese_voice;
     if japanese_voice {
-        super::stream::japanese_voice::prompt(&mut input.messages);
+        super::stream::japanese_voice::prompt(&mut input.messages, input.irodori_expressive);
     }
     let session_id = std::mem::take(&mut input.session_id);
     let payload_value = payload(input, &api);

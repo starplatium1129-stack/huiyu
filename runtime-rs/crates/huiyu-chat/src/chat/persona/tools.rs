@@ -84,12 +84,12 @@ static CHANNEL_VOICE_TOOL: LazyLock<Value> = LazyLock::new(|| {
                     },
                     "emotion": {
                         "type": "string",
-                        "enum": ["neutral", "gentle", "happy", "shy", "serious", "sad"],
-                        "description": "按这句台词的情境选语气。日常问候、闲聊、聊近况用 neutral；gentle 用于安抚或轻声关心；shy 只用于明确要求害羞或当前情境里确实难为情时。缺省 neutral。"
+                        "enum": ["neutral", "gentle", "happy", "shy", "serious", "sad", "jealous", "tearful", "angry"],
+                        "description": "按角色此刻的真实情绪自主选择语气：日常闲聊用 neutral；安抚关心用 gentle；开心俏皮用 happy；难为情用 shy；严肃用 serious；低落用 sad；吃醋赌气用 jealous；委屈哽咽带哭腔用 tearful；生气发火用 angry。缺省 neutral。"
                     },
                     "referenceEmotion": {
                         "type": "string",
-                        "enum": ["neutral", "gentle", "happy", "shy", "serious", "sad"],
+                        "enum": ["neutral", "gentle", "happy", "shy", "serious", "sad", "jealous", "tearful", "angry"],
                         "description": "可选的参考声线情绪。一般省略，随 emotion 使用对应录音。neutral 始终用基础录音。"
                     },
                     "consistency": {

@@ -7,6 +7,9 @@ const messages = {
   emotionShy: '害羞',
   emotionSad: '难过',
   emotionSerious: '认真',
+  emotionJealous: '吃醋',
+  emotionTearful: '哭腔',
+  emotionAngry: '生气',
 
   // createBackend
   nativeFallback: '原生 Live2D 桥不可用，已回退到浏览器渲染',

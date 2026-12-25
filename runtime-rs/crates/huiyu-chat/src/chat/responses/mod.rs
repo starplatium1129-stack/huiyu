@@ -88,7 +88,7 @@ pub async fn prepare(
 
     let japanese_voice = input.japanese_voice;
     if japanese_voice {
-        super::stream::japanese_voice::prompt(&mut input.messages);
+        super::stream::japanese_voice::prompt(&mut input.messages, input.irodori_expressive);
     }
     let body = request_body::encode(request::payload(input, &model), admission, cancel).await?;
     let target = Url::parse(RESPONSES_URL).map_err(|_| Error::invalid("Responses 地址无效"))?;

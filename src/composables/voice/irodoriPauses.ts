@@ -1,9 +1,9 @@
 /** Pause targets include the silence already present on both sides of a cut. */
 export function irodoriPauseMs(text: string): number {
-  if (/(?:…|\.{3})[。！？!?]*$/u.test(text)) return 750
-  if (/[！？!?]$/u.test(text)) return 430
-  if (/[。；;.]$/u.test(text)) return 480
-  if (/[、，,]$/u.test(text)) return 200
+  if (/(?:…|\.{3})[。！？!?♡♥♪♫☆★～〜/wW\s]*$/u.test(text)) return 750
+  if (/[！？!?][♡♥♪♫☆★～〜/wW\s]*$/u.test(text)) return 430
+  if (/[。；;.][♡♥♪♫☆★～〜/wW\s]*$/u.test(text)) return 480
+  if (/[、，,][♡♥♪♫☆★～〜/wW\s]*$/u.test(text)) return 200
   return 0 // Never add a pause at an arbitrary length limit.
 }
 

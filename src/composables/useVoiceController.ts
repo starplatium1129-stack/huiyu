@@ -6,6 +6,7 @@ import { runtimeResourceIdentity } from '../platform/runtimeUrl.ts'
 import { desktopRuntimeIdentity, onDesktopRuntime } from '../platform/desktop/connection.ts'
 import { cancelSpeculative } from '../api/speculativeApi.ts'
 import { irodoriPauseMs } from './voice/irodoriPauses.ts'
+import { inferIrodoriCueEmotion } from '../utils/irodoriExpression.ts'
 import type { createVoicePlaybackEngine, SynthesizedClip, VoiceMessageSource } from './voice/voicePlaybackEngine.ts'
 
 export type { VoiceAvailability } from './useVoicePreparation.ts'
@@ -441,7 +442,7 @@ export function createVoiceController(options: {
     const signal = controller.signal
     // Resolve dialogue text and emotion synchronously in arrival order so turn
     // emotion locking stays strictly deterministic while translations run concurrently.
-    const resolved = resolveSentenceEmotion(sentence, meta)
+    const resolved = resolveSentenceEmotion(sentence, meta, delivery.engineId === IRODORI_ENGINE)
     if (!resolved) return
     if (turnMetrics && turnMetrics.mid === meta.mid && turnMetrics.firstSentenceAt === null) {
       turnMetrics.firstSentenceAt = performance.now()
@@ -467,13 +468,18 @@ export function createVoiceController(options: {
       })
   }
 
-  function resolveSentenceEmotion(sourceText: string, meta: VoiceTurn): { cleaned: string; emotion: string; lockedReference: string } | null {
+  function resolveSentenceEmotion(
+    sourceText: string,
+    meta: VoiceTurn,
+    preserveIrodoriCues = false,
+  ): { cleaned: string; emotion: string; lockedReference: string } | null {
     if (!streamTools) return null
-    const dialogue = streamTools.extractSpokenDialogue(sourceText)
+    const dialogue = streamTools.extractSpokenDialogue(sourceText, { preserveIrodoriCues })
     const cleaned = dialogue.text.replace(/[「」『』"""']/g, '').trim()
     if (!cleaned) return null
+    const cueEmotion = preserveIrodoriCues ? inferIrodoriCueEmotion(cleaned) : null
     const directionText = dialogue.directions.join(' ')
-    const directionEmotion = directionText ? streamTools.inferEmotion(directionText, meta.character) : 'neutral'
+    const directionEmotion = cueEmotion || (directionText ? streamTools.inferEmotion(directionText, meta.character) : 'neutral')
     const hasExplicitDirection = directionEmotion !== 'neutral'
     let emotion: string
     if (hasExplicitDirection) {

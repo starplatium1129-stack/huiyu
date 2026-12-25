@@ -8,7 +8,9 @@ use std::{
 };
 use unicode_normalization::UnicodeNormalization;
 
-pub const EMOTIONS: &[&str] = &["neutral", "gentle", "happy", "shy", "serious", "sad"];
+pub const EMOTIONS: &[&str] = &[
+    "neutral", "gentle", "happy", "shy", "serious", "sad", "jealous", "tearful", "angry",
+];
 static JAPANESE_REPLACEMENTS: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"绫地宁宁|綾地寧々|綾地寧寧|四季夏目|四季ナツメ|\.\.\.").unwrap());
 pub struct Validated {
@@ -123,7 +125,7 @@ pub fn validate(input: &Value, settings: &Arc<Settings>, admission: huiyu_core::
             let profile = settings.irodori_profiles.get(voice).filter(|p| p.irodori_configured())
                 .ok_or_else(|| ApiError::new(409, "VOICE_UNCONFIGURED", "请在语音配置中为该角色明确采用本机日语参考 WAV"))?
                 .clone();
-            let text = normalize(raw, &language);
+            let text = normalize_irodori(raw);
             if text.is_empty() {
                 return Err(ApiError::new(400, "VOICE_INVALID", "台词规范化后为空"));
             }
@@ -174,7 +176,15 @@ pub fn validate(input: &Value, settings: &Arc<Settings>, admission: huiyu_core::
         &emotion
     };
     let selected = if language == "ja" {
-        profile.references.get(reference_key)
+        profile.references.get(reference_key).or_else(|| {
+            let fallback = match reference_key.as_str() {
+                "jealous" => "shy",
+                "tearful" => "sad",
+                "angry" => "serious",
+                _ => return None,
+            };
+            profile.references.get(fallback)
+        })
     } else {
         None
     };
@@ -233,13 +243,23 @@ pub fn validate(input: &Value, settings: &Arc<Settings>, admission: huiyu_core::
     })
 }
 
+/// Preserve Irodori's Japanese expressive punctuation (`（）`, `～`, `！？`, `♡`,
+/// `♪`, `☆`, `///`, `ww`, kaomoji) without NFKC flattening fullwidth symbols.
+pub fn normalize_irodori(raw: &str) -> String {
+    normalize_chars(raw.chars(), "ja")
+}
+
 pub fn normalize(raw: &str, language: &str) -> String {
+    normalize_chars(raw.nfkc(), language)
+}
+
+fn normalize_chars<I: Iterator<Item = char>>(chars: I, language: &str) -> String {
     let mut text = String::new();
     let mut space = false;
     // U+30FB is a silent emphasis separator that the Windows Japanese tokenizer
     // cannot log through its GBK console. Remove this workaround only after the
     // installed engine logs/tokenizes it successfully with UTF-8 end to end.
-    for ch in raw.nfkc() {
+    for ch in chars {
         if matches!(ch, '\0'..='\u{8}' | '\u{b}' | '\u{c}' | '\u{e}'..='\u{1f}' | '\u{7f}' | '\u{200b}'..='\u{200d}' | '\u{feff}' | '\u{30fb}')
         {
             continue;

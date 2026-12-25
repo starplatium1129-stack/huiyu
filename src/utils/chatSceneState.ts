@@ -1,3 +1,4 @@
+import type { ChatEmotion } from './emotionRuntime.ts'
 import { isRecord } from './dataRecords.ts'
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
 import { CHAT_SCENE_STATE_KEY } from './storageKeys.ts'
@@ -13,7 +14,7 @@ export type ChatSceneStateStore = Record<string, ChatSceneState>
 
 interface ExtractedStatusUpdate {
   affectionDelta?: number
-  mood?: 'neutral' | 'happy' | 'gentle' | 'shy' | 'serious' | 'sad'
+  mood?: ChatEmotion
   location?: string
   outfit?: string
 }
@@ -112,6 +113,9 @@ export function saveChatSceneStates(store: ChatSceneStateStore): boolean {
 function mapMoodLabel(raw: string): ExtractedStatusUpdate['mood'] {
   const value = raw.trim().toLowerCase()
   if (!value) return undefined
+  if (/哭腔|哽咽|抽泣|泣|涙声|tearful|crying|sob/.test(value)) return 'tearful'
+  if (/生气|发火|愤怒|怒|angry|mad|furious/.test(value)) return 'angry'
+  if (/吃醋|嫉妒|赌气|拗ね|むすっ|jealous|pout/.test(value)) return 'jealous'
   if (/害羞|羞|脸红|羞赧|shy|blush/.test(value)) return 'shy'
   if (/开心|高兴|快乐|兴奋|愉悦|笑|happy|joy/.test(value)) return 'happy'
   if (/温柔|安心|柔和|体贴|暖|gentle|warm/.test(value)) return 'gentle'

@@ -1,5 +1,6 @@
 import type { ChatEmotion } from './emotionRuntime'
 import { stripChatMarkupForSpeech } from './chatMessageFormat'
+import { inferIrodoriCueEmotion, isAllowedIrodoriParenContent } from './irodoriExpression'
 import { createStreamLineReader } from './streamLines'
 import { tUtilsDrawing } from '../i18n/utilsDrawing.ts'
 
@@ -25,6 +26,9 @@ const MOOD_TAG_EMOTIONS: readonly ChatEmotion[] = [
   'sad',
   'serious',
   'gentle',
+  'jealous',
+  'tearful',
+  'angry',
 ]
 
 interface MoodTagExtract {
@@ -153,40 +157,59 @@ function parseChatStreamEvent(value: unknown): ChatStreamEvent | null {
 const EMOTION_NEGATION = '(?:不|没|别|没有|并不|不会|不用|不必|无需|不要|从不|毫不)(?:太|再|那么|这么|有点|有些|觉得|感到|是|算){0,2}' // i18n-ignore: Chinese emotion negation regex
 const NEGATED_SHY = new RegExp(`${EMOTION_NEGATION}(?:害羞|羞涩|羞怯|羞赧|脸红|红着脸|红了脸|羞红|面红耳赤)`, 'g')
 const NEGATED_HAPPY = new RegExp(`${EMOTION_NEGATION}(?:开心|高兴|快乐|兴奋|雀跃|大笑|笑起来|笑出声|笑我|笑)`, 'g')
-const NEGATED_SAD = new RegExp(`${EMOTION_NEGATION}(?:难过|伤心|寂寞|失落|委屈|哭|对不起|抱歉)`, 'g')
+const NEGATED_SAD = new RegExp(`${EMOTION_NEGATION}(?:难过|伤心|寂寞|失落|委屈|哭|哭腔|哽咽|对不起|抱歉)`, 'g')
 const NEGATED_SERIOUS = new RegExp(`${EMOTION_NEGATION}(?:认真|严肃|紧张|危险|警惕)`, 'g')
+const NEGATED_ANGRY = new RegExp(`${EMOTION_NEGATION}(?:生气|发火|气死|愤怒|讨厌|怪你)`, 'g')
+const NEGATED_JEALOUS = new RegExp(`${EMOTION_NEGATION}(?:吃醋|嫉妒|介意|赌气|酸)`, 'g')
 
 export function inferEmotion(text: string, character = ''): string {
   // Strip negated cues and keep single-word triggers conservative so ordinary
   // clauses do not abruptly switch to an extreme reference clip mid-reply.
-  const shyText = text.replace(NEGATED_SHY, '')
-  if (/害羞|羞涩|羞怯|羞赧|脸红|红着脸|红了脸|羞红|面红耳赤/.test(shyText)) return 'shy'
-  const happyText = text.replace(NEGATED_HAPPY, '')
-  if (/开心|高兴|太好了|哈哈|嘻嘻|大笑|笑起来|笑出声|欢呼|挥手|雀跃/.test(happyText)) return 'happy'
+  const cueEmotion = inferIrodoriCueEmotion(text)
+  if (cueEmotion === 'tearful' || cueEmotion === 'angry' || cueEmotion === 'jealous') return cueEmotion
   const sadText = text.replace(NEGATED_SAD, '')
+  if (/哭腔|哽咽|抽泣|泣きそう|涙声|眼泪汪汪|快哭了|别丢下我/.test(sadText)) return 'tearful'
+  const angryText = text.replace(NEGATED_ANGRY, '')
+  if (/生气|发火|气死了|太过分|愤怒|怒り|ぷんすか|住手啊|烦死了/.test(angryText)) return 'angry'
+  const jealousText = text.replace(NEGATED_JEALOUS, '')
+  if (/吃醋|嫉妒|赌气|不理你|别的女生|别看别人|酸溜溜|むすっ|拗ね|やきもち/.test(jealousText)) return 'jealous'
+  const shyText = text.replace(NEGATED_SHY, '')
+  if (/害羞|羞涩|羞怯|羞赧|脸红|红着脸|红了脸|羞红|面红耳赤/.test(shyText) || cueEmotion === 'shy') return 'shy'
+  const happyText = text.replace(NEGATED_HAPPY, '')
+  if (/开心|高兴|太好了|哈哈|嘻嘻|大笑|笑起来|笑出声|欢呼|挥手|雀跃/.test(happyText) || cueEmotion === 'happy') return 'happy'
   if (/难过|伤心|寂寞|失落|委屈|眼泪|哭了|叹气|对不起|很抱歉|真抱歉|实在抱歉/.test(sadText)) return 'sad'
   const seriousText = text.replace(NEGATED_SERIOUS, '')
   if (/认真|严肃|必须|危险|别逞强|皱眉|警惕|住手|绝对不行/.test(seriousText)) return 'serious'
   if (/温柔|谢谢|陪着|安心|辛苦|休息|没关系|微笑|轻轻|安抚|小心点|路上小心|注意身体|放心|抱抱/.test(text)) return 'gentle'
   if (character === 'natsume' && /真是的|算了|我在|放心/.test(text)) return 'gentle'
+  if (cueEmotion) return cueEmotion
   return 'neutral'
 }
 
 /**
  * Roleplay models often prefix dialogue with directions such as
  * `（稍微有点慌乱）`. Keep those directions in the text transcript, but never
- * submit them to translation or TTS. They still feed the emotion classifier.
+ * submit them to translation or TTS unless `preserveIrodoriCues` is enabled for
+ * Irodori-TTS's allowlisted paralinguistic cues and kaomoji.
  */
-export function extractSpokenDialogue(value: unknown): RoleplaySpeech {
+export function extractSpokenDialogue(
+  value: unknown,
+  options?: { preserveIrodoriCues?: boolean },
+): RoleplaySpeech {
   const directions: string[] = []
   const cleaned = stripChatMarkupForSpeech(String(value || ''))
+  const preserveIrodoriCues = options?.preserveIrodoriCues === true
   const text = cleaned.replace(
     /（([^（）]{1,240})）|\(([^()]{1,240})\)|【([^【】\n]{1,120})】|\[([^\[\]\n]{1,120})\]|(?:\*|＊)([^*＊\n]{1,200})(?:\*|＊)/g,
-    (_all, roundCn, round, squareCn, square, stars) => {
+    (all, roundCn, round, squareCn, square, stars) => {
       const direction = String(roundCn || round || squareCn || square || stars || '')
         .replace(/\s+/g, ' ')
         .trim()
       if (direction) directions.push(direction)
+      const parenInner = roundCn ?? round
+      if (preserveIrodoriCues && typeof parenInner === 'string' && isAllowedIrodoriParenContent(parenInner)) {
+        return all
+      }
       return ' '
     },
   ).replace(/\s+/g, ' ').trim()
@@ -315,7 +338,7 @@ export class SentenceBuffer {
     const accept = (part: string) => {
       // Repeated punctuation can arrive in a later token, after we already
       // dispatched the sentence. Do not attach it to the next utterance.
-      if (irodori && this.emitted && !this.short && /^[。！？!?…]+$/u.test(part.trim())) return
+      if (irodori && this.emitted && !this.short && /^[。！？!?…♡♥♪♫☆★～〜/]+$/u.test(part.trim())) return
       if (!part.trim()) {
         if (this.short && part) this.short = this.short.trimEnd() + ' '
         return
@@ -349,8 +372,16 @@ export class SentenceBuffer {
         if ((ch === '）' || ch === ')') && parenDepth > 0) { parenDepth--; continue }
         if (parenDepth > 0) continue
         if (/[。！？!?；;\n]/.test(ch)) {
-          if (!collect || ch === '\n') { hard = i + 1; break }
-          sentenceEnd = i + 1
+          let nextEnd = i + 1
+          if (ch !== '\n') {
+            while (nextEnd < limit && /[。！？!?…♪♫♡♥☆★～〜/wW]/.test(this.buffer[nextEnd])) {
+              nextEnd++
+            }
+          }
+          if (!collect || ch === '\n') { hard = nextEnd; break }
+          sentenceEnd = nextEnd
+          i = nextEnd - 1
+          continue
         }
         if (i - start + 1 >= cap * 0.75 && /[，、,\s]/.test(ch)) soft = i + 1
       }

@@ -244,11 +244,19 @@ impl ChatService {
         allow_local_only: bool,
         cancel: CancellationToken,
     ) -> crate::error::Result<String> {
+        let irodori_expressive = app
+            .voice
+            .as_ref()
+            .is_some_and(|voice| voice.engine_id() == "irodori-tts");
         let work = async {
             let messages = vec![
                 json!({
                     "role": "system",
-                    "content": ZH_JA_TRANSLATE_PROMPT,
+                    "content": if irodori_expressive {
+                        ZH_JA_TRANSLATE_IRODORI_PROMPT
+                    } else {
+                        ZH_JA_TRANSLATE_PROMPT
+                    },
                 }),
                 json!({
                     "role": "user",
@@ -348,6 +356,14 @@ const ZH_JA_TRANSLATE_PROMPT: &str = concat!(
     "1. 只输出最终日语译文，不要加任何解释、注释、罗马音、括号说明、引号或前后缀。\n",
     "2. 保留原句的语气、人称、情绪和停顿，适合直接朗读。\n",
     "3. 如果原文有多行，保持对应分行。"
+);
+
+const ZH_JA_TRANSLATE_IRODORI_PROMPT: &str = concat!(
+    "你是二次元角色 Irodori 日语配音译者。请把用户提供的中文台词翻译成自然、口语化的日语配音稿，并按原句真实情绪自主配好 Irodori 语气演出标记。\n",
+    "要求：\n",
+    "1. 只输出最终日语配音稿，不要加解释、注释、罗马音、长篇动作括号或引号。\n",
+    "2. 平淡陈述句保持自然口语不硬加标记；情绪明显时按需点缀短情绪括号（仅限（小声）（哭）（怒）（吃醋）（害羞）（笑））及语气符号（♡、～、……、♪、！？、☆、///、句尾 ww），害羞慌乱可适当结巴，贴近感可自然保留呼吸词或拟声词。\n",
+    "3. 保留原句的人称、停顿与情绪转折；如果原文有多行，保持对应分行。"
 );
 
 pub(crate) fn strip_reasoning_tags(raw: &str) -> String {

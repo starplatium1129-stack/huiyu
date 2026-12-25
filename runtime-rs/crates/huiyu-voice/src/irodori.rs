@@ -604,6 +604,9 @@ impl Line {
             Some("shy") => "少し恥ずかしそうに話す。",
             Some("serious") => "真剣で落ち着いた口調で話す。",
             Some("sad") => "静かに悲しそうな口調で話す。",
+            Some("jealous") => "少し拗ねてやきもちを焼いた口調で話す。",
+            Some("tearful") => "涙声で震えるように話す。",
+            Some("angry") => "怒って強い口調で話す。",
             _ => "",
         };
         let text = p["text"]

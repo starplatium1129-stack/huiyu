@@ -190,6 +190,10 @@ async fn chat(
         } else {
             None
         };
+        let irodori_expressive = app
+            .voice
+            .as_ref()
+            .is_some_and(|voice| voice.engine_id() == "irodori-tts");
         let japanese_voice = direct && muse_character.is_none()
             && body["japaneseVoice"] == true
             && app.voice.as_ref().is_some_and(|voice| voice.speech_requires_japanese());
@@ -233,6 +237,7 @@ async fn chat(
                     .as_f64()
                     .filter(|s| s.is_finite() && (0.75..=1.35).contains(s))
                     .unwrap_or(1.0),
+                irodori_expressive,
                 session_id: session_id.clone(),
                 account_id: chatgpt_client_id.clone(),
             })
@@ -250,6 +255,7 @@ async fn chat(
         };
         let mut input = request_body::validate(body, persona, imported, direct, &admission, &scope).await?;
         input.japanese_voice = japanese_voice;
+        input.irodori_expressive = japanese_voice && irodori_expressive;
         if strata_provider {
             let conn = chat
                 .strata

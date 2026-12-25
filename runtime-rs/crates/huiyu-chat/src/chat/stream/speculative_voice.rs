@@ -12,12 +12,14 @@ use tokio_util::sync::CancellationToken;
 
 const FIRST_THRESHOLD_UTF16: usize = 4;
 const MAX_SENTENCE_UTF16: usize = 56;
-const MOOD_EMOTIONS: &[&str] = &["neutral", "shy", "happy", "sad", "serious", "gentle"];
+const MOOD_EMOTIONS: &[&str] = &[
+    "neutral", "shy", "happy", "sad", "serious", "gentle", "jealous", "tearful", "angry",
+];
 
 static MOOD_TAG_RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)\[mood\s*[:=]\s*([a-z]+)\s*\]").unwrap());
 static DIRECTION_RE: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"（[^（）]{1,240}）|\([^()]{1,240}\)|【[^【】\n]{1,120}】|\[[^\[\]\n]{1,120}\]|(?:\*|＊)[^*＊\n]{1,200}(?:\*|＊)")
+    Regex::new(r"（([^（）]{1,240})）|\(([^()]{1,240})\)|【[^【】\n]{1,120}】|\[[^\[\]\n]{1,120}\]|(?:\*|＊)[^*＊\n]{1,200}(?:\*|＊)")
         .unwrap()
 });
 
@@ -50,6 +52,7 @@ pub struct SpeculativeVoiceHook {
     pub reference_emotion: String,
     pub consistency: String,
     pub speed: f64,
+    pub irodori_expressive: bool,
     pub session_id: Option<String>,
     pub account_id: Option<String>,
 }
@@ -92,7 +95,13 @@ impl FirstSentenceSpeculator {
         if self.fired || self.aborted || self.cancel.is_cancelled() {
             return;
         }
-        let cleaned = clean_spoken_dialogue(chunk);
+        let cleaned = clean_spoken_dialogue_for_engine(chunk, self.hook.irodori_expressive);
+        if self.hook.irodori_expressive
+            && self.explicit_emotion.is_none()
+            && let Some(cue_emotion) = super::irodori_cues::infer_irodori_cue_emotion(&cleaned)
+        {
+            self.explicit_emotion = Some(cue_emotion.to_owned());
+        }
         let len = cleaned.encode_utf16().count();
         if (FIRST_THRESHOLD_UTF16..=MAX_SENTENCE_UTF16).contains(&len) {
             self.dispatch(cleaned, "ja");
@@ -112,7 +121,7 @@ impl FirstSentenceSpeculator {
             if let Some(m) = mood {
                 self.explicit_emotion = Some(m);
             }
-            let cleaned = clean_spoken_dialogue(&sentence);
+            let cleaned = clean_spoken_dialogue_for_engine(&sentence, self.hook.irodori_expressive);
             if !cleaned.is_empty() {
                 let lang = self.hook.language.clone();
                 self.dispatch(cleaned, &lang);
@@ -167,6 +176,7 @@ impl FirstSentenceSpeculator {
             &mut self.in_code_fence,
             &mut self.in_xml_block,
             &mut self.fired,
+            self.hook.irodori_expressive,
         )
     }
 }
@@ -176,6 +186,7 @@ fn extract_first_sentence(
     in_code_fence: &mut bool,
     in_xml_block: &mut bool,
     fired: &mut bool,
+    irodori_expressive: bool,
 ) -> Option<(String, Option<String>)> {
     let lower = buffer.to_ascii_lowercase();
     if lower.contains("```") || lower.contains("~~~") {
@@ -245,7 +256,7 @@ fn extract_first_sentence(
         if matches!(ch, '。' | '！' | '？' | '!' | '?' | '；' | ';' | '\n') {
             let end = byte_idx + ch.len_utf8();
             let candidate = stripped[start..end].trim();
-            let cleaned = clean_spoken_dialogue(candidate);
+            let cleaned = clean_spoken_dialogue_for_engine(candidate, irodori_expressive);
             if cleaned.is_empty() {
                 start = end;
                 utf16_count = 0;
@@ -260,8 +271,17 @@ fn extract_first_sentence(
     None
 }
 
-pub(super) fn clean_spoken_dialogue(raw: &str) -> String {
-    let without_dirs = DIRECTION_RE.replace_all(raw, " ");
+pub(super) fn clean_spoken_dialogue_for_engine(raw: &str, preserve_irodori_cues: bool) -> String {
+    let without_dirs = DIRECTION_RE.replace_all(raw, |caps: &regex::Captures<'_>| {
+        if preserve_irodori_cues {
+            if let Some(inner) = caps.get(1).or_else(|| caps.get(2))
+                && super::irodori_cues::is_allowed_irodori_paren_content(inner.as_str())
+            {
+                return caps[0].to_owned();
+            }
+        }
+        " ".to_owned()
+    });
     let mut cleaned = String::with_capacity(without_dirs.len());
     let mut prev_space = false;
     for ch in without_dirs.chars() {

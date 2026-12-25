@@ -54,9 +54,16 @@ function releaseObjectUrl() {
   resolvedUrl.value = ''
 }
 
+const SPRITE_EMOTION_FALLBACK: Partial<Record<string, CardSpriteEmotion>> = {
+  jealous: 'shy',
+  tearful: 'sad',
+  angry: 'serious',
+}
+
 const activeSprite = computed(() => {
   const sprites = record.value.sprites
-  return sprites[emotion.value as CardSpriteEmotion] || sprites.neutral || null
+  const fallback = SPRITE_EMOTION_FALLBACK[emotion.value]
+  return sprites[emotion.value as CardSpriteEmotion] || (fallback ? sprites[fallback] : null) || sprites.neutral || null
 })
 
 async function resolveSprite() {

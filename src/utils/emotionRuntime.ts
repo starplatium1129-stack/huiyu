@@ -85,7 +85,16 @@ const NATSUME_SOULLINK_MOTION_STYLE: MotionStyleOptions = {
   speechAccentGain: 0.2,
 }
 
-export type ChatEmotion = 'neutral' | 'shy' | 'happy' | 'sad' | 'serious' | 'gentle'
+export type ChatEmotion =
+  | 'neutral'
+  | 'shy'
+  | 'happy'
+  | 'sad'
+  | 'serious'
+  | 'gentle'
+  | 'jealous'
+  | 'tearful'
+  | 'angry'
 
 interface VADVector {
   valence: number
@@ -147,6 +156,9 @@ export const NENE_RUNTIME_CONFIG: EmotionRuntimeConfig = {
     sad:      { valence: -0.65, arousal: -0.25, dominance: -0.4 },
     serious:  { valence: -0.15, arousal: 0.35, dominance: 0.4 },
     gentle:   { valence: 0.35, arousal: -0.35, dominance: 0.1 },
+    jealous:  { valence: -0.32, arousal: 0.25, dominance: -0.15 },
+    tearful:  { valence: -0.82, arousal: 0.28, dominance: -0.58 },
+    angry:    { valence: -0.72, arousal: 0.72, dominance: 0.65 },
   },
   emotionParams: {
     // Authored nene.moc3 defaults: ParamCheek1 is eye highlight (default 1),
@@ -196,6 +208,37 @@ export const NENE_RUNTIME_CONFIG: EmotionRuntimeConfig = {
       ParamBrowRY: 0.18,
       ParamMouthForm: 0.45,
     },
+    jealous: {
+      ParamCheek: 0.65,
+      ParamBrowLY: -0.18,
+      ParamBrowRY: -0.18,
+      ParamBrowLAngle: -0.45,
+      ParamBrowRAngle: -0.45,
+      ParamBrowLForm: -0.35,
+      ParamBrowRForm: -0.35,
+      ParamMouthForm: -0.55,
+    },
+    tearful: {
+      ParamCheek: 0.45,
+      ParamCheek7: 1,
+      ParamBrowLY: -0.7,
+      ParamBrowRY: -0.7,
+      ParamBrowLAngle: 0.45,
+      ParamBrowRAngle: 0.45,
+      ParamBrowLForm: 0.85,
+      ParamBrowRForm: 0.85,
+      ParamMouthForm: -0.78,
+    },
+    angry: {
+      ParamCheek: 0.35,
+      ParamBrowLY: -0.35,
+      ParamBrowRY: -0.35,
+      ParamBrowLAngle: -0.75,
+      ParamBrowRAngle: -0.75,
+      ParamBrowLForm: -0.8,
+      ParamBrowRForm: -0.8,
+      ParamMouthForm: -0.65,
+    },
   },
   reactionParams: {
     ParamCheek8: 1,
@@ -217,6 +260,9 @@ export const NATSUME_RUNTIME_CONFIG: EmotionRuntimeConfig = {
     sad:      { valence: -0.65, arousal: -0.25, dominance: -0.4 },
     serious:  { valence: -0.15, arousal: 0.35, dominance: 0.4 },
     gentle:   { valence: 0.35, arousal: -0.35, dominance: 0.1 },
+    jealous:  { valence: -0.32, arousal: 0.25, dominance: -0.15 },
+    tearful:  { valence: -0.82, arousal: 0.28, dominance: -0.58 },
+    angry:    { valence: -0.72, arousal: 0.72, dominance: 0.65 },
   },
   emotionParams: {
     // Authored natsume.moc3 defaults for the face controls below.
@@ -250,6 +296,33 @@ export const NATSUME_RUNTIME_CONFIG: EmotionRuntimeConfig = {
       ParamBrowLY: 0.1,
       ParamBrowRY: 0.1,
       ParamCheek: 0.25,
+    },
+    jealous: {
+      ParamCheek: 0.5,
+      ParamBrowLY: -0.12,
+      ParamBrowRY: -0.12,
+      ParamBrowLAngle: -0.35,
+      ParamBrowRAngle: -0.35,
+      ParamBrowLForm: -0.25,
+      ParamBrowRForm: -0.25,
+    },
+    tearful: {
+      ParamCheek: 0.35,
+      ParamBrowLY: -0.45,
+      ParamBrowRY: -0.45,
+      ParamBrowLAngle: 0.3,
+      ParamBrowRAngle: 0.3,
+      ParamBrowLForm: 0.5,
+      ParamBrowRForm: 0.5,
+    },
+    angry: {
+      ParamCheek: 0.25,
+      ParamBrowLY: -0.25,
+      ParamBrowRY: -0.25,
+      ParamBrowLAngle: -0.55,
+      ParamBrowRAngle: -0.55,
+      ParamBrowLForm: -0.55,
+      ParamBrowRForm: -0.55,
     },
   },
   reactionParams: {

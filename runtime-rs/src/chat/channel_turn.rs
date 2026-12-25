@@ -159,6 +159,11 @@ impl ChatService {
                     prompt.system.push_str(
                         "当前声线使用日语。请在同一次调用里填好 japanese 和 text：japanese 是可直接朗读的完整日语，text 是意思和称呼一致的完整中文对照。这样语音可以马上开始合成。",
                     );
+                    if app.voice.as_ref().is_some_and(|voice| voice.engine_id() == "irodori-tts") {
+                        prompt.system.push_str(
+                            "当前使用 Irodori 语音：请按此刻真实心境自主选好 emotion（含 jealous 吃醋 / tearful 哭腔 / angry 生气），并在 japanese 里按需自然点缀短情绪括号（小声）（哭）（怒）（吃醋）（害羞）（笑）及符号 ♡ ～ …… ♪ ！？ ☆ /// ww、简短颜文字或呼吸词；日常平淡句保持自然不堆砌，text 仍保持干净中文对白。",
+                        );
+                    }
                 }
             } else if options.voice {
                 prompt.system.push_str(
@@ -196,6 +201,7 @@ impl ChatService {
                 channel_tools: true,
                 channel_voice,
                 japanese_voice: false,
+                irodori_expressive: false,
                 card_tools: false,
                 web_search: false,
                 reasoning: reasoning.into(),

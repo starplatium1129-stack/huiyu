@@ -6,6 +6,9 @@ export default {
   emotionShy: 'Shy',
   emotionSad: 'Sad',
   emotionSerious: 'Serious',
+  emotionJealous: 'Jealous',
+  emotionTearful: 'Tearful',
+  emotionAngry: 'Angry',
 
   nativeFallback: 'Native Live2D bridge unavailable; falling back to browser rendering',
 

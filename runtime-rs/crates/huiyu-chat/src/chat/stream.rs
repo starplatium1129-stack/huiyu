@@ -11,6 +11,8 @@ use axum::{
 use futures_util::StreamExt;
 mod lines;
 mod sse;
+pub(crate) mod irodori_cues;
+pub use irodori_cues::infer_irodori_cue_emotion;
 pub mod japanese_voice;
 pub mod speculative_voice;
 use japanese_voice::JapaneseVoice;

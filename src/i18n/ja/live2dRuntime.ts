@@ -6,6 +6,9 @@ export default {
   emotionShy: '照れ',
   emotionSad: 'かなしい',
   emotionSerious: '真剣',
+  emotionJealous: 'やきもち',
+  emotionTearful: '涙声',
+  emotionAngry: 'おこ',
 
   nativeFallback: 'ネイティブ Live2D ブリッジが利用できないため、ブラウザ描画にフォールバックしました',
 

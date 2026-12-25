@@ -192,7 +192,7 @@ impl Ollama {
         }
         *self.model.lock().unwrap() = selected.clone();
         let num_predict = if input.japanese_voice {
-            super::stream::japanese_voice::prompt(&mut input.messages);
+            super::stream::japanese_voice::prompt(&mut input.messages, input.irodori_expressive);
             (input.sampling.max_tokens.map(u64::from).unwrap_or(settings.num_predict) * 2).min(4096)
         } else {
             input.sampling.max_tokens.map(u64::from).unwrap_or(settings.num_predict).min(8192)

@@ -211,6 +211,8 @@ const voiceEmotions = computed(() => [
   { id: 'neutral', label: voiceStudioText('neutral') }, { id: 'gentle', label: voiceStudioText('gentle') },
   { id: 'happy', label: voiceStudioText('happy') }, { id: 'shy', label: voiceStudioText('shy') },
   { id: 'serious', label: voiceStudioText('serious') }, { id: 'sad', label: voiceStudioText('sad') },
+  { id: 'jealous', label: voiceStudioText('jealous') }, { id: 'tearful', label: voiceStudioText('tearful') },
+  { id: 'angry', label: voiceStudioText('angry') },
 ])
 
 const voicePlayText = computed(() => (voiceLang.value === 'ja' ? voiceScript.value : voiceCaption.value).trim())

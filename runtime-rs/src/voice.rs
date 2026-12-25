@@ -383,13 +383,18 @@ impl VoiceService {
             } else {
                 (raw, "zh", "input")
             };
+            let resolved_emotion = if settings.engine == config::Engine::IrodoriTts && emotion == "neutral" {
+                huiyu_chat::chat::stream::infer_irodori_cue_emotion(&spoken).unwrap_or(emotion)
+            } else {
+                emotion
+            };
             let value = payload::validate(
                 &json!({
                     "text": spoken,
                     "voice": voice,
                     "language": language,
-                    "emotion": emotion,
-                    "referenceEmotion": reference_emotion,
+                    "emotion": resolved_emotion,
+                    "referenceEmotion": if reference_emotion == "neutral" { resolved_emotion } else { reference_emotion },
                     "consistency": consistency,
                     "speed": options.speed,
                 }),

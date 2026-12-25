@@ -57,7 +57,11 @@ export function mapChatEmotionToIki(emotion: string): string | null {
       return 'shy'
     case 'sad':
     case 'melancholy':
+    case 'tearful':
       return 'sad'
+    case 'jealous':
+    case 'pout':
+      return 'pout'
     case 'serious':
     case 'angry':
       return 'angry'
