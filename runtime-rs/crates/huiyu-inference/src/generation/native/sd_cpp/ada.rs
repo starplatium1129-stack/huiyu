@@ -25,7 +25,7 @@ fn eligible(
             WeightPlacement::MossStaged
             | WeightPlacement::MossResident
             | WeightPlacement::MossCompact => true,
-            WeightPlacement::Disk => h3_video,
+            WeightPlacement::Disk => h3_video || prepacked,
         }
 }
 
@@ -224,4 +224,52 @@ pub(super) fn verified_runner(
     }
     let bundled = bundled_asset(LIBRARY, DIGEST.trim(), cancel)?;
     stage_from_bundled(cache, stock_dir, bundled.path(), &candidate, cancel)
+}
+
+/// Verified SM80+ CUDA runtime for ESRGAN upscaling, unlocking `sd.conv2d_f16.cuda.v1`
+/// (fused 5-conv ResidualDenseBlock Tensor Core kernels) in `sd-cpp-cuda-ext-v1`.
+pub(super) fn verified_upscale_runner(
+    cache: &Path,
+    stock_dir: &Path,
+    stock: &adapters::SdCppInstalledVariant,
+    cancel: &CancellationToken,
+) -> Option<(PathBuf, Vec<FileLease>)> {
+    let capability = cuda_device(&stock.backend)?.capability?;
+    if cancel.is_cancelled()
+        || capability.0 < 8
+        || std::env::var_os("AICS_SDCPP_ADA").as_deref() == Some(std::ffi::OsStr::new("0"))
+    {
+        return None;
+    }
+    if let Some((runner, leases)) = super::cuda_ext::verified(cache, stock, capability, cancel) {
+        let dir = runner.parent()?;
+        let cli = dir.join("sd-cli.exe");
+        if leases.iter().any(|lease| lease.path() == cli) {
+            return Some((cli, leases));
+        }
+        return Some((runner, leases));
+    }
+    if let Some((runner, leases)) = downloaded_runner(stock_dir, stock, capability, cancel) {
+        let dir = runner.parent()?;
+        let cli = dir.join("sd-cli.exe");
+        if leases.iter().any(|lease| lease.path() == cli) {
+            return Some((cli, leases));
+        }
+        return Some((runner, leases));
+    }
+    None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn disk_placement_keeps_sm89_for_prepacked_anima_and_h3() {
+        assert!(eligible(WeightPlacement::Disk, true, false, Some((8, 9))));
+        assert!(eligible(WeightPlacement::Disk, false, true, Some((8, 9))));
+        assert!(!eligible(WeightPlacement::Disk, false, false, Some((8, 9))));
+        assert!(eligible(WeightPlacement::MossCompact, false, false, Some((8, 9))));
+        assert!(!eligible(WeightPlacement::AnimaResident, true, false, Some((7, 5))));
+    }
 }

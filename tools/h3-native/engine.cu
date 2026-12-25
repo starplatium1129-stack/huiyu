@@ -81,14 +81,29 @@ struct Pass {
     int n, tile;
     B *hidden, *qkv, *attended, *normalized, *projected, *expanded, *gated;
     B *rot, *low, *delta, *table, *rope, *context;
+    B *solKc = nullptr, *solVc = nullptr;
     int *acc, *indices;
     int8_t *quant;
     float *scale, *curve, *fp, *velocity;
+    float *solQm = nullptr, *solStatsBuf = nullptr, *solThresh = nullptr;
+    int solBlocks = 0;
+    int solSinkBlocks = 0;
+    bool useSolAttn = false;
+    float solTau = 0.0f;
     bool fuseLowBit = true;
     bool debug = false;
 
     Pass(const Options &opt, int rows, int textRows) : options(opt), n(rows), tile(std::min(n,chunk)) {
         fuseLowBit = (lowBitPolicy() != LowBitPolicy::Off);
+        useSolAttn = opt.useSolAttn && rows > 512;
+        solTau = opt.solTau;
+        if (const char *tauEnv = std::getenv("HUIYU_H3_SOL_TAU"); tauEnv && *tauEnv) {
+            useSolAttn = rows > 512;
+            solTau = std::strtof(tauEnv, nullptr);
+            if (solTau < -50.f) useSolAttn = false;
+        }
+        solBlocks = (rows + SOL_BLOCK - 1) / SOL_BLOCK;
+        solSinkBlocks = (opt.sinkTokens + SOL_BLOCK - 1) / SOL_BLOCK;
         hidden = gpu.get<B>(n*H);
         qkv = gpu.get<B>(n*3*A);
         attended = gpu.get<B>(n*A);
@@ -109,6 +124,13 @@ struct Pass {
         curve = gpu.get<float>(3*8);
         fp = gpu.get<float>(tile*H);
         velocity = gpu.get<float>(tile*96);
+        if (useSolAttn) {
+            solKc = gpu.get<B>(size_t(Heads) * solBlocks * D);
+            solVc = gpu.get<B>(size_t(Heads) * solBlocks * D);
+            solQm = gpu.get<float>(size_t(Heads) * solBlocks * D);
+            solStatsBuf = gpu.get<float>(size_t(Heads) * 2 * D);
+            solThresh = gpu.get<float>(size_t(Heads) * solBlocks);
+        }
     }
 
     template<class T> void dump(const string &name, const T *src, size_t count) {
@@ -130,7 +152,7 @@ struct Pass {
                     blas.linear(input,slot.at<B>(p.down),low,m,p.in,p.rank);
                     if (p.compact) blas.linearBatched(low,slot.at<B>(p.up),delta,m,p.rank/3,p.out/3,3);
                     else blas.linear(low,slot.at<B>(p.up),delta,m,p.rank,p.out);
-                    dequantAddTurbo<<<m*p.out/256,256>>>(acc,scale,slot.at<float>(p.scales),delta,out,p.out);
+                    dequantAddTurbo<<<m*p.out/256,256>>>(acc,scale,slot.at<float>(p.scales),delta,out,p.out,p.scale);
                     continue;
                 }
                 rotate<<<m*p.in/256,256>>>(input,rot);
@@ -143,7 +165,7 @@ struct Pass {
             blas.linear(input,slot.at<B>(p.down),low,m,p.in,p.rank);
             if (p.compact) blas.linearBatched(low,slot.at<B>(p.up),delta,m,p.rank/3,p.out/3,3);
             else blas.linear(low,slot.at<B>(p.up),delta,m,p.rank,p.out);
-            addTurbo<<<m*p.out/256,256>>>(out,delta);
+            addTurbo<<<m*p.out/256,256>>>(out,delta,p.scale);
         }
     }
 
@@ -159,7 +181,15 @@ struct Pass {
             dump("qkv",qkv,std::min(32,rows)*3*A);
         }
         normalizeHeads<<<rows*Heads*2,D>>>(qkv,slot.at<B>(w.q),slot.at<B>(w.k),w.main ? rope : nullptr);
-        attention<B,D,Heads><<<dim3((rows+63)/64,Heads),128>>>(qkv,attended,rows);
+        if (w.main && useSolAttn) {
+            constexpr float scaleLog2 = 0.08838834764831844f * 1.4426950408889634f;
+            solSummaries<B,D,Heads><<<dim3(solBlocks,Heads),D>>>(qkv,solKc,solVc,solQm,rows,solBlocks);
+            solStats<B,D><<<Heads,D>>>(solKc,solStatsBuf,solBlocks);
+            solThresholds<D><<<dim3(solBlocks,Heads),D>>>(solQm,solStatsBuf,solThresh,solBlocks,scaleLog2,solTau);
+            solForward<B,D,Heads><<<dim3(solBlocks,Heads),128>>>(qkv,solKc,solVc,solThresh,attended,rows,solBlocks,solSinkBlocks);
+        } else {
+            attention<B,D,Heads><<<dim3((rows+63)/64,Heads),128>>>(qkv,attended,rows);
+        }
         project(slot,w.attn,attended,projected,rows);
         residual<<<rows*H/256,256>>>(hidden,projected,mod ? mod+2*H : nullptr,indices);
         rms<<<rows,256>>>(hidden,slot.at<B>(w.normF),normalized,mod ? mod+3*H : nullptr,indices);
@@ -285,8 +315,8 @@ void infer(const Source &base, const Source &turbo, Input &x, const Options &opt
     }
     Upload upload;
     int view = std::min(50-keep,int(opt.viewBudget/small));
-    fprintf(metrics,"gpu=%s rows=%d held=%d reused=%d buffers_mib=%zu mapped=%d\n",prop.name,n,keep,hits,
-           (g.used+cache->gpu.used)/MiB,view);
+    fprintf(metrics,"gpu=%s rows=%d held=%d reused=%d buffers_mib=%zu mapped=%d sol=%d tau=%.2f sink_blocks=%d\n",prop.name,n,keep,hits,
+           (g.used+cache->gpu.used)/MiB,view,p.useSolAttn ? 1 : 0,p.solTau,p.solSinkBlocks);
     auto reads = std::async(std::launch::async,[&] {
         for (int i = 50-view; i < 50; ++i) {
             checkpoint();

@@ -166,12 +166,20 @@ constexpr Revision audioDecoder{"audio_vae/comfy.safetensors",
     605254808ull,"8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48"};
 constexpr Revision imageEncoder{"vae/comfy.safetensors",
     2811065184ull,"52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e"};
+constexpr Revision fl2vaImageEncoder{"vae/comfy.safetensors",
+    5207808496ull,"7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522"};
 constexpr Revision textEncoder{"text_encoder/comfy.safetensors",
     15687142551ull,"35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6"};
 constexpr Revision transformer{"transformer_ref/comfy.safetensors",
     20970379616ull,"9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779"};
 constexpr Revision turbo{"accelerators/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
     1956193000ull,"5b9ab5ade15d0775676d01a907268a69a1468dc6033b3b0d3ded5502f3ebb84c"};
+constexpr Revision fl2vaTransformer{"transformer/comfy.safetensors",
+    20970379616ull,"e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a"};
+constexpr Revision fl2vaTurbo4{"loras/turbo-4.safetensors",
+    1956192992ull,"c396a9a06f58399e9df9754b18299818d84a2ddd371724ba48fe4a41221437dc"};
+constexpr Revision fl2vaSla4{"accelerators/minimax_h3_fl2v_turbo_4step_v0.1_768p_sla_comfyui_bf16.safetensors",
+    1956192992ull,"5cae6df40a06ea825f85fc8876c9ea1c9692c833a9af07bb8b3bac9ce2a71bac"};
 
 struct Tensors final : Source {
     Mapping file;
@@ -187,6 +195,11 @@ struct Tensors final : Source {
         start = 8 + length;
         index = Json::parse(file.data() + 8, file.data() + start);
         require(index.is_object(), "invalid tensor index");
+    }
+
+    bool hasDtype(const string &key, const string &dtype) const override {
+        auto it = index.find(key);
+        return it != index.end() && it->at("dtype") == dtype;
     }
 
     Blob tensor(const string &key, const string &dtype, std::vector<int> shape) const override {
@@ -227,7 +240,7 @@ Input load(const Tensors &pack) {
     require(n <= 65536 && t <= 8192, "sequence too large for this engine");
     auto prefix = pack.read<int>("prefix", "I32", {2});
     x.referenceRows = prefix[0];
-    require(prefix[0] > 0 && prefix[0] < v && prefix[1] == 0, "expected image conditioning");
+    require(prefix[0] >= 0 && prefix[0] < v && prefix[1] == 0, "expected valid video conditioning");
     x.video = pack.read<float>("video", "F32", {v,96});
     x.audio = pack.read<float>("audio", "F32", {a,32});
     x.text = pack.read<uint16_t>("text", "BF16", {t,5120});
@@ -274,9 +287,9 @@ void decode(wchar_t **argv) {
     Tensors input(argv[3]);
     int rows = input.index.at("video").at("shape").at(0).get<int>();
     int targets = ((frames-5)/17*5+2)*(w/32)*(h/32);
-    require(rows > targets && rows <= 65536, "expected video with reference prefix");
+    require(rows >= targets && rows <= 65536, "expected video latents");
     auto video = input.read<float>("video","F32",{rows,96});
-    video.erase(video.begin(),video.end()-targets*96);
+    if (rows > targets) video.erase(video.begin(),video.end()-targets*96);
     for (float f : video) require(std::isfinite(f), "non-finite video");
     Tensors model(argv[2],videoDecoder);
     Output output(argv[4]);
@@ -331,9 +344,9 @@ void encodeCapture(int argc, wchar_t **argv) {
     Tensors input(argv[3]);
     int vRows = input.index.at("video").at("shape").at(0).get<int>();
     int targets = ((frames-5)/17*5+2)*(w/32)*(h/32);
-    require(vRows > targets && vRows <= 65536, "expected video with reference prefix");
+    require(vRows >= targets && vRows <= 65536, "expected video latents");
     auto video = input.read<float>("video","F32",{vRows,96});
-    video.erase(video.begin(),video.end()-targets*96);
+    if (vRows > targets) video.erase(video.begin(),video.end()-targets*96);
     for (float f : video) require(std::isfinite(f), "non-finite video");
     int aRows = input.index.at("audio").at("shape").at(0).get<int>();
     require(aRows >= 2 && !(aRows%2) && aRows <= 1024, "invalid stereo latent count");
@@ -408,7 +421,7 @@ int wmain(int argc, wchar_t **argv) try {
         Request job = request(root,readJob(argv[3]));
         Input input{};
         input.textRows = int(job.ids.size());
-        Tensors model(root,imageEncoder);
+        Tensors model(root,job.fl2va ? fl2vaImageEncoder : imageEncoder);
         ReferenceCache samples;
         encodeReferences(model,job,input,samples);
         save(argv[4],input);
@@ -423,7 +436,7 @@ int wmain(int argc, wchar_t **argv) try {
         Options opt;
         opt.output = argv[4];
         opt.trace = true;
-        trace(opt,"rgb",job.refs[0].rgb.data(),job.refs[0].rgb.size());
+        if (!job.refs.empty()) trace(opt,"rgb",job.refs[0].rgb.data(),job.refs[0].rgb.size());
         trace(opt,"ids",job.ids.data(),job.ids.size()*4);
         Tensors model(root,textEncoder);
         conditionText(model,job,input,opt);

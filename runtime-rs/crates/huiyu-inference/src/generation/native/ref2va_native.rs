@@ -14,6 +14,19 @@ const LIGHTVAE_FP16: (&str, u64) = (
     "accelerators/lightvae-lite-h3-decoder-fp16.safetensors",
     1_624_394_096,
 );
+const FL2VA_BASE_FILES: &[(&str, u64)] = &[
+    ("transformer/comfy.safetensors", 20_970_379_616),
+    ("text_encoder/comfy.safetensors", 15_687_142_551),
+    ("tokenizer/tokenizer.json", 7_032_403),
+    ("audio_vae/comfy.safetensors", 605_254_808),
+    ("vae/comfy.safetensors", 5_207_808_496),
+    LIGHTVAE_FP16,
+];
+const FL2VA_TURBO4: (&str, u64) = ("loras/turbo-4.safetensors", 1_956_192_992);
+const FL2VA_SLA4: (&str, u64) = (
+    "accelerators/minimax_h3_fl2v_turbo_4step_v0.1_768p_sla_comfyui_bf16.safetensors",
+    1_956_192_992,
+);
 
 #[cfg(all(windows, debug_assertions))]
 const DEV_ENGINE: Option<&str> = option_env!("HUIYU_DEV_REF2VA_SHA256");
@@ -55,14 +68,58 @@ pub fn compatible(input: &Value) -> bool {
                         .is_some_and(|path| path.to_ascii_lowercase().ends_with(".png"))
                 })
         })
-        && matches!(input["videoAttention"].as_str(), None | Some("auto" | "sdpa"))
+        && matches!(input["videoAttention"].as_str(), None | Some("auto" | "sdpa" | "h3-sol"))
+}
+
+/// Pure FL2VA (minimax-h3) recipe eligibility check for native huiyu-h3.exe.
+pub fn compatible_fl2va(input: &Value) -> bool {
+    let valid_dim = |value: Option<u64>| {
+        value.is_some_and(|n| (320..=1344).contains(&n) && n % 32 == 0)
+    };
+    let steps = input
+        .get("steps")
+        .or_else(|| input.get("turboSteps"))
+        .and_then(Value::as_u64);
+    input["modelId"] == "minimax-h3"
+        && input["nativeModelFormat"]
+            .as_str()
+            .is_none_or(|fmt| matches!(fmt, "h3-comfy-packed-v1" | "h3-sd-cpp-v1" | "diffusers"))
+        && matches!(input["h3Decoder"].as_str(), None | Some("auto" | "lightvae"))
+        && steps == Some(4)
+        && input["fps"].as_u64().unwrap_or(24) == 24
+        && input["cfg"].as_f64().unwrap_or(1.0) == 1.0
+        && input["h3VideoShift"].as_f64().unwrap_or(12.0) == 12.0
+        && input["negativePrompt"]
+            .as_str()
+            .or_else(|| input["negative"].as_str())
+            .is_none_or(str::is_empty)
+        && valid_dim(input["width"].as_u64())
+        && valid_dim(input["height"].as_u64())
+        && matches!(input["frames"].as_u64(), Some(73 | 124 | 243))
+        && matches!(
+            input["videoAttention"].as_str(),
+            None | Some("auto" | "sdpa" | "h3-sol" | "h3-sla")
+        )
+}
+
+fn exact_regular_file(path: &Path, expected_len: u64) -> bool {
+    std::fs::symlink_metadata(path)
+        .is_ok_and(|meta| meta.is_file() && !meta.file_type().is_symlink() && meta.len() == expected_len)
 }
 
 fn model_pack_ready(models_root: &Path) -> bool {
     let root = models_root.join("minimax-h3-ref2va");
     adapters::h3_accelerator(&root, "minimax-h3-ref2va", "turbo-4")
-        && std::fs::symlink_metadata(root.join(LIGHTVAE_FP16.0))
-            .is_ok_and(|meta| meta.is_file() && !meta.file_type().is_symlink() && meta.len() == LIGHTVAE_FP16.1)
+        && exact_regular_file(&root.join(LIGHTVAE_FP16.0), LIGHTVAE_FP16.1)
+}
+
+fn fl2va_pack_ready(models_root: &Path, need_sla: bool) -> bool {
+    let root = models_root.join("minimax-h3");
+    let lora = if need_sla { FL2VA_SLA4 } else { FL2VA_TURBO4 };
+    FL2VA_BASE_FILES
+        .iter()
+        .all(|(rel, len)| exact_regular_file(&root.join(rel), *len))
+        && exact_regular_file(&root.join(lora.0), lora.1)
 }
 
 fn invalid() -> ApiError {
@@ -195,8 +252,27 @@ pub fn runtime_ready(settings: &Settings) -> bool {
     cfg!(windows) && model_pack_ready(&settings.models_root) && resolve(settings).is_some()
 }
 
+/// True when huiyu-h3.exe + FFmpeg + minimax-h3 packed FL2VA Turbo-4 + LightVAE FP16 weights exist.
+pub fn fl2va_runtime_ready(settings: &Settings) -> bool {
+    cfg!(windows) && fl2va_pack_ready(&settings.models_root, false) && resolve(settings).is_some()
+}
+
+/// True when minimax-h3 4-step SLA LoRA is also ready alongside the FL2VA native runtime.
+pub fn fl2va_sla_ready(settings: &Settings) -> bool {
+    cfg!(windows) && fl2va_pack_ready(&settings.models_root, true) && resolve(settings).is_some()
+}
+
 pub fn selected(input: &Value, settings: &Settings) -> bool {
-    compatible(input) && runtime_ready(settings)
+    if compatible(input) && runtime_ready(settings) {
+        return true;
+    }
+    if compatible_fl2va(input) {
+        let need_sla = input["videoAttention"] == "h3-sla";
+        return cfg!(windows)
+            && fl2va_pack_ready(&settings.models_root, need_sla)
+            && resolve(settings).is_some();
+    }
+    false
 }
 
 pub(super) fn command(settings: &Settings) -> Result<(Command, Vec<File>)> {
@@ -257,6 +333,46 @@ mod tests {
         let mut non_empty_neg = base.clone();
         non_empty_neg["negativePrompt"] = json!("blurry");
         assert!(!compatible(&non_empty_neg));
+    }
+
+    #[test]
+    fn fl2va_recipe_eligibility_accepts_4step_and_rejects_fallback_cases() {
+        let base = json!({
+            "modelId": "minimax-h3",
+            "nativeModelFormat": "h3-comfy-packed-v1",
+            "h3Decoder": "lightvae",
+            "steps": 4,
+            "fps": 24,
+            "cfg": 1.0,
+            "h3VideoShift": 12.0,
+            "width": 480,
+            "height": 832,
+            "frames": 73,
+            "videoAttention": "auto"
+        });
+        assert!(compatible_fl2va(&base));
+
+        for attn in ["sdpa", "h3-sol", "h3-sla"] {
+            let mut m = base.clone();
+            m["videoAttention"] = json!(attn);
+            assert!(compatible_fl2va(&m), "expected {attn} to be eligible");
+        }
+
+        let mut sage = base.clone();
+        sage["videoAttention"] = json!("sage");
+        assert!(!compatible_fl2va(&sage));
+
+        let mut steps8 = base.clone();
+        steps8["steps"] = json!(8);
+        assert!(!compatible_fl2va(&steps8));
+
+        let mut original_vae = base.clone();
+        original_vae["h3Decoder"] = json!("original");
+        assert!(!compatible_fl2va(&original_vae));
+
+        let mut neg = base.clone();
+        neg["negative"] = json!("blurry");
+        assert!(!compatible_fl2va(&neg));
     }
 
     #[test]

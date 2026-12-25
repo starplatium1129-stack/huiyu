@@ -4,6 +4,6 @@
                       ],
     "files":  {
                   "stable-diffusion.dll":  "2a1a28ffeb9ace7454d6b2f0839913cf41343716725e05207880cb293bd961c6",
-                  "huiyu-cuda-ext.dll":  "87097fbe9eb4f500db928b58ce2743d67f146b03aa88bfe4710796fd496e9b19"
+                  "huiyu-cuda-ext.dll":  "cc51a848e858af8529efdb20b6da6c20df34261aa98f6f0bffe09189a8176f13"
               }
 }

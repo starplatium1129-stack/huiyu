@@ -23,6 +23,7 @@ struct Projection {
     int in, out, rank;
     size_t matrix, scales, down, up;
     bool compact = false;
+    float scale = 1.f / 16;
 };
 struct Layer : Layout {
     bool main;
@@ -40,7 +41,8 @@ struct Layer : Layout {
             p.up = add(turbo.tensor(lora+".lora_B.weight","BF16",{out,rank}), compact);
             float alpha;
             std::memcpy(&alpha,turbo.tensor(lora+".alpha","F32",{}).data,4);
-            require(alpha == rank/16.f, "unexpected Turbo strength");
+            require(alpha == rank/16.f || alpha == float(rank), "unexpected Turbo strength");
+            p.scale = alpha / float(rank);
             return p;
         };
         qkv = linear("attn.qkv_proj",H,3*A,384,true);

@@ -6,6 +6,7 @@ use std::path::Path;
 pub(super) struct PackedH3 {
     steps: Vec<u64>,
     sd_steps: Vec<u64>,
+    h3_native: bool,
     dwd: bool,
     lightvae: bool,
     reference_hd: bool,
@@ -51,9 +52,21 @@ pub(super) async fn packed_h3(
             return python();
         }
         let sd_steps = adapters::h3_sd_steps(root);
+        let h3_native = generation::native::ref2va_native::fl2va_runtime_ready(&settings);
+        let h3_sla = h3_native && generation::native::ref2va_native::fl2va_sla_ready(&settings);
         let pack = adapters::Status::new(&settings).h3_python_ready(&id).then(python).flatten();
-        if sd_steps.is_empty() { return pack; }
-        Some(PackedH3 { sd_steps, ..pack.unwrap_or_default() })
+        if sd_steps.is_empty() && !h3_native { return pack; }
+        let mut merged = pack.unwrap_or_default();
+        merged.sd_steps = sd_steps;
+        if h3_native {
+            merged.h3_native = true;
+            if !merged.steps.contains(&4) {
+                merged.steps.insert(0, 4);
+            }
+            merged.lightvae = true;
+            merged.sla = h3_sla;
+        }
+        Some(merged)
     }).await
         .map_err(|_| error(503, "NATIVE_STATUS_UNAVAILABLE", "读取本机 H3 配方失败，请重新检查"))
 }
@@ -81,20 +94,35 @@ pub(super) fn validate(
         }
         raw["steps"] = alias;
     }
-    let sd_steps = pack.filter(|_| adapters::h3_sd_compatible(&raw)).and_then(|pack| {
-        match raw.get("steps") {
-            Some(steps) => validation::integer(steps).filter(|n| pack.sd_steps.contains(n)),
-            None if !pack.dwd || raw.get("h3Decoder").is_some()
-                || raw["duration"] == 3 || raw["duration"] == "3" => pack.sd_steps.first().copied(),
-            None => None,
-        }
-    });
+    let wants_h3_native = id == adapters::H3_VIDEO
+        && pack.is_some_and(|p| p.h3_native)
+        && raw.get("steps").is_none_or(|s| validation::integer(s) == Some(4))
+        && raw.get("h3Decoder").is_none_or(|d| matches!(d.as_str(), Some("auto" | "lightvae")))
+        && raw.get("videoAttention").is_none_or(|a| matches!(a.as_str(), Some("auto" | "sdpa" | "h3-sol" | "h3-sla")));
+    let sd_steps = if wants_h3_native {
+        None
+    } else {
+        pack.filter(|_| adapters::h3_sd_compatible(&raw)).and_then(|pack| {
+            match raw.get("steps") {
+                Some(steps) => validation::integer(steps).filter(|n| pack.sd_steps.contains(n)),
+                None if !pack.dwd || raw.get("h3Decoder").is_some()
+                    || raw["duration"] == 3 || raw["duration"] == "3" => pack.sd_steps.first().copied(),
+                None => None,
+            }
+        })
+    };
     let mut sd_spec;
     let mut input = if let Some(steps) = sd_steps {
         sd_spec = spec.clone();
         sd_spec["durationFrames"] = spec["sdCpp"]["durationFrames"].clone();
         sd_spec["fps"] = spec["sdCpp"]["fps"].clone();
         raw["steps"] = json!(steps);
+        validation::validate_for(&raw, size, Some(&sd_spec))?
+    } else if wants_h3_native {
+        sd_spec = spec.clone();
+        sd_spec["durationFrames"] = spec["sdCpp"]["durationFrames"].clone();
+        sd_spec["fps"] = spec["sdCpp"]["fps"].clone();
+        raw["steps"] = json!(4);
         validation::validate_for(&raw, size, Some(&sd_spec))?
     } else {
         validation::validate_for(&raw, size, Some(spec))?
@@ -103,6 +131,10 @@ pub(super) fn validate(
     if sd_steps.is_some() {
         input["nativeModelFormat"] = json!(adapters::H3_SD_FORMAT);
         input["h3Decoder"] = json!("original");
+    } else if wants_h3_native {
+        input["nativeModelFormat"] = spec["localPack"]["format"].clone();
+        input["h3Decoder"] = json!("lightvae");
+        input["h3VideoShift"] = json!(12);
     } else if let Some(pack) = pack.filter(|p| !p.steps.is_empty()) {
         if raw.get("steps").is_none() {
             let auto_dwd = pack.dwd && raw.get("h3Decoder").is_none()
@@ -210,7 +242,13 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
     let spec = video_model(id)?;
     supported(&input, spec)?;
     let sd_cpp = id == adapters::H3_VIDEO && input["nativeModelFormat"] == adapters::H3_SD_FORMAT;
+    let h3_native_job = id == adapters::H3_VIDEO
+        && pack.is_some_and(|p| p.h3_native)
+        && input["nativeModelFormat"] == spec["localPack"]["format"]
+        && input["steps"] == 4
+        && input["h3Decoder"] == "lightvae";
     let sd = &spec["sdCpp"];
+    let use_sd_grid = sd_cpp || h3_native_job;
     let pack = pack.filter(|p| !p.steps.is_empty() || sd_cpp);
     let reference = spec["workflow"] == "ref2va";
     if reference && pack.is_none() {
@@ -293,11 +331,11 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
     if !input["steps"]
         .as_u64()
         .is_some_and(|n| (spec["minSteps"].as_u64().unwrap_or(1)..=100).contains(&n))
-        || &input["fps"] != if sd_cpp { &sd["fps"] } else { &spec["fps"] }
+        || &input["fps"] != if use_sd_grid { &sd["fps"] } else { &spec["fps"] }
         || input["cfg"] != spec["cfg"]
         || (spec["distilled"] == true && !spec["stepOptions"].as_array()
             .map_or(input["steps"] == spec["steps"], |options| options.contains(&input["steps"])))
-        || !sd_cpp && !input["frames"].as_u64().is_some_and(|n| {
+        || !use_sd_grid && !input["frames"].as_u64().is_some_and(|n| {
             (spec["minFrames"].as_u64().unwrap()..=spec["maxFrames"].as_u64().unwrap()).contains(&n)
                 && (n - spec["frameOffset"].as_u64().unwrap())
                     % spec["frameMultiple"].as_u64().unwrap()
@@ -305,7 +343,7 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
         })
         || input["duration"]
             .as_u64()
-            .and_then(|n| (if sd_cpp { sd } else { spec })["durationFrames"][n.to_string()].as_u64())
+            .and_then(|n| (if use_sd_grid { sd } else { spec })["durationFrames"][n.to_string()].as_u64())
             .is_none_or(|capacity| match input.get("audioFrames") {
                 Some(frames) => spec["runner"] != "musetalk-native" || frames != &input["frames"]
                     || frames.as_u64().is_none_or(|n| n > capacity),
@@ -379,7 +417,9 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
                 status["supportsGeneratedAudio"] = json!(false);
             }
             for key in ["drivingInput", "attentionModes"] {
-                if let Some(value) = spec.get(key) {
+                if let Some(value) = spec.get(key)
+                    && !(key == "attentionModes" && status["h3NativeReady"] == true)
+                {
                     status[key] = value.clone();
                 }
             }
@@ -430,6 +470,7 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
                 status["resolutions"] = json!([480,720]);
             }
             let environment = match spec["runner"].as_str() {
+                _ if status["engine"] == "huiyu-h3" => "H3 CUDA 原生视频执行器",
                 _ if status["engine"] == "sd-cpp" => "sd.cpp 原生视频执行器",
                 _ if id == catalog::REF2VA && status["ref2vaNativeReady"] == true && status["zeroPython"] == true => {
                     "H3 CUDA 原生视频执行器"

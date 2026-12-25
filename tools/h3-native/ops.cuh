@@ -51,9 +51,9 @@ __global__ void dequant(const int *acc, const float *sx, const float *sw, B *out
     int i = blockIdx.x*256+threadIdx.x;
     out[i] = B(float(acc[i])*(sx[i/width]*sw[i%width]));
 }
-__global__ void addTurbo(B *dst, const B *delta) {
+__global__ void addTurbo(B *dst, const B *delta, float loraScale) {
     int i = blockIdx.x*256+threadIdx.x;
-    dst[i] = B(float(dst[i])+float(delta[i])*(1.f/16));
+    dst[i] = B(float(dst[i])+float(delta[i])*loraScale);
 }
 // Fused bit-exact ConvRot (256-wide butterfly) + row-absmax + INT8 quantization.
 // Eliminates global `rot` buffer writes and reads across all 50 DiT layers (width <= F = 14336).
@@ -86,10 +86,10 @@ __global__ void rotateQuantize(const B *x, int8_t *out, float *scales, int width
 }
 // Fused bit-exact INT32 dequant + Turbo LoRA delta addition (eliminates extra BF16 global round-trip).
 __global__ void dequantAddTurbo(const int *acc, const float *sx, const float *sw,
-                                const B *delta, B *out, int width) {
+                                const B *delta, B *out, int width, float loraScale) {
     int i = blockIdx.x * 256 + threadIdx.x;
     B baseVal = B(float(acc[i]) * (sx[i / width] * sw[i % width]));
-    out[i] = B(float(baseVal) + float(delta[i]) * (1.f / 16));
+    out[i] = B(float(baseVal) + float(delta[i]) * loraScale);
 }
 __global__ void swiglu(const B *both, B *out) {
     int i = blockIdx.x*256+threadIdx.x, base = i+i/F*F;

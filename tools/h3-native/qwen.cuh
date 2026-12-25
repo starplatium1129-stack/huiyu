@@ -489,17 +489,19 @@ struct Language {
     void run(B *x, const B *deep, const Request &job, const Options &opt) {
         std::vector<int> coords;
         int position = 0, i = 0;
-        for (auto &ref : job.refs) {
-            while (i < ref.start) {
-                coords.insert(coords.end(),3,position++);
-                ++i;
+        if (!job.fl2va) {
+            for (auto &ref : job.refs) {
+                while (i < ref.start) {
+                    coords.insert(coords.end(),3,position++);
+                    ++i;
+                }
+                int h = ref.h/32, w = ref.w/32;
+                for (int j = 0; j < h*w; ++j) {
+                    coords.insert(coords.end(),{position,position+j/w,position+j%w});
+                    ++i;
+                }
+                position += std::max(h,w);
             }
-            int h = ref.h/32, w = ref.w/32;
-            for (int j = 0; j < h*w; ++j) {
-                coords.insert(coords.end(),{position,position+j/w,position+j%w});
-                ++i;
-            }
-            position += std::max(h,w);
         }
         while (i++ < n) coords.insert(coords.end(),3,position++);
         phases<<<n,64>>>(g.copy(coords),table);
@@ -566,8 +568,10 @@ void conditionText(const Source &src, const Request &job, Input &x, const Option
     embed<<<n*E/256,256>>>(g.copy(words),g.copy(factors),text);
     auto visTick = Clock::now();
     int totalPatches = 0;
-    for (const auto &ref : job.refs) totalPatches += (ref.w/16)*(ref.h/16);
-    {
+    if (!job.fl2va) {
+        for (const auto &ref : job.refs) totalPatches += (ref.w/16)*(ref.h/16);
+    }
+    if (totalPatches > 0) {
         Visual encoder(src,totalPatches);
         encoder.encode(job.refs,text,deep,n,opt);
     }

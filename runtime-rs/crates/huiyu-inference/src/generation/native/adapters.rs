@@ -465,6 +465,8 @@ pub struct Status<'a> {
     pub runtime_error: Option<ApiError>,
     pub sd_cpp_ready: bool,
     pub ref2va_native_ready: bool,
+    pub h3_native_ready: bool,
+    pub h3_native_sla_ready: bool,
 }
 
 impl<'a> Status<'a> {
@@ -472,11 +474,14 @@ impl<'a> Status<'a> {
         let runtime_error = self::settings(settings)
             .and_then(|adapter| validate_runtime(&adapter))
             .err();
+        let h3_native_ready = super::ref2va_native::fl2va_runtime_ready(settings);
         Self {
             settings,
             runtime_error,
             sd_cpp_ready: sd_cpp_runtime_ready(&settings.models_root),
             ref2va_native_ready: super::ref2va_native::runtime_ready(settings),
+            h3_native_ready,
+            h3_native_sla_ready: h3_native_ready && super::ref2va_native::fl2va_sla_ready(settings),
         }
     }
 
@@ -526,10 +531,11 @@ impl<'a> Status<'a> {
         let h3_sd_steps = if id == H3_VIDEO {
             h3_sd_steps_for_runtime(&settings.models_root, self.sd_cpp_ready)
         } else { vec![] };
+        let h3_native = id == H3_VIDEO && self.h3_native_ready;
         let ref2va_native = id == "minimax-h3-ref2va" && self.ref2va_native_ready;
-        let zero_python = !h3_sd_steps.is_empty() || use_sd_cpp(id, self.sd_cpp_ready)
+        let zero_python = !h3_sd_steps.is_empty() || h3_native || use_sd_cpp(id, self.sd_cpp_ready)
             || (ref2va_native && self.runtime_error.is_some());
-        let issue = if !h3_sd_steps.is_empty() {
+        let issue = if !h3_sd_steps.is_empty() || h3_native {
             None
         } else if ref2va_native {
             if within(&settings.models_root, &path).is_none() {
@@ -606,7 +612,30 @@ impl<'a> Status<'a> {
             status["teaCacheProfile"] = json!({"support":"sd-cpp-easycache","readiness":"builtin",
                 "policy":"sd-cpp-easycache","validation":"on-load","performanceVerified":false,"qualityVerified":false});
         }
-        if let Some(first) = h3_sd_steps.first() {
+        if h3_native {
+            let sd = &model["sdCpp"];
+            let mut steps: Vec<u64> = vec![4];
+            if h3_sd_steps.contains(&8) {
+                steps.push(8);
+            }
+            let mut modes: Vec<&str> = vec!["auto", "sdpa", "h3-sol"];
+            if self.h3_native_sla_ready {
+                modes.push("h3-sla");
+            }
+            if !h3_sd_steps.is_empty() {
+                modes.push("sage");
+            }
+            status["engine"] = json!("huiyu-h3");
+            status["label"] = json!("MiniMax H3 · CUDA Turbo + LightVAE");
+            status["h3NativeReady"] = json!(true);
+            status["h3LightVae"] = json!(true);
+            status["defaults"]["steps"] = json!(4);
+            status["attentionModes"] = json!(modes);
+            status["durationFrames"] = sd["durationFrames"].clone();
+            status["fps"] = sd["fps"].clone();
+            status["h3Dwd"] = json!(false);
+            status["turboSteps"] = json!(steps);
+        } else if let Some(first) = h3_sd_steps.first() {
             let sd = &model["sdCpp"];
             status["engine"] = json!("sd-cpp");
             status["label"] = json!("MiniMax H3 · sd.cpp Turbo");
@@ -615,7 +644,7 @@ impl<'a> Status<'a> {
             status["durationFrames"] = sd["durationFrames"].clone();
             status["fps"] = sd["fps"].clone();
         }
-        if id == H3_VIDEO {
+        if id == H3_VIDEO && !h3_native {
             status["h3Dwd"] = json!(false);
             status["turboSteps"] = json!(h3_sd_steps);
         }
@@ -653,21 +682,22 @@ pub async fn plan(
         }
     }
     let installed = (upscale || prefers_sd_cpp(id)) && sd_cpp_runtime_ready(&settings.models_root);
-    let h3_steps = if id == H3_VIDEO && h3_sd_compatible(&input)
+    let h3_native = !upscale && super::ref2va_native::selected(&input, settings);
+    let h3_steps = if !h3_native && id == H3_VIDEO && h3_sd_compatible(&input)
         && (input["nativeAdapterVersion"].is_null() || input["nativeModelFormat"] == H3_SD_FORMAT)
     {
         h3_requested_steps(&input).filter(|steps| h3_sd_steps(&settings.models_root).contains(steps))
     } else { None };
-    if input["nativeModelFormat"] == H3_SD_FORMAT && h3_steps.is_none() {
+    if !h3_native && input["nativeModelFormat"] == H3_SD_FORMAT && h3_steps.is_none() {
         return Err(ApiError::new(503, "NATIVE_MODEL_UNAVAILABLE", "所选 MiniMax H3 原生 Turbo 权重或执行器未就绪"));
     }
-    let zero_python = (upscale && installed) || h3_steps.is_some() || use_sd_cpp(id, installed);
-    let ref2va_native = !zero_python && super::ref2va_native::selected(&input, settings);
-    if id == H3_VIDEO && !zero_python {
+    let zero_python = !h3_native && ((upscale && installed) || h3_steps.is_some() || use_sd_cpp(id, installed));
+    let ref2va_native = h3_native;
+    if id == H3_VIDEO && !zero_python && !ref2va_native {
         return Err(ApiError::new(
             503,
             "NATIVE_MODEL_UNAVAILABLE",
-            "MiniMax H3 已迁移至免 Python 原生 sd.cpp（4/8 步 Turbo），请先准备原生核心与权重",
+            "MiniMax H3 已迁移至免 Python 原生执行器（4/8 步 Turbo），请先准备原生核心与权重",
         ));
     }
     if id == "minimax-h3-ref2va" && !ref2va_native {
@@ -685,7 +715,12 @@ pub async fn plan(
     let inspected = adapter.clone();
     let root = adapter.models_root.clone();
     let model_id = id.to_owned();
-    if model_id == H3_VIDEO && let Some(steps) = h3_requested_steps(&input) {
+    if model_id == H3_VIDEO && ref2va_native {
+        input["nativeModelFormat"] = json!("h3-comfy-packed-v1");
+        input["h3Decoder"] = json!("lightvae");
+        input["h3VideoShift"] = json!(12);
+        input["steps"] = json!(4);
+    } else if model_id == H3_VIDEO && let Some(steps) = h3_requested_steps(&input) {
         input["steps"] = json!(steps);
     }
     let hires = zero_python && input["hiresFix"] == true
@@ -729,9 +764,16 @@ pub async fn plan(
                 format!("模型根目录内缺少 {model_id} 的模型文件夹"),
             )
         })?;
-        let issue = if h3_steps.is_some() || (anima_pixel_only && zero_python) { None }
-            else if zero_python { sd_cpp_files(&root, &model_id).err() }
-            else { model_issue(&path, &model_id) };
+        let issue = if h3_steps.is_some()
+            || (ref2va_native && model_id == H3_VIDEO)
+            || (anima_pixel_only && zero_python)
+        {
+            None
+        } else if zero_python {
+            sd_cpp_files(&root, &model_id).err()
+        } else {
+            model_issue(&path, &model_id)
+        };
         if let Some(issue) = issue {
             return Err(ApiError::new(503, "NATIVE_MODEL_UNAVAILABLE", issue));
         }

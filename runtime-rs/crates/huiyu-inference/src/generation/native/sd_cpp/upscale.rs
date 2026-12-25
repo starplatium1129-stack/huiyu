@@ -62,11 +62,8 @@ enum Prepared {
 }
 
 #[cfg(any(windows, test))]
-fn direct_ultrasharp(input: &Value) -> bool {
-    // Keep inline hires recipes unchanged.
-    input["hiresOnly"] == true
-        && input["hiresUpscaler"] == "4x-UltraSharp"
-        && input["ultraSharpClassic"] != true
+fn direct_esrgan(input: &Value) -> bool {
+    input["ultraSharpClassic"] != true
 }
 
 pub fn verified_ultrasharp(root: &Path) -> Option<PathBuf> {
@@ -296,13 +293,14 @@ pub(super) async fn run_esrgan(
         return Err(protocol_error());
     }
     let scratch = inner.config.sdcpp_tmp_root();
+    #[cfg(windows)]
+    let cache_root = inner.config.cache_root();
     let source = request.source.to_owned();
     let output_path = request.output.to_owned();
     let moss_scale = request.moss_scale;
     let source_dimensions = request.source_dimensions;
     #[cfg(windows)]
-    let direct = expected_sha == Some(ULTRASHARP_SHA256)
-        && direct_ultrasharp(&plan.input)
+    let direct = direct_esrgan(&plan.input)
         && std::env::var_os("AICS_SDCPP_ULTRASHARP_DIRECT").as_deref() != Some(std::ffi::OsStr::new("0"));
     {
         let mut state = job.state.lock().await;
@@ -336,12 +334,20 @@ pub(super) async fn run_esrgan(
                     "原图尺寸与放大任务不符",
                 ));
             }
-            let (runner, mut leases) = verify_runtime_dir(
-                &root.join(&variant.directory),
+            let stock_dir = root.join(&variant.directory);
+            #[cfg(windows)]
+            let (runner, mut leases) = match super::ada::verified_upscale_runner(
+                &cache_root,
+                &stock_dir,
                 &variant,
-                "sd-cli.exe",
                 &cancel,
-            )?;
+            ) {
+                Some(accelerated) => accelerated,
+                None => verify_runtime_dir(&stock_dir, &variant, "sd-cli.exe", &cancel)?,
+            };
+            #[cfg(not(windows))]
+            let (runner, mut leases) =
+                verify_runtime_dir(&stock_dir, &variant, "sd-cli.exe", &cancel)?;
             let (lease, sha) =
                 acquire_hashed_lease(&model, expected_sha, Some(MAX_WEIGHT_BYTES), &cancel)?;
             let model = model.canonicalize()?;

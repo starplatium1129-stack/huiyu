@@ -175,7 +175,9 @@ fn esrgan_observation(value: &Value, upscaler: &str, width: u64, height: u64) ->
     })?;
     let revision = match value["executionRevision"].as_str()? {
         REVISION => REVISION,
-        DIRECT_REVISION if upscaler == "4x-UltraSharp" && device == "cuda" => DIRECT_REVISION,
+        DIRECT_REVISION if matches!(upscaler, "4x-UltraSharp" | "Remacri") && device == "cuda" => {
+            DIRECT_REVISION
+        }
         _ => return None,
     };
     if value["upscaler"] != upscaler
@@ -429,12 +431,14 @@ pub(super) fn capture(value: &Value) -> Value {
                 && value["h3ReferenceImages"].as_u64().is_some_and(|n| (1..=9).contains(&n));
             if reference || id == "minimax-h3" && value["nativeModelFormat"] == "h3-comfy-packed-v1" && (dwd || turbo) {
                 result["nativeModelFormat"] = value["nativeModelFormat"].clone();
+                if value["runner"] == "huiyu-h3-cuda" {
+                    result["runner"] = json!("huiyu-h3-cuda");
+                }
                 if reference {
                     result["h3Steps"] = value["h3Steps"].clone();
                     result["h3ReferenceImages"] = value["h3ReferenceImages"].clone();
-                    if value["runner"] == "huiyu-h3-cuda" {
-                        result["runner"] = json!("huiyu-h3-cuda");
-                    }
+                } else if turbo && value["h3Steps"].as_u64().is_some_and(|n| matches!(n, 4 | 8)) {
+                    result["h3Steps"] = value["h3Steps"].clone();
                 }
                 if dwd {
                     for key in ["h3Decoder", "h3Sampler", "h3Steps", "h3DwdDecodeMs"] {

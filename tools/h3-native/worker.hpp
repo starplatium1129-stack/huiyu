@@ -91,13 +91,28 @@ int serve(const fs::path &ffmpeg, int budget) {
                 active->trimCaches();
             }
             bool textHit = metadata.value("textHit",false), imageHit = metadata.value("imageHit",false);
-            size_t refCount = job.at("referenceImagePaths").size();
+            string modelId = metadata.value("modelId","minimax-h3-ref2va");
+            bool isFl2va = modelId == "minimax-h3";
+            size_t refCount = 0;
+            if (isFl2va) {
+                if (job.contains("inputImagePath") && job.at("inputImagePath").is_string() && !job.at("inputImagePath").get<string>().empty()) ++refCount;
+                if (job.contains("lastFramePath") && job.at("lastFramePath").is_string() && !job.at("lastFramePath").get<string>().empty()) ++refCount;
+            } else if (job.contains("referenceImagePaths") && job.at("referenceImagePaths").is_array()) {
+                refCount = job.at("referenceImagePaths").size();
+            }
+            string reqAttn = job.at("input").value("videoAttention","auto");
+            string selAttn = metadata.value("attentionMode","sdpa");
+            string encBackend = metadata.value("videoEncoder","cuda-nvenc");
+            string encName = (encBackend == "cuda-nvenc" || encBackend == "pipe-nvenc") ? "h264_nvenc" : "libx264";
             Json conditioning = {{"textHits",textHit?1:0},{"textMisses",textHit?0:1},
                                  {"referenceHits",imageHit?refCount:0},{"referenceMisses",imageHit?0:refCount}};
-            Json info = {{"adapter","minimax-h3-ref2va"},{"runner","huiyu-h3-cuda"},
-                         {"modelSha256",transformer.sha256},{"memoryPolicy","offload"},{"weightReuse",reused},
-                         {"nativeModelFormat","h3-ref2va-comfy-packed-v1"},{"h3Decoder","lightvae-lite-fp16"},
+            Json info = {{"adapter",modelId},{"runner","huiyu-h3-cuda"},
+                         {"modelSha256",metadata.value("modelSha256",string(transformer.sha256))},
+                         {"memoryPolicy","offload"},{"weightReuse",reused},
+                         {"nativeModelFormat",isFl2va ? "h3-comfy-packed-v1" : "h3-ref2va-comfy-packed-v1"},
+                         {"h3Decoder","lightvae-lite-fp16"},
                          {"h3Steps",4},{"turboSteps",4},{"h3VideoShift",12},{"h3AudioShift",3},
+                         {"videoAcceleration",{{"device","cuda"},{"requested",reqAttn},{"selected",selAttn},{"encoder",encName}}},
                          {"h3ReferenceImages",refCount},{"h3Conditioning",conditioning}};
             event({{"event","result"},{"outputPath",job.at("outputPath")},{"nativeRuntime",info}});
         } catch (const Cancelled &) {

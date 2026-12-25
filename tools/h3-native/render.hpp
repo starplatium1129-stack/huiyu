@@ -77,6 +77,12 @@ struct EncodeTarget {
     VideoCodec codec = VideoCodec::Auto;
 };
 
+struct EmptySource final : Source {
+    Blob tensor(const string &key, const string &, std::vector<int>) const override {
+        throw std::runtime_error("unexpected tensor lookup without image inputs: " + key);
+    }
+};
+
 // A session is local to one model revision. No pathname/mtime cache:
 // mappings and deny-write handles for verified bytes outlive every use.
 class Session {
@@ -85,12 +91,19 @@ class Session {
     bool capture, batch;
     std::shared_ptr<Resident> resident;
     std::unique_ptr<Tensors> dit, lora, text, vae, decoder, sound;
+    string ditSha, loraSha, vaeSha;
     Request last;
     std::vector<uint16_t> embedding;
     ReferenceCache samples;
 
-    const Tensors &acquire(std::unique_ptr<Tensors> &slot, Revision revision) {
-        if (!slot) slot = std::make_unique<Tensors>(root,revision);
+    const Tensors &acquire(std::unique_ptr<Tensors> &slot, Revision revision, string *loadedSha = nullptr) {
+        if (!slot || (loadedSha && *loadedSha != revision.sha256)) {
+            if (loadedSha && (*loadedSha != revision.sha256) && (&slot == &dit || &slot == &lora)) {
+                resident.reset();
+            }
+            slot = std::make_unique<Tensors>(root,revision);
+            if (loadedSha) *loadedSha = revision.sha256;
+        }
         if (!slot->file.address) slot->file.map();
         return *slot;
     }
@@ -115,21 +128,29 @@ Json Session::render(const Json &data, const fs::path &folder, const EncodeTarge
     require(fs::is_directory(folder) && fs::is_empty(folder),"supply an empty output directory");
     stage("preparing_image");
     auto job = request(root,data);
-    bool sameImages = std::equal(job.refs.begin(),job.refs.end(),last.refs.begin(),last.refs.end(),
+    bool sameImages = job.fl2va == last.fl2va && job.keyframeSlots == last.keyframeSlots
+        && std::equal(job.refs.begin(),job.refs.end(),last.refs.begin(),last.refs.end(),
         [](const Reference &a,const Reference &b) {
             return a.w==b.w && a.h==b.h && a.start==b.start && a.rgb==b.rgb;
         });
-    bool sameText = sameImages && job.ids == last.ids && job.tags == last.tags;
+    bool sameText = job.fl2va == last.fl2va && (job.fl2va || sameImages)
+        && job.ids == last.ids && job.tags == last.tags;
     if (!sameImages) samples.clear();
-    fprintf(metrics,"request_s=%.4f width=%d height=%d frames=%d text_hit=%d image_hit=%d\n",
-           seconds(start),job.w,job.h,job.frames,sameText,sameImages);
+    fprintf(metrics,"request_s=%.4f model=%s attn=%s width=%d height=%d frames=%d refs=%zu text_hit=%d image_hit=%d\n",
+           seconds(start),job.fl2va ? "minimax-h3" : "minimax-h3-ref2va",
+           job.attentionMode.c_str(),job.w,job.h,job.frames,job.refs.size(),sameText,sameImages);
+    const Revision ditRev = job.fl2va ? fl2vaTransformer : transformer;
+    const Revision loraRev = job.fl2va ? (job.useSlaLora ? fl2vaSla4 : fl2vaTurbo4) : turbo;
+    const Revision vaeRev = job.fl2va ? fl2vaImageEncoder : imageEncoder;
     stage("fingerprint");
     auto modelReady = std::async(std::launch::async,[&] {
-        acquire(dit,transformer);
-        acquire(lora,turbo);
+        acquire(dit,ditRev,&ditSha);
+        acquire(lora,loraRev,&loraSha);
     });
     Options opt;
     opt.budgetMiB = budget;
+    opt.useSolAttn = job.useSolAttn;
+    opt.solTau = job.solTau;
     if (batch) opt.cache = &resident;
     Input x{};
     auto tick = Clock::now();
@@ -147,8 +168,14 @@ Json Session::render(const Json &data, const fs::path &folder, const EncodeTarge
     }
     fprintf(metrics,"qwen_s=%.4f\n",seconds(tick));
     tick = Clock::now();
-    encodeReferences(acquire(vae,imageEncoder),job,x,samples);
-    vae->file.address.reset();
+    if (job.refs.empty()) {
+        EmptySource empty;
+        encodeReferences(empty,job,x,samples);
+    } else {
+        encodeReferences(acquire(vae,vaeRev,&vaeSha),job,x,samples);
+        vae->file.address.reset();
+    }
+    opt.sinkTokens = x.textRows + x.referenceRows + x.audioRows;
     fprintf(metrics,"reference_s=%.4f\n",seconds(tick));
     if (capture) savePacket(folder/"input.safetensors",x);
     auto decoderReady = std::async(std::launch::async,[&] {
@@ -179,7 +206,7 @@ Json Session::render(const Json &data, const fs::path &folder, const EncodeTarge
         audioSeconds = seconds(tick);
 
         tick = Clock::now();
-        x.video.erase(x.video.begin(),x.video.begin()+x.referenceRows*96);
+        if (x.referenceRows > 0) x.video.erase(x.video.begin(),x.video.begin()+x.referenceRows*96);
         Mp4Pipe pipe(encode->ffmpeg,folder,stereo.pcm.data(),stereo.pcm.size()*2);
         auto enc = lightvaeToVideo(*decoder,x.video,job.w,job.h,job.frames,encode->codec,pipe);
         decoder->file.address.reset();
@@ -192,7 +219,7 @@ Json Session::render(const Json &data, const fs::path &folder, const EncodeTarge
         {
             decoderReady.get();
             FrameSink rgb(folder/"frames.rgb");
-            x.video.erase(x.video.begin(),x.video.begin()+x.referenceRows*96);
+            if (x.referenceRows > 0) x.video.erase(x.video.begin(),x.video.begin()+x.referenceRows*96);
             lightvae(*decoder,x.video,job.w,job.h,job.frames,rgb);
             decoder->file.address.reset();
             require(rgb.count == size_t(job.frames)*job.w*job.h*3,"short video");
@@ -207,7 +234,10 @@ Json Session::render(const Json &data, const fs::path &folder, const EncodeTarge
         audioSeconds = seconds(tick);
     }
     auto metadata = Json{{"width",job.w},{"height",job.h},{"frames",job.frames},{"fps",24},
-                        {"audioHz",32000},{"engine","huiyu-h3-ref2va"},
+                        {"audioHz",32000},{"engine",job.fl2va ? "huiyu-h3" : "huiyu-h3-ref2va"},
+                        {"modelId",job.fl2va ? "minimax-h3" : "minimax-h3-ref2va"},
+                        {"modelSha256",ditRev.sha256},
+                        {"attentionMode",job.attentionMode},
                         {"videoEncoder",videoEncoder},
                         {"textHit",sameText},{"imageHit",sameImages}};
     auto summary = metadata.dump();

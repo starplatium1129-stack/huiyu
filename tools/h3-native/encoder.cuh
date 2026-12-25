@@ -53,7 +53,17 @@ struct Encoder {
     }
     float *param(const string &name, int length) {
         auto &value = params[name];
-        if (!value) value = g.weight<float>(source.tensor(name,"F32",{length}));
+        if (!value) {
+            if (source.hasDtype(name, "F16")) {
+                Blob raw = source.tensor(name, "F16", {length});
+                const auto *halfs = static_cast<const __half *>(raw.data);
+                std::vector<float> tmp(length);
+                for (int i = 0; i < length; ++i) tmp[i] = __half2float(halfs[i]);
+                value = g.copy(tmp);
+            } else {
+                value = g.weight<float>(source.tensor(name,"F32",{length}));
+            }
+        }
         return value;
     }
     void normalize(const string &key, const float *in, int side, int ch) {
@@ -181,9 +191,18 @@ std::vector<float> reference(Encoder &encoder, const Reference &ref) {
     }
     int h = ref.h/16,w = ref.w/16;
     auto random = posteriorNoise(h*w*24);
-    float mu[24], sd[24];
-    std::memcpy(mu,encoder.source.tensor("latents_mean","F32",{24}).data,sizeof mu);
-    std::memcpy(sd,encoder.source.tensor("latents_std","F32",{24}).data,sizeof sd);
+    std::vector<float> mu(24), sd(24);
+    auto loadVec24 = [&](const string &key, std::vector<float> &dst) {
+        if (encoder.source.hasDtype(key, "F16")) {
+            Blob raw = encoder.source.tensor(key, "F16", {24});
+            const auto *h16 = static_cast<const __half *>(raw.data);
+            for (int i = 0; i < 24; ++i) dst[i] = __half2float(h16[i]);
+        } else {
+            std::memcpy(dst.data(), encoder.source.tensor(key, "F32", {24}).data, 24 * sizeof(float));
+        }
+    };
+    loadVec24("latents_mean", mu);
+    loadVec24("latents_std", sd);
     auto locate = [](const lite::Grid &g,int i) {
         return int(std::upper_bound(g.offsets,g.offsets+g.count,i*16)-g.offsets)-1;
     };
@@ -221,7 +240,7 @@ namespace h3 {
 void encodeReferences(const Source &src, const Request &job, Input &x, ReferenceCache &clean) {
     imagevae::Noise rng(job.seed);
     size_t encoderBytes = 0;
-    if (clean.empty()) {
+    if (clean.empty() && !job.refs.empty()) {
         imagevae::Encoder encoder(src);
         for (auto &ref : job.refs) clean.push_back(imagevae::reference(encoder,ref));
         encoderBytes = encoder.g.used;
@@ -236,22 +255,30 @@ void encodeReferences(const Source &src, const Request &job, Input &x, Reference
         double scale = count/std::sqrt(double(count*other));
         return float(32*((1-scale)*.5 + index*scale/count));
     };
-    auto frameGrid = [&](const std::vector<float> &z, int w, int h, int planes) {
+    auto frameGridAt = [&](const std::vector<float> &z, int w, int h, int planes, double startTime, double &outTime) {
+        double cursor = startTime;
         for (int t = 0; t < planes; ++t) {
             for (int i = 0; i < h/2; ++i) {
                 for (int j = 0; j < w/2; ++j) {
                     x.videoIds.push_back(int(x.tags.size()));
                     x.tags.push_back(0);
-                    x.positions.insert(x.positions.end(),{float(time),coordinate(i,h/2,w/2),coordinate(j,w/2,h/2)});
+                    x.positions.insert(x.positions.end(),{float(cursor),coordinate(i,h/2,w/2),coordinate(j,w/2,h/2)});
                     for (int c = 0; c < 24; ++c) {
                         int idx = ((c*planes+t)*h+i*2)*w+j*2;
                         x.video.insert(x.video.end(),{z[idx],z[idx+1],z[idx+w],z[idx+w+1]});
                     }
                 }
             }
-            time += planes == 1 ? 1.0 : (t%5 == 0 ? 5.0 : 20.0)/3;
+            cursor += planes == 1 ? 1.0 : (t%5 == 0 ? 5.0 : 20.0)/3;
         }
+        outTime = cursor;
     };
+    auto frameGrid = [&](const std::vector<float> &z, int w, int h, int planes) {
+        frameGridAt(z, w, h, planes, time, time);
+    };
+    int w = job.w/16, h = job.h/16, planes = ((job.frames-5)/17)*5+2;
+    double videoDuration = 0.0;
+    for (int t = 0; t < planes; ++t) videoDuration += (t%5 == 0 ? 5.0 : 20.0)/3;
     // Augmentation consumes the same RNG stream as both generated tracks.
     // Rebuild it for each request, including on a cache hit.
     for (size_t i = 0; i < job.refs.size(); ++i) {
@@ -260,10 +287,16 @@ void encodeReferences(const Source &src, const Request &job, Input &x, Reference
         auto condition = rng.draw(int(sample.size()));
         for (size_t k = 0; k < sample.size(); ++k)
             condition[k] = .999f*sample[k]+(1.f-.999f)*condition[k];
-        frameGrid(condition,ref.w/16,ref.h/16,1);
+        if (job.fl2va) {
+            int slot = i < job.keyframeSlots.size() ? job.keyframeSlots[i] : 0;
+            double kfTime = slot == 0 ? double(x.textRows) : (double(x.textRows) + videoDuration - 5.0/3.0);
+            double ignored = 0.0;
+            frameGridAt(condition, ref.w/16, ref.h/16, 1, kfTime, ignored);
+        } else {
+            frameGrid(condition,ref.w/16,ref.h/16,1);
+        }
     }
     x.referenceRows = int(x.videoIds.size());
-    int w = job.w/16,h = job.h/16, planes = ((job.frames-5)/17)*5+2;
     int count = int(std::nearbyint(job.frames*40./24));
     x.audioRows = count*2;
     x.videoRows = x.referenceRows+planes*(w/2)*(h/2);

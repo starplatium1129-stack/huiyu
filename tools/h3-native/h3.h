@@ -38,6 +38,9 @@ struct Blob {
 };
 struct Source {
     virtual Blob tensor(const string &key, const string &dtype, std::vector<int> shape) const = 0;
+    virtual bool hasDtype(const string &key, const string &dtype) const {
+        (void)key; (void)dtype; return false;
+    }
     virtual ~Source() = default;
 };
 
@@ -56,8 +59,14 @@ struct Reference {
 struct Request {
     std::vector<Reference> refs;
     std::vector<int> ids, tags;
+    std::vector<int> keyframeSlots; // 0 = first frame, 1 = last frame (FL2VA only)
     int w,h,frames;
     uint64_t seed;
+    bool fl2va = false;
+    bool useSlaLora = false;
+    bool useSolAttn = false;
+    float solTau = 0.0f;
+    string attentionMode = "sdpa";
 };
 struct Options;
 void conditionText(const Source &src, const Request &job, Input &x, const Options &opt);
@@ -71,6 +80,9 @@ struct Options {
     int repeat = 1;
     bool trace = false;
     size_t viewBudget = 0;
+    bool useSolAttn = false;
+    float solTau = 0.0f;
+    int sinkTokens = 0;
     fs::path output;
 };
 void infer(const Source &base, const Source &turbo, Input &input, const Options &options);

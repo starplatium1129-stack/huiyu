@@ -223,9 +223,22 @@ mod windows {
         // The release uses dynamic GGML backends. Its default discovery scans the
         // executable directory, cwd and GGML_BACKEND_PATH. Register the verified
         // CPU and accelerator before invoking sd_upscaler_create so it skips that scan.
+        let cpu_dll = if std::is_x86_feature_detected!("avx2")
+            && std::is_x86_feature_detected!("fma")
+            && leases.iter().any(|lease| {
+                lease
+                    .path()
+                    .file_name()
+                    .is_some_and(|name| name == "ggml-cpu-haswell.dll")
+            })
+        {
+            "ggml-cpu-haswell.dll"
+        } else {
+            "ggml-cpu-x64.dll"
+        };
         let names = [
             "ggml.dll",
-            "ggml-cpu-x64.dll",
+            cpu_dll,
             match backend {
                 "cuda0" => "ggml-cuda.dll",
                 "vulkan0" => "ggml-vulkan.dll",
