@@ -405,7 +405,8 @@ impl Service {
             batch.state.lock().await.concat_stage = "none";
             return Err(e);
         }
-        let work = transcode::concat(&self.transcode, &self.config.runtime_root, &batch.id, &outputs, &canvas, batch.input["inferenceEngine"] == "native", scope.clone());
+        let outputs_root = self.config.outputs_root();
+        let work = transcode::concat(&self.transcode, &outputs_root, &batch.id, &outputs, &canvas, batch.input["inferenceEngine"] == "native", scope.clone());
         tokio::pin!(work);
         let result = tokio::select! {result=&mut work=>result,_=cancel.cancelled()=>{scope.cancel();work.await}};
         match result {

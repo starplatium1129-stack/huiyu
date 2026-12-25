@@ -15,7 +15,7 @@ import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { ApiClientError } from '../../api/client.ts'
 import { controlApi } from '../../api/controlApi.ts'
 import type {
-  ControlStatus, ControlLogs, ControlOperationView, TtsApiPublicConfig, TtsEngine,
+  ControlStatus, ControlLogs, ControlOperationView, DownloadSourceMode, TtsApiPublicConfig, TtsEngine,
 } from '@/types/api'
 
 interface StatusHooks {
@@ -102,6 +102,11 @@ export function useControlStatus({ showToast }: StatusHooks) {
   const autoStartVoiceIssue = ref('')
   const canSaveAutoStartVoice = computed(() => statusLoaded.value && !statusError.value && !serviceChecking.value
     && !savingAutoStartVoice.value && pendingAutoStartVoice.value === null)
+
+  const downloadSourceMode = ref<DownloadSourceMode>('auto')
+  const savingDownloadSource = ref(false)
+  const downloadSourceIssue = ref('')
+  const canSaveDownloadSource = computed(() => statusLoaded.value && !statusError.value && !savingDownloadSource.value)
 
   const tunnelStatus = ref('')
   const tunnelManaged = ref(false)
@@ -287,6 +292,9 @@ export function useControlStatus({ showToast }: StatusHooks) {
         pendingAutoStartVoice.value = null
       } else if (autoStartVoice.value !== data.autoStartVoice) autoStartVoiceIssue.value = ''
       autoStartVoice.value = data.autoStartVoice
+    }
+    if (data.ok && !savingDownloadSource.value && (data.downloadSourceMode === 'auto' || data.downloadSourceMode === 'china' || data.downloadSourceMode === 'direct')) {
+      downloadSourceMode.value = data.downloadSourceMode
     }
 
     actionBusy.value = data.operation?.status === 'running'
@@ -536,6 +544,7 @@ export function useControlStatus({ showToast }: StatusHooks) {
     modeBusy, operation, operationSubmitting, applyOperationAdmission, serviceChecking, statusLoaded, statusError, scripts,
     sdHost, comfyHost, ttsHost, ttsEngine, ttsApi, activeVoiceEngine, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt, voiceNatsumeRef, voiceNatsumePrompt, autoStartVoice, savingAutoStartVoice,
     pendingAutoStartVoice, autoStartVoiceIssue, canSaveAutoStartVoice,
+    downloadSourceMode, savingDownloadSource, downloadSourceIssue, canSaveDownloadSource,
     tunnelStatus, tunnelManaged, shareLink, shareLinkFailed, clearShareLink, localLink, uptime, actionBusy, webBuild,
     feedbackText, actionNote, overviewFeedback, imageProvider, nativeRuntimeFilesReady, logs, logBoxEl,
     logsOpen, logsLoading, logsLoaded, logsError, logsSummary,

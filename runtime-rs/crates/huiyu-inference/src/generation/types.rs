@@ -11,6 +11,28 @@ pub struct Config {
     pub runtime_root: PathBuf,
 }
 
+impl Config {
+    fn workspace_dir(&self, env_var: &str, relative: &str) -> PathBuf {
+        std::env::var_os(env_var)
+            .filter(|value| !value.is_empty())
+            .map(PathBuf::from)
+            .filter(|path| path.is_absolute())
+            .unwrap_or_else(|| self.ai_workspace_root.join(relative))
+    }
+
+    pub fn outputs_root(&self) -> PathBuf {
+        self.workspace_dir("AICS_OUTPUTS_ROOT", "outputs")
+    }
+
+    pub fn cache_root(&self) -> PathBuf {
+        self.workspace_dir("AICS_CACHE_ROOT", "cache")
+    }
+
+    pub fn sdcpp_tmp_root(&self) -> PathBuf {
+        self.workspace_dir("AICS_SDCPP_TMP_ROOT", "tmp/sdcpp")
+    }
+}
+
 #[derive(Deserialize)]
 pub(super) struct Lora {
     pub id: String,

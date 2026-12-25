@@ -160,10 +160,10 @@ onUnmounted(() => release())
     <div class="media-onboarding-shell">
       <header class="media-onboarding-head">
         <div>
-          <span class="media-onboarding-kicker">{{ t('firstSetup') }}</span>
-          <h1 :id="titleId">{{ t('heading') }}</h1>
+          <span class="media-onboarding-kicker">{{ desktopAssistant ? t('desktopFirstSetup') : t('firstSetup') }}</span>
+          <h1 :id="titleId">{{ desktopAssistant ? t('desktopHeading') : t('heading') }}</h1>
           <p class="media-onboarding-sub">
-            {{ t('description') }}
+            {{ desktopAssistant ? t('desktopDescription') : t('description') }}
           </p>
         </div>
         <button
@@ -175,6 +175,12 @@ onUnmounted(() => release())
           <ArchiveIcon name="close" />
         </button>
       </header>
+
+      <ol v-if="desktopAssistant" class="media-onboarding-steps" aria-label="Setup steps">
+        <li><span>1</span><strong>{{ t('stepDrive') }}</strong></li>
+        <li><span>2</span><strong>{{ t('stepPrepare') }}</strong></li>
+        <li><span>3</span><strong>{{ t('stepDraw') }}</strong></li>
+      </ol>
 
       <UiLanguageSelector show-save-status />
 
@@ -301,6 +307,39 @@ onUnmounted(() => release())
   color: var(--text-secondary);
   font-size: var(--fs-label);
   line-height: 1.7;
+}
+.media-onboarding-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.media-onboarding-steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  background: var(--bg-deep);
+  font-size: var(--fs-label-xs);
+}
+.media-onboarding-steps span {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--accent-soft, var(--bg-surface));
+  color: var(--accent);
+  font-weight: 700;
+}
+.media-onboarding-steps strong {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 .media-onboarding-close {
   flex: none;

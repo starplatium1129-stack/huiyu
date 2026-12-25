@@ -127,6 +127,14 @@
           </span>
         </label>
 
+        <DownloadSourceSelector
+          :mode="controlStatus.downloadSourceMode.value"
+          :saving="controlStatus.savingDownloadSource.value"
+          :disabled="!controlStatus.canSaveDownloadSource.value"
+          :issue="controlStatus.downloadSourceIssue.value"
+          @select="controlActions.saveDownloadSource"
+        />
+
         <details class="media-mirror-details">
           <summary><ArchiveIcon name="gear" />{{ resourceLibraryText('mirrorSettings') }}</summary>
           <div class="media-mirror-form">
@@ -212,6 +220,8 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import SetupTransferProgress from '@/components/control/SetupTransferProgress.vue'
 import ResourceInstallEntry from '@/components/control/ResourceInstallEntry.vue'
+import DownloadSourceSelector from '@/components/control/DownloadSourceSelector.vue'
+import { useControlContext } from '@/composables/control/useControlContext'
 import { hasResourceAssistant } from '@/platform/desktop/resourceAssistant'
 import { formatPackBytes, formatPackSpeed, useMediaPacks } from '@/composables/useMediaPacks'
 import { type MediaPackItem, resourceApi } from '@/api/resourceApi'
@@ -422,6 +432,7 @@ function useResourceLibrary(active: () => boolean) {
 }
 
 const props = defineProps<{ active: boolean }>()
+const { status: controlStatus, actions: controlActions } = useControlContext()
 const library = useResourceLibrary(() => props.active)
 const mediaPacks = useMediaPacks()
 const desktop = hasResourceAssistant()

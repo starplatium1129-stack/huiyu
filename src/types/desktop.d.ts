@@ -7,6 +7,9 @@ interface DesktopAiWorkspace {
   exists: boolean
   activeRoot: string
   restartRequired: boolean
+  isDefaultLocation?: boolean
+  suggestedRoot?: string | null
+  suggestedFreeBytes?: number | null
 }
 
 interface CompanionViewportPoint { x: number; y: number }

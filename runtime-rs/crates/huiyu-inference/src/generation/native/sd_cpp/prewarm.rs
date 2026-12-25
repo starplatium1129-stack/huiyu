@@ -471,7 +471,7 @@ pub(in super::super) async fn prewarm_sd_cpp(
     let started = Instant::now();
     let mut server = spawn_server(&inner.native, None, runner, &installed, &components, identity,
         false, false, None, cancel, spec["modelArgs"].as_str(), &plan.settings.loras_root, &plan.loras,
-        &inner.config.runtime_root).await?;
+        &inner.config.cache_root(), &inner.config.sdcpp_tmp_root()).await?;
     if server.uses_worker()
         && foreground.load(Ordering::Acquire)
         && !cancel.is_cancelled()

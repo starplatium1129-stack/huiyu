@@ -3,12 +3,16 @@ use super::{
     archive::{self, PackKind},
     storage::{
         InstalledRecord, RemoteArchive, RemotePack, RemotePatch, TaskState, build_candidates,
-        download_offset, effective_base_version, is_sha256, now_ms, read_json_file,
-        resolve_patch_chain, valid_http_url, write_json_atomic,
+        candidate_label, download_offset, effective_base_version, is_sha256, now_ms,
+        read_json_file, resolve_patch_chain, valid_http_url, write_json_atomic,
     },
 };
+use crate::download_transport::{
+    self as transfer, CopyError, Error as TransferError, ParallelProgress, ParallelRangeConfig,
+    ParallelRangeOutcome,
+};
 use futures_util::StreamExt;
-use reqwest::header::{HeaderMap, RANGE};
+use reqwest::header::{HeaderMap, IF_RANGE, RANGE};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::{
@@ -148,8 +152,11 @@ impl MediaPacksService {
         struct PartMeta {
             sha256: String,
             bytes: u64,
+            #[serde(default)]
+            etag: Option<String>,
         }
         let saved_meta: Option<PartMeta> = read_json_file(&meta_path);
+        let mut saved_etag = saved_meta.as_ref().and_then(|m| m.etag.clone());
         let mut offset = fs::metadata(&part_path)
             .ok()
             .filter(|m| m.is_file())
@@ -163,12 +170,14 @@ impl MediaPacksService {
         {
             let _ = fs::remove_file(&part_path);
             offset = 0;
+            saved_etag = None;
         }
         write_json_atomic(
             &meta_path,
             &PartMeta {
                 sha256: archive.sha256.clone(),
                 bytes: archive.bytes,
+                etag: saved_etag.clone(),
             },
         )?;
 
@@ -177,56 +186,67 @@ impl MediaPacksService {
             t.bytes = prior_bytes.saturating_add(offset);
             t.total = grand_total;
             t.speed_bps = 0;
-            t.message = format!("正在连接下载源：{step_label}…");
+            t.message = format!("正在测速优选下载源：{step_label}…");
         });
 
         if offset < archive.bytes {
-            let mirror = mirror.map(str::to_owned).unwrap_or_else(||self.settings().mirror_origin);
-            let candidates = build_candidates(&archive.url, &mirror);
+            let mirror = mirror.map(str::to_owned).unwrap_or_else(|| self.settings().mirror_origin);
+            let initial_candidates = build_candidates(&archive.url, &mirror);
+            let raw_urls: Vec<String> = initial_candidates.iter().map(|(u, _)| u.clone()).collect();
+            let http_client = self.client.current();
+            let probe = transfer::probe_candidates(
+                &http_client,
+                &archive.url,
+                raw_urls,
+                Some(archive.bytes),
+                false,
+                cancel,
+            )
+            .await
+            .map_err(|e| match e {
+                TransferError::Cancelled => "CANCELLED".to_owned(),
+                _ => "下载源测速失败".to_owned(),
+            })?;
+            let mut candidates: Vec<(String, String)> = probe
+                .ordered
+                .into_iter()
+                .map(|u| {
+                    let label = candidate_label(&u, &archive.url, &mirror);
+                    (u, label)
+                })
+                .collect();
             let mut downloaded = false;
             let mut last_error = String::from("所有下载源均连接失败");
 
-            for (candidate_url, mirror_label) in candidates {
-                if cancel.is_cancelled() {
-                    return Err("CANCELLED".into());
-                }
-                self.update_task(|t| {
-                    t.mirror_label = mirror_label.clone();
-                    t.message = format!("正在通过{mirror_label}下载{step_label}…");
-                });
-                let mut headers = HeaderMap::new();
-                if offset > 0
-                    && let Ok(val) = format!("bytes={offset}-").parse()
+            // Large archives (> 32 MiB remaining): use 4-8 thread Range parallel download with ETag checks.
+            if archive.bytes.saturating_sub(offset) > transfer::PARALLEL_MIN_BYTES
+                && (probe.range_supported || candidates.len() == 1)
+                && let Some((top_url, top_label)) = candidates.first().cloned()
+                && let Ok(parsed_url) = url::Url::parse(&top_url)
+            {
+                let start = if offset > 0
+                    && saved_etag.is_some()
+                    && probe.etag.is_some()
+                    && saved_etag != probe.etag
                 {
-                    headers.insert(RANGE, val);
-                }
-                let response = tokio::select! {
-                    biased;
-                    _ = cancel.cancelled() => return Err("CANCELLED".into()),
-                    res = tokio::time::timeout(Duration::from_secs(25), self.client.current().get(&candidate_url).headers(headers).send()) => {
-                        match res {
-                            Ok(Ok(r)) => r,
-                            Ok(Err(e)) => { last_error = format!("{mirror_label}连接失败：{e}"); continue; }
-                            Err(_) => { last_error = format!("{mirror_label}连接超时"); continue; }
-                        }
-                    }
+                    0
+                } else {
+                    offset
                 };
-                let status = response.status();
-                if !status.is_success() {
-                    if status.as_u16() == 416 && offset > 0 {
-                        let _ = fs::remove_file(&part_path);
-                        offset = 0;
-                    }
-                    last_error = format!("{mirror_label}返回 HTTP {}", status.as_u16());
-                    continue;
-                }
-                let total = archive.bytes;
-                let Some(start) = download_offset(&response, offset, total) else {
-                    last_error = format!("{mirror_label} 返回的下载范围或长度与索引不匹配");
-                    continue;
-                };
-                offset = start;
-                let append = offset > 0;
+                let active_etag = probe.etag.clone().or_else(|| (start > 0).then(|| saved_etag.clone()).flatten());
+                let _ = write_json_atomic(
+                    &meta_path,
+                    &PartMeta {
+                        sha256: archive.sha256.clone(),
+                        bytes: archive.bytes,
+                        etag: active_etag.clone(),
+                    },
+                );
+                self.update_task(|t| {
+                    t.mirror_label = top_label.clone();
+                    t.message = format!("正在通过{top_label}多线程下载{step_label}…");
+                });
+                let append = start > 0;
                 let std_file = fs::OpenOptions::new()
                     .write(true)
                     .create(true)
@@ -235,76 +255,249 @@ impl MediaPacksService {
                     .open(&part_path)
                     .map_err(|e| format!("打开下载缓存文件失败：{e}"))?;
                 let mut writer = BufWriter::with_capacity(256 * 1024, tokio::fs::File::from_std(std_file));
-                let mut stream = response.bytes_stream();
-                let mut received = offset;
-                let mut window_bytes = 0u64;
                 let mut last_tick = Instant::now();
-                let mut stream_err = None;
-
-                loop {
-                    let next_chunk = tokio::select! {
-                        biased;
-                        _ = cancel.cancelled() => {
-                            let _ = writer.flush().await;
-                            self.update_task(|t| t.bytes = prior_bytes.saturating_add(received));
-                            return Err("CANCELLED".into());
-                        }
-                        item = tokio::time::timeout(Duration::from_secs(30), stream.next()) => item,
-                    };
-                    match next_chunk {
-                        Ok(Some(Ok(chunk))) => {
-                            let n = chunk.len() as u64;
-                            if received.saturating_add(n) > total {
-                                stream_err = Some(format!("{mirror_label} 返回的下载数据超过索引大小"));
-                                break;
+                let mut last_bytes = start;
+                let config = ParallelRangeConfig::for_transfer(start, archive.bytes, active_etag, false);
+                let parallel_res = transfer::copy_parallel_ranges(
+                    &http_client,
+                    parsed_url,
+                    &mut writer,
+                    config,
+                    cancel,
+                    || Ok::<(), String>(()),
+                    |progress: ParallelProgress| {
+                        let elapsed = last_tick.elapsed();
+                        let bps = if elapsed >= Duration::from_millis(250) {
+                            let delta = progress.received.saturating_sub(last_bytes);
+                            let rate = ((delta as f64) / elapsed.as_secs_f64()).round() as u64;
+                            last_bytes = progress.received;
+                            last_tick = Instant::now();
+                            Some(rate)
+                        } else {
+                            None
+                        };
+                        self.update_task(|t| {
+                            t.bytes = prior_bytes.saturating_add(progress.received);
+                            t.total = grand_total;
+                            if let Some(rate) = bps {
+                                t.speed_bps = rate;
                             }
-                            if let Err(e) = writer.write_all(&chunk).await {
-                                stream_err = Some(format!("写入磁盘失败：{e}"));
-                                break;
-                            }
-                            received += n;
-                            window_bytes += n;
-                            let elapsed = last_tick.elapsed();
-                            if elapsed >= Duration::from_millis(250) {
-                                let bps = ((window_bytes as f64) / elapsed.as_secs_f64()).round() as u64;
-                                self.update_task(|t| {
-                                    t.bytes = prior_bytes.saturating_add(received);
-                                    t.total = grand_total;
-                                    t.speed_bps = bps;
-                                });
-                                window_bytes = 0;
-                                last_tick = Instant::now();
-                            }
+                        });
+                        Ok(())
+                    },
+                )
+                .await;
+                let _ = writer.flush().await;
+                drop(writer);
+                match parallel_res {
+                    Ok(ParallelRangeOutcome::Complete { bytes, etag }) => {
+                        offset = bytes;
+                        if etag.is_some() {
+                            saved_etag = etag;
                         }
-                        Ok(Some(Err(e))) => {
-                            stream_err = Some(format!("{mirror_label}传输中断：{e}"));
-                            break;
+                        transfer::note_host_success(&top_url, None);
+                        self.update_task(|t| {
+                            t.bytes = prior_bytes.saturating_add(bytes);
+                            t.total = grand_total;
+                        });
+                        downloaded = true;
+                    }
+                    Ok(ParallelRangeOutcome::Fallback {
+                        committed,
+                        retry_other_source,
+                        ..
+                    }) => {
+                        offset = committed;
+                        self.update_task(|t| {
+                            t.bytes = prior_bytes.saturating_add(committed);
+                            t.total = grand_total;
+                        });
+                        if retry_other_source && candidates.len() > 1 {
+                            transfer::note_host_failure(&top_url);
+                            candidates.rotate_left(1);
                         }
-                        Ok(None) => break,
-                        Err(_) => {
-                            stream_err = Some(format!("{mirror_label}读取超时"));
-                            break;
+                    }
+                    Err(CopyError::Transfer(TransferError::Cancelled)) => {
+                        return Err("CANCELLED".into());
+                    }
+                    Err(CopyError::Transfer(_)) | Err(CopyError::Observer(_)) => {
+                        offset = fs::metadata(&part_path)
+                            .ok()
+                            .filter(|m| m.is_file())
+                            .map(|m| m.len())
+                            .unwrap_or(offset);
+                        if candidates.len() > 1 {
+                            transfer::note_host_failure(&top_url);
+                            candidates.rotate_left(1);
                         }
                     }
                 }
-                writer.flush().await.map_err(|e| format!("刷盘失败：{e}"))?;
-                drop(writer);
-                offset = received;
-                self.update_task(|t| {
-                    t.bytes = prior_bytes.saturating_add(received);
-                    t.total = grand_total;
-                });
+            }
 
-                if let Some(err) = stream_err {
-                    last_error = err;
-                    continue;
+            if !downloaded {
+                'retry_rounds: for round in 0..=3 {
+                    for (candidate_url, mirror_label) in &candidates {
+                        if cancel.is_cancelled() {
+                            return Err("CANCELLED".into());
+                        }
+                        self.update_task(|t| {
+                            t.mirror_label = mirror_label.clone();
+                            t.message = if round == 0 {
+                                format!("正在通过{mirror_label}下载{step_label}…")
+                            } else {
+                                format!("连接波动，正在通过{mirror_label}重试下载{step_label}（{round}/3）…")
+                            };
+                        });
+                        let mut headers = HeaderMap::new();
+                        if offset > 0
+                            && let Ok(val) = format!("bytes={offset}-").parse()
+                        {
+                            headers.insert(RANGE, val);
+                            if let Some(etag) = &saved_etag
+                                && let Ok(etag_val) = etag.parse()
+                            {
+                                headers.insert(IF_RANGE, etag_val);
+                            }
+                        }
+                        let response = tokio::select! {
+                            biased;
+                            _ = cancel.cancelled() => return Err("CANCELLED".into()),
+                            res = tokio::time::timeout(Duration::from_secs(15), http_client.get(candidate_url).headers(headers).send()) => {
+                                match res {
+                                    Ok(Ok(r)) => r,
+                                    Ok(Err(e)) => {
+                                        transfer::note_host_failure(candidate_url);
+                                        last_error = format!("{mirror_label}连接失败：{e}");
+                                        continue;
+                                    }
+                                    Err(_) => {
+                                        transfer::note_host_failure(candidate_url);
+                                        last_error = format!("{mirror_label}连接超时");
+                                        continue;
+                                    }
+                                }
+                            }
+                        };
+                        let status = response.status();
+                        if !status.is_success() {
+                            if status.as_u16() == 416 && offset > 0 {
+                                let _ = fs::remove_file(&part_path);
+                                offset = 0;
+                                saved_etag = None;
+                            }
+                            transfer::note_host_failure(candidate_url);
+                            last_error = format!("{mirror_label}返回 HTTP {}", status.as_u16());
+                            continue;
+                        }
+                        let total = archive.bytes;
+                        let Some(start) = download_offset(&response, offset, total) else {
+                            transfer::note_host_failure(candidate_url);
+                            last_error = format!("{mirror_label} 返回的下载范围或长度与索引不匹配");
+                            continue;
+                        };
+                        if let Some(resp_etag) = transfer::strong_etag(response.headers()) {
+                            saved_etag = Some(resp_etag);
+                            let _ = write_json_atomic(
+                                &meta_path,
+                                &PartMeta {
+                                    sha256: archive.sha256.clone(),
+                                    bytes: archive.bytes,
+                                    etag: saved_etag.clone(),
+                                },
+                            );
+                        }
+                        offset = start;
+                        let append = offset > 0;
+                        let std_file = fs::OpenOptions::new()
+                            .write(true)
+                            .create(true)
+                            .append(append)
+                            .truncate(!append)
+                            .open(&part_path)
+                            .map_err(|e| format!("打开下载缓存文件失败：{e}"))?;
+                        let mut writer = BufWriter::with_capacity(256 * 1024, tokio::fs::File::from_std(std_file));
+                        let mut stream = response.bytes_stream();
+                        let mut received = offset;
+                        let mut window_bytes = 0u64;
+                        let mut last_tick = Instant::now();
+                        let mut stream_err = None;
+
+                        loop {
+                            let next_chunk = tokio::select! {
+                                biased;
+                                _ = cancel.cancelled() => {
+                                    let _ = writer.flush().await;
+                                    self.update_task(|t| t.bytes = prior_bytes.saturating_add(received));
+                                    return Err("CANCELLED".into());
+                                }
+                                item = tokio::time::timeout(Duration::from_secs(30), stream.next()) => item,
+                            };
+                            match next_chunk {
+                                Ok(Some(Ok(chunk))) => {
+                                    let n = chunk.len() as u64;
+                                    if received.saturating_add(n) > total {
+                                        stream_err = Some(format!("{mirror_label} 返回的下载数据超过索引大小"));
+                                        break;
+                                    }
+                                    if let Err(e) = writer.write_all(&chunk).await {
+                                        stream_err = Some(format!("写入磁盘失败：{e}"));
+                                        break;
+                                    }
+                                    received += n;
+                                    window_bytes += n;
+                                    let elapsed = last_tick.elapsed();
+                                    if elapsed >= Duration::from_millis(250) {
+                                        let bps = ((window_bytes as f64) / elapsed.as_secs_f64()).round() as u64;
+                                        self.update_task(|t| {
+                                            t.bytes = prior_bytes.saturating_add(received);
+                                            t.total = grand_total;
+                                            t.speed_bps = bps;
+                                        });
+                                        window_bytes = 0;
+                                        last_tick = Instant::now();
+                                    }
+                                }
+                                Ok(Some(Err(e))) => {
+                                    stream_err = Some(format!("{mirror_label}传输中断：{e}"));
+                                    break;
+                                }
+                                Ok(None) => break,
+                                Err(_) => {
+                                    stream_err = Some(format!("{mirror_label}读取超时"));
+                                    break;
+                                }
+                            }
+                        }
+                        writer.flush().await.map_err(|e| format!("刷盘失败：{e}"))?;
+                        drop(writer);
+                        offset = received;
+                        self.update_task(|t| {
+                            t.bytes = prior_bytes.saturating_add(received);
+                            t.total = grand_total;
+                        });
+
+                        if let Some(err) = stream_err {
+                            transfer::note_host_failure(candidate_url);
+                            last_error = err;
+                            continue;
+                        }
+                        if received != archive.bytes {
+                            transfer::note_host_failure(candidate_url);
+                            last_error = format!("{mirror_label}下载不完整（{received}/{} 字节）", archive.bytes);
+                            continue;
+                        }
+                        transfer::note_host_success(candidate_url, None);
+                        downloaded = true;
+                        break 'retry_rounds;
+                    }
+                    if round < 3 {
+                        tokio::select! {
+                            biased;
+                            _ = cancel.cancelled() => return Err("CANCELLED".into()),
+                            _ = tokio::time::sleep(Duration::from_secs(1 << round)) => {}
+                        }
+                    }
                 }
-                if received != archive.bytes {
-                    last_error = format!("{mirror_label}下载不完整（{received}/{} 字节）", archive.bytes);
-                    continue;
-                }
-                downloaded = true;
-                break;
             }
             if !downloaded {
                 return Err(format!("下载{step_label}失败：{last_error}"));

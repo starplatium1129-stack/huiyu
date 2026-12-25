@@ -45,4 +45,6 @@ export default {
   engineComfy: 'ComfyUI',
   remoteServeOn: 'Remote sharing on',
   diagnosticsNeedsCheck: 'Needs check',
+  advancedEngineTitle: 'Advanced engine & VRAM settings',
+  advancedEngineMeta: 'sd.cpp core · CUDA runtime · VRAM & offload policy',
 } satisfies Readonly<Record<InferenceSettingsPanelMessageKey, string>>

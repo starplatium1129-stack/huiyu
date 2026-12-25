@@ -283,11 +283,11 @@ pub(in crate::generation) mod recovery {
         Some(
             inner
                 .config
-                .runtime_root
+                .outputs_root()
                 .join(if video {
-                    "outputs/video"
+                    "video"
                 } else {
-                    "outputs/anima"
+                    "anima"
                 })
                 .join(format!("native-{id}.{}", if video { "mp4" } else { "png" })),
         )

@@ -303,6 +303,11 @@ mod configuration {
                     value
                 }
                 "autoStartVoice" if value.is_boolean() => value,
+                "downloadSourceMode"
+                    if matches!(value.as_str(), Some("auto" | "china" | "direct")) =>
+                {
+                    value
+                }
                 _ => return Err(ApiError::invalid(format!("不支持的配置字段或类型：{key}"))),
             };
             result.insert(key, value);
@@ -323,6 +328,10 @@ mod configuration {
             let saved = s.saved.read().unwrap();
             validated_patch(body, &saved)?
         };
+        let next_download_source = patch
+            .get("downloadSourceMode")
+            .and_then(Value::as_str)
+            .and_then(huiyu_core::download_transport::DownloadSourceMode::parse);
         let voice_changed = patch.get("ttsEngine").is_some()
             || patch.get("voices").is_some()
             || patch.get("ttsApi").is_some()
@@ -351,6 +360,9 @@ mod configuration {
             }, || {}).await?;
         } else {
             s.patch(patch).await?;
+        }
+        if let Some(mode) = next_download_source {
+            huiyu_core::download_transport::set_source_mode(mode);
         }
         let mut value = s.config_view();
         value["ok"] = json!(true);

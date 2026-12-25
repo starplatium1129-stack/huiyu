@@ -89,6 +89,12 @@ export function firstDrawingRoute(modelId: string, family: SetupDrawingFamily) {
   return { path: '/prompt-builder', query: { preparedModel: modelId, firstDraw: '1', engine } }
 }
 
+/** Detects an unmodified default Windows AppData AI workspace on the system drive (e.g. C:\Users\...\AppData\Roaming\...\AI). */
+export function isDefaultSystemAiWorkspace(path: string | null | undefined): boolean {
+  const normalized = (path ?? '').trim().replaceAll('/', '\\')
+  return /^c:\\.*\\appdata\\(?:roaming|local)\\.+\\ai\\?$/i.test(normalized)
+}
+
 /** Carry the selected task and storyboard view back from environment setup. */
 export function videoReturnLocation(query: LocationQuery) {
   return { path: '/video-studio', query: {

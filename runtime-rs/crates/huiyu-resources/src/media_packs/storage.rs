@@ -169,6 +169,10 @@ pub(super) fn now_ms() -> u64 {
 }
 
 pub(super) fn storage_root(config: &Config) -> PathBuf {
+    config.media_packs_root()
+}
+
+pub(super) fn legacy_storage_root(config: &Config) -> PathBuf {
     if config.is_packaged()
         && let Some(parent) = config.runtime_root.parent()
     {
@@ -231,31 +235,54 @@ pub(super) fn download_offset(response: &reqwest::Response, offset: u64, total: 
     }
 }
 
-pub(super) fn build_candidates(raw_url: &str, custom_mirror: &str) -> Vec<(String, String)> {
-    let mut out: Vec<(String, String)> = Vec::new();
-    let mut push = |url: String, label: String| {
-        if !out.iter().any(|(existing, _)| existing == &url) {
-            out.push((url, label));
-        }
-    };
+pub(super) fn candidate_label(url: &str, raw_url: &str, custom_mirror: &str) -> String {
     let mirror = custom_mirror.trim().trim_end_matches('/');
-    if !mirror.is_empty() && raw_url.starts_with("https://github.com/") {
-        push(format!("{mirror}/{raw_url}"), "自定义镜像".into());
+    if !mirror.is_empty() && url.starts_with(mirror) && url != raw_url {
+        return "自定义镜像".into();
+    }
+    if url == raw_url {
+        return if raw_url.starts_with("https://github.com/") {
+            "GitHub 直连".into()
+        } else {
+            "下载源直连".into()
+        };
+    }
+    match url::Url::parse(url).ok().and_then(|u| u.host_str().map(str::to_ascii_lowercase)) {
+        Some(h) if h.contains("modelscope.cn") => format!("魔搭镜像 ({h})"),
+        Some(h) if h.contains("hf-mirror.com") => format!("HF-Mirror 镜像 ({h})"),
+        Some(h) => format!("镜像加速 ({h})"),
+        None => "镜像加速".into(),
+    }
+}
+
+pub(super) fn build_candidates(raw_url: &str, custom_mirror: &str) -> Vec<(String, String)> {
+    let mut urls: Vec<String> = Vec::new();
+    let mirror = custom_mirror.trim().trim_end_matches('/');
+    let custom_url = (!mirror.is_empty() && raw_url.starts_with("https://github.com/"))
+        .then(|| format!("{mirror}/{raw_url}"));
+    if let Some(custom) = &custom_url {
+        urls.push(custom.clone());
     }
     for m in download_transport::public_mirrors(raw_url) {
-        let label = url::Url::parse(&m)
-            .ok()
-            .and_then(|u| u.host_str().map(|h| format!("镜像加速 ({h})")))
-            .unwrap_or_else(|| "镜像加速".into());
-        push(m, label);
+        if !urls.contains(&m) {
+            urls.push(m);
+        }
     }
-    let direct = if raw_url.starts_with("https://github.com/") {
-        "GitHub 直连"
-    } else {
-        "下载源直连"
-    };
-    push(raw_url.to_owned(), direct.into());
-    out
+    if !urls.iter().any(|u| u == raw_url) {
+        urls.push(raw_url.to_owned());
+    }
+    let mut ordered = download_transport::order_candidates(raw_url, urls);
+    if let Some(custom) = custom_url {
+        ordered.retain(|u| u != &custom);
+        ordered.insert(0, custom);
+    }
+    ordered
+        .into_iter()
+        .map(|u| {
+            let label = candidate_label(&u, raw_url, custom_mirror);
+            (u, label)
+        })
+        .collect()
 }
 
 pub(super) fn count_bundled_portraits(assets_root: &Path) -> (usize, u64) {

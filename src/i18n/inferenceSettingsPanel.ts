@@ -45,6 +45,8 @@ const messages = {
   engineComfy: 'ComfyUI',
   remoteServeOn: '远程共享开',
   diagnosticsNeedsCheck: '配置待检查',
+  advancedEngineTitle: '高级引擎与显存设置（专业用户）',
+  advancedEngineMeta: 'sd.cpp 核心 · CUDA 运行库 · 显存与卸载策略',
 } as const
 
 export type InferenceSettingsPanelMessageKey = keyof typeof messages

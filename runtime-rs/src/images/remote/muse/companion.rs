@@ -97,7 +97,7 @@ pub(crate) async fn drawing_options(
                 model["capabilities"]["mask"].clone()
             };
             json!({"id":id,"label":model["label"],"family":family,"available":model["available"],
-                "zeroPython":model["engine"] == "sd-cpp",
+                "zeroPython":model["zeroPython"] == true || model["engine"] == "sd-cpp",
                 "catalogRecipes":recipe_models.contains(&id),"sizes":model["sizes"],"sizeLimits":size_limits,
                 "defaultSize":default_size,"defaults":model["defaults"],"negative":model["capabilities"]["negative"],
                 "img2img":img2img,"mask":mask,"maxReferenceImages":model["capabilities"]["maxReferenceImages"],

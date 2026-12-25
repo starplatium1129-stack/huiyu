@@ -3,7 +3,10 @@ use super::{
     Error, Result, Value, config::cancelled, fs, json, lease, lifecycle::Operation, manifest,
     policy,
 };
-use crate::download_transport::{self as transfer, CopyError, CopyEvent};
+use crate::download_transport::{
+    self as transfer, CopyError, CopyEvent, Error as TransferError, ParallelProgress,
+    ParallelRangeConfig, ParallelRangeOutcome,
+};
 use std::{
     path::{Path, PathBuf},
     time::Duration,
@@ -33,6 +36,34 @@ fn publish(op: &Operation, partial: &Path, target: &Path, entry: &manifest::Entr
     fs::sync(target.parent().unwrap())?;
     op.event("downloaded", json!({"path":entry.path}))
 }
+fn is_retryable_transfer(cause: &TransferError) -> bool {
+    transfer::is_retryable_error(cause)
+}
+
+fn open_partial(partial: &Path, start: u64) -> Result<BufWriter<tokio::fs::File>> {
+    fs::safe(partial, true, false)?;
+    let mut options = std::fs::OpenOptions::new();
+    options
+        .write(true)
+        .create(true)
+        .append(start > 0)
+        .truncate(start == 0);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    let opened = options.open(partial)?;
+    fs::safe(partial, false, false)?;
+    if crate::file_identity::opened(&opened)? != crate::file_identity::path(partial, false)? {
+        return Err(Error::new("FILE_CHANGED", "Partial changed while opening"));
+    }
+    Ok(BufWriter::with_capacity(
+        256 * 1024,
+        tokio::fs::File::from_std(opened),
+    ))
+}
+
 async fn entry(
     op: &Operation,
     client: &reqwest::Client,
@@ -48,125 +79,301 @@ async fn entry(
     let key = super::digest(&entry.path);
     let partial = parts.join(format!("{key}.part"));
     let checkpoint = parts.join(format!("{key}.json"));
-    let saved = fs::json(&checkpoint, true, false)?.unwrap_or(Value::Null);
-    let mut stat = fs::safe(&partial, true, false)?;
-    if stat
-        .as_ref()
-        .is_some_and(|stat| !stat.is_file() || stat.len() > entry.bytes)
-    {
-        return Err(Error::new("PARTIAL_INVALID", "Invalid partial resource"));
-    }
-    if stat.is_some() && (saved["sha256"] != entry.sha256 || saved["bytes"] != entry.bytes) {
-        fs::remove(&partial)?;
-        stat = None;
-    }
-    let mut offset = stat.as_ref().map(|stat| stat.len()).unwrap_or(0);
-    if stat.is_some() && offset == entry.bytes {
-        if matches(op, partial.clone(), entry.clone()).await? {
-            return publish(op, &partial, &target, entry);
+    let source_url = policy::source_url(release, &release["source"], &entry.path)?;
+
+    let mut parallel_allowed = entry.bytes > transfer::PARALLEL_MIN_BYTES;
+    const MAX_RETRIES: usize = 3;
+
+    for attempt in 0..=MAX_RETRIES {
+        op.check()?;
+        let saved = fs::json(&checkpoint, true, false)?.unwrap_or(Value::Null);
+        let mut stat = fs::safe(&partial, true, false)?;
+        if stat
+            .as_ref()
+            .is_some_and(|stat| !stat.is_file() || stat.len() > entry.bytes)
+        {
+            return Err(Error::new("PARTIAL_INVALID", "Invalid partial resource"));
         }
-        fs::remove(&partial)?;
-        offset = 0;
-    }
-    fs::space(&op.ctx.store, entry.bytes - offset + 65536)?;
-    let previous = strong(saved["etag"].as_str());
-    let mut headers = reqwest::header::HeaderMap::new();
-    if offset > 0 {
-        headers.insert("range", format!("bytes={offset}-").parse().unwrap());
-        if let Some(etag) = &previous {
-            headers.insert(
-                "if-range",
-                etag.parse()
-                    .map_err(|_| Error::new("PARTIAL_INVALID", "Invalid checkpoint ETag"))?,
-            );
+        if stat.is_some() && (saved["sha256"] != entry.sha256 || saved["bytes"] != entry.bytes) {
+            fs::remove(&partial)?;
+            stat = None;
         }
-    }
-    let mut response = http::response(
-        client,
-        policy::source_url(release, &release["source"], &entry.path)?,
-        headers,
-        &op.cancel,
-    )
-    .await?;
-    let mut start = http::range(
-        &response,
-        offset,
-        entry.bytes,
+        let mut offset = stat.as_ref().map(|stat| stat.len()).unwrap_or(0);
+        if stat.is_some() && offset == entry.bytes {
+            if matches(op, partial.clone(), entry.clone()).await? {
+                return publish(op, &partial, &target, entry);
+            }
+            fs::remove(&partial)?;
+            offset = 0;
+        }
+        fs::space(&op.ctx.store, entry.bytes - offset + 65536)?;
+        let previous = strong(saved["etag"].as_str());
+
+        if parallel_allowed && entry.bytes.saturating_sub(offset) > transfer::PARALLEL_MIN_BYTES {
+            let probe_end = entry.bytes.saturating_sub(1).min(1023);
+            let mut probe_headers = reqwest::header::HeaderMap::new();
+            probe_headers.insert("range", format!("bytes=0-{probe_end}").parse().unwrap());
+            let probe = transfer::response(
+                client,
+                source_url.clone(),
+                probe_headers,
+                Duration::from_secs(15),
+                &op.cancel,
+                true,
+            )
+            .await;
+            match probe {
+                Ok(resp)
+                    if transfer::partial_range(&resp, 0, probe_end, entry.bytes, None).is_ok() =>
+                {
+                    let etag = strong(
+                        resp.headers()
+                            .get("etag")
+                            .and_then(|value| value.to_str().ok()),
+                    );
+                    drop(resp);
+                    let start = if offset > 0 && previous.is_some() && etag != previous {
+                        0
+                    } else {
+                        offset
+                    };
+                    fs::space(&op.ctx.store, entry.bytes - start + 65536)?;
+                    fs::write_json(
+                        &checkpoint,
+                        &json!({"schemaVersion":1,"sha256":entry.sha256,"bytes":entry.bytes,"etag":etag}),
+                    )?;
+                    let mut output = open_partial(&partial, start)?;
+                    let config = ParallelRangeConfig::for_transfer(start, entry.bytes, etag, true);
+                    let res = transfer::copy_parallel_ranges(
+                        client,
+                        source_url.clone(),
+                        &mut output,
+                        config,
+                        &op.cancel,
+                        || {
+                            op.check()?;
+                            fs::safe(&partial, false, false).map(|_| ())
+                        },
+                        |progress: ParallelProgress| {
+                            op.check()?;
+                            op.event(
+                                "download-progress",
+                                json!({
+                                    "path": entry.path,
+                                    "bytes": progress.received,
+                                    "total": entry.bytes,
+                                    "resumedFrom": start
+                                }),
+                            )
+                        },
+                    )
+                    .await;
+                    let synced = async {
+                        output.flush().await?;
+                        output.get_ref().sync_all().await
+                    }
+                    .await;
+                    drop(output);
+                    match res {
+                        Ok(ParallelRangeOutcome::Complete { etag: final_etag, .. }) => {
+                            synced?;
+                            if final_etag.is_some() {
+                                let _ = fs::write_json(
+                                    &checkpoint,
+                                    &json!({"schemaVersion":1,"sha256":entry.sha256,"bytes":entry.bytes,"etag":final_etag}),
+                                );
+                            }
+                            break;
+                        }
+                        Ok(ParallelRangeOutcome::Fallback { cause, .. }) => {
+                            let _ = synced;
+                            if matches!(
+                                cause,
+                                TransferError::Range | TransferError::Status(200 | 416)
+                            ) {
+                                parallel_allowed = false;
+                            }
+                            if is_retryable_transfer(&cause) && attempt < MAX_RETRIES {
+                                tokio::select! {
+                                    biased;
+                                    _ = op.cancel.cancelled() => return Err(Error::new("CANCELLED", "Download cancelled")),
+                                    _ = tokio::time::sleep(Duration::from_secs(1 << attempt)) => {}
+                                }
+                                continue;
+                            }
+                            parallel_allowed = false;
+                            // Refresh offset after partial parallel commit before single-stream fallback.
+                            offset = fs::safe(&partial, true, false)?
+                                .map(|m| m.len())
+                                .unwrap_or(0);
+                        }
+                        Err(CopyError::Transfer(cause))
+                            if is_retryable_transfer(&cause) && attempt < MAX_RETRIES =>
+                        {
+                            let _ = synced;
+                            tokio::select! {
+                                biased;
+                                _ = op.cancel.cancelled() => return Err(Error::new("CANCELLED", "Download cancelled")),
+                                _ = tokio::time::sleep(Duration::from_secs(1 << attempt)) => {}
+                            }
+                            continue;
+                        }
+                        Err(CopyError::Transfer(cause)) => return Err(http::error(cause)),
+                        Err(CopyError::Observer(cause)) => return Err(cause),
+                    }
+                }
+                Ok(_) => {
+                    parallel_allowed = false;
+                }
+                Err(cause) if is_retryable_transfer(&cause) && attempt < MAX_RETRIES => {
+                    tokio::select! {
+                        biased;
+                        _ = op.cancel.cancelled() => return Err(Error::new("CANCELLED", "Download cancelled")),
+                        _ = tokio::time::sleep(Duration::from_secs(1 << attempt)) => {}
+                    }
+                    continue;
+                }
+                Err(TransferError::Cancelled) => {
+                    return Err(Error::new("CANCELLED", "Download cancelled"));
+                }
+                Err(_) => {
+                    parallel_allowed = false;
+                }
+            }
+        }
+
+        let mut headers = reqwest::header::HeaderMap::new();
         if offset > 0 {
-            previous.as_deref()
-        } else {
-            None
-        },
-    );
-    if offset > 0
-        && (response.status() == reqwest::StatusCode::RANGE_NOT_SATISFIABLE
-            || start
-                .as_ref()
-                .is_err_and(|error| error.code == "HTTP_RANGE"))
-    {
-        // A stale validator or rejected range must not trap every recovery on
-        // the same checkpoint. Retry once without Range, retaining the partial
-        // until a valid full response is available. Never retry network errors.
-        drop(response);
-        op.check()?;
-        response = http::response(
-            client,
-            policy::source_url(release, &release["source"], &entry.path)?,
-            reqwest::header::HeaderMap::new(),
-            &op.cancel,
-        )
-        .await?;
-        start = http::range(&response, 0, entry.bytes, None);
-    }
-    let start = start?;
-    fs::space(&op.ctx.store, entry.bytes - start + 65536)?;
-    let etag = strong(
-        response
-            .headers()
-            .get("etag")
-            .and_then(|value| value.to_str().ok()),
-    );
-    fs::write_json(
-        &checkpoint,
-        &json!({"schemaVersion":1,"sha256":entry.sha256,"bytes":entry.bytes,"etag":etag}),
-    )?;
-    fs::safe(&partial, true, false)?;
-    let mut options = std::fs::OpenOptions::new();
-    options
-        .write(true)
-        .create(true)
-        .append(start > 0)
-        .truncate(start == 0);
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::OpenOptionsExt;
-        options.mode(0o600);
-    }
-    let opened = options.open(&partial)?;
-    fs::safe(&partial, false, false)?;
-    if crate::file_identity::opened(&opened)? != crate::file_identity::path(&partial, false)? {
-        return Err(Error::new("FILE_CHANGED", "Partial changed while opening"));
-    }
-    let mut output = BufWriter::with_capacity(256 * 1024, tokio::fs::File::from_std(opened));
-    let copied = transfer::copy(response, &mut output, start, entry.bytes, Duration::from_secs(30), &op.cancel, |event| {
-        op.check()?;
-        match event {
-            CopyEvent::BeforeWrite => fs::safe(&partial, false, false).map(|_| ()),
-            CopyEvent::AfterWrite { received, report: true } => op.event("download-progress",
-                json!({"path":entry.path,"bytes":received,"total":entry.bytes,"resumedFrom":start})),
-            CopyEvent::AfterWrite { .. } => cancelled(&op.cancel),
+            headers.insert("range", format!("bytes={offset}-").parse().unwrap());
+            if let Some(etag) = &previous {
+                headers.insert(
+                    "if-range",
+                    etag.parse()
+                        .map_err(|_| Error::new("PARTIAL_INVALID", "Invalid checkpoint ETag"))?,
+                );
+            }
         }
-    }).await.map_err(|failure| match failure { CopyError::Transfer(cause) => http::error(cause), CopyError::Observer(cause) => cause });
-    // Tokio file writes can finish in the background. Surface the final write
-    // error before hashing, while retaining a resumable partial on disk errors.
-    let synced = async {
-        output.flush().await?;
-        output.get_ref().sync_all().await
+        let mut response = match transfer::response(
+            client,
+            source_url.clone(),
+            headers,
+            Duration::from_secs(30),
+            &op.cancel,
+            true,
+        )
+        .await
+        {
+            Ok(resp) => resp,
+            Err(cause) if is_retryable_transfer(&cause) && attempt < MAX_RETRIES => {
+                tokio::select! {
+                    biased;
+                    _ = op.cancel.cancelled() => return Err(Error::new("CANCELLED", "Download cancelled")),
+                    _ = tokio::time::sleep(Duration::from_secs(1 << attempt)) => {}
+                }
+                continue;
+            }
+            Err(cause) => return Err(http::error(cause)),
+        };
+        if matches!(response.status().as_u16(), 408 | 429 | 500..=599) && attempt < MAX_RETRIES {
+            drop(response);
+            tokio::select! {
+                biased;
+                _ = op.cancel.cancelled() => return Err(Error::new("CANCELLED", "Download cancelled")),
+                _ = tokio::time::sleep(Duration::from_secs(1 << attempt)) => {}
+            }
+            continue;
+        }
+        let mut start = http::range(
+            &response,
+            offset,
+            entry.bytes,
+            if offset > 0 {
+                previous.as_deref()
+            } else {
+                None
+            },
+        );
+        if offset > 0
+            && (response.status() == reqwest::StatusCode::RANGE_NOT_SATISFIABLE
+                || start
+                    .as_ref()
+                    .is_err_and(|error| error.code == "HTTP_RANGE"))
+        {
+            drop(response);
+            op.check()?;
+            response = http::response(
+                client,
+                source_url.clone(),
+                reqwest::header::HeaderMap::new(),
+                &op.cancel,
+            )
+            .await?;
+            start = http::range(&response, 0, entry.bytes, None);
+        }
+        let start = start?;
+        fs::space(&op.ctx.store, entry.bytes - start + 65536)?;
+        let etag = strong(
+            response
+                .headers()
+                .get("etag")
+                .and_then(|value| value.to_str().ok()),
+        );
+        fs::write_json(
+            &checkpoint,
+            &json!({"schemaVersion":1,"sha256":entry.sha256,"bytes":entry.bytes,"etag":etag}),
+        )?;
+        let mut output = open_partial(&partial, start)?;
+        let copied = transfer::copy(
+            response,
+            &mut output,
+            start,
+            entry.bytes,
+            Duration::from_secs(30),
+            &op.cancel,
+            |event| {
+                op.check()?;
+                match event {
+                    CopyEvent::BeforeWrite => fs::safe(&partial, false, false).map(|_| ()),
+                    CopyEvent::AfterWrite {
+                        received,
+                        report: true,
+                    } => op.event(
+                        "download-progress",
+                        json!({"path":entry.path,"bytes":received,"total":entry.bytes,"resumedFrom":start}),
+                    ),
+                    CopyEvent::AfterWrite { .. } => cancelled(&op.cancel),
+                }
+            },
+        )
+        .await;
+        // Flush/sync even on transient stream drops so the next retry resumes via Range.
+        let synced = async {
+            output.flush().await?;
+            output.get_ref().sync_all().await
+        }
+        .await;
+        drop(output);
+        match copied {
+            Ok(_) => {
+                synced?;
+                break;
+            }
+            Err(CopyError::Transfer(cause))
+                if is_retryable_transfer(&cause) && attempt < MAX_RETRIES =>
+            {
+                let _ = synced;
+                tokio::select! {
+                    biased;
+                    _ = op.cancel.cancelled() => return Err(Error::new("CANCELLED", "Download cancelled")),
+                    _ = tokio::time::sleep(Duration::from_secs(1 << attempt)) => {}
+                }
+                continue;
+            }
+            Err(CopyError::Transfer(cause)) => return Err(http::error(cause)),
+            Err(CopyError::Observer(cause)) => return Err(cause),
+        }
     }
-    .await;
-    drop(output);
-    copied?;
-    synced?;
+
     if !matches(op, partial.clone(), entry.clone()).await? {
         fs::remove(&partial)?;
         return Err(Error::new(

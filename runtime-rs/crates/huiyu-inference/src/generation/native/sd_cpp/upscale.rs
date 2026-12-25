@@ -295,7 +295,7 @@ pub(super) async fn run_esrgan(
     {
         return Err(protocol_error());
     }
-    let scratch = inner.config.runtime_root.join("tmp/sdcpp");
+    let scratch = inner.config.sdcpp_tmp_root();
     let source = request.source.to_owned();
     let output_path = request.output.to_owned();
     let moss_scale = request.moss_scale;

@@ -2,6 +2,12 @@ import { createTranslator } from './runtime'
 
 const messages = {
   firstSetup: ["首次资源配置", "First-time setup", "初回リソース設定"],
+  desktopFirstSetup: ["新手开箱引导", "Quick start guide", "かんたん初期設定"],
+  desktopHeading: ["3 步开启免配置本地创作", "Start creating locally in 3 steps", "3ステップでローカル創作を開始"],
+  desktopDescription: ["无需搭建 ComfyUI 或 Python。选好存储盘符与下载源，一键准备好即可直接画图，高清立绘与样张包也可按需补充。", "No ComfyUI or Python setup needed. Pick a drive and download source, prepare with one click, and start drawing right away.", "ComfyUI や Python の構築は不要です。保存先ドライブとダウンロード元を選び、ワンクリックで創作を始められます。"],
+  stepDrive: ["选盘符与下载源", "Drive & source", "保存先と取得元"],
+  stepPrepare: ["一键准备绘图", "One-click setup", "ワンクリック準備"],
+  stepDraw: ["立刻试画首图", "Draw first image", "最初の1枚を描く"],
   heading: ["下载绘遇高清图片资源", "Download HUIYU's high-res artwork", "HUIYU の高解像度画像をダウンロード"],
   description: ["安装包已精简体积并内置角色缩略图。按需选择要下载的高清资源包，安装完成后也可随时在「控制室 → 资源与素材」补充或清理。", "The app includes character thumbnails to keep the installer small. Choose which high-res packs to download. You can add or remove packs anytime in Control panel → Resources & assets.", "インストーラーは軽量化のためキャラクターのサムネイルを同梱しています。必要な高解像度パックを選んでください。「コントロールパネル → リソースと素材」でいつでも追加・削除できます。"],
   closeWindow: ["关闭窗口", "Close window", "ウィンドウを閉じる"],

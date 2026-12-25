@@ -33,6 +33,7 @@ export const drawingText = createTranslator({
   recheckDrawing: ["重新检测绘图连接", "Check drawing connection", "描画接続を再確認"],
   dataTools: ["数据工具", "Data tools", "データツール"],
   firstDrawing: ["生成第一张图", "Create your first image", "最初の画像を生成"],
+  prepareDrawingNow: ["一键准备本机绘图", "Set up local drawing", "ローカル描画をワンクリック準備"],
   reselectModel: ["重新选用模型", "Select the model again", "モデルを選び直す"],
   fillExample: ["填入示例画面", "Use an example", "サンプルを入力"],
   editDescription: ["编辑画面描述", "Edit scene description", "画面の説明を編集"],

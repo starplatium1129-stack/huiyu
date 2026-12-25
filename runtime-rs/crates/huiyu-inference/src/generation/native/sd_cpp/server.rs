@@ -898,7 +898,8 @@ pub(super) async fn spawn_server(
     model_args: Option<&str>,
     loras_root: &Path,
     loras: &[Value],
-    runtime_root: &Path,
+    cache_root: &Path,
+    sdcpp_tmp_root: &Path,
 ) -> Result<SdCppServer> {
     // A new diffusion context may claim the full backend budget.
     release_upscaler().await;
@@ -918,7 +919,7 @@ pub(super) async fn spawn_server(
     #[cfg(windows)]
     let pack_anima = identity.int8_fused;
     #[cfg(windows)]
-    let cache_root = runtime_root.join("cache");
+    let cache_root_owned = cache_root.to_path_buf();
     #[cfg(windows)]
     let placement = identity.placement;
     let cancel_hash = cancel.clone();
@@ -927,7 +928,7 @@ pub(super) async fn spawn_server(
         let runner_dir = runner.parent().ok_or_else(protocol_error)?;
         #[cfg(windows)]
         let accelerator = |packed| ada::verified_runner(
-            &cache_root, runner_dir, &installed_variant, placement, packed, &cancel_hash,
+            &cache_root_owned, runner_dir, &installed_variant, placement, packed, &cancel_hash,
         );
         // MOSS can verify its accelerator alongside the weights. Anima
         // needs the packing result first. Both require the stock runner.
@@ -979,7 +980,7 @@ pub(super) async fn spawn_server(
     }
 
     if let Some(job) = job { set_stage(job, "loading").await; }
-    let scratch = runtime_root.join("tmp/sdcpp");
+    let scratch = sdcpp_tmp_root.to_path_buf();
     tokio::fs::create_dir_all(&scratch).await?;
     let directory = tempfile::Builder::new().prefix("server-").tempdir_in(scratch)?;
     // Drop leased snapshots before attempting to remove their server directory.
@@ -1013,7 +1014,7 @@ pub(super) async fn spawn_server(
         None
     } else {
         let root = loras_root.to_owned();
-        let cache_dir = runtime_root.join("cache");
+        let cache_dir = cache_root.to_path_buf();
         let entries = loras.to_vec();
         let identified = identity.anima_loras.clone();
         let cancel = cancel.clone();

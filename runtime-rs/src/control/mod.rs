@@ -168,6 +168,16 @@ impl ControlService {
             .ok()
             .and_then(|b| serde_json::from_slice(&b).ok())
             .unwrap_or(json!({}));
+        let download_source_mode = std::env::var("HUIYU_DOWNLOAD_SOURCE")
+            .ok()
+            .and_then(|v| huiyu_core::download_transport::DownloadSourceMode::parse(&v))
+            .or_else(|| {
+                saved["downloadSourceMode"]
+                    .as_str()
+                    .and_then(huiyu_core::download_transport::DownloadSourceMode::parse)
+            })
+            .unwrap_or(huiyu_core::download_transport::DownloadSourceMode::Auto);
+        huiyu_core::download_transport::set_source_mode(download_source_mode);
         let host = |env: &str, key: &str, default: &str| {
             std::env::var(env)
                 .ok()
@@ -304,6 +314,7 @@ impl ControlService {
         if saved["autoStartVoice"].is_boolean() {
             value["autoStartVoice"] = saved["autoStartVoice"].clone();
         }
+        value["downloadSourceMode"] = json!(huiyu_core::download_transport::source_mode().as_str());
         value
     }
     pub(super) fn sync_voice_settings(&self) {
@@ -565,6 +576,7 @@ mod settings {
             }
             target["ttsEngine"] = json!(super::default_tts_engine(&saved));
             target["ttsApi"] = super::public_tts_api(&saved);
+            target["downloadSourceMode"] = json!(huiyu_core::download_transport::source_mode().as_str());
             let restart = ["comfyHost", "ollamaHost"]
                 .iter()
                 .any(|key| target[*key] != result[*key]);

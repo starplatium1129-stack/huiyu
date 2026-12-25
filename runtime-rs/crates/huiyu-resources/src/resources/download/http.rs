@@ -38,31 +38,75 @@ pub(super) async fn metadata(
     url: url::Url,
     cancel: &CancellationToken,
 ) -> Result<Vec<u8>> {
-    let response = response(client, url, HeaderMap::new(), cancel).await?;
-    if response.status() != reqwest::StatusCode::OK {
-        return Err(Error::new("HTTP_STATUS", "Metadata request failed"));
-    }
-    let declared = length(&response)?;
-    if declared.is_some_and(|size| size > fs::MAX_JSON) {
-        return Err(Error::new("HTTP_SIZE", "Metadata too large"));
-    }
-    let mut stream = response.bytes_stream();
-    let mut bytes = Vec::new();
-    loop {
-        let next = tokio::select! {_ = cancel.cancelled()=>return Err(Error::new("CANCELLED","Download cancelled")),value=tokio::time::timeout(std::time::Duration::from_secs(30),stream.next())=>value.map_err(|_|Error::new("HTTP_TIMEOUT","Resource source timed out"))?};
-        let Some(next) = next else {
-            break;
-        };
-        let chunk = next.map_err(|_| Error::new("HTTP_FAILED", "Metadata response interrupted"))?;
-        if bytes.len() as u64 + chunk.len() as u64 > fs::MAX_JSON {
-            return Err(Error::new("HTTP_SIZE", "Metadata too large"));
+    let mut last_error = None;
+    for attempt in 0..=3 {
+        if cancel.is_cancelled() {
+            return Err(Error::new("CANCELLED", "Download cancelled"));
         }
-        bytes.extend_from_slice(&chunk);
+        let attempt_res: Result<Vec<u8>> = async {
+            let response = response(client, url.clone(), HeaderMap::new(), cancel).await?;
+            let status = response.status();
+            if status != reqwest::StatusCode::OK {
+                return Err(if matches!(status.as_u16(), 408 | 429 | 500..=599) {
+                    Error::new("HTTP_RETRYABLE", "Metadata source temporarily unavailable")
+                } else {
+                    Error::new("HTTP_STATUS", "Metadata request failed")
+                });
+            }
+            let declared = length(&response)?;
+            if declared.is_some_and(|size| size > fs::MAX_JSON) {
+                return Err(Error::new("HTTP_SIZE", "Metadata too large"));
+            }
+            let mut stream = response.bytes_stream();
+            let mut bytes = Vec::new();
+            loop {
+                let next = tokio::select! {
+                    _ = cancel.cancelled() => return Err(Error::new("CANCELLED", "Download cancelled")),
+                    value = tokio::time::timeout(std::time::Duration::from_secs(30), stream.next()) => {
+                        value.map_err(|_| Error::new("HTTP_TIMEOUT", "Resource source timed out"))?
+                    }
+                };
+                let Some(next) = next else {
+                    break;
+                };
+                let chunk = next.map_err(|_| Error::new("HTTP_FAILED", "Metadata response interrupted"))?;
+                if bytes.len() as u64 + chunk.len() as u64 > fs::MAX_JSON {
+                    return Err(Error::new("HTTP_SIZE", "Metadata too large"));
+                }
+                bytes.extend_from_slice(&chunk);
+            }
+            if declared.is_some_and(|size| size != bytes.len() as u64) {
+                return Err(Error::new("HTTP_FAILED", "Metadata response incomplete"));
+            }
+            Ok(bytes)
+        }
+        .await;
+        match attempt_res {
+            Ok(bytes) => return Ok(bytes),
+            Err(err)
+                if attempt < 3
+                    && matches!(
+                        err.code.as_str(),
+                        "HTTP_TIMEOUT" | "HTTP_FAILED" | "HTTP_RETRYABLE"
+                    ) =>
+            {
+                last_error = Some(err);
+                tokio::select! {
+                    biased;
+                    _ = cancel.cancelled() => return Err(Error::new("CANCELLED", "Download cancelled")),
+                    _ = tokio::time::sleep(Duration::from_secs(1 << attempt)) => {}
+                }
+            }
+            Err(err) => {
+                return Err(if err.code == "HTTP_RETRYABLE" {
+                    Error::new("HTTP_STATUS", "Metadata request failed")
+                } else {
+                    err
+                });
+            }
+        }
     }
-    if declared.is_some_and(|size| size != bytes.len() as u64) {
-        return Err(Error::new("HTTP_SIZE", "Metadata response incomplete"));
-    }
-    Ok(bytes)
+    Err(last_error.unwrap_or_else(|| Error::new("HTTP_FAILED", "Metadata request failed")))
 }
 pub(super) fn range(
     response: &Response,

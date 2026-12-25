@@ -189,4 +189,9 @@ export default {
   baseModel: "ベースモデル",
   cache: "ダウンロードキャッシュ",
   temp: "一時ファイル",
+  hardwareFitTitle: "端末のハードウェアに合わせて自動選択しました",
+  hardwareFitSummary: "{gpu}（約 {vram} GB VRAM）を検出。ComfyUI / Python 不要のおすすめモデル：{model}",
+  hardwareFitNoVram: "{gpu} を検出。ComfyUI / Python 不要のおすすめモデル：{model}",
+  switchOtherModel: "別のモデル・実行モードへ切り替え",
+  vramTierTag: "{gb}GB VRAM 推奨",
 } satisfies Readonly<Record<InferenceSetupPanelMessageKey, string>>

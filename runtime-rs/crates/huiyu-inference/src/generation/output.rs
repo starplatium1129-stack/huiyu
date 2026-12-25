@@ -139,7 +139,7 @@ pub(super) async fn materialize_scoped(
                 ApiError::new(502, "INVALID_RESULT", "ComfyUI 返回的结果不是受支持的图片")
             });
         };
-        let directory = inner.config.runtime_root.join("outputs").join(namespace);
+        let directory = inner.config.outputs_root().join(namespace);
         let path = directory.join(format!("{id}.{extension}"));
         let mut save = async {
             tokio::fs::create_dir_all(&directory).await?;

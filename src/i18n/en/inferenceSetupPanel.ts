@@ -189,4 +189,9 @@ export default {
   baseModel: "Base model",
   cache: "Download cache",
   temp: "Temporary files",
+  hardwareFitTitle: "Matched to your hardware",
+  hardwareFitSummary: "Detected {gpu} (~{vram} GB VRAM). Recommended zero-Python / zero-ComfyUI model: {model}",
+  hardwareFitNoVram: "Detected {gpu}. Recommended zero-Python / zero-ComfyUI model: {model}",
+  switchOtherModel: "Switch model or runtime mode",
+  vramTierTag: "{gb} GB VRAM+",
 } satisfies Readonly<Record<InferenceSetupPanelMessageKey, string>>

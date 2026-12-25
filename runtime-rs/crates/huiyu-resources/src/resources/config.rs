@@ -145,6 +145,7 @@ pub(super) fn load(
         gateway.app_root.clone(),
         gateway.assets_root(),
         gateway.runtime_root.join("outputs"),
+        gateway.outputs_root(),
     ]);
     if let Some(reference) = crate::config::reference_root(&gateway.app_root) {
         roots.push(reference);

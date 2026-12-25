@@ -450,6 +450,7 @@ pub fn gateway_env(paths: &DesktopPaths, is_packaged: bool, workspace_root: Opti
             let _ = std::fs::create_dir_all(&default_ai);
             default_ai.to_string_lossy().to_string()
         });
+    let ai_workspace_path = std::path::PathBuf::from(&ai_workspace);
     let mut env = vec![
         ("AICS_APP_ROOT".into(), paths.app_root.to_string_lossy().to_string()),
         ("AICS_ASSETS_ROOT".into(), paths.assets_root.to_string_lossy().to_string()),
@@ -459,6 +460,10 @@ pub fn gateway_env(paths: &DesktopPaths, is_packaged: bool, workspace_root: Opti
         ("AICS_DESKTOP_SOURCE_PROFILE_ID".into(), paths.source_profile_id.clone()),
         ("AICS_SCRIPTS_ROOT".into(), paths.app_root.join("scripts").to_string_lossy().to_string()),
         ("AI_WORKSPACE_ROOT".into(), ai_workspace),
+        ("AICS_OUTPUTS_ROOT".into(), ai_workspace_path.join("outputs").to_string_lossy().to_string()),
+        ("AICS_MEDIA_PACKS_ROOT".into(), ai_workspace_path.join("media-packs").to_string_lossy().to_string()),
+        ("AICS_CACHE_ROOT".into(), ai_workspace_path.join("cache").to_string_lossy().to_string()),
+        ("AICS_SDCPP_TMP_ROOT".into(), ai_workspace_path.join("tmp").join("sdcpp").to_string_lossy().to_string()),
     ];
     if is_packaged {
         env.push(("AICS_DESKTOP_PACKAGED".into(), "1".into()));

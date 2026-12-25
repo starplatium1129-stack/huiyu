@@ -79,7 +79,7 @@
                       :complete="downloadFailed[model.id] === false && !!downloadNotices[model.id]"
                       :disabled="!!activeId || (!!downloadId && downloadId !== model.id)"
                       :retry="!!downloadFailed[model.id]"
-                      @download="download(model)"
+                      @download="requestDownload(model)"
                       @cancel="cancelDownload"
                     />
                   </div>
@@ -101,6 +101,13 @@
         </li>
       </ol>
     </div>
+    <SystemDriveDownloadModal
+      v-if="desktop"
+      v-model:open="systemDriveDialogOpen"
+      :workspace-path="snapshot.workspace.path"
+      @switch-workspace="onSwitchWorkspaceFromModal"
+      @continue="onContinueOnSystemDrive"
+    />
   </details>
 </template>
 
@@ -111,10 +118,11 @@ import { computed, ref, watch, onUnmounted, type Ref } from 'vue'
 import StudioSelect from './ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import StudioProgressDownload from '@/components/ui/StudioProgressDownload.vue'
+import SystemDriveDownloadModal from '@/components/control/SystemDriveDownloadModal.vue'
 import type {
   LocalSetupModel, LocalSetupResponse, LocalSetupVerificationResult, LocalSetupDownloadResult,
 } from '../../types/local-setup.ts'
-import { modelPreparationState as state, formatSetupBytes as formatBytes } from '../utils/localSetupPreparation.ts'
+import { modelPreparationState as state, formatSetupBytes as formatBytes, isDefaultSystemAiWorkspace } from '../utils/localSetupPreparation.ts'
 import { copyText } from '../utils/clipboard.ts'
 import { localizeSetupModel } from '@/i18n/dataDisplay'
 
@@ -208,6 +216,28 @@ const downloadReady = computed(() => reviewed.value && confirmed.value && !works
 const { activeId: downloadId, bytesRead: downloadBytes, expectedBytes: downloadExpected, phase: downloadPhase,
   notices: downloadNotices, failed: downloadFailed, download, cancel: cancelDownload } = useLocalSetupDownload(
   computed(() => props.snapshot.workspace.path), downloadReady, result => emit('download-result', result))
+const systemDriveDialogOpen = ref(false)
+const systemDriveConfirmedPath = ref('')
+const pendingDownloadModel = ref<LocalSetupModel | null>(null)
+function requestDownload(model: LocalSetupModel) {
+  const path = props.snapshot.workspace.path
+  if (props.desktop && isDefaultSystemAiWorkspace(path) && systemDriveConfirmedPath.value !== path) {
+    pendingDownloadModel.value = model
+    systemDriveDialogOpen.value = true
+    return
+  }
+  void download(model)
+}
+function onSwitchWorkspaceFromModal() {
+  pendingDownloadModel.value = null
+  emit('workspace')
+}
+function onContinueOnSystemDrive() {
+  systemDriveConfirmedPath.value = props.snapshot.workspace.path
+  const model = pendingDownloadModel.value
+  pendingDownloadModel.value = null
+  if (model) void download(model)
+}
 const downloadPhaseLabel = computed(() => ({
   checking: t('checkingFiles'), connecting: t('connecting'), downloading: t('download'),
   retrying: t('retrying'), verifying: t('verifying'),

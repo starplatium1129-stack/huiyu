@@ -59,7 +59,7 @@ pub(super) async fn saved_output(
         "video/quicktime" => "mov",
         _ => return Err(error(409, "BATCH_RESULT_INVALID", "分镜结果类型无效")),
     };
-    let root = service.config.runtime_root.join("outputs/video");
+    let root = service.config.outputs_root().join("video");
     tokio::fs::create_dir_all(&root).await?;
     let path = {
         let mut directory = proofs.restored.lock().unwrap();
@@ -104,7 +104,7 @@ async fn checked_output(
     let proofs = proofs.clone();
     let (path, root, reference) = (
         path,
-        service.config.runtime_root.join("outputs/video"),
+        service.config.outputs_root().join("video"),
         reference.clone(),
     );
     let cancel = service.shutdown.child_token();

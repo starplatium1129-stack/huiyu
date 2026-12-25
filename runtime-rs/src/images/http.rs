@@ -723,7 +723,7 @@ async fn result(
             }
             Output::File { path, bytes, .. } => {
                 let root =
-                    tokio::fs::canonicalize(http.service.config.runtime_root.join("outputs/anima"))
+                    tokio::fs::canonicalize(http.service.config.outputs_root().join("anima"))
                         .await?;
                 let file = tokio::fs::canonicalize(path).await?;
                 if !file.starts_with(root) {

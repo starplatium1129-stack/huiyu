@@ -35,7 +35,7 @@
             {{ setup.checking.value ? tInferenceSettingsPanel('reconciling') : tInferenceSettingsPanel('continueReconcile') }}
           </button>
         </div>
-        <InferenceCoreCard v-if="!videoSetupRequested" :setup="setup" :core-attempted="coreAttempted"
+        <InferenceCoreCard v-if="!videoSetupRequested && !setupProminent" :setup="setup" :core-attempted="coreAttempted"
           :core-progress-at-top="coreProgressAtTop" :feedback-in-core="feedbackInCore"
           @attempt="coreAttempted = true" @manage="openSetupDrawer(true)" />
         <MuseRelayConnection v-if="snapshot.museRelayUrl" :key="snapshot.museRelayUrl" :url="snapshot.museRelayUrl" />
@@ -77,8 +77,25 @@
           </AsyncPanel>
         </div>
 
-        <!-- Primary visible control surface: Speed & Memory (layout-first, minimal copy) -->
-        <InferencePerformanceForm v-if="!videoSetupRequested && draft.engine === 'native'"
+        <!-- Primary visible control surface: Speed & Memory (collapsed behind advanced drawer during first-time setup) -->
+        <details v-if="!videoSetupRequested && draft.engine === 'native' && setupProminent" class="inference-drawer">
+          <StudioDisclosureSummary>
+            <span>{{ tInferenceSettingsPanel('advancedEngineTitle') }}</span>
+            <span class="inference-summary-meta">{{ tInferenceSettingsPanel('advancedEngineMeta') }}</span>
+          </StudioDisclosureSummary>
+          <div class="inference-drawer-body" data-disclosure-content>
+            <InferenceCoreCard :setup="setup" :core-attempted="coreAttempted"
+              :core-progress-at-top="coreProgressAtTop" :feedback-in-core="feedbackInCore"
+              @attempt="coreAttempted = true" @manage="openSetupDrawer(true)" />
+            <InferencePerformanceForm
+              v-model:memory-policy="draft.memoryPolicy" v-model:adapter-memory-policy="draft.adapterMemoryPolicy"
+              v-model:acceleration="draft.acceleration" :controls-locked="controlsLocked" :overrides="snapshot.environmentOverrides"
+              :show-python-acceleration="!sdCppCore?.installed || pythonAccelerationConfigured"
+              :probe="probe" :probing="probing" :loading="loading" :probe-error="probeError"
+              @diagnose="runDiagnose" @save="saveSettings" />
+          </div>
+        </details>
+        <InferencePerformanceForm v-else-if="!videoSetupRequested && draft.engine === 'native'"
           v-model:memory-policy="draft.memoryPolicy" v-model:adapter-memory-policy="draft.adapterMemoryPolicy"
           v-model:acceleration="draft.acceleration" :controls-locked="controlsLocked" :overrides="snapshot.environmentOverrides"
           :show-python-acceleration="!sdCppCore?.installed || pythonAccelerationConfigured"

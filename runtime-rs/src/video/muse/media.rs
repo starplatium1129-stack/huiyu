@@ -70,7 +70,7 @@ pub(super) async fn open_verified_video(
     expected_bytes: u64,
     cancel: &CancellationToken,
 ) -> Result<(tokio::fs::File, String)> {
-    let root = config.runtime_root.join("outputs/video");
+    let root = config.outputs_root().join("video");
     let (canonical, mut source) = inspect(&root, &path, expected_bytes).await?;
     let slot = muse.digest_slot(&canonical);
     let mut proof = match slot.clone().try_lock_owned() {

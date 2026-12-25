@@ -173,9 +173,10 @@ impl Cache {
     }
 }
 
-pub fn init(runtime_root: &Path) {
+pub fn init(runtime_root: &Path, cache_root: &Path) {
     // Startup already owns the gateway lock for this runtime root.
-    let path = runtime_root.join("cache").join(CACHE_FILE);
+    // Keep lightweight signing key in runtime_root/state while placing cache in cache_root.
+    let path = cache_root.join(CACHE_FILE);
     let key_path = runtime_root.join("state/fast-trust-v1.key");
     let Some(key) = prepare_directory(&key_path)
         .ok()

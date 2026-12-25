@@ -127,6 +127,7 @@
       </div>
       <div class="first-drawing-actions">
         <template v-if="!generationBusy && workspace.draftReady.value">
+          <RouterLink v-if="!engineOnline && !workspace.engineChecking.value" class="btn btn-primary btn-sm" :to="{ path: '/control', query: { section: 'control-setup', engine: 'native' } }">{{ t('prepareDrawingNow') }}</RouterLink>
           <button v-if="workspace.preparedModelPending.value && !native.mode.value" class="btn btn-ghost btn-sm" type="button" @click="materialBindings.retryInitialization()">{{ t('reselectModel') }}</button>
           <button v-if="canFillExample" class="btn btn-primary btn-sm" type="button" @click="fillExample">{{ t('fillExample') }}</button>
           <button v-if="engineOnline && !workspace.preparedModelPending.value" ref="exampleEditButton" class="btn btn-ghost btn-sm" type="button" @click="editDescription">{{ t('editDescription') }}</button>

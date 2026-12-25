@@ -30,15 +30,30 @@
     <p v-if="workspaceError" class="setup-error" role="alert">{{ workspaceError }}</p>
     <div v-if="workspacePending" class="setup-status" role="status"><ArchiveIcon name="info" /><div><strong>{{ inferenceSetupPanelText('locationChanged') }}</strong><p>{{ inferenceSetupPanelText('restartLocation') }}</p></div></div>
     <template v-else-if="plan">
-      <div class="setup-field setup-model-choice">
-        <div v-if="showModelModes" class="studio-segments setup-model-modes" role="group" :aria-label="inferenceSetupPanelText('runtimeMode')">
-          <AnimatedSelection />
-          <button type="button" :aria-pressed="zeroPythonMode" :disabled="locked" @click="selectModelMode(true)">{{ inferenceSetupPanelText('nativeMode') }}</button>
-          <button type="button" :aria-pressed="!zeroPythonMode" :disabled="locked" @click="selectModelMode(false)">{{ inferenceSetupPanelText('pythonMode') }}</button>
+      <div v-if="hardwareFitCopy && !videoRequested" class="setup-hardware-fit" role="status">
+        <ArchiveIcon name="spark" />
+        <div>
+          <strong>{{ inferenceSetupPanelText('hardwareFitTitle') }}</strong>
+          <p>{{ hardwareFitCopy }}</p>
         </div>
-        <small v-if="showModelModes && !zeroPythonMode">{{ inferenceSetupPanelText('extensionUse') }}</small>
-        <label for="native-model-download">{{ modelLabel }}</label>
-        <StudioSelect id="native-model-download" :model-value="modelId" :label="modelLabel" :options="modelOptions" :disabled="locked" @update:model-value="chooseModel" />
+      </div>
+      <div class="setup-field setup-model-choice">
+        <details class="setup-model-switcher" :open="videoRequested || !zeroPythonMode || nativeEnabled">
+          <StudioDisclosureSummary>
+            <span>{{ inferenceSetupPanelText('switchOtherModel') }}</span>
+            <small class="setup-disclosure-hint">{{ selectedModel?.label || modelLabel }}</small>
+          </StudioDisclosureSummary>
+          <div class="setup-field" data-disclosure-content>
+            <div v-if="showModelModes" class="studio-segments setup-model-modes" role="group" :aria-label="inferenceSetupPanelText('runtimeMode')">
+              <AnimatedSelection />
+              <button type="button" :aria-pressed="zeroPythonMode" :disabled="locked" @click="selectModelMode(true)">{{ inferenceSetupPanelText('nativeMode') }}</button>
+              <button type="button" :aria-pressed="!zeroPythonMode" :disabled="locked" @click="selectModelMode(false)">{{ inferenceSetupPanelText('pythonMode') }}</button>
+            </div>
+            <small v-if="showModelModes && !zeroPythonMode">{{ inferenceSetupPanelText('extensionUse') }}</small>
+            <label for="native-model-download">{{ modelLabel }}</label>
+            <StudioSelect id="native-model-download" :model-value="modelId" :label="modelLabel" :options="modelOptions" :disabled="locked" @update:model-value="chooseModel" />
+          </div>
+        </details>
         <small v-if="modelVramRecommendation">{{ inferenceSetupPanelText('vramHint', { modelVramRecommendation }) }}</small>
         <small v-if="plan.supported && selectedModel?.zeroPython">{{ inferenceSetupPanelText('runtimeSummary', { value: modelId === 'anima-base-v1.0-sdcpp' ? inferenceSetupPanelText('recommended') : '', value2: plan.runtime.installed ? inferenceSetupPanelText('runtimeReady') : inferenceSetupPanelText('runtimeDownload', { value: formatSetupBytes(plan.runtime.downloadBytes) }) }) }}</small>
         <small v-if="selectedModel?.reusesExistingWeights && !selectedModel.installed" role="status">{{ zeroPythonMode
@@ -124,8 +139,8 @@
       <RouterLink v-else-if="nativeEnabled && selectedModel && selectedModel.family !== 'video' && !locked" class="btn btn-primary" :to="firstDrawingRoute(modelId, selectedModel.family)"><ArchiveIcon name="spark" />{{ selectedModel.family === 'keyframe' ? inferenceSetupPanelText('openVideo') : inferenceSetupPanelText('firstImage') }}</RouterLink>
       <button v-else-if="desktop?.restartForSetup && !operationUncertain && (workspacePending || pendingRestart)" class="btn btn-primary" type="button" :disabled="locked" :aria-busy="restarting" @click="restart">{{ restarting ? inferenceSetupPanelText('restarting') : inferenceSetupPanelText('restartContinue') }}</button>
       <button v-else-if="operationUncertain" class="btn btn-primary" type="button" :disabled="checking" @click="reconcile">{{ checking ? inferenceSetupPanelText('verifying') : inferenceSetupPanelText('resume') }}</button>
-      <button v-else-if="plan?.supported && !workspacePending && !pendingRestart" class="btn btn-primary" type="button" :disabled="!canSetup" :aria-describedby="setupBlockerReason ? setupBlockerId : selectedModel?.zeroPython && !running ? modelConsentId : undefined" @click="prepareEngine"><ArchiveIcon name="download" />{{ prepareLabel }}</button>
-      <button v-else-if="videoDownloadOnly && !workspacePending && !selectedModel?.installed" class="btn btn-primary" type="button" :disabled="!canDownload" @click="downloadModel"><ArchiveIcon name="download" />{{ selectedModel?.localVideoImport ? inferenceSetupPanelText('importVideo') : inferenceSetupPanelText('downloadVideoOnly') }}</button>
+      <button v-else-if="plan?.supported && !workspacePending && !pendingRestart" class="btn btn-primary" type="button" :disabled="!canSetup" :aria-describedby="setupBlockerReason ? setupBlockerId : selectedModel?.zeroPython && !running ? modelConsentId : undefined" @click="requestPrepareEngine"><ArchiveIcon name="download" />{{ prepareLabel }}</button>
+      <button v-else-if="videoDownloadOnly && !workspacePending && !selectedModel?.installed" class="btn btn-primary" type="button" :disabled="!canDownload" @click="requestDownloadModel"><ArchiveIcon name="download" />{{ selectedModel?.localVideoImport ? inferenceSetupPanelText('importVideo') : inferenceSetupPanelText('downloadVideoOnly') }}</button>
       <button v-else class="btn btn-primary" type="button" :disabled="locked" @click="recheck">{{ checking ? inferenceSetupPanelText('checking') : inferenceSetupPanelText('recheck') }}</button>
       <button v-if="running && !coreProgressShown" class="btn btn-quiet" type="button" :disabled="!canCancel" @click="cancel">{{ cancelState === 'pending' || cancelState === 'accepted' ? inferenceSetupPanelText('cancelling') : inferenceSetupPanelText('cancelSetup') }}</button>
       <template v-if="!running && !workspacePending && !nativeEnabled">
@@ -238,6 +253,13 @@
       </div>
     </details>
     <CompanionWorkspaceSettings v-if="desktop" :open="workspaceOpen" v-model="workspaceDraft" :saving="workspaceSaving" :error="workspaceError" :return-focus-el="workspaceButton" @close="closeWorkspace" @save="saveWorkspace" />
+    <SystemDriveDownloadModal
+      v-if="desktop"
+      v-model:open="systemDriveDialogOpen"
+      :workspace-path="workspaceDraft || plan?.workspacePath || ''"
+      @switch-workspace="onSwitchWorkspaceFromModal"
+      @continue="onContinueOnSystemDrive"
+    />
   </section>
 </template>
 
@@ -251,8 +273,9 @@ import { animaUpscaleResourceId } from '@/config/animaHires'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import SetupTransferProgress from '@/components/control/SetupTransferProgress.vue'
+import SystemDriveDownloadModal from '@/components/control/SystemDriveDownloadModal.vue'
 import {
-  setupTransferPhase, formatSetupBytes, videoReturnLocation, firstDrawingRoute,
+  setupTransferPhase, formatSetupBytes, isDefaultSystemAiWorkspace, videoReturnLocation, firstDrawingRoute,
 } from '@/utils/localSetupPreparation'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
@@ -272,6 +295,40 @@ const { resourceId, resourceReviewed, selectedResource, canDownloadResource, dow
   recheck, prepareEngine, installRuntime, downloadModel, activate, prepare, inspect, importModel, cancel, reconcile,
   openWorkspace, closeWorkspace, saveWorkspace, openFolder, restart } = props.setup
 const workspaceOnCDrive = computed(() => /^c:[\\/]/i.test((workspaceDraft.value || plan.value?.workspacePath || '').trim()))
+const systemDriveDialogOpen = ref(false)
+const systemDriveConfirmedPath = ref('')
+const pendingSystemDriveAction = ref<'prepare' | 'download' | null>(null)
+function shouldWarnSystemDrive(needsDownload: boolean): boolean {
+  const path = (workspaceDraft.value || plan.value?.workspacePath || '').trim()
+  return Boolean(desktop && needsDownload && isDefaultSystemAiWorkspace(path) && systemDriveConfirmedPath.value !== path)
+}
+function requestPrepareEngine() {
+  if (shouldWarnSystemDrive(downloadBytes.value > 0)) {
+    pendingSystemDriveAction.value = 'prepare'
+    systemDriveDialogOpen.value = true
+    return
+  }
+  void prepareEngine()
+}
+function requestDownloadModel() {
+  if (shouldWarnSystemDrive((selectedModel.value?.downloadBytes ?? 0) > 0)) {
+    pendingSystemDriveAction.value = 'download'
+    systemDriveDialogOpen.value = true
+    return
+  }
+  void downloadModel()
+}
+function onSwitchWorkspaceFromModal() {
+  pendingSystemDriveAction.value = null
+  void openWorkspace()
+}
+function onContinueOnSystemDrive() {
+  systemDriveConfirmedPath.value = (workspaceDraft.value || plan.value?.workspacePath || '').trim()
+  const action = pendingSystemDriveAction.value
+  pendingSystemDriveAction.value = null
+  if (action === 'prepare') void prepareEngine()
+  else if (action === 'download') void downloadModel()
+}
 const setupBlockerId = useId(), coreConsentId = useId(), modelConsentId = useId()
 const runtimeLicense = computed(() => plan.value?.runtime.sources.find(source => source.licenseUrl)?.licenseUrl)
 const coreProgressShown = computed(() => props.coreProgressAtTop && !!coreOperation.value)
@@ -301,8 +358,17 @@ const modelOptions = computed(() => {
     .sort((a, b) => rank(a) - rank(b))
     .map(model => {
       const state = model.installed ? inferenceSetupPanelText('weightsReady') : model.reusesExistingWeights ? inferenceSetupPanelText('reuseExisting') : inferenceSetupPanelText('needsSetup')
-      return { value: model.id, label: `${model.label} · ${state}` }
+      const vramGb = engineSpec(model.id)?.vram.recommendedGiB
+      const vramTag = vramGb ? ` · ${inferenceSetupPanelText('vramTierTag', { gb: vramGb })}` : ''
+      return { value: model.id, label: `${model.label}${vramTag} · ${state}` }
     })
+})
+const hardwareFitCopy = computed(() => {
+  const gpu = plan.value?.hardware.devices[0]
+  if (!gpu || !selectedModel.value) return ''
+  const vramGb = gpu.vramBytes ? (gpu.vramBytes / (1024 ** 3)).toFixed(1) : null
+  if (vramGb) return inferenceSetupPanelText('hardwareFitSummary', { gpu: gpu.name, vram: vramGb, model: modelName.value })
+  return inferenceSetupPanelText('hardwareFitNoVram', { gpu: gpu.name, model: modelName.value })
 })
 const resourceOptions = computed(() => plan.value?.resources.map(value => ({ value: value.id, label: value.label })) ?? [])
 function fillResourcePaths() {
@@ -406,6 +472,11 @@ onUpdated(() => {
 <style scoped>
 .inference-setup { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-4); margin-top:var(--s-5); }
 .inference-setup > * { grid-column:1 / -1; }
+.setup-hardware-fit { display:flex; align-items:flex-start; gap:var(--s-3); padding:var(--s-3) var(--s-4); border:1px solid var(--accent); border-radius:var(--r-md); background:var(--accent-soft, var(--bg-deep)); }
+.setup-hardware-fit .archive-icon { width:1.1rem; height:1.1rem; color:var(--accent); flex:none; margin-top:2px; }
+.setup-hardware-fit strong { display:block; font-size:var(--fs-label); color:var(--text-primary); }
+.setup-hardware-fit p { margin:2px 0 0; font-size:var(--fs-label-xs); color:var(--text-secondary); line-height:1.55; }
+.setup-model-switcher { border:1px solid var(--border-soft); border-radius:var(--r-md); padding:var(--s-2) var(--s-3); background:var(--bg-deep); }
 .setup-intro { display:flex; align-items:center; gap:var(--s-3); }
 .setup-intro-copy { min-width:0; flex:1; }
 .setup-title-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2) var(--s-3); min-width:0; }

@@ -67,6 +67,13 @@
         <p v-if="localScriptVoiceMode && !scripts.voiceStart" class="script-hint">{{ controlServicesPanelText('noScripts') }}<span>{{ controlServicesPanelText('startScript') }}</span>
           <span v-if="!scripts.voiceStop">{{ controlServicesPanelText('stopScript') }}</span>
         </p>
+        <DownloadSourceSelector
+          :mode="status.downloadSourceMode.value"
+          :saving="status.savingDownloadSource.value"
+          :disabled="!status.canSaveDownloadSource.value"
+          :issue="status.downloadSourceIssue.value"
+          @select="actions.saveDownloadSource"
+        />
       </section>
 
       <details id="control-connection-settings" class="panel-card service-config-panel">
@@ -132,6 +139,7 @@ import SchemaFormRenderer from '@/components/schema-ui/SchemaFormRenderer.vue'
 import { voiceProfileFieldSchema } from './voiceProfileFields'
 import type { UiFormValues } from '../../../types/uiSchema'
 import GpuQueueStatus from './GpuQueueStatus.vue'
+import DownloadSourceSelector from './DownloadSourceSelector.vue'
 import CompanionQqPanel from './CompanionQqPanel.vue'
 import CompanionWeChatPanel from './CompanionWeChatPanel.vue'
 import { isDesktopHost } from '@/platform/initializePlatform'

@@ -27,9 +27,9 @@
       <p v-if="!snapshot && loading" role="status" class="setup-note">{{ t('loadingModels') }} <button class="btn btn-quiet btn-sm" type="button" @click="cancelCheck">{{ t('cancelCheck') }}</button></p>
       <template v-if="snapshot">
         <div v-show="!workspacePending" class="setup-download-step">
-          <LocalSetupAutomation :snapshot="snapshot" :status-confirmed="currentCheck" :workspace-blocked="workspacePending || workspaceUnconfirmed" :blocked="blocked || manualBusy || workspaceLoading || workspaceSaving || restarting" :settings-revision="settingsRevision" :can-restart="!!desktop?.restartForSetup" :can-choose-workspace="!!desktop" :restarting="restarting" @refresh="refresh" @download-result="recordDownload($event, false)" @model-selected="selectSetupModel" @phase="setupPhase = $event" @configured="emit('configured')" @restart="restartForSetup" @workspace="chooseWorkspace" />
+          <LocalSetupAutomation :snapshot="snapshot" :focus-mode="focusMode" :status-confirmed="currentCheck" :workspace-blocked="workspacePending || workspaceUnconfirmed" :blocked="blocked || manualBusy || workspaceLoading || workspaceSaving || restarting" :settings-revision="settingsRevision" :can-restart="!!desktop?.restartForSetup" :can-choose-workspace="!!desktop" :restarting="restarting" @refresh="refresh" @download-result="recordDownload($event, false)" @model-selected="selectSetupModel" @phase="setupPhase = $event" @configured="emit('configured')" @restart="restartForSetup" @workspace="chooseWorkspace" />
         </div>
-        <details v-if="!setupBusy" class="setup-details">
+        <details v-if="!setupBusy && focusMode !== 'chat'" class="setup-details">
           <StudioDisclosureSummary>{{ t('manualTitle') }}</StudioDisclosureSummary>
           <div data-disclosure-content>
             <p class="setup-note">{{ basicComplete ? t('basicReady') : nextStep }}</p>
@@ -233,7 +233,7 @@ function useLocalSetup(blocked: Ref<boolean>) {
     openWorkspace, chooseWorkspace, closeWorkspace, saveWorkspace, restartForSetup }
 }
 
-const props = defineProps<{ blocked: boolean; settingsRevision: number }>()
+const props = defineProps<{ blocked: boolean; settingsRevision: number; focusMode?: 'chat' | 'comfy' }>()
 const emit = defineEmits<{ busy: [value: boolean]; configured: []; ready: [] }>()
 const setupRoot = ref<HTMLElement | null>(null), setupTitle = ref<HTMLElement | null>(null)
 const setupPhase = ref<'selection' | 'preparing' | 'ready'>('selection')

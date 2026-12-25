@@ -87,13 +87,33 @@ impl MediaPacksService {
     /// Hot-resolved portraits root (`media-packs/portraits/current/assets`) when downloaded.
     pub fn portraits_assets_root(&self) -> Option<PathBuf> {
         let dir = self.root.join("portraits").join("current").join("assets");
-        dir.is_dir().then_some(dir)
+        if dir.is_dir() {
+            return Some(dir);
+        }
+        let legacy = storage::legacy_storage_root(&self.config);
+        if legacy != self.root {
+            let fallback = legacy.join("portraits").join("current").join("assets");
+            if fallback.is_dir() {
+                return Some(fallback);
+            }
+        }
+        None
     }
 
     /// Hot-resolved showcase root (`media-packs/showcase/current`) when downloaded.
     pub fn showcase_dir(&self) -> Option<PathBuf> {
         let dir = self.root.join("showcase").join("current");
-        dir.join("manifest.json").is_file().then_some(dir)
+        if dir.join("manifest.json").is_file() {
+            return Some(dir);
+        }
+        let legacy = storage::legacy_storage_root(&self.config);
+        if legacy != self.root {
+            let fallback = legacy.join("showcase").join("current");
+            if fallback.join("manifest.json").is_file() {
+                return Some(fallback);
+            }
+        }
+        None
     }
 
     pub(super) fn update_settings(
@@ -146,18 +166,43 @@ impl MediaPacksService {
         }
         let settings = self.settings();
         let manifest_url = self.manifest_url(&settings);
-        let candidates = build_candidates(&manifest_url, &settings.mirror_origin);
+        let initial_candidates = build_candidates(&manifest_url, &settings.mirror_origin);
+        let raw_urls: Vec<String> = initial_candidates.iter().map(|(u, _)| u.clone()).collect();
+        let client = self.client.current();
+        let probed = crate::download_transport::probe_candidates(
+            &client,
+            &manifest_url,
+            raw_urls,
+            None,
+            false,
+            &self.shutdown,
+        )
+        .await
+        .ok();
+        let candidates: Vec<(String, String)> = match probed {
+            Some(outcome) => outcome
+                .ordered
+                .into_iter()
+                .map(|u| {
+                    let label = storage::candidate_label(&u, &manifest_url, &settings.mirror_origin);
+                    (u, label)
+                })
+                .collect(),
+            None => initial_candidates,
+        };
         let mut last_err = String::from("暂未获取到在线资源索引");
         for (url, label) in candidates {
+            let started = Instant::now();
             let resp = tokio::time::timeout(
-                Duration::from_secs(15),
-                self.client.current().get(&url).send(),
+                Duration::from_secs(12),
+                client.get(&url).send(),
             )
             .await;
             match resp {
                 Ok(Ok(response)) if response.status().is_success() => {
                     match tokio::time::timeout(Duration::from_secs(15), response.json::<RemoteIndex>()).await {
                         Ok(Ok(index)) if !index.packs.is_empty() => {
+                            crate::download_transport::note_host_success(&url, Some(started.elapsed()));
                             let _ = write_json_atomic(&self.root.join("index-cache.json"), &index);
                             let mut inner = self.inner.lock().unwrap();
                             inner.remote_index = Some(index.clone());
@@ -165,16 +210,32 @@ impl MediaPacksService {
                             inner.remote_error = None;
                             return (Some(index), None);
                         }
-                        Ok(Ok(_)) => last_err = format!("{label}返回的资源索引为空"),
-                        Ok(Err(e)) => last_err = format!("{label}资源索引格式无效：{e}"),
-                        Err(_) => last_err = format!("读取{label}资源索引超时"),
+                        Ok(Ok(_)) => {
+                            crate::download_transport::note_host_failure(&url);
+                            last_err = format!("{label}返回的资源索引为空");
+                        }
+                        Ok(Err(e)) => {
+                            crate::download_transport::note_host_failure(&url);
+                            last_err = format!("{label}资源索引格式无效：{e}");
+                        }
+                        Err(_) => {
+                            crate::download_transport::note_host_failure(&url);
+                            last_err = format!("读取{label}资源索引超时");
+                        }
                     }
                 }
                 Ok(Ok(response)) => {
+                    crate::download_transport::note_host_failure(&url);
                     last_err = format!("{label}返回 HTTP {}", response.status().as_u16());
                 }
-                Ok(Err(_)) => last_err = format!("无法连接{label}"),
-                Err(_) => last_err = format!("连接{label}超时"),
+                Ok(Err(_)) => {
+                    crate::download_transport::note_host_failure(&url);
+                    last_err = format!("无法连接{label}");
+                }
+                Err(_) => {
+                    crate::download_transport::note_host_failure(&url);
+                    last_err = format!("连接{label}超时");
+                }
             }
         }
         let mut inner = self.inner.lock().unwrap();

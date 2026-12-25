@@ -45,4 +45,6 @@ export default {
   engineComfy: 'ComfyUI',
   remoteServeOn: 'リモート共有オン',
   diagnosticsNeedsCheck: '要確認',
+  advancedEngineTitle: '高度なエンジン・VRAM 設定（上級者向け）',
+  advancedEngineMeta: 'sd.cpp コア · CUDA ランタイム · VRAM とオフロード設定',
 } satisfies Readonly<Record<InferenceSettingsPanelMessageKey, string>>

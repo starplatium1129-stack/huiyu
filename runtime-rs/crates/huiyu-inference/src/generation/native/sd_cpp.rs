@@ -179,7 +179,7 @@ pub(super) async fn manga_rewrite(
         }
         None => (false, spawn_server(&inner.native, Some(job), runner, &variant, &components, identity,
             false, false, Some(files.clone()), cancel, spec["modelArgs"].as_str(), &plan.settings.loras_root,
-            &[], &inner.config.runtime_root).await?),
+            &[], &inner.config.cache_root(), &inner.config.sdcpp_tmp_root()).await?),
     };
     if let Some(hooks) = &job.hooks
         && let Err(error) = hooks.native_worker(job.id.clone(), server.pid).await
@@ -538,7 +538,8 @@ pub(super) async fn run_attempt(
                 spec["modelArgs"].as_str(),
                 &plan.settings.loras_root,
                 loras,
-                &inner.config.runtime_root,
+                &inner.config.cache_root(),
+                &inner.config.sdcpp_tmp_root(),
             )
             .await
             {
@@ -652,7 +653,8 @@ pub(super) async fn run_attempt(
                         spec["modelArgs"].as_str(),
                         &plan.settings.loras_root,
                         loras,
-                        &inner.config.runtime_root,
+                        &inner.config.cache_root(),
+                        &inner.config.sdcpp_tmp_root(),
                     )
                     .await?;
                     server_retired = false;

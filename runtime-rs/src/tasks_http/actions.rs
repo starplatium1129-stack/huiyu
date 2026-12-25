@@ -61,7 +61,7 @@ pub(super) async fn companion_draw(
                 crate::execution::Output::Bytes { bytes, .. } => Bytes::copy_from_slice(&bytes),
                 crate::execution::Output::File { path, .. } => {
                     let root = tokio::fs::canonicalize(
-                        state.config.runtime_root.join("outputs/anima"),
+                        state.config.outputs_root().join("anima"),
                     )
                     .await?;
                     let file = tokio::fs::canonicalize(path).await?;

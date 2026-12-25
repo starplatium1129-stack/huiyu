@@ -171,16 +171,81 @@ pub fn is_packaged(app: AppHandle) -> bool {
     app.state::<AppState>().paths.is_packaged
 }
 
+#[cfg(windows)]
+fn suggest_non_system_workspace(install_root: &std::path::Path) -> Option<(String, u64)> {
+    use windows_sys::Win32::Storage::FileSystem::{
+        GetDiskFreeSpaceExW, GetDriveTypeW, GetLogicalDrives,
+    };
+    const DRIVE_FIXED: u32 = 3;
+    const MIN_FREE_BYTES: u64 = 20 * 1024 * 1024 * 1024;
+    let mask = unsafe { GetLogicalDrives() };
+    let install_canon = install_root.canonicalize().ok();
+    let mut best: Option<(String, u64)> = None;
+    for bit in 0..26u32 {
+        if (mask & (1u32 << bit)) == 0 {
+            continue;
+        }
+        let letter = (b'A' + bit as u8) as char;
+        // Skip C: (system drive) and floppy letters A:/B:.
+        if matches!(letter, 'A' | 'B' | 'C') {
+            continue;
+        }
+        let wide: Vec<u16> = format!("{letter}:\\\0").encode_utf16().collect();
+        let kind = unsafe { GetDriveTypeW(wide.as_ptr()) };
+        if kind != DRIVE_FIXED {
+            continue;
+        }
+        let mut free_avail = 0u64;
+        let ok = unsafe {
+            GetDiskFreeSpaceExW(
+                wide.as_ptr(),
+                &mut free_avail,
+                std::ptr::null_mut(),
+                std::ptr::null_mut(),
+            )
+        };
+        if ok == 0 || free_avail < MIN_FREE_BYTES {
+            continue;
+        }
+        let candidate = std::path::PathBuf::from(format!("{letter}:\\HuiyuAI"));
+        if install_canon
+            .as_ref()
+            .is_some_and(|install| candidate.starts_with(install))
+        {
+            continue;
+        }
+        if best.as_ref().is_none_or(|(_, prev)| free_avail > *prev) {
+            best = Some((candidate.to_string_lossy().into_owned(), free_avail));
+        }
+    }
+    best
+}
+
+#[cfg(not(windows))]
+fn suggest_non_system_workspace(_install_root: &std::path::Path) -> Option<(String, u64)> {
+    None
+}
+
 #[tauri::command]
 pub fn get_workspace(state: State<AppState>) -> serde_json::Value {
     let active_root = state.workspace_root.recover_lock().clone();
     let saved_root = crate::window_state::load_ai_workspace(&state.paths.ai_workspace_file);
+    let is_default_location = saved_root.is_empty();
     let root = if saved_root.is_empty() { active_root.clone() } else { saved_root };
+    let install_root = if state.paths.is_packaged {
+        state.paths.app_root.parent().unwrap_or(&state.paths.app_root)
+    } else {
+        &state.paths.app_root
+    };
+    let suggested = suggest_non_system_workspace(install_root);
     serde_json::json!({
         "exists": std::path::Path::new(&root).is_dir(),
         "restartRequired": root != active_root,
         "root": root,
         "activeRoot": active_root,
+        "isDefaultLocation": is_default_location,
+        "suggestedRoot": suggested.as_ref().map(|(path, _)| path),
+        "suggestedFreeBytes": suggested.as_ref().map(|(_, free)| *free),
     })
 }
 

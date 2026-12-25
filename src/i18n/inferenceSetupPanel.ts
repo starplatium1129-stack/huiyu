@@ -189,6 +189,11 @@ const messages = {
   baseModel: "底模",
   cache: "下载缓存",
   temp: "临时文件",
+  hardwareFitTitle: "已自动匹配本机硬件",
+  hardwareFitSummary: "检测到 {gpu}（约 {vram} GB 显存），推荐直接使用免 Python / 免 ComfyUI 原生模型：{model}",
+  hardwareFitNoVram: "检测到 {gpu}，推荐直接使用免 Python / 免 ComfyUI 原生模型：{model}",
+  switchOtherModel: "切换其他模型或运行模式",
+  vramTierTag: "{gb}GB 显存推荐",
 } as const
 
 export type InferenceSetupPanelMessageKey = keyof typeof messages

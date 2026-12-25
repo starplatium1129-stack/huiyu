@@ -411,6 +411,7 @@ impl Service {
                     };
                     Arc::new(remote_images::Store::new(
                         config.runtime_root.clone(),
+                        config.outputs_root(),
                         owner_key,
                     ))
                 }),

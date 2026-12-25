@@ -16,6 +16,7 @@ const RESULT_BUDGET: i64 = 2 * 1024 * 1024 * 1024;
 
 pub struct Store {
     root: PathBuf,
+    outputs_root: PathBuf,
     ready: std::sync::Mutex<bool>,
     connections: std::sync::Mutex<Vec<Connection>>,
     pub owner: String,
@@ -24,9 +25,10 @@ pub struct Store {
 }
 
 impl Store {
-    pub(super) fn new(root: PathBuf, key: &str) -> Self {
+    pub(super) fn new(root: PathBuf, outputs_root: PathBuf, key: &str) -> Self {
         Self {
             root,
+            outputs_root,
             ready: std::sync::Mutex::new(false),
             connections: std::sync::Mutex::new(Vec::new()),
             owner: hex::encode(Sha256::digest(key.as_bytes())),
@@ -106,8 +108,8 @@ impl Store {
     }
 
     fn result_path(&self, id: &str) -> PathBuf {
-        self.root
-            .join("outputs/anima/muse-archive")
+        self.outputs_root
+            .join("anima/muse-archive")
             .join(format!("{id}.png"))
     }
 
@@ -249,7 +251,7 @@ impl Store {
         if output.is_empty() || output.len() > 32 * 1024 * 1024 || output.mime() != "image/png" {
             return Err(unavailable());
         }
-        let root = self.root.join("outputs/anima");
+        let root = self.outputs_root.join("anima");
         let output = output.clone();
         tokio::task::spawn_blocking(move || {
             match output {

@@ -188,7 +188,7 @@ impl Service {
                             video_output::materialize(
                                 &self.inner.transport,
                                 &self.inner.config.comfy_host,
-                                &self.inner.config.runtime_root.join("outputs/video"),
+                                &self.inner.config.outputs_root().join("video"),
                                 &target,
                                 reference,
                                 &self.inner.cancel,

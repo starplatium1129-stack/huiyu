@@ -23,7 +23,7 @@ pub(super) async fn run(inner: &Arc<Inner>, job: &Arc<Job>, token: &Cancellation
     if token.is_cancelled() || job.state.lock().await.status == "cancelling" {
         return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
     }
-    let output_dir = inner.config.runtime_root.join("outputs/native");
+    let output_dir = inner.config.outputs_root().join("native");
     tokio::fs::create_dir_all(&output_dir).await?;
     let temp = Arc::new(
         tempfile::Builder::new()

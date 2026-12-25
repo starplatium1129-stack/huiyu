@@ -570,7 +570,7 @@ mod results {
     pub(in crate::generation) async fn stage_buffered_recovery(
         inner: &Inner, job: &Job, bytes: u64,
     ) -> Result<PathBuf> {
-        let directory = inner.config.runtime_root.join("outputs/anima");
+        let directory = inner.config.outputs_root().join("anima");
         tokio::fs::create_dir_all(&directory).await?;
         let root = tokio::fs::canonicalize(directory).await?;
         let path = root.join(format!("native-{}.png", job.id));
@@ -613,10 +613,10 @@ mod results {
         let _publication = inner.native.publication.lock().await;
         mark(&job.id, Phase::GenerationFileBegin);
         let video = job.input["mediaKind"] == "video";
-        let directory = inner.config.runtime_root.join(if video {
-            "outputs/video"
+        let directory = inner.config.outputs_root().join(if video {
+            "video"
         } else {
-            "outputs/anima"
+            "anima"
         });
         tokio::fs::create_dir_all(&directory).await?;
         let root = tokio::fs::canonicalize(&directory).await?;
@@ -660,10 +660,10 @@ mod results {
             return;
         }
         let video = matches!(inner.scope, Scope::Video);
-        let directory = inner.config.runtime_root.join(if video {
-            "outputs/video"
+        let directory = inner.config.outputs_root().join(if video {
+            "video"
         } else {
-            "outputs/anima"
+            "anima"
         });
         if !snapshots::safe_directory(&directory).await {
             return;

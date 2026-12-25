@@ -197,6 +197,8 @@ export interface VoiceProfileView {
   [key: string]: unknown
 }
 
+export type DownloadSourceMode = 'auto' | 'china' | 'direct'
+
 /** GET /api/status —— 探测失败时是 200 + ok:false + degraded:true，不是 500 */
 export interface ControlStatus {
   ok: boolean
@@ -231,6 +233,7 @@ export interface ControlStatus {
   tunnelAvailable: boolean
   uptime: number
   autoStartVoice?: boolean
+  downloadSourceMode?: DownloadSourceMode
   restartRequired?: boolean
   savedConfig?: ControlConfigPayload & { ollamaHost?: string }
   voices: Record<string, VoiceProfileView | undefined>
@@ -279,6 +282,7 @@ export interface ControlConfigPayload {
   ttsEngine?: TtsEngine
   ttsApi?: TtsApiPatch
   voices?: Record<string, VoiceProfileView | undefined>
+  downloadSourceMode?: DownloadSourceMode
 }
 
 export interface ControlConfigResult {
@@ -288,6 +292,7 @@ export interface ControlConfigResult {
   comfyHost: string
   ttsHost: string
   ollamaHost: string
+  downloadSourceMode?: DownloadSourceMode
   restartRequired?: boolean
   message?: string
 }

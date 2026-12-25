@@ -442,7 +442,7 @@ async fn batch_source(state: &AppState, key: &str, item: usize) -> Result<(Batch
         Output::Bytes { bytes, .. } => BatchSource::Bytes(bytes),
         Output::File { path, bytes, .. } => {
             let root =
-                tokio::fs::canonicalize(state.config.runtime_root.join("outputs/anima")).await?;
+                tokio::fs::canonicalize(state.config.outputs_root().join("anima")).await?;
             let path = tokio::fs::canonicalize(path)
                 .await
                 .map_err(|_| unavailable())?;

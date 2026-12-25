@@ -95,6 +95,35 @@ impl Config {
                 .join(path)
         }
     }
+    fn workspace_dir(&self, env_var: &str, relative: &str) -> PathBuf {
+        let path = env::var_os(env_var)
+            .filter(|value| !value.is_empty())
+            .map(PathBuf::from)
+            .unwrap_or_else(|| self.ai_workspace_root.join(relative));
+        if path.is_absolute() {
+            path
+        } else {
+            env::current_dir()
+                .unwrap_or_else(|_| self.app_root.clone())
+                .join(path)
+        }
+    }
+    /// Generated image and video outputs, stored under AI_WORKSPACE_ROOT by default.
+    pub fn outputs_root(&self) -> PathBuf {
+        self.workspace_dir("AICS_OUTPUTS_ROOT", "outputs")
+    }
+    /// Downloaded portraits/showcase media packs, stored under AI_WORKSPACE_ROOT by default.
+    pub fn media_packs_root(&self) -> PathBuf {
+        self.workspace_dir("AICS_MEDIA_PACKS_ROOT", "media-packs")
+    }
+    /// Heavy runtime caches (accelerator kernels, fast-trust cache, etc.) under AI_WORKSPACE_ROOT.
+    pub fn cache_root(&self) -> PathBuf {
+        self.workspace_dir("AICS_CACHE_ROOT", "cache")
+    }
+    /// Temporary sd.cpp working scratch directory under AI_WORKSPACE_ROOT.
+    pub fn sdcpp_tmp_root(&self) -> PathBuf {
+        self.workspace_dir("AICS_SDCPP_TMP_ROOT", "tmp/sdcpp")
+    }
     pub fn from_env() -> Result<Self> {
         let mut root = env::var_os("AICS_APP_ROOT")
             .map(PathBuf::from)

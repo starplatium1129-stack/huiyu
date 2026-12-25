@@ -432,7 +432,7 @@ mod poll {
                 video_output::materialize(
                     &inner.transport,
                     &inner.config.comfy_host,
-                    &inner.config.runtime_root.join("outputs/video"),
+                    &inner.config.outputs_root().join("video"),
                     &job.id,
                     image,
                     &inner.cancel,

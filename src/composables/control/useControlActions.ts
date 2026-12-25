@@ -7,7 +7,8 @@ import { ApiClientError } from '@/api/client'
 import { controlApi, type ControlService, type ControlServiceAction } from '../../api/controlApi.ts'
 import { maintenanceApi } from '../../api/maintenanceApi.ts'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import type { ControlConfigPayload, ControlStatus, VoiceProfileView } from '@/types/api'
+import type { ControlConfigPayload, ControlStatus, DownloadSourceMode, VoiceProfileView } from '@/types/api'
+import { downloadSourceText } from '@/i18n/downloadSource'
 import type { useControlStatus } from './useControlStatus'
 import type { VoiceEdit } from '@/application/control/voiceConfiguration'
 import { mergeVoiceEdits } from '@/application/control/voiceConfiguration'
@@ -245,6 +246,31 @@ export function useControlActions(
     }
   }
 
+  async function saveDownloadSource(requested: DownloadSourceMode) {
+    if (!status.canSaveDownloadSource.value || requested === status.downloadSourceMode.value) return
+    const previous = status.downloadSourceMode.value
+    status.savingDownloadSource.value = true
+    status.downloadSourceIssue.value = ''
+    status.downloadSourceMode.value = requested
+    try {
+      const result = await controlApi.saveConfig({ downloadSourceMode: requested })
+      const confirmed = result.downloadSourceMode === 'auto' || result.downloadSourceMode === 'china' || result.downloadSourceMode === 'direct'
+        ? result.downloadSourceMode
+        : requested
+      status.downloadSourceMode.value = confirmed
+      const msgKey = confirmed === 'china' ? 'savedChina' : confirmed === 'direct' ? 'savedDirect' : 'savedAuto'
+      showToast(downloadSourceText(msgKey))
+    } catch (cause) {
+      status.downloadSourceMode.value = previous
+      const message = downloadSourceText('saveFailed', { error: errorMessage(cause, tComposablesControl('caCheckSettingsRetry')) })
+      status.downloadSourceIssue.value = message
+      showToast(message, true)
+    } finally {
+      status.savingDownloadSource.value = false
+      void status.pollStatus(true)
+    }
+  }
+
   function checkServiceSubmission(cause: unknown, fallback: string) {
     const reason = errorMessage(cause, fallback)
     showToast(actionRejected(cause) ? reason : tComposablesControl('caSubmitUnconfirmed', { reason }), true)
@@ -383,7 +409,7 @@ export function useControlActions(
   }
 
   return {
-    errorMessage, saveConfig, savingConfig, configSaved, configIssue, configNotice, saveAutoStartVoice, readExistingVoices, readingVoices, shareAction,
+    errorMessage, saveConfig, savingConfig, configSaved, configIssue, configNotice, saveAutoStartVoice, saveDownloadSource, readExistingVoices, readingVoices, shareAction,
     serviceAction, switchMode, doStart, doStop, exportDiag, exportingDiag,
     buildWeb, buildingWeb, operationId, canCancelOperation, operationCancelling, cancelOperation, operationDismissing, dismissOperation,
   }

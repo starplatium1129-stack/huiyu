@@ -273,6 +273,7 @@ pub(super) async fn resolve_files(
             let mut candidates = vec![url.clone()];
             if !has_token {
                 candidates.extend(crate::download_transport::public_mirrors(&url));
+                candidates = crate::download_transport::order_candidates(&url, candidates);
             }
             let request = async {
                 let mut access_error = None;

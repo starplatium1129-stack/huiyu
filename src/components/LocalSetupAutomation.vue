@@ -64,11 +64,11 @@
     <template v-else>
       <div class="setup-choice-grid">
         <div class="setup-choices">
-          <div v-if="automation.chatModels.value.length" class="setup-quick-chat-bar">
+          <div v-if="focusMode !== 'chat' && automation.chatModels.value.length" class="setup-quick-chat-bar">
             <span>{{ t('chatOnlyPrompt') }}</span>
             <button class="btn btn-quiet btn-sm" type="button" @click="automation.enterChatSetup">{{ t('chatOnly') }}</button>
           </div>
-          <article class="setup-choice" :data-selected="automation.drawing.value">
+          <article v-if="focusMode !== 'chat'" class="setup-choice" :data-selected="automation.drawing.value">
             <label class="setup-choice-toggle"><input v-model="automation.drawing.value" type="checkbox" /><ArchiveIcon name="image" /><strong>{{ t('aiDrawing') }}</strong><span class="setup-optional">{{ t('recommended') }}</span></label>
             <div class="setup-choice-body">
               <label for="setup-image-model" class="setup-field-label">{{ t('drawingModel') }}</label>
@@ -151,10 +151,17 @@
         <div v-if="automation.serviceMustStop.value" class="setup-submit-blocker" role="status"><ArchiveIcon name="warning" /><span>{{ t('stopComfy') }}</span><RouterLink class="btn btn-ghost btn-sm" :to="{ query: $route.query, hash: '#control-service-comfy' }">{{ t('openService') }}</RouterLink><button class="btn btn-ghost btn-sm" type="button" @click="emit('refresh')">{{ t('stoppedRecheck') }}</button></div>
         <div v-if="workspaceBlocked || !statusConfirmed || automation.environmentRequired.value || !automation.hasSelection.value || !automation.spaceEnough.value" class="setup-submit-blocker" role="status"><ArchiveIcon name="info" /><span>{{ workspaceBlocked ? t('pickWorkspace') : !statusConfirmed ? t('checkingSetupStatus') : !automation.hasSelection.value ? t('selectFeature') : !automation.spaceEnough.value ? t('workspaceSpace') : t('selectDrawingRuntime') }}</span><button v-if="!statusConfirmed && !workspaceBlocked" class="btn btn-ghost btn-sm" type="button" @click="emit('refresh')">{{ t('recheck') }}</button></div>
         <label class="setup-review"><input v-model="automation.reviewed.value" type="checkbox" :disabled="!automation.hasSelection.value" /><span>{{ t('agreeDownload') }}<a v-if="automation.hasSelection.value" :href="automation.drawing.value ? selectedImage?.preparation?.licenseUrl : selectedChat?.preparation?.licenseUrl" target="_blank" rel="noopener noreferrer">{{ t('usageLicense') }}</a></span></label>
-        <div class="setup-buttons"><button class="btn btn-primary" type="button" :disabled="!canRun" :aria-describedby="runBlockerHint ? runBlockerId : undefined" @click="automation.run"><ArchiveIcon name="download" />{{ automation.error.value ? t('resumeSetup') : t('downloadSetup') }}</button><button v-if="automation.canStartExisting.value" class="btn btn-ghost" type="button" :disabled="blocked || !statusConfirmed || workspaceBlocked" @click="automation.startExisting">{{ t('useExisting') }}</button></div>
+        <div class="setup-buttons"><button class="btn btn-primary" type="button" :disabled="!canRun" :aria-describedby="runBlockerHint ? runBlockerId : undefined" @click="requestRun"><ArchiveIcon name="download" />{{ automation.error.value ? t('resumeSetup') : t('downloadSetup') }}</button><button v-if="automation.canStartExisting.value" class="btn btn-ghost" type="button" :disabled="blocked || !statusConfirmed || workspaceBlocked" @click="automation.startExisting">{{ t('useExisting') }}</button></div>
         <p v-if="runBlockerHint" :id="runBlockerId" class="setup-submit-hint" role="status">{{ runBlockerHint }}</p>
       </div>
     </template>
+    <SystemDriveDownloadModal
+      v-if="canChooseWorkspace"
+      v-model:open="systemDriveDialogOpen"
+      :workspace-path="snapshot.workspace.path"
+      @switch-workspace="emit('workspace')"
+      @continue="confirmSystemDriveRun"
+    />
   </div>
 </template>
 
@@ -166,19 +173,23 @@ import type { LocalSetupResponse, LocalSetupDownloadResult, LocalSetupModel } fr
 import StudioSelect from './ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import SetupTransferProgress from '@/components/control/SetupTransferProgress.vue'
+import SystemDriveDownloadModal from '@/components/control/SystemDriveDownloadModal.vue'
 import AnimatedSelection from './visual/AnimatedSelection.vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import { useLocalSetupAutomation } from '../composables/control/useLocalSetupAutomation'
 import {
-  firstDrawingRoute, formatSetupBytes as formatBytes, modelPreparationState,
+  firstDrawingRoute, formatSetupBytes as formatBytes, isDefaultSystemAiWorkspace, modelPreparationState,
 } from '@/utils/localSetupPreparation'
-const props = defineProps<{ snapshot: LocalSetupResponse; workspaceBlocked: boolean; blocked: boolean; settingsRevision: number; statusConfirmed: boolean; canRestart: boolean; canChooseWorkspace: boolean; restarting: boolean }>()
+const props = defineProps<{ snapshot: LocalSetupResponse; focusMode?: 'chat' | 'comfy'; workspaceBlocked: boolean; blocked: boolean; settingsRevision: number; statusConfirmed: boolean; canRestart: boolean; canChooseWorkspace: boolean; restarting: boolean }>()
 const emit = defineEmits<{ refresh: []; configured: []; 'download-result': [result: LocalSetupDownloadResult]; 'model-selected': [modelId: string]; phase: [value: 'selection' | 'preparing' | 'ready']; restart: []; workspace: [] }>()
 const automation = useLocalSetupAutomation(toRef(props, 'snapshot'), computed(() => props.blocked || props.workspaceBlocked), result => emit('download-result', result), () => emit('refresh'), toRef(props, 'statusConfirmed'), () => emit('configured'))
 const route = useRoute()
 watch(() => props.settingsRevision, () => {
   if (!automation.busy.value) { automation.completed.value = false; automation.engineRestartRequired.value = false }
 })
+watch(() => props.focusMode, mode => {
+  if (mode === 'chat' && !automation.busy.value) automation.enterChatSetup()
+}, { immediate: true })
 watch(() => route.fullPath, async () => {
   if (route.path !== '/control' || route.hash !== '#setup-chat-options') return
   automation.enterChatSetup()
@@ -220,6 +231,20 @@ const capacityRatio = computed(() => {
   return free > 0 ? automation.estimatedRequiredBytes.value / free : 1
 })
 const canRun = computed(() => !props.blocked && props.statusConfirmed && !props.workspaceBlocked && !automation.environmentRequired.value && !automation.serviceMustStop.value && automation.spaceEnough.value && automation.reviewed.value && automation.hasSelection.value)
+const systemDriveDialogOpen = ref(false)
+const systemDriveConfirmedPath = ref('')
+function requestRun() {
+  const path = props.snapshot.workspace.path
+  if (props.canChooseWorkspace && automation.downloadBytes.value > 0 && isDefaultSystemAiWorkspace(path) && systemDriveConfirmedPath.value !== path) {
+    systemDriveDialogOpen.value = true
+    return
+  }
+  void automation.run()
+}
+function confirmSystemDriveRun() {
+  systemDriveConfirmedPath.value = props.snapshot.workspace.path
+  void automation.run()
+}
 const runBlockerId = useId()
 const runBlockerHint = computed(() => {
   if (canRun.value) return ''

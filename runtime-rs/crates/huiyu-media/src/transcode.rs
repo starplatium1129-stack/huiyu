@@ -186,14 +186,14 @@ pub async fn tail(
 }
 pub async fn concat(
     queue: &Queue,
-    runtime_root: &Path,
+    outputs_root: &Path,
     id: &str,
     outputs: &[Output],
     canvas: &Value,
     require_audio: bool,
     cancel: CancellationToken,
 ) -> Result<Output> {
-    let root = runtime_root.join("outputs/video");
+    let root = outputs_root.join("video");
     tokio::fs::create_dir_all(&root).await?;
     let canonical_root = tokio::fs::canonicalize(&root).await?;
     let operation = uuid::Uuid::new_v4().simple().to_string();
