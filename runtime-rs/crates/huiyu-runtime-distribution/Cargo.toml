@@ -7,9 +7,7 @@ publish.workspace = true
 license.workspace = true
 
 [dependencies]
-chrono.workspace = true
 flate2.workspace = true
-futures-util.workspace = true
 reqwest.workspace = true
 url.workspace = true
 huiyu-core.workspace = true

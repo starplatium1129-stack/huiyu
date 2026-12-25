@@ -47,9 +47,9 @@
         </article>
       </div>
 
-      <div class="share-meta-row">
+      <div v-if="uptime || tunnelActive" class="share-meta-row">
         <span v-if="uptime" class="uptime">{{ uptime }}</span>
-        <span class="security-note">{{ controlSharePanelText('security', { value: tunnelManaged ? controlSharePanelText('manualStop') : controlSharePanelText('temporaryChanges') }) }}</span>
+        <span v-if="tunnelActive" class="security-note">{{ controlSharePanelText('security', { value: tunnelManaged ? controlSharePanelText('manualStop') : controlSharePanelText('temporaryChanges') }) }}</span>
       </div>
 
       <!-- 前端构建：分享伺服 dist/，源码改动后需重建 -->

@@ -77,7 +77,6 @@
           </div>
           <div class="control-feature-body">
             <h3>{{ feature.title }}</h3>
-            <p>{{ feature.description }}</p>
           </div>
           <span class="control-feature-action">
             <span>{{ feature.action }}</span>
@@ -86,12 +85,6 @@
         </RouterLink>
       </div>
     </section>
-
-    <div class="control-quick-launch">
-      <RouterLink class="btn btn-quiet btn-sm" to="/prompt-builder"><ArchiveIcon name="spark" />{{ t('enterStudio') }}</RouterLink>
-      <RouterLink class="btn btn-quiet btn-sm" to="/chat"><ArchiveIcon name="chat" />{{ t('openChat') }}</RouterLink>
-      <RouterLink class="btn btn-quiet btn-sm" to="/scene-explorer"><ArchiveIcon name="image" />{{ t('browseScenes') }}</RouterLink>
-    </div>
   </div>
 </template>
 <script setup lang="ts">

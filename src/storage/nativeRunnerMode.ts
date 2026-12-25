@@ -24,7 +24,7 @@ export function syncNativeRunnerModeFromModel(modelId: string | null | undefined
 }
 
 export function stripSdCppLabelSuffix(label: string): string {
-  return label.replace(/\s*·\s*免 Python 原生$/, '')
+  return label.replace(/\s*·\s*(?:免 Python 原生|sd\.cpp)$/i, '')
 }
 
 /** A core switch changes only the runner, never the underlying model family or version. */

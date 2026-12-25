@@ -106,7 +106,6 @@
         <div v-for="(line, index) in feedback.slice(0, -1)" :key="index">{{ line }}</div>
       </details>
     </div>
-    <small v-else class="tag-entry-hint">{{ t('entryHelp') }}</small>
     </div>
     <div v-if="pb.manualTags.size" class="manual-tags" :class="{ 'manual-tags-long': manualRows.length > 48 }">
         <span v-for="{ tag, meaning, label } in manualRows" :key="tag" :data-tag-hint="meaning" class="manual-tag" :data-weight-tier="isMoss ? 'normal' : tagWeightTier(tag)">
@@ -118,7 +117,6 @@
           <button type="button" class="btn btn-quiet btn-sm btn-icon" :aria-label="t('removeTag', { tag })" @click="removeTag(tag, $event)"><ArchiveIcon name="close" /></button>
         </span>
     </div>
-    <p v-if="pb.isPopular" class="popular-tags-note">{{ t('popularHelp') }}</p>
     </section>
   </div>
 </template>

@@ -12,7 +12,12 @@
             <ArchiveIcon name="lightning" />
             {{ activeAccelerationBadge }}
           </span>
-          <span v-if="snapshot.active.remoteServe" class="inference-chip">{{ tInferenceSettingsPanel('remoteServeOn') }}</span>
+          <button v-if="snapshot.active.remoteServe" type="button" class="inference-chip inference-chip--action" @click="openEngineering('remote')">
+            {{ tInferenceSettingsPanel('remoteServeOn') }}
+          </button>
+          <button v-if="snapshot.museRelayUrl" type="button" class="inference-chip inference-chip--action" @click="openEngineering('remote')">
+            {{ tInferenceSettingsPanel('museRelayOn') }}
+          </button>
         </div>
       </div>
       <button v-if="snapshot && isLocal" id="control-remote" type="button" class="btn btn-ghost btn-sm inference-eng-trigger" @click="openEngineering(videoSetupRequested ? 'remote' : diagnosticsAlert ? 'diagnostics' : 'paths')">
@@ -41,36 +46,6 @@
           <span role="alert">{{ setup.error.value }}</span>
         </div>
         <AvailableDrawingModels v-if="showAvailableModels" :active="active" :key="snapshot.active.engine" :provider="snapshot.active.engine" :revision="modelsRevision" @local="openSetupDrawer()" @manage="openSetupDrawer()" />
-
-        <MuseRelayConnection v-if="snapshot.museRelayUrl" :key="snapshot.museRelayUrl" :url="snapshot.museRelayUrl" />
-
-        <section v-if="snapshot.active.remoteServe" class="inference-connection" :aria-label="tInferenceSettingsPanel('remoteDrawAria')">
-          <div v-if="snapshot.remoteAddress" class="inference-actions">
-            <div class="inference-address">
-              <span class="inference-kicker">{{ tInferenceSettingsPanel('remoteAddressLabel') }}</span>
-              <code>{{ snapshot.remoteAddress }}</code>
-            </div>
-            <div class="inference-inline-actions">
-              <StudioCopyButton class="btn btn-ghost btn-sm" :label="tInferenceSettingsPanel('copyAddress')"
-                :content-key="snapshot.remoteAddress" :action="() => copyText(snapshot?.remoteAddress ?? '')" />
-              <StudioCopyButton class="btn btn-quiet btn-sm" :label="tInferenceSettingsPanel('copyKey')"
-                :content-key="snapshot.active.remoteKey" :action="() => copyText(snapshot?.active.remoteKey ?? '')" />
-            </div>
-          </div>
-          <template v-else>
-            <p role="status">
-              {{ !snapshot.remoteListening ? tInferenceSettingsPanel('remoteNotListening')
-                : loading ? tInferenceSettingsPanel('loadingRemoteAddr')
-                : snapshot.remoteAddress === undefined ? tInferenceSettingsPanel('remoteAddrUnavailable')
-                : tInferenceSettingsPanel('remotePortListening', { port: snapshot.active.remotePort }) }}
-            </p>
-            <div v-if="snapshot.remoteListening && snapshot.remoteAddress === null" class="inference-actions">
-              <StudioCopyButton class="btn btn-ghost btn-sm" :label="tInferenceSettingsPanel('copyForwardCmd')"
-                :content-key="remoteForwardCommand" :action="() => copyText(remoteForwardCommand)" />
-              <button class="btn btn-quiet btn-sm" type="button" :disabled="loading || saving" @click="refresh">{{ tInferenceSettingsPanel('refreshAddr') }}</button>
-            </div>
-          </template>
-        </section>
 
         <!-- First-time / video / remote-override setup stays prominent at the top -->
         <div v-if="localPreparationVisited && setupProminent" v-show="showLocalSetup" ref="setupLanding" tabindex="-1">
@@ -152,6 +127,7 @@
           v-model:open="engineeringOpen"
           v-model:active-tab="engineeringTab"
           :draft="draft"
+          :snapshot="snapshot"
           :discovery="discovery"
           :diagnostics="diagnostics"
           :probe="probe"
@@ -159,6 +135,7 @@
           :probe-error="probeError"
           :diagnostics-summary-meta="diagnosticsSummaryMeta"
           :diagnostics-alert="diagnosticsAlert"
+          :loading="loading"
           :busy="blocked || loading || saving || setupBusy"
           :saving="saving"
           :restarting="restarting"
@@ -200,15 +177,12 @@ import './control/inferenceSettingsControls.css'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { videoReturnLocation } from '@/utils/localSetupPreparation'
-import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import AvailableDrawingModels from '@/components/control/AvailableDrawingModels.vue'
-import MuseRelayConnection from '@/components/control/MuseRelayConnection.vue'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import { flushProfileWrites } from '@/platform/web/profileStorage'
-import { copyText } from '@/utils/clipboard'
 import type { PreparedInferencePaths } from '@/api/inferenceSetupApi'
 import { useInferenceSettings } from '@/composables/useInferenceSettings'
 import { useInferenceSetup } from '@/composables/control/useInferenceSetup'
@@ -314,10 +288,6 @@ watch(setup.operation, operation => {
 function onSetupDrawerToggle(event: Event) {
   setupDrawerOpen.value = (event.target as HTMLDetailsElement).open
 }
-const remoteForwardCommand = computed(() => {
-  const port = snapshot.value?.active.remotePort
-  return port ? `tailscale serve --bg --tcp=${port} tcp://127.0.0.1:${port}` : ''
-})
 watch([setupWorking, saving, restarting], values => emit('busy', values.some(Boolean)), { immediate: true })
 
 let openedRemote = ''
@@ -444,11 +414,6 @@ onMounted(async () => { await refresh(); emit('ready') })
 }
 .inference-commit-copy { display: grid; gap: 2px; font-size: var(--fs-label-sm); color: var(--text-primary); }
 .inference-override-note { font-size: var(--fs-label-xs); color: var(--text-secondary); }
-
-.inference-connection { margin-block-start: var(--s-3); padding: var(--s-3); border: 1px solid var(--border-soft); border-radius: var(--r-md); background: var(--bg-elevated); }
-.inference-connection p { margin: 0; color: var(--text-secondary); }
-.inference-connection p + .inference-actions { margin-block-start: var(--s-2); }
-.inference-kicker { font-size: var(--fs-label-xs); color: var(--text-secondary); }
 
 summary { cursor: pointer; min-height: var(--control-height); align-content: center; color: var(--text-primary); }
 .inference-settings .btn { flex-shrink: 0; white-space: nowrap; }

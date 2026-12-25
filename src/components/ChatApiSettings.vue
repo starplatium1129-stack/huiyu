@@ -1,21 +1,5 @@
 <template>
   <form class="api-settings" novalidate @submit="handleSubmit">
-    <div class="api-settings-head">
-      <div class="api-title-lockup">
-        <span class="api-mark" aria-hidden="true"><ArchiveIcon name="chat" /></span>
-        <div><strong>{{ chatRoomApiText('title') }}</strong></div>
-      </div>
-      <div class="api-head-badges">
-        <span class="api-ready-pill" :data-state="readinessBadge.tone">
-          <span class="api-ready-dot" aria-hidden="true"></span>
-          {{ readinessBadge.label }}
-        </span>
-        <span class="api-storage-note" role="note" :aria-label="desktopCredentials ? chatRoomApiText('windowsKey') : chatRoomApiText('sessionKey')">
-          <ArchiveIcon name="lock" aria-hidden="true" />{{ desktopCredentials ? chatRoomApiText('savedLocally') : chatRoomApiText('sessionOnly') }}
-        </span>
-      </div>
-    </div>
-
     <div class="api-field">
       <span class="api-field-head api-provider-head">
         <span class="api-field-label-group">
@@ -34,7 +18,14 @@
     </div>
 
     <div v-if="needsKey" class="api-field">
-      <label :for="id + '-key'">{{ chatRoomApiText('apiKey') }}</label>
+      <span class="api-field-head">
+        <label :for="id + '-key'">{{ chatRoomApiText('apiKey') }}</label>
+        <StudioTooltip :content="desktopCredentials ? chatRoomApiText('windowsKey') : chatRoomApiText('sessionKey')">
+          <span class="api-key-storage-inline">
+            <ArchiveIcon name="lock" aria-hidden="true" />{{ desktopCredentials ? chatRoomApiText('savedLocally') : chatRoomApiText('sessionOnly') }}
+          </span>
+        </StudioTooltip>
+      </span>
       <div class="api-key-field">
         <input :id="id + '-key'" v-model.trim="apiKeyProxy" class="input" :type="showApiKey ? 'text' : 'password'" :disabled="locked"
           maxlength="1000" :placeholder="chatRoomApiText('pasteKey')" autocomplete="off" required spellcheck="false" />
@@ -56,57 +47,62 @@
       </StudioTooltip>
     </div>
 
-    <details class="api-connection-settings" :open="connectionOpen" @toggle="onConnectionToggle">
-      <StudioDisclosureSummary>
-        <span>{{ chatRoomApiText('connection') }}</span>
-        <span class="api-disclosure-meta" :data-error="Boolean(visibleAddressError) || undefined">{{ visibleAddressError ? chatRoomApiText('invalidAddress') : connectionHostLabel }}</span>
-      </StudioDisclosureSummary>
-      <div class="api-connection-body" data-disclosure-content>
-        <label class="api-field">
-          <span>{{ chatRoomApiText('endpoint') }}</span>
-          <input v-model.trim="baseUrlProxy" class="input" type="url" maxlength="500" :disabled="locked"
-            placeholder="https://api.example.com/v1" autocomplete="url" required :aria-invalid="Boolean(visibleAddressError)"
-            :aria-describedby="visibleAddressError ? id + '-address-help' : undefined" @blur="endpointTouched = true" />
-          <small v-if="visibleAddressError" :id="id + '-address-help'" class="api-address-error">{{ visibleAddressError }}</small>
-        </label>
-        <div v-if="!needsKey" class="api-field">
-          <label :for="id + '-key'">{{ chatRoomApiText('accessKey') }}<small>{{ chatRoomApiText('optional') }}</small></label>
-          <div class="api-key-field">
-            <input :id="id + '-key'" v-model.trim="apiKeyProxy" class="input" :type="showApiKey ? 'text' : 'password'" :disabled="locked"
-              maxlength="1000" :placeholder="chatRoomApiText('optionalHint')" autocomplete="off" spellcheck="false" />
-            <button class="btn btn-ghost btn-sm" type="button" :disabled="locked" :aria-label="showApiKey ? chatRoomApiText('hideKey') : chatRoomApiText('showKey')" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? chatRoomApiText('hide') : chatRoomApiText('show') }}</button>
-          </div>
-        </div>
-        <div class="api-connection-actions">
-          <button v-if="preset.baseUrl && baseUrl !== preset.baseUrl" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="baseUrlProxy = preset.baseUrl">{{ chatRoomApiText('resetAddress') }}</button>
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="clearPersonalKey">{{ clearingKey ? chatRoomApiText('clearing') : chatRoomApiText('clearKey') }}</button>
-        </div>
-      </div>
-    </details>
-
     <div class="api-settings-actions">
-      <p v-if="hint" class="api-test-status" role="status">{{ hint }}</p>
-      <p v-if="statusText" class="api-test-status" :data-state="state" role="status">{{ statusText }}</p>
+      <div class="api-status-stack">
+        <p v-if="hint" class="api-test-status" role="status">{{ hint }}</p>
+        <p v-if="statusText" class="api-test-status" :data-state="state" role="status">{{ statusText }}</p>
+      </div>
       <div class="api-settings-buttons">
         <StudioTooltip :content="saveHint || (!preset.local ? usageNote : undefined)" :anchor="!canSave">
-          <button class="btn btn-primary" type="submit" :disabled="!canSave">{{ chatRoomApiText('save') }}</button>
+          <button class="btn btn-primary btn-sm" type="submit" :disabled="!canSave">{{ chatRoomApiText('save') }}</button>
         </StudioTooltip>
       </div>
     </div>
-    <details v-if="isLocalHost" class="api-host-advanced">
-      <StudioDisclosureSummary>
-        <span>{{ chatRoomApiText('share') }}</span>
-        <span class="api-disclosure-meta" :data-active="hostConfigured || undefined">{{ hostConfigured ? chatRoomApiText('shared') : chatRoomApiText('notShared') }}</span>
-      </StudioDisclosureSummary>
-      <div data-disclosure-content>
-        <p>{{ chatRoomApiText('guestHint') }}</p>
-        <div class="api-connection-actions">
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="!canSave" @click="emit('save-host')"><ArchiveIcon name="upload" />{{ chatRoomApiText('shareCurrent') }}</button>
-          <button v-if="hostConfigured" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="emit('clear-host')"><ArchiveIcon name="close" />{{ chatRoomApiText('stopSharing') }}</button>
+
+    <div class="api-secondary-group">
+      <details class="api-connection-settings" :open="connectionOpen" @toggle="onConnectionToggle">
+        <StudioDisclosureSummary>
+          <span>{{ chatRoomApiText('connection') }}</span>
+          <span class="api-disclosure-meta" :data-error="Boolean(visibleAddressError) || undefined">{{ visibleAddressError ? chatRoomApiText('invalidAddress') : connectionHostLabel }}</span>
+        </StudioDisclosureSummary>
+        <div class="api-connection-body" data-disclosure-content>
+          <label class="api-field">
+            <span>{{ chatRoomApiText('endpoint') }}</span>
+            <input v-model.trim="baseUrlProxy" class="input" type="url" maxlength="500" :disabled="locked"
+              placeholder="https://api.example.com/v1" autocomplete="url" required :aria-invalid="Boolean(visibleAddressError)"
+              :aria-describedby="visibleAddressError ? id + '-address-help' : undefined" @blur="endpointTouched = true" />
+            <small v-if="visibleAddressError" :id="id + '-address-help'" class="api-address-error">{{ visibleAddressError }}</small>
+          </label>
+          <div v-if="!needsKey" class="api-field">
+            <label :for="id + '-key'">{{ chatRoomApiText('accessKey') }}<small>{{ chatRoomApiText('optional') }}</small></label>
+            <div class="api-key-field">
+              <input :id="id + '-key'" v-model.trim="apiKeyProxy" class="input" :type="showApiKey ? 'text' : 'password'" :disabled="locked"
+                maxlength="1000" :placeholder="chatRoomApiText('optionalHint')" autocomplete="off" spellcheck="false" />
+              <button class="btn btn-ghost btn-sm" type="button" :disabled="locked" :aria-label="showApiKey ? chatRoomApiText('hideKey') : chatRoomApiText('showKey')" :aria-pressed="showApiKey" @click="showApiKey = !showApiKey">{{ showApiKey ? chatRoomApiText('hide') : chatRoomApiText('show') }}</button>
+            </div>
+          </div>
+          <div class="api-connection-actions">
+            <button v-if="preset.baseUrl && baseUrl !== preset.baseUrl" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="baseUrlProxy = preset.baseUrl">{{ chatRoomApiText('resetAddress') }}</button>
+            <button class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="clearPersonalKey">{{ clearingKey ? chatRoomApiText('clearing') : chatRoomApiText('clearKey') }}</button>
+          </div>
         </div>
-      </div>
-    </details>
-    <p v-else-if="hostConfigured" class="api-host-hint"><ArchiveIcon name="lock" />{{ chatRoomApiText('hostModel', { hostModel: hostModel ?? '' }) }}</p>
+      </details>
+
+      <details v-if="isLocalHost" class="api-host-advanced">
+        <StudioDisclosureSummary>
+          <span>{{ chatRoomApiText('share') }}</span>
+          <span class="api-disclosure-meta" :data-active="hostConfigured || undefined">{{ hostConfigured ? chatRoomApiText('shared') : chatRoomApiText('notShared') }}</span>
+        </StudioDisclosureSummary>
+        <div class="api-connection-body" data-disclosure-content>
+          <p class="api-guest-note">{{ chatRoomApiText('guestHint') }}</p>
+          <div class="api-connection-actions">
+            <button class="btn btn-ghost btn-sm" type="button" :disabled="!canSave" @click="emit('save-host')"><ArchiveIcon name="upload" />{{ chatRoomApiText('shareCurrent') }}</button>
+            <button v-if="hostConfigured" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="emit('clear-host')"><ArchiveIcon name="close" />{{ chatRoomApiText('stopSharing') }}</button>
+          </div>
+        </div>
+      </details>
+    </div>
+    <p v-if="!isLocalHost && hostConfigured" class="api-host-hint"><ArchiveIcon name="lock" />{{ chatRoomApiText('hostModel', { hostModel: hostModel ?? '' }) }}</p>
   </form>
 </template>
 
@@ -368,12 +364,6 @@ const { preset, needsKey, providerGroups, addressError, baseUrlProxy, modelProxy
   fetchingModels, clearingKey, state, statusText, modelOptions, freeModelsOnly, filteringFreeModels, usageNote, connectionHint, saveHint, canFetchModels, canSave,
   selectVendor, fetchModels, cancelFetch, clearPersonalKey } = useChatApiEditor(props, emit)
 const visibleAddressError = computed(() => (endpointTouched.value || props.baseUrl.trim().length > 0) ? addressError.value : '')
-const readinessBadge = computed<{ tone: 'ready' | 'warning' | 'danger'; label: string }>(() => {
-  if (visibleAddressError.value) return { tone: 'danger', label: chatRoomApiText('invalidAddress') }
-  if (needsKey.value && !props.apiKey.trim()) return { tone: 'warning', label: chatRoomApiText('needsKey') }
-  if (!props.model.trim()) return { tone: 'warning', label: chatRoomApiText('needsModel') }
-  return { tone: 'ready', label: chatRoomApiText('ready') }
-})
 const connectionHostLabel = computed(() => {
   const raw = props.baseUrl.trim()
   if (!raw) return chatRoomApiText('noAddress')
@@ -414,12 +404,9 @@ function handleSubmit(event: Event) {
 
 <style scoped>
 .api-settings { container:chat-api / inline-size; gap:var(--s-3); }
-.api-head-badges { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); }
-.api-ready-pill { display:inline-flex; align-items:center; gap:var(--s-1); padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); font-size:var(--fs-label-xs); font-weight:500; line-height:var(--lh-label); color:var(--text-secondary); }
-.api-ready-pill[data-state='ready'] { color:var(--success-text); }
-.api-ready-pill[data-state='warning'] { color:var(--warning-text); }
-.api-ready-pill[data-state='danger'] { color:var(--danger-text); }
-.api-ready-dot { width:6px; height:6px; border-radius:var(--r-pill); background:currentColor; flex:none; }
+.api-key-storage-inline { display:inline-flex; align-items:center; gap:4px; color:var(--text-muted); font-size:var(--fs-label-xs); font-weight:400; cursor:help; }
+.api-key-storage-inline .archive-icon { width:12px; height:12px; }
+.api-secondary-group { display:grid; border-top:1px solid var(--border-soft); margin-top:var(--s-1); padding-top:var(--s-1); }
 .api-disclosure-meta { margin-inline-start:auto; color:var(--text-muted); font-size:var(--fs-label-xs); font-weight:400; font-family:var(--font-mono); }
 .api-disclosure-meta[data-error='true'] { color:var(--danger-text); font-family:var(--font-sans); }
 .api-disclosure-meta[data-active='true'] { color:var(--success-text); font-family:var(--font-sans); }
@@ -429,18 +416,20 @@ function handleSubmit(event: Event) {
 .api-help-dot { display:inline-grid; place-items:center; width:16px; height:16px; padding:0; border:1px solid var(--border-strong); border-radius:var(--r-pill); background:transparent; color:var(--text-muted); font-size:10px; line-height:1; cursor:help; }
 .api-help-dot:hover, .api-help-dot:focus-visible { color:var(--text-primary); border-color:var(--text-secondary); outline:none; }
 .api-provider-head { min-height:20px; }
-.api-host-advanced { color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:1.6; }
+.api-host-advanced { color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:1.5; border-top:1px solid var(--border-soft); }
 .api-help-links { display:inline-flex; flex-wrap:wrap; gap:var(--s-2) var(--s-3); font-size:var(--fs-label-xs); font-weight:400; }
 .api-help-links a { color:var(--character-ink, var(--accent)); text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
-.api-model-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s-3); align-items:end; }
+.api-model-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s-2); align-items:end; }
 .api-model-row > :last-child { align-self:end; }
 .api-fetch-models { white-space:nowrap; }
 .api-connection-settings { min-width:0; color:var(--text-secondary); font-size:var(--fs-label-sm); }
-.api-connection-settings > summary, .api-host-advanced > summary { cursor:pointer; padding:var(--s-2) 0; }
-.api-connection-body { display:grid; gap:var(--s-3); padding-top:var(--s-2); }
+.api-connection-settings > summary, .api-host-advanced > summary { cursor:pointer; padding:var(--s-2) 0; min-height:36px; font-size:var(--fs-label-sm); }
+.api-connection-body { display:grid; gap:var(--s-3); padding:var(--s-2) 0 var(--s-3); }
 .api-connection-actions { display:flex; flex-wrap:wrap; gap:var(--s-2); }
-.api-settings-buttons { align-items:center; justify-content:flex-end; }
-.api-host-advanced p { margin:var(--s-2) 0; }
+.api-settings-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); }
+.api-status-stack { display:grid; gap:2px; min-width:0; flex:1 1 12rem; }
+.api-settings-buttons { display:flex; align-items:center; justify-content:flex-end; margin-inline-start:auto; }
+.api-guest-note { margin:0; color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:1.5; }
 .api-test-status[data-state="warning"] { color:var(--warning-text); }
 .api-field .api-address-error { color:var(--danger-text); }
 .api-field > label small { font-weight:400; }

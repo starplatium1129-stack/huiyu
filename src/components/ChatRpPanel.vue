@@ -60,8 +60,8 @@
           <span v-if="affectionLevel" class="rp-meta">Lv.{{ affectionLevel.level }} {{ affectionLabel() }} · {{ affectionScore }}/100</span>
         </div>
         <div class="rp-toggle-stack">
-          <ToggleSwitch :model-value="rpState.affectionPromptEnabled" :label="chatRoomRoleplayText('affection')" @update:model-value="rp.setAffectionPromptEnabled($event)">{{ chatRoomRoleplayText('affectionHelp') }}</ToggleSwitch>
-          <ToggleSwitch :model-value="rpState.statusBarEnabled" :label="chatRoomRoleplayText('status')" @update:model-value="rp.setStatusBarEnabled($event)">{{ chatRoomRoleplayText('statusHelp') }}</ToggleSwitch>
+          <ToggleSwitch :model-value="rpState.affectionPromptEnabled" :label="chatRoomRoleplayText('affection')" @update:model-value="rp.setAffectionPromptEnabled($event)">{{ chatRoomRoleplayText('affection') }}</ToggleSwitch>
+          <ToggleSwitch :model-value="rpState.statusBarEnabled" :label="chatRoomRoleplayText('status')" @update:model-value="rp.setStatusBarEnabled($event)">{{ chatRoomRoleplayText('status') }}</ToggleSwitch>
         </div>
         <div v-if="affection" class="rp-inline-row">
           <label class="studio-field-label" for="rp-affection-range">{{ chatRoomRoleplayText('adjustAffection', { description: affectionLabel(true) }) }}</label>
@@ -95,26 +95,23 @@
             </div>
           </div>
         </details>
-        <div v-if="roomBackground" class="rp-bg-controls">
-          <template v-if="roomBackground.entry.value">
-            <div class="rp-inline-row">
-              <ToggleSwitch :model-value="roomBackground.entry.value.enabled" :label="chatRoomRoleplayText('showBackground')" @update:model-value="onToggleRoomBackground($event)">{{ chatRoomRoleplayText('background', { name: roomBackground.entry.value.image.name }) }}</ToggleSwitch>
-              <button type="button" class="btn btn-quiet btn-sm" @click="onClearRoomBackground">{{ chatRoomRoleplayText('resetBackground') }}</button>
-            </div>
-            <p v-if="roomBackground.imageMissing.value" class="rp-error" role="status">{{ chatRoomRoleplayText('missingBackground') }}</p>
-            <StudioSlider
-              class="rp-bg-opacity-slider"
-              compact
-              :label="chatRoomRoleplayText('opacity')"
-              :min="0.12"
-              :max="0.45"
-              :step="0.02"
-              :model-value="roomBackground.entry.value.opacity"
-              :format-value="v => `${Math.round(v * 100)}%`"
-              @update:model-value="roomBackground.setOpacity($event, characterId)"
-            />
-          </template>
-          <p v-else class="rp-help">{{ chatRoomRoleplayText('backgroundHelp') }}</p>
+        <div v-if="roomBackground?.entry.value" class="rp-bg-controls">
+          <div class="rp-inline-row">
+            <ToggleSwitch :model-value="roomBackground.entry.value.enabled" :label="chatRoomRoleplayText('showBackground')" @update:model-value="onToggleRoomBackground($event)">{{ chatRoomRoleplayText('background', { name: roomBackground.entry.value.image.name }) }}</ToggleSwitch>
+            <button type="button" class="btn btn-quiet btn-sm" @click="onClearRoomBackground">{{ chatRoomRoleplayText('resetBackground') }}</button>
+          </div>
+          <p v-if="roomBackground.imageMissing.value" class="rp-error" role="status">{{ chatRoomRoleplayText('missingBackground') }}</p>
+          <StudioSlider
+            class="rp-bg-opacity-slider"
+            compact
+            :label="chatRoomRoleplayText('opacity')"
+            :min="0.12"
+            :max="0.45"
+            :step="0.02"
+            :model-value="roomBackground.entry.value.opacity"
+            :format-value="v => `${Math.round(v * 100)}%`"
+            @update:model-value="roomBackground.setOpacity($event, characterId)"
+          />
         </div>
       </section>
 

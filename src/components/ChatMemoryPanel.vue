@@ -12,8 +12,7 @@
           <h3 id="storySummaryHeading">{{ chatRoomMemoryText('recap') }}</h3>
           <span v-if="summaryState.updatedAt" class="story-summary-time">{{ chatRoomMemoryText('updated', { value: new Date(summaryState.updatedAt).toLocaleString(uiLocale) }) }}</span>
         </div>
-        <p class="story-summary-desc">{{ chatRoomMemoryText('recapHelp') }}</p>
-        <ToggleSwitch :model-value="summaryState.autoEnabled" :disabled="summaryBusy" :label="chatRoomMemoryText('auto')" @update:model-value="toggleAutoSummary">{{ chatRoomMemoryText('autoHelp') }}</ToggleSwitch>
+        <ToggleSwitch :model-value="summaryState.autoEnabled" :disabled="summaryBusy" :label="chatRoomMemoryText('auto')" @update:model-value="toggleAutoSummary">{{ chatRoomMemoryText('auto') }}</ToggleSwitch>
         <label class="sr-only" for="story-summary-editor">{{ chatRoomMemoryText('editRecap') }}</label>
         <textarea
           id="story-summary-editor"
@@ -39,10 +38,11 @@
         <p v-if="summaryMessage || rawSummaryError || autoSummaryError" class="story-summary-status" role="status">{{ (summaryMessage && chatRoomMemoryText(summaryMessage)) || rawSummaryError || chatRoomMemoryText('lastError', { autoSummaryError: autoSummaryError ?? '' }) }}</p>
       </section>
 
-      <p>{{ chatRoomMemoryText('recallHelp') }}</p>
-      <label class="studio-field-label" for="memory-recall-query">{{ chatRoomMemoryText('test') }}</label>
-      <input id="memory-recall-query" v-model="query" class="input" :placeholder="chatRoomMemoryText('query')" maxlength="1200" />
-      <p v-if="query.trim()" role="status">{{ recalled.length ? chatRoomMemoryText('matchCount', { length: recalled.length }) : chatRoomMemoryText('noMatches') }}</p>
+      <div v-if="items.length" class="memory-search-bar">
+        <label class="sr-only" for="memory-recall-query">{{ chatRoomMemoryText('test') }}</label>
+        <input id="memory-recall-query" v-model="query" class="input" :placeholder="`${chatRoomMemoryText('test')} · ${chatRoomMemoryText('query')}`" maxlength="1200" />
+        <span v-if="query.trim()" class="memory-match-count" role="status">{{ recalled.length ? chatRoomMemoryText('matchCount', { length: recalled.length }) : chatRoomMemoryText('noMatches') }}</span>
+      </div>
       <div v-if="!items.length" class="memory-empty">{{ chatRoomMemoryText('empty') }}</div>
       <div v-else class="memory-list">
         <article v-for="{ item, row } in editableItems" :key="item.id" class="memory-item">
@@ -341,6 +341,9 @@ async function requestDelete(id: string) {
 </script>
 
 <style scoped>
+.memory-search-bar { display:flex; align-items:center; gap:var(--s-2); min-width:0; }
+.memory-search-bar .input { flex:1 1 auto; min-width:0; }
+.memory-match-count { flex:none; color:var(--text-secondary); font:400 var(--fs-label-xs)/1.3 var(--font-sans); white-space:nowrap; }
 .memory-empty { padding:var(--s-4); border:1px dashed var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); color:var(--text-secondary); font:400 var(--fs-label)/var(--lh-body) var(--font-sans); text-align:center; }
 .memory-list { min-width:0; display:grid; gap:var(--s-3); }
 .memory-item { min-width:0; display:grid; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); }

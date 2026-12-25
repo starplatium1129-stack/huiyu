@@ -202,54 +202,63 @@
           @started="notice = ''; localError = ''"
           @installed="verifyRunner"
         />
-
-        <div class="voice-field">
-          <label :for="ids.targetChar">{{ controlVoicePanelText('owner') }}</label>
-          <StudioSelect
-            :id="ids.targetChar"
-            v-model="packTargetChar"
-            :label="controlVoicePanelText('folderOwner')"
-            :groups="packTargetGroups"
-            :disabled="voiceSetupLocked || packBusy || saving"
-            searchable
-            :search-placeholder="controlVoicePanelText('search')"
-            :empty-text="controlVoicePanelText('noMatches')"
-          />
-        </div>
-
-        <div class="voice-field">
-          <label :for="ids.packPath">{{ controlVoicePanelText('packFolder', { value: localEngine === 'voxcpm2' ? controlVoicePanelText('loraReference') : controlVoicePanelText('weightsReference') }) }}</label>
-          <div class="voice-key-row">
-            <input :id="ids.packPath" v-model.trim="packFolderPath" :disabled="voiceSetupLocked || packBusy || saving" class="input input-mono" type="text" :placeholder="controlVoicePanelText('chooseFolder')" spellcheck="false" />
-            <button v-if="desktop" class="btn btn-ghost btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving" @click="pickPackFolder">
-              <ArchiveIcon name="folder" />{{ controlVoicePanelText('choose') }}</button>
-          </div>
-        </div>
         </template>
       </div>
 
       <template v-if="localEngine !== IRODORI_ENGINE">
-      <div class="voice-action-row">
-        <button class="btn btn-primary btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(true)">
-          {{ packBusy || saving ? controlVoicePanelText('processing') : controlVoicePanelText('import') }}
-        </button>
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(false)">
-          {{ packBusy ? controlVoicePanelText('scanning') : controlVoicePanelText('previewFiles') }}
-        </button>
-      </div>
+      <details class="voice-diagnostics" :open="Boolean(packPreview) || readyProfileCount === 0">
+        <StudioDisclosureSummary>
+          <span>{{ controlVoicePanelText('import') }}</span>
+        </StudioDisclosureSummary>
+        <div class="voice-diag-body" data-disclosure-content>
+          <div class="voice-form-grid">
+            <div class="voice-field">
+              <label :for="ids.targetChar">{{ controlVoicePanelText('owner') }}</label>
+              <StudioSelect
+                :id="ids.targetChar"
+                v-model="packTargetChar"
+                :label="controlVoicePanelText('folderOwner')"
+                :groups="packTargetGroups"
+                :disabled="voiceSetupLocked || packBusy || saving"
+                searchable
+                :search-placeholder="controlVoicePanelText('search')"
+                :empty-text="controlVoicePanelText('noMatches')"
+              />
+            </div>
 
-      <div v-if="packPreview" class="voice-pack-preview" role="status">
-        <strong>{{ controlVoicePanelText('detected', { length: packPreview.detectedFiles.length }) }}</strong>
-        <ul>
-          <li v-for="file in packPreview.detectedFiles" :key="file"><code>{{ file }}</code></li>
-        </ul>
-        <p v-for="warn in packPreview.warnings" :key="warn" class="voice-warn">{{ warn }}</p>
-        <div v-for="prompt in packPrompts" :key="prompt.id" class="voice-field voice-prompt-override">
-          <label :for="`${ids.packPrompt}-${prompt.id}`">{{ controlVoicePanelText('referenceLine') }}<code>{{ prompt.id }}</code>{{ controlVoicePanelText('missingLine') }}</label>
-          <input :id="`${ids.packPrompt}-${prompt.id}`" v-model.trim="prompt.text" :disabled="voiceSetupLocked || packBusy || saving"
-            class="input" type="text" :placeholder="controlVoicePanelText('enterTranscript')" spellcheck="false" />
+            <div class="voice-field">
+              <label :for="ids.packPath">{{ controlVoicePanelText('packFolder', { value: localEngine === 'voxcpm2' ? controlVoicePanelText('loraReference') : controlVoicePanelText('weightsReference') }) }}</label>
+              <div class="voice-key-row">
+                <input :id="ids.packPath" v-model.trim="packFolderPath" :disabled="voiceSetupLocked || packBusy || saving" class="input input-mono" type="text" :placeholder="controlVoicePanelText('chooseFolder')" spellcheck="false" />
+                <button v-if="desktop" class="btn btn-ghost btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving" @click="pickPackFolder">
+                  <ArchiveIcon name="folder" />{{ controlVoicePanelText('choose') }}</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="voice-action-row">
+            <button class="btn btn-primary btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(true)">
+              {{ packBusy || saving ? controlVoicePanelText('processing') : controlVoicePanelText('import') }}
+            </button>
+            <button class="btn btn-ghost btn-sm" type="button" :disabled="voiceSetupLocked || packBusy || saving || !!removingProfileId" @click="scanOrApplyPack(false)">
+              {{ packBusy ? controlVoicePanelText('scanning') : controlVoicePanelText('previewFiles') }}
+            </button>
+          </div>
+
+          <div v-if="packPreview" class="voice-pack-preview" role="status">
+            <strong>{{ controlVoicePanelText('detected', { length: packPreview.detectedFiles.length }) }}</strong>
+            <ul>
+              <li v-for="file in packPreview.detectedFiles" :key="file"><code>{{ file }}</code></li>
+            </ul>
+            <p v-for="warn in packPreview.warnings" :key="warn" class="voice-warn">{{ warn }}</p>
+            <div v-for="prompt in packPrompts" :key="prompt.id" class="voice-field voice-prompt-override">
+              <label :for="`${ids.packPrompt}-${prompt.id}`">{{ controlVoicePanelText('referenceLine') }}<code>{{ prompt.id }}</code>{{ controlVoicePanelText('missingLine') }}</label>
+              <input :id="`${ids.packPrompt}-${prompt.id}`" v-model.trim="prompt.text" :disabled="voiceSetupLocked || packBusy || saving"
+                class="input" type="text" :placeholder="controlVoicePanelText('enterTranscript')" spellcheck="false" />
+            </div>
+          </div>
         </div>
-      </div>
+      </details>
 
       <div v-if="missingAppFiles.length" class="voice-env-guide" role="status">
         <div class="voice-env-guide-copy">

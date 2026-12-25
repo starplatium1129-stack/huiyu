@@ -136,10 +136,28 @@ pub(super) fn anima_text_sigmas(scheduler: &str, steps: u64) -> Option<Vec<f32>>
 }
 
 pub(super) fn set_image_vae_tiling(payload: &mut Value, resident_vram: bool) {
-    let small_frame = ["width", "height"].iter().all(|&side| {
-        payload[side].as_u64().is_some_and(|pixels| pixels <= 1536)
-    });
-    payload["vae_tiling_params"] = json!({"enabled": !(resident_vram && small_frame)});
+    let width = payload["width"].as_u64().unwrap_or(0);
+    let height = payload["height"].as_u64().unwrap_or(0);
+    // Keep 1.5x portrait/landscape Anima hires frames within the 1536x1536 pixel budget
+    // (e.g. 1248x1824 = 2.28M px <= 2.36M px) untiled in resident VRAM to avoid tile
+    // drift and slowdowns. Above that budget (or non-resident), use 512x512 @ 0.25
+    // overlap instead of sd.cpp's small 256x256 @ 0.50 default.
+    let untiled = resident_vram
+        && width > 0
+        && height > 0
+        && width <= 2048
+        && height <= 2048
+        && width.saturating_mul(height) <= 1536 * 1536;
+    if untiled {
+        payload["vae_tiling_params"] = json!({"enabled": false});
+    } else {
+        payload["vae_tiling_params"] = json!({
+            "enabled": true,
+            "tile_size_w": 512,
+            "tile_size_h": 512,
+            "target_overlap": 0.25,
+        });
+    }
 }
 
 pub(super) fn effective_conditioning_prompt(spec: &Value, raw_prompt: &str) -> Result<String> {
@@ -568,19 +586,49 @@ pub(super) fn anima_hires(spec: &Value, data: &Value) -> Result<((u32, u32), Val
         "hiresUpscaler":upscaler,"hiresScale":scale,"hiresWidth":target.0,"hiresHeight":target.1})))
 }
 
+/// WebUI/Forge `Hires steps` specifies the actual denoising steps executed after
+/// applying `strength`, whereas sd.cpp img2img runs `floor(sample_steps * strength)`.
+/// Convert so e.g. `hiresSteps=10, strength=0.8` passes `sample_steps=13` (10 actual steps).
+fn forge_hires_total_steps(hires_steps: u64, strength: f64) -> u64 {
+    if !(0.0..1.0).contains(&strength) || !strength.is_finite() {
+        return hires_steps;
+    }
+    let mut total = ((hires_steps as f64) / strength).ceil() as u64;
+    if ((total as f64) * strength).floor() < hires_steps as f64 {
+        total = total.saturating_add(1);
+    }
+    total.clamp(hires_steps, 100)
+}
+
 pub(super) fn configure_anima_refinement(payload: &mut Value, data: &Value, target: (u32, u32), resident_vram: bool) {
     payload["width"] = json!(target.0);
     payload["height"] = json!(target.1);
     set_image_vae_tiling(payload, resident_vram);
     payload["strength"] = data["hiresDenoise"].clone();
+    // Do not leak first-pass EasyCache step-skipping or text-only custom sigmas
+    // into the short-step refinement pass.
+    if let Some(obj) = payload.as_object_mut() {
+        obj.remove("cache_mode");
+        obj.remove("cache_option");
+    }
     let sample = &mut payload["sample_params"];
+    if let Some(obj) = sample.as_object_mut() {
+        obj.remove("custom_sigmas");
+    }
+    let denoise = data["hiresDenoise"].as_f64().unwrap_or(1.0);
+    let is_ultrasharp = data["hiresUpscaler"] == "4x-UltraSharp";
     if let Some(steps) = data["hiresSteps"].as_u64().filter(|steps| *steps > 0) {
-        sample["sample_steps"] = json!(steps);
+        let effective_steps = if is_ultrasharp {
+            forge_hires_total_steps(steps, denoise)
+        } else {
+            steps
+        };
+        sample["sample_steps"] = json!(effective_steps);
     }
     if let Some(cfg) = data["hiresCfg"].as_f64().filter(|cfg| *cfg > 0.) {
         sample["guidance"]["txt_cfg"] = json!(cfg);
     }
-    if data["hiresUpscaler"] == "4x-UltraSharp" {
+    if is_ultrasharp {
         sample["sample_method"] = json!("euler");
         sample["scheduler"] = json!("discrete"); // sd.cpp name for Normal
         sample["flow_shift"] = json!(3.0);
@@ -1040,4 +1088,66 @@ pub(super) async fn upscale_anima_result(
     };
     observation["upscale"] = report;
     Ok((observation, pixels))
+}
+
+#[cfg(test)]
+mod hires_refinement_tests {
+    use super::*;
+
+    #[test]
+    fn vae_tiling_keeps_resident_hires_portrait_untiled_and_uses_512_tiles_when_needed() {
+        let mut portrait_hires = json!({"width": 1248, "height": 1824});
+        set_image_vae_tiling(&mut portrait_hires, true);
+        assert_eq!(portrait_hires["vae_tiling_params"], json!({"enabled": false}));
+
+        let mut large_hires = json!({"width": 1440, "height": 2304});
+        set_image_vae_tiling(&mut large_hires, true);
+        assert_eq!(
+            large_hires["vae_tiling_params"],
+            json!({"enabled": true, "tile_size_w": 512, "tile_size_h": 512, "target_overlap": 0.25})
+        );
+
+        let mut offload = json!({"width": 1024, "height": 1024});
+        set_image_vae_tiling(&mut offload, false);
+        assert_eq!(
+            offload["vae_tiling_params"],
+            json!({"enabled": true, "tile_size_w": 512, "tile_size_h": 512, "target_overlap": 0.25})
+        );
+    }
+
+    #[test]
+    fn ultrasharp_refinement_matches_forge_actual_steps_and_clears_first_pass_cache() {
+        let mut payload = json!({
+            "width": 832,
+            "height": 1216,
+            "cache_mode": "easycache",
+            "cache_option": "threshold=0.120,start=0.12,end=0.95",
+            "sample_params": {
+                "sample_steps": 30,
+                "sample_method": "res_multistep",
+                "scheduler": "sgm_uniform",
+                "custom_sigmas": [1.0, 0.5, 0.0],
+                "guidance": {"txt_cfg": 4.5},
+            },
+        });
+        let data = json!({
+            "hiresUpscaler": "4x-UltraSharp",
+            "hiresSteps": 10,
+            "hiresDenoise": 0.8,
+            "hiresCfg": 5.5,
+        });
+        configure_anima_refinement(&mut payload, &data, (1248, 1824), true);
+
+        assert!(payload.get("cache_mode").is_none());
+        assert!(payload.get("cache_option").is_none());
+        assert!(payload["sample_params"].get("custom_sigmas").is_none());
+        assert_eq!(payload["strength"], json!(0.8));
+        // floor(13 * 0.8) = 10 actual denoising steps matching WebUI/Forge Hires steps = 10
+        assert_eq!(payload["sample_params"]["sample_steps"], json!(13));
+        assert_eq!(payload["sample_params"]["sample_method"], json!("euler"));
+        assert_eq!(payload["sample_params"]["scheduler"], json!("discrete"));
+        assert_eq!(payload["sample_params"]["flow_shift"], json!(3.0));
+        assert_eq!(payload["sample_params"]["guidance"]["txt_cfg"], json!(5.5));
+        assert_eq!(payload["vae_tiling_params"], json!({"enabled": false}));
+    }
 }

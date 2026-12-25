@@ -2,7 +2,6 @@
   <section class="chat-lorebook-panel room-tool-panel" aria-labelledby="chatLorebookTitle">
     <header class="room-tool-heading">
       <div>
-        <span class="clb-kicker">WORLD INFO & LOREBOOKS</span>
         <h2 id="chatLorebookTitle">{{ chatRoomLorebookText('title') }}</h2>
       </div>
       <button type="button" class="btn btn-quiet btn-icon" :aria-label="chatRoomLorebookText('close')" @click="emit('close')">
@@ -23,7 +22,7 @@
           :step="500"
           @change="persist"
         />
-        <ToggleSwitch v-model="store.recursive" :label="chatRoomLorebookText('recursive')" @update:model-value="persist">{{ chatRoomLorebookText('recursiveHint') }}</ToggleSwitch>
+        <ToggleSwitch v-model="store.recursive" :label="chatRoomLorebookText('recursive')" @update:model-value="persist">{{ chatRoomLorebookText('recursive') }}</ToggleSwitch>
         <div class="clb-global-actions">
           <input ref="importInputRef" type="file" accept=".json,application/json" multiple hidden @change="onImportJson" />
           <button type="button" class="btn btn-primary btn-sm" @click="addBook">{{ chatRoomLorebookText('newBook') }}</button>

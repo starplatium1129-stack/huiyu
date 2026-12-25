@@ -2,7 +2,7 @@
 import { drawingNativeText as t } from '@/i18n/drawingNative'
 import { engineParameters } from '../../../types/engine-manifest.mts'
 const engineLimits = engineParameters.nativeImage
-import { computed, useId } from 'vue'
+import { computed, onScopeDispose, shallowRef, useId, watch } from 'vue'
 import GenerationSizePicker from './GenerationSizePicker.vue'
 import DrawingRunnerSwitch from './DrawingRunnerSwitch.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
@@ -16,8 +16,8 @@ import type { NativeDrawing } from '@/composables/prompt/useNativeDrawing'
 import { useDrawingNavigation } from '@/composables/prompt/promptPanelBindings'
 import { useRoute, useRouter } from 'vue-router'
 import { ANIMA_PIXEL_UPSCALERS } from '@/config/animaHires'
-import type { MossMemoryMode, MossMemoryTierId } from '@/config/directImageModels'
-import { isSdCppModelId, setNativeRunnerMode, type NativeRunnerMode } from '@/storage/nativeRunnerMode'
+import type { MossMemoryMode, MossMemoryTierId, MossRuntimeStatus } from '@/config/directImageModels'
+import { isSdCppModelId, setNativeRunnerMode, stripSdCppLabelSuffix, type NativeRunnerMode } from '@/storage/nativeRunnerMode'
 
 const props = defineProps<{ drawing: NativeDrawing; busy: boolean }>()
 const emit = defineEmits<{ sizeTouched: [] }>()
@@ -27,15 +27,16 @@ const uid = useId()
 const idOf = (field: string) => `${uid}-${field}`
 
 const isMoss = computed(() => props.drawing.mode.value === 'moss')
-const hasDualRunnerModes = computed(() => isMoss.value
-  && Boolean(state.value?.modelOptions.some(option => isSdCppModelId(option.value)))
-  && Boolean(state.value?.modelOptions.some(option => !isSdCppModelId(option.value))))
 const runnerModels = computed(() => (state.value?.modelOptions ?? []).map(option => ({
   id: option.value,
   available: state.value?.models.value.find(model => model.id === option.value)?.available,
 })))
+const hasDualRunnerModes = computed(() => isMoss.value
+  && runnerModels.value.some(model => model.available === true && isSdCppModelId(model.id))
+  && runnerModels.value.some(model => model.available === true && !isSdCppModelId(model.id)))
 const visibleModelOptions = computed(() => (state.value?.modelOptions ?? []).map(option => ({
   ...option,
+  label: stripSdCppLabelSuffix(option.label),
   available: runnerModels.value.find(model => model.id === option.value)?.available,
 })).sort((a, b) => Number(a.available === false) - Number(b.available === false))
   .map(option => ({ value: option.value, label: option.available === false ? t('unreadyModel', { label: option.label }) : option.label })))
@@ -90,10 +91,60 @@ const mossVramBusy = computed(() => {
     || current.mossRuntime.value?.gpuBusy === true
 })
 
+// Keep the last idle/warm MOSS VRAM snapshot so brief prewarm/generation windows
+// do not make the speed-tier strip disappear abruptly, and re-poll once GPU clears.
+const stableMossRuntime = shallowRef<MossRuntimeStatus | null>(null)
+let busyRetryTimer: ReturnType<typeof setTimeout> | null = null
+let busyRetryCount = 0
+function clearBusyRetry() {
+  if (busyRetryTimer !== null) {
+    clearTimeout(busyRetryTimer)
+    busyRetryTimer = null
+  }
+}
+onScopeDispose(clearBusyRetry)
+
+watch(isMoss, active => {
+  if (!active) {
+    stableMossRuntime.value = null
+    busyRetryCount = 0
+    clearBusyRetry()
+  }
+})
+
+watch(() => state.value?.mossRuntime.value, rt => {
+  if (!isMoss.value || !rt) return
+  if (!rt.gpuBusy) {
+    stableMossRuntime.value = rt
+    busyRetryCount = 0
+    clearBusyRetry()
+    return
+  }
+  const current = state.value
+  const clientBusy = props.busy || props.drawing.prewarming.value
+    || Boolean(current?.busy.value || current?.unresolved.value || current?.observing.value)
+  if (!clientBusy && busyRetryCount < 4 && busyRetryTimer === null) {
+    busyRetryCount += 1
+    busyRetryTimer = setTimeout(() => {
+      busyRetryTimer = null
+      if (isMoss.value) void state.value?.refresh()
+    }, 2500)
+  }
+}, { immediate: true })
+
+watch(() => props.drawing.prewarming.value, (warming, wasWarming) => {
+  if (wasWarming && !warming && isMoss.value) {
+    busyRetryCount = 0
+    clearBusyRetry()
+    void state.value?.refresh()
+  }
+})
+
 const mossPredictedTier = computed(() => {
   const current = state.value
-  const rt = current?.mossRuntime.value
-  if (!isMoss.value || !current?.selected.value?.zeroPython || !rt || mossVramBusy.value) return null
+  const liveRt = current?.mossRuntime.value ?? null
+  const rt = mossVramBusy.value ? stableMossRuntime.value : liveRt
+  if (!isMoss.value || !current?.selected.value?.zeroPython || !rt) return null
   const large = current.form.width * current.form.height > 1536 * 1024
   const mode = current.form.mossMemoryMode
   const snap = (large ? rt.largeTiers : rt.tiers)[mode]

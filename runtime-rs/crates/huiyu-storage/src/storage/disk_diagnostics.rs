@@ -512,6 +512,44 @@ fn duplicates(root: &Path, extra: Option<&Path>) -> Result<(Vec<Duplicate>, bool
     Ok((list, partial))
 }
 
+/// Only standalone user model/LoRA files and non-runtime cache files are safe
+/// duplicate-cleanup candidates. Installed model packages
+/// (`inference/models/<package>/...`), native runners (`_runners/`), shared
+/// assets (`_shared/`), active sd.cpp CUDA/Ada cache dirs (`cache/sd-cpp-*`),
+/// trust receipts (`cache/fast-trust*`), thumbnails, staging, and temp files
+/// are managed by their own subsystems and must never be broken by dedup.
+fn is_duplicate_candidate_path(relative: &Path) -> bool {
+    let components: Vec<_> = relative.iter().filter_map(|s| s.to_str()).collect();
+    match components.as_slice() {
+        ["inference", "models", name] if !name.starts_with('.') => true,
+        ["inference", "loras", rest @ ..]
+            if !rest.is_empty() && !rest.iter().any(|part| part.starts_with('.')) =>
+        {
+            true
+        }
+        ["cache", head, rest @ ..] => {
+            !head.starts_with('.')
+                && !head.starts_with("sd-cpp-")
+                && !head.starts_with("fast-trust")
+                && !THUMBNAILS.contains(head)
+                && !rest.iter().any(|part| part.starts_with('.'))
+        }
+        _ => false,
+    }
+}
+
+fn duplicate_keep_rank(relative: &Path) -> u8 {
+    if relative.starts_with("inference/models") {
+        0
+    } else if relative.starts_with("inference/loras") {
+        1
+    } else if relative.starts_with("cache") {
+        3
+    } else {
+        2
+    }
+}
+
 fn duplicate_groups(
     root: &Path,
     extra: Option<&Path>,
@@ -528,10 +566,11 @@ fn duplicate_groups(
             "<MODEL_DIR>/",
         ),
     ] {
-        for row in group
-            .into_iter()
-            .filter(|r| matches!(r.category, "models" | "cache") && r.bytes != 0)
-        {
+        for row in group.into_iter().filter(|r| {
+            matches!(r.category, "models" | "cache")
+                && r.bytes != 0
+                && is_duplicate_candidate_path(&r.relative)
+        }) {
             sizes
                 .entry(row.bytes)
                 .or_default()
@@ -586,7 +625,11 @@ fn duplicate_groups(
                 });
         }
         for mut files in hashes.into_values() {
-            files.sort_by(|a, b| a.display.cmp(&b.display));
+            files.sort_by(|a, b| {
+                duplicate_keep_rank(&a.relative)
+                    .cmp(&duplicate_keep_rank(&b.relative))
+                    .then_with(|| a.display.cmp(&b.display))
+            });
             if files.iter().skip(1).any(|f| f.identity != files[0].identity) {
                 let public = DuplicateGroupView {
                     id: uuid::Uuid::new_v4().to_string(),
@@ -656,6 +699,12 @@ fn apply_duplicates(
             .collect();
         if keepers.is_empty() {
             return Err(ApiError::invalid("每组重复文件至少需要保留 1 份"));
+        }
+        if to_remove
+            .iter()
+            .any(|row| !is_duplicate_candidate_path(&row.relative))
+        {
+            return Err(ApiError::invalid("受管模型包与运行库文件受保护，禁止重复清理删除"));
         }
         // Verify at least one unselected copy is still intact on disk before deleting anything.
         let keeper_intact = keepers.iter().any(|k| duplicate_matches(k));
@@ -887,6 +936,62 @@ mod tests {
         assert_eq!(receipt.removed, vec![target]);
         assert_eq!(receipt.freed_bytes, 15);
         assert!(keep.exists() && !extra.exists());
+        storage.close().await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn duplicate_cleanup_protects_managed_model_packages_runners_and_sdcpp_cache() {
+        let root = tempfile::tempdir().unwrap();
+        let storage = Storage::open(root.path().to_owned(), "dup-protect".into(), true)
+            .await
+            .unwrap();
+        let files = [
+            "inference/models/_runners/sd-cpp/cublas64_12.dll",
+            "inference/models/_runners/cuda-runtime/v12/cublas64_12.dll",
+            "cache/sd-cpp-cuda-ext-v1/cublas64_12.dll",
+            "cache/sd-cpp-sm89-v1/cublas64_12.dll",
+            "inference/models/minimax-h3/processor/vocab.json",
+            "inference/models/minimax-h3-ref2va/processor/vocab.json",
+            "inference/models/_shared/moss-qwen35-tokenizer.json",
+            "inference/models/moss-miaomiao-base-v1.1/tokenizer/tokenizer.json",
+            "cache/artwork-ladder-v1/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-256.webp",
+            "cache/thumbnails-v1/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb-256.webp",
+        ];
+        for rel in files {
+            let full = root.path().join(rel);
+            fs::create_dir_all(full.parent().unwrap()).unwrap();
+            fs::write(full, b"same-managed-payload").unwrap();
+        }
+        let (groups, _) = storage.disk_duplicates_preview_for(None).await.unwrap();
+        assert!(
+            groups.is_empty(),
+            "managed model packages, runners, shared assets, sd-cpp caches, and thumbnails must never appear as duplicate cleanup candidates"
+        );
+        storage.close().await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn duplicate_cleanup_ranks_model_files_before_cache_copies() {
+        let root = tempfile::tempdir().unwrap();
+        let storage = Storage::open(root.path().to_owned(), "dup-rank".into(), true)
+            .await
+            .unwrap();
+        let model = root.path().join("inference/models/real.safetensors");
+        let cached = root.path().join("cache/downloads/copy.safetensors");
+        fs::create_dir_all(model.parent().unwrap()).unwrap();
+        fs::create_dir_all(cached.parent().unwrap()).unwrap();
+        fs::write(&model, b"duplicate-weight-bytes").unwrap();
+        fs::write(&cached, b"duplicate-weight-bytes").unwrap();
+
+        let (groups, _) = storage.disk_duplicates_preview_for(None).await.unwrap();
+        assert_eq!(groups.len(), 1);
+        assert_eq!(groups[0].public.files.len(), 2);
+        assert!(
+            groups[0].public.files[0].path.contains("inference"),
+            "model copy must always sort first as the default keeper, got: {}",
+            groups[0].public.files[0].path
+        );
+        assert!(groups[0].public.files[1].path.starts_with("cache"));
         storage.close().await.unwrap();
     }
 

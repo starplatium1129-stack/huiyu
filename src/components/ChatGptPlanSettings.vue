@@ -1,13 +1,5 @@
 <template>
   <section class="chatgpt-settings" :aria-label="chatRoomPlanText('settings')">
-    <div class="chatgpt-head">
-      <div class="chatgpt-title">
-        <strong>{{ chatRoomPlanText('title') }}</strong>
-      </div>
-      <span class="chatgpt-storage-note" role="note" :aria-label="chatRoomPlanText('storageHelp')">
-        <ArchiveIcon name="lock" aria-hidden="true" />{{ chatRoomPlanText('encrypted') }}</span>
-    </div>
-
     <div v-if="auth.authPending.value" class="chatgpt-pending">
       <p role="status">{{ chatRoomPlanText('signInHint') }}</p>
       <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || auth.acting.value" @click="auth.cancelAuth()">{{ chatRoomPlanText('cancelSignIn') }}</button>
@@ -263,9 +255,9 @@ onMounted(() => {
 .chatgpt-policy-note,
 .chatgpt-signin-hint {
   margin: 0;
-  color: var(--text-secondary);
+  color: var(--text-muted);
   font-size: var(--fs-label-xs);
-  line-height: 1.6;
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 .chatgpt-retry { justify-self: start; }

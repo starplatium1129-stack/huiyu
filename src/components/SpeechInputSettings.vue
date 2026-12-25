@@ -5,7 +5,6 @@
       <button class="btn btn-quiet btn-icon" type="button" :aria-label="tSpeechInputSettings('closeAria')" @click="close"><ArchiveIcon name="close" /></button>
     </header>
     <div ref="settingsBody" class="speech-settings-body" role="region" :aria-label="tSpeechInputSettings('regionAria')" tabindex="-1">
-      <p class="speech-storage-note"><ArchiveIcon name="lock" />{{ tSpeechInputSettings('localNote') }}</p>
       <template v-if="loadError">
         <p class="speech-test-status" data-state="fail" role="status" :aria-label="tSpeechInputSettings('loadStatusAria')">
           {{ tSpeechInputSettings('loadError') }}
@@ -30,7 +29,10 @@
               placeholder="whisper-1" autocomplete="off" />
           </label>
           <div class="speech-field">
-            <label :for="titleId + '-key'">{{ tSpeechInputSettings('apiKeyLabel') }}</label>
+            <span class="speech-field-head">
+              <label :for="titleId + '-key'">{{ tSpeechInputSettings('apiKeyLabel') }}</label>
+              <span class="speech-lock-hint"><ArchiveIcon name="lock" aria-hidden="true" /></span>
+            </span>
             <div class="speech-key-field">
               <input :id="titleId + '-key'" v-model.trim="draft.apiKey" class="input" :type="showApiKey ? 'text' : 'password'"
                 maxlength="1000" placeholder="sk-…" autocomplete="off" spellcheck="false" />
@@ -54,7 +56,7 @@
           <ToggleSwitch v-model="draft.wakeEnabled" class="speech-toggle-row" :label="tSpeechInputSettings('wakeEnabledLabel')">
             <span class="speech-toggle-copy">
               <strong>{{ tSpeechInputSettings('wakeEnabledLabel') }}</strong>
-              <small>{{ tSpeechInputSettings('wakeEnabledHint') }}</small>
+              <small v-if="draft.wakeEnabled">{{ tSpeechInputSettings('wakeEnabledHint') }}</small>
             </span>
           </ToggleSwitch>
 
@@ -241,9 +243,11 @@ async function save(): Promise<void> {
 .speech-settings-head { display:flex; align-items:center; justify-content:space-between; gap:var(--s-3); padding:var(--s-3) var(--s-4); border-bottom:1px solid var(--border-soft); }
 .speech-settings-head h3 { margin:0; font:600 var(--fs-title-sm)/var(--lh-tight) var(--font-sans); }
 .speech-settings-head > button { flex:none; }
-.speech-settings-body { display:grid; grid-auto-rows:max-content; align-content:start; gap:var(--s-4); min-width:0; min-height:0; padding:var(--s-4); overflow:auto; overscroll-behavior:contain; scroll-padding-block:var(--s-3); }
-.speech-storage-note { display:flex; align-items:center; gap:var(--s-2); margin:0; color:var(--text-secondary); font:400 var(--fs-label-xs)/var(--lh-body) var(--font-sans); }
-.speech-storage-note .archive-icon { width:16px; height:16px; flex:none; }
+.speech-settings-body { display:grid; grid-auto-rows:max-content; align-content:start; gap:var(--s-3); min-width:0; min-height:0; padding:var(--s-4); overflow:auto; overscroll-behavior:contain; scroll-padding-block:var(--s-3); }
+.speech-field-head { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); }
+.speech-field-head > label { color:var(--text-secondary); font:600 var(--fs-label)/var(--lh-label) var(--font-sans); }
+.speech-lock-hint { display:inline-flex; align-items:center; color:var(--text-muted); }
+.speech-lock-hint .archive-icon { width:13px; height:13px; }
 /* Reka's switch root does not carry this form's scoped-style attribute. */
 .speech-settings :deep(.speech-toggle-row) { display:flex; align-items:center; gap:var(--s-3); width:100%; min-width:0; min-height:var(--control-height); }
 .speech-toggle-copy { min-width:0; line-height:var(--lh-body); }

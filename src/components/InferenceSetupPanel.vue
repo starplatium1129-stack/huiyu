@@ -24,12 +24,6 @@
       </div>
     </div>
 
-    <ol v-if="!nativeEnabled" class="setup-route" :aria-label="inferenceSetupPanelText('setupSteps')">
-      <li :aria-current="!workspacePending && !pendingRestart && !nativeEnabled ? 'step' : undefined"><span>1</span>{{ inferenceSetupPanelText('prepareModels') }}</li>
-      <li :aria-current="pendingRestart || workspacePending ? 'step' : undefined"><span>2</span>{{ inferenceSetupPanelText('enableEngine') }}</li>
-      <li :aria-current="nativeEnabled ? 'step' : undefined"><span>3</span>{{ isVideo || videoRequested ? inferenceSetupPanelText('openVideo') : inferenceSetupPanelText('openStudio') }}</li>
-    </ol>
-
     <p v-if="workspaceError" class="setup-error" role="alert">{{ workspaceError }}</p>
     <div v-if="workspacePending" class="setup-status" role="status"><ArchiveIcon name="info" /><div><strong>{{ inferenceSetupPanelText('locationChanged') }}</strong><p>{{ inferenceSetupPanelText('restartLocation') }}</p></div></div>
 
@@ -60,8 +54,6 @@
           <button type="button" :aria-pressed="!zeroPythonMode" :disabled="locked" @click="selectModelMode(false)">{{ inferenceSetupPanelText('pythonMode') }}</button>
         </div>
         <StudioSelect id="native-model-download" :model-value="modelId" :label="modelLabel" :options="modelOptions" :disabled="locked" @update:model-value="chooseModel" />
-        <small v-if="showModelModes && !zeroPythonMode">{{ inferenceSetupPanelText('extensionUse') }}</small>
-        <small v-else-if="plan.supported && selectedModel?.zeroPython">{{ inferenceSetupPanelText('runtimeSummary', { value: modelId === 'anima-base-v1.0-sdcpp' ? inferenceSetupPanelText('recommended') : '', value2: plan.runtime.installed ? inferenceSetupPanelText('runtimeReady') : inferenceSetupPanelText('runtimeDownload', { value: formatSetupBytes(plan.runtime.downloadBytes) }) }) }}</small>
         <small v-if="selectedModel?.reusesExistingWeights && !selectedModel.installed" role="status">{{ zeroPythonMode
           ? inferenceSetupPanelText('reuseZeroCopy')
           : inferenceSetupPanelText('reuseWeights') }}</small>
@@ -75,9 +67,9 @@
     </div>
 
     <template v-if="!workspacePending && plan">
-      <div v-if="!nativeEnabled" class="setup-status" :data-state="plan.supported ? 'available' : 'unavailable'" role="status">
-        <ArchiveIcon :name="plan.supported ? 'success' : 'info'" />
-        <div><strong>{{ plan.supported ? inferenceSetupPanelText('autoSetup') : unavailableTitle }}</strong><p>{{ deviceName }}</p><p v-if="!plan.supported && !extensionNeeded">{{ unavailableHint }}</p></div>
+      <div v-if="!nativeEnabled && !plan.supported" class="setup-status" data-state="unavailable" role="status">
+        <ArchiveIcon name="info" />
+        <div><strong>{{ unavailableTitle }}</strong><p v-if="!extensionNeeded">{{ unavailableHint }}</p></div>
       </div>
       <div v-if="extensionNeeded && plan.pythonExtension" class="setup-status">
         <ArchiveIcon name="download" />
@@ -124,12 +116,9 @@
         <p v-if="!running && selectedModel.zeroPython && !videoDownloadOnly" :id="modelConsentId" class="setup-hint">{{ inferenceSetupPanelText('enableConsent') }}<a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('modelLicense') }}</a><template v-if="!plan.runtime.installed && runtimeLicense">{{ inferenceSetupPanelText('and') }}<a :href="runtimeLicense" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('coreLicense') }}</a></template>。
         </p>
         <label v-else-if="!running" class="setup-consent"><input v-model="reviewed" type="checkbox" :disabled="locked || !currentPlan" /><span>{{ selectedModel.localVideoImport ? inferenceSetupPanelText('importConsent') : videoDownloadOnly ? inferenceSetupPanelText('modelConsent') : inferenceSetupPanelText('installConsent') }}<a :href="selectedModel.licenseUrl" target="_blank" rel="noopener noreferrer" :aria-label="inferenceSetupPanelText('selectedLicense')">{{ inferenceSetupPanelText('modelLicense') }}</a></span></label>
-        <small v-if="!running" class="setup-hint">{{ inferenceSetupPanelText('existingKept', { license: selectedModel.license }) }}</small>
       </template>
       <p v-if="selectedModel?.localWeights" role="status">{{ inferenceSetupPanelText('detectedLocal') }}</p>
       <p v-if="videoDownloadOnly && selectedModel?.installed" role="status">{{ inferenceSetupPanelText('videoPaths') }}<code>{{ plan.paths.modelsRoot }}</code></p>
-      <p v-if="isVideo" class="setup-hint">{{ inferenceSetupPanelText('ffmpeg') }}<code>HUIYU_NATIVE_FFMPEG</code></p>
-      <p v-if="isVideo && plan.supported && !plan.workspaceMatches" class="setup-hint">{{ plan.runtime.zeroPython ? inferenceSetupPanelText('isolatedNative') : inferenceSetupPanelText('sharedPython') }}</p>
       <p v-if="pendingRestart" role="status">{{ inferenceSetupPanelText('restartReady') }}</p>
     </template>
     <p v-else-if="!workspacePending" role="status">{{ checking ? inferenceSetupPanelText('checkingDevice') : inferenceSetupPanelText('configUnavailable') }}</p>
@@ -188,7 +177,6 @@
           </div>
           <p v-if="selectedResource.prepareError" class="setup-error" role="status">{{ selectedResource.prepareError }}</p>
           <p v-else-if="selectedResource.freeBytes !== null && selectedResource.freeBytes < selectedResource.requiredBytes" class="setup-error" role="status">{{ inferenceSetupPanelText('notEnoughSpace') }}</p>
-          <small v-else>{{ inferenceSetupPanelText('resumeDownloads') }}</small>
         </div>
         <RouterLink class="btn btn-quiet btn-sm" :to="{ path: '/control', hash: '#control-interrogate' }">{{ inferenceSetupPanelText('pixai') }}</RouterLink>
         <div v-if="selectedResource?.directory === 'loras' && configured.lorasRoot !== plan.paths.lorasRoot" class="setup-resource-notice">
@@ -227,6 +215,8 @@
             </div>
             <small v-if="!plan.supported && !videoDownloadOnly">{{ inferenceSetupPanelText('initialSize', { value: formatSetupBytes(downloadBytes), value2: formatSetupBytes(setupRequiredBytes) }) }}</small>
             <small v-if="plan.runtime.recoveryReady">{{ inferenceSetupPanelText('candidateReady') }}</small>
+            <small v-if="isVideo">{{ inferenceSetupPanelText('ffmpeg') }}<code>HUIYU_NATIVE_FFMPEG</code></small>
+            <small v-if="isVideo && plan.supported && !plan.workspaceMatches">{{ plan.runtime.zeroPython ? inferenceSetupPanelText('isolatedNative') : inferenceSetupPanelText('sharedPython') }}</small>
           </section>
         </div>
         <details class="setup-extra setup-technical-details">
@@ -524,11 +514,6 @@ onUpdated(() => {
 .inference-setup p, .inference-setup li, .inference-setup small { color:var(--text-secondary); line-height:var(--lh-body); overflow-wrap:anywhere; }
 .setup-label { display:inline-flex; align-items:center; gap:var(--s-2); color:var(--text-secondary); font-size:var(--fs-label-sm); font-weight:600; }
 .setup-label .archive-icon { width:1rem; height:1rem; color:var(--text-muted); }
-.setup-route { display:flex; flex-wrap:wrap; gap:var(--s-4); padding:0; margin:0; list-style:none; }
-.setup-route li { display:flex; align-items:center; gap:var(--s-2); font-size:var(--fs-label-sm); color:var(--text-secondary); }
-.setup-route li > span { display:grid; place-items:center; width:22px; height:22px; border:1px solid var(--border-soft); border-radius:var(--r-pill); color:var(--text-secondary); font-size:var(--fs-label-xs); font-variant-numeric:tabular-nums; }
-.setup-route li[aria-current='step'] { color:var(--text-primary); font-weight:600; }
-.setup-route li[aria-current='step'] > span { border-color:var(--accent); background:var(--accent); color:var(--text-inverse); }
 .setup-bento-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-3); min-inline-size:0; }
 .setup-bento-pair[data-single='true'] { grid-template-columns:minmax(0,1fr); }
 .setup-bento-card {

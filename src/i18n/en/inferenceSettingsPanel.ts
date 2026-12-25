@@ -50,6 +50,7 @@ export default {
   engineRemote: 'Remote native',
   engineComfy: 'ComfyUI',
   remoteServeOn: 'Remote sharing on',
+  museRelayOn: 'Muse relay',
   diagnosticsNeedsCheck: 'Needs check',
   advancedEngineTitle: 'Advanced engine & VRAM',
   advancedEngineMeta: 'sd.cpp · CUDA · VRAM policy',

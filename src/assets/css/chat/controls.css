@@ -67,57 +67,13 @@
 }
 
 .chat-page .api-settings {
-  @apply tw:grid tw:relative tw:gap-s-4;
-  margin: var(--s-3) var(--s-4) 0;
-  @apply tw:p-s-4 tw:overflow-hidden;
-  border: 1px solid color-mix(in srgb, var(--character-accent) 24%, var(--border-soft));
-  border-radius: var(--r-dossier);
-  background:var(--bg-surface);
-  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-sm);
+  @apply tw:grid tw:relative tw:gap-s-3;
+  margin: var(--s-2) var(--s-4) 0;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  background: var(--bg-base);
 }
-
-.chat-page .api-settings::before {
-  @apply tw:absolute tw:top-[-1px] tw:left-s-4 tw:w-[42px];
-  height: var(--line-hairline);
-  background: var(--archive-cyan);
-  content: "";
-}
-
-.chat-page .api-settings-head {
-  @apply tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-s-3;
-}
-.chat-page .api-settings-actions { @apply tw:grid tw:gap-s-2; }
-
-.chat-page .api-title-lockup {
-  @apply tw:flex tw:items-center tw:gap-s-3 tw:min-w-0;
-  flex:1 1 auto;
-}
-
-.chat-page .api-title-lockup > div {
-  @apply tw:grid tw:gap-[2px] tw:min-w-0;
-}
-
-.chat-page .api-title-lockup strong {
-  @apply tw:text-primary;
-  font: 650 var(--fs-body) var(--font-serif);
-}
-
-.chat-page .api-settings-head span {
-  @apply tw:text-muted tw:text-label-xs tw:leading-body;
-}
-
-.chat-page .api-mark {
-  @apply tw:grid;
-  flex: 0 0 40px;
-  @apply tw:w-[40px] tw:h-[40px];
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--character-accent) 36%, var(--border-soft));
-  @apply tw:rounded-lg;
-  background: color-mix(in srgb, var(--character-accent) 11%, var(--bg-deep));
-  color: var(--character-ink, var(--character-accent)) !important;
-  @apply tw:text-title-sm!;
-}
-.chat-page .api-mark .archive-icon { @apply tw:w-[20px] tw:h-[20px]; }
 
 .chat-page .api-test-status[data-state="loading"] {
   @apply tw:text-warning-text;
@@ -136,21 +92,6 @@
   @apply tw:text-secondary tw:text-label-xs tw:leading-body;
   overflow-wrap:anywhere;
 }
-
-.chat-page .api-settings-buttons {
-  @apply tw:flex tw:flex-wrap tw:justify-end tw:w-full tw:max-w-full tw:gap-s-2;
-}
-
-.chat-page .api-storage-note {
-  @apply tw:inline-flex tw:items-center tw:gap-[6px];
-  flex: 0 0 auto;
-  padding: 5px 9px;
-  border: 1px solid var(--border-soft);
-  @apply tw:rounded-pill;
-  background: color-mix(in srgb, var(--bg-deep) 72%, transparent);
-}
-
-.chat-page .api-storage-note .archive-icon { @apply tw:w-[14px] tw:h-[14px]; }
 
 /*   ============================================================
    API 与引擎设置：提供商切换 / 密钥字段 / 测试状态

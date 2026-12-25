@@ -253,9 +253,13 @@
 .room-chat-settings.chat-page { display:grid; width:100%; height:auto; max-width:none; margin:0; padding:0; font-family:var(--font-sans); }
 .room-chat-settings .api-settings { margin:0; }
 .room-chat-settings .room-model-settings > summary { border:0; padding:0; }
-.room-chat-settings .model-controls { align-items:stretch; flex-direction:column; }
-.room-settings-options { display:flex; flex-direction:column; gap:var(--s-3); padding-top:var(--s-4); border-top:1px solid var(--border-soft); color:var(--text-primary); font:400 var(--fs-label)/var(--lh-body) var(--font-sans); }
-.room-settings-voice { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-3); color:var(--text-secondary); font:400 var(--fs-label)/var(--lh-body) var(--font-sans); }
+.room-chat-settings .model-controls { align-items:stretch; flex-direction:column; gap:var(--s-3); }
+.room-settings-options { display:flex; flex-direction:column; gap:var(--s-3); padding-top:var(--s-3); border-top:1px solid var(--border-soft); color:var(--text-primary); font:400 var(--fs-label)/var(--lh-body) var(--font-sans); }
+.room-settings-voice { display:grid; gap:var(--s-2); padding-top:var(--s-3); border-top:1px solid var(--border-soft); color:var(--text-secondary); font:400 var(--fs-label-sm)/var(--lh-body) var(--font-sans); }
+.room-settings-voice-summary { color:var(--text-secondary); font-size:var(--fs-label-xs); }
+.room-settings-voice-actions { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); }
+.room-settings-meta-note { flex-basis:100%; margin:0; color:var(--text-muted); font:400 var(--fs-label-xs)/1.5 var(--font-sans); }
+.room-settings-meta-note a { color:var(--character-ink, var(--accent)); text-decoration:underline; text-underline-offset:3px; }
 .room-settings-bg-card { display:grid; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); }
 .room-settings-bg-head { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); }
 .room-settings-bg-head strong { color:var(--text-primary); font:600 var(--fs-label)/var(--lh-tight) var(--font-sans); }

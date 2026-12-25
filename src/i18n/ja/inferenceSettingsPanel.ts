@@ -50,6 +50,7 @@ export default {
   engineRemote: 'リモートネイティブ',
   engineComfy: 'ComfyUI',
   remoteServeOn: 'リモート共有オン',
+  museRelayOn: 'Muse リレー',
   diagnosticsNeedsCheck: '要確認',
   advancedEngineTitle: 'エンジンと VRAM の詳細',
   advancedEngineMeta: 'sd.cpp · CUDA · VRAM 設定',

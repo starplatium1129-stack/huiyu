@@ -74,6 +74,36 @@
             @video-paths="activeTab = 'paths'; emit('videoPaths')"
             @local-preparation="open = false; emit('localPreparation')"
           />
+
+          <section v-if="snapshot?.active.remoteServe" class="inference-connection" :aria-label="tInferenceSettingsPanel('remoteDrawAria')">
+            <div v-if="snapshot.remoteAddress" class="inference-actions">
+              <div class="inference-address">
+                <span class="inference-kicker">{{ tInferenceSettingsPanel('remoteAddressLabel') }}</span>
+                <code>{{ snapshot.remoteAddress }}</code>
+              </div>
+              <div class="inference-inline-actions">
+                <StudioCopyButton class="btn btn-ghost btn-sm" :label="tInferenceSettingsPanel('copyAddress')"
+                  :content-key="snapshot.remoteAddress" :action="() => copyText(snapshot?.remoteAddress ?? '')" />
+                <StudioCopyButton class="btn btn-quiet btn-sm" :label="tInferenceSettingsPanel('copyKey')"
+                  :content-key="snapshot.active.remoteKey" :action="() => copyText(snapshot?.active.remoteKey ?? '')" />
+              </div>
+            </div>
+            <template v-else>
+              <p role="status">
+                {{ !snapshot.remoteListening ? tInferenceSettingsPanel('remoteNotListening')
+                  : loading ? tInferenceSettingsPanel('loadingRemoteAddr')
+                  : snapshot.remoteAddress === undefined ? tInferenceSettingsPanel('remoteAddrUnavailable')
+                  : tInferenceSettingsPanel('remotePortListening', { port: snapshot.active.remotePort }) }}
+              </p>
+              <div v-if="snapshot.remoteListening && snapshot.remoteAddress === null" class="inference-actions">
+                <StudioCopyButton class="btn btn-ghost btn-sm" :label="tInferenceSettingsPanel('copyForwardCmd')"
+                  :content-key="remoteForwardCommand" :action="() => copyText(remoteForwardCommand)" />
+                <button class="btn btn-quiet btn-sm" type="button" :disabled="loading || saving" @click="emit('refresh')">{{ tInferenceSettingsPanel('refreshAddr') }}</button>
+              </div>
+            </template>
+          </section>
+
+          <MuseRelayConnection v-if="open && activeTab === 'remote' && snapshot?.museRelayUrl" :key="snapshot.museRelayUrl" :url="snapshot.museRelayUrl" />
         </div>
 
         <div v-show="activeTab === 'diagnostics'" class="eng-section eng-diagnostics">
@@ -132,25 +162,31 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 import type {
   InferenceDiagnostics,
   InferenceDiscovery,
   InferenceProbeResponse,
   InferenceSettings,
+  InferenceSettingsResponse,
   LocalPythonCandidate,
 } from '@/types/generation'
+import StudioCopyButton from '@/components/ui/StudioCopyButton.vue'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
+import { copyText } from '@/utils/clipboard'
 import InferenceEngineFields from './InferenceEngineFields.vue'
 import InferenceResourceDrawer from './InferenceResourceDrawer.vue'
+import MuseRelayConnection from './MuseRelayConnection.vue'
 import { tInferenceSettingsPanel } from '@/i18n/inferenceSettingsPanel'
 
 export type EngineeringTab = 'paths' | 'remote' | 'diagnostics'
 
-defineProps<{
+const props = defineProps<{
   draft: InferenceSettings
+  snapshot: InferenceSettingsResponse | null
   diagnostics: InferenceDiagnostics | null
   discovery: InferenceDiscovery | null
   probe: InferenceProbeResponse | null
@@ -158,6 +194,7 @@ defineProps<{
   probeError: string
   diagnosticsSummaryMeta: string
   diagnosticsAlert: boolean
+  loading: boolean
   busy: boolean
   saving: boolean
   restarting: boolean
@@ -180,6 +217,11 @@ defineProps<{
 
 const open = defineModel<boolean>('open', { required: true })
 const activeTab = defineModel<EngineeringTab>('activeTab', { required: true })
+
+const remoteForwardCommand = computed(() => {
+  const port = props.snapshot?.active.remotePort
+  return port ? `tailscale serve --bg --tcp=${port} tcp://127.0.0.1:${port}` : ''
+})
 
 const emit = defineEmits<{
   edit: [patch: Partial<InferenceSettings>]

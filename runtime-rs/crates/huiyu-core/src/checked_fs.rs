@@ -101,7 +101,7 @@ pub fn safe(path: &Path, directory: bool, missing: bool) -> Result<Option<fs::Me
             }
             Err(error) => return Err(error.into()),
         };
-        if metadata.file_type().is_symlink() || !same(&fs::canonicalize(&cursor)?, &cursor) {
+        if metadata.file_type().is_symlink() {
             return Err(Error::path("拒绝符号链接或 junction"));
         }
         #[cfg(windows)]
@@ -109,6 +109,22 @@ pub fn safe(path: &Path, directory: bool, missing: bool) -> Result<Option<fs::Me
             use std::os::windows::fs::MetadataExt;
             if metadata.file_attributes() & 0x400 != 0 {
                 return Err(Error::path("拒绝重解析点"));
+            }
+        }
+        let canonical = fs::canonicalize(&cursor)?;
+        if !same(&canonical, &cursor) {
+            #[cfg(windows)]
+            let same_object = matches!(
+                (
+                    file_identity::path(&cursor, metadata.is_dir()),
+                    file_identity::path(&canonical, metadata.is_dir()),
+                ),
+                (Ok(left), Ok(right)) if left.dev == right.dev && left.ino == right.ino
+            );
+            #[cfg(not(windows))]
+            let same_object = false;
+            if !same_object {
+                return Err(Error::path("拒绝符号链接或 junction"));
             }
         }
         let last = parts.peek().is_none();

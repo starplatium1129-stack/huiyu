@@ -50,6 +50,7 @@ const messages = {
   engineRemote: '远程原生',
   engineComfy: 'ComfyUI',
   remoteServeOn: '远程共享开',
+  museRelayOn: 'Muse 中转',
   diagnosticsNeedsCheck: '配置待检查',
   advancedEngineTitle: '高级引擎与显存',
   advancedEngineMeta: 'sd.cpp · CUDA · 显存策略',

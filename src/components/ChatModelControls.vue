@@ -34,8 +34,6 @@
           :options="strataProfileOptions"
           @update:model-value="onSelectStrataProfile(String($event))"
         /></AsyncPanel>
-        <button class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!strataAction" @click="emit('refresh-local')">{{ chatRoomModelsText('redetect') }}</button>
-        <p class="local-model-help" role="status">{{ strataSummaryLine }}</p>
         <button v-if="strataReady === true" class="btn btn-ghost btn-sm" type="button" :disabled="busy || !!strataAction"
           @click="emit('strata-action', 'stop')">{{ chatRoomModelsText('release') }}</button>
         <template v-else-if="strataSwitching">
@@ -46,8 +44,9 @@
         </template>
         <button v-else-if="strataReady === false" class="btn btn-primary btn-sm" type="button" :disabled="busy || !!strataAction"
           @click="emit('strata-action', 'start')">{{ chatRoomModelsText('start') }}</button>
-        <p class="local-model-help">{{ strataFootNote }}</p>
-        <p v-if="strataError" class="local-model-help" role="alert">{{ strataError }}</p>
+        <button class="btn btn-quiet btn-sm" type="button" :disabled="busy || !!strataAction" @click="emit('refresh-local')">{{ chatRoomModelsText('redetect') }}</button>
+        <p class="local-model-help" role="status">{{ strataSummaryLine }}</p>
+        <p v-if="strataError" class="local-model-help local-model-error" role="alert">{{ strataError }}</p>
       </div>
       <div v-else-if="chatProvider === 'local'" v-content-motion:right="chatProvider" class="provider-model-controls">
         <AsyncPanel class="model-select" :loader="loadChatModelPicker" :label="chatRoomModelsText('localPicker')" v-slot="{ component }"><component :is="component"
@@ -69,14 +68,15 @@
       </div>
       <div v-else-if="chatProvider === 'muse'" v-content-motion:right="chatProvider" class="provider-model-controls">
         <p class="local-model-help" role="status">{{ museStatusText }}</p>
-        <p v-if="museStatus?.available && !museStatus.receiving" class="local-model-help">{{ chatRoomModelsText('museHelp') }}</p>
         <button type="button" class="btn btn-ghost btn-sm" :disabled="busy || checkingMuse" @click="emit('refresh-muse')">{{ chatRoomModelsText('checkMuse') }}</button>
-        <StudioCopyButton v-if="museStatus?.transport" class="btn btn-ghost btn-sm" :label="chatRoomModelsText('copyInstructions')"
-          :content-key="museInstructions" :action="() => copyText(museInstructions)" />
+        <StudioTooltip v-if="museStatus?.transport" :content="chatRoomModelsText('museHelp')">
+          <StudioCopyButton class="btn btn-ghost btn-sm" :label="chatRoomModelsText('copyInstructions')"
+            :content-key="museInstructions" :action="() => copyText(museInstructions)" />
+        </StudioTooltip>
         <RouterLink v-if="isLocalHost && !museStatus?.available" class="btn btn-ghost btn-sm" to="/control#control-inference">{{ chatRoomModelsText('remoteSettings') }}</RouterLink>
       </div>
       <div v-else v-content-motion:right="chatProvider" class="provider-model-controls api-model-controls">
-        <StudioTooltip anchor :content="busy ? chatRoomModelsText('busy') : apiConfigured || useHostConfig ? chatRoomModelsText('editConfig') : chatRoomModelsText('configure')">
+        <StudioTooltip v-if="!apiSettingsOpen || apiConfigured || useHostConfig" anchor :content="busy ? chatRoomModelsText('busy') : apiConfigured || useHostConfig ? chatRoomModelsText('editConfig') : chatRoomModelsText('configure')">
         <button
           class="btn btn-ghost api-settings-toggle"
           type="button"
@@ -88,7 +88,9 @@
           <ArchiveIcon name="gear" />
         </button>
         </StudioTooltip>
+        <slot name="api-editor" />
       </div>
+      <slot name="after-provider" />
       <details class="model-more-settings" @toggle="onMoreToggle">
         <StudioDisclosureSummary>{{ chatRoomModelsText('more') }}</StudioDisclosureSummary>
         <div v-if="moreRevealed" class="model-more-body" data-disclosure-content>
@@ -239,25 +241,12 @@ const selectedStrataProfileInfo = computed(() => {
 })
 
 const strataSummaryLine = computed(() => {
-  const parts: string[] = []
+  const parts: string[] = [props.strataStatusText]
   const info = selectedStrataProfileInfo.value
   const ctx = formatContextK(props.strataReady ? props.strataStatus?.context : info?.context ?? props.strataStatus?.context)
   if (ctx) parts.push(ctx)
-  if (info?.kv) parts.push(`KV ${info.kv}`)
-  if (props.strataReady ? props.strataStatus?.vision : info?.vision) parts.push(chatRoomModelsText('visionSupported'))
-  parts.push(props.strataStatusText)
+  if (props.strataReady ? props.strataStatus?.vision : info?.vision) parts.push(chatRoomModelsText('vision'))
   return parts.join(' · ')
-})
-
-const strataFootNote = computed(() => {
-  const info = selectedStrataProfileInfo.value
-  const scope = info?.sharedHarness
-    ? chatRoomModelsText('sharedProfile')
-    : info
-      ? chatRoomModelsText('independent', { id: info.id })
-      : chatRoomModelsText('localScan')
-  if (props.strataSwitching) return chatRoomModelsText('switchHelp', { scope })
-  return `${scope}${props.strataReady ? chatRoomModelsText('stopHelp') : chatRoomModelsText('loadHelp')}`
 })
 
 function onSelectStrataProfile(value: string) {
@@ -287,12 +276,13 @@ const emit = defineEmits<{
 .model-select[aria-busy='true'] :deep(.async-panel-loading) { width:100%; min-width:0; overflow:hidden; line-height:inherit; white-space:nowrap; }
 .model-select[aria-busy='true'] :deep(.studio-orbit-spinner) { flex:none; width:22px; height:22px; }
 @media (pointer:coarse) { .model-select[aria-busy='true'] :deep(.async-panel-feedback) { min-height:46px; } }
-.api-model-controls { width:100%; min-width:0; }
+.api-model-controls { width:100%; min-width:0; display:grid; gap:var(--s-3); }
 .api-model-controls > :deep(.studio-tooltip-anchor) { display:flex; width:100%; min-width:0; }
 .api-settings-toggle { box-sizing:border-box; width:100%; min-width:0; max-width:100%; margin:0; justify-content:space-between; text-align:left; }
 .api-settings-toggle > span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.local-model-help { flex-basis:100%; margin:0; color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:1.6; }
-.model-more-settings { flex-basis:100%; color:var(--text-secondary); font-size:var(--fs-label-sm); }
+.local-model-help { flex-basis:100%; margin:0; color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:1.5; }
+.local-model-error { color:var(--danger-text); }
+.model-more-settings { flex-basis:100%; padding-top:var(--s-2); border-top:1px solid var(--border-soft); color:var(--text-secondary); font-size:var(--fs-label-sm); }
 .model-more-settings > summary { cursor:pointer; }
-.model-more-body { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3); padding-top:var(--s-2); }
+.model-more-body { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3); padding-top:var(--s-3); }
 </style>

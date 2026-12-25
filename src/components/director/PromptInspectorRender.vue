@@ -103,8 +103,8 @@ const { pb, generationBusy, generationPresentation, animaState, drawEngine, gene
   reuseSuccessfulRecipe, BUSY_HINT, selectAnimaModel,
   animaNoLoraMode, currentCapabilities, patchAnimaState, resetAnimaDefaults, refreshAnimaBackend, retryAnima } = props.bindings
 const hasDualRunnerModes = computed(() => animaState.value.provider === 'native'
-  && animaState.value.models.some(model => isSdCppModelId(model.id))
-  && animaState.value.models.some(model => !isSdCppModelId(model.id)))
+  && animaState.value.models.some(model => model.available === true && isSdCppModelId(model.id))
+  && animaState.value.models.some(model => model.available === true && !isSdCppModelId(model.id)))
 function isCustomAnimaModel(model: AnimaOption | null | undefined): boolean {
   if (!model) return false
   if (model.custom === true || model.source === 'custom') return true

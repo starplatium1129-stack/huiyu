@@ -181,45 +181,45 @@ onScopeDispose(() => controller.abort())
 
 <template>
   <div v-if="visible" class="voice-auto-setup" :aria-label="enginePlan?.label || voiceAutoSetupCardText('title')">
-    <strong>{{ voiceAutoSetupCardText('setup', { value: enginePlan?.label || (displayedEngine === 'voxcpm2' ? voiceAutoSetupCardText('vox') : voiceAutoSetupCardText('gsv')) }) }}</strong>
+    <div class="voice-auto-head">
+      <strong>{{ voiceAutoSetupCardText('setup', { value: enginePlan?.label || (displayedEngine === 'voxcpm2' ? voiceAutoSetupCardText('vox') : voiceAutoSetupCardText('gsv')) }) }}</strong>
+      <div class="voice-auto-actions">
+        <button
+          v-if="!blockReason && enginePlan && !enginePlan.ready"
+          class="btn btn-primary btn-sm"
+          type="button"
+          :disabled="!canStart"
+          @click="requestStartPrepare"
+        >
+          {{ busy ? voiceAutoSetupCardText('preparing') : voiceAutoSetupCardText('enable') }}
+        </button>
+        <button
+          v-if="busy && operation?.status === 'running' && operation.cancelAllowed"
+          class="btn btn-quiet btn-sm"
+          type="button"
+          :disabled="cancelling"
+          @click="cancelPrepare"
+        >
+          {{ cancelling ? voiceAutoSetupCardText('cancelling') : voiceAutoSetupCardText('cancel') }}
+        </button>
+        <button
+          v-if="error || blockReason"
+          class="btn btn-quiet btn-sm"
+          type="button"
+          :disabled="checking || busy"
+          @click="loadPlan(true)"
+        >{{ voiceAutoSetupCardText('recheck') }}</button>
+      </div>
+    </div>
     <p v-if="error" role="alert">{{ error }}</p>
     <p v-else-if="blockReason">{{ blockReason }}</p>
     <p v-else-if="busy || checking" role="status">
       {{ busy ? (message || voiceAutoSetupCardText('downloading')) : voiceAutoSetupCardText('checking') }}
       <span v-if="progressText">（{{ progressText }}）</span>
     </p>
-    <template v-if="enginePlan && !enginePlan.ready && !blockReason && !busy && !checking">
-      <p>{{ voiceAutoSetupCardText('components', { value: enginePlan.missingSteps.join('、') }) }}</p>
-      <p>
-        {{ voiceAutoSetupCardText('space', { value: enginePlan.downloadBytes ? voiceAutoSetupCardText('download', { value: formatSetupBytes(enginePlan.downloadBytes) }) : voiceAutoSetupCardText('local'), value2: formatSetupBytes(enginePlan.requiredBytes) }) }}</p>
-    </template>
-    <div class="voice-auto-actions">
-      <button
-        v-if="!blockReason && enginePlan && !enginePlan.ready"
-        class="btn btn-primary btn-sm"
-        type="button"
-        :disabled="!canStart"
-        @click="requestStartPrepare"
-      >
-        {{ busy ? voiceAutoSetupCardText('preparing') : voiceAutoSetupCardText('enable') }}
-      </button>
-      <button
-        v-if="busy && operation?.status === 'running' && operation.cancelAllowed"
-        class="btn btn-quiet btn-sm"
-        type="button"
-        :disabled="cancelling"
-        @click="cancelPrepare"
-      >
-        {{ cancelling ? voiceAutoSetupCardText('cancelling') : voiceAutoSetupCardText('cancel') }}
-      </button>
-      <button
-        v-if="error || blockReason"
-        class="btn btn-quiet btn-sm"
-        type="button"
-        :disabled="checking || busy"
-        @click="loadPlan(true)"
-      >{{ voiceAutoSetupCardText('recheck') }}</button>
-    </div>
+    <p v-else-if="enginePlan && !enginePlan.ready">
+      {{ enginePlan.missingSteps.join(' · ') }} · {{ voiceAutoSetupCardText('space', { value: enginePlan.downloadBytes ? voiceAutoSetupCardText('download', { value: formatSetupBytes(enginePlan.downloadBytes) }) : voiceAutoSetupCardText('local'), value2: formatSetupBytes(enginePlan.requiredBytes) }) }}
+    </p>
     <SystemDriveDownloadModal
       v-model:open="systemDrive.open.value"
       :workspace-path="systemDrive.workspacePath.value"
@@ -239,6 +239,13 @@ onScopeDispose(() => controller.abort())
   border-radius: var(--r-md);
   background: var(--bg-base);
   overflow-wrap: anywhere;
+}
+.voice-auto-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-2);
 }
 .voice-auto-setup strong {
   font-size: var(--fs-label-sm);

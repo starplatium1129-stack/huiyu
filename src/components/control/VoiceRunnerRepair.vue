@@ -88,11 +88,6 @@ watch(() => props.status, inspect)
     <div class="voice-repair-heading">
       <div class="voice-repair-title">
         <strong>{{ target === 'onnx-runtime' ? voiceRunnerRepairText('ortMissing') : target === 'voxcpm2' ? voiceRunnerRepairText('runnerMissing') : voiceRunnerRepairText('cudaMissing') }}</strong>
-        <div class="voice-repair-chips" :aria-label="voiceRunnerRepairText('diagnostics')">
-          <span class="voice-repair-chip">{{ isGsv ? voiceRunnerRepairText('capabilityOnnx') : voiceRunnerRepairText('capabilityCuda') }}</span>
-          <span class="voice-repair-chip">{{ voiceRunnerRepairText('capabilityNative') }}</span>
-          <span class="voice-repair-chip">{{ voiceRunnerRepairText('capabilityPreserve') }}</span>
-        </div>
       </div>
       <span class="voice-repair-status" role="status">
         <span class="voice-repair-status-dot" :data-state="statusState" aria-hidden="true" />

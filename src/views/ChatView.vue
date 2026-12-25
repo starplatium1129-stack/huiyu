@@ -55,9 +55,6 @@
         <section v-else-if="roomPanel === 'settings'" class="room-chat-settings chat-page room-tool-panel" aria-labelledby="roomChatSettingsTitle">
           <header class="room-tool-heading"><h2 id="roomChatSettingsTitle">{{ c('settings') }}</h2><button class="btn btn-quiet btn-icon" type="button" :aria-label="c('closeSettings')" @click="closeRoomPanel"><ArchiveIcon name="close" /></button></header>
           <div class="room-tool-body">
-            <button v-if="isLocalHost" class="btn btn-ghost" type="button" :disabled="cardImportLocked" @click="cardFile?.click()" @dragover="cardImport.dragOver" @drop="cardImport.drop">
-              <ArchiveIcon name="character" />{{ c('importCard') }}
-            </button>
             <AsyncPanel :loader="loadChatModelControls" :label="c('modelSettings')" v-slot="{ component }"><component :is="component" :chat-provider="chatProvider" :busy="busy"
               :is-local-host="isLocalHost" :muse-status="museStatus" :muse-status-text="museStatusText"
               :strata-ready="strataReady" :strata-action="strataAction" :strata-status-text="strataStatusText" :strata-error="strataError"
@@ -69,47 +66,57 @@
               :api-settings-open="apiSettingsOpen" :use-host-config="useHostConfig" :host-api-model="hostApiModel" :host-api-base-url="hostApiBaseUrl"
               :api-configured="apiConfigured" :api-model="apiModel" :api-base-url="apiBaseUrl"
               @set-provider="setChatProvider" @refresh-local="refreshChatStatus"
-              @update:current-model="currentModel = $event" @reasoning-change="onReasoningChange" @update:companion-tools="companionTools = $event" @toggle-api-settings="apiSettingsOpen = !apiSettingsOpen" /></AsyncPanel>
-            <AsyncPanel v-if="chatProvider === 'api' && apiSettingsOpen" :loader="loadChatApiSettings" :label="c('apiModelSettings')" v-slot="{ component }"><component :is="component"
-              :vendor="apiVendor" :base-url="apiBaseUrl" :model="apiModel" :api-key="apiKey"
-              :credentials-loading="storage.credentialsLoading.value" :busy="busy" :hint="apiConfigHint"
-              :is-local-host="isLocalHost" :host-configured="hostApiConfigured" :host-model="hostApiModel"
-              @update:vendor="apiVendor = $event" @update:base-url="apiBaseUrl = $event" @update:model="apiModel = $event" @update:api-key="apiKey = $event"
-              @save="saveApiSettings" @clear-key="clearApiCredential" @save-host="saveToHost" @clear-host="clearHostConfigAndRefresh" /></AsyncPanel>
-            <div class="room-settings-options">
-              <ToggleSwitch v-if="supportsRoomTools(chatProvider) && isLocalHost" v-model="webSearchEnabled" :label="c('webSearch')">{{ c('webSearch') }}</ToggleSwitch>
-              <ToggleSwitch :model-value="autoVoice" :disabled="!currentCharacter.voice" :label="c('autoVoice')" @update:model-value="autoVoice = $event; onAutoVoiceChange()">
-                {{ c(currentCharacter.voice ? 'autoVoice' : 'autoVoiceUnavailable') }}
-              </ToggleSwitch>
-              <div class="room-volume"><span>{{ c('voiceVolume') }} <small>{{ volume }}%</small></span><StudioSlider class="room-volume-slider" compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" :aria-label="c('voiceVolume')" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" /></div>
-            </div>
-            <div v-if="roomBackground.entry.value" class="room-settings-bg-card">
-              <div class="room-settings-bg-head">
-                <strong>{{ c('background') }}</strong>
-                <span class="room-settings-bg-name">{{ roomBackground.entry.value.image.name }}</span>
-              </div>
-              <p v-if="roomBackground.imageMissing.value" class="room-settings-bg-warn" role="status">
-                {{ c('backgroundMissing') }}
-              </p>
-              <div class="room-settings-bg-actions">
-                <ToggleSwitch :model-value="roomBackground.entry.value.enabled" :label="c('showBackground')" @update:model-value="toggleCurrentRoomBackground($event)">
-                  {{ c('backgroundToggle') }}
-                </ToggleSwitch>
-                <button class="btn btn-quiet btn-sm" type="button" @click="clearCurrentRoomBackground">{{ c('resetBackground') }}</button>
-              </div>
-            </div>
-            <p v-if="supportsRoomTools(chatProvider) && isLocalHost">{{ c('thirdPartySearch') }}<a href="https://github.com/starplatium1129-stack/huiyu" target="_blank" rel="noopener noreferrer" :aria-label="c('sourceAndLicenseLink')">{{ c('sourceAndLicense') }}</a></p>
-            <div class="room-settings-voice">
-              <span>{{ c('voiceSummary', { engine: voiceEngineSummary, status: cs(voiceCapabilityText) }) }}</span>
-              <button v-if="isLocalHost" class="btn btn-ghost btn-sm" type="button" @click="openRoomPanel('voice')">{{ c('setupVoice') }}</button>
-              <RouterLink v-if="isLocalHost" class="btn btn-quiet btn-sm" to="/control?section=control-voice" @click="closeRoomPanel">{{ c('advancedVoiceControl') }}</RouterLink>
-              <AsyncPanel class="room-speech-popover-loader" :loader="loadSpeechPopover" :label="c('micSettings')" v-slot="{ component: popoverComponent }">
-              <component :is="popoverComponent" v-model:open="speechSettingsOpen" :label="c('micSettings')" side="top" prioritize-position content-class="chat-speech-settings speech-settings-popover" @open-auto-focus="focusSpeechPopover" @close-auto-focus="returnSpeechFocus">
-                <template #trigger><button class="btn btn-ghost btn-sm" type="button">{{ c('microphone') }}</button></template>
-                <AsyncPanel v-if="speechSettingsOpen" :loader="loadSpeechInputSettings" :label="c('micSettings')" v-slot="{ component }"><component :is="component" :data-character="activeChar" @vue:mounted="focusSpeechSettings" @save="onSpeechSettingsSaved" @close="speechSettingsOpen = false" /></AsyncPanel>
-              </component>
-              </AsyncPanel>
-            </div>
+              @update:current-model="currentModel = $event" @reasoning-change="onReasoningChange" @update:companion-tools="companionTools = $event" @toggle-api-settings="apiSettingsOpen = !apiSettingsOpen">
+              <template #api-editor>
+                <AsyncPanel v-if="chatProvider === 'api' && apiSettingsOpen" :loader="loadChatApiSettings" :label="c('apiModelSettings')" v-slot="{ component: apiComponent }"><component :is="apiComponent"
+                  :vendor="apiVendor" :base-url="apiBaseUrl" :model="apiModel" :api-key="apiKey"
+                  :credentials-loading="storage.credentialsLoading.value" :busy="busy" :hint="apiConfigHint"
+                  :is-local-host="isLocalHost" :host-configured="hostApiConfigured" :host-model="hostApiModel"
+                  @update:vendor="apiVendor = $event" @update:base-url="apiBaseUrl = $event" @update:model="apiModel = $event" @update:api-key="apiKey = $event"
+                  @save="saveApiSettings" @clear-key="clearApiCredential" @save-host="saveToHost" @clear-host="clearHostConfigAndRefresh" /></AsyncPanel>
+              </template>
+              <template #after-provider>
+                <div class="room-settings-options">
+                  <ToggleSwitch v-if="supportsRoomTools(chatProvider) && isLocalHost" v-model="webSearchEnabled" :label="c('webSearch')">{{ c('webSearch') }}</ToggleSwitch>
+                  <ToggleSwitch :model-value="autoVoice" :disabled="!currentCharacter.voice" :label="c('autoVoice')" @update:model-value="autoVoice = $event; onAutoVoiceChange()">
+                    {{ c(currentCharacter.voice ? 'autoVoice' : 'autoVoiceUnavailable') }}
+                  </ToggleSwitch>
+                  <div class="room-volume"><span>{{ c('voiceVolume') }} <small>{{ volume }}%</small></span><StudioSlider class="room-volume-slider" compact :show-value="false" :model-value="volume" :min="0" :max="100" :step="1" :aria-label="c('voiceVolume')" :value-text="`${volume}%`" @update:model-value="volume = $event; onVolumeChange()" /></div>
+                </div>
+                <div v-if="roomBackground.entry.value" class="room-settings-bg-card">
+                  <div class="room-settings-bg-head">
+                    <strong>{{ c('background') }}</strong>
+                    <span class="room-settings-bg-name">{{ roomBackground.entry.value.image.name }}</span>
+                  </div>
+                  <p v-if="roomBackground.imageMissing.value" class="room-settings-bg-warn" role="status">
+                    {{ c('backgroundMissing') }}
+                  </p>
+                  <div class="room-settings-bg-actions">
+                    <ToggleSwitch :model-value="roomBackground.entry.value.enabled" :label="c('showBackground')" @update:model-value="toggleCurrentRoomBackground($event)">
+                      {{ c('backgroundToggle') }}
+                    </ToggleSwitch>
+                    <button class="btn btn-quiet btn-sm" type="button" @click="clearCurrentRoomBackground">{{ c('resetBackground') }}</button>
+                  </div>
+                </div>
+                <div class="room-settings-voice">
+                  <span class="room-settings-voice-summary">{{ c('voiceSummary', { engine: voiceEngineSummary, status: cs(voiceCapabilityText) }) }}</span>
+                  <div class="room-settings-voice-actions">
+                    <button v-if="isLocalHost" class="btn btn-ghost btn-sm" type="button" @click="openRoomPanel('voice')">{{ c('setupVoice') }}</button>
+                    <RouterLink v-if="isLocalHost" class="btn btn-quiet btn-sm" to="/control?section=control-voice" @click="closeRoomPanel">{{ c('advancedVoiceControl') }}</RouterLink>
+                    <AsyncPanel class="room-speech-popover-loader" :loader="loadSpeechPopover" :label="c('micSettings')" v-slot="{ component: popoverComponent }">
+                    <component :is="popoverComponent" v-model:open="speechSettingsOpen" :label="c('micSettings')" side="top" prioritize-position content-class="chat-speech-settings speech-settings-popover" @open-auto-focus="focusSpeechPopover" @close-auto-focus="returnSpeechFocus">
+                      <template #trigger><button class="btn btn-ghost btn-sm" type="button">{{ c('microphone') }}</button></template>
+                      <AsyncPanel v-if="speechSettingsOpen" :loader="loadSpeechInputSettings" :label="c('micSettings')" v-slot="{ component: speechComponent }"><component :is="speechComponent" :data-character="activeChar" @vue:mounted="focusSpeechSettings" @save="onSpeechSettingsSaved" @close="speechSettingsOpen = false" /></AsyncPanel>
+                    </component>
+                    </AsyncPanel>
+                    <button v-if="isLocalHost" class="btn btn-quiet btn-sm" type="button" :disabled="cardImportLocked" @click="cardFile?.click()" @dragover="cardImport.dragOver" @drop="cardImport.drop">
+                      <ArchiveIcon name="character" />{{ c('importCard') }}
+                    </button>
+                  </div>
+                </div>
+              </template>
+              <p v-if="supportsRoomTools(chatProvider) && isLocalHost" class="room-settings-meta-note">{{ c('thirdPartySearch') }}<a href="https://github.com/starplatium1129-stack/huiyu" target="_blank" rel="noopener noreferrer" :aria-label="c('sourceAndLicenseLink')">{{ c('sourceAndLicense') }}</a></p>
+            </component></AsyncPanel>
           </div>
         </section>
         </div>

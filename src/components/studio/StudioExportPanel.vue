@@ -55,10 +55,8 @@
           <label class="studio-video-check"
             ><input v-model="options.useShotAudio" type="checkbox" :disabled="busy" />{{ filmExportText('voice') }}</label
           >
-          <small>{{ filmExportText('settingsHint') }}</small>
           <label class="studio-video-check">
             <input v-model="options.preferNvenc" type="checkbox" :disabled="busy" />{{ filmExportText('nvidia') }}</label>
-          <small>{{ filmExportText('nvidiaHint') }}</small>
         </fieldset>
         <p v-if="issue" id="studio-export-issue" class="studio-caption">{{ issue }}</p>
         <button

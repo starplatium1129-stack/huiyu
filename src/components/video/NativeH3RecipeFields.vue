@@ -44,14 +44,12 @@ function chooseDecoder(value: boolean) {
   <div v-else class="field">
     <label :for="id" class="field-label">{{ videoShotEditorText('h3RecipeLabel') }}</label>
     <StudioSelect :id="id" :model-value="choice" :options="options" :disabled="disabled" :label="videoShotEditorText('h3RecipeLabel')"
-      :aria-invalid="issue ? 'true' : undefined" :aria-describedby="issue || choice === 'auto' || effective === 2 ? id + '-hint' : undefined"
+      :aria-invalid="issue ? 'true' : undefined" :aria-describedby="issue ? id + '-hint' : undefined"
       @update:model-value="choose" />
     <small v-if="issue" :id="id + '-hint'" class="field-hint" role="status">{{ issue }}</small>
-    <small v-else-if="choice === 'auto'" :id="id + '-hint'" class="field-hint">{{ videoShotEditorText('h3RecipeAutoHint') }}</small>
-    <small v-else-if="effective === 2" :id="id + '-hint'" class="field-hint">{{ videoShotEditorText('h3RecipeDwdHint') }}</small>
   </div>
   <ToggleSwitch v-if="effective !== 2 && model.h3LightVae" :model-value="lightVae" :disabled="disabled"
     :label="videoShotEditorText('h3LightVaeLabel')" @update:model-value="chooseDecoder">
-    <span><strong>{{ videoShotEditorText('h3LightVaeLabel') }}</strong><small>{{ videoShotEditorText('h3LightVaeHint') }}</small></span>
+    <span>{{ videoShotEditorText('h3LightVaeLabel') }}</span>
   </ToggleSwitch>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { availableDrawingModelsText } from '@/i18n/availableDrawingModels'
 import { drawingInspectorText as panelText } from '@/i18n/drawingInspector'
 import { computed } from 'vue'
 import { findRunnerCounterpart, isSdCppModelId, type NativeRunnerMode } from '@/storage/nativeRunnerMode'
@@ -12,7 +13,7 @@ const emit = defineEmits<{ select: [id: string, mode: NativeRunnerMode] }>()
 const currentMode = computed<NativeRunnerMode>(() => isSdCppModelId(props.modelId) ? 'sdcpp' : 'python')
 const alternateMode = computed<NativeRunnerMode>(() => currentMode.value === 'sdcpp' ? 'python' : 'sdcpp')
 const alternate = computed(() => findRunnerCounterpart(props.modelId, props.models, alternateMode.value))
-const label = { sdcpp: 'sd.cpp', python: 'Python' }
+const label = computed(() => ({ sdcpp: availableDrawingModelsText('native'), python: 'Python' }))
 function selectCounterpart() {
   const target = alternate.value
   if (!props.busy && target?.available === true) emit('select', target.id, alternateMode.value)

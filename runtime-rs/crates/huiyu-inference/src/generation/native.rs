@@ -126,7 +126,8 @@ impl Engine {
     }
 
     pub fn moss_vram_usage(&self) -> sd_cpp::MossVramUsage {
-        let gpu_busy = self.owns_gpu()
+        let gpu_busy = self.queue.running()
+            || self.slot.available_permits() == 0
             || self.prewarm.lock().unwrap_or_else(|e| e.into_inner()).is_some();
         let warm_reclaimable_bytes = self
             .standby
@@ -722,3 +723,19 @@ mod results {
 }
 
 pub use huiyu_media::resources;
+
+#[cfg(test)]
+mod moss_vram_usage_tests {
+    use super::*;
+
+    #[test]
+    fn resident_gpu_ownership_alone_does_not_mark_moss_gpu_busy() {
+        let temp = std::env::temp_dir().join(format!("huiyu-moss-usage-{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&temp);
+        let engine = Engine::open(&temp).expect("open native engine");
+        engine.gpu_owned.store(true, Ordering::SeqCst);
+        let usage = engine.moss_vram_usage();
+        assert!(!usage.gpu_busy, "idle resident model must not report gpu_busy");
+        let _ = std::fs::remove_dir_all(&temp);
+    }
+}
