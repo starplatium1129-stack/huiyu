@@ -31,11 +31,7 @@ async fn translate(
     Json(input): Json<Value>,
 ) -> Result<Response> {
     service.running(&state)?;
-    // A stale client must not route an Irodori line to an external chat
-    // provider as an implicit translation fallback.
-    if service.irodori_selected() {
-        return Err(irodori::unsupported_language());
-    }
+    irodori_local(service.irodori_selected(), &headers, peer)?;
     let text = input["text"].as_str().unwrap_or("").trim();
     if text.is_empty() || text.encode_utf16().count() > 2000 {
         return Err(ApiError::new(
@@ -88,11 +84,7 @@ async fn status(
         return Ok(Json(service.speech.status_observed(fresh).await));
     }
     let mut result = service.speech.status_observed(fresh).await;
-    result["translation"] = if service.irodori_selected() {
-        json!({"ready":false,"mode":"disabled-for-engine"})
-    } else {
-        json!({"ready": state.chat.is_some(), "mode": "chat-ai"})
-    };
+    result["translation"] = json!({"ready": state.chat.is_some(), "mode": "chat-ai"});
     Ok(Json(result))
 }
 async fn prepare(

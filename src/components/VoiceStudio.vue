@@ -51,10 +51,10 @@
           </div>
         </details>
         <div class="voice-actions">
-          <button v-if="voiceEngineId !== IRODORI_ENGINE" ref="translateButton" class="btn btn-ghost" type="button" :disabled="voiceBusy || !voiceCaption.trim() || voiceLang !== 'ja'" @click="translateVoice">{{ operationKind === 'translate' ? voiceStudioText('translating') : voiceStudioText('translate') }}</button>
+          <button ref="translateButton" class="btn btn-ghost" type="button" :disabled="voiceBusy || !voiceCaption.trim() || voiceLang !== 'ja' || irodoriRemoteBlocked" @click="translateVoice">{{ operationKind === 'translate' ? voiceStudioText('translating') : voiceStudioText('translate') }}</button>
           <button class="btn btn-ghost" type="button" :disabled="voiceBusy || !voicePlayText" @click="previewVoice">{{ voiceStudioText('preview') }}</button>
-          <button ref="generateButton" class="btn btn-primary" type="button" :disabled="voiceBusy || !voicePlayText || !!irodoriBlock" @click="generateVoice">
-            {{ operationKind === 'generate' ? voiceStudioText('generating') : voiceStudioText('generate') }}
+          <button ref="generateButton" class="btn btn-primary" type="button" :disabled="voiceBusy || !voiceCanGenerate || !!irodoriBlock" @click="generateVoice">
+            {{ operationKind === 'generate-translate' ? voiceStudioText('translating') : operationKind === 'generate' ? voiceStudioText('generating') : voiceStudioText('generate') }}
           </button>
           <button v-if="voiceBusy" class="btn btn-ghost" type="button" @click="cancelVoice">{{ voiceStudioText('cancel') }}</button>
           <button class="btn btn-ghost" type="button" :disabled="voiceBusy" @click="refreshVoiceStatus">{{ voiceStudioText('refresh') }}</button>
@@ -90,6 +90,7 @@ import { isSystemSpeechSupported, playSystemSpeech } from '@/composables/voiceSp
 import { ApiClientError } from '@/api/client'
 import { voiceApi, type VoiceSynthesisPayload } from '@/api/voiceApi'
 import { buildChatTranslateRequest } from '@/utils/chatTranslateRequest'
+import { inferIrodoriCueEmotion } from '@/utils/irodoriExpression'
 
 const props = defineProps<{
   /** 导演台角色切换时同步默认声线；用户仍可在本组件内手动改回来。 */
@@ -146,8 +147,10 @@ const voiceLang = ref<'ja' | 'zh'>('ja')
 const voiceCaption = ref('')
 const lastSuggestedCaption = ref('')
 const voiceScript = ref('')
+const translatedFromCaption = ref('')
+const translatedScript = ref('')
 const voiceStatus = ref('')
-const operationKind = ref<'translate' | 'generate' | null>(null)
+const operationKind = ref<'translate' | 'generate-translate' | 'generate' | null>(null)
 const voiceBusy = computed(() => operationKind.value !== null)
 const translateButton = ref<HTMLButtonElement | null>(null)
 const generateButton = ref<HTMLButtonElement | null>(null)
@@ -156,6 +159,7 @@ const voiceOnline = computed(() => voiceService.value?.online || voiceService.va
 const voiceLoaded = computed(() => voiceService.value?.online)
 const voiceConfigured = computed(() => voiceService.value?.voices[voiceChar.value])
 const voiceEngineId = computed(() => voiceService.value?.engineId)
+const irodoriRemoteBlocked = computed(() => voiceEngineId.value === IRODORI_ENGINE && !isLocalStudioHost())
 const irodoriBlock = computed(() => {
   const status = voiceCatalog.value
   if (status?.engineId !== IRODORI_ENGINE) return ''
@@ -216,13 +220,22 @@ const voiceEmotions = computed(() => [
 ])
 
 const voicePlayText = computed(() => (voiceLang.value === 'ja' ? voiceScript.value : voiceCaption.value).trim())
+const voiceCanGenerate = computed(() => Boolean(
+  voiceLang.value === 'ja'
+    ? (voiceScript.value.trim() || voiceCaption.value.trim())
+    : voiceCaption.value.trim(),
+))
 const voiceStateKind = computed(() => {
   if (irodoriBlock.value || voiceBusy.value || voiceEngineId.value === 'off') return 'warn'
   if (voiceEngineId.value === 'system') return systemAvailable.value ? 'ready' : 'warn'
   return voiceOnline.value && voiceConfigured.value && voiceLoaded.value ? 'ready' : 'warn'
 })
 const voiceStateLabel = computed(() => {
-  if (voiceBusy.value) return operationKind.value === 'translate' ? voiceStudioText('translatingState') : voiceStudioText('generatingState')
+  if (voiceBusy.value) {
+    return operationKind.value === 'translate' || operationKind.value === 'generate-translate'
+      ? voiceStudioText('translatingState')
+      : voiceStudioText('generatingState')
+  }
   if (statusFailed.value) return voiceStudioText('unknownState')
   if (!voiceCatalog.value) return voiceStudioText('verifyVoice')
   if (voiceEngineId.value === 'off') return voiceStudioText('off')
@@ -300,21 +313,47 @@ function clearVoiceAudio() {
   voiceAudioTranscript.value = ''
 }
 
+let updatingScriptProgrammatically = false
+function clearTranslatedTracking() {
+  translatedFromCaption.value = ''
+  translatedScript.value = ''
+}
+function applyTranslatedScript(sourceCaption: string, translation: string) {
+  translatedFromCaption.value = sourceCaption
+  translatedScript.value = translation
+  updatingScriptProgrammatically = true
+  try {
+    voiceScript.value = translation
+  } finally {
+    updatingScriptProgrammatically = false
+  }
+}
+
+async function translateCaptionToJapanese(
+  caption: string,
+  callOptions: { signal: AbortSignal },
+  current: () => boolean,
+): Promise<string | null> {
+  const request = await buildChatTranslateRequest(caption, callOptions.signal)
+  if (!current()) return null
+  const data = await voiceApi.translate(request, callOptions)
+  if (!current()) return null
+  const translation = data.translation.trim()
+  if (!translation) throw new Error(voiceStudioText('noTranslation'))
+  return translation
+}
+
 async function translateVoice() {
-  if (!viewActive || voiceBusy.value || voiceEngineId.value === IRODORI_ENGINE) return
+  if (!viewActive || voiceBusy.value || voiceLang.value !== 'ja' || irodoriRemoteBlocked.value) return
   const text = voiceCaption.value.trim()
   if (!text) { toast.warning(voiceStudioText('enterCaptions')); return }
   const { callOptions, current, finish } = beginOperation('translate')
   voiceStatus.value = voiceStudioText('translationRequest')
   try {
-    const request = await buildChatTranslateRequest(text)
-    if (!current()) return
-    const data = await voiceApi.translate(request, callOptions)
-    if (!current()) return
-    const translation = data.translation.trim()
-    if (!translation) throw new Error(voiceStudioText('noTranslation'))
+    const translation = await translateCaptionToJapanese(text, callOptions, current)
+    if (!translation || !current()) return
     finish()
-    voiceScript.value = translation
+    applyTranslatedScript(text, translation)
     voiceStatus.value = voiceStudioText('translated')
   } catch (error) {
     if (!current()) return
@@ -356,10 +395,20 @@ function previewVoice() {
 
 async function generateVoice() {
   if (!viewActive || voiceBusy.value || irodoriBlock.value) return
-  const text = voicePlayText.value
-  if (!text) { toast.warning(voiceStudioText('enterScript')); return }
-  const { callOptions, current, finish } = beginOperation('generate')
-  voiceStatus.value = voiceStudioText('generatingVoice')
+  const caption = voiceCaption.value.trim()
+  const script = voiceScript.value.trim()
+  const scriptStale = Boolean(
+    script
+    && translatedScript.value
+    && script === translatedScript.value
+    && caption
+    && caption !== translatedFromCaption.value,
+  )
+  const needsAutoTranslate = voiceLang.value === 'ja' && Boolean(caption) && (!script || scriptStale)
+  let text = voiceLang.value === 'ja' ? script : caption
+  if (!text && !needsAutoTranslate) { toast.warning(voiceStudioText('enterScript')); return }
+  const { callOptions, current, finish } = beginOperation(needsAutoTranslate ? 'generate-translate' : 'generate')
+  voiceStatus.value = needsAutoTranslate ? voiceStudioText('autoTranslating') : voiceStudioText('generatingVoice')
   const expectedVoice = voiceChar.value
   const expectedEngine = voiceCatalog.value?.engineId
   const expectedRevision = voiceCatalog.value?.voiceRevision
@@ -376,23 +425,36 @@ async function generateVoice() {
       || (expectedRevision && status.voiceRevision !== expectedRevision)) {
       throw new Error(voiceStudioText('engineChanged'))
     }
+    if (status.engineId !== 'system') {
+      if (expectedVoice && expectedVoice !== voiceChar.value) throw new Error(voiceStudioText('voiceChanged'))
+      const blocked = status.engineId === IRODORI_ENGINE && !isLocalStudioHost()
+        ? voiceStudioText('irodoriLocal') : irodoriSynthesisIssue(status, voiceChar.value, voiceLang.value, voiceStudioText)
+      if (blocked) throw new Error(blocked)
+      if (!status.voices[voiceChar.value]) throw new Error(voiceStudioText('setupRequired'))
+    }
+    if (needsAutoTranslate) {
+      const translation = await translateCaptionToJapanese(caption, callOptions, current)
+      if (!translation || !current()) return
+      applyTranslatedScript(caption, translation)
+      text = translation
+      operationKind.value = 'generate'
+      voiceStatus.value = voiceStudioText('autoTranslatedGenerating')
+    }
     if (status.engineId === 'system') {
       finish()
       previewVoice()
       return
     }
-    if (expectedVoice && expectedVoice !== voiceChar.value) throw new Error(voiceStudioText('voiceChanged'))
-    const blocked = status.engineId === IRODORI_ENGINE && !isLocalStudioHost()
-      ? voiceStudioText('irodoriLocal') : irodoriSynthesisIssue(status, voiceChar.value, voiceLang.value, voiceStudioText)
-    if (blocked) throw new Error(blocked)
+    const effectiveEmotion = status.engineId === IRODORI_ENGINE && voiceEmotion.value === 'neutral'
+      ? (inferIrodoriCueEmotion(text) ?? voiceEmotion.value)
+      : voiceEmotion.value
     const payload: VoiceSynthesisPayload = {
       expectedEngineId: status.engineId, expectedVoiceRevision: status.voiceRevision,
-      voice: voiceChar.value, text, language: voiceLang.value, emotion: voiceEmotion.value,
+      voice: voiceChar.value, text, language: voiceLang.value, emotion: effectiveEmotion,
       // 平静使用当前角色主参考音频；不静默替换为温柔声线。
-      referenceEmotion: voiceEmotion.value, consistency: 'locked', speed: voiceSpeed.value,
+      referenceEmotion: effectiveEmotion, consistency: 'locked', speed: voiceSpeed.value,
     }
-    if (!status.voices[payload.voice]) throw new Error(voiceStudioText('setupRequired'))
-    // 台词已就绪。直接合成可命中音频缓存，也不会为已有日语台词启动翻译。
+    // 台词已就绪。直接合成可命中音频缓存，也不会为已有日语台词重复启动翻译。
     const { blob, extension, queueWaitMs } = await voiceApi.synthesize(payload, callOptions)
     if (!current()) return
     const nextUrl = URL.createObjectURL(blob)
@@ -424,6 +486,7 @@ async function generateVoice() {
 
 // Invalidate on user intent, not when the first catalog resolves a provisional default.
 function invalidateInput() {
+  if (updatingScriptProgrammatically) return
   if (voiceBusy.value) cancelOperation(voiceStudioText('contentChanged'))
   stopOwnedSpeech()
 }
@@ -459,6 +522,7 @@ watch(() => props.suggestedCaption, caption => {
   if (canReplace && nextCaption !== voiceCaption.value.trim()) {
     voiceCaption.value = nextCaption
     voiceScript.value = ''
+    clearTranslatedTracking()
     clearVoiceAudio()
   }
   lastSuggestedCaption.value = nextCaption
@@ -485,6 +549,7 @@ function setSuggestedCaption(caption: string) {
   voiceCaption.value = nextCaption
   lastSuggestedCaption.value = nextCaption
   voiceScript.value = ''
+  clearTranslatedTracking()
   clearVoiceAudio()
 }
 
