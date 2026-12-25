@@ -418,7 +418,7 @@ onMounted(async () => { await refresh(); emit('ready') })
 
 <style scoped>
 .inference-settings { color: var(--text-primary); container-type: inline-size; }
-.inference-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3); padding-bottom: var(--s-4); border-bottom: 1px solid var(--border-soft); }
+.inference-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3); padding-bottom: var(--s-3); border-bottom: 1px solid var(--border-soft); }
 .inference-heading-copy { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2) var(--s-3); min-inline-size: 0; }
 .inference-heading h2 { margin: 0; font-size: var(--fs-title-sm); }
 .inference-status-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }

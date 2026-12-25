@@ -6,9 +6,7 @@
         <span class="inference-tech-pill">sd.cpp</span>
         <span v-if="sdCppCore" class="inference-chip inference-core-state" :data-ready="sdCppCore.installed && !sdCppCore.outdated ? 'true' : undefined" role="status">{{ sdCppCoreBadge }}</span>
       </div>
-      <div v-if="coreReadyCompact" class="inference-inline-actions">
-        <button class="btn btn-ghost btn-sm" type="button" @click="emit('manage')">{{ inferenceCoreCardText('manageModels') }}</button>
-      </div>
+      <!-- Compact ready state defers model management to the sibling primary disclosure -->
     </div>
     <template v-if="!coreReadyCompact">
       <p v-if="sdCppCore" class="inference-core-note">
@@ -205,12 +203,32 @@ function runnerSubtitle(runner: NativeRunnerStatus): string {
 .inference-core-state::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: var(--r-pill); border: 1.5px solid currentColor; flex: none; }
 .inference-core-state[data-ready="true"] { border-color: color-mix(in srgb, var(--success) 38%, transparent); background: color-mix(in srgb, var(--success) 12%, var(--bg-surface)); color: var(--success-text); font-weight: 600; }
 .inference-core-state[data-ready="true"]::before { border: 0; background: currentColor; }
-.inference-runners-drawer { margin-block-start: var(--s-2); border-top: 1px solid var(--border-soft); padding-block-start: var(--s-1); }
-.inference-runners-list { display: grid; gap: var(--s-2); padding-block: var(--s-2) var(--s-1); }
+.inference-runners-drawer {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+  transition: border-color var(--motion-hover) var(--ease-out);
+}
+.inference-runners-drawer:hover,
+.inference-runners-drawer[open] { border-color: var(--border-strong); }
+.inference-runners-drawer > summary {
+  cursor: pointer;
+  min-height: var(--control-height-sm);
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--fs-label-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.inference-runners-drawer[open] > summary { color: var(--text-primary); }
+.inference-runners-list {
+  display: grid; gap: var(--s-2);
+  padding: var(--s-3);
+  border-top: 1px solid var(--border-soft);
+}
 .inference-runner-row {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2);
   padding: var(--s-2) var(--s-3); border: 1px solid var(--border-soft); border-radius: var(--r-sm);
-  background: var(--bg-surface);
+  background: var(--bg-base);
 }
 .inference-runner-copy { display: grid; gap: 2px; min-inline-size: 0; flex: 1 1 14rem; }
 .inference-runner-copy strong { font-size: var(--fs-label-sm); color: var(--text-primary); }

@@ -39,12 +39,14 @@
           <span class="setup-label"><ArchiveIcon name="folder" />{{ inferenceSetupPanelText('location') }}</span>
           <span v-if="!workspacePending && plan?.freeBytes !== null && plan?.freeBytes !== undefined" class="setup-free-pill">{{ inferenceSetupPanelText('available', { value: formatSetupBytes(plan.freeBytes) }) }}</span>
         </div>
-        <code class="setup-path-code">{{ displayWorkspacePath }}</code>
-        <small v-if="workspaceOnCDrive && !nativeEnabled && setupRequiredBytes > 0" class="setup-warn-note">{{ inferenceSetupPanelText('systemDrive', { value: formatSetupBytes(setupRequiredBytes) }) }}</small>
-        <div class="setup-actions">
-          <button v-if="desktop" ref="workspaceButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="openWorkspace">{{ inferenceSetupPanelText('changeLocation') }}</button>
-          <button v-if="desktop && plan && !workspacePending" class="btn btn-quiet btn-sm" type="button" @click="openFolder">{{ inferenceSetupPanelText('openFolder') }}</button>
+        <div class="setup-location-row">
+          <code class="setup-path-code">{{ displayWorkspacePath }}</code>
+          <div v-if="desktop" class="setup-location-actions">
+            <button ref="workspaceButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="openWorkspace">{{ inferenceSetupPanelText('changeLocation') }}</button>
+            <button v-if="plan && !workspacePending" class="btn btn-quiet btn-sm" type="button" @click="openFolder">{{ inferenceSetupPanelText('openFolder') }}</button>
+          </div>
         </div>
+        <small v-if="workspaceOnCDrive && !nativeEnabled && setupRequiredBytes > 0" class="setup-warn-note">{{ inferenceSetupPanelText('systemDrive', { value: formatSetupBytes(setupRequiredBytes) }) }}</small>
       </div>
 
       <div v-if="!workspacePending && plan" class="setup-bento-card setup-model-choice">
@@ -154,6 +156,7 @@
       </template>
     </div>
     <p v-if="setupBlockerReason" :id="setupBlockerId" class="setup-hint" role="status">{{ setupBlockerReason }}</p>
+    <div v-if="(plan && !workspacePending) || !videoDownloadOnly" class="setup-sub-group">
     <details v-if="plan && !workspacePending && !isVideo" id="control-image-resources" class="setup-details" :open="typeof route.query.resource === 'string' || route.hash === '#control-image-resources'">
       <StudioDisclosureSummary><span>{{ inferenceSetupPanelText('resources') }}</span><small class="setup-disclosure-hint">{{ inferenceSetupPanelText('resourceTypes') }}</small></StudioDisclosureSummary>
       <div class="setup-detail-content setup-resource-grid" data-disclosure-content>
@@ -257,6 +260,7 @@
         <section v-if="!isVideo"><h4>{{ inferenceSetupPanelText('existingModel') }}</h4><div class="setup-fields"><div class="setup-field"><label for="native-import-model">{{ inferenceSetupPanelText('modelVariant') }}</label><StudioSelect id="native-import-model" v-model="importModelId" :label="inferenceSetupPanelText('modelVariant')" :options="inferenceImportModels" :disabled="locked" /></div><div class="setup-field"><label for="native-import-source">{{ inferenceSetupPanelText('sourceDir') }}</label><input id="native-import-source" class="input" v-model="sourceDir" :disabled="locked" type="text" spellcheck="false" autocomplete="off" /></div></div><button class="btn btn-ghost btn-sm" type="button" :disabled="!canInspect" @click="inspect">{{ inspecting ? inferenceSetupPanelText('checking') : inferenceSetupPanelText('importPlan') }}</button><div v-if="inspection" class="setup-import"><dl class="setup-paths"><dt>{{ inferenceSetupPanelText('source') }}</dt><dd><code>{{ inspection.sourceDir }}</code></dd><dt>{{ inferenceSetupPanelText('destination') }}</dt><dd><code>{{ inspection.targetDir }}</code></dd><dt>{{ inferenceSetupPanelText('size') }}</dt><dd>{{ inferenceSetupPanelText('fileSummary', { fileCount: inspection.fileCount, value: formatSetupBytes(inspection.totalBytes) }) }}</dd></dl><label class="setup-consent"><input v-model="importReviewed" type="checkbox" :disabled="locked" />{{ inferenceSetupPanelText('importTerms') }}</label><button class="btn btn-ghost btn-sm" type="button" :disabled="!canImport" @click="importModel">{{ inferenceSetupPanelText('importModel') }}</button></div></section>
       </div>
     </details>
+    </div>
     <CompanionWorkspaceSettings v-if="desktop" :open="workspaceOpen" v-model="workspaceDraft" :saving="workspaceSaving" :error="workspaceError" :return-focus-el="workspaceButton" @close="closeWorkspace" @save="saveWorkspace" />
     <SystemDriveDownloadModal
       v-if="desktop"
@@ -497,11 +501,11 @@ onUpdated(() => {
 </script>
 
 <style scoped>
-.inference-setup { display:grid; gap:var(--s-4); margin-top:var(--s-3); min-inline-size:0; }
+.inference-setup { display:grid; gap:var(--s-3); margin-top:0; min-inline-size:0; }
 .setup-hero {
   display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-3);
-  padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg);
-  background:var(--bg-elevated);
+  padding:var(--s-3) var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-md);
+  background:var(--bg-surface);
 }
 .setup-intro { display:flex; align-items:center; gap:var(--s-3); min-width:0; flex:1 1 18rem; }
 .setup-intro-copy { display:grid; gap:var(--s-1); min-width:0; flex:1; }
@@ -513,8 +517,8 @@ onUpdated(() => {
 .setup-state-badge[data-state='ready'] { border-color:color-mix(in srgb,var(--success-text) 40%,transparent); color:var(--success-text); }
 .setup-state-badge[data-state='available'] { border-color:color-mix(in srgb,var(--accent) 40%,transparent); color:var(--accent); }
 .setup-state-badge[data-state='pending'] { border-color:color-mix(in srgb,var(--warning-text) 40%,transparent); color:var(--warning-text); }
-.setup-mark { display:grid; place-items:center; width:44px; height:44px; flex-shrink:0; border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-surface); color:var(--accent); }
-.setup-mark .archive-icon { width:22px; height:22px; }
+.setup-mark { display:grid; place-items:center; width:36px; height:36px; flex-shrink:0; border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); color:var(--accent); }
+.setup-mark .archive-icon { width:18px; height:18px; }
 .inference-setup h3, .inference-setup h4, .inference-setup p { margin:0; }
 .inference-setup h3 { font-size:var(--fs-title-sm); }
 .inference-setup p, .inference-setup li, .inference-setup small { color:var(--text-secondary); line-height:var(--lh-body); overflow-wrap:anywhere; }
@@ -525,13 +529,16 @@ onUpdated(() => {
 .setup-route li > span { display:grid; place-items:center; width:22px; height:22px; border:1px solid var(--border-soft); border-radius:var(--r-pill); color:var(--text-secondary); font-size:var(--fs-label-xs); font-variant-numeric:tabular-nums; }
 .setup-route li[aria-current='step'] { color:var(--text-primary); font-weight:600; }
 .setup-route li[aria-current='step'] > span { border-color:var(--accent); background:var(--accent); color:var(--text-inverse); }
-.setup-bento-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-4); min-inline-size:0; }
+.setup-bento-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-3); min-inline-size:0; }
 .setup-bento-pair[data-single='true'] { grid-template-columns:minmax(0,1fr); }
 .setup-bento-card {
-  display:grid; align-content:start; gap:var(--s-3); min-inline-size:0;
-  padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg);
-  background:var(--bg-base);
+  display:grid; align-content:start; gap:var(--s-2); min-inline-size:0;
+  padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md);
+  background:var(--bg-surface);
 }
+.setup-location-row { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); min-inline-size:0; }
+.setup-location-row .setup-path-code { flex:1 1 9rem; min-inline-size:0; }
+.setup-location-actions { display:flex; align-items:center; gap:var(--s-1); flex-shrink:0; }
 .setup-card-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); min-inline-size:0; }
 .setup-free-pill {
   padding:2px var(--s-2); border-radius:var(--r-pill); border:1px solid var(--border-soft);
@@ -570,12 +577,34 @@ code { color:var(--text-primary); font-size:var(--fs-label-sm); overflow-wrap:an
 .setup-consent { display:flex; align-items:flex-start; gap:var(--s-2); color:var(--text-primary); line-height:var(--lh-body); }
 .setup-consent input { flex-shrink:0; margin-top:var(--s-1); }
 .setup-hint { margin-top:calc(-1 * var(--s-2)); }
-.setup-primary { min-height:var(--control-height); padding-bottom:var(--s-2); }
-.setup-primary > .btn-primary { min-width:160px; }
+.setup-primary { min-height:var(--control-height-sm); padding-bottom:0; }
+.setup-primary > .btn-primary { min-width:148px; }
+.setup-sub-group {
+  margin-inline-start:var(--s-2);
+  border:1px solid var(--border-soft);
+  border-radius:var(--r-md);
+  background:var(--bg-surface);
+  overflow:clip;
+}
 .setup-details { border-top:1px solid var(--border-soft); padding-top:var(--s-2); }
 .setup-details > :deep(summary) { padding-inline:0; }
+.setup-sub-group > .setup-details { padding-top:0; border-top:1px solid var(--border-soft); }
+.setup-sub-group > .setup-details:first-child { border-top:0; }
+.setup-sub-group > .setup-details > :deep(summary) {
+  min-height:var(--control-height-sm);
+  padding:var(--s-2) var(--s-3);
+  font-size:var(--fs-label-sm);
+  font-weight:500;
+  color:var(--text-secondary);
+}
+.setup-sub-group > .setup-details[open] > :deep(summary) { color:var(--text-primary); }
 .setup-detail-content, .setup-detail-content section, .setup-import { display:grid; gap:var(--s-3); }
-.setup-detail-content { padding-block:var(--s-4); }
+.setup-detail-content { padding-block:var(--s-3); }
+.setup-sub-group > .setup-details > .setup-detail-content {
+  padding:var(--s-3);
+  border-top:1px solid var(--border-soft);
+  background:var(--bg-base);
+}
 .setup-detail-content > section + section { border-top:1px solid var(--border-soft); padding-top:var(--s-4); }
 .setup-detail-grid, .setup-resource-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-3); }
 .setup-card { display:grid; align-content:start; gap:var(--s-3); min-inline-size:0; padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }

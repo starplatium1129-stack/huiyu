@@ -13,7 +13,7 @@ export default {
   pythonTiers: "Python 版 Anima の高速化レベル",
   animaAcceleration: "Anima の高速化",
   animaTiers: "Anima の高速化レベル",
-  scope: "拡張版 Anima（PyTorch）に適用されます。ネイティブモデル（sd.cpp）は自動で最適化されます。",
+  scope: "Python 拡張版 Anima のみ対象。sd.cpp ネイティブは自動最適化されます。",
   legacy: "使用中の旧設定：",
   switchAuto: "自動選択に切り替え",
   auto: "自動",
