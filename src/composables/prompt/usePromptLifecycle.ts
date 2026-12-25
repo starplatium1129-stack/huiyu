@@ -27,7 +27,7 @@ interface PromptMaterialsInput extends UseDirectorPopularInput {
 
 /** Owns material browsing and selection; scene/character business state stays in the store. */
 export function usePromptMaterials(input: PromptMaterialsInput) {
-    const { pb, sd, sdSize, drawEngine, setDrawEngine, applyRecommendedSize, patchAnimaState, refreshAnimaBackend, voiceStudioRef, animaState, generationBusy } = input;
+    const { pb, sdSize, drawEngine, setDrawEngine, applyRecommendedSize, patchAnimaState, refreshAnimaBackend, voiceStudioRef, animaState, generationBusy } = input;
     const sceneLimit = ref(20);
     const sceneCollection = ref<SceneCollection>('core');
     const hiddenSceneIds = ref(readHiddenScenes());
@@ -53,7 +53,7 @@ export function usePromptMaterials(input: PromptMaterialsInput) {
         // Refresh the studio model whitelist immediately when leaving a popular character.
         if (pb.isPopular) void refreshAnimaBackend();
         pb.loadScene(scene);
-        pb.applyModelProfile(pb.sdModelName || sd.checkpoint.value, { applySize: false });
+        pb.applyModelProfile(pb.sdModelName, { applySize: false });
         applyRecommendedSize(pb.lastRecommendedSize);
         patchAnimaState({ styleLoraId: '' });
         voiceStudioRef.value?.setSuggestedCaption?.(scene.story ?? '');
@@ -95,8 +95,6 @@ export function usePromptMaterials(input: PromptMaterialsInput) {
         const current = () => blueprintActive && revision === blueprintRevision && !signal?.aborted && !generationBusy.value;
         if (!blueprintActive || signal?.aborted) return;
         if (generationBusy.value) { pb.flash(tComposablesPrompt('plBusyBlueprint')); return; }
-        const fingerprint = () => { const { updatedAt: _updatedAt, ...draft } = currentBlueprintData.value; return JSON.stringify(draft); };
-        const before = fingerprint();
         try {
             const { loadBlueprint, parsePromptBuilderDraft } = await import('./promptBlueprintActions');
             const draft = parsePromptBuilderDraft({ ...data, updatedAt: data.updatedAt ?? data.exportedAt ?? Date.now() });
@@ -104,7 +102,7 @@ export function usePromptMaterials(input: PromptMaterialsInput) {
                 if (draft.blueprintId) await pb.loadPopularCharacter(draft.characterId);
                 else await pb.loadPopularCatalog();
             }
-            if (!current() || before !== fingerprint()) return;
+            if (!current()) return;
             const result = await loadBlueprint(data, {
                 pb, selectScene, setDrawEngine, sdSize, setDirectorMode, isCurrent: current, getDrawEngine: () => drawEngine.value, getAnimaSettingsRevision: input.getAnimaSettingsRevision,
                 selectPopularSource: popular.selectPopularSource, selectBlueprint: popular.selectBlueprint,
@@ -124,7 +122,7 @@ export function usePromptMaterials(input: PromptMaterialsInput) {
 }
 
 interface PromptLifecycleDeps extends
-    Pick<UseDirectorPopularInput, 'generationBusy' | 'pb' | 'sd' | 'drawEngine' | 'sdSize' | 'refreshAnimaBackend' | 'applyRecommendedSize'>,
+    Pick<UseDirectorPopularInput, 'generationBusy' | 'pb' | 'drawEngine' | 'sdSize' | 'refreshAnimaBackend' | 'applyRecommendedSize'>,
     Pick<ReturnType<typeof useDirectorPopular>, 'applyPreparedModel' | 'refreshManagedRoute' | 'restorePopularDraft' | 'syncManagedRoute' | 'popularBlueprintPool' | 'blueprintCategories' | 'popularCategory'>,
     Pick<ReturnType<typeof useDirectorEngine>, 'displayResultUrl' | 'engineOnline' | 'updateAnimaPromptState'>,
     Pick<ReturnType<typeof usePromptMaterials>, 'sceneCollection' | 'sceneLimit'>,
@@ -143,7 +141,7 @@ interface PromptLifecycleDeps extends
 }
 
 /** Installed once by the workspace owner, independent of how its view exposes panels. */
-export function usePromptLifecycle({ draftRecovery, router, generationBusy, applyPreparedModel, refreshShotsPending, refreshAnimaBackend, drawEngine, sd, pb, sceneCollection, applyDeepLink, hasFailedDeepLink, isSceneLink, isAppliedSceneLink, confirmAppliedSceneLink, route, displayResultUrl, restoreTempResult, sdSize, refreshManagedRoute, restorePopularDraft, engineOnline, livePrompt, callGenerate, effectiveNegative, updateAnimaPromptState, syncManagedRoute, popularBlueprintPool, blueprintCategories, popularCategory, syncAnimaCharacter, sceneLimit, applyRecommendedSize, animaSession, getRestoreOwner }: PromptLifecycleDeps) {
+export function usePromptLifecycle({ draftRecovery, router, generationBusy, applyPreparedModel, refreshShotsPending, refreshAnimaBackend, drawEngine, pb, sceneCollection, applyDeepLink, hasFailedDeepLink, isSceneLink, isAppliedSceneLink, confirmAppliedSceneLink, route, displayResultUrl, restoreTempResult, sdSize, refreshManagedRoute, restorePopularDraft, engineOnline, livePrompt, callGenerate, effectiveNegative, updateAnimaPromptState, syncManagedRoute, popularBlueprintPool, blueprintCategories, popularCategory, syncAnimaCharacter, sceneLimit, applyRecommendedSize, animaSession, getRestoreOwner }: PromptLifecycleDeps) {
     // A newer visit owns setup; KeepAlive deactivation only retains jobs already started.
     let disposed = false;
     let viewActive = true;
@@ -394,10 +392,10 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
     watch([() => pb.char, () => pb.sceneSearch, () => pb.sceneTheme, sceneCollection], () => {
         sceneLimit.value = 20;
     });
-    // 切换 SD 模型时重新套用对应 profile 的推荐参数
+    // 切换模型时重新套用对应 profile 的推荐参数
     watch(() => pb.sdModelName, (name) => {
         const sceneSize = pb.activeScene ? pb.lastRecommendedSize : '';
-        const profile = pb.applyModelProfile(name || sd.checkpoint.value, { applySize: !sceneSize });
+        const profile = pb.applyModelProfile(name, { applySize: !sceneSize });
         const targetSize = sceneSize || String(profile?.size || '').replace('×', 'x');
         if (targetSize && !pb.sdParamsTouched.has('size'))
             applyRecommendedSize(targetSize);

@@ -1,15 +1,15 @@
 import type { ApiTasksMessageKey } from '../apiTasks'
 
 export default {
-  receiptMismatch: 'Receipt does not match the original request ID. Check Task Center.',
-  acceptanceUnconfirmed: 'Acceptance is unconfirmed. Check Task Center before retrying to avoid duplicate jobs.',
-  receiptKindMismatch: 'Receipt task type does not match. Check Task Center.',
-  taskIdMismatch: 'Task ID does not match the original record.',
-  retryMismatch: 'Retry record does not match the original task. Please recheck.',
-  keyReceiptInvalid: 'Invalid request ID receipt. Original request status still needs verification.',
-  requestPendingReconnect: 'Original request status still needs verification. Restore the connection and retry.',
-  requestCancelledSettled: 'Cancellation intent saved and safely settled. You can retry or reset.',
-  taskStateChanged: 'Task state has changed. Recheck before confirming release.',
+  receiptMismatch: 'Task record mismatch. Refresh in Task Center.',
+  acceptanceUnconfirmed: 'Submission status out of sync. Check Task Center.',
+  receiptKindMismatch: 'Task type mismatch. Check Task Center.',
+  taskIdMismatch: 'Task ID mismatch.',
+  retryMismatch: 'Retry record mismatch. Refresh status.',
+  keyReceiptInvalid: 'Task status unreadable. Refresh shortly.',
+  requestPendingReconnect: 'Connection lost. Reconnect and refresh status.',
+  requestCancelledSettled: 'Cancelled. You can retry or reset.',
+  taskStateChanged: 'Task status changed. Refresh before continuing.',
 
   statusSucceeded: 'Completed',
   statusFailed: 'Failed',
@@ -19,12 +19,12 @@ export default {
   imageOutputMissing: 'This task does not have that image yet.',
   workspaceNotConnected: 'Private workspace is not connected yet.',
   batchWorkspaceChanged: 'Batch workspace changed. Return to the original connection.',
-  batchReceiptInvalid: 'Invalid batch receipt. Verify the original batch.',
+  batchReceiptInvalid: 'Invalid batch record. Check Task Center.',
 
   stopObserving: 'Stopped watching',
   runtimeChanged: 'Runtime connection changed.',
-  observeTimeout: 'Observation timed out. The task remains in Task Center — reconnect to check.',
-  progressUnreachable: 'Temporarily unable to read task progress. The task is kept and will not be resubmitted.',
+  observeTimeout: 'Connection timed out. Check progress in Task Center.',
+  progressUnreachable: 'Cannot read progress right now. Reconnect and refresh.',
 
   resultUrlInvalid: 'Invalid result URL.',
   resultSourceMismatch: 'Task result source does not match the requested URL.',
@@ -33,7 +33,7 @@ export default {
   resultUnavailable: 'Task result is temporarily unavailable.',
   resultSourceInconsistent: 'Inconsistent task result metadata. Please reload.',
   videoNoBody: 'Video result has no readable body.',
-  videoSizeMismatch: 'Video result size does not match the original record.',
+  videoSizeMismatch: 'Video result size mismatch.',
   videoIncomplete: 'Video download was incomplete. Please retry.',
   unsupportedResultFormat: 'Downloading this result format is not supported ({mime}).',
   unknownMime: 'unknown',
@@ -46,6 +46,6 @@ export default {
   eventStreamDisconnected: 'Task event stream disconnected.',
   eventStreamInvalid: 'Task event does not match the current workspace or is invalid.',
 
-  runtimeDisconnected: 'Local runtime disconnected. Task records are preserved — reconnect and retry.',
+  runtimeDisconnected: 'Local runtime disconnected. Reconnect and retry.',
   queueDisconnected: 'Local task queue is not connected. Restart Huiyu and retry.',
 } satisfies Record<ApiTasksMessageKey, string>

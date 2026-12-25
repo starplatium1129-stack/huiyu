@@ -7,9 +7,9 @@
   >
     <div class="system-drive-modal-body">
       <p>{{ t('systemDriveBody') }}</p>
-      <div v-if="workspacePath" class="system-drive-path-box">
+      <div v-if="displayPath" class="system-drive-path-box">
         <span>{{ t('currentPathLabel') }}</span>
-        <code>{{ workspacePath }}</code>
+        <code>{{ displayPath }}</code>
       </div>
     </div>
     <template #footer>
@@ -27,12 +27,15 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
 import { downloadSourceText as t } from '@/i18n/downloadSource'
+import { stripWindowsVerbatimPrefix } from '@/utils/localSetupPreparation'
 
-defineProps<{
+const props = defineProps<{
   workspacePath: string
 }>()
+const displayPath = computed(() => stripWindowsVerbatimPrefix(props.workspacePath))
 
 const open = defineModel<boolean>('open', { default: false })
 const emit = defineEmits<{

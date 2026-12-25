@@ -2,7 +2,7 @@ import { createLocaleBook } from './runtime'
 
 const messages = {
   title: "修改预览",
-  result: "已检查 {checkedFields} 个提示词源字段；编译效果与真实画面仍需核对。",
+  result: "已检查 {checkedFields} 个提示词源字段；编译效果与真实画面仍需查看。",
   pending: "待整理的内容",
   added: "新加入",
   archived: "将归档",

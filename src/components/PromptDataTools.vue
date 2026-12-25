@@ -52,17 +52,6 @@
     <div class="utility-divider tw:h-[1px]"></div>
     <div class="utility-label tw:text-muted">{{ t('storageMaintenance') }}</div>
     <div class="utility-actions tw:grid tw:gap-s-1">
-      <template v-if="migration.recoveryPending.value">
-        <p class="utility-note wide" role="status">{{ t('migrationRecoveryPendingNote') }}</p>
-        <button class="btn btn-ghost wide" type="button" data-migration-control :disabled="migration.busy.value" @click="migration.reconcile()">{{ t('reconcileMigrationReadOnly') }}</button>
-      </template>
-      <button v-if="migration.available.value" class="btn btn-ghost wide" type="button" :disabled="backup.busy.value || migration.busy.value" @click="migration.migrate()"><ArchiveIcon name="upload" /> {{ t('migrateToLocalWorkspace') }}</button>
-      <button v-if="migration.available.value" class="btn btn-ghost wide" type="button" :disabled="backup.busy.value || migration.busy.value" @click="migration.migrate(true)"><ArchiveIcon name="refresh" /> {{ t('resumeBackedUpMigration') }}</button>
-      <StudioTooltip v-if="migration.bundledAvailable.value" anchor :content="migration.bundledVerified.value ? t('enableBundledTooltipReady') : t('enableBundledTooltipPending')">
-        <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value || migration.busy.value || !migration.bundledVerified.value" @click="migration.enableBundled()"><ArchiveIcon name="spark" /> {{ t('enableStandaloneUi') }}</button>
-      </StudioTooltip>
-      <div v-if="migration.progress.value" class="utility-note wide" role="status" aria-live="polite">{{ migration.progress.value }}</div>
-      <button v-if="migration.busy.value" class="btn btn-ghost wide" type="button" data-migration-control :disabled="!migration.canCancel.value" @click="migration.cancel()">{{ t('cancelMigration') }}</button>
       <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value" @click="backup.healthCheck()"><ArchiveIcon name="health" /> {{ t('storageHealthCheck') }}</button>
       <button class="btn btn-ghost wide" type="button" :disabled="backup.busy.value" @click="cleanOrphanImages"><ArchiveIcon name="broom" /> {{ t('cleanOrphanImages') }}</button>
     </div>
@@ -80,7 +69,7 @@
   <StudioPopover v-model:open="utilityOpen" :label="launcherLabel || t('dataToolsDefaultTitle')" content-class="studio-data-tools"
     @close-auto-focus="onMenuCloseAutoFocus">
     <template #trigger>
-      <button type="button" data-migration-control data-control-motion @focus="utilityTrigger = $event.currentTarget as HTMLButtonElement"
+      <button type="button" data-control-motion @focus="utilityTrigger = $event.currentTarget as HTMLButtonElement"
         :class="launcherLabel ? 'btn btn-ghost btn-sm' : 'utility-trigger'"
         :aria-label="launcherLabel || (backupStale ? t('dataToolsWithReminderAria', { reminder: backupReminder }) : t('dataToolsDefaultTitle'))"
       >
@@ -89,7 +78,7 @@
         <span v-if="backupStale && !launcherLabel" class="utility-dot tw:absolute tw:top-[3px] tw:right-[3px] tw:w-[6px] tw:h-[6px]" aria-hidden="true"></span>
       </button>
     </template>
-    <div class="utility-heading tw:flex tw:items-center tw:justify-between tw:gap-s-3 tw:mb-s-3 tw:text-primary tw:font-semibold">{{ launcherLabel || t('dataToolsDefaultTitle') }}<button type="button" data-migration-control class="btn btn-ghost btn-icon" :aria-label="t('closeLabelAria', { label: launcherLabel || t('dataToolsDefaultTitle') })" @click="utilityOpen = false"><ArchiveIcon name="close" /></button></div>
+    <div class="utility-heading tw:flex tw:items-center tw:justify-between tw:gap-s-3 tw:mb-s-3 tw:text-primary tw:font-semibold">{{ launcherLabel || t('dataToolsDefaultTitle') }}<button type="button" class="btn btn-ghost btn-icon" :aria-label="t('closeLabelAria', { label: launcherLabel || t('dataToolsDefaultTitle') })" @click="utilityOpen = false"><ArchiveIcon name="close" /></button></div>
     <DataToolsBody />
   </StudioPopover>
   </div>
@@ -146,7 +135,6 @@ import { exportDirectorBlueprint } from '@/utils/artworkDownload'
 import { createReusableTemplate } from '@vueuse/core'
 import { ref, watch, onActivated, onDeactivated, onScopeDispose } from 'vue'
 import { useBackup, type BackupSummary } from '@/composables/useBackup'
-import { useWorkspaceMigration } from '@/composables/useWorkspaceTransfer'
 import { useConfirmState } from '@/composables/useConfirm'
 import { useFocusTrap } from '@/composables/useFocusTrap'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
@@ -164,7 +152,6 @@ const emit = defineEmits<{
 
 const [DefineDataToolsBody, DataToolsBody] = createReusableTemplate()
 const backup = useBackup((message) => emit('flash', message))
-const migration = useWorkspaceMigration(message => emit('flash', message))
 const backupCardEl = ref<HTMLElement | null>(null)
 const backupCancelEl = ref<HTMLButtonElement | null>(null)
 const backupFileEl = ref<HTMLInputElement | null>(null)

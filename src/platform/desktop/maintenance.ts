@@ -1,9 +1,7 @@
-import { nextTick } from 'vue'
 import { tPlatformRuntime } from '../../i18n/platformRuntime'
 import { invokeHost, onHostEvent, offHostEvent } from './hostApi'
-import { flushProfileWrites, hasPendingProfileWrites, hasProfileRecoveryData } from '../web/profileStorage'
+import { flushProfileWrites, hasPendingProfileWrites } from '../web/profileStorage'
 import { maintenanceParticipants, setMaintenancePhase } from '../maintenanceParticipants'
-import { assertMigrationWritable } from '../web/migrationBarrier'
 
 interface Preparation { requestId: string; deadlineAt: number }
 interface Result { requestId: string; state: 'cancelled' | 'blocked'; reason?: string }
@@ -32,14 +30,7 @@ export function installDesktopMaintenance(options: { isBusy: () => boolean; wait
   function guard() {
     if (composing) throw new Error('INPUT_COMPOSING')
     if (options.isBusy()) throw new Error('WINDOW_BUSY')
-    try { assertMigrationWritable() } catch { throw new Error('MIGRATION_BUSY') }
     if (!document.getElementById('app')?.childElementCount) throw new Error('WINDOW_NOT_READY')
-    if (hasProfileRecoveryData()) throw new Error('UNSAVED_RECOVERY')
-    // Feature participants own dirty state. This additional guard keeps an
-    // unfamiliar open editor from being implicitly submitted or discarded.
-    for (const dialog of document.querySelectorAll('dialog[open], [role="dialog"]:not([aria-hidden="true"])')) {
-      if (dialog.getClientRects().length && dialog.querySelector('input:not([disabled]):not([readonly]), textarea:not([disabled]):not([readonly]), [contenteditable="true"]')) throw new Error('OPEN_EDITOR')
-    }
   }
   async function acknowledge(entry: Active, value: Acknowledgement) {
     if (active !== entry || entry.blocked) return
@@ -55,20 +46,14 @@ export function installDesktopMaintenance(options: { isBusy: () => boolean; wait
         (async () => {
           guard()
           await options.waitForSync?.()
-          // Vue's queued watches must schedule their persistence work before the
-          // participants flush. The second turn catches archive/restore watchers.
-          for (let pass = 0; pass < 2; pass++) {
-            await nextTick(); guard()
+          if (active !== entry || entry.blocked) throw new Error('MAINTENANCE_CANCELLED')
+          for (const flush of maintenanceParticipants()) {
             if (active !== entry || entry.blocked) throw new Error('MAINTENANCE_CANCELLED')
-            for (const flush of maintenanceParticipants()) {
-              if (active !== entry || entry.blocked) throw new Error('MAINTENANCE_CANCELLED')
-              await flush()
-            }
+            await flush()
           }
-          await nextTick(); await flushProfileWrites(); guard()
+          await flushProfileWrites()
+          guard()
           if (hasPendingProfileWrites()) throw new Error('PERSISTENCE_PENDING')
-          const beforeUnload = new Event('beforeunload', { cancelable: true })
-          if (!window.dispatchEvent(beforeUnload)) throw new Error('UNSAVED_EDITOR')
           if (active !== entry || entry.blocked) throw new Error('MAINTENANCE_CANCELLED')
           setMaintenancePhase('sealed')
         })(),

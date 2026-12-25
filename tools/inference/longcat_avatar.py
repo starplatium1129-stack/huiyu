@@ -275,6 +275,6 @@ def generate(job, data, spec, control):
         lease.close()
     control.stage("saving")
     encoder = media.video(frames, job["outputPath"], data, control, WorkerError, soundtrack, 48000, device_backend="cuda")
-    return dict(adapter=data["modelId"], validation="待主力机验证", modelSha256=identity, memoryPolicy=policy,
+    return dict(adapter=data["modelId"], modelSha256=identity, memoryPolicy=policy,
                 weightReuse=False, videoAcceleration=dict(device="cuda", requested=data["videoAttention"],
                 selected="flash2", calls=calls, encoder=encoder))

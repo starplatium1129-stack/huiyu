@@ -25,7 +25,7 @@ const messages = {
   last: "尾帧",
   updateFailed: "镜头更新失败",
   loadFailed: "镜头读取失败",
-  wait: "正在更新镜头，请等待回执后再继续。",
+  wait: "正在更新镜头，请稍候。",
   enterName: "请先填写镜头名称",
   saved: "已保存镜头。",
   previousSaved: "已保存先前修改，当前修改尚未保存。",

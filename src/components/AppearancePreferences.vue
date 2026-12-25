@@ -6,10 +6,6 @@
           <h2 id="appearance-title">{{ shellText(section === 'keyboard' ? 'shortcuts' : 'appearance') }}</h2>
           <template v-if="section === 'appearance'">
             <p class="appearance-save-note" role="status">{{ t(saveNotes[saveState]) }}</p>
-            <div v-if="saveState === 'failed' || saveState === 'unconfirmed'" class="tw:flex tw:flex-wrap tw:gap-s-2 tw:mt-s-2">
-              <button type="button" class="btn btn-ghost btn-sm" @click="resolveSave('retry')">{{ t('retrySave') }}</button>
-              <button v-if="saveState === 'failed'" type="button" class="btn btn-ghost btn-sm" @click="resolveSave('discard')">{{ t('discard') }}</button>
-            </div>
           </template>
         </div>
         <button class="btn btn-quiet btn-icon appearance-close" type="button" :aria-label="shellText('close')" autofocus @click="close()"><ArchiveIcon name="close" /></button>
@@ -46,7 +42,7 @@ const request = shallowRef<AppearanceRequest>()
 const section = computed(() => request.value?.section ?? 'appearance')
 const failed = ref(false), retried = ref(false)
 const saveState = appearanceWriter.state
-const saveNotes = { idle: 'saveIdle', saving: 'saving', saved: 'saved', failed: 'saveFailed', unconfirmed: 'saveUnconfirmed' } as const
+const saveNotes = { idle: 'saveIdle', saving: 'saving', saved: 'saved', failed: 'saveFailed' } as const
 const dialog = ref<HTMLDialogElement | null>(null), content = ref<HTMLElement | null>(null)
 const route = useRoute()
 let opening = 0
@@ -81,13 +77,6 @@ async function loadPanel() {
     if (!disposed) panel.value = loaded.default
   } catch { if (!disposed) failed.value = true }
   finally { panelDownload = null }
-}
-async function resolveSave(action: 'retry' | 'discard') {
-  appearanceWriter[action]()
-  await nextTick()
-  // Retry and discard can remove the focused recovery controls.
-  if (dialog.value?.open && document.activeElement === document.body)
-    dialog.value.querySelector<HTMLButtonElement>('.appearance-close')?.focus({ preventScroll: true })
 }
 function retry() {
   if (disposed || !request.value || !failed.value || panelDownload) return

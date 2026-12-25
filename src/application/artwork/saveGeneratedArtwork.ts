@@ -1,31 +1,27 @@
 import { kreaStyleSnapshot } from '@/utils/kreaStyleSelection'
-import { tAppArtwork } from '@/i18n/appArtwork'
-import { PendingMediaUploadError } from './mediaUpload.ts'
-import {
-  ArtworkSaveSupersededError, type ArtworkCommitIdentity, type ArtworkSaveSnapshot,
-  type GeneratedArtworkInput, type LegacyArtworkDefaults, type SaveGeneratedArtworkDependencies,
-  type SaveGeneratedArtworkResult,
+import type {
+  ArtworkSaveSnapshot,
+  GeneratedArtworkInput,
+  LegacyArtworkDefaults,
+  SaveGeneratedArtworkDependencies,
+  SaveGeneratedArtworkResult,
 } from './artworkSaveInput'
 import { parseOutfitOverride } from '@/utils/wardrobeFilter'
 import { readStoryOrigin } from '@/utils/artworkNavigation'
 import { DIRECTOR_CONTROL_KEYS, normalizeDirectorSources } from '@/utils/promptPrimitives'
 import type { HistoryEntry } from '@/types/prompt'
 
-interface SaveState {
-  phase: 'fresh' | 'prepared' | 'unknown' | 'saved'
-  everAdmitted: boolean
-  imageId: string
-  operationId: string
-  pending?: ArtworkCommitIdentity
-  saved?: HistoryEntry
-  flight?: Promise<SaveGeneratedArtworkResult>
-}
-const states = new WeakMap<ArtworkSaveSnapshot, SaveState>()
 const detached = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T
 
-function assembleRecord(entry: GeneratedArtworkInput, defaults: LegacyArtworkDefaults,
-  imageId: string, measured: { width: number | null; height: number | null }, now: number, id: number,
-  normalizeStyles: (value: unknown) => string[]): HistoryEntry {
+function assembleRecord(
+  entry: GeneratedArtworkInput,
+  defaults: LegacyArtworkDefaults,
+  imageId: string,
+  measured: { width: number | null; height: number | null },
+  now: number,
+  id: number,
+  normalizeStyles: (value: unknown) => string[],
+): HistoryEntry {
   const currentSubject = defaults.subject
   const isPopular = currentSubject.kind === 'popular'
   const recordedLora = Boolean(entry.lora || entry.loraId || entry.loras?.length)
@@ -77,103 +73,39 @@ function assembleRecord(entry: GeneratedArtworkInput, defaults: LegacyArtworkDef
   }
 }
 
-/** The caller already owns a detached snapshot. Load this implementation only when saving. */
-export function saveArtworkSnapshot(snapshot: ArtworkSaveSnapshot, deps: SaveGeneratedArtworkDependencies): Promise<SaveGeneratedArtworkResult> {
+/** Direct single-pass artwork persistence: store image -> append record -> clean up image on failure. */
+export function saveArtworkSnapshot(
+  snapshot: ArtworkSaveSnapshot,
+  deps: SaveGeneratedArtworkDependencies,
+): Promise<SaveGeneratedArtworkResult> {
   const { entry, defaults } = snapshot
-  let state = states.get(snapshot)
-  if (!state) {
-    const pending = entry.pendingCommit ? detached(entry.pendingCommit) : undefined
-    const operationId = pending?.operationId ?? (typeof crypto !== 'undefined' && 'randomUUID' in crypto
-      ? crypto.randomUUID()
-      : `artwork-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`)
-    state = { phase: pending ? 'unknown' : 'fresh', everAdmitted: Boolean(pending), imageId: pending?.entry.image_id ?? '', operationId, pending }
-    states.set(snapshot, state)
-  }
-  if (state.flight) return state.flight
-  const owned = state
-  const failure = (error: unknown, status: 'commit-unknown' | 'identity-pending'): SaveGeneratedArtworkResult =>
-    ({ ok: false, error, operationId: owned.operationId, cleanup: { status, imageId: owned.imageId } })
-  const success = (): SaveGeneratedArtworkResult => ({ ok: true, entry: detached(owned.saved!) })
-  const reconcile = async (): Promise<SaveGeneratedArtworkResult | null> => {
-    const pending = owned.pending!
-    let saved
-    try { saved = await deps.readArtwork(pending.entry.id) }
-    catch (error) { return failure(error, 'commit-unknown') }
-    if (saved) {
-      if (String(saved.id).trim() !== String(pending.entry.id).trim() || saved.image_id !== owned.imageId)
-        return failure(new Error(tAppArtwork('saveIdMismatch')), 'commit-unknown')
-      owned.saved = pending.entry; owned.phase = 'saved'
-      return success()
-    }
-    owned.phase = 'prepared'
-    return null
-  }
-  const work = deps.withStaging(async () => {
-    if (owned.phase === 'saved') return success()
-    if (owned.phase === 'unknown') {
-      const result = await reconcile()
-      if (result) return result
-    }
+  return deps.withStaging(async () => {
+    let imageId = ''
+    let operationId = ''
     try {
-      if (!owned.pending) {
-        // A previous pre-assembly cleanup failure cannot create another alias.
-        if (owned.imageId) { await deps.deleteImage(owned.imageId); owned.imageId = '' }
-        owned.imageId = await deps.putImage(entry.blob)
-        void deps.cacheThumbnail(owned.imageId, entry.blob).catch(() => {})
-        const measured = await deps.measureBlob(entry.blob), now = deps.now(), id = deps.nextId(now)
-        const assembled = assembleRecord(entry, defaults, owned.imageId, measured, now, id, deps.normalizeArtistStyleIds)
-        // Desktop append derives exactly this operation ID from the record ID.
-        owned.operationId = `artwork:${String(id)}`
-        owned.pending = { operationId: owned.operationId, entry: assembled }; owned.phase = 'prepared'
-      }
-      // Preserve the same record/alias across marker retries. A previous append
-      // can still be running even when reconciliation currently finds no row.
+      imageId = await deps.putImage(entry.blob)
+      void deps.cacheThumbnail(imageId, entry.blob).catch(() => {})
+      const measured = await deps.measureBlob(entry.blob)
+      const now = deps.now()
+      const id = deps.nextId(now)
+      const assembled = assembleRecord(entry, defaults, imageId, measured, now, id, deps.normalizeArtistStyleIds)
+      operationId = `artwork:${String(id)}`
       if (entry.beforeAppend) {
-        try { await entry.beforeAppend(detached(owned.pending)) }
-        catch (error) {
-          if (error instanceof ArtworkSaveSupersededError && error.releaseImage && !owned.everAdmitted) {
-            const imageId = owned.imageId
-            try {
-              await deps.deleteImage(imageId); owned.imageId = ''; owned.pending = undefined; owned.phase = 'fresh'
-              return { ok: false, error, operationId: owned.operationId, cleanup: { status: 'completed', imageId } }
-            } catch (cleanupError) {
-              return { ok: false, error, operationId: owned.operationId, cleanup: { status: 'failed', imageId, error: cleanupError } }
-            }
-          }
-          return failure(error, owned.everAdmitted ? 'commit-unknown' : 'identity-pending')
-        }
+        await entry.beforeAppend({ operationId, entry: detached(assembled) })
       }
-      owned.phase = 'unknown'
-      owned.everAdmitted = true
-      await deps.appendArtwork(detached(owned.pending.entry))
-      owned.saved = owned.pending.entry; owned.phase = 'saved'
-      return success()
+      await deps.appendArtwork(detached(assembled))
+      return { ok: true, entry: detached(assembled) }
     } catch (error) {
-      if (owned.pending) {
-        const result = await reconcile()
-        if (result) return result
-        // Absence at this read does not prove an admitted worker has stopped.
-        // Retry must reconcile again and retain the same append identity.
-        owned.phase = 'unknown'
-        return failure(error, 'commit-unknown')
+      if (!imageId) {
+        return { ok: false, error, operationId, cleanup: { status: 'not-needed' as const } }
       }
-      // Preserve existing owned-image compensation, but return its outcome with
-      // an operation ID so cleanup failure is diagnosable and can be retried.
-      if (!owned.imageId && error instanceof PendingMediaUploadError) {
-        return { ok: false, error, operationId: error.pending.operationId,
-          cleanup: { status: 'upload-pending' as const, imageId: error.pending.imageId, upload: error.pending } }
-      }
-      if (!owned.imageId) return { ok: false, error, operationId: owned.operationId, cleanup: { status: 'not-needed' as const } }
       try {
-        const imageId = owned.imageId
-        await deps.deleteImage(imageId); owned.imageId = ''
-        return { ok: false, error, operationId: owned.operationId, cleanup: { status: 'completed' as const, imageId } }
+        await deps.deleteImage(imageId)
+        return { ok: false, error, operationId, cleanup: { status: 'completed' as const, imageId } }
       } catch (cleanupError) {
-        console.warn('[artwork] owned image cleanup pending', { operationId: owned.operationId, imageId: owned.imageId })
-        return { ok: false, error, operationId: owned.operationId, cleanup: { status: 'failed' as const, imageId: owned.imageId, error: cleanupError } }
+        console.warn('[artwork] owned image cleanup failed', { operationId, imageId })
+        return { ok: false, error, operationId, cleanup: { status: 'failed' as const, imageId, error: cleanupError } }
       }
     }
   })
-  owned.flight = work.finally(() => { owned.flight = undefined })
-  return owned.flight
 }

@@ -26,10 +26,10 @@ export default {
   modelError: "Could not save the ChatGPT model.",
   resumed: "ChatGPT chat sending resumed.",
   resumeError: "Could not resume sending. Try again later.",
-  signedOut: "Signed out of this ChatGPT session. The account record was kept for easy sign-in next time.",
-  revokeUnconfirmed: "Local credentials cleared. Remote revocation was not confirmed; disconnect this app in ChatGPT settings.",
+  signedOut: "Signed out of ChatGPT.",
+  revokeUnconfirmed: "Signed out locally. Disconnect this app in ChatGPT settings if needed.",
   signOutError: "Could not sign out of ChatGPT.",
   removed: "ChatGPT account record removed.",
-  removeUnconfirmed: "Local account record removed. Remote revocation was not confirmed; you can disconnect in ChatGPT settings.",
+  removeUnconfirmed: "Account removed locally. Disconnect this app in ChatGPT settings if needed.",
   removeError: "Could not remove ChatGPT account.",
 } satisfies Readonly<Record<ChatRoomAuthMessageKey, string>>

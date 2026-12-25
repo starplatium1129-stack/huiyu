@@ -81,15 +81,17 @@ fn main() {
     if rustls::crypto::CryptoProvider::get_default().is_none() {
         let _ = rustls::crypto::ring::default_provider().install_default();
     }
-    let mut context = tauri::generate_context!();
-    let maintenance_namespace = maintenance::namespace().unwrap_or_else(|error| { eprintln!("{error}"); std::process::exit(2); });
-    let maintenance_single_instance = ui_entry::isolated_profile().is_none() || maintenance_namespace.is_some();
-    if let Some(namespace) = maintenance_namespace { context.config_mut().identifier = namespace; }
+    let context = tauri::generate_context!();
+    let single_instance = ui_entry::isolated_profile().is_none();
     let app = tauri::Builder::default()
-        .plugin(if !maintenance_single_instance {
+        .plugin(if !single_instance {
             tauri::plugin::Builder::new("isolated-instance").build()
         } else { tauri_plugin_single_instance::init(|app, argv, _cwd| {
-            if maintenance::handle(app, &argv) || maintenance::active(app) { return; }
+            if argv.iter().any(|arg| arg == "--quit") {
+                maintenance::request_atelier_quit(app);
+                return;
+            }
+            if maintenance::active(app) { return; }
             let Some(state) = app.try_state::<AppState>() else { return; };
             if state.quitting.load(Ordering::Acquire) { return; }
             if argv.iter().any(|arg| arg == "--resource-assistant") { resource_assistant::open_in_background(app); return; }
@@ -118,7 +120,6 @@ fn main() {
         .invoke_handler({
             let handler: fn(tauri::ipc::Invoke) -> bool = tauri::generate_handler![
             bridge::desktop_bootstrap,
-            maintenance::desktop_maintenance_ack,
             resource_assistant::open_resource_assistant,
             resource_assistant::resource_assistant_status,
             resource_assistant::resource_assistant_sync,
@@ -224,11 +225,11 @@ fn main() {
             }
         })
         .setup(|app| {
-            // No existing single-instance host consumed this request. Do not
-            // launch a gateway, open user data, or create windows as a fallback.
-            if maintenance::is_client() { std::process::exit(3); }
+            // No existing single-instance host consumed `--quit`. Exit cleanly
+            // without launching a gateway or creating windows.
+            if std::env::args().any(|arg| arg == "--quit") { std::process::exit(0); }
             let paths = paths::resolve_paths(app.handle());
-            let host = maintenance::MaintenanceHost::new(paths.config_root.clone(), app.config().identifier.clone(), ui_entry::isolated_profile().is_none()).map_err(std::io::Error::other)?;
+            let host = maintenance::MaintenanceHost::new(paths.config_root.clone()).map_err(std::io::Error::other)?;
             let state = AppState::new(paths);
             app.manage(state);
             app.manage(webview_shm::WebViewShmRegistry::default());

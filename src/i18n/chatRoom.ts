@@ -91,7 +91,7 @@ const roomMessages = {
   subscriptionUsage: ['使用 ChatGPT 订阅额度 · {model}', 'Uses ChatGPT subscription · {model}', 'ChatGPT サブスクリプションを使用 · {model}'],
   manageUsageNewWindow: ['前往 ChatGPT 用量设置管理额度，在新窗口打开', 'Manage ChatGPT usage in a new window', 'ChatGPT の利用状況を新しいウィンドウで開く'],
   manageUsage: ['管理用量', 'Manage usage', '利用状況を確認'],
-  writeBlocked: ['聊天数据暂时不可写入，请升级或恢复兼容数据。', 'Chat history is read-only for now. Update the app or restore compatible data.', '現在、チャット履歴に書き込めません。アプリを更新するか、互換性のあるデータを復元してください。'],
+  writeBlocked: ['聊天数据暂时不可写入，请升级或恢复兼容数据。', 'Chat history cannot be updated right now. Update the app or restore compatible data.', '現在、チャット履歴に書き込めません。アプリを更新するか、互換性のあるデータを復元してください。'],
   resumeSending: ['恢复发送', 'Resume sending', '送信を再開'],
   openChatGptSettings: ['前往 ChatGPT 设置', 'Open ChatGPT settings', 'ChatGPT の設定を開く'],
   voiceOff: ['已关闭', 'Off', 'オフ'],
@@ -117,7 +117,7 @@ export const chatRoomText = createTranslator(roomMessages)
 // interpreting server errors, character text, model names or user history.
 const fixedStatuses = {
   '正在确认清空…': ['Confirming reset…', '会話の初期化を確認中…'],
-  '重试确认清空': ['Retry reset confirmation', '初期化を再確認'],
+  '重试确认清空': ['Retry reset', '初期化をやり直す'],
   新对话: ['New conversation', '新しい会話'],
   '检查语音…': ['Checking voice…', '音声を確認中…'],
   文字聊天: ['Text chat', 'テキストチャット'],
@@ -143,7 +143,7 @@ const fixedStatuses = {
   本地聊天模型已连接: ['Local chat model connected', 'ローカルのチャットモデルに接続済み'],
   聊天模型未连接: ['Chat model not connected', 'チャットモデル未接続'],
   本地千问尚未启动: ['Local Qwen is not running', 'ローカル Qwen は起動していません'],
-  本地千问状态未知: ['Local Qwen status unknown', 'ローカル Qwen の状態を確認できません'],
+  本地千问状态未知: ['Local Qwen status unknown', 'ローカル Qwen の状態が不明です'],
   '正在检查本地千问…': ['Checking local Qwen…', 'ローカル Qwen を確認中…'],
   '启动中…': ['Starting…', '起動中…'],
   松开结束: ['Release to finish', '離すと終了'],

@@ -22,9 +22,9 @@
               <div class="batch-seg studio-segments studio-segments--compact" role="group" :aria-label="t('pickMode')">
                 <AnimatedSelection />
                 <button type="button" :aria-pressed="batchMode === 'scene'"
-                  @click="batchMode = 'scene'">{{ t('byScene') }}</button>
+                  @click="batchMode = 'scene'"><ArchiveIcon name="scene" />{{ t('byScene') }}</button>
                 <button type="button" :aria-pressed="batchMode === 'character'"
-                  @click="batchMode = 'character'">{{ t('byCharacter') }}</button>
+                  @click="batchMode = 'character'"><ArchiveIcon name="character" />{{ t('byCharacter') }}</button>
               </div>
             </div>
             <div class="batch-field">
@@ -215,16 +215,16 @@
               <span class="batch-hint">{{ progress.unresolved ? t('verifyBeforeContinuing') : progress.remaining ? t('resumeSettings') : resultHint }}</span>
               <div class="batch-foot-actions">
                 <button v-if="progress.remaining || progress.unresolved" class="btn btn-primary" type="button" :disabled="batchDraw.resetting.value" @click="batchDraw.resume">
-                  <ArchiveIcon name="spark" /> {{ batchDraw.remoteUnverified.value ? t('recheck') : batchDraw.engine.value === 'sd' ? t('verifyTasks') : progress.unresolved ? t('verifyResume') : t('resumeCount', { remaining: progress.remaining }) }}
+                  <ArchiveIcon name="spark" /> {{ batchDraw.remoteUnverified.value ? t('recheck') : progress.unresolved ? t('verifyResume') : t('resumeCount', { remaining: progress.remaining }) }}
                 </button>
-                <RouterLink v-if="comparisonIds.length >= 2" class="btn btn-primary" :to="`/gallery?compare=${comparisonIds.join(',')}`" @click="emit('close')">{{ progress.succeeded > 4 ? t('compareFour') : t('compareOptions') }}</RouterLink>
-                <button v-if="batchDraw.engine.value !== 'sd' && retryableCount && !progress.unresolved" class="btn btn-ghost" type="button" :disabled="batchDraw.resetting.value" @click="onRetryFailed">
+                <RouterLink v-if="comparisonIds.length >= 2" :class="['btn', !(progress.remaining || progress.unresolved) ? 'btn-primary' : 'btn-ghost']" :to="`/gallery?compare=${comparisonIds.join(',')}`" @click="emit('close')">{{ progress.succeeded > 4 ? t('compareFour') : t('compareOptions') }}</RouterLink>
+                <button v-if="retryableCount && !progress.unresolved" class="btn btn-ghost" type="button" :disabled="batchDraw.resetting.value" @click="onRetryFailed">
                   <ArchiveIcon name="spark" /> {{ progress.cancelled ? t('retryCount', { retryableCount }) : t('retryFailed', { retryableCount }) }}
                 </button>
                 <StudioTooltip anchor :content="progress.unresolved ? t('checkBeforeNew') : undefined">
                   <button class="btn btn-ghost" type="button" :disabled="Boolean(progress.unresolved) || batchDraw.resetting.value" @click="resetToConfig">{{ batchDraw.resetting.value ? t('clearing') : t('newBatch') }}</button>
                 </StudioTooltip>
-                <button class="btn btn-primary" type="button" @click="emit('close')">{{ t('completed') }}</button>
+                <button :class="['btn', !(progress.remaining || progress.unresolved) && comparisonIds.length < 2 ? 'btn-primary' : 'btn-ghost']" type="button" @click="emit('close')">{{ t('completed') }}</button>
               </div>
             </template>
           </footer>

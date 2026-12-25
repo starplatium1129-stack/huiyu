@@ -384,7 +384,6 @@ pub(super) fn normalize(mut input: Value, pack: Option<&PackedH3>) -> Result<Val
     input["family"] = spec["family"].clone();
     input["mediaKind"] = json!("video");
     input["nativeAdapterVersion"] = json!(1);
-    input["validation"] = json!("待主力机验证");
     // Zero means unknown to existing clients; never reuse Comfy timing estimates.
     input["estimatedSeconds"] = json!(0);
     input["sampler"] = if wants_dwd { json!("pi-flow-v2") } else { spec["sampler"].clone() };
@@ -525,7 +524,7 @@ pub(super) async fn status(backend: &generation::Service) -> Result<Value> {
     }).or_else(|| models.iter().find(|model| model["id"] == "wan2.2-ti2v-5b"))
       .ok_or_else(|| error(503, "NATIVE_STATUS_UNAVAILABLE", "缺少原生视频模型清单"))?;
     Ok(
-        json!({"engine":"native","provider":"native","readiness":"files-only","validation":"待主力机验证",
+        json!({"engine":"native","provider":"native","readiness":"files-only",
         "online":models.iter().any(|m| m["available"]==true),"models":models,"pending":backend.pending(),"maxPending":generation::native::MAX_PENDING,
         "defaults":{"modelId":default["id"],"aspectRatio":"landscape","duration":default["durations"][0],"camera":"still","motion":"subtle","quality":"standard","steps":default["defaults"]["steps"]},
         "qualities":qualities,"t8":{"available":false,"reason":"原生适配未接入 H3 T8"}}),

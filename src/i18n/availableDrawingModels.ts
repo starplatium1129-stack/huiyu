@@ -10,7 +10,7 @@ const messages = {
   manage: "管理模型",
   openStudio: "去画室",
   choose: "选择绘图模型",
-  native: "零 Python",
+  native: "本地原生",
   retryLists: "只重试未读取的清单",
   localProvider: "本机绘图引擎",
   remoteProvider: "远端绘遇",

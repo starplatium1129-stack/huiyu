@@ -115,7 +115,7 @@ export function useCompanionWorkspace() {
     });
     // ── 剪贴板浮卡 / 本地导入 / 看屏检视（已下沉 useCompanionClipboardImport）──
     // 剪贴板订阅、拖拽监听与浮卡 20s 计时器生命周期由 composable 自持。
-    const { importInputRef, importRecovery, openImportPicker, clipboardCard, capturingScreen, cancelCapture, onImportInputChange, dismissClipboardCard, acceptClipboardCard, onCaptureAndInspectScreen, inspectClipboardImage } = useCompanionClipboardImport({
+    const { importInputRef, openImportPicker, clipboardCard, capturingScreen, cancelCapture, onImportInputChange, dismissClipboardCard, acceptClipboardCard, onCaptureAndInspectScreen, inspectClipboardImage } = useCompanionClipboardImport({
         activeChar,
         desktopBridge,
         listenClipboard: !desktopBridge,
@@ -454,7 +454,7 @@ chatListRef,
 characterStageRef,
         activeChar, desktopBridge, onBatteryPower, presence, presentationSuspended,
         currentCharacter, affectionScore, affectionInfo, switchCharacter, settingsOpen,
-        autoVoice, onAutoVoiceChange, behaviorEnabled, dnd, toggleDnd, importInputRef, importRecovery, openImportPicker,
+        autoVoice, onAutoVoiceChange, behaviorEnabled, dnd, toggleDnd, importInputRef, openImportPicker,
         onImportInputChange, alwaysOnTop, togglePin,
         workspaceExists, workspaceRestartRequired, workspaceTooltip, workspaceOpen, volume, onVolumeChange,
         isSpeaking, chatStatusText, statusKind, companionAutoLoad, desktopWindowBounds, desktopStageActive, desktopInitialized, storage,

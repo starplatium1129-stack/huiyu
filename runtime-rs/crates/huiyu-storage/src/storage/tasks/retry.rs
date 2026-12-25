@@ -21,7 +21,7 @@ pub(super) fn source(
     {
         return Err(conflict(
             "TASK_RETRY_UNSAFE",
-            "原任务已变化或已有重试记录，请重新核对",
+            "原任务已变化或已有重试记录，请刷新后查看",
         ));
     }
     Ok(source)

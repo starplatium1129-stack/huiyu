@@ -8,7 +8,6 @@
           <CompanionCharacterPicker :model-value="activeChar" @update:model-value="switchCharacter" />
         </div>
         <div class="companion-dialogue-controls">
-          <CompanionImportRecoveryDialog :recovery="attachments.importRecovery" :character-id="activeChar" compact />
           <StudioTooltip :content="historyOpen ? companionDialogueText('backRecent') : companionDialogueText('reviewDialogue')">
             <button type="button" :aria-label="historyOpen ? companionDialogueText('backRecent') : companionDialogueText('reviewDialogue')"
               :aria-expanded="historyOpen" aria-controls="companion-dialogue-history"
@@ -157,7 +156,6 @@ import ConversationComposer from '@/components/ConversationComposer.vue'
 import ChatReplyVariants from '@/components/ChatReplyVariants.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import CompanionCharacterPicker from '@/components/CompanionCharacterPicker.vue'
-import CompanionImportRecoveryDialog from '@/components/CompanionImportRecoveryDialog.vue'
 import { chatMessageBubbles, submitChatOnEnter } from '@/composables/chat/chatWindowHelpers'
 import { suppressAccidentalStop } from '@/utils/drawingFeedback'
 import { useCompanionChatWindow, useInlinePanelFocus } from '@/composables/chat/useCompanionChatWindow'

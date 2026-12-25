@@ -1,5 +1,5 @@
 import { hostApi, waitForStartupListeners } from './hostApi'
-import { desktopRuntimeIdentity, getDesktopRuntime, onDesktopRuntime } from './runtime'
+import { getDesktopRuntime } from './runtime'
 import type { ProfileDomain } from '../../../types/profile'
 import { createProfileInvalidationReceiver, makeProfileInvalidation, type ProfileAuthority, type ProfileInvalidation } from './profileInvalidation'
 
@@ -29,7 +29,7 @@ export async function onProfileChange(refresh: (domains?: ProfileDomain[]) => vo
   try { if (typeof BroadcastChannel === 'function') local = new BroadcastChannel(EVENT) } catch { /* Use the host bridge. */ }
   channel = local
   let disposed = false
-  let unlisten: (() => void) | undefined, stopTracking: (() => void) | undefined
+  let unlisten: (() => void) | undefined
   if (local) local.onmessage = event => { if (!disposed) receive(event.data) }
   const registration = (async () => {
     try {
@@ -41,20 +41,12 @@ export async function onProfileChange(refresh: (domains?: ProfileDomain[]) => vo
     } catch (error) { if (!local) console.warn('资料更新通知不可用', error) }
   })()
   if (!await waitForStartupListeners(registration)) {
-    // Catch up once if an invalidation could have been missed, but never
-    // transfer that refresh to another workspace or a replacement window.
-    let firstIdentity: string | undefined
-    stopTracking = onDesktopRuntime(() => {
-      if (!firstIdentity && authority()) firstIdentity = desktopRuntimeIdentity()
-    })
     void registration.then(() => {
-      stopTracking?.()
-      if (!disposed && unlisten && authority() && firstIdentity === desktopRuntimeIdentity()) refresh()
+      if (!disposed && unlisten && authority()) refresh()
     })
   }
   return () => {
     disposed = true
-    stopTracking?.()
     if (channel === local) channel = undefined
     local?.close()
     unlisten?.()

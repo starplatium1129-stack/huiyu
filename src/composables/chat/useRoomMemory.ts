@@ -11,7 +11,6 @@ import {
   editChatFact, changeStoredChatMemory, loadChatMemoryState, recallChatFacts, rememberChatFact,
   removeChatFact, type ChatMemoryCharacter, type ChatMemoryState, packChatMemoryContext,
 } from '@/utils/chatMemory'
-import { chatResetRevision } from '@/storage/chatMaintenance'
 import { loadChatUserProfile, saveChatUserProfile, type ChatUserProfile } from '@/storage/chatPreferences'
 import { CHAT_MEMORY_KEY, CHAT_USER_PROFILE_KEY, CHAT_TURN_KEY, CHAT_RESET_KEY } from '@/utils/storageKeys'
 import type { ChatMessage, useChatStorage } from '@/composables/chat/useChatStorage'
@@ -229,14 +228,9 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
 
   const userProfile = ref(loadChatUserProfile())
   const chatMemory = ref(loadChatMemoryState())
-  let confirmedMemory = chatMemory.value
-  let memoryRevision = 0, confirmedMemoryRevision = 0
-  let memoryWriteUnconfirmed = false
 
   function reloadMemory() {
-    confirmedMemoryRevision = ++memoryRevision
-    confirmedMemory = chatMemory.value = loadChatMemoryState()
-    memoryWriteUnconfirmed = false
+    chatMemory.value = loadChatMemoryState()
   }
 
   function memoryCharacter(value = activeChar.value): ChatMemoryCharacter {
@@ -267,18 +261,14 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
 
   async function updateUserProfile(profile: ChatUserProfile): Promise<boolean> {
     if (!storage.canWrite()) { userProfile.value = loadChatUserProfile(); return false }
-    const reset = chatResetRevision()
     try {
       saveChatUserProfile(profile)
       await chatProfile.flush()
-      // Reset conflicts can resolve the flush after retiring the old write.
-      if (reset !== chatResetRevision()) { resetMemoryState(); return false }
-      userProfile.value = loadChatUserProfile(true)
-      if (!storage.canWrite()) return false
+      userProfile.value = loadChatUserProfile()
       setError(tComposablesChat('userProfileSaved'), 'info', 3000)
       return true
     } catch {
-      if (reset !== chatResetRevision()) { resetMemoryState(); return false }
+      userProfile.value = loadChatUserProfile()
       setError(tComposablesChat('userProfileSaveUnconfirmed'), 'warning')
       return false
     }
@@ -286,37 +276,16 @@ export function useRoomMemory(options: UseRoomMemoryOptions) {
 
   async function changeMemory(change: (state: ChatMemoryState) => boolean, message: string): Promise<boolean> {
     if (!storage.canWrite()) return false
-    const reset = chatResetRevision()
-    let revision = 0
     try {
-      const edited = changeStoredChatMemory(change)
-      if (!edited && !memoryWriteUnconfirmed) return false
-      // A retained outbox write can already look applied to the next edit. Confirm it on retry.
-      const next = edited ?? loadChatMemoryState()
-      revision = ++memoryRevision
+      const next = changeStoredChatMemory(change)
+      if (!next) return false
       chatMemory.value = next
-      // Keep the rollback point for each acknowledged edit, even if a later write fails in the same flush.
-      const confirmation = chatProfile.confirmMemory().then(() => {
-        if (reset !== chatResetRevision() || revision <= confirmedMemoryRevision) return
-        confirmedMemoryRevision = revision
-        confirmedMemory = next
-      })
-      const [receipt] = await Promise.allSettled([confirmation, chatProfile.flush()])
-      if (reset !== chatResetRevision()) { resetMemoryState(); return false }
-      if (receipt.status === 'rejected') throw receipt.reason
-      if (!storage.canWrite()) return false
-      if (revision === memoryRevision) {
-        confirmedMemory = chatMemory.value = loadChatMemoryState()
-        memoryWriteUnconfirmed = false
-        setError(message, 'info', 2500)
-      }
+      await chatProfile.flush()
+      chatMemory.value = loadChatMemoryState()
+      setError(message, 'info', 2500)
       return true
     } catch (error) {
-      if (reset !== chatResetRevision()) { resetMemoryState(); return false }
-      if (revision === memoryRevision) {
-        memoryWriteUnconfirmed = true
-        chatMemory.value = confirmedMemory
-      }
+      chatMemory.value = loadChatMemoryState()
       setError(error instanceof Error ? error.message : tComposablesChat('longTermMemorySaveUnconfirmed'), 'warning')
       return false
     }

@@ -15,7 +15,7 @@ pub(super) fn upscale(value: &Value) -> Option<Value> {
         .filter(|s| s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit()))?;
     let mut result = json!({"operation":"moss-upscale","upscaler":"Remacri","device":value["device"],
         "scale":scale,"upscaleModelSha256":hash,"executionRevision":value["executionRevision"],
-        "weightsCacheHit":value["weightsCacheHit"].as_bool()?,"performanceVerified":false});
+        "weightsCacheHit":value["weightsCacheHit"].as_bool()?});
     for (source, target) in [("sourceWidth", "width"), ("sourceHeight", "height")] {
         let original = value[source]
             .as_u64()
@@ -62,14 +62,11 @@ pub(super) fn acceleration(value: &Value) -> Option<Value> {
             let stop = value["stopPercent"]
                 .as_f64()
                 .filter(|s| (*s - 0.80).abs() < 1e-6 || (*s - 0.90).abs() < 1e-6)?;
-            if value["effective"] != "spectrum"
-                || value["performanceVerified"] != false || value["qualityVerified"] != false
-            {
+            if value["effective"] != "spectrum" {
                 return None;
             }
             let mut out = json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
-                "warmupSteps":warmup,"windowSize":2,"flexWindow":flex,"stopPercent":stop,
-                "performanceVerified":false,"qualityVerified":false});
+                "warmupSteps":warmup,"windowSize":2,"flexWindow":flex,"stopPercent":stop});
             if let Some(fast_cfg) = value.get("fastCfg").and_then(Value::as_bool) {
                 out["fastCfg"] = json!(fast_cfg);
             }
@@ -130,7 +127,7 @@ pub(super) fn acceleration(value: &Value) -> Option<Value> {
     let mut result = json!({"algorithm":value["algorithm"],"requested":true,"effective":effective,
         "actualForwards":actual,"forecastForwards":forecast,"nonfiniteFallbacks":nonfinite,
         "historySize":6,"warmupSteps":6,"tailSteps":3,"windowSize":2,"flexWindow":flex,"maxConsecutiveForecasts":cap,
-        "fallbackReason":reason,"performanceVerified":false,"qualityVerified":false});
+        "fallbackReason":reason});
     // Older v3 workers did not report the payload retired before decoding.
     if let Some(bytes) = value.get("tailHistoryBytesReleased") {
         result["tailHistoryBytesReleased"] =
@@ -221,7 +218,7 @@ pub(super) fn execution(value: &Value) -> Option<Value> {
         return None;
     }
     let mut compile = json!({"requested":requested,"compiledBlockCalls":blocks,"compiledTextCalls":text,
-        "nativeTextKernel":source["nativeTextKernel"].as_bool()?,"performanceVerified":false});
+        "nativeTextKernel":source["nativeTextKernel"].as_bool()?});
     for key in ["ditFallback", "textFallback"] {
         compile[key] = match &source[key] {
             Value::Null => Value::Null,
@@ -243,6 +240,6 @@ pub(super) fn execution(value: &Value) -> Option<Value> {
         "sampler":sampler,"scheduler":scheduler,"textPrecision":precision,"weightPrecision":weights,"quantizedLinearCount":quantized,
         "fusedActivationCalls":value["fusedActivationCalls"].as_u64().filter(|n| *n <= 100_000).unwrap_or(0),
         "fusedRopeCalls":value["fusedRopeCalls"].as_u64().filter(|n| *n <= 100_000).unwrap_or(0),
-        "timings":timings,"contextCache":cache,"compile":compile,"performanceVerified":false}),
+        "timings":timings,"contextCache":cache,"compile":compile}),
     )
 }

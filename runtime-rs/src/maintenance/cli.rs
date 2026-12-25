@@ -8,7 +8,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-const USAGE: &str = "huiyu-runtime maintenance-recovery --root <absolute-path> --runtime-root <absolute-path> [--showcase-root <absolute-path>] [--backup-id <id>] [--out <new-plan.json>]\nhuiyu-runtime maintenance-recovery --root <absolute-path> --runtime-root <absolute-path> [--showcase-root <absolute-path>] --apply-plan <saved-signed-plan.json>\nThe default is read-only preview. --out creates a new file and never overwrites one. Apply requires the saved, signed preview and rechecks the current journal and file identities.";
+const USAGE: &str = "huiyu-runtime maintenance-recovery --root <absolute-path> --runtime-root <absolute-path> [--showcase-root <absolute-path>] [--backup-id <id>] [--out <new-plan.json>]\nhuiyu-runtime maintenance-recovery --root <absolute-path> --runtime-root <absolute-path> [--showcase-root <absolute-path>] --apply-plan <saved-plan.json>\nThe default is read-only preview. --out creates a new file and never overwrites one. Apply requires the saved preview and rechecks the current journal and file identities.";
 const MAX_PLAN: u64 = 32 * 1024 * 1024;
 
 fn usage(message: impl Into<String>) -> Error {

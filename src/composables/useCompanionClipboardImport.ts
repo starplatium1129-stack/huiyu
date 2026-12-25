@@ -1,90 +1,14 @@
-import { confirmAction } from './useConfirm'
 import type { CompanionScreenTarget } from '@/types/companion'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { maintenanceFrozen, registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
-import { onMounted, onUnmounted, ref, watch, type Ref, onDeactivated, shallowRef } from 'vue'
+import { onMounted, onUnmounted, ref, watch, type Ref, onDeactivated } from 'vue'
 import type { CompanionDesktopBridge } from '@/types/desktop'
-import type { ImportSourceFile, localImageImportStatus as LocalImageImportStatusFn } from '@/utils/desktopImport'
+import type { ImportSourceFile } from '@/utils/desktopImport'
 import { imageMediaSession } from '../platform/imageMediaSession'
 import { onDesktopRuntime } from '../platform/desktop/runtime'
 import { tComposablesCompanion } from '@/i18n/composablesCompanion'
 
-type LocalImageImportStatus = ReturnType<typeof LocalImageImportStatusFn>
-const EMPTY_IMPORT_STATUS: LocalImageImportStatus = { items: [], error: '', busy: false }
 const loadDesktopImport = () => import('@/utils/desktopImport')
-
-function useLocalImageImportRecovery(onSaved: () => void) {
-  const status = shallowRef<LocalImageImportStatus>(EMPTY_IMPORT_STATUS)
-  const input = ref<HTMLInputElement>()
-  const workingId = ref('')
-  const feedback = ref('')
-  let alive = true
-  let action: AbortController | undefined
-  let selection: { id: string; invalid: boolean; stop(): void } | undefined
-  let stopWatcher: (() => void) | undefined
-  let readStatus: (() => LocalImageImportStatus) | undefined
-  const refresh = () => { if (readStatus) status.value = readStatus() }
-  const bindInput = (value: HTMLInputElement | undefined) => { input.value = value }
-  onMounted(() => {
-    void loadDesktopImport().then(({ localImageImportStatus, watchLocalImageImports }) => {
-      if (!alive) return
-      readStatus = localImageImportStatus
-      status.value = localImageImportStatus()
-      stopWatcher = watchLocalImageImports(refresh)
-    }).catch(() => {})
-  })
-  async function resolve(id: string, kind: 'save' | 'abort', file?: Blob) {
-    if (workingId.value || status.value.busy) return
-    workingId.value = id; feedback.value = ''
-    const controller = new AbortController(), session = imageMediaSession()
-    action = controller
-    const stopRuntime = onDesktopRuntime(() => { if (imageMediaSession() !== session) controller.abort() })
-    try {
-      if (kind === 'abort' && !await confirmAction({ title: tComposablesCompanion('cciDismissTitle'),
-        message: tComposablesCompanion('cciDismissBody'),
-        confirmLabel: tComposablesCompanion('cciDismissConfirm'), signal: controller.signal })) return
-      if (controller.signal.aborted) return
-      const { retryLocalImageImport, endLocalImageImport, localImageImportStatus } = await loadDesktopImport()
-      readStatus = localImageImportStatus
-      if (!alive || controller.signal.aborted) return
-      const outcome = await (kind === 'save' ? retryLocalImageImport(id, file) : endLocalImageImport(id))
-      if (!alive || controller.signal.aborted) return
-      if (outcome === 'saved') { feedback.value = tComposablesCompanion('cciConfirmedNoDup'); onSaved() }
-      else if (outcome === 'superseded') feedback.value = tComposablesCompanion('cciChangedDismissed')
-      else feedback.value = outcome === 'not-live' ? tComposablesCompanion('cciDeletedDismissed') : tComposablesCompanion('cciTerminatedDismissed')
-    } catch (error) {
-      if (alive) feedback.value = error instanceof Error ? error.message : tComposablesCompanion('cciPendingKept')
-    } finally { stopRuntime(); action = undefined; workingId.value = ''; if (alive) refresh() }
-  }
-  const retry = (id: string, file?: Blob) => resolve(id, 'save', file)
-  const end = (id: string) => resolve(id, 'abort')
-  function selectOriginal(id: string) {
-    if (workingId.value || status.value.busy) return
-    selection?.stop()
-    const session = imageMediaSession()
-    const selected = { id, invalid: false, stop: () => {} }
-    selection = selected
-    selected.stop = onDesktopRuntime(() => { if (imageMediaSession() !== session) selected.invalid = true })
-    input.value?.click()
-  }
-  function selectedOriginal() {
-    const selected = selection, file = input.value?.files?.[0]
-    if (input.value) input.value.value = ''
-    selection = undefined; selected?.stop()
-    if (!selected || !file) return
-    if (selected.invalid) { feedback.value = tComposablesCompanion('cciConnectionChangedRetry'); return }
-    void retry(selected.id, file)
-  }
-  function cancelInteraction() {
-    // Close only the UI-owned confirmation/chooser. Accepted saves keep their owner.
-    action?.abort()
-    if (selection) { selection.invalid = true; selection.stop() }
-  }
-  onDeactivated(cancelInteraction)
-  onUnmounted(() => { alive = false; cancelInteraction(); stopWatcher?.() })
-  return { status, bindInput, workingId, feedback, refresh, retry, end, selectOriginal, selectedOriginal, cancelInteraction }
-}
-export type LocalImageImportRecovery = ReturnType<typeof useLocalImageImportRecovery>
 
 interface CompanionClipboardImportDeps {
   activeChar: Ref<string>
@@ -142,10 +66,6 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
   let captureController: AbortController | null = null
   let inspectionController: AbortController | null = null
   let picker: { invalid: boolean; stop(): void } | undefined
-  const importRecovery = useLocalImageImportRecovery(() => {
-    if (!alive) return
-    deps.noteReturnPlain(tComposablesCompanion('cciAlreadyImported'))
-  })
   const active = () => alive && (deps.isActive?.() ?? true)
   function importFeedbackAccess() {
     const session = imageMediaSession()
@@ -205,22 +125,9 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
       const feedback = importFeedbackAccess()
       try {
         const extension = blob.type === 'image/jpeg' ? 'jpg' : blob.type === 'image/webp' ? 'webp' : 'png'
-        let imported = 0
-        const { importLocalImages, retryLocalImageImport } = await loadDesktopImport()
-        if (card.importId) {
-          const outcome = await retryLocalImageImport(card.importId, blob)
-          if (outcome !== 'saved') {
-            if (clipboardCard.value === card) dismissClipboardCard()
-            if (feedback.current()) deps.noteReturnPlain(tComposablesCompanion('cciOriginalEnded'))
-            return
-          }
-          imported = 1
-        }
-        else {
-          const result = await importLocalImages([{ name: tComposablesCompanion('cciClipboardFilename', { timestamp: Date.now(), extension }), size: blob.size, type: blob.type, blob }])
-          imported = result.imported
-          card.importId = result.pending[0]
-        }
+        const { importLocalImages } = await loadDesktopImport()
+        const result = await importLocalImages([{ name: tComposablesCompanion('cciClipboardFilename', { timestamp: Date.now(), extension }), size: blob.size, type: blob.type, blob }])
+        const imported = result.imported
         if (!feedback.current()) return
         if (imported > 0) {
           if (clipboardCard.value === card) dismissClipboardCard()
@@ -392,7 +299,6 @@ export function useCompanionClipboardImport(deps: CompanionClipboardImportDeps) 
 
   return {
     importInputRef,
-    importRecovery,
     openImportPicker,
     clipboardCard,
     capturingScreen,

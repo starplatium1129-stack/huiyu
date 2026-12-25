@@ -1,12 +1,12 @@
 import { createLocaleBook } from './runtime'
 
 const messages = {
-  videoReview: "原视频接收或结果状态尚未确认，请返回工作台核对；不会重新生成。",
+  videoReview: "视频状态暂未同步，请返回工作台刷新。",
   videoFinished: "视频已完成，可返回工作台查看。",
   videoSynced: "已同步视频任务状态。",
-  batchReview: "原分镜接收或结果状态尚未确认，请返回工作台核对；不会重新生成。",
+  batchReview: "分镜状态暂未同步，请返回工作台刷新。",
   batchProgress: "{done} / {total} 镜完成，{failed} 镜失败",
-  partial: "部分任务状态暂时无法查询，请重试；不会自动重新提交任务。",
+  partial: "部分任务状态读取失败，请点击刷新。",
   historyFailed: "任务记录读取失败，请重试。",
   openFailed: "任务中心暂时无法打开，请重试。",
   storeFailed: "任务摘要暂未保存；当前任务继续运行。",

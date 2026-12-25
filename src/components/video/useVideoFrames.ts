@@ -5,7 +5,6 @@ import { useOriginalImage } from '@/composables/useOriginalImage'
 import { imageMediaSession } from '@/platform/imageMediaSession'
 import { onRuntimeChange } from '@/platform/desktop/connection'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import { registerMigrationArtworkSource } from '@/platform/web/migrationBarrier'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
 import {
   uploadVideoImage, importWorkspaceVideoImage,
@@ -45,8 +44,6 @@ export function useVideoFrames(deps: VideoFramesDeps) {
   const uploads = new Set<AbortController>(), uploadingImage = ref(false)
   const hasFirstFrame = computed(() => Boolean(first.id.value || first.blob.value || first.pending.value))
   const hasLastFrame = computed(() => Boolean(last.id.value || last.blob.value || last.pending.value))
-  const releaseMigration = registerMigrationArtworkSource(() => [first, last].some(slot =>
-    Boolean(slot.pending.value || slot.blob.value && !slot.id.value)))
 
   function owned() { return sameTempResultOwner(owner) }
   function available() { return !disposed && active && deps.available() && owned() }
@@ -274,7 +271,6 @@ export function useVideoFrames(deps: VideoFramesDeps) {
   onScopeDispose(() => {
     disposed = true; active = false; stopRuntime(); stopResourceWatch(); stopOperations()
     first.blob.value = null; first.pending.value = null; last.blob.value = null; last.pending.value = null
-    releaseMigration()
   })
   return {
     videoImageUrl: first.preview.url, lastFrameUrl: last.preview.url, uploadingImage, hasFirstFrame, hasLastFrame,

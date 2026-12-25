@@ -2,7 +2,6 @@ import type { ArtworkDerivativeLease } from '../../application/artwork/artworkRe
 import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
 import { IMAGE_RESULT_RETRY_BYTES, readImageResultBody } from '../../api/imageResultBody'
 import { desktopRuntimeFetch, desktopRuntimeIdentity } from './runtime.ts'
-import { assertWorkspaceMediaAuthority, rememberWorkspaceMedia, workspaceMediaAuthority } from './workspaceMediaSource.ts'
 
 // Count keys and strings conservatively as UTF-16, retaining only recent pages.
 const THUMBNAIL_CACHE_LIMIT = 96
@@ -157,7 +156,6 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
       }
     }, signal)
     signal?.throwIfAborted()
-    if (key(id) !== authority) throw new Error(tPlatformRuntime('mediaConnChanged'))
     if (!entry || derivatives.get(identity) !== entry) return null
     const current = entry
     derivatives.delete(identity)
@@ -185,28 +183,24 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
   }
   async function fetchImage(id: string, signal: AbortSignal, refreshDeadline: () => void): Promise<Blob | null> {
     signal.throwIfAborted()
-    const authority = workspaceMediaAuthority()
     const path = `/api/workspace/media/${encodeURIComponent(id)}/content`
     let response: Response | undefined
     const read = async () => {
       signal.throwIfAborted()
-      assertWorkspaceMediaAuthority(authority)
       response = await desktopRuntimeFetch(path, { signal })
       if (!response.ok) throw new Error(tPlatformRuntime('mediaOriginalIncomplete'))
       return response
     }
-    const receipt = (result: Response) => {
+    const headerInfo = (result: Response) => {
       const totalHeader = result.headers.get('X-Workspace-Media-Total-Bytes')
-      const bytes = Number(totalHeader)
-      const mime = result.headers.get('X-Workspace-Media-Mime')
-      const sha256 = result.headers.get('X-Workspace-Media-Sha256')
-      if (!totalHeader || !Number.isSafeInteger(bytes) || bytes < 0 || !mime || !sha256
-        || result.headers.get('X-Workspace-Media-Offset') !== '0') throw new Error(tPlatformRuntime('mediaOriginalInfoIncomplete'))
-      return { alias: id, sha256, bytes, mime }
+      const bytes = totalHeader ? Number(totalHeader) : Number.NaN
+      const mime = result.headers.get('X-Workspace-Media-Mime') || result.headers.get('Content-Type') || ''
+      if (!mime) throw new Error(tPlatformRuntime('mediaOriginalInfoIncomplete'))
+      return { bytes, mime }
     }
     try {
       const initial = await read()
-      const media = receipt(initial)
+      const media = headerInfo(initial)
       if (media.mime.startsWith('video/') && initial.body) {
         // A long original can take longer than the initial read deadline without stalling.
         refreshDeadline()
@@ -221,21 +215,12 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
         : undefined
       const blob = videoBody
         ? await new Response(videoBody, { headers: { 'Content-Type': media.mime } }).blob()
-        : media.mime.startsWith('image/') && media.bytes <= IMAGE_RESULT_RETRY_BYTES
-        ? await readImageResultBody(initial, signal, async () => {
-            const result = await read()
-            const next = receipt(result)
-            if (next.sha256 !== media.sha256 || next.bytes !== media.bytes || next.mime !== media.mime) {
-              throw new Error(tPlatformRuntime('mediaOriginalMismatch'))
-            }
-            return result
-          })
+        : media.mime.startsWith('image/') && Number.isSafeInteger(media.bytes) && media.bytes <= IMAGE_RESULT_RETRY_BYTES
+        ? await readImageResultBody(initial, signal, read)
         : await initial.blob()
       signal.throwIfAborted()
-      if (blob.size !== media.bytes) throw new Error(tPlatformRuntime('mediaOriginalIncomplete'))
-      const original = blob.type === media.mime ? blob : new Blob([blob], { type: media.mime })
-      rememberWorkspaceMedia(original, media, authority)
-      return original
+      if (Number.isSafeInteger(media.bytes) && blob.size !== media.bytes) throw new Error(tPlatformRuntime('mediaOriginalIncomplete'))
+      return blob.type === media.mime ? blob : new Blob([blob], { type: media.mime })
     } catch (error) {
       signal.throwIfAborted()
       if (response?.status === 404) return null
@@ -252,7 +237,6 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
     const identity = key(id)
     const value = await readShared(images, identity, (readSignal, refreshDeadline) => fetchImage(id, readSignal, refreshDeadline), signal)
     signal?.throwIfAborted()
-    if (key(id) !== identity) throw new Error(tPlatformRuntime('mediaConnChanged'))
     return value
   }
   async function getThumbnail(id: string): Promise<string | null> {
@@ -266,7 +250,6 @@ export function createDesktopArtworkMedia(requireAuthority: () => void, readThum
     }
     try {
       const value = await pending
-      if (key(id) !== identity) throw new Error(tPlatformRuntime('mediaConnChanged'))
       // Explicit publication wins over an earlier read; a released read cannot
       // repopulate memory after deleteImage has removed it from the pending map.
       const latest = thumbnails.get(identity)

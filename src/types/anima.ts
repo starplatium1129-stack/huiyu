@@ -63,8 +63,6 @@ export interface AnimaOption {
     readiness: 'profile-files-only' | 'missing' | 'builtin'
     policy?: 'builtin-anima' | 'sd-cpp-easycache'
     validation: 'on-load'
-    performanceVerified: boolean
-    qualityVerified: boolean
   }
   capabilities?: { negative: boolean; lora: boolean; noLora?: boolean; img2img?: boolean; mask?: boolean; automaticMask?: boolean; teaCache?: boolean; hires?: boolean; hiresOnly?: boolean; hiresUpscalers?: string[]; rcas?: boolean; weightSyntax?: boolean; characterIdentity: boolean; experimental: boolean;
     fixedSampling?: boolean; regionalPrompting?: boolean; sketchControl?: boolean; sketchControlStatus?: { available: boolean; reason?: string | null; file?: string; source?: string }; customSize?: AnimaSizeLimits }

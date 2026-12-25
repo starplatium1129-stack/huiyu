@@ -1,7 +1,5 @@
 import { computed, ref } from 'vue'
 import { videoDraftCodec as codec } from '@/storage/videoDraftCodec'
-import type { ProfileWriteReceipt } from '@/platform/web/profileWriteReceipt'
-import { sameTempResultOwner, tempResultOwner, type TempResultOwner } from '@/utils/tempResult'
 import { createVideoDraftStorage, readVideoTaskHistory, removeVideoTaskHistory, clearImageHandoff } from '@/storage/videoDraftStorage'
 import type { VideoCtxPayload, StagedScenarioAct, VideoDraftPayload, ShotsDraftPayload } from '@/types/videoDraft'
 export type { VideoCtxPayload, StagedScenarioAct, VideoDraftPayload, ShotsDraftPayload, VideoReferenceImage, ShotSubmissionRecord, ShotsDraftShot } from '@/types/videoDraft'
@@ -66,24 +64,12 @@ export const useVideoStore = defineStore('videoStudio', () => {
     return true
   }
 
-  let imageConsumption: { ctx: VideoCtxPayload; owner: TempResultOwner; receipt: ProfileWriteReceipt } | undefined
-
-  /** Keep the inbox and original clear receipt until the already-saved draft's handoff is acknowledged. */
+  /** Clear staged single-image handoff once the video editor adopts it. */
   async function consumeImageCtx(expected: VideoCtxPayload): Promise<boolean> {
     if (pendingImageCtx.value !== expected) return false
-    if (imageConsumption?.ctx === expected && !sameTempResultOwner(imageConsumption.owner)) return false
     try {
-      if (imageConsumption?.ctx !== expected) {
-        const owner = tempResultOwner()
-        imageConsumption = { ctx: expected, owner, receipt: clearImageHandoff() }
-      }
-      const consumption = imageConsumption
-      await consumption.receipt.confirm()
-      if (!sameTempResultOwner(consumption.owner)) return false
-      if (imageConsumption === consumption) {
-        imageConsumption = undefined
-        if (pendingImageCtx.value === expected) pendingImageCtx.value = null
-      }
+      await clearImageHandoff()
+      if (pendingImageCtx.value === expected) pendingImageCtx.value = null
       return true
     } catch { return false }
   }

@@ -6,8 +6,8 @@ const messages = {
   requested: "已请求取消",
   cancelling: "正在取消",
   cancel: "取消任务",
-  pending: "等待核对",
-  verifyHint: "尚未确认推理任务已退出。请在任务中心核对原任务，不要重复生成。",
+  pending: "等待更新",
+  verifyHint: "任务可能仍在后台运行，请到任务中心查看最新状态。",
   processing: "正在处理镜头…",
   progress: "{shotTitle}生成进度",
   memoryRetry: "显存不足，已改用 {width} × {height} 重试。",
@@ -39,7 +39,7 @@ const messages = {
   dialogue: "角色对白 · 25 fps · 时长随配音",
   motion: "{value}运动",
   seconds: "{seconds} 秒",
-  verify: "待核对",
+  verify: "待查看",
 } as const
 
 export type ShotHistoryMessageKey = keyof typeof messages

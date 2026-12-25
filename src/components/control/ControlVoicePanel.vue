@@ -170,7 +170,6 @@
           class="voice-field-span"
           :status="setupStatus"
           :blocked="setupLoading || saving || packBusy || !!removingProfileId"
-          :unconfirmed="!!setupError"
           :active="!engineUnconfirmed && currentEngine === IRODORI_ENGINE"
           :reload-status="reloadIrodoriStatus"
           @activate="applyEngine(IRODORI_ENGINE)"
@@ -187,7 +186,6 @@
           :engine="localEngine"
           :workspace="setupStatus.workspacePath"
           :blocked="setupLoading || saving || packBusy || !!removingProfileId || !!repairPanel?.locked"
-          :status-unconfirmed="!!setupError"
           @refresh="!setupLoading && refreshSetup()"
           @started="notice = ''; localError = ''"
           @prepared="refreshSetup"
@@ -200,7 +198,6 @@
           :engine="localEngine === 'gpt-sovits-native' ? 'gpt-sovits-native' : 'voxcpm2'"
           :status="setupStatus"
           :blocked="setupLoading || saving || packBusy || !!removingProfileId"
-          :status-unconfirmed="!!setupError"
           @refresh="!setupLoading && refreshSetup()"
           @started="notice = ''; localError = ''"
           @installed="verifyRunner"
@@ -331,7 +328,6 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioMediaPlayer from '@/components/ui/StudioMediaPlayer.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import type { InferenceSetupOperation } from '@/api/inferenceSetupApi'
-import { readVoiceSetupRecovery } from '@/storage/inferenceSetupRecovery'
 import { useVoiceConfigPanel } from '@/composables/useVoiceConfigPanel'
 
 const VoiceAutoSetupCard = defineAsyncComponent(() => import('./VoiceAutoSetupCard.vue'))
@@ -371,20 +367,15 @@ async function verifyRunner(receipt: InferenceSetupOperation) {
 }
 function refreshVoice() {
   if (refreshBlocked.value) return
-  // An early status read could remove the repair panel before its receipt arrives.
-  if (autoSetupCard.value?.operationUncertain) void autoSetupCard.value.recheck()
-  else if (repairPanel.value?.operationUncertain) repairPanel.value.recheck()
-  else {
-    void refreshSetup()
-    void autoSetupCard.value?.recheck()
-  }
+  void refreshSetup()
+  void autoSetupCard.value?.recheck()
 }
 
 type VoiceModeId = 'system' | 'openai-tts' | 'local' | 'off'
 const voiceModes = computed<readonly { id: VoiceModeId; icon: ArchiveIconName; title: string; tag: string; meta: string }[]>(() => [
   { id: 'system', icon: 'sound', title: controlVoicePanelText('system'), tag: controlVoicePanelText('default'), meta: controlVoicePanelText('localNoVram') },
   { id: 'openai-tts', icon: 'spark', title: controlVoicePanelText('cloud'), tag: controlVoicePanelText('compatible'), meta: controlVoicePanelText('cloudNoVram') },
-  { id: 'local', icon: 'folder', title: controlVoicePanelText('localPack'), tag: controlVoicePanelText('dedicated'), meta: 'GPT-SoVITS · VoxCPM2' },
+  { id: 'local', icon: 'folder', title: controlVoicePanelText('localPack'), tag: controlVoicePanelText('dedicated'), meta: 'Irodori · GPT-SoVITS · VoxCPM2' },
   { id: 'off', icon: 'mute', title: controlVoicePanelText('disableVoice'), tag: controlVoicePanelText('textOnly'), meta: controlVoicePanelText('textReplies') },
 ])
 
@@ -409,18 +400,6 @@ const localEngineLabel = computed(() =>
 const selectedView = ref<VoiceModeId>(activeModeGroup.value)
 watch(activeModeGroup, value => { selectedView.value = value }, { immediate: true })
 const shownSection = computed(() => selectedView.value)
-watch(setupStatus, (next, previous) => {
-  if (!next || previous?.workspacePath === next.workspacePath) return
-  try {
-    const pending = readVoiceSetupRecovery(next.workspacePath)
-    if (pending) {
-      localEngine.value = pending.engine
-      selectedView.value = 'local'
-    }
-  } catch {
-    localError.value = controlVoicePanelText('recoveryUnknown')
-  }
-}, { flush: 'post' })
 // Control sections use v-show: leaving the panel does not unmount its player.
 const route = useRoute()
 watch([shownSection, () => props.defaultTargetChar, () => route.fullPath], clearPreviews, { flush: 'sync' })
@@ -525,11 +504,13 @@ const ids = {
 .voice-mode-title .archive-icon { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
 .voice-mode-meta { color: var(--text-secondary); font-size: var(--fs-label-xs); line-height: var(--lh-tight); }
 .voice-badge {
+  display: inline-flex; align-items: center; gap: var(--s-1);
   margin-inline-start: auto; padding: 1px var(--s-2);
   border-radius: var(--r-pill); border: 1px solid var(--border-soft);
   background: var(--bg-surface); color: var(--text-secondary); font-size: var(--fs-label-xs);
 }
-.voice-badge[data-live='true'] { color: var(--success-text); border-color: var(--border-strong); }
+.voice-badge[data-live='true'] { color: var(--success-text); border-color: color-mix(in srgb, var(--success) 38%, transparent); background: color-mix(in srgb, var(--success) 12%, var(--bg-surface)); font-weight: 600; }
+.voice-badge[data-live='true']::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: var(--r-pill); background: currentColor; flex: none; }
 .voice-inline-strip {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3);
   padding-top: var(--s-3); border-top: 1px solid var(--border-soft);
@@ -578,8 +559,10 @@ const ids = {
   font-size: var(--fs-label-xs); min-inline-size: 0;
 }
 .voice-env-name { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.voice-status-tag { font-size: var(--fs-label-xs); color: var(--text-secondary); flex-shrink: 0; }
-.voice-status-tag[data-ok='true'] { color: var(--success-text); }
+.voice-status-tag { display: inline-flex; align-items: center; gap: var(--s-1); font-size: var(--fs-label-xs); color: var(--text-secondary); flex-shrink: 0; }
+.voice-status-tag::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: var(--r-pill); border: 1.5px solid currentColor; flex: none; }
+.voice-status-tag[data-ok='true'] { color: var(--success-text); font-weight: 600; }
+.voice-status-tag[data-ok='true']::before { border: 0; background: currentColor; }
 .voice-env-guide {
   display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3);
   padding: var(--s-3) var(--s-4); border-radius: var(--r-md);

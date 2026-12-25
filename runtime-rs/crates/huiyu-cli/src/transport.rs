@@ -45,7 +45,7 @@ impl Client<'_> {
 
 pub async fn parse_json(response: Response) -> Result<Value> {
     let invalid =
-        || Failure::invalid_response("服务未返回完整的 JSON 回执，请核对地址并重查原请求。");
+        || Failure::invalid_response("服务返回的数据不完整，请检查地址后重试。");
     let (parts, body) = response.into_parts();
     let bytes = to_bytes(body, 16 * 1024 * 1024)
         .await

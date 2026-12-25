@@ -40,15 +40,29 @@
     <details class="inspector-route inspector-advanced" @toggle="onAdvancedToggle">
       <StudioDisclosureSummary data-spring-button><span data-press-content class="inspector-detail-label"><span><ArchiveIcon name="gear" />{{ pb.directorMode === 'pro' ? panelText('sampling') : panelText('tuning') }}</span><small>{{ generationPresetSummary || panelText('stepsCfg', { steps: animaState.steps, cfg: animaState.cfg }) }}</small></span></StudioDisclosureSummary>
       <div data-disclosure-content class="inspector-advanced-body">
-        <DrawingRunnerSwitch v-if="hasDualRunnerModes" :model-id="animaState.modelId" :models="animaState.models"
-          :busy="generationBusy" @select="chooseRunnerModel" />
         <template v-if="advancedLoaded">
-          <AsyncPanel v-if="pb.directorMode !== 'pro'" :loader="loadCreativeSliders" :label="panelText('samplingTuning')" v-slot="{ component }">
-            <component :is="component" :draw-engine="drawEngine" :disabled="generationBusy"
-              v-model:sd-params="pb.sdParams" :anima-state="animaState" @touch-sd="pb.markParamTouched" @patch-anima="patchAnimaState" @reset-anima="resetAnimaDefaults" />
-          </AsyncPanel>
+          <template v-if="pb.directorMode !== 'pro'">
+            <AsyncPanel :loader="loadCreativeSliders" :label="panelText('samplingTuning')" v-slot="{ component }">
+              <component :is="component" :draw-engine="drawEngine" :disabled="generationBusy"
+                v-model:sd-params="pb.sdParams" :anima-state="animaState" @touch-sd="pb.markParamTouched" @patch-anima="patchAnimaState" @reset-anima="resetAnimaDefaults" />
+            </AsyncPanel>
+            <details v-if="hasDualRunnerModes" class="inspector-route inspector-runner-disclosure">
+              <StudioDisclosureSummary>
+                <span>{{ panelText('runner') }}</span>
+              </StudioDisclosureSummary>
+              <div data-disclosure-content class="inspector-runner-body">
+                <DrawingRunnerSwitch :model-id="animaState.modelId" :models="animaState.models"
+                  :busy="generationBusy" @select="chooseRunnerModel" />
+              </div>
+            </details>
+          </template>
           <AsyncPanel v-else :loader="loadAnimaQuickPanel" :label="panelText('engineParams')" v-slot="{ component }">
-            <component :is="component" :state="animaState" :no-lora="animaNoLoraMode" :studio-lora-disabled="!pb.isPopular && animaState.characterLoraEnabled === false" @update:state="patchAnimaState" @reset-defaults="resetAnimaDefaults" />
+            <component :is="component" :state="animaState" :no-lora="animaNoLoraMode" :studio-lora-disabled="!pb.isPopular && animaState.characterLoraEnabled === false" @update:state="patchAnimaState" @reset-defaults="resetAnimaDefaults">
+              <template v-if="hasDualRunnerModes" #runner>
+                <DrawingRunnerSwitch :model-id="animaState.modelId" :models="animaState.models"
+                  :busy="generationBusy" @select="chooseRunnerModel" />
+              </template>
+            </component>
           </AsyncPanel>
         </template>
       </div>
@@ -68,7 +82,7 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import { ANIMA_LORA_BY_CHARACTER } from '@/composables/generation/animaSessionContract'
-import { isSdCppModelId, setNativeRunnerMode, type NativeRunnerMode } from '@/storage/nativeRunnerMode'
+import { isSdCppModelId, setNativeRunnerMode, stripSdCppLabelSuffix, type NativeRunnerMode } from '@/storage/nativeRunnerMode'
 const loadCreativeSliders = () => import('@/components/director/CasualCreativeSliders.vue')
 const loadAnimaQuickPanel = () => import('@/components/AnimaQuickPanel.vue')
 const loadAnimaCustomAssets = () => import('@/components/AnimaCustomAssetsPanel.vue')
@@ -98,13 +112,16 @@ function isCustomAnimaModel(model: AnimaOption | null | undefined): boolean {
 }
 const animaModelOptions = computed<StudioSelectOption[]>(() => [...animaState.value.models]
   .sort((a, b) => Number(a.available === false) - Number(b.available === false))
-  .map(model => ({
-    value: model.id,
-    label: (model.available === false
-      ? animaState.value.provider === 'native' ? panelText('nativeUnready', { value1: model.label || model.id }) : panelText('unavailable', { value1: model.label || model.id })
-      : model.label || model.id) + (isCustomAnimaModel(model) ? ' · ' + panelText('customBadge') : ''),
-    disabled: model.available === false,
-  })))
+  .map(model => {
+    const cleanLabel = stripSdCppLabelSuffix(model.label || model.id)
+    return {
+      value: model.id,
+      label: (model.available === false
+        ? animaState.value.provider === 'native' ? panelText('nativeUnready', { value1: cleanLabel }) : panelText('unavailable', { value1: cleanLabel })
+        : cleanLabel) + (isCustomAnimaModel(model) ? ' · ' + panelText('customBadge') : ''),
+      disabled: model.available === false,
+    }
+  }))
 function chooseRunnerModel(id: string, mode: NativeRunnerMode) {
   if (generationBusy.value || !animaState.value.models.some(model => model.id === id && model.available === true)) return
   selectAnimaModel(id)
@@ -138,7 +155,7 @@ function onAnimaModelSelected(value: string | number) { selectAnimaModel(String(
 
 .pb .inspector-advanced-body { @apply tw:grid tw:gap-s-3 tw:pt-s-3; }
 .pb .inspector-custom-assets .anima-custom-assets { padding-block:var(--s-2); }
-.pb .inspector-advanced-body .panel { margin:0; }
+.pb .inspector-advanced-body .panel { margin:0; padding:0; border:0; background:transparent; box-shadow:none; }
 .pb .inspector-generation-error { @apply tw:grid tw:gap-s-2 tw:p-s-3 tw:rounded-md tw:text-danger-text tw:text-label; border:1px solid var(--border-strong); background:var(--bg-deep); overflow-wrap:anywhere; }
 .pb .inspector-generation-error p { margin:0; line-height:var(--lh-body); }
 .pb .inspector-generation-error .anima-retry { justify-self:start; }

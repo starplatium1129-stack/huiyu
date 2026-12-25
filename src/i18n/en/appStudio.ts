@@ -1,7 +1,7 @@
 import type { AppStudioMessageKey } from '../appStudio'
 
 export default {
-  chapterInvalid: 'Invalid chapter format or size limit exceeded. Original record preserved.',
+  chapterInvalid: 'Invalid chapter format or size limit exceeded.',
   storyEmpty: 'This conversation has no messages to compile yet.',
   storyRangeChanged: 'Selected range changed. Please reselect the start and end messages.',
   storyRangeTooLong: 'Select a range of {max} messages or fewer.',
@@ -37,5 +37,5 @@ export default {
   studioRecordTooLarge: 'Record is too large. Split and save separately.',
   studioMediaUnrecognized: 'Unrecognized audio or video file',
   studioMediaKindMismatch: 'Asset kind does not match file format',
-  studioFirstFrameInvalid: 'First-frame request receipt could not be read. Generation stopped — check the draft.',
+  studioFirstFrameInvalid: 'Could not read first-frame request data. Check the draft and try again.',
 } satisfies Readonly<Record<AppStudioMessageKey, string>>

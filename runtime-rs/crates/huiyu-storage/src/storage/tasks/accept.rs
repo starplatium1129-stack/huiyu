@@ -107,7 +107,7 @@ pub(super) fn resume_native(
         if task.workspace_id != c.workspace_id || task.principal_id != principal
             || task.task_id != id || !task.awaiting_native_resume()
         {
-            return Err(conflict("TASK_RESUME_UNSAFE", "原任务已变化，请先重新核对"));
+            return Err(conflict("TASK_RESUME_UNSAFE", "原任务状态已变化，请刷新后重试"));
         }
         admission(c, true)?;
         task.metadata.insert("nativeGpuQueueEpoch".into(), json!(c.epoch));

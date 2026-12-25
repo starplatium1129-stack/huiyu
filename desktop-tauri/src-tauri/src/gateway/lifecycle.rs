@@ -84,60 +84,12 @@ impl GatewaySupervisor {
         let _ = self.reap_child().await;
     }
 
-    /// Interrupted offline import freezes future starts without terminating a
-    /// possibly live writer. The importer still acquires its workspace lease.
-    pub async fn maintenance_idle(&self) -> Result<(), String> {
+    /// Freeze future starts, drain the owned gateway if running, and reap its process tree.
+    pub async fn graceful_stop(&self) -> Result<(), String> {
         let _start_guard = self.start_lock.lock().await;
         self.stopping.store(true, Ordering::SeqCst);
         self.stop_generation.fetch_add(1, Ordering::SeqCst);
-        // An attached gateway has no retained child handle to prove its exit.
-        if !self.owns_gateway() && self.authenticated_port.recover_lock().is_some() {
-            return Err("MAINTENANCE_REQUIRES_OWNED_GATEWAY".into());
-        }
-        let mut slot = self.child.recover_lock();
-        if let Some(child) = slot.as_mut() {
-            if child.process.try_wait().map_err(|_| "MAINTENANCE_CHILD_WAIT")?.is_none() {
-                return Err("MAINTENANCE_CHILD_RUNNING".into());
-            }
-        }
-        slot.take();
-        self.owned.store(false, Ordering::SeqCst);
-        self.authenticated.store(false, Ordering::SeqCst);
-        Ok(())
-    }
-
-    /// Only an authenticated positive drain receipt permits deployment.
-    pub async fn maintenance_stop(&self) -> Result<(), String> {
-        // The standalone assistant can finish verification while startup is
-        // still in flight. Let that start settle instead of cancelling its child.
-        let _start_guard = self.start_lock.lock().await;
-        self.stopping.store(true, Ordering::SeqCst);
-        self.stop_generation.fetch_add(1, Ordering::SeqCst);
-        if !self.owns_gateway() { return Err("MAINTENANCE_REQUIRES_OWNED_GATEWAY".into()); }
-        let request = self.shutdown_request()?;
-        if !self.is_healthy_async().await { return Err("HOST_IDENTITY_UNAVAILABLE".into()); }
-        tauri::async_runtime::spawn_blocking(move || request.drain())
-            .await.map_err(|_| "MAINTENANCE_DRAIN_WORKER")??;
-
-        let mut child = self.child.recover_lock().take().ok_or("MAINTENANCE_CHILD_MISSING")?;
-        // The signed receipt proves the gateway has released its lease. Use
-        // the retained child handle to verify that its process has exited.
-        let (child, exited) = tauri::async_runtime::spawn_blocking(move || {
-            terminate_child(&mut child);
-            let exited = child.process.try_wait().map_err(|_| "MAINTENANCE_CHILD_WAIT");
-            (child, exited)
-        }).await.map_err(|_| "MAINTENANCE_CHILD_WORKER")?;
-        match exited {
-            Ok(Some(_)) => {
-                self.owned.store(false, Ordering::SeqCst);
-                self.authenticated.store(false, Ordering::SeqCst);
-                Ok(())
-            }
-            result => {
-                *self.child.recover_lock() = Some(child);
-                Err(result.err().unwrap_or("MAINTENANCE_CHILD_RUNNING").into())
-            }
-        }
+        self.reap_child().await
     }
 
     /// Called by the desktop shutdown worker or as a final owning-state fallback.

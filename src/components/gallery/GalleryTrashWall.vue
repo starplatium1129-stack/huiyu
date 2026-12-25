@@ -90,7 +90,7 @@ const g = createTranslator({
   trashEmpty: ['回收站为空', 'Trash is empty', 'ごみ箱は空です'],
   backToArtwork: ['返回作品', 'Back to artwork', '作品一覧に戻る'],
   reading: ['读取中…', 'Loading…', '読み込み中…'],
-  countUnknown: ['数量待确认', 'Count unconfirmed', '件数確認中'],
+  countUnknown: ['数量未知', 'Count unavailable', '件数不明'],
   retry: ['重新读取', 'Try again', '再読み込み'],
 })
 

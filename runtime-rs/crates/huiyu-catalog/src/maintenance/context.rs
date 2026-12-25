@@ -1,7 +1,6 @@
-use super::{Error, Result, codec, fs};
+use super::{Error, Result, fs};
 use crate::file_paths;
 use serde_json::Value;
-use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
 
 pub const VERSIONED_FILES: &[&str] = &[
@@ -146,45 +145,6 @@ impl Context {
             "MAINTENANCE_UNSUPPORTED_SCOPE",
             "未授权的恢复范围；外部样张必须显式配置 showcaseRoot",
         ))
-    }
-    pub fn key(&self, create: bool) -> Result<Vec<u8>> {
-        let path = self.state.join("key");
-        if create {
-            fs::ensure(&self.state)?;
-            if fs::safe(&path, false, true)?.is_none() {
-                use std::io::Write;
-                let mut options = std::fs::OpenOptions::new();
-                options.write(true).create_new(true);
-                #[cfg(unix)]
-                {
-                    use std::os::unix::fs::OpenOptionsExt;
-                    options.mode(0o600);
-                }
-                match options.open(&path) {
-                    Ok(mut file) => {
-                        let mut entropy = Sha256::new();
-                        for _ in 0..3 {
-                            entropy.update(uuid::Uuid::new_v4().as_bytes());
-                        }
-                        file.write_all(&entropy.finalize())?;
-                        file.sync_all()?;
-                    }
-                    Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
-                    Err(error) => return Err(error.into()),
-                }
-            }
-        }
-        let key = fs::read(&path, false)?.unwrap();
-        if key.len() != 32 {
-            return Err(Error::journal("维护签名密钥不完整，拒绝恢复"));
-        }
-        Ok(key)
-    }
-    pub fn read_signed(&self, path: &Path) -> Result<Value> {
-        codec::unseal(fs::json(path)?, &self.key(false)?)
-    }
-    pub fn write_signed(&self, path: &Path, value: Value) -> Result<()> {
-        fs::write_json(path, &codec::seal(value, &self.key(false)?))
     }
 }
 pub(super) fn safe_name(name: &str) -> bool {

@@ -312,7 +312,7 @@ fn local_status(
                 .iter()
                 .any(|model| model["capabilities"]["img2img"] == true);
             let mut value = json!({"provider":"native","engine":"native","online":online,"readiness":"files-only",
-                "validation":"待主力机验证","runtimeError":if online { None } else { adapters.runtime_error.map(|e| e.code) },
+                "runtimeError":if online { None } else { adapters.runtime_error.map(|e| e.code) },
                 "models":null,"loras":[],"characters":[],"styleLoras":[],"hires":null,"pending":0,"maxPending":generation::native::MAX_PENDING,
                 "capabilities":{"txt2img":true,"img2img":edit,"mask":false,"manualMask":false,"automaticMask":false,
                 "experimental":true,"lora":false,"teaCache":false,"rcas":false,"hires":false,"weightSyntax":false}});
@@ -352,7 +352,7 @@ fn local_status(
         if id == "anima-miaomiao-v1.6" {
             defaults["loraStrength"] = json!(0.8);
         }
-        let mut entry = json!({"id":id,"label":model["label"],"family":model["family"],"architecture":model["architecture"],"profileId":model["profileId"],"available":false,"readiness":"unavailable","unavailableReason":issue,"sizes":model["sizes"],"defaults":defaults,"teaCacheProfile":{"support":"builtin-anima","readiness":"builtin","policy":"builtin-anima","validation":"on-load","performanceVerified":false,"qualityVerified":false},"capabilities":{"negative":true,"lora":model["capabilities"]["lora"].as_bool().unwrap_or(model["lora"] != false),"noLora":model["capabilities"]["noLora"].as_bool().unwrap_or(model["noLora"]==true),"characterIdentity":true,"experimental":true,"teaCache":false,"hires":false,"rcas":false,"weightSyntax":false,"hiresUpscalers":[],"customSize":validation::anima_size_limits(),"automaticMask":false,"sketchControl":false,"regionalPrompting":false}});
+        let mut entry = json!({"id":id,"label":model["label"],"family":model["family"],"architecture":model["architecture"],"profileId":model["profileId"],"available":false,"readiness":"unavailable","unavailableReason":issue,"sizes":model["sizes"],"defaults":defaults,"teaCacheProfile":{"support":"builtin-anima","readiness":"builtin","policy":"builtin-anima","validation":"on-load"},"capabilities":{"negative":true,"lora":model["capabilities"]["lora"].as_bool().unwrap_or(model["lora"] != false),"noLora":model["capabilities"]["noLora"].as_bool().unwrap_or(model["noLora"]==true),"characterIdentity":true,"experimental":true,"teaCache":false,"hires":false,"rcas":false,"weightSyntax":false,"hiresUpscalers":[],"customSize":validation::anima_size_limits(),"automaticMask":false,"sketchControl":false,"regionalPrompting":false}});
         let sketch = composition::status(runtime, None, false);
         entry["capabilities"]["sketchControlStatus"] = sketch;
         models.push(entry);

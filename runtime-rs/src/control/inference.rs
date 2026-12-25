@@ -49,7 +49,6 @@ impl ControlService {
         &self,
     ) -> Result<Option<tokio::sync::OwnedSemaphorePermit>> {
         self.invalidate_speculative_vram("native_chat_handoff");
-        self.check_llama_release()?;
         if let Some(drawing) = self.drawing.upgrade() {
             return drawing.gpu.for_chat().await;
         }
@@ -58,7 +57,7 @@ impl ControlService {
             return Err(ApiError::new(
                 503,
                 "NATIVE_RUNTIME_UNAVAILABLE",
-                "独立绘图服务未接入，无法确认显存释放",
+                "独立绘图服务未就绪，无法释放显存",
             ));
         }
         Ok(None)

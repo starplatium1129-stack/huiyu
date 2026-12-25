@@ -7,7 +7,7 @@ export default {
   prepare: "初回生成では、まず立ち絵を整えます。",
   detecting: "ローカルの描画機能を確認中…",
   notReady: "ローカルの描画モデルは準備できていません",
-  recheck: "再確認",
+  recheck: "更新",
   advanced: "詳細編集",
   outfitRef: "着せ替えに使う衣装の参照画像",
   importOutfit: "衣装の参照画像を読み込む",

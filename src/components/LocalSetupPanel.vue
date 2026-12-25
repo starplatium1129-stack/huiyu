@@ -27,13 +27,13 @@
       <p v-if="!snapshot && loading" role="status" class="setup-note">{{ t('loadingModels') }} <button class="btn btn-quiet btn-sm" type="button" @click="cancelCheck">{{ t('cancelCheck') }}</button></p>
       <template v-if="snapshot">
         <div v-show="!workspacePending" class="setup-download-step">
-          <LocalSetupAutomation :snapshot="snapshot" :focus-mode="focusMode" :status-confirmed="currentCheck" :workspace-blocked="workspacePending || workspaceUnconfirmed" :blocked="blocked || manualBusy || workspaceLoading || workspaceSaving || restarting" :settings-revision="settingsRevision" :can-restart="!!desktop?.restartForSetup" :can-choose-workspace="!!desktop" :restarting="restarting" @refresh="refresh" @download-result="recordDownload($event, false)" @model-selected="selectSetupModel" @phase="setupPhase = $event" @configured="emit('configured')" @restart="restartForSetup" @workspace="chooseWorkspace" />
+          <LocalSetupAutomation :snapshot="snapshot" :focus-mode="focusMode" :status-confirmed="currentCheck" :workspace-blocked="workspacePending" :blocked="blocked || manualBusy || workspaceLoading || workspaceSaving || restarting" :settings-revision="settingsRevision" :can-restart="!!desktop?.restartForSetup" :can-choose-workspace="!!desktop" :restarting="restarting" @refresh="refresh" @download-result="recordDownload($event, false)" @model-selected="selectSetupModel" @phase="setupPhase = $event" @configured="emit('configured')" @restart="restartForSetup" @workspace="chooseWorkspace" />
         </div>
         <details v-if="!setupBusy && focusMode !== 'chat'" class="setup-details">
           <StudioDisclosureSummary>{{ t('manualTitle') }}</StudioDisclosureSummary>
           <div data-disclosure-content>
             <p class="setup-note">{{ basicComplete ? t('basicReady') : nextStep }}</p>
-            <LocalSetupPreparation :snapshot="snapshot" :desktop="!!desktop" :blocked="blocked || workspaceLoading || workspaceSaving || restarting" :workspace-pending="workspacePending" :workspace-unconfirmed="workspaceUnconfirmed" @busy="manualBusy = $event" @workspace="openWorkspace" @refresh="refresh" @verification-result="recordVerification" @download-result="recordDownload" />
+            <LocalSetupPreparation :snapshot="snapshot" :desktop="!!desktop" :blocked="blocked || workspaceLoading || workspaceSaving || restarting" :workspace-pending="workspacePending" @busy="manualBusy = $event" @workspace="openWorkspace" @refresh="refresh" @verification-result="recordVerification" @download-result="recordDownload" />
             <dl class="setup-paths"><dt>{{ t('location') }}</dt><dd>{{ snapshot.workspace.path }}</dd><dt>ComfyUI</dt><dd>{{ snapshot.comfy.path }}</dd><dt>{{ t('serviceAddress') }}</dt><dd>{{ snapshot.comfy.host }}</dd></dl>
           </div>
         </details>
@@ -86,10 +86,7 @@ function useLocalSetup(blocked: Ref<boolean>) {
   }
   const verificationFailures = ref<Record<string, string>>({})
   const workspacePending = ref(false)
-  const workspaceActiveRoot = ref<string | null>(null)
   const workspaceSavedRoot = ref('')
-  const workspaceUnconfirmed = computed(() => !!desktop && workspaceActiveRoot.value !== snapshot.value?.workspace.path)
-  let workspaceRead = 0
   const loading = ref(false), error = ref(''), cancelled = ref(false)
   let controller: AbortController | null = null
   let disposed = false
@@ -110,7 +107,7 @@ function useLocalSetup(blocked: Ref<boolean>) {
     if (refreshAfter) void refresh()
   }
   const readiness = computed(() => snapshot.value ? drawingSetupReadiness(snapshot.value, selectedModel.value) : null)
-  const currentCheck = computed(() => !loading.value && !error.value && !cancelled.value && !workspacePending.value && !workspaceUnconfirmed.value)
+  const currentCheck = computed(() => !loading.value && !error.value && !cancelled.value && !workspacePending.value)
   const basicComplete = computed(() => currentCheck.value && failedModels.value.length === 0 && readiness.value?.complete === true)
   const nextStep = computed(() => {
     const value = snapshot.value
@@ -118,7 +115,6 @@ function useLocalSetup(blocked: Ref<boolean>) {
     if (error.value || cancelled.value) return t('unconfirmedHint')
     if (!value) return t('checkHint')
     if (workspacePending.value) return t('restartHint')
-    if (workspaceUnconfirmed.value) return t('confirmHint')
     if (failedModels.value.length) return t('failedModels', { value: failedModels.value.map(model => model.label).join('、') })
     return readiness.value!.nextStep
   })
@@ -140,7 +136,6 @@ function useLocalSetup(blocked: Ref<boolean>) {
     }
   }
   function cancelCheck() {
-    ++workspaceRead
     controller?.abort(); controller = null; loading.value = false; error.value = ''; cancelled.value = true
   }
 
@@ -149,26 +144,23 @@ function useLocalSetup(blocked: Ref<boolean>) {
   const workspaceError = ref('')
   async function readWorkspaceBinding() {
     if (!desktop || disposed || workspaceSaving.value) return
-    const read = ++workspaceRead
     workspaceError.value = ''
     try {
       const result = await desktop.getWorkspace()
-      if (!disposed && read === workspaceRead) { workspaceSavedRoot.value = result.root; workspaceActiveRoot.value = result.activeRoot; workspacePending.value = result.restartRequired }
+      if (!disposed) { workspaceSavedRoot.value = result.root; workspacePending.value = result.restartRequired }
     } catch (cause) {
-      if (!disposed && read === workspaceRead) { workspaceActiveRoot.value = null; workspaceError.value = cause instanceof Error ? cause.message : t('readWorkspace') }
+      if (!disposed) workspaceError.value = cause instanceof Error ? cause.message : t('readWorkspace')
     }
   }
   async function openWorkspace() {
     if (!desktop || blocked.value || workspaceLoading.value || workspaceSaving.value || disposed) return
     workspaceLoading.value = true; workspaceError.value = ''
-    ++workspaceRead
     try {
       const result = await desktop.getWorkspace()
       if (!disposed) {
         workspaceDraft.value = result.root
         workspaceSavedRoot.value = result.root
         workspacePending.value = result.restartRequired
-        workspaceActiveRoot.value = result.activeRoot
         workspaceOpen.value = true
       }
     } catch (cause) {
@@ -179,7 +171,6 @@ function useLocalSetup(blocked: Ref<boolean>) {
   async function chooseWorkspace() {
     if (!desktop || blocked.value || workspaceLoading.value || workspaceSaving.value || disposed) return
     workspaceLoading.value = true; workspaceError.value = ''
-    ++workspaceRead
     try {
       const binding = await desktop.getWorkspace()
       if (disposed) return
@@ -192,19 +183,16 @@ function useLocalSetup(blocked: Ref<boolean>) {
     } finally { if (!disposed) { workspaceLoading.value = false; workspaceSaving.value = false } }
   }
   async function applyWorkspace(root: string) {
-    ++workspaceRead
     const result = await desktop!.setWorkspace(root.trim())
     if (disposed) return
     workspaceDraft.value = result.root
     workspaceSavedRoot.value = result.root
     workspacePending.value = result.restartRequired
-    workspaceActiveRoot.value = result.activeRoot
     workspaceOpen.value = false
   }
   async function saveWorkspace() {
     if (!desktop || blocked.value || workspaceSaving.value || !workspaceOpen.value || disposed) return
     workspaceSaving.value = true; workspaceError.value = ''
-    ++workspaceRead
     try {
       await applyWorkspace(workspaceDraft.value)
     } catch (cause) {
@@ -212,7 +200,6 @@ function useLocalSetup(blocked: Ref<boolean>) {
     } finally { if (!disposed) workspaceSaving.value = false }
   }
   function workspaceChanged() {
-    workspaceActiveRoot.value = null
     workspacePending.value = true
     controller?.abort(); controller = null; loading.value = false
     void refresh()
@@ -228,7 +215,7 @@ function useLocalSetup(blocked: Ref<boolean>) {
 
   return { isLocal, desktop, snapshot, loading, error, nextStep, basicComplete, currentCheck,
     workspaceButton, workspaceOpen, workspaceDraft, workspaceSavedRoot, workspaceLoading, workspaceSaving, restarting,
-    workspaceError, workspacePending, workspaceUnconfirmed,
+    workspaceError, workspacePending,
     refresh, cancelCheck, selectSetupModel, recordDownload, recordVerification,
     openWorkspace, chooseWorkspace, closeWorkspace, saveWorkspace, restartForSetup }
 }
@@ -250,7 +237,7 @@ watch(setupPhase, async () => {
   target?.focus({ preventScroll: true })
 })
 const { isLocal, desktop, snapshot, loading, error, nextStep, basicComplete, currentCheck,
-  workspaceButton, workspaceOpen, workspaceDraft, workspaceSavedRoot, workspaceLoading, workspaceSaving, workspaceError, workspacePending, workspaceUnconfirmed, restarting,
+  workspaceButton, workspaceOpen, workspaceDraft, workspaceSavedRoot, workspaceLoading, workspaceSaving, workspaceError, workspacePending, restarting,
   refresh, cancelCheck, selectSetupModel, recordDownload, recordVerification,
   openWorkspace, chooseWorkspace, closeWorkspace, saveWorkspace, restartForSetup } = useLocalSetup(computed(() => props.blocked || setupBusy.value || manualBusy.value))
 const workspaceOnCDrive = computed(() => /^c:[\\/]/i.test((snapshot.value?.workspace.path ?? '').trim()))

@@ -130,7 +130,7 @@ pub async fn resource_assistant_sync(app: AppHandle, action: String, key: Option
         body.extend_from_slice(&chunk);
     }
     let value:Value=serde_json::from_slice(&body).map_err(|_| crate::i18n::tr("资源状态不可用", "Resource status unavailable.", "リソース状態を利用できません。"))?;
-    if !success || value["ok"]!=true {return Err(value["error"].as_str().unwrap_or_else(|| crate::i18n::tr("无法确认同步状态", "Unable to verify sync status.", "同期状態を確認できません。")).chars().take(512).collect());}
+    if !success || value["ok"]!=true {return Err(value["error"].as_str().unwrap_or_else(|| crate::i18n::tr("无法获取同步状态", "Unable to check sync status.", "同期状態を取得できません。")).chars().take(512).collect());}
     Ok(value)
 }
 #[tauri::command]
@@ -188,7 +188,7 @@ pub async fn resource_assistant_install(app: AppHandle) -> Result<(), String> {
         if job.busy || job.archive.is_none() || !job.snapshot["preview"].is_object() || job.snapshot["stage"] == "completed" {
             return Err(crate::i18n::tr("请先选择并识别资源包。", "Please select and inspect a resource package first.", "先にリソースパッケージを選択して確認してください。").into());
         }
-        if job.paused && !job.drained { return Err(crate::i18n::tr("画室暂停未确认，请先返回画室后重试。", "Studio pause was not confirmed. Return to Studio and try again.", "スタジオの一時停止が確認できませんでした。スタジオに戻って再試行してください。").into()); }
+        if job.paused && !job.drained { return Err(crate::i18n::tr("画室尚未完成暂停，请返回画室后重试。", "Studio is not paused yet. Return to Studio and try again.", "スタジオの一時停止が完了していません。スタジオに戻って再試行してください。").into()); }
         job.busy = true; job.cancelled = false;
         job.snapshot["stage"] = "preparing".into(); job.snapshot["phase"] = "preparing".into();
         job.snapshot["error"] = Value::Null;
@@ -285,7 +285,7 @@ fn run(app: &AppHandle, apply: bool) -> Result<(), String> {
         job.snapshot["error"] = Value::Null;
     } else {
         job.snapshot["stage"] = if record["cancelled"] == true { "cancelled" } else { "failed" }.into();
-        job.snapshot["error"] = record["error"].as_str().unwrap_or("资源安装未确认完成，请重试。").into();
+        job.snapshot["error"] = record["error"].as_str().unwrap_or("资源安装未完成，请重试。").into();
         app.state::<AppState>().warn(&format!("resource assistant: {}", job.snapshot["error"]));
     }
     Ok(())

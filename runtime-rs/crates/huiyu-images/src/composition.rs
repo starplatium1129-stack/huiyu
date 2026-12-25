@@ -157,5 +157,5 @@ pub fn status(settings: &Settings, model_dir: Option<&Path>, available: bool) ->
         None
     };
     json!({"available":reason.is_none(),"reason":reason,"file":format!("controlnet/{SKETCH_FILE}"),"source":SKETCH_SOURCE,
-        "sha256":SKETCH_SHA256,"bytes":SKETCH_BYTES,"validation":"on-load","generationVerified":false})
+        "sha256":SKETCH_SHA256,"bytes":SKETCH_BYTES,"validation":"on-load"})
 }

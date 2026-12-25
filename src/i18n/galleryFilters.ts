@@ -20,7 +20,7 @@ const messages = {
   presetExample: "例如：Anima 收藏竖图",
   saving: "正在保存…",
   save: "保存当前组合",
-  unreadable: "有 {skipped} 条组合暂时无法读取，原始记录已保留。",
+  unreadable: "有 {skipped} 条组合暂时无法读取。",
   engine: "引擎",
   allEngines: "全部引擎",
   model: "模型 / Checkpoint",

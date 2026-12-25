@@ -40,13 +40,13 @@ const messages = {
   capHitAreas: '点击区',
   capOverlayReset: '叠层复位',
   capDetected: '已发现',
-  capNeedsConfirmation: '待实机',
+  capNeedsConfirmation: '待测试',
   capVerified: '已验证',
   capUnsupported: '未配置',
   capInvalid: '配置无效',
   capSummaryInvalid: '模型能力配置无效',
   capSummaryUnavailable: '{count} 项未配置',
-  capSummaryPending: '{count} 项待实机',
+  capSummaryPending: '{count} 项待测试',
   capSummaryParts: '模型能力 · {parts}',
   capSummaryVerified: '模型能力 · 已验证',
 
@@ -59,7 +59,7 @@ const messages = {
 
   // Live2DQualityControl
   qualityTitle: 'Live2D 画质',
-  qualityTip: '切换后重新加载模型，原始资源保持不变',
+  qualityTip: '切换后将重新加载模型',
   qualityOriginal: '原始',
   qualityOriginalCaption: '高清',
   qualityStandard: '标准',

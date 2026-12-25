@@ -21,18 +21,32 @@ function selectCounterpart() {
 
 <template>
   <div class="drawing-runner-settings" role="group" :aria-label="panelText('runner')">
-    <span>{{ panelText('currentRunner', { value1: label[currentMode] }) }}</span>
-    <button v-if="alternate?.available === true" type="button" class="btn btn-quiet btn-sm" :disabled="busy" @click="selectCounterpart">
+    <div class="drawing-runner-current">
+      <span class="drawing-runner-label">{{ panelText('runner') }}</span>
+      <code class="drawing-runner-pill">{{ label[currentMode] }}</code>
+    </div>
+    <button v-if="alternate?.available === true" type="button" class="btn btn-quiet btn-sm drawing-runner-action" :disabled="busy" @click="selectCounterpart">
       {{ panelText('useRunner', { value1: label[alternateMode] }) }}
     </button>
-    <RouterLink v-else-if="alternate?.available === false" class="btn btn-quiet btn-sm"
+    <RouterLink v-else-if="alternate?.available === false" class="btn btn-quiet btn-sm drawing-runner-action"
       :to="{ path: '/control', query: { engine: 'native', model: alternate.id } }">
       {{ panelText('prepareRunner', { value1: label[alternateMode] }) }}
     </RouterLink>
-    <small v-else>{{ alternate ? panelText('unconfirmed') : panelText('notAvailable') }}</small>
+    <small v-else class="drawing-runner-note">{{ alternate ? panelText('unconfirmed') : panelText('notAvailable') }}</small>
   </div>
 </template>
 
 <style scoped>
-.drawing-runner-settings { display: grid; justify-items: start; gap: var(--s-2); color: var(--text-secondary); }
+.drawing-runner-settings {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--s-2); color: var(--text-secondary); font-size: var(--fs-label-sm); min-inline-size: 0;
+}
+.drawing-runner-current { display: grid; gap: 2px; min-inline-size: 0; }
+.drawing-runner-label { color: var(--text-secondary); line-height: var(--lh-tight); }
+.drawing-runner-pill {
+  width: fit-content; color: var(--text-muted); font-family: var(--font-mono);
+  font-size: var(--fs-label-xs);
+}
+.drawing-runner-action { flex-shrink: 0; white-space: nowrap; }
+.drawing-runner-note { color: var(--text-muted); font-size: var(--fs-label-xs); text-align: right; }
 </style>

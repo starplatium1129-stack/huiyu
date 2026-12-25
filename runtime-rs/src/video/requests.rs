@@ -71,14 +71,14 @@ impl Service {
                     return Err(error(
                         409,
                         "VIDEO_REQUEST_INTERRUPTED",
-                        "接收期间服务已重启，请核对原任务；不会重新提交",
+                        "服务在接收期间重启，请查看原任务状态",
                     ));
                 }
                 None => {
                     return Err(error(
                         409,
                         "VIDEO_ACCEPTANCE_UNKNOWN",
-                        "视频接收结果无法确认，请核对原请求；不会重新提交",
+                        "视频提交结果未知，请查看任务列表",
                     ));
                 }
             }

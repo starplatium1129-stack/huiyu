@@ -10,7 +10,7 @@ export default {
   viewLog: "ログを表示",
   closing: "閉じています…",
   close: "閉じる",
-  missingId: "操作 ID が取得できず、キャンセルや終了はまだできません。「サービスと接続」で再確認してください。",
+  missingId: "操作状態が期限切れです。「再チェック」を押してください。",
   operation: "操作",
   progress: "操作の進捗",
   steps: "{opCompletedStages} / {length} ステップ",

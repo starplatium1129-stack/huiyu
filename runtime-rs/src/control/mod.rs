@@ -94,7 +94,6 @@ struct Managed {
 }
 #[derive(Default)]
 struct ControlState {
-    llama_release_unconfirmed: bool,
     operation: Option<Value>,
     operation_checkpoint: Option<Instant>,
     seq: u64,

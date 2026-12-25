@@ -40,7 +40,6 @@ pub(super) fn save(ctx: &Context, snapshot: &[(PathBuf, Value)], label: &str) ->
     {
         return Err(Error::new(409, "MAINTENANCE_ARGUMENT", "备份参数无效"));
     }
-    ctx.key(false)?;
     fs::ensure(&ctx.backup)?;
     let id = format!(
         "{}-{label}-{}",
@@ -81,7 +80,7 @@ pub(super) fn save(ctx: &Context, snapshot: &[(PathBuf, Value)], label: &str) ->
     let manifest = json!({"schemaVersion":2,"kind":"maintenance-backup","createdAt":codec::timestamp(),"label":label,"files":files,"root":ctx.root_identity,
         "runtimeRoot":ctx.options.runtime,"showcaseRoot":ctx.options.showcase,"runtimeIdentity":fs::directory_identity(&ctx.options.runtime)?,
         "showcaseIdentity":ctx.options.showcase.as_ref().map(|path|fs::directory_identity(path)).transpose()?});
-    ctx.write_signed(&staging.join("manifest.json"), manifest)?;
+    fs::write_json(&staging.join("manifest.json"), &manifest)?;
     fs::safe(&ctx.backup, true, false)?;
     std::fs::rename(staging, target)?;
     fs::sync(&ctx.backup)?;
@@ -103,10 +102,8 @@ pub(super) fn read(ctx: &Context, id: &str, expected: Option<&str>) -> Result<Ba
     if expected.is_some_and(|expected| expected != hash) {
         return Err(invalid("备份 manifest 哈希不匹配"));
     }
-    let manifest = codec::unseal(
-        serde_json::from_slice(&bytes).map_err(|_| invalid("备份不是有效 JSON"))?,
-        &ctx.key(false)?,
-    )?;
+    let manifest: Value =
+        serde_json::from_slice(&bytes).map_err(|_| invalid("备份不是有效 JSON"))?;
     let files = manifest["files"]
         .as_array()
         .ok_or_else(|| invalid("备份 files 无效"))?;

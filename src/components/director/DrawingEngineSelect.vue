@@ -19,7 +19,6 @@ const switching = ref(false)
 const field = ref<HTMLElement | null>(null)
 function focusSelection() { field.value?.querySelector<HTMLButtonElement>('[data-engine][aria-pressed="true"]')?.focus({ preventScroll: true }) }
 const options = computed(() => [
-  ...(props.modelValue === 'sd' ? [{ value: 'sd', label: 'SD', name: t('legacySd'), disabled: true }] : []),
   { value: 'anima', label: 'Anima', name: t('animaLabel'), disabled: props.animaDisabled },
   { value: 'krea2', label: 'Krea 2', name: t('kreaLabel'), disabled: props.kreaDisabled },
   { value: 'moss', label: 'MOSS', name: t('mossLabel') },

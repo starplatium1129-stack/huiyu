@@ -1,6 +1,5 @@
 mod popular;
 pub(crate) use core::profile_field_issues;
-pub(crate) use popular::authored_field_issues;
 
 use super::{Error, Result, fs, prompt::truthy};
 use serde_json::{Value, json};

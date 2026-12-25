@@ -28,7 +28,7 @@ function previousBuild(root: string, dir: string) {
   const record = 'runtime/delivery-evidence/desktop-build-binding.json';
   if (!fs.existsSync(safe.resolveSafe(root, record, true))) return new Map<string, BytesIdentity>();
   const { value } = safe.readJson(root, record, true);
-  if (value.kind !== 'desktop-build-binding' || value.schemaVersion !== 1) throw Error('原桌面构建回执无效');
+  if (value.kind !== 'desktop-build-binding' || value.schemaVersion !== 1) throw Error('原桌面构建记录无效');
   const snapshot = validateSnapshot(value.build);
   if (snapshot.status !== 'complete') throw Error('原桌面构建回执不完整');
   const prefix = dir + '/';

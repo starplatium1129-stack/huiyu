@@ -1,17 +1,25 @@
 <template>
   <section id="control-inference" class="panel-card inference-settings" aria-labelledby="inference-settings-title">
     <header class="inference-heading">
-      <h2 id="inference-settings-title" tabindex="-1">{{ videoSetupRequested ? tInferenceSettingsPanel('titleVideo') : tInferenceSettingsPanel('titleNative') }}</h2>
-      <div v-if="snapshot" class="inference-status-strip">
-        <span class="inference-chip">
-          <ArchiveIcon name="gear" />
-          {{ engineLabel(videoSetupRequested ? snapshot.active.videoEngine : snapshot.active.engine) }}
-        </span>
-        <span v-if="!videoSetupRequested && snapshot.active.engine === 'native' && (!sdCppCore?.installed || pythonAccelerationConfigured)" class="inference-chip inference-chip--accent">
-          <ArchiveIcon name="lightning" />
-          {{ activeAccelerationBadge }}
-        </span>
+      <div class="inference-heading-copy">
+        <h2 id="inference-settings-title" tabindex="-1">{{ videoSetupRequested ? tInferenceSettingsPanel('titleVideo') : tInferenceSettingsPanel('titleNative') }}</h2>
+        <div v-if="snapshot" class="inference-status-strip">
+          <span class="inference-chip">
+            <ArchiveIcon name="gear" />
+            {{ engineLabel(videoSetupRequested ? snapshot.active.videoEngine : snapshot.active.engine) }}
+          </span>
+          <span v-if="!videoSetupRequested && snapshot.active.engine === 'native' && (!sdCppCore?.installed || pythonAccelerationConfigured)" class="inference-chip inference-chip--accent">
+            <ArchiveIcon name="lightning" />
+            {{ activeAccelerationBadge }}
+          </span>
+          <span v-if="snapshot.active.remoteServe" class="inference-chip">{{ tInferenceSettingsPanel('remoteServeOn') }}</span>
+        </div>
       </div>
+      <button v-if="snapshot && isLocal" id="control-remote" type="button" class="btn btn-ghost btn-sm inference-eng-trigger" @click="openEngineering(videoSetupRequested ? 'remote' : diagnosticsAlert ? 'diagnostics' : 'paths')">
+        <ArchiveIcon name="gear" />
+        <span>{{ tInferenceSettingsPanel('engineeringButton') }}</span>
+        <span v-if="engineeringNeedsAttention" class="inference-eng-dot" aria-hidden="true" />
+      </button>
     </header>
 
     <p v-if="!isLocal" class="inference-muted">{{ tInferenceSettingsPanel('localOnlyHint') }}</p>
@@ -28,16 +36,12 @@
       </p>
 
       <template v-if="snapshot">
-        <div v-if="setupFeedbackHidden && (setup.error.value || setup.operationUncertain.value)" class="inference-banner inference-banner--error inference-recovery">
+        <div v-if="setupFeedbackHidden && setup.error.value" class="inference-banner inference-banner--error inference-recovery">
           <ArchiveIcon name="warning" />
-          <span role="alert">{{ setup.error.value || tInferenceSettingsPanel('setupUnconfirmed') }}</span>
-          <button v-if="setup.operationUncertain.value" class="btn btn-ghost btn-sm" type="button" :disabled="setup.checking.value" @click="setup.reconcile">
-            {{ setup.checking.value ? tInferenceSettingsPanel('reconciling') : tInferenceSettingsPanel('continueReconcile') }}
-          </button>
+          <span role="alert">{{ setup.error.value }}</span>
         </div>
-        <InferenceCoreCard v-if="!videoSetupRequested && !setupProminent" :setup="setup" :core-attempted="coreAttempted"
-          :core-progress-at-top="coreProgressAtTop" :feedback-in-core="feedbackInCore"
-          @attempt="coreAttempted = true" @manage="openSetupDrawer(true)" />
+        <AvailableDrawingModels v-if="showAvailableModels" :active="active" :key="snapshot.active.engine" :provider="snapshot.active.engine" :revision="modelsRevision" @local="openSetupDrawer()" @manage="openSetupDrawer()" />
+
         <MuseRelayConnection v-if="snapshot.museRelayUrl" :key="snapshot.museRelayUrl" :url="snapshot.museRelayUrl" />
 
         <section v-if="snapshot.active.remoteServe" class="inference-connection" :aria-label="tInferenceSettingsPanel('remoteDrawAria')">
@@ -68,8 +72,6 @@
           </template>
         </section>
 
-        <AvailableDrawingModels v-if="showAvailableModels" :active="active" :key="snapshot.active.engine" :provider="snapshot.active.engine" :revision="modelsRevision" @local="openSetupDrawer()" @manage="openSetupDrawer()" />
-
         <!-- First-time / video / remote-override setup stays prominent at the top -->
         <div v-if="localPreparationVisited && setupProminent" v-show="showLocalSetup" ref="setupLanding" tabindex="-1">
           <AsyncPanel :loader="loadInferenceSetup" :label="tInferenceSettingsPanel('nativePrepLabel')" v-slot="{ component }">
@@ -77,7 +79,7 @@
           </AsyncPanel>
         </div>
 
-        <!-- Primary visible control surface: Speed & Memory (collapsed behind advanced drawer during first-time setup) -->
+        <!-- Primary visible control surface: Speed & Memory + compact Core status -->
         <details v-if="!videoSetupRequested && draft.engine === 'native' && setupProminent" class="inference-drawer">
           <StudioDisclosureSummary>
             <span>{{ tInferenceSettingsPanel('advancedEngineTitle') }}</span>
@@ -95,12 +97,20 @@
               @diagnose="runDiagnose" @save="saveSettings" />
           </div>
         </details>
-        <InferencePerformanceForm v-else-if="!videoSetupRequested && draft.engine === 'native'"
-          v-model:memory-policy="draft.memoryPolicy" v-model:adapter-memory-policy="draft.adapterMemoryPolicy"
-          v-model:acceleration="draft.acceleration" :controls-locked="controlsLocked" :overrides="snapshot.environmentOverrides"
-          :show-python-acceleration="!sdCppCore?.installed || pythonAccelerationConfigured"
-          :probe="probe" :probing="probing" :loading="loading" :probe-error="probeError"
-          @diagnose="runDiagnose" @save="saveSettings" />
+        <template v-else-if="!videoSetupRequested && draft.engine === 'native'">
+          <InferencePerformanceForm
+            v-model:memory-policy="draft.memoryPolicy" v-model:adapter-memory-policy="draft.adapterMemoryPolicy"
+            v-model:acceleration="draft.acceleration" :controls-locked="controlsLocked" :overrides="snapshot.environmentOverrides"
+            :show-python-acceleration="!sdCppCore?.installed || pythonAccelerationConfigured"
+            :probe="probe" :probing="probing" :loading="loading" :probe-error="probeError"
+            @diagnose="runDiagnose" @save="saveSettings" />
+          <InferenceCoreCard :setup="setup" :core-attempted="coreAttempted"
+            :core-progress-at-top="coreProgressAtTop" :feedback-in-core="feedbackInCore"
+            @attempt="coreAttempted = true" @manage="openSetupDrawer(true)" />
+        </template>
+        <InferenceCoreCard v-else-if="!videoSetupRequested && !setupProminent" :setup="setup" :core-attempted="coreAttempted"
+          :core-progress-at-top="coreProgressAtTop" :feedback-in-core="feedbackInCore"
+          @attempt="coreAttempted = true" @manage="openSetupDrawer(true)" />
 
         <!-- Contextual commit / restart bar: only surfaces when action is needed -->
         <div v-if="dirty || snapshot.restartRequired || blocked || snapshot.environmentOverrides.length" class="inference-commit-bar" role="status">
@@ -125,7 +135,7 @@
           </div>
         </div>
 
-        <!-- Secondary disclosures -->
+        <!-- Model install & management disclosure (only secondary disclosure on main stage) -->
         <details v-if="showLocalSetup && !setupProminent" ref="setupDrawer" class="inference-drawer" :open="setupDrawerOpen" @toggle="onSetupDrawerToggle">
           <StudioDisclosureSummary>
             <span>{{ tInferenceSettingsPanel('installModelsTitle') }}</span>
@@ -138,46 +148,46 @@
           </div>
         </details>
 
-        <details id="control-remote" ref="remoteDetails" class="inference-drawer" :open="videoSetupRequested">
-          <StudioDisclosureSummary>
-            <span>{{ videoSetupRequested ? tInferenceSettingsPanel('engineDrawerVideo') : tInferenceSettingsPanel('engineDrawerRemote') }}</span>
-            <span class="inference-summary-meta">{{ engineSummaryMeta }}</span>
-          </StudioDisclosureSummary>
-          <InferenceEngineFields :draft="draft" :controls-locked="controlsLocked" :engine-overridden="isOverridden('engine')"
-            :video-setup-requested="videoSetupRequested" :video-return-target="videoReturnTarget"
-            :video-paths-locked="blocked || loading || saving || setupBusy" :show-local-preparation="showLocalPreparation"
-            :local-preparation-locked="saving || restarting" @edit="Object.assign(draft, $event)" @save="saveSettings"
-            @video-paths="openVideoPaths" @local-preparation="openLocalPreparation" />
-        </details>
-
-        <InferenceResourceDrawer v-model:open="advancedOpen" :draft="draft" :discovery="discovery" :diagnostics="diagnostics"
-          :busy="blocked || loading || saving || setupBusy" :saving="saving" :dirty="dirty" :path-dirty="pathDirty"
-          :controls-locked="controlsLocked" :overrides="snapshot.environmentOverrides"
-          :adoption-changes="adoptionChanges" :can-adopt-python="canAdoptPython" @edit="Object.assign(draft, $event)"
-          @refresh="refresh" @save="saveSettings" @adopt="adoptSettings" @adopt-python="adoptPython" />
-
-        <details class="inference-drawer" :open="diagnosticsOpen" @toggle="diagnosticsOpen = ($event.target as HTMLDetailsElement).open">
-          <StudioDisclosureSummary>
-            <span>{{ tInferenceSettingsPanel('diagnosticsTitle') }}</span>
-            <span v-if="diagnosticsSummaryMeta" class="inference-summary-meta">{{ diagnosticsSummaryMeta }}</span>
-          </StudioDisclosureSummary>
-          <div class="inference-drawer-body" data-disclosure-content>
-            <div class="inference-actions">
-              <button class="btn btn-ghost btn-sm" type="button" :disabled="probing" @click="runDiagnose">
-                <ArchiveIcon name="health" />
-                {{ probing ? tInferenceSettingsPanel('probing') : tInferenceSettingsPanel('probeDeps') }}
-              </button>
-            </div>
-            <p v-if="diagnostics && diagnostics.configuration !== 'valid'" role="alert" class="inference-inline-error">{{ diagnostics.message }}</p>
-            <p v-if="probeError" role="alert" class="inference-inline-error">{{ probeError }}</p>
-            <div v-if="probe" class="inference-deps-grid" role="status">
-              <div class="inference-dep-item" v-for="(version, name) in probe.probe.dependencies" :key="name">
-                <span class="inference-dep-name">{{ name }}</span>
-                <code class="inference-dep-ver">{{ version }}</code>
-              </div>
-            </div>
-          </div>
-        </details>
+        <InferenceEngineeringDialog
+          v-model:open="engineeringOpen"
+          v-model:active-tab="engineeringTab"
+          :draft="draft"
+          :discovery="discovery"
+          :diagnostics="diagnostics"
+          :probe="probe"
+          :probing="probing"
+          :probe-error="probeError"
+          :diagnostics-summary-meta="diagnosticsSummaryMeta"
+          :diagnostics-alert="diagnosticsAlert"
+          :busy="blocked || loading || saving || setupBusy"
+          :saving="saving"
+          :restarting="restarting"
+          :dirty="dirty"
+          :path-dirty="pathDirty"
+          :restart-required="snapshot.restartRequired"
+          :can-restart="!!desktop?.restartForSetup"
+          :remote-restart="!!remoteRestart"
+          :controls-locked="controlsLocked"
+          :engine-overridden="isOverridden('engine')"
+          :overrides="snapshot.environmentOverrides"
+          :adoption-changes="adoptionChanges"
+          :can-adopt-python="canAdoptPython"
+          :video-setup-requested="videoSetupRequested"
+          :video-return-target="videoReturnTarget"
+          :video-paths-locked="blocked || loading || saving || setupBusy"
+          :show-local-preparation="showLocalPreparation"
+          :local-preparation-locked="saving || restarting"
+          @edit="Object.assign(draft, $event)"
+          @refresh="refresh"
+          @save="saveSettings"
+          @discard="resetDraft"
+          @restart="restartSetup"
+          @adopt="adoptSettings"
+          @adopt-python="adoptPython"
+          @diagnose="runDiagnose"
+          @video-paths="openVideoPaths"
+          @local-preparation="openLocalPreparation"
+        />
       </template>
 
       <p v-else-if="loading" class="inference-muted" role="status">{{ tInferenceSettingsPanel('loadingSettings') }}</p>
@@ -203,9 +213,8 @@ import type { PreparedInferencePaths } from '@/api/inferenceSetupApi'
 import { useInferenceSettings } from '@/composables/useInferenceSettings'
 import { useInferenceSetup } from '@/composables/control/useInferenceSetup'
 import InferenceCoreCard from './control/InferenceCoreCard.vue'
-import InferenceEngineFields from './control/InferenceEngineFields.vue'
+import InferenceEngineeringDialog, { type EngineeringTab } from './control/InferenceEngineeringDialog.vue'
 import InferencePerformanceForm from './control/InferencePerformanceForm.vue'
-import InferenceResourceDrawer from './control/InferenceResourceDrawer.vue'
 import { accelerationShortLabel, inferenceDeviceLabel } from './control/inferenceHardwareLabels'
 import { tInferenceSettingsPanel } from '@/i18n/inferenceSettingsPanel'
 
@@ -217,9 +226,14 @@ const videoSetupRequested = computed(() => route.query.videoSetup === '1')
 const requestedModel = computed(() => typeof route.query.model === 'string' ? route.query.model : '')
 const videoReturnTarget = computed(() => videoReturnLocation(route.query))
 const emit = defineEmits<{ busy: [value: boolean]; configured: []; ready: [] }>()
-const remoteDetails = ref<HTMLDetailsElement | null>(null)
 const desktop = getDesktopCapabilities()
 const showLocalPreparation = ref(false), restarting = ref(false)
+const engineeringOpen = ref(false)
+const engineeringTab = ref<EngineeringTab>('paths')
+function openEngineering(tab: EngineeringTab = 'paths') {
+  engineeringTab.value = tab
+  engineeringOpen.value = true
+}
 const setupDrawerOpen = ref(false)
 const setupDrawer = ref<HTMLDetailsElement | null>(null), setupLanding = ref<HTMLElement | null>(null)
 const setup = useInferenceSetup(computed(() => snapshot.value?.configured ?? draft),
@@ -227,7 +241,7 @@ const setup = useInferenceSetup(computed(() => snapshot.value?.configured ?? dra
   activated, requestedModel, videoSetupRequested)
 const { sdCppCore, coreOperation } = setup
 const setupWorking = computed(() => setup.busy.value || setup.inspecting.value || setup.activating.value || setup.restarting.value || setup.workspaceSaving.value)
-const setupBusy = computed(() => setupWorking.value || setup.checking.value || setup.operationUncertain.value)
+const setupBusy = computed(() => setupWorking.value || setup.checking.value)
 const modelsRevision = ref(0), coreAttempted = ref(false)
 const controlsLocked = computed(() => props.blocked || loading.value || saving.value || setupBusy.value || restarting.value)
 const isOverridden = (key: string) => snapshot.value?.environmentOverrides.includes(key) ?? false
@@ -307,21 +321,21 @@ const remoteForwardCommand = computed(() => {
 watch([setupWorking, saving, restarting], values => emit('busy', values.some(Boolean)), { immediate: true })
 
 let openedRemote = ''
-watch([() => route.hash, remoteDetails, snapshot], ([hash, details, settings]) => {
+watch([() => route.hash, snapshot], ([hash, settings]) => {
   if (hash !== '#control-remote') {
     openedRemote = ''
     return
   }
-  if (!details || !settings || openedRemote === route.fullPath) return
+  if (!settings || openedRemote === route.fullPath) return
   openedRemote = route.fullPath
-  details.open = true
+  openEngineering('remote')
   showLocalPreparation.value = false
   if (!dirty.value && !setupWorking.value && !settings.environmentOverrides.includes('engine')) {
     if (settings.configured.remoteServe) draft.remoteKey = ''
     draft.engine = 'remote'
   }
 }, { immediate: true })
-watch([remoteDetails, remoteRestart], ([details, pending]) => { if (details && pending) details.open = true })
+watch(remoteRestart, pending => { if (pending) openEngineering('remote') })
 
 function openLocalPreparation() {
   const configured = snapshot.value?.configured
@@ -358,20 +372,16 @@ async function runDiagnose() {
   await diagnose()
 }
 
-const advancedOpen = ref(false)
-const diagnosticsOpen = ref(false)
 async function openVideoPaths() {
-  advancedOpen.value = true
+  openEngineering('paths')
   await nextTick()
   const field = document.querySelector<HTMLElement>('#inference-modelsRoot:not(:disabled), #inference-adapter-python:not(:disabled)')
   field?.scrollIntoView({ block: 'center', behavior: 'instant' })
   field?.focus({ preventScroll: true })
 }
 const pathDirty = computed(() => !!snapshot.value && (['modelsRoot', 'lorasRoot', 'python', 'adapterPython', 'worker'] as const).some(key => draft[key] !== snapshot.value!.configured[key]))
-watch(pathDirty, changed => { if (changed) advancedOpen.value = true })
-watch([() => diagnostics.value?.configuration === 'invalid', probeError], ([invalid, failure]) => {
-  if (invalid || failure) diagnosticsOpen.value = true
-})
+const diagnosticsAlert = computed(() => diagnostics.value?.configuration === 'invalid' || Boolean(probeError.value))
+const engineeringNeedsAttention = computed(() => pathDirty.value || Boolean(remoteRestart.value) || diagnosticsAlert.value)
 
 function retrySettings(event: MouseEvent) {
   (event.currentTarget as HTMLElement).closest('section')?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
@@ -379,7 +389,7 @@ function retrySettings(event: MouseEvent) {
 }
 function fillPreparedPaths(paths: PreparedInferencePaths) {
   for (const key of ['python', 'worker', 'modelsRoot', 'lorasRoot'] as const) draft[key] = paths[key]
-  advancedOpen.value = true
+  openEngineering('paths')
   notice.value = tInferenceSettingsPanel('preparedPathsFilled')
 }
 
@@ -397,14 +407,6 @@ const activeAccelerationBadge = computed(() => {
 
 const engineLabel = (engine: string) => engine === 'native' ? tInferenceSettingsPanel('engineNative') : engine === 'remote' ? tInferenceSettingsPanel('engineRemote') : tInferenceSettingsPanel('engineComfy')
 
-const engineSummaryMeta = computed(() => {
-  const active = snapshot.value?.active
-  if (!active) return ''
-  const parts = [engineLabel(active.engine)]
-  if (active.remoteServe) parts.push(tInferenceSettingsPanel('remoteServeOn'))
-  return parts.join(' · ')
-})
-
 const diagnosticsSummaryMeta = computed(() => {
   if (probe.value) return probe.value.probe.deviceName || inferenceDeviceLabel(probe.value)
   if (diagnostics.value?.configuration === 'invalid') return tInferenceSettingsPanel('diagnosticsNeedsCheck')
@@ -417,8 +419,11 @@ onMounted(async () => { await refresh(); emit('ready') })
 <style scoped>
 .inference-settings { color: var(--text-primary); container-type: inline-size; }
 .inference-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s-3); padding-bottom: var(--s-4); border-bottom: 1px solid var(--border-soft); }
+.inference-heading-copy { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2) var(--s-3); min-inline-size: 0; }
 .inference-heading h2 { margin: 0; font-size: var(--fs-title-sm); }
 .inference-status-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+.inference-eng-trigger { position: relative; }
+.inference-eng-dot { width: 7px; height: 7px; border-radius: var(--r-pill); background: var(--warning-text); flex-shrink: 0; }
 .inference-chip--accent { color: var(--text-primary); border-color: var(--border-strong); }
 .inference-muted { color: var(--text-secondary); margin: var(--s-3) 0 0; }
 .inference-banner {
@@ -444,16 +449,6 @@ onMounted(async () => { await refresh(); emit('ready') })
 .inference-connection p { margin: 0; color: var(--text-secondary); }
 .inference-connection p + .inference-actions { margin-block-start: var(--s-2); }
 .inference-kicker { font-size: var(--fs-label-xs); color: var(--text-secondary); }
-
-.inference-deps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--s-2); }
-.inference-dep-item {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--s-2);
-  padding: var(--s-1) var(--s-2); border-radius: var(--r-sm);
-  border: 1px solid var(--border-soft); background: var(--bg-elevated);
-  font-size: var(--fs-label-xs); min-inline-size: 0;
-}
-.inference-dep-name { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.inference-dep-ver { font-family: var(--font-mono); color: var(--text-primary); flex-shrink: 0; font-variant-numeric: tabular-nums; }
 
 summary { cursor: pointer; min-height: var(--control-height); align-content: center; color: var(--text-primary); }
 .inference-settings .btn { flex-shrink: 0; white-space: nowrap; }

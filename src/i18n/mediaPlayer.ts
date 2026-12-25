@@ -14,7 +14,7 @@ const messages = {
   playbackFailed: "这段媒体暂时无法播放，可重新读取已保存的结果，或下载后查看。",
   loading: "读取中…",
   reload: "重新读取",
-  workspaceChanged: "结果所属工作区已变化，请回到原工作区读取",
+  workspaceChanged: "结果所属工作区已变化，请切回对应工作区读取",
   disconnected: "结果工作区尚未连接，请恢复原连接",
   renewFailed: "播放授权暂时无法续期",
   invalid: "播放授权响应无效，请重新读取",

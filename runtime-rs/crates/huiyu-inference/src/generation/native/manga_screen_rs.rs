@@ -1413,7 +1413,7 @@ pub(super) fn run_manga_job(
     let upstream = rewritten.is_some();
     let mut observation = json!({
         "processor":"manga-screen", "sourceRevision": MANIFEST["revision"], "device":"cpu",
-        "runner":"rust", "validation":"处理完成", "generationVerified":true, "performanceVerified":false,
+        "runner":"rust", "validation":"处理完成", "generationVerified":true,
     });
     let mut rgb = if let Some((image, metadata)) = rewritten {
         observation["rewrite"] = metadata;

@@ -62,7 +62,6 @@
           </ul>
           <label class="preparation-ack"><input v-model="reviewed" type="checkbox">{{ t('reviewed') }}</label>
           <p v-if="workspacePending" role="status">{{ t('restartWorkspace') }}</p>
-          <p v-else-if="workspaceUnconfirmed" role="status">{{ t('workspaceUnconfirmed') }}</p>
           <button class="btn btn-ghost btn-sm" type="button" :disabled="!reviewed || workspaceBlocked" @click="confirmed = true">{{ t('showChecklist') }}</button>
           <div v-if="confirmed && reviewed && !workspaceBlocked" class="download-checklist" role="region" :aria-label="t('modelChecklist')">
             <ol>
@@ -205,13 +204,13 @@ function useLocalSetupDownload(workspace: Ref<string>, ready: Ref<boolean>, onRe
   return { activeId, bytesRead, expectedBytes, phase, progressMessage, notices, failed, download, cancel }
 }
 
-const props = defineProps<{ snapshot: LocalSetupResponse; desktop: boolean; blocked: boolean; workspacePending?: boolean; workspaceUnconfirmed?: boolean }>()
+const props = defineProps<{ snapshot: LocalSetupResponse; desktop: boolean; blocked: boolean; workspacePending?: boolean }>()
 const emit = defineEmits<{ busy: [value: boolean]; workspace: []; refresh: []; 'verification-result': [result: LocalSetupVerificationResult]; 'download-result': [result: LocalSetupDownloadResult] }>()
 const route = ref(props.snapshot.comfy.layout === 'portable' ? 'portable' : props.snapshot.comfy.layout === 'venv' ? 'manual' : 'desktop')
 const reviewed = ref(false), confirmed = ref(false), copyNotice = ref('')
 const models = computed(() => props.snapshot.models.filter(model => model.required))
 const { activeId, bytesRead, expectedBytes, results, notices, verify, cancel } = useLocalSetupVerification(models)
-const workspaceBlocked = computed(() => props.blocked || props.workspacePending || props.workspaceUnconfirmed)
+const workspaceBlocked = computed(() => props.blocked || props.workspacePending)
 const downloadReady = computed(() => reviewed.value && confirmed.value && !workspaceBlocked.value && !activeId.value)
 const { activeId: downloadId, bytesRead: downloadBytes, expectedBytes: downloadExpected, phase: downloadPhase,
   notices: downloadNotices, failed: downloadFailed, download, cancel: cancelDownload } = useLocalSetupDownload(

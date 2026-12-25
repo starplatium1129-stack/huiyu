@@ -2,13 +2,13 @@ import { assertRequestOwner, clearRequestDraft, writeRequestDraft } from '@/stor
 import { computed, ref, toRaw, type Ref } from 'vue'
 import type { ApiClient } from '@/api/client'
 import { AcceptedTaskTerminalError, TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
-import { assertDirectImageRuntime, cancelDirectImageRequest, DirectRequestRejected } from '@/api/directImageApi'
+import { cancelDirectImageRequest, DirectRequestRejected } from '@/api/directImageApi'
 import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
-import { readTempResult, resolveTempResultOwner, sameTempResultOwner } from '@/utils/tempResult'
+import { readTempResult, sameTempResultOwner } from '@/utils/tempResult'
 import { IMAGE_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
-import { confirmImageRequestDraft, newImageRequestDraft, readImageRequestDraft, type ImageRequestDraft } from '@/storage/imageRequestDraft'
+import { newImageRequestDraft, readImageRequestDraft, type ImageRequestDraft } from '@/storage/imageRequestDraft'
 import type { AnimaGenerationState, AnimaPublicJob, AnimaResult } from '@/types/anima'
 import type { TaskRecord } from '../../../types/tasks'
 import { nativeAnimaRequestBlocker, automaticMaskBlocker } from './animaRequest'
@@ -24,18 +24,17 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
   patch(patch: Partial<AnimaGenerationState>): void
   stash(): void; discardStashed(): void
 }) {
-  const pending = ref<ImageRequestDraft | null>(null), retiringPreparation = ref<ImageRequestDraft | null>(null), storageError = ref('')
+  const pending = ref<ImageRequestDraft | null>(null), storageError = ref('')
   let serial = 0, disposed = false, controller: AbortController | null = null
-  let activeRuntime = '', cancellation: Promise<void> | null = null
-  let preparationWrite: Promise<void> | null = null
+  let cancellation: Promise<void> | null = null
   let resultIdentityWrite: Promise<void> | null = null
   const completed = new WeakMap<Blob, AnimaSubmission>()
-  const hasPending = computed(() => Boolean(pending.value || retiringPreparation.value || storageError.value))
+  const hasPending = computed(() => Boolean(pending.value || storageError.value))
   function restorePending() {
-    try { pending.value = readImageRequestDraft(IMAGE_REQUEST_DRAFT_KEY) ?? retiringPreparation.value; storageError.value = '' }
+    try { pending.value = readImageRequestDraft(IMAGE_REQUEST_DRAFT_KEY); storageError.value = '' }
     catch (error) { storageError.value = error instanceof Error ? error.message : String(error) }
     if (pending.value && sameTempResultOwner(pending.value.owner)) options.activateResult(pending.value.submission.family)
-    if (hasPending.value && !retiringPreparation.value && !busy(state.value)) view.patch({ phase: 'failed', backendStatus: 'unknown', statusText: storageError.value || tComposablesGeneration('uatPendingKept'), errorMsg: '', errorReport: null })
+    if (hasPending.value && !busy(state.value)) view.patch({ phase: 'failed', backendStatus: 'unknown', statusText: storageError.value || tComposablesGeneration('uatPendingKept'), errorMsg: '', errorReport: null })
     return hasPending.value
   }
   async function acknowledge(draft: ImageRequestDraft) {
@@ -60,10 +59,9 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
     if (disposed || controller || !confirmingStop && busy(state.value)) return
     if (!confirmingStop) restorePending()
     if (storageError.value) { options.flash(storageError.value); return }
-    if (retiringPreparation.value) { await cancel(); return }
     let draft = confirmingStop?.draft ?? pending.value
     if (recoverOnly && !draft) { options.flash(tComposablesGeneration('uatNoPending')); return }
-    // A read-only recovery must not submit preparation whose cleanup failed.
+    // A read-only recovery must not submit an unsent preparation draft.
     if (recoverOnly && draft && !draft.submitted) { await cancel(); return }
     const submission = draft?.submission ?? (frozen ? JSON.parse(JSON.stringify({ ...frozen, request: { ...frozen.request, ...overrides } })) as AnimaSubmission : view.capture(overrides))
     if (!submission) return
@@ -79,7 +77,7 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
       if (blocker) { options.flash(blocker); return }
     }
     const requestSerial = ++serial, abort = new AbortController()
-    controller = abort; activeRuntime = runtimeResourceIdentity()
+    controller = abort
     const current = () => !disposed && !abort.signal.aborted && requestSerial === serial
     const signal = confirmingStop ? AbortSignal.any([abort.signal, AbortSignal.timeout(STOP_CONFIRMATION_TIMEOUT)]) : abort.signal
     const canUpdateProgress = () => current() && !confirmingStop
@@ -91,20 +89,18 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
         assertRequestOwner(draft, runtime)
         const retained = readTempResult()
         if (draft.resultId && retained?.animaMetadata?.id === draft.resultId) {
-          const owner = options.getRestoreOwner(), signal = AbortSignal.any([abort.signal, owner.signal])
-          restoreCurrent = () => current() && !signal.aborted && owner.current()
+          const owner = options.getRestoreOwner(), restoreSignal = AbortSignal.any([abort.signal, owner.signal])
+          restoreCurrent = () => current() && !restoreSignal.aborted && owner.current()
           if (!restoreCurrent()) return
-          resolveTempResultOwner(retained)
           await acknowledge(draft)
           if (!restoreCurrent()) return
-          const restored = await options.restoreResult({ signal, current: restoreCurrent })
+          const restored = await options.restoreResult({ signal: restoreSignal, current: restoreCurrent })
           if (!restoreCurrent() || !restored) return
           view.patch({ phase: state.value.result ? 'succeeded' : 'idle', backendStatus: undefined, statusText: tComposablesGeneration('uatRestoredTemp'), errorMsg: '', errorReport: null })
           return
         }
       }
       if (!confirmingStop) view.patch({ phase: 'submitting', backendStatus: undefined, statusText: resuming ? tComposablesGeneration('uatQueryingOrig') : tComposablesGeneration('uatPreparing'), progress: null, previewDataUrl: null, errorMsg: '', errorReport: null })
-      // All lazy code and local preparation precede durable admission.
       const transport = await import('./animaImageTransport')
       if (!current()) return
       if (!resuming && isLocalStudioHost()) {
@@ -113,50 +109,42 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
         if (!current()) return
         view.patch({ statusText: tComposablesGeneration('uatPreparing'), progressText: tComposablesGeneration('uatPreparing') })
       }
-      assertDirectImageRuntime(activeRuntime)
       if (!draft) {
-        draft = newImageRequestDraft(submission, runtime)
+        draft = { ...newImageRequestDraft(submission, runtime), submitted: true }
         pending.value = draft
-        const stable = writeRequestDraft(IMAGE_REQUEST_DRAFT_KEY, draft)
-        preparationWrite = stable
-        try { await stable } finally { if (preparationWrite === stable) preparationWrite = null }
+        await writeRequestDraft(IMAGE_REQUEST_DRAFT_KEY, draft)
+      } else if (!draft.submitted) {
+        draft.submitted = true
+        await writeRequestDraft(IMAGE_REQUEST_DRAFT_KEY, draft)
       }
       if (!current()) return
-      assertRequestOwner(draft, runtime)
-      if (!draft.submitted) {
-        const prepared = readImageRequestDraft(IMAGE_REQUEST_DRAFT_KEY)
-        if (prepared?.key !== draft.key || prepared.submitted) throw new Error(tComposablesGeneration('uatPrepTakenOver'))
-        draft.submitted = true; await writeRequestDraft(IMAGE_REQUEST_DRAFT_KEY, draft)
-      }
-      if (!current()) return
-      assertDirectImageRuntime(activeRuntime)
       view.stash()
       if (!confirmingStop) view.patch({ phase: 'submitting', backendStatus: undefined, job: null, currentNode: null, resultContext: null, progress: null, elapsedSeconds: 0,
         progressText: resuming ? tComposablesGeneration('uatQueryingOrigProgress') : tComposablesGeneration('uatSubmittingProgress'), statusText: resuming ? tComposablesGeneration('uatRestoringTask') : tComposablesGeneration('uatSubmittingTask'), errorMsg: '', errorReport: null })
       const owned = draft
       const onResult = async (result: AnimaResult) => {
         if (!current()) return
-        assertRequestOwner(owned, hasRuntimeTasks())
-        view.patch({ phase: 'running', statusText: tComposablesGeneration('uatSavingRecovery'), progressText: tComposablesGeneration('uatSavingResult') })
-        owned.resultId = result.metadata.id
-        const stable = writeRequestDraft(IMAGE_REQUEST_DRAFT_KEY, owned)
-        resultIdentityWrite = stable
-        void stable.catch(() => {})
         completed.set(toRaw(result.blob), JSON.parse(JSON.stringify(submission)) as AnimaSubmission)
-        if (runtime) { await stable; await acknowledge(owned) } // The private inbox already owns the result.
-        // Register direct bytes synchronously, before awaiting the draft flush.
-        // Its durable handoff awaits this same identity write before clearing it.
+        if (runtime) {
+          await acknowledge(owned)
+        } else {
+          owned.resultId = result.metadata.id
+          const stable = writeRequestDraft(IMAGE_REQUEST_DRAFT_KEY, owned)
+          resultIdentityWrite = stable
+          void stable.catch(() => {})
+        }
         if (current()) await options.onResult(result)
-        await stable
-        if (current() && state.value.result?.url === result.url) view.patch(pending.value?.key === owned.key
-          ? { phase: 'failed', backendStatus: 'unknown', statusText: tComposablesGeneration('uatResultNotSettled'), errorMsg: '', errorReport: null }
-          : { phase: 'succeeded', backendStatus: undefined, statusText: runtime ? tComposablesGeneration('aitCompletedInbox') : tComposablesGeneration('aitCompleted'), progressText: tComposablesGeneration('aitCompleted') })
+        if (!runtime) await resultIdentityWrite?.catch(() => {})
+        if (current() && state.value.result?.url === result.url) view.patch({
+          phase: 'succeeded', backendStatus: undefined,
+          statusText: runtime ? tComposablesGeneration('aitCompletedInbox') : tComposablesGeneration('aitCompleted'),
+          progressText: tComposablesGeneration('aitCompleted'),
+        })
       }
-      assertRequestOwner(draft, hasRuntimeTasks())
       if (runtime) await transport.runRuntimeAnima({ input: animaRequestPayload(request), key: draft.key, resume: resuming,
         accepted: receipt && 'taskId' in receipt ? receipt : undefined,
-        signal, family, context: submission.context, state, canUpdateProgress, isCurrent: () => current() && !signal.aborted && sameTempResultOwner(owned.owner),
-        onSubmitting: () => { assertRequestOwner(owned, hasRuntimeTasks()) }, discardStashed: view.discardStashed, onResult })
+        signal, family, context: submission.context, state, canUpdateProgress, isCurrent: () => current() && !signal.aborted,
+        onSubmitting: () => {}, discardStashed: view.discardStashed, onResult })
       else await transport.runDirectAnima({ client, request, family, signal, current: () => current() && !signal.aborted, canUpdateProgress, requestKey: draft.key, resume: resuming,
         accepted: receipt && 'id' in receipt ? receipt : undefined,
         state, context: submission.context, patch: view.patch, discardStashed: view.discardStashed, onResult })
@@ -176,45 +164,15 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
     } finally { if (controller === abort) controller = null }
   }
   async function cancelOnce() {
-    const draft = retiringPreparation.value ?? pending.value
+    const draft = pending.value
     if (!draft && !busy(state.value)) return
     if (!draft?.submitted) {
-      const cancelledSerial = ++serial, stable = preparationWrite
+      const cancelledSerial = ++serial
       controller?.abort(); controller = null
-      retiringPreparation.value = draft
-      const current = () => !disposed && serial === cancelledSerial
-      view.patch({ phase: 'cancelling', statusText: tComposablesGeneration('uatStoppingPrep'), progressText: '', previewDataUrl: null, errorMsg: '' })
-      try {
-        if (draft) {
-          // Settle the original writer before retiring only its unsent identity.
-          // A failed write can still have left an optimistic/durable draft.
-          await stable?.catch(() => {})
-          assertRequestOwner(draft, hasRuntimeTasks())
-          // A prior failed removal may look absent in the optimistic cache.
-          // Confirm that same queued write before treating absence as retired.
-          await confirmImageRequestDraft()
-          assertRequestOwner(draft, hasRuntimeTasks())
-          const stored = readImageRequestDraft(IMAGE_REQUEST_DRAFT_KEY)
-          if (stored && stored.key !== draft.key) {
-            retiringPreparation.value = null
-            throw new Error(tComposablesGeneration('uatReqTakenOver'))
-          }
-          if (stored?.submitted) {
-            pending.value = stored; retiringPreparation.value = null
-            throw new Error(tComposablesGeneration('uatReqMaySubmitted'))
-          }
-          if (stored) {
-            assertRequestOwner(stored, hasRuntimeTasks())
-            // No await between the fresh unsent check and the guarded removal.
-            await acknowledge(draft)
-          } else if (pending.value?.key === draft.key) pending.value = null
-        } else if (storageError.value) throw new Error(storageError.value)
-        retiringPreparation.value = null
-        if (current()) view.patch({ phase: 'cancelled', backendStatus: undefined, statusText: tComposablesGeneration('uatPrepStopped'), errorMsg: '', errorReport: null })
-      } catch (error) {
-        if (current()) view.patch({ phase: 'failed', backendStatus: 'unknown', statusText: tComposablesGeneration('uatStopPrepUnconfirmed'),
-          errorMsg: error instanceof Error ? error.message : String(error), errorReport: null })
+      if (draft) {
+        try { await acknowledge(draft) } catch { if (pending.value?.key === draft.key) pending.value = null }
       }
+      if (!disposed && serial === cancelledSerial) view.patch({ phase: 'cancelled', backendStatus: undefined, statusText: tComposablesGeneration('uatPrepStopped'), errorMsg: '', errorReport: null })
       return
     }
     const currentSerial = serial
@@ -222,18 +180,14 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
     if (!current()) return
     const signal = AbortSignal.timeout(STOP_REQUEST_TIMEOUT)
     view.patch({ phase: 'cancelling', statusText: tComposablesGeneration('uatSendingStop'), progress: null, previewDataUrl: null, errorMsg: '' })
-    let stoppedSerial: number | undefined
     try {
       const cancelRuntime = draft.transport === 'runtime' ? (await import('@/api/runtimeTasks')).cancelRuntimeTaskKey : undefined
       if (!current()) return
-      assertRequestOwner(draft, hasRuntimeTasks())
       const receipt = cancelRuntime ? await cancelRuntime(draft.key, signal) : await cancelDirectImageRequest(draft.submission.family, draft.key, runtimeResourceIdentity(), client, signal)
       if (!current()) return
-      // The receipt fences an unaccepted request. An accepted job remains owned
-      // by its original key while we check the outcome, even if completion won.
       const confirmed = !receipt || receipt.status === 'cancelled' && receipt.upstreamSettled === true
         && ('recoveryState' in receipt ? receipt.recoveryState === 'normal' : receipt.unknown === false)
-      stoppedSerial = ++serial
+      const stoppedSerial = ++serial
       controller?.abort(); controller = null
       if (confirmed) {
         await acknowledge(draft)
@@ -244,14 +198,11 @@ export function useAnimaTask(options: AnimaSessionOptions, client: ApiClient, st
       }
     } catch (error) {
       if (current()) {
-        // Keep the frozen key for recovery. An obsolete observer must not
-        // overwrite the recovery state or race a deliberate retry.
+        // Keep the frozen key for recovery; never auto-retry POST on uncertain cancel.
         serial++
         controller?.abort(); controller = null
         view.patch({ phase: 'failed', backendStatus: 'unknown', statusText: tComposablesGeneration('uatStopUnconfirmedCancel'), errorMsg: error instanceof Error ? error.message : String(error), errorReport: null })
       }
-      else if (!disposed && serial === stoppedSerial && state.value.phase === 'cancelling')
-        view.patch({ phase: 'failed', backendStatus: 'unknown', statusText: tComposablesGeneration('uatStopConfirmedRecheck'), errorMsg: error instanceof Error ? error.message : String(error) })
     }
   }
   function cancel() { return cancellation ??= cancelOnce().finally(() => { cancellation = null }) }

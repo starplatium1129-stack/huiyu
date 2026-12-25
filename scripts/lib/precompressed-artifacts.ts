@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { promisify } from 'node:util';
-import { atomicWrite } from './maintenance-lease.ts';
+import { writeBytesAtomic } from './atomic-files.ts';
 import { object, readJson } from './resource-install-fs.ts';
 
 const brotliCompress = promisify(zlib.brotliCompress);
@@ -115,7 +115,7 @@ export function distCompressionCache(root: string) {
     commit() {
       if (!loaded) return;
       if (next.size === previous.size && [...next].every(([key, pair]) => previous.get(key) === pair)) return;
-      try { atomicWrite(file, JSON.stringify(Object.fromEntries(next)), true); }
+      try { writeBytesAtomic(file, JSON.stringify(Object.fromEntries(next))); }
       catch { /* Cache I/O must not invalidate a successful build. */ }
     },
   };
@@ -227,7 +227,7 @@ export function verifiedSidecarCache(root: string) {
         const p = previous.get(k);
         return p && p.every((item, i) => item === v[i]);
       })) return;
-      try { atomicWrite(file, JSON.stringify(Object.fromEntries(next)), true); }
+      try { writeBytesAtomic(file, JSON.stringify(Object.fromEntries(next))); }
       catch { /* Cache I/O must not invalidate a successful build. */ }
     },
   };

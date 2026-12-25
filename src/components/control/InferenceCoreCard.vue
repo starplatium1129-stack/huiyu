@@ -1,33 +1,39 @@
 <template>
-  <section class="inference-perf-card inference-core" aria-labelledby="inference-core-title">
+  <section class="inference-perf-card inference-core" :data-compact="coreReadyCompact ? 'true' : undefined" aria-labelledby="inference-core-title">
     <div class="inference-card-head">
-      <h3 id="inference-core-title">{{ inferenceCoreCardText('title') }}</h3>
-      <span v-if="sdCppCore" class="inference-chip" role="status">{{ sdCppCoreBadge }}</span>
+      <div class="inference-core-title-row">
+        <h3 id="inference-core-title">{{ inferenceCoreCardText('title') }}</h3>
+        <span class="inference-tech-pill">sd.cpp</span>
+        <span v-if="sdCppCore" class="inference-chip inference-core-state" :data-ready="sdCppCore.installed && !sdCppCore.outdated ? 'true' : undefined" role="status">{{ sdCppCoreBadge }}</span>
+      </div>
+      <div v-if="coreReadyCompact" class="inference-inline-actions">
+        <button class="btn btn-ghost btn-sm" type="button" @click="emit('manage')">{{ inferenceCoreCardText('manageModels') }}</button>
+      </div>
     </div>
-    <p v-if="sdCppCore" class="inference-core-note">
-      {{ sdCppCore.installed ? inferenceCoreCardText('readyNote')
-        : inferenceCoreCardText('releaseNote', { value: sdCppCore.outdated ? inferenceCoreCardText('updateTo') : inferenceCoreCardText('install'), release: sdCppCore.release, value2: formatSetupBytes(sdCppCore.downloadBytes), value3: sdCppCore.outdated ? inferenceCoreCardText('replaceOld') : '' }) }}
-    </p>
-    <p v-else class="inference-core-note" role="status">{{ setup.checking.value ? inferenceCoreCardText('checking') : inferenceCoreCardText('unknown') }}</p>
-    <p v-if="sdCppCore?.acceleration" class="inference-core-note">
-      {{ inferenceCoreCardText('acceleration', { architecture: sdCppCore.acceleration.architecture, value: sdCppCore.acceleration.installed ? inferenceCoreCardText('ready') : formatSetupBytes(sdCppCore.acceleration.downloadBytes) }) }}
-    </p>
-    <p v-if="coreBlocker" class="inference-core-note" role="status">{{ coreBlocker }}</p>
-    <div class="inference-inline-actions">
-      <button v-if="coreAttempted && setup.operationUncertain.value && !setup.operation.value" class="btn btn-primary btn-sm" type="button" :disabled="setup.checking.value" @click="setup.reconcile">{{ inferenceCoreCardText('resumeCheck') }}</button>
-      <button v-else-if="sdCppCore && (!sdCppCore.installed || sdCppCore.acceleration?.installed === false)" class="btn btn-primary btn-sm" type="button"
-        :disabled="!canInstallSdCppCore" aria-describedby="inference-core-consent" @click="installCore">
-        {{ sdCppCore.installed ? inferenceCoreCardText('prepareAcceleration') : sdCppCore.outdated ? inferenceCoreCardText('updateCore') : inferenceCoreCardText('installCore') }}
-      </button>
-      <button v-else-if="!sdCppCore" class="btn btn-ghost btn-sm" type="button" :disabled="setup.checking.value" @click="setup.recheck">{{ inferenceCoreCardText('checkCore') }}</button>
-      <button class="btn btn-ghost btn-sm" type="button" @click="emit('manage')">{{ inferenceCoreCardText('manageModels') }}</button>
-    </div>
-    <p v-if="sdCppCore && (!sdCppCore.installed || sdCppCore.acceleration?.installed === false)" id="inference-core-consent" class="inference-core-note">{{ inferenceCoreCardText('consent') }}<a v-if="sdCppLicense" :href="sdCppLicense" target="_blank" rel="noopener noreferrer">{{ inferenceCoreCardText('license') }}</a><span v-else>{{ inferenceCoreCardText('license') }}</span>。
-    </p>
+    <template v-if="!coreReadyCompact">
+      <p v-if="sdCppCore" class="inference-core-note">
+        {{ sdCppCore.installed ? inferenceCoreCardText('readyNote')
+          : inferenceCoreCardText('releaseNote', { value: sdCppCore.outdated ? inferenceCoreCardText('updateTo') : inferenceCoreCardText('install'), release: sdCppCore.release, value2: formatSetupBytes(sdCppCore.downloadBytes), value3: sdCppCore.outdated ? inferenceCoreCardText('replaceOld') : '' }) }}
+      </p>
+      <p v-else class="inference-core-note" role="status">{{ setup.checking.value ? inferenceCoreCardText('checking') : inferenceCoreCardText('unknown') }}</p>
+      <p v-if="sdCppCore?.acceleration" class="inference-core-note">
+        {{ inferenceCoreCardText('acceleration', { architecture: sdCppCore.acceleration.architecture, value: sdCppCore.acceleration.installed ? inferenceCoreCardText('ready') : formatSetupBytes(sdCppCore.acceleration.downloadBytes) }) }}
+      </p>
+      <p v-if="coreBlocker" class="inference-core-note" role="status">{{ coreBlocker }}</p>
+      <div class="inference-inline-actions">
+        <button v-if="sdCppCore && (!sdCppCore.installed || sdCppCore.acceleration?.installed === false)" class="btn btn-primary btn-sm" type="button"
+          :disabled="!canInstallSdCppCore" aria-describedby="inference-core-consent" @click="installCore">
+          {{ sdCppCore.installed ? inferenceCoreCardText('prepareAcceleration') : sdCppCore.outdated ? inferenceCoreCardText('updateCore') : inferenceCoreCardText('installCore') }}
+        </button>
+        <button v-else-if="!sdCppCore" class="btn btn-ghost btn-sm" type="button" :disabled="setup.checking.value" @click="setup.recheck">{{ inferenceCoreCardText('checkCore') }}</button>
+        <button class="btn btn-ghost btn-sm" type="button" @click="emit('manage')">{{ inferenceCoreCardText('manageModels') }}</button>
+      </div>
+      <p v-if="sdCppCore && (!sdCppCore.installed || sdCppCore.acceleration?.installed === false)" id="inference-core-consent" class="inference-core-note">{{ inferenceCoreCardText('consent') }}<a v-if="sdCppLicense" :href="sdCppLicense" target="_blank" rel="noopener noreferrer">{{ inferenceCoreCardText('license') }}</a><span v-else>{{ inferenceCoreCardText('license') }}</span>。
+      </p>
+    </template>
     <SetupTransferProgress v-if="coreProgressAtTop && coreOperation?.status === 'running'" :title="runnerOperation ? inferenceCoreCardText('installRunner') : inferenceCoreCardText('prepareCore')" :phase="setupTransferPhase(coreOperation)"
       :received="coreOperation.downloadedBytes" :total="coreOperation.totalBytes" :current-file="coreOperation.currentFile" :message="setup.message.value || coreOperation.message">
-      <button v-if="setup.operationUncertain.value" class="btn btn-quiet btn-sm" type="button" :disabled="setup.checking.value" @click="setup.reconcile">{{ inferenceCoreCardText('resumeCheck') }}</button>
-      <button v-else class="btn btn-quiet btn-sm" type="button" :disabled="!setup.canCancel.value" @click="setup.cancel">{{ ['pending', 'accepted'].includes(setup.cancelState.value) ? inferenceCoreCardText('cancelling') : inferenceCoreCardText('cancel') }}</button>
+      <button class="btn btn-quiet btn-sm" type="button" :disabled="!setup.canCancel.value" @click="setup.cancel">{{ setup.cancelling.value ? inferenceCoreCardText('cancelling') : inferenceCoreCardText('cancel') }}</button>
     </SetupTransferProgress>
     <p v-if="setup.error.value && feedbackInCore" class="inference-inline-error" role="alert">{{ setup.error.value }}</p>
     <details v-if="nativeRunners" class="inference-runners-drawer">
@@ -114,6 +120,13 @@ const props = defineProps<{
 const emit = defineEmits<{ attempt: []; manage: [] }>()
 const { sdCppCore, coreOperation, canInstallSdCppCore, nativeRunners, runnerOperation } = props.setup
 const sdCppLicense = computed(() => sdCppCore.value?.sources?.find(source => source.licenseUrl)?.licenseUrl)
+const coreReadyCompact = computed(() => Boolean(
+  sdCppCore.value?.installed
+  && !sdCppCore.value.outdated
+  && sdCppCore.value.acceleration?.installed !== false
+  && coreOperation.value?.status !== 'running'
+  && !props.setup.error.value
+))
 const sdCppCoreBadge = computed(() => {
   const core = sdCppCore.value
   if (core?.installed) return inferenceCoreCardText('readyBackend', { value: core.backend === 'cuda' ? 'CUDA 12' : 'Vulkan' })
@@ -183,6 +196,15 @@ function runnerSubtitle(runner: NativeRunnerStatus): string {
 
 <style scoped>
 .inference-core .inference-card-head { flex-wrap: wrap; }
+.inference-core[data-compact="true"] { gap: var(--s-2); padding: var(--s-3) var(--s-4); background: var(--bg-base); }
+.inference-core-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2); min-inline-size: 0; }
+.inference-tech-pill {
+  padding: 1px var(--s-2); border-radius: var(--r-pill); border: 1px solid var(--border-soft);
+  background: var(--bg-surface); color: var(--text-muted); font-family: var(--font-mono); font-size: var(--fs-mono-xs);
+}
+.inference-core-state::before { content: ""; inline-size: 6px; block-size: 6px; border-radius: var(--r-pill); border: 1.5px solid currentColor; flex: none; }
+.inference-core-state[data-ready="true"] { border-color: color-mix(in srgb, var(--success) 38%, transparent); background: color-mix(in srgb, var(--success) 12%, var(--bg-surface)); color: var(--success-text); font-weight: 600; }
+.inference-core-state[data-ready="true"]::before { border: 0; background: currentColor; }
 .inference-runners-drawer { margin-block-start: var(--s-2); border-top: 1px solid var(--border-soft); padding-block-start: var(--s-1); }
 .inference-runners-list { display: grid; gap: var(--s-2); padding-block: var(--s-2) var(--s-1); }
 .inference-runner-row {

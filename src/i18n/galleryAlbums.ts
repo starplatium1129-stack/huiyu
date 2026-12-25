@@ -1,7 +1,7 @@
 import { createLocaleBook } from './runtime'
 
 const messages = {
-  countUnknown: "数量待确认",
+  countUnknown: "数量未知",
   openAlbum: "打开画册",
   emptyAlbum: "空画册",
   smartAlbum: "智能画册",

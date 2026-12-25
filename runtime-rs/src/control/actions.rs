@@ -335,7 +335,7 @@ impl ControlService {
             return Err(ApiError::new(
                 502,
                 "OLLAMA_UNLOAD_UNCONFIRMED",
-                "无法确认聊天模型已全部卸载",
+                "聊天模型未能全部卸载，请重试",
             ));
         }
         Ok(())

@@ -35,7 +35,7 @@
 /* ── 配置态 ── */
 .batch-config-row { @apply tw:flex tw:flex-wrap; gap: var(--s-4) var(--s-6); }
 .batch-field { @apply tw:grid tw:gap-s-2; }
-.batch-seg button { @apply tw:text-label-sm tw:cursor-pointer; }
+.batch-seg button { @apply tw:inline-flex tw:items-center tw:gap-s-1 tw:text-label-sm tw:cursor-pointer; }
 
 .batch-scene-toolbar { @apply tw:flex tw:flex-wrap tw:gap-s-2 tw:items-center; }
 .batch-scene-toolbar .studio-search { flex: 1 1 200px; }

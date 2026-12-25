@@ -153,7 +153,7 @@ impl Service {
                     return Err(error(
                         409,
                         "BATCH_RECOVERY_REVIEW",
-                        "已提交分镜尚未确认完成",
+                        "已提交的分镜尚未完成",
                     ));
                 }
                 let (names, link) = {
@@ -312,7 +312,7 @@ impl Service {
             return Err(error(
                 409,
                 "BATCH_RECOVERY_REVIEW",
-                "分镜上游尚未确认终止，不能重抽",
+                "原分镜仍在运行，请停止后再重抽",
             ));
         }
         let concat = {

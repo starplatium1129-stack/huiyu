@@ -7,7 +7,6 @@ import type { InpaintSource } from '@/components/inpaint/useInpaintImageSource'
 import type { AnimaCompositionBindings } from '@/composables/generation/useAnimaComposition'
 import type { useAnimaInpaint } from '@/composables/generation/useAnimaInpaint'
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
-import type { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks'
 import type { useDirectorDerived } from '@/composables/scene/directorScenes'
 import type { useDirectorEngine } from '@/composables/scene/useDirectorEngine'
 import type { useDirectorPopular } from '@/composables/scene/useDirectorPopular'
@@ -20,7 +19,6 @@ import type { useSceneStore } from '@/stores/sceneStore'
 import type { AnimaPhase } from '@/types/anima'
 import type { PromptBatchRunnersDeps } from './usePromptBatchRunners'
 import type { usePromptMaterials, VoiceStudioHandle } from './usePromptLifecycle'
-import type { usePromptSdQueue } from './usePromptSdQueue'
 import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 export const BUSY_HINT = computed(() => tComposablesPrompt('ppbBusyHint'))
@@ -155,11 +153,9 @@ type Engine = ReturnType<typeof useDirectorEngine>
 type Derived = ReturnType<typeof useDirectorDerived>
 type Popular = ReturnType<typeof useDirectorPopular>
 type Materials = ReturnType<typeof usePromptMaterials>
-type Queue = ReturnType<typeof usePromptSdQueue>
 type Assembly = ReturnType<typeof useUnifiedPromptAssembly>
 type Inpaint = ReturnType<typeof useAnimaInpaint>
 type Compare = ReturnType<typeof useCompareSnapshots<ResultSnapshot>>
-type LegacySd = ReturnType<typeof useLegacySdTasks>
 
 /** Ref identities are shared with their owners; each async panel receives only its own contract. */
 export interface PromptMaterialBindings extends
@@ -209,15 +205,12 @@ export interface PromptHealthBindings {
 export interface PromptDeliveryBindings extends Pick<Engine, 'generationBusy'> {
   pb: Pick<Store, 'char' | 'activeScene' | 'story'>
   voiceStudioRef: Ref<VoiceStudioHandle | null>
-  legacyProgress: Readonly<Ref<number | null>>
   animaOnline: Readonly<Ref<boolean>>
   scenes: Readonly<Ref<ReturnType<PromptBatchRunnersDeps['sceneBlueprints']>>>
-  sdQueue: Pick<Queue['sdQueue'], 'total' | 'done' | 'paused' | 'activeJob' | 'queue' | 'pause' | 'resume' | 'clear' | 'remove'>
   BUSY_HINT: Readonly<Ref<string>>
   autoSaveToGallery: Ref<boolean>
   batchRunning: Ref<boolean>
   batchOpen: Ref<boolean>
-  queuePausedReason: Readonly<Ref<string>>
   batchPanelDeps: PromptBatchRunnersDeps
 }
 
@@ -245,7 +238,6 @@ export interface PromptDialogBindings extends Pick<Engine, 'displayResultSeed' |
 interface PromptWorkspaceBindingsDeps {
   pb: Store
   sceneStore: SceneStore
-  sd: LegacySd
   drawEngine: Ref<DrawEngine>
   currentCharacterId: Readonly<Ref<string>>
   animaSession: Anima
@@ -254,8 +246,6 @@ interface PromptWorkspaceBindingsDeps {
   generationPresentation: Readonly<Ref<GenerationPresentation>>
   unified: Assembly
   materials: Materials
-  sdQueue: Queue['sdQueue']
-  runJob: Queue['runJob']
   inpaint: Pick<Inpaint, 'inpaintOpen' | 'inpaintCharacter' | 'handleInpaintSubmit'>
   compare: Pick<Compare, 'prevResult' | 'lastResult' | 'compareOpen' | 'close'>
   compareSaving: Readonly<Ref<Record<CompareSide, boolean>>>
@@ -276,19 +266,18 @@ interface PromptWorkspaceBindingsDeps {
   retryAnima: () => void
   onArtistLimitReached: (max: number) => void
   copyPrompt: () => Promise<boolean>
-  queuePausedReason: Readonly<Ref<string>>
   retryInitialization: () => Promise<void>
 }
 
 /** Projects workspace state into explicit per-panel capability contracts. */
 export function createPromptWorkspaceBindings(deps: PromptWorkspaceBindingsDeps) {
   const {
-    pb, sceneStore, sd, drawEngine, currentCharacterId, animaSession, engine,
-    generationBusy, generationPresentation, unified, materials, sdQueue, runJob,
+    pb, sceneStore, drawEngine, currentCharacterId, animaSession, engine,
+    generationBusy, generationPresentation, unified, materials,
     inpaint, compare, compareSaving, saveCompareSnapshot, applyCompareSeed, displayedResultHistoryId, inpaintPreparing, compositionPreparing,
     cancelCompositionPreparation, voiceStudioRef, autoSaveToGallery, batchRunning, batchOpen,
     engineTitle, resetSdParams, reuseSuccessfulRecipe, reuseLastSeed, retryAnima,
-    onArtistLimitReached, copyPrompt, queuePausedReason, retryInitialization,
+    onArtistLimitReached, copyPrompt, retryInitialization,
   } = deps
 
   const animaState = animaSession.state
@@ -296,10 +285,8 @@ export function createPromptWorkspaceBindings(deps: PromptWorkspaceBindingsDeps)
   // ── 多场景批量出图（编排由 BatchSceneDrawPanel 持有，宿主只注入依赖快照）──
   const batchPanelDeps: PromptBatchRunnersDeps = {
     pb,
-    sd,
     negativePrompt: unified.negativePrompt,
     animaState,
-    runJob,
     sceneBlueprints: () => sceneStore.sceneBlueprints,
     scenes: () => pb.scenes,
     currentPlan: () => unified.structuredPlan.value,
@@ -421,26 +408,13 @@ export function createPromptWorkspaceBindings(deps: PromptWorkspaceBindingsDeps)
       story: toRef(pb, 'story'),
     }),
     voiceStudioRef,
-    legacyProgress: computed(() => sd.progress.value === null ? null : sd.progress.value / 100),
     animaOnline: computed(() => animaState.value.online),
     scenes: toRef(sceneStore, 'sceneBlueprints'),
     generationBusy,
-    sdQueue: {
-      total: sdQueue.total,
-      done: sdQueue.done,
-      paused: sdQueue.paused,
-      activeJob: sdQueue.activeJob,
-      queue: sdQueue.queue,
-      pause: sdQueue.pause,
-      resume: sdQueue.resume,
-      clear: sdQueue.clear,
-      remove: sdQueue.remove,
-    },
     BUSY_HINT,
     autoSaveToGallery,
     batchRunning,
     batchOpen,
-    queuePausedReason,
     batchPanelDeps,
   }
 

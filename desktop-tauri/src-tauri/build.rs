@@ -3,7 +3,6 @@ fn main() {
         tauri_build::Attributes::new().app_manifest(
             tauri_build::AppManifest::new().commands(&[
                 "desktop_bootstrap",
-                "desktop_maintenance_ack",
                 "open_resource_assistant",
                 "resource_assistant_status",
                 "resource_assistant_sync",

@@ -240,7 +240,7 @@ Page({
       this.setData({ busy: false, draftPath: '', hasPhoto: false, text: '', uncertain: false, screen: 'result' })
       await this.presentAnswer(epoch, question)
     } catch (error) {
-      if (this.current(epoch)) this.setData({ busy: false, uncertain: Boolean(this.record.clientKey), feedback: notice(error, '提交未确认，可用原内容重试。') })
+      if (this.current(epoch)) this.setData({ busy: false, uncertain: Boolean(this.record.clientKey), feedback: notice(error, '提交失败，可用原内容重试。') })
     }
   },
 

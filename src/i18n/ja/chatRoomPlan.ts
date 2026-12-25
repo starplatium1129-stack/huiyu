@@ -39,8 +39,8 @@ export default {
   add: "別の ChatGPT アカウントを追加",
   appLimits: "ChatGPT 設定でアプリの上限を管理（新しいウィンドウで開く）",
   usageSettings: "ChatGPT の利用状況と上限",
-  policy: "利用枠は ChatGPT ウェブ版などと共通で、OpenAI の利用規約とコンテンツポリシーが適用されます。この端末での個人利用のみで、リモートのゲストとは共有されません。",
+  policy: "本端末での個人利用専用です。OpenAI の規約のもと ChatGPT の利用枠を共有します。",
   activeNotice: "ChatGPT サブスクリプションを使用中",
-  usageHelp: "対象となる HUIYU のチャットには既存の ChatGPT サブスクリプションの利用枠が適用され、API キーの追加料金はかかりません。ChatGPT 設定でこのアプリの利用上限をいつでも確認・変更できます。",
+  usageHelp: "既存の ChatGPT 利用枠を使い、追加の API 料金は不要です。上限は ChatGPT 設定で変更できます。",
   dismiss: "閉じる",
 } satisfies Readonly<Record<ChatRoomPlanMessageKey, string>>

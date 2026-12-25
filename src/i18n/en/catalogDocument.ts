@@ -4,7 +4,7 @@ export default {
   search: "Search tags",
   searchHint: "Search tags…",
   updateHint: "Renaming or removing a term also updates related stories. Review the changes before saving.",
-  retired: "Archived terms: {retiredCount}. Existing story references are preserved; this list shows active terms only.",
+  retired: "Archived terms: {retiredCount}. Existing story references are kept; this list shows active terms only.",
   weight: "Weight",
   delete: "Remove tag",
   add: "Add tag",

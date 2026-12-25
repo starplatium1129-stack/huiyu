@@ -10,7 +10,7 @@ export default {
   viewLog: "View logs",
   closing: "Closing…",
   close: "Close",
-  missingId: "No operation ID was received. You cannot cancel or close it yet. Check again under Services & connections.",
+  missingId: "Operation status expired. Click Check again.",
   operation: "Operation",
   progress: "Operation progress",
   steps: "Steps: {opCompletedStages} / {length}",

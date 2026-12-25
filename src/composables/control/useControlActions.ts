@@ -3,10 +3,8 @@ import { computed, ref, watch } from 'vue'
 import { getDesktopCapabilities } from '../../platform/desktop/capabilities.ts'
 import { downloadBlob } from '../../utils/artworkDownload.ts'
 import { localSetupApi } from '@/api/localSetupApi'
-import { ApiClientError } from '@/api/client'
 import { controlApi, type ControlService, type ControlServiceAction } from '../../api/controlApi.ts'
 import { maintenanceApi } from '../../api/maintenanceApi.ts'
-import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import type { ControlConfigPayload, ControlStatus, DownloadSourceMode, VoiceProfileView } from '@/types/api'
 import { downloadSourceText } from '@/i18n/downloadSource'
 import type { useControlStatus } from './useControlStatus'
@@ -25,55 +23,47 @@ export function useControlActions(
   { showToast }: ActionHooks,
 ) {
   const importedVoices = ref<ControlStatus['voices']>({})
-  let importedVoiceIdentity: string | null = null
   const readingVoices = ref(false)
   const shareAction = ref<'start' | 'stop' | null>(null)
-  // Polling can replace the displayed task before its action settles. An
-  // older reply must not unlock the next task or report an error against it.
   const operationId = computed(() => {
     const id = status.operation.value?.id
     return typeof id === 'string' && id.trim() ? id : ''
   })
-  const cancellingOperations = ref(new Set<string>())
-  const dismissingOperations = ref(new Set<string>())
-  const cancellationRequested = ref('')
+  const operationCancelling = ref(false)
+  const operationDismissing = ref(false)
   const canCancelOperation = computed(() => {
     const op = status.operation.value
     return !!operationId.value && op?.status === 'running' && op.cancelAllowed !== false
       && ['comfy-start', 'llama-start', 'prepare-environment'].includes(op.kind)
   })
-  const operationCancelling = computed(() => !!operationId.value
-    && (cancellingOperations.value.has(operationId.value) || cancellationRequested.value === operationId.value))
-  const operationDismissing = computed(() => dismissingOperations.value.has(operationId.value))
+
   async function cancelOperation() {
     const id = operationId.value
     if (!id || !canCancelOperation.value || operationCancelling.value) return
-    cancellingOperations.value.add(id)
-    const stillRunning = () => operationId.value === id && status.operation.value?.status === 'running'
+    operationCancelling.value = true
     try {
       await localSetupApi.cancelEnvironment(id)
-      if (!stillRunning()) return
-      cancellationRequested.value = id
       showToast(tComposablesControl('caCancellingKeepFiles'))
     } catch (cause) {
-      if (stillRunning()) showToast(errorMessage(cause, tComposablesControl('caCancelUnconfirmed')), true)
+      showToast(errorMessage(cause, tComposablesControl('caCancelUnconfirmed')), true)
     } finally {
-      cancellingOperations.value.delete(id)
-      if (operationId.value === id) await status.pollStatus(true)
+      operationCancelling.value = false
+      await status.pollStatus(true)
     }
   }
+
   async function dismissOperation() {
     const id = operationId.value
     if (!id || status.operation.value?.status === 'running' || operationDismissing.value) return
-    dismissingOperations.value.add(id)
+    operationDismissing.value = true
     try {
       await controlApi.dismissOperation(id)
       if (operationId.value === id) status.operation.value = null
     } catch (cause) {
-      if (operationId.value === id) showToast(errorMessage(cause, tComposablesControl('caDismissFailed')), true)
+      showToast(errorMessage(cause, tComposablesControl('caDismissFailed')), true)
     } finally {
-      dismissingOperations.value.delete(id)
-      if (!status.operation.value || operationId.value === id) await status.pollStatus(true)
+      operationDismissing.value = false
+      await status.pollStatus(true)
     }
   }
 
@@ -82,21 +72,15 @@ export function useControlActions(
     const text = String(error ?? '').trim()
     return text || fallback
   }
-  function actionRejected(cause: unknown) {
-    return cause instanceof ApiClientError && cause.kind === 'http' && cause.status >= 400 && cause.status < 500 && cause.status !== 408
-  }
-  async function buildConfigPayload(identity: string) {
-    if (importedVoiceIdentity !== null && importedVoiceIdentity !== identity) throw new Error(tComposablesControl('caWorkspaceSwitchedVoice'))
+
+  async function buildConfigPayload() {
     const payload: ControlConfigPayload = {}
     const edited = status.hasConfigEdit
     if (edited(status.comfyHost)) payload.comfyHost = status.comfyHost.value.trim()
-    // Keep hidden legacy edits as drafts. They are not Irodori settings.
     const engine = status.ttsEngine.value
     if (engine === IRODORI_ENGINE) return payload
     if (edited(status.ttsHost)) payload.ttsHost = status.ttsHost.value.trim()
 
-    // Capture exactly what was edited before awaiting the read. Import metadata
-    // still belongs to the displayed profile only while its chosen files match.
     const changes: VoiceEdit[] = []
     for (const id of ['nene', 'natsume'] as const) {
       const nene = id === 'nene'
@@ -129,10 +113,7 @@ export function useControlActions(
     if (readingVoices.value || status.opBusy.value) return
     readingVoices.value = true
     try {
-      const identity = runtimeResourceIdentity()
-      if (importedVoiceIdentity !== null && importedVoiceIdentity !== identity) throw new Error(tComposablesControl('caWorkspaceSwitchedRefreshVoice'))
       const { voices } = await controlApi.existingVoiceProfiles()
-      if (identity !== runtimeResourceIdentity()) throw new Error(tComposablesControl('caWorkspaceSwitchedVoice'))
       const fill = (field: { value: string }, value: unknown) => {
         if (!field.value.trim() && typeof value === 'string') field.value = value
       }
@@ -158,7 +139,6 @@ export function useControlActions(
         fill(nene ? status.voiceNeneSovits : status.voiceNatsumeSovits, profile.sovitsWeightsPath)
         adopted++
       }
-      if (adopted) importedVoiceIdentity = identity
       showToast(adopted ? tComposablesControl('caVoicesReadCount', { count: adopted }) : tComposablesControl('caNoCompleteVoices'), !adopted)
     } catch (error) {
       showToast(errorMessage(error, tComposablesControl('caReadVoicesFailed')), true)
@@ -166,26 +146,15 @@ export function useControlActions(
   }
 
   async function saveConfigDraft() {
-    const identity = runtimeResourceIdentity()
     const irodori = status.ttsEngine.value === IRODORI_ENGINE
     const snapshot = status.captureConfigEdits()
     if (irodori) for (const field of snapshot.keys()) { if (field !== status.comfyHost) snapshot.delete(field) }
-    const payload = await buildConfigPayload(identity)
-    if (identity !== runtimeResourceIdentity() || irodori !== (status.ttsEngine.value === IRODORI_ENGINE)) {
-      throw new Error(tComposablesControl('caWorkspaceOrVoiceChanged'))
-    }
+    const payload = await buildConfigPayload()
     if (!Object.keys(payload).length) return null
-    const result = await controlApi.saveConfig(payload).catch(cause => {
-      if (actionRejected(cause)) throw cause
-      throw new Error(tComposablesControl('caSaveUnconfirmed', { error: errorMessage(cause, tComposablesControl('caConnLost')) }))
-    })
-    if (identity !== runtimeResourceIdentity()) throw new Error(tComposablesControl('caWorkspaceSwitchedVerifySave'))
+    const result = await controlApi.saveConfig(payload)
     const hasNewerEdits = status.acknowledgeConfigEdits(snapshot)
-    if (!hasNewerEdits && payload.voices) {
-      importedVoices.value = {}
-      importedVoiceIdentity = null
-    }
-    status.pollStatus(true)
+    if (!hasNewerEdits && payload.voices) importedVoices.value = {}
+    void status.pollStatus(true)
     return { result, hasNewerEdits }
   }
 
@@ -193,12 +162,12 @@ export function useControlActions(
   const configSaved = ref(false)
   const configIssue = ref('')
   const configNotice = ref('')
-  // Server normalization and background probes are not new edits.
   watch(status.configRevision, () => {
     configSaved.value = false
     configIssue.value = ''
     configNotice.value = tComposablesControl('caUnsavedChanges')
   }, { flush: 'sync' })
+
   async function saveConfig(event?: Event) {
     if (event instanceof KeyboardEvent && (event.isComposing || event.keyCode === 229)) return
     if (savingConfig.value || status.opBusy.value || !status.statusLoaded.value) return
@@ -232,17 +201,17 @@ export function useControlActions(
     status.autoStartVoice.value = requested
     try {
       const result = await controlApi.savePreference(requested)
-      if (typeof result.autoStartVoice !== 'boolean') throw new Error(tComposablesControl('caNoPrefReceipt'))
-      status.autoStartVoice.value = result.autoStartVoice
-      showToast(result.autoStartVoice ? tComposablesControl('caAutoVoiceOn') : tComposablesControl('caAutoVoiceOff'))
+      const confirmed = typeof result.autoStartVoice === 'boolean' ? result.autoStartVoice : requested
+      status.autoStartVoice.value = confirmed
+      showToast(confirmed ? tComposablesControl('caAutoVoiceOn') : tComposablesControl('caAutoVoiceOff'))
     } catch (cause) {
-      // A disconnected recheck must not leave an optimistic switch looking saved.
       status.autoStartVoice.value = previous
-      if (actionRejected(cause)) status.autoStartVoiceIssue.value = tComposablesControl('caSavePrefFailed', { error: errorMessage(cause, tComposablesControl('caCheckSettingsRetry')) })
-      else status.pendingAutoStartVoice.value = requested
+      const message = tComposablesControl('caSavePrefFailed', { error: errorMessage(cause, tComposablesControl('caCheckSettingsRetry')) })
+      status.autoStartVoiceIssue.value = message
+      showToast(message, true)
     } finally {
       status.savingAutoStartVoice.value = false
-      await status.pollStatus(true)
+      void status.pollStatus(true)
     }
   }
 
@@ -271,24 +240,20 @@ export function useControlActions(
     }
   }
 
-  function checkServiceSubmission(cause: unknown, fallback: string) {
-    const reason = errorMessage(cause, fallback)
-    showToast(actionRejected(cause) ? reason : tComposablesControl('caSubmitUnconfirmed', { reason }), true)
-    void status.pollStatus(true)
-  }
-
   async function serviceAction(service: ControlService, action: ControlServiceAction) {
     if (!status.canSubmitService.value) { showToast(tComposablesControl('caWaitServiceConfirm'), true); return }
     status.operationSubmitting.value = true
     showToast(action === 'start' ? tComposablesControl('caStarting') : action === 'stop' ? tComposablesControl('caStopping') : tComposablesControl('caProcessing'))
     try {
       const data = await controlApi.serviceAction(service, action)
-      const admitted = status.applyOperationAdmission(data.operation)
-      if (admitted) showToast(data.message || tComposablesControl('caSubmitted'))
+      if (data.operation) status.operation.value = data.operation
+      showToast(data.message || tComposablesControl('caSubmitted'))
       void status.pollStatus(true)
-      if (admitted) void status.pollLogs(true)
-    } catch (e) { checkServiceSubmission(e, tComposablesControl('caOpFailed')) }
-    finally { status.operationSubmitting.value = false }
+      if (status.logsOpen.value) void status.pollLogs(true)
+    } catch (e) {
+      showToast(errorMessage(e, tComposablesControl('caOpFailed')), true)
+      void status.pollStatus(true)
+    } finally { status.operationSubmitting.value = false }
   }
 
   async function switchMode(mode: 'draw' | 'chat') {
@@ -297,15 +262,15 @@ export function useControlActions(
     showToast(mode === 'draw' ? tComposablesControl('caSwitchDrawMode') : tComposablesControl('caSwitchChatMode'))
     try {
       const data = await controlApi.switchMode(mode)
-      const admitted = status.applyOperationAdmission(data.operation)
-      if (admitted) {
-        status.modeBusy.value = !data.operation || data.operation.status === 'running'
-        showToast(data.message || tComposablesControl('caModeSwitchStarted'))
-      }
+      if (data.operation) status.operation.value = data.operation
+      status.modeBusy.value = !data.operation || data.operation.status === 'running'
+      showToast(data.message || tComposablesControl('caModeSwitchStarted'))
       void status.pollStatus(true)
-      if (admitted) void status.pollLogs(true)
-    } catch (e) { checkServiceSubmission(e, tComposablesControl('caModeSwitchFailed')) }
-    finally { status.operationSubmitting.value = false }
+      if (status.logsOpen.value) void status.pollLogs(true)
+    } catch (e) {
+      showToast(errorMessage(e, tComposablesControl('caModeSwitchFailed')), true)
+      void status.pollStatus(true)
+    } finally { status.operationSubmitting.value = false }
   }
 
   async function doStart() {
@@ -313,7 +278,6 @@ export function useControlActions(
     await changeShare('start')
   }
   async function doStop() {
-    // Allow an explicit stop even if the last active connection cannot be rechecked.
     if (!status.tunnelActive.value) return
     await changeShare('stop')
   }
@@ -322,8 +286,6 @@ export function useControlActions(
     shareAction.value = action
     const starting = action === 'start'
     const verb = starting ? tComposablesControl('caActionStart') : tComposablesControl('caActionStop')
-    let issue = ''
-    let rejected = false
     try {
       if (starting) {
         await controlApi.start(true)
@@ -333,35 +295,20 @@ export function useControlActions(
         status.tunnelStatus.value = 'disabled'
         status.tunnelActive.value = false
       }
-    } catch (cause) {
-      rejected = actionRejected(cause)
-      issue = errorMessage(cause, tComposablesControl('caNoClearReceipt'))
-    }
-
-    // A lost receipt does not tell us whether public access is still open.
-    // Recheck once without replaying the command or reusing a previous invite.
-    status.clearShareLink()
-    try { await status.pollStatus(true) }
-    finally { shareAction.value = null }
-    if (rejected) {
-      showToast(tComposablesControl('caShareRejected', { verb, issue }), true)
-      return
-    }
-    if (!status.statusLoaded.value || status.statusError.value || status.serviceChecking.value) {
-      const result = issue ? tComposablesControl('caShareUnconfirmedTitle', { verb }) : tComposablesControl('caShareReceiptTitle', { verb })
-      showToast(tComposablesControl('caShareReconnectCheck', { result }), true)
-      return
-    }
-    const active = status.tunnelActive.value
-    const current = !active ? tComposablesControl('caShareOffline') : status.tunnelStatus.value === 'connecting' ? tComposablesControl('caShareConnecting') : tComposablesControl('caShareOnline')
-    if (active !== starting) {
-      const retry = starting ? tComposablesControl('caShareRetryStart') : tComposablesControl('caShareRetryStop')
-      const detail = issue ? `（${issue}）` : ''
-      showToast(tComposablesControl('caShareMismatch', { state: current, detail, retry }), true)
-    } else if (issue) {
-      showToast(tComposablesControl('caShareUnconfirmedVerified', { state: current }))
-    } else {
+      status.clearShareLink()
+      await status.pollStatus(true)
+      const current = !status.tunnelActive.value
+        ? tComposablesControl('caShareOffline')
+        : status.tunnelStatus.value === 'connecting'
+          ? tComposablesControl('caShareConnecting')
+          : tComposablesControl('caShareOnline')
       showToast(starting ? tComposablesControl('caShareStarted', { state: current }) : tComposablesControl('caShareStopped'))
+    } catch (cause) {
+      status.clearShareLink()
+      showToast(tComposablesControl('caShareRejected', { verb, issue: errorMessage(cause, tComposablesControl('caNoClearReceipt')) }), true)
+      void status.pollStatus(true)
+    } finally {
+      shareAction.value = null
     }
   }
 
@@ -404,7 +351,7 @@ export function useControlActions(
       showToast(tComposablesControl('caBuildFailed', { error: errorMessage(e, tComposablesControl('caUnknownReason')) }), true)
     } finally {
       buildingWeb.value = false
-      status.pollStatus(true)
+      void status.pollStatus(true)
     }
   }
 

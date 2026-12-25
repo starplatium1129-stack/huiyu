@@ -24,7 +24,6 @@ impl Transaction {
             return Err(journal::blocked(&state));
         }
         fs::ensure(&ctx.options.runtime)?;
-        ctx.key(true)?;
         let nonce = uuid::Uuid::new_v4().to_string();
         let value = json!({"schemaVersion":1,"kind":"maintenance-journal","root":ctx.root_identity,"runtimeRoot":ctx.options.runtime,
             "runtimeIdentity":fs::directory_identity(&ctx.options.runtime)?,"pid":std::process::id(),"nonce":nonce,"phase":"preparing","backup":null,"participants":[],"final":null,"createdAt":codec::timestamp(),"updatedAt":codec::timestamp()});
@@ -181,7 +180,7 @@ impl Transaction {
             return Err(Error::new(
                 409,
                 "MAINTENANCE_RECOVERY_REQUIRED",
-                "尚未确认提交或完整回滚，保留维护锁",
+                "上次维护未完成，请先恢复后再操作",
             ));
         }
         journal::archive(&self.ctx, &self.nonce)?;

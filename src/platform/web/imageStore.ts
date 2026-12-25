@@ -1,9 +1,7 @@
 /** AICGImageStore 的 TypeScript 替代：IndexedDB 图片 Blob 存储 */
-import { withMigrationWrite, assertWebArtworkWritable } from './migrationBarrier.ts'
 import { tPlatformCore } from '../../i18n/platformCore.ts'
 
 export const studioStores = ['studioProjects', 'studioAssets', 'studioVersions', 'studioShots'] as const
-export type StudioStore = typeof studioStores[number]
 export const studioMediaPrefix = 'studio-media-'
 // The next lexicographic prefix bounds all studio aliases in the shared image store.
 const studioMediaEnd = 'studio-media.'
@@ -74,11 +72,6 @@ function createId(): string {
 }
 
 function tx<T>(mode: IDBTransactionMode, action: (store: IDBObjectStore) => void): Promise<T | undefined> {
-  if (mode === 'readwrite') assertWebArtworkWritable()
-  const run = () => transact<T>(mode, action)
-  return mode === 'readwrite' ? withMigrationWrite(run) : run()
-}
-function transact<T>(mode: IDBTransactionMode, action: (store: IDBObjectStore) => void): Promise<T | undefined> {
   return openDb().then(db => new Promise((resolve, reject) => {
     let transaction: IDBTransaction
     try { transaction = db.transaction(STORE_NAME, mode) } catch (e) { reject(e); return }

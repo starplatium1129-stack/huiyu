@@ -1,6 +1,4 @@
-import { WorkspaceRequestError } from '../../api/workspace.ts'
 import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
-import { ArtworkMutationUnconfirmedError } from '../../application/artwork/artworkMutationOutcome.ts'
 import { parseArtworkSearchSummaries } from '../../application/artwork/searchIndex.ts'
 import { parseArtworkRecords } from '../../application/artwork/artworkRepository.ts'
 import type { ArtworkRecord } from '../../types/artwork.ts'
@@ -11,36 +9,22 @@ type Request = <T>(command: Record<string, unknown>) => Promise<T>
 function record(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
 }
+
 function receipt<T>(value: unknown, command: Command, decode?: (value: Record<string, unknown>) => T): T {
   if (!record(value) || value.operationId !== command.operationId || value.kind !== command.kind
-    || !Number.isSafeInteger(value.revision) || Number(value.revision) < 0) throw new Error(tPlatformRuntime('cmdReceiptInvalid'))
+    || !Number.isSafeInteger(value.revision) || Number(value.revision) < 0) {
+    throw new Error(tPlatformRuntime('cmdReceiptInvalid'))
+  }
   return decode ? decode(value) : structuredClone(value) as T
 }
 
-/** Single and batch edits share one confirmation boundary. Never replay a write:
- * an unreadable, absent or prepared receipt does not prove the worker stopped.
- * Recovery is pinned to the original workspace, principal and runtime session.
- */
-export function createArtworkCommandWriter(request: Request, authority: () => string, invalidate: () => void) {
+/** Direct artwork command execution with receipt validation and cache invalidation. */
+export function createArtworkCommandWriter(request: Request, _authority: () => string, invalidate: () => void) {
   return async function write<T>(input: Command, decode?: (value: Record<string, unknown>) => T): Promise<T> {
-    const command = structuredClone(input), owner = authority()
-    const check = () => { if (authority() !== owner) throw new Error(tPlatformRuntime('cmdWorkspaceChanged')) }
+    const command = structuredClone(input)
     try {
-      try {
-        const result = await request<unknown>(command)
-        check()
-        return receipt(result, command, decode)
-      } catch (error) {
-        if (error instanceof WorkspaceRequestError && error.status >= 400 && error.status < 500 && error.code !== 'COMMIT_UNKNOWN') throw error
-        try {
-          check()
-          const operation = await request<unknown>({ kind: 'getOperation', operationId: command.operationId })
-          check()
-          if (record(operation) && operation.operationId === command.operationId && operation.kind === command.kind
-            && operation.state === 'committed') return receipt(operation.receipt, command, decode)
-        } catch { /* Preserve the original identity and uncertainty, not a recovery read error. */ }
-        throw new ArtworkMutationUnconfirmedError(command.operationId, command.kind, error)
-      }
+      const result = await request<unknown>(command)
+      return receipt(result, command, decode)
     } finally {
       invalidate()
     }
@@ -63,7 +47,7 @@ export function compareArtworkKeys(a: string | number, b: string | number): numb
 export function parseArtworkSearchPage(raw: unknown) {
   if (!raw || typeof raw !== 'object') throw new Error(tPlatformRuntime('cmdSearchInvalid'))
   const page = raw as { items: unknown; artworkRevision: unknown; nextCursor: unknown }
-  if (!revision(page.artworkRevision) || !(page.nextCursor === null || typeof page.nextCursor === 'string' && page.nextCursor.trim())) {
+  if (!revision(page.artworkRevision) || !(page.nextCursor === null || (typeof page.nextCursor === 'string' && page.nextCursor.trim()))) {
     throw new Error(tPlatformRuntime('cmdSearchInvalid'))
   }
   return { items: parseArtworkSearchSummaries(page.items), revision: page.artworkRevision, nextCursor: page.nextCursor as string | null }
@@ -78,8 +62,10 @@ export function parseArtworkRow(raw: unknown, expectedId: string | number): Artw
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error(tPlatformRuntime('cmdArtworkRespInvalid'))
   const row = raw as ArtworkRow
   if (!parseArtworkRecords([row]).length || key(row.id) !== key(expectedId) || !revision(row.revision)
-    || !(row.deletedAt === null || typeof row.deletedAt === 'number' && Number.isFinite(row.deletedAt))
-    || !parseArtworkRecords([row.body]).length || key(row.body.id) !== key(row.id)) throw new Error(tPlatformRuntime('cmdArtworkRespInvalid'))
+    || !(row.deletedAt === null || (typeof row.deletedAt === 'number' && Number.isFinite(row.deletedAt)))
+    || !parseArtworkRecords([row.body]).length || key(row.body.id) !== key(row.id)) {
+    throw new Error(tPlatformRuntime('cmdArtworkRespInvalid'))
+  }
   return row
 }
 

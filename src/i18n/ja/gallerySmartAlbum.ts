@@ -22,7 +22,7 @@ export default {
   keywordHint: "作品検索と同じ条件を使用できます",
   favoritesOnly: "お気に入りの作品のみ",
   preview: "一致する作品のプレビュー",
-  countUnknown: "一致件数は未確認です",
+  countUnknown: "一致件数は不明です",
   finding: "一致する作品を取得中…",
   matches: "現在の一致件数：{count}件",
   retryFromWall: "作品の読み込みが完了していません。作品ギャラリーに戻り再読み込みしてください。",

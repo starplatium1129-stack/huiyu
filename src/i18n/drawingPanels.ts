@@ -111,10 +111,10 @@ const messages = {
 
   // GenerationQueuePanel
   queueLegacyTitle: '旧 SD 任务 · {summary}',
-  queueCheckOriginal: '核对原任务',
+  queueCheckOriginal: '查看原任务',
   queuePause: '暂停',
   queueClearWaiting: '清空等待',
-  queueChecking: '核对中',
+  queueChecking: '检查中',
   queueProgressKnownAria: '当前任务生成进度',
   queueProgressRunningAria: '当前任务生成进行中',
   queueRunning: '进行中',

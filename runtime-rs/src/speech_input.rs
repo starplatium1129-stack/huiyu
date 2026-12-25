@@ -312,7 +312,7 @@ async fn probe(
         } else {
             (
                 "unknown",
-                "服务已连接，但未确认所填识别模型；请核对模型名，再实际录音。",
+                "服务已连接，但未找到所填识别模型，请检查模型名。",
             )
         };
         Ok(Json(json!({"ok":true,"state":status,"message":message})))

@@ -22,7 +22,7 @@ const messages = {
   keywordHint: "可沿用作品搜索条件",
   favoritesOnly: "仅收录收藏的作品",
   preview: "符合条件的作品预览",
-  countUnknown: "匹配数量待确认",
+  countUnknown: "匹配数量未知",
   finding: "正在整理匹配作品…",
   matches: "当前匹配 {count} 幅作品",
   retryFromWall: "作品读取未完成，请返回展墙重新读取。",

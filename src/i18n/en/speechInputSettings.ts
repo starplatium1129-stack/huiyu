@@ -6,7 +6,7 @@ export default {
   regionAria: 'Voice configuration',
   localNote: 'Saved locally on this device',
   loadStatusAria: 'Config load status',
-  loadError: 'Could not read voice config. Existing settings were preserved. Retry loading before saving.',
+  loadError: 'Could not load voice settings. Retry loading before saving.',
   enableLabel: 'Enable voice input',
   endpointLabel: 'Endpoint URL',
   modelLabel: 'Model',
@@ -39,6 +39,6 @@ export default {
   testTimeout: 'Endpoint check timed out (10s). Please retry.',
   testFailed: 'Could not reach the voice service. Check the URL and network.',
   saveChangedMeanwhile: 'Previous settings were saved; newer edits are unsaved. Save again.',
-  saveReadbackFailed: 'Settings saved, but could not verify applied values. Keep them and retry.',
-  saveUnconfirmed: 'Save is not yet confirmed. Keep your settings and retry.',
+  saveReadbackFailed: 'Settings saved, but could not reload the updated status. Please try again.',
+  saveUnconfirmed: 'Save did not finish. Please try again.',
 } satisfies Readonly<Record<SpeechInputSettingsMessageKey, string>>

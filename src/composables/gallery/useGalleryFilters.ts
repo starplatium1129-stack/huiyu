@@ -11,9 +11,6 @@ import { artworkIdKey, artworkTags, dayGroup, searchHaystack } from './galleryHe
 import { buildMasonryGroups, type MasonryGroup } from './useGalleryListMotion';
 import {
   artworkCharacterIds,
-  beginGalleryArtworkRead,
-  beginGalleryProjectRead,
-  captureGallerySource,
   createSmartAlbumMatcher,
   galleryProjects,
   UNASSIGNED_CHARACTER_ID,
@@ -76,10 +73,8 @@ function useGalleryQuery(options: {
     if (!enabled.value || !options.active()) return Promise.resolve(false);
     if (!reset && flight) return flight;
     cancel(); started = true;
-    const version = sequence, source = captureGallerySource(), abort = new AbortController(); controller = abort;
-    const current = () => version === sequence && !abort.signal.aborted && source.isCurrent() && options.active();
-    const projectRead = beginGalleryProjectRead(options.projects, source, current);
-    const artworkRead = beginGalleryArtworkRead(options.history);
+    const version = sequence, abort = new AbortController(); controller = abort;
+    const current = () => version === sequence && !abort.signal.aborted && options.active();
     const query = cloneGalleryQuery(options.query()); requestedQuery = query;
     const firstCursor = reset ? null : cursor.value;
     const coldWall = reset && refreshCatalog && !catalog.value && cursor.value === null
@@ -88,18 +83,15 @@ function useGalleryQuery(options: {
       && !Object.values(query.generation ?? {}).some(Boolean);
     let firstPaint = false;
     const readDirectory = () => Promise.all([
-      source.repository.readGalleryCatalog!(abort.signal, 'filters'), source.repository.readProjects(),
+      artworkRepository.readGalleryCatalog!(abort.signal, 'filters'), artworkRepository.readProjects(),
     ]);
     options.reading.value = true; options.loading.value = !options.history.value.length; options.error.value = '';
     const operation = (async () => {
       try {
         const [page, initial] = await Promise.all([
-          source.repository.readGalleryPage!(query, firstCursor, abort.signal, Math.min(QUERY_MAX_PAGE_SIZE, Math.max(QUERY_PAGE_SIZE, retain))).then(page => {
-            // The page already carries its own validated revision. Show it
-            // while the slower directory is still aggregating facet counts.
-            // Do not expose its cursor until both snapshots agree.
+          artworkRepository.readGalleryPage!(query, firstCursor, abort.signal, Math.min(QUERY_MAX_PAGE_SIZE, Math.max(QUERY_PAGE_SIZE, retain))).then(page => {
             if (coldWall && controller === abort && current() && page.items.length) {
-              options.history.value = artworkRead.apply(page.items.slice());
+              options.history.value = page.items.slice();
               total.value = page.total;
               options.loading.value = false;
               firstPaint = true;
@@ -114,7 +106,6 @@ function useGalleryQuery(options: {
         if (!current()) return false;
         if (directory && (directory.revision !== page.revision || directory.projectsVersion !== page.projectsVersion))
           throw new Error(tComposablesGallery('gfLibraryChangedRead'));
-        // Refresh and select-all share one ID check and publish only a complete set.
         const previous = reset ? [] : options.history.value;
         const ids = new Set(previous.map(item => String(item.id).trim()));
         const items = previous.slice();
@@ -128,19 +119,22 @@ function useGalleryQuery(options: {
           }
           if (!chunk.nextCursor || items.length >= retain) break;
           const limit = Math.min(QUERY_MAX_PAGE_SIZE, retain - items.length);
-          chunk = await source.repository.readGalleryPage!(query, chunk.nextCursor, abort.signal, limit);
+          chunk = await artworkRepository.readGalleryPage!(query, chunk.nextCursor, abort.signal, limit);
           if (!current() || (!reset && options.history.value !== previous)) return false;
         }
-        if (!firstPaint || chunk !== page) options.history.value = artworkRead.apply(items);
+        if (!firstPaint || chunk !== page) options.history.value = items;
         total.value = page.total; cursor.value = chunk.nextCursor;
         if (directory) catalog.value = directory;
-        if (projects) { publishingProjects = true; try { projectRead.publish(galleryProjects(projects)); } finally { publishingProjects = false; } }
+        if (projects) {
+          publishingProjects = true;
+          try { options.projects.value = galleryProjects(projects); }
+          finally { publishingProjects = false; }
+        }
         return true;
       } catch (error) {
         if (current()) options.error.value = error instanceof Error ? error.message : String(error);
         return false;
       } finally {
-        source.release(); projectRead.finish(); artworkRead.finish();
         if (version === sequence) { options.loading.value = false; options.reading.value = false; controller = null; flight = null; }
       }
     })();

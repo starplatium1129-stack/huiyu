@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef } from 'vue'
 import { commandFirstRun, firstRunPlan, firstRunQueue, type FirstRunPlan, type FirstRunQueue, type QueueRow } from '@/api/firstRunApi'
 import { firstRunText as t } from '@/i18n/firstRun'
-import { formatSetupBytes, isDefaultSystemAiWorkspace } from '@/utils/localSetupPreparation'
+import { formatSetupBytes, isDefaultSystemAiWorkspace, stripWindowsVerbatimPrefix } from '@/utils/localSetupPreparation'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import DownloadSourceSelector from '@/components/control/DownloadSourceSelector.vue'
 import SystemDriveDownloadModal from '@/components/control/SystemDriveDownloadModal.vue'
@@ -24,7 +24,7 @@ let lastSpeedBytes = 0, lastSpeedAt = 0, lastSpeedOpId = ''
 let timer: ReturnType<typeof setTimeout> | undefined, generation = 0, closed = false, reading = false
 
 const labels = computed(() => new Map(plan.value?.deferred.map(row => [row.key, row.label]) ?? []))
-const currentWorkspace = computed(() => workspaceSavedRoot.value || plan.value?.workspace || '')
+const currentWorkspace = computed(() => stripWindowsVerbatimPrefix(workspaceSavedRoot.value || plan.value?.workspace || ''))
 const onDefaultCDrive = computed(() => isDefaultSystemAiWorkspace(currentWorkspace.value))
 
 const opRunning = computed(() => plan.value?.operation?.status === 'running')
@@ -240,11 +240,13 @@ onUnmounted(() => { closed = true; generation++; clearTimeout(timer); document.r
 <template>
   <section class="first-run" :aria-label="t('title')">
     <div class="head">
-      <div>
-        <small>{{ t('title') }}</small>
+      <div class="head-copy">
+        <small class="first-run-kicker">{{ t('title') }}</small>
         <h3>{{ plan ? t(plan.image.ready ? 'ready' : 'missing') : t('waiting') }}</h3>
       </div>
-      <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="load(true)">{{ t('check') }}</button>
+      <button class="btn btn-ghost btn-sm" type="button" :disabled="busy" @click="load(true)">
+        <ArchiveIcon name="refresh" />{{ t('check') }}
+      </button>
     </div>
 
     <div v-if="!assistant && desktop && plan" class="first-run-storage">
@@ -256,7 +258,7 @@ onUnmounted(() => { closed = true; generation++; clearTimeout(timer); document.r
         <div class="first-run-storage-actions">
           <button
             v-if="onDefaultCDrive && suggestedDriveRoot && !workspacePending"
-            class="btn btn-primary btn-sm"
+            class="btn btn-ghost btn-sm first-run-drive-rec"
             type="button"
             :disabled="workspaceSwitching || busy || opRunning"
             @click="applyWorkspacePath(suggestedDriveRoot)"
@@ -279,12 +281,17 @@ onUnmounted(() => { closed = true; generation++; clearTimeout(timer); document.r
         {{ t('recommendedDrive', { path: suggestedDriveRoot, free: formatSetupBytes(suggestedDriveFree) }) }}
       </p>
       <p v-else-if="onDefaultCDrive" class="first-run-tip">{{ t('cDriveHint') }}</p>
-      <DownloadSourceSelector compact />
+      <div class="first-run-source-wrap">
+        <DownloadSourceSelector compact />
+      </div>
     </div>
 
     <div v-if="friendlyError" class="first-run-error" role="alert">
       <strong>{{ friendlyError.summary }}</strong>
-      <small v-if="friendlyError.detail">{{ friendlyError.detail }}</small>
+      <details v-if="friendlyError.detail" class="first-run-error-detail">
+        <summary>{{ t('receipt') }}</summary>
+        <small>{{ friendlyError.detail }}</small>
+      </details>
       <div class="actions">
         <button v-if="friendlyError.kind === 'network' && !assistant" class="btn btn-primary btn-sm" type="button" :disabled="busy || opRunning" @click="switchChinaAndRetry">
           {{ t('fixSwitchChinaRetry') }}
@@ -296,40 +303,55 @@ onUnmounted(() => { closed = true; generation++; clearTimeout(timer); document.r
     </div>
 
     <template v-if="plan">
-      <p v-if="!desktop && !assistant">{{ t('destination', { path: plan.workspace }) }}</p>
+      <p v-if="!desktop && !assistant" class="first-run-workspace-bar">
+        <ArchiveIcon name="folder" />
+        <span>{{ t('destination', { path: plan.workspace }) }}</span>
+      </p>
 
-      <div v-for="part in (['image','voice'] as const)" :key="part" class="required" :data-ready="plan[part].ready ? '1' : '0'">
-        <div class="required-copy">
-          <div class="required-head">
-            <strong>{{ plan[part].label }}</strong>
-            <span class="required-tag" :data-core="part === 'image' ? '1' : '0'">{{ t(part === 'image' ? 'coreBadge' : 'optionalBadge') }}</span>
-            <span class="required-size">{{ plan[part].ready ? t('installed') : formatSetupBytes(plan[part].bytes) }}</span>
-            <a v-if="part === 'image' && safeLink(plan.image.source)" :href="safeLink(plan.image.source)" target="_blank" rel="noopener noreferrer">{{ t('source') }}</a>
+      <div class="first-run-components">
+        <div v-for="part in (['image','voice'] as const)" :key="part" class="required" :data-ready="plan[part].ready ? '1' : '0'" :data-supported="plan[part].supported ? '1' : '0'">
+          <span class="required-icon" :data-ready="plan[part].ready ? '1' : '0'" :data-core="part === 'image' ? '1' : '0'">
+            <ArchiveIcon :name="plan[part].ready ? 'success' : part === 'image' ? 'image' : 'speaker'" />
+          </span>
+          <div class="required-copy">
+            <div class="required-head">
+              <strong>{{ plan[part].label }}</strong>
+              <span class="required-tag" :data-core="part === 'image' ? '1' : '0'">{{ t(part === 'image' ? 'coreBadge' : 'optionalBadge') }}</span>
+            </div>
+            <div v-if="(!plan[part].ready && plan[part].bytes > 0) || (part === 'image' && safeLink(plan.image.source))" class="required-meta">
+              <span v-if="!plan[part].ready && plan[part].bytes > 0" class="required-size">{{ formatSetupBytes(plan[part].bytes) }}</span>
+              <a v-if="part === 'image' && safeLink(plan.image.source)" class="required-source-link" :href="safeLink(plan.image.source)" target="_blank" rel="noopener noreferrer">{{ t('source') }}</a>
+            </div>
+            <p v-if="!plan[part].ready && plan[part].requiredBytes" class="required-note">{{ t('disk', { size: formatSetupBytes(plan[part].requiredBytes) }) }}</p>
+            <p v-if="part === 'image' && !plan.image.ready && (plan.image.restartRequired || plan.image.reasons.length)" class="required-note">
+              {{ plan.image.restartRequired ? t('reboot') : plan.image.reasons.join('；') }}
+            </p>
+            <p v-if="part === 'voice' && !plan.voice.ready && (plan.voice.conflict || plan.voice.reason || plan.voice.missing.length)" class="required-note">
+              {{ plan.voice.conflict || plan.voice.reason || plan.voice.missing.join('、') }}
+            </p>
           </div>
-          <p v-if="!plan[part].ready && plan[part].requiredBytes">{{ t('disk', { size: formatSetupBytes(plan[part].requiredBytes) }) }}</p>
-          <p v-if="part === 'image' && !plan.image.ready && (plan.image.restartRequired || plan.image.reasons.length)">
-            {{ plan.image.restartRequired ? t('reboot') : plan.image.reasons.join('；') }}
-          </p>
-          <p v-if="part === 'voice' && !plan.voice.ready && (plan.voice.conflict || plan.voice.reason || plan.voice.missing.length)">
-            {{ plan.voice.conflict || plan.voice.reason || plan.voice.missing.join('、') }}
-          </p>
+          <div class="required-action">
+            <span v-if="plan[part].ready" class="required-status-pill ready">
+              <ArchiveIcon name="success" />{{ t('installed') }}
+            </span>
+            <button
+              v-else-if="!assistant && part === 'image' && plan.image.restartRequired && plan.image.modelReady && plan.image.runtimeReady && desktop?.restartForSetup"
+              type="button"
+              class="btn btn-primary btn-sm"
+              :disabled="restarting || busy"
+              @click="restartNow"
+            >{{ restarting ? t('restarting') : t('restartNow') }}</button>
+            <button
+              v-else-if="!assistant && plan[part].supported"
+              type="button"
+              class="btn btn-sm"
+              :class="part === 'image' ? 'btn-primary' : 'btn-ghost'"
+              :disabled="busy || workspacePending || opRunning || (part === 'voice' && !!plan.voice.conflict)"
+              @click="requestPrepare(part)"
+            >{{ t('prepare') }}</button>
+            <span v-else-if="!plan[part].supported" class="required-status-pill muted">{{ t('unavailable') }}</span>
+          </div>
         </div>
-        <button
-          v-if="!assistant && part === 'image' && !plan.image.ready && plan.image.restartRequired && plan.image.modelReady && plan.image.runtimeReady && desktop?.restartForSetup"
-          type="button"
-          class="btn btn-primary btn-sm"
-          :disabled="restarting || busy"
-          @click="restartNow"
-        >{{ restarting ? t('restarting') : t('restartNow') }}</button>
-        <button
-          v-else-if="!assistant && !plan[part].ready && plan[part].supported"
-          type="button"
-          class="btn btn-sm"
-          :class="part === 'image' ? 'btn-primary' : 'btn-ghost'"
-          :disabled="busy || workspacePending || opRunning || (part === 'voice' && !!plan.voice.conflict)"
-          @click="requestPrepare(part)"
-        >{{ t('prepare') }}</button>
-        <small v-if="!plan[part].supported">{{ t('unavailable') }}</small>
       </div>
 
       <div v-if="opRunning && plan.operation" class="first-run-progress" role="status" aria-live="polite">
@@ -355,14 +377,20 @@ onUnmounted(() => { closed = true; generation++; clearTimeout(timer); document.r
       <RouterLink v-if="!assistant && (issue || opRunning || plan.image.restartRequired)" class="first-run-link" :to="{ path: '/control', query: { section: 'control-setup', engine: 'native', model: plan.image.id } }" @click="emit('leave')">{{ t('receipt') }}</RouterLink>
 
       <details v-if="!assistant || queue?.items.length" class="first-run-extras">
-        <summary>{{ t('optional') }} · <span role="status">{{ queueLabel }}</span></summary>
+        <summary class="first-run-extras-summary">
+          <span class="first-run-extras-title">{{ t('optional') }}</span>
+          <span class="first-run-extras-meta">
+            <span class="first-run-extras-status" role="status">{{ queueLabel }}</span>
+            <ArchiveIcon name="chevron-down" class="first-run-chevron" />
+          </span>
+        </summary>
         <div class="first-run-extras-body">
           <p>{{ t('optIn') }}</p>
           <div v-if="queue?.enrolled" class="actions">
-            <button type="button" class="btn btn-sm" :disabled="busy || !!queue.fault" @click="change({ action: queue.paused ? 'resume' : 'pause' })">{{ t(queue.paused ? 'resume' : 'pause') }}</button>
+            <button type="button" class="btn btn-ghost btn-sm" :disabled="busy || !!queue.fault" @click="change({ action: queue.paused ? 'resume' : 'pause' })">{{ t(queue.paused ? 'resume' : 'pause') }}</button>
             <span v-if="queue.progress && queue.items.some(r => ['running', 'yielding'].includes(r.status))">{{ labels.get(queue.progress.key) || queue.progress.key }} · {{ formatSetupBytes(queue.progress.bytes) }} / {{ formatSetupBytes(queue.progress.total) }}</span>
           </div>
-          <ul v-if="queue?.items.length">
+          <ul v-if="queue?.items.length" class="first-run-queue-list">
             <li v-for="row in queue.items" :key="row.key">
               <strong>{{ labels.get(row.key) || row.key }}</strong> · {{ stateLabel(row) }}
               <p v-if="row.reason">{{ row.reason }} <span v-if="row.status === 'backoff'">{{ t('when', { time: new Date(row.nextAt).toLocaleTimeString() }) }}</span></p>
@@ -370,19 +398,28 @@ onUnmounted(() => { closed = true; generation++; clearTimeout(timer); document.r
               <button v-if="['blocked', 'backoff'].includes(row.status)" type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="change({ action: 'retry', key: row.key })">{{ t('retry') }}</button>
             </li>
           </ul>
-          <details v-if="!assistant">
-            <summary>{{ t('select') }}</summary>
-            <p>{{ t('advanced') }}</p>
-            <button type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="load(true, true)">{{ t('readIndex') }}</button>
-            <div class="offers">
-              <label v-for="row in plan.deferred" :key="row.key">
-                <input v-model="selection" type="checkbox" :value="row.key" :disabled="busy || !row.selectable || row.ready">
-                <span>{{ row.label }} · {{ row.ready ? t('installed') : row.bytes === null ? t('noIndex') : formatSetupBytes(row.bytes) }}
-                  <small v-if="!row.selectable && !row.ready">{{ row.key.startsWith('media:') ? t('noIndex') : t('manual') }}</small>
-                  <a v-if="safeLink(row.source)" :href="safeLink(row.source)" target="_blank" rel="noopener noreferrer">{{ t('source') }}</a></span>
-              </label>
+          <details v-if="!assistant" class="first-run-select">
+            <summary class="first-run-select-summary">
+              <span>{{ t('select') }}</span>
+              <ArchiveIcon name="chevron-down" class="first-run-chevron" />
+            </summary>
+            <div class="first-run-select-body">
+              <p>{{ t('advanced') }}</p>
+              <div>
+                <button type="button" class="btn btn-ghost btn-sm" :disabled="busy" @click="load(true, true)">{{ t('readIndex') }}</button>
+              </div>
+              <div class="offers">
+                <label v-for="row in plan.deferred" :key="row.key" class="offer-row">
+                  <input v-model="selection" type="checkbox" :value="row.key" :disabled="busy || !row.selectable || row.ready">
+                  <span>{{ row.label }} · {{ row.ready ? t('installed') : row.bytes === null ? t('noIndex') : formatSetupBytes(row.bytes) }}
+                    <small v-if="!row.selectable && !row.ready">{{ row.key.startsWith('media:') ? t('noIndex') : t('manual') }}</small>
+                    <a v-if="safeLink(row.source)" :href="safeLink(row.source)" target="_blank" rel="noopener noreferrer">{{ t('source') }}</a></span>
+                </label>
+              </div>
+              <div>
+                <button class="btn btn-primary btn-sm" type="button" :disabled="busy || !selection.length || !!queue?.fault" @click="enroll">{{ t('enroll') }} ({{ selection.length }})</button>
+              </div>
             </div>
-            <button class="btn btn-primary btn-sm" type="button" :disabled="busy || !selection.length || !!queue?.fault" @click="enroll">{{ t('enroll') }} ({{ selection.length }})</button>
           </details>
         </div>
       </details>
@@ -398,40 +435,227 @@ onUnmounted(() => { closed = true; generation++; clearTimeout(timer); document.r
   </section>
 </template>
 <style scoped>
-.first-run { display:grid; gap:var(--s-3); margin-block:var(--s-2); border:1px solid var(--border-soft); padding:var(--s-4); border-radius:var(--r-lg); background:var(--bg-surface); color:var(--text-primary); min-width:0; overflow-wrap:anywhere; }
+.first-run { display:grid; gap:var(--s-3); margin-block:var(--s-2); border:1px solid var(--border-soft); padding:var(--s-4); border-radius:var(--r-lg); background:var(--bg-base); color:var(--text-primary); min-inline-size:0; overflow-wrap:anywhere; }
 .first-run h3, .first-run p { margin:0; }
-.first-run p, .first-run small { color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:1.6; }
-.first-run .head, .first-run .actions, .first-run .required { display:flex; gap:var(--s-2); align-items:center; flex-wrap:wrap; }
-.first-run .head, .first-run .required { justify-content:space-between; }
-.first-run-storage { display:grid; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-deep); }
-.first-run-storage-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-2); }
-.first-run-storage-copy { display:grid; gap:2px; min-inline-size:0; flex:1 1 200px; }
+.first-run p, .first-run small { color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:var(--lh-body); }
+.first-run .head, .first-run .actions { display:flex; gap:var(--s-2); align-items:center; flex-wrap:wrap; }
+.first-run .head { justify-content:space-between; align-items:flex-start; }
+.head-copy { display:grid; gap:2px; min-inline-size:0; }
+.first-run-kicker { color:var(--accent) !important; font-weight:600; letter-spacing:0.02em; }
+.head-copy h3 { font-size:var(--fs-title-xs); font-weight:600; line-height:var(--lh-tight); color:var(--text-primary); }
+.first-run-storage { display:grid; gap:var(--s-3); padding:var(--s-3) var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-surface); }
+.first-run-storage-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-3); }
+.first-run-storage-copy { display:grid; gap:var(--s-1); min-inline-size:0; flex:1 1 220px; }
 .first-run-storage-copy strong { display:inline-flex; align-items:center; gap:var(--s-1); font-size:var(--fs-label-sm); color:var(--text-primary); }
-.first-run-storage-copy .archive-icon { width:1rem; height:1rem; color:var(--accent); }
-.first-run-storage-copy code { font-size:var(--fs-label-xs); color:var(--text-secondary); overflow-wrap:anywhere; }
-.first-run-storage-actions { display:flex; flex-wrap:wrap; gap:var(--s-2); }
+.first-run-storage-copy .archive-icon { inline-size:1rem; block-size:1rem; color:var(--accent); }
+.first-run-storage-copy code {
+  display:inline-block;
+  inline-size:fit-content;
+  max-inline-size:100%;
+  padding:2px var(--s-2);
+  border:1px solid var(--border-soft);
+  border-radius:var(--r-xs);
+  background:var(--bg-base);
+  font-family:var(--font-mono);
+  font-size:var(--fs-label-xs);
+  color:var(--text-secondary);
+  overflow-wrap:anywhere;
+}
+.first-run-storage-actions { display:flex; flex-wrap:wrap; gap:var(--s-2); flex-shrink:0; }
+.first-run-drive-rec { border-color:color-mix(in srgb, var(--accent) 45%, var(--border-soft)); color:var(--accent); }
+.first-run-error-detail { font-size:var(--fs-label-xs); color:var(--text-secondary); }
+.first-run-error-detail summary { cursor:pointer; color:var(--text-muted); }
+.first-run-error-detail small { display:block; margin-top:var(--s-1); font-family:var(--font-mono); overflow-wrap:anywhere; }
 .first-run-tip { color:var(--accent) !important; }
-.first-run-restart-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-2); padding:var(--s-2) var(--s-3); border-radius:var(--r-md); background:var(--accent-soft, var(--bg-surface)); color:var(--text-primary) !important; }
-.first-run .required { padding:var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-deep); }
-.first-run .required[data-ready="1"] { border-color:var(--success-text); }
-.required-copy { display:grid; gap:4px; min-inline-size:0; flex:1 1 220px; }
+.first-run-restart-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-2); padding:var(--s-2) var(--s-3); border-radius:var(--r-md); background:var(--accent-soft); color:var(--text-primary) !important; }
+.first-run-source-wrap { padding-top:var(--s-3); border-top:1px solid var(--border-soft); }
+.first-run-source-wrap :deep(.download-source-fieldset--compact) {
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.first-run-source-wrap :deep(.download-source-legend) { padding:0; }
+.first-run-workspace-bar {
+  display:flex;
+  align-items:center;
+  gap:var(--s-2);
+  padding:var(--s-2) var(--s-3);
+  border:1px solid var(--border-soft);
+  border-radius:var(--r-md);
+  background:var(--bg-surface);
+  font-family:var(--font-mono);
+  color:var(--text-secondary);
+}
+.first-run-workspace-bar .archive-icon { color:var(--accent); flex:none; }
+.first-run-components { display:grid; gap:var(--s-2); }
+.first-run .required {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--s-3);
+  padding:var(--s-3) var(--s-4);
+  border:1px solid var(--border-soft);
+  border-radius:var(--r-md);
+  background:var(--bg-surface);
+  transition:border-color var(--motion-hover) var(--ease-out);
+}
+.first-run .required[data-ready="1"] {
+  border-color:color-mix(in srgb, var(--success) 42%, var(--border-soft));
+}
+.first-run .required[data-supported="0"] {
+  background:color-mix(in srgb, var(--bg-surface) 70%, var(--bg-base));
+}
+.required-icon {
+  display:inline-grid;
+  place-items:center;
+  flex:none;
+  inline-size:36px;
+  block-size:36px;
+  border-radius:var(--r-md);
+  border:1px solid var(--border-soft);
+  background:var(--bg-elevated);
+  color:var(--text-secondary);
+}
+.required-icon[data-core="1"] {
+  background:var(--accent-soft);
+  border-color:color-mix(in srgb, var(--accent) 30%, transparent);
+  color:var(--accent);
+}
+.required-icon[data-ready="1"] {
+  background:color-mix(in srgb, var(--success) 14%, var(--bg-surface));
+  border-color:color-mix(in srgb, var(--success) 38%, transparent);
+  color:var(--success-text);
+}
+.required-copy { display:grid; gap:3px; min-inline-size:0; flex:1 1 220px; }
 .required-head { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); font-size:var(--fs-label); }
-.required-tag { padding:1px 7px; border-radius:var(--r-pill); font-size:var(--fs-label-xs); border:1px solid var(--border-strong); color:var(--text-secondary); }
-.required-tag[data-core="1"] { border-color:var(--accent); color:var(--accent); }
-.required-size { font-size:var(--fs-label-xs); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
-.first-run-progress { display:grid; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--border-strong); border-radius:var(--r-md); background:var(--bg-deep); }
+.required-head strong { color:var(--text-primary); font-weight:600; }
+.required-tag { padding:1px var(--s-2); border-radius:var(--r-pill); font-size:var(--fs-label-xs); border:1px solid var(--border-strong); color:var(--text-secondary); line-height:var(--lh-label); }
+.required-tag[data-core="1"] { border-color:color-mix(in srgb, var(--accent) 45%, transparent); background:var(--accent-soft); color:var(--accent); font-weight:600; }
+.required-meta { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); font-size:var(--fs-label-xs); }
+.required-size { color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.required-source-link { color:var(--accent); font-size:var(--fs-label-xs); }
+.required-source-link:hover { text-decoration:underline; }
+.required-note { color:var(--text-muted) !important; line-height:var(--lh-label) !important; }
+.required-action { display:flex; align-items:center; justify-content:flex-end; flex-shrink:0; margin-inline-start:auto; }
+.required-status-pill {
+  display:inline-flex;
+  align-items:center;
+  gap:var(--s-1);
+  padding:var(--s-1) var(--s-2);
+  border-radius:var(--r-pill);
+  font-size:var(--fs-label-xs);
+  font-weight:600;
+  white-space:nowrap;
+}
+.required-status-pill.ready {
+  color:var(--success-text);
+  background:color-mix(in srgb, var(--success) 14%, var(--bg-surface));
+  border:1px solid color-mix(in srgb, var(--success) 36%, transparent);
+}
+.required-status-pill.muted {
+  color:var(--text-muted);
+  background:var(--bg-base);
+  border:1px solid var(--border-soft);
+  font-weight:500;
+}
+.required-status-pill.muted::before {
+  content:"";
+  inline-size:6px;
+  block-size:6px;
+  border-radius:var(--r-pill);
+  border:1.5px solid currentColor;
+  flex:none;
+}
+.first-run-progress { display:grid; gap:var(--s-2); padding:var(--s-3) var(--s-4); border:1px solid var(--border-strong); border-radius:var(--r-md); background:var(--bg-surface); }
 .first-run-pct { font-variant-numeric:tabular-nums; font-weight:600; color:var(--accent); font-size:var(--fs-label); }
 .first-run-bar { inline-size:100%; block-size:8px; appearance:none; border:0; border-radius:var(--r-pill); overflow:hidden; background:var(--border-soft); accent-color:var(--accent); }
 .first-run-bar::-webkit-progress-bar { background:transparent; }
 .first-run-bar::-webkit-progress-value { background:var(--accent); border-radius:var(--r-pill); }
 .first-run-progress-meta { display:flex; flex-wrap:wrap; gap:var(--s-3); font-size:var(--fs-label-xs); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
-.first-run-error { display:grid; gap:var(--s-2); padding:var(--s-3); border:1px solid var(--danger-text); border-radius:var(--r-md); background:var(--bg-deep); }
+.first-run-error { display:grid; gap:var(--s-2); padding:var(--s-3) var(--s-4); border:1px solid color-mix(in srgb, var(--danger) 50%, var(--border-soft)); border-radius:var(--r-md); background:color-mix(in srgb, var(--danger) 8%, var(--bg-surface)); }
 .first-run-error strong { color:var(--danger-text); font-size:var(--fs-label-sm); }
 .first-run-launch { padding-top:var(--s-1); }
-.first-run-link { font-size:var(--fs-label-xs); color:var(--accent); }
-.first-run-extras { border-top:1px solid var(--border-soft); padding-top:var(--s-2); }
-.first-run-extras summary { cursor:pointer; font-size:var(--fs-label-sm); color:var(--text-secondary); }
-.first-run-extras-body { display:grid; gap:var(--s-2); margin-top:var(--s-2); }
-.first-run ul, .first-run .offers { display:grid; gap:var(--s-2); max-height:15rem; overflow:auto; padding:var(--s-2); }
-.first-run .offers label { display:flex; gap:var(--s-2); align-items:baseline; }
+.first-run-link { font-size:var(--fs-label-xs); color:var(--accent); inline-size:fit-content; }
+.first-run-extras {
+  border:1px solid var(--border-soft);
+  border-radius:var(--r-md);
+  background:var(--bg-surface);
+}
+.first-run-extras-summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--s-3);
+  padding:var(--s-3) var(--s-4);
+  cursor:pointer;
+  list-style:none;
+  border-radius:var(--r-md);
+}
+.first-run-extras-summary::-webkit-details-marker { display:none; }
+.first-run-extras-title { font-size:var(--fs-label-sm); font-weight:600; color:var(--text-primary); }
+.first-run-extras-meta { display:inline-flex; align-items:center; gap:var(--s-2); color:var(--text-secondary); font-size:var(--fs-label-xs); }
+.first-run-extras-status {
+  padding:2px var(--s-2);
+  border-radius:var(--r-pill);
+  border:1px solid var(--border-soft);
+  background:var(--bg-base);
+}
+.first-run-chevron {
+  flex:none;
+  color:var(--text-muted);
+  transition:transform var(--motion-hover) var(--ease-out);
+}
+.first-run-extras[open] > .first-run-extras-summary .first-run-chevron,
+.first-run-select[open] > .first-run-select-summary .first-run-chevron {
+  transform:rotate(180deg);
+}
+.first-run-extras-body {
+  display:grid;
+  gap:var(--s-3);
+  padding:0 var(--s-4) var(--s-4);
+  border-top:1px solid var(--border-soft);
+  padding-top:var(--s-3);
+}
+.first-run-select {
+  border:1px solid var(--border-soft);
+  border-radius:var(--r-md);
+  background:var(--bg-base);
+}
+.first-run-select-summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--s-2);
+  padding:var(--s-2) var(--s-3);
+  cursor:pointer;
+  list-style:none;
+  font-size:var(--fs-label-sm);
+  font-weight:500;
+  color:var(--text-primary);
+  border-radius:var(--r-md);
+}
+.first-run-select-summary::-webkit-details-marker { display:none; }
+.first-run-select-body {
+  display:grid;
+  gap:var(--s-2);
+  padding:var(--s-3);
+  border-top:1px solid var(--border-soft);
+}
+.first-run-queue-list, .first-run .offers { display:grid; gap:var(--s-2); max-block-size:15rem; overflow:auto; padding:var(--s-1) 0; margin:0; list-style:none; }
+.first-run .offer-row {
+  display:flex;
+  gap:var(--s-2);
+  align-items:baseline;
+  padding:var(--s-2);
+  border-radius:var(--r-sm);
+  font-size:var(--fs-label-xs);
+  color:var(--text-primary);
+  cursor:pointer;
+}
+.first-run .offer-row:hover { background:var(--bg-elevated); }
+.first-run .offer-row input { accent-color:var(--accent); flex:none; }
+.first-run button:disabled { color:var(--text-disabled); opacity:1; }
+@media (prefers-reduced-motion:reduce) {
+  .first-run .required, .first-run-chevron { transition:none; }
+}
 </style>

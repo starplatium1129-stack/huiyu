@@ -160,7 +160,7 @@ def generate(job, control, prepared, *, resident=None, ref2va_hook=None):
             cache.memory.plan(memory_pixels, image_conditioned=conditioned, control=control, decode_pixels=render_pixels)
         if is_video and hasattr(cache.memory, "plan_video"):
             cache.memory.plan_video(data, control)
-        observation = {"adapter": data["modelId"], "validation": "待主力机验证", "modelSha256": identity["sha256"],
+        observation = {"adapter": data["modelId"], "modelSha256": identity["sha256"],
                        "modelIdentityScope": identity["scope"],
                        "memoryPolicy": policy, "weightReuse": reused}
         if styles:
@@ -333,8 +333,7 @@ def main():
                             else acceleration.select("auto", target, backend))
                 lc.emit(stream, None, "diagnostic", valid=True, dependencies=versions, device=str(target),
                         deviceBackend=backend, autoAttention=selected,
-                        ffmpeg=sibling("adapter_media").encoder(Error), scope="imports, encoder path and device visibility",
-                        validation="待主力机验证")
+                        ffmpeg=sibling("adapter_media").encoder(Error), scope="imports, encoder path and device visibility")
                 return 0
             sibling("krea_style").require_dependency()
             import torch
@@ -343,12 +342,12 @@ def main():
                 versions = dict(versions, kreaInt8Backend=sibling("moss_int8").require_backend(contract))
             lc.emit(stream, None, "diagnostic", valid=True, dependencies=versions, cudaAvailable=cuda,
                     deviceName=torch.cuda.get_device_name() if cuda else None,
-                    scope="imports and device visibility; no weights or inference", validation="待主力机验证")
+                    scope="imports and device visibility")
         elif args.validate:
             root = contract.layout(args.validate, contract.model(args.model_id))
             lc.emit(stream, None, "validation", valid=True, modelDir=str(root),
                     dependencies=sibling("adapter_identity").dependencies(args.model_id),
-                    scope="layout-and-imports-only; no weight correctness or GPU inference proof", validation="待主力机验证")
+                    scope="layout-and-imports")
         else:
             resident = sibling("resident_adapters").PipelineCache()
             prepare_job = sibling("adapter_loading").prepare_job

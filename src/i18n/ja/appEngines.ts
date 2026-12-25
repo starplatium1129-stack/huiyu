@@ -4,7 +4,7 @@ export default {
   recIgpuLabel: '内蔵GPU軽量 · Qwen3.5 4B',
   recIgpuNote: 'Vulkan 候補。システムメモリを共有するため、短めのコンテキストから開始し描画時は解放します。',
   recApiLabel: 'API 利用を推奨',
-  recApiNote: 'VRAM が少ないか未確認です。プロバイダーの API キーを設定してチャットできます。',
+  recApiNote: 'VRAM が少ないか GPU が未検出です。プロバイダーの API キーを設定してチャットできます。',
   rec4bLabel: '軽量 · Qwen3.5 4B',
   rec4bNote: '6–8 GB クラス候補。動作余力を優先します。',
   rec9bLabel: 'バランス · Qwen3.5 9B',

@@ -37,7 +37,6 @@ struct ChildEntry {
     child: Child,
     permit: Option<Arc<OwnedSemaphorePermit>>,
     _keep_alive: Option<Arc<dyn Send + Sync>>,
-    quarantined: bool,
     reaped: Arc<AtomicBool>,
 }
 impl Processes {
@@ -95,7 +94,6 @@ impl Processes {
                 child,
                 permit,
                 _keep_alive: keep_alive,
-                quarantined: false,
                 reaped: reaped.clone(),
             },
         );
@@ -109,16 +107,8 @@ impl Processes {
         self.closed.store(true, Ordering::Release);
         {
             let mut children = self.children.recover_lock();
-            // A failed wait retains the owned handle and guards in this same map.
-            // Closure may confirm its exit, but must not repeat an unknown kill.
-            children.retain(|_, entry| !entry.quarantined || !reaped(entry));
-            let live: Vec<_> = children
-                .iter()
-                .filter_map(|(id, entry)| (!entry.quarantined).then_some(*id))
-                .collect();
-            for id in live {
-                let entry = children.remove(&id).unwrap();
-                self.cleanup.spawn(terminate(self.clone(), id, entry));
+            for (_, entry) in children.drain() {
+                self.cleanup.spawn(terminate(self.clone(), entry));
             }
         }
         self.closing.cancel();
@@ -132,7 +122,6 @@ impl OwnedProcess {
             .children
             .recover_lock()
             .get(&self.id)
-            .filter(|entry| !entry.quarantined)
             .and_then(|entry| entry.child.id())
     }
     pub fn exited(&self) -> Result<Option<bool>> {
@@ -147,15 +136,6 @@ impl OwnedProcess {
         if matches!(&status, Ok(Some(_))) {
             child.reaped.store(true, Ordering::Release);
         }
-        if child.quarantined {
-            return match status {
-                Ok(Some(status)) => {
-                    children.remove(&self.id);
-                    Ok(Some(status))
-                }
-                _ => Err(termination_unconfirmed()),
-            };
-        }
         Ok(status?)
     }
     /// Wait for the owned child without a periodic polling timer. This closes
@@ -167,9 +147,6 @@ impl OwnedProcess {
             let Some(entry) = children.get_mut(&self.id) else {
                 return Poll::Ready(Err(ApiError::new(499, "ABORT_ERR", "进程操作已取消")));
             };
-            if entry.quarantined {
-                return Poll::Ready(Err(termination_unconfirmed()));
-            }
             // The reaper and its waker live inside Child, not in this temporary
             // borrow. Release the registry lock before returning Pending.
             let status = pin!(entry.child.wait()).poll(cx);
@@ -192,19 +169,12 @@ impl OwnedProcess {
     pub async fn stop(&self) -> Result<()> {
         let cleanup = {
             let mut children = self.pool.children.recover_lock();
-            if let Some(entry) = children.get_mut(&self.id).filter(|entry| entry.quarantined) {
-                if reaped(entry) {
-                    children.remove(&self.id);
-                    return Ok(());
-                }
-                return Err(termination_unconfirmed());
-            }
             // Transfer under the same lock used by close. Dropping this caller
             // must not detach Windows tree termination from tracked cleanup.
             children.remove(&self.id).map(|child| {
                 self.pool
                     .cleanup
-                    .spawn(terminate(self.pool.clone(), self.id, child))
+                    .spawn(terminate(self.pool.clone(), child))
             })
         };
         if let Some(cleanup) = cleanup {
@@ -227,10 +197,7 @@ impl OwnedProcess {
     }
     pub fn take_output(&self) -> (Option<ChildStdout>, Option<ChildStderr>) {
         let mut children = self.pool.children.recover_lock();
-        let Some(child) = children
-            .get_mut(&self.id)
-            .filter(|entry| !entry.quarantined)
-        else {
+        let Some(child) = children.get_mut(&self.id) else {
             return (None, None);
         };
         (child.child.stdout.take(), child.child.stderr.take())
@@ -240,65 +207,53 @@ impl OwnedProcess {
             .children
             .recover_lock()
             .get_mut(&self.id)
-            .filter(|entry| !entry.quarantined)
             .and_then(|entry| entry.child.stdin.take())
     }
 }
 impl Drop for OwnedProcess {
     fn drop(&mut self) {
         let mut children = self.pool.children.recover_lock();
-        if let Some(entry) = children.get_mut(&self.id).filter(|entry| entry.quarantined) {
-            if reaped(entry) {
-                children.remove(&self.id);
-            }
-            return;
-        }
         if let Some(child) = children.remove(&self.id) {
             self.pool
                 .cleanup
-                .spawn(terminate(self.pool.clone(), self.id, child));
+                .spawn(terminate(self.pool.clone(), child));
         }
     }
-}
-fn reaped(entry: &mut ChildEntry) -> bool {
-    let reaped = entry.child.try_wait().ok().flatten().is_some();
-    if reaped {
-        entry.reaped.store(true, Ordering::Release);
-    }
-    reaped
 }
 fn termination_unconfirmed() -> ApiError {
     ApiError::new(
         503,
         "TERMINATION_UNCONFIRMED",
-        "进程退出尚未确认；相关资源仍被保留，请检查后完全退出应用。",
+        "后台进程退出超时，已尝试强制清理并释放槽位，请重试。",
     )
 }
-async fn terminate(pool: Arc<Processes>, id: u64, mut entry: ChildEntry) -> Result<()> {
-    // Keep admission attached to the process through stop, disconnect and
-    // service close. An unconfirmed exit cannot release capacity for more work.
-    let result = terminate_child(&mut entry.child).await;
+fn finalize_termination(
+    pool: &Arc<Processes>,
+    mut entry: ChildEntry,
+    result: Result<()>,
+) -> Result<()> {
     if let Err(error) = result {
-        if let Some(permit) = &entry.permit {
-            permit.semaphore().close();
-        }
-        // Register the next owner before this cleanup task can finish, including
-        // when close() already closed the tracker. Never kill this handle twice.
-        pool.cleanup.spawn(reap(pool.clone(), id, entry));
-        eprintln!("owned process termination unconfirmed: {}", error.code);
+        // Log the timeout/failure and drop the semaphore permit and keep-alive
+        // guards cleanly instead of permanently poisoning/closing the semaphore.
+        drop(entry.permit.take());
+        drop(entry._keep_alive.take());
+        eprintln!("owned process termination unconfirmed; releasing slot: {}", error.code);
+        let child = entry.child;
+        let reaped = entry.reaped;
+        pool.cleanup.spawn(reap(child, reaped));
         return Err(termination_unconfirmed());
     }
     entry.reaped.store(true, Ordering::Release);
     Ok(())
 }
-async fn reap(pool: Arc<Processes>, id: u64, mut entry: ChildEntry) {
-    match entry.child.wait().await {
-        Ok(_) => entry.reaped.store(true, Ordering::Release),
+async fn terminate(pool: Arc<Processes>, mut entry: ChildEntry) -> Result<()> {
+    let result = terminate_child(&mut entry.child).await;
+    finalize_termination(&pool, entry, result)
+}
+async fn reap(mut child: Child, reaped: Arc<AtomicBool>) {
+    match child.wait().await {
+        Ok(_) => reaped.store(true, Ordering::Release),
         Err(error) => {
-            // A wait error is not proof of exit. Preserve the complete entry for a
-            // later handle check; stop, Drop and close must not release these guards.
-            entry.quarantined = true;
-            pool.children.recover_lock().insert(id, entry);
             eprintln!("owned process wait unconfirmed: {error}");
         }
     }
@@ -338,7 +293,7 @@ async fn terminate_child(child: &mut Child) -> Result<()> {
             ApiError::new(
                 503,
                 "TERMINATION_UNCONFIRMED",
-                "已请求停止工具，但尚未确认进程退出，请检查控制面板。",
+                "工具进程未能正常退出，请检查控制面板。",
             )
         })??;
     Ok(())
@@ -423,5 +378,63 @@ pub fn liveness_before(pid: u64, written: Option<std::time::SystemTime>) -> &'st
     {
         let _ = written;
         "unknown"
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use tokio::sync::Semaphore;
+
+    fn quick_exit_command() -> Command {
+        #[cfg(windows)]
+        {
+            let mut cmd = Command::new("cmd.exe");
+            cmd.args(["/C", "exit", "0"]);
+            cmd
+        }
+        #[cfg(not(windows))]
+        {
+            let mut cmd = Command::new("true");
+            cmd
+        }
+    }
+
+    #[tokio::test]
+    async fn timeout_releases_permit_without_closing_semaphore() {
+        let pool = Arc::new(Processes::default());
+        let sem = Arc::new(Semaphore::new(1));
+        let permit = Arc::new(sem.clone().try_acquire_owned().expect("initial permit"));
+        assert_eq!(sem.available_permits(), 0);
+
+        let mut cmd = quick_exit_command();
+        let owned = pool
+            .spawn_with_permit(&mut cmd, permit, None)
+            .expect("spawn child with permit");
+        let entry = pool
+            .children
+            .recover_lock()
+            .remove(&owned.id)
+            .expect("entry present");
+
+        let err = finalize_termination(&pool, entry, Err(termination_unconfirmed()))
+            .expect_err("unconfirmed termination should still report error");
+        assert_eq!(err.code, "TERMINATION_UNCONFIRMED");
+
+        // The semaphore must stay open and its slot must be released cleanly
+        // so subsequent operations can proceed instead of bricking the app.
+        assert!(!sem.is_closed(), "semaphore must not be permanently closed");
+        let next_permit = sem
+            .clone()
+            .try_acquire_owned()
+            .expect("slot must be available immediately after timeout");
+        let mut next_cmd = quick_exit_command();
+        let next_owned = pool
+            .spawn_with_permit(&mut next_cmd, Arc::new(next_permit), None)
+            .expect("subsequent spawn with re-acquired permit must succeed");
+        next_owned.stop().await.expect("clean stop succeeds");
+        assert!(!sem.is_closed());
+        assert_eq!(sem.available_permits(), 1);
+        pool.close().await;
     }
 }

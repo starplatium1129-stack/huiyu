@@ -1,9 +1,7 @@
 import { object } from './content-history-reader.ts';
 import fs from 'node:fs';
 import path from 'node:path';
-import * as io from './maintenance-lease.ts';
-import { jsonText } from './atomic-files.ts';
-import { errorMessage as runtimeErrorMessage } from './runtime-errors.ts';
+import { jsonText, writeBytesAtomic } from './atomic-files.ts';
 import { resolveContentRoot } from './content-contract-root.ts';
 
 export type ReferenceOutfit = Record<string, unknown> & { id: string; name: string; tokens?: string[]; prose?: string; isNsfw?: boolean; isDefault?: boolean };
@@ -51,46 +49,11 @@ export function readReferenceView(value: unknown): ReferenceView {
 
 /** Per-character reference sources; aggregate files remain compatible build products. */
 
-type Lease = ReturnType<typeof io.acquireMaintenanceLease>;
-type ContextOptions = Parameters<typeof io.context>[0];
-function prepareMaintenanceTransaction(lease: Lease, options: ContextOptions, snapshot: ReturnType<typeof io.snapshotFiles>, label = 'content') {
-  lease.assertOwned();
-  const ctx = io.context(options);
-  for (const item of snapshot) {
-    const expected = { exists: item.exists, sha256: item.exists ? io.digest(item.content) : null, size: item.exists ? item.content.length : 0 };
-    if (!io.equal(io.fileState(io.targetPath(ctx, item.file)), expected)) throw io.failure('MAINTENANCE_CONFLICT', '快照准备后文件已变化：' + item.file);
-  }
-  const directory = io.saveSnapshotBackup(snapshot, ctx.backupRoot, label, options);
-  lease.setBackup(directory);
-  return directory;
-}
-function commitMaintenanceTransaction(lease: Lease) {
-  lease.complete('committed');
-  lease.release();
-}
-function rollbackMaintenanceTransaction(lease: Lease | null | undefined, options: ContextOptions) {
-  if (!lease) return { ok: true };
-  try {
-    const journal = lease.assertOwned();
-    if (journal.backup) {
-      lease.beginRollback();
-      const backup = io.readBackup(options, journal.backup.id, journal.backup.sha256);
-      io.restoreEntries(options, backup.entries, lease.assertOwned);
-      lease.complete('rolled-back');
-    }
-    lease.release();
-    return { ok: true };
-  } catch (error) {
-    try { lease.markInconsistent(runtimeErrorMessage(error)); } catch { /* A lost or damaged lease stays blocked. */ }
-    return { ok: false, error: runtimeErrorMessage(error), dataIntegrity: 'INCONSISTENT' };
-  }
-}
-
 export type Library = { standards: ReferenceStandards; view: ReferenceView };
 const defaultRoot = () => resolveContentRoot();
 const directory = (root: string) => path.join(root, 'data/references');
 const products = (root: string) => ['character-reference-standards.json', 'character-reference-view.json'].map(name => path.join(root, 'data', name));
-const read = (file: string): unknown => JSON.parse(io.readBytes(file, false)!.toString('utf8'));
+const read = (file: string): unknown => JSON.parse(fs.readFileSync(file, 'utf8'));
 function validId(id: unknown): asserts id is string {
   if (typeof id !== 'string' || !/^[a-z0-9_]+$/.test(id) || /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/.test(id)) throw new Error(`Invalid reference character ID: ${String(id)}`);
 }
@@ -151,10 +114,10 @@ function productEntries(root: string, library: Library): Array<[string, string]>
 }
 function writeEntries(entries: Array<[string, string]>) {
   for (const [file, content] of entries) {
-    if (fs.existsSync(file) && io.readBytes(file)!.toString('utf8') === content) continue;
-    io.atomicWrite(file, content, true);
+    if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === content) continue;
+    writeBytesAtomic(file, content);
     // Old compressed companions must never hide a newly written JSON.
-    for (const ext of ['.br', '.gz']) if (io.safePath(file + ext)) fs.unlinkSync(file + ext);
+    for (const ext of ['.br', '.gz']) if (fs.existsSync(file + ext)) fs.unlinkSync(file + ext);
   }
 }
 export function writeReferenceAggregate(root = defaultRoot()) {
@@ -162,7 +125,7 @@ export function writeReferenceAggregate(root = defaultRoot()) {
   writeEntries(productEntries(root, library));
   return library.standards.characters.length;
 }
-/** Used by all legacy writers as well as registration: one source, rollback on failure. */
+/** Write per-character reference shards and compatible aggregate files atomically. */
 export function writeReferenceLibrary(root: string, rawStandards: unknown, rawView: unknown) {
   const { standards, view } = validateLibrary({ standards: rawStandards, view: rawView });
   const { characters, ...metadata } = standards;
@@ -170,21 +133,12 @@ export function writeReferenceLibrary(root: string, rawStandards: unknown, rawVi
   entries.push([path.join(directory(root), 'manifest.json'), jsonText({ version: 1, standards: metadata, characterIds: characters.map(c => c.id), viewOrder: Object.keys(view) })]);
   entries.push(...productEntries(root, { standards, view }));
   const obsolete = fs.existsSync(directory(root)) ? fs.readdirSync(directory(root)).filter(name => name.endsWith('.json') && !entries.some(([file]) => file === path.join(directory(root), name))).map(name => path.join(directory(root), name)) : [];
-  const changed = entries.filter(([file, content]) => !fs.existsSync(file) || io.readBytes(file)!.toString('utf8') !== content);
+  const changed = entries.filter(([file, content]) => !fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== content);
   if (!changed.length && !obsolete.length) return { changed: 0 };
-  const options = { rootDir: root };
-  const lease = io.acquireMaintenanceLease(options);
-  try {
-    const files = [...changed.map(([file]) => file), ...obsolete];
-    for (const file of [...files]) for (const ext of ['.br', '.gz']) if (io.safePath(file + ext)) files.push(file + ext);
-    prepareMaintenanceTransaction(lease, options, io.snapshotFiles(files), 'reference-sources');
-    writeEntries(changed);
-    for (const file of obsolete) { io.safePath(file, 'file', false); fs.unlinkSync(file); }
-    commitMaintenanceTransaction(lease);
-    return { changed: changed.length + obsolete.length };
-  } catch (error) {
-    const rollback = rollbackMaintenanceTransaction(lease, options);
-    if (!rollback.ok) throw new Error(`Reference write failed; recovery required: ${rollback.error}`, { cause: error });
-    throw error;
+  writeEntries(changed);
+  for (const file of obsolete) {
+    if (fs.existsSync(file)) fs.unlinkSync(file);
+    for (const ext of ['.br', '.gz']) if (fs.existsSync(file + ext)) fs.unlinkSync(file + ext);
   }
+  return { changed: changed.length + obsolete.length };
 }

@@ -49,7 +49,7 @@ export function classifySDError(error: unknown, backend: SDBackend = 'webui'): S
   if (name === 'AbortError') {
     return report('cancelled', tUtilsDrawing('sdCancelledTitle'), tUtilsDrawing('sdCancelledMsg'), null, text, backend)
   }
-  if (source.code === 'COMFY_OPTIONAL_NODES_UNAVAILABLE' || /(?:文字自动蒙版|Krea 2).*ComfyUI 节点/.test(text) && /缺少|尚未确认/.test(text)) {
+  if (source.code === 'COMFY_OPTIONAL_NODES_UNAVAILABLE' || /(?:文字自动蒙版|Krea 2).*ComfyUI 节点/.test(text) && /缺少|未就绪|不可用/.test(text)) {
     return report('parameters', tUtilsDrawing('sdOptionalNodesTitle'), text, { id: 'open_settings', label: tUtilsDrawing('sdActionCheckScope') }, text, backend)
   }
   if (/cuda out of memory|out of memory|outofmemory|显存不足|显存溢出|vram/.test(lower)) {

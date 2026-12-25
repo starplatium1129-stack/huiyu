@@ -1,20 +1,5 @@
 <template>
 <div class="result-frame inspector-delivery">
-          <GenerationQueuePanel v-if="sdQueue.total.value > 0"
-            :total="sdQueue.total.value"
-            :done="sdQueue.done.value"
-            :paused="sdQueue.paused.value"
-            :active-job="sdQueue.activeJob.value"
-            :queue="sdQueue.queue.value"
-            :progress="legacyProgress"
-            :paused-reason="queuePausedReason"
-            @pause="sdQueue.pause"
-            @resume="sdQueue.resume"
-            @clear="sdQueue.clear"
-            @remove="sdQueue.remove"
-          />
-
-
           <!-- 批量出图入口（多场景 / 多角色） -->
           <div class="batch-entry-row">
             <StudioTooltip anchor :content="generationBusy ? BUSY_HINT : (batchRunning ? panelText('checkBatch') : panelText('batchHint'))">
@@ -63,12 +48,11 @@ import type { PromptDeliveryBindings } from '@/composables/prompt/promptPanelBin
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import BatchSceneDrawPanel from '@/components/BatchSceneDrawPanel.vue'
-const GenerationQueuePanel = defineAsyncComponent(() => import('@/components/GenerationQueuePanel.vue'))
 const VoiceStudio = defineAsyncComponent(() => import('@/components/VoiceStudio.vue'))
 import DeferredPanel from '@/components/director/DeferredPanel.vue'
 
 const props = defineProps<{ bindings: PromptDeliveryBindings }>()
-const { voiceStudioRef, pb, generationBusy, legacyProgress, animaOnline, sdQueue, BUSY_HINT, autoSaveToGallery, batchRunning, batchOpen, queuePausedReason, scenes, batchPanelDeps } = props.bindings
+const { voiceStudioRef, pb, generationBusy, animaOnline, BUSY_HINT, autoSaveToGallery, batchRunning, batchOpen, scenes, batchPanelDeps } = props.bindings
 async function openBatch() {
   try { await batchPanelDeps.pb.loadPopularCatalog(); batchOpen.value = true }
   catch { batchPanelDeps.pb.flash(panelText('characterReadFailed')) }

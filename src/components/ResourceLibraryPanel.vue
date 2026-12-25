@@ -13,7 +13,7 @@
             <p class="media-packs-lead">{{ resourceLibraryText('packIntro') }}</p>
           </div>
           <div class="media-packs-toolbar-actions">
-            <button v-if="hasMissingMediaPack" class="btn btn-primary btn-sm" type="button" :disabled="!mediaPacks.canInstall.value" @click="mediaPacks.installPreset('missing')">
+            <button v-if="hasMissingMediaPack" class="btn btn-primary btn-sm" type="button" :disabled="!mediaPacks.canInstall.value" @click="requestInstallMissing">
               <ArchiveIcon name="download" />{{ resourceLibraryText('installMissing') }}
             </button>
             <button class="btn btn-ghost btn-sm" type="button" :disabled="mediaPacks.loading.value || mediaPacks.submitting.value" @click="mediaPacks.refresh(true)">
@@ -87,7 +87,7 @@
                 :class="pack.installed ? 'btn-ghost' : 'btn-primary'"
                 type="button"
                 :disabled="!mediaPacks.canInstall.value"
-                @click="mediaPacks.startInstall([pack.id])"
+                @click="requestStartPackInstall(pack.id)"
               >
                 <ArchiveIcon name="download" />
                 {{ pack.remote.updateAvailable ? (pack.remote.isDeltaUpdate ? resourceLibraryText('deltaUpdate') : resourceLibraryText('updatePack')) : pack.partialBytes > 0 ? resourceLibraryText('resumeDownload') : resourceLibraryText('downloadOnline') }}
@@ -97,7 +97,7 @@
                 class="btn btn-ghost btn-sm"
                 type="button"
                 :disabled="!mediaPacks.canInstall.value"
-                @click="mediaPacks.startInstall([pack.id])"
+                @click="requestStartPackInstall(pack.id)"
               >
                 <ArchiveIcon name="refresh" />{{ resourceLibraryText('redownloadVerify') }}
               </button>
@@ -126,17 +126,22 @@
             <span>{{ resourceLibraryText('autoUpdateHint') }}</span>
           </span>
         </label>
+      </section>
 
-        <DownloadSourceSelector
-          :mode="controlStatus.downloadSourceMode.value"
-          :saving="controlStatus.savingDownloadSource.value"
-          :disabled="!controlStatus.canSaveDownloadSource.value"
-          :issue="controlStatus.downloadSourceIssue.value"
-          @select="controlActions.saveDownloadSource"
-        />
+      <details class="resource-advanced-drawer" :open="Boolean(status?.task && status.busy) || Boolean(error) || Boolean(status?.issue) || Boolean(mirrorIssue)">
+        <StudioDisclosureSummary>
+          <span>{{ resourceLibraryText('advancedDrawer') }}</span>
+          <span class="resource-drawer-meta">{{ resourceLibraryText('advancedDrawerMeta') }}</span>
+        </StudioDisclosureSummary>
+        <div class="resource-advanced-body" data-disclosure-content>
+          <DownloadSourceSelector
+            :mode="controlStatus.downloadSourceMode.value"
+            :saving="controlStatus.savingDownloadSource.value"
+            :disabled="!controlStatus.canSaveDownloadSource.value"
+            :issue="controlStatus.downloadSourceIssue.value"
+            @select="controlActions.saveDownloadSource"
+          />
 
-        <details class="media-mirror-details">
-          <summary><ArchiveIcon name="gear" />{{ resourceLibraryText('mirrorSettings') }}</summary>
           <div class="media-mirror-form">
             <label for="media-mirror-input">{{ resourceLibraryText('mirrorPrefix') }}</label>
             <div class="media-mirror-row">
@@ -158,75 +163,89 @@
               {{ resourceLibraryText('indexCheck', { remoteError: mediaPacks.status.value.remoteError }) }}
             </p>
           </div>
-        </details>
-      </section>
 
-      <ResourceInstallEntry v-if="desktop" />
-      <div class="resource-version"><span class="resource-label">{{ resourceLibraryText('currentResources') }}</span><strong>{{ !status ? resourceLibraryText('statusPending') : status.mounted ? status.directoryRoot ? resourceLibraryText('directoryLinked') : resourceLibraryText('installedAssets') : resourceLibraryText('bundledAssets') }}</strong>
-        <StudioTooltip v-if="status?.mounted && status.current" :content="status.current.identity">
-          <code tabindex="0">{{ status.current.releaseId }} · {{ status.current.identity.slice(0, 12) }}</code>
-        </StudioTooltip>
-        <code v-if="status?.directoryRoot">{{ status.directoryRoot }}</code>
-      </div>
-      <p v-if="!status && loading && !error" role="status">{{ resourceLibraryText('loadingLibrary') }}</p>
-      <p v-if="error" class="resource-notice" role="alert">{{ error }}</p>
-      <p v-if="status?.issue" class="resource-notice" role="alert">{{ status.issue.message }}</p>
-      <p v-if="!desktop && status && !status.configured" class="resource-description">{{ resourceLibraryText('openDesktopForZip') }}</p>
-      <p v-else-if="!desktop && status && !status.managementEnabled" class="resource-description">{{ resourceLibraryText('localManagementRequired') }}</p>
-      <div v-if="!desktop && status?.releases.length && !status.directoryRoot" class="resource-selection tw:grid tw:gap-s-2">
-        <label for="resource-release">{{ resourceLibraryText('chooseRelease') }}</label>
-        <StudioSelect id="resource-release" :model-value="selectedId" :disabled="busy || loading" @update:model-value="selectRelease"
-          :options="status?.releases.map(release => ({ value: release.id, label: `${release.label} · ${release.kind === 'delta' ? resourceLibraryText('deltaUpdate') : resourceLibraryText('fullResources')}` }))" />
-        <p v-if="selected" class="resource-description">{{ selected.source === 'offline' ? resourceLibraryText('offlineReleaseHint') : selected.downloaded ? resourceLibraryText('cachedReleaseHint') : resourceLibraryText('onlineReleaseHint') }}</p>
-        <p v-else class="resource-description" role="status">{{ resourceLibraryText('reselectVersion') }}</p>
-      </div>
-      <div v-if="status?.task" class="resource-task" :data-state="status.task.state" :aria-busy="status.busy">
-        <span class="resource-label">{{ status.busy ? resourceLibraryText('currentTask') : resourceLibraryText('lastTask') }}</span>
-        <SetupTransferProgress v-if="status.busy" :title="taskMessage" :phase="status.task.phase"
-          :received="status.task.bytes" :total="status.task.total" :message="taskDetail" scope="file" />
-        <template v-else>
-          <strong role="status" aria-live="polite">{{ taskMessage }}</strong>
-          <p v-if="taskDetail" class="resource-description">{{ taskDetail }}</p>
-        </template>
-        <p v-if="status.task.error" class="resource-task-error" role="alert">{{ status.task.error.message }}</p>
-      </div>
-      <div v-if="!desktop && !status?.directoryRoot" class="resource-actions">
-        <!-- 按下到松开之间，轮询可能替换所选版本、待恢复任务或当前版本。 -->
-        <div class="resource-primary-actions">
-          <button v-if="selected?.source === 'http'" :key="'download:' + selected.id"
-            class="btn" :class="selected.downloaded || status?.recoveryRequired ? 'btn-ghost' : 'btn-primary'" type="button" :disabled="!canDownload" @click="run('download')"><ArchiveIcon name="download" />{{ resourceLibraryText('downloadResources') }}</button>
-          <button v-if="selected" :key="'import:' + selected.id"
-            class="btn" :class="canImport && !status?.recoveryRequired ? 'btn-primary' : 'btn-ghost'" type="button" :disabled="!canImport" @click="run('import')"><ArchiveIcon name="image" />{{ resourceLibraryText('installRelease') }}</button>
-          <button v-if="status?.recoveryRequired" :key="'recover:' + status.task?.id"
-            class="btn btn-primary" type="button" :disabled="!enabled" @click="run('recover')">{{ resourceLibraryText('resumeRecovery') }}</button>
-          <button v-if="status?.busy" :key="status.task?.id" class="btn btn-ghost" type="button" :disabled="!canCancel" @click="cancel">{{ status.task?.state === 'cancelling' ? resourceLibraryText('cancelling') : resourceLibraryText('cancelOperation') }}</button>
+          <ResourceInstallEntry v-if="desktop" />
+          <div class="resource-version"><span class="resource-label">{{ resourceLibraryText('currentResources') }}</span><strong>{{ !status ? resourceLibraryText('statusPending') : status.mounted ? status.directoryRoot ? resourceLibraryText('directoryLinked') : resourceLibraryText('installedAssets') : resourceLibraryText('bundledAssets') }}</strong>
+            <StudioTooltip v-if="status?.mounted && status.current" :content="status.current.identity">
+              <code tabindex="0">{{ status.current.releaseId }} · {{ status.current.identity.slice(0, 12) }}</code>
+            </StudioTooltip>
+            <code v-if="status?.directoryRoot">{{ status.directoryRoot }}</code>
+          </div>
+          <p v-if="!status && loading && !error" role="status">{{ resourceLibraryText('loadingLibrary') }}</p>
+          <p v-if="error" class="resource-notice" role="alert">{{ error }}</p>
+          <p v-if="status?.issue" class="resource-notice" role="alert">{{ status.issue.message }}</p>
+          <p v-if="!desktop && status && !status.configured" class="resource-description">{{ resourceLibraryText('openDesktopForZip') }}</p>
+          <p v-else-if="!desktop && status && !status.managementEnabled" class="resource-description">{{ resourceLibraryText('localManagementRequired') }}</p>
+          <div v-if="!desktop && status?.releases.length && !status.directoryRoot" class="resource-selection tw:grid tw:gap-s-2">
+            <label for="resource-release">{{ resourceLibraryText('chooseRelease') }}</label>
+            <StudioSelect id="resource-release" :model-value="selectedId" :disabled="busy || loading" @update:model-value="selectRelease"
+              :options="status?.releases.map(release => ({ value: release.id, label: `${release.label} · ${release.kind === 'delta' ? resourceLibraryText('deltaUpdate') : resourceLibraryText('fullResources')}` }))" />
+            <p v-if="selected" class="resource-description">{{ selected.source === 'offline' ? resourceLibraryText('offlineReleaseHint') : selected.downloaded ? resourceLibraryText('cachedReleaseHint') : resourceLibraryText('onlineReleaseHint') }}</p>
+            <p v-else class="resource-description" role="status">{{ resourceLibraryText('reselectVersion') }}</p>
+          </div>
+          <div v-if="status?.task" class="resource-task" :data-state="status.task.state" :aria-busy="status.busy">
+            <span class="resource-label">{{ status.busy ? resourceLibraryText('currentTask') : resourceLibraryText('lastTask') }}</span>
+            <SetupTransferProgress v-if="status.busy" :title="taskMessage" :phase="status.task.phase"
+              :received="status.task.bytes" :total="status.task.total" :message="taskDetail" scope="file" />
+            <template v-else>
+              <strong role="status" aria-live="polite">{{ taskMessage }}</strong>
+              <p v-if="taskDetail" class="resource-description">{{ taskDetail }}</p>
+            </template>
+            <p v-if="status.task.error" class="resource-task-error" role="alert">{{ status.task.error.message }}</p>
+          </div>
+          <div v-if="!desktop && !status?.directoryRoot" class="resource-actions">
+            <!-- 按下到松开之间，轮询可能替换所选版本、待恢复任务或当前版本。 -->
+            <div class="resource-primary-actions">
+              <button v-if="selected?.source === 'http'" :key="'download:' + selected.id"
+                class="btn" :class="selected.downloaded || status?.recoveryRequired ? 'btn-ghost' : 'btn-primary'" type="button" :disabled="!canDownload" @click="run('download')"><ArchiveIcon name="download" />{{ resourceLibraryText('downloadResources') }}</button>
+              <button v-if="selected" :key="'import:' + selected.id"
+                class="btn" :class="canImport && !status?.recoveryRequired ? 'btn-primary' : 'btn-ghost'" type="button" :disabled="!canImport" @click="run('import')"><ArchiveIcon name="image" />{{ resourceLibraryText('installRelease') }}</button>
+              <button v-if="status?.recoveryRequired" :key="'recover:' + status.task?.id"
+                class="btn btn-primary" type="button" :disabled="!enabled" @click="run('recover')">{{ resourceLibraryText('resumeRecovery') }}</button>
+              <button v-if="status?.busy" :key="status.task?.id" class="btn btn-ghost" type="button" :disabled="!canCancel" @click="cancel">{{ status.task?.state === 'cancelling' ? resourceLibraryText('cancelling') : resourceLibraryText('cancelOperation') }}</button>
+            </div>
+            <button v-if="status?.canRollback" :key="'rollback:' + (status.current?.identity ?? status.task?.id)"
+              class="btn btn-ghost btn-sm" type="button" :disabled="!enabled" @click="run('rollback')">{{ resourceLibraryText('rollBack') }}</button>
+          </div>
         </div>
-        <button v-if="status?.canRollback" :key="'rollback:' + (status.current?.identity ?? status.task?.id)"
-          class="btn btn-ghost btn-sm" type="button" :disabled="!enabled" @click="run('rollback')">{{ resourceLibraryText('rollBack') }}</button>
-      </div>
-      <p class="resource-footnote tw:mb-0">{{ resourceLibraryText('recoveryFootnote') }}</p>
+      </details>
     </template>
+    <SystemDriveDownloadModal
+      v-model:open="systemDrive.open.value"
+      :workspace-path="systemDrive.workspacePath.value"
+      @switch-workspace="systemDrive.onSwitchWorkspace"
+      @continue="systemDrive.onContinueOnSystemDrive"
+    />
   </section>
 </template>
 
 <script setup lang="ts">
 import { resourceLibraryText } from '@/i18n/resourceLibrary'
-import { ApiClientError } from '../api/client'
 import { isLocalStudioHost } from '../platform/desktop/hostApi'
 import type { ResourceAction, ResourceStatus } from '../../types/resources'
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import ArchiveIcon from './visual/ArchiveIcon.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
+import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
 import StudioTooltip from '@/components/ui/StudioTooltip.vue'
 import SetupTransferProgress from '@/components/control/SetupTransferProgress.vue'
 import ResourceInstallEntry from '@/components/control/ResourceInstallEntry.vue'
 import DownloadSourceSelector from '@/components/control/DownloadSourceSelector.vue'
+import SystemDriveDownloadModal from '@/components/control/SystemDriveDownloadModal.vue'
+import { useSystemDriveGuard } from '@/composables/control/useSystemDriveGuard'
 import { useControlContext } from '@/composables/control/useControlContext'
 import { hasResourceAssistant } from '@/platform/desktop/resourceAssistant'
 import { formatPackBytes, formatPackSpeed, useMediaPacks } from '@/composables/useMediaPacks'
 import { type MediaPackItem, resourceApi } from '@/api/resourceApi'
 
-// Keep server messages literal; render this window's own notices in the active UI language.
+const systemDrive = useSystemDriveGuard()
+function requestInstallMissing() {
+  void systemDrive.guard(() => mediaPacks.installPreset('missing'))
+}
+function requestStartPackInstall(packId: MediaPackItem['id']) {
+  void systemDrive.guard(() => mediaPacks.startInstall([packId]))
+}
+
 function useDisplayNotice() {
   const source = shallowRef<string | (() => string)>('')
   const message = computed(() => typeof source.value === 'string' ? source.value : source.value())
@@ -249,27 +268,7 @@ function useResourceLibrary(active: () => boolean) {
   let request: AbortController | null = null
   let command: AbortController | null = null
   let stopped = false
-  let rejectedStart = ''
-  // A status read may still describe the previous job. Keep an uncertain
-  // submission blocked until a matching task appears or the user rechecks.
-  const pendingStart = ref<{ action: ResourceAction; releaseId: string; previousId?: string; id?: string } | null>(null)
-  const pendingNotice = () => resourceLibraryText('operationUnconfirmed')
-  function checkStart(task: ResourceStatus['task'], fresh: boolean) {
-    const expected = pendingStart.value
-    if (!expected) return ''
-    const matches = task && task.id !== expected.previousId && task.action === expected.action
-      && (!expected.id || task.id === expected.id)
-      && (!['download', 'import'].includes(expected.action) || task.releaseId === expected.releaseId)
-    if (!fresh && !matches) return pendingNotice
-    pendingStart.value = null
-    return ''
-  }
-  let unconfirmedCancel = ''
-  const cancelNotice = () => resourceLibraryText('cancelUnconfirmed')
-  function cancellationNotice(task: ResourceStatus['task']) {
-    if (unconfirmedCancel && (!task || task.id !== unconfirmedCancel || task.state !== 'running')) unconfirmedCancel = ''
-    return unconfirmedCancel ? cancelNotice : ''
-  }
+
   const busy = computed(() => submitting.value || status.value?.busy === true)
   const selected = computed(() => status.value?.releases.find(item => item.id === selectedId.value) || null)
   const completedDownload = computed(() => {
@@ -282,9 +281,7 @@ function useResourceLibrary(active: () => boolean) {
     item.source === 'http' && item.id === completedDownload.value?.releaseId,
   ))
   const enabled = computed(() => isLocal && status.value?.managementEnabled === true && !loading.value && !busy.value && !error.value)
-  // Replacing the task also replaces its button, so a press begun on an
-  // older record cannot cancel a different job when a poll finishes.
-  const canCancel = computed(() => isLocal && !loading.value && !submitting.value && !pendingStart.value
+  const canCancel = computed(() => isLocal && !loading.value && !submitting.value
     && status.value?.busy === true && status.value.task?.state === 'running')
   const canImport = computed(() => enabled.value && !!selected.value && (selected.value.source === 'offline' || selected.value.downloaded))
   const canDownload = computed(() => enabled.value && selected.value?.source === 'http')
@@ -314,7 +311,6 @@ function useResourceLibrary(active: () => boolean) {
     const task = status.value?.task
     if (task?.state === 'completed') return task.result?.warning?.message || ''
     if (!task || task.state !== 'running') return ''
-    // The backend reports bytes for one file, not the entire resource release.
     const stages: Record<string, string> = { checking: resourceLibraryText('checkingResources'), journal: resourceLibraryText('preparingInstall'),
       'download-progress': resourceLibraryText('downloadFile'), 'copy-progress': resourceLibraryText('installFile'),
       downloaded: resourceLibraryText('downloadedNext'), 'download-reused': resourceLibraryText('reuseDownload'),
@@ -345,19 +341,14 @@ function useResourceLibrary(active: () => boolean) {
     if (request) { generation++; request.abort() }
     const ticket = generation
     request = new AbortController()
-    // A retained selection is not authority to install while its catalogue
-    // is being revalidated. Routine background polls stay unobtrusive.
     loading.value = fresh || returning || (!status.value && !error.value)
     try {
       const result = await resourceApi.status(fresh, request.signal)
       if (ticket !== generation || stopped) return
       const previous = selected.value
       status.value = result
-      if (fresh) rejectedStart = ''
-      const startNotice = checkStart(result.task, fresh)
-      issue.value = cancellationNotice(result.task) || rejectedStart || startNotice
+      issue.value = ''
       const current = selected.value
-      // A changed catalogue must not silently redirect an install to another package.
       if (previous && (!current || previous.identity !== current.identity || previous.source !== current.source || previous.kind !== current.kind)) {
         selectRelease('')
       } else if (!selectionPinned && completedDownload.value) {
@@ -366,10 +357,7 @@ function useResourceLibrary(active: () => boolean) {
         selectedId.value = result.releases[0]?.id ?? ''
       }
     } catch {
-      if (ticket === generation && !stopped) {
-        issue.value = pendingStart.value ? pendingNotice : unconfirmedCancel
-          ? () => cancelNotice() + ' ' + resourceLibraryText('statusReadFailed') : () => resourceLibraryText('statusReadFailed')
-      }
+      if (ticket === generation && !stopped) issue.value = () => resourceLibraryText('statusReadFailed')
     } finally {
       if (ticket === generation) { loading.value = false; request = null; schedule() }
     }
@@ -378,28 +366,21 @@ function useResourceLibrary(active: () => boolean) {
     if (!enabled.value || (action === 'import' && !canImport.value) || (action === 'download' && !canDownload.value)) return
     if (action === 'rollback' && !status.value?.canRollback) return
     if (action === 'recover' && !status.value?.recoveryRequired) return
-    const expected = { action, releaseId: selectedId.value, previousId: status.value?.task?.id }
+    const releaseId = selectedId.value || undefined
     generation++
     request?.abort(); request = null; loading.value = false
     clearTimeout(poll)
     command = new AbortController()
     submitting.value = true
     try {
-      const result = await resourceApi.start(action, expected.releaseId || undefined, command.signal)
+      const result = await resourceApi.start(action, releaseId, command.signal)
       if (stopped) return
-      pendingStart.value = { ...expected, id: result.task.id }
       if (status.value) status.value = { ...status.value, busy: true, mounted: false, task: result.task }
       issue.value = ''
     } catch (cause) {
-      if (!stopped) {
-        rejectedStart = cause instanceof ApiClientError && cause.kind === 'http' && cause.status >= 400 && cause.status < 500 && cause.status !== 408
-          ? cause.message : ''
-        if (!rejectedStart) pendingStart.value = expected
-        issue.value = rejectedStart || (() => resourceLibraryText('checkingOutcome'))
-      }
+      if (!stopped) issue.value = cause instanceof Error ? cause.message : (() => resourceLibraryText('statusReadFailed'))
     } finally {
       submitting.value = false; command = null
-      // A lost POST response can still mean the task started. Inspect it; never auto-retry a write.
       if (!stopped) await refresh()
     }
   }
@@ -413,16 +394,15 @@ function useResourceLibrary(active: () => boolean) {
     command = new AbortController()
     try {
       const result = await resourceApi.cancel(task.id, command.signal)
-      if (!stopped && status.value) {
-        status.value = { ...status.value, task: result.task }
-        issue.value = cancellationNotice(result.task) || rejectedStart
-      }
-    } catch { if (!stopped) { unconfirmedCancel = task.id; issue.value = cancelNotice } }
-    finally { submitting.value = false; command = null; if (!stopped) await refresh() }
+      if (!stopped && status.value) status.value = { ...status.value, task: result.task }
+    } catch (cause) {
+      if (!stopped) issue.value = cause instanceof Error ? cause.message : (() => resourceLibraryText('cancelUnconfirmed'))
+    } finally { submitting.value = false; command = null; if (!stopped) await refresh() }
   }
   function stop() {
     if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', syncVisibility)
-    stopped = true; generation++; clearTimeout(poll); request?.abort(); command?.abort(); loading.value = false }
+    stopped = true; generation++; clearTimeout(poll); request?.abort(); command?.abort(); loading.value = false
+  }
   return { isLocal, status, error, loading, submitting, selectedId, selectRelease, selected, busy, enabled, canImport, canDownload, canCancel,
     taskMessage, taskDetail, refresh, run, cancel, syncVisibility, start() {
       stopped = false
@@ -545,7 +525,7 @@ onUnmounted(() => {
 .resource-library { border: 1px solid var(--border-soft); background: var(--bg-surface); }
 .resource-library:focus-visible { outline:2px solid var(--text-secondary); outline-offset:var(--s-1); box-shadow:none; }
 .resource-heading h2 { margin:0; }
-.resource-description, .resource-footnote { @apply tw:text-secondary tw:text-label tw:leading-loose; }
+.resource-description { @apply tw:text-secondary tw:text-label tw:leading-loose; }
 .resource-description { margin: var(--s-2) 0 0; }
 .resource-label { color:var(--text-muted); font-size:var(--fs-label-xs); }
 .resource-version { display:grid; gap:var(--s-2); padding:var(--s-3); margin-block:var(--s-4); border-radius:var(--r-md); background:var(--bg-deep); }
@@ -565,7 +545,6 @@ onUnmounted(() => {
 .resource-actions, .resource-primary-actions { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); }
 .resource-actions { justify-content:space-between; margin-top:var(--s-4); }
 .resource-actions .btn:not(.btn-sm) { min-height:40px; }
-.resource-footnote { margin:var(--s-3) 0 0; font-size:var(--fs-label-xs); }
 .resource-actions button:disabled { @apply tw:text-disabled; opacity: 1; @apply tw:cursor-not-allowed; }
 .resource-actions button:focus-visible { outline: none; box-shadow: var(--focus-shadow); }
 .media-packs-section { display:grid; gap:var(--s-4); margin-top:var(--s-4); }
@@ -573,12 +552,24 @@ onUnmounted(() => {
 .media-packs-toolbar h3 { margin:0; font-size:var(--fs-body-lg); }
 .media-packs-lead { margin:var(--s-1) 0 0; color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:1.6; max-inline-size:48em; }
 .media-packs-toolbar-actions { display:flex; flex-wrap:wrap; gap:var(--s-2); }
-.media-pack-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:var(--s-4); }
-.media-pack-card { display:grid; gap:var(--s-3); align-content:start; padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-deep); min-inline-size:0; }
+.media-pack-cards { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--s-4); }
+.media-pack-card { display:grid; grid-template-rows:auto 1fr auto auto; gap:var(--s-3); padding:var(--s-5); border:1px solid var(--border-soft); border-radius:var(--r-xl); background:var(--bg-base); min-inline-size:0; transition:transform var(--motion-hover) var(--ease-out), border-color var(--motion-hover) var(--ease-out); }
 .media-pack-card-head { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); }
 .media-pack-title { display:inline-flex; align-items:center; gap:var(--s-2); font-size:var(--fs-body); }
-.media-pack-state { padding:2px 8px; border-radius:var(--r-pill); font-size:var(--fs-label-xs); border:1px solid var(--border-strong); color:var(--text-secondary); }
-.media-pack-state[data-installed="1"] { border-color:var(--success-text); color:var(--success-text); }
+.media-pack-state { display:inline-flex; align-items:center; gap:var(--s-1); padding:2px var(--s-2); border-radius:var(--r-pill); font-size:var(--fs-label-xs); border:1px solid var(--border-soft); background:var(--bg-surface); color:var(--text-secondary); white-space:nowrap; }
+.media-pack-state::before { content:""; inline-size:6px; block-size:6px; border-radius:var(--r-pill); border:1.5px solid currentColor; flex:none; }
+.media-pack-state[data-installed="1"] { border-color:color-mix(in srgb, var(--success) 38%, transparent); background:color-mix(in srgb, var(--success) 12%, var(--bg-surface)); color:var(--success-text); font-weight:600; }
+.media-pack-state[data-installed="1"]::before { border:0; background:currentColor; }
+@media (hover:hover) and (pointer:fine) {
+  .media-pack-card:hover { transform:translateY(-2px); border-color:var(--border-strong); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .media-pack-card { transition:none; }
+  .media-pack-card:hover { transform:none; }
+}
+@media (max-width:720px) {
+  .media-pack-cards { grid-template-columns:1fr; }
+}
 .media-pack-desc { margin:0; color:var(--text-secondary); font-size:var(--fs-label-sm); line-height:1.65; }
 .media-pack-stats { display:flex; flex-wrap:wrap; gap:var(--s-3); font-size:var(--fs-label-xs); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
 .media-pack-actions { display:flex; flex-wrap:wrap; gap:var(--s-2); margin-top:var(--s-1); }
@@ -603,9 +594,11 @@ onUnmounted(() => {
 .media-auto-update-copy { display:grid; gap:2px; font-size:var(--fs-label-sm); }
 .media-auto-update-copy strong { font-weight:600; color:var(--text-primary); }
 .media-auto-update-copy span { color:var(--text-secondary); font-size:var(--fs-label-xs); line-height:1.5; }
-.media-mirror-details { border:1px solid var(--border-soft); border-radius:var(--r-md); padding:var(--s-3); background:var(--bg-deep); }
-.media-mirror-details summary { display:inline-flex; align-items:center; gap:var(--s-2); cursor:pointer; font-size:var(--fs-label-sm); color:var(--text-secondary); }
-.media-mirror-form { display:grid; gap:var(--s-2); margin-top:var(--s-3); }
+.resource-advanced-drawer { margin-top:var(--s-5); padding-top:var(--s-2); border-top:1px solid var(--border-soft); }
+.resource-drawer-meta { margin-inline-start:auto; font-size:var(--fs-label-xs); font-weight:400; color:var(--text-secondary); }
+.resource-drawer-meta + :deep(.studio-disclosure-chevron) { margin-inline-start:0; }
+.resource-advanced-body { display:grid; gap:var(--s-4); padding-top:var(--s-3); }
+.media-mirror-form { display:grid; gap:var(--s-2); }
 .media-mirror-form label { font-size:var(--fs-label-xs); color:var(--text-secondary); }
 .media-mirror-row { display:flex; flex-wrap:wrap; gap:var(--s-2); }
 .media-mirror-row input { flex:1 1 220px; min-inline-size:0; }

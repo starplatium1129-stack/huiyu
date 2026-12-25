@@ -60,7 +60,7 @@ pub fn validate(raw: &Value) -> Result<Value> {
     };
     let mut result = json!({"operation":operation,"initImage":image,"penLines":pen,"family":"manga-screen",
         "processorId":"manga-screen","processorRevision":MANIFEST["revision"],"processorVersion":MANIFEST["schemaVersion"],
-        "inferenceEngine":"native","device":"cpu","validation":MANIFEST["validation"]});
+        "inferenceEngine":"native","device":"cpu"});
     for (key, choices) in [
         ("penLinesPolarity", ["white-on-black", "black-on-white"]),
         ("penLinesFit", ["stretch", "exact"]),
@@ -249,7 +249,6 @@ pub async fn status(backend: &generation::Service) -> Result<Value> {
 fn status_view(capabilities: Value, pending: usize) -> Value {
     json!({"provider":"native","engine":"native","processor":*MANIFEST,"online":true,
         "available":true,"unavailableReason":null,"readiness":"files-only",
-        "validation":MANIFEST["validation"],"generationVerified":false,"performanceVerified":false,
         "pending":pending,"maxPending":generation::native::MAX_PENDING,
         "defaults":{"operation":"lite"},"capabilities":capabilities})
 }

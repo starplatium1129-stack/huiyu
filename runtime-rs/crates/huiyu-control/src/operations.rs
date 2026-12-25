@@ -11,15 +11,17 @@ use std::time::Duration;
 
 pub struct Journal {
     db: Connection,
-    fault: Option<String>,
 }
 pub fn unavailable(message: impl Into<String>) -> ApiError {
     ApiError::new(503, "OPERATION_JOURNAL_UNAVAILABLE", message)
 }
 impl Journal {
     pub fn open(config: &Config) -> Result<Self> {
-        let path = config.runtime_root.join("control-operations.sqlite");
-        fs::ensure(&config.runtime_root).map_err(|e| unavailable(e.to_string()))?;
+        Self::open_at(&config.runtime_root)
+    }
+    fn open_at(runtime_root: &std::path::Path) -> Result<Self> {
+        let path = runtime_root.join("control-operations.sqlite");
+        fs::ensure(runtime_root).map_err(|e| unavailable(e.to_string()))?;
         for suffix in ["", "-journal", "-wal", "-shm"] {
             let candidate = std::path::PathBuf::from(format!("{}{suffix}", path.display()));
             fs::safe(&candidate, false, true).map_err(|e| unavailable(e.to_string()))?;
@@ -40,7 +42,7 @@ impl Journal {
             PRAGMA user_version=1;
             COMMIT;",
         )?;
-        let mut journal = Self { db, fault: None };
+        let mut journal = Self { db };
         let interrupted = {
             let mut query = journal.db.prepare(
                 "SELECT body FROM operations WHERE json_extract(body,'$.status')='running'",
@@ -62,7 +64,6 @@ impl Journal {
         Ok(journal)
     }
     pub fn get(&self, id: Option<&str>) -> Result<Option<Value>> {
-        self.ready()?;
         let body: Option<String> = match id {
             Some(id) => self
                 .db
@@ -89,20 +90,13 @@ impl Journal {
                 || !value["kind"].is_string()
                 || !value["startedAt"].is_u64()
             {
-                return Err(unavailable("操作记录无法读取，原记录已保留"));
+                return Err(unavailable("操作记录无法读取"));
             }
             Ok(value)
         })
         .transpose()
     }
-    fn ready(&self) -> Result<()> {
-        match &self.fault {
-            Some(message) => Err(unavailable(message)),
-            None => Ok(()),
-        }
-    }
     pub fn save(&mut self, operation: &Value, insert: bool) -> Result<()> {
-        self.ready()?;
         let id = operation["id"]
             .as_str()
             .ok_or_else(|| ApiError::invalid("缺少操作编号"))?;
@@ -123,9 +117,7 @@ impl Journal {
         );
         if !matches!(result, Ok(1)) {
             eprintln!("control operation journal: {result:?}");
-            self.fault =
-                Some("操作记录写入未确认，请保留当前窗口并检查磁盘；恢复前不能开始新操作。".into());
-            return self.ready();
+            return Err(unavailable("操作记录保存失败，请检查磁盘空间或权限后重试。"));
         }
         Ok(())
     }
@@ -197,5 +189,49 @@ pub fn finish(operation: Option<&mut Value>, id: &Value, cancelled: bool, error:
         op["cancelled"] = json!(cancelled);
         op["error"] = json!(error.clone().unwrap_or_default());
         op["message"] = json!(error.unwrap_or("操作完成".into()));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    struct TempDir(std::path::PathBuf);
+    impl TempDir {
+        fn new(prefix: &str) -> Self {
+            let dir = std::env::temp_dir().join(format!("{prefix}-{}", uuid::Uuid::new_v4()));
+            std::fs::create_dir_all(&dir).expect("create temp dir");
+            Self(dir)
+        }
+    }
+    impl Drop for TempDir {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn failed_save_does_not_permanently_latch_journal() {
+        let dir = TempDir::new("huiyu-control-journal");
+        let mut journal = Journal::open_at(&dir.0).expect("open journal");
+
+        // Trigger a failed update (row does not exist -> Ok(0)).
+        let missing = begin(&dir.0, "llama-start", &["init"], None).expect("begin");
+        let err = journal
+            .save(&missing, false)
+            .expect_err("updating missing row must fail");
+        assert_eq!(err.code, "OPERATION_JOURNAL_UNAVAILABLE");
+
+        // Subsequent reads and writes must continue to work cleanly without restart.
+        assert!(journal.get(None).expect("get after failed save").is_none());
+        let op = begin(&dir.0, "llama-start", &["init"], None).expect("begin next");
+        journal
+            .save(&op, true)
+            .expect("insert after failed save must succeed");
+        let loaded = journal
+            .get(op["id"].as_str())
+            .expect("get saved op")
+            .expect("saved op present");
+        assert_eq!(loaded["id"], op["id"]);
     }
 }

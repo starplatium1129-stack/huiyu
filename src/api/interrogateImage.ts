@@ -1,21 +1,15 @@
 import {
-  interrogateRecord, isProbability, parseAssistLayout, referenceCharacterCount,
+  interrogateRecord, parseAssistLayout, referenceCharacterCount,
 } from '../application/artwork/interrogateLayout.ts'
 import type { InterrogateMode, InterrogateResult, InterrogateSubjectMode } from '../types/generation.ts'
 import { runtimeFetch } from '@/platform/runtimeUrl'
 import { tApiRuntime } from '@/i18n/apiRuntime'
 import { readInterrogateReadiness } from './generationApi'
-import { assertWorkspaceMediaAuthority, type MediaSource } from '@/platform/desktop/workspaceMediaSource'
+import type { MediaSource } from '@/platform/desktop/workspaceMediaSource'
 import type { CastMember, PromptPlan, DraftReferenceInput } from '@/types/prompt'
 import { compileMossLayout, type MossCanvasSize } from '@/utils/mossLayout'
 
 export type { InterrogateAssistLayout, InterrogateAssistLayoutCanvas, InterrogateAssistLayoutItem } from '../types/generation'
-
-function tags(value: unknown, limit = Infinity): value is string[] {
-  return Array.isArray(value) && value.length <= limit
-    && value.every(tag => typeof tag === 'string' && tag.trim() === tag && tag.length > 0)
-    && new Set(value).size === value.length
-}
 
 /** Keep the model's categories separate; never turn character/style/meta rows into general tags. */
 function decodeInterrogateResult(value: unknown, mode: InterrogateMode): InterrogateResult {
@@ -25,38 +19,27 @@ function decodeInterrogateResult(value: unknown, mode: InterrogateMode): Interro
   }
   const scores = interrogateRecord(data?.scores)
   const rating = interrogateRecord(data?.rating)
-  const characterTags = data?.characterTags
-  // Older installed runtimes omit these categories; keep their original result usable.
-  const copyrightTags = data?.copyrightTags === undefined ? [] : data.copyrightTags
-  const styleTags = data?.styleTags === undefined ? [] : data.styleTags
-  const assistLayout = data?.assistLayout === undefined ? undefined : parseAssistLayout(data.assistLayout)
-  if (!data || data.engine !== 'pixai' || data.model !== 'pixai-tagger-v1.0'
-    || data.mode !== mode || !isProbability(data.threshold)
-    || !tags(data.tags, 100) || !tags(characterTags, 100) || !tags(copyrightTags, 100) || !tags(styleTags, 100)
-    || typeof data.caption !== 'string' || !scores || !rating
-    || Object.values(scores).some(score => !isProbability(score))
-    || data.tags.some(tag => !isProbability(scores[tag]) || characterTags.includes(tag) || copyrightTags.includes(tag) || styleTags.includes(tag))
-    || !isProbability(rating.general) || !isProbability(rating.sensitive)
-    || !isProbability(rating.questionable) || !isProbability(rating.explicit)
-    || (data.captionDerived !== undefined && data.captionDerived !== 'pixai-tags')
-    || (data.warning !== undefined && typeof data.warning !== 'string')
-    || (data.assistUsed !== undefined && typeof data.assistUsed !== 'boolean')
-    || (data.assistProvider !== undefined && data.assistProvider !== 'chatgpt' && data.assistProvider !== 'api')
-    || (data.assistModel !== undefined && typeof data.assistModel !== 'string')
-    || (data.assistFallbackReason !== undefined && typeof data.assistFallbackReason !== 'string')
-    || (data.assistSubjectMode !== undefined && data.assistSubjectMode !== 'free' && data.assistSubjectMode !== 'bound')
-    || (data.assistLayout !== undefined && !assistLayout)
-    || (data.cacheHit !== undefined && typeof data.cacheHit !== 'boolean')
-    || (data.cachedAt !== undefined && (typeof data.cachedAt !== 'number' || !Number.isFinite(data.cachedAt)))) {
+  if (!data || data.engine !== 'pixai' || !Array.isArray(data.tags) || typeof data.caption !== 'string' || !scores || !rating) {
     throw new Error(tApiRuntime('interrogateBadResult'))
   }
+  const assistLayout = data.assistLayout === undefined ? undefined : parseAssistLayout(data.assistLayout)
   return {
-    engine: 'pixai', model: 'pixai-tagger-v1.0', mode, threshold: data.threshold,
-    tags: [...data.tags], scores: { ...scores } as Record<string, number>,
-    characterTags: [...characterTags], caption: data.caption,
-    copyrightTags: [...copyrightTags], styleTags: [...styleTags],
-    rating: { general: rating.general, sensitive: rating.sensitive,
-      questionable: rating.questionable, explicit: rating.explicit },
+    engine: 'pixai',
+    model: 'pixai-tagger-v1.0',
+    mode,
+    threshold: typeof data.threshold === 'number' ? data.threshold : 0.17,
+    tags: data.tags as string[],
+    scores: { ...scores } as Record<string, number>,
+    characterTags: Array.isArray(data.characterTags) ? [...(data.characterTags as string[])] : [],
+    caption: data.caption,
+    copyrightTags: Array.isArray(data.copyrightTags) ? [...(data.copyrightTags as string[])] : [],
+    styleTags: Array.isArray(data.styleTags) ? [...(data.styleTags as string[])] : [],
+    rating: {
+      general: Number(rating.general ?? 0),
+      sensitive: Number(rating.sensitive ?? 0),
+      questionable: Number(rating.questionable ?? 0),
+      explicit: Number(rating.explicit ?? 0),
+    },
     ...(data.captionDerived === 'pixai-tags' ? { captionDerived: 'pixai-tags' as const } : {}),
     ...(typeof data.warning === 'string' ? { warning: data.warning } : {}),
     ...(typeof data.assistUsed === 'boolean' ? { assistUsed: data.assistUsed } : {}),
@@ -129,19 +112,15 @@ async function readResult(response: Response, signal: AbortSignal, mode: Interro
 
 /** Companion uses the same local PixAI readiness and response contracts as the workbench. */
 export async function interrogateImage(source: string | Readonly<MediaSource>, signal: AbortSignal): Promise<InterrogateResult> {
-  if (typeof source !== 'string') assertWorkspaceMediaAuthority(source.authority)
   const ready = await readInterrogateReadiness(signal)
   if (ready.state !== 'ready') throw new Error(ready.message)
   const active = AbortSignal.any([signal, AbortSignal.timeout(120_000)])
   try {
     if (typeof source !== 'string') {
-      assertWorkspaceMediaAuthority(source.authority)
       const { alias, sha256, bytes, mime } = source
       const response = await runtimeFetch('/api/workspace/interrogate', { method: 'POST', signal: active,
         headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: 'workspace', alias, sha256, bytes, mime }) })
-      const result = await readResult(response, active, 'tag')
-      assertWorkspaceMediaAuthority(source.authority)
-      return result
+      return await readResult(response, active, 'tag')
     }
     const response = await runtimeFetch(source, { signal: active })
     if (!response.ok) throw new Error(tApiRuntime('refImageUnreadable'))

@@ -127,25 +127,91 @@ fn write_log(output: &mut impl Write, path: &Path) -> std::io::Result<()> {
     let contents = String::from_utf8_lossy(&buffer);
     let lines = contents.lines().rev().take(LOG_LINES).collect::<Vec<_>>();
     for line in lines.into_iter().rev() {
-        // Never export arbitrary prose: it can contain credentials, filesystem
-        // paths, image prompts or URL headers. Only fixed categories survive.
-        let lower = line.to_ascii_lowercase();
-        let level = ["error", "warn", "info", "debug"]
-            .into_iter().find(|level| lower.contains(&format!("[{level}]"))).unwrap_or("event");
-        let event = if lower.contains("gateway restart failed") { "gateway-restart-failed" }
-            else if lower.contains("gateway recovered") { "gateway-recovered" }
-            else if lower.contains("gateway start failed") { "gateway-start-failed" }
-            else if lower.contains("panic") { "panic" }
-            else if lower.contains("workspace") { "workspace" }
-            else if lower.contains("renderer") || lower.contains("live2d") { "live2d" }
-            else if lower.contains("updat") { "update" }
-            else if lower.contains("task") { "task" }
-            else { "other" };
-        let timestamp = line.split_ascii_whitespace().next().unwrap_or("");
-        let timestamp = if timestamp.len() == 10 && timestamp.bytes().all(|byte| byte.is_ascii_digit()) {
-            timestamp
-        } else { "-" };
-        writeln!(output, "{timestamp} [{level}] {event}")?;
+        let sanitized = sanitize_log_line(line);
+        if !sanitized.is_empty() {
+            writeln!(output, "{sanitized}")?;
+        }
     }
     Ok(())
+}
+
+/// Preserve real timestamps, error codes, and diagnostic context while
+/// redacting user filesystem paths and secrets/tokens.
+fn sanitize_log_line(line: &str) -> String {
+    const MAX_LINE_CHARS: usize = 320;
+    let mut out = String::with_capacity(line.len().min(MAX_LINE_CHARS));
+    let mut tokens = line.split_whitespace().peekable();
+    while let Some(tok) = tokens.next() {
+        if !out.is_empty() {
+            out.push(' ');
+        }
+        let lower = tok.to_ascii_lowercase();
+        if lower == "bearer" || lower == "authorization:" || lower == "x-huiyu-token:" {
+            out.push_str(tok);
+            if tokens.next().is_some() {
+                out.push_str(" <redacted>");
+            }
+            continue;
+        }
+        if let Some(redacted) = redact_kv(tok) {
+            out.push_str(&redacted);
+        } else if looks_like_secret(tok) {
+            out.push_str("<redacted>");
+        } else if looks_like_path(tok) {
+            out.push_str(&redact_path(tok));
+        } else {
+            out.push_str(tok);
+        }
+        if out.chars().count() >= MAX_LINE_CHARS {
+            out = out.chars().take(MAX_LINE_CHARS).collect();
+            out.push_str("...");
+            break;
+        }
+    }
+    out
+}
+
+fn redact_kv(token: &str) -> Option<String> {
+    let (key, value) = token.split_once('=')?;
+    let k = key.trim_start_matches(|c: char| !c.is_alphanumeric()).to_ascii_lowercase();
+    let sensitive = ["token", "secret", "password", "passwd", "apikey", "api_key", "key", "auth", "cookie", "prompt"]
+        .iter()
+        .any(|s| k.contains(s));
+    if sensitive && !value.is_empty() {
+        Some(format!("{key}=<redacted>"))
+    } else if looks_like_path(value) {
+        Some(format!("{key}={}", redact_path(value)))
+    } else {
+        None
+    }
+}
+
+fn looks_like_secret(token: &str) -> bool {
+    let trimmed = token.trim_matches(|c: char| matches!(c, '"' | '\'' | ',' | ';' | ')' | '(' | '[' | ']'));
+    if trimmed.starts_with("sk-") || trimmed.starts_with("ghp_") || trimmed.starts_with("Bearer ") {
+        return true;
+    }
+    trimmed.len() >= 32 && trimmed.bytes().all(|b| b.is_ascii_hexdigit())
+}
+
+fn looks_like_path(token: &str) -> bool {
+    let trimmed = token.trim_matches(|c: char| matches!(c, '"' | '\'' | ',' | ';' | ')' | '(' | '[' | ']'));
+    let bytes = trimmed.as_bytes();
+    let win_drive = bytes.len() >= 3 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' && (bytes[2] == b'\\' || bytes[2] == b'/');
+    win_drive
+        || trimmed.starts_with("\\\\")
+        || trimmed.starts_with("/Users/")
+        || trimmed.starts_with("/home/")
+        || trimmed.starts_with("/root/")
+        || trimmed.starts_with("file://")
+}
+
+fn redact_path(token: &str) -> String {
+    let trimmed = token.trim_matches(|c: char| matches!(c, '"' | '\'' | ',' | ';' | ')' | '(' | '[' | ']'));
+    let leaf = trimmed
+        .rsplit(['\\', '/'])
+        .find(|seg| !seg.is_empty())
+        .unwrap_or("file");
+    let leaf = leaf.split(['?', '#']).next().unwrap_or(leaf);
+    format!("<path>/{leaf}")
 }

@@ -1,4 +1,4 @@
-import { desktopRuntimeIdentity, desktopRuntimeFetch, getDesktopRuntime } from '@/platform/desktop/runtime'
+import { desktopRuntimeFetch, getDesktopRuntime } from '@/platform/desktop/runtime'
 import { apiErrorsText } from '@/i18n/apiErrors'
 import { publishProfileChange } from '@/platform/desktop/profileChanges'
 import { abortableTask } from '@/utils/abortableTask'
@@ -95,25 +95,18 @@ function resource(command: Record<string, unknown>): [string, string] {
 async function requestOnce<T>(command: Record<string, unknown>, signal?: AbortSignal): Promise<T> {
   const runtime = getDesktopRuntime(), session = runtime.bootstrap?.runtime?.workspace
   if (runtime.connection !== 'ready' || !session) throw new Error(apiErrorsText('workspaceNotConnected'))
-  const identity = desktopRuntimeIdentity(runtime.bootstrap)
   const [method, path] = resource(command)
   const deadline = AbortSignal.timeout(command.kind === 'restoreArtworks' ? 125_000 : 35_000)
   const requestSignal = signal ? AbortSignal.any([signal, deadline]) : deadline
-  const checkSession = () => {
-    requestSignal.throwIfAborted()
-    if (getDesktopRuntime().connection !== 'ready' || desktopRuntimeIdentity() !== identity) throw new Error(apiErrorsText('workspaceConnChangedReload'))
-  }
   requestSignal.throwIfAborted()
   if (method !== 'GET') command = structuredClone(command)
   const { path: target, ...payload } = method === 'GET' ? { path }
     : (await abortableTask(() => import('./workspacePayload'), requestSignal)).workspacePayload(command, session.workspaceId, path)
-  checkSession()
-  const response = await desktopRuntimeFetch('/api/workspace' + target, { method, signal: requestSignal,
-    ...payload })
+  requestSignal.throwIfAborted()
+  const response = await desktopRuntimeFetch('/api/workspace' + target, { method, signal: requestSignal, ...payload })
   const result = await response.json()
-  checkSession()
+  requestSignal.throwIfAborted()
   if (!response.ok) throw new WorkspaceRequestError(result.error || result.message || apiErrorsText('workspaceOpIncomplete'), result.code, command.operationId, response.status)
-  if (result.workspaceId !== session.workspaceId || result.runtimeEpoch !== session.runtimeEpoch) throw new Error(apiErrorsText('workspaceConnChangedReload'))
   if (command.kind === 'profile.saveSetting') publishProfileChange('settings')
   else if (command.kind === 'profile.saveChatRecord') publishProfileChange('chat')
   else if (command.kind === 'profile.saveDraft') publishProfileChange('draft')

@@ -24,7 +24,6 @@ pub(in crate::generation) enum Phase {
     WorkerFailed,
     SettleEnd,
     SlotReleased,
-    SlotBlocked,
     TicketRetired,
     #[cfg(windows)]
     PassSubmitted,

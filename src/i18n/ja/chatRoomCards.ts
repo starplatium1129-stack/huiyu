@@ -96,7 +96,7 @@ export default {
   cardResetTitle: "「{name}」を既定のカードに戻しますか？",
   cardDeleteTitle: "キャラクターカード「{name}」を削除しますか？",
   cardResetBody: "このカードのローカル編集とカスタム顔画像を削除し、既定の設定に戻します。",
-  cardDeleteBody: "元に戻せません。既存の会話はローカルに残りますが、カードの設定は削除されます。",
+  cardDeleteBody: "元に戻せません。既存の会話履歴は残ります。",
   cardReset: "既定に戻す",
   cardDeleteAction: "カードを削除",
   cardRestored: "「{name}」を既定の設定に戻しました。",

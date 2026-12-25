@@ -1,5 +1,5 @@
 import { normalizeGalleryFilterSnapshot, type GalleryFilterSnapshot } from '@/application/artwork/galleryGenerationConditions'
-import { writeProfileLocal, profileLocalStorage, type ProfileWriteReceipt } from '@/platform/web/profileStorage'
+import { writeProfileLocal, profileLocalStorage } from '@/platform/web/profileStorage'
 import { GALLERY_FILTER_PRESETS_KEY } from '@/utils/storageKeys'
 import { decodeGalleryPresets, encodeGalleryPresets, GALLERY_FILTER_NAME_LIMIT, updateGalleryPreset } from './galleryFilterCodec'
 import { tStorageRuntime } from '@/i18n/storageRuntime'
@@ -17,14 +17,16 @@ function createGalleryFilterPreferences() {
     return { presets, skipped }
   }
   const read = () => readState().presets
-  let receipt: ProfileWriteReceipt | null = null
-  async function commit(change: (state: ReturnType<typeof load>) => void) {
-    await receipt?.confirm()
-    const state = load()
-    change(state)
-    receipt = writeProfileLocal(GALLERY_FILTER_PRESETS_KEY, encodeGalleryPresets(state.rows))
-    await receipt.confirm()
-    return read()
+  let tail: Promise<unknown> = Promise.resolve()
+  function commit(change: (state: ReturnType<typeof load>) => void) {
+    const run = tail.catch(() => {}).then(async () => {
+      const state = load()
+      change(state)
+      await writeProfileLocal(GALLERY_FILTER_PRESETS_KEY, encodeGalleryPresets(state.rows))
+      return read()
+    })
+    tail = run
+    return run
   }
   return {
     read,

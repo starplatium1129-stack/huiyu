@@ -10,7 +10,7 @@ const messages = {
   viewLog: "查看日志",
   closing: "关闭中…",
   close: "关闭",
-  missingId: "没有读到操作编号，暂不能取消或关闭。请在「服务与连接」重新检测。",
+  missingId: "操作状态已过期，请点「重新检测」。",
   operation: "操作",
   progress: "操作进度",
   steps: "{opCompletedStages} / {length} 步",

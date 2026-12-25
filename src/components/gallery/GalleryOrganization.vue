@@ -33,7 +33,8 @@ import { uiNumber } from '@/i18n/uiNumbers'
 import { computed, onScopeDispose, ref, shallowRef, useId, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioSelect from '@/components/ui/StudioSelect.vue'
-import { captureGallerySource, type GalleryProject } from '@/composables/gallery/galleryStorage'
+import { artworkRepository } from '@/storage/artworkRepository'
+import type { GalleryProject } from '@/composables/gallery/galleryStorage'
 import type { ArtworkProjectRecord } from '@/application/artwork/artworkRepository'
 import {
   ARTWORK_ORGANIZATION_BATCH_SIZE, ARTWORK_ORGANIZATION_SELECTION_LIMIT, collectionTags, normalizeArtworkOrganization,
@@ -92,7 +93,6 @@ async function apply(input: Omit<ArtworkOrganizationRequest, 'ids'>, newProjectT
   if (!ids.length) return
   if (ids.length > ARTWORK_ORGANIZATION_SELECTION_LIMIT) { error.value = t('tooMany', { value1: uiNumber(ARTWORK_ORGANIZATION_SELECTION_LIMIT) }); return }
   busy.value = true; stopping.value = false; error.value = ''; message.value = ''
-  const source = captureGallerySource()
   let reconcile = newProjectTitle !== undefined
   let handled = 0, created = false
   try {
@@ -101,8 +101,7 @@ async function apply(input: Omit<ArtworkOrganizationRequest, 'ids'>, newProjectT
       const draft = pendingProject.value ?? normalizeNewArtworkProject({ id: `album-${crypto.randomUUID()}`, title: newProjectTitle })
       pendingProject.value = { id: draft.id, title: draft.title }
       message.value = t('creating')
-      const project = await source.repository.createProject(pendingProject.value)
-      if (!source.isCurrent()) return
+      const project = await artworkRepository.createProject(pendingProject.value)
       created = true
       createdProject.value = project
       pendingProject.value = null
@@ -111,16 +110,14 @@ async function apply(input: Omit<ArtworkOrganizationRequest, 'ids'>, newProjectT
       organizationInput.projectId = project.id
     }
     for (let start = 0; start < ids.length && !stopping.value; start += ARTWORK_ORGANIZATION_BATCH_SIZE) {
-      if (!source.isCurrent()) return
-      const receipt = await source.repository.organizeArtworks({ ...organizationInput, ids: ids.slice(start, start + ARTWORK_ORGANIZATION_BATCH_SIZE) })
-      if (!source.isCurrent()) return
+      const receipt = await artworkRepository.organizeArtworks({ ...organizationInput, ids: ids.slice(start, start + ARTWORK_ORGANIZATION_BATCH_SIZE) })
       if (receipt.changes.length) {
         // Only confirmed changes replace the previous action's undo authority.
         receipts.value = [...(handled ? receipts.value : []), receipt]
         handled += receipt.changes.length
         canUndo.value = true
         emit('changed', receipt.changes)
-        reconcile ||= Boolean(source.repository.readGalleryPage)
+        reconcile ||= Boolean(artworkRepository.readGalleryPage)
       }
       message.value = t('organized', { handled })
     }
@@ -133,31 +130,27 @@ async function apply(input: Omit<ArtworkOrganizationRequest, 'ids'>, newProjectT
     const progress = pendingProject.value ? t('retryCreate') : handled ? t('undoFirst', { handled }) : ''
     error.value = (created ? t('createdUnknown') : '') + reason + progress
   } finally {
-    if (reconcile && source.isCurrent()) emit('reconcile')
-    source.release()
+    if (reconcile) emit('reconcile')
     busy.value = false
   }
 }
 async function undo() {
   if (busy.value || !canUndo.value) return
   busy.value = true; error.value = ''; message.value = ''
-  const source = captureGallerySource()
   let reconcile = false
   let restored = 0, skipped = 0
   const remaining = [...receipts.value]
   try {
     while (remaining.length) {
-      if (!source.isCurrent()) return
       const receipt = remaining.at(-1)!
-      const result = await source.repository.undoArtworkOrganization(receipt)
-      if (!source.isCurrent()) return
+      const result = await artworkRepository.undoArtworkOrganization(receipt)
       restored += result.restored; skipped += result.skipped
       remaining.pop(); receipts.value = [...remaining]
       if (result.restored === receipt.changes.length) {
         emit('changed', receipt.changes.toReversed().map(({ id, before, after }) => ({ id, before: after, after: before })))
       }
       // A partial undo only returns counts; it cannot identify the restored artworks.
-      reconcile ||= result.restored !== receipt.changes.length || Boolean(source.repository.readGalleryPage)
+      reconcile ||= result.restored !== receipt.changes.length || Boolean(artworkRepository.readGalleryPage)
     }
     canUndo.value = false
     message.value = t('undone', { restored, value2: skipped ? t('skipped', { skipped }) : '' })
@@ -165,8 +158,7 @@ async function undo() {
     reconcile = true
     error.value = failure instanceof Error ? failure.message : t('undoUnknown')
   } finally {
-    if (reconcile && source.isCurrent()) emit('reconcile')
-    source.release()
+    if (reconcile) emit('reconcile')
     busy.value = false
   }
 }

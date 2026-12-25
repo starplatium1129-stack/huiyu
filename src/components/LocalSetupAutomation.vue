@@ -1,8 +1,6 @@
 <template>
   <div ref="automationRoot" class="setup-automation">
     <p v-if="automation.error.value" ref="errorEl" tabindex="-1" class="setup-error" role="alert">{{ automation.error.value }}</p>
-    <p v-else-if="automation.recoveryNotice.value && !automation.busy.value" class="setup-note" role="status">{{ automation.recoveryNotice.value }}</p>
-    <div v-if="automation.operationUncertain.value" class="setup-blocker" role="status"><ArchiveIcon name="info" /><span>{{ t('unconfirmedProgress') }}</span><button class="btn btn-primary btn-sm" type="button" @click="automation.retryOperation">{{ t('resumeCheck') }}</button></div>
     <template v-if="automation.completed.value">
       <div class="setup-finished" role="status">
         <span class="setup-finished-mark"><ArchiveIcon name="success" /></span>
@@ -58,7 +56,7 @@
         :phase="automation.stage.value ?? 'preparing'" :completed-files="automation.workProgress.value?.done"
         :total-files="automation.workProgress.value?.total" :message="automation.message.value" />
       <div class="setup-buttons">
-        <button class="btn btn-ghost" type="button" :disabled="automation.recoveryPending.value || ['pending', 'accepted'].includes(automation.cancelState.value)" @click="automation.cancel">{{ cancelLabel }}</button>
+        <button class="btn btn-ghost" type="button" :disabled="automation.cancelling.value" @click="automation.cancel">{{ cancelLabel }}</button>
       </div>
     </template>
     <template v-else>
@@ -284,10 +282,9 @@ const batchProgress = computed(() => {
   const seconds = speed > 0 ? (total - received) / speed : 0
   return { total, received, speed, eta: formatRemainingTime(seconds), percent: Math.floor(received / (total || 1) * 100) }
 })
-const cancelLabel = computed(() => ({
-  idle: downloadRows.value.length ? t('stopDownload') : t('cancel'),
-  pending: t('cancelPending'), accepted: t('waitingStep'), failed: t('retryCancellation'),
-})[automation.cancelState.value])
+const cancelLabel = computed(() => automation.cancelling.value
+  ? t('cancelPending')
+  : (downloadRows.value.length ? t('stopDownload') : t('cancel')))
 const downloadPhases = computed(() => ({
   queued: t('queued'), checking: t('checkExisting'), connecting: t('connect'), downloading: t('downloading'),
   retrying: t('retry'), verifying: t('verifyHash'), ready: t('ready'), failed: t('preparationFailed'),

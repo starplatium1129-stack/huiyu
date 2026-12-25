@@ -67,7 +67,6 @@ function recommendBlueprints(
   return picked
 }
 import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
-import type { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks'
 import type { useAnimaSession } from '@/composables/generation/useAnimaSession'
 import type { DrawingRouteRecommendation } from '@/utils/drawingRoute'
 import type { DrawEngine } from '@/storage/settingsRepository'
@@ -77,12 +76,10 @@ import { resolveModelProfile } from '@/utils/promptPolicy'
 import { tComposablesScene } from '@/i18n/composablesScene'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
-type SDGenerate = ReturnType<typeof useLegacySdTasks>
 type AnimaSession = ReturnType<typeof useAnimaSession>
 
 export interface UseDirectorPopularInput {
   pb: PromptBuilderStore
-  sd: SDGenerate
   drawEngine: Readonly<Ref<DrawEngine>>
   setDrawEngine: (engine: DrawEngine, options?: { silent?: boolean }) => void
   applyRecommendedSize: (size: string) => void

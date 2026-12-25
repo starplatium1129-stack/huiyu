@@ -311,7 +311,8 @@ import galleryEmptyOriginal from '@/assets/illustrations/atelier-gallery-1408.we
 import { useThemeIllustration } from '@/composables/useThemeIllustration'
 import { useGalleryViewController } from '@/composables/gallery/useGalleryViewController'
 import { artworkIdKey } from '@/composables/gallery/galleryHelpers'
-import { captureGallerySource, recordGalleryMutation, type GalleryProject } from '@/composables/gallery/galleryStorage'
+import { artworkRepository } from '@/storage/artworkRepository'
+import type { GalleryProject } from '@/composables/gallery/galleryStorage'
 import { publishGalleryProjectUpdates } from '@/composables/gallery/galleryMutations'
 import type { ArtworkOrganizationChange } from '@/application/artwork/organization'
 import { loadAsyncPanel, peekAsyncPanel, prefetchAsyncPanel, scheduleIdlePrewarm } from '@/utils/asyncPanelCache'
@@ -418,47 +419,41 @@ const galleryCountParts = computed(() => {
 })
 
 function applyOrganizationChanges(changes: ArtworkOrganizationChange[]) {
-  const source = captureGallerySource()
-  try {
-    const paged = Boolean(source.repository.readGalleryPage)
-    const patches = new Map<string, Partial<ArtworkRecord>>()
-    for (const { id, after } of changes) {
-      const patch: Partial<ArtworkRecord> = {}
-      if (after.project) patch.project = after.project.present && after.project.value != null ? String(after.project.value) : undefined
-      if (after.collectionTags) patch.collectionTags = after.collectionTags.present ? after.collectionTags.value : undefined
-      patches.set(artworkIdKey(id), patch)
-      recordGalleryMutation(history, id, patch)
-    }
-    const loadedIds = new Set<string>()
-    history.value = history.value.map(item => {
-      const key = artworkIdKey(item.id)
-      const patch = patches.get(key)
-      if (!patch) return item
-      loadedIds.add(key)
-      return { ...item, ...patch }
-    })
-    if (paged) return
-
-    const projectsById = new Map(projects.value.map(project => [artworkIdKey(project.id), project]))
-    const updated = new Map<string, GalleryProject>()
-    for (const { id, before, after } of changes) {
-      const key = artworkIdKey(id)
-      if (!after.memberships || !loadedIds.has(key)) continue
-      const positions = new Map<string, number | undefined>()
-      for (const entry of before.memberships ?? []) positions.set(artworkIdKey(entry.projectId), undefined)
-      for (const entry of after.memberships) positions.set(artworkIdKey(entry.projectId), entry.position)
-      for (const [projectKey, position] of positions) {
-        const project = updated.get(projectKey) ?? projectsById.get(projectKey)
-        if (!project) continue
-        const historyIds = project.history_ids.filter(value => artworkIdKey(value) !== key)
-        if (position !== undefined) historyIds.splice(position, 0, id)
-        updated.set(projectKey, { ...project, history_ids: historyIds })
-      }
-    }
-    publishGalleryProjectUpdates(projects, source, updated)
-  } finally {
-    source.release()
+  const paged = Boolean(artworkRepository.readGalleryPage)
+  const patches = new Map<string, Partial<ArtworkRecord>>()
+  for (const { id, after } of changes) {
+    const patch: Partial<ArtworkRecord> = {}
+    if (after.project) patch.project = after.project.present && after.project.value != null ? String(after.project.value) : undefined
+    if (after.collectionTags) patch.collectionTags = after.collectionTags.present ? after.collectionTags.value : undefined
+    patches.set(artworkIdKey(id), patch)
   }
+  const loadedIds = new Set<string>()
+  history.value = history.value.map(item => {
+    const key = artworkIdKey(item.id)
+    const patch = patches.get(key)
+    if (!patch) return item
+    loadedIds.add(key)
+    return { ...item, ...patch }
+  })
+  if (paged) return
+
+  const projectsById = new Map(projects.value.map(project => [artworkIdKey(project.id), project]))
+  const updated = new Map<string, GalleryProject>()
+  for (const { id, before, after } of changes) {
+    const key = artworkIdKey(id)
+    if (!after.memberships || !loadedIds.has(key)) continue
+    const positions = new Map<string, number | undefined>()
+    for (const entry of before.memberships ?? []) positions.set(artworkIdKey(entry.projectId), undefined)
+    for (const entry of after.memberships) positions.set(artworkIdKey(entry.projectId), entry.position)
+    for (const [projectKey, position] of positions) {
+      const project = updated.get(projectKey) ?? projectsById.get(projectKey)
+      if (!project) continue
+      const historyIds = project.history_ids.filter(value => artworkIdKey(value) !== key)
+      if (position !== undefined) historyIds.splice(position, 0, id)
+      updated.set(projectKey, { ...project, history_ids: historyIds })
+    }
+  }
+  publishGalleryProjectUpdates(projects, null, updated)
 }
 
 const {

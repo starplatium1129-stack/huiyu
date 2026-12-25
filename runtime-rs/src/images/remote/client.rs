@@ -154,7 +154,7 @@ impl Client {
             return Err(ApiError::new(
                 503,
                 "REMOTE_REQUEST_UNKNOWN",
-                "远程端未找到原请求，提交结果尚未确认",
+                "远程端未找到该请求记录",
             ));
         }
         Ok(value)

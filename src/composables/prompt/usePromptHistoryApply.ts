@@ -20,7 +20,7 @@ import { confirmAction } from '@/composables/useConfirm'
 import { useToast } from '@/composables/useToast'
 import { snapshotHistoricalRecipe } from '@/utils/recipeComparison'
 import type { HistoryRecipeParts, HistoryReuseSelection } from '@/types/prompt'
-import { ArtworkMutationUnconfirmedError, ArtworkTrashConflictError } from '@/application/artwork/artworkMutationOutcome'
+import { ArtworkTrashConflictError } from '@/application/artwork/artworkMutationOutcome'
 import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 type PromptBuilderStore = ReturnType<typeof usePromptBuilderStore>
@@ -187,7 +187,7 @@ async function applyHistoryParts(deps: PromptHistoryApplyDeps, record: ArtworkRe
  *
  * 恢复 / 复制历史条目回导演台：按 entry.subject 分流——热门角色走
  * setPopularSubject + 蓝图决策回放 + Anima 面板收敛；工作室角色走
- * setChar / loadScene / 决策与词条回放。退役引擎或未确认引擎的工作室
+ * setChar / loadScene / 决策与词条回放。退役引擎或未知引擎的工作室
  * 旧作保留查看与选择性沿用。删除历史与「复用成功成片配方」同归此处。
  */
 export function usePromptHistoryApply(deps: PromptHistoryApplyDeps) {
@@ -433,9 +433,7 @@ export function usePromptHistoryApply(deps: PromptHistoryApplyDeps) {
           void pb.restoreHistoryEntry(entry.id).then(ok => {
             showToast(ok ? tComposablesPrompt('phaRestored') : tComposablesPrompt('phaNotInTrash'), ok ? 'success' : 'warning')
           }).catch(error => {
-            showToast(error instanceof ArtworkTrashConflictError ? error.message
-              : error instanceof ArtworkMutationUnconfirmedError ? tComposablesPrompt('phaRestoreUnconfirmed')
-                : tComposablesPrompt('phaRestoreFailed'), 'warning')
+            showToast(error instanceof ArtworkTrashConflictError ? error.message : tComposablesPrompt('phaRestoreFailed'), 'warning')
           })
         },
       })

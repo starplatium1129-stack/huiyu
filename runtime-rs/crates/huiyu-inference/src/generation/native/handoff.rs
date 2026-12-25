@@ -100,7 +100,6 @@ impl DrawingGpu {
                     .acquire_exclusive_gpu(
                         "绘图任务尚未结束，请稍后开启本地聊天或改用 API",
                         "独立绘图仍在结束或释放显存，请稍后重试",
-                        || gpu.admission.close(),
                     )
                     .await?;
                 Ok(Some(admission))

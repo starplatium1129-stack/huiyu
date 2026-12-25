@@ -5,7 +5,6 @@ import { preloadLocaleBooks, preloadRouteLocales, registerRouteLocalePreloader }
 import { routeTitle } from './routeTitle'
 import { useTaskCenter, approveTaskReload } from '@/composables/useTaskCenter'
 import { closeGlobalSearch } from '@/router/navigationRequests'
-import { hasPendingArtworkSource } from '@/platform/web/migrationBarrier'
 import { confirmAction } from '@/composables/useConfirm'
 import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
 import { prefersReducedMotion } from '@/utils/motionPreference'
@@ -221,10 +220,8 @@ router.beforeEach(async (to, from) => {
 
   // 进 Live2D 页面换到带 unsafe-eval 的文档；离开时换回严格文档，
   // 顺带彻底释放 WebGL 上下文与 Pixi ticker
-  const pendingArtwork = hasPendingArtworkSource()
-  if ((useTaskCenter().activeCount.value || pendingArtwork) && !(await confirmAction({ title: shellText('reloadNeeded'),
-    message: pendingArtwork ? shellText('reloadArtwork')
-      : shellText('reloadTasks'),
+  if (useTaskCenter().activeCount.value && !(await confirmAction({ title: shellText('reloadNeeded'),
+    message: shellText('reloadTasks'),
     confirmLabel: shellText('openAnyway'), cancelLabel: shellText('cancel') }))) return false
   approveTaskReload()
   window.location.assign(to.fullPath)

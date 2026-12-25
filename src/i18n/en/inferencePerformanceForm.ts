@@ -13,7 +13,7 @@ export default {
   pythonTiers: "Python Anima acceleration tiers",
   animaAcceleration: "Anima acceleration",
   animaTiers: "Anima acceleration tier",
-  scope: "These PyTorch tiers apply to Python Anima. Python-free models run natively with sd.cpp and support CUDA SageAttention, MOSS Spectrum and Anima EasyCache.",
+  scope: "Applies to Python Anima (PyTorch). Native models (sd.cpp) use hardware acceleration automatically.",
   legacy: "Current legacy tier: ",
   switchAuto: "Switch to automatic selection",
   auto: "Auto",

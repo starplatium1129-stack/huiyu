@@ -83,7 +83,7 @@ impl TaskRuntime {
             return Err(ApiError::new(
                 409,
                 "TASK_RETRY_UNSAFE",
-                "仅已确认结束的失败或重启中断漫画/线稿任务可重试；状态未知时请先重新核对",
+                "仅失败或中断的漫画/线稿任务可重试",
             ));
         }
         if source.provider_fingerprint != self.binding_for(source.kind) {

@@ -415,7 +415,7 @@ impl Strata {
             _ => {
                 return Err(Error::stream(
                     "STRATA_UNVERIFIED",
-                    "暂时无法确认 Strata 加载的模型，请稍后重试。",
+                    "暂时无法读取 Strata 加载的模型，请稍后重试。",
                 ));
             }
         };
@@ -924,7 +924,7 @@ impl Strata {
 fn stop_unconfirmed() -> Error {
     Error::stream(
         "STRATA_STOP_UNCONFIRMED",
-        "尚未确认本地千问已停止，请稍后检查运行状态。",
+        "本地千问未能正常停止，请稍后检查运行状态。",
     )
 }
 

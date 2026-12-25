@@ -28,7 +28,6 @@ export type { BackupSummary } from '@/utils/backupCore'
 interface PortableResult { workspaceId?: string; mediaCount?: number; path?: string }
 interface PortableHostReply { cancelled?: boolean; activated?: boolean; job?: { operationId: string; kind: string; state: string; result?: PortableResult; error?: string; progress?: { phase: string; completed: number; total: number } } }
 const portableCandidateKey = WORKSPACE_BACKUP_PENDING_PREFIX + 'portable-restore'
-const portablePendingKey = WORKSPACE_BACKUP_PENDING_PREFIX + 'portable-operation'
 const portableId = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i
 let activeFileOperation = false
 
@@ -72,45 +71,29 @@ function usePortableBackup(busy: Ref<boolean>, flash: (message: string) => void)
     if (activeFileOperation) { flash(t('anotherFullBackup')); return }
     activeFileOperation = true; busy.value = true; operation = crypto.randomUUID(); controller = new AbortController()
     const signal = controller.signal
-    let settled = false, marker: string | null = null
     const lookup = async (command: 'status' | 'cancel') => {
       try { return await call(command) }
       catch (error) {
-        // Tauri rejects Result::Err(String) with a string, not necessarily Error.
-        // Only a definitive lookup rejection can retire this operation.
         if (/^WORKSPACE_JOB_NOT_FOUND(?::|$)/.test(errorMessage(error, ''))) {
-          settled = true
           throw new Error(t('previousFileEnded'))
         }
         throw new Error(t(cancelling.value ? 'unknownCancel' : 'unknownBackup'))
       }
     }
+    let started = false
     try {
       notice.value = ''
       phase.value = t('preparingFull')
       await flushProfileWrites()
       signal.throwIfAborted()
-      marker = globalThis.localStorage.getItem(portablePendingKey)
-      let reply: PortableHostReply
-      if (marker !== null) {
-        let pending: { id?: string; action?: string } | null = null
-        try { pending = JSON.parse(marker) } catch { /* Preserve unrecognized receipts. */ }
-        if (typeof pending?.id !== 'string' || !portableId.test(pending.id) || (pending.action !== 'import' && pending.action !== 'export'))
-          throw new Error(t('invalidMarker'))
-        operation = pending.id
-        phase.value = t('checkingFull')
-        action = pending.action
-        reply = await lookup('status')
-      } else {
-        phase.value = action === 'export' ? t('creatingSnapshot') : t('chooseFull')
-        const receipt = action === 'export' ? await createWorkspaceBackup(signal, () => {}, value => { phase.value = t('preparingCount', { completed: value.completed, total: value.total }) }) : null
-        signal.throwIfAborted()
-        if (globalThis.localStorage.getItem(portablePendingKey) !== null) throw new Error(t('recordChanged'))
-        marker = JSON.stringify({ id: operation, action })
-        globalThis.localStorage.setItem(portablePendingKey, marker)
-        reply = await call(action, { backupId: receipt?.backupId })
-        if (reply?.cancelled === true && !reply.job) { settled = true; return }
-      }
+      phase.value = action === 'export' ? t('creatingSnapshot') : t('chooseFull')
+      const receipt = action === 'export'
+        ? await createWorkspaceBackup(signal, () => {}, value => { phase.value = t('preparingCount', { completed: value.completed, total: value.total }) })
+        : null
+      signal.throwIfAborted()
+      const reply = await call(action, { backupId: receipt?.backupId })
+      if (reply?.cancelled === true && !reply.job) return
+      started = true
       let job = reply?.job, cancellationSent = false
       for (;;) {
         if (!job || job.operationId !== operation || job.kind !== `portable-${action}`)
@@ -127,14 +110,10 @@ function usePortableBackup(busy: Ref<boolean>, flash: (message: string) => void)
           })
           wakePoll = undefined
         }
-        // One owner sends cancellation after admission and consumes its receipt:
-        // a completed file can win the race, even if the next status call fails.
         const stop = signal.aborted && !cancellationSent
         if (stop) cancellationSent = true
         job = (await lookup(stop ? 'cancel' : 'status'))?.job
       }
-      if (globalThis.localStorage.getItem(portablePendingKey) !== marker) throw new Error(t('recordChanged'))
-      settled = job.state === 'failed' || job.state === 'cancelled'
       if (job.state === 'cancelled') { notify(t('cancelledFull')); return }
       const result = job.result
       if (job.state !== 'succeeded' || !result) throw new Error(job.error || t('resultUnknown'))
@@ -142,24 +121,19 @@ function usePortableBackup(busy: Ref<boolean>, flash: (message: string) => void)
         if (typeof result.workspaceId !== 'string' || !portableId.test(result.workspaceId)
           || typeof result.mediaCount !== 'number' || !Number.isSafeInteger(result.mediaCount) || result.mediaCount < 0)
           throw new Error(t('copyReceiptIncomplete'))
-        // Keep the original operation queryable until its verified preview survives reload.
         try { globalThis.localStorage.setItem(portableCandidateKey, JSON.stringify(result)) }
         catch { throw new Error(t('previewUnsaved')) }
         candidate.value = result
-        settled = true
         notify(t('verifiedFull', { count: result.mediaCount }))
       } else {
         if (typeof result.path !== 'string' || !result.path.trim()) throw new Error(t('pathUnknown'))
-        settled = true
         notify(t('savedFull', { path: result.path }))
       }
     } catch (error) {
-      if (signal.aborted && !marker && error === signal.reason) notify(t('stoppedFull'))
+      if (signal.aborted && !started && error === signal.reason) notify(t('stoppedFull'))
       else notify(error instanceof Error ? error.message : t('unknownFull'))
     } finally {
-      try { if (settled && globalThis.localStorage.getItem(portablePendingKey) === marker) globalThis.localStorage.removeItem(portablePendingKey) }
-      catch { if (!disposed) flash(t('markerRetained')) }
-      finally { activeFileOperation = false; operation = null; controller = null; busy.value = false; phase.value = ''; cancelling.value = false }
+      activeFileOperation = false; operation = null; controller = null; busy.value = false; phase.value = ''; cancelling.value = false
     }
   }
   async function activate() {
@@ -172,20 +146,11 @@ function usePortableBackup(busy: Ref<boolean>, flash: (message: string) => void)
       const bootstrap = getDesktopRuntime().bootstrap
       const workspace = bootstrap?.runtime?.workspace
       if (!bootstrap || !workspace) throw new Error(t('reconnectFirst'))
-      const { freezeMigrationSource, markMigrationActivation, reconcileMigrationAuthority } = await import('@/platform/web/migrationBarrier')
-      await freezeMigrationSource(async () => {
-        const current = getDesktopRuntime()
-        if (disposed || current.connection !== 'ready' || current.bootstrap?.runtime?.workspace?.runtimeEpoch !== workspace.runtimeEpoch) throw new Error(t('connectionChanged'))
-        markMigrationActivation({ migrationId: selected.workspaceId!, workspaceId: selected.workspaceId!, generation: workspace.generation,
-          sourceProfileId: bootstrap.sourceProfileId, sourceOrigin: bootstrap.sourceOrigin, domains: ['artwork', 'settings', 'chat', 'draft'] })
-        let activationError: unknown
-        try {
-          const reply = await call('activate', { workspaceId: selected.workspaceId })
-          if (!reply.activated) throw new Error(t('switchUnknown'))
-        } catch (error) { activationError = error }
-        try { await reconcileMigrationAuthority() }
-        catch (error) { throw new Error(`${error instanceof Error ? error.message : t('workspaceUnknown')}${activationError instanceof Error ? ` ${activationError.message}` : ''}`) }
-      })
+      await flushProfileWrites()
+      const current = getDesktopRuntime()
+      if (disposed || current.connection !== 'ready' || current.bootstrap?.runtime?.workspace?.runtimeEpoch !== workspace.runtimeEpoch) throw new Error(t('connectionChanged'))
+      const reply = await call('activate', { workspaceId: selected.workspaceId })
+      if (!reply.activated) throw new Error(t('switchUnknown'))
       globalThis.localStorage.removeItem(portableCandidateKey)
       window.location.reload()
     } catch (error) { flash(error instanceof Error ? error.message : t('notSwitched')) }

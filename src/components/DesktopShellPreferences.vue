@@ -248,14 +248,14 @@ onUnmounted(() => offAutostart?.())
 </script>
 
 <style scoped>
-.shell-preferences { display: grid; gap: var(--s-4); min-inline-size: 0; container-type: inline-size; }
-.shell-behavior-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); align-items: stretch; }
+.shell-preferences { display: grid; gap: var(--s-4); padding-block-start: var(--s-4); border-block-start: 1px solid var(--border-soft); min-inline-size: 0; container-type: inline-size; }
+.shell-behavior-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); align-items: stretch; }
 .shell-behavior-item, .shell-autostart-card {
   margin: 0;
-  padding: var(--s-3) var(--s-4);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--r-md);
-  background: var(--bg-elevated);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   display: grid;
   align-content: center;
   gap: var(--s-2);
@@ -275,10 +275,11 @@ onUnmounted(() => offAutostart?.())
 .shell-shortcuts {
   min-inline-size: 0;
   margin: 0;
-  padding: var(--s-4);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--r-md);
-  background: var(--bg-elevated);
+  padding: var(--s-4) 0 0;
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  border-radius: 0;
+  background: transparent;
   display: grid;
   gap: var(--s-3);
 }

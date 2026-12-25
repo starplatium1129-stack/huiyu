@@ -86,7 +86,6 @@ pub struct Irodori {
     starting: AtomicBool,
     resident: AtomicBool,
     device: SyncMutex<String>,
-    termination_unconfirmed: AtomicBool,
     last_error: SyncMutex<Option<String>>,
 }
 
@@ -108,7 +107,6 @@ impl Irodori {
             starting: AtomicBool::new(false),
             resident: AtomicBool::new(false),
             device: SyncMutex::new(String::new()),
-            termination_unconfirmed: AtomicBool::new(false),
             last_error: SyncMutex::new(None),
         })
     }
@@ -134,11 +132,7 @@ impl Irodori {
 
     pub fn status(&self) -> Value {
         let (runner, model) = self.assets.presence();
-        let error = if self.termination_unconfirmed.load(Ordering::Acquire) {
-            Some("TERMINATION_UNCONFIRMED".to_owned())
-        } else {
-            self.last_error.recover_lock().clone()
-        };
+        let error = self.last_error.recover_lock().clone();
         let phase = if !runner {
             "missing-runtime"
         } else if !model {
@@ -208,7 +202,11 @@ impl Irodori {
         if let Some(worker) = state.worker.take()
             && let Err(error) = worker.stop(graceful).await
         {
-            self.termination_unconfirmed.store(true, Ordering::Release);
+            eprintln!(
+                "Irodori worker stop unconfirmed; clearing worker for retry: {}",
+                error.code
+            );
+            *self.last_error.recover_lock() = Some(error.code.clone());
             return Err(error);
         }
         Ok(())
@@ -222,12 +220,6 @@ impl Irodori {
         cancel: &CancellationToken,
         deadline: Instant,
     ) -> Result<()> {
-        if self.termination_unconfirmed.load(Ordering::Acquire) {
-            return Err(failure(
-                "TERMINATION_UNCONFIRMED",
-                "Irodori 上次退出尚未确认，请完全退出并重开绘遇",
-            ));
-        }
         // Keep aliases bounded while still reusing warm codecs/weights
         // across ordinary profile changes and multiple sentences.
         if state
@@ -277,9 +269,6 @@ impl Irodori {
                     self.resident.store(true, Ordering::Release);
                 }
                 Err(error) => {
-                    if error.code == "TERMINATION_UNCONFIRMED" {
-                        self.termination_unconfirmed.store(true, Ordering::Release);
-                    }
                     if !cancel.is_cancelled() && error.code != "VOICE_PREWARM_BUSY" {
                         *self.last_error.recover_lock() = Some(error.code.clone());
                     }

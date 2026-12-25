@@ -13,12 +13,6 @@ type SessionCallbacks = Pick<Parameters<typeof useAnimaSession>[0],
 export function usePromptSubmission(pb: ReturnType<typeof usePromptBuilderStore>, callbacks: SessionCallbacks) {
     const storedDrawEngine = settingsRepository.get(DRAW_ENGINE_SETTING);
     const drawEngine = ref<DrawEngine>(storedDrawEngine === 'krea2' ? 'krea2' : 'anima');
-    /**
-     * 当前显示结果的冻结上下文（2026-09-06 体验报告 F3）。
-     * Anima/Krea 由会话在提交时采样（state.resultContext）；SD 由 usePromptSdQueue
-     * 在 runJob 成功时写入本 ref。跨页交接与入册一律读它，不读实时表单。
-     */
-    const resultContext = ref<AnimaResultContext | null>(null);
     function captureResultContext(): AnimaResultContext {
         return snapshotResultContext(pb, drawEngine.value === 'krea2' ? animaState.value.kreaStyleRecipeId : undefined);
     }
@@ -40,5 +34,5 @@ export function usePromptSubmission(pb: ReturnType<typeof usePromptBuilderStore>
         syncAnimaCharacter();
         void refreshAnimaBackend();
     });
-    return { drawEngine, resultContext, animaCastActive, animaSession }
+    return { drawEngine, animaCastActive, animaSession }
 }

@@ -280,10 +280,8 @@ onScopeDispose(() => controller?.abort())
   display: grid;
   gap: var(--s-3);
   margin-block-start: var(--s-4);
-  padding: var(--s-4);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--r-md);
-  background: var(--bg-elevated);
+  padding: 0 0 var(--s-4);
+  border-bottom: 1px solid var(--border-soft);
 }
 .available-models-head {
   display: flex;
@@ -293,13 +291,13 @@ onScopeDispose(() => controller?.abort())
   gap: var(--s-2);
 }
 .available-models-title { display: flex; align-items: center; gap: var(--s-2); }
-.available-models-title h3 { margin: 0; font-size: var(--fs-label); font-weight: 600; color: var(--text-primary); }
+.available-models-title h3 { margin: 0; font-size: var(--fs-body); font-weight: 600; color: var(--text-primary); }
 .available-models-title h3:focus-visible { outline: 2px solid var(--focus-color, var(--text-secondary)); outline-offset: 2px; }
 .available-models-count {
   padding: 2px var(--s-2);
   border-radius: var(--r-pill);
   border: 1px solid var(--border-soft);
-  background: var(--bg-surface);
+  background: var(--bg-base);
   color: var(--text-secondary);
   font-size: var(--fs-label-xs);
   font-variant-numeric: tabular-nums;
@@ -308,24 +306,25 @@ onScopeDispose(() => controller?.abort())
 .available-model-fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
 .available-model-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
-  gap: var(--s-2);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--s-3);
 }
 .available-model-card {
   position: relative;
   display: grid;
-  gap: var(--s-1);
-  padding: var(--s-3);
+  gap: var(--s-2);
+  padding: var(--s-4);
   border: 1px solid var(--border-soft);
-  border-radius: var(--r-md);
-  background: var(--bg-surface);
+  border-radius: var(--r-lg);
+  background: var(--bg-base);
   color: var(--text-primary);
   cursor: pointer;
   min-inline-size: 0;
+  transition: transform var(--motion-hover) var(--ease-out), border-color var(--motion-hover) var(--ease-out), background-color var(--motion-hover) var(--ease-out);
 }
 .available-model-card.is-selected {
-  border-color: var(--border-strong);
-  background: var(--bg-elevated);
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border-strong));
+  background: color-mix(in srgb, var(--accent) 7%, var(--bg-elevated));
   box-shadow: var(--shadow-sm);
 }
 .available-model-select { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; opacity: 0; }
@@ -380,8 +379,12 @@ onScopeDispose(() => controller?.abort())
 .available-model-card.is-selected .available-model-check { opacity: 1; }
 .available-models-note { display: flex; gap: var(--s-2); align-items: center; flex-wrap: wrap; color: var(--text-secondary); font-size: var(--fs-label-xs); }
 @media (hover: hover) and (pointer: fine) {
-  .available-model-card[aria-busy='false']:hover { border-color: var(--border-strong); }
+  .available-model-card[aria-busy='false']:hover { transform: translateY(-1px); border-color: var(--border-strong); background: var(--bg-elevated); }
   .available-model-mode-btn:hover:not(:disabled) { border-color: var(--border-strong); color: var(--text-primary); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .available-model-card { transition: none; }
+  .available-model-card[aria-busy='false']:hover { transform: none; }
 }
 @media (pointer: coarse) {
   .available-model-mode-btn { min-height: 44px; }

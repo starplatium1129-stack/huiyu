@@ -10,7 +10,7 @@ export default {
   manage: "モデルを管理",
   openStudio: "スタジオを開く",
   choose: "イラスト用モデルを選択",
-  native: "Python 不要",
+  native: "ネイティブ",
   retryLists: "取得できなかった一覧のみ再試行",
   localProvider: "ローカルのイラスト生成エンジン",
   remoteProvider: "リモート HUIYU",

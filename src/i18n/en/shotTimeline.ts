@@ -25,7 +25,7 @@ export default {
   last: "Last frame",
   updateFailed: "Could not update shot",
   loadFailed: "Could not load shots",
-  wait: "Updating the shot. Wait for confirmation before continuing.",
+  wait: "Updating the shot. Please wait.",
   enterName: "Enter a shot name first",
   saved: "Shot saved.",
   previousSaved: "Previous edits saved. The current edits have not been saved.",

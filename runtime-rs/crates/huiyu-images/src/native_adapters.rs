@@ -391,7 +391,7 @@ fn validate_image(raw: &Value, family: &str) -> Result<Value> {
         "mossWeightPrecision":if spec["family"] == "moss-image" {Some(moss_weight_precision)}else{None},
         "referenceImages":if accepts_references {Some(references)}else{None},
         "profileId":spec["profileId"],"styleLoraId":null,"styleLoraTrigger":trigger,
-        "inferenceEngine":"native","nativeAdapterVersion":1,"validation":"待主力机验证",
+        "inferenceEngine":"native","nativeAdapterVersion":1,
         "sampler":moss_sampler,"scheduler":if preview {sampling_defaults["scheduler"].as_str().unwrap_or("simple")} else {"model-config"},
         "teaCache":false,"hiresFix":false,"rcasStrength":0});
     krea_styles::write_selection(&mut input, &styles);

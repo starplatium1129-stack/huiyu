@@ -16,6 +16,13 @@
     <AppToast v-if="!isCompanion" :placement="route.path === '/prompt-builder' ? 'bottom-left' : 'bottom-right'" />
     <ConfirmDialog v-if="confirmation.visible" />
     <MediaPacksOnboardingModal v-if="!isCompanion && mediaOnboardingMounted" />
+    <ReleaseNotesModal
+      v-if="!isCompanion && releaseNotesMounted"
+      v-model:open="releaseNotesOpen"
+      :current-version="releaseNotesVersion"
+      :previous-version="releaseNotesPrevious"
+      :just-updated="releaseNotesJustUpdated"
+    />
     <AppearanceHost />
     <LocaleTravelOverlay v-if="!isCompanion && localeTravelMounted" />
     <TaskCenter v-if="!isCompanion" />
@@ -28,7 +35,6 @@ import { shellText as t } from '@/i18n/shell'
 import { characterArtApi, CHARACTER_ART_CHANNEL, CHARACTER_ART_SENDER } from '@/api/characterArtApi'
 import { clearCharacterArtManifest } from '@/platform/characterArtState'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
-import { hasPendingArtworkSource } from '@/platform/web/migrationBarrier'
 import { hasPendingProfileWrites } from '@/platform/web/profileStorage'
 import { settingWriteState } from '@/storage/settingWrites'
 import '@/assets/css/control-feedback.css'
@@ -113,7 +119,7 @@ function useAtelierIdle(enabled: boolean) {
       timer = setTimeout(refresh, delay)
       return
     }
-    if (hasPendingProfileWrites() || hasPendingArtworkSource() || settingWriteState.value.pending) {
+    if (hasPendingProfileWrites() || settingWriteState.value.pending) {
       timer = setTimeout(refresh, DIRTY_RECHECK_MS)
       return
     }
@@ -140,6 +146,11 @@ const desktop = Boolean(getDesktopCapabilities())
 const desktopWindowRole = desktop ? getDesktopWindowRole() : undefined
 const localStudioHost = isLocalStudioHost()
 const mediaOnboardingMounted = ref(false)
+const releaseNotesMounted = ref(false)
+const releaseNotesOpen = ref(false)
+const releaseNotesVersion = ref(typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '0.0.0')
+const releaseNotesPrevious = ref<string | null>(null)
+const releaseNotesJustUpdated = ref(false)
 const atelierWindow = desktopWindowRole === 'atelier'
 const atelierIdle = useAtelierIdle(atelierWindow)
 const diagnostics = atelierWindow ? useDesktopDiagnostics() : undefined
@@ -150,6 +161,7 @@ const ConfirmDialog = defineAsyncComponent(() => import('@/components/ConfirmDia
 }))
 const DesktopUpdateBanner = defineAsyncComponent(() => import('@/components/DesktopUpdateBanner.vue'))
 const MediaPacksOnboardingModal = defineAsyncComponent(() => import('@/components/MediaPacksOnboardingModal.vue'))
+const ReleaseNotesModal = defineAsyncComponent(() => import('@/components/ReleaseNotesModal.vue'))
 const LocaleTravelOverlay = defineAsyncComponent(() => import('@/components/LocaleTravelOverlay.vue'))
 const TaskCenter = defineAsyncComponent(() => import('@/components/tasks/TaskCenter.vue'))
 const { journey: localeJourney } = useLocaleTravel()
@@ -171,14 +183,54 @@ onErrorCaptured((error, instance, info) => {
 const layoutMotion = useRouteTransition({ shell: true })
 let detachDesktopNavigation: (() => void) | undefined
 let stopMediaCheck: (() => void) | undefined
+let stopReleaseCheck: (() => void) | undefined
+let detachReleaseWait: (() => void) | undefined
 let detachMediaBootstrap: (() => void) | undefined
 let detachDiagnostics: (() => void) | undefined
 const onOpenMediaOnboarding = () => {
   if (localStudioHost && !isCompanion.value) mediaOnboardingMounted.value = true
 }
+const showReleaseNotes = (detail?: { updated?: boolean; version?: string; previousVersion?: string | null }) => {
+  if (isCompanion.value) return
+  if (detail?.version) releaseNotesVersion.value = detail.version
+  releaseNotesPrevious.value = detail?.previousVersion ?? null
+  releaseNotesJustUpdated.value = Boolean(detail?.updated)
+  releaseNotesMounted.value = true
+  releaseNotesOpen.value = true
+}
+const onOpenReleaseNotes = (event: Event) => {
+  const detail = (event as CustomEvent<{ updated?: boolean; version?: string; previousVersion?: string | null }>).detail
+  showReleaseNotes(detail)
+}
 onMounted(() => {
   if (getDesktopCapabilities()) detachDesktopNavigation = onDesktopNavigate(path => { void router.push(path) })
   if (diagnostics) detachDiagnostics = onDesktopShellMenuAction('export-diagnostics', () => { void diagnostics.exportDiagnostics() })
+  if (!isCompanion.value) {
+    window.addEventListener('huiyu:release-notes', onOpenReleaseNotes)
+    stopReleaseCheck = scheduleBackgroundSteps([async signal => {
+      try {
+        const mod = await import('@/composables/useReleaseNotes')
+        if (signal.aborted || isCompanion.value) return
+        const result = await mod.checkPostUpdateReleaseNotes()
+        if (signal.aborted || isCompanion.value) return
+        releaseNotesVersion.value = result.currentVersion
+        if (!result.shouldShow) return
+        const present = () => {
+          if (signal.aborted || isCompanion.value) return
+          if (document.querySelector('dialog[open]')) return
+          detachReleaseWait?.(); detachReleaseWait = undefined
+          showReleaseNotes({ updated: true, version: result.currentVersion, previousVersion: result.previousVersion })
+        }
+        if (!document.querySelector('dialog[open]')) {
+          present()
+        } else {
+          const onAnyDialogClose = () => { queueMicrotask(present) }
+          document.addEventListener('close', onAnyDialogClose, true)
+          detachReleaseWait = () => document.removeEventListener('close', onAnyDialogClose, true)
+        }
+      } finally { if (!signal.aborted) stopReleaseCheck = undefined }
+    }])
+  }
   if (localStudioHost && !isCompanion.value) {
     window.addEventListener('huiyu:media-packs-onboarding', onOpenMediaOnboarding)
     let scheduledOwner: string | undefined
@@ -210,8 +262,11 @@ onUnmounted(() => {
   detachDesktopNavigation?.()
   detachMediaBootstrap?.()
   stopMediaCheck?.()
+  stopReleaseCheck?.()
+  detachReleaseWait?.()
   detachDiagnostics?.()
   window.removeEventListener('huiyu:media-packs-onboarding', onOpenMediaOnboarding)
+  window.removeEventListener('huiyu:release-notes', onOpenReleaseNotes)
 })
 const isCompanion = computed(() => desktopWindowRole === 'companion' || desktopWindowRole === 'companion-chat'
   || ['/companion', '/companion-chat', '/companion.html'].includes(route.path.replace(/\/+$/, '')))

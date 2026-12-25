@@ -1,7 +1,7 @@
 import type { AppStudioMessageKey } from '../appStudio'
 
 export default {
-  chapterInvalid: 'チャプターの形式が無効かサイズ上限を超えています。元の記録は保持されています。',
+  chapterInvalid: 'チャプターの形式が無効かサイズ上限を超えています。',
   storyEmpty: 'この会話にはまだ収録できるメッセージがありません。',
   storyRangeChanged: '選択範囲が変更されました。開始・終了メッセージを選び直してください。',
   storyRangeTooLong: '{max} 件以内のメッセージ範囲を選択してください。',
@@ -37,5 +37,5 @@ export default {
   studioRecordTooLarge: '制作記録が大きすぎます。分割して保存してください',
   studioMediaUnrecognized: '音声・動画ファイルを認識できません',
   studioMediaKindMismatch: '素材の種類とファイル形式が一致しません',
-  studioFirstFrameInvalid: '開始フレームのリクエスト記録を読み込めません。生成を停止しましたので下書きを確認してください。',
+  studioFirstFrameInvalid: '開始フレームのリクエスト情報を読み込めません。下書きを確認して再試行してください。',
 } satisfies Readonly<Record<AppStudioMessageKey, string>>

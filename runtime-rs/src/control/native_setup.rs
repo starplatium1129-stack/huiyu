@@ -426,7 +426,7 @@ async fn activate(
         ApiError::new(
             503,
             "NATIVE_ACTIVATION_INTERRUPTED",
-            "启用状态未确认，请重新检查",
+            "启用状态未知，请刷新检查",
         )
     })??))
 }

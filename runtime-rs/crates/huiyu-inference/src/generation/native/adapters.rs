@@ -330,7 +330,7 @@ pub fn model_issue(root: &Path, id: &str) -> Option<String> {
                         s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit())));
                 if !ready || !std::fs::symlink_metadata(root.join("transformer/diffusion_pytorch_model.safetensors"))
                     .is_ok_and(|m| m.is_file() && Some(m.len()) == asset["bytes"].as_u64()) {
-                    return Err("Krea INT8 导入凭据或权重不完整，请重新核对作者原始文件。".into());
+                    return Err("Krea INT8 导入凭据或权重不完整，请重新检查原始文件。".into());
                 }
             }
             if model["packedManga"] == true {
@@ -524,7 +524,7 @@ impl<'a> Status<'a> {
     pub fn model(&self, id: &str) -> Value {
         let settings = self.settings;
         let Some(model) = model(id) else {
-            return json!({"id":id,"available":false,"readiness":"unavailable", "validation":"待主力机验证",
+            return json!({"id":id,"available":false,"readiness":"unavailable",
             "unavailableReason":manifest()["pendingVideo"][id].as_str().unwrap_or("尚无原生适配")});
         };
         let path = settings.models_root.join(id);
@@ -588,7 +588,6 @@ impl<'a> Status<'a> {
         let mut status = json!({"id":id,"label":model["label"],"family":model["family"],"available":issue.is_none(),
         "profileId":model["profileId"],"sizes":model["sizes"],"zeroPython":zero_python,
         "readiness":if issue.is_none(){"files-ready"}else{"unavailable"},"unavailableReason":issue,
-        "validation":"待主力机验证","generationVerified":false,"performanceVerified":false,
         "repository":model["repository"],"sourceRevision":model["revision"],"license":model["license"],"licenseUrl":model["licenseUrl"],
         "defaults":{"steps":model["steps"],"cfg":model["cfg"],"sampler":model["sampler"].as_str().unwrap_or("euler"),"scheduler":model["scheduler"].as_str().unwrap_or("model-config"),"teaCache":false},
         "mossAcceleration":model["mossAcceleration"],
@@ -610,7 +609,7 @@ impl<'a> Status<'a> {
             status["defaults"]["teaCache"] = json!(enable_cache);
             status["defaults"]["teaCacheThresh"] = json!(0.10);
             status["teaCacheProfile"] = json!({"support":"sd-cpp-easycache","readiness":"builtin",
-                "policy":"sd-cpp-easycache","validation":"on-load","performanceVerified":false,"qualityVerified":false});
+                "policy":"sd-cpp-easycache","validation":"on-load"});
         }
         if h3_native {
             let sd = &model["sdCpp"];

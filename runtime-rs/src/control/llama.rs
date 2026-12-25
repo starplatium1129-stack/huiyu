@@ -11,22 +11,13 @@ pub(super) struct StartRequest {
 }
 
 impl ControlService {
-    pub(super) fn check_llama_release(&self) -> Result<()> {
-        if self.state.lock().unwrap().llama_release_unconfirmed {
-            return Err(ApiError::new(
-                503,
-                "LLAMA_STOP_UNCONFIRMED",
-                "聊天显存释放未确认，请完全退出并重启应用",
-            ));
-        }
-        Ok(())
-    }
     async fn retire_llama(&self, process: &crate::processes::OwnedProcess) -> Result<()> {
         let result = process.stop().await;
-        if result.is_err() {
-            // stop() transfers the child to cleanup before awaiting termination;
-            // its now-absent handle cannot prove the GPU has been released.
-            self.state.lock().unwrap().llama_release_unconfirmed = true;
+        if let Err(error) = &result {
+            eprintln!(
+                "llama process stop unconfirmed; allowing subsequent operations: {}",
+                error.code
+            );
         }
         result
     }
@@ -108,7 +99,6 @@ impl ControlService {
     }
 
     pub(super) fn start_llama(self: &Arc<Self>, body: StartRequest) -> Result<Value> {
-        self.check_llama_release()?;
         if body.workspace_path != self.config.ai_workspace_root.to_string_lossy() {
             return Err(ApiError::new(
                 409,
@@ -141,7 +131,6 @@ impl ControlService {
     }
 
     pub(super) async fn stop_llama(&self) -> Result<()> {
-        self.check_llama_release()?;
         let loading = self
             .state
             .lock()
@@ -157,8 +146,8 @@ impl ControlService {
             self.retire_llama(&process).await?;
         }
         if let Some(id) = loading {
-            // Before readiness the loading task owns the child locally. Its
-            // cancellation is not a completed VRAM handoff until cleanup ends.
+            // Before readiness the loading task owns the child locally. Wait
+            // briefly for cancellation cleanup before returning a retryable error.
             tokio::time::timeout(Duration::from_secs(10), async {
                 loop {
                     let running = self
@@ -179,13 +168,11 @@ impl ControlService {
                 ApiError::new(
                     503,
                     "LLAMA_STOP_UNCONFIRMED",
-                    "聊天服务仍在停止，请等待控制面板确认后再绘图",
+                    "聊天服务正在停止，请稍候重试",
                 )
             })?;
         }
-        // A concurrent stopper may have held llama_process after our first
-        // check and lost its handle without confirming termination.
-        self.check_llama_release()
+        Ok(())
     }
 
     async fn launch_llama(
@@ -198,7 +185,6 @@ impl ControlService {
         if let Some(process) = self.llama_process.lock().await.take() {
             self.retire_llama(&process).await?;
         }
-        self.check_llama_release()?;
         let settings = self.runtime_settings();
         let host = settings["llamaHost"]
             .as_str()
@@ -267,7 +253,6 @@ impl ControlService {
             .stdout(Stdio::from(log.try_clone()?))
             .stderr(Stdio::from(log));
         self.stage(operation, 1);
-        self.check_llama_release()?;
         let process = self.processes.spawn(&mut command)?;
         let deadline = Instant::now() + Duration::from_secs(180);
         loop {

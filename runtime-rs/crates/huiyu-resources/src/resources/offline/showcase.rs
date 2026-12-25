@@ -22,14 +22,14 @@ pub(super) fn verify_current(root: &Path, cancel: &CancellationToken) -> Result<
         .map_err(|error| {
             Error::new(
                 &error.code,
-                "当前样张库清单无法读取，请检查 manifest.json；尚未确认安装完整。",
+                "样张库清单无法读取，请检查 manifest.json。",
             )
         })?
         .unwrap();
     let entries = release::display(&value).map_err(|error| {
         Error::new(
             &error.code,
-            "当前样张库清单或图片路径无效，请检查 manifest.json；尚未确认安装完整。",
+            "样张库清单或图片路径无效，请检查 manifest.json。",
         )
     })?;
     for item in entries.values() {
@@ -39,7 +39,7 @@ pub(super) fn verify_current(root: &Path, cancel: &CancellationToken) -> Result<
             if fs::safe(&fs::child(root, name)?, true, false)?.is_none_or(|file| !file.is_file()) {
                 return Err(Error::new(
                     "CONTENT_INVALID",
-                    format!("当前样张库引用的图片缺失或不是普通文件：{name}；尚未确认安装完整。"),
+                    format!("样张库缺少图片文件：{name}。"),
                 ));
             }
         }

@@ -1073,6 +1073,6 @@ fn release_error() -> ApiError {
     ApiError::new(
         503,
         "TERMINATION_UNCONFIRMED",
-        "语音显存释放未确认，请完全退出并重启应用",
+        "语音显存未能正常释放，请重启应用",
     )
 }

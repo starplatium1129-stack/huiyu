@@ -1,14 +1,23 @@
 <template>
 <div class="control-panel-stack">
-      <section id="control-service-status" class="control-overview" :aria-label="controlServicesPanelText('connection')" tabindex="-1" :aria-busy="serviceChecking || (!statusLoaded && !statusError)">
+      <section id="control-service-status" class="panel-card control-overview" :aria-label="controlServicesPanelText('connection')" tabindex="-1" :aria-busy="serviceChecking || (!statusLoaded && !statusError)">
         <div class="overview-heading"><div><h2>{{ overviewFeedback.title }}</h2><p>{{ overviewFeedback.note }}</p></div><button class="btn btn-ghost btn-sm" type="button" :disabled="!canRecheckStatus" :aria-busy="serviceChecking" @click="recheckStatus"><ArchiveIcon name="refresh" />{{ serviceChecking ? controlServicesPanelText('checking') : controlServicesPanelText('recheck') }}</button></div>
         <p v-if="requestedService" class="service-context">{{ controlServicesPanelText('requiresComfy', { requestedEngineLabel }) }}</p>
         <RouterLink v-if="route.query.engine === 'video'" class="btn btn-quiet btn-sm" :to="videoReturnLocation(route.query)">{{ controlServicesPanelText('returnVideo') }}</RouterLink>
-        <div class="status-wall service-rows">
-          <article v-for="service in serviceCards" :key="service.key" :id="`control-service-${service.key}`" class="status-tile service-row" tabindex="-1" :aria-labelledby="`control-service-${service.key}-heading`"
+        <div class="status-wall service-bento-grid">
+          <article v-for="service in serviceCards" :key="service.key" :id="`control-service-${service.key}`" class="status-tile service-row service-bento-card" tabindex="-1" :aria-labelledby="`control-service-${service.key}-heading`"
             :class="{ 'service-required': requestedService === service.key }" :data-state="!statusUsable ? 'checking' : service.online ? 'on' : 'off'">
-            <div class="service-row-copy"><h3 :id="`control-service-${service.key}-heading`" class="status-tile-head service-row-name"><ArchiveIcon :name="service.icon" />{{ service.name }}</h3><p class="status-tile-detail" :title="service.detail">{{ service.detail }}</p></div>
-            <strong class="service-state" :data-online="statusUsable && service.online">{{ serviceState(service.key, service.online) }}</strong>
+            <div class="service-card-top">
+              <span class="service-card-icon" aria-hidden="true"><ArchiveIcon :name="service.icon" /></span>
+              <div class="service-row-copy">
+                <h3 :id="`control-service-${service.key}-heading`" class="status-tile-head service-row-name">
+                  <span>{{ service.name }}</span>
+                  <span v-if="service.tech" class="service-tech-tag">{{ service.tech }}</span>
+                </h3>
+              </div>
+              <strong class="service-state" :data-online="statusUsable && service.online">{{ serviceState(service.key, service.online) }}</strong>
+            </div>
+            <p class="status-tile-detail" :title="service.detail">{{ service.detail }}</p>
             <div class="service-row-actions">
               <button v-if="startingService === service.key && canCancelOperation" :key="operation?.id" class="btn btn-ghost btn-sm" type="button" :disabled="operationCancelling" @click="cancelOperation">{{ operationCancelling ? controlServicesPanelText('cancelling') : controlServicesPanelText('cancelStart') }}</button>
               <template v-if="service.key === 'llama'">
@@ -37,8 +46,6 @@
       </section>
 
       <GpuQueueStatus v-if="desktop && active" />
-      <CompanionQqPanel v-if="desktop" :active="active" />
-      <CompanionWeChatPanel v-if="desktop" :active="active" />
 
       <section id="control-resources" class="panel-card resource-panel" tabindex="-1" :aria-label="controlServicesPanelText('runtimePrefs')">
         <div class="panel-kicker">{{ controlServicesPanelText('quickActions') }}</div>
@@ -60,9 +67,6 @@
             <span>{{ controlServicesPanelText('voiceAutoStart') }}<span class="autostart-hint">{{ savingAutoStartVoice ? controlServicesPanelText('saving') : controlServicesPanelText('disableIfLow') }}</span></span>
           </ToggleSwitch>
           <p v-if="autoStartVoiceIssue" class="field-help" role="alert">{{ autoStartVoiceIssue }}</p>
-          <p v-else-if="pendingAutoStartVoice !== null" class="field-help" role="status">
-            {{ serviceChecking ? controlServicesPanelText('verifying') : controlServicesPanelText('saveUnknown') }}
-          </p>
         </template>
         <p v-if="localScriptVoiceMode && !scripts.voiceStart" class="script-hint">{{ controlServicesPanelText('noScripts') }}<span>{{ controlServicesPanelText('startScript') }}</span>
           <span v-if="!scripts.voiceStop">{{ controlServicesPanelText('stopScript') }}</span>
@@ -75,6 +79,17 @@
           @select="actions.saveDownloadSource"
         />
       </section>
+
+      <details v-if="desktop" class="panel-card service-channels-drawer" :open="route.hash === '#control-companion-channels'">
+        <StudioDisclosureSummary>
+          <span>{{ controlServicesPanelText('channelsTitle') }}</span>
+          <span class="voice-count">{{ controlServicesPanelText('channelsMeta') }}</span>
+        </StudioDisclosureSummary>
+        <div data-disclosure-content class="service-channels-stack">
+          <CompanionQqPanel :active="active" />
+          <CompanionWeChatPanel :active="active" />
+        </div>
+      </details>
 
       <details id="control-connection-settings" class="panel-card service-config-panel">
         <StudioDisclosureSummary>
@@ -164,7 +179,7 @@ const { comfyOnline, ttsOnline, ollamaOnline, comfyManaged, ollamaModels, canSub
   selfHealing, serviceChecking, statusLoaded, statusError, scripts, comfyHost, ttsHost, ttsEngine, activeVoiceEngine,
   llamaOnline, llamaManaged, llamaLabel, voiceNeneLora, voiceNatsumeLora, voiceNeneGpt, voiceNeneSovits, voiceNatsumeGpt, voiceNatsumeSovits, voiceNeneRef, voiceNenePrompt,
   voiceNatsumeRef, voiceNatsumePrompt, autoStartVoice, savingAutoStartVoice, overviewFeedback, imageProvider,
-  pendingAutoStartVoice, autoStartVoiceIssue, canSaveAutoStartVoice,
+  autoStartVoiceIssue, canSaveAutoStartVoice,
   opBusy, operation, ollamaMeta, voiceConfiguredCount, canRecheckStatus, recheckStatus } = status
 const canReleaseLlama = computed(() => canSubmitService.value && llamaManaged.value)
 const neneVoiceSchema = computed(() => voiceProfileFieldSchema('nene'))
@@ -251,12 +266,13 @@ async function confirmServiceAction(service: ControlService, action: ControlServ
 
 const requestedService = computed(() => route.query.engine === 'video' || imageProvider.value === 'comfy' && ['anima', 'krea2'].includes(String(route.query.engine)) ? 'comfy' : '')
 const requestedEngineLabel = computed(() => ({ anima: controlServicesPanelText('anima'), krea2: controlServicesPanelText('krea'), video: controlServicesPanelText('video') } as Record<string, string>)[String(route.query.engine)] || controlServicesPanelText('current'))
-const serviceCards = computed<Array<{ key: ControlService; name: string; icon: ArchiveIconName; online: boolean; detail: string }>>(() => [
-  { key: 'llama', name: controlServicesPanelText('llama'), icon: 'chat', online: llamaOnline.value, detail: llamaLabel.value || controlServicesPanelText('onDemand') },
-  { key: 'comfy', name: 'ComfyUI', icon: 'model', online: comfyOnline.value, detail: comfyDetail.value },
+const serviceCards = computed<Array<{ key: ControlService; name: string; tech?: string; icon: ArchiveIconName; online: boolean; detail: string }>>(() => [
+  { key: 'llama', name: controlServicesPanelText('llama'), tech: 'llama.cpp', icon: 'chat', online: llamaOnline.value, detail: llamaLabel.value || controlServicesPanelText('onDemand') },
+  { key: 'comfy', name: controlServicesPanelText('comfyService'), tech: 'ComfyUI', icon: 'model', online: comfyOnline.value, detail: comfyDetail.value },
   {
     key: 'voice',
-    name: controlServicesPanelText('voiceName', { activeVoiceEngine: activeVoiceEngine.value }),
+    name: controlServicesPanelText('voiceName'),
+    tech: activeVoiceEngine.value,
     icon: 'sound',
     online: ttsOnline.value,
     detail: ttsEngine.value === 'system'
@@ -268,11 +284,96 @@ const serviceCards = computed<Array<{ key: ControlService; name: string; icon: A
           : irodoriMode.value ? (ttsOnline.value ? controlServicesPanelText('irodoriConnected') : controlServicesPanelText('irodoriUnknown'))
             : controlServicesPanelText('configuredRatio', { voiceConfiguredCount: voiceConfiguredCount.value }),
   },
-  { key: 'ollama', name: controlServicesPanelText('ollama'), icon: 'chat', online: ollamaOnline.value, detail: ollamaOnline.value ? ollamaMeta.value : controlServicesPanelText('onDemand') },
+  { key: 'ollama', name: controlServicesPanelText('ollama'), tech: 'Ollama', icon: 'chat', online: ollamaOnline.value, detail: ollamaOnline.value ? ollamaMeta.value : controlServicesPanelText('onDemand') },
 ])
 </script>
 
 <style scoped>
+.service-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+.service-bento-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--bg-base);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  transition: border-color var(--motion-hover) var(--ease-out), background-color var(--motion-hover) var(--ease-out);
+}
+.service-bento-card:hover {
+  border-color: var(--border-strong);
+}
+.service-card-top {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.service-card-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: var(--r-md);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border-soft));
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.service-card-icon .archive-icon {
+  width: 17px;
+  height: 17px;
+}
+.service-bento-card .service-row-copy {
+  flex: 1;
+  min-width: 0;
+}
+.service-bento-card .service-row-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+.service-bento-card .service-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--border-soft);
+}
+.service-bento-card .service-row-actions:empty {
+  display: none;
+}
+.service-channels-stack {
+  display: grid;
+  gap: var(--s-4);
+  padding-top: var(--s-3);
+}
+.service-channels-stack :deep(.panel-card) {
+  padding: var(--s-4) 0 0;
+  border: 0;
+  border-top: 1px solid var(--border-soft);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.service-channels-stack :deep(.panel-card:first-child) {
+  padding-top: 0;
+  border-top: 0;
+}
+@media (max-width: 768px) {
+  .service-bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
 /* Keep status tiles scannable; full detail remains available on hover/focus. */
 .status-tile-detail,
 .mode-desc {
@@ -282,18 +383,46 @@ const serviceCards = computed<Array<{ key: ControlService; name: string; icon: A
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.service-tech-tag {
+  padding: 1px var(--s-2);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono-xs);
+  font-weight: 400;
+}
 .service-state {
   flex-shrink: 0;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
   padding: 0.2rem var(--s-2);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-pill);
+  background: var(--bg-surface);
   color: var(--text-secondary);
   font-size: var(--fs-label-xs);
+  font-weight: 500;
+}
+.service-state::before {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid currentColor;
+  flex: none;
+}
+.service-state[data-online="true"] {
+  border-color: color-mix(in srgb, var(--success) 38%, transparent);
+  background: color-mix(in srgb, var(--success) 12%, var(--bg-surface));
+  color: var(--success-text);
   font-weight: 600;
 }
-.service-state[data-online='true'] {
-  color: var(--success-text);
-  border-color: var(--border-strong);
+.service-state[data-online="true"]::before {
+  border: 0;
+  background: currentColor;
 }
 </style>

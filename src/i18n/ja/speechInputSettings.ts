@@ -6,7 +6,7 @@ export default {
   regionAria: '音声設定',
   localNote: '設定はこの端末に保存されます',
   loadStatusAria: '設定の読み込み状況',
-  loadError: '音声設定を読み込めませんでした。元の設定は上書きされていません。再読み込みしてから保存してください。',
+  loadError: '音声設定を読み込めませんでした。再読み込みしてから保存してください。',
   enableLabel: '音声入力を有効にする',
   endpointLabel: 'サービスURL',
   modelLabel: 'モデル',
@@ -39,6 +39,6 @@ export default {
   testTimeout: '接続確認がタイムアウトしました（10秒）。再試行してください。',
   testFailed: '音声サービスに接続できません。URLとネットワークを確認してください。',
   saveChangedMeanwhile: '送信時の設定は保存されました。その後の変更は未保存のため再保存してください。',
-  saveReadbackFailed: '設定は保存されましたが適用結果を読み込めませんでした。設定を保持して再試行してください。',
-  saveUnconfirmed: '設定の保存を確認できていません。現在の設定を保持して再試行してください。',
+  saveReadbackFailed: '設定は保存されましたが最新の状態を読み込めませんでした。再試行してください。',
+  saveUnconfirmed: '保存が完了しませんでした。再試行してください。',
 } satisfies Readonly<Record<SpeechInputSettingsMessageKey, string>>

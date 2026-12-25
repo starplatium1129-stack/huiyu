@@ -4,8 +4,7 @@ import {
   studioWorkbench,
 } from '../../application/studio/projectRepository'
 import { imageBlobDigest } from '../../utils/imageMedia'
-import { openImageDatabase, imgGet, studioMediaPrefix, studioStores, type StoredImageRecord, type StudioStore } from './imageStore'
-import { assertWebArtworkWritable, withMigrationWrite } from './migrationBarrier'
+import { openImageDatabase, imgGet, studioMediaPrefix, studioStores, type StoredImageRecord } from './imageStore'
 import { normalizeStudioMedia } from '../../application/studio/studioMedia'
 import { tPlatformRuntime } from '../../i18n/platformRuntime'
 
@@ -13,27 +12,23 @@ function result<T>(req: IDBRequest<T>) {
   return new Promise<T>((resolve, reject) => { req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error) })
 }
 async function transaction<T>(stores: string[], mode: IDBTransactionMode, check: () => void, work: (tx: IDBTransaction) => Promise<T>) {
-  const run = async () => {
-    const db = await openImageDatabase()
+  const db = await openImageDatabase()
+  check()
+  const tx = db.transaction(stores, mode)
+  const committed = new Promise<void>((resolve, reject) => {
+    tx.oncomplete = () => resolve()
+    tx.onabort = () => reject(tx.error ?? new Error(tPlatformRuntime('spTxCancelled')))
+    tx.onerror = () => reject(tx.error ?? new Error(tPlatformRuntime('spSaveFailed')))
+  })
+  // Install both handlers before the first IDB event. Only IDB requests are awaited inside work.
+  try {
+    const [value] = await Promise.all([work(tx), committed])
     check()
-    if (mode === 'readwrite') assertWebArtworkWritable()
-    const tx = db.transaction(stores, mode)
-    const committed = new Promise<void>((resolve, reject) => {
-      tx.oncomplete = () => resolve()
-      tx.onabort = () => reject(tx.error ?? new Error(tPlatformRuntime('spTxCancelled')))
-      tx.onerror = () => reject(tx.error ?? new Error(tPlatformRuntime('spSaveFailed')))
-    })
-    // Install both handlers before the first IDB event. Only IDB requests are awaited inside work.
-    try {
-      const [value] = await Promise.all([work(tx), committed])
-      check()
-      return value
-    } catch (error) {
-      try { tx.abort() } catch { /* A completed/aborted transaction cannot be aborted again. */ }
-      throw error
-    }
+    return value
+  } catch (error) {
+    try { tx.abort() } catch { /* A completed/aborted transaction cannot be aborted again. */ }
+    throw error
   }
-  return mode === 'readwrite' ? withMigrationWrite(run) : run()
 }
 async function requireRow<T>(store: IDBObjectStore, id: string): Promise<T> {
   const row = await result(store.get(id))
@@ -196,19 +191,5 @@ export function createWebStudioRepository(check: () => void): StudioProjectRepos
         if (--read.readers === 0) originals.delete(alias)
       }
     },
-  }
-}
-
-/** Origins are frozen by migrationExport for the duration of all store reads. */
-export async function visitStudioMigrationRows(visit: (store: StudioStore, value: unknown, index: number) => Promise<void>) {
-  const db = await openImageDatabase()
-  for (const store of studioStores) {
-    let index = 0, after: string | undefined
-    while (true) {
-      const values = await result(db.transaction(store).objectStore(store).getAll(after ? IDBKeyRange.lowerBound(after, true) : undefined, 100))
-      for (const value of values) await visit(store, value, index++)
-      if (values.length < 100) break
-      after = values[values.length - 1].id
-    }
   }
 }

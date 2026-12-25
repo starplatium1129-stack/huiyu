@@ -6,14 +6,12 @@ import type {
   DraftReferenceInput, DraftOutfitOverride,
 } from '@/types/prompt'
 import { readPromptDraft, writePromptDraft } from '../../platform/web/promptDraft.ts'
-import type { ProfileWriteReceipt } from '@/platform/web/profileWriteReceipt'
 import { onScopeDispose, ref, watch, type Ref, type ComputedRef } from 'vue'
 import {
   cloneReferenceInput, readPromptCastSnapshot, type DraftRandomVariation,
   type PromptBuilderDraft, type SDParams,
 } from '@/utils/promptBuilderPersistence'
 import { parseOutfitOverride } from '@/utils/wardrobeContent'
-import { tempResultOwner, sameTempResultOwner, type TempResultOwner } from '@/utils/tempResult'
 import { storageWriteMessage } from '@/utils/storageKeys'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import type { DrawSubject } from '@/utils/popularContent'
@@ -63,8 +61,6 @@ export function usePromptDraft(state: PromptDraftState) {
   let restoreRevision = 0, disposed = false
   let restoreFailed = false
   let editRevision = 0
-  let draftOwner: TempResultOwner | undefined
-  let latestWrite: { revision: number; receipt: ProfileWriteReceipt } | undefined
   const restoreParticipants = new Set<() => void>()
   const draftSaveState = ref<'idle' | 'pending' | 'saved' | 'failed'>('idle')
   const draftSaveError = ref('')
@@ -77,18 +73,11 @@ export function usePromptDraft(state: PromptDraftState) {
     draftTimer = null
     try {
       if (restoreFailed) throw new Error(tComposablesPrompt('pdOrigNotRestored'))
-      draftOwner ??= tempResultOwner()
-      if (!sameTempResultOwner(draftOwner)) throw new Error(tComposablesPrompt('pdSourceChanged'))
-      // A failed/unknown write keeps its original operation. New edits alone
-      // admit a successor; an older acknowledgement cannot mark them saved.
-      if (!latestWrite || latestWrite.revision !== editRevision) {
-        latestWrite = { revision: editRevision, receipt: writePromptDraft(snapshotDraft()) }
-      }
-      const write = latestWrite, owner = draftOwner
-      const current = () => !disposed && latestWrite === write && editRevision === write.revision && !draftTimer && sameTempResultOwner(owner)
-      draftSaveState.value = write.receipt.state === 'confirmed' ? 'saved' : 'pending'
+      const revision = editRevision
+      const current = () => !disposed && editRevision === revision && !draftTimer
+      draftSaveState.value = 'pending'
       draftSaveError.value = ''
-      return write.receipt.confirm().then(() => {
+      return writePromptDraft(snapshotDraft()).then(() => {
         if (current()) { draftSaveState.value = 'saved'; draftSaveError.value = '' }
       }, error => { if (current()) failed(error); throw error })
     } catch (error) {
@@ -101,23 +90,16 @@ export function usePromptDraft(state: PromptDraftState) {
   })
   async function retryDraftSave() {
     if (!dataReady.value) return false
-    if (restoreFailed) { editRevision++; latestWrite = undefined }
+    if (restoreFailed) editRevision++
     restoreFailed = false
     try { await persistDraft(); return true } catch { return false }
   }
   function beforeUnload(event: BeforeUnloadEvent) {
     if (!draftTimer && draftSaveState.value !== 'failed' && draftSaveState.value !== 'pending') return
-    // Admit the debounce before the global outbox guard. Native storage can
-    // finish synchronously; a desktop receipt must settle before closing.
     if (!restoreFailed) void persistDraft().catch(() => {})
     if (restoreFailed || draftSaveState.value !== 'saved') { event.preventDefault(); event.returnValue = '' }
   }
   window.addEventListener('beforeunload', beforeUnload)
-  function refreshConfirmedDraft() {
-    if (!restoreFailed && !draftTimer && latestWrite?.revision === editRevision && latestWrite.receipt.state === 'confirmed')
-      void persistDraft().catch(() => {})
-  }
-  window.addEventListener('huiyu:profile-sync-complete', refreshConfirmedDraft)
 
   function snapshotDraft(): PromptBuilderDraft {
     const subjectSnapshot = subject.value.kind === 'popular'
@@ -167,7 +149,6 @@ export function usePromptDraft(state: PromptDraftState) {
   function saveDraft() {
     if (!dataReady.value || restoreFailed) return
     editRevision++
-    try { draftOwner ??= tempResultOwner() } catch (error) { failed(error); return }
     if (draftSaveState.value !== 'failed') draftSaveState.value = 'pending'
     if (draftTimer) clearTimeout(draftTimer)
     draftTimer = setTimeout(() => { void persistDraft().catch(() => {}) }, 280)
@@ -179,16 +160,8 @@ export function usePromptDraft(state: PromptDraftState) {
     let raw: string | null = null
     try {
       if (disposed || !isCurrent()) return false
-      const owner = tempResultOwner()
-      if (draftOwner && !sameTempResultOwner(draftOwner) && (draftTimer || draftSaveState.value === 'pending' || draftSaveState.value === 'failed')) return false
       raw = readPromptDraft()
-      if (!raw) { draftOwner = owner; restoreFailed = false; return false }
-      const fingerprint = () => {
-        const { updatedAt: _updatedAt, ...draft } = snapshotDraft()
-        return JSON.stringify({ ...draft, lastRecommendedSize: state.lastRecommendedSize.value })
-      }
-      // Freeze the pointer and editable inputs before loading the recovery action.
-      const before = fingerprint()
+      if (!raw) { restoreFailed = false; return false }
       release = registerMaintenanceParticipant(() => { throw new Error('DRAFT_RESTORE_BUSY') })
       restoreParticipants.add(release)
       const { parsePromptBuilderDraft, restorePromptDraft } = await import('./promptBlueprintActions')
@@ -200,11 +173,10 @@ export function usePromptDraft(state: PromptDraftState) {
       } else if (draft?.coStars?.some(member => member.source === 'popular')) {
         await state.loadPopularCatalog()
       }
-      if (disposed || revision !== restoreRevision || !isCurrent() || !sameTempResultOwner(owner)
-        || readPromptDraft() !== raw || fingerprint() !== before) return false
+      if (disposed || revision !== restoreRevision || !isCurrent() || readPromptDraft() !== raw) return false
       const restored = restorePromptDraft(state, raw)
       if (!restored) throw new Error(tComposablesPrompt('pdCorruptStructure'))
-      draftOwner = owner; editRevision++; latestWrite = undefined
+      editRevision++
       restoreFailed = false; draftSaveState.value = 'idle'; draftSaveError.value = ''
       return true
     } catch {
@@ -228,7 +200,6 @@ export function usePromptDraft(state: PromptDraftState) {
     restoreParticipants.clear()
     if (draftTimer) clearTimeout(draftTimer)
     window.removeEventListener('beforeunload', beforeUnload)
-    window.removeEventListener('huiyu:profile-sync-complete', refreshConfirmedDraft)
   })
   return { snapshotDraft, saveDraft, persistDraft, restoreDraft, draftSaveState, draftSaveError, retryDraftSave }
 }

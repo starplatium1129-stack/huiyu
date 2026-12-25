@@ -284,11 +284,11 @@ mod optional_nodes {
                     .collect::<Vec<_>>()
                     .join("、");
                 format!(
-                    "{label}缺少 ComfyUI 节点：{missing}。当前一键准备包不包含这些扩展，也没有已登记的固定安装来源；请在控制面板核对所用环境。文字蒙版可改用手绘遮罩。"
+                    "{label}缺少 ComfyUI 节点：{missing}，请在控制面板检查环境；文字蒙版可改用手绘遮罩。"
                 )
             } else {
                 format!(
-                    "{label}的 ComfyUI 节点尚未确认，未提交生成。请到控制面板确认服务已启动后重新检查；文字蒙版可改用手绘遮罩。"
+                    "{label}的 ComfyUI 节点状态未知，请确认服务已启动后重试；文字蒙版可改用手绘遮罩。"
                 )
             };
             return Err(ApiError::new(

@@ -25,6 +25,6 @@ export default {
   online: "中継に接続可能、描画端末はオンライン",
   offline: "中継に接続可能、描画端末はオフライン",
   urlChanged: "中継アドレスが変わりました。設定を更新してください。",
-  checkFailed: "中継状態を確認できませんでした",
+  checkFailed: "中継状態を取得できませんでした",
   keyFailed: "キーを読み取れませんでした",
 } satisfies Readonly<Record<MuseRelayConnectionMessageKey, string>>

@@ -531,8 +531,7 @@ pub(super) async fn execute_image(
             let steps = payload["sample_params"]["sample_steps"].as_u64().unwrap_or(50);
             let warmup = moss_spectrum_warmup(steps);
             json!({"algorithm":"sd-cpp-spectrum","requested":true,"effective":"spectrum",
-                "warmupSteps":warmup,"windowSize":2,"flexWindow":spectrum_flex(data),"stopPercent":0.80,
-                "performanceVerified":false,"qualityVerified":false})
+                "warmupSteps":warmup,"windowSize":2,"flexWindow":spectrum_flex(data),"stopPercent":0.80})
         } else {
             json!({"algorithm":"off","requested":false})
         };

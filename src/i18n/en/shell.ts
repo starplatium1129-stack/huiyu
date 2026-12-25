@@ -76,7 +76,7 @@ export default {
   reloadAssets: "The page files may need to be fetched again. Reload and try again.",
   reloadPage: "Reload {page}",
   reloadNeeded: "This page needs to reload the app",
-  reloadArtwork: "Generation or saving the original is still in progress. Reloading interrupts requests and may lose unsaved images. Add them to your works, download the originals, or discard them before opening the room.",
-  reloadTasks: "To keep the room isolated, opening it reloads the app. Batch jobs and image analysis on this page will stop. Saved images are safe. You can cancel and let the jobs finish.",
+  reloadArtwork: "Generation or saving is still in progress. Reloading will interrupt it. Save or download your image before opening the room.",
+  reloadTasks: "Opening the room reloads the app. Active batch jobs and image analysis on this page will stop; saved images are safe.",
   openAnyway: "Open anyway",
 } satisfies Readonly<Record<ShellMessageKey, string>>

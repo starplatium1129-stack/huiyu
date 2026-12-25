@@ -6,8 +6,8 @@ export default {
   requested: "キャンセル要求済み",
   cancelling: "キャンセル中",
   cancel: "タスクをキャンセル",
-  pending: "確認待ち",
-  verifyHint: "推論タスクの終了を確認できていません。タスクセンターで元のタスクを確認し、重複して生成しないでください。",
+  pending: "状態待ち",
+  verifyHint: "タスクはまだ終了処理中の可能性があります。タスクセンターで最新の状態を確認してください。",
   processing: "ショットを処理中…",
   progress: "{shotTitle}の生成状況",
   memoryRetry: "VRAM不足のため {width} × {height} で再試行しています。",
@@ -39,5 +39,5 @@ export default {
   dialogue: "キャラクターの会話・25 fps・音声に合わせた長さ",
   motion: "{value}の動き",
   seconds: "{seconds} 秒",
-  verify: "要確認",
+  verify: "状態を確認",
 } satisfies Readonly<Record<ShotHistoryMessageKey, string>>

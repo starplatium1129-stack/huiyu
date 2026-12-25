@@ -219,22 +219,16 @@ export function snapshotResult(ctx: {
   drawEngine: Readonly<Ref<DrawEngine>>
   pb: { sdParams: SDParams; story?: string; sceneId?: string | null }
   sdSize: Readonly<Ref<string>>
-  sd: { samplers: Readonly<Ref<readonly string[]>>; resultPrompt?: Readonly<Ref<string | undefined>>; resultTaskId?: Readonly<Ref<string | null | undefined>> }
   displayResultSeed: Readonly<Ref<number | null>>
-  resultContext?: Readonly<Ref<AnimaResultContext | null>>
-  livePrompt?: Readonly<Ref<string>>
-  negativePrompt?: Readonly<Ref<string>>
-  legacyResultFields?: () => Partial<GeneratedArtworkInput>
   archivedHistoryId?: string | number | null
 }, sourceUrl: string): ResultSnapshot {
-  const { animaState, drawEngine, displayResultSeed, pb, sdSize, sd } = ctx
+  const { animaState, drawEngine, displayResultSeed, pb } = ctx
   const metadata = animaState.value.result?.metadata
-  const isComfy = drawEngine.value !== 'sd'
-  const upscaleOnly = isComfy && metadata?.hiresOnly === true
+  const upscaleOnly = metadata?.hiresOnly === true
   const ultraSharp = upscaleOnly && metadata?.hiresUpscaler === '4x-UltraSharp'
 
   let archive: ResultSnapshotArchive | null = null
-  if (isComfy && metadata) {
+  if (metadata) {
     const taskId = hasRuntimeTasks() && isRuntimeTaskId(metadata.id) ? metadata.id : undefined
     archive = {
       kind: 'anima',
@@ -244,39 +238,21 @@ export function snapshotResult(ctx: {
       scene: pb.sceneId ?? null,
       taskId,
     }
-  } else if (!isComfy) {
-    const frozenContext = ctx.resultContext?.value ? cloneJson(ctx.resultContext.value) : null
-    const legacy = ctx.legacyResultFields ? cloneJson(ctx.legacyResultFields()) : {}
-    const taskId = hasRuntimeTasks() && sd.resultTaskId?.value ? sd.resultTaskId.value : undefined
-    archive = {
-      kind: 'sd',
-      input: {
-        ...legacy,
-        taskId,
-        context: frozenContext,
-        seed: displayResultSeed.value ?? undefined,
-        story: frozenContext?.story,
-        scene: frozenContext ? (frozenContext.sceneId ?? null) : undefined,
-        parentId: frozenContext?.parentId,
-        prompt: sd.resultPrompt?.value || frozenContext?.history?.prompt || ctx.livePrompt?.value || '',
-        negative: frozenContext?.history?.negative ?? ctx.negativePrompt?.value ?? '',
-      },
-    }
   }
 
   return {
     url: sourceUrl,
     sourceKey: sourceUrl,
-    engineLabel: drawEngine.value === 'krea2' ? 'Krea 2' : drawEngine.value === 'anima' ? 'Anima' : 'SD',
-    seed: displayResultSeed.value ?? (isComfy ? metadata?.seed ?? null : (pb.sdParams.seedLock && pb.sdParams.seed >= 0 ? pb.sdParams.seed : null)),
-    ...kreaStyleSnapshot(isComfy ? metadata ?? { styleLoras: kreaStylesFromState(animaState.value) } : null),
-    size: isComfy ? animaResultSize(metadata ?? animaState.value) : sdSize.value,
-    sampler: upscaleOnly ? (ultraSharp ? 'euler' : 'Remacri') : isComfy ? (metadata?.sampler ?? animaState.value.sampler) : (pb.sdParams.sampler || sd.samplers.value[0] || '—'),
-    cfg: upscaleOnly ? (ultraSharp ? metadata?.hiresCfg ?? ANIMA_HIRES_PRESET.hiresCfg : 0) : isComfy ? (metadata?.cfg ?? animaState.value.cfg) : pb.sdParams.cfg,
-    steps: upscaleOnly ? (ultraSharp ? metadata?.hiresSteps ?? ANIMA_HIRES_PRESET.hiresSteps : 0) : isComfy ? (metadata?.steps ?? animaState.value.steps) : pb.sdParams.steps,
-    hires: isComfy ? (metadata?.hiresFix === true
+    engineLabel: drawEngine.value === 'krea2' ? 'Krea 2' : 'Anima',
+    seed: displayResultSeed.value ?? metadata?.seed ?? null,
+    ...kreaStyleSnapshot(metadata ?? { styleLoras: kreaStylesFromState(animaState.value) }),
+    size: animaResultSize(metadata ?? animaState.value),
+    sampler: upscaleOnly ? (ultraSharp ? 'euler' : 'Remacri') : (metadata?.sampler ?? animaState.value.sampler),
+    cfg: upscaleOnly ? (ultraSharp ? metadata?.hiresCfg ?? ANIMA_HIRES_PRESET.hiresCfg : 0) : (metadata?.cfg ?? animaState.value.cfg),
+    steps: upscaleOnly ? (ultraSharp ? metadata?.hiresSteps ?? ANIMA_HIRES_PRESET.hiresSteps : 0) : (metadata?.steps ?? animaState.value.steps),
+    hires: metadata?.hiresFix === true
       ? (typeof metadata.hiresScale === 'number' ? `×${metadata.hiresScale}` : tComposablesPrompt('ndSwitchOn'))
-      : metadata?.hiresFix === false ? tComposablesPrompt('ndSwitchOff') : '—') : (pb.sdParams.hiresFix ? `×${pb.sdParams.hiresScale ?? 1.5}` : tComposablesPrompt('ndSwitchOff')),
+      : metadata?.hiresFix === false ? tComposablesPrompt('ndSwitchOff') : '—',
     at: new Date().toLocaleTimeString(),
     archived: ctx.archivedHistoryId != null,
     historyId: ctx.archivedHistoryId ?? null,
@@ -297,12 +273,9 @@ interface CapturedSceneFacts {
 }
 
 interface SceneCaptureDeps {
-  engine: Ref<DrawEngine>
   url: Ref<string>
   busy: Ref<boolean>
   anima: Ref<AnimaGenerationState>
-  sdContext: Ref<AnimaResultContext | null>
-  sdPrompt: Ref<string | undefined>
   flash: (message: string) => void
 }
 
@@ -351,13 +324,12 @@ export function useGeneratedSceneCapture(deps: SceneCaptureDeps) {
   async function captureScene() {
     if (capturingScene.value || capturedScene.value || deps.busy.value || !deps.url.value) return
     const url = deps.url.value
-    const engine = deps.engine.value
-    const result = engine === 'sd' ? null : deps.anima.value.result
-    const context = engine === 'sd' ? deps.sdContext.value : deps.anima.value.resultContext
+    const result = deps.anima.value.result
+    const context = deps.anima.value.resultContext
     const meta = result?.metadata
-    const prompt = engine === 'sd' ? deps.sdPrompt.value : meta?.prompt
+    const prompt = meta?.prompt
     // Never substitute current panel settings for missing result facts.
-    if (!context || !prompt || (engine !== 'sd' && (!result || !meta))) {
+    if (!context || !prompt || !result || !meta) {
       deps.flash(tComposablesPrompt('praMissingRecordForScene'))
       return
     }
@@ -389,9 +361,7 @@ type HistoryVideoSnapshot = Readonly<Pick<ArtworkRecord,
 
 interface PromptVideoBridgeDeps {
   displayResultUrl: ComputedRef<string> | Ref<string>
-  drawEngine: Ref<DrawEngine>
   livePrompt: ComputedRef<string> | Ref<string>
-  sdResultPrompt: Ref<string | undefined>
   animaState: Ref<{ result?: { blob?: Blob | null; metadata?: { prompt?: string } } | null }>
   story: () => string
   sceneId: () => string | null
@@ -505,13 +475,13 @@ export function usePromptVideoBridge(deps: PromptVideoBridgeDeps) {
     } finally { controller.abort(); transferBusy.value = false }
   }
   async function captureResult(owner: VideoTransferOwner): Promise<PromptVideoSnapshot | null> {
-    const displayUrl = deps.displayResultUrl.value, engine = deps.drawEngine.value
+    const displayUrl = deps.displayResultUrl.value
     if (!displayUrl) { deps.flash(tComposablesPrompt('praNoOutputForVideo')); return null }
-    const result = engine === 'sd' ? null : deps.animaState.value.result
-    if (engine !== 'sd' && !result) { deps.flash(tComposablesPrompt('praOutputUnreadableRestore')); return null }
+    const result = deps.animaState.value.result
+    if (!result) { deps.flash(tComposablesPrompt('praOutputUnreadableRestore')); return null }
     const subject = deps.subject(), context = deps.resultContext()
     const snapshot = {
-      prompt: (engine === 'sd' ? deps.sdResultPrompt.value : result?.metadata?.prompt) || deps.livePrompt.value || '',
+      prompt: result.metadata?.prompt || deps.livePrompt.value || '',
       story: context?.story ?? (deps.story() || ''),
       storyOrigin: readStoryOrigin(context?.history?.storyOrigin),
       blueprintId: context ? (context.blueprintId ?? null)

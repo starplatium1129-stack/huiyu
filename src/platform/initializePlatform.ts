@@ -1,15 +1,14 @@
 import { readAtelierBoot } from './desktop/bootVisuals'
 import { tPlatformCore } from '../i18n/platformCore'
 import { configureArtworkRepository } from '@/storage/artworkRepository'
-import { assertMigrationAuthority, hasPendingArtworkSource, initializeMigrationParticipant, retireWebArtworkWrites } from './web/migrationBarrier'
-import { activateProfileStorage, hasPendingProfileWrites, hasProfileRecoveryData, profileRuntimeActive, profileWriteStatus, refreshProfileStorage, setProfileConnectionBlocked, setProfileLegacyImportIncomplete } from './web/profileStorage'
+import { activateProfileStorage, hasPendingProfileWrites, profileRuntimeActive, profileWriteStatus, refreshProfileStorage, setProfileConnectionBlocked, setProfileLegacyImportIncomplete } from './web/profileStorage'
 import { createProfilePort } from './desktop/profilePort'
 import { workspaceRequest } from '@/api/workspace'
-import { getDesktopRuntime, getDesktopWindowRole, initializeDesktopRuntime, onDesktopRuntime, refreshDesktopRuntime } from './desktop/runtime'
+import { getDesktopRuntime, initializeDesktopRuntime, onDesktopRuntime } from './desktop/runtime'
 import { isDesktopHost, isNativeDesktopOrigin } from './desktop/hostApi'
 import { onProfileChange } from './desktop/profileChanges'
 import type { ProfileDomain } from '../../types/profile'
-import { artworkCleanupFrozen, consumeTaskReloadApproval, maintenanceFrozen, windowTasksBusy } from './maintenanceParticipants'
+import { maintenanceFrozen, windowTasksBusy } from './maintenanceParticipants'
 
 export { isDesktopHost }
 
@@ -26,17 +25,13 @@ export function profileSnapshotIsCurrent() {
 
 export async function initializePlatform(): Promise<{ stop: () => void; afterMount: () => Promise<void> }> {
   let alive = true
-  let stopRuntime = () => {}, stopConnection = () => {}, stopMaintenance = () => {}, stopArtworkCleanup = () => {}
-  let stopChanges = () => {}, stopImports = () => {}
+  let stopRuntime = () => {}, stopConnection = () => {}, stopMaintenance = () => {}
+  let stopChanges = () => {}
   let deferredDesktop: (() => Promise<void>) | undefined
   // Browser startup needs only its own adapter; resolve the native adapter before
   // selecting it so a desktop handshake failure still cannot enable IDB writes.
   const desktopHost = isDesktopHost()
   if (desktopHost) setProfileConnectionBlocked(true)
-  // Tauri's synchronous window label is the same identity as bootstrap.windowId.
-  // Join the migration barrier before requesting the single authority snapshot.
-  try { initializeMigrationParticipant({ windowId: getDesktopWindowRole(), isBusy: () => windowTasksBusy() || hasPendingProfileWrites() }) }
-  catch (error) { console.warn('跨窗口迁移当前不可用', error) }
   const desktopRuntime = desktopHost ? initializeDesktopRuntime() : undefined
   if (desktopRuntime) stopRuntime = desktopRuntime.stop
   const createDesktopArtworkRepository = desktopHost
@@ -62,7 +57,7 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
       const state = getDesktopRuntime(), session = state.bootstrap?.runtime?.workspace, authority = authorityKey()
       if (state.connection !== 'ready') { setProfileConnectionBlocked(true); return }
       if (session?.domains.includes('artwork')) {
-        if (!selected) { configureArtworkRepository(createDesktopArtworkRepository()); retireWebArtworkWrites() }
+        if (!selected) { configureArtworkRepository(createDesktopArtworkRepository()) }
         selected = session.workspaceId
       } else if (!selected && !webSelected && !isNativeDesktopOrigin(location.origin)) {
         const { createWebArtworkRepository } = await import('./web/artworkRepository')
@@ -93,7 +88,6 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
       return state
     }
     const failure = () => { setProfileConnectionBlocked(true); window.dispatchEvent(new CustomEvent('huiyu:profile-write-error', { detail: tPlatformCore('initNotConnected') })) }
-    let syncFailure: unknown
     const pendingDomains = new Set<ProfileDomain>()
     const queueSync = (domains: ProfileDomain[] = ['settings', 'chat', 'draft']) => {
       if (!alive) return
@@ -102,8 +96,8 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
       syncQueued = true
       syncing = syncing.then(async () => {
         const domains = [...pendingDomains]; pendingDomains.clear()
-        syncQueued = false; syncFailure = undefined; await sync(domains)
-      }).catch(error => { syncFailure = error; failure() })
+        syncQueued = false; await sync(domains)
+      }).catch(() => { failure() })
     }
     ;[stopChanges] = await Promise.all([onProfileChange(queueSync), desktopRuntime?.ready])
     queueSync()
@@ -115,39 +109,20 @@ export async function initializePlatform(): Promise<{ stop: () => void; afterMou
       if (!connected || syncedAuthority !== authorityKey() || syncedEpoch !== profileEpoch()) queueSync()
       connected = true
     })
-    initializeMigrationParticipant({ reconcileAuthority: async target => {
-      if (!alive || maintenanceFrozen()) throw new Error(tPlatformCore('initMaintenanceWindow'))
-      await refreshDesktopRuntime()
-      assertMigrationAuthority(getDesktopRuntime(), target)
-      queueSync()
-      await syncing
-      if (syncFailure) throw syncFailure
-      if (!alive || maintenanceFrozen() || syncedAuthority !== authorityKey()) throw new Error(tPlatformCore('initAdapterNotSynced'))
-      assertMigrationAuthority(getDesktopRuntime(), target)
-    } })
     deferredDesktop = async () => {
-      const [{ installDesktopMaintenance }, { installDesktopArtworkCleanup }] = await Promise.all([
-        import('./desktop/maintenance'), import('./desktop/artworkCleanup'),
-      ])
+      const { installDesktopMaintenance } = await import('./desktop/maintenance')
       if (!alive) return
-      stopMaintenance = installDesktopMaintenance({ isBusy: () => windowTasksBusy() || artworkCleanupFrozen(), waitForSync: () => syncing })
-      const stop = await installDesktopArtworkCleanup({ isBusy: windowTasksBusy, waitForSync: () => syncing })
-      if (alive) stopArtworkCleanup = stop
-      else stop()
+      stopMaintenance = installDesktopMaintenance({ isBusy: windowTasksBusy, waitForSync: () => syncing })
     }
   }
   const preventLoss = (event: BeforeUnloadEvent) => {
-    const approved = consumeTaskReloadApproval(event)
-    if (hasPendingProfileWrites() || hasProfileRecoveryData() || hasPendingArtworkSource() && !approved) { event.preventDefault(); event.returnValue = '' }
+    if (hasPendingProfileWrites()) { event.preventDefault(); event.returnValue = '' }
   }
   window.addEventListener('beforeunload', preventLoss)
   return {
     afterMount: async () => {
-      await Promise.all([
-        deferredDesktop?.(),
-        import('../utils/desktopImport').then(({ initializeLocalImageImports }) => { if (alive) stopImports = initializeLocalImageImports() }),
-      ])
+      await deferredDesktop?.()
     },
-    stop: () => { alive = false; stopImports(); stopArtworkCleanup(); stopMaintenance(); stopChanges(); stopConnection(); stopRuntime(); window.removeEventListener('beforeunload', preventLoss) },
+    stop: () => { alive = false; stopMaintenance(); stopChanges(); stopConnection(); stopRuntime(); window.removeEventListener('beforeunload', preventLoss) },
   }
 }

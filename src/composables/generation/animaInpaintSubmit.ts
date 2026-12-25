@@ -9,7 +9,6 @@ import type { AnimaInpaintDeps } from './useAnimaInpaint'
 import type { InpaintSubmitPayload } from '@/components/AnimaInpaintModal.vue'
 import { automaticMaskBlocker, nativeAnimaRequestBlocker } from './animaRequest'
 import type { ComfyNodeReadiness } from '@/types/anima'
-import { assertWorkspaceMediaAuthority, workspaceMediaSource } from '@/platform/desktop/workspaceMediaSource'
 import { tComposablesGeneration } from '@/i18n/composablesGeneration'
 
 export type InpaintSubmissionSnapshot = {
@@ -47,7 +46,6 @@ export async function submitAnimaInpaint(snapshot: InpaintSubmissionSnapshot, co
   if (wholeImage && snapshot.payload.maskBlob) throw new Error(tComposablesGeneration('aisWholeWithMask'))
   const maskBlocker = !wholeImage && !snapshot.payload.maskBlob && automaticMaskBlocker(snapshot)
   if (maskBlocker) throw new Error(maskBlocker)
-  const source = workspaceMediaSource(snapshot.payload.imageBlob)
   flash(wholeImage ? tComposablesGeneration('aisPrepWhole') : tComposablesGeneration('aisPrepOutfit'))
   const initImage = await uploadAnimaImage(snapshot.payload.imageBlob, signal, tComposablesGeneration('aisOrigUploadFailed'))
   const maskImage = snapshot.payload.maskBlob
@@ -108,7 +106,6 @@ export async function submitAnimaInpaint(snapshot: InpaintSubmissionSnapshot, co
   if (nativeBlocker) { flash(nativeBlocker); return }
 
   signal.throwIfAborted()
-  if (source) assertWorkspaceMediaAuthority(source.authority)
   if (!context.current()) return
   // Archive the resolved studio identity, not the panel captured before an override.
   // Popular characters retain their own identity even when the binding uses a LoRA.

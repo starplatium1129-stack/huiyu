@@ -30,7 +30,7 @@ const messages = {
   clearTitle: "清空全部对话归档？",
   clearBody: "本地保存的历史归档消息将被彻底清空。建议在操作前先导出 JSON 或 Markdown 备份。",
   cleared: "对话归档已清空。",
-  unconfirmed: "归档清空尚未保存，请重试。",
+  unconfirmed: "清空未完成，请重试。",
   clearError: "无法清空归档：{value}",
 } as const
 

@@ -290,13 +290,13 @@ impl ControlService {
                 // crash or volatile media job can now be safely reconciled against inventory.
                 return self.update_row(&r.key, |r| {
                     r.status = Phase::Queued;
-                    r.reason = "重新核对上次下载；保留已有文件".into();
+                    r.reason = "正在续传上次下载，已保留现有文件".into();
                     r.operation = None;
                     r.run = None;
                     r.next_at = now() + 3_000;
                 });
             }
-            return self.block_row(&r.key, "操作回执无法确认，未自动重发；请检查资源后重试");
+            return self.block_row(&r.key, "上次安装中断，请检查资源后重试");
         };
         {
             let mut i = self.first_run.inner.lock().unwrap();
@@ -360,7 +360,7 @@ impl ControlService {
                 });
                 self.fail_row(&r.key, &ApiError::new(502, code, msg))
             }
-            _ => self.block_row(&r.key, "未知的操作状态；未自动重发"),
+            _ => self.block_row(&r.key, "操作状态异常，请重试"),
         }
     }
 }

@@ -13,7 +13,7 @@
           <span v-if="summaryState.updatedAt" class="story-summary-time">{{ chatRoomMemoryText('updated', { value: new Date(summaryState.updatedAt).toLocaleString(uiLocale) }) }}</span>
         </div>
         <p class="story-summary-desc">{{ chatRoomMemoryText('recapHelp') }}</p>
-        <ToggleSwitch :model-value="summaryState.autoEnabled" :disabled="!!summaryWrite" :label="chatRoomMemoryText('auto')" @update:model-value="toggleAutoSummary">{{ chatRoomMemoryText('autoHelp') }}</ToggleSwitch>
+        <ToggleSwitch :model-value="summaryState.autoEnabled" :disabled="summaryBusy" :label="chatRoomMemoryText('auto')" @update:model-value="toggleAutoSummary">{{ chatRoomMemoryText('autoHelp') }}</ToggleSwitch>
         <label class="sr-only" for="story-summary-editor">{{ chatRoomMemoryText('editRecap') }}</label>
         <textarea
           id="story-summary-editor"
@@ -35,7 +35,6 @@
           </button>
           <button type="button" class="btn btn-ghost btn-sm" :disabled="summaryBusy" @click="submitSummary('manual', { text: summaryDraft })">{{ chatRoomMemoryText('saveRecap') }}</button>
           <button v-if="summaryDraft.trim() || summaryState.text" type="button" class="btn btn-quiet btn-sm" :disabled="summaryBusy" @click="submitSummary('clear', null)">{{ chatRoomMemoryText('clear') }}</button>
-          <button v-if="summaryWrite && !confirming" type="button" class="btn btn-ghost btn-sm" @click="confirmSummary">{{ chatRoomMemoryText('reconfirm') }}</button>
         </div>
         <p v-if="summaryMessage || rawSummaryError || autoSummaryError" class="story-summary-status" role="status">{{ (summaryMessage && chatRoomMemoryText(summaryMessage)) || rawSummaryError || chatRoomMemoryText('lastError', { autoSummaryError: autoSummaryError ?? '' }) }}</p>
       </section>
@@ -66,7 +65,7 @@
 import { uiLocale } from '@/i18n/runtime'
 import { chatRoomMemoryText, type ChatRoomMemoryMessageKey } from '@/i18n/chatRoomMemory'
 
-import { computed, nextTick, onScopeDispose, reactive, ref, shallowRef, watch } from 'vue'
+import { computed, onScopeDispose, reactive, ref, watch } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import { storySummaryBatch } from '@/utils/chatStorySummaryBatch'
@@ -125,9 +124,8 @@ const successMessage = {
   toggle: 'savedToggle',
 } as const
 type SummaryAction = keyof typeof successMessage
-const summaryWrite = shallowRef<{ kind: SummaryAction; revision: number; write: ReturnType<typeof queueStorySummary> }>()
-const confirming = ref(false)
-const summaryBusy = computed(() => summaryGenerating.value || !!summaryWrite.value)
+const summarySaving = ref(false)
+const summaryBusy = computed(() => summaryGenerating.value || summarySaving.value)
 let summaryAbort: AbortController | null = null
 let summaryDraftRevision = 0
 
@@ -139,15 +137,14 @@ const canGenerateSummary = computed(() => Boolean(
 
 watch(summaryDraft, () => {
   summaryDraftRevision++
-  if (!summaryWrite.value) { summaryMessage.value = ''; rawSummaryError.value = '' }
+  if (!summarySaving.value) { summaryMessage.value = ''; rawSummaryError.value = '' }
 }, { flush: 'sync' })
 watch([() => props.characterId, branch], ([charId, activeBranch]) => {
   summaryDraftRevision++
   summaryAbort?.abort()
   summaryAbort = null
   summaryGenerating.value = false
-  summaryWrite.value = undefined
-  confirming.value = false
+  summarySaving.value = false
   const next = charId ? getStorySummary(charId, activeBranch) : {
     text: '', summarizedThroughMid: '', autoEnabled: true, updatedAt: 0,
   }
@@ -157,9 +154,7 @@ watch([() => props.characterId, branch], ([charId, activeBranch]) => {
 }, { flush: 'sync' })
 
 const unsubscribeSummary = subscribeStorySummary(() => {
-  // The outbox publishes the tentative value and its rollback before confirmation.
-  // Neither may replace the editor's in-flight text, even if it equals the tentative value.
-  if (!props.characterId || summaryWrite.value) return
+  if (!props.characterId || summarySaving.value) return
   const previous = summaryState.value, next = getStorySummary(props.characterId, branch.value)
   if (next.text === previous.text && next.autoEnabled === previous.autoEnabled
     && next.summarizedThroughMid === previous.summarizedThroughMid && next.updatedAt === previous.updatedAt) return
@@ -174,64 +169,31 @@ function toggleAutoSummary(enabled: boolean) {
   summaryAbort?.abort()
   summaryAbort = null
   summaryGenerating.value = false
-  submitSummary('toggle', { autoEnabled: enabled })
+  void submitSummary('toggle', { autoEnabled: enabled })
 }
 
-function submitSummary(kind: SummaryAction, patch: Parameters<typeof queueStorySummary>[2]) {
+async function submitSummary(kind: SummaryAction, patch: Parameters<typeof queueStorySummary>[2]) {
   if (!props.characterId || disposed || summaryBusy.value) return
-  try {
-    const write = queueStorySummary(props.characterId, branch.value, patch)
-    summaryWrite.value = { kind, revision: summaryDraftRevision, write }
-    void confirmSummary()
-  } catch {
-    summaryMessage.value = 'notSaved'
-  }
-}
-
-// A reconnect or the global recovery button may settle the same write while this panel is idle.
-watch([summaryWrite, confirming], ([pending, active], _, cleanup) => {
-  if (!pending || active) return
-  cleanup(pending.write.receipt.onSettled(() => {
-    if (summaryWrite.value === pending) void confirmSummary()
-  }))
-})
-
-async function confirmSummary() {
-  const pending = summaryWrite.value
-  if (!pending || confirming.value || disposed || !props.characterId) return
-  const { kind, write, revision } = pending
-  const current = () => !disposed && summaryWrite.value === pending
-  confirming.value = true
+  const targetCharId = props.characterId, targetBranch = branch.value
+  const revision = summaryDraftRevision
+  summarySaving.value = true
   summaryMessage.value = 'savingStatus'
+  rawSummaryError.value = ''
   try {
+    const write = queueStorySummary(targetCharId, targetBranch, patch)
     await write.receipt.confirm()
-    if (!current()) return
-    const next = getStorySummary(props.characterId, branch.value)
-    const cleanDraft = summaryDraft.value === summaryState.value.text
+    if (disposed || props.characterId !== targetCharId || branch.value !== targetBranch) return
+    const next = getStorySummary(targetCharId, targetBranch)
     summaryState.value = next
-    summaryWrite.value = undefined
-    const matches = kind === 'toggle' ? next.autoEnabled === write.entry.autoEnabled
-      : next.text === write.entry.text && next.summarizedThroughMid === write.entry.summarizedThroughMid
-    if (!matches) {
-      summaryMessage.value = 'recapConflict'
-      return
-    }
-    if ((kind !== 'toggle' || cleanDraft) && revision === summaryDraftRevision) summaryDraft.value = next.text
-    summaryMessage.value = summaryDraft.value === next.text ? successMessage[kind]
-      : kind === 'toggle' ? 'toggleNotText'
-        : kind === 'clear' ? 'clearedNotText' : 'recapNewEdits'
+    if (kind !== 'toggle' && revision === summaryDraftRevision) summaryDraft.value = next.text
+    summaryMessage.value = successMessage[kind]
   } catch {
-    if (!current()) return
-    if (write.receipt.retired) {
-      summaryState.value = getStorySummary(props.characterId, branch.value)
-      summaryWrite.value = undefined
-      summaryMessage.value = 'notSavedLocal'
-    } else {
-      // Unknown delivery: retry this receipt, never enqueue a second write or run the model again.
-      summaryMessage.value = 'unconfirmed'
+    if (!disposed && props.characterId === targetCharId && branch.value === targetBranch) {
+      summaryState.value = getStorySummary(targetCharId, targetBranch)
+      summaryMessage.value = 'notSaved'
     }
   } finally {
-    if (!disposed && (!summaryWrite.value || current())) confirming.value = false
+    if (!disposed) summarySaving.value = false
   }
 }
 
@@ -268,14 +230,9 @@ async function generateSummaryNow() {
       signal: controller.signal,
     })
     if (!isCurrent()) return
-    const latest = getStorySummary(targetCharId, targetBranch)
-    if (latest.text !== saved.text || latest.summarizedThroughMid !== saved.summarizedThroughMid) {
-      summaryMessage.value = 'newerRecap'
-      return
-    }
     summaryGenerating.value = false
     summaryDraft.value = generated
-    submitSummary('generated', { text: generated, summarizedThroughMid: batch.throughMid, coverageVerified: true })
+    await submitSummary('generated', { text: generated, summarizedThroughMid: batch.throughMid, coverageVerified: true })
   } catch (error) {
     if (isCurrent()) {
       if (error instanceof Error) rawSummaryError.value = error.message
@@ -342,14 +299,8 @@ async function save(id: string) {
   row.textDirty = true; row.topicDirty = true
   try {
     const saved = await props.saveMemory(id, text, topic)
-    await nextTick()
     if (!ownsRow(id, row)) return
     if (!saved) { row.message = 'saveUnconfirmed'; return }
-    const incoming = props.items.find(item => item.id === id)
-    if (!incoming || incoming.text !== text || (incoming.topic || '') !== topic) {
-      row.message = 'memoryConflict'
-      return
-    }
     if (row.text === text) row.textDirty = false
     if (row.topic === topic) row.topicDirty = false
     row.message = row.textDirty || row.topicDirty ? 'memoryNewEdits' : 'savedMemory'
@@ -379,8 +330,7 @@ async function requestDelete(id: string) {
     if (!confirmed || controller.signal.aborted || !ownsRow(id, row) || row.saving) return
     row.message = ''
     const deleted = await props.deleteMemory(id)
-    await nextTick()
-    if (ownsRow(id, row)) row.message = deleted ? 'deleteConflict' : 'deleteUnconfirmed'
+    if (!deleted && ownsRow(id, row)) row.message = 'deleteUnconfirmed'
   } catch {
     if (ownsRow(id, row)) row.message = 'deleteUnconfirmed'
   } finally {

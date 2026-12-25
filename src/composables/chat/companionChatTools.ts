@@ -85,7 +85,7 @@ export async function retainCompanionImageMessage(written: ChatHistoryWrite | un
     if (reset !== chatResetRevision() || connection !== runtimeResourceIdentity()
       || slot && readRequestDraft(runtimeTaskDraftSlot(slot))?.key !== key) {
       // i18n-ignore: internal AbortError reason
-    throw new DOMException('聊天或原图片请求已变化，未清除请求', 'AbortError')
+    throw new DOMException('聊天上下文已变化', 'AbortError')
     }
   }
   try { await written.receipt.confirm() }

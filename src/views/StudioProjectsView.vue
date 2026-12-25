@@ -190,12 +190,7 @@ async function load() {
       return
     }
     if (!entries.some((p) => p.id === id)) throw new Error(projectsPageText('notFound'))
-    let value = await captured.getProject(id)
-    if (captured.selectBrowserClip && value.shots.some(shot => shot.currentClipVersionId === undefined)) {
-      const { recoverStoredStudioClips } = await import('@/platform/web/legacyStudioClips')
-      if (disposed || sequence !== loadSerial) return
-      if (await recoverStoredStudioClips(captured, id, captured.assertCurrent)) value = await captured.getProject(id)
-    }
+    const value = await captured.getProject(id)
     if (disposed || sequence !== loadSerial) return
     captured.assertCurrent()
     apply(value)

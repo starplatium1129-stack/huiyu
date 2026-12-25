@@ -4,6 +4,7 @@ import { onMounted, ref } from 'vue'
 import ToggleSwitch from '@/components/visual/ToggleSwitch.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useDesktopDiagnostics } from '@/composables/useDesktopDiagnostics'
+import { openReleaseNotes } from '@/composables/useReleaseNotes'
 import { getDesktopRecovery } from '@/platform/desktop/hostApi'
 import { getDesktopUpdater } from '@/platform/desktop/updater'
 
@@ -50,6 +51,9 @@ async function save(part: 'isolation' | 'clipboard', value: boolean) {
 }
 
 function checkUpdates() { window.dispatchEvent(new Event('aics:check-desktop-updates')) }
+function openWhatsNew() {
+  openReleaseNotes({ version: version.value || undefined })
+}
 </script>
 
 <template>
@@ -72,10 +76,11 @@ function checkUpdates() { window.dispatchEvent(new Event('aics:check-desktop-upd
     <p v-if="feedbackKey" class="desktop-recovery-note" role="status">{{ t(feedbackKey) }}</p>
     <div class="desktop-recovery-actions">
       <button class="btn btn-ghost btn-sm" type="button" @click="checkUpdates"><ArchiveIcon name="refresh" />{{ t('checkForUpdates') }}</button>
+      <button class="btn btn-ghost btn-sm" type="button" @click="openWhatsNew"><ArchiveIcon name="spark" />{{ t('viewReleaseNotes') }}</button>
       <button class="btn btn-ghost btn-sm" type="button" :disabled="exporting" @click="exportDiagnostics">
         {{ exporting ? t('exportingDiagnostics') : t('exportDiagnostics') }}
       </button>
-      <span v-if="version" class="desktop-recovery-version">v{{ version }}</span>
+      <button v-if="version" type="button" class="desktop-recovery-version" @click="openWhatsNew">v{{ version }}</button>
     </div>
   </div>
 </template>
@@ -94,10 +99,10 @@ function checkUpdates() { window.dispatchEvent(new Event('aics:check-desktop-upd
   gap: var(--s-3);
 }
 .desktop-recovery-toggle {
-  padding: var(--s-3) var(--s-4);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--r-md);
-  background: var(--bg-elevated);
+  padding: var(--s-2) 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .desktop-recovery-label { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--s-2); }
 .desktop-recovery-badge {
@@ -120,6 +125,16 @@ function checkUpdates() { window.dispatchEvent(new Event('aics:check-desktop-upd
   font-family: var(--font-mono);
   font-size: var(--fs-label-xs);
   font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color var(--motion-hover) var(--ease-out), color var(--motion-hover) var(--ease-out);
+}
+.desktop-recovery-version:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+.desktop-recovery-version:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-shadow);
 }
 @container (max-width: 560px) {
   .desktop-recovery-toggles { grid-template-columns: minmax(0, 1fr); }

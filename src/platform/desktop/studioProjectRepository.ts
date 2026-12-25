@@ -8,7 +8,7 @@ import { normalizeStudioMedia } from '../../application/studio/studioMedia'
 import { workspaceRequest, WorkspaceRequestError } from '../../api/workspace'
 import { imageBlobDigest } from '../../utils/imageMedia'
 import { createArtworkCommandWriter } from './artworkCommands'
-import { workspaceMediaAuthority, workspaceMediaSource } from './workspaceMediaSource'
+import { workspaceMediaAuthority } from './workspaceMediaSource'
 import { trackMaintenanceWrite } from '../maintenanceParticipants'
 
 export function createDesktopStudioRepository(artwork: ArtworkRepository, check: () => void): StudioProjectRepository {
@@ -49,10 +49,8 @@ export function createDesktopStudioRepository(artwork: ArtworkRepository, check:
       check()
       let alias = input.mediaAlias, sha256: string | undefined, uploaded = false
       if (input.blob) {
-        const media = workspaceMediaSource(input.blob)
         const blob = await normalizeStudioMedia(input.blob, data.kind)
         sha256 = (await imageBlobDigest(blob, check)).sha256
-        if (!alias && media?.sha256 === sha256) alias = media.alias
         if (!alias) {
           alias = await artwork.putImage(blob)
           uploaded = true

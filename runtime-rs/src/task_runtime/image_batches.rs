@@ -231,7 +231,7 @@ impl TaskRuntime {
                             .iter()
                             .find(|output| output.index == 0 && output.mime.starts_with("image/"))
                             .ok_or(error)?;
-                        json!({"taskId":task.task_id,"submitted":true,"status":"succeeded","imageId":output.alias,"message":"图片可用，作品册保存未确认"})
+                        json!({"taskId":task.task_id,"submitted":true,"status":"succeeded","imageId":output.alias,"message":"图片已生成，但保存到作品册失败"})
                     }
                     Err(error) => return Err(error),
                 }
@@ -266,7 +266,7 @@ impl TaskRuntime {
                     return Err(ApiError::new(
                         409,
                         "BATCH_TASK_UNRESOLVED",
-                        "原任务状态待核对；已暂停批次，请先在任务中心处理原任务。",
+                        "原任务状态异常，已暂停批次，请在任务中心查看。",
                     ));
                 }
                 self.reconcile_inner(

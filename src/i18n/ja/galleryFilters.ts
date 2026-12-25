@@ -20,7 +20,7 @@ export default {
   presetExample: "例：Animaのお気に入り縦画像",
   saving: "保存中…",
   save: "現在の条件を保存",
-  unreadable: "{skipped}件の組み合わせを読み込めません。元の記録は保持されています。",
+  unreadable: "{skipped}件の組み合わせを読み込めませんでした。",
   engine: "エンジン",
   allEngines: "すべてのエンジン",
   model: "モデル／チェックポイント",

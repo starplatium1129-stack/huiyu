@@ -2,8 +2,9 @@ import { galleryText as g } from '@/i18n/gallery'
 import { computed, nextTick, onDeactivated, onScopeDispose, ref, shallowRef, watch, type Ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { GalleryCatalog } from '@/application/artwork/galleryQuery'
-import { normalizeSmartAlbumRule, parseSmartAlbumRule, SmartAlbumConflictError, type SmartAlbumDraft, type SmartAlbumFields, type SmartAlbumRule } from '@/application/artwork/smartAlbums'
+import { normalizeSmartAlbumRule, parseSmartAlbumRule, SmartAlbumConflictError, type SmartAlbumDraft, type SmartAlbumRule } from '@/application/artwork/smartAlbums'
 import { artworkTimestamp } from '@/application/artwork/artworkRepository'
+import { artworkRepository } from '@/storage/artworkRepository'
 import type { ArtworkRecord } from '@/types/artwork'
 import { confirmAction } from '@/composables/useConfirm'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
@@ -11,11 +12,8 @@ import { storageWriteMessage } from '@/utils/storageKeys'
 import { useAlbumNavigation } from './useAlbumNavigation'
 import {
   artworkCharacterIds,
-  beginGalleryProjectRead,
-  captureGallerySource,
   createSmartAlbumMatcher,
   galleryProjects,
-  publishGalleryProjectChange,
   smartAlbumSummary,
   UNASSIGNED_CHARACTER_ID,
   type GalleryProject,
@@ -49,12 +47,12 @@ function useGalleryRulePreview(enabled: () => boolean, open: Ref<boolean>, rule:
     if (!enabled() || !open.value) return
     loading.value = true
     timer = setTimeout(() => {
-      const source = captureGallerySource(), current = version, abort = new AbortController(); controller = abort
-      void source.repository.readGalleryPage!({ rule: JSON.parse(JSON.stringify(rule.value)) }, null, abort.signal, 3).then(page => {
-        if (current === version && source.isCurrent()) { items.value = page.items; total.value = page.total }
+      const current = version, abort = new AbortController(); controller = abort
+      void artworkRepository.readGalleryPage!({ rule: JSON.parse(JSON.stringify(rule.value)) }, null, abort.signal, 3).then(page => {
+        if (current === version) { items.value = page.items; total.value = page.total }
       }).catch(cause => {
-        if (current === version && source.isCurrent()) error.value = cause instanceof Error ? cause.message : String(cause)
-      }).finally(() => { source.release(); if (current === version) { loading.value = false; controller = null } })
+        if (current === version) error.value = cause instanceof Error ? cause.message : String(cause)
+      }).finally(() => { if (current === version) { loading.value = false; controller = null } })
     }, 180)
   }, { immediate: true })
   onDeactivated(stop); onScopeDispose(stop)
@@ -212,19 +210,14 @@ export function useGalleryCollections(options: Options) {
   const editing = ref<GalleryProject | null>(null)
   const editorTitle = ref(''), editorRule = ref<SmartAlbumRule>(blankRule())
   let draftId = ''
-  let editorBaseline: SmartAlbumFields | null = null
-  let editorSource: ReturnType<typeof captureGallerySource> | null = null
   let disposed = false
   let viewRevision = 0
   const isCurrentView = (revision: number) => !disposed && revision === viewRevision
   function blankRule(): SmartAlbumRule {
     return { characterId: '', tags: [], tagMatch: 'all', favoriteOnly: false, search: '', projectId: '' }
   }
-  function releaseEditorSource() { editorSource?.release(); editorSource = null }
-  watch(editorOpen, open => { if (!open && !saving.value) releaseEditorSource() }, { flush: 'sync' })
   function newSmartAlbum() {
     if (saving.value) return
-    releaseEditorSource(); editorSource = captureGallerySource(); editorBaseline = null
     editing.value = null; draftId = `smart-${crypto.randomUUID()}`; error.value = ''
     editorRule.value = { characterId: options.characterFilter.value, tags: options.tagFilter.value ? [options.tagFilter.value] : [],
       tagMatch: 'all', favoriteOnly: options.favoriteOnly.value, search: options.searchQuery.value,
@@ -238,8 +231,6 @@ export function useGalleryCollections(options: Options) {
     if (saving.value) return
     const project = options.projects.value.find(value => value.id === id && value.smartRule)
     if (!project?.smartRule) return
-    releaseEditorSource(); editorSource = captureGallerySource()
-    editorBaseline = { title: project.title, rule: normalizeSmartAlbumRule(project.smartRule) }
     editing.value = project; draftId = project.id; error.value = ''
     editorTitle.value = project.title; editorRule.value = normalizeSmartAlbumRule(project.smartRule)
     editorOpen.value = true
@@ -278,33 +269,27 @@ export function useGalleryCollections(options: Options) {
     options.resetGalleryFilters()
     await navigation.showImages()
   }
-  async function refreshProjects(source: ReturnType<typeof captureGallerySource>) {
-    if (disposed || !source.isCurrent()) return
-    const read = beginGalleryProjectRead(options.projects, source, () => !disposed)
-    try { read.publish(galleryProjects(await source.repository.readProjects())) }
-    finally { read.finish() }
+  async function refreshProjects() {
+    if (disposed) return
+    options.projects.value = galleryProjects(await artworkRepository.readProjects())
   }
   async function save() {
-    if (saving.value || !editorOpen.value || !editorSource) return
+    if (saving.value || !editorOpen.value) return
     const revision = viewRevision
-    const source = editorSource
-    if (!source.isCurrent()) {
-      error.value = tComposablesGallery('gcConnChangedKeep')
-      return
-    }
-    const ownsView = () => isCurrentView(revision) && source.isCurrent()
+    const ownsView = () => isCurrentView(revision)
     saving.value = true; error.value = ''
     try {
-      if (editing.value && !editorBaseline) throw new Error(tComposablesGallery('gcMissingBaseline'))
-      const draft: SmartAlbumDraft = { id: draftId, title: editorTitle.value, rule: normalizeSmartAlbumRule(editorRule.value),
-        ...(editing.value ? { mode: 'edit', baseline: editorBaseline! } : { mode: 'create' }) }
-      const saved = await source.repository.saveSmartAlbum(draft)
-      // Publish the authoritative current state, including a no-write equal-state retry.
+      const draft: SmartAlbumDraft = {
+        id: draftId,
+        title: editorTitle.value,
+        rule: normalizeSmartAlbumRule(editorRule.value),
+        mode: editing.value ? 'edit' : 'create',
+      }
+      const saved = await artworkRepository.saveSmartAlbum(draft)
       const project = galleryProjects([saved])[0]
       if (!project) throw new Error(tComposablesGallery('gcSaveRespInvalid'))
-      if (disposed || !source.isCurrent()) return
-      publishGalleryProjectChange(options.projects, source, project.id, project)
-      // Persistence survives KeepAlive deactivation; old UI work must not navigate a newer visit.
+      if (disposed) return
+      options.projects.value = [...options.projects.value.filter(value => value.id !== project.id), project]
       if (!ownsView()) return
       editorOpen.value = false
       albumSection.value = 'albums'
@@ -312,32 +297,27 @@ export function useGalleryCollections(options: Options) {
       if (!ownsView()) return
       options.showToast(tComposablesGallery('gcSmartSynced'), 'success')
     } catch (cause) {
-      if (isCurrentView(revision) && editorSource === source) error.value = !source.isCurrent()
-        ? tComposablesGallery('gcConnChangedKeep')
-        : cause instanceof SmartAlbumConflictError ? cause.message : storageWriteMessage(cause, tComposablesGallery('gcSmartLabel'))
-      // Only the list advances: keep this editor's input and opening baseline intact.
-      if (cause instanceof SmartAlbumConflictError) await refreshProjects(source).catch(() => {})
-    } finally { saving.value = false; if (!editorOpen.value || disposed) releaseEditorSource() }
+      if (isCurrentView(revision)) {
+        error.value = cause instanceof SmartAlbumConflictError
+          ? cause.message
+          : storageWriteMessage(cause, tComposablesGallery('gcSmartLabel'))
+      }
+      if (cause instanceof SmartAlbumConflictError) await refreshProjects().catch(() => {})
+    } finally { saving.value = false }
   }
   async function removeSmartAlbum(id: string) {
     const project = options.projects.value.find(value => value.id === id && value.smartRule)
     if (!project?.smartRule || saving.value) return
-    const removal = { id, baseline: { title: project.title, rule: normalizeSmartAlbumRule(project.smartRule) } }
     const revision = viewRevision
-    const source = captureGallerySource()
-    const ownsView = () => isCurrentView(revision) && source.isCurrent()
+    const ownsView = () => isCurrentView(revision)
     let admitted = false
     try {
       const confirmed = await confirmAction({ title: tComposablesGallery('gcRemoveTitle'), message: tComposablesGallery('gcRemoveMsg', { title: project.title }), confirmLabel: tComposablesGallery('gcRemoveConfirm'), danger: false })
       if (!confirmed || !ownsView() || saving.value) return
-      if (options.projects.value.find(value => value.id === id) !== project) {
-        options.showToast(tComposablesGallery('gcAlbumChangedRemove'), 'warning')
-        return
-      }
       admitted = true; saving.value = true
-      const result = await source.repository.deleteSmartAlbum(removal)
-      if (disposed || !source.isCurrent()) return
-      publishGalleryProjectChange(options.projects, source, id, null)
+      const result = await artworkRepository.deleteSmartAlbum({ id })
+      if (disposed) return
+      options.projects.value = options.projects.value.filter(value => value.id !== id)
       if (!ownsView()) return
       if (options.projectFilter.value === id) options.resetGalleryFilters()
       options.showToast(result.deleted ? tComposablesGallery('gcRemoved') : tComposablesGallery('gcAlreadyGone'), 'success')
@@ -345,14 +325,14 @@ export function useGalleryCollections(options: Options) {
       if (ownsView()) navigation.albumRoot.value?.focus({ preventScroll: true })
     } catch (cause) {
       if (ownsView()) options.showToast(cause instanceof SmartAlbumConflictError ? cause.message : storageWriteMessage(cause, tComposablesGallery('gcSmartLabel')), 'error')
-      if (admitted) await refreshProjects(source).catch(() => {})
-    } finally { source.release(); if (admitted) saving.value = false }
+      if (admitted) await refreshProjects().catch(() => {})
+    } finally { if (admitted) saving.value = false }
   }
   const releaseMaintenance = registerMaintenanceParticipant(() => {
     if (saving.value || editorOpen.value) throw new Error('OPEN_GALLERY_ALBUM_EDITOR')
   })
   onDeactivated(() => { viewRevision++; editorOpen.value = false })
-  onScopeDispose(() => { disposed = true; releaseEditorSource(); releaseMaintenance() })
+  onScopeDispose(() => { disposed = true; releaseMaintenance() })
   return { ...navigation, selection, albums, characterAlbums, albumSection, visibleAlbumIds, collectionTitle: displayCollectionTitle, manualProjects, characterOptions,
     currentSmartRule, previewCount, previewLoading, previewError, editorOpen, editorTitle, editorRule, editing, saving, error, previewItems, previewCovers, syncPreviews,
     newSmartAlbum, editSmartAlbum, removeSmartAlbum, save, openCollection, showOverview, showAllWorks }

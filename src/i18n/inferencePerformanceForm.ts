@@ -13,7 +13,7 @@ const messages = {
   pythonTiers: "Python 版 Anima 加速档位",
   animaAcceleration: "Anima 加速",
   animaTiers: "Anima 加速档位",
-  scope: "这些 PyTorch 档位用于 Python 版 Anima。零 Python 模型用 sd.cpp 原生运行，支持 CUDA SageAttention、MOSS Spectrum 与 Anima EasyCache。",
+  scope: "仅作用于扩展版 Anima（PyTorch）；本地原生模型（sd.cpp）自动启用对应硬件加速。",
   legacy: "当前沿用旧档位：",
   switchAuto: "切到自动优选",
   auto: "自动",

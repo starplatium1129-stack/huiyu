@@ -1,12 +1,5 @@
 import { galleryBackupsText as t } from '@/i18n/galleryBackups'
-import type { DesktopWorkspaceSession } from '../../types/desktop-bootstrap'
-import { assertMigrationArtworkSourcesReady, bindMigrationCandidate, markMigrationActivation, migrationRecoveryPending, watchMigrationRecovery, reconcileMigrationAuthority, recoverMigrationAuthority } from '../platform/web/migrationBarrier'
-import { prepareDesktopWorkspace, activateDesktopWorkspace, enableDesktopBundledUi } from '../platform/desktop/bootstrap'
-import { getDesktopCapabilities } from '../platform/desktop/capabilities'
-import { useTaskCenter } from './useTaskCenter'
-import { flushProfileWrites } from '../platform/web/profileStorage'
-import { registerMaintenanceParticipant } from '../platform/maintenanceParticipants'
-import { onScopeDispose, ref, type Ref, computed } from 'vue'
+import { onScopeDispose, ref, type Ref } from 'vue'
 import { workspaceRequest } from '@/api/workspace'
 import type { BackupExportProgress } from '@/utils/backupExport'
 import { buildArtworkFileName } from '@/utils/artworkDownload'
@@ -14,136 +7,9 @@ import { artworkRepository } from '@/storage/artworkRepository'
 import { imgCount, imgPage } from '@/platform/web/imageStore'
 import { readWebBackupImage } from '../platform/web/profileBackupSource'
 import { exportArtworkImages, workspaceBackupActive } from '../platform/desktop/backupActions'
-import { onDesktopRuntime, getDesktopRuntime, refreshDesktopRuntime } from '../platform/desktop/runtime'
+import { onDesktopRuntime } from '../platform/desktop/runtime'
 import { imageMediaSession } from '../platform/imageMediaSession'
 import { hostApi } from '@/platform/desktop/hostApi'
-
-export function useWorkspaceMigration(onMessage: (message: string) => void) {
-  const busy = ref(false), available = ref(false), progress = ref('')
-  let migratingSource = false
-  onScopeDispose(registerMaintenanceParticipant(reason => { if (busy.value && !(reason === 'migration' && migratingSource)) throw new Error('MIGRATION_BUSY') }))
-  const recoveryPending = ref(migrationRecoveryPending())
-  onScopeDispose(watchMigrationRecovery(() => { recoveryPending.value = migrationRecoveryPending() }))
-  const bundledAvailable = ref(false), bundledVerified = ref(false)
-  const tasks = useTaskCenter()
-  let controller: AbortController | null = null
-  let disposed = false
-  const activating = ref(false)
-  const canCancel = computed(() => busy.value && !activating.value && controller !== null)
-  const unsubscribe = onDesktopRuntime(state => {
-    available.value = state.connection === 'ready' && state.bootstrap?.windowRole === 'atelier'
-      && !state.bootstrap.runtime?.workspace?.domains.includes('artwork')
-    const workspace = state.bootstrap?.runtime?.workspace
-    bundledAvailable.value = state.connection === 'ready' && state.bootstrap?.windowRole === 'atelier' && Boolean(workspace)
-      && !workspace!.bundledUi && ['artwork', 'settings', 'chat', 'draft'].every(domain => workspace!.domains.includes(domain as 'artwork' | 'settings' | 'chat' | 'draft'))
-    bundledVerified.value = state.bootstrap?.bundledUiAvailable === true
-  })
-  onScopeDispose(() => { disposed = true; unsubscribe(); controller?.abort() })
-  async function migrate(resume = false) {
-    if (disposed || busy.value) return
-    if (recoveryPending.value) { onMessage(t('verifyFirst')); return }
-    const initial = getDesktopRuntime()
-    const bootstrap = initial.bootstrap
-    if (!bootstrap || initial.connection !== 'ready' || bootstrap.windowRole !== 'atelier' || tasks.activeCount.value) { onMessage(t('waitForJobs')); return }
-    try { assertMigrationArtworkSourcesReady() }
-    catch (error) { onMessage(error instanceof Error ? error.message : t('pendingBatch')); return }
-    const choose = (window as Window & { showDirectoryPicker?: (options: { mode: string; id: string }) => Promise<FileSystemDirectoryHandle> }).showDirectoryPicker
-    if (!choose) { onMessage(t('pickerUnavailable')); return }
-    const request = new AbortController()
-    controller = request; busy.value = true
-    const sourceIdentity = (value: NonNullable<typeof bootstrap>) => [value.windowId, value.sourceProfileId, value.sourceOrigin, value.runtime?.origin, value.runtime?.runtimeEpoch]
-    const identity = JSON.stringify(sourceIdentity(bootstrap))
-    const targetIdentity = () => { const target = getDesktopRuntime().bootstrap?.runtime?.workspace; return JSON.stringify([target?.workspaceId, target?.generation]) }
-    const initialTarget = targetIdentity()
-    function assertCurrent() {
-      request.signal.throwIfAborted()
-      const current = getDesktopRuntime()
-      if (disposed || controller !== request || current.connection !== 'ready' || !current.bootstrap
-        || current.bootstrap.windowRole !== 'atelier' || current.bootstrap.runtime?.workspace?.domains.includes('artwork') || JSON.stringify(sourceIdentity(current.bootstrap)) !== identity) throw new Error(t('migrationSourceChanged'))
-      if (tasks.activeCount.value) throw new Error(t('waitForJobs'))
-    }
-    try {
-      let directory: FileSystemDirectoryHandle
-      try { directory = await choose.call(window, { mode: resume ? 'read' : 'readwrite', id: 'huiyu-migration-backup' }) } catch { return }
-      assertCurrent()
-      // Backup/export/import code is needed only after an explicit migration.
-      const { migrateProfileToCandidate } = await import('../platform/web/migrationCoordinator')
-      assertCurrent()
-      if (targetIdentity() !== initialTarget) throw new Error(t('reselectDestination'))
-      progress.value = t('inventorySource')
-      let candidate: DesktopWorkspaceSession | null | undefined
-      const bridge = getDesktopCapabilities()
-      migratingSource = true
-      const result = await migrateProfileToCandidate({ sourceProfileId: bootstrap.sourceProfileId, expectedOrigin: bootstrap.sourceOrigin,
-        backupDirectory: directory, signal: request.signal,
-        prepareCandidate: async selection => {
-          assertCurrent()
-          const prepared = await prepareDesktopWorkspace(selection)
-          assertCurrent()
-          // An older coalesced handshake may still refer to the previous candidate.
-          await refreshDesktopRuntime(true)
-          assertCurrent()
-          candidate = getDesktopRuntime().bootstrap?.runtime?.workspace
-          const expected = prepared.runtime?.workspace
-          if (prepared.connection !== 'ready' || !expected || !candidate
-            || candidate.workspaceId !== expected.workspaceId || candidate.runtimeEpoch !== expected.runtimeEpoch || candidate.generation !== expected.generation
-            || (selection.mode === 'resume' && selection.workspaceId && candidate.workspaceId !== selection.workspaceId)) throw new Error(t('targetUnknown'))
-          return { workspaceId: candidate.workspaceId, ...bindMigrationCandidate(getDesktopRuntime, workspaceRequest) }
-        },
-        resume,
-        migrateCredential: async (reference, secret) => {
-          if (!bridge?.writeChatCredential || !bridge.readChatCredential) return false
-          await bridge.writeChatCredential(reference, secret)
-          return await bridge.readChatCredential(reference) === secret
-        },
-        onProgress: (phase, completed, total) => { if (!disposed && !request.signal.aborted) progress.value = phase === 'verify' ? t('verifyOriginals') : t('migrationProgress', { completed, total }) },
-        activate: async status => {
-          assertCurrent()
-          const current = getDesktopRuntime().bootstrap?.runtime?.workspace
-          if (!candidate || current?.workspaceId !== candidate.workspaceId || current.generation !== candidate.generation) throw new Error(t('recheckTarget'))
-          // Once native activation starts, retain the source barrier until its acknowledgment.
-          activating.value = true; progress.value = t('switching')
-          // Persist intent before invoke; a lost acknowledgment must not thaw old writers.
-          markMigrationActivation({ migrationId: status.migrationId, workspaceId: candidate.workspaceId, generation: candidate.generation,
-            sourceProfileId: bootstrap.sourceProfileId, sourceOrigin: bootstrap.sourceOrigin, domains: status.domains })
-          let activationError: unknown
-          try { await activateDesktopWorkspace(status.migrationId, false) } catch (error) { activationError = error }
-          try { await reconcileMigrationAuthority() } catch (error) {
-            const detail = error instanceof Error ? error.message : t('activationUnknownResult')
-            throw new Error(activationError instanceof Error ? t('localConfirmation', { detail, reason: activationError.message }) : detail, { cause: error })
-          }
-        },
-      })
-      if (!disposed) {
-        onMessage(t('migrationDone', { name: result.backupName }))
-        available.value = false
-      }
-    } catch (error) { if (!disposed) onMessage(request.signal.aborted && !activating.value ? t('cancelledMigration') : error instanceof Error ? error.message : t('incompleteMigration')) }
-    finally { migratingSource = false; if (controller === request) { busy.value = false; controller = null; activating.value = false; progress.value = '' } }
-  }
-  async function reconcile() {
-    if (disposed || busy.value) return
-    busy.value = true
-    try {
-      await recoverMigrationAuthority()
-      if (!disposed) onMessage(t('activationVerified'))
-    } catch (error) { if (!disposed) onMessage(error instanceof Error ? error.message : t('contactMaintainer')) }
-    finally { busy.value = false; recoveryPending.value = migrationRecoveryPending() }
-  }
-  async function enableBundled() {
-    if (busy.value || recoveryPending.value || !bundledVerified.value) return
-    if (tasks.activeCount.value) { onMessage(t('waitBeforeSwitch')); return }
-    busy.value = true
-    try {
-      await flushProfileWrites()
-      await enableDesktopBundledUi()
-      await refreshDesktopRuntime()
-      onMessage(t('standaloneReady'))
-    } catch (error) { onMessage(error instanceof Error ? error.message : t('startupUnchanged')) }
-    finally { busy.value = false }
-  }
-  return { available, bundledAvailable, bundledVerified, busy, canCancel, recoveryPending, reconcile, progress, migrate, enableBundled, cancel: () => { if (!activating.value) controller?.abort() } }
-}
 
 /** Each backup operation retains its source until its own completion or cancellation. */
 export function captureBackupSource(controller: AbortController, desktop: boolean) {

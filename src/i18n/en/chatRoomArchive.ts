@@ -30,6 +30,6 @@ export default {
   clearTitle: "Clear the entire chat archive?",
   clearBody: "All locally archived messages will be permanently removed. Export a JSON or Markdown backup first.",
   cleared: "Chat archive cleared.",
-  unconfirmed: "Archive clearing was not saved. Try again.",
+  unconfirmed: "Could not clear archive. Try again.",
   clearError: "Cannot clear archive: {value}",
 } satisfies Readonly<Record<ChatRoomArchiveMessageKey, string>>

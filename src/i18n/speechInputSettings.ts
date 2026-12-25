@@ -6,7 +6,7 @@ const messages = {
   regionAria: '语音配置',
   localNote: '配置保存在本机',
   loadStatusAria: '配置读取状态',
-  loadError: '无法读取语音配置；原配置未被覆盖。请重试读取后再保存应用。',
+  loadError: '无法读取语音配置，请重试读取后再保存。',
   enableLabel: '启用语音输入',
   endpointLabel: '服务地址',
   modelLabel: '模型',
@@ -39,8 +39,8 @@ const messages = {
   testTimeout: '地址检测超时（10 秒），请重试。',
   testFailed: '无法连接语音服务，请检查地址和网络。',
   saveChangedMeanwhile: '提交时的设置已保存；当前修改尚未保存，请再次保存。',
-  saveReadbackFailed: '配置已保存，但无法读取应用结果；请保留当前设置并重试。',
-  saveUnconfirmed: '配置保存尚未确认，请保留当前设置并重试。',
+  saveReadbackFailed: '配置已保存，但暂时无法读取最新状态，请重试。',
+  saveUnconfirmed: '保存未完成，请重试。',
 } as const
 
 export type SpeechInputSettingsMessageKey = keyof typeof messages

@@ -7,14 +7,12 @@ import StudioDropdownMenu from '@/components/ui/StudioDropdownMenu.vue'
 import StudioDialog from '@/components/ui/StudioDialog.vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { useBackup, type BackupSummary } from '@/composables/useBackup'
-import { useWorkspaceMigration } from '@/composables/useWorkspaceTransfer'
 import { useToast } from '@/composables/useToast'
 
 
 const route = useRoute(), router = useRouter()
 const { show } = useToast()
 const backup = useBackup(message => show(message))
-const migration = useWorkspaceMigration(message => show(message))
 const backupFileEl = ref<HTMLInputElement | null>(null)
 const pendingSummary = ref<BackupSummary | null>(null)
 let backupFileVersion = 0
@@ -40,7 +38,6 @@ const activeProgressText = computed(() => {
   if (backup.imageExportProgress.value) {
     return t('exportProgress', { completed: backup.imageExportProgress.value.completed, total: backup.imageExportProgress.value.total })
   }
-  if (migration.progress.value) return migration.progress.value
   return ''
 })
 
@@ -124,18 +121,6 @@ function discard() {
 
         <DropdownMenuSeparator class="studio-dropdown-separator" />
         <DropdownMenuLabel class="studio-dropdown-label">{{ t('storageMaintenance') }}</DropdownMenuLabel>
-        <DropdownMenuItem v-if="migration.recoveryPending.value" class="studio-dropdown-item" :disabled="migration.busy.value" @select="run(() => migration.reconcile())">
-          <ArchiveIcon name="refresh" /><span>{{ t('verifyActivation') }}</span>
-        </DropdownMenuItem>
-        <DropdownMenuItem v-if="migration.available.value" class="studio-dropdown-item" :disabled="backup.busy.value || migration.busy.value" @select="run(() => migration.migrate())">
-          <ArchiveIcon name="upload" /><span>{{ t('migrateWorkspace') }}</span>
-        </DropdownMenuItem>
-        <DropdownMenuItem v-if="migration.available.value" class="studio-dropdown-item" :disabled="backup.busy.value || migration.busy.value" @select="run(() => migration.migrate(true))">
-          <ArchiveIcon name="refresh" /><span>{{ t('continueMigration') }}</span>
-        </DropdownMenuItem>
-        <DropdownMenuItem v-if="migration.bundledAvailable.value" class="studio-dropdown-item" :disabled="backup.busy.value || migration.busy.value || !migration.bundledVerified.value" @select="run(() => migration.enableBundled())">
-          <ArchiveIcon name="spark" /><span>{{ t('enableStandalone') }}</span>
-        </DropdownMenuItem>
         <DropdownMenuItem class="studio-dropdown-item" :disabled="backup.busy.value" @select="run(() => backup.healthCheck())">
           <ArchiveIcon name="health" /><span>{{ t('storageCheck') }}</span>
         </DropdownMenuItem>
@@ -193,14 +178,6 @@ function discard() {
           </button>
         </div>
         <div class="gallery-backup-group">
-          <template v-if="migration.recoveryPending.value">
-            <p class="gallery-backup-note is-warn" role="status">{{ t('activationUnknown') }}</p>
-            <button class="btn btn-ghost" type="button" :disabled="migration.busy.value" @click="migration.reconcile()">{{ t('verifyActivation') }}</button>
-          </template>
-          <button v-if="migration.available.value" class="btn btn-ghost" type="button" :disabled="backup.busy.value || migration.busy.value" @click="migration.migrate()"><ArchiveIcon name="upload" />{{ t('migrateWorkspace') }}</button>
-          <button v-if="migration.available.value" class="btn btn-ghost" type="button" :disabled="backup.busy.value || migration.busy.value" @click="migration.migrate(true)"><ArchiveIcon name="refresh" />{{ t('continueMigration') }}</button>
-          <div v-if="migration.progress.value" class="gallery-backup-note" role="status" aria-live="polite">{{ migration.progress.value }}</div>
-          <button v-if="migration.busy.value" class="btn btn-ghost" type="button" :disabled="!migration.canCancel.value" @click="migration.cancel()">{{ t('cancelMigration') }}</button>
           <button class="btn btn-ghost" type="button" :disabled="backup.busy.value" @click="backup.healthCheck()"><ArchiveIcon name="health" />{{ t('storageCheck') }}</button>
           <button class="btn btn-ghost" type="button" :disabled="backup.busy.value" @click="backup.cleanOrphanImages()"><ArchiveIcon name="broom" />{{ t('cleanUnreferenced') }}</button>
         </div>

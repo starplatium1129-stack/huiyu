@@ -16,7 +16,7 @@ export default {
   bothStudioNames: "Nene & Natsume",
   loading: "Loading popular characters…",
   loadFailed: "Could not load. Select Popular characters again to retry.",
-  noneAvailable: "No popular characters available. Your current work is preserved.",
+  noneAvailable: "No popular characters available.",
   freeCreation: "Create freely without a character.",
   traits: "Character traits",
   editOriginal: "Edit original character",

@@ -2,13 +2,124 @@ use super::{
     Error, Result, backup, codec,
     context::{Context, Options},
     fs, journal,
-    recovery_claim::Claim,
 };
 use serde_json::{Value, json};
 use std::{
     collections::HashMap,
     path::{Path, PathBuf},
 };
+
+struct RecoveryClaim {
+    ctx: Context,
+    nonce: String,
+    directory: PathBuf,
+    transaction: String,
+    lease_identity: Value,
+    finished: bool,
+}
+
+impl RecoveryClaim {
+    fn acquire(ctx: &Context, expected_journal_hash: &str) -> Result<Self> {
+        let original =
+            journal::read(ctx)?.ok_or_else(|| Error::conflict("恢复计划的 journal 已变化"))?;
+        if original.hash != expected_journal_hash {
+            return Err(Error::conflict("恢复计划的 journal 已变化"));
+        }
+        if !journal::owner_dead(&original.value) {
+            return Err(Error::new(
+                409,
+                "MAINTENANCE_BUSY",
+                "原进程或子进程仍活着，绝不抢占",
+            ));
+        }
+        let directory = ctx.lease.join("recovery");
+        if let Some(existing) = journal::recovery_owner(ctx, &original.value)? {
+            if !existing.finished && existing.process != "dead" {
+                return Err(Error::new(
+                    409,
+                    "MAINTENANCE_BUSY",
+                    "另一个恢复进程仍在运行",
+                ));
+            }
+            let _ = fs::remove(&directory.join("finished.json"));
+            let _ = fs::remove(&directory.join("owner.json"));
+            let _ = std::fs::remove_dir(&directory);
+        }
+        let nonce = uuid::Uuid::new_v4().to_string();
+        let transaction = original.value["nonce"].as_str().unwrap().to_owned();
+        let value = json!({
+            "pid": std::process::id(),
+            "nonce": nonce,
+            "transaction": transaction,
+            "createdAt": codec::timestamp(),
+        });
+        journal::publish(ctx, &directory, "owner.json", value)?;
+        let claim = Self {
+            ctx: ctx.clone(),
+            nonce,
+            directory,
+            transaction,
+            lease_identity: original.directory,
+            finished: false,
+        };
+        claim.owned()?;
+        Ok(claim)
+    }
+
+    fn owned(&self) -> Result<Value> {
+        let ctx = Context::new(&self.ctx.options)?;
+        let current = journal::read(&ctx)?.ok_or_else(|| Error::conflict("恢复锁身份变化"))?;
+        if self.finished
+            || current.value["nonce"] != self.transaction
+            || !codec::equal(&current.directory, &self.lease_identity)
+            || !journal::owner_dead(&current.value)
+        {
+            return Err(Error::conflict("恢复锁身份变化或原进程仍活着"));
+        }
+        let owner = journal::recovery_owner(&ctx, &current.value)?;
+        if owner.is_none_or(|owner| {
+            owner.value["nonce"] != self.nonce
+                || owner.value["pid"] != std::process::id()
+                || owner.finished
+        }) {
+            return Err(Error::conflict("恢复锁已变化"));
+        }
+        Ok(current.value)
+    }
+
+    fn update(&self, mut patch: Value) -> Result<()> {
+        let mut value = self.owned()?;
+        value
+            .as_object_mut()
+            .unwrap()
+            .extend(std::mem::take(patch.as_object_mut().unwrap()));
+        journal::write(&self.ctx, value)
+    }
+
+    fn finish(&mut self) -> Result<()> {
+        self.owned()?;
+        fs::write_json(
+            &self.directory.join("finished.json"),
+            &json!({"nonce": self.nonce, "transaction": self.transaction}),
+        )?;
+        self.finished = true;
+        Ok(())
+    }
+
+    fn release(&mut self) -> Result<()> {
+        let current = self.owned()?;
+        if current["phase"] != "recovered" {
+            return Err(Error::new(
+                409,
+                "MAINTENANCE_RECOVERY_REQUIRED",
+                "恢复尚未核验完成",
+            ));
+        }
+        journal::archive(&self.ctx, &self.transaction)?;
+        self.finished = true;
+        Ok(())
+    }
+}
 
 pub fn preview(options: &Options, backup_id: Option<&str>) -> Result<Value> {
     let ctx = Context::new(options)?;
@@ -75,23 +186,39 @@ pub fn preview(options: &Options, backup_id: Option<&str>) -> Result<Value> {
         conflicts.push(json!({"code":"MAINTENANCE_INVALID_JOURNAL","message":"事务缺少备份"}));
     }
     let executable = conflicts.is_empty();
-    let plan = json!({"schemaVersion":1,"kind":"maintenance-recovery-plan","root":ctx.root_identity,"runtimeRoot":ctx.options.runtime,
-        "runtimeIdentity":if fs::safe(&ctx.options.runtime,true,true)?.is_some(){fs::directory_identity(&ctx.options.runtime)?}else{Value::Null},
-        "showcaseIdentity":ctx.options.showcase.as_ref().map(|path|fs::directory_identity(path)).transpose()?,"showcaseRoot":ctx.options.showcase,
-        "transactionId":journal["nonce"],"journalSha256":state["journalSha256"],"backupId":journal["backup"]["id"],"backupSha256":journal["backup"]["sha256"],
-        "action":if terminal{"release-completed"}else if backup.is_some(){"restore"}else{"release-unstarted"},"entries":entries,"conflicts":conflicts,"executable":executable,"leaseStatus":state["status"]});
-    Ok(if executable {
-        codec::seal(plan, &ctx.key(false)?)
-    } else {
-        plan
-    })
+    Ok(json!({
+        "schemaVersion": 1,
+        "kind": "maintenance-recovery-plan",
+        "root": ctx.root_identity,
+        "runtimeRoot": ctx.options.runtime,
+        "runtimeIdentity": if fs::safe(&ctx.options.runtime, true, true)?.is_some() {
+            fs::directory_identity(&ctx.options.runtime)?
+        } else {
+            Value::Null
+        },
+        "showcaseIdentity": ctx.options.showcase.as_ref().map(|path| fs::directory_identity(path)).transpose()?,
+        "showcaseRoot": ctx.options.showcase,
+        "transactionId": journal["nonce"],
+        "journalSha256": state["journalSha256"],
+        "backupId": journal["backup"]["id"],
+        "backupSha256": journal["backup"]["sha256"],
+        "action": if terminal {
+            "release-completed"
+        } else if backup.is_some() {
+            "restore"
+        } else {
+            "release-unstarted"
+        },
+        "entries": entries,
+        "conflicts": conflicts,
+        "executable": executable,
+        "leaseStatus": state["status"],
+    }))
 }
 
-/// Explicit recovery API for a reviewed, signed plan. No HTTP route calls it
-/// until the remaining content validators and publication paths are migrated.
-pub fn apply(options: &Options, signed: Value) -> Result<Value> {
+/// Explicit recovery API for a reviewed JSON plan. No HTTP route calls it.
+pub fn apply(options: &Options, plan: Value) -> Result<Value> {
     let ctx = Context::new(options)?;
-    let plan = codec::unseal(signed, &ctx.key(false)?)?;
     if plan["schemaVersion"] != 1
         || plan["kind"] != "maintenance-recovery-plan"
         || plan["executable"] != true
@@ -109,14 +236,12 @@ pub fn apply(options: &Options, signed: Value) -> Result<Value> {
         ));
     }
     let current = preview(options, None)?;
-    if current["executable"] != true
-        || !codec::equal(&plan, &codec::unseal(current, &ctx.key(false)?)?)
-    {
+    if current["executable"] != true || !codec::equal(&plan, &current) {
         return Err(Error::conflict(
             "文件、journal 或进程状态已变化；请重新预览",
         ));
     }
-    let mut claim = Claim::acquire(
+    let mut claim = RecoveryClaim::acquire(
         &ctx,
         plan["journalSha256"]
             .as_str()

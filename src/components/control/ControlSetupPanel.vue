@@ -13,7 +13,7 @@
       </button>
     </div>
     <p v-if="!mode" class="tw:text-label-sm tw:text-secondary" role="status">{{ controlSetupPanelText('checking') }}</p>
-    <div v-if="localVisited || recoverLocal" v-show="mode === 'comfy' || mode === 'chat'" class="panel-card">
+    <div v-if="localVisited" v-show="mode === 'comfy' || mode === 'chat'" class="panel-card">
       <AvailableDrawingModels v-if="mode === 'comfy' && status.imageProvider.value === 'comfy' && !localBusy" provider="comfy" :active="active" />
       <AsyncPanel :loader="loadLocalSetup" :label="mode === 'chat' ? controlSetupPanelText('chatLocal') : controlSetupPanelText('local')" v-slot="{ component }"><component :is="component" :blocked="nativeBusy" :settings-revision="nativeRevision" :focus-mode="mode === 'chat' ? 'chat' : 'comfy'" @busy="localBusy = $event" @configured="localRevision++" /></AsyncPanel>
     </div>
@@ -35,7 +35,7 @@ import InferenceSettingsPanel from '@/components/InferenceSettingsPanel.vue'
 import AvailableDrawingModels from './AvailableDrawingModels.vue'
 import { isInferenceSetupOperation } from '@/api/inferenceSetupApi'
 import { useControlContext } from '@/composables/control/useControlContext'
-const props = defineProps<{ active: boolean; recoverLocal: boolean }>()
+const props = defineProps<{ active: boolean }>()
 const route = useRoute()
 const { status } = useControlContext()
 const loadLocalSetup = () => import('@/components/LocalSetupPanel.vue')

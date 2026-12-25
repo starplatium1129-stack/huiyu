@@ -6,6 +6,7 @@ import { historyFromResultContext } from '@/utils/resultContext'
 import { parseOutfitOverride } from '@/utils/wardrobeFilter'
 import { parseReferenceInput, readArtworkCastSnapshot } from '@/utils/promptBuilderPersistence'
 import { normalizeDirectorSources } from '@/utils/promptPrimitives'
+import { tAppArtwork } from '../../i18n/appArtwork.ts'
 
 /** Existing commit input; callers can keep their snapshots and parent identity unchanged. */
 export type GeneratedArtworkInput = Partial<HistoryEntry> & {
@@ -52,28 +53,26 @@ export type SaveGeneratedArtworkResult =
 
 export interface ArtworkSaveSnapshot { entry: GeneratedArtworkInput; defaults: LegacyArtworkDefaults }
 export interface ArtworkCommitIdentity { operationId: string; entry: HistoryEntry }
+
 /** Draft boundaries retain only the existing structured append identity. */
 export function isArtworkCommitIdentity(value: unknown): value is ArtworkCommitIdentity {
   if (!value || typeof value !== 'object') return false
   const pending = value as Partial<ArtworkCommitIdentity>, entry = pending.entry as (HistoryEntry & Record<string, unknown>) | undefined
-  return Boolean(entry && typeof entry === 'object' && (typeof entry.id === 'string' || typeof entry.id === 'number' && Number.isFinite(entry.id))
+  return Boolean(entry && typeof entry === 'object' && (typeof entry.id === 'string' || (typeof entry.id === 'number' && Number.isFinite(entry.id)))
     && typeof entry.image_id === 'string' && entry.image_id && typeof entry.prompt === 'string'
     && pending.operationId === `artwork:${String(entry.id)}` && !('blob' in entry) && !entry.image_data
     && (!entry.image_url || !/^(blob:|data:)/.test(entry.image_url)))
 }
-import { tAppArtwork } from '../../i18n/appArtwork.ts'
 
 export class ArtworkSaveSupersededError extends Error {
   constructor(readonly releaseImage: boolean) { super(tAppArtwork('saveSuperseded')); this.name = 'AbortError' }
 }
-const snapshots = new WeakMap<GeneratedArtworkInput, ArtworkSaveSnapshot>()
 
 /** Capture before loading the persistence implementation or awaiting any storage lease. */
 export function prepareGeneratedArtwork(input: GeneratedArtworkInput, resolveDefaults: (entry: GeneratedArtworkInput) => LegacyArtworkDefaults): ArtworkSaveSnapshot {
-  const previous = snapshots.get(input)
-  if (previous) return previous
   const merged = { ...input, ...historyFromResultContext(input.context) }
-  const entry: GeneratedArtworkInput = { ...merged,
+  const entry: GeneratedArtworkInput = {
+    ...merged,
     emotion: merged.emotion ? [...merged.emotion] : merged.emotion,
     manual_tags: merged.manual_tags ? [...merged.manual_tags] : merged.manual_tags,
     artistStyleIds: merged.artistStyleIds ? [...merged.artistStyleIds] : merged.artistStyleIds,
@@ -89,9 +88,13 @@ export function prepareGeneratedArtwork(input: GeneratedArtworkInput, resolveDef
     pendingCommit: merged.pendingCommit ? JSON.parse(JSON.stringify(merged.pendingCommit)) as ArtworkCommitIdentity : undefined,
   }
   const resolved = resolveDefaults(entry)
-  const defaults: LegacyArtworkDefaults = { ...resolved, subject: { ...resolved.subject }, directorSources: normalizeDirectorSources(resolved.directorSources),
-    emotion: [...resolved.emotion], manual_tags: [...resolved.manual_tags], artistStyleIds: [...resolved.artistStyleIds] }
-  const snapshot = { entry, defaults }
-  snapshots.set(input, snapshot)
-  return snapshot
+  const defaults: LegacyArtworkDefaults = {
+    ...resolved,
+    subject: { ...resolved.subject },
+    directorSources: normalizeDirectorSources(resolved.directorSources),
+    emotion: [...resolved.emotion],
+    manual_tags: [...resolved.manual_tags],
+    artistStyleIds: [...resolved.artistStyleIds],
+  }
+  return { entry, defaults }
 }

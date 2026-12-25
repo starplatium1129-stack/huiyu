@@ -26,7 +26,7 @@ export default {
   noClickInteraction: 'No click interactions configured for this model',
   motionMissing: 'This motion is unavailable for the current character. Choose one from the menu.',
 
-  connectionChanged: 'Service connection changed. Recheck model assets after reconnecting.',
+  connectionChanged: 'Service connection changed. Check model assets again after reconnecting.',
   initFailed: 'Live2D initialization failed',
   adaptFailed: 'Live2D adapter failed',
   profileNoBrowserFallback: 'Current profile does not support browser fallback after native failure',
@@ -47,7 +47,7 @@ export default {
   extMissing: 'Live2D extension not installed',
   extInstallGuide: 'Download and extract the Live2D extension pack in Appearance settings, then restart.',
   assetsNotReady: 'Live2D assets not ready',
-  assetsNotReadyDetail: 'Model assets are missing or not ready. Click to recheck once complete.',
+  assetsNotReadyDetail: 'Model assets are missing or not ready. Click to check again once complete.',
   releasedClickReload: 'Live model released. Click to reload.',
   leaving: 'Saying goodbye…',
   leavingDetail: 'Playing farewell motion before releasing resources',

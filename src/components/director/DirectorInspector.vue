@@ -7,7 +7,7 @@
       <TabsTrigger v-for="tab in tabs" :key="tab.id" :value="tab.id" as-child>
         <button :id="`inspector-tab-${tab.id}`" type="button" data-spring-button :aria-controls="`inspector-${tab.id}`" :title="t(tab.key)"
           @pointerenter="warmTab(tab.id)" @focus="warmTab(tab.id)">
-          <span class="studio-control-label">{{ t(tab.key) }}</span><span v-if="tab.id === 'delivery' && queueCount" class="inspector-count">{{ queueCount }}</span>
+          <span class="studio-control-label">{{ t(tab.key) }}</span>
         </button>
       </TabsTrigger>
     </TabsList>
@@ -32,7 +32,7 @@ import DeferredPanel from './DeferredPanel.vue'
 import AnimatedSelection from '../visual/AnimatedSelection.vue'
 import ArchiveIcon from '../visual/ArchiveIcon.vue'
 
-const props = defineProps<{ queueCount: number; busy: boolean; visible: boolean }>()
+const props = defineProps<{ busy: boolean; visible: boolean }>()
 const emit = defineEmits<{ prefetch: [section: string] }>()
 const tabs = [
   { id: 'render', key: 'renderTab' }, { id: 'image', key: 'imageTab' },

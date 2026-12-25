@@ -161,7 +161,7 @@ impl ControlService {
                 503,
                 "COMFY_STOP_UNCONFIRMED",
                 format!(
-                    "无法确认绘图服务已经停止，尚未修改环境。检查地址 {} 时连接失败：{error}；请检查本机防火墙和服务地址后重试。",
+                    "无法检测绘图服务状态（连接 {} 失败：{error}），请检查网络或服务地址后重试。",
                     endpoint
                 ),
             )),
@@ -169,7 +169,7 @@ impl ControlService {
                 503,
                 "COMFY_STOP_UNCONFIRMED",
                 format!(
-                    "无法确认绘图服务已经停止，尚未修改环境。检查地址 {} 超过 {} 秒，系统未返回端口状态；请检查本机防火墙和服务地址后重试。",
+                    "检测绘图服务状态超时（{}，超过 {} 秒），请检查网络或服务地址后重试。",
                     endpoint,
                     timeout.as_secs()
                 ),

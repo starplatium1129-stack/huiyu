@@ -68,6 +68,6 @@ pub fn validate(raw: &Value, spec: &Value) -> Result<Value> {
         "prompt":prompt,"negative":"","width":dimensions[0],"height":dimensions[1],
         "steps":0,"cfg":0,"seed":seed,"sampler":"none","scheduler":"none",
         "teaCache":false,"hiresFix":false,"rcasStrength":0,"inferenceEngine":"native",
-        "nativeAdapterVersion":1,"validation":"待主力机验证"}),
+        "nativeAdapterVersion":1}),
     )
 }

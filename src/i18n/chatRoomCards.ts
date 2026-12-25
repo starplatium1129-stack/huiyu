@@ -96,7 +96,7 @@ const messages = {
   cardResetTitle: "恢复「{name}」为默认角色卡？",
   cardDeleteTitle: "删除角色卡「{name}」？",
   cardResetBody: "将移除你对该目录卡片的本地修改与自定义头像，恢复项目默认配置。",
-  cardDeleteBody: "删除后不可恢复。已有聊天记录仍保留在本地存档中，但角色卡定义将被移除。",
+  cardDeleteBody: "删除后不可恢复，已有聊天记录会保留。",
   cardReset: "恢复默认",
   cardDeleteAction: "删除角色卡",
   cardRestored: "已恢复「{name}」为默认设定",

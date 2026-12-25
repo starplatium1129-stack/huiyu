@@ -79,7 +79,7 @@ export function preview(c: Context, recipe: Recipe, call: Call) {
   const drawings = recipe.expressions.map(expression => {
     const input = {kind:'prompt', prompt:recipe.prompt + ', ' + expression, modelId, character, loraId:lora, seed:recipe.seed, variants:1}
     const compiled = call(['draw','--file','-','--dry-run'], JSON.stringify(input))
-    check(compiled.preview === true && compiled.family === 'anima' && compiled.modelId === modelId && compiled.loraId === lora && compiled.seed === recipe.seed && compiled.variants === 1, 'PREVIEW_MISMATCH', '网关预览未确认选定模型、LoRA、种子及单图数量。')
+    check(compiled.preview === true && compiled.family === 'anima' && compiled.modelId === modelId && compiled.loraId === lora && compiled.seed === recipe.seed && compiled.variants === 1, 'PREVIEW_MISMATCH', '网关预览与选定模型、LoRA、种子或单图数量不匹配。')
     return { input, compiled }
   })
   const data = {version:1, workflow:'expression-album', run:c.run, directory:c.dir, target:c.endpoint, recipe, drawings,

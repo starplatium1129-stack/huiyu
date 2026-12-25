@@ -1,6 +1,6 @@
 import { runtimeFetch } from '../platform/runtimeUrl.ts'
 import { downloadBlob } from '../utils/artworkDownload'
-import { writeProfileLocal, type ProfileWriteReceipt, profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
+import { writeProfileLocal, profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
 import { computed, onUnmounted, reactive, ref, shallowRef } from 'vue'
 import { apiClient } from '../api/client.ts'
 import {
@@ -103,12 +103,12 @@ export function useModelStudio(hostId: string) {
     if (inspection.value && !saved.value) throw new Error('UNSAVED_MODEL_IMPORT')
     if (!fingerprint.value && dirty.value) throw new Error('UNSAVED_MODEL_FORM')
   }
-  let draftReceipt: ProfileWriteReceipt | null = null
+  let draftWrite: Promise<void> | null = null
   const releaseMaintenance = registerMaintenanceParticipant(async () => {
     checkMaintenance()
     if (!dirty.value && !draftSaving.value) return
     // A draft can recover edits, but never replaces the saved configuration baseline.
-    await draftReceipt?.confirm()
+    await draftWrite
     checkMaintenance()
     if (dirty.value && localStorage.getItem(draftKey()) !== formSnapshot()) throw new Error('UNSAVED_MODEL_FORM')
   })
@@ -247,8 +247,8 @@ export function useModelStudio(hostId: string) {
     draftSaving.value = true
     try {
       const key = draftKey(), snapshot = formSnapshot()
-      draftReceipt = writeProfileLocal(key, snapshot)
-      await draftReceipt.confirm()
+      draftWrite = writeProfileLocal(key, snapshot)
+      await draftWrite
       if (token === generation && !disposed) message.value = snapshot === formSnapshot()
         ? tComposablesRoot('msDraftSaved')
         : tComposablesRoot('msPrevDraftSaved')

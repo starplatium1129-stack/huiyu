@@ -40,7 +40,7 @@ export default {
   comfyRuntime: "ComfyUI drawing runtime",
   requiredNodes: "Required drawing nodes",
   accelerationNodes: "Drawing acceleration nodes",
-  unconfirmedProgress: "Background progress not yet confirmed",
+  unconfirmedProgress: "Syncing background progress",
   resumeCheck: "Continue checking progress",
   readyOnRestart: "Ready after restart",
   resourcesReady: "Resources are ready",

@@ -1,75 +1,81 @@
 <template>
   <section ref="panel" class="inference-setup" aria-labelledby="native-setup-title">
-    <div class="setup-intro">
-      <span class="setup-mark"><ArchiveIcon name="spark" /></span>
-      <div class="setup-intro-copy">
-        <div class="setup-title-row">
-          <h3 id="native-setup-title" ref="title" tabindex="-1">{{ videoRequested || isVideo ? inferenceSetupPanelText('prepareVideo') : inferenceSetupPanelText('prepareLocal') }}</h3>
-          <span class="setup-state-badge" role="status" aria-live="polite"
-            :data-state="nativeEnabled ? 'ready' : plan?.supported ? 'available' : 'pending'">
-            {{ nativeEnabled ? inferenceSetupPanelText('ready') : plan?.supported ? inferenceSetupPanelText('prepareNow') : inferenceSetupPanelText('needsSetup') }}
-          </span>
+    <div class="setup-hero">
+      <div class="setup-intro">
+        <span class="setup-mark"><ArchiveIcon name="spark" /></span>
+        <div class="setup-intro-copy">
+          <div class="setup-title-row">
+            <h3 id="native-setup-title" ref="title" tabindex="-1">{{ videoRequested || isVideo ? inferenceSetupPanelText('prepareVideo') : inferenceSetupPanelText('prepareLocal') }}</h3>
+            <span class="setup-state-badge" role="status" aria-live="polite"
+              :data-state="nativeEnabled ? 'ready' : plan?.supported ? 'available' : 'pending'">
+              <span class="setup-state-dot" aria-hidden="true" />
+              {{ nativeEnabled ? inferenceSetupPanelText('ready') : plan?.supported ? inferenceSetupPanelText('prepareNow') : inferenceSetupPanelText('needsSetup') }}
+            </span>
+          </div>
+          <p v-if="hardwareFitCopy && !videoRequested && !workspacePending" class="setup-hero-sub">{{ hardwareFitCopy }}</p>
+          <p v-else-if="plan && !workspacePending" class="setup-hero-sub">{{ deviceName }}</p>
         </div>
       </div>
+      <div class="setup-hero-actions">
+        <button v-if="plan && !workspacePending && (plan.supported || extensionNeeded)" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="recheck">
+          <ArchiveIcon name="refresh" />
+          {{ extensionNeeded ? inferenceSetupPanelText('checkRepair') : inferenceSetupPanelText('recheck') }}
+        </button>
+      </div>
     </div>
-    <ol class="setup-route" :aria-label="inferenceSetupPanelText('setupSteps')">
+
+    <ol v-if="!nativeEnabled" class="setup-route" :aria-label="inferenceSetupPanelText('setupSteps')">
       <li :aria-current="!workspacePending && !pendingRestart && !nativeEnabled ? 'step' : undefined"><span>1</span>{{ inferenceSetupPanelText('prepareModels') }}</li>
       <li :aria-current="pendingRestart || workspacePending ? 'step' : undefined"><span>2</span>{{ inferenceSetupPanelText('enableEngine') }}</li>
       <li :aria-current="nativeEnabled ? 'step' : undefined"><span>3</span>{{ isVideo || videoRequested ? inferenceSetupPanelText('openVideo') : inferenceSetupPanelText('openStudio') }}</li>
     </ol>
-    <div class="setup-location">
-      <ArchiveIcon name="folder" />
-      <div>
-        <span class="setup-label">{{ inferenceSetupPanelText('location') }}</span>
-        <code>{{ workspaceDraft || plan?.workspacePath || inferenceSetupPanelText('reading') }}</code>
-        <small v-if="!workspacePending && plan?.freeBytes !== null && plan?.freeBytes !== undefined">{{ inferenceSetupPanelText('available', { value: formatSetupBytes(plan.freeBytes) }) }}</small>
-        <small v-if="workspaceOnCDrive && !nativeEnabled && setupRequiredBytes > 0">{{ inferenceSetupPanelText('systemDrive', { value: formatSetupBytes(setupRequiredBytes) }) }}</small>
-      </div>
-      <div class="setup-actions"><button v-if="desktop" ref="workspaceButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="openWorkspace">{{ inferenceSetupPanelText('changeLocation') }}</button><button v-if="desktop && plan && !workspacePending" class="btn btn-quiet btn-sm" type="button" @click="openFolder">{{ inferenceSetupPanelText('openFolder') }}</button></div>
-    </div>
+
     <p v-if="workspaceError" class="setup-error" role="alert">{{ workspaceError }}</p>
     <div v-if="workspacePending" class="setup-status" role="status"><ArchiveIcon name="info" /><div><strong>{{ inferenceSetupPanelText('locationChanged') }}</strong><p>{{ inferenceSetupPanelText('restartLocation') }}</p></div></div>
-    <template v-else-if="plan">
-      <div v-if="hardwareFitCopy && !videoRequested" class="setup-hardware-fit" role="status">
-        <ArchiveIcon name="spark" />
-        <div>
-          <strong>{{ inferenceSetupPanelText('hardwareFitTitle') }}</strong>
-          <p>{{ hardwareFitCopy }}</p>
+
+    <div class="setup-bento-pair" :data-single="workspacePending || !plan">
+      <div class="setup-bento-card setup-location">
+        <div class="setup-card-top">
+          <span class="setup-label"><ArchiveIcon name="folder" />{{ inferenceSetupPanelText('location') }}</span>
+          <span v-if="!workspacePending && plan?.freeBytes !== null && plan?.freeBytes !== undefined" class="setup-free-pill">{{ inferenceSetupPanelText('available', { value: formatSetupBytes(plan.freeBytes) }) }}</span>
+        </div>
+        <code class="setup-path-code">{{ displayWorkspacePath }}</code>
+        <small v-if="workspaceOnCDrive && !nativeEnabled && setupRequiredBytes > 0" class="setup-warn-note">{{ inferenceSetupPanelText('systemDrive', { value: formatSetupBytes(setupRequiredBytes) }) }}</small>
+        <div class="setup-actions">
+          <button v-if="desktop" ref="workspaceButton" class="btn btn-ghost btn-sm" type="button" :disabled="locked" @click="openWorkspace">{{ inferenceSetupPanelText('changeLocation') }}</button>
+          <button v-if="desktop && plan && !workspacePending" class="btn btn-quiet btn-sm" type="button" @click="openFolder">{{ inferenceSetupPanelText('openFolder') }}</button>
         </div>
       </div>
-      <div class="setup-field setup-model-choice">
-        <details class="setup-model-switcher" :open="videoRequested || !zeroPythonMode || nativeEnabled">
-          <StudioDisclosureSummary>
-            <span>{{ inferenceSetupPanelText('switchOtherModel') }}</span>
-            <small class="setup-disclosure-hint">{{ selectedModel?.label || modelLabel }}</small>
-          </StudioDisclosureSummary>
-          <div class="setup-field" data-disclosure-content>
-            <div v-if="showModelModes" class="studio-segments setup-model-modes" role="group" :aria-label="inferenceSetupPanelText('runtimeMode')">
-              <AnimatedSelection />
-              <button type="button" :aria-pressed="zeroPythonMode" :disabled="locked" @click="selectModelMode(true)">{{ inferenceSetupPanelText('nativeMode') }}</button>
-              <button type="button" :aria-pressed="!zeroPythonMode" :disabled="locked" @click="selectModelMode(false)">{{ inferenceSetupPanelText('pythonMode') }}</button>
-            </div>
-            <small v-if="showModelModes && !zeroPythonMode">{{ inferenceSetupPanelText('extensionUse') }}</small>
-            <label for="native-model-download">{{ modelLabel }}</label>
-            <StudioSelect id="native-model-download" :model-value="modelId" :label="modelLabel" :options="modelOptions" :disabled="locked" @update:model-value="chooseModel" />
-          </div>
-        </details>
-        <small v-if="modelVramRecommendation">{{ inferenceSetupPanelText('vramHint', { modelVramRecommendation }) }}</small>
-        <small v-if="plan.supported && selectedModel?.zeroPython">{{ inferenceSetupPanelText('runtimeSummary', { value: modelId === 'anima-base-v1.0-sdcpp' ? inferenceSetupPanelText('recommended') : '', value2: plan.runtime.installed ? inferenceSetupPanelText('runtimeReady') : inferenceSetupPanelText('runtimeDownload', { value: formatSetupBytes(plan.runtime.downloadBytes) }) }) }}</small>
+
+      <div v-if="!workspacePending && plan" class="setup-bento-card setup-model-choice">
+        <div class="setup-card-top">
+          <label for="native-model-download" class="setup-label">{{ modelLabel }}</label>
+          <span v-if="modelVramRecommendation" class="setup-free-pill">{{ inferenceSetupPanelText('vramTierTag', { gb: modelVramRecommendation }) }}</span>
+        </div>
+        <div v-if="showModelModes" class="studio-segments studio-segments--compact setup-model-modes" role="group" :aria-label="inferenceSetupPanelText('runtimeMode')">
+          <AnimatedSelection />
+          <button type="button" :aria-pressed="zeroPythonMode" :disabled="locked" @click="selectModelMode(true)">{{ inferenceSetupPanelText('nativeMode') }}</button>
+          <button type="button" :aria-pressed="!zeroPythonMode" :disabled="locked" @click="selectModelMode(false)">{{ inferenceSetupPanelText('pythonMode') }}</button>
+        </div>
+        <StudioSelect id="native-model-download" :model-value="modelId" :label="modelLabel" :options="modelOptions" :disabled="locked" @update:model-value="chooseModel" />
+        <small v-if="showModelModes && !zeroPythonMode">{{ inferenceSetupPanelText('extensionUse') }}</small>
+        <small v-else-if="plan.supported && selectedModel?.zeroPython">{{ inferenceSetupPanelText('runtimeSummary', { value: modelId === 'anima-base-v1.0-sdcpp' ? inferenceSetupPanelText('recommended') : '', value2: plan.runtime.installed ? inferenceSetupPanelText('runtimeReady') : inferenceSetupPanelText('runtimeDownload', { value: formatSetupBytes(plan.runtime.downloadBytes) }) }) }}</small>
         <small v-if="selectedModel?.reusesExistingWeights && !selectedModel.installed" role="status">{{ zeroPythonMode
           ? inferenceSetupPanelText('reuseZeroCopy')
           : inferenceSetupPanelText('reuseWeights') }}</small>
         <div v-if="selectedModel?.zeroPython && (!plan.runtime.installed || sdCppCore?.acceleration?.installed === false)" class="setup-actions">
-          <button class="btn btn-ghost btn-sm" type="button" :disabled="!canInstallSdCppCore" :aria-describedby="coreConsentId" @click="installSdCppCore">
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="!canInstallSdCppCore" :aria-describedby="coreConsentId" @click="requestInstallSdCppCore">
             {{ plan.runtime.installed && sdCppCore?.acceleration ? inferenceSetupPanelText('architecturePack', { architecture: sdCppCore.acceleration.architecture }) : sdCppCore?.outdated ? inferenceSetupPanelText('updateCore') : inferenceSetupPanelText('prepareCore') }}
           </button>
           <small :id="coreConsentId">{{ inferenceSetupPanelText('downloadConsent') }}<a v-if="runtimeLicense" :href="runtimeLicense" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('coreLicense') }}</a><span v-else>{{ inferenceSetupPanelText('coreLicense') }}</span>。</small>
         </div>
       </div>
-      <div class="setup-status" :data-state="nativeEnabled ? 'ready' : plan.supported ? 'available' : 'unavailable'" role="status">
+    </div>
+
+    <template v-if="!workspacePending && plan">
+      <div v-if="!nativeEnabled" class="setup-status" :data-state="plan.supported ? 'available' : 'unavailable'" role="status">
         <ArchiveIcon :name="plan.supported ? 'success' : 'info'" />
-        <div><strong>{{ nativeEnabled ? inferenceSetupPanelText('engineReady') : plan.supported ? inferenceSetupPanelText('autoSetup') : unavailableTitle }}</strong><p>{{ deviceName }}</p><p v-if="!plan.supported && !extensionNeeded">{{ unavailableHint }}</p></div>
-        <button v-if="plan.supported || extensionNeeded" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="recheck">{{ extensionNeeded ? inferenceSetupPanelText('checkRepair') : inferenceSetupPanelText('recheck') }}</button>
+        <div><strong>{{ plan.supported ? inferenceSetupPanelText('autoSetup') : unavailableTitle }}</strong><p>{{ deviceName }}</p><p v-if="!plan.supported && !extensionNeeded">{{ unavailableHint }}</p></div>
       </div>
       <div v-if="extensionNeeded && plan.pythonExtension" class="setup-status">
         <ArchiveIcon name="download" />
@@ -124,7 +130,7 @@
       <p v-if="isVideo && plan.supported && !plan.workspaceMatches" class="setup-hint">{{ plan.runtime.zeroPython ? inferenceSetupPanelText('isolatedNative') : inferenceSetupPanelText('sharedPython') }}</p>
       <p v-if="pendingRestart" role="status">{{ inferenceSetupPanelText('restartReady') }}</p>
     </template>
-    <p v-else role="status">{{ checking ? inferenceSetupPanelText('checkingDevice') : inferenceSetupPanelText('configUnavailable') }}</p>
+    <p v-else-if="!workspacePending" role="status">{{ checking ? inferenceSetupPanelText('checkingDevice') : inferenceSetupPanelText('configUnavailable') }}</p>
     <SetupTransferProgress v-if="running && !coreProgressShown" :title="operationTitle" :phase="operationPhase"
       :scope="operationPhase === 'converting' ? 'conversion' : 'manifest'"
       :received="operationPhase === 'converting' ? operation?.workDone : operation?.downloadedBytes"
@@ -137,12 +143,11 @@
     <div ref="actions" class="setup-primary" tabindex="-1" role="group" :aria-label="inferenceSetupPanelText('engineActions')">
       <RouterLink v-if="nativeEnabled && selectedModel?.family === 'video' && !locked" class="btn btn-primary" :to="videoDestination"><ArchiveIcon name="spark" />{{ inferenceSetupPanelText('openVideo') }}</RouterLink>
       <RouterLink v-else-if="nativeEnabled && selectedModel && selectedModel.family !== 'video' && !locked" class="btn btn-primary" :to="firstDrawingRoute(modelId, selectedModel.family)"><ArchiveIcon name="spark" />{{ selectedModel.family === 'keyframe' ? inferenceSetupPanelText('openVideo') : inferenceSetupPanelText('firstImage') }}</RouterLink>
-      <button v-else-if="desktop?.restartForSetup && !operationUncertain && (workspacePending || pendingRestart)" class="btn btn-primary" type="button" :disabled="locked" :aria-busy="restarting" @click="restart">{{ restarting ? inferenceSetupPanelText('restarting') : inferenceSetupPanelText('restartContinue') }}</button>
-      <button v-else-if="operationUncertain" class="btn btn-primary" type="button" :disabled="checking" @click="reconcile">{{ checking ? inferenceSetupPanelText('verifying') : inferenceSetupPanelText('resume') }}</button>
+      <button v-else-if="desktop?.restartForSetup && (workspacePending || pendingRestart)" class="btn btn-primary" type="button" :disabled="locked" :aria-busy="restarting" @click="restart">{{ restarting ? inferenceSetupPanelText('restarting') : inferenceSetupPanelText('restartContinue') }}</button>
       <button v-else-if="plan?.supported && !workspacePending && !pendingRestart" class="btn btn-primary" type="button" :disabled="!canSetup" :aria-describedby="setupBlockerReason ? setupBlockerId : selectedModel?.zeroPython && !running ? modelConsentId : undefined" @click="requestPrepareEngine"><ArchiveIcon name="download" />{{ prepareLabel }}</button>
       <button v-else-if="videoDownloadOnly && !workspacePending && !selectedModel?.installed" class="btn btn-primary" type="button" :disabled="!canDownload" @click="requestDownloadModel"><ArchiveIcon name="download" />{{ selectedModel?.localVideoImport ? inferenceSetupPanelText('importVideo') : inferenceSetupPanelText('downloadVideoOnly') }}</button>
       <button v-else class="btn btn-primary" type="button" :disabled="locked" @click="recheck">{{ checking ? inferenceSetupPanelText('checking') : inferenceSetupPanelText('recheck') }}</button>
-      <button v-if="running && !coreProgressShown" class="btn btn-quiet" type="button" :disabled="!canCancel" @click="cancel">{{ cancelState === 'pending' || cancelState === 'accepted' ? inferenceSetupPanelText('cancelling') : inferenceSetupPanelText('cancelSetup') }}</button>
+      <button v-if="running && !coreProgressShown" class="btn btn-quiet" type="button" :disabled="!canCancel" @click="cancel">{{ cancelling ? inferenceSetupPanelText('cancelling') : inferenceSetupPanelText('cancelSetup') }}</button>
       <template v-if="!running && !workspacePending && !nativeEnabled">
         <RouterLink v-if="!isVideo" class="btn btn-quiet" to="/control#control-remote">{{ inferenceSetupPanelText('connectOther') }}</RouterLink>
         <RouterLink v-if="plan && !plan.supported" class="btn btn-quiet" to="/control#control-comfy">{{ inferenceSetupPanelText('useComfy') }}</RouterLink>
@@ -176,7 +181,7 @@
           </dl>
           <div class="setup-resource-controls">
             <label class="setup-consent"><input v-model="resourceReviewed" type="checkbox" :disabled="locked" /><span>{{ inferenceSetupPanelText('agree') }}<a :href="selectedResource.sourceUrl" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('source') }}</a>{{ inferenceSetupPanelText('and') }}<a :href="selectedResource.licenseUrl" target="_blank" rel="noopener noreferrer">{{ inferenceSetupPanelText('license') }}</a></span></label>
-            <button class="btn btn-primary btn-sm" type="button" :disabled="!canDownloadResource" @click="downloadResource">{{ selectedResource.present ? inferenceSetupPanelText('verifyComplete') : inferenceSetupPanelText('prepareNow') }}</button>
+            <button class="btn btn-primary btn-sm" type="button" :disabled="!canDownloadResource" @click="requestDownloadResource">{{ selectedResource.present ? inferenceSetupPanelText('verifyComplete') : inferenceSetupPanelText('prepareNow') }}</button>
           </div>
           <p v-if="selectedResource.prepareError" class="setup-error" role="status">{{ selectedResource.prepareError }}</p>
           <p v-else-if="selectedResource.freeBytes !== null && selectedResource.freeBytes < selectedResource.requiredBytes" class="setup-error" role="status">{{ inferenceSetupPanelText('notEnoughSpace') }}</p>
@@ -245,8 +250,8 @@
       </div>
     </details>
     <details v-if="!videoDownloadOnly" class="setup-details">
-      <StudioDisclosureSummary>{{ isVideo ? inferenceSetupPanelText('separateSetup') : inferenceSetupPanelText('offlineImport') }}</StudioDisclosureSummary>
-      <div class="setup-detail-content">
+      <StudioDisclosureSummary><span>{{ isVideo ? inferenceSetupPanelText('separateSetup') : inferenceSetupPanelText('offlineImport') }}</span></StudioDisclosureSummary>
+      <div class="setup-detail-content" data-disclosure-content>
         <section v-if="plan && !workspacePending"><h4>{{ inferenceSetupPanelText('individual') }}</h4><label class="setup-consent"><input v-model="reviewed" type="checkbox" :disabled="locked || !plan.supported" /><span>{{ inferenceSetupPanelText('manifestTerms') }}</span></label><div class="setup-actions"><button class="btn btn-ghost btn-sm" type="button" :disabled="!canInstall" @click="installRuntime">{{ inferenceSetupPanelText('runtimeOnly') }}</button><button class="btn btn-ghost btn-sm" type="button" :disabled="!canDownload" @click="downloadModel">{{ inferenceSetupPanelText('modelOnly') }}</button><button class="btn btn-ghost btn-sm" type="button" :disabled="!canActivate || nativeEnabled" @click="activate">{{ inferenceSetupPanelText('engineOnly') }}</button></div></section>
         <section v-if="!isVideo"><h4>{{ inferenceSetupPanelText('offlineRuntime') }}</h4><div class="setup-fields"><div class="setup-field"><label for="native-base-python">{{ inferenceSetupPanelText('pythonFile') }}</label><input id="native-base-python" class="input" v-model="basePython" :disabled="locked" type="text" spellcheck="false" autocomplete="off" /></div><div class="setup-field"><label for="native-wheelhouse">{{ inferenceSetupPanelText('wheelhouse') }}</label><input id="native-wheelhouse" class="input" v-model="wheelhouse" :disabled="locked" type="text" spellcheck="false" autocomplete="off" /></div></div><label class="setup-consent"><input v-model="runtimeReviewed" type="checkbox" :disabled="locked" />{{ inferenceSetupPanelText('offlineTrust') }}</label><div class="setup-actions"><button class="btn btn-ghost btn-sm" type="button" :disabled="!canPrepare" @click="prepare">{{ inferenceSetupPanelText('prepareOffline') }}</button><button v-if="preparedPaths" class="btn btn-quiet btn-sm" type="button" :disabled="locked" @click="fillSettings">{{ inferenceSetupPanelText('fillAdvanced') }}</button></div></section>
         <section v-if="!isVideo"><h4>{{ inferenceSetupPanelText('existingModel') }}</h4><div class="setup-fields"><div class="setup-field"><label for="native-import-model">{{ inferenceSetupPanelText('modelVariant') }}</label><StudioSelect id="native-import-model" v-model="importModelId" :label="inferenceSetupPanelText('modelVariant')" :options="inferenceImportModels" :disabled="locked" /></div><div class="setup-field"><label for="native-import-source">{{ inferenceSetupPanelText('sourceDir') }}</label><input id="native-import-source" class="input" v-model="sourceDir" :disabled="locked" type="text" spellcheck="false" autocomplete="off" /></div></div><button class="btn btn-ghost btn-sm" type="button" :disabled="!canInspect" @click="inspect">{{ inspecting ? inferenceSetupPanelText('checking') : inferenceSetupPanelText('importPlan') }}</button><div v-if="inspection" class="setup-import"><dl class="setup-paths"><dt>{{ inferenceSetupPanelText('source') }}</dt><dd><code>{{ inspection.sourceDir }}</code></dd><dt>{{ inferenceSetupPanelText('destination') }}</dt><dd><code>{{ inspection.targetDir }}</code></dd><dt>{{ inferenceSetupPanelText('size') }}</dt><dd>{{ inferenceSetupPanelText('fileSummary', { fileCount: inspection.fileCount, value: formatSetupBytes(inspection.totalBytes) }) }}</dd></dl><label class="setup-consent"><input v-model="importReviewed" type="checkbox" :disabled="locked" />{{ inferenceSetupPanelText('importTerms') }}</label><button class="btn btn-ghost btn-sm" type="button" :disabled="!canImport" @click="importModel">{{ inferenceSetupPanelText('importModel') }}</button></div></section>
@@ -290,14 +295,18 @@ const videoRequested = computed(() => route.query.videoSetup === '1')
 const modelLabel = computed(() => videoRequested.value ? inferenceSetupPanelText('videoModel') : inferenceSetupPanelText('localModel'))
 const { resourceId, resourceReviewed, selectedResource, canDownloadResource, downloadResource, checkpointPath, hfToken, selectModel, selectModelMode, desktop, plan, selectedModel, currentPlan, nativeEnabled, reviewed, setupRequiredBytes, setupSpaceEnough, modelRequiredBytes, modelSpaceEnough, canSetup, canInstall, canDownload, canActivate,
   basePython, wheelhouse, runtimeReviewed, modelId, importModelId, sourceDir, importReviewed, inspection, inspecting, preparedPaths,
-  operation, busy, checking, activating, restarting, locked, canPrepare, canInspect, canImport, canCancel, message, error, cancelState, operationUncertain, sdCppCore, coreOperation, canInstallSdCppCore, installSdCppCore,
+  operation, busy, checking, activating, restarting, locked, canPrepare, canInspect, canImport, canCancel, message, error, cancelling, sdCppCore, coreOperation, canInstallSdCppCore, installSdCppCore,
   workspaceOpen, workspaceDraft, workspaceSaving, workspacePending, workspaceButton, workspaceError,
-  recheck, prepareEngine, installRuntime, downloadModel, activate, prepare, inspect, importModel, cancel, reconcile,
+  recheck, prepareEngine, installRuntime, downloadModel, activate, prepare, inspect, importModel, cancel,
   openWorkspace, closeWorkspace, saveWorkspace, openFolder, restart } = props.setup
-const workspaceOnCDrive = computed(() => /^c:[\\/]/i.test((workspaceDraft.value || plan.value?.workspacePath || '').trim()))
+const workspaceOnCDrive = computed(() => /^c:[\\/]/i.test((workspaceDraft.value || plan.value?.workspacePath || '').replace(/^\\\\\?\\/, '').trim()))
+const displayWorkspacePath = computed(() => {
+  const raw = workspaceDraft.value || plan.value?.workspacePath || ''
+  return raw ? raw.replace(/^\\\\\?\\/, '') : inferenceSetupPanelText('reading')
+})
 const systemDriveDialogOpen = ref(false)
 const systemDriveConfirmedPath = ref('')
-const pendingSystemDriveAction = ref<'prepare' | 'download' | null>(null)
+const pendingSystemDriveAction = ref<'prepare' | 'download' | 'core' | 'resource' | null>(null)
 function shouldWarnSystemDrive(needsDownload: boolean): boolean {
   const path = (workspaceDraft.value || plan.value?.workspacePath || '').trim()
   return Boolean(desktop && needsDownload && isDefaultSystemAiWorkspace(path) && systemDriveConfirmedPath.value !== path)
@@ -318,6 +327,22 @@ function requestDownloadModel() {
   }
   void downloadModel()
 }
+function requestInstallSdCppCore() {
+  if (shouldWarnSystemDrive(true)) {
+    pendingSystemDriveAction.value = 'core'
+    systemDriveDialogOpen.value = true
+    return
+  }
+  void installSdCppCore()
+}
+function requestDownloadResource() {
+  if (shouldWarnSystemDrive((selectedResource.value?.downloadBytes ?? 0) > 0)) {
+    pendingSystemDriveAction.value = 'resource'
+    systemDriveDialogOpen.value = true
+    return
+  }
+  void downloadResource()
+}
 function onSwitchWorkspaceFromModal() {
   pendingSystemDriveAction.value = null
   void openWorkspace()
@@ -328,12 +353,14 @@ function onContinueOnSystemDrive() {
   pendingSystemDriveAction.value = null
   if (action === 'prepare') void prepareEngine()
   else if (action === 'download') void downloadModel()
+  else if (action === 'core') void installSdCppCore()
+  else if (action === 'resource') void downloadResource()
 }
 const setupBlockerId = useId(), coreConsentId = useId(), modelConsentId = useId()
 const runtimeLicense = computed(() => plan.value?.runtime.sources.find(source => source.licenseUrl)?.licenseUrl)
 const coreProgressShown = computed(() => props.coreProgressAtTop && !!coreOperation.value)
 const setupBlockerReason = computed(() => {
-  if (!plan.value?.supported || workspacePending.value || pendingRestart.value || canSetup.value || running.value) return ''
+  if (!plan.value?.supported || workspacePending.value || pendingRestart.value || nativeEnabled.value || canSetup.value || running.value) return ''
   if (locked.value) return inferenceSetupPanelText('otherOperation')
   if (selectedModel.value?.requiresAccess && !selectedModel.value?.installed && !hfToken.value.trim()) return inferenceSetupPanelText('tokenNeeded')
   if (!(videoDownloadOnly.value ? modelSpaceEnough.value : setupSpaceEnough.value)) return inferenceSetupPanelText('diskFull')
@@ -470,39 +497,56 @@ onUpdated(() => {
 </script>
 
 <style scoped>
-.inference-setup { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-4); margin-top:var(--s-5); }
-.inference-setup > * { grid-column:1 / -1; }
-.setup-hardware-fit { display:flex; align-items:flex-start; gap:var(--s-3); padding:var(--s-3) var(--s-4); border:1px solid var(--accent); border-radius:var(--r-md); background:var(--accent-soft, var(--bg-deep)); }
-.setup-hardware-fit .archive-icon { width:1.1rem; height:1.1rem; color:var(--accent); flex:none; margin-top:2px; }
-.setup-hardware-fit strong { display:block; font-size:var(--fs-label); color:var(--text-primary); }
-.setup-hardware-fit p { margin:2px 0 0; font-size:var(--fs-label-xs); color:var(--text-secondary); line-height:1.55; }
-.setup-model-switcher { border:1px solid var(--border-soft); border-radius:var(--r-md); padding:var(--s-2) var(--s-3); background:var(--bg-deep); }
-.setup-intro { display:flex; align-items:center; gap:var(--s-3); }
-.setup-intro-copy { min-width:0; flex:1; }
-.setup-title-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2) var(--s-3); min-width:0; }
-.setup-state-badge { display:inline-flex; align-items:center; min-height:24px; padding:var(--s-1) var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-elevated); color:var(--text-secondary); font-size:var(--fs-label-xs); font-weight:600; white-space:nowrap; }
-.setup-state-badge[data-state='ready'] { border-color:var(--success-text); color:var(--success-text); }
-.setup-state-badge[data-state='available'] { border-color:var(--accent); color:var(--accent); }
-.setup-state-badge[data-state='pending'] { border-color:var(--warning-text); color:var(--warning-text); }
-.setup-mark { display:grid; place-items:center; width:48px; height:48px; flex-shrink:0; border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-elevated); color:var(--accent); }
-.setup-mark .archive-icon { width:24px; height:24px; }
+.inference-setup { display:grid; gap:var(--s-4); margin-top:var(--s-3); min-inline-size:0; }
+.setup-hero {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-3);
+  padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg);
+  background:var(--bg-elevated);
+}
+.setup-intro { display:flex; align-items:center; gap:var(--s-3); min-width:0; flex:1 1 18rem; }
+.setup-intro-copy { display:grid; gap:var(--s-1); min-width:0; flex:1; }
+.setup-title-row { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-2); min-width:0; }
+.setup-hero-sub { font-size:var(--fs-label-xs); color:var(--text-secondary); }
+.setup-hero-actions { display:flex; align-items:center; gap:var(--s-2); flex-shrink:0; }
+.setup-state-badge { display:inline-flex; align-items:center; gap:var(--s-1); min-height:24px; padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); color:var(--text-secondary); font-size:var(--fs-label-xs); font-weight:600; white-space:nowrap; }
+.setup-state-dot { width:6px; height:6px; border-radius:var(--r-pill); background:currentColor; flex-shrink:0; }
+.setup-state-badge[data-state='ready'] { border-color:color-mix(in srgb,var(--success-text) 40%,transparent); color:var(--success-text); }
+.setup-state-badge[data-state='available'] { border-color:color-mix(in srgb,var(--accent) 40%,transparent); color:var(--accent); }
+.setup-state-badge[data-state='pending'] { border-color:color-mix(in srgb,var(--warning-text) 40%,transparent); color:var(--warning-text); }
+.setup-mark { display:grid; place-items:center; width:44px; height:44px; flex-shrink:0; border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-surface); color:var(--accent); }
+.setup-mark .archive-icon { width:22px; height:22px; }
 .inference-setup h3, .inference-setup h4, .inference-setup p { margin:0; }
 .inference-setup h3 { font-size:var(--fs-title-sm); }
 .inference-setup p, .inference-setup li, .inference-setup small { color:var(--text-secondary); line-height:var(--lh-body); overflow-wrap:anywhere; }
-.setup-label { color:var(--text-secondary); font-size:var(--fs-label-sm); }
-.setup-route { display:flex; flex-wrap:wrap; gap:var(--s-5); padding:0 0 var(--s-2); margin:0; list-style:none; }
+.setup-label { display:inline-flex; align-items:center; gap:var(--s-2); color:var(--text-secondary); font-size:var(--fs-label-sm); font-weight:600; }
+.setup-label .archive-icon { width:1rem; height:1rem; color:var(--text-muted); }
+.setup-route { display:flex; flex-wrap:wrap; gap:var(--s-4); padding:0; margin:0; list-style:none; }
 .setup-route li { display:flex; align-items:center; gap:var(--s-2); font-size:var(--fs-label-sm); color:var(--text-secondary); }
-.setup-route li > span { display:grid; place-items:center; width:24px; height:24px; border:1px solid var(--border-soft); border-radius:var(--r-pill); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.setup-route li > span { display:grid; place-items:center; width:22px; height:22px; border:1px solid var(--border-soft); border-radius:var(--r-pill); color:var(--text-secondary); font-size:var(--fs-label-xs); font-variant-numeric:tabular-nums; }
 .setup-route li[aria-current='step'] { color:var(--text-primary); font-weight:600; }
 .setup-route li[aria-current='step'] > span { border-color:var(--accent); background:var(--accent); color:var(--text-inverse); }
-.setup-location { grid-column:1; display:flex; align-items:flex-start; flex-wrap:wrap; align-content:start; gap:var(--s-3); padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }
-.setup-location .setup-actions { width:100%; }
-.setup-model-choice { grid-column:2; align-content:start; padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }
-.setup-model-modes.studio-segments[role] { flex-wrap:wrap; }
+.setup-bento-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s-4); min-inline-size:0; }
+.setup-bento-pair[data-single='true'] { grid-template-columns:minmax(0,1fr); }
+.setup-bento-card {
+  display:grid; align-content:start; gap:var(--s-3); min-inline-size:0;
+  padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg);
+  background:var(--bg-base);
+}
+.setup-card-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2); min-inline-size:0; }
+.setup-free-pill {
+  padding:2px var(--s-2); border-radius:var(--r-pill); border:1px solid var(--border-soft);
+  background:var(--bg-elevated); color:var(--text-secondary); font-size:var(--fs-label-xs);
+  font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.setup-path-code {
+  display:block; padding:var(--s-2) var(--s-3); border-radius:var(--r-sm);
+  background:var(--bg-elevated); border:1px solid var(--border-soft);
+  color:var(--text-primary); font-family:var(--font-mono); font-size:var(--fs-label-xs); overflow-wrap:anywhere;
+}
+.setup-warn-note { color:var(--warning-text); }
+.setup-model-modes.studio-segments[role] { justify-self:start; max-inline-size:100%; flex-wrap:wrap; }
 .setup-disclosure-hint { margin-inline-start:auto; color:var(--text-muted); font-size:var(--fs-label-xs); font-weight:400; }
 .setup-disclosure-hint + :deep(.studio-disclosure-chevron) { margin-inline-start:0; }
-.setup-location > .archive-icon { flex-shrink:0; color:var(--text-secondary); }
-.setup-location > div:first-of-type { display:grid; gap:var(--s-1); min-width:0; flex:1; }
 code { color:var(--text-primary); font-size:var(--fs-label-sm); overflow-wrap:anywhere; }
 .setup-actions, .setup-primary { display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-3); }
 .setup-status { display:flex; align-items:flex-start; gap:var(--s-3); padding:var(--s-4); border-radius:var(--r-lg); background:var(--bg-elevated); }
@@ -529,6 +573,7 @@ code { color:var(--text-primary); font-size:var(--fs-label-sm); overflow-wrap:an
 .setup-primary { min-height:var(--control-height); padding-bottom:var(--s-2); }
 .setup-primary > .btn-primary { min-width:160px; }
 .setup-details { border-top:1px solid var(--border-soft); padding-top:var(--s-2); }
+.setup-details > :deep(summary) { padding-inline:0; }
 .setup-detail-content, .setup-detail-content section, .setup-import { display:grid; gap:var(--s-3); }
 .setup-detail-content { padding-block:var(--s-4); }
 .setup-detail-content > section + section { border-top:1px solid var(--border-soft); padding-top:var(--s-4); }
@@ -572,10 +617,9 @@ code { color:var(--text-primary); font-size:var(--fs-label-sm); overflow-wrap:an
 .inference-setup :is(input,button,summary,a,#native-setup-title,.setup-primary):focus-visible { outline:none; box-shadow:var(--focus-shadow); }
 .inference-setup a:not(.btn) { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
 @media(forced-colors:active) { .inference-setup :is(#native-setup-title,.setup-primary):focus-visible { outline:2px solid Highlight; outline-offset:2px; } }
-@media(max-width:768px) { .setup-fields, .setup-paths { grid-template-columns:minmax(0,1fr); } .setup-status { flex-wrap:wrap; } .setup-location { align-items:flex-start; flex-wrap:wrap; } .setup-budget { width:100%; } }
+@media(max-width:768px) { .setup-bento-pair, .setup-fields, .setup-paths { grid-template-columns:minmax(0,1fr); } .setup-status { flex-wrap:wrap; } .setup-budget { width:100%; } }
 @container(max-width:640px) {
-  .inference-setup, .setup-fields, .setup-resource-grid, .setup-detail-grid { grid-template-columns:minmax(0,1fr); }
-  .setup-model-choice, .setup-location { grid-column:1; }
+  .setup-bento-pair, .setup-fields, .setup-resource-grid, .setup-detail-grid { grid-template-columns:minmax(0,1fr); }
   .setup-disclosure-hint { display:none; }
   .setup-disclosure-hint + :deep(.studio-disclosure-chevron) { margin-inline-start:auto; }
 }

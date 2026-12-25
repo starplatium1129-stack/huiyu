@@ -13,12 +13,14 @@ import {
   type StudioVideoTemplate,
 } from './studioVideoApi'
 import { kvGet, kvUpdate } from '@/platform/web/kvStore'
-import { browserStudioVideoKey, recoverLegacyStudioClips } from '@/platform/web/legacyStudioClips'
 import { runtimeFetch, runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { newTaskRequestDraft } from '@/storage/taskRequestDraft'
 import { tempResultOwner, sameTempResultOwner } from '@/utils/tempResult'
 import { imageBlobDigest } from '@/utils/imageMedia'
 import type { StudioProjectRepository } from '@/storage/studioProjectRepository'
+
+const browserStudioVideoKey = (projectId: string, sourceProfileId?: string) =>
+  'aics-model-draft-studio-video-web-' + (sourceProfileId || 'browser') + '-' + projectId
 
 const wan = WAN_A14B_VIDEO_MODEL
 const portrait = 'musetalk-1.5'
@@ -269,7 +271,6 @@ export function captureBrowserStudioVideoApi(
         : { ...run, statusLabel: tApiVideo('waitingReceipt') }
     return applyJob(run, videoJobResponse(receipt, run.taskId || undefined).job, signal)
   }
-  let recoveredLegacy = false
   async function list(signal: AbortSignal): Promise<StudioVideoBoard> {
     check(signal)
     const [saved, motionIssue, audioIssue] = await Promise.all([
@@ -294,9 +295,6 @@ export function captureBrowserStudioVideoApi(
         })
       }
     }
-    check(signal)
-    if (!recoveredLegacy)
-      recoveredLegacy = await recoverLegacyStudioClips(repo, projectId, runs, () => check(signal))
     check(signal)
     return { templates, runs, modelIssues: { first: motionIssue, 'first-last': motionIssue, dialogue: audioIssue } }
   }

@@ -316,12 +316,10 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
     if (mode.value === 'moss') {
       const preparation = new AbortController()
       preparingSubmission.value = preparation
-      const draftKey = () => JSON.stringify({ ...pb.snapshotDraft(), updatedAt: undefined })
-      const before = draftKey()
       try {
         await nextTick()
         await pb.persistDraft()
-        if (preparation.signal.aborted || session.value !== state || locked.value || blocked.value || draftKey() !== before) return
+        if (preparation.signal.aborted || session.value !== state || locked.value || blocked.value) return
         if (assist && !usingMossTaskPrompt.value && !mossLayout.value && pb.cast.length >= 2 && isMossLayoutInput(finalMossPrompt)) {
           coordinatingCast.value = true
           const { fuseMossCastPrompt } = await import('@/api/interrogateImage.ts')
@@ -336,7 +334,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
             signal: preparation.signal,
           })
           finalMossPrompt = fused.prompt
-          if (fused.warning && !preparation.signal.aborted && session.value === state && draftKey() === before) {
+          if (fused.warning && !preparation.signal.aborted && session.value === state) {
             pb.flash(fused.warning, 4200, 'warning')
           }
         }
@@ -350,7 +348,7 @@ export function useNativeDrawing(workspace: ReturnType<typeof usePromptWorkspace
           if (preparation.signal.aborted) pb.flash(tComposablesPrompt('ndPrepCancelled'))
         }
       }
-      if (preparation.signal.aborted || session.value !== state || locked.value || blocked.value || draftKey() !== before) return
+      if (preparation.signal.aborted || session.value !== state || locked.value || blocked.value) return
     }
     const subject = pb.subject
     const director = mode.value === 'moss' ? captureResultContext(pb) : null

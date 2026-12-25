@@ -1,4 +1,3 @@
-import type { MigrationCandidateSelection } from '../../../types/migration'
 import type { DesktopBootstrap, DesktopWorkspaceSession } from '../../../types/desktop-bootstrap.ts'
 import { invokeHost as invoke, isNativeDesktopOrigin } from './hostApi.ts'
 import { tPlatformCore } from '../../i18n/platformCore.ts'
@@ -50,17 +49,6 @@ function decodeDesktopBootstrap(value: unknown): DesktopBootstrap {
     protocolVersion: 1, ...identity, windowRole: dto.windowRole, connection: 'ready',
     runtime: { origin: runtime.origin, protocolVersion: 1, ownership: runtime.ownership, runtimeEpoch: runtime.runtimeEpoch, workspace },
   }
-}
-
-export async function prepareDesktopWorkspace(candidate: MigrationCandidateSelection): Promise<DesktopBootstrap> {
-  try { return decodeDesktopBootstrap(await invoke('desktop_workspace_prepare', { candidate })) }
-  catch (error) { throw error instanceof Error ? error : new Error(typeof error === 'string' ? error : tPlatformCore('bootCandidateFailed')) }
-}
-export async function activateDesktopWorkspace(migrationId: string, bundledUi = false): Promise<DesktopBootstrap> {
-  return decodeDesktopBootstrap(await invoke('desktop_workspace_activate', { migrationId, bundledUi }))
-}
-export async function enableDesktopBundledUi(): Promise<DesktopBootstrap> {
-  return decodeDesktopBootstrap(await invoke('desktop_workspace_enable_bundled'))
 }
 
 export async function readDesktopBootstrap(): Promise<DesktopBootstrap> {

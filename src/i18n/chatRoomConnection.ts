@@ -21,7 +21,7 @@ const messages = {
   checkLocal: "正在检查本地聊天模型…",
   configureFirst: "请先完善本地 API 配置",
   hostBusy: "站主配置正在更新，请稍候",
-  hostSaved: "已保存为站主配置，公网访客可直接使用（密钥不会暴露）",
+  hostSaved: "已设为站主配置，访客可直接对话。",
   saveTimeout: "保存失败，请求超时",
   saveNetwork: "保存失败，请检查网络",
   saveCanceled: "保存失败，请求已取消",
@@ -44,7 +44,7 @@ const messages = {
   savedModel: "自定义 API · {model}",
   saveFailed: "配置保存未完成，请检查当前配置后重试。",
   cleared: "个人密钥已清除。",
-  clearUnconfirmed: "个人密钥清除尚未确认，请检查当前配置后重试。",
+  clearUnconfirmed: "密钥清除未完成，请重试。",
   museReply: "正在等 Muse 回复…",
   generating: "正在生成回复…",
   connected: "本地聊天模型已连接",
@@ -53,11 +53,11 @@ const messages = {
   syncFailed: "另一窗口的配置尚未同步，请稍后重试。",
   addressMissing: "请填写完整 API 地址，例如 https://api.example.com/v1。",
   remoteHttps: "远程服务地址必须以 https:// 开头；只有本地回环地址（localhost / 127.0.0.1）允许 http://。",
-  addressExtras: "地址不能带有账号、查询参数（?）或锚点（#）；请只保留基础端点路径，密钥请填在下方的 API Key 框。",
+  addressExtras: "请只填写基础接口地址，不要包含账号或参数，密钥填在下方。",
   addressLong: "API 地址不能超过 500 个字符（当前 {length} 字），请缩减或检查是否多复制了冗余内容。",
   badUrl: "URL 格式无效，请填写格式正确的完整 API 地址，例如 https://api.example.com/v1。",
   hostCleared: "站主配置已清除",
-  hostClearUnconfirmed: "站主配置清除尚未确认，请检查连接后重试；请勿视为已停止托管。",
+  hostClearUnconfirmed: "停止共享未完成，请检查连接后重试。",
 } as const
 
 export type ChatRoomConnectionMessageKey = keyof typeof messages

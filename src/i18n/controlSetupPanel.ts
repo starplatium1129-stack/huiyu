@@ -2,12 +2,12 @@ import { createLocaleBook } from './runtime'
 
 const messages = {
   entry: "配置入口",
-  quick: "一键绘图（推荐新手）",
-  chat: "本地聊天（可选）",
-  advanced: "ComfyUI 兼容（进阶）",
-  checking: "正在确认当前绘图引擎，也可直接选择上方入口。",
-  local: "绘图与本地聊天",
-  chatLocal: "本地聊天模型",
+  quick: "本地绘图（推荐）",
+  chat: "离线对话",
+  advanced: "进阶工作流（ComfyUI）",
+  checking: "正在检测引擎状态…",
+  local: "绘图与离线对话",
+  chatLocal: "离线对话模型",
 } as const
 
 export type ControlSetupPanelMessageKey = keyof typeof messages

@@ -255,7 +255,7 @@ impl ControlService {
         tokio::task::spawn_blocking(move || save_receipt(&receipt, &bytes))
             .await
             .map_err(|_| {
-                ApiError::new(503, "PIXAI_SAVE_FAILED", "反推配置保存未确认，请重新检查")
+                ApiError::new(503, "PIXAI_SAVE_FAILED", "反推配置保存失败，请重试")
             })??;
         let status = interrogate.reload(&self.config).await?;
         if status["available"] != true
@@ -264,7 +264,7 @@ impl ControlService {
             return Err(ApiError::new(
                 503,
                 "PIXAI_ACTIVATION_FAILED",
-                "反推配置已保存，服务启用未确认；请重启绘遇后重新检查",
+                "反推配置已保存，请重启绘遇使服务生效",
             ));
         }
         self.stage(operation, 7);

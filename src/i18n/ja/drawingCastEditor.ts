@@ -16,7 +16,7 @@ export default {
   bothStudioNames: "寧々＆ナツメ",
   loading: "人気キャラクターを読み込み中…",
   loadFailed: "読み込めませんでした。「人気キャラクター」を選び直して再試行してください。",
-  noneAvailable: "選択できる人気キャラクターがいません。現在の制作内容は保持されています。",
+  noneAvailable: "選択できる人気キャラクターがいません。",
   freeCreation: "キャラクターを指定せず自由に制作できます。",
   traits: "キャラクターの特徴",
   editOriginal: "オリジナルキャラクターを編集",

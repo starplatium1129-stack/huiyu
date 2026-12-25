@@ -20,87 +20,6 @@ function Get-DesktopInstallationProcesses {
     Where-Object { $_.Path -and $executables -contains $_.Path })
 }
 
-function Get-DesktopMaintenanceIdentity {
-  param([string]$InstallDir, [string]$ConfigRoot)
-  $hosts = @(Get-DesktopInstallationProcesses -InstallDir $InstallDir | Where-Object { $_.ProcessName -in @('Huiyu','ai-cg-studio-desktop') })
-  if ($hosts.Count -gt 1) {
-    throw "DESKTOP_DUPLICATE_HOSTS: 同一安装有多个宿主（PID $($hosts.Id -join ', ')）；请从托盘退出全部实例后重试。未向任何宿主发送请求。"
-  }
-  $capability = Join-Path $ConfigRoot 'desktop-maintenance.json'
-  if (-not (Test-Path -LiteralPath $capability)) {
-    throw 'DESKTOP_MAINTENANCE_UNSUPPORTED: 此运行版本未提供受控维护退出；请从托盘正常退出后重试。未调用未知CLI或停止任何进程。'
-  }
-  $file = Get-Item -LiteralPath $capability
-  if ($file.Length -gt 4096 -or ($file.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'DESKTOP_MAINTENANCE_IDENTITY: 能力描述无效。' }
-  $identity = Get-Content -LiteralPath $capability -Raw -Encoding UTF8 | ConvertFrom-Json
-  $expected = Get-DesktopHostPath ([IO.Path]::GetFullPath($InstallDir))
-  if ($identity.protocolVersion -ne 1 -or $identity.instanceId -notmatch '^[a-f0-9]{64}$' -or
-      ($identity.hostPid -isnot [int] -and $identity.hostPid -isnot [long]) -or
-      $identity.hostPid -le 0 -or $identity.hostPid -gt [int]::MaxValue -or $identity.executable -ine $expected -or
-      $identity.startedAtFiletime -notmatch '^\d{16,20}$' -or
-      $identity.instanceNamespace -notmatch '^com\.aics\.studio(?:\.maintenance\.[a-f0-9]{64})?$') { throw 'DESKTOP_MAINTENANCE_IDENTITY: 能力描述与本次安装不匹配。' }
-  $hostProcess = Get-Process -Id $identity.hostPid -ErrorAction SilentlyContinue
-  if (-not $hostProcess -or $hostProcess.Path -ine $expected -or
-      $hostProcess.StartTime.ToUniversalTime().ToFileTimeUtc().ToString() -ne $identity.startedAtFiletime) {
-    throw 'DESKTOP_MAINTENANCE_IDENTITY: 运行实例已变化；未向未知进程发送请求。'
-  }
-  $identity
-}
-
-function Invoke-DesktopMaintenance {
-  param([Parameter(Mandatory=$true)][string]$InstallDir,
-        [Parameter(Mandatory=$true)][string]$ConfigRoot,
-        [ValidateSet('status','shutdown')][string]$Command,
-        [int]$TimeoutSeconds = 75)
-  $identity = Get-DesktopMaintenanceIdentity -InstallDir $InstallDir -ConfigRoot $ConfigRoot
-  $directory = Join-Path $ConfigRoot 'desktop-maintenance'
-  New-Item -ItemType Directory -Force -Path $directory | Out-Null
-  if ((Get-Item -LiteralPath $directory).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'DESKTOP_MAINTENANCE_PATH: 请求目录不能是重解析路径。' }
-  $requestId = [Guid]::NewGuid().ToString('N')
-  $requestPath = Join-Path $directory "$requestId.request.json"
-  $responsePath = Join-Path $directory "$requestId.response.json"
-  $request = @{requestId=$requestId;instanceId=$identity.instanceId;hostPid=$identity.hostPid;command=$Command} | ConvertTo-Json -Compress
-  [IO.File]::WriteAllText($requestPath, $request, (New-Object Text.UTF8Encoding($false)))
-  $client = $null
-  try {
-    $client = Start-Process -FilePath $identity.executable -ArgumentList @('--desktop-maintenance',$Command,'--maintenance-request',$requestId,'--maintenance-namespace',$identity.instanceNamespace) -WindowStyle Hidden -PassThru
-    $deadline = [DateTime]::UtcNow.AddSeconds($TimeoutSeconds)
-    while ([DateTime]::UtcNow -lt $deadline) {
-      if (Test-Path -LiteralPath $responsePath) {
-        $responseFile = Get-Item -LiteralPath $responsePath
-        if ($responseFile.Length -gt 4096 -or ($responseFile.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'DESKTOP_MAINTENANCE_RECEIPT: 回执体积或文件类型无效。' }
-        $receipt = Get-Content -LiteralPath $responsePath -Raw -Encoding UTF8 | ConvertFrom-Json
-        if ($receipt.requestId -ne $requestId -or $receipt.instanceId -ne $identity.instanceId -or
-            $receipt.hostPid -ne $identity.hostPid -or $receipt.startedAtFiletime -ne $identity.startedAtFiletime -or
-            $receipt.instanceNamespace -ne $identity.instanceNamespace -or
-            $receipt.executable -ine $identity.executable -or $receipt.protocolVersion -ne 1) { throw 'DESKTOP_MAINTENANCE_RECEIPT: 回执身份不匹配。' }
-        return $receipt
-      }
-      if ($client.HasExited -and $client.ExitCode -ne 0) { throw "DESKTOP_MAINTENANCE_CLIENT: 请求进程退出 $($client.ExitCode)，部署已停止。" }
-      Start-Sleep -Milliseconds 100
-    }
-    throw 'DESKTOP_MAINTENANCE_TIMEOUT: 无法确认受控退出；安装未开始，进程与锁均未强制清理。'
-  } finally {
-    # Old single-instance clients may block in SendMessageW. Reap only the
-    # transient CLI we started, never the verified host or its gateway.
-    if ($client) {
-      try { if (-not $client.WaitForExit(1000)) { $client.Kill() } }
-      finally { $client.Dispose() }
-    }
-    foreach ($ownedRequestFile in @($requestPath, $responsePath)) {
-      if (Test-Path -LiteralPath $ownedRequestFile) { Remove-Item -LiteralPath $ownedRequestFile -Force }
-    }
-  }
-}
-
-function Assert-DesktopMaintenanceAvailable {
-  param([string]$InstallDir, [string]$ConfigRoot)
-  $receipt = Invoke-DesktopMaintenance -InstallDir $InstallDir -ConfigRoot $ConfigRoot -Command status -TimeoutSeconds 15
-  if ($receipt.state -notin @('ready', 'starting')) {
-    throw "DESKTOP_MAINTENANCE_UNAVAILABLE: $($receipt.state) / $($receipt.reason)。未开始构建或安装，请先完成现有维护或从托盘退出。"
-  }
-}
-
 function Stop-DesktopForDeployment {
   param([string]$InstallDir, [string]$ConfigRoot)
   $installRoot = [IO.Path]::GetFullPath($InstallDir).TrimEnd('\', '/')
@@ -109,43 +28,31 @@ function Stop-DesktopForDeployment {
     throw '安装目录中的 CLI 或 MCP 正在使用，请先退出对应工具。'
   }
   if ($running.Count -gt 0) {
-    Write-Host "[desktop:auto] 检测到桌面端正在运行（PID $($running.Id -join ', ')），正在自动关闭 ..." -ForegroundColor Cyan
+    Write-Host "[desktop:auto] 检测到桌面端正在运行（PID $($running.Id -join ', ')），正在优雅关闭 ..." -ForegroundColor Cyan
     $hosts = @($running | Where-Object { $_.ProcessName -in @('Huiyu','ai-cg-studio-desktop') })
-    if ($hosts.Count -eq 1) {
-      try {
-        $receipt = Invoke-DesktopMaintenance -InstallDir $installRoot -ConfigRoot $ConfigRoot -Command shutdown -TimeoutSeconds 12
-        if ($receipt.state -eq 'drained') {
-          $deadline = [DateTime]::UtcNow.AddSeconds(12)
-          while (@(Get-DesktopInstallationProcesses -InstallDir $installRoot).Count -gt 0 -and [DateTime]::UtcNow -lt $deadline) {
-            Start-Sleep -Milliseconds 100
-          }
-        } else {
-          Write-Host "[desktop:warn] 维护退出未完成（$($receipt.state)），改为自动关闭桌面端进程 ..." -ForegroundColor Yellow
-        }
-      } catch {
-        Write-Host "[desktop:warn] 受控维护退出不可用，改为自动关闭桌面端进程 ..." -ForegroundColor Yellow
-      }
-    }
-
-    $remainingHosts = @(Get-DesktopInstallationProcesses -InstallDir $installRoot | Where-Object { $_.ProcessName -in @('Huiyu','ai-cg-studio-desktop') })
-    if ($remainingHosts.Count -gt 0) {
-      foreach ($proc in $remainingHosts) {
+    if ($hosts.Count -gt 0) {
+      foreach ($proc in $hosts) {
         try { $null = $proc.CloseMainWindow() } catch { }
       }
-      $deadline = [DateTime]::UtcNow.AddSeconds(3)
+      $deadline = [DateTime]::UtcNow.AddSeconds(5)
       while (@(Get-DesktopInstallationProcesses -InstallDir $installRoot).Count -gt 0 -and [DateTime]::UtcNow -lt $deadline) {
         Start-Sleep -Milliseconds 100
       }
     }
 
     $remaining = @(Get-DesktopInstallationProcesses -InstallDir $installRoot)
-    if (@($remaining | Where-Object { $_.ProcessName -in @('huiyu-cli','huiyu-mcp','cli-anything-huiyu','node') }).Count) {
+    if (@($remaining | Where-Object { $_.ProcessName -in @('huiyu-cli','huiyu-mcp','cli-anything-huiyu') }).Count) {
       throw '命令行或扩展进程仍在使用安装文件，请退出对应工具后重试。'
     }
     if ($remaining.Count -gt 0) {
       Write-Host "[desktop:auto] 正在结束残留桌面端进程（PID $($remaining.Id -join ', ')）..." -ForegroundColor Yellow
-      foreach ($proc in $remaining) {
-        try { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue } catch { }
+      # Stop desktop host first so its gateway monitor does not respawn huiyu-runtime / channel node children.
+      foreach ($group in @(@('Huiyu','ai-cg-studio-desktop'), @('huiyu-runtime'), @('node'))) {
+        $batch = @(Get-DesktopInstallationProcesses -InstallDir $installRoot | Where-Object { $_.ProcessName -in $group })
+        foreach ($proc in $batch) {
+          try { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue } catch { }
+        }
+        if ($batch.Count -gt 0) { Start-Sleep -Milliseconds 300 }
       }
       $deadline = [DateTime]::UtcNow.AddSeconds(8)
       while (@(Get-DesktopInstallationProcesses -InstallDir $installRoot).Count -gt 0 -and [DateTime]::UtcNow -lt $deadline) {
@@ -185,24 +92,24 @@ function Stop-DesktopForDeployment {
 
 function Wait-DesktopDeploymentReady {
   param([string]$InstallDir, [string]$ConfigRoot, [int]$TimeoutSeconds = 120)
+  $installRoot = [IO.Path]::GetFullPath($InstallDir)
   $deadline = [DateTime]::UtcNow.AddSeconds($TimeoutSeconds)
-  $lastFailure = 'DESKTOP_STARTING'
   while ([DateTime]::UtcNow -lt $deadline) {
-    try {
-      $status = Invoke-DesktopMaintenance -InstallDir $InstallDir -ConfigRoot $ConfigRoot -Command status -TimeoutSeconds 5
-      if ($status.state -eq 'ready') { return $status }
-      if ($status.state -eq 'blocked') { throw 'DESKTOP_MAINTENANCE_BLOCKED' }
-      $lastFailure = [string]$status.state
-    } catch { $lastFailure = $_.Exception.Message }
-    Start-Sleep -Milliseconds 500
+    $procs = @(Get-DesktopInstallationProcesses -InstallDir $installRoot)
+    $hostProc = $procs | Where-Object { $_.ProcessName -in @('Huiyu','ai-cg-studio-desktop') } | Select-Object -First 1
+    $gatewayProc = $procs | Where-Object { $_.ProcessName -eq 'huiyu-runtime' } | Select-Object -First 1
+    if ($hostProc -and $gatewayProc) {
+      return [pscustomobject]@{ hostPid = [int]$hostProc.Id; state = 'ready' }
+    }
+    Start-Sleep -Milliseconds 300
   }
-  throw "DESKTOP_STARTUP_UNCONFIRMED: $lastFailure。安装已完成，但启动未获身份验证；未停止应用或删除资料。"
+  throw 'DESKTOP_STARTUP_TIMEOUT: 安装已完成，但桌面端或网关进程未在预期时间内启动。'
 }
 
 function Show-DesktopDeploymentWindow {
   param([string]$InstallDir, [string]$ConfigRoot, [int]$HostPid)
-  $identity = Get-DesktopMaintenanceIdentity -InstallDir $InstallDir -ConfigRoot $ConfigRoot
-  if ($identity.hostPid -ne $HostPid) { throw 'DESKTOP_MAINTENANCE_IDENTITY: 启动确认后运行实例已变化，未操作未知窗口。' }
+  $runningHost = Get-Process -Id $HostPid -ErrorAction SilentlyContinue
+  if (-not $runningHost) { throw 'DESKTOP_HOST_EXITED: 桌面端进程已退出。' }
   $mode = 'companion'
   $preferences = Join-Path $ConfigRoot 'companion-preferences.json'
   if (Test-Path -LiteralPath $preferences -PathType Leaf) {
@@ -254,7 +161,7 @@ public static class HuiyuDesktopDeploymentWindow {
 }
 '@
   }
-  $deadline = [DateTime]::UtcNow.AddSeconds(10)
+  $deadline = [DateTime]::UtcNow.AddSeconds(25)
   $requestedWindow = [IntPtr]::Zero
   while ([DateTime]::UtcNow -lt $deadline) {
     $window = [HuiyuDesktopDeploymentWindow]::Find([uint32]$HostPid, $title)
@@ -266,7 +173,7 @@ public static class HuiyuDesktopDeploymentWindow {
     }
     Start-Sleep -Milliseconds 100
   }
-  throw "DESKTOP_WINDOW_UNCONFIRMED: 宿主与网关已就绪，但未确认 $title 窗口可见。"
+  throw "DESKTOP_WINDOW_UNCONFIRMED: 宿主与网关已就绪，但未能显示 $title 窗口。"
 }
 
 function Assert-DesktopDeploymentStopped {

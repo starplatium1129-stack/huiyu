@@ -20,7 +20,7 @@ export default {
   presetExample: "e.g. Favorite Anima portraits",
   saving: "Saving…",
   save: "Save current preset",
-  unreadable: "Could not load {skipped} presets. The original records have been kept.",
+  unreadable: "Could not load {skipped} presets.",
   engine: "Engine",
   allEngines: "All engines",
   model: "Model / checkpoint",

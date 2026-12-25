@@ -15,7 +15,8 @@ import { tComposablesScene } from '@/i18n/composablesScene'
 export function applyGeneratedSceneSettings(value: unknown, input: UseDirectorPopularInput): string[] {
   const recipe = parseGeneratedRecipe(value)
   input.pb.randomVariation = null
-  const { pb, sd, animaState, patchAnimaState, setDrawEngine, applyModel } = input
+  const { pb, animaState, patchAnimaState, setDrawEngine, applyModel } = input
+  if (recipe.engine === 'sd') return [tComposablesScene('origEngineUnavailable')]
   const parameters = recipe.parameters
   const notes: string[] = []
   const character = parameters.characterId || parameters.character
@@ -39,63 +40,43 @@ export function applyGeneratedSceneSettings(value: unknown, input: UseDirectorPo
   const size = savedSize && /^\d{3,4}x\d{3,4}$/.test(savedSize)
     && savedSize.split('x').every(part => Number(part) >= 512 && Number(part) <= 4096 && Number(part) % 8 === 0) ? savedSize : undefined
   if (savedSize && !size) notes.push(tComposablesScene('origSizeInvalid'))
-  if (recipe.engine === 'sd') {
-    if (modelId && (sd.models.value.includes(modelId) || sd.checkpoint.value === modelId)) {
-      pb.sdModelName = modelId
-      pb.applyModelProfile(modelId, { applySize: false })
-    } else notes.push(modelId ? tComposablesScene('origCheckpointUnavailable', { modelId }) : tComposablesScene('noCheckpointRecorded'))
-    if (size) { input.sdSize.value = size; pb.sdParams.size = size; pb.markParamTouched('size') }
-    for (const key of ['cfg', 'steps', 'hiresScale', 'hiresSteps', 'hiresDenoise'] as const) {
-      const value = number(parameters[key])
-      if (value !== undefined) { pb.sdParams[key] = value; pb.markParamTouched(key) }
-    }
-    for (const key of ['sampler', 'scheduler', 'hiresUpscaler'] as const) {
-      if (typeof parameters[key] === 'string') { pb.sdParams[key] = parameters[key]; pb.markParamTouched(key) }
-    }
-    for (const key of ['hiresFix', 'faceDetailer'] as const) {
-      if (typeof parameters[key] === 'boolean') { pb.sdParams[key] = parameters[key]; pb.markParamTouched(key) }
-    }
-    const seed = number(parameters.seed)
-    if (seed !== undefined) { pb.sdParams.seed = seed; pb.sdParams.seedLock = seed >= 0; pb.markParamTouched('seed'); pb.markParamTouched('seedLock') }
-  } else {
-    const model = animaState.value.models.find(item => item.id === modelId && item.family === recipe.engine && item.available !== false)
-    if (modelId) {
-      // applyModel records ownership of defaults, so the status refresh cannot reset a valid restored model's parameters.
-      applyModel(modelId)
-      if (!model) notes.push(tComposablesScene('origCheckpointUnconfirmed', { modelId }))
-    } else notes.push(tComposablesScene('noCheckpointRecorded'))
-    const patch: Partial<AnimaGenerationState> = { family: recipe.engine, styleLoraId: '' }
-    if (size) {
-      const [width, height] = size.split('x').map(Number)
-      if (!supportsDrawingSize(model, size)) notes.push(tComposablesScene('origSizeUnsupported', { size }))
-      patch.width = width; patch.height = height
-    }
-    for (const key of ['cfg', 'steps', 'hiresScale', 'hiresDenoise', 'loraStrength'] as const) {
-      const value = number(parameters[key]); if (value !== undefined) patch[key] = value
-    }
-    for (const key of ['sampler', 'scheduler'] as const) if (typeof parameters[key] === 'string') patch[key] = parameters[key]
-    if (typeof parameters.hiresFix === 'boolean') patch.hiresFix = parameters.hiresFix
-    const seed = number(parameters.seed); if (seed !== undefined) patch.seed = seed >= 0 ? seed : null
-    const binding = endfieldAnimaBinding(pb.isPopular && pb.subject.kind === 'popular' ? pb.subject.characterId : null, recipe.engine, patch.modelId ?? animaState.value.modelId)
-    const loraId = pb.isPopular ? binding?.loraId : parameters.noLora === true ? undefined : parameters.loraId
-    if (!pb.isPopular && (pb.char === 'nene' || pb.char === 'natsume') && recipe.engine === 'anima') {
-      if (parameters.noLora === true) patch.characterLoraEnabled = false
-      else if (loraId || parameters.noLora === false) patch.characterLoraEnabled = true
-    }
-    if (recipe.engine === 'anima' && loraId) {
-      patch.loraId = loraId
-      if (binding && parameters.loraStrength === undefined) patch.loraStrength = binding.loraStrength
-      if (!animaState.value.loras.some(lora => lora.id === loraId && lora.available !== false)) notes.push(tComposablesScene('origCharLoraUnconfirmed'))
-    } else patch.loraId = ''
-    if (recipe.engine === 'krea2') {
-      const styles = readKreaStyles(parameters)
-      Object.assign(patch, kreaStyleState(styles), { kreaStyleRecipeId: parameters.kreaStyleRecipeId ?? '' })
-      for (const row of styles) {
-        if (!animaState.value.styleLoras.some(lora => lora.id === row.id && lora.available)) notes.push(tComposablesScene('origStyleLoraUnconfirmed', { id: row.id }))
-      }
-    }
-    patchAnimaState(patch)
+  const model = animaState.value.models.find(item => item.id === modelId && item.family === recipe.engine && item.available !== false)
+  if (modelId) {
+    // applyModel records ownership of defaults, so the status refresh cannot reset a valid restored model's parameters.
+    applyModel(modelId)
+    if (!model) notes.push(tComposablesScene('origCheckpointUnconfirmed', { modelId }))
+  } else notes.push(tComposablesScene('noCheckpointRecorded'))
+  const patch: Partial<AnimaGenerationState> = { family: recipe.engine, styleLoraId: '' }
+  if (size) {
+    const [width, height] = size.split('x').map(Number)
+    if (!supportsDrawingSize(model, size)) notes.push(tComposablesScene('origSizeUnsupported', { size }))
+    patch.width = width; patch.height = height
   }
+  for (const key of ['cfg', 'steps', 'hiresScale', 'hiresDenoise', 'loraStrength'] as const) {
+    const value = number(parameters[key]); if (value !== undefined) patch[key] = value
+  }
+  for (const key of ['sampler', 'scheduler'] as const) if (typeof parameters[key] === 'string') patch[key] = parameters[key]
+  if (typeof parameters.hiresFix === 'boolean') patch.hiresFix = parameters.hiresFix
+  const seed = number(parameters.seed); if (seed !== undefined) patch.seed = seed >= 0 ? seed : null
+  const binding = endfieldAnimaBinding(pb.isPopular && pb.subject.kind === 'popular' ? pb.subject.characterId : null, recipe.engine, patch.modelId ?? animaState.value.modelId)
+  const loraId = pb.isPopular ? binding?.loraId : parameters.noLora === true ? undefined : parameters.loraId
+  if (!pb.isPopular && (pb.char === 'nene' || pb.char === 'natsume') && recipe.engine === 'anima') {
+    if (parameters.noLora === true) patch.characterLoraEnabled = false
+    else if (loraId || parameters.noLora === false) patch.characterLoraEnabled = true
+  }
+  if (recipe.engine === 'anima' && loraId) {
+    patch.loraId = loraId
+    if (binding && parameters.loraStrength === undefined) patch.loraStrength = binding.loraStrength
+    if (!animaState.value.loras.some(lora => lora.id === loraId && lora.available !== false)) notes.push(tComposablesScene('origCharLoraUnconfirmed'))
+  } else patch.loraId = ''
+  if (recipe.engine === 'krea2') {
+    const styles = readKreaStyles(parameters)
+    Object.assign(patch, kreaStyleState(styles), { kreaStyleRecipeId: parameters.kreaStyleRecipeId ?? '' })
+    for (const row of styles) {
+      if (!animaState.value.styleLoras.some(lora => lora.id === row.id && lora.available)) notes.push(tComposablesScene('origStyleLoraUnconfirmed', { id: row.id }))
+    }
+  }
+  patchAnimaState(patch)
   pb.setArtistStyleIds([...(parameters.artistStyleIds || [])])
   notes.push(tComposablesScene('promptRecompileNote'))
   return notes

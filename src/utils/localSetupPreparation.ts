@@ -89,9 +89,14 @@ export function firstDrawingRoute(modelId: string, family: SetupDrawingFamily) {
   return { path: '/prompt-builder', query: { preparedModel: modelId, firstDraw: '1', engine } }
 }
 
+/** Strips Windows extended-length verbatim disk prefix (`\\?\`) for display and path checks. */
+export function stripWindowsVerbatimPrefix(path: string | null | undefined): string {
+  return (path ?? '').trim().replace(/^\\\\\?\\/, '')
+}
+
 /** Detects an unmodified default Windows AppData AI workspace on the system drive (e.g. C:\Users\...\AppData\Roaming\...\AI). */
 export function isDefaultSystemAiWorkspace(path: string | null | undefined): boolean {
-  const normalized = (path ?? '').trim().replaceAll('/', '\\')
+  const normalized = stripWindowsVerbatimPrefix(path).replaceAll('/', '\\')
   return /^c:\\.*\\appdata\\(?:roaming|local)\\.+\\ai\\?$/i.test(normalized)
 }
 

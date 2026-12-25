@@ -15,10 +15,7 @@ import {
 import { usePromptWorkspaceActions, useResultRestoreOwner } from './usePromptWorkspaceActions';
 
 import { useAnimaInpaint } from '@/composables/generation/useAnimaInpaint';
-import { useLegacySdTasks } from '@/composables/generation/useLegacySdTasks';
 import { usePromptDeepLink } from '@/composables/prompt/usePromptDeepLink';
-import { usePromptSdQueue } from '@/composables/prompt/usePromptSdQueue';
-import { legacySdHistoryFields } from '@/application/artwork/taskResultHistory';
 
 
 import { usePromptLifecycle, usePromptMaterials } from './usePromptLifecycle';
@@ -42,7 +39,6 @@ export function usePromptWorkspace() {
     const pb = usePromptBuilderStore();
     const draftRecovery = usePromptDraftRecovery(pb);
     const sceneStore = useSceneStore();
-    const sd = useLegacySdTasks();
     const { inspector, materialDrawer, voiceStudioRef, batchOpen, batchRunning, autoSaveToGallery } = usePromptWorkspaceUi(route);
     const currentCharacterId = computed(() => pb.subject.kind === 'popular' ? pb.subject.characterId : pb.char);
     const currentCharacterThemeStyle = useCharacterAtmosphere(() => currentCharacterId.value, () => sceneStore.drawingProfiles);
@@ -57,7 +53,7 @@ export function usePromptWorkspace() {
     const compositionPreparing = ref(false), cancelCompositionPreparation = ref<(() => void) | null>(null);
     const restore = useResultRestoreOwner(route);
     const { getRestoreOwner } = restore;
-    const { drawEngine, resultContext, animaCastActive, animaSession } = usePromptSubmission(pb, {
+    const { drawEngine, animaCastActive, animaSession } = usePromptSubmission(pb, {
         getRequest: () => engine.buildAnimaRequest(),
         getRestoreOwner,
         restoreResult: owner => tempResultTools.restoreTempResult(owner),
@@ -69,9 +65,9 @@ export function usePromptWorkspace() {
         },
     })
     const { state: animaState, patchState: patchAnimaState, modelId: animaModelId, refreshBackend: refreshAnimaBackend, syncCharacter: syncAnimaCharacter, applyModel, generate: generateAnima, cancel: cancelAnimaJob, clearResult: clearAnimaResult } = animaSession;
-    const unified = useUnifiedPromptAssembly(pb, sd.checkpoint, drawEngine, animaModelId, computed(() => animaCastActive.value
+    const unified = useUnifiedPromptAssembly(pb, computed(() => pb.sdModelName), drawEngine, animaModelId, computed(() => animaCastActive.value
         || !pb.isPopular && animaState.value.characterLoraEnabled === false ? '' : animaState.value.loraId), computed(() => animaState.value.kreaStyleRecipeId));
-    const { currentTraits, modelProfile } = unified.studio;
+    const { currentTraits } = unified.studio;
     const livePrompt = unified.positivePrompt;
     const effectiveNegative = unified.negativePrompt;
     const previewPromptView = unified.previewPrompt;
@@ -82,7 +78,6 @@ export function usePromptWorkspace() {
     // ── 引擎协调层（2026-08-28 编排下沉）──────────────────────────────────────
     const engine = useDirectorEngine({
         pb,
-        sd,
         sdSize,
         drawEngine,
         animaState,
@@ -109,7 +104,6 @@ export function usePromptWorkspace() {
         getAnimaSettingsRevision: animaSession.getSettingsRevision,
         voiceStudioRef,
         pb,
-        sd,
         drawEngine,
         setDrawEngine,
         applyRecommendedSize,
@@ -123,54 +117,37 @@ export function usePromptWorkspace() {
     });
     const { popularCategory, showAllBlueprints, refreshManagedRoute, popularBlueprintPool, blueprintCategories, resetBlueprintRotation, selectPopularSource, selectPopularCharacter, selectPopularOutfit, selectBlueprint, applyPreparedModel, syncManagedRoute, restorePopularDraft } = materials.popular;
     const { sceneLimit, sceneCollection, setDirectorMode, selectScene, currentBlueprintData, handleLoadBlueprint } = materials;
-    // ── SD 出图任务执行 + 队列（已下沉 usePromptSdQueue）──────────────────────
-    const { sdErrorReport, runJob, sdQueue, restoredCount } = usePromptSdQueue({
-        pb,
-        sd,
-        setResultContext: (ctx) => { resultContext.value = ctx; },
-        onGenerated: url => { resultRevealUrl.value = url; },
-    });
     // ── 未入册成片临时缓冲（F2）+ 舞台↔作品册锚点 + 手动入册 ──────────────────
     const { compare, tempResultTools, compareSaving, saveCompareSnapshot, applyCompareSeed } = usePromptResults({
         sdSize,
         onResultRetained: animaSession.acknowledgeResult,
         onResultDiscarded: animaSession.discardResult,
         pb,
-        sd,
         drawEngine,
         animaState,
         patchAnimaState,
         displayResultUrl,
         displayResultSeed,
         generationBusy,
-        livePrompt,
-        negativePrompt: effectiveNegative,
-        legacyResultFields: () => legacySdHistoryFields({
-            params: pb.sdParams, model: pb.sdModelName || sd.checkpoint.value || '', profile: modelProfile.value?.id || '',
-            size: sdSize.value, provider: sd.provider.value || 'webui', loras: sd.lastLoras.value,
-        }),
-        resultContext,
         autoSaveToGallery,
         setDrawEngine,
     });
     const { displayedResultHistoryId, resultArchived, savingResult, resultTemporary, saveCurrentResult, restoreTempResult, discardTemp } = tempResultTools;
     const { prevResult, compareOpen } = compare;
     const { capturedScene, capturingScene, captureScene, closeSceneCapture } = useGeneratedSceneCapture({
-        engine: drawEngine, url: displayResultUrl, busy: generationBusy, anima: animaState,
-        sdContext: resultContext, sdPrompt: sd.resultPrompt, flash: message => pb.flash(message),
+        url: displayResultUrl, busy: generationBusy, anima: animaState,
+        flash: message => pb.flash(message),
     });
     // ── 出视频 / 分镜短片（编排已下沉 usePromptVideoBridge）──────────────────
     const { goToVideo: goVideoBridge, shotsPending, transferBusy, refreshShotsPending, addToShots, goToShots: goShotsNav, handleHistoryToShots, handleHistoryToShotsBatch } = usePromptVideoBridge({
         getRestoreOwner,
         displayResultUrl,
-        drawEngine,
         livePrompt,
-        sdResultPrompt: sd.resultPrompt,
         animaState,
         story: () => pb.story,
         sceneId: () => pb.sceneId,
         subject: () => pb.subject,
-        resultContext: () => drawEngine.value !== 'sd' ? (animaState.value.resultContext ?? null) : resultContext.value,
+        resultContext: () => animaState.value.resultContext ?? null,
         flash: message => pb.flash(message),
     });
     async function goToVideo() { await goVideoBridge(path => router.push(path)); }
@@ -198,13 +175,12 @@ export function usePromptWorkspace() {
     const { inpaintOpen, inpaintOriginalUrl, inpaintCompareActive, cancelInpaintPreparation, clearInpaintOriginal } = inpaint;
     const {
         captureInterrogateTarget, handleInterrogateError, copyPrompt, cancelGeneration,
-        onArtistLimitReached, queuePausedReason, retryAnima, hasStashedResult,
+        onArtistLimitReached, retryAnima, hasStashedResult,
         onRestoreStashed, onClearResult, reuseLastSeed, callGenerate, upscaleCurrentResult,
     } = usePromptWorkspaceActions({
         pb, route, restore, drawEngine, animaSession, engine, livePrompt, previewPromptView,
         generationBusy, resultRevealUrl, generationPreparing, hiresPreparing, compositionPreparing, cancelCompositionPreparation,
         cancelInpaintPreparation, clearInpaintOriginal, discardTemp,
-        sdQueue, sdErrorReport, restoredCount,
     });
     const drawingNavigation = useDrawingNavigation();
     const nativeHistoryRecipe = ref<ArtworkRecord | null>(null);
@@ -253,17 +229,17 @@ export function usePromptWorkspace() {
         compositionBindings, materialBindings, renderBindings, styleBindings,
         healthBindings, deliveryBindings, dialogBindings,
     } = createPromptWorkspaceBindings({
-        pb, sceneStore, sd, drawEngine, currentCharacterId, animaSession, engine,
-        generationBusy, generationPresentation, unified, materials, sdQueue, runJob,
+        pb, sceneStore, drawEngine, currentCharacterId, animaSession, engine,
+        generationBusy, generationPresentation, unified, materials,
         inpaint, compare, compareSaving, saveCompareSnapshot, applyCompareSeed, displayedResultHistoryId, inpaintPreparing, compositionPreparing,
         cancelCompositionPreparation, voiceStudioRef, autoSaveToGallery, batchRunning, batchOpen,
         engineTitle, resetSdParams, reuseSuccessfulRecipe, reuseLastSeed, retryAnima,
-        onArtistLimitReached, copyPrompt, queuePausedReason,
+        onArtistLimitReached, copyPrompt,
         retryInitialization: () => retryInitialization(),
     });
     const { retryInitialization, completeSceneLink } = usePromptLifecycle({
         draftRecovery, getRestoreOwner,
-        router, generationBusy, applyPreparedModel, refreshShotsPending, refreshAnimaBackend, drawEngine, sd,
+        router, generationBusy, applyPreparedModel, refreshShotsPending, refreshAnimaBackend, drawEngine,
         pb, sceneCollection, applyDeepLink, hasFailedDeepLink, isSceneLink, isAppliedSceneLink, confirmAppliedSceneLink, route, displayResultUrl, restoreTempResult, sdSize,
         refreshManagedRoute, restorePopularDraft,
         engineOnline, livePrompt, callGenerate, effectiveNegative,
@@ -272,7 +248,7 @@ export function usePromptWorkspace() {
     });
     return {
         capturedScene, capturingScene, captureScene, closeSceneCapture, historyReuse, deepLinkError, retryingDeepLink, retryDeepLink,
-        pb, displayResultUrl, resultRevealUrl, currentCharacterThemeStyle, sd,
+        pb, displayResultUrl, resultRevealUrl, currentCharacterThemeStyle,
         animaSession, setDirectorMode, engineOnline, engineStatusText,
         recheckEngineConnection, drawEngineLabel, currentBlueprintData, handleLoadBlueprint, route, currentTraits,
         selectPopularSource, selectPopularCharacter, selectPopularOutfit, resumeHistory, duplicateHistory, deleteHistory,
@@ -283,7 +259,7 @@ export function usePromptWorkspace() {
         callGenerate, inpaintOpen, inspector, materialDrawer, upscaleCurrentResult, goToVideo,
         addToShots, goToShots, saveResult, compareOpen, onClearResult, onRestoreStashed,
         captureInterrogateTarget, handleInterrogateError, genBarSize, animaBarSizes, generationPresetSummary, generateBlockReason,
-        cancelGeneration, outfitOverridden, sdQueue,
+        cancelGeneration, outfitOverridden,
         materialBindings, renderBindings, styleBindings, healthBindings, deliveryBindings, dialogBindings, compositionBindings, mossPlan: unified.mossPlan,
         nativeHistoryRecipe, draftReady: computed(() => draftRecovery.initialized),
         recipePreviewContext: { engine: drawEngine, kreaStyleRecipeId: () => animaState.value.kreaStyleRecipeId, animaRequest: () => engine.buildAnimaRequest(true) },

@@ -22,7 +22,7 @@ export default {
   noOutfits: "No outfit is available for this character. Complete and stage an outfit plan first.",
   incomplete: "The linked character’s drawing profile is incomplete.",
   identityOnly: "Character identity only",
-  baseMissing: "The original record has no base model. The selected preview model is used. ",
+  baseMissing: "No base model saved. Using the selected preview model. ",
   provenance: "From generated image · {value}. {value2}Saved image parameters are recompiled under current rules and may differ from the original prompt.",
   editing: "Current edits",
   staged: "Staged changes",

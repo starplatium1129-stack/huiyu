@@ -43,7 +43,7 @@ impl Failure {
             "MUSE_BATCH_CONFLICT" => Some("核对原编号的参数。提交不同任务时使用 key 生成新编号。"),
             "MUSE_BATCH_NOT_FOUND" => Some("核对目标出图机和批次编号，用 recent 查询近期回执。"),
             "QQ_MUSE_SEND_UNCERTAIN" => {
-                Some("请先确认目标会话是否已收到消息，重试务必沿用原 requestKey 和原内容。")
+                Some("请先检查目标会话是否已收到消息，如需重试请使用原 requestKey 和原内容。")
             }
             "VIDEO_UNAVAILABLE" => {
                 Some("请检查主力机视频生成引擎配置与运行状态，或运行 health / video status。")
@@ -195,7 +195,7 @@ pub fn chat_receipt(mut value: Value) -> Value {
     }
     let mut summary = json!({
         "ok":value.get("ok").filter(|v| !v.is_null()).unwrap_or(&Value::Bool(true)),
-        "truncated":true, "message":"回执超过聊天可显示的长度，请用相同的只读命令读取完整回执。"
+        "truncated":true, "message":"结果过长，请用相同查询命令获取完整内容。"
     });
     if let Some(key) = value.get("batchKey") {
         summary["batchKey"] = key.clone();

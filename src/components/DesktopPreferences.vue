@@ -45,7 +45,6 @@
             @click="saveStartPageValue(page.value)"
           >{{ t(page.labelKey) }}</button>
         </div>
-        <button v-if="pageStatus === 'failed' || pageStatus === 'unconfirmed'" type="button" class="btn btn-ghost btn-sm" @click="retrySave">{{ t('retrySave') }}</button>
       </fieldset>
     </div>
 
@@ -56,12 +55,11 @@
 
 <script setup lang="ts">
 import { desktopShellText as t, type DesktopShellMessageKey } from '@/i18n/desktopShell'
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities'
 import AnimatedSelection from '@/components/visual/AnimatedSelection.vue'
 import DesktopShellPreferences from './DesktopShellPreferences.vue'
 import DesktopRecoveryPreferences from './DesktopRecoveryPreferences.vue'
-import { prepareSettingRetry, settingWriteState } from '@/storage/settingWrites'
 import { settingsRepository } from '@/storage/settingsRepository'
 import { desktopPages, DESKTOP_START_PAGE_SETTING } from '@/storage/desktopPreferences'
 import type { DesktopStartupMode } from '@/types/desktop'
@@ -86,7 +84,7 @@ const startPageOptions = [
 ] as const
 const statusKeys = {
   idle: 'statusIdle', reading: 'statusReading', readFailed: 'statusReadFailed',
-  saving: 'statusSaving', saved: 'statusSaved', failed: 'statusFailed', unconfirmed: 'statusUnconfirmed',
+  saving: 'statusSaving', saved: 'statusSaved', failed: 'statusFailed',
 } as const
 const preferences = ref<HTMLElement | null>(null)
 const startupMode = ref<DesktopStartupMode>()
@@ -126,46 +124,22 @@ async function saveStartupMode(value: DesktopStartupMode) {
 onMounted(readStartupMode)
 
 const startPage = ref(settingsRepository.get(DESKTOP_START_PAGE_SETTING) || '/')
-const pageStatus = ref<'idle' | 'saving' | 'saved' | 'failed' | 'unconfirmed'>('idle')
+const pageStatus = ref<'idle' | 'saving' | 'saved' | 'failed'>('idle')
 let saveGeneration = 0
-let pageRetry: ReturnType<typeof prepareSettingRetry>
-// A retry in the global notice can also settle the local error. Only the
-// captured write's own receipt and a matching readback can declare success.
-function reconcilePageRetry() {
-  if (!pageRetry) return
-  const state = pageRetry.reconcile()
-  if (state === 'saved') pageRetry = undefined
-  pageStatus.value = state === 'saved' && settingsRepository.get(DESKTOP_START_PAGE_SETTING) !== startPage.value ? 'failed' : state
-}
-watch(settingWriteState, reconcilePageRetry)
 onBeforeUnmount(() => { saveGeneration++ })
-function retrySave(event: MouseEvent) {
-  if (document.activeElement === event.currentTarget)
-    preferences.value?.querySelector<HTMLElement>('.desktop-page-grid [role="radio"][tabindex="0"]')?.focus({ preventScroll: true })
-  void saveStartPageValue(startPage.value)
-}
 
 async function saveStartPageValue(value: string | number) {
   const parsed = DESKTOP_START_PAGE_SETTING.parse(String(value))
   if (!parsed || (parsed === startPage.value && pageStatus.value === 'saving')) return
   const generation = ++saveGeneration
-  const retry = startPage.value === parsed ? pageRetry : undefined
-  pageRetry = undefined
   startPage.value = parsed
   pageStatus.value = 'saving'
-  // set() confirms this specific setting. A later sound/theme write must not
-  // hold its acknowledgement or turn it into a false failure.
-  let saved = false
-  try { saved = await (retry ? retry.retry() : settingsRepository.set(DESKTOP_START_PAGE_SETTING, parsed)) }
-  catch { /* Keep the selection and offer the same retry as a negative receipt. */ }
-  if (generation !== saveGeneration) return
-  if (saved && settingsRepository.get(DESKTOP_START_PAGE_SETTING) === parsed) {
-    pageStatus.value = 'saved'
-    return
+  try {
+    const saved = await settingsRepository.set(DESKTOP_START_PAGE_SETTING, parsed)
+    if (generation === saveGeneration) pageStatus.value = saved ? 'saved' : 'failed'
+  } catch {
+    if (generation === saveGeneration) pageStatus.value = 'failed'
   }
-  pageRetry = prepareSettingRetry(DESKTOP_START_PAGE_SETTING.key, parsed)
-  pageStatus.value = 'failed'
-  reconcilePageRetry()
 }
 </script>
 
@@ -182,15 +156,14 @@ async function saveStartPageValue(value: string | number) {
 }
 .desktop-pref-head h2 { margin: 0; color: var(--text-primary); font-size: var(--fs-title-sm); }
 .desktop-pref-tag[data-state='readFailed'],
-.desktop-pref-tag[data-state='unconfirmed'],
 .desktop-pref-tag[data-state='failed'] { color: var(--danger-text); }
 .desktop-pref-card {
   display: grid;
   gap: var(--s-4);
-  padding: var(--s-4);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--r-md);
-  background: var(--bg-elevated);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .desktop-pref-group { margin: 0; padding: 0; border: 0; display: grid; gap: var(--s-2); min-inline-size: 0; }
 .desktop-pref-legend {

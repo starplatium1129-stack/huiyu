@@ -3,7 +3,6 @@ import { imageMediaSession } from '@/platform/imageMediaSession'
 import { artworkRepository } from '@/storage/artworkRepository'
 import { withArtworkStaging } from '@/storage/artworkSession'
 import { sameTempResultOwner, tempResultOwner } from '@/utils/tempResult'
-import { registerMigrationArtworkSource } from '@/platform/web/migrationBarrier'
 import { readReferenceCharacter } from './referenceCharacter'
 import { everyNonEmpty } from '@/utils/concurrencyContract'
 import type { PopularOutfit } from '../../types/character'
@@ -78,7 +77,6 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
   let disposed = false, imageVisit = 0
   const active = ref(true)
   const available = () => !disposed && active.value && sameTempResultOwner(owner)
-  const releaseMigration = registerMigrationArtworkSource(() => referenceCards.value.some(card => card.images.some(image => !image.imageId || image.needsSave)))
   let lastAutoIdentity = ''
   function syncLoading() {
     loadingRefAssets.value = operations.size > 0
@@ -135,7 +133,6 @@ export function useReferenceCards(deps: ReferenceCardsDeps) {
   onActivated(() => { active.value = true; restorePreviews() })
   onScopeDispose(() => {
     disposed = true
-    releaseMigration()
     for (const card of operations.keys()) cancelCard(card)
     referenceCards.value.forEach(clearImages)
   })

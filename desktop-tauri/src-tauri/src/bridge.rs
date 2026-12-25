@@ -172,7 +172,7 @@ pub fn is_packaged(app: AppHandle) -> bool {
 }
 
 #[cfg(windows)]
-fn suggest_non_system_workspace(install_root: &std::path::Path) -> Option<(String, u64)> {
+pub(crate) fn suggest_non_system_workspace(install_root: &std::path::Path) -> Option<(String, u64)> {
     use windows_sys::Win32::Storage::FileSystem::{
         GetDiskFreeSpaceExW, GetDriveTypeW, GetLogicalDrives,
     };
@@ -222,8 +222,96 @@ fn suggest_non_system_workspace(install_root: &std::path::Path) -> Option<(Strin
 }
 
 #[cfg(not(windows))]
-fn suggest_non_system_workspace(_install_root: &std::path::Path) -> Option<(String, u64)> {
+pub(crate) fn suggest_non_system_workspace(_install_root: &std::path::Path) -> Option<(String, u64)> {
     None
+}
+
+fn dir_has_entries(dir: &std::path::Path) -> bool {
+    std::fs::read_dir(dir)
+        .ok()
+        .and_then(|mut entries| entries.next())
+        .is_some()
+}
+
+/// On a fresh desktop install (no saved `ai-workspace.json` and no existing files
+/// in legacy `%APPDATA%/.../AI`), automatically provision `X:\HuiyuAI` on the
+/// fixed non-system drive with the most free space (>= 20 GiB) so large downloads
+/// never land on the system drive by default. Existing C: data is strictly preserved.
+pub(crate) fn provision_default_non_system_workspace(paths: &crate::paths::DesktopPaths) -> Option<String> {
+    if paths.ai_workspace_file.is_file() {
+        return None;
+    }
+    let legacy_ai = paths.config_root.join("AI");
+    if legacy_ai.is_dir() && dir_has_entries(&legacy_ai) {
+        return None;
+    }
+    let install_root = if paths.is_packaged {
+        paths.app_root.parent().unwrap_or(&paths.app_root)
+    } else {
+        &paths.app_root
+    };
+    let (candidate_str, _) = suggest_non_system_workspace(install_root)?;
+    let resolved = std::path::absolute(&candidate_str).ok()?;
+    let install_canonical = install_root.canonicalize().ok()?;
+    let mut created_new = false;
+    if !resolved.exists() {
+        let parent = resolved.parent().filter(|p| p.is_dir())?;
+        if has_reparse_point(parent) {
+            return None;
+        }
+        let parent_canonical = parent.canonicalize().ok()?;
+        if parent_canonical.starts_with(&install_canonical) {
+            return None;
+        }
+        std::fs::create_dir(&resolved).ok()?;
+        created_new = true;
+    } else if !resolved.is_dir() {
+        return None;
+    }
+    let cleanup = |created: bool| {
+        if created {
+            let _ = std::fs::remove_dir(&resolved);
+        }
+    };
+    if has_reparse_point(&resolved) {
+        cleanup(created_new);
+        return None;
+    }
+    let canonical = match resolved.canonicalize() {
+        Ok(path) => path,
+        Err(_) => {
+            cleanup(created_new);
+            return None;
+        }
+    };
+    if canonical.starts_with(&install_canonical) {
+        cleanup(created_new);
+        return None;
+    }
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .ok()
+        .map(|d| d.as_nanos())
+        .unwrap_or(0);
+    let probe = canonical.join(format!(".huiyu-write-probe-{}-{stamp}", std::process::id()));
+    let writable = match std::fs::OpenOptions::new().write(true).create_new(true).open(&probe) {
+        Ok(file) => file,
+        Err(_) => {
+            cleanup(created_new);
+            return None;
+        }
+    };
+    drop(writable);
+    if std::fs::remove_file(&probe).is_err() {
+        cleanup(created_new);
+        return None;
+    }
+    let simplified = crate::paths::simplify_path(canonical).to_string_lossy().into_owned();
+    if !crate::window_state::save_ai_workspace(&paths.ai_workspace_file, &simplified) {
+        cleanup(created_new);
+        return None;
+    }
+    Some(simplified)
 }
 
 #[tauri::command]

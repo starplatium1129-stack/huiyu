@@ -18,5 +18,5 @@ export default {
   core: "キャラクターの主要シーン",
   signature: "代表シーン",
   featured: "注目のシーン",
-  review: "確認待ちのシーン",
+  review: "レビュー待ちのシーン",
 } satisfies Readonly<Record<CatalogDocumentMessageKey, string>>

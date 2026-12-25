@@ -1,5 +1,5 @@
 import {
-  confirmProfileKeys, profileLocalStorage, writeProfileLocal, type ProfileWriteReceipt,
+  profileLocalStorage, writeProfileLocal,
   profileLocalStorage as localStorage,
 } from '../platform/web/profileStorage.ts'
 import { CHAT_PREFERENCES_KEY, CHAT_USER_PROFILE_KEY, CHAT_ROOM_BG_KEY } from '../utils/storageKeys.ts'
@@ -19,7 +19,7 @@ export function readChatPreferences(): ChatPreferences | null {
 }
 
 export function createChatPreferences(state: ChatState, options: ChatStorageOptions, onError: (message: string) => void) {
-  let receipt: ProfileWriteReceipt | undefined
+  let latestWrite: Promise<void> | undefined
   const connection = (legacy: () => unknown) => {
     const stored = readChatPreferences()
     return normalizeChatConnection(stored ? { version: STORAGE_VERSION, active: stored.active, settings: stored } : legacy(), profileLocalStorage.getItem('aics_chat_model'), options)
@@ -36,14 +36,15 @@ export function createChatPreferences(state: ChatState, options: ChatStorageOpti
       ? old.apiKey || raw.apiKey || api.apiKey || '' : ''
     return { ...raw, api: undefined, apiKey: undefined, active: stored.active, settings: { ...old, ...stored, apiKey: key } }
   }
-  function save(patch: Partial<ChatPreferences>, configured: boolean, apiRevision: string): ProfileWriteReceipt {
+  function save(patch: Partial<ChatPreferences>, configured: boolean, apiRevision: string) {
     const current = readChatPreferences() || chatPreferencesFromState(state, configured, apiRevision)
     const next = { ...current, ...patch, live2dOutfits: { ...current.live2dOutfits, ...patch.live2dOutfits } }
-    const written = receipt = writeProfileLocal(CHAT_PREFERENCES_KEY, JSON.stringify(next))
-    void written.confirm().catch(() => { if (receipt === written) onError(tStorageChat('chatPrefsUnsaved')) })
+    const written = writeProfileLocal(CHAT_PREFERENCES_KEY, JSON.stringify(next))
+    latestWrite = written
+    void written.catch(() => { if (latestWrite === written) onError(tStorageChat('chatPrefsUnsaved')) })
     return written
   }
-  return { connection, overlay, save, confirm: () => receipt?.confirm() }
+  return { connection, overlay, save, confirm: () => latestWrite }
 }
 
 type ChatRelationship = 'atelier_owner' | 'friend' | 'confidant' | 'lover'
@@ -167,10 +168,14 @@ export function setChatRoomBackground(characterId: string, image: CompanionChatI
   return { entry, saved }
 }
 
-/** A queued profile write is not a saved background yet. */
 export async function setConfirmedChatRoomBackground(characterId: string, image: CompanionChatImage) {
-  if (!setChatRoomBackground(characterId, image).saved) return false
-  await confirmProfileKeys([CHAT_ROOM_BG_KEY])
+  const store = loadChatRoomBackgrounds()
+  store[characterId] = {
+    image,
+    opacity: clampRoomBackgroundOpacity(store[characterId]?.opacity ?? 0.24),
+    enabled: true,
+  }
+  await writeProfileLocal(CHAT_ROOM_BG_KEY, JSON.stringify(store))
   const current = loadChatRoomBackgrounds()[characterId]
   return !!current?.enabled && current.image.path === image.path && current.image.imageId === image.imageId
 }

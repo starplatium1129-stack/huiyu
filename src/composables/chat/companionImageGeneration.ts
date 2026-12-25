@@ -316,7 +316,7 @@ export async function generateCompanionImage(args: CompanionImageArgs, options: 
         catch { throw new Error(tComposablesCompanionLazy('stoppedWaitCancelUnconfirmed', { place: recoveryPlace })) }
       }
       // i18n-ignore: internal AbortError reason
-    throw new DOMException('已停止查看，原图片请求身份仍会在下次绘图时核对', 'AbortError')
+    throw new DOMException('已停止等待', 'AbortError')
     }
     if (error instanceof AcceptedTaskTerminalError && error.taskId === confirmedStop && !draft?.resultId) await forget()
     throw error

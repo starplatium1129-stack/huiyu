@@ -39,8 +39,8 @@ export default {
   add: "Add another ChatGPT account",
   appLimits: "Manage app limits in ChatGPT settings (opens in a new window)",
   usageSettings: "ChatGPT usage and limits",
-  policy: "Usage is shared with ChatGPT on the web and other apps and is subject to OpenAI’s Terms of Use and content policies. For use on this device only; not shared with remote guests.",
+  policy: "For local use only. Shares your ChatGPT allowance under OpenAI’s terms.",
   activeNotice: "Your ChatGPT subscription is in use",
-  usageHelp: "Eligible HUIYU chats use your existing ChatGPT subscription allowance, without extra API key charges. View or adjust this app’s usage limits in ChatGPT settings at any time.",
+  usageHelp: "Uses your ChatGPT subscription with no extra API fees. Adjust limits in ChatGPT settings.",
   dismiss: "Got it",
 } satisfies Readonly<Record<ChatRoomPlanMessageKey, string>>

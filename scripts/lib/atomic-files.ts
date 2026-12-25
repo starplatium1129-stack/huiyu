@@ -30,3 +30,16 @@ export function writeTextAtomic(source: PathLike, content: string): void {
     throw error;
   }
 }
+
+/** Atomically write bytes or UTF-8 text, creating parent directories if needed. */
+export function writeBytesAtomic(file: string, content: string | Buffer): void {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const temporary = path.join(path.dirname(file), `.${path.basename(file)}.${process.pid}.${Date.now()}.tmp`);
+  try {
+    fs.writeFileSync(temporary, content);
+    fs.renameSync(temporary, file);
+  } catch (error) {
+    try { if (fs.existsSync(temporary)) fs.unlinkSync(temporary); } catch { /* Keep the write failure. */ }
+    throw error;
+  }
+}

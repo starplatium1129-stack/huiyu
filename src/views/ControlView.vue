@@ -21,6 +21,11 @@
           </div>
         </nav>
         <div class="control-rail-foot">
+          <button class="control-version-link" type="button" @click="openWhatsNew">
+            <ArchiveIcon name="spark" />
+            <span>{{ t('whatsNew') }}</span>
+            <span class="control-version-badge">v{{ appVersion }}</span>
+          </button>
           <RouterLink class="control-home-link nav-local-home" to="/"><ArchiveIcon name="chevron-down" class="control-back-icon" />{{ t('backToStudio') }}</RouterLink>
           <div class="control-utility-row"><TaskCenterButton /><AppThemeToggle /><AppSoundToggle /></div>
         </div>
@@ -28,7 +33,9 @@
       <div class="control-content">
         <main id="control-main" class="control-shell" tabindex="-1">
           <ControlIntro :title="t(currentSection.labelKey)" :description="currentSection.descriptionKey ? t(currentSection.descriptionKey) : undefined" :group="t(currentSection.groupKey)" :icon="currentSection.icon">
-            <template #actions><RouterLink class="btn btn-ghost btn-sm" to="/guide"><ArchiveIcon name="book" />{{ shellText('guide') }}</RouterLink></template>
+            <template #actions>
+              <RouterLink class="btn btn-ghost btn-sm" to="/guide"><ArchiveIcon name="book" />{{ shellText('guide') }}</RouterLink>
+            </template>
           </ControlIntro>
           <div v-if="statusError" class="control-alert" role="alert">
             <ArchiveIcon name="warning" /><span>{{ statusError }}</span>
@@ -38,14 +45,20 @@
           <!-- Retain opened panels so switching never discards downloads, recovery or unsaved drafts. -->
           <div v-for="item in controlSections" :key="item.id" v-show="activeSection === item.id"
             class="control-section" :data-control-section="item.id" v-content-motion:[sectionMotionDir]="activeSection === item.id" :data-route-arrive="activeSection === item.id ? '' : undefined">
-            <template v-if="visited.has(item.id) || item.id === 'control-setup' && localSetupRequested">
+            <template v-if="visited.has(item.id)">
               <ControlWelcome v-if="item.id === 'control-overview'" />
-              <AsyncPanel v-else-if="item.id === 'control-setup'" :loader="loadSetup" cache-key="control:setup" skeleton="form" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" :active="$route.name === 'control' && activeSection === item.id" :recover-local="localSetupRequested" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
+              <AsyncPanel v-else-if="item.id === 'control-setup'" :loader="loadSetup" cache-key="control:setup" skeleton="form" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" :active="$route.name === 'control' && activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
               <AsyncPanel v-else-if="item.id === 'control-voice'" :loader="loadVoice" skeleton="form" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
               <AsyncPanel v-else-if="item.id === 'control-interrogate'" :loader="loadInterrogateSetup" skeleton="form" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" /></AsyncPanel>
               <AsyncPanel v-else-if="item.id === 'control-library'" :loader="loadLibrary" skeleton="cards" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
               <div v-else-if="item.id === 'control-personalization'" class="control-panel-stack">
-                <section class="panel-card"><h2 class="panel-heading">{{ t('appearanceInteraction') }}</h2><UiLanguageSelector show-save-status /><AppearanceLaunchers /></section>
+                <section class="panel-card control-appearance-card">
+                  <h2 class="panel-heading">{{ t('appearanceInteraction') }}</h2>
+                  <UiLanguageSelector show-save-status />
+                  <div class="control-appearance-launchers">
+                    <AppearanceLaunchers />
+                  </div>
+                </section>
                 <DesktopPreferences />
               </div>
               <AsyncPanel v-else-if="item.id === 'control-services'" :loader="loadServices" skeleton="form" :label="t(item.labelKey)" v-slot="{ component }"><component :is="component" :active="activeSection === item.id" @vue:mounted="panelReady(item.id)" /></AsyncPanel>
@@ -65,8 +78,6 @@ import UiLanguageSelector from '@/components/UiLanguageSelector.vue'
 import { shellText } from '@/i18n/shell'
 import { useMediaQuery } from '@vueuse/core'
 import type { ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
-import { settingsRepository } from '@/storage/settingsRepository'
-import { LOCAL_SETUP_DRAFT_SETTING } from '@/storage/inferenceSetupRecovery'
 import '@/assets/css/fluid-workspaces.css'
 import { onActivated, onDeactivated, onMounted, onUnmounted, ref, watch, computed, nextTick, reactive } from 'vue'
 import { prefetchAsyncPanel, scheduleIdlePrewarm, type AsyncPanelLoader } from '@/utils/asyncPanelCache'
@@ -85,38 +96,15 @@ import StudioSelect from '@/components/ui/StudioSelect.vue'
 import ControlWelcome from '@/components/control/ControlWelcome.vue'
 import ControlOperation from '@/components/control/ControlOperation.vue'
 import { provideControlContext } from '@/composables/control/useControlContext'
+import { openReleaseNotes } from '@/composables/useReleaseNotes'
 import { useNavigationFeedback } from '@/composables/useNavigationFeedback'
-
-function useLocalSetupPanelLoading() {
-  const hasOperation = () => !!settingsRepository.get(LOCAL_SETUP_DRAFT_SETTING)?.operation
-  const localSetupRequested = ref(hasOperation())
-  function checkRecovery() {
-    if (hasOperation()) localSetupRequested.value = true
-  }
-  function onStorage(event: StorageEvent) {
-    if (event.key === null || event.key === LOCAL_SETUP_DRAFT_SETTING.key) checkRecovery()
-  }
-  onMounted(() => {
-    window.addEventListener('huiyu:setup-operation', checkRecovery)
-    window.addEventListener('huiyu:profile-sync-complete', checkRecovery)
-    window.addEventListener('storage', onStorage)
-    // Catch hydration or a late operation receipt between setup and mounting.
-    checkRecovery()
-  })
-  onUnmounted(() => {
-    window.removeEventListener('huiyu:setup-operation', checkRecovery)
-    window.removeEventListener('huiyu:profile-sync-complete', checkRecovery)
-    window.removeEventListener('storage', onStorage)
-  })
-  return { localSetupRequested }
-}
 
 type ControlKey = Parameters<typeof t>[0]
 const controlSections: Array<{ id: string; groupKey: ControlKey; labelKey: ControlKey; icon: ArchiveIconName; descriptionKey?: ControlKey }> = [
   { id: 'control-overview', groupKey: 'gettingStarted', labelKey: 'overview', icon: 'eye' },
   { id: 'control-setup', groupKey: 'gettingStarted', labelKey: 'drawingModels', icon: 'download' },
   { id: 'control-voice', groupKey: 'gettingStarted', labelKey: 'voiceReading', icon: 'sound' },
-  { id: 'control-interrogate', groupKey: 'extensions', labelKey: 'imageAnalysis', icon: 'search' },
+  { id: 'control-interrogate', groupKey: 'gettingStarted', labelKey: 'imageAnalysis', icon: 'search' },
   { id: 'control-library', groupKey: 'gettingStarted', labelKey: 'assets', icon: 'image' },
   { id: 'control-personalization', groupKey: 'preferences', labelKey: 'appearanceDesktop', icon: 'palette' },
   { id: 'control-services', groupKey: 'preferences', labelKey: 'services', icon: 'gear' },
@@ -205,6 +193,10 @@ function useControlNavigation({ imageProvider, statusLoaded, statusError }: Retu
 }
 
 const router = useRouter()
+const appVersion = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : '0.0.0'
+function openWhatsNew() {
+  openReleaseNotes({ version: appVersion })
+}
 const { status } = provideControlContext()
 const { statusError, serviceChecking, canRecheckStatus, recheckStatus } = status
 const { activeSection, currentSection, groups, visited, focusNavigation, panelReady } = useControlNavigation(status)
@@ -217,7 +209,6 @@ watch(activeSection, (next, prev) => {
   }
 }, { flush: 'sync' })
 watch(() => activeSection.value === 'control-share', status.setShareVisible, { immediate: true })
-const { localSetupRequested } = useLocalSetupPanelLoading()
 const compactOptions = computed(() => groups.map(group => ({ label: t(group.key), options: group.sections.map(section => ({ value: section.id, label: t(section.labelKey) })) })))
 const loadInterrogateSetup = () => import('@/components/InterrogateSetupPanel.vue')
 const loadSetup = () => import('@/components/control/ControlSetupPanel.vue')

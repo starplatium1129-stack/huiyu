@@ -479,6 +479,7 @@ function lifecycleChunks(root: string) {
 // 生产时 Rust gateway 直接 serve dist/
 export default defineConfig(async ({ mode }): Promise<UserConfig> => {
   const projectRoot = realpathSync.native(fileURLToPath(new URL('.', import.meta.url)))
+  const appVersion = String((JSON.parse(readFileSync(resolve(projectRoot, 'package.json'), 'utf8')) as { version?: string }).version ?? '0.0.0')
   const tailwindCache = createTailwindComponentCache(projectRoot)
   // Studio controls read the same catalog as the Rust and Python
   // adapters. Keep runner inventories, hashes and other families out of JS.
@@ -538,6 +539,9 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
   return {
   root: projectRoot,
   base: mode === 'desktop' ? './' : '/',
+  define: {
+    __APP_VERSION__: JSON.stringify(appVersion),
+  },
   plugins,
   css: { postcss: { plugins: [studioScrollbarStyles()] } },
   resolve: {

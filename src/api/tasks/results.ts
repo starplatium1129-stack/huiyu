@@ -3,7 +3,7 @@ import { tApiTasks } from '../../i18n/apiTasks'
 import { desktopRuntimeFetch, assertRuntimeTaskSession } from '../../platform/desktop/runtime.ts'
 import type { TaskRecord } from '../../../types/tasks'
 import { downloadBlob } from '../../utils/artworkDownload'
-import { rememberWorkspaceMedia, workspaceMediaAuthority, assertWorkspaceMediaAuthority } from '../../platform/desktop/workspaceMediaSource'
+import { workspaceMediaAuthority, assertWorkspaceMediaAuthority } from '../../platform/desktop/workspaceMediaSource'
 import { IMAGE_RESULT_RETRY_BYTES, readImageResultBody } from '../imageResultBody'
 import { ensureAuthority, base } from './transport'
 import { getRuntimeTaskSummary } from './commands'
@@ -77,7 +77,6 @@ async function readRuntimeResult(source: Awaited<ReturnType<typeof resolveRuntim
         : await initial.blob()
     }
     requestSignal.throwIfAborted(); assertWorkspaceMediaAuthority(source.authority)
-    rememberWorkspaceMedia(blob, media, source.authority)
     return blob
   } finally {
     clearTimeout(stalled)

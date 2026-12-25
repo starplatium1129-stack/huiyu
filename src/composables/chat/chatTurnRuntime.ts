@@ -5,7 +5,6 @@ import { hasChatUserProfile, type ChatUserProfile } from '@/storage/chatPreferen
 import { isLocalStudioHost } from '@/platform/desktop/hostApi'
 import { resolveActiveRpPreset, resolveEffectiveSampling, type ChatRpState } from '@/utils/chatRpSettings'
 import { artworkRepository } from '@/storage/artworkRepository'
-import { assertWorkspaceMediaAuthority, workspaceMediaSource } from '@/platform/desktop/workspaceMediaSource'
 import type { CompanionChatImage } from '@/types/companion'
 import { captureCompanionImageSource } from './chatTurnConnection'
 import type { ChatMessage, ChatProvider } from './chatStorageState'
@@ -25,15 +24,9 @@ export function captureRegenerationImages(images: CompanionChatImage[], controll
         const image = await source.read()
         signal.throwIfAborted()
         if (typeof image === 'string') { urls.push(image); continue }
-        assertWorkspaceMediaAuthority(image.authority)
         const blob = await repository.getImage(image.alias, signal)
         signal.throwIfAborted()
-        assertWorkspaceMediaAuthority(image.authority)
         if (!blob || !blob.size) throw new Error(tComposablesChatLazy('originalImageUnreadable'))
-        const loaded = workspaceMediaSource(blob)
-        if (!loaded || loaded.sha256 !== image.sha256 || loaded.bytes !== image.bytes || loaded.mime !== image.mime) {
-          throw new Error(tComposablesChatLazy('originalImageChangedDuringRead'))
-        }
         urls.push(await new Promise<string>((resolve, reject) => {
           const reader = new FileReader()
           const cleanup = () => signal.removeEventListener('abort', abort)
@@ -41,7 +34,7 @@ export function captureRegenerationImages(images: CompanionChatImage[], controll
     const abort = () => { cleanup(); reader.abort(); reject(new DOMException('已取消', 'AbortError')) }
           reader.onload = () => {
             cleanup()
-            try { signal.throwIfAborted(); assertWorkspaceMediaAuthority(image.authority); resolve(String(reader.result || '')) }
+            try { signal.throwIfAborted(); resolve(String(reader.result || '')) }
             catch (error) { reject(error) }
           }
           reader.onerror = () => { cleanup(); reject(new Error(tComposablesChatLazy('readOriginalImageFailed'))) }

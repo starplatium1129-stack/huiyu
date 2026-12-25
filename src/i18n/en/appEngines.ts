@@ -4,7 +4,7 @@ export default {
   recIgpuLabel: 'iGPU Light · Qwen3.5 4B',
   recIgpuNote: 'Vulkan candidate. Shares system RAM — start with shorter context and release chat when drawing.',
   recApiLabel: 'Prefer API',
-  recApiNote: 'Limited VRAM or unconfirmed hardware. Enter a provider API key to chat.',
+  recApiNote: 'Limited VRAM or undetected GPU. Enter a provider API key to chat.',
   rec4bLabel: 'Light · Qwen3.5 4B',
   rec4bNote: '6–8 GB VRAM candidate, keeps headroom.',
   rec9bLabel: 'Balanced · Qwen3.5 9B',

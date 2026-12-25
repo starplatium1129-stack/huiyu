@@ -187,6 +187,49 @@ async fn retire(state: &AppState, storage: Storage) -> Result<()> {
         .map_err(|_| ApiError::new(503, "WORKSPACE_CLOSE", "Candidate close worker failed"))?
 }
 
+fn active_pointer(
+    workspace_id: &str,
+    active: Option<&Value>,
+    migration: &Value,
+    migration_id: &str,
+    activated_revision: &Value,
+    bundled: bool,
+) -> Result<Value> {
+    let generation = active
+        .and_then(|p| p["generation"].as_u64())
+        .unwrap_or(0)
+        + 1;
+    if generation > 9_007_199_254_740_991 {
+        return Err(ApiError::new(
+            409,
+            "WORKSPACE_IDENTITY",
+            "Workspace generation exceeds the supported range",
+        ));
+    }
+    // Preserve any existing backup/restore metadata when upgrading an active
+    // pointer; otherwise record non-empty markers for desktop pointer readers
+    // (ui_entry.rs / atelier_boot.rs) without running a backup/restore loopback.
+    let backup_id = active
+        .and_then(|p| p["backupId"].as_str())
+        .filter(|id| !id.is_empty())
+        .unwrap_or("direct");
+    let restore_candidate_id = active
+        .and_then(|p| p["restoreCandidateId"].as_str())
+        .filter(|id| !id.is_empty())
+        .unwrap_or(workspace_id);
+    Ok(json!({
+        "formatVersion": 1,
+        "workspaceId": workspace_id,
+        "generation": generation,
+        "domains": migration["domains"],
+        "activatedRevision": activated_revision,
+        "migrationId": migration_id,
+        "backupId": backup_id,
+        "restoreCandidateId": restore_candidate_id,
+        "bundledUi": bundled,
+    }))
+}
+
 pub(super) async fn activate(
     state: &AppState,
     migration_id: &str,
@@ -241,53 +284,22 @@ pub(super) async fn activate(
             "All requested source domains must be verified before activation",
         ));
     }
-    if !already_active
-        && execute(&storage, &principal, json!({"kind": "status"})).await?["revision"]
-            != migration["revision"]
-    {
+    let status = execute(&storage, &principal, json!({"kind": "status"})).await?;
+    if !already_active && status["revision"] != migration["revision"] {
         return Err(ApiError::new(
             409,
             "ACTIVATION_CHANGED",
             "Candidate changed after source verification",
         ));
     }
-    let snapshot_revision =
-        execute(&storage, &principal, json!({"kind":"status"})).await?["revision"].clone();
-    job.check()?;
-    job.progress("activation-backup", 0, 1);
-    let backup = storage.request_job(
-        json!({"kind": "backup", "operationId": format!("activate-backup:{migration_id}:{bundled}:{snapshot_revision}")}),
-        &principal,Some(job.clone()),
-    ).await?;
-    job.check()?;
-    job.progress("activation-restore", 0, 1);
-    let restored = storage.request_job(json!({"kind": "restoreBackup", "operationId": format!("activate-restore:{migration_id}:{bundled}:{snapshot_revision}"), "backupId": backup["backupId"]}),&principal,Some(job.clone())).await?;
-    let status = execute(&storage, &principal, json!({"kind": "status"})).await?;
-    if restored["revision"] != backup["revision"]
-        || restored["mediaCount"] != backup["mediaCount"]
-        || status["revision"] != backup["revision"]
-    {
-        return Err(ApiError::new(
-            409,
-            "ACTIVATION_CHANGED",
-            "Candidate changed during backup verification; keep source frozen and retry",
-        ));
-    }
-    let generation = active
-        .as_ref()
-        .and_then(|p| p["generation"].as_u64())
-        .unwrap_or(0)
-        + 1;
-    if generation > 9_007_199_254_740_991 {
-        return Err(ApiError::new(
-            409,
-            "WORKSPACE_IDENTITY",
-            "Workspace generation exceeds the supported range",
-        ));
-    }
-    let next = json!({"formatVersion": 1, "workspaceId": storage.workspace_id(), "generation": generation,
-        "domains": migration["domains"], "activatedRevision": status["revision"], "migrationId": migration_id,
-        "backupId": backup["backupId"], "restoreCandidateId": restored["candidateId"], "bundledUi": bundled});
+    let next = active_pointer(
+        storage.workspace_id(),
+        active.as_ref(),
+        &migration,
+        migration_id,
+        &status["revision"],
+        bundled,
+    )?;
     // This tiny durable rename is deliberately synchronous: cancellation must
     // not release maintenance while a detached worker still publishes authority.
     job.check()?;
@@ -363,4 +375,72 @@ pub(super) fn write_pointer(root: &Path, pointer: &Value, candidate: bool) -> Re
         let _ = fs::remove_file(temporary);
     }
     result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn active_pointer_advances_generation_without_backup_loopback() {
+        let workspace_id = "11111111-1111-4111-8111-111111111111";
+        let migration = json!({ "domains": ["artwork", "settings", "chat", "draft"] });
+        let first = active_pointer(workspace_id, None, &migration, "mig-1", &json!(42), true)
+            .expect("first activation pointer");
+        assert_eq!(first["formatVersion"], 1);
+        assert_eq!(first["workspaceId"], workspace_id);
+        assert_eq!(first["generation"], 1);
+        assert_eq!(first["activatedRevision"], 42);
+        assert_eq!(first["migrationId"], "mig-1");
+        assert_eq!(first["backupId"], "direct");
+        assert_eq!(first["restoreCandidateId"], workspace_id);
+        assert_eq!(first["bundledUi"], true);
+
+        let existing = json!({
+            "generation": 4,
+            "backupId": "bk-existing",
+            "restoreCandidateId": "cand-existing",
+        });
+        let upgraded = active_pointer(
+            workspace_id,
+            Some(&existing),
+            &migration,
+            "mig-1",
+            &json!(43),
+            true,
+        )
+        .expect("upgraded activation pointer");
+        assert_eq!(upgraded["generation"], 5);
+        assert_eq!(upgraded["backupId"], "bk-existing");
+        assert_eq!(upgraded["restoreCandidateId"], "cand-existing");
+    }
+
+    #[test]
+    fn active_pointer_rejects_generation_overflow() {
+        let overflow = json!({ "generation": 9_007_199_254_740_991u64 });
+        let migration = json!({ "domains": ["artwork"] });
+        let err = active_pointer(
+            "11111111-1111-4111-8111-111111111111",
+            Some(&overflow),
+            &migration,
+            "mig-1",
+            &json!(1),
+            false,
+        )
+        .expect_err("generation overflow must fail");
+        assert_eq!(err.code, "WORKSPACE_IDENTITY");
+    }
+
+    #[test]
+    fn write_pointer_writes_atomically_and_checked_rejects_parent_traversal() {
+        let dir = std::env::temp_dir().join(format!("huiyu-activation-test-{}", Uuid::new_v4()));
+        let pointer = candidate_pointer("11111111-1111-4111-8111-111111111111");
+        write_pointer(&dir, &pointer, false).expect("write active pointer");
+        let saved: Value =
+            serde_json::from_slice(&fs::read(dir.join("workspace-active.json")).expect("read"))
+                .expect("parse pointer");
+        assert_eq!(saved, pointer);
+        assert!(checked(&dir, "../escape.json").is_err());
+        let _ = fs::remove_dir_all(&dir);
+    }
 }

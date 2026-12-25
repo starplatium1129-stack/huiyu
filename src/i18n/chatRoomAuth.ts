@@ -26,11 +26,11 @@ const messages = {
   modelError: "保存 ChatGPT 模型失败。",
   resumed: "已恢复发送 ChatGPT 对话。",
   resumeError: "无法恢复发送，请稍后重试。",
-  signedOut: "已退出当前 ChatGPT 会话，账号映射已保留便于下次快捷登录。",
-  revokeUnconfirmed: "本地凭据已清除，但未能确认远程撤销；建议前往 ChatGPT 设置断开本应用。",
+  signedOut: "已退出 ChatGPT 登录。",
+  revokeUnconfirmed: "本地登录已清除，如需彻底断开可前往 ChatGPT 设置移除。",
   signOutError: "退出 ChatGPT 登录失败。",
   removed: "已移除该 ChatGPT 账号记录。",
-  removeUnconfirmed: "已移除本地账号记录，但未能确认远程撤销；可在 ChatGPT 设置中断开连接。",
+  removeUnconfirmed: "已移除本地账号，如需彻底断开可前往 ChatGPT 设置移除。",
   removeError: "移除 ChatGPT 账号失败。",
 } as const
 

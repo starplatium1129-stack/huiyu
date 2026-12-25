@@ -926,6 +926,6 @@ fn release_error() -> ApiError {
     ApiError::new(
         503,
         "TERMINATION_UNCONFIRMED",
-        "VoxCPM2 显存释放未确认，请完全退出并重启应用",
+        "VoxCPM2 显存未能正常释放，请重启应用",
     )
 }

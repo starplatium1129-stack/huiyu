@@ -264,11 +264,12 @@ impl Service {
                     }
                 }
             }
-            if result.as_ref().is_err_and(|error| error.code == "TERMINATION_UNCONFIRMED") {
-                owner.native.block_on_unconfirmed_release();
-                owner.admission.close();
-                slot.forget();
+            if let Err(error) = &result
+                && error.code == "TERMINATION_UNCONFIRMED"
+            {
+                eprintln!("native prewarm stop timed out; releasing slot for retry");
             }
+            drop(slot);
             result
         }).await.map_err(|_| ApiError::new(503, "PREWARM_UNAVAILABLE", "模型预热未完成"))?
     }

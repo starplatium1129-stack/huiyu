@@ -25,7 +25,6 @@ import { isOutfitToken, standaloneIdentityTokens } from '@/utils/wardrobeContent
 import { cloneReferenceInput } from '@/utils/promptBuilderPersistence'
 import { isCustomCastOutfit } from '@/utils/promptCast'
 import { normalizeKey, tokenize } from '@/utils/promptPolicy'
-import type { usePromptSdQueue } from './usePromptSdQueue'
 import { promptWorkspaceEntry } from './promptWorkspaceEntry'
 import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
@@ -99,7 +98,6 @@ function resolveFreeInterrogateTags(
 type Store = ReturnType<typeof usePromptBuilderStore>
 type Anima = ReturnType<typeof useAnimaSession>
 type Engine = ReturnType<typeof useDirectorEngine>
-type Queue = ReturnType<typeof usePromptSdQueue>
 
 interface HiresSource {
   anima: ReturnType<Anima['resultSubmission']>
@@ -159,9 +157,6 @@ interface PromptWorkspaceActionsDeps {
   cancelInpaintPreparation: () => boolean
   clearInpaintOriginal: () => void
   discardTemp: () => void
-  sdQueue: Queue['sdQueue']
-  sdErrorReport: Queue['sdErrorReport']
-  restoredCount: number
 }
 
 // Free-mode adoption replaces these layers. Snapshot only at request and commit,
@@ -439,7 +434,6 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
     livePrompt, previewPromptView, generationBusy, resultRevealUrl,
     generationPreparing, hiresPreparing, compositionPreparing, cancelCompositionPreparation,
     cancelInpaintPreparation, clearInpaintOriginal, discardTemp,
-    sdQueue, sdErrorReport, restoredCount,
   } = deps
 
   let hiresPreparation: AbortController | null = null
@@ -507,20 +501,6 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
   function onArtistLimitReached(max: number) {
     pb.flash(tComposablesPrompt('pwaArtistLimit', { max }))
   }
-
-  /**
-   * 队列为什么暂停（2026-08-30 UX 审计 P1）。
-   *
-   * 队列面板原本只写「已暂停」——用户不知道是任务失败了、还是自己按的暂停。
-   * 失败时 sdErrorReport 里已有分类结论（中文标题 + 建议），直接引过来；快照
-   * 恢复导致的暂停单独说明来源。手动暂停不需要解释，返回空串。
-   */
-  const queuePausedReason = computed(() => {
-    if (!sdQueue.paused.value) return ''
-    if (sdErrorReport.value) return `${sdErrorReport.value.title}：${sdErrorReport.value.message}`
-    if (restoredCount > 0) return tComposablesPrompt('pwaRestoredQueueHint')
-    return ''
-  })
 
   /** Unknown requests always recover the frozen attempt, including tool callers. */
   function retryAnima() {
@@ -636,7 +616,6 @@ export function usePromptWorkspaceActions(deps: PromptWorkspaceActionsDeps) {
     copyPrompt,
     cancelGeneration,
     onArtistLimitReached,
-    queuePausedReason,
     retryAnima,
     hasStashedResult,
     onRestoreStashed,

@@ -1,6 +1,5 @@
 {
   "schemaVersion": 1,
-  "validation": "待主力机验证",
     "keyframeRuntime": {
       "repository": "leejet/stable-diffusion.cpp",
       "release": "master-1199-6f3aac6",

@@ -344,7 +344,7 @@ impl ControlService {
             out.abort();
             err.abort();
             if !stopped {
-                self.log("好友试玩连接器未确认退出，已关闭试玩入口");
+                self.log("好友试玩连接器未能正常退出，已关闭试玩入口");
                 break;
             }
             if share.cancel.is_cancelled() {

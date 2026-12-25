@@ -1,7 +1,7 @@
 import type { GalleryAlbumsMessageKey } from '../galleryAlbums'
 
 export default {
-  countUnknown: "件数確認中",
+  countUnknown: "件数不明",
   openAlbum: "アルバムを開く",
   emptyAlbum: "空のアルバム",
   smartAlbum: "スマートアルバム",

@@ -445,6 +445,9 @@ pub fn companion_window_bounds(app: &AppHandle) -> Option<WindowBounds> {
 pub fn gateway_env(paths: &DesktopPaths, is_packaged: bool, workspace_root: Option<&str>) -> Vec<(String, String)> {
     let ai_workspace = workspace_root.filter(|value| !value.trim().is_empty()).map(String::from)
         .or_else(|| (!is_packaged).then(|| std::env::var("AI_WORKSPACE_ROOT").ok().filter(|value| !value.trim().is_empty())).flatten())
+        .or_else(|| (is_packaged && crate::ui_entry::isolated_profile().is_none())
+            .then(|| crate::bridge::provision_default_non_system_workspace(paths))
+            .flatten())
         .unwrap_or_else(|| {
             let default_ai = paths.config_root.join("AI");
             let _ = std::fs::create_dir_all(&default_ai);

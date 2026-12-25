@@ -37,7 +37,7 @@ const messages = {
   pageCannotReceiveFile: '当前页面无法接收文件，请用页面的导入入口重试。',
   cannotOpenTargetPage: '无法打开目标页面，请重试。',
   tooManyFiles: '一次最多导入 12 份文件。',
-  unsupportedDropFiles: '请分别拖入 Tavern 角色卡，或拖入一张不超过 16 MiB 的 PNG、JPEG 或 WebP。',
+  unsupportedDropFiles: '支持角色卡，或 16 MiB 以内的 PNG / JPG / WebP 图片。',
   cannotReadDropFiles: '无法读取拖入的文件，请重试。',
 
   // DesktopUpdateBanner
@@ -82,7 +82,7 @@ const messages = {
   statusSaving: '保存中…',
   statusSaved: '已保存 · 下次启动生效',
   statusFailed: '未保存，请重试',
-  statusUnconfirmed: '保存待确认，请重试',
+  statusUnconfirmed: '保存超时，请重试',
 
   // DesktopShellPreferences
   closeMainWindow: '关闭主窗口',
@@ -105,11 +105,11 @@ const messages = {
   rereadShellPrefs: '重新读取桌面设置',
   restoringDefaultShortcuts: '正在恢复默认快捷键…',
   savingShort: '正在保存…',
-  shortcutConflictKept: '快捷键冲突，保留原来的设置。',
+  shortcutConflictKept: '快捷键冲突，请更换组合键。',
   savedPartialShortcutUnavailable: '已保存，部分快捷键不可用。',
-  shellPrefsSaved: '桌面设置已保存。',
-  saveFailedRetry: '未能保存，请重试。',
-  shortcutModifierHint: '请按住 Ctrl、Alt 或 Win 键，再按字母、数字、空格、方向键或功能键。',
+  shellPrefsSaved: '已保存。',
+  saveFailedRetry: '保存失败，请重试。',
+  shortcutModifierHint: '请组合 Ctrl / Alt / Win 与其他按键。',
   autostartChangeFailed: '未能修改开机启动，请重试。',
   autostartReadFailed: '暂时无法读取开机启动状态。',
 
@@ -118,6 +118,7 @@ const messages = {
   experimentalRestartBadge: '实验 · 重启生效',
   clipboardAwareness: '桌宠剪贴板感知',
   checkForUpdates: '检查更新',
+  viewReleaseNotes: '查看更新内容',
   exportingDiagnostics: '正在导出…',
   exportDiagnostics: '导出脱敏诊断包',
   partialPrefsUnavailable: '部分桌面偏好暂时无法读取',

@@ -32,10 +32,8 @@ pub(super) fn read(ctx: &Context) -> Result<Option<Journal>> {
         return Ok(None);
     }
     let bytes = fs::metadata_bytes(&ctx.lease.join("journal.json"))?;
-    let journal = codec::unseal(
-        serde_json::from_slice(&bytes).map_err(|_| Error::journal("元数据不是有效 JSON"))?,
-        &ctx.key(false)?,
-    )?;
+    let journal: Value =
+        serde_json::from_slice(&bytes).map_err(|_| Error::journal("元数据不是有效 JSON"))?;
     let participants = journal["participants"].as_array();
     if journal["schemaVersion"] != 1
         || journal["kind"] != "maintenance-journal"
@@ -102,53 +100,46 @@ pub(super) fn owner_dead(journal: &Value) -> bool {
 }
 pub(super) struct RecoveryOwner {
     pub value: Value,
-    pub directory: PathBuf,
     pub finished: bool,
     pub process: &'static str,
 }
-pub(super) fn recovery_owners(ctx: &Context, journal: &Value) -> Result<Vec<RecoveryOwner>> {
-    let mut result = Vec::new();
-    let mut directory = ctx.lease.join("recovery");
-    while fs::safe(&directory, true, true)?.is_some() {
-        if result.len() >= 32 {
-            return Err(Error::journal("恢复重入层数超过安全上限"));
-        }
-        let value = ctx.read_signed(&directory.join("owner.json"))?;
-        if !pid(&value["pid"])
-            || !nonce(&value["nonce"])
-            || value["transaction"] != journal["nonce"]
-        {
-            return Err(Error::journal("恢复锁身份无效"));
-        }
-        let finished = if fs::safe(&directory.join("finished.json"), false, true)?.is_some() {
-            let finish = ctx.read_signed(&directory.join("finished.json"))?;
-            if finish["nonce"] != value["nonce"] || finish["transaction"] != journal["nonce"] {
-                return Err(Error::journal("恢复结束标记无效"));
-            }
-            true
-        } else {
-            false
-        };
-        let process = identity::process(value["pid"].as_u64().unwrap_or(0));
-        result.push(RecoveryOwner {
-            value,
-            directory: directory.clone(),
-            finished,
-            process,
-        });
-        directory = directory.join("next");
+pub(super) fn recovery_owner(ctx: &Context, journal: &Value) -> Result<Option<RecoveryOwner>> {
+    let directory = ctx.lease.join("recovery");
+    if fs::safe(&directory, true, true)?.is_none() {
+        return Ok(None);
     }
-    Ok(result)
+    let value = fs::json(&directory.join("owner.json"))?;
+    if !pid(&value["pid"])
+        || !nonce(&value["nonce"])
+        || value["transaction"] != journal["nonce"]
+    {
+        return Err(Error::journal("恢复锁身份无效"));
+    }
+    let finished = if fs::safe(&directory.join("finished.json"), false, true)?.is_some() {
+        let finish = fs::json(&directory.join("finished.json"))?;
+        if finish["nonce"] != value["nonce"] || finish["transaction"] != journal["nonce"] {
+            return Err(Error::journal("恢复结束标记无效"));
+        }
+        true
+    } else {
+        false
+    };
+    let process = identity::process(value["pid"].as_u64().unwrap_or(0));
+    Ok(Some(RecoveryOwner {
+        value,
+        finished,
+        process,
+    }))
 }
 fn inspect_context(options: &Options) -> Result<(Context, Value)> {
     let ctx = Context::new(options)?;
     let Some(current) = read(&ctx)? else {
         return Ok((ctx, json!({"status":"free","recoveryRequired":false})));
     };
-    let owners = recovery_owners(&ctx, &current.value)?;
-    let active = owners
-        .iter()
-        .find(|owner| !owner.finished && owner.process != "dead");
+    let owner = recovery_owner(&ctx, &current.value)?;
+    let active = owner
+        .as_ref()
+        .filter(|owner| !owner.finished && owner.process != "dead");
     let mut state = json!({"status":if !owner_dead(&current.value)||active.is_some(){"active"}else{"stale"},"recoveryRequired":true,"journal":null,"journalSha256":null,
         "recoveryOwner":active.map(|owner|json!({"pid":owner.value["pid"],"nonce":owner.value["nonce"]}))});
     state["journal"] = current.value;
@@ -193,7 +184,7 @@ pub fn read_token(options: &Options) -> Result<Option<String>> {
     if fs::safe(&path, false, true)?.is_none() {
         return Ok(None);
     }
-    let value = ctx.read_signed(&path)?;
+    let value = fs::json(&path)?;
     if !nonce(&value["nonce"]) || !codec::equal(&value["root"], &ctx.root_identity) {
         return Err(Error::journal("维护读取代次无效"));
     }
@@ -225,7 +216,6 @@ struct CachedFence {
     ctx: Context,
     state_stamp: crate::file_identity::Identity,
     epoch_stamp: Option<FileStamp>,
-    key_stamp: Option<FileStamp>,
     token: Option<String>,
 }
 
@@ -303,12 +293,6 @@ impl ReadFence {
                 if cached.epoch_stamp.as_ref() != Some(&current_epoch) {
                     return None;
                 }
-                let key_path = cached.ctx.state.join("key");
-                let key_meta = std::fs::symlink_metadata(&key_path).ok()?;
-                let current_key = file_stamp(&key_path, &key_meta).ok()?;
-                if cached.key_stamp.as_ref() != Some(&current_key) {
-                    return None;
-                }
                 return Some(cached.token.clone());
             }
             Err(_) => return None,
@@ -328,14 +312,6 @@ impl ReadFence {
             let epoch_stamp = std::fs::symlink_metadata(&epoch_path)
                 .ok()
                 .and_then(|meta| file_stamp(&epoch_path, &meta).ok());
-            let key_stamp = if epoch_stamp.is_some() {
-                let key_path = ctx.state.join("key");
-                std::fs::symlink_metadata(&key_path)
-                    .ok()
-                    .and_then(|meta| file_stamp(&key_path, &meta).ok())
-            } else {
-                None
-            };
             if token.is_none() == epoch_stamp.is_none() {
                 *self.0.lock().unwrap_or_else(std::sync::PoisonError::into_inner) =
                     Some(CachedFence {
@@ -345,7 +321,6 @@ impl ReadFence {
                         ctx,
                         state_stamp,
                         epoch_stamp,
-                        key_stamp,
                         token: token.clone(),
                     });
             }
@@ -364,7 +339,7 @@ impl ReadFence {
 }
 pub(super) fn write(ctx: &Context, mut value: Value) -> Result<()> {
     value["updatedAt"] = codec::timestamp().into();
-    ctx.write_signed(&ctx.lease.join("journal.json"), value)
+    fs::write_json(&ctx.lease.join("journal.json"), &value)
 }
 pub(super) fn publish(
     ctx: &Context,
@@ -374,7 +349,7 @@ pub(super) fn publish(
 ) -> Result<()> {
     let staging = ctx.state.join(format!(".claim-{}", uuid::Uuid::new_v4()));
     fs::ensure(&staging)?;
-    ctx.write_signed(&staging.join(name), value)?;
+    fs::write_json(&staging.join(name), &value)?;
     let result = (|| {
         fs::safe(target.parent().unwrap(), true, false)?;
         std::fs::rename(&staging, target)?;
@@ -393,9 +368,9 @@ pub(super) fn archive(ctx: &Context, nonce: &str) -> Result<()> {
     if fs::safe(&target, true, true)?.is_some() {
         return Err(Error::conflict("事务归档身份已存在"));
     }
-    ctx.write_signed(
+    fs::write_json(
         &ctx.state.join("epoch.json"),
-        json!({"nonce":nonce,"root":ctx.root_identity}),
+        &json!({"nonce":nonce,"root":ctx.root_identity}),
     )?;
     std::fs::rename(&ctx.lease, target)?;
     fs::sync(&ctx.state)

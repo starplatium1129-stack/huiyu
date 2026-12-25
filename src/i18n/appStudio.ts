@@ -2,7 +2,7 @@ import { createLocaleBook } from './runtime.ts'
 
 const messages = {
   // story/storyChapter & storyHtml
-  chapterInvalid: '章节格式无效或超出大小限制，原记录已保留。',
+  chapterInvalid: '章节格式无效或超出大小限制。',
   storyEmpty: '这段会话还没有可以成册的消息。',
   storyRangeChanged: '所选区间已变化，请重新选取起止消息。',
   storyRangeTooLong: '请选取不超过 {max} 条消息的区间。',
@@ -39,7 +39,7 @@ const messages = {
   studioRecordTooLarge: '创作记录过大，请拆分保存',
   studioMediaUnrecognized: '无法识别音视频原件',
   studioMediaKindMismatch: '素材种类与原件格式不一致',
-  studioFirstFrameInvalid: '首帧请求凭据无法读取；已停止生成，请核对原草稿。',
+  studioFirstFrameInvalid: '无法读取首帧请求信息，请检查草稿后重试。',
 } as const
 
 export type AppStudioMessageKey = keyof typeof messages

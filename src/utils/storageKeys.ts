@@ -70,6 +70,8 @@ export const LOCAL_SETUP_DRAFT_KEY = 'aics-model-draft-local-setup'
  * 恢复时不应把旧环境的备份时间戳覆盖到新环境。
  */
 export const BACKUP_AT_KEY = 'aics_backup_last_at'
+/** 上次已展示「更新日志」的版本号（本机里程碑，刻意不参与跨机备份恢复）。 */
+export const LAST_SEEN_VERSION_KEY = 'aics_last_seen_version_v1'
 /** Local recovery identities only; excluded from portable settings backup/restore. */
 export const WORKSPACE_BACKUP_PENDING_PREFIX = 'aics_workspace_backup_pending_v1:'
 /** Unresolved upload identities, never image bytes; not portable settings. */

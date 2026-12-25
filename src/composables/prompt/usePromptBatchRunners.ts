@@ -1,4 +1,3 @@
-import { runtimeFetch } from '../../platform/runtimeUrl.ts'
 import { ApiClientError } from '@/api/client'
 import { AcceptedTaskTerminalError, TaskSubmissionRejected } from '@/application/artwork/taskResultIdentity'
 import {
@@ -7,7 +6,6 @@ import {
 import { hasRuntimeTasks, getDesktopRuntime } from '../../platform/desktop/runtime'
 import { fetchRuntimeResult, getRuntimeTaskByKey, recoverRuntimeTaskRequest, runtimeResultPath, taskMessage, waitForRuntimeTask } from '@/api/runtimeTasks'
 import { ArtworkSaveSupersededError, type GeneratedArtworkInput } from '@/application/artwork/artworkSaveInput'
-import { registerMigrationArtworkSource } from '@/platform/web/migrationBarrier'
 import { artworkRepository, type ArtworkRepository } from '@/storage/artworkRepository'
 import { usePromptHistoryStore } from '@/stores/promptHistoryStore'
 import type { usePromptBuilderStore } from '../../stores/promptBuilderStore.ts'
@@ -23,8 +21,6 @@ import {
 } from '../generation/useBatchDraw'
 import { nativeAnimaRequestBlocker } from '../generation/animaRequest'
 import type { useAnimaSession } from '../generation/useAnimaSession.ts'
-import type { useLegacySdTasks, LegacySdObserveOptions } from '../generation/useLegacySdTasks.ts'
-import type { SDQueueJob } from '../generation/useSDQueue.ts'
 import { useTrackedTask } from '../useTaskCenter.ts'
 import { batchHistoryFromMetadata, createPromptBatchRecipe, readPreparedBatch, runtimeBatchInput } from './promptBatchRecipe'
 import { type ComputedRef, ref } from 'vue'
@@ -59,14 +55,6 @@ type PendingBatchSave = {
 // Route disposal stops observation. Unarchived results keep their original
 // request identity until this application session can finish saving them.
 const pendingBatchSaves = new Map<string, PendingBatchSave>()
-let releaseArtworkSource: (() => void) | undefined
-const hasUndurableBatchSource = () => [...pendingBatchSaves.values()].some(pending => !pending.saved
-  && pending.source.kind === 'image' && !(pending.runtimeOwned && pending.source.entry.taskId))
-
-function updateArtworkSource() {
-  if (hasUndurableBatchSource()) releaseArtworkSource ??= registerMigrationArtworkSource(hasUndurableBatchSource)
-  else { releaseArtworkSource?.(); releaseArtworkSource = undefined }
-}
 
 function batchSaveAuthority() {
   const workspace = getDesktopRuntime().bootstrap?.runtime?.workspace
@@ -85,7 +73,6 @@ async function persistBatchArtwork(input: BatchDrawRunnerInput, pending: Pending
   commit: (entry: GeneratedArtworkInput, repository: ArtworkRepository) => Promise<HistoryEntry | null>): Promise<BatchDrawRunnerResult> {
   const key = input.requestKey
   pendingBatchSaves.set(key, pending)
-  updateArtworkSource()
   const changed = () => ({ ok: false, unresolved: true, pendingImage: true,
     error: tComposablesPrompt('pbrunRepoChanged') })
   if (!ownsPendingSave(pending)) return changed()
@@ -110,7 +97,7 @@ async function persistBatchArtwork(input: BatchDrawRunnerInput, pending: Pending
       } catch { return null } // Keep original bytes and identity for save-only recovery.
     }
     pending.flight = save().then(saved => {
-      if (saved) { pending.saved = saved; updateArtworkSource() }
+      if (saved) pending.saved = saved
       return saved
     }).finally(() => { pending.flight = undefined; pending.admission = undefined })
     await pending.flight
@@ -130,7 +117,6 @@ async function persistBatchArtwork(input: BatchDrawRunnerInput, pending: Pending
     return { ok: false, unresolved: true, pendingImage: true, error: tComposablesPrompt('pbrunArchiveFailedResume') }
   }
   pendingBatchSaves.delete(key)
-  updateArtworkSource()
   return { ok: true, historyId: saved.id, imageId: saved.image_id }
 }
 
@@ -234,11 +220,8 @@ async function batchFailure(input: BatchDrawRunnerInput, error: unknown, runtime
 
 export interface PromptBatchRunnersDeps {
   pb: PromptBuilderStore
-  sd: ReturnType<typeof useLegacySdTasks>
   negativePrompt: ComputedRef<string>
   animaState: AnimaSession['state']
-  /** 历史 SD 批次仅通过原任务查询与收集结果。 */
-  runJob: (job: Omit<SDQueueJob, 'id'>, opts?: LegacySdObserveOptions & { disableLora?: boolean }) => Promise<string | null>
   sceneBlueprints: () => SceneBlueprint[]
   scenes?: () => Scene[]
   currentPlan?: () => PromptPlan | null
@@ -255,7 +238,7 @@ export interface PromptBatchRunnersDeps {
  * 这里持有任务运输、恢复与历史记录入册。
  */
 export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
-  const { pb, sd, runJob } = deps
+  const { pb } = deps
   const animaTransport = createBatchAnimaTransport()
   const startError = ref('')
   const rejectStart = (message: string) => { startError.value = message; return false }
@@ -325,28 +308,6 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
           const result = await recoverBatchTask(input)
           return save({ kind: 'task', taskId: result.taskId })
         }
-        if (plan.engine === 'sd') {
-          if (!input.reconnect) return { ok: false, error: tComposablesPrompt('pbrunSdRetiredReconnect') }
-          if (input.reconnect && !input.taskId) return { ok: false, unresolved: true, error: tComposablesPrompt('pbrunSdNoRecoverId') }
-          let generationError: unknown
-          const url = await runJob(plan.job, {
-            disableLora: plan.disableLora, requestKey: input.requestKey, signal: input.signal,
-            onAcceptedId: input.accepted, resumeId: input.taskId,
-            onError: error => { generationError = error },
-            onAccepted: task => input.accepted(task.taskId),
-          })
-          if (!url) return batchFailure(input, generationError || new Error(sd.errorMsg.value || tComposablesPrompt('pbrunSdFailed')), batchDraw.runtimeOwned())
-          input.signal.throwIfAborted()
-          const response = await runtimeFetch(url, { cache: 'no-store', signal: input.signal })
-          if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error(tComposablesPrompt('pbrunNotImageResponse'))
-          const blob = await response.blob()
-          return save({
-            kind: 'image', entry: {
-              ...plan.history, blob, seed: input.seed >= 0 ? input.seed : sd.resultSeed.value ?? undefined,
-              ...(input.taskId && batchDraw.runtimeOwned() ? { taskId: input.taskId } : sd.resultTaskId?.value ? { taskId: sd.resultTaskId.value } : {}),
-            },
-          })
-        }
         const nativeBlocker = !input.reconnect && deps.animaState.value.provider === 'native' && nativeAnimaRequestBlocker(deps.animaState.value.models, plan.request)
         if (nativeBlocker) return { ok: false, error: nativeBlocker }
         if (!input.reconnect) await input.admit()
@@ -371,7 +332,7 @@ export function usePromptBatchRunners(deps: PromptBatchRunnersDeps) {
   batchDraw.reset = async () => {
     const keys = batchDraw.jobs.value.map(job => job.requestKey)
     await resetBatch()
-    if (!batchDraw.jobs.value.length) { keys.forEach(key => pendingSaves.delete(key)); updateArtworkSource() }
+    if (!batchDraw.jobs.value.length) keys.forEach(key => pendingSaves.delete(key))
   }
 
   /** 按场景蓝图启动批量出图 */

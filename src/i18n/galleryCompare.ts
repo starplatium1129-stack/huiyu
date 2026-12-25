@@ -44,12 +44,12 @@ const messages = {
   useScene: "跟随场景",
   empty: "空",
   unrecorded: "未记录",
-  loadFailed: "原图读取失败，请重新读取；作品记录仍保留。",
+  loadFailed: "原图读取失败，请重新读取。",
   untitled: "未命名作品",
-  unconfirmed: "标记或读取结果尚未确认，请重新读取作品信息后核对，不要重复提交。",
+  unconfirmed: "状态同步异常，请重新读取作品信息。",
   viewport: "{title}对比画面，加减键缩放、方向键移动、Home 复位",
   loadingOriginal: "正在读取原图…",
-  originalUnavailable: "原图暂不可用，作品记录仍保留。",
+  originalUnavailable: "原图暂不可用。",
   reloadOriginal: "重新读取原图",
 } as const
 

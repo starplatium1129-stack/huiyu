@@ -6,8 +6,8 @@ export default {
   requested: "Cancellation requested",
   cancelling: "Canceling",
   cancel: "Cancel task",
-  pending: "Awaiting verification",
-  verifyHint: "The inference task has not been confirmed stopped. Check the original task in Task Center; do not generate it again.",
+  pending: "Pending status",
+  verifyHint: "The task may still be stopping. Check its latest status in Task Center.",
   processing: "Processing shot…",
   progress: "Generation progress: {shotTitle}",
   memoryRetry: "Not enough VRAM. Retrying at {width} × {height}.",
@@ -39,5 +39,5 @@ export default {
   dialogue: "Character dialogue · 25 fps · Duration follows voiceover",
   motion: "{value} motion",
   seconds: "{seconds} s",
-  verify: "Needs verification",
+  verify: "Check status",
 } satisfies Readonly<Record<ShotHistoryMessageKey, string>>

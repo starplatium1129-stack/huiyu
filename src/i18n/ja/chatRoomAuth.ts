@@ -26,10 +26,10 @@ export default {
   modelError: "ChatGPT モデルを保存できませんでした。",
   resumed: "ChatGPT への送信を再開しました。",
   resumeError: "送信を再開できませんでした。後で再試行してください。",
-  signedOut: "この ChatGPT セッションからログアウトしました。次回のログイン用にアカウント情報は保持されています。",
-  revokeUnconfirmed: "ローカルの認証情報は消去しましたが、リモートでの取り消しは確認できません。ChatGPT 設定でこのアプリとの接続を解除してください。",
+  signedOut: "ChatGPT からログアウトしました。",
+  revokeUnconfirmed: "ローカルの認証を消去しました。必要なら ChatGPT 設定で連携を解除してください。",
   signOutError: "ChatGPT からログアウトできませんでした。",
   removed: "ChatGPT アカウントの記録を削除しました。",
-  removeUnconfirmed: "ローカルのアカウント記録を削除しましたが、リモートでの取り消しは確認できません。ChatGPT 設定で接続を解除できます。",
+  removeUnconfirmed: "ローカルのアカウントを削除しました。必要なら ChatGPT 設定で連携を解除してください。",
   removeError: "ChatGPT アカウントを削除できませんでした。",
 } satisfies Readonly<Record<ChatRoomAuthMessageKey, string>>

@@ -182,7 +182,7 @@ pub(super) async fn cancel(inner: Arc<Inner>, job: Arc<Job>) -> Result<()> {
         return Err(ApiError::new(
             409,
             "COMFY_CANCEL_UNKNOWN",
-            "上游任务身份未知，无法确认定向取消",
+            "任务编号未知，无法取消",
         ));
     }
     if state.status == "queued" && state.upstream_id.is_empty() {
@@ -233,7 +233,7 @@ pub(super) async fn confirm(inner: &Inner, job: &Job, id: &str) -> bool {
                 .is_some_and(|deadline| Instant::now() > deadline);
         if expired {
             state.status = "failed".into();
-            state.error = Some("无法确认上游任务已安全取消".into());
+            state.error = Some("任务取消超时，请查看运行状态".into());
             state.code = Some(code(job, "CANCEL_FAILED"));
             state.finished = Some(now());
             state.unknown = true;

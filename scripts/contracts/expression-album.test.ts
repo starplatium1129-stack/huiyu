@@ -105,6 +105,6 @@ test('MCP exposes only the prebound recipe and never dispatches extra path/targe
   const bad=await rpc({name:'huiyu_expression_album',arguments:{path:'not-allowed'}});assert.ok(bad && 'error' in bad)
   const entry=new URL('../workflow/expression-album.ts',import.meta.url)
   const {fileURLToPath}=await import('node:url')
-  const proc=spawnSync(process.execPath,[fileURLToPath(entry),'--mcp','--run','stdio'],{encoding:'utf8',env:{...process.env,...env},input:'{"jsonrpc":"2.0","id":7,"method":"tools/list"}\n'})
+  const proc=spawnSync(process.execPath,[fileURLToPath(entry),'--mcp','--run','stdio'],{encoding:'utf8',env:{...process.env,HUIYU_CLI_URL:'',HUIYU_CLI_PORT:'',HUIYU_CLI_SCOPE:'',HUIYU_CLI_AGENT:'',...env},input:'{"jsonrpc":"2.0","id":7,"method":"tools/list"}\n'})
   assert.equal(proc.status,0,proc.stderr);assert.equal(JSON.parse(proc.stdout).result.tools[0].name,'huiyu_expression_album')
 })

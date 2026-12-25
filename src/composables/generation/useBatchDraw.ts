@@ -291,7 +291,7 @@ export function useBatchDraw({ run, prepare, runtimePlan, storage, onFlash = () 
         if (isDisposed() || cancelRequested.value) break
         activeJobId = job.id; submissionStarted = false
         const reconnect = job.submitted !== false && (job.status === 'unknown' || job.status === 'accepted')
-        if (engine.value === 'sd' && !reconnect) {
+        if (engine.value === 'sd') {
           job.status = 'failed'; job.error = tComposablesGeneration('ubdSdRetiredSkip')
           if (!await persist()) break
           continue

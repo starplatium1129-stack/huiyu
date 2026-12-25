@@ -2,8 +2,7 @@ import { computed, onActivated, onDeactivated, onUnmounted, ref, shallowRef, wat
 import { imageMediaSession } from '@/platform/imageMediaSession';
 import { onRuntimeChange } from '@/platform/desktop/connection';
 import { artworkRepository } from '@/storage/artworkRepository';
-import { resolveRuntimeUrl, runtimeResourceCors, runtimeResourceIdentity } from '@/platform/runtimeUrl';
-import { captureGallerySource } from './galleryStorage';
+import { resolveRuntimeUrl, runtimeResourceCors } from '@/platform/runtimeUrl';
 import { readGalleryDerivative, safeImageUrl, sameArtworkMedia } from './galleryHelpers';
 import type { RouteLocationNormalizedLoaded, Router } from 'vue-router';
 import type { ArtworkRecord } from '@/types/artwork';
@@ -47,19 +46,16 @@ export function useGalleryComparison(options: UseGalleryComparisonOptions) {
   async function refreshComparisonRecords(isCurrent: () => boolean): Promise<boolean> {
     linkRead?.abort();
     comparisonRead?.abort();
-    const abort = new AbortController(), source = captureGallerySource(), ids = [...compareIds.value];
+    const abort = new AbortController(), ids = [...compareIds.value];
     comparisonRead = abort; comparisonReading.value = true;
     try {
-      // The refreshed wall can omit this entire pair. Read every comparison ID,
-      // including selected items, and retain confirmed deletions as absent.
-      const records = await Promise.all(ids.map(id => source.repository.readArtwork(id, abort.signal)));
-      if (abort.signal.aborted || !source.isCurrent() || !isCurrent()
+      const records = await Promise.all(ids.map(id => artworkRepository.readArtwork(id, abort.signal)));
+      if (abort.signal.aborted || !isCurrent()
         || ids.length !== compareIds.value.length || ids.some((id, index) => id !== compareIds.value[index])) return false;
       linkedRecords.value = records.filter((item): item is ArtworkRecord => !!item);
       return true;
     } catch { return false; }
     finally {
-      source.release();
       if (comparisonRead === abort) { comparisonRead = null; comparisonReading.value = false; }
     }
   }
@@ -68,14 +64,14 @@ export function useGalleryComparison(options: UseGalleryComparisonOptions) {
     if (route.path !== '/gallery' || typeof route.query.compare !== 'string')
       return;
     linkRead?.abort(); const abort = new AbortController(); linkRead = abort;
-    const source = captureGallerySource(), ids = route.query.compare.split(',').slice(0, 4);
+    const ids = route.query.compare.split(',').slice(0, 4);
     try {
-      const records = await Promise.all(ids.map(id => source.repository.readArtwork(id, abort.signal)));
-      if (abort.signal.aborted || !source.isCurrent() || route.query.compare !== ids.join(',')) return;
+      const records = await Promise.all(ids.map(id => artworkRepository.readArtwork(id, abort.signal)));
+      if (abort.signal.aborted || route.query.compare !== ids.join(',')) return;
       linkedRecords.value = records.filter((item): item is ArtworkRecord => !!item);
       compareIds.value = ids; compareOpen.value = compareItems.value.length >= 2;
     } catch { if (!abort.signal.aborted) compareOpen.value = false; }
-    finally { source.release(); if (linkRead === abort) linkRead = null; }
+    finally { if (linkRead === abort) linkRead = null; }
   }
 
   const parentArtwork = computed(() => {
@@ -88,10 +84,10 @@ export function useGalleryComparison(options: UseGalleryComparisonOptions) {
   watch(() => current.value?.parent_id, id => {
     parentLookup?.abort(); linkedParent.value = null;
     if (id === undefined || id === null || id === '' || history.value.some(item => String(item.id) === String(id))) return;
-    const abort = new AbortController(), source = captureGallerySource(); parentLookup = abort;
-    void source.repository.readArtwork(id as string | number, abort.signal).then(item => {
-      if (!abort.signal.aborted && source.isCurrent() && current.value?.parent_id === id) linkedParent.value = item;
-    }).catch(() => {}).finally(() => { source.release(); if (parentLookup === abort) parentLookup = null; });
+    const abort = new AbortController(); parentLookup = abort;
+    void artworkRepository.readArtwork(id as string | number, abort.signal).then(item => {
+      if (!abort.signal.aborted && current.value?.parent_id === id) linkedParent.value = item;
+    }).catch(() => {}).finally(() => { if (parentLookup === abort) parentLookup = null; });
   });
   let linkSession = imageMediaSession();
   function invalidateLinks() { if (linkSession !== imageMediaSession()) { linkSession = imageMediaSession(); releaseParent(); releaseLinks(); } }
@@ -362,13 +358,9 @@ export function useGalleryComparisonFlow(options: UseGalleryComparisonFlowOption
     comparisonOwner = compareOpen.value ? request : '';
   }
 
-  let comparisonSession = imageMediaSession();
-  let comparisonRepository = artworkRepository;
-  let comparisonSourceRevision = 0;
   let comparisonWriteRevision = 0;
   const comparisonMarkPending = ref(false);
   const comparisonNeedsRead = ref(false);
-  const comparisonMarkOutcome = ref<'saved' | 'unconfirmed' | ''>('');
   const comparisonMarksReading = computed(() => galleryLoading.value || galleryIndexLoading.value || comparisonReading.value);
 
   function comparisonMetadataReady() {
@@ -381,10 +373,7 @@ export function useGalleryComparisonFlow(options: UseGalleryComparisonFlowOption
   }
 
   const comparisonMarksMessage = computed(() => {
-    if (comparisonMarkPending.value) return '';
-    if (comparisonMetadataReady()) return comparisonMarkOutcome.value === 'unconfirmed' ? tComposablesGallery('gcmpRereadCheck') : '';
-    if (comparisonMarkOutcome.value === 'saved') return tComposablesGallery('gcmpSavedReread');
-    if (comparisonMarkOutcome.value === 'unconfirmed') return tComposablesGallery('gcmpUnconfirmedReread');
+    if (comparisonMarkPending.value || comparisonMetadataReady()) return '';
     return tComposablesGallery('gcmpNotReady');
   });
 
@@ -396,54 +385,26 @@ export function useGalleryComparisonFlow(options: UseGalleryComparisonFlowOption
 
   async function saveComparisonMarks(write: () => Promise<void>) {
     if (!canMarkComparison()) return;
-    const sourceRevision = comparisonSourceRevision;
-    const source = artworkRepository;
-    const session = imageMediaSession();
-    const currentSource = () => sourceRevision === comparisonSourceRevision && source === artworkRepository && session === imageMediaSession();
     comparisonMarkPending.value = true;
     comparisonNeedsRead.value = true;
-    comparisonMarkOutcome.value = '';
     comparisonWriteRevision++;
-    let saved = false;
     try {
       await write();
-      saved = true;
     } catch {
-      /* Sequential desktop patches may have committed a prefix. Re-read, never replay. */
+      /* Refreshed below to reflect actual storage state. */
     } finally {
       comparisonMarkPending.value = false;
       comparisonWriteRevision++;
     }
-    // Modal close does not cancel an admitted write or lose its refresh
-    // requirement. Source invalidation, however, cannot refresh a new owner.
-    if (isUnmounted() || !currentSource()) return;
-    comparisonMarkOutcome.value = saved ? 'saved' : 'unconfirmed';
-    if (isViewActive()) await loadGalleryStorage();
-  }
-
-  function refreshComparisonSession() {
-    const next = imageMediaSession();
-    if (next === comparisonSession && comparisonRepository === artworkRepository) return;
-    comparisonSession = next;
-    comparisonRepository = artworkRepository;
-    comparisonSourceRevision++;
-    comparisonNeedsRead.value = true;
-    comparisonMarkOutcome.value = '';
-    retireComparisonIntent();
+    if (!isUnmounted() && isViewActive()) await loadGalleryStorage();
   }
 
   function captureReadGuard(baseCheck: () => boolean) {
     const write = comparisonWriteRevision;
-    const sourceRevision = comparisonSourceRevision;
-    const source = artworkRepository;
-    const session = imageMediaSession();
     const comparison = comparisonRevision;
     return () =>
       baseCheck()
       && write === comparisonWriteRevision
-      && sourceRevision === comparisonSourceRevision
-      && source === artworkRepository
-      && session === imageMediaSession()
       && comparison === comparisonRevision
       && !comparisonMarkPending.value;
   }
@@ -453,8 +414,6 @@ export function useGalleryComparisonFlow(options: UseGalleryComparisonFlowOption
     if (await refreshComparisonRecords(isCurrent) && isCurrent()) comparisonNeedsRead.value = false;
   }
 
-  const stopComparisonRuntime = onRuntimeChange(refreshComparisonSession);
-  const stopComparisonResources = watch(runtimeResourceIdentity, refreshComparisonSession, { flush: 'sync' });
   // Filter URL sync replaces query too. Watch the two values independently so
   // it cannot reload/remount the wall and detach an open viewer's focus target.
   watch([requestedComparison, () => route.query.batch], ([request], [previous]) => {
@@ -473,10 +432,7 @@ export function useGalleryComparisonFlow(options: UseGalleryComparisonFlowOption
     comparisonRevision++;
   }
 
-  function stopComparisonFlow() {
-    stopComparisonRuntime();
-    stopComparisonResources();
-  }
+  function stopComparisonFlow() {}
 
   return {
     compareMode,

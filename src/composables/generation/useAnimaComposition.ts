@@ -8,7 +8,6 @@ import type { useAnimaSession } from './useAnimaSession'
 import { uploadAnimaImage } from '@/api/animaImageUpload'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 import { onRuntimeChange } from '@/platform/desktop/connection'
-import { assertWorkspaceMediaAuthority, workspaceMediaSource } from '@/platform/desktop/workspaceMediaSource'
 import { maintenanceFrozen, registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { tComposablesGeneration } from '@/i18n/composablesGeneration'
 
@@ -94,10 +93,9 @@ export function useAnimaComposition(bindings: AnimaCompositionBindings) {
     const revision = ++imageRevision, runtime = runtimeResourceIdentity(), context = bindings.contextKey.value
     reading.value = true; error.value = ''
     try {
-      const source = workspaceMediaSource(blob), image = await createImageBitmap(blob)
+      const image = await createImageBitmap(blob)
       const width = image.width, height = image.height; image.close()
       if (disposed || revision !== imageRevision || runtime !== runtimeResourceIdentity() || context !== bindings.contextKey.value) return
-      if (source) assertWorkspaceMediaAuthority(source.authority)
       if (!width || !height) throw new Error(tComposablesGeneration('uacImageUnreadable'))
       const previous = sketch.value
       sketch.value = { blob, name: name.slice(0, 160), url: URL.createObjectURL(blob), width, height }

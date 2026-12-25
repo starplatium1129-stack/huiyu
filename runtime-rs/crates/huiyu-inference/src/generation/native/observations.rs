@@ -192,7 +192,7 @@ fn esrgan_observation(value: &Value, upscaler: &str, width: u64, height: u64) ->
     Some(json!({"upscaler":upscaler,"device":device,"sourceWidth":source_side("sourceWidth")?,
         "sourceHeight":source_side("sourceHeight")?,"width":width,"height":height,"upscaleModelSha256":sha,
         "elapsedSeconds":elapsed,"tileSize":tile_size,"tileCount":tile_count,"weightsCacheHit":value["weightsCacheHit"].as_bool()?,
-        "executionRevision":revision,"performanceVerified":false}))
+        "executionRevision":revision}))
 }
 
 fn capture_sd_cpp_hires(spec: &Value, value: &Value, result: &mut Value) {
@@ -245,7 +245,7 @@ pub(super) fn capture(value: &Value) -> Value {
             && value["weightReuse"].is_boolean()
         {
             let mut result = json!({"adapter":id,"modelSha256":value["modelSha256"],"memoryPolicy":value["memoryPolicy"],
-                "weightReuse":value["weightReuse"],"validation":"待主力机验证","performanceVerified":false});
+                "weightReuse":value["weightReuse"]});
             capture_sd_cpp_hires(spec, value, &mut result);
             if super::adapters::is_sd_cpp(spec) && value["runner"] == "sd-cpp"
                 && matches!(spec["family"].as_str(), Some("anima" | "moss-image"))

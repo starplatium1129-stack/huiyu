@@ -27,7 +27,7 @@ const messages = {
   all: "全部",
   reference: "当前场景参考",
   referenceAlt: "{title}的场景参考样张",
-  checking: "核对样张中…",
+  checking: "加载样张中…",
   noSample: "暂无参考样张",
   obscured: "已遮挡",
   blurred: "分级参考 · 已模糊",

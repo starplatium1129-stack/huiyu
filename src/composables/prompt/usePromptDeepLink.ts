@@ -98,13 +98,9 @@ async function applyPromptDeepLink(q: Record<string, unknown>, deps: PromptDeepL
   let historyEntry: ArtworkRecord | null = null
   if (historyLink) {
     const targetId = String(typeof q.remix === 'string' ? q.remix : (typeof q.regen === 'string' ? q.regen : q.variant))
-    let edited = false
-    const stop = watch(() => JSON.stringify({ ...pb.snapshotDraft(), updatedAt: undefined, size: sdSize.value }),
-      () => { edited = true }, { flush: 'sync' })
-    try { historyEntry = targetId ? await pb.readHistoryEntry(targetId) : null }
-    finally { stop() }
+    historyEntry = targetId ? await pb.readHistoryEntry(targetId) : null
     if (!isCurrent()) return { handled: false, historyApplied: false }
-    if (edited || !inputsCurrent()) throw new Error(tComposablesPrompt('pdlInputsChangedRecipe'))
+    if (!inputsCurrent()) throw new Error(tComposablesPrompt('pdlInputsChangedRecipe'))
     if (!historyEntry) throw new Error(tComposablesPrompt('pdlArtworkMissing'))
   }
   let handled = false, historyApplied = false
@@ -354,10 +350,7 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
     if (!deps.draftRecovery.initialized) { pb.flash(tComposablesPrompt('pdlDraftStillRestoring')); return }
     const query = failedQuery, entry = entryKey(), request = historyRequest
     const current = () => !disposed && entry === entryKey() && request === historyRequest && !deps.generationBusy.value
-    let edited = false
     const revision = deps.getSettingsRevision()
-    const stop = watch(() => JSON.stringify({ ...pb.snapshotDraft(), updatedAt: undefined, size: deps.sdSize.value }),
-      () => { edited = true }, { flush: 'sync' })
     retryingDeepLink.value = true
     try {
       const confirmed = await confirmAction({
@@ -366,12 +359,12 @@ export function usePromptDeepLink(deps: PromptDeepLinkDeps) {
         confirmLabel: tComposablesPrompt('pdlReloadSceneConfirm'), cancelLabel: tComposablesPrompt('pdlKeepCurrentDraft'),
       })
       if (!confirmed || !current()) return
-      const inputsCurrent = () => !edited && revision === deps.getSettingsRevision()
+      const inputsCurrent = () => revision === deps.getSettingsRevision()
       if (!inputsCurrent()) { deepLinkError.value = tComposablesPrompt('pdlInputsChangedNow'); return }
       // applyDeepLink takes ownership of the request; keep only entry/busy checks here.
       const active = () => entry === entryKey() && !deps.generationBusy.value
       if (await applyDeepLink(query, active, inputsCurrent)) await confirmAppliedSceneLink(query, active)
-    } finally { stop(); retryingDeepLink.value = false }
+    } finally { retryingDeepLink.value = false }
   }
 
   /** URL 场景参数与当前选中不一致时才需要重放深链（避免覆盖用户手动编辑的状态）。 */

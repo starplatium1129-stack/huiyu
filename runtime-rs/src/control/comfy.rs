@@ -22,7 +22,7 @@ impl ControlService {
             None => Err(ApiError::new(
                 503,
                 "COMFY_RELEASE_UNCONFIRMED",
-                "无法确认 ComfyUI 是否已退出，请检查后重试",
+                "无法检测 ComfyUI 是否已退出，请检查后重试",
             )),
         }
     }
@@ -354,7 +354,7 @@ impl ControlService {
             return Err(ApiError::new(
                 503,
                 "COMFY_RELEASE_FAILED",
-                "绘图显存释放未确认，请查看控制室",
+                "绘图显存释放失败，请查看控制室",
             ));
         }
         Ok(())
@@ -413,7 +413,7 @@ impl ControlService {
             return Err(ApiError::new(
                 409,
                 "COMFY_RELEASE_UNCONFIRMED",
-                "外部 ComfyUI 仍在运行，无法确认显存释放；请先停止它再切换独立推理",
+                "外部 ComfyUI 仍在运行，请先停止它再切换独立推理",
             ));
         }
         Ok(())

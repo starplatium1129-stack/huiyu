@@ -11,7 +11,6 @@ mod identity;
 pub mod journal;
 mod prompt;
 pub mod recovery;
-mod recovery_claim;
 mod save;
 pub mod scenes;
 mod showcase;

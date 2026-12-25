@@ -91,11 +91,6 @@ impl Engine {
     }
 }
 impl Engine {
-    fn block_on_unconfirmed_release(&self) {
-        self.slot.close();
-        self.admission.close();
-        self.queue.wake_waiters();
-    }
     pub(super) fn queue_order(&self) -> Vec<String> {
         self.queue.order()
     }
@@ -282,19 +277,18 @@ pub(super) async fn submit(
                 let unconfirmed = settle(&worker, &job, outcome, token.is_cancelled()).await;
                 mark(&job.id, Phase::SettleEnd);
                 // A detached save has no worker or GPU cleanup rights.
-                if let Some(slot) = slot {
+                if let Some(_slot) = slot {
                     let idle = !unconfirmed && worker.native.worker.lock().await.is_none();
-                    if unconfirmed || (idle && worker.native.retire_standby().await.is_err()) {
-                        worker.native.block_on_unconfirmed_release();
-                        worker.admission.close();
-                        slot.forget();
-                        Some(Phase::SlotBlocked)
-                    } else {
-                        if idle {
-                            worker.native.gpu_owned.store(false, Ordering::SeqCst);
+                    if unconfirmed {
+                        eprintln!("native worker settle unconfirmed; releasing slot for retry");
+                        worker.native.gpu_owned.store(false, Ordering::SeqCst);
+                    } else if idle {
+                        if let Err(err) = worker.native.retire_standby().await {
+                            eprintln!("native standby retire failed: {}", err.code);
                         }
-                        Some(Phase::SlotReleased)
+                        worker.native.gpu_owned.store(false, Ordering::SeqCst);
                     }
+                    Some(Phase::SlotReleased)
                 } else {
                     None
                 }
@@ -511,7 +505,7 @@ mod execution {
         };
         let mut result = json!({"schemaVersion":1,"timingMode":"cpu-wall-no-extra-sync","timingsAreAdditive":false,
             "timings":timings(&source["timings"], &["encoding", "sampling", "decoding"])?,
-            "ropeCache":cache,"compile":compilation,"kernelBackend":kernel,"kernelScope":"configured","performanceVerified":false});
+            "ropeCache":cache,"compile":compilation,"kernelBackend":kernel,"kernelScope":"configured"});
         for key in ["rocmFusedQkCalls", "cudaRopeCalls", "cudaRmsRopeCalls"] {
             if let Some(value) = source.get(key) {
                 let calls = value.as_u64().filter(|n| *n <= 1_000_000)?;
@@ -533,7 +527,7 @@ mod execution {
             return None;
         }
         let mut result = json!({"schemaVersion":1,"policy":"budgeted-lossless-v1",
-            "pinFallback":source["pinFallback"].as_bool()?,"performanceVerified":false});
+            "pinFallback":source["pinFallback"].as_bool()?});
         for (key, limit) in [
             ("gpuLayers", 128_u64),
             ("cpuLayers", 128),

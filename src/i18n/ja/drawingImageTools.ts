@@ -19,7 +19,7 @@ export default {
   changedDraft: "下書きが変更されたため、この結果は適用されていません。",
   unapplied: "未適用の解析結果",
   copyAnalysis: "解析結果をコピー",
-  recheck: "再確認",
+  recheck: "更新",
   composition: "構図コントロール",
   loadingComposition: "構図コントロールを準備中…",
   editTools: "編集と加工",

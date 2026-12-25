@@ -1,7 +1,7 @@
 import type { GalleryAlbumsMessageKey } from '../galleryAlbums'
 
 export default {
-  countUnknown: "Count unconfirmed",
+  countUnknown: "Count unavailable",
   openAlbum: "Open album",
   emptyAlbum: "Empty album",
   smartAlbum: "Smart album",

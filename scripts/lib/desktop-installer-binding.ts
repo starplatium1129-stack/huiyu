@@ -76,7 +76,7 @@ function completeInstallation(paths: Set<string>) {
 }
 
 export function installedBuildFiles(root: string, receipt: unknown) {
-  if (!safe.object(receipt) || receipt.schemaVersion !== 1 || receipt.kind !== 'desktop-build-binding') throw Error('安装包构建回执无效');
+  if (!safe.object(receipt) || receipt.schemaVersion !== 1 || receipt.kind !== 'desktop-build-binding') throw Error('安装包构建记录无效');
   const source = identity.validateSnapshot(receipt.source);
   const build = identity.validateSnapshot(receipt.build);
   const hostPath = desktopHostExecutable(desktopBuildProfile(receipt.buildProfile));

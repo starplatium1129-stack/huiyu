@@ -225,7 +225,7 @@ async fn json_response(request: reqwest::RequestBuilder) -> Result<Value> {
 fn rejected(status: reqwest::StatusCode, code: Option<i64>) -> ApiError {
     let http = status.as_u16();
     let (local_status, name, detail) = match (http, code) {
-        (500..=599 | 408, _) => (502, "QQ_NETWORK", "QQ 服务未能确认请求结果"),
+        (500..=599 | 408, _) => (502, "QQ_NETWORK", "QQ 服务暂时无响应"),
         (_, Some(304023 | 304024)) => (409, "QQ_AUDIT_PENDING", "QQ 已受理消息，正在审核"),
         (401, _) | (_, Some(11241 | 11242 | 11243)) => {
             (401, "QQ_TOKEN_REJECTED", "QQ 拒绝了访问令牌")

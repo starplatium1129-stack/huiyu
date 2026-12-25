@@ -41,7 +41,6 @@ import { sceneShot, sceneLighting, sceneComposition, sceneColorMood, sceneRecomm
 import { ANIMA_LORA_BY_CHARACTER, animaRequestPayload, closestSupportedSize } from '../generation/animaSessionContract'
 import { buildAnimaRequest } from '../generation/animaRequest'
 import type { AnimaRequest } from '../generation/useAnimaSession'
-import type { SDQueueJob } from '../generation/useSDQueue'
 import type { BatchDrawRunnerInput, BatchTargetItem, BatchDrawPlan } from '../generation/useBatchDraw'
 import type { RuntimeImageBatchInput } from '@/api/runtimeTasks'
 import type { usePromptBuilderStore } from '@/stores/promptBuilderStore'
@@ -50,14 +49,17 @@ import { tComposablesPrompt } from '@/i18n/composablesPrompt'
 
 type HistoryInput = Parameters<ReturnType<typeof usePromptBuilderStore>['commitHistoryEntry']>[0]
 type HistorySnapshot = Omit<HistoryInput, 'blob'>
-type PreparedBatchImage = { adult: boolean; history: HistorySnapshot } & (
-  { engine: 'sd'; job: Omit<SDQueueJob, 'id'>; disableLora: boolean }
-  | { engine: 'anima' | 'krea2'; request: AnimaRequest; context: Record<string, unknown> }
-)
+type PreparedBatchImage = {
+  adult: boolean
+  history: HistorySnapshot
+  engine: 'anima' | 'krea2'
+  request: AnimaRequest
+  context: Record<string, unknown>
+}
 const isRecord = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === 'object' && !Array.isArray(value)
 
 /** Direct jobs supply their own recipe; creative fields remain in the prepared plan. */
-export function batchHistoryFromMetadata(plan: Exclude<PreparedBatchImage, { engine: 'sd' }>, metadata: AnimaJobMetadata): HistorySnapshot {
+export function batchHistoryFromMetadata(plan: PreparedBatchImage, metadata: AnimaJobMetadata): HistorySnapshot {
   return {
     ...plan.history,
     engine: metadata.engine, provider: metadata.provider,
@@ -78,10 +80,7 @@ export function batchHistoryFromMetadata(plan: Exclude<PreparedBatchImage, { eng
 
 export function readPreparedBatch(value: unknown): PreparedBatchImage | null {
   if (!isRecord(value) || typeof value.adult !== 'boolean' || !isRecord(value.history) || typeof value.history.prompt !== 'string') return null
-  if (value.engine === 'sd') {
-    if (!isRecord(value.job) || typeof value.job.prompt !== 'string' || typeof value.job.size !== 'string'
-      || typeof value.disableLora !== 'boolean') return null
-  } else if (value.engine === 'anima' || value.engine === 'krea2') {
+  if (value.engine === 'anima' || value.engine === 'krea2') {
     if (!isRecord(value.request) || !isRecord(value.context) || typeof value.request.prompt !== 'string'
       || typeof value.request.modelId !== 'string' || !Number.isFinite(value.request.width) || !Number.isFinite(value.request.height)) return null
   } else return null
@@ -91,7 +90,7 @@ export function readPreparedBatch(value: unknown): PreparedBatchImage | null {
 export function runtimeBatchInput(plan: BatchDrawPlan): RuntimeImageBatchInput {
   return { ...plan, jobs: plan.jobs.map(job => {
     const prepared = readPreparedBatch(job.snapshot)
-    if (!prepared || prepared.engine === 'sd' || job.status !== 'pending') throw new Error(tComposablesPrompt('pbrUnexecutableRecipe'))
+    if (!prepared || job.status !== 'pending') throw new Error(tComposablesPrompt('pbrUnexecutableRecipe'))
     return { ...job, taskInput: animaRequestPayload(prepared.request) }
   }) }
 }

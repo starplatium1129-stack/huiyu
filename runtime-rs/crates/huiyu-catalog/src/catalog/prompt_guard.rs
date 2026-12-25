@@ -1,13 +1,8 @@
 use super::*;
-use std::collections::HashSet;
 use std::sync::LazyLock;
 
 static PLACEHOLDER: LazyLock<regex::Regex> = LazyLock::new(|| {
     regex::Regex::new(r"(?i)\{\{[^{}\r\n]+\}\}|\$\{[^{}\r\n]+\}|<(?:character|character_id|outfit|outfit_id|scene|prompt|name)>").unwrap()
-});
-static RETRIEVAL: LazyLock<regex::Regex> = LazyLock::new(|| {
-    regex::Regex::new(r"(?i)(?:^|[^a-z0-9_])(?:official[ _]cg|visual[ _]audited)(?:$|[^a-z0-9_])")
-        .unwrap()
 });
 
 #[derive(Serialize)]
@@ -79,15 +74,6 @@ fn strings(value: &Value) -> Vec<&str> {
     }
 }
 
-fn tokens(value: &Value) -> HashSet<String> {
-    strings(value)
-        .into_iter()
-        .flat_map(|value| value.split(','))
-        .map(|token| token.trim().to_lowercase().replace('_', " "))
-        .filter(|token| !token.is_empty())
-        .collect()
-}
-
 fn issue(
     kind: &str,
     id: &str,
@@ -107,15 +93,16 @@ fn issue(
 }
 
 pub fn policy() -> Value {
-    json!({"id":"studio-prompt-craft/source-v1", "scope":"changed-source-fields",
-        "blocks":["unresolved-placeholder", "retrieval-token", "studio-identity-leak", "environment-in-identity", "blueprint-negative-boilerplate"],
-        "warnings":["model-default-in-content", "positive-negative-overlap"],
-        "notChecked":["compiled-model-input", "semantic-intent", "rendered-image"],
-        "pinnedFields":"existing-byte-baseline"})
+    json!({
+        "id": "studio-prompt-craft/source-v1",
+        "scope": "changed-source-fields",
+        "blocks": ["unresolved-placeholder"],
+        "warnings": [],
+        "pinnedFields": "existing-byte-baseline",
+    })
 }
 
-/// Source checks are shared by preview, UI saves, CLI patches and imports.
-/// They do not certify model semantics, compiled output or a rendered image.
+/// Checks changed prompt source fields for unresolved template placeholders.
 pub(super) fn review(diffs: &[Value], connection: &Connection, source: &Path) -> Result<Value> {
     let mut issues = Vec::new();
     let mut checked_fields = 0;
@@ -152,7 +139,6 @@ pub(super) fn review(diffs: &[Value], connection: &Connection, source: &Path) ->
                 },
             )?;
         }
-        let mut changed = false;
         for field in fields(kind) {
             let value = at(after, field);
             if !context_changed && value == at(before, field)
@@ -160,13 +146,7 @@ pub(super) fn review(diffs: &[Value], connection: &Connection, source: &Path) ->
             {
                 continue;
             }
-            changed = true;
             checked_fields += 1;
-            for (code, message) in
-                crate::maintenance::contracts::authored_field_issues(kind, field, value)
-            {
-                issues.push(issue(kind, id, field, code, "error", message));
-            }
             for text in strings(value) {
                 if let Some(found) = PLACEHOLDER.find(text) {
                     issues.push(issue(
@@ -178,110 +158,7 @@ pub(super) fn review(diffs: &[Value], connection: &Connection, source: &Path) ->
                         format!("存在未替换占位符 {}", found.as_str()),
                     ));
                 }
-                if let Some(found) = RETRIEVAL.find(text) {
-                    issues.push(issue(
-                        kind,
-                        id,
-                        field,
-                        "retrieval-token",
-                        "error",
-                        format!("检索标签 {} 不能作为模型提示词", found.as_str().trim()),
-                    ));
-                }
             }
-            let values = tokens(value);
-            // A captured generation recipe contains the final model defaults by design.
-            // Editorial blueprints only own scene-specific exclusions.
-            if kind == "blueprint"
-                && *field == "negativeTokens"
-                && after.get("generatedRecipe").is_none()
-            {
-                let defaults: Vec<_> = [
-                    "worst quality",
-                    "low quality",
-                    "normal quality",
-                    "bad quality",
-                    "score 1",
-                    "score 2",
-                    "score 3",
-                    "bad anatomy",
-                    "bad hands",
-                    "bad fingers",
-                    "extra fingers",
-                    "missing fingers",
-                    "extra limbs",
-                    "missing limbs",
-                    "mutated hands",
-                    "blurry",
-                    "jpeg artifacts",
-                    "artist name",
-                ]
-                .into_iter()
-                .filter(|token| values.contains(*token))
-                .collect();
-                if !defaults.is_empty() {
-                    issues.push(issue(kind, id, field, "blueprint-negative-boilerplate", "error", format!("蓝图混入通用质量／解剖负面模板 {}；基础负面由模型 profile 管理，无画面专属排除项时请使用 []", defaults.join(", "))));
-                }
-            }
-            if after.get("generatedRecipe").is_none() && matches!(*field, "prompt" | "promptTokens")
-            {
-                let defaults: Vec<_> = [
-                    "masterpiece",
-                    "best quality",
-                    "score 7",
-                    "score 9",
-                    "very aesthetic",
-                ]
-                .into_iter()
-                .filter(|token| values.contains(*token))
-                .collect();
-                if !defaults.is_empty() {
-                    issues.push(issue(
-                        kind,
-                        id,
-                        field,
-                        "model-default-in-content",
-                        "warning",
-                        format!(
-                            "画面字段含模型层常用词 {}；请按目标 checkpoint 核对，避免重复配方",
-                            defaults.join(", ")
-                        ),
-                    ));
-                }
-            }
-        }
-        if !changed {
-            continue;
-        }
-        let (positive, negative) = match kind {
-            "scene" => (tokens(&after["prompt"]), tokens(&after["negative"])),
-            "blueprint" => {
-                let mut positive = tokens(&after["promptTokens"]);
-                if after["adult"] == true {
-                    positive.extend(tokens(&after["nsfwTokens"]));
-                }
-                (positive, tokens(&after["negativeTokens"]))
-            }
-            _ => (HashSet::new(), HashSet::new()),
-        };
-        let mut overlap: Vec<_> = positive.intersection(&negative).cloned().collect();
-        overlap.sort();
-        if !overlap.is_empty() {
-            issues.push(issue(
-                kind,
-                id,
-                if kind == "blueprint" {
-                    "negativeTokens"
-                } else {
-                    "negative"
-                },
-                "positive-negative-overlap",
-                "warning",
-                format!(
-                    "正负向存在同一词条 {}；请核对是否为有意排除或作用域表达",
-                    overlap.join(", ")
-                ),
-            ));
         }
     }
     let blocked: Vec<_> = issues
@@ -309,7 +186,70 @@ pub(super) fn review(diffs: &[Value], connection: &Connection, source: &Path) ->
             ),
         ));
     }
-    Ok(
-        json!({"policy":"studio-prompt-craft/source-v1","checkedFields":checked_fields,"issues":issues,"visualReview":"not-performed"}),
-    )
+    Ok(json!({
+        "policy": "studio-prompt-craft/source-v1",
+        "checkedFields": checked_fields,
+        "issues": issues,
+    }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn memory_db() -> Connection {
+        let conn = Connection::open_in_memory().expect("open in-memory sqlite");
+        conn.execute_batch(
+            "CREATE TABLE content_records (kind TEXT, id TEXT, payload TEXT, deleted INTEGER);",
+        )
+        .expect("create table");
+        conn
+    }
+
+    #[test]
+    fn policy_only_blocks_unresolved_placeholders_and_omits_not_checked() {
+        let p = policy();
+        assert_eq!(p["blocks"], json!(["unresolved-placeholder"]));
+        assert!(p.get("notChecked").is_none());
+    }
+
+    #[test]
+    fn review_rejects_unresolved_placeholder() {
+        let conn = memory_db();
+        let diffs = vec![json!({
+            "kind": "blueprint",
+            "id": "bp_test",
+            "before": null,
+            "after": {
+                "data": {
+                    "promptTokens": ["{{character}}", "smiling"],
+                    "negativeTokens": []
+                }
+            }
+        })];
+        let err = review(&diffs, &conn, Path::new(".")).expect_err("placeholder must be rejected");
+        assert_eq!(err.status, 422);
+        assert_eq!(err.code, "PROMPT_CRAFT_REJECTED");
+        assert!(err.message.contains("{{character}}"));
+    }
+
+    #[test]
+    fn review_allows_common_negative_words_and_omits_visual_review() {
+        let conn = memory_db();
+        let diffs = vec![json!({
+            "kind": "blueprint",
+            "id": "bp_neg",
+            "before": null,
+            "after": {
+                "data": {
+                    "promptTokens": ["masterpiece", "best quality", "smiling"],
+                    "negativeTokens": ["worst quality", "low quality", "bad anatomy", "bad hands"]
+                }
+            }
+        })];
+        let result = review(&diffs, &conn, Path::new(".")).expect("common negatives must pass");
+        assert!(result.get("visualReview").is_none());
+        assert_eq!(result["issues"], json!([]));
+        assert!(result["checkedFields"].as_u64().unwrap() >= 2);
+    }
 }

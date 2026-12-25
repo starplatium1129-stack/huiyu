@@ -154,21 +154,37 @@ onScopeDispose(() => request?.abort())
       <p>{{ controlStoragePanelText('intro') }}</p>
     </header>
     <div v-if="data" v-memo="[data, shown, uiLocale]" class="disk-details">
-      <strong>{{ controlStoragePanelText('fileCount', { value: size(data.totalBytes), totalFiles: data.totalFiles }) }}</strong>
-      <div v-if="data.totalBytes" class="disk-meter" :aria-label="controlStoragePanelText('categoryUsage')">
-        <span v-for="item in shown" :key="item.key" :title="`${item.label} · ${size(item.bytes)} · ${item.percent.toFixed(1)}%`"
-          :style="{ flexGrow: item.bytes, backgroundColor: colors[item.key] }" />
+      <div class="disk-overview-hero">
+        <strong class="disk-total-figure">{{ controlStoragePanelText('fileCount', { value: size(data.totalBytes), totalFiles: data.totalFiles }) }}</strong>
+        <div v-if="data.totalBytes" class="disk-meter" :aria-label="controlStoragePanelText('categoryUsage')">
+          <span v-for="item in shown" :key="item.key" :title="`${item.label} · ${size(item.bytes)} · ${item.percent.toFixed(1)}%`"
+            :style="{ flexGrow: item.bytes, backgroundColor: colors[item.key] }" />
+        </div>
+        <div v-if="shown.length" class="disk-legend">
+          <span v-for="item in shown" :key="item.key" class="disk-legend-chip">
+            <span class="disk-swatch" :style="{ backgroundColor: colors[item.key] }" aria-hidden="true" />
+            <span>{{ item.label }}</span>
+            <strong>{{ size(item.bytes) }}</strong>
+          </span>
+        </div>
       </div>
-      <details v-for="item in shown" :key="item.key" class="disk-category">
-        <StudioDisclosureSummary>{{ controlStoragePanelText('categorySummary', { label: item.label, value: size(item.bytes), value2: item.percent.toFixed(1), files: item.files }) }}</StudioDisclosureSummary>
-        <ul><li v-for="file in item.largest" :key="file.path"><span>{{ file.path }}</span><strong>{{ size(file.bytes) }}</strong></li></ul>
-      </details>
+      <div class="disk-categories">
+        <details v-for="item in shown" :key="item.key" class="disk-category">
+          <StudioDisclosureSummary>
+            <span class="disk-category-label">
+              <span class="disk-swatch" :style="{ backgroundColor: colors[item.key] }" aria-hidden="true" />
+              <span>{{ controlStoragePanelText('categorySummary', { label: item.label, value: size(item.bytes), value2: item.percent.toFixed(1), files: item.files }) }}</span>
+            </span>
+          </StudioDisclosureSummary>
+          <ul><li v-for="file in item.largest" :key="file.path"><span>{{ file.path }}</span><strong>{{ size(file.bytes) }}</strong></li></ul>
+        </details>
+      </div>
       <p v-if="data.partial">{{ controlStoragePanelText('partial') }}</p>
     </div>
     <div class="disk-actions">
-      <button class="btn btn-quiet" type="button" v-bind="scanButton('overview')" @click="refresh">{{ busy === 'overview' ? controlStoragePanelText('refreshing') : controlStoragePanelText('refresh') }}</button>
       <button class="btn btn-primary" type="button" v-bind="scanButton('preview')" @click="inspect">{{ busy === 'preview' ? controlStoragePanelText('scanning') : controlStoragePanelText('previewCleanup') }}</button>
-      <button class="btn btn-quiet" type="button" v-bind="scanButton('duplicates')" @click="checkDuplicates">{{ busy === 'duplicates' ? controlStoragePanelText('checkingDuplicates') : controlStoragePanelText('findDuplicates') }}</button>
+      <button class="btn btn-ghost" type="button" v-bind="scanButton('overview')" @click="refresh">{{ busy === 'overview' ? controlStoragePanelText('refreshing') : controlStoragePanelText('refresh') }}</button>
+      <button class="btn btn-ghost" type="button" v-bind="scanButton('duplicates')" @click="checkDuplicates">{{ busy === 'duplicates' ? controlStoragePanelText('checkingDuplicates') : controlStoragePanelText('findDuplicates') }}</button>
       <button class="btn btn-quiet" type="button" :disabled="Boolean(busy)" @click="download"><ArchiveIcon name="download" />{{ controlStoragePanelText('export') }}</button>
     </div>
     <details class="disk-convert">
@@ -212,13 +228,21 @@ onScopeDispose(() => request?.abort())
 </template>
 
 <style scoped>
-.disk-panel,.disk-details,.disk-duplicates { display:grid; gap:var(--s-3); }
+.disk-panel,.disk-details,.disk-duplicates { display:grid; gap:var(--s-4); }
+.disk-overview-hero { display:grid; gap:var(--s-3); padding:var(--s-4); border:1px solid var(--border-soft); border-radius:var(--r-lg); background:var(--bg-base); }
+.disk-total-figure { font-size:var(--fs-title-xs); font-weight:600; font-variant-numeric:tabular-nums; color:var(--text-primary); }
+.disk-legend { display:flex; flex-wrap:wrap; gap:var(--s-2); }
+.disk-legend-chip { display:inline-flex; align-items:center; gap:var(--s-1); padding:2px var(--s-2); border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-surface); font-size:var(--fs-label-xs); color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.disk-legend-chip strong { color:var(--text-primary); font-weight:600; }
+.disk-swatch { inline-size:8px; block-size:8px; border-radius:var(--r-pill); flex:none; }
+.disk-categories { display:grid; gap:var(--s-2); }
+.disk-category-label { display:inline-flex; align-items:center; gap:var(--s-2); min-width:0; }
 .disk-panel > header { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:var(--s-2) var(--s-4); }
 .disk-panel > header h2 { margin:0; }
 .disk-panel > header p { max-inline-size:48rem; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
 .disk-panel p { color:var(--text-secondary); margin:0; }
-.disk-actions { display:flex; flex-wrap:wrap; gap:var(--s-2); }
-.disk-meter { display:flex; block-size:1.25rem; overflow:hidden; border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-elevated); }
+.disk-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); }
+.disk-meter { display:flex; block-size:0.875rem; overflow:hidden; border:1px solid var(--border-soft); border-radius:var(--r-pill); background:var(--bg-elevated); }
 .disk-meter span { flex-basis:0; min-width:0; }
 .disk-category ul,.disk-select { list-style:none; padding:0; }
 .disk-category li,.disk-select label { display:flex; gap:var(--s-2); align-items:start; justify-content:space-between; }

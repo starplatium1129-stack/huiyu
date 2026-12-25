@@ -22,7 +22,7 @@ export default {
   keywordHint: "Reuse an artwork search",
   favoritesOnly: "Include favorites only",
   preview: "Preview matching works",
-  countUnknown: "Match count unconfirmed",
+  countUnknown: "Match count unavailable",
   finding: "Finding matching works…",
   matches: "Matching works: {count}",
   retryFromWall: "Works did not finish loading. Return to the artwork wall to try again.",

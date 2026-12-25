@@ -70,7 +70,6 @@
                 id="director-utility-menu-trigger"
                 class="btn btn-ghost btn-sm pb-tools-trigger"
                 type="button"
-                data-migration-control
                 data-control-motion
                 :aria-label="t('utilityMenu')"
               >
@@ -81,7 +80,6 @@
             <template #default="{ run }">
               <DropdownMenuItem
                 class="studio-dropdown-item"
-                data-migration-control
                 :disabled="dataToolsLoading"
                 @select.prevent="run(openDataTools)"
               >
@@ -255,7 +253,7 @@
         </DirectorMaterialDrawer>
       </div>
 
-      <DirectorInspector ref="inspector" v-content-motion:fade="pb.directorMode" :visible="inspectorVisible" :queue-count="sdQueue.total.value" :busy="generationBusy && !generationPresentation.needsReview" @prefetch="prewarmInspectorTab">
+      <DirectorInspector ref="inspector" v-content-motion:fade="pb.directorMode" :visible="inspectorVisible" :busy="generationBusy && !generationPresentation.needsReview" @prefetch="prewarmInspectorTab">
         <template #render>
           <div id="stepResult">
           <DrawingEngineSelect :model-value="drawEngine" :disabled="generationBusy || !!native.session.value?.saving.value"
@@ -449,7 +447,7 @@ const {
   inspector, materialDrawer, upscaleCurrentResult, goToVideo, transferBusy,
   addToShots, goToShots, saveResult, compareOpen, onRestoreStashed,
   handleInterrogateError, genBarSize, animaBarSizes,
-  generateBlockReason, cancelGeneration, outfitOverridden, sdQueue,
+  generateBlockReason, cancelGeneration, outfitOverridden,
   materialBindings, renderBindings, styleBindings, healthBindings,
   deliveryBindings, dialogBindings,
 } = workspace
@@ -458,7 +456,6 @@ const {
 // including hidden engines and the previous picture held during a retry.
 const canvasSessions = new Map<string, string>()
 const canvasUrls = [
-  workspace.sd.resultUrl,
   () => animaState.value.result?.url,
   () => workspace.animaSession.stashedResult.value?.result.url,
   () => native.session.value?.resultUrl.value,

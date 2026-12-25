@@ -244,7 +244,7 @@ impl ControlService {
             return Err(ApiError::new(
                 502,
                 "NATIVE_ACTIVATION_INCOMPLETE",
-                "原生引擎配置未确认，请重新检查",
+                "原生引擎配置未生效，请重试",
             ));
         }
         self.stage(operation, 8);
@@ -254,8 +254,7 @@ impl ControlService {
             "result":{"engine":"native","modelId":model.id,
                 "restartRequired":saved["restartRequired"],
                 "active":{"engine":saved["active"]["engine"],"videoEngine":saved["active"]["videoEngine"]},
-                "configured":{"engine":saved["configured"]["engine"],"videoEngine":saved["configured"]["videoEngine"]},
-                "generationVerified":false}});
+                "configured":{"engine":saved["configured"]["engine"],"videoEngine":saved["configured"]["videoEngine"]}}});
         if sd_cpp_variant.is_none() && crate::generation::native::adapters::model(&model.id).is_none() {
             progress["preparedPaths"] = paths;
         }

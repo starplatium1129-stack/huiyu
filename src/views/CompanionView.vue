@@ -70,7 +70,6 @@
           </div>
           <div class="companion-pop-group" data-preference-pane="more">
             <strong>{{ companionWindowText('workbench') }}</strong>
-            <CompanionImageRecovery compact />
             <StudioTooltip :content="companionWindowText('openStudioShortcut')">
               <button type="button" class="companion-pop-item" @click="desktopBridge ? desktopBridge.openAtelier() : $router.push('/prompt-builder')"><ArchiveIcon name="palette" /><span>{{ companionCommonText('openStudio') }}</span></button>
             </StudioTooltip>
@@ -78,7 +77,6 @@
             <button v-if="desktopBridge" type="button" class="companion-pop-item" @click="desktopBridge.openAtelier('/control#control-companion-channels')"><ArchiveIcon name="chat" /><span>{{ companionWindowText('mobileChat') }}</span></button>
             <RouterLink v-else class="companion-pop-item" :to="{ path: '/chat', query: { character: activeChar } }">{{ companionWindowText('enterRoom') }}</RouterLink>
             <button type="button" class="companion-pop-item" @click="openImportPicker"><ArchiveIcon name="image" /><span>{{ companionWindowText('importToAlbum') }}</span></button>
-            <CompanionImportRecoveryDialog v-if="desktopBridge" :recovery="importRecovery" :character-id="activeChar" compact />
           </div>
           <div v-if="desktopBridge" class="companion-pop-group" data-preference-pane="more">
             <strong>{{ companionWindowText('localResources') }}</strong>
@@ -161,7 +159,6 @@
         </TransitionGroup>
         <CompanionClipboardCard :card="clipboardCard" :character-name="currentCharacter.name"
           @inspect="inspectClipboardImage" @accept="acceptClipboardCard" @dismiss="dismissClipboardCard" />
-        <CompanionImportRecovery v-if="!desktopBridge" :recovery="importRecovery" />
         <div ref="chatListRef" class="companion-bubbles" :class="{ 'is-following': !hasNewMessages }"
           role="log" :tabindex="recentMessages.length ? 0 : undefined" aria-live="off" :aria-busy="busy" :aria-label="companionCommonText('recentChat')">
           <div v-if="!companionMessages.length" class="companion-empty">
@@ -322,9 +319,6 @@ const ConversationComposer = defineAsyncComponent(() => import('@/components/Con
 const ChatTurnIndicator = defineAsyncComponent(() => import('@/components/ChatTurnIndicator.vue'))
 const CompanionOrbitMenu = defineAsyncComponent(() => import('@/components/CompanionOrbitMenu.vue'))
 const CompanionClipboardCard = defineAsyncComponent(() => import('@/components/CompanionClipboardCard.vue'))
-const CompanionImportRecovery = defineAsyncComponent(() => import('@/components/CompanionImportRecovery.vue'))
-const CompanionImageRecovery = defineAsyncComponent(() => import('@/components/tasks/CompanionImageRecovery.vue'))
-const CompanionImportRecoveryDialog = defineAsyncComponent(() => import('@/components/CompanionImportRecoveryDialog.vue'))
 const AppearanceLaunchers = defineAsyncComponent(() => import('@/components/AppearanceLaunchers.vue'))
 import '@/assets/css/companion.css'
 import '@/assets/css/companion-surface.css'
@@ -363,7 +357,7 @@ onAutoVoiceChange,
 behaviorEnabled,
 dnd,
 toggleDnd,
-importInputRef, importRecovery, openImportPicker,
+importInputRef, openImportPicker,
 onImportInputChange,
 alwaysOnTop,
 togglePin,

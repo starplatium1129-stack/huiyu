@@ -13,11 +13,10 @@ const props = defineProps<{
   status: VoiceSetupStatus
   engine?: 'voxcpm2' | 'gpt-sovits-native'
   blocked: boolean
-  statusUnconfirmed: boolean
 }>()
 const emit = defineEmits<{ started: []; installed: [operation: InferenceSetupOperation]; refresh: [] }>()
 const setup = useVoiceRunnerSetup(computed(() => props.blocked), op => emit('installed', op))
-const { plan, nativeRunners, busy, checking, canCancel, message, error, operationUncertain, runnerOperation } = setup
+const { plan, nativeRunners, busy, checking, canCancel, message, error, runnerOperation } = setup
 const isGsv = computed(() => props.engine === 'gpt-sovits-native')
 const target = computed(() => isGsv.value ? 'onnx-runtime' : props.status.checks.voxcpmNativeBin ? 'cuda-runtime' : 'voxcpm2')
 const cuda = computed(() => nativeRunners.value?.cudaRuntime)
@@ -34,7 +33,6 @@ const unavailable = computed(() => {
 })
 const reason = computed(() => {
   if (unavailable.value) return unavailable.value
-  if (props.statusUnconfirmed) return voiceRunnerRepairText('unknown')
   if (!plan.value || checking.value || busy.value) return ''
   if (setup.workspacePending.value || props.status.workspacePath !== plan.value.workspacePath) return voiceRunnerRepairText('workspaceChanged')
   if (!item.value) return voiceRunnerRepairText('manifestMissing')
@@ -59,14 +57,11 @@ function repair() {
 }
 function inspect() {
   if (unavailable.value) return
-  // Loading a different workspace plan first would lose the recovery ID.
-  if (operationUncertain.value && plan.value) void setup.reconcile()
-  else void setup.recheck()
+  void setup.recheck()
 }
-const retryBlocked = computed(() => props.blocked || checking.value || (busy.value && !operationUncertain.value))
+const retryBlocked = computed(() => props.blocked || checking.value || busy.value)
 const statusLabel = computed(() => {
   if (unavailable.value) return voiceRunnerRepairText('statusBlocked')
-  if (operationUncertain.value) return voiceRunnerRepairText('statusUnknown')
   if (busy.value) return voiceRunnerRepairText('statusRepairing')
   if (checking.value) return voiceRunnerRepairText('statusChecking')
   if (error.value || reason.value) return voiceRunnerRepairText('statusNeedsCheck')
@@ -74,7 +69,6 @@ const statusLabel = computed(() => {
 })
 const statusState = computed(() => {
   if (unavailable.value) return 'blocked'
-  if (operationUncertain.value) return 'unknown'
   if (busy.value) return 'busy'
   if (checking.value) return 'checking'
   if (error.value || reason.value) return 'needs-check'
@@ -82,12 +76,9 @@ const statusState = computed(() => {
 })
 function recheck() {
   if (unavailable.value || retryBlocked.value) return
-  // Keep unresolved work bound to its receipt. When idle, refresh the voice
-  // checks first; the status watcher reads a new plan only if still needed.
-  if (operationUncertain.value) inspect()
-  else emit('refresh')
+  emit('refresh')
 }
-defineExpose({ operationUncertain, retryBlocked, recheck, locked: busy })
+defineExpose({ retryBlocked, recheck, locked: busy })
 onMounted(inspect)
 watch(() => props.status, inspect)
 </script>
@@ -115,7 +106,7 @@ watch(() => props.status, inspect)
       <p v-else-if="busy || checking" role="status">{{ busy ? message || voiceRunnerRepairText('preparing') : voiceRunnerRepairText('checking') }} {{ progress }}</p>
     </div>
 
-    <details v-if="item && !reason && !busy && !checking && !operationUncertain" class="voice-repair-details">
+    <details v-if="item && !reason && !busy && !checking" class="voice-repair-details">
       <StudioDisclosureSummary>{{ voiceRunnerRepairText('diagnostics') }}</StudioDisclosureSummary>
       <div data-disclosure-content class="voice-repair-diagnostics">
         <p>{{ voiceRunnerRepairText('keep', { value: target === 'onnx-runtime' ? voiceRunnerRepairText('ortOnly') : target === 'voxcpm2' ? voiceRunnerRepairText('runnerAndCuda') : voiceRunnerRepairText('cudaOnly') }) }}</p>
@@ -126,9 +117,9 @@ watch(() => props.status, inspect)
     </details>
 
     <div v-if="!unavailable" class="voice-repair-actions">
-      <button v-if="!reason && !operationUncertain" class="btn btn-primary btn-sm" type="button" :disabled="!ready" @click="repair">{{ busy ? voiceRunnerRepairText('repairing') : voiceRunnerRepairText('repair') }}</button>
-      <button v-if="busy && canCancel && !operationUncertain" class="btn btn-quiet btn-sm" type="button" @click="setup.cancel">{{ voiceRunnerRepairText('cancel') }}</button>
-      <button v-if="operationUncertain || error || reason" class="btn btn-quiet btn-sm" type="button" :disabled="retryBlocked" @click="recheck">{{ voiceRunnerRepairText('recheck') }}</button>
+      <button v-if="!reason" class="btn btn-primary btn-sm" type="button" :disabled="!ready" @click="repair">{{ busy ? voiceRunnerRepairText('repairing') : voiceRunnerRepairText('repair') }}</button>
+      <button v-if="busy && canCancel" class="btn btn-quiet btn-sm" type="button" @click="setup.cancel">{{ voiceRunnerRepairText('cancel') }}</button>
+      <button v-if="error || reason" class="btn btn-quiet btn-sm" type="button" :disabled="retryBlocked" @click="recheck">{{ voiceRunnerRepairText('recheck') }}</button>
     </div>
   </div>
 </template>

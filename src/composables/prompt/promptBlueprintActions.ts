@@ -202,14 +202,10 @@ export async function loadBlueprint(raw: Record<string, unknown>, ctx: Blueprint
     const anima = isRecord(raw.anima) ? raw.anima : {}
     const requestedModel = text(anima.modelId)
     if (requestedModel) ctx.patchAnimaState({ modelId: requestedModel })
-    const draftFingerprint = () => {
-      const { updatedAt: _updatedAt, ...draft } = pb.snapshotDraft()
-      return JSON.stringify(draft)
-    }
-    const before = draftFingerprint(), sizeBefore = ctx.sdSize.value
+    const sizeBefore = ctx.sdSize.value
     const settingsBefore = ctx.getAnimaSettingsRevision?.()
     const refreshed = await ctx.refreshAnimaBackend()
-    if (!refreshed || ctx.isCurrent && !ctx.isCurrent() || before !== draftFingerprint()
+    if (!refreshed || ctx.isCurrent && !ctx.isCurrent()
       || ctx.getDrawEngine && ctx.getDrawEngine() !== engine
       || settingsBefore !== ctx.getAnimaSettingsRevision?.() || sizeBefore !== ctx.sdSize.value) return interrupted()
     if (requestedModel && ctx.animaState.value.modelId !== requestedModel) {

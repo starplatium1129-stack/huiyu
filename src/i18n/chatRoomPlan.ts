@@ -39,9 +39,9 @@ const messages = {
   add: "添加其他 ChatGPT 账号",
   appLimits: "在 ChatGPT 设置中管理应用限额，在新窗口打开",
   usageSettings: "ChatGPT 用量与限额设置",
-  policy: "额度与 ChatGPT 网页端等应用共享，且受 OpenAI 使用条款与内容策略约束；仅限本机自用，不会共享给远程访客。",
+  policy: "仅限本机自用，额度与 ChatGPT 账号共享并遵循 OpenAI 条款。",
   activeNotice: "正在使用你的 ChatGPT 订阅额度",
-  usageHelp: "绘遇中符合条件的对话请求将使用你现有的 ChatGPT 订阅计划额度，不会产生额外 API Key 费用。你可以随时在 ChatGPT 设置中查看或调整本应用的用量限额。",
+  usageHelp: "使用现有 ChatGPT 订阅额度，无额外 API 费用；可随时在 ChatGPT 设置调整限额。",
   dismiss: "知道了",
 } as const
 

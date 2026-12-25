@@ -1,6 +1,4 @@
-import { confirmProfileKeys } from '@/platform/web/profileStorage'
 import { tStorageRuntime } from '@/i18n/storageRuntime'
-import { IMAGE_REQUEST_DRAFT_KEY } from '@/utils/storageKeys'
 import { newRequestDraft, readRequestDraft, type RequestDraft } from './requestDraft'
 import type { AnimaSubmission } from '@/types/animaSubmission'
 
@@ -29,8 +27,4 @@ export function readImageRequestDraft(slot: string): ImageRequestDraft | null {
 }
 export function newImageRequestDraft(submission: AnimaSubmission, runtime: boolean): ImageRequestDraft {
   return { ...newRequestDraft(runtime), submission: JSON.parse(JSON.stringify(submission)) as AnimaSubmission }
-}
-
-export function confirmImageRequestDraft() {
-  return confirmProfileKeys([IMAGE_REQUEST_DRAFT_KEY], true)
 }

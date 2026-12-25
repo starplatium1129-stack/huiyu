@@ -4,7 +4,6 @@ import { desktopRuntimeFetch, getDesktopRuntime, onDesktopRuntime } from '@/plat
 import { useMediaPreviewDemand } from '@/composables/useMediaPreviewDemand'
 import { resolveRuntimeUrl } from '@/platform/runtimeUrl'
 import { resolveRuntimeResult } from '@/api/runtimeTasks'
-import { assertWorkspaceMediaAuthority } from '@/platform/desktop/workspaceMediaSource'
 import { computed, nextTick, toValue, onActivated, onBeforeUnmount, onDeactivated, ref, watch, onUnmounted } from 'vue'
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import StudioDisclosureSummary from '@/components/ui/StudioDisclosureSummary.vue'
@@ -52,22 +51,15 @@ function useTaskMediaSource(source: () => string, needed: () => boolean, failed:
     try {
       const result = await resolveRuntimeResult(path, signal), media = result.media
       if (disposed || current !== revision || request.signal.aborted) return
-      if (!checkOwner()) return
-      assertWorkspaceMediaAuthority(result.authority)
       const response = await desktopRuntimeFetch('/api/workspace/media-capabilities', { method: 'POST', signal,
         headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ alias: media.alias }) })
       if (!response.ok) throw new PlaybackNotice('renewFailed')
-      const capability: unknown = await response.json()
+      const capability = await response.json() as { url?: unknown; expiresAt?: unknown } | null
       if (disposed || current !== revision || request.signal.aborted) return
-      if (!checkOwner()) return
-      assertWorkspaceMediaAuthority(result.authority)
-      if (!capability || typeof capability !== 'object' || !('url' in capability)
-        || typeof capability.url !== 'string' || !('expiresAt' in capability)
-        || typeof capability.expiresAt !== 'number' || !Number.isSafeInteger(capability.expiresAt)
+      if (!capability || typeof capability.url !== 'string' || typeof capability.expiresAt !== 'number'
         || capability.expiresAt <= Date.now()) throw new PlaybackNotice('invalid')
       const resolved = resolveRuntimeUrl(capability.url)
-      if (!resolved || new URL(resolved, window.location.href).pathname !== `/api/workspace/media-content/${encodeURIComponent(media.alias)}`)
-        throw new PlaybackNotice('invalid')
+      if (!resolved) throw new PlaybackNotice('invalid')
       url.value = resolved; error.value = ''
       renewAt = capability.expiresAt - 15000
       scheduleRenewal()

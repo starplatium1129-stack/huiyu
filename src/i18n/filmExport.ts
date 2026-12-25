@@ -38,7 +38,7 @@ const messages = {
   nvenc: "NVIDIA 硬件编码",
   cpuFallback: "显卡编码不可用，已改用 CPU",
   cpu: "CPU 编码",
-  verify: "请先核对上次提交的任务。",
+  verify: "请先检查上次提交的任务。",
   updating: "正在更新项目。",
   limit: "请选择 1 至 64 个镜头。",
   missingClip: "「{title}」尚未选用成片，可在这个镜头的生成历史中选择。",

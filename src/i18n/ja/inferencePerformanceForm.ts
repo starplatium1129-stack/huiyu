@@ -3,7 +3,7 @@ import type { InferencePerformanceFormMessageKey } from '../inferencePerformance
 export default {
   title: "パフォーマンスと高速化",
   probing: "検出中…",
-  reprobe: "ハードウェアを再確認",
+  reprobe: "ハードウェアを再検出",
   detect: "GPU を検出",
   animaMemory: "Anima の VRAM",
   animaPolicy: "Anima の VRAM 方針",
@@ -13,7 +13,7 @@ export default {
   pythonTiers: "Python 版 Anima の高速化レベル",
   animaAcceleration: "Anima の高速化",
   animaTiers: "Anima の高速化レベル",
-  scope: "これらの PyTorch 設定は Python 版 Anima 用です。Python 不要のモデルは sd.cpp でネイティブ実行し、CUDA SageAttention、MOSS Spectrum、Anima EasyCache に対応します。",
+  scope: "拡張版 Anima（PyTorch）に適用されます。ネイティブモデル（sd.cpp）は自動で最適化されます。",
   legacy: "使用中の旧設定：",
   switchAuto: "自動選択に切り替え",
   auto: "自動",

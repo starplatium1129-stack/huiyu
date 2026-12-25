@@ -147,7 +147,7 @@ pub async fn connect(
     // Closing the pipe tells Node to stop the SDK. Reap it before allowing a retry.
     drop(input);
     if process.stop().await.is_err() {
-        let detail = "QQ SDK 进程退出未确认，请重启绘遇后再试";
+        let detail = "QQ SDK 进程未能正常退出，请重启绘遇后再试";
         app.report(storage, bot_id, "error", Some(detail));
         cancel.cancel();
         return Err(detail);

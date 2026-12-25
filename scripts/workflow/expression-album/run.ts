@@ -7,7 +7,7 @@ type Step = {phase:'sending'|'accepted'|'rejected'|'failed'|'audio'|'saved', key
 type Lane = 'image'|'voice'|'archive'
 type Options = {approval?:string, retryStep?:string}
 export type YieldHook = (before: {from:Lane|null, to:Lane, step:string}) => Promise<void>
-const uncertain = (key:string) => new Fault('SUBMISSION_UNKNOWN','未确认原提交结果；不重复提交。请用原编号核对。',key)
+const uncertain = (key:string) => new Fault('SUBMISSION_UNKNOWN','原提交状态未知，请使用原编号查询，不重复提交。',key)
 function begin(j:Journal, step:string, call:Call):Step {
   const k = call(['key']).requestKey
   check(typeof k === 'string' && /^[a-zA-Z0-9_-]{1,160}$/.test(k), 'KEY_INVALID','CLI 未返回有效编号。')

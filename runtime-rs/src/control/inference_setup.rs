@@ -92,8 +92,8 @@ impl ControlService {
             .map_err(|error| match error {
                 tokio::sync::TryAcquireError::Closed => ApiError::new(
                     503,
-                    "TERMINATION_UNCONFIRMED",
-                    "准备进程退出尚未确认，不能开始另一操作；请检查后完全退出绘遇。",
+                    "SETUP_UNAVAILABLE",
+                    "准备服务正在关闭，请稍后重试。",
                 ),
                 tokio::sync::TryAcquireError::NoPermits => {
                     ApiError::new(409, "SETUP_BUSY", "已有准备、导入、下载或校验正在进行")

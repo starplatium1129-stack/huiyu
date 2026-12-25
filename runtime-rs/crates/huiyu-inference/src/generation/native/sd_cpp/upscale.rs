@@ -441,7 +441,7 @@ pub(super) async fn run_esrgan(
             "upscaler": upscaler, "device": device, "sourceWidth": width, "sourceHeight": height,
             "width": target.0, "height": target.1, "upscaleModelSha256": sha,
             "elapsedSeconds": started.elapsed().as_secs_f64(), "tileSize": tile, "tileCount": tile_count,
-            "weightsCacheHit": cache_hit, "executionRevision": revision, "performanceVerified": false,
+            "weightsCacheHit": cache_hit, "executionRevision": revision,
         })
     };
     let (runner, model, files) = match prepared {

@@ -10,7 +10,7 @@ export default {
   manage: "Manage models",
   openStudio: "Open studio",
   choose: "Choose a drawing model",
-  native: "Python-free",
+  native: "Native",
   retryLists: "Retry unread lists only",
   localProvider: "Local drawing engine",
   remoteProvider: "Remote HUIYU",

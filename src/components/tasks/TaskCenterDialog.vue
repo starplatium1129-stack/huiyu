@@ -1,9 +1,8 @@
 <template>
   <Teleport to="body"><dialog ref="dialog" class="task-center" aria-labelledby="task-center-title" @click="onDialogClick" @cancel.prevent="opened = false" @close="onClosed">
     <header><div><h2 id="task-center-title">{{ t('title') }}</h2><p>{{ activeCount ? t('activeDescription', { count: uiNumber(activeCount) }) : t('description') }}</p></div><button class="btn btn-ghost btn-sm btn-icon" type="button" :aria-label="t('close')" @click="opened = false"><ArchiveIcon name="close" /></button></header>
-    <CompanionImageRecovery v-if="opened && runtimeTaskSessionReady" />
     <AsyncPanel v-if="runtimeTasksEnabled || (runtimeTaskSessionReady && (runtimeTasks.length || runtimeTaskError))" class="task-runtime-panel" :loader="loadRuntimeTaskList" :label="t('taskProgress')" v-slot="{ component }"><component :is="component" :active="opened" @navigate="opened = false" /></AsyncPanel>
-    <details :open="!runtimeTasksEnabled"><StudioDisclosureSummary>{{ runtimeTasksEnabled ? t('legacyReadOnly') : runtimeTaskSessionReady && runtimeTasks.length ? t('currentLegacy') : t('taskProgress') }}</StudioDisclosureSummary>
+    <details v-if="!runtimeTasksEnabled || tasks.length" :open="!runtimeTasksEnabled"><StudioDisclosureSummary>{{ runtimeTasksEnabled ? t('legacyReadOnly') : runtimeTaskSessionReady && runtimeTasks.length ? t('currentLegacy') : t('taskProgress') }}</StudioDisclosureSummary>
     <div v-if="presenting" data-disclosure-content class="task-disclosure tw:flex tw:flex-col tw:gap-s-3">
     <div v-if="!runtimeTasksEnabled" class="task-center-controls tw:flex tw:flex-wrap tw:items-center tw:gap-s-2"><div class="studio-segments studio-segments--compact" data-fluid-glass role="group" :aria-label="t('filters')"><AnimatedSelection /><button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="selected === filter.id" @click="selected = filter.id">{{ t(filter.label) }}</button></div><button class="btn btn-ghost" type="button" @click="clearCompleted">{{ t('clearCompleted') }}</button><button class="btn btn-ghost" type="button" :disabled="refreshing" @click="refresh()">{{ refreshing ? t('checking') : t('refreshTasks') }}</button></div>
     <p v-if="storageError" role="status">{{ storageError }}</p><p v-if="recoveryError" role="status">{{ recoveryError }}</p>
@@ -38,7 +37,6 @@ import AsyncPanel from '@/components/ui/AsyncPanel.vue'
 import { useTaskCenter, type TaskStatus } from '@/composables/useTaskCenter'
 import { runtimeTasksEnabled, runtimeTasks, runtimeTaskError } from '@/stores/runtimeTaskState'
 import { runtimeTaskSessionReady } from '@/api/runtimeTasks'
-import CompanionImageRecovery from './CompanionImageRecovery.vue'
 import { hasRuntimeTasks } from '@/platform/desktop/runtime'
 const loadRuntimeTaskList = () => import('./RuntimeTaskList.vue')
 import type { useTaskRecovery } from '@/components/tasks/TaskCenter.vue'

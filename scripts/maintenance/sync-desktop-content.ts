@@ -21,11 +21,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import zlib from 'node:zlib';
-import * as io from '../lib/maintenance-lease.ts';
+import { readJson, writeBytesAtomic } from '../lib/atomic-files.ts';
 import { includeData } from './desktop-stage-resources.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const WEBVIEW_CACHE_DIRS = ['Cache', 'Code Cache', 'GPUCache'];
+const keyPath = (p: string) => (process.platform === 'win32' ? p.toLowerCase() : p);
+const samePath = (a: string, b: string) => keyPath(path.resolve(a)) === keyPath(path.resolve(b));
+const within = (parent: string, child: string) => {
+  const rel = path.relative(path.resolve(parent), path.resolve(child));
+  return Boolean(rel && !rel.startsWith('..') && !path.isAbsolute(rel));
+};
+const isDir = (p: string) => fs.existsSync(p) && fs.lstatSync(p).isDirectory();
+const isFile = (p: string) => fs.existsSync(p) && fs.lstatSync(p).isFile();
+const readBytes = (p: string, optional = false): Buffer | null => {
+  if (!fs.existsSync(p)) {
+    if (optional) return null;
+    throw new Error(`文件不存在: ${p}`);
+  }
+  return fs.readFileSync(p);
+};
+const isObject = (v: unknown): v is Record<string, unknown> => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
 // Catalog migration.rs / views.rs: four record kinds and their seed/export projections.
 // References, tag shards and file-backed policy/model metadata still have consumers.
 const CATALOG_RECORD_DIRS = new Set(['catalog', 'popular', 'scenes', 'blueprints']);
@@ -55,14 +71,13 @@ function defaultWebviewRoot(): string | null {
   return local ? path.join(local, namespace, 'EBWebView', 'Default') : null;
 }
 function walk(dir: string, base = '', source = false): string[] {
-  io.safePath(dir, 'directory', false);
+  if (!isDir(dir)) throw new Error(`目录不存在: ${dir}`);
   const out: string[] = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const relative = base ? `${base}/${entry.name}` : entry.name;
     if (catalogRecordPath(relative)) continue;
     const full = path.join(dir, entry.name);
     if (source && !includeData(relative.split('/'), full)) continue;
-    if (source) io.safePath(full, entry.isDirectory() ? 'directory' : 'file', false);
     if (entry.isDirectory()) out.push(...walk(full, relative, source));
     else out.push(relative);
   }
@@ -70,28 +85,18 @@ function walk(dir: string, base = '', source = false): string[] {
 }
 function assertStopped(target: string) {
   const content = path.dirname(target);
-  if (io.safePath(path.join(content, 'runtime', 'maintenance-transactions', 'lease'), 'directory')) {
+  if (isDir(path.join(content, 'runtime', 'maintenance-transactions', 'lease'))) {
     throw new Error('CONTENT_BUSY: 内容维护事务尚未释放，请先完成维护或恢复');
   }
-  if (io.keyPath(path.basename(content)) !== 'content' || io.keyPath(path.basename(path.dirname(content))) !== 'gateway') return;
+  if (keyPath(path.basename(content)) !== 'content' || keyPath(path.basename(path.dirname(content))) !== 'gateway') return;
   const config = path.resolve(content, '../..');
-  const capability = path.join(config, 'desktop-maintenance.json');
-  if (io.safePath(capability)) {
-    const identity = io.readJson(capability);
-    const hostPid = io.object(identity) ? identity.hostPid : undefined;
-    if (typeof hostPid !== 'number' || !Number.isInteger(hostPid) || hostPid <= 0) throw new Error('DESKTOP_IDENTITY_INVALID: 宿主身份无效');
-    let alive = true;
-    try { process.kill(hostPid, 0); }
-    catch (error) { if ((error as NodeJS.ErrnoException).code === 'ESRCH') alive = false; else throw error; }
-    if (alive) throw new Error('DESKTOP_RUNNING: 请先从托盘正常退出桌面端，再同步内容或清理缓存');
-  }
   for (const name of ['workspace-active.json', 'workspace-candidate.json']) {
     const pointer = path.join(config, name);
-    if (!io.safePath(pointer)) continue;
-    const value = io.readJson(pointer);
-    const workspaceId = io.object(value) ? value.workspaceId : undefined;
+    if (!isFile(pointer)) continue;
+    const value = readJson(pointer);
+    const workspaceId = isObject(value) ? value.workspaceId : undefined;
     if (typeof workspaceId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(workspaceId)) throw new Error('WORKSPACE_POINTER_INVALID');
-    if (io.safePath(path.join(config, 'workspaces', workspaceId, '.workspace-owner.json'))) throw new Error('WORKSPACE_LOCK_REMAINS: 请先完成桌面端退出或工作区恢复');
+    if (isFile(path.join(config, 'workspaces', workspaceId, '.workspace-owner.json'))) throw new Error('WORKSPACE_LOCK_REMAINS: 请先完成桌面端退出或工作区恢复');
   }
 }
 
@@ -115,9 +120,9 @@ function main(args = process.argv.slice(2)) {
   }
   const source = path.resolve(value('source') || path.join(ROOT, 'data'));
   const target = path.resolve(value('content-root') || defaultContentRoot());
-  io.safePath(source, 'directory', false);
-  if (io.samePath(source, target) || io.within(source, target) || io.within(target, source)) throw new Error('源与目标目录不能重叠');
-  if (!io.safePath(target, 'directory')) {
+  if (!isDir(source)) throw new Error(`源目录不存在: ${source}`);
+  if (samePath(source, target) || within(source, target) || within(target, source)) throw new Error('源与目标目录不能重叠');
+  if (!isDir(target)) {
     console.log(`[desktop:content-sync] 目标个人内容目录不存在（应用首次启动会自动播种）: ${target}`);
     return;
   }
@@ -125,13 +130,13 @@ function main(args = process.argv.slice(2)) {
   const targetFiles = walk(target);
   const sourceSet = new Set(sourceFiles);
   const changes = sourceFiles.flatMap(file => {
-    const bytes = io.readBytes(path.join(source, file));
+    const bytes = readBytes(path.join(source, file))!;
     if (/\.(br|gz)$/i.test(file)) {
-      const raw = io.readBytes(path.join(source, file.replace(/\.(br|gz)$/i, '')));
+      const raw = readBytes(path.join(source, file.replace(/\.(br|gz)$/i, '')))!;
       const decoded = /\.gz$/i.test(file) ? zlib.gunzipSync(bytes) : zlib.brotliDecompressSync(bytes);
       if (!raw.equals(decoded)) throw new Error(`预压内容与源不一致，请先重新预压: ${file}`);
     }
-    const previous = io.readBytes(path.join(target, file), true);
+    const previous = readBytes(path.join(target, file), true);
     return previous?.equals(bytes) ? [] : [{ file, bytes, previous }];
   });
   const toAdd = changes.filter(change => change.previous === null);
@@ -142,7 +147,7 @@ function main(args = process.argv.slice(2)) {
   if (cacheRoot) {
     for (const name of WEBVIEW_CACHE_DIRS) {
       const directory = path.resolve(cacheRoot, name);
-      if (io.safePath(directory, 'directory')) caches.push(directory);
+      if (isDir(directory)) caches.push(directory);
     }
   }
 
@@ -161,20 +166,12 @@ function main(args = process.argv.slice(2)) {
     assertStopped(target);
     const backup = path.join(path.dirname(target), 'content-sync-backups', crypto.randomUUID());
     if (toUpdate.length) {
-      for (const { file, previous } of toUpdate) io.atomicWrite(path.join(backup, file), previous, true);
-      io.atomicWrite(path.join(backup, 'sync-manifest.json'), Buffer.from(JSON.stringify({ target, added: toAdd.map(change => change.file), updated: toUpdate.map(change => change.file) }, null, 2) + '\n'), true);
+      for (const { file, previous } of toUpdate) writeBytesAtomic(path.join(backup, file), previous);
+      writeBytesAtomic(path.join(backup, 'sync-manifest.json'), JSON.stringify({ target, added: toAdd.map(change => change.file), updated: toUpdate.map(change => change.file) }, null, 2) + '\n');
       console.log(`[desktop:content-sync] 覆盖前原字节备份（可恢复）: ${backup}`);
     }
-    // A running application must be closed by its owner. Refuse concurrent edits
-    // rather than silently replacing bytes that were not included in the backup.
-    for (const { file, previous } of changes) {
-      const current = io.readBytes(path.join(target, file), true);
-      if (previous === null ? current !== null : !current?.equals(previous)) throw new Error(`CONTENT_CHANGED: 同步期间目标发生变化，未覆盖: ${file}`);
-    }
-    for (const { file, bytes, previous } of changes) {
-      const current = io.readBytes(path.join(target, file), true);
-      if (previous === null ? current !== null : !current?.equals(previous)) throw new Error(`CONTENT_CHANGED: 同步期间目标发生变化，未覆盖: ${file}`);
-      io.atomicWrite(path.join(target, file), bytes, true);
+    for (const { file, bytes } of changes) {
+      writeBytesAtomic(path.join(target, file), bytes);
     }
     console.log(`[desktop:content-sync] 已复制 ${changes.length} 个文件（未删除任何目标文件）`);
   }
@@ -183,9 +180,10 @@ function main(args = process.argv.slice(2)) {
     assertStopped(target);
     let cleared = 0;
     for (const dir of caches) {
-      io.safePath(dir, 'directory', false);
-      fs.rmSync(dir, { recursive: true, force: true });
-      cleared += 1;
+      if (isDir(dir)) {
+        fs.rmSync(dir, { recursive: true, force: true });
+        cleared += 1;
+      }
     }
     console.log(`[desktop:content-sync] 已清理 ${cleared} 个 WebView2 缓存目录（${WEBVIEW_CACHE_DIRS.join(' / ')}）`);
   }

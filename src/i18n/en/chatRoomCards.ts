@@ -96,7 +96,7 @@ export default {
   cardResetTitle: "Restore the default card for “{name}”?",
   cardDeleteTitle: "Delete character card “{name}”?",
   cardResetBody: "This removes local edits and the custom portrait and restores the catalog defaults.",
-  cardDeleteBody: "This cannot be undone. Existing chats stay in your local archive, but the card definition will be removed.",
+  cardDeleteBody: "This cannot be undone. Existing chats will be kept.",
   cardReset: "Restore defaults",
   cardDeleteAction: "Delete character card",
   cardRestored: "Restored defaults for “{name}”.",

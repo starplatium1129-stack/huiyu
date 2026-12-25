@@ -30,6 +30,6 @@ export default {
   clearTitle: "会話アーカイブをすべて消去しますか？",
   clearBody: "ローカルのアーカイブ履歴が完全に削除されます。先に JSON または Markdown のバックアップを書き出すことをおすすめします。",
   cleared: "会話アーカイブを消去しました。",
-  unconfirmed: "アーカイブの消去を保存できませんでした。再試行してください。",
+  unconfirmed: "消去を完了できませんでした。再試行してください。",
   clearError: "アーカイブを消去できません：{value}",
 } satisfies Readonly<Record<ChatRoomArchiveMessageKey, string>>

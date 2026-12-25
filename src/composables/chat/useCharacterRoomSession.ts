@@ -344,7 +344,7 @@ export function useCharacterRoomSession(
     stopVoice: () => voice.stop({ preserveMessageAudio: true, silent: true }), notice: setError, scrollBottom,
   })
 
-  const { clearBusy, clearLabel, clearCharacterConversation, forgetSuperseded } = useChatConversationClear({
+  const { clearBusy, clearLabel, clearCharacterConversation } = useChatConversationClear({
     storage, activeChar, isBusy: () => busy.value || storyBusy.value || resettingChat.value, clearDraftInput, notice: setError,
     clearAudio: mids => { voice.stop({ preserveMessageAudio: true, silent: true }); voice.clearMessages(mids) },
     onBranchCleared: (character, activeBranch) => { workbench?.sceneState?.clearSceneState?.(character, activeBranch) },
@@ -361,7 +361,7 @@ export function useCharacterRoomSession(
     markDisposed: () => { disposed = true },
     clearErrorTimer: () => clearTimeout(errorTimer),
     setError, setChatStatus, sendMessage, abortCurrentRequest, stopConversation,
-    cancelStoryAction, clearDraftInput, resetMemoryState, forgetSuperseded,
+    cancelStoryAction, clearDraftInput, resetMemoryState,
     updateVoiceCapability, refreshVoiceStatus, refreshChatStatus, onChatAuxStorage,
     destroyRoomSetup, destroyConversation,
   })

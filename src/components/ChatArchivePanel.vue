@@ -33,7 +33,6 @@ import { chatRoomArchiveText } from '@/i18n/chatRoomArchive'
 import { downloadBlob } from "@/utils/artworkDownload"
 import ArchiveIcon from '@/components/visual/ArchiveIcon.vue'
 import { computed, onScopeDispose, ref, watch } from 'vue'
-import { chatResetRevision } from '@/storage/chatMaintenance'
 import { getCompanionCharacter } from '@/utils/companionRegistry'
 import type { useChatStorage } from '@/composables/chat/useChatStorage'
 import { confirmAction } from '@/composables/useConfirm'
@@ -51,20 +50,17 @@ const emit = defineEmits<{
 }>()
 
 const fileEl = ref<HTMLInputElement>()
-let fileRequest = 0, disposed = false
+let disposed = false
 let context = new AbortController()
-type ArchivePicker = { input: HTMLInputElement; owner: AbortController; storage: ChatStorage; revision: string; request: number; release: () => void }
-let picker: ArchivePicker | undefined
 const exporting = ref(false), restoring = ref(false), clearing = ref(false)
 function invalidate() {
-  ++fileRequest
   context.abort()
   context = new AbortController()
   exporting.value = false; restoring.value = false; clearing.value = false
 }
 function close() { invalidate(); emit('close') }
 watch(() => [props.storage, props.activeChar, props.storage.branchId(props.activeChar)], invalidate, { flush: 'sync' })
-onScopeDispose(() => { disposed = true; invalidate(); picker?.release() })
+onScopeDispose(() => { disposed = true; invalidate() })
 const characterIds = computed(() => Object.keys(counts.value))
 
 function characterName(id: string) {
@@ -80,8 +76,8 @@ function download(name: string, content: string, mime: string) {
 
 async function exportArchive(format: 'json' | 'markdown') {
   if (disposed || exporting.value) return
-  const owner = context, storage = props.storage, revision = chatResetRevision()
-  const current = () => !disposed && !owner.signal.aborted && revision === chatResetRevision()
+  const owner = context, storage = props.storage
+  const current = () => !disposed && !owner.signal.aborted
   exporting.value = true
   try {
     const content = await (format === 'json' ? storage.exportArchiveJson() : storage.exportArchiveMarkdown())
@@ -100,38 +96,21 @@ const exportMarkdown = () => exportArchive('markdown')
 function pickArchive() {
   const input = fileEl.value
   if (disposed || !input) return
-  // Native change has no request ID; never reuse an unsettled chooser's input.
-  if (picker) { emit('notice', chatRoomArchiveText('finishPicker'), 'info'); return }
   try {
-    const selected: ArchivePicker = { input, owner: context, storage: props.storage,
-      revision: chatResetRevision(), request: ++fileRequest,
-      release() {
-        input.removeEventListener('cancel', selected.release)
-        if (picker === selected) picker = undefined
-      },
-    }
-    picker = selected
     input.value = ''
-    input.addEventListener('cancel', selected.release, { once: true })
     input.click()
   } catch {
-    picker?.release()
     emit('notice', chatRoomArchiveText('pickerError'), 'error')
   }
 }
 
 async function onFile(event: Event) {
   const input = event.target as HTMLInputElement
-  const selected = picker?.input === input ? picker : undefined
   const file = input.files?.[0]
   input.value = ''
-  selected?.release()
-  if (!file || !selected) return
-  const { request, storage, revision, owner } = selected
-  const current = () => !disposed && !owner.signal.aborted && input === fileEl.value
-    && request === fileRequest && storage === props.storage
-  if (!current()) return
-  if (revision !== chatResetRevision()) { emit('notice', chatRoomArchiveText('chatCleared'), 'warning'); return }
+  if (!file || disposed) return
+  const owner = context, storage = props.storage
+  const current = () => !disposed && !owner.signal.aborted && storage === props.storage
   if (file.size > 8 * 1024 * 1024) {
     emit('notice', chatRoomArchiveText('tooLarge'), 'error')
     return
@@ -139,10 +118,8 @@ async function onFile(event: Event) {
   try {
     const text = await file.text()
     if (!current()) return
-    if (revision !== chatResetRevision()) { emit('notice', chatRoomArchiveText('chatCleared'), 'warning'); return }
-    const added = await storage.importArchiveJson(text, () => current() && revision === chatResetRevision())
+    const added = await storage.importArchiveJson(text, current)
     if (!current()) return
-    if (revision !== chatResetRevision()) { emit('notice', chatRoomArchiveText('chatCleared'), 'warning'); return }
     emit('notice', added ? chatRoomArchiveText('imported', { added }) : chatRoomArchiveText('noNew'), 'info')
   } catch (error) {
     if (current()) emit('notice', chatRoomArchiveText('readError', { value: error instanceof Error ? error.message : chatRoomArchiveText('fileError') }), 'error')
@@ -167,8 +144,8 @@ async function restoreCurrent() {
 
 async function clearArchive() {
   if (disposed || clearing.value || !totalCount.value) return
-  const owner = context, storage = props.storage, revision = chatResetRevision()
-  const current = () => !disposed && !owner.signal.aborted && revision === chatResetRevision()
+  const owner = context, storage = props.storage
+  const current = () => !disposed && !owner.signal.aborted
   clearing.value = true
   try {
     const confirmed = await confirmAction({
@@ -182,7 +159,7 @@ async function clearArchive() {
     const cleared = await storage.clearArchive(undefined, current)
     if (!current()) return
     if (cleared) emit('notice', chatRoomArchiveText('cleared'), 'info')
-    else emit('notice', chatRoomArchiveText('unconfirmed'), 'error')
+    else emit('notice', chatRoomArchiveText('clearError', { value: chatRoomArchiveText('storageUnavailable') }), 'error')
   } catch (error) {
     if (current()) emit('notice', chatRoomArchiveText('clearError', { value: error instanceof Error ? error.message : chatRoomArchiveText('storageUnavailable') }), 'error')
   } finally { if (context === owner) clearing.value = false }

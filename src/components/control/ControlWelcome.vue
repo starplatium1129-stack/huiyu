@@ -1,63 +1,101 @@
 <template>
-  <div class="control-panel-stack">
-    <section class="control-start" aria-labelledby="control-start-title">
-      <div class="control-start-copy">
-        <span class="panel-kicker">{{ t('studioIntro') }}</span>
-        <h2 id="control-start-title">{{ t('prepareDrawing') }}</h2>
-        <div class="control-start-actions">
-          <RouterLink class="btn btn-primary" :to="{ path: '/control', hash: '#' + drawing.destination }"><ArchiveIcon name="download" />{{ drawing.action }}</RouterLink>
-          <RouterLink class="btn btn-ghost" to="/control#control-voice"><ArchiveIcon name="sound" />{{ t('voiceStatus', { status: pending || activeVoiceEngine }) }}</RouterLink>
-          <RouterLink class="btn btn-quiet" to="/scene-explorer">{{ t('browseScenes') }}<ArchiveIcon name="chevron-down" class="control-forward-icon" /></RouterLink>
+  <div class="control-panel-stack control-overview-bento">
+    <section
+      class="control-hero-bento"
+      aria-labelledby="control-hero-title"
+      :aria-busy="checking"
+      :data-tone="heroTone"
+    >
+      <div class="control-hero-main">
+        <div class="control-hero-status-row">
+          <span class="control-hero-pill" :data-tone="heroTone">
+            <span class="control-status-dot" aria-hidden="true" />
+            <span>{{ drawing.badge }}</span>
+          </span>
+          <button
+            class="btn btn-quiet btn-sm"
+            type="button"
+            :disabled="!canRecheckStatus"
+            @click="recheckStatus"
+          >
+            <ArchiveIcon name="refresh" />{{ t(serviceChecking ? 'checkingEllipsis' : 'refreshStatus') }}
+          </button>
+        </div>
+        <h2 id="control-hero-title">{{ overviewFeedback.title }}</h2>
+        <p class="control-hero-note">{{ overviewFeedback.note }}</p>
+        <div class="control-hero-actions">
+          <RouterLink
+            class="btn btn-primary"
+            :to="drawing.ready ? '/prompt-builder' : { path: '/control', hash: '#' + drawing.destination }"
+          >
+            <ArchiveIcon :name="drawing.ready ? 'spark' : 'download'" />
+            {{ drawing.ready ? t('enterStudio') : drawing.action }}
+          </RouterLink>
+          <RouterLink
+            class="btn btn-ghost"
+            :to="drawing.ready ? { path: '/control', hash: '#' + drawing.destination } : '/chat'"
+          >
+            <ArchiveIcon :name="drawing.ready ? 'gear' : 'chat'" />
+            {{ drawing.ready ? drawing.action : t('openChat') }}
+          </RouterLink>
         </div>
       </div>
-      <img :src="modelArt" width="512" height="512" class="control-start-art" alt="" />
-      <ol class="control-start-steps" :aria-label="t('setupSteps')">
-        <li :data-done="drawing.ready">
-          <span><ArchiveIcon v-if="drawing.ready" name="success" /><template v-else>1</template></span>
-          <div><strong>{{ t('drawingEngine') }}</strong><small>{{ drawing.badge }}</small></div>
-        </li>
-        <li :data-done="voiceOrChatReady">
-          <span><ArchiveIcon v-if="voiceOrChatReady" name="success" /><template v-else>2</template></span>
-          <div><strong>{{ t('voiceAndChat') }}</strong><small>{{ pending || (ttsOnline ? activeVoiceEngine : t(chatReady ? 'chatConnected' : 'configureIfNeeded')) }}</small></div>
-        </li>
-        <li>
-          <span>3</span>
-          <div><strong>{{ t('startCreating') }}</strong><small>{{ t('studioAndChat') }}</small></div>
-        </li>
-      </ol>
+
+      <div class="control-hero-aside">
+        <img :src="modelArt" width="256" height="256" class="control-hero-art" alt="" />
+        <div class="control-hero-vitals" role="list" :aria-label="t('shortcuts')">
+          <RouterLink
+            v-for="vital in vitals"
+            :key="vital.id"
+            role="listitem"
+            class="control-vital-row"
+            :to="{ path: '/control', hash: '#' + vital.destination }"
+          >
+            <span class="control-vital-dot" :data-ready="vital.ready ? 'true' : undefined" aria-hidden="true" />
+            <span class="control-vital-label">{{ vital.label }}</span>
+            <span class="control-vital-value">{{ vital.value }}</span>
+          </RouterLink>
+        </div>
+      </div>
     </section>
-    <section class="control-health" aria-labelledby="control-health-title" :aria-busy="checking">
-      <span class="control-health-mark"><ArchiveIcon :name="statusError ? 'warning' : 'info'" /></span>
-      <div><h2 id="control-health-title">{{ overviewFeedback.title }}</h2><p>{{ overviewFeedback.note }}</p></div>
-      <button class="btn btn-ghost btn-sm" type="button" :disabled="!canRecheckStatus" @click="recheckStatus"><ArchiveIcon name="refresh" />{{ t(serviceChecking ? 'checkingEllipsis' : 'refreshStatus') }}</button>
-    </section>
-    <section aria-labelledby="control-next-title">
+
+    <section aria-labelledby="control-bento-title">
       <div class="control-section-heading">
-        <h2 id="control-next-title">{{ t('shortcuts') }}</h2>
+        <h2 id="control-bento-title">{{ t('shortcuts') }}</h2>
       </div>
       <div class="control-feature-grid">
-        <RouterLink v-for="feature in features" :key="feature.id" class="control-feature" data-control-motion :to="{ query: route.query, hash: '#' + (feature.destination || feature.id) }">
+        <RouterLink
+          v-for="feature in features"
+          :key="feature.id"
+          class="control-feature"
+          data-control-motion
+          :to="{ query: route.query, hash: '#' + (feature.destination || feature.id) }"
+        >
           <div class="control-feature-head">
-            <ArchiveIcon :name="feature.icon" />
-            <h3>{{ feature.title }}</h3>
-            <span class="control-feature-badge">{{ feature.badge }}</span>
+            <span class="control-feature-icon" aria-hidden="true"><ArchiveIcon :name="feature.icon" /></span>
+            <span class="control-feature-badge" :data-ready="feature.ready ? 'true' : undefined">{{ feature.badge }}</span>
           </div>
-          <p>{{ feature.description }}</p>
-          <span class="control-feature-action">{{ feature.action }}<ArchiveIcon name="chevron-down" class="control-forward-icon" /></span>
+          <div class="control-feature-body">
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.description }}</p>
+          </div>
+          <span class="control-feature-action">
+            <span>{{ feature.action }}</span>
+            <ArchiveIcon name="chevron-down" class="control-forward-icon" />
+          </span>
         </RouterLink>
       </div>
     </section>
-    <div class="control-bottom-links">
-      <RouterLink data-control-motion :to="{ query: route.query, hash: '#control-services' }"><ArchiveIcon name="gear" />{{ t('services') }}</RouterLink>
-      <RouterLink data-control-motion :to="{ query: route.query, hash: '#control-personalization' }"><ArchiveIcon name="palette" />{{ appearanceText('settings') }}</RouterLink>
-      <RouterLink data-control-motion to="/prompt-builder"><ArchiveIcon name="spark" />{{ t('enterStudio') }}</RouterLink>
-      <RouterLink data-control-motion to="/chat"><ArchiveIcon name="chat" />{{ t('openChat') }}</RouterLink>
+
+    <div class="control-quick-launch">
+      <RouterLink class="btn btn-quiet btn-sm" to="/prompt-builder"><ArchiveIcon name="spark" />{{ t('enterStudio') }}</RouterLink>
+      <RouterLink class="btn btn-quiet btn-sm" to="/chat"><ArchiveIcon name="chat" />{{ t('openChat') }}</RouterLink>
+      <RouterLink class="btn btn-quiet btn-sm" to="/scene-explorer"><ArchiveIcon name="image" />{{ t('browseScenes') }}</RouterLink>
     </div>
   </div>
 </template>
 <script setup lang="ts">
 import { controlText as t } from '@/i18n/control'
-import { appearanceText } from '@/i18n/appearance'
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import ArchiveIcon, { type ArchiveIconName } from '@/components/visual/ArchiveIcon.vue'
@@ -76,10 +114,8 @@ const modelArt = useThemeIllustration(modelOriginal, 'model')
 const checking = computed(() => serviceChecking.value || (!statusLoaded.value && !statusError.value))
 const pending = computed(() => checking.value ? t('checking') : statusError.value ? t('unconfirmed') : '')
 const chatReady = computed(() => !pending.value && (llamaOnline.value || ollamaOnline.value))
-const voiceOrChatReady = computed(() => !pending.value && (ttsOnline.value || chatReady.value))
+const voiceReady = computed(() => !pending.value && ttsOnline.value)
 
-// ComfyUI can be online for video while the selected image provider is missing.
-// Keep the step, badge and primary link tied to the same confirmed provider.
 const drawing = computed(() => {
   if (pending.value || !imageProvider.value) return {
     ready: false, badge: pending.value || t('unconfirmed'), destination: 'control-setup', action: t('openDrawingSettings'),
@@ -103,13 +139,22 @@ const drawing = computed(() => {
   }
 })
 
-const features = computed<Array<{ id: string; destination?: string; icon: ArchiveIconName; title: string; badge: string; description: string; action: string }>>(() => [
+const heroTone = computed(() => statusError.value ? 'warn' : drawing.value.ready ? 'ready' : 'info')
+
+const vitals = computed(() => [
+  { id: 'draw', label: t('drawingEngine'), value: drawing.value.badge, ready: drawing.value.ready, destination: drawing.value.destination },
+  { id: 'voice', label: t('voiceAndChat'), value: pending.value || activeVoiceEngine.value, ready: voiceReady.value, destination: 'control-voice' },
+  { id: 'chat', label: t('localChat'), value: pending.value || (chatReady.value ? t('chatConnected') : t('configureIfNeeded')), ready: chatReady.value, destination: 'setup-chat-options' },
+])
+
+const features = computed<Array<{ id: string; destination?: string; icon: ArchiveIconName; title: string; badge: string; ready?: boolean; description: string; action: string }>>(() => [
   {
     id: 'control-inference',
     destination: drawing.value.destination,
     icon: 'download',
     title: t('drawingModels'),
     badge: drawing.value.badge,
+    ready: drawing.value.ready,
     description: drawing.value.description,
     action: drawing.value.action,
   },
@@ -118,6 +163,7 @@ const features = computed<Array<{ id: string; destination?: string; icon: Archiv
     icon: 'sound',
     title: t('voiceReading'),
     badge: pending.value || activeVoiceEngine.value,
+    ready: voiceReady.value,
     description: t('voiceFeatures'),
     action: t('configureVoice'),
   },
@@ -126,6 +172,7 @@ const features = computed<Array<{ id: string; destination?: string; icon: Archiv
     icon: 'chat',
     title: t('localChat'),
     badge: pending.value || (chatReady.value ? t('connected') : t('optional')),
+    ready: chatReady.value,
     description: t('chatModels'),
     action: t('configureChat'),
   },

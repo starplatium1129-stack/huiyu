@@ -255,14 +255,14 @@ impl SdCppServer {
                 Ok::<_, ApiError>(())
             })
             .await
-            .map_err(|_| ApiError::new(503, "TERMINATION_UNCONFIRMED", "原生 sd.cpp 进程退出未确认，请完全退出并重启应用"))??;
+            .map_err(|_| ApiError::new(503, "TERMINATION_UNCONFIRMED", "原生 sd.cpp 进程未能正常退出，请重启应用"))??;
         }
         let result = self.process.stop().await.map_err(|error| {
             ApiError::new(
                 503,
                 "TERMINATION_UNCONFIRMED",
                 format!(
-                    "原生 sd.cpp 进程退出未确认（{}），请完全退出并重启应用",
+                    "原生 sd.cpp 进程未能正常退出（{}），请重启应用",
                     error.code
                 ),
             )

@@ -10,7 +10,7 @@ export default {
   notReady: "未準備",
   canGenerate: "生成可能",
   prepare: "モデルを準備",
-  recheck: "モデルの状態を再確認",
+  recheck: "モデルの状態を更新",
   releasing: "解放中…",
   releaseVoice: "音声用メモリを解放",
   voiceAutoYield: "音声がVRAMを使用中です。生成時に自動で解放し、最速の設定を試みます。",

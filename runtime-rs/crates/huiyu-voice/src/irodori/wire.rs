@@ -433,6 +433,6 @@ fn rejected_reference() -> ApiError {
     ApiError::new(
         409,
         "IRODORI_REFERENCE_INVALID",
-        "Irodori 无法载入参考 WAV，请重新核对声线",
+        "Irodori 无法载入参考 WAV，请检查声线设置",
     )
 }

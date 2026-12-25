@@ -256,7 +256,7 @@ impl Worker {
                 503,
                 "TERMINATION_UNCONFIRMED",
                 format!(
-                    "独立绘图进程退出未确认（{}），请完全退出并重启应用",
+                    "独立绘图进程未能正常退出（{}），请重启应用",
                     error.code
                 ),
             )
@@ -318,26 +318,13 @@ impl Engine {
         &self,
         admission_busy: &'static str,
         slot_busy: &'static str,
-        on_unconfirmed: impl FnOnce(),
     ) -> Result<(OwnedSemaphorePermit, OwnedSemaphorePermit)> {
         let admission = self
             .admission
             .clone()
             .try_acquire_many_owned(MAX_PENDING as u32)
-            .map_err(|_| {
-                if self.admission.is_closed() {
-                    release_error()
-                } else {
-                    ApiError::new(409, "DRAWING_BUSY", admission_busy)
-                }
-            })?;
-        let busy_error = || {
-            if self.slot.is_closed() {
-                release_error()
-            } else {
-                ApiError::new(409, "DRAWING_BUSY", slot_busy)
-            }
-        };
+            .map_err(|_| ApiError::new(409, "DRAWING_BUSY", admission_busy))?;
+        let busy_error = || ApiError::new(409, "DRAWING_BUSY", slot_busy);
         let slot = if self.cancel_prewarm() {
             tokio::time::timeout(Duration::from_secs(5), self.slot.clone().acquire_owned())
                 .await.map_err(|_| busy_error())?.map_err(|_| busy_error())?
@@ -346,9 +333,8 @@ impl Engine {
         };
         self.release_idle().await;
         if let Err(error) = self.retire_worker().await {
-            slot.forget();
-            self.block_on_unconfirmed_release();
-            on_unconfirmed();
+            self.gpu_owned.store(false, Ordering::SeqCst);
+            eprintln!("native retire_worker failed during handoff: {}", error.code);
             return Err(error);
         }
         self.gpu_owned.store(false, Ordering::SeqCst);
@@ -392,7 +378,6 @@ impl Engine {
                 .acquire_exclusive_gpu(
                     "独立推理仍有准备、排队或显存交接，请待任务结束后重试",
                     "另一引擎仍在使用或释放显存，请待任务结束后重试",
-                    || {},
                 )
                 .await?;
             engine.comfy_leased.store(true, Ordering::SeqCst);
@@ -583,7 +568,7 @@ impl Engine {
             // Submission can fail before take_worker cancels the old timer.
             // Wait for its GPU slot instead of abandoning idle cleanup, but
             // stop waiting if that worker is reused or the service shuts down.
-            let slot = tokio::select! {
+            let _slot = tokio::select! {
                 biased;
                 _ = idle.cancelled() => return,
                 _ = owner.cancel.cancelled() => return,
@@ -596,24 +581,17 @@ impl Engine {
             if idle.is_cancelled() {
                 return;
             }
-            let standby_err = owner.native.retire_standby().await.err();
+            if let Err(error) = owner.native.retire_standby().await {
+                eprintln!("native idle standby release: {}", error.code);
+            }
             if let Some(mut worker) = resident.take()
                 && let Err(error) = worker.stop().await
             {
-                slot.forget();
-                owner.native.block_on_unconfirmed_release();
-                owner.admission.close();
                 eprintln!("native idle release: {}", error.code);
-            } else if let Some(error) = standby_err {
-                slot.forget();
-                owner.native.block_on_unconfirmed_release();
-                owner.admission.close();
-                eprintln!("native idle standby release: {}", error.code);
-            } else {
-                super::sd_cpp::release_upscaler().await;
-                owner.native.queue.resident(None);
-                owner.native.gpu_owned.store(false, Ordering::SeqCst);
             }
+            super::sd_cpp::release_upscaler().await;
+            owner.native.queue.resident(None);
+            owner.native.gpu_owned.store(false, Ordering::SeqCst);
         });
     }
 }
@@ -621,7 +599,7 @@ impl Engine {
 pub(super) fn release_error() -> ApiError {
     ApiError::new(
         503,
-        "NATIVE_RELEASE_UNCONFIRMED",
-        "独立绘图显存释放未确认，请完全退出并重启应用",
+        "NATIVE_RELEASE_FAILED",
+        "独立绘图显存释放失败，请重试",
     )
 }

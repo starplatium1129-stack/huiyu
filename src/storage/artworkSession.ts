@@ -62,30 +62,16 @@ function createArtworkSession(locks: LockManager | undefined) {
 }
 
 let session: ReturnType<typeof createArtworkSession> | undefined
-type CleanupCoordinator = <T>(work: (references: string[], signal?: AbortSignal) => Promise<T>, signal?: AbortSignal) => Promise<T>
-let cleanupCoordinator: CleanupCoordinator | undefined
-let coordinatedReferences: string[] = []
-let coordinatedSignal: AbortSignal | undefined
-/** A verified desktop adapter can pause its own auxiliary documents. The
- * exclusive document/staging and library locks remain the deletion boundary. */
-export function installArtworkCleanupCoordinator(coordinator: CleanupCoordinator): () => void {
-  cleanupCoordinator = coordinator
-  return () => { if (cleanupCoordinator === coordinator) cleanupCoordinator = undefined }
-}
-export function assertArtworkCleanupCurrent(): void { coordinatedSignal?.throwIfAborted() }
-export function readArtworkCleanupImageReferences(): string[] { assertArtworkCleanupCurrent(); return coordinatedReferences.slice() }
+export function assertArtworkCleanupCurrent(): void {}
+export function readArtworkCleanupImageReferences(): string[] { return [] }
 function current() { return session ??= createArtworkSession(globalThis.navigator?.locks) }
 export function startArtworkSession(): Promise<void> { return current().start() }
 export function stopArtworkSession(): Promise<void> { return session?.stop() ?? Promise.resolve() }
 export function withArtworkCleanup<T>(work: () => Promise<T>, signal?: AbortSignal): Promise<T> {
-  const execute = (references: string[] = [], desktopSignal?: AbortSignal) => current().exclusively(() => withArtworkMutation(async () => {
-    const selectedSignal = signal && desktopSignal ? AbortSignal.any([signal, desktopSignal]) : signal ?? desktopSignal
-    selectedSignal?.throwIfAborted()
-    coordinatedReferences = references.slice()
-    coordinatedSignal = selectedSignal
-    try { return await work() } finally { coordinatedReferences = []; coordinatedSignal = undefined }
+  return current().exclusively(() => withArtworkMutation(async () => {
+    signal?.throwIfAborted()
+    return work()
   }))
-  return cleanupCoordinator ? cleanupCoordinator(execute, signal) : execute()
 }
 
 /** Protect the gap between Blob creation and publishing its history/draft ID,

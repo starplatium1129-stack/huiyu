@@ -1,10 +1,10 @@
 <template>
-  <details class="inference-drawer inference-resource-drawer" :open="open" @toggle="open = ($event.target as HTMLDetailsElement).open">
-    <StudioDisclosureSummary>
-      <span>{{ inferenceResourceDrawerText('title') }}</span>
-      <span v-if="resourceSummaryMeta" class="inference-summary-meta">{{ resourceSummaryMeta }}</span>
-    </StudioDisclosureSummary>
-    <div class="inference-drawer-body" data-disclosure-content>
+  <div class="inference-resource-panel">
+    <div class="inference-resource-head">
+      <h4 class="inference-resource-title">{{ inferenceResourceDrawerText('title') }}</h4>
+      <span v-if="resourceSummaryMeta" class="inference-chip">{{ resourceSummaryMeta }}</span>
+    </div>
+    <div class="inference-drawer-body">
       <section v-if="discovery" class="inference-scan" aria-labelledby="inference-reuse-title">
         <div class="inference-scan-copy">
           <h4 id="inference-reuse-title">{{ inferenceResourceDrawerText('localScan') }}</h4>
@@ -54,7 +54,7 @@
         </div>
       </details>
     </div>
-  </details>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -78,7 +78,6 @@ const props = defineProps<{
   adoptionChanges: boolean
   canAdoptPython: (candidate: LocalPythonCandidate) => boolean
 }>()
-const open = defineModel<boolean>('open', { required: true })
 const emit = defineEmits<{
   edit: [patch: Partial<InferenceSettings>]
   refresh: []
@@ -117,8 +116,10 @@ const pathGroups = computed(() => [
 </script>
 
 <style scoped>
-.inference-resource-drawer[open] .inference-summary-meta { display: none; }
-.inference-resource-drawer[open] .inference-summary-meta + :deep(.studio-disclosure-chevron) { margin-inline-start: auto; }
+.inference-resource-panel { display: grid; gap: var(--s-2); min-inline-size: 0; }
+.inference-resource-panel .inference-drawer-body { padding-block: var(--s-2) 0; }
+.inference-resource-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s-2); }
+.inference-resource-title { margin: 0; font-size: var(--fs-label); font-weight: 600; color: var(--text-primary); }
 .inference-dot { font-size: var(--fs-label-xs); color: var(--text-secondary); }
 .inference-dot[data-ok='true'] { color: var(--success-text); }
 

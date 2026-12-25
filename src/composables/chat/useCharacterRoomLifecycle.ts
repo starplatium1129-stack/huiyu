@@ -216,7 +216,6 @@ export function useCharacterRoomLifecycle(options: {
   cancelStoryAction: () => void
   clearDraftInput: () => void
   resetMemoryState: () => void
-  forgetSuperseded: () => void
   updateVoiceCapability: () => void
   refreshVoiceStatus: () => Promise<void>
   refreshChatStatus: () => Promise<void>
@@ -230,7 +229,7 @@ export function useCharacterRoomLifecycle(options: {
     useHostConfig, hostApiModel, apiConfigured, apiModel, inputText, voiceStatusText,
     initialStorage, isDisposed, markDisposed, clearErrorTimer, setError, setChatStatus,
     sendMessage, abortCurrentRequest, stopConversation, cancelStoryAction, clearDraftInput,
-    resetMemoryState, forgetSuperseded, updateVoiceCapability, refreshVoiceStatus,
+    resetMemoryState, updateVoiceCapability, refreshVoiceStatus,
     refreshChatStatus, onChatAuxStorage, destroyRoomSetup, destroyConversation,
   } = options
 
@@ -328,7 +327,6 @@ export function useCharacterRoomLifecycle(options: {
       await storage.load()
       if (isDisposed()) return
       resetMemoryState()
-      forgetSuperseded()
       if (result.failed.length) setError(tComposablesChat('clearPartialFailed', { count: result.failed.length }), 'warning', 0)
       else setError(tComposablesChat('clearAllSuccess'), 'info', 5000)
     } catch {

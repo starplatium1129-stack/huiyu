@@ -12,7 +12,6 @@
     "core:window:allow-start-dragging",
     "opener:default",
     "allow-desktop-bootstrap",
-    "allow-desktop-maintenance-ack",
     "allow-desktop-workspace-prepare",
     "allow-desktop-workspace-activate",
     "allow-desktop-workspace-enable-bundled",

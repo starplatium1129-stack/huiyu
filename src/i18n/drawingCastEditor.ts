@@ -16,7 +16,7 @@ const messages = {
   bothStudioNames: "宁宁与夏目",
   loading: "正在读取热门角色…",
   loadFailed: "读取失败。再次选择「热门角色」可重试。",
-  noneAvailable: "暂无可选的热门角色，已保留当前创作。",
+  noneAvailable: "暂无可选的热门角色。",
   freeCreation: "自由创作，不绑定角色。",
   traits: "角色特征",
   editOriginal: "编辑原创角色",

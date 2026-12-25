@@ -14,7 +14,6 @@ import { collectImageReferences } from '../../storage/artworkMutation.ts'
 import { ARTWORK_HISTORY_KEY, ARTWORK_PROJECTS_KEY, ARTWORK_TRASH_KEY, ArtworkDeletionError, arrayValue, callSafely, comparableId, imageId, imageRecordInput, record, recordId, unique, type ArtworkImageAdapter, type ArtworkKvAdapter } from './artworkStorage.ts'
 import { imgGetRecord, imgPutRecord } from './imageStore.ts'
 import { kvGet, kvSetMany } from './kvStore.ts'
-import { assertWebArtworkWritable } from './migrationBarrier.ts'
 import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
 
 interface Dependencies {
@@ -212,7 +211,7 @@ export function createArtworkProjects(kv: ArtworkKvAdapter, enqueue: <T>(work: (
 
 /** Runs inside the existing library lock; history and receipt commit together. */
 export async function importWebArtwork(input: ArtworkImportInput, command: ArtworkImportCommand, access: ArtworkImportAccess): Promise<ArtworkImportOutcome> {
-  const check = () => { access.check(); assertWebArtworkWritable() }
+  const check = () => { access.check() }
   check()
   const { sha256: inputHash } = await imageBlobDigest(new Blob([JSON.stringify(input)]), check)
   const receiptKey = LOCAL_IMAGE_IMPORT_RECEIPT_PREFIX + input.operationId

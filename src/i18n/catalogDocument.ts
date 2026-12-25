@@ -3,7 +3,7 @@ import { createLocaleBook } from './runtime'
 const messages = {
   search: "搜索标签",
   searchHint: "搜索标签…",
-  updateHint: "修改名称或删除用词时，相关故事也会一起更新。保存前可以核对这些变化。",
+  updateHint: "修改名称或删除用词时，相关故事也会一起更新。保存前可以预览这些变化。",
   retired: "{retiredCount} 条旧词已归档，保留原有故事引用；当前列表仅展示正在使用的词条。",
   weight: "权重",
   delete: "删除标签",

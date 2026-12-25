@@ -177,7 +177,7 @@ async function submitAndWait(text: string, seed: number, destination: string) {
       const response = await fetch(HOST + '/api/anima/jobs/' + encodeURIComponent(record.jobId), {
         method: 'DELETE', redirect: 'error', signal: AbortSignal.timeout(10000),
       }).catch(() => null);
-      log(response?.ok ? '已请求取消原任务；任务编号保留，可重开核对' : '取消尚未确认；任务编号保留，请在绘遇核对');
+      log(response?.ok ? '已请求取消原任务；任务编号已保留' : '取消请求失败；任务编号已保留，请在绘遇查看');
     }
   }
 }

@@ -26,7 +26,7 @@ export default {
   noClickInteraction: 'このモデルにはクリック操作が設定されていません',
   motionMissing: 'このキャラクターにそのモーションはありません。メニューから選択してください',
 
-  connectionChanged: 'サービス接続が変更されました。復旧後にモデル素材を再確認できます。',
+  connectionChanged: 'サービス接続が変更されました。復旧後にモデル素材を確認できます。',
   initFailed: 'Live2D 初期化に失敗',
   adaptFailed: 'Live2D アダプタに失敗',
   profileNoBrowserFallback: '現在のプロファイルはネイティブ失敗後のブラウザフォールバックに非対応です',
@@ -47,7 +47,7 @@ export default {
   extMissing: 'Live2D 拡張が未インストール',
   extInstallGuide: '外観設定で Live2D 拡張パックをダウンロード・展開後、再起動してください。',
   assetsNotReady: 'Live2D 素材未準備',
-  assetsNotReadyDetail: 'モデル素材が不足または未準備です。補充後に再確認してください。',
+  assetsNotReadyDetail: 'モデル素材が不足または未準備です。補充後に確認してください。',
   releasedClickReload: '動的モデルを解放しました。クリックで再読み込みできます',
   leaving: 'さよならの挨拶中…',
   leavingDetail: '別れのモーション再生後にリソースを解放します',
