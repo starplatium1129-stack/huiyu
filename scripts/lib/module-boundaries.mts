@@ -3,7 +3,7 @@ import { isBuiltin } from 'node:module'
 import type { Rule } from 'eslint'
 
 /** Normalize direct edges; pure domain modules also constrain type-only imports. */
-export function boundaryViolation(filename: string, specifier: string, typeOnly = false): string | null {
+export function boundaryViolation(filename: string, specifier: string, typeOnly = false, dynamic = false): string | null {
   const normalized = filename.replaceAll('\\', '/')
   const toolsMarker = normalized.lastIndexOf('/tools/')
   const srcMarker = normalized.lastIndexOf('/src/')
@@ -28,6 +28,9 @@ export function boundaryViolation(filename: string, specifier: string, typeOnly 
     : specifier.startsWith('/src/') ? path.posix.normalize(specifier.slice(1))
     : specifier.startsWith('.') ? path.posix.normalize(path.posix.join(path.posix.dirname(source), specifier))
     : specifier
+  if (/^src\/types\/engine-manifest(?:\.|$)/.test(target)) {
+    return 'Import the engine manifest from repo-root types/engine-manifest.mts, not @/types/engine-manifest.mts.'
+  }
   if (/^photoswipe(?:\/|$)/.test(target) && source !== 'src/components/gallery/PhotoSwipeStage.vue') {
     return 'PhotoSwipe is private to PhotoSwipeStage; business code uses artwork identities and adapter events.'
   }
@@ -58,6 +61,9 @@ export function boundaryViolation(filename: string, specifier: string, typeOnly 
     return 'Storage must not depend on pages, composables or Pinia stores.'
   }
   if (typeOnly) return null
+  if (!dynamic && /^src\/i18n\/(?:en|ja)\//.test(target)) {
+    return 'Locale packs under src/i18n/en/ and src/i18n/ja/ must be lazy-loaded via dynamic import(), not statically imported.'
+  }
   if (source === 'src/stores/promptBuilderStore.ts' && (/^src\/(?:storage|api|application)\//.test(target)
     || /^src\/platform\/web\/(?:imageStore|kvStore)(?:\.|$)/.test(target))) {
     return 'The workbench store delegates persistence to its artwork/draft adapters.'
@@ -73,7 +79,7 @@ export const moduleBoundaries: Rule.RuleModule = {
   meta: { type: 'problem', schema: [], messages: { boundary: '{{reason}}' } },
   create(context) {
     // ESLint's ESTree types omit TypeScript importKind and TSImportEqualsDeclaration.
-    const check = (node: Rule.Node, value: unknown, typeOnly = false) => {
+    const check = (node: Rule.Node, value: unknown, typeOnly = false, dynamic = false) => {
       if (typeof value !== 'string') {
         const filename = context.filename.replaceAll('\\', '/')
         if (/\/src\/(?:types|storage|application)\//.test(filename) || /\/src\/utils\/(?:historyRecipe|generationTask|promptPolicy|promptCatalog|resultContext)\.ts$/.test(filename)
@@ -83,7 +89,7 @@ export const moduleBoundaries: Rule.RuleModule = {
         }
         return
       }
-      const reason = boundaryViolation(context.filename, value, typeOnly)
+      const reason = boundaryViolation(context.filename, value, typeOnly, dynamic)
       if (reason) context.report({ node, messageId: 'boundary', data: { reason } })
     }
     type ImportNode = Rule.Node & { source?: { value?: unknown }; importKind?: string; exportKind?: string; specifiers?: Array<{ importKind?: string }> }
@@ -94,7 +100,7 @@ export const moduleBoundaries: Rule.RuleModule = {
     }
     return {
       ImportDeclaration: declaration, ExportNamedDeclaration: declaration, ExportAllDeclaration: declaration,
-      ImportExpression(node) { check(node, node.source.type === 'Literal' ? node.source.value : undefined) },
+      ImportExpression(node) { check(node, node.source.type === 'Literal' ? node.source.value : undefined, false, true) },
       CallExpression(node) {
         if (node.callee.type === 'Identifier' && node.callee.name === 'require') {
           const arg = node.arguments[0]

@@ -5,7 +5,7 @@ import { createRequire } from 'node:module'
 import type { EngineId } from '../../types/engine-manifest.mts' with { 'resolution-mode': 'import' }
 
 const require = createRequire(new URL('../../package.json', import.meta.url))
-const { engineManifest, engineParameters, engineSpec } = require('./types/engine-manifest.mts') as typeof import('../../types/engine-manifest.mts', { with: { 'resolution-mode': 'import' } })
+const { engineManifest, engineParameters, engineSpec, resolveEngineSpec, engineSupportsCapability, engineSupportsLora } = require('./types/engine-manifest.mts') as typeof import('../../types/engine-manifest.mts', { with: { 'resolution-mode': 'import' } })
 type Property = { enum?: string[]; description?: string; minimum?: number; maximum?: number }
 type ToolSchema = { name: string; inputSchema: { properties: Record<string, Property>; required: string[] } }
 const imageEngines = Object.values(engineManifest.engines).filter(e => e.kind === 'image')
@@ -126,4 +126,20 @@ test('Anima compatibility is declared by architecture, including 2.9B no-LoRA', 
   }
   const endfield = load<{ compatibleArchitectures?: string[] }>('runtime-rs/src/images/endfield-lora.json')
   assert.deepEqual(endfield.compatibleArchitectures, ['anima-2b'])
+})
+
+test('resolveEngineSpec and capability helpers handle aliases, case, legacy sd, and LoRA casing', () => {
+  assert.equal(resolveEngineSpec('anima')?.id, 'anima')
+  assert.equal(resolveEngineSpec('CREATIVE')?.id, 'krea2')
+  assert.equal(resolveEngineSpec('moss')?.id, 'moss-image')
+  assert.equal(resolveEngineSpec('qwen')?.id, 'qwen-image')
+  assert.equal(resolveEngineSpec('manga')?.id, 'manga-screen')
+  assert.equal(resolveEngineSpec('sd'), undefined)
+  assert.equal(resolveEngineSpec('unknown-engine'), undefined)
+  assert.equal(engineSupportsLora(resolveEngineSpec('anima')!), true)
+  assert.equal(engineSupportsLora(resolveEngineSpec('krea2')!), true)
+  assert.equal(engineSupportsLora(resolveEngineSpec('moss-image')!), false)
+  assert.equal(engineSupportsLora(resolveEngineSpec('manga-screen')!), false)
+  assert.equal(engineSupportsCapability(resolveEngineSpec('anima')!, 'characterLoRA'), true)
+  assert.equal(engineSupportsCapability(resolveEngineSpec('anima')!, 'nonexistent'), false)
 })

@@ -263,7 +263,7 @@ const WORKFLOWS: RegisteredWorkflows = {
   'build:web': {
     desc: '前端构建 + 预算 + 预压',
     cmd: ['npm', 'run', 'build'],
-    docs: 'AGENTS.md#实施与交付',
+    docs: 'AGENTS.md',
     run: { nature: ['writes-product'], machine: ['node'], switches: {}, resume: 'idempotent', evidence: 'package.json scripts.build（vite build && check-bundle-budget && precompress）', unknown: [], notes: ['PRECOMPRESS_JOBS 默认 2，有效范围 1–4；仅并行文件压缩，保持 Brotli 11 / gzip 9、预算与产物检查'] },
   },
   'build:runtime': {
@@ -304,13 +304,13 @@ const WORKFLOWS: RegisteredWorkflows = {
   'check:contrast': {
     desc: '双主题全局与角色强调色对比度门禁（WCAG AA）',
     cmd: ['node', 'scripts/maintenance/check-contrast.ts', '--check'],
-    docs: 'AGENTS.md#质量红线',
+    docs: 'scripts/maintenance/check-contrast.ts:1',
     run: { nature: ['read-only', 'guard'], machine: ['node'], switches: {}, resume: 'na', evidence: 'scripts/maintenance/check-contrast.ts:288', unknown: [] },
   },
   'check:animations': {
     desc: 'GPU 合成属性门禁（禁 left/top/width/height 补间）',
     cmd: ['npm', 'run', 'lint:animations', '--', '--check'],
-    docs: 'AGENTS.md#质量红线',
+    docs: 'scripts/maintenance/lint-animations.ts:1',
     run: { nature: ['read-only', 'guard'], machine: ['node'], switches: {}, resume: 'na', evidence: 'scripts/maintenance/lint-animations.ts:207-220', unknown: [] },
   },
   'check:ref-urls': {
@@ -323,7 +323,7 @@ const WORKFLOWS: RegisteredWorkflows = {
   'check:bundle': {
     desc: '打包预算门禁（路由与依赖闭包，build:web 隐含）',
     cmd: ['node', 'scripts/maintenance/check-bundle-budget.ts'],
-    docs: 'AGENTS.md#实施与交付',
+    docs: 'AGENTS.md',
     run: { nature: ['read-only', 'guard'], machine: ['node', 'build-present'], switches: { '--json': ['read-only'] }, resume: 'na', evidence: 'scripts/maintenance/check-bundle-budget.ts', unknown: [], notes: ['旧预算维持阻断；入口+匹配路由链JS并集仅报告，未知映射不计为零'] },
   },
   // ── backup / runtime: 磁盘债治理 ────────────────────────────────

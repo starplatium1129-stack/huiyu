@@ -265,3 +265,49 @@ test('desktop direct-install accepts unified runner manifests and rolls back on 
     fs.rmSync(installDir, { recursive: true, force: true })
   }
 })
+
+test('Tauri bundle stays zero-externalBin and vendored NSIS template matches @tauri-apps/cli version', () => {
+  const repoRoot = path.resolve(import.meta.dirname, '../..')
+  const tauriConf = JSON.parse(fs.readFileSync(path.join(repoRoot, 'desktop-tauri/src-tauri/tauri.conf.json'), 'utf8')) as {
+    bundle?: { externalBin?: unknown[] }
+  }
+  assert.deepEqual(tauriConf.bundle?.externalBin ?? [], [], 'tauri.conf.json bundle.externalBin must stay empty')
+  const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')) as {
+    devDependencies?: Record<string, string>
+  }
+  const tauriVersion = (pkg.devDependencies?.['@tauri-apps/cli'] ?? '').replace(/^[~^]/, '')
+  assert.ok(tauriVersion, '@tauri-apps/cli version must be declared in package.json')
+  const expectedTemplate = path.join(repoRoot, `desktop-tauri/src-tauri/installer/vendor/tauri-${tauriVersion}.nsi`)
+  assert.ok(fs.existsSync(expectedTemplate), `Missing vendored NSIS template matching @tauri-apps/cli@${tauriVersion}: ${expectedTemplate}`)
+})
+
+test('runtime-rs workspace crates preserve domain dependency boundaries', () => {
+  const repoRoot = path.resolve(import.meta.dirname, '../..')
+  const cratesDir = path.join(repoRoot, 'runtime-rs/crates')
+  const allowedInternalDeps: Record<string, readonly string[]> = {
+    'huiyu-desktop-protocol': [],
+    'huiyu-contracts': [],
+    'huiyu-core': ['huiyu-desktop-protocol'],
+    'huiyu-runtime-distribution': ['huiyu-core', 'huiyu-desktop-protocol'],
+    'huiyu-sd-cpp': ['huiyu-core', 'huiyu-runtime-distribution'],
+    'huiyu-storage': ['huiyu-core', 'huiyu-desktop-protocol'],
+    'huiyu-catalog': ['huiyu-core', 'huiyu-desktop-protocol'],
+    'huiyu-channels': ['huiyu-core', 'huiyu-storage'],
+    'huiyu-chat': ['huiyu-core', 'huiyu-storage', 'huiyu-catalog'],
+    'huiyu-media': ['huiyu-core', 'huiyu-catalog'],
+    'huiyu-control': ['huiyu-core', 'huiyu-catalog', 'huiyu-contracts'],
+    'huiyu-resources': ['huiyu-core', 'huiyu-storage', 'huiyu-catalog'],
+    'huiyu-cli': ['huiyu-core'],
+    'huiyu-inference': ['huiyu-core', 'huiyu-storage', 'huiyu-catalog', 'huiyu-resources', 'huiyu-media', 'huiyu-sd-cpp', 'huiyu-runtime-distribution'],
+    'huiyu-images': ['huiyu-core', 'huiyu-catalog', 'huiyu-inference', 'huiyu-media', 'huiyu-storage'],
+    'huiyu-voice': ['huiyu-core', 'huiyu-inference'],
+  }
+  for (const [crate, allowed] of Object.entries(allowedInternalDeps)) {
+    const manifest = path.join(cratesDir, crate, 'Cargo.toml')
+    assert.ok(fs.existsSync(manifest), `Missing crate manifest: ${manifest}`)
+    const normalSection = fs.readFileSync(manifest, 'utf8').split(/^\[dev-dependencies\]/m)[0] ?? ''
+    const actual = [...normalSection.matchAll(/^(huiyu-[a-z0-9-]+)(?:\.workspace)?\s*=/gm)].map(m => m[1])
+    const forbidden = actual.filter(dep => !allowed.includes(dep))
+    assert.deepEqual(forbidden, [], `${crate} has disallowed internal crate dependency: ${forbidden.join(', ')}`)
+  }
+})

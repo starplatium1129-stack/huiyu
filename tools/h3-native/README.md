@@ -72,7 +72,7 @@ $prompt = '参考图中的棕色头发的小女孩，保持发夹和花朵。白
 桌面正式集成通过 `runtime-rs/crates/huiyu-inference/src/generation/native/ref2va_native.rs` 和 `scripts/lib/desktop-h3-distribution.ts` 接入：
 
 - 扩展目录中的 `h3-native-runtime.json` 固定每个 CUDA 架构（`sm80`/`sm86`/`sm89`/`sm90`/`sm120`）可执行文件与可选 DLL 的尺寸、SHA-256 及 Brotli 压缩包哈希，支持原子解包安装和上一版本回滚（`active.json` / `previous.json`），进程存活期间持有 `FILE_SHARE_READ` 拒绝改写句柄。
-- 支持 1–9 张 PNG 参考图、320–1344 间 32 对齐的横竖方形画布，以及 73、124、243 帧四步 LightVAE 配方；不匹配的配方自动回落原 Python 适配器。设置 `AICS_H3_NATIVE=0` 可立即关闭原生路由。
+- 支持 1–9 张 PNG 参考图、320–1344 间 32 对齐的横竖方形画布，以及 73、124、243 帧四步 LightVAE 配方；旧 H3 Python 回退已退役，设置 `AICS_H3_NATIVE=0` 会显式禁用原生路由。
 - 按运行环境隔离预检：当原生可执行文件、FFmpeg 和 Ref2VA Turbo-4 + FP16 LightVAE 权重就绪时，状态检查与规划阶段不再强依赖 Python adapters 环境。
 - 调试构建仍兼容 `HUIYU_DEV_REF2VA_SHA256`、`HUIYU_DEV_REF2VA_FFMPEG` 和 `HUIYU_DEV_REF2VA_FFMPEG_SHA256` 本地开发绑定。
 

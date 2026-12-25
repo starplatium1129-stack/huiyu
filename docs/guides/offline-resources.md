@@ -19,7 +19,7 @@
 ## 1. 离线导入素材（普通用户）
 
 ### 前置准备
-1. 安装桌面程序（`AI-CG-Studio_*_x64-full-setup.exe`）并安装微软 VC++ x64 运行库（见 [VC++ 离线前置说明](setup-and-models.md#windows-原生前置vc-x64-离线安装材料)）。
+1. 安装桌面程序（`AI-CG-Studio_*_x64-full-setup.exe`）并安装微软 VC++ x64 运行库（见 [VC++ 离线前置说明](setup-and-models.md#2-windows-原生前置vc-x64-离线安装材料)）。
 2. 从官方发布页取得对应版本的完整素材包（如 `huiyu-resources-*.zip`）。
 
 ### 图形助手安装步骤（推荐）

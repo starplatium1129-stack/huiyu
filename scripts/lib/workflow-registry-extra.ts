@@ -119,4 +119,20 @@ export const EXTRA_WORKFLOWS: RegisteredWorkflows = {
       resume: 'checkpoint', evidence: refEvidence, unknown: ['缺少人工决定返回3并保持待验；真实模型/画面/设备未由模拟证明'],
       notes: ['不再调用旧活跃库audit/repair；只预览发布，实际写新版本走reference:publish --apply；dry-run零写入/零模型'] },
   },
+  'bench:vram-lora': {
+    desc: '本机 16 GiB GPU 显存调度、多 LoRA 热切换与条件预热基准（隔离临时工作区）',
+    cmd: ['node', 'scripts/maintenance/bench-vram-lora.ts'],
+    run: { nature: ['external-model', 'writes-product'], machine: ['windows', 'node', 'gateway'], switches: {},
+      resume: 'na', evidence: 'scripts/maintenance/bench-vram-lora.ts:1',
+      unknown: ['依赖本机编译好的 huiyu-runtime 与 GPU 权重；单机样本不跨卡外推'] },
+  },
+  'bench:runtime-startup': {
+    desc: '网关冷/热启动与可选 Chromium 首屏基准（零模型，输出原始 JSON）',
+    cmd: ['node', 'scripts/maintenance/benchmark-runtime-startup.ts'],
+    required: ['--baseline'],
+    opts: '--baseline <旧网关EXE> [--candidate <新网关EXE>] [--app-root <已构建目录>] [--mode source|packaged] [--rounds 3] [--chromium <路径>] [--no-trace]',
+    run: { nature: ['read-only'], machine: ['node', 'build-present'], switches: { '--no-trace': ['read-only'] },
+      resume: 'na', evidence: 'scripts/maintenance/benchmark-runtime-startup.ts:1',
+      unknown: ['不替代 Windows 安装、WebView2 窗口或真实推理验收'] },
+  },
 };

@@ -46,5 +46,20 @@
   "/docs/architecture/UI-STARTUP-PET-REDESIGN.md": "/docs/INDEX.md",
   "/docs/architecture/VIDEO-STUDIO-SIMPLIFIED-DESIGN.md": "/docs/INDEX.md",
   "/docs/guides/engineering/maintainability-boundaries.md": "/docs/INDEX.md",
-  "/docs/guides/design/apple-hig-web-guidelines.md": "/docs/INDEX.md"
+  "/docs/guides/design/apple-hig-web-guidelines.md": "/docs/INDEX.md",
+  "/docs/guides/anima-ada-performance.md": "/docs/benchmarks.md",
+  "/docs/guides/anima-sdcpp-parity.md": "/docs/benchmarks.md",
+  "/docs/guides/de-pythonization-summary.md": "/docs/benchmarks.md",
+  "/docs/guides/design-token-pack.md": "/docs/INDEX.md",
+  "/docs/guides/desktop-distribution.md": "/docs/INDEX.md",
+  "/docs/guides/desktop-renderer-windows.md": "/docs/INDEX.md",
+  "/docs/guides/i18n-audit.md": "/docs/INDEX.md",
+  "/docs/guides/i18n-glossary.md": "/docs/INDEX.md",
+  "/docs/guides/moss-memory-performance.md": "/docs/benchmarks.md",
+  "/docs/guides/performance-optimization-cloud-handoff.md": "/docs/benchmarks.md",
+  "/docs/guides/performance-optimization-plan.md": "/docs/benchmarks.md",
+  "/docs/guides/performance-optimization-windows.md": "/docs/benchmarks.md",
+  "/docs/guides/render-and-dependency-plan.md": "/docs/INDEX.md",
+  "/docs/guides/runtime-startup-benchmark.md": "/docs/benchmarks.md",
+  "/docs/guides/studio-performance.md": "/docs/benchmarks.md"
 }

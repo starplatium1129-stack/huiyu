@@ -136,8 +136,9 @@ D:\HuiyuAI\
 
 ```powershell
 npm run wf -- models:download-h3 --models-root "D:\HuiyuAI\ComfyUI\models" --dwd
-& "D:\HuiyuAI\ComfyUI\venv\Scripts\python.exe" -I -B tools/inference/import_h3.py --accelerators "D:\HuiyuAI\ComfyUI\models\loras" --models-root "D:\HuiyuAI\inference\models" --apply
 ```
+
+> 注：独立 Python `import_h3.py` 导入脚本已退役；原生 4 步 Ref2VA 请直接使用 `huiyu-h3.exe` 原生引擎。
 
 权重通过大小和 SHA-256 校验后，导入器会写入 `minimax-h3/accelerators/dwd.receipt`。在视频工作台重新检测，新建单镜头和批量分镜默认选用 2 步 DWD。也可手动切回已装的 4/8 步 Turbo 和原版解码器或 LightVAE。DWD 支持普通注意力和 Sol，SLA 与融合版权重各自需要四步配方。[官方权重与许可证](https://huggingface.co/Lakonik/pi-H3) · [官方 INT8 ConvRot 工作流](https://github.com/Lakonik/ComfyUI-piFlow/blob/4355cc47944e3dbfb175d5f4be3f5af0cfdc08f1/docs/piH3.md)
 

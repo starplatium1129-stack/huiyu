@@ -39,6 +39,7 @@ jobs:
           npm run scenes:pin
           npm run tags:check
           npm run wf -- docs:check
+          npm run wf -- models:check
           npm run wf -- audit:workflows --json
       - name: Executable contract tests
         run: npm test

@@ -227,4 +227,4 @@ $remote = & $CLI --json setup remote --enable --reveal-key | ConvertFrom-Json
 | `WORKSPACE_CHANGED` | `planId` 与当前工作区或清单版本绑定；重新跑一次 `setup plan` 再重试即可 |
 | 模型下载慢或超时 | 检查本机系统代理/网络；已有 `.part` 断点会被自动保留，直接重跑 `--yes --wait` 续传 |
 | `CLI_TOKEN_INVALID` / 3211 连不上 | 运行 `setup remote` 检查 `remoteServe` 与 `remoteListening`；若 `restartRequired: true`，重启一次绘遇桌面端即可 |
-| 想从源码构建而非安装包 | 请改看 [STARTUP.md](STARTUP.md) 与 [桌面部署指南](docs/desktop-deployment.md) |
+| 想从源码构建而非安装包 | 请改看 [STARTUP.md](STARTUP.md) |

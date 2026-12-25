@@ -75,6 +75,14 @@ export function checkNativeControls(relPath: string, source: string): UiContract
       detail: `Use StudioMediaPlayer instead of raw <${match[1]} controls>.`,
     });
   }
+  for (const match of template.matchAll(/\s([a-zA-Z][\w-]*)="[^"]*\{\{[^"]*\}\}[^"]*"/g)) {
+    violations.push({
+      rule: 'no-attribute-mustache',
+      file: relPath,
+      line: lineNumber(source, baseOffset + match.index),
+      detail: `Vue does not evaluate mustache interpolation inside attribute "${match[1]}"; use :${match[1]}="..." binding instead.`,
+    });
+  }
   return violations;
 }
 
@@ -279,6 +287,38 @@ export function checkDesignTokenParity(rootDir = ROOT): UiContractViolation[] {
   return violations;
 }
 
+export function checkRouteTransitionTokenParity(rootDir = ROOT): UiContractViolation[] {
+  const tokensRel = sources.DESIGN_SYSTEM;
+  const routeRel = 'src/composables/useRouteTransition.ts';
+  const tokensPath = path.join(rootDir, tokensRel);
+  const routePath = path.join(rootDir, routeRel);
+  if (!fs.existsSync(tokensPath) || !fs.existsSync(routePath)) return [];
+  const tokensCss = stripCssComments(fs.readFileSync(tokensPath, 'utf8'));
+  const routeTs = fs.readFileSync(routePath, 'utf8');
+  const violations: UiContractViolation[] = [];
+  const cssDuration = tokensCss.match(/--motion-route\s*:\s*(\d+)ms\s*;/)?.[1];
+  const tsDuration = routeTs.match(/\bROUTE_DURATION\s*=\s*(\d+)\b/)?.[1];
+  if (!cssDuration || !tsDuration || cssDuration !== tsDuration) {
+    violations.push({
+      rule: 'route-transition-token-parity',
+      file: routeRel,
+      line: 1,
+      detail: `ROUTE_DURATION (${tsDuration ?? 'missing'}) != tokens.css --motion-route (${cssDuration ?? 'missing'}ms).`,
+    });
+  }
+  const cssEasing = tokensCss.match(/--ease-out\s*:\s*([^;]+);/)?.[1]?.replace(/\s+/g, ' ').trim();
+  const tsEasing = routeTs.match(/\bROUTE_EASING\s*=\s*['"]([^'"]+)['"]/)?.[1]?.replace(/\s+/g, ' ').trim();
+  if (!cssEasing || !tsEasing || cssEasing !== tsEasing) {
+    violations.push({
+      rule: 'route-transition-token-parity',
+      file: routeRel,
+      line: 1,
+      detail: `ROUTE_EASING (${tsEasing ?? 'missing'}) != tokens.css --ease-out (${cssEasing ?? 'missing'}).`,
+    });
+  }
+  return violations;
+}
+
 export function collectUiContractViolations(rootDir = ROOT): UiContractViolation[] {
   const violations: UiContractViolation[] = [];
   function existingFiles(files: string[], directory: string, label: string) {
@@ -310,6 +350,7 @@ export function collectUiContractViolations(rootDir = ROOT): UiContractViolation
   violations.push(...checkLazyRoutes(rootDir));
   violations.push(...checkArchiveIconHygiene(rootDir));
   violations.push(...checkDesignTokenParity(rootDir));
+  violations.push(...checkRouteTransitionTokenParity(rootDir));
   return violations;
 }
 

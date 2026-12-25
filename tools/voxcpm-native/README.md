@@ -5,7 +5,7 @@
 ## 离线转换与校验 AudioVAE
 
 ```powershell
-E:\code\2\lora\AI\VoxCPM-env\Scripts\python.exe tools/voxcpm-native/convert_audiovae.py --model-dir E:\code\2\lora\AI\Voice\models\pretrained\VoxCPM2
+python tools/voxcpm-native/convert_audiovae.py --model-dir <AI工作区>\Voice\models\pretrained\VoxCPM2
 ```
 
 转换会保留原始 312 个张量键名并写入 `audiovae.safetensors` 与 `audiovae.safetensors.manifest.json`（含字节数、SHA-256 与源文件校验信息），回读比对全部张量逐值一致。
@@ -28,4 +28,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/voxcpm-native/build.ps
 
 ## 语音调度器接入与回退
 
-`runtime-rs/src/voice/voxcpm_native.rs` 会自动发现原生可执行文件与可校验的 `audiovae.safetensors`。原生就绪时优先使用常驻原生管道；缺少二进制、缺少 `audiovae.safetensors`/清单、启动失败或设置 `AICS_VOXCPM_NATIVE=0` 时，自动回退原 Python `voxcpm-server.py`。
+`runtime-rs/crates/huiyu-voice/src/voxcpm_native.rs` 会自动发现原生可执行文件与可校验的 `audiovae.safetensors`。原生就绪时优先使用常驻原生管道；旧 Python `voxcpm-server.py` 回退已退役，设置 `AICS_VOXCPM_NATIVE=0` 会显式禁用该原生引擎并提示未就绪。

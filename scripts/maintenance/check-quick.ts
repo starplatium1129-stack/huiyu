@@ -223,6 +223,7 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
         i18nAudit,
         contractTests,
         single({ name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] }),
+        single({ name: 'models:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-model-manifests.ts')] }),
         single({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] }),
         single({ name: 'audit:orphans', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/detect-orphan-scripts.ts'), '--check'] }),
         checkContracts,
@@ -244,7 +245,8 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   const srcStyled = changed.some(f => /^src\/.+\.(?:css|vue)$/.test(f));
   const scriptsChanged = changed.some(f => /^(?:scripts\/(?!archive\/)|eslint\.config\.mts$|tsconfig\.(?:node|browser-tools)\.json$)/.test(f));
   const browserToolsChanged = changed.some(f => /^(?:tools\/|assets\/theme-bootstrap\.ts$|docs\/guides\/prompts\/|tsconfig\.browser-tools\.json$)/.test(f));
-  const docsChanged = changed.some(f => /^(?:docs\/|(?:README|README_zh|DESIGN|AGENTS|STARTUP)\.md$)/.test(f));
+  const docsChanged = changed.some(f => /^(?:docs\/|runtime-rs\/docs\/|tools\/.*\/README\.md$|desktop-tauri\/src-tauri\/installer\/vendor\/README\.md$|\.(?:cursorrules|cursor\/rules\/|claude\/CLAUDE\.md|gemini\/GEMINI\.md)|(?:README|README_zh|README_ja|DESIGN|AGENTS|AGENT_INSTALL|STARTUP|CLAUDE|GEMINI)\.md$)/.test(f));
+  const manifestsChanged = changed.some(f => /^(?:runtime-rs\/src\/(?:control\/(?:setup-models|first-run-tiers)|images\/(?:catalog|endfield-lora))\.json$|tools\/(?:inference|interrogate|voice)\/.*\.json$|scripts\/maintenance\/check-model-manifests\.ts$)/.test(f));
   const runtimeRsChanged = changed.some(f => f.startsWith('runtime-rs/'));
   const tauriChanged = changed.some(f => f.startsWith('desktop-tauri/'));
   const lintFiles = changed.filter(f =>
@@ -283,6 +285,9 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   }
   if (docsChanged) {
     tasks.push(single({ name: 'docs:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-doc-links.ts')] }));
+  }
+  if (manifestsChanged) {
+    tasks.push(single({ name: 'models:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-model-manifests.ts')] }));
   }
   if (runtimeRsChanged || tauriChanged || changed.includes('types/runtime.generated.ts')) tasks.push(checkContracts);
   if (runtimeRsChanged) {

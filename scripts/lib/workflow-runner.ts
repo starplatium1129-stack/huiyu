@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import type { WorkflowDefinition, WorkflowRegistry, WorkflowStep } from './workflow-types.ts';
 import { errorMessage } from './runtime-errors.ts';
+import { markdownHeadingSlugs } from '../maintenance/check-doc-links.ts';
 const isRecord = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 /**
@@ -84,7 +85,18 @@ function audit(registry: WorkflowRegistry, root: string) {
     for (const arg of def.cmd || []) {
       if (/^(?:scripts\/|runtime-rs\/|deploy-desktop\.bat)/.test(arg) && !fs.existsSync(path.join(root, arg))) errors.push(`${name}: 文件不存在 ${arg}`);
     }
-    if (def.docs && !fs.existsSync(path.join(root, def.docs.split('#')[0].replace(/:\d+$/, '')))) errors.push(`${name}: 文档不存在 ${def.docs}`);
+    if (def.docs) {
+      const [rawTarget, rawAnchor] = def.docs.split('#');
+      const docPath = path.join(root, rawTarget.replace(/:\d+$/, ''));
+      if (!fs.existsSync(docPath)) {
+        errors.push(`${name}: 文档不存在 ${def.docs}`);
+      } else if (rawAnchor && docPath.endsWith('.md')) {
+        const slugs = markdownHeadingSlugs(fs.readFileSync(docPath, 'utf8'));
+        if (!slugs.has(rawAnchor.toLowerCase())) {
+          errors.push(`${name}: 文档锚点不存在 ${def.docs}`);
+        }
+      }
+    }
     try {
       const children = expand(name, [], registry);
       if (def.steps) {

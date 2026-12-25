@@ -1,6 +1,6 @@
 # 独立图像与视频推理接入指南
 
-本项目原生推理基于独立 Python 运行库与官方 Diffusers 架构，不依赖 ComfyUI 节点即可完成文生图、图生图、局部重绘、视频生成及漫画后处理。
+本项目原生推理以零 Python 的原生执行器（`sd.cpp` / ONNX Runtime / 原生 H3 / VoxCPM2 / Irodori）为主，不依赖 ComfyUI 节点即可完成文生图、图生图、局部重绘、视频生成及漫画后处理；仅部分高级适配器模型按需使用独立 Python 扩展。
 
 > [!NOTE]
 > - 通过 Cloudflare / Tailscale 连接外部 AI 助手（Muse）出图与 QQ 收发，见 [远程连接与 Muse 指南](remote-and-muse.md)。
@@ -63,9 +63,9 @@
   $animaPython = 'D:\HuiyuAI\inference\rocm\Scripts\python.exe'
   $animaPackages = Get-Content tools/inference/requirements.txt | Where-Object { $_ -match '^[a-zA-Z]' -and $_ -notmatch '^torch(vision)?==' }
   & $animaPython -m pip install @animaPackages
-  & $animaPython -I -B tools/inference/worker.py --diagnose
+  & $animaPython -I -B tools/inference/adapter_worker.py --diagnose
   ```
-- **多显卡指定**：启动网关前可设置 `HUIYU_ANIMA_DEVICE=cuda:1` 或 `xpu:1`（ROCm 沿用 `cuda:N`）。Radeon 880M 在 ROCm 7 BF16 下会自动启用 Q/K 融合优化。
+- **多显卡指定**：按控制室或对应引擎配置选择显卡设备；Radeon 880M 在 ROCm 7 BF16 下会自动启用 Q/K 融合优化。
 
 ### 离线运行库与完整目录导入
 
@@ -81,37 +81,13 @@ npm run wf -- models:prepare-inference --target-dir "D:\HuiyuAI\inference" --app
 
 ---
 
-## 3. 架构核验与单文件离线转换
+## 3. 单文件权重说明与配置入口
 
 <a id="经架构核验的离线转换"></a>
-### 检查与转换单文件 Checkpoint
+旧版 Python Diffusers 单文件转换脚本已退役。Anima 与 MOSS 均已统一至免 Python 原生 `-sdcpp` 模型，直接在控制室选择对应原生模型或在以下清单维护同架构变体：
 
-仅在 CPU 执行架构、键名与形状校验后转换（不加载张量至 GPU）：
-
-```powershell
-# 检查 Checkpoint 结构
-python scripts/maintenance/inspect-anima-checkpoint.py --checkpoint "D:\models\miaomiaoHarem_anima16.safetensors"
-
-# 严格转换为原生 Diffusers 目录（去掉 --apply 仅预览计划）
-python -I scripts/maintenance/convert-anima-checkpoint.py `
-  --profile anima-cosmos2b-v041 `
-  --checkpoint "D:\models\miaomiaoHarem_anima16.safetensors" `
-  --transformer-config "D:\models\config.json" `
-  --text-encoder "D:\models\qwen_3_06b_base.safetensors" `
-  --vae "D:\models\qwen_image_vae.safetensors" `
-  --qwen-tokenizer "D:\models\qwen-tokenizer" `
-  --t5-tokenizer "D:\models\t5-tokenizer" `
-  --output-dir "D:\HuiyuAI\inference\models\anima-miaomiao-v1.6" `
-  --apply
-```
-
-**支持的转换 Profile：**
-- `anima-cosmos2b-v041`：28 层、2048 宽度（Anima Base 1.0、MiaoMiao 1.2 / 1.6、Aesthetic 1.1）
-- `anima-cosmos29b-v041`：40 层、2048 宽度（MiaoMiao 2.9B Beta 1.1、RealSkin 2.9B）
-- `anima-yume2b-rope-v041`：28 层 Yume 1.0（额外校验静态 RoPE 缓冲）
-
-> [!TIP]
-> 新增同架构模型维护入口：Anima 单文件配置见 [绘图目录](../../runtime-rs/src/images/catalog.json) 与 [下载来源](../../runtime-rs/src/control/setup-models.json)（`nativeConversionProfile` / `requiresLocalCheckpoint`）；Diffusers 变体配置见 [适配清单](../../tools/inference/adapter-models.json) 与 [受管下载清单](../../tools/inference/managed-adapter-models.json)。
+- Anima 单文件配置见 [绘图目录](../../runtime-rs/src/images/catalog.json) 与 [下载来源](../../runtime-rs/src/control/setup-models.json)；
+- 原生适配器变体配置见 [适配清单](../../tools/inference/adapter-models.json) 与 [受管下载清单](../../tools/inference/managed-adapter-models.json)。
 
 ---
 
@@ -213,10 +189,9 @@ git -C $avatarSource switch --detach 58eb336edc5c8c63389838727e40b8c18434e54e
 
 | 入口 | 仍依赖 Python 的功能 |
 | --- | --- |
-| `worker.py` | 选择 Diffusers 版 Anima 底模时的绘图与局部重绘，包括区域提示词 `regions`、LLLite 草图 `sketchControl`、该路径的 LoRA、高清精修和 TeaCache。选择 sd.cpp 底模时可用原生文生图、图生图、蒙版和超分。 |
-| `adapter_worker.py` 图像 | Krea 2（含 Turbo、INT8 ConvRot 和风格 LoRA），Qwen-Image 2.1 / Turbo BF16，通用 Qwen 接口在 sd.cpp 核心不可用时的 QWEN-Manga 权重回退。MOSS 的 Diffusers 模型及其编译、精度等选项仍走 Python，`-sdcpp` 型号走原生。 |
-| `adapter_worker.py` 视频 | Wan 2.2 TI2V 5B、MuseTalk、LongCat Avatar、MiniMax H3 模块版及 Ref2VA。H3 Turbo 4/8 步可走 sd.cpp，DWD 2 步、LightVAE 和 Python 专用注意力模式仍走 Python。Wan A14B GGUF 和 H3 图像关键帧走原生。 |
-| 独立工具 | `studio_export.py` 负责工作室导出。权重导入与转换、TeaCache 校准、兼容性诊断和基准脚本在对应准备或维护入口运行。 |
+| `adapter_worker.py` 图像 | Krea 2（含 Turbo、INT8 ConvRot 和风格 LoRA）、Qwen-Image 2.1 / Turbo BF16。Anima 与 MOSS `-sdcpp` 型号均走免 Python 原生路径。 |
+| `adapter_worker.py` 视频 | Wan 2.2 TI2V 5B、MuseTalk、LongCat Avatar、MiniMax H3 模块版。H3 Ref2VA 4 步走原生 `huiyu-h3.exe`，Wan A14B GGUF 和 H3 图像关键帧走原生。 |
+| 独立工具 | `studio_export.py` 负责工作室导出。 |
 
 ---
 
@@ -224,13 +199,6 @@ git -C $avatarSource switch --detach 58eb336edc5c8c63389838727e40b8c18434e54e
 
 - **采样与高清**：支持 `Euler` 与二阶指数积分 `RES (res_multistep)`；高清阶段支持 Latent 二次采样、固定 Remacri / UltraSharp 放大与 FP32 KJ RCAS 锐化。
 - **TeaCache 默认策略**：默认内置 Apache-2.0 Anima 自适应策略（阈值 `0.10`，首尾步全算），无需为常规模型/LoRA 单独校准。
-- **维护校准入口**：
-  ```powershell
-  python -I scripts/maintenance/calibrate-anima-teacache.py `
-    --calibration-job train.json --validation-job heldout.json `
-    --output-dir "D:\review" --threshold 0.05 --run
-  ```
-  人工审阅 `review.html` 后追加 `--accept-run` 写入模型目录。
 
 ---
 
@@ -245,7 +213,7 @@ git -C $avatarSource switch --detach 58eb336edc5c8c63389838727e40b8c18434e54e
 - Windows 上，Anima 后台校验和转换有独立的 120 秒时限，期间不占用显卡队列的执行名额。此时提交同一模型和 LoRA 的绘图任务，会接着使用正在准备的文件，停止这个任务也会停止它接手的转换。换成其他模型或 LoRA 时会取消原预热。准备完成后重新检查队列和显存，显卡预热仍限 35 秒。
 - Windows Anima 或 MOSS 的内置 sd.cpp 工作进程准备好前，如果相同模型和 LoRA 的真实任务已经排队，且身份和显存预算仍匹配，直接把已校验的工作进程交给真实任务，跳过 512 × 512 的占位图。任务记录中的 `nativeRuntime.prewarmHandoff` 表示已交接进程和已验证的文件，权重仍由真实任务加载。已经开始的占位推理会继续完成。
 - 验收：在同一主力显卡固定权重、LoRA、种子、尺寸和采样设置，重启绘遇后从画室提交首张，分别测「预热未开始」「已开始准备、占位图还没提交」「已完成预热」三组。记录从点击到原图可用的耗时、从切换模型到原图可用的总耗时、PNG SHA-256 和峰值显存。另测取消、换模型/LoRA、高分辨率下回退及第二张。不要把已前移的模型准备时间计作节省；本次缩短的是等待中的占位推理路径，未给出真实 GPU 提速比例。
-- **MOSS** 原生模型自带 INT8 权重，无需生成 Anima 的转换缓存。约 5 GiB 的绘图权重在 CUDA 上会先为画布预留 1–2 GiB，再按空闲显存分配。普通分阶段模式使用 8–12 GiB 预算，空闲 30 秒后释放权重。空间紧张时可用 6 GiB 预算连续出图，空闲 12 秒后释放。若其他程序急需显存，可以更早释放空闲模型。预算不等于整卡占用上限。选择「常驻」时也会检查剩余空间。显存不足或使用 Vulkan 时按需从磁盘读取。各模式都保留 FLUX.2 VAE 分块解码，避免暗部发灰。详见 [MOSS 显存调度和实测](moss-memory-performance.md)。
+- **MOSS** 原生模型自带 INT8 权重，无需生成 Anima 的转换缓存。约 5 GiB 的绘图权重在 CUDA 上会先为画布预留 1–2 GiB，再按空闲显存分配。普通分阶段模式使用 8–12 GiB 预算，空闲 30 秒后释放权重。空间紧张时可用 6 GiB 预算连续出图，空闲 12 秒后释放。若其他程序急需显存，可以更早释放空闲模型。预算不等于整卡占用上限。选择「常驻」时也会检查剩余空间。显存不足或使用 Vulkan 时按需从磁盘读取。各模式都保留 FLUX.2 VAE 分块解码，避免暗部发灰。
 
 #### 可选的 CUDA 单架构加速包
 
@@ -332,7 +300,7 @@ nvcc -arch=sm_89 -std=c++17 --use_fast_math -O3 -Xcompiler=/utf-8 `
 Pop-Location
 ```
 
-`check.exe` 对比十组 INT8 输出及逐行浮点缩放系数。拆分扩展的独立构建、配对校验与回退见 [Anima 路线图 §5.5](anima-sdcpp-parity.md#55-cuda-内核插件化与编译提速)。重新编译的 DLL 哈希可能不同。只有在算子检查、原版与候选库实图对照都通过后，才可更新 `tools/inference/sdcpp-ada/stable-diffusion.sha256` 并重新编译 Rust 后端。安装脚本要求原版和候选库都符合仓库记录的哈希，目标已存在时会停止。
+`check.exe` 对比十组 INT8 输出及逐行浮点缩放系数。重新编译的 DLL 哈希可能不同。只有在算子检查、原版与候选库实图对照都通过后，才可更新 `tools/inference/sdcpp-ada/stable-diffusion.sha256` 并重新编译 Rust 后端。安装脚本要求原版和候选库都符合仓库记录的哈希，目标已存在时会停止。
 
 ```powershell
 & "$tool/stage.ps1" -ModelsRoot ../AI/inference/models -RuntimeRoot runtime `
@@ -385,7 +353,7 @@ Pop-Location
 - **原生权重复用**：旧 Python 版 MOSS 及独立导入脚本已退役，请在控制室直接选用 `moss-*-sdcpp` 免 Python 原生模型。若本机此前已存放已校验的 INT8 权重文件（v1.1 SHA-256 `234e8fa8106bf2ac7f83586feb97054cf6e11a23e7cb2c5adfc808031d27b50b`，v1.0 SHA-256 `8aa2d469b28ea72beb35730b3a00bf0bffbaca03f0419d6f05d390614fe689d9`），原生 `sd.cpp` 路径会自动复用。
 - **精度与加速选项**：
   - 高级参数「主模型权重」支持 `auto | fp16 | int8`，「文本编码精度」支持 `auto | bf16 | fp8 | int8`（优先复用已安装的 `fla-core==0.6.0` / `flash-linear-attention==0.6.0` Triton 内核）。
-  - **Spectrum 预测加速**：默认启用「Spectrum · 快速预测」（窗口增长 `0.5`，前 6 步与末 3 步全算）；可选「ER-SDE · 预览」（25 步、CFG 2.5、完整计算）或「Spectrum · 自适应预测」；可单独对已成图执行 Remacri `1.5× / 2×` 纯像素超分（原图每边 512–1536 px）。
+  - **Spectrum 预测加速**：原生 `sd.cpp` 正式默认档位为 `P2`（`warmup=8, window=2, flex=0.00, stop=0.80`）；可选「ER-SDE · 预览」（25 步、CFG 2.5、完整计算）或「Spectrum · 自适应预测」；可单独对已成图执行 Remacri `1.5× / 2×` 纯像素超分（原图每边 512–1536 px）。
   - **编译加速（`mossCompile`）**：默认关闭，仅编译 DiT 块（配合 `fail_on_recompile` 守卫，offload 模式下不启用）。
   - **布局提示词**：三联画或指定构图使用中心原点 `abs_centralized / yxyx` 或左上原点 `abs / xyxy` 坐标框。编辑布局时，模型专属正向前缀会补在 `summary.caption` 开头。画面上要写的字放在 `items[].text`，编译器会从默认负面词中去掉 `text` 和 `english text`。
 

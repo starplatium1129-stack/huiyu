@@ -5,10 +5,56 @@ const root = path.resolve(import.meta.dirname, '../..');
 
 function documents(dir: string): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    if (entry.name === 'node_modules' || entry.name === 'target' || entry.name === '.git') return [];
     const file = path.join(dir, entry.name);
     return entry.isDirectory() ? documents(file) : /\.(md|html)$/.test(entry.name) ? [file] : [];
   });
 }
+
+function activeMarkdownDocs(rootDir = root): string[] {
+  const list: string[] = [];
+  if (fs.existsSync(path.join(rootDir, 'docs'))) {
+    list.push(...documents(path.join(rootDir, 'docs')).filter(f => f.endsWith('.md')));
+  }
+  for (const rel of [
+    'README.md', 'README_zh.md', 'README_ja.md', 'DESIGN.md', 'AGENTS.md', 'AGENT_INSTALL.md', 'STARTUP.md',
+    'desktop-tauri/src-tauri/installer/vendor/README.md',
+  ]) {
+    const abs = path.join(rootDir, rel);
+    if (fs.existsSync(abs)) list.push(abs);
+  }
+  const rsDocs = path.join(rootDir, 'runtime-rs/docs');
+  if (fs.existsSync(rsDocs)) list.push(...documents(rsDocs).filter(f => f.endsWith('.md')));
+  const toolsDir = path.join(rootDir, 'tools');
+  if (fs.existsSync(toolsDir)) {
+    list.push(...documents(toolsDir).filter(f => path.basename(f).toLowerCase() === 'readme.md'));
+  }
+  return [...new Set(list)].sort();
+}
+
+export function markdownHeadingSlugs(markdown: string): Set<string> {
+  const slugs = new Set<string>();
+  const seen = new Map<string, number>();
+  const body = markdown.replace(/```[\s\S]*?```/g, '');
+  for (const match of body.matchAll(/^#{1,6}\s+(.+?)\s*#*\s*$/gm)) {
+    const raw = match[1]
+      .replace(/<[^>]+>/g, '')
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/[`*_~]/g, '')
+      .trim()
+      .toLowerCase();
+    const base = raw
+      .replace(/[^\p{L}\p{N}\s-]/gu, '')
+      .trim()
+      .replace(/\s+/g, '-');
+    if (!base) continue;
+    const count = seen.get(base) ?? 0;
+    seen.set(base, count + 1);
+    slugs.add(count === 0 ? base : `${base}-${count}`);
+  }
+  return slugs;
+}
+
 function generatedSourceExists(target: string): boolean {
   const relative = path.relative(root, target).replaceAll('\\', '/');
   const script = /^scripts\/(?!archive\/).*\.m?js$/.test(relative) && !relative.includes('/vendor/');
@@ -37,10 +83,8 @@ export function checkDocCommandContracts(rootDir = root): string[] {
     }
   }
 
-  const mdFiles = [
-    ...(fs.existsSync(path.join(rootDir, 'docs')) ? documents(path.join(rootDir, 'docs')) : []),
-    ...['README.md', 'README_zh.md', 'README_ja.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(rootDir, file)).filter(file => fs.existsSync(file)),
-  ].filter(file => file.endsWith('.md') && !file.replaceAll('\\', '/').includes('/docs/releases/'));
+  const mdFiles = activeMarkdownDocs(rootDir)
+    .filter(file => !file.replaceAll('\\', '/').includes('/docs/releases/'));
 
   for (const file of mdFiles) {
     const rel = path.relative(rootDir, file).replaceAll('\\', '/');
@@ -77,6 +121,140 @@ export function checkHtmlPlaceholderLinks(rootDir = root): string[] {
   return errors;
 }
 
+export function checkDocCodePathContracts(rootDir = root): string[] {
+  const errors: string[] = [];
+  const mdFiles = activeMarkdownDocs(rootDir)
+    .filter(file => !file.replaceAll('\\', '/').includes('/docs/releases/'));
+  const codePathRe = /(?:^|[\s`"'(=])((?:src|scripts|tools|runtime-rs|desktop-tauri|types)\/[A-Za-z0-9_./-]+\.(?:ts|mts|js|mjs|vue|rs|py|ps1|json|toml|nsh|nsi|patch|cuh|hpp|cu))(?:::\S+|:\d+(?:-\d+)?)?(?=$|[\s`"'),;:!?）\]，。；：])/gm;
+  for (const file of mdFiles) {
+    const rel = path.relative(rootDir, file).replaceAll('\\', '/');
+    const text = fs.readFileSync(file, 'utf8');
+    const seen = new Set<string>();
+    for (const m of text.matchAll(codePathRe)) {
+      const candidate = m[1].replace(/\/+$/, '');
+      if (seen.has(candidate) || candidate.includes('...')) continue;
+      // Repo `src/` is the Vue/TS frontend; `src/*.rs|*.hpp|*.cu` are crate-relative or upstream C++ paths.
+      if (candidate.startsWith('src/') && /\.(?:rs|hpp|cu|cuh)$/.test(candidate)) continue;
+      // Skip ignored runtime/build/generated output paths intentionally absent from clean checkouts.
+      if (/^desktop-tauri\/src-tauri\/(?:binaries|target|resources|installer\/generated)\//.test(candidate)) continue;
+      if (/^runtime-rs\/target\//.test(candidate)) continue;
+      if (/^tools\/inference\/sdcpp-ada\/sd-server-png\.exe$/.test(candidate)) continue;
+      seen.add(candidate);
+      const abs = path.join(rootDir, candidate);
+      if (!fs.existsSync(abs) && !generatedSourceExists(abs)) {
+        errors.push(`${rel}: missing referenced code path \`${candidate}\``);
+      }
+    }
+  }
+  return errors;
+}
+
+export function checkDocEnvVarContracts(rootDir = root): string[] {
+  const errors: string[] = [];
+  const sourceRoots = ['src', 'scripts', 'tools', 'runtime-rs', 'desktop-tauri'];
+  const codeEnvVars = new Set<string>();
+  const envRe = /\b((?:AICS|HUIYU)_[A-Z0-9_]{3,})\b/g;
+  function scanCode(dir: string) {
+    if (!fs.existsSync(dir)) return;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (['node_modules', 'target', 'dist', 'resources', 'archive', '.git', '__pycache__'].includes(ent.name)) continue;
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) scanCode(full);
+      else if (/\.(?:ts|mts|js|mjs|vue|rs|py|ps1|bat|cmd|cs|cu|cuh|cpp|hpp|h|nsh|nsi|json|toml)$/.test(ent.name)) {
+        const content = fs.readFileSync(full, 'utf8');
+        for (const m of content.matchAll(envRe)) codeEnvVars.add(m[1]);
+      }
+    }
+  }
+  for (const sr of sourceRoots) scanCode(path.join(rootDir, sr));
+
+  const mdFiles = activeMarkdownDocs(rootDir)
+    .filter(file => !file.replaceAll('\\', '/').includes('/docs/releases/'));
+  for (const file of mdFiles) {
+    const rel = path.relative(rootDir, file).replaceAll('\\', '/');
+    const text = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '');
+    const seen = new Set<string>();
+    for (const m of text.matchAll(/`((?:AICS|HUIYU)_[A-Z0-9_]{3,})(?:=[^`]*)?`/g)) {
+      const name = m[1];
+      if (seen.has(name) || name.endsWith('_')) continue;
+      seen.add(name);
+      if (!codeEnvVars.has(name)) {
+        errors.push(`${rel}: documented env var \`${name}\` not found in codebase`);
+      }
+    }
+  }
+  return errors;
+}
+
+const MAX_AGENTS_BYTES = 1200;
+const MAX_BENCHMARKS_BYTES = 20 * 1024;
+const FORBIDDEN_PARALLEL_AGENT_RULES = [
+  '.cursorrules',
+  '.cursor/rules',
+  'CLAUDE.md',
+  '.claude/CLAUDE.md',
+  'GEMINI.md',
+  '.gemini/GEMINI.md',
+];
+const DISALLOWED_EPHEMERAL_DOC_RE = /(?:^|\/)(?:docs|runtime-rs\/docs)\/.*-(?:plan|handoff|parity|benchmark|performance)\.md$/i;
+
+export function checkAgentTextBudgets(rootDir = root): string[] {
+  const errors: string[] = [];
+
+  const agentsPath = path.join(rootDir, 'AGENTS.md');
+  if (fs.existsSync(agentsPath)) {
+    const size = fs.statSync(agentsPath).size;
+    if (size > MAX_AGENTS_BYTES) {
+      errors.push(`AGENTS.md: ${size} bytes exceeds ${MAX_AGENTS_BYTES}-byte budget; convert enforceable rules into lint/types/contract tests instead of adding prose.`);
+    }
+  }
+
+  for (const rel of FORBIDDEN_PARALLEL_AGENT_RULES) {
+    if (fs.existsSync(path.join(rootDir, rel))) {
+      errors.push(`${rel}: duplicate agent instruction file is disallowed; keep AGENTS.md as the single concise root instruction or enforce rules in code.`);
+    }
+  }
+
+  const benchPath = path.join(rootDir, 'docs/benchmarks.md');
+  if (fs.existsSync(benchPath)) {
+    const size = fs.statSync(benchPath).size;
+    if (size > MAX_BENCHMARKS_BYTES) {
+      errors.push(`docs/benchmarks.md: ${size} bytes exceeds ${MAX_BENCHMARKS_BYTES}-byte archive budget; keep only concise verified tables and drop superseded entries.`);
+    }
+  }
+
+  const rsDocsDir = path.join(rootDir, 'runtime-rs/docs');
+  if (fs.existsSync(rsDocsDir)) {
+    for (const file of documents(rsDocsDir).filter(f => f.endsWith('.md'))) {
+      const rel = path.relative(rootDir, file).replaceAll('\\', '/');
+      errors.push(`${rel}: avoid standalone runtime-rs/docs specs; encode invariants as Rust types/tests or module doc comments, and log verified benchmarks in docs/benchmarks.md.`);
+    }
+  }
+
+  const docsDir = path.join(rootDir, 'docs');
+  if (fs.existsSync(docsDir)) {
+    const entrySources = [
+      'docs/INDEX.md', 'docs/guides/README.md', 'README.md', 'README_zh.md', 'README_ja.md',
+      'STARTUP.md', 'AGENT_INSTALL.md', 'scripts/workflow.ts',
+    ].map(rel => path.join(rootDir, rel)).filter(p => fs.existsSync(p))
+      .map(p => fs.readFileSync(p, 'utf8')).join('\n');
+
+    for (const file of documents(docsDir).filter(f => f.endsWith('.md'))) {
+      const rel = path.relative(rootDir, file).replaceAll('\\', '/');
+      if (DISALLOWED_EPHEMERAL_DOC_RE.test(rel)) {
+        errors.push(`${rel}: ephemeral plan/handoff/benchmark doc is disallowed; fold verified numbers into docs/benchmarks.md or enforce rules via lint/tests.`);
+      }
+      if (rel === 'docs/INDEX.md' || rel === 'docs/guides/README.md' || rel.startsWith('docs/releases/')) continue;
+      const base = path.basename(rel);
+      if (!entrySources.includes(base)) {
+        errors.push(`${rel}: orphan markdown doc has no entry link in docs/INDEX.md, docs/guides/README.md, README*, STARTUP.md, AGENT_INSTALL.md, or scripts/workflow.ts.`);
+      }
+    }
+  }
+
+  return errors;
+}
+
 export function checkReleaseIndexParity(rootDir = root): string[] {
   const pkgPath = path.join(rootDir, 'package.json');
   const indexPath = path.join(rootDir, 'docs/INDEX.md');
@@ -93,20 +271,44 @@ export function checkReleaseIndexParity(rootDir = root): string[] {
 }
 
 function check() {
-  const files = [...documents(path.join(root, 'docs')),
-    ...['README.md', 'README_zh.md', 'README_ja.md', 'DESIGN.md', 'AGENTS.md', 'STARTUP.md'].map(file => path.join(root, file)).filter(file => fs.existsSync(file))];
+  const files = [...new Set([
+    ...documents(path.join(root, 'docs')),
+    ...activeMarkdownDocs(root),
+  ])].sort();
   const errors: string[] = [];
   const repositoryLinks = new Map<string, string[]>();
+  const slugCache = new Map<string, Set<string>>();
+  const getSlugs = (absPath: string) => {
+    let cached = slugCache.get(absPath);
+    if (!cached) {
+      cached = markdownHeadingSlugs(fs.readFileSync(absPath, 'utf8'));
+      slugCache.set(absPath, cached);
+    }
+    return cached;
+  };
   const appPaths = new Set([...fs.readFileSync(path.join(root, 'src/router/index.ts'), 'utf8').matchAll(/path:\s*['"]([^'"]*)['"]/g)].map(match => '/' + match[1].replace(/^\//, '')));
   let links = 0;
   for (const file of files) {
     const text = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]+`/g, '');
     const urls = [...text.matchAll(/\]\(([^\s)]+)(?:\s+"[^"]*")?\)/g)].map(match => match[1]);
     urls.push(...[...text.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)].map(match => match[1]));
-    for (let url of urls) {
-      if (/^(?:[\w+.-]+:|\/\/|#)/.test(url)) continue;
-      url = url.replace(/^<|>$/g, '').split(/[?#]/)[0];
-      if (!url || /[{}<>*]/.test(url) || (url.startsWith('/') && !/\.[a-z0-9]+$/i.test(url))) continue;
+    for (let rawUrl of urls) {
+      if (/^(?:[\w+.-]+:|\/\/)/.test(rawUrl)) continue;
+      const cleaned = rawUrl.replace(/^<|>$/g, '');
+      const hashIdx = cleaned.indexOf('#');
+      const rawAnchor = hashIdx >= 0 ? cleaned.slice(hashIdx + 1) : '';
+      let url = (hashIdx >= 0 ? cleaned.slice(0, hashIdx) : cleaned).split('?')[0];
+      if (!url) {
+        if (rawAnchor && file.endsWith('.md')) {
+          let anchor = rawAnchor;
+          try { anchor = decodeURIComponent(anchor); } catch {}
+          if (!getSlugs(file).has(anchor.toLowerCase())) {
+            errors.push(`${path.relative(root, file).replaceAll('\\', '/')}: missing heading anchor #${anchor}`);
+          }
+        }
+        continue;
+      }
+      if (/[{}<>*]/.test(url) || (url.startsWith('/') && !/\.[a-z0-9]+$/i.test(url))) continue;
       try { url = decodeURIComponent(url); } catch { /* Report the original malformed path. */ }
       const target = url.startsWith('/') ? path.join(root, url.slice(1)) : path.resolve(path.dirname(file), url);
       links += 1;
@@ -114,7 +316,16 @@ function check() {
       if (!generatedSourceExists(target) && !appPaths.has(route)) {
         const label = path.relative(root, file).replaceAll('\\', '/') + ': ' + url;
         if (!fs.existsSync(target)) errors.push(label);
-        else repositoryLinks.set(route.slice(1), [...(repositoryLinks.get(route.slice(1)) ?? []), label]);
+        else {
+          repositoryLinks.set(route.slice(1), [...(repositoryLinks.get(route.slice(1)) ?? []), label]);
+          if (rawAnchor && target.endsWith('.md') && fs.statSync(target).isFile()) {
+            let anchor = rawAnchor;
+            try { anchor = decodeURIComponent(anchor); } catch {}
+            if (!getSlugs(target).has(anchor.toLowerCase())) {
+              errors.push(`${path.relative(root, file).replaceAll('\\', '/')}: broken heading anchor ${url}#${anchor}`);
+            }
+          }
+        }
       }
     }
   }
@@ -142,6 +353,9 @@ function check() {
     }
   }
   errors.push(...checkDocCommandContracts(root));
+  errors.push(...checkDocCodePathContracts(root));
+  errors.push(...checkDocEnvVarContracts(root));
+  errors.push(...checkAgentTextBudgets(root));
   errors.push(...checkHtmlPlaceholderLinks(root));
   errors.push(...checkReleaseIndexParity(root));
   console.log(`Documentation: ${files.length} files, ${links} local links, ${Object.keys(redirects).length} redirects, ${errors.length} broken links.`);
