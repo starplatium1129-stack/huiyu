@@ -181,7 +181,12 @@ fn moss_runtime_snapshot_from(
         json!({
             "tier": moss_tier_name(fitted.placement),
             "budgetGiB": fitted.budget_gib,
-            "adaKernels": matches!(fitted.placement, WeightPlacement::MossResident | WeightPlacement::MossStaged),
+            "adaKernels": matches!(
+                fitted.placement,
+                WeightPlacement::MossResident
+                    | WeightPlacement::MossStaged
+                    | WeightPlacement::MossCompact
+            ),
         })
     };
     json!({

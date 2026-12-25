@@ -751,6 +751,7 @@ pub(super) fn server_args(
     backend: &str,
     text_encoder_cpu: bool,
     is_wan: bool,
+    enable_prefetch: bool,
     components: &BTreeMap<String, (PathBuf, String)>,
     budget_gib: u64,
     placement: WeightPlacement,
@@ -788,8 +789,10 @@ pub(super) fn server_args(
             "--params-backend".into(),
             "disk".into(),
             "--mmap".into(),
-            "--disable-prefetch".into(),
         ]);
+        if !enable_prefetch {
+            args.push("--disable-prefetch".into());
+        }
     }
     if int8_fused {
         // Prepacked Anima checkpoints already store ConvRot H256 INT8 weights on DiT blocks.
@@ -922,13 +925,14 @@ pub(super) async fn spawn_server(
     let cache_root_owned = cache_root.to_path_buf();
     #[cfg(windows)]
     let placement = identity.placement;
+    let h3_video = identity.model_id == adapters::H3_VIDEO;
     let cancel_hash = cancel.clone();
     let hash_task = tokio::task::spawn_blocking(move || -> Result<_> {
         #[cfg(windows)]
         let runner_dir = runner.parent().ok_or_else(protocol_error)?;
         #[cfg(windows)]
         let accelerator = |packed| ada::verified_runner(
-            &cache_root_owned, runner_dir, &installed_variant, placement, packed, &cancel_hash,
+            &cache_root_owned, runner_dir, &installed_variant, placement, packed, h3_video, &cancel_hash,
         );
         // MOSS can verify its accelerator alongside the weights. Anima
         // needs the packing result first. Both require the stock runner.
@@ -1081,6 +1085,9 @@ pub(super) async fn spawn_server(
                 &identity.backend,
                 identity.text_encoder_cpu,
                 is_wan,
+                h3_video
+                    && std::env::var_os("AICS_H3_PREFETCH").as_deref()
+                        != Some(std::ffi::OsStr::new("0")),
                 &launch_components,
                 identity.budget_gib,
                 identity.placement,

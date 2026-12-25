@@ -13,13 +13,19 @@ const LIBRARY: &str = "stable-diffusion.dll";
 const DIGEST: &str =
     include_str!("../../../../../../../tools/inference/sdcpp-ada/stable-diffusion.sha256");
 
-fn eligible(placement: WeightPlacement, prepacked: bool, capability: Option<(i32, i32)>) -> bool {
+fn eligible(
+    placement: WeightPlacement,
+    prepacked: bool,
+    h3_video: bool,
+    capability: Option<(i32, i32)>,
+) -> bool {
     matches!(capability, Some((major, _)) if major >= 8)
         && match placement {
             WeightPlacement::AnimaResident => prepacked,
-            WeightPlacement::MossStaged | WeightPlacement::MossResident => true,
-            // Compact staging replaces disk streaming and keeps its original math.
-            WeightPlacement::MossCompact | WeightPlacement::Disk => false,
+            WeightPlacement::MossStaged
+            | WeightPlacement::MossResident
+            | WeightPlacement::MossCompact => true,
+            WeightPlacement::Disk => h3_video,
         }
 }
 
@@ -183,6 +189,7 @@ pub(super) fn verified_runner(
     stock: &adapters::SdCppInstalledVariant,
     placement: WeightPlacement,
     prepacked: bool,
+    h3_video: bool,
     cancel: &CancellationToken,
 ) -> Option<(PathBuf, Vec<FileLease>)> {
     let capability = cuda_device(&stock.backend)?.capability;
@@ -191,6 +198,7 @@ pub(super) fn verified_runner(
         || !eligible(
             placement,
             prepacked,
+            h3_video,
             capability,
         )
     {

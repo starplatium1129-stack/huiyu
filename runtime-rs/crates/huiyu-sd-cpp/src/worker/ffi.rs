@@ -783,6 +783,10 @@ impl Model {
                 "vae_tiling.tile_size_h",
                 &data["vae_tiling_params"]["tile_size_h"],
             ),
+            (
+                "vae_tiling.target_overlap",
+                &data["vae_tiling_params"]["target_overlap"],
+            ),
         ] {
             api.set(&opt, key, value)?;
         }

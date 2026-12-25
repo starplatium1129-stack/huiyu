@@ -57,6 +57,15 @@ fn spectrum_flex(data: &Value) -> f64 {
         .clamp(0.0, 2.0)
 }
 
+fn moss_vae_tile_overlap() -> f64 {
+    std::env::var("AICS_MOSS_VAE_OVERLAP")
+        .ok()
+        .and_then(|v| v.trim().parse::<f64>().ok())
+        .filter(|v| v.is_finite())
+        .map(|v| v.clamp(0.125, 0.50))
+        .unwrap_or(0.25)
+}
+
 fn easycache_threshold(data: &Value) -> f64 {
     data["teaCacheThresh"]
         .as_f64()
@@ -218,11 +227,13 @@ pub(super) fn image_payload(
     });
     if spec["family"] == "moss-image" {
         // 512x512 tiling curbs the 256x256 local GroupNorm highlight glow while preserving
-        // FLUX.2 shadow depth and VRAM headroom on 1536x1536 frames.
+        // FLUX.2 shadow depth and VRAM headroom on 1536x1536 frames. 0.25 overlap cuts tile
+        // count 25%-36% (e.g. 8->6 at 768x1280, 25->16 at 1536x1536) while preserving black depth.
         payload["vae_tiling_params"] = json!({
             "enabled": true,
             "tile_size_w": 512,
             "tile_size_h": 512,
+            "target_overlap": moss_vae_tile_overlap(),
         });
     } else {
         set_image_vae_tiling(&mut payload, resident_vram);
