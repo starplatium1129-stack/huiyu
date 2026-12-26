@@ -24,6 +24,7 @@ pub mod native_images;
 pub mod processes;
 pub mod request_key;
 pub mod runtime_ports;
+pub mod search_index;
 pub mod search_semantics;
 pub mod scheduling;
 pub mod zip64;

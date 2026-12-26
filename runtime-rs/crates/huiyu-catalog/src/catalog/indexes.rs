@@ -107,19 +107,8 @@ pub(super) fn create_fts_in_transaction(connection: &Connection) -> Result<()> {
 /// A few literal trigrams only narrow candidates. The caller still verifies
 /// the complete substring, so ordering, punctuation and short queries are unchanged.
 pub(super) fn literal_candidates(search: &str) -> Option<String> {
-    if search.contains('\0') {
-        return None;
-    }
-    let chars: Vec<_> = search.chars().collect();
-    let last = chars.len().checked_sub(3)?;
-    let grams: std::collections::BTreeSet<String> = (0..8)
-        .map(|index| {
-            let start = last * index / 7;
-            let gram: String = chars[start..start + 3].iter().collect();
-            format!("\"{}\"", gram.replace('"', "\"\""))
-        })
-        .collect();
-    Some(grams.into_iter().collect::<Vec<_>>().join(" AND "))
+    let mut out = String::with_capacity(64);
+    huiyu_core::search_index::push_fts_trigram_clause(search, &mut out).then_some(out)
 }
 
 /// Any mandatory group can narrow the scan, but *every* alternative in that
@@ -131,13 +120,19 @@ pub(super) fn semantic_candidates(groups: &[TermGroup]) -> Option<String> {
             !g.variants.is_empty()
                 && g.variants
                     .iter()
-                    .all(|v| !v.contains('\0') && v.chars().nth(2).is_some())
+                    .all(|v| !v.as_bytes().contains(&0) && v.chars().nth(2).is_some())
         })
         .min_by_key(|g| g.variants.len())?;
-    let alternatives = group
-        .variants
-        .iter()
-        .map(|variant| literal_candidates(variant).map(|grams| format!("({grams})")))
-        .collect::<Option<Vec<_>>>()?;
-    Some(alternatives.join(" OR "))
+    let mut out = String::with_capacity(group.variants.len() * 48);
+    for (vi, variant) in group.variants.iter().enumerate() {
+        if vi > 0 {
+            out.push_str(" OR ");
+        }
+        out.push('(');
+        if !huiyu_core::search_index::push_fts_trigram_clause(variant, &mut out) {
+            return None;
+        }
+        out.push(')');
+    }
+    Some(out)
 }

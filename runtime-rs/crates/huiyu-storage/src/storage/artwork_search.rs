@@ -95,72 +95,99 @@ pub(super) fn anchor(terms: &[String]) -> (&'static str, String) {
 pub(super) fn semantic_anchor(
     groups: &[huiyu_core::search_semantics::TermGroup],
 ) -> Option<(&'static str, String)> {
-    let trigram_groups: Vec<&huiyu_core::search_semantics::TermGroup> = groups
-        .iter()
-        .filter(|g| {
-            !g.variants.is_empty()
-                && g.variants
+    use std::fmt::Write as _;
+
+    let has_trigram = groups.iter().any(|g| {
+        !g.variants.is_empty()
+            && g.variants
+                .iter()
+                .all(|v| !v.as_bytes().contains(&0) && v.chars().nth(2).is_some())
+    });
+    if has_trigram {
+        let mut out = String::with_capacity(groups.len() * 128);
+        let mut g_emitted = 0usize;
+        for group in groups {
+            if group.variants.is_empty()
+                || !group
+                    .variants
                     .iter()
-                    .all(|v| !v.contains('\0') && v.chars().nth(2).is_some())
-        })
-        .collect();
-    if !trigram_groups.is_empty() {
-        let mut group_clauses = Vec::with_capacity(trigram_groups.len());
-        for group in trigram_groups {
-            let mut alternatives = Vec::with_capacity(group.variants.len());
-            for variant in &group.variants {
-                let chars: Vec<_> = variant.chars().collect();
-                let last = chars.len() - 3;
-                let grams: BTreeSet<String> = (0..8)
-                    .map(|index| {
-                        let start = last * index / 7;
-                        let gram: String = chars[start..start + 3].iter().collect();
-                        format!("\"{}\"", gram.replace('"', "\"\""))
-                    })
-                    .collect();
-                alternatives.push(format!(
-                    "({})",
-                    grams.into_iter().collect::<Vec<_>>().join(" AND ")
-                ));
+                    .all(|v| !v.as_bytes().contains(&0) && v.chars().nth(2).is_some())
+            {
+                continue;
             }
-            group_clauses.push(format!("({})", alternatives.join(" OR ")));
+            if g_emitted > 0 {
+                out.push_str(" AND ");
+            }
+            out.push('(');
+            for (vi, variant) in group.variants.iter().enumerate() {
+                if vi > 0 {
+                    out.push_str(" OR ");
+                }
+                out.push('(');
+                huiyu_core::search_index::push_fts_trigram_clause(variant, &mut out);
+                out.push(')');
+            }
+            out.push(')');
+            g_emitted += 1;
         }
-        return Some(("artwork_search_fts", group_clauses.join(" AND ")));
+        return Some(("artwork_search_fts", out));
     }
-    let char_groups: Vec<&huiyu_core::search_semantics::TermGroup> = groups
-        .iter()
-        .filter(|g| {
-            !g.variants.is_empty()
-                && g.variants.len() <= 24
-                && g.variants
-                    .iter()
-                    .all(|v| !v.is_empty() && !v.contains('\0'))
-        })
-        .collect();
-    if char_groups.is_empty() {
-        return None;
-    }
-    let mut group_clauses = Vec::with_capacity(char_groups.len());
-    for group in char_groups {
-        let mut alternatives = Vec::with_capacity(group.variants.len());
-        for variant in &group.variants {
-            let mut chars = BTreeSet::new();
+
+    let mut out = String::with_capacity(groups.len() * 96);
+    let mut g_emitted = 0usize;
+    for group in groups {
+        if group.variants.is_empty()
+            || group.variants.len() > 24
+            || !group
+                .variants
+                .iter()
+                .all(|v| !v.is_empty() && !v.as_bytes().contains(&0))
+        {
+            continue;
+        }
+        if g_emitted > 0 {
+            out.push_str(" AND ");
+        }
+        out.push('(');
+        for (vi, variant) in group.variants.iter().enumerate() {
+            if vi > 0 {
+                out.push_str(" OR ");
+            }
+            out.push('(');
+            // Keep greatest 8 unique chars sorted ascending (matches BTreeSet pop_first).
+            let mut top = ['\0'; 8];
+            let mut len = 0usize;
             for ch in variant.chars() {
-                chars.insert(ch);
-                if chars.len() > 8 {
-                    let _ = chars.pop_first();
+                if top[..len].contains(&ch) {
+                    continue;
+                }
+                if len < 8 {
+                    let pos = top[..len].partition_point(|&c| c < ch);
+                    top.copy_within(pos..len, pos + 1);
+                    top[pos] = ch;
+                    len += 1;
+                } else if ch > top[0] {
+                    let pos = top[1..8].partition_point(|&c| c < ch);
+                    top.copy_within(1..1 + pos, 0);
+                    top[pos] = ch;
                 }
             }
-            let query = chars
-                .into_iter()
-                .map(|ch| format!("\"u{:x}\"", ch as u32))
-                .collect::<Vec<_>>()
-                .join(" AND ");
-            alternatives.push(format!("({query})"));
+            for (ci, &ch) in top[..len].iter().enumerate() {
+                if ci > 0 {
+                    out.push_str(" AND ");
+                }
+                let _ = write!(out, "\"u{:x}\"", ch as u32);
+            }
+            out.push(')');
         }
-        group_clauses.push(format!("({})", alternatives.join(" OR ")));
+        out.push(')');
+        g_emitted += 1;
     }
-    Some(("artwork_search_chars", group_clauses.join(" AND ")))
+    if g_emitted == 0 {
+        None
+    } else {
+        Some(("artwork_search_chars", out))
+    }
 }
 fn push_hex_token(out: &mut Vec<u8>, code: u32) {
     const HEX: &[u8; 16] = b"0123456789abcdef";
