@@ -122,7 +122,13 @@
         </div>
       </dialog>
     </Teleport>
-    <section class="chat-layout" :aria-label="c('title')">
+    <section class="chat-layout" :class="{ 'has-room-bg': Boolean(roomBackground.imageUrl.value) }" :aria-label="c('title')">
+      <div
+        v-if="roomBackground.imageUrl.value"
+        class="room-bg-layer"
+        :style="{ backgroundImage: `url(&quot;${roomBackground.imageUrl.value}&quot;)`, '--room-bg-opacity': String(roomBackground.entry.value?.opacity ?? 0.24) }"
+        aria-hidden="true"
+      />
       <Suspense>
         <ChatCardPortrait v-if="activeChar.startsWith('card-')" ref="characterStageRef" :character="currentCharacter"
           :can-manage-sprites="isLocalHost" @open-sprites="openRoomPanel('sprites')" />
@@ -139,12 +145,6 @@
         </template>
       </Suspense>
       <section ref="conversationCard" class="conversation-card" :class="{ 'has-room-bg': Boolean(roomBackground.imageUrl.value) }" data-route-arrive v-content-motion:up="activeChar" :aria-label="immersive ? c('activeConversation') : c('fullConversation')">
-        <div
-          v-if="roomBackground.imageUrl.value"
-          class="room-bg-layer"
-          :style="{ backgroundImage: `url(&quot;${roomBackground.imageUrl.value}&quot;)`, '--room-bg-opacity': String(roomBackground.entry.value?.opacity ?? 0.24) }"
-          aria-hidden="true"
-        />
         <header class="conversation-head">
           <div class="room-chat-identity">
             <RuntimeImage class="room-chat-avatar" :src="avatar" alt="" :data-chibi="Boolean(companionChatAvatars[activeChar]) || undefined" />

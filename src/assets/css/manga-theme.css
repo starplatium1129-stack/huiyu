@@ -15,6 +15,8 @@
   --r-xl: 10px;
   --r-lg: 7px;
   --r-md: 5px;
+  --r-sm: 4px;
+  --r-xs: 3px;
   --border-soft: color-mix(in srgb,var(--text-primary) 14%,transparent);
   --border-strong: color-mix(in srgb,var(--text-primary) 36%,transparent);
   &[data-theme="light"] {
@@ -40,7 +42,7 @@
   & body .page-root .nav :is(.nav-links,.nav-utilities,.nav-brand) {
     background:var(--m-paper);
     border:1.5px solid var(--m-line);
-    border-radius:8px;
+    border-radius:var(--r-lg);
     &:not(:focus-visible) { box-shadow:2px 2px var(--m-line); }
   }
   & .nav .nav-brand { padding:4px 12px; }
@@ -48,7 +50,7 @@
   & .nav .nav-utilities { padding:3px 6px; gap:2px; }
   & .nav .nav-utilities :is(.nav-search,.task-center-button,.app-theme-toggle,.sound-toggle) {
     border-color:transparent;
-    border-radius:5px;
+    border-radius:var(--r-md);
     background:transparent;
     &:not(:focus-visible) { box-shadow:none; }
   }
@@ -73,15 +75,15 @@
   & .nav-links > a.active .archive-icon { transform:rotate(-10deg); }
   & .page-root .btn-primary:not(:disabled,[aria-disabled=true]), & .control-page .btn-primary:not(:disabled,[aria-disabled=true]) {
     border:1.5px solid var(--m-ink);
-    border-radius:6px;
+    border-radius:var(--r-md);
     &:not(:focus-visible) { box-shadow:2px 3px 0 var(--m-ink); }
     font-weight:700;
   }
   & :is(.page-main,.studio-popover,.task-center,.appearance-dialog) .studio-segments {
-    border-radius:6px;
+    border-radius:var(--r-md);
     background:color-mix(in srgb,var(--accent) 7%,var(--m-paper));
     border:1px solid var(--border-strong);
-    & .animated-selection { border-radius:4px; border-color:var(--m-line); box-shadow:1px 1px var(--m-line); }
+    & .animated-selection { border-radius:var(--r-sm); border-color:var(--m-line); box-shadow:1px 1px var(--m-line); }
   }
   & .page-main :is(.page-title,.pb-title,h1[data-screentone-furniture],.home-section-head h2) {
     font-weight:800;
@@ -94,7 +96,7 @@
   /* Cover spread */
   & .home-page .home-hero {
     border:2px solid var(--m-ink);
-    border-radius:5px;
+    border-radius:var(--r-md);
     box-shadow:var(--m-shadow);
     background:linear-gradient(118deg,transparent 2%,var(--m-paper) 21% 35%,transparent 60%),var(--m-screen),var(--m-paper);
   }
@@ -106,11 +108,11 @@
   & .hero-title-accent svg { position:absolute; top:94%; left:0; width:90%; height:.32em; opacity:.66; }
   & .manga-imprint {
     display:flex; align-items:center; gap:12px; color:var(--accent); margin-bottom:1.1rem;
-    font:700 .86rem var(--font-mono); letter-spacing:.18em;
+    font:700 var(--fs-mono-xs) var(--font-mono); letter-spacing:.18em;
   }
   & .manga-imprint span { background:var(--m-ink); color:var(--m-paper); padding:4px 10px; transform:skew(-10deg); }
   & .home-hero .ctas { margin-block:clamp(24px,2.5vw,40px) 10px; }
-  & .home-hero .ctas .btn { padding-inline:1.5rem; min-height:48px; font-size:1rem; }
+  & .home-hero .ctas .btn { padding-inline:1.5rem; min-height:48px; font-size:var(--fs-body); }
   & .home-hero .hero-muses { padding:4px; background:var(--m-paper); }
   & .hero-muses button img { border-radius:50%; border:1px solid var(--m-line); margin-right:5px; }
   & .hero-muses button[aria-pressed=false] img { filter:grayscale(.8); }
@@ -140,12 +142,12 @@
   & .manga-chapters a {
     display:block; isolation:isolate; position:relative; aspect-ratio:1.55;
     color:var(--m-ink); border:2px solid currentColor; overflow:hidden;
-    background:var(--m-screen),var(--m-paper); border-radius:4px; box-shadow:var(--m-shadow);
+    background:var(--m-screen),var(--m-paper); border-radius:var(--r-sm); box-shadow:var(--m-shadow);
   }
   & .manga-chapters img { width:100%; height:100%; object-fit:cover; }
   & .manga-chapters span {
     position:absolute; top:0; left:0; padding:5px 18px 6px 9px; background:var(--m-ink); color:var(--m-paper);
-    font:italic 800 1rem var(--font-mono); clip-path:polygon(0 0,100% 0,76% 100%,0 100%);
+    font:italic 800 var(--fs-body) var(--font-mono); clip-path:polygon(0 0,100% 0,76% 100%,0 100%);
   }
   & .manga-chapters strong {
     position:absolute; bottom:0; right:0; padding:7px 14px 7px 18px;
@@ -164,11 +166,11 @@
   & .pb.atelier-workspace :is(.material-drawer,.director-inspector,.stage-slot),
   & :is(.inspiration-deck-card,.scenario-card,.mood-card,.style-mood-card,.pop-card,.recent-card,.conversation-card,.video-panel),
   & .page-main :is(.gallery-toolbar,.browse-toolbar,.character-directory,.directory-pocket)[data-fluid-glass],
-  & .page-main :is(.character-bookshelf,.guide-preparation,.guide-step-card,.style-artist-card,.lora-card),
+  & .page-main :is(.guide-preparation,.guide-step-card,.style-artist-card,.lora-card),
   & .studio-projects :is(.studio-project-bar,.studio-panel),
   & .creative-library-page .archive-state-panel[data-kind=empty]:not(.illustrated,.compact) {
     border:1.5px solid var(--m-line);
-    border-radius:6px;
+    border-radius:var(--r-md);
     box-shadow:var(--m-shadow);
     background-color:var(--m-paper);
   }
@@ -183,7 +185,7 @@
   }
   & .pb.atelier-workspace .workbench-heading-icon {
     border:1px solid var(--m-line);
-    border-radius:4px;
+    border-radius:var(--r-sm);
     transform:rotate(-5deg);
     box-shadow:1px 1px var(--m-line);
   }
@@ -204,7 +206,7 @@
     padding:5px;
     background:var(--m-paper);
     border:2px solid var(--m-ink);
-    border-radius:3px;
+    border-radius:var(--r-xs);
     box-shadow:4px 5px var(--m-line);
     transform:rotate(-2deg);
     margin-bottom:1.35rem;
@@ -234,7 +236,7 @@
     background:linear-gradient(transparent calc(100% - 1px),var(--border-soft) 1px) 0 var(--s-2) / 100% 1.9em,var(--m-paper);
     padding:var(--s-2) var(--s-3);
   }
-  & .video-studio .video-panel-heading h2 { font:800 1.3rem var(--font-serif); }
+  & .video-studio .video-panel-heading h2 { font:800 var(--fs-title-sm) var(--font-serif); }
   & .video-studio .video-queue-panel .video-queue-empty {
     min-height:clamp(205px,32vh,360px);
     overflow:hidden;
@@ -242,7 +244,7 @@
       url('../illustrations/nene-natsume-summer-outing-header-1024.webp') center / cover;
     color:var(--on-art-primary);
     border:2px solid var(--m-line);
-    border-radius:3px;
+    border-radius:var(--r-xs);
   }
   & .video-studio .video-queue-empty:not(:has(button))::after {
     content:''; position:absolute; inset:5px 0; pointer-events:none;
@@ -265,18 +267,18 @@
   & .bookshelf-search-row { border-bottom:1px solid var(--m-line); }
   & .character-bookshelf :is(.bookshelf-open,.bookshelf-character) {
     border-color:var(--m-line);
-    border-radius:5px;
+    border-radius:var(--r-md);
     &:not(:focus-visible,[aria-pressed=true]) { box-shadow:2px 3px var(--m-line); }
     &[aria-pressed=true] { border-color:var(--accent); }
   }
-  & .bookshelf-cover { border-radius:3px; box-shadow:0 0 0 1px var(--m-line),2px 3px var(--m-line); }
-  & .character-hero .character-particle-stage { border-color:var(--m-line); border-radius:6px; box-shadow:var(--m-shadow); }
+  & .bookshelf-cover { border-radius:var(--r-xs); box-shadow:0 0 0 1px var(--m-line),2px 3px var(--m-line); }
+  & .character-hero .character-particle-stage { border-color:var(--m-line); border-radius:var(--r-md); box-shadow:var(--m-shadow); }
   & .character-editorial .character-name { font-weight:700; }
   & .character-editorial .voice-block,
   & .scene-atlas .companion-speech {
     border:1.5px solid var(--m-line);
     border-inline-start:3px solid var(--character-ornament,var(--companion-accent,var(--accent)));
-    border-radius:4px 18px 18px;
+    border-radius:var(--r-sm) var(--r-xl) var(--r-xl);
     box-shadow:2px 3px var(--m-line);
     background:var(--m-paper);
   }
@@ -286,7 +288,7 @@
     background:radial-gradient(ellipse,var(--m-paper) 43%,transparent),var(--m-screen),var(--m-paper);
   }
   & .conversation-card .chat-empty-greeting {
-    position:relative; border:1.5px solid var(--m-line); border-radius:20px; padding:14px 18px;
+    position:relative; border:1.5px solid var(--m-line); border-radius:var(--r-xl); padding:14px 18px;
     background:var(--m-paper); color:var(--m-ink); box-shadow:var(--m-shadow);
   }
   & .chat-empty-greeting::before {
@@ -294,13 +296,13 @@
     width:14px; height:14px; transform:rotate(45deg); background:var(--m-paper);
     border:solid var(--m-line); border-width:1.5px 0 0 1.5px;
   }
-  & .chat-page .room-starter { border:1px solid var(--border-strong); background:var(--m-paper); border-radius:6px; }
+  & .chat-page .room-starter { border:1px solid var(--border-strong); background:var(--m-paper); border-radius:var(--r-md); }
   & .gallery-page .gallery-empty-art { width:min(100%,76vh,580px); }
   & .page-root :is(.pop-card,.mood-card,.style-mood-card,.scenario-card,.recent-card) { box-shadow:2px 3px var(--m-line); }
-  & .page-root .inspiration-deck-kicker { font:700 1rem var(--font-serif); }
+  & .page-root .inspiration-deck-kicker { font:700 var(--fs-body) var(--font-serif); }
   & .page-root .home-section-head { border-bottom:1px solid var(--m-line); padding-bottom:10px; }
   & .control-panel-stack > :is(.control-start,.control-feature), & .control-feature-grid .control-feature {
-    border-radius:6px; border:1px solid var(--m-line);
+    border-radius:var(--r-md); border:1px solid var(--m-line);
     &:not(:focus-visible) { box-shadow:var(--m-shadow); }
   }
 
@@ -313,7 +315,7 @@
   }
   & :is(.global-search .gs-panel,.studio-dialog,.appearance-dialog,.task-center,.directory-sheet,.confirm-panel) {
     border:2px solid var(--m-ink);
-    border-radius:6px;
+    border-radius:var(--r-md);
     box-shadow:var(--m-shadow);
   }
   & .appearance-style-choices button[aria-checked=true] {

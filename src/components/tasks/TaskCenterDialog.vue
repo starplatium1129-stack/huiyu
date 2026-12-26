@@ -127,12 +127,12 @@ async function act(id: string, action: 'cancel' | 'retry') {
 }
 .task-card progress::-webkit-progress-value {
   @apply tw:rounded-pill;
-  background: linear-gradient(90deg, var(--archive-cyan, var(--accent)), var(--accent));
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
   box-shadow: 0 0 8px -1px var(--accent-glow);
 }
 .task-card progress::-moz-progress-bar {
   @apply tw:rounded-pill;
-  background: linear-gradient(90deg, var(--archive-cyan, var(--accent)), var(--accent));
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
   box-shadow: 0 0 8px -1px var(--accent-glow);
 }
 @media (max-height:600px) { .task-center { @apply tw:p-s-4; } .task-center[open] { @apply tw:gap-s-3; } }

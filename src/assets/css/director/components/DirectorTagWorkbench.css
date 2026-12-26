@@ -6,7 +6,7 @@
 .pb .tag-entry-hint { display:block; margin-top:var(--s-2); color:var(--text-secondary); font:400 var(--fs-label-xs)/var(--lh-body) var(--font-sans); }
 .pb .expert-tags-header { display:flex; flex-wrap:wrap; align-items:start; justify-content:space-between; gap:var(--s-2); width:100%; line-height:var(--lh-body); }
 .pb .expert-tags-actions { display:inline-flex; flex-wrap:wrap; gap:var(--s-2); margin-left:auto; }
-.pb .expert-tag-count { margin-left:var(--s-2); padding:2px var(--s-2); border-radius:var(--r-pill); background:var(--accent-soft); color:var(--accent); font:600 var(--fs-label-xs)/var(--lh-label) var(--font-sans); }
+.pb .expert-tag-count { margin-left:var(--s-2); padding:2px var(--s-2); border-radius:var(--r-pill); background:var(--accent-soft); color:var(--accent); font:var(--fw-regular) var(--fs-label-xs)/var(--lh-label) var(--font-sans); }
 .pb .clear-tags-btn:hover { color:var(--danger-text); }
 .pb .manual-tags { display:flex; flex-wrap:wrap; align-items:start; gap:var(--s-1); min-height:var(--control-height-sm); margin-bottom:var(--s-2); padding:var(--s-2); border:1px dashed var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }
 .pb .manual-tag { display:inline-flex; align-items:center; gap:var(--s-1); min-width:0; max-width:100%; padding:2px; border:1px solid var(--border-strong); border-radius:var(--r-md); background:var(--bg-elevated); color:var(--text-primary); font:400 var(--fs-label-xs)/var(--lh-label) var(--font-sans); transition:border-color var(--motion-hover),background var(--motion-hover); }

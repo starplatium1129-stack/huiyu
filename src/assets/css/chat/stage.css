@@ -47,8 +47,8 @@
   @apply tw:pointer-events-none;
 }
 
-.chat-page .character-card::before { background: linear-gradient(90deg, var(--character-accent), var(--editorial-gold)); }
-.chat-page .conversation-card::before { background: linear-gradient(90deg, var(--editorial-gold), var(--archive-blue)); }
+.chat-page .character-card::before { background: linear-gradient(90deg, var(--character-accent), transparent); }
+.chat-page .conversation-card::before { background: linear-gradient(90deg, var(--accent), transparent); }
 
 .chat-page .character-card,
 .chat-page .conversation-card {

@@ -22,7 +22,7 @@
 .batch-body { display:grid; align-content:start; gap:var(--s-4); flex:1; min-width:0; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; padding-right:var(--s-1); scroll-padding-block:var(--s-2); }
 .batch-panel::before {
   @apply tw:absolute tw:top-[-1px] tw:left-s-5 tw:w-[44px] tw:h-[1px];
-  background: linear-gradient(90deg, var(--archive-cyan), transparent); content: "";
+  background: linear-gradient(90deg, var(--accent), transparent); content: "";
 }
 .batch-head { @apply tw:flex tw:items-start tw:justify-between tw:gap-s-3; }
 .batch-head,.batch-foot { flex-shrink:0; }
@@ -30,7 +30,7 @@
 .batch-head > .btn { flex-shrink:0; }
 .batch-head h2 { margin: 2px 0 4px; @apply tw:text-title-sm; }
 .batch-description { @apply tw:m-0 tw:text-secondary tw:text-body-sm tw:leading-body; }
-.batch-step { @apply tw:text-accent; font: 700 var(--fs-mono-xs) var(--font-mono); letter-spacing: .12em; @apply tw:uppercase; }
+.batch-step { @apply tw:text-accent; font: var(--fw-regular) var(--fs-mono-xs) var(--font-mono); letter-spacing: .12em; @apply tw:uppercase; }
 
 /* ── 配置态 ── */
 .batch-config-row { @apply tw:flex tw:flex-wrap; gap: var(--s-4) var(--s-6); }
@@ -156,11 +156,11 @@
 /* ── 结果态 ── */
 .batch-card-error { margin: var(--s-1) 0; @apply tw:text-warning-text tw:text-label-xs; overflow-wrap: anywhere; }
 .batch-progress-head { @apply tw:flex tw:flex-wrap tw:items-baseline tw:justify-between tw:gap-s-2; }
-.batch-count-label { @apply tw:text-muted; font: 600 var(--fs-mono-xs) var(--font-mono); }
+.batch-count-label { @apply tw:text-muted; font: var(--fw-regular) var(--fs-mono-xs) var(--font-mono); }
 .batch-progress { @apply tw:h-[3px] tw:overflow-hidden tw:rounded-pill; background: var(--bg-deep); }
 .batch-progress i {
   @apply tw:block tw:h-full tw:w-full; transform-origin: left;
-  background: linear-gradient(90deg, var(--archive-cyan), var(--accent));
+  background: linear-gradient(90deg, var(--accent), var(--accent-hover));
   transform: scaleX(var(--progress, 0%));
   transition: transform var(--motion-surface) var(--ease-out);
 }
@@ -200,7 +200,7 @@
 .batch-card-title { @apply tw:text-label-sm tw:text-secondary tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap; }
 .batch-card-title em { @apply tw:text-muted tw:not-italic; }
 .batch-card[data-state="failed"] .batch-card-title { @apply tw:text-danger-text; }
-.batch-card-seed { @apply tw:text-muted; font: 600 var(--fs-mono-xs) var(--font-mono); @apply tw:text-label-xs tw:overflow-hidden tw:whitespace-normal; overflow-wrap: anywhere; }
+.batch-card-seed { @apply tw:text-muted; font: var(--fw-regular) var(--fs-mono-xs) var(--font-mono); @apply tw:text-label-xs tw:overflow-hidden tw:whitespace-normal; overflow-wrap: anywhere; }
 
 .batch-foot { @apply tw:flex tw:flex-wrap tw:items-center tw:justify-between tw:gap-s-3; }
 .batch-foot .btn { max-width:100%; white-space:normal; text-align:center; }

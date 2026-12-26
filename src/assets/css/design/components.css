@@ -69,7 +69,7 @@
   min-height: var(--control-height);
   padding: var(--s-2) var(--s-4);
   @apply tw:rounded-md;
-  font: 600 var(--fs-label) / 1.2 var(--font-sans);
+  font: var(--fw-regular) var(--fs-body) / 1.2 var(--font-sans);
   border: 1px solid transparent;
   @apply tw:cursor-pointer;
   text-decoration: none;
@@ -81,6 +81,7 @@
 }
 .btn-primary {
   background: var(--accent); @apply tw:text-inverse;
+  font-weight: var(--fw-semibold);
   border-color: transparent;
   box-shadow: var(--shadow-glass-sm);
 }
@@ -202,7 +203,7 @@ a.btn-danger, a.btn-danger:hover, a.btn-danger:active { @apply tw:text-danger-te
 .btn:disabled::before,
 .btn[aria-disabled="true"]::before { @apply tw:hidden; }
 /* Low-frequency actions retain the shared hit area and focus treatment. */
-.btn-quiet { background:transparent; border-color:transparent; @apply tw:text-secondary; font-weight:500; box-shadow:none; }
+.btn-quiet { background:transparent; border-color:transparent; @apply tw:text-secondary; font-weight:var(--fw-regular); box-shadow:none; }
 .btn-quiet:hover { background:transparent; @apply tw:text-primary; }
 .btn-quiet:disabled,
 .btn-quiet[aria-disabled="true"] { background:transparent; border-color:transparent; }
@@ -231,7 +232,7 @@ a.btn-danger, a.btn-danger:hover, a.btn-danger:active { @apply tw:text-danger-te
 .field > label,
 .field-label {
   @apply tw:text-secondary;
-  font: 600 var(--fs-label-xs) var(--font-sans);
+  font: var(--fw-regular) var(--fs-label-xs) var(--font-sans);
   letter-spacing: .02em;
 }
 .field-hint { @apply tw:text-muted tw:text-mono-sm tw:leading-body; }
@@ -244,7 +245,7 @@ a.btn-danger, a.btn-danger:hover, a.btn-danger:active { @apply tw:text-danger-te
   @apply tw:rounded-pill;
   background: var(--bg-surface);
   color: var(--badge-color, var(--text-muted));
-  font: 700 var(--fs-mono-xs) var(--font-mono);
+  font: var(--fw-regular) var(--fs-mono-xs) var(--font-mono);
   letter-spacing: .04em;
   @apply tw:whitespace-nowrap;
 }
@@ -335,7 +336,7 @@ a.btn-danger, a.btn-danger:hover, a.btn-danger:active { @apply tw:text-danger-te
 /* ---- Tag chip（日系轻博客胶囊标签） ---- */
 .chip {
   @apply tw:inline-flex tw:items-center tw:gap-s-1;
-  padding: 3px 12px; @apply tw:rounded-pill tw:text-label tw:font-semibold;
+  padding: 3px 12px; @apply tw:rounded-pill tw:text-label tw:font-normal;
   background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
   border: 1px solid var(--border-soft);
   @apply tw:text-secondary tw:cursor-pointer;
@@ -367,7 +368,7 @@ th, td {
   border-bottom: 1px solid var(--border-soft);
 }
 th {
-  @apply tw:text-secondary tw:font-semibold tw:text-body-sm tw:uppercase; letter-spacing: 0.05em;
+  @apply tw:text-secondary tw:font-normal tw:text-label tw:uppercase; letter-spacing: 0.05em;
 }
 td { @apply tw:text-primary; }
 tr:hover td { background: var(--bg-hover); }

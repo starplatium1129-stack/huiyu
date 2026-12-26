@@ -98,7 +98,7 @@ body > *:has(+ .footer),
 }
 .nav-links { @apply tw:relative tw:isolate tw:flex tw:gap-s-1 tw:items-center; }
 .nav-links a {
-  @apply tw:relative; z-index:var(--z-raised); @apply tw:inline-flex tw:items-center tw:gap-[6px] tw:text-secondary tw:text-body-sm tw:font-semibold;
+  @apply tw:relative; z-index:var(--z-raised); @apply tw:inline-flex tw:items-center tw:gap-[6px] tw:text-secondary tw:text-body-sm tw:font-normal;
   transition: transform var(--motion-press) var(--ease-out);
   padding: 10px 12px; @apply tw:rounded-md;
 }
@@ -108,7 +108,7 @@ body > *:has(+ .footer),
 .nav-more { @apply tw:relative; }
 .nav-more-trigger {
   @apply tw:flex tw:items-center tw:gap-[5px]; list-style:none; @apply tw:cursor-pointer; min-height:var(--control-height); border:0; background:transparent; font-family:inherit;
-  @apply tw:text-secondary; padding:6px 10px; @apply tw:rounded-md tw:text-body-sm tw:font-semibold; transition:transform var(--motion-press) var(--ease-out);
+  @apply tw:text-secondary; padding:6px 10px; @apply tw:rounded-md tw:text-body-sm tw:font-normal; transition:transform var(--motion-press) var(--ease-out);
 }
 .nav-more-trigger:disabled { @apply tw:text-disabled; cursor:wait; }
 .nav-more-trigger:hover, .nav-more-trigger[aria-expanded="true"], .nav-more[data-active="true"] .nav-more-trigger {
@@ -152,6 +152,6 @@ body > *:has(+ .footer),
   color: var(--text-primary);
 }
 .page-header .subtitle {
-  @apply tw:text-secondary tw:text-title-xs tw:max-w-[600px]; margin: 0 auto;
+  @apply tw:text-secondary tw:text-body tw:max-w-[600px]; margin: 0 auto;
 }
 /* 工具页紧凑标题（训练台 / 控制面板 / 模型 / 场景管理 / Prompt Builder） */

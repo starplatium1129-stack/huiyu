@@ -98,30 +98,29 @@
 .pop-decision > div { @apply tw:grid tw:gap-s-1; }
 .pop-decision dt { @apply tw:text-muted; }
 .pop-decision dd { @apply tw:m-0 tw:text-primary; overflow-wrap: anywhere; }
-/* 主行动按钮「绘制这一幕」继承角色专属色，焦点环保持中性。 */
+/* 主行动按钮「绘制这一幕」固定使用品牌色，焦点环保持中性。 */
 .pop-draw-action {
   @apply tw:w-full tw:justify-center tw:rounded-md;
   min-height:var(--control-height-sm);
-  border-color:color-mix(in srgb,var(--pop-char-accent,var(--accent)) 32%,var(--border-soft));
-  background:color-mix(in srgb,var(--pop-char-accent,var(--accent)) 14%,var(--bg-surface));
-  color:var(--pop-char-accent,var(--accent));
+  border-color:color-mix(in srgb,var(--accent) 32%,var(--border-soft));
+  background:color-mix(in srgb,var(--accent) 14%,var(--bg-surface));
+  color:var(--accent);
   font-size:var(--fs-label-sm);
   box-shadow:none;
 }
 .pop-draw-action:hover {
   border-color:var(--border-strong);
-  background:var(--pop-char-accent,var(--accent));
+  background:var(--accent);
   color:var(--text-inverse);
 }
 .pop-draw-action:focus-visible { outline:none; border-color:var(--border-strong); box-shadow:var(--focus-shadow); }
 :global(.scene-artwork-viewer .pop-viewer-draw) {
-  --accent:color-mix(in srgb,var(--character-accent,var(--accent)) 62%,var(--text-primary));
   background:var(--accent);
   border-color:color-mix(in srgb,var(--accent) 80%,transparent);
   color:var(--text-inverse);
 }
-:global(:root[data-theme='light'] .scene-artwork-viewer .pop-viewer-draw) {
-  --accent:color-mix(in srgb,var(--character-accent,var(--accent)) 42%,var(--ink-base));
+:global(.scene-artwork-viewer .pop-viewer-draw:hover) {
+  background:var(--accent-hover);
 }
 :global(.scene-artwork-viewer .pop-viewer-draw:focus-visible) { outline:none; box-shadow:var(--focus-shadow); }
 

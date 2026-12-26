@@ -46,7 +46,7 @@
 .character-editorial .identity-row { @apply tw:flex tw:flex-wrap tw:items-center tw:gap-x-s-2 tw:gap-y-s-1 tw:mb-s-2; }
 .character-editorial .identity-row .item { padding:0; border:0; background:transparent; border-radius:0; color:var(--text-secondary); font-size:var(--fs-label-sm); }
 .character-editorial .identity-row .item:not(:last-child)::after { content:'·'; padding-left:var(--s-2); color:var(--text-muted); }
-.character-editorial .identity-row .item.role { background:transparent; color:var(--accent); font-weight:600; }
+.character-editorial .identity-row .item.role { background:transparent; color:var(--accent); font-weight:var(--fw-regular); }
 .character-editorial .character-actions { @apply tw:flex tw:flex-wrap tw:items-center tw:gap-s-2; margin:var(--s-5) 0; border:0; }
 .character-editorial .character-actions .btn { @apply tw:min-h-[40px]; }
 .character-editorial .character-actions .btn-sm { min-height: var(--control-height-sm); }
@@ -54,7 +54,7 @@
 .anime-resource-title { min-width:0; overflow-wrap:anywhere; }
 .character-editorial .voice-block { margin:var(--s-4) 0; border:0; border-left:3px solid var(--character-ornament, var(--accent)); border-radius:0 var(--r-md) var(--r-md) 0; background:color-mix(in srgb, var(--bg-surface) 76%, transparent); @apply tw:not-italic; box-shadow:none; }
 .character-editorial .voice-block-inner { display:grid; gap:var(--s-2); padding:var(--s-3) var(--s-4); }
-.character-editorial .voice-label { display:flex; align-items:center; gap:var(--s-2); margin:0; color:var(--text-secondary); font:600 var(--fs-label-xs)/var(--lh-label) var(--font-sans); letter-spacing:.02em; text-transform:none; }
+.character-editorial .voice-label { display:flex; align-items:center; gap:var(--s-2); margin:0; color:var(--text-secondary); font:var(--fw-regular) var(--fs-label-xs)/var(--lh-label) var(--font-sans); letter-spacing:.02em; text-transform:none; }
 .character-editorial .voice-label .archive-icon { width:16px; height:16px; color:var(--accent); }
 .voice-line { margin:0; color:var(--text-primary); font:500 var(--fs-body)/var(--lh-loose) var(--font-serif); }
 .voice-jp { margin:0; color:var(--text-secondary); font:400 var(--fs-body-sm)/var(--lh-loose) var(--font-serif-jp); letter-spacing:.03em; }

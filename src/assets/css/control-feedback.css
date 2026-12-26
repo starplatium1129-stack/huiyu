@@ -159,8 +159,7 @@
 :root body .nav-links > a.active { color:var(--accent); }
 /* Keep the pointer's hit area fixed along both edges of every navigation row. */
 :where(.nav, .nav-more-menu) { --control-hover-lift:0px; }
-:root .nav { --accent:color-mix(in srgb,var(--active-character-accent,var(--character-accent)) 60%,var(--text-primary)); }
-:root[data-theme='light'] .nav { --accent:color-mix(in srgb,var(--active-character-accent,var(--character-accent)) 40%,var(--ink-base)); }
+/* 导航是全局品牌锚点：直接继承主题 --accent，不随当前角色变色。 */
 /* Diagonal manga screentone ribbon: strictly limited to navigation and chapter
    heading furniture, never behind cards, labels or artwork. */
 :root:not([data-theme-style='terraria']) :is(.pb .panel-title,.nav-more-group-label,.studio-chapter-heading,[data-screentone-furniture])::after {

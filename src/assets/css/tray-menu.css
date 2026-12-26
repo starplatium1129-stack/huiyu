@@ -25,6 +25,14 @@
 
   --tm-danger: #f87171;
   --tm-danger-soft: rgba(248, 113, 113, 0.14);
+
+  --tm-fs-body: 13px;
+  --tm-fs-meta: 11px;
+  --tm-r-card: 14px;
+  --tm-r-item: 8px;
+  --tm-r-mark: 6px;
+  --tm-r-pill: 999px;
+  --tm-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root[data-theme='light'] {
@@ -71,7 +79,7 @@ body {
   background: transparent;
   color: var(--tm-text);
   font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', system-ui, sans-serif;
-  font-size: 13px;
+  font-size: var(--tm-fs-body);
   line-height: 1.35;
   user-select: none;
   -webkit-user-select: none;
@@ -89,7 +97,7 @@ body {
 
 .tray-card {
   width: 100%;
-  border-radius: 14px;
+  border-radius: var(--tm-r-card);
   background:
     radial-gradient(120% 70% at 15% 0%, var(--tm-bg-glow), transparent 62%),
     var(--tm-bg);
@@ -100,7 +108,7 @@ body {
 }
 
 .tray-card.is-entering {
-  animation: tray-pop 140ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: tray-pop 140ms var(--tm-ease-out) both;
 }
 
 @keyframes tray-pop {
@@ -138,7 +146,7 @@ body {
 .tray-mark {
   width: 18px;
   height: 18px;
-  border-radius: 6px;
+  border-radius: var(--tm-r-mark);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -154,7 +162,7 @@ body {
 }
 
 .tray-title {
-  font-size: 12.5px;
+  font-size: var(--tm-fs-body);
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--tm-text);
@@ -164,11 +172,11 @@ body {
 }
 
 .tray-version {
-  font-size: 10.5px;
-  font-weight: 500;
+  font-size: var(--tm-fs-meta);
+  font-weight: 400;
   color: var(--tm-text-muted);
   padding: 1.5px 6px;
-  border-radius: 999px;
+  border-radius: var(--tm-r-pill);
   background: var(--tm-hover);
   letter-spacing: 0.02em;
   flex-shrink: 0;
@@ -194,7 +202,7 @@ body {
   width: 100%;
   min-height: 34px;
   padding: 6px 9px;
-  border-radius: 9px;
+  border-radius: var(--tm-r-item);
   display: flex;
   align-items: center;
   gap: 9px;
@@ -288,7 +296,7 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-weight: 450;
+  font-weight: 400;
 }
 
 .tray-item--primary .tray-label {
@@ -299,10 +307,10 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
-  font-weight: 500;
+  font-size: var(--tm-fs-meta);
+  font-weight: 400;
   padding: 2px 7px;
-  border-radius: 999px;
+  border-radius: var(--tm-r-pill);
   background: var(--tm-hover);
   color: var(--tm-text-muted);
   flex-shrink: 0;

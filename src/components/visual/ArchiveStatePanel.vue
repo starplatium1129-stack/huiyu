@@ -10,7 +10,7 @@
   >
     <div v-if="$slots.illustration" class="archive-state-illustration" aria-hidden="true"><slot name="illustration" /></div>
     <div v-else-if="$slots.chibi" class="archive-state-chibi" aria-hidden="true"><slot name="chibi" /></div>
-    <div v-else class="archive-state-mark tw:relative tw:grid tw:place-items-center tw:w-[68px] tw:h-[68px] tw:mt-0 tw:mx-auto tw:mb-s-3 tw:[color:var(--state-accent,var(--archive-blue))] tw:text-glyph" aria-hidden="true">
+    <div v-else class="archive-state-mark tw:relative tw:grid tw:place-items-center tw:w-[68px] tw:h-[68px] tw:mt-0 tw:mx-auto tw:mb-s-3 tw:[color:var(--state-accent,var(--accent))] tw:text-glyph" aria-hidden="true">
       <StudioOrbitSpinner v-if="kind === 'loading'" /><ArchiveIcon v-else :name="iconName" />
     </div>
     <div v-if="code" class="archive-state-code">
@@ -139,11 +139,11 @@ const iconName = computed<ArchiveIconName>(() => ({
 
 [data-character='nene'] { --state-character: var(--nene-violet); }
 [data-character='natsume'] { --state-character: var(--natsume-amber); }
-[data-kind='loading'] { --state-accent: var(--archive-blue); transition: opacity var(--motion-hover) var(--ease-out); }
+[data-kind='loading'] { --state-accent: var(--accent); transition: opacity var(--motion-hover) var(--ease-out); }
 .archive-state-panel.is-loading-deferred { opacity: 0; pointer-events: none; transition: none; }
 :root[data-reduced-motion='true'] .archive-state-panel[data-kind='loading'] { transition: none; }
 [data-kind='empty'] { --state-accent: var(--state-character, var(--accent)); }
-[data-kind='filtered'] { --state-accent: var(--state-character, var(--archive-blue)); }
+[data-kind='filtered'] { --state-accent: var(--state-character, var(--accent)); }
 [data-kind='error'] { --state-accent: var(--danger-text); }
 [data-kind='success'] { --state-accent: var(--success-text); }
 [data-kind='warning'] { --state-accent: var(--warning-text); }

@@ -45,7 +45,7 @@
   --frame-editorial-accent-content: '';
   --frame-status-dot-radius: 50%;
   --frame-popover-radius: var(--r-xl);
-  --frame-brand-mark: #F2A8BE;
+  --frame-brand-mark: var(--accent);
   --frame-brand-ink: #FFF8F4;
   --frame-artwork-interpolation: auto;
   --border-frame-lining: dashed;
@@ -161,25 +161,34 @@
   --font-serif-jp:  "Yu Mincho", "Hiragino Mincho ProN", "Source Han Serif JP", "Noto Serif JP", "Noto Serif CJK JP", var(--font-serif);
 
   /* ---- Font size scale (DESIGN.md §Typography 的运行时实现) ----
-     mono-*  机读标签(kicker/badge/seed)   |  label-*  控件与元数据
-     body-*  阅读正文                       |  title-*  标题
+     在默认 15px 根字号（html 93.75%）下严格收敛到 13 / 15 / 18 / 24 / 32 五档：
+     13px (0.8667rem) 元数据与标签 | 15px (1rem) 正文与常规按钮
+     18px (1.2rem)    小标题/卡题 | 24px (1.6rem) 区块与页标题 | 32px (2.1333rem) 展示大标题
      只用这些档位。新增字号前先确认现有档位不够用。 */
-  --fs-mono-xs:  0.8667rem; /* 13px 下限，确保首屏与元数据清晰可读 */
-  --fs-mono-sm:  0.8667rem; /* 单位 / 角标（13px） */
-  --fs-label-xs: 0.8667rem; /* 紧凑元数据（13px） */
-  --fs-label-sm: 0.875rem;  /* 常规控件标签 */
-  --fs-label:    0.875rem;  /* 参数与工具标签 */
-  --fs-body-sm:  1rem;      /* 与正文统一基准（15px） */
-  --fs-body:     1rem;      /* 阅读正文 */
-  --fs-body-lg:  1rem;      /* DESIGN.md typography.body */
-  --fs-title-xs: 1.05rem;   /* 卡片标题 */
-  --fs-title-sm: 1.2rem;    /* h3 */
-  --fs-title:    1.6rem;    /* 24px at the default 15px UI root; DESIGN.md Layout */
-  --fs-display:  2.2rem;    /* h1 / DESIGN.md typography.display */
+  --fs-mono-xs:  0.8667rem; /* 13px */
+  --fs-mono-sm:  0.8667rem; /* 13px */
+  --fs-label-xs: 0.8667rem; /* 13px */
+  --fs-label-sm: 0.8667rem; /* 13px */
+  --fs-label:    0.8667rem; /* 13px */
+  --fs-body-sm:  1rem;      /* 15px */
+  --fs-body:     1rem;      /* 15px */
+  --fs-body-lg:  1rem;      /* 15px */
+  --fs-title-xs: 1.2rem;    /* 18px */
+  --fs-title-sm: 1.2rem;    /* 18px */
+  --fs-title:    1.6rem;    /* 24px */
+  --fs-display:  2.1333rem; /* 32px */
   /* 装饰性字形槽(空状态占位图标、画面回退符),不参与文字层级 */
   --fs-glyph:    2rem;
   --fs-glyph-lg: 3rem;
   --fs-brand-caption: .55rem;
+
+  /* ---- Font weight ----
+     正文、标签、徽章与导航一律常规字重（400），粗体（600/700）只留给标题与主按钮，
+     避免 Windows 雅黑（仅 Regular / Bold 两档）下处处加粗抹平层级。 */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
 
   /* ---- Line height —— 与字号阶梯配套（2026-08-28 补齐）----
      此前全站 191 处裸值散布在 18 种取值上，其中 1.5 与 1.55 这类连设计意图都
@@ -341,28 +350,7 @@
 /* Spring-to-linear 烘焙结果：只有支持原生 linear() 的浏览器才启用，
    旧 Safari/浏览器继续使用上面的 Bézier 与 motion-control fallback。 */
 @supports (transition-timing-function: linear(0, 1)) {
-  /* One opt-in backdrop budget shared by the main window, companion and dialogs.
-   A native dialog scrim stays flat so the panel above it is the only glass layer. */
-:root, dialog::backdrop {
-  --glass-disabled: none; /* Compatibility for styles using the original fallback gate. */
-  --glass-filter-chip: none;
-  --glass-filter-scrim: none;
-  --glass-filter-sheet: none;
-  --glass-filter-popover: none;
-  --glass-filter-menu: none;
-  --glass-action-filter: none;
-}
-:root[data-glass-material='liquid']:not([data-theme-style='terraria'], [data-fluid-effects='low'], [data-reduced-glass='true']) {
-  --glass-disabled: initial;
-  --glass-filter-chip: blur(4px);
-  --glass-filter-scrim: blur(8px);
-  --glass-filter-sheet: blur(12px);
-  --glass-filter-popover: blur(14px) saturate(125%);
-  --glass-filter-menu: blur(18px) saturate(145%);
-  --glass-action-filter: blur(18px) saturate(180%);
-}
-
-:root {
+  :root {
     /* Apple SwiftUI Smooth (critically damped ζ=1.0, 420ms) & Snappy (ζ=0.78, +2% micro-settle, 320ms). */
     --spring-gentle-ease: linear(0, 0.0478 5%, 0.1534 10%, 0.2788 15%, 0.4033 20%, 0.5168 25%, 0.6150 30%, 0.6971 35%, 0.7641 40%, 0.8179 45%, 0.8604 50%, 0.8936 55%, 0.9193 60%, 0.9391 65%, 0.9542 70%, 0.9657 75%, 0.9744 80%, 0.9809 85%, 0.9858 90%, 0.9895 95%, 1);
     --spring-gentle-duration: 420ms;

@@ -1,5 +1,5 @@
 <template>
-  <section class="character-bookshelf tw:min-w-0 tw:rounded-xl tw:text-primary" :class="{ 'is-keyboard-input': keyboardInput }" :aria-label="t('shelf')" @keydown.capture="keyboardInput = true" @pointerdown.capture="keyboardInput = false">
+  <section class="character-bookshelf tw:min-w-0 tw:text-primary" :class="{ 'is-keyboard-input': keyboardInput }" :aria-label="t('shelf')" @keydown.capture="keyboardInput = true" @pointerdown.capture="keyboardInput = false">
     <header class="bookshelf-header tw:flex tw:items-center tw:justify-between tw:gap-s-5">
       <p class="bookshelf-total tw:m-0 tw:text-secondary tw:text-body-sm"><span class="bookshelf-stat"><ArchiveIcon name="character" /><strong>{{ items.length }}</strong> {{ t('charactersUnit') }}</span><span class="bookshelf-stat"><ArchiveIcon name="book" /><strong>{{ groups.length }}</strong> {{ t('seriesUnit') }}</span></p>
       <div class="bookshelf-modes studio-segments tw:relative tw:isolate tw:flex tw:gap-s-1 tw:shrink-0 tw:p-s-1 tw:rounded-pill" data-fluid-glass role="group" :aria-label="t('browseMode')">
@@ -310,18 +310,18 @@ defineExpose({ focusSelected, snapshot })
 
 <style scoped>
 @reference "../../assets/css/tailwind.css";
-.character-bookshelf { padding: clamp(20px, 2.5vw, 32px); border: 1px solid var(--border-soft); background: var(--bg-surface); }
+.character-bookshelf { padding: 0; border: 0; background: transparent; }
 .bookshelf-total { display:flex; flex-wrap:wrap; gap:var(--s-3); }
-.bookshelf-stat { display:inline-flex; align-items:center; gap:var(--s-2); padding:var(--s-2) var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-base); }
+.bookshelf-stat { display:inline-flex; align-items:center; gap:var(--s-2); padding:var(--s-2) var(--s-3); border:1px solid var(--border-soft); border-radius:var(--r-md); background:var(--bg-surface); }
 .bookshelf-stat > .archive-icon { width:18px; height:18px; color:var(--accent); }
 .bookshelf-total strong { color:var(--text-primary); font:600 var(--fs-body)/var(--lh-label) var(--font-mono); }
-.bookshelf-modes { --selection-radius:var(--r-pill); border: 1px solid transparent; background: var(--bg-base); }
+.bookshelf-modes { --selection-radius:var(--r-pill); border: 1px solid var(--border-soft); background: var(--bg-surface); }
 .bookshelf-modes button { @apply tw:relative; z-index:var(--z-raised); @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-s-2; border: 1px solid transparent; @apply tw:rounded-pill; padding: var(--s-2) var(--s-4); @apply tw:min-h-[40px]; background: transparent; @apply tw:text-secondary; font: inherit; @apply tw:text-label tw:cursor-pointer; }
 .bookshelf-modes button[aria-pressed="true"] { @apply tw:text-primary; }
 .bookshelf-search-row { border-bottom: 0; }
 .bookshelf-search { flex:1; @apply tw:max-w-[620px]; }
 .bookshelf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 48px); @apply tw:gap-y-s-6; padding: var(--s-5) 0 var(--s-3); }
-.bookshelf-open { position:relative; isolation:isolate; padding:var(--s-2); border:1px solid var(--border-soft); background:var(--bg-base); color:inherit; font:inherit; box-shadow:inset 0 1px 0 var(--glass-highlight); }
+.bookshelf-open { position:relative; isolation:isolate; padding:var(--s-2); border:1px solid var(--border-soft); background:var(--bg-surface); color:inherit; font:inherit; box-shadow:inset 0 1px 0 var(--glass-highlight); }
 .bookshelf-open::before { content:''; position:absolute; inset:0; z-index:-1; border-radius:inherit; background:var(--bg-hover); opacity:0; transition:opacity var(--motion-route) var(--ease-out); }
 .bookshelf-flip-row > span { @apply tw:min-w-0 tw:max-w-[60%] tw:overflow-hidden tw:text-ellipsis tw:whitespace-nowrap; }
 .bookshelf-flip-row button { @apply tw:flex tw:items-center tw:gap-s-1 tw:shrink-0 tw:min-h-[36px]; padding:var(--s-1) var(--s-2); border:1px solid transparent; @apply tw:rounded-md; background:transparent; @apply tw:text-secondary; font:inherit; @apply tw:cursor-pointer; }
@@ -341,7 +341,7 @@ defineExpose({ focusSelected, snapshot })
 .bookshelf-work-title { overflow-wrap:anywhere; }
 .bookshelf-work-count { justify-content:space-between; }
 .bookshelf-work-count .archive-icon { width:24px; height:24px; padding:4px; border:1px solid var(--border-soft); border-radius:var(--r-pill); transform:rotate(-90deg); color:var(--accent); transition:transform var(--motion-route) var(--spring-soft); }
-.bookshelf-cover-placeholder { inset: 5% 21% 9%; border: 1px dashed var(--border-soft); background: var(--bg-base); }
+.bookshelf-cover-placeholder { inset: 5% 21% 9%; border: 1px dashed var(--border-soft); background: var(--bg-elevated); }
 .bookshelf-cover-placeholder > .archive-icon { @apply tw:text-glyph; }
 .bookshelf-text-button { @apply tw:inline-flex tw:items-center tw:justify-center tw:gap-s-2 tw:min-h-[40px] tw:p-s-2; border: 0; @apply tw:rounded-sm; background: transparent; @apply tw:text-accent; font: inherit; @apply tw:text-label tw:cursor-pointer tw:shrink-0; }
 .bookshelf-text-button:hover { background: transparent; }
@@ -350,7 +350,7 @@ defineExpose({ focusSelected, snapshot })
 .bookshelf-results-heading > span { @apply tw:ml-auto tw:text-muted tw:text-label; }
 .bookshelf-back .archive-icon { transform: rotate(90deg); }
 .bookshelf-characters { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
-.bookshelf-character { border:1px solid var(--border-soft); background:var(--bg-base); font:inherit; box-shadow:inset 0 1px 0 var(--glass-highlight); }
+.bookshelf-character { border:1px solid var(--border-soft); background:var(--bg-surface); font:inherit; box-shadow:inset 0 1px 0 var(--glass-highlight); }
 /* A quiet card edge; fade a prepainted shadow instead of animating its blur. */
 .bookshelf-character::before { content: ''; position: absolute; inset: -1px; border: 1px solid var(--border-strong); border-radius: inherit; box-shadow: var(--shadow-sm); opacity: 0; pointer-events: none; }
 .bookshelf-character:focus-visible::before { opacity: 1; }
@@ -389,13 +389,11 @@ defineExpose({ focusSelected, snapshot })
   .bookshelf-header { @apply tw:items-start; }
 }
 @media (max-width: 768px) {
-  .character-bookshelf { @apply tw:p-s-5; }
   .bookshelf-header { @apply tw:flex-col tw:gap-s-4; }
   .bookshelf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); @apply tw:gap-x-s-4; }
   .bookshelf-characters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
-  .character-bookshelf { @apply tw:p-s-4 tw:rounded-xl; }
   .bookshelf-grid { @apply tw:gap-x-s-3 tw:gap-y-s-4; }
   .bookshelf-work-title { @apply tw:text-body-sm; }
   .bookshelf-cover { border-width: 2px; @apply tw:rounded-md; }

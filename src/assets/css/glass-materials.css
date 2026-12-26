@@ -132,8 +132,8 @@
     box-shadow:var(--focus-shadow);
   }
   body :is(.nav-links,.studio-segments[role]) .animated-selection:not(.animated-selection--underline):not(.animated-selection--bookmark) {
-    border-color:var(--liquid-pill-edge);
-    background:var(--liquid-pill-fill);
+    border-color:color-mix(in srgb,var(--accent) 44%,var(--liquid-pill-edge));
+    background:color-mix(in srgb,var(--accent) 14%,var(--liquid-pill-fill));
     box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-pill-shadow);
   }
   body :is(.nav-links,.studio-segments[role]) .animated-selection[data-liquid-moving]:not(.animated-selection--underline):not(.animated-selection--bookmark) {
@@ -273,23 +273,11 @@
   }
 }
 
-/* Desktop floating AppNav crystal islands & sticky browse toolbars. */
+/* Desktop AppNav uses a single full-width glass bar without nested pill borders. */
 @media (min-width:1001px) {
   :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid']:not([data-reduced-glass='true']):not([data-fluid-effects='low']) body .nav {
-    border-bottom-color:transparent; background:transparent; box-shadow:none; pointer-events:none; -webkit-backdrop-filter:none; backdrop-filter:none;
-    .u212-progress { opacity:0; }
-    :is(.nav-brand,.nav-links,.nav-utilities,.nav-menu-toggle) { pointer-events:auto; }
-    :is(.nav-brand,.nav-links,.nav-utilities) {
-      position:relative; isolation:isolate; border:1px solid var(--liquid-edge); border-radius:var(--r-pill);
-      background:var(--material-nav-fill);
-      box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-shadow);
-      -webkit-backdrop-filter:var(--liquid-filter-nav);
-      backdrop-filter:var(--liquid-filter-nav);
-    }
-    .nav-brand { padding:4px 14px; }
-    :is(.nav-links,.nav-utilities) { padding:3px 6px; }
     .nav-links :is(> a,.nav-more-trigger) { border-radius:var(--r-pill); }
-    .nav-utilities :is(.nav-search,.task-center-button,.app-theme-toggle,.sound-toggle) { border-color:transparent; border-radius:var(--r-pill); background:transparent; box-shadow:none; }
+    .nav-utilities :is(.nav-search,.task-center-button,.app-theme-toggle,.sound-toggle) { border-color:transparent; border-radius:var(--r-md); background:transparent; box-shadow:none; }
     .nav-utilities :is(.nav-search,.task-center-button,.sound-toggle):hover:not(:disabled) { background:color-mix(in oklab,var(--on-art-primary) 10%,transparent); }
   }
   :root:where(:not([data-theme-style="terraria"]))[data-glass-material='liquid'][data-theme='light']:not([data-reduced-glass='true']):not([data-fluid-effects='low']) body .nav .nav-utilities :is(.nav-search,.task-center-button,.sound-toggle):hover:not(:disabled) {

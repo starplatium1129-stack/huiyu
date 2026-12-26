@@ -26,7 +26,7 @@
   .pb .stage-swap-enter-from, .pb .stage-swap-leave-to { opacity:0; }
   .pb .stage-placeholder.is-awaiting-result { position:absolute; inset:0; z-index:var(--z-raised); min-height:0; max-height:none; animation:none; pointer-events:none; }
   /* Generation lives on a neutral canvas; only the particles carry the artwork's pigments. */
-  .pb .stage-placeholder.is-generating { border-color:color-mix(in srgb,var(--archive-cyan) 36%,var(--border-soft)); }
+  .pb .stage-placeholder.is-generating { border-color:color-mix(in srgb,var(--accent) 36%,var(--border-soft)); }
   .pb .stage-placeholder.is-generating::before,
   .pb .stage-placeholder.is-generating::after {
     opacity:0;
@@ -56,7 +56,7 @@
     animation: stage-idle-float 6.8s var(--hero-breath-timing, var(--ease-in-out)) infinite alternate;
   }
 }
-.pb.atelier-workspace .stage-character-quote { margin:var(--s-1) auto var(--s-2); max-width:36ch; color:var(--character-ink, var(--accent)); font:400 var(--fs-body-sm)/var(--lh-body) var(--font-serif); }
+.pb.atelier-workspace .stage-character-quote { margin:var(--s-1) auto var(--s-2); max-width:36ch; color:var(--stage-ink, var(--accent)); font:400 var(--fs-body-sm)/var(--lh-body) var(--font-serif); }
 .pb.atelier-workspace .stage-content:has(.scene-reference) .atelier-canvas-illustration { @apply tw:hidden; }
 .pb.atelier-workspace .stage-content:has(.scene-reference) .stage-placeholder-title { @apply tw:text-body; }
 .pb .stage-result-status { @apply tw:inline-flex tw:items-center tw:gap-s-2; }
@@ -86,7 +86,7 @@
 @media (prefers-reduced-motion:reduce) {
   :root:not([data-motion='full']) .pb :is(.stage-copy-swap-enter-active,.stage-copy-swap-leave-active) { transition:none; }
 }
-.pb .result-art-plane .result-image.is-arriving { animation:stage-result-arrival 460ms cubic-bezier(.16,1,.3,1) both; }
+.pb .result-art-plane .result-image.is-arriving { animation:stage-result-arrival 460ms var(--ease-out) both; }
 @keyframes stage-result-arrival {
   from { opacity:.22; transform:scale(.978) translateY(6px); }
   to { opacity:1; transform:none; }

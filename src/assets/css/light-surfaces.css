@@ -1,11 +1,9 @@
 @reference "./tailwind.css";
 /* Daylight material adapters: route-owned character ink, art/canvas
    compositing, and physical lit edges. Palette values live in light-theme.css. */
-/* Every registered character keeps its hue. Bright source accents become readable ink. */
+/* Stage ink keeps every character's hue; workbench controls stay on the brand accent. */
 :root[data-theme="light"] .pb {
-  --accent: color-mix(in srgb, var(--character-accent) 38%, var(--ink-base));
-  --accent-hover: color-mix(in srgb, var(--character-accent) 34%, var(--ink-base));
-  --character-ink: var(--accent);
+  --stage-ink: color-mix(in srgb, var(--character-accent) 38%, var(--ink-base));
 }
 :root[data-theme="light"] .semantic-particle-field {
   background: var(--particle-surface);
@@ -19,9 +17,18 @@
 }
 :root[data-theme="light"] .particle-caption { background: var(--bg-surface); @apply tw:text-secondary; padding: var(--s-1) var(--s-2); @apply tw:rounded-sm; }
 :root[data-theme="light"] .semantic-particle-field canvas { opacity: 1; mix-blend-mode: normal; }
-:root[data-theme="light"] .home-hero[data-muse] { --accent-hover: color-mix(in srgb, var(--accent) 80%, var(--ink-base)); }
 
 :root[data-theme="light"] .chat-page { --character-ink: color-mix(in srgb, var(--character-accent) 40%, var(--ink-base)); }
+:root[data-theme="light"] .chat-page.room-surface .portrait-stage::before { opacity: 0.34; }
+:root[data-theme="light"] .chat-page.room-surface .portrait-stage:is([data-character='nene'], [data-character='natsume'])::before { opacity: 0.44; }
+:root[data-theme="light"] .chat-page.room-surface .portrait-stage::after,
+:root[data-theme="light"] .chat-page.room-surface .portrait-stage[data-character]::after {
+  background:
+    radial-gradient(ellipse 58% 12% at 50% 98%, color-mix(in srgb, var(--ink-base) 26%, transparent), transparent 74%),
+    radial-gradient(ellipse 76% 20% at 50% 100%, color-mix(in srgb, var(--character-accent) 22%, transparent), transparent 74%),
+    radial-gradient(ellipse 68% 30% at 50% 0%, color-mix(in srgb, var(--character-accent) 16%, transparent), transparent 72%),
+    linear-gradient(180deg, transparent 0%, transparent 80%, color-mix(in srgb, var(--bg-surface) 88%, transparent) 100%);
+}
 
 /* Count labels remain readable instead of inheriting translucent dark-theme treatments. */
 :root[data-theme="light"] .pop-cat em { opacity: 1; @apply tw:text-muted; }

@@ -30,11 +30,13 @@
   --character-glow:color-mix(in srgb, var(--character-accent) 32%, transparent);
   --character-aura:color-mix(in srgb, var(--character-accent) 22%, transparent);
   --character-aura-secondary:color-mix(in srgb, var(--character-accent) 14%, transparent);
-  /* 深色文字强调色提亮至全目录 AA 4.5:1（含深红/深紫/深蓝角色于 dark 与 terraria-dark --bg-elevated）；原始角色色继续用于氛围光，浅色由 light-theme.css 覆盖。 */
-  --accent:color-mix(in srgb, var(--character-accent) 48%, var(--text-primary));
-  --accent-hover:var(--character-accent-hover);
-  --accent-soft:var(--character-soft);
-  --accent-glow:var(--character-glow);
+  /* 品牌锚点：工作台控件（按钮、开关、滑杆、选中态）继承主题 --accent 系列，
+     不随角色变色；角色色只经由 --character-* 进入舞台氛围光，经由 --stage-ink
+     进入角色台词与场景标注。--stage-ink 沿用原角色强调色公式（全目录 AA 4.5:1），
+     浅色版本见 light-surfaces.css。 */
+  --character-ink:var(--accent);
+  --accent-contextual-night:var(--accent);
+  --stage-ink:color-mix(in srgb, var(--character-accent) 48%, var(--text-primary));
   /* Commit inherited colors once. The character card owns selection motion;
      interpolating these tokens restyles every workspace descendant per frame. */
   transition: background-color var(--motion-route-cut) var(--ease-out);

@@ -17,7 +17,7 @@
 :root:is([data-fluid-effects='low'],[data-reduced-glass='true']) {
   --glass-fill:var(--bg-surface); --glass-fill-strong:var(--bg-elevated); --nav-bg:var(--bg-surface);
   dialog::backdrop { -webkit-backdrop-filter:none; backdrop-filter:none; }
-  body :is(.nav-links,.local-status-panel,.card,.card-info,.card-create) { background:var(--bg-surface); -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  body :is(.local-status-panel,.card,.card-info,.card-create) { background:var(--bg-surface); -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
 }
 :root:where(:not([data-theme-style="terraria"])):is([data-fluid-effects="low"],[data-reduced-glass="true"]) body :is(.nav,.nav-more-menu,.companion-toolbar,[data-fluid-glass]:not(.studio-segments)) {
   background:var(--bg-surface) !important; box-shadow:none; text-shadow:none; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;

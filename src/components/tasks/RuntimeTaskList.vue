@@ -463,7 +463,7 @@ async function act(task: TaskSummary, action: 'cancel' | 'reconcile' | 'resume' 
 .runtime-task[data-stopping]:not([data-attention]) header span,.runtime-task .runtime-task-error { color:var(--danger-text); }
 .runtime-task[data-state='succeeded']:not([data-attention]) header span { color:var(--success-text); }
 .runtime-task-progress { display:flex; align-items:center; gap:var(--s-2); font-variant-numeric:tabular-nums; }
-.runtime-task-progress progress { flex:1; height:5px; min-width:0; accent-color:var(--archive-blue); }
+.runtime-task-progress progress { flex:1; height:5px; min-width:0; accent-color:var(--accent); }
 .runtime-task-details { margin-top:var(--s-2); color:var(--text-secondary); font-size:var(--fs-label-xs); }
 .runtime-task-details summary { min-height:var(--control-height-sm); cursor:pointer; }
 .runtime-task-details time { display:block; font-size:inherit; }

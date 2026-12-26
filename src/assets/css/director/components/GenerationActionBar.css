@@ -127,7 +127,7 @@
 }
 .pb .generation-track[data-visible] { opacity:1; }
 .pb :is(.generation-track-fill,.generation-track-sweep) {
-  display:block; block-size:100%; border-radius:inherit; background:var(--archive-blue);
+  display:block; block-size:100%; border-radius:inherit; background:var(--accent);
 }
 .pb .generation-track-fill {
   transform-origin:left; transform:scaleX(var(--generation-progress,0));

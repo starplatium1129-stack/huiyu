@@ -23,13 +23,13 @@ colors:
 typography:
   display:
     fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
-    fontSize: "2.2rem"
+    fontSize: "2.1333rem"
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "-0.02em"
   heading:
     fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
-    fontSize: "1.5rem"
+    fontSize: "1.6rem"
     fontWeight: 600
     lineHeight: 1.3
   body:
@@ -39,7 +39,12 @@ typography:
     lineHeight: 1.7
   label:
     fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
-    fontSize: "0.875rem"
+    fontSize: "0.8667rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  label-strong:
+    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
+    fontSize: "1rem"
     fontWeight: 600
     lineHeight: 1.5
   mono:
@@ -79,7 +84,7 @@ components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    typography: "{typography.label}"
+    typography: "{typography.label-strong}"
     rounded: "{rounded.md}"
     padding: "8px 16px"
     height: "40px"

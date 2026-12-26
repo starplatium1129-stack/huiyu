@@ -4,12 +4,12 @@
     <div class="nav-inner">
       <!-- 用真 RouterLink:role="link" 的 div 没有 href,没有右键菜单、
            中键新标签页,而 Space 激活链接也不是标准行为 -->
-      <RouterLink to="/" class="nav-brand" data-fluid-glass="regular" data-liquid-only v-glass-optics="!compactLayout">
+      <RouterLink to="/" class="nav-brand">
         <BrandLogo class="nav-logo" />
       </RouterLink>
 
-      <div id="primary-navigation" ref="linksEl" class="nav-links" data-fluid-glass="regular" data-liquid-only v-glass-optics="!compactLayout" :class="{ open: menuOpen, 'show-secondary': menuOpen && moreOpen }" @keydown="onNavigationKey">
-        <AnimatedSelection v-if="!pixelRail" target=":scope > a.active" :variant="effectiveGlassMode === 'liquid' && !compactLayout ? 'pill' : 'underline'" stretch />
+      <div id="primary-navigation" ref="linksEl" class="nav-links" :class="{ open: menuOpen, 'show-secondary': menuOpen && moreOpen }" @keydown="onNavigationKey">
+        <AnimatedSelection v-if="!pixelRail" target=":scope > a.active" variant="underline" stretch />
         <!-- 主导航。aria-current 让读屏也能知道当前页,不只靠 class 上色 -->
         <RouterLink
           v-for="item in primaryNav"
@@ -39,7 +39,7 @@
       </div>
 
       <!-- 高频工具在紧凑窗口中也保持可达。 -->
-      <div class="nav-utilities" data-fluid-glass="regular" data-liquid-only v-glass-optics="!compactLayout" role="group" :aria-label="t('tools')">
+      <div class="nav-utilities" role="group" :aria-label="t('tools')">
         <button
           type="button"
           class="nav-search tw:cursor-pointer" data-spring-button
@@ -462,7 +462,7 @@ onUnmounted(deactivateNavigation)
   transition: transform var(--motion-press) var(--ease-out);
 }
 .nav-utilities :deep(.sound-toggle) { width: 40px; @apply tw:p-0; }
-.nav-utilities .nav-search { padding:0 var(--s-3); border-radius:var(--r-pill); border-color:var(--border-soft); background:var(--bg-surface); font:500 var(--fs-label-sm)/var(--lh-label) var(--font-sans); }
+.nav-utilities .nav-search { padding:0 var(--s-3); border-radius:var(--r-md); border-color:transparent; background:transparent; font:var(--fw-regular) var(--fs-label-sm)/var(--lh-label) var(--font-sans); }
 .nav-search-content { display:inline-flex; align-items:center; gap:var(--s-2); min-width:0; }
 .nav-search kbd { display:none; padding:2px var(--s-1); border:1px solid var(--border-soft); border-radius:var(--r-xs); background:var(--bg-elevated); color:var(--text-secondary); font:400 var(--fs-label-xs)/1.2 var(--font-mono); white-space:nowrap; }
 @media (min-width:1600px) {
@@ -472,14 +472,14 @@ onUnmounted(deactivateNavigation)
 .nav-utilities :deep(.archive-icon) { width: 1.15rem; height: 1.15rem; }
 .nav-utilities :deep(.task-center-button) {
   padding: 0 var(--s-3);
-  border-color: var(--border-soft);
-  background: var(--bg-surface);
+  border-color: transparent;
+  background: transparent;
   @apply tw:text-secondary tw:text-label-sm;
 }
 .nav-utilities :deep(button:hover:where(:not(.app-theme-toggle))),
 .nav-utilities :deep(.sound-toggle.active) {
-  background: transparent;
-  border-color: var(--border-soft);
+  background: var(--bg-elevated);
+  border-color: transparent;
   @apply tw:text-primary;
 }
 .nav-utilities :deep(button:focus-visible) { outline: none; box-shadow: var(--focus-shadow); transition: none; }
