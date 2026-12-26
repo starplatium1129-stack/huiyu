@@ -5,6 +5,9 @@ const REQUIRED_INDEXES: &[&str] = &[
     "catalog_history_kind",
     "catalog_character_order",
     "catalog_updated",
+    "catalog_title",
+    "catalog_category",
+    "catalog_rating",
     "catalog_character_profile_id",
     "catalog_outfit_default",
     "catalog_character_popular",
@@ -20,12 +23,22 @@ pub(super) fn fts_ready(connection: &Connection) -> Result<bool> {
 
 pub(super) fn btree_ready(connection: &Connection) -> Result<bool> {
     Ok(connection.prepare_cached(
-        "SELECT (SELECT count(*) FROM sqlite_schema WHERE type='index' AND name IN ('catalog_history_kind','catalog_character_order','catalog_updated','catalog_character_profile_id','catalog_outfit_default','catalog_character_popular','catalog_outfit_ref'))=7",
+        "SELECT (SELECT count(*) FROM sqlite_schema WHERE type='index' AND name IN ('catalog_history_kind','catalog_character_order','catalog_updated','catalog_title','catalog_category','catalog_rating','catalog_character_profile_id','catalog_outfit_default','catalog_character_popular','catalog_outfit_ref'))=10",
     )?.query_row([], |row| row.get(0))?)
 }
 
 pub(super) fn ready(connection: &Connection) -> Result<bool> {
     Ok(fts_ready(connection)? && btree_ready(connection)?)
+}
+
+fn refresh_stat1_if_present(connection: &Connection) -> Result<()> {
+    let has_stat1: bool = connection
+        .prepare_cached("SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='sqlite_stat1')")?
+        .query_row([], |row| row.get(0))?;
+    if has_stat1 {
+        connection.execute_batch("ANALYZE;")?;
+    }
+    Ok(())
 }
 
 /// Additive derived indexes. Triggers also cover writes by older runtime binaries.
@@ -41,7 +54,8 @@ pub(super) fn ensure(connection: &Connection) -> Result<()> {
         create_fts_in_transaction(&transaction)?;
     }
     transaction.commit()?;
-    debug_assert_eq!(REQUIRED_INDEXES.len(), 7);
+    refresh_stat1_if_present(connection)?;
+    debug_assert_eq!(REQUIRED_INDEXES.len(), 10);
     Ok(())
 }
 
@@ -52,7 +66,8 @@ pub(super) fn ensure_btree(connection: &Connection) -> Result<()> {
     let transaction = connection.unchecked_transaction()?;
     create_btree_in_transaction(&transaction)?;
     transaction.commit()?;
-    debug_assert_eq!(REQUIRED_INDEXES.len(), 7);
+    refresh_stat1_if_present(connection)?;
+    debug_assert_eq!(REQUIRED_INDEXES.len(), 10);
     Ok(())
 }
 
@@ -71,6 +86,9 @@ pub(super) fn create_btree_in_transaction(connection: &Connection) -> Result<()>
         "CREATE INDEX IF NOT EXISTS catalog_history_kind ON content_history(kind,sequence DESC);
          CREATE INDEX IF NOT EXISTS catalog_character_order ON content_records(kind,deleted,character_id,sort_order,id);
          CREATE INDEX IF NOT EXISTS catalog_updated ON content_records(kind,deleted,updated_at DESC,sort_order,id);
+         CREATE INDEX IF NOT EXISTS catalog_title ON content_records(kind,deleted,title COLLATE NOCASE,sort_order,id);
+         CREATE INDEX IF NOT EXISTS catalog_category ON content_records(kind,deleted,category,sort_order,id);
+         CREATE INDEX IF NOT EXISTS catalog_rating ON content_records(kind,deleted,rating,sort_order,id);
          CREATE INDEX IF NOT EXISTS catalog_character_profile_id ON content_records(json_extract(payload,'$.profile.id'))
             WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile.id')='text';
          CREATE INDEX IF NOT EXISTS catalog_outfit_default ON content_records(kind,deleted,character_id,json_extract(payload,'$.outfit.default'),sort_order,id)

@@ -402,23 +402,17 @@ impl Catalog {
     pub fn get(&self, kind: &str, id: &str) -> Result<Record> {
         validation::key(kind, id)?;
         self.connection
-            .query_row(
-                &format!(
-                    "SELECT {COLUMNS} FROM content_records WHERE kind=?1 AND id=?2 AND deleted=0"
-                ),
-                params![kind, id],
-                row,
-            )
+            .prepare_cached(&format!(
+                "SELECT {COLUMNS} FROM content_records WHERE kind=?1 AND id=?2 AND deleted=0"
+            ))?
+            .query_row(params![kind, id], row)
             .optional()?
             .ok_or_else(|| ApiError::new(404, "CATALOG_NOT_FOUND", "记录不存在或已下架"))
     }
     pub fn version(&self) -> Result<i64> {
         self.connection
-            .query_row(
-                "SELECT value FROM catalog_meta WHERE key='version'",
-                [],
-                |r| r.get::<_, String>(0),
-            )?
+            .prepare_cached("SELECT value FROM catalog_meta WHERE key='version'")?
+            .query_row([], |r| r.get::<_, String>(0))?
             .parse()
             .map_err(|_| ApiError::new(503, "CATALOG_VERSION", "内容库版本无效"))
     }

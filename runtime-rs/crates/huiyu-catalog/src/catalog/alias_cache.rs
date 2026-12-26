@@ -1,5 +1,7 @@
 use super::*;
+use rayon::prelude::*;
 use std::{
+    borrow::Cow,
     collections::{HashMap, HashSet, VecDeque},
     sync::{Arc, LazyLock, Mutex, OnceLock, PoisonError},
 };
@@ -69,41 +71,97 @@ pub(super) struct AliasIndex {
     folded: HashMap<String, Vec<String>>,
 }
 
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum AliasMaybeStr<'a> {
+    Str(#[serde(borrow)] Cow<'a, str>),
+    Other(serde::de::IgnoredAny),
+}
+
+impl<'a> AliasMaybeStr<'a> {
+    fn as_str(&self) -> Option<&str> {
+        match self {
+            Self::Str(s) => Some(s.as_ref()),
+            Self::Other(_) => None,
+        }
+    }
+}
+
+#[derive(Deserialize)]
+struct AliasPopular<'a> {
+    #[serde(rename = "originalName", borrow)]
+    original_name: Option<AliasMaybeStr<'a>>,
+    #[serde(rename = "displayName", borrow)]
+    display_name: Option<AliasMaybeStr<'a>>,
+    #[serde(borrow)]
+    aliases: Option<Vec<AliasMaybeStr<'a>>>,
+    #[serde(rename = "characterTokens", borrow)]
+    character_tokens: Option<Vec<AliasMaybeStr<'a>>>,
+}
+
+#[derive(Deserialize)]
+struct AliasRecordPayload<'a> {
+    #[serde(borrow)]
+    popular: Option<AliasPopular<'a>>,
+}
+
+struct ParsedAliases {
+    id: String,
+    exact: Vec<String>,
+    folded: Vec<String>,
+}
+
 impl AliasIndex {
     fn build(catalog: &Catalog) -> Result<Self> {
-        let mut statement = catalog.connection.prepare(
-            "SELECT id,json_extract(payload,'$.popular') FROM content_records
+        let mut statement = catalog.connection.prepare_cached(
+            "SELECT id,payload FROM content_records
              WHERE kind='character' AND deleted=0 AND json_type(payload,'$.popular')='object'
              ORDER BY id",
         )?;
-        let mut rows = statement.query([])?;
+        let raw_rows: Vec<(String, String)> = statement
+            .query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?)))?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        let per_row: Vec<ParsedAliases> = raw_rows
+            .par_iter()
+            .map(|(id, raw)| -> Result<Option<ParsedAliases>> {
+                let parsed: AliasRecordPayload<'_> = serde_json::from_str(raw)?;
+                let Some(popular) = parsed.popular else {
+                    return Ok(None);
+                };
+                let mut exact = HashSet::new();
+                for field in [popular.original_name.as_ref(), popular.display_name.as_ref()]
+                    .into_iter()
+                    .flatten()
+                    .filter_map(AliasMaybeStr::as_str)
+                {
+                    exact.insert(field.trim());
+                }
+                for list in [popular.aliases.as_ref(), popular.character_tokens.as_ref()]
+                    .into_iter()
+                    .flatten()
+                {
+                    for field in list.iter().filter_map(AliasMaybeStr::as_str) {
+                        exact.insert(field.trim());
+                    }
+                }
+                let folded: HashSet<String> = exact.iter().map(|name| name.to_lowercase()).collect();
+                Ok(Some(ParsedAliases {
+                    id: id.clone(),
+                    exact: exact.into_iter().map(str::to_owned).collect(),
+                    folded: folded.into_iter().collect(),
+                }))
+            })
+            .collect::<Result<Vec<_>>>()?
+            .into_iter()
+            .flatten()
+            .collect();
         let mut index = Self::default();
-        while let Some(row) = rows.next()? {
-            let id: String = row.get(0)?;
-            let raw: String = row.get(1)?;
-            let popular: Value = serde_json::from_str(&raw)?;
-            let exact: HashSet<_> = ["originalName", "displayName"]
-                .into_iter()
-                .filter_map(|field| popular[field].as_str())
-                .chain(
-                    ["aliases", "characterTokens"]
-                        .into_iter()
-                        .filter_map(|field| popular[field].as_array())
-                        .flatten()
-                        .filter_map(Value::as_str),
-                )
-                .map(str::trim)
-                .collect();
-            let folded: HashSet<_> = exact.iter().map(|name| name.to_lowercase()).collect();
-            for name in exact {
-                index
-                    .exact
-                    .entry(name.to_owned())
-                    .or_default()
-                    .push(id.clone());
+        for row in per_row {
+            for name in row.exact {
+                index.exact.entry(name).or_default().push(row.id.clone());
             }
-            for name in folded {
-                index.folded.entry(name).or_default().push(id.clone());
+            for name in row.folded {
+                index.folded.entry(name).or_default().push(row.id.clone());
             }
         }
         Ok(index)

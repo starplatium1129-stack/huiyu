@@ -403,7 +403,8 @@ pub(super) fn open(
          CREATE INDEX IF NOT EXISTS tasks_unsettled ON tasks(task_id) WHERE upstream_settled=0;
          CREATE INDEX IF NOT EXISTS tasks_revision ON tasks(principal_id,json_extract(record_json,'$.revision'));
          CREATE INDEX IF NOT EXISTS image_batches_principal_revision ON image_batch_plans(principal,revision);
-         CREATE INDEX IF NOT EXISTS tasks_recovery_scan ON tasks(principal_id) WHERE json_extract(record_json,'$.deliveryState') != 'discarded' AND (upstream_settled=0 OR (json_extract(record_json,'$.status')='succeeded' AND json_extract(record_json,'$.resultState')!='available'));",
+         DROP INDEX IF EXISTS tasks_recovery_scan;
+         CREATE INDEX IF NOT EXISTS tasks_recovery_scan_v2 ON tasks(principal_id) WHERE json_extract(record_json,'$.deliveryState') != 'discarded' AND (upstream_settled=0 OR (json_extract(record_json,'$.status')='succeeded' AND json_extract(record_json,'$.resultState')!='available') OR (json_extract(record_json,'$.status')='cancelled' AND json_extract(record_json,'$.recoveryState')!='normal' AND json_extract(record_json,'$.submissionIntentAt') IS NULL AND json_extract(record_json,'$.cancelRequestedAt') IS NOT NULL));",
     )?;
     super::tasks::initialize(&db)?;
     super::garbage::initialize(&db)?;

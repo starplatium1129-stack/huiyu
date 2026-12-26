@@ -53,8 +53,6 @@ pub(super) fn get_or_build_search(
     Ok(built)
 }
 
-const CHARACTER_MEMBERS: &str = "SELECT CASE WHEN f.facet_kind='characters_unassigned' THEN '__unassigned__' ELSE f.facet_value END AS group_id,f.id_key,f.time FROM artwork_gallery_facets f WHERE f.facet_kind IN ('characters','characters_unassigned')";
-
 pub(in crate::storage) fn read(c: &Context, projection: &Value) -> Result<Value> {
     let counts_only = projection == "counts";
     let include_seeds = projection.is_null();
@@ -86,15 +84,35 @@ pub(in crate::storage) fn read(c: &Context, projection: &Value) -> Result<Value>
     }
     // Home only consumes counts. Skip cover ranking, recipe decoding, albums and seed lists.
     let Some(projects) = projects else {
-        let mut stmt = c.db.prepare_cached(&format!(
-            "SELECT group_id,count(*) FROM ({CHARACTER_MEMBERS}) GROUP BY group_id
-             ORDER BY group_id='__unassigned__',count(*) DESC,group_id"
-        ))?;
-        let characters = stmt
-            .query_map([], |row| {
-                Ok(json!({"id":row.get::<_,String>(0)?,"count":row.get::<_,i64>(1)?}))
-            })?
-            .collect::<rusqlite::Result<Vec<_>>>()?;
+        // Stream GROUP BY directly from clustered PK `(facet_kind, facet_value, ...)`
+        // with zero temporary B-trees, then sort the compact character list in Rust.
+        let mut char_rows: Vec<(String, i64)> = {
+            let mut stmt = c.db.prepare_cached(
+                "SELECT facet_value,count(*) FROM artwork_gallery_facets
+                 WHERE facet_kind='characters' GROUP BY facet_value",
+            )?;
+            stmt.query_map([], |row| Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?)))?
+                .collect::<rusqlite::Result<Vec<_>>>()?
+        };
+        let unassigned: i64 = c
+            .db
+            .prepare_cached(
+                "SELECT count(*) FROM artwork_gallery_facets WHERE facet_kind='characters_unassigned'",
+            )?
+            .query_row([], |row| row.get(0))?;
+        if unassigned > 0 {
+            char_rows.push(("__unassigned__".into(), unassigned));
+        }
+        char_rows.sort_by(|a, b| {
+            (a.0 == "__unassigned__")
+                .cmp(&(b.0 == "__unassigned__"))
+                .then_with(|| b.1.cmp(&a.1))
+                .then_with(|| a.0.cmp(&b.0))
+        });
+        let characters: Vec<Value> = char_rows
+            .into_iter()
+            .map(|(id, count)| json!({"id": id, "count": count}))
+            .collect();
         let counts = json!({"total":count(c, &Filter::default())?,"characters":characters});
         let mut guard = lock();
         let cache = guard.get_or_insert_with(|| CatalogCache {
@@ -141,17 +159,16 @@ fn load_cover_records(c: &Context, keys: &HashSet<String>) -> Result<HashMap<Str
     }
     let key_list: Vec<&str> = keys.iter().map(String::as_str).collect();
     let keys_json = serde_json::to_string(&key_list)?;
-    let mut lookup = c.db.prepare_cached(&format!(
-        "SELECT id_json,{},revision,deleted_at,id_key FROM artworks
+    let mut lookup = c.db.prepare_cached(
+        "SELECT id_json,body,revision,deleted_at,id_key FROM artworks
          WHERE id_key IN (SELECT value FROM json_each(?1))",
-        records::GALLERY_BODY
-    ))?;
+    )?;
     let mut rows = lookup.query([keys_json])?;
     let mut covers = HashMap::with_capacity(keys.len());
     while let Some(row) = rows.next()? {
         c.check_cancel()?;
         let key: String = row.get(4)?;
-        covers.insert(key, records::decode_artwork(row)?);
+        covers.insert(key, records::decode_gallery_artwork(row)?);
     }
     Ok(covers)
 }
@@ -167,13 +184,25 @@ fn directory(c: &Context, revision: i64, projects: &str, include_seeds: bool) ->
     let mut tag_rows: Vec<(String, i64)> = Vec::new();
     let mut char_rows: Vec<(String, String, i64)> = Vec::new(); // (facet_kind, group_id, count)
     {
-        let mut stmt = c.db.prepare_cached(
+        // When `include_seeds` is false, enumerate the 9 non-seed facet kinds so
+        // SQLite seeks their clustered PK ranges directly and skips the entire
+        // high-cardinality `generation.seed` B-tree range.
+        let sql = if include_seeds {
             "SELECT facet_kind,facet_value,count(*)
              FROM artwork_gallery_facets
-             WHERE (?1=1 OR facet_kind<>'generation.seed')
-             GROUP BY facet_kind,facet_value",
-        )?;
-        let mut rows = stmt.query([i64::from(include_seeds)])?;
+             GROUP BY facet_kind,facet_value"
+        } else {
+            "SELECT facet_kind,facet_value,count(*)
+             FROM artwork_gallery_facets
+             WHERE facet_kind IN (
+                 'characters','characters_unassigned','tags','generation_missing',
+                 'generation.engine','generation.model','generation.outfit',
+                 'generation.size','generation.reviewState'
+             )
+             GROUP BY facet_kind,facet_value"
+        };
+        let mut stmt = c.db.prepare_cached(sql)?;
+        let mut rows = stmt.query([])?;
         while let Some(row) = rows.next()? {
             c.check_cancel()?;
             let kind = text_column(row, 0)?;

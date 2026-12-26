@@ -3,9 +3,52 @@ use canonical::{entity_key, stringify};
 use rusqlite::{OptionalExtension, Row, params};
 use std::collections::{BTreeSet, HashSet};
 pub(super) const RETENTION: i64 = 30 * 24 * 60 * 60 * 1000;
-// Search/filter fields stay in the summary; large embedded media and recipes
-// are fetched by identity only when the viewer needs the complete record.
-pub(super) const GALLERY_BODY: &str = "json_set(json_remove(body,'$.image_data','$.negative','$.negativePrompt','$.negative_prompt','$.generationSnapshot','$.snapshot'),'$._gallerySummary',json('true'))";
+struct GalleryBodyVisitor;
+impl<'de> serde::de::Visitor<'de> for GalleryBodyVisitor {
+    type Value = Value;
+
+    fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("a JSON object")
+    }
+
+    fn visit_map<A: serde::de::MapAccess<'de>>(
+        self,
+        mut map: A,
+    ) -> std::result::Result<Self::Value, A::Error> {
+        let mut out = serde_json::Map::new();
+        while let Some(key) = map.next_key::<String>()? {
+            if matches!(
+                key.as_str(),
+                "image_data"
+                    | "negative"
+                    | "negativePrompt"
+                    | "negative_prompt"
+                    | "generationSnapshot"
+                    | "snapshot"
+            ) {
+                let _: serde::de::IgnoredAny = map.next_value()?;
+                continue;
+            }
+            let val: Value = map.next_value()?;
+            out.insert(key, val);
+        }
+        out.insert("_gallerySummary".to_owned(), Value::Bool(true));
+        Ok(Value::Object(out))
+    }
+}
+
+fn decode_gallery_body(row: &Row<'_>, column: usize) -> rusqlite::Result<Value> {
+    let raw = text_column(row, column)?;
+    let parsed = if raw.trim_start().starts_with('{') {
+        let mut de = serde_json::Deserializer::from_str(raw);
+        serde::Deserializer::deserialize_map(&mut de, GalleryBodyVisitor)
+    } else {
+        serde_json::from_str(raw)
+    };
+    parsed.map_err(|e| {
+        rusqlite::Error::FromSqlConversionFailure(column, rusqlite::types::Type::Text, Box::new(e))
+    })
+}
 
 pub(super) fn json_column(row: &Row<'_>, column: usize) -> rusqlite::Result<Value> {
     serde_json::from_str(text_column(row, column)?).map_err(|e| {
@@ -18,6 +61,14 @@ pub(super) fn decode_artwork(row: &Row<'_>) -> rusqlite::Result<Value> {
     let mut record = json!({"id":null,"body":null,"revision":row.get::<_,i64>(2)?,"deletedAt":row.get::<_,Option<i64>>(3)?});
     record["id"] = json_column(row, 0)?;
     record["body"] = json_column(row, 1)?;
+    Ok(record)
+}
+pub(super) fn decode_gallery_artwork(row: &Row<'_>) -> rusqlite::Result<Value> {
+    // Skip heavy inline media/snapshot fields while streaming directly from
+    // SQLite's borrowed text buffer, avoiding SQLite JSON re-serialization.
+    let mut record = json!({"id":null,"body":null,"revision":row.get::<_,i64>(2)?,"deletedAt":row.get::<_,Option<i64>>(3)?});
+    record["id"] = json_column(row, 0)?;
+    record["body"] = decode_gallery_body(row, 1)?;
     Ok(record)
 }
 fn decode_project(row: &Row<'_>) -> rusqlite::Result<Value> {
@@ -71,14 +122,14 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
                 .filter(|v| !v.is_empty() && v.len() <= 200)
                 .ok_or_else(|| invalid("Artwork lookup must contain 1–200 IDs"))?;
             let keys = ids.iter().map(entity_key).collect::<Result<Vec<_>>>()?;
-            let body = match command.get("projection") {
-                None | Some(Value::Null) => "body",
+            let (body, gallery_projection) = match command.get("projection") {
+                None | Some(Value::Null) => ("body", false),
                 // Keep the stored body ID (including its JSON type) so batch
                 // callers can still reject inconsistent record identities.
                 Some(Value::String(value)) if value == "revision" => {
-                    "json_object('id',body -> '$.id')"
+                    ("json_object('id',body -> '$.id')", false)
                 }
-                Some(Value::String(value)) if value == "gallery" => GALLERY_BODY,
+                Some(Value::String(value)) if value == "gallery" => ("body", true),
                 _ => return Err(invalid("Unknown artwork projection")),
             };
             let sql = format!(
@@ -90,7 +141,12 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
             let mut rows = HashMap::new();
             while let Some(row) = selected.next()? {
                 c.check_cancel()?;
-                rows.insert(row.get::<_, String>(4)?, decode_artwork(row)?);
+                let decoded = if gallery_projection {
+                    decode_gallery_artwork(row)?
+                } else {
+                    decode_artwork(row)?
+                };
+                rows.insert(row.get::<_, String>(4)?, decoded);
             }
             // Move each decoded body into its last requested position; only
             // duplicate IDs need a copy, preserving order and missing rows.
@@ -112,12 +168,13 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
             // Project in SQLite before deserializing large prompt/legacy image
             // bodies. deletedOnly narrows this query without changing the old
             // includeDeleted contract, pagination or revision checks.
-            let body = match command.get("projection") {
-                None | Some(Value::Null) => "body",
-                Some(Value::String(value)) if value == "preference" => {
-                    "json_object('id',json_extract(body,'$.id'),'scene',json_extract(body,'$.scene'),'character',json_extract(body,'$.character'),'favorite',body -> '$.favorite','timestamp',json_extract(body,'$.timestamp'))"
-                }
-                Some(Value::String(value)) if value == "gallery" => GALLERY_BODY,
+            let (body, gallery_projection) = match command.get("projection") {
+                None | Some(Value::Null) => ("body", false),
+                Some(Value::String(value)) if value == "preference" => (
+                    "json_object('id',json_extract(body,'$.id'),'scene',json_extract(body,'$.scene'),'character',json_extract(body,'$.character'),'favorite',body -> '$.favorite','timestamp',json_extract(body,'$.timestamp'))",
+                    false,
+                ),
+                Some(Value::String(value)) if value == "gallery" => ("body", true),
                 _ => return Err(invalid("Unknown artwork projection")),
             };
             let limit = command
@@ -136,7 +193,7 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
                     "AND deleted_at IS NULL"
                 }
             );
-            let mut stmt = c.db.prepare(&sql)?;
+            let mut stmt = c.db.prepare_cached(&sql)?;
             let mut rows =
                 stmt.query(params![command["cursor"].as_str().unwrap_or(""), limit + 1])?;
             let mut items = Vec::new();
@@ -148,7 +205,12 @@ pub(super) fn read(c: &Context, command: &Value) -> Result<Value> {
                     cursor = json!(last);
                     break;
                 }
-                items.push(decode_artwork(row)?);
+                let decoded = if gallery_projection {
+                    decode_gallery_artwork(row)?
+                } else {
+                    decode_artwork(row)?
+                };
+                items.push(decoded);
                 last = row.get(4)?;
             }
             let mut result = json!({"items":null,"nextCursor":cursor,"revision":c.revision()?,"artworkRevision":super::artwork_index::revision(c)?});

@@ -247,7 +247,10 @@ fn count(c: &Context, f: &Filter) -> Result<i64> {
     // indexes and the unique facet memberships in the same transaction.
     // Count the whole gallery or pure facet intersections without table lookups.
     if f.clauses.is_empty() {
-        return Ok(c.db.query_row("SELECT count(*) FROM artwork_gallery_index", [], |r| r.get(0))?);
+        return Ok(c
+            .db
+            .prepare_cached("SELECT count(*) FROM artwork_gallery_index")?
+            .query_row([], |r| r.get(0))?);
     }
     let source = if f.facets > 0 && f.clauses.len() == f.facets {
         let mut s = "artwork_gallery_facets m0".to_owned();
@@ -278,10 +281,10 @@ impl GalleryItem {
 fn items(c: &Context, f: &Filter, limit: i64) -> Result<Vec<GalleryItem>> {
     let order = f.order();
     let sql = format!(
-        "SELECT a.id_json,{},a.revision,a.deleted_at,g.time,g.id_key
+        "SELECT a.id_json,a.body,a.revision,a.deleted_at,g.time,g.id_key
          FROM {} JOIN artworks a USING(id_key) WHERE {}
          ORDER BY {order}.time DESC,{order}.id_key LIMIT {limit}",
-        records::GALLERY_BODY, f.source(), f.sql()
+        f.source(), f.sql()
     );
     let mut stmt = c.db.prepare(&sql)?;
     let mut rows = stmt.query(params_from_iter(&f.values))?;
@@ -289,7 +292,7 @@ fn items(c: &Context, f: &Filter, limit: i64) -> Result<Vec<GalleryItem>> {
     while let Some(row) = rows.next()? {
         c.check_cancel()?;
         items.push(GalleryItem {
-            record: records::decode_artwork(row)?,
+            record: records::decode_gallery_artwork(row)?,
             time: row.get(4)?,
             key: row.get(5)?,
         });
@@ -358,17 +361,16 @@ fn load_ranked_page(c: &Context, selected: Vec<(f64, String)>) -> Result<Vec<Gal
     c.check_cancel()?;
     let keys: Vec<_> = selected.iter().map(|(_, key)| key).collect();
     let keys_json = serde_json::to_string(&keys)?;
-    let mut lookup = c.db.prepare_cached(&format!(
-        "SELECT id_json,{},revision,deleted_at,id_key FROM artworks
+    let mut lookup = c.db.prepare_cached(
+        "SELECT id_json,body,revision,deleted_at,id_key FROM artworks
          WHERE id_key IN (SELECT value FROM json_each(?1))",
-        records::GALLERY_BODY
-    ))?;
+    )?;
     let mut rows = lookup.query([keys_json])?;
     let mut by_key = HashMap::with_capacity(selected.len());
     while let Some(row) = rows.next()? {
         c.check_cancel()?;
         let key: String = row.get(4)?;
-        by_key.insert(key, records::decode_artwork(row)?);
+        by_key.insert(key, records::decode_gallery_artwork(row)?);
     }
     let mut page = Vec::with_capacity(selected.len());
     for (time, key) in selected {

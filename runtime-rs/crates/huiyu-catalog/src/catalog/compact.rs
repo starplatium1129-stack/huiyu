@@ -243,9 +243,11 @@ impl Catalog {
 
         transaction.commit()?;
 
-        // 5. Reclaim all freed pages and refresh SQLite query planner stats.
+        // 5. Reclaim all freed pages and refresh full SQLite planner stats.
+        // Avoid `PRAGMA optimize`, whose implicit analysis_limit truncates
+        // `sqlite_stat1` on large tables and misleads query plans onto non-covering indexes.
         self.connection.execute_batch(
-            "PRAGMA wal_checkpoint(TRUNCATE); VACUUM; PRAGMA optimize;",
+            "PRAGMA wal_checkpoint(TRUNCATE); VACUUM; ANALYZE;",
         )?;
 
         let after_bytes = std::fs::metadata(&self.options.database)

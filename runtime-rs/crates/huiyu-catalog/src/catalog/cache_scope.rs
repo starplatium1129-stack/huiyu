@@ -4,11 +4,10 @@ impl Catalog {
     // All supported edits append history in the same transaction as their payload.
     // The kind/sequence index makes each dependency lookup a bounded index seek.
     pub(super) fn kind_stamp(&self, kind: &str) -> Result<i64> {
-        Ok(self.connection.query_row(
-            "SELECT COALESCE(MAX(sequence),0) FROM content_history WHERE kind=?1",
-            [kind],
-            |row| row.get(0),
-        )?)
+        Ok(self
+            .connection
+            .prepare_cached("SELECT COALESCE(MAX(sequence),0) FROM content_history WHERE kind=?1")?
+            .query_row([kind], |row| row.get(0))?)
     }
 
     pub(super) fn projection_stamp(&self, name: &str) -> Result<Vec<i64>> {
@@ -30,11 +29,11 @@ impl Catalog {
             .map(|kind| self.kind_stamp(kind))
             .collect::<Result<Vec<_>>>()?;
         if name == "tags-dictionary.json" {
+            let mut stmt = self.connection.prepare_cached(
+                "SELECT revision FROM content_records WHERE kind='document' AND id=?1 AND deleted=0",
+            )?;
             for id in ["tags", "tag-dictionary-policy"] {
-                stamps.push(self.connection.query_row(
-                    "SELECT revision FROM content_records WHERE kind='document' AND id=?1 AND deleted=0",
-                    [id], |row| row.get(0),
-                ).optional()?.unwrap_or(0));
+                stamps.push(stmt.query_row([id], |row| row.get(0)).optional()?.unwrap_or(0));
             }
             return Ok(stamps);
         }
@@ -54,10 +53,15 @@ impl Catalog {
         };
         if let Some(id) = document {
             // Document revisions are independent; editing tags cannot expire scenes.
-            stamps.push(self.connection.query_row(
-                "SELECT revision FROM content_records WHERE kind='document' AND id=?1 AND deleted=0",
-                [id], |row| row.get(0),
-            ).optional()?.unwrap_or(0));
+            stamps.push(
+                self.connection
+                    .prepare_cached(
+                        "SELECT revision FROM content_records WHERE kind='document' AND id=?1 AND deleted=0",
+                    )?
+                    .query_row([id], |row| row.get(0))
+                    .optional()?
+                    .unwrap_or(0),
+            );
         }
         Ok(stamps)
     }

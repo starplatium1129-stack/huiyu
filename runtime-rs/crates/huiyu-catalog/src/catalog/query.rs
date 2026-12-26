@@ -116,19 +116,37 @@ fn page_for_total(requested: i64, size: i64, total: i64) -> i64 {
 
 impl Catalog {
     pub fn remote_rating(&self, kind: &str, id: &str) -> Result<String> {
-        Ok(self.connection.query_row(
-            "SELECT rating FROM content_records WHERE kind=?1 AND id=?2 AND deleted=0",
-            [kind, id],
-            |row| row.get(0),
-        )?)
+        Ok(self
+            .connection
+            .prepare_cached(
+                "SELECT rating FROM content_records WHERE kind=?1 AND id=?2 AND deleted=0",
+            )?
+            .query_row([kind, id], |row| row.get(0))?)
     }
     pub fn remote_character_id(&self, character: &str) -> Result<String> {
         if character.is_empty() {
             return Ok(String::new());
         }
-        Ok(self.connection.query_row("SELECT id FROM content_records
-            WHERE kind='character' AND deleted=0 AND (id=?1 COLLATE NOCASE OR title=?1 COLLATE NOCASE)
-            ORDER BY (id=?1) DESC,id LIMIT 1", [character], |row| row.get(0)).optional()?
+        // Fast path: exact primary-key lookup avoids scanning all characters.
+        if let Some(exact) = self
+            .connection
+            .prepare_cached(
+                "SELECT id FROM content_records WHERE kind='character' AND id=?1 AND deleted=0",
+            )?
+            .query_row([character], |row| row.get(0))
+            .optional()?
+        {
+            return Ok(exact);
+        }
+        Ok(self
+            .connection
+            .prepare_cached(
+                "SELECT id FROM content_records
+                 WHERE kind='character' AND deleted=0 AND (id=?1 COLLATE NOCASE OR title=?1 COLLATE NOCASE)
+                 ORDER BY (id=?1) DESC,id LIMIT 1",
+            )?
+            .query_row([character], |row| row.get(0))
+            .optional()?
             .unwrap_or_else(|| character.to_owned()))
     }
 
@@ -170,7 +188,7 @@ impl Catalog {
                 .iter()
                 .filter_map(|item| item["characterId"].as_str())
                 .collect();
-            let mut statement = self.connection.prepare(
+            let mut statement = self.connection.prepare_cached(
                 "SELECT id,title FROM content_records
                 WHERE kind='character' AND deleted=0 AND id IN (SELECT value FROM json_each(?1))",
             )?;
@@ -456,16 +474,45 @@ impl Catalog {
                 .take(size as usize)
                 .cloned()
                 .collect();
-            let mut statement = self.connection.prepare(&format!("SELECT {PAGE_COLUMNS} FROM content_records WHERE {filter} ORDER BY {order} LIMIT ? OFFSET ?"))?;
-            if query.sort == "relevance" && !search.is_empty() {
-                values.extend((0..3).map(|_| search.clone().into()));
+            let row_limit = size - items.len() as i64;
+            let row_offset = (offset - additional.len() as i64).max(0);
+            let branch_limit = row_offset.saturating_add(row_limit);
+            let media_top_k = query.kind == "media"
+                && !(query.sort == "relevance" && !search.is_empty())
+                && row_limit > 0
+                && branch_limit <= 1000
+                && filter.starts_with("kind IN (?,?)");
+            if media_top_k {
+                // Split `kind IN ('scene','blueprint')` into two indexed single-kind
+                // top-K branches so SQLite avoids full-table temp B-tree sorts across
+                // thousands of blueprints and scenes.
+                let rest = &filter["kind IN (?,?)".len()..];
+                let mut branch_values = Vec::with_capacity(values.len() * 2 + 4);
+                branch_values.push(first_kind.to_owned().into());
+                branch_values.extend(values[2..].iter().cloned());
+                branch_values.push(branch_limit.into());
+                branch_values.push(second_kind.to_owned().into());
+                branch_values.extend(values[2..].iter().cloned());
+                branch_values.push(branch_limit.into());
+                branch_values.push(row_limit.into());
+                branch_values.push(row_offset.into());
+                let mut statement = self.connection.prepare(&format!(
+                    "SELECT * FROM (SELECT {PAGE_COLUMNS} FROM content_records WHERE kind=?{rest} ORDER BY {order} LIMIT ?) \
+                     UNION ALL \
+                     SELECT * FROM (SELECT {PAGE_COLUMNS} FROM content_records WHERE kind=?{rest} ORDER BY {order} LIMIT ?) \
+                     ORDER BY {order} LIMIT ? OFFSET ?"
+                ))?;
+                let rows = statement.query_map(rusqlite::params_from_iter(&branch_values), page_item)?;
+                items.extend(rows.collect::<rusqlite::Result<Vec<_>>>()?);
+            } else {
+                let mut statement = self.connection.prepare(&format!("SELECT {PAGE_COLUMNS} FROM content_records WHERE {filter} ORDER BY {order} LIMIT ? OFFSET ?"))?;
+                if query.sort == "relevance" && !search.is_empty() {
+                    values.extend((0..3).map(|_| search.clone().into()));
+                }
+                values.extend([row_limit.into(), row_offset.into()]);
+                let rows = statement.query_map(rusqlite::params_from_iter(&values), page_item)?;
+                items.extend(rows.collect::<rusqlite::Result<Vec<_>>>()?);
             }
-            values.extend([
-                (size - items.len() as i64).into(),
-                (offset - additional.len() as i64).max(0).into(),
-            ]);
-            let rows = statement.query_map(rusqlite::params_from_iter(&values), page_item)?;
-            items.extend(rows.collect::<rusqlite::Result<Vec<_>>>()?);
             (items, total, selected_page)
         };
         let value = Page {
@@ -684,29 +731,43 @@ impl Catalog {
     }
 
     fn facets(&self, first_kind: &str, second_kind: &str) -> Result<facet_cache::Facets> {
-        let mut facets = self.connection.prepare("SELECT character_id,category,rating,count(*) FROM content_records WHERE kind IN (?1,?2) AND deleted=0 GROUP BY character_id,category,rating")?;
         let mut characters = std::collections::BTreeSet::new();
         let mut categories = std::collections::BTreeSet::new();
         let mut ratings = std::collections::BTreeSet::new();
         let mut total = 0;
         let mut counts = facet_cache::Filters::default();
-        let mut rows = facets.query([first_kind, second_kind])?;
-        while let Some(row) = rows.next()? {
-            let character = text_column(row, 0)?;
-            let category = text_column(row, 1)?;
-            let rating = text_column(row, 2)?;
-            let count = row.get::<_, i64>(3)?;
-            total += count;
-            counts.add([character,category,rating],count);
-            if !character.is_empty() && !characters.contains(character) {
-                characters.insert(character.to_owned());
+        let mut accumulate = |mut rows: rusqlite::Rows<'_>| -> Result<()> {
+            while let Some(row) = rows.next()? {
+                let character = text_column(row, 0)?;
+                let category = text_column(row, 1)?;
+                let rating = text_column(row, 2)?;
+                let count = row.get::<_, i64>(3)?;
+                total += count;
+                counts.add([character, category, rating], count);
+                if !character.is_empty() && !characters.contains(character) {
+                    characters.insert(character.to_owned());
+                }
+                if !category.is_empty() && !categories.contains(category) {
+                    categories.insert(category.to_owned());
+                }
+                if !rating.is_empty() && !ratings.contains(rating) {
+                    ratings.insert(rating.to_owned());
+                }
             }
-            if !category.is_empty() && !categories.contains(category) {
-                categories.insert(category.to_owned());
-            }
-            if !rating.is_empty() && !ratings.contains(rating) {
-                ratings.insert(rating.to_owned());
-            }
+            Ok(())
+        };
+        if first_kind == second_kind {
+            // Single equality lets SQLite stream GROUP BY directly from the
+            // covering `catalog_browse` index with zero temporary B-tree.
+            let mut facets = self.connection.prepare_cached(
+                "SELECT character_id,category,rating,count(*) FROM content_records WHERE kind=?1 AND deleted=0 GROUP BY character_id,category,rating",
+            )?;
+            accumulate(facets.query([first_kind])?)?;
+        } else {
+            let mut facets = self.connection.prepare_cached(
+                "SELECT character_id,category,rating,count(*) FROM content_records WHERE kind IN (?1,?2) AND deleted=0 GROUP BY character_id,category,rating",
+            )?;
+            accumulate(facets.query([first_kind, second_kind])?)?;
         }
         let mut value = json!({"characters":null,"categories":null,"ratings":null});
         value["characters"] = characters.into_iter().map(Value::String).collect();
@@ -716,7 +777,7 @@ impl Catalog {
     }
     pub fn history(&self, kind: &str, id: &str) -> Result<Value> {
         validation::key(kind, id)?;
-        let mut statement = self.connection.prepare("SELECT revision,at,batch,deleted FROM content_history WHERE kind=?1 AND id=?2 ORDER BY revision DESC LIMIT 100")?;
+        let mut statement = self.connection.prepare_cached("SELECT revision,at,batch,deleted FROM content_history WHERE kind=?1 AND id=?2 ORDER BY revision DESC LIMIT 100")?;
         let items = statement.query_map(params![kind,id], |r| Ok(json!({"revision":r.get::<_,i64>(0)?,"at":text_column(r,1)?,"batch":text_column(r,2)?,"removed":r.get::<_,bool>(3)?})))?.collect::<rusqlite::Result<Vec<_>>>()?;
         let mut value = json!({"ok":true,"items":null});
         value["items"] = Value::Array(items);

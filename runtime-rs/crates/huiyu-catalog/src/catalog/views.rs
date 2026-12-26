@@ -43,6 +43,89 @@ struct DirectoryPortrait<'a> {
     image: Option<std::borrow::Cow<'a, str>>,
 }
 
+#[derive(Deserialize)]
+struct ArchiveRecordPayload<'a> {
+    #[serde(borrow)]
+    profile: Option<&'a serde_json::value::RawValue>,
+}
+
+struct ArchiveProfileVisitor;
+impl<'de> serde::de::Visitor<'de> for ArchiveProfileVisitor {
+    type Value = Vec<u8>;
+
+    fn expecting(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("a JSON object")
+    }
+
+    fn visit_map<A: serde::de::MapAccess<'de>>(
+        self,
+        mut map: A,
+    ) -> std::result::Result<Self::Value, A::Error> {
+        let mut out = Vec::with_capacity(2048);
+        out.push(b'{');
+        let mut first = true;
+        while let Some(key) = map.next_key::<std::borrow::Cow<'de, str>>()? {
+            let raw: &'de serde_json::value::RawValue = map.next_value()?;
+            if key == "relationshipGraph" {
+                continue;
+            }
+            if !first {
+                out.push(b',');
+            }
+            first = false;
+            serde_json::to_writer(&mut out, &key).map_err(serde::de::Error::custom)?;
+            out.push(b':');
+            out.extend_from_slice(raw.get().as_bytes());
+        }
+        out.push(b'}');
+        Ok(out)
+    }
+}
+
+fn strip_relationship_graph_bytes(raw_profile: &str) -> Result<Option<Vec<u8>>> {
+    if !raw_profile.trim_start().starts_with('{') {
+        return Ok(None);
+    }
+    let mut de = serde_json::Deserializer::from_str(raw_profile);
+    serde::Deserializer::deserialize_map(&mut de, ArchiveProfileVisitor)
+        .map(Some)
+        .map_err(ApiError::from)
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum MaybeStr<'a> {
+    Str(#[serde(borrow)] std::borrow::Cow<'a, str>),
+    Other(serde::de::IgnoredAny),
+}
+
+impl<'a> MaybeStr<'a> {
+    fn as_str(&self) -> Option<&str> {
+        match self {
+            Self::Str(s) => Some(s.as_ref()),
+            Self::Other(_) => None,
+        }
+    }
+}
+
+#[derive(Deserialize)]
+struct LightRelationshipGraph<'a> {
+    #[serde(borrow)]
+    work: Option<MaybeStr<'a>>,
+    #[serde(borrow)]
+    people: Option<Vec<LightRelationshipPerson<'a>>>,
+}
+
+#[derive(Deserialize)]
+struct LightRelationshipPerson<'a> {
+    #[serde(borrow)]
+    id: Option<MaybeStr<'a>>,
+    #[serde(borrow)]
+    name: Option<MaybeStr<'a>>,
+    #[serde(borrow)]
+    aliases: Option<Vec<MaybeStr<'a>>>,
+}
+
 #[derive(Serialize)]
 struct DirectoryOutput<'a> {
     id: Option<&'a serde_json::value::RawValue>,
@@ -94,7 +177,7 @@ fn scene_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Value> {
 }
 impl Catalog {
     pub fn chat_cards(&self, id: Option<&str>) -> Result<Vec<Value>> {
-        let mut query = self.connection.prepare(
+        let mut query = self.connection.prepare_cached(
             "SELECT json_object(
                  'id', card.value->>'$.id', 'catalogId', c.id,
                  'name', card.value->>'$.document.data.name',
@@ -119,19 +202,18 @@ impl Catalog {
         // An unconstrained join can instead rescan the JSON for every character.
         Ok(self
             .connection
-            .query_row(
+            .prepare_cached(
                 "SELECT card.value->'$.document' FROM content_records d
                  CROSS JOIN json_each(d.payload) card
                  CROSS JOIN content_records c ON c.kind='character' AND c.id=card.key AND c.deleted=0
                  WHERE d.kind='document' AND d.id='chat-cards' AND d.deleted=0 AND card.value->>'$.id'=?1",
-                [card_id],
-                |row| row.get(0),
-            )
+            )?
+            .query_row([card_id], |row| row.get(0))
             .optional()?)
     }
 
     fn blueprint_rows(&self, id: &str) -> Result<Vec<Value>> {
-        let mut statement = self.connection.prepare("SELECT payload FROM content_records WHERE kind='blueprint' AND character_id=?1 AND deleted=0 ORDER BY sort_order,id")?;
+        let mut statement = self.connection.prepare_cached("SELECT payload FROM content_records WHERE kind='blueprint' AND character_id=?1 AND deleted=0 ORDER BY sort_order,id")?;
         Ok(statement
             .query_map([id], |row| json_column(row, 0))?
             .collect::<rusqlite::Result<Vec<_>>>()?)
@@ -158,14 +240,20 @@ impl Catalog {
             .exists([id])?)
     }
     pub fn portrait_image(&self, id: &str) -> Result<Option<String>> {
-        Ok(self.connection.query_row(
-            "SELECT payload->>'$.profile.portrait.image' FROM content_records
-             WHERE kind='character' AND id=?1 AND deleted=0 AND json_type(payload,'$.profile.portrait.image')='text'",
-            [id], |row| row.get(0),
-        ).optional()?)
+        Ok(self
+            .connection
+            .prepare_cached(
+                "SELECT payload->>'$.profile.portrait.image' FROM content_records
+                 WHERE kind='character' AND id=?1 AND deleted=0 AND json_type(payload,'$.profile.portrait.image')='text'",
+            )?
+            .query_row([id], |row| row.get(0))
+            .optional()?)
     }
     pub fn next_scene_id(&self) -> Result<String> {
-        let highest: i64=self.connection.query_row("SELECT COALESCE(MAX(CAST(substr(id,3) AS INTEGER)),0) FROM content_records WHERE kind='scene'",[],|r|r.get(0))?;
+        let highest: i64 = self
+            .connection
+            .prepare_cached("SELECT COALESCE(MAX(CAST(substr(id,3) AS INTEGER)),0) FROM content_records WHERE kind='scene'")?
+            .query_row([], |r| r.get(0))?;
         let retired = self.document("retired-scenes")?;
         let retired_max = retired["records"]
             .as_array()
@@ -203,7 +291,7 @@ impl Catalog {
             .get_mut("popular")
             .map(Value::take)
             .unwrap_or_default();
-        let mut statement = self.connection.prepare("SELECT payload FROM content_records WHERE kind='outfit' AND character_id=?1 AND deleted=0 ORDER BY sort_order,id")?;
+        let mut statement = self.connection.prepare_cached("SELECT payload FROM content_records WHERE kind='outfit' AND character_id=?1 AND deleted=0 ORDER BY sort_order,id")?;
         let outfits = statement
             .query_map([id], |row| {
                 let mut data = json_column(row, 0)?;
@@ -292,7 +380,7 @@ impl Catalog {
             }
         }
 
-        let mut stmt = self.connection.prepare(
+        let mut stmt = self.connection.prepare_cached(
             "SELECT id, json_extract(payload, '$.profile.relationshipGraph'),
                     COALESCE(json_extract(payload, '$.profile.source'), ''),
                     COALESCE(json_extract(payload, '$.popular.franchise'), '')
@@ -301,39 +389,51 @@ impl Catalog {
                AND json_type(payload, '$.profile.relationshipGraph') = 'object'
              ORDER BY sort_order, id",
         )?;
-        let rows = stmt
-            .query_map([], |row| {
-                let owner: String = row.get(0)?;
-                let raw: String = row.get(1)?;
-                let row_source: String = row.get(2)?;
-                let row_franchise: String = row.get(3)?;
-                Ok((owner, raw, row_source, row_franchise))
-            })?
-            .collect::<rusqlite::Result<Vec<_>>>()?;
-
-        let mut matched: Option<(String, Value)> = None;
-        let mut work_fallback: Option<(String, Value)> = None;
-        for (owner, raw, row_source, row_franchise) in rows {
-            let Ok(graph) = serde_json::from_str::<Value>(&raw) else {
+        let mut rows = stmt.query([])?;
+        let mut matched: Option<(String, String)> = None;
+        let mut work_fallback: Option<(String, String)> = None;
+        while let Some(row) = rows.next()? {
+            let raw = text_column(row, 1)?;
+            let Ok(graph) = serde_json::from_str::<LightRelationshipGraph<'_>>(raw) else {
                 continue;
             };
-            let graph_work = graph["work"].as_str().unwrap_or("").trim().to_lowercase();
+            let row_source = text_column(row, 2)?;
+            let row_franchise = text_column(row, 3)?;
+            let graph_work = graph
+                .work
+                .as_ref()
+                .and_then(MaybeStr::as_str)
+                .unwrap_or("")
+                .trim()
+                .to_lowercase();
             let same_work = (!source.is_empty()
                 && (row_source.trim().eq_ignore_ascii_case(&source) || graph_work == source))
                 || (!franchise.is_empty()
                     && (row_franchise.trim().eq_ignore_ascii_case(&franchise)
                         || graph_work == franchise));
-            let mentions_person = graph["people"].as_array().is_some_and(|people| {
+            let mentions_person = graph.people.as_ref().is_some_and(|people| {
                 people.iter().any(|person| {
-                    let pid = person["id"].as_str().unwrap_or("").trim().to_lowercase();
-                    let pname = person["name"].as_str().unwrap_or("").trim().to_lowercase();
+                    let pid = person
+                        .id
+                        .as_ref()
+                        .and_then(MaybeStr::as_str)
+                        .unwrap_or("")
+                        .trim()
+                        .to_lowercase();
+                    let pname = person
+                        .name
+                        .as_ref()
+                        .and_then(MaybeStr::as_str)
+                        .unwrap_or("")
+                        .trim()
+                        .to_lowercase();
                     if (!pid.is_empty() && names.contains(&pid))
                         || (!pname.is_empty() && names.contains(&pname))
                     {
                         return true;
                     }
-                    person["aliases"].as_array().is_some_and(|aliases| {
-                        aliases.iter().filter_map(Value::as_str).any(|alias| {
+                    person.aliases.as_ref().is_some_and(|aliases| {
+                        aliases.iter().filter_map(MaybeStr::as_str).any(|alias| {
                             let norm = alias.trim().to_lowercase();
                             !norm.is_empty() && names.contains(&norm)
                         })
@@ -341,17 +441,21 @@ impl Catalog {
                 })
             });
             if mentions_person && same_work {
-                matched = Some((owner, graph));
+                matched = Some((row.get(0)?, raw.to_owned()));
                 break;
             }
             if matched.is_none() && mentions_person {
-                matched = Some((owner, graph));
+                matched = Some((row.get(0)?, raw.to_owned()));
             } else if work_fallback.is_none() && same_work {
-                work_fallback = Some((owner, graph));
+                work_fallback = Some((row.get(0)?, raw.to_owned()));
             }
         }
+        drop(rows);
+        drop(stmt);
         transaction.commit()?;
-        if let Some((owner_id, graph)) = matched.or(work_fallback) {
+        if let Some((owner_id, raw_graph)) = matched.or(work_fallback)
+            && let Ok(graph) = serde_json::from_str::<Value>(&raw_graph)
+        {
             Ok(json!({
                 "ok": true,
                 "version": version,
@@ -425,12 +529,37 @@ impl Catalog {
             return Ok(Some(join_json_array(&mut query, [], b"[", b"]")?));
         }
         if name == "character-archive.json" {
-            let mut query = self.connection.prepare_cached(
-                "SELECT json_remove(payload->'$.profile', '$.relationshipGraph')
-                 FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile')='object'
+            let mut statement = self.connection.prepare_cached(
+                "SELECT payload FROM content_records
+                 WHERE kind='character' AND deleted=0
                  ORDER BY sort_order,id",
             )?;
-            return Ok(Some(join_json_array(&mut query, [], b"[", b"]")?));
+            let raw_payloads: Vec<String> = statement
+                .query_map([], |row| row.get::<_, String>(0))?
+                .collect::<rusqlite::Result<Vec<_>>>()?;
+            let encoded_items: Vec<Option<Vec<u8>>> = raw_payloads
+                .par_iter()
+                .map(|raw| -> Result<Option<Vec<u8>>> {
+                    let parsed: ArchiveRecordPayload<'_> = serde_json::from_str(raw)?;
+                    let Some(profile) = parsed.profile else {
+                        return Ok(None);
+                    };
+                    strip_relationship_graph_bytes(profile.get())
+                })
+                .collect::<Result<Vec<_>>>()?;
+            let total_len: usize = encoded_items.iter().flatten().map(|v| v.len() + 1).sum();
+            let mut out = Vec::with_capacity(total_len + 2);
+            out.push(b'[');
+            let mut first = true;
+            for item in encoded_items.into_iter().flatten() {
+                if !first {
+                    out.push(b',');
+                }
+                first = false;
+                out.extend_from_slice(&item);
+            }
+            out.push(b']');
+            return Ok(Some(out));
         }
         if name == "popular-directory.json" {
             let mut statement = self.connection.prepare_cached(
@@ -501,7 +630,7 @@ impl Catalog {
             let mut outfits = std::collections::HashMap::<String, Vec<String>>::new();
             {
                 let mut statement = self.connection.prepare_cached(
-                    "SELECT payload->>'$.characterId', payload->'$.outfit' FROM content_records
+                    "SELECT COALESCE(NULLIF(character_id,''), payload->>'$.characterId'), payload->'$.outfit' FROM content_records
                      WHERE kind='outfit' AND deleted=0 ORDER BY sort_order,id",
                 )?;
                 let mut rows = statement.query([])?;
@@ -741,7 +870,7 @@ impl Catalog {
         if name == "popular-characters.json" {
             let raw_outfits: Vec<(String, String)> = {
                 let mut statement = self.connection.prepare_cached(
-                    "SELECT payload->>'$.characterId', payload->'$.outfit' FROM content_records
+                    "SELECT COALESCE(NULLIF(character_id,''), payload->>'$.characterId'), payload->'$.outfit' FROM content_records
                      WHERE kind='outfit' AND deleted=0 ORDER BY sort_order,id",
                 )?;
                 statement
