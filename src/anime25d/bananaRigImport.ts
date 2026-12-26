@@ -101,33 +101,45 @@ export async function importBananaRigFolder(files: readonly File[], signal?: Abo
   const bodyLayer = byId.get('body_inner') ?? byId.get('body')
   const body: readonly [number, number] = bodyLayer?.pivot ?? [0.5, bodyLayer ? (bodyLayer.y + bodyLayer.h * 0.62) / height : 0.72]
   const name = typeof value.modelName === 'string' && value.modelName.trim() ? value.modelName.trim().slice(0, 100) : tAnime25d('rigDefaultName')
-  const layers: BananaLayer[] = []
-  const canvas = document.createElement('canvas')
-  const context = canvas.getContext('2d', { willReadFrequently: true })
-  if (!context) throw new Error(tAnime25d('rigImageReadFailed'))
-  try {
-    for (const part of parts.sort((a, b) => a.z - b.z)) {
-      signal?.throwIfAborted()
-      const header = await part.file.slice(0, 24).arrayBuffer()
-      const signature = new Uint8Array(header), view = new DataView(header)
-      if (header.byteLength !== 24 || !PNG.every((byte, i) => signature[i] === byte)
-        || view.getUint32(8) !== 13 || view.getUint32(12) !== 0x49484452
-        || view.getUint32(16) !== part.w || view.getUint32(20) !== part.h)
-        throw new Error(tAnime25d('rigPngSizeMismatch', { id: part.id }))
-      signal?.throwIfAborted()
-      const bitmap = await createImageBitmap(part.file)
-      try {
-        signal?.throwIfAborted()
-        if (bitmap.width !== part.w || bitmap.height !== part.h) throw new Error(tAnime25d('rigDecodeSizeMismatch', { id: part.id }))
-        canvas.width = part.w; canvas.height = part.h
-        context.drawImage(bitmap, 0, 0)
-        const data = context.getImageData(0, 0, part.w, part.h).data
-        const { file: _file, ...layer } = part
-        layers.push({ ...layer, data })
-      } finally { bitmap.close() }
-    }
-  } finally { canvas.width = 0; canvas.height = 0 }
-
+  const sortedParts = parts.sort((a, b) => a.z - b.z)
+  // Validate all 24-byte PNG headers concurrently before decoding full bitmaps.
+  await Promise.all(sortedParts.map(async part => {
+    signal?.throwIfAborted()
+    const header = await part.file.slice(0, 24).arrayBuffer()
+    const signature = new Uint8Array(header), view = new DataView(header)
+    if (header.byteLength !== 24 || !PNG.every((byte, i) => signature[i] === byte)
+      || view.getUint32(8) !== 13 || view.getUint32(12) !== 0x49484452
+      || view.getUint32(16) !== part.w || view.getUint32(20) !== part.h)
+      throw new Error(tAnime25d('rigPngSizeMismatch', { id: part.id }))
+  }))
   signal?.throwIfAborted()
-  return buildBananaRigModel(name, width, height, layers, head, body, signal)
+
+  const layers: BananaLayer[] = new Array(sortedParts.length)
+  const bitmaps: ImageBitmap[] = []
+  try {
+    // Decode ImageBitmaps in bounded parallel batches; blit directly to the atlas with zero getImageData readback.
+    const batchSize = 8
+    for (let start = 0; start < sortedParts.length; start += batchSize) {
+      signal?.throwIfAborted()
+      const batch = sortedParts.slice(start, start + batchSize)
+      const decoded = await Promise.all(batch.map(async part => {
+        const bitmap = await createImageBitmap(part.file)
+        if (bitmap.width !== part.w || bitmap.height !== part.h) {
+          bitmap.close()
+          throw new Error(tAnime25d('rigDecodeSizeMismatch', { id: part.id }))
+        }
+        return { part, bitmap }
+      }))
+      for (let i = 0; i < decoded.length; i++) {
+        const { part, bitmap } = decoded[i]!
+        bitmaps.push(bitmap)
+        const { file: _file, ...layer } = part
+        layers[start + i] = { ...layer, bitmap }
+      }
+    }
+    signal?.throwIfAborted()
+    return await buildBananaRigModel(name, width, height, layers, head, body, signal)
+  } finally {
+    for (const bitmap of bitmaps) bitmap.close()
+  }
 }

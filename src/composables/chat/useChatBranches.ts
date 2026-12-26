@@ -43,13 +43,16 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     const active = current.branches.find(branch => branch.id === current.activeId)
     if (active) active.messages = cloneChatMessages(state.histories[char] || [])
   }
+  function shallowCopyConversation<B extends object, T extends { branches: B[] }>(conv: T): T {
+    return { ...conv, branches: conv.branches.map(branch => ({ ...branch })) }
+  }
   function switchBranch(char: string, id: string): boolean {
     if (!canWrite() || !Object.hasOwn(state.histories, char) || !refresh()) return false
     const current = conversation(char), target = current.branches.find(branch => branch.id === id)
     if (!target) return false
     if (current.activeId === id) return true
     const before = snapshot(char)
-    state.conversations[char] = JSON.parse(JSON.stringify(before.conversation))
+    state.conversations[char] = shallowCopyConversation(before.conversation)
     const next = conversation(char)
     next.activeId = id; next.selectionRevision = Math.max(current.selectionRevision + 1, Date.now())
     state.histories[char] = cloneChatMessages(target.messages)
@@ -61,7 +64,7 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     const history = state.histories[char], index = history.findIndex(message => message.mid === mid || chatMessageKey(message) === mid)
     if (index < 0 || !history[index].content) return null
     const before = snapshot(char), id = `branch-${crypto.randomUUID()}`
-    state.conversations[char] = JSON.parse(JSON.stringify(before.conversation))
+    state.conversations[char] = shallowCopyConversation(before.conversation)
     const current = conversation(char), parentId = current.activeId
     const name = tComposablesChat('storyBranchDefaultName', { index: current.branches.filter(branch => branch.id !== 'main').length + 1 })
     const messages = cloneChatMessages(history.slice(0, index + 1)), forkMessageId = chatMessageKey(history[index])
@@ -99,7 +102,7 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     const index = history.findIndex(message => message.mid === mid || chatMessageKey(message) === mid)
     if (index < 0) return false
     const before = snapshot(char)
-    state.conversations[char] = JSON.parse(JSON.stringify(before.conversation))
+    state.conversations[char] = shallowCopyConversation(before.conversation)
     const target = history[index]
     target.content = trimmed
     const activeVariant = target.variants?.find(variant => variant.mid === target.mid)
@@ -119,7 +122,7 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     const index = history.findIndex(message => message.mid === mid || chatMessageKey(message) === mid)
     if (index < 0) return false
     const before = snapshot(char)
-    state.conversations[char] = JSON.parse(JSON.stringify(before.conversation))
+    state.conversations[char] = shallowCopyConversation(before.conversation)
     history.splice(index, 1)
     syncActiveBranch(char)
     bumpRevision(char)
@@ -136,7 +139,7 @@ export function useChatBranches(state: ChatState, canWrite: () => boolean, refre
     const index = history.findIndex(message => message.mid === mid || chatMessageKey(message) === mid)
     if (index < 0) return false
     const before = snapshot(char)
-    state.conversations[char] = JSON.parse(JSON.stringify(before.conversation))
+    state.conversations[char] = shallowCopyConversation(before.conversation)
     history.splice(index)
     syncActiveBranch(char)
     bumpRevision(char)

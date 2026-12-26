@@ -183,86 +183,166 @@ type Axial = { q: number; r: number }
 const ROOT_THREE = Math.sqrt(3)
 const hexCenter = ({ q, r }: Axial) => ({ x: RADIUS * 1.5 * q, y: RADIUS * ROOT_THREE * (r + q / 2) })
 
+const HEX_OFFSETS: ReadonlyArray<{ x: number; y: number }> = Array.from({ length: 6 }, (_, i) => ({
+  x: RADIUS * Math.cos(i * Math.PI / 3),
+  y: RADIUS * Math.sin(i * Math.PI / 3),
+}))
+const ATLAS_SHAPE_CACHE = new Map<number, AtlasShape>()
+
 function hexField(centers: Array<{ x: number; y: number }>) {
-  const origin = { x: Math.min(...centers.map(p => p.x)) - RADIUS - 6,
-    y: Math.min(...centers.map(p => p.y)) - RADIUS * ROOT_THREE / 2 - 6 }
+  let minX = Infinity, minY = Infinity
+  for (const p of centers) {
+    if (p.x < minX) minX = p.x
+    if (p.y < minY) minY = p.y
+  }
+  const origin = { x: minX - RADIUS - 6, y: minY - RADIUS * ROOT_THREE / 2 - 6 }
   const edges = new Map<string, { path: string; count: number }>()
+  let maxX = -Infinity, maxY = -Infinity
   const cells = centers.map(center => {
     const x = center.x - origin.x, y = center.y - origin.y
-    const vertices = Array.from({ length: 6 }, (_, i) => ({ x: x + RADIUS * Math.cos(i * Math.PI / 3), y: y + RADIUS * Math.sin(i * Math.PI / 3) }))
+    if (x > maxX) maxX = x
+    if (y > maxY) maxY = y
+    const vx = new Float64Array(6), vy = new Float64Array(6)
+    let points = ''
     for (let i = 0; i < 6; i++) {
-      const a = vertices[i], b = vertices[(i + 1) % 6]
-      const key = [a, b].map(v => `${v.x.toFixed(2)},${v.y.toFixed(2)}`).sort().join('|')
+      const px = x + HEX_OFFSETS[i].x, py = y + HEX_OFFSETS[i].y
+      vx[i] = px; vy[i] = py
+      points += i ? ` ${px},${py}` : `${px},${py}`
+    }
+    for (let i = 0; i < 6; i++) {
+      const next = (i + 1) % 6
+      const ax = vx[i], ay = vy[i], bx = vx[next], by = vy[next]
+      const ka = `${ax.toFixed(2)},${ay.toFixed(2)}`, kb = `${bx.toFixed(2)},${by.toFixed(2)}`
+      const key = ka <= kb ? `${ka}|${kb}` : `${kb}|${ka}`
       const edge = edges.get(key)
       if (edge) edge.count++
-      else edges.set(key, { path: `M${a.x},${a.y}L${b.x},${b.y}`, count: 1 })
+      else edges.set(key, { path: `M${ax},${ay}L${bx},${by}`, count: 1 })
     }
-    return { x, y, points: vertices.map(v => `${v.x},${v.y}`).join(' ') }
+    return { x, y, points }
   })
-  const shape: AtlasShape = { cells, outline: [...edges.values()].filter(edge => edge.count === 1).map(edge => edge.path).join(''),
-    width: Math.max(...cells.map(p => p.x)) + RADIUS + 6, height: Math.max(...cells.map(p => p.y)) + RADIUS * ROOT_THREE / 2 + 6 }
+  let outline = ''
+  for (const edge of edges.values()) if (edge.count === 1) outline += edge.path
+  const shape: AtlasShape = {
+    cells,
+    outline,
+    width: maxX + RADIUS + 6,
+    height: maxY + RADIUS * ROOT_THREE / 2 + 6,
+  }
   return { origin, shape }
 }
 
 /** Flat-top hexagons share exact edges; the perimeter excludes internal seams. */
 export function atlasShape(count: number): AtlasShape {
+  const cached = ATLAS_SHAPE_CACHE.get(count)
+  if (cached) return cached
   const axial: Array<[number, number]> = [[0, 0]], seen = new Set(['0,0'])
   const directions = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]]
   for (let index = 0; axial.length < count; index++) {
     const [q, r] = axial[index]
     for (const [dq, dr] of directions) {
-      const next: [number, number] = [q + dq, r + dr], key = next.join(',')
+      const next: [number, number] = [q + dq, r + dr], key = `${next[0]},${next[1]}`
       if (seen.has(key)) continue
       seen.add(key); axial.push(next)
       if (axial.length >= count) break
     }
   }
-  return hexField(axial.map(([q, r]) => hexCenter({ q, r }))).shape
+  const shape = hexField(axial.map(([q, r]) => hexCenter({ q, r }))).shape
+  if (count >= 1 && count <= 128) ATLAS_SHAPE_CACHE.set(count, shape)
+  return shape
 }
 
 /** One continuous Voronoi cell per portrait inside a hexagon-padded envelope. */
 export function atlasPortraitField(centers: Array<{ x: number; y: number }>) {
   type Point = { x: number; y: number }
-  const points = centers.flatMap(center => Array.from({ length: 6 }, (_, i) => ({
-    x: center.x + RADIUS * Math.cos(i * Math.PI / 3), y: center.y + RADIUS * Math.sin(i * Math.PI / 3),
-  }))).sort((a, b) => a.x - b.x || a.y - b.y)
-  const cross = (a: Point, b: Point, c: Point) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)
-  const half = (list: Point[]) => {
-    const hull: Point[] = []
-    for (const point of list) {
-      while (hull.length > 1 && cross(hull[hull.length - 2], hull[hull.length - 1], point) <= 0) hull.pop()
-      hull.push(point)
+  const points: Point[] = new Array(centers.length * 6)
+  let pIdx = 0
+  let minY = Infinity, maxX = -Infinity, maxY = -Infinity
+  for (let c = 0; c < centers.length; c++) {
+    const cx = centers[c].x, cy = centers[c].y
+    for (let i = 0; i < 6; i++) {
+      const px = cx + HEX_OFFSETS[i].x, py = cy + HEX_OFFSETS[i].y
+      if (py < minY) minY = py
+      if (px > maxX) maxX = px
+      if (py > maxY) maxY = py
+      points[pIdx++] = { x: px, y: py }
     }
-    return hull.slice(0, -1)
   }
-  const hull = [...half(points), ...half(points.toReversed())]
-  const origin = { x: points[0].x - 6, y: Math.min(...points.map(point => point.y)) - 6 }
+  points.sort((a, b) => a.x - b.x || a.y - b.y)
+  const cross = (a: Point, b: Point, c: Point) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)
+  const half = (reverse: boolean) => {
+    const hull: Point[] = []
+    if (!reverse) {
+      for (let i = 0; i < points.length; i++) {
+        const point = points[i]
+        while (hull.length > 1 && cross(hull[hull.length - 2], hull[hull.length - 1], point) <= 0) hull.pop()
+        hull.push(point)
+      }
+    } else {
+      for (let i = points.length - 1; i >= 0; i--) {
+        const point = points[i]
+        while (hull.length > 1 && cross(hull[hull.length - 2], hull[hull.length - 1], point) <= 0) hull.pop()
+        hull.push(point)
+      }
+    }
+    hull.pop()
+    return hull
+  }
+  const hull = [...half(false), ...half(true)]
+  const origin = { x: points[0].x - 6, y: minY - 6 }
   const local = (point: Point) => `${point.x - origin.x},${point.y - origin.y}`
   // Subpixel separation gives coincident portraits distinct cells without moving their cards.
   const sites = centers.map((point, index) => ({ x: point.x + Math.cos(index) * 1e-4, y: point.y + Math.sin(index) * 1e-4 }))
   const cells = sites.map((site, index) => {
     let polygon = hull
+    let maxDistSq = 0
+    for (let i = 0; i < polygon.length; i++) {
+      const dx = polygon[i].x - site.x, dy = polygon[i].y - site.y
+      const d2 = dx * dx + dy * dy
+      if (d2 > maxDistSq) maxDistSq = d2
+    }
     for (let other = 0; other < sites.length; other++) {
-      if (other === index) continue
+      if (other === index || polygon.length === 0) continue
       const neighbor = sites[other], nx = neighbor.x - site.x, ny = neighbor.y - site.y
+      const distSq = nx * nx + ny * ny
+      // If neighbor is more than 2x farther than the farthest cell vertex, its bisector cannot clip this cell.
+      if (distSq > 4 * maxDistSq) continue
       const limit = nx * (neighbor.x + site.x) / 2 + ny * (neighbor.y + site.y) / 2
+      let allInside = true
+      for (let i = 0; i < polygon.length; i++) {
+        if (polygon[i].x * nx + polygon[i].y * ny > limit) { allInside = false; break }
+      }
+      if (allInside) continue
       const clipped: Point[] = []
+      let nextMaxDistSq = 0
       for (let i = 0; i < polygon.length; i++) {
         const a = polygon[i], b = polygon[(i + 1) % polygon.length]
         const da = a.x * nx + a.y * ny - limit, db = b.x * nx + b.y * ny - limit
-        if (da <= 0) clipped.push(a)
+        if (da <= 0) {
+          clipped.push(a)
+          const dx = a.x - site.x, dy = a.y - site.y
+          const d2 = dx * dx + dy * dy
+          if (d2 > nextMaxDistSq) nextMaxDistSq = d2
+        }
         if ((da <= 0) !== (db <= 0)) {
           const ratio = da / (da - db)
-          clipped.push({ x: a.x + (b.x - a.x) * ratio, y: a.y + (b.y - a.y) * ratio })
+          const px = a.x + (b.x - a.x) * ratio, py = a.y + (b.y - a.y) * ratio
+          clipped.push({ x: px, y: py })
+          const dx = px - site.x, dy = py - site.y
+          const d2 = dx * dx + dy * dy
+          if (d2 > nextMaxDistSq) nextMaxDistSq = d2
         }
       }
       polygon = clipped
+      maxDistSq = nextMaxDistSq
     }
     return { x: centers[index].x - origin.x, y: centers[index].y - origin.y, points: polygon.map(local).join(' ') }
   })
-  const shape: AtlasShape = { cells, outline: `M${hull.map(local).join('L')}Z`,
-    width: Math.max(...points.map(point => point.x)) - origin.x + 6,
-    height: Math.max(...points.map(point => point.y)) - origin.y + 6 }
+  const shape: AtlasShape = {
+    cells,
+    outline: `M${hull.map(local).join('L')}Z`,
+    width: maxX - origin.x + 6,
+    height: maxY - origin.y + 6,
+  }
   return { origin, shape }
 }
 
@@ -283,21 +363,86 @@ export function atlasIdentity(label: string) {
 
 /** Compact, irregular packing follows actual links without implying geographic coordinates. */
 export function arrangeTerritories(items: Array<{ id: string; width: number; height: number }>, links: Array<[string, string]>) {
-  const placed = new Map<string, { x: number; y: number; width: number; height: number }>()
-  for (const item of items) {
-    const neighbors = links.flatMap(([a, b]) => a === item.id ? [b] : b === item.id ? [a] : []).flatMap(id => placed.has(id) ? [placed.get(id)!] : [])
-    let best = { x: 0, y: 0 }, bestScore = Infinity
+  type Placed = { x: number; y: number; width: number; height: number; cx: number; cy: number; right: number; bottom: number }
+  const placed = new Map<string, Placed>()
+  const placedList: Placed[] = []
+  const adjacency = new Map<string, string[]>()
+  for (let i = 0; i < links.length; i++) {
+    const [a, b] = links[i]
+    let listA = adjacency.get(a)
+    if (!listA) { listA = []; adjacency.set(a, listA) }
+    listA.push(b)
+    let listB = adjacency.get(b)
+    if (!listB) { listB = []; adjacency.set(b, listB) }
+    listB.push(a)
+  }
+  let maxRight = 0
+  for (let idx = 0; idx < items.length; idx++) {
+    const item = items[idx]
+    const linked = adjacency.get(item.id)
+    const neighbors: Placed[] = []
+    if (linked) {
+      for (let j = 0; j < linked.length; j++) {
+        const hit = placed.get(linked[j])
+        if (hit) neighbors.push(hit)
+      }
+    }
+    const halfW = item.width * 0.5, halfH = item.height * 0.5
+    const spanW = item.width + 38, spanH = item.height + 38
+    const neighborCount = neighbors.length
+    let bestX = 0, bestY = 0, bestScore = Infinity
     for (let i = 0; i < 600; i++) {
-      const angle = i * 2.399963229728653, radius = 68 * Math.sqrt(i)
-      const x = Math.cos(angle) * radius - item.width / 2, y = Math.sin(angle) * radius * .68 - item.height / 2
-      if ([...placed.values()].some(p => x < p.x + p.width + 38 && x + item.width + 38 > p.x && y < p.y + p.height + 38 && y + item.height + 38 > p.y)) continue
-      const distance = (p: { x: number; y: number; width: number; height: number }) => Math.hypot(x + item.width / 2 - p.x - p.width / 2, y + item.height / 2 - p.y - p.height / 2)
-      const score = radius * .4 + (neighbors.length ? neighbors.reduce((sum, p) => sum + distance(p), 0) / neighbors.length : radius)
-      if (score < bestScore) { best = { x, y }; bestScore = score }
+      const radius = 68 * Math.sqrt(i)
+      // Lower bound: score >= radius * 0.4, so no larger spiral radius can beat bestScore.
+      if (radius * 0.4 >= bestScore) break
+      const angle = i * 2.399963229728653
+      const x = Math.cos(angle) * radius - halfW, y = Math.sin(angle) * radius * .68 - halfH
+      const xSpan = x + spanW, ySpan = y + spanH
+      let overlaps = false
+      for (let j = 0; j < placedList.length; j++) {
+        const p = placedList[j]
+        if (x < p.right + 38 && xSpan > p.x && y < p.bottom + 38 && ySpan > p.y) {
+          overlaps = true
+          break
+        }
+      }
+      if (overlaps) continue
+      let score: number
+      if (neighborCount) {
+        const cx = x + halfW, cy = y + halfH
+        let distSum = 0
+        for (let j = 0; j < neighborCount; j++) {
+          distSum += Math.hypot(cx - neighbors[j].cx, cy - neighbors[j].cy)
+        }
+        score = radius * .4 + distSum / neighborCount
+      } else {
+        score = radius * 1.4
+      }
+      if (score < bestScore) {
+        bestX = x; bestY = y; bestScore = score
+        if (!neighborCount) break
+      }
     }
     // The search radius grows with catalog size so every territory keeps its own space.
-    if (!Number.isFinite(bestScore)) best = { x: Math.max(0, ...[...placed.values()].map(p => p.x + p.width)) + 80, y: 0 }
-    placed.set(item.id, { ...best, width: item.width, height: item.height })
+    if (!Number.isFinite(bestScore)) {
+      bestX = maxRight + 80
+      bestY = 0
+    }
+    const entry: Placed = {
+      x: bestX,
+      y: bestY,
+      width: item.width,
+      height: item.height,
+      cx: bestX + halfW,
+      cy: bestY + halfH,
+      right: bestX + item.width,
+      bottom: bestY + item.height,
+    }
+    if (entry.right > maxRight) maxRight = entry.right
+    placed.set(item.id, entry)
+    placedList.push(entry)
   }
-  return placed
+  const result = new Map<string, { x: number; y: number; width: number; height: number }>()
+  for (const [id, p] of placed) result.set(id, { x: p.x, y: p.y, width: p.width, height: p.height })
+  return result
 }

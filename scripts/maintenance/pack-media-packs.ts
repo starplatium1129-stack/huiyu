@@ -5,6 +5,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { once } from 'node:events';
+import { crc32 as nativeCrc32 } from 'node:zlib';
 
 const RELEASE_REPOSITORY = 'starplatium1129-stack/huiyu';
 const DEFAULT_ASSETS_TAG = 'huiyu-assets';
@@ -62,23 +63,7 @@ interface PackRecord {
   patches?: PackPatchRecord[];
 }
 
-const CRC_TABLE = (() => {
-  const table = new Uint32Array(256);
-  for (let i = 0; i < 256; i++) {
-    let c = i;
-    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-    table[i] = c >>> 0;
-  }
-  return table;
-})();
-
-function crc32Update(crc: number, chunk: Buffer): number {
-  let c = crc >>> 0;
-  for (let i = 0; i < chunk.length; i++) {
-    c = CRC_TABLE[(c ^ chunk[i]) & 0xff] ^ (c >>> 8);
-  }
-  return c >>> 0;
-}
+const IN_MEMORY_READ_LIMIT = 16 * 1024 * 1024;
 
 function writeU64LE(buf: Buffer, offset: number, value: bigint) {
   buf.writeBigUInt64LE(value, offset);
@@ -112,16 +97,23 @@ async function writeStoreZip(entries: PackEntry[], destination: string): Promise
       const stat = fs.lstatSync(entry.source);
       if (!stat.isFile() || stat.isSymbolicLink()) throw new Error(`拒绝打包非常规文件: ${entry.source}`);
       const size = BigInt(stat.size);
-      // Pre-compute CRC32 by streaming once, then write local header + raw bytes without data descriptor.
-      let crc = 0xffffffff;
-      let checkedBytes = 0n;
-      for await (const chunk of fs.createReadStream(entry.source, { highWaterMark: 1024 * 1024 })) {
-        const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
-        crc = crc32Update(crc, buf);
-        checkedBytes += BigInt(buf.length);
+      // Single-pass read for <=16 MiB images using hardware-accelerated zlib.crc32; stream large files.
+      let singlePassPayload: Buffer | null = null;
+      let crc = 0;
+      if (stat.size <= IN_MEMORY_READ_LIMIT) {
+        const buf = await fs.promises.readFile(entry.source);
+        if (BigInt(buf.length) !== size) throw new Error(`文件打包期间发生变化: ${entry.source}`);
+        crc = nativeCrc32(buf) >>> 0;
+        singlePassPayload = buf;
+      } else {
+        let checkedBytes = 0n;
+        for await (const chunk of fs.createReadStream(entry.source, { highWaterMark: 1024 * 1024 })) {
+          const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+          crc = nativeCrc32(buf, crc) >>> 0;
+          checkedBytes += BigInt(buf.length);
+        }
+        if (checkedBytes !== size) throw new Error(`文件打包期间发生变化: ${entry.source}`);
       }
-      if (checkedBytes !== size) throw new Error(`文件打包期间发生变化: ${entry.source}`);
-      crc = (crc ^ 0xffffffff) >>> 0;
 
       const localOffset = offset;
       const needsZip64Local = size >= 0xffffffffn;
@@ -148,8 +140,12 @@ async function writeStoreZip(entries: PackEntry[], destination: string): Promise
       await write(localHeader);
       await write(nameBuf);
       if (extra.length) await write(extra);
-      for await (const chunk of fs.createReadStream(entry.source, { highWaterMark: 1024 * 1024 })) {
-        await write(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      if (singlePassPayload) {
+        await write(singlePassPayload);
+      } else {
+        for await (const chunk of fs.createReadStream(entry.source, { highWaterMark: 1024 * 1024 })) {
+          await write(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        }
       }
       centralRecords.push({ nameBuf, crc, size, localOffset });
     }

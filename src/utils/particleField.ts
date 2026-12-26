@@ -175,12 +175,23 @@ uniform float dpr;
 out vec4 color;
 void main() {
   if (size < 0.) discard;
+  float invSeg = 1. / max(dot(segment, segment), .000001);
+  // Fast exact interior/exterior early-out: max subpixel offset is 0.375*sqrt(2)/dpr (~0.531/dpr)
+  // and ramp half-width is 0.125/dpr, so beyond +-0.7/dpr all 16 subpixel samples agree.
+  float t0 = clamp(dot(local, segment) * invSeg, 0., 1.);
+  float d0 = length(local - segment * t0);
+  float band = .7 / dpr;
+  if (d0 >= size + band) discard;
+  if (d0 <= size - band) {
+    color = vec4(1.);
+    return;
+  }
   // Pixel-area coverage matters for the tiny dots at DPR 1. A center-distance
   // ramp over-brightens their curved edges; integrate sixteen subpixel samples.
   float coverage = 0.;
   for (int y=0; y<4; y++) for (int x=0; x<4; x++) {
     vec2 p = local + (vec2(float(x),float(y))*.25-.375)/dpr;
-    float t = clamp(dot(p,segment)/max(dot(segment,segment),.000001),0.,1.);
+    float t = clamp(dot(p,segment)*invSeg,0.,1.);
     coverage += clamp(.5-(length(p-segment*t)-size)*dpr*4.,0.,1.)/16.;
   }
   color = vec4(coverage);
@@ -198,12 +209,28 @@ void main() {
 const compositeFragment = `#version 300 es
 precision highp float;
 uniform sampler2D mask;
-uniform vec4 paint;
+uniform vec4 paints[4];
+uniform int count;
 in vec2 uv;
 out vec4 color;
 void main() {
-  float alpha = texture(mask,vec2(uv.x,1.-uv.y)).r * paint.a;
-  color = vec4(paint.rgb*alpha,alpha);
+  vec4 m = texture(mask, vec2(uv.x, 1. - uv.y));
+  vec4 acc = vec4(0.);
+  float a0 = m.r * paints[0].a;
+  acc = vec4(paints[0].rgb * a0, a0);
+  if (count > 1) {
+    float a1 = m.g * paints[1].a;
+    acc = vec4(paints[1].rgb * a1, a1) + acc * (1. - a1);
+  }
+  if (count > 2) {
+    float a2 = m.b * paints[2].a;
+    acc = vec4(paints[2].rgb * a2, a2) + acc * (1. - a2);
+  }
+  if (count > 3) {
+    float a3 = m.a * paints[3].a;
+    acc = vec4(paints[3].rgb * a3, a3) + acc * (1. - a3);
+  }
+  color = acc;
 }`
 
 function program(gl: WebGL2RenderingContext, vert: string, frag: string) {
@@ -248,7 +275,9 @@ export function createParticleGpuRenderer(canvas = document.createElement('canva
   const vao = gl.createVertexArray()!, compositeVao = gl.createVertexArray()!
   const uniform = (p: WebGLProgram, name: string) => gl.getUniformLocation(p, name)
   const maskResolution = uniform(maskProgram, 'resolution'), maskDpr = uniform(maskProgram, 'dpr'), kind = uniform(maskProgram, 'kind')
-  const compositeResolution = uniform(compositeProgram, 'resolution'), boundsUniform = uniform(compositeProgram, 'bounds'), paintUniform = uniform(compositeProgram, 'paint')
+  const compositeResolution = uniform(compositeProgram, 'resolution'), boundsUniform = uniform(compositeProgram, 'bounds')
+  const paintsUniform = uniform(compositeProgram, 'paints[0]'), countUniform = uniform(compositeProgram, 'count')
+  const batchPaints = new Float32Array(16)
   gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
   gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1)
   gl.vertexAttribDivisor(0, 1); gl.vertexAttribDivisor(1, 1)
@@ -290,7 +319,7 @@ export function createParticleGpuRenderer(canvas = document.createElement('canva
       if (textureWidth !== w || textureHeight !== h) {
         canvas.width = w; canvas.height = h; textureWidth = w; textureHeight = h
         gl.bindTexture(gl.TEXTURE_2D, texture)
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, w, h, 0, gl.RED, gl.UNSIGNED_BYTE, null)
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
         gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
         if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { lost = true; return false }
       }
@@ -322,30 +351,66 @@ export function createParticleGpuRenderer(canvas = document.createElement('canva
       gl.useProgram(maskProgram)
       gl.uniform2f(maskResolution, w / dpr, h / dpr); gl.uniform1f(maskDpr, dpr)
       gl.useProgram(compositeProgram); gl.uniform2f(compositeResolution, w / dpr, h / dpr)
-      const drawGroup = (group: number, pass: number, color: number[], alpha: number) => {
-        const b = pass >= 2 ? tails[group] : heads[group]
-        const x = Math.max(0, Math.floor(b[0] * dpr)), y = Math.max(0, Math.floor(b[1] * dpr))
-        const right = Math.min(w, Math.ceil(b[2] * dpr)), bottom = Math.min(h, Math.ceil(b[3] * dpr))
-        if (right <= x || bottom <= y || !groups[group].length) return
-        gl.scissor(x, h - bottom, right - x, bottom - y)
-        gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer); gl.clear(gl.COLOR_BUFFER_BIT)
+      // Pack up to 4 palette masks into RGBA8 channels per FBO clear/composite round-trip (4x fewer FBO switches).
+      const batchGroups = new Int32Array(4)
+      const batchX = new Int32Array(4), batchY = new Int32Array(4), batchR = new Int32Array(4), batchB = new Int32Array(4)
+      const flushBatch = (pass: number, n: number) => {
+        if (!n) return
+        let ux = w, uy = h, ur = 0, ub = 0
+        for (let k = 0; k < n; k++) {
+          if (batchX[k]! < ux) ux = batchX[k]!
+          if (batchY[k]! < uy) uy = batchY[k]!
+          if (batchR[k]! > ur) ur = batchR[k]!
+          if (batchB[k]! > ub) ub = batchB[k]!
+        }
+        gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
+        gl.colorMask(true, true, true, true)
+        gl.scissor(ux, h - ub, ur - ux, ub - uy)
+        gl.clear(gl.COLOR_BUFFER_BIT)
         gl.useProgram(maskProgram); gl.bindVertexArray(vao)
         gl.uniform1i(kind, pass)
-        gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 20, starts[group] * 20)
-        gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, starts[group] * 20 + 16)
         gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE)
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, groups[group].length)
+        for (let k = 0; k < n; k++) {
+          const g = batchGroups[k]!
+          gl.colorMask(k === 0, k === 1, k === 2, k === 3)
+          gl.scissor(batchX[k]!, h - batchB[k]!, batchR[k]! - batchX[k]!, batchB[k]! - batchY[k]!)
+          gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 20, starts[g]! * 20)
+          gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, starts[g]! * 20 + 16)
+          gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, groups[g]!.length)
+        }
+        gl.colorMask(true, true, true, true)
+        gl.scissor(ux, h - ub, ur - ux, ub - uy)
         gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(compositeProgram); gl.bindVertexArray(compositeVao)
-        gl.uniform4f(boundsUniform, x / dpr, y / dpr, right / dpr, bottom / dpr)
-        gl.uniform4f(paintUniform, color[0], color[1], color[2], alpha)
+        gl.uniform4f(boundsUniform, ux / dpr, uy / dpr, ur / dpr, ub / dpr)
+        gl.uniform4fv(paintsUniform, batchPaints)
+        gl.uniform1i(countUniform, n)
         gl.blendEquation(gl.FUNC_ADD)
         gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       }
-      groups.forEach((_, i) => { if (outlines[i]) drawGroup(i, 1, under, LIGHT_PARTICLE_EDGE_ALPHA) })
-      if (!style.darkTheme) groups.forEach((_, i) => drawGroup(i, 2, under, LIGHT_PARTICLE_TAIL_ALPHA))
-      groups.forEach((_, i) => drawGroup(i, 3, colors[i], .34))
-      groups.forEach((_, i) => drawGroup(i, 0, colors[i], style.darkTheme ? .96 : 1))
+      const drawPass = (pass: number, alpha: number, filterOutline: boolean, fixedColor?: number[]) => {
+        let n = 0
+        for (let i = 0; i < groups.length; i++) {
+          if (filterOutline && !outlines[i]) continue
+          if (!groups[i]!.length) continue
+          const b = pass >= 2 ? tails[i]! : heads[i]!
+          const x = Math.max(0, Math.floor(b[0] * dpr)), y = Math.max(0, Math.floor(b[1] * dpr))
+          const right = Math.min(w, Math.ceil(b[2] * dpr)), bottom = Math.min(h, Math.ceil(b[3] * dpr))
+          if (right <= x || bottom <= y) continue
+          const color = fixedColor || colors[i]!
+          batchGroups[n] = i
+          batchX[n] = x; batchY[n] = y; batchR[n] = right; batchB[n] = bottom
+          const off = n * 4
+          batchPaints[off] = color[0]!; batchPaints[off + 1] = color[1]!; batchPaints[off + 2] = color[2]!; batchPaints[off + 3] = alpha
+          n++
+          if (n === 4) { flushBatch(pass, 4); n = 0 }
+        }
+        flushBatch(pass, n)
+      }
+      drawPass(1, LIGHT_PARTICLE_EDGE_ALPHA, true, under)
+      if (!style.darkTheme) drawPass(2, LIGHT_PARTICLE_TAIL_ALPHA, false, under)
+      drawPass(3, .34, false)
+      drawPass(0, style.darkTheme ? .96 : 1, false)
       gl.disable(gl.SCISSOR_TEST)
       return true
     },

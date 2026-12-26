@@ -6,6 +6,7 @@ const DB_VERSION = 1
 const STORE_NAME = 'kv'
 
 let dbPromise: Promise<IDBDatabase> | null = null
+let cachedDb: IDBDatabase | null = null
 
 function openDb(): Promise<IDBDatabase> {
   if (dbPromise) return dbPromise
@@ -18,12 +19,14 @@ function openDb(): Promise<IDBDatabase> {
     }
     req.onsuccess = () => {
       const db = req.result
-      db.onversionchange = () => { db.close(); dbPromise = null }
+      cachedDb = db
+      db.onversionchange = () => { db.close(); dbPromise = null; cachedDb = null }
       resolve(db)
     }
     req.onerror = () => reject(req.error ?? new Error(tPlatformCore('kvDbOpenFailed')))
   }).catch(error => {
     dbPromise = null
+    cachedDb = null
     throw error
   })
   return dbPromise
@@ -62,16 +65,33 @@ function clonePlainValue<T>(value: T): T {
 }
 
 async function commitEntries(entries: Array<{ key: string; value: unknown }>, check?: () => void): Promise<void> {
-  const snapshot = clonePlainValue(entries)
-  const db = await openDb()
+  // When the DB is already open, IDB store.put() synchronously structured-clones
+  // each entry before returning — skip the redundant pre-clone unless Vue proxies throw.
+  let db = cachedDb
+  let snapshot = entries
+  if (!db) {
+    snapshot = clonePlainValue(entries)
+    db = await openDb()
+  }
   check?.()
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readwrite')
+    const store = tx.objectStore(STORE_NAME)
     tx.oncomplete = () => resolve()
     tx.onerror = () => reject(tx.error)
     tx.onabort = () => reject(tx.error ?? new Error(tPlatformCore('kvTxAborted')))
     try {
-      for (const entry of snapshot) tx.objectStore(STORE_NAME).put(entry)
+      for (const entry of snapshot) {
+        try {
+          store.put(entry)
+        } catch (putError) {
+          if (snapshot === entries) {
+            store.put(clonePlainValue(entry))
+          } else {
+            throw putError
+          }
+        }
+      }
     } catch (error) { tx.abort(); reject(error) }
   })
 }

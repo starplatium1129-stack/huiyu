@@ -44,15 +44,34 @@ const bodyFont = '22px system-ui, sans-serif'
 
 function wrap(ctx: CanvasRenderingContext2D, source: string, width: number) {
   const lines: string[] = []
-  let line = ''
-  for (const value of source) {
-    if (value === '\n' || ctx.measureText(line + value).width > width) {
-      lines.push(line)
-      line = value === '\n' ? '' : value
-    } else line += value
+  const paragraphs = source.split('\n')
+  for (let p = 0; p < paragraphs.length; p++) {
+    const para = paragraphs[p]!
+    if (!para) {
+      lines.push('')
+      continue
+    }
+    const chars = Array.from(para)
+    let start = 0
+    while (start < chars.length) {
+      const rest = chars.slice(start).join('')
+      if (ctx.measureText(rest).width <= width) {
+        lines.push(rest)
+        break
+      }
+      // Binary search the longest prefix fitting `width` (~O(log L) measureText calls per line instead of O(L)).
+      let lo = 1
+      let hi = chars.length - start
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >>> 1
+        if (ctx.measureText(chars.slice(start, start + mid).join('')).width <= width) lo = mid
+        else hi = mid - 1
+      }
+      lines.push(chars.slice(start, start + lo).join(''))
+      start += lo
+    }
   }
-  if (line || !lines.length) lines.push(line)
-  return lines
+  return lines.length ? lines : ['']
 }
 interface ComicPanel { line: StoryLine; wraps: string[]; imageId?: string; portraitId?: string; height: number }
 function comicPages(chapter: StoryChapter, ctx: CanvasRenderingContext2D): ComicPanel[][] {

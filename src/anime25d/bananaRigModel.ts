@@ -16,7 +16,8 @@ export interface BananaLayer {
   rows: number
   pivot?: Point
   clipBy?: string
-  data: Uint8ClampedArray<ArrayBuffer>
+  data?: Uint8ClampedArray<ArrayBuffer>
+  bitmap?: ImageBitmap
 }
 
 const HEAD = 'banana_head'
@@ -202,19 +203,26 @@ export async function buildBananaRigModel(
   if (layout.pageWidth > MAX_ATLAS || layout.pageHeight > MAX_ATLAS) throw new Error(tAnime25d('bananaAtlasOverflow'))
   const canvas = document.createElement('canvas')
   canvas.width = layout.pageWidth; canvas.height = layout.pageHeight
-  const context = canvas.getContext('2d', { willReadFrequently: true })
+  const context = canvas.getContext('2d')
   if (!context) throw new Error(tAnime25d('bananaAtlasContextFailed'))
   const byId = new Map(layers.map(layer => [layer.id, layer]))
   const partTextureAssignments: AtlasAssignment[] = []
   try {
     for (const placement of layout.placements) {
       const layer = byId.get(placement.id)!
-      context.putImageData(new ImageData(layer.data, layer.w, layer.h), placement.x, placement.y)
+      if (layer.bitmap) {
+        context.drawImage(layer.bitmap, placement.x, placement.y)
+      } else if (layer.data) {
+        context.putImageData(new ImageData(layer.data, layer.w, layer.h), placement.x, placement.y)
+      }
       partTextureAssignments.push({ partId: idFor(layer.id), uv: uvRectFor(placement, { width: canvas.width, height: canvas.height }, 0) })
     }
-    // Keep PNG encoding off the UI thread and release the atlas before base64.
-    const png = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error(tAnime25d('bananaAtlasEncodeFailed'))), 'image/png')
+    // Prefer WebP 0.92 (matching ikiLoader) for 4-10x faster/smaller atlas encoding, falling back to PNG.
+    const encoded = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob(blob => {
+        if (blob) { resolve(blob); return }
+        canvas.toBlob(fallback => fallback ? resolve(fallback) : reject(new Error(tAnime25d('bananaAtlasEncodeFailed'))), 'image/png')
+      }, 'image/webp', 0.92)
     })
     signal?.throwIfAborted()
     canvas.width = 0; canvas.height = 0
@@ -222,13 +230,16 @@ export async function buildBananaRigModel(
       const reader = new FileReader()
       reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error(tAnime25d('bananaAtlasReadFailed')))
       reader.onerror = () => reject(reader.error ?? new Error(tAnime25d('bananaAtlasReadFailed')))
-      reader.readAsDataURL(png)
+      reader.readAsDataURL(encoded)
     })
     signal?.throwIfAborted()
+    // Validate the IKI model schema with a tiny placeholder texture instead of re-parsing a multi-MB base64 JSON string.
+    const probe = new EditorDocument(structuredClone(model))
+    probe.applyAtlas({ textures: [{ source: 'data:image/webp;base64,AA==' }], partTextureAssignments })
+    loadIkiModel(probe.serialize())
     const doc = new EditorDocument(model)
     doc.applyAtlas({ textures: [{ source }], partTextureAssignments })
     const serialized = doc.serialize()
-    loadIkiModel(serialized)
     return {
       serialized, sourceKind: 'banana', layerCount: layers.length,
       warnings: [tAnime25d('bananaRigWarning')],

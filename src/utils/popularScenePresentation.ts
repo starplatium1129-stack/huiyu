@@ -47,13 +47,17 @@ function blueprintAngleShot(cameraText: string): string | null {
   return BLUEPRINT_ANGLE_RE.find(([pattern]) => pattern.test(text))?.[1] ?? null
 }
 
-function matchFirst(text: string, table: Record<string, string>): string | null {
-  const lower = text.toLowerCase()
-  const keys = Object.keys(table).sort((a, b) => b.length - a.length)
-  for (const key of keys) {
-    // Compare normalized camera tags while preventing "closed" from matching "close".
+const CAMERA_SHOT_PATTERNS: ReadonlyArray<readonly [RegExp, string]> = Object.keys(CAMERA_TO_SHOT)
+  .sort((a, b) => b.length - a.length)
+  .map(key => {
     const normalized = key.replace(/[_-]+/g, ' ')
-    if (new RegExp(`(?:^|[^a-z0-9])${normalized}(?=$|[^a-z0-9])`).test(lower)) return table[key]
+    return [new RegExp(`(?:^|[^a-z0-9])${normalized}(?=$|[^a-z0-9])`), CAMERA_TO_SHOT[key]!] as const
+  })
+
+function matchCameraShot(text: string): string | null {
+  const lower = text.toLowerCase()
+  for (let i = 0; i < CAMERA_SHOT_PATTERNS.length; i++) {
+    if (CAMERA_SHOT_PATTERNS[i]![0].test(lower)) return CAMERA_SHOT_PATTERNS[i]![1]
   }
   return null
 }
@@ -62,7 +66,7 @@ export function inferBlueprintDecisions(blueprint: SceneBlueprint | null): Popul
   if (!blueprint) return { shot: null, lighting: null, composition: null, colorMood: null, size: '832x1216' }
   const angleShot = blueprintAngleShot(blueprint.camera)
   const cameraText = String(blueprint.camera || '').toLowerCase().replace(/[_-]+/g, ' ')
-  const shot = angleShot ?? matchFirst(cameraText, CAMERA_TO_SHOT)
+  const shot = angleShot ?? matchCameraShot(cameraText)
     ?? EXTRA_CAMERA_TO_SHOT.find(([pattern]) => pattern.test(cameraText))?.[1]
     ?? null
   return {

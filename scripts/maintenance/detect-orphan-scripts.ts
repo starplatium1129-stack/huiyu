@@ -41,14 +41,28 @@ function isGenerated(file: string): boolean {
   return source !== file && fs.existsSync(source);
 }
 
+const BINARY_EXTS = new Set([
+  '.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico', '.bmp', '.avif',
+  '.woff', '.woff2', '.ttf', '.otf', '.eot',
+  '.mp4', '.webm', '.mp3', '.wav', '.ogg', '.flac',
+  '.zip', '.7z', '.gz', '.br', '.tar', '.xz',
+  '.exe', '.dll', '.pdb', '.lib', '.node', '.wasm', '.moc3', '.sqlite', '.sqlite3', '.db', '.bin', '.onnx', '.safetensors',
+]);
+
 function walk(dir: string, out: string[]) {
   let entries;
   try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+  const names = new Set<string>();
+  for (const ent of entries) if (ent.isFile()) names.add(ent.name);
   for (const ent of entries) {
     if (ent.isDirectory()) {
       if (SKIP_DIRS.has(ent.name)) continue;
       walk(path.join(dir, ent.name), out);
-    } else if (ent.isFile() && !isGenerated(path.join(dir, ent.name))) {
+    } else if (ent.isFile()) {
+      const ext = path.extname(ent.name).toLowerCase();
+      if (BINARY_EXTS.has(ext)) continue;
+      const sourceName = ent.name.replace(/\.d\.ts$/, '.ts').replace(/\.mjs$/, '.mts').replace(/\.cjs$/, '.cts').replace(/\.js$/, '.ts');
+      if (sourceName !== ent.name && names.has(sourceName)) continue;
       out.push(path.join(dir, ent.name));
     }
   }
@@ -76,19 +90,7 @@ function readText(file: string) {
   } catch { return null; }
 }
 
-// 引用判定：basename 需作为独立 token 出现（前后为非路径/标识符字符），
-// 避免前缀误命中（build-scenes.js vs build-scenes-v2.js）。
-function isReferenced(content: string, basename: string) {
-  let idx = 0;
-  while ((idx = content.indexOf(basename, idx)) !== -1) {
-    const before = idx > 0 ? content[idx - 1] : '/';
-    const after = content[idx + basename.length] ?? '/';
-    const isTokenBoundary = (ch: string) => ch === '/' || ch === '"' || ch === "'" || ch === '`' || ch === ' ' || ch === '\t' || ch === '\n' || ch === '\r' || ch === '=' || ch === ',' || ch === ';' || ch === '(' || ch === ')' || ch === '|';
-    if (isTokenBoundary(before) && isTokenBoundary(after)) return true;
-    idx += basename.length;
-  }
-  return false;
-}
+const TOKEN_SPLIT_RE = /[/"'` \t\n\r=,;()|]+/;
 
 function main() {
   const asJson = process.argv.includes('--json');
@@ -97,36 +99,50 @@ function main() {
     .map(ent => ent.name)
     .sort();
 
+  // Build inverted map: target token (basename / runtimeName / stem) -> list of scripts.
+  // Single pass over each corpus file turns O(S * C * L) into O(C * L) with identical token-boundary semantics.
+  const tokenToScripts = new Map<string, string[]>();
+  const selfPaths = new Map<string, string>();
+  const addToken = (token: string, script: string) => {
+    let list = tokenToScripts.get(token);
+    if (!list) { list = []; tokenToScripts.set(token, list); }
+    if (!list.includes(script)) list.push(script);
+  };
+  for (const name of scripts) {
+    selfPaths.set(name, path.join(MAINT, name));
+    const stem = name.replace(/\.(?:[cm]?[jt]s|ps1|py)$/i, '');
+    const runtimeName = name.replace(/\.mts$/, '.mjs').replace(/\.cts$/, '.cjs').replace(/\.ts$/, '.js');
+    addToken(name, name);
+    addToken(runtimeName, name);
+    addToken(stem, name);
+  }
+
   const corpusFiles = collectCorpus();
-  // 预读语料，缓存 {path: content}
-  const corpus: Array<{ path: string; content: string }> = [];
+  const referenced = new Set<string>();
+  let corpusCount = 0;
   for (const f of corpusFiles) {
-    const c = readText(f);
-    if (c != null) corpus.push({ path: f, content: c });
+    const content = readText(f);
+    if (content == null) continue;
+    corpusCount++;
+    if (referenced.size === scripts.length) continue;
+    const tokens = content.split(TOKEN_SPLIT_RE);
+    for (let i = 0; i < tokens.length; i++) {
+      const matched = tokenToScripts.get(tokens[i]!);
+      if (!matched) continue;
+      for (let j = 0; j < matched.length; j++) {
+        const script = matched[j]!;
+        if (!referenced.has(script) && f !== selfPaths.get(script)) {
+          referenced.add(script);
+        }
+      }
+    }
   }
 
   const orphans: Array<{ name: string }> = [];
-  let referencedCount = 0;
   for (const name of scripts) {
-    const self = path.join(MAINT, name);
-    let found = false;
-    // 2026-09-05 审计 P3：Node 的 require 支持 ./desktop-build-lock 这类无扩展名
-    // 导入，仅按完整 basename 匹配会把真实引用误报为孤儿（desktop-build-lock.js、
-    // runtime-generated-files.js 即此类误报）。补一条"无扩展名 stem"token 匹配：
-    // '-' 等连接符不在边界集内，仍不会把 build-scenes 误命中到 build-scenes-v2.js。
-    const stem = name.replace(/\.(?:[cm]?[jt]s|ps1|py)$/i, '');
-    const runtimeName = name.replace(/\.mts$/, '.mjs').replace(/\.cts$/, '.cjs').replace(/\.ts$/, '.js');
-    for (const entry of corpus) {
-      // 跳过自身文件
-      if (entry.path === self) continue;
-      if (isReferenced(entry.content, name) || isReferenced(entry.content, runtimeName) || isReferenced(entry.content, stem)) {
-        found = true;
-        break;
-      }
-    }
-    if (found) referencedCount++;
-    else orphans.push({ name });
+    if (!referenced.has(name)) orphans.push({ name });
   }
+  const referencedCount = referenced.size;
 
   if (asJson) {
     console.log(JSON.stringify({ orphanCount: orphans.length, orphans, referencedCount, total: scripts.length }, null, 2));
@@ -134,7 +150,7 @@ function main() {
     return;
   }
 
-  console.log(`[detect-orphan-scripts] 扫描 ${scripts.length} 个 maintenance 脚本，语料 ${corpus.length} 文件`);
+  console.log(`[detect-orphan-scripts] 扫描 ${scripts.length} 个 maintenance 脚本，语料 ${corpusCount} 文件`);
   console.log(`孤儿候选（零引用）：${orphans.length} 个`);
   if (orphans.length) {
     for (const o of orphans) console.log(`  - ${o.name}`);

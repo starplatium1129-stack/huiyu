@@ -1,4 +1,5 @@
 // Run from the application root: node scripts/maintenance/i18n-audit.mts --help
+import { readFileSync } from 'node:fs'
 import { dirname, resolve, sep } from 'node:path'
 import { completed } from '../lib/i18n/scopes.mts'
 import { auditCatalogs } from '../lib/i18n/catalogs.mts'
@@ -49,8 +50,20 @@ function run(args: string[]): number {
   const hits: Hit[] = []
   const ignoredHits: IgnoredHit[] = []
   const dirs = new Map<string,{ files: number; affectedFiles: number; occurrences: number }>()
+  const HAS_HAN = /\p{Script=Han}/u
   for (const file of files) {
-    const doc = parsed.get(file) || readDoc(file,problem)
+    let doc = parsed.get(file)
+    if (!doc && !changedLines?.has(resolve(file))) {
+      const raw = readFileSync(file, 'utf8')
+      if (!HAS_HAN.test(raw) && !raw.includes('i18n-ignore')) {
+        const dir = dirname(displayPath(file)).split(sep).join('/')
+        const row = dirs.get(dir) || { files: 0, affectedFiles: 0, occurrences: 0 }
+        row.files++
+        dirs.set(dir, row)
+        continue
+      }
+    }
+    if (!doc) doc = readDoc(file, problem)
     const ignores = parseIgnoreDirectives(doc, mode === '--check' ? problem : undefined)
     const allFound = extract(doc,ranges.get(file) || [])
     const found: Hit[] = []
