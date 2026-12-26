@@ -9,10 +9,7 @@ use super::leases::{
 use super::media::open_still_image;
 use super::server::OOM_RE;
 use crate::error::{ApiError, Result};
-use image::{
-    DynamicImage, ImageDecoder, ImageFormat, RgbImage,
-    imageops::{self, FilterType},
-};
+use image::{DynamicImage, ImageDecoder, ImageFormat, RgbImage};
 use regex::Regex;
 use serde_json::{Value, json};
 use std::{
@@ -531,10 +528,7 @@ fn resize_output(
     output: Option<&Path>,
     cancel: &CancellationToken,
 ) -> Result<Option<RgbImage>> {
-    #[cfg(windows)]
     let image = lanczos::resize(image, target, cancel)?;
-    #[cfg(not(windows))]
-    let image = imageops::resize(image, target.0, target.1, FilterType::Lanczos3);
     if cancel.is_cancelled() {
         return Err(abort());
     }
@@ -585,7 +579,7 @@ pub(super) async fn lanczos_png(
     let cancel = cancel.clone();
     tokio::task::spawn_blocking(move || {
         let image = open_still_image(&source)?.into_rgb8();
-        let image = imageops::resize(&image, target.0, target.1, FilterType::Lanczos3);
+        let image = lanczos::resize(&image, target, &cancel)?;
         if cancel.is_cancelled() {
             return Err(abort());
         }

@@ -7,7 +7,7 @@ use axum::body::Bytes;
 use base64::{Engine, engine::general_purpose::STANDARD};
 use huiyu_core::image_resize::{self, Filter, Workers};
 use image::{
-    DynamicImage, ImageDecoder, ImageReader, Rgb, RgbImage,
+    DynamicImage, ImageDecoder, ImageReader, RgbImage,
     codecs::{jpeg::JpegEncoder, webp::WebPEncoder},
     imageops::FilterType,
 };
@@ -431,7 +431,7 @@ fn encode(
     preserve_alpha: bool,
     cancel: &CancellationToken,
 ) -> Result<Option<Vec<u8>>> {
-    let Some(decoded) = decode_reader(std::io::BufReader::new(fs::File::open(path)?))? else {
+    let Some(decoded) = decode_reader(std::io::BufReader::with_capacity(64 * 1024, fs::File::open(path)?))? else {
         return Ok(None);
     };
     let width = decoded.width().min(maximum);
@@ -453,15 +453,25 @@ fn encode(
     }
     let rgb = if resized.color().has_alpha() {
         let rgba = resized.into_rgba8();
-        if preserve_alpha && rgba.pixels().any(|pixel| pixel[3] != u8::MAX) {
+        let raw = rgba.as_raw();
+        let has_transparency = raw.chunks_exact(4).any(|px| px[3] != u8::MAX);
+        if preserve_alpha && has_transparency {
             return webp(&rgba).map(Some);
         }
-        RgbImage::from_fn(width, height, |x, y| {
-            let pixel = rgba.get_pixel(x, y);
-            let alpha = u16::from(pixel[3]);
-            Rgb([pixel[0], pixel[1], pixel[2]]
-                .map(|value| ((u16::from(value) * alpha + 127) / 255) as u8))
-        })
+        let mut out = Vec::with_capacity((width as usize) * (height as usize) * 3);
+        if !has_transparency {
+            for px in raw.chunks_exact(4) {
+                out.extend_from_slice(&px[..3]);
+            }
+        } else {
+            for px in raw.chunks_exact(4) {
+                let alpha = u16::from(px[3]);
+                out.push(((u16::from(px[0]) * alpha + 127) / 255) as u8);
+                out.push(((u16::from(px[1]) * alpha + 127) / 255) as u8);
+                out.push(((u16::from(px[2]) * alpha + 127) / 255) as u8);
+            }
+        }
+        RgbImage::from_raw(width, height, out).expect("premultiplied RGB dimensions match")
     } else {
         resized.into_rgb8()
     };

@@ -10,7 +10,7 @@ use base64::{
 use image::{
     DynamicImage, ImageDecoder, ImageFormat, Rgb, RgbImage,
     codecs::jpeg::JpegEncoder,
-    imageops::{self, FilterType},
+    imageops,
 };
 use std::{
     fs::File,
@@ -140,359 +140,9 @@ pub(super) fn encode_fast_mask(mask: &image::GrayImage) -> Result<String> {
     encode_png_pixels(mask.as_raw(), mask.width(), mask.height(), png::ColorType::Grayscale)
 }
 
-const ADLER_BASE: u32 = 65521;
-const PARALLEL_PNG_MIN_BYTES: usize = 128 * 1024;
-const PARALLEL_PNG_MIN_ROWS: u32 = 16;
-
-fn adler32_chunk(data: &[u8]) -> u32 {
-    let mut s1: u32 = 1;
-    let mut s2: u32 = 0;
-    for block in data.chunks(5552) {
-        for &b in block {
-            s1 += u32::from(b);
-            s2 += s1;
-        }
-        s1 %= ADLER_BASE;
-        s2 %= ADLER_BASE;
-    }
-    (s2 << 16) | s1
-}
-
-fn adler32_combine(adler1: u32, adler2: u32, len2: usize) -> u32 {
-    let rem = (len2 % ADLER_BASE as usize) as u32;
-    let mut sum1 = adler1 & 0xffff;
-    let mut sum2 = ((u64::from(rem) * u64::from(sum1)) % u64::from(ADLER_BASE)) as u32;
-    sum1 += (adler2 & 0xffff) + ADLER_BASE - 1;
-    sum2 += ((adler1 >> 16) & 0xffff) + ((adler2 >> 16) & 0xffff) + ADLER_BASE - rem;
-    if sum1 >= ADLER_BASE {
-        sum1 -= ADLER_BASE;
-    }
-    if sum1 >= ADLER_BASE {
-        sum1 -= ADLER_BASE;
-    }
-    if sum2 >= (ADLER_BASE << 1) {
-        sum2 -= ADLER_BASE << 1;
-    }
-    if sum2 >= ADLER_BASE {
-        sum2 -= ADLER_BASE;
-    }
-    sum1 | (sum2 << 16)
-}
-
-fn write_png_chunk(out: &mut Vec<u8>, tag: &[u8; 4], payload: &[u8]) {
-    out.extend_from_slice(&(payload.len() as u32).to_be_bytes());
-    out.extend_from_slice(tag);
-    out.extend_from_slice(payload);
-    let mut crc = flate2::Crc::new();
-    crc.update(tag);
-    crc.update(payload);
-    out.extend_from_slice(&crc.sum().to_be_bytes());
-}
-
-fn encode_png_single_thread(
-    raw: &[u8],
-    w: u32,
-    h: u32,
-    color: png::ColorType,
-    itxt_dgl: Option<&str>,
-) -> Result<Vec<u8>> {
-    let err = |_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "原生图像输出编码失败");
-    let estimated = (raw.len() / 2).max(64 * 1024);
-    let mut out = Vec::with_capacity(estimated);
-    let mut encoder = png::Encoder::new(&mut out, w, h);
-    encoder.set_color(color);
-    encoder.set_compression(png::Compression::Fastest);
-    encoder.set_filter(png::Filter::Up);
-    if let Some(recipe) = itxt_dgl.filter(|r| !r.is_empty()) {
-        encoder
-            .add_itxt_chunk("dgl".into(), recipe.to_owned())
-            .map_err(err)?;
-    }
-    let mut writer = encoder.write_header().map_err(err)?;
-    writer.write_image_data(raw).map_err(err)?;
-    writer.finish().map_err(err)?;
-    Ok(out)
-}
-
-struct BitWriter {
-    out: Vec<u8>,
-    buf: u64,
-    nbits: u32,
-}
-
-impl BitWriter {
-    fn with_capacity(cap: usize) -> Self {
-        Self {
-            out: Vec::with_capacity(cap),
-            buf: 0,
-            nbits: 0,
-        }
-    }
-
-    #[inline(always)]
-    fn write_bits(&mut self, bits: u64, n: u32) {
-        debug_assert!(n <= 64);
-        self.buf |= bits << self.nbits;
-        self.nbits += n;
-        if self.nbits >= 64 {
-            self.out.extend_from_slice(&self.buf.to_le_bytes());
-            self.nbits -= 64;
-            self.buf = bits.checked_shr(n - self.nbits).unwrap_or(0);
-        }
-    }
-
-    fn flush_to_byte(&mut self) {
-        if self.nbits > 0 {
-            let bytes = self.nbits.div_ceil(8) as usize;
-            self.out.extend_from_slice(&self.buf.to_le_bytes()[..bytes]);
-            self.buf = 0;
-            self.nbits = 0;
-        }
-    }
-}
-
-struct DeltaDeflateTable {
-    codes: [u16; 286],
-    lens: [u8; 286],
-    /// Pre-built RFC 1951 dynamic-Huffman block header bytes + trailing bit count,
-    /// for BFINAL=0 (non-final strip) and BFINAL=1 (final strip).
-    header_mid: (Vec<u8>, u64, u32),
-    header_last: (Vec<u8>, u64, u32),
-}
-
-static DELTA_DEFLATE_TABLE: std::sync::LazyLock<DeltaDeflateTable> = std::sync::LazyLock::new(|| {
-    // Symmetric Laplace-peaked bit lengths for PNG Up-filtered byte deltas (0..=255),
-    // EOB (256), and zero-run match lengths (257..=285). Kraft sum == 32768 (2^15).
-    let mut lens = [0u8; 286];
-    lens[0] = 2;
-    for d in 1u8..=127 {
-        let len = match d {
-            1 => 4,
-            2..=3 => 5,
-            4..=7 => 6,
-            8..=15 => 7,
-            16..=31 => 9,
-            32..=63 => 10,
-            _ => 11,
-        };
-        lens[usize::from(d)] = len;
-        lens[usize::from(d.wrapping_neg())] = len;
-    }
-    lens[128] = 10;
-    lens[256] = 10; // EOB
-    for sym in 257..=264 {
-        lens[sym] = 8;
-    }
-    for sym in 265..=272 {
-        lens[sym] = 10;
-    }
-    for sym in 273..=284 {
-        lens[sym] = 11;
-    }
-    lens[285] = 6; // max run (258)
-
-    // Build canonical RFC 1951 bit-reversed Huffman codes.
-    let mut bl_count = [0u32; 16];
-    let mut kraft = 0u32;
-    for &l in &lens {
-        bl_count[usize::from(l)] += 1;
-        kraft += 1u32 << (15 - l);
-    }
-    assert_eq!(kraft, 32768, "canonical Huffman table must satisfy Kraft equality");
-
-    let mut next_code = [0u16; 16];
-    let mut code = 0u16;
-    for bits in 1..=15 {
-        code = (code + bl_count[bits - 1] as u16) << 1;
-        next_code[bits] = code;
-    }
-    let mut codes = [0u16; 286];
-    for (sym, &l) in lens.iter().enumerate() {
-        let c = next_code[usize::from(l)];
-        next_code[usize::from(l)] += 1;
-        codes[sym] = c.reverse_bits() >> (16 - l);
-    }
-
-    // Build the RFC 1951 dynamic block header using a trivial uniform 4-bit code-length
-    // alphabet over symbols 0..=15 (distance code 0 has length 1 -> single bit 0).
-    let build_header = |bfinal: u64| {
-        const CL_ORDER: [usize; 19] = [
-            16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15,
-        ];
-        // Symbols 0..=15 all have length 4 (Kraft sum = 16 * 2^-4 = 1); 16..=18 unused (len 0).
-        let mut bw = BitWriter::with_capacity(180);
-        bw.write_bits(bfinal, 1); // BFINAL
-        bw.write_bits(2, 2); // BTYPE = dynamic Huffman
-        bw.write_bits((286 - 257) as u64, 5); // HLIT
-        bw.write_bits(0, 5); // HDIST (1 distance code)
-        bw.write_bits((19 - 4) as u64, 4); // HCLEN (all 19 entries)
-        for &cl_sym in &CL_ORDER {
-            bw.write_bits(if cl_sym < 16 { 4 } else { 0 }, 3);
-        }
-        // Canonical codes for uniform 4-bit symbols 0..=15 are simply reverse4(sym).
-        let rev4 = |v: u8| -> u64 { u64::from(v.reverse_bits() >> 4) };
-        for &l in &lens {
-            bw.write_bits(rev4(l), 4);
-        }
-        // Single distance symbol (dist=1) with bit-length 1 (code = 0).
-        bw.write_bits(rev4(1), 4);
-        (bw.out, bw.buf, bw.nbits)
-    };
-
-    DeltaDeflateTable {
-        codes,
-        lens,
-        header_mid: build_header(0),
-        header_last: build_header(1),
-    }
-});
-
-/// Map RFC 1951 match length (3..=258) to (symbol, extra_bits_count, extra_bits_value).
-#[inline(always)]
-fn deflate_len_code(len: u32) -> (usize, u32, u64) {
-    match len {
-        3..=10 => (254 + len as usize, 0, 0),
-        11..=18 => {
-            let off = len - 11;
-            (265 + (off >> 1) as usize, 1, u64::from(off & 1))
-        }
-        19..=34 => {
-            let off = len - 19;
-            (269 + (off >> 2) as usize, 2, u64::from(off & 3))
-        }
-        35..=66 => {
-            let off = len - 35;
-            (273 + (off >> 3) as usize, 3, u64::from(off & 7))
-        }
-        67..=130 => {
-            let off = len - 67;
-            (277 + (off >> 4) as usize, 4, u64::from(off & 15))
-        }
-        131..=257 => {
-            let off = len - 131;
-            (281 + (off >> 5) as usize, 5, u64::from(off & 31))
-        }
-        _ => (285, 0, 0),
-    }
-}
-
-fn compress_raw_deflate_strip(filtered: &[u8], is_last: bool) -> Result<Vec<u8>> {
-    let table = &*DELTA_DEFLATE_TABLE;
-    let codes = &table.codes;
-    let lens = &table.lens;
-    let (hdr_bytes, hdr_buf, hdr_nbits) = if is_last {
-        &table.header_last
-    } else {
-        &table.header_mid
-    };
-    let mut bw = BitWriter::with_capacity(filtered.len() / 2 + hdr_bytes.len() + 64);
-    bw.out.extend_from_slice(hdr_bytes);
-    bw.buf = *hdr_buf;
-    bw.nbits = *hdr_nbits;
-
-    let emit_zero_run = |bw: &mut BitWriter, mut run: u32| {
-        // Emit one literal 0 so distance=1 references it, then encode the rest as RLE matches.
-        bw.write_bits(u64::from(codes[0]), u32::from(lens[0]));
-        run -= 1;
-        while run >= 258 {
-            // Symbol 285 (len 258) + distance 0 (1 zero bit).
-            bw.write_bits(u64::from(codes[285]), u32::from(lens[285]) + 1);
-            run -= 258;
-        }
-        if run >= 4 {
-            let (sym, extra_n, extra_v) = deflate_len_code(run);
-            bw.write_bits(u64::from(codes[sym]), u32::from(lens[sym]));
-            // Extra bits followed by 1-bit distance code 0 (already 0 in upper bit).
-            bw.write_bits(extra_v, extra_n + 1);
-        } else {
-            let c0 = u64::from(codes[0]);
-            let l0 = u32::from(lens[0]);
-            for _ in 0..run {
-                bw.write_bits(c0, l0);
-            }
-        }
-    };
-
-    let mut run = 0u32;
-    let mut chunks = filtered.chunks_exact(8);
-    for chunk in &mut chunks {
-        let word = u64::from_le_bytes(chunk.try_into().unwrap());
-        if word == 0 {
-            run += 8;
-            continue;
-        }
-        if run > 0 {
-            let lead_zeros = word.trailing_zeros() / 8;
-            emit_zero_run(&mut bw, run + lead_zeros);
-            run = 0;
-            if lead_zeros > 0 {
-                let trail_zeros = word.leading_zeros() / 8;
-                for &b in &chunk[lead_zeros as usize..8 - trail_zeros as usize] {
-                    bw.write_bits(u64::from(codes[usize::from(b)]), u32::from(lens[usize::from(b)]));
-                }
-                run = trail_zeros;
-                continue;
-            }
-        }
-        let trail_zeros = word.leading_zeros() / 8;
-        if trail_zeros > 0 {
-            for &b in &chunk[..8 - trail_zeros as usize] {
-                bw.write_bits(u64::from(codes[usize::from(b)]), u32::from(lens[usize::from(b)]));
-            }
-            run = trail_zeros;
-            continue;
-        }
-        // Fast path: 4 + 4 bytes with zero branches.
-        let b0 = usize::from(chunk[0]);
-        let b1 = usize::from(chunk[1]);
-        let b2 = usize::from(chunk[2]);
-        let b3 = usize::from(chunk[3]);
-        let l0 = u32::from(lens[b0]);
-        let l1 = u32::from(lens[b1]);
-        let l2 = u32::from(lens[b2]);
-        let l3 = u32::from(lens[b3]);
-        let packed1 = u64::from(codes[b0])
-            | (u64::from(codes[b1]) << l0)
-            | (u64::from(codes[b2]) << (l0 + l1))
-            | (u64::from(codes[b3]) << (l0 + l1 + l2));
-        bw.write_bits(packed1, l0 + l1 + l2 + l3);
-
-        let b4 = usize::from(chunk[4]);
-        let b5 = usize::from(chunk[5]);
-        let b6 = usize::from(chunk[6]);
-        let b7 = usize::from(chunk[7]);
-        let l4 = u32::from(lens[b4]);
-        let l5 = u32::from(lens[b5]);
-        let l6 = u32::from(lens[b6]);
-        let l7 = u32::from(lens[b7]);
-        let packed2 = u64::from(codes[b4])
-            | (u64::from(codes[b5]) << l4)
-            | (u64::from(codes[b6]) << (l4 + l5))
-            | (u64::from(codes[b7]) << (l4 + l5 + l6));
-        bw.write_bits(packed2, l4 + l5 + l6 + l7);
-    }
-    if run > 0 {
-        emit_zero_run(&mut bw, run);
-    }
-    for &b in chunks.remainder() {
-        bw.write_bits(u64::from(codes[usize::from(b)]), u32::from(lens[usize::from(b)]));
-    }
-
-    // End of dynamic Huffman block.
-    bw.write_bits(u64::from(codes[256]), u32::from(lens[256]));
-    if !is_last {
-        // Sync-align non-final strips with an empty stored block (BFINAL=0, BTYPE=00).
-        bw.write_bits(0, 3);
-        bw.flush_to_byte();
-        bw.out.extend_from_slice(&[0x00, 0x00, 0xff, 0xff]);
-    } else {
-        bw.flush_to_byte();
-    }
-    Ok(bw.out)
-}
-
-/// Lossless multi-threaded PNG encoder using parallel Up row filtering and
-/// independent raw deflate strips joined into a single standard RFC 1950 zlib stream.
+/// Lossless multi-threaded PNG encoder using parallel Up row filtering,
+/// AVX2 Adler-32, and independent raw deflate strips joined into a single
+/// standard RFC 1950 zlib stream.
 pub(super) fn encode_parallel_png(
     raw: &[u8],
     w: u32,
@@ -500,128 +150,8 @@ pub(super) fn encode_parallel_png(
     color: png::ColorType,
     itxt_dgl: Option<&str>,
 ) -> Result<Vec<u8>> {
-    let (bpp, color_type_byte) = match color {
-        png::ColorType::Grayscale => (1usize, 0u8),
-        png::ColorType::Rgb => (3usize, 2u8),
-        png::ColorType::Rgba => (4usize, 6u8),
-        _ => return encode_png_single_thread(raw, w, h, color, itxt_dgl),
-    };
-    let stride = (w as usize)
-        .checked_mul(bpp)
-        .ok_or_else(protocol_error)?;
-    let expected = stride
-        .checked_mul(h as usize)
-        .ok_or_else(protocol_error)?;
-    if raw.len() != expected || w == 0 || h == 0 {
-        return Err(protocol_error());
-    }
-    let threads = rayon::current_num_threads();
-    if raw.len() < PARALLEL_PNG_MIN_BYTES || h < PARALLEL_PNG_MIN_ROWS || threads < 2 {
-        return encode_png_single_thread(raw, w, h, color, itxt_dgl);
-    }
-
-    let strips = threads.clamp(2, 8).min((h as usize / 8).max(1));
-    let base_rows = h as usize / strips;
-    let extra_rows = h as usize % strips;
-    let mut bands = Vec::with_capacity(strips);
-    let mut y = 0usize;
-    for index in 0..strips {
-        let count = base_rows + usize::from(index < extra_rows);
-        bands.push((y, y + count, index + 1 == strips));
-        y += count;
-    }
-
-    let filtered_row_len = stride + 1;
-    let compressed_strips: Vec<(Vec<u8>, u32, usize)> = bands
-        .into_par_iter()
-        .map(|(y_start, y_end, is_last)| -> Result<(Vec<u8>, u32, usize)> {
-            let row_count = y_end - y_start;
-            let mut filtered = vec![0u8; row_count * filtered_row_len];
-            for local_y in 0..row_count {
-                let row_y = y_start + local_y;
-                let dst = &mut filtered[local_y * filtered_row_len..(local_y + 1) * filtered_row_len];
-                let curr = &raw[row_y * stride..(row_y + 1) * stride];
-                if row_y == 0 {
-                    dst[0] = 0;
-                    dst[1..].copy_from_slice(curr);
-                } else {
-                    let prev = &raw[(row_y - 1) * stride..row_y * stride];
-                    dst[0] = 2;
-                    for ((o, &c), &p) in dst[1..].iter_mut().zip(curr).zip(prev) {
-                        *o = c.wrapping_sub(p);
-                    }
-                }
-            }
-            let adler = adler32_chunk(&filtered);
-            let deflate = compress_raw_deflate_strip(&filtered, is_last)?;
-            Ok((deflate, adler, filtered.len()))
-        })
-        .collect::<Result<Vec<_>>>()?;
-
-    let mut total_deflate = 0usize;
-    let mut combined_adler = 1u32;
-    for (idx, (deflate, adler, raw_len)) in compressed_strips.iter().enumerate() {
-        total_deflate = total_deflate
-            .checked_add(deflate.len())
-            .ok_or_else(protocol_error)?;
-        combined_adler = if idx == 0 {
-            *adler
-        } else {
-            adler32_combine(combined_adler, *adler, *raw_len)
-        };
-    }
-
-    let zlib_len = 2usize
-        .checked_add(total_deflate)
-        .and_then(|n| n.checked_add(4))
-        .ok_or_else(protocol_error)?;
-    let itxt_bytes = itxt_dgl.filter(|r| !r.is_empty()).map(|recipe| {
-        let mut payload = Vec::with_capacity(8 + recipe.len());
-        payload.extend_from_slice(b"dgl\0\0\0\0\0");
-        payload.extend_from_slice(recipe.as_bytes());
-        payload
-    });
-    let total_png = 8
-        + (12 + 13)
-        + itxt_bytes.as_ref().map_or(0, |b| 12 + b.len())
-        + (12 + zlib_len)
-        + 12;
-    let mut out = Vec::with_capacity(total_png);
-    out.extend_from_slice(&[137, 80, 78, 71, 13, 10, 26, 10]);
-
-    let mut ihdr = [0u8; 13];
-    ihdr[0..4].copy_from_slice(&w.to_be_bytes());
-    ihdr[4..8].copy_from_slice(&h.to_be_bytes());
-    ihdr[8] = 8;
-    ihdr[9] = color_type_byte;
-    ihdr[10] = 0;
-    ihdr[11] = 0;
-    ihdr[12] = 0;
-    write_png_chunk(&mut out, b"IHDR", &ihdr);
-
-    if let Some(payload) = &itxt_bytes {
-        write_png_chunk(&mut out, b"iTXt", payload);
-    }
-
-    // Standard RFC 1950 zlib stream: CMF=0x78 (deflate, 32K window), FLG=0x01 (level 0/fast, FCHECK=1).
-    let zlib_header = [0x78u8, 0x01u8];
-    let adler_bytes = combined_adler.to_be_bytes();
-    out.extend_from_slice(&(zlib_len as u32).to_be_bytes());
-    out.extend_from_slice(b"IDAT");
-    out.extend_from_slice(&zlib_header);
-    let mut crc = flate2::Crc::new();
-    crc.update(b"IDAT");
-    crc.update(&zlib_header);
-    for (deflate, _, _) in &compressed_strips {
-        out.extend_from_slice(deflate);
-        crc.update(deflate);
-    }
-    out.extend_from_slice(&adler_bytes);
-    crc.update(&adler_bytes);
-    out.extend_from_slice(&crc.sum().to_be_bytes());
-
-    out.extend_from_slice(&[0, 0, 0, 0, b'I', b'E', b'N', b'D', 0xAE, 0x42, 0x60, 0x82]);
-    Ok(out)
+    huiyu_core::image_png::encode_parallel_png(raw, w, h, color, itxt_dgl)
+        .map_err(|_| ApiError::new(500, "INVALID_MODEL_OUTPUT", "原生图像输出编码失败"))
 }
 
 fn encode_png_pixels(raw: &[u8], w: u32, h: u32, color: png::ColorType) -> Result<String> {
@@ -760,19 +290,29 @@ pub(super) fn fit_image_rgb(
 pub(super) fn encode_preview_jpeg(encoded_b64: &str) -> Option<String> {
     let raw = B64.decode(encoded_b64).ok()?;
     let img = image::load_from_memory(&raw).ok()?;
-    let thumb = if img.width() > 384 || img.height() > 384 {
-        img.resize(384, 384, FilterType::Triangle)
+    let rgb = img.into_rgb8();
+    let (w, h) = rgb.dimensions();
+    let thumb = if w > 384 || h > 384 {
+        let ratio = (384.0 / f64::from(w)).min(384.0 / f64::from(h));
+        let tw = ((f64::from(w) * ratio).round() as u32).max(1);
+        let th = ((f64::from(h) * ratio).round() as u32).max(1);
+        huiyu_core::image_resize::resize::<3, _>(
+            &rgb,
+            (tw, th),
+            huiyu_core::image_resize::Filter::Triangle,
+            huiyu_core::image_resize::Workers::Serial,
+            &CancellationToken::new(),
+        )?
     } else {
-        img
+        rgb
     };
-    let rgb = thumb.to_rgb8();
     let mut out = Vec::new();
     let mut encoder = JpegEncoder::new_with_quality(&mut out, 74);
     encoder
         .encode(
-            rgb.as_raw(),
-            rgb.width(),
-            rgb.height(),
+            thumb.as_raw(),
+            thumb.width(),
+            thumb.height(),
             image::ExtendedColorType::Rgb8,
         )
         .ok()?;

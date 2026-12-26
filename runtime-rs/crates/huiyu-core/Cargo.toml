@@ -23,6 +23,7 @@ ryu-js.workspace = true
 thiserror.workspace = true
 futures-util.workspace = true
 image.workspace = true
+png.workspace = true
 reqwest.workspace = true
 rayon.workspace = true
 sys-locale.workspace = true

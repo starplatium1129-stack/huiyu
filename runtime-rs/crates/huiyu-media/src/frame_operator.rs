@@ -23,9 +23,9 @@ pub struct CpuFrameOperator;
 impl FrameOperator for CpuFrameOperator {
     fn png(&self, frame: RgbFrame<'_>, limit: usize) -> Result<Vec<u8>> {
         let invalid = || ApiError::new(422, "INVALID_MODEL_OUTPUT", "Invalid RGB frame");
-        let color = match frame.channels {
-            3 => ExtendedColorType::Rgb8,
-            4 => ExtendedColorType::Rgba8,
+        let (color, fast_color) = match frame.channels {
+            3 => (ExtendedColorType::Rgb8, png::ColorType::Rgb),
+            4 => (ExtendedColorType::Rgba8, png::ColorType::Rgba),
             _ => return Err(invalid()),
         };
         if frame.width == 0
@@ -36,9 +36,19 @@ impl FrameOperator for CpuFrameOperator {
         {
             return Err(invalid());
         }
+        // Fast parallel pass first; fall back to smaller single-thread presets
+        // only when the encoded output exceeds the caller's byte budget.
+        if let Ok(fast) = huiyu_core::image_png::encode_parallel_png(
+            frame.pixels,
+            frame.width,
+            frame.height,
+            fast_color,
+            None,
+        ) && fast.len() <= limit
+        {
+            return Ok(fast);
+        }
         let mut png = Vec::new();
-        // Fast pass uses FilterType::Up (3-5x faster than brute-force Adaptive);
-        // only fall back to Default+Adaptive when output exceeds the byte budget.
         for (quality, filter) in [
             (CompressionType::Fast, FilterType::Up),
             (CompressionType::Default, FilterType::Adaptive),

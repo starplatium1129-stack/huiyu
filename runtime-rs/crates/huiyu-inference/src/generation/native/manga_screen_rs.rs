@@ -6,7 +6,7 @@ use crate::{
     error::{ApiError, Result},
     onnx_runtime,
 };
-use image::{ImageFormat, Rgb, RgbImage, imageops};
+use image::{ImageFormat, Rgb, RgbImage};
 use rayon::prelude::*;
 use serde_json::{Value, json};
 use std::{
@@ -1277,7 +1277,14 @@ fn read_image(file: File, background: u8, rewrite_size: Option<(u32, u32)>) -> R
         return Ok(if rgb.dimensions() == (width, height) {
             rgb
         } else {
-            imageops::resize(&rgb, width, height, imageops::FilterType::Lanczos3)
+            huiyu_core::image_resize::resize::<3, _>(
+                &rgb,
+                (width, height),
+                huiyu_core::image_resize::Filter::Lanczos3,
+                huiyu_core::image_resize::Workers::Parallel,
+                &CancellationToken::new(),
+            )
+            .ok_or_else(invalid)?
         });
     }
     if background == 255 {
@@ -1378,9 +1385,27 @@ fn save_png(path: &Path, size: Size, bytes: &[u8], color: image::ExtendedColorTy
         .create_new(true)
         .open(path)?;
     let mut writer = std::io::BufWriter::new(file);
-    PngEncoder::new_with_quality(&mut writer, CompressionType::Fast, FilterType::Adaptive)
-        .write_image(bytes, size.w as u32, size.h as u32, color)
-        .map_err(|error| ApiError::new(500, "MANGA_OUTPUT_INVALID", error.to_string()))?;
+    let fast_color = match color {
+        image::ExtendedColorType::L8 => Some(png::ColorType::Grayscale),
+        image::ExtendedColorType::Rgb8 => Some(png::ColorType::Rgb),
+        image::ExtendedColorType::Rgba8 => Some(png::ColorType::Rgba),
+        _ => None,
+    };
+    if let Some(png_color) = fast_color {
+        let encoded = huiyu_core::image_png::encode_parallel_png(
+            bytes,
+            size.w as u32,
+            size.h as u32,
+            png_color,
+            None,
+        )
+        .map_err(|error| ApiError::new(500, "MANGA_OUTPUT_INVALID", error))?;
+        writer.write_all(&encoded)?;
+    } else {
+        PngEncoder::new_with_quality(&mut writer, CompressionType::Fast, FilterType::Up)
+            .write_image(bytes, size.w as u32, size.h as u32, color)
+            .map_err(|error| ApiError::new(500, "MANGA_OUTPUT_INVALID", error.to_string()))?;
+    }
     writer.flush()?;
     Ok(())
 }

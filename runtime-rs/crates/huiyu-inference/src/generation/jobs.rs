@@ -209,7 +209,7 @@ fn delivery_duration(job: &Job, state: &JobState) -> Option<i64> {
         .map(|end| (end - started).max(0))
 }
 fn encode_rgba_preview_jpeg(width: u32, height: u32, rgba: &[u8]) -> Option<Vec<u8>> {
-    use image::{DynamicImage, RgbaImage, codecs::jpeg::JpegEncoder, imageops::FilterType};
+    use image::codecs::jpeg::JpegEncoder;
     if width == 0 || height == 0 {
         return None;
     }
@@ -217,17 +217,32 @@ fn encode_rgba_preview_jpeg(width: u32, height: u32, rgba: &[u8]) -> Option<Vec<
     if rgba.len() != expected {
         return None;
     }
-    let img = RgbaImage::from_raw(width, height, rgba.to_vec())?;
-    let dyn_img = DynamicImage::ImageRgba8(img);
-    let thumb = if width > 384 || height > 384 {
-        dyn_img.resize(384, 384, FilterType::Triangle)
+    let (tw, th, resized_owned);
+    let src_rgba: &[u8] = if width > 384 || height > 384 {
+        let ratio = (384.0 / f64::from(width)).min(384.0 / f64::from(height));
+        tw = ((f64::from(width) * ratio).round() as u32).max(1);
+        th = ((f64::from(height) * ratio).round() as u32).max(1);
+        resized_owned = huiyu_core::image_resize::resize_raw::<4>(
+            rgba,
+            (width, height),
+            (tw, th),
+            huiyu_core::image_resize::Filter::Triangle,
+            huiyu_core::image_resize::Workers::Serial,
+            &CancellationToken::new(),
+        )?;
+        &resized_owned
     } else {
-        dyn_img
+        tw = width;
+        th = height;
+        rgba
     };
-    let rgb = thumb.to_rgb8();
+    let mut rgb = Vec::with_capacity((tw as usize) * (th as usize) * 3);
+    for px in src_rgba.chunks_exact(4) {
+        rgb.extend_from_slice(&px[..3]);
+    }
     let mut out = Vec::new();
     JpegEncoder::new_with_quality(&mut out, 76)
-        .encode_image(&rgb)
+        .encode(&rgb, tw, th, image::ExtendedColorType::Rgb8)
         .ok()?;
     (out.len() <= 512 * 1024).then_some(out)
 }
