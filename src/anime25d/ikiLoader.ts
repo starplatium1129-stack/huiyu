@@ -1,6 +1,5 @@
 import { readPsd, type Layer } from 'ag-psd'
 import { tAnime25d } from '../i18n/anime25d'
-import { uiLocale } from '../i18n/runtime'
 import {
   ATLAS_PADDING,
   EditorDocument,
@@ -331,41 +330,7 @@ export async function buildIkiFromPsdOffscreen(buffer: ArrayBuffer): Promise<Iki
   return buildIkiFromLayersOffscreen(width, height, rawLayers, 'psd')
 }
 
-/** Offloads heavy PSD parsing, pixel compositing, and atlas encoding to a dedicated Web Worker. */
-export function buildIkiFromPsdAsync(buffer: ArrayBuffer): Promise<IkiBuildResult> {
-  if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') {
-    return Promise.resolve().then(() => buildIkiFromPsd(buffer))
-  }
-  return new Promise<IkiBuildResult>((resolve, reject) => {
-    let worker: Worker
-    try {
-      worker = new Worker(new URL('./psdIki.worker.ts', import.meta.url), { type: 'module' })
-    } catch {
-      try {
-        resolve(buildIkiFromPsd(buffer))
-      } catch (err) {
-        reject(err)
-      }
-      return
-    }
-    const cleanup = () => {
-      worker.onmessage = null
-      worker.onerror = null
-      worker.terminate()
-    }
-    worker.onmessage = (event: MessageEvent<{ ok: true; result: IkiBuildResult } | { ok: false; message: string }>) => {
-      cleanup()
-      const data = event.data
-      if (data?.ok) resolve(data.result)
-      else reject(new Error(data?.message || tAnime25d('psdCanvasFailed')))
-    }
-    worker.onerror = (event: ErrorEvent) => {
-      cleanup()
-      reject(new Error(event.message || tAnime25d('psdCanvasFailed')))
-    }
-    worker.postMessage({ buffer, locale: uiLocale.value }, [buffer])
-  })
-}
+export { buildIkiFromPsdAsync } from './psdIkiLauncher'
 
 function prepareIkiAtlas(
   width: number, height: number, rawLayers: RawLayerEntry[], sourceKind: IkiSourceKind, warnings: string[] = [],

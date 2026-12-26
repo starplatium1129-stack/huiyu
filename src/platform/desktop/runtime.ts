@@ -127,10 +127,10 @@ export function initializeDesktopRuntime() {
   })
   const unlisten: (() => void)[] = []
   const events = hostApi()?.event
-  // Subscribe before taking the first snapshot. A later ready event supersedes
-  // a stale in-flight snapshot instead of waiting for the periodic renewal.
+  // Start gateway bootstrap and event subscriptions in parallel on cold start;
+  // refreshSequence ensures any ready event or follow-up supersedes an earlier snapshot.
   const ready = (async () => {
-    let delayed: Promise<unknown> | undefined
+    const handshake = refreshDesktopRuntime()
     if (events) {
       const add = async (name: string, listener: () => void) => {
         try {
@@ -155,18 +155,17 @@ export function initializeDesktopRuntime() {
           publish({ connection: 'unavailable', bootstrap: state.bootstrap })
         }),
       ])
-      if (!await waitForStartupListeners(subscriptions)) delayed = subscriptions
+      const sequence = refreshSequence
+      const settled = await waitForStartupListeners(subscriptions)
+      if (!settled) {
+        void subscriptions.then(() => {
+          if (!disposed && sequence === refreshSequence && state.connection !== 'ready') {
+            void refreshDesktopRuntime(true)
+          }
+        })
+      }
     }
     if (disposed) return
-    const handshake = refreshDesktopRuntime()
-    if (delayed) {
-      // A change could have fallen in the subscription gap. A newer event,
-      // handshake or disposal already supersedes this startup snapshot.
-      const sequence = refreshSequence
-      void delayed.then(() => {
-        if (!disposed && sequence === refreshSequence) void refreshDesktopRuntime(true)
-      })
-    }
     await handshake
   })()
   const stop = () => {

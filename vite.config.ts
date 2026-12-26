@@ -434,6 +434,7 @@ function lifecycleChunks(root: string) {
       else if (owner & ROOM) result.set(id, owner & LIB ? 'shell-controls' : 'shell-room')
       else if (owner & LIB) result.set(id, owner & (FRAME | LAYOUT) ? 'shell-selection' : 'library-utilities')
       else if (owner & (FRAME | LAYOUT)) result.set(id, 'shell-frame')
+      else if (owner & OTHER) result.set(id, 'workspace-shared')
       else result.set(id, 'home-surface')
       if (owner & MAIN && /\.css(?:\?|$)/.test(id)) result.set(id, 'shell-foundation')
       if (!(owner & (MAIN | ASSISTANT)) && (/\.css(?:\?|$)/.test(id) || /[?&]type=style(?:&|$)/.test(id))) result.set(id, owner & HOME && !(owner & (FRAME | LAYOUT | OTHER | LIB)) ? 'home-surface' : 'shell-controls')

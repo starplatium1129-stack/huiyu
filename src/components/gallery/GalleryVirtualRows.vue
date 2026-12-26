@@ -67,7 +67,10 @@ function observeGroupOffset(element: HTMLElement, publish: (top: number) => void
   if (!virtualGroups.size) {
     if (typeof ResizeObserver !== 'undefined') {
       pageResize = new ResizeObserver(scheduleGroupOffsets)
-      pageResize.observe(document.body)
+      // Observe the enclosing gallery wall/main container rather than document.body
+      // so unrelated sidebar or modal layout changes do not walk every day group.
+      const container = element.closest<HTMLElement>('.gallery-wall, .atelier-main, main') ?? document.body
+      pageResize.observe(container)
     }
     window.addEventListener('resize', scheduleGroupOffsets, { passive: true })
   }

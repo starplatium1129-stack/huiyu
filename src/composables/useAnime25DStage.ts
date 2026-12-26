@@ -319,7 +319,7 @@ export function useAnime25DStage(
         return
       }
       try {
-        const { buildIkiFromPsdAsync } = await import('@/anime25d/ikiLoader')
+        const { buildIkiFromPsdAsync } = await import('@/anime25d/psdIkiLauncher')
         if (!current()) return
         const built = await buildIkiFromPsdAsync(stored.file)
         if (!current()) return

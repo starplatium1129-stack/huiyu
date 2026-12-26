@@ -44,6 +44,12 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
   let activePointer: { id: number; canvas: HTMLCanvasElement; erase: boolean } | null = null
   let lastMaskPoint: { x: number; y: number } | null = null
   let pendingCursor: { x: number; y: number } | null = null, cursorFrame = 0
+  let pendingStrokes: MaskPointerSample[] = []
+  let cachedRect: { canvas: HTMLCanvasElement; rect: DOMRect } | null = null
+
+  function invalidateRectCache() {
+    cachedRect = null
+  }
 
   // 自定义属性载体：笔刷光标样式规则留在 scoped CSS，内联只承载数据（style-debt 门禁约定）
   const brushCursorStyle = computed(() => ({
@@ -104,16 +110,24 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
     if (!image || !canvas || !image.naturalWidth || !image.naturalHeight) return false
     canvas.width = deps.resolution()?.width ?? image.naturalWidth
     canvas.height = deps.resolution()?.height ?? image.naturalHeight
+    invalidateRectCache()
     clearMask()
     return true
   }
 
-  function samplePointer(event: PointerEvent): MaskPointerSample | null {
+  function readCanvasRect(canvas: HTMLCanvasElement, refresh = false): DOMRect {
+    if (!refresh && cachedRect && cachedRect.canvas === canvas) return cachedRect.rect
+    const rect = canvas.getBoundingClientRect()
+    cachedRect = { canvas, rect }
+    return rect
+  }
+
+  function samplePointer(event: PointerEvent, refreshRect = false): MaskPointerSample | null {
     if (!attached || !deps.active() || maskMode.value !== 'paint' || !event.isPrimary
       || activePointer && activePointer.id !== event.pointerId) return null
     const canvas = maskCanvasEl.value
     if (!canvas || activePointer && activePointer.canvas !== canvas) return null
-    const rect = canvas.getBoundingClientRect()
+    const rect = readCanvasRect(canvas, refreshRect)
     if (!rect.width || !rect.height) return null
     const cursor = { x: event.clientX - rect.left, y: event.clientY - rect.top }
     return {
@@ -134,7 +148,9 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
       Math.min(previous.y, position.y) - radius - 2,
       Math.max(previous.x, position.x) + radius + 2,
       Math.max(previous.y, position.y) + radius + 2)
-    maskUndoCount.value = history.strokes.length
+    if (maskUndoCount.value !== history.strokes.length) {
+      maskUndoCount.value = history.strokes.length
+    }
     context.globalCompositeOperation = activePointer.erase ? 'destination-out' : 'source-over'
     context.fillStyle = deps.opaquePaint?.() ? 'white' : 'rgba(255, 255, 255, 0.72)'
     context.strokeStyle = context.fillStyle
@@ -153,9 +169,25 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
     lastMaskPoint = position
   }
 
+  function flushPendingFrame() {
+    cancelAnimationFrame(cursorFrame); cursorFrame = 0
+    if (pendingStrokes.length) {
+      const batch = pendingStrokes
+      pendingStrokes = []
+      for (const item of batch) drawMaskStroke(item)
+    }
+    if (!pendingCursor) return
+    cursorX.value = pendingCursor.x; cursorY.value = pendingCursor.y
+    pendingCursor = null
+  }
+
+  function scheduleFrame() {
+    if (!cursorFrame) cursorFrame = requestAnimationFrame(flushPendingFrame)
+  }
+
   function startMaskPaint(event: PointerEvent) {
     if (activePointer || event.button !== 0 && event.button !== 2) return
-    const sample = samplePointer(event)
+    const sample = samplePointer(event, true)
     if (!sample || !maskContext()) return
     sample.canvas.focus({ preventScroll: true })
     sample.canvas.setPointerCapture(event.pointerId)
@@ -163,26 +195,20 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
     painting.value = true
     activePointer = { id: event.pointerId, canvas: sample.canvas, erase: event.button === 2 || event.shiftKey }
     lastMaskPoint = null
+    pendingStrokes = []
     cursorVisible.value = true
     updateCursor(sample, true)
     drawMaskStroke(sample)
   }
 
-  function flushCursor() {
-    cancelAnimationFrame(cursorFrame); cursorFrame = 0
-    if (!pendingCursor) return
-    cursorX.value = pendingCursor.x; cursorY.value = pendingCursor.y
-    pendingCursor = null
-  }
-
   function updateCursor(sample: MaskPointerSample, immediate = false) {
     pendingCursor = sample.cursor
-    if (immediate) flushCursor()
-    else if (!cursorFrame) cursorFrame = requestAnimationFrame(flushCursor)
+    if (immediate) flushPendingFrame()
+    else scheduleFrame()
   }
 
   function enterMaskCanvas(event: PointerEvent) {
-    const sample = samplePointer(event)
+    const sample = samplePointer(event, true)
     if (!sample) return
     cursorVisible.value = true
     updateCursor(sample, true)
@@ -191,18 +217,32 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
   function leaveMaskCanvas(event: PointerEvent) {
     if (!event.isPrimary || activePointer && activePointer.id !== event.pointerId) return
     cursorVisible.value = false
+    invalidateRectCache()
     stopMaskPaint()
   }
 
   function continueMaskPaint(event: PointerEvent) {
+    if (activePointer) {
+      const coalesced = typeof event.getCoalescedEvents === 'function' ? event.getCoalescedEvents() : []
+      const events = coalesced.length ? coalesced : [event]
+      let latest: MaskPointerSample | null = null
+      for (const item of events) {
+        const sample = samplePointer(item)
+        if (!sample) continue
+        pendingStrokes.push(sample)
+        latest = sample
+      }
+      if (latest) updateCursor(latest)
+      return
+    }
     const sample = samplePointer(event)
     if (!sample) return
     updateCursor(sample)
-    if (activePointer) drawMaskStroke(sample)
   }
 
   function finishMaskPaint(event: PointerEvent) {
     if (activePointer?.id !== event.pointerId) return
+    flushPendingFrame()
     const sample = samplePointer(event)
     if (sample) {
       updateCursor(sample, true)
@@ -214,9 +254,11 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
 
   function stopMaskPaint(event?: PointerEvent) {
     if (event && activePointer?.id !== event.pointerId) return
+    if (activePointer && pendingStrokes.length) flushPendingFrame()
     const previous = activePointer
     activePointer = null
-    cancelAnimationFrame(cursorFrame); cursorFrame = 0; pendingCursor = null
+    cancelAnimationFrame(cursorFrame); cursorFrame = 0; pendingCursor = null; pendingStrokes = []
+    invalidateRectCache()
     if (event) cursorVisible.value = false
     history.end()
     if (previous) {
@@ -242,14 +284,30 @@ export function useInpaintMaskCanvas(deps: InpaintMaskCanvasDeps) {
 
   onMounted(() => {
     window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('resize', invalidateRectCache, { passive: true })
+    window.addEventListener('scroll', invalidateRectCache, { passive: true, capture: true })
   })
 
-  onActivated(() => { attached = true; window.addEventListener('keydown', handleKeyDown) })
-  onDeactivated(() => { attached = false; window.removeEventListener('keydown', handleKeyDown); stopMaskPaint(); cursorVisible.value = false })
+  onActivated(() => {
+    attached = true
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('resize', invalidateRectCache, { passive: true })
+    window.addEventListener('scroll', invalidateRectCache, { passive: true, capture: true })
+  })
+  onDeactivated(() => {
+    attached = false
+    window.removeEventListener('keydown', handleKeyDown)
+    window.removeEventListener('resize', invalidateRectCache)
+    window.removeEventListener('scroll', invalidateRectCache, true)
+    stopMaskPaint()
+    cursorVisible.value = false
+  })
 
   onBeforeUnmount(() => {
     attached = false
     window.removeEventListener('keydown', handleKeyDown)
+    window.removeEventListener('resize', invalidateRectCache)
+    window.removeEventListener('scroll', invalidateRectCache, true)
     stopMaskPaint()
     history.clear()
     maskUndoCount.value = 0

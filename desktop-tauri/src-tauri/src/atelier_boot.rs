@@ -4,12 +4,25 @@ use serde_json::{json, Value};
 use std::{
     fs,
     io::Read,
-    path::Path,
-    sync::atomic::{AtomicBool, Ordering},
-    time::{Duration, SystemTime, UNIX_EPOCH},
+    path::{Path, PathBuf},
+    sync::{
+        Mutex,
+        atomic::{AtomicBool, Ordering},
+    },
+    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
 static READING: AtomicBool = AtomicBool::new(false);
+static PREFS_CACHE: Mutex<Option<CachedPrefs>> = Mutex::new(None);
+const PREFS_CACHE_TTL: Duration = Duration::from_secs(3);
+
+struct CachedPrefs {
+    captured_at: Instant,
+    root: PathBuf,
+    profile: String,
+    bundled: bool,
+    value: Value,
+}
 const START_PAGES: &[&str] = &["/", "/prompt-builder", "/gallery", "/video-studio"];
 const MAX_JSON: usize = 8192;
 const SETTINGS_SCHEMA: i64 = 9;
@@ -110,11 +123,23 @@ fn preferences(root: &Path, profile: &str, bundled: bool) -> Option<Value> {
 }
 
 fn bounded_preferences(root: &Path, profile: &str, bundled: bool) -> Option<Value> {
+    if let Ok(guard) = PREFS_CACHE.lock() {
+        if let Some(cached) = guard.as_ref() {
+            if cached.captured_at.elapsed() < PREFS_CACHE_TTL
+                && cached.root == root
+                && cached.profile == profile
+                && cached.bundled == bundled
+            {
+                return Some(cached.value.clone());
+            }
+        }
+    }
     if READING.swap(true, Ordering::AcqRel) {
         return None;
     }
     let (send, recv) = std::sync::mpsc::sync_channel(1);
-    let (root, profile) = (root.to_owned(), profile.to_owned());
+    let (root_owned, profile_owned) = (root.to_owned(), profile.to_owned());
+    let (root_key, profile_key) = (root_owned.clone(), profile_owned.clone());
     if std::thread::Builder::new()
         .name("atelier-visual-seed".into())
         .spawn(move || {
@@ -125,14 +150,24 @@ fn bounded_preferences(root: &Path, profile: &str, bundled: bool) -> Option<Valu
                 }
             }
             let _release = Release;
-            let _ = send.send(preferences(&root, &profile, bundled));
+            let _ = send.send(preferences(&root_owned, &profile_owned, bundled));
         })
         .is_err()
     {
         READING.store(false, Ordering::Release);
         return None;
     }
-    recv.recv_timeout(Duration::from_millis(24)).ok()?
+    let value = recv.recv_timeout(Duration::from_millis(24)).ok()??;
+    if let Ok(mut guard) = PREFS_CACHE.lock() {
+        *guard = Some(CachedPrefs {
+            captured_at: Instant::now(),
+            root: root_key,
+            profile: profile_key,
+            bundled,
+            value: value.clone(),
+        });
+    }
+    Some(value)
 }
 
 pub fn offline_ui_locale(root: &Path, profile: &str, bundled: bool) -> Option<&'static str> {
