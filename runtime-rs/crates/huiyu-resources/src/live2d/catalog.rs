@@ -242,8 +242,9 @@ fn local_model_checked(
     cancel: Option<&tokio_util::sync::CancellationToken>,
 ) -> Result<Model> {
     let (directory, receipt, _) = receipt(root, id)?;
+    let canonical_dir = directory.canonicalize()?;
     let manifest = receipt["manifest"].as_str().unwrap().to_owned();
-    let model = read_json(&model_file(&directory, &manifest)?)?;
+    let model = read_json(&manifest::model_file_in_root(&canonical_dir, &manifest)?)?;
     let files = receipt["files"]
         .as_array()
         .unwrap()
@@ -256,7 +257,7 @@ fn local_model_checked(
                 .as_str()
                 .ok_or_else(|| invalid("Invalid receipt file list"))?;
             manifest::relative(path)?;
-            model_file(&directory, path)?;
+            manifest::model_file_in_root(&canonical_dir, path)?;
             Ok(path.to_owned())
         })
         .collect::<Result<HashSet<_>>>()?;
@@ -270,7 +271,6 @@ fn local_model_checked(
         if !files.contains(reference.as_str()) {
             return Err(invalid("Model dependency is outside its receipt"));
         }
-        model_file(&directory, &reference)?;
     }
     Ok(Model {
         id: id.into(),

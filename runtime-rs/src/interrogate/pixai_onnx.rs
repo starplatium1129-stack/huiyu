@@ -2,11 +2,13 @@ use crate::{
     error::{ApiError, Result},
     onnx_runtime::{self, PinnedFile},
 };
-use image::{DynamicImage, ImageFormat, imageops::FilterType};
+use huiyu_core::image_resize::{self, Filter, Workers};
+use image::{DynamicImage, ImageFormat};
 use ort::{session::Session, value::Tensor};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use std::{
+    io::BufReader,
     path::{Path, PathBuf},
     sync::LazyLock,
     time::Instant,
@@ -176,7 +178,9 @@ impl Resident {
         for file in &manifest().files {
             let lease = file.verify(&settings.model_dir, cancel)?;
             if file.path == "tags.json" {
-                tags = Some(serde_json::from_reader::<_, Tags>(&lease.file)?);
+                tags = Some(serde_json::from_reader::<_, Tags>(
+                    BufReader::with_capacity(64 * 1024, &lease.file),
+                )?);
             }
             verified.push(lease);
         }
@@ -215,7 +219,7 @@ impl Resident {
     ) -> Result<Value> {
         let start = Instant::now();
         let (image_decoded, format) = onnx_runtime::decode_image(image, 8192, 32_000_000, true)?;
-        let pixels = letterbox(&image_decoded);
+        let pixels = letterbox(&image_decoded, cancel)?;
         let input = Tensor::from_array(([1, 3, SIDE as usize, SIDE as usize], pixels))
             .map_err(onnx_runtime::ort_error)?;
         let (options, _done) = onnx_runtime::run_options(cancel)?;
@@ -247,7 +251,7 @@ impl Resident {
     }
 }
 
-fn letterbox(image: &DynamicImage) -> Vec<f32> {
+fn letterbox(image: &DynamicImage, cancel: &CancellationToken) -> Result<Vec<f32>> {
     let rgb = onnx_runtime::rgb_on_white(image);
     let scale = f64::from(SIDE) / f64::from(rgb.width().max(rgb.height()));
     let length = |side| {
@@ -256,17 +260,35 @@ fn letterbox(image: &DynamicImage) -> Vec<f32> {
             .clamp(1.0, f64::from(SIDE)) as u32
     };
     let (width, height) = (length(rgb.width()), length(rgb.height()));
-    let resized = image::imageops::resize(&rgb, width, height, FilterType::Triangle);
+    let resized = image_resize::resize::<3, _>(
+        &rgb,
+        (width, height),
+        Filter::Triangle,
+        Workers::Parallel,
+        cancel,
+    )
+    .ok_or_else(|| ApiError::new(499, "ABORT_ERR", "反推任务已取消"))?;
+    let mut lut = [0.0f32; 256];
+    for (v, slot) in lut.iter_mut().enumerate() {
+        *slot = (v as f32 / 255.0 - 0.5) / 0.5;
+    }
     let side = SIDE as usize;
     let plane = side * side;
-    let mut pixels = vec![-1.0; 3 * plane];
+    let mut pixels = vec![-1.0f32; 3 * plane];
+    let (ch0, rest) = pixels.split_at_mut(plane);
+    let (ch1, ch2) = rest.split_at_mut(plane);
     let left = ((SIDE - width) / 2) as usize;
     let top = ((SIDE - height) / 2) as usize;
-    for (x, y, pixel) in resized.enumerate_pixels() {
-        let index = (y as usize + top) * side + x as usize + left;
-        for (channel, value) in pixel.0.into_iter().enumerate() {
-            pixels[channel * plane + index] = (f32::from(value) / 255.0 - 0.5) / 0.5;
+    let w = width as usize;
+    let raw = resized.as_raw();
+    for y in 0..height as usize {
+        let dst_off = (y + top) * side + left;
+        let src_row = &raw[y * w * 3..(y + 1) * w * 3];
+        for (x, px) in src_row.chunks_exact(3).enumerate() {
+            ch0[dst_off + x] = lut[usize::from(px[0])];
+            ch1[dst_off + x] = lut[usize::from(px[1])];
+            ch2[dst_off + x] = lut[usize::from(px[2])];
         }
     }
-    pixels
+    Ok(pixels)
 }

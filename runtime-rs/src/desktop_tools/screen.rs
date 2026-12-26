@@ -1,7 +1,9 @@
 use super::{Error, Result};
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use image::{RgbImage, codecs::jpeg::JpegEncoder, imageops::FilterType};
+use huiyu_core::image_resize::{self, Filter, Workers};
+use image::{RgbImage, codecs::jpeg::JpegEncoder};
 use serde::Serialize;
+use tokio_util::sync::CancellationToken;
 
 const GRID_WIDTH: usize = 48;
 const GRID_HEIGHT: usize = 27;
@@ -98,7 +100,14 @@ fn encode_jpeg(bgra: &[u8], width: u32, height: u32, max_dim: u32, quality: u8) 
         let scale = f64::from(max_dim) / f64::from(width.max(height));
         let nw = (f64::from(width) * scale).round().max(1.0) as u32;
         let nh = (f64::from(height) * scale).round().max(1.0) as u32;
-        image::imageops::resize(&image, nw, nh, FilterType::Triangle)
+        image_resize::resize::<3, _>(
+            &image,
+            (nw, nh),
+            Filter::Triangle,
+            Workers::Parallel,
+            &CancellationToken::new(),
+        )
+        .ok_or_else(|| Error::plain("屏幕画面缩放失败"))?
     } else {
         image
     };

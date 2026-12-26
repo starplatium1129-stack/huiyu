@@ -92,11 +92,10 @@ pub async fn overlay(
         let Some((_, snapshot)) = owner.mount(&name) else {
             return Ok(None);
         };
-        let path = crate::resources::fs::child(&snapshot.root, &name)?;
-        let stat = crate::resources::fs::safe(&path, true, false)?;
-        Ok(stat
-            .filter(|stat| stat.is_file())
-            .map(|stat| (snapshot, path, stat)))
+        let checked = crate::resources::fs::safe_below_root(&snapshot.root, &name, true, false)?;
+        Ok(checked
+            .filter(|(_, stat)| stat.is_file())
+            .map(|(path, stat)| (snapshot, path, stat)))
     })
     .await;
     let Ok(Some((snapshot, path, stat))) = mounted else {

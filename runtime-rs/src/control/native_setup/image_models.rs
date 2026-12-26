@@ -221,32 +221,44 @@ pub(super) async fn resolve_files(
     token: Option<&str>,
     cancel: &CancellationToken,
 ) -> Result<Vec<Artifact>> {
-    let client = crate::http_client::tune_proxy(reqwest::Client::builder())
-        .https_only(true)
-        .connect_timeout(Duration::from_secs(15))
-        .timeout(Duration::from_secs(60))
-        .default_headers(token_header(token)?)
-        .build()
+    use futures_util::{StreamExt, stream};
+    static HF_RESOLVE_CLIENT: std::sync::OnceLock<crate::http_client::DynamicClient> =
+        std::sync::OnceLock::new();
+    let client = if let Some(cached) = HF_RESOLVE_CLIENT.get() {
+        cached.current()
+    } else {
+        let built = crate::http_client::DynamicClient::try_new(|b| {
+            b.https_only(true)
+                .connect_timeout(Duration::from_secs(15))
+                .timeout(Duration::from_secs(60))
+                .build()
+        })
         .map_err(|_| ApiError::new(502, "DOWNLOAD_FAILED", "无法建立模型连接"))?;
+        HF_RESOLVE_CLIENT.get_or_init(|| built).current()
+    };
+    let auth_headers = token_header(token)?;
+    let has_token = token.is_some_and(|s| !s.is_empty());
     let cache = service
         .config
         .ai_workspace_root
         .join("inference/.downloads/model-identities")
         .join(&model.revision);
-    let mut files = model.files.clone();
-    for file in &mut files {
+    plan::safe_directory(&cache)?;
+    let cache_dir = &cache;
+    let client_ref = &client;
+    let auth_ref = &auth_headers;
+    let mut resolved = stream::iter(model.files.iter().cloned().map(|mut file| async move {
         stopped(cancel)?;
         if !file.sha256.is_empty() {
-            continue;
+            return Ok(file);
         }
-        let cached = cache.join(&file.git_blob_id);
-        plan::safe_directory(&cache)?;
+        let cached = cache_dir.join(&file.git_blob_id);
         let local = if file.lfs {
             None
         } else {
             resources::file(root, &file.path, true)
         }
-        .or_else(|| resources::file(&cache, &file.git_blob_id, true));
+        .or_else(|| resources::file(cache_dir, &file.git_blob_id, true));
         let limit = if file.lfs {
             1024
         } else {
@@ -269,7 +281,6 @@ pub(super) async fn resolve_files(
                 return Err(ApiError::invalid("模型来源不在固定 Hugging Face 清单内"));
             }
             let url = file.url.replacen("/resolve/", "/raw/", 1);
-            let has_token = token.is_some_and(|s| !s.is_empty());
             let mut candidates = vec![url.clone()];
             if !has_token {
                 candidates.extend(crate::download_transport::public_mirrors(&url));
@@ -279,7 +290,11 @@ pub(super) async fn resolve_files(
                 let mut access_error = None;
                 let mut network_error = None;
                 for candidate in candidates {
-                    let mut response = match client.get(&candidate).send().await {
+                    let mut req = client_ref.get(&candidate);
+                    if !auth_ref.is_empty() {
+                        req = req.headers(auth_ref.clone());
+                    }
+                    let mut response = match req.send().await {
                         Ok(response) => response,
                         Err(_) => {
                             network_error = Some(ApiError::new(
@@ -360,7 +375,7 @@ pub(super) async fn resolve_files(
                 .lines()
                 .find_map(|line| line.strip_prefix("oid sha256:"))
                 .unwrap_or("");
-            if !pointer(file, sha) {
+            if !pointer(&file, sha) {
                 return Err(ApiError::invalid("模型权重指针大小或摘要无效"));
             }
             file.sha256 = sha.into();
@@ -371,15 +386,24 @@ pub(super) async fn resolve_files(
             file.sha256 = hex::encode(Sha256::digest(&data));
         }
         // Cache only a bounded model blob, never the access token or model weights.
-        plan::safe_directory(&cache)?;
-        tokio::fs::create_dir_all(&cache).await?;
+        plan::safe_directory(cache_dir)?;
+        tokio::fs::create_dir_all(cache_dir).await?;
         if !cached.exists() {
             use std::io::Write;
-            let mut temp = tempfile::NamedTempFile::new_in(&cache)?;
+            let mut temp = tempfile::NamedTempFile::new_in(cache_dir)?;
             temp.write_all(&data)?;
-            temp.persist_noclobber(&cached)
-                .map_err(|e| ApiError::from(e.error))?;
+            match temp.persist_noclobber(&cached) {
+                Ok(_) => {}
+                Err(e) if e.error.kind() == std::io::ErrorKind::AlreadyExists => {}
+                Err(e) => return Err(ApiError::from(e.error)),
+            }
         }
+        Ok(file)
+    }))
+    .buffered(4);
+    let mut files = Vec::with_capacity(model.files.len());
+    while let Some(item) = resolved.next().await {
+        files.push(item?);
     }
     Ok(files)
 }

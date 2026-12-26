@@ -236,7 +236,10 @@ fn load(
     let mut merges = String::new();
     for (file, lease) in files.iter().zip(leases) {
         if file.path.ends_with("/vocab.json") {
-            vocab = Some(serde_json::from_reader(&lease.file)?);
+            vocab = Some(serde_json::from_reader(std::io::BufReader::with_capacity(
+                64 * 1024,
+                &lease.file,
+            ))?);
         } else if file.path.ends_with("/merges.txt") {
             (&lease.file).read_to_string(&mut merges)?;
         }

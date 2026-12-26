@@ -114,7 +114,7 @@ fn path(root: &Path, hash: &str, tier: ThumbnailTier) -> Result<PathBuf> {
     if !media::valid_hash(hash) {
         return Err(invalid("Invalid thumbnail media identity"));
     }
-    schema::safe(root, format!("{CACHE_DIR}/{hash}-{}.webp", tier.pixels()))
+    schema::safe_below_verified_root(root, format!("{CACHE_DIR}/{hash}-{}.webp", tier.pixels()))
 }
 
 fn open_cached(root: &Path, hash: &str, tier: ThumbnailTier) -> Result<Option<(File, u64)>> {
@@ -127,6 +127,61 @@ fn open_cached(root: &Path, hash: &str, tier: ThumbnailTier) -> Result<Option<(F
             Ok(Some((file, meta.len())))
         }
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error.into()),
+    }
+}
+
+enum WarmProbe {
+    SourceMissing,
+    NotModified,
+    Cached(File, u64),
+    CacheMiss,
+}
+
+fn probe_warm(
+    root: &Path,
+    source_rel: &Path,
+    source_path: &Path,
+    expected_bytes: u64,
+    hash: &str,
+    tier: ThumbnailTier,
+    not_modified: bool,
+) -> Result<WarmProbe> {
+    schema::safe_below_verified_root(root, source_rel)?;
+    match fs::metadata(source_path) {
+        Ok(meta) if meta.is_file() => {
+            if meta.len() != expected_bytes {
+                return Ok(WarmProbe::SourceMissing);
+            }
+        }
+        Ok(_) => return Ok(WarmProbe::SourceMissing),
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {
+            return Err(crate::error::ApiError::new(
+                404,
+                "MEDIA_NOT_FOUND",
+                "Media file missing",
+            ));
+        }
+        Err(err) => return Err(err.into()),
+    }
+    let cache_path = path(root, hash, tier)?;
+    if not_modified {
+        return match fs::metadata(&cache_path) {
+            Ok(meta) if meta.is_file() && meta.len() > 0 => Ok(WarmProbe::NotModified),
+            Ok(_) => Ok(WarmProbe::CacheMiss),
+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(WarmProbe::CacheMiss),
+            Err(err) => Err(err.into()),
+        };
+    }
+    match File::open(&cache_path) {
+        Ok(file) => {
+            let meta = file.metadata()?;
+            if !meta.is_file() || meta.len() == 0 {
+                return Ok(WarmProbe::CacheMiss);
+            }
+            Ok(WarmProbe::Cached(file, meta.len()))
+        }
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(WarmProbe::CacheMiss),
         Err(error) => Err(error.into()),
     }
 }
@@ -279,71 +334,92 @@ pub(in crate::storage) async fn read(
     if !supports(&media.mime) || version_hash.is_some_and(|v| media.sha256 != v) {
         return Ok(None);
     }
-    if !storage
-        .verification
-        .check_source_present(storage.root.clone(), &media)
-        .await?
-    {
-        return Ok(None);
-    }
     let etag = format!("W/\"artwork-ladder-v1-{}-{}\"", media.sha256, tier.pixels());
     let immutable = version_hash.is_some();
+    let not_modified = matches_tag(&etag);
     let root = storage.root.clone();
-    let (cache_root, cache_hash) = (root.clone(), media.sha256.clone());
-    let cached = tokio::task::spawn_blocking(move || open_cached(&cache_root, &cache_hash, tier))
-        .await
-        .map_err(|_| worker_failed())??;
-    let opened = if cached.is_some() {
-        cached
-    } else {
-        // Recheck under the same per-file singleflight as other cold reads.
-        let queue = DECODERS.get_or_init(queue::Queue::new);
-        let target = path(&root, &media.sha256, tier)?;
-        let guard = tokio::select! { biased;
-            _ = cancelled.cancelled() => return Err(unavailable()),
-            guard = queue.image(target) => guard,
-        };
-        let permit = tokio::select! { biased;
-            _ = cancelled.cancelled() => return Err(unavailable()),
-            permit = queue.decoder() => permit?,
-        };
-        let verified = storage.open_media(alias).await?;
-        let (rechecked, source_closed) = (verified.media.sha256, verified.closed);
-        if rechecked != media.sha256 {
-            return Ok(None);
+    let Ok(source_rel) = media.path.strip_prefix(root.as_path()).map(Path::to_path_buf) else {
+        return Err(invalid("Media path escapes workspace"));
+    };
+    let (probe_root, probe_source, probe_hash, expected_bytes) = (
+        root.clone(),
+        media.path.clone(),
+        media.sha256.clone(),
+        media.total_bytes,
+    );
+    let probe = tokio::task::spawn_blocking(move || {
+        probe_warm(
+            &probe_root,
+            &source_rel,
+            &probe_source,
+            expected_bytes,
+            &probe_hash,
+            tier,
+            not_modified,
+        )
+    })
+    .await
+    .map_err(|_| worker_failed())??;
+    let opened = match probe {
+        WarmProbe::SourceMissing => return Ok(None),
+        WarmProbe::NotModified => {
+            return Ok(Some(ThumbnailResponse {
+                etag,
+                immutable,
+                file: None,
+            }));
         }
-        let file = verified.file.into_std().await;
-        let native = crate::file_identity::opened(&file)?;
-        let version = media::FileIdentity::of(&file)?;
-        let cache = storage.derivatives.clone();
-        let cancel = cancelled.clone();
-        tokio::task::spawn_blocking(move || {
-            let (_permit, _guard, _active, _owner) = (permit, guard, active, source_closed);
-            let mut original = Original::new(file);
-            cache
-                .1
-                .generate(&root, &media.sha256, tier, &mut original, &cancel, || {
-                    let source = schema::safe(
-                        &root,
-                        media
-                            .path
-                            .strip_prefix(root.as_path())
-                            .map_err(|_| invalid("Media path escapes workspace"))?,
-                    )?;
-                    let current = File::open(source)?;
-                    if crate::file_identity::opened(&current)? != native
-                        || media::FileIdentity::of(&current)? != version
-                    {
-                        return Err(invalid("Media changed while generating thumbnail"));
-                    }
-                    Ok(())
-                })
-        })
-        .await
-        .map_err(|_| worker_failed())??
+        WarmProbe::Cached(file, bytes) => Some((file, bytes)),
+        WarmProbe::CacheMiss => {
+            // Recheck under the same per-file singleflight as other cold reads.
+            let queue = DECODERS.get_or_init(queue::Queue::new);
+            let target = path(&root, &media.sha256, tier)?;
+            let guard = tokio::select! { biased;
+                _ = cancelled.cancelled() => return Err(unavailable()),
+                guard = queue.image(target) => guard,
+            };
+            let permit = tokio::select! { biased;
+                _ = cancelled.cancelled() => return Err(unavailable()),
+                permit = queue.decoder() => permit?,
+            };
+            let verified = storage.open_media(alias).await?;
+            let (rechecked, source_closed) = (verified.media.sha256, verified.closed);
+            if rechecked != media.sha256 {
+                return Ok(None);
+            }
+            let file = verified.file.into_std().await;
+            let native = crate::file_identity::opened(&file)?;
+            let version = media::FileIdentity::of(&file)?;
+            let cache = storage.derivatives.clone();
+            let cancel = cancelled.clone();
+            tokio::task::spawn_blocking(move || {
+                let (_permit, _guard, _active, _owner) = (permit, guard, active, source_closed);
+                let mut original = Original::new(file);
+                cache
+                    .1
+                    .generate(&root, &media.sha256, tier, &mut original, &cancel, || {
+                        let source = schema::safe_below_verified_root(
+                            &root,
+                            media
+                                .path
+                                .strip_prefix(root.as_path())
+                                .map_err(|_| invalid("Media path escapes workspace"))?,
+                        )?;
+                        let current = File::open(source)?;
+                        if crate::file_identity::opened(&current)? != native
+                            || media::FileIdentity::of(&current)? != version
+                        {
+                            return Err(invalid("Media changed while generating thumbnail"));
+                        }
+                        Ok(())
+                    })
+            })
+            .await
+            .map_err(|_| worker_failed())??
+        }
     };
     Ok(opened.map(|(file, bytes)| {
-        let file = (!matches_tag(&etag)).then(|| ThumbnailFile {
+        let file = (!not_modified).then(|| ThumbnailFile {
             file: tokio::fs::File::from_std(file),
             bytes,
             closed: storage.derivatives.1.closed.clone(),

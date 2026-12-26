@@ -1,10 +1,12 @@
-use futures_util::{StreamExt, stream, stream::FuturesUnordered};
+#[cfg(test)]
+use futures_util::stream;
+use futures_util::{StreamExt, stream::FuturesUnordered};
 use reqwest::{
     Response,
     header::{CONTENT_LENGTH, HeaderMap},
 };
 use std::{
-    collections::HashMap,
+    collections::{HashMap, VecDeque},
     convert::Infallible,
     io,
     sync::{
@@ -843,6 +845,7 @@ fn retry_after_header(response: &Response) -> Option<Duration> {
     Some(Duration::from_secs(seconds.clamp(1, 60)))
 }
 
+#[allow(clippy::too_many_arguments)]
 async fn fetch_range_segment(
     client: &reqwest::Client,
     url: &url::Url,
@@ -853,8 +856,13 @@ async fn fetch_range_segment(
     cancel: &CancellationToken,
     received_counter: &AtomicU64,
     retrying_counter: &AtomicUsize,
+    mut bytes: Vec<u8>,
 ) -> (Vec<u8>, Result<(), Error>) {
-    let mut bytes = Vec::with_capacity((end - start + 1) as usize);
+    let needed = (end - start + 1) as usize;
+    bytes.clear();
+    if bytes.capacity() < needed {
+        bytes.reserve(needed - bytes.capacity());
+    }
     let max_attempts = config.max_segment_retries.saturating_add(1).max(1);
     for attempt in 0..max_attempts {
         let offset = start + bytes.len() as u64;
@@ -968,41 +976,84 @@ pub async fn copy_parallel_ranges<W: AsyncWrite + Unpin, E>(
             etag: config.etag,
         });
     }
-    let received_counter = AtomicU64::new(config.start);
-    let retrying_counter = AtomicUsize::new(0);
+    let received_counter = Arc::new(AtomicU64::new(config.start));
+    let retrying_counter = Arc::new(AtomicUsize::new(0));
     let shared_etag = Arc::new(Mutex::new(config.etag.clone()));
     let segment_bytes = config.segment_bytes.max(1024 * 1024);
     let concurrency = config.concurrency.clamp(1, 8);
+    let buf_pool: Arc<Mutex<Vec<Vec<u8>>>> = Arc::new(Mutex::new(Vec::with_capacity(concurrency + 2)));
+
+    struct AbortOnDrop(VecDeque<tokio::task::JoinHandle<(Vec<u8>, Result<(), Error>)>>);
+    impl Drop for AbortOnDrop {
+        fn drop(&mut self) {
+            for handle in self.0.drain(..) {
+                handle.abort();
+            }
+        }
+    }
 
     let mut tick = tokio::time::interval(Duration::from_millis(250));
     tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
 
-    let mut jobs = stream::iter((config.start..config.total).step_by(segment_bytes as usize))
-        .map(|seg_start| {
+    let mut in_flight = AbortOnDrop(VecDeque::with_capacity(concurrency));
+    let mut next_start = config.start;
+    let spawn_next = |in_flight: &mut AbortOnDrop, next_start: &mut u64| {
+        while in_flight.0.len() < concurrency && *next_start < config.total {
+            let seg_start = *next_start;
             let seg_end = (seg_start + segment_bytes).min(config.total) - 1;
-            let cfg = &config;
-            let etag_ref = &shared_etag;
-            let recv_ref = &received_counter;
-            let retry_ref = &retrying_counter;
-            let u = &url;
-            async move {
+            *next_start = seg_end + 1;
+            let client = client.clone();
+            let url = url.clone();
+            let cfg = config.clone();
+            let etag_ref = Arc::clone(&shared_etag);
+            let cancel_token = cancel.clone();
+            let recv_ref = Arc::clone(&received_counter);
+            let retry_ref = Arc::clone(&retrying_counter);
+            let buf = buf_pool
+                .lock()
+                .ok()
+                .and_then(|mut pool| pool.pop())
+                .unwrap_or_default();
+            in_flight.0.push_back(tokio::spawn(async move {
                 fetch_range_segment(
-                    client, u, seg_start, seg_end, cfg, etag_ref, cancel, recv_ref, retry_ref,
+                    &client,
+                    &url,
+                    seg_start,
+                    seg_end,
+                    &cfg,
+                    &etag_ref,
+                    &cancel_token,
+                    &recv_ref,
+                    &retry_ref,
+                    buf,
                 )
                 .await
-            }
-        })
-        .buffered(concurrency);
+            }));
+        }
+    };
+
+    spawn_next(&mut in_flight, &mut next_start);
 
     let mut committed = config.start;
     loop {
+        let Some(front) = in_flight.0.front_mut() else {
+            break;
+        };
         tokio::select! {
             biased;
             _ = cancel.cancelled() => return Err(CopyError::Transfer(Error::Cancelled)),
-            segment = jobs.next() => {
-                let Some((bytes, result)) = segment else { break };
+            joined = front => {
+                let _ = in_flight.0.pop_front();
+                let (mut bytes, result) = match joined {
+                    Ok(pair) => pair,
+                    Err(_) => return Err(CopyError::Transfer(Error::Cancelled)),
+                };
                 if matches!(result, Err(Error::Cancelled)) {
                     return Err(CopyError::Transfer(Error::Cancelled));
+                }
+                // Keep all concurrent range fetches running while this segment writes to disk.
+                if result.is_ok() {
+                    spawn_next(&mut in_flight, &mut next_start);
                 }
                 if !bytes.is_empty() {
                     before_write().map_err(CopyError::Observer)?;
@@ -1012,7 +1063,15 @@ pub async fn copy_parallel_ranges<W: AsyncWrite + Unpin, E>(
                         .map_err(|error| CopyError::Transfer(Error::Io(error)))?;
                     committed += bytes.len() as u64;
                 }
+                if bytes.capacity() >= (segment_bytes as usize) / 2
+                    && let Ok(mut pool) = buf_pool.lock()
+                    && pool.len() < concurrency + 2
+                {
+                    bytes.clear();
+                    pool.push(bytes);
+                }
                 if let Err(cause) = result {
+                    drop(in_flight);
                     output
                         .flush()
                         .await

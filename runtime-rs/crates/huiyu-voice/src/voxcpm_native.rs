@@ -24,7 +24,7 @@ use std::{
         Arc, Mutex as SyncMutex, RwLock,
         atomic::{AtomicBool, Ordering},
     },
-    time::Duration,
+    time::{Duration, Instant},
 };
 use tokio::{
     io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader},
@@ -68,12 +68,23 @@ impl Drop for Worker {
     }
 }
 
-#[derive(Clone)]
+#[derive(Clone, PartialEq, Eq)]
 struct NativeVoxPaths {
     app_root: PathBuf,
     ai_root: PathBuf,
     model_dir: PathBuf,
     stderr_log: PathBuf,
+}
+
+const AVAILABILITY_CACHE_TTL: Duration = Duration::from_secs(2);
+
+struct AvailabilitySnapshot {
+    checked_at: Instant,
+    paths: NativeVoxPaths,
+    env_bin: Option<std::ffi::OsString>,
+    env_quant: Option<std::ffi::OsString>,
+    available: bool,
+    compact: bool,
 }
 
 impl From<&Settings> for NativeVoxPaths {
@@ -190,6 +201,7 @@ pub struct VoxCpmNative {
     vram_loaded: Arc<AtomicBool>,
     compact_loaded: Arc<AtomicBool>,
     failed_release: AtomicBool,
+    availability_cache: SyncMutex<Option<AvailabilitySnapshot>>,
 }
 
 impl VoxCpmNative {
@@ -204,28 +216,56 @@ impl VoxCpmNative {
             vram_loaded: Arc::new(AtomicBool::new(false)),
             compact_loaded: Arc::new(AtomicBool::new(false)),
             failed_release: AtomicBool::new(false),
+            availability_cache: SyncMutex::new(None),
         })
     }
 
     pub fn update_paths(&self, settings: &Settings) {
         *self.paths.recover_write() = NativeVoxPaths::from(settings);
+        *self.availability_cache.recover_lock() = None;
+    }
+
+    fn probe_availability(&self) -> (bool, bool) {
+        if self.failed_release.load(Ordering::Acquire) || disabled_by_env() {
+            return (false, false);
+        }
+        if self.ready() {
+            return (true, self.compact_loaded.load(Ordering::Acquire));
+        }
+        let paths = self.paths.recover_read().clone();
+        let env_bin = env::var_os("AICS_VOXCPM_NATIVE_BIN");
+        let env_quant = env::var_os("AICS_VOXCPM_QUANT");
+        {
+            let guard = self.availability_cache.recover_lock();
+            if let Some(snap) = guard.as_ref()
+                && snap.checked_at.elapsed() < AVAILABILITY_CACHE_TTL
+                && snap.paths == paths
+                && snap.env_bin == env_bin
+                && snap.env_quant == env_quant
+            {
+                return (snap.available, snap.compact);
+            }
+        }
+        let available = discover_native_binary(&paths.app_root, &paths.ai_root).is_some()
+            && native_model_files_present(&paths.model_dir);
+        let compact = available && native_quant_files_present(&paths.model_dir);
+        *self.availability_cache.recover_lock() = Some(AvailabilitySnapshot {
+            checked_at: Instant::now(),
+            paths,
+            env_bin,
+            env_quant,
+            available,
+            compact,
+        });
+        (available, compact)
     }
 
     pub fn available(&self) -> bool {
-        if self.failed_release.load(Ordering::Acquire) || disabled_by_env() {
-            return false;
-        }
-        let paths = self.paths.recover_read().clone();
-        discover_native_binary(&paths.app_root, &paths.ai_root).is_some()
-            && native_model_files_present(&paths.model_dir)
+        self.probe_availability().0
     }
 
     pub fn compact_available(&self) -> bool {
-        if !self.available() {
-            return false;
-        }
-        let paths = self.paths.recover_read().clone();
-        native_quant_files_present(&paths.model_dir)
+        self.probe_availability().1
     }
 
     pub fn coexist_kind(&self) -> VoiceCoexistKind {
@@ -508,9 +548,10 @@ impl VoxCpmNative {
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
+        let was_ready = slot.is_some();
         let mut worker = self.take_or_spawn(&mut slot).await?;
         worker.idle.cancel();
-        if self.compact_available() {
+        if !was_ready && self.compact_available() {
             worker.compact_loaded.store(true, Ordering::Release);
         }
         if let Some(comfy_guard) = comfy {
@@ -706,9 +747,10 @@ impl VoxCpmNative {
         if self.failed_release.load(Ordering::Acquire) {
             return Err(release_error());
         }
+        let was_ready = slot.is_some();
         let mut worker = self.take_or_spawn(&mut slot).await?;
         worker.idle.cancel();
-        if self.compact_available() {
+        if !was_ready && self.compact_available() {
             worker.compact_loaded.store(true, Ordering::Release);
         }
         let _voice_serial = permit.serial.clone();

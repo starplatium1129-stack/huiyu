@@ -6,7 +6,7 @@ use tokio_util::{
     task::{TaskTracker, task_tracker::TaskTrackerToken},
 };
 
-const READERS: usize = 3;
+const READERS: usize = 6;
 
 pub(super) struct Pool {
     slots: Arc<Semaphore>,

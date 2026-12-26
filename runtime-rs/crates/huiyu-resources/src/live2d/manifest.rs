@@ -41,7 +41,7 @@ pub(super) fn relative(path: &str) -> Result<&str> {
     }
     Ok(path)
 }
-pub(super) fn model_file(root: &Path, reference: &str) -> Result<PathBuf> {
+pub(super) fn model_file_in_root(canonical_root: &Path, reference: &str) -> Result<PathBuf> {
     if reference.is_empty() || reference.contains([':', '%', '?', '#', '\0']) {
         return Err(invalid("Invalid model reference"));
     }
@@ -58,12 +58,16 @@ pub(super) fn model_file(root: &Path, reference: &str) -> Result<PathBuf> {
     {
         return Err(invalid("Invalid model reference"));
     }
-    let root = root.canonicalize()?;
-    let target = root.join(path).canonicalize()?;
-    if !target.starts_with(&root) || target == root || !target.is_file() {
+    let target = canonical_root.join(path).canonicalize()?;
+    if !target.starts_with(canonical_root) || target == canonical_root || !target.is_file() {
         return Err(invalid("Model reference escapes its directory"));
     }
     Ok(target)
+}
+
+pub(super) fn model_file(root: &Path, reference: &str) -> Result<PathBuf> {
+    let canonical_root = root.canonicalize()?;
+    model_file_in_root(&canonical_root, reference)
 }
 pub(super) fn no_links(path: &Path) -> Result<()> {
     if !path.is_absolute() {

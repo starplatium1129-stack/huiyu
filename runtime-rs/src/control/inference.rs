@@ -695,11 +695,20 @@ mod muse_relay {
             let endpoint = url.join("/api/muse/connection").map_err(|_| invalid_response())?;
             let mut token = reqwest::header::HeaderValue::from_str(&token).map_err(|_| invalid_response())?;
             token.set_sensitive(true);
-            let mut response = crate::http_client::tune_proxy(reqwest::Client::builder())
-                .redirect(reqwest::redirect::Policy::none())
-                .timeout(Duration::from_secs(5))
-                .build()
-                .map_err(network_error)?
+            static MUSE_STATUS_CLIENT: std::sync::OnceLock<crate::http_client::DynamicClient> =
+                std::sync::OnceLock::new();
+            let client = if let Some(cached) = MUSE_STATUS_CLIENT.get() {
+                cached.current()
+            } else {
+                let built = crate::http_client::DynamicClient::try_new(|b| {
+                    b.redirect(reqwest::redirect::Policy::none())
+                        .timeout(Duration::from_secs(5))
+                        .build()
+                })
+                .map_err(network_error)?;
+                MUSE_STATUS_CLIENT.get_or_init(|| built).current()
+            };
+            let mut response = client
                 .get(endpoint)
                 .header("X-Token", token)
                 .header(reqwest::header::USER_AGENT, "Huiyu-Muse/1.0")

@@ -140,7 +140,7 @@ impl Catalog {
                 record
             } else {
                 let path = directory.join(snapshot_name(kind, id));
-                serde_json::from_reader(std::fs::File::open(path)?)?
+                serde_json::from_reader(std::io::BufReader::new(std::fs::File::open(path)?))?
             };
             if expected.kind != *kind
                 || expected.id != *id

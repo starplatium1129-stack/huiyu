@@ -150,7 +150,8 @@ pub fn installed_runtime_dir(dir: &Path) -> Result<RuntimeKind> {
         return Err(integrity(RECEIPT));
     }
     let reader = FileLease::open(&receipt)?.file;
-    let receipt: serde_json::Value = serde_json::from_reader(reader.take(4096))?;
+    let receipt: serde_json::Value =
+        serde_json::from_reader(std::io::BufReader::new(reader.take(4096)))?;
     if receipt["schemaVersion"] != 1 {
         return Err(integrity(RECEIPT));
     }

@@ -65,6 +65,68 @@ pub(super) fn child(root: &Path, relative_path: &str) -> Result<PathBuf> {
     }
     Ok(path)
 }
+/// Faster equivalent of `child` + `safe` when `verified_root` is an already
+/// mounted snapshot root: checks symlink/reparse on relative components only
+/// and runs a single `canonicalize()` on the leaf instead of every ancestor.
+pub(super) fn safe_below_root(
+    verified_root: &Path,
+    relative_path: &str,
+    missing: bool,
+    hardlinks: bool,
+) -> Result<Option<(PathBuf, Metadata)>> {
+    let target = child(verified_root, relative_path)?;
+    let mut cursor = verified_root.to_path_buf();
+    let mut parts = relative_path.split('/').peekable();
+    while let Some(part) = parts.next() {
+        cursor.push(part);
+        let metadata = match fs::symlink_metadata(&cursor) {
+            Ok(metadata) => metadata,
+            Err(error) if missing && error.kind() == std::io::ErrorKind::NotFound => {
+                return Ok(None);
+            }
+            Err(error) => return Err(error.into()),
+        };
+        if metadata.file_type().is_symlink() {
+            return Err(Error::new("UNSAFE_LINK", "Symbolic link rejected"));
+        }
+        #[cfg(windows)]
+        {
+            use std::os::windows::fs::MetadataExt;
+            if metadata.file_attributes() & 0x400 != 0 {
+                return Err(Error::new("UNSAFE_LINK", "Reparse point rejected"));
+            }
+        }
+        let last = parts.peek().is_none();
+        if !last {
+            if !metadata.is_dir() {
+                return Err(Error::new("UNSAFE_PATH", "Non-directory ancestor"));
+            }
+            continue;
+        }
+        if !metadata.is_file() && !metadata.is_dir() {
+            return Err(Error::new(
+                "UNSAFE_FILE",
+                "Only regular filesystem entries accepted",
+            ));
+        }
+        let real = match fs::canonicalize(&cursor) {
+            Ok(real) => real,
+            Err(error) if missing && error.kind() == std::io::ErrorKind::NotFound => {
+                return Ok(None);
+            }
+            Err(error) => return Err(error.into()),
+        };
+        if key(&real)? != key(&cursor)? {
+            return Err(Error::new("UNSAFE_LINK", "Physical path differs"));
+        }
+        if metadata.is_file() && !hardlinks && file_identity::path(&cursor, false)?.links != 1 {
+            return Err(Error::new("UNSAFE_LINK", "Hardlink rejected"));
+        }
+        return Ok(Some((target, metadata)));
+    }
+    Ok(None)
+}
+
 pub(super) fn safe(path: &Path, missing: bool, hardlinks: bool) -> Result<Option<Metadata>> {
     let path = absolute(path)?;
     if path.to_string_lossy().starts_with("\\\\") || path.to_string_lossy().starts_with("//") {
