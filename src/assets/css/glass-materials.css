@@ -137,8 +137,8 @@
     box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-bottom),var(--liquid-pill-shadow);
   }
   body :is(.nav-links,.studio-segments[role]) .animated-selection[data-liquid-moving]:not(.animated-selection--underline):not(.animated-selection--bookmark) {
-    border-color:var(--liquid-rim-top);
-    background:var(--liquid-droplet-fill);
+    border-color:color-mix(in srgb,var(--accent) 44%,var(--liquid-rim-top));
+    background:color-mix(in srgb,var(--accent) 14%,var(--liquid-droplet-fill));
     box-shadow:inset 0 1px 0 var(--liquid-rim-top),inset 0 -1px 0 var(--liquid-rim-ring),var(--liquid-shadow);
   }
   body :is(.nav-links,.studio-segments[role]) .animated-selection-highlight {
