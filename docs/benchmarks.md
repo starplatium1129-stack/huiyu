@@ -76,6 +76,9 @@
 - **SwiftShader 软件 WebGL2 慢于 CPU**：`2048×2048` 线稿反色 5 轮中位数 CPU `103.8 ms` vs 软件 WebGL2 `193.9 ms`，故仅在硬件 WebGL2 可用时启用。
 - **Linux 软件合成原生切页慢于旧通道**：Chromium 158 软件合成下点击到 DOM 就绪 `11.0 → 35.7 ms`，600 ms 内长帧 `6 → 16` 次（P95 `114.4 → 144.6 ms`），因此未默认开启。
 - **`panic = "abort"` 破坏 `catch_unwind`**：Win32 最小程序实证会让图库与 Live2D 恢复失效，发布配置保留 `unwind`。
+- **`sha2` 换 `aws-lc-rs` 与 4 MiB 读缓冲无增益（SHA-NI 同机）**：`opt-level = 3` 下 256 MiB 内存 `sha2`（`2,056 MB/s`）与 `aws-lc-rs`（`2,053 MB/s`）持平（1.00×）；256 MiB 热文件 4 MiB 缓冲（`167.21 ms`）略慢于 256 KiB（`162.09 ms`），仅补齐 `sha2` 的 `opt-level = 3`。
+- **`MangaScreen` `gaussian` / `box_blur` 条带化无收益**：`1536×2048` 上 `gaussian`（`sigma=8.0`）改行内多 tap 交错读 `4.87 → 6.64 ms`（0.73×，破坏硬件预取）；`box_blur`（`r=15`）垂直条带化 `7.60 → 7.59 ms`（1.00×），均保留原版。
+- **手写 AVX2 PNG `Up` 过滤与 SQLite 局部反优化**：手写 AVX2 `Up` 过滤（`1.48 ms`）慢于 LLVM 自动向量化（`1.25 ms`）；`tasks::read_summaries` 批量 `json_each + LEFT JOIN`（`0.709 ms`）慢于 `prepare_cached` 点查（`0.575 ms`）；`character-chat.json` Rust 并行解析（`11.6 ms`）略慢于 SQLite `json_object`（`11.1 ms`）；Windows 下 `catalog.sqlite` 维持 `PRAGMA mmap_size=0` 以避免目录替换触发 `ERROR_USER_MAPPED_FILE`。
 - **单机空白**：缺失同机 Python 显存基线与 Python MOSS 对照；实体 6/8 GB 显卡、RTX 30/50 系及 Windows 慢盘断电仍待真机补测。
 
 ---
@@ -91,3 +94,50 @@
 | **C（最简根目录）** | `AGENTS.md` **305 B** + **0 份工程文档** | **19.00** (15.33) | 14.50 (**15.00**) | **16.00** | **15.17** | **0 / 6** | 1 / 6 |
 
 - **结论**：18 / 18 次运行无一打开仓内 `.md` 文档，智能体 100% 依赖真实源码/类型与机械门禁；最简条件 C 以 **+5.25 / +5.50 分**优势胜出并拿到全场唯一 20/20 满分，据此将 `AGENTS.md` 精简至 305 B，移除 21 份零打开工程文档（216,885 B），并将反复失败模式转为类型 API、ESLint 与契约测试。
+
+---
+
+## 6. 全栈运行时、存储、图像、推理与前端实测（2026-12-26）
+
+以下数据均采自同机 Release 串行隔离基准或真实构建产物（`dist/.vite/manifest.json`）；数值与图像类优化全部通过逐字节/逐像素 **bit-exact（`max_diff = 0`）** 校验。
+
+### 6.1 SQLite 统计信息、索引与热查询（`57f0056d3`，真实 195–224 MB 目录库）
+
+| 环节 | 优化前 | 优化后 | 倍率 | 关键改动 |
+| --- | ---: | ---: | ---: | --- |
+| `catalog` 媒体分页查询 | 13.573 ms | 0.378 ms | **35.9×** | 全量 `ANALYZE` 修复 `sqlite_stat1` + 索引化 `UNION ALL` Top-K |
+| `character_relations` 关系投影 | 20.80 ms | 0.856 ms | **24.3×** | 流式早停 + 借用式轻量关系图 |
+| `character-archive.json` / `alias_cache` | 18.67 / 12.81 ms | 12.73 / 10.50 ms | **1.47× / 1.22×** | Rayon 并行零拷贝反序列化 |
+| `tasks_recovery_scan` 恢复扫描 | 2.027 ms | 0.009 ms | **225×** | `tasks_recovery_scan_v2` 覆盖全部 3 条 OR 分支 |
+| `readGalleryCatalog("counts")` | 1.169 ms | 0.247 ms | **4.73×** | 主键流式 `GROUP BY`，消除临时 B-tree |
+| `GallerySearchIndex::build` | 8.573 ms | 4.789 ms | **1.79×** | 4× `json_extract` 下沉至现有 Rayon 并行阶段 |
+| `GALLERY_BODY` 解析（4 KB / 300 KB base64） | 0.227 / 6.006 ms | 0.157 / 4.387 ms | **1.45× / 1.37×** | 借用式 `Visitor` + `IgnoredAny` 跳过无用字段 |
+
+### 6.2 图像管线与原生推理 CPU 核（`9d860245e`、`e6e213398`，全部 bit-exact）
+
+| 模块与规格 | 优化前 | 优化后 | 倍率 | 关键改动 |
+| --- | ---: | ---: | ---: | --- |
+| `image_resize` Triangle `2K→560`（RGB / RGBA） | 10.53 / 12.07 ms | 3.63 / 4.54 ms | **2.90× / 2.66×** | `FlatSpans` + 非 FMA AVX2 2 行展开 + 通道特化 |
+| `image_resize` Lanczos3 `2K→1536` / `upscale::lanczos_png` | 7.45 / 354.94 ms | 3.59 / 3.59 ms | **2.08× / 98.9×** | 替换单线程 `imageops::resize` 为共享并行缩放 |
+| Adler-32 / `MangaScreen::save_png` / `CpuFrameOperator::png` | 4.39 / 27.10 / 22.13 ms | 0.44 / 8.08 / 8.14 ms | **10.0× / 3.35× / 2.72×** | 共享多线程 PNG 编码 + AVX2 `vpmaddubsw/vpsadbw` |
+| 流式 PNG 校验（2K） | 24.68 ms | 20.16 ms | **1.22×** | 逐行流式解码，峰值堆 `~18.8–64 MB → ~16 KB` |
+| CLIPSeg `logits_mask`（`grow=16`，`1248×1824` / `2048×2048`） | 156.56 / 512.21 ms | 23.22 / 42.36 ms | **6.74× / 12.09×** | 64 列条带行主序 `f64` 前缀和 + 精确 `f32` 二分 sigmoid 阈值 |
+| Anima RCAS `sharpen`（`1248×1824` RGB / `1536×2048` RGBA） | 4.84 / 6.73 ms | 2.19 / 2.75 ms | **2.21× / 2.44×** | 非 FMA AVX2 8px 寄存器直算，移除 256 KiB LUT |
+| 终帧预览 `build_final_preview_rgba`（`1248×1824` / `1536×2048`） | 2.84 / 3.24 ms | 0.53 / 0.62 ms | **5.33× / 5.25×** | Rayon 并行 + 乘法移位消除 135 万次 `idiv` |
+| Anima Inpaint `dilate`（`1248×1824`，`grow=16` / `48`） | 42.20 / 127.17 ms | 1.99 / 3.24 ms | **21.25× / 39.27×** | AVX2 `_mm256_max_epu8`（32 px/指令）+ Rayon |
+| Anima Inpaint `paste_pixels`（`1248×1824` RGB） | 5.82 ms | 2.09 ms | **2.78×** | Rayon 并行 + 精确 `/255` 移位 |
+| MangaLine `preprocess` / `postprocess`（`2040×2040`） | 6.24 / 11.96 ms | 1.79 / 2.87 ms | **3.48× / 4.16×** | Rayon 并行，仅填充 padding 区 |
+| MangaScreen `print_screen`（`1536×2048`） | 9.57 ms | 5.38 ms | **1.78×** | 提升每行 3 组垂直切片与权重出内循环 |
+
+### 6.3 磁盘、解压、冷启动与前端构建产物（`e6e213398`、`ec78abec6`、`ca86bf340`）
+
+| 环节与规格 | 优化前 | 优化后 | 倍率 / 降幅 | 关键改动 |
+| --- | ---: | ---: | ---: | --- |
+| ZIP64 64 MiB CRC32 / Deflate+CRC+写盘端到端 | 121.89 / 153.01 ms | 2.88 / 25.15 ms | **42.34× / 6.08×** | `flate2::Crc` SIMD + 256 KiB `BufReader` + 512 KiB `BufWriter` |
+| 小文件解压父目录缓存（500 文件） | 69.28 ms | 51.67 ms | **1.34×** | `HashSet` 缓存已创建/校验目录（ZIP64 / 7z） |
+| `fast-trust-v1.json` 持久化（存量 200 + 新增 16） | 27.19 ms | 1.41 ms | **19.27×** | 单次 JSON 序列化兼喂 HMAC 与写盘 + 批量 `sync_all` |
+| GGUF 头部探测（32 MiB 文件） | 4.461 ms | 0.032 ms | **139.41×** | 256 KiB 起步按需倍增至 16 MiB 上限 |
+| `serde_json::from_reader`（1,292 KiB / 49,408 token `vocab.json`） | 1,197.05 ms | 10.12 ms | **118.33×** | 为 4 处裸 `File` JSON 读取补齐 `BufReader(64K)` |
+| Live2D 150 文件扫描 / 50× 资源包 overlay `safe()` | 19.93 / 24.02 ms | 5.65 / 3.34 ms | **3.53× / 7.18×** | 目录根单次 `canonicalize` + 去重校验 + `safe_below_root` |
+| 前端路由拆包（`/studio-projects` / `/gallery` JS union） | 1,111.2 / 1,059.2 KiB | 1,038.9 / 986.9 KiB | **−72.3 KiB JS** | 剥离 `_workspace-shared`（4.88 KiB），非首页不再拖入 48.3 KiB `home-surface.css` |
+| PSD 导入主线程入口（`psdIkiLauncher`） | 477.5 KiB | 1.34 KiB | **−99.7%** | 拆分 Worker 启动器，主线程不再静态打包 `ag-psd` 与 `@ikijs/editor` |
