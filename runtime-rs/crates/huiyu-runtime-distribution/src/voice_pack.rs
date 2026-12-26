@@ -13,9 +13,9 @@ use huiyu_core::{
 };
 use serde::Deserialize;
 use std::{
-    collections::HashMap,
+    collections::{HashMap, HashSet},
     fs::{self, File},
-    io::Write,
+    io::{BufWriter, Write},
     path::{Component, Path, PathBuf},
     sync::LazyLock,
 };
@@ -212,34 +212,49 @@ fn safe_extract_voice_pack(
     let table = zip64::crc32_table();
     let mut buf = vec![0u8; 256 * 1024];
     let mut extracted_profiles = Vec::new();
+    let mut created_dirs = HashSet::<PathBuf>::new();
+    created_dirs.insert(dest_root.to_path_buf());
 
     for entry in &entries {
         stopped(cancel)?;
         if entry.name.ends_with('/') {
             let trimmed = entry.name.trim_end_matches('/');
             if !trimmed.is_empty() {
-                fs::create_dir_all(dest_root.join(trimmed))?;
+                let dir = dest_root.join(trimmed);
+                if !created_dirs.contains(&dir) {
+                    fs::create_dir_all(&dir)?;
+                    created_dirs.insert(dir);
+                }
             }
             continue;
         }
         let target = dest_root.join(&entry.name);
-        if let Some(parent) = target.parent() {
+        if let Some(parent) = target.parent()
+            && !created_dirs.contains(parent)
+        {
             fs::create_dir_all(parent)?;
+            created_dirs.insert(parent.to_path_buf());
         }
         zip64::seek_entry_data(file, entry, data_limit, true)
             .map_err(|e| e.into_api_error("语音包解压已取消"))?;
         let parent_dir = target.parent().unwrap_or(dest_root);
         let mut staging = tempfile::NamedTempFile::new_in(parent_dir)?;
-        let (written, crc) = zip64::stream_entry(
-            file,
-            entry,
-            entry.uncompressed_size,
-            &table,
-            &mut buf,
-            cancel,
-            |chunk| staging.write_all(chunk),
-        )
-        .map_err(|e| e.into_api_error("语音包解压已取消"))?;
+        let cap = (entry.uncompressed_size as usize).clamp(8 * 1024, 512 * 1024);
+        let (written, crc) = {
+            let mut writer = BufWriter::with_capacity(cap, staging.as_file_mut());
+            let res = zip64::stream_entry(
+                file,
+                entry,
+                entry.uncompressed_size,
+                &table,
+                &mut buf,
+                cancel,
+                |chunk| writer.write_all(chunk),
+            )
+            .map_err(|e| e.into_api_error("语音包解压已取消"))?;
+            writer.flush()?;
+            res
+        };
         if written != entry.uncompressed_size || crc != entry.crc32 {
             return Err(ApiError::new(
                 502,

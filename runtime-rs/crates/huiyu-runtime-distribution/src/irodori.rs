@@ -17,7 +17,7 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::HashSet,
     fs,
-    io::{self, Read, Write},
+    io::{self, BufWriter, Read, Write},
     path::{Path, PathBuf},
     sync::LazyLock,
 };
@@ -778,11 +778,13 @@ fn unpack(
         #[cfg(windows)]
         let _pins = verified_file::pin_parents(&destination.join(&pin.path))?;
         let path = destination.join(&pin.path);
-        let mut file = fs::OpenOptions::new()
+        let file = fs::OpenOptions::new()
             .create_new(true)
             .write(true)
             .read(true)
             .open(&path)?;
+        let cap = (pin.bytes as usize).clamp(8 * 1024, 512 * 1024);
+        let mut writer = BufWriter::with_capacity(cap, file);
         let mut hash = aws_lc_rs::digest::Context::new(&aws_lc_rs::digest::SHA256);
         let (written, crc) = zip64::stream_entry(
             &mut archive.file,
@@ -792,12 +794,13 @@ fn unpack(
             &mut buffer,
             cancel,
             |chunk| {
-                file.write_all(chunk)?;
+                writer.write_all(chunk)?;
                 hash.update(chunk);
                 Ok(())
             },
         )
         .map_err(|e| e.into_api_error("Irodori 安装已取消"))?;
+        let file = writer.into_inner().map_err(|e| e.into_error())?;
         if written != pin.bytes
             || crc != entry.crc32
             || hex::encode(hash.finish().as_ref()) != pin.sha256

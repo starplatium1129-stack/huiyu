@@ -279,9 +279,13 @@ pub fn install(
         }
         return Err(error.into());
     }
-    for (file, fingerprint) in verified {
-        crate::fast_trust::record_verified(&target.join(&file.path), &file.sha256, &fingerprint);
-    }
+    let paths: Vec<std::path::PathBuf> = verified.iter().map(|(file, _)| target.join(&file.path)).collect();
+    crate::fast_trust::record_verified_batch(
+        paths
+            .iter()
+            .zip(&verified)
+            .map(|(path, (file, fingerprint))| (path.as_path(), file.sha256.as_str(), fingerprint)),
+    );
     Ok(())
 }
 

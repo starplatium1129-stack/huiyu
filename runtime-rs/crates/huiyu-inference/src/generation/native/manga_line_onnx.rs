@@ -87,27 +87,50 @@ fn infer(
     let (shape, values) = result
         .try_extract_tensor::<f32>()
         .map_err(onnx_runtime::ort_error)?;
+    use rayon::prelude::*;
     if &**shape != [1, 1, padded_height as i64, padded_width as i64]
-        || values.iter().any(|value| !value.is_finite())
+        || values
+            .par_chunks(65536)
+            .any(|chunk| chunk.iter().any(|value| !value.is_finite()))
     {
         return Err(invalid());
     }
     // Keep the model's existing u8 line semantics with the worker's pen polarity.
-    Ok(values
-        .chunks_exact(padded_width)
-        .take(image.height() as usize)
-        .flat_map(|row| row[..image.width() as usize].iter())
-        .map(|&value| 1.0 - value.clamp(0.0, 255.0).trunc() / 255.0)
-        .collect())
+    let w = image.width() as usize;
+    let h = image.height() as usize;
+    let mut out = vec![0.0f32; w * h];
+    out.par_chunks_exact_mut(w)
+        .zip(values.par_chunks_exact(padded_width).take(h))
+        .for_each(|(dst, src)| {
+            for (d, &value) in dst.iter_mut().zip(&src[..w]) {
+                *d = 1.0 - value.clamp(0.0, 255.0).trunc() / 255.0;
+            }
+        });
+    Ok(out)
 }
 
 fn preprocess(image: &RgbImage) -> (usize, usize, Vec<f32>) {
+    use rayon::prelude::*;
+    let w = image.width() as usize;
+    let h = image.height() as usize;
     let width = image.width().next_multiple_of(16) as usize;
     let height = image.height().next_multiple_of(16) as usize;
-    let mut data = vec![255.0; width * height];
-    for (x, y, pixel) in image.enumerate_pixels() {
-        let [red, green, blue] = pixel.0.map(f32::from);
-        data[y as usize * width + x as usize] = 0.299 * red + 0.587 * green + 0.114 * blue;
-    }
+    let raw = image.as_raw();
+    let mut data = vec![0.0f32; width * height];
+    data.par_chunks_exact_mut(width)
+        .enumerate()
+        .for_each(|(y, dst)| {
+            if y < h {
+                let src = &raw[y * w * 3..(y + 1) * w * 3];
+                for (out, px) in dst[..w].iter_mut().zip(src.chunks_exact(3)) {
+                    *out = 0.299 * f32::from(px[0])
+                        + 0.587 * f32::from(px[1])
+                        + 0.114 * f32::from(px[2]);
+                }
+                dst[w..].fill(255.0);
+            } else {
+                dst.fill(255.0);
+            }
+        });
     (width, height, data)
 }

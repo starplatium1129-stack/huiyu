@@ -99,11 +99,15 @@ struct Document<T> {
 }
 
 impl Disk {
-    fn authenticate(&self, receipts: &[impl Serialize]) -> serde_json::Result<Hmac<Sha256>> {
+    fn authenticate_raw(&self, raw_receipts: &[u8]) -> Hmac<Sha256> {
         let mut mac = Hmac::<Sha256>::new_from_slice(&self.key).expect("fixed-size HMAC key");
         mac.update(b"huiyu-fast-trust-v1\0");
-        mac.update(&serde_json::to_vec(receipts)?);
-        Ok(mac)
+        mac.update(raw_receipts);
+        mac
+    }
+
+    fn authenticate(&self, receipts: &[impl Serialize]) -> serde_json::Result<Hmac<Sha256>> {
+        Ok(self.authenticate_raw(&serde_json::to_vec(receipts)?))
     }
 
     fn read(&self) -> Option<HashMap<String, Receipt>> {
@@ -133,7 +137,7 @@ impl Disk {
         )
     }
 
-    fn persist(&self, receipts: Vec<&Receipt>) -> io::Result<()> {
+    fn persist_raw(&self, raw_receipts: &[u8]) -> io::Result<()> {
         check_parents(&self.path)?;
         #[cfg(windows)]
         let _pins = crate::verified_file::pin_parents(&self.path)?;
@@ -143,45 +147,73 @@ impl Disk {
             Ok(_) => return Err(io::Error::other("Unsafe trust receipt destination")),
             Err(error) => return Err(error),
         }
-        let mac = hex::encode(self.authenticate(&receipts)?.finalize().into_bytes());
+        let mac = hex::encode(self.authenticate_raw(raw_receipts).finalize().into_bytes());
         let mut temp = tempfile::NamedTempFile::new_in(self.path.parent().expect("cache parent"))?;
         {
-            // The serializer makes several writes per field. Buffer them before
-            // syncing the signed receipt snapshot under the cache lock.
             let mut writer = BufWriter::new(&mut temp);
-            serde_json::to_writer(&mut writer, &Document { receipts, mac })?;
+            writer.write_all(b"{\"receipts\":")?;
+            writer.write_all(raw_receipts)?;
+            writer.write_all(b",\"mac\":\"")?;
+            writer.write_all(mac.as_bytes())?;
+            writer.write_all(b"\"}")?;
             writer.flush()?;
         }
         temp.as_file().sync_all()?;
         temp.persist(&self.path).map_err(|error| error.error)?;
         Ok(())
     }
+
+    #[cfg(test)]
+    fn persist(&self, receipts: Vec<&Receipt>) -> io::Result<()> {
+        let raw = serde_json::to_vec(&receipts).map_err(io::Error::other)?;
+        self.persist_raw(&raw)
+    }
 }
 
 impl Cache {
     fn insert(&mut self, receipt: Receipt) {
-        self.entries.insert(receipt.canonical_path.clone(), receipt);
+        self.insert_many(std::iter::once(receipt));
+    }
+
+    fn insert_many(&mut self, receipts: impl IntoIterator<Item = Receipt>) {
+        let mut added = false;
+        for receipt in receipts {
+            self.entries.insert(receipt.canonical_path.clone(), receipt);
+            added = true;
+        }
+        if !added {
+            return;
+        }
         let mut ordered: Vec<_> = self.entries.values().collect();
         ordered.sort_unstable_by_key(|receipt| std::cmp::Reverse(receipt.recorded_ns));
         let mut remaining = MAX_JSON - 128;
-        let keep = ordered
-            .iter()
-            .take(MAX_ENTRIES)
-            .take_while(|receipt| {
-                let size = serde_json::to_vec(receipt).map_or(MAX_JSON, |bytes| bytes.len() + 1);
-                if size > remaining {
-                    return false;
-                }
-                remaining -= size;
-                true
-            })
-            .count();
+        let mut raw_receipts = Vec::with_capacity((ordered.len().min(MAX_ENTRIES) * 256).min(MAX_JSON));
+        raw_receipts.push(b'[');
+        let mut keep = 0usize;
+        let mut item_buf = Vec::with_capacity(256);
+        for receipt in ordered.iter().take(MAX_ENTRIES) {
+            item_buf.clear();
+            if serde_json::to_writer(&mut item_buf, receipt).is_err() {
+                break;
+            }
+            let size = item_buf.len() + 1;
+            if size > remaining {
+                break;
+            }
+            remaining -= size;
+            if keep > 0 {
+                raw_receipts.push(b',');
+            }
+            raw_receipts.extend_from_slice(&item_buf);
+            keep += 1;
+        }
+        raw_receipts.push(b']');
         let evicted: Vec<_> = ordered
             .drain(keep..)
             .map(|receipt| receipt.canonical_path.clone())
             .collect();
         if let Some(disk) = &self.disk {
-            let _ = disk.persist(ordered);
+            let _ = disk.persist_raw(&raw_receipts);
         }
         for key in evicted {
             self.entries.remove(&key);
@@ -368,6 +400,34 @@ fn lookup(
 /// Seed using the fingerprint of the same file that passed install verification.
 pub fn record_verified(path: &Path, sha256: &str, fingerprint: &Fingerprint) {
     record(path, sha256, fingerprint, None);
+}
+
+/// Seed multiple verified files from a single install batch with one atomic persist.
+pub fn record_verified_batch<'a>(
+    items: impl IntoIterator<Item = (&'a Path, &'a str, &'a Fingerprint)>,
+) {
+    let now = nanos(SystemTime::now());
+    let mut receipts = Vec::new();
+    for (idx, (path, sha256, fingerprint)) in items.into_iter().enumerate() {
+        if let Ok(lease) = FileLease::open(path)
+            && Fingerprint::of(&lease.file).is_ok_and(|current| current == *fingerprint)
+            && let Ok(canonical_path) = canonical_path(path)
+        {
+            receipts.push(Receipt {
+                canonical_path,
+                fingerprint: fingerprint.clone(),
+                sha256: sha256.to_owned(),
+                recorded_ns: now + idx as i128,
+                graph_model: None,
+            });
+        }
+    }
+    if !receipts.is_empty() {
+        CACHE
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .insert_many(receipts);
+    }
 }
 
 pub fn record_graph(

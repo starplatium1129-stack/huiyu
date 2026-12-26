@@ -59,7 +59,7 @@ pub async fn managed_file(
         id: "native-setup".into(),
         check_space,
         allow_mirror,
-        parallel_ranges: false,
+        parallel_ranges: true,
         #[cfg(windows)]
         archive_checks: Some(archive_checks),
     };

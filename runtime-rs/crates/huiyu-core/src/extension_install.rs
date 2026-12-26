@@ -2,10 +2,10 @@
 //! never the archive name, its paths or an adjacent checksum file.
 use crate::zip64::{self, ZipLimits};
 use std::{
-    collections::HashSet,
+    collections::{HashMap, HashSet},
     fs,
-    io::{self, Write},
-    path::Path,
+    io::{self, BufWriter, Write},
+    path::{Path, PathBuf},
 };
 use tokio_util::sync::CancellationToken;
 
@@ -44,10 +44,15 @@ fn unpack(path: &Path, stage: &Path, directory: &str, files: &[(&str, u64)]) -> 
     if entries.len() != files.len() {
         return Err(zip_invalid());
     }
-    let mut seen = HashSet::new();
+    let entry_map: HashMap<&str, &zip64::ZipEntry> = entries
+        .iter()
+        .map(|entry| (entry.name.as_str(), entry))
+        .collect();
+    let mut seen = HashSet::with_capacity(files.len());
+    let mut safe_parents = HashSet::<PathBuf>::new();
     let table = zip64::crc32_table();
     let cancel = CancellationToken::new();
-    let mut buf = vec![0u8; 64 * 1024];
+    let mut buf = vec![0u8; 256 * 1024];
     for &(name, size) in files {
         if !name.split('/').all(|part| {
             !part.is_empty()
@@ -62,9 +67,9 @@ fn unpack(path: &Path, stage: &Path, directory: &str, files: &[(&str, u64)]) -> 
             return Err(zip_invalid());
         }
         let expected = format!("{directory}/{name}");
-        let entry = entries
-            .iter()
-            .find(|entry| entry.name == expected)
+        let entry = entry_map
+            .get(expected.as_str())
+            .copied()
             .ok_or_else(zip_invalid)?;
         let directory_attr = ((entry.external_attrs >> 16) & 0o170000) == 0o040000;
         if !seen.insert(expected)
@@ -76,12 +81,17 @@ fn unpack(path: &Path, stage: &Path, directory: &str, files: &[(&str, u64)]) -> 
             return Err(zip_invalid());
         }
         let out = stage.join(name);
-        fs::create_dir_all(out.parent().unwrap())?;
-        if !safe_dir(out.parent().unwrap()) {
-            return Err(zip_invalid());
+        let parent = out.parent().unwrap();
+        if !safe_parents.contains(parent) {
+            fs::create_dir_all(parent)?;
+            if !safe_dir(parent) {
+                return Err(zip_invalid());
+            }
+            safe_parents.insert(parent.to_path_buf());
         }
         zip64::seek_entry_data(&mut archive, entry, cd_offset, true).map_err(|_| zip_invalid())?;
-        let mut file = fs::File::create_new(out)?;
+        let file = fs::File::create_new(out)?;
+        let mut writer = BufWriter::with_capacity((size as usize).clamp(8 * 1024, 512 * 1024), file);
         let (written, crc) = zip64::stream_entry(
             &mut archive,
             entry,
@@ -89,9 +99,10 @@ fn unpack(path: &Path, stage: &Path, directory: &str, files: &[(&str, u64)]) -> 
             &table,
             &mut buf,
             &cancel,
-            |chunk| file.write_all(chunk),
+            |chunk| writer.write_all(chunk),
         )
         .map_err(|_| zip_invalid())?;
+        writer.flush()?;
         if written != size || crc != entry.crc32 {
             return Err(zip_invalid());
         }

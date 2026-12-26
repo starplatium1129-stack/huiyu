@@ -6,7 +6,7 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
-    collections::{BTreeMap, HashSet}, fs::{self, File}, io::{Read, Write},
+    collections::{BTreeMap, HashSet}, fs::{self, File}, io::{BufWriter, Read, Write},
     path::{Path, PathBuf}, sync::LazyLock,
 };
 use tokio_util::sync::CancellationToken;
@@ -420,7 +420,9 @@ where
                     use std::os::windows::fs::OpenOptionsExt;
                     options.share_mode(1);
                 }
-                let mut out_file = options.open(&out_path)?;
+                let out_file = options.open(&out_path)?;
+                let cap = (entry.uncompressed_size as usize).clamp(8 * 1024, 512 * 1024);
+                let mut writer = BufWriter::with_capacity(cap, out_file);
 
                 let need_sha = variant.server_files.contains_key(&entry.name);
                 let mut sha_ctx = need_sha
@@ -433,7 +435,7 @@ where
                     &mut buf,
                     cancel,
                     |chunk| {
-                        out_file.write_all(chunk)?;
+                        writer.write_all(chunk)?;
                         if let Some(ctx) = &mut sha_ctx {
                             ctx.update(chunk);
                         }
@@ -441,6 +443,7 @@ where
                     },
                 )
                 .map_err(|e| e.into_api_error("准备已取消"))?;
+                let out_file = writer.into_inner().map_err(|e| e.into_error())?;
                 out_file.sync_all()?;
                 if need_sha && let Ok(fingerprint) = crate::fast_trust::Fingerprint::of(&out_file) {
                     fingerprints.insert(entry.name.clone(), fingerprint);
@@ -615,11 +618,18 @@ where
             ));
         }
 
-        for (name, fingerprint) in fingerprints {
-            crate::fast_trust::record_verified(
-                &target_dir.join(&name), &verified_server_files[&name], &fingerprint,
-            );
-        }
+        let receipt_items: Vec<(PathBuf, &str, _)> = fingerprints
+            .into_iter()
+            .map(|(name, fingerprint)| {
+                let sha = verified_server_files[&name].as_str();
+                (target_dir.join(&name), sha, fingerprint)
+            })
+            .collect();
+        crate::fast_trust::record_verified_batch(
+            receipt_items
+                .iter()
+                .map(|(path, sha, fp)| (path.as_path(), *sha, fp)),
+        );
         if let Some(backup) = backup_dir {
             let _ = fs::remove_dir_all(&backup);
         }

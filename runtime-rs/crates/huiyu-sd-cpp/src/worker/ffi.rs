@@ -1,7 +1,6 @@
 //! Private to the isolated worker. ABI from stable-diffusion.h at 6f3aac6.
 //! The gateway pins every DLL and input file for the entire child lifetime.
 use super::{Event, Launch, MAX_PREVIEW, Mapping, Request, encode, invalid, pixels};
-use image::RgbImage;
 use libloading::os::windows::{
     LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR, LOAD_LIBRARY_SEARCH_SYSTEM32, Library,
 };
@@ -374,58 +373,68 @@ impl ProgressQueue {
     }
 }
 
-fn resize_preview_rgb(image: &RgbImage, width: u32, height: u32) -> RgbImage {
-    let (source_w, source_h) = image.dimensions();
-    let (x_ratio, y_ratio) = (source_w as f32 / width as f32, source_h as f32 / height as f32);
-    // Keep imageops::thumbnail's downscale windows and integer rounding.
-    // Both axes are nonempty and never enlarged; no interpolated gaps occur.
-    let span = |index: u32, ratio: f32, limit: u32| {
-        let edge = index as f32 * ratio;
-        let first = (edge.ceil() as u32).min(limit - 1);
-        let last = ((edge + ratio).ceil() as u32).clamp(first, limit);
-        (first as usize, last as usize)
-    };
-    let cols: Vec<_> = (0..width).map(|x| span(x, x_ratio, source_w)).collect();
-    let stride = source_w as usize * 3;
-    let mut output = RgbImage::new(width, height);
-    for (y, row) in output.as_mut().chunks_exact_mut(width as usize * 3).enumerate() {
-        let (start, end) = span(y as u32, y_ratio, source_h);
-        let rows = &image.as_raw()[start * stride..end * stride];
-        for ((left, right), pixel) in cols.iter().copied().zip(row.chunks_exact_mut(3)) {
-            let mut sum = [0u32; 3];
-            for source in rows.chunks_exact(stride) {
-                for p in source[left * 3..right * 3].chunks_exact(3) {
-                    sum[0] += u32::from(p[0]);
-                    sum[1] += u32::from(p[1]);
-                    sum[2] += u32::from(p[2]);
-                }
-            }
-            let count = ((right - left) * (end - start)) as u32;
-            pixel.copy_from_slice(&sum.map(|channel| ((channel + count / 2) / count) as u8));
-        }
-    }
-    output
-}
-
 fn encode_preview_rgba(w: u32, h: u32, bytes: Vec<u8>) -> Option<(u32, u32, Vec<u8>)> {
     if w == 0 || h == 0 {
         return None;
     }
-    let image = RgbImage::from_raw(w, h, bytes)?;
+    let expected = (w as usize).checked_mul(h as usize)?.checked_mul(3)?;
+    if bytes.len() != expected {
+        return None;
+    }
     let max = w.max(h);
-    let scaled = if max > 384 {
-        resize_preview_rgb(&image, (w * 384 / max).max(1), (h * 384 / max).max(1))
+    let (sw, sh) = if max > 384 {
+        ((w * 384 / max).max(1), (h * 384 / max).max(1))
     } else {
-        image
+        (w, h)
     };
-    let (sw, sh) = scaled.dimensions();
     let byte_len = (sw as usize).checked_mul(sh as usize)?.checked_mul(4)?;
     if byte_len == 0 || byte_len > MAX_PREVIEW {
         return None;
     }
-    let mut rgba = Vec::with_capacity(byte_len);
-    for px in scaled.as_raw().chunks_exact(3) {
-        rgba.extend_from_slice(&[px[0], px[1], px[2], 255]);
+    if sw == w && sh == h {
+        let mut rgba = vec![255u8; byte_len];
+        for (dst, px) in rgba.chunks_exact_mut(4).zip(bytes.chunks_exact(3)) {
+            dst[0] = px[0];
+            dst[1] = px[1];
+            dst[2] = px[2];
+        }
+        return Some((sw, sh, rgba));
+    }
+    let (x_ratio, y_ratio) = (w as f32 / sw as f32, h as f32 / sh as f32);
+    // Keep imageops::thumbnail's downscale windows and integer rounding,
+    // fused directly into RGBA output without an intermediate RgbImage copy.
+    let span = |index: u32, ratio: f32, limit: u32| {
+        let edge = index as f32 * ratio;
+        let first = (edge.ceil() as u32).min(limit - 1);
+        let last = ((edge + ratio).ceil() as u32).clamp(first + 1, limit);
+        (first as usize, last as usize)
+    };
+    let cols: Vec<_> = (0..sw).map(|x| span(x, x_ratio, w)).collect();
+    let stride = w as usize * 3;
+    let mut rgba = vec![0u8; byte_len];
+    for (y, row) in rgba.chunks_exact_mut(sw as usize * 4).enumerate() {
+        let (start, end) = span(y as u32, y_ratio, h);
+        let rows = &bytes[start * stride..end * stride];
+        let dy = end - start;
+        for (&(left, right), pixel) in cols.iter().zip(row.chunks_exact_mut(4)) {
+            let mut r = 0u32;
+            let mut g = 0u32;
+            let mut b = 0u32;
+            for source in rows.chunks_exact(stride) {
+                for p in source[left * 3..right * 3].chunks_exact(3) {
+                    r += u32::from(p[0]);
+                    g += u32::from(p[1]);
+                    b += u32::from(p[2]);
+                }
+            }
+            let count = ((right - left) * dy) as u32;
+            let half = count >> 1;
+            let mul = ((1u64 << 32) + u64::from(count) - 1) / u64::from(count);
+            pixel[0] = ((u64::from(r + half) * mul) >> 32) as u8;
+            pixel[1] = ((u64::from(g + half) * mul) >> 32) as u8;
+            pixel[2] = ((u64::from(b + half) * mul) >> 32) as u8;
+            pixel[3] = 255;
+        }
     }
     Some((sw, sh, rgba))
 }

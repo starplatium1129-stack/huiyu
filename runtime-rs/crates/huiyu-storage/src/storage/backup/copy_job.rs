@@ -26,17 +26,24 @@ pub(super) fn backup(c: &Files, id: &str, source: Option<(Connection, i64)>) -> 
             value
         };
         let items = manifest["media"].as_array().unwrap();
-        for (index, item) in items.iter().enumerate() {
-            c.progress("copying-media", index as u64, items.len() as u64);
-            let hash = string(item, "hash")?;
-            copy(
-                c,
-                &c.root,
-                &directory,
-                &object_relative(hash)?,
-                &json!({"bytes":item["bytes"],"sha256":hash}),
-            )?;
+        let total = items.len() as u64;
+        use rayon::prelude::*;
+        for (batch, group) in items.chunks(4).enumerate() {
+            c.progress("copying-media", (batch * 4) as u64, total);
+            c.check_cancel()?;
+            group.par_iter().try_for_each(|item| {
+                let hash = string(item, "hash")?;
+                copy(
+                    c,
+                    &c.root,
+                    &directory,
+                    &object_relative(hash)?,
+                    &json!({"bytes":item["bytes"],"sha256":hash}),
+                )?;
+                Ok::<(), ApiError>(())
+            })?;
         }
+        c.progress("copying-media", total, total);
         marker(
             &directory,
             "workspace.json",

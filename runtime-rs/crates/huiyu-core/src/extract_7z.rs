@@ -1,8 +1,9 @@
 use crate::file_paths;
 use sevenz_rust2::{ArchiveReader, Password};
 use std::{
+    collections::HashSet,
     fs::{self, File},
-    io::{self, Write},
+    io::{self, BufWriter, Write},
     path::{Component, Path, PathBuf},
     time::Instant,
 };
@@ -118,6 +119,37 @@ fn safe_relative(name: &str) -> io::Result<PathBuf> {
     Ok(out)
 }
 
+fn ensure_clean_dir(
+    root: &Path,
+    dir: &Path,
+    verified_dirs: &mut HashSet<PathBuf>,
+) -> io::Result<()> {
+    if verified_dirs.contains(dir) {
+        return Ok(());
+    }
+    ensure_clean_ancestors(root, dir)?;
+    fs::create_dir_all(dir)?;
+    ensure_clean_ancestors(root, dir)?;
+    verified_dirs.insert(dir.to_path_buf());
+    Ok(())
+}
+
+fn copy_with_buf(
+    reader: &mut dyn io::Read,
+    writer: &mut impl Write,
+    buf: &mut [u8],
+) -> io::Result<()> {
+    loop {
+        let n = reader.read(buf)?;
+        if n == 0 {
+            break;
+        }
+        writer.write_all(&buf[..n])?;
+    }
+    Ok(())
+}
+
+#[allow(clippy::too_many_arguments)]
 fn process_entry(
     entry: &sevenz_rust2::ArchiveEntry,
     reader: &mut dyn io::Read,
@@ -125,6 +157,8 @@ fn process_entry(
     total: u64,
     done: &mut u64,
     last_report: &mut Instant,
+    verified_dirs: &mut HashSet<PathBuf>,
+    copy_buf: &mut [u8],
 ) -> std::result::Result<bool, sevenz_rust2::Error> {
     *done += 1;
     if entry.is_anti_item {
@@ -136,19 +170,21 @@ fn process_entry(
         return Ok(true);
     }
     let target = root.join(&rel);
-    ensure_clean_ancestors(root, &target)
-        .map_err(|e| sevenz_rust2::Error::Other(e.to_string().into()))?;
     if entry.is_directory {
-        fs::create_dir_all(&target)?;
+        ensure_clean_dir(root, &target, verified_dirs)
+            .map_err(|e| sevenz_rust2::Error::Other(e.to_string().into()))?;
     } else {
         if let Some(parent) = target.parent() {
-            fs::create_dir_all(parent)?;
-            ensure_clean_ancestors(root, parent)
+            ensure_clean_dir(root, parent, verified_dirs)
                 .map_err(|e| sevenz_rust2::Error::Other(e.to_string().into()))?;
         }
-        let mut out = File::create(&target)?;
-        io::copy(reader, &mut out)?;
-        out.flush()?;
+        check_no_reparse_if_present(&target)
+            .map_err(|e| sevenz_rust2::Error::Other(e.to_string().into()))?;
+        let out = File::create(&target)?;
+        let cap = (entry.size as usize).clamp(8 * 1024, 512 * 1024);
+        let mut writer = BufWriter::with_capacity(cap, out);
+        copy_with_buf(reader, &mut writer, copy_buf)?;
+        writer.flush()?;
     }
     if last_report.elapsed().as_millis() >= 200 || *done == total {
         *last_report = Instant::now();
@@ -176,9 +212,21 @@ fn extract(archive: &Path, destination: &Path) -> io::Result<()> {
     let total = reader.archive().files.len() as u64;
     let mut done = 0u64;
     let mut last_report = Instant::now();
+    let mut verified_dirs = HashSet::new();
+    verified_dirs.insert(root.clone());
+    let mut copy_buf = vec![0u8; 512 * 1024];
     reader
         .for_each_entries(|entry, reader| {
-            process_entry(entry, reader, &root, total, &mut done, &mut last_report)
+            process_entry(
+                entry,
+                reader,
+                &root,
+                total,
+                &mut done,
+                &mut last_report,
+                &mut verified_dirs,
+                &mut copy_buf,
+            )
         })
         .map_err(|e| io::Error::other(format!("解压 .7z 运行包失败：{e}")))?;
     Ok(())

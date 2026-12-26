@@ -210,9 +210,11 @@ fn build_final_preview_rgba(rgb: &[u8], w: u32, h: u32) -> Option<(u32, u32, Vec
     }
     let total_px = u64::from(w).checked_mul(u64::from(h))?;
     if total_px <= MAX_FINAL_PREVIEW_PIXELS {
-        let mut rgba = Vec::with_capacity((total_px as usize) * 4);
-        for px in rgb.chunks_exact(3) {
-            rgba.extend_from_slice(&[px[0], px[1], px[2], 255]);
+        let mut rgba = vec![255u8; (total_px as usize) * 4];
+        for (dst, px) in rgba.chunks_exact_mut(4).zip(rgb.chunks_exact(3)) {
+            dst[0] = px[0];
+            dst[1] = px[1];
+            dst[2] = px[2];
         }
         return Some((w, h, rgba));
     }
@@ -233,26 +235,36 @@ fn build_final_preview_rgba(rgb: &[u8], w: u32, h: u32) -> Option<(u32, u32, Vec
     };
     let cols: Vec<(usize, usize)> = (0..dst_w).map(|x| span(x, x_ratio, w)).collect();
     let stride = w as usize * 3;
-    let mut rgba = vec![255u8; dst_px * 4];
-    for (y, row) in rgba.chunks_exact_mut(dst_w as usize * 4).enumerate() {
-        let (start, end) = span(y as u32, y_ratio, h);
-        let rows = &rgb[start * stride..end * stride];
-        for ((left, right), pixel) in cols.iter().copied().zip(row.chunks_exact_mut(4)) {
-            let mut sum = [0u32; 3];
-            for source in rows.chunks_exact(stride) {
-                for p in source[left * 3..right * 3].chunks_exact(3) {
-                    sum[0] += u32::from(p[0]);
-                    sum[1] += u32::from(p[1]);
-                    sum[2] += u32::from(p[2]);
+    let mut rgba = vec![0u8; dst_px * 4];
+    use rayon::prelude::*;
+    rgba.par_chunks_exact_mut(dst_w as usize * 4)
+        .with_min_len(16)
+        .enumerate()
+        .for_each(|(y, row)| {
+            let (start, end) = span(y as u32, y_ratio, h);
+            let rows = &rgb[start * stride..end * stride];
+            let dy = end - start;
+            for (&(left, right), pixel) in cols.iter().zip(row.chunks_exact_mut(4)) {
+                let mut r = 0u32;
+                let mut g = 0u32;
+                let mut b = 0u32;
+                for source in rows.chunks_exact(stride) {
+                    for p in source[left * 3..right * 3].chunks_exact(3) {
+                        r += u32::from(p[0]);
+                        g += u32::from(p[1]);
+                        b += u32::from(p[2]);
+                    }
                 }
+                let count = ((right - left) * dy) as u32;
+                let half = count >> 1;
+                // Exact multiply-shift division matches (sum + count / 2) / count bit-for-bit.
+                let mul = ((1u64 << 32) + u64::from(count) - 1) / u64::from(count);
+                pixel[0] = ((u64::from(r + half) * mul) >> 32) as u8;
+                pixel[1] = ((u64::from(g + half) * mul) >> 32) as u8;
+                pixel[2] = ((u64::from(b + half) * mul) >> 32) as u8;
+                pixel[3] = 255;
             }
-            let count = ((right - left) * (end - start)) as u32;
-            pixel[0] = ((sum[0] + count / 2) / count) as u8;
-            pixel[1] = ((sum[1] + count / 2) / count) as u8;
-            pixel[2] = ((sum[2] + count / 2) / count) as u8;
-            pixel[3] = 255;
-        }
-    }
+        });
     Some((dst_w, dst_h, rgba))
 }
 

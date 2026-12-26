@@ -97,9 +97,9 @@ pub(super) fn manual_mask(
     // The editor exports white brush strokes. Use the red band like the
     // Python workflow, preserving antialiased edges and grayscale weights.
     let rgb = image.into_rgb8();
-    let red = GrayImage::from_fn(rgb.width(), rgb.height(), |x, y| {
-        image::Luma([rgb.get_pixel(x, y)[0]])
-    });
+    let red_bytes: Vec<u8> = rgb.as_raw().chunks_exact(3).map(|p| p[0]).collect();
+    let red = GrayImage::from_raw(rgb.width(), rgb.height(), red_bytes)
+        .ok_or_else(protocol_error)?;
     let fitted = fit_canvas(red, target, |source, (width, height)| {
         if u64::from(width) * u64::from(height) >= ROW_RESIZE_MIN_PIXELS {
             super::upscale::lanczos::resize_gray(source, (width, height), cancel)
@@ -148,38 +148,124 @@ fn grow_manual_mask(mask: GrayImage, grow: u32, cancel: &CancellationToken) -> R
     }
 }
 
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+unsafe fn dilate_row_avx2(
+    src_above: &[u8],
+    src_cur: &[u8],
+    src_below: &[u8],
+    dst: &mut [u8],
+    x_start: usize,
+    x_end: usize,
+    width: usize,
+) {
+    use std::arch::x86_64::*;
+    if x_start >= x_end {
+        return;
+    }
+    let mut x = x_start;
+    if x == 0 {
+        let xr = 1.min(width - 1);
+        dst[0] = src_cur[0]
+            .max(src_above[0])
+            .max(src_below[0])
+            .max(src_cur[xr]);
+        x = 1;
+    }
+    let safe_end = x_end.min(width.saturating_sub(1));
+    let sp_a = src_above.as_ptr();
+    let sp_c = src_cur.as_ptr();
+    let sp_b = src_below.as_ptr();
+    let dp = dst.as_mut_ptr();
+    while x + 32 <= safe_end {
+        // SAFETY: x >= 1 and x + 32 <= width - 1 guarantee [x-1 .. x+33) are in bounds.
+        unsafe {
+            let a = _mm256_loadu_si256(sp_a.add(x).cast());
+            let c = _mm256_loadu_si256(sp_c.add(x).cast());
+            let b = _mm256_loadu_si256(sp_b.add(x).cast());
+            let l = _mm256_loadu_si256(sp_c.add(x - 1).cast());
+            let r = _mm256_loadu_si256(sp_c.add(x + 1).cast());
+            let m = _mm256_max_epu8(
+                _mm256_max_epu8(_mm256_max_epu8(c, a), _mm256_max_epu8(b, l)),
+                r,
+            );
+            _mm256_storeu_si256(dp.add(x).cast(), m);
+        }
+        x += 32;
+    }
+    while x < x_end {
+        dst[x] = src_cur[x]
+            .max(src_above[x])
+            .max(src_below[x])
+            .max(src_cur[x.saturating_sub(1)])
+            .max(src_cur[(x + 1).min(width - 1)]);
+        x += 1;
+    }
+}
+
 fn dilate<const CLIPPED: bool>(
     mut mask: GrayImage,
     grow: u32,
     (mut left, mut right, mut top, mut bottom): (usize, usize, usize, usize),
     cancel: &CancellationToken,
 ) -> Result<GrayImage> {
+    use rayon::prelude::*;
     let (width, height) = (mask.width() as usize, mask.height() as usize);
     let mut next = GrayImage::new(mask.width(), mask.height());
+    #[cfg(target_arch = "x86_64")]
+    let use_avx2 = std::arch::is_x86_feature_detected!("avx2");
     for _ in 0..grow {
+        if cancel.is_cancelled() {
+            return Err(closed());
+        }
         if CLIPPED {
             left = left.saturating_sub(1);
             right = (right + 1).min(width);
             top = top.saturating_sub(1);
             bottom = (bottom + 1).min(height);
         }
+        let y_start = if CLIPPED { top } else { 0 };
+        let y_end = if CLIPPED { bottom } else { height };
+        let x_start = if CLIPPED { left } else { 0 };
+        let x_end = if CLIPPED { right } else { width };
         let source = mask.as_raw();
         let destination: &mut [u8] = next.as_mut();
-        for y in if CLIPPED { top..bottom } else { 0..height } {
-            if cancel.is_cancelled() {
-                return Err(closed());
-            }
-            let above = y.saturating_sub(1) * width;
-            let below = (y + 1).min(height - 1) * width;
-            let row = y * width;
-            for x in if CLIPPED { left..right } else { 0..width } {
-                destination[row + x] = source[row + x]
-                    .max(source[above + x])
-                    .max(source[below + x])
-                    .max(source[row + x.saturating_sub(1)])
-                    .max(source[row + (x + 1).min(width - 1)]);
-            }
-        }
+        destination[y_start * width..y_end * width]
+            .par_chunks_exact_mut(width)
+            .with_min_len(32)
+            .enumerate()
+            .try_for_each(|(dy, dst_row)| {
+                if cancel.is_cancelled() {
+                    return Err(closed());
+                }
+                let y = y_start + dy;
+                let above = y.saturating_sub(1) * width;
+                let below = (y + 1).min(height - 1) * width;
+                let row = y * width;
+                #[cfg(target_arch = "x86_64")]
+                if use_avx2 {
+                    unsafe {
+                        dilate_row_avx2(
+                            &source[above..above + width],
+                            &source[row..row + width],
+                            &source[below..below + width],
+                            dst_row,
+                            x_start,
+                            x_end,
+                            width,
+                        );
+                    }
+                    return Ok(());
+                }
+                for x in x_start..x_end {
+                    dst_row[x] = source[row + x]
+                        .max(source[above + x])
+                        .max(source[below + x])
+                        .max(source[row + x.saturating_sub(1)])
+                        .max(source[row + (x + 1).min(width - 1)]);
+                }
+                Ok(())
+            })?;
         // Both buffers are zero outside the current bounds. Bounds only grow.
         std::mem::swap(&mut mask, &mut next);
     }
@@ -289,57 +375,60 @@ impl Composite {
         if !matches!(channels, 3 | 4) || result.len() != self.mask.as_raw().len() * channels {
             return Err(protocol_error());
         }
+        use rayon::prelude::*;
         let width = self.reference.width() as usize;
-        let refs = self.reference.as_raw().chunks_exact(width * 3);
-        let masks = self.mask.as_raw().chunks_exact(width);
-        for ((row, reference), mask) in result
-            .chunks_exact_mut(width * channels)
-            .zip(refs)
-            .zip(masks)
-        {
-            if cancel.is_cancelled() {
-                return Err(closed());
-            }
-            // Small strokes leave whole rows untouched. Keep their exact
-            // source pixels without blending each channel with zero weight.
-            if mask.iter().all(|&alpha| alpha == 0) {
-                if channels == 3 {
-                    row.copy_from_slice(reference);
-                } else {
-                    for (pixel, original) in row.chunks_exact_mut(4).zip(reference.chunks_exact(3)) {
+        result
+            .par_chunks_exact_mut(width * channels)
+            .with_min_len(16)
+            .zip(self.reference.as_raw().par_chunks_exact(width * 3))
+            .zip(self.mask.as_raw().par_chunks_exact(width))
+            .try_for_each(|((row, reference), mask)| {
+                if cancel.is_cancelled() {
+                    return Err(closed());
+                }
+                // Small strokes leave whole rows untouched. Keep their exact
+                // source pixels without blending each channel with zero weight.
+                if mask.iter().all(|&alpha| alpha == 0) {
+                    if channels == 3 {
+                        row.copy_from_slice(reference);
+                    } else {
+                        for (pixel, original) in row.chunks_exact_mut(4).zip(reference.chunks_exact(3)) {
+                            pixel[..3].copy_from_slice(original);
+                            pixel[3] = 255;
+                        }
+                    }
+                    return Ok(());
+                }
+                if mask.iter().all(|&alpha| alpha == 255) {
+                    if channels == 4 {
+                        for pixel in row.chunks_exact_mut(4) {
+                            pixel[3] = 255;
+                        }
+                    }
+                    return Ok(());
+                }
+                for ((pixel, original), &alpha) in row
+                    .chunks_exact_mut(channels)
+                    .zip(reference.chunks_exact(3))
+                    .zip(mask)
+                {
+                    if alpha == 0 {
                         pixel[..3].copy_from_slice(original);
+                    } else if alpha != 255 {
+                        let a = u32::from(alpha);
+                        let inv = 255 - a;
+                        for (value, &original) in pixel[..3].iter_mut().zip(original) {
+                            // Exact division by 255 for all 0..=65152.
+                            let t = u32::from(*value) * a + u32::from(original) * inv + 127;
+                            *value = ((t + 1 + (t >> 8)) >> 8) as u8;
+                        }
+                    }
+                    if channels == 4 {
                         pixel[3] = 255;
                     }
                 }
-                continue;
-            }
-            if mask.iter().all(|&alpha| alpha == 255) {
-                if channels == 4 {
-                    for pixel in row.chunks_exact_mut(4) {
-                        pixel[3] = 255;
-                    }
-                }
-                continue;
-            }
-            for ((pixel, original), &alpha) in row
-                .chunks_exact_mut(channels)
-                .zip(reference.chunks_exact(3))
-                .zip(mask)
-            {
-                if alpha == 0 {
-                    pixel[..3].copy_from_slice(original);
-                } else if alpha != 255 {
-                    let a = u16::from(alpha);
-                    for (value, &original) in pixel[..3].iter_mut().zip(original) {
-                        *value = ((u16::from(*value) * a + u16::from(original) * (255 - a) + 127)
-                            / 255) as u8;
-                    }
-                }
-                if channels == 4 {
-                    pixel[3] = 255;
-                }
-            }
-        }
+                Ok(())
+            })?;
         Ok(result)
     }
 }

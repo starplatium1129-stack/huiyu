@@ -427,6 +427,8 @@ mod windows {
             &self,
             model: &Owned<Upscaler>,
             input: &RgbImage,
+            target: Option<(u32, u32)>,
+            cancel: &CancellationToken,
         ) -> std::result::Result<RgbImage, Failure> {
             // SAFETY: all pointed-to inputs remain valid during these calls. The result
             // owns its image tensor until after the validated byte slice is copied.
@@ -493,20 +495,58 @@ mod windows {
                 if data.is_null() {
                     return Err(invalid());
                 }
-                RgbImage::from_raw(
-                    width,
-                    height,
-                    std::slice::from_raw_parts(data, size).to_vec(),
-                )
-                .ok_or_else(invalid)
+                let raw = std::slice::from_raw_parts(data, size);
+                if let Some((dst_w, dst_h)) = target {
+                    let resized = huiyu_core::image_resize::resize_raw::<3>(
+                        raw,
+                        (width, height),
+                        (dst_w, dst_h),
+                        huiyu_core::image_resize::Filter::Lanczos3,
+                        huiyu_core::image_resize::Workers::Parallel,
+                        cancel,
+                    )
+                    .ok_or_else(|| Failure {
+                        status: SD_STATUS_CANCELLED,
+                        diagnostic: "Cancelled during Lanczos resize".into(),
+                    })?;
+                    RgbImage::from_raw(dst_w, dst_h, resized).ok_or_else(invalid)
+                } else {
+                    RgbImage::from_raw(width, height, raw.to_vec()).ok_or_else(invalid)
+                }
             }
         }
     }
 
+    const SD_STATUS_CANCELLED: c_int = -1;
+
     /// Call from a blocking worker with leases from the managed sd.cpp runtime.
     pub fn run(
+        key: Key,
+        input: &RgbImage,
+        runtime_leases: &mut Vec<FileLease>,
+        model_lease: &Arc<FileLease>,
+        cancel: &CancellationToken,
+    ) -> Result<Run> {
+        run_impl(key, input, None, runtime_leases, model_lease, cancel)
+    }
+
+    /// Runs ESRGAN 4x and Lanczos-resizes directly from the C tensor slice,
+    /// avoiding a 49-113 MiB intermediate full-resolution RGB heap copy.
+    pub fn run_resized(
+        key: Key,
+        input: &RgbImage,
+        target: (u32, u32),
+        runtime_leases: &mut Vec<FileLease>,
+        model_lease: &Arc<FileLease>,
+        cancel: &CancellationToken,
+    ) -> Result<Run> {
+        run_impl(key, input, Some(target), runtime_leases, model_lease, cancel)
+    }
+
+    fn run_impl(
         mut key: Key,
         input: &RgbImage,
+        target: Option<(u32, u32)>,
         runtime_leases: &mut Vec<FileLease>,
         model_lease: &Arc<FileLease>,
         cancel: &CancellationToken,
@@ -587,7 +627,7 @@ mod windows {
                     });
                 }
                 let entry = slot.as_mut().unwrap();
-                let image = entry.value.dll.api.upscale(&entry.value.upscaler, input)?;
+                let image = entry.value.dll.api.upscale(&entry.value.upscaler, input, target, cancel)?;
                 arm_idle_timer(entry);
                 Ok(image)
             })();
@@ -600,6 +640,12 @@ mod windows {
                         tile: key.tile,
                         direct: key.direct,
                     });
+                }
+                Err(Failure {
+                    status: SD_STATUS_CANCELLED,
+                    ..
+                }) => {
+                    return Err(ApiError::new(499, "ABORT_ERR", "独立推理已取消"));
                 }
                 Err(failure) if key.direct && !matches!(failure.status, SD_STATUS_OUT_OF_MEMORY | SD_STATUS_OK) => {
                     // Older backends may decline the direct convolution graph.
@@ -704,7 +750,7 @@ mod windows {
 }
 
 #[cfg(windows)]
-pub use windows::{Run, run};
+pub use windows::{Run, run, run_resized};
 #[cfg(windows)]
 pub use windows::{active_or_resident, evict_resident};
 

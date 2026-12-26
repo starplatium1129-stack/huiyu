@@ -572,14 +572,17 @@ pub async fn probe_candidates(
     }
     let mode = source_mode();
     let prefer_china = mode == DownloadSourceMode::China || is_zh_cn_locale();
-    // If the top candidate was freshly verified fast recently (< 5 min), reuse it immediately
-    // for small files to avoid per-file probe overhead while still probing large files.
-    if expected_total.is_some_and(|total| total < PARALLEL_MIN_BYTES)
-        && let Some(top) = ordered.first()
+    // Reuse freshly verified fast host metrics to avoid per-file Range probes:
+    // < 5 min for small files, or < 60 s for large files when range support is already known.
+    let small_file = expected_total.is_some_and(|total| total < PARALLEL_MIN_BYTES);
+    if let Some(top) = ordered.first()
         && let Some(metrics) = fresh_host_metrics(top)
         && metrics.score > 0
-        && metrics.updated_at.elapsed() < Duration::from_secs(300)
         && metrics.latency_ms.is_some_and(|ms| ms <= 1500)
+        && ((small_file && metrics.updated_at.elapsed() < Duration::from_secs(300))
+            || (!small_file
+                && metrics.updated_at.elapsed() < Duration::from_secs(60)
+                && metrics.range_supported.is_some()))
     {
         return Ok(ProbeOutcome {
             fastest: Some(top.clone()),

@@ -13,7 +13,7 @@ use std::{
     collections::{BTreeMap, HashSet},
     ffi::OsString,
     fs::{self, File, OpenOptions},
-    io::{Read, Seek, SeekFrom, Write},
+    io::{BufWriter, Read, Seek, SeekFrom, Write},
     path::{Path, PathBuf},
     sync::LazyLock,
 };
@@ -823,23 +823,25 @@ fn verify_cuda_dir_pinned(
             }
         }
     }
-    let mut leases = Vec::with_capacity(dlls.len());
-    for dll in dlls {
-        let path = dir.join(&dll.name);
-        let handle = if full {
-            pin_exact_full(
-                &path,
-                Some(dll.bytes),
-                Some(&dll.sha256),
-                MAX_DLL_BYTES,
-                true,
-                cancel,
-            )?
-        } else {
-            pin_exact_cached(&path, Some(dll.bytes), &dll.sha256, MAX_DLL_BYTES, cancel)?
-        };
-        leases.push(handle);
-    }
+    use rayon::prelude::*;
+    let leases = dlls
+        .par_iter()
+        .map(|dll| {
+            let path = dir.join(&dll.name);
+            if full {
+                pin_exact_full(
+                    &path,
+                    Some(dll.bytes),
+                    Some(&dll.sha256),
+                    MAX_DLL_BYTES,
+                    true,
+                    cancel,
+                )
+            } else {
+                pin_exact_cached(&path, Some(dll.bytes), &dll.sha256, MAX_DLL_BYTES, cancel)
+            }
+        })
+        .collect::<Result<Vec<File>>>()?;
     Ok(leases)
 }
 
@@ -985,9 +987,16 @@ fn publish_staged_cuda_dir(
         fs::rename(staging_dir, &target_dir)?;
     }
 
-    for (name, sha, fp) in fingerprints {
-        crate::fast_trust::record_verified(&target_dir.join(&name), &sha, &fp);
-    }
+    let receipt_paths: Vec<PathBuf> = fingerprints
+        .iter()
+        .map(|(name, _, _)| target_dir.join(name))
+        .collect();
+    crate::fast_trust::record_verified_batch(
+        receipt_paths
+            .iter()
+            .zip(&fingerprints)
+            .map(|(path, (_, sha, fp))| (path.as_path(), sha.as_str(), fp)),
+    );
 
     let active_path = cuda_root.join("active.json");
     let previous_path = cuda_root.join("previous.json");
@@ -1235,7 +1244,9 @@ where
             out_opts.create_new(true).read(true).write(true);
             #[cfg(windows)]
             out_opts.share_mode(1);
-            let mut out_file = out_opts.open(&out_path)?;
+            let out_file = out_opts.open(&out_path)?;
+            let cap = (pinned.bytes as usize).clamp(8 * 1024, 512 * 1024);
+            let mut writer = BufWriter::with_capacity(cap, out_file);
 
             let mut sha_ctx = aws_lc_rs::digest::Context::new(&aws_lc_rs::digest::SHA256);
             let mut header = [0u8; 2];
@@ -1254,12 +1265,13 @@ where
                         header[header_len..header_len + take].copy_from_slice(&chunk[..take]);
                         header_len += take;
                     }
-                    out_file.write_all(chunk)?;
+                    writer.write_all(chunk)?;
                     sha_ctx.update(chunk);
                     Ok(())
                 },
             )
             .map_err(|e| e.into_api_error("共享 CUDA 运行库安装已取消"))?;
+            let out_file = writer.into_inner().map_err(|e| e.into_error())?;
             out_file.sync_all()?;
             let actual = hex::encode(sha_ctx.finish().as_ref());
             if header != *b"MZ"

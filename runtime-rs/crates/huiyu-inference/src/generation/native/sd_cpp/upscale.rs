@@ -376,7 +376,7 @@ pub(super) async fn run_esrgan(
                         direct: direct && super::server::cuda_device(&variant.backend)
                             .and_then(|gpu| gpu.capability).is_some_and(|sm| sm >= (7, 5)),
                     };
-                    match super::ffi_upscale::run(key, &image, &mut leases, &lease, &cancel)? {
+                    match super::ffi_upscale::run_resized(key, &image, target, &mut leases, &lease, &cancel)? {
                         super::ffi_upscale::Run::FfiFallback => {
                             if leases.is_empty() {
                                 // A partially initialized DLL can hold the original leases.
@@ -391,7 +391,15 @@ pub(super) async fn run_esrgan(
                             tile,
                             direct,
                         } => {
-                            let pixels = resize_output(&image, target, (!memory_output).then_some(output_path.as_path()), &cancel)?;
+                            if cancel.is_cancelled() {
+                                return Err(abort());
+                            }
+                            let pixels = if !memory_output {
+                                write_rgb_png(output_path.as_path(), &image)?;
+                                None
+                            } else {
+                                Some(image)
+                            };
                             return Ok((
                                 variant.backend,
                                 dimensions,

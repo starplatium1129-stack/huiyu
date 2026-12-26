@@ -212,6 +212,7 @@ fn components(
 ) {
     let mut seen = vec![false; size.len()];
     let mut region = Vec::new();
+    let mut coords: Vec<(u32, u32)> = Vec::new();
     let w = size.w;
     let h = size.h;
     for sy in 0..h {
@@ -223,14 +224,17 @@ fn components(
             }
             seen[start] = true;
             region.clear();
+            coords.clear();
             region.push(start);
+            coords.push((sx as u32, sy as u32));
             let (mut min_x, mut max_x, mut min_y, mut max_y) = (sx, sx, sy, sy);
             let mut next = 0;
             while next < region.len() {
                 let i = region[next];
+                let (xu, yu) = coords[next];
                 next += 1;
-                let y = i / w;
-                let x = i - y * w;
+                let x = xu as usize;
+                let y = yu as usize;
                 if x < min_x { min_x = x; }
                 if x > max_x { max_x = x; }
                 if y < min_y { min_y = y; }
@@ -247,25 +251,26 @@ fn components(
                             if !seen[neighbor] && selected(neighbor) {
                                 seen[neighbor] = true;
                                 region.push(neighbor);
+                                coords.push((nx as u32, ny as u32));
                             }
                         }
                     }
                 } else {
                     if x > 0 {
                         let n = i - 1;
-                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); }
+                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); coords.push((xu - 1, yu)); }
                     }
                     if x + 1 < w {
                         let n = i + 1;
-                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); }
+                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); coords.push((xu + 1, yu)); }
                     }
                     if y > 0 {
                         let n = i - w;
-                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); }
+                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); coords.push((xu, yu - 1)); }
                     }
                     if y + 1 < h {
                         let n = i + w;
-                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); }
+                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); coords.push((xu, yu + 1)); }
                     }
                 }
             }
@@ -713,6 +718,7 @@ fn region_spread(level: &[u8], value: &[f32], size: Size) -> Vec<f32> {
     let mut spread = vec![0.0; size.len()];
     let mut seen = vec![false; size.len()];
     let mut region = Vec::new();
+    let mut coords: Vec<(u32, u32)> = Vec::new();
     let w = size.w;
     let h = size.h;
     for sy in 0..h {
@@ -728,33 +734,36 @@ fn region_spread(level: &[u8], value: &[f32], size: Size) -> Vec<f32> {
             }
             seen[start] = true;
             region.clear();
+            coords.clear();
             region.push(start);
+            coords.push((sx as u32, sy as u32));
             let mut sum = 0.0f64;
             let mut squares = 0.0f64;
             let mut next = 0;
             while next < region.len() {
                 let i = region[next];
+                let (xu, yu) = coords[next];
                 next += 1;
                 let v = f64::from(value[i]);
                 sum += v;
                 squares += v * v;
-                let y = i / w;
-                let x = i - y * w;
+                let x = xu as usize;
+                let y = yu as usize;
                 if x > 0 {
                     let n = i - 1;
-                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); }
+                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); coords.push((xu - 1, yu)); }
                 }
                 if x + 1 < w {
                     let n = i + 1;
-                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); }
+                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); coords.push((xu + 1, yu)); }
                 }
                 if y > 0 {
                     let n = i - w;
-                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); }
+                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); coords.push((xu, yu - 1)); }
                 }
                 if y + 1 < h {
                     let n = i + w;
-                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); }
+                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); coords.push((xu, yu + 1)); }
                 }
             }
             let n = region.len() as f64;
@@ -787,25 +796,44 @@ fn print_screen(cover: &[f32], size: Size, pitch: f64) -> Vec<bool> {
         .collect();
     let xs = linear_axis(size.w);
     let ys = linear_axis(size.h);
-    let sample = |x: usize, y: usize| {
-        let mut hits = 0;
-        for sub_y in y * 3..(y + 1) * 3 {
-            let (top, bottom, fy) = ys[sub_y];
-            let top = &cover[top * size.w..][..size.w];
-            let bottom = &cover[bottom * size.w..][..size.w];
-            for sub_x in x * 3..(x + 1) * 3 {
-                let (left, right, fx) = xs[sub_x];
-                let a = top[left] * (1.0 - fx) + top[right] * fx;
-                let b = bottom[left] * (1.0 - fx) + bottom[right] * fx;
-                let spot = 0.5 + neg_half_cos_y[sub_y] * cos_x[sub_x];
-                hits += u8::from(spot < a * (1.0 - fy) + b * fy);
-            }
-        }
-        hits >= 5
-    };
+    let w = size.w;
     size.rows(false, |y, row| {
+        let sy0 = y * 3;
+        let (t0, b0, fy0) = ys[sy0];
+        let (t1, b1, fy1) = ys[sy0 + 1];
+        let (t2, b2, fy2) = ys[sy0 + 2];
+        let rt0 = &cover[t0 * w..][..w];
+        let rb0 = &cover[b0 * w..][..w];
+        let rt1 = &cover[t1 * w..][..w];
+        let rb1 = &cover[b1 * w..][..w];
+        let rt2 = &cover[t2 * w..][..w];
+        let rb2 = &cover[b2 * w..][..w];
+        let cy0 = neg_half_cos_y[sy0];
+        let cy1 = neg_half_cos_y[sy0 + 1];
+        let cy2 = neg_half_cos_y[sy0 + 2];
+        let om_fy0 = 1.0 - fy0;
+        let om_fy1 = 1.0 - fy1;
+        let om_fy2 = 1.0 - fy2;
         for (x, pixel) in row.iter_mut().enumerate() {
-            *pixel = sample(x, y);
+            let sx0 = x * 3;
+            let mut hits = 0u8;
+            for k in 0..3 {
+                let (l, r, fx) = xs[sx0 + k];
+                let om_fx = 1.0 - fx;
+                let cx = cos_x[sx0 + k];
+                let a0 = rt0[l] * om_fx + rt0[r] * fx;
+                let b0v = rb0[l] * om_fx + rb0[r] * fx;
+                hits += u8::from(0.5 + cy0 * cx < a0 * om_fy0 + b0v * fy0);
+
+                let a1 = rt1[l] * om_fx + rt1[r] * fx;
+                let b1v = rb1[l] * om_fx + rb1[r] * fx;
+                hits += u8::from(0.5 + cy1 * cx < a1 * om_fy1 + b1v * fy1);
+
+                let a2 = rt2[l] * om_fx + rt2[r] * fx;
+                let b2v = rb2[l] * om_fx + rb2[r] * fx;
+                hits += u8::from(0.5 + cy2 * cx < a2 * om_fy2 + b2v * fy2);
+            }
+            *pixel = hits >= 5;
         }
     })
 }
@@ -853,13 +881,16 @@ fn number(options: &Value, key: &str) -> f64 {
 }
 
 fn levels(rgb: &RgbImage, options: &Value) -> Vec<f32> {
-    let black = number(options, "black");
-    let range = (number(options, "white") - black).max(1e-3) as f32;
+    let black = number(options, "black") as f32;
+    let range = (number(options, "white") - f64::from(black)).max(1e-3) as f32;
     let inverse_gamma = (1.0 / number(options, "gamma")) as f32;
-    rgb.pixels()
-        .map(|pixel| {
-            let [r, g, b] = pixel.0.map(|v| f32::from(v) / 255.0);
-            ((0.299 * r + 0.587 * g + 0.114 * b - black as f32) / range)
+    rgb.as_raw()
+        .par_chunks_exact(3)
+        .map(|px| {
+            let r = f32::from(px[0]) / 255.0;
+            let g = f32::from(px[1]) / 255.0;
+            let b = f32::from(px[2]) / 255.0;
+            ((0.299 * r + 0.587 * g + 0.114 * b - black) / range)
                 .clamp(0.0, 1.0)
                 .powf(inverse_gamma)
         })
@@ -880,9 +911,12 @@ fn finish(
     let white_lines = number(options, "white_lines");
     let pen_threshold = number(options, "pen_threshold") as f32;
     let luma: Vec<_> = rgb
-        .pixels()
-        .map(|pixel| {
-            let [r, g, b] = pixel.0.map(u32::from);
+        .as_raw()
+        .par_chunks_exact(3)
+        .map(|px| {
+            let r = u32::from(px[0]);
+            let g = u32::from(px[1]);
+            let b = u32::from(px[2]);
             // cvtColor's 8-bit BT.601 conversion rounds before normalization.
             ((9798 * r + 19235 * g + 3735 * b + (1 << 14)) >> 15) as f32 / 255.0
         })
@@ -1121,15 +1155,19 @@ fn noise(size: Size, scales: &[(usize, f32)], mut rng: TextureRng) -> Vec<f32> {
                 *pixel = taps.iter().map(|&(x, weight)| source_row[x] * weight).sum();
             }
         });
-        for (row, taps) in result.chunks_exact_mut(size.w).zip(&ys) {
-            for (x, pixel) in row.iter_mut().enumerate() {
-                *pixel += amplitude
-                    * taps
-                        .iter()
-                        .map(|&(y, weight)| across[y * size.w + x] * weight)
-                        .sum::<f32>();
-            }
-        }
+        result
+            .par_chunks_exact_mut(size.w)
+            .zip(ys.par_iter())
+            .for_each(|(row, taps)| {
+                let r0 = &across[taps[0].0 * size.w..][..size.w];
+                let r1 = &across[taps[1].0 * size.w..][..size.w];
+                let r2 = &across[taps[2].0 * size.w..][..size.w];
+                let r3 = &across[taps[3].0 * size.w..][..size.w];
+                let (w0, w1, w2, w3) = (taps[0].1, taps[1].1, taps[2].1, taps[3].1);
+                for x in 0..size.w {
+                    row[x] += amplitude * (r0[x] * w0 + r1[x] * w1 + r2[x] * w2 + r3[x] * w3);
+                }
+            });
     }
     result
 }
@@ -1158,10 +1196,13 @@ fn print_look(
                 increment: 194290289479364712180083596243593368443,
             },
         );
-        for (alpha, density) in alpha.iter_mut().zip(density) {
-            *alpha = ((*alpha - 0.35) / 0.4).clamp(0.0, 1.0)
-                * (1.0 - 0.05 * strength * (0.5 + 0.5 * density.tanh()));
-        }
+        alpha
+            .par_iter_mut()
+            .zip(density.par_iter())
+            .for_each(|(alpha, &density)| {
+                *alpha = ((*alpha - 0.35) / 0.4).clamp(0.0, 1.0)
+                    * (1.0 - 0.05 * strength * (0.5 + 0.5 * density.tanh()));
+            });
     }
     let texture = (fibre != 0.0).then(|| {
         noise(
@@ -1173,22 +1214,30 @@ fn print_look(
             },
         )
     });
-    RgbImage::from_fn(size.w as u32, size.h as u32, |x, y| {
-        let i = y as usize * size.w + x as usize;
-        let paper_noise = texture.as_ref().map_or(0.0, |texture| fibre * texture[i]);
-        let alpha = alpha[i];
-        let ink = [26.0, 25.0, 28.0];
-        Rgb(std::array::from_fn(|c| {
-            let value = ((base[c] + paper_noise) * (1.0 - alpha) + ink[c] * strength * alpha)
-                .clamp(0.0, 255.0);
-            let scaled = value / 255.0 * 255.0;
-            if truncate {
-                scaled as u8
-            } else {
-                scaled.round_ties_even() as u8
+    let ink_rgb = [26.0f32, 25.0, 28.0];
+    let mut out = vec![0u8; size.len() * 3];
+    out.par_chunks_exact_mut(size.w * 3)
+        .enumerate()
+        .for_each(|(y, row)| {
+            let row_off = y * size.w;
+            let tex_row = texture.as_deref().map(|t| &t[row_off..row_off + size.w]);
+            let alpha_row = &alpha[row_off..row_off + size.w];
+            for (x, px) in row.chunks_exact_mut(3).enumerate() {
+                let paper_noise = tex_row.map_or(0.0, |t| fibre * t[x]);
+                let a = alpha_row[x];
+                for c in 0..3 {
+                    let value = ((base[c] + paper_noise) * (1.0 - a) + ink_rgb[c] * strength * a)
+                        .clamp(0.0, 255.0);
+                    let scaled = value / 255.0 * 255.0;
+                    px[c] = if truncate {
+                        scaled as u8
+                    } else {
+                        scaled.round_ties_even() as u8
+                    };
+                }
             }
-        }))
-    })
+        });
+    RgbImage::from_raw(size.w as u32, size.h as u32, out).expect("valid RGB dimensions")
 }
 
 const INPUT_BYTES: u64 = 16 * 1024 * 1024;

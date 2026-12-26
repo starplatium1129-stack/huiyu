@@ -129,7 +129,7 @@ pub fn verify_runtime_dir(
             ));
         }
     }
-    let mut leases = Vec::with_capacity(installed_variant.server_files.len());
+    let mut entries = Vec::with_capacity(installed_variant.server_files.len());
     let mut verified_executable: Option<PathBuf> = None;
     for (name, sha) in &installed_variant.server_files {
         let path = runner_dir.join(name);
@@ -137,13 +137,18 @@ pub fn verify_runtime_dir(
         let expected = sha
             .as_str()
             .ok_or_else(|| ApiError::new(503, "MODEL_INCOMPLETE", "执行器哈希配置无效。"))?;
-        leases.push(acquire_file_lease(&path, expected, cancel)?);
         if name == executable {
             verified_executable = Some(path.canonicalize()?);
         }
+        entries.push((path, expected));
     }
     let verified_runner = verified_executable.ok_or_else(|| {
         ApiError::new(503, "MODEL_INCOMPLETE", format!("执行器清单缺少 {executable} 校验项。"))
     })?;
+    use rayon::prelude::*;
+    let leases: Vec<FileLease> = entries
+        .par_iter()
+        .map(|(path, expected)| acquire_file_lease(path, expected, cancel))
+        .collect::<Result<Vec<_>>>()?;
     Ok((verified_runner, leases))
 }

@@ -5,8 +5,10 @@ use crate::{
     error::{ApiError, Result},
     onnx_runtime,
 };
-use image::{DynamicImage, GrayImage, imageops::FilterType};
+use huiyu_core::image_resize::{self, Filter, Workers};
+use image::{DynamicImage, GrayImage};
 use ort::value::Tensor;
+use rayon::prelude::*;
 use regex::Regex;
 use std::{
     collections::HashMap,
@@ -253,10 +255,25 @@ fn infer(
     tokens: &[Vec<i64>],
     cancel: &CancellationToken,
 ) -> Result<Vec<f32>> {
-    let pixels = preprocess(image);
+    let pixels = preprocess(image, cancel)?;
     onnx_runtime::stopped(cancel)?;
     let mut average = vec![0.0; AREA];
     let length = tokens.iter().map(Vec::len).max().unwrap();
+    let max_batch = tokens
+        .chunks(4)
+        .map(|b| {
+            if session.device == "directml" {
+                b.len().max(2)
+            } else {
+                b.len()
+            }
+        })
+        .max()
+        .unwrap_or(1);
+    let mut pixel_batch = Vec::with_capacity(max_batch * 3 * AREA);
+    for _ in 0..max_batch {
+        pixel_batch.extend_from_slice(&pixels);
+    }
     for batch in tokens.chunks(4) {
         // The pinned decoder uses Squeeze without axes. For a singleton
         // DirectML also drops the batch axis, conflicting with rank-3 logits.
@@ -276,13 +293,14 @@ fn infer(
         let ids = Tensor::from_array(([count, length], ids)).map_err(onnx_runtime::ort_error)?;
         let attention =
             Tensor::from_array(([count, length], attention)).map_err(onnx_runtime::ort_error)?;
-        let pixels = Tensor::from_array(([count, 3, SIDE, SIDE], pixels.repeat(count)))
+        let pixel_view = &pixel_batch[..count * 3 * AREA];
+        let pixels_tensor = Tensor::from_array(([count, 3, SIDE, SIDE], pixel_view.to_vec()))
             .map_err(onnx_runtime::ort_error)?;
         let output = session.run(
             vec![
                 ("input_ids", ids.into_dyn()),
                 ("attention_mask", attention.into_dyn()),
-                ("pixel_values", pixels.into_dyn()),
+                ("pixel_values", pixels_tensor.into_dyn()),
             ],
             "logits",
             cancel,
@@ -308,23 +326,33 @@ fn infer(
     Ok(average)
 }
 
-fn preprocess(image: &DynamicImage) -> Vec<f32> {
-    let resized = image::imageops::resize(
-        &onnx_runtime::rgb_on_white(image),
-        SIDE as u32,
-        SIDE as u32,
-        FilterType::Triangle,
-    );
-    let mean = [0.485, 0.456, 0.406];
-    let std = [0.229, 0.224, 0.225];
-    let mut pixels = vec![0.0; 3 * AREA];
-    for (index, pixel) in resized.pixels().enumerate() {
-        for (channel, value) in pixel.0.into_iter().enumerate() {
-            pixels[channel * AREA + index] =
-                (f32::from(value) / 255.0 - mean[channel]) / std[channel];
+fn preprocess(image: &DynamicImage, cancel: &CancellationToken) -> Result<Vec<f32>> {
+    let rgb = onnx_runtime::rgb_on_white(image);
+    let resized = image_resize::resize::<3, _>(
+        &rgb,
+        (SIDE as u32, SIDE as u32),
+        Filter::Triangle,
+        Workers::Parallel,
+        cancel,
+    )
+    .ok_or_else(|| ApiError::new(499, "ABORT_ERR", "辅助推理已取消"))?;
+    let mean = [0.485f32, 0.456, 0.406];
+    let std = [0.229f32, 0.224, 0.225];
+    let mut lut = [[0.0f32; 256]; 3];
+    for c in 0..3 {
+        for v in 0..256 {
+            lut[c][v] = (v as f32 / 255.0 - mean[c]) / std[c];
         }
     }
-    pixels
+    let mut pixels = vec![0.0f32; 3 * AREA];
+    let (ch0, rest) = pixels.split_at_mut(AREA);
+    let (ch1, ch2) = rest.split_at_mut(AREA);
+    for (index, px) in resized.as_raw().chunks_exact(3).enumerate() {
+        ch0[index] = lut[0][usize::from(px[0])];
+        ch1[index] = lut[1][usize::from(px[1])];
+        ch2[index] = lut[2][usize::from(px[2])];
+    }
+    Ok(pixels)
 }
 
 fn invalid_logits() -> ApiError {
@@ -333,6 +361,54 @@ fn invalid_logits() -> ApiError {
         "CLIPSEG_INFERENCE_FAILED",
         "CLIPSeg 返回了无效的遮罩数据",
     )
+}
+
+fn sigmoid_f32_cutoff(threshold: f64) -> Option<f32> {
+    let pred = |v: f32| f64::from(1.0f32 / (1.0 + (-v).exp())) >= threshold;
+    if pred(f32::NEG_INFINITY) {
+        return Some(f32::NEG_INFINITY);
+    }
+    if !pred(f32::INFINITY) {
+        return None;
+    }
+    let to_ord = |f: f32| -> u32 {
+        let b = f.to_bits();
+        if (b & 0x8000_0000) != 0 {
+            !b
+        } else {
+            b ^ 0x8000_0000
+        }
+    };
+    let from_ord = |o: u32| -> f32 {
+        let b = if (o & 0x8000_0000) != 0 {
+            o ^ 0x8000_0000
+        } else {
+            !o
+        };
+        f32::from_bits(b)
+    };
+    let mut lo = to_ord(f32::NEG_INFINITY);
+    let mut hi = to_ord(f32::INFINITY);
+    while lo < hi {
+        let mid = lo + (hi - lo) / 2;
+        if pred(from_ord(mid)) {
+            hi = mid;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    Some(from_ord(lo))
+}
+
+#[inline]
+fn reflect_index(index: isize, length: usize) -> usize {
+    if length <= 1 {
+        0
+    } else {
+        let period = 2 * (length - 1);
+        let pos = index.rem_euclid(period as isize) as usize;
+        pos.min(period - pos)
+    }
 }
 
 fn logits_mask(
@@ -359,62 +435,54 @@ fn logits_mask(
         (lo, (lo + 1).min(SIDE - 1), p.fract())
     };
     let xs: Vec<_> = (0..w).map(|x| sample(x, w)).collect();
-    let mut mask = Vec::with_capacity(w * h);
-    for y in 0..h {
-        onnx_runtime::stopped(cancel)?;
-        let (lo, hi, fraction) = sample(y, h);
-        for &(left, right, blend) in &xs {
-            let top = logits[lo * SIDE + left] * (1.0 - blend) + logits[lo * SIDE + right] * blend;
-            let bottom =
-                logits[hi * SIDE + left] * (1.0 - blend) + logits[hi * SIDE + right] * blend;
-            mask.push(top * (1.0 - fraction) + bottom * fraction);
-        }
-    }
+    let mut mask = vec![0.0f32; w * h];
+    mask.par_chunks_exact_mut(w)
+        .enumerate()
+        .try_for_each(|(y, row)| {
+            onnx_runtime::stopped(cancel)?;
+            let (lo, hi, fraction) = sample(y, h);
+            let lo_row = &logits[lo * SIDE..(lo + 1) * SIDE];
+            let hi_row = &logits[hi * SIDE..(hi + 1) * SIDE];
+            let one_minus_f = 1.0 - fraction;
+            for (dst, &(left, right, blend)) in row.iter_mut().zip(&xs) {
+                let one_minus_b = 1.0 - blend;
+                let top = lo_row[left] * one_minus_b + lo_row[right] * blend;
+                let bottom = hi_row[left] * one_minus_b + hi_row[right] * blend;
+                *dst = top * one_minus_f + bottom * fraction;
+            }
+            Ok::<(), ApiError>(())
+        })?;
     let mut intermediate = vec![0.0; mask.len()];
     blur(&mut mask, &mut intermediate, w, h, 2, cancel)?;
-    for value in &mut mask {
-        let probability = 1.0f32 / (1.0 + (-*value).exp());
-        *value = if f64::from(probability) >= threshold {
-            1.0
-        } else {
-            0.0
-        };
-    }
-    if !mask.contains(&1.0) {
+    let cutoff = sigmoid_f32_cutoff(threshold);
+    mask.par_chunks_mut(65536).for_each(|chunk| match cutoff {
+        Some(c) => {
+            for value in chunk {
+                *value = if *value >= c { 1.0 } else { 0.0 };
+            }
+        }
+        None => chunk.fill(0.0),
+    });
+    if !mask.par_chunks(65536).any(|chunk| chunk.contains(&1.0)) {
         return Err(ApiError::invalid(
             "自动遮罩未找到可编辑区域，请调整识别词或阈值",
         ));
     }
     if grow > 0 {
-        filter_axis(
-            &mask,
-            &mut intermediate,
-            h,
-            w,
-            w,
-            1,
-            grow as usize,
-            false,
-            cancel,
-        )?;
-        filter_axis(
-            &intermediate,
-            &mut mask,
-            w,
-            h,
-            1,
-            w,
-            grow as usize,
-            false,
-            cancel,
-        )?;
+        grow_h(&mask, &mut intermediate, w, grow as usize, cancel)?;
+        grow_v(&intermediate, &mut mask, w, h, grow as usize, cancel)?;
     }
     blur(&mut mask, &mut intermediate, w, h, 12, cancel)?;
-    let bytes: Vec<_> = mask
-        .into_iter()
-        .map(|value| (value.clamp(0.0, 1.0) * 255.0).round() as u8)
-        .collect();
-    if !bytes.iter().any(|value| *value != 0) {
+    let mut bytes = vec![0u8; w * h];
+    bytes
+        .par_chunks_mut(65536)
+        .zip(mask.par_chunks(65536))
+        .for_each(|(dst, src)| {
+            for (d, &value) in dst.iter_mut().zip(src) {
+                *d = (value.clamp(0.0, 1.0) * 255.0).round() as u8;
+            }
+        });
+    if !bytes.par_chunks(65536).any(|chunk| chunk.iter().any(|&v| v != 0)) {
         return Err(ApiError::invalid(
             "自动遮罩未找到可编辑区域，请调整识别词或阈值",
         ));
@@ -431,76 +499,187 @@ fn blur(
     cancel: &CancellationToken,
 ) -> Result<()> {
     for _ in 0..3 {
-        filter_axis(
-            mask,
-            intermediate,
-            height,
-            width,
-            width,
-            1,
-            radius,
-            true,
-            cancel,
-        )?;
-        filter_axis(
-            intermediate,
-            mask,
-            width,
-            height,
-            1,
-            width,
-            radius,
-            true,
-            cancel,
-        )?;
+        blur_h(mask, intermediate, width, radius, cancel)?;
+        blur_v(intermediate, mask, width, height, radius, cancel)?;
     }
     Ok(())
 }
 
-#[allow(clippy::too_many_arguments)]
-fn filter_axis(
-    source: &[f32],
-    target: &mut [f32],
-    lines: usize,
-    length: usize,
-    line_stride: usize,
-    pixel_stride: usize,
+fn blur_h(
+    src: &[f32],
+    dst: &mut [f32],
+    w: usize,
     radius: usize,
-    reflect: bool,
     cancel: &CancellationToken,
 ) -> Result<()> {
-    let pad = if reflect { radius } else { 0 };
-    let mut prefix = vec![0.0f64; length + 2 * pad + 1];
     let window = (2 * radius + 1) as f64;
-    for line in 0..lines {
-        onnx_runtime::stopped(cancel)?;
-        let offset = line * line_stride;
-        for i in 0..prefix.len() - 1 {
-            let index = i as isize - pad as isize;
-            let reflected = if length == 1 {
-                0
-            } else if reflect {
-                let period = 2 * (length - 1);
-                let pos = index.rem_euclid(period as isize) as usize;
-                pos.min(period - pos)
-            } else {
-                i
-            };
-            prefix[i + 1] = prefix[i] + f64::from(source[offset + reflected * pixel_stride]);
-        }
-        for i in 0..length {
-            let value = if reflect {
-                ((prefix[i + 2 * radius + 1] - prefix[i]) / window) as f32
-            } else {
-                let end = (i + radius + 1).min(length);
-                if prefix[end] > prefix[i.saturating_sub(radius)] {
-                    1.0
-                } else {
-                    0.0
+    let pad = radius;
+    let total = w + 2 * pad;
+    let idx_map: Vec<usize> = (0..total)
+        .map(|i| reflect_index(i as isize - pad as isize, w))
+        .collect();
+    dst.par_chunks_exact_mut(w)
+        .enumerate()
+        .try_for_each_init(
+            || vec![0.0f64; total + 1],
+            |prefix, (y, out_row)| {
+                onnx_runtime::stopped(cancel)?;
+                let in_row = &src[y * w..(y + 1) * w];
+                prefix[0] = 0.0;
+                for i in 0..pad {
+                    prefix[i + 1] = prefix[i] + f64::from(in_row[idx_map[i]]);
                 }
-            };
-            target[offset + i * pixel_stride] = value;
+                let mut acc = prefix[pad];
+                for (x, &v) in in_row.iter().enumerate() {
+                    acc += f64::from(v);
+                    prefix[pad + 1 + x] = acc;
+                }
+                for (i, &src_x) in idx_map.iter().enumerate().skip(pad + w) {
+                    acc += f64::from(in_row[src_x]);
+                    prefix[i + 1] = acc;
+                }
+                for (x, out) in out_row.iter_mut().enumerate() {
+                    *out = ((prefix[x + 2 * radius + 1] - prefix[x]) / window) as f32;
+                }
+                Ok(())
+            },
+        )
+}
+
+fn blur_v(
+    src: &[f32],
+    dst: &mut [f32],
+    w: usize,
+    h: usize,
+    radius: usize,
+    cancel: &CancellationToken,
+) -> Result<()> {
+    // 64-column strips scanned row-by-row keep sequential L1 access while
+    // preserving the exact per-column f64 prefix-sum accumulation order.
+    const STRIP: usize = 64;
+    let window = (2 * radius + 1) as f64;
+    let pad = radius;
+    let total = h + 2 * pad;
+    let y_map: Vec<usize> = (0..total)
+        .map(|i| reflect_index(i as isize - pad as isize, h))
+        .collect();
+    let num_strips = w.div_ceil(STRIP);
+    let dst_addr = dst.as_mut_ptr() as usize;
+    (0..num_strips).into_par_iter().try_for_each_init(
+        || vec![0.0f64; (total + 1) * STRIP],
+        |prefix_buf, strip| {
+            onnx_runtime::stopped(cancel)?;
+            let x0 = strip * STRIP;
+            let cols = (w - x0).min(STRIP);
+            prefix_buf[..cols].fill(0.0);
+            for (i, &sy) in y_map.iter().enumerate() {
+                let srow = &src[sy * w + x0..sy * w + x0 + cols];
+                let prev_off = i * STRIP;
+                let curr_off = (i + 1) * STRIP;
+                let (head, tail) = prefix_buf.split_at_mut(curr_off);
+                let prev = &head[prev_off..prev_off + cols];
+                let curr = &mut tail[..cols];
+                for c in 0..cols {
+                    curr[c] = prev[c] + f64::from(srow[c]);
+                }
+            }
+            for y in 0..h {
+                let lo = &prefix_buf[y * STRIP..y * STRIP + cols];
+                let hi = &prefix_buf[(y + 2 * radius + 1) * STRIP..(y + 2 * radius + 1) * STRIP + cols];
+                // SAFETY: each strip owns disjoint column indices [x0..x0+cols) across all rows.
+                unsafe {
+                    let out = (dst_addr as *mut f32).add(y * w + x0);
+                    for c in 0..cols {
+                        *out.add(c) = ((hi[c] - lo[c]) / window) as f32;
+                    }
+                }
+            }
+            Ok(())
+        },
+    )
+}
+
+fn grow_h(
+    src: &[f32],
+    dst: &mut [f32],
+    w: usize,
+    radius: usize,
+    cancel: &CancellationToken,
+) -> Result<()> {
+    dst.par_chunks_exact_mut(w)
+        .enumerate()
+        .try_for_each(|(y, out)| {
+            onnx_runtime::stopped(cancel)?;
+            let row = &src[y * w..(y + 1) * w];
+            let mut count = 0u32;
+            let init_end = (radius + 1).min(w);
+            for &v in &row[..init_end] {
+                count += u32::from(v > 0.0);
+            }
+            out[0] = if count > 0 { 1.0 } else { 0.0 };
+            for x in 1..w {
+                if x + radius < w {
+                    count += u32::from(row[x + radius] > 0.0);
+                }
+                if x > radius {
+                    count -= u32::from(row[x - radius - 1] > 0.0);
+                }
+                out[x] = if count > 0 { 1.0 } else { 0.0 };
+            }
+            Ok(())
+        })
+}
+
+fn grow_v(
+    src: &[f32],
+    dst: &mut [f32],
+    w: usize,
+    h: usize,
+    radius: usize,
+    cancel: &CancellationToken,
+) -> Result<()> {
+    const STRIP: usize = 64;
+    let num_strips = w.div_ceil(STRIP);
+    let dst_addr = dst.as_mut_ptr() as usize;
+    (0..num_strips).into_par_iter().try_for_each(|strip| {
+        onnx_runtime::stopped(cancel)?;
+        let x0 = strip * STRIP;
+        let cols = (w - x0).min(STRIP);
+        let mut counts = [0u32; STRIP];
+        let init_end = (radius + 1).min(h);
+        for sy in 0..init_end {
+            let srow = &src[sy * w + x0..sy * w + x0 + cols];
+            for c in 0..cols {
+                counts[c] += u32::from(srow[c] > 0.0);
+            }
         }
-    }
-    Ok(())
+        // SAFETY: each strip owns disjoint columns [x0..x0+cols).
+        unsafe {
+            let out = (dst_addr as *mut f32).add(x0);
+            for c in 0..cols {
+                *out.add(c) = if counts[c] > 0 { 1.0 } else { 0.0 };
+            }
+        }
+        for y in 1..h {
+            if y + radius < h {
+                let srow = &src[(y + radius) * w + x0..(y + radius) * w + x0 + cols];
+                for c in 0..cols {
+                    counts[c] += u32::from(srow[c] > 0.0);
+                }
+            }
+            if y > radius {
+                let srow = &src[(y - radius - 1) * w + x0..(y - radius - 1) * w + x0 + cols];
+                for c in 0..cols {
+                    counts[c] -= u32::from(srow[c] > 0.0);
+                }
+            }
+            unsafe {
+                let out = (dst_addr as *mut f32).add(y * w + x0);
+                for c in 0..cols {
+                    *out.add(c) = if counts[c] > 0 { 1.0 } else { 0.0 };
+                }
+            }
+        }
+        Ok(())
+    })
 }

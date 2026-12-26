@@ -180,6 +180,14 @@ opt-level = 3
 opt-level = 3
 [profile.release.package.huiyu-storage]
 opt-level = 3
+[profile.release.package.huiyu-runtime-distribution]
+opt-level = 3
+[profile.release.package.huiyu-resources]
+opt-level = 3
+[profile.release.package.sevenz-rust2]
+opt-level = 3
+[profile.release.package.sha2]
+opt-level = 3
 [profile.release.package.image]
 opt-level = 3
 [profile.release.package.png]

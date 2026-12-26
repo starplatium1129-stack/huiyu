@@ -1268,6 +1268,7 @@ dependencies = [
  "hmac",
  "huiyu-core",
  "libc",
+ "rayon",
  "reqwest",
  "serde",
  "serde_json",

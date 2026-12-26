@@ -250,10 +250,37 @@ pub fn probe_file(
     let head_len = usize::try_from(file_bytes.min(8)).map_err(|_| ProbeError::Truncated)?;
     file.read_exact(&mut head[..head_len])
         .map_err(|error| ProbeError::Io(error.kind()))?;
-    let prefix_len = if head[..head_len].starts_with(b"GGUF") {
-        usize::try_from(file_bytes.min(MAX_PREFIX_BYTES as u64))
-            .map_err(|_| ProbeError::PrefixTooLarge)?
-    } else if head_len < 8 {
+    if head[..head_len].starts_with(b"GGUF") {
+        // Typical GGUF metadata headers are 64-512 KiB; read progressively so
+        // scanning custom GGUF files avoids unconditionally reading 16 MiB.
+        const INITIAL_GGUF_PREFIX: usize = 256 * 1024;
+        let max_len = usize::try_from(file_bytes.min(MAX_PREFIX_BYTES as u64))
+            .map_err(|_| ProbeError::PrefixTooLarge)?;
+        let mut target_len = INITIAL_GGUF_PREFIX.min(max_len).max(head_len);
+        let mut prefix = Vec::with_capacity(target_len);
+        prefix.extend_from_slice(&head[..head_len]);
+        loop {
+            let cur = prefix.len();
+            if target_len > cur {
+                prefix.resize(target_len, 0);
+                if let Err(error) = file.read_exact(&mut prefix[cur..target_len]) {
+                    let _ = file.seek(SeekFrom::Start(0));
+                    return Err(ProbeError::Io(error.kind()));
+                }
+            }
+            match probe_header(&prefix, file_bytes, file_name) {
+                Err(ProbeError::Truncated) if prefix.len() < max_len => {
+                    target_len = (prefix.len().saturating_mul(2)).min(max_len);
+                }
+                outcome => {
+                    file.seek(SeekFrom::Start(0))
+                        .map_err(|error| ProbeError::Io(error.kind()))?;
+                    return outcome;
+                }
+            }
+        }
+    }
+    let prefix_len = if head_len < 8 {
         head_len
     } else {
         let header_bytes = u64::from_le_bytes(head);

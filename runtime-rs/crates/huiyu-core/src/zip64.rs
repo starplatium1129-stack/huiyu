@@ -2,10 +2,10 @@
 //! media pack installation, native `sd-cpp` runtime setup, and shared CUDA unpacking.
 
 use crate::error::ApiError;
-use flate2::read::DeflateDecoder;
+use flate2::{Crc, bufread::DeflateDecoder};
 use std::{
     fs::File,
-    io::{self, Read, Seek, SeekFrom},
+    io::{self, BufReader, Read, Seek, SeekFrom},
 };
 use tokio_util::sync::CancellationToken;
 
@@ -362,7 +362,7 @@ pub fn stream_entry<F>(
     file: &mut File,
     entry: &ZipEntry,
     max_bytes: u64,
-    table: &[u32; 256],
+    _table: &[u32; 256],
     buf: &mut [u8],
     cancel: &CancellationToken,
     mut on_chunk: F,
@@ -373,7 +373,10 @@ where
     let limited = file.take(entry.compressed_size);
     let mut reader: Box<dyn Read + '_> = match entry.method {
         0 => Box::new(limited),
-        8 => Box::new(DeflateDecoder::new(limited)),
+        8 => {
+            let cap = (entry.compressed_size as usize).clamp(8 * 1024, 256 * 1024);
+            Box::new(DeflateDecoder::new(BufReader::with_capacity(cap, limited)))
+        }
         other => {
             return Err(ZipError::Invalid(format!(
                 "不支持的 ZIP 压缩算法 {other}：{}",
@@ -381,7 +384,7 @@ where
             )));
         }
     };
-    let mut crc = !0u32;
+    let mut crc = Crc::new();
     let mut written = 0u64;
     loop {
         if cancel.is_cancelled() {
@@ -400,7 +403,7 @@ where
         }
         let chunk = &buf[..n];
         on_chunk(chunk)?;
-        crc = crc32_update(table, crc, chunk);
+        crc.update(chunk);
     }
-    Ok((written, !crc))
+    Ok((written, crc.sum()))
 }

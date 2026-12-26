@@ -2,7 +2,7 @@ use huiyu_core::zip64::{self, ZipLimits};
 use std::{
     collections::HashSet,
     fs::{self, File},
-    io::{self, Write},
+    io::{self, BufWriter, Write},
     path::{Path, PathBuf},
     sync::LazyLock,
 };
@@ -298,6 +298,8 @@ where
     let mut extracted_files = 0usize;
     let mut extracted_bytes = 0u64;
     let mut buf = vec![0u8; 256 * 1024];
+    let mut created_dirs = HashSet::<PathBuf>::new();
+    created_dirs.insert(dest_dir.to_path_buf());
 
     for (index, (entry, rel)) in targets.into_iter().enumerate() {
         if cancel.is_cancelled() {
@@ -307,14 +309,19 @@ where
             .map_err(|e| e.into_string("定位压缩条目失败"))?;
 
         let out_path = dest_dir.join(&rel);
-        if let Some(parent) = out_path.parent() {
+        if let Some(parent) = out_path.parent()
+            && !created_dirs.contains(parent)
+        {
             fs::create_dir_all(parent).map_err(|e| format!("创建目录失败：{e}"))?;
+            created_dirs.insert(parent.to_path_buf());
         }
         // Unlink existing hardlinked/old file first so overlay never mutates the live `current` tree.
         if overlay && out_path.exists() {
             fs::remove_file(&out_path).map_err(|e| format!("替换旧文件失败：{}（{e}）", entry.name))?;
         }
-        let mut out = File::create_new(&out_path).map_err(|e| format!("写入文件失败：{e}"))?;
+        let out_file = File::create_new(&out_path).map_err(|e| format!("写入文件失败：{e}"))?;
+        let cap = (entry.uncompressed_size as usize).clamp(8 * 1024, 512 * 1024);
+        let mut out = BufWriter::with_capacity(cap, out_file);
         let (written, actual_crc) = zip64::stream_entry(
             &mut file,
             &entry,
