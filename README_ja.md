@@ -268,7 +268,7 @@ HUIYU は個人制作および友人との共有を目的とした非商用ホ�
 
 <p align="center">
   <a href="docs/INDEX.md">ドキュメント一覧</a> &nbsp;·&nbsp;
-  <a href="docs/releases/v0.2.5.md">v0.2.5 リリースノート</a> &nbsp;·&nbsp;
+  <a href="docs/releases/v0.2.6.md">v0.2.6 リリースノート</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/releases">リリース一覧</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/issues">不具合報告・要望</a>
 </p>

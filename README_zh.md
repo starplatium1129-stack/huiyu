@@ -268,7 +268,7 @@ npm run start:run
 
 <p align="center">
   <a href="docs/INDEX.md">文档索引</a> &nbsp;·&nbsp;
-  <a href="docs/releases/v0.2.5.md">v0.2.5 更新说明</a> &nbsp;·&nbsp;
+  <a href="docs/releases/v0.2.6.md">v0.2.6 更新说明</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/releases">发行记录</a> &nbsp;·&nbsp;
   <a href="https://github.com/starplatium1129-stack/huiyu/issues">问题反馈</a>
 </p>
