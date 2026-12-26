@@ -247,92 +247,84 @@ fn encode_rgba_preview_jpeg(width: u32, height: u32, rgba: &[u8]) -> Option<Vec<
     (out.len() <= 512 * 1024).then_some(out)
 }
 
-fn project_preview(state: &JobState, value: &mut Value, mode: PreviewMode<'_>) {
+fn project_preview(preview: Option<&SamplerPreview>, value: &mut Value, mode: PreviewMode<'_>) {
     use base64::{Engine as _, engine::general_purpose::STANDARD};
-    if state.status != "running" { return; }
-    match (&state.preview, mode) {
+    match (preview, mode) {
         (
-            Some(SamplerPreview::Jpeg(version, bytes)),
+            Some(SamplerPreview::Jpeg(cached)),
             PreviewMode::Frame {
                 version: requested,
                 out,
                 ..
             },
-        ) if version == requested => {
+        ) if cached.version == requested => {
             *out = Some(super::PreviewPayload {
                 content_type: "image/jpeg",
-                bytes: bytes.clone(),
+                bytes: cached.bytes.clone(),
                 width: 0,
                 height: 0,
                 final_frame: false,
             });
         }
         (
-            Some(SamplerPreview::Rgba {
-                version,
-                width,
-                height,
-                bytes,
-                final_frame,
-            }),
+            Some(SamplerPreview::Rgba(cached)),
             PreviewMode::Frame {
                 version: requested,
                 prefer_rgba,
                 out,
             },
-        ) if version == requested => {
+        ) if cached.version == requested => {
             if prefer_rgba {
                 *out = Some(super::PreviewPayload {
                     content_type: "application/vnd.huiyu.rgba8",
-                    bytes: bytes.clone(),
-                    width: *width,
-                    height: *height,
-                    final_frame: *final_frame,
+                    bytes: cached.bytes.clone(),
+                    width: cached.width,
+                    height: cached.height,
+                    final_frame: cached.final_frame,
                 });
-            } else if let Some(jpeg) = encode_rgba_preview_jpeg(*width, *height, bytes) {
+            } else if let Some(jpeg) = cached.jpeg.get_or_init(|| {
+                encode_rgba_preview_jpeg(cached.width, cached.height, &cached.bytes)
+                    .map(axum::body::Bytes::from)
+            }) {
                 *out = Some(super::PreviewPayload {
                     content_type: "image/jpeg",
-                    bytes: jpeg.into(),
+                    bytes: jpeg.clone(),
                     width: 0,
                     height: 0,
-                    final_frame: *final_frame,
+                    final_frame: cached.final_frame,
                 });
             }
         }
-        (Some(SamplerPreview::Jpeg(version, _)), PreviewMode::Version | PreviewMode::ListVersion) => {
-            value["previewVersion"] = json!(version);
+        (Some(SamplerPreview::Jpeg(cached)), PreviewMode::Version | PreviewMode::ListVersion) => {
+            value["previewVersion"] = json!(cached.version);
         }
-        (
-            Some(SamplerPreview::Rgba {
-                version,
-                final_frame,
-                ..
-            }),
-            PreviewMode::Version | PreviewMode::ListVersion,
-        ) => {
-            value["previewVersion"] = json!(version);
-            if *final_frame {
+        (Some(SamplerPreview::Rgba(cached)), PreviewMode::Version | PreviewMode::ListVersion) => {
+            value["previewVersion"] = json!(cached.version);
+            if cached.final_frame {
                 value["previewFinal"] = json!(true);
             }
         }
-        (Some(SamplerPreview::Jpeg(_, bytes)), PreviewMode::Inline) => {
-            let mut url = String::from("data:image/jpeg;base64,");
-            STANDARD.encode_string(bytes, &mut url);
-            value["previewDataUrl"] = Value::String(url);
-        }
-        (
-            Some(SamplerPreview::Rgba {
-                width,
-                height,
-                bytes,
-                ..
-            }),
-            PreviewMode::Inline,
-        ) => {
-            if let Some(jpeg) = encode_rgba_preview_jpeg(*width, *height, bytes) {
+        (Some(SamplerPreview::Jpeg(cached)), PreviewMode::Inline) => {
+            let url = cached.data_url.get_or_init(|| {
                 let mut url = String::from("data:image/jpeg;base64,");
-                STANDARD.encode_string(&jpeg, &mut url);
-                value["previewDataUrl"] = Value::String(url);
+                STANDARD.encode_string(&cached.bytes, &mut url);
+                url
+            });
+            value["previewDataUrl"] = Value::String(url.clone());
+        }
+        (Some(SamplerPreview::Rgba(cached)), PreviewMode::Inline) => {
+            if let Some(url) = cached.data_url.get_or_init(|| {
+                let jpeg = cached.jpeg.get_or_init(|| {
+                    encode_rgba_preview_jpeg(cached.width, cached.height, &cached.bytes)
+                        .map(axum::body::Bytes::from)
+                });
+                jpeg.as_ref().map(|bytes| {
+                    let mut url = String::from("data:image/jpeg;base64,");
+                    STANDARD.encode_string(bytes, &mut url);
+                    url
+                })
+            }) {
+                value["previewDataUrl"] = Value::String(url.clone());
             }
         }
         (Some(SamplerPreview::Inline(url)), PreviewMode::Inline | PreviewMode::Version) => {
@@ -368,8 +360,11 @@ pub(super) async fn snapshot(job: &Job, mode: PreviewMode<'_>) -> Result<Value> 
     public["generationMs"] = json!(delivery_duration(job, &state));
     public["currentNode"] = json!(state.current_node);
     public["progressText"] = json!(state.progress_text);
-    project_preview(&state, &mut public, mode);
+    let preview = (state.status == "running")
+        .then(|| state.preview.clone())
+        .flatten();
     drop(state);
+    project_preview(preview.as_ref(), &mut public, mode);
     public["metadata"] = Arc::unwrap_or_clone(metadata);
     public["metadata"]["provider"] = json!(job.provider);
     public["modelId"] = job.input["modelId"].clone();
@@ -404,7 +399,9 @@ pub(super) async fn live_progress(job: &Job, video: bool, mode: PreviewMode<'_>)
         "previewDataUrl": null,
         "elapsedSeconds": elapsed,
     });
-    project_preview(&state, &mut progress, mode);
+    let preview = state.preview.clone();
+    drop(state);
+    project_preview(preview.as_ref(), &mut progress, mode);
     Some(progress)
 }
 pub(super) async fn observe(inner: &Arc<Inner>, id: &str, owner: &str) -> Result<Observation> {

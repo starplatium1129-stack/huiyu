@@ -13,7 +13,7 @@ use std::{
     fs::{self, File},
     io::{self, BufWriter, Read, Seek, Write},
     path::{Path, PathBuf},
-    sync::{LazyLock, Mutex},
+    sync::{Arc, LazyLock, Mutex},
     time::{SystemTime, UNIX_EPOCH},
 };
 use tokio_util::sync::CancellationToken;
@@ -81,15 +81,18 @@ struct Receipt {
     graph_model: Option<String>,
 }
 
+#[derive(Clone)]
 struct Disk {
     path: PathBuf,
     key: [u8; 32],
+    persist_lock: Arc<Mutex<u64>>,
 }
 
 #[derive(Default)]
 struct Cache {
     entries: HashMap<String, Receipt>,
     disk: Option<Disk>,
+    version: u64,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -171,18 +174,21 @@ impl Disk {
 }
 
 impl Cache {
-    fn insert(&mut self, receipt: Receipt) {
-        self.insert_many(std::iter::once(receipt));
+    fn stage_insert(&mut self, receipt: Receipt) -> Option<(Disk, u64, Vec<u8>)> {
+        self.stage_insert_many(std::iter::once(receipt))
     }
 
-    fn insert_many(&mut self, receipts: impl IntoIterator<Item = Receipt>) {
+    fn stage_insert_many(
+        &mut self,
+        receipts: impl IntoIterator<Item = Receipt>,
+    ) -> Option<(Disk, u64, Vec<u8>)> {
         let mut added = false;
         for receipt in receipts {
             self.entries.insert(receipt.canonical_path.clone(), receipt);
             added = true;
         }
         if !added {
-            return;
+            return None;
         }
         let mut ordered: Vec<_> = self.entries.values().collect();
         ordered.sort_unstable_by_key(|receipt| std::cmp::Reverse(receipt.recorded_ns));
@@ -212,12 +218,26 @@ impl Cache {
             .drain(keep..)
             .map(|receipt| receipt.canonical_path.clone())
             .collect();
-        if let Some(disk) = &self.disk {
-            let _ = disk.persist_raw(&raw_receipts);
-        }
         for key in evicted {
             self.entries.remove(&key);
         }
+        self.version = self.version.wrapping_add(1);
+        self.disk
+            .as_ref()
+            .map(|disk| (disk.clone(), self.version, raw_receipts))
+    }
+}
+
+fn persist_staged(staged: Option<(Disk, u64, Vec<u8>)>) {
+    let Some((disk, version, raw_receipts)) = staged else {
+        return;
+    };
+    let mut last_written = disk
+        .persist_lock
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    if version > *last_written && disk.persist_raw(&raw_receipts).is_ok() {
+        *last_written = version;
     }
 }
 
@@ -235,13 +255,19 @@ pub fn init(runtime_root: &Path, cache_root: &Path) {
     if prepare_directory(&path).is_err() {
         return;
     }
-    let disk = Disk { path, key };
+    let disk = Disk {
+        path,
+        key,
+        persist_lock: Arc::new(Mutex::new(0)),
+    };
     let entries = disk.read().unwrap_or_default();
-    *CACHE
+    let mut cache = CACHE
         .lock()
-        .unwrap_or_else(std::sync::PoisonError::into_inner) = Cache {
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    *cache = Cache {
         entries,
         disk: Some(disk),
+        version: 0,
     };
 }
 
@@ -368,16 +394,17 @@ fn insert(
     sha256: &str,
     graph_model: Option<&str>,
 ) {
-    cache
+    let staged = cache
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner)
-        .insert(Receipt {
+        .stage_insert(Receipt {
             canonical_path,
             fingerprint,
             sha256: sha256.to_owned(),
             recorded_ns: nanos(SystemTime::now()),
             graph_model: graph_model.map(str::to_owned),
         });
+    persist_staged(staged);
 }
 
 fn lookup(
@@ -423,11 +450,24 @@ pub fn record_verified_batch<'a>(
         }
     }
     if !receipts.is_empty() {
-        CACHE
+        let staged = CACHE
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .insert_many(receipts);
+            .stage_insert_many(receipts);
+        persist_staged(staged);
     }
+}
+
+/// Check whether an already-opened, read-locked file matches a persisted trust receipt.
+pub fn trusted_open_file(path: &Path, file: &File, expected_sha: &str) -> bool {
+    if strict() {
+        return false;
+    }
+    let (Ok(canonical), Ok(fingerprint)) = (canonical_path(path), Fingerprint::of(file)) else {
+        return false;
+    };
+    fingerprint.id.links == 1
+        && lookup(&CACHE, &canonical, &fingerprint, Some(expected_sha), None).is_some()
 }
 
 pub fn record_graph(
@@ -541,10 +581,12 @@ mod tests {
         let disk = Disk {
             path: dir.path().join(CACHE_FILE),
             key: [7; 32],
+            persist_lock: Arc::new(Mutex::new(0)),
         };
         let cache = Mutex::new(Cache {
             entries: HashMap::new(),
             disk: Some(disk),
+            version: 0,
         });
         let mut lease = FileLease::open(&path).unwrap();
         let sha = verify(
@@ -597,6 +639,7 @@ mod tests {
         let disk = Disk {
             path: link,
             key: [7; 32],
+            persist_lock: Arc::new(Mutex::new(0)),
         };
         assert!(disk.read().is_none());
         assert!(disk.persist(Vec::new()).is_err());

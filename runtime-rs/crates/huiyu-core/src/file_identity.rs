@@ -4,7 +4,7 @@ mod version;
 pub use version::Version;
 pub use version::change_time_ns;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub struct FileId {
     pub volume: u64,
     pub index: u128,

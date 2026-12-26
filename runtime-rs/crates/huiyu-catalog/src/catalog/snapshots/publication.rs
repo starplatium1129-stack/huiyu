@@ -212,13 +212,17 @@ impl Catalog {
                         .and_then(|source| source.files.get(&name))
                 {
                     let source = directory.join(original);
-                    let bytes = std::fs::read(&source)?;
-                    if blake3::hash(&bytes).as_bytes() != expected {
-                        return Err(export_conflict());
-                    }
                     let destination = staging.join(&name);
-                    std::fs::write(&destination, bytes)?;
-                    std::fs::set_permissions(destination, source.metadata()?.permissions())?;
+                    // Same-volume hardlink avoids re-reading and copying ~7,000 unchanged JSON files;
+                    // `before.matches(directory)` still verifies source integrity before atomic swap.
+                    if std::fs::hard_link(&source, &destination).is_err() {
+                        let bytes = std::fs::read(&source)?;
+                        if blake3::hash(&bytes).as_bytes() != expected {
+                            return Err(export_conflict());
+                        }
+                        std::fs::write(&destination, bytes)?;
+                        std::fs::set_permissions(destination, source.metadata()?.permissions())?;
+                    }
                 } else {
                     write_export(&staging.join(&name), record)?;
                 }

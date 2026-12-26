@@ -12,7 +12,6 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 use std::{
     collections::HashMap,
-    io::Cursor,
     path::{Path as FsPath, PathBuf},
     sync::{Arc, LazyLock, Mutex},
     time::Duration,
@@ -134,6 +133,41 @@ pub(super) fn parse_document(bytes: &[u8]) -> Result<(Value, CardData)> {
     huiyu_catalog::card::parse_document(bytes).map_err(|error| Error::invalid(error.message))
 }
 
+fn encode_resized_avatar_png(picture: image::DynamicImage, err_msg: &'static str) -> Result<Vec<u8>> {
+    use huiyu_core::{
+        image_png::encode_parallel_png,
+        image_resize::{self, Filter, Workers},
+    };
+    let (w, h) = picture.dimensions();
+    let target = (w > 512 || h > 512).then(|| {
+        let ratio = (512.0 / f64::from(w)).min(512.0 / f64::from(h));
+        (
+            ((f64::from(w) * ratio).round() as u32).max(1),
+            ((f64::from(h) * ratio).round() as u32).max(1),
+        )
+    });
+    let cancel = tokio_util::sync::CancellationToken::new();
+    if picture.color().has_alpha() {
+        let rgba = picture.into_rgba8();
+        let resized = match target {
+            Some(size) => image_resize::resize::<4, _>(&rgba, size, Filter::Triangle, Workers::Parallel, &cancel)
+                .ok_or_else(|| Error::invalid(err_msg))?,
+            None => rgba,
+        };
+        encode_parallel_png(resized.as_raw(), resized.width(), resized.height(), png::ColorType::Rgba, None)
+            .map_err(|_| Error::invalid(err_msg))
+    } else {
+        let rgb = picture.into_rgb8();
+        let resized = match target {
+            Some(size) => image_resize::resize::<3, _>(&rgb, size, Filter::Triangle, Workers::Parallel, &cancel)
+                .ok_or_else(|| Error::invalid(err_msg))?,
+            None => rgb,
+        };
+        encode_parallel_png(resized.as_raw(), resized.width(), resized.height(), png::ColorType::Rgb, None)
+            .map_err(|_| Error::invalid(err_msg))
+    }
+}
+
 pub(super) fn encode_avatar_png(bytes: &[u8]) -> Result<Vec<u8>> {
     if bytes.len() > MAX_UPLOAD {
         return Err(Error::invalid("头像文件最大 16 MiB"));
@@ -149,12 +183,7 @@ pub(super) fn encode_avatar_png(bytes: &[u8]) -> Result<Vec<u8>> {
     {
         return Err(Error::invalid("角色头像最多 1600 万像素，单边不超过 8192"));
     }
-    let mut avatar = Cursor::new(Vec::new());
-    picture
-        .thumbnail(512, 512)
-        .write_to(&mut avatar, image::ImageFormat::Png)
-        .map_err(|_| Error::invalid("头像转换 PNG 失败"))?;
-    Ok(avatar.into_inner())
+    encode_resized_avatar_png(picture, "头像转换 PNG 失败")
 }
 
 pub(super) fn build_summary(id: &str, card: &CardData, source: &str, overridden: bool) -> Value {
@@ -177,17 +206,67 @@ pub(super) fn build_summary(id: &str, card: &CardData, source: &str, overridden:
     summary
 }
 
+/// Scan PNG chunks without decompressing IDAT pixels to extract IHDR dimensions and tEXt metadata.
+fn scan_png_chunks(bytes: &[u8]) -> Result<((u32, u32), Option<String>)> {
+    let invalid = || Error::invalid("PNG 头像损坏或超出尺寸限制");
+    if bytes.len() < 33 || &bytes[..8] != b"\x89PNG\r\n\x1a\n" {
+        return Err(invalid());
+    }
+    let mut pos = 8usize;
+    let mut dims = None;
+    let mut ccv3: Option<String> = None;
+    let mut chara: Option<String> = None;
+    let mut saw_iend = false;
+    while pos + 12 <= bytes.len() {
+        let len = u32::from_be_bytes(bytes[pos..pos + 4].try_into().unwrap()) as usize;
+        let kind = &bytes[pos + 4..pos + 8];
+        let data_start = pos + 8;
+        let data_end = data_start.checked_add(len).ok_or_else(invalid)?;
+        let crc_end = data_end.checked_add(4).ok_or_else(invalid)?;
+        if crc_end > bytes.len() {
+            return Err(invalid());
+        }
+        let data = &bytes[data_start..data_end];
+        match kind {
+            b"IHDR" => {
+                if len != 13 || dims.is_some() {
+                    return Err(invalid());
+                }
+                let width = u32::from_be_bytes(data[0..4].try_into().unwrap());
+                let height = u32::from_be_bytes(data[4..8].try_into().unwrap());
+                dims = Some((width, height));
+            }
+            b"tEXt" => {
+                if let Some(sep) = data.iter().position(|&b| b == 0) {
+                    let keyword = &data[..sep];
+                    let text_bytes = &data[sep + 1..];
+                    if keyword == b"ccv3" && ccv3.is_none() {
+                        if text_bytes.len() > MAX_JSON.div_ceil(3) * 4 {
+                            return Err(Error::invalid("内嵌角色卡超过 1 MiB"));
+                        }
+                        ccv3 = Some(text_bytes.iter().map(|&b| char::from(b)).collect());
+                    } else if keyword == b"chara" && chara.is_none() {
+                        if text_bytes.len() > MAX_JSON.div_ceil(3) * 4 {
+                            return Err(Error::invalid("内嵌角色卡超过 1 MiB"));
+                        }
+                        chara = Some(text_bytes.iter().map(|&b| char::from(b)).collect());
+                    }
+                }
+            }
+            b"IEND" => {
+                saw_iend = true;
+                break;
+            }
+            _ => {}
+        }
+        pos = crc_end;
+    }
+    let dims = dims.filter(|_| saw_iend).ok_or_else(invalid)?;
+    Ok((dims, ccv3.or(chara)))
+}
+
 pub(super) fn unpack_png(bytes: &[u8]) -> Result<(Vec<u8>, Vec<u8>)> {
-    let invalid = |_| Error::invalid("PNG 头像损坏或超出尺寸限制");
-    let mut decoder = png::Decoder::new_with_limits(
-        Cursor::new(bytes),
-        png::Limits {
-            bytes: 32 * 1024 * 1024,
-        },
-    );
-    decoder.set_ignore_iccp_chunk(true);
-    let mut reader = decoder.read_info().map_err(invalid)?;
-    let (width, height) = reader.info().size();
+    let ((width, height), meta_text) = scan_png_chunks(bytes)?;
     if width == 0
         || height == 0
         || width > 8192
@@ -196,29 +275,19 @@ pub(super) fn unpack_png(bytes: &[u8]) -> Result<(Vec<u8>, Vec<u8>)> {
     {
         return Err(Error::invalid("角色头像最多 1600 万像素，单边不超过 8192"));
     }
-    reader.finish().map_err(invalid)?;
-    let chunks = &reader.info().uncompressed_latin1_text;
-    let meta = ["ccv3", "chara"]
-        .into_iter()
-        .find_map(|tag| chunks.iter().find(|c| c.keyword == tag))
-        .ok_or_else(|| Error::invalid("这张 PNG 是普通图片，未内嵌酒馆角色卡"))?;
-    if meta.text.len() > MAX_JSON.div_ceil(3) * 4 {
+    let meta = meta_text.ok_or_else(|| Error::invalid("这张 PNG 是普通图片，未内嵌酒馆角色卡"))?;
+    if meta.len() > MAX_JSON.div_ceil(3) * 4 {
         return Err(Error::invalid("内嵌角色卡超过 1 MiB"));
     }
     let document = STANDARD
-        .decode(meta.text.trim())
+        .decode(meta.trim())
         .map_err(|_| Error::invalid("PNG 内嵌角色卡编码错误"))?;
-    drop(reader);
 
-    // Re-encode only the visible image. The avatar URL must not leak the embedded prompts or ancillary data.
+    // Decode pixels once and re-encode only the visible image so ancillary chunks never leak.
     let picture = image::load_from_memory_with_format(bytes, image::ImageFormat::Png)
         .map_err(|_| Error::invalid("PNG 头像无法解码"))?;
-    let mut avatar = Cursor::new(Vec::new());
-    picture
-        .thumbnail(512, 512)
-        .write_to(&mut avatar, image::ImageFormat::Png)
-        .map_err(|_| Error::invalid("PNG 头像无法读取"))?;
-    Ok((document, avatar.into_inner()))
+    let avatar = encode_resized_avatar_png(picture, "PNG 头像无法读取")?;
+    Ok((document, avatar))
 }
 
 pub(super) fn with_avatar(mut summary: Value, id: &str, exists: bool) -> Value {

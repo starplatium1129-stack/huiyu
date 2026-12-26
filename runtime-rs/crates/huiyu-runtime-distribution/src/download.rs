@@ -15,7 +15,7 @@ use std::{
     path::{Path, PathBuf},
     time::{Duration, Instant},
 };
-use tokio::{io::AsyncWriteExt, sync::mpsc::Sender};
+use tokio::sync::mpsc::Sender;
 use tokio_util::sync::CancellationToken;
 #[path = "download_transport.rs"]
 mod transfer;
@@ -184,14 +184,52 @@ async fn download(
             None
         };
         #[cfg(windows)]
-        let already_checked = held.as_ref().is_some_and(|(file, checked)| {
+        let mut already_checked = held.as_ref().is_some_and(|(file, checked)| {
             *checked
                 && file
                     .metadata()
                     .is_ok_and(|metadata| metadata.len() == plan.spec.bytes)
         });
         #[cfg(not(windows))]
-        let already_checked = false;
+        let mut already_checked = false;
+        if !already_checked && !crate::fast_trust::strict() {
+            let check_path = path.clone();
+            let check_root = real_root.clone();
+            let expected_bytes = plan.spec.bytes;
+            let expected_sha = plan.spec.sha256.clone();
+            #[cfg(windows)]
+            let held_file = held.as_ref().and_then(|(file, _)| file.try_clone().ok());
+            #[cfg(not(windows))]
+            let held_file: Option<std::fs::File> = None;
+            already_checked = tokio::task::spawn_blocking(move || {
+                let opened = match held_file {
+                    Some(file) => file,
+                    None => crate::verified_file::FileLease::open(&check_path)
+                        .ok()?
+                        .file,
+                };
+                let meta = opened.metadata().ok()?;
+                if !meta.is_file() || meta.len() != expected_bytes {
+                    return Some(false);
+                }
+                let identity = file_identity::opened(&opened).ok()?;
+                if identity.links != 1
+                    || !same_file_at(&check_path, &identity)
+                    || !check_path.canonicalize().ok()?.starts_with(&check_root)
+                {
+                    return Some(false);
+                }
+                Some(crate::fast_trust::trusted_open_file(
+                    &check_path,
+                    &opened,
+                    &expected_sha,
+                ))
+            })
+            .await
+            .ok()
+            .flatten()
+            .unwrap_or(false);
+        }
         stopped(cancel, send)?;
         let verified = if already_checked {
             true
@@ -247,64 +285,111 @@ async fn download(
         .await
         .map_err(|_| changed())??;
     stopped(cancel, send)?;
-    #[cfg(windows)]
-    let protect_archive = plan.archive_checks.is_some();
-    let (temporary, identity) = tokio::task::spawn_blocking(move || -> std::io::Result<_> {
-        let partial = partial_path;
-        if let Ok(meta) = std::fs::symlink_metadata(&partial)
-            && !meta.is_file()
-        {
-            return Err(std::io::Error::new(
-                std::io::ErrorKind::InvalidInput,
-                "Partial download is not a regular file",
-            ));
-        }
-        let mut options = std::fs::OpenOptions::new();
-        options.read(true).write(true).create(true);
-        #[cfg(windows)]
-        if protect_archive {
-            use std::os::windows::fs::OpenOptionsExt;
-            // The verified handle survives the rename. Other processes may
-            // read it, but cannot modify the bytes before we record its identity.
-            options.share_mode(0x1 | 0x4); // FILE_SHARE_READ | FILE_SHARE_DELETE
-        }
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::OpenOptionsExt;
-            options.custom_flags(libc::O_NONBLOCK | libc::O_NOFOLLOW);
-        }
-        let file = options.open(&partial)?;
-        // Validate the opened object before writes or TempPath cleanup own it.
-        // A resumable name can be a hard link to an unrelated existing file.
-        let identity = file_identity::opened(&file)?;
-        if !file.metadata()?.is_file() || identity.links != 1 || !same_file_at(&partial, &identity)
-        {
-            return Err(std::io::Error::new(
-                std::io::ErrorKind::InvalidInput,
-                "Partial download must be an exclusively linked regular file",
-            ));
-        }
-        let mut temporary =
-            tempfile::NamedTempFile::from_parts(file, tempfile::TempPath::try_from_path(partial)?);
-        // A request deadline can drop the worker while a platform file write is
-        // finishing. A resumable path survives even when cleanup cannot run.
-        temporary.disable_cleanup(true);
-        Ok((temporary, identity))
-    })
-    .await
-    .map_err(|_| changed())?
-    .map_err(io_error)?;
-    let (count, version) = {
+    let (temporary, identity, initial_hasher, initial_pos) = {
+        let expected_bytes = plan.spec.bytes;
+        let strict_hash = crate::fast_trust::strict();
+        let cancel_prefix = cancel.clone();
+        tokio::task::spawn_blocking(move || -> std::io::Result<_> {
+            use std::io::{Read, Seek};
+            let partial = partial_path;
+            if let Ok(meta) = std::fs::symlink_metadata(&partial)
+                && !meta.is_file()
+            {
+                return Err(std::io::Error::new(
+                    std::io::ErrorKind::InvalidInput,
+                    "Partial download is not a regular file",
+                ));
+            }
+            let mut options = std::fs::OpenOptions::new();
+            options.read(true).write(true).create(true);
+            #[cfg(windows)]
+            {
+                use std::os::windows::fs::OpenOptionsExt;
+                // Keep the partial file non-writable by other processes while we stream-hash
+                // and publish it, so in-flight SHA-256 matches the published bytes.
+                options.share_mode(0x1 | 0x4); // FILE_SHARE_READ | FILE_SHARE_DELETE
+            }
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::OpenOptionsExt;
+                options.custom_flags(libc::O_NONBLOCK | libc::O_NOFOLLOW);
+            }
+            let mut file = options.open(&partial)?;
+            // Validate the opened object before writes or TempPath cleanup own it.
+            // A resumable name can be a hard link to an unrelated existing file.
+            let identity = file_identity::opened(&file)?;
+            let meta = file.metadata()?;
+            if !meta.is_file() || identity.links != 1 || !same_file_at(&partial, &identity) {
+                return Err(std::io::Error::new(
+                    std::io::ErrorKind::InvalidInput,
+                    "Partial download must be an exclusively linked regular file",
+                ));
+            }
+            let len = meta.len();
+            let (initial_hasher, initial_pos) = if strict_hash || len >= expected_bytes {
+                (None, 0)
+            } else if len == 0 {
+                (
+                    Some(aws_lc_rs::digest::Context::new(
+                        &aws_lc_rs::digest::SHA256,
+                    )),
+                    0,
+                )
+            } else {
+                // Hash the retained prefix once so resumed downloads avoid re-reading new bytes.
+                let mut ctx = aws_lc_rs::digest::Context::new(&aws_lc_rs::digest::SHA256);
+                let mut buf = vec![0_u8; 512 * 1024];
+                let mut hashed = 0_u64;
+                file.rewind()?;
+                while hashed < len {
+                    if cancel_prefix.is_cancelled() {
+                        return Err(std::io::Error::new(
+                            std::io::ErrorKind::Interrupted,
+                            "Cancelled while hashing partial download",
+                        ));
+                    }
+                    let want = ((len - hashed) as usize).min(buf.len());
+                    let n = file.read(&mut buf[..want])?;
+                    if n == 0 {
+                        break;
+                    }
+                    ctx.update(&buf[..n]);
+                    hashed += n as u64;
+                }
+                if hashed == len {
+                    (Some(ctx), len)
+                } else {
+                    (None, 0)
+                }
+            };
+            let mut temporary = tempfile::NamedTempFile::from_parts(
+                file,
+                tempfile::TempPath::try_from_path(partial)?,
+            );
+            // A request deadline can drop the worker while a platform file write is
+            // finishing. A resumable path survives even when cleanup cannot run.
+            temporary.disable_cleanup(true);
+            Ok((temporary, identity, initial_hasher, initial_pos))
+        })
+        .await
+        .map_err(|_| changed())?
+        .map_err(io_error)?
+    };
+    let (count, version, streamed_hash) = {
         // Network frames can be only a few KiB. Batch them before Tokio's
         // blocking file worker; all exit paths below flush retained bytes.
-        let mut output = tokio::io::BufWriter::with_capacity(
-            1024 * 1024,
-            tokio::fs::File::from_std(temporary.as_file().try_clone().map_err(io_error)?),
+        let mut output = transfer::StreamHashWriter::new(
+            tokio::io::BufWriter::with_capacity(
+                1024 * 1024,
+                tokio::fs::File::from_std(temporary.as_file().try_clone().map_err(io_error)?),
+            ),
+            initial_hasher,
+            initial_pos,
         );
         let transferred = transfer::write(plan, client, send, cancel, &mut output).await;
         // Tokio may have accepted bytes while its blocking write is still queued.
         // Drain that write before cancellation/error cleanup inspects and retains the file.
-        let flushed = output.flush().await;
+        let flushed = output.flush_all().await;
         flushed.map_err(io_error)?;
         let count = transferred?;
         if count != plan.spec.bytes {
@@ -314,28 +399,46 @@ async fn download(
                 "下载不完整，未发布模型文件；请重试",
             ));
         }
-        output.get_ref().sync_all().await.map_err(io_error)?;
-        drop(output);
-        (count, Version::of(temporary.as_file()).map_err(io_error)?)
+        output.sync_all().await.map_err(io_error)?;
+        let streamed_hash = if !crate::fast_trust::strict() {
+            output.finish_hash(plan.spec.bytes)
+        } else {
+            None
+        };
+        (
+            count,
+            Version::of(temporary.as_file()).map_err(io_error)?,
+            streamed_hash,
+        )
     };
-    let temp_spec = ModelFile {
-        path: temporary
-            .path()
-            .file_name()
-            .unwrap()
-            .to_string_lossy()
-            .into_owned(),
-        ..plan.spec.clone()
+    let verified = if let Some(hash) = streamed_hash {
+        progress(plan, send, "verifying", count);
+        let matches = hash == plan.spec.sha256;
+        json!({
+            "state": if matches { "sha256-match" } else { "hash-mismatch" },
+            "bytes": count,
+            "sha256": hash,
+        })
+    } else {
+        let temp_spec = ModelFile {
+            path: temporary
+                .path()
+                .file_name()
+                .unwrap()
+                .to_string_lossy()
+                .into_owned(),
+            ..plan.spec.clone()
+        };
+        inspect_file(
+            plan,
+            real_parent.clone(),
+            temp_spec,
+            "verifying",
+            send,
+            cancel,
+        )
+        .await?
     };
-    let verified = inspect_file(
-        plan,
-        real_parent.clone(),
-        temp_spec,
-        "verifying",
-        send,
-        cancel,
-    )
-    .await?;
     stopped(cancel, send)?;
     let current_workspace = plan.workspace.clone();
     let current_parent = path.parent().unwrap().to_path_buf();

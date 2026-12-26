@@ -6,18 +6,19 @@ use image::{
     DynamicImage, ExtendedColorType, ImageDecoder, ImageReader, RgbaImage,
     codecs::webp::WebPEncoder,
 };
+use rayon::prelude::*;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::{
     collections::{HashMap, VecDeque},
-    fs::File,
-    io::BufReader,
+    fs::{self, File},
+    io::{BufReader, Write},
     path::{Path, PathBuf},
     sync::{
         Arc, Mutex,
         atomic::{AtomicUsize, Ordering},
     },
-    time::Duration,
+    time::{Duration, UNIX_EPOCH},
 };
 use tokio::sync::{Notify, Semaphore};
 use tokio_util::sync::CancellationToken;
@@ -61,34 +62,38 @@ fn encode_atlas_rust(
             rgba
         } else {
             // Premultiply alpha before filtering to avoid dark/light fringes around Live2D edges.
-            for pixel in rgba.pixels_mut() {
-                let a = u16::from(pixel[3]);
-                if a == 0 {
-                    pixel[0] = 0;
-                    pixel[1] = 0;
-                    pixel[2] = 0;
-                } else if a < 255 {
-                    for channel in &mut pixel.0[..3] {
-                        *channel = ((u16::from(*channel) * a + 127) / 255) as u8;
+            rgba.as_mut()
+                .par_chunks_exact_mut(4)
+                .for_each(|pixel| {
+                    let a = u16::from(pixel[3]);
+                    if a == 0 {
+                        pixel[0] = 0;
+                        pixel[1] = 0;
+                        pixel[2] = 0;
+                    } else if a < 255 {
+                        for channel in &mut pixel[..3] {
+                            *channel = ((u16::from(*channel) * a + 127) / 255) as u8;
+                        }
                     }
-                }
-            }
+                });
             let mut down = image_resize::resize::<4, _>(
                 &rgba,
                 (target_w, target_h),
                 Filter::Triangle,
-                Workers::Serial,
+                Workers::Parallel,
                 cancel,
             )
             .ok_or_else(|| "Texture request cancelled".to_owned())?;
-            for pixel in down.pixels_mut() {
-                let a = u16::from(pixel[3]);
-                if a > 0 && a < 255 {
-                    for channel in &mut pixel.0[..3] {
-                        *channel = (((u16::from(*channel) * 255) + a / 2) / a).min(255) as u8;
+            down.as_mut()
+                .par_chunks_exact_mut(4)
+                .for_each(|pixel| {
+                    let a = u16::from(pixel[3]);
+                    if a > 0 && a < 255 {
+                        for channel in &mut pixel[..3] {
+                            *channel = (((u16::from(*channel) * 255) + a / 2) / a).min(255) as u8;
+                        }
                     }
-                }
-            }
+                });
             down
         };
         if cancel.is_cancelled() {
@@ -104,7 +109,7 @@ fn encode_atlas_rust(
                 &rgb,
                 (target_w, target_h),
                 Filter::Triangle,
-                Workers::Serial,
+                Workers::Parallel,
                 cancel,
             )
             .ok_or_else(|| "Texture request cancelled".to_owned())?
@@ -167,16 +172,62 @@ struct Cache {
     bytes: usize,
     pending: HashMap<Key, Arc<Flight>>,
 }
+fn disk_cache_path(root: &Path, key: &Key) -> PathBuf {
+    let mut hasher = Sha256::new();
+    hasher.update(b"live2d-atlas-v1\0");
+    hasher.update(key.path.as_os_str().as_encoded_bytes());
+    hasher.update(b"\0");
+    hasher.update(key.size.to_le_bytes());
+    let modified_ns = key
+        .modified
+        .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+        .map_or(0u128, |d| d.as_nanos());
+    hasher.update(modified_ns.to_le_bytes());
+    hasher.update(key.scale.to_le_bytes());
+    let digest = hex::encode(hasher.finalize());
+    root.join(format!("{digest}.webp"))
+}
+
+fn read_disk_cache(path: &Path) -> Option<Bytes> {
+    let meta = fs::metadata(path).ok()?;
+    if !meta.is_file() || meta.len() == 0 || meta.len() > 32 * 1024 * 1024 {
+        return None;
+    }
+    fs::read(path).ok().map(Bytes::from)
+}
+
+fn write_disk_cache(root: &Path, target: &Path, bytes: &[u8]) {
+    if bytes.is_empty() || bytes.len() > 32 * 1024 * 1024 {
+        return;
+    }
+    if fs::create_dir_all(root).is_err() {
+        return;
+    }
+    if let Ok(mut temp) = tempfile::NamedTempFile::new_in(root)
+        && temp.write_all(bytes).is_ok()
+    {
+        let _ = temp.persist(target);
+    }
+}
+
 pub(super) struct Textures {
     cache: Mutex<Cache>,
     decode: Arc<Semaphore>,
+    disk_cache_dir: Option<PathBuf>,
+}
+impl Textures {
+    pub(super) fn new(disk_cache_dir: Option<PathBuf>) -> Self {
+        let permits = std::thread::available_parallelism().map_or(2, |n| n.get().clamp(2, 4));
+        Self {
+            cache: Mutex::new(Cache::default()),
+            decode: Arc::new(Semaphore::new(permits)),
+            disk_cache_dir,
+        }
+    }
 }
 impl Default for Textures {
     fn default() -> Self {
-        Self {
-            cache: Mutex::new(Cache::default()),
-            decode: Arc::new(Semaphore::new(1)),
-        }
+        Self::new(None)
     }
 }
 fn scale(quality: &str) -> Result<i32> {
@@ -260,11 +311,9 @@ impl Textures {
         index: usize,
     ) -> Result<Entry> {
         let scale = scale(&quality)?;
+        let snapshot = service.snapshot().await?;
         let key = service
-            .run(move |service, cancel| {
-                let snapshot = service
-                    .catalog
-                    .read(&service.builtins, &service.local, cancel)?;
+            .run(move |_service, _cancel| {
                 let (model, document) = selected(&snapshot, &character)?;
                 let textures = if manifest::format(&document)? == "cubism3" {
                     &document["FileReferences"]["Textures"]
@@ -326,10 +375,27 @@ impl Textures {
             let owned = self.clone();
             let work = flight.clone();
             let library = service.native_library.clone();
+            let disk_dir = self.disk_cache_dir.clone();
+            let key_for_work = key.clone();
             tokio::spawn(async move {
                 let result=async{
+                    if let Some(root) = disk_dir.as_ref() {
+                        let cache_path = disk_cache_path(root, &key_for_work);
+                        let disk_hit = tokio::task::spawn_blocking(move || {
+                            read_disk_cache(&cache_path).map(|bytes| Entry {
+                                etag: format!("\"{:x}\"", Sha256::digest(&bytes)),
+                                bytes,
+                            })
+                        })
+                        .await
+                        .ok()
+                        .flatten();
+                        if let Some(entry) = disk_hit {
+                            return Ok(entry);
+                        }
+                    }
                     let permit=tokio::select!{permit=owned.decode.clone().acquire_owned()=>permit.map_err(|_|"Texture decoder closed")?,_=work.cancel.cancelled()=>return Err("Texture request cancelled".into())};
-                    let path=key.path.clone();let cancel=work.cancel.clone();let scale=key.scale;
+                    let path=key_for_work.path.clone();let cancel=work.cancel.clone();let scale=key_for_work.scale;
                     tokio::task::spawn_blocking(move || {
                         let _permit = permit;
                         let bytes = if library.is_file() {
@@ -337,9 +403,15 @@ impl Textures {
                         } else {
                             encode_atlas_rust(&path, scale, &cancel)
                         };
-                        bytes.map(|bytes| Entry {
-                            etag: format!("\"{:x}\"", Sha256::digest(&bytes)),
-                            bytes,
+                        bytes.map(|bytes| {
+                            if let Some(root) = disk_dir.as_ref() {
+                                let cache_path = disk_cache_path(root, &key_for_work);
+                                write_disk_cache(root, &cache_path, &bytes);
+                            }
+                            Entry {
+                                etag: format!("\"{:x}\"", Sha256::digest(&bytes)),
+                                bytes,
+                            }
                         })
                     })
                     .await

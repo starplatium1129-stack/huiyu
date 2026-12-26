@@ -108,9 +108,9 @@ async fn observe(job: &Arc<Job>, update: Update) {
                 let version = uuid::Uuid::new_v4().simple().to_string();
                 let rgba_len = (width as usize).checked_mul(height as usize).and_then(|px| px.checked_mul(4));
                 if width > 0 && height > 0 && rgba_len == Some(bytes.len()) {
-                    crate::generation::SamplerPreview::Rgba { version, width, height, bytes: bytes.into(), final_frame: false }
+                    crate::generation::SamplerPreview::rgba(version, width, height, bytes.into(), false)
                 } else {
-                    crate::generation::SamplerPreview::Jpeg(version, bytes.into())
+                    crate::generation::SamplerPreview::jpeg(version, bytes.into())
                 }
             });
             set_progress(job, step, total, frame).await;

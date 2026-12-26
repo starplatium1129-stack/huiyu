@@ -1189,6 +1189,7 @@ dependencies = [
  "image",
  "libc",
  "percent-encoding",
+ "rayon",
  "regex",
  "reqwest",
  "ryu-js",
@@ -1306,6 +1307,7 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "base64 0.22.1",
+ "blake3",
  "chrono",
  "futures-util",
  "hex",

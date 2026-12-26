@@ -111,23 +111,25 @@ pub fn safe(path: &Path, directory: bool, missing: bool) -> Result<Option<fs::Me
                 return Err(Error::path("拒绝重解析点"));
             }
         }
-        let canonical = fs::canonicalize(&cursor)?;
-        if !same(&canonical, &cursor) {
-            #[cfg(windows)]
-            let same_object = matches!(
-                (
-                    file_identity::path(&cursor, metadata.is_dir()),
-                    file_identity::path(&canonical, metadata.is_dir()),
-                ),
-                (Ok(left), Ok(right)) if left.dev == right.dev && left.ino == right.ino
-            );
-            #[cfg(not(windows))]
-            let same_object = false;
-            if !same_object {
-                return Err(Error::path("拒绝符号链接或 junction"));
+        let last = parts.peek().is_none();
+        if last {
+            let canonical = fs::canonicalize(&cursor)?;
+            if !same(&canonical, &cursor) {
+                #[cfg(windows)]
+                let same_object = matches!(
+                    (
+                        file_identity::path(&cursor, metadata.is_dir()),
+                        file_identity::path(&canonical, metadata.is_dir()),
+                    ),
+                    (Ok(left), Ok(right)) if left.dev == right.dev && left.ino == right.ino
+                );
+                #[cfg(not(windows))]
+                let same_object = false;
+                if !same_object {
+                    return Err(Error::path("拒绝符号链接或 junction"));
+                }
             }
         }
-        let last = parts.peek().is_none();
         if if !last || directory {
             !metadata.is_dir()
         } else {
@@ -184,13 +186,22 @@ pub fn with_file<T>(
     let mut file = File::open(path)?;
     let before = file.metadata()?;
     let before_id = file_identity::opened(&file)?;
-    safe(path, false, false)?;
-    if file_identity::path(path, false)? != before_id || !before.is_file() {
+    if before_id.links != 1 || file_identity::path(path, false)? != before_id || !before.is_file() {
         return Err(Error::conflict("读取期间文件被替换"));
     }
     let value = read(&mut file, &before)?;
-    let after = safe(path, false, false)?.unwrap();
-    if file_identity::path(path, false)? != before_id
+    let after = fs::symlink_metadata(path)?;
+    #[cfg(windows)]
+    let after_reparse = {
+        use std::os::windows::fs::MetadataExt;
+        after.file_attributes() & 0x400 != 0
+    };
+    #[cfg(not(windows))]
+    let after_reparse = false;
+    if after.file_type().is_symlink()
+        || after_reparse
+        || !after.is_file()
+        || file_identity::path(path, false)? != before_id
         || after.len() != before.len()
         || after.modified()? != before.modified()?
     {

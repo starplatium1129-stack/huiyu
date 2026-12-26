@@ -3,8 +3,114 @@ use huiyu_core::download_transport::{
     self as transfer, CopyError, CopyEvent, Error, ParallelProgress, ParallelRangeConfig,
     ParallelRangeOutcome,
 };
-use tokio::io::AsyncSeekExt;
-use tokio::io::AsyncWriteExt;
+use std::{
+    pin::Pin,
+    task::{Context as TaskContext, Poll},
+};
+use tokio::io::{AsyncSeekExt, AsyncWrite, AsyncWriteExt};
+
+pub(super) struct StreamHashWriter {
+    inner: tokio::io::BufWriter<tokio::fs::File>,
+    hasher: Option<aws_lc_rs::digest::Context>,
+    pos: u64,
+    hashed: u64,
+}
+
+impl StreamHashWriter {
+    pub(super) fn new(
+        inner: tokio::io::BufWriter<tokio::fs::File>,
+        initial_hasher: Option<aws_lc_rs::digest::Context>,
+        initial_pos: u64,
+    ) -> Self {
+        let hashed = if initial_hasher.is_some() {
+            initial_pos
+        } else {
+            0
+        };
+        Self {
+            inner,
+            hasher: initial_hasher,
+            pos: initial_pos,
+            hashed,
+        }
+    }
+
+    pub(super) async fn file_len(&self) -> std::io::Result<u64> {
+        Ok(self.inner.get_ref().metadata().await?.len())
+    }
+
+    pub(super) async fn seek_to(&mut self, offset: u64) -> std::io::Result<()> {
+        self.inner.seek(std::io::SeekFrom::Start(offset)).await?;
+        self.pos = offset;
+        if self.pos != self.hashed {
+            self.hasher = None;
+        }
+        Ok(())
+    }
+
+    pub(super) async fn truncate_to(&mut self, len: u64) -> std::io::Result<()> {
+        self.inner.flush().await?;
+        self.inner.get_ref().set_len(len).await?;
+        if len == 0 {
+            self.inner.seek(std::io::SeekFrom::Start(0)).await?;
+            self.pos = 0;
+            self.hashed = 0;
+            self.hasher = Some(aws_lc_rs::digest::Context::new(&aws_lc_rs::digest::SHA256));
+        } else {
+            self.hasher = None;
+        }
+        Ok(())
+    }
+
+    pub(super) async fn flush_all(&mut self) -> std::io::Result<()> {
+        self.inner.flush().await
+    }
+
+    pub(super) async fn sync_all(&self) -> std::io::Result<()> {
+        self.inner.get_ref().sync_all().await
+    }
+
+    pub(super) fn finish_hash(self, expected_len: u64) -> Option<String> {
+        let hasher = self.hasher?;
+        (self.hashed == expected_len).then(|| hex::encode(hasher.finish().as_ref()))
+    }
+}
+
+impl AsyncWrite for StreamHashWriter {
+    fn poll_write(
+        mut self: Pin<&mut Self>,
+        cx: &mut TaskContext<'_>,
+        buf: &[u8],
+    ) -> Poll<std::io::Result<usize>> {
+        let result = Pin::new(&mut self.inner).poll_write(cx, buf);
+        if let Poll::Ready(Ok(n)) = result {
+            if self.pos == self.hashed {
+                if let Some(hasher) = self.hasher.as_mut() {
+                    hasher.update(&buf[..n]);
+                    self.hashed += n as u64;
+                }
+            } else {
+                self.hasher = None;
+            }
+            self.pos += n as u64;
+        }
+        result
+    }
+
+    fn poll_flush(
+        mut self: Pin<&mut Self>,
+        cx: &mut TaskContext<'_>,
+    ) -> Poll<std::io::Result<()>> {
+        Pin::new(&mut self.inner).poll_flush(cx)
+    }
+
+    fn poll_shutdown(
+        mut self: Pin<&mut Self>,
+        cx: &mut TaskContext<'_>,
+    ) -> Poll<std::io::Result<()>> {
+        Pin::new(&mut self.inner).poll_shutdown(cx)
+    }
+}
 
 fn error(error: Error) -> ApiError {
     match error {
@@ -44,7 +150,7 @@ pub(super) async fn write(
     client: &reqwest::Client,
     send: &Sender<Value>,
     cancel: &CancellationToken,
-    output: &mut tokio::io::BufWriter<tokio::fs::File>,
+    output: &mut StreamHashWriter,
 ) -> Result<u64> {
     let mut sources = vec![plan.url.clone()];
     if let Some(mirror) = sources::model_mirror(plan) {
@@ -61,7 +167,7 @@ pub(super) async fn write(
         }
     }
     sources = transfer::order_candidates(&plan.url, sources);
-    let present = output.get_ref().metadata().await.map_err(io_error)?.len();
+    let present = output.file_len().await.map_err(io_error)?;
     if present == plan.spec.bytes {
         return Ok(present);
     }
@@ -178,7 +284,7 @@ pub(super) async fn write(
                 .push_str("；已自动重试 3 次，可点击重试继续");
             return Err(failure);
         }
-        let received = output.get_ref().metadata().await.map_err(io_error)?.len();
+        let received = output.file_len().await.map_err(io_error)?;
         let _ = send.try_send(
             json!({"type":"progress","modelId":plan.id,"phase":"retrying",
             "bytesRead":received,"expectedBytes":plan.spec.bytes,
@@ -206,19 +312,16 @@ async fn write_source(
     client: &reqwest::Client,
     send: &Sender<Value>,
     cancel: &CancellationToken,
-    output: &mut tokio::io::BufWriter<tokio::fs::File>,
+    output: &mut StreamHashWriter,
     allow_restart: bool,
 ) -> Result<u64> {
     stopped(cancel, send)?;
-    let mut count = output.get_ref().metadata().await.map_err(io_error)?.len();
+    let mut count = output.file_len().await.map_err(io_error)?;
     if count > plan.spec.bytes {
-        output.get_ref().set_len(0).await.map_err(io_error)?;
+        output.truncate_to(0).await.map_err(io_error)?;
         count = 0;
     }
-    output
-        .seek(std::io::SeekFrom::Start(count))
-        .await
-        .map_err(io_error)?;
+    output.seek_to(count).await.map_err(io_error)?;
     if count == plan.spec.bytes {
         return Ok(count);
     }
@@ -299,11 +402,7 @@ async fn write_source(
                 "来源未接受续传，正在检查其他来源",
             ));
         }
-        output.get_ref().set_len(0).await.map_err(io_error)?;
-        output
-            .seek(std::io::SeekFrom::Start(0))
-            .await
-            .map_err(io_error)?;
+        output.truncate_to(0).await.map_err(io_error)?;
     }
     download_progress(plan, send, "downloading", &host, start, None);
     let mut meter = Speed::new(start);
@@ -336,8 +435,7 @@ async fn write_source(
     .await;
     if matches!(&copied, Err(CopyError::Transfer(Error::Size))) {
         // An oversized body is a source error. Preserve the prefix from before this request.
-        output.flush().await.map_err(io_error)?;
-        output.get_ref().set_len(start).await.map_err(io_error)?;
+        output.truncate_to(start).await.map_err(io_error)?;
     }
     copied.map_err(|failure| match failure {
         CopyError::Transfer(cause) => error(cause),
@@ -408,7 +506,7 @@ mod ranges {
         client: &reqwest::Client,
         send: &Sender<Value>,
         cancel: &CancellationToken,
-        output: &mut tokio::io::BufWriter<tokio::fs::File>,
+        output: &mut StreamHashWriter,
         start: u64,
         etag: Option<String>,
     ) -> Result<Outcome> {
@@ -417,10 +515,7 @@ mod ranges {
         let host = url.host_str().unwrap_or_default().to_owned();
         let total = plan.spec.bytes;
         let mut speed = Speed::new(start);
-        output
-            .seek(std::io::SeekFrom::Start(start))
-            .await
-            .map_err(io_error)?;
+        output.seek_to(start).await.map_err(io_error)?;
         download_progress(plan, send, "connecting", &host, start, None);
 
         let config = ParallelRangeConfig::for_transfer(start, total, etag, false);

@@ -4,7 +4,7 @@ mod prompts;
 use crate::AppState;
 use axum::body::Bytes;
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use image::{ImageDecoder, ImageReader, codecs::jpeg::JpegEncoder, imageops::FilterType};
+use image::{ImageDecoder, ImageReader, codecs::jpeg::JpegEncoder};
 use serde_json::{Value, json};
 use std::{
     io::Cursor,
@@ -224,12 +224,28 @@ fn jpeg_data(bytes: &[u8]) -> Result<String, Fallback> {
     let orientation = decoder.orientation().map_err(|_| Fallback::Image)?;
     let mut frame = image::DynamicImage::from_decoder(decoder).map_err(|_| Fallback::Image)?;
     frame.apply_orientation(orientation);
-    if frame.width().max(frame.height()) > 1024 {
-        frame = frame.resize(1024, 1024, FilterType::Triangle);
-    }
+    let target = (frame.width().max(frame.height()) > 1024).then(|| {
+        let ratio = (1024.0 / f64::from(frame.width())).min(1024.0 / f64::from(frame.height()));
+        (
+            ((f64::from(frame.width()) * ratio).round() as u32).max(1),
+            ((f64::from(frame.height()) * ratio).round() as u32).max(1),
+        )
+    });
+    let cancel = tokio_util::sync::CancellationToken::new();
     // Match PixAI's white background for transparent pixels before JPEG encoding.
     let rgb = if frame.color().has_alpha() {
         let rgba = frame.into_rgba8();
+        let rgba = match target {
+            Some(size) => huiyu_core::image_resize::resize::<4, _>(
+                &rgba,
+                size,
+                huiyu_core::image_resize::Filter::Triangle,
+                huiyu_core::image_resize::Workers::Parallel,
+                &cancel,
+            )
+            .ok_or(Fallback::Image)?,
+            None => rgba,
+        };
         image::RgbImage::from_fn(rgba.width(), rgba.height(), |x, y| {
             let [r, g, b, alpha] = rgba.get_pixel(x, y).0;
             let alpha = u16::from(alpha);
@@ -238,7 +254,18 @@ fn jpeg_data(bytes: &[u8]) -> Result<String, Fallback> {
             }))
         })
     } else {
-        frame.into_rgb8()
+        let rgb = frame.into_rgb8();
+        match target {
+            Some(size) => huiyu_core::image_resize::resize::<3, _>(
+                &rgb,
+                size,
+                huiyu_core::image_resize::Filter::Triangle,
+                huiyu_core::image_resize::Workers::Parallel,
+                &cancel,
+            )
+            .ok_or(Fallback::Image)?,
+            None => rgb,
+        }
     };
     let mut jpeg = Vec::new();
     JpegEncoder::new_with_quality(&mut jpeg, 85)

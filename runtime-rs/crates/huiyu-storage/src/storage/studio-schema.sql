@@ -8,6 +8,7 @@ CREATE TABLE studio_versions(
   body TEXT NOT NULL,
   UNIQUE(asset_id, number)
 );
+CREATE INDEX IF NOT EXISTS studio_versions_media_alias ON studio_versions(media_alias);
 CREATE TABLE studio_shots(
   id TEXT PRIMARY KEY,
   project_id TEXT NOT NULL REFERENCES studio_projects(id),

@@ -1,5 +1,9 @@
 use super::*;
 use base64::{Engine, engine::general_purpose::STANDARD};
+use huiyu_core::{
+    image_png::encode_parallel_png,
+    image_resize::{self, Filter, Workers},
+};
 use image::{ImageDecoder, ImageFormat, ImageReader};
 use serde_json::json;
 use sha2::{Digest, Sha256};
@@ -164,9 +168,19 @@ pub(super) fn build_particles(
     if width < 5 || height < 5 || grid_w < 5 || grid_h < 5 {
         return Err(invalid("图片尺寸过小或宽高比过于极端，无法生成粒子头像"));
     }
-    let grid = image
-        .resize_exact(grid_w, grid_h, image::imageops::FilterType::Lanczos3)
-        .to_rgba8();
+    let fallback_cancel = CancellationToken::new();
+    let active_cancel = cancel.unwrap_or(&fallback_cancel);
+    let grid = {
+        let rgba = image.to_rgba8();
+        image_resize::resize::<4, _>(
+            &rgba,
+            (grid_w, grid_h),
+            Filter::Lanczos3,
+            Workers::Parallel,
+            active_cancel,
+        )
+        .ok_or_else(|| invalid("粒子头像生成已取消"))?
+    };
     if let (Some(c), Some(s)) = (cancel, started) {
         check(c, s)?;
     }
@@ -260,11 +274,78 @@ pub(super) struct Art {
     pub transparent: bool,
 }
 fn png(image: &image::DynamicImage) -> Result<Vec<u8>> {
-    let mut out = Cursor::new(Vec::new());
-    image
-        .write_to(&mut out, ImageFormat::Png)
-        .map_err(|_| invalid("无法编码图片"))?;
-    Ok(out.into_inner())
+    match image {
+        image::DynamicImage::ImageRgb8(rgb) => encode_parallel_png(
+            rgb.as_raw(),
+            rgb.width(),
+            rgb.height(),
+            png::ColorType::Rgb,
+            None,
+        )
+        .map_err(|_| invalid("无法编码图片")),
+        image::DynamicImage::ImageRgba8(rgba) => encode_parallel_png(
+            rgba.as_raw(),
+            rgba.width(),
+            rgba.height(),
+            png::ColorType::Rgba,
+            None,
+        )
+        .map_err(|_| invalid("无法编码图片")),
+        image::DynamicImage::ImageLuma8(luma) => encode_parallel_png(
+            luma.as_raw(),
+            luma.width(),
+            luma.height(),
+            png::ColorType::Grayscale,
+            None,
+        )
+        .map_err(|_| invalid("无法编码图片")),
+        _ => {
+            let mut out = Cursor::new(Vec::new());
+            image
+                .write_to(&mut out, ImageFormat::Png)
+                .map_err(|_| invalid("无法编码图片"))?;
+            Ok(out.into_inner())
+        }
+    }
+}
+
+fn fit_within(width: u32, height: u32, max_edge: u32) -> (u32, u32) {
+    let ratio = (f64::from(max_edge) / f64::from(width)).min(f64::from(max_edge) / f64::from(height));
+    (
+        ((f64::from(width) * ratio).round() as u32).max(1),
+        ((f64::from(height) * ratio).round() as u32).max(1),
+    )
+}
+
+fn resize_thumbnail(
+    image: &image::DynamicImage,
+    max_edge: u32,
+    cancel: &CancellationToken,
+) -> Result<image::DynamicImage> {
+    let (tw, th) = fit_within(image.width(), image.height(), max_edge);
+    if image.color().has_alpha() {
+        let rgba = image.to_rgba8();
+        let resized = image_resize::resize::<4, _>(
+            &rgba,
+            (tw, th),
+            Filter::Lanczos3,
+            Workers::Parallel,
+            cancel,
+        )
+        .ok_or_else(|| invalid("缩略图生成已取消"))?;
+        Ok(image::DynamicImage::ImageRgba8(resized))
+    } else {
+        let rgb = image.to_rgb8();
+        let resized = image_resize::resize::<3, _>(
+            &rgb,
+            (tw, th),
+            Filter::Lanczos3,
+            Workers::Parallel,
+            cancel,
+        )
+        .ok_or_else(|| invalid("缩略图生成已取消"))?;
+        Ok(image::DynamicImage::ImageRgb8(resized))
+    }
 }
 pub(super) fn hash(bytes: &[u8]) -> String {
     hex::encode(Sha256::digest(bytes))
@@ -385,7 +466,7 @@ pub(super) fn build(
     let portrait: Bytes = png(&image)?.into();
     let revision = hash(&portrait);
     let thumbnail = if width > 560 || height > 560 {
-        png(&image.resize(560, 560, image::imageops::FilterType::Lanczos3))?.into()
+        png(&resize_thumbnail(&image, 560, cancel)?)?.into()
     } else {
         portrait.clone()
     };

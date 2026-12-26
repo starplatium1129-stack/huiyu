@@ -9,16 +9,25 @@ use crate::{
     error::{ApiError, Result},
     file_identity,
 };
+use rayon::prelude::*;
 use rusqlite::{Connection, OpenFlags};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeMap, HashMap, HashSet},
     fs::{self, File, Metadata},
-    io::Read,
+    io::{Read, Seek, SeekFrom},
+    num::NonZeroUsize,
     path::{Component, Path, PathBuf},
+    sync::{LazyLock, Mutex},
     time::{Duration, SystemTime},
 };
+
+const QUICK_SAMPLE_BYTES: usize = 64 * 1024;
+const QUICK_SAMPLE_THRESHOLD: u64 = (QUICK_SAMPLE_BYTES as u64) * 4;
+static DUPLICATE_DIGEST_CACHE: LazyLock<
+    Mutex<lru::LruCache<(file_identity::FileId, file_identity::Version, u64), [u8; 32]>>,
+> = LazyLock::new(|| Mutex::new(lru::LruCache::new(NonZeroUsize::new(4096).unwrap())));
 
 const MAX_DEPTH: usize = 24;
 const MAX_ENTRIES: usize = 250_000;
@@ -550,11 +559,91 @@ fn duplicate_keep_rank(relative: &Path) -> u8 {
     }
 }
 
+fn quick_fingerprint(file: &mut File, bytes: u64) -> std::io::Result<[u8; 32]> {
+    let mut hasher = blake3::Hasher::new();
+    let mut buf = vec![0u8; QUICK_SAMPLE_BYTES];
+    let offsets = [
+        0u64,
+        (bytes / 2).saturating_sub((QUICK_SAMPLE_BYTES / 2) as u64),
+        bytes.saturating_sub(QUICK_SAMPLE_BYTES as u64),
+    ];
+    for offset in offsets {
+        file.seek(SeekFrom::Start(offset))?;
+        let mut remaining = QUICK_SAMPLE_BYTES;
+        while remaining > 0 {
+            let n = file.read(&mut buf[..remaining])?;
+            if n == 0 {
+                return Err(std::io::Error::new(
+                    std::io::ErrorKind::UnexpectedEof,
+                    "File shrank during quick fingerprint",
+                ));
+            }
+            hasher.update(&buf[..n]);
+            remaining -= n;
+        }
+    }
+    file.seek(SeekFrom::Start(0))?;
+    Ok(*hasher.finalize().as_bytes())
+}
+
+fn full_blake3(
+    base: &Path,
+    relative: &Path,
+    bytes: u64,
+    expected_id: file_identity::FileId,
+    expected_version: &file_identity::Version,
+) -> Result<Option<[u8; 32]>> {
+    if let Some(cached) = DUPLICATE_DIGEST_CACHE
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .get(&(expected_id, expected_version.clone(), bytes))
+        .copied()
+    {
+        return Ok(Some(cached));
+    }
+    let path = managed_path(base, relative)?;
+    let mut file = File::open(path)?;
+    let id = file_identity::file(&file)?;
+    let version = file_identity::Version::of(&file)?;
+    if id != expected_id || version != *expected_version {
+        return Ok(None);
+    }
+    let mut hasher = blake3::Hasher::new();
+    let mut buffer = vec![0u8; 256 * 1024];
+    let mut remaining_input = (&mut file).take(bytes.saturating_add(1));
+    let mut count = 0u64;
+    loop {
+        let read = remaining_input.read(&mut buffer)?;
+        if read == 0 {
+            break;
+        }
+        hasher.update(&buffer[..read]);
+        count += read as u64;
+    }
+    if count != bytes
+        || version != file_identity::Version::of(&file)?
+        || inspect(base, relative)?.1 != id
+    {
+        return Ok(None);
+    }
+    let digest = *hasher.finalize().as_bytes();
+    DUPLICATE_DIGEST_CACHE
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .put((id, version, bytes), digest);
+    Ok(Some(digest))
+}
+
 fn duplicate_groups(
     root: &Path,
     extra: Option<&Path>,
 ) -> Result<(Vec<PinnedDuplicateGroup>, bool)> {
-    let (rows, mut partial) = inspect_all(root)?;
+    let empty_mimes = HashMap::new();
+    let (rows, mut partial) = collect_trees(
+        root,
+        &["inference/models", "inference/loras", "cache"],
+        &empty_mimes,
+    )?;
     let (external, additional, capped) = supplemental_models(root, extra)?;
     partial |= capped;
     let mut sizes = BTreeMap::<u64, Vec<(&Path, Row, &str)>>::new();
@@ -577,52 +666,133 @@ fn duplicate_groups(
                 .push((base, row, prefix));
         }
     }
+    struct InspectedEntry<'a> {
+        base: &'a Path,
+        row: Row,
+        prefix: &'a str,
+        id: file_identity::FileId,
+        version: file_identity::Version,
+    }
     let mut remaining = 32u64 << 30;
     let mut groups = Vec::new();
     for (bytes, group) in sizes.into_iter().filter(|(_, group)| group.len() > 1) {
-        let mut hashes: HashMap<[u8; 32], Vec<PinnedDuplicateFile>> = HashMap::new();
+        // Stage 1: inspect FileId/Version once and skip pure-hardlink buckets without reading data.
+        let mut by_id: HashMap<file_identity::FileId, Vec<InspectedEntry<'_>>> = HashMap::new();
         for (base, row, prefix) in group {
-            if bytes > remaining {
+            let Ok((meta, id, version)) = inspect(base, &row.relative) else {
+                partial = true;
+                continue;
+            };
+            if meta.len() != bytes {
                 partial = true;
                 continue;
             }
-            let path = managed_path(base, &row.relative)?;
-            let mut file = File::open(path)?;
-            let id = file_identity::file(&file)?;
-            let version = file_identity::Version::of(&file)?;
-            let mut sha = Sha256::new();
-            let mut buffer = vec![0; 256 * 1024];
-            let mut remaining_input = (&mut file).take(bytes.saturating_add(1));
-            let mut count = 0u64;
-            loop {
-                let read = remaining_input.read(&mut buffer)?;
-                if read == 0 {
-                    break;
+            by_id.entry(id).or_default().push(InspectedEntry {
+                base,
+                row,
+                prefix,
+                id,
+                version,
+            });
+        }
+        if by_id.len() < 2 {
+            continue;
+        }
+        // Stage 2: for large files (>256 KiB), pre-filter unique inodes by 3x64 KiB head/mid/tail BLAKE3
+        // unless every unique inode in this size bucket already has a cached full-file digest.
+        let unique_reps: Vec<(file_identity::FileId, &Path, &Path, &file_identity::Version)> = by_id
+            .iter()
+            .map(|(&id, list)| {
+                let first = &list[0];
+                (id, first.base, first.row.relative.as_path(), &first.version)
+            })
+            .collect();
+        let all_cached = {
+            let cache = DUPLICATE_DIGEST_CACHE
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            unique_reps
+                .iter()
+                .all(|&(id, _, _, version)| cache.peek(&(id, version.clone(), bytes)).is_some())
+        };
+        let candidate_ids: Vec<file_identity::FileId> = if bytes >= QUICK_SAMPLE_THRESHOLD && !all_cached {
+            let sampled: Vec<_> = unique_reps
+                .par_iter()
+                .map(|&(id, base, relative, version)| -> (file_identity::FileId, Option<[u8; 32]>) {
+                    let fp = managed_path(base, relative)
+                        .ok()
+                        .and_then(|path| File::open(path).ok())
+                        .and_then(|mut file| {
+                            if file_identity::file(&file).ok() != Some(id)
+                                || file_identity::Version::of(&file).ok().as_ref() != Some(version)
+                            {
+                                return None;
+                            }
+                            quick_fingerprint(&mut file, bytes).ok()
+                        });
+                    (id, fp)
+                })
+                .collect();
+            let mut fp_buckets: HashMap<[u8; 32], Vec<file_identity::FileId>> = HashMap::new();
+            for (id, fp) in sampled {
+                if let Some(fp) = fp {
+                    fp_buckets.entry(fp).or_default().push(id);
+                } else {
+                    partial = true;
                 }
-                sha.update(&buffer[..read]);
-                count += read as u64;
             }
-            if count != bytes
-                || version != file_identity::Version::of(&file)?
-                || inspect(base, &row.relative)?.1 != id
-            {
+            fp_buckets
+                .into_values()
+                .filter(|ids| ids.len() > 1)
+                .flatten()
+                .collect()
+        } else {
+            unique_reps.iter().map(|&(id, ..)| id).collect()
+        };
+        if candidate_ids.len() < 2 {
+            continue;
+        }
+        // Stage 3: enforce byte budget and compute cached/parallel full BLAKE3 once per unique inode.
+        let mut to_hash = Vec::new();
+        for id in candidate_ids {
+            let entries = &by_id[&id];
+            let entry_budget = bytes.saturating_mul(entries.len() as u64);
+            if entry_budget > remaining {
                 partial = true;
                 continue;
             }
-            remaining -= bytes;
-            let display_path = display(&row, prefix);
-            hashes
-                .entry(sha.finalize().into())
-                .or_default()
-                .push(PinnedDuplicateFile {
-                    id: uuid::Uuid::new_v4().to_string(),
-                    display: display_path,
-                    base: base.to_path_buf(),
-                    relative: row.relative,
-                    identity: id,
-                    version,
-                    bytes,
-                });
+            remaining -= entry_budget;
+            let first = &entries[0];
+            to_hash.push((id, first.base, first.row.relative.as_path(), &first.version));
+        }
+        if to_hash.len() < 2 {
+            continue;
+        }
+        let hashed_results: Vec<(file_identity::FileId, Result<Option<[u8; 32]>>)> = to_hash
+            .par_iter()
+            .map(|&(id, base, relative, version)| (id, full_blake3(base, relative, bytes, id, version)))
+            .collect();
+        let mut hashes: HashMap<[u8; 32], Vec<PinnedDuplicateFile>> = HashMap::new();
+        for (id, outcome) in hashed_results {
+            let Some(digest) = outcome? else {
+                partial = true;
+                continue;
+            };
+            if let Some(entries) = by_id.remove(&id) {
+                let bucket = hashes.entry(digest).or_default();
+                for entry in entries {
+                    let display_path = display(&entry.row, entry.prefix);
+                    bucket.push(PinnedDuplicateFile {
+                        id: uuid::Uuid::new_v4().to_string(),
+                        display: display_path,
+                        base: entry.base.to_path_buf(),
+                        relative: entry.row.relative,
+                        identity: entry.id,
+                        version: entry.version,
+                        bytes,
+                    });
+                }
+            }
         }
         for mut files in hashes.into_values() {
             files.sort_by(|a, b| {

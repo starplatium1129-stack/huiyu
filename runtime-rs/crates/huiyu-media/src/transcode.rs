@@ -1,8 +1,343 @@
 use crate::execution::Output;
 use huiyu_core::error::{ApiError, Result};
 use serde_json::Value;
-use std::{path::{Path, PathBuf}, sync::Arc, time::Duration};
+use std::{
+    fs::File,
+    io::{Read, Seek, SeekFrom},
+    path::{Path, PathBuf},
+    sync::Arc,
+    time::Duration,
+};
 use tokio_util::sync::CancellationToken;
+
+mod mp4_probe {
+    use super::*;
+
+    const MAX_MOOV_BYTES: usize = 4 * 1024 * 1024;
+    const IDENTITY_MATRIX: [u32; 9] = [
+        0x0001_0000, 0, 0,
+        0, 0x0001_0000, 0,
+        0, 0, 0x4000_0000,
+    ];
+
+    #[derive(Clone, PartialEq, Eq)]
+    pub(super) struct VideoSig {
+        pub width: u32,
+        pub height: u32,
+        pub timescale: u32,
+        pub stts_delta: u32,
+        pub avcc: Vec<u8>,
+        pub colr: Option<Vec<u8>>,
+    }
+
+    #[derive(Clone, PartialEq, Eq)]
+    pub(super) struct AudioSig {
+        pub timescale: u32,
+        pub channels: u16,
+        pub sample_rate: u32,
+        pub esds: Vec<u8>,
+    }
+
+    #[derive(Clone, PartialEq, Eq)]
+    pub(super) struct Mp4Sig {
+        pub video: VideoSig,
+        pub audio: Option<AudioSig>,
+    }
+
+    fn u16_be(b: &[u8]) -> Option<u16> {
+        Some(u16::from_be_bytes(b.get(..2)?.try_into().ok()?))
+    }
+
+    fn u32_be(b: &[u8]) -> Option<u32> {
+        Some(u32::from_be_bytes(b.get(..4)?.try_into().ok()?))
+    }
+
+    fn iter_boxes(mut buf: &[u8]) -> Option<Vec<([u8; 4], &[u8])>> {
+        let mut out = Vec::new();
+        while !buf.is_empty() {
+            if buf.len() < 8 {
+                return None;
+            }
+            let size32 = u32_be(&buf[0..4])?;
+            let kind: [u8; 4] = buf[4..8].try_into().ok()?;
+            let (header, total) = if size32 == 1 {
+                if buf.len() < 16 {
+                    return None;
+                }
+                let size64 = u64::from_be_bytes(buf[8..16].try_into().ok()?);
+                (16usize, usize::try_from(size64).ok()?)
+            } else if size32 == 0 {
+                (8usize, buf.len())
+            } else {
+                (8usize, size32 as usize)
+            };
+            if total < header || total > buf.len() {
+                return None;
+            }
+            out.push((kind, &buf[header..total]));
+            buf = &buf[total..];
+        }
+        Some(out)
+    }
+
+    fn parse_tkhd_identity(data: &[u8]) -> bool {
+        let Some(&version) = data.first() else {
+            return false;
+        };
+        let matrix_offset = match version {
+            0 => 40,
+            1 => 52,
+            _ => return false,
+        };
+        let Some(slice) = data.get(matrix_offset..matrix_offset + 36) else {
+            return false;
+        };
+        for (i, &expected) in IDENTITY_MATRIX.iter().enumerate() {
+            if u32_be(&slice[i * 4..i * 4 + 4]) != Some(expected) {
+                return false;
+            }
+        }
+        true
+    }
+
+    fn parse_mdhd_timescale(data: &[u8]) -> Option<u32> {
+        let version = *data.first()?;
+        let offset = match version {
+            0 => 12,
+            1 => 20,
+            _ => return None,
+        };
+        let ts = u32_be(data.get(offset..offset + 4)?)?;
+        (ts > 0).then_some(ts)
+    }
+
+    fn parse_hdlr_type(data: &[u8]) -> Option<[u8; 4]> {
+        data.get(8..12)?.try_into().ok()
+    }
+
+    fn parse_stts_constant(data: &[u8]) -> Option<u32> {
+        if data.len() < 16 {
+            return None;
+        }
+        let count = u32_be(&data[4..8])?;
+        if count != 1 {
+            return None;
+        }
+        let delta = u32_be(&data[12..16])?;
+        (delta > 0).then_some(delta)
+    }
+
+    fn parse_video_stsd(data: &[u8], timescale: u32, stts_delta: u32) -> Option<VideoSig> {
+        if data.len() < 8 || u32_be(&data[4..8])? != 1 {
+            return None;
+        }
+        let entries = iter_boxes(&data[8..])?;
+        let &(kind, entry) = entries.first()?;
+        if &kind != b"avc1" || entry.len() < 78 {
+            return None;
+        }
+        let width = u32::from(u16_be(&entry[24..26])?);
+        let height = u32::from(u16_be(&entry[26..28])?);
+        let sub_boxes = iter_boxes(&entry[78..])?;
+        let mut avcc = None;
+        let mut colr = None;
+        for (sub_kind, sub_data) in sub_boxes {
+            match &sub_kind {
+                b"avcC" => {
+                    // Profiles 66/77/88/100 are strictly 8-bit 4:2:0 (yuv420p).
+                    if sub_data.len() < 7 || !matches!(sub_data[1], 66 | 77 | 88 | 100) {
+                        return None;
+                    }
+                    avcc = Some(sub_data.to_vec());
+                }
+                b"pasp" => {
+                    if sub_data.len() < 8 {
+                        return None;
+                    }
+                    let h = u32_be(&sub_data[0..4])?;
+                    let v = u32_be(&sub_data[4..8])?;
+                    if h == 0 || v == 0 || h != v {
+                        return None;
+                    }
+                }
+                b"colr" => {
+                    colr = Some(sub_data.to_vec());
+                }
+                _ => {}
+            }
+        }
+        Some(VideoSig {
+            width,
+            height,
+            timescale,
+            stts_delta,
+            avcc: avcc?,
+            colr,
+        })
+    }
+
+    fn parse_audio_stsd(data: &[u8], timescale: u32) -> Option<AudioSig> {
+        if data.len() < 8 || u32_be(&data[4..8])? != 1 {
+            return None;
+        }
+        let entries = iter_boxes(&data[8..])?;
+        let &(kind, entry) = entries.first()?;
+        if &kind != b"mp4a" || entry.len() < 28 {
+            return None;
+        }
+        let channels = u16_be(&entry[16..18])?;
+        let sample_rate = u32_be(&entry[24..28])? >> 16;
+        if channels == 0 || sample_rate == 0 {
+            return None;
+        }
+        let sub_boxes = iter_boxes(&entry[28..])?;
+        let esds = sub_boxes
+            .into_iter()
+            .find_map(|(k, d)| (&k == b"esds" && !d.is_empty()).then(|| d.to_vec()))?;
+        Some(AudioSig {
+            timescale,
+            channels,
+            sample_rate,
+            esds,
+        })
+    }
+
+    pub(super) fn probe(path: &Path) -> Option<Mp4Sig> {
+        let mut file = File::open(path).ok()?;
+        let file_len = file.metadata().ok()?.len();
+        let mut offset = 0u64;
+        let mut ftyp_ok = false;
+        let mut moov_bytes = None;
+        let mut hdr = [0u8; 16];
+        while offset + 8 <= file_len {
+            file.seek(SeekFrom::Start(offset)).ok()?;
+            file.read_exact(&mut hdr[..8]).ok()?;
+            let size32 = u32_be(&hdr[0..4])?;
+            let kind: [u8; 4] = hdr[4..8].try_into().ok()?;
+            let (header_len, box_size) = if size32 == 1 {
+                if offset + 16 > file_len {
+                    return None;
+                }
+                file.read_exact(&mut hdr[8..16]).ok()?;
+                (16u64, u64::from_be_bytes(hdr[8..16].try_into().ok()?))
+            } else if size32 == 0 {
+                (8u64, file_len - offset)
+            } else {
+                (8u64, u64::from(size32))
+            };
+            if box_size < header_len || offset + box_size > file_len {
+                return None;
+            }
+            let payload_len = (box_size - header_len) as usize;
+            if &kind == b"ftyp" {
+                if payload_len < 4 || payload_len > 4096 {
+                    return None;
+                }
+                let mut brand = [0u8; 4];
+                file.read_exact(&mut brand).ok()?;
+                if !matches!(
+                    &brand,
+                    b"isom" | b"mp41" | b"mp42" | b"iso2" | b"avc1" | b"M4V "
+                ) {
+                    return None;
+                }
+                ftyp_ok = true;
+            } else if &kind == b"moov" {
+                if payload_len > MAX_MOOV_BYTES {
+                    return None;
+                }
+                let mut buf = vec![0u8; payload_len];
+                file.read_exact(&mut buf).ok()?;
+                moov_bytes = Some(buf);
+                if ftyp_ok {
+                    break;
+                }
+            }
+            offset += box_size;
+        }
+        if !ftyp_ok {
+            return None;
+        }
+        let moov = moov_bytes?;
+        let moov_boxes = iter_boxes(&moov)?;
+        let mut video = None;
+        let mut audio = None;
+        let mut track_count = 0usize;
+        for (kind, data) in moov_boxes {
+            if &kind == b"mvex" {
+                return None;
+            }
+            if &kind != b"trak" {
+                continue;
+            }
+            track_count += 1;
+            if track_count > 2 {
+                return None;
+            }
+            let trak_boxes = iter_boxes(data)?;
+            let mut tkhd_ok = false;
+            let mut mdia_data = None;
+            for (tk, td) in trak_boxes {
+                match &tk {
+                    b"edts" => return None,
+                    b"tkhd" => tkhd_ok = parse_tkhd_identity(td),
+                    b"mdia" => mdia_data = Some(td),
+                    _ => {}
+                }
+            }
+            if !tkhd_ok {
+                return None;
+            }
+            let mdia_boxes = iter_boxes(mdia_data?)?;
+            let mut timescale = None;
+            let mut handler = None;
+            let mut minf_data = None;
+            for (mk, md) in mdia_boxes {
+                match &mk {
+                    b"mdhd" => timescale = parse_mdhd_timescale(md),
+                    b"hdlr" => handler = parse_hdlr_type(md),
+                    b"minf" => minf_data = Some(md),
+                    _ => {}
+                }
+            }
+            let timescale = timescale?;
+            let handler = handler?;
+            let stbl_data = iter_boxes(minf_data?)?
+                .into_iter()
+                .find_map(|(k, d)| (&k == b"stbl").then_some(d))?;
+            let stbl_boxes = iter_boxes(stbl_data)?;
+            let mut stsd = None;
+            let mut stts = None;
+            for (sk, sd) in stbl_boxes {
+                match &sk {
+                    b"stsd" => stsd = Some(sd),
+                    b"stts" => stts = Some(sd),
+                    _ => {}
+                }
+            }
+            match &handler {
+                b"vide" => {
+                    if video.is_some() || track_count != 1 {
+                        return None;
+                    }
+                    let delta = parse_stts_constant(stts?)?;
+                    video = Some(parse_video_stsd(stsd?, timescale, delta)?);
+                }
+                b"soun" => {
+                    if audio.is_some() || track_count != 2 {
+                        return None;
+                    }
+                    audio = Some(parse_audio_stsd(stsd?, timescale)?);
+                }
+                _ => return None,
+            }
+        }
+        Some(Mp4Sig {
+            video: video?,
+            audio,
+        })
+    }
+}
 
 fn error(status: u16, code: &str, message: impl Into<String>) -> ApiError {
     ApiError::new(status, code, message)
@@ -92,6 +427,42 @@ impl Queue {
         }
         if paths.is_empty() {
             return Ok(false);
+        }
+        if let (Some(canvas_w), Some(canvas_h)) = (
+            canvas["width"].as_u64().and_then(|v| u32::try_from(v).ok()),
+            canvas["height"].as_u64().and_then(|v| u32::try_from(v).ok()),
+        ) {
+            let fast_paths = paths.clone();
+            let fast_result = tokio::task::spawn_blocking(move || -> Option<bool> {
+                let mut first: Option<mp4_probe::Mp4Sig> = None;
+                for path in &fast_paths {
+                    let sig = mp4_probe::probe(path)?;
+                    if sig.video.width != canvas_w
+                        || sig.video.height != canvas_h
+                        || (audio && sig.audio.is_none())
+                    {
+                        return Some(false);
+                    }
+                    if let Some(prev) = &first {
+                        if prev != &sig {
+                            // Different avcC/dimensions/audio presence guarantees incompatibility;
+                            // defer ambiguous container differences to ffprobe.
+                            return (prev.video.avcc != sig.video.avcc
+                                || prev.audio.is_some() != sig.audio.is_some())
+                            .then_some(false);
+                        }
+                    } else {
+                        first = Some(sig);
+                    }
+                }
+                Some(first.is_some())
+            })
+            .await
+            .ok()
+            .flatten();
+            if let Some(compatible) = fast_result {
+                return Ok(compatible);
+            }
         }
         let processes = self.runner.processes.clone();
         let probe_one = |path: PathBuf| {

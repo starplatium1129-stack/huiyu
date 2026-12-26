@@ -277,13 +277,7 @@ fn publish_final_preview_sync(job: &Arc<Job>, rgb: &[u8], w: u32, h: u32) -> u64
         return 0;
     };
     let version = uuid::Uuid::new_v4().simple().to_string();
-    let preview = crate::generation::SamplerPreview::Rgba {
-        version,
-        width: pw,
-        height: ph,
-        bytes: rgba.into(),
-        final_frame: true,
-    };
+    let preview = crate::generation::SamplerPreview::rgba(version, pw, ph, rgba.into(), true);
     handle.block_on(async {
         {
             let mut state = job.state.lock().await;

@@ -20,7 +20,9 @@ pub(in crate::resources) fn entry(
     }
     fs::space(&op.ctx.store, entry.bytes.saturating_add(65536))?;
     let source = fs::child(source_root, &entry.path)?;
-    let stat = fs::safe(&source, false, false)?.unwrap();
+    let stat = fs::safe_below_root(source_root, &entry.path, false, false)?
+        .ok_or_else(|| Error::new("CONTENT_INVALID", "Source file missing"))?
+        .1;
     if !stat.is_file() || stat.len() != entry.bytes {
         return Err(Error::new(
             "CONTENT_INVALID",
@@ -34,13 +36,19 @@ pub(in crate::resources) fn entry(
     fs::remove(&partial)?;
     let mut options = OpenOptions::new();
     options.write(true).create_new(true);
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt;
+        // Block external writers while streaming and hashing into the staging partial file.
+        options.share_mode(0x1 | 0x4);
+    }
     #[cfg(unix)]
     {
         use std::os::unix::fs::OpenOptionsExt;
         options.mode(0o600);
     }
     let mut output = options.open(&partial)?;
-    fs::safe(&partial, false, false)?;
+    let partial_id = crate::file_identity::opened(&output)?;
     let mut hash = Sha256::new();
     let mut bytes = vec![0; entry.bytes.saturating_add(1).min(512 * 1024) as usize];
     let mut total = 0_u64;
@@ -55,7 +63,6 @@ pub(in crate::resources) fn entry(
             return Err(Error::new("CONTENT_INVALID", "Source grew during copy"));
         }
         hash.update(&bytes[..count]);
-        fs::safe(&partial, false, false)?;
         output.write_all(&bytes[..count])?;
         op.event(
             "copy-progress",
@@ -68,14 +75,15 @@ pub(in crate::resources) fn entry(
             "Copied bytes differ from approved manifest",
         ));
     }
-    output.sync_all()?;
+    output.flush()?;
+    if crate::file_identity::opened(&output)? != partial_id
+        || output.metadata()?.len() != entry.bytes
+    {
+        return Err(Error::new("CONTENT_INVALID", "Copied output changed during write"));
+    }
     drop(output);
     drop(input);
-    if !fs::file_matches(&partial, entry, &op.cancel)? {
-        return Err(Error::new("CONTENT_INVALID", "Copied readback failed"));
-    }
     fs::remove(&target)?;
     std::fs::rename(partial, &target)?;
-    fs::sync(target.parent().unwrap())?;
     op.event("copied", json!({"path":entry.path}))
 }

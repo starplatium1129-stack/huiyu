@@ -216,6 +216,24 @@ opt-level = 3
 opt-level = 3
 [profile.release.package.rusqlite]
 opt-level = 3
+[profile.release.package.libsqlite3-sys]
+opt-level = 3
+[profile.release.package.lzma-rust2]
+opt-level = 3
+[profile.release.package.brotli-decompressor]
+opt-level = 3
+[profile.release.package.regex-automata]
+opt-level = 3
+[profile.release.package.memchr]
+opt-level = 3
+[profile.release.package.rayon-core]
+opt-level = 3
+[profile.release.package.half]
+opt-level = 3
+[profile.release.package.adler2]
+opt-level = 3
+[profile.release.package."base64@0.22.1"]
+opt-level = 3
 [profile.release.package.blake3]
 opt-level = 3
 [profile.release.package.rkyv]

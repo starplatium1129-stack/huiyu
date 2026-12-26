@@ -209,16 +209,55 @@ pub struct PreviewPayload {
     pub final_frame: bool,
 }
 
+struct CachedRgbaPreview {
+    version: String,
+    width: u32,
+    height: u32,
+    bytes: axum::body::Bytes,
+    final_frame: bool,
+    jpeg: std::sync::OnceLock<Option<axum::body::Bytes>>,
+    data_url: std::sync::OnceLock<Option<String>>,
+}
+
+struct CachedJpegPreview {
+    version: String,
+    bytes: axum::body::Bytes,
+    data_url: std::sync::OnceLock<String>,
+}
+
+#[derive(Clone)]
 enum SamplerPreview {
     Inline(String),
-    Jpeg(String, axum::body::Bytes),
-    Rgba {
+    Jpeg(Arc<CachedJpegPreview>),
+    Rgba(Arc<CachedRgbaPreview>),
+}
+
+impl SamplerPreview {
+    fn jpeg(version: String, bytes: axum::body::Bytes) -> Self {
+        Self::Jpeg(Arc::new(CachedJpegPreview {
+            version,
+            bytes,
+            data_url: std::sync::OnceLock::new(),
+        }))
+    }
+
+    fn rgba(
         version: String,
         width: u32,
         height: u32,
         bytes: axum::body::Bytes,
         final_frame: bool,
-    },
+    ) -> Self {
+        Self::Rgba(Arc::new(CachedRgbaPreview {
+            version,
+            width,
+            height,
+            bytes,
+            final_frame,
+            jpeg: std::sync::OnceLock::new(),
+            data_url: std::sync::OnceLock::new(),
+        }))
+    }
 }
 
 pub enum PreviewMode<'a> {

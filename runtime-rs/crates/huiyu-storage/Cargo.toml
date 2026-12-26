@@ -26,5 +26,6 @@ image.workspace = true
 lru.workspace = true
 regex.workspace = true
 rayon.workspace = true
+blake3.workspace = true
 chrono.workspace = true
 tempfile.workspace = true

@@ -1,9 +1,4 @@
-use super::{
-    Result,
-    errors::{forbidden, unavailable},
-};
-use std::net::{IpAddr, Ipv6Addr, SocketAddr};
-use url::Url;
+use std::net::{IpAddr, Ipv6Addr};
 
 pub fn public_ip(ip: IpAddr) -> bool {
     match ip {
@@ -45,27 +40,4 @@ pub fn public_ip(ip: IpAddr) -> bool {
                 })
         }
     }
-}
-
-pub(super) async fn public_address(target: &Url) -> Result<SocketAddr> {
-    if target.scheme() != "https" {
-        return Err(forbidden());
-    }
-    let host = target
-        .host_str()
-        .ok_or_else(forbidden)?
-        .trim_matches(['[', ']']);
-    let port = target.port_or_known_default().ok_or_else(forbidden)?;
-    let addresses = if let Ok(ip) = host.parse::<IpAddr>() {
-        vec![SocketAddr::new(ip, port)]
-    } else {
-        tokio::net::lookup_host((host, port))
-            .await
-            .map_err(|_| unavailable())?
-            .collect::<Vec<_>>()
-    };
-    if addresses.is_empty() || addresses.iter().any(|address| !public_ip(address.ip())) {
-        return Err(forbidden());
-    }
-    Ok(addresses[0])
 }

@@ -75,6 +75,9 @@ impl Live2dService {
         service.workspace_root = config.ai_workspace_root.clone();
         service.default_builtins = default_builtins;
         service.native_library = crate::native_images::library_path(config);
+        service.textures = Arc::new(textures::Textures::new(Some(
+            config.runtime_root.join("cache/live2d-atlas-v1"),
+        )));
         service
     }
     fn with_roots(builtins: PathBuf, local: PathBuf, shutdown: CancellationToken) -> Self {
@@ -259,11 +262,11 @@ async fn asset(
     request: Request,
 ) -> Response {
     let local = request.uri().path().starts_with("/api/live2d-local/");
+    let Ok(snapshot) = service.snapshot().await else {
+        return StatusCode::NOT_FOUND.into_response();
+    };
     let resolved = service
-        .run(move |service, cancel| {
-            let snapshot = service
-                .catalog
-                .read(&service.builtins, &service.local, cancel)?;
+        .run(move |_service, _cancel| {
             let model = snapshot
                 .models
                 .iter()
@@ -277,14 +280,48 @@ async fn asset(
             if !model.files.contains(&file) {
                 return Err(manifest::invalid("Model resource is outside its manifest"));
             }
-            manifest::model_file(&model.directory, &file)
+            let path = manifest::model_file(&model.directory, &file)?;
+            let meta = std::fs::metadata(&path)?;
+            let modified_ns = meta
+                .modified()
+                .ok()
+                .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
+                .map_or(0u128, |d| d.as_nanos());
+            let etag = format!("\"l2a-{:x}-{:x}\"", meta.len(), modified_ns);
+            Ok((path, etag))
         })
         .await;
-    let Ok(file) = resolved else {
+    let Ok((file, etag)) = resolved else {
         return StatusCode::NOT_FOUND.into_response();
     };
+    if request
+        .headers()
+        .get("if-none-match")
+        .and_then(|value| value.to_str().ok())
+        == Some(etag.as_str())
+    {
+        let mut response = StatusCode::NOT_MODIFIED.into_response();
+        response
+            .headers_mut()
+            .insert("etag", HeaderValue::from_str(&etag).unwrap());
+        response.headers_mut().insert(
+            "cache-control",
+            HeaderValue::from_static("private, no-cache"),
+        );
+        return response;
+    }
     match ServeFile::new(file).try_call(request).await {
-        Ok(response) => response.map(Body::new),
+        Ok(response) => {
+            let mut response = response.map(Body::new);
+            response
+                .headers_mut()
+                .insert("etag", HeaderValue::from_str(&etag).unwrap());
+            response.headers_mut().insert(
+                "cache-control",
+                HeaderValue::from_static("private, no-cache"),
+            );
+            response
+        }
         Err(_) => StatusCode::NOT_FOUND.into_response(),
     }
 }
@@ -292,13 +329,11 @@ async fn derived(
     Extension(service): Extension<Arc<Live2dService>>,
     Path((character, quality)): Path<(String, String)>,
 ) -> Response {
+    let Ok(snapshot) = service.snapshot().await else {
+        return StatusCode::NOT_FOUND.into_response();
+    };
     match service
-        .run(move |service, cancel| {
-            let snapshot = service
-                .catalog
-                .read(&service.builtins, &service.local, cancel)?;
-            textures::projected(&snapshot, &character, &quality)
-        })
+        .run(move |_service, _cancel| textures::projected(&snapshot, &character, &quality))
         .await
     {
         Ok(document) => ([("cache-control", "private, no-cache")], Json(document)).into_response(),

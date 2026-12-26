@@ -204,77 +204,143 @@ fn odd_radius(scale: f64, diameter: f64) -> usize {
     (diameter * scale) as usize / 2
 }
 
-fn components(
+#[derive(Clone, Copy)]
+struct RleRun {
+    y: u32,
+    x0: u32,
+    x1: u32,
+}
+
+fn dsu_find(parent: &mut [u32], mut x: u32) -> u32 {
+    while parent[x as usize] != x {
+        let p = parent[x as usize];
+        parent[x as usize] = parent[p as usize];
+        x = p;
+    }
+    x
+}
+
+/// 2-pass scanline run-length Union-Find CCL. Processes contiguous runs sequentially
+/// and only materializes/visits components accepted by `keep(area, bbox_w, bbox_h)`.
+fn components_runs(
     size: Size,
     diagonal: bool,
     selected: impl Fn(usize) -> bool,
-    mut visit: impl FnMut(&[usize], usize, usize),
+    keep: impl Fn(usize, usize, usize) -> bool,
+    mut on_run: impl FnMut(usize, usize, usize),
 ) {
-    let mut seen = vec![false; size.len()];
-    let mut region = Vec::new();
-    let mut coords: Vec<(u32, u32)> = Vec::new();
     let w = size.w;
     let h = size.h;
-    for sy in 0..h {
-        let row_base = sy * w;
-        for sx in 0..w {
-            let start = row_base + sx;
-            if seen[start] || !selected(start) {
+    if w == 0 || h == 0 {
+        return;
+    }
+    let mut runs: Vec<RleRun> = Vec::with_capacity(h * 4);
+    let mut parent: Vec<u32> = Vec::with_capacity(h * 4);
+    let mut prev_start = 0usize;
+    let mut prev_end = 0usize;
+
+    for y in 0..h {
+        let row_base = y * w;
+        let cur_start = runs.len();
+        let mut x = 0usize;
+        while x < w {
+            if !selected(row_base + x) {
+                x += 1;
                 continue;
             }
-            seen[start] = true;
-            region.clear();
-            coords.clear();
-            region.push(start);
-            coords.push((sx as u32, sy as u32));
-            let (mut min_x, mut max_x, mut min_y, mut max_y) = (sx, sx, sy, sy);
-            let mut next = 0;
-            while next < region.len() {
-                let i = region[next];
-                let (xu, yu) = coords[next];
-                next += 1;
-                let x = xu as usize;
-                let y = yu as usize;
-                if x < min_x { min_x = x; }
-                if x > max_x { max_x = x; }
-                if y < min_y { min_y = y; }
-                if y > max_y { max_y = y; }
-                let y0 = y.saturating_sub(1);
-                let y1 = (y + 1).min(h - 1);
-                let x0 = x.saturating_sub(1);
-                let x1 = (x + 1).min(w - 1);
-                if diagonal {
-                    for ny in y0..=y1 {
-                        let nrow = ny * w;
-                        for nx in x0..=x1 {
-                            let neighbor = nrow + nx;
-                            if !seen[neighbor] && selected(neighbor) {
-                                seen[neighbor] = true;
-                                region.push(neighbor);
-                                coords.push((nx as u32, ny as u32));
-                            }
+            let x0 = x;
+            x += 1;
+            while x < w && selected(row_base + x) {
+                x += 1;
+            }
+            let id = runs.len() as u32;
+            runs.push(RleRun {
+                y: y as u32,
+                x0: x0 as u32,
+                x1: x as u32,
+            });
+            parent.push(id);
+        }
+        let cur_end = runs.len();
+        if prev_start < prev_end && cur_start < cur_end {
+            let mut pi = prev_start;
+            let mut ci = cur_start;
+            while pi < prev_end && ci < cur_end {
+                let pr = runs[pi];
+                let cr = runs[ci];
+                let overlap = if diagonal {
+                    pr.x0 <= cr.x1 && cr.x0 <= pr.x1
+                } else {
+                    pr.x0 < cr.x1 && cr.x0 < pr.x1
+                };
+                if overlap {
+                    let ra = dsu_find(&mut parent, pi as u32);
+                    let rb = dsu_find(&mut parent, ci as u32);
+                    if ra != rb {
+                        if ra < rb {
+                            parent[rb as usize] = ra;
+                        } else {
+                            parent[ra as usize] = rb;
                         }
                     }
+                }
+                if pr.x1 <= cr.x1 {
+                    pi += 1;
                 } else {
-                    if x > 0 {
-                        let n = i - 1;
-                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); coords.push((xu - 1, yu)); }
-                    }
-                    if x + 1 < w {
-                        let n = i + 1;
-                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); coords.push((xu + 1, yu)); }
-                    }
-                    if y > 0 {
-                        let n = i - w;
-                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); coords.push((xu, yu - 1)); }
-                    }
-                    if y + 1 < h {
-                        let n = i + w;
-                        if !seen[n] && selected(n) { seen[n] = true; region.push(n); coords.push((xu, yu + 1)); }
-                    }
+                    ci += 1;
                 }
             }
-            visit(&region, max_x - min_x + 1, max_y - min_y + 1);
+        }
+        prev_start = cur_start;
+        prev_end = cur_end;
+    }
+
+    if runs.is_empty() {
+        return;
+    }
+    let n = runs.len();
+    let mut area = vec![0usize; n];
+    let mut min_x = vec![u32::MAX; n];
+    let mut max_x = vec![0u32; n];
+    let mut min_y = vec![u32::MAX; n];
+    let mut max_y = vec![0u32; n];
+
+    for i in 0..n {
+        let root = dsu_find(&mut parent, i as u32) as usize;
+        parent[i] = root as u32;
+        let r = runs[i];
+        area[root] += (r.x1 - r.x0) as usize;
+        if r.x0 < min_x[root] {
+            min_x[root] = r.x0;
+        }
+        let rx_last = r.x1 - 1;
+        if rx_last > max_x[root] {
+            max_x[root] = rx_last;
+        }
+        if r.y < min_y[root] {
+            min_y[root] = r.y;
+        }
+        if r.y > max_y[root] {
+            max_y[root] = r.y;
+        }
+    }
+
+    let mut accepted = vec![false; n];
+    for i in 0..n {
+        if area[i] > 0
+            && keep(
+                area[i],
+                (max_x[i] - min_x[i] + 1) as usize,
+                (max_y[i] - min_y[i] + 1) as usize,
+            )
+        {
+            accepted[i] = true;
+        }
+    }
+
+    for (i, r) in runs.iter().enumerate() {
+        if accepted[parent[i] as usize] {
+            on_run(r.y as usize, r.x0 as usize, r.x1 as usize);
         }
     }
 }
@@ -283,34 +349,31 @@ fn ink_layer(luma: &[f32], size: Size, k: f64, solid: &[bool]) -> Vec<bool> {
     let blurred = gaussian(luma, size, 0.7 * k);
     let local = box_blur(&blurred, size, odd_radius(k, 15.0));
     let mut ink = solid.to_vec();
-    components(
+    components_runs(
         size,
         true,
         |i| blurred[i] < local[i] - 0.07 && blurred[i] < 0.65,
-        |region, w, h| {
-            let area = region.len() as f64;
-            if (w.max(h) as f64 >= 10.0 * k
+        |area, w, h| {
+            let area = area as f64;
+            (w.max(h) as f64 >= 10.0 * k
                 && area >= 12.0 * k * k
                 && area < 0.6 * (w * h) as f64 + 40.0 * k * k)
                 || area >= 400.0 * k * k
-            {
-                for &i in region {
-                    ink[i] = true;
-                }
-            }
+        },
+        |y, x0, x1| {
+            let row = y * size.w;
+            ink[row + x0..row + x1].fill(true);
         },
     );
     let mut result = vec![false; size.len()];
-    components(
+    components_runs(
         size,
         true,
         |i| ink[i],
-        |region, _, _| {
-            if region.len() as f64 >= 6.0 * k * k {
-                for &i in region {
-                    result[i] = true;
-                }
-            }
+        |area, _, _| area as f64 >= 6.0 * k * k,
+        |y, x0, x1| {
+            let row = y * size.w;
+            result[row + x0..row + x1].fill(true);
         },
     );
     result
@@ -662,6 +725,94 @@ fn median(src: &[u8], size: Size, radius: usize) -> Vec<u8> {
     out
 }
 
+/// Bit-exact sliding-window median computed only over 64x64 tiles that contain holes.
+fn median_fill_holes(
+    marked: &[u8],
+    hole: &[bool],
+    dirty_tiles: &[(usize, usize)],
+    tile_size: usize,
+    size: Size,
+    radius: usize,
+    level: &mut [u8],
+) {
+    if radius == 0 || dirty_tiles.is_empty() {
+        return;
+    }
+    let width = 2 * radius + 1;
+    let middle = width * width / 2;
+    let category = |value: u8| usize::from(value.min(4));
+    let patches: Vec<Vec<(usize, u8)>> = dirty_tiles
+        .par_iter()
+        .map(|&(tx, ty)| {
+            let x0 = tx * tile_size;
+            let x1 = (x0 + tile_size).min(size.w);
+            let y0 = ty * tile_size;
+            let y1 = (y0 + tile_size).min(size.h);
+            let col_left = x0.saturating_sub(radius);
+            let col_right = (x1 - 1 + radius).min(size.w - 1);
+            let col_len = col_right - col_left + 1;
+            let mut columns = vec![[0u32; 5]; col_len];
+            for dy in 0..width {
+                let ry = (y0 + dy).saturating_sub(radius).min(size.h - 1) * size.w;
+                for (column, &pixel) in columns.iter_mut().zip(&marked[ry + col_left..=ry + col_right]) {
+                    column[category(pixel)] += 1;
+                }
+            }
+            let mut updates = Vec::new();
+            for y in y0..y1 {
+                let row_base = y * size.w;
+                let mut histogram = [0u32; 5];
+                for dx in 0..width {
+                    let cx = (x0 + dx).saturating_sub(radius).min(size.w - 1);
+                    let col = columns[cx - col_left];
+                    for i in 0..5 {
+                        histogram[i] += col[i];
+                    }
+                }
+                for x in x0..x1 {
+                    let idx = row_base + x;
+                    if hole[idx] {
+                        let mut mass = 0usize;
+                        let mut bin = 4usize;
+                        for (i, &count) in histogram.iter().enumerate() {
+                            mass += count as usize;
+                            if mass > middle {
+                                bin = i;
+                                break;
+                            }
+                        }
+                        if bin != 4 {
+                            updates.push((idx, bin as u8));
+                        }
+                    }
+                    let rem_x = x.saturating_sub(radius) - col_left;
+                    let add_x = (x + radius + 1).min(size.w - 1) - col_left;
+                    let remove = columns[rem_x];
+                    let add = columns[add_x];
+                    for i in 0..5 {
+                        histogram[i] = histogram[i] + add[i] - remove[i];
+                    }
+                }
+                if y + 1 < y1 {
+                    let remove = y.saturating_sub(radius) * size.w;
+                    let add = (y + radius + 1).min(size.h - 1) * size.w;
+                    for (offset, column) in columns.iter_mut().enumerate() {
+                        let cx = col_left + offset;
+                        column[category(marked[remove + cx])] -= 1;
+                        column[category(marked[add + cx])] += 1;
+                    }
+                }
+            }
+            updates
+        })
+        .collect();
+    for patch in patches {
+        for (idx, val) in patch {
+            level[idx] = val;
+        }
+    }
+}
+
 fn tone_plan(
     value: &[f32],
     size: Size,
@@ -671,6 +822,7 @@ fn tone_plan(
     black: f64,
     min_region: f64,
 ) -> Vec<u8> {
+    const TILE: usize = 64;
     let raw: Vec<_> = value
         .iter()
         .map(|&v| {
@@ -681,33 +833,59 @@ fn tone_plan(
         })
         .collect();
     let mut level = median(&raw, size, odd_radius(k, 11.0));
+    let tiles_x = size.w.div_ceil(TILE);
+    let tiles_y = size.h.div_ceil(TILE);
+    let total_tiles = tiles_x * tiles_y;
+    let min_area = min_region * k * k;
+    let fill_radius = odd_radius(k, 21.0);
+    let mut hole = vec![false; size.len()];
+    let mut dirty_mask = vec![false; total_tiles];
+    let mut marked = vec![0u8; size.len()];
     for tone in [1, 2, 3, 0] {
-        let mut hole = vec![false; size.len()];
+        hole.fill(false);
+        dirty_mask.fill(false);
         let mut any = false;
-        components(
+        components_runs(
             size,
             false,
             |i| level[i] == tone,
-            |region, _, _| {
-                if (region.len() as f64) < min_region * k * k {
-                    any = true;
-                    for &i in region {
-                        hole[i] = true;
-                    }
-                }
+            |area, _, _| (area as f64) < min_area,
+            |y, x0, x1| {
+                any = true;
+                let row = y * size.w;
+                hole[row + x0..row + x1].fill(true);
+                let ty = y / TILE;
+                let tx0 = x0 / TILE;
+                let tx1 = (x1 - 1) / TILE;
+                dirty_mask[ty * tiles_x + tx0..=ty * tiles_x + tx1].fill(true);
             },
         );
         if any {
-            let marked: Vec<_> = level
+            for ((dst, &val), &is_hole) in marked.iter_mut().zip(&level).zip(&hole) {
+                *dst = if is_hole { 255 } else { val };
+            }
+            let dirty_tiles: Vec<(usize, usize)> = dirty_mask
                 .iter()
-                .zip(&hole)
-                .map(|(&value, &hole)| if hole { 255 } else { value })
+                .enumerate()
+                .filter_map(|(idx, &is_dirty)| is_dirty.then_some((idx % tiles_x, idx / tiles_x)))
                 .collect();
-            let fill = median(&marked, size, odd_radius(k, 21.0));
-            for (i, &hole) in hole.iter().enumerate() {
-                if hole && fill[i] != 255 {
-                    level[i] = fill[i];
+            if dirty_tiles.len() * 2 >= total_tiles {
+                let fill = median(&marked, size, fill_radius);
+                for (i, &is_hole) in hole.iter().enumerate() {
+                    if is_hole && fill[i] != 255 {
+                        level[i] = fill[i];
+                    }
                 }
+            } else {
+                median_fill_holes(
+                    &marked,
+                    &hole,
+                    &dirty_tiles,
+                    TILE,
+                    size,
+                    fill_radius,
+                    &mut level,
+                );
             }
         }
     }
@@ -842,33 +1020,63 @@ fn erode(src: &[bool], size: Size, width: usize) -> Vec<bool> {
     let left = width / 2;
     let right = (width - 1) / 2;
     let across = size.rows(false, |y, row| {
-        let src = &src[y * size.w..][..size.w];
-        for (x, value) in row.iter_mut().enumerate() {
-            *value = src[x.saturating_sub(left)..=(x + right).min(size.w - 1)]
-                .iter()
-                .all(|&v| v);
+        let s = &src[y * size.w..][..size.w];
+        if left == 1 && right == 0 && size.w >= 2 {
+            row[0] = s[0];
+            for x in 1..size.w {
+                row[x] = s[x - 1] & s[x];
+            }
+        } else if left == 1 && right == 1 && size.w >= 3 {
+            row[0] = s[0] & s[1];
+            for x in 1..size.w - 1 {
+                row[x] = s[x - 1] & s[x] & s[x + 1];
+            }
+            row[size.w - 1] = s[size.w - 2] & s[size.w - 1];
+        } else {
+            for (x, value) in row.iter_mut().enumerate() {
+                *value = s[x.saturating_sub(left)..=(x + right).min(size.w - 1)]
+                    .iter()
+                    .all(|&v| v);
+            }
         }
     });
     size.rows(false, |y, row| {
-        for (x, value) in row.iter_mut().enumerate() {
-            *value = (y.saturating_sub(left)..=(y + right).min(size.h - 1))
-                .all(|y| across[y * size.w + x]);
+        if left == 1 && right == 0 && size.h >= 2 {
+            let cur = &across[y * size.w..][..size.w];
+            if y == 0 {
+                row.copy_from_slice(cur);
+            } else {
+                let prev = &across[(y - 1) * size.w..][..size.w];
+                for ((dst, &p), &c) in row.iter_mut().zip(prev).zip(cur) {
+                    *dst = p & c;
+                }
+            }
+        } else if left == 1 && right == 1 && size.h >= 3 {
+            let prev = &across[y.saturating_sub(1) * size.w..][..size.w];
+            let cur = &across[y * size.w..][..size.w];
+            let next = &across[(y + 1).min(size.h - 1) * size.w..][..size.w];
+            for (((dst, &p), &c), &n) in row.iter_mut().zip(prev).zip(cur).zip(next) {
+                *dst = p & c & n;
+            }
+        } else {
+            for (x, value) in row.iter_mut().enumerate() {
+                *value = (y.saturating_sub(left)..=(y + right).min(size.h - 1))
+                    .all(|y| across[y * size.w + x]);
+            }
         }
     })
 }
 
 fn white_cut(candidates: &[bool], size: Size, k: f64) -> Vec<bool> {
     let mut kept = vec![false; size.len()];
-    components(
+    components_runs(
         size,
         true,
         |i| candidates[i],
-        |region, w, h| {
-            if w.max(h) as f64 >= 40.0 * k {
-                for &i in region {
-                    kept[i] = true;
-                }
-            }
+        |_, w, h| w.max(h) as f64 >= 40.0 * k,
+        |y, x0, x1| {
+            let row = y * size.w;
+            kept[row + x0..row + x1].fill(true);
         },
     );
     erode(&kept, size, if k < 1.6 { 2 } else { 3 })

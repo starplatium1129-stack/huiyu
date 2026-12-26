@@ -9,13 +9,60 @@ use super::{Duration, Error, Result};
 use crate::byte_buffer::Buffer;
 use crate::http_body::{self, ReadError};
 use axum::body::Bytes;
-use errors::{network_error, timeout, unavailable};
-use network::public_address;
+use errors::{forbidden, network_error, timeout};
+use std::{
+    error::Error as StdError,
+    fmt,
+    net::{IpAddr, SocketAddr},
+    sync::Arc,
+};
 use url::Url;
+
+#[derive(Debug)]
+struct PrivateAddressError;
+
+impl fmt::Display for PrivateAddressError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("private address rejected")
+    }
+}
+
+impl StdError for PrivateAddressError {}
+
+struct PublicIpResolver;
+
+impl reqwest::dns::Resolve for PublicIpResolver {
+    fn resolve(&self, name: reqwest::dns::Name) -> reqwest::dns::Resolving {
+        let host = name.as_str().to_owned();
+        Box::pin(async move {
+            let addresses: Vec<SocketAddr> = tokio::net::lookup_host((host.as_str(), 0))
+                .await
+                .map_err(|error| -> Box<dyn StdError + Send + Sync> { Box::new(error) })?
+                .collect();
+            if addresses.is_empty() || addresses.iter().any(|address| !public_ip(address.ip())) {
+                return Err(Box::new(PrivateAddressError) as Box<dyn StdError + Send + Sync>);
+            }
+            let iter: reqwest::dns::Addrs = Box::new(addresses.into_iter());
+            Ok(iter)
+        })
+    }
+}
+
+fn is_private_address_error(error: &reqwest::Error) -> bool {
+    let mut source = error.source();
+    while let Some(current) = source {
+        if current.downcast_ref::<PrivateAddressError>().is_some() {
+            return true;
+        }
+        source = current.source();
+    }
+    false
+}
 
 #[derive(Clone)]
 pub struct Transport {
     trusted: crate::http_client::DynamicClient,
+    public_only: reqwest::Client,
 }
 
 pub struct Request<'a> {
@@ -41,7 +88,15 @@ impl Transport {
     pub fn new() -> Self {
         let trusted = crate::http_client::DynamicClient::try_new(|b| configure(b).build())
             .expect("Initialize chat HTTP client");
-        Self { trusted }
+        let public_only = configure(crate::http_client::tune_proxy(reqwest::Client::builder()))
+            .no_proxy()
+            .dns_resolver(Arc::new(PublicIpResolver))
+            .build()
+            .expect("Initialize public-only chat HTTP client");
+        Self {
+            trusted,
+            public_only,
+        }
     }
 
     pub async fn send(&self, target: Url, options: Request<'_>) -> Result<reqwest::Response> {
@@ -52,15 +107,19 @@ impl Transport {
             return Err(Error::invalid("Invalid upstream URL"));
         }
         let client = if options.public_only {
-            let address = tokio::time::timeout(options.idle, public_address(&target))
-                .await
-                .map_err(|_| timeout())??;
-            configure(crate::http_client::tune_proxy(reqwest::Client::builder()))
-                .no_proxy()
-                .pool_max_idle_per_host(0)
-                .resolve(target.host_str().unwrap(), address)
-                .build()
-                .map_err(|_| unavailable())?
+            if target.scheme() != "https" {
+                return Err(forbidden());
+            }
+            let host = target
+                .host_str()
+                .ok_or_else(forbidden)?
+                .trim_matches(['[', ']']);
+            if let Ok(ip) = host.parse::<IpAddr>()
+                && !public_ip(ip)
+            {
+                return Err(forbidden());
+            }
+            self.public_only.clone()
         } else {
             self.trusted.current()
         };
@@ -88,7 +147,13 @@ impl Transport {
         )
         .await
         .map_err(|_| timeout())?
-        .map_err(network_error)
+        .map_err(|error| {
+            if options.public_only && is_private_address_error(&error) {
+                forbidden()
+            } else {
+                network_error(error)
+            }
+        })
     }
 
     pub async fn send_form(

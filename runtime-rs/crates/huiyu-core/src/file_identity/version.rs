@@ -19,7 +19,7 @@ pub fn change_time_ns(file: &File) -> Result<i128> {
     }
 }
 
-#[derive(Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 pub struct Version {
     len: u64,
     modified: Option<SystemTime>,

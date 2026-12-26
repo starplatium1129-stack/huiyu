@@ -1,5 +1,5 @@
 use std::fs::{self, File};
-use std::io::{BufReader, Read, Write};
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{mpsc, OnceLock};
@@ -11,6 +11,123 @@ use ring::digest::{Context, SHA256};
 const MAGIC: &[u8; 8] = b"AICSRG01";
 const MAX_DIMENSION: u32 = 8192;
 static WRITE_SEQUENCE: AtomicU64 = AtomicU64::new(0);
+
+struct KernelRow {
+    start: usize,
+    weights: Vec<f32>,
+}
+
+fn lanczos3_kernel(x: f32) -> f32 {
+    let ax = x.abs();
+    if ax < 1e-6 {
+        return 1.0;
+    }
+    if ax >= 3.0 {
+        return 0.0;
+    }
+    let px = std::f32::consts::PI * ax;
+    let px3 = px / 3.0;
+    (px.sin() / px) * (px3.sin() / px3)
+}
+
+fn build_lanczos3_table(src_len: usize, dst_len: usize) -> Vec<KernelRow> {
+    let ratio = src_len as f32 / dst_len as f32;
+    let scale = ratio.max(1.0);
+    let support = 3.0 * scale;
+    let inv_scale = 1.0 / scale;
+    (0..dst_len)
+        .map(|d| {
+            let center = (d as f32 + 0.5) * ratio - 0.5;
+            let left = (center - support).floor().max(0.0) as usize;
+            let right = ((center + support).ceil() as usize).min(src_len - 1);
+            let mut weights = Vec::with_capacity(right - left + 1);
+            let mut sum = 0.0f32;
+            for s in left..=right {
+                let w = lanczos3_kernel((s as f32 - center) * inv_scale);
+                weights.push(w);
+                sum += w;
+            }
+            if sum > 0.0 {
+                let inv = 1.0 / sum;
+                for w in &mut weights {
+                    *w *= inv;
+                }
+            }
+            KernelRow {
+                start: left,
+                weights,
+            }
+        })
+        .collect()
+}
+
+fn resize_rgba_lanczos3_parallel(src: &RgbaImage, dst_w: u32, dst_h: u32) -> RgbaImage {
+    let sw = src.width() as usize;
+    let sh = src.height() as usize;
+    let dw = dst_w as usize;
+    let dh = dst_h as usize;
+    let src_raw = src.as_raw();
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get().min(12));
+
+    let h_table = build_lanczos3_table(sw, dw);
+    let mut temp = vec![0u8; dw * sh * 4];
+    let h_rows_per_chunk = sh.div_ceil(threads).max(1);
+    std::thread::scope(|scope| {
+        for (chunk_idx, dst_chunk) in temp.chunks_mut(h_rows_per_chunk * dw * 4).enumerate() {
+            let y0 = chunk_idx * h_rows_per_chunk;
+            let h_table = &h_table;
+            scope.spawn(move || {
+                for (local_y, dst_row) in dst_chunk.chunks_exact_mut(dw * 4).enumerate() {
+                    let src_row = &src_raw[(y0 + local_y) * sw * 4..(y0 + local_y + 1) * sw * 4];
+                    for (dx, kernel) in h_table.iter().enumerate() {
+                        let taps = &src_row[kernel.start * 4..(kernel.start + kernel.weights.len()) * 4];
+                        let (mut r, mut g, mut b, mut a) = (0.0f32, 0.0f32, 0.0f32, 0.0f32);
+                        for (px, &w) in taps.chunks_exact(4).zip(&kernel.weights) {
+                            r += f32::from(px[0]) * w;
+                            g += f32::from(px[1]) * w;
+                            b += f32::from(px[2]) * w;
+                            a += f32::from(px[3]) * w;
+                        }
+                        let out = &mut dst_row[dx * 4..dx * 4 + 4];
+                        out[0] = r.round().clamp(0.0, 255.0) as u8;
+                        out[1] = g.round().clamp(0.0, 255.0) as u8;
+                        out[2] = b.round().clamp(0.0, 255.0) as u8;
+                        out[3] = a.round().clamp(0.0, 255.0) as u8;
+                    }
+                }
+            });
+        }
+    });
+
+    let v_table = build_lanczos3_table(sh, dh);
+    let mut dst = vec![0u8; dw * dh * 4];
+    let v_rows_per_chunk = dh.div_ceil(threads).max(1);
+    let temp_ref = &temp;
+    std::thread::scope(|scope| {
+        for (chunk_idx, dst_chunk) in dst.chunks_mut(v_rows_per_chunk * dw * 4).enumerate() {
+            let dy0 = chunk_idx * v_rows_per_chunk;
+            let v_table = &v_table;
+            scope.spawn(move || {
+                let mut acc = vec![0.0f32; dw * 4];
+                for (local_y, dst_row) in dst_chunk.chunks_exact_mut(dw * 4).enumerate() {
+                    let kernel = &v_table[dy0 + local_y];
+                    acc.fill(0.0);
+                    for (k, &w) in kernel.weights.iter().enumerate() {
+                        let src_row = &temp_ref[(kernel.start + k) * dw * 4..(kernel.start + k + 1) * dw * 4];
+                        for (slot, &byte) in acc.iter_mut().zip(src_row.iter()) {
+                            *slot += f32::from(byte) * w;
+                        }
+                    }
+                    for (out, &val) in dst_row.iter_mut().zip(acc.iter()) {
+                        *out = val.round().clamp(0.0, 255.0) as u8;
+                    }
+                }
+            });
+        }
+    });
+
+    RgbaImage::from_raw(dst_w, dst_h, dst).expect("valid resized RGBA buffer")
+}
 
 fn fingerprint(source: &Path, scale: u32, root: Option<&Path>) -> Option<PathBuf> {
     let root = root?;
@@ -26,9 +143,8 @@ fn fingerprint(source: &Path, scale: u32, root: Option<&Path>) -> Option<PathBuf
 }
 
 fn read(path: &Path) -> Option<RgbaImage> {
-    let file = File::open(path).ok()?;
+    let mut file = File::open(path).ok()?;
     let length = file.metadata().ok()?.len();
-    let mut file = BufReader::new(file);
     let mut header = [0; 16];
     file.read_exact(&mut header).ok()?;
     let width = u32::from_le_bytes(header[8..12].try_into().ok()?);
@@ -50,9 +166,11 @@ fn write(path: &Path, image: &RgbaImage) {
     let temporary = path.with_extension(format!("{}.{}.tmp", std::process::id(), serial));
     let result = (|| -> std::io::Result<()> {
         let mut file = File::create(&temporary)?;
-        file.write_all(MAGIC)?;
-        file.write_all(&image.width().to_le_bytes())?;
-        file.write_all(&image.height().to_le_bytes())?;
+        let mut header = [0u8; 16];
+        header[..8].copy_from_slice(MAGIC);
+        header[8..12].copy_from_slice(&image.width().to_le_bytes());
+        header[12..16].copy_from_slice(&image.height().to_le_bytes());
+        file.write_all(&header)?;
         file.write_all(image.as_raw())?;
         drop(file);
         fs::rename(&temporary, path)
@@ -74,7 +192,8 @@ fn cleanup_stale_tmp(root: &Path) {
 }
 
 fn write_behind(path: PathBuf, image: RgbaImage) {
-    const MAX_CACHED_IMAGE_BYTES: usize = 64 * 1024 * 1024;
+    // Allow up to 8192x8192 RGBA (256 MiB) so 8K Live2D atlases (e.g. Nene) hit disk cache.
+    const MAX_CACHED_IMAGE_BYTES: usize = 256 * 1024 * 1024;
     if image.as_raw().len() > MAX_CACHED_IMAGE_BYTES { return; }
     type ImageWrite = (PathBuf, RgbaImage);
     static WRITER: OnceLock<Option<mpsc::SyncSender<ImageWrite>>> = OnceLock::new();
@@ -102,7 +221,7 @@ fn decode(source: &Path, scale: u32, root: Option<&Path>) -> Result<(RgbaImage, 
         return Err(format!("Live2D texture exceeds the GPU limit: {}", source.display()));
     }
     let image = if scale > 1 {
-        image::imageops::resize(&image, width, height, image::imageops::FilterType::Lanczos3)
+        resize_rgba_lanczos3_parallel(&image, width, height)
     } else { image };
     // An asset can be replaced while its previous bytes are decoding.
     let cached = cached.filter(|path| fingerprint(source, scale, root).as_ref() == Some(path));

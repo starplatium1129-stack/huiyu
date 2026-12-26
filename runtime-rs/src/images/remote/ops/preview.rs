@@ -18,7 +18,7 @@ use axum::{
     response::Response,
 };
 use base64::{Engine, engine::general_purpose::STANDARD};
-use image::{GenericImageView, ImageFormat, codecs::jpeg::JpegEncoder, imageops::FilterType};
+use image::{GenericImageView, ImageFormat, codecs::jpeg::JpegEncoder};
 use lru::LruCache;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -242,7 +242,34 @@ async fn encode(
             .map_err(|_| ApiError::new(422, "PREVIEW_DECODE_FAILED", "无法解码原图"))?;
         let (original_width, original_height) = image.dimensions();
         let preview = if original_width.max(original_height) > options.edge {
-            image.resize(options.edge, options.edge, FilterType::Triangle)
+            let ratio = (f64::from(options.edge) / f64::from(original_width))
+                .min(f64::from(options.edge) / f64::from(original_height));
+            let tw = ((f64::from(original_width) * ratio).round() as u32).max(1);
+            let th = ((f64::from(original_height) * ratio).round() as u32).max(1);
+            let cancel = tokio_util::sync::CancellationToken::new();
+            if image.color().has_alpha() {
+                let rgba = image.into_rgba8();
+                let resized = huiyu_core::image_resize::resize::<4, _>(
+                    &rgba,
+                    (tw, th),
+                    huiyu_core::image_resize::Filter::Triangle,
+                    huiyu_core::image_resize::Workers::Parallel,
+                    &cancel,
+                )
+                .ok_or_else(|| ApiError::new(422, "PREVIEW_DECODE_FAILED", "缩略图缩放失败"))?;
+                image::DynamicImage::ImageRgba8(resized)
+            } else {
+                let rgb = image.into_rgb8();
+                let resized = huiyu_core::image_resize::resize::<3, _>(
+                    &rgb,
+                    (tw, th),
+                    huiyu_core::image_resize::Filter::Triangle,
+                    huiyu_core::image_resize::Workers::Parallel,
+                    &cancel,
+                )
+                .ok_or_else(|| ApiError::new(422, "PREVIEW_DECODE_FAILED", "缩略图缩放失败"))?;
+                image::DynamicImage::ImageRgb8(resized)
+            }
         } else {
             image
         };

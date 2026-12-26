@@ -23,6 +23,7 @@ pub struct Conversion {
     revision: i64,
     artwork: String,
     days: u64,
+    encoded_webp: Option<std::sync::Arc<Vec<u8>>>,
 }
 
 pub(in crate::storage) struct Prepared {
@@ -163,22 +164,46 @@ fn scan(root: &Path, days: u64) -> Result<(Vec<Conversion>, bool)> {
         return Err(ApiError::invalid("作品年龄须为 7–3650 天"));
     }
     let connection = db(root)?;
-    let (rows, partial) = inspect_all(root)?;
-    let mut candidates = Vec::new();
-    let mut seen = 0;
-    for Row {
-        relative, bytes, ..
-    } in rows
-        .into_iter()
-        .filter(|r| r.category == "artwork" && r.bytes <= MAX_BYTES)
-    {
-        let Some(hash) = relative
-            .file_name()
-            .and_then(|name| name.to_str())
-            .filter(|hash| media::valid_hash(hash))
-        else {
+    let mut stmt = connection.prepare_cached(
+        "SELECT m.hash, m.bytes, a.id_key, a.revision, al.alias, a.body
+         FROM media_objects m
+         JOIN media_refs r ON r.hash=m.hash AND r.owner_kind='artwork'
+         JOIN artworks a ON a.id_key=r.owner_id AND a.deleted_at IS NULL
+         JOIN media_aliases al ON al.hash=m.hash
+         WHERE m.mime='image/png' AND m.bytes <= ?1
+           AND (SELECT COUNT(*) FROM media_refs WHERE hash=m.hash)=1
+           AND (SELECT COUNT(*) FROM media_aliases WHERE hash=m.hash)=1
+           AND NOT EXISTS(SELECT 1 FROM leases WHERE hash=m.hash)",
+    )?;
+    struct PreCandidate {
+        relative: PathBuf,
+        hash: String,
+        bytes: u64,
+        identity: file_identity::FileId,
+        version: file_identity::Version,
+        revision: i64,
+        artwork: String,
+    }
+    let rows = stmt.query_map([MAX_BYTES as i64], |r| {
+        Ok((
+            r.get::<_, String>(0)?,
+            r.get::<_, i64>(1)?,
+            r.get::<_, String>(2)?,
+            r.get::<_, i64>(3)?,
+            r.get::<_, String>(4)?,
+            r.get::<_, String>(5)?,
+        ))
+    })?;
+    let mut pre = Vec::new();
+    let mut partial = false;
+    let mut seen = 0usize;
+    for row in rows {
+        let (hash, bytes_i64, key, revision, alias, raw) = row?;
+        if bytes_i64 <= 0 || !media::valid_hash(&hash) {
             continue;
-        };
+        }
+        let bytes = bytes_i64 as u64;
+        let relative = PathBuf::from(format!("media/objects/{}/{}", &hash[..2], hash));
         let Ok((meta, identity, version)) = inspect(root, &relative) else {
             continue;
         };
@@ -186,34 +211,76 @@ fn scan(root: &Path, days: u64) -> Result<(Vec<Conversion>, bool)> {
             continue;
         }
         seen += 1;
-        if seen > 32 || candidates.len() >= MAX_BATCH {
-            return Ok((candidates, true));
+        if seen > 32 {
+            partial = true;
+            break;
         }
-        let Some(art) = eligible(&connection, hash)? else {
+        let Ok(body) = serde_json::from_str::<serde_json::Value>(&raw) else {
             continue;
         };
-        let Ok(data) = read_original(root, &relative, bytes, hash) else {
+        if body["image_id"] != alias
+            || gallery_index::facets(&body)["favorite"] != false
+            || alias.is_empty()
+            || alias.len() > 128
+            || !alias
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b))
+        {
             continue;
-        };
-        let Ok(Some(encoded)) = webp(&data) else {
+        }
+        let bound: bool = connection
+            .prepare_cached(
+                "SELECT EXISTS(SELECT 1 FROM operations
+                WHERE instr(input_json,?1)>0 OR instr(receipt_json,?1)>0
+                   OR instr(input_json,?2)>0 OR instr(receipt_json,?2)>0)
+             OR EXISTS(SELECT 1 FROM studio_versions WHERE media_alias=?3)",
+            )?
+            .query_row(params![hash, format!("\"{alias}\""), alias], |r| r.get(0))?;
+        if bound {
             continue;
-        };
-        candidates.push(Conversion {
-            public: Candidate {
-                id: uuid::Uuid::new_v4().to_string(),
-                path: relative.to_string_lossy().into(),
-                bytes,
-                reason: "convertPng",
-            },
-            output_bytes: encoded.len() as u64,
-            hash: hash.into(),
+        }
+        pre.push(PreCandidate {
             relative,
+            hash,
+            bytes,
             identity,
             version,
-            revision: art.revision,
-            artwork: art.key,
-            days,
+            revision,
+            artwork: key,
         });
+    }
+    let encoded: Vec<Option<Conversion>> = pre
+        .into_par_iter()
+        .map(|item| {
+            let data = read_original(root, &item.relative, item.bytes, &item.hash).ok()?;
+            let encoded = webp(&data).ok()??;
+            let output_bytes = encoded.len() as u64;
+            Some(Conversion {
+                public: Candidate {
+                    id: uuid::Uuid::new_v4().to_string(),
+                    path: item.relative.to_string_lossy().into(),
+                    bytes: item.bytes,
+                    reason: "convertPng",
+                },
+                output_bytes,
+                hash: item.hash,
+                relative: item.relative,
+                identity: item.identity,
+                version: item.version,
+                revision: item.revision,
+                artwork: item.artwork,
+                days,
+                encoded_webp: Some(std::sync::Arc::new(encoded)),
+            })
+        })
+        .collect();
+    let mut candidates = Vec::new();
+    for item in encoded.into_iter().flatten() {
+        if candidates.len() >= MAX_BATCH {
+            partial = true;
+            break;
+        }
+        candidates.push(item);
     }
     Ok((candidates, partial))
 }
@@ -311,14 +378,24 @@ impl Storage {
                 if !pinned(&root, &row)? {
                     return Ok(None);
                 }
-                let input = read_original(&root, &row.relative, row.public.bytes, &row.hash)?;
-                let Some(encoded) = webp(&input)? else {
-                    return Ok(None);
+                let encoded = if let Some(cached) = row
+                    .encoded_webp
+                    .as_ref()
+                    .filter(|buf| buf.len() as u64 == row.output_bytes)
+                {
+                    cached.clone()
+                } else {
+                    let input =
+                        read_original(&root, &row.relative, row.public.bytes, &row.hash)?;
+                    let Some(fresh) = webp(&input)? else {
+                        return Ok(None);
+                    };
+                    if fresh.len() as u64 != row.output_bytes {
+                        return Ok(None);
+                    }
+                    std::sync::Arc::new(fresh)
                 };
-                if encoded.len() as u64 != row.output_bytes {
-                    return Ok(None);
-                }
-                let webp_hash = hex::encode(Sha256::digest(&encoded));
+                let webp_hash = hex::encode(Sha256::digest(encoded.as_slice()));
                 let directory = managed_path(&root, Path::new("media/staging"))?;
                 fs::create_dir_all(&directory)?;
                 let mut output = tempfile::Builder::new()

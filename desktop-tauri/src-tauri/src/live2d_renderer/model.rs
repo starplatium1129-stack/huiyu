@@ -69,12 +69,22 @@ impl RenderContext {
                 let data = std::fs::read(dir.join(&expr.file)).map_err(|e| e.to_string())?;
                 m.add_expression(&expr.name, &data)?;
             }
+            #[derive(serde::Deserialize)]
+            struct MotionMeta {
+                #[serde(rename = "Duration")]
+                duration: Option<f64>,
+            }
+            #[derive(serde::Deserialize)]
+            struct MotionHeader {
+                #[serde(rename = "Meta")]
+                meta: Option<MotionMeta>,
+            }
             for (group, motions) in &refs.motions {
                 for (idx, mr) in motions.iter().enumerate() {
                     let data = std::fs::read(dir.join(&mr.file)).map_err(|e| e.to_string())?;
-                    let duration = serde_json::from_slice::<serde_json::Value>(&data)
+                    let duration = serde_json::from_slice::<MotionHeader>(&data)
                         .ok()
-                        .and_then(|value| value.get("Meta")?.get("Duration")?.as_f64())
+                        .and_then(|value| value.meta?.duration)
                         .filter(|value| value.is_finite() && *value > 0.0)
                         .map(|value| value as f32)
                         .unwrap_or(5.0);
