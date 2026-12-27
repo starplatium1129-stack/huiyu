@@ -558,6 +558,7 @@ typedef struct {
 } SdProgressOptions;
 
 typedef void (*sd_progress_cb_fn)(const SdProgress *, void *);
+typedef bool (*sd_file_access_cb_fn)(const char *, int32_t, void *);
 typedef void *(*ggml_backend_load_fn)(const char *);
 
 typedef struct {
@@ -571,6 +572,7 @@ typedef struct {
     int32_t (*sd_opt_set_float)(void *, const char *, double);
     int32_t (*sd_opt_set_floats)(void *, const char *, const float *, size_t);
     int32_t (*sd_ctx_create)(const void *, void **);
+    int32_t (*sd_ctx_set_file_access_callback)(void *, sd_file_access_cb_fn, void *);
     int32_t (*sd_ctx_set_progress_callback)(void *, sd_progress_cb_fn, void *, const SdProgressOptions *);
     void (*sd_ctx_free)(void *);
     int32_t (*sd_generate_image)(void *, const void *, void **);
@@ -593,7 +595,44 @@ typedef struct {
     HMODULE sd_dll;
     SdApi api;
     void *ctx;
+    char allowed_paths[3][MAX_PATH];
 } HuiyuSdCtx;
+
+static void normalize_allow_path(const char *src, char *dst, size_t cap) {
+    if (src == NULL || dst == NULL || cap == 0) {
+        return;
+    }
+    if (strncmp(src, "\\\\?\\", 4) == 0) {
+        src += 4;
+    }
+    size_t i = 0;
+    while (src[i] != '\0' && i + 1 < cap) {
+        char c = src[i];
+        if (c == '/') {
+            c = '\\';
+        } else if (c >= 'A' && c <= 'Z') {
+            c = (char)(c - 'A' + 'a');
+        }
+        dst[i] = c;
+        ++i;
+    }
+    dst[i] = '\0';
+}
+
+static bool c_allow_file_access(const char *path, int32_t action, void *user_data) {
+    if (path == NULL || user_data == NULL || (action != 0 && action != 1)) {
+        return false;
+    }
+    HuiyuSdCtx *wrap = (HuiyuSdCtx *)user_data;
+    char cand[MAX_PATH];
+    normalize_allow_path(path, cand, sizeof(cand));
+    for (int k = 0; k < 3; ++k) {
+        if (wrap->allowed_paths[k][0] != '\0' && strcmp(cand, wrap->allowed_paths[k]) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
 
 static HMODULE load_pinned_dll(const char *path) {
     char norm[MAX_PATH];
@@ -627,6 +666,7 @@ static int load_sd_api(HMODULE lib, SdApi *api, uint8_t *err_buf, int32_t err_ca
     LOAD_SYM(api->sd_opt_set_float, lib, "sd_opt_set_float");
     LOAD_SYM(api->sd_opt_set_floats, lib, "sd_opt_set_floats");
     LOAD_SYM(api->sd_ctx_create, lib, "sd_ctx_create");
+    LOAD_SYM(api->sd_ctx_set_file_access_callback, lib, "sd_ctx_set_file_access_callback");
     LOAD_SYM(api->sd_ctx_set_progress_callback, lib, "sd_ctx_set_progress_callback");
     LOAD_SYM(api->sd_ctx_free, lib, "sd_ctx_free");
     LOAD_SYM(api->sd_generate_image, lib, "sd_generate_image");
@@ -762,6 +802,17 @@ int32_t huiyu_sd_ctx_open(
     }
 
     wrap->ctx = ctx;
+    normalize_allow_path(diffusion_path, wrap->allowed_paths[0], MAX_PATH);
+    normalize_allow_path(llm_path, wrap->allowed_paths[1], MAX_PATH);
+    normalize_allow_path(vae_path, wrap->allowed_paths[2], MAX_PATH);
+    st = wrap->api.sd_ctx_set_file_access_callback(ctx, c_allow_file_access, wrap);
+    if (st != 0) {
+        const char *msg = wrap->api.sd_get_last_error();
+        copy_err(msg != NULL ? msg : "sd_ctx_set_file_access_callback failed", err_buf, err_cap);
+        wrap->api.sd_ctx_free(ctx);
+        free(wrap);
+        return st;
+    }
     *out_ctx = (uint64_t)(uintptr_t)wrap;
     return 0;
 }
@@ -1063,6 +1114,665 @@ int32_t huiyu_sd_generate_to_shm(
     return SD_STATUS_OK;
 }
 
+// --- Non-blocking Async Resident Worker Session (keeps HTTP WSAPoll 100% non-blocking) ---
+
+#define ASYNC_IDLE 0
+#define ASYNC_QUEUED 1
+#define ASYNC_LOADING 2
+#define ASYNC_RUNNING 3
+#define ASYNC_DECODING 4
+#define ASYNC_COMPLETED 5
+#define ASYNC_CANCELLED 6
+#define ASYNC_FAILED 7
+
+typedef struct {
+    char runtime_dir[MAX_PATH];
+    char diffusion_path[MAX_PATH];
+    char llm_path[MAX_PATH];
+    char vae_path[MAX_PATH];
+    uint64_t shm_bytes;
+
+    uint64_t shm_handle;
+    uint64_t pipe_handle;
+    uint64_t child_handle;
+    int32_t worker_ready;
+
+    CRITICAL_SECTION lock;
+    HANDLE wake_event;
+    HANDLE job_done_event;
+    HANDLE thread_handle;
+    volatile LONG shutdown_flag;
+
+    volatile LONG job_state;
+    volatile LONG64 active_seq;
+    volatile LONG current_step;
+    volatile LONG total_steps;
+    volatile LONG cancel_requested;
+    uint32_t out_width;
+    uint32_t out_height;
+    uint64_t sampling_ms;
+    uint64_t vae_decode_ms;
+    uint64_t cancel_ack_us;
+    uint64_t load_ms;
+    char msg_buf[512];
+
+    // Pending/active request parameters
+    int32_t req_width;
+    int32_t req_height;
+    int32_t req_steps;
+    double req_cfg;
+    double req_flow_shift;
+    int64_t req_seed;
+    char req_prompt[2048];
+    char req_neg_prompt[1024];
+    char req_sampler[64];
+    char req_scheduler[64];
+} HuiyuSdAsyncSession;
+
+static size_t json_escape_into(const char *src, char *dst, size_t cap) {
+    size_t out = 0;
+    if (src == NULL) {
+        return 0;
+    }
+    for (size_t i = 0; src[i] != '\0' && out + 6 < cap; ++i) {
+        unsigned char c = (unsigned char)src[i];
+        if (c == '"' || c == '\\') {
+            dst[out++] = '\\';
+            dst[out++] = (char)c;
+        } else if (c == '\n') {
+            dst[out++] = '\\';
+            dst[out++] = 'n';
+        } else if (c == '\r') {
+            dst[out++] = '\\';
+            dst[out++] = 'r';
+        } else if (c == '\t') {
+            dst[out++] = '\\';
+            dst[out++] = 't';
+        } else if (c >= 0x20) {
+            dst[out++] = (char)c;
+        }
+    }
+    if (out < cap) {
+        dst[out] = '\0';
+    }
+    return out;
+}
+
+static uint64_t json_find_u64(const char *json, const char *key) {
+    const char *p = strstr(json, key);
+    if (p == NULL) {
+        return 0ULL;
+    }
+    p += strlen(key);
+    while (*p == ' ' || *p == '\t') {
+        ++p;
+    }
+    uint64_t val = 0;
+    while (*p >= '0' && *p <= '9') {
+        val = val * 10ULL + (uint64_t)(*p - '0');
+        ++p;
+    }
+    return val;
+}
+
+static int json_find_str(const char *json, const char *key, char *dst, size_t cap) {
+    if (dst != NULL && cap > 0) {
+        dst[0] = '\0';
+    }
+    const char *p = strstr(json, key);
+    if (p == NULL || dst == NULL || cap == 0) {
+        return 0;
+    }
+    p += strlen(key);
+    size_t i = 0;
+    while (*p != '\0' && *p != '"' && i + 1 < cap) {
+        if (*p == '\\' && p[1] != '\0') {
+            ++p;
+        }
+        dst[i++] = *p++;
+    }
+    dst[i] = '\0';
+    return 1;
+}
+
+static void async_teardown_worker(HuiyuSdAsyncSession *s) {
+    uint64_t pipe = 0;
+    uint64_t child = 0;
+    uint64_t shm = 0;
+    EnterCriticalSection(&s->lock);
+    pipe = s->pipe_handle;
+    child = s->child_handle;
+    shm = s->shm_handle;
+    s->pipe_handle = 0;
+    s->child_handle = 0;
+    s->shm_handle = 0;
+    s->worker_ready = 0;
+    LeaveCriticalSection(&s->lock);
+
+    if (pipe != 0) {
+        const char *shut = "{\"kind\":\"shutdown\"}";
+        huiyu_sd_pipe_send_frame(pipe, (const uint8_t *)shut, (uint32_t)strlen(shut));
+        huiyu_sd_pipe_close(pipe);
+    }
+    if (child != 0) {
+        huiyu_sd_child_close(child, 3000);
+    }
+    if (shm != 0) {
+        huiyu_sd_shm_close(shm);
+    }
+}
+
+static int async_ensure_worker(HuiyuSdAsyncSession *s, char *err_out, size_t err_cap) {
+    if (s->worker_ready && s->pipe_handle != 0 && s->shm_handle != 0) {
+        return 0;
+    }
+    async_teardown_worker(s);
+
+    LARGE_INTEGER qpc;
+    QueryPerformanceCounter(&qpc);
+    char session_id[64];
+    char shm_name[128];
+    char ev_name[128];
+    char pipe_name[128];
+    snprintf(session_id, sizeof(session_id), "http-%llu-%lu", (unsigned long long)qpc.QuadPart, (unsigned long)GetCurrentProcessId());
+    snprintf(shm_name, sizeof(shm_name), "Local\\huiyu-blood-sd-%s", session_id);
+    snprintf(ev_name, sizeof(ev_name), "Local\\huiyu-blood-sd-ev-%s", session_id);
+    snprintf(pipe_name, sizeof(pipe_name), "\\\\.\\pipe\\huiyu-blood-sd-%s", session_id);
+
+    uint64_t shm = 0;
+    uint64_t pipe = 0;
+    uint64_t child = 0;
+    uint32_t pid = 0;
+
+    if (huiyu_sd_shm_create(shm_name, ev_name, s->shm_bytes, &shm) != 0) {
+        snprintf(err_out, err_cap, "failed to create SHM slot");
+        return -1;
+    }
+    if (huiyu_sd_pipe_server_create(pipe_name, &pipe) != 0) {
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "failed to create named pipe server");
+        return -2;
+    }
+    if (huiyu_sd_spawn_self_worker("--sd-worker", session_id, &child, &pid) != 0) {
+        huiyu_sd_pipe_close(pipe);
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "failed to spawn --sd-worker child");
+        return -3;
+    }
+    if (huiyu_sd_pipe_server_accept(pipe, pid) != 0) {
+        huiyu_sd_pipe_close(pipe);
+        huiyu_sd_child_close(child, 1000);
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "worker pipe accept/PID check failed");
+        return -4;
+    }
+
+    char esc_dir[MAX_PATH * 2];
+    char esc_diff[MAX_PATH * 2];
+    char esc_llm[MAX_PATH * 2];
+    char esc_vae[MAX_PATH * 2];
+    char esc_shm[256];
+    char esc_ev[256];
+    json_escape_into(s->runtime_dir, esc_dir, sizeof(esc_dir));
+    json_escape_into(s->diffusion_path, esc_diff, sizeof(esc_diff));
+    json_escape_into(s->llm_path, esc_llm, sizeof(esc_llm));
+    json_escape_into(s->vae_path, esc_vae, sizeof(esc_vae));
+    json_escape_into(shm_name, esc_shm, sizeof(esc_shm));
+    json_escape_into(ev_name, esc_ev, sizeof(esc_ev));
+
+    char launch_json[4096];
+    int n = snprintf(
+        launch_json,
+        sizeof(launch_json),
+        "{\"runtime_dir\":\"%s\",\"backend\":\"cuda0\",\"diffusion_path\":\"%s\",\"llm_path\":\"%s\",\"vae_path\":\"%s\",\"eager_load\":true,\"cond_cache_size\":4,\"shm_name\":\"%s\",\"shm_event_name\":\"%s\",\"shm_bytes\":%llu}",
+        esc_dir, esc_diff, esc_llm, esc_vae, esc_shm, esc_ev, (unsigned long long)s->shm_bytes
+    );
+    if (n <= 0 || huiyu_sd_pipe_send_frame(pipe, (const uint8_t *)launch_json, (uint32_t)n) != 0) {
+        huiyu_sd_pipe_close(pipe);
+        huiyu_sd_child_close(child, 1000);
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "failed to send launch config");
+        return -5;
+    }
+
+    char resp[4096];
+    uint32_t rlen = 0;
+    if (huiyu_sd_pipe_recv_frame(pipe, (uint8_t *)resp, (uint32_t)(sizeof(resp) - 1), &rlen) != 0) {
+        huiyu_sd_pipe_close(pipe);
+        huiyu_sd_child_close(child, 1000);
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "failed to receive worker ready event");
+        return -6;
+    }
+    resp[rlen] = '\0';
+
+    char ev_kind[64];
+    json_find_str(resp, "\"event\":\"", ev_kind, sizeof(ev_kind));
+    if (strcmp(ev_kind, "ready") != 0) {
+        char msg[256];
+        json_find_str(resp, "\"message\":\"", msg, sizeof(msg));
+        huiyu_sd_pipe_close(pipe);
+        huiyu_sd_child_close(child, 1000);
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "worker init error: %s", msg[0] ? msg : "unknown");
+        return -7;
+    }
+
+    uint64_t load_ms = json_find_u64(resp, "\"load_ms\":");
+    EnterCriticalSection(&s->lock);
+    s->shm_handle = shm;
+    s->pipe_handle = pipe;
+    s->child_handle = child;
+    s->worker_ready = 1;
+    s->load_ms = load_ms;
+    LeaveCriticalSection(&s->lock);
+    return 0;
+}
+
+static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)arg;
+    char *frame_buf = (char *)malloc(65536);
+    if (frame_buf == NULL) {
+        return 1;
+    }
+
+    while (InterlockedCompareExchange(&s->shutdown_flag, 0, 0) == 0) {
+        WaitForSingleObject(s->wake_event, 200);
+        if (InterlockedCompareExchange(&s->shutdown_flag, 0, 0) != 0) {
+            break;
+        }
+
+        EnterCriticalSection(&s->lock);
+        LONG st = s->job_state;
+        if (st != ASYNC_QUEUED) {
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+        int32_t width = s->req_width;
+        int32_t height = s->req_height;
+        int32_t steps = s->req_steps;
+        double cfg = s->req_cfg;
+        double flow_shift = s->req_flow_shift;
+        int64_t seed = s->req_seed;
+        char prompt[2048];
+        char neg_prompt[1024];
+        char sampler[64];
+        char scheduler[64];
+        snprintf(prompt, sizeof(prompt), "%s", s->req_prompt);
+        snprintf(neg_prompt, sizeof(neg_prompt), "%s", s->req_neg_prompt);
+        snprintf(sampler, sizeof(sampler), "%s", s->req_sampler);
+        snprintf(scheduler, sizeof(scheduler), "%s", s->req_scheduler);
+        int32_t was_cancelled_early = (s->cancel_requested != 0);
+        s->job_state = s->worker_ready ? ASYNC_RUNNING : ASYNC_LOADING;
+        LeaveCriticalSection(&s->lock);
+
+        if (was_cancelled_early) {
+            EnterCriticalSection(&s->lock);
+            s->job_state = ASYNC_CANCELLED;
+            s->cancel_ack_us = 0;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+
+        char err_buf[256] = {0};
+        if (async_ensure_worker(s, err_buf, sizeof(err_buf)) != 0) {
+            EnterCriticalSection(&s->lock);
+            snprintf(s->msg_buf, sizeof(s->msg_buf), "%s", err_buf);
+            s->job_state = ASYNC_FAILED;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+
+        EnterCriticalSection(&s->lock);
+        uint64_t shm = s->shm_handle;
+        uint64_t pipe = s->pipe_handle;
+        int32_t cancelled_after_load = (s->cancel_requested != 0);
+        if (!cancelled_after_load) {
+            huiyu_sd_shm_reset_cancel(shm);
+            s->job_state = ASYNC_RUNNING;
+        }
+        LeaveCriticalSection(&s->lock);
+
+        if (cancelled_after_load) {
+            EnterCriticalSection(&s->lock);
+            s->job_state = ASYNC_CANCELLED;
+            s->cancel_ack_us = 0;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+
+        char esc_prompt[4096];
+        char esc_neg[2048];
+        char esc_samp[128];
+        char esc_sched[128];
+        json_escape_into(prompt, esc_prompt, sizeof(esc_prompt));
+        json_escape_into(neg_prompt, esc_neg, sizeof(esc_neg));
+        json_escape_into(sampler, esc_samp, sizeof(esc_samp));
+        json_escape_into(scheduler, esc_sched, sizeof(esc_sched));
+
+        char cmd_json[8192];
+        int cn = snprintf(
+            cmd_json,
+            sizeof(cmd_json),
+            "{\"kind\":\"generate\",\"width\":%d,\"height\":%d,\"steps\":%d,\"cfg\":%.4f,\"flow_shift\":%.4f,\"seed\":%lld,\"prompt\":\"%s\",\"neg_prompt\":\"%s\",\"sampler\":\"%s\",\"scheduler\":\"%s\"}",
+            width, height, steps, cfg, flow_shift, (long long)seed, esc_prompt, esc_neg, esc_samp, esc_sched
+        );
+        if (cn <= 0 || huiyu_sd_pipe_send_frame(pipe, (const uint8_t *)cmd_json, (uint32_t)cn) != 0) {
+            async_teardown_worker(s);
+            EnterCriticalSection(&s->lock);
+            snprintf(s->msg_buf, sizeof(s->msg_buf), "failed to send generate command to worker");
+            s->job_state = ASYNC_FAILED;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+
+        for (;;) {
+            uint32_t flen = 0;
+            if (huiyu_sd_pipe_recv_frame(pipe, (uint8_t *)frame_buf, 65535u, &flen) != 0) {
+                async_teardown_worker(s);
+                EnterCriticalSection(&s->lock);
+                snprintf(s->msg_buf, sizeof(s->msg_buf), "worker pipe disconnected mid-render");
+                s->job_state = ASYNC_FAILED;
+                SetEvent(s->job_done_event);
+                LeaveCriticalSection(&s->lock);
+                break;
+            }
+            frame_buf[flen] = '\0';
+            char ev[64];
+            json_find_str(frame_buf, "\"event\":\"", ev, sizeof(ev));
+
+            if (strcmp(ev, "progress") == 0) {
+                uint64_t step = json_find_u64(frame_buf, "\"step\":");
+                uint64_t tot = json_find_u64(frame_buf, "\"total\":");
+                InterlockedExchange(&s->current_step, (LONG)step);
+                if (tot > 0) {
+                    InterlockedExchange(&s->total_steps, (LONG)tot);
+                }
+            } else if (strcmp(ev, "decoding") == 0) {
+                InterlockedExchange(&s->job_state, ASYNC_DECODING);
+            } else if (strcmp(ev, "complete") == 0) {
+                uint32_t ow = (uint32_t)json_find_u64(frame_buf, "\"width\":");
+                uint32_t oh = (uint32_t)json_find_u64(frame_buf, "\"height\":");
+                uint64_t sms = json_find_u64(frame_buf, "\"sampling_ms\":");
+                uint64_t vms = json_find_u64(frame_buf, "\"vae_decode_ms\":");
+                EnterCriticalSection(&s->lock);
+                s->out_width = ow;
+                s->out_height = oh;
+                s->sampling_ms = sms;
+                s->vae_decode_ms = vms;
+                s->msg_buf[0] = '\0';
+                s->job_state = ASYNC_COMPLETED;
+                SetEvent(s->job_done_event);
+                LeaveCriticalSection(&s->lock);
+                break;
+            } else if (strcmp(ev, "cancelled") == 0) {
+                uint64_t ack_us = json_find_u64(frame_buf, "\"cancel_ack_us\":");
+                EnterCriticalSection(&s->lock);
+                s->cancel_ack_us = ack_us;
+                s->job_state = ASYNC_CANCELLED;
+                SetEvent(s->job_done_event);
+                LeaveCriticalSection(&s->lock);
+                break;
+            } else {
+                char msg[384];
+                json_find_str(frame_buf, "\"message\":\"", msg, sizeof(msg));
+                EnterCriticalSection(&s->lock);
+                snprintf(s->msg_buf, sizeof(s->msg_buf), "%s", msg[0] ? msg : "worker error");
+                s->job_state = ASYNC_FAILED;
+                SetEvent(s->job_done_event);
+                LeaveCriticalSection(&s->lock);
+                break;
+            }
+        }
+    }
+
+    async_teardown_worker(s);
+    free(frame_buf);
+    return 0;
+}
+
+int32_t huiyu_sd_async_create(
+    const char *runtime_dir,
+    const char *diffusion_path,
+    const char *llm_path,
+    const char *vae_path,
+    uint64_t shm_bytes,
+    uint64_t *out_handle
+) {
+    if (runtime_dir == NULL || diffusion_path == NULL || llm_path == NULL || vae_path == NULL || out_handle == NULL || shm_bytes == 0) {
+        return -1;
+    }
+    *out_handle = 0;
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)calloc(1, sizeof(HuiyuSdAsyncSession));
+    if (s == NULL) {
+        return -2;
+    }
+    snprintf(s->runtime_dir, sizeof(s->runtime_dir), "%s", runtime_dir);
+    snprintf(s->diffusion_path, sizeof(s->diffusion_path), "%s", diffusion_path);
+    snprintf(s->llm_path, sizeof(s->llm_path), "%s", llm_path);
+    snprintf(s->vae_path, sizeof(s->vae_path), "%s", vae_path);
+    s->shm_bytes = shm_bytes;
+    InitializeCriticalSection(&s->lock);
+    s->wake_event = CreateEventA(NULL, FALSE, FALSE, NULL);
+    s->job_done_event = CreateEventA(NULL, TRUE, TRUE, NULL);
+    if (s->wake_event == NULL || s->job_done_event == NULL) {
+        if (s->wake_event) CloseHandle(s->wake_event);
+        if (s->job_done_event) CloseHandle(s->job_done_event);
+        DeleteCriticalSection(&s->lock);
+        free(s);
+        return -3;
+    }
+    s->thread_handle = CreateThread(NULL, 0, sd_async_thread_proc, s, 0, NULL);
+    if (s->thread_handle == NULL) {
+        CloseHandle(s->wake_event);
+        CloseHandle(s->job_done_event);
+        DeleteCriticalSection(&s->lock);
+        free(s);
+        return -4;
+    }
+    *out_handle = (uint64_t)(uintptr_t)s;
+    return 0;
+}
+
+int32_t huiyu_sd_async_submit(
+    uint64_t handle,
+    int32_t width,
+    int32_t height,
+    int32_t steps,
+    double cfg,
+    double flow_shift,
+    int64_t seed,
+    const char *prompt,
+    const char *neg_prompt,
+    const char *sampler,
+    const char *scheduler,
+    uint64_t *out_seq
+) {
+    if (handle == 0 || out_seq == NULL) {
+        return -1;
+    }
+    *out_seq = 0;
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    EnterCriticalSection(&s->lock);
+    LONG st = s->job_state;
+    if (st == ASYNC_QUEUED || st == ASYNC_LOADING || st == ASYNC_RUNNING || st == ASYNC_DECODING) {
+        LeaveCriticalSection(&s->lock);
+        return -10;
+    }
+    uint64_t pixel_bytes = (uint64_t)width * (uint64_t)height * 3ULL;
+    if (width < 64 || height < 64 || pixel_bytes > s->shm_bytes) {
+        LeaveCriticalSection(&s->lock);
+        return -11;
+    }
+    LONG64 seq = s->active_seq + 1;
+    s->active_seq = seq;
+    s->job_state = ASYNC_QUEUED;
+    s->current_step = 0;
+    s->total_steps = steps;
+    s->cancel_requested = 0;
+    s->out_width = 0;
+    s->out_height = 0;
+    s->sampling_ms = 0;
+    s->vae_decode_ms = 0;
+    s->cancel_ack_us = 0;
+    s->msg_buf[0] = '\0';
+    s->req_width = width;
+    s->req_height = height;
+    s->req_steps = steps;
+    s->req_cfg = cfg;
+    s->req_flow_shift = flow_shift;
+    s->req_seed = seed;
+    snprintf(s->req_prompt, sizeof(s->req_prompt), "%s", prompt != NULL ? prompt : "");
+    snprintf(s->req_neg_prompt, sizeof(s->req_neg_prompt), "%s", neg_prompt != NULL ? neg_prompt : "");
+    snprintf(s->req_sampler, sizeof(s->req_sampler), "%s", sampler != NULL ? sampler : "euler");
+    snprintf(s->req_scheduler, sizeof(s->req_scheduler), "%s", scheduler != NULL ? scheduler : "normal");
+    ResetEvent(s->job_done_event);
+    SetEvent(s->wake_event);
+    LeaveCriticalSection(&s->lock);
+    *out_seq = (uint64_t)seq;
+    return 0;
+}
+
+int32_t huiyu_sd_async_cancel(uint64_t handle, uint64_t expected_seq) {
+    if (handle == 0) {
+        return -1;
+    }
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    EnterCriticalSection(&s->lock);
+    if ((uint64_t)s->active_seq != expected_seq) {
+        LeaveCriticalSection(&s->lock);
+        return -2;
+    }
+    LONG st = s->job_state;
+    if (st != ASYNC_QUEUED && st != ASYNC_LOADING && st != ASYNC_RUNNING && st != ASYNC_DECODING) {
+        LeaveCriticalSection(&s->lock);
+        return 1;
+    }
+    s->cancel_requested = 1;
+    uint64_t shm = s->shm_handle;
+    if (shm != 0) {
+        huiyu_sd_shm_signal_cancel(shm);
+    }
+    LeaveCriticalSection(&s->lock);
+    return 0;
+}
+
+// Writes out10:
+//  [0] state (0=Idle,1=Queued,2=Loading,3=Running,4=Decoding,5=Completed,6=Cancelled,7=Failed)
+//  [1] current_step
+//  [2] total_steps
+//  [3] out_width
+//  [4] out_height
+//  [5] sampling_ms
+//  [6] vae_decode_ms
+//  [7] cancel_ack_us
+//  [8] load_ms
+//  [9] cancel_requested
+int32_t huiyu_sd_async_poll(
+    uint64_t handle,
+    uint64_t expected_seq,
+    uint64_t *out10,
+    uint8_t *msg_buf,
+    int32_t msg_cap,
+    int32_t *out_msg_len
+) {
+    if (handle == 0 || out10 == NULL || out_msg_len == NULL) {
+        return -1;
+    }
+    memset(out10, 0, sizeof(uint64_t) * 10);
+    *out_msg_len = 0;
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    EnterCriticalSection(&s->lock);
+    if ((uint64_t)s->active_seq != expected_seq) {
+        LeaveCriticalSection(&s->lock);
+        return -2;
+    }
+    out10[0] = (uint64_t)s->job_state;
+    out10[1] = (uint64_t)(s->current_step > 0 ? s->current_step : 0);
+    out10[2] = (uint64_t)(s->total_steps > 0 ? s->total_steps : 0);
+    out10[3] = (uint64_t)s->out_width;
+    out10[4] = (uint64_t)s->out_height;
+    out10[5] = s->sampling_ms;
+    out10[6] = s->vae_decode_ms;
+    out10[7] = s->cancel_ack_us;
+    out10[8] = s->load_ms;
+    out10[9] = (uint64_t)(s->cancel_requested != 0 ? 1 : 0);
+    if (s->msg_buf[0] != '\0' && msg_buf != NULL && msg_cap > 0) {
+        size_t n = strlen(s->msg_buf);
+        if (n > (size_t)msg_cap) {
+            n = (size_t)msg_cap;
+        }
+        memcpy(msg_buf, s->msg_buf, n);
+        *out_msg_len = (int32_t)n;
+    }
+    LeaveCriticalSection(&s->lock);
+    return 0;
+}
+
+int32_t huiyu_sd_async_read_pixels(uint64_t handle, uint64_t expected_seq, uint8_t *dst, uint64_t len) {
+    if (handle == 0 || dst == NULL) {
+        return -1;
+    }
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    EnterCriticalSection(&s->lock);
+    if ((uint64_t)s->active_seq != expected_seq || s->job_state != ASYNC_COMPLETED || s->shm_handle == 0) {
+        LeaveCriticalSection(&s->lock);
+        return -2;
+    }
+    int32_t rc = huiyu_sd_shm_read_pixels(s->shm_handle, 0, dst, len);
+    LeaveCriticalSection(&s->lock);
+    return rc;
+}
+
+int32_t huiyu_sd_async_wait_done(uint64_t handle, uint32_t timeout_ms) {
+    if (handle == 0) {
+        return -1;
+    }
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    DWORD rc = WaitForSingleObject(s->job_done_event, (DWORD)timeout_ms);
+    if (rc == WAIT_OBJECT_0) {
+        return 0;
+    }
+    if (rc == WAIT_TIMEOUT) {
+        return 1;
+    }
+    return -1;
+}
+
+int32_t huiyu_sd_async_close(uint64_t handle) {
+    if (handle == 0) {
+        return 0;
+    }
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    InterlockedExchange(&s->shutdown_flag, 1);
+    EnterCriticalSection(&s->lock);
+    s->cancel_requested = 1;
+    if (s->shm_handle != 0) {
+        huiyu_sd_shm_signal_cancel(s->shm_handle);
+    }
+    LeaveCriticalSection(&s->lock);
+    if (s->wake_event != NULL) {
+        SetEvent(s->wake_event);
+    }
+    if (s->thread_handle != NULL) {
+        WaitForSingleObject(s->thread_handle, 8000);
+        CloseHandle(s->thread_handle);
+    }
+    if (s->wake_event != NULL) {
+        CloseHandle(s->wake_event);
+    }
+    if (s->job_done_event != NULL) {
+        CloseHandle(s->job_done_event);
+    }
+    DeleteCriticalSection(&s->lock);
+    free(s);
+    return 0;
+}
+
 #else
 
 int32_t huiyu_sd_shm_create(const char *a, const char *b, uint64_t c, uint64_t *d) { (void)a;(void)b;(void)c; if(d)*d=0; return -1; }
@@ -1084,5 +1794,12 @@ int32_t huiyu_sd_child_close(uint64_t a, uint32_t b) { (void)a;(void)b; return 0
 int32_t huiyu_sd_ctx_open(const char *a, const char *b, const char *c, const char *d, const char *e, int32_t f, int32_t g, uint64_t *h, uint8_t *i, int32_t j) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)i;(void)j; if(h)*h=0; return -1; }
 int32_t huiyu_sd_ctx_close(uint64_t a) { (void)a; return 0; }
 int32_t huiyu_sd_generate_to_shm(uint64_t a, uint64_t b, uint64_t c, int32_t d, int32_t e, int32_t f, double g, double h, int64_t i, const char *j, const char *k, const char *l, const char *m, const float *n, int32_t o, uint64_t *p, uint8_t *q, int32_t r, int32_t *s) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)k;(void)l;(void)m;(void)n;(void)o;(void)q;(void)r; if(p)memset(p,0,48); if(s)*s=0; return -1; }
+int32_t huiyu_sd_async_create(const char *a, const char *b, const char *c, const char *d, uint64_t e, uint64_t *f) { (void)a;(void)b;(void)c;(void)d;(void)e; if(f)*f=0; return -1; }
+int32_t huiyu_sd_async_submit(uint64_t a, int32_t b, int32_t c, int32_t d, double e, double f, int64_t g, const char *h, const char *i, const char *j, const char *k, uint64_t *l) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)k; if(l)*l=0; return -1; }
+int32_t huiyu_sd_async_cancel(uint64_t a, uint64_t b) { (void)a;(void)b; return -1; }
+int32_t huiyu_sd_async_poll(uint64_t a, uint64_t b, uint64_t *c, uint8_t *d, int32_t e, int32_t *f) { (void)a;(void)b;(void)d;(void)e; if(c)memset(c,0,80); if(f)*f=0; return -1; }
+int32_t huiyu_sd_async_read_pixels(uint64_t a, uint64_t b, uint8_t *c, uint64_t d) { (void)a;(void)b;(void)c;(void)d; return -1; }
+int32_t huiyu_sd_async_wait_done(uint64_t a, uint32_t b) { (void)a;(void)b; return -1; }
+int32_t huiyu_sd_async_close(uint64_t a) { (void)a; return 0; }
 
 #endif

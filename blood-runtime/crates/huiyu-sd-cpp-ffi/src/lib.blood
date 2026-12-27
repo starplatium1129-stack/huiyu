@@ -60,6 +60,41 @@ pub extern service SdCppNative {
         info_cap: i32,
         @ptr mut out_info_len: [i32],
     ) -> i32 = "huiyu_sd_generate_to_shm"
+
+    fn async_create(
+        runtime_dir: std.ffi.CStr,
+        diffusion_path: std.ffi.CStr,
+        llm_path: std.ffi.CStr,
+        vae_path: std.ffi.CStr,
+        shm_bytes: u64,
+        @ptr mut out_handle: [u64],
+    ) -> i32 = "huiyu_sd_async_create"
+    fn async_submit(
+        handle: u64,
+        width: i32,
+        height: i32,
+        steps: i32,
+        cfg: f64,
+        flow_shift: f64,
+        seed: i64,
+        prompt: std.ffi.CStr,
+        neg_prompt: std.ffi.CStr,
+        sampler: std.ffi.CStr,
+        scheduler: std.ffi.CStr,
+        @ptr mut out_seq: [u64],
+    ) -> i32 = "huiyu_sd_async_submit"
+    fn async_cancel(handle: u64, expected_seq: u64) -> i32 = "huiyu_sd_async_cancel"
+    fn async_poll(
+        handle: u64,
+        expected_seq: u64,
+        @ptr mut out10: [u64],
+        @ptr mut msg_buf: [u8],
+        msg_cap: i32,
+        @ptr mut out_msg_len: [i32],
+    ) -> i32 = "huiyu_sd_async_poll"
+    fn async_read_pixels(handle: u64, expected_seq: u64, @ptr mut dst: [u8], len: u64) -> i32 = "huiyu_sd_async_read_pixels"
+    fn async_wait_done(handle: u64, timeout_ms: u32) -> i32 = "huiyu_sd_async_wait_done"
+    fn async_close(handle: u64) -> i32 = "huiyu_sd_async_close"
 }
 
 @derive(Eq, Show)

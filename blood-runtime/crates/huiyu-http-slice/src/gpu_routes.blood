@@ -547,8 +547,9 @@ pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs 
 }
 
 /// Unified HTTP Exchange: serves all existing `CatalogApi.Http.App` routes plus live GPU/VRAM
-/// scheduler telemetry, linear `VramLease` jobs, non-blocking SSE streams, and atomic cancellation.
-pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu_gpu_ffi.GpuRuntime, GpuJobService } {
+/// scheduler telemetry, linear `VramLease` jobs, non-blocking SSE streams, atomic cancellation,
+/// and real `sd.cpp` CUDA image rendering (`/api/sd/*`).
+pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService } {
     fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
         http.App.routes(mut b)?
         b.add(.Get, "/api/control/vram-scheduler", ROUTE_VRAM_SCHEDULER)?
@@ -557,9 +558,13 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu
         b.add_stream(.Get, "/api/gpu/jobs/{id}/events", ROUTE_GPU_JOB_EVENTS)?
         b.add(.Delete, "/api/gpu/jobs/{id}", ROUTE_GPU_JOB_CANCEL_DEL)?
         b.add(.Post, "/api/gpu/jobs/{id}/cancel", ROUTE_GPU_JOB_CANCEL_POST)?
+        register_sd_routes(mut b)?
     }
 
     fn handle(meta: http.RequestMeta, mut req: http.Request, _body: http.CompletedBody) -> http.Outcome {
+        if handle_sd_route(meta, mut req) is .Some(sd_outcome) {
+            return sd_outcome
+        }
         if meta.route_id == ROUTE_VRAM_SCHEDULER {
             let query = try {
                 std.text.from_utf8_slice(req.query())?
@@ -665,9 +670,9 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu
     }
 }
 
-/// Reactor tick driver: polls active C worker threads lock-free, releases linear `VramLease`
+/// Reactor tick driver: polls active C/CUDA workers lock-free, releases linear `VramLease`
 /// + `NativeJob` on terminal states, and fans out SSE frames outside any tracked mutex.
-pub layer GpuJobTicker: http.Ticker needs { GpuJobService, http.SseHub } {
+pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, http.SseHub } {
     fn on_tick(_now_ms: u64) -> http.TickAction {
         let events = GpuJobService.poll_and_collect_events()
         for i in 0u64..events.len() {
@@ -675,6 +680,14 @@ pub layer GpuJobTicker: http.Ticker needs { GpuJobService, http.SseHub } {
                 event: events[i].frame.event.clone(),
                 id: events[i].frame.id.clone(),
                 data: events[i].frame.data.clone(),
+            })
+        }
+        let sd_events = SdRenderService.poll_and_collect_events()
+        for j in 0u64..sd_events.len() {
+            let _ = http.SseHub.publish(sd_events[j].topic.clone(), http.SseFrame {
+                event: sd_events[j].frame.event.clone(),
+                id: sd_events[j].frame.id.clone(),
+                data: sd_events[j].frame.data.clone(),
             })
         }
         .Continue

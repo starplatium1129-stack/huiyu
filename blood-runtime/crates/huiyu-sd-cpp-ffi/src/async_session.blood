@@ -1,0 +1,208 @@
+namespace huiyu_sd_cpp_ffi
+
+// Non-blocking resident CUDA worker session wrapper (`linear struct SdAsyncSession`)
+// behind safe service `SdRuntime` so HTTP gateway crates never declare `ffi`.
+
+@derive(Copy, Eq, Show)
+pub enum AsyncJobState {
+    Idle
+    Queued
+    Loading
+    Running
+    Decoding
+    Completed
+    Cancelled
+    Failed
+}
+
+pub fn AsyncJobState.as_str(s: AsyncJobState) -> str {
+    match s {
+        .Idle => "idle"
+        .Queued => "queued"
+        .Loading => "loading"
+        .Running => "running"
+        .Decoding => "decoding"
+        .Completed => "completed"
+        .Cancelled => "cancelled"
+        .Failed => "failed"
+    }
+}
+
+pub fn AsyncJobState.is_terminal(s: AsyncJobState) -> bool {
+    match s {
+        .Completed | .Cancelled | .Failed => true
+        .Idle | .Queued | .Loading | .Running | .Decoding => false
+    }
+}
+
+priv fn decode_async_state(code: u64) -> AsyncJobState {
+    if code == 1u64 {
+        .Queued
+    } else if code == 2u64 {
+        .Loading
+    } else if code == 3u64 {
+        .Running
+    } else if code == 4u64 {
+        .Decoding
+    } else if code == 5u64 {
+        .Completed
+    } else if code == 6u64 {
+        .Cancelled
+    } else if code == 7u64 {
+        .Failed
+    } else {
+        .Idle
+    }
+}
+
+@derive(Eq, Show)
+pub struct AsyncJobPoll {
+    pub state: AsyncJobState
+    pub current_step: u64
+    pub total_steps: u64
+    pub width: u32
+    pub height: u32
+    pub sampling_ms: u64
+    pub vae_decode_ms: u64
+    pub cancel_ack_us: u64
+    pub load_ms: u64
+    pub cancel_requested: bool
+    pub message: str
+}
+
+@derive(Eq, Show)
+pub struct AsyncSessionConfig {
+    pub runtime_dir: str
+    pub diffusion_path: str
+    pub llm_path: str
+    pub vae_path: str
+    pub shm_bytes: u64
+}
+
+pub fn AsyncSessionConfig.default_anima_8step() -> AsyncSessionConfig {
+    AsyncSessionConfig {
+        runtime_dir: "E:\\code\\2\\lora\\AI\\inference\\models\\_runners\\sd-cpp",
+        diffusion_path: "E:\\code\\2\\lora\\AI\\inference\\models\\anima-miaomiao-8step-v1.0-sdcpp\\miaomiaoHarem_anima8Step10.safetensors",
+        llm_path: "E:\\code\\2\\lora\\AI\\inference\\models\\_shared\\qwen_3_06b_base.safetensors",
+        vae_path: "E:\\code\\2\\lora\\AI\\inference\\models\\_shared\\qwen_image_vae.safetensors",
+        shm_bytes: 2048u64 * 2048u64 * 3u64,
+    }
+}
+
+/// Compile-time linear handle owning the background CUDA coordinator thread,
+/// persistent `--sd-worker` child process, Named Pipe, and Pagefile SHM.
+pub linear struct SdAsyncSession {
+    priv raw: u64
+}
+
+/// Safe service boundary isolating `SdCppNative` inside `huiyu_sd_cpp_ffi`.
+pub service SdRuntime {
+    fn open_async(cfg: AsyncSessionConfig) -> SdAsyncSession fails { SdError }
+    fn submit_async(s: SdAsyncSession, cmd: WorkerCommand) -> u64 fails { SdError }
+    fn cancel_async(s: SdAsyncSession, seq: u64) -> bool
+    fn poll_async(s: SdAsyncSession, seq: u64) -> AsyncJobPoll fails { SdError }
+    fn read_pixels_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError }
+    fn wait_done_async(s: SdAsyncSession, timeout_ms: u32) -> bool
+    fn close_async(move s: SdAsyncSession)
+}
+
+pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
+    fn open_async(cfg: AsyncSessionConfig) -> SdAsyncSession fails { SdError } {
+        let out: [u64; 1] = [0u64]
+        let rc = provide { std.mem.Arena } {
+            let c_dir = try { std.ffi.CStr.from_str(cfg.runtime_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad runtime_dir" } }
+            let c_diff = try { std.ffi.CStr.from_str(cfg.diffusion_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad diffusion_path" } }
+            let c_llm = try { std.ffi.CStr.from_str(cfg.llm_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad llm_path" } }
+            let c_vae = try { std.ffi.CStr.from_str(cfg.vae_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad vae_path" } }
+            SdCppNative.async_create(c_dir, c_diff, c_llm, c_vae, cfg.shm_bytes, mut out)
+        }
+        if rc != 0i32 || out[0] == 0u64 {
+            fail SdError { code: rc, message: "failed to open async sd session (rc=${rc})" }
+        }
+        SdAsyncSession { raw: out[0] }
+    }
+
+    fn submit_async(s: SdAsyncSession, cmd: WorkerCommand) -> u64 fails { SdError } {
+        let out_seq: [u64; 1] = [0u64]
+        let rc = provide { std.mem.Arena } {
+            let c_prompt = try { std.ffi.CStr.from_str(cmd.prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad prompt" } }
+            let c_neg = try { std.ffi.CStr.from_str(cmd.neg_prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad neg_prompt" } }
+            let c_samp = try { std.ffi.CStr.from_str(cmd.sampler)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad sampler" } }
+            let c_sched = try { std.ffi.CStr.from_str(cmd.scheduler)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad scheduler" } }
+            SdCppNative.async_submit(
+                s.raw,
+                cmd.width,
+                cmd.height,
+                cmd.steps,
+                cmd.cfg,
+                cmd.flow_shift,
+                cmd.seed,
+                c_prompt,
+                c_neg,
+                c_samp,
+                c_sched,
+                mut out_seq,
+            )
+        }
+        if rc == -10i32 {
+            fail SdError { code: 409i32, message: "CUDA worker is busy with an active render" }
+        }
+        if rc == -11i32 {
+            fail SdError { code: 400i32, message: "requested dimensions exceed SHM capacity" }
+        }
+        if rc != 0i32 || out_seq[0] == 0u64 {
+            fail SdError { code: rc, message: "async_submit failed (rc=${rc})" }
+        }
+        out_seq[0]
+    }
+
+    fn cancel_async(s: SdAsyncSession, seq: u64) -> bool {
+        SdCppNative.async_cancel(s.raw, seq) == 0i32
+    }
+
+    fn poll_async(s: SdAsyncSession, seq: u64) -> AsyncJobPoll fails { SdError } {
+        let out10: [u64; 10] = [0u64; 10]
+        let msg_buf: [u8; 512] = [0u8; 512]
+        let msg_len: [i32; 1] = [0i32]
+        let rc = SdCppNative.async_poll(s.raw, seq, mut out10, mut msg_buf, 512i32, mut msg_len)
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "async_poll failed (rc=${rc})" }
+        }
+        let msg = if msg_len[0] > 0i32 {
+            decode_len_buf(msg_buf, msg_len[0])
+        } else {
+            ""
+        }
+        AsyncJobPoll {
+            state: decode_async_state(out10[0]),
+            current_step: out10[1],
+            total_steps: out10[2],
+            width: out10[3].to_u32(),
+            height: out10[4].to_u32(),
+            sampling_ms: out10[5],
+            vae_decode_ms: out10[6],
+            cancel_ack_us: out10[7],
+            load_ms: out10[8],
+            cancel_requested: out10[9] != 0u64,
+            message: msg,
+        }
+    }
+
+    fn read_pixels_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError } {
+        let buf = Vec.filled<u8>(byte_len, 0u8)
+        let rc = SdCppNative.async_read_pixels(s.raw, seq, mut buf.items.slice_mut(0u64, byte_len), byte_len)
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "async_read_pixels failed (rc=${rc})" }
+        }
+        buf
+    }
+
+    fn wait_done_async(s: SdAsyncSession, timeout_ms: u32) -> bool {
+        SdCppNative.async_wait_done(s.raw, timeout_ms) == 0i32
+    }
+
+    fn close_async(move s: SdAsyncSession) {
+        let SdAsyncSession { raw } = s
+        let _ = SdCppNative.async_close(raw)
+    }
+}

@@ -1,0 +1,624 @@
+namespace huiyu_http_slice
+
+// Real Blood + C++ + CUDA HTTP render endpoints over non-blocking WSAPoll:
+//   POST   /api/sd/generate             -> VRAM schedule + linear VramLease + async CUDA submit (202)
+//   GET    /api/sd/jobs/{id}            -> live job status / finished metadata
+//   GET    /api/sd/jobs/{id}/events     -> live SSE progress / decoding / done / cancelled stream
+//   DELETE /api/sd/jobs/{id}            -> instant cross-process SHM atomic CUDA cancel
+//   POST   /api/sd/jobs/{id}/cancel     -> alias for atomic CUDA cancel
+//   GET    /api/sd/jobs/{id}/image.png  -> direct lossless PNG encoded in pure Blood
+// Zero `ffi` declarations here: all native calls flow through `huiyu_sd_cpp_ffi.SdRuntime`.
+
+const ROUTE_SD_GENERATE: u32 = 10101u32
+const ROUTE_SD_JOB_STATUS: u32 = 10102u32
+const ROUTE_SD_JOB_EVENTS: u32 = 10103u32
+const ROUTE_SD_JOB_CANCEL_DEL: u32 = 10104u32
+const ROUTE_SD_JOB_CANCEL_POST: u32 = 10105u32
+const ROUTE_SD_JOB_IMAGE: u32 = 10106u32
+
+const MAX_CACHED_PNGS: u64 = 8u64
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdGenerateRequest {
+    pub width: i32 = 832i32
+    pub height: i32 = 1216i32
+    pub steps: i32 = 8i32
+    pub cfg: f64 = 1.0f64
+    pub flow_shift: f64 = 3.0f64
+    pub seed: i64 = 20261228i64
+    pub prompt: str = "masterpiece, best quality, 1girl, solo, anime"
+    pub negative_prompt: str = "lowres, worst quality, blurry"
+    pub sampler: str = "euler"
+    pub scheduler: str = "normal"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdGenerateAcceptedResponse {
+    pub ok: bool
+    pub job_id: str
+    pub lease_id: u64
+    pub state: str
+    pub events_url: str
+    pub image_url: str
+    pub evict: Vec<str>
+    pub active_leases: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdJobWire {
+    pub ok: bool
+    pub job_id: str
+    pub lease_id: u64
+    pub state: str
+    pub current_step: u64
+    pub total_steps: u64
+    pub width: u32
+    pub height: u32
+    pub load_ms: u64
+    pub sampling_ms: u64
+    pub vae_decode_ms: u64
+    pub png_encode_ms: u64
+    pub png_bytes: u64
+    pub cancel_requested: bool
+    pub cancel_ack_us: u64
+    pub lease_released: bool
+    pub active_leases: u64
+    pub image_url: str
+    pub error: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdCancelResponse {
+    pub ok: bool
+    pub job_id: str
+    pub cancel_requested: bool
+}
+
+priv linear struct ActiveSdJob {
+    pub job_id: str
+    pub seq: u64
+    pub lease_id: u64
+    pub lease: huiyu_gpu_ffi.VramLease
+    pub last_step: u64
+    pub last_state: huiyu_sd_cpp_ffi.AsyncJobState
+}
+
+priv linear struct SdRenderStore {
+    pub session: Option<huiyu_sd_cpp_ffi.SdAsyncSession>
+    pub active: Option<ActiveSdJob>
+    pub finished: Map<str, SdJobWire>
+    pub images: Map<str, Vec<u8>>
+    pub image_order: Vec<str>
+    pub next_seq: u64
+}
+
+priv fn sd_job_topic(job_id: str) -> str {
+    "sd-job:${job_id}"
+}
+
+priv fn sd_wire_to_sse(wire: SdJobWire) -> http.SseFrame {
+    let event = if wire.state == "completed" {
+        "done"
+    } else if wire.state == "cancelled" {
+        "cancelled"
+    } else if wire.state == "failed" {
+        "error"
+    } else if wire.state == "decoding" {
+        "decoding"
+    } else {
+        "progress"
+    }
+    http.SseFrame {
+        event,
+        id: "${wire.job_id}-${wire.state}-${wire.current_step}",
+        data: std.json.encode(wire),
+    }
+}
+
+priv fn make_sd_wire(
+    job_id: str,
+    lease_id: u64,
+    poll: huiyu_sd_cpp_ffi.AsyncJobPoll,
+    png_encode_ms: u64,
+    png_bytes: u64,
+    lease_released: bool,
+    active_leases: u64,
+    err_override: str,
+) -> SdJobWire {
+    let has_img = png_bytes > 0u64
+    let err_msg = if !err_override.is_empty() { err_override.clone() } else { poll.message.clone() }
+    SdJobWire {
+        ok: poll.state != .Failed && err_override.is_empty(),
+        job_id: job_id.clone(),
+        lease_id,
+        state: if !err_override.is_empty() { "failed" } else { poll.state.as_str() },
+        current_step: poll.current_step,
+        total_steps: poll.total_steps,
+        width: poll.width,
+        height: poll.height,
+        load_ms: poll.load_ms,
+        sampling_ms: poll.sampling_ms,
+        vae_decode_ms: poll.vae_decode_ms,
+        png_encode_ms,
+        png_bytes,
+        cancel_requested: poll.cancel_requested,
+        cancel_ack_us: poll.cancel_ack_us,
+        lease_released,
+        active_leases,
+        image_url: if has_img { "/api/sd/jobs/${job_id}/image.png" } else { "" },
+        error: err_msg,
+    }
+}
+
+priv fn drop_sd_render_store(move store: SdRenderStore) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+    let SdRenderStore { session, active, finished: _, images: _, image_order: _, next_seq: _ } = store
+    match active {
+        .Some(a) => {
+            let ActiveSdJob { job_id: _, seq: _, lease_id: _, lease, last_step: _, last_state: _ } = a
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        .None => {}
+    }
+    match session {
+        .Some(s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move s)
+        .None => {}
+    }
+}
+
+priv fn new_sd_render_shared() -> std.sync.Shared<std.sync.Mutex<SdRenderStore>> {
+    std.sync.Shared.new_mutex(SdRenderStore {
+        session: .None,
+        active: .None,
+        finished: Map.new<str, SdJobWire>(),
+        images: Map.new<str, Vec<u8>>(),
+        image_order: Vec.new<str>(),
+        next_seq: 1u64,
+    })
+}
+
+priv fn release_sd_render_shared(
+    move shared: std.sync.Shared<std.sync.Mutex<SdRenderStore>>,
+) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+    std.sync.Shared.release_mutex_with(move shared) { move store =>
+        drop_sd_render_store(move store)
+    }
+}
+
+priv fn put_session(mut slot: Option<huiyu_sd_cpp_ffi.SdAsyncSession>, move s: huiyu_sd_cpp_ffi.SdAsyncSession) needs { huiyu_sd_cpp_ffi.SdRuntime } {
+    match std.mem.replace(mut slot, .Some(move s)) {
+        .Some(old) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old)
+        .None => {}
+    }
+}
+
+priv fn put_active(mut slot: Option<ActiveSdJob>, move a: ActiveSdJob) needs { huiyu_gpu_ffi.GpuRuntime } {
+    match std.mem.replace(mut slot, .Some(move a)) {
+        .Some(old) => {
+            let ActiveSdJob { job_id: _, seq: _, lease_id: _, lease, last_step: _, last_state: _ } = old
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        .None => {}
+    }
+}
+
+pub service SdRenderService {
+    fn submit(req: SdGenerateRequest) -> SdGenerateAcceptedResponse fails { huiyu_sd_cpp_ffi.SdError }
+    fn get_status(job_id: str) -> Option<SdJobWire>
+    fn get_image(job_id: str) -> Option<Vec<u8>>
+    fn cancel(job_id: str) -> bool
+    fn wait_done(timeout_ms: u32) -> bool
+    fn poll_and_collect_events() -> Vec<SseDispatch>
+}
+
+pub layer SdRenderService.Live: SdRenderService needs { std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+    let state: std.sync.Shared<std.sync.Mutex<SdRenderStore>> = new_sd_render_shared()
+    defer release_sd_render_shared(move state)
+
+    fn submit(req: SdGenerateRequest) -> SdGenerateAcceptedResponse fails { huiyu_sd_cpp_ffi.SdError } {
+        if req.width < 256i32 || req.height < 256i32 || req.width > 2048i32 || req.height > 2048i32 {
+            fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "width and height must be in [256, 2048]" }
+        }
+        if req.width % 16i32 != 0i32 || req.height % 16i32 != 0i32 {
+            fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "width and height must be multiples of 16" }
+        }
+        if req.steps < 1i32 || req.steps > 60i32 {
+            fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "steps must be in [1, 60]" }
+        }
+
+        // 1. Live VRAM/Host check + huiyu_control.plan_reclamation + linear VramLease
+        let reserved = 4u64 * huiyu_control.GIB
+        let planned = try {
+            huiyu_gpu_ffi.plan_and_acquire_lease(
+                0i32,
+                .Comfy,
+                reserved,
+                huiyu_control.VramResidentState {},
+                huiyu_control.VramDemand {
+                    required_free_bytes: reserved,
+                    allow_voice_coexist: true,
+                    native_only: true,
+                    is_foreground: true,
+                },
+            )?
+        } catch {
+            huiyu_gpu_ffi.GpuError { code, message } => fail huiyu_sd_cpp_ffi.SdError { code, message }
+        }
+        let (lease, _snap, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+        let lease_id = lease.id()
+        let evict = evict_names(plan.evict.view_of())
+
+        let cmd = huiyu_sd_cpp_ffi.WorkerCommand {
+            kind: "generate",
+            width: req.width,
+            height: req.height,
+            steps: req.steps,
+            cfg: req.cfg,
+            flow_shift: req.flow_shift,
+            seed: req.seed,
+            prompt: req.prompt.clone(),
+            neg_prompt: req.negative_prompt.clone(),
+            sampler: req.sampler.clone(),
+            scheduler: req.scheduler.clone(),
+        }
+
+        // 2. Submit to resident non-blocking CUDA worker session (lazy-opened on first call)
+        let job_id_res: Result<str, huiyu_sd_cpp_ffi.SdError> = std.sync.Shared.with_mutex(state) { mut st =>
+            if st.active is .Some(_) {
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                return .Err(huiyu_sd_cpp_ffi.SdError { code: 409i32, message: "CUDA worker busy with active render" })
+            }
+            let sess_opt = std.mem.replace(mut st.session, .None)
+            let sess = match sess_opt {
+                .Some(existing) => move existing
+                .None => {
+                    try {
+                        huiyu_sd_cpp_ffi.SdRuntime.open_async(huiyu_sd_cpp_ffi.AsyncSessionConfig.default_anima_8step())?
+                    } catch {
+                        err => {
+                            huiyu_gpu_ffi.VramLease.release(move lease)
+                            return .Err(err)
+                        }
+                    }
+                }
+            }
+            let seq_res: Result<u64, huiyu_sd_cpp_ffi.SdError> = try {
+                .Ok(huiyu_sd_cpp_ffi.SdRuntime.submit_async(sess, cmd)?)
+            } catch {
+                err => .Err(err)
+            }
+            put_session(mut st.session, move sess)
+            match seq_res {
+                .Ok(seq) => {
+                    let id_num = st.next_seq
+                    st.next_seq = id_num + 1u64
+                    let jid = "sd_${id_num}"
+                    put_active(mut st.active, ActiveSdJob {
+                        job_id: jid.clone(),
+                        seq,
+                        lease_id,
+                        lease: move lease,
+                        last_step: 0u64,
+                        last_state: .Queued,
+                    })
+                    .Ok(jid)
+                }
+                .Err(err) => {
+                    huiyu_gpu_ffi.VramLease.release(move lease)
+                    .Err(err)
+                }
+            }
+        }
+        let job_id = match job_id_res {
+            .Ok(id) => id
+            .Err(err) => fail err
+        }
+
+        let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        SdGenerateAcceptedResponse {
+            ok: true,
+            job_id: job_id.clone(),
+            lease_id,
+            state: "queued",
+            events_url: "/api/sd/jobs/${job_id}/events",
+            image_url: "/api/sd/jobs/${job_id}/image.png",
+            evict,
+            active_leases: stats.active_leases,
+        }
+    }
+
+    fn get_status(job_id: str) -> Option<SdJobWire> {
+        let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        std.sync.Shared.with_mutex(state) { mut st =>
+            if st.active is .Some(a) {
+                if a.job_id == job_id {
+                    if st.session is .Some(sess) {
+                        let polled: Option<huiyu_sd_cpp_ffi.AsyncJobPoll> = try {
+                            .Some(huiyu_sd_cpp_ffi.SdRuntime.poll_async(sess, a.seq)?)
+                        } catch {
+                            huiyu_sd_cpp_ffi.SdError { .. } => .None
+                        }
+                        if polled is .Some(p) {
+                            return .Some(make_sd_wire(a.job_id, a.lease_id, p, 0u64, 0u64, false, stats.active_leases, ""))
+                        }
+                    }
+                }
+            }
+            st.finished.lookup(job_id)
+        }
+    }
+
+    fn get_image(job_id: str) -> Option<Vec<u8>> {
+        std.sync.Shared.with_mutex(state) { mut st =>
+            st.images.lookup(job_id)
+        }
+    }
+
+    fn cancel(job_id: str) -> bool {
+        std.sync.Shared.with_mutex(state) { mut st =>
+            if st.active is .Some(a) {
+                if a.job_id == job_id {
+                    if st.session is .Some(sess) {
+                        return huiyu_sd_cpp_ffi.SdRuntime.cancel_async(sess, a.seq)
+                    }
+                }
+            }
+            false
+        }
+    }
+
+    fn wait_done(timeout_ms: u32) -> bool {
+        std.sync.Shared.with_mutex(state) { mut st =>
+            if st.session is .Some(sess) {
+                return huiyu_sd_cpp_ffi.SdRuntime.wait_done_async(sess, timeout_ms)
+            }
+            true
+        }
+    }
+
+    fn poll_and_collect_events() -> Vec<SseDispatch> {
+        std.sync.Shared.with_mutex(state) { mut st =>
+            if st.active is .None {
+                return Vec.new<SseDispatch>()
+            }
+            let out: Vec<SseDispatch> = Vec.new<SseDispatch>()
+            let .Some(entry) = std.mem.replace(mut st.active, .None) else {
+                return out
+            }
+            let ActiveSdJob { job_id, seq, lease_id, lease, last_step, last_state } = entry
+            let polled: Option<huiyu_sd_cpp_ffi.AsyncJobPoll> = if st.session is .Some(sess) {
+                try {
+                    .Some(huiyu_sd_cpp_ffi.SdRuntime.poll_async(sess, seq)?)
+                } catch {
+                    huiyu_sd_cpp_ffi.SdError { .. } => .None
+                }
+            } else {
+                .None
+            }
+
+            let .Some(p) = polled else {
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                return out
+            }
+
+            if p.state.is_terminal() {
+                let png_encode_ms = 0u64
+                let png_bytes = 0u64
+                let err_override = ""
+
+                if p.state == .Completed {
+                    let byte_len = p.width.to_u64() * p.height.to_u64() * 3u64
+                    let read_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = if st.session is .Some(sess) {
+                        try {
+                            .Ok(huiyu_sd_cpp_ffi.SdRuntime.read_pixels_async(sess, seq, byte_len)?)
+                        } catch {
+                            err => .Err(err)
+                        }
+                    } else {
+                        .Err(huiyu_sd_cpp_ffi.SdError { code: -1i32, message: "missing session" })
+                    }
+                    match read_res {
+                        .Ok(rgb) => {
+                            let t0 = std.sys.Clock.now()
+                            let enc_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
+                                .Ok(huiyu_sd_cpp_ffi.encode_rgb8_png(p.width, p.height, rgb.view_of())?)
+                            } catch {
+                                err => .Err(err)
+                            }
+                            png_encode_ms = (std.sys.Clock.now() - t0) / 1000000u64
+                            match enc_res {
+                                .Ok(png) => {
+                                    png_bytes = png.len()
+                                    if st.image_order.len() >= MAX_CACHED_PNGS {
+                                        let oldest = st.image_order[0].clone()
+                                        let _ = st.images.remove(oldest)
+                                        let kept = Vec.with_capacity<str>(MAX_CACHED_PNGS)
+                                        for k in 1u64..st.image_order.len() {
+                                            kept.push(st.image_order[k].clone())
+                                        }
+                                        st.image_order = kept
+                                    }
+                                    st.image_order.push(job_id.clone())
+                                    st.images.insert(job_id.clone(), move png)
+                                }
+                                .Err(err) => {
+                                    err_override = err.message
+                                }
+                            }
+                        }
+                        .Err(err) => {
+                            err_override = err.message
+                        }
+                    }
+                }
+
+                // Release linear VramLease immediately on terminal transition!
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                let stats_after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+                let wire_frame = make_sd_wire(
+                    job_id,
+                    lease_id,
+                    p,
+                    png_encode_ms,
+                    png_bytes,
+                    true,
+                    stats_after.active_leases,
+                    err_override,
+                )
+                let frame = sd_wire_to_sse(wire_frame)
+                let wire_saved = make_sd_wire(
+                    job_id,
+                    lease_id,
+                    p,
+                    png_encode_ms,
+                    png_bytes,
+                    true,
+                    stats_after.active_leases,
+                    err_override,
+                )
+                st.finished.insert(job_id.clone(), move wire_saved)
+                out.push(SseDispatch { topic: sd_job_topic(job_id), frame })
+                return out
+            }
+
+            // Still running: emit SSE frame whenever step or stage changes
+            let changed = p.current_step != last_step || p.state != last_state
+            if changed {
+                let stats_now = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+                let wire = make_sd_wire(job_id, lease_id, p, 0u64, 0u64, false, stats_now.active_leases, "")
+                out.push(SseDispatch {
+                    topic: sd_job_topic(job_id),
+                    frame: sd_wire_to_sse(wire),
+                })
+            }
+            put_active(mut st.active, ActiveSdJob {
+                job_id,
+                seq,
+                lease_id,
+                lease: move lease,
+                last_step: p.current_step,
+                last_state: p.state,
+            })
+            out
+        }
+    }
+}
+
+pub fn register_sd_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Post, "/api/sd/generate", ROUTE_SD_GENERATE)?
+    b.add(.Get, "/api/sd/jobs/{id}", ROUTE_SD_JOB_STATUS)?
+    b.add_stream(.Get, "/api/sd/jobs/{id}/events", ROUTE_SD_JOB_EVENTS)?
+    b.add(.Delete, "/api/sd/jobs/{id}", ROUTE_SD_JOB_CANCEL_DEL)?
+    b.add(.Post, "/api/sd/jobs/{id}/cancel", ROUTE_SD_JOB_CANCEL_POST)?
+    b.add(.Get, "/api/sd/jobs/{id}/image.png", ROUTE_SD_JOB_IMAGE)?
+}
+
+pub fn handle_sd_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { http.SseHub, SdRenderService } {
+    if meta.route_id == ROUTE_SD_GENERATE {
+        let body_bytes = req.body_bytes()
+        let parsed = if body_bytes.len() == 0u64 {
+            SdGenerateRequest {}
+        } else {
+            try {
+                let s = std.text.from_utf8_slice(body_bytes)?
+                std.json.decode<SdGenerateRequest>(s)?
+            } catch {
+                std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+                std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid generate request json")))
+            }
+        }
+        let resp = try {
+            SdRenderService.submit(parsed)?
+        } catch {
+            huiyu_sd_cpp_ffi.SdError { code, message } => {
+                let status: u16 = if code == 400i32 { 400u16 } else if code == 409i32 { 409u16 } else { 503u16 }
+                return .Some(.Reply(http.Response.error_json(status, "SD_SUBMIT_FAILED", message)))
+            }
+        }
+        return .Some(.Reply(http.Response.json(202u16, resp)))
+    }
+
+    if meta.route_id == ROUTE_SD_JOB_STATUS {
+        let .Some(job_id) = req.param(0u64) else {
+            return .Some(.Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id")))
+        }
+        match SdRenderService.get_status(job_id) {
+            .Some(wire) => return .Some(.Reply(http.Response.json(200u16, wire)))
+            .None => return .Some(.Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "sd job not found")))
+        }
+    }
+
+    if meta.route_id == ROUTE_SD_JOB_EVENTS {
+        let .Some(job_id) = req.param(0u64) else {
+            return .Some(.Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id")))
+        }
+        let .Some(initial_wire) = SdRenderService.get_status(job_id) else {
+            return .Some(.Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "sd job not found")))
+        }
+        let subscribed = http.SseHub.subscribe(meta.conn_id, sd_job_topic(job_id))
+        if !subscribed {
+            return .Some(.Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers")))
+        }
+        let _ = http.SseHub.push_to(meta.conn_id, sd_wire_to_sse(initial_wire))
+        return .Some(.Sse {
+            head: http.ResponseHead.sse(),
+            config: http.SseConfig { heartbeat_ms: 15000u64 },
+        })
+    }
+
+    if meta.route_id == ROUTE_SD_JOB_CANCEL_DEL || meta.route_id == ROUTE_SD_JOB_CANCEL_POST {
+        let .Some(job_id) = req.param(0u64) else {
+            return .Some(.Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id")))
+        }
+        let ok = SdRenderService.cancel(job_id)
+        if !ok {
+            if SdRenderService.get_status(job_id) is .Some(_) {
+                return .Some(.Reply(http.Response.json(200u16, SdCancelResponse {
+                    ok: true,
+                    job_id,
+                    cancel_requested: false,
+                })))
+            }
+            return .Some(.Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "sd job not found")))
+        }
+        // Bounded 10 ms fast-path flush: real CUDA cancels typically settle in 2-3 ms.
+        if SdRenderService.wait_done(10u32) {
+            let events = SdRenderService.poll_and_collect_events()
+            for i in 0u64..events.len() {
+                let _ = http.SseHub.publish(events[i].topic.clone(), http.SseFrame {
+                    event: events[i].frame.event.clone(),
+                    id: events[i].frame.id.clone(),
+                    data: events[i].frame.data.clone(),
+                })
+            }
+        }
+        return .Some(.Reply(http.Response.json(200u16, SdCancelResponse {
+            ok: true,
+            job_id,
+            cancel_requested: true,
+        })))
+    }
+
+    if meta.route_id == ROUTE_SD_JOB_IMAGE {
+        let .Some(job_id) = req.param(0u64) else {
+            return .Some(.Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id")))
+        }
+        match SdRenderService.get_image(job_id) {
+            .Some(png) => return .Some(.Reply(http.Response {
+                status: 200u16,
+                content_type: "image/png",
+                headers: "Cache-Control: no-store\r\n",
+                body: http.Body.Bytes(move png),
+            }))
+            .None => return .Some(.Reply(http.Response.error_json(404u16, "IMAGE_NOT_FOUND", "rendered image not ready or not found")))
+        }
+    }
+
+    .None
+}

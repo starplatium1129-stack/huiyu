@@ -1030,4 +1030,266 @@ mod tests {
         .await
         .unwrap();
     }
+
+    #[tokio::test]
+    #[ignore = "Manual 1:1 head-to-head Rust huiyu-runtime --anima-worker vs Blood huiyu-sd-cpp-ffi on RTX 4070 Ti SUPER"]
+    async fn rust_sd_cpp_worker_vs_blood_bench() {
+        use image::codecs::png::{CompressionType, FilterType, PngEncoder};
+        use image::ImageEncoder;
+        use std::collections::BTreeMap;
+        use std::path::PathBuf;
+
+        let repo_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..");
+        let rust_exe = repo_root.join("runtime-rs/target/release/huiyu-runtime.exe");
+        assert!(rust_exe.exists(), "Missing huiyu-runtime.exe: {:?}", rust_exe);
+
+        let runtime_dir = PathBuf::from(r"E:\code\2\lora\AI\inference\models\_runners\sd-cpp");
+        let diffusion = PathBuf::from(r"E:\code\2\lora\AI\inference\models\anima-miaomiao-8step-v1.0-sdcpp\miaomiaoHarem_anima8Step10.safetensors");
+        let llm = PathBuf::from(r"E:\code\2\lora\AI\inference\models\_shared\qwen_3_06b_base.safetensors");
+        let vae = PathBuf::from(r"E:\code\2\lora\AI\inference\models\_shared\qwen_image_vae.safetensors");
+
+        let anima_sigmas = |steps: u64| -> Vec<f32> {
+            let shift = |t: f32| 3.0 * t / (1.0 + 2.0 * t);
+            let min = shift(1.0 / 1000.0);
+            let intervals = steps - 1;
+            let step = (min - 1.0) / intervals as f32;
+            (0..steps)
+                .map(|i| {
+                    let t = if i <= intervals / 2 {
+                        1.0 + step * i as f32
+                    } else {
+                        min - step * (intervals - i) as f32
+                    };
+                    shift(t)
+                })
+                .chain(std::iter::once(0.0))
+                .collect()
+        };
+
+        let id = Uuid::new_v4().simple().to_string();
+        let pipe = ServerOptions::new()
+            .first_pipe_instance(true)
+            .reject_remote_clients(true)
+            .max_instances(1)
+            .create(format!("{PREFIX}{id}"))
+            .unwrap();
+        let mut client = Client {
+            pipe,
+            shm: None,
+            shm_small_passes: 0,
+            budget: None,
+            clean_cancel: false,
+        };
+        let t_launch = Instant::now();
+        let mut child = tokio::process::Command::new(&rust_exe)
+            .arg("--anima-worker")
+            .arg(&id)
+            .env_remove("GGML_BACKEND_PATH")
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap();
+        let pid = child.id().unwrap();
+        let launch = Launch {
+            dir: runtime_dir,
+            backend: "cuda0".into(),
+            context: json!({
+                "backend": "cuda0",
+                "rng_type": "cpu",
+                "flash_attn_mode": "on",
+                "enable_mmap": true,
+                "eager_load": true,
+                "conditioning_cache_size": 4,
+                "diffusion_model_path": diffusion,
+                "llm_path": llm,
+                "vae_path": vae,
+            }),
+            loras: BTreeMap::new(),
+            weight_residency_ttl_secs: None,
+            normal_idle_secs: None,
+        };
+        client.connect(pid, launch).await.unwrap();
+        let load_ms = t_launch.elapsed().as_millis();
+        println!("=== Rust huiyu-runtime --anima-worker 1:1 Benchmark ===");
+        println!("Rust Worker Ready: load_ms={load_ms} ms");
+
+        let encode_png_fast_sub = |w: u32, h: u32, rgb: &[u8]| -> (Vec<u8>, u128) {
+            let t = Instant::now();
+            let mut out = Vec::with_capacity(rgb.len() / 2);
+            let enc = PngEncoder::new_with_quality(&mut out, CompressionType::Fast, FilterType::Sub);
+            enc.write_image(rgb, w, h, image::ExtendedColorType::Rgb8).unwrap();
+            (out, t.elapsed().as_millis())
+        };
+
+        // Pass 1 (first render, exact same params as Blood Pass 1)
+        let payload1 = json!({
+            "width": 832, "height": 1216, "batch_count": 1, "seed": 20261228i64,
+            "prompt": "masterpiece, best quality, newest, 1girl, solo, silver hair, blue eyes, white sundress, cherry blossoms, sunlit rooftop, anime coloring, detailed lighting",
+            "negative_prompt": "lowres, bad anatomy, bad hands, worst quality, blurry, watermark",
+            "sample_params": {
+                "sample_steps": 8, "sample_method": "euler", "scheduler": "discrete",
+                "custom_sigmas": anima_sigmas(8), "flow_shift": 3.0,
+                "guidance": { "txt_cfg": 1.0 }
+            },
+            "vae_tiling_params": { "enabled": false }
+        });
+        let t1 = Instant::now();
+        let timing1 = Arc::new(Mutex::new((0u64, 0u64)));
+        let t1_c = Arc::clone(&timing1);
+        let out1 = client
+            .generate_shm(
+                move |u| {
+                    if let Update::Timing { sampling_ms, vae_decode_ms, .. } = u {
+                        *t1_c.lock().unwrap() = (sampling_ms, vae_decode_ms);
+                    }
+                    std::future::ready(())
+                },
+                &payload1,
+                None,
+                &[],
+                None,
+                &CancellationToken::new(),
+            )
+            .await
+            .unwrap();
+        let wall1 = t1.elapsed().as_millis();
+        let px1 = out1.pixels().unwrap().to_vec();
+        drop(out1);
+        let (png1, png1_ms) = encode_png_fast_sub(832, 1216, &px1);
+        let (samp1, vae1) = *timing1.lock().unwrap();
+        println!("Rust PASS 1 (first): 832x1216 | wall={wall1} ms (sampling={samp1} ms, vae={vae1} ms, rust_png_fast_sub={png1_ms} ms, png={} B)", png1.len());
+
+        // Compare pixel-by-pixel with Blood Pass 1 PNG if present
+        let blood_p1 = PathBuf::from(r"C:\Users\Administrator\.gemini\antigravity\brain\b3c97891-3fc9-45e5-a3ef-ad197f25da41\scratch\blood_anima_pass1.png");
+        if blood_p1.exists() {
+            let bimg = image::open(&blood_p1).unwrap().to_rgb8();
+            let braw = bimg.as_raw();
+            assert_eq!(braw.len(), px1.len());
+            let mut max_diff = 0u8;
+            let mut sum_abs = 0u64;
+            for (&a, &b) in braw.iter().zip(&px1) {
+                let d = a.abs_diff(b);
+                if d > max_diff { max_diff = d; }
+                sum_abs += u64::from(d);
+            }
+            let mae = sum_abs as f64 / px1.len() as f64;
+            println!("Pixel Parity PASS 1 (Blood vs Rust): max_diff={max_diff}, MAE={mae:.4}");
+        }
+
+        // Pass 2 (warm resident render, exact same params as Blood Pass 2)
+        let payload2 = json!({
+            "width": 832, "height": 1216, "batch_count": 1, "seed": 20261229i64,
+            "prompt": "masterpiece, best quality, newest, 1girl, solo, long dark hair, school uniform, twilight classroom, golden hour window light, cinematic anime illustration",
+            "negative_prompt": "lowres, bad anatomy, bad hands, worst quality, blurry, watermark",
+            "sample_params": {
+                "sample_steps": 8, "sample_method": "euler", "scheduler": "discrete",
+                "custom_sigmas": anima_sigmas(8), "flow_shift": 3.0,
+                "guidance": { "txt_cfg": 1.0 }
+            },
+            "vae_tiling_params": { "enabled": false }
+        });
+        let t2 = Instant::now();
+        let timing2 = Arc::new(Mutex::new((0u64, 0u64)));
+        let t2_c = Arc::clone(&timing2);
+        let out2 = client
+            .generate_shm(
+                move |u| {
+                    if let Update::Timing { sampling_ms, vae_decode_ms, .. } = u {
+                        *t2_c.lock().unwrap() = (sampling_ms, vae_decode_ms);
+                    }
+                    std::future::ready(())
+                },
+                &payload2,
+                None,
+                &[],
+                None,
+                &CancellationToken::new(),
+            )
+            .await
+            .unwrap();
+        let wall2 = t2.elapsed().as_millis();
+        let px2 = out2.pixels().unwrap().to_vec();
+        drop(out2);
+        let (png2, png2_ms) = encode_png_fast_sub(832, 1216, &px2);
+        let (samp2, vae2) = *timing2.lock().unwrap();
+        println!("Rust PASS 2 (warm): 832x1216 | wall={wall2} ms (sampling={samp2} ms, vae={vae2} ms, rust_png_fast_sub={png2_ms} ms, png={} B)", png2.len());
+
+        let blood_p2 = PathBuf::from(r"C:\Users\Administrator\.gemini\antigravity\brain\b3c97891-3fc9-45e5-a3ef-ad197f25da41\scratch\blood_anima_pass2_warm.png");
+        if blood_p2.exists() {
+            let bimg = image::open(&blood_p2).unwrap().to_rgb8();
+            let braw = bimg.as_raw();
+            let mut max_diff = 0u8;
+            let mut sum_abs = 0u64;
+            for (&a, &b) in braw.iter().zip(&px2) {
+                let d = a.abs_diff(b);
+                if d > max_diff { max_diff = d; }
+                sum_abs += u64::from(d);
+            }
+            let mae = sum_abs as f64 / px2.len() as f64;
+            println!("Pixel Parity PASS 2 (Blood vs Rust): max_diff={max_diff}, MAE={mae:.4}");
+        }
+
+        // Pass 3 (real CUDA mid-render cancel @ step 2/12)
+        let payload3 = json!({
+            "width": 832, "height": 1216, "batch_count": 1, "seed": 20261230i64,
+            "prompt": "masterpiece, best quality, 1girl, starry night sky, glowing lanterns, anime",
+            "negative_prompt": "lowres, worst quality",
+            "sample_params": {
+                "sample_steps": 12, "sample_method": "euler", "scheduler": "discrete",
+                "custom_sigmas": anima_sigmas(12), "flow_shift": 3.0,
+                "guidance": { "txt_cfg": 1.0 }
+            },
+            "vae_tiling_params": { "enabled": false }
+        });
+        let cancel_tok = CancellationToken::new();
+        let cancel_at = Arc::new(Mutex::new(None::<Instant>));
+        let tok_c = cancel_tok.clone();
+        let at_c = Arc::clone(&cancel_at);
+        let t3 = Instant::now();
+        let r3 = client
+            .generate_shm(
+                move |u| {
+                    if let Update::Progress { step, .. } = u && step >= 2 && !tok_c.is_cancelled() {
+                        *at_c.lock().unwrap() = Some(Instant::now());
+                        tok_c.cancel();
+                    }
+                    std::future::ready(())
+                },
+                &payload3,
+                None,
+                &[],
+                None,
+                &cancel_tok,
+            )
+            .await;
+        assert!(r3.is_err());
+        let cancel_ms = cancel_at.lock().unwrap().map(|t| t.elapsed().as_millis()).unwrap_or(0);
+        let wall3 = t3.elapsed().as_millis();
+        println!("Rust PASS 3 (cancel @ step 2/12): clean_cancel={} | cancel_ack={cancel_ms} ms | total_wall={wall3} ms", client.clean_cancel);
+
+        // Pass 4 (post-cancel recovery 512x512)
+        let payload4 = json!({
+            "width": 512, "height": 512, "batch_count": 1, "seed": 20261231i64,
+            "prompt": "masterpiece, best quality, 1girl, smiling portrait, pastel sky, anime",
+            "negative_prompt": "lowres, worst quality",
+            "sample_params": {
+                "sample_steps": 8, "sample_method": "euler", "scheduler": "discrete",
+                "custom_sigmas": anima_sigmas(8), "flow_shift": 3.0,
+                "guidance": { "txt_cfg": 1.0 }
+            },
+            "vae_tiling_params": { "enabled": false }
+        });
+        let t4 = Instant::now();
+        let out4 = client
+            .generate_shm(ignore, &payload4, None, &[], None, &CancellationToken::new())
+            .await
+            .unwrap();
+        let wall4 = t4.elapsed().as_millis();
+        assert_eq!(out4.dimensions(), (512, 512));
+        drop(out4);
+        println!("Rust PASS 4 (post-cancel recovery): 512x512 | wall={wall4} ms");
+
+        drop(client);
+        let _ = child.kill().await;
+    }
 }

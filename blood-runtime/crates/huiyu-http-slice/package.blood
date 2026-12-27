@@ -10,5 +10,6 @@ Package {
         Dep { name: "huiyu_sqlite_ffi", caps: [.Env, .Fs, .Stdio], allow_ffi: true }
         Dep { name: "huiyu_control", caps: [] }
         Dep { name: "huiyu_gpu_ffi", caps: [.Clock, .Env, .Stdio], allow_ffi: true }
+        Dep { name: "huiyu_sd_cpp_ffi", caps: [.Clock, .Env, .Fs, .Stdio], allow_ffi: true }
     ]
 }

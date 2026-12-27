@@ -1,6 +1,6 @@
 namespace huiyu_http_slice
 
-pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict } {
+pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ffi.SdError } {
     provide {
         std.sys.SystemStdio,
         std.sys.SystemEnv,
@@ -12,38 +12,48 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict } {
         huiyu_sqlite_ffi.Sqlite3Native,
         huiyu_gpu_ffi.GpuNative,
         huiyu_gpu_ffi.GpuRuntime.Native,
-        http.SseHub.Memory(http.SseHubConfig {}),
-        http.WorkerLane.None,
-        http.PipeLane.None,
-        GpuJobService.Live,
-        GpuJobTicker,
+        huiyu_sd_cpp_ffi.SdCppNative,
+        huiyu_sd_cpp_ffi.SdRuntime.Native,
     } {
         let args = std.os.args()
-        let port: u16 = if args.len() > 0u64 {
-            let parsed = std.num.parse_u64(args[0]) ?? 18765u64
-            if parsed > 0u64 && parsed <= 65535u64 { parsed.to_u16() } else { 18765u16 }
-        } else {
-            18765u16
+        if args.len() >= 2u64 && args[0] == "--sd-worker" {
+            huiyu_sd_cpp_ffi.run_worker_child(args[1])?
+            return 0u8
         }
-        let serve_opts = http.ServeOptions { tick_ms: .Some(2u64) }
-        if args.len() >= 3u64 && (args[1] == "--live" || args[1] == "--live-stateless") {
-            let catalog_path = args[2].clone()
-            let seed_path = if args.len() >= 4u64 { args[3].clone() } else { "" }
-            if args[1] == "--live-stateless" {
-                provide { huiyu_sqlite_ffi.SqliteCatalog.Stateless(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, GpuCatalogExchange } {
-                    std.sys.Stdio.write_out("READY LIVE_STATELESS 127.0.0.1:${port}\n")?
-                    http.serve_exchange(port, serve_opts)?
+        provide {
+            http.SseHub.Memory(http.SseHubConfig {}),
+            http.WorkerLane.None,
+            http.PipeLane.None,
+            GpuJobService.Live,
+            SdRenderService.Live,
+            GpuJobTicker,
+        } {
+            let port: u16 = if args.len() > 0u64 {
+                let parsed = std.num.parse_u64(args[0]) ?? 18765u64
+                if parsed > 0u64 && parsed <= 65535u64 { parsed.to_u16() } else { 18765u16 }
+            } else {
+                18765u16
+            }
+            let serve_opts = http.ServeOptions { tick_ms: .Some(2u64) }
+            if args.len() >= 3u64 && (args[1] == "--live" || args[1] == "--live-stateless") {
+                let catalog_path = args[2].clone()
+                let seed_path = if args.len() >= 4u64 { args[3].clone() } else { "" }
+                if args[1] == "--live-stateless" {
+                    provide { huiyu_sqlite_ffi.SqliteCatalog.Stateless(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, GpuCatalogExchange } {
+                        std.sys.Stdio.write_out("READY LIVE_STATELESS 127.0.0.1:${port}\n")?
+                        http.serve_exchange(port, serve_opts)?
+                    }
+                } else {
+                    provide { huiyu_sqlite_ffi.SqliteCatalog.Native(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, GpuCatalogExchange } {
+                        std.sys.Stdio.write_out("READY LIVE 127.0.0.1:${port}\n")?
+                        http.serve_exchange(port, serve_opts)?
+                    }
                 }
             } else {
-                provide { huiyu_sqlite_ffi.SqliteCatalog.Native(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, GpuCatalogExchange } {
-                    std.sys.Stdio.write_out("READY LIVE 127.0.0.1:${port}\n")?
+                provide { CatalogApi.Fixture, CatalogApi.Http.App, GpuCatalogExchange } {
+                    std.sys.Stdio.write_out("READY 127.0.0.1:${port}\n")?
                     http.serve_exchange(port, serve_opts)?
                 }
-            }
-        } else {
-            provide { CatalogApi.Fixture, CatalogApi.Http.App, GpuCatalogExchange } {
-                std.sys.Stdio.write_out("READY 127.0.0.1:${port}\n")?
-                http.serve_exchange(port, serve_opts)?
             }
         }
     }
