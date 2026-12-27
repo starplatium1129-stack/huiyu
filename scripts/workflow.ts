@@ -273,14 +273,15 @@ const WORKFLOWS: RegisteredWorkflows = {
     run: { nature: ['writes-product'], machine: ['node'], switches: {}, resume: 'idempotent', evidence: 'package.json scripts.build:runtime', unknown: [] },
   },
   'deploy:desktop': {
-    desc: '自动判断无需更新、资源同步或升级，默认静默安装并重启',
-    cmd: ['deploy-desktop.bat'], opts: '[-ReferenceIds 角色ID,角色ID]；其他参数见桌面部署指南',
+    desc: '自动判断无需更新、资源同步或升级，默认仅部署干净的 main 分支并静默安装重启',
+    cmd: ['deploy-desktop.bat'], opts: '[-ReferenceIds 角色ID,角色ID] [-AllowBranchDeploy] [-AllowDirtyDeploy]；其他参数见桌面部署指南',
     run: {
       nature: ['writes-source', 'writes-product', 'writes-release', 'delete', 'service'], machine: ['windows'],
-      switches: { '-ForceBuild': ['writes-product', 'writes-release'], '-SkipBuild': ['writes-release', 'delete', 'service'], '-Cleanup': ['delete'], '-UseInstaller': ['writes-release', 'delete', 'service'], '-ResourcesOnly': ['writes-product', 'delete', 'service'], '-QuietInstall': ['writes-release'], '-NoRestart': ['writes-release'], '-StartupRepair': ['writes-release', 'service'], '-ReferenceIds': ['writes-product'] }, resume: 'idempotent',
-      evidence: 'deploy-desktop.bat; scripts/maintenance/deploy-desktop-quick.ps1; scripts/lib/workflow-runner.ts',
+      switches: { '-ForceBuild': ['writes-product', 'writes-release'], '-SkipBuild': ['writes-release', 'delete', 'service'], '-Cleanup': ['delete'], '-UseInstaller': ['writes-release', 'delete', 'service'], '-ResourcesOnly': ['writes-product', 'delete', 'service'], '-QuietInstall': ['writes-release'], '-NoRestart': ['writes-release'], '-StartupRepair': ['writes-release', 'service'], '-ReferenceIds': ['writes-product'], '-AllowBranchDeploy': ['writes-product', 'writes-release'], '-AllowDirtyDeploy': ['writes-product', 'writes-release'] }, resume: 'idempotent',
+      evidence: 'deploy-desktop.bat; scripts/maintenance/deploy-desktop-quick.ps1; scripts/lib/desktop-deploy-policy.ts; scripts/lib/workflow-runner.ts',
       unknown: [],
       notes: [
+        '默认只允许干净的 main 分支进入部署：非 main 分支与部署域未提交改动会在构建前阻断，docs/、poc/、.gitignore 与未追踪实验目录自动排除。',
         '自动对比源码、构建与安装文件：一致跳过，仅资源变化则同步，程序变化则通过 desktop-local 增量重建并静默安装。',
         '保留个人 SQLite 数据；-NoRestart 保持退出，-StartupRepair 仅修复文档、图标与快捷方式，-ReferenceIds 仅同步指定角色参考图。',
       ],

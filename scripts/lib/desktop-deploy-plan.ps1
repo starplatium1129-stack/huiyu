@@ -4,21 +4,33 @@
 function Get-DesktopProductVersion {
   (Get-Content -LiteralPath (Join-Path $root 'package.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version
 }
+function Get-DesktopDeploySourcePolicy {
+  $policyArgs = @((Join-Path $root 'scripts\lib\desktop-deploy-policy.ts'), '--check', $root)
+  if ($AllowBranchDeploy) { $policyArgs += '--allow-branch' }
+  if ($AllowDirtyDeploy) { $policyArgs += '--allow-dirty' }
+  if ($UseInstaller -or $StartupRepair -or $InstallerPath) { $policyArgs += '--skip-source-policy' }
+  $output = & node @policyArgs 2>&1
+  if ($LASTEXITCODE -ne 0) { throw "桌面部署源策略检查失败：$($output -join ' ')" }
+  return ($output | Out-String | ConvertFrom-Json)
+}
 function Get-DesktopGitSummary {
-  $git = Get-Command git -CommandType Application -ErrorAction SilentlyContinue
-  if (-not $git) { return [pscustomobject]@{ Text = ''; Warning = '' } }
-  try {
-    $branch = (& $git.Source -C $root branch --show-current 2>$null | Out-String).Trim()
-    $head = (& $git.Source -C $root rev-parse --short HEAD 2>$null | Out-String).Trim()
-    $dirty = (& $git.Source -C $root status --porcelain 2>$null | Out-String).Trim()
-    $label = if ($branch) { $branch } else { 'detached' }
-    $suffix = if ($dirty) { ' · 有未提交改动' } else { '' }
-    $text = if ($head) { "分支 $label @ $head$suffix" } else { "分支 $label$suffix" }
-    $warning = if ($branch -and $branch -ne 'main') { "当前位于分支 $branch（建议在 main 工作区执行桌面部署）" } else { '' }
+  param($Policy)
+  if ($Policy -and ($Policy.branch -or $Policy.head)) {
+    $label = if ($Policy.branch) { $Policy.branch } else { 'detached' }
+    $suffix = if (@($Policy.dirtyDeployFiles).Count -gt 0) {
+      " · 部署域有 $(@($Policy.dirtyDeployFiles).Count) 项未提交改动"
+    } elseif (@($Policy.ignoredNonDeployFiles).Count -gt 0) {
+      " · 已排除 $(@($Policy.ignoredNonDeployFiles).Count) 项非部署路径"
+    } else { '' }
+    $text = if ($Policy.head) { "分支 $label @ $($Policy.head)$suffix" } else { "分支 $label$suffix" }
+    $warning = if ($Policy.branch -ne 'main') {
+      if ($AllowBranchDeploy) { "已通过 -AllowBranchDeploy 允许部署非 main 分支：$label" }
+      elseif ($Policy.code -eq 'SKIPPED') { "当前位于分支 $label（使用固定安装包/修复模式，不编译分支源码）" }
+      else { "当前位于非 main 分支：$label（默认不纳入部署范围）" }
+    } else { '' }
     return [pscustomobject]@{ Text = $text; Warning = $warning }
-  } catch {
-    return [pscustomobject]@{ Text = ''; Warning = '' }
   }
+  return [pscustomobject]@{ Text = ''; Warning = '' }
 }
 function Get-DesktopDirectInstallEligibility {
   $version = Get-DesktopProductVersion
@@ -178,10 +190,22 @@ $runningNow = @(Get-DesktopInstallationProcesses -InstallDir $installDir)
 $runningHosts = @($runningNow | Where-Object { $_.ProcessName -in @('Huiyu','ai-cg-studio-desktop') })
 $runningText = if ($runningHosts.Count) { "运行中（PID $($runningHosts.Id -join ', ')）" } elseif ($runningNow.Count) { '仅网关运行（宿主未运行）' } else { '未运行' }
 
+$deployPolicy = if (-not $DeferRestart) { Get-DesktopDeploySourcePolicy } else { $null }
 if (-not $DeferRestart) {
-  $gitSummary = Get-DesktopGitSummary
+  $gitSummary = Get-DesktopGitSummary -Policy $deployPolicy
   Write-DesktopBanner -Version $productVersion -GitInfo $gitSummary.Text -BranchWarning $gitSummary.Warning -InstallDir $installDir -InstallState $stateText -RunningState $runningText
   Write-DeploymentLog "[desktop:detect] 版本 v$productVersion；安装目录：$installDir（$stateText；桌面端$runningText）"
+  if ($deployPolicy) {
+    Write-DeploymentLog "[desktop:policy] $($deployPolicy.code): $($deployPolicy.reason)"
+    if (-not $deployPolicy.allowed) {
+      Write-DeploymentLog "[desktop:failed] $($deployPolicy.reason)"
+      $policyDetails = @($deployPolicy.reason) + @($deployPolicy.hints) + @("日志位置：$root\runtime\desktop-deploy-last.log")
+      Write-DesktopSummary -Kind 'error' -Title '桌面部署已拦截（来源策略不满足）' -Details $policyDetails
+      Publish-DeploymentLog
+      $moduleExitCode = 2
+      return
+    }
+  }
 }
 
 # Direct deployment is restricted to a registered machine install at the same

@@ -18,6 +18,8 @@
 #   -ResourcesOnly 只同步静态资源
 #   -ReferenceIds 同步指定角色的个人参考分片（逗号分隔）
 #   -NoRestart     结束后不启动桌面端
+#   -AllowBranchDeploy 显式允许在非 main 分支执行本机调试部署（默认拒绝分支部署）
+#   -AllowDirtyDeploy  显式允许携带部署域未提交改动执行本机调试部署（默认拒绝）
 param(
   # Read-only: preview user/machine scope and exit before logging or deployment.
   [switch]$InspectInstallScope,
@@ -33,6 +35,8 @@ param(
   [switch]$NoRestart,
   [switch]$StartupRepair,
   [switch]$AdoptProjectCatalog,
+  [switch]$AllowBranchDeploy,
+  [switch]$AllowDirtyDeploy,
   [string]$ReferenceIds,
   # 内部使用：提权子进程完成安装后交由非提权父进程启动，避免跨桌面维护握手。
   [switch]$DeferRestart,
@@ -121,6 +125,8 @@ if (-not $isElevated) {
   if ($NoRestart)    { $argList += '-NoRestart' }
   if ($StartupRepair) { $argList += '-StartupRepair' }
   if ($AdoptProjectCatalog) { $argList += '-AdoptProjectCatalog' }
+  if ($AllowBranchDeploy) { $argList += '-AllowBranchDeploy' }
+  if ($AllowDirtyDeploy) { $argList += '-AllowDirtyDeploy' }
   if ($SyncLocalModels) { $argList += '-SyncLocalModels' }
   if ($ReferenceIds) { $argList += @('-ReferenceIds', $ReferenceIds) }
   if ($DeploymentPlanApplied) { $argList += '-DeploymentPlanApplied' }

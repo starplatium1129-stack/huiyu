@@ -15,6 +15,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { hasPendingStaticRetirements } from './desktop-output-ownership.ts';
 import * as installerBinding from './desktop-installer-binding.ts';
 import { voiceBuildInputs, h3BuildInputs } from './desktop-native-distribution.ts';
+import { isDesktopDeploySourcePath } from './desktop-deploy-policy.ts';
 
 const webUiOutputs: Selection[] = [{ kind: 'tree', path: 'dist' }];
 const shellUiOutputs: Selection[] = [{ kind: 'tree', path: 'desktop-tauri/web' }];
@@ -291,7 +292,7 @@ function writeReceipt(root: string, receipt: unknown, stage: string) {
 }
 function sourceSelection(root: string): Selection[] {
   const names = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd:root, encoding:'utf8', windowsHide:true, maxBuffer: 16 * 1024 * 1024 }).split('\0')
-    .filter(name => name && !/^(docs|plans)\//.test(name) && (!/\.md$/i.test(name) || name.startsWith('runtime-rs/native-licenses/') || name === 'tools/cli-anything-huiyu/SKILL.md'));
+    .filter(name => isDesktopDeploySourcePath(name));
   // Native CUDA outputs are Git-ignored. A new or changed runner must still
   // invalidate the existing deployment receipt, even without a source change.
   if (names.includes('package.json')) names.push(...voiceBuildInputs(root), ...h3BuildInputs(root));
@@ -543,7 +544,7 @@ if (import.meta.main) void main().catch(error => { console.error(error instanceo
 
 export {
   assertBoundOutputs, dataCompressionState, frontendInput, webFrontendInput, shellFrontendInput,
-  hostInput, hostOutputs, matchOutputs, readLocalReuse,
+  hostInput, hostOutputs, matchOutputs, readLocalReuse, sourceSelection,
   uiOutputs, webUiOutputs, shellUiOutputs, receiptPath, sourceIdentity, sourceIdentityParallel, sdkIdentity, recordBuild, recordBuildParallel,
   verifyBuild, verifyBuildParallel, verifyBuildPayloads, extendBuild, bindDerivedPayloads, bindDistribution,
   verifyDistribution, verifyDistributionParallel,
