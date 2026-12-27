@@ -151,25 +151,10 @@ export function checkDocCodePathContracts(rootDir = root): string[] {
 
 export function checkDocEnvVarContracts(rootDir = root): string[] {
   const errors: string[] = [];
-  const sourceRoots = ['src', 'scripts', 'tools', 'runtime-rs', 'desktop-tauri'];
-  const codeEnvVars = new Set<string>();
-  const envRe = /\b((?:AICS|HUIYU)_[A-Z0-9_]{3,})\b/g;
-  function scanCode(dir: string) {
-    if (!fs.existsSync(dir)) return;
-    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (['node_modules', 'target', 'dist', 'resources', 'archive', '.git', '__pycache__'].includes(ent.name)) continue;
-      const full = path.join(dir, ent.name);
-      if (ent.isDirectory()) scanCode(full);
-      else if (/\.(?:ts|mts|js|mjs|vue|rs|py|ps1|bat|cmd|cs|cu|cuh|cpp|hpp|h|nsh|nsi|json|toml)$/.test(ent.name)) {
-        const content = fs.readFileSync(full, 'utf8');
-        for (const m of content.matchAll(envRe)) codeEnvVars.add(m[1]);
-      }
-    }
-  }
-  for (const sr of sourceRoots) scanCode(path.join(rootDir, sr));
-
   const mdFiles = activeMarkdownDocs(rootDir)
     .filter(file => !file.replaceAll('\\', '/').includes('/docs/releases/'));
+  const docRefs: Array<[string, string]> = [];
+  const remaining = new Set<string>();
   for (const file of mdFiles) {
     const rel = path.relative(rootDir, file).replaceAll('\\', '/');
     const text = fs.readFileSync(file, 'utf8').replace(/```[\s\S]*?```/g, '');
@@ -178,9 +163,39 @@ export function checkDocEnvVarContracts(rootDir = root): string[] {
       const name = m[1];
       if (seen.has(name) || name.endsWith('_')) continue;
       seen.add(name);
-      if (!codeEnvVars.has(name)) {
-        errors.push(`${rel}: documented env var \`${name}\` not found in codebase`);
+      remaining.add(name);
+      docRefs.push([rel, name]);
+    }
+  }
+  if (!remaining.size) return errors;
+
+  // Check backend/script/desktop/tools roots first so passing runs short-circuit before scanning 1,800+ frontend files;
+  // still walks all 5 roots (including `src`) whenever any documented env var remains unresolved.
+  const sourceRoots = ['runtime-rs', 'scripts', 'desktop-tauri', 'tools', 'src'];
+  const envRe = /\b((?:AICS|HUIYU)_[A-Z0-9_]{3,})\b/g;
+  function scanCode(dir: string) {
+    if (!remaining.size || !fs.existsSync(dir)) return;
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (!remaining.size) return;
+      if (['node_modules', 'target', 'dist', 'resources', 'archive', '.git', '__pycache__'].includes(ent.name)) continue;
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) scanCode(full);
+      else if (/\.(?:ts|mts|js|mjs|vue|rs|py|ps1|bat|cmd|cs|cu|cuh|cpp|hpp|h|nsh|nsi|json|toml)$/.test(ent.name)) {
+        const content = fs.readFileSync(full, 'utf8');
+        if (!content.includes('AICS_') && !content.includes('HUIYU_')) continue;
+        for (const m of content.matchAll(envRe)) {
+          if (remaining.delete(m[1]) && !remaining.size) return;
+        }
       }
+    }
+  }
+  for (const sr of sourceRoots) {
+    if (!remaining.size) break;
+    scanCode(path.join(rootDir, sr));
+  }
+  for (const [rel, name] of docRefs) {
+    if (remaining.has(name)) {
+      errors.push(`${rel}: documented env var \`${name}\` not found in codebase`);
     }
   }
   return errors;
