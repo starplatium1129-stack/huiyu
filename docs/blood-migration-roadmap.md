@@ -1,0 +1,113 @@
+# 绘遇 · AI-CG-Studio Blood 渐进迁移路线图
+
+> **制定与更新依据**：基于分支 `exp/blood-migration` 在 Windows 11（i5-12600KF / 32 GB RAM / RTX 4070 Ti SUPER 16 GB）上对 `blood 0.0.25` 完成的 **Phase 0 → Phase 2-C** 真刀真枪实测（10 个 Blood crate、13,741 行 Blood + 259 行 C shim、26/26 单测、0 lint findings），全部结论均有同机 1:1 实测数据支撑（详见 [benchmarks.md](benchmarks.md) 第 8 节）。
+
+---
+
+## 一、战略定位与双终局目标
+
+本迁移不是“为了重写而重写”，而是以极低成本同时推进三件事：
+1. **真实负载体检**：用绘遇的 2K 图像热核、64 MiB 媒体流、195 MiB 活 `-shm` WAL + FTS5 主库、本地 HTTP 网关与 GPU/VRAM 调度持续检验 Blood 的真实能力与硬边界；
+2. **持续反哺 `main`**：借洁净室重写暴露 Rust/Node 隐藏瓶颈，每验证一项位一致/语义等价收益即以独立零 Blood commit 挑回 `main`（已累计合入 6 项）；
+3. **平滑走向零 Rust 架构**：按“先彻底去 Rust 化（终局 A）→ 视 `pkg/ui` 成熟度按需原生化界面（终局 B）”两阶段演进，进可攻、退可守。
+
+| 阶段形态 | 桌面壳 | 前端界面 | 后端与推理引擎 | 是否依赖 Rust / Cargo |
+| --- | --- | --- | --- | --- |
+| **当前生产基线** | Tauri 2（Rust，15.7k LOC） | Vue 3（147.2k LOC，WebView2） | Rust（121.2k LOC）+ C++ + CUDA | 是（构建缓存 ~54.9 GB） |
+| **终局 A（务实彻底去 Rust）** | 超薄 Blood + Win32/WebView2 C ABI 壳 | 保留 Vue 3（零重写空窗） | **Blood + C++ + CUDA** | **否（零 Rust）** |
+| **终局 B（远期全栈 Blood）** | Blood `pkg/ui` 原生窗口 | Blood `pkg/ui`（D3D12 + DirectWrite） | **Blood + C++ + CUDA** | **否（零 Rust、零 WebView2）** |
+
+```mermaid
+flowchart LR
+    UI["Vue 3 工作台 (147k LOC) / 远期可选 pkg/ui"] --> SHELL["超薄桌面壳 (现 Tauri -> 终局 A: Blood + WebView2)"]
+    SHELL --> GW["本地 HTTP/SSE/SHM 控制与只读网关 (Blood pkg/http)"]
+    GW --> PURE["纯逻辑 / 协议 / 显存调度 / 图像媒体核 (Blood caps:[])"]
+    GW --> DB["主库读写 + FTS5 (sqlite3 C FFI) + 种子库 (bsqlite)"]
+    GW --> EDGE["外网 HTTPS / 下载验签 (暂留 Rust/WinHTTP+C 边界)"]
+    GW --> GPU["常驻推理子进程 (Blood 编排 + C++/CUDA: sd.cpp / ort / VoxCPM2 / NVENC)"]
+```
+
+---
+
+## 二、Blood `0.0.25` 实测能力与硬边界总表
+
+| 能力支柱 | 实测强项（已验证优势或持平） | 实测硬边界（必须规避或等上游补齐） | 工程定位 |
+| --- | --- | --- | --- |
+| **编译体验与产物** | 增量 `check` **0.7–2.3 s**，全工作区 `check+lint+test` **11–16 s**；总缓存 **1.87 GB**（vs Rust **54.9 GB**）；网关 exe 仅 **808 KiB** / RSS **5.1 MiB** | `0.0.25` 属 pre-alpha，1.0 前不承诺向后兼容；`blood pkg` 用 git partial-clone 拉大包（如 `pkg/ui` 416 文件）在直连 GitHub 断连时脆弱 | 钉死 `toolchain` 版本，核心依赖离线可锁定 |
+| **纯逻辑与控制调度**（[huiyu-control](../blood-runtime/crates/huiyu-control/package.blood)、[huiyu-media-core](../blood-runtime/crates/huiyu-media-core/package.blood)） | `caps: []` 零权限；`plan_reclamation` **7.3 ns**、`redact` 零正则 **1.89 vs 2.51 µs**、`interrupt_json` **0.71 vs 3.20 µs**、`mp4_probe` **115.5 ns**、`AviLastFrameScanner` **0.011 ms** | 1:1 照搬重像素核略慢于 Rust（无 `mimalloc` + 剩余边界检查），需按 Blood 惯用法重写 | **主力迁移区：立即持续迁入并反哺 `main`** |
+| **本地 HTTP 与 SQLite 存储**（[huiyu-http-slice](../blood-runtime/crates/huiyu-http-slice/src/lib.blood)、[huiyu-sqlite-ffi](../blood-runtime/crates/huiyu-sqlite-ffi/src/pool.blood)） | `linear struct` 编译期防句柄泄漏；14 条 195 MiB 活库路由 100% 语义一致（11 条全载荷逐字节一致），桌面 `c=1` **11/14 胜/平**优化后 `axum 16t`；16c×16k 压测 0 错 / RSS 稳在 30.7 MiB | `http.serve` 单线程 `WSAPoll`（阻塞调用须移出事件循环）；未捕获 runtime trap 直接 exit 101；`bsqlite` 拒读 Windows `-shm` 与 FTS5（须走 C `sqlite3` FFI）；12.4 MiB 巨包 `std.json.encode` 两遍扫描偏慢（51 vs 31 ms） | **已具备承接本地只读/编排网关能力，严禁 trap** |
+| **C++/CUDA 与系统边界** | `extern service` + `linear struct` 天然适合封装 `SdCtxHandle`/`VramLease`/SHM 租约，编译期堵死显存/句柄泄漏 | 启用 `PoolTasks` 的 Windows `cdylib` 不可 `FreeLibrary` 卸载；C++ 线程回调 Blood 须严守 `blood_thread_enter/leave`（优先改原子标志/环形缓冲轮询）；`pkg/tls` 与 `std.crypto` 未审计不可直连外网 | **推理走独立常驻 worker 进程隔离，TLS 暂走 WinHTTP/Rust 边界** |
+| **原生桌面 UI (`pkg/ui`)** | 已具备零外置 DLL 的 Windows 原生后端（D3D12 + DirectWrite + Win32/DComp + IMM32 + UIA） | 0.0.25 Windows CI 与中文 IME/大列表/跨屏 HiDPI 尚未实战验证；绘遇 147k LOC Vue 3 重度依赖 `@vue-flow`/`@ikijs`/`ag-psd`/Live2D | **终局 A 保留 Vue 3；仅用独立小工具窗口验证终局 B 可行性** |
+
+---
+
+## 三、已完成进度与反哺成果（Phase 0 → Phase 2-C）
+
+### 已合入 `main` 的 6 项纯生产反哺（零 Blood 依赖）
+1. `d18ee22d0` `MangaScreen`（194.8 → **128.1 ms**，1.52×，0 像素差）
+2. `3f58bbe89` `mp4_probe` `BoxCursor`（578.6 → **140.3 ns**，4.12×）
+3. `cddfb767b` `AviLastFrameScanner` ping-pong 延迟拷贝（3.401 → **0.012 ms**，283×）
+4. `d1ada1da4` `check-doc-links.ts` 文档优先早停（257.8 → **201.9 ms**）
+5. `1ae681936` `huiyu-catalog` + `catalog/http.rs` 零 DOM `RawValue` + `PageRowData` + `prepare_cached` + `sqlite_stat1` 防毒化护栏（**1.23×–2.24×**，根治 61×–186× 规划器退化）
+6. `2f8d3eca0` `character_bundle_raw` + `archive` 零解析快路径（`bundle_nene` 345.7 → **204.8 µs**，`bundle_hina` 1,035 → **460.7 µs**、P95 12.5 → **0.58 ms**）
+
+### 当前 `exp/blood-migration` 工作区（10 crates / 14,000 LOC）
+- **Phase 0 ✅**：钉死 `blood 0.0.25`，打通 `huiyu-manga-screen`（含 Windows `cdylib`）、`huiyu-http-slice`、`huiyu-catalog-sqlite` 三支柱摸底。
+- **Phase 1 ✅（P1-1 ~ P1-4）**：完成 `huiyu-contracts`、`huiyu-desktop-protocol`、`huiyu-media-core`、`huiyu-catalog-sqlite` 种子层、`huiyu-doc-check`（93.3 ms vs Node 201.9 ms）。
+- **Phase 2-A & 2-B ✅**：完成 `huiyu-sqlite-ffi` 安全 C shim + `linear struct` 15+ 槽常驻只读连接池 + `huiyu-http-slice` 双引擎生产路由 + 32 项对抗 fuzz 零 trap + 16 并发 16,000 次活库稳态压测。
+- **Phase 2-C（进行中，核心已完成 ✅）**：
+  - ✅ 目录热视图 `GET /api/catalog/character?id=...`（`character_bundle`）与核心 HTTP 投影流 `projection_bytes` 14 路由全对齐；
+  - ✅ 纯逻辑 crate [huiyu-control](../blood-runtime/crates/huiyu-control/package.blood)（`voice_budget`、`vram_scheduler`、`redact`、`operations`）全量迁移与 1:1 压测完胜；
+  - 🟡 待补：`huiyu-chat` 卡片解析/纯编排、`huiyu-cli`。
+
+---
+
+## 四、分阶段迁移路线图（Phase 2 收尾 → 终局 A → 终局 B）
+
+### Phase 2 收尾：目录/控制/聊天纯逻辑 + GPU 显存调度真机闭环
+- **交付物**：
+  1. **`huiyu-gpu-ffi`（`Blood + C++ + CUDA` 第一块真机闭环）**：薄 C shim 调 `GlobalMemoryStatusEx` + 动态加载 `nvcuda.dll`（`cuMemGetInfo_v2`），封装 `linear struct VramLease`，直连 `huiyu-control` 在 RTX 4070 Ti SUPER 上输出真实显存回收决策；同步验证 **C 原子取消标志 + worker 线程 + Blood HTTP SSE 进度流** 骨架。
+  2. **`huiyu-chat` 非网络层 + `huiyu-cli`**：迁移角色卡解析、搜索索引、历史兼容解析与 CLI 子命令（`caps: []` 纯库优先）。
+- **Go/No-Go 门禁**：真机显存采样与 `runtime-rs` 一致；取消信号到 worker 落停 < 150 ms；24 小时桌面伴随运行 RSS 无增长、零 exit 101 trap。
+
+### Phase 3：`Blood + C++ + CUDA` 后端核心全面迁移（替换 `runtime-rs` 主干）
+- **交付物**：
+  1. **存储与目录写路径**：在 `huiyu-sqlite-ffi` 补齐事务写入、FTS5 增量维护、备份/恢复与 `ProjectionCache`（接管 `huiyu-catalog` 全量 + `huiyu-storage` 索引与任务队列）。
+  2. **推理与媒体编排（`Blood + C++ + CUDA`）**：以独立常驻 worker 进程 + SHM IPC + `linear struct` 上下文租约，依次接管 `sd.cpp`（Anima/MOSS 绘图 + LoRA 热切）、`ort`（DirectML/CLIPSeg/放大/反推）、VoxCPM2/Irodori 语音与 H3/FFmpeg 视频封装。
+  3. **外网与分发边界**：若 Blood `pkg/tls` 仍未通过审计，用极简 C shim（WinHTTP/Schannel + `libsodium` + `7z`）替代 `reqwest + rustls + minisign`，避免引入未审计加密实现。
+- **Go/No-Go 门禁**：全链路生图/视频/语音端到端耗时、显存峰值与安装包体积（不回退 181.6 MB 基准）100% 达标；所有取消/超时语义保持“超时不自动重发、保留旧数据与未知字段”。
+
+### Phase 4（终局 A）：超薄 Blood 桌面壳替换 Tauri 2，实现全仓零 Rust
+- **交付物**：
+  - 用 **Blood + Win32 + WebView2 COM C ABI** 实现超薄桌面壳（窗口、托盘、单实例、自定义协议/SHM 读片、安装升级、Live2D 渲染桥），替换 `desktop-tauri/src-tauri`（15.7k LOC Rust）。
+  - **保留 `src/` 147.2k LOC Vue 3 前端不动**，至此全项目彻底告别 Rust/Cargo 与 55 GB 构建缓存，实现 `Vue 3（前端）+ Blood + C++ + CUDA（桌面壳与后端）`。
+- **进入硬门槛**：Phase 3 后端在真实日常创作中稳定运行；Blood 工具链版本与升级路径（`blood rewrite`）可控。
+
+### Phase 5（终局 B · 远期可选）：`pkg/ui` 原生 UI 渐进试点与评估
+- **策略**：绝不做大爆炸重写，按“独立小窗 → 轻量页面 → 核心画布”三步验证：
+  1. 网络具备稳定拉取 `pkg/ui` 条件后，建独立实验包验证 Windows 11 D3D12 + DirectWrite 中文渲染、IME 候选框、跨屏 HiDPI 与 60/120 FPS 稳态；
+  2. 先上线独立原生诊断/显存监控/快速生图小窗；
+  3. 仅当 `pkg/ui` 生态与自研画布/图库/Live2D 成本可接受时，再决定是否按模块替换 Vue 3。
+
+---
+
+## 五、全仓模块体量与迁移节奏估算（以实测速度为基线）
+
+> **估算口径**：基于 Phase 0–2C 实测节奏（10 crates / 14,000 LOC 含 1:1 压测、调优与反哺，耗时约 6–8 个聚焦会话，约 2,000–2,500 核验行/会话）。“代理会话”指单次深度开发+测试迭代，“慢节奏日历时间”按每天 1–2 个聚焦会话、含真机 GPU 实测与人工验收折算；**不含等待 Blood 上游发版的时间**。
+
+| 里程碑 | 覆盖范围与当前体量 | 预计代理聚焦会话 | 慢节奏日历时间 | 关键外部/真机依赖 |
+| --- | --- | ---: | ---: | --- |
+| **Phase 2 收尾** | `huiyu-gpu-ffi` 显存+取消/SSE 闭环、`huiyu-chat` 纯层、`huiyu-cli`（~1.5–2 万行） | 5–8 次 | **1–2 周** | 本机 RTX 4070 Ti SUPER 实测 |
+| **Phase 3（后端全迁 `Blood+C+++CUDA`）** | `runtime-rs` 剩余编排/存储/推理/语音/资源/分发（~8.5–9.5 万行 Rust） | 30–45 次 | **1.5–2.5 个月** | 真机生图/视频/语音/OOM 回归；TLS 走 WinHTTP+C 或等 `pkg/tls` 审计 |
+| **Phase 4（终局 A：零 Rust 桌面壳）** | 替换 `desktop-tauri/src-tauri`（15.7k LOC Rust）为 Blood + WebView2 壳 | 12–18 次 | **3–5 周** | Win32/WebView2/NSIS/Live2D 桥实机验证 |
+| **终局 A 合计（彻底去 Rust）** | **后端 `Blood+C+++CUDA` + 零 Rust 桌面壳 + 保留 Vue 3** | **~50–70 次** | **约 2.5–4 个月** | 几乎不受 Blood `pkg/ui` 制约，最务实 |
+| **Phase 5（终局 B：连前端也换 `pkg/ui`）** | 重写 `src/` 147.2k LOC Vue 3（含 `@vue-flow`/`@ikijs`/PSD/Live2D/三语） | **100–160+ 次** | **约 6–9+ 个月** | **强依赖 Blood `pkg/ui` 上游成熟度** + 逐页人工视觉/IME/动效验收 |
+
+---
+
+## 六、持续执行的工程卫生规范
+
+1. **分支隔离与反哺边界**：全部 Blood 实验留在 `exp/blood-migration`；**默认不再往 `main` 反哺常规 Rust 微优化**（精力聚焦打通 Blood 闭环），仍保留 1:1 语义/延迟对照以防回归，仅在挖出影响 `main` 日常稳定性的真 bug/严重退化隐患，或几十行内带来极大体感收益时才拆独立 commit 挑回 `main`。
+2. **权限与安全边界**：纯逻辑库一律 `caps: []`；FFI 收口在单一 FFI crate；资源句柄一律 `linear struct` + `Shared.release_mutex_with`；HTTP handler 严禁未捕获 trap（exit 101）。
+3. **保留兼容与不削弱校验**：保留旧数据与未知字段、超时不自动重发任务；实测数据统一收敛到 [benchmarks.md](benchmarks.md)（严守 20 KiB 预算）。
+4. **必跑门禁**：改动后跑通 `blood check && blood lint && blood test`、`npm run wf -- check`、`npm run build` 与新模块 1:1 真机/真库基准。
