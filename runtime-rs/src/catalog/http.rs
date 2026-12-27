@@ -199,7 +199,7 @@ async fn character(
     QueryParam(key): QueryParam<Character>,
 ) -> Result<Response> {
     authorize(&app, &headers, peer)?;
-    work(&app, move |c| c.character_bundle(&key.id)).await
+    work(&app, move |c| c.character_bundle_raw(&key.id)).await
 }
 async fn relations(
     State(app): State<AppState>,

@@ -83,10 +83,17 @@ impl<'de> serde::de::Visitor<'de> for ArchiveProfileVisitor {
 }
 
 fn strip_relationship_graph_bytes(raw_profile: &str) -> Result<Option<Vec<u8>>> {
-    if !raw_profile.trim_start().starts_with('{') {
+    let trimmed = raw_profile.trim();
+    if !trimmed.starts_with('{') {
         return Ok(None);
     }
-    let mut de = serde_json::Deserializer::from_str(raw_profile);
+    if trimmed.ends_with('}')
+        && !trimmed.contains("relationshipGraph")
+        && !trimmed.contains("\\u")
+    {
+        return Ok(Some(trimmed.as_bytes().to_vec()));
+    }
+    let mut de = serde_json::Deserializer::from_str(trimmed);
     serde::Deserializer::deserialize_map(&mut de, ArchiveProfileVisitor)
         .map(Some)
         .map_err(ApiError::from)
@@ -124,6 +131,72 @@ pub struct RawBlueprints {
     pub ok: bool,
     pub version: i64,
     pub blueprints: Vec<Box<serde_json::value::RawValue>>,
+}
+
+#[derive(Serialize)]
+pub struct RawCharacterBundle {
+    pub ok: bool,
+    pub version: i64,
+    pub profile: Box<serde_json::value::RawValue>,
+    pub character: Box<serde_json::value::RawValue>,
+    pub blueprints: Vec<Box<serde_json::value::RawValue>>,
+}
+
+#[derive(Deserialize)]
+struct BundleCharacterPayload<'a> {
+    #[serde(borrow)]
+    profile: Option<&'a serde_json::value::RawValue>,
+    #[serde(borrow)]
+    popular: Option<&'a serde_json::value::RawValue>,
+}
+
+#[derive(Deserialize)]
+struct BundleOutfitPayload<'a> {
+    #[serde(rename = "characterId", borrow)]
+    character_id: Option<MaybeStr<'a>>,
+    #[serde(borrow)]
+    outfit: Option<&'a serde_json::value::RawValue>,
+}
+
+fn raw_null() -> Box<serde_json::value::RawValue> {
+    serde_json::value::RawValue::from_string("null".to_owned()).expect("static JSON literal")
+}
+
+fn inject_outfits_into_popular_raw(
+    popular_raw: &str,
+    outfits: &[String],
+) -> Result<Box<serde_json::value::RawValue>> {
+    let trimmed = popular_raw.trim();
+    if !trimmed.starts_with('{') || !trimmed.ends_with('}') {
+        return serde_json::value::RawValue::from_string(trimmed.to_owned()).map_err(ApiError::from);
+    }
+    if !trimmed.contains("outfits") && !trimmed.contains("\\u") {
+        let extra: usize = 16 + outfits.iter().map(|s| s.len() + 1).sum::<usize>();
+        let mut out = String::with_capacity(trimmed.len() + extra);
+        let inner = trimmed[..trimmed.len() - 1].trim_end();
+        out.push_str(inner);
+        if inner.len() > 1 {
+            out.push(',');
+        }
+        out.push_str("\"outfits\":[");
+        for (idx, outfit) in outfits.iter().enumerate() {
+            if idx > 0 {
+                out.push(',');
+            }
+            out.push_str(outfit);
+        }
+        out.push_str("]}");
+        return serde_json::value::RawValue::from_string(out).map_err(ApiError::from);
+    }
+    let mut value: Value = serde_json::from_str(trimmed)?;
+    if value.is_object() {
+        let parsed = outfits
+            .iter()
+            .map(|raw| serde_json::from_str::<Value>(raw))
+            .collect::<serde_json::Result<Vec<_>>>()?;
+        value["outfits"] = Value::Array(parsed);
+    }
+    serde_json::value::RawValue::from_string(serde_json::to_string(&value)?).map_err(ApiError::from)
 }
 
 fn append_json_string_array_lower(names: &mut Vec<String>, raw_json: &str) {
@@ -377,6 +450,81 @@ impl Catalog {
         value["blueprints"] = Value::Array(blueprints);
         transaction.commit()?;
         Ok(value)
+    }
+
+    /// Zero-DOM character bundle lookup for HTTP responses: extracts `profile`,
+    /// `popular`, matching outfits, and blueprints as validated `RawValue` slices
+    /// without building intermediate `serde_json::Value` DOM trees.
+    pub fn character_bundle_raw(&self, id: &str) -> Result<RawCharacterBundle> {
+        validation::key("character", id)?;
+        let transaction = self.connection.unchecked_transaction()?;
+        let raw_payload: Option<String> = self
+            .connection
+            .prepare_cached(
+                "SELECT payload FROM content_records WHERE kind='character' AND id=?1 AND deleted=0",
+            )?
+            .query_row([id], |row| row.get(0))
+            .optional()?;
+        let Some(raw_payload) = raw_payload else {
+            return Err(ApiError::new(404, "CATALOG_NOT_FOUND", "记录不存在或已下架"));
+        };
+        let parsed: BundleCharacterPayload<'_> = serde_json::from_str(&raw_payload)?;
+        let profile = parsed
+            .profile
+            .map(ToOwned::to_owned)
+            .unwrap_or_else(raw_null);
+
+        let mut outfit_stmt = self.connection.prepare_cached(
+            "SELECT payload FROM content_records WHERE kind='outfit' AND character_id=?1 AND deleted=0 ORDER BY sort_order,id",
+        )?;
+        let mut outfit_rows = outfit_stmt.query([id])?;
+        let mut outfits = Vec::new();
+        while let Some(row) = outfit_rows.next()? {
+            let row_raw = text_column(row, 0)?;
+            let parsed_outfit: BundleOutfitPayload<'_> = serde_json::from_str(row_raw)?;
+            if parsed_outfit.character_id.as_ref().and_then(MaybeStr::as_str) == Some(id) {
+                outfits.push(
+                    parsed_outfit
+                        .outfit
+                        .map(|r| r.get().to_owned())
+                        .unwrap_or_else(|| "null".to_owned()),
+                );
+            }
+        }
+        drop(outfit_rows);
+        drop(outfit_stmt);
+
+        let character = match parsed.popular {
+            Some(raw_pop) => inject_outfits_into_popular_raw(raw_pop.get(), &outfits)?,
+            None => raw_null(),
+        };
+
+        let mut bp_stmt = self.connection.prepare_cached(
+            "SELECT payload FROM content_records WHERE kind='blueprint' AND character_id=?1 AND deleted=0 ORDER BY sort_order,id",
+        )?;
+        let blueprints = bp_stmt
+            .query_map([id], |row| {
+                let raw: String = row.get(0)?;
+                serde_json::value::RawValue::from_string(raw).map_err(|e| {
+                    rusqlite::Error::FromSqlConversionFailure(
+                        0,
+                        rusqlite::types::Type::Text,
+                        Box::new(e),
+                    )
+                })
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        drop(bp_stmt);
+
+        let version = self.version()?;
+        transaction.commit()?;
+        Ok(RawCharacterBundle {
+            ok: true,
+            version,
+            profile,
+            character,
+            blueprints,
+        })
     }
 
     /// Returns only the relationshipGraph relevant to a single character
@@ -1130,3 +1278,56 @@ impl Catalog {
     }
 }
 pub(super) use huiyu_desktop_protocol::catalog::projected_file;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn inject_outfits_into_popular_raw_matches_dom_across_edge_cases() {
+        let outfits = vec![
+            r#"{"id":"uniform","label":"校服"}"#.to_owned(),
+            r#"{"id":"casual","label":"便服"}"#.to_owned(),
+        ];
+
+        // 1. Fast path: normal popular object without outfits key
+        let pop = r#"{"id":"nene","franchise":"yuzusoft"}"#;
+        let fast = inject_outfits_into_popular_raw(pop, &outfits).unwrap();
+        let v_fast: Value = serde_json::from_str(fast.get()).unwrap();
+        assert_eq!(v_fast["id"], "nene");
+        assert_eq!(v_fast["outfits"].as_array().unwrap().len(), 2);
+        assert_eq!(v_fast["outfits"][0]["id"], "uniform");
+
+        // 2. Empty object `{}`
+        let empty = inject_outfits_into_popular_raw("{}", &outfits).unwrap();
+        let v_empty: Value = serde_json::from_str(empty.get()).unwrap();
+        assert_eq!(v_empty["outfits"].as_array().unwrap().len(), 2);
+
+        // 3. Fallback path: pre-existing `outfits` key gets replaced
+        let dup = r#"{"id":"nene","outfits":[{"id":"old"}]}"#;
+        let replaced = inject_outfits_into_popular_raw(dup, &outfits).unwrap();
+        let v_rep: Value = serde_json::from_str(replaced.get()).unwrap();
+        assert_eq!(v_rep["outfits"].as_array().unwrap().len(), 2);
+        assert_eq!(v_rep["outfits"][1]["id"], "casual");
+
+        // 4. Non-object popular stays unchanged
+        let non_obj = inject_outfits_into_popular_raw("null", &outfits).unwrap();
+        assert_eq!(non_obj.get(), "null");
+    }
+
+    #[test]
+    fn strip_relationship_graph_bytes_fast_path_and_fallback_match() {
+        let plain = r#"{"id":"meguru","name":"因幡巡"}"#;
+        let out_plain = strip_relationship_graph_bytes(plain).unwrap().unwrap();
+        assert_eq!(std::str::from_utf8(&out_plain).unwrap(), plain);
+
+        let with_graph = r#"{"id":"nene","relationshipGraph":{"work":"s"},"name":"绫地宁宁"}"#;
+        let out_graph = strip_relationship_graph_bytes(with_graph).unwrap().unwrap();
+        let v: Value = serde_json::from_slice(&out_graph).unwrap();
+        assert_eq!(v["id"], "nene");
+        assert_eq!(v["name"], "绫地宁宁");
+        assert!(v.get("relationshipGraph").is_none());
+
+        assert!(strip_relationship_graph_bytes("null").unwrap().is_none());
+    }
+}

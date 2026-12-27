@@ -35,7 +35,7 @@ pub use prompt_guard::policy as prompt_policy;
 pub use query::{Page, Query};
 pub use readers::Reader;
 pub use snapshots::Scope as ExportScope;
-pub use views::{RawBlueprints, RawRelations};
+pub use views::{RawBlueprints, RawCharacterBundle, RawRelations};
 pub use write::Change;
 
 pub const KINDS: &[&str] = &["character", "outfit", "scene", "blueprint", "document"];
