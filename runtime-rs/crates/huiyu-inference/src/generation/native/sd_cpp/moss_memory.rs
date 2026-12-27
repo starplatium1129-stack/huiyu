@@ -1,6 +1,8 @@
 //! Placement for the manifest-pinned ~5 GiB MOSS ConvRot checkpoints.
 //! Keep the same compute library when switching from streaming to staged weights.
-use super::server::{GIB, SdCppServer, WeightPlacement, cuda_free_bytes, cuda_vram_bytes};
+use super::server::{
+    GIB, SdCppServer, WeightPlacement, cuda_free_bytes, cuda_vram_bytes, supports_gpu_memory,
+};
 use serde_json::{Value, json};
 use std::time::{Duration, Instant};
 
@@ -16,7 +18,7 @@ impl WeightPlacement {
         diffusion_bytes: Option<u64>,
         vram: Option<u64>,
     ) -> Self {
-        if !backend.starts_with("cuda") || !matches!(diffusion_bytes, Some(1..=5_500_000_000)) {
+        if !supports_gpu_memory(backend) || !matches!(diffusion_bytes, Some(1..=5_500_000_000)) {
             return Self::Disk;
         }
         match (policy, vram.unwrap_or(0)) {
@@ -149,12 +151,19 @@ pub fn moss_runtime_snapshot_with_usage(
     voice_active: bool,
     usage: MossVramUsage,
 ) -> Value {
-    let total = cuda_vram_bytes("cuda0");
-    let free = cuda_free_bytes("cuda0");
-    moss_runtime_snapshot_from(policy, voice_active, total, free, usage)
+    let (backend, total, free) = match cuda_vram_bytes("cuda0") {
+        Some(total) => ("cuda0", Some(total), cuda_free_bytes("cuda0")),
+        None => (
+            "vulkan0",
+            cuda_vram_bytes("vulkan0"),
+            cuda_free_bytes("vulkan0"),
+        ),
+    };
+    moss_runtime_snapshot_from(backend, policy, voice_active, total, free, usage)
 }
 
 fn moss_runtime_snapshot_from(
+    backend: &str,
     policy: &str,
     voice_active: bool,
     total: Option<u64>,
@@ -172,7 +181,7 @@ fn moss_runtime_snapshot_from(
             _ => policy,
         };
         let preferred = WeightPlacement::moss(
-            "cuda0",
+            backend,
             effective_policy,
             Some(5_000_000_000),
             total,
@@ -181,12 +190,13 @@ fn moss_runtime_snapshot_from(
         json!({
             "tier": moss_tier_name(fitted.placement),
             "budgetGiB": fitted.budget_gib,
-            "adaKernels": matches!(
-                fitted.placement,
-                WeightPlacement::MossResident
-                    | WeightPlacement::MossStaged
-                    | WeightPlacement::MossCompact
-            ),
+            "adaKernels": backend.starts_with("cuda")
+                && matches!(
+                    fitted.placement,
+                    WeightPlacement::MossResident
+                        | WeightPlacement::MossStaged
+                        | WeightPlacement::MossCompact
+                ),
         })
     };
     json!({

@@ -635,13 +635,23 @@ fn read_log_snapshot(file: &mut (impl Read + Seek), offset: u64, max_bytes: u64)
 
 #[cfg(windows)]
 pub(super) use huiyu_sd_cpp::device::cuda_device;
-pub use huiyu_sd_cpp::device::{cuda_free_bytes, cuda_vram_bytes};
+pub use huiyu_sd_cpp::device::{cuda_free_bytes, cuda_vram_bytes, supports_gpu_memory};
 
 pub(super) fn should_use_anima_int8(spec: &Value, backend: &str, _has_loras: bool) -> bool {
     // Prepacked ConvRot H256 INT8 weights (`--linear-type dit=i8`, without global `--type q8_0`)
     // merge LoRAs cleanly on GPU via `sd.i8_lora_merge.cuda.v1`; unpacked fallback omits
     // `--type q8_0` whenever a LoRA directory is attached to avoid upstream's q8_0+LoRA CUDA crash.
     spec["family"] == "anima" && backend.starts_with("cuda")
+}
+
+pub(super) fn should_use_vulkan_anima_q8(model_id: &str, backend: &str, has_loras: bool) -> bool {
+    // Opt-in standard q8_0 weight quantization for ggml-vulkan benchmarking without
+    // CUDA-only ConvRot/dit=i8 kernels; disabled by default until verified on hardware.
+    backend.starts_with("vulkan")
+        && !has_loras
+        && adapters::model(model_id).is_some_and(|spec| spec["family"] == "anima")
+        && std::env::var_os("AICS_VULKAN_ANIMA_Q8").as_deref()
+            == Some(std::ffi::OsStr::new("1"))
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -693,7 +703,7 @@ pub(super) fn should_use_resident_vram(
     int8_fused: bool,
     detect_vram_bytes: impl FnOnce() -> Option<u64>,
 ) -> bool {
-    if spec["family"] != "anima" || !backend.starts_with("cuda")
+    if spec["family"] != "anima" || !supports_gpu_memory(backend)
         || !matches!(memory_policy, "auto" | "resident")
     {
         return false;
@@ -756,6 +766,7 @@ pub(super) fn server_args(
     budget_gib: u64,
     placement: WeightPlacement,
     int8_fused: bool,
+    vulkan_q8: bool,
     anima_prepacked: bool,
     use_sage_attn: bool,
     model_args: Option<&str>,
@@ -802,6 +813,8 @@ pub(super) fn server_args(
             args.extend(["--type".into(), "q8_0".into()]);
         }
         args.extend(["--linear-type".into(), "dit=i8".into()]);
+    } else if vulkan_q8 && lora_dir.is_none() {
+        args.extend(["--type".into(), "q8_0".into()]);
     }
     let cache_slots = if is_wan {
         WAN_CONDITIONING_CACHE_SIZE
@@ -1092,6 +1105,7 @@ pub(super) async fn spawn_server(
                 identity.budget_gib,
                 identity.placement,
                 identity.int8_fused,
+                should_use_vulkan_anima_q8(&identity.model_id, &identity.backend, identity.has_loras),
                 anima_prepacked,
                 use_sage_attn,
                 model_args,
@@ -1113,7 +1127,10 @@ pub(super) async fn spawn_server(
     ) {
         command.env("GGML_CUDA_DISABLE_GRAPHS", "1");
     }
-    if identity.placement == WeightPlacement::AnimaResident && !identity.int8_fused {
+    if identity.backend.starts_with("cuda")
+        && identity.placement == WeightPlacement::AnimaResident
+        && !identity.int8_fused
+    {
         command.env("GGML_CUDA_CUBLAS_COMPUTE_TYPE", "bf16");
     }
 

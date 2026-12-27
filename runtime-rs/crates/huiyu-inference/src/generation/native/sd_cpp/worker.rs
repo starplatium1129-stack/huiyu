@@ -64,6 +64,14 @@ pub(super) fn launch(
             context["wtype"] = json!("q8_0");
         }
         context["linear_type"] = json!("dit=i8");
+    } else if lora_dir.is_none()
+        && super::server::should_use_vulkan_anima_q8(
+            &identity.model_id,
+            &identity.backend,
+            identity.has_loras,
+        )
+    {
+        context["wtype"] = json!("q8_0");
     }
     context["conditioning_cache_size"] = json!(super::server::CONDITIONING_CACHE_SIZE);
     if identity.backend.starts_with("cuda")

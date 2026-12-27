@@ -61,7 +61,7 @@ pub(super) use moss_memory::wait_for_moss_pressure;
 use moss_memory::{MossMemory, moss_activation_reserve};
 use server::{
     WeightPlacement, anima_activation_reserve, anima_minimum_vram, fit_anima_budget,
-    should_use_anima_int8, should_use_resident_vram, spawn_server,
+    should_use_anima_int8, should_use_resident_vram, spawn_server, supports_gpu_memory,
 };
 
 pub(super) async fn release_upscaler() {
@@ -464,9 +464,9 @@ pub(super) async fn run_attempt(
         return Err(err);
     }
 
-    let adaptive_anima = (spec["family"] == "anima" && plan.settings.memory_policy == "auto" && identity.backend.starts_with("cuda"))
+    let adaptive_anima = (spec["family"] == "anima" && plan.settings.memory_policy == "auto" && supports_gpu_memory(&identity.backend))
         .then(|| anima_activation_reserve(&request["input"]));
-    let moss_reserve = (spec["family"] == "moss-image" && identity.backend.starts_with("cuda"))
+    let moss_reserve = (spec["family"] == "moss-image" && supports_gpu_memory(&identity.backend))
         .then(|| moss_activation_reserve(&request["input"]));
     let reuse = if let Some(reserve) = moss_reserve {
         ReusePolicy::Moss { reserve, total: vram_bytes }

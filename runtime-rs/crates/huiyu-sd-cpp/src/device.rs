@@ -4,6 +4,10 @@ use std::sync::LazyLock;
 
 pub const GIB: u64 = 1 << 30;
 
+pub fn supports_gpu_memory(backend: &str) -> bool {
+    backend.starts_with("cuda") || backend.starts_with("vulkan")
+}
+
 #[cfg(windows)]
 pub struct CudaDevice {
     vram_bytes: u64,
@@ -54,6 +58,9 @@ pub fn cuda_device(backend: &str) -> Option<CudaDevice> {
 
 #[cfg(windows)]
 pub fn cuda_vram_bytes(backend: &str) -> Option<u64> {
+    if backend.starts_with("vulkan") {
+        return crate::dxgi::vulkan_memory(backend).map(|memory| memory.total);
+    }
     cuda_device(backend).map(|device| device.vram_bytes)
 }
 
@@ -64,6 +71,9 @@ pub fn cuda_vram_bytes(_backend: &str) -> Option<u64> {
 
 #[cfg(windows)]
 pub fn cuda_free_bytes(backend: &str) -> Option<u64> {
+    if backend.starts_with("vulkan") {
+        return crate::dxgi::vulkan_memory(backend).map(|memory| memory.free);
+    }
     use libloading::os::windows::{LOAD_LIBRARY_SEARCH_SYSTEM32, Library};
     use std::ffi::{c_char, c_void};
 
@@ -116,7 +126,7 @@ pub fn compressed_driver_supported() -> bool {
 }
 
 #[cfg(windows)]
-pub fn available_commit() -> Option<u64> {
+fn query_memory_status() -> Option<(u64, u64)> {
     #[repr(C)]
     struct MemoryStatus {
         length: u32,
@@ -144,7 +154,18 @@ pub fn available_commit() -> Option<u64> {
         virtual_available: 0,
         extended: 0,
     };
-    (unsafe { GlobalMemoryStatusEx(&mut status) } != 0).then_some(status.page_available)
+    (unsafe { GlobalMemoryStatusEx(&mut status) } != 0)
+        .then_some((status.available, status.page_available))
+}
+
+#[cfg(windows)]
+pub(crate) fn host_memory_available() -> Option<u64> {
+    query_memory_status().map(|(phys, commit)| phys.min(commit))
+}
+
+#[cfg(windows)]
+pub fn available_commit() -> Option<u64> {
+    query_memory_status().map(|(_, commit)| commit)
 }
 
 #[cfg(not(windows))]
