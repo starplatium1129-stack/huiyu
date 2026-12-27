@@ -48,6 +48,7 @@ pub extern service SdCppNative {
         steps: i32,
         cfg: f64,
         flow_shift: f64,
+        strength: f64,
         seed: i64,
         prompt: std.ffi.CStr,
         neg_prompt: std.ffi.CStr,
@@ -55,6 +56,10 @@ pub extern service SdCppNative {
         scheduler: std.ffi.CStr,
         @ptr sigmas: [f32],
         sigmas_len: i32,
+        has_init_image: i32,
+        has_mask: i32,
+        enable_preview: i32,
+        loras_spec: std.ffi.CStr,
         @ptr mut out_metrics_6: [u64],
         @ptr mut info_buf: [u8],
         info_cap: i32,
@@ -76,23 +81,31 @@ pub extern service SdCppNative {
         steps: i32,
         cfg: f64,
         flow_shift: f64,
+        strength: f64,
         seed: i64,
         prompt: std.ffi.CStr,
         neg_prompt: std.ffi.CStr,
         sampler: std.ffi.CStr,
         scheduler: std.ffi.CStr,
+        loras_spec: std.ffi.CStr,
+        enable_preview: i32,
+        @ptr init_rgb: [u8],
+        init_rgb_len: u64,
+        @ptr mask_gray: [u8],
+        mask_gray_len: u64,
         @ptr mut out_seq: [u64],
     ) -> i32 = "huiyu_sd_async_submit"
     fn async_cancel(handle: u64, expected_seq: u64) -> i32 = "huiyu_sd_async_cancel"
     fn async_poll(
         handle: u64,
         expected_seq: u64,
-        @ptr mut out10: [u64],
+        @ptr mut out13: [u64],
         @ptr mut msg_buf: [u8],
         msg_cap: i32,
         @ptr mut out_msg_len: [i32],
     ) -> i32 = "huiyu_sd_async_poll"
     fn async_read_pixels(handle: u64, expected_seq: u64, @ptr mut dst: [u8], len: u64) -> i32 = "huiyu_sd_async_read_pixels"
+    fn async_read_preview(handle: u64, expected_seq: u64, @ptr mut dst: [u8], len: u64) -> i32 = "huiyu_sd_async_read_preview"
     fn async_wait_done(handle: u64, timeout_ms: u32) -> i32 = "huiyu_sd_async_wait_done"
     fn async_close(handle: u64) -> i32 = "huiyu_sd_async_close"
 }
@@ -143,11 +156,16 @@ pub struct WorkerCommand {
     pub steps: i32 = 8i32
     pub cfg: f64 = 1.0f64
     pub flow_shift: f64 = 3.0f64
+    pub strength: f64 = 0.65f64
     pub seed: i64 = 42i64
     pub prompt: str = ""
     pub neg_prompt: str = ""
     pub sampler: str = "euler"
     pub scheduler: str = "normal"
+    pub has_init_image: bool = false
+    pub has_mask: bool = false
+    pub enable_preview: bool = false
+    pub loras_spec: str = ""
 }
 
 @derive(std.Json, Eq, Show)
@@ -491,12 +509,16 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
         let info_buf: [u8; 2048] = [0u8; 2048]
         let info_len: [i32; 1] = [0i32]
 
+        let has_init: i32 = if cmd.has_init_image { 1i32 } else { 0i32 }
+        let has_mask: i32 = if cmd.has_mask { 1i32 } else { 0i32 }
+        let enable_prev: i32 = if cmd.enable_preview { 1i32 } else { 0i32 }
         let gen_rc = provide { std.mem.Arena } {
             let c_prompt = try { std.ffi.CStr.from_str(cmd.prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad prompt" } }
             let c_neg = try { std.ffi.CStr.from_str(cmd.neg_prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad neg_prompt" } }
             let c_samp = try { std.ffi.CStr.from_str(cmd.sampler)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad sampler" } }
             let c_sched = try { std.ffi.CStr.from_str(cmd.scheduler)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad scheduler" } }
-            if sigmas_vec.len() > 1u64 {
+            let c_loras = try { std.ffi.CStr.from_str(cmd.loras_spec)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad loras_spec" } }
+            if !cmd.has_init_image && sigmas_vec.len() > 1u64 {
                 SdCppNative.generate_to_shm(
                     ctx.raw,
                     shm.raw,
@@ -506,6 +528,7 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
                     cmd.steps,
                     cmd.cfg,
                     cmd.flow_shift,
+                    cmd.strength,
                     cmd.seed,
                     c_prompt,
                     c_neg,
@@ -513,6 +536,10 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
                     c_sched,
                     sigmas_vec.view_of(),
                     sigmas_vec.len().to_i32(),
+                    has_init,
+                    has_mask,
+                    enable_prev,
+                    c_loras,
                     mut metrics,
                     mut info_buf,
                     2048i32,
@@ -528,6 +555,7 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
                     cmd.steps,
                     cmd.cfg,
                     cmd.flow_shift,
+                    cmd.strength,
                     cmd.seed,
                     c_prompt,
                     c_neg,
@@ -535,6 +563,10 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
                     c_sched,
                     dummy_sigma,
                     0i32,
+                    has_init,
+                    has_mask,
+                    enable_prev,
+                    c_loras,
                     mut metrics,
                     mut info_buf,
                     2048i32,

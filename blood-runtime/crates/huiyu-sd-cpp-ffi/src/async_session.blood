@@ -67,6 +67,9 @@ pub struct AsyncJobPoll {
     pub cancel_ack_us: u64
     pub load_ms: u64
     pub cancel_requested: bool
+    pub preview_width: u32
+    pub preview_height: u32
+    pub preview_seq: u64
     pub message: str
 }
 
@@ -85,7 +88,8 @@ pub fn AsyncSessionConfig.default_anima_8step() -> AsyncSessionConfig {
         diffusion_path: "E:\\code\\2\\lora\\AI\\inference\\models\\anima-miaomiao-8step-v1.0-sdcpp\\miaomiaoHarem_anima8Step10.safetensors",
         llm_path: "E:\\code\\2\\lora\\AI\\inference\\models\\_shared\\qwen_3_06b_base.safetensors",
         vae_path: "E:\\code\\2\\lora\\AI\\inference\\models\\_shared\\qwen_image_vae.safetensors",
-        shm_bytes: 2048u64 * 2048u64 * 3u64,
+        // Fits full 2048x2048 RGB8 init image + 2048x2048 Gray8 inpaint mask simultaneously
+        shm_bytes: 2048u64 * 2048u64 * 4u64,
     }
 }
 
@@ -98,10 +102,11 @@ pub linear struct SdAsyncSession {
 /// Safe service boundary isolating `SdCppNative` inside `huiyu_sd_cpp_ffi`.
 pub service SdRuntime {
     fn open_async(cfg: AsyncSessionConfig) -> SdAsyncSession fails { SdError }
-    fn submit_async(s: SdAsyncSession, cmd: WorkerCommand) -> u64 fails { SdError }
+    fn submit_async(s: SdAsyncSession, cmd: WorkerCommand, init_rgb: [u8], mask_gray: [u8]) -> u64 fails { SdError }
     fn cancel_async(s: SdAsyncSession, seq: u64) -> bool
     fn poll_async(s: SdAsyncSession, seq: u64) -> AsyncJobPoll fails { SdError }
     fn read_pixels_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError }
+    fn read_preview_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError }
     fn wait_done_async(s: SdAsyncSession, timeout_ms: u32) -> bool
     fn close_async(move s: SdAsyncSession)
 }
@@ -122,13 +127,18 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
         SdAsyncSession { raw: out[0] }
     }
 
-    fn submit_async(s: SdAsyncSession, cmd: WorkerCommand) -> u64 fails { SdError } {
+    fn submit_async(s: SdAsyncSession, cmd: WorkerCommand, init_rgb: [u8], mask_gray: [u8]) -> u64 fails { SdError } {
         let out_seq: [u64; 1] = [0u64]
+        let enable_prev: i32 = if cmd.enable_preview { 1i32 } else { 0i32 }
+        let dummy: [u8; 1] = [0u8]
+        let init_view: [u8] = if init_rgb.len() > 0u64 { init_rgb } else { dummy }
+        let mask_view: [u8] = if mask_gray.len() > 0u64 { mask_gray } else { dummy }
         let rc = provide { std.mem.Arena } {
             let c_prompt = try { std.ffi.CStr.from_str(cmd.prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad prompt" } }
             let c_neg = try { std.ffi.CStr.from_str(cmd.neg_prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad neg_prompt" } }
             let c_samp = try { std.ffi.CStr.from_str(cmd.sampler)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad sampler" } }
             let c_sched = try { std.ffi.CStr.from_str(cmd.scheduler)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad scheduler" } }
+            let c_loras = try { std.ffi.CStr.from_str(cmd.loras_spec)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad loras_spec" } }
             SdCppNative.async_submit(
                 s.raw,
                 cmd.width,
@@ -136,19 +146,26 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
                 cmd.steps,
                 cmd.cfg,
                 cmd.flow_shift,
+                cmd.strength,
                 cmd.seed,
                 c_prompt,
                 c_neg,
                 c_samp,
                 c_sched,
+                c_loras,
+                enable_prev,
+                init_view,
+                init_rgb.len(),
+                mask_view,
+                mask_gray.len(),
                 mut out_seq,
             )
         }
         if rc == -10i32 {
             fail SdError { code: 409i32, message: "CUDA worker is busy with an active render" }
         }
-        if rc == -11i32 {
-            fail SdError { code: 400i32, message: "requested dimensions exceed SHM capacity" }
+        if rc == -11i32 || rc == -12i32 || rc == -13i32 {
+            fail SdError { code: 400i32, message: "requested dimensions or init/mask buffer invalid" }
         }
         if rc != 0i32 || out_seq[0] == 0u64 {
             fail SdError { code: rc, message: "async_submit failed (rc=${rc})" }
@@ -161,10 +178,10 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
     }
 
     fn poll_async(s: SdAsyncSession, seq: u64) -> AsyncJobPoll fails { SdError } {
-        let out10: [u64; 10] = [0u64; 10]
+        let out13: [u64; 13] = [0u64; 13]
         let msg_buf: [u8; 512] = [0u8; 512]
         let msg_len: [i32; 1] = [0i32]
-        let rc = SdCppNative.async_poll(s.raw, seq, mut out10, mut msg_buf, 512i32, mut msg_len)
+        let rc = SdCppNative.async_poll(s.raw, seq, mut out13, mut msg_buf, 512i32, mut msg_len)
         if rc != 0i32 {
             fail SdError { code: rc, message: "async_poll failed (rc=${rc})" }
         }
@@ -174,16 +191,19 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
             ""
         }
         AsyncJobPoll {
-            state: decode_async_state(out10[0]),
-            current_step: out10[1],
-            total_steps: out10[2],
-            width: out10[3].to_u32(),
-            height: out10[4].to_u32(),
-            sampling_ms: out10[5],
-            vae_decode_ms: out10[6],
-            cancel_ack_us: out10[7],
-            load_ms: out10[8],
-            cancel_requested: out10[9] != 0u64,
+            state: decode_async_state(out13[0]),
+            current_step: out13[1],
+            total_steps: out13[2],
+            width: out13[3].to_u32(),
+            height: out13[4].to_u32(),
+            sampling_ms: out13[5],
+            vae_decode_ms: out13[6],
+            cancel_ack_us: out13[7],
+            load_ms: out13[8],
+            cancel_requested: out13[9] != 0u64,
+            preview_width: out13[10].to_u32(),
+            preview_height: out13[11].to_u32(),
+            preview_seq: out13[12],
             message: msg,
         }
     }
@@ -193,6 +213,15 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
         let rc = SdCppNative.async_read_pixels(s.raw, seq, mut buf.items.slice_mut(0u64, byte_len), byte_len)
         if rc != 0i32 {
             fail SdError { code: rc, message: "async_read_pixels failed (rc=${rc})" }
+        }
+        buf
+    }
+
+    fn read_preview_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError } {
+        let buf = Vec.filled<u8>(byte_len, 0u8)
+        let rc = SdCppNative.async_read_preview(s.raw, seq, mut buf.items.slice_mut(0u64, byte_len), byte_len)
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "async_read_preview failed (rc=${rc})" }
         }
         buf
     }

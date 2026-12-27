@@ -23,6 +23,8 @@
 
 #define MAX_CONTROL_FRAME (4u * 1024u * 1024u)
 #define SHM_HEADER_BYTES 16u
+#define SHM_PREVIEW_CAP (512u * 1024u)
+#define MAX_REGISTERED_LORAS 8
 #define SD_STATUS_OK 0
 #define SD_STATUS_CANCELLED 10
 #define SD_CANCEL_ALL 0
@@ -75,7 +77,7 @@ int32_t huiyu_sd_shm_create(
         return -1;
     }
     *out_handle = 0;
-    uint64_t total = pixel_bytes + (uint64_t)SHM_HEADER_BYTES;
+    uint64_t total = pixel_bytes + (uint64_t)SHM_HEADER_BYTES + (uint64_t)SHM_PREVIEW_CAP;
     DWORD hi = (DWORD)(total >> 32);
     DWORD lo = (DWORD)(total & 0xFFFFFFFFULL);
 
@@ -138,7 +140,7 @@ int32_t huiyu_sd_shm_open(
         return -1;
     }
     *out_handle = 0;
-    uint64_t total = pixel_bytes + (uint64_t)SHM_HEADER_BYTES;
+    uint64_t total = pixel_bytes + (uint64_t)SHM_HEADER_BYTES + (uint64_t)SHM_PREVIEW_CAP;
 
     HANDLE map = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, map_name);
     if (map == NULL) {
@@ -233,6 +235,24 @@ int32_t huiyu_sd_shm_write_pixels(uint64_t handle, uint64_t offset, const uint8_
         uint8_t *dst = ((uint8_t *)slot->view) + SHM_HEADER_BYTES + offset;
         memcpy(dst, src, (size_t)len);
     }
+    return 0;
+}
+
+static int32_t shm_write_preview(HuiyuShmSlot *slot, const uint8_t *src, uint64_t len) {
+    if (slot == NULL || src == NULL || len == 0 || len > (uint64_t)SHM_PREVIEW_CAP) {
+        return -1;
+    }
+    uint8_t *dst = ((uint8_t *)slot->view) + SHM_HEADER_BYTES + slot->pixel_capacity;
+    memcpy(dst, src, (size_t)len);
+    return 0;
+}
+
+static int32_t shm_read_preview(HuiyuShmSlot *slot, uint8_t *dst, uint64_t len) {
+    if (slot == NULL || dst == NULL || len == 0 || len > (uint64_t)SHM_PREVIEW_CAP) {
+        return -1;
+    }
+    const uint8_t *src = ((const uint8_t *)slot->view) + SHM_HEADER_BYTES + slot->pixel_capacity;
+    memcpy(dst, src, (size_t)len);
     return 0;
 }
 
@@ -553,6 +573,24 @@ typedef struct {
 } SdPreview;
 
 typedef struct {
+    int32_t count;
+    const void *const *frames;
+} SdFrames;
+
+typedef struct {
+    int32_t pass;
+    float seconds;
+    SdFrames denoised;
+    SdFrames noisy;
+} SdSampling;
+
+typedef struct {
+    bool high_noise;
+    float multiplier;
+    const char *path;
+} SdLora;
+
+typedef struct {
     bool console;
     SdPreview preview;
 } SdProgressOptions;
@@ -571,6 +609,10 @@ typedef struct {
     int32_t (*sd_opt_set_int)(void *, const char *, int64_t);
     int32_t (*sd_opt_set_float)(void *, const char *, double);
     int32_t (*sd_opt_set_floats)(void *, const char *, const float *, size_t);
+    int32_t (*sd_opt_set_loras)(void *, const char *, const SdLora *, size_t);
+    int32_t (*sd_opt_set_tensor)(void *, const char *, const void *);
+    void *(*sd_tensor_create)(int32_t, size_t, const int64_t *, const void *, size_t);
+    void (*sd_tensor_free)(void *);
     int32_t (*sd_ctx_create)(const void *, void **);
     int32_t (*sd_ctx_set_file_access_callback)(void *, sd_file_access_cb_fn, void *);
     int32_t (*sd_ctx_set_progress_callback)(void *, sd_progress_cb_fn, void *, const SdProgressOptions *);
@@ -595,7 +637,10 @@ typedef struct {
     HMODULE sd_dll;
     SdApi api;
     void *ctx;
+    SRWLOCK allow_lock;
     char allowed_paths[3][MAX_PATH];
+    char allowed_loras[MAX_REGISTERED_LORAS][MAX_PATH];
+    int32_t allowed_lora_count;
 } HuiyuSdCtx;
 
 static void normalize_allow_path(const char *src, char *dst, size_t cap) {
@@ -619,6 +664,40 @@ static void normalize_allow_path(const char *src, char *dst, size_t cap) {
     dst[i] = '\0';
 }
 
+static const char *path_basename_ptr(const char *norm_path) {
+    const char *slash = strrchr(norm_path, '\\');
+    return slash != NULL ? slash + 1 : norm_path;
+}
+
+static int register_lora_allowlist(HuiyuSdCtx *wrap, const char *raw_path) {
+    char norm[MAX_PATH];
+    normalize_allow_path(raw_path, norm, sizeof(norm));
+    if (norm[0] == '\0') {
+        return -1;
+    }
+    const char *base = path_basename_ptr(norm);
+    AcquireSRWLockExclusive(&wrap->allow_lock);
+    for (int i = 0; i < wrap->allowed_lora_count; ++i) {
+        if (strcmp(wrap->allowed_loras[i], norm) == 0) {
+            ReleaseSRWLockExclusive(&wrap->allow_lock);
+            return 0;
+        }
+        if (strcmp(path_basename_ptr(wrap->allowed_loras[i]), base) == 0) {
+            // Forbid rebinding an existing LoRA filename to a different directory (matches runtime-rs).
+            ReleaseSRWLockExclusive(&wrap->allow_lock);
+            return -2;
+        }
+    }
+    if (wrap->allowed_lora_count >= MAX_REGISTERED_LORAS) {
+        ReleaseSRWLockExclusive(&wrap->allow_lock);
+        return -3;
+    }
+    snprintf(wrap->allowed_loras[wrap->allowed_lora_count], MAX_PATH, "%s", norm);
+    wrap->allowed_lora_count += 1;
+    ReleaseSRWLockExclusive(&wrap->allow_lock);
+    return 0;
+}
+
 static bool c_allow_file_access(const char *path, int32_t action, void *user_data) {
     if (path == NULL || user_data == NULL || (action != 0 && action != 1)) {
         return false;
@@ -631,7 +710,16 @@ static bool c_allow_file_access(const char *path, int32_t action, void *user_dat
             return true;
         }
     }
-    return false;
+    AcquireSRWLockShared(&wrap->allow_lock);
+    bool allowed = false;
+    for (int i = 0; i < wrap->allowed_lora_count; ++i) {
+        if (strcmp(cand, wrap->allowed_loras[i]) == 0) {
+            allowed = true;
+            break;
+        }
+    }
+    ReleaseSRWLockShared(&wrap->allow_lock);
+    return allowed;
 }
 
 static HMODULE load_pinned_dll(const char *path) {
@@ -665,6 +753,10 @@ static int load_sd_api(HMODULE lib, SdApi *api, uint8_t *err_buf, int32_t err_ca
     LOAD_SYM(api->sd_opt_set_int, lib, "sd_opt_set_int");
     LOAD_SYM(api->sd_opt_set_float, lib, "sd_opt_set_float");
     LOAD_SYM(api->sd_opt_set_floats, lib, "sd_opt_set_floats");
+    LOAD_SYM(api->sd_opt_set_loras, lib, "sd_opt_set_loras");
+    LOAD_SYM(api->sd_opt_set_tensor, lib, "sd_opt_set_tensor");
+    LOAD_SYM(api->sd_tensor_create, lib, "sd_tensor_create");
+    LOAD_SYM(api->sd_tensor_free, lib, "sd_tensor_free");
     LOAD_SYM(api->sd_ctx_create, lib, "sd_ctx_create");
     LOAD_SYM(api->sd_ctx_set_file_access_callback, lib, "sd_ctx_set_file_access_callback");
     LOAD_SYM(api->sd_ctx_set_progress_callback, lib, "sd_ctx_set_progress_callback");
@@ -802,6 +894,7 @@ int32_t huiyu_sd_ctx_open(
     }
 
     wrap->ctx = ctx;
+    InitializeSRWLock(&wrap->allow_lock);
     normalize_allow_path(diffusion_path, wrap->allowed_paths[0], MAX_PATH);
     normalize_allow_path(llm_path, wrap->allowed_paths[1], MAX_PATH);
     normalize_allow_path(vae_path, wrap->allowed_paths[2], MAX_PATH);
@@ -854,7 +947,11 @@ static DWORD WINAPI cancel_watcher_proc(LPVOID arg) {
 }
 
 typedef struct {
+    HuiyuSdCtx *wrap;
+    HuiyuShmSlot *shm;
     uint64_t pipe_handle;
+    int32_t enable_preview;
+    uint64_t preview_seq;
     LARGE_INTEGER sampling_start_qpc;
     LARGE_INTEGER sampling_end_qpc;
     int32_t saw_sampling_start;
@@ -873,14 +970,45 @@ static void c_progress_callback(const SdProgress *p, void *user_data) {
             em->sampling_start_qpc = now;
             em->saw_sampling_start = 1;
         }
+
+        uint32_t pw = 0;
+        uint32_t ph = 0;
+        uint64_t pseq = 0;
+        if (em->enable_preview && em->wrap != NULL && em->shm != NULL && p->data != NULL && p->completed > 0) {
+            const SdSampling *samp = (const SdSampling *)p->data;
+            if (samp->denoised.count >= 1 && samp->denoised.frames != NULL) {
+                const void *t = samp->denoised.frames[0];
+                if (t != NULL &&
+                    em->wrap->api.sd_tensor_type(t) == 1 &&
+                    em->wrap->api.sd_tensor_rank(t) == 3 &&
+                    em->wrap->api.sd_tensor_dim(t, 0) == 3) {
+                    int64_t tw = em->wrap->api.sd_tensor_dim(t, 1);
+                    int64_t th = em->wrap->api.sd_tensor_dim(t, 2);
+                    uint64_t tb = (uint64_t)em->wrap->api.sd_tensor_byte_size(t);
+                    const void *td = em->wrap->api.sd_tensor_data(t);
+                    if (td != NULL && tw > 0 && th > 0 && tb == (uint64_t)tw * (uint64_t)th * 3ULL && tb <= (uint64_t)SHM_PREVIEW_CAP) {
+                        if (shm_write_preview(em->shm, (const uint8_t *)td, tb) == 0) {
+                            em->preview_seq += 1ULL;
+                            pw = (uint32_t)tw;
+                            ph = (uint32_t)th;
+                            pseq = em->preview_seq;
+                        }
+                    }
+                }
+            }
+        }
+
         if (em->pipe_handle != 0) {
-            char json[160];
+            char json[256];
             int n = snprintf(
                 json,
                 sizeof(json),
-                "{\"event\":\"progress\",\"step\":%lld,\"total\":%lld}",
+                "{\"event\":\"progress\",\"step\":%lld,\"total\":%lld,\"preview_w\":%u,\"preview_h\":%u,\"preview_seq\":%llu}",
                 (long long)p->completed,
-                (long long)p->total
+                (long long)p->total,
+                pw,
+                ph,
+                (unsigned long long)pseq
             );
             if (n > 0) {
                 huiyu_sd_pipe_send_frame(em->pipe_handle, (const uint8_t *)json, (uint32_t)n);
@@ -920,6 +1048,7 @@ int32_t huiyu_sd_generate_to_shm(
     int32_t steps,
     double cfg,
     double flow_shift,
+    double strength,
     int64_t seed,
     const char *prompt,
     const char *neg_prompt,
@@ -927,6 +1056,10 @@ int32_t huiyu_sd_generate_to_shm(
     const char *scheduler,
     const float *sigmas,
     int32_t sigmas_len,
+    int32_t has_init_image,
+    int32_t has_mask,
+    int32_t enable_preview,
+    const char *loras_spec,
     uint64_t *out_metrics_6,
     uint8_t *info_buf,
     int32_t info_cap,
@@ -971,13 +1104,105 @@ int32_t huiyu_sd_generate_to_shm(
     if (st == 0) st = wrap->api.sd_opt_set_float(opt, "sample.flow_shift", flow_shift);
     if (st == 0) st = wrap->api.sd_opt_set_float(opt, "sample.guidance.txt_cfg", cfg);
     if (st == 0) st = wrap->api.sd_opt_set_bool(opt, "vae_tiling.enabled", false);
-    if (st == 0 && sigmas != NULL && sigmas_len > 1) {
+
+    // Apply custom FlowMatch sigmas only for pure txt2img (matches runtime-rs payload.rs:406).
+    if (st == 0 && !has_init_image && sigmas != NULL && sigmas_len > 1) {
         st = wrap->api.sd_opt_set_floats(opt, "sample.sigmas", sigmas, (size_t)sigmas_len);
+    }
+
+    // Parse and whitelist LoRAs ("path1|0.8;path2|0.5")
+    char lora_paths_buf[MAX_REGISTERED_LORAS][MAX_PATH];
+    SdLora lora_items[MAX_REGISTERED_LORAS];
+    size_t lora_count = 0;
+    if (st == 0 && loras_spec != NULL && loras_spec[0] != '\0') {
+        const char *cursor = loras_spec;
+        while (*cursor != '\0') {
+            if (lora_count >= (size_t)MAX_REGISTERED_LORAS) {
+                copy_err("too many LoRAs (max 8)", info_buf, info_cap);
+                st = -20;
+                break;
+            }
+            const char *semi = strchr(cursor, ';');
+            size_t seg_len = semi != NULL ? (size_t)(semi - cursor) : strlen(cursor);
+            if (seg_len > 0) {
+                const char *bar = (const char *)memchr(cursor, '|', seg_len);
+                if (bar == NULL || bar == cursor) {
+                    copy_err("invalid lora spec entry", info_buf, info_cap);
+                    st = -21;
+                    break;
+                }
+                size_t plen = (size_t)(bar - cursor);
+                if (plen >= MAX_PATH) {
+                    copy_err("lora path too long", info_buf, info_cap);
+                    st = -22;
+                    break;
+                }
+                memcpy(lora_paths_buf[lora_count], cursor, plen);
+                lora_paths_buf[lora_count][plen] = '\0';
+                normalize_slashes(lora_paths_buf[lora_count]);
+                double mult = strtod(bar + 1, NULL);
+                if (register_lora_allowlist(wrap, lora_paths_buf[lora_count]) != 0) {
+                    copy_err("lora allowlist registration rejected", info_buf, info_cap);
+                    st = -23;
+                    break;
+                }
+                lora_items[lora_count].high_noise = false;
+                lora_items[lora_count].multiplier = (float)mult;
+                lora_items[lora_count].path = lora_paths_buf[lora_count];
+                lora_count += 1;
+            }
+            if (semi == NULL) {
+                break;
+            }
+            cursor = semi + 1;
+        }
+        if (st == 0 && lora_count > 0) {
+            st = wrap->api.sd_opt_set_loras(opt, "loras", lora_items, lora_count);
+        }
+    }
+
+    // Optional SHM img2img / inpaint input tensors
+    if (st == 0 && has_init_image != 0) {
+        uint64_t px_count = (uint64_t)width * (uint64_t)height;
+        uint64_t rgb_bytes = px_count * 3ULL;
+        uint64_t needed = has_mask != 0 ? (rgb_bytes + px_count) : rgb_bytes;
+        if (needed > shm->pixel_capacity) {
+            copy_err("img2img/mask input exceeds SHM capacity", info_buf, info_cap);
+            st = -24;
+        } else {
+            st = wrap->api.sd_opt_set_float(opt, "strength", strength);
+            if (st == 0) {
+                int64_t shape_rgb[3] = { 3, (int64_t)width, (int64_t)height };
+                const uint8_t *init_ptr = ((const uint8_t *)shm->view) + SHM_HEADER_BYTES;
+                void *t_init = wrap->api.sd_tensor_create(1, 3, shape_rgb, init_ptr, (size_t)rgb_bytes);
+                if (t_init == NULL) {
+                    copy_err("sd_tensor_create(init_image) failed", info_buf, info_cap);
+                    st = -25;
+                } else {
+                    st = wrap->api.sd_opt_set_tensor(opt, "init_image", t_init);
+                    wrap->api.sd_tensor_free(t_init);
+                }
+            }
+            if (st == 0 && has_mask != 0) {
+                int64_t shape_mask[3] = { 1, (int64_t)width, (int64_t)height };
+                const uint8_t *mask_ptr = ((const uint8_t *)shm->view) + SHM_HEADER_BYTES + rgb_bytes;
+                void *t_mask = wrap->api.sd_tensor_create(1, 3, shape_mask, mask_ptr, (size_t)px_count);
+                if (t_mask == NULL) {
+                    copy_err("sd_tensor_create(mask_image) failed", info_buf, info_cap);
+                    st = -26;
+                } else {
+                    st = wrap->api.sd_opt_set_tensor(opt, "mask_image", t_mask);
+                    wrap->api.sd_tensor_free(t_mask);
+                }
+            }
+        }
     }
 
     if (st != 0) {
         const char *msg = wrap->api.sd_get_last_error();
-        copy_err(msg != NULL ? msg : "sd_img_gen_opt_set failed", info_buf, info_cap);
+        if (info_buf != NULL && info_cap > 0 && info_buf[0] == '\0') {
+            copy_err(msg != NULL ? msg : "sd_img_gen_opt_set failed", info_buf, info_cap);
+        }
         wrap->api.sd_opt_free(opt);
         out_metrics_6[0] = (uint64_t)(st > 0 ? st : 1);
         return st;
@@ -992,14 +1217,17 @@ int32_t huiyu_sd_generate_to_shm(
 
     ProgressEmitter emitter;
     memset(&emitter, 0, sizeof(emitter));
+    emitter.wrap = wrap;
+    emitter.shm = shm;
     emitter.pipe_handle = pipe_handle;
+    emitter.enable_preview = enable_preview;
 
     SdProgressOptions prog_opts;
     memset(&prog_opts, 0, sizeof(prog_opts));
     prog_opts.console = false;
-    prog_opts.preview.mode = NULL;
-    prog_opts.preview.interval = 0;
-    prog_opts.preview.denoised = false;
+    prog_opts.preview.mode = enable_preview ? "proj" : NULL;
+    prog_opts.preview.interval = enable_preview ? 2 : 0;
+    prog_opts.preview.denoised = enable_preview ? true : false;
     prog_opts.preview.noisy = false;
 
     wrap->api.sd_ctx_set_progress_callback(wrap->ctx, c_progress_callback, &emitter, &prog_opts);
@@ -1154,6 +1382,9 @@ typedef struct {
     uint64_t vae_decode_ms;
     uint64_t cancel_ack_us;
     uint64_t load_ms;
+    uint32_t preview_width;
+    uint32_t preview_height;
+    uint64_t preview_seq;
     char msg_buf[512];
 
     // Pending/active request parameters
@@ -1162,11 +1393,20 @@ typedef struct {
     int32_t req_steps;
     double req_cfg;
     double req_flow_shift;
+    double req_strength;
     int64_t req_seed;
+    int32_t req_has_init;
+    int32_t req_has_mask;
+    int32_t req_enable_preview;
     char req_prompt[2048];
     char req_neg_prompt[1024];
     char req_sampler[64];
     char req_scheduler[64];
+    char req_loras_spec[2048];
+    uint8_t *req_init_buf;
+    uint64_t req_init_len;
+    uint8_t *req_mask_buf;
+    uint64_t req_mask_len;
 } HuiyuSdAsyncSession;
 
 static size_t json_escape_into(const char *src, char *dst, size_t cap) {
@@ -1393,15 +1633,21 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
         int32_t steps = s->req_steps;
         double cfg = s->req_cfg;
         double flow_shift = s->req_flow_shift;
+        double strength = s->req_strength;
         int64_t seed = s->req_seed;
+        int32_t has_init = s->req_has_init;
+        int32_t has_mask = s->req_has_mask;
+        int32_t enable_preview = s->req_enable_preview;
         char prompt[2048];
         char neg_prompt[1024];
         char sampler[64];
         char scheduler[64];
+        char loras_spec[2048];
         snprintf(prompt, sizeof(prompt), "%s", s->req_prompt);
         snprintf(neg_prompt, sizeof(neg_prompt), "%s", s->req_neg_prompt);
         snprintf(sampler, sizeof(sampler), "%s", s->req_sampler);
         snprintf(scheduler, sizeof(scheduler), "%s", s->req_scheduler);
+        snprintf(loras_spec, sizeof(loras_spec), "%s", s->req_loras_spec);
         int32_t was_cancelled_early = (s->cancel_requested != 0);
         s->job_state = s->worker_ready ? ASYNC_RUNNING : ASYNC_LOADING;
         LeaveCriticalSection(&s->lock);
@@ -1429,9 +1675,22 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
         uint64_t shm = s->shm_handle;
         uint64_t pipe = s->pipe_handle;
         int32_t cancelled_after_load = (s->cancel_requested != 0);
+        int32_t shm_write_err = 0;
         if (!cancelled_after_load) {
             huiyu_sd_shm_reset_cancel(shm);
-            s->job_state = ASYNC_RUNNING;
+            if (has_init && s->req_init_buf != NULL && s->req_init_len > 0) {
+                if (huiyu_sd_shm_write_pixels(shm, 0, s->req_init_buf, s->req_init_len) != 0) {
+                    shm_write_err = 1;
+                }
+                if (!shm_write_err && has_mask && s->req_mask_buf != NULL && s->req_mask_len > 0) {
+                    if (huiyu_sd_shm_write_pixels(shm, s->req_init_len, s->req_mask_buf, s->req_mask_len) != 0) {
+                        shm_write_err = 1;
+                    }
+                }
+            }
+            if (!shm_write_err) {
+                s->job_state = ASYNC_RUNNING;
+            }
         }
         LeaveCriticalSection(&s->lock);
 
@@ -1443,22 +1702,33 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
             LeaveCriticalSection(&s->lock);
             continue;
         }
+        if (shm_write_err) {
+            EnterCriticalSection(&s->lock);
+            snprintf(s->msg_buf, sizeof(s->msg_buf), "failed to stage img2img/mask pixels into SHM");
+            s->job_state = ASYNC_FAILED;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
 
         char esc_prompt[4096];
         char esc_neg[2048];
         char esc_samp[128];
         char esc_sched[128];
+        char esc_loras[4096];
         json_escape_into(prompt, esc_prompt, sizeof(esc_prompt));
         json_escape_into(neg_prompt, esc_neg, sizeof(esc_neg));
         json_escape_into(sampler, esc_samp, sizeof(esc_samp));
         json_escape_into(scheduler, esc_sched, sizeof(esc_sched));
+        json_escape_into(loras_spec, esc_loras, sizeof(esc_loras));
 
-        char cmd_json[8192];
+        char cmd_json[12288];
         int cn = snprintf(
             cmd_json,
             sizeof(cmd_json),
-            "{\"kind\":\"generate\",\"width\":%d,\"height\":%d,\"steps\":%d,\"cfg\":%.4f,\"flow_shift\":%.4f,\"seed\":%lld,\"prompt\":\"%s\",\"neg_prompt\":\"%s\",\"sampler\":\"%s\",\"scheduler\":\"%s\"}",
-            width, height, steps, cfg, flow_shift, (long long)seed, esc_prompt, esc_neg, esc_samp, esc_sched
+            "{\"kind\":\"generate\",\"width\":%d,\"height\":%d,\"steps\":%d,\"cfg\":%.4f,\"flow_shift\":%.4f,\"strength\":%.4f,\"seed\":%lld,\"prompt\":\"%s\",\"neg_prompt\":\"%s\",\"sampler\":\"%s\",\"scheduler\":\"%s\",\"has_init_image\":%s,\"has_mask\":%s,\"enable_preview\":%s,\"loras_spec\":\"%s\"}",
+            width, height, steps, cfg, flow_shift, strength, (long long)seed, esc_prompt, esc_neg, esc_samp, esc_sched,
+            has_init ? "true" : "false", has_mask ? "true" : "false", enable_preview ? "true" : "false", esc_loras
         );
         if (cn <= 0 || huiyu_sd_pipe_send_frame(pipe, (const uint8_t *)cmd_json, (uint32_t)cn) != 0) {
             async_teardown_worker(s);
@@ -1488,10 +1758,20 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
             if (strcmp(ev, "progress") == 0) {
                 uint64_t step = json_find_u64(frame_buf, "\"step\":");
                 uint64_t tot = json_find_u64(frame_buf, "\"total\":");
-                InterlockedExchange(&s->current_step, (LONG)step);
+                uint32_t pw = (uint32_t)json_find_u64(frame_buf, "\"preview_w\":");
+                uint32_t ph = (uint32_t)json_find_u64(frame_buf, "\"preview_h\":");
+                uint64_t pseq = json_find_u64(frame_buf, "\"preview_seq\":");
+                EnterCriticalSection(&s->lock);
+                s->current_step = (LONG)step;
                 if (tot > 0) {
-                    InterlockedExchange(&s->total_steps, (LONG)tot);
+                    s->total_steps = (LONG)tot;
                 }
+                if (pseq > 0 && pw > 0 && ph > 0) {
+                    s->preview_width = pw;
+                    s->preview_height = ph;
+                    s->preview_seq = pseq;
+                }
+                LeaveCriticalSection(&s->lock);
             } else if (strcmp(ev, "decoding") == 0) {
                 InterlockedExchange(&s->job_state, ASYNC_DECODING);
             } else if (strcmp(ev, "complete") == 0) {
@@ -1585,11 +1865,18 @@ int32_t huiyu_sd_async_submit(
     int32_t steps,
     double cfg,
     double flow_shift,
+    double strength,
     int64_t seed,
     const char *prompt,
     const char *neg_prompt,
     const char *sampler,
     const char *scheduler,
+    const char *loras_spec,
+    int32_t enable_preview,
+    const uint8_t *init_rgb,
+    uint64_t init_rgb_len,
+    const uint8_t *mask_gray,
+    uint64_t mask_gray_len,
     uint64_t *out_seq
 ) {
     if (handle == 0 || out_seq == NULL) {
@@ -1603,11 +1890,54 @@ int32_t huiyu_sd_async_submit(
         LeaveCriticalSection(&s->lock);
         return -10;
     }
-    uint64_t pixel_bytes = (uint64_t)width * (uint64_t)height * 3ULL;
-    if (width < 64 || height < 64 || pixel_bytes > s->shm_bytes) {
+    uint64_t px_count = (uint64_t)width * (uint64_t)height;
+    uint64_t pixel_bytes = px_count * 3ULL;
+    uint64_t needed = (mask_gray_len > 0) ? (pixel_bytes + px_count) : pixel_bytes;
+    if (width < 64 || height < 64 || needed > s->shm_bytes) {
         LeaveCriticalSection(&s->lock);
         return -11;
     }
+    if (init_rgb_len > 0 && (init_rgb == NULL || init_rgb_len != pixel_bytes)) {
+        LeaveCriticalSection(&s->lock);
+        return -12;
+    }
+    if (mask_gray_len > 0 && (mask_gray == NULL || init_rgb_len == 0 || mask_gray_len != px_count)) {
+        LeaveCriticalSection(&s->lock);
+        return -13;
+    }
+
+    if (s->req_init_buf != NULL) {
+        free(s->req_init_buf);
+        s->req_init_buf = NULL;
+        s->req_init_len = 0;
+    }
+    if (s->req_mask_buf != NULL) {
+        free(s->req_mask_buf);
+        s->req_mask_buf = NULL;
+        s->req_mask_len = 0;
+    }
+    if (init_rgb_len > 0) {
+        s->req_init_buf = (uint8_t *)malloc((size_t)init_rgb_len);
+        if (s->req_init_buf == NULL) {
+            LeaveCriticalSection(&s->lock);
+            return -14;
+        }
+        memcpy(s->req_init_buf, init_rgb, (size_t)init_rgb_len);
+        s->req_init_len = init_rgb_len;
+    }
+    if (mask_gray_len > 0) {
+        s->req_mask_buf = (uint8_t *)malloc((size_t)mask_gray_len);
+        if (s->req_mask_buf == NULL) {
+            free(s->req_init_buf);
+            s->req_init_buf = NULL;
+            s->req_init_len = 0;
+            LeaveCriticalSection(&s->lock);
+            return -14;
+        }
+        memcpy(s->req_mask_buf, mask_gray, (size_t)mask_gray_len);
+        s->req_mask_len = mask_gray_len;
+    }
+
     LONG64 seq = s->active_seq + 1;
     s->active_seq = seq;
     s->job_state = ASYNC_QUEUED;
@@ -1619,17 +1949,25 @@ int32_t huiyu_sd_async_submit(
     s->sampling_ms = 0;
     s->vae_decode_ms = 0;
     s->cancel_ack_us = 0;
+    s->preview_width = 0;
+    s->preview_height = 0;
+    s->preview_seq = 0;
     s->msg_buf[0] = '\0';
     s->req_width = width;
     s->req_height = height;
     s->req_steps = steps;
     s->req_cfg = cfg;
     s->req_flow_shift = flow_shift;
+    s->req_strength = strength;
     s->req_seed = seed;
+    s->req_has_init = init_rgb_len > 0 ? 1 : 0;
+    s->req_has_mask = mask_gray_len > 0 ? 1 : 0;
+    s->req_enable_preview = enable_preview != 0 ? 1 : 0;
     snprintf(s->req_prompt, sizeof(s->req_prompt), "%s", prompt != NULL ? prompt : "");
     snprintf(s->req_neg_prompt, sizeof(s->req_neg_prompt), "%s", neg_prompt != NULL ? neg_prompt : "");
     snprintf(s->req_sampler, sizeof(s->req_sampler), "%s", sampler != NULL ? sampler : "euler");
     snprintf(s->req_scheduler, sizeof(s->req_scheduler), "%s", scheduler != NULL ? scheduler : "normal");
+    snprintf(s->req_loras_spec, sizeof(s->req_loras_spec), "%s", loras_spec != NULL ? loras_spec : "");
     ResetEvent(s->job_done_event);
     SetEvent(s->wake_event);
     LeaveCriticalSection(&s->lock);
@@ -1661,29 +1999,22 @@ int32_t huiyu_sd_async_cancel(uint64_t handle, uint64_t expected_seq) {
     return 0;
 }
 
-// Writes out10:
-//  [0] state (0=Idle,1=Queued,2=Loading,3=Running,4=Decoding,5=Completed,6=Cancelled,7=Failed)
-//  [1] current_step
-//  [2] total_steps
-//  [3] out_width
-//  [4] out_height
-//  [5] sampling_ms
-//  [6] vae_decode_ms
-//  [7] cancel_ack_us
-//  [8] load_ms
-//  [9] cancel_requested
+// Writes out13:
+//  [0] state, [1] current_step, [2] total_steps, [3] out_width, [4] out_height,
+//  [5] sampling_ms, [6] vae_decode_ms, [7] cancel_ack_us, [8] load_ms, [9] cancel_requested,
+//  [10] preview_width, [11] preview_height, [12] preview_seq
 int32_t huiyu_sd_async_poll(
     uint64_t handle,
     uint64_t expected_seq,
-    uint64_t *out10,
+    uint64_t *out13,
     uint8_t *msg_buf,
     int32_t msg_cap,
     int32_t *out_msg_len
 ) {
-    if (handle == 0 || out10 == NULL || out_msg_len == NULL) {
+    if (handle == 0 || out13 == NULL || out_msg_len == NULL) {
         return -1;
     }
-    memset(out10, 0, sizeof(uint64_t) * 10);
+    memset(out13, 0, sizeof(uint64_t) * 13);
     *out_msg_len = 0;
     HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
     EnterCriticalSection(&s->lock);
@@ -1691,16 +2022,19 @@ int32_t huiyu_sd_async_poll(
         LeaveCriticalSection(&s->lock);
         return -2;
     }
-    out10[0] = (uint64_t)s->job_state;
-    out10[1] = (uint64_t)(s->current_step > 0 ? s->current_step : 0);
-    out10[2] = (uint64_t)(s->total_steps > 0 ? s->total_steps : 0);
-    out10[3] = (uint64_t)s->out_width;
-    out10[4] = (uint64_t)s->out_height;
-    out10[5] = s->sampling_ms;
-    out10[6] = s->vae_decode_ms;
-    out10[7] = s->cancel_ack_us;
-    out10[8] = s->load_ms;
-    out10[9] = (uint64_t)(s->cancel_requested != 0 ? 1 : 0);
+    out13[0] = (uint64_t)s->job_state;
+    out13[1] = (uint64_t)(s->current_step > 0 ? s->current_step : 0);
+    out13[2] = (uint64_t)(s->total_steps > 0 ? s->total_steps : 0);
+    out13[3] = (uint64_t)s->out_width;
+    out13[4] = (uint64_t)s->out_height;
+    out13[5] = s->sampling_ms;
+    out13[6] = s->vae_decode_ms;
+    out13[7] = s->cancel_ack_us;
+    out13[8] = s->load_ms;
+    out13[9] = (uint64_t)(s->cancel_requested != 0 ? 1 : 0);
+    out13[10] = (uint64_t)s->preview_width;
+    out13[11] = (uint64_t)s->preview_height;
+    out13[12] = s->preview_seq;
     if (s->msg_buf[0] != '\0' && msg_buf != NULL && msg_cap > 0) {
         size_t n = strlen(s->msg_buf);
         if (n > (size_t)msg_cap) {
@@ -1711,6 +2045,22 @@ int32_t huiyu_sd_async_poll(
     }
     LeaveCriticalSection(&s->lock);
     return 0;
+}
+
+int32_t huiyu_sd_async_read_preview(uint64_t handle, uint64_t expected_seq, uint8_t *dst, uint64_t len) {
+    if (handle == 0 || dst == NULL || len == 0) {
+        return -1;
+    }
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    EnterCriticalSection(&s->lock);
+    if ((uint64_t)s->active_seq != expected_seq || s->shm_handle == 0) {
+        LeaveCriticalSection(&s->lock);
+        return -2;
+    }
+    HuiyuShmSlot *slot = (HuiyuShmSlot *)(uintptr_t)s->shm_handle;
+    int32_t rc = shm_read_preview(slot, dst, len);
+    LeaveCriticalSection(&s->lock);
+    return rc;
 }
 
 int32_t huiyu_sd_async_read_pixels(uint64_t handle, uint64_t expected_seq, uint8_t *dst, uint64_t len) {
@@ -1768,6 +2118,12 @@ int32_t huiyu_sd_async_close(uint64_t handle) {
     if (s->job_done_event != NULL) {
         CloseHandle(s->job_done_event);
     }
+    if (s->req_init_buf != NULL) {
+        free(s->req_init_buf);
+    }
+    if (s->req_mask_buf != NULL) {
+        free(s->req_mask_buf);
+    }
     DeleteCriticalSection(&s->lock);
     free(s);
     return 0;
@@ -1793,12 +2149,13 @@ int32_t huiyu_sd_spawn_self_worker(const char *a, const char *b, uint64_t *c, ui
 int32_t huiyu_sd_child_close(uint64_t a, uint32_t b) { (void)a;(void)b; return 0; }
 int32_t huiyu_sd_ctx_open(const char *a, const char *b, const char *c, const char *d, const char *e, int32_t f, int32_t g, uint64_t *h, uint8_t *i, int32_t j) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)i;(void)j; if(h)*h=0; return -1; }
 int32_t huiyu_sd_ctx_close(uint64_t a) { (void)a; return 0; }
-int32_t huiyu_sd_generate_to_shm(uint64_t a, uint64_t b, uint64_t c, int32_t d, int32_t e, int32_t f, double g, double h, int64_t i, const char *j, const char *k, const char *l, const char *m, const float *n, int32_t o, uint64_t *p, uint8_t *q, int32_t r, int32_t *s) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)k;(void)l;(void)m;(void)n;(void)o;(void)q;(void)r; if(p)memset(p,0,48); if(s)*s=0; return -1; }
+int32_t huiyu_sd_generate_to_shm(uint64_t a, uint64_t b, uint64_t c, int32_t d, int32_t e, int32_t f, double g, double h, double h2, int64_t i, const char *j, const char *k, const char *l, const char *m, const float *n, int32_t o, int32_t o1, int32_t o2, int32_t o3, const char *o4, uint64_t *p, uint8_t *q, int32_t r, int32_t *s) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)h2;(void)i;(void)j;(void)k;(void)l;(void)m;(void)n;(void)o;(void)o1;(void)o2;(void)o3;(void)o4;(void)q;(void)r; if(p)memset(p,0,48); if(s)*s=0; return -1; }
 int32_t huiyu_sd_async_create(const char *a, const char *b, const char *c, const char *d, uint64_t e, uint64_t *f) { (void)a;(void)b;(void)c;(void)d;(void)e; if(f)*f=0; return -1; }
-int32_t huiyu_sd_async_submit(uint64_t a, int32_t b, int32_t c, int32_t d, double e, double f, int64_t g, const char *h, const char *i, const char *j, const char *k, uint64_t *l) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)k; if(l)*l=0; return -1; }
+int32_t huiyu_sd_async_submit(uint64_t a, int32_t b, int32_t c, int32_t d, double e, double f, double f2, int64_t g, const char *h, const char *i, const char *j, const char *k, const char *k2, int32_t k3, const uint8_t *k4, uint64_t k5, const uint8_t *k6, uint64_t k7, uint64_t *l) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)f2;(void)g;(void)h;(void)i;(void)j;(void)k;(void)k2;(void)k3;(void)k4;(void)k5;(void)k6;(void)k7; if(l)*l=0; return -1; }
 int32_t huiyu_sd_async_cancel(uint64_t a, uint64_t b) { (void)a;(void)b; return -1; }
-int32_t huiyu_sd_async_poll(uint64_t a, uint64_t b, uint64_t *c, uint8_t *d, int32_t e, int32_t *f) { (void)a;(void)b;(void)d;(void)e; if(c)memset(c,0,80); if(f)*f=0; return -1; }
+int32_t huiyu_sd_async_poll(uint64_t a, uint64_t b, uint64_t *c, uint8_t *d, int32_t e, int32_t *f) { (void)a;(void)b;(void)d;(void)e; if(c)memset(c,0,104); if(f)*f=0; return -1; }
 int32_t huiyu_sd_async_read_pixels(uint64_t a, uint64_t b, uint8_t *c, uint64_t d) { (void)a;(void)b;(void)c;(void)d; return -1; }
+int32_t huiyu_sd_async_read_preview(uint64_t a, uint64_t b, uint8_t *c, uint64_t d) { (void)a;(void)b;(void)c;(void)d; return -1; }
 int32_t huiyu_sd_async_wait_done(uint64_t a, uint32_t b) { (void)a;(void)b; return -1; }
 int32_t huiyu_sd_async_close(uint64_t a) { (void)a; return 0; }
 

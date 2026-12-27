@@ -61,6 +61,7 @@ test "vram-scheduler telemetry and GPU job atomic cancel SSE lifecycle release l
 test "SdRenderService rejects invalid dimensions and steps with zero lease leak" {
     provide {
         std.sys.Clock.Live,
+        std.sys.SystemFs,
         huiyu_gpu_ffi.GpuNative,
         huiyu_gpu_ffi.GpuRuntime.Native,
         huiyu_sd_cpp_ffi.SdCppNative,
@@ -93,8 +94,29 @@ test "SdRenderService rejects invalid dimensions and steps with zero lease leak"
         }
         assert bad_steps
 
+        let bad_lora = try {
+            let _ = SdRenderService.submit(SdGenerateRequest {
+                loras: [huiyu_sd_cpp_ffi.LoraSpec { path: "E:\\loras\\..\\evil.safetensors", multiplier: 0.8f64 }],
+            })?
+            false
+        } catch {
+            huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
+        }
+        assert bad_lora
+
+        let bad_inpaint = try {
+            let _ = SdRenderService.submit(SdGenerateRequest {
+                inpaint_box: .Some(InpaintBox { x: 10u32, y: 10u32, w: 64u32, h: 64u32 }),
+            })?
+            false
+        } catch {
+            huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
+        }
+        assert bad_inpaint
+
         assert SdRenderService.get_status("missing") is .None
         assert SdRenderService.get_image("missing") is .None
+        assert SdRenderService.get_preview("missing") is .None
         assert !SdRenderService.cancel("missing")
 
         let after = huiyu_gpu_ffi.GpuRuntime.lease_stats()

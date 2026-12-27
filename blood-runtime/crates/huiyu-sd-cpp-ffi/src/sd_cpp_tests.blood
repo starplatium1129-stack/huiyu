@@ -38,6 +38,38 @@ test "pure Blood RGB8 PNG encoder produces valid PNG with exact zlib round-trip"
     assert inflated[0] == 1u8 && inflated[13] == 1u8 && inflated[26] == 1u8
     // First pixel of row 0 has left=0 so Sub filter byte equals original RGB
     assert inflated[1] == rgb[0] && inflated[2] == rgb[1] && inflated[3] == rgb[2]
+
+    // Full pure Blood PNG decode round-trip must recover exact RGB8 bytes
+    let decoded = decode_rgb8_png(png.view_of())?
+    assert decoded.width == w && decoded.height == h
+    assert decoded.rgb == rgb
+}
+
+test "LoRA validator accepts valid safetensors paths and rejects traversal, non-safetensors, and overflow" {
+    let valid: Vec<LoraSpec> = [
+        LoraSpec { path: "E:\\loras\\ayachi_nene_v21_anima.safetensors", multiplier: 0.8f64 },
+        LoraSpec { path: "E:/loras/arcane-anima_v2.safetensors", multiplier: 0.5f64 },
+    ]
+    let wire = encode_loras_wire(valid.view_of())?
+    assert wire.contains("ayachi_nene_v21_anima.safetensors|0.8")
+    assert wire.contains("arcane-anima_v2.safetensors|0.5")
+
+    let bad_cases: Vec<LoraSpec> = [
+        LoraSpec { path: "relative.safetensors", multiplier: 0.8f64 },
+        LoraSpec { path: "E:\\loras\\..\\evil.safetensors", multiplier: 0.8f64 },
+        LoraSpec { path: "E:\\loras\\evil.dll", multiplier: 0.8f64 },
+        LoraSpec { path: "E:\\loras\\bad name.safetensors", multiplier: 0.8f64 },
+        LoraSpec { path: "E:\\loras\\ok.safetensors", multiplier: 9.0f64 },
+    ]
+    for i in 0u64..bad_cases.len() {
+        let rejected = try {
+            validate_lora_spec(bad_cases[i])?
+            false
+        } catch {
+            SdError { code, .. } => code == 400i32
+        }
+        assert rejected
+    }
 }
 
 test "anima_text_sigmas matches FlowMatch shifted grid endpoints and monotonicity" {
