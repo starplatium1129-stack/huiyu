@@ -52,32 +52,62 @@ mod mp4_probe {
         Some(u32::from_be_bytes(b.get(..4)?.try_into().ok()?))
     }
 
-    fn iter_boxes(mut buf: &[u8]) -> Option<Vec<([u8; 4], &[u8])>> {
-        let mut out = Vec::new();
-        while !buf.is_empty() {
-            if buf.len() < 8 {
+    /// Zero-allocation ISOBMFF box cursor for in-memory MP4 probing.
+    /// Replaces per-level `Vec` allocations with a stack cursor over `&[u8]`.
+    struct BoxCursor<'a> {
+        rest: &'a [u8],
+    }
+
+    impl<'a> BoxCursor<'a> {
+        #[inline]
+        fn new(buf: &'a [u8]) -> Self {
+            Self { rest: buf }
+        }
+
+        #[inline]
+        fn next_box(&mut self) -> Option<std::result::Result<([u8; 4], &'a [u8]), ()>> {
+            if self.rest.is_empty() {
                 return None;
             }
-            let size32 = u32_be(&buf[0..4])?;
-            let kind: [u8; 4] = buf[4..8].try_into().ok()?;
+            if self.rest.len() < 8 {
+                return Some(Err(()));
+            }
+            let size32 = u32::from_be_bytes([self.rest[0], self.rest[1], self.rest[2], self.rest[3]]);
+            let kind = [self.rest[4], self.rest[5], self.rest[6], self.rest[7]];
             let (header, total) = if size32 == 1 {
-                if buf.len() < 16 {
-                    return None;
+                if self.rest.len() < 16 {
+                    return Some(Err(()));
                 }
-                let size64 = u64::from_be_bytes(buf[8..16].try_into().ok()?);
-                (16usize, usize::try_from(size64).ok()?)
+                let size64 = u64::from_be_bytes([
+                    self.rest[8], self.rest[9], self.rest[10], self.rest[11],
+                    self.rest[12], self.rest[13], self.rest[14], self.rest[15],
+                ]);
+                let Ok(total) = usize::try_from(size64) else {
+                    return Some(Err(()));
+                };
+                (16usize, total)
             } else if size32 == 0 {
-                (8usize, buf.len())
+                (8usize, self.rest.len())
             } else {
                 (8usize, size32 as usize)
             };
-            if total < header || total > buf.len() {
-                return None;
+            if total < header || total > self.rest.len() {
+                return Some(Err(()));
             }
-            out.push((kind, &buf[header..total]));
-            buf = &buf[total..];
+            let payload = &self.rest[header..total];
+            self.rest = &self.rest[total..];
+            Some(Ok((kind, payload)))
         }
-        Some(out)
+
+        #[inline]
+        fn validate_remaining(mut self) -> bool {
+            while let Some(res) = self.next_box() {
+                if res.is_err() {
+                    return false;
+                }
+            }
+            true
+        }
     }
 
     fn parse_tkhd_identity(data: &[u8]) -> bool {
@@ -131,24 +161,28 @@ mod mp4_probe {
         if data.len() < 8 || u32_be(&data[4..8])? != 1 {
             return None;
         }
-        let entries = iter_boxes(&data[8..])?;
-        let &(kind, entry) = entries.first()?;
+        let mut entries = BoxCursor::new(&data[8..]);
+        let (kind, entry) = entries.next_box()?.ok()?;
+        if !entries.validate_remaining() {
+            return None;
+        }
         if &kind != b"avc1" || entry.len() < 78 {
             return None;
         }
         let width = u32::from(u16_be(&entry[24..26])?);
         let height = u32::from(u16_be(&entry[26..28])?);
-        let sub_boxes = iter_boxes(&entry[78..])?;
+        let mut sub_boxes = BoxCursor::new(&entry[78..]);
         let mut avcc = None;
         let mut colr = None;
-        for (sub_kind, sub_data) in sub_boxes {
+        while let Some(sub) = sub_boxes.next_box() {
+            let (sub_kind, sub_data) = sub.ok()?;
             match &sub_kind {
                 b"avcC" => {
                     // Profiles 66/77/88/100 are strictly 8-bit 4:2:0 (yuv420p).
                     if sub_data.len() < 7 || !matches!(sub_data[1], 66 | 77 | 88 | 100) {
                         return None;
                     }
-                    avcc = Some(sub_data.to_vec());
+                    avcc = Some(sub_data);
                 }
                 b"pasp" => {
                     if sub_data.len() < 8 {
@@ -161,7 +195,7 @@ mod mp4_probe {
                     }
                 }
                 b"colr" => {
-                    colr = Some(sub_data.to_vec());
+                    colr = Some(sub_data);
                 }
                 _ => {}
             }
@@ -171,8 +205,8 @@ mod mp4_probe {
             height,
             timescale,
             stts_delta,
-            avcc: avcc?,
-            colr,
+            avcc: avcc?.to_vec(),
+            colr: colr.map(|c| c.to_vec()),
         })
     }
 
@@ -180,8 +214,11 @@ mod mp4_probe {
         if data.len() < 8 || u32_be(&data[4..8])? != 1 {
             return None;
         }
-        let entries = iter_boxes(&data[8..])?;
-        let &(kind, entry) = entries.first()?;
+        let mut entries = BoxCursor::new(&data[8..]);
+        let (kind, entry) = entries.next_box()?.ok()?;
+        if !entries.validate_remaining() {
+            return None;
+        }
         if &kind != b"mp4a" || entry.len() < 28 {
             return None;
         }
@@ -190,15 +227,108 @@ mod mp4_probe {
         if channels == 0 || sample_rate == 0 {
             return None;
         }
-        let sub_boxes = iter_boxes(&entry[28..])?;
-        let esds = sub_boxes
-            .into_iter()
-            .find_map(|(k, d)| (&k == b"esds" && !d.is_empty()).then(|| d.to_vec()))?;
+        let mut sub_boxes = BoxCursor::new(&entry[28..]);
+        let mut esds = None;
+        while let Some(sub) = sub_boxes.next_box() {
+            let (k, d) = sub.ok()?;
+            if esds.is_none() && &k == b"esds" && !d.is_empty() {
+                esds = Some(d);
+            }
+        }
         Some(AudioSig {
             timescale,
             channels,
             sample_rate,
-            esds,
+            esds: esds?.to_vec(),
+        })
+    }
+
+    fn probe_moov(moov: &[u8]) -> Option<Mp4Sig> {
+        let mut moov_boxes = BoxCursor::new(moov);
+        let mut video = None;
+        let mut audio = None;
+        let mut track_count = 0usize;
+        while let Some(mb) = moov_boxes.next_box() {
+            let (kind, data) = mb.ok()?;
+            if &kind == b"mvex" {
+                return None;
+            }
+            if &kind != b"trak" {
+                continue;
+            }
+            track_count += 1;
+            if track_count > 2 {
+                return None;
+            }
+            let mut trak_boxes = BoxCursor::new(data);
+            let mut tkhd_ok = false;
+            let mut mdia_data = None;
+            while let Some(tb) = trak_boxes.next_box() {
+                let (tk, td) = tb.ok()?;
+                match &tk {
+                    b"edts" => return None,
+                    b"tkhd" => tkhd_ok = parse_tkhd_identity(td),
+                    b"mdia" => mdia_data = Some(td),
+                    _ => {}
+                }
+            }
+            if !tkhd_ok {
+                return None;
+            }
+            let mut mdia_boxes = BoxCursor::new(mdia_data?);
+            let mut timescale = None;
+            let mut handler = None;
+            let mut minf_data = None;
+            while let Some(mdb) = mdia_boxes.next_box() {
+                let (mk, md) = mdb.ok()?;
+                match &mk {
+                    b"mdhd" => timescale = parse_mdhd_timescale(md),
+                    b"hdlr" => handler = parse_hdlr_type(md),
+                    b"minf" => minf_data = Some(md),
+                    _ => {}
+                }
+            }
+            let timescale = timescale?;
+            let handler = handler?;
+            let mut minf_boxes = BoxCursor::new(minf_data?);
+            let mut stbl_data = None;
+            while let Some(mfb) = minf_boxes.next_box() {
+                let (k, d) = mfb.ok()?;
+                if stbl_data.is_none() && &k == b"stbl" {
+                    stbl_data = Some(d);
+                }
+            }
+            let mut stbl_boxes = BoxCursor::new(stbl_data?);
+            let mut stsd = None;
+            let mut stts = None;
+            while let Some(stb) = stbl_boxes.next_box() {
+                let (sk, sd) = stb.ok()?;
+                match &sk {
+                    b"stsd" => stsd = Some(sd),
+                    b"stts" => stts = Some(sd),
+                    _ => {}
+                }
+            }
+            match &handler {
+                b"vide" => {
+                    if video.is_some() || track_count != 1 {
+                        return None;
+                    }
+                    let delta = parse_stts_constant(stts?)?;
+                    video = Some(parse_video_stsd(stsd?, timescale, delta)?);
+                }
+                b"soun" => {
+                    if audio.is_some() || track_count != 2 {
+                        return None;
+                    }
+                    audio = Some(parse_audio_stsd(stsd?, timescale)?);
+                }
+                _ => return None,
+            }
+        }
+        Some(Mp4Sig {
+            video: video?,
+            audio,
         })
     }
 
@@ -258,84 +388,7 @@ mod mp4_probe {
         if !ftyp_ok {
             return None;
         }
-        let moov = moov_bytes?;
-        let moov_boxes = iter_boxes(&moov)?;
-        let mut video = None;
-        let mut audio = None;
-        let mut track_count = 0usize;
-        for (kind, data) in moov_boxes {
-            if &kind == b"mvex" {
-                return None;
-            }
-            if &kind != b"trak" {
-                continue;
-            }
-            track_count += 1;
-            if track_count > 2 {
-                return None;
-            }
-            let trak_boxes = iter_boxes(data)?;
-            let mut tkhd_ok = false;
-            let mut mdia_data = None;
-            for (tk, td) in trak_boxes {
-                match &tk {
-                    b"edts" => return None,
-                    b"tkhd" => tkhd_ok = parse_tkhd_identity(td),
-                    b"mdia" => mdia_data = Some(td),
-                    _ => {}
-                }
-            }
-            if !tkhd_ok {
-                return None;
-            }
-            let mdia_boxes = iter_boxes(mdia_data?)?;
-            let mut timescale = None;
-            let mut handler = None;
-            let mut minf_data = None;
-            for (mk, md) in mdia_boxes {
-                match &mk {
-                    b"mdhd" => timescale = parse_mdhd_timescale(md),
-                    b"hdlr" => handler = parse_hdlr_type(md),
-                    b"minf" => minf_data = Some(md),
-                    _ => {}
-                }
-            }
-            let timescale = timescale?;
-            let handler = handler?;
-            let stbl_data = iter_boxes(minf_data?)?
-                .into_iter()
-                .find_map(|(k, d)| (&k == b"stbl").then_some(d))?;
-            let stbl_boxes = iter_boxes(stbl_data)?;
-            let mut stsd = None;
-            let mut stts = None;
-            for (sk, sd) in stbl_boxes {
-                match &sk {
-                    b"stsd" => stsd = Some(sd),
-                    b"stts" => stts = Some(sd),
-                    _ => {}
-                }
-            }
-            match &handler {
-                b"vide" => {
-                    if video.is_some() || track_count != 1 {
-                        return None;
-                    }
-                    let delta = parse_stts_constant(stts?)?;
-                    video = Some(parse_video_stsd(stsd?, timescale, delta)?);
-                }
-                b"soun" => {
-                    if audio.is_some() || track_count != 2 {
-                        return None;
-                    }
-                    audio = Some(parse_audio_stsd(stsd?, timescale)?);
-                }
-                _ => return None,
-            }
-        }
-        Some(Mp4Sig {
-            video: video?,
-            audio,
-        })
+        probe_moov(&moov_bytes?)
     }
 }
 
