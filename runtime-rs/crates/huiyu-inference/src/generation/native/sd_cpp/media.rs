@@ -402,27 +402,36 @@ enum ScannerState {
 
 /// Lightweight streaming RIFF/`movi` `00dc` chunk scanner that retains only the
 /// latest complete MJPEG frame payload in memory while AVI bytes stream to FFmpeg.
+/// Ping-pong double buffer + deferred-copy fast path for tracking the last complete MJPEG frame.
 struct AviLastFrameScanner {
-    stack: Vec<ContainerFrame>,
+    stack: [ContainerFrame; 8],
+    stack_len: usize,
     state: ScannerState,
     current: Vec<u8>,
-    last_frame: Option<Vec<u8>>,
+    last_frame: Vec<u8>,
+    has_last: bool,
     aborted: bool,
 }
 
 impl AviLastFrameScanner {
     fn new() -> Self {
         Self {
-            stack: Vec::with_capacity(8),
+            stack: [ContainerFrame {
+                kind: ContainerKind::Riff,
+                remaining: None,
+                pad: false,
+            }; 8],
+            stack_len: 0,
             state: ScannerState::Header { buf: [0; 8], len: 0 },
             current: Vec::new(),
-            last_frame: None,
+            last_frame: Vec::new(),
+            has_last: false,
             aborted: false,
         }
     }
 
     fn in_movi(&self) -> bool {
-        self.stack
+        self.stack[..self.stack_len]
             .iter()
             .any(|frame| matches!(frame.kind, ContainerKind::Movi))
     }
@@ -430,11 +439,12 @@ impl AviLastFrameScanner {
     fn abort(&mut self) {
         self.aborted = true;
         self.current.clear();
-        self.last_frame = None;
+        self.last_frame.clear();
+        self.has_last = false;
     }
 
     fn consume_parent_bytes(&mut self, count: u64) -> bool {
-        for frame in &mut self.stack {
+        for frame in &mut self.stack[..self.stack_len] {
             if let Some(rem) = &mut frame.remaining {
                 if count > *rem {
                     return false;
@@ -445,15 +455,16 @@ impl AviLastFrameScanner {
         true
     }
 
-    /// Pops completed containers at chunk boundaries; returns `Some(1)` if a
+    /// Pops completed containers at chunk boundaries; returns `true` if a
     /// closed odd-sized container requires skipping a trailing pad byte first.
     fn unwind_containers(&mut self) -> bool {
-        while let Some(top) = self.stack.last() {
+        while self.stack_len > 0 {
+            let top = self.stack[self.stack_len - 1];
             if top.remaining != Some(0) {
                 break;
             }
-            let finished = self.stack.pop().unwrap();
-            if finished.pad {
+            self.stack_len -= 1;
+            if top.pad {
                 if !self.consume_parent_bytes(1) {
                     self.abort();
                     return false;
@@ -466,6 +477,7 @@ impl AviLastFrameScanner {
     }
 
     fn push(&mut self, mut data: &[u8]) {
+        let mut deferred: Option<&[u8]> = None;
         while !data.is_empty() && !self.aborted {
             match self.state {
                 ScannerState::Skip { remaining } => {
@@ -485,8 +497,9 @@ impl AviLastFrameScanner {
                     data = &data[take..];
                     let left = remaining - take;
                     if left == 0 {
-                        let completed = std::mem::take(&mut self.current);
-                        self.last_frame = Some(completed);
+                        std::mem::swap(&mut self.current, &mut self.last_frame);
+                        self.has_last = true;
+                        deferred = None;
                         if pad {
                             self.state = ScannerState::Skip { remaining: 1 };
                         } else {
@@ -512,6 +525,7 @@ impl AviLastFrameScanner {
                     }
                     if !self.consume_parent_bytes(8) {
                         self.abort();
+                        deferred = None;
                         break;
                     }
                     let fourcc: [u8; 4] = [buf[0], buf[1], buf[2], buf[3]];
@@ -519,6 +533,7 @@ impl AviLastFrameScanner {
                     if &fourcc == b"RIFF" || &fourcc == b"LIST" {
                         if size != 0 && size < 4 {
                             self.abort();
+                            deferred = None;
                             break;
                         }
                         self.state = ScannerState::ListType {
@@ -533,6 +548,7 @@ impl AviLastFrameScanner {
                     let total_payload = u64::from(size) + u64::from(pad);
                     if !self.consume_parent_bytes(total_payload) {
                         self.abort();
+                        deferred = None;
                         break;
                     }
                     let size_usize = size as usize;
@@ -541,17 +557,31 @@ impl AviLastFrameScanner {
                             self.state = ScannerState::Header { buf: [0; 8], len: 0 };
                             self.unwind_containers();
                         } else if size_usize <= MAX_CAPTURED_FRAME_BYTES {
-                            self.current.clear();
-                            if self.current.capacity() < size_usize {
-                                self.current.reserve(size_usize - self.current.len());
+                            if data.len() >= size_usize {
+                                // Whole frame already resides in `data`: defer copy until end of `push`.
+                                deferred = Some(&data[..size_usize]);
+                                data = &data[size_usize..];
+                                if pad {
+                                    self.state = ScannerState::Skip { remaining: 1 };
+                                } else {
+                                    self.state = ScannerState::Header { buf: [0; 8], len: 0 };
+                                    self.unwind_containers();
+                                }
+                            } else {
+                                deferred = None;
+                                self.current.clear();
+                                if self.current.capacity() < size_usize {
+                                    self.current.reserve(size_usize);
+                                }
+                                self.state = ScannerState::CaptureVideo {
+                                    remaining: size_usize,
+                                    pad,
+                                };
                             }
-                            self.state = ScannerState::CaptureVideo {
-                                remaining: size_usize,
-                                pad,
-                            };
                         } else {
                             // Latest video frame exceeds capture cap; drop any stale earlier frame.
-                            self.last_frame = None;
+                            self.has_last = false;
+                            deferred = None;
                             self.state = ScannerState::Skip {
                                 remaining: total_payload,
                             };
@@ -559,7 +589,8 @@ impl AviLastFrameScanner {
                     } else {
                         if self.in_movi() && &fourcc == b"00db" {
                             // Uncompressed video stream is not JPEG.
-                            self.last_frame = None;
+                            self.has_last = false;
+                            deferred = None;
                         }
                         if total_payload == 0 {
                             self.state = ScannerState::Header { buf: [0; 8], len: 0 };
@@ -593,6 +624,7 @@ impl AviLastFrameScanner {
                     }
                     if !self.consume_parent_bytes(4) {
                         self.abort();
+                        deferred = None;
                         break;
                     }
                     let pad = (size & 1) == 1;
@@ -608,25 +640,29 @@ impl AviLastFrameScanner {
                         _ => None,
                     };
                     if let Some(kind) = enter {
-                        if self.stack.len() >= 8 {
+                        if self.stack_len >= 8 {
                             self.abort();
+                            deferred = None;
                             break;
                         }
-                        self.stack.push(ContainerFrame {
+                        self.stack[self.stack_len] = ContainerFrame {
                             kind,
                             remaining,
                             pad,
-                        });
+                        };
+                        self.stack_len += 1;
                         self.state = ScannerState::Header { buf: [0; 8], len: 0 };
                         self.unwind_containers();
                     } else {
                         let Some(rem) = remaining else {
                             self.abort();
+                            deferred = None;
                             break;
                         };
                         let skip = rem + u64::from(pad);
                         if !self.consume_parent_bytes(skip) {
                             self.abort();
+                            deferred = None;
                             break;
                         }
                         if skip == 0 {
@@ -639,13 +675,21 @@ impl AviLastFrameScanner {
                 }
             }
         }
+        if let Some(frame) = deferred
+            && !self.aborted
+        {
+            self.last_frame.clear();
+            self.last_frame.extend_from_slice(frame);
+            self.has_last = true;
+        }
     }
 
     fn finish(self) -> Option<Vec<u8>> {
-        if self.aborted || matches!(self.state, ScannerState::CaptureVideo { .. }) {
+        if self.aborted || matches!(self.state, ScannerState::CaptureVideo { .. }) || !self.has_last
+        {
             return None;
         }
-        let frame = self.last_frame?;
+        let frame = self.last_frame;
         if frame.len() >= 4
             && frame[0] == 0xFF
             && frame[1] == 0xD8
