@@ -1,0 +1,82 @@
+namespace huiyu_sd_cpp_ffi
+
+test "pure Blood RGB8 PNG encoder produces valid PNG with exact zlib round-trip" {
+    // 4x3 deterministic gradient image (RGB8)
+    let w = 4u32
+    let h = 3u32
+    let rgb = Vec.with_capacity<u8>(36u64)
+    for y in 0u64..3u64 {
+        for x in 0u64..4u64 {
+            rgb.push(((x * 60u64 + y * 20u64) % 256u64).to_u8())
+            rgb.push(((x * 30u64 + y * 70u64) % 256u64).to_u8())
+            rgb.push(((200u64 - x * 25u64) % 256u64).to_u8())
+        }
+    }
+
+    let png = encode_rgb8_png(w, h, rgb.view_of())?
+    // Verify 8-byte PNG signature
+    assert png.len() > 57u64
+    assert png[0] == 137u8 && png[1] == 80u8 && png[2] == 78u8 && png[3] == 71u8
+    assert png[4] == 13u8 && png[5] == 10u8 && png[6] == 26u8 && png[7] == 10u8
+
+    // Verify IHDR chunk length (13) and tag ('IHDR')
+    assert png[8] == 0u8 && png[9] == 0u8 && png[10] == 0u8 && png[11] == 13u8
+    assert png[12] == 73u8 && png[13] == 72u8 && png[14] == 68u8 && png[15] == 82u8
+
+    // Extract IDAT payload (starts at byte 33: 8 sig + 25 IHDR chunk) and verify zlib inflate
+    let idat_len = (png[33].to_u64() << 24u64)
+        | (png[34].to_u64() << 16u64)
+        | (png[35].to_u64() << 8u64)
+        | png[36].to_u64()
+    assert png[37] == 73u8 && png[38] == 68u8 && png[39] == 65u8 && png[40] == 84u8
+    let inflated = std.compress.deflate.inflate_zlib(
+        png.view_of()[41u64..(41u64 + idat_len)],
+        std.compress.deflate.Options.default(),
+    )?
+    // 3 rows * (1 filter byte + 12 RGB bytes) = 39 bytes
+    assert inflated.len() == 39u64
+    assert inflated[0] == 1u8 && inflated[13] == 1u8 && inflated[26] == 1u8
+    // First pixel of row 0 has left=0 so Sub filter byte equals original RGB
+    assert inflated[1] == rgb[0] && inflated[2] == rgb[1] && inflated[3] == rgb[2]
+}
+
+test "anima_text_sigmas matches FlowMatch shifted grid endpoints and monotonicity" {
+    let .Some(s8) = anima_text_sigmas("normal", 8u64) else {
+        assert false
+        return
+    }
+    assert s8.len() == 9u64
+    assert s8[0] > 0.999f32 && s8[0] <= 1.001f32
+    assert s8[8] == 0.0f32
+    for i in 0u64..8u64 {
+        assert s8[i] > s8[i + 1u64]
+    }
+    assert anima_text_sigmas("discrete", 8u64) is .None
+    assert anima_text_sigmas("normal", 1u64) is .None
+}
+
+test "linear ShmSlot transfers pixels and propagates atomic cancel across open handles" {
+    provide { std.sys.Clock.Live, SdCppNative } {
+        let nonce = std.sys.Clock.now()
+        let map_name = "Local\\huiyu-blood-sd-test-${nonce}"
+        let ev_name = "Local\\huiyu-blood-sd-test-ev-${nonce}"
+
+        let creator = ShmSlot.create(map_name, ev_name, 4096u64)?
+        defer ShmSlot.close(move creator)
+
+        let peer = ShmSlot.open(map_name, ev_name, 4096u64)?
+        defer ShmSlot.close(move peer)
+
+        let payload: [u8; 6] = [10u8, 20u8, 30u8, 240u8, 250u8, 255u8]
+        shm_write_pixels(peer, 128u64, payload)?
+        let read_back = creator.read_pixels(128u64, 6u64)?
+        assert read_back.len() == 6u64
+        assert read_back[0] == 10u8 && read_back[3] == 240u8 && read_back[5] == 255u8
+
+        assert !peer.is_cancelled()
+        creator.signal_cancel()
+        assert peer.is_cancelled()
+        creator.reset_cancel()
+        assert !peer.is_cancelled()
+    }
+}
