@@ -1,0 +1,283 @@
+namespace huiyu_http_slice
+
+// Production catalog HTTP contracts & validation matching `runtime-rs/src/catalog/http.rs`,
+// `runtime-rs/crates/huiyu-catalog/src/catalog/validation.rs`, and `query.rs`.
+
+@derive(http.Query, Eq, Show)
+pub struct CatalogBrowseQuery {
+    pub kind: str
+    pub search: str = ""
+    pub character: str = ""
+    pub category: str = ""
+    pub rating: str = ""
+    pub sort: str = ""
+    pub page: u64 = 1u64
+    @http.Query(name: "pageSize")
+    pub page_size: u64 = 24u64
+}
+
+@derive(http.Query, Eq, Show)
+pub struct RecordKeyQuery {
+    pub kind: str
+    pub id: str
+}
+
+@derive(http.Query, Eq, Show)
+pub struct CharacterIdQuery {
+    pub id: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CatalogBrowseItem {
+    pub kind: str
+    pub id: str
+    pub revision: i64
+    pub sort_order: i64
+    pub created_at: Option<str>
+    pub updated_at: Option<str>
+    pub title: str
+    pub character_id: str
+    pub category: str
+    pub rating: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CatalogBrowseResponse {
+    pub ok: bool
+    pub version: i64
+    pub items: Vec<CatalogBrowseItem>
+    pub total: i64
+    pub page: i64
+    pub page_size: i64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CatalogRecordEnvelope {
+    pub kind: str
+    pub id: str
+    pub revision: i64
+    pub sort_order: i64
+    pub created_at: Option<str>
+    pub updated_at: Option<str>
+    @std.Json(raw: true)
+    pub data: str
+}
+
+@derive(std.Json, Eq, Show)
+pub struct RecordDetailResponse {
+    pub ok: bool
+    pub record: CatalogRecordEnvelope
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct RelationsResponse {
+    pub ok: bool
+    pub version: i64
+    pub character_id: str
+    pub owner_id: Option<str>
+    pub has_graph: bool
+    @std.Json(raw: true)
+    pub graph: str
+}
+
+@derive(std.Json, Eq, Show)
+pub struct BlueprintsResponse {
+    pub ok: bool
+    pub version: i64
+    @std.Json(raw: true)
+    pub blueprints: str
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct GatewayMetrics {
+    pub rss_bytes: u64
+    pub peak_rss_bytes: u64
+    pub db_opens: u64
+    pub db_reopens: u64
+    pub db_queries: u64
+    pub stmt_cache_hits: u64
+    pub stmt_cache_misses: u64
+    pub seed_opens: u64
+}
+
+pub fn is_catalog_kind(kind: str) -> bool {
+    kind == "character"
+        || kind == "outfit"
+        || kind == "scene"
+        || kind == "blueprint"
+        || kind == "document"
+}
+
+pub fn is_valid_sort(sort: str) -> bool {
+    sort == ""
+        || sort == "order"
+        || sort == "title"
+        || sort == "relevance"
+        || sort == "newest"
+        || sort == "updated"
+        || sort == "id"
+}
+
+priv fn has_control_char(s: str) -> bool {
+    let bs = std.bytes.of_str(s)
+    let n = bs.len()
+    let i: u64 = 0u64
+    while i < n {
+        let b = bs[i]
+        if b < 0x20u8 || b == 0x7Fu8 {
+            return true
+        }
+        // UTF-8 C1 control block U+0080..=U+009F encodes as 0xC2 followed by 0x80..=0x9F.
+        if b == 0xC2u8 && i + 1u64 < n {
+            let b1 = bs[i + 1u64]
+            if b1 >= 0x80u8 && b1 <= 0x9Fu8 {
+                return true
+            }
+        }
+        i += 1u64
+    }
+    false
+}
+
+/// Exact validation parity with `runtime-rs/crates/huiyu-catalog/src/catalog/validation.rs::key`.
+pub fn validate_catalog_key(kind: str, id: str) fails { std.Malformed } {
+    if !is_catalog_kind(kind)
+        || id.is_empty()
+        || id.trim() != id
+        || id.len() > 240u64
+        || has_control_char(id)
+    {
+        fail std.Malformed { at: 0u64 }
+    }
+}
+
+pub fn validate_browse_query(params: CatalogBrowseQuery) fails { std.Malformed } {
+    if params.kind != "media" && !is_catalog_kind(params.kind) {
+        fail std.Malformed { at: 0u64 }
+    }
+    if !is_valid_sort(params.sort) {
+        fail std.Malformed { at: 0u64 }
+    }
+    if params.search.len() > 512u64
+        || params.character.len() > 240u64
+        || params.category.len() > 240u64
+        || params.rating.len() > 64u64
+        || params.page > 100_000u64
+        || has_control_char(params.character)
+        || has_control_char(params.category)
+        || has_control_char(params.rating)
+    {
+        fail std.Malformed { at: 0u64 }
+    }
+}
+
+/// Concatenates pre-validated SQLite JSON strings into a JSON array with zero DOM parsing.
+pub fn join_raw_json_array(items: Vec<str>) -> str {
+    let total_len: u64 = 2u64
+    for item in items {
+        total_len += item.len() + 1u64
+    }
+    let buf = std.bytes.Bytes.with_capacity(total_len)
+    buf.push_byte('[')
+    for i in 0u64..items.len() {
+        if i > 0u64 {
+            buf.push_byte(',')
+        }
+        buf.push_str(items[i])
+    }
+    buf.push_byte(']')
+    buf.to_str() ?? "[]"
+}
+
+/// Persistent read-only `bsqlite` seed handle cached inside `CatalogApi.SqliteFfi`
+/// so `seed.sqlite` lookups avoid per-request `open` + header re-verification.
+priv linear struct PooledSeed {
+    pub seed_path: str
+    pub format: Option<huiyu_catalog_sqlite.SeedFormat>
+    pub db: Option<bsqlite.Database>
+    pub opens: u64
+}
+
+priv fn PooledSeed.new(move seed_path: str) -> PooledSeed {
+    PooledSeed {
+        seed_path,
+        format: .None,
+        db: .None,
+        opens: 0u64,
+    }
+}
+
+priv fn close_seed_opt(move d: Option<bsqlite.Database>) needs { std.sys.Fs } {
+    match move d {
+        .Some(conn) => bsqlite.Database.close(move conn)
+        .None => ()
+    }
+}
+
+priv fn put_seed_db(mut slot: Option<bsqlite.Database>, move conn: bsqlite.Database) needs { std.sys.Fs } {
+    let old = std.mem.replace(mut slot, .Some(move conn))
+    close_seed_opt(move old)
+}
+
+priv fn PooledSeed.dispose(move s: PooledSeed) needs { std.sys.Fs } {
+    let PooledSeed { db, .. } = s
+    close_seed_opt(move db)
+}
+
+pub fn new_pooled_seed(move seed_path: str) -> std.sync.Shared<std.sync.Mutex<PooledSeed>> {
+    std.sync.Shared.new_mutex<PooledSeed>(PooledSeed.new(move seed_path))
+}
+
+pub fn release_pooled_seed(move shared: std.sync.Shared<std.sync.Mutex<PooledSeed>>) needs { std.sys.Fs } {
+    std.sync.Shared.release_mutex_with(move shared) { move state =>
+        PooledSeed.dispose(move state)
+    }
+}
+
+pub fn pooled_seed_find(
+    shared: view std.sync.Shared<std.sync.Mutex<PooledSeed>>,
+    kind: str,
+    id: str,
+) -> Option<huiyu_catalog_sqlite.SeedRecord> needs { std.sys.Fs } fails { StorageUnavailable } {
+    std.sync.Shared.with_mutex(shared) { mut state =>
+        if state.seed_path.is_empty() {
+            fail StorageUnavailable { detail: "seed database not configured" }
+        }
+        try {
+            let fmt = match state.format {
+                .Some(f) => f
+                .None => {
+                    let f = huiyu_catalog_sqlite.inspect_seed_file(state.seed_path)?
+                    state.format = .Some(f)
+                    f
+                }
+            }
+            let cur = std.mem.replace(mut state.db, .None)
+            let conn = match move cur {
+                .Some(c) => c
+                .None => {
+                    let c = bsqlite.Database.open(state.seed_path) catch {
+                        e => fail huiyu_catalog_sqlite.SeedError.Db(bsqlite.error_text(e))
+                    }
+                    state.opens += 1u64
+                    c
+                }
+            }
+            defer put_seed_db(mut state.db, move conn)
+            huiyu_catalog_sqlite.find_seed_record(mut conn, fmt, kind, id)?
+        } catch {
+            e => fail StorageUnavailable { detail: "${e}" }
+        }
+    }
+}
+
+pub fn pooled_seed_opens(shared: view std.sync.Shared<std.sync.Mutex<PooledSeed>>) -> u64 {
+    std.sync.Shared.with_mutex(shared) { mut state =>
+        state.opens
+    }
+}

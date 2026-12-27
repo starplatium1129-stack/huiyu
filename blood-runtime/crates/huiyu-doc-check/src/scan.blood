@@ -1,0 +1,842 @@
+namespace huiyu_doc_check
+
+priv fn is_ascii_alpha(b: u8) -> bool {
+    (b >= 0x41u8 && b <= 0x5Au8) || (b >= 0x61u8 && b <= 0x7Au8)
+}
+
+priv fn is_ascii_digit(b: u8) -> bool {
+    b >= 0x30u8 && b <= 0x39u8
+}
+
+priv fn is_ascii_alnum(b: u8) -> bool {
+    is_ascii_alpha(b) || is_ascii_digit(b)
+}
+
+priv fn is_ascii_word(b: u8) -> bool {
+    is_ascii_alnum(b) || b == 0x5Fu8 // '_'
+}
+
+priv fn is_ascii_ws(b: u8) -> bool {
+    b == 0x20u8 || b == 0x09u8 || b == 0x0Au8 || b == 0x0Du8 || b == 0x0Cu8 || b == 0x0Bu8
+}
+
+priv fn to_ascii_lower_byte(b: u8) -> u8 {
+    if b >= 0x41u8 && b <= 0x5Au8 { b + 32u8 } else { b }
+}
+
+pub fn ascii_lower(s: str) -> str {
+    let bs = std.bytes.of_str(s)
+    let out = std.bytes.Bytes.with_capacity(bs.len())
+    for i in 0u64..bs.len() {
+        out.push_byte(to_ascii_lower_byte(bs[i]))
+    }
+    try { out.to_str()? } catch { std.Malformed { .. } => s.clone() }
+}
+
+/// Strips markdown fenced code blocks (` ```...``` `), matching JS `text.replace(/```[\s\S]*?```/g, '')`.
+pub fn strip_fenced_code(text: str) -> str {
+    let bs = std.bytes.of_str(text)
+    let n = bs.len()
+    let out = std.bytes.Bytes.with_capacity(n)
+    let i: u64 = 0u64
+    while i < n {
+        if i + 2u64 < n && bs[i] == 0x60u8 && bs[i + 1u64] == 0x60u8 && bs[i + 2u64] == 0x60u8 {
+            // Find closing ```
+            let j = i + 3u64
+            let found = false
+            while j + 2u64 < n {
+                if bs[j] == 0x60u8 && bs[j + 1u64] == 0x60u8 && bs[j + 2u64] == 0x60u8 {
+                    i = j + 3u64
+                    found = true
+                    break
+                }
+                j += 1u64
+            }
+            if !found {
+                out.push_bytes(bs[i..n])
+                break
+            }
+        } else {
+            out.push_byte(bs[i])
+            i += 1u64
+        }
+    }
+    try { out.to_str()? } catch { std.Malformed { .. } => text.clone() }
+}
+
+/// Strips single-line inline code spans `` `...` ``, matching JS `replace(/`[^`\n]+`/g, '')`.
+pub fn strip_inline_code(text: str) -> str {
+    let bs = std.bytes.of_str(text)
+    let n = bs.len()
+    let out = std.bytes.Bytes.with_capacity(n)
+    let i: u64 = 0u64
+    while i < n {
+        if bs[i] == 0x60u8 {
+            let j = i + 1u64
+            let closed = false
+            while j < n && bs[j] != 0x0Au8 {
+                if bs[j] == 0x60u8 {
+                    if j > i + 1u64 {
+                        i = j + 1u64
+                        closed = true
+                    }
+                    break
+                }
+                j += 1u64
+            }
+            if !closed {
+                out.push_byte(bs[i])
+                i += 1u64
+            }
+        } else {
+            out.push_byte(bs[i])
+            i += 1u64
+        }
+    }
+    try { out.to_str()? } catch { std.Malformed { .. } => text.clone() }
+}
+
+priv fn strip_html_tags(s: str) -> str {
+    let bs = std.bytes.of_str(s)
+    let n = bs.len()
+    let out = std.bytes.Bytes.with_capacity(n)
+    let i: u64 = 0u64
+    while i < n {
+        if bs[i] == 0x3Cu8 { // '<'
+            let j = i + 1u64
+            let closed = false
+            while j < n {
+                if bs[j] == 0x3Eu8 { // '>'
+                    if j > i + 1u64 {
+                        i = j + 1u64
+                        closed = true
+                    }
+                    break
+                }
+                j += 1u64
+            }
+            if !closed {
+                out.push_byte(bs[i])
+                i += 1u64
+            }
+        } else {
+            out.push_byte(bs[i])
+            i += 1u64
+        }
+    }
+    try { out.to_str()? } catch { std.Malformed { .. } => s.clone() }
+}
+
+priv fn unwrap_md_links(s: str) -> str {
+    let bs = std.bytes.of_str(s)
+    let n = bs.len()
+    let out = std.bytes.Bytes.with_capacity(n)
+    let i: u64 = 0u64
+    while i < n {
+        if bs[i] == 0x5Bu8 { // '['
+            let j = i + 1u64
+            while j < n && bs[j] != 0x5Du8 { j += 1u64 } // ']'
+            if j > i + 1u64 && j + 1u64 < n && bs[j + 1u64] == 0x28u8 { // '('
+                let k = j + 2u64
+                while k < n && bs[k] != 0x29u8 { k += 1u64 } // ')'
+                if k > j + 2u64 && k < n {
+                    out.push_bytes(bs[(i + 1u64)..j])
+                    i = k + 1u64
+                    continue
+                }
+            }
+        }
+        out.push_byte(bs[i])
+        i += 1u64
+    }
+    try { out.to_str()? } catch { std.Malformed { .. } => s.clone() }
+}
+
+priv fn is_slug_char(cp: u32) -> bool {
+    if cp < 128u32 {
+        let b = cp.to_u8()
+        return is_ascii_alnum(b) || b == 0x2Du8 || is_ascii_ws(b)
+    }
+    // Non-ASCII letters/numbers/CJK ideographs: exclude common Unicode & CJK punctuation blocks.
+    if cp >= 0x2000u32 && cp <= 0x206Fu32 { return false } // General Punctuation
+    if cp >= 0x2E00u32 && cp <= 0x2E7Fu32 { return false } // Supplemental Punctuation
+    if cp >= 0x3000u32 && cp <= 0x303Fu32 { return cp == 0x3000u32 } // CJK Symbols/Punct (keep ideographic space)
+    if cp >= 0xFE30u32 && cp <= 0xFE6Fu32 { return false } // CJK Compat / Small Form Variants
+    if cp >= 0xFF01u32 && cp <= 0xFF0Fu32 { return false } // Fullwidth ASCII punct
+    if cp >= 0xFF1Au32 && cp <= 0xFF20u32 { return false }
+    if cp >= 0xFF3Bu32 && cp <= 0xFF40u32 { return false }
+    if cp >= 0xFF5Bu32 && cp <= 0xFF65u32 { return false }
+    if cp == 0x00B7u32 || cp == 0x00A0u32 { return cp == 0x00A0u32 } // middle dot vs NBSP
+    true
+}
+
+priv fn is_unicode_ws(cp: u32) -> bool {
+    if cp < 128u32 {
+        return is_ascii_ws(cp.to_u8())
+    }
+    cp == 0x00A0u32 || cp == 0x3000u32
+}
+
+priv fn push_utf8_cp(mut out: std.bytes.Bytes, cp: u32) {
+    if cp < 0x80u32 {
+        out.push_byte(cp.to_u8())
+    } else if cp < 0x800u32 {
+        out.push_byte((0xC0u32 | (cp >> 6u32)).to_u8())
+        out.push_byte((0x80u32 | (cp & 0x3Fu32)).to_u8())
+    } else if cp < 0x10000u32 {
+        out.push_byte((0xE0u32 | (cp >> 12u32)).to_u8())
+        out.push_byte((0x80u32 | ((cp >> 6u32) & 0x3Fu32)).to_u8())
+        out.push_byte((0x80u32 | (cp & 0x3Fu32)).to_u8())
+    } else {
+        out.push_byte((0xF0u32 | (cp >> 18u32)).to_u8())
+        out.push_byte((0x80u32 | ((cp >> 12u32) & 0x3Fu32)).to_u8())
+        out.push_byte((0x80u32 | ((cp >> 6u32) & 0x3Fu32)).to_u8())
+        out.push_byte((0x80u32 | (cp & 0x3Fu32)).to_u8())
+    }
+}
+
+/// Computes GitHub-style markdown heading anchor slugs matching `check-doc-links.ts::markdownHeadingSlugs`.
+pub fn markdown_heading_slugs(markdown: str) -> Set<str> {
+    let slugs: Set<str> = Set.new()
+    let seen: Map<str, u64> = Map.new()
+    let body = strip_fenced_code(markdown)
+    for line in body.lines() {
+        let lb = std.bytes.of_str(line)
+        let ln = lb.len()
+        let hashes: u64 = 0u64
+        while hashes < ln && hashes < 6u64 && lb[hashes] == 0x23u8 { // '#'
+            hashes += 1u64
+        }
+        if hashes == 0u64 || hashes >= ln || !is_ascii_ws(lb[hashes]) {
+            continue
+        }
+        let start = hashes
+        while start < ln && is_ascii_ws(lb[start]) { start += 1u64 }
+        // Trim trailing whitespace and optional trailing `#`s
+        let end = ln
+        while end > start && is_ascii_ws(lb[end - 1u64]) { end -= 1u64 }
+        while end > start && lb[end - 1u64] == 0x23u8 { end -= 1u64 }
+        while end > start && is_ascii_ws(lb[end - 1u64]) { end -= 1u64 }
+        if end <= start {
+            continue
+        }
+        let heading = line[start..end].clone()
+        let cleaned = unwrap_md_links(strip_html_tags(heading))
+        // Strip `` `*_~ ``, lowercase ASCII, keep slug chars, collapse whitespace -> '-'
+        let cbs = std.bytes.of_str(cleaned)
+        let cn = cbs.len()
+        let filtered = std.bytes.Bytes.with_capacity(cn)
+        let in_ws = false
+        let started = false
+        let ci: u64 = 0u64
+        while ci < cn {
+            let b0 = cbs[ci]
+            let cp: u32 = 0u32
+            if b0 < 0x80u8 {
+                cp = b0.to_u32()
+                ci += 1u64
+            } else if (b0 & 0xE0u8) == 0xC0u8 && ci + 1u64 < cn {
+                cp = ((b0 & 0x1Fu8).to_u32() << 6u32) | (cbs[ci + 1u64] & 0x3Fu8).to_u32()
+                ci += 2u64
+            } else if (b0 & 0xF0u8) == 0xE0u8 && ci + 2u64 < cn {
+                cp = ((b0 & 0x0Fu8).to_u32() << 12u32)
+                    | ((cbs[ci + 1u64] & 0x3Fu8).to_u32() << 6u32)
+                    | (cbs[ci + 2u64] & 0x3Fu8).to_u32()
+                ci += 3u64
+            } else if (b0 & 0xF8u8) == 0xF0u8 && ci + 3u64 < cn {
+                cp = ((b0 & 0x07u8).to_u32() << 18u32)
+                    | ((cbs[ci + 1u64] & 0x3Fu8).to_u32() << 12u32)
+                    | ((cbs[ci + 2u64] & 0x3Fu8).to_u32() << 6u32)
+                    | (cbs[ci + 3u64] & 0x3Fu8).to_u32()
+                ci += 4u64
+            } else {
+                ci += 1u64
+                continue
+            }
+            if cp == 0x60u32 || cp == 0x2Au32 || cp == 0x5Fu32 || cp == 0x7Eu32 {
+                continue
+            }
+            let lc = if cp >= 0x41u32 && cp <= 0x5Au32 { cp + 32u32 } else { cp }
+            if !is_slug_char(lc) {
+                continue
+            }
+            if is_unicode_ws(lc) {
+                if started {
+                    in_ws = true
+                }
+            } else {
+                if in_ws {
+                    filtered.push_byte(0x2Du8) // '-'
+                    in_ws = false
+                }
+                push_utf8_cp(mut filtered, lc)
+                started = true
+            }
+        }
+        let base = match try filtered.to_str() {
+            .Ok(v) => v
+            .Err(_) => continue
+        }
+        if base.is_empty() {
+            continue
+        }
+        let count = seen.lookup(base) ?? 0u64
+        seen.insert(base.clone(), count + 1u64)
+        if count == 0u64 {
+            let _ = slugs.insert(base)
+        } else {
+            let _ = slugs.insert("${base}-${count}")
+        }
+    }
+    slugs
+}
+
+/// Decodes `%XX` UTF-8 escapes; returns original string unchanged if malformed (matching JS `try { decodeURIComponent } catch {}`).
+pub fn percent_decode(s: str) -> str {
+    let bs = std.bytes.of_str(s)
+    let n = bs.len()
+    let has_pct = for i in 0u64..n {
+        if bs[i] == 0x25u8 { break true }
+    } else {
+        false
+    }
+    if !has_pct {
+        return s.clone()
+    }
+    let out = std.bytes.Bytes.with_capacity(n)
+    let i: u64 = 0u64
+    while i < n {
+        if bs[i] == 0x25u8 {
+            if i + 2u64 >= n {
+                return s.clone()
+            }
+            let .Some(hi) = std.enc.hex_nibble(bs[i + 1u64]) else { return s.clone() }
+            let .Some(lo) = std.enc.hex_nibble(bs[i + 2u64]) else { return s.clone() }
+            out.push_byte((hi << 4u8) | lo)
+            i += 3u64
+        } else {
+            out.push_byte(bs[i])
+            i += 1u64
+        }
+    }
+    try { out.to_str()? } catch { std.Malformed { .. } => s.clone() }
+}
+
+/// Extracts all markdown `](url)` and HTML `href="..."`/`src="..."` URLs from stripped doc text.
+pub fn extract_doc_links(text: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    let bs = std.bytes.of_str(text)
+    let n = bs.len()
+
+    // Pass 1: markdown `](url)` (optional ` "title"`)
+    let i: u64 = 0u64
+    while i + 2u64 < n {
+        if bs[i] == 0x5Du8 && bs[i + 1u64] == 0x28u8 { // "]("
+            let start = i + 2u64
+            let j = start
+            while j < n && !is_ascii_ws(bs[j]) && bs[j] != 0x29u8 {
+                j += 1u64
+            }
+            if j > start && j < n {
+                let valid = false
+                if bs[j] == 0x29u8 {
+                    valid = true
+                    i = j + 1u64
+                } else if is_ascii_ws(bs[j]) {
+                    let k = j
+                    while k < n && is_ascii_ws(bs[k]) { k += 1u64 }
+                    if k < n && bs[k] == 0x22u8 {
+                        k += 1u64
+                        while k < n && bs[k] != 0x22u8 { k += 1u64 }
+                        if k + 1u64 < n && bs[k] == 0x22u8 && bs[k + 1u64] == 0x29u8 {
+                            valid = true
+                            i = k + 2u64
+                        }
+                    }
+                }
+                if valid {
+                    out.push(text[start..j].clone())
+                    continue
+                }
+            }
+        }
+        i += 1u64
+    }
+
+    // Pass 2: HTML `\b(href|src)=["']([^"']+)["']`
+    i = 0u64
+    while i + 5u64 < n {
+        let word_ok = i == 0u64 || !is_ascii_word(bs[i - 1u64])
+        if word_ok {
+            let eq_pos: u64 = 0u64
+            if i + 5u64 < n
+                && bs[i] == 0x68u8 && bs[i + 1u64] == 0x72u8 && bs[i + 2u64] == 0x65u8 && bs[i + 3u64] == 0x66u8
+                && bs[i + 4u64] == 0x3Du8
+            {
+                eq_pos = i + 4u64
+            } else if i + 4u64 < n
+                && bs[i] == 0x73u8 && bs[i + 1u64] == 0x72u8 && bs[i + 2u64] == 0x63u8
+                && bs[i + 3u64] == 0x3Du8
+            {
+                eq_pos = i + 3u64
+            }
+            if eq_pos > 0u64 && eq_pos + 1u64 < n {
+                let q = bs[eq_pos + 1u64]
+                if q == 0x22u8 || q == 0x27u8 {
+                    let start = eq_pos + 2u64
+                    let j = start
+                    while j < n && bs[j] != 0x22u8 && bs[j] != 0x27u8 {
+                        j += 1u64
+                    }
+                    if j > start && j < n && (bs[j] == 0x22u8 || bs[j] == 0x27u8) {
+                        out.push(text[start..j].clone())
+                        i = j + 1u64
+                        continue
+                    }
+                }
+            }
+        }
+        i += 1u64
+    }
+    out
+}
+
+pub fn is_external_url(raw: str) -> bool {
+    let bs = std.bytes.of_str(raw)
+    let n = bs.len()
+    if n >= 2u64 && bs[0] == 0x2Fu8 && bs[1] == 0x2Fu8 {
+        return true
+    }
+    let i: u64 = 0u64
+    while i < n {
+        let b = bs[i]
+        if b == 0x3Au8 {
+            return i > 0u64
+        }
+        if !is_ascii_word(b) && b != 0x2Bu8 && b != 0x2Eu8 && b != 0x2Du8 {
+            return false
+        }
+        i += 1u64
+    }
+    false
+}
+
+pub fn has_template_or_route_only(url: str) -> bool {
+    let bs = std.bytes.of_str(url)
+    let n = bs.len()
+    for i in 0u64..n {
+        let b = bs[i]
+        if b == 0x7Bu8 || b == 0x7Du8 || b == 0x3Cu8 || b == 0x3Eu8 || b == 0x2Au8 {
+            return true
+        }
+    }
+    if n > 0u64 && bs[0] == 0x2Fu8 {
+        // Check if ends with `\.[a-z0-9]+$` (case-insensitive)
+        let dot: u64 = n
+        let k = n
+        while k > 0u64 {
+            k -= 1u64
+            if bs[k] == 0x2Eu8 { dot = k; break }
+            if bs[k] == 0x2Fu8 { break }
+        }
+        if dot == n || dot + 1u64 >= n {
+            return true
+        }
+        for j in (dot + 1u64)..n {
+            if !is_ascii_alnum(bs[j]) {
+                return true
+            }
+        }
+    }
+    false
+}
+
+/// Normalizes a POSIX-style path relative to root (handling `.` and `..`), returning clean forward-slash segments.
+pub fn normalize_posix(raw: str) -> str {
+    let parts = Vec.new<str>()
+    let replaced = raw.replace("\\", "/")
+    for seg in replaced.split("/") {
+        if seg.is_empty() || seg == "." {
+            continue
+        }
+        if seg == ".." {
+            if !parts.is_empty() && parts[parts.len() - 1u64] != ".." {
+                parts.truncate(parts.len() - 1u64)
+            } else {
+                parts.push("..")
+            }
+        } else {
+            parts.push(seg.clone())
+        }
+    }
+    std.text.join(parts, "/")
+}
+
+/// Extracts workflow names matching `(?:^|[{,\s])'([a-z0-9]+(?::[a-z0-9-]+)*)'\s*:\s*\{`.
+pub fn extract_workflow_defs(src: str, mut out: Set<str>) {
+    let bs = std.bytes.of_str(src)
+    let n = bs.len()
+    let i: u64 = 0u64
+    while i < n {
+        if bs[i] == 0x27u8 { // '\''
+            let prev_ok = i == 0u64 || bs[i - 1u64] == 0x7Bu8 || bs[i - 1u64] == 0x2Cu8 || is_ascii_ws(bs[i - 1u64])
+            if prev_ok {
+                let start = i + 1u64
+                let j = start
+                let ok = false
+                let after_colon = false
+                let seg_len: u64 = 0u64
+                while j < n && bs[j] != 0x27u8 {
+                    let b = bs[j]
+                    if (b >= 0x61u8 && b <= 0x7Au8) || is_ascii_digit(b) {
+                        seg_len += 1u64
+                        ok = true
+                    } else if b == 0x2Du8 && after_colon {
+                        seg_len += 1u64
+                    } else if b == 0x3Au8 && seg_len > 0u64 {
+                        after_colon = true
+                        seg_len = 0u64
+                        ok = false
+                    } else {
+                        ok = false
+                        break
+                    }
+                    j += 1u64
+                }
+                if ok && seg_len > 0u64 && j < n && bs[j] == 0x27u8 {
+                    let k = j + 1u64
+                    while k < n && is_ascii_ws(bs[k]) { k += 1u64 }
+                    if k < n && bs[k] == 0x3Au8 {
+                        k += 1u64
+                        while k < n && is_ascii_ws(bs[k]) { k += 1u64 }
+                        if k < n && bs[k] == 0x7Bu8 {
+                            let _ = out.insert(src[start..j].clone())
+                            i = k + 1u64
+                            continue
+                        }
+                    }
+                }
+            }
+        }
+        i += 1u64
+    }
+}
+
+/// Extracts `path: '...'` or `path: "..."` routes from `src/router/index.ts`.
+pub fn extract_router_paths(src: str) -> Set<str> {
+    let out: Set<str> = Set.new()
+    let bs = std.bytes.of_str(src)
+    let n = bs.len()
+    let i: u64 = 0u64
+    while i + 6u64 < n {
+        if bs[i] == 0x70u8 && bs[i + 1u64] == 0x61u8 && bs[i + 2u64] == 0x74u8 && bs[i + 3u64] == 0x68u8 && bs[i + 4u64] == 0x3Au8 {
+            let k = i + 5u64
+            while k < n && is_ascii_ws(bs[k]) { k += 1u64 }
+            if k < n && (bs[k] == 0x27u8 || bs[k] == 0x22u8) {
+                let start = k + 1u64
+                let j = start
+                while j < n && bs[j] != 0x27u8 && bs[j] != 0x22u8 { j += 1u64 }
+                if j < n && (bs[j] == 0x27u8 || bs[j] == 0x22u8) {
+                    let raw = src[start..j].clone()
+                    let trimmed = if raw.starts_with("/") { raw[1u64..raw.len()].clone() } else { raw }
+                    let _ = out.insert("/${trimmed}")
+                    i = j + 1u64
+                    continue
+                }
+            }
+        }
+        i += 1u64
+    }
+    out
+}
+
+/// Extracts `npm run <script>` and `npm run (wf|workflow) -- <wf>` pairs.
+pub fn extract_npm_and_wf(text: str, mut scripts: Vec<str>, mut wfs: Vec<str>) {
+    let bs = std.bytes.of_str(text)
+    let n = bs.len()
+    let i: u64 = 0u64
+    while i + 7u64 < n {
+        let word_ok = i == 0u64 || !is_ascii_word(bs[i - 1u64])
+        if word_ok && bs[i] == 0x6Eu8 && bs[i + 1u64] == 0x70u8 && bs[i + 2u64] == 0x6Du8 {
+            let k = i + 3u64
+            let ws1 = k
+            while k < n && is_ascii_ws(bs[k]) { k += 1u64 }
+            if k > ws1 && k + 3u64 < n && bs[k] == 0x72u8 && bs[k + 1u64] == 0x75u8 && bs[k + 2u64] == 0x6Eu8 {
+                let m = k + 3u64
+                let ws2 = m
+                while m < n && is_ascii_ws(bs[m]) { m += 1u64 }
+                if m > ws2 && m < n {
+                    let s_start = m
+                    while m < n && (is_ascii_alnum(bs[m]) || bs[m] == 0x3Au8 || bs[m] == 0x5Fu8 || bs[m] == 0x2Du8) {
+                        m += 1u64
+                    }
+                    if m > s_start {
+                        let script_name = text[s_start..m].clone()
+                        scripts.push(script_name.clone())
+                        if script_name == "wf" || script_name == "workflow" {
+                            let p = m
+                            let ws3 = p
+                            while p < n && is_ascii_ws(bs[p]) { p += 1u64 }
+                            if p > ws3 && p + 2u64 < n && bs[p] == 0x2Du8 && bs[p + 1u64] == 0x2Du8 {
+                                let q = p + 2u64
+                                let ws4 = q
+                                while q < n && is_ascii_ws(bs[q]) { q += 1u64 }
+                                if q > ws4 && q < n {
+                                    let w_start = q
+                                    let seg_len: u64 = 0u64
+                                    let after_colon = false
+                                    let last_valid = w_start
+                                    while q < n {
+                                        let b = bs[q]
+                                        if (b >= 0x61u8 && b <= 0x7Au8) || is_ascii_digit(b) {
+                                            seg_len += 1u64
+                                            last_valid = q + 1u64
+                                        } else if b == 0x2Du8 && after_colon {
+                                            seg_len += 1u64
+                                            last_valid = q + 1u64
+                                        } else if b == 0x3Au8 && seg_len > 0u64 {
+                                            after_colon = true
+                                            seg_len = 0u64
+                                        } else {
+                                            break
+                                        }
+                                        q += 1u64
+                                    }
+                                    if last_valid > w_start {
+                                        wfs.push(text[w_start..last_valid].clone())
+                                    }
+                                }
+                            }
+                        }
+                        i = m
+                        continue
+                    }
+                }
+            }
+        }
+        i += 1u64
+    }
+}
+
+/// Checks for `\bhref=["']#["']` in stripped doc text.
+pub fn has_placeholder_href(text: str) -> bool {
+    let bs = std.bytes.of_str(text)
+    let n = bs.len()
+    let i: u64 = 0u64
+    while i + 8u64 <= n {
+        let word_ok = i == 0u64 || !is_ascii_word(bs[i - 1u64])
+        if word_ok
+            && bs[i] == 0x68u8 && bs[i + 1u64] == 0x72u8 && bs[i + 2u64] == 0x65u8 && bs[i + 3u64] == 0x66u8
+            && bs[i + 4u64] == 0x3Du8
+            && (bs[i + 5u64] == 0x22u8 || bs[i + 5u64] == 0x27u8)
+            && bs[i + 6u64] == 0x23u8
+            && (bs[i + 7u64] == 0x22u8 || bs[i + 7u64] == 0x27u8)
+        {
+            return true
+        }
+        i += 1u64
+    }
+    false
+}
+
+priv fn is_env_char(b: u8) -> bool {
+    (b >= 0x41u8 && b <= 0x5Au8) || is_ascii_digit(b) || b == 0x5Fu8
+}
+
+/// Zero-regex single-pass byte scanner for `\b((?:AICS|HUIYU)_[A-Z0-9_]{3,})\b`.
+pub fn scan_env_vars_bytes(bs: [u8]) -> Vec<str> {
+    let out = Vec.new<str>()
+    let n = bs.len()
+    let i: u64 = 0u64
+    while i + 8u64 <= n {
+        let b0 = bs[i]
+        if b0 != 0x41u8 && b0 != 0x48u8 {
+            i += 1u64
+            continue
+        }
+        let prev_ok = i == 0u64 || !is_ascii_word(bs[i - 1u64])
+        if !prev_ok {
+            i += 1u64
+            continue
+        }
+        let prefix_len: u64 = 0u64
+        if b0 == 0x41u8
+            && i + 5u64 <= n
+            && bs[i + 1u64] == 0x49u8 && bs[i + 2u64] == 0x43u8 && bs[i + 3u64] == 0x53u8 && bs[i + 4u64] == 0x5Fu8
+        {
+            prefix_len = 5u64
+        } else if b0 == 0x48u8
+            && i + 6u64 <= n
+            && bs[i + 1u64] == 0x55u8 && bs[i + 2u64] == 0x49u8 && bs[i + 3u64] == 0x59u8 && bs[i + 4u64] == 0x55u8 && bs[i + 5u64] == 0x5Fu8
+        {
+            prefix_len = 6u64
+        }
+        if prefix_len > 0u64 {
+            let j = i + prefix_len
+            while j < n && is_env_char(bs[j]) {
+                j += 1u64
+            }
+            let suffix_len = j - (i + prefix_len)
+            let next_ok = j == n || !is_ascii_word(bs[j])
+            if suffix_len >= 3u64 && next_ok {
+                if (try std.text.from_utf8_slice(bs[i..j])) is .Ok(name) {
+                    out.push(name)
+                }
+                i = j
+                continue
+            }
+        }
+        i += 1u64
+    }
+    out
+}
+
+/// Scans backtick-quoted doc env vars matching `` `((?:AICS|HUIYU)_[A-Z0-9_]{3,})(?:=[^`]*)?` ``.
+pub fn extract_doc_env_vars(text: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    let bs = std.bytes.of_str(text)
+    let n = bs.len()
+    let i: u64 = 0u64
+    while i + 9u64 < n {
+        if bs[i] == 0x60u8 {
+            let start = i + 1u64
+            let prefix_len: u64 = 0u64
+            if start + 5u64 < n
+                && bs[start] == 0x41u8 && bs[start + 1u64] == 0x49u8 && bs[start + 2u64] == 0x43u8 && bs[start + 3u64] == 0x53u8 && bs[start + 4u64] == 0x5Fu8
+            {
+                prefix_len = 5u64
+            } else if start + 6u64 < n
+                && bs[start] == 0x48u8 && bs[start + 1u64] == 0x55u8 && bs[start + 2u64] == 0x49u8 && bs[start + 3u64] == 0x59u8 && bs[start + 4u64] == 0x55u8 && bs[start + 5u64] == 0x5Fu8
+            {
+                prefix_len = 6u64
+            }
+            if prefix_len > 0u64 {
+                let j = start + prefix_len
+                while j < n && is_env_char(bs[j]) { j += 1u64 }
+                let suffix_len = j - (start + prefix_len)
+                if suffix_len >= 3u64 && j < n {
+                    let end = j
+                    if bs[end] == 0x3Du8 { // '='
+                        end += 1u64
+                        while end < n && bs[end] != 0x60u8 { end += 1u64 }
+                    }
+                    if end < n && bs[end] == 0x60u8 {
+                        if (try std.text.from_utf8_slice(bs[start..j])) is .Ok(name) {
+                            out.push(name)
+                        }
+                        i = end + 1u64
+                        continue
+                    }
+                }
+            }
+        }
+        i += 1u64
+    }
+    out
+}
+
+priv fn is_code_path_prefix_at(bs: [u8], pos: u64, n: u64) -> u64 {
+    // Matches `src/`, `scripts/`, `tools/`, `runtime-rs/`, `desktop-tauri/`, `types/`
+    if pos + 4u64 <= n && bs[pos] == 0x73u8 && bs[pos + 1u64] == 0x72u8 && bs[pos + 2u64] == 0x63u8 && bs[pos + 3u64] == 0x2Fu8 {
+        return 4u64
+    }
+    if pos + 6u64 <= n && bs[pos] == 0x74u8 && bs[pos + 1u64] == 0x6Fu8 && bs[pos + 2u64] == 0x6Fu8 && bs[pos + 3u64] == 0x6Cu8 && bs[pos + 4u64] == 0x73u8 && bs[pos + 5u64] == 0x2Fu8 {
+        return 6u64
+    }
+    if pos + 6u64 <= n && bs[pos] == 0x74u8 && bs[pos + 1u64] == 0x79u8 && bs[pos + 2u64] == 0x70u8 && bs[pos + 3u64] == 0x65u8 && bs[pos + 4u64] == 0x73u8 && bs[pos + 5u64] == 0x2Fu8 {
+        return 6u64
+    }
+    if pos + 8u64 <= n && bs[pos] == 0x73u8 && bs[pos + 1u64] == 0x63u8 && bs[pos + 2u64] == 0x72u8 && bs[pos + 3u64] == 0x69u8 && bs[pos + 4u64] == 0x70u8 && bs[pos + 5u64] == 0x74u8 && bs[pos + 6u64] == 0x73u8 && bs[pos + 7u64] == 0x2Fu8 {
+        return 8u64
+    }
+    if pos + 11u64 <= n && bs[pos] == 0x72u8 && bs[pos + 1u64] == 0x75u8 && bs[pos + 2u64] == 0x6Eu8 && bs[pos + 3u64] == 0x74u8 && bs[pos + 4u64] == 0x69u8 && bs[pos + 5u64] == 0x6Du8 && bs[pos + 6u64] == 0x65u8 && bs[pos + 7u64] == 0x2Du8 && bs[pos + 8u64] == 0x72u8 && bs[pos + 9u64] == 0x73u8 && bs[pos + 10u64] == 0x2Fu8 {
+        return 11u64
+    }
+    if pos + 14u64 <= n && bs[pos] == 0x64u8 && bs[pos + 1u64] == 0x65u8 && bs[pos + 2u64] == 0x73u8 && bs[pos + 3u64] == 0x6Bu8 && bs[pos + 4u64] == 0x74u8 && bs[pos + 5u64] == 0x6Fu8 && bs[pos + 6u64] == 0x70u8 && bs[pos + 7u64] == 0x2Du8 && bs[pos + 8u64] == 0x74u8 && bs[pos + 9u64] == 0x61u8 && bs[pos + 10u64] == 0x75u8 && bs[pos + 11u64] == 0x72u8 && bs[pos + 12u64] == 0x69u8 && bs[pos + 13u64] == 0x2Fu8 {
+        return 14u64
+    }
+    0u64
+}
+
+priv fn is_path_body_char(b: u8) -> bool {
+    is_ascii_alnum(b) || b == 0x5Fu8 || b == 0x2Eu8 || b == 0x2Fu8 || b == 0x2Du8
+}
+
+priv fn is_code_path_lead(b: u8) -> bool {
+    is_ascii_ws(b) || b == 0x60u8 || b == 0x22u8 || b == 0x27u8 || b == 0x28u8 || b == 0x3Du8
+}
+
+priv fn is_code_path_ext(p: str) -> bool {
+    p.ends_with(".ts") || p.ends_with(".mts") || p.ends_with(".js") || p.ends_with(".mjs")
+        || p.ends_with(".vue") || p.ends_with(".rs") || p.ends_with(".py") || p.ends_with(".ps1")
+        || p.ends_with(".json") || p.ends_with(".toml") || p.ends_with(".nsh") || p.ends_with(".nsi")
+        || p.ends_with(".patch") || p.ends_with(".cuh") || p.ends_with(".hpp") || p.ends_with(".cu")
+}
+
+priv fn is_code_path_tail_boundary(bs: [u8], pos: u64, n: u64) -> bool {
+    if pos >= n { return true }
+    let b = bs[pos]
+    if is_ascii_ws(b) || b == 0x60u8 || b == 0x22u8 || b == 0x27u8 || b == 0x29u8
+        || b == 0x2Cu8 || b == 0x3Bu8 || b == 0x3Au8 || b == 0x21u8 || b == 0x3Fu8 || b == 0x5Du8
+    {
+        return true
+    }
+    // UTF-8 CJK punctuation: ）(EF BC 89), ，(EF BC 8C), 。(E3 80 82), ；(EF BC 9B), ：(EF BC 9A)
+    if pos + 2u64 < n {
+        if bs[pos] == 0xEFu8 && bs[pos + 1u64] == 0xBCu8
+            && (bs[pos + 2u64] == 0x89u8 || bs[pos + 2u64] == 0x8Cu8 || bs[pos + 2u64] == 0x9Bu8 || bs[pos + 2u64] == 0x9Au8)
+        {
+            return true
+        }
+        if bs[pos] == 0xE3u8 && bs[pos + 1u64] == 0x80u8 && bs[pos + 2u64] == 0x82u8 {
+            return true
+        }
+    }
+    false
+}
+
+/// Extracts referenced repository code paths matching `check-doc-links.ts::checkDocCodePathContracts`.
+pub fn extract_code_paths(text: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    let bs = std.bytes.of_str(text)
+    let n = bs.len()
+    let i: u64 = 0u64
+    while i < n {
+        let lead_ok = i == 0u64 || bs[i - 1u64] == 0x0Au8 || is_code_path_lead(bs[i - 1u64])
+        if lead_ok {
+            let plen = is_code_path_prefix_at(bs, i, n)
+            if plen > 0u64 {
+                let j = i + plen
+                while j < n && is_path_body_char(bs[j]) {
+                    j += 1u64
+                }
+                // Optional trailing `:line` / `:line-line` / `::sym`
+                let after = j
+                if after + 1u64 < n && bs[after] == 0x3Au8 && bs[after + 1u64] == 0x3Au8 {
+                    after += 2u64
+                    while after < n && !is_ascii_ws(bs[after]) { after += 1u64 }
+                } else if after + 1u64 < n && bs[after] == 0x3Au8 && is_ascii_digit(bs[after + 1u64]) {
+                    after += 1u64
+                    while after < n && is_ascii_digit(bs[after]) { after += 1u64 }
+                    if after + 1u64 < n && bs[after] == 0x2Du8 && is_ascii_digit(bs[after + 1u64]) {
+                        after += 1u64
+                        while after < n && is_ascii_digit(bs[after]) { after += 1u64 }
+                    }
+                }
+                // Trim trailing slashes from candidate
+                let cand_end = j
+                while cand_end > i && bs[cand_end - 1u64] == 0x2Fu8 { cand_end -= 1u64 }
+                if cand_end > i + plen && is_code_path_tail_boundary(bs, after, n) {
+                    let cand = text[i..cand_end].clone()
+                    if is_code_path_ext(cand) {
+                        out.push(cand)
+                        i = after
+                        continue
+                    }
+                }
+            }
+        }
+        i += 1u64
+    }
+    out
+}

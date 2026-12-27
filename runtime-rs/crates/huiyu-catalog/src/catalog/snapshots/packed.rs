@@ -327,4 +327,78 @@ mod tests {
         std::fs::write(file, b"not a valid db").unwrap();
         assert!(super::super::read(dir.path()).is_err());
     }
+
+    #[test]
+    #[ignore]
+    fn bench_seed_reader_vs_blood() {
+        use sha2::{Digest, Sha256};
+        use std::time::Instant;
+
+        let seed_dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../runtime/desktop-build-cache/catalog-seed");
+        let t_open = Instant::now();
+        let db = open(&seed_dir).unwrap().expect("seed.sqlite present");
+        let open_us = t_open.elapsed().as_secs_f64() * 1e6;
+        let gzipped = is_gzipped(&db).unwrap();
+
+        // 1) Manifest read (1.54 MiB JSON)
+        let t_man = Instant::now();
+        let mut st = db.prepare("SELECT manifest FROM seed_metadata WHERE id=1").unwrap();
+        let mut rows = st.query([]).unwrap();
+        let row = rows.next().unwrap().unwrap();
+        let (manifest, _): (Manifest, _) =
+            decode(row.get_ref(0).unwrap().as_blob().unwrap(), MAX_MANIFEST_BYTES, gzipped).unwrap();
+        let man_us = t_man.elapsed().as_secs_f64() * 1e6;
+
+        // 2) find("character", "nene") (50-round median, exact parity with Blood `find_seed_record`)
+        for _ in 0..10 {
+            let _ = find(&db, "character", "nene").unwrap().unwrap();
+        }
+        let mut rec_us = Vec::with_capacity(50);
+        let mut nene_rev = 0;
+        for _ in 0..50 {
+            let t0 = Instant::now();
+            let r = find(&db, "character", "nene").unwrap().unwrap();
+            nene_rev = r.revision;
+            rec_us.push(t0.elapsed().as_secs_f64() * 1e6);
+        }
+        rec_us.sort_by(|a, b| a.total_cmp(b));
+
+        // 3) seed_json_assets gzip inflate + sha256 ("data/l10n/display-en.json", 30-round median)
+        let read_asset = || -> usize {
+            let mut s = db
+                .prepare_cached("SELECT sha256, encoding, body FROM seed_json_assets WHERE path=?1")
+                .unwrap();
+            let (sha, enc, body): (String, String, Vec<u8>) = s
+                .query_row(["data/l10n/display-en.json"], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+                .unwrap();
+            assert_eq!(enc, "gzip");
+            let mut dec = GzDecoder::new(body.as_slice());
+            let mut raw = Vec::new();
+            dec.read_to_end(&mut raw).unwrap();
+            let got = hex::encode(Sha256::digest(&raw));
+            assert_eq!(got, sha);
+            let s_txt = std::str::from_utf8(&raw).unwrap();
+            s_txt.len()
+        };
+        for _ in 0..5 {
+            let _ = read_asset();
+        }
+        let mut asset_us = Vec::with_capacity(30);
+        let mut asset_len = 0;
+        for _ in 0..30 {
+            let t0 = Instant::now();
+            asset_len = read_asset();
+            asset_us.push(t0.elapsed().as_secs_f64() * 1e6);
+        }
+        asset_us.sort_by(|a, b| a.total_cmp(b));
+
+        println!(
+            "RUST_SEED_BENCH open_us={open_us:.1} manifest_us={man_us:.1}(files={},retired={}) find_record_us={:.1}(rev={nene_rev}) asset_gz_sha_us={:.1}(len={asset_len})",
+            manifest.files.len(),
+            manifest.retired.len(),
+            rec_us[25],
+            asset_us[15]
+        );
+    }
 }

@@ -1,0 +1,639 @@
+namespace huiyu_doc_check
+
+pub const MAX_AGENTS_BYTES: u64 = 1200u64
+pub const MAX_BENCHMARKS_BYTES: u64 = 20u64 * 1024u64
+
+@derive(Eq, Show)
+pub struct DocCheckReport {
+    pub files_count: u64
+    pub links_count: u64
+    pub redirects_count: u64
+    pub errors: Vec<str>
+}
+
+priv fn join_posix(a: str, b: str) -> str {
+    if a.is_empty() || a == "." {
+        b.clone()
+    } else if a.ends_with("/") {
+        "${a}${b}"
+    } else {
+        "${a}/${b}"
+    }
+}
+
+priv fn path_exists(path: str) -> bool needs { std.sys.Fs } {
+    std.sys.Fs.exists(path) ?? false
+}
+
+priv fn is_file(path: str) -> bool needs { std.sys.Fs } {
+    match try std.sys.Fs.lstat(path) {
+        .Ok(st) => st.kind == .File
+        .Err(_) => false
+    }
+}
+
+priv fn file_size_or_zero(path: str) -> Option<u64> needs { std.sys.Fs } {
+    match try std.sys.Fs.lstat(path) {
+        .Ok(st) => .Some(st.len)
+        .Err(_) => .None
+    }
+}
+
+priv fn walk_documents(root_dir: str, rel_dir: str, mut out: Vec<str>) needs { std.sys.Fs } {
+    let abs = if rel_dir.is_empty() { root_dir.clone() } else { join_posix(root_dir, rel_dir) }
+    let entries = match try std.sys.Fs.list(abs) {
+        .Ok(v) => v
+        .Err(_) => return
+    }
+    for ent in entries {
+        if ent.name == "node_modules" || ent.name == "target" || ent.name == ".git" {
+            continue
+        }
+        let child_rel = if rel_dir.is_empty() { ent.name.clone() } else { join_posix(rel_dir, ent.name) }
+        if ent.kind == .Dir {
+            walk_documents(root_dir, child_rel, mut out)
+        } else if ent.name.ends_with(".md") || ent.name.ends_with(".html") {
+            out.push(child_rel)
+        }
+    }
+}
+
+priv fn dedup_sorted(mut items: Vec<str>) -> Vec<str> {
+    items.sort()
+    let out = Vec.with_capacity<str>(items.len())
+    for item in items {
+        if out.is_empty() || out[out.len() - 1u64] != item {
+            out.push(item.clone())
+        }
+    }
+    out
+}
+
+priv fn basename_of(rel: str) -> str {
+    let bs = std.bytes.of_str(rel)
+    let k = bs.len()
+    while k > 0u64 {
+        k -= 1u64
+        if bs[k] == 0x2Fu8 {
+            return rel[(k + 1u64)..bs.len()].clone()
+        }
+    }
+    rel.clone()
+}
+
+priv fn dirname_of(rel: str) -> str {
+    let bs = std.bytes.of_str(rel)
+    let k = bs.len()
+    while k > 0u64 {
+        k -= 1u64
+        if bs[k] == 0x2Fu8 {
+            return rel[0u64..k].clone()
+        }
+    }
+    ""
+}
+
+pub fn active_markdown_docs(root_dir: str) -> Vec<str> needs { std.sys.Fs } {
+    let raw = Vec.new<str>()
+    let docs_files = Vec.new<str>()
+    walk_documents(root_dir, "docs", mut docs_files)
+    for f in docs_files {
+        if f.ends_with(".md") { raw.push(f.clone()) }
+    }
+    let top_files: [str; 8] = [
+        "README.md",
+        "README_zh.md",
+        "README_ja.md",
+        "DESIGN.md",
+        "AGENTS.md",
+        "AGENT_INSTALL.md",
+        "STARTUP.md",
+        "desktop-tauri/src-tauri/installer/vendor/README.md",
+    ]
+    for rel in top_files {
+        if path_exists(join_posix(root_dir, rel)) {
+            raw.push(rel.clone())
+        }
+    }
+    let rs_docs = Vec.new<str>()
+    walk_documents(root_dir, "runtime-rs/docs", mut rs_docs)
+    for f in rs_docs {
+        if f.ends_with(".md") { raw.push(f.clone()) }
+    }
+    let tools_docs = Vec.new<str>()
+    walk_documents(root_dir, "tools", mut tools_docs)
+    for f in tools_docs {
+        if ascii_lower(basename_of(f)) == "readme.md" {
+            raw.push(f.clone())
+        }
+    }
+    dedup_sorted(mut raw)
+}
+
+priv fn generated_source_exists(root_dir: str, rel: str) -> bool needs { std.sys.Fs } {
+    let is_script = rel.starts_with("scripts/")
+        && !rel.starts_with("scripts/archive/")
+        && (rel.ends_with(".js") || rel.ends_with(".mjs"))
+        && !rel.contains("/vendor/")
+    let is_browser = (rel.starts_with("tools/") && rel.ends_with(".js"))
+        || rel == "assets/theme-bootstrap.js"
+        || (rel.starts_with("docs/guides/prompts/") && rel.ends_with(".js") && !rel[20u64..rel.len()].contains("/"))
+    if (!is_script && !is_browser) || rel.ends_with(".d.js") || rel.ends_with(".d.mjs") {
+        return false
+    }
+    let src_rel = if rel.ends_with(".mjs") {
+        "${rel[0u64..(rel.len() - 4u64)]}.mts"
+    } else {
+        "${rel[0u64..(rel.len() - 3u64)]}.ts"
+    }
+    is_file(join_posix(root_dir, src_rel))
+}
+
+priv fn read_text_lossy(path: str) -> Option<str> needs { std.sys.Fs } {
+    let res: Option<str> = try std.sys.Fs.read_text(path)
+    res
+}
+
+priv fn is_code_scan_ext(name: str) -> bool {
+    name.ends_with(".ts") || name.ends_with(".mts") || name.ends_with(".js") || name.ends_with(".mjs")
+        || name.ends_with(".vue") || name.ends_with(".rs") || name.ends_with(".py") || name.ends_with(".ps1")
+        || name.ends_with(".bat") || name.ends_with(".cmd") || name.ends_with(".cs") || name.ends_with(".cu")
+        || name.ends_with(".cuh") || name.ends_with(".cpp") || name.ends_with(".hpp") || name.ends_with(".h")
+        || name.ends_with(".nsh") || name.ends_with(".nsi") || name.ends_with(".json") || name.ends_with(".toml")
+}
+
+priv fn scan_dir_for_env_vars(root_dir: str, rel_dir: str, mut remaining: Set<str>) needs { std.sys.Fs } {
+    if remaining.is_empty() {
+        return
+    }
+    let abs = join_posix(root_dir, rel_dir)
+    let entries = match try std.sys.Fs.list(abs) {
+        .Ok(v) => v
+        .Err(_) => return
+    }
+    for ent in entries {
+        if remaining.is_empty() {
+            return
+        }
+        if ent.name == "node_modules" || ent.name == "target" || ent.name == "dist"
+            || ent.name == "resources" || ent.name == "archive" || ent.name == ".git" || ent.name == "__pycache__"
+        {
+            continue
+        }
+        let child_rel = join_posix(rel_dir, ent.name)
+        if ent.kind == .Dir {
+            scan_dir_for_env_vars(root_dir, child_rel, mut remaining)
+        } else if is_code_scan_ext(ent.name) {
+            if (try std.sys.Fs.read(join_posix(root_dir, child_rel))) is .Ok(bytes) {
+                let found = scan_env_vars_bytes(bytes.view_of())
+                for v in move found {
+                    if remaining.contains(v) {
+                        let _ = remaining.remove(v)
+                        if remaining.is_empty() {
+                            return
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+priv fn is_ephemeral_doc(rel: str) -> bool {
+    if !rel.starts_with("docs/") && !rel.starts_with("runtime-rs/docs/") {
+        return false
+    }
+    let lc = ascii_lower(rel)
+    lc.ends_with("-plan.md")
+        || lc.ends_with("-handoff.md")
+        || lc.ends_with("-parity.md")
+        || lc.ends_with("-benchmark.md")
+        || lc.ends_with("-performance.md")
+}
+
+priv fn run_git_check_ignore(root_dir: str, keys: [str]) -> Result<Vec<str>, str> needs { std.sys.Process } {
+    let stdin_buf = std.bytes.Bytes.new()
+    for k in keys {
+        stdin_buf.push_str(k)
+        stdin_buf.push_byte(0u8)
+    }
+    let cmd = std.sys.Command {
+        program: "git",
+        args: ["check-ignore", "--stdin", "-z"],
+        cwd: root_dir.clone(),
+        stdout: .Capture,
+        stderr: .Capture,
+        timeout_ns: 15_000_000_000u64,
+    }
+    let child_res = try std.sys.spawn_io(cmd, std.sys.SpawnOptions.piped())
+    let child = match child_res {
+        .Ok(c) => c
+        .Err(e) => return .Err("Cannot verify portable document links: ${e}")
+    }
+    let w_res = try child.write_all(stdin_buf.view_of())
+    if w_res is .Err(e) {
+        std.sys.IoChild.abort(move child)
+        return .Err("Cannot verify portable document links: ${e}")
+    }
+    child.close_stdin()
+    let out_res = try std.sys.IoChild.close(move child)
+    let out = match out_res {
+        .Ok(o) => o
+        .Err(e) => return .Err("Cannot verify portable document links: ${e}")
+    }
+    let code_ok = match out.status {
+        .Code { code } => code == 0u8 || code == 1u8
+        _ => false
+    }
+    if !code_ok {
+        return .Err("Cannot verify portable document links: ${out.stderr.trim()}")
+    }
+    let ignored = Vec.new<str>()
+    let bs = std.bytes.of_str(out.stdout)
+    let start: u64 = 0u64
+    for i in 0u64..bs.len() {
+        if bs[i] == 0u8 {
+            if i > start {
+                if (try std.text.from_utf8_slice(bs[start..i])) is .Ok(p) {
+                    ignored.push(p)
+                }
+            }
+            start = i + 1u64
+        }
+    }
+    .Ok(ignored)
+}
+
+pub fn run_doc_check(root_dir: str) -> DocCheckReport needs { std.sys.Fs, std.sys.Process } {
+    let errors = Vec.new<str>()
+    let active_md = active_markdown_docs(root_dir)
+    let docs_all = Vec.new<str>()
+    walk_documents(root_dir, "docs", mut docs_all)
+
+    let combined = Vec.with_capacity<str>(docs_all.len() + active_md.len())
+    for f in docs_all { combined.push(f.clone()) }
+    for f in active_md { combined.push(f.clone()) }
+    let files = dedup_sorted(mut combined)
+
+    // Pre-read all doc files once (shared across link, command, code-path, env-var, placeholder checks)
+    let doc_texts: Map<str, str> = Map.new()
+    for f in files {
+        if read_text_lossy(join_posix(root_dir, f)) is .Some(txt) {
+            doc_texts.insert(f.clone(), txt)
+        }
+    }
+
+    // Router paths
+    let app_paths: Set<str> = match read_text_lossy(join_posix(root_dir, "src/router/index.ts")) {
+        .Some(src) => extract_router_paths(src)
+        .None => Set.new()
+    }
+
+    let slug_cache: Map<str, Set<str>> = Map.new()
+    let repo_links: Map<str, Vec<str>> = Map.new()
+    let links: u64 = 0u64
+
+    for rel in files {
+        let .Some(raw_text) = doc_texts.get_view(rel) else { continue }
+        let stripped = strip_inline_code(strip_fenced_code(raw_text.to_owned()))
+        let urls = extract_doc_links(stripped)
+        let rel_dir = dirname_of(rel)
+
+        for raw_url in urls {
+            if is_external_url(raw_url) {
+                continue
+            }
+            let cleaned = raw_url.clone()
+            if cleaned.starts_with("<") { cleaned = cleaned[1u64..cleaned.len()].clone() }
+            if cleaned.ends_with(">") && !cleaned.is_empty() { cleaned = cleaned[0u64..(cleaned.len() - 1u64)].clone() }
+
+            let url_part = cleaned.clone()
+            let raw_anchor = ""
+            if (try cleaned.find("#")) is .Ok(hi) {
+                url_part = cleaned[0u64..hi].clone()
+                raw_anchor = cleaned[(hi + 1u64)..cleaned.len()].clone()
+            }
+            if (try url_part.find("?")) is .Ok(qi) {
+                url_part = url_part[0u64..qi].clone()
+            }
+
+            if url_part.is_empty() {
+                if !raw_anchor.is_empty() && rel.ends_with(".md") {
+                    let anchor = percent_decode(raw_anchor)
+                    let anchor_lc = ascii_lower(anchor)
+                    if !slug_cache.contains(rel) {
+                        slug_cache.insert(rel.clone(), markdown_heading_slugs(raw_text.to_owned()))
+                    }
+                    if slug_cache.get_view(rel) is .Some(slugs) {
+                        if !slugs.contains(anchor_lc) {
+                            errors.push("${rel}: missing heading anchor #${anchor}")
+                        }
+                    }
+                }
+                continue
+            }
+
+            if has_template_or_route_only(url_part) {
+                continue
+            }
+            let decoded_url = percent_decode(url_part)
+            let target_rel = if decoded_url.starts_with("/") {
+                normalize_posix(decoded_url[1u64..decoded_url.len()].clone())
+            } else {
+                normalize_posix(join_posix(rel_dir, decoded_url))
+            }
+            links += 1u64
+            let route = "/${target_rel}"
+            if !generated_source_exists(root_dir, target_rel) && !app_paths.contains(route) {
+                let label = "${rel}: ${decoded_url}"
+                let abs_target = join_posix(root_dir, target_rel)
+                if !path_exists(abs_target) {
+                    errors.push(label)
+                } else {
+                    let list = match repo_links.remove(target_rel) {
+                        .Some(v) => v
+                        .None => Vec.new<str>()
+                    }
+                    list.push(label)
+                    repo_links.insert(target_rel.clone(), list)
+
+                    if !raw_anchor.is_empty() && target_rel.ends_with(".md") && is_file(abs_target) {
+                        let anchor = percent_decode(raw_anchor)
+                        let anchor_lc = ascii_lower(anchor)
+                        if !slug_cache.contains(target_rel) {
+                            let target_txt = match doc_texts.get_view(target_rel) {
+                                .Some(t) => t.to_owned()
+                                .None => read_text_lossy(abs_target) ?? ""
+                            }
+                            slug_cache.insert(target_rel.clone(), markdown_heading_slugs(target_txt))
+                        }
+                        if slug_cache.get_view(target_rel) is .Some(slugs) {
+                            if !slugs.contains(anchor_lc) {
+                                errors.push("${rel}: broken heading anchor ${decoded_url}#${anchor}")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Redirects (`docs/redirects.json`)
+    let redirects_count: u64 = 0u64
+    if read_text_lossy(join_posix(root_dir, "docs/redirects.json")) is .Some(rtxt) {
+        if (try std.json.Value.parse(rtxt)) is .Ok(val) {
+            if val is .Object { keys, values } {
+                redirects_count = keys.len()
+                for idx in 0u64..keys.len() {
+                    let old_p = keys[idx].clone()
+                    let target_opt = values[idx].as_str()
+                    match target_opt {
+                        .Some(t) => {
+                            let t_rel = if t.starts_with("/") { t[1u64..t.len()].clone() } else { t.clone() }
+                            if !old_p.starts_with("/docs/") || !t.starts_with("/docs/") || t.contains("..")
+                                || (!path_exists(join_posix(root_dir, t_rel)) && !generated_source_exists(root_dir, t_rel))
+                            {
+                                errors.push("Invalid document redirect: ${old_p} -> ${t}")
+                            } else if !generated_source_exists(root_dir, t_rel) {
+                                let list = match repo_links.remove(t_rel) {
+                                    .Some(v) => v
+                                    .None => Vec.new<str>()
+                                }
+                                list.push("Document redirect: ${old_p} -> ${t}")
+                                repo_links.insert(t_rel, list)
+                            }
+                        }
+                        .None => errors.push("Invalid document redirect: ${old_p} -> non-string")
+                    }
+                }
+            } else {
+                errors.push("Invalid document redirects: expected an object")
+            }
+        } else {
+            errors.push("Invalid document redirects: JSON parse error")
+        }
+    }
+
+    // Batch `git check-ignore --stdin -z`
+    if repo_links.len() > 0u64 {
+        let keys = repo_links.keys_view()
+        match run_git_check_ignore(root_dir, keys) {
+            .Err(msg) => errors.push(msg)
+            .Ok(ignored_list) => {
+                for target in ignored_list {
+                    if repo_links.get_view(target) is .Some(labels) {
+                        for i in 0u64..labels.len() {
+                            if labels.get_view(i) is .Some(lb) {
+                                errors.push("${lb.to_owned()} (ignored local file; absent from clean checkouts)")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Active non-release markdown docs
+    let non_release_md = Vec.new<str>()
+    for f in active_md {
+        if !f.starts_with("docs/releases/") {
+            non_release_md.push(f.clone())
+        }
+    }
+
+    // 1) Command contracts (`npm run <script>` + `npm run wf -- <wf>`)
+    let pkg_text = read_text_lossy(join_posix(root_dir, "package.json"))
+    let pkg_version = ""
+    match pkg_text {
+        .None => errors.push("package.json is missing")
+        .Some(ptxt) => {
+            let npm_scripts: Set<str> = Set.new()
+            if (try std.json.Value.parse(ptxt)) is .Ok(pval) {
+                if pval.get_view("scripts") is .Some(sv) {
+                    if sv is .Object { keys, values: _ } {
+                        for i in 0u64..keys.len() {
+                            let _ = npm_scripts.insert(keys[i].clone())
+                        }
+                    }
+                }
+                if pval.get_view("version") is .Some(vv) {
+                    if vv.as_str() is .Some(vs) { pkg_version = vs.trim() }
+                }
+            }
+            let workflows: Set<str> = Set.new()
+            if read_text_lossy(join_posix(root_dir, "scripts/workflow.ts")) is .Some(wf1) {
+                extract_workflow_defs(wf1, mut workflows)
+            }
+            if read_text_lossy(join_posix(root_dir, "scripts/lib/workflow-registry-extra.ts")) is .Some(wf2) {
+                extract_workflow_defs(wf2, mut workflows)
+            }
+            for rel in non_release_md {
+                let .Some(txt) = doc_texts.get_view(rel) else { continue }
+                let found_scripts = Vec.new<str>()
+                let found_wfs = Vec.new<str>()
+                extract_npm_and_wf(txt.to_owned(), mut found_scripts, mut found_wfs)
+                for s in found_scripts {
+                    if !npm_scripts.contains(s) {
+                        errors.push("${rel}: unknown npm script \"npm run ${s}\"")
+                    }
+                }
+                for w in found_wfs {
+                    if !workflows.contains(w) {
+                        errors.push("${rel}: unknown workflow \"npm run wf -- ${w}\"")
+                    }
+                }
+            }
+        }
+    }
+
+    // 2) Code path contracts
+    for rel in non_release_md {
+        let .Some(txt) = doc_texts.get_view(rel) else { continue }
+        let seen_paths: Set<str> = Set.new()
+        let cands = extract_code_paths(txt.to_owned())
+        for cand in cands {
+            if seen_paths.contains(cand) || cand.contains("...") {
+                continue
+            }
+            if cand.starts_with("src/") && (cand.ends_with(".rs") || cand.ends_with(".hpp") || cand.ends_with(".cu") || cand.ends_with(".cuh")) {
+                continue
+            }
+            if cand.starts_with("desktop-tauri/src-tauri/binaries/")
+                || cand.starts_with("desktop-tauri/src-tauri/target/")
+                || cand.starts_with("desktop-tauri/src-tauri/resources/")
+                || cand.starts_with("desktop-tauri/src-tauri/installer/generated/")
+                || cand.starts_with("runtime-rs/target/")
+                || cand == "tools/inference/sdcpp-ada/sd-server-png.exe"
+            {
+                continue
+            }
+            let _ = seen_paths.insert(cand.clone())
+            let abs = join_posix(root_dir, cand)
+            if !path_exists(abs) && !generated_source_exists(root_dir, cand) {
+                errors.push("${rel}: missing referenced code path `${cand}`")
+            }
+        }
+    }
+
+    // 3) Env var contracts — collect doc vars first, scan backend/script roots first, early-exit when all found
+    let doc_var_refs = Vec.new<(str, str)>()
+    let remaining_vars: Set<str> = Set.new()
+    for rel in non_release_md {
+        let .Some(txt) = doc_texts.get_view(rel) else { continue }
+        let body = strip_fenced_code(txt.to_owned())
+        let seen_vars: Set<str> = Set.new()
+        let doc_vars = extract_doc_env_vars(body)
+        for name in doc_vars {
+            if seen_vars.contains(name) || name.ends_with("_") {
+                continue
+            }
+            let _ = seen_vars.insert(name.clone())
+            let _ = remaining_vars.insert(name.clone())
+            doc_var_refs.push((rel.clone(), name.clone()))
+        }
+    }
+    if !remaining_vars.is_empty() {
+        // Order roots where OS env vars live first; still visits all 5 roots (incl. `src`) if any var remains.
+        let code_roots: [str; 5] = ["runtime-rs", "scripts", "desktop-tauri", "tools", "src"]
+        for sr in code_roots {
+            if remaining_vars.is_empty() {
+                break
+            }
+            scan_dir_for_env_vars(root_dir, sr, mut remaining_vars)
+        }
+        for pair in doc_var_refs {
+            if remaining_vars.contains(pair.1) {
+                errors.push("${pair.0}: documented env var `${pair.1}` not found in codebase")
+            }
+        }
+    }
+
+    // 4) Agent text budgets & orphan doc governance
+    if file_size_or_zero(join_posix(root_dir, "AGENTS.md")) is .Some(sz) {
+        if sz > MAX_AGENTS_BYTES {
+            errors.push("AGENTS.md: ${sz} bytes exceeds ${MAX_AGENTS_BYTES}-byte budget; convert enforceable rules into lint/types/contract tests instead of adding prose.")
+        }
+    }
+    let forbidden_rules: [str; 6] = [
+        ".cursorrules",
+        ".cursor/rules",
+        "CLAUDE.md",
+        ".claude/CLAUDE.md",
+        "GEMINI.md",
+        ".gemini/GEMINI.md",
+    ]
+    for fr in forbidden_rules {
+        if path_exists(join_posix(root_dir, fr)) {
+            errors.push("${fr}: duplicate agent instruction file is disallowed; keep AGENTS.md as the single concise root instruction or enforce rules in code.")
+        }
+    }
+    if file_size_or_zero(join_posix(root_dir, "docs/benchmarks.md")) is .Some(sz) {
+        if sz > MAX_BENCHMARKS_BYTES {
+            errors.push("docs/benchmarks.md: ${sz} bytes exceeds ${MAX_BENCHMARKS_BYTES}-byte archive budget; keep only concise verified tables and drop superseded entries.")
+        }
+    }
+    let rs_docs_check = Vec.new<str>()
+    walk_documents(root_dir, "runtime-rs/docs", mut rs_docs_check)
+    for rel in rs_docs_check {
+        if rel.ends_with(".md") {
+            errors.push("${rel}: avoid standalone runtime-rs/docs specs; encode invariants as Rust types/tests or module doc comments, and log verified benchmarks in docs/benchmarks.md.")
+        }
+    }
+    let entry_names: [str; 8] = [
+        "docs/INDEX.md", "docs/guides/README.md", "README.md", "README_zh.md", "README_ja.md",
+        "STARTUP.md", "AGENT_INSTALL.md", "scripts/workflow.ts",
+    ]
+    let entry_sources = ""
+    for en in entry_names {
+        if read_text_lossy(join_posix(root_dir, en)) is .Some(t) {
+            entry_sources.push(t)
+            entry_sources.push("\n")
+        }
+    }
+    for rel in docs_all {
+        if !rel.ends_with(".md") { continue }
+        if is_ephemeral_doc(rel) {
+            errors.push("${rel}: ephemeral plan/handoff/benchmark doc is disallowed; fold verified numbers into docs/benchmarks.md or enforce rules via lint/tests.")
+        }
+        if rel == "docs/INDEX.md" || rel == "docs/guides/README.md" || rel.starts_with("docs/releases/") {
+            continue
+        }
+        let base = basename_of(rel)
+        if !entry_sources.contains(base) {
+            errors.push("${rel}: orphan markdown doc has no entry link in docs/INDEX.md, docs/guides/README.md, README*, STARTUP.md, AGENT_INSTALL.md, or scripts/workflow.ts.")
+        }
+    }
+
+    // 5) HTML placeholder links (`href="#"`)
+    let ph_files = Vec.new<str>()
+    for f in docs_all { ph_files.push(f.clone()) }
+    let root_ph: [str; 5] = ["README.md", "README_zh.md", "README_ja.md", "AGENTS.md", "STARTUP.md"]
+    for rf in root_ph {
+        if path_exists(join_posix(root_dir, rf)) { ph_files.push(rf.clone()) }
+    }
+    for rel in ph_files {
+        let .Some(txt) = doc_texts.get_view(rel) else { continue }
+        if has_placeholder_href(strip_fenced_code(txt.to_owned())) {
+            errors.push("${rel}: contains dead placeholder link href=\"#\"")
+        }
+    }
+
+    // 6) Release index parity
+    if !pkg_version.is_empty() {
+        let rel_note = "releases/v${pkg_version}.md"
+        if path_exists(join_posix(root_dir, "docs/${rel_note}")) {
+            if read_text_lossy(join_posix(root_dir, "docs/INDEX.md")) is .Some(idx_txt) {
+                if !idx_txt.contains(rel_note) {
+                    errors.push("docs/INDEX.md: missing link to current release note ${rel_note}")
+                }
+            }
+        }
+    }
+
+    DocCheckReport {
+        files_count: files.len(),
+        links_count: links,
+        redirects_count,
+        errors,
+    }
+}

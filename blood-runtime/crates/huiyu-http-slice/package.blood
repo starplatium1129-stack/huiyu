@@ -1,0 +1,12 @@
+Package {
+    name: "huiyu_http_slice"
+    version: "0.1.0"
+    entry: "huiyu_http_slice.main"
+    caps: [.Clock, .Env, .Fs, .Net, .Process, .Random, .Scheduler, .Stdio]
+    deps: [
+        Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
+        Dep { name: "bsqlite", source: .Blood, caps: [.Clock, .Fs, .Stdio] }
+        Dep { name: "huiyu_catalog_sqlite", caps: [.Clock, .Env, .Fs, .Stdio] }
+        Dep { name: "huiyu_sqlite_ffi", caps: [.Env, .Fs, .Stdio], allow_ffi: true }
+    ]
+}

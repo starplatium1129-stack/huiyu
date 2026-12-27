@@ -1,0 +1,12 @@
+Package {
+    name: "huiyu_manga_screen_cabi"
+    version: "0.1.0"
+    entry: "huiyu_manga_screen_cabi.main"
+    caps: [.Scheduler, .Stdio]
+    deps: [
+        Dep { name: "huiyu_manga_screen", caps: [] }
+    ]
+    ffi: Ffi {
+        symbols: ["huiyu_manga_*"]
+    }
+}

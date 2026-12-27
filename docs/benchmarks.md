@@ -144,11 +144,9 @@
 
 ---
 
-## 7. 2026-12-27 剩余 15 项全栈性能优化与 `3bdc216ef` 补测
+## 7. 2026-12-27 剩余 15 项性能优化与 `3bdc216ef` 补测
 
-原基线 `045f07d45` 留档的 **15 项高杠杆待办已全部实施**（含前端 #1–#5、桌面 #6–#8、后端 #9–#13、脚本 #14–#15），并补跑 `3bdc216ef` 隔离微基准与修复 `MangaScreen::median_fill_holes` 非右边界瓦片越界 panic。
-
-### 7.1 本批隔离实测（2026-12-27，同机 Release / 真实构建产物 / 中位数）
+### 7.1 本批隔离实测（2026-12-27，同机 Release / 中位数）
 
 | 编号与环节 | 规格与口径 | 基线 / 对比 | 优化后 | 倍率 / 降幅 |
 | --- | --- | ---: | ---: | ---: |
@@ -166,12 +164,12 @@
 
 ### 7.2 已落地待真机端到端补测项
 
-以下已实施并通过单元/契约/构建校验，后续按需补测端到端真机曲线：
-- **#1** 目录/L10n Worker（`catalogParse.worker.ts`，129.9 KiB）+ `DATA_VERSION` IDB/HTTP 缓存；
-- **#2** Web 作品库分条 IDB（`aics_kv_store` v2 `artworks` 表 + 5 二级索引 + 原子无损迁移）；
-- **#3** 粒子 WebGL2 Transform Feedback GPU 物理驻留（含软件 WebGL2 拒绝与 CPU 回退）；
-- **#4** 聊天分角色存储（`aics_chat_char_v1:*` 无损迁移）+ 安全 `markRaw` + 图库导出 `Blob.slice` & `galleryExport.worker.ts`（3.00 KiB）；
-- **#5** Prompt `draftRevision` 去 `{ deep: true }` 监听；
-- **#7** QQ 网关 `tokio-tungstenite` 原生化（移除 `qq-sdk-worker` 与 `@tencent-connect/qqbot-nodejs`，6 项回环 WS 测试通过）；
-- **#8** SHM IPC 响应头 HMAC 互认证 + HTTP/1.1 Keep-Alive + 批量切片打包与微任务合并；
-- **#12** 作品导出并发流水线 + 备份并行/单遍流式校验收据 + Ada 就地复用 DLL（零硬链，避免破坏 `FileLease`）。
+- **#1** `catalogParse.worker.ts`(129.9K)+`DATA_VERSION` 缓存；**#2** Web 作品库 `aics_kv_store` v2+5 索引无损迁移；**#3** 粒子 WebGL2 TF 驻留(软件回退)；**#4** 聊天 `aics_chat_char_v1:*` 无损迁移+`markRaw`+`galleryExport.worker.ts`(3.0K)；**#5** `draftRevision` 去深度监听；**#7** QQ 网关 `tokio-tungstenite` 原生化(6 项 WS 通过)；**#8** SHM HMAC 互认证+Keep-Alive+批量切片；**#12** 并发导出+单遍校验+Ada 就地复用 DLL。
+
+## 8. Blood 0.0.25 迁移（2026-12-27，`exp/blood-migration`）
+
+- **1 `MangaScreen`**（1536×2048 16t,0差,558K DLL）：Blood **185.9ms**（DLL 193.7/1:1 284ms）；反哺Rust **194.8→128.1ms**。
+- **2 `pkg/http` vs `axum`**（808K/5.1M,c1/c16）：health **39.5/61.8k** vs 1t 34.7/51.1k,16t 35/103k；list/5 **33.4/53.4k** vs 24.3/28.5k,22/94k；POST 19.2/49.4k vs 27.6/40.3k,31/100k。
+- **3 `bsqlite`/`sqlite3` FFI/`rusqlite`**（195/44M活库`-shm`）：seed PK **1.5**/8.9/8.8µs；活库FFI vs `rusqlite`：GROUP BY **263.4**/321.8µs（bsqlite 39.1ms）、PK **11.6**/12.5µs、覆盖页 **36.8**/48.7µs、回表页 **4.70**/4.74ms、json **1.95**/1.99ms、FTS5`"绫地宁"` **26.1µs**(8条)。
+- **4 `P1-1~P1-4`**：协议/契约对齐；`wave` **6.62**/8.25ns、`mp4_probe` **115.5ns** vs 578.6→**140.3ns(4.12×)**、`AviLastFrameScanner`(64M) **3.401→0.011/0.012ms(283×)**；`seed` `find` **27.6**/63.8µs、gzip+SHA256 **62.1**/107.4µs；`docs:check` **93.3ms** vs Node 257.8→**201.9ms**。
+- **5 `P2-B` 常驻活库网关 vs `axum+huiyu-catalog`**（195M活库,c1 P50）：常驻池char `686→98µs(7×)`、seed `792→147µs`；16并发16k请求0错/RSS 29.0→30.7M(峰35M,0 trap)；反哺Rust(零DOM `RawValue`+`prepare_cached`+`stat1`防毒化)：`blueprints` 749→**334µs(2.24×)**、`record(10K)` 214→**113µs(1.90×)**、`cards(1.38M)` 6.54→**3.71ms(1.76×)**、`relations` 265→**163µs(1.63×)**、`browse_p3` 347→**238µs(1.46×)**；Blood c1仍7/8胜(`77/131/160/268µs`)。

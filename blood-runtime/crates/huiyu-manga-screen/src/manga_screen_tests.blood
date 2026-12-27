@@ -1,0 +1,84 @@
+namespace huiyu_manga_screen
+
+test "reflect101 and luma_bt601 smoke" {
+    assert reflect101(-1, 5) == 1
+    assert reflect101(-2, 5) == 2
+    assert reflect101(5, 5) == 3
+    let rgb: Vec<u8> = [255, 255, 255, 0, 0, 0, 128, 64, 32, 20, 180, 240]
+    let luma = provide { std.tasks.Tasks.Deterministic } {
+        luma_bt601(rgb, Size { w: 2, h: 2 })
+    }
+    assert luma.len() == 4
+    assert luma[0] == 1.0f32
+    assert luma[1] == 0.0f32
+}
+
+test "median_fill_holes handles non-right-edge dirty tiles without panicking" {
+    let size = Size { w: 256, h: 128 }
+    let marked = Vec.filled<u8>(size.len(), 1u8)
+    let level = Vec.filled<u8>(size.len(), 1u8)
+    let hole = Vec.filled<u8>(size.len(), 0u8)
+    for y in 10..13 {
+        for x in 10..13 {
+            let idx = y * size.w + x
+            hole[idx] = 1u8
+            marked[idx] = 4u8
+            level[idx] = 0u8
+        }
+    }
+    let dirty: Vec<(u64, u64)> = [(0, 0)]
+    provide { std.tasks.PoolTasks } {
+        median_fill_holes(marked, hole, dirty, 64, size, 4, mut level)
+    }
+    assert level[11 * size.w + 11] == 1u8
+}
+
+test "fast variants match 1:1 faithful implementations on synthetic 256x256" {
+    let size = Size { w: 256, h: 256 }
+    let rgb = synthetic_manga_rgb(size)
+    let k = size.scale()
+    let opts = FinishOptions.default()
+    provide { std.tasks.PoolTasks } {
+        let luma = luma_bt601(rgb, size)
+        let box_ref = box_blur(luma, size, 5)
+        let box_opt = box_blur_par(luma, size, 5)
+        let max_box_diff = 0.0f32
+        for i in 0..size.len() {
+            let d = std.f32.abs(box_ref[i] - box_opt[i])
+            if d > max_box_diff { max_box_diff = d }
+        }
+        assert max_box_diff <= 1e-6f32
+
+        let solid = Vec.filled<u8>(size.len(), 0u8)
+        let g = gaussian(luma, size, 1.5 * k)
+        for i in 0..size.len() {
+            if g[i] < 0.22f32 { solid[i] = 1u8 }
+        }
+        let ink_ref = ink_layer(luma, size, k, solid)
+        let ink_opt = ink_layer_fast(luma, size, k, solid)
+        assert fnv1a64_u8(ink_ref) == fnv1a64_u8(ink_opt)
+
+        let val_ref = value_map(luma, ink_ref, size, k)
+        let val_opt = value_map_fast(luma, ink_ref, size, k)
+        assert fnv1a64_f32(val_ref) == fnv1a64_f32(val_opt)
+
+        let lvl = tone_plan(val_ref, size, k, opts.white_point, (opts.white_point + opts.black_point) / 2.0, opts.black_point, 600.0)
+        let smooth = gaussian(val_ref, size, 3.0 * k)
+        let sp_ref = region_spread(lvl, smooth, size)
+        let sp_opt = region_spread_rle(lvl, smooth, size)
+        let max_sp_diff = 0.0f32
+        for i in 0..size.len() {
+            let d = std.f32.abs(sp_ref[i] - sp_opt[i])
+            if d > max_sp_diff { max_sp_diff = d }
+        }
+        assert max_sp_diff <= 1e-6f32
+
+        let page_ref = finish(rgb, size, opts, Option<[f32]>.None)
+        let page_opt = finish_fast(rgb, size, opts, Option<[f32]>.None)
+        let diff_px: u64 = 0
+        for i in 0..size.len() {
+            if page_ref[i] != page_opt[i] { diff_px += 1 }
+        }
+        assert diff_px == 0
+    }
+}

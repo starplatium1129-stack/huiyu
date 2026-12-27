@@ -1,0 +1,269 @@
+namespace huiyu_catalog_sqlite
+
+/// Pure-Blood read-only `seed.sqlite` reader matching `huiyu-catalog/src/catalog/snapshots/packed.rs`.
+/// Verifies SQLite header magic + `application_id` (`0x48594353` "HYCS") + `user_version` (`1` gzip / `2` plain),
+/// decodes `seed_metadata` / `seed_records` via `@std.Json(raw: true)` (preserving unknown fields without DOM trees),
+/// and inflates + SHA-256 verifies `seed_json_assets`.
+pub const SEED_APPLICATION_ID: u32 = 0x4859_4353u32 // "HYCS"
+pub const MAX_SEED_PACK_BYTES: u64 = 64u64 * 1024u64 * 1024u64
+pub const MAX_SEED_MANIFEST_BYTES: u64 = 8u64 * 1024u64 * 1024u64
+pub const MAX_SEED_RECORD_BYTES: u64 = 4u64 * 1024u64 * 1024u64
+pub const MAX_SEED_ASSET_BYTES: u64 = 16u64 * 1024u64 * 1024u64
+pub const MAX_SEED_RECORDS: u64 = 50_000u64
+
+@derive(Copy, Eq, Show)
+pub enum SeedFormat {
+    Gzipped
+    PlainJson
+}
+
+@derive(Eq, Show)
+pub enum SeedError {
+    InvalidHeader(str)
+    InvalidManifest(str)
+    InvalidRecord(str)
+    InvalidAsset(str)
+    Db(str)
+    Io(str)
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SeedRecord {
+    pub kind: str
+    pub id: str
+    pub revision: i64
+    pub sort_order: i64 = 0i64
+    @std.Json(omit_empty: true)
+    pub created_at: Option<str> = .None
+    @std.Json(omit_empty: true)
+    pub updated_at: Option<str> = .None
+    @std.Json(raw: true)
+    pub data: str
+}
+
+@derive(std.Json, Eq, Show)
+pub struct SeedManifest {
+    pub version: u32
+    pub files: Vec<str>
+    pub retired: Vec<SeedRecord> = []
+}
+
+@derive(Eq, Show)
+pub struct SeedAsset {
+    pub path: str
+    pub sha256: str
+    pub encoding: str
+    pub compressed_len: u64
+    pub json_body: str
+}
+
+priv fn db_seed_err(e: bsqlite.Error) -> SeedError {
+    .Db(bsqlite.error_text(e))
+}
+
+/// Validates symlink safety, file size cap (<= 64 MiB), SQLite header magic,
+/// `application_id == 0x48594353` ("HYCS"), and `user_version in {1, 2}`.
+pub fn inspect_seed_file(path: str) -> SeedFormat needs { std.sys.Fs } fails { SeedError } {
+    let st = try {
+        std.sys.Fs.lstat(path)?
+    } catch {
+        e => fail .Io("lstat failed: ${e}")
+    }
+    if st.kind != .File || st.len < 100u64 || st.len > MAX_SEED_PACK_BYTES {
+        fail .InvalidHeader("seed file missing, symlink, or exceeds 64 MiB cap")
+    }
+    let fd = try {
+        std.sys.Fs.open(path, .ReadNonBlockNoFollow)?
+    } catch {
+        e => fail .Io("open failed: ${e}")
+    }
+    defer std.sys.Fs.close_quiet(move fd)
+    let hdr = try {
+        std.sys.Fs.read_exact_at(fd, 0u64, 100u64)?
+    } catch {
+        e => fail .Io("header read failed: ${e}")
+    }
+    let magic = std.bytes.of_str("SQLite format 3\x00")
+    for i in 0u64..16u64 {
+        if hdr[i] != magic[i] {
+            fail .InvalidHeader("not a SQLite 3 database")
+        }
+    }
+    let hv = hdr.view_of()
+    let user_ver = std.bytes.load_u32_be(hv, 60u64)
+    let app_id = std.bytes.load_u32_be(hv, 68u64)
+    if app_id != SEED_APPLICATION_ID {
+        fail .InvalidHeader("unexpected SQLite application_id: ${app_id}")
+    }
+    if user_ver == 1u32 {
+        .Gzipped
+    } else if user_ver == 2u32 {
+        .PlainJson
+    } else {
+        fail .InvalidHeader("unsupported seed user_version: ${user_ver}")
+    }
+}
+
+priv fn decode_blob_json<T: std.Json>(raw: [u8], max_bytes: u64, format: SeedFormat) -> T fails { SeedError } {
+    match format {
+        .PlainJson => {
+            if raw.len() > max_bytes {
+                fail .InvalidRecord("seed payload exceeds byte limit")
+            }
+            try {
+                std.json.decode_bytes<T>(raw)?
+            } catch {
+                e => fail .InvalidRecord("json decode failed: ${e}")
+            }
+        }
+        .Gzipped => {
+            let inflated = try {
+                std.compress.gzip.decompress(raw, max_bytes)?
+            } catch {
+                e => fail .InvalidRecord("gzip decompress failed: ${e}")
+            }
+            if inflated.len() > max_bytes {
+                fail .InvalidRecord("inflated seed payload exceeds byte limit")
+            }
+            try {
+                std.json.decode_bytes<T>(inflated.view_of())?
+            } catch {
+                e => fail .InvalidRecord("json decode failed: ${e}")
+            }
+        }
+    }
+}
+
+priv fn cell_blob(rows: bsqlite.RowSet, row: u64, col: u64) -> Option<Vec<u8>> {
+    if rows.cell(row, col) is .Some(v) {
+        if v.as_blob() is .Some(bs) {
+            let out = Vec.with_capacity<u8>(bs.len())
+            for i in 0u64..bs.len() {
+                out.push(bs[i])
+            }
+            return .Some(out)
+        }
+    }
+    .None
+}
+
+pub fn read_seed_manifest(mut db: bsqlite.Database, format: SeedFormat) -> SeedManifest needs { std.sys.Fs } fails { SeedError } {
+    let rows = try {
+        db.query("SELECT manifest FROM seed_metadata WHERE id = 1")?
+    } catch {
+        e => fail db_seed_err(e)
+    }
+    if rows.is_empty() {
+        fail .InvalidManifest("missing seed_metadata row")
+    }
+    let .Some(blob) = cell_blob(rows, 0u64, 0u64) else {
+        fail .InvalidManifest("seed_metadata.manifest is not a BLOB")
+    }
+    let manifest = decode_blob_json<SeedManifest>(blob.view_of(), MAX_SEED_MANIFEST_BYTES, format)?
+    if manifest.version != 1u32
+        || manifest.files.is_empty()
+        || manifest.files.len() + manifest.retired.len() > MAX_SEED_RECORDS
+    {
+        fail .InvalidManifest("invalid manifest version or record count")
+    }
+    manifest
+}
+
+pub fn find_seed_record(
+    mut db: bsqlite.Database,
+    format: SeedFormat,
+    kind: str,
+    id: str,
+) -> Option<SeedRecord> needs { std.sys.Fs } fails { SeedError } {
+    let params: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text(kind), bsqlite.OwnedVal.text(id)]
+    let rows = try {
+        db.query_params("SELECT record FROM seed_records WHERE kind = ? AND id = ?", params.view_of())?
+    } catch {
+        e => fail db_seed_err(e)
+    }
+    if rows.is_empty() {
+        return .None
+    }
+    let .Some(blob) = cell_blob(rows, 0u64, 0u64) else {
+        fail .InvalidRecord("seed_records.record is not a BLOB")
+    }
+    let rec = decode_blob_json<SeedRecord>(blob.view_of(), MAX_SEED_RECORD_BYTES, format)?
+    if rec.kind != kind || rec.id != id || rec.revision < 1i64 {
+        fail .InvalidRecord("record identity mismatch for ${kind}/${id}")
+    }
+    .Some(rec)
+}
+
+/// Reads a static JSON asset from `seed_json_assets`, inflates gzip if needed,
+/// validates UTF-8, and verifies the SHA-256 digest against the stored `sha256` column.
+pub fn read_seed_asset(mut db: bsqlite.Database, asset_path: str) -> Option<SeedAsset> needs { std.sys.Fs } fails { SeedError } {
+    let params: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text(asset_path)]
+    let rows = try {
+        db.query_params(
+            "SELECT path, sha256, encoding, body FROM seed_json_assets WHERE path = ?",
+            params.view_of(),
+        )?
+    } catch {
+        e => fail db_seed_err(e)
+    }
+    if rows.is_empty() {
+        return .None
+    }
+    let found_path = cell_str(rows, 0u64, 0u64)
+    let expected_sha = cell_str(rows, 0u64, 1u64)
+    let encoding = cell_str(rows, 0u64, 2u64)
+    let .Some(body) = cell_blob(rows, 0u64, 3u64) else {
+        fail .InvalidAsset("seed_json_assets.body is not a BLOB")
+    }
+    let compressed_len = body.len()
+    let raw_bytes = if encoding == "gzip" {
+        try {
+            std.compress.gzip.decompress(body.view_of(), MAX_SEED_ASSET_BYTES)?
+        } catch {
+            e => fail .InvalidAsset("gzip inflate failed for ${asset_path}: ${e}")
+        }
+    } else if encoding == "identity" || encoding == "raw" || encoding == "" {
+        if body.len() > MAX_SEED_ASSET_BYTES {
+            fail .InvalidAsset("asset exceeds size limit: ${asset_path}")
+        }
+        body
+    } else {
+        fail .InvalidAsset("unsupported asset encoding '${encoding}' for ${asset_path}")
+    }
+
+    let digest_hex = std.enc.hex_32(std.crypto.sha256(raw_bytes.view_of()))
+    if digest_hex != expected_sha {
+        fail .InvalidAsset("sha256 mismatch for ${asset_path}")
+    }
+    let json_body = try {
+        std.text.from_utf8(raw_bytes)?
+    } catch {
+        std.Malformed { .. } => fail .InvalidAsset("asset is not valid UTF-8: ${asset_path}")
+    }
+    .Some(SeedAsset {
+        path: found_path,
+        sha256: expected_sha,
+        encoding,
+        compressed_len,
+        json_body,
+    })
+}
+
+pub fn list_seed_asset_paths(mut db: bsqlite.Database, prefix: str, limit: i64) -> Vec<str> needs { std.sys.Fs } fails { SeedError } {
+    let like_pat = "${prefix}%"
+    let params: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text(like_pat), bsqlite.OwnedVal.Int(limit)]
+    let rows = try {
+        db.query_params(
+            "SELECT path FROM seed_json_assets WHERE path LIKE ? ORDER BY path LIMIT ?",
+            params.view_of(),
+        )?
+    } catch {
+        e => fail db_seed_err(e)
+    }
+    let out = Vec.with_capacity<str>(rows.len())
+    for i in 0u64..rows.len() {
+        out.push(cell_str(rows, i, 0u64))
+    }
+    out
+}

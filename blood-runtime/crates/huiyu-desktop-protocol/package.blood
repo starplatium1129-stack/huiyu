@@ -1,0 +1,4 @@
+Package {
+    name: "huiyu_desktop_protocol"
+    caps: []
+}

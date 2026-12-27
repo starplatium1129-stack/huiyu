@@ -1,0 +1,102 @@
+namespace huiyu_desktop_protocol
+
+test "catalog batch validation, header roundtrip, and slice JSON wire shape" {
+    let valid: Vec<str> = ["characters.json", "scenes.json"]
+    assert(validate_batch_names(valid.view_of()))
+    let empty_names: Vec<str> = []
+    assert(!validate_batch_names(empty_names.view_of()))
+    let traversal: Vec<str> = ["../secrets.json"]
+    assert(!validate_batch_names(traversal.view_of()))
+
+    let too_many = Vec.with_capacity<str>(MAX_BATCH_SLICES + 1u64)
+    for _i in 0u64..(MAX_BATCH_SLICES + 1u64) {
+        too_many.push("characters.json")
+    }
+    assert(!validate_batch_names(too_many.view_of()))
+
+    let absent = NamedSliceReply.from_slice("characters.json", .None)
+    assert(!absent.eligible)
+    let absent_json = std.json.encode(absent)
+    assert(absent_json == "{\"name\":\"characters.json\",\"eligible\":false}")
+    assert(NamedSliceReply.into_slice(move absent).is_none())
+
+    let stamp_hex = "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+    let slice = SnapshotSlice {
+        file_name: "characters.json.rkyv",
+        stamp_hex,
+        etag: "\"v1\"",
+        archive_len: 128u64,
+        payload_offset: 16u64,
+        payload_len: 64u64,
+    }
+    let stamp = slice.stamp().unwrap_or([0u8; 32])
+    assert(stamp[0] == 0x00u8 && stamp[1] == 0x01u8 && stamp[31] == 0x1Fu8)
+
+    let present = NamedSliceReply.from_slice("characters.json", .Some(move slice))
+    assert(present.eligible)
+    let present_json = std.json.encode(present)
+    let decoded = std.json.decode<NamedSliceReply>(present_json)?
+    let rt_slice = NamedSliceReply.into_slice(move decoded)
+    assert(rt_slice is .Some(s) && s.payload_len == 64u64 && s.file_name == "characters.json.rkyv")
+
+    // Older producers may omit etag on decode
+    let legacy_json = "{\"name\":\"characters.json\",\"eligible\":true,\"fileName\":\"characters.json.rkyv\",\"stampHex\":\"000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f\",\"archiveLen\":128,\"payloadOffset\":16,\"payloadLen\":64}"
+    let legacy = std.json.decode<NamedSliceReply>(legacy_json)?
+    assert(NamedSliceReply.into_slice(move legacy) is .Some(ls) && ls.etag == "" && ls.archive_len == 128u64)
+
+    // 80-byte snapshot header encode / verify / tamper reject
+    let digest: [u8; 32] = [0xA5u8; 32]
+    let head = encode_header(123456789u64, stamp, digest)
+    assert(SnapshotHeader.for_stamp(head, stamp) is .Some(h) && h.archive_len == 123456789u64 && h.digest[0] == 0xA5u8)
+    let bad_stamp: [u8; 32] = [0xFFu8; 32]
+    assert(SnapshotHeader.for_stamp(head, bad_stamp).is_none())
+    let bad_head = head
+    bad_head[0] = 0x00u8
+    assert(SnapshotHeader.for_stamp(bad_head, stamp).is_none())
+}
+
+test "gateway HMAC roundtrip, tamper rejection, and health handshake" {
+    let secret = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    let nonce = "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210"
+    let body = std.bytes.of_str("{\"ok\":true,\"slices\":[]}")
+
+    let proof = sign_host_response(secret, nonce, body.view_of())
+    assert(is_lower_hex_32(proof))
+    assert(proof == "ee622b5e6cf8484009ccb62f93c74590c095b335c79d154663044de21627658d")
+    assert(verify_host_response(secret, nonce, body.view_of(), proof))
+
+    // Wrong secret, nonce, empty nonce, modified body, domain swap must fail
+    assert(!verify_host_response("wrong-secret", nonce, body.view_of(), proof))
+    assert(!verify_host_response(secret, "other-nonce", body.view_of(), proof))
+    assert(!verify_host_response(secret, "", body.view_of(), proof))
+    let bad_body = std.bytes.of_str("{\"ok\":false}")
+    assert(!verify_host_response(secret, nonce, bad_body.view_of(), proof))
+
+    let req_proof = sign_host_body(secret, body.view_of())
+    assert(req_proof == "6676d14eb8cb2b955adc7a2db2097b23170af8da2f7110c9efa4967f5d51bb7c")
+    assert(verify_host_body(secret, body.view_of(), req_proof))
+    assert(!verify_host_response(secret, nonce, body.view_of(), req_proof))
+
+    // Uppercase host proof must be rejected
+    let upper_proof = proof.replace("a", "A").replace("b", "B").replace("c", "C").replace("d", "D").replace("e", "E").replace("f", "F")
+    if upper_proof != proof {
+        assert(!verify_host_response(secret, nonce, body.view_of(), upper_proof))
+    }
+
+    // Health proof + HealthReply JSON wire check (including extra unknown runtime fields)
+    assert(health_proof(secret, "short").is_none())
+    let hp = health_proof(secret, nonce)
+    assert(hp is .Some(ref_hp) && ref_hp == "4ce32973405f130a885fc346f0394d9077298ec3d78d71433f1a4d3d99573adf")
+    let reply = HealthReply.new(move hp)
+    assert(reply.authenticates(secret, nonce))
+    assert(!reply.authenticates("wrong", nonce))
+
+    let with_extra = "{\"ok\":true,\"app\":\"ai-cg-studio\",\"desktopProtocol\":1,\"queueDepth\":7,\"desktopProof\":\"${reply.desktop_proof ?? ""}\"}"
+    let parsed_reply = std.json.decode<HealthReply>(with_extra)?
+    assert(parsed_reply.authenticates(secret, nonce))
+
+    // DrainRequest wire shape
+    let drain = DrainRequest.new("http://127.0.0.1:4173", "default")
+    let drain_json = std.json.encode(drain)
+    assert(drain_json == "{\"action\":\"shutdown\",\"windowId\":\"atelier\",\"origin\":\"http://127.0.0.1:4173\",\"sourceProfileId\":\"default\"}")
+}

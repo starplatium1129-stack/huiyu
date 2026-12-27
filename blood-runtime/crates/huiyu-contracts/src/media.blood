@@ -1,0 +1,67 @@
+namespace huiyu_contracts
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase", deny_unknown_fields: true)
+pub struct ImagePrewarmRequest {
+    pub model_id: str
+    pub width: u32
+    pub height: u32
+    pub live_preview: bool = false
+    pub model_switch: bool = false
+    pub recipe_warm: bool = false
+    pub lora_id: Option<str> = .None
+    pub lora_strength: Option<f64> = .None
+    pub prompt: Option<str> = .None
+    pub negative_prompt: Option<str> = .None
+    pub cfg: Option<f64> = .None
+    pub session_id: Option<str> = .None
+}
+
+@derive(std.Json, Copy, Eq, Show)
+pub enum WorkspaceSource {
+    @std.Json(rename: "workspace")
+    Workspace
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(deny_unknown_fields: true)
+pub struct WorkspaceImage {
+    pub source: WorkspaceSource
+    pub alias: str
+    pub sha256: str
+    pub bytes: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ImageUploadReply {
+    pub ok: HttpOk
+    pub name: str
+    @std.Json(omit_empty: true)
+    pub input_reuse: Option<bool> = .None
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoUploadReply {
+    pub ok: HttpOk
+    pub name: str
+    pub bytes: u64
+    @std.Json(omit_empty: true)
+    pub audio_frames: Option<u64> = .None
+}
+
+@derive(std.Json, Eq, Show)
+pub struct VideoPromptPreviewReply {
+    pub ok: HttpOk
+    pub prompt: str
+    @std.Json(omit_empty: true)
+    pub negative: Option<str> = .None
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase", deny_unknown_fields: true)
+pub struct VideoRetryRequest {
+    pub indices: Vec<u64>
+    pub request_key: str
+}

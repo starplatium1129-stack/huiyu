@@ -52,7 +52,7 @@ mod mp4_probe {
         Some(u32::from_be_bytes(b.get(..4)?.try_into().ok()?))
     }
 
-    /// Zero-allocation ISOBMFF box cursor for in-memory MP4 probing.
+    /// Zero-allocation ISOBMFF box cursor (back-ported from `blood-runtime/huiyu-media-core`).
     /// Replaces per-level `Vec` allocations with a stack cursor over `&[u8]`.
     struct BoxCursor<'a> {
         rest: &'a [u8],
@@ -389,6 +389,37 @@ mod mp4_probe {
             return None;
         }
         probe_moov(&moov_bytes?)
+    }
+
+    #[cfg(test)]
+    pub(super) fn probe_bytes(bytes: &[u8]) -> Option<Mp4Sig> {
+        let mut top = BoxCursor::new(bytes);
+        let mut ftyp_ok = false;
+        let mut moov = None;
+        while let Some(tb) = top.next_box() {
+            let (kind, data) = tb.ok()?;
+            if &kind == b"ftyp" {
+                if !(4..=4096).contains(&data.len()) {
+                    return None;
+                }
+                if !matches!(&data[0..4], b"isom" | b"mp41" | b"mp42" | b"iso2" | b"avc1" | b"M4V ") {
+                    return None;
+                }
+                ftyp_ok = true;
+            } else if &kind == b"moov" {
+                if data.len() > MAX_MOOV_BYTES {
+                    return None;
+                }
+                moov = Some(data);
+                if ftyp_ok {
+                    break;
+                }
+            }
+        }
+        if !ftyp_ok {
+            return None;
+        }
+        probe_moov(moov?)
     }
 }
 
@@ -935,5 +966,169 @@ mod tests {
             assert!(!try_use_tail_sidecar(&mp4, &target));
             assert!(!target.exists());
         }
+    }
+
+    #[test]
+    #[ignore]
+    fn bench_wave_and_mp4_probe_vs_blood() {
+        use std::hint::black_box;
+        use std::time::Instant;
+
+        fn make_box(kind: &[u8; 4], payload: &[u8]) -> Vec<u8> {
+            let mut b = Vec::with_capacity(8 + payload.len());
+            b.extend_from_slice(&((8 + payload.len()) as u32).to_be_bytes());
+            b.extend_from_slice(kind);
+            b.extend_from_slice(payload);
+            b
+        }
+
+        // Exact same 48 kHz mono 16-bit streaming WAV fixture as Blood `bench_build_wav`
+        let mut wav = Vec::with_capacity(44 + 192_000);
+        wav.extend_from_slice(b"RIFF");
+        wav.extend_from_slice(&u32::MAX.to_le_bytes());
+        wav.extend_from_slice(b"WAVEfmt ");
+        wav.extend_from_slice(&16u32.to_le_bytes());
+        wav.extend_from_slice(&1u16.to_le_bytes());
+        wav.extend_from_slice(&1u16.to_le_bytes());
+        wav.extend_from_slice(&48_000u32.to_le_bytes());
+        wav.extend_from_slice(&96_000u32.to_le_bytes());
+        wav.extend_from_slice(&2u16.to_le_bytes());
+        wav.extend_from_slice(&16u16.to_le_bytes());
+        wav.extend_from_slice(b"data");
+        wav.extend_from_slice(&0u32.to_le_bytes());
+        wav.resize(44 + 192_000, 0x22);
+
+        // Exact same H.264 720p24 + AAC 48 kHz MP4 fixture as Blood `bench_build_mp4`
+        let mut ftyp_p = Vec::new();
+        ftyp_p.extend_from_slice(b"isom");
+        ftyp_p.extend_from_slice(&512u32.to_be_bytes());
+        let ftyp = make_box(b"ftyp", &ftyp_p);
+
+        let mut tkhd_p = vec![0u8; 84];
+        tkhd_p[40..44].copy_from_slice(&0x0001_0000u32.to_be_bytes());
+        tkhd_p[56..60].copy_from_slice(&0x0001_0000u32.to_be_bytes());
+        tkhd_p[72..76].copy_from_slice(&0x4000_0000u32.to_be_bytes());
+        let tkhd = make_box(b"tkhd", &tkhd_p);
+
+        let mut mdhd_p = vec![0u8; 24];
+        mdhd_p[12..16].copy_from_slice(&24_000u32.to_be_bytes());
+        let mdhd = make_box(b"mdhd", &mdhd_p);
+
+        let mut hdlr_p = vec![0u8; 8];
+        hdlr_p.extend_from_slice(b"vide");
+        let hdlr = make_box(b"hdlr", &hdlr_p);
+
+        let mut stts_p = Vec::new();
+        stts_p.extend_from_slice(&0u32.to_be_bytes());
+        stts_p.extend_from_slice(&1u32.to_be_bytes());
+        stts_p.extend_from_slice(&73u32.to_be_bytes());
+        stts_p.extend_from_slice(&1000u32.to_be_bytes());
+        let stts = make_box(b"stts", &stts_p);
+
+        let avcc = make_box(b"avcC", &[1, 100, 0, 31, 0xFF, 0xE1, 0, 4]);
+        let mut pasp_p = Vec::new();
+        pasp_p.extend_from_slice(&1u32.to_be_bytes());
+        pasp_p.extend_from_slice(&1u32.to_be_bytes());
+        let pasp = make_box(b"pasp", &pasp_p);
+        let colr = make_box(b"colr", b"nclx\x00\x01\x00\x01\x00\x01\x00");
+
+        let mut avc1_p = vec![0u8; 78];
+        avc1_p[24..26].copy_from_slice(&1280u16.to_be_bytes());
+        avc1_p[26..28].copy_from_slice(&720u16.to_be_bytes());
+        avc1_p.extend_from_slice(&avcc);
+        avc1_p.extend_from_slice(&pasp);
+        avc1_p.extend_from_slice(&colr);
+        let avc1 = make_box(b"avc1", &avc1_p);
+
+        let mut stsd_p = Vec::new();
+        stsd_p.extend_from_slice(&0u32.to_be_bytes());
+        stsd_p.extend_from_slice(&1u32.to_be_bytes());
+        stsd_p.extend_from_slice(&avc1);
+        let stsd = make_box(b"stsd", &stsd_p);
+
+        let mut stbl_p = Vec::new();
+        stbl_p.extend_from_slice(&stsd);
+        stbl_p.extend_from_slice(&stts);
+        let minf = make_box(b"minf", &make_box(b"stbl", &stbl_p));
+        let mut mdia_p = Vec::new();
+        mdia_p.extend_from_slice(&mdhd);
+        mdia_p.extend_from_slice(&hdlr);
+        mdia_p.extend_from_slice(&minf);
+        let mut vtrak_p = Vec::new();
+        vtrak_p.extend_from_slice(&tkhd);
+        vtrak_p.extend_from_slice(&make_box(b"mdia", &mdia_p));
+        let vtrak = make_box(b"trak", &vtrak_p);
+
+        let mut amdhd_p = vec![0u8; 24];
+        amdhd_p[12..16].copy_from_slice(&48_000u32.to_be_bytes());
+        let amdhd = make_box(b"mdhd", &amdhd_p);
+        let mut ahdlr_p = vec![0u8; 8];
+        ahdlr_p.extend_from_slice(b"soun");
+        let ahdlr = make_box(b"hdlr", &ahdlr_p);
+        let esds = make_box(b"esds", &[0, 0, 0, 0, 3, 25]);
+        let mut mp4a_p = vec![0u8; 28];
+        mp4a_p[16..18].copy_from_slice(&2u16.to_be_bytes());
+        mp4a_p[24..28].copy_from_slice(&(48_000u32 << 16).to_be_bytes());
+        mp4a_p.extend_from_slice(&esds);
+        let mp4a = make_box(b"mp4a", &mp4a_p);
+        let mut astsd_p = Vec::new();
+        astsd_p.extend_from_slice(&0u32.to_be_bytes());
+        astsd_p.extend_from_slice(&1u32.to_be_bytes());
+        astsd_p.extend_from_slice(&mp4a);
+        let astbl = make_box(b"stbl", &make_box(b"stsd", &astsd_p));
+        let aminf = make_box(b"minf", &astbl);
+        let mut amdia_p = Vec::new();
+        amdia_p.extend_from_slice(&amdhd);
+        amdia_p.extend_from_slice(&ahdlr);
+        amdia_p.extend_from_slice(&aminf);
+        let mut atrak_p = Vec::new();
+        atrak_p.extend_from_slice(&tkhd);
+        atrak_p.extend_from_slice(&make_box(b"mdia", &amdia_p));
+        let atrak = make_box(b"trak", &atrak_p);
+
+        let mut moov_p = Vec::new();
+        moov_p.extend_from_slice(&vtrak);
+        moov_p.extend_from_slice(&atrak);
+        let moov = make_box(b"moov", &moov_p);
+        let mut mp4 = Vec::new();
+        mp4.extend_from_slice(&ftyp);
+        mp4.extend_from_slice(&moov);
+
+        assert_eq!(crate::wave::pcm_video_frames(&wav, 24), Some(48));
+        let sig = mp4_probe::probe_bytes(&mp4).expect("valid mp4");
+        assert_eq!((sig.video.width, sig.video.height), (1280, 720));
+
+        // 1) wave::pcm_video_frames (9 samples x 500_000 iters)
+        let mut w_samples = Vec::new();
+        for _ in 0..9 {
+            let t0 = Instant::now();
+            let mut acc = 0u64;
+            for _ in 0..500_000 {
+                acc = acc.wrapping_add(crate::wave::pcm_video_frames(black_box(&wav), 24).unwrap_or(0));
+            }
+            black_box(acc);
+            w_samples.push(t0.elapsed().as_nanos() as f64 / 500_000.0);
+        }
+        w_samples.sort_by(|a, b| a.total_cmp(b));
+
+        // 2) mp4_probe::probe_bytes (9 samples x 100_000 iters)
+        let mut m_samples = Vec::new();
+        for _ in 0..9 {
+            let t0 = Instant::now();
+            let mut acc = 0u64;
+            for _ in 0..100_000 {
+                if let Some(s) = mp4_probe::probe_bytes(black_box(&mp4)) {
+                    acc = acc.wrapping_add(u64::from(s.video.width) + u64::from(s.video.height));
+                }
+            }
+            black_box(acc);
+            m_samples.push(t0.elapsed().as_nanos() as f64 / 100_000.0);
+        }
+        m_samples.sort_by(|a, b| a.total_cmp(b));
+
+        println!(
+            "RUST_MEDIA_BENCH wave_ns={:.2} mp4_probe_ns={:.2}",
+            w_samples[4], m_samples[4]
+        );
     }
 }

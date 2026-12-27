@@ -11,3 +11,6 @@ pub mod upstream;
 
 // Existing paths are part of the Rust API consumed by the gateway and its desktop adapter.
 pub use huiyu_runtime_distribution::{fast_trust, native_runners, python_extension, sd_cpp_distribution, voxcpm};
+
+#[cfg(test)]
+mod blood_http_bench;

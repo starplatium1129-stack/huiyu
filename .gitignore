@@ -164,4 +164,16 @@ tools/inference/sdcpp-ada/sd-server-png.exe
 tools/inference/sdcpp-ada/.dstorage-*/
 tools/gsv-native/target/
 
+# Blood experimental workspace build artifacts
+blood-runtime/.blood/
+blood-runtime/target/
+blood-runtime/dist/
+blood-runtime/**/*.exe
+blood-runtime/**/*.dll
+blood-runtime/**/*.lib
+blood-runtime/**/*.obj
+blood-runtime/**/*.exp
+blood-runtime/**/*.pdb
+
+
 

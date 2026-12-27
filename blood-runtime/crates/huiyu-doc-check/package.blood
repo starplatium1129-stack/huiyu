@@ -1,0 +1,6 @@
+Package {
+    name: "huiyu_doc_check"
+    version: "0.1.0"
+    entry: "huiyu_doc_check.main"
+    caps: [.Env, .Fs, .Process, .Stdio]
+}

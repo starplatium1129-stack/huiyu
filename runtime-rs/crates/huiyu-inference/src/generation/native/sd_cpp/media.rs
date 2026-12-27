@@ -1190,4 +1190,73 @@ mod tests {
         let decoded = image::open(&sidecar).unwrap().into_rgb8();
         assert_eq!(decoded.dimensions(), (4, 4));
     }
+
+    #[test]
+    #[ignore]
+    fn bench_avi_scanner_vs_blood() {
+        use std::hint::black_box;
+        use std::time::Instant;
+
+        let frame_size = 512 * 1024;
+        let frame_count = 128usize;
+        let mut frame = vec![0x55u8; frame_size];
+        frame[0] = 0xFF;
+        frame[1] = 0xD8;
+        frame[frame_size - 2] = 0xFF;
+        frame[frame_size - 1] = 0xD9;
+
+        let movi_body_len = frame_count * (8 + frame_size);
+        let movi_size = 4 + movi_body_len;
+        let riff_size = 4 + 8 + movi_size;
+        let mut avi = Vec::with_capacity(8 + riff_size);
+        avi.extend_from_slice(b"RIFF");
+        avi.extend_from_slice(&(riff_size as u32).to_le_bytes());
+        avi.extend_from_slice(b"AVI LIST");
+        avi.extend_from_slice(&(movi_size as u32).to_le_bytes());
+        avi.extend_from_slice(b"movi");
+        for i in 0..frame_count {
+            frame[2] = (i & 0xFF) as u8;
+            avi.extend_from_slice(b"00dc");
+            avi.extend_from_slice(&(frame_size as u32).to_le_bytes());
+            avi.extend_from_slice(&frame);
+        }
+
+        // Warmup
+        for _ in 0..3 {
+            let mut s = AviLastFrameScanner::new();
+            s.push(&avi);
+            assert_eq!(s.finish().unwrap().len(), frame_size);
+        }
+
+        let mut whole_ms = Vec::new();
+        for _ in 0..9 {
+            let t0 = Instant::now();
+            let mut s = AviLastFrameScanner::new();
+            s.push(black_box(&avi));
+            let f = s.finish().unwrap();
+            black_box(f[2]);
+            whole_ms.push(t0.elapsed().as_secs_f64() * 1000.0);
+        }
+        whole_ms.sort_by(|a, b| a.total_cmp(b));
+
+        let mut chunk_ms = Vec::new();
+        for _ in 0..9 {
+            let t0 = Instant::now();
+            let mut s = AviLastFrameScanner::new();
+            for chunk in avi.chunks(192 * 1024) {
+                s.push(black_box(chunk));
+            }
+            let f = s.finish().unwrap();
+            black_box(f[2]);
+            chunk_ms.push(t0.elapsed().as_secs_f64() * 1000.0);
+        }
+        chunk_ms.sort_by(|a, b| a.total_cmp(b));
+
+        println!(
+            "RUST_AVI_BENCH bytes={} whole_ms={:.3} chunks_192k_ms={:.3}",
+            avi.len(),
+            whole_ms[4],
+            chunk_ms[4]
+        );
+    }
 }

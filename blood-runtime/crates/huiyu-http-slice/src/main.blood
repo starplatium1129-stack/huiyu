@@ -1,0 +1,34 @@
+namespace huiyu_http_slice
+
+pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict } {
+    provide { std.sys.SystemStdio, std.sys.SystemEnv, std.sys.SystemFs, std.sys.Net.Live, std.sys.Poll.Live, std.sys.Clock.Live, huiyu_sqlite_ffi.Sqlite3Native } {
+        let args = std.os.args()
+        let port: u16 = if args.len() > 0u64 {
+            let parsed = std.num.parse_u64(args[0]) ?? 18765u64
+            if parsed > 0u64 && parsed <= 65535u64 { parsed.to_u16() } else { 18765u16 }
+        } else {
+            18765u16
+        }
+        if args.len() >= 3u64 && (args[1] == "--live" || args[1] == "--live-stateless") {
+            let catalog_path = args[2].clone()
+            let seed_path = if args.len() >= 4u64 { args[3].clone() } else { "" }
+            if args[1] == "--live-stateless" {
+                provide { huiyu_sqlite_ffi.SqliteCatalog.Stateless(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App } {
+                    std.sys.Stdio.write_out("READY LIVE_STATELESS 127.0.0.1:${port}\n")?
+                    http.serve(port)?
+                }
+            } else {
+                provide { huiyu_sqlite_ffi.SqliteCatalog.Native(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App } {
+                    std.sys.Stdio.write_out("READY LIVE 127.0.0.1:${port}\n")?
+                    http.serve(port)?
+                }
+            }
+        } else {
+            provide { CatalogApi.Fixture, CatalogApi.Http.App } {
+                std.sys.Stdio.write_out("READY 127.0.0.1:${port}\n")?
+                http.serve(port)?
+            }
+        }
+    }
+    0u8
+}

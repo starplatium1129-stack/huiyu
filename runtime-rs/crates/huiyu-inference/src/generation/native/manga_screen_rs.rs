@@ -474,6 +474,11 @@ fn bilateral_y_blur_row(
     }
 }
 
+fn bilateral(src: &[f32], size: Size, radius: usize, sigma_space: f64) -> Vec<f32> {
+    let mut scratch = BilateralScratch::new();
+    bilateral_with_scratch(src, size, radius, sigma_space, &mut scratch)
+}
+
 /// Fused L2-resident 3D Bilateral Grid (bit-exact with Paris & Durand 5-pass grid):
 /// - Pass 1 (per `gy` band): Splat each cell into an L1 buffer -> Z-blur into an L2 row buffer
 ///   -> X-blur directly into `scratch.grid[gy]` (eliminates 58.7 MiB `blurred_z` + 2 DRAM passes).
@@ -2021,5 +2026,313 @@ mod tests {
         }
         median_fill_holes(&marked, &hole, &[(0, 0)], 64, size, 4, &mut level);
         assert_eq!(level[11 * size.w + 11], 1);
+    }
+
+    fn synthetic_manga_rgb_for_bench(w: usize, h: usize) -> RgbImage {
+        let mut raw = vec![0u8; w * h * 3];
+        for y in 0..h {
+            let row_off = y * w * 3;
+            let fy = y * 255 / h.max(1);
+            for x in 0..w {
+                let fx = x * 255 / w.max(1);
+                let hash = ((x.wrapping_mul(73856093)) ^ (y.wrapping_mul(19349663))) & 31;
+                let base = (fx * 3 + fy * 5) / 8 + (hash / 2);
+                let val = base.min(245);
+
+                let on_line = ((x + y * 2) % 97 < 3) || ((x * 3 + y) % 131 < 2);
+                let dx = x.abs_diff(w / 3);
+                let dy = y.abs_diff(h / 4);
+                let in_shadow = (dx * dx * 4 + dy * dy * 3) < (w * w / 20);
+                let in_highlight = (x > w * 2 / 3) && (y > h / 3) && (y < h * 2 / 3);
+
+                let lum = if on_line {
+                    18usize
+                } else if in_shadow {
+                    30usize + (hash % 12)
+                } else if in_highlight {
+                    235usize + (hash % 20)
+                } else {
+                    val
+                };
+                let p = row_off + x * 3;
+                raw[p] = (lum + (hash % 7)).min(255) as u8;
+                raw[p + 1] = lum.min(255) as u8;
+                raw[p + 2] = lum.saturating_sub(hash % 5).min(255) as u8;
+            }
+        }
+        RgbImage::from_raw(w as u32, h as u32, raw).expect("valid synthetic RGB image")
+    }
+
+    fn fnv1a64_u8(data: &[u8]) -> u64 {
+        let mut h = 14695981039346656037u64;
+        for &b in data {
+            h = (h ^ u64::from(b)).wrapping_mul(1099511628211);
+        }
+        h
+    }
+
+    fn fnv1a64_bool(data: &[bool]) -> u64 {
+        let mut h = 14695981039346656037u64;
+        for &b in data {
+            h = (h ^ u64::from(u8::from(b))).wrapping_mul(1099511628211);
+        }
+        h
+    }
+
+    fn fnv1a64_f32(data: &[f32]) -> u64 {
+        let mut h = 14695981039346656037u64;
+        for &v in data {
+            for b in v.to_bits().to_le_bytes() {
+                h = (h ^ u64::from(b)).wrapping_mul(1099511628211);
+            }
+        }
+        h
+    }
+
+    fn bench_median_ms<T>(rounds: usize, mut f: impl FnMut() -> T) -> (f64, T) {
+        let _ = f();
+        let mut times = Vec::with_capacity(rounds);
+        let mut last = None;
+        for _ in 0..rounds {
+            let t0 = Instant::now();
+            let v = f();
+            times.push(t0.elapsed().as_secs_f64() * 1000.0);
+            last = Some(v);
+        }
+        times.sort_by(|a, b| a.total_cmp(b));
+        (times[times.len() / 2], last.unwrap())
+    }
+
+    #[test]
+    #[ignore = "Manual head-to-head Rust vs Blood Release parity and performance benchmark"]
+    fn blood_parity_and_bench() {
+        let size = Size { w: 1536, h: 2048 };
+        let k = size.scale();
+        let rounds = 5usize;
+        let rgb = synthetic_manga_rgb_for_bench(size.w, size.h);
+        let opts = json!({
+            "white_point": 0.8,
+            "black_point": 0.3,
+            "light_tone": 0.18,
+            "dark_tone": 0.42,
+            "gradation": 1.0,
+            "white_lines": 0.4,
+            "pen_threshold": 0.3,
+            "screen_lines": 250.0,
+        });
+        let cancel = CancellationToken::new();
+
+        println!(
+            "=== Rust Release MangaScreen Benchmark (1536x2048, rounds={rounds}, rayon_threads={}) ===",
+            rayon::current_num_threads()
+        );
+        let (t_luma, luma) = bench_median_ms(rounds, || {
+            rgb.as_raw()
+                .par_chunks_exact(3)
+                .map(|px| {
+                    let r = u32::from(px[0]);
+                    let g = u32::from(px[1]);
+                    let b = u32::from(px[2]);
+                    ((9798 * r + 19235 * g + 3735 * b + (1 << 14)) >> 15) as f32 / 255.0
+                })
+                .collect::<Vec<f32>>()
+        });
+        println!("rust luma_bt601        : {t_luma:.3} ms (fnv={})", fnv1a64_f32(&luma));
+
+        let (t_gauss, _) = bench_median_ms(rounds, || gaussian(&luma, size, 2.5 * k));
+        println!("rust gaussian(2.5k)    : {t_gauss:.3} ms");
+
+        let box_r = odd_radius(k, 15.0);
+        let (t_box, box_out) = bench_median_ms(rounds, || box_blur(&luma, size, box_r));
+        println!("rust box_blur(15k)     : {t_box:.3} ms (fnv={})", fnv1a64_f32(&box_out));
+
+        let solid: Vec<bool> = gaussian(&luma, size, 1.5 * k)
+            .into_iter()
+            .map(|v| v < 0.22)
+            .collect();
+        let solid_u8: Vec<u8> = solid.iter().map(|&b| u8::from(b)).collect();
+        let (t_ink, ink) = bench_median_ms(rounds, || ink_layer(&luma, size, k, &solid));
+        let ink_u8: Vec<u8> = ink.iter().map(|&b| u8::from(b)).collect();
+        println!("rust ink_layer         : {t_ink:.3} ms (fnv={})", fnv1a64_bool(&ink));
+
+        let bil_r = odd_radius(k, 9.0).max(1);
+        let (t_bil, bil_out) = bench_median_ms(rounds, || bilateral(&luma, size, bil_r, 9.0 * k));
+        println!("rust bilateral         : {t_bil:.3} ms (fnv={})", fnv1a64_f32(&bil_out));
+
+        let (t_val, val) = bench_median_ms(rounds, || value_map(&luma, &ink, size, k, &cancel).unwrap());
+        println!("rust value_map         : {t_val:.3} ms (fnv={})", fnv1a64_f32(&val));
+
+        let (t_tp, lvl) = bench_median_ms(rounds, || {
+            tone_plan(&val, size, k, 0.8, 0.55, 0.3, 600.0)
+        });
+        println!("rust tone_plan         : {t_tp:.3} ms (fnv={})", fnv1a64_u8(&lvl));
+
+        let (t_med, med_out) = bench_median_ms(rounds, || median(&lvl, size, odd_radius(k, 11.0)));
+        println!("rust median(11k)       : {t_med:.3} ms (fnv={})", fnv1a64_u8(&med_out));
+
+        let smooth = gaussian(&val, size, 3.0 * k);
+        let (t_sp, sp_out) = bench_median_ms(rounds, || region_spread(&lvl, &smooth, size));
+        println!("rust region_spread     : {t_sp:.3} ms (fnv={})", fnv1a64_f32(&sp_out));
+
+        let areas = [0.0f32, 0.18, 0.42, 1.0];
+        let cover: Vec<f32> = lvl.iter().map(|&v| areas[v as usize]).collect();
+        let pitch = size.w as f64 / 250.0;
+        let (t_ps, ps_out) = bench_median_ms(rounds, || print_screen(&cover, size, pitch));
+        println!("rust print_screen      : {t_ps:.3} ms (fnv={})", fnv1a64_bool(&ps_out));
+
+        let (t_fin, page) = bench_median_ms(rounds, || finish(&rgb, &opts, None, &cancel).unwrap());
+        println!("rust finish(e2e)       : {t_fin:.3} ms (fnv={})", fnv1a64_bool(&page));
+
+        #[cfg(windows)]
+        {
+            #[repr(C)]
+            #[derive(Clone, Copy)]
+            struct MangaFinishParams {
+                white_point: f64,
+                black_point: f64,
+                light_tone: f32,
+                dark_tone: f32,
+                gradation: f32,
+                pen_threshold: f32,
+                white_lines: f64,
+                screen_lines: f64,
+            }
+
+            let dll_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+                .join("../../../blood-runtime/target/cdylib/huiyu_manga_screen.dll");
+            if !dll_path.exists() {
+                println!("SKIP Blood DLL parity: {:?} not built", dll_path);
+                return;
+            }
+            println!("\n=== In-Process Blood cdylib Parity & Latency Check ({:?}) ===", dll_path);
+            unsafe {
+                let lib = libloading::Library::new(&dll_path).expect("load Blood cdylib");
+                type ThreadHookFn = unsafe extern "C" fn() -> i32;
+                type ThreadLeaveFn = unsafe extern "C" fn();
+                let f_enter: libloading::Symbol<ThreadHookFn> = lib.get(b"blood_thread_enter").unwrap();
+                let f_leave: libloading::Symbol<ThreadLeaveFn> = lib.get(b"blood_thread_leave").unwrap();
+                assert_eq!(f_enter(), 0, "blood_thread_enter failed");
+                type ValueMapFn = unsafe extern "C" fn(*const f32, usize, *const u8, usize, u32, u32, f64, u8, *mut f32, usize) -> i32;
+                type InkLayerFn = unsafe extern "C" fn(*const f32, usize, *const u8, usize, u32, u32, f64, u8, *mut u8, usize) -> i32;
+                type BilateralFn = unsafe extern "C" fn(*const f32, usize, u32, u32, u32, f64, u8, *mut f32, usize) -> i32;
+                type SpreadFn = unsafe extern "C" fn(*const u8, usize, *const f32, usize, u32, u32, u8, *mut f32, usize) -> i32;
+                type PrintScreenFn = unsafe extern "C" fn(*const f32, usize, u32, u32, f64, u8, *mut u8, usize) -> i32;
+                type FinishFn = unsafe extern "C" fn(*const u8, usize, u32, u32, *const MangaFinishParams, *const f32, usize, u8, *mut u8, usize) -> i32;
+
+                let f_bil: libloading::Symbol<BilateralFn> = lib.get(b"huiyu_manga_bilateral_f32").unwrap();
+                let f_ink: libloading::Symbol<InkLayerFn> = lib.get(b"huiyu_manga_ink_layer_u8").unwrap();
+                let f_val: libloading::Symbol<ValueMapFn> = lib.get(b"huiyu_manga_value_map_f32").unwrap();
+                let f_sp: libloading::Symbol<SpreadFn> = lib.get(b"huiyu_manga_region_spread_f32").unwrap();
+                let f_ps: libloading::Symbol<PrintScreenFn> = lib.get(b"huiyu_manga_print_screen_u8").unwrap();
+                let f_fin: libloading::Symbol<FinishFn> = lib.get(b"huiyu_manga_finish_u8").unwrap();
+
+                let n = size.len();
+                let w = size.w as u32;
+                let h = size.h as u32;
+
+                let mut buf_f32 = vec![0.0f32; n];
+                let mut buf_u8 = vec![0u8; n];
+
+                let (tb_bil0, _) = bench_median_ms(rounds, || {
+                    assert_eq!(f_bil(luma.as_ptr(), n, w, h, bil_r as u32, 9.0 * k, 0, buf_f32.as_mut_ptr(), n), 0);
+                });
+                let bil0_max_diff = buf_f32.iter().zip(&bil_out).map(|(a, b)| (a - b).abs()).fold(0.0f32, f32::max);
+                println!("blood-dll bilateral(1:1): {tb_bil0:.3} ms | max_diff={bil0_max_diff:.3e} | fnv={}", fnv1a64_f32(&buf_f32));
+
+                let (tb_bil1, _) = bench_median_ms(rounds, || {
+                    assert_eq!(f_bil(luma.as_ptr(), n, w, h, bil_r as u32, 9.0 * k, 1, buf_f32.as_mut_ptr(), n), 0);
+                });
+                let bil1_max_diff = buf_f32.iter().zip(&bil_out).map(|(a, b)| (a - b).abs()).fold(0.0f32, f32::max);
+                println!("blood-dll bilateral(fsd): {tb_bil1:.3} ms | max_diff={bil1_max_diff:.3e} | fnv={}", fnv1a64_f32(&buf_f32));
+
+                let (tb_ink0, _) = bench_median_ms(rounds, || {
+                    assert_eq!(f_ink(luma.as_ptr(), n, solid_u8.as_ptr(), n, w, h, k, 0, buf_u8.as_mut_ptr(), n), 0);
+                });
+                let ink0_diff = buf_u8.iter().zip(&ink).filter(|&(&a, &b)| (a != 0) != b).count();
+                println!("blood-dll ink_layer(1:1): {tb_ink0:.3} ms | mismatch_px={ink0_diff}");
+
+                let (tb_ink1, _) = bench_median_ms(rounds, || {
+                    assert_eq!(f_ink(luma.as_ptr(), n, solid_u8.as_ptr(), n, w, h, k, 1, buf_u8.as_mut_ptr(), n), 0);
+                });
+                let ink1_diff = buf_u8.iter().zip(&ink).filter(|&(&a, &b)| (a != 0) != b).count();
+                println!("blood-dll ink_layer(fst): {tb_ink1:.3} ms | mismatch_px={ink1_diff}");
+
+                let (tb_val0, _) = bench_median_ms(rounds, || {
+                    assert_eq!(f_val(luma.as_ptr(), n, ink_u8.as_ptr(), n, w, h, k, 0, buf_f32.as_mut_ptr(), n), 0);
+                });
+                let val0_diff = buf_f32.iter().zip(&val).map(|(a, b)| (a - b).abs()).fold(0.0f32, f32::max);
+                println!("blood-dll value_map(1:1): {tb_val0:.3} ms | max_diff={val0_diff:.3e}");
+
+                let (tb_val1, _) = bench_median_ms(rounds, || {
+                    assert_eq!(f_val(luma.as_ptr(), n, ink_u8.as_ptr(), n, w, h, k, 1, buf_f32.as_mut_ptr(), n), 0);
+                });
+                let val1_diff = buf_f32.iter().zip(&val).map(|(a, b)| (a - b).abs()).fold(0.0f32, f32::max);
+                println!("blood-dll value_map(fsd): {tb_val1:.3} ms | max_diff={val1_diff:.3e}");
+
+                let (tb_sp0, _) = bench_median_ms(rounds, || {
+                    assert_eq!(f_sp(lvl.as_ptr(), n, smooth.as_ptr(), n, w, h, 0, buf_f32.as_mut_ptr(), n), 0);
+                });
+                let sp0_diff = buf_f32.iter().zip(&sp_out).map(|(a, b)| (a - b).abs()).fold(0.0f32, f32::max);
+                println!("blood-dll spread(BFS)   : {tb_sp0:.3} ms | max_diff={sp0_diff:.3e}");
+
+                let (tb_sp1, _) = bench_median_ms(rounds, || {
+                    assert_eq!(f_sp(lvl.as_ptr(), n, smooth.as_ptr(), n, w, h, 1, buf_f32.as_mut_ptr(), n), 0);
+                });
+                let sp1_diff = buf_f32.iter().zip(&sp_out).map(|(a, b)| (a - b).abs()).fold(0.0f32, f32::max);
+                println!("blood-dll spread(RLE)   : {tb_sp1:.3} ms | max_diff={sp1_diff:.3e}");
+
+                let (tb_ps0, _) = bench_median_ms(rounds, || {
+                    assert_eq!(f_ps(cover.as_ptr(), n, w, h, pitch, 0, buf_u8.as_mut_ptr(), n), 0);
+                });
+                let ps0_diff = buf_u8.iter().zip(&ps_out).filter(|&(&a, &b)| (a != 0) != b).count();
+                println!("blood-dll screen(1:1)   : {tb_ps0:.3} ms | mismatch_px={ps0_diff}");
+
+                let (tb_ps1, _) = bench_median_ms(rounds, || {
+                    assert_eq!(f_ps(cover.as_ptr(), n, w, h, pitch, 1, buf_u8.as_mut_ptr(), n), 0);
+                });
+                let ps1_diff = buf_u8.iter().zip(&ps_out).filter(|&(&a, &b)| (a != 0) != b).count();
+                println!("blood-dll screen(fast)  : {tb_ps1:.3} ms | mismatch_px={ps1_diff}");
+
+                let params = MangaFinishParams {
+                    white_point: 0.8,
+                    black_point: 0.3,
+                    light_tone: 0.18,
+                    dark_tone: 0.42,
+                    gradation: 1.0,
+                    pen_threshold: 0.3,
+                    white_lines: 0.4,
+                    screen_lines: 250.0,
+                };
+                let (tb_fin0, _) = bench_median_ms(rounds, || {
+                    assert_eq!(f_fin(rgb.as_raw().as_ptr(), rgb.as_raw().len(), w, h, &params, std::ptr::null(), 0, 0, buf_u8.as_mut_ptr(), n), 0);
+                });
+                let fin0_diff = buf_u8.iter().zip(&page).filter(|&(&a, &b)| (a != 0) != b).count();
+                println!("blood-dll finish(1:1)   : {tb_fin0:.3} ms | mismatch_px={fin0_diff}/{n}");
+
+                let (tb_fin1, _) = bench_median_ms(rounds, || {
+                    assert_eq!(f_fin(rgb.as_raw().as_ptr(), rgb.as_raw().len(), w, h, &params, std::ptr::null(), 0, 1, buf_u8.as_mut_ptr(), n), 0);
+                });
+                let fin1_diff = buf_u8.iter().zip(&page).filter(|&(&a, &b)| (a != 0) != b).count();
+                println!("blood-dll finish(fused) : {tb_fin1:.3} ms | mismatch_px={fin1_diff}/{n}");
+
+                f_leave();
+                // Keep the Blood cdylib resident until process exit because Blood's PoolTasks
+                // worker pool registers process-lifetime runtime threads on Windows.
+                std::mem::forget(lib);
+
+                assert!(bil0_max_diff <= 1e-6, "bilateral(1:1) parity failed: {bil0_max_diff}");
+                assert!(bil1_max_diff <= 1e-6, "bilateral(fused) parity failed: {bil1_max_diff}");
+                assert_eq!(ink0_diff, 0, "ink_layer(1:1) parity failed");
+                assert_eq!(ink1_diff, 0, "ink_layer(fast) parity failed");
+                assert!(val0_diff <= 1e-5, "value_map(1:1) parity failed: {val0_diff}");
+                assert!(val1_diff <= 1e-5, "value_map(fused) parity failed: {val1_diff}");
+                assert!(sp0_diff <= 1e-6, "region_spread(BFS) parity failed: {sp0_diff}");
+                assert!(sp1_diff <= 1e-6, "region_spread(RLE) parity failed: {sp1_diff}");
+                assert_eq!(ps0_diff, 0, "print_screen(1:1) parity failed");
+                assert_eq!(ps1_diff, 0, "print_screen(fast) parity failed");
+                assert_eq!(fin0_diff, 0, "finish(1:1) parity failed");
+                assert_eq!(fin1_diff, 0, "finish(fused) parity failed");
+            }
+        }
     }
 }

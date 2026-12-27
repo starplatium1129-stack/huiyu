@@ -1,0 +1,643 @@
+namespace huiyu_sqlite_ffi
+
+/// Native C `sqlite3` FFI bridge (Phase 2 Route A): unlocks concurrent Windows WAL (`-shm`),
+/// FTS5 `trigram`, expression indexes, and `sqlite_stat4` query plans while keeping Blood-side
+/// code 100% free of `std.Unsafe` and statically enforcing close/finalize via `linear` handles.
+pub const SQLITE_OK: i32 = 0i32
+pub const SQLITE_ROW: i32 = 100i32
+pub const SQLITE_DONE: i32 = 101i32
+
+pub extern service Sqlite3Native {
+    fn open_ro(path: std.ffi.CStr, @ptr mut out_db: [u64]) -> i32 = "huiyu_sqlite_open_ro"
+    fn open_rw(path: std.ffi.CStr, @ptr mut out_db: [u64]) -> i32 = "huiyu_sqlite_open_rw"
+    fn close(db: u64) -> i32 = "huiyu_sqlite_close"
+    fn exec(db: u64, sql: std.ffi.CStr) -> i32 = "huiyu_sqlite_exec"
+    fn prepare(db: u64, @ptr sql: [u8], sql_len: i32, @ptr mut out_stmt: [u64]) -> i32 = "huiyu_sqlite_prepare"
+    fn finalize(stmt: u64) -> i32 = "huiyu_sqlite_finalize"
+    fn reset(stmt: u64) -> i32 = "huiyu_sqlite_reset"
+    fn bind_text(stmt: u64, idx: i32, @ptr ptr: [u8], len: i32) -> i32 = "huiyu_sqlite_bind_text"
+    fn bind_i64(stmt: u64, idx: i32, val: i64) -> i32 = "huiyu_sqlite_bind_i64"
+    fn step(stmt: u64) -> i32 = "huiyu_sqlite_step"
+    fn col_i64(stmt: u64, col: i32) -> i64 = "huiyu_sqlite_col_i64"
+    fn col_bytes(stmt: u64, col: i32) -> i32 = "huiyu_sqlite_col_bytes"
+    fn col_copy_text(stmt: u64, col: i32, @ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_sqlite_col_copy_text"
+    fn col_is_null(stmt: u64, col: i32) -> i32 = "huiyu_sqlite_col_is_null"
+    fn errmsg(db: u64, @ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_sqlite_errmsg"
+    fn file_stat(path: std.ffi.CStr, @ptr mut out_stat2: [u64]) -> i32 = "huiyu_sqlite_file_stat"
+    fn file_id(path: std.ffi.CStr, @ptr mut out_id2: [u64]) -> i32 = "huiyu_sqlite_file_id"
+}
+
+@derive(Eq, Show)
+pub struct SqliteError {
+    pub code: i32
+    pub message: str
+}
+
+/// Linear database handle: callers must release it via `SqliteDb.close(move db)` (e.g. `defer`).
+pub linear struct SqliteDb {
+    priv raw: u64
+}
+
+/// Linear prepared statement handle: callers must release it via `SqliteStmt.finalize(move stmt)`.
+pub linear struct SqliteStmt {
+    priv raw: u64
+}
+
+priv fn read_errmsg(raw_db: u64, code: i32) -> SqliteError needs { Sqlite3Native } {
+    if raw_db == 0u64 {
+        return SqliteError { code, message: "sqlite3 error code ${code}" }
+    }
+    let buf: [u8; 512] = [0u8; 512]
+    let n = Sqlite3Native.errmsg(raw_db, mut buf, 512i32)
+    if n <= 0i32 {
+        return SqliteError { code, message: "sqlite3 error code ${code}" }
+    }
+    let len = n.to_u64()
+    let msg = try {
+        std.text.from_utf8_slice(buf[0u64..len])?
+    } catch {
+        std.Malformed { .. } => "sqlite3 error code ${code}"
+    }
+    SqliteError { code, message: msg }
+}
+
+pub fn SqliteDb.open_ro(path: str) -> SqliteDb needs { Sqlite3Native } fails { SqliteError } {
+    let out: [u64; 1] = [0u64]
+    let rc = provide { std.mem.Arena } {
+        let cpath = try {
+            std.ffi.CStr.from_str(path)?
+        } catch {
+            std.Malformed { .. } => fail SqliteError { code: -1i32, message: "path contains NUL byte" }
+        }
+        Sqlite3Native.open_ro(cpath, mut out)
+    }
+    if rc != SQLITE_OK || out[0] == 0u64 {
+        fail SqliteError { code: rc, message: "sqlite3_open_v2(RO) failed for ${path} (rc=${rc})" }
+    }
+    SqliteDb { raw: out[0] }
+}
+
+pub fn SqliteDb.open_rw(path: str) -> SqliteDb needs { Sqlite3Native } fails { SqliteError } {
+    let out: [u64; 1] = [0u64]
+    let rc = provide { std.mem.Arena } {
+        let cpath = try {
+            std.ffi.CStr.from_str(path)?
+        } catch {
+            std.Malformed { .. } => fail SqliteError { code: -1i32, message: "path contains NUL byte" }
+        }
+        Sqlite3Native.open_rw(cpath, mut out)
+    }
+    if rc != SQLITE_OK || out[0] == 0u64 {
+        fail SqliteError { code: rc, message: "sqlite3_open_v2(RW) failed for ${path} (rc=${rc})" }
+    }
+    SqliteDb { raw: out[0] }
+}
+
+pub fn SqliteDb.close(move db: SqliteDb) needs { Sqlite3Native } {
+    let SqliteDb { raw } = db
+    let _ = Sqlite3Native.close(raw)
+}
+
+pub fn SqliteDb.exec(mut db: SqliteDb, sql: str) needs { Sqlite3Native } fails { SqliteError } {
+    let rc = provide { std.mem.Arena } {
+        let csql = try {
+            std.ffi.CStr.from_str(sql)?
+        } catch {
+            std.Malformed { .. } => fail SqliteError { code: -1i32, message: "sql contains NUL byte" }
+        }
+        Sqlite3Native.exec(db.raw, csql)
+    }
+    if rc != SQLITE_OK {
+        fail read_errmsg(db.raw, rc)
+    }
+}
+
+pub fn SqliteDb.prepare(mut db: SqliteDb, sql: str) -> SqliteStmt needs { Sqlite3Native } fails { SqliteError } {
+    let sql_bytes = std.bytes.of_str(sql)
+    let out: [u64; 1] = [0u64]
+    let rc = Sqlite3Native.prepare(db.raw, sql_bytes.view_of(), sql_bytes.len().to_i32(), mut out)
+    if rc != SQLITE_OK || out[0] == 0u64 {
+        fail read_errmsg(db.raw, rc)
+    }
+    SqliteStmt { raw: out[0] }
+}
+
+pub fn SqliteStmt.finalize(move stmt: SqliteStmt) needs { Sqlite3Native } {
+    let SqliteStmt { raw } = stmt
+    let _ = Sqlite3Native.finalize(raw)
+}
+
+pub fn SqliteStmt.reset(mut stmt: SqliteStmt) needs { Sqlite3Native } {
+    let _ = Sqlite3Native.reset(stmt.raw)
+}
+
+pub fn SqliteStmt.bind_text(mut stmt: SqliteStmt, idx: i32, text: str) needs { Sqlite3Native } fails { SqliteError } {
+    let bytes = std.bytes.of_str(text)
+    let rc = Sqlite3Native.bind_text(stmt.raw, idx, bytes.view_of(), bytes.len().to_i32())
+    if rc != SQLITE_OK {
+        fail SqliteError { code: rc, message: "sqlite3_bind_text failed (rc=${rc})" }
+    }
+}
+
+pub fn SqliteStmt.bind_i64(mut stmt: SqliteStmt, idx: i32, val: i64) needs { Sqlite3Native } fails { SqliteError } {
+    let rc = Sqlite3Native.bind_i64(stmt.raw, idx, val)
+    if rc != SQLITE_OK {
+        fail SqliteError { code: rc, message: "sqlite3_bind_int64 failed (rc=${rc})" }
+    }
+}
+
+pub fn SqliteStmt.step(mut stmt: SqliteStmt) -> i32 needs { Sqlite3Native } fails { SqliteError } {
+    let rc = Sqlite3Native.step(stmt.raw)
+    if rc != SQLITE_ROW && rc != SQLITE_DONE {
+        fail SqliteError { code: rc, message: "sqlite3_step failed (rc=${rc})" }
+    }
+    rc
+}
+
+pub fn SqliteStmt.col_i64(stmt: SqliteStmt, col: i32) -> i64 needs { Sqlite3Native } {
+    Sqlite3Native.col_i64(stmt.raw, col)
+}
+
+pub fn SqliteStmt.col_is_null(stmt: SqliteStmt, col: i32) -> bool needs { Sqlite3Native } {
+    Sqlite3Native.col_is_null(stmt.raw, col) != 0i32
+}
+
+pub fn SqliteStmt.col_opt_text(stmt: SqliteStmt, col: i32) -> Option<str> needs { Sqlite3Native } fails { SqliteError } {
+    if stmt.col_is_null(col) {
+        return .None
+    }
+    .Some(stmt.col_text(col)?)
+}
+
+pub fn file_stat(path: str) -> Option<(u64, u64)> needs { Sqlite3Native } {
+    let out: [u64; 2] = [0u64; 2]
+    let rc = provide { std.mem.Arena } {
+        let cpath = try {
+            std.ffi.CStr.from_str(path)?
+        } catch {
+            std.Malformed { .. } => return .None
+        }
+        Sqlite3Native.file_stat(cpath, mut out)
+    }
+    if rc == 0i32 { .Some((out[0], out[1])) } else { .None }
+}
+
+pub fn file_id(path: str) -> Option<(u64, u64)> needs { Sqlite3Native } {
+    let out: [u64; 2] = [0u64; 2]
+    let rc = provide { std.mem.Arena } {
+        let cpath = try {
+            std.ffi.CStr.from_str(path)?
+        } catch {
+            std.Malformed { .. } => return .None
+        }
+        Sqlite3Native.file_id(cpath, mut out)
+    }
+    if rc == 0i32 { .Some((out[0], out[1])) } else { .None }
+}
+
+pub fn SqliteStmt.col_text(stmt: SqliteStmt, col: i32) -> str needs { Sqlite3Native } fails { SqliteError } {
+    // Fast stack path for typical column strings <= 256 B; dynamic fallback for large payloads.
+    let small: [u8; 256] = [0u8; 256]
+    let actual = Sqlite3Native.col_copy_text(stmt.raw, col, mut small, 256i32)
+    if actual <= 0i32 {
+        return ""
+    }
+    let n = actual.to_u64()
+    if n <= 256u64 {
+        return try {
+            std.text.from_utf8_slice(small[0u64..n])?
+        } catch {
+            std.Malformed { .. } => fail SqliteError { code: -2i32, message: "invalid UTF-8 in column ${col}" }
+        }
+    }
+    let big = Vec.filled<u8>(n, 0u8)
+    let _ = Sqlite3Native.col_copy_text(stmt.raw, col, mut big.items.slice_mut(0u64, n), actual)
+    try {
+        std.text.from_utf8(big)?
+    } catch {
+        std.Malformed { .. } => fail SqliteError { code: -2i32, message: "invalid UTF-8 in column ${col}" }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// High-level catalog query records & queries matching `huiyu-catalog-sqlite`
+// ---------------------------------------------------------------------------
+
+@derive(Eq, Show)
+pub struct KindCount {
+    pub kind: str
+    pub deleted: i64
+    pub count: i64
+}
+
+@derive(Eq, Show)
+pub struct RecordHeader {
+    pub id: str
+    pub title: str
+    pub category: str
+    pub rating: str
+    pub revision: i64
+    pub payload_len: i64
+}
+
+@derive(Eq, Show)
+pub struct FtsMatch {
+    pub kind: str
+    pub id: str
+    pub title: str
+}
+
+@derive(Copy, Eq, Show)
+pub struct SeedSummary {
+    pub total_records: i64
+    pub json_assets: i64
+    pub nene_blob_len: i64
+}
+
+pub fn query_kind_counts(mut db: SqliteDb) -> Vec<KindCount> needs { Sqlite3Native } fails { SqliteError } {
+    let stmt = db.prepare(
+        "SELECT kind, deleted, COUNT(*) FROM content_records GROUP BY kind, deleted ORDER BY kind, deleted",
+    )?
+    defer SqliteStmt.finalize(move stmt)
+    let out = Vec.new<KindCount>()
+    while stmt.step()? == SQLITE_ROW {
+        out.push(KindCount {
+            kind: stmt.col_text(0i32)?,
+            deleted: stmt.col_i64(1i32),
+            count: stmt.col_i64(2i32),
+        })
+    }
+    out
+}
+
+pub fn query_record_by_pk(mut db: SqliteDb, kind: str, id: str) -> Option<RecordHeader> needs { Sqlite3Native } fails { SqliteError } {
+    let stmt = db.prepare(
+        "SELECT id, title, category, rating, revision, length(payload) FROM content_records WHERE kind = ? AND id = ?",
+    )?
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_text(1i32, kind)?
+    stmt.bind_text(2i32, id)?
+    if stmt.step()? != SQLITE_ROW {
+        return .None
+    }
+    .Some(RecordHeader {
+        id: stmt.col_text(0i32)?,
+        title: stmt.col_text(1i32)?,
+        category: stmt.col_text(2i32)?,
+        rating: stmt.col_text(3i32)?,
+        revision: stmt.col_i64(4i32),
+        payload_len: stmt.col_i64(5i32),
+    })
+}
+
+pub fn query_character_page(mut db: SqliteDb, limit: i64, offset: i64) -> Vec<RecordHeader> needs { Sqlite3Native } fails { SqliteError } {
+    let stmt = db.prepare(
+        "SELECT id, title, category, rating, revision, length(payload) FROM content_records WHERE kind = ? AND deleted = 0 ORDER BY sort_order, id LIMIT ? OFFSET ?",
+    )?
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_text(1i32, "character")?
+    stmt.bind_i64(2i32, limit)?
+    stmt.bind_i64(3i32, offset)?
+    let out = Vec.new<RecordHeader>()
+    while stmt.step()? == SQLITE_ROW {
+        out.push(RecordHeader {
+            id: stmt.col_text(0i32)?,
+            title: stmt.col_text(1i32)?,
+            category: stmt.col_text(2i32)?,
+            rating: stmt.col_text(3i32)?,
+            revision: stmt.col_i64(4i32),
+            payload_len: stmt.col_i64(5i32),
+        })
+    }
+    out
+}
+
+pub fn query_character_page_covering(mut db: SqliteDb, limit: i64, offset: i64) -> Vec<str> needs { Sqlite3Native } fails { SqliteError } {
+    let stmt = db.prepare(
+        "SELECT id FROM content_records WHERE kind = ? AND deleted = 0 ORDER BY sort_order, id LIMIT ? OFFSET ?",
+    )?
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_text(1i32, "character")?
+    stmt.bind_i64(2i32, limit)?
+    stmt.bind_i64(3i32, offset)?
+    let out = Vec.new<str>()
+    while stmt.step()? == SQLITE_ROW {
+        out.push(stmt.col_text(0i32)?)
+    }
+    out
+}
+
+pub fn query_character_profile_ids(mut db: SqliteDb, limit: i64) -> Vec<(str, str)> needs { Sqlite3Native } fails { SqliteError } {
+    let stmt = db.prepare(
+        "SELECT id, COALESCE(json_extract(payload, '$.profile.id'), '') FROM content_records WHERE kind = 'character' AND deleted = 0 ORDER BY sort_order, id LIMIT ?",
+    )?
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_i64(1i32, limit)?
+    let out = Vec.new<(str, str)>()
+    while stmt.step()? == SQLITE_ROW {
+        out.push((stmt.col_text(0i32)?, stmt.col_text(1i32)?))
+    }
+    out
+}
+
+priv fn utf8_char_width(b0: u8) -> u64 {
+    if b0 < 0x80u8 { 1u64 }
+    else if (b0 & 0xE0u8) == 0xC0u8 { 2u64 }
+    else if (b0 & 0xF0u8) == 0xE0u8 { 3u64 }
+    else { 4u64 }
+}
+
+/// Builds up to 8 deduplicated single-trigram FTS5 clauses (`"abc" AND "def"`) compatible with
+/// `detail=none` FTS5 tables (`catalog_search`), matching `huiyu_core::search_index::push_fts_trigram_clause`.
+pub fn fts5_trigram_clause(term: str) -> Option<str> {
+    let bs = std.bytes.of_str(term)
+    let n = bs.len()
+    let char_offsets = Vec.new<u64>()
+    let pos: u64 = 0u64
+    while pos < n {
+        if bs[pos] == 0u8 {
+            return .None
+        }
+        char_offsets.push(pos)
+        let w = utf8_char_width(bs[pos])
+        if pos + w > n {
+            return .None
+        }
+        pos += w
+    }
+    let char_count = char_offsets.len()
+    if char_count < 3u64 {
+        return .None
+    }
+    let last = char_count - 3u64
+    let grams = Vec.new<str>()
+    let prev_t: u64 = std.u64.MAX
+    for idx in 0u64..8u64 {
+        let t = (last * idx) / 7u64
+        if t == prev_t {
+            continue
+        }
+        prev_t = t
+        let gstart = char_offsets[t]
+        let gend = if t + 3u64 < char_count { char_offsets[t + 3u64] } else { n }
+        grams.push(term[gstart..gend].clone())
+    }
+    grams.sort()
+    let out = ""
+    let emitted: u64 = 0u64
+    let prev_gram = ""
+    for g in grams {
+        if emitted > 0u64 && g == prev_gram {
+            continue
+        }
+        if emitted > 0u64 {
+            out.push(" AND ")
+        }
+        out.push("\"")
+        out.push(g.replace("\"", "\"\""))
+        out.push("\"")
+        prev_gram = g.clone()
+        emitted += 1u64
+    }
+    if emitted == 0u64 { .None } else { .Some(out) }
+}
+
+/// FTS5 `trigram` full-text search against production `catalog_search` virtual table
+/// (not supported by pure-Blood `bsqlite 0.0.25`).
+pub fn query_fts_trigram(mut db: SqliteDb, term: str, limit: i64) -> Vec<FtsMatch> needs { Sqlite3Native } fails { SqliteError } {
+    let stmt = db.prepare(
+        "SELECT cr.kind, cr.id, cr.title FROM catalog_search JOIN content_records cr ON cr.rowid = catalog_search.rowid WHERE catalog_search MATCH ? AND cr.deleted = 0 LIMIT ?",
+    )?
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_text(1i32, term)?
+    stmt.bind_i64(2i32, limit)?
+    let out = Vec.new<FtsMatch>()
+    while stmt.step()? == SQLITE_ROW {
+        out.push(FtsMatch {
+            kind: stmt.col_text(0i32)?,
+            id: stmt.col_text(1i32)?,
+            title: stmt.col_text(2i32)?,
+        })
+    }
+    out
+}
+
+/// Production-style catalog search: narrows candidates with up to 8 `detail=none` FTS5 trigrams
+/// (`"g0" AND "g1" ...`) + exact `instr(cr.search_text, ?) > 0` verification when `len >= 3` chars,
+/// falling back to direct `instr` substring scan for 1-2 char queries.
+pub fn query_search_catalog(mut db: SqliteDb, term: str, limit: i64) -> Vec<FtsMatch> needs { Sqlite3Native } fails { SqliteError } {
+    let trimmed = term.trim()
+    if trimmed.is_empty() {
+        return Vec.new<FtsMatch>()
+    }
+    if fts5_trigram_clause(trimmed) is .Some(clause) {
+        let stmt = db.prepare(
+            "SELECT cr.kind, cr.id, cr.title FROM catalog_search JOIN content_records cr ON cr.rowid = catalog_search.rowid WHERE catalog_search MATCH ? AND cr.deleted = 0 AND instr(cr.search_text, ?) > 0 ORDER BY cr.sort_order, cr.id LIMIT ?",
+        )?
+        defer SqliteStmt.finalize(move stmt)
+        stmt.bind_text(1i32, clause)?
+        stmt.bind_text(2i32, trimmed)?
+        stmt.bind_i64(3i32, limit)?
+        let out = Vec.new<FtsMatch>()
+        while stmt.step()? == SQLITE_ROW {
+            out.push(FtsMatch {
+                kind: stmt.col_text(0i32)?,
+                id: stmt.col_text(1i32)?,
+                title: stmt.col_text(2i32)?,
+            })
+        }
+        return out
+    }
+    let stmt = db.prepare(
+        "SELECT kind, id, title FROM content_records WHERE deleted = 0 AND instr(search_text, ?) > 0 ORDER BY sort_order, id LIMIT ?",
+    )?
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_text(1i32, trimmed)?
+    stmt.bind_i64(2i32, limit)?
+    let out = Vec.new<FtsMatch>()
+    while stmt.step()? == SQLITE_ROW {
+        out.push(FtsMatch {
+            kind: stmt.col_text(0i32)?,
+            id: stmt.col_text(1i32)?,
+            title: stmt.col_text(2i32)?,
+        })
+    }
+    out
+}
+
+pub fn query_seed_summary(mut db: SqliteDb) -> SeedSummary needs { Sqlite3Native } fails { SqliteError } {
+    let s1 = db.prepare("SELECT COUNT(*) FROM seed_records")?
+    defer SqliteStmt.finalize(move s1)
+    let total_records = if s1.step()? == SQLITE_ROW { s1.col_i64(0i32) } else { 0i64 }
+
+    let s2 = db.prepare("SELECT COUNT(*) FROM seed_json_assets")?
+    defer SqliteStmt.finalize(move s2)
+    let json_assets = if s2.step()? == SQLITE_ROW { s2.col_i64(0i32) } else { 0i64 }
+
+    let s3 = db.prepare("SELECT length(record) FROM seed_records WHERE kind = ? AND id = ?")?
+    defer SqliteStmt.finalize(move s3)
+    s3.bind_text(1i32, "character")?
+    s3.bind_text(2i32, "nene")?
+    let nene_blob_len = if s3.step()? == SQLITE_ROW { s3.col_i64(0i32) } else { -1i64 }
+
+    SeedSummary {
+        total_records,
+        json_assets,
+        nene_blob_len,
+    }
+}
+
+@derive(Eq, Show)
+pub struct CatalogPageItem {
+    pub kind: str
+    pub id: str
+    pub revision: i64
+    pub sort_order: i64
+    pub created_at: Option<str>
+    pub updated_at: Option<str>
+    pub title: str
+    pub character_id: str
+    pub category: str
+    pub rating: str
+}
+
+@derive(Eq, Show)
+pub struct FullRecord {
+    pub kind: str
+    pub id: str
+    pub revision: i64
+    pub sort_order: i64
+    pub created_at: Option<str>
+    pub updated_at: Option<str>
+    pub payload_json: str
+}
+
+@derive(Eq, Show)
+pub struct CatalogFilter {
+    pub kind: str
+    pub search: str = ""
+    pub character: str = ""
+    pub category: str = ""
+    pub rating: str = ""
+    pub sort: str = ""
+    pub page: i64 = 1i64
+    pub page_size: i64 = 24i64
+}
+
+@derive(Eq, Show)
+pub struct CatalogPageResult {
+    pub version: i64
+    pub items: Vec<CatalogPageItem>
+    pub total: i64
+    pub page: i64
+    pub page_size: i64
+}
+
+@derive(Eq, Show)
+pub struct RelationsResult {
+    pub version: i64
+    pub character_id: str
+    pub owner_id: Option<str>
+    pub has_graph: bool
+    pub graph_json: Option<str>
+}
+
+@derive(Eq, Show)
+pub struct BlueprintsResult {
+    pub version: i64
+    pub blueprints_json: Vec<str>
+}
+
+@derive(Copy, Eq, Show)
+pub struct PoolStats {
+    pub rss_bytes: u64
+    pub peak_rss_bytes: u64
+    pub opens: u64
+    pub reopens: u64
+    pub queries: u64
+    pub stmt_cache_hits: u64
+    pub stmt_cache_misses: u64
+}
+
+/// Safe, FFI-encapsulated Blood service boundary for read-only catalog queries over native `sqlite3`.
+/// Consumer crates (like `huiyu_http_slice`) only depend on `SqliteCatalog` and never touch `Sqlite3Native`.
+pub service SqliteCatalog {
+    fn kind_counts() -> Vec<KindCount> fails { SqliteError }
+    fn record_by_pk(kind: str, id: str) -> Option<RecordHeader> fails { SqliteError }
+    fn character_page(limit: i64, offset: i64) -> Vec<RecordHeader> fails { SqliteError }
+    fn search_fts(term: str, limit: i64) -> Vec<FtsMatch> fails { SqliteError }
+    fn record_full(kind: str, id: str) -> Option<FullRecord> fails { SqliteError }
+    fn query_catalog(filter: CatalogFilter) -> CatalogPageResult fails { SqliteError }
+    fn character_relations(id: str) -> Option<RelationsResult> fails { SqliteError }
+    fn character_blueprints(id: str) -> BlueprintsResult fails { SqliteError }
+    fn pool_stats() -> PoolStats fails { SqliteError }
+    fn evict_connection() fails { SqliteError }
+}
+
+/// Legacy stateless open/close-per-request layer retained for apples-to-apples A/B benchmarking
+/// against the persistent pooled `SqliteCatalog.Native` layer.
+pub layer SqliteCatalog.Stateless(move db_path: str): SqliteCatalog needs { Sqlite3Native } {
+    fn kind_counts() -> Vec<KindCount> fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_kind_counts(mut db)?
+    }
+
+    fn record_by_pk(kind: str, id: str) -> Option<RecordHeader> fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_record_by_pk(mut db, kind, id)?
+    }
+
+    fn character_page(limit: i64, offset: i64) -> Vec<RecordHeader> fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_character_page(mut db, limit, offset)?
+    }
+
+    fn search_fts(term: str, limit: i64) -> Vec<FtsMatch> fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_search_catalog(mut db, term, limit)?
+    }
+
+    fn record_full(kind: str, id: str) -> Option<FullRecord> fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_record_full(mut db, kind, id)?
+    }
+
+    fn query_catalog(filter: CatalogFilter) -> CatalogPageResult fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_catalog_filtered(mut db, filter)?
+    }
+
+    fn character_relations(id: str) -> Option<RelationsResult> fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_character_relations(mut db, id)?
+    }
+
+    fn character_blueprints(id: str) -> BlueprintsResult fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_character_blueprints(mut db, id)?
+    }
+
+    fn pool_stats() -> PoolStats fails { SqliteError } {
+        PoolStats {
+            rss_bytes: std.perf.rss_bytes() ?? 0u64,
+            peak_rss_bytes: std.perf.peak_rss_bytes() ?? 0u64,
+            opens: 0u64,
+            reopens: 0u64,
+            queries: 0u64,
+            stmt_cache_hits: 0u64,
+            stmt_cache_misses: 0u64,
+        }
+    }
+
+    fn evict_connection() fails { SqliteError } {
+        ()
+    }
+}

@@ -1,0 +1,414 @@
+namespace huiyu_manga_screen_cabi
+
+@repr(C) @derive(Copy)
+pub struct MangaFinishParams {
+    pub white_point: f64
+    pub black_point: f64
+    pub light_tone: f32
+    pub dark_tone: f32
+    pub gradation: f32
+    pub pen_threshold: f32
+    pub white_lines: f64
+    pub screen_lines: f64
+}
+
+priv fn to_options(p: MangaFinishParams) -> huiyu_manga_screen.FinishOptions {
+    huiyu_manga_screen.FinishOptions {
+        white_point: p.white_point,
+        black_point: p.black_point,
+        light_tone: p.light_tone,
+        dark_tone: p.dark_tone,
+        gradation: p.gradation,
+        white_lines: p.white_lines,
+        pen_threshold: p.pen_threshold,
+        screen_lines: p.screen_lines,
+    }
+}
+
+@export("huiyu_manga_luma_bt601")
+pub fn export_luma_bt601(rgb: [u8], width: u32, height: u32, mut out: [f32]) -> i32 {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let n = w * h
+    if rgb.len() != n * 3 || out.len() != n { return -1 }
+    let res = provide { std.tasks.PoolTasks } {
+        huiyu_manga_screen.luma_bt601(rgb, huiyu_manga_screen.Size { w, h })
+    }
+    for i in 0..n { out[i] = res[i] }
+    0
+}
+
+@export("huiyu_manga_gaussian_f32")
+pub fn export_gaussian_f32(src: [f32], width: u32, height: u32, sigma: f64, mut out: [f32]) -> i32 {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let n = w * h
+    if src.len() != n || out.len() != n { return -1 }
+    let res = provide { std.tasks.PoolTasks } {
+        huiyu_manga_screen.gaussian(src, huiyu_manga_screen.Size { w, h }, sigma)
+    }
+    for i in 0..n { out[i] = res[i] }
+    0
+}
+
+@export("huiyu_manga_box_blur_f32")
+pub fn export_box_blur_f32(src: [f32], width: u32, height: u32, radius: u32, fast: u8, mut out: [f32]) -> i32 {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let n = w * h
+    if src.len() != n || out.len() != n { return -1 }
+    let size = huiyu_manga_screen.Size { w, h }
+    let res = provide { std.tasks.PoolTasks } {
+        if fast != 0u8 {
+            huiyu_manga_screen.box_blur_par(src, size, radius.to_u64())
+        } else {
+            huiyu_manga_screen.box_blur(src, size, radius.to_u64())
+        }
+    }
+    for i in 0..n { out[i] = res[i] }
+    0
+}
+
+@export("huiyu_manga_bilateral_f32")
+pub fn export_bilateral_f32(
+    src: [f32],
+    width: u32,
+    height: u32,
+    radius: u32,
+    sigma_space: f64,
+    fast: u8,
+    mut out: [f32],
+) -> i32 {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let n = w * h
+    if src.len() != n || out.len() != n { return -1 }
+    let size = huiyu_manga_screen.Size { w, h }
+    let res = provide { std.tasks.PoolTasks } {
+        if fast != 0u8 {
+            let scratch = huiyu_manga_screen.BilateralScratch.new()
+            huiyu_manga_screen.bilateral_fast(src, size, radius.to_u64(), sigma_space, mut scratch)
+        } else {
+            huiyu_manga_screen.bilateral(src, size, radius.to_u64(), sigma_space)
+        }
+    }
+    for i in 0..n { out[i] = res[i] }
+    0
+}
+
+@export("huiyu_manga_ink_layer_u8")
+pub fn export_ink_layer_u8(
+    luma: [f32],
+    solid: [u8],
+    width: u32,
+    height: u32,
+    k: f64,
+    fast: u8,
+    mut out: [u8],
+) -> i32 {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let n = w * h
+    if luma.len() != n || solid.len() != n || out.len() != n { return -1 }
+    let size = huiyu_manga_screen.Size { w, h }
+    let res = provide { std.tasks.PoolTasks } {
+        if fast != 0u8 {
+            huiyu_manga_screen.ink_layer_fast(luma, size, k, solid)
+        } else {
+            huiyu_manga_screen.ink_layer(luma, size, k, solid)
+        }
+    }
+    for i in 0..n { out[i] = res[i] }
+    0
+}
+
+@export("huiyu_manga_value_map_f32")
+pub fn export_value_map_f32(
+    luma: [f32],
+    ink: [u8],
+    width: u32,
+    height: u32,
+    k: f64,
+    fast: u8,
+    mut out: [f32],
+) -> i32 {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let n = w * h
+    if luma.len() != n || ink.len() != n || out.len() != n { return -1 }
+    let size = huiyu_manga_screen.Size { w, h }
+    let res = provide { std.tasks.PoolTasks } {
+        if fast != 0u8 {
+            huiyu_manga_screen.value_map_fast(luma, ink, size, k)
+        } else {
+            huiyu_manga_screen.value_map(luma, ink, size, k)
+        }
+    }
+    for i in 0..n { out[i] = res[i] }
+    0
+}
+
+@export("huiyu_manga_median_u8")
+pub fn export_median_u8(src: [u8], width: u32, height: u32, radius: u32, mut out: [u8]) -> i32 {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let n = w * h
+    if src.len() != n || out.len() != n { return -1 }
+    let res = provide { std.tasks.PoolTasks } {
+        huiyu_manga_screen.median(src, huiyu_manga_screen.Size { w, h }, radius.to_u64())
+    }
+    for i in 0..n { out[i] = res[i] }
+    0
+}
+
+@export("huiyu_manga_tone_plan_u8")
+pub fn export_tone_plan_u8(
+    value: [f32],
+    width: u32,
+    height: u32,
+    k: f64,
+    white: f64,
+    split: f64,
+    black: f64,
+    min_region: f64,
+    mut out: [u8],
+) -> i32 {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let n = w * h
+    if value.len() != n || out.len() != n { return -1 }
+    let res = provide { std.tasks.PoolTasks } {
+        huiyu_manga_screen.tone_plan(
+            value,
+            huiyu_manga_screen.Size { w, h },
+            k,
+            white,
+            split,
+            black,
+            min_region,
+        )
+    }
+    for i in 0..n { out[i] = res[i] }
+    0
+}
+
+@export("huiyu_manga_region_spread_f32")
+pub fn export_region_spread_f32(
+    level: [u8],
+    value: [f32],
+    width: u32,
+    height: u32,
+    fast: u8,
+    mut out: [f32],
+) -> i32 {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let n = w * h
+    if level.len() != n || value.len() != n || out.len() != n { return -1 }
+    let size = huiyu_manga_screen.Size { w, h }
+    let res = if fast != 0u8 {
+        huiyu_manga_screen.region_spread_rle(level, value, size)
+    } else {
+        huiyu_manga_screen.region_spread(level, value, size)
+    }
+    for i in 0..n { out[i] = res[i] }
+    0
+}
+
+@export("huiyu_manga_print_screen_u8")
+pub fn export_print_screen_u8(
+    cover: [f32],
+    width: u32,
+    height: u32,
+    pitch: f64,
+    fast: u8,
+    mut out: [u8],
+) -> i32 {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let n = w * h
+    if cover.len() != n || out.len() != n { return -1 }
+    let size = huiyu_manga_screen.Size { w, h }
+    let res = provide { std.tasks.PoolTasks } {
+        if fast != 0u8 {
+            huiyu_manga_screen.print_screen_fast(cover, size, pitch)
+        } else {
+            huiyu_manga_screen.print_screen(cover, size, pitch)
+        }
+    }
+    for i in 0..n { out[i] = res[i] }
+    0
+}
+
+@export("huiyu_manga_finish_u8")
+pub fn export_finish_u8(
+    rgb: [u8],
+    width: u32,
+    height: u32,
+    params: MangaFinishParams,
+    pen: [f32],
+    fast: u8,
+    mut out: [u8],
+) -> i32 {
+    let w = width.to_u64()
+    let h = height.to_u64()
+    let n = w * h
+    if rgb.len() != n * 3 || out.len() != n { return -1 }
+    if pen.len() != 0 && pen.len() != n { return -2 }
+    let size = huiyu_manga_screen.Size { w, h }
+    let opts = to_options(params)
+    let pen_opt = if pen.len() == n { Option<[f32]>.Some(pen) } else { Option<[f32]>.None }
+    let res = provide { std.tasks.PoolTasks } {
+        if fast != 0u8 {
+            huiyu_manga_screen.finish_fast(rgb, size, opts, pen_opt)
+        } else {
+            huiyu_manga_screen.finish(rgb, size, opts, pen_opt)
+        }
+    }
+    for i in 0..n { out[i] = res[i] }
+    0
+}
+
+priv fn median_ns(mut times: Vec<u64>) -> u64 {
+    times.sort()
+    times[times.len() / 2]
+}
+
+priv fn fmt_ms(ns: u64) -> str {
+    let whole = ns / 1_000_000u64
+    let frac = (ns % 1_000_000u64) / 1_000u64
+    let pad = if frac < 10 { "00" } else if frac < 100 { "0" } else { "" }
+    "${whole}.${pad}${frac} ms"
+}
+
+priv fn report_stage(name: str, ns: u64, allocs: u64, bytes: u64, hash: u64) needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let mb = bytes / 1_048_576u64
+    let line = "${name}: ${fmt_ms(ns)} (allocs=${allocs}, heap=${mb} MiB, fnv=${hash})\n"
+    std.sys.Stdio.write_out(line)?
+}
+
+priv fn bench_f32(rounds: u64, f: () -> Vec<f32>) -> (u64, u64, u64, u64) {
+    let warm = f()
+    let h = huiyu_manga_screen.fnv1a64_f32(warm)
+    let times = Vec.with_capacity<u64>(rounds)
+    let last_allocs: u64 = 0
+    let last_bytes: u64 = 0
+    for _r in 0..rounds {
+        let a0 = std.perf.heap_allocs()
+        let b0 = std.perf.heap_bytes()
+        let t0 = std.perf.now_ns()
+        let v = f()
+        let dt = std.perf.now_ns() - t0
+        last_allocs = std.perf.heap_allocs() - a0
+        last_bytes = std.perf.heap_bytes() - b0
+        let _ = v.len().black_box()
+        times.push(dt)
+    }
+    (median_ns(mut times), last_allocs, last_bytes, h)
+}
+
+priv fn bench_u8(rounds: u64, f: () -> Vec<u8>) -> (u64, u64, u64, u64) {
+    let warm = f()
+    let h = huiyu_manga_screen.fnv1a64_u8(warm)
+    let times = Vec.with_capacity<u64>(rounds)
+    let last_allocs: u64 = 0
+    let last_bytes: u64 = 0
+    for _r in 0..rounds {
+        let a0 = std.perf.heap_allocs()
+        let b0 = std.perf.heap_bytes()
+        let t0 = std.perf.now_ns()
+        let v = f()
+        let dt = std.perf.now_ns() - t0
+        last_allocs = std.perf.heap_allocs() - a0
+        last_bytes = std.perf.heap_bytes() - b0
+        let _ = v.len().black_box()
+        times.push(dt)
+    }
+    (median_ns(mut times), last_allocs, last_bytes, h)
+}
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.SystemStdio, std.tasks.PoolTasks } {
+        let size = huiyu_manga_screen.Size { w: 1536, h: 2048 }
+        let k = size.scale()
+        let opts = huiyu_manga_screen.FinishOptions.default()
+        let rounds: u64 = 5
+        let threads = std.tasks.Tasks.width()
+        std.sys.Stdio.write_out("=== Blood 0.0.25 MangaScreen Benchmark (1536x2048, rounds=${rounds}, threads=${threads}, pure kernel time) ===\n")?
+
+        let rgb = huiyu_manga_screen.synthetic_manga_rgb(size)
+        let luma = huiyu_manga_screen.luma_bt601(rgb, size)
+        let blurred_solid = huiyu_manga_screen.gaussian(luma, size, 1.5 * k)
+        let solid = Vec.filled<u8>(size.len(), 0u8)
+        for i in 0..size.len() {
+            if blurred_solid[i] < 0.22f32 { solid[i] = 1u8 }
+        }
+        let ink = huiyu_manga_screen.ink_layer(luma, size, k, solid)
+        let val = huiyu_manga_screen.value_map(luma, ink, size, k)
+        let lvl = huiyu_manga_screen.tone_plan(val, size, k, opts.white_point, (opts.white_point + opts.black_point) / 2.0, opts.black_point, 600.0)
+        let smooth = huiyu_manga_screen.gaussian(val, size, 3.0 * k)
+        let areas: [f32; 4] = [0.0f32, opts.light_tone, opts.dark_tone, 1.0f32]
+        let cover = Vec.filled<f32>(size.len(), 0.0f32)
+        for i in 0..size.len() { cover[i] = areas[lvl[i].to_u64()] }
+
+        let (t, a, b, h) = bench_f32(rounds) { => huiyu_manga_screen.luma_bt601(rgb, size) }
+        report_stage("luma_bt601         ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_f32(rounds) { => huiyu_manga_screen.gaussian(luma, size, 2.5 * k) }
+        report_stage("gaussian(2.5k)     ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_f32(rounds) { => huiyu_manga_screen.box_blur(luma, size, huiyu_manga_screen.odd_radius(k, 15.0)) }
+        report_stage("box_blur(1:1)      ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_f32(rounds) { => huiyu_manga_screen.box_blur_par(luma, size, huiyu_manga_screen.odd_radius(k, 15.0)) }
+        report_stage("box_blur(par)      ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_u8(rounds) { => huiyu_manga_screen.ink_layer(luma, size, k, solid) }
+        report_stage("ink_layer(1:1)     ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_u8(rounds) { => huiyu_manga_screen.ink_layer_fast(luma, size, k, solid) }
+        report_stage("ink_layer(fast)    ", t, a, b, h)?
+
+        let bil_r = huiyu_manga_screen.max_u64(huiyu_manga_screen.odd_radius(k, 9.0), 1)
+        let (t, a, b, h) = bench_f32(rounds) { => huiyu_manga_screen.bilateral(luma, size, bil_r, 9.0 * k) }
+        report_stage("bilateral(1:1)     ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_f32(rounds) { =>
+            let s = huiyu_manga_screen.BilateralScratch.new()
+            huiyu_manga_screen.bilateral_fast(luma, size, bil_r, 9.0 * k, mut s)
+        }
+        report_stage("bilateral(fused)   ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_f32(rounds) { => huiyu_manga_screen.value_map(luma, ink, size, k) }
+        report_stage("value_map(1:1)     ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_f32(rounds) { => huiyu_manga_screen.value_map_fast(luma, ink, size, k) }
+        report_stage("value_map(fused)   ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_u8(rounds) { => huiyu_manga_screen.median(lvl, size, huiyu_manga_screen.odd_radius(k, 11.0)) }
+        report_stage("median(11k)        ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_u8(rounds) { => huiyu_manga_screen.tone_plan(val, size, k, opts.white_point, (opts.white_point + opts.black_point) / 2.0, opts.black_point, 600.0) }
+        report_stage("tone_plan          ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_f32(rounds) { => huiyu_manga_screen.region_spread(lvl, smooth, size) }
+        report_stage("region_spread(BFS) ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_f32(rounds) { => huiyu_manga_screen.region_spread_rle(lvl, smooth, size) }
+        report_stage("region_spread(RLE) ", t, a, b, h)?
+
+        let pitch = size.w.to_f64() / opts.screen_lines
+        let (t, a, b, h) = bench_u8(rounds) { => huiyu_manga_screen.print_screen(cover, size, pitch) }
+        report_stage("print_screen(1:1)  ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_u8(rounds) { => huiyu_manga_screen.print_screen_fast(cover, size, pitch) }
+        report_stage("print_screen(fast) ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_u8(rounds) { => huiyu_manga_screen.finish(rgb, size, opts, Option<[f32]>.None) }
+        report_stage("finish(1:1)        ", t, a, b, h)?
+
+        let (t, a, b, h) = bench_u8(rounds) { => huiyu_manga_screen.finish_fast(rgb, size, opts, Option<[f32]>.None) }
+        report_stage("finish(fused+fast) ", t, a, b, h)?
+    }
+    0
+}

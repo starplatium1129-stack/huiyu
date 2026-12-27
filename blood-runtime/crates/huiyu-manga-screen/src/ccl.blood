@@ -1,0 +1,558 @@
+namespace huiyu_manga_screen
+
+@derive(Copy)
+pub struct RleRun {
+    pub y: u32
+    pub x0: u32
+    pub x1: u32
+}
+
+priv fn dsu_find(mut parent: [u32], start: u32) -> u32 {
+    let x = start
+    while parent[x.to_u64()] != x {
+        let p = parent[x.to_u64()]
+        parent[x.to_u64()] = parent[p.to_u64()]
+        x = p
+    }
+    x
+}
+
+/// 2-pass scanline run-length Union-Find CCL matching `manga_screen_rs::components_runs`.
+@overflow(wrap)
+pub fn components_runs(
+    size: Size,
+    diagonal: bool,
+    selected: u64 -> bool,
+    keep: (u64, u64, u64) -> bool,
+    on_run: (u64, u64, u64) -> (),
+) {
+    let w = size.w
+    let h = size.h
+    if w == 0 || h == 0 {
+        return
+    }
+    let runs = Vec.with_capacity<RleRun>(h * 4)
+    let parent = Vec.with_capacity<u32>(h * 4)
+    let prev_start: u64 = 0
+    let prev_end: u64 = 0
+
+    for y in 0..h {
+        let row_base = y * w
+        let cur_start = runs.len()
+        let x: u64 = 0
+        while x < w {
+            if !selected(row_base + x) {
+                x += 1
+            } else {
+                let x0 = x
+                x += 1
+                while x < w && selected(row_base + x) {
+                    x += 1
+                }
+                let id = runs.len().to_u32()
+                runs.push(RleRun {
+                    y: y.to_u32(),
+                    x0: x0.to_u32(),
+                    x1: x.to_u32(),
+                })
+                parent.push(id)
+            }
+        }
+        let cur_end = runs.len()
+        if prev_start < prev_end && cur_start < cur_end {
+            let pi = prev_start
+            let ci = cur_start
+            while pi < prev_end && ci < cur_end {
+                let pr = runs[pi]
+                let cr = runs[ci]
+                let overlap = if diagonal {
+                    pr.x0 <= cr.x1 && cr.x0 <= pr.x1
+                } else {
+                    pr.x0 < cr.x1 && cr.x0 < pr.x1
+                }
+                if overlap {
+                    let ra = dsu_find(mut parent, pi.to_u32())
+                    let rb = dsu_find(mut parent, ci.to_u32())
+                    if ra != rb {
+                        if ra < rb {
+                            parent[rb.to_u64()] = ra
+                        } else {
+                            parent[ra.to_u64()] = rb
+                        }
+                    }
+                }
+                if pr.x1 <= cr.x1 {
+                    pi += 1
+                } else {
+                    ci += 1
+                }
+            }
+        }
+        prev_start = cur_start
+        prev_end = cur_end
+    }
+
+    if runs.is_empty() {
+        return
+    }
+    let n = runs.len()
+    let area = Vec.filled<u64>(n, 0)
+    let min_x = Vec.filled<u32>(n, std.u32.MAX)
+    let max_x = Vec.filled<u32>(n, 0u32)
+    let min_y = Vec.filled<u32>(n, std.u32.MAX)
+    let max_y = Vec.filled<u32>(n, 0u32)
+
+    for i in 0..n {
+        let root = dsu_find(mut parent, i.to_u32()).to_u64()
+        parent[i] = root.to_u32()
+        let r = runs[i]
+        area[root] = area[root] + (r.x1 - r.x0).to_u64()
+        if r.x0 < min_x[root] {
+            min_x[root] = r.x0
+        }
+        let rx_last = r.x1 - 1u32
+        if rx_last > max_x[root] {
+            max_x[root] = rx_last
+        }
+        if r.y < min_y[root] {
+            min_y[root] = r.y
+        }
+        if r.y > max_y[root] {
+            max_y[root] = r.y
+        }
+    }
+
+    let accepted = Vec.filled<u8>(n, 0u8)
+    for i in 0..n {
+        if area[i] > 0 {
+            let bw = (max_x[i] - min_x[i] + 1u32).to_u64()
+            let bh = (max_y[i] - min_y[i] + 1u32).to_u64()
+            if keep(area[i], bw, bh) {
+                accepted[i] = 1u8
+            }
+        }
+    }
+
+    for i in 0..n {
+        if accepted[parent[i].to_u64()] != 0u8 {
+            let r = runs[i]
+            on_run(r.y.to_u64(), r.x0.to_u64(), r.x1.to_u64())
+        }
+    }
+}
+
+/// Fast zero-closure CCL driver: scans pre-built or direct `mask` bytes matching `val`
+/// (or non-zero when `match_eq == false`), avoiding 3.15M indirect closure calls per pass.
+@overflow(wrap)
+priv fn finalize_runs(
+    mut runs: Vec<RleRun>,
+    mut parent: Vec<u32>,
+    keep: (u64, u64, u64) -> bool,
+    on_run: (u64, u64, u64) -> (),
+) {
+    if runs.is_empty() {
+        return
+    }
+    let n = runs.len()
+    let area = Vec.filled<u64>(n, 0)
+    let min_x = Vec.filled<u32>(n, std.u32.MAX)
+    let max_x = Vec.filled<u32>(n, 0u32)
+    let min_y = Vec.filled<u32>(n, std.u32.MAX)
+    let max_y = Vec.filled<u32>(n, 0u32)
+
+    for i in 0..n {
+        let root = dsu_find(mut parent, i.to_u32()).to_u64()
+        parent[i] = root.to_u32()
+        let r = runs[i]
+        area[root] = area[root] + (r.x1 - r.x0).to_u64()
+        if r.x0 < min_x[root] { min_x[root] = r.x0 }
+        let rx_last = r.x1 - 1u32
+        if rx_last > max_x[root] { max_x[root] = rx_last }
+        if r.y < min_y[root] { min_y[root] = r.y }
+        if r.y > max_y[root] { max_y[root] = r.y }
+    }
+
+    let accepted = Vec.filled<u8>(n, 0u8)
+    for i in 0..n {
+        if area[i] > 0 {
+            let bw = (max_x[i] - min_x[i] + 1u32).to_u64()
+            let bh = (max_y[i] - min_y[i] + 1u32).to_u64()
+            if keep(area[i], bw, bh) {
+                accepted[i] = 1u8
+            }
+        }
+    }
+
+    for i in 0..n {
+        if accepted[parent[i].to_u64()] != 0u8 {
+            let r = runs[i]
+            on_run(r.y.to_u64(), r.x0.to_u64(), r.x1.to_u64())
+        }
+    }
+}
+
+@overflow(wrap)
+priv fn link_scanline(
+    runs: [RleRun],
+    mut parent: [u32],
+    prev_start: u64,
+    prev_end: u64,
+    cur_start: u64,
+    cur_end: u64,
+    diagonal: bool,
+) {
+    if prev_start >= prev_end || cur_start >= cur_end {
+        return
+    }
+    let pi = prev_start
+    let ci = cur_start
+    while pi < prev_end && ci < cur_end {
+        let pr = runs[pi]
+        let cr = runs[ci]
+        let overlap = if diagonal {
+            pr.x0 <= cr.x1 && cr.x0 <= pr.x1
+        } else {
+            pr.x0 < cr.x1 && cr.x0 < pr.x1
+        }
+        if overlap {
+            let ra = dsu_find(mut parent, pi.to_u32())
+            let rb = dsu_find(mut parent, ci.to_u32())
+            if ra != rb {
+                if ra < rb {
+                    parent[rb.to_u64()] = ra
+                } else {
+                    parent[ra.to_u64()] = rb
+                }
+            }
+        }
+        if pr.x1 <= cr.x1 {
+            pi += 1
+        } else {
+            ci += 1
+        }
+    }
+}
+
+@derive(Copy, Eq)
+pub enum Connectivity {
+    Four
+    Eight
+}
+
+@derive(Copy, Eq)
+pub enum MaskMatch {
+    NonZero
+    Exact(u8)
+}
+
+/// Zero-closure scanline CCL matching `mask` according to `matcher` with 4- or 8-connectivity.
+@overflow(wrap)
+pub fn components_runs_u8(
+    mask: [u8],
+    size: Size,
+    conn: Connectivity,
+    matcher: MaskMatch,
+    keep: (u64, u64, u64) -> bool,
+    on_run: (u64, u64, u64) -> (),
+) {
+    let w = size.w
+    let h = size.h
+    if w == 0 || h == 0 { return }
+    let diagonal = conn is .Eight
+    let runs = Vec.with_capacity<RleRun>(h * 4)
+    let parent = Vec.with_capacity<u32>(h * 4)
+    let prev_start: u64 = 0
+    let prev_end: u64 = 0
+    for y in 0..h {
+        let row = mask[y * w..(y + 1) * w]
+        let cur_start = runs.len()
+        let x: u64 = 0
+        match matcher {
+            .Exact(target) => {
+                while x < w {
+                    if row[x] != target {
+                        x += 1
+                    } else {
+                        let x0 = x
+                        x += 1
+                        while x < w && row[x] == target { x += 1 }
+                        let id = runs.len().to_u32()
+                        runs.push(RleRun { y: y.to_u32(), x0: x0.to_u32(), x1: x.to_u32() })
+                        parent.push(id)
+                    }
+                }
+            }
+            .NonZero => {
+                while x < w {
+                    if row[x] == 0u8 {
+                        x += 1
+                    } else {
+                        let x0 = x
+                        x += 1
+                        while x < w && row[x] != 0u8 { x += 1 }
+                        let id = runs.len().to_u32()
+                        runs.push(RleRun { y: y.to_u32(), x0: x0.to_u32(), x1: x.to_u32() })
+                        parent.push(id)
+                    }
+                }
+            }
+        }
+        let cur_end = runs.len()
+        link_scanline(runs, mut parent, prev_start, prev_end, cur_start, cur_end, diagonal)
+        prev_start = cur_start
+        prev_end = cur_end
+    }
+    finalize_runs(mut runs, mut parent, keep, on_run)
+}
+
+/// Zero-closure scanline CCL directly over `(blurred, local)` for `ink_layer` pass 1.
+@overflow(wrap)
+priv fn components_runs_ink_cand(
+    blurred: [f32],
+    local: [f32],
+    size: Size,
+    keep: (u64, u64, u64) -> bool,
+    on_run: (u64, u64, u64) -> (),
+) {
+    let w = size.w
+    let h = size.h
+    if w == 0 || h == 0 { return }
+    let runs = Vec.with_capacity<RleRun>(h * 4)
+    let parent = Vec.with_capacity<u32>(h * 4)
+    let prev_start: u64 = 0
+    let prev_end: u64 = 0
+    for y in 0..h {
+        let brow = blurred[y * w..(y + 1) * w]
+        let lrow = local[y * w..(y + 1) * w]
+        let cur_start = runs.len()
+        let x: u64 = 0
+        while x < w {
+            let bv = brow[x]
+            if !(bv < lrow[x] - 0.07f32 && bv < 0.65f32) {
+                x += 1
+            } else {
+                let x0 = x
+                x += 1
+                while x < w {
+                    let b2 = brow[x]
+                    if b2 < lrow[x] - 0.07f32 && b2 < 0.65f32 {
+                        x += 1
+                    } else {
+                        break
+                    }
+                }
+                let id = runs.len().to_u32()
+                runs.push(RleRun { y: y.to_u32(), x0: x0.to_u32(), x1: x.to_u32() })
+                parent.push(id)
+            }
+        }
+        let cur_end = runs.len()
+        link_scanline(runs, mut parent, prev_start, prev_end, cur_start, cur_end, true)
+        prev_start = cur_start
+        prev_end = cur_end
+    }
+    finalize_runs(mut runs, mut parent, keep, on_run)
+}
+
+@overflow(wrap)
+priv fn ink_layer_impl(luma: [f32], size: Size, k: f64, solid: [u8], par_box: bool) -> Vec<u8> needs { std.tasks.Tasks } {
+    let blurred = gaussian(luma, size, 0.7 * k)
+    let local = if par_box {
+        box_blur_par(blurred, size, odd_radius(k, 15.0))
+    } else {
+        box_blur(blurred, size, odd_radius(k, 15.0))
+    }
+    let ink = solid.to_vec()
+    let w = size.w
+    let k2 = k * k
+    components_runs_ink_cand(
+        blurred,
+        local,
+        size,
+        { area, bw, bh =>
+            let area_f = area.to_f64()
+            let long_side = max_u64(bw, bh).to_f64()
+            (long_side >= 10.0 * k
+                && area_f >= 12.0 * k2
+                && area_f < 0.6 * (bw * bh).to_f64() + 40.0 * k2)
+                || area_f >= 400.0 * k2
+        },
+        { y, x0, x1 =>
+            let row = y * w
+            for x in x0..x1 {
+                ink[row + x] = 1u8
+            }
+        },
+    )
+    let result = Vec.filled<u8>(size.len(), 0u8)
+    components_runs_u8(
+        ink,
+        size,
+        .Eight,
+        .NonZero,
+        { area, _bw, _bh => area.to_f64() >= 6.0 * k2 },
+        { y, x0, x1 =>
+            let row = y * w
+            for x in x0..x1 {
+                result[row + x] = 1u8
+            }
+        },
+    )
+    result
+}
+
+pub fn ink_layer(luma: [f32], size: Size, k: f64, solid: [u8]) -> Vec<u8> needs { std.tasks.Tasks } {
+    ink_layer_impl(luma, size, k, solid, false)
+}
+
+pub fn ink_layer_fast(luma: [f32], size: Size, k: f64, solid: [u8]) -> Vec<u8> needs { std.tasks.Tasks } {
+    ink_layer_impl(luma, size, k, solid, true)
+}
+
+@overflow(wrap)
+priv fn erode_h_row(src: [u8], sbase: u64, mut dst: [u8], dbase: u64, w: u64, left: u64, right: u64) {
+    if left == 1 && right == 0 && w >= 2 {
+        dst[dbase] = src[sbase]
+        for x in 1..w {
+            dst[dbase + x] = src[sbase + x - 1] & src[sbase + x]
+        }
+    } else if left == 1 && right == 1 && w >= 3 {
+        dst[dbase] = src[sbase] & src[sbase + 1]
+        for x in 1..(w - 1) {
+            dst[dbase + x] = src[sbase + x - 1] & src[sbase + x] & src[sbase + x + 1]
+        }
+        dst[dbase + w - 1] = src[sbase + w - 2] & src[sbase + w - 1]
+    } else {
+        for x in 0..w {
+            let lo = sat_sub(x, left)
+            let hi = min_u64(x + right, w - 1)
+            let ok: u8 = 1u8
+            for k in lo..=hi {
+                if src[sbase + k] == 0u8 {
+                    ok = 0u8
+                    break
+                }
+            }
+            dst[dbase + x] = ok
+        }
+    }
+}
+
+/// Morphological box erosion matching `manga_screen_rs::erode`.
+@overflow(wrap)
+pub fn erode(src: [u8], size: Size, width: u64) -> Vec<u8> needs { std.tasks.Tasks } {
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    let left = width / 2
+    let right = sat_sub(width, 1) / 2
+    let band = choose_band(h, n)
+
+    let across = Vec.filled<u8>(n, 0u8)
+    if n < 32_768 || h <= 1 {
+        for y in 0..h {
+            erode_h_row(src, y * w, mut across, y * w, w, left, right)
+        }
+    } else {
+        std.tasks.par_for_chunks_mut(mut across, band * w) { chunk_idx, mut dst =>
+            let base_y = chunk_idx * band
+            let rows = dst.len() / w
+            for ly in 0..rows {
+                let y = base_y + ly
+                erode_h_row(src, y * w, mut dst, ly * w, w, left, right)
+            }
+        }
+    }
+
+    let out = Vec.filled<u8>(n, 0u8)
+    if n < 32_768 || h <= 1 {
+        for y in 0..h {
+            let dbase = y * w
+            if left == 1 && right == 0 && h >= 2 {
+                if y == 0 {
+                    for x in 0..w { out[dbase + x] = across[x] }
+                } else {
+                    let pbase = (y - 1) * w
+                    for x in 0..w { out[dbase + x] = across[pbase + x] & across[dbase + x] }
+                }
+            } else if left == 1 && right == 1 && h >= 3 {
+                let pbase = sat_sub(y, 1) * w
+                let nbase = min_u64(y + 1, h - 1) * w
+                for x in 0..w {
+                    out[dbase + x] = across[pbase + x] & across[dbase + x] & across[nbase + x]
+                }
+            } else {
+                let ylo = sat_sub(y, left)
+                let yhi = min_u64(y + right, h - 1)
+                for x in 0..w {
+                    let ok: u8 = 1u8
+                    for yy in ylo..=yhi {
+                        if across[yy * w + x] == 0u8 {
+                            ok = 0u8
+                            break
+                        }
+                    }
+                    out[dbase + x] = ok
+                }
+            }
+        }
+    } else {
+        std.tasks.par_for_chunks_mut(mut out, band * w) { chunk_idx, mut dst =>
+            let base_y = chunk_idx * band
+            let rows = dst.len() / w
+            for ly in 0..rows {
+                let y = base_y + ly
+                let dbase = ly * w
+                let cbase = y * w
+                if left == 1 && right == 0 && h >= 2 {
+                    if y == 0 {
+                        for x in 0..w { dst[dbase + x] = across[cbase + x] }
+                    } else {
+                        let pbase = (y - 1) * w
+                        for x in 0..w { dst[dbase + x] = across[pbase + x] & across[cbase + x] }
+                    }
+                } else if left == 1 && right == 1 && h >= 3 {
+                    let pbase = sat_sub(y, 1) * w
+                    let nbase = min_u64(y + 1, h - 1) * w
+                    for x in 0..w {
+                        dst[dbase + x] = across[pbase + x] & across[cbase + x] & across[nbase + x]
+                    }
+                } else {
+                    let ylo = sat_sub(y, left)
+                    let yhi = min_u64(y + right, h - 1)
+                    for x in 0..w {
+                        let ok: u8 = 1u8
+                        for yy in ylo..=yhi {
+                            if across[yy * w + x] == 0u8 {
+                                ok = 0u8
+                                break
+                            }
+                        }
+                        dst[dbase + x] = ok
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
+pub fn white_cut(candidates: [u8], size: Size, k: f64) -> Vec<u8> needs { std.tasks.Tasks } {
+    let kept = Vec.filled<u8>(size.len(), 0u8)
+    let w = size.w
+    components_runs_u8(
+        candidates,
+        size,
+        .Eight,
+        .NonZero,
+        { _area, bw, bh => max_u64(bw, bh).to_f64() >= 40.0 * k },
+        { y, x0, x1 =>
+            let row = y * w
+            for x in x0..x1 {
+                kept[row + x] = 1u8
+            }
+        },
+    )
+    let erode_w: u64 = if k < 1.6 { 2 } else { 3 }
+    erode(kept, size, erode_w)
+}

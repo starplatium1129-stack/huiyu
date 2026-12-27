@@ -1,0 +1,235 @@
+namespace huiyu_media_core
+
+priv fn bench_make_mp4_box(kind: str, payload: [u8]) -> Vec<u8> {
+    let b = std.bytes.Bytes.with_capacity(8u64 + payload.len())
+    b.push_u32_be((8u64 + payload.len()).to_u32())
+    b.push_str(kind)
+    b.push_bytes(payload)
+    std.bytes.Bytes.into_vec(move b)
+}
+
+priv fn bench_build_mp4() -> Vec<u8> {
+    let ftyp_p = std.bytes.Bytes.new()
+    ftyp_p.push_str("isom")
+    ftyp_p.push_u32_be(512u32)
+    let ftyp = bench_make_mp4_box("ftyp", ftyp_p.view_of())
+
+    let tkhd_p = Vec.filled<u8>(84u64, 0u8)
+    let tk_s = tkhd_p.items.slice_mut(0u64, 84u64)
+    std.bytes.store_u32_be_slice(mut tk_s, 40u64, 0x0001_0000u32)
+    std.bytes.store_u32_be_slice(mut tk_s, 56u64, 0x0001_0000u32)
+    std.bytes.store_u32_be_slice(mut tk_s, 72u64, 0x4000_0000u32)
+    let tkhd = bench_make_mp4_box("tkhd", tkhd_p.view_of())
+
+    let mdhd_p = Vec.filled<u8>(24u64, 0u8)
+    std.bytes.store_u32_be_slice(mut mdhd_p.items.slice_mut(0u64, 24u64), 12u64, 24000u32)
+    let mdhd = bench_make_mp4_box("mdhd", mdhd_p.view_of())
+
+    let hdlr_p = std.bytes.Bytes.new()
+    for _i in 0u64..8u64 { hdlr_p.push_byte(0u8) }
+    hdlr_p.push_str("vide")
+    let hdlr = bench_make_mp4_box("hdlr", hdlr_p.view_of())
+
+    let stts_p = std.bytes.Bytes.new()
+    stts_p.push_u32_be(0u32)
+    stts_p.push_u32_be(1u32)
+    stts_p.push_u32_be(73u32)
+    stts_p.push_u32_be(1000u32)
+    let stts = bench_make_mp4_box("stts", stts_p.view_of())
+
+    let avcc_p: Vec<u8> = [1u8, 100u8, 0u8, 31u8, 0xFFu8, 0xE1u8, 0u8, 4u8]
+    let avcc = bench_make_mp4_box("avcC", avcc_p.view_of())
+    let pasp_p = std.bytes.Bytes.new()
+    pasp_p.push_u32_be(1u32)
+    pasp_p.push_u32_be(1u32)
+    let pasp = bench_make_mp4_box("pasp", pasp_p.view_of())
+    let colr = bench_make_mp4_box("colr", std.bytes.of_str("nclx\x00\x01\x00\x01\x00\x01\x00").view_of())
+
+    let avc1_p = std.bytes.Bytes.new()
+    let header78 = Vec.filled<u8>(78u64, 0u8)
+    let h78 = header78.items.slice_mut(0u64, 78u64)
+    std.bytes.store_u16_be_slice(mut h78, 24u64, 1280u16)
+    std.bytes.store_u16_be_slice(mut h78, 26u64, 720u16)
+    avc1_p.push_bytes(header78.view_of())
+    avc1_p.push_bytes(avcc.view_of())
+    avc1_p.push_bytes(pasp.view_of())
+    avc1_p.push_bytes(colr.view_of())
+    let avc1 = bench_make_mp4_box("avc1", avc1_p.view_of())
+
+    let stsd_p = std.bytes.Bytes.new()
+    stsd_p.push_u32_be(0u32)
+    stsd_p.push_u32_be(1u32)
+    stsd_p.push_bytes(avc1.view_of())
+    let stsd = bench_make_mp4_box("stsd", stsd_p.view_of())
+
+    let stbl_p = std.bytes.Bytes.new()
+    stbl_p.push_bytes(stsd.view_of())
+    stbl_p.push_bytes(stts.view_of())
+    let stbl = bench_make_mp4_box("stbl", stbl_p.view_of())
+    let minf = bench_make_mp4_box("minf", stbl.view_of())
+
+    let mdia_p = std.bytes.Bytes.new()
+    mdia_p.push_bytes(mdhd.view_of())
+    mdia_p.push_bytes(hdlr.view_of())
+    mdia_p.push_bytes(minf.view_of())
+    let mdia = bench_make_mp4_box("mdia", mdia_p.view_of())
+
+    let trak_p = std.bytes.Bytes.new()
+    trak_p.push_bytes(tkhd.view_of())
+    trak_p.push_bytes(mdia.view_of())
+    let vtrak = bench_make_mp4_box("trak", trak_p.view_of())
+
+    // Audio track
+    let amdhd_p = Vec.filled<u8>(24u64, 0u8)
+    std.bytes.store_u32_be_slice(mut amdhd_p.items.slice_mut(0u64, 24u64), 12u64, 48000u32)
+    let amdhd = bench_make_mp4_box("mdhd", amdhd_p.view_of())
+    let ahdlr_p = std.bytes.Bytes.new()
+    for _i in 0u64..8u64 { ahdlr_p.push_byte(0u8) }
+    ahdlr_p.push_str("soun")
+    let ahdlr = bench_make_mp4_box("hdlr", ahdlr_p.view_of())
+
+    let esds_p: Vec<u8> = [0u8, 0u8, 0u8, 0u8, 3u8, 25u8]
+    let esds = bench_make_mp4_box("esds", esds_p.view_of())
+    let mp4a_h = Vec.filled<u8>(28u64, 0u8)
+    let mh = mp4a_h.items.slice_mut(0u64, 28u64)
+    std.bytes.store_u16_be_slice(mut mh, 16u64, 2u16)
+    std.bytes.store_u32_be_slice(mut mh, 24u64, 48000u32 << 16u32)
+    let mp4a_p = std.bytes.Bytes.new()
+    mp4a_p.push_bytes(mp4a_h.view_of())
+    mp4a_p.push_bytes(esds.view_of())
+    let mp4a = bench_make_mp4_box("mp4a", mp4a_p.view_of())
+
+    let astsd_p = std.bytes.Bytes.new()
+    astsd_p.push_u32_be(0u32)
+    astsd_p.push_u32_be(1u32)
+    astsd_p.push_bytes(mp4a.view_of())
+    let astsd = bench_make_mp4_box("stsd", astsd_p.view_of())
+    let astbl = bench_make_mp4_box("stbl", astsd.view_of())
+    let aminf = bench_make_mp4_box("minf", astbl.view_of())
+    let amdia_p = std.bytes.Bytes.new()
+    amdia_p.push_bytes(amdhd.view_of())
+    amdia_p.push_bytes(ahdlr.view_of())
+    amdia_p.push_bytes(aminf.view_of())
+    let amdia = bench_make_mp4_box("mdia", amdia_p.view_of())
+    let atrak_p = std.bytes.Bytes.new()
+    atrak_p.push_bytes(tkhd.view_of())
+    atrak_p.push_bytes(amdia.view_of())
+    let atrak = bench_make_mp4_box("trak", atrak_p.view_of())
+
+    let moov_p = std.bytes.Bytes.new()
+    moov_p.push_bytes(vtrak.view_of())
+    moov_p.push_bytes(atrak.view_of())
+    let moov = bench_make_mp4_box("moov", moov_p.view_of())
+
+    let file = std.bytes.Bytes.new()
+    file.push_bytes(ftyp.view_of())
+    file.push_bytes(moov.view_of())
+    std.bytes.Bytes.into_vec(move file)
+}
+
+priv fn bench_build_wav() -> Vec<u8> {
+    let payload_len: u32 = 192000u32
+    let b = std.bytes.Bytes.with_capacity(44u64 + payload_len.to_u64())
+    b.push_str("RIFF")
+    b.push_u32_le(0xFFFF_FFFFu32)
+    b.push_str("WAVE")
+    b.push_str("fmt ")
+    b.push_u32_le(16u32)
+    b.push_u16_le(1u16)
+    b.push_u16_le(1u16)
+    b.push_u32_le(48000u32)
+    b.push_u32_le(96000u32)
+    b.push_u16_le(2u16)
+    b.push_u16_le(16u16)
+    b.push_str("data")
+    b.push_u32_le(0u32)
+    let zeros = Vec.filled<u8>(payload_len.to_u64(), 0x22u8)
+    b.push_bytes(zeros.view_of())
+    std.bytes.Bytes.into_vec(move b)
+}
+
+/// 64 MiB MJPEG AVI (128 frames x 512 KiB) matching the Rust benchmark fixture.
+priv fn bench_build_avi_64m() -> Vec<u8> {
+    let frame_size: u64 = 512u64 * 1024u64
+    let frame_count: u64 = 128u64
+    let frame = Vec.filled<u8>(frame_size, 0x55u8)
+    frame[0] = 0xFFu8
+    frame[1] = 0xD8u8
+    frame[frame_size - 2u64] = 0xFFu8
+    frame[frame_size - 1u64] = 0xD9u8
+
+    let movi_body_len = frame_count * (8u64 + frame_size)
+    let movi_size = 4u64 + movi_body_len
+    let riff_size = 4u64 + 8u64 + movi_size
+    let b = std.bytes.Bytes.with_capacity(8u64 + riff_size)
+    b.push_str("RIFF")
+    b.push_u32_le(riff_size.to_u32())
+    b.push_str("AVI ")
+    b.push_str("LIST")
+    b.push_u32_le(movi_size.to_u32())
+    b.push_str("movi")
+    for i in 0u64..frame_count {
+        frame[2] = (i & 0xFFu64).to_u8()
+        b.push_str("00dc")
+        b.push_u32_le(frame_size.to_u32())
+        b.push_bytes(frame.view_of())
+    }
+    std.bytes.Bytes.into_vec(move b)
+}
+
+pub fn bench_wave_pcm_video_frames(mut b: std.perf.Bencher) -> u64 {
+    let wav = bench_build_wav()
+    let v = wav.view_of()
+    let acc: u64 = 0u64
+    while b.step() {
+        acc = acc.wrapping_add(pcm_video_frames(v, 24u64) ?? 0u64)
+    }
+    acc
+}
+
+pub fn bench_mp4_probe_720p_aac(mut b: std.perf.Bencher) -> u64 {
+    let mp4 = bench_build_mp4()
+    let v = mp4.view_of()
+    let acc: u64 = 0u64
+    while b.step() {
+        if probe_mp4_bytes(v) is .Some(sig) {
+            acc = acc.wrapping_add(sig.video.width.to_u64() + sig.video.height.to_u64())
+        }
+    }
+    acc
+}
+
+pub fn bench_avi_scan_64m_whole(mut b: std.perf.Bencher) -> u64 {
+    let avi = bench_build_avi_64m()
+    let v = avi.view_of()
+    let acc: u64 = 0u64
+    while b.step() {
+        let s = AviLastFrameScanner.new()
+        s.push(v)
+        if AviLastFrameScanner.finish(move s) is .Some(frame) {
+            acc = acc.wrapping_add(frame.len() + frame[2].to_u64())
+        }
+    }
+    acc
+}
+
+pub fn bench_avi_scan_64m_192k_chunks(mut b: std.perf.Bencher) -> u64 {
+    let avi = bench_build_avi_64m()
+    let v = avi.view_of()
+    let total = v.len()
+    let chunk: u64 = 192u64 * 1024u64
+    let acc: u64 = 0u64
+    while b.step() {
+        let s = AviLastFrameScanner.new()
+        let off: u64 = 0u64
+        while off < total {
+            let end = if off + chunk < total { off + chunk } else { total }
+            s.push(v[off..end])
+            off = end
+        }
+        if AviLastFrameScanner.finish(move s) is .Some(frame) {
+            acc = acc.wrapping_add(frame.len() + frame[2].to_u64())
+        }
+    }
+    acc
+}

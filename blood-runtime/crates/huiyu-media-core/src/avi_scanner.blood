@@ -1,0 +1,405 @@
+namespace huiyu_media_core
+
+/// Lightweight streaming RIFF/`movi` `00dc` chunk scanner matching
+/// `runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/media.rs::AviLastFrameScanner`.
+///
+/// Design improvement over Rust reference: uses a fixed 8-slot container stack (zero stack heap
+/// alloc) and double-buffered ping-pong `Bytes` storage (zero per-frame `malloc`/`free` churn
+/// across multi-frame MJPEG AVI streams).
+pub const MAX_CAPTURED_FRAME_BYTES: u64 = 16u64 * 1024u64 * 1024u64
+
+priv const FOURCC_RIFF_AVI: u32 = 0x4646_4952u32 // "RIFF"
+priv const FOURCC_LIST_AVI: u32 = 0x5453_494Cu32 // "LIST"
+priv const FOURCC_AVI_SPACE: u32 = 0x2049_5641u32 // "AVI "
+priv const FOURCC_AVIX: u32 = 0x5849_5641u32      // "AVIX"
+priv const FOURCC_MOVI: u32 = 0x6976_6F6Du32      // "movi"
+priv const FOURCC_REC_SPACE: u32 = 0x2063_6572u32 // "rec "
+priv const FOURCC_00DC: u32 = 0x6364_3030u32      // "00dc"
+priv const FOURCC_00DB: u32 = 0x6264_3030u32      // "00db"
+
+@derive(Copy, Eq, Show)
+priv enum ContainerKind {
+    Empty
+    Riff
+    Movi
+    Rec
+}
+
+@derive(Copy, Eq, Show)
+priv struct ContainerFrame {
+    kind: ContainerKind
+    has_limit: bool
+    remaining: u64
+    pad: bool
+}
+
+priv fn empty_frame() -> ContainerFrame {
+    ContainerFrame {
+        kind: .Empty,
+        has_limit: false,
+        remaining: 0u64,
+        pad: false,
+    }
+}
+
+@derive(Copy, Eq, Show)
+priv enum ScanMode {
+    Header
+    ListType
+    CaptureVideo
+    Skip
+}
+
+pub struct AviLastFrameScanner {
+    priv stack: [ContainerFrame; 8]
+    priv stack_len: u64
+    priv mode: ScanMode
+    priv hdr_buf: [u8; 8]
+    priv hdr_len: u64
+    priv list_fourcc: u32
+    priv list_size: u32
+    priv list_buf: [u8; 4]
+    priv list_len: u64
+    priv capture_rem: u64
+    priv capture_pad: bool
+    priv skip_rem: u64
+    // Double-buffered ping-pong storage avoids freeing/allocating a buffer on every MJPEG frame.
+    priv buf_a: std.bytes.Bytes
+    priv buf_b: std.bytes.Bytes
+    priv active_is_a: bool
+    priv has_last: bool
+    priv aborted: bool
+}
+
+pub fn AviLastFrameScanner.new() -> AviLastFrameScanner {
+    AviLastFrameScanner {
+        stack: [empty_frame(); 8],
+        stack_len: 0u64,
+        mode: .Header,
+        hdr_buf: [0u8; 8],
+        hdr_len: 0u64,
+        list_fourcc: 0u32,
+        list_size: 0u32,
+        list_buf: [0u8; 4],
+        list_len: 0u64,
+        capture_rem: 0u64,
+        capture_pad: false,
+        skip_rem: 0u64,
+        buf_a: std.bytes.Bytes.new(),
+        buf_b: std.bytes.Bytes.new(),
+        active_is_a: true,
+        has_last: false,
+        aborted: false,
+    }
+}
+
+priv fn AviLastFrameScanner.in_movi(s: AviLastFrameScanner) -> bool {
+    for i in 0u64..s.stack_len {
+        if s.stack[i].kind == .Movi {
+            return true
+        }
+    }
+    false
+}
+
+priv fn AviLastFrameScanner.abort(mut s: AviLastFrameScanner) {
+    s.aborted = true
+    s.buf_a.clear()
+    s.buf_b.clear()
+    s.has_last = false
+}
+
+priv fn AviLastFrameScanner.consume_parent_bytes(mut s: AviLastFrameScanner, count: u64) -> bool {
+    for i in 0u64..s.stack_len {
+        if s.stack[i].has_limit {
+            if count > s.stack[i].remaining {
+                return false
+            }
+            s.stack[i].remaining -= count
+        }
+    }
+    true
+}
+
+priv fn AviLastFrameScanner.unwind_containers(mut s: AviLastFrameScanner) -> bool {
+    while s.stack_len > 0u64 {
+        let top_idx = s.stack_len - 1u64
+        let top = s.stack[top_idx]
+        if !top.has_limit || top.remaining != 0u64 {
+            break
+        }
+        s.stack_len = top_idx
+        if top.pad {
+            if !s.consume_parent_bytes(1u64) {
+                s.abort()
+                return false
+            }
+            s.mode = .Skip
+            s.skip_rem = 1u64
+            return true
+        }
+    }
+    false
+}
+
+pub fn AviLastFrameScanner.push(mut s: AviLastFrameScanner, data: [u8]) {
+    let pos: u64 = 0u64
+    let total = data.len()
+    // Deferred complete frame residing inside `data`: avoids copying superseded
+    // frames when multiple complete `00dc` chunks arrive in the same slice.
+    let has_deferred = false
+    let deferred_start: u64 = 0u64
+    let deferred_end: u64 = 0u64
+    while pos < total && !s.aborted {
+        let avail = total - pos
+        match s.mode {
+            .Skip => {
+                let take = if avail < s.skip_rem { avail } else { s.skip_rem }
+                pos += take
+                s.skip_rem -= take
+                if s.skip_rem == 0u64 {
+                    s.mode = .Header
+                    s.hdr_len = 0u64
+                    s.unwind_containers()
+                }
+            }
+            .CaptureVideo => {
+                let take = if avail < s.capture_rem { avail } else { s.capture_rem }
+                if s.active_is_a {
+                    s.buf_a.push_bytes(data[pos..(pos + take)])
+                } else {
+                    s.buf_b.push_bytes(data[pos..(pos + take)])
+                }
+                pos += take
+                s.capture_rem -= take
+                if s.capture_rem == 0u64 {
+                    s.active_is_a = !s.active_is_a
+                    s.has_last = true
+                    has_deferred = false
+                    if s.capture_pad {
+                        s.mode = .Skip
+                        s.skip_rem = 1u64
+                    } else {
+                        s.mode = .Header
+                        s.hdr_len = 0u64
+                        s.unwind_containers()
+                    }
+                }
+            }
+            .Header => {
+                if s.hdr_len == 0u64 && s.unwind_containers() {
+                    continue
+                }
+                // Fast path: full 8-byte header already available in `data`
+                let fourcc: u32 = 0u32
+                let size: u32 = 0u32
+                if s.hdr_len == 0u64 && avail >= 8u64 {
+                    fourcc = std.bytes.load_u32_le(data, pos)
+                    size = std.bytes.load_u32_le(data, pos + 4u64)
+                    pos += 8u64
+                } else {
+                    let need = 8u64 - s.hdr_len
+                    let take = if avail < need { avail } else { need }
+                    for i in 0u64..take {
+                        s.hdr_buf[s.hdr_len + i] = data[pos + i]
+                    }
+                    s.hdr_len += take
+                    pos += take
+                    if s.hdr_len < 8u64 {
+                        continue
+                    }
+                    fourcc = std.bytes.load_u32_le(s.hdr_buf, 0u64)
+                    size = std.bytes.load_u32_le(s.hdr_buf, 4u64)
+                    s.hdr_len = 0u64
+                }
+
+                if !s.consume_parent_bytes(8u64) {
+                    s.abort()
+                    has_deferred = false
+                    break
+                }
+                if fourcc == FOURCC_RIFF_AVI || fourcc == FOURCC_LIST_AVI {
+                    if size != 0u32 && size < 4u32 {
+                        s.abort()
+                        has_deferred = false
+                        break
+                    }
+                    s.mode = .ListType
+                    s.list_fourcc = fourcc
+                    s.list_size = size
+                    s.list_len = 0u64
+                    continue
+                }
+                let pad = (size & 1u32) == 1u32
+                let size_u64 = size.to_u64()
+                let total_payload = size_u64 + (if pad { 1u64 } else { 0u64 })
+                if !s.consume_parent_bytes(total_payload) {
+                    s.abort()
+                    has_deferred = false
+                    break
+                }
+                if s.in_movi() && fourcc == FOURCC_00DC {
+                    if size_u64 == 0u64 {
+                        s.mode = .Header
+                        s.hdr_len = 0u64
+                        s.unwind_containers()
+                    } else if size_u64 <= MAX_CAPTURED_FRAME_BYTES {
+                        if total - pos >= size_u64 {
+                            // Whole frame is inside `data`: defer copy until end of `push`.
+                            deferred_start = pos
+                            deferred_end = pos + size_u64
+                            has_deferred = true
+                            pos += size_u64
+                            if pad {
+                                s.mode = .Skip
+                                s.skip_rem = 1u64
+                            } else {
+                                s.mode = .Header
+                                s.hdr_len = 0u64
+                                s.unwind_containers()
+                            }
+                        } else {
+                            has_deferred = false
+                            if s.active_is_a {
+                                s.buf_a.clear()
+                            } else {
+                                s.buf_b.clear()
+                            }
+                            s.mode = .CaptureVideo
+                            s.capture_rem = size_u64
+                            s.capture_pad = pad
+                        }
+                    } else {
+                        s.has_last = false
+                        has_deferred = false
+                        s.mode = .Skip
+                        s.skip_rem = total_payload
+                    }
+                } else {
+                    if s.in_movi() && fourcc == FOURCC_00DB {
+                        s.has_last = false
+                        has_deferred = false
+                    }
+                    if total_payload == 0u64 {
+                        s.mode = .Header
+                        s.hdr_len = 0u64
+                        s.unwind_containers()
+                    } else {
+                        s.mode = .Skip
+                        s.skip_rem = total_payload
+                    }
+                }
+            }
+            .ListType => {
+                let list_type: u32 = 0u32
+                if s.list_len == 0u64 && avail >= 4u64 {
+                    list_type = std.bytes.load_u32_le(data, pos)
+                    pos += 4u64
+                } else {
+                    let need = 4u64 - s.list_len
+                    let take = if avail < need { avail } else { need }
+                    for i in 0u64..take {
+                        s.list_buf[s.list_len + i] = data[pos + i]
+                    }
+                    s.list_len += take
+                    pos += take
+                    if s.list_len < 4u64 {
+                        continue
+                    }
+                    list_type = std.bytes.load_u32_le(s.list_buf, 0u64)
+                    s.list_len = 0u64
+                }
+
+                if !s.consume_parent_bytes(4u64) {
+                    s.abort()
+                    has_deferred = false
+                    break
+                }
+                let pad = (s.list_size & 1u32) == 1u32
+                let has_limit = s.list_size != 0u32
+                let rem = if has_limit { (s.list_size - 4u32).to_u64() } else { 0u64 }
+
+                let enter_kind: ContainerKind =
+                    if s.list_fourcc == FOURCC_RIFF_AVI && (list_type == FOURCC_AVI_SPACE || list_type == FOURCC_AVIX) {
+                        .Riff
+                    } else if s.list_fourcc == FOURCC_LIST_AVI && list_type == FOURCC_MOVI {
+                        .Movi
+                    } else if s.list_fourcc == FOURCC_LIST_AVI && list_type == FOURCC_REC_SPACE && s.in_movi() {
+                        .Rec
+                    } else {
+                        .Empty
+                    }
+
+                if enter_kind != .Empty {
+                    if s.stack_len >= 8u64 {
+                        s.abort()
+                        has_deferred = false
+                        break
+                    }
+                    s.stack[s.stack_len] = ContainerFrame {
+                        kind: enter_kind,
+                        has_limit,
+                        remaining: rem,
+                        pad,
+                    }
+                    s.stack_len += 1u64
+                    s.mode = .Header
+                    s.hdr_len = 0u64
+                    s.unwind_containers()
+                } else {
+                    if !has_limit {
+                        s.abort()
+                        has_deferred = false
+                        break
+                    }
+                    let skip = rem + (if pad { 1u64 } else { 0u64 })
+                    if !s.consume_parent_bytes(skip) {
+                        s.abort()
+                        has_deferred = false
+                        break
+                    }
+                    if skip == 0u64 {
+                        s.mode = .Header
+                        s.hdr_len = 0u64
+                        s.unwind_containers()
+                    } else {
+                        s.mode = .Skip
+                        s.skip_rem = skip
+                    }
+                }
+            }
+        }
+    }
+    if has_deferred && !s.aborted {
+        // Write directly into the inactive (last-frame) buffer so whole-slice pushes
+        // allocate at most one frame buffer instead of warming both ping-pong slots.
+        if s.active_is_a {
+            s.buf_b.clear()
+            s.buf_b.push_bytes(data[deferred_start..deferred_end])
+        } else {
+            s.buf_a.clear()
+            s.buf_a.push_bytes(data[deferred_start..deferred_end])
+        }
+        s.has_last = true
+    }
+}
+
+pub fn AviLastFrameScanner.finish(move s: AviLastFrameScanner) -> Option<Vec<u8>> {
+    if s.aborted || s.mode == .CaptureVideo || !s.has_last {
+        return .None
+    }
+    // The last completed frame lives in the inactive ping-pong buffer.
+    let frame_buf = if s.active_is_a { s.buf_b } else { s.buf_a }
+    let view = frame_buf.view_of()
+    let n = view.len()
+    if n >= 4u64
+        && view[0] == 0xFFu8
+        && view[1] == 0xD8u8
+        && view[n - 2u64] == 0xFFu8
+        && view[n - 1u64] == 0xD9u8
+    {
+        .Some(std.bytes.Bytes.into_vec(move frame_buf))
+    } else {
+        .None
+    }
+}

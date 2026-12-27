@@ -1,0 +1,177 @@
+namespace huiyu_sqlite_ffi
+
+priv fn median_us(mut samples: Vec<u64>) -> f64 {
+    samples.sort()
+    samples[samples.len() / 2u64].to_f64() / 1000.0
+}
+
+priv fn bench_op<E>(rounds: u64, f: () -> i64 fails E) -> (f64, i64) fails E {
+    let _ = f()?
+    let _ = f()?
+    let samples = Vec.with_capacity<u64>(rounds)
+    let last: i64 = 0i64
+    for _i in 0u64..rounds {
+        let t0 = std.perf.now_ns()
+        last = f()?
+        samples.push(std.perf.now_ns() - t0)
+    }
+    (median_us(mut samples), last)
+}
+
+priv fn run_seed_bench(seed_path: str) -> str needs { Sqlite3Native } fails { SqliteError } {
+    let open_samples = Vec.with_capacity<u64>(21u64)
+    for _i in 0u64..21u64 {
+        let t0 = std.perf.now_ns()
+        let d = SqliteDb.open_ro(seed_path)?
+        let dt = std.perf.now_ns() - t0
+        SqliteDb.close(move d)
+        open_samples.push(dt)
+    }
+    let db = SqliteDb.open_ro(seed_path)?
+    defer SqliteDb.close(move db)
+    let summary = query_seed_summary(mut db)?
+
+    let pk_stmt = db.prepare("SELECT length(record) FROM seed_records WHERE kind = ? AND id = ?")?
+    defer SqliteStmt.finalize(move pk_stmt)
+    let (pk_us, blob_len) = bench_op<SqliteError>(201u64) {
+        pk_stmt.reset()
+        pk_stmt.bind_text(1i32, "character")?
+        pk_stmt.bind_text(2i32, "nene")?
+        if pk_stmt.step()? == SQLITE_ROW { pk_stmt.col_i64(0i32) } else { -1i64 }
+    }?
+    "SEED open_us=${median_us(mut open_samples)} records=${summary.total_records} assets=${summary.json_assets} pk_prep_us=${pk_us} nene_blob=${blob_len}\n"
+}
+
+priv fn run_catalog_bench(catalog_path: str) -> str needs { Sqlite3Native } fails { SqliteError } {
+    let open_samples = Vec.with_capacity<u64>(21u64)
+    for _i in 0u64..21u64 {
+        let t0 = std.perf.now_ns()
+        let d = SqliteDb.open_ro(catalog_path)?
+        let dt = std.perf.now_ns() - t0
+        SqliteDb.close(move d)
+        open_samples.push(dt)
+    }
+    let db = SqliteDb.open_ro(catalog_path)?
+    defer SqliteDb.close(move db)
+
+    let q1_stmt = db.prepare("SELECT kind, deleted, COUNT(*) FROM content_records GROUP BY kind, deleted ORDER BY kind, deleted")?
+    defer SqliteStmt.finalize(move q1_stmt)
+    let (q1_us, q1_rows) = bench_op<SqliteError>(51u64) {
+        q1_stmt.reset()
+        let n: i64 = 0i64
+        while q1_stmt.step()? == SQLITE_ROW { n += q1_stmt.col_i64(2i32) }
+        n
+    }?
+
+    let q2_stmt = db.prepare("SELECT id, title, category, rating, revision, length(payload) FROM content_records WHERE kind = ? AND id = ?")?
+    defer SqliteStmt.finalize(move q2_stmt)
+    let (q2_us, q2_len) = bench_op<SqliteError>(201u64) {
+        q2_stmt.reset()
+        q2_stmt.bind_text(1i32, "character")?
+        q2_stmt.bind_text(2i32, "nene")?
+        if q2_stmt.step()? == SQLITE_ROW {
+            let _title = q2_stmt.col_text(1i32)?
+            q2_stmt.col_i64(5i32)
+        } else { -1i64 }
+    }?
+
+    let q3_stmt = db.prepare("SELECT id, title, category, rating, revision, length(payload) FROM content_records WHERE kind = ? AND deleted = 0 ORDER BY sort_order, id LIMIT ? OFFSET ?")?
+    defer SqliteStmt.finalize(move q3_stmt)
+    let (q3_us, q3_cnt) = bench_op<SqliteError>(31u64) {
+        q3_stmt.reset()
+        q3_stmt.bind_text(1i32, "character")?
+        q3_stmt.bind_i64(2i32, 20i64)?
+        q3_stmt.bind_i64(3i32, 40i64)?
+        let n: i64 = 0i64
+        while q3_stmt.step()? == SQLITE_ROW {
+            let _id = q3_stmt.col_text(0i32)?
+            n += 1i64
+        }
+        n
+    }?
+
+    let q3b_stmt = db.prepare("SELECT id, sort_order FROM content_records WHERE kind = 'character' AND deleted = 0 ORDER BY sort_order, id LIMIT 20 OFFSET 40")?
+    defer SqliteStmt.finalize(move q3b_stmt)
+    let (q3b_us, q3b_cnt) = bench_op<SqliteError>(201u64) {
+        q3b_stmt.reset()
+        let n: i64 = 0i64
+        while q3b_stmt.step()? == SQLITE_ROW {
+            let _id = q3b_stmt.col_text(0i32)?
+            n += 1i64
+        }
+        n
+    }?
+
+    let q4_stmt = db.prepare("SELECT id, COALESCE(json_extract(payload, '$.profile.id'), '') FROM content_records WHERE kind = 'character' AND deleted = 0 ORDER BY sort_order, id LIMIT ?")?
+    defer SqliteStmt.finalize(move q4_stmt)
+    let (q4_us, q4_cnt) = bench_op<SqliteError>(31u64) {
+        q4_stmt.reset()
+        q4_stmt.bind_i64(1i32, 10i64)?
+        let n: i64 = 0i64
+        while q4_stmt.step()? == SQLITE_ROW {
+            let _pid = q4_stmt.col_text(1i32)?
+            n += 1i64
+        }
+        n
+    }?
+
+    let q5_stmt = db.prepare("SELECT cr.kind, cr.id, cr.title FROM catalog_search JOIN content_records cr ON cr.rowid = catalog_search.rowid WHERE catalog_search MATCH ? AND cr.deleted = 0 LIMIT ?")?
+    defer SqliteStmt.finalize(move q5_stmt)
+    let (q5_us, q5_cnt) = bench_op<SqliteError>(201u64) {
+        q5_stmt.reset()
+        q5_stmt.bind_text(1i32, "\"绫地宁\"")?
+        q5_stmt.bind_i64(2i32, 10i64)?
+        let n: i64 = 0i64
+        while q5_stmt.step()? == SQLITE_ROW {
+            let _t = q5_stmt.col_text(2i32)?
+            n += 1i64
+        }
+        n
+    }?
+
+    let q5b_stmt = db.prepare("SELECT COUNT(*) FROM catalog_search WHERE catalog_search MATCH '宁宁'")?
+    defer SqliteStmt.finalize(move q5b_stmt)
+    let (q5b_us, q5b_cnt) = bench_op<SqliteError>(201u64) {
+        q5b_stmt.reset()
+        if q5b_stmt.step()? == SQLITE_ROW { q5b_stmt.col_i64(0i32) } else { 0i64 }
+    }?
+
+    // Also exercise high-level query helpers once for parity verification
+    let counts = query_kind_counts(mut db)?
+    let rec = query_record_by_pk(mut db, "character", "nene")?
+    let title = match rec { .Some(r) => r.title, .None => "" }
+    let page = query_character_page(mut db, 5i64, 0i64)?
+    let cov = query_character_page_covering(mut db, 5i64, 0i64)?
+    let profs = query_character_profile_ids(mut db, 3i64)?
+    let fts_hits = query_fts_trigram(mut db, "\"绫地宁\"", 5i64)?
+    let first_fts = if fts_hits.get_view(0u64) is .Some(m) { m.title.clone() } else { "" }
+
+    "CATALOG_LIVE open_us=${median_us(mut open_samples)} kinds=${counts.len()} page=${page.len()} cov=${cov.len()} profs=${profs.len()} title=${title} q1_us=${q1_us}(${q1_rows}) q2_us=${q2_us}(${q2_len}) q3_us=${q3_us}(${q3_cnt}) q3b_us=${q3b_us}(${q3b_cnt}) q4_us=${q4_us}(${q4_cnt}) q5_fts_us=${q5_us}(${q5_cnt},first=${first_fts}) q5b_us=${q5b_us}(${q5b_cnt})\n"
+}
+
+priv fn run_memory_selftest() -> str needs { Sqlite3Native } fails { SqliteError } {
+    let mem = SqliteDb.open_rw(":memory:")?
+    defer SqliteDb.close(move mem)
+    mem.exec("CREATE TABLE t(x INTEGER); INSERT INTO t VALUES (42);")?
+    "MEM_RW_OK\n"
+}
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.SystemEnv, std.sys.SystemStdio, Sqlite3Native } {
+        let args = std.os.args()
+        if args.len() > 0u64 && args[0] == "--selftest" {
+            let line = try { run_memory_selftest()? } catch { e => "SELFTEST ERR: ${e.message}\n" }
+            std.sys.Stdio.write_out(line)?
+            return 0u8
+        }
+        let seed_path = if args.len() > 0u64 { args[0] } else { "../runtime/desktop-build-cache/catalog-seed/seed.sqlite" }
+        let live_catalog = if args.len() > 1u64 { args[1] } else { "../runtime/content/catalog.sqlite" }
+
+        std.sys.Stdio.write_out("=== Blood sqlite3 FFI benchmark ===\n")?
+        let seed_line = try { run_seed_bench(seed_path)? } catch { e => "SEED ERR: ${e.message}\n" }
+        std.sys.Stdio.write_out(seed_line)?
+        let cat_line = try { run_catalog_bench(live_catalog)? } catch { e => "CATALOG_LIVE ERR: ${e.message}\n" }
+        std.sys.Stdio.write_out(cat_line)?
+        0u8
+    }
+}

@@ -1,0 +1,189 @@
+namespace huiyu_http_slice
+
+test "loopback HTTP API covers health, stats, lookup, 404, pagination, and POST validation without sockets" {
+    provide { CatalogApi.Fixture, CatalogApi.Http.App, http.Call.Loopback } {
+        let api = CatalogApi.Http.Client { base: "http://local" }
+
+        let h = api.health()?
+        assert h.ok && h.runtime == "blood-0.0.25" && h.record_count == 1000u64
+
+        let s = api.stats()?
+        assert s.characters == 1000u64 && s.total_records == 3000u64
+
+        let c = api.character("char_0042")?
+        assert c.id == "char_0042" && c.series == "re-zero" && c.tags.len() == 3
+
+        let miss_status = try {
+            let _ = api.character("char_9999")?
+            200u16
+        } catch {
+            err => err.status() ?? 0u16
+        }
+        assert miss_status == 404u16
+
+        let p = api.list_page(5u64)?
+        assert p.page == 5u64 && p.items.len() == 20 && p.items[0].id == "char_0100"
+
+        let v = api.validate(ValidateRequest {
+            character_id: "char_0042",
+            tags: ["  1girl  ", "", "moonlight"],
+        })?
+        assert v.exists && v.accepted == 2u64 && v.rejected == 1u64
+        assert v.normalized_tags.len() == 2 && v.normalized_tags[0] == "1girl"
+    }
+}
+
+test "CatalogApi.Bsqlite swaps into the exact same HTTP router with zero route changes" {
+    provide { std.sys.SystemFs, std.sys.SystemEnv } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-http-bsqlite-")?
+        defer { let _ = try tmp.close() }
+        let db_path = std.path.join(tmp.path(), "catalog.sqlite")
+        {
+            let db = bsqlite.Database.open_rw(db_path)?
+            defer bsqlite.Database.close(move db)
+            let _ = db.exec(
+                "CREATE TABLE content_records (kind TEXT NOT NULL, id TEXT NOT NULL, revision INTEGER NOT NULL, sort_order INTEGER NOT NULL, created_at TEXT, updated_at TEXT, payload TEXT NOT NULL, title TEXT NOT NULL, character_id TEXT NOT NULL, category TEXT NOT NULL, rating TEXT NOT NULL, search_text TEXT NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(kind, id));
+                 INSERT INTO content_records VALUES ('character', 'nene', 7, 1, '2026-01-01', '2026-01-02', '{}', '绫地宁宁', 'nene', 'yuzusoft', 'All', '绫地宁宁', 0);
+                 INSERT INTO content_records VALUES ('scene', 's1', 1, 1, '2026-01-01', '2026-01-02', '{}', '教室', 'nene', 'school', 'All', '教室', 0);",
+            )?
+        }
+        provide { CatalogApi.Bsqlite(db_path), CatalogApi.Http.App, http.Call.Loopback } {
+            let api = CatalogApi.Http.Client { base: "http://local" }
+            let h = api.health()?
+            assert h.ok && h.runtime == "blood-0.0.25-bsqlite" && h.record_count == 2u64
+            let s = api.stats()?
+            assert s.characters == 1u64 && s.scenes == 1u64
+            let c = api.character("nene")?
+            assert c.name == "绫地宁宁" && c.series == "yuzusoft"
+            let miss = try {
+                let _ = api.character("missing")?
+                200u16
+            } catch {
+                err => err.status() ?? 0u16
+            }
+            assert miss == 404u16
+        }
+        let bad_path = std.path.join(tmp.path(), "does-not-exist.sqlite")
+        provide { CatalogApi.Bsqlite(bad_path), CatalogApi.Http.App, http.Call.Loopback } {
+            let api = CatalogApi.Http.Client { base: "http://local" }
+            let status_503 = try {
+                let _ = api.health()?
+                200u16
+            } catch {
+                err => err.status() ?? 0u16
+            }
+            assert status_503 == 503u16
+        }
+    }
+}
+
+test "CatalogApi.SqliteFfi serves a live Windows WAL (-shm) DB through the exact same HTTP router" {
+    provide { std.sys.SystemFs, std.sys.SystemEnv, huiyu_sqlite_ffi.Sqlite3Native } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-http-sqlite-ffi-")?
+        defer { let _ = try tmp.close() }
+        let db_path = std.path.join(tmp.path(), "catalog-wal.sqlite")
+        let writer = huiyu_sqlite_ffi.SqliteDb.open_rw(db_path)?
+        defer huiyu_sqlite_ffi.SqliteDb.close(move writer)
+        writer.exec(
+            "PRAGMA journal_mode = WAL;
+             CREATE TABLE catalog_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+             INSERT INTO catalog_meta VALUES ('schema', '1'), ('version', '220');
+             CREATE TABLE content_records (kind TEXT NOT NULL, id TEXT NOT NULL, revision INTEGER NOT NULL, sort_order INTEGER NOT NULL, created_at TEXT, updated_at TEXT, payload TEXT NOT NULL, title TEXT NOT NULL, character_id TEXT NOT NULL, category TEXT NOT NULL, rating TEXT NOT NULL, search_text TEXT NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(kind, id));
+             CREATE INDEX idx_profile_id ON content_records(json_extract(payload, '$.profile.id'));
+             CREATE VIRTUAL TABLE catalog_search USING fts5(search_text, content='content_records', content_rowid='rowid', tokenize='trigram case_sensitive 1', detail=none, columnsize=0);
+             INSERT INTO content_records VALUES ('character', 'nene', 7, 1, '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z', '{\"id\":\"nene\",\"profile\":{\"id\":\"p-nene\",\"name\":\"绫地宁宁\",\"source\":\"魔女的夜宴\",\"relationshipGraph\":{\"work\":\"魔女的夜宴\",\"people\":[{\"id\":\"nene\",\"name\":\"绫地宁宁\"},{\"id\":\"meguru\",\"name\":\"因幡巡\"}],\"relations\":[]}},\"popular\":{\"franchise\":\"yuzusoft\"}}', '绫地宁宁', 'nene', 'yuzusoft', 'All', '绫地宁宁 魔女的夜宴', 0);
+             INSERT INTO content_records VALUES ('character', 'meguru', 2, 2, '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z', '{\"id\":\"meguru\",\"profile\":{\"id\":\"meguru\",\"name\":\"因幡巡\",\"source\":\"魔女的夜宴\"},\"popular\":{\"franchise\":\"yuzusoft\"}}', '因幡巡', 'meguru', 'yuzusoft', 'All', '因幡巡 魔女的夜宴', 0);
+             INSERT INTO content_records VALUES ('scene', 's1', 1, 1, '2026-01-03T00:00:00Z', '2026-01-04T00:00:00Z', '{\"id\":\"s1\"}', '教室', 'nene', 'school', 'All', '夜晚教室', 0);
+             INSERT INTO content_records VALUES ('blueprint', 'bp1', 1, 1, '2026-01-05T00:00:00Z', '2026-01-06T00:00:00Z', '{\"id\":\"bp1\",\"characterId\":\"nene\"}', '夜景', 'nene', 'cg', 'All', '夜景 绫地宁宁', 0);
+             INSERT INTO catalog_search(catalog_search) VALUES('rebuild');",
+        )?
+
+        // Writer remains open (active -wal and -shm sidecars on Windows) while HTTP router serves reads + FTS5!
+        provide { huiyu_sqlite_ffi.SqliteCatalog.Native(db_path), CatalogApi.SqliteFfi(""), CatalogApi.Http.App, http.Call.Loopback } {
+            let api = CatalogApi.Http.Client { base: "http://local" }
+            let h = api.health()?
+            assert h.ok && h.runtime == "blood-0.0.25-sqlite3-ffi" && h.record_count == 4u64
+            let s = api.stats()?
+            assert s.characters == 2u64 && s.scenes == 1u64 && s.blueprints == 1u64
+            let c = api.character("nene")?
+            assert c.name == "绫地宁宁" && c.series == "yuzusoft"
+            let p = api.list_page(0u64)?
+            assert p.items.len() == 2u64 && p.items[0].id == "nene"
+
+            // 3-char & 4-char FTS5 detail=none trigram search + 2-char fallback + quote-injection safety
+            let sr3 = api.search(SearchQuery { q: "绫地宁宁" })?
+            assert sr3.engine == "sqlite3-fts5-trigram" && sr3.total == 2u64 && sr3.hits[0].id == "bp1" && sr3.hits[1].id == "nene"
+            let sr2 = api.search(SearchQuery { q: "宁宁" })?
+            assert sr2.total == 2u64 && sr2.hits[0].id == "bp1" && sr2.hits[1].id == "nene"
+            let sr_inj = api.search(SearchQuery { q: "\"bad\" OR 1=1" })?
+            assert sr_inj.total == 0u64
+
+            // Production catalog routes: /api/catalog, /api/catalog/record, /api/catalog/relations, /api/catalog/blueprints, /api/metrics
+            let br = api.browse_catalog(CatalogBrowseQuery { kind: "character", page: 1u64, page_size: 10u64 })?
+            assert br.ok && br.version == 220i64 && br.total == 2i64 && br.items.len() == 2u64
+
+            let br_media = api.browse_catalog(CatalogBrowseQuery { kind: "media", sort: "newest", page: 1u64, page_size: 10u64 })?
+            assert br_media.ok && br_media.total == 2i64 && br_media.items[0].id == "bp1"
+
+            let br_search = api.browse_catalog(CatalogBrowseQuery { kind: "character", search: "绫地宁宁", page: 1u64, page_size: 10u64 })?
+            assert br_search.total == 1i64 && br_search.items[0].id == "nene"
+
+            let bad_kind = try {
+                let _ = api.browse_catalog(CatalogBrowseQuery { kind: "evil" })?
+                200u16
+            } catch {
+                err => err.status() ?? 0u16
+            }
+            assert bad_kind == 400u16
+
+            let bad_sort = try {
+                let _ = api.browse_catalog(CatalogBrowseQuery { kind: "character", sort: "drop_table" })?
+                200u16
+            } catch {
+                err => err.status() ?? 0u16
+            }
+            assert bad_sort == 400u16
+
+            let rec = api.record_detail(RecordKeyQuery { kind: "character", id: "nene" })?
+            assert rec.ok && rec.record.id == "nene" && rec.record.revision == 7i64 && rec.record.data.contains("p-nene")
+
+            let bad_key = try {
+                let _ = api.record_detail(RecordKeyQuery { kind: "character", id: " bad " })?
+                200u16
+            } catch {
+                err => err.status() ?? 0u16
+            }
+            assert bad_key == 400u16
+
+            let rel_owner = api.character_relations(CharacterIdQuery { id: "nene" })?
+            assert rel_owner.ok && rel_owner.version == 220i64 && rel_owner.has_graph && rel_owner.owner_id == .Some("nene")
+            let rel_shared = api.character_relations(CharacterIdQuery { id: "meguru" })?
+            assert rel_shared.ok && rel_shared.has_graph && rel_shared.owner_id == .Some("nene")
+
+            let bps = api.character_blueprints(CharacterIdQuery { id: "nene" })?
+            assert bps.ok && bps.version == 220i64 && bps.blueprints.contains("\"bp1\"")
+
+            let m = api.metrics()?
+            assert m.rss_bytes > 0u64 && m.db_opens == 1u64 && m.db_reopens == 0u64 && m.stmt_cache_hits > 0u64
+
+            let miss = try {
+                let _ = api.character("missing")?
+                200u16
+            } catch {
+                err => err.status() ?? 0u16
+            }
+            assert miss == 404u16
+        }
+        let bad_path = std.path.join(tmp.path(), "does-not-exist.sqlite")
+        provide { huiyu_sqlite_ffi.SqliteCatalog.Native(bad_path), CatalogApi.SqliteFfi(""), CatalogApi.Http.App, http.Call.Loopback } {
+            let api = CatalogApi.Http.Client { base: "http://local" }
+            let status_503 = try {
+                let _ = api.health()?
+                200u16
+            } catch {
+                err => err.status() ?? 0u16
+            }
+            assert status_503 == 503u16
+        }
+    }
+}

@@ -1,0 +1,193 @@
+namespace huiyu_sqlite_ffi
+
+test "sqlite3 FFI supports WAL mode, expression indexes, JSON1, and FTS5 trigram Chinese search" {
+    provide { std.sys.SystemFs, std.sys.SystemEnv, Sqlite3Native } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-sqlite-ffi-")?
+        defer { let _ = try tmp.close() }
+        let db_path = std.path.join(tmp.path(), "catalog.sqlite")
+
+        // Create WAL DB with expression index + FTS5 trigram virtual table
+        {
+            let rw = SqliteDb.open_rw(db_path)?
+            defer SqliteDb.close(move rw)
+            rw.exec(
+                "PRAGMA journal_mode = WAL;
+                 CREATE TABLE content_records (
+                     kind TEXT NOT NULL,
+                     id TEXT NOT NULL,
+                     revision INTEGER NOT NULL,
+                     sort_order INTEGER NOT NULL,
+                     payload TEXT NOT NULL,
+                     title TEXT NOT NULL,
+                     category TEXT NOT NULL,
+                     rating TEXT NOT NULL,
+                     search_text TEXT NOT NULL,
+                     deleted INTEGER NOT NULL DEFAULT 0,
+                     PRIMARY KEY(kind, id)
+                 );
+                 CREATE INDEX idx_profile_id ON content_records(json_extract(payload, '$.profile.id'));
+                 CREATE VIRTUAL TABLE catalog_search USING fts5(search_text, content='content_records', content_rowid='rowid', tokenize='trigram case_sensitive 1', detail=none, columnsize=0);
+                 INSERT INTO content_records VALUES ('character', 'nene', 7, 1, '{\"profile\":{\"id\":\"p-nene\"}}', '绫地宁宁', 'yuzusoft', 'All', '绫地宁宁 魔女的夜宴', 0);
+                 INSERT INTO content_records VALUES ('character', 'natsume', 5, 2, '{\"profile\":{\"id\":\"p-natsume\"}}', '四季夏目', 'yuzusoft', 'All', '四季夏目 咖啡馆', 0);
+                 INSERT INTO content_records VALUES ('scene', 's1', 1, 1, '{}', '夜晚教室', 'school', 'All', '夜晚教室', 0);
+                 INSERT INTO catalog_search(catalog_search) VALUES('rebuild');",
+            )?
+
+            // Open a concurrent RO reader WHILE the RW WAL connection is still open (with -shm present!)
+            let ro = SqliteDb.open_ro(db_path)?
+            defer SqliteDb.close(move ro)
+
+            let counts = query_kind_counts(mut ro)?
+            assert(counts.len() == 2u64 && counts[0].kind == "character" && counts[0].count == 2i64)
+
+            let nene = query_record_by_pk(mut ro, "character", "nene")?
+            assert(nene is .Some(r) && r.title == "绫地宁宁" && r.revision == 7i64)
+
+            let profiles = query_character_profile_ids(mut ro, 10i64)?
+            assert(profiles.len() == 2u64 && profiles[0].1 == "p-nene")
+
+            // FTS5 `trigram` tokenizer indexes 3+ Unicode codepoint grams ("绫地宁" matches "绫地宁宁").
+            let fts = query_fts_trigram(mut ro, "\"绫地宁\"", 10i64)?
+            assert(fts.len() == 1u64 && fts[0].id == "nene" && fts[0].title == "绫地宁宁")
+        }
+    }
+}
+
+test "SqliteCatalog.Native reuses connection + prepared statements, sees live WAL writes, and recovers from file replacement" {
+    provide { std.sys.SystemFs, std.sys.SystemEnv, Sqlite3Native } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-sqlite-pool-")?
+        defer { let _ = try tmp.close() }
+        let db_path = std.path.join(tmp.path(), "catalog.sqlite")
+
+        let writer = SqliteDb.open_rw(db_path)?
+        defer SqliteDb.close(move writer)
+        writer.exec(
+            "PRAGMA journal_mode = WAL;
+             CREATE TABLE catalog_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+             INSERT INTO catalog_meta VALUES ('schema', '1'), ('version', '42');
+             CREATE TABLE content_records (
+                 kind TEXT NOT NULL,
+                 id TEXT NOT NULL,
+                 revision INTEGER NOT NULL,
+                 sort_order INTEGER NOT NULL,
+                 created_at TEXT,
+                 updated_at TEXT,
+                 payload TEXT NOT NULL,
+                 title TEXT NOT NULL,
+                 character_id TEXT NOT NULL,
+                 category TEXT NOT NULL,
+                 rating TEXT NOT NULL,
+                 search_text TEXT NOT NULL,
+                 deleted INTEGER NOT NULL DEFAULT 0,
+                 PRIMARY KEY(kind, id)
+             );
+             CREATE VIRTUAL TABLE catalog_search USING fts5(search_text, content='content_records', content_rowid='rowid', tokenize='trigram case_sensitive 1', detail=none, columnsize=0);
+             INSERT INTO content_records VALUES (
+                 'character', 'nene', 7, 1, '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z',
+                 '{\"id\":\"nene\",\"profile\":{\"id\":\"nene\",\"name\":\"绫地宁宁\",\"source\":\"魔女的夜宴\",\"relationshipGraph\":{\"work\":\"魔女的夜宴\",\"people\":[{\"id\":\"nene\",\"name\":\"绫地宁宁\",\"aliases\":[\"宁宁\"]},{\"id\":\"meguru\",\"name\":\"因幡巡\",\"aliases\":[123,\"巡学姐\"]}],\"relations\":[]}},\"popular\":{\"id\":\"nene\",\"franchise\":\"yuzusoft\"}}',
+                 '绫地宁宁', 'nene', 'yuzusoft', 'All', '绫地宁宁 魔女的夜宴', 0
+             );
+             INSERT INTO content_records VALUES (
+                 'character', 'meguru', 3, 2, '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z',
+                 '{\"id\":\"meguru\",\"profile\":{\"id\":\"meguru\",\"name\":\"因幡巡\",\"source\":\"魔女的夜宴\",\"alias\":[\"巡学姐\"]},\"popular\":{\"id\":\"meguru\",\"franchise\":\"yuzusoft\"}}',
+                 '因幡巡', 'meguru', 'yuzusoft', 'All', '因幡巡 魔女的夜宴', 0
+             );
+             INSERT INTO content_records VALUES (
+                 'blueprint', 'bp1', 1, 1, '2026-01-03T00:00:00Z', '2026-01-04T00:00:00Z',
+                 '{\"id\":\"bp1\",\"title\":\"夜晚图书馆\"}',
+                 '夜晚图书馆', 'nene', 'cg', 'All', '夜晚图书馆 绫地宁宁', 0
+             );
+             INSERT INTO content_records VALUES (
+                 'scene', 'sc001', 1, 1, '2026-01-05T00:00:00Z', '2026-01-06T00:00:00Z',
+                 '{\"id\":\"sc001\",\"title\":\"校舍天台\"}',
+                 '校舍天台', 'nene', 'school', 'All', '校舍天台', 0
+             );
+             INSERT INTO catalog_search(catalog_search) VALUES('rebuild');",
+        )?
+
+        provide { SqliteCatalog.Native(db_path) } {
+            // 1. Warm up & verify prepared statement cache reuse
+            let rec1 = SqliteCatalog.record_full("character", "nene")?
+            assert(rec1 is .Some(r) && r.revision == 7i64 && r.payload_json.contains("relationshipGraph"))
+            let rec2 = SqliteCatalog.record_full("character", "nene")?
+            assert(rec2 is .Some(r2) && r2.id == "nene")
+
+            // 2. Owner fast path & non-owner fallback scan (tolerates non-string alias `123`)
+            let rel_owner = SqliteCatalog.character_relations("nene")?
+            assert(rel_owner is .Some(ro) && ro.version == 42i64 && ro.has_graph && ro.owner_id == .Some("nene"))
+            let rel_shared = SqliteCatalog.character_relations("meguru")?
+            assert(rel_shared is .Some(rs) && rs.has_graph && rs.owner_id == .Some("nene"))
+
+            // 3. Blueprints + filtered/media catalog pagination
+            let bps = SqliteCatalog.character_blueprints("nene")?
+            assert(bps.version == 42i64 && bps.blueprints_json.len() == 1u64)
+
+            let browse_chars = SqliteCatalog.query_catalog(CatalogFilter { kind: "character", page: 1i64, page_size: 10i64 })?
+            assert(browse_chars.version == 42i64 && browse_chars.total == 2i64 && browse_chars.items.len() == 2u64)
+
+            let browse_media = SqliteCatalog.query_catalog(CatalogFilter { kind: "media", sort: "newest", page: 1i64, page_size: 10i64 })?
+            assert(browse_media.total == 2i64 && browse_media.items.len() == 2u64 && browse_media.items[0].id == "sc001")
+
+            let browse_fts = SqliteCatalog.query_catalog(CatalogFilter { kind: "character", search: "绫地宁宁", page: 1i64, page_size: 10i64 })?
+            assert(browse_fts.total == 1i64 && browse_fts.items[0].id == "nene")
+
+            // 4. Live WAL write visible immediately on the persistent RO handle without reopening
+            writer.exec("INSERT INTO content_records VALUES ('blueprint', 'bp2', 1, 2, '2026-01-07T00:00:00Z', '2026-01-07T00:00:00Z', '{\"id\":\"bp2\"}', '樱花树下', 'nene', 'cg', 'All', '樱花树下', 0); UPDATE catalog_meta SET value = '43' WHERE key = 'version';")?
+            let bps_after = SqliteCatalog.character_blueprints("nene")?
+            assert(bps_after.version == 43i64 && bps_after.blueprints_json.len() == 2u64)
+
+            let st = SqliteCatalog.pool_stats()?
+            assert(st.opens == 1u64 && st.reopens == 0u64 && st.stmt_cache_hits >= 3u64)
+        }
+    }
+}
+
+test "SqliteCatalog.Native supports lazy open, clean Windows handle eviction, file swap, and missing-DB failure" {
+    provide { std.sys.SystemFs, std.sys.SystemEnv, Sqlite3Native } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-sqlite-swap-")?
+        defer { let _ = try tmp.close() }
+        let db_path = std.path.join(tmp.path(), "catalog.sqlite")
+        let v1_path = std.path.join(tmp.path(), "catalog-v1.sqlite")
+        let v2_path = std.path.join(tmp.path(), "catalog-v2.sqlite")
+        {
+            let w1 = SqliteDb.open_rw(v1_path)?
+            defer SqliteDb.close(move w1)
+            w1.exec("CREATE TABLE catalog_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL); INSERT INTO catalog_meta VALUES ('version', '1'); CREATE TABLE content_records (kind TEXT NOT NULL, id TEXT NOT NULL, revision INTEGER NOT NULL, sort_order INTEGER NOT NULL, created_at TEXT, updated_at TEXT, payload TEXT NOT NULL, title TEXT NOT NULL, character_id TEXT NOT NULL, category TEXT NOT NULL, rating TEXT NOT NULL, search_text TEXT NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(kind, id)); INSERT INTO content_records VALUES ('character', 'a', 1, 1, NULL, NULL, '{}', 'V1', 'a', 'c', 'All', 'v1', 0);")?
+        }
+        {
+            let w2 = SqliteDb.open_rw(v2_path)?
+            defer SqliteDb.close(move w2)
+            w2.exec("CREATE TABLE catalog_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL); INSERT INTO catalog_meta VALUES ('version', '2'); CREATE TABLE content_records (kind TEXT NOT NULL, id TEXT NOT NULL, revision INTEGER NOT NULL, sort_order INTEGER NOT NULL, created_at TEXT, updated_at TEXT, payload TEXT NOT NULL, title TEXT NOT NULL, character_id TEXT NOT NULL, category TEXT NOT NULL, rating TEXT NOT NULL, search_text TEXT NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(kind, id)); INSERT INTO content_records VALUES ('character', 'a', 2, 1, NULL, NULL, '{}', 'V2', 'a', 'c', 'All', 'v2', 0); INSERT INTO content_records VALUES ('character', 'b', 1, 2, NULL, NULL, '{}', 'V2B', 'b', 'c', 'All', 'v2b', 0);")?
+        }
+        provide { SqliteCatalog.Native(db_path.clone()) } {
+            // 1. Lazy open: DB doesn't exist yet -> clean SqliteError, zero opens
+            let missing_before = (try SqliteCatalog.record_by_pk("character", "a")).is_err()
+            assert(missing_before)
+            let st0 = SqliteCatalog.pool_stats()?
+            assert(st0.opens == 0u64 && st0.reopens == 0u64)
+
+            // 2. Materialize V1 on disk -> lazy opens cleanly on next query
+            let bytes_v1 = std.sys.Fs.read(v1_path)?
+            std.sys.Fs.write(db_path, bytes_v1)?
+            let r1 = SqliteCatalog.record_by_pk("character", "a")?
+            assert(r1 is .Some(v1) && v1.title == "V1")
+
+            // 3. Evict Windows handle cleanly, replace DB with V2 on disk -> seamless reopen
+            SqliteCatalog.evict_connection()?
+            let bytes_v2 = std.sys.Fs.read(v2_path)?
+            std.sys.Fs.remove(db_path)?
+            std.sys.Fs.write(db_path, bytes_v2)?
+
+            let r2 = SqliteCatalog.record_by_pk("character", "a")?
+            assert(r2 is .Some(v2) && v2.title == "V2")
+            let st = SqliteCatalog.pool_stats()?
+            assert(st.opens == 1u64 && st.reopens == 1u64)
+
+            // 4. Evict + remove DB -> fails cleanly with SqliteError
+            SqliteCatalog.evict_connection()?
+            std.sys.Fs.remove(db_path)?
+            let missing_after = (try SqliteCatalog.record_by_pk("character", "a")).is_err()
+            assert(missing_after)
+        }
+    }
+}

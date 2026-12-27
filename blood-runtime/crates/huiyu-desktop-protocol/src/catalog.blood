@@ -1,0 +1,240 @@
+namespace huiyu_desktop_protocol
+
+/// Authenticated catalog slice metadata, shared by the runtime producer and desktop reader.
+/// The 80-byte disk header below is NOT the WebView's 64-byte seqlock header.
+pub const SLICE_ACTION: str = "catalog-projection-slice"
+pub const SLICE_BATCH_ACTION: str = "catalog-projection-slices"
+pub const MAX_BATCH_SLICES: u64 = 24u64
+pub const CACHE_DIRECTORY: str = "catalog-derived-v1"
+// ASCII "HYPJ0001"
+pub const SNAPSHOT_MAGIC: [u8; 8] = [
+    0x48u8, 0x59u8, 0x50u8, 0x4Au8,
+    0x30u8, 0x30u8, 0x30u8, 0x31u8,
+]
+pub const HEADER_BYTES: u64 = 80u64
+pub const MAX_ARCHIVE_BYTES: u64 = 16u64 * 1024u64 * 1024u64
+
+priv const PROJECTED_CATALOG_FILES: [str; 19] = [
+    "popular-directory.json",
+    "character-archive.json",
+    "character-chat.json",
+    "character-chat-directory.json",
+    "character-drawing.json",
+    "scene-titles.json",
+    "characters.json",
+    "popular-characters.json",
+    "scene-blueprints.json",
+    "curation.json",
+    "tags.json",
+    "tags-dictionary.json",
+    "loras.json",
+    "scenes.json",
+    "scenes-nene.json",
+    "scenes-natsume.json",
+    "scenes-shared.json",
+    "scenes-core.json",
+    "scenes-index.json",
+]
+
+pub fn projected_file(name: str) -> bool {
+    for allowed in PROJECTED_CATALOG_FILES {
+        if allowed == name {
+            return true
+        }
+    }
+    false
+}
+
+pub fn validate_batch_names(names: [str]) -> bool {
+    if names.is_empty() || names.len() > MAX_BATCH_SLICES {
+        return false
+    }
+    for name in names {
+        if !projected_file(name) {
+            return false
+        }
+    }
+    true
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SnapshotSlice {
+    pub file_name: str
+    pub stamp_hex: str
+    pub etag: str = ""
+    pub archive_len: u64
+    pub payload_offset: u64
+    pub payload_len: u64
+}
+
+pub fn SnapshotSlice.stamp(s: SnapshotSlice) -> Option<[u8; 32]> {
+    if s.stamp_hex.len() != 64u64 {
+        return .None
+    }
+    let out: [u8; 32] = [0u8; 32]
+    let decoded = try {
+        std.enc.hex_decode(s.stamp_hex, mut out)?
+    } catch {
+        std.Malformed { .. } => return .None
+    }
+    if decoded != 32u64 {
+        return .None
+    }
+    .Some(out)
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SliceReply {
+    pub eligible: bool
+    @std.Json(omit_empty: true)
+    pub file_name: Option<str> = .None
+    @std.Json(omit_empty: true)
+    pub stamp_hex: Option<str> = .None
+    @std.Json(omit_empty: true)
+    pub etag: Option<str> = .None
+    @std.Json(omit_empty: true)
+    pub archive_len: Option<u64> = .None
+    @std.Json(omit_empty: true)
+    pub payload_offset: Option<u64> = .None
+    @std.Json(omit_empty: true)
+    pub payload_len: Option<u64> = .None
+}
+
+pub fn SliceReply.from_slice(move slice: Option<SnapshotSlice>) -> SliceReply {
+    match slice {
+        .Some(s) => SliceReply {
+            eligible: true,
+            file_name: .Some(s.file_name),
+            stamp_hex: .Some(s.stamp_hex),
+            etag: .Some(s.etag),
+            archive_len: .Some(s.archive_len),
+            payload_offset: .Some(s.payload_offset),
+            payload_len: .Some(s.payload_len),
+        }
+        .None => SliceReply { eligible: false }
+    }
+}
+
+pub fn SliceReply.into_slice(move r: SliceReply) -> Option<SnapshotSlice> {
+    if !r.eligible {
+        return .None
+    }
+    let .Some(file_name) = r.file_name else { return .None }
+    let .Some(stamp_hex) = r.stamp_hex else { return .None }
+    let .Some(archive_len) = r.archive_len else { return .None }
+    let .Some(payload_offset) = r.payload_offset else { return .None }
+    let .Some(payload_len) = r.payload_len else { return .None }
+    .Some(SnapshotSlice {
+        file_name,
+        stamp_hex,
+        etag: r.etag ?? "",
+        archive_len,
+        payload_offset,
+        payload_len,
+    })
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct NamedSliceReply {
+    pub name: str
+    pub eligible: bool
+    @std.Json(omit_empty: true)
+    pub file_name: Option<str> = .None
+    @std.Json(omit_empty: true)
+    pub stamp_hex: Option<str> = .None
+    @std.Json(omit_empty: true)
+    pub etag: Option<str> = .None
+    @std.Json(omit_empty: true)
+    pub archive_len: Option<u64> = .None
+    @std.Json(omit_empty: true)
+    pub payload_offset: Option<u64> = .None
+    @std.Json(omit_empty: true)
+    pub payload_len: Option<u64> = .None
+}
+
+pub fn NamedSliceReply.from_slice(move name: str, move slice: Option<SnapshotSlice>) -> NamedSliceReply {
+    match slice {
+        .Some(s) => NamedSliceReply {
+            name,
+            eligible: true,
+            file_name: .Some(s.file_name),
+            stamp_hex: .Some(s.stamp_hex),
+            etag: .Some(s.etag),
+            archive_len: .Some(s.archive_len),
+            payload_offset: .Some(s.payload_offset),
+            payload_len: .Some(s.payload_len),
+        }
+        .None => NamedSliceReply { name, eligible: false }
+    }
+}
+
+pub fn NamedSliceReply.into_slice(move r: NamedSliceReply) -> Option<SnapshotSlice> {
+    if !r.eligible {
+        return .None
+    }
+    let .Some(file_name) = r.file_name else { return .None }
+    let .Some(stamp_hex) = r.stamp_hex else { return .None }
+    let .Some(archive_len) = r.archive_len else { return .None }
+    let .Some(payload_offset) = r.payload_offset else { return .None }
+    let .Some(payload_len) = r.payload_len else { return .None }
+    .Some(SnapshotSlice {
+        file_name,
+        stamp_hex,
+        etag: r.etag ?? "",
+        archive_len,
+        payload_offset,
+        payload_len,
+    })
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct BatchSliceReply {
+    pub slices: Vec<NamedSliceReply>
+}
+
+pub fn encode_header(len: u64, stamp: [u8; 32], digest: [u8; 32]) -> [u8; 80] {
+    let head: [u8; 80] = [0u8; 80]
+    for i in 0u64..8u64 {
+        head[i] = SNAPSHOT_MAGIC[i]
+    }
+    std.bytes.store_u64_le_slice(mut head, 8u64, len)
+    for i in 0u64..32u64 {
+        head[16u64 + i] = stamp[i]
+        head[48u64 + i] = digest[i]
+    }
+    head
+}
+
+@derive(Copy, Eq, Show)
+pub struct SnapshotHeader {
+    pub archive_len: u64
+    pub digest: [u8; 32]
+}
+
+/// Checks layout version and expected generation only. Length bounds and archive
+/// digest verification remain the caller's responsibility.
+pub fn SnapshotHeader.for_stamp(head: [u8], stamp: [u8; 32]) -> Option<SnapshotHeader> {
+    if head.len() < HEADER_BYTES {
+        return .None
+    }
+    for i in 0u64..8u64 {
+        if head[i] != SNAPSHOT_MAGIC[i] {
+            return .None
+        }
+    }
+    for i in 0u64..32u64 {
+        if head[16u64 + i] != stamp[i] {
+            return .None
+        }
+    }
+    let archive_len = std.bytes.load_u64_le(head, 8u64)
+    let digest: [u8; 32] = [0u8; 32]
+    for i in 0u64..32u64 {
+        digest[i] = head[48u64 + i]
+    }
+    .Some(SnapshotHeader { archive_len, digest })
+}
