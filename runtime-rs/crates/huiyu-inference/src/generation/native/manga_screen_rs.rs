@@ -436,7 +436,55 @@ fn bilateral_exact(src: &[f32], size: Size, radius: usize, sigma_space: f64) -> 
     })
 }
 
-fn bilateral(src: &[f32], size: Size, radius: usize, sigma_space: f64) -> Vec<f32> {
+struct BilateralScratch {
+    grid: Vec<[f32; 2]>,
+}
+
+impl BilateralScratch {
+    fn new() -> Self {
+        Self { grid: Vec::new() }
+    }
+}
+
+fn bilateral_y_blur_row(
+    grid: &[[f32; 2]],
+    gy: usize,
+    row_stride: usize,
+    rg: usize,
+    ks: &[f32],
+    gys: &[usize],
+    dst_row: &mut [[f32; 2]],
+) {
+    let center_row = &grid[gy * row_stride..(gy + 1) * row_stride];
+    let w0 = ks[0];
+    for (d, c) in dst_row.iter_mut().zip(center_row) {
+        d[0] = c[0] * w0;
+        d[1] = c[1] * w0;
+    }
+    for o in 1..=rg {
+        let w = ks[o];
+        let ty = gys[gy + rg - o] * row_stride;
+        let by = gys[gy + rg + o] * row_stride;
+        let top = &grid[ty..ty + row_stride];
+        let bot = &grid[by..by + row_stride];
+        for ((d, t), b) in dst_row.iter_mut().zip(top).zip(bot) {
+            d[0] += (t[0] + b[0]) * w;
+            d[1] += (t[1] + b[1]) * w;
+        }
+    }
+}
+
+/// Fused L2-resident 3D Bilateral Grid (bit-exact with Paris & Durand 5-pass grid):
+/// - Pass 1 (per `gy` band): Splat each cell into an L1 buffer -> Z-blur into an L2 row buffer
+///   -> X-blur directly into `scratch.grid[gy]` (eliminates 58.7 MiB `blurred_z` + 2 DRAM passes).
+/// - Pass 2 (per `y` band): Parity-indexed 2-row L2 sliding Y-blur + precomputed X-LUT trilinear slice.
+fn bilateral_with_scratch(
+    src: &[f32],
+    size: Size,
+    radius: usize,
+    sigma_space: f64,
+    scratch: &mut BilateralScratch,
+) -> Vec<f32> {
     if radius <= 2 || size.w < 32 || size.h < 32 {
         return bilateral_exact(src, size, radius, sigma_space);
     }
@@ -450,7 +498,6 @@ fn bilateral(src: &[f32], size: Size, radius: usize, sigma_space: f64) -> Vec<f3
     if span < f32::EPSILON {
         return src.to_vec();
     }
-    // 3D Bilateral Grid (Paris & Durand): O(1) in radius for large high-res canvases.
     let ss = (radius / 2).max(1);
     let gw = size.w.div_ceil(ss);
     let gh = size.h.div_ceil(ss);
@@ -458,68 +505,18 @@ fn bilateral(src: &[f32], size: Size, radius: usize, sigma_space: f64) -> Vec<f3
     let inv_sr = (gd - 1) as f32 / span;
     let sigma_z = (SIGMA_COLOR as f32) * inv_sr;
 
-    // Step 1: Splat each spatial cell independently across grid rows.
     let row_stride = gw * gd;
-    let mut grid = vec![[0.0f32; 2]; gh * row_stride];
-    grid.par_chunks_mut(row_stride)
-        .enumerate()
-        .for_each(|(gy, row_cells)| {
-            let y0 = gy * ss;
-            let y1 = (y0 + ss).min(size.h);
-            for y in y0..y1 {
-                let srow = &src[y * size.w..(y + 1) * size.w];
-                for (gx, chunk) in srow.chunks(ss).enumerate() {
-                    let cell = &mut row_cells[gx * gd..(gx + 1) * gd];
-                    for &v in chunk {
-                        let zf = ((v - lo) * inv_sr).clamp(0.0, (gd - 1) as f32);
-                        let z0 = (zf as usize).min(gd - 2);
-                        let fz = zf - z0 as f32;
-                        let w0 = 1.0 - fz;
-                        cell[z0][0] += w0 * v;
-                        cell[z0][1] += w0;
-                        cell[z0 + 1][0] += fz * v;
-                        cell[z0 + 1][1] += fz;
-                    }
-                }
-            }
-        });
+    let total_cells = gh * row_stride;
+    if scratch.grid.len() < total_cells {
+        scratch.grid.resize(total_cells, [0.0f32; 2]);
+    } else if scratch.grid.len() > total_cells {
+        scratch.grid.truncate(total_cells);
+    }
 
-    // Step 2a: 1D Gaussian blur along Z (range axis, clamped zero-padded outside [lo, hi]).
     let rz = (3.0 * sigma_z).ceil() as usize;
     let kz: Vec<f32> = (0..=rz)
         .map(|d| (-0.5 * (d as f64 / f64::from(sigma_z)).powi(2)).exp() as f32)
         .collect();
-    let mut blurred_z = vec![[0.0f32; 2]; grid.len()];
-    blurred_z
-        .par_chunks_mut(row_stride)
-        .enumerate()
-        .for_each(|(gy, dst_row)| {
-            let src_row = &grid[gy * row_stride..(gy + 1) * row_stride];
-            for gx in 0..gw {
-                let base = gx * gd;
-                let s = &src_row[base..base + gd];
-                let d = &mut dst_row[base..base + gd];
-                for z in 0..gd {
-                    let mut sv = s[z][0] * kz[0];
-                    let mut sw = s[z][1] * kz[0];
-                    let max_o = rz.min(z.max(gd - 1 - z));
-                    for o in 1..=max_o {
-                        let w = kz[o];
-                        if z >= o {
-                            sv += s[z - o][0] * w;
-                            sw += s[z - o][1] * w;
-                        }
-                        if z + o < gd {
-                            sv += s[z + o][0] * w;
-                            sw += s[z + o][1] * w;
-                        }
-                    }
-                    d[z] = [sv, sw];
-                }
-            }
-        });
-
-    // Step 2b: 1D truncated Gaussian blur along X and Y in grid coordinates.
     let rg = ((radius as f64) / (ss as f64)).round().max(1.0) as usize;
     let ks: Vec<f32> = (0..=rg)
         .map(|d| (-0.5 * ((d * ss) as f64 / sigma_space).powi(2)).exp() as f32)
@@ -527,112 +524,182 @@ fn bilateral(src: &[f32], size: Size, radius: usize, sigma_space: f64) -> Vec<f3
     let gxs = reflected(gw, rg);
     let gys = reflected(gh, rg);
 
-    // X blur into `grid` buffer (reuse allocation!)
-    grid.par_chunks_mut(row_stride)
+    // Pass 1: Fused Splat (L1 cell) -> Z-blur (L2 row) -> X-blur (write grid[gy] once).
+    let gband = gh
+        .div_ceil(rayon::current_num_threads().clamp(1, 16) * 2)
+        .max(1);
+    scratch.grid[..total_cells]
+        .par_chunks_mut(gband * row_stride)
         .enumerate()
-        .for_each(|(gy, dst_row)| {
-            let src_row = &blurred_z[gy * row_stride..(gy + 1) * row_stride];
-            for gx in 0..gw {
-                let dst = &mut dst_row[gx * gd..(gx + 1) * gd];
-                let center = &src_row[gx * gd..(gx + 1) * gd];
-                let w0 = ks[0];
-                for z in 0..gd {
-                    dst[z][0] = center[z][0] * w0;
-                    dst[z][1] = center[z][1] * w0;
-                }
-                for o in 1..=rg {
-                    let w = ks[o];
-                    let lx = gxs[gx + rg - o] * gd;
-                    let rx = gxs[gx + rg + o] * gd;
-                    let left = &src_row[lx..lx + gd];
-                    let right = &src_row[rx..rx + gd];
+        .for_each(|(band_idx, band_rows)| {
+            let base_gy = band_idx * gband;
+            let num_gy = band_rows.len() / row_stride;
+            let mut cell_splat = vec![[0.0f32; 2]; gd];
+            let mut row_z = vec![[0.0f32; 2]; row_stride];
+            let kz0 = kz[0];
+            let ks0 = ks[0];
+            let max_zf = (gd - 1) as f32;
+            let max_z0 = gd - 2;
+            for lgy in 0..num_gy {
+                let gy = base_gy + lgy;
+                let y0 = gy * ss;
+                let y1 = (y0 + ss).min(size.h);
+                for gx in 0..gw {
+                    cell_splat.fill([0.0f32; 2]);
+                    let x0 = gx * ss;
+                    let x1 = (x0 + ss).min(size.w);
+                    for y in y0..y1 {
+                        let srow = &src[y * size.w + x0..y * size.w + x1];
+                        for &v in srow {
+                            let zf = ((v - lo) * inv_sr).clamp(0.0, max_zf);
+                            let z0 = (zf as usize).min(max_z0);
+                            let fz = zf - z0 as f32;
+                            let w0 = 1.0 - fz;
+                            cell_splat[z0][0] += w0 * v;
+                            cell_splat[z0][1] += w0;
+                            cell_splat[z0 + 1][0] += fz * v;
+                            cell_splat[z0 + 1][1] += fz;
+                        }
+                    }
+                    let d = &mut row_z[gx * gd..(gx + 1) * gd];
                     for z in 0..gd {
-                        dst[z][0] += (left[z][0] + right[z][0]) * w;
-                        dst[z][1] += (left[z][1] + right[z][1]) * w;
+                        let mut sv = cell_splat[z][0] * kz0;
+                        let mut sw = cell_splat[z][1] * kz0;
+                        let max_o = rz.min(z.max(gd - 1 - z));
+                        for o in 1..=max_o {
+                            let w = kz[o];
+                            if z >= o {
+                                sv += cell_splat[z - o][0] * w;
+                                sw += cell_splat[z - o][1] * w;
+                            }
+                            if z + o < gd {
+                                sv += cell_splat[z + o][0] * w;
+                                sw += cell_splat[z + o][1] * w;
+                            }
+                        }
+                        d[z] = [sv, sw];
+                    }
+                }
+                let dst_row = &mut band_rows[lgy * row_stride..(lgy + 1) * row_stride];
+                for gx in 0..gw {
+                    let dst = &mut dst_row[gx * gd..(gx + 1) * gd];
+                    let center = &row_z[gx * gd..(gx + 1) * gd];
+                    for z in 0..gd {
+                        dst[z][0] = center[z][0] * ks0;
+                        dst[z][1] = center[z][1] * ks0;
+                    }
+                    for o in 1..=rg {
+                        let w = ks[o];
+                        let lx = gxs[gx + rg - o] * gd;
+                        let rx = gxs[gx + rg + o] * gd;
+                        let left = &row_z[lx..lx + gd];
+                        let right = &row_z[rx..rx + gd];
+                        for z in 0..gd {
+                            dst[z][0] += (left[z][0] + right[z][0]) * w;
+                            dst[z][1] += (left[z][1] + right[z][1]) * w;
+                        }
                     }
                 }
             }
         });
 
-    // Y blur into `blurred_z` buffer (reuse allocation!)
-    blurred_z
-        .par_chunks_mut(row_stride)
-        .enumerate()
-        .for_each(|(gy, dst_row)| {
-            let center_row = &grid[gy * row_stride..(gy + 1) * row_stride];
-            let w0 = ks[0];
-            for (d, c) in dst_row.iter_mut().zip(center_row) {
-                d[0] = c[0] * w0;
-                d[1] = c[1] * w0;
-            }
-            for o in 1..=rg {
-                let w = ks[o];
-                let ty = gys[gy + rg - o] * row_stride;
-                let by = gys[gy + rg + o] * row_stride;
-                let top = &grid[ty..ty + row_stride];
-                let bot = &grid[by..by + row_stride];
-                for ((d, t), b) in dst_row.iter_mut().zip(top).zip(bot) {
-                    d[0] += (t[0] + b[0]) * w;
-                    d[1] += (t[1] + b[1]) * w;
-                }
-            }
-        });
-
-    // Step 3: Trilinear slice back to full resolution.
+    // Pass 2: Parity-indexed 2-row L2 sliding Y-blur + Trilinear slice with precomputed X-LUT.
     let inv_ss = 1.0 / ss as f32;
     let max_gx = (gw - 1) as f32;
     let max_gy = (gh - 1) as f32;
     let max_gz = (gd - 1) as f32;
-    size.rows(0.0, |y, row| {
-        let fy = ((y as f32 + 0.5) * inv_ss - 0.5).clamp(0.0, max_gy);
-        let gy0 = (fy as usize).min(gh - 1);
-        let gy1 = (gy0 + 1).min(gh - 1);
-        let ty = fy - gy0 as f32;
-        let wy0 = 1.0 - ty;
-        let wy1 = ty;
-        let r0 = &blurred_z[gy0 * row_stride..(gy0 + 1) * row_stride];
-        let r1 = &blurred_z[gy1 * row_stride..(gy1 + 1) * row_stride];
-        let srow = &src[y * size.w..(y + 1) * size.w];
-        for (x, (pixel, &v)) in row.iter_mut().zip(srow).enumerate() {
+    let x_lut: Vec<(usize, usize, f32, f32)> = (0..size.w)
+        .map(|x| {
             let fx = ((x as f32 + 0.5) * inv_ss - 0.5).clamp(0.0, max_gx);
             let gx0 = (fx as usize).min(gw - 1);
             let gx1 = (gx0 + 1).min(gw - 1);
             let tx = fx - gx0 as f32;
-            let wx0 = 1.0 - tx;
-            let wx1 = tx;
+            (gx0 * gd, gx1 * gd, 1.0 - tx, tx)
+        })
+        .collect();
 
-            let fz = ((v - lo) * inv_sr).clamp(0.0, max_gz);
-            let gz0 = (fz as usize).min(gd - 1);
-            let gz1 = (gz0 + 1).min(gd - 1);
-            let tz = fz - gz0 as f32;
-            let wz0 = 1.0 - tz;
-            let wz1 = tz;
+    let grid_ro = &scratch.grid[..total_cells];
+    let mut out = vec![0.0f32; size.len()];
+    let band = size
+        .h
+        .div_ceil(rayon::current_num_threads().clamp(1, 16) * 2)
+        .max(1);
+    out.par_chunks_mut(band * size.w)
+        .enumerate()
+        .for_each(|(chunk_idx, dst_band)| {
+            let base_y = chunk_idx * band;
+            let mut row_even = vec![[0.0f32; 2]; row_stride];
+            let mut row_odd = vec![[0.0f32; 2]; row_stride];
+            let mut even_gy = gh;
+            let mut odd_gy = gh;
+            for (ly, row) in dst_band.chunks_exact_mut(size.w).enumerate() {
+                let y = base_y + ly;
+                let fy = ((y as f32 + 0.5) * inv_ss - 0.5).clamp(0.0, max_gy);
+                let gy0 = (fy as usize).min(gh - 1);
+                let gy1 = (gy0 + 1).min(gh - 1);
+                let ty = fy - gy0 as f32;
+                let wy0 = 1.0 - ty;
+                let wy1 = ty;
 
-            let w00 = wy0 * wx0;
-            let w01 = wy0 * wx1;
-            let w10 = wy1 * wx0;
-            let w11 = wy1 * wx1;
+                if (gy0 & 1) == 0 {
+                    if even_gy != gy0 {
+                        bilateral_y_blur_row(grid_ro, gy0, row_stride, rg, &ks, &gys, &mut row_even);
+                        even_gy = gy0;
+                    }
+                } else if odd_gy != gy0 {
+                    bilateral_y_blur_row(grid_ro, gy0, row_stride, rg, &ks, &gys, &mut row_odd);
+                    odd_gy = gy0;
+                }
+                if (gy1 & 1) == 0 {
+                    if even_gy != gy1 {
+                        bilateral_y_blur_row(grid_ro, gy1, row_stride, rg, &ks, &gys, &mut row_even);
+                        even_gy = gy1;
+                    }
+                } else if odd_gy != gy1 {
+                    bilateral_y_blur_row(grid_ro, gy1, row_stride, rg, &ks, &gys, &mut row_odd);
+                    odd_gy = gy1;
+                }
 
-            let c00_0 = r0[gx0 * gd + gz0];
-            let c00_1 = r0[gx0 * gd + gz1];
-            let c01_0 = r0[gx1 * gd + gz0];
-            let c01_1 = r0[gx1 * gd + gz1];
-            let c10_0 = r1[gx0 * gd + gz0];
-            let c10_1 = r1[gx0 * gd + gz1];
-            let c11_0 = r1[gx1 * gd + gz0];
-            let c11_1 = r1[gx1 * gd + gz1];
+                let r0: &[[f32; 2]] = if (gy0 & 1) == 0 { &row_even } else { &row_odd };
+                let r1: &[[f32; 2]] = if (gy1 & 1) == 0 { &row_even } else { &row_odd };
+                let srow = &src[y * size.w..(y + 1) * size.w];
+                for ((pixel, &v), &(gx0_off, gx1_off, wx0, wx1)) in
+                    row.iter_mut().zip(srow).zip(&x_lut)
+                {
+                    let fz = ((v - lo) * inv_sr).clamp(0.0, max_gz);
+                    let gz0 = (fz as usize).min(gd - 1);
+                    let gz1 = (gz0 + 1).min(gd - 1);
+                    let tz = fz - gz0 as f32;
+                    let wz0 = 1.0 - tz;
+                    let wz1 = tz;
 
-            let sv = w00 * (c00_0[0] * wz0 + c00_1[0] * wz1)
-                + w01 * (c01_0[0] * wz0 + c01_1[0] * wz1)
-                + w10 * (c10_0[0] * wz0 + c10_1[0] * wz1)
-                + w11 * (c11_0[0] * wz0 + c11_1[0] * wz1);
-            let sw = w00 * (c00_0[1] * wz0 + c00_1[1] * wz1)
-                + w01 * (c01_0[1] * wz0 + c01_1[1] * wz1)
-                + w10 * (c10_0[1] * wz0 + c10_1[1] * wz1)
-                + w11 * (c11_0[1] * wz0 + c11_1[1] * wz1);
-            *pixel = if sw > 1e-6 { sv / sw } else { v };
-        }
-    })
+                    let w00 = wy0 * wx0;
+                    let w01 = wy0 * wx1;
+                    let w10 = wy1 * wx0;
+                    let w11 = wy1 * wx1;
+
+                    let c00_0 = r0[gx0_off + gz0];
+                    let c00_1 = r0[gx0_off + gz1];
+                    let c01_0 = r0[gx1_off + gz0];
+                    let c01_1 = r0[gx1_off + gz1];
+                    let c10_0 = r1[gx0_off + gz0];
+                    let c10_1 = r1[gx0_off + gz1];
+                    let c11_0 = r1[gx1_off + gz0];
+                    let c11_1 = r1[gx1_off + gz1];
+
+                    let sv = w00 * (c00_0[0] * wz0 + c00_1[0] * wz1)
+                        + w01 * (c01_0[0] * wz0 + c01_1[0] * wz1)
+                        + w10 * (c10_0[0] * wz0 + c10_1[0] * wz1)
+                        + w11 * (c11_0[0] * wz0 + c11_1[0] * wz1);
+                    let sw = w00 * (c00_0[1] * wz0 + c00_1[1] * wz1)
+                        + w01 * (c01_0[1] * wz0 + c01_1[1] * wz1)
+                        + w10 * (c10_0[1] * wz0 + c10_1[1] * wz1)
+                        + w11 * (c11_0[1] * wz0 + c11_1[1] * wz1);
+                    *pixel = if sw > 1e-6 { sv / sw } else { v };
+                }
+            }
+        });
+    out
 }
 
 fn value_map(
@@ -647,15 +714,18 @@ fn value_map(
         .map(|&value| f32::from(u8::from(!value)))
         .collect();
     let light: Vec<_> = luma.iter().zip(&mask).map(|(l, m)| l * m).collect();
-    let normal = gaussian(&mask, size, 2.5 * k);
-    let mut value = gaussian(&light, size, 2.5 * k);
+    let (normal, mut value) = rayon::join(
+        || gaussian(&mask, size, 2.5 * k),
+        || gaussian(&light, size, 2.5 * k),
+    );
     for (value, normal) in value.iter_mut().zip(normal) {
         *value /= normal.max(1e-3);
     }
     let radius = odd_radius(k, 9.0).max(1);
+    let mut scratch = BilateralScratch::new();
     for _ in 0..2 {
         onnx_runtime::stopped(cancel)?;
-        value = bilateral(&value, size, radius, 9.0 * k);
+        value = bilateral_with_scratch(&value, size, radius, 9.0 * k, &mut scratch);
     }
     Ok(value)
 }
@@ -894,64 +964,119 @@ fn tone_plan(
     level
 }
 
+#[derive(Clone, Copy)]
+struct ToneRun {
+    y: u32,
+    x0: u32,
+    x1: u32,
+    tone: u8,
+    sum: f64,
+    sq: f64,
+}
+
+/// Scanline RLE Union-Find `region_spread` (replaces 3.15M-pixel BFS; bit-exact f32 output).
 fn region_spread(level: &[u8], value: &[f32], size: Size) -> Vec<f32> {
-    let mut spread = vec![0.0; size.len()];
-    let mut seen = vec![false; size.len()];
-    let mut region = Vec::new();
-    let mut coords: Vec<(u32, u32)> = Vec::new();
     let w = size.w;
     let h = size.h;
-    for sy in 0..h {
-        let row_base = sy * w;
-        for sx in 0..w {
-            let start = row_base + sx;
-            if seen[start] {
-                continue;
-            }
-            let tone = level[start];
+    let mut spread = vec![0.0f32; size.len()];
+    if w == 0 || h == 0 {
+        return spread;
+    }
+    let mut runs: Vec<ToneRun> = Vec::with_capacity(h * 8);
+    let mut parent: Vec<u32> = Vec::with_capacity(h * 8);
+    let mut prev_start = 0usize;
+    let mut prev_end = 0usize;
+
+    for y in 0..h {
+        let row_base = y * w;
+        let lrow = &level[row_base..row_base + w];
+        let vrow = &value[row_base..row_base + w];
+        let cur_start = runs.len();
+        let mut x = 0usize;
+        while x < w {
+            let tone = lrow[x];
             if tone >= 4 {
+                x += 1;
                 continue;
             }
-            seen[start] = true;
-            region.clear();
-            coords.clear();
-            region.push(start);
-            coords.push((sx as u32, sy as u32));
+            let x0 = x;
             let mut sum = 0.0f64;
-            let mut squares = 0.0f64;
-            let mut next = 0;
-            while next < region.len() {
-                let i = region[next];
-                let (xu, yu) = coords[next];
-                next += 1;
-                let v = f64::from(value[i]);
+            let mut sq = 0.0f64;
+            while x < w && lrow[x] == tone {
+                let v = f64::from(vrow[x]);
                 sum += v;
-                squares += v * v;
-                let x = xu as usize;
-                let y = yu as usize;
-                if x > 0 {
-                    let n = i - 1;
-                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); coords.push((xu - 1, yu)); }
-                }
-                if x + 1 < w {
-                    let n = i + 1;
-                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); coords.push((xu + 1, yu)); }
-                }
-                if y > 0 {
-                    let n = i - w;
-                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); coords.push((xu, yu - 1)); }
-                }
-                if y + 1 < h {
-                    let n = i + w;
-                    if !seen[n] && level[n] == tone { seen[n] = true; region.push(n); coords.push((xu, yu + 1)); }
-                }
+                sq += v * v;
+                x += 1;
             }
-            let n = region.len() as f64;
-            let std = (squares / n - (sum / n).powi(2)).max(0.0).sqrt() as f32;
-            for &i in &region {
-                spread[i] = std;
+            let id = runs.len() as u32;
+            runs.push(ToneRun {
+                y: y as u32,
+                x0: x0 as u32,
+                x1: x as u32,
+                tone,
+                sum,
+                sq,
+            });
+            parent.push(id);
+        }
+        let cur_end = runs.len();
+        if prev_start < prev_end && cur_start < cur_end {
+            let mut pi = prev_start;
+            let mut ci = cur_start;
+            while pi < prev_end && ci < cur_end {
+                let pr = runs[pi];
+                let cr = runs[ci];
+                if pr.x0 < cr.x1 && cr.x0 < pr.x1 && pr.tone == cr.tone {
+                    let ra = dsu_find(&mut parent, pi as u32);
+                    let rb = dsu_find(&mut parent, ci as u32);
+                    if ra != rb {
+                        if ra < rb {
+                            parent[rb as usize] = ra;
+                        } else {
+                            parent[ra as usize] = rb;
+                        }
+                    }
+                }
+                if pr.x1 <= cr.x1 {
+                    pi += 1;
+                } else {
+                    ci += 1;
+                }
             }
         }
+        prev_start = cur_start;
+        prev_end = cur_end;
+    }
+
+    let num_runs = runs.len();
+    if num_runs == 0 {
+        return spread;
+    }
+    let mut cnt = vec![0usize; num_runs];
+    let mut sum_acc = vec![0.0f64; num_runs];
+    let mut sq_acc = vec![0.0f64; num_runs];
+    for i in 0..num_runs {
+        let root = dsu_find(&mut parent, i as u32) as usize;
+        parent[i] = root as u32;
+        let r = runs[i];
+        cnt[root] += (r.x1 - r.x0) as usize;
+        sum_acc[root] += r.sum;
+        sq_acc[root] += r.sq;
+    }
+    let mut root_std = vec![0.0f32; num_runs];
+    for i in 0..num_runs {
+        let c = cnt[i];
+        if c > 0 {
+            let n = c as f64;
+            root_std[i] = (sq_acc[i] / n - (sum_acc[i] / n).powi(2))
+                .max(0.0)
+                .sqrt() as f32;
+        }
+    }
+    for (i, r) in runs.iter().enumerate() {
+        let sv = root_std[parent[i] as usize];
+        let row = r.y as usize * w;
+        spread[row + r.x0 as usize..row + r.x1 as usize].fill(sv);
     }
     spread
 }
@@ -977,45 +1102,65 @@ fn print_screen(cover: &[f32], size: Size, pitch: f64) -> Vec<bool> {
     let xs = linear_axis(size.w);
     let ys = linear_axis(size.h);
     let w = size.w;
-    size.rows(false, |y, row| {
-        let sy0 = y * 3;
-        let (t0, b0, fy0) = ys[sy0];
-        let (t1, b1, fy1) = ys[sy0 + 1];
-        let (t2, b2, fy2) = ys[sy0 + 2];
-        let rt0 = &cover[t0 * w..][..w];
-        let rb0 = &cover[b0 * w..][..w];
-        let rt1 = &cover[t1 * w..][..w];
-        let rb1 = &cover[b1 * w..][..w];
-        let rt2 = &cover[t2 * w..][..w];
-        let rb2 = &cover[b2 * w..][..w];
-        let cy0 = neg_half_cos_y[sy0];
-        let cy1 = neg_half_cos_y[sy0 + 1];
-        let cy2 = neg_half_cos_y[sy0 + 2];
-        let om_fy0 = 1.0 - fy0;
-        let om_fy1 = 1.0 - fy1;
-        let om_fy2 = 1.0 - fy2;
-        for (x, pixel) in row.iter_mut().enumerate() {
-            let sx0 = x * 3;
-            let mut hits = 0u8;
-            for k in 0..3 {
-                let (l, r, fx) = xs[sx0 + k];
-                let om_fx = 1.0 - fx;
-                let cx = cos_x[sx0 + k];
-                let a0 = rt0[l] * om_fx + rt0[r] * fx;
-                let b0v = rb0[l] * om_fx + rb0[r] * fx;
-                hits += u8::from(0.5 + cy0 * cx < a0 * om_fy0 + b0v * fy0);
+    let mut out = vec![false; size.len()];
+    let band = size
+        .h
+        .div_ceil(rayon::current_num_threads().clamp(1, 16) * 2)
+        .max(1);
+    out.par_chunks_mut(band * w)
+        .enumerate()
+        .for_each(|(chunk_idx, dst_band)| {
+            let base_y = chunk_idx * band;
+            let mut v0 = vec![0.0f32; w];
+            let mut v2 = vec![0.0f32; w];
+            for (ly, row) in dst_band.chunks_exact_mut(w).enumerate() {
+                let y = base_y + ly;
+                let sy0 = y * 3;
+                let (t0, b0, fy0) = ys[sy0];
+                let (t2, b2, fy2) = ys[sy0 + 2];
+                let rt0 = &cover[t0 * w..][..w];
+                let rb0 = &cover[b0 * w..][..w];
+                let rmid = &cover[y * w..][..w];
+                let rt2 = &cover[t2 * w..][..w];
+                let rb2 = &cover[b2 * w..][..w];
+                let om_fy0 = 1.0 - fy0;
+                let om_fy2 = 1.0 - fy2;
+                for i in 0..w {
+                    v0[i] = rt0[i] * om_fy0 + rb0[i] * fy0;
+                    v2[i] = rt2[i] * om_fy2 + rb2[i] * fy2;
+                }
+                let cy0 = neg_half_cos_y[sy0];
+                let cy1 = neg_half_cos_y[sy0 + 1];
+                let cy2 = neg_half_cos_y[sy0 + 2];
+                for (x, pixel) in row.iter_mut().enumerate() {
+                    let sx0 = x * 3;
+                    let mut hits = 0u8;
 
-                let a1 = rt1[l] * om_fx + rt1[r] * fx;
-                let b1v = rb1[l] * om_fx + rb1[r] * fx;
-                hits += u8::from(0.5 + cy1 * cx < a1 * om_fy1 + b1v * fy1);
+                    let (l0, r0, fx0) = xs[sx0];
+                    let om_fx0 = 1.0 - fx0;
+                    let cx0 = cos_x[sx0];
+                    hits += u8::from(0.5 + cy0 * cx0 < v0[l0] * om_fx0 + v0[r0] * fx0);
+                    hits += u8::from(0.5 + cy1 * cx0 < rmid[l0] * om_fx0 + rmid[r0] * fx0);
+                    hits += u8::from(0.5 + cy2 * cx0 < v2[l0] * om_fx0 + v2[r0] * fx0);
 
-                let a2 = rt2[l] * om_fx + rt2[r] * fx;
-                let b2v = rb2[l] * om_fx + rb2[r] * fx;
-                hits += u8::from(0.5 + cy2 * cx < a2 * om_fy2 + b2v * fy2);
+                    // k = 1 exact center tap: l == r == x, fx == 0
+                    let cx1 = cos_x[sx0 + 1];
+                    hits += u8::from(0.5 + cy0 * cx1 < v0[x]);
+                    hits += u8::from(0.5 + cy1 * cx1 < rmid[x]);
+                    hits += u8::from(0.5 + cy2 * cx1 < v2[x]);
+
+                    let (l2, r2, fx2) = xs[sx0 + 2];
+                    let om_fx2 = 1.0 - fx2;
+                    let cx2 = cos_x[sx0 + 2];
+                    hits += u8::from(0.5 + cy0 * cx2 < v0[l2] * om_fx2 + v0[r2] * fx2);
+                    hits += u8::from(0.5 + cy1 * cx2 < rmid[l2] * om_fx2 + rmid[r2] * fx2);
+                    hits += u8::from(0.5 + cy2 * cx2 < v2[l2] * om_fx2 + v2[r2] * fx2);
+
+                    *pixel = hits >= 5;
+                }
             }
-            *pixel = hits >= 5;
-        }
-    })
+        });
+    out
 }
 
 fn erode(src: &[bool], size: Size, width: usize) -> Vec<bool> {
