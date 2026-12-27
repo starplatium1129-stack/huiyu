@@ -302,20 +302,84 @@ pub fn read_entries(file: &mut File, limits: ZipLimits) -> Result<(Vec<ZipEntry>
     Ok((entries, cd_offset))
 }
 
-/// Validates the local file header against the central directory entry and seeks
-/// `file` to the start of the compressed payload.
-pub fn seek_entry_data(
-    file: &mut File,
+/// Positional read slice over a shared `&File`, enabling concurrent entry
+/// decompression from a single opened ZIP archive handle without mutating the
+/// caller's logical read sequence.
+pub struct PositionedSlice<'a> {
+    file: &'a File,
+    offset: u64,
+    remaining: u64,
+}
+
+impl<'a> PositionedSlice<'a> {
+    pub fn new(file: &'a File, offset: u64, len: u64) -> Self {
+        Self {
+            file,
+            offset,
+            remaining: len,
+        }
+    }
+}
+
+fn read_at_offset(file: &File, offset: u64, buf: &mut [u8]) -> io::Result<usize> {
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::FileExt;
+        file.seek_read(buf, offset)
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::FileExt;
+        file.read_at(buf, offset)
+    }
+}
+
+fn read_exact_at(file: &File, mut offset: u64, mut buf: &mut [u8]) -> io::Result<()> {
+    while !buf.is_empty() {
+        match read_at_offset(file, offset, buf) {
+            Ok(0) => {
+                return Err(io::Error::new(
+                    io::ErrorKind::UnexpectedEof,
+                    "unexpected EOF while reading ZIP data",
+                ));
+            }
+            Ok(n) => {
+                offset = offset.saturating_add(n as u64);
+                buf = &mut buf[n..];
+            }
+            Err(err) if err.kind() == io::ErrorKind::Interrupted => continue,
+            Err(err) => return Err(err),
+        }
+    }
+    Ok(())
+}
+
+impl Read for PositionedSlice<'_> {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        if self.remaining == 0 || buf.is_empty() {
+            return Ok(0);
+        }
+        let max_len = (buf.len() as u64).min(self.remaining) as usize;
+        let n = read_at_offset(self.file, self.offset, &mut buf[..max_len])?;
+        self.offset = self.offset.saturating_add(n as u64);
+        self.remaining -= n as u64;
+        Ok(n)
+    }
+}
+
+/// Validates the local file header against the central directory entry using
+/// positional reads on `&File` and returns the byte offset of the compressed payload.
+pub fn locate_entry_data(
+    file: &File,
     entry: &ZipEntry,
     data_limit: u64,
     verify_lfh_metadata: bool,
-) -> Result<(), ZipError> {
+) -> Result<u64, ZipError> {
     if entry.local_header_offset.saturating_add(30) > data_limit {
         return Err(ZipError::Invalid("ZIP 本地文件头越界".into()));
     }
-    file.seek(SeekFrom::Start(entry.local_header_offset))?;
     let mut lfh = [0u8; 30];
-    file.read_exact(&mut lfh)?;
+    read_exact_at(file, entry.local_header_offset, &mut lfh)?;
     if read_u32(&lfh, 0) != LFH_SIG {
         return Err(ZipError::Invalid(format!("ZIP 本地文件头损坏：{}", entry.name)));
     }
@@ -352,25 +416,34 @@ pub fn seek_entry_data(
     {
         return Err(ZipError::Invalid(format!("ZIP 文件数据区越界：{}", entry.name)));
     }
+    Ok(data_start)
+}
+
+/// Validates the local file header against the central directory entry and seeks
+/// `file` to the start of the compressed payload.
+pub fn seek_entry_data(
+    file: &mut File,
+    entry: &ZipEntry,
+    data_limit: u64,
+    verify_lfh_metadata: bool,
+) -> Result<(), ZipError> {
+    let data_start = locate_entry_data(file, entry, data_limit, verify_lfh_metadata)?;
     file.seek(SeekFrom::Start(data_start))?;
     Ok(())
 }
 
-/// Streams a stored (`0`) or deflated (`8`) entry already positioned at its data offset,
-/// enforcing `max_bytes` and cancellation, and returns `(bytes_written, computed_crc32)`.
-pub fn stream_entry<F>(
-    file: &mut File,
+fn stream_from_reader<R, F>(
+    limited: R,
     entry: &ZipEntry,
     max_bytes: u64,
-    _table: &[u32; 256],
     buf: &mut [u8],
     cancel: &CancellationToken,
     mut on_chunk: F,
 ) -> Result<(u64, u32), ZipError>
 where
+    R: Read,
     F: FnMut(&[u8]) -> io::Result<()>,
 {
-    let limited = file.take(entry.compressed_size);
     let mut reader: Box<dyn Read + '_> = match entry.method {
         0 => Box::new(limited),
         8 => {
@@ -406,4 +479,130 @@ where
         crc.update(chunk);
     }
     Ok((written, crc.sum()))
+}
+
+/// Streams a stored (`0`) or deflated (`8`) entry already positioned at its data offset,
+/// enforcing `max_bytes` and cancellation, and returns `(bytes_written, computed_crc32)`.
+pub fn stream_entry<F>(
+    file: &mut File,
+    entry: &ZipEntry,
+    max_bytes: u64,
+    _table: &[u32; 256],
+    buf: &mut [u8],
+    cancel: &CancellationToken,
+    on_chunk: F,
+) -> Result<(u64, u32), ZipError>
+where
+    F: FnMut(&[u8]) -> io::Result<()>,
+{
+    stream_from_reader(
+        file.take(entry.compressed_size),
+        entry,
+        max_bytes,
+        buf,
+        cancel,
+        on_chunk,
+    )
+}
+
+/// Streams a stored (`0`) or deflated (`8`) entry from `data_start` via positional
+/// reads on a shared `&File`, safe to invoke concurrently across worker threads.
+pub fn stream_entry_at<F>(
+    file: &File,
+    data_start: u64,
+    entry: &ZipEntry,
+    max_bytes: u64,
+    buf: &mut [u8],
+    cancel: &CancellationToken,
+    on_chunk: F,
+) -> Result<(u64, u32), ZipError>
+where
+    F: FnMut(&[u8]) -> io::Result<()>,
+{
+    stream_from_reader(
+        PositionedSlice::new(file, data_start, entry.compressed_size),
+        entry,
+        max_bytes,
+        buf,
+        cancel,
+        on_chunk,
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rayon::prelude::*;
+    use std::io::Write;
+    use zip::write::SimpleFileOptions;
+
+    #[test]
+    fn locate_and_stream_entry_at_reads_stored_and_deflated_entries_in_parallel() {
+        let dir = tempfile::tempdir().unwrap();
+        let zip_path = dir.path().join("sample.zip");
+        let expected: Vec<(String, Vec<u8>)> = (0..16)
+            .map(|i| {
+                let payload = format!("entry-{i}-").repeat(2048 + i * 31).into_bytes();
+                (format!("dir/file_{i}.txt"), payload)
+            })
+            .collect();
+        {
+            let mut archive = zip::ZipWriter::new(File::create(&zip_path).unwrap());
+            for (idx, (name, bytes)) in expected.iter().enumerate() {
+                let method = if idx % 2 == 0 {
+                    zip::CompressionMethod::Deflated
+                } else {
+                    zip::CompressionMethod::Stored
+                };
+                archive
+                    .start_file(name, SimpleFileOptions::default().compression_method(method))
+                    .unwrap();
+                archive.write_all(bytes).unwrap();
+            }
+            archive.finish().unwrap();
+        }
+
+        let mut file = File::open(&zip_path).unwrap();
+        let (entries, data_limit) = read_entries(
+            &mut file,
+            ZipLimits {
+                max_files: 64,
+                max_cd_bytes: 1024 * 1024,
+            },
+        )
+        .unwrap();
+        let cancel = CancellationToken::new();
+        let file_ref = &file;
+
+        let extracted: Vec<(String, Vec<u8>, u32)> = entries
+            .par_iter()
+            .map(|entry| {
+                let data_start = locate_entry_data(file_ref, entry, data_limit, true).unwrap();
+                let mut buf = vec![0u8; 32 * 1024];
+                let mut out = Vec::new();
+                let (written, crc) = stream_entry_at(
+                    file_ref,
+                    data_start,
+                    entry,
+                    entry.uncompressed_size,
+                    &mut buf,
+                    &cancel,
+                    |chunk| {
+                        out.extend_from_slice(chunk);
+                        Ok(())
+                    },
+                )
+                .unwrap();
+                assert_eq!(written, entry.uncompressed_size);
+                assert_eq!(crc, entry.crc32);
+                (entry.name.clone(), out, crc)
+            })
+            .collect();
+
+        assert_eq!(extracted.len(), expected.len());
+        for ((name, bytes), (got_name, got_bytes, _)) in expected.iter().zip(extracted.iter()) {
+            assert_eq!(name, got_name);
+            assert_eq!(bytes, got_bytes);
+        }
+    }
 }

@@ -172,13 +172,12 @@ pub(super) async fn run(
         };
         tokio::select! { _ = worker_cancel.cancelled() => {}, _ = handle => {} }
     });
-    let gateway_processes = Arc::new(crate::processes::Processes::default());
     let mut resume = gateway::Resume::default();
     let mut delay = 1;
     while !cancel.is_cancelled() && is_current(&app, &storage) {
         app.channels.report(&storage, &bot_id, "connecting", None);
         let result = gateway::connect(
-            &app, &storage, &bot_id, &api, &inboxes, &mut resume, &gateway_processes, &cancel,
+            &app, &storage, &bot_id, &api, &inboxes, &mut resume, &cancel,
         )
         .await;
         if cancel.is_cancelled() {
@@ -199,7 +198,6 @@ pub(super) async fn run(
         tokio::select! { _ = cancel.cancelled() => break, _ = tokio::time::sleep(Duration::from_secs(delay)) => {} }
         delay = (delay * 2).min(30);
     }
-    gateway_processes.close().await;
     cancel.cancel();
     let _ = worker.await;
     app.channels.qq_bindings.lock().unwrap().remove(&bot_id);
@@ -209,24 +207,6 @@ pub(super) async fn run(
 }
 
 impl gateway::GatewayHost for AppState {
-    fn worker(&self) -> std::result::Result<(PathBuf, PathBuf), &'static str> {
-        let (node, script) = if self.config.is_packaged() {
-            crate::qq_extension::resolve(&self.config.app_root, &self.config.ai_workspace_root)
-                .ok_or(crate::qq_extension::GUIDANCE)?
-        } else {
-            (
-                PathBuf::from("node"),
-                self.config
-                    .app_root
-                    .join("scripts/maintenance/qq-sdk-worker.mjs"),
-            )
-        };
-        if !script.is_file() || (self.config.is_packaged() && !node.is_file()) {
-            return Err(gateway::WORKER_UNAVAILABLE);
-        }
-        Ok((node, script))
-    }
-
     fn report(&self, storage: &Storage, bot_id: &str, phase: &'static str, detail: Option<&'static str>) {
         self.channels.report(storage, bot_id, phase, detail);
     }

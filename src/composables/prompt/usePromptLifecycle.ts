@@ -346,9 +346,28 @@ export function usePromptLifecycle({ draftRecovery, router, generationBusy, appl
     onMounted(initializeWorkspace);
     // 离开导演台仅解除页面观察，已提交请求保留原键与冻结参数。
     // 由 useAnimaSession 的自动 onUnmounted(dispose) 承担。
-    // Autosave draft
-    watch(() => [pb.story, pb.visualDescription, pb.char, pb.sceneId, pb.selections, pb.manualTags,
-        pb.artistStyleIds, pb.colorMood, pb.subject, pb.sdParams, pb.sdParamsTouched, pb.projectId, sdSize.value], saveWorkspaceDraft, { deep: true });
+    // Autosave draft (shallow watches + flat primitives + draftRevision for in-place mutations)
+    watch([
+        () => pb.story,
+        () => pb.visualDescription,
+        () => pb.char,
+        () => pb.sceneId,
+        () => pb.selections.shot,
+        () => pb.selections.lighting,
+        () => pb.selections.composition,
+        () => pb.selections.emotion.join('\0'),
+        () => pb.manualTags,
+        () => pb.manualTags.size,
+        () => pb.artistStyleIds.join('\0'),
+        () => pb.colorMood,
+        () => pb.subject,
+        () => Object.values(pb.sdParams),
+        () => pb.sdParamsTouched,
+        () => pb.sdParamsTouched.size,
+        () => pb.projectId,
+        () => pb.draftRevision,
+        sdSize,
+    ], saveWorkspaceDraft);
     watch([livePrompt, effectiveNegative], () => updateAnimaPromptState(), { immediate: true });
     watch(() => pb.directorMode, mode => {
         directorPreferences.saveMode(mode);

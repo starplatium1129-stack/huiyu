@@ -785,12 +785,14 @@ fn median_fill_holes(
                             updates.push((idx, bin as u8));
                         }
                     }
-                    let rem_x = x.saturating_sub(radius) - col_left;
-                    let add_x = (x + radius + 1).min(size.w - 1) - col_left;
-                    let remove = columns[rem_x];
-                    let add = columns[add_x];
-                    for i in 0..5 {
-                        histogram[i] = histogram[i] + add[i] - remove[i];
+                    if x + 1 < x1 {
+                        let rem_x = x.saturating_sub(radius) - col_left;
+                        let add_x = (x + radius + 1).min(size.w - 1) - col_left;
+                        let remove = columns[rem_x];
+                        let add = columns[add_x];
+                        for i in 0..5 {
+                            histogram[i] = histogram[i] + add[i] - remove[i];
+                        }
                     }
                 }
                 if y + 1 < y1 {
@@ -1850,4 +1852,29 @@ pub(super) fn run_manga_job(
         observation["timings"]["rewriteWallSeconds"] = json!(seconds);
     }
     Ok(observation)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn median_fill_holes_handles_non_right_edge_dirty_tiles_without_panicking() {
+        let size = Size { w: 256, h: 128 };
+        let mut marked = vec![1u8; size.len()];
+        let mut level = vec![1u8; size.len()];
+        let mut hole = vec![false; size.len()];
+        // Place a small hole cluster inside tile (0, 0) where x1 = 64 < size.w = 256 so x == x1 - 1
+        // exercises the non-right-edge horizontal sliding-window boundary.
+        for y in 10..13 {
+            for x in 10..13 {
+                let idx = y * size.w + x;
+                hole[idx] = true;
+                marked[idx] = 4;
+                level[idx] = 0;
+            }
+        }
+        median_fill_holes(&marked, &hole, &[(0, 0)], 64, size, 4, &mut level);
+        assert_eq!(level[11 * size.w + 11], 1);
+    }
 }

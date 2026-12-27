@@ -26,12 +26,18 @@ pub struct Conversion {
     encoded_webp: Option<std::sync::Arc<Vec<u8>>>,
 }
 
-pub(in crate::storage) struct Prepared {
+struct PreparedItem {
     input: Conversion,
     output: tempfile::NamedTempFile,
     webp_hash: String,
+}
+
+type CommitOutcome = Vec<(String, Option<u64>)>;
+
+pub(in crate::storage) struct Prepared {
+    items: Vec<PreparedItem>,
     _permit: OwnedSemaphorePermit,
-    pub reply: oneshot::Sender<Result<Option<u64>>>,
+    pub reply: oneshot::Sender<Result<CommitOutcome>>,
 }
 
 struct Artwork {
@@ -41,7 +47,15 @@ struct Artwork {
     body: serde_json::Value,
 }
 
-fn eligible(db: &Connection, hash: &str) -> Result<Option<Artwork>> {
+fn valid_alias(alias: &str) -> bool {
+    !alias.is_empty()
+        && alias.len() <= 128
+        && alias
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b))
+}
+
+fn eligible_without_operations(db: &Connection, hash: &str) -> Result<Option<Artwork>> {
     let record: Option<(String, i64, String, String)> = db
         .prepare_cached(
             "SELECT a.id_key,a.revision,al.alias,a.body FROM media_objects m
@@ -51,7 +65,8 @@ fn eligible(db: &Connection, hash: &str) -> Result<Option<Artwork>> {
          WHERE m.hash=?1 AND m.mime='image/png'
          AND (SELECT COUNT(*) FROM media_refs WHERE hash=?1)=1
          AND (SELECT COUNT(*) FROM media_aliases WHERE hash=?1)=1
-         AND NOT EXISTS(SELECT 1 FROM leases WHERE hash=?1)",
+         AND NOT EXISTS(SELECT 1 FROM leases WHERE hash=?1)
+         AND NOT EXISTS(SELECT 1 FROM studio_versions WHERE media_alias=al.alias)",
         )?
         .query_row([hash], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))
         .optional()?;
@@ -61,30 +76,57 @@ fn eligible(db: &Connection, hash: &str) -> Result<Option<Artwork>> {
     let body: serde_json::Value = serde_json::from_str(&raw)?;
     if body["image_id"] != alias
         || gallery_index::facets(&body)["favorite"] != false
-        || alias.is_empty()
-        || alias.len() > 128
-        || !alias
-            .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b))
+        || !valid_alias(&alias)
     {
         return Ok(None);
     }
-    // A task or save receipt owns the exact source bytes. Never rebind those
-    // aliases. Only standalone old gallery entries are eligible.
-    let bound: bool = db
-        .prepare_cached(
-            "SELECT EXISTS(SELECT 1 FROM operations
-            WHERE instr(input_json,?1)>0 OR instr(receipt_json,?1)>0
-               OR instr(input_json,?2)>0 OR instr(receipt_json,?2)>0)
-         OR EXISTS(SELECT 1 FROM studio_versions WHERE media_alias=?3)",
-        )?
-        .query_row(params![hash, format!("\"{alias}\""), alias], |r| r.get(0))?;
-    Ok((!bound).then_some(Artwork {
+    Ok(Some(Artwork {
         key,
         revision,
         alias,
         body,
     }))
+}
+
+// A task or save receipt owns the exact source bytes. Never rebind those
+// aliases. Check every candidate's hash and quoted alias in one table scan.
+fn bound_in_operations(db: &Connection, targets: &[(&str, &str)]) -> Result<Vec<bool>> {
+    if targets.is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut needles = Vec::with_capacity(targets.len() * 2);
+    for &(hash, alias) in targets {
+        needles.push(hash.to_owned());
+        needles.push(format!("\"{alias}\""));
+    }
+    let ac = aho_corasick::AhoCorasick::new(&needles)
+        .map_err(|_| ApiError::invalid("操作表模式构建失败"))?;
+    let mut bound = vec![false; targets.len()];
+    let mut remaining = targets.len();
+    let mut stmt = db.prepare_cached(
+        "SELECT input_json, receipt_json FROM operations
+         WHERE input_json != 'null' OR receipt_json IS NOT NULL",
+    )?;
+    let mut rows = stmt.query([])?;
+    while let Some(row) = rows.next()? {
+        for col in [0usize, 1usize] {
+            if let rusqlite::types::ValueRef::Text(bytes) = row.get_ref(col)? {
+                let text = std::str::from_utf8(bytes)
+                    .map_err(|error| rusqlite::Error::Utf8Error(col, error))?;
+                for mat in ac.find_overlapping_iter(text) {
+                    let index = mat.pattern().as_usize() / 2;
+                    if !bound[index] {
+                        bound[index] = true;
+                        remaining -= 1;
+                        if remaining == 0 {
+                            return Ok(bound);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Ok(bound)
 }
 
 fn plain_png(bytes: &[u8]) -> bool {
@@ -173,11 +215,13 @@ fn scan(root: &Path, days: u64) -> Result<(Vec<Conversion>, bool)> {
          WHERE m.mime='image/png' AND m.bytes <= ?1
            AND (SELECT COUNT(*) FROM media_refs WHERE hash=m.hash)=1
            AND (SELECT COUNT(*) FROM media_aliases WHERE hash=m.hash)=1
-           AND NOT EXISTS(SELECT 1 FROM leases WHERE hash=m.hash)",
+           AND NOT EXISTS(SELECT 1 FROM leases WHERE hash=m.hash)
+           AND NOT EXISTS(SELECT 1 FROM studio_versions WHERE media_alias=al.alias)",
     )?;
     struct PreCandidate {
         relative: PathBuf,
         hash: String,
+        alias: String,
         bytes: u64,
         identity: file_identity::FileId,
         version: file_identity::Version,
@@ -196,10 +240,15 @@ fn scan(root: &Path, days: u64) -> Result<(Vec<Conversion>, bool)> {
     })?;
     let mut pre = Vec::new();
     let mut partial = false;
-    let mut seen = 0usize;
     for row in rows {
         let (hash, bytes_i64, key, revision, alias, raw) = row?;
-        if bytes_i64 <= 0 || !media::valid_hash(&hash) {
+        if bytes_i64 <= 0 || !media::valid_hash(&hash) || !valid_alias(&alias) {
+            continue;
+        }
+        let Ok(body) = serde_json::from_str::<serde_json::Value>(&raw) else {
+            continue;
+        };
+        if body["image_id"] != alias || gallery_index::facets(&body)["favorite"] != false {
             continue;
         }
         let bytes = bytes_i64 as u64;
@@ -210,44 +259,32 @@ fn scan(root: &Path, days: u64) -> Result<(Vec<Conversion>, bool)> {
         if identity.links != 1 || meta.len() != bytes || !old_enough(&meta, days) {
             continue;
         }
-        seen += 1;
-        if seen > 32 {
+        if pre.len() >= 32 {
             partial = true;
             break;
-        }
-        let Ok(body) = serde_json::from_str::<serde_json::Value>(&raw) else {
-            continue;
-        };
-        if body["image_id"] != alias
-            || gallery_index::facets(&body)["favorite"] != false
-            || alias.is_empty()
-            || alias.len() > 128
-            || !alias
-                .bytes()
-                .all(|b| b.is_ascii_alphanumeric() || b"-_".contains(&b))
-        {
-            continue;
-        }
-        let bound: bool = connection
-            .prepare_cached(
-                "SELECT EXISTS(SELECT 1 FROM operations
-                WHERE instr(input_json,?1)>0 OR instr(receipt_json,?1)>0
-                   OR instr(input_json,?2)>0 OR instr(receipt_json,?2)>0)
-             OR EXISTS(SELECT 1 FROM studio_versions WHERE media_alias=?3)",
-            )?
-            .query_row(params![hash, format!("\"{alias}\""), alias], |r| r.get(0))?;
-        if bound {
-            continue;
         }
         pre.push(PreCandidate {
             relative,
             hash,
+            alias,
             bytes,
             identity,
             version,
             revision,
             artwork: key,
         });
+    }
+    if !pre.is_empty() {
+        let targets: Vec<(&str, &str)> = pre
+            .iter()
+            .map(|item| (item.hash.as_str(), item.alias.as_str()))
+            .collect();
+        let bound = bound_in_operations(&connection, &targets)?;
+        pre = pre
+            .into_iter()
+            .zip(bound)
+            .filter_map(|(item, is_bound)| (!is_bound).then_some(item))
+            .collect();
     }
     let encoded: Vec<Option<Conversion>> = pre
         .into_par_iter()
@@ -296,50 +333,120 @@ fn pinned(root: &Path, row: &Conversion) -> Result<bool> {
 impl Prepared {
     pub(in crate::storage) fn commit(self, c: &mut Context) {
         let Self {
-            input,
-            output,
-            webp_hash,
+            items,
             _permit,
             reply,
         } = self;
+        let mut items: Vec<Option<PreparedItem>> = items.into_iter().map(Some).collect();
+        let metadata: Vec<(String, Conversion)> = items
+            .iter()
+            .map(|slot| {
+                let item = slot.as_ref().unwrap();
+                (item.input.public.id.clone(), item.input.clone())
+            })
+            .collect();
         // Use the same owner, epoch and FULL commit barrier as the save path.
         // New bytes reach their object path first; failed commits cannot delete
         // the original. Normal object GC later reclaims any unpublished object.
-        let result = c.durable(|c| c.transaction(|c| {
-            if !pinned(&c.root,&input)? { return Ok(false); }
-            let Some(mut art) = eligible(&c.db,&input.hash)? else { return Ok(false) };
-            if art.key != input.artwork || art.revision != input.revision { return Ok(false); }
-            let target = media::object_path(&c.root,&webp_hash)?;
-            if target.exists() { return Ok(false); }
-            fs::create_dir_all(target.parent().expect("object parent"))?;
-            let target = media::object_path(&c.root,&webp_hash)?;
-            let _file = output.persist_noclobber(&target).map_err(|e| e.error)?;
-            schema::sync_dir(target.parent().expect("object parent"))?;
-            let alias = format!("webp-{}",uuid::Uuid::new_v4());
-            c.db.execute("INSERT INTO media_objects VALUES(?1,?2,'image/webp')", params![webp_hash,input.output_bytes as i64])?;
-            c.db.execute("INSERT INTO media_aliases VALUES(?1,?2)", params![alias,webp_hash])?;
-            c.db.execute("UPDATE media_refs SET hash=?1 WHERE owner_kind='artwork' AND owner_id=?2 AND hash=?3",
-                params![webp_hash,art.key,input.hash])?;
-            art.body["image_id"] = json!(alias);
-            let revision = c.next_revision()?;
-            c.db.execute("UPDATE artworks SET body=?1,revision=?2 WHERE id_key=?3",
-                params![stringify(&art.body),revision,art.key])?;
-            c.db.execute("DELETE FROM media_aliases WHERE alias=?1 AND hash=?2",params![art.alias,input.hash])?;
-            c.db.execute("DELETE FROM media_objects WHERE hash=?1",[&input.hash])?;
-            Ok(true)
-        }));
-        let result = result.map(|committed| {
-            committed.then(|| {
-                if pinned(&c.root, &input).unwrap_or(false)
-                    && managed_path(&c.root, &input.relative)
-                        .ok()
-                        .is_some_and(|path| fs::remove_file(path).is_ok())
-                {
-                    input.public.bytes.saturating_sub(input.output_bytes)
-                } else {
-                    0
+        let result = c.durable(|c| {
+            c.transaction(|c| {
+                let mut surviving = Vec::new();
+                let mut seen_webp_hashes = HashSet::new();
+                for (index, slot) in items.iter().enumerate() {
+                    let item = slot.as_ref().unwrap();
+                    if !pinned(&c.root, &item.input)? {
+                        continue;
+                    }
+                    let Some(art) = eligible_without_operations(&c.db, &item.input.hash)? else {
+                        continue;
+                    };
+                    if art.key != item.input.artwork || art.revision != item.input.revision {
+                        continue;
+                    }
+                    let target = media::object_path(&c.root, &item.webp_hash)?;
+                    if target.exists() || !seen_webp_hashes.insert(item.webp_hash.clone()) {
+                        continue;
+                    }
+                    surviving.push((index, art));
                 }
+                let mut committed = vec![false; items.len()];
+                if surviving.is_empty() {
+                    return Ok(committed);
+                }
+                let targets: Vec<(&str, &str)> = surviving
+                    .iter()
+                    .map(|(index, art)| {
+                        let item = items[*index].as_ref().unwrap();
+                        (item.input.hash.as_str(), art.alias.as_str())
+                    })
+                    .collect();
+                let bound = bound_in_operations(&c.db, &targets)?;
+                let mut sync_parents = HashSet::new();
+                for ((index, mut art), is_bound) in surviving.into_iter().zip(bound) {
+                    if is_bound {
+                        continue;
+                    }
+                    let item = items[index].take().unwrap();
+                    let target = media::object_path(&c.root, &item.webp_hash)?;
+                    if target.exists() {
+                        continue;
+                    }
+                    let parent = target.parent().expect("object parent").to_path_buf();
+                    fs::create_dir_all(&parent)?;
+                    let target = media::object_path(&c.root, &item.webp_hash)?;
+                    let _file = item.output.persist_noclobber(&target).map_err(|e| e.error)?;
+                    sync_parents.insert(parent);
+                    let alias = format!("webp-{}", uuid::Uuid::new_v4());
+                    c.db.execute(
+                        "INSERT INTO media_objects VALUES(?1,?2,'image/webp')",
+                        params![item.webp_hash, item.input.output_bytes as i64],
+                    )?;
+                    c.db.execute(
+                        "INSERT INTO media_aliases VALUES(?1,?2)",
+                        params![alias, item.webp_hash],
+                    )?;
+                    c.db.execute(
+                        "UPDATE media_refs SET hash=?1 WHERE owner_kind='artwork' AND owner_id=?2 AND hash=?3",
+                        params![item.webp_hash, art.key, item.input.hash],
+                    )?;
+                    art.body["image_id"] = json!(alias);
+                    let revision = c.next_revision()?;
+                    c.db.execute(
+                        "UPDATE artworks SET body=?1,revision=?2 WHERE id_key=?3",
+                        params![stringify(&art.body), revision, art.key],
+                    )?;
+                    c.db.execute(
+                        "DELETE FROM media_aliases WHERE alias=?1 AND hash=?2",
+                        params![art.alias, item.input.hash],
+                    )?;
+                    c.db.execute("DELETE FROM media_objects WHERE hash=?1", [&item.input.hash])?;
+                    committed[index] = true;
+                }
+                for parent in sync_parents {
+                    schema::sync_dir(&parent)?;
+                }
+                Ok(committed)
             })
+        });
+        let result = result.map(|committed| {
+            metadata
+                .into_iter()
+                .zip(committed)
+                .map(|((id, input), is_committed)| {
+                    let freed = is_committed.then(|| {
+                        if pinned(&c.root, &input).unwrap_or(false)
+                            && managed_path(&c.root, &input.relative)
+                                .ok()
+                                .is_some_and(|path| fs::remove_file(path).is_ok())
+                        {
+                            input.public.bytes.saturating_sub(input.output_bytes)
+                        } else {
+                            0
+                        }
+                    });
+                    (id, freed)
+                })
+                .collect()
         });
         let _ = reply.send(result);
     }
@@ -365,71 +472,85 @@ impl Storage {
         {
             return Err(ApiError::invalid("转码选择与预览不一致"));
         }
-        let mut receipt = DiskCleanupReceipt::default();
-        for row in rows
+        let selected: Vec<Conversion> = rows
             .into_iter()
             .filter(|r| choices.contains(r.public.id.as_str()))
-        {
-            let id = row.public.id.clone();
-            let root = self.root.clone();
-            let permit = self.result_writes.acquire(false).await?;
-            let (reply, outcome) = oneshot::channel();
-            let prepared = blocking(move || {
-                if !pinned(&root, &row)? {
-                    return Ok(None);
-                }
-                let encoded = if let Some(cached) = row
-                    .encoded_webp
-                    .as_ref()
-                    .filter(|buf| buf.len() as u64 == row.output_bytes)
-                {
-                    cached.clone()
-                } else {
-                    let input =
-                        read_original(&root, &row.relative, row.public.bytes, &row.hash)?;
-                    let Some(fresh) = webp(&input)? else {
-                        return Ok(None);
-                    };
-                    if fresh.len() as u64 != row.output_bytes {
+            .collect();
+        let permit = self.result_writes.acquire(false).await?;
+        let root = self.root.clone();
+        let (prepared_items, skipped) = blocking(move || -> Result<(Vec<PreparedItem>, Vec<String>)> {
+            let mut prepared_items = Vec::new();
+            let mut skipped = Vec::new();
+            for row in selected {
+                let id = row.public.id.clone();
+                let staged = (|| -> Result<Option<PreparedItem>> {
+                    if !pinned(&root, &row)? {
                         return Ok(None);
                     }
-                    std::sync::Arc::new(fresh)
-                };
-                let webp_hash = hex::encode(Sha256::digest(encoded.as_slice()));
-                let directory = managed_path(&root, Path::new("media/staging"))?;
-                fs::create_dir_all(&directory)?;
-                let mut output = tempfile::Builder::new()
-                    .prefix("diagnostic-webp-")
-                    .tempfile_in(directory)?;
-                output.write_all(&encoded)?;
-                output.as_file().sync_all()?;
-                Ok(Some(Prepared {
-                    input: row,
-                    output,
-                    webp_hash,
+                    let encoded = if let Some(cached) = row
+                        .encoded_webp
+                        .as_ref()
+                        .filter(|buf| buf.len() as u64 == row.output_bytes)
+                    {
+                        cached.clone()
+                    } else {
+                        let input =
+                            read_original(&root, &row.relative, row.public.bytes, &row.hash)?;
+                        let Some(fresh) = webp(&input)? else {
+                            return Ok(None);
+                        };
+                        if fresh.len() as u64 != row.output_bytes {
+                            return Ok(None);
+                        }
+                        std::sync::Arc::new(fresh)
+                    };
+                    let webp_hash = hex::encode(Sha256::digest(encoded.as_slice()));
+                    let directory = managed_path(&root, Path::new("media/staging"))?;
+                    fs::create_dir_all(&directory)?;
+                    let mut output = tempfile::Builder::new()
+                        .prefix("diagnostic-webp-")
+                        .tempfile_in(directory)?;
+                    output.write_all(&encoded)?;
+                    output.as_file().sync_all()?;
+                    Ok(Some(PreparedItem {
+                        input: row,
+                        output,
+                        webp_hash,
+                    }))
+                })();
+                match staged {
+                    Ok(Some(item)) => prepared_items.push(item),
+                    _ => skipped.push(id),
+                }
+            }
+            Ok((prepared_items, skipped))
+        })
+        .await?;
+        let mut receipt = DiskCleanupReceipt {
+            skipped,
+            ..DiskCleanupReceipt::default()
+        };
+        if !prepared_items.is_empty() {
+            let (reply, outcome) = oneshot::channel();
+            self.sender
+                .send(Work::DiskConversion(Prepared {
+                    items: prepared_items,
                     _permit: permit,
                     reply,
                 }))
-            })
-            .await;
-            match prepared {
-                Ok(Some(prepared)) => {
-                    self.sender
-                        .send(Work::DiskConversion(prepared))
-                        .await
-                        .map_err(|_| crate::storage::unavailable())?;
-                    match outcome
-                        .await
-                        .map_err(|_| crate::storage::commit_unknown())??
-                    {
-                        Some(freed) => {
-                            receipt.converted.push(id);
-                            receipt.freed_bytes += freed;
-                        }
-                        None => receipt.skipped.push(id),
+                .await
+                .map_err(|_| crate::storage::unavailable())?;
+            for (id, freed) in outcome
+                .await
+                .map_err(|_| crate::storage::commit_unknown())??
+            {
+                match freed {
+                    Some(freed) => {
+                        receipt.converted.push(id);
+                        receipt.freed_bytes += freed;
                     }
+                    None => receipt.skipped.push(id),
                 }
-                _ => receipt.skipped.push(id),
             }
         }
         Ok(receipt)
@@ -538,5 +659,132 @@ mod tests {
         fs::write(&path, corrupt).unwrap();
         assert!(webp(&fs::read(&path).unwrap()).unwrap().is_none());
         assert_eq!(fs::read(path).unwrap(), corrupt);
+    }
+
+    #[tokio::test]
+    async fn operations_batch_scan_matches_hash_and_quoted_alias_only() {
+        let area = tempfile::tempdir().unwrap();
+        let storage = Storage::open(area.path().to_owned(), "convert-ops-batch".into(), true)
+            .await
+            .unwrap();
+        let db = Connection::open(area.path().join("huiyu.sqlite3")).unwrap();
+        let fixture = |id: &str, seed: u8| {
+            let pixels = image::RgbImage::from_fn(256, 256, |x, y| {
+                image::Rgb([(x / 32) as u8, (y / 32) as u8, seed])
+            });
+            let mut png = Cursor::new(Vec::new());
+            DynamicImage::ImageRgb8(pixels)
+                .write_to(&mut png, image::ImageFormat::Png)
+                .unwrap();
+            let bytes = png.into_inner();
+            let hash = hex::encode(Sha256::digest(&bytes));
+            let path = media::object_path(area.path(), &hash).unwrap();
+            fs::create_dir_all(path.parent().unwrap()).unwrap();
+            fs::write(&path, &bytes).unwrap();
+            fs::OpenOptions::new()
+                .write(true)
+                .open(&path)
+                .unwrap()
+                .set_times(
+                    fs::FileTimes::new()
+                        .set_modified(SystemTime::now() - Duration::from_secs(100 * 86400)),
+                )
+                .unwrap();
+            let body = json!({"id":id,"image_id":id,"favorite":false,"timestamp":1});
+            db.execute(
+                "INSERT INTO media_objects VALUES(?1,?2,'image/png')",
+                params![hash, bytes.len() as i64],
+            )
+            .unwrap();
+            db.execute("INSERT INTO media_aliases VALUES(?1,?2)", params![id, hash])
+                .unwrap();
+            db.execute(
+                "INSERT INTO media_refs VALUES('artwork',?1,?2)",
+                params![id, hash],
+            )
+            .unwrap();
+            db.execute(
+                "INSERT INTO artworks VALUES(?1,?2,?3,1,NULL)",
+                params![id, json!(id).to_string(), body.to_string()],
+            )
+            .unwrap();
+            (hash, path)
+        };
+
+        let (in_hash, in_hash_path) = fixture("op_in_hash", 1);
+        let (_in_alias, in_alias_path) = fixture("op_in_alias", 2);
+        let (rc_hash, rc_hash_path) = fixture("op_rc_hash", 3);
+        let (_rc_alias, rc_alias_path) = fixture("op_rc_alias", 4);
+        let (_unquoted, unquoted_path) = fixture("unquoted_free", 5);
+        let (_late_bound, late_bound_path) = fixture("late_bound", 6);
+        let (_free_ok, free_ok_path) = fixture("free_ok", 7);
+
+        // Ignored null-only row.
+        db.execute(
+            "INSERT INTO operations VALUES('k0','owner','media','op0','fp0','committed','null',NULL,1)",
+            [],
+        )
+        .unwrap();
+        // input_json matches hash.
+        db.execute(
+            "INSERT INTO operations VALUES('k1','owner','media','op1','fp1','committed',?1,NULL,1)",
+            [format!(r#"{{"sha256":"{in_hash}"}}"#)],
+        )
+        .unwrap();
+        // input_json matches quoted alias.
+        db.execute(
+            "INSERT INTO operations VALUES('k2','owner','media','op2','fp2','committed',?1,NULL,1)",
+            [r#"{"alias":"op_in_alias"}"#],
+        )
+        .unwrap();
+        // receipt_json matches hash (with input_json='null').
+        db.execute(
+            "INSERT INTO operations VALUES('k3','owner','media','op3','fp3','committed','null',?1,1)",
+            [format!(r#"{{"digest":"{rc_hash}"}}"#)],
+        )
+        .unwrap();
+        // receipt_json matches quoted alias.
+        db.execute(
+            "INSERT INTO operations VALUES('k4','owner','media','op4','fp4','committed','null',?1,1)",
+            [r#"{"imageId":"op_rc_alias"}"#],
+        )
+        .unwrap();
+        // Unquoted alias embedded inside a larger string must NOT match `"unquoted_free"`.
+        db.execute(
+            "INSERT INTO operations VALUES('k5','owner','media','op5','fp5','committed',?1,?2,1)",
+            [
+                r#"{"note":"prefix unquoted_free suffix"}"#,
+                r#"{"summary":"still unquoted_free here"}"#,
+            ],
+        )
+        .unwrap();
+
+        let (plan, _) = storage.disk_convert_preview(90).await.unwrap();
+        let planned_artworks: HashSet<&str> = plan.iter().map(|c| c.artwork.as_str()).collect();
+        assert_eq!(
+            planned_artworks,
+            HashSet::from(["unquoted_free", "late_bound", "free_ok"])
+        );
+
+        // Late operations insert between preview and apply must be caught inside the batch commit.
+        db.execute(
+            "INSERT INTO operations VALUES('k6','owner','media','op6','fp6','committed','null',?1,2)",
+            [r#"{"saved":"late_bound"}"#],
+        )
+        .unwrap();
+
+        let ids = plan.iter().map(|item| item.public.id.clone()).collect();
+        let receipt = storage.disk_convert_apply(plan, ids).await.unwrap();
+        assert_eq!(receipt.converted.len(), 2);
+        assert_eq!(receipt.skipped.len(), 1);
+        assert!(receipt.freed_bytes > 0);
+        assert!(in_hash_path.is_file());
+        assert!(in_alias_path.is_file());
+        assert!(rc_hash_path.is_file());
+        assert!(rc_alias_path.is_file());
+        assert!(late_bound_path.is_file());
+        assert!(!unquoted_path.exists());
+        assert!(!free_ok_path.exists());
+        storage.close().await.unwrap();
     }
 }

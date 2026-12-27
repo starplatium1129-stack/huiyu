@@ -383,6 +383,7 @@ export function createChatTurnRunner(options: ChatConversationOptions, access: C
           resetEmotion()
           if (!access.disposed) { options.onToolActivity?.(null); options.onThinking?.(null) }
           streamingMid.value = ''
+          options.storage.sealMessage(turn.characterId, turn.assistant.mid)
           releaseTurn(ticket, failed)
           options.setBusy(false)
           if (turnCompleted && !access.disposed && sameChatTurnOwner(ticket.owner, ownerFor(options.activeChar.value))) {

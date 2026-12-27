@@ -25,6 +25,7 @@ futures-util.workspace = true
 image.workspace = true
 lru.workspace = true
 regex.workspace = true
+aho-corasick.workspace = true
 rayon.workspace = true
 blake3.workspace = true
 chrono.workspace = true

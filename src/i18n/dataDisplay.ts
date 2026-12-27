@@ -3,11 +3,32 @@ import type { UiLocale } from './locales.ts'
 import { uiLocale } from './runtime.ts'
 
 type DataDisplayFetcher = (input: string, init?: RequestInit) => Promise<Response>
-let dataDisplayFetch: DataDisplayFetcher = (input, init) => globalThis.fetch(input, init)
+const defaultDataDisplayFetch: DataDisplayFetcher = (input, init) => globalThis.fetch(input, init)
+let dataDisplayFetch: DataDisplayFetcher = defaultDataDisplayFetch
+
+export type DataDisplayFetchOutcome<T> = { ok: true; status?: number; data: T } | { ok: false; status: number }
+
+export interface DataDisplayRuntimeOptions {
+  dataVersion?: number | null
+  canUseWorker?: () => boolean
+  parseJson?: <T>(text: string) => Promise<T>
+  fetchJson?: <T>(url: string, init?: { cache?: RequestCache }) => Promise<DataDisplayFetchOutcome<T>>
+}
+
+let dataDisplayRuntime: DataDisplayRuntimeOptions = {}
 
 export function setDataDisplayFetch(fetcher: DataDisplayFetcher): void {
   dataDisplayFetch = fetcher
+  if (dataDisplayRuntime.fetchJson) {
+    dataDisplayRuntime = { ...dataDisplayRuntime, fetchJson: undefined }
+  }
 }
+
+export function setDataDisplayRuntime(options: DataDisplayRuntimeOptions): void {
+  dataDisplayRuntime = { ...dataDisplayRuntime, ...options }
+}
+
+const WORKER_PARSED_L10N_DOMAINS = new Set(['blueprints', 'profiles'])
 
 export interface DataDisplayPack {
   version: 1
@@ -148,12 +169,29 @@ function loadDomainPack<T>(store: DomainStore<T>, locale: LazyLocale): Promise<v
   if (store.packs[locale].value) return Promise.resolve()
   const existing = store.pending.get(locale)
   if (existing) return existing
-  const url = `/data/l10n/${store.filePrefix}-${locale}.json`
-  const task = dataDisplayFetch(url, { cache: 'no-cache' })
-    .then(async response => {
-      if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`)
-      store.packs[locale].value = (await response.json()) as T
-    })
+  const baseUrl = `/data/l10n/${store.filePrefix}-${locale}.json`
+  const workerEnabled = WORKER_PARSED_L10N_DOMAINS.has(store.filePrefix) && Boolean(dataDisplayRuntime.canUseWorker?.())
+  const task = (async () => {
+    const dataVersion = typeof dataDisplayRuntime.dataVersion === 'number' ? dataDisplayRuntime.dataVersion : null
+    const url = dataVersion !== null ? `${baseUrl}?v=${dataVersion}` : baseUrl
+    const cacheMode: RequestCache = dataVersion !== null ? 'force-cache' : 'no-cache'
+    if (workerEnabled && dataDisplayRuntime.fetchJson) {
+      const outcome = await dataDisplayRuntime.fetchJson<T>(url, { cache: cacheMode })
+      if (!outcome.ok) throw new Error(`HTTP ${outcome.status} for ${url}`)
+      store.packs[locale].value = outcome.data
+      return
+    }
+    const response = await dataDisplayFetch(url, { cache: cacheMode })
+    if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`)
+    if (workerEnabled && dataDisplayRuntime.parseJson && typeof response.text === 'function') {
+      const text = await response.text()
+      store.packs[locale].value = text.length >= 64_000
+        ? await dataDisplayRuntime.parseJson<T>(text)
+        : (JSON.parse(text) as T)
+      return
+    }
+    store.packs[locale].value = (await response.json()) as T
+  })()
     .catch(error => {
       console.warn(`[i18n] ${store.filePrefix}/${locale} unavailable; falling back to source labels.`, error)
     })

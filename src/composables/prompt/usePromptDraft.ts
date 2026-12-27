@@ -64,6 +64,10 @@ export function usePromptDraft(state: PromptDraftState) {
   const restoreParticipants = new Set<() => void>()
   const draftSaveState = ref<'idle' | 'pending' | 'saved' | 'failed'>('idle')
   const draftSaveError = ref('')
+  const draftRevision = ref(0)
+  function markDraftDirty() {
+    draftRevision.value += 1
+  }
   function failed(error: unknown) {
     draftSaveState.value = 'failed'; draftSaveError.value = storageWriteMessage(error, tComposablesPrompt('pdDraftLabel'))
     if (!disposed) flash(draftSaveError.value)
@@ -190,8 +194,9 @@ export function usePromptDraft(state: PromptDraftState) {
   }
 
   // Clearing or editing only the reference outfit does not touch manualTags.
+  // Shallow refs + explicit draftRevision counter avoid recursive deep watcher traversal.
   watch([outfitOverride, referenceInput, randomVariation, state.directorSources, state.storyOrigin,
-    state.coStars, state.castFormation, state.castInteraction, state.leadCast, state.leadPosition], saveDraft, { deep: true })
+    state.coStars, state.castFormation, state.castInteraction, state.leadCast, state.leadPosition, draftRevision], saveDraft)
 
   onScopeDispose(() => {
     if (draftTimer) void persistDraft().catch(() => {})
@@ -201,5 +206,5 @@ export function usePromptDraft(state: PromptDraftState) {
     if (draftTimer) clearTimeout(draftTimer)
     window.removeEventListener('beforeunload', beforeUnload)
   })
-  return { snapshotDraft, saveDraft, persistDraft, restoreDraft, draftSaveState, draftSaveError, retryDraftSave }
+  return { snapshotDraft, saveDraft, persistDraft, restoreDraft, draftSaveState, draftSaveError, retryDraftSave, draftRevision, markDraftDirty }
 }

@@ -27,15 +27,19 @@ function integer(value: unknown, minimum: number, maximum: number): number {
   return value
 }
 
+export interface BananaRigFileEntry {
+  path: string
+  file: File
+}
+
 interface Part extends Omit<BananaLayer, 'data'> { file: File }
 
-export async function importBananaRigFolder(files: readonly File[], signal?: AbortSignal): Promise<IkiBuildResult> {
+export async function importBananaRigEntries(entries: readonly BananaRigFileEntry[], signal?: AbortSignal): Promise<IkiBuildResult> {
   signal?.throwIfAborted()
-  if (files.length > 1024) throw new Error(tAnime25d('rigSelectModelDir'))
+  if (entries.length > 1024) throw new Error(tAnime25d('rigSelectModelDir'))
   const index = new Map<string, File>()
   const manifests: string[] = []
-  for (const file of files) {
-    const path = file.webkitRelativePath
+  for (const { path, file } of entries) {
     const segments = path.split('/')
     if (!path || segments.length < 2 || /[\\:\u0000-\u001f]/.test(path) || segments.some(s => !s || s === '.' || s === '..'))
       throw new Error(tAnime25d('rigInvalidPath'))
@@ -142,4 +146,8 @@ export async function importBananaRigFolder(files: readonly File[], signal?: Abo
   } finally {
     for (const bitmap of bitmaps) bitmap.close()
   }
+}
+
+export function importBananaRigFolder(files: readonly File[], signal?: AbortSignal): Promise<IkiBuildResult> {
+  return importBananaRigEntries(files.map(file => ({ path: file.webkitRelativePath, file })), signal)
 }

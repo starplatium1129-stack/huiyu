@@ -10,17 +10,26 @@ use crate::{
     error::{ApiError, Result},
 };
 use axum::{
-    Json, Router,
+    Router,
     body::Bytes,
     extract::{ConnectInfo, DefaultBodyLimit, State},
-    http::HeaderMap,
+    http::{
+        HeaderMap, HeaderValue, StatusCode,
+        header::{CACHE_CONTROL, CONTENT_TYPE, HeaderName},
+    },
     response::{IntoResponse, Response},
     routing::post,
 };
-use huiyu_desktop_protocol::catalog::{SLICE_ACTION, SliceReply};
+use huiyu_desktop_protocol::catalog::{
+    BatchSliceReply, MAX_BATCH_SLICES, NamedSliceReply, SLICE_ACTION, SLICE_BATCH_ACTION,
+    SliceReply, projected_file,
+};
 use huiyu_desktop_protocol::gateway::{self as protocol, DrainReceipt};
 use serde_json::{Value, json};
 use std::net::SocketAddr;
+
+const HOST_RESPONSE_PROOF_NAME: HeaderName =
+    HeaderName::from_static("x-aics-host-response-proof");
 
 pub fn router() -> Router<AppState> {
     Router::new()
@@ -34,10 +43,31 @@ async fn request(
     headers: HeaderMap,
     body: Bytes,
 ) -> Response {
-    let mut response = perform(&state, peer, &headers, &body).await.into_response();
+    let mut verified_nonce = None;
+    let mut response = match perform(&state, peer, &headers, &body, &mut verified_nonce).await {
+        Ok(value) => match serde_json::to_vec(&value) {
+            Ok(bytes) => {
+                let mut res = (StatusCode::OK, bytes.clone()).into_response();
+                res.headers_mut()
+                    .insert(CONTENT_TYPE, HeaderValue::from_static("application/json"));
+                if let (Some(secret), Some(nonce)) =
+                    (state.config.desktop_secret.as_deref(), verified_nonce.as_deref())
+                {
+                    let proof = protocol::sign_host_response(secret, nonce, &bytes);
+                    if let Ok(header_val) = HeaderValue::from_str(&proof) {
+                        res.headers_mut().insert(HOST_RESPONSE_PROOF_NAME, header_val);
+                    }
+                }
+                res
+            }
+            Err(_) => ApiError::new(500, "HOST_RESPONSE", "Failed to serialize host response")
+                .into_response(),
+        },
+        Err(error) => error.into_response(),
+    };
     response
         .headers_mut()
-        .insert("cache-control", "no-store".parse().unwrap());
+        .insert(CACHE_CONTROL, HeaderValue::from_static("no-store"));
     response
 }
 
@@ -46,7 +76,8 @@ async fn perform(
     peer: SocketAddr,
     headers: &HeaderMap,
     body: &[u8],
-) -> Result<Json<Value>> {
+    verified_nonce: &mut Option<String>,
+) -> Result<Value> {
     let input: Value = serde_json::from_slice(body)
         .map_err(|_| ApiError::new(400, "HOST_REQUEST", "Invalid desktop host request"))?;
     let secret = state
@@ -61,6 +92,7 @@ async fn perform(
             "Desktop host authentication failed",
         ));
     }
+    *verified_nonce = input["nonce"].as_str().map(str::to_owned);
     let window = input["windowId"].as_str().unwrap_or("");
     let origin = input["origin"].as_str().unwrap_or("");
     if !["atelier", "companion", "companion-chat"].contains(&window)
@@ -112,7 +144,7 @@ async fn perform(
         if let Some(storage) = state.host.storage() {
             storage.close().await?;
         }
-        return Ok(Json(json!(DrainReceipt { closed: true })));
+        return Ok(json!(DrainReceipt { closed: true }));
     }
     state.host.check_running()?;
     let principal = format!(
@@ -123,15 +155,15 @@ async fn perform(
         action,
         "portable-export" | "portable-import" | "portable-activate" | "artwork-export" | "studio-video-save"
     ) {
-        return Ok(Json(portable::handle(state, &input, &principal).await?));
+        return Ok(portable::handle(state, &input, &principal).await?);
     }
     if matches!(action, "operation-status" | "operation-cancel") {
         let id = input["operationId"]
             .as_str()
             .ok_or_else(|| ApiError::invalid("Missing host operation identity"))?;
-        return Ok(Json(
+        return Ok(
             json!({"job":state.host.jobs.status(&principal,id,action=="operation-cancel")?}),
-        ));
+        );
     }
     if matches!(action, "activate" | "enable-bundled") {
         let migration_id = if action == "activate" {
@@ -176,7 +208,7 @@ async fn perform(
                 Ok(Value::Null)
             },
         )?;
-        return Ok(Json(json!({"job":snapshot})));
+        return Ok(json!({"job":snapshot}));
     }
     if action == SLICE_ACTION {
         let name = input["name"]
@@ -202,7 +234,53 @@ async fn perform(
         })
         .await
         .map_err(|_| ApiError::new(503, "CATALOG_UNAVAILABLE", "内容读取失败"))??;
-        return Ok(Json(json!(SliceReply::new(slice))));
+        return Ok(json!(SliceReply::new(slice)));
+    }
+    if action == SLICE_BATCH_ACTION {
+        let raw_names = input["names"]
+            .as_array()
+            .filter(|items| !items.is_empty() && items.len() <= MAX_BATCH_SLICES)
+            .ok_or_else(|| ApiError::invalid("Invalid catalog projection batch"))?;
+        let mut names = Vec::with_capacity(raw_names.len());
+        for item in raw_names {
+            let name = item
+                .as_str()
+                .filter(|value| !value.is_empty() && value.len() <= 64 && projected_file(value))
+                .ok_or_else(|| ApiError::invalid("Invalid catalog projection name"))?;
+            if !names.iter().any(|existing: &String| existing == name) {
+                names.push(name.to_owned());
+            }
+        }
+        let config = state.config.clone();
+        let projections = state.catalog_projections.clone();
+        let slices = tokio::task::spawn_blocking(move || {
+            let has_catalog = config.runtime_root.join("content/catalog.sqlite").is_file()
+                || config
+                    .runtime_root
+                    .join("content/catalog.identity.json")
+                    .is_file()
+                || huiyu_core::config::has_catalog_snapshot(
+                    &config.content_root().join("data/catalog"),
+                );
+            if !has_catalog {
+                return names
+                    .into_iter()
+                    .map(|name| NamedSliceReply::new(name, None))
+                    .collect::<Vec<_>>();
+            }
+            let mut out = Vec::with_capacity(names.len());
+            for name in names {
+                let slice = projections
+                    .snapshot_slice(crate::catalog::Options::from_config(&config), &name)
+                    .ok()
+                    .flatten();
+                out.push(NamedSliceReply::new(name, slice));
+            }
+            out
+        })
+        .await
+        .map_err(|_| ApiError::new(503, "CATALOG_UNAVAILABLE", "内容读取失败"))?;
+        return Ok(json!(BatchSliceReply { slices }));
     }
     if action == "prepare-candidate" {
         let _operation = state.host.operation.try_lock().map_err(|_| {
@@ -234,7 +312,7 @@ async fn perform(
         ));
     }
     let Some(storage) = state.host.storage() else {
-        return Ok(Json(json!({"workspace": null})));
+        return Ok(json!({"workspace": null}));
     };
     let session = state.host.issue(
         storage.workspace_id(),
@@ -265,5 +343,5 @@ async fn perform(
         .and_then(|p| p.get("bundledUi"))
         .cloned()
         .unwrap_or(json!(false));
-    Ok(Json(json!({"workspace": workspace})))
+    Ok(json!({"workspace": workspace}))
 }

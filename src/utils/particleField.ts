@@ -1,5 +1,16 @@
 import { particleNeedsOutline } from './particlePortrait'
-import { LIGHT_PARTICLE_SCALE, PARTICLE_EDGE_SCALE, LIGHT_PARTICLE_EDGE_ALPHA, LIGHT_PARTICLE_TAIL_ALPHA, type ParticleBodyPoint, type ParticleBodyStyle } from './particleSimulation'
+import {
+  LIGHT_PARTICLE_SCALE,
+  PARTICLE_EDGE_SCALE,
+  LIGHT_PARTICLE_EDGE_ALPHA,
+  LIGHT_PARTICLE_TAIL_ALPHA,
+  PARTICLE_INTERACTION_RADIUS,
+  PARTICLE_REPULSION_FORCE,
+  PARTICLE_SPRING,
+  PARTICLE_DAMPING,
+  type ParticleBodyStyle,
+  type RuntimeParticle,
+} from './particleSimulation'
 import type { ParticleShapeId } from './characterTheme'
 
 export type { ParticleShapeId }
@@ -145,19 +156,58 @@ export function createParticleShape(shape: ParticleShapeId, count: number): Part
   })
 }
 
+const updateVertex = `#version 300 es
+precision highp float;
+layout(location=0) in vec4 aPosPrev;
+layout(location=1) in vec2 aVel;
+layout(location=2) in vec4 aTargetPhaseSize;
+uniform float uStep;
+uniform vec2 uPointer;
+uniform float uPointerActive;
+out vec4 vPosPrev;
+out vec2 vVel;
+void main() {
+  vec2 pos = aPosPrev.xy;
+  vec2 vel = aVel;
+  vec2 target = aTargetPhaseSize.xy;
+  float phase = aTargetPhaseSize.z;
+  vec2 prev = pos;
+  vel += (target - pos) * (${PARTICLE_SPRING} * uStep);
+  if (uPointerActive > 0.5) {
+    vec2 diff = pos - uPointer;
+    float distSq = dot(diff, diff);
+    if (distSq < ${(PARTICLE_INTERACTION_RADIUS * PARTICLE_INTERACTION_RADIUS).toFixed(1)}) {
+      float dist = sqrt(distSq);
+      vec2 dir = dist > 0.1 ? (diff / dist) : vec2(cos(phase), sin(phase));
+      float t = 1.0 - dist / ${PARTICLE_INTERACTION_RADIUS.toFixed(1)};
+      float force = t * t * ${PARTICLE_REPULSION_FORCE};
+      vel += dir * (force * uStep);
+    }
+  }
+  float damping = pow(${PARTICLE_DAMPING}, uStep);
+  vel *= damping;
+  pos += vel * uStep;
+  vPosPrev = vec4(pos, prev);
+  vVel = vel;
+}`
+const updateFragment = `#version 300 es
+precision highp float;
+void main() {}`
 const vertex = `#version 300 es
 precision highp float;
-layout(location=0) in vec4 position;
-layout(location=1) in float radius;
+layout(location=0) in vec4 aPosPrev;
+layout(location=1) in vec4 aTargetPhaseSize;
 uniform vec2 resolution;
 uniform float dpr;
 uniform int kind;
+uniform float uGroupRadius;
 out vec2 local;
 flat out vec2 segment;
 flat out float size;
 void main() {
-  vec2 a = position.xy;
-  vec2 b = kind == 2 || kind == 3 ? position.zw : a;
+  vec2 a = aPosPrev.xy;
+  vec2 b = kind == 2 || kind == 3 ? aPosPrev.zw : a;
+  float radius = uGroupRadius * aTargetPhaseSize.w;
   size = kind == 1 ? radius * ${PARTICLE_EDGE_SCALE} : kind == 2 ? 1.2 : kind == 3 ? .7 : radius;
   if ((kind == 2 || kind == 3) && dot(a-b,a-b) <= .12) size = -1.;
   vec2 corner = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1));
@@ -233,7 +283,7 @@ void main() {
   color = acc;
 }`
 
-function program(gl: WebGL2RenderingContext, vert: string, frag: string) {
+function program(gl: WebGL2RenderingContext, vert: string, frag: string, transformFeedbackVaryings?: readonly string[]) {
   const shaders: WebGLShader[] = []
   const result = gl.createProgram()!
   try {
@@ -242,6 +292,9 @@ function program(gl: WebGL2RenderingContext, vert: string, frag: string) {
       shaders.push(shader); gl.shaderSource(shader, source); gl.compileShader(shader)
       if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) || 'Particle shader failed')
       gl.attachShader(result, shader)
+    }
+    if (transformFeedbackVaryings?.length) {
+      gl.transformFeedbackVaryings(result, transformFeedbackVaryings, gl.INTERLEAVED_ATTRIBS)
     }
     gl.linkProgram(result)
     if (!gl.getProgramParameter(result, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(result) || 'Particle program failed')
@@ -252,35 +305,86 @@ function program(gl: WebGL2RenderingContext, vert: string, frag: string) {
 
 type Bounds = [number, number, number, number]
 const emptyBounds = (): Bounds => [Infinity, Infinity, -Infinity, -Infinity]
-function include(bounds: Bounds, x: number, y: number, margin: number) {
-  bounds[0] = Math.min(bounds[0], x - margin); bounds[1] = Math.min(bounds[1], y - margin)
-  bounds[2] = Math.max(bounds[2], x + margin); bounds[3] = Math.max(bounds[3], y + margin)
-}
 const rgb = (color: string) => [1, 3, 5].map(offset => parseInt(color.slice(offset, offset + 2), 16) / 255)
 
-/** Instanced circle/capsule masks keep each palette pass a union, as in Path2D.
- * No per-particle Canvas paths, readbacks, frame caps or point-count reduction. */
+let softwareParticleRenderer = false
+
+/** Instanced circle/capsule masks keep each palette pass a union, as in Path2D,
+ * with WebGL2 Transform Feedback GPU physics residency (zero per-frame CPU
+ * particle iteration, zero per-frame bufferSubData, zero readbacks). */
 export function createParticleGpuRenderer(canvas = document.createElement('canvas')) {
+  if (softwareParticleRenderer) return null
   let lost = false, disposed = false
   canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); lost = true })
   // The owner can keep its Canvas fallback for the rest of this component's life.
   let gl: WebGL2RenderingContext | null
-  try { gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }) }
-  catch { return null }
+  try {
+    gl = canvas.getContext('webgl2', {
+      alpha: true,
+      premultipliedAlpha: true,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      failIfMajorPerformanceCaveat: true,
+    })
+  } catch { return null }
   if (!gl) return null
-  let maskProgram: WebGLProgram, compositeProgram: WebGLProgram
-  try { maskProgram = program(gl, vertex, fragment); compositeProgram = program(gl, compositeVertex, compositeFragment) }
-  catch { gl.getExtension('WEBGL_lose_context')?.loseContext(); return null }
-  const buffer = gl.createBuffer()!, texture = gl.createTexture()!, framebuffer = gl.createFramebuffer()!
-  const vao = gl.createVertexArray()!, compositeVao = gl.createVertexArray()!
+  const debugInfo = gl.getExtension('WEBGL_debug_renderer_info')
+  const rendererName = String(gl.getParameter(debugInfo?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER))
+  if (/SwiftShader|llvmpipe|softpipe|software rasterizer|WARP/i.test(rendererName)) {
+    softwareParticleRenderer = true
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return null
+  }
+  let updateProgram: WebGLProgram, maskProgram: WebGLProgram, compositeProgram: WebGLProgram
+  try {
+    updateProgram = program(gl, updateVertex, updateFragment, ['vPosPrev', 'vVel'])
+    maskProgram = program(gl, vertex, fragment)
+    compositeProgram = program(gl, compositeVertex, compositeFragment)
+  } catch {
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return null
+  }
+  const staticBuffer = gl.createBuffer()!
+  const stateBuffers = [gl.createBuffer()!, gl.createBuffer()!] as const
+  const texture = gl.createTexture()!, framebuffer = gl.createFramebuffer()!
+  const updateVaos = [gl.createVertexArray()!, gl.createVertexArray()!] as const
+  const renderVao = gl.createVertexArray()!, compositeVao = gl.createVertexArray()!
   const uniform = (p: WebGLProgram, name: string) => gl.getUniformLocation(p, name)
-  const maskResolution = uniform(maskProgram, 'resolution'), maskDpr = uniform(maskProgram, 'dpr'), kind = uniform(maskProgram, 'kind')
-  const compositeResolution = uniform(compositeProgram, 'resolution'), boundsUniform = uniform(compositeProgram, 'bounds')
-  const paintsUniform = uniform(compositeProgram, 'paints[0]'), countUniform = uniform(compositeProgram, 'count')
+  const updateStep = uniform(updateProgram, 'uStep')
+  const updatePointer = uniform(updateProgram, 'uPointer')
+  const updatePointerActive = uniform(updateProgram, 'uPointerActive')
+  const maskResolution = uniform(maskProgram, 'resolution')
+  const maskDpr = uniform(maskProgram, 'dpr')
+  const kind = uniform(maskProgram, 'kind')
+  const maskGroupRadius = uniform(maskProgram, 'uGroupRadius')
+  const compositeResolution = uniform(compositeProgram, 'resolution')
+  const boundsUniform = uniform(compositeProgram, 'bounds')
+  const paintsUniform = uniform(compositeProgram, 'paints[0]')
+  const countUniform = uniform(compositeProgram, 'count')
   const batchPaints = new Float32Array(16)
-  gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
-  gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1)
-  gl.vertexAttribDivisor(0, 1); gl.vertexAttribDivisor(1, 1)
+  const batchGroups = new Int32Array(4)
+  const batchX = new Int32Array(4), batchY = new Int32Array(4), batchR = new Int32Array(4), batchB = new Int32Array(4)
+
+  for (let i = 0; i < 2; i++) {
+    gl.bindVertexArray(updateVaos[i]!)
+    gl.bindBuffer(gl.ARRAY_BUFFER, stateBuffers[i]!)
+    gl.enableVertexAttribArray(0)
+    gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 24, 0)
+    gl.enableVertexAttribArray(1)
+    gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 24, 16)
+    gl.bindBuffer(gl.ARRAY_BUFFER, staticBuffer)
+    gl.enableVertexAttribArray(2)
+    gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 16, 0)
+  }
+  gl.bindVertexArray(renderVao)
+  gl.enableVertexAttribArray(0)
+  gl.enableVertexAttribArray(1)
+  gl.vertexAttribDivisor(0, 1)
+  gl.vertexAttribDivisor(1, 1)
+  gl.bindVertexArray(null)
+  gl.bindBuffer(gl.ARRAY_BUFFER, null)
+
   gl.bindTexture(gl.TEXTURE_2D, texture)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST)
@@ -288,34 +392,135 @@ export function createParticleGpuRenderer(canvas = document.createElement('canva
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0)
-  let data = new Float32Array(0), source: readonly ParticleBodyPoint[] | null = null
-  let groups: number[][] = [], colorKey = '', colors: number[][] = [], outlines: boolean[] = []
-  let heads: Bounds[] = [], tails: Bounds[] = [], starts: number[] = []
+
+  let staticData = new Float32Array(0)
+  let stateData = new Float32Array(0)
+  let capacity = 0
+  let particleCount = 0
+  let readIdx = 0
+  let source: readonly RuntimeParticle[] | null = null
+  let groupCount = 0
+  let groupCounts: number[] = []
+  let starts: number[] = []
+  let targetBounds: Bounds[] = []
+  let groupMaxSizes: number[] = []
+  let groupRadii: number[] = []
+  let colorKey = '', colors: number[][] = [], outlines: boolean[] = []
   let outlineKey = '', under: number[] = []
   let textureWidth = 0, textureHeight = 0
 
+  function upload(points: readonly RuntimeParticle[], paintsLength: number): boolean {
+    if (lost || disposed || gl!.isContextLost() || paintsLength <= 0) return false
+    if (source === points && groupCount === paintsLength) return true
+    const buckets: number[][] = Array.from({ length: paintsLength }, () => [])
+    for (let i = 0; i < points.length; i++) {
+      const g = Math.min(paintsLength - 1, Math.max(0, points[i]!.paint))
+      buckets[g]!.push(i)
+    }
+    const count = points.length
+    if (staticData.length < count * 4) staticData = new Float32Array(count * 4)
+    if (stateData.length < count * 6) stateData = new Float32Array(count * 6)
+
+    groupCounts = new Array(paintsLength)
+    starts = new Array(paintsLength)
+    targetBounds = Array.from({ length: paintsLength }, emptyBounds)
+    groupMaxSizes = new Array(paintsLength).fill(0)
+    groupRadii = new Array(paintsLength).fill(1)
+
+    let offset = 0
+    let staticCursor = 0
+    let stateCursor = 0
+    for (let g = 0; g < paintsLength; g++) {
+      const indices = buckets[g]!
+      starts[g] = offset
+      groupCounts[g] = indices.length
+      offset += indices.length
+      const b = targetBounds[g]!
+      let maxSize = 0
+      for (let k = 0; k < indices.length; k++) {
+        const p = points[indices[k]!]!
+        staticData[staticCursor++] = p.targetX
+        staticData[staticCursor++] = p.targetY
+        staticData[staticCursor++] = p.phase
+        staticData[staticCursor++] = p.size
+        stateData[stateCursor++] = p.x
+        stateData[stateCursor++] = p.y
+        stateData[stateCursor++] = p.prevX
+        stateData[stateCursor++] = p.prevY
+        stateData[stateCursor++] = p.velocityX
+        stateData[stateCursor++] = p.velocityY
+        if (p.targetX < b[0]) b[0] = p.targetX
+        if (p.targetY < b[1]) b[1] = p.targetY
+        if (p.targetX > b[2]) b[2] = p.targetX
+        if (p.targetY > b[3]) b[3] = p.targetY
+        if (p.size > maxSize) maxSize = p.size
+      }
+      groupMaxSizes[g] = maxSize
+    }
+
+    gl!.bindVertexArray(null)
+    gl!.bindBufferBase(gl!.TRANSFORM_FEEDBACK_BUFFER, 0, null)
+    if (count > capacity) {
+      capacity = count
+      gl!.bindBuffer(gl!.ARRAY_BUFFER, staticBuffer)
+      gl!.bufferData(gl!.ARRAY_BUFFER, staticData, gl!.STATIC_DRAW)
+      gl!.bindBuffer(gl!.ARRAY_BUFFER, stateBuffers[0]!)
+      gl!.bufferData(gl!.ARRAY_BUFFER, stateData, gl!.DYNAMIC_COPY)
+      gl!.bindBuffer(gl!.ARRAY_BUFFER, stateBuffers[1]!)
+      gl!.bufferData(gl!.ARRAY_BUFFER, stateData.byteLength, gl!.DYNAMIC_COPY)
+    } else if (count > 0) {
+      gl!.bindBuffer(gl!.ARRAY_BUFFER, staticBuffer)
+      gl!.bufferSubData(gl!.ARRAY_BUFFER, 0, staticData, 0, count * 4)
+      gl!.bindBuffer(gl!.ARRAY_BUFFER, stateBuffers[0]!)
+      gl!.bufferSubData(gl!.ARRAY_BUFFER, 0, stateData, 0, count * 6)
+    }
+    gl!.bindBuffer(gl!.ARRAY_BUFFER, null)
+    readIdx = 0
+    particleCount = count
+    source = points
+    groupCount = paintsLength
+    return true
+  }
+
+  function step(elapsed: number, interactive: boolean, pointerActive: boolean, pointerX: number, pointerY: number): boolean {
+    if (lost || disposed || gl!.isContextLost()) return false
+    if (particleCount === 0) return true
+    const writeIdx = 1 - readIdx
+    gl!.useProgram(updateProgram)
+    gl!.uniform1f(updateStep, elapsed / 16.67)
+    gl!.uniform2f(updatePointer, pointerX, pointerY)
+    gl!.uniform1f(updatePointerActive, interactive && pointerActive ? 1 : 0)
+    gl!.bindVertexArray(updateVaos[readIdx]!)
+    gl!.bindBufferBase(gl!.TRANSFORM_FEEDBACK_BUFFER, 0, stateBuffers[writeIdx]!)
+    gl!.enable(gl!.RASTERIZER_DISCARD)
+    gl!.beginTransformFeedback(gl!.POINTS)
+    gl!.drawArrays(gl!.POINTS, 0, particleCount)
+    gl!.endTransformFeedback()
+    gl!.disable(gl!.RASTERIZER_DISCARD)
+    gl!.bindBufferBase(gl!.TRANSFORM_FEEDBACK_BUFFER, 0, null)
+    gl!.bindVertexArray(null)
+    readIdx = writeIdx
+    return true
+  }
+
   return {
     canvas,
+    upload,
+    step,
     draw(width: number, height: number, dpr: number,
-      points: readonly ParticleBodyPoint[], style: ParticleBodyStyle, redraw = true): boolean {
+      points: readonly RuntimeParticle[], style: ParticleBodyStyle, redraw = true, moving = false): boolean {
       if (lost || disposed || gl.isContextLost() || !style.paints?.length) return false
       if (!style.paints.every(color => /^#[\da-f]{6}$/i.test(color)) || !/^#[\da-f]{6}$/i.test(style.outline)) return false
-      if (!redraw && textureWidth === Math.round(width*dpr) && textureHeight === Math.round(height*dpr)) return true
       const paints = style.paints
+      if (!upload(points, paints.length)) return false
+      const w = Math.round(width * dpr), h = Math.round(height * dpr)
+      if (!redraw && textureWidth === w && textureHeight === h) return true
       const key = `${paints.join(',')}|${style.surface}|${style.darkTheme}`
       if (key !== colorKey) {
         colorKey = key; colors = paints.map(rgb)
         outlines = paints.map(color => !style.darkTheme && particleNeedsOutline(color, style.surface))
       }
       if (outlineKey !== style.outline) { outlineKey = style.outline; under = rgb(outlineKey) }
-      if (source !== points || groups.length !== paints.length) {
-        source = points; groups = paints.map(() => [])
-        points.forEach((point, index) => groups[Math.min(paints.length - 1, Math.max(0, point.paint))].push(index))
-        heads = groups.map(emptyBounds); tails = groups.map(emptyBounds)
-        let start = 0
-        starts = groups.map(indices => { const offset = start; start += indices.length; return offset })
-      }
-      const w = Math.round(width * dpr), h = Math.round(height * dpr)
       if (textureWidth !== w || textureHeight !== h) {
         canvas.width = w; canvas.height = h; textureWidth = w; textureHeight = h
         gl.bindTexture(gl.TEXTURE_2D, texture)
@@ -323,28 +528,9 @@ export function createParticleGpuRenderer(canvas = document.createElement('canva
         gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer)
         if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { lost = true; return false }
       }
-      if (data.length < points.length * 5) {
-        data = new Float32Array(points.length * 5)
-        gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW)
+      for (let g = 0; g < groupCount; g++) {
+        groupRadii[g] = (style.radii[g] || 1) * (style.darkTheme ? 1 : LIGHT_PARTICLE_SCALE) * style.energyScale
       }
-      let cursor = 0
-      groups.forEach((indices, group) => {
-        heads[group][0] = heads[group][1] = tails[group][0] = tails[group][1] = Infinity
-        heads[group][2] = heads[group][3] = tails[group][2] = tails[group][3] = -Infinity
-        const radius = (style.radii[group] || 1) * (style.darkTheme ? 1 : LIGHT_PARTICLE_SCALE) * style.energyScale
-        for (const index of indices) {
-          const p = points[index], r = radius * p.size
-          data[cursor++] = p.x; data[cursor++] = p.y; data[cursor++] = p.prevX; data[cursor++] = p.prevY; data[cursor++] = r
-          include(heads[group], p.x, p.y, r * PARTICLE_EDGE_SCALE + 1 / dpr)
-          if ((p.x - p.prevX) ** 2 + (p.y - p.prevY) ** 2 > .12) {
-            include(tails[group], p.x, p.y, 1.2 + 1 / dpr); include(tails[group], p.prevX, p.prevY, 1.2 + 1 / dpr)
-          }
-        }
-      })
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
-      // WebGL2 accepts a range of the reusable array; no temporary view each frame.
-      // A zero length means "the rest" in this overload, so skip empty uploads.
-      if (cursor) gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, cursor)
       gl.viewport(0, 0, w, h); gl.disable(gl.SCISSOR_TEST)
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT)
       gl.enable(gl.SCISSOR_TEST); gl.enable(gl.BLEND)
@@ -352,8 +538,7 @@ export function createParticleGpuRenderer(canvas = document.createElement('canva
       gl.uniform2f(maskResolution, w / dpr, h / dpr); gl.uniform1f(maskDpr, dpr)
       gl.useProgram(compositeProgram); gl.uniform2f(compositeResolution, w / dpr, h / dpr)
       // Pack up to 4 palette masks into RGBA8 channels per FBO clear/composite round-trip (4x fewer FBO switches).
-      const batchGroups = new Int32Array(4)
-      const batchX = new Int32Array(4), batchY = new Int32Array(4), batchR = new Int32Array(4), batchB = new Int32Array(4)
+      const activeStateBuffer = stateBuffers[readIdx]!
       const flushBatch = (pass: number, n: number) => {
         if (!n) return
         let ux = w, uy = h, ur = 0, ub = 0
@@ -367,16 +552,19 @@ export function createParticleGpuRenderer(canvas = document.createElement('canva
         gl.colorMask(true, true, true, true)
         gl.scissor(ux, h - ub, ur - ux, ub - uy)
         gl.clear(gl.COLOR_BUFFER_BIT)
-        gl.useProgram(maskProgram); gl.bindVertexArray(vao)
+        gl.useProgram(maskProgram); gl.bindVertexArray(renderVao)
         gl.uniform1i(kind, pass)
         gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE)
         for (let k = 0; k < n; k++) {
           const g = batchGroups[k]!
           gl.colorMask(k === 0, k === 1, k === 2, k === 3)
           gl.scissor(batchX[k]!, h - batchB[k]!, batchR[k]! - batchX[k]!, batchB[k]! - batchY[k]!)
-          gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 20, starts[g]! * 20)
-          gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 20, starts[g]! * 20 + 16)
-          gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, groups[g]!.length)
+          gl.bindBuffer(gl.ARRAY_BUFFER, activeStateBuffer)
+          gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 24, starts[g]! * 24)
+          gl.bindBuffer(gl.ARRAY_BUFFER, staticBuffer)
+          gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 16, starts[g]! * 16)
+          gl.uniform1f(maskGroupRadius, groupRadii[g]!)
+          gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, groupCounts[g]!)
         }
         gl.colorMask(true, true, true, true)
         gl.scissor(ux, h - ub, ur - ux, ub - uy)
@@ -390,12 +578,20 @@ export function createParticleGpuRenderer(canvas = document.createElement('canva
       }
       const drawPass = (pass: number, alpha: number, filterOutline: boolean, fixedColor?: number[]) => {
         let n = 0
-        for (let i = 0; i < groups.length; i++) {
+        for (let i = 0; i < groupCount; i++) {
           if (filterOutline && !outlines[i]) continue
-          if (!groups[i]!.length) continue
-          const b = pass >= 2 ? tails[i]! : heads[i]!
-          const x = Math.max(0, Math.floor(b[0] * dpr)), y = Math.max(0, Math.floor(b[1] * dpr))
-          const right = Math.min(w, Math.ceil(b[2] * dpr)), bottom = Math.min(h, Math.ceil(b[3] * dpr))
+          if (!groupCounts[i]) continue
+          let x: number, y: number, right: number, bottom: number
+          if (moving) {
+            x = 0; y = 0; right = w; bottom = h
+          } else {
+            const b = targetBounds[i]!
+            const margin = groupRadii[i]! * groupMaxSizes[i]! * PARTICLE_EDGE_SCALE + 1 / dpr
+            x = Math.max(0, Math.floor((b[0] - margin) * dpr))
+            y = Math.max(0, Math.floor((b[1] - margin) * dpr))
+            right = Math.min(w, Math.ceil((b[2] + margin) * dpr))
+            bottom = Math.min(h, Math.ceil((b[3] + margin) * dpr))
+          }
           if (right <= x || bottom <= y) continue
           const color = fixedColor || colors[i]!
           batchGroups[n] = i
@@ -408,21 +604,31 @@ export function createParticleGpuRenderer(canvas = document.createElement('canva
         flushBatch(pass, n)
       }
       drawPass(1, LIGHT_PARTICLE_EDGE_ALPHA, true, under)
-      if (!style.darkTheme) drawPass(2, LIGHT_PARTICLE_TAIL_ALPHA, false, under)
-      drawPass(3, .34, false)
+      if (moving && !style.darkTheme) drawPass(2, LIGHT_PARTICLE_TAIL_ALPHA, false, under)
+      if (moving) drawPass(3, .34, false)
       drawPass(0, style.darkTheme ? .96 : 1, false)
+      gl.bindVertexArray(null)
+      gl.bindBuffer(gl.ARRAY_BUFFER, null)
       gl.disable(gl.SCISSOR_TEST)
       return true
     },
     release() {
       if (disposed) return
       disposed = true
-      gl.deleteBuffer(buffer); gl.deleteTexture(texture); gl.deleteFramebuffer(framebuffer)
-      gl.deleteVertexArray(vao); gl.deleteVertexArray(compositeVao)
-      gl.deleteProgram(maskProgram); gl.deleteProgram(compositeProgram)
+      gl.bindVertexArray(null)
+      gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, null)
+      gl.deleteBuffer(staticBuffer)
+      gl.deleteBuffer(stateBuffers[0]); gl.deleteBuffer(stateBuffers[1])
+      gl.deleteTexture(texture); gl.deleteFramebuffer(framebuffer)
+      gl.deleteVertexArray(updateVaos[0]); gl.deleteVertexArray(updateVaos[1])
+      gl.deleteVertexArray(renderVao); gl.deleteVertexArray(compositeVao)
+      gl.deleteProgram(updateProgram); gl.deleteProgram(maskProgram); gl.deleteProgram(compositeProgram)
       gl.getExtension('WEBGL_lose_context')?.loseContext()
-      canvas.width = canvas.height = 0; source = null; groups = []; data = new Float32Array(0)
-      heads = []; tails = []; starts = []; colors = []; outlines = []; under = []
+      canvas.width = canvas.height = 0
+      source = null; groupCount = 0; particleCount = 0; capacity = 0
+      staticData = new Float32Array(0); stateData = new Float32Array(0)
+      groupCounts = []; starts = []; targetBounds = []; groupMaxSizes = []; groupRadii = []
+      colors = []; outlines = []; under = []
     },
   }
 }

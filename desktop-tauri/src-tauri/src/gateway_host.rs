@@ -1,8 +1,100 @@
 use std::io::{Read, Write};
 use std::net::TcpStream;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
-use huiyu_desktop_protocol::gateway::{self as protocol, HOST_PATH, HOST_PROOF_HEADER};
+use huiyu_desktop_protocol::catalog::{SLICE_ACTION, SLICE_BATCH_ACTION};
+use huiyu_desktop_protocol::gateway::{
+    self as protocol, HOST_PATH, HOST_PROOF_HEADER, HOST_RESPONSE_PROOF_HEADER,
+};
 use ring::digest;
+
+const MAX_HOST_RESPONSE_BYTES: usize = 128 * 1024;
+
+pub struct HostCallReply {
+    pub payload: serde_json::Value,
+    pub verified_by_header: bool,
+}
+
+fn is_safe_readonly_action(action: Option<&str>) -> bool {
+    matches!(
+        action,
+        Some(SLICE_ACTION | SLICE_BATCH_ACTION | "session" | "operation-status")
+    )
+}
+
+fn action_timeout(action: Option<&str>) -> Duration {
+    match action {
+        Some("prepare-candidate" | "portable-activate") => Duration::from_secs(225),
+        Some(protocol::SHUTDOWN) => Duration::from_secs(30),
+        _ => Duration::from_secs(3),
+    }
+}
+
+fn extract_response_proof_header(header_block: &str) -> Result<Option<&str>, &'static str> {
+    let mut found = None;
+    for line in header_block.split("\r\n").skip(1) {
+        if let Some((name, value)) = line.split_once(':') {
+            if name.trim().eq_ignore_ascii_case(HOST_RESPONSE_PROOF_HEADER) {
+                if found.is_some() {
+                    return Err("HOST_IDENTITY_UNAVAILABLE");
+                }
+                found = Some(value.trim());
+            }
+        }
+    }
+    Ok(found)
+}
+
+fn is_retryable_keepalive_eof(err: &reqwest::Error) -> bool {
+    if err.is_timeout() || err.is_connect() || err.is_body() || err.is_decode() {
+        return false;
+    }
+    let mut source = std::error::Error::source(err);
+    while let Some(cause) = source {
+        if let Some(io_err) = cause.downcast_ref::<std::io::Error>() {
+            if matches!(
+                io_err.kind(),
+                std::io::ErrorKind::UnexpectedEof
+                    | std::io::ErrorKind::ConnectionReset
+                    | std::io::ErrorKind::ConnectionAborted
+                    | std::io::ErrorKind::BrokenPipe
+            ) {
+                return true;
+            }
+        }
+        let msg = cause.to_string();
+        if msg.contains("connection closed before message completed")
+            || msg.contains("channel closed")
+            || msg.contains("unexpected end of file")
+        {
+            return true;
+        }
+        source = cause.source();
+    }
+    false
+}
+
+fn format_refused_error(action: Option<&str>, body: &[u8]) -> String {
+    if matches!(
+        action,
+        Some(
+            "prepare-candidate"
+                | "portable-activate"
+                | "portable-import"
+                | "portable-export"
+                | "artwork-export"
+                | "studio-video-save"
+                | "operation-status"
+                | "operation-cancel"
+        )
+    ) {
+        if let Ok(error) = serde_json::from_slice::<serde_json::Value>(body) {
+            if let (Some(code), Some(message)) = (error["code"].as_str(), error["error"].as_str()) {
+                return format!("{code}: {message}");
+            }
+        }
+    }
+    "HOST_REFUSED".into()
+}
 
 fn read_profile(file: &std::path::Path) -> Result<String, String> {
     let metadata = std::fs::symlink_metadata(file).map_err(|_| "PROFILE_IDENTITY")?;
@@ -97,20 +189,29 @@ impl OperationDeadlines {
     }
 }
 
-pub fn request(base: &str, secret: &str, mut payload: serde_json::Value) -> Result<serde_json::Value, String> {
+pub fn request(base: &str, secret: &str, payload: serde_json::Value) -> Result<serde_json::Value, String> {
+    request_verified(base, secret, payload).map(|reply| reply.payload)
+}
+
+pub fn request_verified(base: &str, secret: &str, mut payload: serde_json::Value) -> Result<HostCallReply, String> {
     if !matches!(payload["action"].as_str(), Some("activate" | "enable-bundled")) {
         return request_once(base, secret, payload, None);
     }
     let mut deadlines = OperationDeadlines::new(Instant::now());
     let mut response = request_before(base, secret, payload.clone(), deadlines.next())?;
-    let Some(id) = response["job"]["operationId"].as_str().map(str::to_owned) else { return Ok(response); };
+    let mut verified_all = response.verified_by_header;
+    let Some(id) = response.payload["job"]["operationId"].as_str().map(str::to_owned) else {
+        return Ok(response);
+    };
     // The server owns the copy and verification job even if polling times out.
     loop {
-        let job = &response["job"];
+        let job = &response.payload["job"];
         match job["state"].as_str() {
             Some("succeeded") => {
                 payload["action"] = serde_json::json!("session");
-                return request_before(base, secret, payload, deadlines.overall);
+                let mut final_reply = request_before(base, secret, payload, deadlines.overall)?;
+                final_reply.verified_by_header &= verified_all;
+                return Ok(final_reply);
             }
             Some("failed" | "cancelled") => {
                 return Err(format!(
@@ -127,12 +228,108 @@ pub fn request(base: &str, secret: &str, mut payload: serde_json::Value) -> Resu
         payload["action"] = serde_json::json!("operation-status");
         payload["operationId"] = serde_json::json!(id);
         let next = request_before(base, secret, payload.clone(), deadline)?;
-        if next["job"]["operationId"] != id {
+        verified_all &= next.verified_by_header;
+        if next.payload["job"]["operationId"] != id {
             return Err("HOST_OPERATION_IDENTITY".into());
         }
-        deadlines.observe(job, &next["job"], Instant::now());
+        deadlines.observe(job, &next.payload["job"], Instant::now());
         response = next;
     }
+}
+
+pub async fn request_async(
+    client: &reqwest::Client,
+    base: &str,
+    secret: &str,
+    payload: serde_json::Value,
+) -> Result<HostCallReply, String> {
+    let action = payload["action"].as_str().map(str::to_owned);
+    let can_retry = is_safe_readonly_action(action.as_deref());
+    let timeout = action_timeout(action.as_deref());
+    let url = format!("{base}{HOST_PATH}");
+    let max_attempts = if can_retry { 2 } else { 1 };
+
+    for attempt in 0..max_attempts {
+        let mut attempt_payload = payload.clone();
+        let nonce = super::identity::random_secret()?;
+        attempt_payload["timestamp"] = serde_json::json!(
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .map_err(|_| "HOST_CLOCK")?
+                .as_millis() as u64
+        );
+        attempt_payload["nonce"] = serde_json::json!(&nonce);
+        let body = serde_json::to_string(&attempt_payload).map_err(|_| "HOST_REQUEST")?;
+        let proof = protocol::sign_host_body(secret, body.as_bytes());
+
+        let send_result = client
+            .post(&url)
+            .timeout(timeout)
+            .header("content-type", "application/json")
+            .header(HOST_PROOF_HEADER, proof)
+            .body(body)
+            .send()
+            .await;
+
+        let mut response = match send_result {
+            Ok(resp) => resp,
+            Err(err) => {
+                if can_retry && attempt + 1 < max_attempts && is_retryable_keepalive_eof(&err) {
+                    continue;
+                }
+                if err.is_connect() {
+                    return Err("HOST_UNAVAILABLE".into());
+                }
+                if err.is_timeout() {
+                    return Err("HOST_TIMEOUT".into());
+                }
+                return Err("HOST_READ".into());
+            }
+        };
+
+        let status = response.status();
+        let mut proof_headers = response.headers().get_all(HOST_RESPONSE_PROOF_HEADER).iter();
+        let header_proof = match (proof_headers.next(), proof_headers.next()) {
+            (Some(_), Some(_)) => return Err("HOST_IDENTITY_UNAVAILABLE".into()),
+            (Some(val), None) => Some(
+                val.to_str()
+                    .map_err(|_| "HOST_IDENTITY_UNAVAILABLE".to_string())?
+                    .trim()
+                    .to_owned(),
+            ),
+            (None, _) => None,
+        };
+
+        let mut body_bytes = Vec::new();
+        while let Some(chunk) = response.chunk().await.map_err(|_| "HOST_READ")? {
+            if body_bytes.len().saturating_add(chunk.len()) > MAX_HOST_RESPONSE_BYTES {
+                return Err("HOST_RESPONSE".into());
+            }
+            body_bytes.extend_from_slice(&chunk);
+        }
+
+        if status != reqwest::StatusCode::OK {
+            return Err(format_refused_error(action.as_deref(), &body_bytes));
+        }
+
+        let verified_by_header = match header_proof.as_deref() {
+            Some(proof_str) => {
+                if !protocol::verify_host_response(secret, &nonce, &body_bytes, proof_str) {
+                    return Err("HOST_IDENTITY_UNAVAILABLE".into());
+                }
+                true
+            }
+            None => false,
+        };
+
+        let parsed = serde_json::from_slice(&body_bytes).map_err(|_| "HOST_RESPONSE")?;
+        return Ok(HostCallReply {
+            payload: parsed,
+            verified_by_header,
+        });
+    }
+
+    Err("HOST_READ".into())
 }
 
 fn operation_time_left(deadline: Instant) -> Result<Duration, &'static str> {
@@ -148,7 +345,7 @@ fn request_before(
     secret: &str,
     payload: serde_json::Value,
     deadline: Instant,
-) -> Result<serde_json::Value, String> {
+) -> Result<HostCallReply, String> {
     operation_time_left(deadline)?;
     let response = request_once(base, secret, payload, Some(deadline));
     operation_time_left(deadline)?;
@@ -160,19 +357,16 @@ fn request_once(
     secret: &str,
     mut payload: serde_json::Value,
     operation_deadline: Option<Instant>,
-) -> Result<serde_json::Value, String> {
+) -> Result<HostCallReply, String> {
+    let nonce = super::identity::random_secret()?;
     payload["timestamp"] = serde_json::json!(SystemTime::now().duration_since(UNIX_EPOCH).map_err(|_| "HOST_CLOCK")?.as_millis() as u64);
-    payload["nonce"] = serde_json::json!(super::identity::random_secret()?);
+    payload["nonce"] = serde_json::json!(&nonce);
     let body = serde_json::to_string(&payload).map_err(|_| "HOST_REQUEST")?;
     let proof = protocol::sign_host_body(secret, body.as_bytes());
     let host = base.strip_prefix("http://127.0.0.1:").ok_or("HOST_ORIGIN")?;
     let port: u16 = host.parse().map_err(|_| "HOST_ADDRESS")?;
     let address = std::net::SocketAddr::from(([127, 0, 0, 1], port));
-    let timeout = match payload["action"].as_str() {
-        Some("prepare-candidate" | "portable-activate") => Duration::from_secs(225),
-        Some(protocol::SHUTDOWN) => Duration::from_secs(30),
-        _ => Duration::from_secs(3),
-    };
+    let timeout = action_timeout(payload["action"].as_str());
     let cap_timeout = |timeout| match operation_deadline {
         Some(deadline) => operation_time_left(deadline).map(|remaining| remaining.min(timeout)),
         None => Ok(timeout),
@@ -195,27 +389,37 @@ fn request_once(
     let mut bytes = Vec::new();
     let deadline = Instant::now() + cap_timeout(timeout)?;
     let mut buffer = [0; 4096];
-    while bytes.len() < 32 * 1024 {
+    while bytes.len() < MAX_HOST_RESPONSE_BYTES {
         let remaining = deadline.checked_duration_since(Instant::now()).filter(|time| !time.is_zero()).ok_or("HOST_READ")?;
         stream.set_read_timeout(Some(remaining)).map_err(|_| "HOST_TIMEOUT")?;
-        let capacity = buffer.len().min(32 * 1024 - bytes.len());
+        let capacity = buffer.len().min(MAX_HOST_RESPONSE_BYTES - bytes.len());
         let read = stream.read(&mut buffer[..capacity]).map_err(|_| "HOST_READ")?;
         if read == 0 { break; }
         bytes.extend_from_slice(&buffer[..read]);
     }
-    let response = String::from_utf8(bytes).map_err(|_| "HOST_RESPONSE")?;
-    let (header, body) = response.split_once("\r\n\r\n").ok_or("HOST_RESPONSE")?;
+    let split = bytes
+        .windows(4)
+        .position(|w| w == b"\r\n\r\n")
+        .ok_or("HOST_RESPONSE")?;
+    let header = std::str::from_utf8(&bytes[..split]).map_err(|_| "HOST_RESPONSE")?;
+    let body_bytes = &bytes[split + 4..];
     if !header.starts_with("HTTP/1.1 200 ") {
-        if matches!(payload["action"].as_str(), Some("prepare-candidate" | "portable-activate" | "portable-import" | "portable-export" | "artwork-export" | "studio-video-save" | "operation-status" | "operation-cancel")) {
-            if let Ok(error) = serde_json::from_str::<serde_json::Value>(body) {
-                if let (Some(code), Some(message)) = (error["code"].as_str(), error["error"].as_str()) {
-                    return Err(format!("{code}: {message}"));
-                }
-            }
-        }
-        return Err("HOST_REFUSED".into());
+        return Err(format_refused_error(payload["action"].as_str(), body_bytes));
     }
-    serde_json::from_str(body).map_err(|_| "HOST_RESPONSE".into())
+    let verified_by_header = match extract_response_proof_header(header)? {
+        Some(proof_str) => {
+            if !protocol::verify_host_response(secret, &nonce, body_bytes, proof_str) {
+                return Err("HOST_IDENTITY_UNAVAILABLE".into());
+            }
+            true
+        }
+        None => false,
+    };
+    let parsed = serde_json::from_slice(body_bytes).map_err(|_| "HOST_RESPONSE")?;
+    Ok(HostCallReply {
+        payload: parsed,
+        verified_by_header,
+    })
 }
 
 pub struct OwnerSnapshot { file: std::path::PathBuf, bytes: Vec<u8> }
@@ -343,5 +547,37 @@ pub fn release_exited_owner(snapshot: Option<OwnerSnapshot>, child: &mut std::pr
     #[cfg(not(windows))]
     if std::fs::read(&snapshot.file).ok().as_ref() == Some(&snapshot.bytes) {
         let _ = std::fs::remove_file(snapshot.file);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn response_proof_header_extraction_handles_case_missing_and_duplicates() {
+        let h_ok = "HTTP/1.1 200 OK\r\ncontent-type: application/json\r\nx-aics-host-response-proof: abcdef\r\n";
+        assert_eq!(extract_response_proof_header(h_ok), Ok(Some("abcdef")));
+
+        let h_missing = "HTTP/1.1 200 OK\r\ncontent-type: application/json\r\n";
+        assert_eq!(extract_response_proof_header(h_missing), Ok(None));
+
+        let h_dup = "HTTP/1.1 200 OK\r\nX-AICS-Host-Response-Proof: aaa\r\nx-aics-host-response-proof: bbb\r\n";
+        assert!(extract_response_proof_header(h_dup).is_err());
+    }
+
+    #[test]
+    fn readonly_retry_allowlist_excludes_mutating_actions() {
+        assert!(is_safe_readonly_action(Some(SLICE_ACTION)));
+        assert!(is_safe_readonly_action(Some(SLICE_BATCH_ACTION)));
+        assert!(is_safe_readonly_action(Some("session")));
+        assert!(is_safe_readonly_action(Some("operation-status")));
+
+        assert!(!is_safe_readonly_action(Some("shutdown")));
+        assert!(!is_safe_readonly_action(Some("activate")));
+        assert!(!is_safe_readonly_action(Some("prepare-candidate")));
+        assert!(!is_safe_readonly_action(Some("portable-export")));
+        assert!(!is_safe_readonly_action(Some("operation-cancel")));
+        assert!(!is_safe_readonly_action(None));
     }
 }

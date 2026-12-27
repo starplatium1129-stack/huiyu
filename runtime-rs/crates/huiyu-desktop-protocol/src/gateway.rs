@@ -9,10 +9,12 @@ pub const HEALTH_PATH: &str = "/api/health";
 pub const HOST_PATH: &str = "/api/desktop-host";
 pub const CHALLENGE_HEADER: &str = "X-AICS-Desktop-Challenge";
 pub const HOST_PROOF_HEADER: &str = "X-AICS-Host-Proof";
+pub const HOST_RESPONSE_PROOF_HEADER: &str = "X-AICS-Host-Response-Proof";
 pub const TOKEN_ENV: &str = "AICS_DESKTOP_GATEWAY_TOKEN";
 pub const SHUTDOWN: &str = "shutdown";
 const APP: &str = "ai-cg-studio";
 const HOST_DOMAIN: &[u8] = b"aics-desktop-host:v1\n";
+const HOST_RESPONSE_DOMAIN: &[u8] = b"aics-desktop-host-response:v1\n";
 
 pub fn is_lower_hex_32(value: &str) -> bool {
     value.len() == 64
@@ -54,6 +56,24 @@ pub fn sign_host_body(secret: &str, body: &[u8]) -> String {
 pub fn verify_host_body(secret: &str, body: &[u8], proof: &str) -> bool {
     // Unlike the historic health proof, host request tags are *lowercase* only.
     is_lower_hex_32(proof) && verify(mac(secret, HOST_DOMAIN, body), proof)
+}
+
+fn response_mac(secret: &str, nonce: &str, body: &[u8]) -> Hmac<Sha256> {
+    let mut mac =
+        Hmac::<Sha256>::new_from_slice(secret.as_bytes()).expect("HMAC accepts all key lengths");
+    mac.update(HOST_RESPONSE_DOMAIN);
+    mac.update(nonce.as_bytes());
+    mac.update(b"\n");
+    mac.update(body);
+    mac
+}
+
+pub fn sign_host_response(secret: &str, nonce: &str, body: &[u8]) -> String {
+    hex::encode(response_mac(secret, nonce, body).finalize().into_bytes())
+}
+
+pub fn verify_host_response(secret: &str, nonce: &str, body: &[u8], proof: &str) -> bool {
+    !nonce.is_empty() && is_lower_hex_32(proof) && verify(response_mac(secret, nonce, body), proof)
 }
 
 /// Older and newer runtimes may advertise different queues/capabilities. They
@@ -122,4 +142,35 @@ impl<'a> DrainRequest<'a> {
 #[derive(Deserialize, Serialize)]
 pub struct DrainReceipt {
     pub closed: bool,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn host_response_hmac_roundtrip_and_tamper_rejection() {
+        let secret = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+        let nonce = "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210";
+        let body = br#"{"ok":true,"slices":[]}"#;
+
+        let proof = sign_host_response(secret, nonce, body);
+        assert!(is_lower_hex_32(&proof));
+        assert!(verify_host_response(secret, nonce, body, &proof));
+
+        // Wrong secret, nonce, body, uppercase proof, or empty nonce must fail.
+        assert!(!verify_host_response("wrong-secret", nonce, body, &proof));
+        assert!(!verify_host_response(secret, "other-nonce", body, &proof));
+        assert!(!verify_host_response(secret, "", body, &proof));
+        assert!(!verify_host_response(secret, nonce, br#"{"ok":false}"#, &proof));
+        assert!(!verify_host_response(
+            secret,
+            nonce,
+            body,
+            &proof.to_ascii_uppercase()
+        ));
+        // Request domain tag must not verify as response tag.
+        let req_proof = sign_host_body(secret, body);
+        assert!(!verify_host_response(secret, nonce, body, &req_proof));
+    }
 }

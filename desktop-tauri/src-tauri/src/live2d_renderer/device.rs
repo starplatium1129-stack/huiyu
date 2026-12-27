@@ -24,15 +24,23 @@ impl RenderContext {
             force_fallback_adapter: false,
         }))
         .map_err(|e| format!("no adapter: {e}"))?;
+        let supports_bc7 = adapter
+            .features()
+            .contains(wgpu::Features::TEXTURE_COMPRESSION_BC);
+        let required_features = if supports_bc7 {
+            wgpu::Features::TEXTURE_COMPRESSION_BC
+        } else {
+            wgpu::Features::empty()
+        };
         eprintln!(
-            "[live2d] adapter: {:?} backend={:?}",
+            "[live2d] adapter: {:?} backend={:?} bc7={supports_bc7}",
             adapter.get_info().name,
             adapter.get_info().backend
         );
         let (device, queue) = pollster::block_on(adapter.request_device(
             &wgpu::DeviceDescriptor {
                 label: Some("live2d-overlay"),
-                required_features: wgpu::Features::empty(),
+                required_features,
                 required_limits: wgpu::Limits::default(),
                 experimental_features: wgpu::ExperimentalFeatures::disabled(),
                 memory_hints: wgpu::MemoryHints::default(),

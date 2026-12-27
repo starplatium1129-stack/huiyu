@@ -3,6 +3,8 @@
 use serde::{Deserialize, Serialize};
 
 pub const SLICE_ACTION: &str = "catalog-projection-slice";
+pub const SLICE_BATCH_ACTION: &str = "catalog-projection-slices";
+pub const MAX_BATCH_SLICES: usize = 24;
 pub const CACHE_DIRECTORY: &str = "catalog-derived-v1";
 pub const SNAPSHOT_MAGIC: &[u8; 8] = b"HYPJ0001";
 pub const HEADER_BYTES: usize = 80;
@@ -77,6 +79,47 @@ impl<Etag> SliceReply<Etag> {
     }
 }
 
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(
+    rename_all = "camelCase",
+    bound(deserialize = "Etag: Deserialize<'de> + Default")
+)]
+pub struct NamedSliceReply<Etag = String> {
+    pub name: String,
+    pub eligible: bool,
+    #[serde(flatten)]
+    pub slice: Option<SnapshotSlice<Etag>>,
+}
+
+impl<Etag> NamedSliceReply<Etag> {
+    pub fn new(name: String, slice: Option<SnapshotSlice<Etag>>) -> Self {
+        Self {
+            name,
+            eligible: slice.is_some(),
+            slice,
+        }
+    }
+
+    pub fn into_slice(self) -> Option<SnapshotSlice<Etag>> {
+        self.slice.filter(|_| self.eligible)
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+#[serde(
+    rename_all = "camelCase",
+    bound(deserialize = "Etag: Deserialize<'de> + Default")
+)]
+pub struct BatchSliceReply<Etag = String> {
+    pub slices: Vec<NamedSliceReply<Etag>>,
+}
+
+pub fn validate_batch_names(names: &[String]) -> bool {
+    !names.is_empty()
+        && names.len() <= MAX_BATCH_SLICES
+        && names.iter().all(|name| projected_file(name))
+}
+
 pub fn encode_header(len: u64, stamp: &[u8; 32], digest: &[u8; 32]) -> [u8; HEADER_BYTES] {
     let mut head = [0; HEADER_BYTES];
     head[..8].copy_from_slice(SNAPSHOT_MAGIC);
@@ -102,5 +145,38 @@ impl<'a> SnapshotHeader<'a> {
             archive_len: u64::from_le_bytes(head[8..16].try_into().ok()?),
             digest: head[48..].try_into().ok()?,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn batch_names_and_named_slice_reply_enforce_bounds() {
+        let valid = vec!["characters.json".to_string(), "scenes.json".to_string()];
+        assert!(validate_batch_names(&valid));
+        assert!(!validate_batch_names(&[]));
+        assert!(!validate_batch_names(&["../secrets.json".to_string()]));
+        let too_many: Vec<String> = (0..=MAX_BATCH_SLICES)
+            .map(|_| "characters.json".to_string())
+            .collect();
+        assert!(!validate_batch_names(&too_many));
+
+        let empty = NamedSliceReply::<String>::new("characters.json".into(), None);
+        assert!(!empty.eligible);
+        assert!(empty.into_slice().is_none());
+
+        let slice: SnapshotSlice<String> = SnapshotSlice {
+            file_name: "characters.json.rkyv".into(),
+            stamp_hex: "00".repeat(32),
+            etag: "\"v1\"".into(),
+            archive_len: 128,
+            payload_offset: 16,
+            payload_len: 64,
+        };
+        let present = NamedSliceReply::new("characters.json".into(), Some(slice));
+        assert!(present.eligible);
+        assert_eq!(present.into_slice().unwrap().payload_len, 64);
     }
 }

@@ -20,10 +20,27 @@ impl Renderer {
             push_constant_ranges: &[],
         });
 
+        let supports_bc7 = device
+            .features()
+            .contains(wgpu::Features::TEXTURE_COMPRESSION_BC);
+
+        // Color atlases use trilinear mipmap filtering for smooth high-DPI / small
+        // overlay scaling; mask channels stay Nearest because masks have 1 mip level.
+        let color_sampler = device.create_sampler(&wgpu::SamplerDescriptor {
+            label: Some("live2d-color-sampler"),
+            mag_filter: wgpu::FilterMode::Linear,
+            min_filter: wgpu::FilterMode::Linear,
+            mipmap_filter: wgpu::FilterMode::Linear,
+            address_mode_u: wgpu::AddressMode::ClampToEdge,
+            address_mode_v: wgpu::AddressMode::ClampToEdge,
+            address_mode_w: wgpu::AddressMode::ClampToEdge,
+            ..Default::default()
+        });
+
         // Mask coordinates outside the render target must sample the edge,
         // not wrap into another part of the mask atlas.
-        let sampler = device.create_sampler(&wgpu::SamplerDescriptor {
-            label: Some("live2d-sampler"),
+        let mask_sampler = device.create_sampler(&wgpu::SamplerDescriptor {
+            label: Some("live2d-mask-sampler"),
             mag_filter: wgpu::FilterMode::Linear,
             min_filter: wgpu::FilterMode::Linear,
             mipmap_filter: wgpu::FilterMode::Nearest,
@@ -79,7 +96,7 @@ impl Renderer {
                 },
                 wgpu::BindGroupEntry {
                     binding: 1,
-                    resource: wgpu::BindingResource::Sampler(&sampler),
+                    resource: wgpu::BindingResource::Sampler(&mask_sampler),
                 },
             ],
         });
@@ -162,6 +179,7 @@ impl Renderer {
             device,
             queue,
             format,
+            supports_bc7,
             pipelines: Pipelines {
                 standard: standard.try_into().unwrap(),
                 masked: masked.try_into().unwrap(),
@@ -169,7 +187,8 @@ impl Renderer {
             },
             tex_layout,
             uniform_layout,
-            sampler,
+            color_sampler,
+            mask_sampler,
             white_mask_bg,
             uniform_cache: None,
             model_cache: None,
@@ -179,6 +198,7 @@ impl Renderer {
             uniform_values_scratch: Vec::new(),
             uniform_staging: Vec::new(),
             textures_pending: false,
+            texture_compute: None,
             stats: RenderStats::default(),
             ss_texture: None,
             ss_bg: None,

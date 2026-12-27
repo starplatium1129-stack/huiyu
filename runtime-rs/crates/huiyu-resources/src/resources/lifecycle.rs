@@ -2,9 +2,12 @@ pub(super) mod copy;
 use super::{
     Error, Result, Value,
     config::{Context, cancelled},
-    equal, fs, json, lease, manifest, policy, state,
+    equal, fs, json, lease,
+    manifest::{self, VerifiedFile, VerifiedTree},
+    policy, state,
 };
-use std::sync::Arc;
+use rayon::prelude::*;
+use std::{collections::HashMap, sync::Arc};
 use tokio_util::sync::CancellationToken;
 pub(super) type Progress = Arc<dyn Fn(Value) + Send + Sync>;
 #[derive(Clone)]
@@ -91,6 +94,13 @@ fn interrupted(op: &Operation, journal: &Value, state: &Value) -> Result<Option<
     Ok(Some(result(state.clone(), "recovered")))
 }
 fn commit(op: &Operation, journal: &Value) -> Result<Value> {
+    commit_with_receipt(op, journal, None).map(|(value, _)| value)
+}
+fn commit_with_receipt(
+    op: &Operation,
+    journal: &Value,
+    receipt: Option<&VerifiedTree>,
+) -> Result<(Value, Option<VerifiedTree>)> {
     op.check()?;
     let state = state::read(&op.ctx)?;
     if !equal(&state, &journal["before"]) {
@@ -99,7 +109,8 @@ fn commit(op: &Operation, journal: &Value) -> Result<Value> {
             "Installed state changed during transaction",
         ));
     }
-    state::verify(&op.ctx, &journal["target"], &op.cancel)?;
+    let (_, pre_receipt) =
+        state::verify_with_receipt(&op.ctx, &journal["target"], receipt, &op.cancel)?;
     let next = state::next(journal);
     let outcome = (|| {
         fs::space(&op.ctx.store, 65536)?;
@@ -109,16 +120,24 @@ fn commit(op: &Operation, journal: &Value) -> Result<Value> {
             json!({"identity":journal["target"]["identity"]}),
         )?;
         op.ctx.access()?;
-        state::verify(&op.ctx, &journal["target"], &op.cancel)?;
+        let (_, post_receipt) = state::verify_with_receipt(
+            &op.ctx,
+            &journal["target"],
+            Some(&pre_receipt),
+            &op.cancel,
+        )?;
         cancelled(&op.cancel)?;
         forget(&op.ctx)?;
-        Ok(result(
-            next.clone(),
-            if journal["kind"] == "rollback" {
-                "rolled-back"
-            } else {
-                "installed"
-            },
+        Ok((
+            result(
+                next.clone(),
+                if journal["kind"] == "rollback" {
+                    "rolled-back"
+                } else {
+                    "installed"
+                },
+            ),
+            Some(post_receipt),
         ))
     })();
     if outcome.is_err() && equal(&state::read(&op.ctx)?, &next) {
@@ -132,7 +151,7 @@ fn commit(op: &Operation, journal: &Value) -> Result<Value> {
     }
     outcome
 }
-fn install(op: &Operation, id: &str) -> Result<Value> {
+fn install(op: &Operation, id: &str) -> Result<(Value, Option<VerifiedTree>)> {
     let ctx = &op.ctx;
     let release = policy::release(ctx, id)?;
     cancelled(&op.cancel)?;
@@ -149,7 +168,7 @@ fn install(op: &Operation, id: &str) -> Result<Value> {
             ));
         }
         if let Some(done) = interrupted(op, journal, &before_state)? {
-            return Ok(done);
+            return Ok((done, None));
         }
         if !equal(&before_state, &journal["before"]) {
             return Err(Error::new("STATE_CONFLICT", "Journal baseline differs"));
@@ -177,7 +196,7 @@ fn install(op: &Operation, id: &str) -> Result<Value> {
             journal["target"] = existing.reference;
             journal["phase"] = "prepared".into();
             save(ctx, journal)?;
-            return commit(op, journal);
+            return commit_with_receipt(op, journal, None);
         }
     }
     let installed = if before_state["current"].is_null() {
@@ -195,7 +214,7 @@ fn install(op: &Operation, id: &str) -> Result<Value> {
             let base = state::existing(ctx, identity, &op.cancel)?;
             policy::target(&pack, base.as_ref().map(|base| &base.manifest), &release)?;
         }
-        return Ok(result(before_state, "already-installed"));
+        return Ok((result(before_state, "already-installed"), None));
     }
     let reconstructed = policy::target(
         &pack,
@@ -218,7 +237,7 @@ fn install(op: &Operation, id: &str) -> Result<Value> {
         if existing.is_some() {
             value["phase"] = "prepared".into();
             save(ctx, &value)?;
-            return commit(op, &value);
+            return commit_with_receipt(op, &value, None);
         }
         journal = Some(value);
     }
@@ -231,13 +250,29 @@ fn install(op: &Operation, id: &str) -> Result<Value> {
     let parts = transaction.join("parts");
     fs::ensure(&tree)?;
     fs::clean_temps(&tree, &["manifest.json", "receipt.json"])?;
+
+    let prechecked: Vec<(&manifest::Entry, Option<VerifiedFile>)> = target
+        .entries
+        .par_iter()
+        .map(|entry| {
+            let matched = fs::file_matches_verified_below_root(&tree, entry, &op.cancel)?;
+            Ok((entry, matched))
+        })
+        .collect::<Result<Vec<_>>>()?;
+
     let mut remaining = target.encoded().len() as u64 + 65536;
-    for entry in &target.entries {
-        if !fs::file_matches(&fs::child(&tree, &entry.path)?, entry, &op.cancel)? {
+    let mut receipt_entries: HashMap<String, VerifiedFile> =
+        HashMap::with_capacity(target.entries.len());
+    let mut to_copy: Vec<&manifest::Entry> = Vec::new();
+    for (entry, matched) in prechecked {
+        if let Some(verified) = matched {
+            receipt_entries.insert(entry.path.clone(), verified);
+        } else {
             remaining = remaining
                 .checked_add(entry.bytes)
                 .filter(|v| *v <= 9_007_199_254_740_991)
                 .ok_or_else(|| Error::new("SIZE_INVALID", "Required byte total too large"))?;
+            to_copy.push(entry);
         }
     }
     fs::space(&ctx.store, remaining)?;
@@ -247,17 +282,46 @@ fn install(op: &Operation, id: &str) -> Result<Value> {
         .iter()
         .map(|entry| entry.path.as_str())
         .collect::<std::collections::HashSet<_>>();
-    for entry in &target.entries {
-        op.check()?;
-        let source = if candidates.contains(entry.path.as_str()) {
-            &pack.root
-        } else {
-            installed
-                .as_ref()
-                .ok_or_else(|| Error::new("BASELINE_REQUIRED", "Missing installed baseline"))?
-        };
-        copy::entry(op, source, &tree, &parts, entry)?;
+
+    // Validate roots once and pre-create unique parent directories serially before parallel copy.
+    op.check()?;
+    if !to_copy.is_empty() {
+        fs::safe(&pack.root, false, false)?;
+        if let Some(base_root) = installed.as_ref() {
+            fs::safe(base_root, false, false)?;
+        }
+        copy::prepare_dirs(&tree, &parts, to_copy.iter().map(|e| e.path.as_str()))?;
+        let throttle = copy::ProgressThrottle::new(50);
+        let pool = copy::pool(to_copy.len())?;
+        let copied: Vec<(String, VerifiedFile)> = pool.install(|| {
+            to_copy
+                .par_iter()
+                .map(|entry| -> Result<(String, VerifiedFile)> {
+                    let source = if candidates.contains(entry.path.as_str()) {
+                        &pack.root
+                    } else {
+                        installed.as_ref().ok_or_else(|| {
+                            Error::new("BASELINE_REQUIRED", "Missing installed baseline")
+                        })?
+                    };
+                    let verified = copy::entry(
+                        op,
+                        source,
+                        &tree,
+                        &parts,
+                        entry,
+                        true,
+                        Some(&throttle),
+                    )?;
+                    Ok((entry.path.clone(), verified))
+                })
+                .collect::<Result<Vec<_>>>()
+        })?;
+        for (path, verified) in copied {
+            receipt_entries.insert(path, verified);
+        }
     }
+    op.check()?;
     {
         let mut encoded = target.encoded();
         encoded.push(b'\n');
@@ -267,10 +331,14 @@ fn install(op: &Operation, id: &str) -> Result<Value> {
         &tree.join("receipt.json"),
         &json!({"schemaVersion":1,"reference":journal["target"]}),
     )?;
-    manifest::verify(
+    let receipt = VerifiedTree {
+        entries: receipt_entries,
+    };
+    let receipt = manifest::verify_with_receipt(
         &tree,
         target,
         &["manifest.json", "receipt.json"],
+        Some(&receipt),
         &op.cancel,
     )?;
     op.event("staged", json!({"identity":journal["target"]["identity"]}))?;
@@ -286,14 +354,25 @@ fn install(op: &Operation, id: &str) -> Result<Value> {
     fs::safe(&tree, false, false)?;
     std::fs::rename(tree, destination)?;
     fs::sync(&versions)?;
-    state::verify(ctx, &journal["target"], &op.cancel)?;
+    let (_, receipt) =
+        state::verify_with_receipt(ctx, &journal["target"], Some(&receipt), &op.cancel)?;
     journal["phase"] = "prepared".into();
     save(ctx, &journal)?;
     op.event(
         "prepared",
         json!({"identity":journal["target"]["identity"]}),
     )?;
-    commit(op, &journal)
+    commit_with_receipt(op, &journal, Some(&receipt))
+}
+pub(super) fn run_import_with_receipt(
+    op: &Operation,
+    release: &str,
+) -> Result<(Value, Option<VerifiedTree>)> {
+    op.check()?;
+    policy::approved(&op.ctx, release)?;
+    op.ctx.initialize()?;
+    let _lock = lease::acquire(&op.ctx, "writer", 0)?;
+    install(op, release)
 }
 pub(super) fn run(op: &Operation, action: &str, release: &str) -> Result<Value> {
     op.check()?;
@@ -303,7 +382,7 @@ pub(super) fn run(op: &Operation, action: &str, release: &str) -> Result<Value> 
     op.ctx.initialize()?;
     let _lock = lease::acquire(&op.ctx, "writer", 0)?;
     match action {
-        "import" => install(op, release),
+        "import" => install(op, release).map(|(value, _)| value),
         "recover" => {
             let state = state::read(&op.ctx)?;
             if let Some(journal) = state::journal(&op.ctx)? {
@@ -311,7 +390,7 @@ pub(super) fn run(op: &Operation, action: &str, release: &str) -> Result<Value> 
                     return Ok(done);
                 }
                 if journal["kind"] == "install" {
-                    install(op, journal["releaseId"].as_str().unwrap_or(""))
+                    install(op, journal["releaseId"].as_str().unwrap_or("")).map(|(v, _)| v)
                 } else {
                     commit(op, &journal)
                 }

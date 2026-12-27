@@ -15,7 +15,6 @@ import { LocalResourceStage, stageRemoteSceneRecipes } from '../lib/desktop-loca
 import { applyResourceProfile, includeAsset, profileTransformsAsset } from './desktop-resource-profile.ts';
 import * as safe from '../lib/delivery-paths.ts';
 import { pythonExtensionManifest, assertNativeDesktopFiles, bundledVoiceFiles, voiceInstallPath } from '../lib/desktop-python-extension.ts';
-import { qqExtensionManifest, stageQqExtension } from '../lib/desktop-qq-extension.ts';
 import { live2dExtensionManifest } from '../lib/desktop-live2d-extension.ts';
 import { acceleratorManifest, desktopAcceleratorManifest } from '../lib/desktop-sdcpp-distribution.ts';
 import { h3RuntimeManifest, desktopH3RuntimeManifest } from '../lib/desktop-h3-distribution.ts';
@@ -313,7 +312,6 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
     const assets: Array<{ rel: string; sourceBytes: number }> = [];
     const report = trace.time('runtimePayload', () => copyRustPayload(root, engine, buildProfile, runtime));
     fs.writeFileSync(path.join(extensions, 'python-extension.json'), pythonExtensionManifest(root));
-    fs.writeFileSync(path.join(extensions, 'qq-extension.json'), qqExtensionManifest(root));
     fs.writeFileSync(path.join(extensions, 'live2d-extension.json'), live2dExtensionManifest(root));
     fs.writeFileSync(path.join(extensions, acceleratorManifest), desktopAcceleratorManifest(root));
     fs.writeFileSync(path.join(extensions, h3RuntimeManifest), desktopH3RuntimeManifest(root));
@@ -325,7 +323,6 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
       io.copy(item.source, target);
     }
     if (!runners.voiceFiles.length) logger('[stage] 未提供 VoxCPM2 执行器或分发包；此构建仅可使用工作区已有的兼容执行器。');
-    if (process.env.AICS_BUNDLE_QQ_SDK === '1') stageQqExtension(root, path.join(destination, 'Extensions'), io);
     trace.time('cliStaging', () => stageDesktopCli(root, destination, io, trace, buildProfile, report.source));
     if (process.env.AICS_REQUIRE_SDCPP_ADA === '1') stageSdCppAdaLibrary(root, destination, io, logger);
     stageSdCppPngServer(root, destination, io);

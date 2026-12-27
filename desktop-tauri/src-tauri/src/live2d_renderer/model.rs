@@ -96,12 +96,40 @@ impl RenderContext {
                 }
             }
             let renderer = self.renderer.as_mut().ok_or("renderer not created")?;
+            let supports_bc7 = renderer.supports_bc7;
             let started = Instant::now();
-            texture_cache::load(&dir, &refs.textures, texture_scale, environment.cache_root.as_deref(), |image| {
-                let (width, height) = image.dimensions();
-                textures.push(renderer.load_texture(image.as_raw(), width, height));
-            })?;
-            eprintln!("[live2d] {} textures loaded in {:.2}s", textures.len(), started.elapsed().as_secs_f32());
+            texture_cache::load(
+                &dir,
+                &refs.textures,
+                texture_scale,
+                supports_bc7,
+                environment.cache_root.as_deref(),
+                |prepared| match prepared {
+                    texture_cache::PreparedTexture::CachedMips(mips) => {
+                        textures.push(renderer.load_compressed_texture_mips(&mips)?);
+                        Ok(None)
+                    }
+                    texture_cache::PreparedTexture::DecodedFull {
+                        image,
+                        dst_width,
+                        dst_height,
+                        cache_path,
+                    } => {
+                        let (src_w, src_h) = image.dimensions();
+                        let (tex, encoded) = renderer.load_texture_gpu_mips(
+                            image.as_raw(),
+                            src_w,
+                            src_h,
+                            dst_width,
+                            dst_height,
+                            cache_path.is_some(),
+                        )?;
+                        textures.push(tex);
+                        Ok(cache_path.zip(encoded))
+                    }
+                },
+            )?;
+            eprintln!("[live2d] {} textures loaded in {:.2}s (bc7={supports_bc7})", textures.len(), started.elapsed().as_secs_f32());
             if textures.is_empty() {
                 return Err("no textures".to_string());
             }

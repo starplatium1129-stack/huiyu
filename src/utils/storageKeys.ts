@@ -54,6 +54,8 @@ export const CHAT_STORY_SUMMARY_KEY = 'aics_chat_story_summary_v1'
 export const CHAT_VOLUME_KEY = 'aics_chat_volume_v1'
 export const CHAT_PREFERENCES_KEY = 'aics_chat_preferences_v1'
 export const CHAT_DRAFT_PREFIX = 'aics_chat_draft_v1:'
+/** Per-character sharded Web chat history key prefix (`aics_chat_char_v1:<charId>`). */
+export const CHAT_CHAR_HISTORY_PREFIX = 'aics_chat_char_v1:'
 /** Local deletion tombstone; never exported/restored from an older backup. */
 export const CHAT_RESET_KEY = 'aics_chat_reset_v1'
 export const GUEST_GUIDE_DISMISSED_KEY = 'aics_guest_guide_dismissed'
@@ -89,6 +91,8 @@ export const LOCAL_IMAGE_IMPORT_RECEIPT_PREFIX = 'aics_local_image_import_receip
 export const TASK_CENTER_KV_KEY = 'aics_task_center_v1'
 /** 作品册历史（IndexedDB aics_kv_store 主存储；localStorage 同名键仅作旧数据迁移读取）。 */
 export const ARTWORK_HISTORY_KV_KEY = 'aics_pb_history'
+/** 作品册历史逐条存储（IndexedDB artworks store）迁移完成哨兵键。 */
+export const ARTWORK_HISTORY_MIGRATED_KEY = 'aics_pb_history_v2_migrated'
 /** 历史损坏隔离区（storageHealth 使用，刻意不参与备份导出）。 */
 export const ARTWORK_HISTORY_QUARANTINE_KEY = 'aics_pb_history_quarantine'
 /** 作品册项目（IndexedDB 主存储；useBackup / 作品册 / 导演台共用）。 */
@@ -219,9 +223,10 @@ const LIVE_LOCAL_KEYS = [
   'atelier-desktop-appearance-v1',
 ] as const
 
-/** 动态前缀活键：聊天草稿按角色独立保存。 */
+/** 动态前缀活键：聊天草稿与分片历史按角色独立保存。 */
 const LIVE_LOCAL_PREFIXES = [
   CHAT_DRAFT_PREFIX,
+  CHAT_CHAR_HISTORY_PREFIX,
   'aics-model-draft-',
 ] as const
 

@@ -11,9 +11,12 @@ import {
   thumbKey, ARTWORK_HISTORY_QUARANTINE_KEY, LOCAL_IMAGE_IMPORT_RECEIPT_PREFIX,
 } from '../../utils/storageKeys.ts'
 import { collectImageReferences } from '../../storage/artworkMutation.ts'
-import { ARTWORK_HISTORY_KEY, ARTWORK_PROJECTS_KEY, ARTWORK_TRASH_KEY, ArtworkDeletionError, arrayValue, callSafely, comparableId, imageId, imageRecordInput, record, recordId, unique, type ArtworkImageAdapter, type ArtworkKvAdapter } from './artworkStorage.ts'
+import { ARTWORK_PROJECTS_KEY, ARTWORK_TRASH_KEY, ArtworkDeletionError, arrayValue, callSafely, comparableId, imageId, imageRecordInput, record, recordId, unique, type ArtworkImageAdapter, type ArtworkKvAdapter } from './artworkStorage.ts'
 import { imgGetRecord, imgPutRecord } from './imageStore.ts'
-import { kvGet, kvSetMany } from './kvStore.ts'
+import {
+  artworkRowFromRecord, artworksGet, artworksGetAll, ensureArtworksMigrated,
+  kvGet, kvSetMany, putArtworkSafe, putKvSafe, runKvArtworksTx, type StoredArtworkRow,
+} from './kvStore.ts'
 import { tPlatformRuntime } from '../../i18n/platformRuntime.ts'
 
 interface Dependencies {
@@ -24,20 +27,8 @@ const field = (source: Record<string, unknown>, name: string) => ({ present: Obj
   ...(Object.hasOwn(source, name) ? { value: structuredClone(source[name]) } : {}) })
 const equal = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 
-export function createArtworkOrganization({ kv, enqueue }: Dependencies) {
+export function createArtworkOrganization({ enqueue }: Dependencies) {
   const receipts = new Map<string, ArtworkOrganizationReceipt>()
-  async function read() {
-    const [history, projects] = await Promise.all([kv.get(ARTWORK_HISTORY_KEY), kv.get(ARTWORK_PROJECTS_KEY)])
-    return { history: structuredClone(Array.isArray(history) ? history : []) as unknown[],
-      projects: structuredClone(Array.isArray(projects) ? projects : []) as unknown[] }
-  }
-  async function commitChecked(entries: Array<{ key: string; value: unknown }>) {
-    try { await kv.setMany(entries) }
-    catch (error) {
-      const saved = await Promise.all(entries.map(entry => kv.get(entry.key))).catch(() => null)
-      if (!saved || entries.some((entry, index) => !equal(saved[index], entry.value))) throw error
-    }
-  }
   function memberships(projects: unknown[], target: string) {
     return projects.flatMap(value => {
       const project = record(value)
@@ -65,38 +56,71 @@ export function createArtworkOrganization({ kv, enqueue }: Dependencies) {
   async function organizeArtworks(input: ArtworkOrganizationRequest): Promise<ArtworkOrganizationReceipt> {
     const request = normalizeArtworkOrganization(structuredClone(input))
     return enqueue(async () => {
-      const { history, projects } = await read()
-      const project = request.projectId == null ? null : projects.map(record).find(value => comparableId(value?.id) === comparableId(request.projectId))
-      if (request.projectId != null && !project) throw new Error(tPlatformRuntime('wmAlbumMissing'))
-      if (project && Object.hasOwn(project, 'smartRule')) throw new Error(tPlatformRuntime('wmSmartRuleEdit'))
-      const receipt: ArtworkOrganizationReceipt = { operationId: `organize-${crypto.randomUUID()}`, changes: [] }
-      const updatedAt = Date.now()
-      for (const id of request.ids) {
-        const source = history.map(record).find(value => comparableId(value?.id) === comparableId(id))
-        if (!source) throw new Error(tPlatformRuntime('repoPartialMissing'))
-        const before = state(source, projects, request)
-        if (request.projectId !== undefined) {
-          if (project) source.project = comparableId(project.id)!
-          else delete source.project
-          const references = project && Array.isArray(project.history_ids) ? project.history_ids : []
-          const existing = references.findIndex(value => comparableId(value) === comparableId(source.id))
-          const position = existing >= 0 ? existing : references.length
-          replaceMemberships(projects, source.id as ArtworkOrganizationId, project ? [{ projectId: project.id as ArtworkOrganizationId, position }] : [])
+      await ensureArtworksMigrated()
+      const uniqueIds = unique(request.ids.map(comparableId))
+      const receipt = await runKvArtworksTx<ArtworkOrganizationReceipt>('readwrite', ({ kv: kvStore, artworks }, done, fail) => {
+        let projectsRaw: unknown = null
+        const rowsById = new Map<string, StoredArtworkRow>()
+        let pending = 1 + uniqueIds.length
+        const onReadsDone = () => {
+          try {
+            const projects: unknown[] = structuredClone(Array.isArray(projectsRaw) ? projectsRaw : [])
+            const project = request.projectId == null ? null : projects.map(record).find(value => comparableId(value?.id) === comparableId(request.projectId))
+            if (request.projectId != null && !project) { fail(new Error(tPlatformRuntime('wmAlbumMissing'))); return }
+            if (project && Object.hasOwn(project, 'smartRule')) { fail(new Error(tPlatformRuntime('wmSmartRuleEdit'))); return }
+            const nextReceipt: ArtworkOrganizationReceipt = { operationId: `organize-${crypto.randomUUID()}`, changes: [] }
+            const updatedAt = Date.now()
+            const dirtyRows = new Map<string, StoredArtworkRow>()
+            for (const id of request.ids) {
+              const key = comparableId(id)
+              const row = key ? rowsById.get(key) : undefined
+              const source = row ? record(row.record) : null
+              if (!row || !source) { fail(new Error(tPlatformRuntime('repoPartialMissing'))); return }
+              const before = state(source, projects, request)
+              if (request.projectId !== undefined) {
+                if (project) source.project = comparableId(project.id)!
+                else delete source.project
+                const references = project && Array.isArray(project.history_ids) ? project.history_ids : []
+                const existing = references.findIndex(value => comparableId(value) === comparableId(source.id))
+                const position = existing >= 0 ? existing : references.length
+                replaceMemberships(projects, source.id as ArtworkOrganizationId, project ? [{ projectId: project.id as ArtworkOrganizationId, position }] : [])
+              }
+              if (request.collectionTags) {
+                const remove = new Set(request.collectionTags.remove)
+                source.collectionTags = [...new Set([...collectionTags(source.collectionTags).filter(tag => !remove.has(tag)), ...request.collectionTags.add!])]
+                if ((source.collectionTags as string[]).length > COLLECTION_TAG_LIMIT) { fail(new Error(tPlatformRuntime('wmTagLimit'))); return }
+              }
+              const after = state(source, projects, request)
+              if (!equal(before, after)) {
+                source.updatedAt = updatedAt
+                dirtyRows.set(row._key, artworkRowFromRecord(source, row._key, row._order))
+                nextReceipt.changes.push({ id: source.id as ArtworkOrganizationId, before, after })
+              }
+            }
+            if (nextReceipt.changes.length) {
+              for (const row of dirtyRows.values()) putArtworkSafe(artworks, row)
+              if (request.projectId !== undefined) putKvSafe(kvStore, { key: ARTWORK_PROJECTS_KEY, value: projects })
+            }
+            done(nextReceipt)
+          } catch (error) {
+            fail(error)
+          }
         }
-        if (request.collectionTags) {
-          const remove = new Set(request.collectionTags.remove)
-          source.collectionTags = [...new Set([...collectionTags(source.collectionTags).filter(tag => !remove.has(tag)), ...request.collectionTags.add!])]
-          if ((source.collectionTags as string[]).length > COLLECTION_TAG_LIMIT) throw new Error(tPlatformRuntime('wmTagLimit'))
+        const tick = () => { if (--pending === 0) onReadsDone() }
+        const pReq = kvStore.get(ARTWORK_PROJECTS_KEY)
+        pReq.onerror = () => fail(pReq.error)
+        pReq.onsuccess = () => { projectsRaw = pReq.result?.value ?? null; tick() }
+        for (const id of uniqueIds) {
+          const aReq = artworks.get(id)
+          aReq.onerror = () => fail(aReq.error)
+          aReq.onsuccess = () => {
+            const row = aReq.result as StoredArtworkRow | undefined
+            if (row) rowsById.set(id, structuredClone(row))
+            tick()
+          }
         }
-        const after = state(source, projects, request)
-        if (!equal(before, after)) {
-          source.updatedAt = updatedAt
-          receipt.changes.push({ id: source.id as ArtworkOrganizationId, before, after })
-        }
-      }
+      })
       if (receipt.changes.length) {
-        await commitChecked([{ key: ARTWORK_HISTORY_KEY, value: history },
-          ...(request.projectId !== undefined ? [{ key: ARTWORK_PROJECTS_KEY, value: projects }] : [])])
         receipts.set(receipt.operationId, structuredClone(receipt))
         while (receipts.size > ARTWORK_ORGANIZATION_RECEIPT_LIMIT) receipts.delete(receipts.keys().next().value!)
       }
@@ -108,35 +132,68 @@ export function createArtworkOrganization({ kv, enqueue }: Dependencies) {
     return enqueue(async () => {
       const original = receipts.get(operationId)
       if (!original) throw new Error(tPlatformRuntime('wmUndoUnavailable'))
-      const { history, projects } = await read()
-      let restored = 0, skipped = 0, projectsChanged = false
-      const updatedAt = Date.now()
-      for (const change of original.changes.toReversed()) {
-        const source = history.map(record).find(value => comparableId(value?.id) === comparableId(change.id))
-        if (!source) { skipped++; continue }
-        const after = change.after
-        const sameMemberships = !after.memberships || equal(memberships(projects, comparableId(change.id)!).map(ref => comparableId(ref.projectId)).sort(),
-          after.memberships.map(ref => comparableId(ref.projectId)).sort())
-        const allAlbumsExist = !change.before.memberships || change.before.memberships.every(ref => projects.some(value => {
-          const project = record(value)
-          return project && !Object.hasOwn(project, 'smartRule') && comparableId(project.id) === comparableId(ref.projectId)
-        }))
-        if (!sameMemberships || !allAlbumsExist || (after.project && !equal(field(source, 'project'), after.project))
-          || (after.collectionTags && !equal(field(source, 'collectionTags'), after.collectionTags))) { skipped++; continue }
-        for (const name of ['project', 'collectionTags'] as const) {
-          const previous = change.before[name]
-          if (!previous) continue
-          if (previous.present) source[name] = structuredClone(previous.value)
-          else delete source[name]
+      await ensureArtworksMigrated()
+      const uniqueIds = unique(original.changes.map(change => comparableId(change.id)))
+      const outcome = await runKvArtworksTx<ArtworkOrganizationUndoResult>('readwrite', ({ kv: kvStore, artworks }, done, fail) => {
+        let projectsRaw: unknown = null
+        const rowsById = new Map<string, StoredArtworkRow>()
+        let pending = 1 + uniqueIds.length
+        const onReadsDone = () => {
+          try {
+            const projects: unknown[] = structuredClone(Array.isArray(projectsRaw) ? projectsRaw : [])
+            let restored = 0, skipped = 0, projectsChanged = false
+            const updatedAt = Date.now()
+            const dirtyRows = new Map<string, StoredArtworkRow>()
+            for (const change of original.changes.toReversed()) {
+              const key = comparableId(change.id)
+              const row = key ? rowsById.get(key) : undefined
+              const source = row ? record(row.record) : null
+              if (!row || !source) { skipped++; continue }
+              const after = change.after
+              const sameMemberships = !after.memberships || equal(memberships(projects, comparableId(change.id)!).map(ref => comparableId(ref.projectId)).sort(),
+                after.memberships.map(ref => comparableId(ref.projectId)).sort())
+              const allAlbumsExist = !change.before.memberships || change.before.memberships.every(ref => projects.some(value => {
+                const project = record(value)
+                return project && !Object.hasOwn(project, 'smartRule') && comparableId(project.id) === comparableId(ref.projectId)
+              }))
+              if (!sameMemberships || !allAlbumsExist || (after.project && !equal(field(source, 'project'), after.project))
+                || (after.collectionTags && !equal(field(source, 'collectionTags'), after.collectionTags))) { skipped++; continue }
+              for (const name of ['project', 'collectionTags'] as const) {
+                const previous = change.before[name]
+                if (!previous) continue
+                if (previous.present) source[name] = structuredClone(previous.value)
+                else delete source[name]
+              }
+              if (change.before.memberships) { replaceMemberships(projects, source.id as ArtworkOrganizationId, change.before.memberships); projectsChanged = true }
+              source.updatedAt = updatedAt
+              dirtyRows.set(row._key, artworkRowFromRecord(source, row._key, row._order))
+              restored++
+            }
+            if (restored) {
+              for (const row of dirtyRows.values()) putArtworkSafe(artworks, row)
+              if (projectsChanged) putKvSafe(kvStore, { key: ARTWORK_PROJECTS_KEY, value: projects })
+            }
+            done({ restored, skipped })
+          } catch (error) {
+            fail(error)
+          }
         }
-        if (change.before.memberships) { replaceMemberships(projects, source.id as ArtworkOrganizationId, change.before.memberships); projectsChanged = true }
-        source.updatedAt = updatedAt
-        restored++
-      }
-      if (restored) await commitChecked([{ key: ARTWORK_HISTORY_KEY, value: history },
-        ...(projectsChanged ? [{ key: ARTWORK_PROJECTS_KEY, value: projects }] : [])])
+        const tick = () => { if (--pending === 0) onReadsDone() }
+        const pReq = kvStore.get(ARTWORK_PROJECTS_KEY)
+        pReq.onerror = () => fail(pReq.error)
+        pReq.onsuccess = () => { projectsRaw = pReq.result?.value ?? null; tick() }
+        for (const id of uniqueIds) {
+          const aReq = artworks.get(id)
+          aReq.onerror = () => fail(aReq.error)
+          aReq.onsuccess = () => {
+            const row = aReq.result as StoredArtworkRow | undefined
+            if (row) rowsById.set(id, structuredClone(row))
+            tick()
+          }
+        }
+      })
       receipts.delete(operationId)
-      return { restored, skipped }
+      return outcome
     })
   }
   return { organizeArtworks, undoArtworkOrganization }
@@ -215,13 +272,13 @@ export async function importWebArtwork(input: ArtworkImportInput, command: Artwo
   check()
   const { sha256: inputHash } = await imageBlobDigest(new Blob([JSON.stringify(input)]), check)
   const receiptKey = LOCAL_IMAGE_IMPORT_RECEIPT_PREFIX + input.operationId
-  const [historyValue, trashValue, receipt] = await Promise.all([kvGet(ARTWORK_HISTORY_KEY), kvGet(ARTWORK_TRASH_KEY), kvGet(receiptKey)])
+  const targetId = String(input.artwork.id)
+  try { await ensureArtworksMigrated() } catch { throw new Error(tPlatformRuntime('wmImportReadFailed')) }
+  const [existing, trashValue, receipt] = await Promise.all([artworksGet(targetId), kvGet(ARTWORK_TRASH_KEY), kvGet(receiptKey)])
   check()
-  const history = arrayValue(historyValue), trash = arrayValue(trashValue)
-  if (historyValue != null && !history || trashValue != null && !trash)
+  const trash = arrayValue(trashValue)
+  if (trashValue != null && !trash)
     throw new Error(tPlatformRuntime('wmImportReadFailed'))
-  const records = history ?? []
-  const existing = records.find(item => recordId(item) === String(input.artwork.id))
   const expectedReceipt = { operationId: input.operationId, id: input.artwork.id, imageId: input.media.alias, inputHash }
   const savedReceipt = record(receipt)
   if (receipt !== null && receipt !== undefined && (!savedReceipt || (savedReceipt.state !== 'committed' && savedReceipt.state !== 'aborted')
@@ -237,7 +294,7 @@ export async function importWebArtwork(input: ArtworkImportInput, command: Artwo
     if (!receipt) { await kvSetMany([{ key: receiptKey, value: { ...expectedReceipt, state: 'committed' } }], check); check() }
     return 'saved'
   }
-  if (savedReceipt?.state === 'committed' || (trash ?? []).some(item => recordId(item) === String(input.artwork.id))) return 'not-live'
+  if (savedReceipt?.state === 'committed' || (trash ?? []).some(item => recordId(item) === targetId)) return 'not-live'
   if (savedReceipt?.state === 'aborted') return 'aborted'
   if (command.kind === 'abort') {
     await kvSetMany([{ key: receiptKey, value: { ...expectedReceipt, state: 'aborted' } }], check)
@@ -255,8 +312,22 @@ export async function importWebArtwork(input: ArtworkImportInput, command: Artwo
     await imgPutRecord({ id: input.media.alias, blob: original, type: input.media.mime, created_at: Number(input.artwork.timestamp) }, check)
     check()
   }
-  await kvSetMany([{ key: ARTWORK_HISTORY_KEY, value: [...records, structuredClone(input.artwork)] },
-    { key: receiptKey, value: { ...expectedReceipt, state: 'committed' } }], check)
+  const artworkSnapshot = structuredClone(input.artwork)
+  await runKvArtworksTx<void>('readwrite', ({ kv: kvStore, artworks }, done, fail) => {
+    let maxOrder = -1
+    const oReq = artworks.index('by_order').openKeyCursor(null, 'prev')
+    oReq.onerror = () => fail(oReq.error)
+    oReq.onsuccess = () => {
+      try {
+        if (oReq.result && typeof oReq.result.key === 'number') maxOrder = oReq.result.key
+        putArtworkSafe(artworks, artworkRowFromRecord(artworkSnapshot, targetId, maxOrder + 1))
+        putKvSafe(kvStore, { key: receiptKey, value: { ...expectedReceipt, state: 'committed' } })
+        done(undefined)
+      } catch (error) {
+        fail(error)
+      }
+    }
+  }, check)
   check()
   return 'saved'
 }
@@ -268,7 +339,7 @@ export async function purgeWebTrash(kv: ArtworkKvAdapter, images: ArtworkImageAd
   const removedIds = new Set(removed.map(entry => entry.id))
   const surviving = trash.filter(entry => !removedIds.has(entry.id))
   const [history, projects, quarantine] = await Promise.all([
-    kv.get(ARTWORK_HISTORY_KEY), kv.get(ARTWORK_PROJECTS_KEY), kv.get(ARTWORK_HISTORY_QUARANTINE_KEY),
+    artworksGetAll(), kv.get(ARTWORK_PROJECTS_KEY), kv.get(ARTWORK_HISTORY_QUARANTINE_KEY),
   ])
   const protectedIds = collectImageReferences([history, projects, quarantine, surviving, ...drafts, ...readArtworkCleanupImageReferences()])
   const removable = unique(removed.flatMap(entry => [

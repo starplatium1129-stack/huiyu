@@ -121,18 +121,84 @@ pub(super) fn verify_snapshot_inventory<'a>(
 }
 
 pub(super) fn verify_snapshot(c: &Files, root: &Path, manifest: &Value) -> Result<()> {
+    verify_snapshot_with_receipts(c, root, manifest, &HashMap::new())
+}
+
+pub(super) fn verify_snapshot_with_receipts(
+    c: &Files,
+    root: &Path,
+    manifest: &Value,
+    receipts: &HashMap<String, CopyReceipt>,
+) -> Result<()> {
     let inventory = verify_snapshot_inventory(c, root, manifest)?;
     let total = inventory.len() as u64;
-    // Keep the streamed public SHA-256 verification unchanged, but admit a
-    // small fixed window of independent media files at a time.
+    // Freshly written files with matching FileId/Version/size/MIME/SHA-256
+    // receipts avoid a redundant full-disk re-hash; resumed snapshots or any
+    // metadata mismatch always fall back to full streamed SHA-256 verification.
     use rayon::prelude::*;
     for (batch, group) in inventory.chunks(4).enumerate() {
         c.progress("verifying-media", (batch * 4) as u64, total);
         c.check_cancel()?;
-        group.par_iter().try_for_each(|entry| verify_snapshot_media(c, root, entry))?;
+        group.par_iter().try_for_each(|entry| {
+            let hash = string(entry, "hash")?;
+            if let Some(receipt) = receipts.get(hash)
+                && verify_receipt_media(c, root, entry, receipt)?
+            {
+                return Ok(());
+            }
+            verify_snapshot_media(c, root, entry)
+        })?;
     }
     c.progress("verifying-media", total, total);
     Ok(())
+}
+
+pub(super) fn verify_receipt_media(
+    c: &Files,
+    root: &Path,
+    entry: &Value,
+    receipt: &CopyReceipt,
+) -> Result<bool> {
+    let hash = string(entry, "hash")?;
+    let expected_bytes = entry["bytes"]
+        .as_u64()
+        .ok_or_else(|| invalid_backup("Invalid backup media byte length"))?;
+    let expected_mime = string(entry, "mime")?;
+    if receipt.sha256 != hash
+        || receipt.bytes != expected_bytes
+        || receipt.mime.as_deref() != Some(expected_mime)
+    {
+        return Ok(false);
+    }
+    let path = schema::safe(root, object_relative(hash)?)?;
+    if path.strip_prefix(&c.root).is_err() {
+        return Err(conflict("MEDIA_INVALID", "Media path escapes workspace"));
+    }
+    let Ok(file) = fs::File::open(&path) else {
+        return Ok(false);
+    };
+    let Ok(metadata) = file.metadata() else {
+        return Ok(false);
+    };
+    if !metadata.is_file() || metadata.len() != expected_bytes {
+        return Ok(false);
+    }
+    let Ok(identity) = crate::file_identity::file(&file) else {
+        return Ok(false);
+    };
+    let Ok(version) = crate::file_identity::Version::of(&file) else {
+        return Ok(false);
+    };
+    if identity != receipt.identity || version != receipt.version {
+        return Ok(false);
+    }
+    let Ok(path_id) = crate::file_identity::path(&path, false) else {
+        return Ok(false);
+    };
+    let Ok(opened_id) = crate::file_identity::opened(&file) else {
+        return Ok(false);
+    };
+    Ok(path_id == opened_id)
 }
 pub(super) fn verify_snapshot_media(c: &Files, root: &Path, entry: &Value) -> Result<()> {
     let hash = string(entry, "hash")?;
@@ -246,4 +312,85 @@ fn verify_payloads(c: &Files, db: &Connection) -> Result<()> {
         return Err(invalid_backup("Backup image batch inputs are incomplete"));
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use sha2::{Digest, Sha256};
+
+    #[test]
+    fn copy_receipt_matches_after_rename_and_detects_tampering() {
+        let temp = tempfile::tempdir().unwrap();
+        let root = temp.path().to_path_buf();
+        let source = root.join("src");
+        let target = root.join("dst");
+        fs::create_dir_all(&source).unwrap();
+        fs::create_dir_all(&target).unwrap();
+
+        let mut png_bytes = b"\x89PNG\r\n\x1a\n".to_vec();
+        png_bytes.extend_from_slice(&[0x42; 8192]);
+        let hash = hex::encode(Sha256::digest(&png_bytes));
+        let relative = object_relative(&hash).unwrap();
+        let source_file = source.join(&relative);
+        fs::create_dir_all(source_file.parent().unwrap()).unwrap();
+        fs::write(&source_file, &png_bytes).unwrap();
+
+        let files = Files {
+            root: root.clone(),
+            workspace_id: "ws-test".into(),
+            cancel: Arc::new(AtomicBool::new(false)),
+            job: None,
+        };
+        let expected = json!({
+            "bytes": png_bytes.len() as u64,
+            "sha256": hash,
+            "mime": "image/png"
+        });
+        let entry = json!({
+            "hash": hash,
+            "bytes": png_bytes.len() as u64,
+            "mime": "image/png"
+        });
+
+        // Fresh copy returns a receipt whose FileId + Version match after rename.
+        let receipt = copy(&files, &source, &target, &relative, &expected)
+            .unwrap()
+            .expect("fresh copy must return CopyReceipt");
+        assert_eq!(receipt.bytes, png_bytes.len() as u64);
+        assert_eq!(receipt.sha256, hash);
+        assert_eq!(receipt.mime.as_deref(), Some("image/png"));
+        assert!(
+            verify_receipt_media(&files, &target, &entry, &receipt).unwrap(),
+            "fresh CopyReceipt must hit fast-path verification"
+        );
+
+        // Re-running copy on an existing completed target reuses it and returns None.
+        assert!(
+            copy(&files, &source, &target, &relative, &expected)
+                .unwrap()
+                .is_none()
+        );
+
+        // Wrong expected MIME is rejected during streaming copy.
+        let bad_target = root.join("dst-bad-mime");
+        fs::create_dir_all(&bad_target).unwrap();
+        let bad_expected = json!({
+            "bytes": png_bytes.len() as u64,
+            "sha256": hash,
+            "mime": "image/jpeg"
+        });
+        assert!(copy(&files, &source, &bad_target, &relative, &bad_expected).is_err());
+
+        // Tampering with the copied file invalidates the receipt so full SHA-256 catches it.
+        let copied_path = target.join(&relative);
+        let mut tampered = png_bytes.clone();
+        tampered[100] ^= 0xff;
+        fs::write(&copied_path, &tampered).unwrap();
+        assert!(
+            !verify_receipt_media(&files, &target, &entry, &receipt).unwrap(),
+            "tampered file must miss receipt fast-path"
+        );
+        assert!(verify_snapshot_media(&files, &target, &entry).is_err());
+    }
 }

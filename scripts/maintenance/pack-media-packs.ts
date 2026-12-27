@@ -4,8 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { once } from 'node:events';
-import { crc32 as nativeCrc32 } from 'node:zlib';
+import { StreamingZip64Writer } from '../lib/streaming-zip64.ts';
 
 const RELEASE_REPOSITORY = 'starplatium1129-stack/huiyu';
 const DEFAULT_ASSETS_TAG = 'huiyu-assets';
@@ -65,170 +64,46 @@ interface PackRecord {
 
 const IN_MEMORY_READ_LIMIT = 16 * 1024 * 1024;
 
-function writeU64LE(buf: Buffer, offset: number, value: bigint) {
-  buf.writeBigUInt64LE(value, offset);
-}
-
-async function writeChunk(stream: fs.WriteStream, chunk: Buffer) {
-  if (!stream.write(chunk)) await once(stream, 'drain');
-}
-
 /** Stream-writes a standard ZIP (ZIP64-capable) using STORE (method 0) for already-compressed images. */
 async function writeStoreZip(entries: PackEntry[], destination: string): Promise<{ bytes: number; sha256: string }> {
   const temp = `${destination}.tmp-${process.pid}`;
-  const out = fs.createWriteStream(temp);
-  const archiveHash = createHash('sha256');
-  let offset = 0n;
-  const write = async (buf: Buffer) => {
-    archiveHash.update(buf);
-    offset += BigInt(buf.length);
-    await writeChunk(out, buf);
-  };
-  const centralRecords: Array<{
-    nameBuf: Buffer;
-    crc: number;
-    size: bigint;
-    localOffset: bigint;
-  }> = [];
+  fs.rmSync(temp, { force: true });
+  const zip = new StreamingZip64Writer(temp, { flags: 'wx' });
 
   try {
     for (const entry of entries) {
-      const nameBuf = Buffer.from(entry.archivePath, 'utf8');
       const stat = fs.lstatSync(entry.source);
       if (!stat.isFile() || stat.isSymbolicLink()) throw new Error(`拒绝打包非常规文件: ${entry.source}`);
       const size = BigInt(stat.size);
-      // Single-pass read for <=16 MiB images using hardware-accelerated zlib.crc32; stream large files.
-      let singlePassPayload: Buffer | null = null;
-      let crc = 0;
       if (stat.size <= IN_MEMORY_READ_LIMIT) {
         const buf = await fs.promises.readFile(entry.source);
         if (BigInt(buf.length) !== size) throw new Error(`文件打包期间发生变化: ${entry.source}`);
-        crc = nativeCrc32(buf) >>> 0;
-        singlePassPayload = buf;
+        await zip.addBuffer(entry.archivePath, buf, { compression: 'store' });
       } else {
-        let checkedBytes = 0n;
-        for await (const chunk of fs.createReadStream(entry.source, { highWaterMark: 1024 * 1024 })) {
-          const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
-          crc = nativeCrc32(buf, crc) >>> 0;
-          checkedBytes += BigInt(buf.length);
-        }
-        if (checkedBytes !== size) throw new Error(`文件打包期间发生变化: ${entry.source}`);
-      }
-
-      const localOffset = offset;
-      const needsZip64Local = size >= 0xffffffffn;
-      const extra = needsZip64Local ? Buffer.alloc(20) : Buffer.alloc(0);
-      if (needsZip64Local) {
-        extra.writeUInt16LE(0x0001, 0);
-        extra.writeUInt16LE(16, 2);
-        writeU64LE(extra, 4, size);
-        writeU64LE(extra, 12, size);
-      }
-      const localHeader = Buffer.alloc(30);
-      localHeader.writeUInt32LE(0x04034b50, 0);
-      localHeader.writeUInt16LE(needsZip64Local ? 45 : 20, 4);
-      localHeader.writeUInt16LE(0x0800, 6); // UTF-8 filename flag
-      localHeader.writeUInt16LE(0, 8); // STORE
-      localHeader.writeUInt16LE(0, 10);
-      localHeader.writeUInt16LE(0x5421, 12); // Fixed DOS date for deterministic archives
-      localHeader.writeUInt32LE(crc, 14);
-      localHeader.writeUInt32LE(needsZip64Local ? 0xffffffff : Number(size), 18);
-      localHeader.writeUInt32LE(needsZip64Local ? 0xffffffff : Number(size), 22);
-      localHeader.writeUInt16LE(nameBuf.length, 26);
-      localHeader.writeUInt16LE(extra.length, 28);
-
-      await write(localHeader);
-      await write(nameBuf);
-      if (extra.length) await write(extra);
-      if (singlePassPayload) {
-        await write(singlePassPayload);
-      } else {
-        for await (const chunk of fs.createReadStream(entry.source, { highWaterMark: 1024 * 1024 })) {
-          await write(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+        const handle = await zip.beginStreamEntry(entry.archivePath, {
+          compression: 'store',
+          expectedUncompressedSize: size,
+        });
+        let writtenBytes = 0n;
+        try {
+          for await (const chunk of fs.createReadStream(entry.source, { highWaterMark: 1024 * 1024 })) {
+            const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+            writtenBytes += BigInt(buf.length);
+            await handle.write(buf);
+          }
+          if (writtenBytes !== size) throw new Error(`文件打包期间发生变化: ${entry.source}`);
+          await handle.end();
+        } catch (err) {
+          handle.abort();
+          throw err;
         }
       }
-      centralRecords.push({ nameBuf, crc, size, localOffset });
     }
-
-    const centralStart = offset;
-    for (const rec of centralRecords) {
-      const needsSize64 = rec.size >= 0xffffffffn;
-      const needsOffset64 = rec.localOffset >= 0xffffffffn;
-      const extraFields: bigint[] = [];
-      if (needsSize64) { extraFields.push(rec.size, rec.size); }
-      if (needsOffset64) { extraFields.push(rec.localOffset); }
-      const extra = extraFields.length ? Buffer.alloc(4 + extraFields.length * 8) : Buffer.alloc(0);
-      if (extra.length) {
-        extra.writeUInt16LE(0x0001, 0);
-        extra.writeUInt16LE(extraFields.length * 8, 2);
-        extraFields.forEach((value, idx) => writeU64LE(extra, 4 + idx * 8, value));
-      }
-      const header = Buffer.alloc(46);
-      header.writeUInt32LE(0x02014b50, 0);
-      header.writeUInt16LE(extra.length ? 45 : 20, 4);
-      header.writeUInt16LE(extra.length ? 45 : 20, 6);
-      header.writeUInt16LE(0x0800, 8);
-      header.writeUInt16LE(0, 10);
-      header.writeUInt16LE(0, 12);
-      header.writeUInt16LE(0x5421, 14);
-      header.writeUInt32LE(rec.crc, 16);
-      header.writeUInt32LE(needsSize64 ? 0xffffffff : Number(rec.size), 20);
-      header.writeUInt32LE(needsSize64 ? 0xffffffff : Number(rec.size), 24);
-      header.writeUInt16LE(rec.nameBuf.length, 28);
-      header.writeUInt16LE(extra.length, 30);
-      header.writeUInt16LE(0, 32);
-      header.writeUInt16LE(0, 34);
-      header.writeUInt16LE(0, 36);
-      header.writeUInt32LE(0, 38);
-      header.writeUInt32LE(needsOffset64 ? 0xffffffff : Number(rec.localOffset), 42);
-      await write(header);
-      await write(rec.nameBuf);
-      if (extra.length) await write(extra);
-    }
-
-    const centralSize = offset - centralStart;
-    const count = BigInt(centralRecords.length);
-    const needsZip64Eocd = count >= 0xffffn || centralSize >= 0xffffffffn || centralStart >= 0xffffffffn;
-    if (needsZip64Eocd) {
-      const zip64EocdOffset = offset;
-      const z64 = Buffer.alloc(56);
-      z64.writeUInt32LE(0x06064b50, 0);
-      writeU64LE(z64, 4, 44n);
-      z64.writeUInt16LE(45, 12);
-      z64.writeUInt16LE(45, 14);
-      z64.writeUInt32LE(0, 16);
-      z64.writeUInt32LE(0, 20);
-      writeU64LE(z64, 24, count);
-      writeU64LE(z64, 32, count);
-      writeU64LE(z64, 40, centralSize);
-      writeU64LE(z64, 48, centralStart);
-      await write(z64);
-
-      const locator = Buffer.alloc(20);
-      locator.writeUInt32LE(0x07064b50, 0);
-      locator.writeUInt32LE(0, 4);
-      writeU64LE(locator, 8, zip64EocdOffset);
-      locator.writeUInt32LE(1, 16);
-      await write(locator);
-    }
-
-    const eocd = Buffer.alloc(22);
-    eocd.writeUInt32LE(0x06054b50, 0);
-    eocd.writeUInt16LE(0, 4);
-    eocd.writeUInt16LE(0, 6);
-    eocd.writeUInt16LE(count >= 0xffffn ? 0xffff : Number(count), 8);
-    eocd.writeUInt16LE(count >= 0xffffn ? 0xffff : Number(count), 10);
-    eocd.writeUInt32LE(centralSize >= 0xffffffffn ? 0xffffffff : Number(centralSize), 12);
-    eocd.writeUInt32LE(centralStart >= 0xffffffffn ? 0xffffffff : Number(centralStart), 16);
-    eocd.writeUInt16LE(0, 20);
-    await write(eocd);
-
-    out.end();
-    await once(out, 'finish');
+    const result = await zip.finalize();
     fs.renameSync(temp, destination);
-    return { bytes: Number(offset), sha256: archiveHash.digest('hex') };
+    return { bytes: result.bytes, sha256: result.sha256 };
   } catch (error) {
-    out.destroy();
+    zip.abort();
     fs.rmSync(temp, { force: true });
     throw error;
   }

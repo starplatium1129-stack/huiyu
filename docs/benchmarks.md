@@ -144,26 +144,34 @@
 
 ---
 
-## 7. 待办性能大项（未实施 · 基线 `045f07d45`）
+## 7. 2026-12-27 剩余 15 项全栈性能优化与 `3bdc216ef` 补测
 
-扣除 `3bdc216ef` / `045f07d45` 已落地项，留档 **15 项**高杠杆待办（倍率为源码审计预估，实施后以实测替换）：
+原基线 `045f07d45` 留档的 **15 项高杠杆待办已全部实施**（含前端 #1–#5、桌面 #6–#8、后端 #9–#13、脚本 #14–#15），并补跑 `3bdc216ef` 隔离微基准与修复 `MangaScreen::median_fill_holes` 非右边界瓦片越界 panic。
 
-| # | 领域 | 主题与关键文件 | 瓶颈与改造方向 | 预估 |
-| --- | --- | --- | --- | --- |
-| 1 | 前端 | **目录/L10n 分片 + Worker**（`src/stores/{useBlueprintCatalog,sceneStore}.ts`、`src/i18n/dataDisplay.ts`） | 主线程同步解析 15.6/8.6/2.2 MB JSON；改按角色分片 + Worker + `DATA_VERSION` 缓存 | **50–300×** |
-| 2 | 前端 | **Web 作品库分条 IDB**（`src/platform/web/artworkStorage.ts`） | 单键 `aics_history` 4–8 MB 整数组读写；改 `id` 主键分条库 + 二级索引 | **50–200×** |
-| 3 | 前端 | **粒子 GPU 物理驻留**（`src/utils/{particleSimulation,particleField}.ts`） | 每帧主线程扫 8k–48k 对象传 ~960 KB；硬件 GPU 升级 Transform Feedback / Compute | **3–10×** |
-| 4 | 前端 | **聊天分存 + 图库导出 Worker**（`src/composables/chat/{useChatStorage,chatHistorySync}.ts`、`src/composables/gallery/galleryMutations.ts`、`src/utils/pngMetadata.ts`） | 全角色整存+深 `reactive`、串行导出+整图拷 PNG；改分角色分存+`markRaw`、并发+`Blob.slice`+Worker CRC32 | 聊 **15–50×** / 导 **8–25×** |
-| 5 | 前端 | **Prompt 监听 + BananaRig Worker**（`src/composables/prompt/{usePromptLifecycle,usePromptDraft}.ts`、`src/anime25d/bananaRigImport.ts`） | 双重 `{deep:true}` 击键全扫、主线程解码；改 `draftRevision` 计数 + Worker 化 | 去掉帧/阻塞 |
-| 6 | 桌面 | **Live2D GPU 降采样 + BC7**（`desktop-tauri/src-tauri/src/live2d_renderer/texture_cache.rs`、`native-live2d/src/renderer_texture_upload.rs`） | 裸 RGBA 占 256–896 MiB 无 Mipmap；改 wgpu 降采样 + BC7 + 硬件 Mipmap | 存/显存 **−4×** |
-| 7 | 桌面 | **QQ 网关去 Node 原生化**（`huiyu-channels/src/qq/gateway.rs`、`scripts/maintenance/qq-sdk-worker.mts`） | 每机器人起 `node.exe`（60 MiB/600 ms）绑 34.7 MB 包；用 `tokio-tungstenite` 重写 | 连 **20–40×** / **−34.7 MB** |
-| 8 | 桌面 | **SHM IPC 批量与长连接**（`desktop-tauri/src-tauri/src/{webview_shm,gateway}.rs`） | 每次 2 条 `Connection: close` 短 TCP；响应头 HMAC 免 `health` + 复用 + 批量取 N 片 | **5–15×** |
-| 9 | 后端 | **`sd.cpp` 视频直通 + `tail()` 旁路**（`huiyu-inference/.../sd_cpp/{server,media}.rs`、`huiyu-media/src/transcode.rs`） | 30–120 MiB AVI 编 Base64 落盘、`tail()` 重解 GOP；改二进制流喂 `ffmpeg pipe:0` + 旁路尾帧 | **10–30×** / `tail` **30–60×** |
-| 10 | 后端 | **离线安装合并多遍哈希**（`huiyu-resources/src/resources/{lifecycle,offline/install}.rs`） | 外层重复 4–5 遍全树 `manifest/state::verify`；改 Rayon 拷贝 + 单次并行校验 + `(FileId,Version)` 传递 | **5–15×** |
-| 11 | 后端 | **并行 ZIP64 + 7z 异步写盘池**（`huiyu-runtime-distribution/src/voice_pack.rs`、`huiyu-core/src/extract_7z.rs`） | 语音包逐文件 `sync_all`、7z 解码写盘串行互等；改 Rayon 并发直写 + 有界写盘池 | ZIP **6–20×** / 7z **4–10×** |
-| 12 | 后端 | **导出/备份并行 & Ada 复用 DLL**（`huiyu-storage/src/storage/{artwork_export,backup/portable,backup/copy_job}.rs`、`sd_cpp/ada.rs`） | 逐文件 `sync_all` + 写后二次哈希、Ada 拷 650 MB DLL 改名穿透缓存；改并发流式校验 + 复用 DLL | 导 **10–30×** / Ada **20–60×** |
-| 13 | 后端 | **PNG→WebP `operations` 索引**（`huiyu-storage/src/storage/disk_diagnostics/convert.rs`） | 每候选 `instr()` 全表扫 `operations`；建 `operation_media_refs` 索引或改单次批量扫 | **10–30×** |
-| 14 | 脚本 | **离线发版单遍流式 ZIP64**（`scripts/maintenance/{stage-offline-release.ts,archive-offline-release.ps1}`） | 5 遍读写 + .NET Deflate 强压媒体（2–4 min）；改单遍流式 ZIP64（媒体 STORE）兼算 CRC32/SHA-256 | **20–40×** |
-| 15 | 脚本 | **暂存目录与审计增量缓存**（`scripts/lib/catalog-snapshot.ts`、`scripts/maintenance/{desktop-stage-resources,audit-dead-code,i18n-audit}.*`） | 每次双读 7,048 JSON + 全量解析 1,344 TS AST；目录未变复用 `seed.sqlite` + stat 缓存 | 打包 **100×+** / check **−3 s** |
+### 7.1 本批隔离实测（2026-12-27，同机 Release / 真实构建产物 / 中位数）
 
-- **补测待办**：为 `3bdc216ef` 已落地的 Rust 路径（流式下载哈希、Live2D 缩放/缓存、`MangaScreen`、纯 Rust MP4 探针、3 阶段重复扫描）补跑同机 Release 隔离微基准并回填第 6 节。
+| 编号与环节 | 规格与口径 | 基线 / 对比 | 优化后 | 倍率 / 降幅 |
+| --- | --- | ---: | ---: | ---: |
+| **#5** BananaRig Worker 拆包 | `dist/_app` 构建产物 | Worker `77.0 KiB` | 主线程入口 `1.62 KiB` | 主线程剥离 `@ikijs` 编码 |
+| **#6** Live2D GPU 降采样 + BC7 + Mipmap | DX12 RTX 4070 Ti SUPER，`2048×2048` 12 级 Mip | 裸 RGBA8 `16.00 MiB`（12 级 `21.33 MiB`） | BC7 12 级 `5.33 MiB`；GPU 编码 `3.406 ms`（含回读 `4.512 ms`）；缓存命中上传 `0.611 ms` | 体积/显存 **−3.00× / −4.00×** |
+| **#9** `AviLastFrameScanner` / `tail()` 旁路 | 64.03 MiB MJPEG AVI 扫描 / `1280×720` PNG 旁路命中 | — | `2.509 ms`（`24.92 GiB/s`）/ `1.264 ms` | 跳过 AVI 落盘与 FFmpeg 尾帧重解 |
+| **#10** 离线安装 `manifest::verify` | 128×512 KiB（64 MiB，热页缓存，5 轮中位数） | Rayon SHA-256 `18.976 ms` | 收据快路径 `15.158 ms` | **1.25×**（零载荷 I/O） |
+| **#11** 并行 ZIP64 / 7z 写盘池 | 64×512 KiB（32 MiB）实盘解压 / 400 文件（16 MiB）7z | 串行+`sync_all` `158.155 ms` | Rayon `stream_entry_at` `19.869 ms`（1,610.5 MiB/s）；7z `279.526 ms` | ZIP64 **7.96×** |
+| **#13** PNG→WebP `operations` 批量扫描 | SQLite WAL 4,000 行（~2 KB/行），32 候选 | 32× `instr()` `433.366 ms` | 1× `AhoCorasick` `9.423 ms` | **45.99×** |
+| **#14** 离线发版单遍流式 ZIP64 | 67.53 MiB（16×4 MiB 随机 PNG + 3.53 MiB JSON） | .NET Optimal + 后置 SHA-256 `3,164.2 ms`（67.36 MB） | 单遍 STORE+DEFLATE 兼算 SHA-256 `203.4 ms`（67.34 MB） | **15.56×** |
+| **#15** 审计与目录种子增量缓存 | 真实仓库 3 轮中位数（输出逐字节一致） | `audit:dead-code` `1,582.1 ms` / `i18n --all` `1,444.4 ms` / `seed.sqlite` 冷 `306.7 ms` | `479.7 ms` / `144.6 ms` / `213.3 ms` | **3.30× / 9.99× / 1.44×** |
+| **补测** 纯 Rust `mp4_probe::probe` vs `ffprobe` | `3bdc216ef`：720p24（678 KB）/ 1080p60（54 MB 回退判定） | `132.063 ms` / `144.275 ms` | `0.0178 ms` / `0.0225 ms` | **7,419× / 6,415×** |
+| **补测** `MangaScreen` 分阶段耗时 | `3bdc216ef`：`1536×2048` RGB（3 轮中位数） | — | `bilateral` `29.274` / `value_map` `75.394` / `median` `1.498` / `components_runs` `3.020` / `ink_layer` `16.905` / `print_screen` `5.257 ms` | 同步修复 `median_fill_holes` 越界 panic |
+| **补测** 3 阶段重复扫描 `duplicate_groups` | `3bdc216ef`：200 文件（含 130 处同尺寸过滤 + 10 组重复） | — | 冷态 `60.481 ms` / 热态 LRU `56.088 ms` | 跳过 130 处非重复全量哈希 |
+
+### 7.2 已落地待真机端到端补测项
+
+以下已实施并通过单元/契约/构建校验，后续按需补测端到端真机曲线：
+- **#1** 目录/L10n Worker（`catalogParse.worker.ts`，129.9 KiB）+ `DATA_VERSION` IDB/HTTP 缓存；
+- **#2** Web 作品库分条 IDB（`aics_kv_store` v2 `artworks` 表 + 5 二级索引 + 原子无损迁移）；
+- **#3** 粒子 WebGL2 Transform Feedback GPU 物理驻留（含软件 WebGL2 拒绝与 CPU 回退）；
+- **#4** 聊天分角色存储（`aics_chat_char_v1:*` 无损迁移）+ 安全 `markRaw` + 图库导出 `Blob.slice` & `galleryExport.worker.ts`（3.00 KiB）；
+- **#5** Prompt `draftRevision` 去 `{ deep: true }` 监听；
+- **#7** QQ 网关 `tokio-tungstenite` 原生化（移除 `qq-sdk-worker` 与 `@tencent-connect/qqbot-nodejs`，6 项回环 WS 测试通过）；
+- **#8** SHM IPC 响应头 HMAC 互认证 + HTTP/1.1 Keep-Alive + 批量切片打包与微任务合并；
+- **#12** 作品导出并发流水线 + 备份并行/单遍流式校验收据 + Ada 就地复用 DLL（零硬链，避免破坏 `FileLease`）。

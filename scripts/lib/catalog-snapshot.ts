@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { isDeepStrictEqual } from 'node:util';
 import { gunzipSync } from 'node:zlib';
@@ -8,6 +8,8 @@ import { resolveSafe } from './delivery-paths.ts';
 
 export const CATALOG_PACK = 'data/catalog/seed.sqlite';
 export const LEGACY_CATALOG_MANIFEST = 'data/catalog/manifest.json';
+export const DEFAULT_CATALOG_SEED_CACHE_DIR = 'runtime/desktop-build-cache/catalog-seed';
+const CATALOG_SEED_CACHE_VERSION = 1;
 const require = createRequire(import.meta.url);
 const openSqlite = () => (require('node:sqlite') as typeof import('node:sqlite')).DatabaseSync;
 const APPLICATION_ID = 0x48594353; // HYCS
@@ -97,27 +99,136 @@ function validRecord(record: RecordRow): boolean {
     && Number.isSafeInteger(record.revision) && record.revision > 0 && Number.isSafeInteger(record.sortOrder);
 }
 
+interface CapturedDirectorySnapshot {
+  directory: string;
+  manifestBytes: Buffer;
+  filesDigest: string;
+  catalogSha256: string;
+  raw: Map<string, Buffer>;
+  retired: RecordRow[];
+  recordsLength: number;
+  validFilenames: boolean;
+}
+
+export interface CatalogPackWriteResult {
+  cacheHit: boolean;
+  filesDigest: string;
+  catalogSha256: string;
+  seedSha256: string;
+}
+
+const capturedSnapshots = new WeakMap<RecordRow[], CapturedDirectorySnapshot>();
+
+function statTupleLine(rel: string, stat: fs.BigIntStats): string {
+  return `${rel}\0${stat.dev}:${stat.ino}:${stat.size}:${stat.mtimeNs}:${stat.ctimeNs}\n`;
+}
+
+function sha256Buffer(bytes: Buffer): string {
+  return createHash('sha256').update(bytes).digest('hex');
+}
+
+function validateCatalogRelativeFile(file: unknown, directory: string): string {
+  if (typeof file !== 'string' || !file.endsWith('.json') || file.includes('\\') || file.includes(':') || file.split('/').some(p => !p || p.startsWith('.'))) {
+    throw Error('Catalog snapshot path is invalid');
+  }
+  const resolved = path.resolve(directory, file);
+  if (!resolved.startsWith(path.resolve(directory) + path.sep)) throw Error('Catalog snapshot path escapes its directory');
+  return resolved;
+}
+
+function fingerprintCatalogDirectory(root: string) {
+  const manifestPath = resolveSafe(root, LEGACY_CATALOG_MANIFEST);
+  const manifestStat = fs.lstatSync(manifestPath, { bigint: true });
+  if (!manifestStat.isFile() || manifestStat.isSymbolicLink() || manifestStat.size > BigInt(MAX_MANIFEST_BYTES)) {
+    throw Error('Catalog seed manifest is too large');
+  }
+  const manifestBytes = fs.readFileSync(manifestPath);
+  if (manifestBytes.length > MAX_MANIFEST_BYTES) throw Error('Catalog seed manifest is too large');
+  const manifest = JSON.parse(manifestBytes.toString('utf8'));
+  if (manifest.version !== 1 || !Array.isArray(manifest.files) || manifest.files.length > MAX_RECORDS) {
+    throw Error('Catalog snapshot manifest is invalid');
+  }
+  const catalogDir = path.dirname(manifestPath);
+  const checkedParents = new Set<string>();
+  const filesHash = createHash('sha256');
+  filesHash.update(statTupleLine('manifest.json', manifestStat));
+  for (const file of manifest.files as unknown[]) {
+    const resolved = validateCatalogRelativeFile(file, catalogDir);
+    const relFile = file as string;
+    const parent = path.posix.dirname(relFile);
+    if (parent !== '.' && !checkedParents.has(parent)) {
+      resolveSafe(root, `data/catalog/${parent}`);
+      checkedParents.add(parent);
+    }
+    const stat = fs.lstatSync(resolved, { bigint: true });
+    if (stat.isSymbolicLink() || !stat.isFile()) throw Error(`不允许 symlink/junction 或非常规文件: data/catalog/${relFile}`);
+    filesHash.update(statTupleLine(relFile, stat));
+  }
+  return {
+    catalogDir: path.resolve(catalogDir),
+    manifestBytes,
+    manifest,
+    filesDigest: filesHash.digest('hex'),
+  };
+}
+
 function readDirectory(directory: string, packed?: { manifest: Buffer; raw: Map<string, Buffer> }) {
   const manifestFile = path.join(directory, 'manifest.json');
-  if (!fs.existsSync(manifestFile)) return null;
-  const manifest = JSON.parse(packed ? packed.manifest.toString('utf8') : fs.readFileSync(manifestFile, 'utf8'));
+  const manifestStat = fs.lstatSync(manifestFile, { bigint: true, throwIfNoEntry: false });
+  if (!manifestStat) return null;
+  if (manifestStat.isSymbolicLink() || !manifestStat.isFile()) throw Error('Catalog snapshot manifest is invalid');
+  const manifestBytes = packed ? packed.manifest : fs.readFileSync(manifestFile);
+  const manifest = JSON.parse(manifestBytes.toString('utf8'));
   if (manifest.version !== 1 || !Array.isArray(manifest.files) || manifest.files.length > MAX_RECORDS) throw Error('Catalog snapshot manifest is invalid');
   const seen = new Set<string>();
+  const capturedRaw = packed ? packed.raw : new Map<string, Buffer>();
+  const filesHash = createHash('sha256');
+  const contentHash = createHash('sha256');
+  filesHash.update(statTupleLine('manifest.json', manifestStat));
+  contentHash.update(`manifest.json\0${manifestBytes.length}\0`);
+  contentHash.update(manifestBytes);
+  const checkedParents = new Set<string>();
+  let validFilenames = true;
   const records: RecordRow[] = manifest.files.map((file: unknown) => {
-    if (typeof file !== 'string' || !file.endsWith('.json') || file.includes('\\') || file.includes(':') || file.split('/').some(p => !p || p.startsWith('.'))) throw Error('Catalog snapshot path is invalid');
-    const resolved = path.resolve(directory, file);
-    if (!resolved.startsWith(path.resolve(directory) + path.sep)) throw Error('Catalog snapshot path escapes its directory');
-    const raw = fs.readFileSync(packed ? resolveSafe(directory, file) : resolved);
+    const resolved = validateCatalogRelativeFile(file, directory);
+    const relFile = file as string;
+    if (packed) {
+      const parent = path.posix.dirname(relFile);
+      if (parent !== '.' && !checkedParents.has(parent)) {
+        resolveSafe(directory, parent);
+        checkedParents.add(parent);
+      }
+    }
+    const stat = fs.lstatSync(resolved, { bigint: true });
+    if (stat.isSymbolicLink() || !stat.isFile()) throw Error('Catalog snapshot path is invalid');
+    filesHash.update(statTupleLine(relFile, stat));
+    const raw = fs.readFileSync(resolved);
+    contentHash.update(`${relFile}\0${raw.length}\0`);
+    contentHash.update(raw);
     const record: RecordRow = JSON.parse(raw.toString('utf8'));
     if (!validRecord(record) || seen.has(record.kind + ':' + record.id)) throw Error('Catalog record key/revision is invalid');
     seen.add(record.kind + ':' + record.id);
-    if (packed) {
-      if (file !== snapshotName(record.kind, record.id)) throw Error('Catalog seed filename does not match record key');
-      packed.raw.set(record.kind + ':' + record.id, raw);
+    const filenameMatches = relFile === snapshotName(record.kind, record.id);
+    if (!filenameMatches) {
+      validFilenames = false;
+      if (packed) throw Error('Catalog seed filename does not match record key');
     }
+    capturedRaw.set(record.kind + ':' + record.id, raw);
     return record;
   }).sort((a: RecordRow, b: RecordRow) => a.sortOrder - b.sortOrder || a.id.localeCompare(b.id));
-  return { records, retired: (manifest.retired ?? []) as RecordRow[] };
+  const retired = (manifest.retired ?? []) as RecordRow[];
+  const snapshot: CapturedDirectorySnapshot = {
+    directory: path.resolve(directory),
+    manifestBytes,
+    filesDigest: filesHash.digest('hex'),
+    catalogSha256: contentHash.digest('hex'),
+    raw: capturedRaw,
+    retired,
+    recordsLength: records.length,
+    validFilenames,
+  };
+  capturedSnapshots.set(records, snapshot);
+  return { records, retired, filesDigest: snapshot.filesDigest, catalogSha256: snapshot.catalogSha256 };
 }
 
 export function readSnapshot(root: string): { records: RecordRow[]; retired: RecordRow[] } | null {
@@ -167,22 +278,59 @@ export function readSnapshot(root: string): { records: RecordRow[]; retired: Rec
   } finally { db.close(); }
 }
 
-// Use the original record/manifest bytes so string formatting or JSON number
-// representations cannot drift across a packaging round trip.
-export function writeCatalogPack(root: string, destination: string, expected: RecordRow[]) {
-  const raw = new Map<string, Buffer>();
-  const manifest = fs.readFileSync(resolveSafe(root, LEGACY_CATALOG_MANIFEST));
-  if (manifest.length > MAX_MANIFEST_BYTES) throw Error('Catalog seed manifest is too large');
-  const source = readDirectory(path.join(root, 'data/catalog'), { raw, manifest });
-  // The common case is two independently parsed, identical JSON trees. Compare
-  // those directly instead of allocating two full, recursively sorted strings.
-  // Fall back per row for JSON-equivalent representations (e.g. -0 and 0).
-  if (!source?.records.length || !Array.isArray(source.retired) || source.records.length + source.retired.length > MAX_RECORDS) throw Error('Catalog snapshot changed while staging');
-  const matches = process.env.AICS_DESKTOP_CATALOG_FAST_COMPARE === '0'
-    ? canonical(source.records) === canonical(expected)
-    : source.records.length === expected.length && source.records.every((row, index) =>
-      isDeepStrictEqual(row, expected[index]) || canonical(row) === canonical(expected[index]));
-  if (!matches) throw Error('Catalog snapshot changed while staging');
+function tryReadCachedSeed(cacheDir: string, filesDigest: string, catalogSha256: string): { seedBytes: Buffer; seedSha256: string } | null {
+  try {
+    const metaPath = path.join(cacheDir, 'meta.json');
+    const seedPath = path.join(cacheDir, 'seed.sqlite');
+    const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8')) as {
+      version?: number;
+      filesDigest?: string;
+      catalogSha256?: string;
+      seedSha256?: string;
+    };
+    if (
+      meta?.version !== CATALOG_SEED_CACHE_VERSION
+      || meta.filesDigest !== filesDigest
+      || meta.catalogSha256 !== catalogSha256
+      || typeof meta.seedSha256 !== 'string'
+      || !/^[a-f0-9]{64}$/.test(meta.seedSha256)
+    ) {
+      return null;
+    }
+    const stat = fs.lstatSync(seedPath, { throwIfNoEntry: false });
+    if (!stat || stat.isSymbolicLink() || !stat.isFile() || stat.size > MAX_PACK_BYTES) return null;
+    const seedBytes = fs.readFileSync(seedPath);
+    if (seedBytes.length > MAX_PACK_BYTES || sha256Buffer(seedBytes) !== meta.seedSha256) return null;
+    return { seedBytes, seedSha256: meta.seedSha256 };
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedSeed(cacheDir: string, meta: { filesDigest: string; catalogSha256: string; seedSha256: string }, seedBytes: Buffer): void {
+  const token = `${process.pid}-${randomUUID()}`;
+  const seedPath = path.join(cacheDir, 'seed.sqlite');
+  const metaPath = path.join(cacheDir, 'meta.json');
+  const seedTmp = `${seedPath}.tmp-${token}`;
+  const metaTmp = `${metaPath}.tmp-${token}`;
+  try {
+    fs.mkdirSync(cacheDir, { recursive: true });
+    fs.writeFileSync(seedTmp, seedBytes);
+    fs.renameSync(seedTmp, seedPath);
+    fs.writeFileSync(metaTmp, JSON.stringify({
+      version: CATALOG_SEED_CACHE_VERSION,
+      filesDigest: meta.filesDigest,
+      catalogSha256: meta.catalogSha256,
+      seedSha256: meta.seedSha256,
+    }, null, 2) + '\n', 'utf8');
+    fs.renameSync(metaTmp, metaPath);
+  } catch {
+    try { fs.rmSync(seedTmp, { force: true }); } catch { /* ignore */ }
+    try { fs.rmSync(metaTmp, { force: true }); } catch { /* ignore */ }
+  }
+}
+
+function writeCatalogSqlite(destination: string, manifestBytes: Buffer, records: RecordRow[], raw: Map<string, Buffer>): void {
   let total = 0;
   for (const value of raw.values()) {
     total += value.length;
@@ -199,12 +347,101 @@ export function writeCatalogPack(root: string, destination: string, expected: Re
       CREATE TABLE seed_metadata(id INTEGER PRIMARY KEY CHECK(id=1), manifest BLOB NOT NULL) STRICT;
       CREATE TABLE seed_records(kind TEXT NOT NULL, id TEXT NOT NULL, record BLOB NOT NULL, PRIMARY KEY(kind,id)) STRICT;
       BEGIN;`);
-    db.prepare('INSERT INTO seed_metadata VALUES(1, ?)').run(manifest);
+    db.prepare('INSERT INTO seed_metadata VALUES(1, ?)').run(manifestBytes);
     const insert = db.prepare('INSERT INTO seed_records VALUES(?, ?, ?)');
-    for (const record of source.records) insert.run(record.kind, record.id, raw.get(record.kind + ':' + record.id)!);
+    for (const record of records) insert.run(record.kind, record.id, raw.get(record.kind + ':' + record.id)!);
     db.exec('COMMIT');
   } finally { db.close(); }
   if (fs.statSync(destination).size > MAX_PACK_BYTES) throw Error('Catalog seed pack exceeds the file size limit');
+}
+
+function writeCatalogPackInternal(root: string, destination: string, expected: RecordRow[], cacheDir?: string): CatalogPackWriteResult {
+  const live = fingerprintCatalogDirectory(root);
+  const captured = capturedSnapshots.get(expected);
+  const canReuseCaptured = Boolean(
+    captured
+    && captured.directory === live.catalogDir
+    && captured.filesDigest === live.filesDigest
+    && captured.recordsLength === expected.length
+    && process.env.AICS_DESKTOP_CATALOG_FAST_COMPARE !== '0',
+  );
+
+  if (canReuseCaptured && captured) {
+    if (!captured.validFilenames) throw Error('Catalog seed filename does not match record key');
+    if (!expected.length || !Array.isArray(captured.retired) || expected.length + captured.retired.length > MAX_RECORDS) {
+      throw Error('Catalog snapshot changed while staging');
+    }
+    if (cacheDir) {
+      const cached = tryReadCachedSeed(cacheDir, live.filesDigest, captured.catalogSha256);
+      if (cached) {
+        fs.mkdirSync(path.dirname(destination), { recursive: true });
+        fs.writeFileSync(destination, cached.seedBytes, { flag: 'wx' });
+        return {
+          cacheHit: true,
+          filesDigest: live.filesDigest,
+          catalogSha256: captured.catalogSha256,
+          seedSha256: cached.seedSha256,
+        };
+      }
+    }
+    writeCatalogSqlite(destination, captured.manifestBytes, expected, captured.raw);
+    const seedBytes = fs.readFileSync(destination);
+    const seedSha256 = sha256Buffer(seedBytes);
+    if (cacheDir) saveCachedSeed(cacheDir, { filesDigest: live.filesDigest, catalogSha256: captured.catalogSha256, seedSha256 }, seedBytes);
+    return { cacheHit: false, filesDigest: live.filesDigest, catalogSha256: captured.catalogSha256, seedSha256 };
+  }
+
+  // Fallback: full disk read + deep comparison against `expected`.
+  const raw = new Map<string, Buffer>();
+  const source = readDirectory(live.catalogDir, { raw, manifest: live.manifestBytes });
+  if (!source?.records.length || !Array.isArray(source.retired) || source.records.length + source.retired.length > MAX_RECORDS) {
+    throw Error('Catalog snapshot changed while staging');
+  }
+  const matches = process.env.AICS_DESKTOP_CATALOG_FAST_COMPARE === '0'
+    ? canonical(source.records) === canonical(expected)
+    : source.records.length === expected.length && source.records.every((row, index) =>
+      isDeepStrictEqual(row, expected[index]) || canonical(row) === canonical(expected[index]));
+  if (!matches) throw Error('Catalog snapshot changed while staging');
+
+  if (cacheDir) {
+    const cached = tryReadCachedSeed(cacheDir, source.filesDigest, source.catalogSha256);
+    if (cached) {
+      fs.mkdirSync(path.dirname(destination), { recursive: true });
+      fs.writeFileSync(destination, cached.seedBytes, { flag: 'wx' });
+      return {
+        cacheHit: true,
+        filesDigest: source.filesDigest,
+        catalogSha256: source.catalogSha256,
+        seedSha256: cached.seedSha256,
+      };
+    }
+  }
+  writeCatalogSqlite(destination, live.manifestBytes, source.records, raw);
+  const seedBytes = fs.readFileSync(destination);
+  const seedSha256 = sha256Buffer(seedBytes);
+  if (cacheDir) saveCachedSeed(cacheDir, { filesDigest: source.filesDigest, catalogSha256: source.catalogSha256, seedSha256 }, seedBytes);
+  return { cacheHit: false, filesDigest: source.filesDigest, catalogSha256: source.catalogSha256, seedSha256 };
+}
+
+// Use the original record/manifest bytes so string formatting or JSON number
+// representations cannot drift across a packaging round trip.
+export function writeCatalogPack(root: string, destination: string, expected: RecordRow[], cacheDir?: string) {
+  const autoCacheDir = cacheDir
+    ? path.resolve(cacheDir)
+    : process.env.AICS_DESKTOP_CATALOG_CACHE !== '0' && fs.existsSync(path.join(root, 'runtime/desktop-build-cache'))
+      ? path.join(root, DEFAULT_CATALOG_SEED_CACHE_DIR)
+      : undefined;
+  writeCatalogPackInternal(root, destination, expected, autoCacheDir);
+}
+
+/** Stat + content-addressed `seed.sqlite` cache helper for desktop staging. */
+export function writeCachedCatalogPack(
+  root: string,
+  destination: string,
+  expected: RecordRow[],
+  cacheDir: string = path.join(root, DEFAULT_CATALOG_SEED_CACHE_DIR),
+): CatalogPackWriteResult {
+  return writeCatalogPackInternal(root, destination, expected, path.resolve(cacheDir));
 }
 function views(records: RecordRow[]) {
   if (building?.records === records && building.view) return building.view;

@@ -1,7 +1,7 @@
 import * as keys from '../../utils/storageKeys.ts'
 import type { ProfileDomain } from '../../../types/profile'
 
-const artworks = new Set<string>([keys.ARTWORK_HISTORY_KV_KEY, keys.ARTWORK_PROJECTS_KV_KEY, keys.ARTWORK_TRASH_KV_KEY])
+const artworks = new Set<string>([keys.ARTWORK_HISTORY_KV_KEY, keys.ARTWORK_HISTORY_MIGRATED_KEY, keys.ARTWORK_PROJECTS_KV_KEY, keys.ARTWORK_TRASH_KV_KEY])
 const sessions = new Set<string>([keys.VIDEO_CONTEXT_KEY, keys.VIDEO_SHOTS_CONTEXT_KEY, keys.VIDEO_SCENARIO_CONTEXT_KEY,
   keys.VIDEO_DRAFT_KEY, keys.VIDEO_SHOTS_DRAFT_KEY, keys.TEMP_RESULT_KEY, keys.IMAGE_REQUEST_DRAFT_KEY, keys.COMPANION_IMAGE_REQUEST_KEY, keys.COMPANION_DRAWING_BATCH_KEY, keys.MANGA_REQUEST_DRAFT_KEY, keys.QWEN_REQUEST_DRAFT_KEY, keys.QWEN_EDITOR_REQUEST_DRAFT_KEY, keys.MOSS_REQUEST_DRAFT_KEY, keys.VIDEO_REFERENCE_IMAGE_REQUEST_KEY, keys.VIDEO_REQUEST_DRAFT_KEY, keys.VIDEO_BATCH_REQUEST_DRAFT_KEY, keys.BATCH_DRAW_PLAN_KEY, keys.SD_PENDING_QUEUE_KEY])
 const histories = new Set<string>([keys.TASK_CENTER_KV_KEY, keys.SD_QUEUE_SNAPSHOT_KEY, keys.VIDEO_TASK_KEY, keys.VIDEO_SHOTS_BATCH_KEY])
@@ -17,7 +17,7 @@ export function profileDomainForKey(key: string): ProfileDomain | null {
     || transient.has(key) || key.startsWith(keys.COMPANION_TASK_DRAFT_PREFIX)
     || key.startsWith(keys.WORKSPACE_BACKUP_PENDING_PREFIX) || key.startsWith(keys.WORKSPACE_MEDIA_PENDING_PREFIX)
     || key.startsWith(keys.LOCAL_IMAGE_IMPORT_PENDING_PREFIX)) return null
-  if (chats.has(key)) return 'chat'
+  if (chats.has(key) || key.startsWith(keys.CHAT_CHAR_HISTORY_PREFIX)) return 'chat'
   if (sessions.has(key) || key.startsWith(keys.CHAT_DRAFT_PREFIX) || key.startsWith('aics-model-draft-') || key === 'aics_pb_last_draft') return 'draft'
   if (keys.isLiveLocalKey(key) || key === keys.BACKUP_AT_KEY) return 'settings'
   return null

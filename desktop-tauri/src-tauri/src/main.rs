@@ -181,6 +181,7 @@ fn main() {
             bridge::webview_shm_attach,
             bridge::webview_shm_release,
             bridge::webview_shm_read_catalog,
+            bridge::webview_shm_read_catalog_batch,
             bridge::webview_shm_read_preview,
             save_image::save_image,
             save_image::pick_export_directory,

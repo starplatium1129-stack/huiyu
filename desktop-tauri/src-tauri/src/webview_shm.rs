@@ -36,6 +36,7 @@ pub const FORMAT_JPEG: u32 = 2;
 pub const FORMAT_JSON_UTF8: u32 = 3;
 #[allow(dead_code)]
 pub const FORMAT_RKYV_RAW: u32 = 4;
+pub const FORMAT_BATCH_JSON_UTF8: u32 = 5;
 
 pub const FLAG_READ_ONLY_SNAPSHOT: u32 = 1 << 0;
 pub const FLAG_HAS_TAG: u32 = 1 << 1;
@@ -158,6 +159,68 @@ impl ShmFrameReceipt {
             stride: 0,
             etag: None,
             version: None,
+        }
+    }
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ShmBatchCatalogItem {
+    pub name: String,
+    pub ok: bool,
+    pub fallback: bool,
+    pub offset: u32,
+    pub length: u32,
+    pub etag: Option<String>,
+    pub version: Option<String>,
+}
+
+impl ShmBatchCatalogItem {
+    fn fallback(name: String) -> Self {
+        Self {
+            name,
+            ok: false,
+            fallback: true,
+            offset: 0,
+            length: 0,
+            etag: None,
+            version: None,
+        }
+    }
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ShmBatchCatalogReceipt {
+    pub ok: bool,
+    pub fallback: bool,
+    pub channel: String,
+    pub generation: u64,
+    pub slot_index: u8,
+    pub frame_version: u64,
+    pub seq: u64,
+    pub payload_format: u32,
+    pub payload_length: u32,
+    pub items: Vec<ShmBatchCatalogItem>,
+}
+
+impl ShmBatchCatalogReceipt {
+    pub fn fallback(names: &[String]) -> Self {
+        Self {
+            ok: false,
+            fallback: true,
+            channel: ShmChannelKind::Catalog.as_str().to_owned(),
+            generation: 0,
+            slot_index: 0,
+            frame_version: 0,
+            seq: 0,
+            payload_format: 0,
+            payload_length: 0,
+            items: names
+                .iter()
+                .cloned()
+                .map(ShmBatchCatalogItem::fallback)
+                .collect(),
         }
     }
 }
@@ -527,6 +590,7 @@ impl Default for WebViewShmRegistry {
         let preview_http = reqwest::Client::builder()
             .no_proxy()
             .pool_max_idle_per_host(4)
+            .tcp_nodelay(true)
             .timeout(Duration::from_millis(1500))
             .build()
             .unwrap_or_else(|_| reqwest::Client::new());
@@ -800,6 +864,93 @@ fn open_verified_rkyv_slice(
     })
 }
 
+struct PackedSliceInput {
+    name: String,
+    verified: VerifiedRkyvSlice,
+    etag: Option<String>,
+    version: String,
+}
+
+struct PackedSliceMeta {
+    offset: u32,
+    length: u32,
+    etag: Option<String>,
+    version: String,
+}
+
+fn pack_verified_slices_into_slot(
+    slot: &mut MappedSlot,
+    channel_id: u8,
+    slot_index: u8,
+    frame_version: u64,
+    inputs: &mut [PackedSliceInput],
+) -> Result<(u64, u32, HashMap<String, PackedSliceMeta>), String> {
+    let max_payload = slot.capacity.saturating_sub(SHM_HEADER_BYTES);
+    let mut fitting: Vec<(usize, u32, u32)> = Vec::with_capacity(inputs.len());
+    let mut packed_len = 0usize;
+    let mut combined_tag = 0u64;
+    for (idx, item) in inputs.iter().enumerate() {
+        let len = item.verified.payload_len;
+        if len == 0 || len > max_payload.saturating_sub(packed_len) {
+            continue;
+        }
+        let Ok(offset_u32) = u32::try_from(packed_len) else {
+            continue;
+        };
+        let Ok(len_u32) = u32::try_from(len) else {
+            continue;
+        };
+        fitting.push((idx, offset_u32, len_u32));
+        packed_len += len;
+        combined_tag ^= item.verified.content_tag_lo;
+    }
+    if fitting.is_empty() || packed_len == 0 {
+        return Err("SHM_BATCH_EMPTY".into());
+    }
+    let meta = FrameMeta {
+        channel_id,
+        slot_index,
+        frame_version,
+        payload_format: FORMAT_BATCH_JSON_UTF8,
+        payload_length: packed_len as u32,
+        width: 0,
+        height: 0,
+        stride: 0,
+        flags: FLAG_READ_ONLY_SNAPSHOT | FLAG_HAS_TAG,
+        content_tag_lo: combined_tag,
+    };
+    let (seq, actual_len) = slot.write_frame(meta, Some(packed_len), |dest| {
+        for &(idx, offset, length) in &fitting {
+            let start = offset as usize;
+            let end = start + length as usize;
+            let verified = &mut inputs[idx].verified;
+            verified
+                .file
+                .seek(SeekFrom::Start(verified.payload_file_offset))
+                .map_err(|e| format!("SHM_RKYV_SEEK: {e}"))?;
+            verified
+                .file
+                .read_exact(&mut dest[start..end])
+                .map_err(|e| format!("SHM_RKYV_READ: {e}"))?;
+        }
+        Ok(packed_len)
+    })?;
+    let mut map = HashMap::with_capacity(fitting.len());
+    for (idx, offset, length) in fitting {
+        let entry = &inputs[idx];
+        map.insert(
+            entry.name.clone(),
+            PackedSliceMeta {
+                offset,
+                length,
+                etag: entry.etag.clone(),
+                version: entry.version.clone(),
+            },
+        );
+    }
+    Ok((seq, actual_len, map))
+}
+
 pub async fn read_catalog_slice(
     window: WebviewWindow,
     name: String,
@@ -821,18 +972,31 @@ pub async fn read_catalog_slice(
         return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
     };
 
-    tauri::async_runtime::spawn_blocking(move || {
+    let (source_profile_id, cache_dir) = {
         let state = app.state::<crate::state::AppState>();
+        (
+            state.paths.source_profile_id.clone(),
+            state.paths.runtime_root.join("content").join(protocol::CACHE_DIRECTORY),
+        )
+    };
+    let host_reply = {
         let gateway = app.state::<crate::gateway::GatewaySupervisor>();
-        let Ok(Some(host_reply)) = gateway.host_request(serde_json::json!({
-            "action": protocol::SLICE_ACTION,
-            "name": name,
-            "windowId": label,
-            "origin": source_origin,
-            "sourceProfileId": state.paths.source_profile_id,
-        })) else {
+        let Ok(Some(reply)) = gateway
+            .host_request_async(serde_json::json!({
+                "action": protocol::SLICE_ACTION,
+                "name": name,
+                "windowId": label,
+                "origin": source_origin,
+                "sourceProfileId": source_profile_id,
+            }))
+            .await
+        else {
             return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
         };
+        reply
+    };
+
+    tauri::async_runtime::spawn_blocking(move || {
         let Some(slice) = serde_json::from_value::<protocol::SliceReply<serde_json::Value>>(host_reply.payload)
             .ok().and_then(protocol::SliceReply::into_slice)
         else {
@@ -844,7 +1008,6 @@ pub async fn read_catalog_slice(
         let Some(expected_stamp) = slice.stamp() else {
             return Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog));
         };
-        let cache_dir = state.paths.runtime_root.join("content").join(protocol::CACHE_DIRECTORY);
         let Some(mut verified) = open_verified_rkyv_slice(
             &cache_dir,
             &slice.file_name,
@@ -899,6 +1062,151 @@ pub async fn read_catalog_slice(
                 version: Some(slice.stamp_hex),
             }),
             Err(_) => Ok(ShmFrameReceipt::fallback(ShmChannelKind::Catalog)),
+        }
+    })
+    .await
+    .map_err(|_| "SHM_CATALOG_WORKER_FAILED".to_string())?
+}
+
+pub async fn read_catalog_batch(
+    window: WebviewWindow,
+    names: Vec<String>,
+) -> Result<ShmBatchCatalogReceipt, String> {
+    let label = window.label().to_owned();
+    let app = window.app_handle().clone();
+    let url = window.url().map_err(|_| "SHM_ORIGIN_DENIED".to_string())?;
+    if !crate::main_shared::is_gateway_origin(&app, &url) {
+        return Err("SHM_ORIGIN_DENIED".into());
+    }
+    if names.is_empty() || names.len() > protocol::MAX_BATCH_SLICES {
+        return Ok(ShmBatchCatalogReceipt::fallback(&names));
+    }
+    let mut valid_unique = Vec::with_capacity(names.len());
+    for name in &names {
+        if is_valid_catalog_name(name) && !valid_unique.iter().any(|existing: &String| existing == name) {
+            valid_unique.push(name.clone());
+        }
+    }
+    if valid_unique.is_empty() {
+        return Ok(ShmBatchCatalogReceipt::fallback(&names));
+    }
+    let source_origin = url.origin().ascii_serialization();
+    let Some(entry) = app
+        .state::<WebViewShmRegistry>()
+        .get_channel(&label, ShmChannelKind::Catalog)
+    else {
+        return Ok(ShmBatchCatalogReceipt::fallback(&names));
+    };
+
+    let (source_profile_id, cache_dir) = {
+        let state = app.state::<crate::state::AppState>();
+        (
+            state.paths.source_profile_id.clone(),
+            state.paths.runtime_root.join("content").join(protocol::CACHE_DIRECTORY),
+        )
+    };
+    let host_reply = {
+        let gateway = app.state::<crate::gateway::GatewaySupervisor>();
+        let Ok(Some(reply)) = gateway
+            .host_request_async(serde_json::json!({
+                "action": protocol::SLICE_BATCH_ACTION,
+                "names": valid_unique,
+                "windowId": label,
+                "origin": source_origin,
+                "sourceProfileId": source_profile_id,
+            }))
+            .await
+        else {
+            return Ok(ShmBatchCatalogReceipt::fallback(&names));
+        };
+        reply
+    };
+
+    tauri::async_runtime::spawn_blocking(move || {
+        let Ok(batch) = serde_json::from_value::<protocol::BatchSliceReply<serde_json::Value>>(
+            host_reply.payload,
+        ) else {
+            return Ok(ShmBatchCatalogReceipt::fallback(&names));
+        };
+        let mut by_name = HashMap::with_capacity(batch.slices.len());
+        for reply in batch.slices {
+            let reply_name = reply.name.clone();
+            if let Some(slice) = reply.into_slice() {
+                by_name.insert(reply_name, slice);
+            }
+        }
+        let mut inputs = Vec::with_capacity(valid_unique.len());
+        for name in &valid_unique {
+            let Some(slice) = by_name.remove(name) else {
+                continue;
+            };
+            if slice.file_name != format!("{name}.rkyv") {
+                continue;
+            }
+            let Some(expected_stamp) = slice.stamp() else {
+                continue;
+            };
+            let Some(verified) = open_verified_rkyv_slice(
+                &cache_dir,
+                &slice.file_name,
+                &expected_stamp,
+                slice.archive_len,
+                slice.payload_offset,
+                slice.payload_len,
+            ) else {
+                continue;
+            };
+            inputs.push(PackedSliceInput {
+                name: name.clone(),
+                verified,
+                etag: slice.etag.as_str().map(str::to_owned),
+                version: slice.stamp_hex,
+            });
+        }
+        if inputs.is_empty() {
+            return Ok(ShmBatchCatalogReceipt::fallback(&names));
+        }
+
+        let (slot_index, frame_version, slot_arc) = entry.select_slot();
+        let mut slot = slot_arc.recover_lock();
+        let packed = pack_verified_slices_into_slot(
+            &mut slot,
+            entry.kind.id(),
+            slot_index,
+            frame_version,
+            &mut inputs,
+        );
+        match packed {
+            Ok((seq, actual_len, packed_map)) => {
+                let items = names
+                    .into_iter()
+                    .map(|name| match packed_map.get(&name) {
+                        Some(meta) => ShmBatchCatalogItem {
+                            name,
+                            ok: true,
+                            fallback: false,
+                            offset: meta.offset,
+                            length: meta.length,
+                            etag: meta.etag.clone(),
+                            version: Some(meta.version.clone()),
+                        },
+                        None => ShmBatchCatalogItem::fallback(name),
+                    })
+                    .collect();
+                Ok(ShmBatchCatalogReceipt {
+                    ok: true,
+                    fallback: false,
+                    channel: ShmChannelKind::Catalog.as_str().to_owned(),
+                    generation: entry.generation,
+                    slot_index,
+                    frame_version,
+                    seq,
+                    payload_format: FORMAT_BATCH_JSON_UTF8,
+                    payload_length: actual_len,
+                    items,
+                })
+            }
+            Err(_) => Ok(ShmBatchCatalogReceipt::fallback(&names)),
         }
     })
     .await
@@ -1201,5 +1509,80 @@ mod tests {
         assert!(is_valid_preview_version("0123456789abcdef0123456789abcdef"));
         assert!(!is_valid_preview_version("0123456789ABCDEF0123456789abcdef"));
         assert!(!is_valid_preview_version("short"));
+    }
+
+    #[test]
+    fn batch_packing_commits_single_seqlock_and_marks_overflow_fallback() {
+        let dir = tempfile::tempdir().unwrap();
+        let write_slice = |file_name: &str, stamp_byte: u8, payload: &[u8]| {
+            let stamp = [stamp_byte; 32];
+            let mut head = [0u8; RKYV_HEAD_BYTES];
+            head[..8].copy_from_slice(RKYV_MAGIC);
+            head[8..16].copy_from_slice(&(payload.len() as u64).to_le_bytes());
+            head[16..48].copy_from_slice(&stamp);
+            let mut f = std::fs::File::create(dir.path().join(file_name)).unwrap();
+            f.write_all(&head).unwrap();
+            f.write_all(payload).unwrap();
+            drop(f);
+            open_verified_rkyv_slice(
+                dir.path(),
+                file_name,
+                &stamp,
+                payload.len() as u64,
+                0,
+                payload.len() as u64,
+            )
+            .unwrap()
+        };
+
+        let p1 = br#"{"a":1}"#;
+        let p2 = br#"{"b":22222}"#;
+        let p3 = [b'x'; 80];
+        let mut inputs = vec![
+            PackedSliceInput {
+                name: "characters.json".into(),
+                verified: write_slice("characters.json.rkyv", 0x11, p1),
+                etag: Some("\"e1\"".into()),
+                version: "11".repeat(32),
+            },
+            PackedSliceInput {
+                name: "scenes.json".into(),
+                verified: write_slice("scenes.json.rkyv", 0x22, p2),
+                etag: Some("\"e2\"".into()),
+                version: "22".repeat(32),
+            },
+            PackedSliceInput {
+                name: "tags.json".into(),
+                verified: write_slice("tags.json.rkyv", 0x33, &p3),
+                etag: None,
+                version: "33".repeat(32),
+            },
+        ];
+
+        // 64B header + 40B payload capacity: p1 (7B) + p2 (11B) fit; p3 (80B) overflows.
+        let mut mem = AlignedBuf([0u8; SHM_HEADER_BYTES + 40]);
+        let mut slot = MappedSlot::new(mem.0.as_mut_ptr(), mem.0.len());
+        let (seq, total_len, packed) = pack_verified_slices_into_slot(
+            &mut slot,
+            ShmChannelKind::Catalog.id(),
+            0,
+            1,
+            &mut inputs,
+        )
+        .expect("batch pack should succeed for fitting items");
+
+        assert_eq!(seq, 2);
+        assert_eq!(total_len as usize, p1.len() + p2.len());
+        let decoded = decode_header(&mem.0).expect("header should decode");
+        assert_eq!(decoded.payload_format, FORMAT_BATCH_JSON_UTF8);
+        assert_eq!(decoded.payload_length, total_len);
+        assert_eq!(decoded.seq_begin, decoded.seq_end);
+
+        let m1 = packed.get("characters.json").expect("p1 packed");
+        let m2 = packed.get("scenes.json").expect("p2 packed");
+        assert!(!packed.contains_key("tags.json"), "overflow item must be skipped");
+        let payload_area = &mem.0[SHM_HEADER_BYTES..SHM_HEADER_BYTES + total_len as usize];
+        assert_eq!(&payload_area[m1.offset as usize..(m1.offset + m1.length) as usize], p1);
+        assert_eq!(&payload_area[m2.offset as usize..(m2.offset + m2.length) as usize], p2);
     }
 }

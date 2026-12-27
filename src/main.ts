@@ -1,7 +1,12 @@
+import { DATA_VERSION } from 'virtual:data-version'
 import { startArtworkSession, stopArtworkSession } from './storage/artworkSession'
 import { createApp, h, watch, watchEffect, type Component } from 'vue'
 import { createPinia } from 'pinia'
 import { initializePlatform, isDesktopHost, readPlatformPresentation } from './platform/initializePlatform'
+import { runtimeFetch } from './platform/runtimeUrl'
+import { configureCatalogJsonParser } from './api/client'
+import { setDataDisplayRuntime } from './i18n/dataDisplay'
+import { canUseCatalogWorker, fetchJsonInWorker, parseJsonInWorker } from './utils/catalogWorker'
 import { setStartupProfile } from './platform/startupProfile'
 import { getDesktopWindowRole } from './platform/desktop/runtime'
 import { initializeTheme } from './composables/useTheme'
@@ -41,6 +46,22 @@ let stopFontPreference = () => {}
 void (async () => {
   const role = getDesktopWindowRole()
   const desktopHost = isDesktopHost()
+  setDataDisplayRuntime({
+    dataVersion: DATA_VERSION,
+    canUseWorker: canUseCatalogWorker,
+    parseJson: parseJsonInWorker,
+    fetchJson: async <T>(url: string, init?: { cache?: RequestCache }) => {
+      if (!desktopHost) return fetchJsonInWorker<T>(url, init)
+      const response = await runtimeFetch(url, init)
+      if (!response.ok) return { ok: false as const, status: response.status }
+      const text = await response.text()
+      const data = text.length >= 64_000 ? await parseJsonInWorker<T>(text) : (JSON.parse(text) as T)
+      return { ok: true as const, status: response.status, data }
+    },
+  })
+  configureCatalogJsonParser((text, signal) => (canUseCatalogWorker()
+    ? parseJsonInWorker(text, signal)
+    : Promise.resolve(JSON.parse(text))))
   const boot = desktopHost ? readPlatformPresentation() : null
   const windowsDesktop = desktopHost && /^Win/.test(navigator.platform)
   if (windowsDesktop) document.documentElement.dataset.windowsDesktop = ''

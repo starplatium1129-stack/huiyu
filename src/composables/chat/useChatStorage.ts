@@ -1,8 +1,8 @@
 import { chatProfile, preserveRetiredCompanionChat, restoreChatPreferences, clearMigratedCredential } from '@/storage/chatProfile'
-import { reactive, ref, getCurrentScope, onScopeDispose } from 'vue'
+import { isReactive, reactive, ref, getCurrentScope, onScopeDispose } from 'vue'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
 import { createChatCredentials } from '@/utils/chatApiDrafts'
-import { assertChatVersion, CHAT_MEMORY_KEY } from '@/utils/storageKeys'
+import { assertChatVersion, CHAT_CHAR_HISTORY_PREFIX, CHAT_MEMORY_KEY } from '@/utils/storageKeys'
 import { assertStoredChatVersion, chatResetRevision } from '@/storage/chatMaintenance'
 import { createChatHistorySource } from '@/storage/chatHistorySource'
 import { STORAGE_KEY, STORAGE_VERSION, MAX_LOCAL_MESSAGES } from '@/config/characters'
@@ -13,7 +13,10 @@ import {
 } from '@/utils/chatArchive'
 import { useChatBranches } from './useChatBranches'
 import { createChatPreferences, readChatPreferences, type ChatPreferences } from '@/storage/chatPreferences'
-import { createChatNormalizeOptions, createChatStorageState, type ChatMessage, type ChatState } from './chatStorageState'
+import {
+  createChatNormalizeOptions, createChatStorageState, markRawConversations, markRawMessage, markRawMessages,
+  type ChatMessage, type ChatState,
+} from './chatStorageState'
 import { useChatArchiveStorage } from './chatArchiveStorage'
 import { createChatHistorySync, clearActiveChatHistories } from './chatHistorySync'
 import { createChatPreferenceSetters } from './chatPreferenceSetters'
@@ -59,6 +62,11 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       const currentToken = historySource.token()
       if (currentToken === null || currentToken !== historySync.lastToken) {
         assertStoredChatVersion(STORAGE_KEY, STORAGE_VERSION)
+        if (historySource.isShardedWeb && historySource.isShardedToken(currentToken)) {
+          for (const charId of currentToken.shards.keys()) {
+            assertStoredChatVersion(CHAT_CHAR_HISTORY_PREFIX + charId, STORAGE_VERSION)
+          }
+        }
       }
       assertStoredChatVersion(CHAT_ARCHIVE_KEY, 1)
       assertStoredChatVersion(CHAT_MEMORY_KEY, 1)
@@ -91,7 +99,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       if (!disposed) onError(tComposablesChat('syncArchiveOtherWindowFailed'))
     })
   }
-  const stopHistory = historySource.subscribe(() => { if (!disposed) mergeRemoteIntoState() })
+  const stopHistory = historySource.subscribe(changedCharId => { if (!disposed) mergeRemoteIntoState(changedCharId) })
   const stopArchive = chatProfile.onArchive(syncStorage)
   const stopLegacyArchive = chatProfile.onLegacyArchive(syncStorage)
   if (getCurrentScope()) onScopeDispose(() => { stopHistory(); stopArchive(); stopLegacyArchive() })
@@ -130,14 +138,25 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
   function applyPersisted(persisted: PersistedChatState) {
     state.historiesRevision = persisted.historiesRevision
     state.historiesRevisions = { ...persisted.historiesRevisions }
-    state.conversations = persisted.conversations
+    state.conversations = markRawConversations(persisted.conversations)
     state.active = persisted.active
     for (const char of characterIds) {
-      state.histories[char] = persisted.histories[char] || []
+      state.histories[char] = markRawMessages(persisted.histories[char] || [])
       state.settings.drafts[char] = persisted.settings.drafts[char] || ''
     }
     const { drafts: _drafts, apiConfiguredByUser: _configured, apiSettingsRevision: _revision, ...settings } = persisted.settings
     Object.assign(state.settings, settings)
+  }
+
+  /** Convert a settled streaming reactive message into a non-reactive markRaw copy. */
+  function sealMessage(char: string, mid: string) {
+    const list = state.histories[char]
+    if (!list) return
+    const index = list.findIndex(item => item.mid === mid)
+    if (index < 0) return
+    const current = list[index]
+    if (!isReactive(current)) return
+    list.splice(index, 1, markRawMessage(current))
   }
 
   const readConnection = () => preferences.connection(historySource.read)
@@ -187,11 +206,18 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       pendingLegacyKey = normalized.state.settings.apiKey && typeof legacyValue === 'string' ? legacyValue.trim().slice(0, 1000) : ''
       rememberMessages()
 
-      // Rewriting existing records through the allowlist removes unsupported
-      // authorization headers, tokens and unknown fields from localStorage.
+      // Rewriting legacy monolithic records migrates them to per-character shards
+      // and scrubs unsupported credentials. Skip rewriting when already sharded & clean.
       const rawHistoryLists = (raw as { histories?: Record<string, unknown> })?.histories
       const hasOverflow = characterIds.some(char => Array.isArray(rawHistoryLists?.[char]) && (rawHistoryLists[char] as unknown[]).length > MAX_LOCAL_MESSAGES)
-      if (stored && !hasOverflow && !chatProfile.active()) writeHistory()
+      const manifestRaw = historySource.isShardedWeb ? historySource.readManifestOnly().parsed : null
+      const alreadyShardedClean = Boolean(
+        manifestRaw?.sharded === true
+        && !pendingLegacyKey
+        && (!manifestRaw.histories || Object.keys(manifestRaw.histories as object).length === 0)
+        && (!manifestRaw.conversations || Object.keys(manifestRaw.conversations as object).length === 0),
+      )
+      if (stored && !hasOverflow && !chatProfile.active() && !alreadyShardedClean) writeHistory()
       try {
         await archiveStorage.ready
       // 先把持久化里的超限消息归档，再走白名单归一化，保证旧消息不丢。
@@ -378,7 +404,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
       current,
       refresh: mergeRemoteIntoState,
       readArchive: async () => { await archiveStorage.refresh(true); return archive.value.archived[key] || [] },
-      history: () => messages(char), replaceHistory: history => { state.histories[char] = history }, save,
+      history: () => messages(char), replaceHistory: history => { state.histories[char] = markRawMessages(history) }, save,
     })
   }
   async function clearArchive(char?: string, isCurrent: () => boolean = () => true) {
@@ -396,7 +422,7 @@ export function useChatStorage(onError: (msg: string) => void = () => {}) {
   }
 
   return {
-    ...branchStorage, refresh: mergeRemoteIntoState, state, load, save, saveMessages, messages, neverConfigured, canWrite, writeBlocked, credentialsLoading, flushArchive: saveArchive,
+    ...branchStorage, refresh: mergeRemoteIntoState, state, load, save, saveMessages, sealMessage, messages, neverConfigured, canWrite, writeBlocked, credentialsLoading, flushArchive: saveArchive,
     setActive, setModel, setProvider, setApiSettings, reloadConnectionSettings, setWebSearchEnabled,
     setLive2dEnabled, live2dOutfit, setLive2dOutfit, setAutoVoice, setVolume, draft, setDraft, trim, clear,
     archiveCount, exportArchiveJson, exportArchiveMarkdown, importArchiveJson,

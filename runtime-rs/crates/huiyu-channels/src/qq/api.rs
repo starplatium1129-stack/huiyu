@@ -86,6 +86,20 @@ impl Api {
         }
     }
 
+    pub async fn clear_token(&self) {
+        *self.token.lock().await = None;
+    }
+
+    pub async fn gateway_url(&self) -> Result<String> {
+        let response = self
+            .authenticated(self.client.current().get(format!("{API}/gateway")))
+            .await?;
+        let raw = response["url"]
+            .as_str()
+            .ok_or_else(|| ApiError::new(502, "QQ_GATEWAY_URL", "QQ 网关地址缺失").not_accepted())?;
+        validate_gateway_url(raw)
+    }
+
     pub async fn post(&self, path: &str, body: Value) -> Result<Value> {
         self.authenticated(self.client.current().post(format!("{API}{path}")).json(&body))
             .await
@@ -290,4 +304,19 @@ fn rejected(status: reqwest::StatusCode, code: Option<i64>) -> ApiError {
 
 fn networking() -> ApiError {
     ApiError::new(502, "QQ_NETWORK", "QQ 消息服务暂不可用")
+}
+
+pub(crate) fn validate_gateway_url(raw: &str) -> Result<String> {
+    let url = url::Url::parse(raw)
+        .map_err(|_| ApiError::new(502, "QQ_GATEWAY_URL", "QQ 网关地址无效").not_accepted())?;
+    let host_allowed = matches!(url.host_str(), Some("api.bot.qq.com" | "api.sgroup.qq.com"));
+    if url.scheme() != "wss"
+        || !host_allowed
+        || url.port().is_some()
+        || !url.username().is_empty()
+        || url.password().is_some()
+    {
+        return Err(ApiError::new(502, "QQ_GATEWAY_URL", "QQ 网关地址不受信任").not_accepted());
+    }
+    Ok(url.to_string())
 }

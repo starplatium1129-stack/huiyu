@@ -1,18 +1,19 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve, sep } from 'node:path'
-import ts from 'typescript'
-import { collectFiles, displayPath, readDoc, han, slots, staticName, unbox, type Document, type Problem, type Script } from './source.mts'
+import type tsType from 'typescript'
+import { collectFiles, displayPath, loadTs, readDoc, han, slots, staticName, unbox, type Document, type Problem, type Script } from './source.mts'
 import type { Range } from './extract.mts'
 
 type Format = 'tuple' | 'lazy' | 'zh-key/pair'
 export interface Book { file: string; line: number; domain: string; format: Format; keys: number }
 type Locale = 'zh-CN' | 'en' | 'ja'
-type ValueMap = Map<string, ts.Expression>
+type ValueMap = Map<string, tsType.Expression>
 type Context = { doc: Document; script: Script }
 const factories = new Set(['createTranslator', 'createLocaleBook'])
 // A real catalog expressed as Chinese keys with [English, Japanese] values; not a blanket file exception.
 const pairBooks = new Map([['src/i18n/chatRoom.ts', 'fixedStatuses']])
-function factoryNames(sf: ts.SourceFile): Map<string, string> {
+function factoryNames(sf: tsType.SourceFile): Map<string, string> {
+  const ts = loadTs()
   const names = new Map([...factories].map(n => [n, n]))
   for (const stmt of sf.statements) if (ts.isImportDeclaration(stmt)) {
     const b = stmt.importClause?.namedBindings
@@ -23,26 +24,32 @@ function factoryNames(sf: ts.SourceFile): Map<string, string> {
   }
   return names
 }
-export function auditCatalogs(files: string[], problem: Problem, full: boolean) {
+export interface AuditCatalogsOptions {
+  /** Absolute file paths already known (e.g. from Layer 1 stat cache) not to contain catalog factories. */
+  knownNoFactory?: ReadonlySet<string>
+}
+
+export function auditCatalogs(files: string[], problem: Problem, full: boolean, options: AuditCatalogsOptions = {}) {
+  const ts = loadTs()
   const ranges = new Map<string, Range[]>(), books: Book[] = [], parsed = new Map<string, Document>()
   const read = (file: string) => {
     if (!parsed.has(file)) parsed.set(file, readDoc(file, problem))
     return parsed.get(file)!
   }
-  const locate = (ctx: Context, n: ts.Node) => ctx.doc.at(ctx.script.base+n.getStart(ctx.script.sf)).line
-  const err = (ctx: Context, n: ts.Node, s: string) => problem(ctx.doc.path, locate(ctx,n), s)
-  function mark(ctx: Context, n: ts.Node): void {
+  const locate = (ctx: Context, n: tsType.Node) => ctx.doc.at(ctx.script.base+n.getStart(ctx.script.sf)).line
+  const err = (ctx: Context, n: tsType.Node, s: string) => problem(ctx.doc.path, locate(ctx,n), s)
+  function mark(ctx: Context, n: tsType.Node): void {
     const list = ranges.get(ctx.doc.file) || []
     list.push([ctx.script.base+n.getStart(ctx.script.sf), ctx.script.base+n.end])
     ranges.set(ctx.doc.file, list)
   }
-  function literal(ctx: Context, node: ts.Expression, chain = new Set<ts.Node>()): ts.Expression | undefined {
+  function literal(ctx: Context, node: tsType.Expression, chain = new Set<tsType.Node>()): tsType.Expression | undefined {
     const n = unbox(node)
     if (!ts.isIdentifier(n)) return n
     if (chain.has(n)) return
     chain.add(n)
     // Use the nearest lexical declaration, not an identically named outer constant.
-    for (let part: ts.Node | undefined = n.parent; part; part = part.parent) {
+    for (let part: tsType.Node | undefined = n.parent; part; part = part.parent) {
       if (ts.isFunctionLike(part) && part.parameters.some(p => staticName(p.name) === n.text)) return
       if (!ts.isSourceFile(part) && !ts.isBlock(part)) continue
       for (const stmt of part.statements) if (ts.isVariableStatement(stmt))
@@ -53,11 +60,11 @@ export function auditCatalogs(files: string[], problem: Problem, full: boolean) 
     }
     return
   }
-  function properties(ctx: Context, value: ts.Expression | undefined, why: string, site: ts.Node): ValueMap {
+  function properties(ctx: Context, value: tsType.Expression | undefined, why: string, site: tsType.Node): ValueMap {
     const obj = value && literal(ctx, value), map: ValueMap = new Map()
     if (!obj || !ts.isObjectLiteralExpression(obj)) { err(ctx, site, `${why}: cannot resolve a static object literal`); return map }
-    const active = new Set<ts.Node>()
-    function add(n: ts.ObjectLiteralExpression): void {
+    const active = new Set<tsType.Node>()
+    function add(n: tsType.ObjectLiteralExpression): void {
       if (active.has(n)) { err(ctx,n,`${why}: circular spread`); return }
       active.add(n)
       mark(ctx,n)
@@ -81,17 +88,17 @@ export function auditCatalogs(files: string[], problem: Problem, full: boolean) 
     if (!map.size) err(ctx,site,`${why}: empty catalog/object`)
     return map
   }
-  function text(ctx: Context, v: ts.Expression | undefined, label: string, at: ts.Node): string | undefined {
+  function text(ctx: Context, v: tsType.Expression | undefined, label: string, at: tsType.Node): string | undefined {
     const n = v && literal(ctx,v)
     if (!n || !ts.isStringLiteralLike(n) || !n.text.trim()) { err(ctx, v || at, `${label}: missing, blank, or nonliteral text`); return }
     return n.text
   }
-  function compare(ctx: Context, node: ts.Node, label: string, zh: string | undefined, translated: string | undefined): void {
+  function compare(ctx: Context, node: tsType.Node, label: string, zh: string | undefined, translated: string | undefined): void {
     if (zh === undefined || translated === undefined) return
     const source = slots(zh), target = slots(translated)
     if (source.join(',') !== target.join(',')) err(ctx,node,`${label}: placeholder mismatch; zh-CN [${source.join(', ')}] vs [${target.join(', ')}]`)
   }
-  function pairs(ctx: Context, node: ts.Node, domain: string, rows: ValueMap, pair = false): void {
+  function pairs(ctx: Context, node: tsType.Node, domain: string, rows: ValueMap, pair = false): void {
     books.push({ file: ctx.doc.path, line: locate(ctx,node), domain, format: pair ? 'zh-key/pair' : 'tuple', keys: rows.size })
     for (const [key, expr] of rows) {
       const a = literal(ctx,expr), label = `${domain}.${key}`
@@ -105,7 +112,7 @@ export function auditCatalogs(files: string[], problem: Problem, full: boolean) 
     }
   }
   const linked = new Set<string>()
-  function bundle(ctx: Context, expr: ts.Expression, why: string): { ctx: Context; rows: ValueMap } | undefined {
+  function bundle(ctx: Context, expr: tsType.Expression, why: string): { ctx: Context; rows: ValueMap } | undefined {
     const fn = literal(ctx,expr)
     if (!fn || !(ts.isArrowFunction(fn) || ts.isFunctionExpression(fn))) { err(ctx,expr,`${why}: unresolved locale loader`); return }
     const body = fn.body
@@ -128,7 +135,7 @@ export function auditCatalogs(files: string[], problem: Problem, full: boolean) 
     return {ctx:mod,rows:properties(mod,exported.expression,why,exported)}
   }
   const domainNames = new Set<string>()
-  function lazy(ctx: Context, n: ts.CallExpression): void {
+  function lazy(ctx: Context, n: tsType.CallExpression): void {
     const name = n.arguments[0], value = name && literal(ctx,name)
     const domain = value && ts.isStringLiteralLike(value) ? value.text : ''
     if (!domain.trim()) err(ctx,n,'createLocaleBook: missing or unresolved domain')
@@ -160,9 +167,13 @@ export function auditCatalogs(files: string[], problem: Problem, full: boolean) 
   // Single-file extraction is independent of unrelated unfinished language packs.
   const catalogFiles = full && existsSync(catalogRoot) ? collectFiles(catalogRoot) :
     files.filter(f => f.startsWith(catalogRoot + sep))
+  const catalogSet = new Set(catalogFiles)
   for (const file of new Set([...catalogFiles,...files])) {
     // Cheap prefilter only for locating factory declarations/calls: actual catalogs are always AST-validated.
-    if (!catalogFiles.includes(file) && !/\bcreate(?:LocaleBook|Translator)\b/.test(readFileSync(file,'utf8'))) continue
+    if (!catalogSet.has(file)) {
+      if (options.knownNoFactory?.has(file)) continue
+      if (!/\bcreate(?:LocaleBook|Translator)\b/.test(readFileSync(file,'utf8'))) continue
+    }
     const doc = read(file)
     for (const script of doc.scripts) {
       const ctx = {doc,script}, names = factoryNames(script.sf)
@@ -170,7 +181,7 @@ export function auditCatalogs(files: string[], problem: Problem, full: boolean) 
         for (const st of script.sf.statements) if (ts.isExportAssignment(st))
           properties(ctx,st.expression,'locale default export',st)
       }
-      function inspect(n: ts.Node): void {
+      function inspect(n: tsType.Node): void {
         if (ts.isCallExpression(n)) {
           const symbol = ts.isIdentifier(n.expression) ? names.get(n.expression.text) :
             ts.isPropertyAccessExpression(n.expression) && factories.has(n.expression.name.text) ? n.expression.name.text : undefined
@@ -194,7 +205,7 @@ export function auditCatalogs(files: string[], problem: Problem, full: boolean) 
   if (full) for (const file of catalogFiles) {
     const doc = read(file)
     for (const script of doc.scripts) {
-      function visit(n: ts.Node): void {
+      function visit(n: tsType.Node): void {
         if (ts.isObjectLiteralExpression(n)) {
           const start = script.base + n.getStart(script.sf)
           if (ranges.get(file)?.some(([lo,hi]) => lo <= start && script.base+n.end <= hi)) return
@@ -216,5 +227,5 @@ export function auditCatalogs(files: string[], problem: Problem, full: boolean) 
       visit(script.sf)
     }
   }
-  return { ranges, books, parsed }
+  return { ranges, books, parsed, linked }
 }

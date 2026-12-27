@@ -26,7 +26,6 @@ import path from 'path';
 import { execFileSync } from 'child_process';
 import { resolveNpmInvocation } from './desktop-stage-resources.ts';
 import { packPythonExtension } from '../lib/desktop-python-extension.ts';
-import { packQqExtension } from '../lib/desktop-qq-extension.ts';
 import { packLive2dExtension } from '../lib/desktop-live2d-extension.ts';
 import { acceleratorManifest, releaseAccelerators } from '../lib/desktop-sdcpp-distribution.ts';
 import { h3RuntimeManifest, releaseH3Engines } from '../lib/desktop-h3-distribution.ts';
@@ -356,8 +355,6 @@ async function main() {
   const extensionFiles = [
     ...(await packPythonExtension(ROOT, OUT_DIR,
       path.join(ROOT, 'desktop-tauri/src-tauri/resources/Extensions/python-extension.json'))),
-    ...(await packQqExtension(ROOT, OUT_DIR,
-      path.join(ROOT, 'desktop-tauri/src-tauri/resources/Extensions/qq-extension.json'))),
     ...(await packLive2dExtension(ROOT, OUT_DIR,
       path.join(ROOT, 'desktop-tauri/src-tauri/resources/Extensions/live2d-extension.json'))),
   ];

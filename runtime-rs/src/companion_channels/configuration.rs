@@ -400,10 +400,9 @@ fn bots_response(
         .iter()
         .map(|bot| status(app, storage, Some(bot)))
         .collect();
-    let qq_extension = crate::qq_extension::view(&app.config.app_root, &app.config.ai_workspace_root);
     match selected {
-        Some(bot) => json!({ "ok": true, "bot": status(app, storage, Some(bot)), "bots": list, "qqExtension": qq_extension }),
-        None => json!({ "ok": true, "bots": list, "qqExtension": qq_extension }),
+        Some(bot) => json!({ "ok": true, "bot": status(app, storage, Some(bot)), "bots": list, "qqExtension": Value::Null }),
+        None => json!({ "ok": true, "bots": list, "qqExtension": Value::Null }),
     }
 }
 

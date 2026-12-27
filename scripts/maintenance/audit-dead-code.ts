@@ -11,11 +11,78 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import ts from 'typescript';
+import { createHash, randomUUID } from 'node:crypto';
+import { createRequire } from 'node:module';
+import type tsType from 'typescript';
+
+const require = createRequire(import.meta.url);
+let _ts: typeof tsType | undefined;
+const loadTs = (): typeof tsType => (_ts ??= require('typescript') as typeof tsType);
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
-const SRC = path.join(ROOT, 'src');
 const EXTENSIONS = ['.ts', '.tsx', '.mts', '.js', '.mjs', '.vue', '.css', '.json'];
+const CACHE_VERSION = 1;
+const DEFAULT_CACHE_REL = '.cache/audit-dead-code.json';
+
+interface CachedExport {
+  name: string;
+  line: number;
+  kind: string;
+  lines: number;
+}
+
+interface CachedFileSummary {
+  size: string;
+  mtimeNs: string;
+  lines: number;
+  specifiers?: string[];
+  idCounts?: Record<string, number>;
+  exports?: CachedExport[];
+}
+
+interface DeadCodeCache {
+  version: number;
+  scriptSha256: string;
+  entries: Record<string, CachedFileSummary>;
+}
+
+let cachedScriptSha256: string | undefined;
+function getScriptSha256(): string {
+  if (!cachedScriptSha256) {
+    cachedScriptSha256 = createHash('sha256').update(fs.readFileSync(import.meta.filename)).digest('hex');
+  }
+  return cachedScriptSha256;
+}
+
+function loadCache(cachePath: string, scriptSha256: string): { entries: Record<string, CachedFileSummary>; loaded: boolean } {
+  try {
+    const raw = JSON.parse(fs.readFileSync(cachePath, 'utf8')) as Partial<DeadCodeCache>;
+    if (
+      raw
+      && raw.version === CACHE_VERSION
+      && raw.scriptSha256 === scriptSha256
+      && raw.entries
+      && typeof raw.entries === 'object'
+      && !Array.isArray(raw.entries)
+    ) {
+      return { entries: raw.entries as Record<string, CachedFileSummary>, loaded: true };
+    }
+  } catch {
+    // Missing, unreadable, or corrupt cache starts cold.
+  }
+  return { entries: Object.create(null) as Record<string, CachedFileSummary>, loaded: false };
+}
+
+function saveCache(cachePath: string, scriptSha256: string, entries: Record<string, CachedFileSummary>): void {
+  const tmp = `${cachePath}.tmp-${process.pid}-${randomUUID()}`;
+  try {
+    fs.mkdirSync(path.dirname(cachePath), { recursive: true });
+    fs.writeFileSync(tmp, JSON.stringify({ version: CACHE_VERSION, scriptSha256, entries }), 'utf8');
+    fs.renameSync(tmp, cachePath);
+  } catch {
+    try { fs.rmSync(tmp, { force: true }); } catch { /* ignore */ }
+  }
+}
 
 function walk(dir: string, out: string[] = []): string[] {
   if (!fs.existsSync(dir)) return out;
@@ -28,8 +95,8 @@ function walk(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-function toPosix(p: string): string {
-  return path.relative(ROOT, p).replaceAll('\\', '/');
+function toPosix(root: string, p: string): string {
+  return path.relative(root, p).replaceAll('\\', '/');
 }
 
 function extractSpecifiers(content: string): string[] {
@@ -52,13 +119,13 @@ function extractSpecifiers(content: string): string[] {
   return [...specs];
 }
 
-function resolveImport(fromFile: string, spec: string, knownFiles?: ReadonlySet<string>): string | null {
+function resolveImport(root: string, srcDir: string, fromFile: string, spec: string, knownFiles?: ReadonlySet<string>): string | null {
   const clean = spec.split('?')[0].split('#')[0];
   let base: string;
   if (clean.startsWith('@/')) {
-    base = path.join(SRC, clean.slice(2));
+    base = path.join(srcDir, clean.slice(2));
   } else if (clean.startsWith('/src/')) {
-    base = path.join(ROOT, clean.slice(1));
+    base = path.join(root, clean.slice(1));
   } else if (clean.startsWith('.')) {
     base = path.resolve(path.dirname(fromFile), clean);
   } else {
@@ -89,21 +156,21 @@ function resolveImport(fromFile: string, spec: string, knownFiles?: ReadonlySet<
   return null;
 }
 
-function findEntrypoints(): string[] {
+function findEntrypoints(root: string, srcDir: string): string[] {
   const entries = new Set<string>();
-  for (const name of fs.readdirSync(ROOT)) {
-    if (name.endsWith('.html')) entries.add(path.resolve(ROOT, name));
+  for (const name of fs.readdirSync(root)) {
+    if (name.endsWith('.html')) entries.add(path.resolve(root, name));
   }
   for (const rel of ['vite.config.ts', 'src/main.ts', 'src/vite-env.d.ts']) {
-    const full = path.join(ROOT, rel);
+    const full = path.join(root, rel);
     if (fs.existsSync(full)) entries.add(path.resolve(full));
   }
   for (const dir of ['scripts', 'tools']) {
-    for (const f of walk(path.join(ROOT, dir))) {
+    for (const f of walk(path.join(root, dir))) {
       if (/\.(?:[cm]?[jt]s|vue|html)$/.test(f)) entries.add(path.resolve(f));
     }
   }
-  for (const f of walk(SRC)) {
+  for (const f of walk(srcDir)) {
     if (/\.d\.ts$|\.test\.[cm]?[jt]s$/.test(f)) entries.add(path.resolve(f));
   }
   return [...entries];
@@ -117,132 +184,167 @@ interface DeadExport {
   lines: number;
 }
 
-function analyzeSymbols(srcTsFiles: string[], cachedTexts?: ReadonlyMap<string, string>) {
-  const corpusFiles = [
-    ...walk(SRC),
-    ...walk(path.join(ROOT, 'scripts')),
-    ...walk(path.join(ROOT, 'tools')),
-    ...walk(path.join(ROOT, 'types')),
-  ].filter(f => /\.(?:ts|tsx|mts|vue|js|mjs)$/.test(f));
-
-  const corpus = new Map<string, string>();
-  const idCount = new Map<string, number>();
-  const idFiles = new Map<string, Set<string>>();
+function tokenizeIdentifiers(text: string): Record<string, number> {
+  const counts = Object.create(null) as Record<string, number>;
   const idRe = /\b[A-Za-z_$][A-Za-z0-9_$]*\b/g;
-
-  for (const raw of corpusFiles) {
-    const f = path.resolve(raw);
-    let text = cachedTexts?.get(f);
-    if (text === undefined) {
-      try {
-        text = fs.readFileSync(f, 'utf8');
-      } catch {
-        continue;
-      }
-    }
-    corpus.set(f, text);
-    const seen = new Set<string>();
-    let m: RegExpExecArray | null;
-    while ((m = idRe.exec(text)) !== null) {
-      const id = m[0];
-      idCount.set(id, (idCount.get(id) || 0) + 1);
-      seen.add(id);
-    }
-    for (const id of seen) {
-      let set = idFiles.get(id);
-      if (!set) {
-        set = new Set();
-        idFiles.set(id, set);
-      }
-      set.add(f);
-    }
+  let m: RegExpExecArray | null;
+  while ((m = idRe.exec(text)) !== null) {
+    const id = m[0];
+    counts[id] = (counts[id] || 0) + 1;
   }
-
-  const deadExports: DeadExport[] = [];
-  let internalOnlyExports = 0;
-
-  for (const f of srcTsFiles) {
-    if (f.endsWith('.d.ts') || f.endsWith('.test.ts')) continue;
-    const text = corpus.get(f);
-    if (!text || !text.includes('export')) continue;
-    const sf = ts.createSourceFile(f, text, ts.ScriptTarget.ES2022, false);
-
-    const inspect = (name: string, node: ts.Node, kind: string) => {
-      const count = idCount.get(name) || 0;
-      const files = idFiles.get(name);
-      if (count === 1) {
-        const start = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
-        const end = sf.getLineAndCharacterOfPosition(node.getEnd()).line + 1;
-        deadExports.push({ file: toPosix(f), line: start, kind, name, lines: end - start + 1 });
-      } else if (files && files.size === 1 && files.has(f)) {
-        internalOnlyExports++;
-      }
-    };
-
-    for (const stmt of sf.statements) {
-      const mods = ts.canHaveModifiers(stmt) ? ts.getModifiers(stmt) : undefined;
-      if (!mods || !mods.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
-      if (
-        (ts.isFunctionDeclaration(stmt)
-          || ts.isClassDeclaration(stmt)
-          || ts.isInterfaceDeclaration(stmt)
-          || ts.isTypeAliasDeclaration(stmt)
-          || ts.isEnumDeclaration(stmt))
-        && stmt.name
-      ) {
-        inspect(stmt.name.text, stmt, ts.SyntaxKind[stmt.kind]);
-      } else if (ts.isVariableStatement(stmt)) {
-        for (const decl of stmt.declarationList.declarations) {
-          if (ts.isIdentifier(decl.name)) inspect(decl.name.text, stmt, 'Variable');
-        }
-      }
-    }
-  }
-
-  deadExports.sort((a, b) => b.lines - a.lines);
-  return { deadExports, internalOnlyExports };
+  return counts;
 }
 
-function analyze() {
-  const walkedSrc = walk(SRC).map(f => path.resolve(f));
+function extractFileExports(filePath: string, text: string): CachedExport[] {
+  if (!text.includes('export')) return [];
+  const ts = loadTs();
+  const sf = ts.createSourceFile(filePath, text, ts.ScriptTarget.ES2022, false);
+  const exports: CachedExport[] = [];
+  const record = (name: string, node: tsType.Node, kind: string) => {
+    const start = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
+    const end = sf.getLineAndCharacterOfPosition(node.getEnd()).line + 1;
+    exports.push({ name, line: start, kind, lines: end - start + 1 });
+  };
+  for (const stmt of sf.statements) {
+    const mods = ts.canHaveModifiers(stmt) ? ts.getModifiers(stmt) : undefined;
+    if (!mods || !mods.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
+    if (
+      (ts.isFunctionDeclaration(stmt)
+        || ts.isClassDeclaration(stmt)
+        || ts.isInterfaceDeclaration(stmt)
+        || ts.isTypeAliasDeclaration(stmt)
+        || ts.isEnumDeclaration(stmt))
+      && stmt.name
+    ) {
+      record(stmt.name.text, stmt, ts.SyntaxKind[stmt.kind]);
+    } else if (ts.isVariableStatement(stmt)) {
+      for (const decl of stmt.declarationList.declarations) {
+        if (ts.isIdentifier(decl.name)) record(decl.name.text, stmt, 'Variable');
+      }
+    }
+  }
+  return exports;
+}
+
+export interface AnalyzeOptions {
+  root?: string;
+  cachePath?: string | null;
+}
+
+export function analyze(options: AnalyzeOptions = {}) {
+  const root = path.resolve(options.root ?? ROOT);
+  const srcDir = path.join(root, 'src');
+  const cachePath = options.cachePath === null
+    ? null
+    : path.resolve(options.cachePath ?? path.join(root, DEFAULT_CACHE_REL));
+  const scriptSha256 = cachePath ? getScriptSha256() : '';
+  const loadedCache = cachePath ? loadCache(cachePath, scriptSha256) : { entries: Object.create(null) as Record<string, CachedFileSummary>, loaded: false };
+  const cacheEntries = loadedCache.entries;
+  const nextEntries = Object.create(null) as Record<string, CachedFileSummary>;
+  const statMemo = new Map<string, { size: string; mtimeNs: string } | null>();
+  const textMemo = new Map<string, string | null>();
+  let cacheDirty = !loadedCache.loaded;
+
+  const getStat = (absFile: string) => {
+    if (statMemo.has(absFile)) return statMemo.get(absFile)!;
+    try {
+      const st = fs.statSync(absFile, { bigint: true });
+      const val = st.isFile() ? { size: String(st.size), mtimeNs: String(st.mtimeNs) } : null;
+      statMemo.set(absFile, val);
+      return val;
+    } catch {
+      statMemo.set(absFile, null);
+      return null;
+    }
+  };
+
+  const getText = (absFile: string): string | null => {
+    if (textMemo.has(absFile)) return textMemo.get(absFile)!;
+    try {
+      const text = fs.readFileSync(absFile, 'utf8');
+      textMemo.set(absFile, text);
+      return text;
+    } catch {
+      textMemo.set(absFile, null);
+      return null;
+    }
+  };
+
+  const getSummary = (
+    absFile: string,
+    need: { specifiers?: boolean; idCounts?: boolean; exports?: boolean },
+  ): CachedFileSummary | null => {
+    const st = getStat(absFile);
+    if (!st) return null;
+    const rel = toPosix(root, absFile);
+    let summary = nextEntries[rel];
+    if (!summary) {
+      const existing = Object.hasOwn(cacheEntries, rel) ? cacheEntries[rel] : undefined;
+      if (existing && existing.size === st.size && existing.mtimeNs === st.mtimeNs) {
+        summary = existing;
+      } else {
+        const text = getText(absFile);
+        if (text === null) return null;
+        summary = { size: st.size, mtimeNs: st.mtimeNs, lines: text.split(/\r?\n/).length };
+        cacheDirty = true;
+      }
+      nextEntries[rel] = summary;
+    }
+    const needsText = (need.specifiers && summary.specifiers === undefined)
+      || (need.idCounts && summary.idCounts === undefined)
+      || (need.exports && summary.exports === undefined);
+    if (needsText) {
+      const text = getText(absFile);
+      if (text === null) return null;
+      if (need.specifiers && summary.specifiers === undefined) {
+        summary.specifiers = extractSpecifiers(text);
+        cacheDirty = true;
+      }
+      if (need.idCounts && summary.idCounts === undefined) {
+        summary.idCounts = tokenizeIdentifiers(text);
+        cacheDirty = true;
+      }
+      if (need.exports && summary.exports === undefined) {
+        summary.exports = extractFileExports(absFile, text);
+        cacheDirty = true;
+      }
+    }
+    return summary;
+  };
+
+  const walkedSrc = walk(srcDir).map(f => path.resolve(f));
   const allSrcFiles = walkedSrc.filter(f => /\.(?:ts|tsx|mts|js|mjs|vue|css)$/.test(f));
   const knownFiles = new Set<string>(walkedSrc);
   for (const dir of ['scripts', 'tools', 'types', 'data']) {
-    for (const f of walk(path.join(ROOT, dir))) knownFiles.add(path.resolve(f));
+    for (const f of walk(path.join(root, dir))) knownFiles.add(path.resolve(f));
   }
-  for (const name of fs.readdirSync(ROOT)) {
-    const full = path.resolve(ROOT, name);
+  for (const name of fs.readdirSync(root)) {
+    const full = path.resolve(root, name);
     try { if (fs.statSync(full).isFile()) knownFiles.add(full); } catch { /* ignore */ }
   }
 
   const visited = new Set<string>();
-  const fileTexts = new Map<string, string>();
-  const queue = findEntrypoints();
+  const queue = findEntrypoints(root, srcDir);
   const bareImports = new Set<string>();
 
   while (queue.length > 0) {
     const cur = queue.pop()!;
     if (visited.has(cur)) continue;
     visited.add(cur);
-    let text = '';
-    try {
-      text = fs.readFileSync(cur, 'utf8');
-    } catch {
-      continue;
-    }
-    fileTexts.set(cur, text);
-    for (const spec of extractSpecifiers(text)) {
+    const summary = getSummary(cur, { specifiers: true });
+    if (!summary?.specifiers) continue;
+    for (const spec of summary.specifiers) {
       if (spec.includes('*')) {
         const prefix = spec.split('*')[0];
         const baseDir = prefix.startsWith('@/')
-          ? path.join(SRC, prefix.slice(2))
+          ? path.join(srcDir, prefix.slice(2))
           : path.resolve(path.dirname(cur), prefix);
         for (const f of walk(baseDir)) {
           if (!visited.has(path.resolve(f))) queue.push(path.resolve(f));
         }
         continue;
       }
-      const resolved = resolveImport(cur, spec, knownFiles);
+      const resolved = resolveImport(root, srcDir, cur, spec, knownFiles);
       if (resolved) {
         if (!visited.has(resolved)) queue.push(resolved);
       } else if (!spec.startsWith('.') && !spec.startsWith('/') && !spec.startsWith('node:') && !spec.startsWith('http')) {
@@ -255,15 +357,56 @@ function analyze() {
   const deadFiles = allSrcFiles
     .filter(f => !visited.has(f))
     .map(f => ({
-      file: toPosix(f),
-      lines: (fileTexts.get(f) ?? fs.readFileSync(f, 'utf8')).split(/\r?\n/).length,
+      file: toPosix(root, f),
+      lines: getSummary(f, {})?.lines ?? 0,
     }))
     .sort((a, b) => b.lines - a.lines);
 
-  const srcTsFiles = allSrcFiles.filter(f => f.endsWith('.ts'));
-  const { deadExports, internalOnlyExports } = analyzeSymbols(srcTsFiles, fileTexts);
+  const corpusFiles = [
+    ...walkedSrc,
+    ...walk(path.join(root, 'scripts')),
+    ...walk(path.join(root, 'tools')),
+    ...walk(path.join(root, 'types')),
+  ].filter(f => /\.(?:ts|tsx|mts|vue|js|mjs)$/.test(f));
 
-  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')) as {
+  const idCount = new Map<string, number>();
+  const idFiles = new Map<string, Set<string>>();
+  for (const raw of corpusFiles) {
+    const f = path.resolve(raw);
+    const summary = getSummary(f, { idCounts: true });
+    if (!summary?.idCounts) continue;
+    for (const [id, count] of Object.entries(summary.idCounts)) {
+      idCount.set(id, (idCount.get(id) || 0) + count);
+      let set = idFiles.get(id);
+      if (!set) {
+        set = new Set();
+        idFiles.set(id, set);
+      }
+      set.add(f);
+    }
+  }
+
+  const srcTsFiles = allSrcFiles.filter(f => f.endsWith('.ts'));
+  const deadExports: DeadExport[] = [];
+  let internalOnlyExports = 0;
+
+  for (const f of srcTsFiles) {
+    if (f.endsWith('.d.ts') || f.endsWith('.test.ts')) continue;
+    const summary = getSummary(f, { exports: true });
+    if (!summary?.exports?.length) continue;
+    for (const exp of summary.exports) {
+      const count = idCount.get(exp.name) || 0;
+      const files = idFiles.get(exp.name);
+      if (count === 1) {
+        deadExports.push({ file: toPosix(root, f), line: exp.line, kind: exp.kind, name: exp.name, lines: exp.lines });
+      } else if (files && files.size === 1 && files.has(f)) {
+        internalOnlyExports++;
+      }
+    }
+  }
+  deadExports.sort((a, b) => b.lines - a.lines);
+
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')) as {
     dependencies?: Record<string, string>;
     overrides?: Record<string, unknown>;
   };
@@ -271,6 +414,13 @@ function analyze() {
   const unusedDeps = Object.keys(pkg.dependencies || {}).filter(
     dep => !bareImports.has(dep) && !overrideDeps.has(dep),
   );
+
+  if (cachePath) {
+    if (!cacheDirty && Object.keys(nextEntries).length !== Object.keys(cacheEntries).length) {
+      cacheDirty = true;
+    }
+    if (cacheDirty) saveCache(cachePath, scriptSha256, nextEntries);
+  }
 
   return {
     totalSrcFiles: allSrcFiles.length,
@@ -284,8 +434,9 @@ function analyze() {
 }
 
 function fixInternalExports(srcTsFiles: string[]) {
+  const ts = loadTs();
   const corpusFiles = [
-    ...walk(SRC),
+    ...walk(path.join(ROOT, 'src')),
     ...walk(path.join(ROOT, 'scripts')),
     ...walk(path.join(ROOT, 'tools')),
     ...walk(path.join(ROOT, 'types')),
@@ -359,7 +510,7 @@ function fixInternalExports(srcTsFiles: string[]) {
       } else if (ts.isVariableStatement(stmt)) {
         const decls = stmt.declarationList.declarations;
         if (decls.every(d => ts.isIdentifier(d.name))) {
-          names = decls.map(d => (d.name as ts.Identifier).text);
+          names = decls.map(d => (d.name as tsType.Identifier).text);
         }
       }
       if (!names.length) continue;
@@ -398,8 +549,10 @@ function main() {
   const fixExports = args.includes('--fix-exports');
 
   if (fixExports) {
-    const srcTsFiles = walk(SRC).filter(f => f.endsWith('.ts')).map(f => path.resolve(f));
+    fs.rmSync(path.join(ROOT, DEFAULT_CACHE_REL), { force: true });
+    const srcTsFiles = walk(path.join(ROOT, 'src')).filter(f => f.endsWith('.ts')).map(f => path.resolve(f));
     const result = fixInternalExports(srcTsFiles);
+    fs.rmSync(path.join(ROOT, DEFAULT_CACHE_REL), { force: true });
     if (asJson) {
       console.log(JSON.stringify({ ok: true, ...result }, null, 2));
     } else {

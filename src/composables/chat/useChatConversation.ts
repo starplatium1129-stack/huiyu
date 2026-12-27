@@ -1,4 +1,4 @@
-import { reactive, ref, watch } from 'vue'
+import { markRaw, reactive, ref, watch } from 'vue'
 import { createMessageId } from '../../config/characters.ts'
 import { textOnlyChatProvider } from '@/config/chatProviderIdentity'
 import { registerMaintenanceParticipant } from '@/platform/maintenanceParticipants'
@@ -122,9 +122,9 @@ export function useChatConversation(options: ChatConversationOptions) {
     const revision = inputRevision, reset = chatResetRevision()
     const greeting = options.selectedGreeting?.() || options.currentCharacter.value.greeting
     const greetingMid = !messages.length && greeting ? createMessageId() : undefined
-    if (greetingMid) messages.push({ role: 'assistant', content: greeting, mid: greetingMid, stopped: false })
-    const user: ChatMessage = { role: 'user', content: imageUrl || sendOptions.image ? tComposablesChat('sentImageMessageFormat', { text: text || tComposablesChat('sentImageFallbackText') }) : text,
-      mid: createMessageId(), stopped: false, ...(sendOptions.image ? { images: [{ ...sendOptions.image }] } : {}) }
+    if (greetingMid) messages.push(markRaw({ role: 'assistant', content: greeting, mid: greetingMid, stopped: false }))
+    const user: ChatMessage = markRaw({ role: 'user', content: imageUrl || sendOptions.image ? tComposablesChat('sentImageMessageFormat', { text: text || tComposablesChat('sentImageFallbackText') }) : text,
+      mid: createMessageId(), stopped: false, ...(sendOptions.image ? { images: [{ ...sendOptions.image }] } : {}) })
     messages.push(user)
     options.storage.trim(characterId)
     const assistant = createAssistant()

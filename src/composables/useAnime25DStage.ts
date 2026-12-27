@@ -289,8 +289,8 @@ export function useAnime25DStage(
   function uploadBananaFolder(files: readonly File[]): Promise<boolean> {
     const name = files[0]?.webkitRelativePath.split('/')[0] || tComposablesRoot('a25BananaPack')
     return installImport(name, async signal => {
-      const { importBananaRigFolder } = await import('@/anime25d/bananaRigImport')
-      return importBananaRigFolder(files, signal)
+      const { importBananaRigFolderAsync } = await import('@/anime25d/bananaRigLauncher')
+      return importBananaRigFolderAsync(files, signal)
     })
   }
 

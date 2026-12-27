@@ -1,7 +1,14 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { relative, resolve, sep } from 'node:path'
-import { parse, type SFCTemplateBlock } from '@vue/compiler-sfc'
-import ts from 'typescript'
+import type { SFCTemplateBlock } from '@vue/compiler-sfc'
+import type tsType from 'typescript'
+
+const require = createRequire(import.meta.url)
+let _ts: typeof tsType | undefined
+let _sfc: typeof import('@vue/compiler-sfc') | undefined
+export const loadTs = (): typeof tsType => (_ts ??= require('typescript') as typeof tsType)
+const loadSfc = () => (_sfc ??= require('@vue/compiler-sfc') as typeof import('@vue/compiler-sfc'))
 
 export const han = /\p{Script=Han}/u
 const sourceName = /\.(?:vue|[cm]?tsx?)$/i
@@ -28,17 +35,19 @@ export function collectFiles(path: string): string[] {
   return files.sort()
 }
 
-export interface Script { sf: ts.SourceFile; base: number }
+export interface Script { sf: tsType.SourceFile; base: number }
 export interface Document {
   file: string; path: string; text: string; template?: SFCTemplateBlock; scripts: Script[]
   at: (offset: number) => { line: number; column: number }
 }
 export type Problem = (file: string, line: number, message: string) => void
-export function scriptFile(file: string, text: string, lang: string): ts.SourceFile {
+export function scriptFile(file: string, text: string, lang: string): tsType.SourceFile {
+  const ts = loadTs()
   const kind = lang === 'tsx' ? ts.ScriptKind.TSX : lang === 'jsx' ? ts.ScriptKind.JSX : lang === 'js' ? ts.ScriptKind.JS : ts.ScriptKind.TS
   return ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, kind)
 }
 export function readDoc(file: string, problem: Problem): Document {
+  const ts = loadTs()
   const text = readFileSync(file, 'utf8'), path = displayPath(file)
   const starts = [0]
   for (let i = 0; i < text.length; i++) if (text.charCodeAt(i) === 10) starts.push(i + 1)
@@ -56,13 +65,13 @@ export function readDoc(file: string, problem: Problem): Document {
     if (!['js', 'ts', 'tsx', 'jsx'].includes(lang)) { problem(path, at(base).line, `Unsupported script language: ${lang}`); return }
     const sf = scriptFile(file, body, lang)
     // createSourceFile exposes the parser's diagnostics without constructing a Program/type checker.
-    for (const d of (sf as ts.SourceFile & { parseDiagnostics: readonly ts.Diagnostic[] }).parseDiagnostics)
+    for (const d of (sf as tsType.SourceFile & { parseDiagnostics: readonly tsType.Diagnostic[] }).parseDiagnostics)
       problem(path, at(base + (d.start ?? 0)).line, ts.flattenDiagnosticMessageText(d.messageText, ' '))
     doc.scripts.push({ sf, base })
   }
   if (!file.endsWith('.vue')) script(text, 0, file.endsWith('tsx') ? 'tsx' : 'ts')
   else {
-    const { descriptor, errors } = parse(text, { filename: file, sourceMap: false })
+    const { descriptor, errors } = loadSfc().parse(text, { filename: file, sourceMap: false })
     for (const error of errors) {
       const e = typeof error === 'string' ? { message: error } : error
       const loc = (e as { loc?: { start?: { line?: number } } }).loc
@@ -79,12 +88,14 @@ export function readDoc(file: string, problem: Problem): Document {
   }
   return doc
 }
-export function unbox<T extends ts.Expression>(node: T): ts.Expression {
-  let n: ts.Expression = node
+export function unbox<T extends tsType.Expression>(node: T): tsType.Expression {
+  const ts = loadTs()
+  let n: tsType.Expression = node
   while (ts.isAsExpression(n) || ts.isSatisfiesExpression(n) || ts.isParenthesizedExpression(n) ||
          ts.isNonNullExpression(n) || ts.isTypeAssertionExpression(n)) n = n.expression
   return n
 }
-export function staticName(n: ts.Node | undefined): string | undefined {
+export function staticName(n: tsType.Node | undefined): string | undefined {
+  const ts = loadTs()
   return n && (ts.isIdentifier(n) || ts.isStringLiteralLike(n) || ts.isNumericLiteral(n)) ? n.text : undefined
 }

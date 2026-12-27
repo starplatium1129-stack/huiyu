@@ -143,17 +143,9 @@ function Test-DirectDeploymentCurrent($Plan) {
 
 
 function Find-StaleDeploymentScript {
-  # Node 24 executes scripts/**/*.ts natively; only browser tools and the standalone QQ worker need emitted JS.
+  # Node 24 executes scripts/**/*.ts natively; only browser tools need emitted JS.
   $receipt = Join-Path $root '.cache\typescript-build\browser.json'
   if (-not (Test-Path -LiteralPath $receipt -PathType Leaf)) { return $receipt }
-  $qqSource = Join-Path $root 'scripts\maintenance\qq-sdk-worker.mts'
-  $qqOutput = Join-Path $root 'scripts\maintenance\qq-sdk-worker.mjs'
-  if ((Test-Path -LiteralPath $qqSource -PathType Leaf)) {
-    if (-not (Test-Path -LiteralPath $qqOutput -PathType Leaf)) { return 'scripts\maintenance\qq-sdk-worker.mts' }
-    if ((Get-Item -LiteralPath $qqSource).LastWriteTimeUtc -gt (Get-Item -LiteralPath $qqOutput).LastWriteTimeUtc) {
-      return 'scripts\maintenance\qq-sdk-worker.mts'
-    }
-  }
 }
 
 function Update-DesktopDeploymentScripts {

@@ -101,72 +101,133 @@ fn stage_overlay(
         return None;
     }
     let cache = target.parent()?;
-    let directory = target.file_name()?.to_str()?;
     std::fs::create_dir_all(cache).ok()?;
     reject_reparse_chain(cache, cache).ok()?;
 
-    // Fast path: if the cached directory already exists and is a regular
-    // directory, refresh only overlay DLLs when upgrading releases.
-    if target.is_dir() && reject_reparse_chain(cache, target).is_ok() {
-        let mut refreshed = true;
-        for &(name, src) in overlays {
-            let tmp_dll = target.join(format!(".{name}.tmp-{}", uuid::Uuid::new_v4().simple()));
-            if std::fs::copy(src, &tmp_dll).is_ok() {
-                let dest_dll = target.join(name);
-                let _ = std::fs::remove_file(&dest_dll);
-                if std::fs::rename(&tmp_dll, &dest_dll).is_err() {
-                    let _ = std::fs::remove_file(&tmp_dll);
-                    refreshed = false;
-                    break;
-                }
-            } else {
-                let _ = std::fs::remove_file(&tmp_dll);
-                refreshed = false;
-                break;
+    // Fast path FIRST: if `target` already exists and passes `verify_runtime_dir`
+    // (`fast_trust` hit in <2 ms), return immediately without copying anything.
+    if target.is_dir()
+        && reject_reparse_chain(cache, target).is_ok()
+        && let Ok(verified) = verify_runtime_dir(target, candidate, "sd-server.exe", cancel)
+    {
+        return Some(verified);
+    }
+
+    // In-place incremental refresh directly inside `target`: never hard-link
+    // stock files (which would mutate `links` and break `stock_lease.valid()`),
+    // and never double-hash via a throwaway `.stage-<uuid>` directory.
+    match std::fs::symlink_metadata(target) {
+        Ok(meta) => {
+            if !meta.is_dir() || reject_reparse_chain(cache, target).is_err() {
+                return None;
             }
         }
-        if refreshed
-            && let Ok(verified) = verify_runtime_dir(target, candidate, "sd-server.exe", cancel)
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            std::fs::create_dir(target).ok()?;
+            reject_reparse_chain(cache, target).ok()?;
+        }
+        Err(_) => return None,
+    }
+
+    let expected_binaries: std::collections::HashSet<String> = candidate
+        .server_files
+        .keys()
+        .map(|name| name.to_ascii_lowercase())
+        .collect();
+    for entry in std::fs::read_dir(target).ok()? {
+        if cancel.is_cancelled() {
+            return None;
+        }
+        let entry = entry.ok()?;
+        let path = entry.path();
+        let meta = std::fs::symlink_metadata(&path).ok()?;
+        if meta.file_type().is_symlink() || crate::onnx_runtime::reparse(&meta) {
+            return None;
+        }
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let lower = name.to_ascii_lowercase();
+        if (lower.ends_with(".dll") || lower.ends_with(".exe"))
+            && !expected_binaries.contains(&lower)
         {
-            return Some(verified);
+            std::fs::remove_file(&path).ok()?;
+        } else if name.starts_with('.') && name.contains(".tmp-") && meta.is_file() {
+            let _ = std::fs::remove_file(&path);
         }
     }
 
-    // Full clean staging: copy the verified stock files + overlay DLLs into
-    // a temporary directory under cache, verify every pinned file, then swap in.
-    let staging = cache.join(format!(".{directory}.stage-{}", uuid::Uuid::new_v4().simple()));
-    std::fs::create_dir_all(&staging).ok()?;
-    let copy_all = (|| -> std::io::Result<()> {
-        for name in candidate.server_files.keys() {
-            if cancel.is_cancelled() {
-                return Err(std::io::Error::new(std::io::ErrorKind::Interrupted, "cancelled"));
-            }
+    let entries: Vec<(&str, PathBuf, &str)> = candidate
+        .server_files
+        .iter()
+        .map(|(name, sha)| {
             let src = overlays
                 .iter()
-                .find_map(|&(overlay_name, path)| (overlay_name == name).then(|| path.to_path_buf()))
+                .find_map(|&(overlay_name, path)| {
+                    (overlay_name == name).then(|| path.to_path_buf())
+                })
                 .unwrap_or_else(|| stock_dir.join(name));
-            // A hard link changes the identity of the already leased stock file.
-            std::fs::copy(&src, staging.join(name))?;
-        }
-        Ok(())
-    })();
-    if copy_all.is_err() || verify_runtime_dir(&staging, candidate, "sd-server.exe", cancel).is_err() {
-        let _ = std::fs::remove_dir_all(&staging);
+            Some((name.as_str(), src, sha.as_str()?))
+        })
+        .collect::<Option<Vec<_>>>()?;
+
+    use rayon::prelude::*;
+    let missing_or_mismatched: Vec<(&str, PathBuf)> = entries
+        .par_iter()
+        .filter_map(|(name, src, expected_sha)| {
+            if cancel.is_cancelled() {
+                return Some((*name, src.clone()));
+            }
+            let dest = target.join(name);
+            let src_len = std::fs::symlink_metadata(src).ok().map(|meta| meta.len());
+            let matches = std::fs::symlink_metadata(&dest).ok().is_some_and(|meta| {
+                meta.is_file()
+                    && !meta.file_type().is_symlink()
+                    && !crate::onnx_runtime::reparse(&meta)
+                    && src_len.is_some_and(|len| len == meta.len())
+                    && reject_reparse_chain(target, &dest).is_ok()
+                    && acquire_file_lease(&dest, expected_sha, cancel).is_ok()
+            });
+            (!matches).then(|| (*name, src.clone()))
+        })
+        .collect();
+
+    if cancel.is_cancelled() {
         return None;
     }
-    if target.exists() {
-        let retired = cache.join(format!(".{directory}.old-{}", uuid::Uuid::new_v4().simple()));
-        if std::fs::rename(target, &retired).is_ok() {
-            let _ = std::fs::remove_dir_all(&retired);
-        } else {
-            let _ = std::fs::remove_dir_all(&staging);
-            return None;
-        }
-    }
-    if std::fs::rename(&staging, target).is_err() {
-        let _ = std::fs::remove_dir_all(&staging);
+
+    let copy_result: std::io::Result<()> = missing_or_mismatched
+        .par_iter()
+        .try_for_each(|(name, src)| {
+            if cancel.is_cancelled() {
+                return Err(std::io::Error::new(
+                    std::io::ErrorKind::Interrupted,
+                    "cancelled",
+                ));
+            }
+            let tmp = target.join(format!(".{name}.tmp-{}", uuid::Uuid::new_v4().simple()));
+            if let Err(error) = std::fs::copy(src, &tmp) {
+                let _ = std::fs::remove_file(&tmp);
+                return Err(error);
+            }
+            let dest = target.join(name);
+            if let Err(first_error) = std::fs::rename(&tmp, &dest) {
+                let _ = std::fs::remove_file(&dest);
+                if let Err(error) = std::fs::rename(&tmp, &dest) {
+                    let _ = std::fs::remove_file(&tmp);
+                    return Err(if error.kind() == std::io::ErrorKind::NotFound {
+                        first_error
+                    } else {
+                        error
+                    });
+                }
+            }
+            Ok(())
+        });
+    if copy_result.is_err() || cancel.is_cancelled() {
         return None;
     }
+
+    // Verify ONCE at the final canonical path so `fast_trust` caches the
+    // permanent `(canonical_path, Fingerprint)` for all subsequent launches.
     verify_runtime_dir(target, candidate, "sd-server.exe", cancel).ok()
 }
 
@@ -294,5 +355,121 @@ mod tests {
         assert!(!eligible(WeightPlacement::Disk, false, false, Some((8, 9))));
         assert!(eligible(WeightPlacement::MossCompact, false, false, Some((8, 9))));
         assert!(!eligible(WeightPlacement::AnimaResident, true, false, Some((7, 5))));
+    }
+
+    #[test]
+    fn stage_overlay_reuses_valid_target_and_refreshes_incrementally() {
+        use sha2::{Digest, Sha256};
+
+        let temp = tempfile::tempdir().unwrap();
+        let stock_dir = temp.path().join("stock");
+        let overlay_dir = temp.path().join("overlay");
+        let target_dir = temp.path().join("cache").join("sd-cpp-sm89-v1");
+        std::fs::create_dir_all(&stock_dir).unwrap();
+        std::fs::create_dir_all(&overlay_dir).unwrap();
+
+        let server_bytes = b"fake-sd-server-binary-v1";
+        let cuda_bytes = b"fake-cudart-dll-v1";
+        let overlay_v1 = b"fake-ada-sd-dll-v1";
+        let overlay_v2 = b"fake-ada-sd-dll-v2-upgraded";
+
+        let sha = |bytes: &[u8]| hex::encode(Sha256::digest(bytes));
+        std::fs::write(stock_dir.join("sd-server.exe"), server_bytes).unwrap();
+        std::fs::write(stock_dir.join("cudart64_12.dll"), cuda_bytes).unwrap();
+        std::fs::write(stock_dir.join(LIBRARY), b"stock-sd-dll").unwrap();
+        let overlay_path = overlay_dir.join(LIBRARY);
+        std::fs::write(&overlay_path, overlay_v1).unwrap();
+
+        let cancel = CancellationToken::new();
+        let stock_lease =
+            acquire_file_lease(&stock_dir.join("cudart64_12.dll"), &sha(cuda_bytes), &cancel)
+                .unwrap();
+
+        let make_variant = |dll_bytes: &[u8]| {
+            let mut server_files = serde_json::Map::new();
+            server_files.insert("sd-server.exe".into(), sha(server_bytes).into());
+            server_files.insert("cudart64_12.dll".into(), sha(cuda_bytes).into());
+            server_files.insert(LIBRARY.into(), sha(dll_bytes).into());
+            adapters::SdCppInstalledVariant {
+                variant: "cuda12".into(),
+                runtime_id: RUNTIME.into(),
+                backend: "cuda0".into(),
+                directory: "_runners/sd-cpp".into(),
+                server_files,
+            }
+        };
+
+        // 1. Cold stage copies all files without hard-linking stock files.
+        let v1 = make_variant(overlay_v1);
+        let (runner, leases) = stage_overlay(
+            &target_dir,
+            &stock_dir,
+            &[(LIBRARY, overlay_path.as_path())],
+            &v1,
+            &cancel,
+        )
+        .expect("cold stage_overlay should succeed");
+        assert_eq!(runner, target_dir.join("sd-server.exe").canonicalize().unwrap());
+        assert_eq!(leases.len(), 3);
+        #[cfg(windows)]
+        assert!(stock_lease.valid(), "stock lease must remain valid (no hard-link)");
+        drop(leases);
+
+        let cuda_file_before = std::fs::File::open(target_dir.join("cudart64_12.dll")).unwrap();
+        let cuda_id_before = huiyu_core::file_identity::file(&cuda_file_before).unwrap();
+        let cuda_ver_before = huiyu_core::file_identity::Version::of(&cuda_file_before).unwrap();
+        let dll_file_before = std::fs::File::open(target_dir.join(LIBRARY)).unwrap();
+        let dll_id_before = huiyu_core::file_identity::file(&dll_file_before).unwrap();
+        drop((cuda_file_before, dll_file_before));
+
+        // 2. Warm re-call returns immediately via verify_runtime_dir fast path without rewriting.
+        let (_runner2, leases2) = stage_overlay(
+            &target_dir,
+            &stock_dir,
+            &[(LIBRARY, overlay_path.as_path())],
+            &v1,
+            &cancel,
+        )
+        .expect("warm stage_overlay should reuse target");
+        assert_eq!(leases2.len(), 3);
+        drop(leases2);
+
+        let dll_file_warm = std::fs::File::open(target_dir.join(LIBRARY)).unwrap();
+        assert_eq!(
+            huiyu_core::file_identity::file(&dll_file_warm).unwrap(),
+            dll_id_before,
+            "warm path must not rewrite valid overlay DLL"
+        );
+        drop(dll_file_warm);
+
+        // 3. Incremental refresh removes unlisted DLLs and replaces only the upgraded overlay DLL.
+        std::fs::write(target_dir.join("unlisted_rogue.dll"), b"rogue").unwrap();
+        std::fs::write(&overlay_path, overlay_v2).unwrap();
+        let v2 = make_variant(overlay_v2);
+        let (_runner3, leases3) = stage_overlay(
+            &target_dir,
+            &stock_dir,
+            &[(LIBRARY, overlay_path.as_path())],
+            &v2,
+            &cancel,
+        )
+        .expect("incremental stage_overlay should succeed");
+        assert_eq!(leases3.len(), 3);
+        assert!(!target_dir.join("unlisted_rogue.dll").exists());
+        assert_eq!(std::fs::read(target_dir.join(LIBRARY)).unwrap(), overlay_v2);
+        drop(leases3);
+
+        let cuda_file_after = std::fs::File::open(target_dir.join("cudart64_12.dll")).unwrap();
+        assert_eq!(
+            huiyu_core::file_identity::file(&cuda_file_after).unwrap(),
+            cuda_id_before,
+            "untouched stock DLL must not be recopied"
+        );
+        assert!(
+            huiyu_core::file_identity::Version::of(&cuda_file_after).unwrap() == cuda_ver_before,
+            "untouched stock DLL version must remain unchanged"
+        );
+        #[cfg(windows)]
+        assert!(stock_lease.valid());
     }
 }

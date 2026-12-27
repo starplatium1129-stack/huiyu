@@ -16,7 +16,6 @@ mod http_reply;
 mod images;
 mod interrogate;
 mod maintenance;
-mod qq_extension;
 mod reference;
 mod remote_content;
 mod security;

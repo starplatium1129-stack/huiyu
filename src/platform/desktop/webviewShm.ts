@@ -55,6 +55,39 @@ export interface ShmPreviewFrameDescriptor {
 
 const ATTACH_SLOT_TIMEOUT_MS = 1500
 const CATALOG_IDLE_RELEASE_MS = 6000
+const SHM_FORMAT_BATCH_JSON_UTF8 = 5
+const MAX_CATALOG_BATCH_NAMES = 24
+
+interface ShmBatchCatalogItem {
+  name: string
+  ok: boolean
+  fallback: boolean
+  offset: number
+  length: number
+  etag?: string | null
+  version?: string | null
+}
+
+interface ShmBatchCatalogReceipt {
+  ok: boolean
+  fallback: boolean
+  channel: ShmChannelName
+  generation: number
+  slotIndex: number
+  frameVersion: number
+  seq: number
+  payloadFormat: number
+  payloadLength: number
+  items: ShmBatchCatalogItem[]
+}
+
+interface PendingCatalogRequest {
+  name: string
+  signal?: AbortSignal
+  resolve: (value: { text: string; status: number } | null) => void
+  settled: boolean
+  cleanup?: () => void
+}
 
 const PROJECTED_CATALOG_FILES = new Set([
   'popular-directory.json',
@@ -88,6 +121,8 @@ let runtimeUnsupported = false
 let catalogInflight = 0
 let catalogIdleTimer: ReturnType<typeof setTimeout> | undefined
 let pendingCatalogRelease = false
+let pendingCatalogBatch: PendingCatalogRequest[] = []
+let catalogBatchScheduled = false
 
 function webViewBridge(): WebView2Bridge | null {
   if (typeof window === 'undefined') return null
@@ -303,30 +338,116 @@ function extractProjectedCatalogName(url: string): string | null {
   return PROJECTED_CATALOG_FILES.has(name) ? name : null
 }
 
-/**
- * Attempts to read a projected read-only catalog JSON (`/data/<name>.json`) from
- * the WebView2 SharedBuffer channel populated directly from `catalog-derived-v1/*.rkyv`.
- * Returns `null` on any fallback condition so callers seamlessly use HTTP.
- */
-export async function readDesktopCatalogSlice(
-  url: string,
-  signal?: AbortSignal,
-): Promise<{ text: string; status: number } | null> {
-  if (signal?.aborted || !isWebViewShmSupported()) return null
-  const name = extractProjectedCatalogName(url)
-  if (!name) return null
-  clearTimeout(catalogIdleTimer)
-  catalogIdleTimer = undefined
-  catalogInflight += 1
+function finishCatalogRequest(
+  req: PendingCatalogRequest,
+  value: { text: string; status: number } | null,
+): void {
+  if (req.settled) return
+  req.settled = true
+  req.cleanup?.()
+  req.cleanup = undefined
+  req.resolve(value)
+  catalogInflight = Math.max(0, catalogInflight - 1)
+  if (catalogInflight === 0) {
+    if (pendingCatalogRelease) {
+      pendingCatalogRelease = false
+      void releaseShmChannel('catalog')
+    } else if (channelStates.has('catalog')) {
+      scheduleCatalogIdleRelease()
+    }
+  }
+}
+
+async function executeCatalogChunk(requests: PendingCatalogRequest[]): Promise<void> {
+  const active = requests.filter(req => !req.settled && !req.signal?.aborted)
+  for (const req of requests) {
+    if (!req.settled && req.signal?.aborted) {
+      finishCatalogRequest(req, null)
+    }
+  }
+  if (active.length === 0) return
+
+  const byName = new Map<string, PendingCatalogRequest[]>()
+  for (const req of active) {
+    const group = byName.get(req.name)
+    if (group) {
+      group.push(req)
+    } else {
+      byName.set(req.name, [req])
+    }
+  }
+  const uniqueNames = Array.from(byName.keys())
+
+  const failAll = () => {
+    for (const req of active) finishCatalogRequest(req, null)
+  }
+
   try {
     const channel = await ensureChannel('catalog')
-    if (!channel || signal?.aborted) return null
-    const receipt = await invokeHost<ShmFrameReceipt>('webview_shm_read_catalog', { name })
-    if (signal?.aborted || !receipt || !receipt.ok || receipt.fallback) return null
+    if (!channel) {
+      failAll()
+      return
+    }
+
+    if (uniqueNames.length === 1) {
+      const name = uniqueNames[0]!
+      const receipt = await invokeHost<ShmFrameReceipt>('webview_shm_read_catalog', { name })
+      if (!receipt || !receipt.ok || receipt.fallback) {
+        failAll()
+        return
+      }
+      const current = channelStates.get('catalog')
+      if (!current || current.generation !== receipt.generation) {
+        failAll()
+        return
+      }
+      const buffer = current.buffers[receipt.slotIndex]
+      if (!buffer) {
+        failAll()
+        return
+      }
+      const decoded = readShmPayloadZeroCopy(
+        buffer,
+        channelIdFor('catalog'),
+        receipt.slotIndex,
+        receipt.seq,
+        receipt.frameVersion,
+        receipt.payloadLength,
+        view => utf8Decoder.decode(view),
+      )
+      if (!decoded.ok) {
+        failAll()
+        return
+      }
+      for (const req of active) {
+        finishCatalogRequest(req, req.signal?.aborted ? null : { text: decoded.value, status: 200 })
+      }
+      return
+    }
+
+    const receipt = await invokeHost<ShmBatchCatalogReceipt>('webview_shm_read_catalog_batch', {
+      names: uniqueNames,
+    })
+    if (
+      !receipt
+      || !receipt.ok
+      || receipt.fallback
+      || receipt.payloadFormat !== SHM_FORMAT_BATCH_JSON_UTF8
+      || !Array.isArray(receipt.items)
+    ) {
+      failAll()
+      return
+    }
     const current = channelStates.get('catalog')
-    if (!current || current.generation !== receipt.generation) return null
+    if (!current || current.generation !== receipt.generation) {
+      failAll()
+      return
+    }
     const buffer = current.buffers[receipt.slotIndex]
-    if (!buffer) return null
+    if (!buffer) {
+      failAll()
+      return
+    }
     const decoded = readShmPayloadZeroCopy(
       buffer,
       channelIdFor('catalog'),
@@ -334,23 +455,103 @@ export async function readDesktopCatalogSlice(
       receipt.seq,
       receipt.frameVersion,
       receipt.payloadLength,
-      view => utf8Decoder.decode(view),
+      view => {
+        const texts = new Map<string, string>()
+        for (const item of receipt.items) {
+          if (
+            !item
+            || !item.ok
+            || item.fallback
+            || item.length <= 0
+            || item.offset < 0
+            || item.offset + item.length > view.byteLength
+          ) {
+            continue
+          }
+          texts.set(item.name, utf8Decoder.decode(view.subarray(item.offset, item.offset + item.length)))
+        }
+        return texts
+      },
     )
-    if (!decoded.ok) return null
-    return { text: decoded.value, status: 200 }
-  } catch {
-    return null
-  } finally {
-    catalogInflight = Math.max(0, catalogInflight - 1)
-    if (catalogInflight === 0) {
-      if (pendingCatalogRelease) {
-        pendingCatalogRelease = false
-        void releaseShmChannel('catalog')
-      } else if (channelStates.has('catalog')) {
-        scheduleCatalogIdleRelease()
-      }
+    if (!decoded.ok) {
+      failAll()
+      return
     }
+    for (const req of active) {
+      if (req.signal?.aborted) {
+        finishCatalogRequest(req, null)
+        continue
+      }
+      const text = decoded.value.get(req.name)
+      finishCatalogRequest(req, text !== undefined ? { text, status: 200 } : null)
+    }
+  } catch {
+    failAll()
   }
+}
+
+function flushCatalogBatch(): void {
+  catalogBatchScheduled = false
+  const drained = pendingCatalogBatch
+  pendingCatalogBatch = []
+  if (drained.length === 0) return
+
+  // Partition into batches of at most MAX_CATALOG_BATCH_NAMES unique catalog files.
+  const chunks: PendingCatalogRequest[][] = []
+  let currentChunk: PendingCatalogRequest[] = []
+  let currentUnique = new Set<string>()
+  for (const req of drained) {
+    if (!currentUnique.has(req.name) && currentUnique.size >= MAX_CATALOG_BATCH_NAMES) {
+      chunks.push(currentChunk)
+      currentChunk = []
+      currentUnique = new Set<string>()
+    }
+    currentChunk.push(req)
+    currentUnique.add(req.name)
+  }
+  if (currentChunk.length > 0) chunks.push(currentChunk)
+
+  for (const chunk of chunks) {
+    void executeCatalogChunk(chunk)
+  }
+}
+
+/**
+ * Attempts to read a projected read-only catalog JSON (`/data/<name>.json`) from
+ * the WebView2 SharedBuffer channel populated directly from `catalog-derived-v1/*.rkyv`.
+ * Coalesces concurrent requests arriving in the same microtask into a single
+ * `webview_shm_read_catalog_batch` IPC call. Returns `null` on any fallback
+ * condition so callers seamlessly use HTTP.
+ */
+export function readDesktopCatalogSlice(
+  url: string,
+  signal?: AbortSignal,
+): Promise<{ text: string; status: number } | null> {
+  if (signal?.aborted || !isWebViewShmSupported()) return Promise.resolve(null)
+  const name = extractProjectedCatalogName(url)
+  if (!name) return Promise.resolve(null)
+  clearTimeout(catalogIdleTimer)
+  catalogIdleTimer = undefined
+  catalogInflight += 1
+
+  return new Promise<{ text: string; status: number } | null>(resolve => {
+    const req: PendingCatalogRequest = {
+      name,
+      signal,
+      resolve,
+      settled: false,
+    }
+    if (signal) {
+      const onAbort = () => finishCatalogRequest(req, null)
+      signal.addEventListener('abort', onAbort, { once: true })
+      req.cleanup = () => signal.removeEventListener('abort', onAbort)
+    }
+    pendingCatalogBatch.push(req)
+    if (!catalogBatchScheduled) {
+      catalogBatchScheduled = true
+      queueMicrotask(flushCatalogBatch)
+    }
+  })
 }
 
 /**

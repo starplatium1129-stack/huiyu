@@ -28,6 +28,10 @@ export const LIGHT_PARTICLE_SCALE = 1.06
 export const PARTICLE_EDGE_SCALE = 1.08
 export const LIGHT_PARTICLE_EDGE_ALPHA = .24
 export const LIGHT_PARTICLE_TAIL_ALPHA = .16
+export const PARTICLE_INTERACTION_RADIUS = 105
+export const PARTICLE_REPULSION_FORCE = 1.8
+export const PARTICLE_SPRING = 0.01
+export const PARTICLE_DAMPING = 0.85
 
 export interface ParticleBodyPoint {
   x: number; y: number; prevX: number; prevY: number; targetX: number; targetY: number
@@ -302,16 +306,16 @@ export function retargetParticles(particles: RuntimeParticle[], shape: ParticleP
 export function simulateParticles(particles: RuntimeParticle[], elapsed: number, interactive: boolean,
   pointerActive: boolean, pointerX: number, pointerY: number): boolean {
   const step = elapsed / 16.67
-  const interactionRadius = 105
+  const interactionRadius = PARTICLE_INTERACTION_RADIUS
   const interactionRadiusSquared = interactionRadius * interactionRadius
-  const damping = Math.pow(0.85, step)
+  const damping = Math.pow(PARTICLE_DAMPING, step)
   let moving = pointerActive
 
   for (const particle of particles) {
     particle.prevX = particle.x
     particle.prevY = particle.y
-    particle.velocityX += (particle.targetX - particle.x) * 0.01 * step
-    particle.velocityY += (particle.targetY - particle.y) * 0.01 * step
+    particle.velocityX += (particle.targetX - particle.x) * PARTICLE_SPRING * step
+    particle.velocityY += (particle.targetY - particle.y) * PARTICLE_SPRING * step
 
     if (interactive && pointerActive) {
       const dx = particle.x - pointerX
@@ -321,7 +325,7 @@ export function simulateParticles(particles: RuntimeParticle[], elapsed: number,
         const distance = Math.sqrt(distanceSquared)
         const directionX = distance > 0.1 ? dx / distance : Math.cos(particle.phase)
         const directionY = distance > 0.1 ? dy / distance : Math.sin(particle.phase)
-        const force = (1 - distance / interactionRadius) ** 2 * 1.8
+        const force = (1 - distance / interactionRadius) ** 2 * PARTICLE_REPULSION_FORCE
         particle.velocityX += directionX * force * step
         particle.velocityY += directionY * force * step
       }

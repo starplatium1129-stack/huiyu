@@ -1,7 +1,12 @@
 import { basename, extname } from 'node:path'
-import { NodeTypes, type ElementNode, type TemplateChildNode } from '@vue/compiler-dom'
-import ts from 'typescript'
-import { han, scriptFile, slots, staticName, unbox, type Document, type Problem, type Script } from './source.mts'
+import { createRequire } from 'node:module'
+import type { ElementNode, TemplateChildNode } from '@vue/compiler-dom'
+import type tsType from 'typescript'
+import { han, loadTs, scriptFile, slots, staticName, unbox, type Document, type Problem, type Script } from './source.mts'
+
+const require = createRequire(import.meta.url)
+let _compilerDom: typeof import('@vue/compiler-dom') | undefined
+const loadCompilerDom = () => (_compilerDom ??= require('@vue/compiler-dom') as typeof import('@vue/compiler-dom'))
 
 export interface Hit {
   file: string; line: number; column: number; offset: number; kind: string; text: string
@@ -49,17 +54,27 @@ const techProp = /^(?:(?:[a-z]+_)*(?:id|key|path|url|class|regex)|id|key|slug|cl
 const nonUiString = /^(?:(?:(?:https?|wss?|ftp|data|file|mailto|blob):|\/\/|\.\.?\/|[A-Za-z]:[\\/]|\/(?:api|assets|models|src|data)\/)\S+)$/iu
 const technicalCalls = new Set(['querySelector', 'querySelectorAll', 'getElementById', 'getElementsByClassName', 'matches', 'closest', 'fetch', 'RegExp', 'URL', 'require', 'debug', 'trace'])
 const technicalFirst = new Set(['emit', '$emit', 'dispatchEvent', 'addEventListener', 'removeEventListener', 'setItem', 'getItem', 'removeItem', 'getAttribute', 'hasAttribute', 'has', 'startsWith', 'endsWith', 'includes', 'indexOf', 'match', 'matchAll', 'replace', 'replaceAll'])
-const comparisons = new Set<ts.SyntaxKind>([ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.InKeyword])
-function callee(n: ts.Expression): string {
+let _comparisons: Set<tsType.SyntaxKind> | undefined
+function getComparisons(): Set<tsType.SyntaxKind> {
+  if (!_comparisons) {
+    const ts = loadTs()
+    _comparisons = new Set<tsType.SyntaxKind>([ts.SyntaxKind.EqualsEqualsToken, ts.SyntaxKind.EqualsEqualsEqualsToken, ts.SyntaxKind.ExclamationEqualsToken, ts.SyntaxKind.ExclamationEqualsEqualsToken, ts.SyntaxKind.InKeyword])
+  }
+  return _comparisons
+}
+function callee(n: tsType.Expression): string {
+  const ts = loadTs()
   return ts.isPropertyAccessExpression(n) ? n.name.text : (staticName(n) ?? '')
 }
-function mutedCall(n: ts.Expression): boolean {
+function mutedCall(n: tsType.Expression): boolean {
+  const ts = loadTs()
   const path = n.getText().replace(/\?\./g, '.').replace(/\s/g, '')
   return n.kind === ts.SyntaxKind.ImportKeyword || technicalCalls.has(callee(n)) ||
     /^(?:(?:window|globalThis)\.)?(?:console|logger|debugLog)(?:\.|\[|$)/.test(path) ||
     /(?:^|\.)classList\.(?:add|remove|toggle|replace|contains)$|\.style\.(?:setProperty|getPropertyValue)$/.test(path)
 }
-function isIgnoredChild(n: ts.Node): boolean {
+function isIgnoredChild(n: tsType.Node): boolean {
+  const ts = loadTs()
   const p = n.parent
   if (!p) return false
   if ((ts.isPropertyAssignment(p) || ts.isBindingElement(p) || ts.isPropertyDeclaration(p) ||
@@ -67,7 +82,7 @@ function isIgnoredChild(n: ts.Node): boolean {
   if ((ts.isPropertyAssignment(p) || ts.isPropertyDeclaration(p) || ts.isVariableDeclaration(p)) && p.initializer === n && techProp.test(staticName(p.name) || '')) return true
   if (ts.isElementAccessExpression(p) && p.argumentExpression === n) return true
   if ((ts.isCaseClause(p) || ts.isComputedPropertyName(p)) && p.expression === n) return true
-  if (ts.isBinaryExpression(p) && comparisons.has(p.operatorToken.kind)) return true
+  if (ts.isBinaryExpression(p) && getComparisons().has(p.operatorToken.kind)) return true
   if (ts.isBinaryExpression(p) && p.operatorToken.kind === ts.SyntaxKind.EqualsToken && p.right === n) {
     const left = unbox(p.left)
     if (ts.isPropertyAccessExpression(left) && techProp.test(left.name.text)) return true
@@ -81,8 +96,9 @@ function isIgnoredChild(n: ts.Node): boolean {
   }
   return false
 }
-function hintAt(n: ts.Node): string {
-  for (let edge: ts.Node | undefined = n; edge && !ts.isSourceFile(edge); edge = edge.parent) {
+function hintAt(n: tsType.Node): string {
+  const ts = loadTs()
+  for (let edge: tsType.Node | undefined = n; edge && !ts.isSourceFile(edge); edge = edge.parent) {
     if (ts.isPropertyAssignment(edge) || ts.isVariableDeclaration(edge) || ts.isFunctionDeclaration(edge) || ts.isMethodDeclaration(edge)) {
       const name = staticName(edge.name)
       if (name && /^[a-z][a-z\d]*$/i.test(name)) return name
@@ -117,6 +133,8 @@ function suggestion(file: string, context: string, text: string): string {
 }
 
 export function extract(doc: Document, catalogRanges: Range[]): Hit[] {
+  const ts = loadTs()
+  const { NodeTypes } = loadCompilerDom()
   const hits: Hit[] = []
   function hit(offset: number, raw: string, kind: string, hint: string): void {
     const text = normalize(raw)
@@ -124,7 +142,7 @@ export function extract(doc: Document, catalogRanges: Range[]): Hit[] {
     hits.push({ file: doc.path, ...doc.at(offset), offset, kind, text, suggestedKey: suggestion(doc.path, hint, text), placeholders: slots(text) })
   }
   function scan({sf, base}: Script, kind: string, hint?: string): void {
-    function visit(n: ts.Node): void {
+    function visit(n: tsType.Node): void {
       if (ts.isTypeNode(n) || ts.isImportDeclaration(n) || ts.isExportDeclaration(n) ||
           ts.isEnumDeclaration(n) || isIgnoredChild(n)) return
       if ((ts.isCallExpression(n) || ts.isNewExpression(n)) && mutedCall(n.expression)) return
@@ -141,8 +159,8 @@ export function extract(doc: Document, catalogRanges: Range[]): Hit[] {
         return
       }
       if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.PlusToken) {
-        const terms: ts.Expression[] = []
-        function unpack(e: ts.Expression): void {
+        const terms: tsType.Expression[] = []
+        function unpack(e: tsType.Expression): void {
           const v = unbox(e)
           if (ts.isBinaryExpression(v) && v.operatorToken.kind === ts.SyntaxKind.PlusToken) { unpack(v.left); unpack(v.right) }
           else terms.push(v)

@@ -12,9 +12,10 @@ import { runtimeFetch } from '@/platform/runtimeUrl';
 import { getDesktopCapabilities } from '@/platform/desktop/capabilities';
 import { artworkRepository } from '@/storage/artworkRepository';
 import { buildArtworkFileName } from '@/utils/artworkDownload';
-import { formatA1111Parameters, injectPngMetadata } from '@/utils/pngMetadata';
+import { formatA1111Parameters, injectPngMetadata, injectPngMetadataBlob } from '@/utils/pngMetadata';
 import { imageFormat } from '@/utils/imageMedia';
-import { buildStoreZip, type ZipStoreEntry } from '@/utils/zipStore';
+import { buildStoreZip, buildStoreZipFromBlobs, type ZipBlobEntry } from '@/utils/zipStore';
+import type { GalleryExportZipReply, GalleryExportZipRequest } from '@/workers/galleryExport.worker';
 import type { useGalleryWorkspace } from './useGalleryWorkspace';
 import { tComposablesGallery } from '@/i18n/composablesGallery';
 
@@ -348,6 +349,72 @@ interface PreparedArtworkDownload {
   mtime: Date;
 }
 
+interface PreparedArtworkBlob {
+  blob: Blob;
+  fileName: string;
+  mime: string;
+  metadataWritten: boolean;
+  mtime: Date;
+}
+
+const BULK_EXPORT_CONCURRENCY = 4;
+
+async function buildStoreZipOffMainThread(entries: readonly ZipBlobEntry[], signal: AbortSignal): Promise<Blob> {
+  signal.throwIfAborted();
+  if (typeof Worker === 'undefined') {
+    const zipEntries = await Promise.all(entries.map(async entry => ({
+      name: entry.name,
+      data: new Uint8Array(await entry.blob.arrayBuffer()),
+      mtime: entry.mtime,
+    })));
+    signal.throwIfAborted();
+    return buildStoreZip(zipEntries);
+  }
+  try {
+    return await new Promise<Blob>((resolve, reject) => {
+      const worker = new Worker(new URL('../../workers/galleryExport.worker.ts', import.meta.url), { type: 'module' });
+      let settled = false;
+      const cleanup = () => {
+        signal.removeEventListener('abort', onAbort);
+        worker.terminate();
+      };
+      const onAbort = () => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(signal.reason ?? new DOMException('Aborted', 'AbortError'));
+      };
+      signal.addEventListener('abort', onAbort, { once: true });
+      if (signal.aborted) { onAbort(); return; }
+      worker.onmessage = (event: MessageEvent<GalleryExportZipReply>) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        if ('blob' in event.data) resolve(event.data.blob);
+        else reject(new Error(event.data.error));
+      };
+      worker.onerror = (event: ErrorEvent) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        reject(event.error ?? new Error(event.message || 'ZIP worker failed'));
+      };
+      const payload: GalleryExportZipRequest = {
+        id: 1,
+        entries: entries.map(entry => ({
+          name: entry.name,
+          blob: entry.blob,
+          mtimeMs: (entry.mtime ?? new Date()).getTime(),
+        })),
+      };
+      worker.postMessage(payload);
+    });
+  } catch (error) {
+    if (signal.aborted) throw error;
+    return buildStoreZipFromBlobs(entries);
+  }
+}
+
 interface WritableDirectoryHandle {
   getFileHandle(name: string, options?: { create?: boolean }): Promise<{
     createWritable(): Promise<{ write(data: BufferSource | Blob): Promise<void>; close(): Promise<void> }>;
@@ -438,7 +505,7 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
     return await showCopyResult(copyText(item.prompt), tComposablesGallery('gmPromptCopied')) && !disposed && viewActive && current.value?.id === item.id;
   }
 
-  async function prepareArtworkDownload(selected: ArtworkRecord, signal: AbortSignal): Promise<PreparedArtworkDownload> {
+  async function loadArtworkBlobAndMeta(selected: ArtworkRecord, signal: AbortSignal) {
     let item = { ...selected };
     if (item._gallerySummary) {
       const complete = await artworkRepository.readArtwork(item.id, signal);
@@ -464,9 +531,9 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
       rawBlob = await response.blob();
     }
     signal.throwIfAborted();
-    const buffer = await rawBlob.arrayBuffer();
+    const headerBuffer = await rawBlob.slice(0, 12).arrayBuffer();
     signal.throwIfAborted();
-    const format = imageFormat(buffer);
+    const format = imageFormat(headerBuffer);
     const ts = stamp(item);
     const fileName = buildArtworkFileName({
       title: sceneTitle(item.scene, item),
@@ -487,12 +554,36 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
       model: item.model ? String(item.model) : undefined,
       character: item.character ? String(item.character) : undefined,
     });
+    return { rawBlob, format, fileName, metaText, mtime: ts > 0 ? new Date(ts) : new Date() };
+  }
+
+  async function prepareArtworkBlob(selected: ArtworkRecord, signal: AbortSignal): Promise<PreparedArtworkBlob> {
+    const { rawBlob, format, fileName, metaText, mtime } = await loadArtworkBlobAndMeta(selected, signal);
+    let blob = rawBlob.type === format.mime ? rawBlob : rawBlob.slice(0, rawBlob.size, format.mime);
+    let metadataWritten = false;
+    if (format.ext === 'png' && metaText) {
+      try {
+        const injected = await injectPngMetadataBlob(blob, metaText);
+        signal.throwIfAborted();
+        if (injected) { blob = injected; metadataWritten = true; }
+      } catch {
+        if (signal.aborted) throw signal.reason ?? new DOMException('Aborted', 'AbortError');
+        /* 原始字节仍可保存 */
+      }
+    }
+    return { blob, fileName, mime: format.mime, metadataWritten, mtime };
+  }
+
+  async function prepareArtworkDownload(selected: ArtworkRecord, signal: AbortSignal): Promise<PreparedArtworkDownload> {
+    const { rawBlob, format, fileName, metaText, mtime } = await loadArtworkBlobAndMeta(selected, signal);
+    const buffer = await rawBlob.arrayBuffer();
+    signal.throwIfAborted();
     let data = new Uint8Array(buffer);
     let metadataWritten = false;
     if (format.ext === 'png' && metaText) {
       try { data = injectPngMetadata(buffer, metaText); metadataWritten = true; } catch { /* 原始字节仍可保存 */ }
     }
-    return { data, fileName, mime: format.mime, metadataWritten, mtime: ts > 0 ? new Date(ts) : new Date() };
+    return { data, fileName, mime: format.mime, metadataWritten, mtime };
   }
 
   const downloading = ref(false);
@@ -507,10 +598,10 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
     const desktop = getDesktopCapabilities();
     const canNotify = () => !disposed && viewActive && downloadController === controller;
     try {
-      const prepared = await prepareArtworkDownload(selected, controller.signal);
-      const detail = prepared.metadataWritten ? tComposablesGallery('gmMetaEmbedded') : tComposablesGallery('gmMetaOriginal');
-      controller.signal.throwIfAborted();
       if (desktop) {
+        const prepared = await prepareArtworkDownload(selected, controller.signal);
+        const detail = prepared.metadataWritten ? tComposablesGallery('gmMetaEmbedded') : tComposablesGallery('gmMetaOriginal');
+        controller.signal.throwIfAborted();
         try {
           const result = await desktop.saveImage({ data: prepared.data, name: prepared.fileName });
           if (!canNotify()) return;
@@ -520,9 +611,15 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
         } catch {
           if (controller.signal.aborted) return;
         }
+        controller.signal.throwIfAborted();
+        triggerBlobDownload(new Blob([prepared.data as Uint8Array<ArrayBuffer>], { type: prepared.mime }), prepared.fileName, controller.signal);
+        showToast(tComposablesGallery('gmDownloadStarted', { detail }));
+        return;
       }
+      const prepared = await prepareArtworkBlob(selected, controller.signal);
+      const detail = prepared.metadataWritten ? tComposablesGallery('gmMetaEmbedded') : tComposablesGallery('gmMetaOriginal');
       controller.signal.throwIfAborted();
-      triggerBlobDownload(new Blob([prepared.data as Uint8Array<ArrayBuffer>], { type: prepared.mime }), prepared.fileName, controller.signal);
+      triggerBlobDownload(prepared.blob, prepared.fileName, controller.signal);
       showToast(tComposablesGallery('gmDownloadStarted', { detail }));
     } catch (error) {
       if (canNotify() && !controller.signal.aborted) {
@@ -603,41 +700,62 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
 
       let savedCount = 0;
       let failedCount = 0;
+      let completedCount = 0;
+      let nextIndex = 0;
       const usedBrowserNames = new Set<string>();
-      const zipEntries: ZipStoreEntry[] = [];
+      const zipSlots: Array<ZipBlobEntry | undefined> = new Array(selectedItems.length);
 
-      for (let i = 0; i < selectedItems.length; i++) {
+      const processItem = async (index: number) => {
         controller.signal.throwIfAborted();
-        const item = selectedItems[i]!;
+        const item = selectedItems[index]!;
         try {
-          const prepared = await prepareArtworkDownload(item, controller.signal);
-          controller.signal.throwIfAborted();
           if (exportToken && desktop?.saveImageToExportDir) {
+            const prepared = await prepareArtworkDownload(item, controller.signal);
+            controller.signal.throwIfAborted();
             const result = await desktop.saveImageToExportDir({ token: exportToken, data: prepared.data, name: prepared.fileName });
             controller.signal.throwIfAborted();
             if (!result.saved) throw new Error(result.error || tComposablesGallery('gmSaveFailedShort'));
             savedCount++;
           } else if (dirHandle) {
+            const prepared = await prepareArtworkBlob(item, controller.signal);
+            controller.signal.throwIfAborted();
+            // Allocate unique filename synchronously before any async directory write.
             const fileName = uniqueDirectoryFileName(prepared.fileName, usedBrowserNames);
             const fileHandle = await dirHandle.getFileHandle(fileName, { create: true });
             const writable = await fileHandle.createWritable();
             try {
-              await writable.write(prepared.data as Uint8Array<ArrayBuffer>);
+              await writable.write(prepared.blob);
             } finally {
               await writable.close();
             }
             savedCount++;
           } else {
-            zipEntries.push({ name: prepared.fileName, data: prepared.data, mtime: prepared.mtime });
+            const prepared = await prepareArtworkBlob(item, controller.signal);
+            controller.signal.throwIfAborted();
+            zipSlots[index] = { name: prepared.fileName, blob: prepared.blob, mtime: prepared.mtime };
             savedCount++;
           }
         } catch (error) {
           if (controller.signal.aborted) throw error;
           failedCount++;
           console.warn('[gallery] bulk download skipped artwork', item.id, error);
+        } finally {
+          completedCount++;
+          if (!controller.signal.aborted) {
+            bulkDownloadProgress.value = { done: completedCount, total: selectedItems.length };
+          }
         }
-        bulkDownloadProgress.value = { done: i + 1, total: selectedItems.length };
-      }
+      };
+
+      const workerCount = Math.min(BULK_EXPORT_CONCURRENCY, selectedItems.length);
+      await Promise.all(Array.from({ length: workerCount }, async () => {
+        while (true) {
+          controller.signal.throwIfAborted();
+          const index = nextIndex++;
+          if (index >= selectedItems.length) return;
+          await processItem(index);
+        }
+      }));
 
       controller.signal.throwIfAborted();
       if (!savedCount) {
@@ -645,8 +763,10 @@ export function useGalleryExports({ current, visible, history, selectedIds, stam
         return;
       }
 
+      const zipEntries = zipSlots.filter((entry): entry is ZipBlobEntry => Boolean(entry));
       if (zipEntries.length) {
-        const zipBlob = buildStoreZip(zipEntries);
+        const zipBlob = await buildStoreZipOffMainThread(zipEntries, controller.signal);
+        controller.signal.throwIfAborted();
         triggerBlobDownload(zipBlob, buildBatchArchiveName(zipEntries.length), controller.signal);
         if (canNotify()) {
           showToast(

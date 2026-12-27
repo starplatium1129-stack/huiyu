@@ -121,6 +121,7 @@ pub struct GatewaySupervisor {
     authenticated_port: Mutex<Option<u16>>,
     authenticated: AtomicBool,
     active_port: Mutex<u16>,
+    host_http: reqwest::Client,
 }
 
 impl GatewaySupervisor {
@@ -132,6 +133,16 @@ impl GatewaySupervisor {
         on_output: impl Fn(&str, &str) + Send + Sync + 'static,
         on_render_pressure: impl Fn(bool) + Send + Sync + 'static,
     ) -> Self {
+        if rustls::crypto::CryptoProvider::get_default().is_none() {
+            let _ = rustls::crypto::ring::default_provider().install_default();
+        }
+        let host_http = reqwest::Client::builder()
+            .no_proxy()
+            .http1_only()
+            .pool_max_idle_per_host(4)
+            .tcp_nodelay(true)
+            .build()
+            .unwrap_or_else(|_| reqwest::Client::new());
         Self {
             cwd,
             runtime_path,
@@ -148,6 +159,7 @@ impl GatewaySupervisor {
             authenticated: AtomicBool::new(false),
             identity_token: Mutex::new(if cfg!(debug_assertions) { std::env::var("AICS_DESKTOP_ATTACH_TOKEN").ok() } else { None }),
             active_port: Mutex::new(port),
+            host_http,
         }
     }
     pub fn base_url(&self) -> String {
@@ -182,16 +194,89 @@ impl GatewaySupervisor {
                 && self.owns_gateway() == owned
         };
         if !is_current() { return Ok(None); }
-        // Each bootstrap proves this snapshot with a fresh challenge. A cached
-        // authenticated flag cannot authorize a private host action.
-        let healthy = authenticated_health(port, &secret, HEALTH_TIMEOUT);
-        if !is_current() { return Ok(None); }
-        self.authenticated.store(healthy, Ordering::SeqCst);
-        if !healthy { return Ok(None); }
-        let payload = host::request(&origin, &secret, payload)?;
+        let reply = match host::request_verified(&origin, &secret, payload) {
+            Ok(reply) => reply,
+            Err(error) if error == "HOST_UNAVAILABLE" => {
+                if is_current() {
+                    self.authenticated.store(false, Ordering::SeqCst);
+                }
+                return Ok(None);
+            }
+            Err(error) => {
+                if error == "HOST_IDENTITY_UNAVAILABLE" && is_current() {
+                    self.authenticated.store(false, Ordering::SeqCst);
+                }
+                return Err(error);
+            }
+        };
+        if !is_current() { return Err("HOST_IDENTITY_UNAVAILABLE".into()); }
+        if reply.verified_by_header {
+            self.authenticated.store(true, Ordering::SeqCst);
+        } else {
+            // Backward compatibility for older runtimes without response-header HMAC.
+            let healthy = authenticated_health(port, &secret, HEALTH_TIMEOUT);
+            if !is_current() { return Ok(None); }
+            self.authenticated.store(healthy, Ordering::SeqCst);
+            if !healthy { return Ok(None); }
+        }
         if !is_current() { return Err("HOST_IDENTITY_UNAVAILABLE".into()); }
         Ok(Some(GatewayHostResponse {
-            payload,
+            payload: reply.payload,
+            runtime_epoch: host::epoch(&secret),
+            origin,
+            owned,
+        }))
+    }
+
+    pub async fn host_request_async(
+        &self,
+        payload: serde_json::Value,
+    ) -> Result<Option<GatewayHostResponse>, String> {
+        let generation = self.stop_generation.load(Ordering::SeqCst);
+        let Some(secret) = self.identity_token.recover_lock().clone() else { return Ok(None); };
+        let port = self.port();
+        let origin = format!("http://{GATEWAY_HOST}:{port}");
+        let owned = self.owns_gateway();
+        let is_current = || {
+            !self.stopping.load(Ordering::SeqCst)
+                && self.stop_generation.load(Ordering::SeqCst) == generation
+                && self.port() == port
+                && self.identity_token.recover_lock().as_ref() == Some(&secret)
+                && self.owns_gateway() == owned
+        };
+        if !is_current() { return Ok(None); }
+        let reply = match host::request_async(&self.host_http, &origin, &secret, payload).await {
+            Ok(reply) => reply,
+            Err(error) if error == "HOST_UNAVAILABLE" => {
+                if is_current() {
+                    self.authenticated.store(false, Ordering::SeqCst);
+                }
+                return Ok(None);
+            }
+            Err(error) => {
+                if error == "HOST_IDENTITY_UNAVAILABLE" && is_current() {
+                    self.authenticated.store(false, Ordering::SeqCst);
+                }
+                return Err(error);
+            }
+        };
+        if !is_current() { return Err("HOST_IDENTITY_UNAVAILABLE".into()); }
+        if reply.verified_by_header {
+            self.authenticated.store(true, Ordering::SeqCst);
+        } else {
+            let secret_clone = secret.clone();
+            let healthy = tauri::async_runtime::spawn_blocking(move || {
+                authenticated_health(port, &secret_clone, HEALTH_TIMEOUT)
+            })
+            .await
+            .unwrap_or(false);
+            if !is_current() { return Ok(None); }
+            self.authenticated.store(healthy, Ordering::SeqCst);
+            if !healthy { return Ok(None); }
+        }
+        if !is_current() { return Err("HOST_IDENTITY_UNAVAILABLE".into()); }
+        Ok(Some(GatewayHostResponse {
+            payload: reply.payload,
             runtime_epoch: host::epoch(&secret),
             origin,
             owned,

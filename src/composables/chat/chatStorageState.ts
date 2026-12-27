@@ -1,4 +1,5 @@
-import type { ChatState } from '@/types/chatState'
+import { isReactive, markRaw } from 'vue'
+import type { ChatConversation, ChatMessage, ChatState } from '@/types/chatState'
 export type { ChatProvider, ChatToolTraceEntry, ChatReplyVariant, ChatMessage, ChatBranch, ChatConversation, ChatState } from '@/types/chatState'
 import { STORAGE_VERSION, MAX_LOCAL_MESSAGES, createMessageId } from '@/config/characters'
 import { DEFAULT_CHAT_API_BASE_URL, DEFAULT_CHAT_API_MODEL } from '@/config/chatProviderIdentity'
@@ -44,4 +45,31 @@ export function createChatNormalizeOptions(characterIds: string[]) {
     createMessageId,
     normalizeOutfit: normalizeCompanionOutfit,
   }
+}
+
+/** Mark a settled historical message raw so Vue skips deep reactive proxying.
+ * Never call on an active streaming assistant message. */
+export function markRawMessage(message: ChatMessage): ChatMessage {
+  const plain = isReactive(message) ? JSON.parse(JSON.stringify(message)) as ChatMessage : message
+  return markRaw(plain)
+}
+
+export function markRawMessages(messages: readonly ChatMessage[]): ChatMessage[] {
+  return messages.map(markRawMessage)
+}
+
+export function markRawConversation(conversation: ChatConversation): ChatConversation {
+  return {
+    ...conversation,
+    branches: conversation.branches.map(branch => ({
+      ...branch,
+      messages: markRawMessages(branch.messages),
+    })),
+  }
+}
+
+export function markRawConversations(conversations: Record<string, ChatConversation>): Record<string, ChatConversation> {
+  return Object.fromEntries(
+    Object.entries(conversations).map(([char, conv]) => [char, markRawConversation(conv)]),
+  )
 }

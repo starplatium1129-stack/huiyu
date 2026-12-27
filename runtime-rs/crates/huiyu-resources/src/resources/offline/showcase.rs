@@ -1,5 +1,5 @@
 mod merge;
-use merge::{bytes_entry, merge};
+use merge::merge;
 use super::{
     Error, Result, Value, fs, json,
     paths::Paths,
@@ -8,10 +8,10 @@ use super::{
 use crate::resources::{
     digest, equal,
     lifecycle::{Operation, copy},
-    manifest::{self, Entry, Manifest},
+    manifest::{self, Entry, Manifest, VerifiedFile, VerifiedTree},
 };
-use sha2::{Digest, Sha256};
-use std::{collections::HashMap, io::Read, path::Path};
+use rayon::prelude::*;
+use std::{collections::HashMap, path::Path};
 use tokio_util::sync::CancellationToken;
 
 /// Installed showcases are editable. Check their current references, rather
@@ -165,41 +165,12 @@ pub(super) fn baseline(paths: &Paths, release: &Release) -> Result<()> {
     }
     Ok(())
 }
-fn inventory(op: &Operation, root: &Path) -> Result<Manifest> {
-    fn visit(op: &Operation, root: &Path, folder: &Path, entries: &mut Vec<Entry>) -> Result<()> {
-        super::config::cancelled(&op.cancel)?;
-        fs::safe(folder, false, false)?;
-        for item in std::fs::read_dir(folder)? {
-            super::config::cancelled(&op.cancel)?;
-            let path = item?.path();
-            let relative = path
-                .strip_prefix(root)
-                .unwrap()
-                .to_string_lossy()
-                .replace('\\', "/");
-            if [".offline-seed.json", ".offline-ready.json"].contains(&relative.as_str()) {
-                continue;
-            }
-            let stat = fs::safe(&path, false, false)?.unwrap();
-            if stat.is_dir() {
-                visit(op, root, &path, entries)?;
-            } else if relative == "manifest.json"
-                || release::media(&relative)
-                || relative == "home-hero.json"
-                || ["home/nene.jpg", "home/natsume.jpg"].contains(&relative.as_str())
-            {
-                entries.push(bytes_entry(op, root, &relative)?);
-            } else {
-                return Err(Error::new("UNLISTED_FILE", "Unknown local showcase file"));
-            }
-        }
-        super::config::cancelled(&op.cancel)
-    }
-    let mut entries = Vec::new();
-    visit(op, root, root, &mut entries)?;
-    Ok(Manifest { entries })
-}
-pub(super) fn verify_ready(op: &Operation, root: &Path, release: &Release) -> Result<Value> {
+pub(super) fn verify_ready(
+    op: &Operation,
+    root: &Path,
+    release: &Release,
+    receipt: Option<&VerifiedTree>,
+) -> Result<(Value, VerifiedTree)> {
     let value = fs::json(&root.join(".offline-ready.json"), false, false)?.unwrap();
     let entries: Vec<Entry> = serde::Deserialize::deserialize(&value["entries"])
         .map_err(|_| Error::new("STATE_INVALID", "Invalid prepared showcase inventory"))?;
@@ -214,13 +185,14 @@ pub(super) fn verify_ready(op: &Operation, root: &Path, release: &Release) -> Re
             "Prepared showcase differs from approved release",
         ));
     }
-    manifest::verify(
+    let verified = manifest::verify_with_receipt(
         root,
         &expected,
         &[".offline-seed.json", ".offline-ready.json"],
+        receipt,
         &op.cancel,
     )?;
-    Ok(value)
+    Ok((value, verified))
 }
 pub(super) fn prepare(
     op: &Operation,
@@ -228,10 +200,10 @@ pub(super) fn prepare(
     before: &Value,
     reference: &Value,
     release: &Release,
-) -> Result<Value> {
+) -> Result<(Value, VerifiedTree)> {
     let destination = fs::child(&paths.showcase, reference["path"].as_str().unwrap())?;
     if fs::safe(&destination, true, false)?.is_some() {
-        return verify_ready(op, &destination, release);
+        return verify_ready(op, &destination, release, None);
     }
     let nonce = reference["path"]
         .as_str()
@@ -249,27 +221,91 @@ pub(super) fn prepare(
             .iter()
             .map(|entry| entry.path.as_str())
             .collect::<std::collections::HashSet<_>>();
+
+        enum CopyItem<'a> {
+            Payload(&'a Entry),
+            Baseline(&'a str),
+        }
+
+        fs::safe(&release.showcase_root, false, false)?;
+        if let Some(source) = old.as_ref() {
+            fs::safe(source, false, false)?;
+        }
+
+        let mut items = Vec::with_capacity(release.showcase.entries.len());
         for entry in &release.showcase.entries {
             if payload.contains(entry.path.as_str()) {
-                copy::entry(op, &release.showcase_root, &staging, &parts, entry)?;
+                items.push(CopyItem::Payload(entry));
             } else {
                 let source = old.as_ref().ok_or_else(|| {
                     Error::new("BASELINE_REQUIRED", "Missing installed sample baseline")
                 })?;
-                if fs::safe(&fs::child(source, &entry.path)?, true, false)?.is_some() {
+                if fs::safe_below_root(source, &entry.path, true, false)?.is_some() {
                     // Local artwork may differ from the release seed. Snapshot
                     // those bytes here; merge below preserves its entry/deletion.
-                    copy::entry(
-                        op,
-                        source,
-                        &staging,
-                        &parts,
-                        &bytes_entry(op, source, &entry.path)?,
-                    )?;
+                    items.push(CopyItem::Baseline(&entry.path));
                 }
             }
         }
-        let preserved = old
+
+        copy::prepare_dirs(
+            &staging,
+            &parts,
+            items.iter().map(|item| match item {
+                CopyItem::Payload(entry) => entry.path.as_str(),
+                CopyItem::Baseline(path) => *path,
+            }),
+        )?;
+
+        let throttle = copy::ProgressThrottle::new(50);
+        let copied: Vec<(Entry, VerifiedFile)> = if items.is_empty() {
+            Vec::new()
+        } else {
+            let pool = copy::pool(items.len())?;
+            pool.install(|| {
+                items
+                    .par_iter()
+                    .map(|item| match item {
+                        CopyItem::Payload(entry) => {
+                            let verified = copy::entry(
+                                op,
+                                &release.showcase_root,
+                                &staging,
+                                &parts,
+                                entry,
+                                true,
+                                Some(&throttle),
+                            )?;
+                            Ok(((*entry).clone(), verified))
+                        }
+                        CopyItem::Baseline(path) => {
+                            let source = old.as_ref().ok_or_else(|| {
+                                Error::new("BASELINE_REQUIRED", "Missing installed sample baseline")
+                            })?;
+                            copy::snapshot_entry(
+                                op,
+                                source,
+                                &staging,
+                                &parts,
+                                path,
+                                32 * 1024 * 1024,
+                                true,
+                                Some(&throttle),
+                            )
+                        }
+                    })
+                    .collect::<Result<Vec<_>>>()
+            })?
+        };
+
+        let mut installed_map: HashMap<String, Entry> = HashMap::with_capacity(copied.len());
+        let mut receipt_map: HashMap<String, VerifiedFile> = HashMap::with_capacity(copied.len());
+        for (entry, verified) in copied {
+            receipt_map.insert(entry.path.clone(), verified);
+            installed_map.insert(entry.path.clone(), entry);
+        }
+
+        let (preserved, merged_files) = old
             .map(|old| {
                 merge(
                     op,
@@ -281,7 +317,13 @@ pub(super) fn prepare(
                 )
             })
             .transpose()?
-            .unwrap_or(0);
+            .unwrap_or((0, Vec::new()));
+
+        for (entry, verified) in merged_files {
+            receipt_map.insert(entry.path.clone(), verified);
+            installed_map.insert(entry.path.clone(), entry);
+        }
+
         let manifest_raw = String::from_utf8(fs::bytes(
             &release.showcase_root.join("manifest.json"),
             fs::MAX_JSON,
@@ -307,7 +349,9 @@ pub(super) fn prepare(
             drop(seed);
             fs::atomic(&staging.join(".offline-seed.json"), body.as_bytes())?;
         }
-        let installed = inventory(op, &staging)?;
+        let mut entries: Vec<Entry> = installed_map.into_values().collect();
+        entries.sort_by(|a, b| a.path.cmp(&b.path));
+        let installed = Manifest { entries };
         let mut ready = json!({"schemaVersion":1,"releaseSha256":release.approved["releaseSha256"],"identity":installed.identity(),"entries":null,"preservedLocalEntries":preserved});
         ready["entries"] = Value::Array(
             installed
@@ -322,12 +366,15 @@ pub(super) fn prepare(
                 .collect(),
         );
         fs::write_json(&staging.join(".offline-ready.json"), &ready)?;
-        verify_ready(op, &staging, release)?;
+        let receipt = VerifiedTree {
+            entries: receipt_map,
+        };
+        let (_, verified) = verify_ready(op, &staging, release, Some(&receipt))?;
         op.check()?;
         fs::safe(&destination, true, false)?;
         std::fs::rename(&staging, &destination)?;
         fs::sync(destination.parent().unwrap())?;
-        Ok(ready)
+        Ok((ready, verified))
     })();
     // Incomplete staging is retained for diagnosis; it is never selected by the pointer.
     if fs::safe(&parts, true, false)?.is_some() && std::fs::read_dir(&parts)?.next().is_none() {

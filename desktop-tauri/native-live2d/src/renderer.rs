@@ -19,6 +19,10 @@ mod mask;
 #[path = "renderer_texture_upload.rs"]
 mod texture_upload;
 
+pub use texture_upload::{
+    EncodedTextureMips, TextureMipFormat, mip_dimensions, mip_level_count,
+};
+
 use bytemuck::{Pod, Zeroable};
 
 use crate::model::{Drawable, Model, ViewTransform};
@@ -140,10 +144,12 @@ pub struct Renderer {
     pub device: Arc<wgpu::Device>,
     pub queue: Arc<wgpu::Queue>,
     pub format: wgpu::TextureFormat,
+    pub supports_bc7: bool,
     pipelines: Pipelines,
     tex_layout: wgpu::BindGroupLayout,
     uniform_layout: wgpu::BindGroupLayout,
-    sampler: wgpu::Sampler,
+    color_sampler: wgpu::Sampler,
+    mask_sampler: wgpu::Sampler,
     white_mask_bg: wgpu::BindGroup,
     uniform_cache: Option<UniformCache>,
     model_cache: Option<ModelGpuCache>,
@@ -153,6 +159,7 @@ pub struct Renderer {
     uniform_values_scratch: Vec<Uniforms>,
     uniform_staging: Vec<u8>,
     textures_pending: bool,
+    texture_compute: Option<texture_upload::GpuTexturePipelines>,
     stats: RenderStats,
     /// 2x supersample offscreen target: (width, height, texture, view).
     /// Recreated when the render size changes; cleared per frame by the main

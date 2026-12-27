@@ -1,23 +1,6 @@
 export { isPng } from './imageMedia'
 import { isPng } from './imageMedia'
-
-const CRC_TABLE = new Uint32Array(256)
-for (let n = 0; n < 256; n++) {
-  let c = n
-  for (let k = 0; k < 8; k++) {
-    if (c & 1) c = 0xedb88320 ^ (c >>> 1)
-    else c = c >>> 1
-  }
-  CRC_TABLE[n] = c
-}
-
-function crc32(buf: Uint8Array): number {
-  let c = 0xffffffff
-  for (let i = 0; i < buf.length; i++) {
-    c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8)
-  }
-  return (c ^ 0xffffffff) >>> 0
-}
+import { crc32 } from './crc32'
 
 interface GenerationMetadata {
   prompt?: string
@@ -51,10 +34,7 @@ export function formatA1111Parameters(meta: GenerationMetadata): string {
   return parts.join('\n')
 }
 
-/** 在 PNG 文件中注入 tEXt parameters 数据段并返回新的 Uint8Array */
-export function injectPngMetadata(pngBuffer: ArrayBuffer, parametersText: string): Uint8Array<ArrayBuffer> {
-  if (!isPng(pngBuffer)) return new Uint8Array(pngBuffer)
-
+function buildPngTextChunk(parametersText: string): Uint8Array<ArrayBuffer> {
   const encoder = new TextEncoder()
   const keyBytes = encoder.encode('parameters')
   const valBytes = encoder.encode(parametersText)
@@ -82,17 +62,43 @@ export function injectPngMetadata(pngBuffer: ArrayBuffer, parametersText: string
   totalChunk.set(typeBytes, 4)
   totalChunk.set(chunkData, 8)
   view.setUint32(8 + chunkLength, chunkCrc, false)
+  return totalChunk
+}
 
-  // 寻找 IHDR chunk 并在其后插入新 chunk（IHDR 位于 offset 8，长度为 8 + 4 + 4 + 13 + 4 = 33）
-  const source = new Uint8Array(pngBuffer)
-  const srcView = new DataView(pngBuffer)
-  const ihdrLen = srcView.getUint32(8, false)
+function ihdrInsertPosition(headerBuffer: ArrayBuffer, totalBytes: number): number | null {
+  if (!isPng(headerBuffer) || headerBuffer.byteLength < 16) return null
+  const headBytes = new Uint8Array(headerBuffer, 12, 4)
+  // Verify first chunk is IHDR (0x49 0x48 0x44 0x52)
+  if (headBytes[0] !== 0x49 || headBytes[1] !== 0x48 || headBytes[2] !== 0x44 || headBytes[3] !== 0x52) return null
+  const ihdrLen = new DataView(headerBuffer).getUint32(8, false)
   const insertPos = 8 + 8 + ihdrLen + 4 // 8 header + 4 len + 4 type + ihdrLen + 4 crc
+  return insertPos <= totalBytes ? insertPos : null
+}
 
+/** 在 PNG 文件中注入 tEXt parameters 数据段并返回新的 Uint8Array */
+export function injectPngMetadata(pngBuffer: ArrayBuffer, parametersText: string): Uint8Array<ArrayBuffer> {
+  const insertPos = ihdrInsertPosition(pngBuffer, pngBuffer.byteLength)
+  if (insertPos === null) return new Uint8Array(pngBuffer)
+
+  const totalChunk = buildPngTextChunk(parametersText)
+  const source = new Uint8Array(pngBuffer)
   const result = new Uint8Array(source.length + totalChunk.length)
   result.set(source.subarray(0, insertPos), 0)
   result.set(totalChunk, insertPos)
   result.set(source.subarray(insertPos), insertPos + totalChunk.length)
 
   return result
+}
+
+/**
+ * Zero-copy PNG metadata injection for Blob outputs: reads only the first 32 bytes
+ * to locate the end of IHDR, then slices and concatenates the original Blob by reference.
+ */
+export async function injectPngMetadataBlob(blob: Blob, parametersText: string): Promise<Blob | null> {
+  if (blob.size < 33) return null
+  const head = await blob.slice(0, 32).arrayBuffer()
+  const insertPos = ihdrInsertPosition(head, blob.size)
+  if (insertPos === null) return null
+  const textChunk = buildPngTextChunk(parametersText)
+  return new Blob([blob.slice(0, insertPos), textChunk, blob.slice(insertPos)], { type: 'image/png' })
 }

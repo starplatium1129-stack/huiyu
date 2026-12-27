@@ -1,34 +1,14 @@
 use super::*;
-use crate::resources::offline::config;
 
-pub(super) fn bytes_entry(op: &Operation, root: &Path, name: &str) -> Result<Entry> {
-    config::cancelled(&op.cancel)?;
-    fs::relative(name)?;
-    const LIMIT: u64 = 32 * 1024 * 1024;
-    let mut input = fs::open(&fs::child(root, name)?, LIMIT, false)?.take(LIMIT + 1);
-    let mut buffer = vec![0; 512 * 1024];
-    let mut hash = Sha256::new();
-    let mut bytes = 0;
-    loop {
-        config::cancelled(&op.cancel)?;
-        let count = input.read(&mut buffer)?;
-        if count == 0 {
-            break;
-        }
-        bytes += count as u64;
-        if bytes > LIMIT {
-            return Err(Error::new("METADATA_INVALID", "File exceeds limit"));
-        }
-        hash.update(&buffer[..count]);
-    }
-    config::cancelled(&op.cancel)?;
-    Ok(Entry {
-        path: name.into(),
-        bytes,
-        sha256: hex::encode(hash.finalize()),
-    })
-}
-fn preserve_home(op: &Operation, old: &Path, target: &Path, parts: &Path) -> Result<usize> {
+const MAX_LOCAL_MEDIA_BYTES: u64 = 32 * 1024 * 1024;
+
+fn preserve_home(
+    op: &Operation,
+    old: &Path,
+    target: &Path,
+    parts: &Path,
+    written: &mut Vec<(Entry, VerifiedFile)>,
+) -> Result<usize> {
     let Some(value) = fs::json(&old.join("home-hero.json"), true, false)? else {
         return Ok(0);
     };
@@ -51,10 +31,23 @@ fn preserve_home(op: &Operation, old: &Path, target: &Path, parts: &Path) -> Res
                 "Invalid local home artwork path",
             ));
         }
-        copy::entry(op, old, target, parts, &bytes_entry(op, old, &name)?)?;
+        written.push(copy::snapshot_entry(
+            op,
+            old,
+            target,
+            parts,
+            &name,
+            MAX_LOCAL_MEDIA_BYTES,
+            false,
+            None,
+        )?);
         count += 1;
     }
-    fs::write_json(&target.join("home-hero.json"), &value)?;
+    written.push(fs::write_json_verified(
+        &target.join("home-hero.json"),
+        "home-hero.json",
+        &value,
+    )?);
     Ok(count)
 }
 pub(super) fn merge(
@@ -64,7 +57,7 @@ pub(super) fn merge(
     parts: &Path,
     release: &Release,
     identity: &Value,
-) -> Result<usize> {
+) -> Result<(usize, Vec<(Entry, VerifiedFile)>)> {
     let (seed, files) = seed(old)?;
     if seed["contentIdentity"] != *identity {
         return Err(Error::new(
@@ -100,6 +93,7 @@ pub(super) fn merge(
     names.sort();
     names.dedup();
     let mut preserved = 0;
+    let mut written = Vec::new();
     for id in names {
         op.check()?;
         let item = local.remove(&id);
@@ -124,13 +118,16 @@ pub(super) fn merge(
         let index = by_id.get(&id).copied();
         if let Some(item) = &item {
             for field in ["image", "thumb"] {
-                copy::entry(
+                written.push(copy::snapshot_entry(
                     op,
                     old,
                     target,
                     parts,
-                    &bytes_entry(op, old, item[field].as_str().unwrap())?,
-                )?;
+                    item[field].as_str().unwrap(),
+                    MAX_LOCAL_MEDIA_BYTES,
+                    false,
+                    None,
+                )?);
             }
         }
         let (_, entries) = output.get_or_insert_with(initial);
@@ -172,8 +169,12 @@ pub(super) fn merge(
                 .count()
         );
         output["entries"] = Value::Array(entries);
-        fs::write_json(&target.join("manifest.json"), &output)?;
+        written.push(fs::write_json_verified(
+            &target.join("manifest.json"),
+            "manifest.json",
+            &output,
+        )?);
     }
-    preserved += preserve_home(op, old, target, parts)?;
-    Ok(preserved)
+    preserved += preserve_home(op, old, target, parts, &mut written)?;
+    Ok((preserved, written))
 }

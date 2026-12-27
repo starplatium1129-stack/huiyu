@@ -18,6 +18,14 @@ import {
   characterDirectoryEntry, parsePopularCharactersAsync,
   type PopularCharacter,
 } from '../utils/popularContent.ts'
+import {
+  CATALOG_WORKER_PARSE_THRESHOLD,
+  canUseCatalogWorker,
+  fetchJsonInWorker,
+  fetchPopularCharactersInWorker,
+  parseJsonInWorker,
+  parsePopularCharactersInWorker,
+} from '../utils/catalogWorker.ts'
 
 export interface CurationData {
   featured?: string[]
@@ -64,20 +72,112 @@ export { DATA_VERSION }
 /** Per-file application boundary; a stalled local/remote response must not own loading forever. */
 export const SCENE_DATA_TIMEOUT_MS = 15_000
 
+const LARGE_CATALOG_FILES = new Set([
+  'scene-blueprints.json',
+  'characters.json',
+  'popular-characters.json',
+  'scenes.json',
+  'scenes-nene.json',
+  'scenes-natsume.json',
+  'scenes-shared.json',
+  'tags.json',
+])
+
+const isDesktopRuntime = () => runtimeResourceIdentity().startsWith('true:')
+
 /** 带 response.ok 检查的 JSON 读取 —— 否则 HTML 错误页会被当数据解析 */
-async function fetchJson<T>(file: string, version: number, onMissing?: () => Promise<T>, priority?: 'high' | 'low' | 'auto'): Promise<T> {
-  const signal = AbortSignal.timeout(SCENE_DATA_TIMEOUT_MS)
+async function fetchJson<T>(
+  file: string,
+  version: number,
+  onMissing?: () => Promise<T>,
+  priority?: 'high' | 'low' | 'auto',
+  externalSignal?: AbortSignal,
+): Promise<T> {
+  const timeoutSignal = AbortSignal.timeout(SCENE_DATA_TIMEOUT_MS)
+  const signal = externalSignal ? AbortSignal.any([timeoutSignal, externalSignal]) : timeoutSignal
+  const url = `/data/${file}?v=${version}`
   try {
-    const shmData = await readOptionalCatalogJson<T>(`/data/${file}?v=${version}`, signal)
+    const shmData = await readOptionalCatalogJson<T>(url, signal)
     if (shmData !== null) return shmData
+    if (LARGE_CATALOG_FILES.has(file) && !isDesktopRuntime() && canUseCatalogWorker()) {
+      try {
+        const outcome = await fetchJsonInWorker<T>(url, { signal, priority })
+        if (outcome.ok) return outcome.data
+        if (outcome.status === 404 && onMissing) return onMissing()
+        if (outcome.status === 403) throw new Error(tAppArtwork('sceneRemoteForbidden'))
+        throw new Error(`${file} HTTP ${outcome.status}`)
+      } catch (error) {
+        if (signal.aborted || (error instanceof Error && (error.message.includes('HTTP ') || error.message === tAppArtwork('sceneRemoteForbidden')))) {
+          throw error
+        }
+        // Fall through to standard runtimeFetch if worker failed unexpectedly.
+      }
+    }
     const init: RequestInit & { priority?: 'high' | 'low' | 'auto' } = priority ? { signal, priority } : { signal }
-    const response = await runtimeFetch(`/data/${file}?v=${version}`, init)
+    const response = await runtimeFetch(url, init)
     if (response.status === 404 && onMissing) return onMissing()
     if (!response.ok) {
       if (response.status === 403) throw new Error(tAppArtwork('sceneRemoteForbidden'))
       throw new Error(`${file} HTTP ${response.status}`)
     }
+    if (LARGE_CATALOG_FILES.has(file) && canUseCatalogWorker() && typeof response.text === 'function') {
+      const text = await response.text()
+      if (text.length >= CATALOG_WORKER_PARSE_THRESHOLD) {
+        return await parseJsonInWorker<T>(text, signal)
+      }
+      return JSON.parse(text) as T
+    }
     return (await response.json()) as T
+  } catch (error) {
+    if (timeoutSignal.aborted) throw new Error(tAppArtwork('sceneRequestTimeout', { file }), { cause: error })
+    throw error
+  }
+}
+
+async function fetchPopularCharactersCatalog(
+  version: number,
+  priority?: 'high' | 'low' | 'auto',
+): Promise<PopularCharacter[]> {
+  const file = 'popular-characters.json'
+  const signal = AbortSignal.timeout(SCENE_DATA_TIMEOUT_MS)
+  const url = `/data/${file}?v=${version}`
+  try {
+    const shmData = await readOptionalCatalogJson<unknown>(url, signal)
+    if (shmData !== null) {
+      if (canUseCatalogWorker()) {
+        try { return await parsePopularCharactersInWorker({ raw: shmData }, signal) }
+        catch (error) { if (signal.aborted) throw error }
+      }
+      return await parsePopularCharactersAsync(requireDataCollection(shmData, 'characters'))
+    }
+    if (!isDesktopRuntime() && canUseCatalogWorker()) {
+      try {
+        const outcome = await fetchPopularCharactersInWorker(url, { signal, priority })
+        if (outcome.ok) return outcome.data
+        if (outcome.status === 403) throw new Error(tAppArtwork('sceneRemoteForbidden'))
+        throw new Error(`${file} HTTP ${outcome.status}`)
+      } catch (error) {
+        if (signal.aborted || (error instanceof Error && (error.message.includes('HTTP ') || error.message === tAppArtwork('sceneRemoteForbidden')))) {
+          throw error
+        }
+      }
+    }
+    const init: RequestInit & { priority?: 'high' | 'low' | 'auto' } = priority ? { signal, priority } : { signal }
+    const response = await runtimeFetch(url, init)
+    if (!response.ok) {
+      if (response.status === 403) throw new Error(tAppArtwork('sceneRemoteForbidden'))
+      throw new Error(`${file} HTTP ${response.status}`)
+    }
+    if (canUseCatalogWorker() && typeof response.text === 'function') {
+      const text = await response.text()
+      try { return await parsePopularCharactersInWorker({ text }, signal) }
+      catch (error) {
+        if (signal.aborted) throw error
+        return await parsePopularCharactersAsync(requireDataCollection(JSON.parse(text), 'characters'))
+      }
+    }
+    const raw: unknown = await response.json()
+    return await parsePopularCharactersAsync(requireDataCollection(raw, 'characters'))
   } catch (error) {
     if (signal.aborted) throw new Error(tAppArtwork('sceneRequestTimeout', { file }), { cause: error })
     throw error
@@ -131,7 +231,13 @@ export const useSceneStore = defineStore('scenes', () => {
   let cachedCuration: CurationData = {}
   const popularCharacters = shallowRef<PopularCharacter[]>([])
   let popularById = new Map<string, PopularCharacter>()
-  const blueprintCatalog = useBlueprintCatalog(() => fetchJson('scene-blueprints.json', version.value))
+  const blueprintCatalog = useBlueprintCatalog(
+    (signal) => fetchJson('scene-blueprints.json', version.value, undefined, undefined, signal),
+    {
+      getVersion: () => version.value,
+      getFallbackUrl: () => (!isDesktopRuntime() ? `/data/scene-blueprints.json?v=${version.value}` : null),
+    },
+  )
   const { sceneBlueprints, loadBlueprintCharacter, hasBlueprintCharacter } = blueprintCatalog
 
   const loading = ref(false)
@@ -150,7 +256,7 @@ export const useSceneStore = defineStore('scenes', () => {
     file: string
     /** 必需资源失败必须让整次加载失败并可见；可选资源失败保留上次成功数据。 */
     required: boolean
-    read?: (epoch: number, version: number) => Promise<unknown>
+    read?: (epoch: number, version: number, priority?: 'high' | 'low' | 'auto') => Promise<unknown>
     parse: (raw: unknown) => unknown | Promise<unknown>
     apply: (data: unknown) => void
   }
@@ -163,7 +269,8 @@ export const useSceneStore = defineStore('scenes', () => {
     { file: 'presets.json', required: false, parse: (raw) => raw ?? [], apply: (d) => { presets.value = d as Record<string, unknown> | unknown[] } },
     {
       file: 'popular-characters.json', required: true,
-      parse: (raw) => parsePopularCharactersAsync(requireDataCollection(raw, 'characters')),
+      read: (_epoch, requestVersion, priority) => fetchPopularCharactersCatalog(requestVersion, priority),
+      parse: (parsed) => parsed,
       apply: (d) => {
         const list = d as PopularCharacter[]
         popularCharacters.value = list
@@ -292,7 +399,7 @@ export const useSceneStore = defineStore('scenes', () => {
     const entry: MetaInflightEntry = { epoch, promise: Promise.resolve({ file: spec.file, required: spec.required, ok: false }) }
     entry.promise = (async () => {
       try {
-        const raw = await (spec.read ? spec.read(epoch, requestVersion) : fetchJson(spec.file, requestVersion, undefined, priority))
+        const raw = await (spec.read ? spec.read(epoch, requestVersion, priority) : fetchJson(spec.file, requestVersion, undefined, priority))
         const parsed = await spec.parse(raw)
         // The response may belong to a previous force load. Let that caller
         // finish, but never publish its data into the current store.

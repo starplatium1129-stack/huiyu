@@ -663,6 +663,14 @@ pub async fn webview_shm_read_catalog(
 }
 
 #[tauri::command]
+pub async fn webview_shm_read_catalog_batch(
+    window: tauri::WebviewWindow,
+    names: Vec<String>,
+) -> Result<crate::webview_shm::ShmBatchCatalogReceipt, String> {
+    crate::webview_shm::read_catalog_batch(window, names).await
+}
+
+#[tauri::command]
 pub async fn webview_shm_read_preview(
     window: tauri::WebviewWindow,
     path: String,

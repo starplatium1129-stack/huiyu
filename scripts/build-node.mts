@@ -12,9 +12,7 @@ import type tsTypes from 'typescript';
  * (scripts/package.json sets "type": "module"), eliminating 189 shadow .js files.
  * Default build (`npm run build:runtime`) compiles only:
  *   1. The 6 classic browser-target scripts (`tsconfig.browser-tools.json`).
- *   2. The standalone QQ SDK worker (`scripts/maintenance/qq-sdk-worker.mjs`)
- *      copied into desktop staging and spawned by the Rust gateway.
- *   3. Thin 1-line ESM forwarders for `start.ps1` (`git-bundle-backup.js`, `run-rust-runtime.js`).
+ *   2. Thin 1-line ESM forwarders for `start.ps1` (`git-bundle-backup.js`, `run-rust-runtime.js`).
  *
  * `--check` strictly typechecks both `tsconfig.node.json` and `tsconfig.browser-tools.json`.
  */
@@ -46,13 +44,7 @@ const COMPAT_FORWARDERS: Readonly<Record<string, string>> = {
   'scripts/maintenance/git-bundle-backup.js': "import './git-bundle-backup.ts';\n",
   'scripts/maintenance/run-rust-runtime.js': "import './run-rust-runtime.ts';\n",
 };
-const STANDALONE_WORKERS: ReadonlyArray<{ source: string; output: string }> = [
-  { source: 'scripts/maintenance/qq-sdk-worker.mts', output: 'scripts/maintenance/qq-sdk-worker.mjs' },
-];
-const RETAINED_SCRIPT_JS = new Set([
-  ...Object.keys(COMPAT_FORWARDERS),
-  ...STANDALONE_WORKERS.map(w => w.output),
-]);
+const RETAINED_SCRIPT_JS = new Set(Object.keys(COMPAT_FORWARDERS));
 
 const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const shareBrowserLibraries = process.env.AICS_BUILD_SHARE_STANDARD_LIBS !== '0';
@@ -276,55 +268,15 @@ function cleanupLegacyShadowFiles(root: string): void {
   walk('scripts');
 }
 
-async function ensureCompatOutputs(root: string, force: boolean, buildKey: string): Promise<BuildResult> {
+function ensureCompatOutputs(root: string, force: boolean): BuildResult {
   let built = 0;
-  const total = Object.keys(COMPAT_FORWARDERS).length + STANDALONE_WORKERS.length;
+  const total = Object.keys(COMPAT_FORWARDERS).length;
   for (const [relative, content] of Object.entries(COMPAT_FORWARDERS)) {
     const target = buildPath(root, relative);
     if (!force && fs.existsSync(target) && fs.readFileSync(target, 'utf8') === content) continue;
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, content, 'utf8');
     built++;
-  }
-  const cacheFile = buildPath(root, '.cache/typescript-build/compat.json');
-  let cache: Record<string, { inputSha: string; outputSha: string }> = {};
-  try {
-    const raw = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
-    if (isRecord(raw)) cache = raw as typeof cache;
-  } catch { /* fresh cache */ }
-  let cacheDirty = false;
-  for (const worker of STANDALONE_WORKERS) {
-    const srcFile = path.join(root, worker.source);
-    const outFile = buildPath(root, worker.output);
-    const srcText = fs.readFileSync(srcFile, 'utf8');
-    const inputSha = digest(JSON.stringify([buildKey, digest(srcText)]));
-    const entry = cache[worker.output];
-    if (!force && entry?.inputSha === inputSha && fs.existsSync(outFile)
-      && digest(fs.readFileSync(outFile)) === entry.outputSha) {
-      continue;
-    }
-    const ts = await loadTypeScript();
-    const result = ts.transpileModule(srcText, {
-      fileName: srcFile,
-      compilerOptions: {
-        target: ts.ScriptTarget.ES2022,
-        module: ts.ModuleKind.NodeNext,
-        moduleResolution: ts.ModuleResolutionKind.NodeNext,
-        isolatedModules: true,
-        sourceMap: false,
-      },
-    });
-    fs.mkdirSync(path.dirname(outFile), { recursive: true });
-    if (!fs.existsSync(outFile) || fs.readFileSync(outFile, 'utf8') !== result.outputText) {
-      fs.writeFileSync(outFile, result.outputText, 'utf8');
-    }
-    cache[worker.output] = { inputSha, outputSha: digest(result.outputText) };
-    cacheDirty = true;
-    built++;
-  }
-  if (cacheDirty) {
-    fs.mkdirSync(path.dirname(cacheFile), { recursive: true });
-    fs.writeFileSync(cacheFile, `${JSON.stringify(cache, null, 2)}\n`);
   }
   return { project: 'compat', sources: total, outputs: total, cached: built === 0 };
 }
@@ -434,7 +386,7 @@ async function buildProjects(root: string, options: BuildOptions = {}): Promise<
 
   if (!options.check && !options.projects) {
     cleanupLegacyShadowFiles(root);
-    results.push(await ensureCompatOutputs(root, Boolean(options.force), digest(JSON.stringify([builderHash, dependencyHash]))));
+    results.push(ensureCompatOutputs(root, Boolean(options.force)));
   }
 
   if (!options.quiet) for (const result of results) {

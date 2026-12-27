@@ -120,15 +120,24 @@ let lastPhysicsFrame = 0
 let lastAmbientFrame = 0
 let frameLimit: number | undefined
 const AMBIENT_FPS = 12
+const GPU_SETTLE_MS = 4500
 let slowFrames = 0
 let qualityScale = 1
 const sampling = ref({ count: 0, spacing: 0, quality: 1 })
 const snapshot = createParticleSnapshot()
 let gpuRenderer: ReturnType<typeof createParticleGpuRenderer> | undefined
+let gpuPhysicsActive = false
+let settleDeadlineMs = 0
 let lastDrawReport = 0
 const active = ref(true)
 const lowEffects = ref(false)
 const reduceMotion = ref(false)
+
+function currentPortraitPaints(): string[] | null {
+  return portraitCloud && portraitPaints.length
+    ? (darkTheme ? portraitPaints : (portraitLight.length ? portraitLight : portraitPaints))
+    : null
+}
 
 function updatePreference(preference: Ref<boolean>, value: boolean, rebuild: boolean) {
   if (preference.value === value) return
@@ -166,6 +175,8 @@ onDeactivated(() => {
   gpuRenderer?.release()
   gpuRenderer = undefined
   gpuAvailable.value = false
+  gpuPhysicsActive = false
+  settleDeadlineMs = 0
   gpuRevision.value++
   bodyDirty = true
 })
@@ -208,9 +219,23 @@ function schedulePaletteRead() {
 
 function setShape(animate = true) {
   bodyDirty = true
+  const wasSettledOnGpu = gpuPhysicsActive && !particlesMoving
   particlesMoving = animate && !reduceMotion.value
+  settleDeadlineMs = particlesMoving ? globalThis.performance.now() + GPU_SETTLE_MS : 0
   snapshot.invalidate()
   if (!width || !height) return
+  if (wasSettledOnGpu) {
+    // Sync settled GPU silhouette positions on CPU before retargeting (zero GPU readback).
+    for (const particle of particles) {
+      particle.x = particle.targetX
+      particle.y = particle.targetY
+      particle.prevX = particle.targetX
+      particle.prevY = particle.targetY
+      particle.velocityX = 0
+      particle.velocityY = 0
+    }
+  }
+  gpuPhysicsActive = false
   const count = Math.max(props.density === 'backdrop' ? 80 : 120, preferredCount())
   let shape: ParticlePoint[]
   if (portraitCloud) {
@@ -293,20 +318,33 @@ function draw(freeze = false) {
   const ctx = context
   ctx.clearRect(0, 0, width, height)
   // Batch portrait colors, retaining distinct points in both themes.
-  const paints = portraitCloud && portraitPaints.length
-    ? (darkTheme ? portraitPaints : (portraitLight.length ? portraitLight : portraitPaints))
-    : null
+  const paints = currentPortraitPaints()
   const energyScale = props.signal === 'active' ? 1.16 : props.signal === 'warning' ? 1.08 : 1
   const style = frameStyle ??= { paints, radii: portraitRadii, darkTheme, energyScale,
     surface: particleSurface, outline: particleOutline, palette }
   style.paints = paints; style.radii = portraitRadii; style.darkTheme = darkTheme
   style.energyScale = energyScale; style.surface = particleSurface; style.outline = particleOutline; style.palette = palette
-  if (!freeze && paints && gpuRenderer === undefined && gpuCanvas.value) gpuRenderer = createParticleGpuRenderer(gpuCanvas.value)
-  const accelerated = !freeze && !!paints && !!gpuRenderer?.draw(width, height, dpr, particles, style, bodyDirty)
-  gpuAvailable.value = accelerated
-  const drawnCount = accelerated ? particles.length : paints
-    ? snapshot.draw(ctx, width, height, dpr, particles, style)
-    : (drawParticleBody(ctx, particles, style), particles.length)
+  let accelerated = false
+  let drawnCount = 0
+  if (freeze && gpuAvailable.value && gpuRenderer && paints) {
+    // Re-render current resident GPU state in the same turn and blit to 2D before releasing WebGL.
+    const blitted = gpuRenderer.draw(width, height, dpr, particles, style, true, particlesMoving)
+    if (blitted) {
+      ctx.drawImage(gpuRenderer.canvas, 0, 0, width, height)
+      drawnCount = particles.length
+    } else {
+      drawnCount = snapshot.draw(ctx, width, height, dpr, particles, style)
+    }
+    gpuAvailable.value = false
+  } else {
+    if (!freeze && paints && gpuRenderer === undefined && gpuCanvas.value) gpuRenderer = createParticleGpuRenderer(gpuCanvas.value)
+    accelerated = !freeze && !!paints && !!gpuRenderer?.draw(width, height, dpr, particles, style, bodyDirty, particlesMoving)
+    gpuAvailable.value = accelerated
+    if (accelerated) gpuPhysicsActive = true
+    drawnCount = accelerated ? particles.length : paints
+      ? snapshot.draw(ctx, width, height, dpr, particles, style)
+      : (drawParticleBody(ctx, particles, style), particles.length)
+  }
   bodyDirty = false
   const reportTime = globalThis.performance.now()
   if (host.value && reportTime - lastDrawReport >= 1000) {
@@ -354,10 +392,29 @@ function renderFrame(now: number) {
     pointerDirty = false
   }
   const physicsElapsed = lastPhysicsFrame ? Math.min(32, Math.max(1, now - lastPhysicsFrame)) : 16.67
-  const moving = simulate && simulateParticles(particles, physicsElapsed, props.interactive, pointerActive, pointerX, pointerY)
+  const paints = currentPortraitPaints()
+  if (paints && gpuRenderer === undefined && gpuCanvas.value) gpuRenderer = createParticleGpuRenderer(gpuCanvas.value)
+  let moving = false
+  if (paints && gpuRenderer && gpuRenderer.upload(particles, paints.length)) {
+    gpuPhysicsActive = true
+    if (simulate) {
+      if (gpuRenderer.step(physicsElapsed, props.interactive, pointerActive, pointerX, pointerY)) {
+        if (pointerActive) settleDeadlineMs = now + GPU_SETTLE_MS
+        moving = pointerActive || now < settleDeadlineMs
+        bodyDirty = true
+      } else {
+        gpuPhysicsActive = false
+        moving = simulateParticles(particles, physicsElapsed, props.interactive, pointerActive, pointerX, pointerY)
+        bodyDirty = true
+      }
+    }
+  } else {
+    gpuPhysicsActive = false
+    moving = simulate && simulateParticles(particles, physicsElapsed, props.interactive, pointerActive, pointerX, pointerY)
+    if (simulate) bodyDirty = true
+  }
   lastPhysicsFrame = now
   particlesMoving = moving
-  if (simulate) bodyDirty = true
   const ambientElapsed = lastAmbientFrame ? Math.min(110, Math.max(1, now - lastAmbientFrame)) : 16.67
   lastAmbientFrame = now
   updateAmbient(ambientElapsed / 16.67)
@@ -425,10 +482,15 @@ function onPointerMove(event: PointerEvent) {
   pointerClientX = event.clientX; pointerClientY = event.clientY
   pointerDirty = true
   pointerActive = true
+  settleDeadlineMs = globalThis.performance.now() + GPU_SETTLE_MS
   startLoop()
 }
 
-function onPointerLeave() { pointerActive = pointerDirty = false; startLoop() }
+function onPointerLeave() {
+  if (pointerActive || particlesMoving) settleDeadlineMs = globalThis.performance.now() + GPU_SETTLE_MS
+  pointerActive = pointerDirty = false
+  startLoop()
+}
 
 watch(() => props.shape, () => { if (!portraitCloud) setShape(true) })
 watch(() => portraitCloudIdentity(props.portraitId), () => { void applyPortrait(props.portraitId) })

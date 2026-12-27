@@ -260,7 +260,10 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
   /** 用户是否手动改过某个参数（改过就不再被 profile 覆盖） */
   const sdParamsTouched = ref<Set<keyof SDParams>>(new Set())
   function markParamTouched(key: string) {
-    if (isSDParamKey(key)) sdParamsTouched.value.add(key)
+    if (isSDParamKey(key) && !sdParamsTouched.value.has(key)) {
+      sdParamsTouched.value.add(key)
+      markDraftDirty()
+    }
   }
 
   // ── Voice state ─────────────────────────────────────────────────────────
@@ -367,7 +370,13 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
     if (!active) return
     const present = new Set(current)
     const retained = (tag: string) => present.has(tagDictionary.value.canonicalize(tag))
-    if (active.generated) active.generated.tags = active.generated.tags.filter(retained)
+    if (active.generated) {
+      const nextTags = active.generated.tags.filter(retained)
+      if (nextTags.length !== active.generated.tags.length) {
+        active.generated.tags = nextTags
+        markDraftDirty()
+      }
+    }
     const outfit = active.outfit.filter(retained)
     if (outfit.length === active.outfit.length) return
     const currentSubject = subject.value
@@ -375,14 +384,26 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
       ? sceneBlueprints.value.find(item => item.id === currentSubject.blueprintId) ?? null : activeScene.value
     randomVariation.value = withoutRandomOutfit(active, source, tags.value, outfit)
   }, { flush: 'sync' })
-  watch(artistStyleIds, ids => {
+  watch(() => artistStyleIds.value.join('\0'), () => {
     const layer = randomVariation.value?.generated
-    if (layer) layer.artists = layer.artists.filter(id => ids.includes(id))
-  }, { deep: true, flush: 'sync' })
-  watch(() => selections.emotion, ids => {
+    if (!layer) return
+    const ids = artistStyleIds.value
+    const nextArtists = layer.artists.filter(id => ids.includes(id))
+    if (nextArtists.length !== layer.artists.length) {
+      layer.artists = nextArtists
+      markDraftDirty()
+    }
+  }, { flush: 'sync' })
+  watch(() => selections.emotion.join('\0'), () => {
     const layer = randomVariation.value?.generated
-    if (layer) layer.emotions = layer.emotions.filter(id => ids.includes(id))
-  }, { deep: true, flush: 'sync' })
+    if (!layer) return
+    const ids = selections.emotion
+    const nextEmotions = layer.emotions.filter(id => ids.includes(id))
+    if (nextEmotions.length !== layer.emotions.length) {
+      layer.emotions = nextEmotions
+      markDraftDirty()
+    }
+  }, { flush: 'sync' })
 
   function removeRandomOutfitTags(variation: DraftRandomVariation) {
     const owned = variation.generated?.tags
@@ -419,6 +440,7 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
     if (key === 'colorMood') colorMood.value = id
     else selections[key] = id
     directorSources.value[key] = source
+    markDraftDirty()
   }
   function setShot(id: string | null, source: DirectorControlSource = 'manual') { setDirection('shot', id, source) }
   function setLighting(id: string | null, source: DirectorControlSource = 'manual') { setDirection('lighting', id, source) }
@@ -501,7 +523,7 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
     return Boolean(applyModelProfile(sdModelName.value, { applySize: true }))
   }
 
-  const { snapshotDraft, saveDraft, persistDraft, restoreDraft, draftSaveState, draftSaveError, retryDraftSave } = usePromptDraft({ subject, storyOrigin, story, visualDescription, char, sceneId, activeScene, selections, colorMood, directorSources, inheritedDirectorValues, sceneBlueprints, loadPopularCharacter, loadPopularCatalog, manualTags, outfitOverride, referenceInput, coStars, castFormation, castInteraction, leadCast, leadPosition, randomVariation, artistStyleIds, sceneBaseStory, directorMode, sdParams, sdParamsTouched, projectId, scenes, lastRecommendedSize, dataReady, flash })
+  const { snapshotDraft, saveDraft, persistDraft, restoreDraft, draftSaveState, draftSaveError, retryDraftSave, draftRevision, markDraftDirty } = usePromptDraft({ subject, storyOrigin, story, visualDescription, char, sceneId, activeScene, selections, colorMood, directorSources, inheritedDirectorValues, sceneBlueprints, loadPopularCharacter, loadPopularCatalog, manualTags, outfitOverride, referenceInput, coStars, castFormation, castInteraction, leadCast, leadPosition, randomVariation, artistStyleIds, sceneBaseStory, directorMode, sdParams, sdParamsTouched, projectId, scenes, lastRecommendedSize, dataReady, flash })
 
   return {
     storyOrigin, story, visualDescription, char, colorMood, concise, sceneId, sceneBaseStory,
@@ -523,7 +545,7 @@ export const usePromptBuilderStore = defineStore('promptBuilder', () => {
     restoreDirectorState, clearInheritedDirectorValues,
     setStudioSubject, setUnboundSubject, setPopularSubject, setPopularBlueprint,
     loadData, loadHistory,
-    saveDraft, persistDraft, restoreDraft, snapshotDraft, draftSaveState, draftSaveError, retryDraftSave,
+    saveDraft, persistDraft, restoreDraft, snapshotDraft, draftSaveState, draftSaveError, retryDraftSave, draftRevision, markDraftDirty,
     commitHistoryEntry, removeHistoryEntry, restoreHistoryEntry,
     sdParamsTouched, markParamTouched, applyModelProfile, resetParamsToProfile,
   }

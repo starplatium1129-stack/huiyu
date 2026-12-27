@@ -970,6 +970,7 @@ dependencies = [
  "sha2 0.10.9",
  "tempfile",
  "tokio",
+ "tokio-tungstenite",
  "tokio-util",
  "url",
 ]
@@ -1305,6 +1306,7 @@ dependencies = [
 name = "huiyu-storage"
 version = "0.1.0"
 dependencies = [
+ "aho-corasick",
  "axum",
  "base64 0.22.1",
  "blake3",

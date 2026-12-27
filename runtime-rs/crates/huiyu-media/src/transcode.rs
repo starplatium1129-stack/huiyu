@@ -230,7 +230,7 @@ mod mp4_probe {
             }
             let payload_len = (box_size - header_len) as usize;
             if &kind == b"ftyp" {
-                if payload_len < 4 || payload_len > 4096 {
+                if !(4..=4096).contains(&payload_len) {
                     return None;
                 }
                 let mut brand = [0u8; 4];
@@ -377,6 +377,11 @@ pub struct Queue {
     capacity: Arc<Semaphore>,
     serial: Mutex<()>,
     runner: Ffmpeg,
+}
+impl Default for Queue {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 impl Queue {
     pub fn new() -> Self {
@@ -531,6 +536,100 @@ impl Queue {
         self.runner.close().await
     }
 }
+const PNG_SIGNATURE: [u8; 8] = [0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A];
+const MAX_TAIL_SIDECAR_BYTES: u64 = 64 * 1024 * 1024;
+
+/// Deterministic sidecar PNG path paired with a generated MP4 clip.
+pub fn tail_sidecar_path(video: &Path) -> PathBuf {
+    let mut name = std::ffi::OsString::from(".");
+    if let Some(file_name) = video.file_name() {
+        name.push(file_name);
+    }
+    name.push(".tail.png");
+    video.with_file_name(name)
+}
+
+fn is_reparse_or_symlink(meta: &std::fs::Metadata) -> bool {
+    if meta.file_type().is_symlink() {
+        return true;
+    }
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::MetadataExt;
+        if meta.file_attributes() & 0x0400 != 0 {
+            return true;
+        }
+    }
+    false
+}
+
+/// Validates a pre-extracted sidecar PNG alongside `video` and atomically stages
+/// it to `target` without touching FFmpeg. Any missing, stale, symlink/reparse,
+/// or corrupt sidecar returns `false` so `tail()` falls back cleanly.
+fn try_use_tail_sidecar(video: &Path, target: &Path) -> bool {
+    let sidecar = tail_sidecar_path(video);
+    let Ok(video_meta) = std::fs::symlink_metadata(video) else {
+        return false;
+    };
+    let Ok(video_mtime) = video_meta.modified() else {
+        return false;
+    };
+    let Ok(sidecar_lstat) = std::fs::symlink_metadata(&sidecar) else {
+        return false;
+    };
+    if !sidecar_lstat.is_file() || is_reparse_or_symlink(&sidecar_lstat) {
+        return false;
+    }
+    let Ok(mut src) = File::open(&sidecar) else {
+        return false;
+    };
+    let Ok(opened_meta) = src.metadata() else {
+        return false;
+    };
+    if !opened_meta.is_file()
+        || is_reparse_or_symlink(&opened_meta)
+        || opened_meta.len() < PNG_SIGNATURE.len() as u64
+        || opened_meta.len() > MAX_TAIL_SIDECAR_BYTES
+    {
+        return false;
+    }
+    let Ok(sidecar_mtime) = opened_meta.modified() else {
+        return false;
+    };
+    if sidecar_mtime < video_mtime {
+        return false;
+    }
+    let mut sig = [0u8; 8];
+    if src.read_exact(&mut sig).is_err() || sig != PNG_SIGNATURE {
+        return false;
+    }
+    let Some(parent) = target.parent() else {
+        return false;
+    };
+    let tmp = parent.join(format!(
+        ".tail-stage-{}.png.tmp",
+        uuid::Uuid::new_v4().simple()
+    ));
+    let staged = (|| -> std::io::Result<()> {
+        let mut out = std::fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&tmp)?;
+        use std::io::Write;
+        out.write_all(&sig)?;
+        std::io::copy(&mut src, &mut out)?;
+        out.flush()?;
+        drop(out);
+        std::fs::rename(&tmp, target)?;
+        Ok(())
+    })();
+    if staged.is_err() {
+        let _ = std::fs::remove_file(&tmp);
+        return false;
+    }
+    true
+}
+
 pub async fn tail(
     queue: &Queue,
     input_path: impl FnOnce(&str) -> Result<PathBuf>,
@@ -541,6 +640,9 @@ pub async fn tail(
     let Output::File { path, .. } = result else {
         return Err(error(500, "VIDEO_RESULT_INVALID", "视频结果缺少文件"));
     };
+    if cancel.is_cancelled() {
+        return Err(error(499, "VIDEO_BATCH_CANCELLED", "视频处理已取消"));
+    }
     let prefix = if native {
         "huiyu_video_frame"
     } else {
@@ -549,6 +651,18 @@ pub async fn tail(
     let name = format!("{prefix}_{}.png", uuid::Uuid::new_v4().simple());
     let target = input_path(&name)?;
     tokio::fs::create_dir_all(target.parent().unwrap()).await?;
+    let video_path = path.clone();
+    let target_path = target.clone();
+    if tokio::task::spawn_blocking(move || try_use_tail_sidecar(&video_path, &target_path))
+        .await
+        .unwrap_or(false)
+    {
+        if cancel.is_cancelled() {
+            let _ = tokio::fs::remove_file(&target).await;
+            return Err(error(499, "VIDEO_BATCH_CANCELLED", "视频处理已取消"));
+        }
+        return Ok(name);
+    }
     let mut args = [
         "-y",
         "-sseof",
@@ -632,4 +746,141 @@ pub async fn concat(
         let _ = tokio::fs::remove_file(target).await;
     }
     result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::SystemTime;
+
+    struct TestDir(PathBuf);
+    impl TestDir {
+        fn new() -> Self {
+            let path = std::env::temp_dir().join(format!(
+                "huiyu-transcode-test-{}",
+                uuid::Uuid::new_v4().simple()
+            ));
+            std::fs::create_dir_all(&path).unwrap();
+            Self(path)
+        }
+        fn path(&self) -> &Path {
+            &self.0
+        }
+    }
+    impl Drop for TestDir {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    fn minimal_png_bytes() -> Vec<u8> {
+        let mut out = Vec::new();
+        let mut encoder = png::Encoder::new(&mut out, 2, 2);
+        encoder.set_color(png::ColorType::Rgb);
+        encoder.set_depth(png::BitDepth::Eight);
+        let mut writer = encoder.write_header().unwrap();
+        writer.write_image_data(&[42u8; 2 * 2 * 3]).unwrap();
+        writer.finish().unwrap();
+        out
+    }
+
+    #[tokio::test]
+    async fn tail_uses_valid_sidecar_without_spawning_ffmpeg() {
+        let dir = TestDir::new();
+        let mp4 = dir.path().join("clip.mp4");
+        let sidecar = tail_sidecar_path(&mp4);
+        let target_dir = dir.path().join("inputs");
+        std::fs::write(&mp4, b"not-a-real-mp4").unwrap();
+        let png_bytes = minimal_png_bytes();
+        std::fs::write(&sidecar, &png_bytes).unwrap();
+        // Ensure sidecar mtime >= mp4 mtime explicitly.
+        let now = SystemTime::now();
+        File::options()
+            .write(true)
+            .open(&sidecar)
+            .unwrap()
+            .set_modified(now + Duration::from_secs(2))
+            .unwrap();
+
+        let queue = Queue::new();
+        let output = Output::File {
+            path: mp4.clone(),
+            mime: "video/mp4".into(),
+            bytes: 14,
+        };
+        let target_root = target_dir.clone();
+        let name = tail(
+            &queue,
+            |n| Ok(target_root.join(n)),
+            &output,
+            true,
+            CancellationToken::new(),
+        )
+        .await
+        .expect("valid sidecar should bypass ffmpeg");
+        assert!(name.starts_with("huiyu_video_frame_"));
+        let copied = std::fs::read(target_dir.join(&name)).unwrap();
+        assert_eq!(copied, png_bytes);
+    }
+
+    #[test]
+    fn tail_sidecar_rejects_missing_stale_invalid_and_symlink() {
+        let dir = TestDir::new();
+        let mp4 = dir.path().join("clip.mp4");
+        let sidecar = tail_sidecar_path(&mp4);
+        let target = dir.path().join("out.png");
+        let png_bytes = minimal_png_bytes();
+        std::fs::write(&mp4, b"video").unwrap();
+
+        // Missing sidecar -> fallback
+        assert!(!try_use_tail_sidecar(&mp4, &target));
+        assert!(!target.exists());
+
+        // Invalid PNG signature -> fallback
+        std::fs::write(&sidecar, b"NOT_A_PNG_PAYLOAD").unwrap();
+        assert!(!try_use_tail_sidecar(&mp4, &target));
+        assert!(!target.exists());
+
+        // Stale mtime (older than mp4) -> fallback
+        std::fs::write(&sidecar, &png_bytes).unwrap();
+        let now = SystemTime::now();
+        File::options()
+            .write(true)
+            .open(&mp4)
+            .unwrap()
+            .set_modified(now + Duration::from_secs(10))
+            .unwrap();
+        File::options()
+            .write(true)
+            .open(&sidecar)
+            .unwrap()
+            .set_modified(now)
+            .unwrap();
+        assert!(!try_use_tail_sidecar(&mp4, &target));
+        assert!(!target.exists());
+
+        // Fresh mtime -> hit
+        File::options()
+            .write(true)
+            .open(&sidecar)
+            .unwrap()
+            .set_modified(now + Duration::from_secs(12))
+            .unwrap();
+        assert!(try_use_tail_sidecar(&mp4, &target));
+        assert_eq!(std::fs::read(&target).unwrap(), png_bytes);
+        let _ = std::fs::remove_file(&target);
+
+        // Symlink sidecar -> rejected
+        let _ = std::fs::remove_file(&sidecar);
+        let real_png = dir.path().join("real.png");
+        std::fs::write(&real_png, &png_bytes).unwrap();
+        #[cfg(windows)]
+        let linked = std::os::windows::fs::symlink_file(&real_png, &sidecar);
+        #[cfg(unix)]
+        let linked = std::os::unix::fs::symlink(&real_png, &sidecar);
+        if linked.is_ok() {
+            assert!(!try_use_tail_sidecar(&mp4, &target));
+            assert!(!target.exists());
+        }
+    }
 }

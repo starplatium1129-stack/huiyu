@@ -110,7 +110,7 @@ impl Renderer {
                 submission_index: None,
                 timeout: Some(std::time::Duration::from_secs(1)),
             })
-            .map_err(|error| format!("readback device poll failed: {error}"))?;
+            .map_err(|error| format!("readback device poll failed: {error:?}"))?;
         rx.recv()
             .map_err(|error| format!("readback channel closed: {error}"))?
             .map_err(|error| format!("map readback failed: {error}"))?;

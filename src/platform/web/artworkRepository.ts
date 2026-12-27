@@ -1,4 +1,8 @@
-import { kvGet, kvSet, kvSetMany } from './kvStore.ts'
+import {
+  allocateArtworkRows, artworkDupKeyRange, artworkRowFromRecord, artworksGet, artworksGetMany,
+  ensureArtworksMigrated, kvGet, kvSet, kvSetMany, putArtworkSafe, putKvSafe, runKvArtworksTx,
+  type StoredArtworkRow,
+} from './kvStore.ts'
 import { tPlatformCore } from '../../i18n/platformCore.ts'
 import { withArtworkMutation, readBrowserImageReferences } from '../../storage/artworkMutation.ts'
 import { assertArtworkCleanupCurrent, withArtworkCleanup, withArtworkStaging } from '../../storage/artworkSession.ts'
@@ -9,7 +13,7 @@ import {
   type TrashEntry, type ArtworkTrashSelection,
 } from '../../application/artwork/artworkRepository.ts'
 import type { ArtworkRecord } from '../../types/artwork.ts'
-import { type ArtworkKvAdapter, type ArtworkImageAdapter, ARTWORK_HISTORY_KEY, ARTWORK_PROJECTS_KEY, ARTWORK_TRASH_KEY, ARTWORK_TRASH_RETENTION_DAYS, record, comparableId, recordId, imageId, unique, arrayValue, callSafely, createArtworkReads, createArtworkMedia } from './artworkStorage.ts'
+import { type ArtworkKvAdapter, type ArtworkImageAdapter, ARTWORK_PROJECTS_KEY, ARTWORK_TRASH_KEY, ARTWORK_TRASH_RETENTION_DAYS, record, comparableId, recordId, imageId, unique, arrayValue, createArtworkReads, createArtworkMedia } from './artworkStorage.ts'
 import type { createArtworkOrganization, createArtworkProjects } from './artworkMutations.ts'
 import { ArtworkTrashConflictError } from '../../application/artwork/artworkMutationOutcome.ts'
 
@@ -36,8 +40,7 @@ export function createWebArtworkRepository(): ArtworkRepository {
 
   // Trash snapshots keep the removed rows and references; original images are not copied.
 
-  async function readTrash(): Promise<TrashEntry[]> {
-    const snapshot = await kv.get(ARTWORK_TRASH_KEY)
+  function parseTrashList(snapshot: unknown): TrashEntry[] {
     const list = arrayValue(snapshot)
     return (list || []).filter((item): item is TrashEntry => {
       const entry = record(item)
@@ -45,74 +48,144 @@ export function createWebArtworkRepository(): ArtworkRepository {
     })
   }
 
+  async function readTrash(): Promise<TrashEntry[]> {
+    return parseTrashList(await kv.get(ARTWORK_TRASH_KEY))
+  }
+
   async function softDeleteArtworksNow(ids: Array<string | number>): Promise<ArtworkSoftDeleteResult[]> {
     if (!ids.length || ids.length > ARTWORK_DELETE_BATCH_SIZE) throw new Error(tPlatformCore('artworkDeleteBatchInvalid'))
-    const targets = new Set(ids.map(id => { const key = comparableId(id); if (!key) throw new Error(tPlatformCore('artworkIdInvalid')); return key }))
-    const [historySnapshot, projectsSnapshot, trash] = await Promise.all([
-      kv.get(ARTWORK_HISTORY_KEY),
-      kv.get(ARTWORK_PROJECTS_KEY),
-      readTrash(),
-    ])
-    const history = arrayValue(historySnapshot) ?? []
-    const removed = new Map<string, unknown[]>()
-    const nextHistory: unknown[] = []
-    for (const item of history) {
-      const key = recordId(item)
-      if (!key || !targets.has(key)) { nextHistory.push(item); continue }
-      const entries = removed.get(key) ?? []
-      entries.push(item); removed.set(key, entries)
-    }
-    const results = ids.map(id => ({ id, deleted: removed.has(comparableId(id)!) }))
-    if (!removed.size) return results
-    if (trash.some(entry => removed.has(comparableId(entry.id)!))) throw new ArtworkTrashConflictError()
-    const projectRefs = new Map<string, TrashEntry['projectRefs']>()
-    let projectsChanged = false
-    const nextProjects = (arrayValue(projectsSnapshot) ?? []).map(project => {
-      const source = record(project)
-      if (!source || !Array.isArray(source.history_ids)) return project
-      const matched = new Set<string>()
-      const kept = source.history_ids.filter(id => {
-        const key = comparableId(id)
-        if (!key || !removed.has(key)) return true
-        matched.add(key); return false
-      })
-      for (const key of matched) {
-        const refs = projectRefs.get(key) ?? []
-        refs.push({ projectId: source.id ?? null, hadReference: true }); projectRefs.set(key, refs)
+    const targetList = [...new Set(ids.map(id => { const key = comparableId(id); if (!key) throw new Error(tPlatformCore('artworkIdInvalid')); return key }))]
+    await ensureArtworksMigrated()
+    return runKvArtworksTx<ArtworkSoftDeleteResult[]>('readwrite', ({ kv: kvStore, artworks }, done, fail) => {
+      let projectsSnapshot: unknown = null
+      let trashSnapshot: unknown = null
+      const rowsByTarget = new Map<string, StoredArtworkRow[]>()
+      let pending = 2 + targetList.length * 2
+
+      const onReadsDone = () => {
+        try {
+          const trash = parseTrashList(trashSnapshot)
+          const removed = new Map<string, unknown[]>()
+          const deletedRowKeys = new Set<string>()
+          for (const key of targetList) {
+            const rows = rowsByTarget.get(key)
+            if (!rows?.length) continue
+            rows.sort((a, b) => a._order - b._order)
+            removed.set(key, rows.map(r => r.record))
+            for (const row of rows) deletedRowKeys.add(row._key)
+          }
+          const results = ids.map(id => ({ id, deleted: removed.has(comparableId(id)!) }))
+          if (!removed.size) { done(results); return }
+          if (trash.some(entry => removed.has(comparableId(entry.id)!))) {
+            fail(new ArtworkTrashConflictError())
+            return
+          }
+          const projectRefs = new Map<string, TrashEntry['projectRefs']>()
+          let projectsChanged = false
+          const nextProjects = (arrayValue(projectsSnapshot) ?? []).map(project => {
+            const source = record(project)
+            if (!source || !Array.isArray(source.history_ids)) return project
+            const matched = new Set<string>()
+            const kept = source.history_ids.filter(id => {
+              const key = comparableId(id)
+              if (!key || !removed.has(key)) return true
+              matched.add(key); return false
+            })
+            for (const key of matched) {
+              const refs = projectRefs.get(key) ?? []
+              refs.push({ projectId: source.id ?? null, hadReference: true }); projectRefs.set(key, refs)
+            }
+            if (!matched.size) return project
+            projectsChanged = true
+            return { ...source, history_ids: kept }
+          })
+
+          const candidateImageIds = unique([...removed.values()].flatMap(entries => entries.map(imageId)))
+          const commitDelete = (stillReferencedImages: Set<string>) => {
+            try {
+              const nextTrash = trash.slice()
+              const deletedAt = Date.now()
+              for (const [id, historyEntries] of removed) {
+                nextTrash.push({
+                  id, deletedAt, historyEntries, projectRefs: projectRefs.get(id) ?? [],
+                  imageIds: unique(historyEntries.map(imageId)).filter(img => !stillReferencedImages.has(img)),
+                })
+              }
+              for (const rowKey of deletedRowKeys) artworks.delete(rowKey)
+              if (projectsChanged) putKvSafe(kvStore, { key: ARTWORK_PROJECTS_KEY, value: nextProjects })
+              putKvSafe(kvStore, { key: ARTWORK_TRASH_KEY, value: nextTrash })
+              done(results)
+            } catch (error) {
+              fail(error)
+            }
+          }
+
+          if (!candidateImageIds.length) {
+            commitDelete(new Set())
+            return
+          }
+          const stillReferenced = new Set<string>()
+          let imgPending = candidateImageIds.length
+          const imageIndex = artworks.index('by_image_id')
+          for (const img of candidateImageIds) {
+            const req = imageIndex.getAllKeys(img)
+            req.onerror = () => fail(req.error)
+            req.onsuccess = () => {
+              const keys = (req.result ?? []) as IDBValidKey[]
+              if (keys.some(k => !deletedRowKeys.has(String(k)))) stillReferenced.add(img)
+              if (--imgPending === 0) commitDelete(stillReferenced)
+            }
+          }
+        } catch (error) {
+          fail(error)
+        }
       }
-      if (!matched.size) return project
-      projectsChanged = true
-      return { ...source, history_ids: kept }
+
+      const tick = () => { if (--pending === 0) onReadsDone() }
+      const pReq = kvStore.get(ARTWORK_PROJECTS_KEY)
+      pReq.onerror = () => fail(pReq.error)
+      pReq.onsuccess = () => { projectsSnapshot = pReq.result?.value ?? null; tick() }
+      const tReq = kvStore.get(ARTWORK_TRASH_KEY)
+      tReq.onerror = () => fail(tReq.error)
+      tReq.onsuccess = () => { trashSnapshot = tReq.result?.value ?? null; tick() }
+
+      for (const key of targetList) {
+        const primaryReq = artworks.get(key)
+        primaryReq.onerror = () => fail(primaryReq.error)
+        primaryReq.onsuccess = () => {
+          const row = primaryReq.result as StoredArtworkRow | undefined
+          if (row) {
+            const list = rowsByTarget.get(key) ?? []
+            list.push(row)
+            rowsByTarget.set(key, list)
+          }
+          tick()
+        }
+        const dupReq = artworks.getAll(artworkDupKeyRange(key))
+        dupReq.onerror = () => fail(dupReq.error)
+        dupReq.onsuccess = () => {
+          const rows = (dupReq.result as StoredArtworkRow[] | undefined) ?? []
+          if (rows.length) {
+            const list = rowsByTarget.get(key) ?? []
+            list.push(...rows)
+            rowsByTarget.set(key, list)
+          }
+          tick()
+        }
+      }
     })
-    const remainingImageIds = new Set(unique(nextHistory.map(imageId)))
-    const nextTrash = trash.slice()
-    const deletedAt = Date.now()
-    for (const [id, historyEntries] of removed) nextTrash.push({
-      id, deletedAt, historyEntries, projectRefs: projectRefs.get(id) ?? [],
-      imageIds: unique(historyEntries.map(imageId)).filter(image => !remainingImageIds.has(image)),
-    })
-    await kv.setMany([
-      { key: ARTWORK_HISTORY_KEY, value: nextHistory },
-      ...(projectsChanged ? [{ key: ARTWORK_PROJECTS_KEY, value: nextProjects }] : []),
-      { key: ARTWORK_TRASH_KEY, value: nextTrash },
-    ])
-    return results
   }
 
   async function restoreArtworkNow(id: string | number): Promise<{ restored: boolean; missingImageIds?: string[] }> {
     const targetId = comparableId(id)
     if (!targetId) throw new Error(tPlatformCore('artworkIdInvalid'))
+    await ensureArtworksMigrated()
 
-    const trash = await readTrash()
+    const [trash, existingArtwork] = await Promise.all([readTrash(), artworksGet(targetId)])
     const entry = trash.find(item => item.id === targetId)
     if (!entry) return { restored: false }
+    if (existingArtwork !== null) throw new ArtworkTrashConflictError()
 
-    const [historySnapshot, projectsSnapshot] = await Promise.all([
-      kv.get(ARTWORK_HISTORY_KEY),
-      kv.get(ARTWORK_PROJECTS_KEY),
-    ])
-    const history = arrayValue(historySnapshot) ?? []
-    if (history.some(item => recordId(item) === targetId)) throw new ArtworkTrashConflictError()
     const requiredImageIds = unique([
       ...(Array.isArray(entry.imageIds) ? entry.imageIds : []),
       ...(Array.isArray(entry.historyEntries) ? entry.historyEntries.map(imageId) : []),
@@ -125,25 +198,60 @@ export function createWebArtworkRepository(): ArtworkRepository {
     const restoredId = record(entry.historyEntries.find(item => recordId(item) === targetId))?.id
     if (typeof restoredId !== 'string' && typeof restoredId !== 'number') throw new Error(tPlatformCore('trashIdMissing'))
 
-    // 项目引用增量补回：只把「快照里有引用、现在没有」的 project 加回该 id，
-    // 不整体回写旧快照——恢复期间新建/修改过的 project 不受影响。
-    const projects = arrayValue(projectsSnapshot) ?? []
-    let refsRestored = 0
-    const nextProjects = projects.map(project => {
-      const source = record(project)
-      const ref = entry.projectRefs.find(r => comparableId(r.projectId) === comparableId(source?.id))
-      if (!source || Object.hasOwn(source, 'smartRule') || !ref || !ref.hadReference) return project
-      if (!Array.isArray(source.history_ids)) return project
-      if (source.history_ids.some(x => comparableId(x) === targetId)) return project
-      refsRestored += 1
-      return { ...source, history_ids: [...source.history_ids, restoredId] }
+    return runKvArtworksTx<{ restored: boolean }>('readwrite', ({ kv: kvStore, artworks }, done, fail) => {
+      let existingRow: StoredArtworkRow | undefined
+      let projectsSnapshot: unknown = null
+      let trashSnapshot: unknown = null
+      let minOrder = 0
+      let pending = 4
+
+      const onReadsDone = () => {
+        try {
+          if (existingRow) { fail(new ArtworkTrashConflictError()); return }
+          const liveTrash = parseTrashList(trashSnapshot)
+          const liveEntry = liveTrash.find(item => item.id === targetId)
+          if (!liveEntry) { done({ restored: false }); return }
+          const rows = allocateArtworkRows(liveEntry.historyEntries, minOrder - liveEntry.historyEntries.length)
+          for (const row of rows) putArtworkSafe(artworks, row)
+
+          // 项目引用增量补回：只把「快照里有引用、现在没有」的 project 加回该 id，
+          // 不整体回写旧快照——恢复期间新建/修改过的 project 不受影响。
+          const projects = arrayValue(projectsSnapshot) ?? []
+          let refsRestored = 0
+          const nextProjects = projects.map(project => {
+            const source = record(project)
+            const ref = liveEntry.projectRefs.find(r => comparableId(r.projectId) === comparableId(source?.id))
+            if (!source || Object.hasOwn(source, 'smartRule') || !ref || !ref.hadReference) return project
+            if (!Array.isArray(source.history_ids)) return project
+            if (source.history_ids.some(x => comparableId(x) === targetId)) return project
+            refsRestored += 1
+            return { ...source, history_ids: [...source.history_ids, restoredId] }
+          })
+          if (refsRestored > 0) putKvSafe(kvStore, { key: ARTWORK_PROJECTS_KEY, value: nextProjects })
+          putKvSafe(kvStore, { key: ARTWORK_TRASH_KEY, value: liveTrash.filter(item => item.id !== targetId) })
+          done({ restored: true })
+        } catch (error) {
+          fail(error)
+        }
+      }
+
+      const tick = () => { if (--pending === 0) onReadsDone() }
+      const eReq = artworks.get(targetId)
+      eReq.onerror = () => fail(eReq.error)
+      eReq.onsuccess = () => { existingRow = eReq.result as StoredArtworkRow | undefined; tick() }
+      const pReq = kvStore.get(ARTWORK_PROJECTS_KEY)
+      pReq.onerror = () => fail(pReq.error)
+      pReq.onsuccess = () => { projectsSnapshot = pReq.result?.value ?? null; tick() }
+      const tReq = kvStore.get(ARTWORK_TRASH_KEY)
+      tReq.onerror = () => fail(tReq.error)
+      tReq.onsuccess = () => { trashSnapshot = tReq.result?.value ?? null; tick() }
+      const oReq = artworks.index('by_order').openKeyCursor(null, 'next')
+      oReq.onerror = () => fail(oReq.error)
+      oReq.onsuccess = () => {
+        if (oReq.result && typeof oReq.result.key === 'number') minOrder = oReq.result.key
+        tick()
+      }
     })
-    await kv.setMany([
-      { key: ARTWORK_HISTORY_KEY, value: [...entry.historyEntries, ...history] },
-      ...(refsRestored > 0 ? [{ key: ARTWORK_PROJECTS_KEY, value: nextProjects }] : []),
-      { key: ARTWORK_TRASH_KEY, value: trash.filter(item => item.id !== targetId) },
-    ])
-    return { restored: true }
   }
 
   async function trashDrafts(): Promise<unknown[]> {
@@ -200,21 +308,17 @@ export function createWebArtworkRepository(): ArtworkRepository {
         catch (error) { result = { restored: false, code: error instanceof ArtworkTrashConflictError ? ArtworkTrashConflictError.code : 'RESTORE_UNCONFIRMED' } }
         return [structuredClone({ id: snapshot[0], ...result })]
       }
-      const [trash, historySnapshot, projectsSnapshot] = await Promise.all([
+      await ensureArtworksMigrated()
+      const requestedKeys = unique(snapshot.map(comparableId))
+      const [trash, existingMap] = await Promise.all([
         readTrash(),
-        kv.get(ARTWORK_HISTORY_KEY),
-        kv.get(ARTWORK_PROJECTS_KEY),
+        artworksGetMany(requestedKeys),
       ])
       const trashById = new Map<string, TrashEntry>()
       for (const item of trash) {
         if (!trashById.has(item.id)) trashById.set(item.id, item)
       }
-      const history = arrayValue(historySnapshot) ?? []
-      const historyIds = new Set<string>()
-      for (const item of history) {
-        const key = recordId(item)
-        if (key) historyIds.add(key)
-      }
+      const historyIds = new Set<string>(existingMap.keys())
       const candidateImages = new Set<string>()
       const seenKeys = new Set<string>()
       for (const id of snapshot) {
@@ -276,39 +380,65 @@ export function createWebArtworkRepository(): ArtworkRepository {
         outcomes.set(rawKey, { restored: true })
       }
       if (restoredTargets.size > 0) {
-        const nextHistory = [...restoredPrefixes.reverse().flat(), ...history]
-        const projects = arrayValue(projectsSnapshot) ?? []
-        let refsRestored = 0
-        const nextProjects = projects.map(project => {
-          const source = record(project)
-          if (!source || Object.hasOwn(source, 'smartRule') || !Array.isArray(source.history_ids)) return project
-          const sourceProjectKey = comparableId(source.id)
-          let existingIds: Set<string> | null = null
-          let addedIds: Array<string | number> | null = null
-          for (const op of restoredProjectOps) {
-            const ref = op.entry.projectRefs.find(r => comparableId(r.projectId) === sourceProjectKey)
-            if (!ref || !ref.hadReference) continue
-            if (!existingIds) {
-              existingIds = new Set<string>()
-              for (const x of source.history_ids) {
-                const k = comparableId(x)
-                if (k) existingIds.add(k)
+        const flatEntries = restoredPrefixes.reverse().flat()
+        try {
+          await runKvArtworksTx<void>('readwrite', ({ kv: kvStore, artworks }, done, fail) => {
+            let projectsSnapshot: unknown = null
+            let trashSnapshot: unknown = null
+            let minOrder = 0
+            let pending = 3
+            const onReadsDone = () => {
+              try {
+                const rows = allocateArtworkRows(flatEntries, minOrder - flatEntries.length)
+                for (const row of rows) putArtworkSafe(artworks, row)
+                const projects = arrayValue(projectsSnapshot) ?? []
+                let refsRestored = 0
+                const nextProjects = projects.map(project => {
+                  const source = record(project)
+                  if (!source || Object.hasOwn(source, 'smartRule') || !Array.isArray(source.history_ids)) return project
+                  const sourceProjectKey = comparableId(source.id)
+                  let existingIds: Set<string> | null = null
+                  let addedIds: Array<string | number> | null = null
+                  for (const op of restoredProjectOps) {
+                    const ref = op.entry.projectRefs.find(r => comparableId(r.projectId) === sourceProjectKey)
+                    if (!ref || !ref.hadReference) continue
+                    if (!existingIds) {
+                      existingIds = new Set<string>()
+                      for (const x of source.history_ids) {
+                        const k = comparableId(x)
+                        if (k) existingIds.add(k)
+                      }
+                    }
+                    if (existingIds.has(op.targetId)) continue
+                    existingIds.add(op.targetId)
+                    addedIds ??= []
+                    addedIds.push(op.restoredId)
+                    refsRestored += 1
+                  }
+                  return addedIds ? { ...source, history_ids: [...source.history_ids, ...addedIds] } : project
+                })
+                const liveTrash = parseTrashList(trashSnapshot)
+                if (refsRestored > 0) putKvSafe(kvStore, { key: ARTWORK_PROJECTS_KEY, value: nextProjects })
+                putKvSafe(kvStore, { key: ARTWORK_TRASH_KEY, value: liveTrash.filter(item => !restoredTargets.has(item.id)) })
+                done(undefined)
+              } catch (error) {
+                fail(error)
               }
             }
-            if (existingIds.has(op.targetId)) continue
-            existingIds.add(op.targetId)
-            addedIds ??= []
-            addedIds.push(op.restoredId)
-            refsRestored += 1
-          }
-          return addedIds ? { ...source, history_ids: [...source.history_ids, ...addedIds] } : project
-        })
-        try {
-          await kv.setMany([
-            { key: ARTWORK_HISTORY_KEY, value: nextHistory },
-            ...(refsRestored > 0 ? [{ key: ARTWORK_PROJECTS_KEY, value: nextProjects }] : []),
-            { key: ARTWORK_TRASH_KEY, value: trash.filter(item => !restoredTargets.has(item.id)) },
-          ])
+            const tick = () => { if (--pending === 0) onReadsDone() }
+            const pReq = kvStore.get(ARTWORK_PROJECTS_KEY)
+            pReq.onerror = () => fail(pReq.error)
+            pReq.onsuccess = () => { projectsSnapshot = pReq.result?.value ?? null; tick() }
+            const tReq = kvStore.get(ARTWORK_TRASH_KEY)
+            tReq.onerror = () => fail(tReq.error)
+            tReq.onsuccess = () => { trashSnapshot = tReq.result?.value ?? null; tick() }
+            const oReq = artworks.index('by_order').openKeyCursor(null, 'next')
+            oReq.onerror = () => fail(oReq.error)
+            oReq.onsuccess = () => {
+              if (oReq.result && typeof oReq.result.key === 'number') minOrder = oReq.result.key
+              tick()
+            }
+          })
         } catch {
           for (const id of snapshot) {
             const rawKey = String(id).trim()
@@ -335,27 +465,42 @@ export function createWebArtworkRepository(): ArtworkRepository {
   ): Promise<{ updated: boolean }> {
     const targetId = comparableId(id)
     if (!targetId) throw new Error(tPlatformCore('artworkIdInvalid'))
-
-    const snapshot = await kv.get(ARTWORK_HISTORY_KEY)
-    const history = arrayValue(snapshot) ?? []
-    let updated = false
-    const updatedAt = Date.now()
-    const nextHistory = history.map(item => {
-      if (recordId(item) !== targetId) return item
-      const source = record(item)
-      if (!source) return item
-      updated = true
-      return { ...source, ...patch, updatedAt }
+    await ensureArtworksMigrated()
+    return runKvArtworksTx<{ updated: boolean }>('readwrite', ({ artworks }, done, fail) => {
+      const matched: StoredArtworkRow[] = []
+      let pending = 2
+      const onReadsDone = () => {
+        try {
+          if (!matched.length) { done({ updated: false }); return }
+          const updatedAt = Date.now()
+          let updated = false
+          for (const row of matched) {
+            const source = record(row.record)
+            if (!source) continue
+            updated = true
+            putArtworkSafe(artworks, artworkRowFromRecord({ ...source, ...patch, updatedAt }, row._key, row._order))
+          }
+          done({ updated })
+        } catch (error) {
+          fail(error)
+        }
+      }
+      const tick = () => { if (--pending === 0) onReadsDone() }
+      const primaryReq = artworks.get(targetId)
+      primaryReq.onerror = () => fail(primaryReq.error)
+      primaryReq.onsuccess = () => {
+        const row = primaryReq.result as StoredArtworkRow | undefined
+        if (row) matched.push(row)
+        tick()
+      }
+      const dupReq = artworks.getAll(artworkDupKeyRange(targetId))
+      dupReq.onerror = () => fail(dupReq.error)
+      dupReq.onsuccess = () => {
+        const rows = (dupReq.result as StoredArtworkRow[] | undefined) ?? []
+        matched.push(...rows)
+        tick()
+      }
     })
-    if (!updated) return { updated: false }
-
-    try {
-      await kv.set(ARTWORK_HISTORY_KEY, nextHistory)
-      return { updated: true }
-    } catch (error) {
-      await callSafely(() => kv.set(ARTWORK_HISTORY_KEY, snapshot), [])
-      throw error
-    }
   }
 
   function patchArtwork(id: string | number, patch: Record<string, unknown>): Promise<{ updated: boolean }> {
@@ -366,22 +511,101 @@ export function createWebArtworkRepository(): ArtworkRepository {
   function patchArtworks(patches: Array<{ id: string | number; patch: Record<string, unknown> }>): Promise<void> {
     const snapshots = structuredClone(patches)
     return enqueue(async () => {
-      const history = arrayValue(await kv.get(ARTWORK_HISTORY_KEY)) ?? []
-      const byId = new Map(snapshots.map(item => [comparableId(item.id), item.patch]))
-      if ([...byId.keys()].some(id => !history.some(item => recordId(item) === id))) throw new Error(tPlatformCore('artworkNotInLibrary'))
-      const updatedAt = Date.now()
-      const next = history.map(item => { const patch = byId.get(recordId(item)); return patch ? { ...record(item), ...patch, updatedAt } : item })
-      await kv.set(ARTWORK_HISTORY_KEY, next)
+      const byId = new Map<string, Record<string, unknown>>()
+      for (const item of snapshots) {
+        const key = comparableId(item.id)
+        if (!key) throw new Error(tPlatformCore('artworkNotInLibrary'))
+        byId.set(key, item.patch)
+      }
+      if (!byId.size) return
+      await ensureArtworksMigrated()
+      const targetIds = [...byId.keys()]
+      await runKvArtworksTx<void>('readwrite', ({ artworks }, done, fail) => {
+        const rowsByTarget = new Map<string, StoredArtworkRow[]>()
+        let pending = targetIds.length * 2
+        const onReadsDone = () => {
+          try {
+            for (const id of targetIds) {
+              if (!rowsByTarget.get(id)?.length) {
+                fail(new Error(tPlatformCore('artworkNotInLibrary')))
+                return
+              }
+            }
+            const updatedAt = Date.now()
+            for (const [id, rows] of rowsByTarget) {
+              const patch = byId.get(id)!
+              for (const row of rows) {
+                const source = record(row.record)
+                if (!source) continue
+                putArtworkSafe(artworks, artworkRowFromRecord({ ...source, ...patch, updatedAt }, row._key, row._order))
+              }
+            }
+            done(undefined)
+          } catch (error) {
+            fail(error)
+          }
+        }
+        const tick = () => { if (--pending === 0) onReadsDone() }
+        for (const id of targetIds) {
+          const primaryReq = artworks.get(id)
+          primaryReq.onerror = () => fail(primaryReq.error)
+          primaryReq.onsuccess = () => {
+            const row = primaryReq.result as StoredArtworkRow | undefined
+            if (row) {
+              const list = rowsByTarget.get(id) ?? []
+              list.push(row)
+              rowsByTarget.set(id, list)
+            }
+            tick()
+          }
+          const dupReq = artworks.getAll(artworkDupKeyRange(id))
+          dupReq.onerror = () => fail(dupReq.error)
+          dupReq.onsuccess = () => {
+            const rows = (dupReq.result as StoredArtworkRow[] | undefined) ?? []
+            if (rows.length) {
+              const list = rowsByTarget.get(id) ?? []
+              list.push(...rows)
+              rowsByTarget.set(id, list)
+            }
+            tick()
+          }
+        }
+      })
     })
   }
 
   function appendArtwork(entry: ArtworkRecord): Promise<void> {
     const snapshot = structuredClone(entry)
     return enqueue(async () => {
-      const history = arrayValue(await kv.get(ARTWORK_HISTORY_KEY)) ?? []
-      if (history.some(item => recordId(item) === comparableId(snapshot.id))) throw new Error(tPlatformCore('artworkIdExists'))
-      const next = [...history, snapshot]
-      await kv.set(ARTWORK_HISTORY_KEY, next)
+      const key = comparableId(snapshot.id)
+      await ensureArtworksMigrated()
+      await runKvArtworksTx<void>('readwrite', ({ artworks }, done, fail) => {
+        let existingRow: StoredArtworkRow | undefined
+        let maxOrder = -1
+        let pending = key ? 2 : 1
+        const onReadsDone = () => {
+          try {
+            if (existingRow) { fail(new Error(tPlatformCore('artworkIdExists'))); return }
+            const [row] = allocateArtworkRows([snapshot], maxOrder + 1)
+            putArtworkSafe(artworks, row!)
+            done(undefined)
+          } catch (error) {
+            fail(error)
+          }
+        }
+        const tick = () => { if (--pending === 0) onReadsDone() }
+        if (key) {
+          const eReq = artworks.get(key)
+          eReq.onerror = () => fail(eReq.error)
+          eReq.onsuccess = () => { existingRow = eReq.result as StoredArtworkRow | undefined; tick() }
+        }
+        const oReq = artworks.index('by_order').openKeyCursor(null, 'prev')
+        oReq.onerror = () => fail(oReq.error)
+        oReq.onsuccess = () => {
+          if (oReq.result && typeof oReq.result.key === 'number') maxOrder = oReq.result.key
+          tick()
+        }
+      })
     })
   }
 

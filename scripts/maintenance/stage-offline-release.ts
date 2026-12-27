@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import { child, noLinks, readBytes, digest, within, mkdir, writeAtomic, relativePath } from '../lib/resource-install-fs.ts';
+import { child, noLinks, readBytes, digest, within, mkdir, writeAtomic, writeAll, relativePath } from '../lib/resource-install-fs.ts';
 import { manifest, packageIdentity } from '../lib/resource-install.ts';
 import { manifestContentIdentity } from '../lib/resource-pack-delta.ts';
 import * as catalogSnapshot from '../lib/catalog-snapshot.ts';
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
+import { StreamingZip64Writer } from '../lib/streaming-zip64.ts';
 import { createHash } from 'node:crypto';
 
 // Build inputs are explicit. Export only files used by the current viewer; never
@@ -26,13 +25,34 @@ interface Entry { path: string; bytes: number; sha256: string }
 interface Input { path: string; source?: string; contents?: Buffer; entry: Entry }
 interface Options { root: string; showcaseRoot: string; releaseId: string; destination: string; baseRelease?: string }
 const SAMPLE = /^(?:images|thumbs)\/(?:sc\d{3,}|artist_[a-zA-Z0-9_-]+|pc_[a-zA-Z0-9_-]+|lora_[a-zA-Z0-9_-]+)\.(?:jpg|png|webp)$/;
+const HASH_CHUNK_BYTES = 512 * 1024;
+const IN_MEMORY_ENTRY_LIMIT = 16 * 1024 * 1024;
+
 function json(value: unknown) { return Buffer.from(JSON.stringify(value, null, 2) + '\n'); }
-function fileEntry(source: string, rel: string): Input {
+function fileEntry(source: string, rel: string, readBuf = Buffer.allocUnsafe(HASH_CHUNK_BYTES)): Input {
   relativePath(rel);
   const stat = noLinks(fs, source);
   if (!stat?.isFile()) throw new Error('Expected an ordinary file: ' + rel);
-  const bytes = readBytes(fs, source, stat.size);
-  return { path: rel, source, entry: { path: rel, bytes: bytes.length, sha256: digest(bytes) } };
+  const fd = fs.openSync(source, 'r');
+  try {
+    const opened = fs.fstatSync(fd);
+    noLinks(fs, source);
+    if (opened.ino !== stat.ino || opened.dev !== stat.dev || opened.size !== stat.size) {
+      throw new Error('Source changed while planning: ' + rel);
+    }
+    const hash = createHash('sha256');
+    let total = 0;
+    let n = 0;
+    while ((n = fs.readSync(fd, readBuf, 0, readBuf.length, null)) > 0) {
+      total += n;
+      if (total > stat.size) throw new Error('Source grew while planning: ' + rel);
+      hash.update(n === readBuf.length ? readBuf : readBuf.subarray(0, n));
+    }
+    if (total !== stat.size) throw new Error('Source changed while planning: ' + rel);
+    return { path: rel, source, entry: { path: rel, bytes: total, sha256: hash.digest('hex') } };
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 function generated(rel: string, contents: Buffer): Input {
   return { path: rel, contents, entry: { path: rel, bytes: contents.length, sha256: digest(contents) } };
@@ -53,6 +73,7 @@ function planRelease(options: Options) {
   }
   if (noLinks(fs, destination, { missing: true })) throw new Error('Release output already exists');
   let inputs: Input[] = [];
+  const hashChunk = Buffer.allocUnsafe(HASH_CHUNK_BYTES);
   const walk = (dir: string, prefix: string) => {
     noLinks(fs, dir);
     for (const name of fs.readdirSync(dir).sort()) {
@@ -60,7 +81,7 @@ function planRelease(options: Options) {
       if (/^assets\/(?:character-references|live2d-candidates)(?:\/|$)/i.test(rel) || name.startsWith('.')) continue;
       const source = child(root, rel), stat = noLinks(fs, source);
       if (stat?.isDirectory()) walk(source, rel + '/');
-      else if (serviceable(rel)) inputs.push(fileEntry(source, 'pack/' + rel));
+      else if (serviceable(rel)) inputs.push(fileEntry(source, 'pack/' + rel, hashChunk));
     }
   };
   walk(child(root, 'assets'), 'assets/');
@@ -68,7 +89,7 @@ function planRelease(options: Options) {
   const resourceManifest = manifest({ schemaVersion: 1, kind: 'resource-manifest', entries: entries(inputs, 'pack/'), unverified: [] });
   const raw = json(resourceManifest);
   inputs.push(generated('pack/manifest.json', raw));
-  const sourceManifest = fileEntry(child(showcaseRoot, 'manifest.json'), 'showcase/manifest.json');
+  const sourceManifest = fileEntry(child(showcaseRoot, 'manifest.json'), 'showcase/manifest.json', hashChunk);
   const showcase = JSON.parse(readBytes(fs, sourceManifest.source!, sourceManifest.entry.bytes).toString('utf8'));
   if (!Array.isArray(showcase.entries) || !showcase.entries.length) throw new Error('A nonempty published showcase entries array is required');
   const names = new Set<string>(), ids = new Set<string>();
@@ -86,7 +107,7 @@ function planRelease(options: Options) {
       relativePath(rel);
       if (names.has(rel.toLowerCase())) throw new Error('Duplicate showcase file path');
       names.add(rel.toLowerCase());
-      showcaseInputs.push(fileEntry(child(showcaseRoot, rel), 'showcase/' + rel));
+      showcaseInputs.push(fileEntry(child(showcaseRoot, rel), 'showcase/' + rel, hashChunk));
     }
   }
   inputs.push(...showcaseInputs);
@@ -162,29 +183,121 @@ function difference(base: Entry[], target: Entry[]) {
     totals: { added, changed: candidates.length - added, removed: removed.length, unchanged: target.length - candidates.length }, removed,
     candidate: { files: candidates.length, bytes: candidates.reduce((sum, item) => sum + item.bytes, 0), zeroAssets: !candidates.length } } };
 }
-async function applyRelease(plan: ReturnType<typeof planRelease>, signal?: AbortSignal) {
+interface ApplyReleaseOptions {
+  /** When set, simultaneously stream-write the verified ZIP64 archive in the same single source pass. */
+  archivePath?: string;
+}
+
+async function applyRelease(plan: ReturnType<typeof planRelease>, signal?: AbortSignal, options: ApplyReleaseOptions = {}) {
   const destination = plan.options.destination;
   if (noLinks(fs, destination, { missing: true })) throw new Error('Release output already exists');
   mkdir(fs, path.dirname(destination));
   const staging = fs.mkdtempSync(destination + '.staging-');
   const check = () => { if (signal?.aborted) throw new Error('CANCELLED'); };
+  const zip = options.archivePath ? new StreamingZip64Writer(options.archivePath, { flags: 'wx' }) : null;
+  const createdDirs = new Set<string>([staging]);
+  const ensureDir = (dir: string) => {
+    if (createdDirs.has(dir)) return;
+    mkdir(fs, dir);
+    createdDirs.add(dir);
+  };
+  const streamChunk = Buffer.allocUnsafe(HASH_CHUNK_BYTES);
+  const allInputs = [...plan.inputs, generated('release.json', plan.releaseBytes)]
+    .sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
+
   try {
-    for (const input of [...plan.inputs, generated('release.json', plan.releaseBytes)]) {
+    for (const input of allInputs) {
       await new Promise<void>(resolve => setImmediate(resolve));
       check();
       const target = child(staging, input.path);
-      const bytes = input.contents ?? readBytes(fs, input.source!, input.entry.bytes);
-      if (bytes.length !== input.entry.bytes || digest(bytes) !== input.entry.sha256) throw new Error('Source changed after planning: ' + input.path);
-      mkdir(fs, path.dirname(target)); writeAtomic(fs, target, bytes);
-      const copied = readBytes(fs, target, input.entry.bytes);
-      if (digest(copied) !== input.entry.sha256) throw new Error('Copied resource differs: ' + input.path);
+      ensureDir(path.dirname(target));
+
+      if (input.contents) {
+        const bytes = input.contents;
+        if (bytes.length !== input.entry.bytes || digest(bytes) !== input.entry.sha256) {
+          throw new Error('Generated payload changed after planning: ' + input.path);
+        }
+        const dstFd = fs.openSync(target, 'wx', 0o600);
+        try { writeAll(fs, dstFd, bytes); } finally { fs.closeSync(dstFd); }
+        if (zip) await zip.addBuffer(input.path, bytes, { signal });
+        continue;
+      }
+
+      const source = input.source!;
+      const stat = noLinks(fs, source);
+      if (!stat?.isFile() || stat.size !== input.entry.bytes) {
+        throw new Error('Source changed after planning: ' + input.path);
+      }
+      const srcFd = fs.openSync(source, 'r');
+      let dstFd: number | undefined;
+      let zipStream: Awaited<ReturnType<StreamingZip64Writer['beginStreamEntry']>> | undefined;
+      try {
+        const opened = fs.fstatSync(srcFd);
+        noLinks(fs, source);
+        if (opened.ino !== stat.ino || opened.dev !== stat.dev || opened.size !== stat.size) {
+          throw new Error('Source changed while opening: ' + input.path);
+        }
+
+        if (input.entry.bytes <= IN_MEMORY_ENTRY_LIMIT) {
+          const bytes = fs.readFileSync(srcFd);
+          if (bytes.length !== input.entry.bytes || digest(bytes) !== input.entry.sha256) {
+            throw new Error('Source changed after planning: ' + input.path);
+          }
+          dstFd = fs.openSync(target, 'wx', 0o600);
+          writeAll(fs, dstFd, bytes);
+          fs.closeSync(dstFd);
+          dstFd = undefined;
+          if (zip) await zip.addBuffer(input.path, bytes, { signal });
+        } else {
+          dstFd = fs.openSync(target, 'wx', 0o600);
+          if (zip) {
+            zipStream = await zip.beginStreamEntry(input.path, {
+              expectedUncompressedSize: BigInt(input.entry.bytes),
+              signal,
+            });
+          }
+          const hash = createHash('sha256');
+          let total = 0;
+          let n = 0;
+          while ((n = fs.readSync(srcFd, streamChunk, 0, streamChunk.length, null)) > 0) {
+            check();
+            total += n;
+            if (total > input.entry.bytes) throw new Error('Source changed after planning: ' + input.path);
+            const slice = n === streamChunk.length ? streamChunk : streamChunk.subarray(0, n);
+            hash.update(slice);
+            writeAll(fs, dstFd, slice);
+            if (zipStream) await zipStream.write(slice);
+            await new Promise<void>(resolve => setImmediate(resolve));
+          }
+          if (total !== input.entry.bytes || hash.digest('hex') !== input.entry.sha256) {
+            throw new Error('Source changed after planning: ' + input.path);
+          }
+          fs.closeSync(dstFd);
+          dstFd = undefined;
+          if (zipStream) {
+            await zipStream.end();
+            zipStream = undefined;
+          }
+        }
+      } finally {
+        fs.closeSync(srcFd);
+        if (dstFd !== undefined) fs.closeSync(dstFd);
+        if (zipStream) zipStream.abort();
+      }
     }
+
     check();
+    const archive = zip ? await zip.finalize(signal) : undefined;
     if (noLinks(fs, destination, { missing: true })) throw new Error('Release output appeared during staging');
     if (process.platform !== 'win32') throw new Error('Atomic no-overwrite publication is currently Windows only');
     fs.renameSync(staging, destination);
-    return { ...plan.summary, applied: true };
+    return {
+      ...plan.summary,
+      applied: true,
+      ...(archive ? { archiveBytes: archive.bytes, archiveSha256: archive.sha256 } : {}),
+    };
   } catch (error) {
+    zip?.abort();
     throw new Error(`Offline release incomplete; retained staging: ${staging}`, { cause: error });
   }
 }
@@ -227,16 +340,17 @@ async function main(argv = process.argv.slice(2)) {
   const cancel = () => abort.abort();
   process.once('SIGINT', cancel); process.once('SIGTERM', cancel);
   try {
-    const result = await applyRelease({ ...plan, options: { ...plan.options, destination: candidate } }, abort.signal);
     const archive = candidate + '.zip';
-    await promisify(execFile)('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File',
-      path.join(import.meta.dirname, 'archive-offline-release.ps1'), '-Source', candidate, '-Archive', archive],
-    { windowsHide: true, timeout: 900_000, signal: abort.signal });
+    const result = await applyRelease(
+      { ...plan, options: { ...plan.options, destination: candidate } },
+      abort.signal,
+      { archivePath: archive },
+    );
     const stat = noLinks(fs, archive)!;
-    const hash = createHash('sha256');
-    for await (const chunk of fs.createReadStream(archive, { signal: abort.signal })) hash.update(chunk);
-    if (noLinks(fs, archive)!.size !== stat.size) throw new Error('ZIP changed during verification');
-    const archiveHash = hash.digest('hex');
+    if (stat.size !== result.archiveBytes || !result.archiveSha256) {
+      throw new Error('ZIP size mismatch after single-pass finalization');
+    }
+    const archiveHash = result.archiveSha256;
     writeAtomic(fs, archive + '.sha256', Buffer.from(archiveHash + '  ' + path.basename(archive) + '\n'));
     writeAtomic(fs, candidate + '.release.sha256', Buffer.from(result.expectedReleaseSha256 + '  release.json\n'));
     const installer = readBytes(fs, path.join(root, 'tools/install-offline-resources.ps1'));
@@ -258,3 +372,4 @@ async function main(argv = process.argv.slice(2)) {
   } finally { process.removeListener('SIGINT', cancel); process.removeListener('SIGTERM', cancel); }
 }
 if (import.meta.main) main().catch(error => { console.error(error); process.exitCode = 1; });
+export { planRelease, applyRelease };

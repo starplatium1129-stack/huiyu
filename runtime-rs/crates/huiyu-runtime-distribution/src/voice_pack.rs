@@ -11,13 +11,14 @@ use huiyu_core::{
     error::{ApiError, Result},
     zip64::{self, ZipLimits},
 };
+use rayon::prelude::*;
 use serde::Deserialize;
 use std::{
     collections::{HashMap, HashSet},
-    fs::{self, File},
+    fs::{self, File, OpenOptions},
     io::{BufWriter, Write},
     path::{Component, Path, PathBuf},
-    sync::LazyLock,
+    sync::{LazyLock, Mutex},
 };
 use tokio_util::sync::CancellationToken;
 
@@ -183,6 +184,8 @@ fn safe_extract_voice_pack(
     .map_err(|e| e.into_api_error("语音包解压已取消"))?;
 
     let mut total_uncompressed = 0u64;
+    let mut seen_files = HashSet::<String>::new();
+    let mut seen_dirs = HashSet::<String>::new();
     for entry in &entries {
         if entry.is_unix_symlink() {
             return Err(ApiError::new(
@@ -198,6 +201,27 @@ fn safe_extract_voice_pack(
                 format!("语音包包含不允许的路径或文件类型：{}", entry.name),
             ));
         }
+        let normalized = entry.name.trim_end_matches('/').to_ascii_lowercase();
+        if entry.name.ends_with('/') {
+            if !normalized.is_empty() {
+                if seen_files.contains(&normalized) {
+                    return Err(ApiError::new(
+                        502,
+                        "ARCHIVE_INVALID",
+                        format!("语音包包含同名文件与目录冲突：{}", entry.name),
+                    ));
+                }
+                seen_dirs.insert(normalized);
+            }
+        } else {
+            if !seen_files.insert(normalized.clone()) || seen_dirs.contains(&normalized) {
+                return Err(ApiError::new(
+                    502,
+                    "ARCHIVE_INVALID",
+                    format!("语音包包含重复文件路径：{}", entry.name),
+                ));
+            }
+        }
         total_uncompressed = total_uncompressed.saturating_add(entry.uncompressed_size);
         if total_uncompressed > MAX_PACK_EXTRACTED_BYTES {
             return Err(ApiError::new(
@@ -207,48 +231,82 @@ fn safe_extract_voice_pack(
             ));
         }
     }
+    for file_path in &seen_files {
+        let mut cursor = file_path.as_str();
+        while let Some((parent, _)) = cursor.rsplit_once('/') {
+            if seen_files.contains(parent) {
+                return Err(ApiError::new(
+                    502,
+                    "ARCHIVE_INVALID",
+                    "语音包包含文件路径与父目录冲突",
+                ));
+            }
+            cursor = parent;
+        }
+    }
 
+    // Pre-create all directories serially on the main thread before parallel file extraction.
     fs::create_dir_all(dest_root)?;
-    let table = zip64::crc32_table();
-    let mut buf = vec![0u8; 256 * 1024];
-    let mut extracted_profiles = Vec::new();
     let mut created_dirs = HashSet::<PathBuf>::new();
     created_dirs.insert(dest_root.to_path_buf());
-
+    let mut file_entries = Vec::with_capacity(entries.len());
     for entry in &entries {
         stopped(cancel)?;
         if entry.name.ends_with('/') {
             let trimmed = entry.name.trim_end_matches('/');
             if !trimmed.is_empty() {
                 let dir = dest_root.join(trimmed);
-                if !created_dirs.contains(&dir) {
+                if created_dirs.insert(dir.clone()) {
                     fs::create_dir_all(&dir)?;
-                    created_dirs.insert(dir);
                 }
             }
             continue;
         }
         let target = dest_root.join(&entry.name);
         if let Some(parent) = target.parent()
-            && !created_dirs.contains(parent)
+            && created_dirs.insert(parent.to_path_buf())
         {
             fs::create_dir_all(parent)?;
-            created_dirs.insert(parent.to_path_buf());
         }
-        zip64::seek_entry_data(file, entry, data_limit, true)
+        file_entries.push(entry);
+    }
+
+    let extract_one = |entry: &zip64::ZipEntry,
+                       file_ref: &File,
+                       buf: &mut [u8],
+                       abort: &CancellationToken|
+     -> Result<Option<PathBuf>> {
+        stopped(cancel)?;
+        if abort.is_cancelled() {
+            return Ok(None);
+        }
+        let data_start = zip64::locate_entry_data(file_ref, entry, data_limit, true)
             .map_err(|e| e.into_api_error("语音包解压已取消"))?;
-        let parent_dir = target.parent().unwrap_or(dest_root);
-        let mut staging = tempfile::NamedTempFile::new_in(parent_dir)?;
+        let target = dest_root.join(&entry.name);
+        // Never follow a symlink; inside a fresh private staging dir, create_new guarantees atomic creation.
+        if let Ok(meta) = fs::symlink_metadata(&target)
+            && meta.file_type().is_symlink()
+        {
+            return Err(ApiError::new(
+                502,
+                "ARCHIVE_INVALID",
+                "目标路径为符号链接，已拒绝写入",
+            ));
+        }
+        let out = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&target)?;
         let cap = (entry.uncompressed_size as usize).clamp(8 * 1024, 512 * 1024);
         let (written, crc) = {
-            let mut writer = BufWriter::with_capacity(cap, staging.as_file_mut());
-            let res = zip64::stream_entry(
-                file,
+            let mut writer = BufWriter::with_capacity(cap, out);
+            let res = zip64::stream_entry_at(
+                file_ref,
+                data_start,
                 entry,
                 entry.uncompressed_size,
-                &table,
-                &mut buf,
-                cancel,
+                buf,
+                abort,
                 |chunk| writer.write_all(chunk),
             )
             .map_err(|e| e.into_api_error("语音包解压已取消"))?;
@@ -262,28 +320,70 @@ fn safe_extract_voice_pack(
                 format!("语音包文件 CRC 校验失败：{}", entry.name),
             ));
         }
-        staging.as_file_mut().sync_all()?;
-        // Never overwrite an existing user file if it is a symlink; replace normal files atomically.
-        if let Ok(meta) = fs::symlink_metadata(&target)
-            && meta.file_type().is_symlink()
-        {
-            return Err(ApiError::new(
-                502,
-                "ARCHIVE_INVALID",
-                "目标路径为符号链接，已拒绝写入",
-            ));
-        }
-        staging
-            .persist(&target)
-            .map_err(|e| ApiError::from(e.error))?;
-        if target
+        let is_profile = target
             .file_name()
             .and_then(|s| s.to_str())
-            .is_some_and(|n| n.eq_ignore_ascii_case("profiles.json"))
-        {
-            extracted_profiles.push(target);
+            .is_some_and(|n| n.eq_ignore_ascii_case("profiles.json"));
+        Ok(is_profile.then_some(target))
+    };
+
+    let file_ref: &File = file;
+    let mut extracted_profiles = Vec::new();
+    if file_entries.len() <= 1 {
+        let mut buf = vec![0u8; 256 * 1024];
+        for entry in file_entries {
+            if let Some(profile) = extract_one(entry, file_ref, &mut buf, cancel)? {
+                extracted_profiles.push(profile);
+            }
         }
+    } else {
+        let threads = std::thread::available_parallelism()
+            .map(|n| n.get())
+            .unwrap_or(4)
+            .clamp(2, 8)
+            .min(file_entries.len());
+        let pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(threads)
+            .build()
+            .map_err(|e| ApiError::new(500, "INTERNAL_ERROR", format!("无法创建解压线程池：{e}")))?;
+        let abort = cancel.child_token();
+        let first_error: Mutex<Option<ApiError>> = Mutex::new(None);
+        let profiles: Mutex<Vec<PathBuf>> = Mutex::new(Vec::new());
+
+        pool.install(|| {
+            file_entries.par_iter().for_each_init(
+                || vec![0u8; 256 * 1024],
+                |buf, entry| {
+                    if abort.is_cancelled() {
+                        return;
+                    }
+                    match extract_one(entry, file_ref, buf, &abort) {
+                        Ok(Some(profile)) => {
+                            profiles.lock().unwrap_or_else(|e| e.into_inner()).push(profile);
+                        }
+                        Ok(None) => {}
+                        Err(err) => {
+                            // Preserve the first genuine error rather than a sibling-induced cancellation.
+                            if !cancel.is_cancelled() || err.code != "ABORT_ERR" {
+                                let mut slot = first_error.lock().unwrap_or_else(|e| e.into_inner());
+                                if slot.is_none() {
+                                    *slot = Some(err);
+                                }
+                            }
+                            abort.cancel();
+                        }
+                    }
+                },
+            );
+        });
+
+        stopped(cancel)?;
+        if let Some(err) = first_error.into_inner().unwrap_or_else(|e| e.into_inner()) {
+            return Err(err);
+        }
+        extracted_profiles = profiles.into_inner().unwrap_or_else(|e| e.into_inner());
     }
+    extracted_profiles.sort();
     Ok(extracted_profiles)
 }
 
@@ -393,5 +493,137 @@ mod tests {
         assert!(parse_voice_assets(&bad).is_err());
         let bad_path = VOICE_ASSETS_JSON.replace("\"cnhubert.onnx\"", "\"../cnhubert.onnx\"");
         assert!(parse_voice_assets(&bad_path).is_err());
+    }
+
+    fn build_test_zip(entries: &[(&str, &[u8], bool, Option<u32>)]) -> Vec<u8> {
+        use flate2::{Compression, Crc, write::DeflateEncoder};
+        let mut out = Vec::new();
+        let mut cd = Vec::new();
+        for &(name, payload, deflate, override_crc) in entries {
+            let mut crc_hasher = Crc::new();
+            crc_hasher.update(payload);
+            let crc = override_crc.unwrap_or_else(|| crc_hasher.sum());
+            let (method, body) = if deflate {
+                let mut enc = DeflateEncoder::new(Vec::new(), Compression::fast());
+                enc.write_all(payload).unwrap();
+                (8u16, enc.finish().unwrap())
+            } else {
+                (0u16, payload.to_vec())
+            };
+            let local_offset = out.len() as u32;
+            let name_bytes = name.as_bytes();
+
+            // Local file header
+            out.extend_from_slice(&zip64::LFH_SIG.to_le_bytes());
+            out.extend_from_slice(&20u16.to_le_bytes());
+            out.extend_from_slice(&0u16.to_le_bytes());
+            out.extend_from_slice(&method.to_le_bytes());
+            out.extend_from_slice(&0u16.to_le_bytes());
+            out.extend_from_slice(&0u16.to_le_bytes());
+            out.extend_from_slice(&crc.to_le_bytes());
+            out.extend_from_slice(&(body.len() as u32).to_le_bytes());
+            out.extend_from_slice(&(payload.len() as u32).to_le_bytes());
+            out.extend_from_slice(&(name_bytes.len() as u16).to_le_bytes());
+            out.extend_from_slice(&0u16.to_le_bytes());
+            out.extend_from_slice(name_bytes);
+            out.extend_from_slice(&body);
+
+            // Central directory header
+            cd.extend_from_slice(&zip64::CD_SIG.to_le_bytes());
+            cd.extend_from_slice(&20u16.to_le_bytes());
+            cd.extend_from_slice(&20u16.to_le_bytes());
+            cd.extend_from_slice(&0u16.to_le_bytes());
+            cd.extend_from_slice(&method.to_le_bytes());
+            cd.extend_from_slice(&0u16.to_le_bytes());
+            cd.extend_from_slice(&0u16.to_le_bytes());
+            cd.extend_from_slice(&crc.to_le_bytes());
+            cd.extend_from_slice(&(body.len() as u32).to_le_bytes());
+            cd.extend_from_slice(&(payload.len() as u32).to_le_bytes());
+            cd.extend_from_slice(&(name_bytes.len() as u16).to_le_bytes());
+            cd.extend_from_slice(&0u16.to_le_bytes());
+            cd.extend_from_slice(&0u16.to_le_bytes());
+            cd.extend_from_slice(&0u16.to_le_bytes());
+            cd.extend_from_slice(&0u16.to_le_bytes());
+            cd.extend_from_slice(&0u32.to_le_bytes());
+            cd.extend_from_slice(&local_offset.to_le_bytes());
+            cd.extend_from_slice(name_bytes);
+        }
+        let cd_offset = out.len() as u32;
+        let cd_size = cd.len() as u32;
+        out.extend_from_slice(&cd);
+
+        // End of central directory
+        out.extend_from_slice(&zip64::EOCD_SIG.to_le_bytes());
+        out.extend_from_slice(&0u16.to_le_bytes());
+        out.extend_from_slice(&0u16.to_le_bytes());
+        out.extend_from_slice(&(entries.len() as u16).to_le_bytes());
+        out.extend_from_slice(&(entries.len() as u16).to_le_bytes());
+        out.extend_from_slice(&cd_size.to_le_bytes());
+        out.extend_from_slice(&cd_offset.to_le_bytes());
+        out.extend_from_slice(&0u16.to_le_bytes());
+        out
+    }
+
+    #[test]
+    fn safe_extract_voice_pack_rejects_case_insensitive_duplicate_paths() {
+        let dir = tempfile::tempdir().unwrap();
+        let zip_path = dir.path().join("dup.zip");
+        let zip_bytes = build_test_zip(&[
+            ("chars/Alpha/profiles.json", b"{\"a\":1}", false, None),
+            ("chars/alpha/PROFILES.JSON", b"{\"a\":2}", false, None),
+        ]);
+        fs::write(&zip_path, zip_bytes).unwrap();
+        let mut file = File::open(&zip_path).unwrap();
+        let dest = dir.path().join("out");
+        let err = safe_extract_voice_pack(&mut file, &dest, &CancellationToken::new())
+            .expect_err("case-insensitive duplicate paths must fail");
+        assert_eq!(err.code, "ARCHIVE_INVALID");
+    }
+
+    #[test]
+    fn safe_extract_voice_pack_parallel_extracts_and_sorts_profiles() {
+        let dir = tempfile::tempdir().unwrap();
+        let zip_path = dir.path().join("pack.zip");
+        let wav_data = vec![0x55u8; 32 * 1024];
+        let zip_bytes = build_test_zip(&[
+            ("z_char/profiles.json", b"{\"name\":\"z\"}", true, None),
+            ("a_char/profiles.json", b"{\"name\":\"a\"}", false, None),
+            ("a_char/ref.wav", &wav_data, true, None),
+            ("m_char/notes.txt", b"hello voice pack", false, None),
+        ]);
+        fs::write(&zip_path, zip_bytes).unwrap();
+        let mut file = File::open(&zip_path).unwrap();
+        let dest = dir.path().join("out");
+        let profiles = safe_extract_voice_pack(&mut file, &dest, &CancellationToken::new())
+            .expect("valid voice pack should extract in parallel");
+        assert_eq!(
+            profiles,
+            vec![
+                dest.join("a_char/profiles.json"),
+                dest.join("z_char/profiles.json")
+            ]
+        );
+        assert_eq!(fs::read(dest.join("a_char/ref.wav")).unwrap(), wav_data);
+        assert_eq!(fs::read(dest.join("m_char/notes.txt")).unwrap(), b"hello voice pack");
+    }
+
+    #[test]
+    fn safe_extract_voice_pack_aborts_on_parallel_crc_failure() {
+        let dir = tempfile::tempdir().unwrap();
+        let zip_path = dir.path().join("bad_crc.zip");
+        let good_payload = vec![0x11u8; 64 * 1024];
+        let bad_payload = vec![0x22u8; 16 * 1024];
+        let zip_bytes = build_test_zip(&[
+            ("a/one.wav", &good_payload, true, None),
+            ("b/corrupt.wav", &bad_payload, true, Some(0xDEAD_BEEF)),
+            ("c/two.wav", &good_payload, false, None),
+            ("d/profiles.json", b"{}", false, None),
+        ]);
+        fs::write(&zip_path, zip_bytes).unwrap();
+        let mut file = File::open(&zip_path).unwrap();
+        let dest = dir.path().join("out");
+        let err = safe_extract_voice_pack(&mut file, &dest, &CancellationToken::new())
+            .expect_err("CRC mismatch in parallel worker must fail");
+        assert_eq!(err.code, "ARCHIVE_INVALID");
     }
 }

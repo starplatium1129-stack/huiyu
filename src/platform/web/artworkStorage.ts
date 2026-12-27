@@ -9,7 +9,10 @@ import {
   thumbKey, ARTWORK_HISTORY_KV_KEY, ARTWORK_PROJECTS_KV_KEY, ARTWORK_TRASH_KV_KEY,
 } from '../../utils/storageKeys.ts'
 import { imgCount, imgGet, imgPut, type ImageRecordInput, type StoredImageRecord } from './imageStore.ts'
-import { kvInit } from './kvStore.ts'
+import {
+  artworksGet, artworksGetAll, artworksGetRecent, ensureArtworksMigrated,
+  isIndexedDbAvailable, kvInit,
+} from './kvStore.ts'
 
 export const ARTWORK_HISTORY_KEY = ARTWORK_HISTORY_KV_KEY
 export const ARTWORK_PROJECTS_KEY = ARTWORK_PROJECTS_KV_KEY
@@ -134,9 +137,26 @@ export function createArtworkReads(kv: ArtworkKvAdapter,
     catch { return null }
   }
 
+  function selectRecentFromArray(raw: unknown, limit: number): ArtworkRecord[] {
+    const selected: Array<{ item: ArtworkRecord; time: number }> = []
+    for (const item of parseArtworkRecords(raw)) {
+      const time = artworkTimestamp(item)
+      if (selected.length === limit && time <= selected[selected.length - 1].time) continue
+      let low = 0, high = selected.length
+      while (low < high) {
+        const middle = (low + high) >>> 1
+        if (selected[middle].time >= time) low = middle + 1
+        else high = middle
+      }
+      selected.splice(low, 0, { item, time })
+      if (selected.length > limit) selected.pop()
+    }
+    return structuredClone(selected.map(({ item }) => item))
+  }
+
   async function readHistory(signal?: AbortSignal) {
     signal?.throwIfAborted()
-    const raw = await kv.get(ARTWORK_HISTORY_KEY)
+    const raw = isIndexedDbAvailable() ? await artworksGetAll() : readLocal(ARTWORK_HISTORY_KEY)
     signal?.throwIfAborted()
     return structuredClone(parseArtworkRecords(raw))
   }
@@ -145,37 +165,45 @@ export function createArtworkReads(kv: ArtworkKvAdapter,
     signal?.throwIfAborted()
     const key = comparableId(id)
     if (key === null) throw new Error(tPlatformCore('artworkNumInvalid'))
-    const raw = await kv.get(ARTWORK_HISTORY_KEY)
+    let found: unknown
+    if (isIndexedDbAvailable()) {
+      found = await artworksGet(key)
+    } else {
+      const raw = readLocal(ARTWORK_HISTORY_KEY)
+      found = Array.isArray(raw) ? raw.find(item => recordId(item) === key) : undefined
+    }
     signal?.throwIfAborted()
-    const found = Array.isArray(raw) ? raw.find((item): item is ArtworkRecord => recordId(item) === key) : undefined
-    return found ? structuredClone(found) : null
+    return found && recordId(found) === key ? structuredClone(found as ArtworkRecord) : null
   }
 
   async function searchArtworks(query: string, signal?: AbortSignal) {
     signal?.throwIfAborted()
-    const raw = await kv.get(ARTWORK_HISTORY_KEY)
+    const raw = isIndexedDbAvailable() ? await artworksGetAll() : readLocal(ARTWORK_HISTORY_KEY)
     signal?.throwIfAborted()
     return searchArtworkRecords(raw, query)
   }
 
   async function readProjects() {
+    if (!isIndexedDbAvailable()) {
+      const local = readLocal(ARTWORK_PROJECTS_KEY) ?? readLocal('aics_projects')
+      return structuredClone(parseProjects(local))
+    }
     let raw = await kv.get(ARTWORK_PROJECTS_KEY)
     if (!Array.isArray(raw)) raw = await kv.get('aics_projects')
     return structuredClone(parseProjects(raw))
   }
 
   async function readLibrarySnapshot() {
+    if (!isIndexedDbAvailable()) {
+      const history = readLocal(ARTWORK_HISTORY_KEY)
+      const projects = readLocal(ARTWORK_PROJECTS_KEY) ?? readLocal('aics_projects')
+      return structuredClone({ history: parseArtworkRecords(history), projects: parseProjects(projects) })
+    }
     await kvInit()
     return withMutation(async () => {
-      let history = await kv.get(ARTWORK_HISTORY_KEY)
+      await ensureArtworksMigrated()
+      const history = await artworksGetAll()
       let projects = await kv.get(ARTWORK_PROJECTS_KEY)
-      if (!history) {
-        history = readLocal(ARTWORK_HISTORY_KEY)
-        if (Array.isArray(history) && history.length) {
-          await kv.set(ARTWORK_HISTORY_KEY, history)
-          globalThis.localStorage.removeItem(ARTWORK_HISTORY_KEY)
-        }
-      }
       if (!projects) {
         projects = readLocal(ARTWORK_PROJECTS_KEY)
         if (Array.isArray(projects) && projects.length) {
@@ -198,43 +226,31 @@ export function createArtworkReads(kv: ArtworkKvAdapter,
 
   async function readRecentHistory(signal?: AbortSignal, limit = 3) {
     if (!Number.isSafeInteger(limit) || limit < 1 || limit > 200) throw new Error(tPlatformCore('recentArtworkCountInvalid'))
-    const recent = (raw: unknown) => {
-      const selected: Array<{ item: ArtworkRecord; time: number }> = []
-      for (const item of parseArtworkRecords(raw)) {
-        const time = artworkTimestamp(item)
-        if (selected.length === limit && time <= selected[selected.length - 1].time) continue
-        let low = 0, high = selected.length
-        while (low < high) {
-          const middle = (low + high) >>> 1
-          if (selected[middle].time >= time) low = middle + 1
-          else high = middle
-        }
-        selected.splice(low, 0, { item, time })
-        if (selected.length > limit) selected.pop()
-      }
-      return structuredClone(selected.map(({ item }) => item))
-    }
     signal?.throwIfAborted()
-    return withMutation(async () => {
+    if (!isIndexedDbAvailable()) {
+      return selectRecentFromArray(readLocal(ARTWORK_HISTORY_KEY), limit)
+    }
+    const isValid = (item: unknown) => recordId(item) !== null
+    const first = await artworksGetRecent(limit, isValid)
+    signal?.throwIfAborted()
+    if (first.migrated) return structuredClone(first.records as ArtworkRecord[])
+    await withMutation(async () => {
       signal?.throwIfAborted()
-      const raw = await kv.get(ARTWORK_HISTORY_KEY)
-      signal?.throwIfAborted()
-      if (raw !== null) return recent(raw)
-      const legacy = readLocal(ARTWORK_HISTORY_KEY)
-      if (Array.isArray(legacy) && legacy.length) {
-        await kv.set(ARTWORK_HISTORY_KEY, legacy)
-        globalThis.localStorage.removeItem(ARTWORK_HISTORY_KEY)
-      }
-      signal?.throwIfAborted()
-      return recent(legacy)
+      await ensureArtworksMigrated()
     })
+    signal?.throwIfAborted()
+    const second = await artworksGetRecent(limit, isValid)
+    signal?.throwIfAborted()
+    return structuredClone(second.records as ArtworkRecord[])
   }
 
   async function readPreferenceHistory(): Promise<unknown[]> {
     try {
-      await kvInit()
-      const history = await kv.get(ARTWORK_HISTORY_KEY)
-      if (Array.isArray(history)) return preferenceHistoryRows(history)
+      if (isIndexedDbAvailable()) {
+        await kvInit()
+        const history = await artworksGetAll()
+        return preferenceHistoryRows(history)
+      }
     } catch { /* This legacy read-only recommendation path permits a local fallback. */ }
     const fallback = readLocal(ARTWORK_HISTORY_KEY)
     return preferenceHistoryRows(fallback)

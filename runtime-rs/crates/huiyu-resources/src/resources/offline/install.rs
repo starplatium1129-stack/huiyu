@@ -224,7 +224,7 @@ pub(super) fn apply_with_progress(
     state::validate(&op.ctx, &journal["beforeResource"])?;
     let recovered = journal["phase"] != "preparing";
     let root = fs::child(&paths.showcase, journal["target"]["path"].as_str().unwrap())?;
-    let mut ready = showcase::prepare(
+    let (mut ready, showcase_receipt) = showcase::prepare(
         &op,
         paths,
         &journal["beforeShowcase"],
@@ -240,12 +240,17 @@ pub(super) fn apply_with_progress(
         save(paths, &mut journal, "showcase-prepared")?;
     }
     let result = (|| {
-        lifecycle::run(&op, "import", &release.id)?;
+        let (_, resource_receipt) = lifecycle::run_import_with_receipt(&op, &release.id)?;
         if journal["phase"] != "committed" {
             save(paths, &mut journal, "assets-installed")?;
         }
-        state::verify(&op.ctx, &state::read(&op.ctx)?["current"], cancel)?;
-        showcase::verify_ready(&op, &root, release)?;
+        state::verify_with_receipt(
+            &op.ctx,
+            &state::read(&op.ctx)?["current"],
+            resource_receipt.as_ref(),
+            cancel,
+        )?;
+        showcase::verify_ready(&op, &root, release, Some(&showcase_receipt))?;
         op.check()?;
         let pointer = json!({"schemaVersion":1,"kind":"huiyu-showcase-current","current":journal["target"],"previous":journal["beforeShowcase"]["current"]});
         // Mark intent first. Recovery accepts either the old or the new pointer.

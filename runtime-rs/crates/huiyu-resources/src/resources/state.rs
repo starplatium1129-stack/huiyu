@@ -71,14 +71,23 @@ pub(super) fn verify(
     reference: &Value,
     cancel: &CancellationToken,
 ) -> Result<Version> {
+    verify_with_receipt(ctx, reference, None, cancel).map(|(version, _)| version)
+}
+pub(super) fn verify_with_receipt(
+    ctx: &Context,
+    reference: &Value,
+    receipt: Option<&manifest::VerifiedTree>,
+    cancel: &CancellationToken,
+) -> Result<(Version, manifest::VerifiedTree)> {
     let version = load(ctx, reference)?;
-    manifest::verify(
+    let verified = manifest::verify_with_receipt(
         &version.root,
         &version.manifest,
         &["manifest.json", "receipt.json"],
+        receipt,
         cancel,
     )?;
-    Ok(version)
+    Ok((version, verified))
 }
 pub(super) fn existing(
     ctx: &Context,

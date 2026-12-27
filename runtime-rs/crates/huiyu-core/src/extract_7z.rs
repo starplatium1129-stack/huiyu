@@ -1,12 +1,24 @@
 use crate::file_paths;
 use sevenz_rust2::{ArchiveReader, Password};
 use std::{
-    collections::HashSet,
+    collections::{HashSet, VecDeque},
     fs::{self, File},
     io::{self, BufWriter, Write},
     path::{Component, Path, PathBuf},
+    sync::{
+        Condvar, Mutex,
+        atomic::{AtomicBool, Ordering},
+        mpsc,
+    },
     time::Instant,
 };
+
+const MAX_QUEUE_BYTES: usize = 64 * 1024 * 1024;
+const MAX_QUEUE_JOBS: usize = 256;
+const WHOLE_FILE_THRESHOLD: u64 = 4 * 1024 * 1024;
+const STREAM_CHUNK_BYTES: usize = 512 * 1024;
+const STREAM_CHANNEL_DEPTH: usize = 4;
+const STREAM_BUDGET_BYTES: usize = STREAM_CHUNK_BYTES * STREAM_CHANNEL_DEPTH;
 
 pub fn cli(args: &[String]) -> io::Result<Option<()>> {
     if args.get(1).map(String::as_str) != Some("extract-7z") {
@@ -134,17 +146,297 @@ fn ensure_clean_dir(
     Ok(())
 }
 
-fn copy_with_buf(
+enum WriteJob {
+    Whole {
+        target: PathBuf,
+        data: Vec<u8>,
+        budget: usize,
+    },
+    Stream {
+        target: PathBuf,
+        rx: mpsc::Receiver<Vec<u8>>,
+        expected_size: u64,
+        budget: usize,
+    },
+}
+
+struct QueueState {
+    jobs: VecDeque<WriteJob>,
+    queued_bytes: usize,
+    active_workers: usize,
+    closed: bool,
+    error: Option<io::Error>,
+}
+
+struct WriteQueue {
+    state: Mutex<QueueState>,
+    not_empty: Condvar,
+    not_full: Condvar,
+    drained: Condvar,
+    failed: AtomicBool,
+}
+
+impl WriteQueue {
+    fn new() -> Self {
+        Self {
+            state: Mutex::new(QueueState {
+                jobs: VecDeque::new(),
+                queued_bytes: 0,
+                active_workers: 0,
+                closed: false,
+                error: None,
+            }),
+            not_empty: Condvar::new(),
+            not_full: Condvar::new(),
+            drained: Condvar::new(),
+            failed: AtomicBool::new(false),
+        }
+    }
+
+    fn is_failed(&self) -> bool {
+        self.failed.load(Ordering::Acquire)
+    }
+
+    fn record_error(&self, err: io::Error) {
+        let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        if state.error.is_none() {
+            state.error = Some(err);
+        }
+        self.failed.store(true, Ordering::Release);
+        // Drop pending queued jobs so any streaming Receiver is closed immediately
+        // and the decoder thread never blocks on a full sync_channel.
+        state.jobs.clear();
+        state.queued_bytes = 0;
+        self.not_empty.notify_all();
+        self.not_full.notify_all();
+        self.drained.notify_all();
+    }
+
+    fn take_error(&self) -> Option<io::Error> {
+        let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        state.error.take()
+    }
+
+    fn push(&self, job: WriteJob, budget: usize) -> io::Result<()> {
+        let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        while !state.closed
+            && state.error.is_none()
+            && (state.jobs.len() >= MAX_QUEUE_JOBS
+                || (state.queued_bytes > 0 && state.queued_bytes + budget > MAX_QUEUE_BYTES))
+        {
+            state = self.not_full.wait(state).unwrap_or_else(|e| e.into_inner());
+        }
+        if let Some(err) = state.error.take() {
+            return Err(err);
+        }
+        if state.closed || self.is_failed() {
+            return Err(io::Error::other("解压写入队列已中止"));
+        }
+        state.jobs.push_back(job);
+        state.queued_bytes += budget;
+        self.not_empty.notify_one();
+        Ok(())
+    }
+
+    fn pop(&self) -> Option<WriteJob> {
+        let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        loop {
+            if state.error.is_some() || self.is_failed() {
+                return None;
+            }
+            if let Some(job) = state.jobs.pop_front() {
+                state.active_workers += 1;
+                return Some(job);
+            }
+            if state.closed {
+                return None;
+            }
+            state = self.not_empty.wait(state).unwrap_or_else(|e| e.into_inner());
+        }
+    }
+
+    fn finish_job(&self, budget: usize) {
+        let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        state.queued_bytes = state.queued_bytes.saturating_sub(budget);
+        state.active_workers = state.active_workers.saturating_sub(1);
+        self.not_full.notify_all();
+        if state.jobs.is_empty() && state.active_workers == 0 {
+            self.drained.notify_all();
+        }
+    }
+
+    fn drain(&self) -> io::Result<()> {
+        let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        while state.error.is_none() && (!state.jobs.is_empty() || state.active_workers > 0) {
+            state = self.drained.wait(state).unwrap_or_else(|e| e.into_inner());
+        }
+        if let Some(err) = state.error.take() {
+            return Err(err);
+        }
+        Ok(())
+    }
+
+    fn close(&self) {
+        let mut state = self.state.lock().unwrap_or_else(|e| e.into_inner());
+        state.closed = true;
+        self.not_empty.notify_all();
+        self.not_full.notify_all();
+        self.drained.notify_all();
+    }
+}
+
+fn run_writer_worker(queue: &WriteQueue) {
+    while let Some(job) = queue.pop() {
+        let (budget, result) = match job {
+            WriteJob::Whole {
+                target,
+                data,
+                budget,
+            } => {
+                let res = (|| -> io::Result<()> {
+                    let mut out = File::create(&target)?;
+                    out.write_all(&data)?;
+                    Ok(())
+                })();
+                drop(data);
+                (budget, res)
+            }
+            WriteJob::Stream {
+                target,
+                rx,
+                expected_size,
+                budget,
+            } => {
+                let res = (|| -> io::Result<()> {
+                    let out = File::create(&target)?;
+                    let cap = (expected_size as usize).clamp(8 * 1024, STREAM_CHUNK_BYTES);
+                    let mut writer = BufWriter::with_capacity(cap, out);
+                    for chunk in rx {
+                        writer.write_all(&chunk)?;
+                    }
+                    writer.flush()?;
+                    Ok(())
+                })();
+                (budget, res)
+            }
+        };
+        queue.finish_job(budget);
+        if let Err(err) = result {
+            queue.record_error(err);
+            return;
+        }
+    }
+}
+
+fn target_key(path: &Path) -> String {
+    let text = path.to_string_lossy();
+    if cfg!(windows) {
+        text.to_ascii_lowercase()
+    } else {
+        text.into_owned()
+    }
+}
+
+fn dispatch_file_entry(
+    entry: &sevenz_rust2::ArchiveEntry,
     reader: &mut dyn io::Read,
-    writer: &mut impl Write,
-    buf: &mut [u8],
+    target: PathBuf,
+    queue: &WriteQueue,
 ) -> io::Result<()> {
+    if entry.size <= WHOLE_FILE_THRESHOLD {
+        let threshold = WHOLE_FILE_THRESHOLD as usize;
+        let initial_cap = (entry.size as usize).min(threshold);
+        let mut data = Vec::with_capacity(initial_cap);
+        let mut buf = [0u8; 64 * 1024];
+        loop {
+            if queue.is_failed() {
+                return Err(queue
+                    .take_error()
+                    .unwrap_or_else(|| io::Error::other("解压写入失败")));
+            }
+            let n = reader.read(&mut buf)?;
+            if n == 0 {
+                let budget = data.len();
+                return queue.push(
+                    WriteJob::Whole {
+                        target,
+                        data,
+                        budget,
+                    },
+                    budget,
+                );
+            }
+            if data.len() + n > threshold {
+                // Undeclared or larger-than-4MiB stream: transition cleanly into bounded chunk streaming.
+                let (tx, rx) = mpsc::sync_channel::<Vec<u8>>(STREAM_CHANNEL_DEPTH);
+                queue.push(
+                    WriteJob::Stream {
+                        target,
+                        rx,
+                        expected_size: entry.size.max((data.len() + n) as u64),
+                        budget: STREAM_BUDGET_BYTES,
+                    },
+                    STREAM_BUDGET_BYTES,
+                )?;
+                if !data.is_empty() && tx.send(data).is_err() {
+                    return Err(queue
+                        .take_error()
+                        .unwrap_or_else(|| io::Error::other("解压写入线程已退出")));
+                }
+                if tx.send(buf[..n].to_vec()).is_err() {
+                    return Err(queue
+                        .take_error()
+                        .unwrap_or_else(|| io::Error::other("解压写入线程已退出")));
+                }
+                return stream_remaining_chunks(reader, tx, queue);
+            }
+            data.extend_from_slice(&buf[..n]);
+        }
+    }
+
+    let (tx, rx) = mpsc::sync_channel::<Vec<u8>>(STREAM_CHANNEL_DEPTH);
+    queue.push(
+        WriteJob::Stream {
+            target,
+            rx,
+            expected_size: entry.size,
+            budget: STREAM_BUDGET_BYTES,
+        },
+        STREAM_BUDGET_BYTES,
+    )?;
+    stream_remaining_chunks(reader, tx, queue)
+}
+
+fn stream_remaining_chunks(
+    reader: &mut dyn io::Read,
+    tx: mpsc::SyncSender<Vec<u8>>,
+    queue: &WriteQueue,
+) -> io::Result<()> {
+    let mut buf = vec![0u8; STREAM_CHUNK_BYTES];
     loop {
-        let n = reader.read(buf)?;
-        if n == 0 {
+        if queue.is_failed() {
+            drop(tx);
+            return Err(queue
+                .take_error()
+                .unwrap_or_else(|| io::Error::other("解压写入失败")));
+        }
+        let mut filled = 0usize;
+        while filled < STREAM_CHUNK_BYTES {
+            let n = reader.read(&mut buf[filled..])?;
+            if n == 0 {
+                break;
+            }
+            filled += n;
+        }
+        if filled == 0 {
             break;
         }
-        writer.write_all(&buf[..n])?;
+        let chunk = buf[..filled].to_vec();
+        if tx.send(chunk).is_err() {
+            return Err(queue
+                .take_error()
+                .unwrap_or_else(|| io::Error::other("解压写入线程已退出")));
+        }
     }
     Ok(())
 }
@@ -158,8 +450,16 @@ fn process_entry(
     done: &mut u64,
     last_report: &mut Instant,
     verified_dirs: &mut HashSet<PathBuf>,
-    copy_buf: &mut [u8],
+    seen_targets: &mut HashSet<String>,
+    queue: &WriteQueue,
 ) -> std::result::Result<bool, sevenz_rust2::Error> {
+    if queue.is_failed() {
+        let msg = queue
+            .take_error()
+            .map(|e| e.to_string())
+            .unwrap_or_else(|| "解压写入失败".into());
+        return Err(sevenz_rust2::Error::Other(msg.into()));
+    }
     *done += 1;
     if entry.is_anti_item {
         return Ok(true);
@@ -178,13 +478,17 @@ fn process_entry(
             ensure_clean_dir(root, parent, verified_dirs)
                 .map_err(|e| sevenz_rust2::Error::Other(e.to_string().into()))?;
         }
+        let key = target_key(&target);
+        if !seen_targets.insert(key) {
+            // Drain in-flight writes before overwriting a duplicate path so workers never race.
+            queue
+                .drain()
+                .map_err(|e| sevenz_rust2::Error::Other(e.to_string().into()))?;
+        }
         check_no_reparse_if_present(&target)
             .map_err(|e| sevenz_rust2::Error::Other(e.to_string().into()))?;
-        let out = File::create(&target)?;
-        let cap = (entry.size as usize).clamp(8 * 1024, 512 * 1024);
-        let mut writer = BufWriter::with_capacity(cap, out);
-        copy_with_buf(reader, &mut writer, copy_buf)?;
-        writer.flush()?;
+        dispatch_file_entry(entry, reader, target, queue)
+            .map_err(|e| sevenz_rust2::Error::Other(e.to_string().into()))?;
     }
     if last_report.elapsed().as_millis() >= 200 || *done == total {
         *last_report = Instant::now();
@@ -214,21 +518,43 @@ fn extract(archive: &Path, destination: &Path) -> io::Result<()> {
     let mut last_report = Instant::now();
     let mut verified_dirs = HashSet::new();
     verified_dirs.insert(root.clone());
-    let mut copy_buf = vec![0u8; 512 * 1024];
-    reader
-        .for_each_entries(|entry, reader| {
+    let mut seen_targets = HashSet::new();
+
+    let workers = std::thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(4)
+        .clamp(2, 8);
+    let queue = WriteQueue::new();
+
+    let decode_res = std::thread::scope(|scope| {
+        for _ in 0..workers {
+            let queue_ref = &queue;
+            scope.spawn(move || run_writer_worker(queue_ref));
+        }
+        let res = reader.for_each_entries(|entry, entry_reader| {
             process_entry(
                 entry,
-                reader,
+                entry_reader,
                 &root,
                 total,
                 &mut done,
                 &mut last_report,
                 &mut verified_dirs,
-                &mut copy_buf,
+                &mut seen_targets,
+                &queue,
             )
-        })
-        .map_err(|e| io::Error::other(format!("解压 .7z 运行包失败：{e}")))?;
+        });
+        queue.close();
+        res
+    });
+
+    if let Some(writer_err) = queue.take_error() {
+        return Err(io::Error::new(
+            writer_err.kind(),
+            format!("解压 .7z 运行包写入失败：{writer_err}"),
+        ));
+    }
+    decode_res.map_err(|e| io::Error::other(format!("解压 .7z 运行包失败：{e}")))?;
     Ok(())
 }
 
@@ -274,5 +600,76 @@ mod tests {
         assert!(!link.exists(), "fixture must be a dangling symlink");
         let err = ensure_clean_ancestors(&root, &link).unwrap_err();
         assert_eq!(err.kind(), io::ErrorKind::PermissionDenied);
+    }
+
+    fn build_7z_archive(path: &Path, entries: &[(&str, &[u8])]) {
+        let mut writer = sevenz_rust2::ArchiveWriter::create(path).unwrap();
+        for &(name, bytes) in entries {
+            let entry = sevenz_rust2::ArchiveEntry::new_file(name);
+            writer
+                .push_archive_entry(entry, Some(std::io::Cursor::new(bytes)))
+                .unwrap();
+        }
+        writer.finish().unwrap();
+    }
+
+    #[test]
+    fn extract_handles_multi_file_and_large_streaming_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let archive = dir.path().join("bundle.7z");
+        let dest = dir.path().join("out");
+
+        // > 4 MiB payload exercises the bounded streaming sync_channel path.
+        let large_bytes: Vec<u8> = (0..(5 * 1024 * 1024 + 137))
+            .map(|i| ((i * 31 + 7) & 0xff) as u8)
+            .collect();
+        let small_files: Vec<(String, Vec<u8>)> = (0..24)
+            .map(|i| {
+                (
+                    format!("nested/dir_{}/file_{i}.bin", i % 4),
+                    format!("small-payload-{i}-").repeat(64).into_bytes(),
+                )
+            })
+            .collect();
+
+        let mut specs: Vec<(&str, &[u8])> = small_files
+            .iter()
+            .map(|(n, b)| (n.as_str(), b.as_slice()))
+            .collect();
+        specs.push(("weights/large.bin", &large_bytes));
+        build_7z_archive(&archive, &specs);
+
+        extract(&archive, &dest).expect("7z extraction should succeed");
+
+        for (name, bytes) in &small_files {
+            assert_eq!(fs::read(dest.join(name)).unwrap(), *bytes);
+        }
+        assert_eq!(fs::read(dest.join("weights/large.bin")).unwrap(), large_bytes);
+    }
+
+    #[test]
+    fn extract_propagates_writer_error_cleanly() {
+        let dir = tempfile::tempdir().unwrap();
+        let archive = dir.path().join("fail.7z");
+        let dest = dir.path().join("out");
+        fs::create_dir_all(&dest).unwrap();
+
+        let large_bytes = vec![0xABu8; 5 * 1024 * 1024];
+        build_7z_archive(
+            &archive,
+            &[
+                ("ok_first.txt", b"hello"),
+                ("blocked.bin", &large_bytes),
+                ("never_or_after.txt", b"tail"),
+            ],
+        );
+        // Pre-create a directory at the exact target file path so File::create fails in a writer thread.
+        fs::create_dir_all(dest.join("blocked.bin")).unwrap();
+
+        let err = extract(&archive, &dest).expect_err("writer failure must propagate");
+        assert!(
+            !err.to_string().is_empty(),
+            "error message should describe writer failure"
+        );
     }
 }

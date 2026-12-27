@@ -471,13 +471,22 @@ function createApiClient(fetchImplementation: FetchImplementation = browserFetch
   }
 }
 
+type CatalogJsonParser = <T>(text: string, signal?: AbortSignal) => Promise<T>
+const CATALOG_SLICE_WORKER_THRESHOLD = 256_000
+
 let runtimeClient = createApiClient()
 let runtimeGeneration = 0
 let catalogSliceReader: CatalogSliceReader | null = null
+let catalogJsonParser: CatalogJsonParser | null = null
 
 /** Optional zero-copy reader for read-only `/data/*.json` catalog projections (desktop WebView2 SHM). */
 export function configureCatalogSliceReader(reader: CatalogSliceReader | null): void {
   catalogSliceReader = reader
+}
+
+/** Optional off-main-thread JSON parser for large SHM catalog slices. */
+export function configureCatalogJsonParser(parser: CatalogJsonParser | null): void {
+  catalogJsonParser = parser
 }
 
 /** Attempts zero-copy catalog JSON decode; returns `null` when unavailable or unsupported. */
@@ -493,6 +502,11 @@ export async function readOptionalCatalogJson<T>(url: string, signal?: AbortSign
   }
   if (!slice || !slice.text.trim() || signal?.aborted || generation !== runtimeGeneration) return null
   try {
+    if (catalogJsonParser && slice.text.length >= CATALOG_SLICE_WORKER_THRESHOLD) {
+      const parsed = await catalogJsonParser<T>(slice.text, signal)
+      if (signal?.aborted || generation !== runtimeGeneration) return null
+      return parsed
+    }
     return JSON.parse(slice.text) as T
   } catch {
     return null

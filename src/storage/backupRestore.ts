@@ -1,7 +1,7 @@
 import {
-  CHAT_DRAFT_PREFIX, CHAT_MEMORY_KEY, CHAT_VOLUME_KEY, CHAT_PREFERENCES_KEY,
+  CHAT_CHAR_HISTORY_PREFIX, CHAT_DRAFT_PREFIX, CHAT_MEMORY_KEY, CHAT_VOLUME_KEY, CHAT_PREFERENCES_KEY,
   CHAT_SCENE_STATE_KEY, CHAT_STORY_SUMMARY_KEY, CHAT_USER_PROFILE_KEY, RETIRED_COMPANION_CHAT_KEY,
-  isLiveLocalKey, CHAT_ARCHIVE_CHANGED_KEY, ARTWORK_HISTORY_KV_KEY, ARTWORK_PROJECTS_KV_KEY,
+  isLiveLocalKey, CHAT_ARCHIVE_CHANGED_KEY, ARTWORK_PROJECTS_KV_KEY,
   collectLiveLocalSettings, isDrawingProfileKey, assertChatVersion,
 } from '../utils/storageKeys'
 import { chatPreferencesFromState, parseChatPreferences, cloneChatMessages } from '../utils/chatStorageSchema'
@@ -16,11 +16,42 @@ import { listCompanionCharacterIds, normalizeCompanionOutfit } from '../utils/co
 import { STORAGE_VERSION } from '@/config/characters'
 import { profileLocalStorage as localStorage } from '../platform/web/profileStorage.ts'
 import { imgPutRecord, imgDeleteMany, imgGetRecord, type ImageRecordInput } from '@/platform/web/imageStore'
-import { kvGet, kvSetMany } from '@/platform/web/kvStore'
+import { artworksGetAll, kvGet, replaceAllArtworksAndKv } from '@/platform/web/kvStore'
+import { assembleShardedChatObject, chatCharStorageKey, extractUnknownFields } from './chatHistorySource'
 import { withArtworkMutation } from './artworkMutation'
 import { mergeBackupRecords, type BackupFile, type BackupRecord } from '@/utils/backupCore'
 import { imageBlobDigest } from '@/utils/imageMedia'
 import { CHAT_ARCHIVE_KV_KEY, readChatArchive, withChatArchiveMutation } from './chatArchiveRepository'
+
+const KNOWN_SHARD_FIELDS = new Set(['version', 'revision', 'history', 'conversation'])
+const KNOWN_MANIFEST_FIELDS = new Set([
+  'version', 'active', 'historiesRevision', 'historiesRevisions', 'settings',
+  'histories', 'conversations', 'sharded', 'apiKey', 'api', 'authorization', 'headers',
+])
+
+function collectShardsFromSettings(settings: Record<string, string>): Map<string, string> {
+  const shards = new Map<string, string>()
+  for (const [key, value] of Object.entries(settings)) {
+    if (!key.startsWith(CHAT_CHAR_HISTORY_PREFIX)) continue
+    const charId = key.slice(CHAT_CHAR_HISTORY_PREFIX.length)
+    if (charId) shards.set(charId, value)
+  }
+  return shards
+}
+
+function collectCharacterIdsFromChatObject(obj: Record<string, unknown> | null): string[] {
+  if (!obj) return []
+  const ids = new Set<string>()
+  const histories = obj.histories && typeof obj.histories === 'object' && !Array.isArray(obj.histories)
+    ? obj.histories as Record<string, unknown>
+    : null
+  const conversations = obj.conversations && typeof obj.conversations === 'object' && !Array.isArray(obj.conversations)
+    ? obj.conversations as Record<string, unknown>
+    : null
+  if (histories) for (const id of Object.keys(histories)) ids.add(id)
+  if (conversations) for (const id of Object.keys(conversations)) ids.add(id)
+  return [...ids]
+}
 
 /** Validate and merge settings in memory before touching the user's existing storage. */
 function prepareBackupSettings(current: Record<string, string>, incoming: Record<string, string>, replace: boolean, aliases: Map<string, string>) {
@@ -30,9 +61,16 @@ function prepareBackupSettings(current: Record<string, string>, incoming: Record
   // would make a later restore write stale values from before an async image stage.
   const result = {} as Record<string, string>
   if (replace && current[CHAT_PREFERENCES_KEY]) parseChatPreferences(JSON.parse(current[CHAT_PREFERENCES_KEY]))
-  if (replace) for (const [key, version] of [['aics_chat_v1', STORAGE_VERSION], [CHAT_MEMORY_KEY, 1], [CHAT_ARCHIVE_KEY, 1]] as const) {
-    assertChatVersion(JSON.parse(current[key] || 'null'), version)
+  if (replace) {
+    for (const [key, version] of [['aics_chat_v1', STORAGE_VERSION], [CHAT_MEMORY_KEY, 1], [CHAT_ARCHIVE_KEY, 1]] as const) {
+      assertChatVersion(JSON.parse(current[key] || 'null'), version)
+    }
+    for (const [key, raw] of Object.entries(current)) {
+      if (key.startsWith(CHAT_CHAR_HISTORY_PREFIX)) assertChatVersion(JSON.parse(raw || 'null'), STORAGE_VERSION)
+    }
   }
+
+  const remappedIncoming: Record<string, string> = {}
   for (const [key, raw] of Object.entries(incoming)) {
     if (!isLiveLocalKey(key)) continue
     // Aliases belong to the backup, not the destination. Remap before
@@ -41,11 +79,22 @@ function prepareBackupSettings(current: Record<string, string>, incoming: Record
     if (aliases.size) {
       try { value = JSON.stringify(remap(JSON.parse(raw), aliases)) } catch { /* Plain string settings. */ }
     }
-    const version = key === 'aics_chat_v1' ? STORAGE_VERSION : [CHAT_MEMORY_KEY, CHAT_ARCHIVE_KEY].includes(key) ? 1 : 0
+    const isChatShard = key.startsWith(CHAT_CHAR_HISTORY_PREFIX)
+    const version = key === 'aics_chat_v1' || isChatShard
+      ? STORAGE_VERSION
+      : [CHAT_MEMORY_KEY, CHAT_ARCHIVE_KEY].includes(key) ? 1 : 0
     if (version) {
       assertChatVersion(JSON.parse(current[key] || 'null'), version)
       assertChatVersion(JSON.parse(value), version)
     }
+    remappedIncoming[key] = value
+  }
+
+  const hasIncomingChat = 'aics_chat_v1' in remappedIncoming
+    || Object.keys(remappedIncoming).some(key => key.startsWith(CHAT_CHAR_HISTORY_PREFIX))
+
+  for (const [key, value] of Object.entries(remappedIncoming)) {
+    if (!replace && (key === 'aics_chat_v1' || key.startsWith(CHAT_CHAR_HISTORY_PREFIX))) continue
     if (key === CHAT_PREFERENCES_KEY) {
       if (current[key]) parseChatPreferences(JSON.parse(current[key]))
       result[key] = JSON.stringify(parseChatPreferences(JSON.parse(value)))
@@ -59,35 +108,90 @@ function prepareBackupSettings(current: Record<string, string>, incoming: Record
         normalizeChatArchive(JSON.parse(current[key] || 'null'), characterIds),
         normalizeChatArchive(JSON.parse(value), characterIds),
       ))
-    } else if (!replace && key === 'aics_chat_v1') {
-      const options = {
-        characterIds,
-        maxMessages: Number.MAX_SAFE_INTEGER,
-        version: STORAGE_VERSION,
-        createMessageId: () => `restore-${crypto.randomUUID()}`,
-        normalizeOutfit: normalizeCompanionOutfit,
-      }
-      const old = normalizeChatStorage(JSON.parse(current[key] || 'null'), '', options).state
-      const next = normalizeChatStorage(JSON.parse(value), '', options).state
+    } else {
+      result[key] = value
+    }
+  }
+
+  if (!replace && hasIncomingChat) {
+    const currentShards = collectShardsFromSettings(current)
+    const incomingShards = collectShardsFromSettings(remappedIncoming)
+    const oldRaw = assembleShardedChatObject(current['aics_chat_v1'] ?? null, currentShards)
+    const nextRaw = assembleShardedChatObject(remappedIncoming['aics_chat_v1'] ?? null, incomingShards)
+    const allCharacterIds = [...new Set([
+      ...characterIds,
+      ...collectCharacterIdsFromChatObject(oldRaw),
+      ...collectCharacterIdsFromChatObject(nextRaw),
+    ])]
+    const options = {
+      characterIds: allCharacterIds,
+      maxMessages: Number.MAX_SAFE_INTEGER,
+      version: STORAGE_VERSION,
+      createMessageId: () => `restore-${crypto.randomUUID()}`,
+      normalizeOutfit: normalizeCompanionOutfit,
+    }
+    const old = normalizeChatStorage(oldRaw, '', options).state
+    const next = normalizeChatStorage(nextRaw, '', options).state
+    if ('aics_chat_v1' in remappedIncoming) {
       if (!(CHAT_PREFERENCES_KEY in incoming)) result[CHAT_PREFERENCES_KEY] = JSON.stringify(chatPreferencesFromState(next, next.settings.apiConfiguredByUser === true, next.settings.apiSettingsRevision))
       // Older backups keep these values inside the chat record. Promote them
       // so existing separate preferences cannot mask the restored settings.
       if (!(CHAT_VOLUME_KEY in incoming)) result[CHAT_VOLUME_KEY] = String(next.settings.volume)
-      for (const character of characterIds) {
+      for (const character of allCharacterIds) {
         const draftKey = CHAT_DRAFT_PREFIX + character
-        if (!(draftKey in incoming)) result[draftKey] = JSON.stringify(next.settings.drafts[character] || '')
+        if (!(draftKey in incoming) && character in next.settings.drafts) {
+          result[draftKey] = JSON.stringify(next.settings.drafts[character] || '')
+        }
       }
-      // A portable import adds branches and alternatives; local clear epochs
-      // do not discard a deliberately selected backup's conversation content.
-      const merged = { ...next, histories: cloneChatMessagesByCharacter(old.histories), conversations: captureChatConversations(old),
-        historiesRevision: old.historiesRevision, historiesRevisions: { ...old.historiesRevisions } }
-      for (const character of characterIds) next.historiesRevisions[character] = merged.historiesRevisions[character] || 0
-      next.historiesRevision = merged.historiesRevision
-      mergeChatConversationStates(merged, next)
-      merged.conversations = captureChatConversations(merged)
-      result[key] = JSON.stringify(merged)
-    } else result[key] = value
+    }
+    // A portable import adds branches and alternatives; local clear epochs
+    // do not discard a deliberately selected backup's conversation content.
+    const merged = {
+      ...next,
+      histories: cloneChatMessagesByCharacter(old.histories),
+      conversations: captureChatConversations(old),
+      historiesRevision: old.historiesRevision,
+      historiesRevisions: { ...old.historiesRevisions },
+    }
+    for (const character of allCharacterIds) next.historiesRevisions[character] = merged.historiesRevisions[character] || 0
+    next.historiesRevision = merged.historiesRevision
+    mergeChatConversationStates(merged, next)
+    merged.conversations = captureChatConversations(merged)
+
+    // Emit merged per-character shards (preserving unknown fields on each shard) + thin manifest.
+    for (const character of allCharacterIds) {
+      const shardKey = chatCharStorageKey(character)
+      const oldShardUnknowns = currentShards.has(character)
+        ? extractUnknownFields(JSON.parse(currentShards.get(character)!), KNOWN_SHARD_FIELDS)
+        : {}
+      const incomingShardUnknowns = incomingShards.has(character)
+        ? extractUnknownFields(JSON.parse(incomingShards.get(character)!), KNOWN_SHARD_FIELDS)
+        : {}
+      result[shardKey] = JSON.stringify({
+        ...oldShardUnknowns,
+        ...incomingShardUnknowns,
+        version: merged.version,
+        revision: merged.historiesRevisions[character] ?? merged.historiesRevision,
+        history: merged.histories[character] || [],
+        conversation: merged.conversations[character],
+      })
+    }
+    const oldManifestUnknowns = extractUnknownFields(oldRaw, KNOWN_MANIFEST_FIELDS)
+    const nextManifestUnknowns = extractUnknownFields(nextRaw, KNOWN_MANIFEST_FIELDS)
+    result['aics_chat_v1'] = JSON.stringify({
+      ...oldManifestUnknowns,
+      ...nextManifestUnknowns,
+      version: merged.version,
+      historiesRevision: merged.historiesRevision,
+      historiesRevisions: merged.historiesRevisions,
+      active: merged.active,
+      settings: merged.settings,
+      sharded: true,
+      histories: {},
+      conversations: {},
+    })
   }
+
   return result
 }
 
@@ -127,6 +231,7 @@ function mergeBackupRecordsPreservingUnknowns(current: BackupRecord[], incoming:
 
 const imageFields = new Set(['image_id', 'imageId', 'videoImageId', 'lastFrameImageId', 'imageIds'])
 const mergeableSettings = new Set([CHAT_MEMORY_KEY, CHAT_ARCHIVE_KEY, 'aics_chat_v1'])
+const isMergeableSetting = (key: string) => mergeableSettings.has(key) || key.startsWith(CHAT_CHAR_HISTORY_PREFIX)
 function remap(value: unknown, aliases: Map<string, string>, field = ''): unknown {
   if (typeof value === 'string') return imageFields.has(field) ? aliases.get(value) || value : value
   if (Array.isArray(value)) return value.map(item => remap(item, aliases, field))
@@ -166,7 +271,7 @@ export async function restoreBackupData(imported: BackupFile, replace: boolean, 
     // touching any of those keys must wait as well, otherwise a clear that
     // runs during image staging can be resurrected by the later publication.
     const chatClearLockTouched = replace || Object.keys(imported.data.settings).some(key =>
-      key === 'aics_chat_v1' || key === CHAT_MEMORY_KEY || key === CHAT_ARCHIVE_KEY
+      key === 'aics_chat_v1' || key.startsWith(CHAT_CHAR_HISTORY_PREFIX) || key === CHAT_MEMORY_KEY || key === CHAT_ARCHIVE_KEY
       || key === CHAT_STORY_SUMMARY_KEY || key === CHAT_SCENE_STATE_KEY
       || key === CHAT_USER_PROFILE_KEY || key === RETIRED_COMPANION_CHAT_KEY
       || key.startsWith(CHAT_DRAFT_PREFIX))
@@ -210,7 +315,10 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
       }
     } else images.set(id, { id, blob, name: image.name, type, created_at: image.created_at })
   }
-  const [history, projects] = await Promise.all([kvGet<BackupRecord[]>(ARTWORK_HISTORY_KV_KEY), kvGet<BackupRecord[]>(ARTWORK_PROJECTS_KV_KEY)])
+  const [history, projects] = await Promise.all([
+    artworksGetAll() as Promise<BackupRecord[]>,
+    kvGet<BackupRecord[]>(ARTWORK_PROJECTS_KV_KEY),
+  ])
   check()
   const importedHistory = (remap(imported.data.history, aliases) as BackupRecord[]).map(record =>
     !record.image_id && aliases.has(String(record.id)) ? { ...record, image_id: aliases.get(String(record.id)) } : record)
@@ -218,7 +326,8 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
   let settingsTouched = false
   let rollbackBaseline = previousSettings
   let publishedSettings: Record<string, string> = {}
-  let pendingEntries: Array<{ key: string; value: unknown }> | null = null
+  let pendingHistory: BackupRecord[] | null = null
+  let pendingKvEntries: Array<{ key: string; value: unknown }> | null = null
   const archiveTouched = replace || CHAT_ARCHIVE_KEY in imported.data.settings
   const previousArchive = archiveTouched ? await kvGet(CHAT_ARCHIVE_KV_KEY) : null
   check()
@@ -254,13 +363,13 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
       // A merge never overwrites a key changed by another writer while images were staged.
       // Chat history/memory/archive are explicitly merged against the latest value.
       nextSettings = Object.fromEntries(Object.entries(nextSettings).filter(([key]) =>
-        mergeableSettings.has(key) || (latestSettings[key] ?? null) === (previousSettings[key] ?? null)))
+        isMergeableSetting(key) || (latestSettings[key] ?? null) === (previousSettings[key] ?? null)))
     }
     publishedSettings = { ...nextSettings }
     settingsTouched = true
     writeSettings(nextSettings, replace, canClear, check)
-    pendingEntries = [
-      { key: ARTWORK_HISTORY_KV_KEY, value: replace ? importedHistory : mergeBackupRecordsPreservingUnknowns(history || [], importedHistory) },
+    pendingHistory = replace ? importedHistory : mergeBackupRecordsPreservingUnknowns(history || [], importedHistory)
+    pendingKvEntries = [
       { key: ARTWORK_PROJECTS_KV_KEY, value: replace ? importedProjects : mergeBackupRecordsPreservingUnknowns(projects || [], importedProjects) },
     ]
     if (archiveTouched) {
@@ -268,23 +377,28 @@ async function restoreBackupDataNow(imported: BackupFile, replace: boolean, owne
       const archive = nextSettings[CHAT_ARCHIVE_KEY]
         ? normalizeChatArchive(JSON.parse(nextSettings[CHAT_ARCHIVE_KEY]), ids) : emptyChatArchive(ids)
       if (replace) archive.revisions = Object.fromEntries(Object.keys(archive.archived).map(id => [id, crypto.randomUUID()]))
-      pendingEntries.push({ key: CHAT_ARCHIVE_KV_KEY, value: archive })
+      pendingKvEntries.push({ key: CHAT_ARCHIVE_KV_KEY, value: archive })
     }
     check(); commitStarted = true
-    await kvSetMany(pendingEntries)
+    await replaceAllArtworksAndKv(pendingHistory, pendingKvEntries)
     // A confirmed commit must never become a rollback because its notification
     // belongs to an expired source. The caller owns the post-commit refresh.
     if (archiveTouched) try { check(); localStorage.setItem(CHAT_ARCHIVE_CHANGED_KEY, crypto.randomUUID()) } catch { /* Invalidation is best effort. */ }
   } catch (error) {
     checkRecovery()
-    if (commitStarted && pendingEntries) {
+    if (commitStarted && pendingHistory && pendingKvEntries) {
       let unchanged = false
       try {
         check()
-        const actual = await Promise.all(pendingEntries.map(entry => kvGet(entry.key)))
+        const [actualHistory, ...actualKv] = await Promise.all([
+          artworksGetAll(),
+          ...pendingKvEntries.map(entry => kvGet(entry.key)),
+        ])
         check()
-        if (actual.every((value, index) => JSON.stringify(value) === JSON.stringify(pendingEntries![index].value))) return
-        unchanged = actual.every((value, index) => JSON.stringify(value) === JSON.stringify([history, projects, previousArchive][index]))
+        if (JSON.stringify(actualHistory) === JSON.stringify(pendingHistory)
+          && actualKv.every((value, index) => JSON.stringify(value) === JSON.stringify(pendingKvEntries![index].value))) return
+        unchanged = JSON.stringify(actualHistory) === JSON.stringify(history)
+          && actualKv.every((value, index) => JSON.stringify(value) === JSON.stringify([projects, previousArchive][index]))
       } catch { /* Read failure cannot prove rollback. */ }
       checkRecovery()
       if (!unchanged) {
