@@ -118,9 +118,21 @@ test "SqliteCatalog.Native reuses connection + prepared statements, sees live WA
             let rel_shared = SqliteCatalog.character_relations("meguru")?
             assert(rel_shared is .Some(rs) && rs.has_graph && rs.owner_id == .Some("nene"))
 
-            // 3. Blueprints + filtered/media catalog pagination
+            // 3. Blueprints + character_bundle + projections + filtered/media catalog pagination
             let bps = SqliteCatalog.character_blueprints("nene")?
             assert(bps.version == 42i64 && bps.blueprints_json.len() == 1u64)
+
+            let bundle = SqliteCatalog.character_bundle("nene")?
+            assert(bundle is .Some(b) && b.version == 42i64 && b.profile_json.contains("绫地宁宁") && b.character_json.contains("\"outfits\":[]") && b.blueprints_json.len() == 1u64)
+
+            let chat_dir = SqliteCatalog.projection_json("character-chat-directory.json")?
+            assert(chat_dir is .Some(cd) && cd.contains("\"id\":\"nene\"") && cd.contains("\"id\":\"meguru\""))
+
+            let archive = SqliteCatalog.projection_json("character-archive.json")?
+            assert(archive is .Some(ar) && ar.contains("绫地宁宁") && !ar.contains("relationshipGraph"))
+
+            let unknown_proj = SqliteCatalog.projection_json("does-not-exist.json")?
+            assert(unknown_proj.is_none())
 
             let browse_chars = SqliteCatalog.query_catalog(CatalogFilter { kind: "character", page: 1i64, page_size: 10i64 })?
             assert(browse_chars.version == 42i64 && browse_chars.total == 2i64 && browse_chars.items.len() == 2u64)

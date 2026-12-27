@@ -1,0 +1,169 @@
+namespace huiyu_control
+
+/// Pure GPU/host memory admission rules matching
+/// `runtime-rs/crates/huiyu-control/src/voice_budget.rs` and
+/// `runtime-rs/crates/huiyu-core/src/host_memory.rs`.
+pub const GIB: u64 = 1u64 << 30u64
+
+const VOICE_HEADROOM_MIN_TOTAL_PHYS_BYTES: u64 = 23u64 * GIB
+const VOICE_HEADROOM_MIN_PHYS_BYTES: u64 = 6u64 * GIB
+const VOICE_HEADROOM_MIN_COMMIT_BYTES: u64 = 6u64 * GIB
+
+const GPT_SOVITS_COEXIST_TOTAL_VRAM_BYTES: u64 = 15u64 * GIB
+const GPT_SOVITS_COEXIST_FREE_VRAM_BYTES: u64 = 3u64 * GIB
+const GPT_SOVITS_COEXIST_TOTAL_PHYS_BYTES: u64 = 23u64 * GIB
+const GPT_SOVITS_COEXIST_LAUNCH_PHYS_BYTES: u64 = 4u64 * GIB
+const GPT_SOVITS_COEXIST_KEEP_PHYS_BYTES: u64 = 2u64 * GIB
+const GPT_SOVITS_COEXIST_LAUNCH_COMMIT_BYTES: u64 = 5u64 * GIB
+const GPT_SOVITS_COEXIST_KEEP_COMMIT_BYTES: u64 = 3u64 * GIB
+
+const VOXCPM_COMPACT_COEXIST_TOTAL_VRAM_BYTES: u64 = 15u64 * GIB
+const VOXCPM_COMPACT_COEXIST_FREE_VRAM_BYTES: u64 = 3u64 * GIB
+const VOXCPM_COMPACT_COEXIST_TOTAL_PHYS_BYTES: u64 = 23u64 * GIB
+const VOXCPM_COMPACT_COEXIST_LAUNCH_PHYS_BYTES: u64 = 4u64 * GIB
+const VOXCPM_COMPACT_COEXIST_KEEP_PHYS_BYTES: u64 = 2u64 * GIB
+const VOXCPM_COMPACT_COEXIST_LAUNCH_COMMIT_BYTES: u64 = 5u64 * GIB
+const VOXCPM_COMPACT_COEXIST_KEEP_COMMIT_BYTES: u64 = 3u64 * GIB
+
+const VOXCPM_COEXIST_TOTAL_VRAM_BYTES: u64 = 22u64 * GIB
+const VOXCPM_COEXIST_FREE_VRAM_BYTES: u64 = 6u64 * GIB
+const VOXCPM_COEXIST_TOTAL_PHYS_BYTES: u64 = 30u64 * GIB
+const VOXCPM_COEXIST_LAUNCH_PHYS_BYTES: u64 = 6u64 * GIB
+const VOXCPM_COEXIST_KEEP_PHYS_BYTES: u64 = 3u64 * GIB
+const VOXCPM_COEXIST_LAUNCH_COMMIT_BYTES: u64 = 8u64 * GIB
+const VOXCPM_COEXIST_KEEP_COMMIT_BYTES: u64 = 4u64 * GIB
+
+@derive(Copy, Eq, Show)
+pub struct HostMemorySnapshot {
+    pub total_phys: u64
+    pub avail_phys: u64
+    pub avail_commit: u64
+}
+
+@derive(Copy, Eq, Show)
+pub enum VoiceCoexistKind {
+    GptSoVits
+    VoxCpm2Compact
+    Irodori
+    VoxCpm2
+}
+
+@derive(Copy, Eq, Show)
+pub struct InferenceMemorySnapshot {
+    pub total_vram: Option<u64>
+    pub free_vram: Option<u64>
+    pub host: Option<HostMemorySnapshot>
+}
+
+@derive(Copy, Eq, Show)
+priv struct VoiceCoexistBudget {
+    pub min_total_vram: u64
+    pub min_free_vram: u64
+    pub min_total_phys: u64
+    pub min_launch_phys: u64
+    pub min_keep_phys: u64
+    pub min_launch_commit: u64
+    pub min_keep_commit: u64
+}
+
+priv fn budget_for(kind: VoiceCoexistKind) -> VoiceCoexistBudget {
+    match kind {
+        .GptSoVits => VoiceCoexistBudget {
+            min_total_vram: GPT_SOVITS_COEXIST_TOTAL_VRAM_BYTES,
+            min_free_vram: GPT_SOVITS_COEXIST_FREE_VRAM_BYTES,
+            min_total_phys: GPT_SOVITS_COEXIST_TOTAL_PHYS_BYTES,
+            min_launch_phys: GPT_SOVITS_COEXIST_LAUNCH_PHYS_BYTES,
+            min_keep_phys: GPT_SOVITS_COEXIST_KEEP_PHYS_BYTES,
+            min_launch_commit: GPT_SOVITS_COEXIST_LAUNCH_COMMIT_BYTES,
+            min_keep_commit: GPT_SOVITS_COEXIST_KEEP_COMMIT_BYTES,
+        }
+        .VoxCpm2Compact | .Irodori => VoiceCoexistBudget {
+            min_total_vram: VOXCPM_COMPACT_COEXIST_TOTAL_VRAM_BYTES,
+            min_free_vram: VOXCPM_COMPACT_COEXIST_FREE_VRAM_BYTES,
+            min_total_phys: VOXCPM_COMPACT_COEXIST_TOTAL_PHYS_BYTES,
+            min_launch_phys: VOXCPM_COMPACT_COEXIST_LAUNCH_PHYS_BYTES,
+            min_keep_phys: VOXCPM_COMPACT_COEXIST_KEEP_PHYS_BYTES,
+            min_launch_commit: VOXCPM_COMPACT_COEXIST_LAUNCH_COMMIT_BYTES,
+            min_keep_commit: VOXCPM_COMPACT_COEXIST_KEEP_COMMIT_BYTES,
+        }
+        .VoxCpm2 => VoiceCoexistBudget {
+            min_total_vram: VOXCPM_COEXIST_TOTAL_VRAM_BYTES,
+            min_free_vram: VOXCPM_COEXIST_FREE_VRAM_BYTES,
+            min_total_phys: VOXCPM_COEXIST_TOTAL_PHYS_BYTES,
+            min_launch_phys: VOXCPM_COEXIST_LAUNCH_PHYS_BYTES,
+            min_keep_phys: VOXCPM_COEXIST_KEEP_PHYS_BYTES,
+            min_launch_commit: VOXCPM_COEXIST_LAUNCH_COMMIT_BYTES,
+            min_keep_commit: VOXCPM_COEXIST_KEEP_COMMIT_BYTES,
+        }
+    }
+}
+
+pub fn voice_host_headroom(host: Option<HostMemorySnapshot>) -> bool {
+    match host {
+        .Some(mem) => mem.total_phys >= VOICE_HEADROOM_MIN_TOTAL_PHYS_BYTES
+            && mem.avail_phys >= VOICE_HEADROOM_MIN_PHYS_BYTES
+            && mem.avail_commit >= VOICE_HEADROOM_MIN_COMMIT_BYTES
+        .None => false
+    }
+}
+
+priv fn voice_coexist_total_ok(kind: VoiceCoexistKind, total_vram: Option<u64>) -> bool {
+    match total_vram {
+        .Some(total) => total >= budget_for(kind).min_total_vram
+        .None => false
+    }
+}
+
+priv fn voice_coexist_host_ok(
+    kind: VoiceCoexistKind,
+    host: Option<HostMemorySnapshot>,
+    worker_ready: bool,
+) -> bool {
+    let b = budget_for(kind)
+    let min_phys = if worker_ready { b.min_keep_phys } else { b.min_launch_phys }
+    let min_commit = if worker_ready { b.min_keep_commit } else { b.min_launch_commit }
+    match host {
+        .Some(mem) => mem.total_phys >= b.min_total_phys
+            && mem.avail_phys >= min_phys
+            && mem.avail_commit >= min_commit
+        .None => false
+    }
+}
+
+pub fn voice_coexist_launch_ok(
+    kind: VoiceCoexistKind,
+    snapshot: InferenceMemorySnapshot,
+    worker_ready: bool,
+) -> bool {
+    let b = budget_for(kind)
+    if !voice_coexist_total_ok(kind, snapshot.total_vram) {
+        return false
+    }
+    if !worker_ready {
+        let free_ok = match snapshot.free_vram {
+            .Some(free) => free >= b.min_free_vram
+            .None => false
+        }
+        if !free_ok {
+            return false
+        }
+    }
+    voice_coexist_host_ok(kind, snapshot.host, worker_ready)
+}
+
+pub fn voice_coexist_keep_ok(
+    kind: VoiceCoexistKind,
+    snapshot: InferenceMemorySnapshot,
+    drawing_required_free_bytes: u64,
+) -> bool {
+    if !voice_coexist_launch_ok(kind, snapshot, true) {
+        return false
+    }
+    if drawing_required_free_bytes == 0u64 {
+        return true
+    }
+    match snapshot.free_vram {
+        .Some(free) => free >= drawing_required_free_bytes
+        .None => false
+    }
+}

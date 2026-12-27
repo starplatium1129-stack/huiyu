@@ -219,6 +219,31 @@ pub fn SqliteStmt.col_text(stmt: SqliteStmt, col: i32) -> str needs { Sqlite3Nat
     }
 }
 
+/// Appends a UTF-8 column directly into `out` reusing a caller-owned `scratch` buffer
+/// to eliminate per-row heap allocations when streaming multi-row JSON projections.
+pub fn SqliteStmt.col_append_bytes(
+    stmt: SqliteStmt,
+    col: i32,
+    mut out: std.bytes.Bytes,
+    mut scratch: Vec<u8>,
+) needs { Sqlite3Native } {
+    let raw_len = Sqlite3Native.col_bytes(stmt.raw, col)
+    if raw_len <= 0i32 {
+        return
+    }
+    let n = raw_len.to_u64()
+    if scratch.len() < n {
+        let new_cap = if n < 4096u64 { 4096u64 } else { n }
+        scratch = Vec.filled<u8>(new_cap, 0u8)
+    }
+    let copied = Sqlite3Native.col_copy_text(stmt.raw, col, mut scratch.items.slice_mut(0u64, n), raw_len)
+    if copied > 0i32 {
+        let cn = copied.to_u64()
+        let take = if cn <= n { cn } else { n }
+        out.push_bytes(scratch.view_of()[0u64..take])
+    }
+}
+
 // ---------------------------------------------------------------------------
 // High-level catalog query records & queries matching `huiyu-catalog-sqlite`
 // ---------------------------------------------------------------------------
@@ -548,6 +573,14 @@ pub struct BlueprintsResult {
     pub blueprints_json: Vec<str>
 }
 
+@derive(Eq, Show)
+pub struct CharacterBundleResult {
+    pub version: i64
+    pub profile_json: str
+    pub character_json: str
+    pub blueprints_json: Vec<str>
+}
+
 @derive(Copy, Eq, Show)
 pub struct PoolStats {
     pub rss_bytes: u64
@@ -570,6 +603,8 @@ pub service SqliteCatalog {
     fn query_catalog(filter: CatalogFilter) -> CatalogPageResult fails { SqliteError }
     fn character_relations(id: str) -> Option<RelationsResult> fails { SqliteError }
     fn character_blueprints(id: str) -> BlueprintsResult fails { SqliteError }
+    fn character_bundle(id: str) -> Option<CharacterBundleResult> fails { SqliteError }
+    fn projection_json(name: str) -> Option<str> fails { SqliteError }
     fn pool_stats() -> PoolStats fails { SqliteError }
     fn evict_connection() fails { SqliteError }
 }
@@ -623,6 +658,18 @@ pub layer SqliteCatalog.Stateless(move db_path: str): SqliteCatalog needs { Sqli
         let db = SqliteDb.open_ro(db_path)?
         defer SqliteDb.close(move db)
         query_character_blueprints(mut db, id)?
+    }
+
+    fn character_bundle(id: str) -> Option<CharacterBundleResult> fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_character_bundle(mut db, id)?
+    }
+
+    fn projection_json(name: str) -> Option<str> fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_projection_json(mut db, name)?
     }
 
     fn pool_stats() -> PoolStats fails { SqliteError } {

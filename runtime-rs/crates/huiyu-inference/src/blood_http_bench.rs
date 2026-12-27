@@ -689,6 +689,36 @@ async fn live_blueprints(
     live_work(&st, move |c| c.character_blueprints_raw(&k.id)).await
 }
 
+async fn live_character_bundle(
+    State(st): State<LiveCatalogState>,
+    axum::extract::Query(k): axum::extract::Query<LiveCharKey>,
+) -> axum::response::Response {
+    live_work(&st, move |c| c.character_bundle_raw(&k.id)).await
+}
+
+async fn live_projection(
+    State(st): State<LiveCatalogState>,
+    Path(name): Path<String>,
+) -> axum::response::Response {
+    let reader = Arc::clone(&st.reader);
+    let options = st.options.clone();
+    match tokio::task::spawn_blocking(move || {
+        reader.with(options, |c, _, _| c.projection_json_bytes(&name))
+    })
+    .await
+    {
+        Ok(Ok(Some(bytes))) => (
+            StatusCode::OK,
+            [(axum::http::header::CONTENT_TYPE, "application/json")],
+            bytes,
+        )
+            .into_response(),
+        Ok(Ok(None)) => StatusCode::NOT_FOUND.into_response(),
+        Ok(Err(err)) => (err.status, err.message).into_response(),
+        Err(_) => StatusCode::SERVICE_UNAVAILABLE.into_response(),
+    }
+}
+
 fn start_live_rust_catalog_server(port: u16, options: huiyu_catalog::catalog::Options) {
     std::thread::spawn(move || {
         let rt = tokio::runtime::Builder::new_multi_thread()
@@ -707,6 +737,8 @@ fn start_live_rust_catalog_server(port: u16, options: huiyu_catalog::catalog::Op
                 .route("/api/catalog/record", get(live_record))
                 .route("/api/catalog/relations", get(live_relations))
                 .route("/api/catalog/blueprints", get(live_blueprints))
+                .route("/api/catalog/character", get(live_character_bundle))
+                .route("/api/catalog/projection/{name}", get(live_projection))
                 .with_state(state);
             let listener = TcpListener::bind(("127.0.0.1", port)).await.unwrap();
             let _ = axum::serve(listener, app).await;
@@ -774,6 +806,12 @@ fn blood_live_catalog_http_vs_axum_bench() {
             ("relations_owner", "/api/catalog/relations?id=nene".into(), 200, 100),
             ("relations_scan_ram", "/api/catalog/relations?id=ram".into(), 25, 10),
             ("blueprints_hina_25", "/api/catalog/blueprints?id=sorasaki_hina".into(), 200, 100),
+            ("bundle_nene", "/api/catalog/character?id=nene".into(), 200, 100),
+            ("bundle_hina_25bp", "/api/catalog/character?id=sorasaki_hina".into(), 100, 50),
+            ("proj_chat_dir", "/api/catalog/projection/character-chat-directory.json".into(), 30, 10),
+            ("proj_char_archive", "/api/catalog/projection/character-archive.json".into(), 10, 5),
+            ("proj_popular_dir", "/api/catalog/projection/popular-directory.json".into(), 30, 10),
+            ("proj_scene_bps", "/api/catalog/projection/scene-blueprints.json".into(), 15, 5),
         ];
 
         println!("=== Live 195 MiB Catalog Wire Parity (Blood --live vs Rust axum + huiyu-catalog) ===");
@@ -785,18 +823,20 @@ fn blood_live_catalog_http_vs_axum_bench() {
             assert_eq!(str_, 200, "Rust status {str_} on {name}");
             let jb: Value = serde_json::from_slice(&body_b).unwrap();
             let jr: Value = serde_json::from_slice(&body_r).unwrap();
-            assert_eq!(jb["ok"], jr["ok"], "ok mismatch on {name}");
-            if name.starts_with("browse_") {
-                assert_eq!(jb["version"], jr["version"], "version mismatch on {name}");
-                assert_eq!(jb["total"], jr["total"], "total mismatch on {name}");
-                assert_eq!(jb["page"], jr["page"], "page mismatch on {name}");
-                assert_eq!(jb["items"], jr["items"], "items mismatch on {name}");
-            } else if name.starts_with("record_") {
-                assert_eq!(jb["record"], jr["record"], "record mismatch on {name}");
-            } else if name.starts_with("relations_") {
-                assert_eq!(jb, jr, "relations mismatch on {name}");
-            } else if name.starts_with("blueprints_") {
-                assert_eq!(jb, jr, "blueprints mismatch on {name}");
+            if name.starts_with("proj_") {
+                assert_eq!(jb, jr, "projection mismatch on {name}");
+            } else {
+                assert_eq!(jb["ok"], jr["ok"], "ok mismatch on {name}");
+                if name.starts_with("browse_") {
+                    assert_eq!(jb["version"], jr["version"], "version mismatch on {name}");
+                    assert_eq!(jb["total"], jr["total"], "total mismatch on {name}");
+                    assert_eq!(jb["page"], jr["page"], "page mismatch on {name}");
+                    assert_eq!(jb["items"], jr["items"], "items mismatch on {name}");
+                } else if name.starts_with("record_") {
+                    assert_eq!(jb["record"], jr["record"], "record mismatch on {name}");
+                } else {
+                    assert_eq!(jb, jr, "payload mismatch on {name}");
+                }
             }
             println!(
                 "  PASS {name:<20} | Blood {:>7}B vs Rust {:>7}B (exact semantic match)",
@@ -812,6 +852,9 @@ fn blood_live_catalog_http_vs_axum_bench() {
             ("400 padded key", "/api/catalog/record?kind=character&id=%20bad%20", 400u16),
             ("404 missing rec", "/api/catalog/record?kind=character&id=no_such_record_xyz", 404u16),
             ("404 missing rel", "/api/catalog/relations?id=no_such_record_xyz", 404u16),
+            ("400 bundle pad", "/api/catalog/character?id=%20bad%20", 400u16),
+            ("404 missing bdl", "/api/catalog/character?id=no_such_record_xyz", 404u16),
+            ("404 evil proj", "/api/catalog/projection/evil.json", 404u16),
         ] {
             let req = make_get(path);
             let (stb, _) = http_once(&mut sb, &req, &mut b1).await;

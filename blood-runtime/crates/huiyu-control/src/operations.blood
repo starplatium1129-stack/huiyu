@@ -1,0 +1,259 @@
+namespace huiyu_control
+
+// Pure control operation state machine, UUID normalization, and unknown-field-preserving
+// JSON validation/recovery matching `runtime-rs/crates/huiyu-control/src/operations.rs`.
+
+const INTERRUPTED_MESSAGE: str =
+    "运行时已中断，已完成文件保留；请确认原安装器已退出，再重新检查清单后重试。"
+
+@derive(Eq, Show)
+pub enum OperationError {
+    InvalidId(str)
+    UnreadableRecord(str)
+}
+
+priv fn is_hex_byte(b: u8) -> bool {
+    (b >= '0' && b <= '9') || (b >= 'a' && b <= 'f') || (b >= 'A' && b <= 'F')
+}
+
+priv fn lower_hex_byte(b: u8) -> u8 {
+    if b >= 'A' && b <= 'F' { b + 32u8 } else { b }
+}
+
+/// Validates and normalizes a standard 36-char hyphenated or 32-char compact UUID into
+/// lowercase canonical `8-4-4-4-12` form (matching `uuid::Uuid::parse_str().to_string()`).
+pub fn normalize_uuid(raw: str) -> str fails { OperationError } {
+    let bs = std.bytes.of_str(raw)
+    let n = bs.len()
+    if n == 36u64 {
+        if bs[8u64] != '-' || bs[13u64] != '-' || bs[18u64] != '-' || bs[23u64] != '-' {
+            fail .InvalidId("操作编号无效")
+        }
+        let out = std.bytes.Bytes.with_capacity(36u64)
+        for i in 0u64..36u64 {
+            let b = bs[i]
+            if i == 8u64 || i == 13u64 || i == 18u64 || i == 23u64 {
+                out.push_byte('-')
+            } else if is_hex_byte(b) {
+                out.push_byte(lower_hex_byte(b))
+            } else {
+                fail .InvalidId("操作编号无效")
+            }
+        }
+        return out.to_str() ?? fail .InvalidId("操作编号无效")
+    }
+    if n == 32u64 {
+        let out = std.bytes.Bytes.with_capacity(36u64)
+        for i in 0u64..32u64 {
+            let b = bs[i]
+            if !is_hex_byte(b) {
+                fail .InvalidId("操作编号无效")
+            }
+            if i == 8u64 || i == 12u64 || i == 16u64 || i == 20u64 {
+                out.push_byte('-')
+            }
+            out.push_byte(lower_hex_byte(b))
+        }
+        return out.to_str() ?? fail .InvalidId("操作编号无效")
+    }
+    fail .InvalidId("操作编号无效")
+}
+
+/// Validates a persisted operation JSON document using zero-DOM `std.json.Pull`,
+/// enforcing the exact `Journal::get` invariants while preserving unknown fields.
+pub fn validate_operation_json(raw_json: str) fails { OperationError } {
+    let bs = std.bytes.of_str(raw_json)
+    let p = std.json.Pull.new(bs.view_of())
+    let has_id = false
+    let has_status = false
+    let has_kind = false
+    let has_started_at = false
+    let ok = try {
+        p.enter_object()?
+        while p.next_field_key()? is .Some(key) {
+            if std.json.key_eq(key, "id") {
+                if p.peek_kind()? == .Str {
+                    let s = p.read_str()?
+                    if !s.is_empty() {
+                        has_id = true
+                    }
+                } else {
+                    p.skip_value()?
+                }
+            } else if std.json.key_eq(key, "status") {
+                if p.peek_kind()? == .Str {
+                    let s = p.read_str()?
+                    if s == "running" || s == "completed" || s == "failed" {
+                        has_status = true
+                    }
+                } else {
+                    p.skip_value()?
+                }
+            } else if std.json.key_eq(key, "kind") {
+                if p.peek_kind()? == .Str {
+                    let _ = p.read_str()?
+                    has_kind = true
+                } else {
+                    p.skip_value()?
+                }
+            } else if std.json.key_eq(key, "startedAt") {
+                if p.peek_kind()? == .Number {
+                    let _ = p.read_u64()?
+                    has_started_at = true
+                } else {
+                    p.skip_value()?
+                }
+            } else {
+                p.skip_value()?
+            }
+        }
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    if !ok || !has_id || !has_status || !has_kind || !has_started_at {
+        fail .UnreadableRecord("操作记录无法读取")
+    }
+}
+
+pub fn begin_operation(
+    workspace_path: str,
+    kind: str,
+    move stages: Vec<str>,
+    requested_id: Option<str>,
+    fallback_id: str,
+    now_ms: u64,
+) -> huiyu_contracts.ControlOperationView fails { OperationError } {
+    let id = match requested_id {
+        .Some(req) => normalize_uuid(req)?
+        .None => normalize_uuid(fallback_id)?
+    }
+    let initial_msg = match stages.get_cloned(0u64) {
+        .Some(first) => first
+        .None => kind.clone()
+    }
+    huiyu_contracts.ControlOperationView {
+        id,
+        kind: kind.clone(),
+        label: kind.clone(),
+        workspace_path: .Some(workspace_path.clone()),
+        status: .Running,
+        stage_index: 0u64,
+        stages,
+        message: initial_msg,
+        started_at: now_ms,
+        finished_at: 0u64,
+        error: "",
+        cancel_allowed: .None,
+        cancelled: .None,
+        work_done: .None,
+        work_total: .None,
+    }
+}
+
+pub fn advance_stage(mut op: huiyu_contracts.ControlOperationView, expected_id: str, index: u64) {
+    if op.id != expected_id {
+        return
+    }
+    op.stage_index = index
+    op.message = match op.stages.get_cloned(index) {
+        .Some(s) => s
+        .None => ""
+    }
+    op.work_done = .Some(0u64)
+    op.work_total = .Some(0u64)
+}
+
+pub fn update_progress(
+    mut op: huiyu_contracts.ControlOperationView,
+    expected_id: str,
+    done: u64,
+    total: u64,
+    message: str,
+) {
+    if op.id != expected_id || op.status != .Running {
+        return
+    }
+    let clamped = if done < total { done } else { total }
+    op.work_done = .Some(clamped)
+    op.work_total = .Some(total)
+    op.message = message.clone()
+}
+
+pub fn finish_operation(
+    mut op: huiyu_contracts.ControlOperationView,
+    expected_id: str,
+    cancelled: bool,
+    error: Option<str>,
+    now_ms: u64,
+) {
+    if op.id != expected_id {
+        return
+    }
+    match error {
+        .Some(err_msg) => {
+            op.status = .Failed
+            op.finished_at = now_ms
+            op.cancelled = .Some(cancelled)
+            op.error = err_msg.clone()
+            op.message = err_msg.clone()
+        }
+        .None => {
+            op.status = .Completed
+            op.finished_at = now_ms
+            op.cancelled = .Some(cancelled)
+            op.error = ""
+            op.message = "操作完成"
+        }
+    }
+}
+
+/// Marks a previously `"running"` raw operation JSON record as interrupted/failed while
+/// preserving all unrecognized fields verbatim (matching `Journal::open_at` recovery).
+pub fn interrupt_running_json(raw_json: str, now_ms: u64) -> str fails { OperationError } {
+    validate_operation_json(raw_json)?
+    let bs = std.bytes.of_str(raw_json)
+    let p = std.json.Pull.new(bs.view_of())
+    let out = std.bytes.Bytes.with_capacity(raw_json.len() + 256u64)
+    out.push_byte('{')
+    let first = true
+    let ok = try {
+        p.enter_object()?
+        while p.next_field_key()? is .Some(key) {
+            if std.json.key_eq(key, "status")
+                || std.json.key_eq(key, "finishedAt")
+                || std.json.key_eq(key, "interrupted")
+                || std.json.key_eq(key, "error")
+                || std.json.key_eq(key, "message")
+            {
+                p.skip_value()?
+            } else {
+                if !first {
+                    out.push_byte(',')
+                }
+                first = false
+                out.push_byte('"')
+                out.push_bytes(key)
+                out.push_str("\":")
+                out.push_bytes(p.read_raw()?)
+            }
+        }
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    if !ok {
+        fail .UnreadableRecord("操作记录无法读取")
+    }
+    if !first {
+        out.push_byte(',')
+    }
+    out.push_str("\"status\":\"failed\",\"finishedAt\":")
+    out.push_u64(now_ms)
+    out.push_str(",\"interrupted\":true,\"error\":\"")
+    out.push_str(INTERRUPTED_MESSAGE)
+    out.push_str("\",\"message\":\"")
+    out.push_str(INTERRUPTED_MESSAGE)
+    out.push_str("\"}")
+    out.to_str() ?? fail .UnreadableRecord("操作记录无法读取")
+}

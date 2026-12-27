@@ -70,30 +70,28 @@
 
 ## 4. 已证伪 / 负面实测结论（避免重复尝试）
 
-- **`sd.cpp` 微批（Batch 2 / 4）未真正合批**：同一 CLI 测得 Batch 1 / 2 / 4 耗时为 `4.215 / 5.933 / 10.019 s`，Batch 4 内部仍串行采样 4 次（`1.75 / 1.71 / 1.72 / 1.71 s`），不换取吞吐，保留逐张回执与取消。
-- **Anima 保存与下一张准备重叠未达 +20% 目标**：10 张连续出图竖图 `18.511 → 18.153 s`（−1.9%）、方图 `19.490 → 19.678 s`（+1.0%）；100 张滚动压测中 `0 / 99` 次在上一张 PNG 编码完成前进入 worker，保持默认关闭（`HUIYU_ANIMA_SAVE_OVERLAP=1` 仅作试验）。
-- **MOSS SM 8.9 INT8 GEMM 候选分块未提速**：4 步对照首张 `5.704 → 6.008 s`、连续 `2.672 → 2.844 s`，已放弃候选、保留原版。
-- **SwiftShader 软件 WebGL2 慢于 CPU**：`2048×2048` 线稿反色 5 轮中位数 CPU `103.8 ms` vs 软件 WebGL2 `193.9 ms`，故仅在硬件 WebGL2 可用时启用。
-- **Linux 软件合成原生切页慢于旧通道**：Chromium 158 软件合成下点击到 DOM 就绪 `11.0 → 35.7 ms`，600 ms 内长帧 `6 → 16` 次（P95 `114.4 → 144.6 ms`），因此未默认开启。
-- **`panic = "abort"` 破坏 `catch_unwind`**：Win32 最小程序实证会让图库与 Live2D 恢复失效，发布配置保留 `unwind`。
-- **`sha2` 换 `aws-lc-rs` 与 4 MiB 读缓冲无增益（SHA-NI 同机）**：`opt-level = 3` 下 256 MiB 内存 `sha2`（`2,056 MB/s`）与 `aws-lc-rs`（`2,053 MB/s`）持平（1.00×）；256 MiB 热文件 4 MiB 缓冲（`167.21 ms`）略慢于 256 KiB（`162.09 ms`），仅补齐 `sha2` 的 `opt-level = 3`。
-- **`MangaScreen` `gaussian` / `box_blur` 条带化无收益**：`1536×2048` 上 `gaussian`（`sigma=8.0`）改行内多 tap 交错读 `4.87 → 6.64 ms`（0.73×，破坏硬件预取）；`box_blur`（`r=15`）垂直条带化 `7.60 → 7.59 ms`（1.00×），均保留原版。
-- **手写 AVX2 PNG `Up` 过滤与 SQLite 局部反优化**：手写 AVX2 `Up` 过滤（`1.48 ms`）慢于 LLVM 自动向量化（`1.25 ms`）；`tasks::read_summaries` 批量 `json_each + LEFT JOIN`（`0.709 ms`）慢于 `prepare_cached` 点查（`0.575 ms`）；`character-chat.json` Rust 并行解析（`11.6 ms`）略慢于 SQLite `json_object`（`11.1 ms`）；Windows 下 `catalog.sqlite` 维持 `PRAGMA mmap_size=0` 以避免目录替换触发 `ERROR_USER_MAPPED_FILE`。
-- **单机空白**：缺失同机 Python 显存基线与 Python MOSS 对照；实体 6/8 GB 显卡、RTX 30/50 系及 Windows 慢盘断电仍待真机补测。
+- **`sd.cpp` 微批（Batch 2/4）未合批**：Batch 1/2/4 耗时 `4.215/5.933/10.019 s`，Batch 4 仍串行采样 4 次，保留逐张回执与取消。
+- **Anima 保存重叠未达目标**：10 张竖 `18.511→18.153 s`（−1.9%）、方 `19.490→19.678 s`（+1.0%），100 张仅 `0/99` 重叠，默认关闭（`HUIYU_ANIMA_SAVE_OVERLAP=1` 仅试验）。
+- **MOSS SM 8.9 INT8 GEMM 候选未提速**：首张 `5.704→6.008 s`、连续 `2.672→2.844 s`，保留原版。
+- **软件图形慢于 CPU / 旧通道**：`2048²` 反色 CPU `103.8 ms` vs SwiftShader `193.9 ms`；Linux 软件合成切页 DOM 就绪 `11.0→35.7 ms`（长帧 `6→16`，P95 `114.4→144.6 ms`），均不默认启用。
+- **`panic = "abort"` 破坏 `catch_unwind`**：实证致图库与 Live2D 恢复失效，保留 `unwind`。
+- **`sha2` 换 `aws-lc-rs` 与 4 MiB 缓冲无增益**：256 MiB 内存 `2,056` vs `2,053 MB/s`；热文件 4 MiB（`167.21 ms`）略慢于 256 KiB（`162.09 ms`）。
+- **图像与 SQLite 局部反优化**：`MangaScreen` `gaussian` 条带 `4.87→6.64 ms`、`box_blur` `7.60→7.59 ms`；手写 AVX2 PNG `Up`（`1.48 ms`）慢于 LLVM（`1.25 ms`）；`tasks::read_summaries` `json_each`（`0.709 ms`）慢于 `prepare_cached`（`0.575 ms`）；`character-chat.json` 并行解（`11.6 ms`）慢于 `json_object`（`11.1 ms`）；Windows 维持 `PRAGMA mmap_size=0` 防 `ERROR_USER_MAPPED_FILE`。
+- **单机空白**：缺 Python 显存与 MOSS 基线；6/8 GB 显卡、RTX 30/50 及慢盘断电待真机补测。
 
 ---
 
-## 5. 智能体非结构化文本盲法消融实测（2026-12-25）
+## 5. 智能体非结构化文本盲法消融（2026-12-25）
 
-为验证仓内指令与文档的上下文价值，在仅测试文本不同的干净提交上，对 2 项真实工程任务（T1：路由硬件摘要 + 三语 i18n + UI Token；T2：`parseHistoryRecipe` 历史兼容 + 原型污染/冻结/数值压测）执行 **3 条件 × 3 隔离 worktree 复现 = 18 组实验**（OpenAI Codex 求解，跨模型族独立 Gemini `pro` 盲评脱敏 diff，满分 20 分 = 12 分确定性探测 + 8 分盲评；预登记规则：大文本集须领先 ≥ +2.0 分且另一任务不回退）。
+2 项真实任务（T1 硬件摘要+i18n+Token；T2 `parseHistoryRecipe` 兼容+压测）× 3 条件 × 3 worktree = 18 组（Codex 求解，Gemini `pro` 盲评，满分 20）：
 
-| 条件 | 根指令 / 额外工程文档 | T1 中位数（均值） | T2 中位数（均值） | **总中位数** | **总均值** | 实际打开 `.md` | 零改动提前中止 |
+| 条件 | 根指令 / 额外文档 | T1 中位数（均值） | T2 中位数（均值） | **总中位数** | **总均值** | 打开 `.md` | 零改动中止 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **A（完整现状）** | `AGENTS.md` 4,126 B + 29 份文档 | 13.00 (13.17) | 8.00 (11.00) | **10.50** | 12.08 | **0 / 6** | 2 / 6 |
-| **B（仅领域相关）** | `AGENTS.md` 1,151 B + 6 份领域文档 | 9.50 (9.50) | 16.50 (13.33) | **10.75** | 11.42 | **0 / 6** | 1 / 6 |
-| **C（最简根目录）** | `AGENTS.md` **305 B** + **0 份工程文档** | **19.00** (15.33) | 14.50 (**15.00**) | **16.00** | **15.17** | **0 / 6** | 1 / 6 |
+| **A（完整）** | `AGENTS.md` 4,126 B + 29 份 | 13.00 (13.17) | 8.00 (11.00) | **10.50** | 12.08 | **0 / 6** | 2 / 6 |
+| **B（领域）** | `AGENTS.md` 1,151 B + 6 份 | 9.50 (9.50) | 16.50 (13.33) | **10.75** | 11.42 | **0 / 6** | 1 / 6 |
+| **C（最简）** | `AGENTS.md` **305 B** + **0 份** | **19.00** (15.33) | 14.50 (**15.00**) | **16.00** | **15.17** | **0 / 6** | 1 / 6 |
 
-- **结论**：18 / 18 次运行无一打开仓内 `.md` 文档，智能体 100% 依赖真实源码/类型与机械门禁；最简条件 C 以 **+5.25 / +5.50 分**优势胜出并拿到全场唯一 20/20 满分，据此将 `AGENTS.md` 精简至 305 B，移除 21 份零打开工程文档（216,885 B），并将反复失败模式转为类型 API、ESLint 与契约测试。
+- **结论**：18/18 无一打开仓内 `.md`，条件 C 以 **+5.25/+5.50 分**胜出并获唯一 20/20；精简 `AGENTS.md` 至 305 B 并删 21 份零打开文档（216,885 B），约束改写为类型/ESLint/契约测试。
 
 ---
 
@@ -162,14 +160,15 @@
 | **补测** `MangaScreen` 分阶段耗时 | `3bdc216ef`：`1536×2048` RGB（3 轮中位数） | — | `bilateral` `29.274` / `value_map` `75.394` / `median` `1.498` / `components_runs` `3.020` / `ink_layer` `16.905` / `print_screen` `5.257 ms` | 同步修复 `median_fill_holes` 越界 panic |
 | **补测** 3 阶段重复扫描 `duplicate_groups` | `3bdc216ef`：200 文件（含 130 处同尺寸过滤 + 10 组重复） | — | 冷态 `60.481 ms` / 热态 LRU `56.088 ms` | 跳过 130 处非重复全量哈希 |
 
-### 7.2 已落地待真机端到端补测项
+### 7.2 已落地待真机补测
 
-- **#1** `catalogParse.worker.ts`(129.9K)+`DATA_VERSION` 缓存；**#2** Web 作品库 `aics_kv_store` v2+5 索引无损迁移；**#3** 粒子 WebGL2 TF 驻留(软件回退)；**#4** 聊天 `aics_chat_char_v1:*` 无损迁移+`markRaw`+`galleryExport.worker.ts`(3.0K)；**#5** `draftRevision` 去深度监听；**#7** QQ 网关 `tokio-tungstenite` 原生化(6 项 WS 通过)；**#8** SHM HMAC 互认证+Keep-Alive+批量切片；**#12** 并发导出+单遍校验+Ada 就地复用 DLL。
+**#1** `catalogParse.worker`(129.9K)+`DATA_VERSION`缓存；**#2** `aics_kv_store` v2+5索引；**#3** WebGL2 TF粒子；**#4** `aics_chat_char_v1:*`+`markRaw`+`galleryExport.worker`(3.0K)；**#5** `draftRevision`；**#7** QQ原生WS(6测)；**#8** SHM HMAC+Keep-Alive；**#12** 并发导出+单遍校验+Ada复用DLL。
 
 ## 8. Blood 0.0.25 迁移（2026-12-27，`exp/blood-migration`）
 
-- **1 `MangaScreen`**（1536×2048 16t,0差,558K DLL）：Blood **185.9ms**（DLL 193.7/1:1 284ms）；反哺Rust **194.8→128.1ms**。
+- **1 `MangaScreen`**（1536×2048 16t,0差,558K DLL）：Blood **185.9ms**(DLL 193.7/1:1 284ms)；反哺Rust **194.8→128.1ms**。
 - **2 `pkg/http` vs `axum`**（808K/5.1M,c1/c16）：health **39.5/61.8k** vs 1t 34.7/51.1k,16t 35/103k；list/5 **33.4/53.4k** vs 24.3/28.5k,22/94k；POST 19.2/49.4k vs 27.6/40.3k,31/100k。
-- **3 `bsqlite`/`sqlite3` FFI/`rusqlite`**（195/44M活库`-shm`）：seed PK **1.5**/8.9/8.8µs；活库FFI vs `rusqlite`：GROUP BY **263.4**/321.8µs（bsqlite 39.1ms）、PK **11.6**/12.5µs、覆盖页 **36.8**/48.7µs、回表页 **4.70**/4.74ms、json **1.95**/1.99ms、FTS5`"绫地宁"` **26.1µs**(8条)。
-- **4 `P1-1~P1-4`**：协议/契约对齐；`wave` **6.62**/8.25ns、`mp4_probe` **115.5ns** vs 578.6→**140.3ns(4.12×)**、`AviLastFrameScanner`(64M) **3.401→0.011/0.012ms(283×)**；`seed` `find` **27.6**/63.8µs、gzip+SHA256 **62.1**/107.4µs；`docs:check` **93.3ms** vs Node 257.8→**201.9ms**。
-- **5 `P2-B` 常驻活库网关 vs `axum+huiyu-catalog`**（195M活库,c1 P50）：常驻池char `686→98µs(7×)`、seed `792→147µs`；16并发16k请求0错/RSS 29.0→30.7M(峰35M,0 trap)；反哺Rust(零DOM `RawValue`+`prepare_cached`+`stat1`防毒化)：`blueprints` 749→**334µs(2.24×)**、`record(10K)` 214→**113µs(1.90×)**、`cards(1.38M)` 6.54→**3.71ms(1.76×)**、`relations` 265→**163µs(1.63×)**、`browse_p3` 347→**238µs(1.46×)**；Blood c1仍7/8胜(`77/131/160/268µs`)。
+- **3 `bsqlite`/`sqlite3` FFI/`rusqlite`**（195/44M活库`-shm`）：seed PK **1.5**/8.9/8.8µs；活库FFI vs `rusqlite`：GROUP BY **263.4**/321.8µs(bsqlite 39.1ms)、PK **11.6**/12.5µs、覆盖页 **36.8**/48.7µs、回表 **4.70**/4.74ms、json **1.95**/1.99ms、FTS5`"绫地宁"` **26.1µs**(8条)。
+- **4 `P1-1~4`**：协议对齐；`wave` **6.62**/8.25ns、`mp4_probe` **115.5ns** vs 578.6→**140.3ns(4.12×)**、`AviLastFrameScanner`(64M) **3.401→0.011/0.012ms(283×)**；`seed` **27.6**/63.8µs、gzip+SHA256 **62.1**/107.4µs；`docs:check` **93.3ms** vs Node 257.8→**201.9ms**。
+- **5 `P2-B` 活库网关 vs `axum+huiyu-catalog`**（195M,c1 P50）：常驻池char `686→98µs`、seed `792→147µs`；16c×16k 0错/RSS 29.0→30.7M(峰35M,0 trap)；反哺Rust(零DOM+`prepare_cached`+`stat1`)：`blueprints` 749→**334µs(2.24×)**、`record(10K)` 214→**113µs(1.90×)**、`cards(1.38M)` 6.54→**3.71ms(1.76×)**、`relations` 265→**163µs(1.63×)**、`browse_p3` 347→**238µs(1.46×)**；Blood c1 7/8胜(`77/131/160/268µs`)。
+- **6 `P2-C` 热视图+`huiyu-control`+`pkg/ui`探针**：14条活库路由语义全对齐(11条全载荷逐字节一致)；反哺Rust `character_bundle_raw`+`archive`快路径：`bundle_nene`(14.5K) 345.7→**204.8µs(1.69×)**(Blood **169.9µs**)、`bundle_hina`(112K/25bp) 1,035→**460.7µs(2.25×,P95 12.5→0.58ms)**(Blood **420.1µs**)、`chat-dir`(120K) **10.71**/10.98ms、`archive`(1.03M) Blood `json_remove` 24.14→Pull **13.30ms** vs Rust Rayon **11.34ms**(P95 32.5→12.2ms)、`blueprints`(12.4M) 51.3/30.7ms；纯Blood `huiyu-control`(`caps:[]`) vs Rust：`plan_reclamation` **7.3ns/次**(2次14.6 vs 111.3ns)、`redact`(8行零正则) **1.89**/2.51µs(**1.33×**)、`interrupt_json` **0.71**/3.20µs(**4.50×**)；`pkg/ui` 0.0.25已具原生D3D12+DirectWrite+Win32/UIA零外置DLL后端，但`blood pkg` partial-clone拉416文件在直连GitHub断连(`Connection reset`)下受阻，暂不入主工作区。

@@ -196,6 +196,13 @@ pub service CatalogApi {
     @http.query_struct(params)
     fn character_blueprints(params: CharacterIdQuery) -> BlueprintsResponse fails { std.Malformed, StorageUnavailable }
 
+    @http.get(path: "/api/catalog/character")
+    @http.query_struct(params)
+    fn character_bundle(params: CharacterIdQuery) -> CharacterBundleResponse fails { std.Malformed, std.NotFound, StorageUnavailable }
+
+    @http.get(path: "/api/catalog/projection/{name}")
+    fn catalog_projection(name: str) -> RawJsonBody fails { std.Malformed, std.NotFound, StorageUnavailable }
+
     @http.get(path: "/api/metrics")
     fn metrics() -> GatewayMetrics fails { StorageUnavailable }
 }
@@ -399,6 +406,27 @@ pub layer CatalogApi.Fixture: CatalogApi {
             version: 1i64,
             blueprints: "[]",
         }
+    }
+
+    fn character_bundle(params: CharacterIdQuery) -> CharacterBundleResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        validate_catalog_key("character", params.id)?
+        let idx = fixture.by_id.get(params.id)?
+        let item = fixture.items.get(idx)?
+        let raw = std.json.encode(item)
+        CharacterBundleResponse {
+            ok: true,
+            version: 1i64,
+            profile: raw.clone(),
+            character: raw,
+            blueprints: "[]",
+        }
+    }
+
+    fn catalog_projection(name: str) -> RawJsonBody fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        if !is_projected_file(name) {
+            fail std.NotFound {}
+        }
+        RawJsonBody { json: "[]" }
     }
 
     fn metrics() -> GatewayMetrics fails { StorageUnavailable } {
@@ -730,6 +758,18 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
         }
     }
 
+    fn character_bundle(params: CharacterIdQuery) -> CharacterBundleResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        validate_catalog_key("character", params.id)?
+        fail StorageUnavailable { detail: "character_bundle requires sqlite3 FFI layer" }
+    }
+
+    fn catalog_projection(name: str) -> RawJsonBody fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        if !is_projected_file(name) {
+            fail std.NotFound {}
+        }
+        fail StorageUnavailable { detail: "catalog_projection requires sqlite3 FFI layer" }
+    }
+
     fn metrics() -> GatewayMetrics fails { StorageUnavailable } {
         GatewayMetrics {
             rss_bytes: 0u64,
@@ -1008,6 +1048,40 @@ pub layer CatalogApi.SqliteFfi(move seed_path: str): CatalogApi needs { std.sys.
             ok: true,
             version: res.version,
             blueprints: join_raw_json_array(res.blueprints_json),
+        }
+    }
+
+    fn character_bundle(params: CharacterIdQuery) -> CharacterBundleResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        validate_catalog_key("character", params.id)?
+        let bundle_opt = try {
+            huiyu_sqlite_ffi.SqliteCatalog.character_bundle(params.id)?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        match bundle_opt {
+            .Some(b) => CharacterBundleResponse {
+                ok: true,
+                version: b.version,
+                profile: b.profile_json,
+                character: b.character_json,
+                blueprints: join_raw_json_array(b.blueprints_json),
+            }
+            .None => fail std.NotFound {}
+        }
+    }
+
+    fn catalog_projection(name: str) -> RawJsonBody fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        if !is_projected_file(name) {
+            fail std.NotFound {}
+        }
+        let proj_opt = try {
+            huiyu_sqlite_ffi.SqliteCatalog.projection_json(name)?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        match proj_opt {
+            .Some(json) => RawJsonBody { json }
+            .None => fail std.NotFound {}
         }
     }
 

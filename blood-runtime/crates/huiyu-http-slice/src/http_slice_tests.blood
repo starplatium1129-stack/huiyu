@@ -93,6 +93,7 @@ test "CatalogApi.SqliteFfi serves a live Windows WAL (-shm) DB through the exact
              CREATE VIRTUAL TABLE catalog_search USING fts5(search_text, content='content_records', content_rowid='rowid', tokenize='trigram case_sensitive 1', detail=none, columnsize=0);
              INSERT INTO content_records VALUES ('character', 'nene', 7, 1, '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z', '{\"id\":\"nene\",\"profile\":{\"id\":\"p-nene\",\"name\":\"绫地宁宁\",\"source\":\"魔女的夜宴\",\"relationshipGraph\":{\"work\":\"魔女的夜宴\",\"people\":[{\"id\":\"nene\",\"name\":\"绫地宁宁\"},{\"id\":\"meguru\",\"name\":\"因幡巡\"}],\"relations\":[]}},\"popular\":{\"franchise\":\"yuzusoft\"}}', '绫地宁宁', 'nene', 'yuzusoft', 'All', '绫地宁宁 魔女的夜宴', 0);
              INSERT INTO content_records VALUES ('character', 'meguru', 2, 2, '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z', '{\"id\":\"meguru\",\"profile\":{\"id\":\"meguru\",\"name\":\"因幡巡\",\"source\":\"魔女的夜宴\"},\"popular\":{\"franchise\":\"yuzusoft\"}}', '因幡巡', 'meguru', 'yuzusoft', 'All', '因幡巡 魔女的夜宴', 0);
+             INSERT INTO content_records VALUES ('outfit', 'nene-uniform', 1, 1, '2026-01-01T00:00:00Z', '2026-01-02T00:00:00Z', '{\"id\":\"nene-uniform\",\"characterId\":\"nene\",\"outfit\":{\"id\":\"uniform\",\"label\":\"校服\"}}', '校服', 'nene', 'outfit', 'All', '校服', 0);
              INSERT INTO content_records VALUES ('scene', 's1', 1, 1, '2026-01-03T00:00:00Z', '2026-01-04T00:00:00Z', '{\"id\":\"s1\"}', '教室', 'nene', 'school', 'All', '夜晚教室', 0);
              INSERT INTO content_records VALUES ('blueprint', 'bp1', 1, 1, '2026-01-05T00:00:00Z', '2026-01-06T00:00:00Z', '{\"id\":\"bp1\",\"characterId\":\"nene\"}', '夜景', 'nene', 'cg', 'All', '夜景 绫地宁宁', 0);
              INSERT INTO catalog_search(catalog_search) VALUES('rebuild');",
@@ -102,7 +103,7 @@ test "CatalogApi.SqliteFfi serves a live Windows WAL (-shm) DB through the exact
         provide { huiyu_sqlite_ffi.SqliteCatalog.Native(db_path), CatalogApi.SqliteFfi(""), CatalogApi.Http.App, http.Call.Loopback } {
             let api = CatalogApi.Http.Client { base: "http://local" }
             let h = api.health()?
-            assert h.ok && h.runtime == "blood-0.0.25-sqlite3-ffi" && h.record_count == 4u64
+            assert h.ok && h.runtime == "blood-0.0.25-sqlite3-ffi" && h.record_count == 5u64
             let s = api.stats()?
             assert s.characters == 2u64 && s.scenes == 1u64 && s.blueprints == 1u64
             let c = api.character("nene")?
@@ -162,6 +163,31 @@ test "CatalogApi.SqliteFfi serves a live Windows WAL (-shm) DB through the exact
 
             let bps = api.character_blueprints(CharacterIdQuery { id: "nene" })?
             assert bps.ok && bps.version == 220i64 && bps.blueprints.contains("\"bp1\"")
+
+            let bundle = api.character_bundle(CharacterIdQuery { id: "nene" })?
+            assert bundle.ok && bundle.version == 220i64 && bundle.profile.contains("p-nene") && bundle.character.contains("\"outfits\":[{\"id\":\"uniform\"") && bundle.blueprints.contains("\"bp1\"")
+
+            let bundle_miss = try {
+                let _ = api.character_bundle(CharacterIdQuery { id: "missing" })?
+                200u16
+            } catch {
+                err => err.status() ?? 0u16
+            }
+            assert bundle_miss == 404u16
+
+            let proj_dir = api.catalog_projection("character-chat-directory.json")?
+            assert proj_dir.json.starts_with("[") && proj_dir.json.contains("\"p-nene\"") && proj_dir.json.contains("\"meguru\"")
+
+            let proj_arch = api.catalog_projection("character-archive.json")?
+            assert proj_arch.json.starts_with("[") && proj_arch.json.contains("\"p-nene\"") && !proj_arch.json.contains("relationshipGraph")
+
+            let proj_404 = try {
+                let _ = api.catalog_projection("evil.json")?
+                200u16
+            } catch {
+                err => err.status() ?? 0u16
+            }
+            assert proj_404 == 404u16
 
             let m = api.metrics()?
             assert m.rss_bytes > 0u64 && m.db_opens == 1u64 && m.db_reopens == 0u64 && m.stmt_cache_hits > 0u64

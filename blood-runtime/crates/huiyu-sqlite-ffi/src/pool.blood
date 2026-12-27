@@ -41,6 +41,13 @@ priv linear struct StmtCache {
     pub browse_page_newest: Option<SqliteStmt>
     pub browse_page_updated: Option<SqliteStmt>
     pub browse_page_title: Option<SqliteStmt>
+    pub char_payload: Option<SqliteStmt>
+    pub outfits_by_char: Option<SqliteStmt>
+    pub doc_payload: Option<SqliteStmt>
+    pub proj_chat_dir: Option<SqliteStmt>
+    pub proj_char_archive: Option<SqliteStmt>
+    pub proj_popular_dir: Option<SqliteStmt>
+    pub proj_scene_blueprints: Option<SqliteStmt>
 }
 
 priv fn StmtCache.empty() -> StmtCache {
@@ -60,6 +67,13 @@ priv fn StmtCache.empty() -> StmtCache {
         browse_page_newest: .None,
         browse_page_updated: .None,
         browse_page_title: .None,
+        char_payload: .None,
+        outfits_by_char: .None,
+        doc_payload: .None,
+        proj_chat_dir: .None,
+        proj_char_archive: .None,
+        proj_popular_dir: .None,
+        proj_scene_blueprints: .None,
     }
 }
 
@@ -87,6 +101,13 @@ priv fn StmtCache.finalize_all(move cache: StmtCache) needs { Sqlite3Native } {
         browse_page_newest,
         browse_page_updated,
         browse_page_title,
+        char_payload,
+        outfits_by_char,
+        doc_payload,
+        proj_chat_dir,
+        proj_char_archive,
+        proj_popular_dir,
+        proj_scene_blueprints,
     } = cache
     finalize_opt(move kind_counts)
     finalize_opt(move record_by_pk)
@@ -103,6 +124,13 @@ priv fn StmtCache.finalize_all(move cache: StmtCache) needs { Sqlite3Native } {
     finalize_opt(move browse_page_newest)
     finalize_opt(move browse_page_updated)
     finalize_opt(move browse_page_title)
+    finalize_opt(move char_payload)
+    finalize_opt(move outfits_by_char)
+    finalize_opt(move doc_payload)
+    finalize_opt(move proj_chat_dir)
+    finalize_opt(move proj_char_archive)
+    finalize_opt(move proj_popular_dir)
+    finalize_opt(move proj_scene_blueprints)
 }
 
 priv linear struct PooledSqlite {
@@ -435,6 +463,83 @@ priv fn PooledSqlite.run_query_catalog(mut p: PooledSqlite, filter: CatalogFilte
     res
 }
 
+priv fn PooledSqlite.run_character_bundle(mut p: PooledSqlite, id: str) -> Option<CharacterBundleResult> needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    conn.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try conn.exec("ROLLBACK")
+        }
+    }
+    let ver_stmt = take_or_prepare(mut conn, mut p.stmts.version, SQL_VERSION, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.version, move ver_stmt)
+    let version = exec_version_stmt(mut ver_stmt)?
+
+    let char_stmt = take_or_prepare(mut conn, mut p.stmts.char_payload, SQL_CHAR_PAYLOAD, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.char_payload, move char_stmt)
+    let outfit_stmt = take_or_prepare(mut conn, mut p.stmts.outfits_by_char, SQL_OUTFITS_BY_CHAR, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.outfits_by_char, move outfit_stmt)
+    let bp_stmt = take_or_prepare(mut conn, mut p.stmts.blueprints, SQL_BLUEPRINTS_BY_CHAR, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.blueprints, move bp_stmt)
+
+    let res = exec_character_bundle_stmts(version, mut char_stmt, mut outfit_stmt, mut bp_stmt, id)?
+    conn.exec("COMMIT")?
+    committed = true
+    res
+}
+
+priv fn PooledSqlite.run_projection_json(mut p: PooledSqlite, name: str) -> Option<str> needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    conn.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try conn.exec("ROLLBACK")
+        }
+    }
+    let res: Option<str> = if name == "character-chat-directory.json" {
+        let s = take_or_prepare(mut conn, mut p.stmts.proj_chat_dir, SQL_PROJ_CHAT_DIR, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+        defer put_stmt(mut p.stmts.proj_chat_dir, move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 65536u64)?)
+    } else if name == "character-archive.json" {
+        let s = take_or_prepare(mut conn, mut p.stmts.proj_char_archive, SQL_PROJ_CHAR_ARCHIVE, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+        defer put_stmt(mut p.stmts.proj_char_archive, move s)
+        .Some(exec_char_archive_stmt(mut s)?)
+    } else if name == "popular-directory.json" {
+        let s = take_or_prepare(mut conn, mut p.stmts.proj_popular_dir, SQL_PROJ_POPULAR_DIR, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+        defer put_stmt(mut p.stmts.proj_popular_dir, move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 131072u64)?)
+    } else if name == "scene-blueprints.json" {
+        let s = take_or_prepare(mut conn, mut p.stmts.proj_scene_blueprints, SQL_PROJ_SCENE_BLUEPRINTS, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+        defer put_stmt(mut p.stmts.proj_scene_blueprints, move s)
+        .Some(exec_join_json_array_stmt(mut s, "{\"version\":2,\"blueprints\":[", "]}", 262144u64)?)
+    } else if name == "curation.json" || name == "tags.json" || name == "loras.json" || name == "prompt-pinned-scenes.json" || name == "retired-scenes.json" {
+        let doc_id = name[0u64..(name.len() - 5u64)].clone()
+        let s = take_or_prepare(mut conn, mut p.stmts.doc_payload, SQL_DOCUMENT_PAYLOAD, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+        defer put_stmt(mut p.stmts.doc_payload, move s)
+        exec_document_payload_stmt(mut s, doc_id)?
+    } else {
+        p.stmt_cache_misses += 1u64
+        conn.exec("COMMIT")?
+        committed = true
+        return query_projection_json(mut conn, name)?
+    }
+    conn.exec("COMMIT")?
+    committed = true
+    res
+}
+
 /// Persistent pooled `SqliteCatalog.Native` layer: keeps a warm RO SQLite connection + 16 MiB
 /// page cache + 15 cached prepared statements across requests, automatically detecting file
 /// deletion/replacement while avoiding per-request `CreateFileW`/`open_ro`/schema reload.
@@ -487,6 +592,18 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     fn character_blueprints(id: str) -> BlueprintsResult fails { SqliteError } {
         std.sync.Shared.with_mutex(shared) { mut state =>
             state.run_character_blueprints(id)?
+        }
+    }
+
+    fn character_bundle(id: str) -> Option<CharacterBundleResult> fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_character_bundle(id)?
+        }
+    }
+
+    fn projection_json(name: str) -> Option<str> fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_projection_json(name)?
         }
     }
 

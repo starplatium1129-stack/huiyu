@@ -14,6 +14,32 @@ const SQL_RELATIONS_SCAN: str =
     "SELECT id, json_extract(payload, '$.profile.relationshipGraph'), COALESCE(json_extract(payload, '$.profile.source'), ''), COALESCE(json_extract(payload, '$.popular.franchise'), '') FROM content_records WHERE kind = 'character' AND deleted = 0 AND json_type(payload, '$.profile.relationshipGraph') = 'object' ORDER BY sort_order, id"
 const SQL_BLUEPRINTS_BY_CHAR: str =
     "SELECT payload FROM content_records WHERE kind = 'blueprint' AND character_id = ?1 AND deleted = 0 ORDER BY sort_order, id"
+const SQL_CHAR_PAYLOAD: str =
+    "SELECT payload FROM content_records WHERE kind = 'character' AND id = ?1 AND deleted = 0"
+const SQL_OUTFITS_BY_CHAR: str =
+    "SELECT payload FROM content_records WHERE kind = 'outfit' AND character_id = ?1 AND deleted = 0 ORDER BY sort_order, id"
+const SQL_DOCUMENT_PAYLOAD: str =
+    "SELECT payload FROM content_records WHERE kind = 'document' AND id = ?1 AND deleted = 0"
+const SQL_PROJ_CHAT_DIR: str =
+    "SELECT json_object('id', payload->>'$.profile.id', 'portrait', json_object('image', payload->>'$.profile.portrait.image'), 'source', payload->>'$.profile.source', 'alias', payload->'$.profile.alias', 'franchise', payload->>'$.popular.franchise', 'aliases', payload->'$.popular.aliases', 'originalName', payload->>'$.popular.originalName') FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile.id')='text' ORDER BY sort_order,id"
+const SQL_PROJ_CHAR_ARCHIVE: str =
+    "SELECT payload FROM content_records WHERE kind='character' AND deleted=0 ORDER BY sort_order,id"
+const SQL_PROJ_CHAR_CHAT: str =
+    "SELECT json_object('id', payload->>'$.profile.id', 'name', payload->>'$.profile.name', 'bg_story', payload->>'$.profile.bg_story', 'personality', payload->'$.profile.personality', 'likes', payload->'$.profile.likes', 'speech', payload->'$.profile.speech', 'identity', payload->'$.profile.identity', 'portrait', payload->'$.profile.portrait', 'source', payload->>'$.profile.source', 'alias', payload->'$.profile.alias', 'franchise', payload->>'$.popular.franchise', 'aliases', payload->'$.popular.aliases', 'originalName', payload->>'$.popular.originalName') FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile.id')='text' ORDER BY sort_order,id"
+const SQL_PROJ_CHAR_DRAWING: str =
+    "SELECT CASE WHEN payload->>'$.profile.type' = 'popular' THEN json_object('id', payload->>'$.profile.id', 'accent_color', payload->>'$.profile.accent_color') ELSE payload->'$.profile' END FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile.id')='text' ORDER BY sort_order,id"
+const SQL_PROJ_POPULAR_DIR: str =
+    "SELECT json_object('id', payload->>'$.popular.id', 'displayName', payload->>'$.popular.displayName', 'originalName', payload->>'$.popular.originalName', 'franchise', payload->>'$.popular.franchise', 'aliases', payload->'$.popular.aliases', 'characterTokens', payload->'$.popular.characterTokens', 'portraitPending', json(CASE WHEN payload->>'$.profile.portrait.image'='../assets/characters/portrait-pending.svg' THEN 'true' ELSE 'false' END)) FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.popular')='object' ORDER BY sort_order,id"
+const SQL_PROJ_CHARACTERS: str =
+    "SELECT payload->'$.profile' FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile') IS NOT NULL ORDER BY sort_order,id"
+const SQL_PROJ_SCENE_BLUEPRINTS: str =
+    "SELECT payload FROM content_records WHERE kind='blueprint' AND deleted=0 ORDER BY sort_order,id"
+const SQL_PROJ_SCENE_TITLES: str =
+    "SELECT json_object('id', id, 'title', title) FROM content_records WHERE kind='scene' AND deleted=0 ORDER BY sort_order,id"
+const SQL_PROJ_SCENES_ALL: str =
+    "SELECT json_set(payload, '$.sortOrder', sort_order, '$.createdAt', created_at, '$.updatedAt', updated_at) FROM content_records WHERE kind='scene' AND deleted=0 ORDER BY sort_order,id"
+const SQL_PROJ_SCENES_BY_CHAR: str =
+    "SELECT json_set(payload, '$.sortOrder', sort_order, '$.createdAt', created_at, '$.updatedAt', updated_at) FROM content_records WHERE kind='scene' AND deleted=0 AND character_id=?1 ORDER BY sort_order,id"
 
 pub fn exec_kind_counts_stmt(mut stmt: SqliteStmt) -> Vec<KindCount> needs { Sqlite3Native } fails { SqliteError } {
     defer stmt.reset()
@@ -619,6 +645,467 @@ pub fn query_character_relations(mut db: SqliteDb, id: str) -> Option<RelationsR
     let scan_stmt = db.prepare(SQL_RELATIONS_SCAN)?
     defer SqliteStmt.finalize(move scan_stmt)
     let res = exec_character_relations_stmts(version, mut self_stmt, mut scan_stmt, id)?
+    db.exec("COMMIT")?
+    committed = true
+    res
+}
+
+// ---------------------------------------------------------------------------
+// Character bundle (`GET /api/catalog/character?id=...`) — zero-DOM Pull extraction
+// matching `runtime-rs/crates/huiyu-catalog/src/catalog/views.rs::character_bundle`.
+// ---------------------------------------------------------------------------
+
+priv fn raw_slice_to_str(slice: [u8]) -> str {
+    try {
+        std.text.from_utf8_slice(slice)?
+    } catch {
+        std.Malformed { .. } => "null"
+    }
+}
+
+priv fn extract_character_parts(payload: str) -> (str, str) {
+    let bs = std.bytes.of_str(payload)
+    let p = std.json.Pull.new(bs.view_of())
+    let profile = "null"
+    let popular = "null"
+    let ok = try {
+        p.enter_object()?
+        while p.next_field_key()? is .Some(key) {
+            if std.json.key_eq(key, "profile") {
+                profile = raw_slice_to_str(p.read_raw()?)
+            } else if std.json.key_eq(key, "popular") {
+                popular = raw_slice_to_str(p.read_raw()?)
+            } else {
+                p.skip_value()?
+            }
+        }
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    if ok { (profile, popular) } else { ("null", "null") }
+}
+
+priv fn extract_matching_outfit(payload: str, target_id: str) -> Option<str> {
+    let bs = std.bytes.of_str(payload)
+    let p = std.json.Pull.new(bs.view_of())
+    let matched = false
+    let outfit = "null"
+    let ok = try {
+        p.enter_object()?
+        while p.next_field_key()? is .Some(key) {
+            if std.json.key_eq(key, "characterId") {
+                if p.peek_kind()? == .Str {
+                    if p.read_str()? == target_id {
+                        matched = true
+                    }
+                } else {
+                    p.skip_value()?
+                }
+            } else if std.json.key_eq(key, "outfit") {
+                outfit = raw_slice_to_str(p.read_raw()?)
+            } else {
+                p.skip_value()?
+            }
+        }
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    if ok && matched { .Some(outfit) } else { .None }
+}
+
+priv fn push_outfits_field(mut out: std.bytes.Bytes, outfits: Vec<str>) {
+    out.push_str("\"outfits\":[")
+    for i in 0u64..outfits.len() {
+        if i > 0u64 {
+            out.push_byte(',')
+        }
+        out.push_str(outfits[i])
+    }
+    out.push_byte(']')
+}
+
+priv fn inject_outfits_into_popular(move popular_raw: str, outfits: Vec<str>) -> str {
+    let trimmed = popular_raw.trim()
+    if !trimmed.starts_with("{") || !trimmed.ends_with("}") {
+        return popular_raw
+    }
+    let extra: u64 = 16u64
+    for o in outfits {
+        extra += o.len() + 1u64
+    }
+    // Fast zero-parse splice when `popular` has no pre-existing `"outfits"` key.
+    if !trimmed.contains("\"outfits\"") {
+        let inner = trimmed[0u64..(trimmed.len() - 1u64)].trim()
+        let out = std.bytes.Bytes.with_capacity(trimmed.len() + extra)
+        out.push_str(inner)
+        if inner.len() > 1u64 {
+            out.push_byte(',')
+        }
+        push_outfits_field(mut out, outfits)
+        out.push_byte('}')
+        return out.to_str() ?? popular_raw
+    }
+    // Streaming fallback if `"outfits"` already appears anywhere inside `popular`:
+    // copy all top-level keys except `"outfits"` verbatim and append the fresh array.
+    let bs = std.bytes.of_str(trimmed)
+    let p = std.json.Pull.new(bs.view_of())
+    let out = std.bytes.Bytes.with_capacity(trimmed.len() + extra)
+    out.push_byte('{')
+    let first = true
+    let ok = try {
+        p.enter_object()?
+        while p.next_field_key()? is .Some(key) {
+            if std.json.key_eq(key, "outfits") {
+                p.skip_value()?
+            } else {
+                if !first {
+                    out.push_byte(',')
+                }
+                first = false
+                out.push_byte('"')
+                out.push_bytes(key)
+                out.push_str("\":")
+                out.push_bytes(p.read_raw()?)
+            }
+        }
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    if !ok {
+        return popular_raw
+    }
+    if !first {
+        out.push_byte(',')
+    }
+    push_outfits_field(mut out, outfits)
+    out.push_byte('}')
+    out.to_str() ?? popular_raw
+}
+
+pub fn exec_character_bundle_stmts(
+    version: i64,
+    mut char_stmt: SqliteStmt,
+    mut outfit_stmt: SqliteStmt,
+    mut bp_stmt: SqliteStmt,
+    id: str,
+) -> Option<CharacterBundleResult> needs { Sqlite3Native } fails { SqliteError } {
+    let char_payload = ""
+    {
+        defer char_stmt.reset()
+        char_stmt.bind_text(1i32, id)?
+        if char_stmt.step()? != SQLITE_ROW {
+            return .None
+        }
+        char_payload = char_stmt.col_text(0i32)?
+    }
+    let (profile_json, popular_raw) = extract_character_parts(char_payload)
+    let outfits = Vec.new<str>()
+    {
+        defer outfit_stmt.reset()
+        outfit_stmt.bind_text(1i32, id)?
+        while outfit_stmt.step()? == SQLITE_ROW {
+            let row_payload = outfit_stmt.col_text(0i32)?
+            if extract_matching_outfit(row_payload, id) is .Some(o) {
+                outfits.push(o)
+            }
+        }
+    }
+    let character_json = inject_outfits_into_popular(move popular_raw, outfits)
+    let blueprints_json = exec_blueprints_stmt(mut bp_stmt, id)?
+    .Some(CharacterBundleResult {
+        version,
+        profile_json,
+        character_json,
+        blueprints_json,
+    })
+}
+
+pub fn query_character_bundle(mut db: SqliteDb, id: str) -> Option<CharacterBundleResult> needs { Sqlite3Native } fails { SqliteError } {
+    db.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try db.exec("ROLLBACK")
+        }
+    }
+    let version = query_catalog_version(mut db)?
+    let char_stmt = db.prepare(SQL_CHAR_PAYLOAD)?
+    defer SqliteStmt.finalize(move char_stmt)
+    let outfit_stmt = db.prepare(SQL_OUTFITS_BY_CHAR)?
+    defer SqliteStmt.finalize(move outfit_stmt)
+    let bp_stmt = db.prepare(SQL_BLUEPRINTS_BY_CHAR)?
+    defer SqliteStmt.finalize(move bp_stmt)
+    let res = exec_character_bundle_stmts(version, mut char_stmt, mut outfit_stmt, mut bp_stmt, id)?
+    db.exec("COMMIT")?
+    committed = true
+    res
+}
+
+// ---------------------------------------------------------------------------
+// Streaming JSON projections matching `views.rs::projection_bytes`
+// ---------------------------------------------------------------------------
+
+pub fn exec_join_json_array_stmt(
+    mut stmt: SqliteStmt,
+    prefix: str,
+    suffix: str,
+    initial_cap: u64,
+) -> str needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    let out = std.bytes.Bytes.with_capacity(initial_cap)
+    out.push_str(prefix)
+    let scratch = Vec.filled<u8>(4096u64, 0u8)
+    let first = true
+    while stmt.step()? == SQLITE_ROW {
+        if !first {
+            out.push_byte(',')
+        }
+        first = false
+        stmt.col_append_bytes(0i32, mut out, mut scratch)
+    }
+    out.push_str(suffix)
+    try {
+        out.to_str()?
+    } catch {
+        std.Malformed { .. } => fail SqliteError { code: -2i32, message: "invalid UTF-8 in projection output" }
+    }
+}
+
+pub fn exec_join_json_array_bind1_stmt(
+    mut stmt: SqliteStmt,
+    arg1: str,
+    prefix: str,
+    suffix: str,
+    initial_cap: u64,
+) -> str needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, arg1)?
+    let out = std.bytes.Bytes.with_capacity(initial_cap)
+    out.push_str(prefix)
+    let scratch = Vec.filled<u8>(4096u64, 0u8)
+    let first = true
+    while stmt.step()? == SQLITE_ROW {
+        if !first {
+            out.push_byte(',')
+        }
+        first = false
+        stmt.col_append_bytes(0i32, mut out, mut scratch)
+    }
+    out.push_str(suffix)
+    try {
+        out.to_str()?
+    } catch {
+        std.Malformed { .. } => fail SqliteError { code: -2i32, message: "invalid UTF-8 in projection output" }
+    }
+}
+
+pub fn exec_document_payload_stmt(mut stmt: SqliteStmt, doc_id: str) -> Option<str> needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, doc_id)?
+    if stmt.step()? != SQLITE_ROW {
+        return .None
+    }
+    .Some(stmt.col_text(0i32)?)
+}
+
+priv fn bytes_contains_ascii(hay: [u8], needle: [u8]) -> bool {
+    let hlen = hay.len()
+    let nlen = needle.len()
+    if nlen == 0u64 {
+        return true
+    }
+    if nlen > hlen {
+        return false
+    }
+    let first = needle[0u64]
+    let limit = hlen - nlen + 1u64
+    let i: u64 = 0u64
+    while i < limit {
+        if hay[i] == first {
+            let j: u64 = 1u64
+            while j < nlen && hay[i + j] == needle[j] {
+                j += 1u64
+            }
+            if j == nlen {
+                return true
+            }
+        }
+        i += 1u64
+    }
+    false
+}
+
+priv fn append_profile_stripped(raw_payload: [u8], mut out: std.bytes.Bytes, mut first_item: bool) {
+    let p = std.json.Pull.new(raw_payload)
+    let profile_slice: Option<[u8]> = try {
+        p.enter_object()?
+        let found: Option<[u8]> = .None
+        while p.next_field_key()? is .Some(key) {
+            if std.json.key_eq(key, "profile") {
+                found = .Some(p.read_raw()?)
+                break
+            } else {
+                p.skip_value()?
+            }
+        }
+        found
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+    let .Some(prof) = profile_slice else { return }
+    let start: u64 = 0u64
+    let end: u64 = prof.len()
+    while start < end && (prof[start] == ' ' || prof[start] == '\t' || prof[start] == '\r' || prof[start] == '\n') {
+        start += 1u64
+    }
+    while end > start && (prof[end - 1u64] == ' ' || prof[end - 1u64] == '\t' || prof[end - 1u64] == '\r' || prof[end - 1u64] == '\n') {
+        end -= 1u64
+    }
+    if start >= end || prof[start] != '{' || prof[end - 1u64] != '}' {
+        return
+    }
+    let trimmed = prof[start..end]
+    let rel_needle = std.bytes.of_str("relationshipGraph")
+    let esc_needle = std.bytes.of_str("\\u")
+    if !bytes_contains_ascii(trimmed, rel_needle.view_of()) && !bytes_contains_ascii(trimmed, esc_needle.view_of()) {
+        if !first_item {
+            out.push_byte(',')
+        }
+        first_item = false
+        out.push_bytes(trimmed)
+        return
+    }
+    let sp = std.json.Pull.new(trimmed)
+    let item_buf = std.bytes.Bytes.with_capacity(trimmed.len())
+    item_buf.push_byte('{')
+    let first_field = true
+    let ok = try {
+        sp.enter_object()?
+        while sp.next_field_key()? is .Some(k) {
+            if std.json.key_eq(k, "relationshipGraph") {
+                sp.skip_value()?
+            } else {
+                if !first_field {
+                    item_buf.push_byte(',')
+                }
+                first_field = false
+                item_buf.push_byte('"')
+                item_buf.push_bytes(k)
+                item_buf.push_str("\":")
+                item_buf.push_bytes(sp.read_raw()?)
+            }
+        }
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    if ok {
+        item_buf.push_byte('}')
+        if !first_item {
+            out.push_byte(',')
+        }
+        first_item = false
+        out.push_bytes(item_buf.view_of())
+    }
+}
+
+pub fn exec_char_archive_stmt(mut stmt: SqliteStmt) -> str needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    let out = std.bytes.Bytes.with_capacity(1100000u64)
+    out.push_byte('[')
+    let scratch = Vec.filled<u8>(65536u64, 0u8)
+    let first_item = true
+    while stmt.step()? == SQLITE_ROW {
+        let raw_len = Sqlite3Native.col_bytes(stmt.raw, 0i32)
+        if raw_len <= 0i32 {
+            continue
+        }
+        let n = raw_len.to_u64()
+        if scratch.len() < n {
+            scratch = Vec.filled<u8>(n, 0u8)
+        }
+        let copied = Sqlite3Native.col_copy_text(stmt.raw, 0i32, mut scratch.items.slice_mut(0u64, n), raw_len)
+        if copied > 0i32 {
+            let cn = copied.to_u64()
+            let take = if cn <= n { cn } else { n }
+            append_profile_stripped(scratch.view_of()[0u64..take], mut out, mut first_item)
+        }
+    }
+    out.push_byte(']')
+    try {
+        out.to_str()?
+    } catch {
+        std.Malformed { .. } => fail SqliteError { code: -2i32, message: "invalid UTF-8 in character-archive projection" }
+    }
+}
+
+pub fn query_projection_json(mut db: SqliteDb, name: str) -> Option<str> needs { Sqlite3Native } fails { SqliteError } {
+    db.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try db.exec("ROLLBACK")
+        }
+    }
+    let res: Option<str> = if name == "character-chat-directory.json" {
+        let s = db.prepare(SQL_PROJ_CHAT_DIR)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 65536u64)?)
+    } else if name == "character-archive.json" {
+        let s = db.prepare(SQL_PROJ_CHAR_ARCHIVE)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_char_archive_stmt(mut s)?)
+    } else if name == "character-chat.json" {
+        let s = db.prepare(SQL_PROJ_CHAR_CHAT)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 524288u64)?)
+    } else if name == "character-drawing.json" {
+        let s = db.prepare(SQL_PROJ_CHAR_DRAWING)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 262144u64)?)
+    } else if name == "popular-directory.json" {
+        let s = db.prepare(SQL_PROJ_POPULAR_DIR)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 131072u64)?)
+    } else if name == "characters.json" {
+        let s = db.prepare(SQL_PROJ_CHARACTERS)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 524288u64)?)
+    } else if name == "scene-blueprints.json" {
+        let s = db.prepare(SQL_PROJ_SCENE_BLUEPRINTS)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "{\"version\":2,\"blueprints\":[", "]}", 262144u64)?)
+    } else if name == "scene-titles.json" {
+        let s = db.prepare(SQL_PROJ_SCENE_TITLES)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 32768u64)?)
+    } else if name == "scenes.json" {
+        let s = db.prepare(SQL_PROJ_SCENES_ALL)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 262144u64)?)
+    } else if name == "scenes-nene.json" {
+        let s = db.prepare(SQL_PROJ_SCENES_BY_CHAR)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_bind1_stmt(mut s, "nene", "[", "]", 131072u64)?)
+    } else if name == "scenes-natsume.json" {
+        let s = db.prepare(SQL_PROJ_SCENES_BY_CHAR)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_bind1_stmt(mut s, "natsume", "[", "]", 131072u64)?)
+    } else if name == "scenes-shared.json" {
+        let s = db.prepare(SQL_PROJ_SCENES_BY_CHAR)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_bind1_stmt(mut s, "triad", "[", "]", 131072u64)?)
+    } else if name == "curation.json" || name == "tags.json" || name == "loras.json" || name == "prompt-pinned-scenes.json" || name == "retired-scenes.json" {
+        let doc_id = name[0u64..(name.len() - 5u64)].clone()
+        let s = db.prepare(SQL_DOCUMENT_PAYLOAD)?
+        defer SqliteStmt.finalize(move s)
+        exec_document_payload_stmt(mut s, doc_id)?
+    } else {
+        .None
+    }
     db.exec("COMMIT")?
     committed = true
     res

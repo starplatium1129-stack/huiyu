@@ -92,6 +92,25 @@ pub struct BlueprintsResponse {
     pub blueprints: str
 }
 
+@derive(std.Json, Eq, Show)
+pub struct CharacterBundleResponse {
+    pub ok: bool
+    pub version: i64
+    @std.Json(raw: true)
+    pub profile: str
+    @std.Json(raw: true)
+    pub character: str
+    @std.Json(raw: true)
+    pub blueprints: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(transparent: true)
+pub struct RawJsonBody {
+    @std.Json(raw: true)
+    pub json: str
+}
+
 @derive(std.Json, Copy, Eq, Show)
 @std.Json(rename_all: "camelCase")
 pub struct GatewayMetrics {
@@ -121,6 +140,28 @@ pub fn is_valid_sort(sort: str) -> bool {
         || sort == "newest"
         || sort == "updated"
         || sort == "id"
+}
+
+pub fn is_projected_file(name: str) -> bool {
+    name == "popular-directory.json"
+        || name == "character-archive.json"
+        || name == "character-chat.json"
+        || name == "character-chat-directory.json"
+        || name == "character-drawing.json"
+        || name == "scene-titles.json"
+        || name == "characters.json"
+        || name == "popular-characters.json"
+        || name == "scene-blueprints.json"
+        || name == "curation.json"
+        || name == "tags.json"
+        || name == "tags-dictionary.json"
+        || name == "loras.json"
+        || name == "scenes.json"
+        || name == "scenes-nene.json"
+        || name == "scenes-natsume.json"
+        || name == "scenes-shared.json"
+        || name == "scenes-core.json"
+        || name == "scenes-index.json"
 }
 
 priv fn has_control_char(s: str) -> bool {
