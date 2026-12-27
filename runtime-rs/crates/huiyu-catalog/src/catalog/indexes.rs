@@ -31,6 +31,33 @@ pub(super) fn ready(connection: &Connection) -> Result<bool> {
     Ok(fts_ready(connection)? && btree_ready(connection)?)
 }
 
+pub(super) fn stat1_stale(connection: &Connection) -> Result<bool> {
+    let has_stat1: bool = connection
+        .prepare_cached(
+            "SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='sqlite_stat1')",
+        )?
+        .query_row([], |row| row.get(0))?;
+    if !has_stat1 {
+        return Ok(false);
+    }
+    Ok(connection
+        .prepare_cached(
+            "SELECT EXISTS(
+                 SELECT 1 FROM sqlite_schema s
+                 WHERE s.type='index' AND s.tbl_name='content_records' AND s.sql IS NOT NULL
+                   AND NOT EXISTS(SELECT 1 FROM sqlite_stat1 st WHERE st.tbl='content_records' AND st.idx=s.name)
+             )",
+        )?
+        .query_row([], |row| row.get(0))?)
+}
+
+pub(super) fn refresh_stat1_if_stale(connection: &Connection) -> Result<()> {
+    if stat1_stale(connection)? {
+        connection.execute_batch("ANALYZE content_records;")?;
+    }
+    Ok(())
+}
+
 fn refresh_stat1_if_present(connection: &Connection) -> Result<()> {
     let has_stat1: bool = connection
         .prepare_cached("SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='sqlite_stat1')")?

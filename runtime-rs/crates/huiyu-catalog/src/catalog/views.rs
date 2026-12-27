@@ -108,6 +108,38 @@ impl<'a> MaybeStr<'a> {
     }
 }
 
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RawRelations {
+    pub ok: bool,
+    pub version: i64,
+    pub character_id: String,
+    pub owner_id: Option<String>,
+    pub has_graph: bool,
+    pub graph: Option<Box<serde_json::value::RawValue>>,
+}
+
+#[derive(Serialize)]
+pub struct RawBlueprints {
+    pub ok: bool,
+    pub version: i64,
+    pub blueprints: Vec<Box<serde_json::value::RawValue>>,
+}
+
+fn append_json_string_array_lower(names: &mut Vec<String>, raw_json: &str) {
+    if !raw_json.trim_start().starts_with('[') {
+        return;
+    }
+    if let Ok(items) = serde_json::from_str::<Vec<MaybeStr<'_>>>(raw_json) {
+        for item in items.iter().filter_map(MaybeStr::as_str) {
+            let norm = item.trim().to_lowercase();
+            if !norm.is_empty() && !names.contains(&norm) {
+                names.push(norm);
+            }
+        }
+    }
+}
+
 #[derive(Deserialize)]
 struct LightRelationshipGraph<'a> {
     #[serde(borrow)]
@@ -228,6 +260,36 @@ impl Catalog {
         value["blueprints"] = Value::Array(blueprints);
         Ok(value)
     }
+
+    /// Zero-DOM blueprints lookup for HTTP responses: streams validated SQLite
+    /// `payload` strings directly via `RawValue`.
+    pub fn character_blueprints_raw(&self, id: &str) -> Result<RawBlueprints> {
+        validation::key("character", id)?;
+        let transaction = self.connection.unchecked_transaction()?;
+        let version = self.version()?;
+        let mut statement = self.connection.prepare_cached(
+            "SELECT payload FROM content_records WHERE kind='blueprint' AND character_id=?1 AND deleted=0 ORDER BY sort_order,id",
+        )?;
+        let blueprints = statement
+            .query_map([id], |row| {
+                let raw: String = row.get(0)?;
+                serde_json::value::RawValue::from_string(raw).map_err(|e| {
+                    rusqlite::Error::FromSqlConversionFailure(
+                        0,
+                        rusqlite::types::Type::Text,
+                        Box::new(e),
+                    )
+                })
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        drop(statement);
+        transaction.commit()?;
+        Ok(RawBlueprints {
+            ok: true,
+            version,
+            blueprints,
+        })
+    }
     pub fn character_profile_exists(&self, id: &str) -> Result<bool> {
         // Match the profile identity exposed by characters.json.
         Ok(self
@@ -320,65 +382,92 @@ impl Catalog {
     /// Returns only the relationshipGraph relevant to a single character
     /// (~10 KB) instead of requiring clients to download the 8+ MB characters.json.
     pub fn character_relations(&self, id: &str) -> Result<Value> {
+        let raw = self.character_relations_raw(id)?;
+        let graph = match raw.graph {
+            Some(g) => serde_json::from_str::<Value>(g.get())?,
+            None => Value::Null,
+        };
+        Ok(json!({
+            "ok": raw.ok,
+            "version": raw.version,
+            "characterId": raw.character_id,
+            "ownerId": raw.owner_id,
+            "hasGraph": raw.has_graph,
+            "graph": graph,
+        }))
+    }
+
+    /// Zero-DOM character relationshipGraph lookup: extracts `$.profile.relationshipGraph`
+    /// and scalar identity fields directly in SQLite instead of parsing the entire 10-51 KB
+    /// character payload into a `serde_json::Value` tree.
+    pub fn character_relations_raw(&self, id: &str) -> Result<RawRelations> {
+        validation::key("character", id)?;
         let transaction = self.connection.unchecked_transaction()?;
         let version = self.version()?;
-        let mut character = self.get("character", id)?;
-        let mut profile = character
-            .data
-            .get_mut("profile")
-            .and_then(Value::as_object_mut);
-        if let Some(graph) = profile
-            .as_deref_mut()
-            .and_then(|map| map.remove("relationshipGraph"))
+        let self_row: Option<(
+            Option<String>,
+            String,
+            String,
+            String,
+            String,
+            String,
+            String,
+        )> = self
+            .connection
+            .prepare_cached(
+                "SELECT json_extract(payload, '$.profile.relationshipGraph'),
+                        COALESCE(json_extract(payload, '$.profile.source'), ''),
+                        COALESCE(json_extract(payload, '$.popular.franchise'), ''),
+                        COALESCE(json_extract(payload, '$.profile.name'), ''),
+                        COALESCE(json_extract(payload, '$.popular.originalName'), ''),
+                        COALESCE(json_extract(payload, '$.profile.alias'), ''),
+                        COALESCE(json_extract(payload, '$.popular.aliases'), '')
+                 FROM content_records
+                 WHERE kind='character' AND id=?1 AND deleted=0",
+            )?
+            .query_row([id], |row| {
+                Ok((
+                    row.get(0)?,
+                    row.get(1)?,
+                    row.get(2)?,
+                    row.get(3)?,
+                    row.get(4)?,
+                    row.get(5)?,
+                    row.get(6)?,
+                ))
+            })
+            .optional()?;
+        let Some((own_graph, raw_source, raw_franchise, raw_name, raw_orig, raw_alias, raw_aliases)) =
+            self_row
+        else {
+            return Err(ApiError::new(404, "CATALOG_NOT_FOUND", "记录不存在或已下架"));
+        };
+        if let Some(graph_str) = own_graph
+            && graph_str.trim_start().starts_with('{')
+            && let Ok(raw_graph) = serde_json::value::RawValue::from_string(graph_str)
         {
             transaction.commit()?;
-            return Ok(json!({
-                "ok": true,
-                "version": version,
-                "characterId": id,
-                "ownerId": id,
-                "hasGraph": true,
-                "graph": graph,
-            }));
+            return Ok(RawRelations {
+                ok: true,
+                version,
+                character_id: id.to_owned(),
+                owner_id: Some(id.to_owned()),
+                has_graph: true,
+                graph: Some(raw_graph),
+            });
         }
 
-        let source = character.data["profile"]["source"]
-            .as_str()
-            .unwrap_or("")
-            .trim()
-            .to_lowercase();
-        let franchise = character.data["popular"]["franchise"]
-            .as_str()
-            .unwrap_or("")
-            .trim()
-            .to_lowercase();
+        let source = raw_source.trim().to_lowercase();
+        let franchise = raw_franchise.trim().to_lowercase();
         let mut names = vec![id.to_lowercase()];
-        for candidate in [
-            character.data["profile"]["name"].as_str(),
-            character.data["popular"]["originalName"].as_str(),
-        ]
-        .into_iter()
-        .flatten()
-        {
+        for candidate in [raw_name.as_str(), raw_orig.as_str()] {
             let norm = candidate.trim().to_lowercase();
             if !norm.is_empty() && !names.contains(&norm) {
                 names.push(norm);
             }
         }
-        for list in [
-            character.data["profile"]["alias"].as_array(),
-            character.data["popular"]["aliases"].as_array(),
-        ]
-        .into_iter()
-        .flatten()
-        {
-            for item in list.iter().filter_map(Value::as_str) {
-                let norm = item.trim().to_lowercase();
-                if !norm.is_empty() && !names.contains(&norm) {
-                    names.push(norm);
-                }
-            }
-        }
+        append_json_string_array_lower(&mut names, &raw_alias);
+        append_json_string_array_lower(&mut names, &raw_aliases);
 
         let mut stmt = self.connection.prepare_cached(
             "SELECT id, json_extract(payload, '$.profile.relationshipGraph'),
@@ -454,25 +543,25 @@ impl Catalog {
         drop(stmt);
         transaction.commit()?;
         if let Some((owner_id, raw_graph)) = matched.or(work_fallback)
-            && let Ok(graph) = serde_json::from_str::<Value>(&raw_graph)
+            && let Ok(graph) = serde_json::value::RawValue::from_string(raw_graph)
         {
-            Ok(json!({
-                "ok": true,
-                "version": version,
-                "characterId": id,
-                "ownerId": owner_id,
-                "hasGraph": true,
-                "graph": graph,
-            }))
+            Ok(RawRelations {
+                ok: true,
+                version,
+                character_id: id.to_owned(),
+                owner_id: Some(owner_id),
+                has_graph: true,
+                graph: Some(graph),
+            })
         } else {
-            Ok(json!({
-                "ok": true,
-                "version": version,
-                "characterId": id,
-                "ownerId": Value::Null,
-                "hasGraph": false,
-                "graph": Value::Null,
-            }))
+            Ok(RawRelations {
+                ok: true,
+                version,
+                character_id: id.to_owned(),
+                owner_id: None,
+                has_graph: false,
+                graph: None,
+            })
         }
     }
     pub fn projection(&self, name: &str) -> Result<Option<Value>> {

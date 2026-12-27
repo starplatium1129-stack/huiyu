@@ -5,11 +5,63 @@ use std::sync::Arc;
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
+struct PageRowData {
+    kind: String,
+    id: String,
+    revision: i64,
+    sort_order: i64,
+    created_at: Option<String>,
+    updated_at: Option<String>,
+    title: String,
+    character_id: String,
+    category: String,
+    rating: String,
+}
+
+#[derive(Serialize)]
+#[serde(untagged)]
+enum PageEntry {
+    Row(PageRowData),
+    Additional(Value),
+}
+
+impl PageEntry {
+    fn into_value(self) -> serde_json::Result<Value> {
+        match self {
+            Self::Row(row) => serde_json::to_value(row),
+            Self::Additional(value) => Ok(value),
+        }
+    }
+
+    fn into_remote_item(self) -> Value {
+        match self {
+            Self::Row(row) => json!({
+                "id": row.id,
+                "kind": row.kind,
+                "title": row.title,
+                "characterId": row.character_id,
+                "category": row.category,
+                "rating": row.rating,
+            }),
+            Self::Additional(row) => json!({
+                "id": row["id"],
+                "kind": row["kind"],
+                "title": row["title"],
+                "characterId": row["characterId"],
+                "category": row["category"],
+                "rating": row["rating"],
+            }),
+        }
+    }
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Page {
     ok: bool,
     version: i64,
     character_version: i64,
-    items: Vec<Value>,
+    items: Vec<PageEntry>,
     total: i64,
     page: i64,
     page_size: i64,
@@ -46,12 +98,19 @@ pub struct Query {
 const PAGE_COLUMNS: &str =
     "kind,id,revision,sort_order,created_at,updated_at,title,character_id,category,rating";
 
-fn page_item(r: &rusqlite::Row<'_>) -> rusqlite::Result<Value> {
-    Ok(
-        json!({"kind":text_column(r,0)?,"id":text_column(r,1)?,"revision":r.get::<_,i64>(2)?,
-        "sortOrder":r.get::<_,i64>(3)?,"createdAt":optional_text_column(r,4)?,"updatedAt":optional_text_column(r,5)?,
-        "title":text_column(r,6)?,"characterId":text_column(r,7)?,"category":text_column(r,8)?,"rating":text_column(r,9)?}),
-    )
+fn page_item(r: &rusqlite::Row<'_>) -> rusqlite::Result<PageEntry> {
+    Ok(PageEntry::Row(PageRowData {
+        kind: r.get(0)?,
+        id: r.get(1)?,
+        revision: r.get(2)?,
+        sort_order: r.get(3)?,
+        created_at: r.get(4)?,
+        updated_at: r.get(5)?,
+        title: r.get(6)?,
+        character_id: r.get(7)?,
+        category: r.get(8)?,
+        rating: r.get(9)?,
+    }))
 }
 
 fn add_search(
@@ -177,10 +236,7 @@ impl Catalog {
         let mut items: Vec<_> = result
             .items
             .into_iter()
-            .map(|row| {
-                json!({"id":row["id"],"kind":row["kind"],"title":row["title"],
-                "characterId":row["characterId"],"category":row["category"],"rating":row["rating"]})
-            })
+            .map(PageEntry::into_remote_item)
             .collect();
         if query.kind == "outfit" && !items.is_empty() {
             // Scope labels to this page. All variants retain their own drawable catalog ID.
@@ -234,7 +290,12 @@ impl Catalog {
             expanded_terms,
         } = self.query_cached(query, None)?;
         let mut value = json!({"ok":ok,"version":version,"characterVersion":character_version,"items":null,"total":total,"page":page,"pageSize":page_size,"facets":null});
-        value["items"] = Value::Array(items);
+        value["items"] = Value::Array(
+            items
+                .into_iter()
+                .map(PageEntry::into_value)
+                .collect::<serde_json::Result<Vec<_>>>()?,
+        );
         value["facets"] = Arc::unwrap_or_clone(facets);
         if !expanded_terms.is_empty() {
             value["expandedTerms"] = expanded_terms.into();
@@ -455,24 +516,33 @@ impl Catalog {
             let indexed_count = if search.is_empty() && query.created_from.is_empty() && query.created_to.is_empty() {
                 counts.count([&query.character,&query.category,&query.rating])
             } else { None };
+            let cacheable_sql = !filter.contains("rowid IN (");
             let total: i64 = if let Some(total) = indexed_count {
                 total
             } else if narrowed {
-                self.connection.query_row(
-                    &format!("SELECT count(*) FROM content_records WHERE {filter}"),
-                    rusqlite::params_from_iter(&values),
-                    |r| r.get(0),
-                )?
+                let count_sql = format!("SELECT count(*) FROM content_records WHERE {filter}");
+                if cacheable_sql {
+                    self.connection
+                        .prepare_cached(&count_sql)?
+                        .query_row(rusqlite::params_from_iter(&values), |r| r.get(0))?
+                } else {
+                    self.connection.query_row(
+                        &count_sql,
+                        rusqlite::params_from_iter(&values),
+                        |r| r.get(0),
+                    )?
+                }
             } else {
                 unfiltered_total
             } + additional.len() as i64;
             let selected_page = page_for_total(page, size, total);
             let offset = (selected_page - 1) * size;
-            let mut items: Vec<_> = additional
+            let mut items: Vec<PageEntry> = additional
                 .iter()
                 .skip(offset as usize)
                 .take(size as usize)
                 .cloned()
+                .map(PageEntry::Additional)
                 .collect();
             let row_limit = size - items.len() as i64;
             let row_offset = (offset - additional.len() as i64).max(0);
@@ -496,22 +566,36 @@ impl Catalog {
                 branch_values.push(branch_limit.into());
                 branch_values.push(row_limit.into());
                 branch_values.push(row_offset.into());
-                let mut statement = self.connection.prepare(&format!(
+                let page_sql = format!(
                     "SELECT * FROM (SELECT {PAGE_COLUMNS} FROM content_records WHERE kind=?{rest} ORDER BY {order} LIMIT ?) \
                      UNION ALL \
                      SELECT * FROM (SELECT {PAGE_COLUMNS} FROM content_records WHERE kind=?{rest} ORDER BY {order} LIMIT ?) \
                      ORDER BY {order} LIMIT ? OFFSET ?"
-                ))?;
-                let rows = statement.query_map(rusqlite::params_from_iter(&branch_values), page_item)?;
-                items.extend(rows.collect::<rusqlite::Result<Vec<_>>>()?);
+                );
+                if cacheable_sql {
+                    let mut statement = self.connection.prepare_cached(&page_sql)?;
+                    let rows = statement.query_map(rusqlite::params_from_iter(&branch_values), page_item)?;
+                    items.extend(rows.collect::<rusqlite::Result<Vec<_>>>()?);
+                } else {
+                    let mut statement = self.connection.prepare(&page_sql)?;
+                    let rows = statement.query_map(rusqlite::params_from_iter(&branch_values), page_item)?;
+                    items.extend(rows.collect::<rusqlite::Result<Vec<_>>>()?);
+                }
             } else {
-                let mut statement = self.connection.prepare(&format!("SELECT {PAGE_COLUMNS} FROM content_records WHERE {filter} ORDER BY {order} LIMIT ? OFFSET ?"))?;
+                let page_sql = format!("SELECT {PAGE_COLUMNS} FROM content_records WHERE {filter} ORDER BY {order} LIMIT ? OFFSET ?");
                 if query.sort == "relevance" && !search.is_empty() {
                     values.extend((0..3).map(|_| search.clone().into()));
                 }
                 values.extend([row_limit.into(), row_offset.into()]);
-                let rows = statement.query_map(rusqlite::params_from_iter(&values), page_item)?;
-                items.extend(rows.collect::<rusqlite::Result<Vec<_>>>()?);
+                if cacheable_sql {
+                    let mut statement = self.connection.prepare_cached(&page_sql)?;
+                    let rows = statement.query_map(rusqlite::params_from_iter(&values), page_item)?;
+                    items.extend(rows.collect::<rusqlite::Result<Vec<_>>>()?);
+                } else {
+                    let mut statement = self.connection.prepare(&page_sql)?;
+                    let rows = statement.query_map(rusqlite::params_from_iter(&values), page_item)?;
+                    items.extend(rows.collect::<rusqlite::Result<Vec<_>>>()?);
+                }
             }
             (items, total, selected_page)
         };
@@ -559,7 +643,7 @@ impl Catalog {
         additional: &[Value],
         page: i64,
         size: i64,
-    ) -> Result<(Vec<Value>, i64, i64)> {
+    ) -> Result<(Vec<PageEntry>, i64, i64)> {
         use std::{cmp::Reverse, collections::BinaryHeap};
         let end = usize::try_from(page.saturating_mul(size)).unwrap_or(usize::MAX);
         let mut best = BinaryHeap::new();
@@ -635,7 +719,7 @@ impl Catalog {
             .skip(offset)
             .take(size as usize)
             .map(|(_, _, _, row)| match row {
-                PageRow::Additional(index) => Ok(additional[index].clone()),
+                PageRow::Additional(index) => Ok(PageEntry::Additional(additional[index].clone())),
                 PageRow::Catalog(rowid) => Ok(lookup.query_row([rowid], page_item)?),
             })
             .collect::<Result<Vec<_>>>()?;
@@ -650,7 +734,7 @@ impl Catalog {
         additional: &[Value],
         page: i64,
         size: i64,
-    ) -> Result<(Vec<Value>, i64, i64)> {
+    ) -> Result<(Vec<PageEntry>, i64, i64)> {
         use std::{cmp::Reverse, collections::BinaryHeap};
         let end = usize::try_from(page.saturating_mul(size)).unwrap_or(usize::MAX);
         let mut best = BinaryHeap::new();
@@ -723,7 +807,7 @@ impl Catalog {
             .skip(offset)
             .take(size as usize)
             .map(|(_, _, _, row)| match row {
-                PageRow::Additional(index) => Ok(additional[index].clone()),
+                PageRow::Additional(index) => Ok(PageEntry::Additional(additional[index].clone())),
                 PageRow::Catalog(rowid) => Ok(lookup.query_row([rowid], page_item)?),
             })
             .collect::<Result<Vec<_>>>()?;

@@ -35,6 +35,7 @@ pub use prompt_guard::policy as prompt_policy;
 pub use query::{Page, Query};
 pub use readers::Reader;
 pub use snapshots::Scope as ExportScope;
+pub use views::{RawBlueprints, RawRelations};
 pub use write::Change;
 
 pub const KINDS: &[&str] = &["character", "outfit", "scene", "blueprint", "document"];
@@ -108,6 +109,34 @@ fn json_column(row: &rusqlite::Row<'_>, column: usize) -> rusqlite::Result<Value
         rusqlite::Error::FromSqlConversionFailure(column, rusqlite::types::Type::Text, Box::new(e))
     })
 }
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RawRecord {
+    pub kind: String,
+    pub id: String,
+    pub revision: i64,
+    pub sort_order: i64,
+    pub created_at: Option<String>,
+    pub updated_at: Option<String>,
+    pub data: Box<serde_json::value::RawValue>,
+}
+
+fn raw_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<RawRecord> {
+    let payload: String = row.get(6)?;
+    let data = serde_json::value::RawValue::from_string(payload).map_err(|e| {
+        rusqlite::Error::FromSqlConversionFailure(6, rusqlite::types::Type::Text, Box::new(e))
+    })?;
+    Ok(RawRecord {
+        kind: row.get(0)?,
+        id: row.get(1)?,
+        revision: row.get(2)?,
+        sort_order: row.get(3)?,
+        created_at: row.get(4)?,
+        updated_at: row.get(5)?,
+        data,
+    })
+}
+
 fn row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Record> {
     let text = text_column(row, 6)?;
     Ok(Record {
@@ -301,7 +330,11 @@ impl Catalog {
         let journal: String = store
             .connection
             .query_row("PRAGMA journal_mode", [], |row| row.get(0))?;
-        if !indexed || journal != "wal" || !indexes::ready(&store.connection)? {
+        if !indexed
+            || journal != "wal"
+            || !indexes::ready(&store.connection)?
+            || indexes::stat1_stale(&store.connection)?
+        {
             // Old/restored snapshots retain the additive index upgrade contract;
             // current authorities skip all DDL on ordinary reads and cache hits.
             store.ensure_schema(&marker, false, true)?;
@@ -358,6 +391,7 @@ impl Catalog {
         } else {
             indexes::ensure_btree(&self.connection)?;
         }
+        indexes::refresh_stat1_if_stale(&self.connection)?;
         self.ensure_marker(marker)
     }
     fn validate_schema(&mut self, initialize: bool, build_fts: bool) -> Result<()> {
@@ -406,6 +440,18 @@ impl Catalog {
                 "SELECT {COLUMNS} FROM content_records WHERE kind=?1 AND id=?2 AND deleted=0"
             ))?
             .query_row(params![kind, id], row)
+            .optional()?
+            .ok_or_else(|| ApiError::new(404, "CATALOG_NOT_FOUND", "记录不存在或已下架"))
+    }
+    /// Zero-DOM record fetch for HTTP detail responses: validates the stored
+    /// JSON payload into `RawValue` without building an intermediate `Value` tree.
+    pub fn get_raw(&self, kind: &str, id: &str) -> Result<RawRecord> {
+        validation::key(kind, id)?;
+        self.connection
+            .prepare_cached(&format!(
+                "SELECT {COLUMNS} FROM content_records WHERE kind=?1 AND id=?2 AND deleted=0"
+            ))?
+            .query_row(params![kind, id], raw_row)
             .optional()?
             .ok_or_else(|| ApiError::new(404, "CATALOG_NOT_FOUND", "记录不存在或已下架"))
     }

@@ -148,6 +148,12 @@ struct Key {
     id: String,
     revision: Option<i64>,
 }
+#[derive(Serialize)]
+struct RawDetailEnvelope {
+    ok: bool,
+    record: huiyu_catalog::catalog::RawRecord,
+}
+
 async fn detail(
     State(app): State<AppState>,
     ConnectInfo(peer): ConnectInfo<std::net::SocketAddr>,
@@ -155,17 +161,23 @@ async fn detail(
     QueryParam(key): QueryParam<Key>,
 ) -> Result<Response> {
     authorize(&app, &headers, peer)?;
-    work(&app, move |c| {
-        let record = if let Some(revision) = key.revision {
-            c.historical(&key.kind, &key.id, revision)?
-        } else {
-            c.get(&key.kind, &key.id)?
-        };
-        let mut value = json!({"ok":true,"record":null});
-        value["record"] = record.into_value()?;
-        Ok(value)
-    })
-    .await
+    if let Some(revision) = key.revision {
+        work(&app, move |c| {
+            let record = c.historical(&key.kind, &key.id, revision)?;
+            let mut value = json!({"ok":true,"record":null});
+            value["record"] = record.into_value()?;
+            Ok(value)
+        })
+        .await
+    } else {
+        work(&app, move |c| {
+            Ok(RawDetailEnvelope {
+                ok: true,
+                record: c.get_raw(&key.kind, &key.id)?,
+            })
+        })
+        .await
+    }
 }
 async fn history(
     State(app): State<AppState>,
@@ -196,7 +208,7 @@ async fn relations(
     QueryParam(key): QueryParam<Character>,
 ) -> Result<Response> {
     authorize(&app, &headers, peer)?;
-    work(&app, move |c| c.character_relations(&key.id)).await
+    work(&app, move |c| c.character_relations_raw(&key.id)).await
 }
 async fn blueprints(
     State(app): State<AppState>,
@@ -205,7 +217,7 @@ async fn blueprints(
     QueryParam(key): QueryParam<Character>,
 ) -> Result<Response> {
     authorize(&app, &headers, peer)?;
-    work(&app, move |c| c.character_blueprints(&key.id)).await
+    work(&app, move |c| c.character_blueprints_raw(&key.id)).await
 }
 async fn export(
     State(app): State<AppState>,
