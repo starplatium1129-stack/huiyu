@@ -51,7 +51,7 @@ use payload::{
 pub(super) use prewarm::prepare_anima_weights;
 pub(super) use prewarm::prewarm_sd_cpp;
 use prewarm::{ConditioningCacheProbe, ConditioningLookup};
-pub use server::{cuda_free_bytes, cuda_vram_bytes};
+pub use server::{cuda_free_bytes, cuda_vram_bytes, primary_gpu_memory};
 #[cfg(windows)]
 pub fn cuda_capability() -> Option<(i32, i32)> {
     server::cuda_device("cuda0").and_then(|device| device.capability)

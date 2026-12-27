@@ -1,7 +1,7 @@
 //! Placement for the manifest-pinned ~5 GiB MOSS ConvRot checkpoints.
 //! Keep the same compute library when switching from streaming to staged weights.
 use super::server::{
-    GIB, SdCppServer, WeightPlacement, cuda_free_bytes, cuda_vram_bytes, supports_gpu_memory,
+    GIB, SdCppServer, WeightPlacement, cuda_free_bytes, primary_gpu_memory, supports_gpu_memory,
 };
 use serde_json::{Value, json};
 use std::time::{Duration, Instant};
@@ -151,14 +151,7 @@ pub fn moss_runtime_snapshot_with_usage(
     voice_active: bool,
     usage: MossVramUsage,
 ) -> Value {
-    let (backend, total, free) = match cuda_vram_bytes("cuda0") {
-        Some(total) => ("cuda0", Some(total), cuda_free_bytes("cuda0")),
-        None => (
-            "vulkan0",
-            cuda_vram_bytes("vulkan0"),
-            cuda_free_bytes("vulkan0"),
-        ),
-    };
+    let (backend, total, free) = primary_gpu_memory();
     moss_runtime_snapshot_from(backend, policy, voice_active, total, free, usage)
 }
 

@@ -635,7 +635,9 @@ fn read_log_snapshot(file: &mut (impl Read + Seek), offset: u64, max_bytes: u64)
 
 #[cfg(windows)]
 pub(super) use huiyu_sd_cpp::device::cuda_device;
-pub use huiyu_sd_cpp::device::{cuda_free_bytes, cuda_vram_bytes, supports_gpu_memory};
+pub use huiyu_sd_cpp::device::{
+    cuda_free_bytes, cuda_vram_bytes, primary_gpu_memory, supports_gpu_memory,
+};
 
 pub(super) fn should_use_anima_int8(spec: &Value, backend: &str, _has_loras: bool) -> bool {
     // Prepacked ConvRot H256 INT8 weights (`--linear-type dit=i8`, without global `--type q8_0`)

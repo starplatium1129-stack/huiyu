@@ -5,7 +5,7 @@ use super::*;
 use wire::InferenceSettingsSnapshot;
 use crate::generation::native::{
     Settings,
-    sd_cpp::{cuda_free_bytes, cuda_vram_bytes},
+    sd_cpp::{cuda_free_bytes, primary_gpu_memory},
 };
 use axum::{
     Extension, Json, Router, extract::Query,
@@ -19,12 +19,20 @@ use huiyu_control::{
 };
 use huiyu_core::host_memory::{host_memory_snapshot, voice_host_headroom};
 
+fn inference_memory_snapshot_with_backend() -> (&'static str, InferenceMemorySnapshot) {
+    let (backend, total_vram, free_vram) = primary_gpu_memory();
+    (
+        backend,
+        InferenceMemorySnapshot {
+            total_vram,
+            free_vram,
+            host: host_memory_snapshot(),
+        },
+    )
+}
+
 fn inference_memory_snapshot() -> InferenceMemorySnapshot {
-    InferenceMemorySnapshot {
-        total_vram: cuda_vram_bytes("cuda0"),
-        free_vram: cuda_free_bytes("cuda0"),
-        host: host_memory_snapshot(),
-    }
+    inference_memory_snapshot_with_backend().1
 }
 
 pub(super) fn routes() -> Router<crate::AppState> {
@@ -180,7 +188,7 @@ impl ControlService {
         required_free_bytes: u64,
         allow_retire_voice: bool,
     ) -> Result<bool> {
-        let snapshot = inference_memory_snapshot();
+        let (backend, snapshot) = inference_memory_snapshot_with_backend();
         if required_free_bytes > 0
             && snapshot
                 .free_vram
@@ -201,7 +209,7 @@ impl ControlService {
         );
         let headroom_satisfied = || {
             required_free_bytes > 0
-                && cuda_free_bytes("cuda0")
+                && cuda_free_bytes(backend)
                     .is_some_and(|free| free >= required_free_bytes)
         };
         let mut reclaimed = false;

@@ -340,7 +340,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
         if (source === 'dist' && /\.(?:br|gz)$/i.test(file) && fs.existsSync(file.replace(/\.(?:br|gz)$/i, ''))) return false;
         // For data/, modern clients use Brotli and others fall back to the raw file.
         if (source === 'data' && file.endsWith('.gz') && fs.existsSync(file.replace(/\.gz$/, '.br'))) return false;
-        if (source === 'assets' && !includeAsset(rel.join('/'), profile)) return false;
+        if (source === 'assets' && ((rel.length === 1 && rel[0] === 'particles') || !includeAsset(rel.join('/'), profile))) return false;
         // Promotional screenshots are referenced only by repository READMEs.
         if (source === 'docs' && ((rel[0] === 'images' && rel[1] === 'software-preview') || rel.join('/') === 'redirects.json' || rel.join('/') === 'schemas/desktop-resources-v1.schema.json')) return false;
         return !/\.(?:[cm]?ts|map|py[cdow]?|whl)$/i.test(file) && !['node_modules', '.git', '__pycache__'].includes(path.basename(file));

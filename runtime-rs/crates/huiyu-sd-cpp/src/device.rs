@@ -57,6 +57,22 @@ pub fn cuda_device(backend: &str) -> Option<CudaDevice> {
 }
 
 #[cfg(windows)]
+pub fn primary_gpu_memory() -> (&'static str, Option<u64>, Option<u64>) {
+    if let Some(total) = cuda_vram_bytes("cuda0") {
+        return ("cuda0", Some(total), cuda_free_bytes("cuda0"));
+    }
+    match crate::dxgi::vulkan_memory("vulkan0") {
+        Some(memory) => ("vulkan0", Some(memory.total), Some(memory.free)),
+        None => ("vulkan0", None, None),
+    }
+}
+
+#[cfg(not(windows))]
+pub fn primary_gpu_memory() -> (&'static str, Option<u64>, Option<u64>) {
+    ("cuda0", None, None)
+}
+
+#[cfg(windows)]
 pub fn cuda_vram_bytes(backend: &str) -> Option<u64> {
     if backend.starts_with("vulkan") {
         return crate::dxgi::vulkan_memory(backend).map(|memory| memory.total);
@@ -126,7 +142,7 @@ pub fn compressed_driver_supported() -> bool {
 }
 
 #[cfg(windows)]
-fn query_memory_status() -> Option<(u64, u64)> {
+fn query_memory_status() -> Option<(u64, u64, u64)> {
     #[repr(C)]
     struct MemoryStatus {
         length: u32,
@@ -155,17 +171,22 @@ fn query_memory_status() -> Option<(u64, u64)> {
         extended: 0,
     };
     (unsafe { GlobalMemoryStatusEx(&mut status) } != 0)
-        .then_some((status.available, status.page_available))
+        .then_some((status.total, status.available, status.page_available))
+}
+
+#[cfg(windows)]
+pub(crate) fn host_memory_total() -> Option<u64> {
+    query_memory_status().map(|(total, _, _)| total)
 }
 
 #[cfg(windows)]
 pub(crate) fn host_memory_available() -> Option<u64> {
-    query_memory_status().map(|(phys, commit)| phys.min(commit))
+    query_memory_status().map(|(_, phys, commit)| phys.min(commit))
 }
 
 #[cfg(windows)]
 pub fn available_commit() -> Option<u64> {
-    query_memory_status().map(|(_, commit)| commit)
+    query_memory_status().map(|(_, _, commit)| commit)
 }
 
 #[cfg(not(windows))]

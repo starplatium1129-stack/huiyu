@@ -1,6 +1,7 @@
 use rkyv::{Archive, rancor::Error as RkyvError};
 use std::sync::LazyLock;
 
+// Must stay field-for-field identical to `src/build.rs::EmbeddedManifests`.
 #[allow(dead_code)]
 #[derive(Archive)]
 struct EmbeddedManifests {

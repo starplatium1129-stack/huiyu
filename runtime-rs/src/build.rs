@@ -3,6 +3,7 @@ use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
+// Must stay field-for-field identical to `src/embedded_manifests.rs::EmbeddedManifests`.
 #[derive(Archive, Serialize)]
 struct EmbeddedManifests {
     voice_packs_json: String,
@@ -33,11 +34,12 @@ fn embed_readonly_manifests() {
     let voice_packs_json =
         serde_json::to_string(&voice_val).expect("serialize managed-voice-packs.json");
 
-    // 2. data/presets.json
+    // 2. data/presets.json — validate JSON while preserving exact source bytes
+    // so remote_content.rs size + SHA-256 verification matches the approved manifest.
     let presets_raw = read_repo_json(&manifest_dir, "data/presets.json");
-    let presets_val: serde_json::Value =
+    let _: serde_json::Value =
         serde_json::from_slice(&presets_raw).expect("data/presets.json must be valid JSON");
-    let presets_json = serde_json::to_vec(&presets_val).expect("serialize data/presets.json");
+    let presets_json = presets_raw;
     let presets_hash = hex::encode(Sha256::digest(&presets_json));
     let presets_etag = format!("\"{}\"", &presets_hash[..32]);
 

@@ -73,13 +73,18 @@ fn file_stamp(meta: &std::fs::Metadata) -> (u64, u128) {
     (meta.len(), modified)
 }
 
-fn with_seed<T>(root: &Path, f: impl FnOnce(&Connection) -> Option<T>) -> Option<T> {
+pub(crate) fn seed_file_stamp(root: &Path) -> Option<(PathBuf, (u64, u128))> {
     let file = seed_path(root);
     let meta = std::fs::symlink_metadata(&file).ok()?;
     if !meta.is_file() || meta.len() > MAX_PACK_BYTES {
         return None;
     }
     let stamp = file_stamp(&meta);
+    Some((file, stamp))
+}
+
+fn with_seed<T>(root: &Path, f: impl FnOnce(&Connection) -> Option<T>) -> Option<T> {
+    let (file, stamp) = seed_file_stamp(root)?;
     let mut guard = SEED_CACHE
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -151,7 +156,7 @@ pub(crate) fn read_raw(root: &Path, relative: &str) -> Option<Vec<u8>> {
 
 pub(crate) fn list_prefix(root: &Path, prefix: &str) -> Option<Vec<(String, String)>> {
     with_seed(root, |conn| {
-        let end = format!("{prefix}􏿿");
+        let end = format!("{prefix}\u{10FFFF}");
         let mut stmt = conn
             .prepare_cached(
                 "SELECT path, sha256 FROM seed_json_assets WHERE path >= ?1 AND path < ?2 ORDER BY path",

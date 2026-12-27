@@ -47,6 +47,8 @@ enum ViewFingerprint {
 struct ShardCacheInner {
     manifest: Option<CachedManifest>,
     profiles: LruCache<String, (io::FileStamp, CachedPayload)>,
+    bundled_manifest: Option<((u64, u128), HashSet<String>)>,
+    bundled_profiles: LruCache<String, ((u64, u128), CachedPayload)>,
     view: Option<(ViewFingerprint, CachedPayload)>,
 }
 
@@ -57,6 +59,8 @@ impl Default for ShardCache {
         Self(Mutex::new(ShardCacheInner {
             manifest: None,
             profiles: LruCache::new(NonZeroUsize::new(PROFILE_CACHE_CAPACITY).unwrap()),
+            bundled_manifest: None,
+            bundled_profiles: LruCache::new(NonZeroUsize::new(PROFILE_CACHE_CAPACITY).unwrap()),
             view: None,
         }))
     }
@@ -270,24 +274,70 @@ impl ShardCache {
                 .put(id.to_owned(), (stamp, payload.clone()));
             return Ok(Some(payload));
         }
-        if let Some(manifest_bytes) =
-            crate::bundled_json::read_raw(root, "data/references/manifest.json")
-        {
-            let manifest: Value =
-                serde_json::from_slice(&manifest_bytes).map_err(|_| unavailable())?;
-            let character_ids = ids(&manifest["characterIds"])?;
-            if !character_ids.members.contains(id) {
-                return Ok(None);
+        if let Some((_, seed_stamp)) = crate::bundled_json::seed_file_stamp(root) {
+            let cached_membership = {
+                let guard = self
+                    .0
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner);
+                guard
+                    .bundled_manifest
+                    .as_ref()
+                    .filter(|(stamp, _)| *stamp == seed_stamp)
+                    .map(|(_, members)| members.contains(id))
+            };
+            let present = match cached_membership {
+                Some(present) => Some(present),
+                None => match crate::bundled_json::read_raw(root, "data/references/manifest.json") {
+                    Some(manifest_bytes) => {
+                        let manifest: Value =
+                            serde_json::from_slice(&manifest_bytes).map_err(|_| unavailable())?;
+                        let members: HashSet<String> = ids(&manifest["characterIds"])?
+                            .members
+                            .into_iter()
+                            .map(str::to_owned)
+                            .collect();
+                        let present = members.contains(id);
+                        self.0
+                            .lock()
+                            .unwrap_or_else(std::sync::PoisonError::into_inner)
+                            .bundled_manifest = Some((seed_stamp, members));
+                        Some(present)
+                    }
+                    None => None,
+                },
+            };
+            if let Some(present) = present {
+                if !present {
+                    return Ok(None);
+                }
+                {
+                    let mut guard = self
+                        .0
+                        .lock()
+                        .unwrap_or_else(std::sync::PoisonError::into_inner);
+                    if let Some((cached_stamp, payload)) = guard.bundled_profiles.get(id)
+                        && *cached_stamp == seed_stamp
+                    {
+                        return Ok(Some(payload.clone()));
+                    }
+                }
+                let shard_key = format!("data/references/{id}.json");
+                let shard_bytes =
+                    crate::bundled_json::read_raw(root, &shard_key).ok_or_else(unavailable)?;
+                let mut shard: Value =
+                    serde_json::from_slice(&shard_bytes).map_err(|_| unavailable())?;
+                if !shard["view"].is_object() {
+                    return Err(unavailable());
+                }
+                let payload = CachedPayload::from_value(&shard["view"].take())?;
+                self.0
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .bundled_profiles
+                    .put(id.to_owned(), (seed_stamp, payload.clone()));
+                return Ok(Some(payload));
             }
-            let shard_key = format!("data/references/{id}.json");
-            let shard_bytes =
-                crate::bundled_json::read_raw(root, &shard_key).ok_or_else(unavailable)?;
-            let mut shard: Value =
-                serde_json::from_slice(&shard_bytes).map_err(|_| unavailable())?;
-            if !shard["view"].is_object() {
-                return Err(unavailable());
-            }
-            return Ok(Some(CachedPayload::from_value(&shard["view"].take())?));
         }
         let mut view = io::json(&root.join("data/character-reference-view.json"), cancel)?;
         let Some(profile) = view

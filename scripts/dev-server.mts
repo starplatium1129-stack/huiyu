@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { developmentNativeEnvironment } from './maintenance/desktop-rust-inputs.ts';
 import { developmentCargo, buildDevelopmentRuntime } from './lib/rust-development.ts';
 const defaultRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const ROOT_INPUTS=new Set(['runtime-rs/Cargo.toml','runtime-rs/Cargo.lock','runtime-rs/build.rs','runtime-rs/native-dependencies.windows-x64.json','tools/voice/managed-irodori.json']);
+const ROOT_INPUTS=new Set(['runtime-rs/Cargo.toml','runtime-rs/Cargo.lock','runtime-rs/build.rs','runtime-rs/native-dependencies.windows-x64.json','tools/voice/managed-irodori.json','tools/voice/managed-voice-packs.json','docs/redirects.json']);
 const SOURCE_DIRECTORIES=['runtime-rs/src','runtime-rs/crates','runtime-rs/native-data','data','native','tools/voice/irodori-licenses'];
 interface Running {secret:string;profile:string;origin:string}
 function waitExit(child:ChildProcess,timeout:number):Promise<void>{

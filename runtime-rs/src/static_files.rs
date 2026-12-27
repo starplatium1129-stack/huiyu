@@ -614,7 +614,10 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
         if let Some(asset_key) = bundled_key {
             let app_root = state.config.app_root.clone();
             let accepts_gzip = accepts_gzip_fallback;
+            let static_cache = state.static_cache.clone();
+            let fill_key = cache_key.clone();
             if let Ok(Some(payload)) = tokio::task::spawn_blocking(move || -> Option<CachedStaticPayload> {
+                let (seed_file, seed_stamp) = crate::bundled_json::seed_file_stamp(&app_root)?;
                 let asset = crate::bundled_json::read_asset(&app_root, &asset_key)?;
                 let tag = &asset.sha256[..asset.sha256.len().min(32)];
                 let (bytes, encoding, variant) = if accepts_gzip && asset.encoding == "gzip" {
@@ -622,7 +625,7 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
                 } else {
                     (Bytes::from(asset.decode_raw().ok()?), None, "identity")
                 };
-                Some(CachedStaticPayload {
+                let payload = CachedStaticPayload {
                     bytes,
                     etag: validator(tag, variant),
                     encoding,
@@ -630,7 +633,22 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
                     vary_encoding: true,
                     resolved_webp: false,
                     immutable: false,
-                })
+                };
+                if let Some(key) = fill_key
+                    && payload.bytes.len() as u64 <= MUTABLE_MAX_FILE_BYTES
+                {
+                    static_cache.put_mutable(
+                        key,
+                        CachedMutablePayload {
+                            source_file: seed_file.clone(),
+                            source_stamp: seed_stamp,
+                            served_file: seed_file,
+                            served_stamp: seed_stamp,
+                            payload: payload.clone(),
+                        },
+                    );
+                }
+                Some(payload)
             })
             .await
             {
