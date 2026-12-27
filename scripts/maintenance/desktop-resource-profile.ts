@@ -20,6 +20,8 @@ const isSlimRedundantImage = (relative: string) =>
  * AICS_BUNDLE_LIVE2D=1) while retaining thumbnails and core hero art. */
 function includeAsset(relative: string, profile = 'full'): boolean {
   if (relative === 'app-icon.png' || relative === 'brand-mark.svg'
+    || relative === 'characters/portrait-selections.json'
+    || isParticle(relative)
     || /\.(?:[cm]?ts|map)$/i.test(relative)
     || /^(?:character-references|live2d-candidates)(?:\/|$)/i.test(relative)) {
     return false;

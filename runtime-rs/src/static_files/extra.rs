@@ -84,7 +84,9 @@ pub(super) async fn redirect(
     let path_owned = path.to_owned();
     let redirect_file = state.config.app_root.join("docs/redirects.json");
     let target = tokio::task::spawn_blocking(move || -> Option<String> {
-        let meta = std::fs::metadata(&redirect_file).ok()?;
+        let Ok(meta) = std::fs::metadata(&redirect_file) else {
+            return crate::embedded_manifests::docs_redirect(path_owned.as_str()).map(str::to_owned);
+        };
         let len = meta.len();
         let modified = meta.modified().ok();
         {

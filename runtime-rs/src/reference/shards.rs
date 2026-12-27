@@ -41,6 +41,7 @@ enum ViewFingerprint {
         dir_hash: [u8; 32],
         manifest_stamp: io::FileStamp,
     },
+    BundledSeed([u8; 32]),
 }
 
 struct ShardCacheInner {
@@ -269,6 +270,25 @@ impl ShardCache {
                 .put(id.to_owned(), (stamp, payload.clone()));
             return Ok(Some(payload));
         }
+        if let Some(manifest_bytes) =
+            crate::bundled_json::read_raw(root, "data/references/manifest.json")
+        {
+            let manifest: Value =
+                serde_json::from_slice(&manifest_bytes).map_err(|_| unavailable())?;
+            let character_ids = ids(&manifest["characterIds"])?;
+            if !character_ids.members.contains(id) {
+                return Ok(None);
+            }
+            let shard_key = format!("data/references/{id}.json");
+            let shard_bytes =
+                crate::bundled_json::read_raw(root, &shard_key).ok_or_else(unavailable)?;
+            let mut shard: Value =
+                serde_json::from_slice(&shard_bytes).map_err(|_| unavailable())?;
+            if !shard["view"].is_object() {
+                return Err(unavailable());
+            }
+            return Ok(Some(CachedPayload::from_value(&shard["view"].take())?));
+        }
         let mut view = io::json(&root.join("data/character-reference-view.json"), cancel)?;
         let Some(profile) = view
             .as_object_mut()
@@ -293,6 +313,58 @@ impl ShardCache {
             .try_exists()
             .map_err(|_| unavailable())?
         {
+            if let Some(entries) = crate::bundled_json::list_prefix(root, "data/references/") {
+                let mut hash = Sha256::new();
+                for (entry_path, sha) in &entries {
+                    hash.update(entry_path.as_bytes());
+                    hash.update([0]);
+                    hash.update(sha.as_bytes());
+                    hash.update([0]);
+                }
+                let fingerprint = ViewFingerprint::BundledSeed(hash.finalize().into());
+                {
+                    let guard = self
+                        .0
+                        .lock()
+                        .unwrap_or_else(std::sync::PoisonError::into_inner);
+                    if let Some((cached_fp, payload)) = &guard.view
+                        && *cached_fp == fingerprint
+                    {
+                        return Ok(payload.clone());
+                    }
+                }
+                let manifest_bytes =
+                    crate::bundled_json::read_raw(root, "data/references/manifest.json")
+                        .ok_or_else(unavailable)?;
+                let manifest: Value =
+                    serde_json::from_slice(&manifest_bytes).map_err(|_| unavailable())?;
+                let view_order: Vec<String> = ids(&manifest["viewOrder"])?
+                    .ordered
+                    .into_iter()
+                    .map(str::to_owned)
+                    .collect();
+                let mut profiles = Map::with_capacity(view_order.len());
+                for id in &view_order {
+                    check_cancel(cancel)?;
+                    let shard_bytes = crate::bundled_json::read_raw(
+                        root,
+                        &format!("data/references/{id}.json"),
+                    )
+                    .ok_or_else(unavailable)?;
+                    let mut shard: Value =
+                        serde_json::from_slice(&shard_bytes).map_err(|_| unavailable())?;
+                    if !shard["view"].is_object() {
+                        return Err(unavailable());
+                    }
+                    profiles.insert(id.clone(), shard["view"].take());
+                }
+                let payload = CachedPayload::from_value(&Value::Object(profiles))?;
+                self.0
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .view = Some((fingerprint, payload.clone()));
+                return Ok(payload);
+            }
             let path = root.join("data/character-reference-view.json");
             io::no_links(&path)?;
             let stamp = io::file_stamp_in_checked_dir(&path)?;

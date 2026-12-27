@@ -490,6 +490,9 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
         }
         state.static_cache.evict_mutable(key);
     }
+    let accepts_gzip_fallback = accept_encoding
+        .as_deref()
+        .is_some_and(|value| crate::remote_content::encoding_quality(value, "gzip") > 0.0);
     let resolve_relative = relative.clone();
     let static_cache = state.static_cache.clone();
     let fill_key = cache_key.clone();
@@ -586,6 +589,54 @@ pub async fn serve(State(state): State<AppState>, mut request: Request) -> Respo
     .ok()
     .flatten();
     let Some((located, compressed, cached_payload)) = resolved else {
+        if path == "/data/presets.json" {
+            let (raw, etag) = crate::embedded_manifests::presets_json();
+            let payload = CachedStaticPayload {
+                bytes: Bytes::from_static(raw),
+                etag: etag.to_owned(),
+                encoding: None,
+                content_type: "application/json; charset=utf-8",
+                vary_encoding: false,
+                resolved_webp: false,
+                immutable: false,
+            };
+            return cached_payload_response(&payload, head, condition.as_ref());
+        }
+        let bundled_key = path
+            .strip_prefix("/data/")
+            .filter(|name| name.starts_with("l10n/") && name.ends_with(".json"))
+            .map(|name| format!("data/{name}"))
+            .or_else(|| {
+                path.strip_prefix("/assets/")
+                    .filter(|name| name.starts_with("particles/") && name.ends_with(".json"))
+                    .map(|name| format!("assets/{name}"))
+            });
+        if let Some(asset_key) = bundled_key {
+            let app_root = state.config.app_root.clone();
+            let accepts_gzip = accepts_gzip_fallback;
+            if let Ok(Some(payload)) = tokio::task::spawn_blocking(move || -> Option<CachedStaticPayload> {
+                let asset = crate::bundled_json::read_asset(&app_root, &asset_key)?;
+                let tag = &asset.sha256[..asset.sha256.len().min(32)];
+                let (bytes, encoding, variant) = if accepts_gzip && asset.encoding == "gzip" {
+                    (Bytes::from(asset.body), Some("gzip"), "gzip")
+                } else {
+                    (Bytes::from(asset.decode_raw().ok()?), None, "identity")
+                };
+                Some(CachedStaticPayload {
+                    bytes,
+                    etag: validator(tag, variant),
+                    encoding,
+                    content_type: "application/json; charset=utf-8",
+                    vary_encoding: true,
+                    resolved_webp: false,
+                    immutable: false,
+                })
+            })
+            .await
+            {
+                return cached_payload_response(&payload, head, condition.as_ref());
+            }
+        }
         return StatusCode::NOT_FOUND.into_response();
     };
     if let Some(payload) = cached_payload {

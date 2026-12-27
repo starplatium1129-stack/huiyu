@@ -1244,6 +1244,7 @@ dependencies = [
  "png",
  "regex",
  "reqwest",
+ "rkyv",
  "rusqlite",
  "serde",
  "serde_json",

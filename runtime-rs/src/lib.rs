@@ -2,6 +2,8 @@ mod startup;
 pub use startup::run;
 mod admission;
 mod bootstrap;
+mod bundled_json;
+mod embedded_manifests;
 mod catalog;
 mod character_art;
 mod chat;

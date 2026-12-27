@@ -228,6 +228,37 @@ impl RemoteContent {
             Ok(file) => Some(read_bounded(&file, maximum).await?),
             Err(_)
                 if domain == "data"
+                    && relative == "presets.json"
+                    && matches!(
+                        tokio::fs::symlink_metadata(root.join(relative)).await,
+                        Err(error) if error.kind() == std::io::ErrorKind::NotFound
+                    ) =>
+            {
+                Some(crate::embedded_manifests::presets_json().0.to_vec())
+            }
+            Err(_)
+                if domain == "data"
+                    && relative.starts_with("l10n/")
+                    && matches!(
+                        tokio::fs::symlink_metadata(root.join(relative)).await,
+                        Err(error) if error.kind() == std::io::ErrorKind::NotFound
+                    ) =>
+            {
+                let app_root = self.app.clone();
+                let asset_key = format!("data/{relative}");
+                match tokio::task::spawn_blocking(move || {
+                    crate::bundled_json::read_raw(&app_root, &asset_key)
+                })
+                .await
+                .ok()
+                .flatten()
+                {
+                    Some(bytes) => Some(bytes),
+                    None => return Err(unpublished()),
+                }
+            }
+            Err(_)
+                if domain == "data"
                     && huiyu_desktop_protocol::catalog::projected_file(relative)
                     && matches!(
                         tokio::fs::symlink_metadata(root.join(relative)).await,

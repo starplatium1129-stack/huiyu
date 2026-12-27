@@ -29,24 +29,22 @@ const DATA_ROOTS=new Set(['character-reference-standards.json','character-refere
 const DATA_SHARDS=new Set(['catalog','blueprints','l10n','popular','references','scenes','tags']);
 // Served from SQLite via Catalog::projection when catalogSnapshot is enabled.
 // Skip both raw and precompressed copies in snapshot-backed desktop bundles.
-const CATALOG_PROJECTED_DATA=new Set(['characters.json','popular-characters.json','scene-blueprints.json','curation.json','tags.json','tags-dictionary.json','loras.json','scenes.json','scenes-nene.json','scenes-natsume.json','scenes-shared.json','scenes-core.json','scenes-index.json']);
+const CATALOG_PROJECTED_DATA=new Set(['characters.json','popular-characters.json','scene-blueprints.json','curation.json','tags.json','tags-dictionary.json','loras.json','scenes.json','scenes-nene.json','scenes-natsume.json','scenes-shared.json','scenes-core.json','scenes-index.json','prompt-pinned-scenes.json','retired-scenes.json','presets.json','popular-onboarding.json']);
 const OFFLINE_TOOLS = ['Install-OfflineResources.cmd', 'offline-resource-assistant.ps1', 'install-offline-resources.ps1', 'offline-resource-job.ps1'];
 const TOOLS = new Set(['nav.js', 'theme.js', 'local-status.js', ...OFFLINE_TOOLS]);
-const INTERROGATE_TOOLS = new Set(['pixai-manifest.json']);
+// pixai-manifest.json is compiled into huiyu-runtime; no loose interrogate JSON is staged.
+// All inference JSON manifests are compiled into huiyu-runtime; only third-party license notices are staged.
 const INFERENCE_TOOLS = new Set([
   'ANIMA_CONVERSION_LICENSE.txt', 'MANGALINE_LICENSE.txt', 'MANGASCREEN_LICENSE.txt', 'MASK_PROCESSING_LICENSE.txt',
   'MOSS-LICENSE', 'RCAS_LICENSE.txt', 'REMACRI_LICENSE.txt', 'SPECTRUM-LICENSE',
-  'TEACACHE_LICENSE.txt', 'adapter-models.json', 'managed-adapter-models.json', 'managed-adapter-runtime.windows-x64.json',
-  'managed-auxiliary-models.json', 'managed-cuda-runtime.windows-x64.json', 'managed-image-resources.json', 'managed-models.json', 'managed-ort-runtime.windows-x64.json',
-  'managed-runtime.windows-x64.json', 'managed-sdcpp-runtime.windows-x64.json', 'manga-screen.json', 'runtime-manifest.json',
-  'wan22-import.json',
+  'TEACACHE_LICENSE.txt',
 ]);
 function includeTools(parts:string[],file:string):boolean {
   if(parts[0]==='inference') return parts.length===1 ? fs.statSync(file).isDirectory() : parts.length===2&&INFERENCE_TOOLS.has(parts[1]);
-  if(parts[0]==='interrogate') return parts.length===1 ? fs.statSync(file).isDirectory() : parts.length===2&&INTERROGATE_TOOLS.has(parts[1]);
+  if(parts[0]==='interrogate') return false;
   if (parts[0] === 'voice') {
     if (parts.length === 1) return fs.statSync(file).isDirectory();
-    if (parts.length === 2) return ['managed-voice-packs.json', 'managed-irodori.json', 'irodori-licenses'].includes(parts[1]);
+    if (parts.length === 2) return parts[1] === 'irodori-licenses';
     return parts.length === 3 && parts[1] === 'irodori-licenses' && ['NOTICE.txt', 'speech-cpp-MIT.txt',
       'ggml-MIT.txt', 'irodori-model-MIT.txt', 'dacvae-APACHE-2.0.txt'].includes(parts[2]);
   }
@@ -57,7 +55,7 @@ function includeData(parts: string[], file: string, catalogSnapshot = false, ent
   if(catalogSnapshot&&parts.length===1&&CATALOG_PROJECTED_DATA.has(parts[0].replace(/\.(?:br|gz)$/i,'')))return false;
   // Current installs seed SQLite from the validated snapshot. Legacy shards
   // remain available to old source workspaces, never as a second bundled seed.
-  if(catalogSnapshot&&['catalog','blueprints','popular','scenes'].includes(parts[0]))return false;
+  if(catalogSnapshot&&['catalog','blueprints','popular','scenes','tags','l10n','references'].includes(parts[0]))return false;
   // Nested shards are read locally; HTTP only exposes the named root products.
   // Their precompressed copies have no desktop consumer.
   if (DATA_SHARDS.has(parts[0])) {
@@ -126,7 +124,8 @@ function stageDesktopCli(root: string, destination: string, io = directIO, trace
   for (const name of ['huiyu-cli.exe', 'huiyu-mcp.exe', 'cli-anything-huiyu.exe']) io.copy(shim, path.join(bin, name));
   const target = path.join(destination, 'Tools/CLI');
   io.directory(target);
-  for (const name of ['LICENSE', 'tool.json', 'mcp-tools.json', 'engine-manifest.json']) {
+  // tool.json, mcp-tools.json, and engine-manifest.json are compiled into huiyu-cli-shim and huiyu-runtime.
+  for (const name of ['LICENSE']) {
     io.copy(safe.resolveSafe(root, 'tools/cli-anything-huiyu/' + name), path.join(target, name));
   }
 }
@@ -343,7 +342,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
         if (source === 'data' && file.endsWith('.gz') && fs.existsSync(file.replace(/\.gz$/, '.br'))) return false;
         if (source === 'assets' && !includeAsset(rel.join('/'), profile)) return false;
         // Promotional screenshots are referenced only by repository READMEs.
-        if (source === 'docs' && rel[0] === 'images' && rel[1] === 'software-preview') return false;
+        if (source === 'docs' && ((rel[0] === 'images' && rel[1] === 'software-preview') || rel.join('/') === 'redirects.json' || rel.join('/') === 'schemas/desktop-resources-v1.schema.json')) return false;
         return !/\.(?:[cm]?ts|map|py[cdow]?|whl)$/i.test(file) && !['node_modules', '.git', '__pycache__'].includes(path.basename(file));
       }, assetStage ? {
         directory: io.directory,
@@ -374,7 +373,7 @@ async function stageResourcesBound(root: string, buildProfile: DesktopBuildProfi
       trace.time('assetProfile', () => execFileSync(process.execPath, [path.join(import.meta.dirname, 'desktop-resource-profile.ts'), root, gateway, profile], { windowsHide: true, stdio: 'pipe' }));
     }
     if (catalogRows) {
-      await timeDesktopBuild('compact catalog seed', () => trace.time('compactCatalogSeed', () => catalog.writeCatalogPack(root, path.join(generated, catalog.CATALOG_PACK), catalogRows)));
+      await timeDesktopBuild('compact catalog seed', () => trace.time('compactCatalogSeed', () => catalog.writeCatalogPack(root, path.join(generated, catalog.CATALOG_PACK), catalogRows, undefined, { bundleJsonAssets: true, includeParticles: profile !== 'slim' })));
       const count = await timeDesktopBuild('remote scene recipes', () =>
         trace.timeAsync('sceneRecipes', () => stageRemoteSceneRecipes(root, generated, catalogRows, local, logger)));
       logger(`[stage] 远程场景配方 ${count} 条`);

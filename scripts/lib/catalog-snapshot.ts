@@ -3,13 +3,13 @@ import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { isDeepStrictEqual } from 'node:util';
-import { gunzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { resolveSafe } from './delivery-paths.ts';
 
 export const CATALOG_PACK = 'data/catalog/seed.sqlite';
 export const LEGACY_CATALOG_MANIFEST = 'data/catalog/manifest.json';
 export const DEFAULT_CATALOG_SEED_CACHE_DIR = 'runtime/desktop-build-cache/catalog-seed';
-const CATALOG_SEED_CACHE_VERSION = 1;
+const CATALOG_SEED_CACHE_VERSION = 2;
 const require = createRequire(import.meta.url);
 const openSqlite = () => (require('node:sqlite') as typeof import('node:sqlite')).DatabaseSync;
 const APPLICATION_ID = 0x48594353; // HYCS
@@ -278,7 +278,49 @@ export function readSnapshot(root: string): { records: RecordRow[]; retired: Rec
   } finally { db.close(); }
 }
 
-function tryReadCachedSeed(cacheDir: string, filesDigest: string, catalogSha256: string): { seedBytes: Buffer; seedSha256: string } | null {
+export interface CatalogPackOptions {
+  bundleJsonAssets?: boolean;
+  includeParticles?: boolean;
+}
+
+interface BundledJsonAsset {
+  path: string;
+  sha256: string;
+  body: Buffer;
+}
+
+function collectBundledJsonAssets(root: string, includeParticles: boolean): { assets: BundledJsonAsset[]; assetsDigest: string } {
+  const specs: Array<{ dir: string; prefix: string; filter: (name: string) => boolean }> = [
+    { dir: 'data/l10n', prefix: 'data/l10n/', filter: name => /\.json$/i.test(name) },
+    { dir: 'data/references', prefix: 'data/references/', filter: name => /\.json$/i.test(name) },
+  ];
+  if (includeParticles) {
+    specs.push({ dir: 'assets/particles', prefix: 'assets/particles/', filter: name => /^p_[a-z0-9_-]+\.json$/i.test(name) });
+  }
+  const assets: BundledJsonAsset[] = [];
+  const digestHash = createHash('sha256');
+  digestHash.update(includeParticles ? 'particles:1\0' : 'particles:0\0');
+  for (const spec of specs) {
+    const dir = path.join(root, spec.dir);
+    if (!fs.existsSync(dir)) continue;
+    const names = fs.readdirSync(dir).filter(spec.filter).sort((a, b) => a.localeCompare(b, 'en'));
+    for (const name of names) {
+      const rel = spec.prefix + name;
+      const file = resolveSafe(root, rel);
+      const stat = fs.lstatSync(file);
+      if (stat.isSymbolicLink() || !stat.isFile()) throw Error('Bundled JSON asset is not a regular file: ' + rel);
+      const raw = fs.readFileSync(file);
+      JSON.parse(raw.toString('utf8'));
+      const sha256 = sha256Buffer(raw);
+      const body = gzipSync(raw, { level: 6 });
+      assets.push({ path: rel, sha256, body });
+      digestHash.update(rel + '\0' + sha256 + '\0');
+    }
+  }
+  return { assets, assetsDigest: digestHash.digest('hex') };
+}
+
+function tryReadCachedSeed(cacheDir: string, filesDigest: string, catalogSha256: string, assetsDigest = ''): { seedBytes: Buffer; seedSha256: string } | null {
   try {
     const metaPath = path.join(cacheDir, 'meta.json');
     const seedPath = path.join(cacheDir, 'seed.sqlite');
@@ -286,12 +328,14 @@ function tryReadCachedSeed(cacheDir: string, filesDigest: string, catalogSha256:
       version?: number;
       filesDigest?: string;
       catalogSha256?: string;
+      assetsDigest?: string;
       seedSha256?: string;
     };
     if (
       meta?.version !== CATALOG_SEED_CACHE_VERSION
       || meta.filesDigest !== filesDigest
       || meta.catalogSha256 !== catalogSha256
+      || (meta.assetsDigest ?? '') !== assetsDigest
       || typeof meta.seedSha256 !== 'string'
       || !/^[a-f0-9]{64}$/.test(meta.seedSha256)
     ) {
@@ -307,7 +351,7 @@ function tryReadCachedSeed(cacheDir: string, filesDigest: string, catalogSha256:
   }
 }
 
-function saveCachedSeed(cacheDir: string, meta: { filesDigest: string; catalogSha256: string; seedSha256: string }, seedBytes: Buffer): void {
+function saveCachedSeed(cacheDir: string, meta: { filesDigest: string; catalogSha256: string; assetsDigest?: string; seedSha256: string }, seedBytes: Buffer): void {
   const token = `${process.pid}-${randomUUID()}`;
   const seedPath = path.join(cacheDir, 'seed.sqlite');
   const metaPath = path.join(cacheDir, 'meta.json');
@@ -321,6 +365,7 @@ function saveCachedSeed(cacheDir: string, meta: { filesDigest: string; catalogSh
       version: CATALOG_SEED_CACHE_VERSION,
       filesDigest: meta.filesDigest,
       catalogSha256: meta.catalogSha256,
+      assetsDigest: meta.assetsDigest ?? '',
       seedSha256: meta.seedSha256,
     }, null, 2) + '\n', 'utf8');
     fs.renameSync(metaTmp, metaPath);
@@ -330,7 +375,7 @@ function saveCachedSeed(cacheDir: string, meta: { filesDigest: string; catalogSh
   }
 }
 
-function writeCatalogSqlite(destination: string, manifestBytes: Buffer, records: RecordRow[], raw: Map<string, Buffer>): void {
+function writeCatalogSqlite(destination: string, manifestBytes: Buffer, records: RecordRow[], raw: Map<string, Buffer>, extraAssets: BundledJsonAsset[] = []): void {
   let total = 0;
   for (const value of raw.values()) {
     total += value.length;
@@ -350,12 +395,20 @@ function writeCatalogSqlite(destination: string, manifestBytes: Buffer, records:
     db.prepare('INSERT INTO seed_metadata VALUES(1, ?)').run(manifestBytes);
     const insert = db.prepare('INSERT INTO seed_records VALUES(?, ?, ?)');
     for (const record of records) insert.run(record.kind, record.id, raw.get(record.kind + ':' + record.id)!);
+    if (extraAssets.length) {
+      db.exec('CREATE TABLE seed_json_assets(path TEXT PRIMARY KEY, sha256 TEXT NOT NULL, encoding TEXT NOT NULL, body BLOB NOT NULL) STRICT;');
+      const insertAsset = db.prepare('INSERT INTO seed_json_assets VALUES(?, ?, ?, ?)');
+      for (const asset of extraAssets) insertAsset.run(asset.path, asset.sha256, 'gzip', asset.body);
+    }
     db.exec('COMMIT');
   } finally { db.close(); }
   if (fs.statSync(destination).size > MAX_PACK_BYTES) throw Error('Catalog seed pack exceeds the file size limit');
 }
 
-function writeCatalogPackInternal(root: string, destination: string, expected: RecordRow[], cacheDir?: string): CatalogPackWriteResult {
+function writeCatalogPackInternal(root: string, destination: string, expected: RecordRow[], cacheDir?: string, options?: CatalogPackOptions): CatalogPackWriteResult {
+  const bundled = options?.bundleJsonAssets
+    ? collectBundledJsonAssets(root, options.includeParticles !== false)
+    : { assets: [] as BundledJsonAsset[], assetsDigest: '' };
   const live = fingerprintCatalogDirectory(root);
   const captured = capturedSnapshots.get(expected);
   const canReuseCaptured = Boolean(
@@ -372,7 +425,7 @@ function writeCatalogPackInternal(root: string, destination: string, expected: R
       throw Error('Catalog snapshot changed while staging');
     }
     if (cacheDir) {
-      const cached = tryReadCachedSeed(cacheDir, live.filesDigest, captured.catalogSha256);
+      const cached = tryReadCachedSeed(cacheDir, live.filesDigest, captured.catalogSha256, bundled.assetsDigest);
       if (cached) {
         fs.mkdirSync(path.dirname(destination), { recursive: true });
         fs.writeFileSync(destination, cached.seedBytes, { flag: 'wx' });
@@ -384,10 +437,10 @@ function writeCatalogPackInternal(root: string, destination: string, expected: R
         };
       }
     }
-    writeCatalogSqlite(destination, captured.manifestBytes, expected, captured.raw);
+    writeCatalogSqlite(destination, captured.manifestBytes, expected, captured.raw, bundled.assets);
     const seedBytes = fs.readFileSync(destination);
     const seedSha256 = sha256Buffer(seedBytes);
-    if (cacheDir) saveCachedSeed(cacheDir, { filesDigest: live.filesDigest, catalogSha256: captured.catalogSha256, seedSha256 }, seedBytes);
+    if (cacheDir) saveCachedSeed(cacheDir, { filesDigest: live.filesDigest, catalogSha256: captured.catalogSha256, assetsDigest: bundled.assetsDigest, seedSha256 }, seedBytes);
     return { cacheHit: false, filesDigest: live.filesDigest, catalogSha256: captured.catalogSha256, seedSha256 };
   }
 
@@ -404,7 +457,7 @@ function writeCatalogPackInternal(root: string, destination: string, expected: R
   if (!matches) throw Error('Catalog snapshot changed while staging');
 
   if (cacheDir) {
-    const cached = tryReadCachedSeed(cacheDir, source.filesDigest, source.catalogSha256);
+    const cached = tryReadCachedSeed(cacheDir, source.filesDigest, source.catalogSha256, bundled.assetsDigest);
     if (cached) {
       fs.mkdirSync(path.dirname(destination), { recursive: true });
       fs.writeFileSync(destination, cached.seedBytes, { flag: 'wx' });
@@ -416,22 +469,22 @@ function writeCatalogPackInternal(root: string, destination: string, expected: R
       };
     }
   }
-  writeCatalogSqlite(destination, live.manifestBytes, source.records, raw);
+  writeCatalogSqlite(destination, live.manifestBytes, source.records, raw, bundled.assets);
   const seedBytes = fs.readFileSync(destination);
   const seedSha256 = sha256Buffer(seedBytes);
-  if (cacheDir) saveCachedSeed(cacheDir, { filesDigest: source.filesDigest, catalogSha256: source.catalogSha256, seedSha256 }, seedBytes);
+  if (cacheDir) saveCachedSeed(cacheDir, { filesDigest: source.filesDigest, catalogSha256: source.catalogSha256, assetsDigest: bundled.assetsDigest, seedSha256 }, seedBytes);
   return { cacheHit: false, filesDigest: source.filesDigest, catalogSha256: source.catalogSha256, seedSha256 };
 }
 
 // Use the original record/manifest bytes so string formatting or JSON number
 // representations cannot drift across a packaging round trip.
-export function writeCatalogPack(root: string, destination: string, expected: RecordRow[], cacheDir?: string) {
+export function writeCatalogPack(root: string, destination: string, expected: RecordRow[], cacheDir?: string, options?: CatalogPackOptions) {
   const autoCacheDir = cacheDir
     ? path.resolve(cacheDir)
     : process.env.AICS_DESKTOP_CATALOG_CACHE !== '0' && fs.existsSync(path.join(root, 'runtime/desktop-build-cache'))
       ? path.join(root, DEFAULT_CATALOG_SEED_CACHE_DIR)
       : undefined;
-  writeCatalogPackInternal(root, destination, expected, autoCacheDir);
+  writeCatalogPackInternal(root, destination, expected, autoCacheDir, options);
 }
 
 /** Stat + content-addressed `seed.sqlite` cache helper for desktop staging. */
