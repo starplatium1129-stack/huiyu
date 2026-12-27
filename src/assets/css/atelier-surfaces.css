@@ -1,13 +1,13 @@
 /* Desktop reading scale. These surfaces load with the studio shell and control room. */
 :root[data-theme-style=atelier] {
   --folio-ink:var(--character-accent,var(--accent));
-  --folio-tint:color-mix(in srgb,var(--folio-ink) 8%,var(--bg-surface));
-  --folio-edge:color-mix(in srgb,var(--folio-ink) 18%,var(--border-soft));
-  --folio-shadow:0 3px 6px -4px var(--border-strong),0 16px 32px -22px var(--border-strong);
+  --folio-tint:color-mix(in oklab,var(--folio-ink) calc(4% + var(--atmosphere-tint, 0.35) * 10%),var(--bg-surface));
+  --folio-edge:color-mix(in oklab,var(--folio-ink) calc(10% + var(--atmosphere-tint, 0.35) * 14%),var(--border-soft));
+  --folio-shadow:0 2px 6px -4px var(--border-strong),0 12px 26px -20px var(--border-strong);
   --folio-round:var(--r-lg);
   --folio-space:clamp(14px,1.35vw,24px);
   --folio-title:var(--fs-title);
-  --folio-label:var(--fs-body);
+  --folio-label:var(--fs-body-sm);
   --folio-ease:cubic-bezier(.22,.78,.18,1);
   --atelier-reveal:cubic-bezier(.16,1,.3,1);
   --atelier-pop:cubic-bezier(.28,1.32,.52,1);
@@ -66,8 +66,8 @@
   & .scene-atlas .title { --section-spot:url('../illustrations/atelier-inspiration-spot-256.webp'); }
   @media(min-width:769px) {
     & :is(.gallery-title,.showcase-heading h1,.library-header h1,.video-header h1,.studio-title h1,.scene-atlas .title)::before {
-      content:''; display:inline-block; vertical-align:middle;
-      width:2.45em; height:1.85em; margin-right:.4em;
+      content:''; display:inline-block; vertical-align:-0.14em;
+      width:1.45em; height:1.15em; margin-right:.35em;
       background:var(--section-spot) center / contain no-repeat;
     }
   }
@@ -206,8 +206,8 @@
   & .home-page:is(:lang(en),:lang(ja)) .home-hero .hero-muses { margin-top:var(--s-4); }
   & .hero-muses button img { border-radius:50%; border:1px solid var(--border-soft); margin-right:6px; }
   & .hero-muses button[aria-pressed=false] img { opacity:.78; }
-  & .home-page :is(.home-section-head,.journal-heading) { align-items:center; border-bottom:1px solid var(--folio-edge); padding-bottom:var(--s-3); }
-  & .home-page :is(.home-section-head,.journal-heading) h2 { font:var(--fw-semibold) var(--fs-title)/var(--lh-tight) var(--font-serif); }
+  & .home-page :is(.home-section-head,.journal-heading) { align-items:baseline; border-bottom:1px solid color-mix(in oklab, var(--border-soft) 72%, transparent); padding-bottom:var(--s-2); }
+  & .home-page :is(.home-section-head,.journal-heading) h2 { font:var(--fw-semibold) var(--fs-title-sm)/var(--lh-tight) var(--font-serif); letter-spacing:-0.015em; }
   & .chat-page .conversation-card {
     --room-tone:var(--character-accent,var(--accent));
     --room-wash:color-mix(in srgb,var(--room-tone) 8%,var(--bg-surface));
@@ -242,8 +242,8 @@
   & .control-page .control-start { background:var(--folio-paper); box-shadow:var(--folio-shadow); border-radius:var(--folio-round); }
   & .control-page .control-start h2 { font:600 var(--folio-title)/1.35 var(--font-serif); }
   & .control-page .control-start-steps li[data-done=true] { font-weight:var(--fw-regular); }
-  & .control-page .control-health { border-inline-start:3px solid var(--accent); }
-  & .control-page :is(.control-feature,.panel-card) { box-shadow:var(--folio-shadow); border-radius:var(--folio-round); }
+  & .control-page .control-health { border-inline-start:2px solid var(--accent); }
+  & .control-page :is(.control-feature,.panel-card) { box-shadow:none; border-radius:var(--folio-round); }
   & .control-page .control-feature-action { font-weight:var(--fw-regular); }
   & .appearance-dialog .appearance-heading { background:var(--folio-paper); padding:var(--s-4); }
   & .appearance-dialog .appearance-style-choices button[aria-checked=true] {

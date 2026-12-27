@@ -60,11 +60,14 @@ summary::-webkit-details-marker {
 /* 统计数字 / 进度 / 参数等机器数字纵向对齐，跳动时不左右抖 */
 :where(code, .mono, .fs-mono, .count, .stat, .seed) { font-variant-numeric: tabular-nums; }
 
-/* ── 排版节奏：叙事行宽 ──
+/* ── 排版节奏：叙事行宽与自然标点悬挂 ──
    subtitle / hint / note 等引导语限宽，避免整行撑满后阅读感散掉 */
 :where(.subtitle, .hint, .note, .page-subtitle) {
-  max-width: 62ch;
+  max-width: var(--measure-reading);
+  text-wrap: pretty;
+  hanging-punctuation: first allow-end;
 }
+:where(th) { text-wrap: balance; }
 
 /* ── 键盘快捷键徽章 (<kbd> Keyboard Shortcut Badge) ── */
 kbd {

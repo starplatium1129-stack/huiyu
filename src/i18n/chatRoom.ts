@@ -108,6 +108,8 @@ const roomMessages = {
   waitingWake: ['听候唤醒', 'Listening for wake word', 'ウェイクワードを待機中'],
   story: ['当前剧情', 'Current storyline', '現在のストーリー'],
   backToStory: ['返回原剧情', 'Back to original storyline', '元のストーリーに戻る'],
+  readingTypography: ['阅读排版', 'Reading typography', '読みやすさ設定'],
+  readingReset: ['恢复默认', 'Reset', '既定に戻す'],
 } as const
 
 export const chatRoomText = createTranslator(roomMessages)

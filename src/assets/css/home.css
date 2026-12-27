@@ -70,10 +70,9 @@
   z-index: var(--z-below);
   pointer-events: none;
   background:
-    radial-gradient(ellipse 42% 70% at 54% 52%, color-mix(in oklab, var(--hero-glow) 18%, transparent), transparent 72%),
-    radial-gradient(ellipse 36% 52% at 84% 26%, color-mix(in oklab, var(--hero-glow) 14%, transparent), transparent 70%);
+    radial-gradient(ellipse 42% 70% at 54% 52%, color-mix(in oklab, var(--hero-glow) calc(8% + var(--atmosphere-tint, 0.35) * 20%), transparent), transparent 72%),
+    radial-gradient(ellipse 36% 52% at 84% 26%, color-mix(in oklab, var(--hero-glow) calc(6% + var(--atmosphere-tint, 0.35) * 16%), transparent), transparent 70%);
   transform: translate3d(calc(var(--stage-px, 0) * -14px), calc(var(--stage-py, 0) * -10px), 0);
-  animation: hero-glow-breathe 13s var(--atmosphere-drift-timing, var(--ease-in-out)) infinite alternate;
 }
 .hero-copy {
   grid-area: 1 / 1;
@@ -159,7 +158,6 @@
 .hero-portrait-breath {
   position: absolute;
   inset: 0;
-  animation: hero-portrait-breathe 9.5s var(--hero-breath-timing, var(--ease-in-out)) infinite alternate;
 }
 /* Restrained specular sheen on pointer-initiated muse switch (never on first load or keyboard). */
 .hero-sheen {
@@ -175,7 +173,7 @@
 .hero-character.nene { object-position: center 22%; }
 .hero-character.natsume { object-position: center 12%; }
 .hero-stage-motes {
-  display: var(--hero-stage-mote-display, block);
+  display: none;
   position: absolute;
   inset: 0;
   z-index: var(--z-canvas);
@@ -234,8 +232,8 @@
     }
     @keyframes home-section-unfold {
       from {
-        opacity: 0.18;
-        transform: perspective(1200px) translate3d(0, 22px, 0) rotateX(3.5deg) scale(0.985);
+        opacity: 0.25;
+        transform: translate3d(0, 14px, 0);
       }
       to {
         opacity: 1;

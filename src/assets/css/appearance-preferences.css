@@ -2,6 +2,23 @@
 .appearance-dialog { position:fixed; inset:var(--desktop-chrome-height,0px) 0 0; width:min(480px,calc(100vw - 32px)); height:fit-content; max-height:min(680px,calc(100dvh - var(--desktop-chrome-height,0px) - 2 * var(--s-4))); margin:auto; padding:0; overflow:hidden; color:var(--text-primary); background:var(--bg-surface); border:1px solid var(--border-soft); border-radius:var(--r-xl); box-shadow:var(--shadow-lg); }
 .appearance-dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr); }
 .appearance-dialog::backdrop { background: var(--art-backdrop); backdrop-filter: var(--glass-filter-scrim); }
+/* 桌面宽屏改为右侧停靠抽屉 + 透明背板，调配色、字体、行距与氛围染色时可直视左侧画室实时变化。 */
+@media (min-width: 768px) {
+  .appearance-dialog {
+    --dialog-enter-x: 24px;
+    --dialog-enter-y: 0px;
+    inset: calc(var(--desktop-chrome-height, 0px) + var(--s-3)) var(--s-3) var(--s-3) auto;
+    width: min(392px, calc(100vw - 2 * var(--s-4)));
+    height: auto;
+    max-height: none;
+    margin: 0;
+  }
+  .appearance-dialog::backdrop {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
 .appearance-heading { display:flex; align-items:start; justify-content:space-between; gap:var(--s-4); padding:var(--s-3) var(--s-4); border-bottom:1px solid var(--border-soft); }
 .appearance-heading h2 { @apply tw:m-0 tw:text-title-sm tw:font-semibold; }
 .appearance-save-note { margin:var(--s-2) 0 0; @apply tw:text-secondary tw:text-label-xs tw:leading-body; }

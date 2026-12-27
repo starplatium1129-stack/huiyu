@@ -32,6 +32,37 @@
           :data-value="choice.value" @click.capture="captureOrigin">{{ t(choice.labelKey) }}</RadioGroupItem>
       </RadioGroupRoot>
     </fieldset>
+    <div v-if="themeStyle === 'atelier'" class="appearance-range-wrap">
+      <StudioSlider
+        :id="atmosphereId"
+        :model-value="atmosphereTint"
+        :min="0"
+        :max="100"
+        :step="5"
+        :label="t('atmosphereTint')"
+        unit="%"
+        :min-label="t('atmosphereSubtle')"
+        :max-label="t('atmosphereRich')"
+        :value-text="t('atmosphereTintValue', { value: atmosphereTint })"
+        @update:model-value="setAtmosphereTint"
+      />
+    </div>
+    <fieldset class="appearance-choice-field">
+      <legend>{{ t('readingFont') }}</legend>
+      <RadioGroupRoot v-model="selectedReadingFont" class="appearance-segments studio-segments" data-segment-keyboard="managed" :aria-label="t('readingFont')">
+        <AnimatedSelection />
+        <RadioGroupItem v-for="choice in readingFontChoices" :key="choice.value" :value="choice.value"
+          :data-value="choice.value">{{ t(choice.labelKey) }}</RadioGroupItem>
+      </RadioGroupRoot>
+    </fieldset>
+    <fieldset class="appearance-choice-field">
+      <legend>{{ t('readingDensity') }}</legend>
+      <RadioGroupRoot v-model="selectedReadingDensity" class="appearance-segments studio-segments" data-segment-keyboard="managed" :aria-label="t('readingDensity')">
+        <AnimatedSelection />
+        <RadioGroupItem v-for="choice in readingDensityChoices" :key="choice.value" :value="choice.value"
+          :data-value="choice.value">{{ t(choice.labelKey) }}</RadioGroupItem>
+      </RadioGroupRoot>
+    </fieldset>
     <fieldset class="appearance-choice-field">
       <legend>{{ t('motion') }}</legend>
       <RadioGroupRoot v-model="selectedMotion" class="appearance-segments studio-segments" data-segment-keyboard="managed" :aria-label="t('motion')">
@@ -92,7 +123,7 @@ const loadGlassMaterial = () => import('./GlassMaterialChoice.vue')
 import { useDesktopPreferences } from '@/composables/useDesktopInteraction'
 import { useDesktopZoom } from '@/composables/useDesktopZoom'
 defineProps<{ section: 'appearance' | 'keyboard' }>()
-const { themeMode, themeStyle, themePalette, motionMode, reducedGlass, setThemeMode, setThemeStyle, setThemePalette, setMotionMode, setReducedGlass } = useDesktopPreferences()
+const { themeMode, themeStyle, themePalette, motionMode, reducedGlass, atmosphereTint, readingFont, readingDensity, setThemeMode, setThemeStyle, setThemePalette, setMotionMode, setReducedGlass, setAtmosphereTint, setReadingFont, setReadingDensity } = useDesktopPreferences()
 // Focus can also come from a cancelled press or dialog restoration. Only
 // confirm a keyboard move handled by Reka, after it has moved the tab stop.
 function onChoiceKeydown(event: KeyboardEvent) {
@@ -129,8 +160,11 @@ function consumeOrigin() {
 const selectedStyle = computed({ get: () => themeStyle.value, set: value => setThemeStyle(value, consumeOrigin()) })
 const selectedPalette = computed({ get: () => themePalette.value, set: value => setThemePalette(value, consumeOrigin()) })
 const selectedMotion = computed({ get: () => motionMode.value, set: setMotionMode })
+const selectedReadingFont = computed({ get: () => readingFont.value, set: setReadingFont })
+const selectedReadingDensity = computed({ get: () => readingDensity.value, set: setReadingDensity })
 const { available: zoomAvailable, zoom, error: zoomError, setZoom } = useDesktopZoom()
 const zoomId = useId()
+const atmosphereId = useId()
 const studioThemeChoices = [
   { value: 'system', labelKey: 'system' },
   { value: 'light', labelKey: 'light' },
@@ -156,5 +190,15 @@ const motionChoices = [
   { value: 'system', labelKey: 'system' },
   { value: 'full', labelKey: 'fullMotion' },
   { value: 'reduce', labelKey: 'reducedMotion' },
+] as const
+const readingFontChoices = [
+  { value: 'sans', labelKey: 'readingFontSans' },
+  { value: 'serif', labelKey: 'readingFontSerif' },
+  { value: 'kai', labelKey: 'readingFontKai' },
+] as const
+const readingDensityChoices = [
+  { value: 'compact', labelKey: 'readingCompact' },
+  { value: 'comfortable', labelKey: 'readingComfortable' },
+  { value: 'relaxed', labelKey: 'readingRelaxed' },
 ] as const
 </script>

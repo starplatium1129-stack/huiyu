@@ -73,7 +73,7 @@ const TEXT_TOKENS = [
   '--mood-joy-text', '--mood-love-text', '--mood-calm-text',
   '--mood-sad-text', '--mood-tension-text', '--mood-warmth-text',
   '--nene-violet', '--natsume-amber', '--accent', '--accent-violet',
-  '--text-primary', '--text-secondary', '--text-muted', '--text-disabled'
+  '--text-primary', '--text-reading', '--text-secondary', '--text-muted', '--text-disabled'
 ];
 
 // 解开 var(--x) 别名链,拿到最终字面值

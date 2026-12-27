@@ -21,7 +21,13 @@ function readThemeStyle(value: unknown): ThemeStyle {
 type ThemePalette = 'default' | 'yozakura'
 type MotionMode = 'system' | 'full' | 'reduce'
 export type GlassMode = 'light' | 'liquid'
+export type ReadingFont = 'sans' | 'serif' | 'kai'
+export type ReadingDensity = 'compact' | 'comfortable' | 'relaxed'
 const KEY = 'atelier-desktop-appearance-v1'
+const KNOWN_APPEARANCE_KEYS = new Set([
+  'theme', 'style', 'palette', 'motion', 'reducedGlass', 'glass', 'glassTint',
+  'atmosphereTint', 'readingFont', 'readingDensity', 'uiLocale',
+])
 const themeMode = ref<ThemeMode>('system')
 const themeStyle = ref<ThemeStyle>('atelier')
 const themePalette = ref<ThemePalette>('default')
@@ -29,7 +35,11 @@ const motionMode = ref<MotionMode>('system')
 const reducedGlass = ref(false)
 const glassMode = ref<GlassMode>('light')
 const glassTint = ref(35)
+const atmosphereTint = ref(35)
+const readingFont = ref<ReadingFont>('sans')
+const readingDensity = ref<ReadingDensity>('comfortable')
 const effectiveGlassMode = ref<GlassMode>('light')
+let preservedAppearanceFields: Record<string, unknown> = {}
 let customTokenPack: ThemeTokenPack | null = null
 let displayedTokenPack: ThemeTokenPack | null = null
 let initialized = false
@@ -37,13 +47,34 @@ let lastAppearance: string | null | undefined
 let storedUiLocale: UiLocale | undefined
 let currentRouteName: (() => string | undefined) | undefined
 
+function readReadingFont(value: unknown): ReadingFont {
+  return value === 'serif' || value === 'kai' ? value : 'sans'
+}
+function readReadingDensity(value: unknown): ReadingDensity {
+  return value === 'compact' || value === 'relaxed' ? value : 'comfortable'
+}
+function normalizedTint(value: unknown) { return typeof value === 'number' && Number.isFinite(value) ? Math.round(Math.max(0, Math.min(100, value))) : 35 }
+
 // i18n-ignore: fallback label only; appearance labelKind is translated reactively in settingWrites/UI
 export const appearanceWriter = createSettingWriter(KEY, '外观设置', 'appearance')
 function save(delay = 0) {
-  lastAppearance = JSON.stringify({ theme: themeMode.value, style: themeStyle.value, palette: themePalette.value, motion: motionMode.value, reducedGlass: reducedGlass.value, glass: glassMode.value, glassTint: glassTint.value, uiLocale: storedUiLocale })
+  lastAppearance = JSON.stringify({
+    ...preservedAppearanceFields,
+    theme: themeMode.value,
+    style: themeStyle.value,
+    palette: themePalette.value,
+    motion: motionMode.value,
+    reducedGlass: reducedGlass.value,
+    glass: glassMode.value,
+    glassTint: glassTint.value,
+    atmosphereTint: atmosphereTint.value,
+    readingFont: readingFont.value,
+    readingDensity: readingDensity.value,
+    uiLocale: storedUiLocale,
+  })
   appearanceWriter.save(lastAppearance, delay)
 }
-function normalizedGlassTint(value: unknown) { return typeof value === 'number' && Number.isFinite(value) ? Math.round(Math.max(0, Math.min(100, value))) : 35 }
+function normalizedGlassTint(value: unknown) { return normalizedTint(value) }
 
 function syncThemeTokenPack(root: HTMLElement) {
   if (!customTokenPack && !displayedTokenPack) return
@@ -76,6 +107,7 @@ export function initializeDesktopPreferences(preview?: DesktopBootVisuals['appea
   let reading = false
   let lastLegacy: string | null | undefined
   let tintFrame = 0
+  let atmosphereFrame = 0
   let daylightTimer: ReturnType<typeof setTimeout> | undefined
   function read(firstPaint?: DesktopBootVisuals['appearance']) {
     let locale: unknown
@@ -87,6 +119,13 @@ export function initializeDesktopPreferences(preview?: DesktopBootVisuals['appea
       lastAppearance = raw
       lastLegacy = legacy
       const saved = firstPaint ?? JSON.parse(raw || 'null')
+      if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+        preservedAppearanceFields = Object.fromEntries(
+          Object.entries(saved as Record<string, unknown>).filter(([key]) => !KNOWN_APPEARANCE_KEYS.has(key)),
+        )
+      } else {
+        preservedAppearanceFields = {}
+      }
       locale = saved?.uiLocale
       themeMode.value = ['system', 'dark', 'light', 'daylight'].includes(saved?.theme) ? saved.theme : legacy === 'dark' || legacy === 'light' ? legacy : 'system'
       themeStyle.value = readThemeStyle(saved?.style)
@@ -95,7 +134,10 @@ export function initializeDesktopPreferences(preview?: DesktopBootVisuals['appea
       reducedGlass.value = saved?.reducedGlass === true
       glassMode.value = saved?.glass === 'liquid' ? 'liquid' : 'light'
       glassTint.value = normalizedGlassTint(saved?.glassTint)
-    } catch { themeMode.value = theme.value; themeStyle.value = 'atelier'; themePalette.value = 'default'; motionMode.value = 'system'; reducedGlass.value = false; glassMode.value = 'light'; glassTint.value = 35 }
+      atmosphereTint.value = normalizedTint(saved?.atmosphereTint)
+      readingFont.value = readReadingFont(saved?.readingFont)
+      readingDensity.value = readReadingDensity(saved?.readingDensity)
+    } catch { preservedAppearanceFields = {}; themeMode.value = theme.value; themeStyle.value = 'atelier'; themePalette.value = 'default'; motionMode.value = 'system'; reducedGlass.value = false; glassMode.value = 'light'; glassTint.value = 35; atmosphereTint.value = 35; readingFont.value = 'sans'; readingDensity.value = 'comfortable' }
     finally { reading = false }
     storedUiLocale = isUiLocale(locale) ? locale : undefined
     applyUiLocale(storedUiLocale)
@@ -136,19 +178,32 @@ export function initializeDesktopPreferences(preview?: DesktopBootVisuals['appea
     effectiveGlassMode.value = lowGlass ? 'light' : glassMode.value
     if (root.dataset.glassMaterial !== effectiveGlassMode.value) root.dataset.glassMaterial = effectiveGlassMode.value
     root.style.setProperty('--glass-tint', String(glassTint.value / 100))
+    root.style.setProperty('--atmosphere-tint', String(atmosphereTint.value / 100))
+    if (readingFont.value === 'sans') delete root.dataset.readingFont
+    else if (root.dataset.readingFont !== readingFont.value) root.dataset.readingFont = readingFont.value
+    if (readingDensity.value === 'comfortable') delete root.dataset.readingDensity
+    else if (root.dataset.readingDensity !== readingDensity.value) root.dataset.readingDensity = readingDensity.value
     syncThemeTokenPack(root)
     if (motionChanged) window.dispatchEvent(new Event('atelier:motion-preference'))
     return loadThemeStyle()
   }
   read(preview)
   const appearanceReady = apply()
-  watch([themeMode, themeStyle, themePalette, motionMode, reducedGlass, glassMode], () => { if (!reading) { save(); apply() } }, { flush: 'sync' })
+  watch([themeMode, themeStyle, themePalette, motionMode, reducedGlass, glassMode, readingFont, readingDensity], () => { if (!reading) { save(); apply() } }, { flush: 'sync' })
   // Tint previews coalesce CSS updates per frame and debounce storage writes to keep slider dragging lockstep smooth.
   watch(glassTint, () => {
     if (reading) return
     if (!tintFrame) tintFrame = requestAnimationFrame(() => {
       tintFrame = 0
       document.documentElement.style.setProperty('--glass-tint', String(glassTint.value / 100))
+    })
+    save(180)
+  }, { flush: 'sync' })
+  watch(atmosphereTint, () => {
+    if (reading) return
+    if (!atmosphereFrame) atmosphereFrame = requestAnimationFrame(() => {
+      atmosphereFrame = 0
+      document.documentElement.style.setProperty('--atmosphere-tint', String(atmosphereTint.value / 100))
     })
     save(180)
   }, { flush: 'sync' })
@@ -210,8 +265,16 @@ export function useDesktopPreferences() {
   return {
     themeMode: readonly(themeMode), themeStyle: readonly(themeStyle), themePalette: readonly(themePalette), motionMode: readonly(motionMode), reducedGlass: readonly(reducedGlass),
     glassMode: readonly(glassMode), effectiveGlassMode: readonly(effectiveGlassMode), glassTint: readonly(glassTint),
+    atmosphereTint: readonly(atmosphereTint), readingFont: readonly(readingFont), readingDensity: readonly(readingDensity),
     setGlassMode(value: GlassMode) { glassMode.value = value === 'liquid' ? 'liquid' : 'light' },
     setGlassTint(value: number) { glassTint.value = normalizedGlassTint(value) },
+    setAtmosphereTint(value: number) { atmosphereTint.value = normalizedTint(value) },
+    setReadingFont(value: ReadingFont) { readingFont.value = readReadingFont(value) },
+    setReadingDensity(value: ReadingDensity) { readingDensity.value = readReadingDensity(value) },
+    resetReadingTypography() {
+      readingFont.value = 'sans'
+      readingDensity.value = 'comfortable'
+    },
     /** Preview a validated, optional JSON pack. No implicit persistence or import. */
     setThemeTokenPack(input: unknown) {
       customTokenPack = input === null ? null : parseThemeTokenPack(input)

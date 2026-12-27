@@ -23,6 +23,7 @@ export const loadChatModelControls = () => import('@/components/ChatModelControl
 export const loadChatApiSettings = () => import('@/components/ChatApiSettings.vue')
 export const loadSpeechInputSettings = () => import('@/components/SpeechInputSettings.vue')
 export const loadSpeechPopover = () => import('@/components/ui/StudioPopover.vue')
+export const loadChatReadingControls = () => import('@/components/ChatReadingControls.vue')
 
 // These panels mount only after a menu action; load their component CSS then too.
 export const roomToolLoaders = {

@@ -86,6 +86,7 @@
         '<div class="nav-more-menu">' + secondary + '</div>' +
       '</details>';
     loadLocalStatus(d);
+    if (current === 'docs') mountDocsTickToc();
 
     let inner = host.closest('.nav-inner');
     if (inner && !inner.querySelector('.nav-menu-toggle')) {
@@ -130,6 +131,72 @@
           toggle.focus();
         }
       });
+    }
+  }
+
+  function mountDocsTickToc() {
+    if (document.querySelector('.docs-tick-toc')) return;
+    const main = document.querySelector<HTMLElement>('main.page');
+    if (!main) return;
+    const headings = Array.from(main.querySelectorAll<HTMLHeadingElement>('h2'))
+      .filter(h => (h.textContent || '').trim().length > 0);
+    if (headings.length < 3) return;
+    headings.forEach((h, index) => {
+      if (!h.id) h.id = 'doc-sec-' + (index + 1);
+    });
+    const nav = document.createElement('nav');
+    nav.className = 'docs-tick-toc';
+    nav.setAttribute('aria-label', '本页目录');
+
+    const rail = document.createElement('div');
+    rail.className = 'docs-tick-rail';
+    rail.setAttribute('aria-hidden', 'true');
+
+    const panel = document.createElement('div');
+    panel.className = 'docs-tick-panel';
+    const title = document.createElement('p');
+    title.className = 'docs-tick-title';
+    title.textContent = '本页目录';
+    const list = document.createElement('ol');
+    list.className = 'docs-tick-list';
+
+    const bars: HTMLSpanElement[] = [];
+    const links: HTMLAnchorElement[] = [];
+    headings.forEach((heading, index) => {
+      const bar = document.createElement('span');
+      bar.className = 'docs-tick-bar' + (index === 0 ? ' is-active' : '');
+      rail.appendChild(bar);
+      bars.push(bar);
+
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.textContent = (heading.textContent || '').trim();
+      if (index === 0) link.setAttribute('aria-current', 'location');
+      item.appendChild(link);
+      list.appendChild(item);
+      links.push(link);
+    });
+    panel.append(title, list);
+    nav.append(rail, panel);
+    document.body.appendChild(nav);
+
+    const setActive = (activeIndex: number) => {
+      bars.forEach((bar, i) => bar.classList.toggle('is-active', i === activeIndex));
+      links.forEach((link, i) => {
+        if (i === activeIndex) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    if (typeof IntersectionObserver !== 'undefined') {
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(e => e.isIntersecting);
+        if (!visible.length) return;
+        const topEntry = visible.reduce((a, b) => a.boundingClientRect.top < b.boundingClientRect.top ? a : b);
+        const idx = headings.indexOf(topEntry.target as HTMLHeadingElement);
+        if (idx >= 0) setActive(idx);
+      }, { rootMargin: '-14% 0px -70% 0px', threshold: 0 });
+      headings.forEach(h => observer.observe(h));
     }
   }
 

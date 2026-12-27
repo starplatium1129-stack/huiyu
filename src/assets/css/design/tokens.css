@@ -74,6 +74,8 @@
 
   /* ---- Text ---- */
   --text-primary:   #f4efe9;
+  /* 长文与对话正文墨色：较主标题柔和约 8% 亮度，拉出编辑级版面灰度层次，四表面均 >10:1。 */
+  --text-reading:   #e0dad2;
   --text-secondary: #b3ada6;
   /* 占位/说明。合成到 --bg-elevated 仍 ≥4.5:1。 */
   --text-muted:     #948e88;
@@ -153,30 +155,35 @@
   --mood-warmth-text:   var(--mood-warmth);
 
   /* ---- Typography ---- */
-  --font-sans:      -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-sans:      "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
   --font-mono:      "JetBrains Mono", "Fira Code", "Consolas", monospace;
   --font-display:   var(--font-sans);
-  /* 首页、章节、角色主名与短台词；长文和控件仍用 sans。优先矢量中/日文衬线，避免 Windows 直落点阵宋体。 */
-  --font-serif:     "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STZhongsong", "STSong", "FangSong", "Yu Mincho", "Hiragino Mincho ProN", "SimSun", Georgia, serif;
-  --font-serif-jp:  "Yu Mincho", "Hiragino Mincho ProN", "Source Han Serif JP", "Noto Serif JP", "Noto Serif CJK JP", var(--font-serif);
+  /* 优先矢量中/日文衬线，移除 Windows 点阵 SimSun 回退，缺失时优雅落回矢量黑体。 */
+  --font-serif:     "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "Yu Mincho", Georgia, "Microsoft YaHei UI", serif;
+  --font-serif-jp:  "Yu Mincho", "Hiragino Mincho ProN", "Source Han Serif JP", "Noto Serif JP", var(--font-serif);
+  --font-kai:       "LXGW WenKai", "LXGW WenKai GB", "Kaiti SC", "KaiTi", var(--font-serif);
+  --font-reading:        var(--font-sans);
+  --reading-font-scale:  1;
+  --reading-line-height: var(--lh-loose);
+  --measure-reading:     40rem;
+  --measure-wide:        48rem;
+  --atmosphere-tint:     0.35;
 
   /* ---- Font size scale (DESIGN.md §Typography 的运行时实现) ----
-     在默认 15px 根字号（html 93.75%）下严格收敛到 13 / 15 / 18 / 24 / 32 五档：
-     13px (0.8667rem) 元数据与标签 | 15px (1rem) 正文与常规按钮
-     18px (1.2rem)    小标题/卡题 | 24px (1.6rem) 区块与页标题 | 32px (2.1333rem) 展示大标题
-     只用这些档位。新增字号前先确认现有档位不够用。 */
-  --fs-mono-xs:  0.8667rem; /* 13px */
-  --fs-mono-sm:  0.8667rem; /* 13px */
-  --fs-label-xs: 0.8667rem; /* 13px */
-  --fs-label-sm: 0.8667rem; /* 13px */
-  --fs-label:    0.8667rem; /* 13px */
-  --fs-body-sm:  1rem;      /* 15px */
-  --fs-body:     1rem;      /* 15px */
-  --fs-body-lg:  1rem;      /* 15px */
-  --fs-title-xs: 1.2rem;    /* 18px */
-  --fs-title-sm: 1.2rem;    /* 18px */
-  --fs-title:    1.6rem;    /* 24px */
-  --fs-display:  2.1333rem; /* 32px */
+     在默认 15px 根字号（html 93.75%）下解耦工作台密集区（12 / 13 / 14px）与阅读展示区
+     （15 / 16 / 17 / 20 / 24 / 32px），避免表单控件、角标与正文挤在同一档被迫滥用描边与大字距。 */
+  --fs-mono-xs:  0.8rem;    /* 12px 微角标 / 快捷键 / 时间戳 */
+  --fs-mono-sm:  0.8667rem; /* 13px 行内代码 / 紧凑等宽 */
+  --fs-label-xs: 0.8rem;    /* 12px 眉标 / 辅助元数据 */
+  --fs-label-sm: 0.8667rem; /* 13px 表单 hint / 次级按钮 */
+  --fs-label:    0.9333rem; /* 14px 工作台控件标签 / 导航项 / 密集列表 */
+  --fs-body-sm:  0.9333rem; /* 14px 工作台紧凑正文与按钮 */
+  --fs-body:     1rem;      /* 15px 标准正文 */
+  --fs-body-lg:  1.0667rem; /* 16px 长文阅读与导语 */
+  --fs-title-xs: 1.1333rem; /* 17px 小节标题 / 卡题 */
+  --fs-title-sm: 1.3333rem; /* 20px 区块标题 h2 */
+  --fs-title:    1.6rem;    /* 24px 页标题 */
+  --fs-display:  2.1333rem; /* 32px 展示大标题 */
   /* 装饰性字形槽(空状态占位图标、画面回退符),不参与文字层级 */
   --fs-glyph:    2rem;
   --fs-glyph-lg: 3rem;
@@ -333,6 +340,7 @@
   --border-soft: rgba(232, 238, 255, 0.09);
   --border-strong: rgba(232, 238, 255, 0.18);
   --text-primary: #f5f2ee;
+  --text-reading: #e2dfe9;
   --text-secondary: #b7bac8;
   --text-muted: #989daf;
   --text-inverse: #18141b;
@@ -377,9 +385,11 @@
   --accent-contextual: var(--accent-contextual-neutral, var(--text-primary));
 }
 
-:root[data-windows-desktop]:not([data-theme-style='terraria']) {
-  --font-sans:"Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
-}
+/* 阅读排版偏好：仅作用于长文与酒馆阅读区，不打乱密集工具条几何。 */
+:root[data-reading-font='serif'] { --font-reading: var(--font-serif); }
+:root[data-reading-font='kai'] { --font-reading: var(--font-kai); }
+:root[data-reading-density='compact'] { --reading-font-scale: .9333; --reading-line-height: 1.55; }
+:root[data-reading-density='relaxed'] { --reading-font-scale: 1.0667; --reading-line-height: 1.88; }
 
 /* Japanese typography: prefer native JP glyph shapes and strict kinsoku line-breaking. */
 :root:lang(ja) {

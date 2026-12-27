@@ -23,6 +23,7 @@
   --border-soft: rgba(34, 28, 30, .09);
   --border-strong: rgba(34, 28, 30, .19);
   --text-primary: #1b181a;
+  --text-reading: #342f32;
   --text-secondary: #5f585b;
   --text-muted: #6a6266;
   --text-disabled: #6a6266;
@@ -84,6 +85,7 @@
   --border-soft: rgba(28, 26, 38, .08);
   --border-strong: rgba(28, 26, 38, .17);
   --text-primary: #1b1a20;
+  --text-reading: #33303b;
   --text-secondary: #575461;
   --text-muted: #656270;
   --text-disabled: #656270;

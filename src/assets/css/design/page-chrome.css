@@ -76,10 +76,20 @@
 /* ============================================================
    Typography
    ============================================================ */
-h1, h2, h3, h4 { @apply tw:leading-tight tw:font-semibold; }
-h2 { @apply tw:text-title tw:mb-s-4; }
-h3 { @apply tw:text-title-sm tw:mb-s-3; }
-p  { @apply tw:text-secondary tw:mb-s-3; }
+h1, h2, h3, h4 {
+  @apply tw:leading-tight tw:font-semibold;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h2 { @apply tw:text-title-sm tw:mb-s-3; }
+h3 { @apply tw:text-title-xs tw:mb-s-2; }
+p  {
+  @apply tw:text-secondary tw:mb-s-3;
+  text-wrap: pretty;
+}
+.page :is(h2, h3) { scroll-margin-top: calc(var(--desktop-chrome-height, 0px) + var(--app-navigation-height, 64px) + var(--s-4)); }
+.page :is(> h2, section > h2):not(:first-child) { margin-top: var(--s-7); }
+.page :is(> h3, section > h3):not(:first-child) { margin-top: var(--s-5); }
 
 .section { @apply tw:mb-s-7; }
 
@@ -91,20 +101,25 @@ p  { @apply tw:text-secondary tw:mb-s-3; }
 
 /* ---- Quote block ---- */
 blockquote {
-  border-left: 3px solid var(--accent);
+  border-left: 2px solid var(--accent);
   padding: var(--s-3) var(--s-4);
-  background: var(--accent-soft);
+  background: color-mix(in oklab, var(--accent) 7%, var(--bg-surface));
   border-radius: 0 var(--r-md) var(--r-md) 0;
   margin: var(--s-4) 0;
-  @apply tw:italic tw:text-primary;
+  color: var(--text-reading);
+  font-family: var(--font-reading);
+  font-style: normal;
+  text-wrap: pretty;
+  hanging-punctuation: first allow-end;
 }
+:root:lang(en) blockquote { font-style: italic; }
 
 /* ---- Code ---- */
 code {
   @apply tw:font-mono;
   background: var(--bg-elevated);
   padding: 2px 6px; @apply tw:rounded-sm;
-  font-size: 0.88em; @apply tw:text-accent;
+  font-size: 0.86em; @apply tw:text-accent;
 }
 pre {
   background: var(--bg-deep);

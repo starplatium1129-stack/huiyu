@@ -229,20 +229,24 @@
 .chat-page .message-bubble {
   @apply tw:relative;
   max-width: 100%;
-  padding: 10px 13px;
+  padding: var(--s-3) var(--s-4);
   border: 1px solid var(--border-soft);
   /* bubble tail: tighten corner toward avatar */
   border-radius: var(--r-terminal) var(--r-lg) var(--r-lg) var(--r-lg);
-  background: linear-gradient(145deg, var(--accent-soft), transparent 32%), var(--bg-surface);
-  @apply tw:text-primary tw:text-body-sm tw:leading-loose tw:whitespace-pre-wrap;
+  background: var(--bg-surface);
+  color: var(--text-reading);
+  font-family: var(--font-reading);
+  font-size: calc(var(--fs-body) * var(--reading-font-scale, 1));
+  line-height: var(--reading-line-height, var(--lh-loose));
+  @apply tw:whitespace-pre-wrap;
   word-break: break-word;
 }
-/* 角色消息：左侧角色色渐变条（::before 独立于 speaking 边框，不冲突） */
+/* 角色消息：左侧角色色微细竖标，保持阅读面纯净。 */
 .chat-page .message:not(.user) .message-bubble::before {
   content: "";
-  @apply tw:absolute tw:left-[-1px] tw:top-[14px] tw:bottom-[14px] tw:w-[3px] tw:rounded-pill;
-  background: linear-gradient(180deg, var(--character-accent), color-mix(in srgb, var(--character-accent) 38%, var(--accent)));
-  opacity: .8;
+  @apply tw:absolute tw:left-[-1px] tw:top-[14px] tw:bottom-[14px] tw:w-[2px] tw:rounded-pill;
+  background: var(--character-accent);
+  opacity: .55;
 }
 
 .chat-page .message.user .message-bubble {

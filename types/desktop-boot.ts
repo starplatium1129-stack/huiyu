@@ -12,6 +12,9 @@ export interface DesktopBootVisuals {
     reducedGlass: boolean
     glass: 'light' | 'liquid'
     glassTint: number
+    atmosphereTint?: number
+    readingFont?: 'sans' | 'serif' | 'kai'
+    readingDensity?: 'compact' | 'comfortable' | 'relaxed'
     uiLocale: 'zh-CN' | 'en' | 'ja'
   }>
 }

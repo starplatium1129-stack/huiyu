@@ -199,6 +199,23 @@
                 </div>
               </component>
             </AsyncPanel>
+            <AsyncPanel v-if="!compactHeader" class="room-reading-popover-loader" :loader="loadSpeechPopover" :label="c('readingTypography')" v-slot="{ component: popoverComponent }">
+              <component :is="popoverComponent" v-model:open="readingPopoverOpen" :label="c('readingTypography')" side="bottom" align="end" content-class="room-reading-popover">
+                <template #trigger>
+                  <button
+                    class="btn btn-ghost room-reading-trigger"
+                    type="button"
+                    :aria-label="c('readingTypography')"
+                    :title="c('readingTypography')"
+                  >
+                    <span class="room-reading-glyph" aria-hidden="true">Aa</span>
+                  </button>
+                </template>
+                <AsyncPanel v-if="readingPopoverOpen" :loader="loadChatReadingControls" :label="c('readingTypography')" v-slot="{ component: readingComponent }">
+                  <component :is="readingComponent" />
+                </AsyncPanel>
+              </component>
+            </AsyncPanel>
             <StudioTooltip v-if="!compactHeader" :content="c('rp')"><button class="btn btn-ghost room-rp-trigger" type="button" :aria-label="c('rp')" :aria-pressed="roomPanel === 'rp'" :data-rp-active="rpActive || undefined" @click="openRoomPanel('rp')"><ArchiveIcon name="wand" /></button></StudioTooltip>
             <StudioTooltip :content="immersive ? c('expand') : c('focus')"><button class="btn btn-ghost" type="button" :aria-label="immersive ? c('expand') : c('focus')" :aria-pressed="immersive" @click="toggleImmersive"><ArchiveIcon :name="immersive ? 'chat' : 'moon'" /></button></StudioTooltip>
             <StudioTooltip v-if="!compactHeader" :content="cs(clearLabel)"><button class="btn btn-ghost" type="button" :aria-label="cs(clearLabel)" :aria-busy="clearBusy" :disabled="busy || storyBusy || chatMutationBusy" @click="clearCharacterConversation"><ArchiveIcon name="broom" /></button></StudioTooltip>
@@ -380,6 +397,7 @@ import { buildChatExtraPayload, useChatAutoSummary } from '@/composables/chat/us
 import {
   loadChatApiSettings,
   loadChatModelControls,
+  loadChatReadingControls,
   loadSpeechInputSettings,
   loadSpeechPopover,
   roomToolLoaders,
@@ -499,6 +517,7 @@ function openStoryReplay() {
 }
 watch([activeChar, branchId], () => { storyReplayOpen.value = false })
 const voicePopoverOpen = ref(false)
+const readingPopoverOpen = ref(false)
 const voiceEngineSummary = computed(() => {
   const id = voice.availability.value.engineId
   if (id === 'off') return c('voiceOff')

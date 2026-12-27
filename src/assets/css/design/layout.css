@@ -6,7 +6,14 @@
    必须用相对单位:写死 15px 会把整套 rem 锚在 px 上,
    用户在浏览器里设的默认字号完全失效(SC 1.4.4)。
    93.75% ≈ 15px @ 16px 默认,视觉保持原样但跟随用户设置缩放。 */
-html { font-size: 93.75%; scroll-behavior: smooth; }
+html {
+  font-size: 93.75%;
+  scroll-behavior: smooth;
+  font-optical-sizing: auto;
+  font-synthesis-style: none;
+  text-autospace: normal;
+  text-spacing-trim: trim-start;
+}
 
 body {
   @apply tw:font-sans;

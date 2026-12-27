@@ -63,11 +63,9 @@
   flex: 1;
   @apply tw:items-end tw:justify-center tw:min-h-[390px] tw:overflow-hidden;
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--on-art-line) 22%, transparent) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(color-mix(in srgb, var(--on-art-line) 22%, transparent) 1px, transparent 1px) 0 0 / 32px 32px,
-    radial-gradient(circle at 22% 68%, color-mix(in srgb, var(--character-accent) 14%, transparent), transparent 42%),
-    radial-gradient(circle at 78% 30%, color-mix(in srgb, var(--character-accent) 10%, transparent), transparent 38%),
-    radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--character-accent) 18%, transparent), transparent 55%),
+    radial-gradient(circle at 24% 66%, color-mix(in oklab, var(--character-accent) calc(8% + var(--atmosphere-tint, 0.35) * 14%), transparent), transparent 46%),
+    radial-gradient(circle at 76% 28%, color-mix(in oklab, var(--character-accent) calc(6% + var(--atmosphere-tint, 0.35) * 10%), transparent), transparent 42%),
+    radial-gradient(circle at 50% 24%, color-mix(in oklab, var(--character-accent) calc(10% + var(--atmosphere-tint, 0.35) * 16%), transparent), transparent 56%),
     var(--stage-violet);
 }
 
@@ -80,7 +78,7 @@
   z-index: var(--z-below);
   inset: 12% 12% 0;
   border-radius: 50% 50% 0 0;
-  background: radial-gradient(ellipse at center bottom, color-mix(in srgb, var(--character-accent) 18%, transparent), transparent 67%);
+  background: radial-gradient(ellipse at center bottom, color-mix(in oklab, var(--character-accent) 16%, transparent), transparent 67%);
   content: "";
   filter: blur(12px);
   opacity: .9;
@@ -90,29 +88,23 @@
   @apply tw:absolute;
   z-index: 0;
   inset: 0;
-  background:
-    linear-gradient(90deg, transparent 0 11%, color-mix(in srgb, var(--character-accent) 10%, transparent) 11% 11.3%, transparent 11.3% 88%, color-mix(in srgb, var(--character-accent) 10%, transparent) 88% 88.3%, transparent 88.3%),
-    linear-gradient(180deg, transparent 0 23%, color-mix(in srgb, var(--character-accent) 8%, transparent) 23% 23.2%, transparent 23.2%);
+  background: none;
   content: "";
-  opacity: .7;
+  opacity: 0;
   @apply tw:pointer-events-none;
 }
 
 .chat-page .portrait-stage[data-character="natsume"] {
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--on-art-line) 18%, transparent) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(color-mix(in srgb, var(--on-art-line) 18%, transparent) 1px, transparent 1px) 0 0 / 32px 32px,
-    radial-gradient(circle at 26% 66%, color-mix(in srgb, var(--natsume-amber) 15%, transparent), transparent 44%),
-    radial-gradient(circle at 74% 28%, color-mix(in srgb, var(--natsume-amber) 10%, transparent), transparent 38%),
-    radial-gradient(circle at 50% 23%, color-mix(in srgb, var(--natsume-amber) 18%, transparent), transparent 54%),
+    radial-gradient(circle at 26% 66%, color-mix(in oklab, var(--natsume-amber) calc(8% + var(--atmosphere-tint, 0.35) * 14%), transparent), transparent 46%),
+    radial-gradient(circle at 74% 28%, color-mix(in oklab, var(--natsume-amber) calc(6% + var(--atmosphere-tint, 0.35) * 10%), transparent), transparent 42%),
+    radial-gradient(circle at 50% 23%, color-mix(in oklab, var(--natsume-amber) calc(10% + var(--atmosphere-tint, 0.35) * 16%), transparent), transparent 56%),
     var(--stage-amber);
 }
 
 .chat-page .portrait-stage[data-character="natsume"]::after {
-  background:
-    linear-gradient(90deg, transparent 0 24%, color-mix(in srgb, var(--natsume-amber) 12%, transparent) 24% 24.4%, transparent 24.4% 75.6%, color-mix(in srgb, var(--natsume-amber) 12%, transparent) 75.6% 76%, transparent 76%),
-    linear-gradient(180deg, transparent 0 27%, color-mix(in srgb, var(--natsume-amber) 10%, transparent) 27% 27.3%, transparent 27.3% 63%, color-mix(in srgb, var(--natsume-amber) 8%, transparent) 63% 63.3%, transparent 63.3%);
-  opacity: .85;
+  background: none;
+  opacity: 0;
 }
 
 .chat-page .room-signal {
@@ -120,20 +112,18 @@
   z-index: var(--z-raised);
   @apply tw:top-s-4 tw:left-s-4 tw:max-w-[58%];
   padding: 8px 10px 8px 8px;
-  border: 1px solid color-mix(in srgb, var(--character-accent) 22%, transparent);
-  border-radius: var(--r-terminal) var(--r-sm) var(--r-sm) var(--r-terminal);
-  background: color-mix(in srgb, var(--bg-deep) 70%, transparent);
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--bg-deep) 34%, transparent);
+  border: 1px solid color-mix(in oklab, var(--character-accent) 20%, transparent);
+  border-radius: var(--r-md);
+  background: color-mix(in oklab, var(--bg-deep) 74%, transparent);
+  box-shadow: var(--shadow-sm);
   @apply tw:text-muted;
   backdrop-filter: var(--glass-filter-scrim);
   @apply tw:pointer-events-none;
 }
 
 .chat-page .room-signal::after {
-  @apply tw:absolute tw:top-[-4px] tw:right-[8px] tw:w-[18px] tw:h-[7px];
-  background: color-mix(in srgb, var(--character-accent) 30%, transparent);
-  content: "";
-  transform: rotate(2deg);
+  display: none;
+  content: none;
 }
 
 .chat-page .room-signal span,

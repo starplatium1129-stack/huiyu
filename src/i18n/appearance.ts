@@ -60,6 +60,18 @@ const messages = {
   openSettingsFailed: ["外观设置暂时无法打开，请重试。", "Couldn't open appearance settings. Please retry.", "外観設定を開けませんでした。再試行してください。"],
   moveGlassLens: ["移动玻璃透镜", "Move glass lens", "ガラスレンズを移動"],
   glassLensHint: ["拖动透镜，或用方向键移动，观察窗框的弯折。", "Drag the lens or use arrow keys to see how the window frame refracts.", "レンズをドラッグまたは矢印キーで動かし、窓枠の屈折を確認できます。"],
+  readingFont: ["阅读字体", "Reading typeface", "本文フォント"],
+  readingFontSans: ["画室黑体", "Studio Sans", "サンセリフ"],
+  readingFontSerif: ["书刊明体", "Editorial Serif", "明朝体"],
+  readingFontKai: ["手札楷意", "Calligraphic", "楷書風"],
+  readingDensity: ["阅读节奏", "Reading rhythm", "読みやすさ"],
+  readingCompact: ["紧凑", "Compact", "コンパクト"],
+  readingComfortable: ["舒适", "Balanced", "標準"],
+  readingRelaxed: ["宽舒", "Relaxed", "ゆったり"],
+  atmosphereTint: ["画室氛围染色", "Studio tint", "スタジオの彩り"],
+  atmosphereSubtle: ["素雅", "Subtle", "ひかえめ"],
+  atmosphereRich: ["浓郁", "Rich", "豊か"],
+  atmosphereTintValue: ["画室氛围染色 {value}%，越低越偏纯净中性灰", "Studio tint {value}%; lower stays closer to neutral paper", "スタジオの彩り {value}%。低いほど落ち着いた無彩色に近づきます"],
 } as const
 
 export const appearanceText = createTranslator(messages)

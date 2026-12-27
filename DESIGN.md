@@ -12,6 +12,7 @@ colors:
   surface: "#15181F"
   surface-elevated: "#1D212B"
   text-primary: "#F4EFE9"
+  text-reading: "#E0DAD2"
   text-secondary: "#B3ADA6"
   success: "#4ADE80"
   warning: "#FBBF24"
@@ -22,36 +23,37 @@ colors:
   natsume: "#E8B460"
 typography:
   display:
-    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI Variable, Segoe UI, PingFang SC, Microsoft YaHei UI, Noto Sans SC, sans-serif"
     fontSize: "2.1333rem"
     fontWeight: 700
     lineHeight: 1.25
     letterSpacing: "-0.02em"
   heading:
-    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI Variable, Segoe UI, PingFang SC, Microsoft YaHei UI, Noto Sans SC, sans-serif"
     fontSize: "1.6rem"
     fontWeight: 600
     lineHeight: 1.3
+    letterSpacing: "-0.015em"
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
+    fontFamily: "Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI Variable, Segoe UI, PingFang SC, Microsoft YaHei UI, Noto Sans SC, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.7
   label:
-    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
-    fontSize: "0.8667rem"
+    fontFamily: "Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI Variable, Segoe UI, PingFang SC, Microsoft YaHei UI, Noto Sans SC, sans-serif"
+    fontSize: "0.9333rem"
     fontWeight: 400
     lineHeight: 1.5
   label-strong:
-    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "Inter Variable, Inter, -apple-system, BlinkMacSystemFont, Segoe UI Variable, Segoe UI, PingFang SC, Microsoft YaHei UI, Noto Sans SC, sans-serif"
+    fontSize: "0.9333rem"
     fontWeight: 600
     lineHeight: 1.5
   mono:
     fontFamily: "JetBrains Mono, Fira Code, Consolas, monospace"
-    fontSize: "0.875rem"
+    fontSize: "0.8667rem"
     fontWeight: 400
-    lineHeight: 1.7
+    lineHeight: 1.65
 spacing:
   xs: "4px"
   sm: "8px"
@@ -97,6 +99,10 @@ components:
   text-secondary-dark:
     backgroundColor: "{colors.neutral}"
     textColor: "{colors.text-secondary}"
+  reading-dark:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text-reading}"
+    typography: "{typography.body}"
   status-success:
     backgroundColor: "{colors.neutral-deep}"
     textColor: "{colors.success}"

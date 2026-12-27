@@ -19,15 +19,131 @@ main.page { scroll-margin-top: 96px; min-width: 0; overflow-wrap: anywhere; }
 main.page:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .page pre, .page .prompt-code { max-width: 100%; overflow-x: auto; }
 
-/* ---- 渐变裁切标题 · docs 区身份 ----
-   与 design-system 的 .page-header h1 同一手法,此处是 .title 的修饰类。
-   不支持 background-clip:text 时整条规则不生效,标题回落到 .title 的纯色。 */
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .title-gradient {
-    background: linear-gradient(135deg, var(--text-primary) 50%, var(--accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+/* ---- 编辑级双宽版心：纯正文收敛至约 40 汉字行宽，图表/对照/表格保留 900px 宽幅 ---- */
+main.page > :is(p, ul, ol, blockquote, h2, h3, h4, .subtitle),
+main.page .section > :is(p, ul, ol, blockquote, h2, h3, h4) {
+  max-inline-size: var(--measure-reading, 40rem);
+}
+main.page :is(p, li) {
+  color: var(--text-reading, var(--text-secondary));
+  font-family: var(--font-reading, var(--font-sans));
+  line-height: var(--reading-line-height, var(--lh-loose));
+  text-wrap: pretty;
+  hanging-punctuation: first allow-end;
+}
+main.page > h2, main.page .section > h2 {
+  margin-top: var(--s-7);
+  margin-bottom: var(--s-3);
+  font-family: var(--font-serif);
+  font-size: var(--fs-title-sm);
+  letter-spacing: -0.015em;
+}
+main.page > h3, main.page .section > h3 {
+  margin-top: var(--s-5);
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-title-xs);
+}
+
+/* ---- 克制标题（保留 .title-gradient 兼容旧 HTML，但去除刺眼渐变填充） ---- */
+.title-gradient {
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+}
+
+/* ---- 右侧极简微缩刻度目录（docs 长文档，宽屏悬浮不占版心） ---- */
+.docs-tick-toc {
+  display: none;
+}
+@media (min-width: 1240px) {
+  .docs-tick-toc {
+    display: block;
+    position: fixed;
+    inset-inline-end: var(--s-5);
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    z-index: var(--z-sticky);
+  }
+  .docs-tick-rail {
+    display: grid;
+    justify-items: end;
+    gap: 10px;
+    padding: var(--s-3) var(--s-2);
+    cursor: pointer;
+  }
+  .docs-tick-bar {
+    display: block;
+    inline-size: 20px;
+    block-size: 2px;
+    border-radius: var(--r-pill);
+    background: var(--text-muted);
+    opacity: 0.36;
+    transform-origin: right center;
+    transform: scaleX(0.65);
+    transition: transform var(--motion-hover) var(--ease-out), opacity var(--motion-hover) var(--ease-out), background-color var(--motion-hover) var(--ease-out);
+  }
+  .docs-tick-bar.is-active {
+    background: var(--accent);
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  .docs-tick-panel {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: 50%;
+    min-inline-size: 210px;
+    max-inline-size: 260px;
+    max-block-size: 70dvh;
+    overflow-y: auto;
+    padding: var(--s-3);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--r-lg);
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(8px, -50%, 0);
+    transition: opacity var(--motion-hover) var(--ease-out), transform var(--motion-control) var(--ease-out);
+  }
+  .docs-tick-toc:is(:hover, :focus-within) .docs-tick-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, -50%, 0);
+  }
+  .docs-tick-title {
+    margin: 0 0 var(--s-2);
+    padding: 0 var(--s-2);
+    color: var(--text-muted);
+    font: 500 var(--fs-label-xs)/var(--lh-label) var(--font-sans);
+    letter-spacing: 0.04em;
+  }
+  .docs-tick-list {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .docs-tick-list a {
+    display: block;
+    padding: var(--s-1) var(--s-2);
+    border-radius: var(--r-sm);
+    color: var(--text-secondary);
+    font: 400 var(--fs-label-sm)/var(--lh-label) var(--font-sans);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color var(--motion-hover), background-color var(--motion-hover);
+  }
+  .docs-tick-list a:hover {
+    color: var(--text-primary);
+    background: var(--bg-hover);
+  }
+  .docs-tick-list a[aria-current="location"] {
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 500;
   }
 }
 
