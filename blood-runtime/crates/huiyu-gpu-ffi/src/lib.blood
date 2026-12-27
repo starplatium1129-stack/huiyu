@@ -1,0 +1,403 @@
+namespace huiyu_gpu_ffi
+
+// Native GPU/VRAM (nvcuda.dll + nvml.dll, zero CUDA context creation),
+// Win32 Host memory (GlobalMemoryStatusEx), linear VramLease accounting,
+// and interruptible native worker thread with atomic cancel.
+
+pub const FLAG_CUDA_OK: u64 = 1u64
+pub const FLAG_NVML_OK: u64 = 2u64
+pub const FLAG_COMPRESSED_DRIVER: u64 = 4u64
+
+pub extern service GpuNative {
+    fn host_memory(@ptr mut out3: [u64]) -> i32 = "huiyu_gpu_host_memory"
+    fn cuda_probe(
+        ordinal: i32,
+        @ptr mut out_u64_4: [u64],
+        @ptr mut out_i32_5: [i32],
+        @ptr mut name_buf: [u8],
+        name_cap: i32,
+        @ptr mut pci_buf: [u8],
+        pci_cap: i32,
+    ) -> i32 = "huiyu_gpu_cuda_probe"
+    fn cuda_free_vram(ordinal: i32, @ptr mut out2: [u64]) -> i32 = "huiyu_gpu_cuda_free_vram"
+    fn lease_acquire(reserved_bytes: u64, consumer_tag: u32, @ptr mut out_id: [u64]) -> i32 = "huiyu_gpu_lease_acquire"
+    fn lease_release(lease_id: u64, reserved_bytes: u64) -> i32 = "huiyu_gpu_lease_release"
+    fn lease_stats(@ptr mut out4: [u64]) -> i32 = "huiyu_gpu_lease_stats"
+    fn job_start(total_steps: u32, step_ms: u32, cuda_ordinal: i32, @ptr mut out_handle: [u64]) -> i32 = "huiyu_gpu_job_start"
+    fn job_cancel(handle: u64) -> i32 = "huiyu_gpu_job_cancel"
+    fn job_poll(handle: u64, @ptr mut out8: [u64]) -> i32 = "huiyu_gpu_job_poll"
+    fn job_wait(handle: u64, timeout_ms: u32) -> i32 = "huiyu_gpu_job_wait"
+    fn job_close(handle: u64) -> i32 = "huiyu_gpu_job_close"
+}
+
+@derive(Eq, Show)
+pub struct GpuDeviceSnapshot {
+    pub ordinal: i32
+    pub cuda_ok: bool
+    pub nvml_ok: bool
+    pub compressed_driver_supported: bool
+    pub total_vram: Option<u64>
+    pub free_vram: Option<u64>
+    pub used_vram: Option<u64>
+    pub driver_version: i32
+    pub compute_major: i32
+    pub compute_minor: i32
+    pub device_name: str
+    pub pci_bus_id: str
+}
+
+@derive(Copy, Eq, Show)
+pub struct VramLeaseStats {
+    pub active_leases: u64
+    pub reserved_bytes: u64
+    pub acquired_total: u64
+    pub released_total: u64
+}
+
+@derive(Copy, Eq, Show)
+pub enum JobState {
+    Running
+    Completed
+    Cancelled
+}
+
+pub fn JobState.as_str(s: JobState) -> str {
+    match s {
+        .Running => "running"
+        .Completed => "completed"
+        .Cancelled => "cancelled"
+    }
+}
+
+@derive(Copy, Eq, Show)
+pub struct JobProgressSnapshot {
+    pub state: JobState
+    pub current_step: u64
+    pub total_steps: u64
+    pub cancel_requested: bool
+    pub elapsed_us: u64
+    pub cancel_latency_us: u64
+    pub vram_free_start: u64
+    pub vram_free_last: u64
+}
+
+@derive(Eq, Show)
+pub struct GpuError {
+    pub code: i32
+    pub message: str
+}
+
+/// Compile-time linear VRAM lease: callers MUST release via `VramLease.release(move lease)`
+/// (e.g. `defer VramLease.release(move lease)`), making lease leaks on error/cancel paths
+/// a compile-time error.
+pub linear struct VramLease {
+    priv id: u64
+    pub consumer: huiyu_control.VramConsumer
+    pub reserved_bytes: u64
+}
+
+pub fn VramLease.id(lease: VramLease) -> u64 {
+    lease.id
+}
+
+/// Compile-time linear native worker thread handle: callers MUST close via `NativeJob.close(move job)`
+/// which atomically signals cancel, joins the Win32 thread, closes handles, and frees the C struct.
+pub linear struct NativeJob {
+    priv raw: u64
+}
+
+/// Combined linear result returned by `plan_and_acquire_lease`: binds the live hardware snapshot
+/// and `huiyu_control.ReclamationPlan` directly to a linear `VramLease` that must be released.
+pub linear struct PlannedVramLease {
+    pub lease: VramLease
+    pub snapshot: huiyu_control.InferenceMemorySnapshot
+    pub plan: huiyu_control.ReclamationPlan
+}
+
+pub fn PlannedVramLease.into_parts(
+    move p: PlannedVramLease,
+) -> (VramLease, huiyu_control.InferenceMemorySnapshot, huiyu_control.ReclamationPlan) {
+    let PlannedVramLease { lease, snapshot, plan } = p
+    (move lease, snapshot, plan)
+}
+
+/// Safe service boundary isolating `GpuNative` FFI inside `huiyu_gpu_ffi` so downstream
+/// HTTP/orchestration crates never declare `ffi`.
+pub service GpuRuntime {
+    fn host_memory() -> Option<huiyu_control.HostMemorySnapshot>
+    fn cuda_probe(ordinal: i32) -> GpuDeviceSnapshot
+    fn cuda_free_vram(ordinal: i32) -> Option<(u64, u64)>
+    fn acquire_lease(consumer: huiyu_control.VramConsumer, reserved_bytes: u64) -> VramLease fails { GpuError }
+    fn release_lease(move lease: VramLease)
+    fn lease_stats() -> VramLeaseStats
+    fn start_job(total_steps: u32, step_ms: u32, cuda_ordinal: i32) -> NativeJob fails { GpuError }
+    fn cancel_job(job: NativeJob) -> bool
+    fn poll_job(job: NativeJob) -> JobProgressSnapshot fails { GpuError }
+    fn wait_job(job: NativeJob, timeout_ms: u32) -> bool
+    fn close_job(move job: NativeJob)
+}
+
+pub fn consumer_tag(consumer: huiyu_control.VramConsumer) -> u32 {
+    match consumer {
+        .SpeculativePrewarm => 1u32
+        .Upscaler => 2u32
+        .StandbyWorker => 3u32
+        .Interrogate => 4u32
+        .Voice(_) => 5u32
+        .Llama => 6u32
+        .Comfy => 7u32
+    }
+}
+
+pub fn consumer_name(consumer: huiyu_control.VramConsumer) -> str {
+    match consumer {
+        .SpeculativePrewarm => "speculative_prewarm"
+        .Upscaler => "upscaler"
+        .StandbyWorker => "standby_worker"
+        .Interrogate => "interrogate"
+        .Voice(kind) => match kind {
+            .GptSoVits => "voice:gpt-sovits"
+            .VoxCpm2Compact => "voice:voxcpm2-compact"
+            .Irodori => "voice:irodori"
+            .VoxCpm2 => "voice:voxcpm2"
+        }
+        .Llama => "llama"
+        .Comfy => "comfy"
+    }
+}
+
+priv fn decode_utf8_lossy(buf: [u8], len: i32) -> str {
+    if len <= 0i32 {
+        return "unknown"
+    }
+    let n = len.to_u64()
+    if n > buf.len() {
+        return "unknown"
+    }
+    try {
+        std.text.from_utf8_slice(buf[0u64..n])?
+    } catch {
+        std.Malformed { .. } => "unknown"
+    }
+}
+
+priv fn decode_job_state(code: u64) -> JobState {
+    if code == 1u64 {
+        .Completed
+    } else if code == 2u64 {
+        .Cancelled
+    } else {
+        .Running
+    }
+}
+
+pub layer GpuRuntime.Native: GpuRuntime needs { GpuNative } {
+    fn host_memory() -> Option<huiyu_control.HostMemorySnapshot> {
+        let out: [u64; 3] = [0u64; 3]
+        let rc = GpuNative.host_memory(mut out)
+        if rc != 0i32 || out[0] == 0u64 {
+            return .None
+        }
+        .Some(huiyu_control.HostMemorySnapshot {
+            total_phys: out[0],
+            avail_phys: out[1],
+            avail_commit: out[2],
+        })
+    }
+
+    fn cuda_probe(ordinal: i32) -> GpuDeviceSnapshot {
+        let out_u64: [u64; 4] = [0u64; 4]
+        let out_i32: [i32; 5] = [0i32; 5]
+        let name_buf: [u8; 96] = [0u8; 96]
+        let pci_buf: [u8; 32] = [0u8; 32]
+        let rc = GpuNative.cuda_probe(
+            ordinal,
+            mut out_u64,
+            mut out_i32,
+            mut name_buf,
+            96i32,
+            mut pci_buf,
+            32i32,
+        )
+        if rc != 0i32 {
+            return GpuDeviceSnapshot {
+                ordinal,
+                cuda_ok: false,
+                nvml_ok: false,
+                compressed_driver_supported: false,
+                total_vram: .None,
+                free_vram: .None,
+                used_vram: .None,
+                driver_version: 0i32,
+                compute_major: 0i32,
+                compute_minor: 0i32,
+                device_name: "",
+                pci_bus_id: "",
+            }
+        }
+        let flags = out_u64[3]
+        let cuda_ok = (flags & FLAG_CUDA_OK) != 0u64
+        let nvml_ok = (flags & FLAG_NVML_OK) != 0u64
+        let compressed = (flags & FLAG_COMPRESSED_DRIVER) != 0u64
+        GpuDeviceSnapshot {
+            ordinal,
+            cuda_ok,
+            nvml_ok,
+            compressed_driver_supported: compressed,
+            total_vram: if cuda_ok && out_u64[0] > 0u64 { .Some(out_u64[0]) } else { .None },
+            free_vram: if nvml_ok { .Some(out_u64[1]) } else { .None },
+            used_vram: if nvml_ok { .Some(out_u64[2]) } else { .None },
+            driver_version: out_i32[0],
+            compute_major: out_i32[1],
+            compute_minor: out_i32[2],
+            device_name: decode_utf8_lossy(name_buf, out_i32[3]),
+            pci_bus_id: decode_utf8_lossy(pci_buf, out_i32[4]),
+        }
+    }
+
+    fn cuda_free_vram(ordinal: i32) -> Option<(u64, u64)> {
+        let out: [u64; 2] = [0u64; 2]
+        let rc = GpuNative.cuda_free_vram(ordinal, mut out)
+        if rc != 0i32 || out[0] == 0u64 {
+            return .None
+        }
+        .Some((out[0], out[1]))
+    }
+
+    fn acquire_lease(consumer: huiyu_control.VramConsumer, reserved_bytes: u64) -> VramLease fails { GpuError } {
+        let out: [u64; 1] = [0u64]
+        let rc = GpuNative.lease_acquire(reserved_bytes, consumer_tag(consumer), mut out)
+        if rc != 0i32 || out[0] == 0u64 {
+            fail GpuError { code: rc, message: "failed to acquire VRAM lease (rc=${rc})" }
+        }
+        VramLease {
+            id: out[0],
+            consumer,
+            reserved_bytes,
+        }
+    }
+
+    fn release_lease(move lease: VramLease) {
+        let VramLease { id, consumer: _, reserved_bytes } = lease
+        let _ = GpuNative.lease_release(id, reserved_bytes)
+    }
+
+    fn lease_stats() -> VramLeaseStats {
+        let out: [u64; 4] = [0u64; 4]
+        let rc = GpuNative.lease_stats(mut out)
+        if rc != 0i32 {
+            return VramLeaseStats {
+                active_leases: 0u64,
+                reserved_bytes: 0u64,
+                acquired_total: 0u64,
+                released_total: 0u64,
+            }
+        }
+        VramLeaseStats {
+            active_leases: out[0],
+            reserved_bytes: out[1],
+            acquired_total: out[2],
+            released_total: out[3],
+        }
+    }
+
+    fn start_job(total_steps: u32, step_ms: u32, cuda_ordinal: i32) -> NativeJob fails { GpuError } {
+        let out: [u64; 1] = [0u64]
+        let rc = GpuNative.job_start(total_steps, step_ms, cuda_ordinal, mut out)
+        if rc != 0i32 || out[0] == 0u64 {
+            fail GpuError { code: rc, message: "failed to start native GPU job (rc=${rc})" }
+        }
+        NativeJob { raw: out[0] }
+    }
+
+    fn cancel_job(job: NativeJob) -> bool {
+        GpuNative.job_cancel(job.raw) == 0i32
+    }
+
+    fn poll_job(job: NativeJob) -> JobProgressSnapshot fails { GpuError } {
+        let out: [u64; 8] = [0u64; 8]
+        let rc = GpuNative.job_poll(job.raw, mut out)
+        if rc != 0i32 {
+            fail GpuError { code: rc, message: "failed to poll native GPU job (rc=${rc})" }
+        }
+        JobProgressSnapshot {
+            state: decode_job_state(out[0]),
+            current_step: out[1],
+            total_steps: out[2],
+            cancel_requested: out[3] != 0u64,
+            elapsed_us: out[4],
+            cancel_latency_us: out[5],
+            vram_free_start: out[6],
+            vram_free_last: out[7],
+        }
+    }
+
+    fn wait_job(job: NativeJob, timeout_ms: u32) -> bool {
+        GpuNative.job_wait(job.raw, timeout_ms) == 0i32
+    }
+
+    fn close_job(move job: NativeJob) {
+        let NativeJob { raw } = job
+        let _ = GpuNative.job_close(raw)
+    }
+}
+
+/// Samples live CUDA/NVML VRAM + Win32 host memory and returns `huiyu_control.InferenceMemorySnapshot`
+/// ready for `huiyu_control.plan_reclamation` and `voice_coexist_*` admission checks.
+pub fn sample_inference_memory(ordinal: i32 = 0i32) -> huiyu_control.InferenceMemorySnapshot needs { GpuRuntime } {
+    let host = GpuRuntime.host_memory()
+    if GpuRuntime.cuda_free_vram(ordinal) is .Some((total, free)) {
+        return huiyu_control.InferenceMemorySnapshot {
+            total_vram: .Some(total),
+            free_vram: .Some(free),
+            host,
+        }
+    }
+    let dev = GpuRuntime.cuda_probe(ordinal)
+    huiyu_control.InferenceMemorySnapshot {
+        total_vram: dev.total_vram,
+        free_vram: dev.free_vram,
+        host,
+    }
+}
+
+/// Direct orchestration bridge: samples real GPU + host memory, evaluates pure Blood
+/// `huiyu_control.plan_reclamation`, and acquires a compile-time linear `VramLease`.
+pub fn plan_and_acquire_lease(
+    ordinal: i32,
+    consumer: huiyu_control.VramConsumer,
+    reserved_bytes: u64,
+    residents: huiyu_control.VramResidentState,
+    demand: huiyu_control.VramDemand,
+) -> PlannedVramLease needs { GpuRuntime } fails { GpuError } {
+    let snapshot = sample_inference_memory(ordinal)
+    let plan = huiyu_control.plan_reclamation(snapshot, residents, demand)
+    if !demand.is_foreground && !plan.allow_background {
+        fail GpuError {
+            code: 409i32,
+            message: "background VRAM demand rejected by scheduler",
+        }
+    }
+    let lease = GpuRuntime.acquire_lease(consumer, reserved_bytes)?
+    PlannedVramLease { lease, snapshot, plan }
+}
+
+pub fn VramLease.release(move lease: VramLease) needs { GpuRuntime } {
+    GpuRuntime.release_lease(move lease)
+}
+
+pub fn NativeJob.cancel(job: NativeJob) -> bool needs { GpuRuntime } {
+    GpuRuntime.cancel_job(job)
+}
+
+pub fn NativeJob.poll(job: NativeJob) -> JobProgressSnapshot needs { GpuRuntime } fails { GpuError } {
+    GpuRuntime.poll_job(job)?
+}
+
+pub fn NativeJob.wait(job: NativeJob, timeout_ms: u32) -> bool needs { GpuRuntime } {
+    GpuRuntime.wait_job(job, timeout_ms)
+}
+
+pub fn NativeJob.close(move job: NativeJob) needs { GpuRuntime } {
+    GpuRuntime.close_job(move job)
+}

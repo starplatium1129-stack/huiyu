@@ -1,0 +1,59 @@
+namespace huiyu_http_slice
+
+test "vram-scheduler telemetry and GPU job atomic cancel SSE lifecycle release linear leases cleanly" {
+    provide {
+        huiyu_gpu_ffi.GpuNative,
+        huiyu_gpu_ffi.GpuRuntime.Native,
+        GpuJobService.Live,
+    } {
+        let before = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+
+        // 1. Verify /api/control/vram-scheduler response parity on live hardware
+        let sched = build_vram_scheduler_response("requiredFreeBytes=4294967296&voice=gpt-sovits&upscaler=true")
+        assert sched.ok
+        assert sched.host is .Some(_)
+        assert sched.residents.upscaler && sched.residents.voice == .Some("gpt-sovits")
+        assert sched.plan.evict.len() >= 1u64 && sched.plan.evict[0] == "speculative_prewarm"
+
+        // 2. Start a long GPU job holding a linear VramLease + native worker thread
+        let started = GpuJobService.start(StartGpuJobRequest {
+            total_steps: 20u32,
+            step_ms: 200u32,
+            reserved_bytes: 268435456u64,
+            required_free_bytes: 0u64,
+            is_foreground: true,
+        })?
+        assert started.ok && started.lease_id > 0u64
+        assert started.active_leases == before.active_leases + 1u64
+
+        // 3. Brief wait then cancel via lock-free atomic flag + Win32 Event wakeup (zero Clock.sleep)
+        let _ = GpuJobService.wait_job(started.job_id, 10u32)
+        assert GpuJobService.cancel(started.job_id)
+        assert GpuJobService.wait_job(started.job_id, 2000u32)
+
+        // 4. Single ticker poll emits terminal SSE 'cancelled' event and releases linear VramLease
+        let got_cancelled_sse = false
+        let dispatches = GpuJobService.poll_and_collect_events()
+        for j in 0u64..dispatches.len() {
+            if dispatches[j].topic == "gpu-job:${started.job_id}" && dispatches[j].frame.event == "cancelled" {
+                let wire = std.json.decode<GpuJobSnapshotWire>(dispatches[j].frame.data)?
+                assert wire.ok && wire.state == "cancelled"
+                assert wire.cancel_requested && wire.lease_released
+                assert wire.cancel_latency_us < 50000u64
+                assert wire.active_leases == before.active_leases
+                got_cancelled_sse = true
+            }
+        }
+        assert got_cancelled_sse
+
+        // 5. Status remains queryable in finished table, and active_leases is back to exact baseline
+        let final_status = GpuJobService.get_status(started.job_id)
+        assert final_status is .Some(_)
+        let .Some(fs) = final_status else { return }
+        assert fs.state == "cancelled" && fs.lease_released
+
+        let after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        assert after.active_leases == before.active_leases
+        assert after.reserved_bytes == before.reserved_bytes
+    }
+}

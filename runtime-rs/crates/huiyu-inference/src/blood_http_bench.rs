@@ -884,3 +884,311 @@ fn blood_live_catalog_http_vs_axum_bench() {
         }
     });
 }
+
+fn make_req_raw(method: &str, path: &str, body: Option<&[u8]>) -> Vec<u8> {
+    match body {
+        Some(b) => {
+            let mut req = format!(
+                "{method} {path} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: keep-alive\r\nContent-Type: application/json\r\nContent-Length: {}\r\n\r\n",
+                b.len()
+            )
+            .into_bytes();
+            req.extend_from_slice(b);
+            req
+        }
+        None => format!("{method} {path} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: keep-alive\r\n\r\n")
+            .into_bytes(),
+    }
+}
+
+async fn read_sse_frame(
+    stream: &mut TcpStream,
+    buf: &mut Vec<u8>,
+    headers_done: &mut bool,
+) -> (String, String) {
+    let mut chunk = [0u8; 4096];
+    loop {
+        if !*headers_done {
+            if let Some(pos) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
+                let head = std::str::from_utf8(&buf[..pos]).unwrap();
+                assert!(head.starts_with("HTTP/1.1 200"), "SSE bad head: {head}");
+                assert!(
+                    head.to_ascii_lowercase().contains("text/event-stream"),
+                    "Missing text/event-stream header: {head}"
+                );
+                buf.drain(..pos + 4);
+                *headers_done = true;
+            }
+        }
+        if *headers_done {
+            if let Some(pos) = buf.windows(2).position(|w| w == b"\n\n") {
+                let raw = String::from_utf8(buf.drain(..pos + 2).collect()).unwrap();
+                let mut event = String::new();
+                let mut data = String::new();
+                for line in raw.lines() {
+                    let line = line.trim_end_matches('\r');
+                    if let Some(v) = line.strip_prefix("event:") {
+                        event = v.trim().to_string();
+                    } else if let Some(v) = line.strip_prefix("data:") {
+                        if !data.is_empty() {
+                            data.push('\n');
+                        }
+                        data.push_str(v.trim());
+                    }
+                }
+                if !event.is_empty() || !data.is_empty() {
+                    return (event, data);
+                }
+                continue;
+            }
+        }
+        let n = tokio::time::timeout(Duration::from_secs(5), stream.read(&mut chunk))
+            .await
+            .expect("SSE read timeout")
+            .expect("SSE read io err");
+        assert!(n > 0, "SSE stream closed unexpectedly before terminal event");
+        buf.extend_from_slice(&chunk[..n]);
+    }
+}
+
+async fn rust_vram_scheduler_handler() -> axum::response::Response {
+    let (_, total_vram, free_vram) = huiyu_sd_cpp::device::primary_gpu_memory();
+    let host = huiyu_core::host_memory::host_memory_snapshot();
+    (
+        StatusCode::OK,
+        Json(serde_json::json!({
+            "ok": true,
+            "totalVramBytes": total_vram,
+            "freeVramBytes": free_vram,
+            "host": host.map(|h| serde_json::json!({
+                "totalPhysBytes": h.total_phys,
+                "availPhysBytes": h.avail_phys,
+                "availCommitBytes": h.avail_commit,
+            })),
+            "residents": {
+                "upscaler": true,
+                "standbyWorker": false,
+                "voice": "gpt-sovits",
+                "interrogateGpu": false,
+                "llama": false,
+                "comfy": false,
+            }
+        })),
+    )
+        .into_response()
+}
+
+#[test]
+#[ignore = "Manual 1:1 live RTX 4070 Ti SUPER GPU/VRAM/Host probe + Blood HTTP SSE/atomic-cancel benchmark"]
+fn blood_gpu_ffi_sse_cancel_vs_rust_bench() {
+    let repo_root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..");
+    let blood_exe = repo_root.join("blood-runtime/target/bench/huiyu_http_slice.exe");
+    assert!(blood_exe.exists(), "Build huiyu_http_slice.exe first: {:?}", blood_exe);
+
+    // 1. Direct Rust microbenchmark on the exact same machine
+    let host_iters = 50_001usize;
+    let t0 = Instant::now();
+    let mut host_hits = 0usize;
+    let mut last_host = 0u64;
+    for _ in 0..host_iters {
+        if let Some(h) = huiyu_core::host_memory::host_memory_snapshot() {
+            host_hits += 1;
+            last_host = h.avail_phys;
+        }
+    }
+    let rust_host_ns = t0.elapsed().as_nanos() as f64 / host_iters as f64;
+
+    let vram_iters = 2_001usize;
+    let (_, rust_total_vram, _) = huiyu_sd_cpp::device::primary_gpu_memory();
+    let t1 = Instant::now();
+    let mut vram_hits = 0usize;
+    let mut last_vram = 0u64;
+    for _ in 0..vram_iters {
+        if let Some(f) = huiyu_sd_cpp::device::cuda_free_bytes("cuda0") {
+            vram_hits += 1;
+            last_vram = f;
+        }
+    }
+    let rust_vram_ns = t1.elapsed().as_nanos() as f64 / vram_iters as f64;
+    let rust_host_snap = huiyu_core::host_memory::host_memory_snapshot().expect("host memory");
+
+    println!("=== Direct Rust Hardware Probe Microbench ===");
+    println!(
+        "Rust host_memory_snapshot: {:.1} ns/op (hits={}/{}, last={})",
+        rust_host_ns, host_hits, host_iters, last_host
+    );
+    println!(
+        "Rust cuda_free_bytes(\"cuda0\"): {:.1} us/op ({:.0} ns/op, hits={}/{}, last={})",
+        rust_vram_ns / 1000.0,
+        rust_vram_ns,
+        vram_hits,
+        vram_iters,
+        last_vram
+    );
+
+    let blood_port = 18795u16;
+    let rust_port = 18796u16;
+    let child = Command::new(&blood_exe)
+        .arg(blood_port.to_string())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
+        .expect("spawn huiyu_http_slice.exe");
+    let _guard = KillOnDrop(child);
+
+    std::thread::spawn(move || {
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(4)
+            .enable_all()
+            .build()
+            .unwrap();
+        rt.block_on(async move {
+            let app = Router::new()
+                .route("/api/control/vram-scheduler", get(rust_vram_scheduler_handler));
+            let listener = TcpListener::bind(("127.0.0.1", rust_port)).await.unwrap();
+            let _ = axum::serve(listener, app).await;
+        });
+    });
+
+    let client_rt = tokio::runtime::Builder::new_multi_thread()
+        .worker_threads(4)
+        .enable_all()
+        .build()
+        .unwrap();
+
+    client_rt.block_on(async move {
+        wait_port_ready(blood_port).await;
+        wait_port_ready(rust_port).await;
+
+        let mut ctrl = TcpStream::connect(("127.0.0.1", blood_port)).await.unwrap();
+        ctrl.set_nodelay(true).unwrap();
+        let mut rbuf = Vec::new();
+
+        // 2. Hardware + huiyu_control 1:1 parity on /api/control/vram-scheduler
+        let sched_path = "/api/control/vram-scheduler?requiredFreeBytes=4294967296&voice=gpt-sovits&upscaler=true";
+        let (st, body) = http_once(&mut ctrl, &make_get(sched_path), &mut rbuf).await;
+        assert_eq!(st, 200);
+        let j: Value = serde_json::from_slice(&body).unwrap();
+        assert_eq!(j["ok"], true);
+        assert_eq!(j["totalVramBytes"].as_u64(), rust_total_vram);
+        assert_eq!(j["host"]["totalPhysBytes"].as_u64(), Some(rust_host_snap.total_phys));
+        if let Some(bf) = j["freeVramBytes"].as_u64() {
+            let diff = bf.abs_diff(last_vram);
+            assert!(diff < 256 * 1024 * 1024, "free VRAM drifted too far: blood={bf} rust={last_vram}");
+        }
+        assert_eq!(j["activeLeases"].as_u64(), Some(0));
+        println!(
+            "PASS /api/control/vram-scheduler parity: device={} totalVram={} freeVram={} evict={}",
+            j["deviceName"], j["totalVramBytes"], j["freeVramBytes"], j["plan"]["evict"]
+        );
+
+        // 3. HTTP Latency: GET /api/control/vram-scheduler (Blood vs Rust axum)
+        let sched_req = Arc::new(make_get(sched_path));
+        let b_lat = run_keepalive_bench(blood_port, Arc::clone(&sched_req), 1, 500, 30).await;
+        let r_lat = run_keepalive_bench(rust_port, Arc::clone(&sched_req), 1, 500, 30).await;
+        println!(
+            "HTTP /api/control/vram-scheduler (c=1): Blood P50={:.1} us P95={:.1} us vs Rust P50={:.1} us P95={:.1} us ({:.2}x)",
+            b_lat.p50_us, b_lat.p95_us, r_lat.p50_us, r_lat.p95_us, r_lat.p50_us / b_lat.p50_us
+        );
+
+        // 4. Natural completion live SSE test
+        {
+            let start_body = br#"{"totalSteps":4,"stepMs":15,"reservedBytes":134217728}"#;
+            let (st, body) = http_once(&mut ctrl, &make_req_raw("POST", "/api/gpu/jobs", Some(start_body)), &mut rbuf).await;
+            assert_eq!(st, 200);
+            let sj: Value = serde_json::from_slice(&body).unwrap();
+            let job_id = sj["jobId"].as_str().unwrap().to_string();
+            assert_eq!(sj["activeLeases"].as_u64(), Some(1));
+
+            let mut sse = TcpStream::connect(("127.0.0.1", blood_port)).await.unwrap();
+            sse.set_nodelay(true).unwrap();
+            sse.write_all(&make_req_raw("GET", &format!("/api/gpu/jobs/{job_id}/events"), None))
+                .await
+                .unwrap();
+            let mut sbuf = Vec::new();
+            let mut hdone = false;
+            let mut progress_seen = 0usize;
+            let done_wire: Value;
+            loop {
+                let (ev, data) = read_sse_frame(&mut sse, &mut sbuf, &mut hdone).await;
+                let w: Value = serde_json::from_str(&data).unwrap();
+                if ev == "progress" {
+                    progress_seen += 1;
+                } else if ev == "done" {
+                    done_wire = w;
+                    break;
+                }
+            }
+            let dw = done_wire;
+            assert_eq!(dw["state"], "completed");
+            assert_eq!(dw["currentStep"].as_u64(), Some(4));
+            assert_eq!(dw["leaseReleased"], true);
+            assert_eq!(dw["activeLeases"].as_u64(), Some(0));
+            println!("PASS Live SSE natural completion: jobId={job_id} progress_frames={progress_seen} leaseReleased=true activeLeases=0");
+        }
+
+        // 5. 10x Live TCP SSE + concurrent HTTP DELETE atomic cancel latency test
+        let mut e2e_cancel_us = Vec::with_capacity(10);
+        let mut c_ack_us = Vec::with_capacity(10);
+        for round in 0..10 {
+            let start_body = br#"{"totalSteps":30,"stepMs":50,"reservedBytes":268435456}"#;
+            let (st, body) = http_once(&mut ctrl, &make_req_raw("POST", "/api/gpu/jobs", Some(start_body)), &mut rbuf).await;
+            assert_eq!(st, 200);
+            let sj: Value = serde_json::from_slice(&body).unwrap();
+            let job_id = sj["jobId"].as_str().unwrap().to_string();
+            assert_eq!(sj["activeLeases"].as_u64(), Some(1));
+
+            let mut sse = TcpStream::connect(("127.0.0.1", blood_port)).await.unwrap();
+            sse.set_nodelay(true).unwrap();
+            sse.write_all(&make_req_raw("GET", &format!("/api/gpu/jobs/{job_id}/events"), None))
+                .await
+                .unwrap();
+            let mut sbuf = Vec::new();
+            let mut hdone = false;
+            // Read initial progress frame so SSE subscription is proven active
+            let (ev0, _) = read_sse_frame(&mut sse, &mut sbuf, &mut hdone).await;
+            assert_eq!(ev0, "progress", "round {round} expected initial progress");
+
+            // Trigger concurrent HTTP DELETE cancel on control socket
+            let t_cancel = Instant::now();
+            let (cst, cbody) = http_once(&mut ctrl, &make_req_raw("DELETE", &format!("/api/gpu/jobs/{job_id}"), None), &mut rbuf).await;
+            assert_eq!(cst, 200);
+            let cj: Value = serde_json::from_slice(&cbody).unwrap();
+            assert_eq!(cj["cancelRequested"], true);
+
+            // Wait for terminal SSE 'cancelled' event
+            loop {
+                let (ev, data) = read_sse_frame(&mut sse, &mut sbuf, &mut hdone).await;
+                if ev == "cancelled" {
+                    let e2e = t_cancel.elapsed().as_micros() as u64;
+                    let cw: Value = serde_json::from_str(&data).unwrap();
+                    assert_eq!(cw["state"], "cancelled");
+                    assert_eq!(cw["cancelRequested"], true);
+                    assert_eq!(cw["leaseReleased"], true);
+                    assert_eq!(cw["activeLeases"].as_u64(), Some(0));
+                    e2e_cancel_us.push(e2e);
+                    c_ack_us.push(cw["cancelLatencyUs"].as_u64().unwrap());
+                    break;
+                }
+            }
+        }
+        e2e_cancel_us.sort_unstable();
+        c_ack_us.sort_unstable();
+        let e2e_p50 = e2e_cancel_us[e2e_cancel_us.len() / 2] as f64 / 1000.0;
+        let e2e_p95 = e2e_cancel_us[(e2e_cancel_us.len() * 95) / 100] as f64 / 1000.0;
+        let ack_p50 = c_ack_us[c_ack_us.len() / 2];
+        let ack_p95 = c_ack_us[(c_ack_us.len() * 95) / 100];
+        println!(
+            "PASS 10x Live TCP SSE + DELETE Atomic Cancel: E2E cancel->SSE P50={:.2} ms P95={:.2} ms | C worker ack P50={} us P95={} us",
+            e2e_p50, e2e_p95, ack_p50, ack_p95
+        );
+
+        // Final zero-leak check
+        let (st, body) = http_once(&mut ctrl, &make_get(sched_path), &mut rbuf).await;
+        assert_eq!(st, 200);
+        let jf: Value = serde_json::from_slice(&body).unwrap();
+        assert_eq!(jf["activeLeases"].as_u64(), Some(0));
+        assert_eq!(jf["reservedLeaseBytes"].as_u64(), Some(0));
+        println!("PASS Zero lease leak verified after 11 live TCP jobs (activeLeases=0, reservedLeaseBytes=0)");
+    });
+}
