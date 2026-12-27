@@ -168,6 +168,7 @@ async fn setup_status(Extension(service): Extension<Arc<ControlService>>) -> Res
         let packs = std::fs::read(&packs_path)
             .ok()
             .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
+            .or_else(|| serde_json::from_str::<Value>(crate::embedded_manifests::voice_packs_json()).ok())
             .and_then(|doc| doc["packs"].as_array().cloned())
             .unwrap_or_default();
         let model_dir = ai_root.join("Voice/models/pretrained/VoxCPM2");

@@ -1,4 +1,68 @@
+use rkyv::{Archive, Serialize, rancor::Error as RkyvError};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
+
+#[derive(Archive, Serialize)]
+struct EmbeddedManifests {
+    voice_packs_json: String,
+    presets_json: Vec<u8>,
+    presets_etag: String,
+    docs_redirects: Vec<(String, String)>,
+}
+
+fn read_repo_json(manifest_dir: &Path, rel: &str) -> Vec<u8> {
+    let path = manifest_dir.join("..").join(rel);
+    println!("cargo::rerun-if-changed={}", path.display());
+    std::fs::read(&path)
+        .unwrap_or_else(|err| panic!("failed to read embedded manifest {rel}: {err}"))
+}
+
+fn embed_readonly_manifests() {
+    let manifest_dir = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
+    let out_dir = PathBuf::from(std::env::var("OUT_DIR").unwrap());
+
+    // 1. tools/voice/managed-voice-packs.json
+    let voice_raw = read_repo_json(&manifest_dir, "tools/voice/managed-voice-packs.json");
+    let voice_val: serde_json::Value = serde_json::from_slice(&voice_raw)
+        .expect("tools/voice/managed-voice-packs.json must be valid JSON");
+    assert!(
+        voice_val["packs"].is_array(),
+        "tools/voice/managed-voice-packs.json must contain a 'packs' array"
+    );
+    let voice_packs_json =
+        serde_json::to_string(&voice_val).expect("serialize managed-voice-packs.json");
+
+    // 2. data/presets.json
+    let presets_raw = read_repo_json(&manifest_dir, "data/presets.json");
+    let presets_val: serde_json::Value =
+        serde_json::from_slice(&presets_raw).expect("data/presets.json must be valid JSON");
+    let presets_json = serde_json::to_vec(&presets_val).expect("serialize data/presets.json");
+    let presets_hash = hex::encode(Sha256::digest(&presets_json));
+    let presets_etag = format!("\"{}\"", &presets_hash[..32]);
+
+    // 3. docs/redirects.json
+    let redirects_raw = read_repo_json(&manifest_dir, "docs/redirects.json");
+    let redirects_map: BTreeMap<String, String> = serde_json::from_slice(&redirects_raw)
+        .expect("docs/redirects.json must be a JSON object mapping string -> string");
+    for (from, to) in &redirects_map {
+        assert!(
+            from.starts_with("/docs/") && to.starts_with("/docs/"),
+            "docs/redirects.json entry must map /docs/* -> /docs/*: {from} -> {to}"
+        );
+    }
+    let docs_redirects: Vec<(String, String)> = redirects_map.into_iter().collect();
+
+    let bundle = EmbeddedManifests {
+        voice_packs_json,
+        presets_json,
+        presets_etag,
+        docs_redirects,
+    };
+    let archived = rkyv::to_bytes::<RkyvError>(&bundle).expect("rkyv serialize embedded manifests");
+    std::fs::write(out_dir.join("embedded_manifests.rkyv"), archived.as_slice())
+        .expect("write embedded_manifests.rkyv");
+}
 
 fn find_windows_rc() -> Option<PathBuf> {
     if let Ok(path) = std::env::var("PATH") {
@@ -98,6 +162,7 @@ fn embed_windows_resources() {
 
 fn main() {
     println!("cargo::rerun-if-changed=src/build.rs");
+    embed_readonly_manifests();
     if std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") {
         // Native TLS exports symbols. Runtime and test executables need no
         // MSVC import library or .exp sidecar. Emitting them also produces linker stdout.

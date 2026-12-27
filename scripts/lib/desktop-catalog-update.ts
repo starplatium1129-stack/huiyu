@@ -34,7 +34,10 @@ function adoptProjectCatalog(app: string, runtime: string, evidence: string, inc
   if (fs.lstatSync(contentData).isSymbolicLink() || !within(fs.realpathSync(content), fs.realpathSync(contentData))) {
     throw Error('CATALOG_ADOPT_PATH: 内容数据目录不在内容库内');
   }
-  const currentPin = JSON.parse(fs.readFileSync(path.join(app, PIN_FILES[0]), 'utf8'));
+  const pinDiskPath = path.join(app, PIN_FILES[0]);
+  const currentPin = fs.existsSync(pinDiskPath)
+    ? JSON.parse(fs.readFileSync(pinDiskPath, 'utf8'))
+    : snapshot.readSnapshot(app)?.records.find((record: { kind: string; id: string }) => record.kind === 'document' && record.id === 'prompt-pinned-scenes')?.data;
   const snapshotPin = JSON.parse(fs.readFileSync(incoming, 'utf8')).records
     .find((record: { kind: string; id: string }) => record.kind === 'document' && record.id === 'prompt-pinned-scenes');
   if (!snapshotPin || !isDeepStrictEqual(currentPin, snapshotPin.data)) throw Error('CATALOG_ADOPT_INVALID: 项目定稿基线与内容快照不一致');

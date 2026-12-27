@@ -140,6 +140,7 @@ png.workspace = true
 reqwest.workspace = true
 aws-lc-rs.workspace = true
 regex.workspace = true
+rkyv.workspace = true
 mimalloc = { workspace = true, optional = true }
 chrono.workspace = true
 libc.workspace = true
@@ -147,6 +148,12 @@ tempfile.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 windows-sys.workspace = true
+
+[build-dependencies]
+rkyv.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
 
 [dev-dependencies]
 huiyu-inference = { workspace = true, features = ["test-support"] }
