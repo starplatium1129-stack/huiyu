@@ -175,7 +175,7 @@ fn esrgan_observation(value: &Value, upscaler: &str, width: u64, height: u64) ->
     })?;
     let revision = match value["executionRevision"].as_str()? {
         REVISION => REVISION,
-        DIRECT_REVISION if matches!(upscaler, "4x-UltraSharp" | "Remacri") && device == "cuda" => {
+        DIRECT_REVISION if matches!(upscaler, "4x-UltraSharp" | "Remacri" | "4xNomos2_hq_mosr") && device == "cuda" => {
             DIRECT_REVISION
         }
         _ => return None,
@@ -201,7 +201,7 @@ fn capture_sd_cpp_hires(spec: &Value, value: &Value, result: &mut Value) {
     }
     let max = spec["maxSize"].as_u64().unwrap_or(3072);
     let side = |key: &str| value[key].as_u64().filter(|n| (512..=max).contains(n) && n % 16 == 0);
-    if let (Some(width), Some(height), Some(scale), Some(upscaler @ ("Latent" | "Remacri" | "4x-UltraSharp"))) = (
+    if let (Some(width), Some(height), Some(scale), Some(upscaler @ ("Latent" | "Remacri" | "4xNomos2_hq_mosr" | "4x-UltraSharp"))) = (
         side("hiresWidth"), side("hiresHeight"),
         value["hiresScale"].as_f64().filter(|n| (1.1..=2.0).contains(n)),
         value["hiresUpscaler"].as_str(),
@@ -224,7 +224,8 @@ fn capture_sd_cpp_hires(spec: &Value, value: &Value, result: &mut Value) {
 // Optional evidence must neither break legacy workers nor forward arbitrary worker data.
 // Missing/malformed evidence stays visibly unverified; image/protocol checks are unchanged.
 pub(super) fn capture(value: &Value) -> Value {
-    if value["operation"] == "anima-pixel-upscale" && value["hiresOnly"] == true && value["hiresUpscaler"] == "Remacri"
+    if value["operation"] == "anima-pixel-upscale" && value["hiresOnly"] == true
+        && matches!(value["hiresUpscaler"].as_str(), Some("Remacri" | "4xNomos2_hq_mosr"))
         && let Some(spec) = value["adapter"].as_str().and_then(super::adapters::model)
     {
         let mut result = json!({"operation":"anima-pixel-upscale"});

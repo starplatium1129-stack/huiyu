@@ -584,7 +584,7 @@ pub async fn plan(
     image: Option<generation::native::InputFile>,
 ) -> Result<generation::native::Plan> {
     if is_anima(&input) {
-        if input["hiresOnly"] == true && input["hiresUpscaler"] == "Remacri" {
+        if input["hiresOnly"] == true && matches!(input["hiresUpscaler"].as_str(), Some("Remacri" | "4xNomos2_hq_mosr")) {
             return adapters::plan(settings, input, image).await;
         }
         let (prompt, tags) = sd_cpp::parse_lora_prompt(input["prompt"].as_str().unwrap_or_default())?;

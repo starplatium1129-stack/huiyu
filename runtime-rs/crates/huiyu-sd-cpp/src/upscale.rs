@@ -747,6 +747,71 @@ mod windows {
         .await
         .unwrap();
     }
+
+    #[tokio::test]
+    #[ignore = "requires pinned CUDA/Vulkan runtime and MoSR under AICS_M5_ESRGAN_MODELS"]
+    async fn real_mosr_upscales_with_direct_and_standard_conv() {
+        use huiyu_media::resources;
+        use huiyu_runtime_distribution::sd_cpp_runtime as adapters;
+        use huiyu_runtime_distribution::{sd_cpp_files::acquire_hashed_lease, sd_cpp_runtime::verify_runtime_dir};
+        use image::Rgb;
+
+        let root = PathBuf::from(std::env::var_os("AICS_M5_ESRGAN_MODELS").unwrap());
+        tokio::task::spawn_blocking(move || {
+            let cancel = CancellationToken::new();
+            let variant = adapters::detect_sd_cpp_runtime(&root).expect("pinned runtime");
+            let dir = root.join(&variant.directory);
+            let model = root
+                .join("upscale_models")
+                .join(resources::MOSR_FILE)
+                .canonicalize()
+                .unwrap();
+            let image = RgbImage::from_fn(97, 71, |x, y| Rgb([(x * 2) as u8, (y * 3) as u8, (x + y) as u8]));
+            let mut outputs = Vec::new();
+            for direct in [true, false] {
+                let (runner, mut leases) =
+                    verify_runtime_dir(&dir, &variant, "stable-diffusion.dll", &cancel).unwrap();
+                let (model_lease, sha256) =
+                    acquire_hashed_lease(&model, None, Some(256 * 1024 * 1024), &cancel).unwrap();
+                let key = Key {
+                    runtime_dir: runner.parent().unwrap().to_owned(),
+                    backend: variant.backend.clone(),
+                    model: model.clone(),
+                    sha256,
+                    tile: 256,
+                    direct,
+                };
+                let Run::Completed {
+                    image: raw,
+                    tile,
+                    direct: actual_direct,
+                    ..
+                } = run_resized(key, &image, (144, 112), &mut leases, &Arc::new(model_lease), &cancel).unwrap()
+                else {
+                    panic!("pinned runtime fell back to the CLI for MoSR");
+                };
+                assert_eq!(raw.dimensions(), (144, 112));
+                assert_eq!(tile, 256);
+                let max_val = raw.as_raw().iter().copied().max().unwrap_or(0);
+                assert!(max_val > 20, "MoSR output appears blank (max={max_val})");
+                eprintln!("MoSR FFI ok: requested_direct={direct} actual_direct={actual_direct} max_val={max_val}");
+                outputs.push(raw);
+            }
+            let max_diff = outputs[0]
+                .as_raw()
+                .iter()
+                .zip(outputs[1].as_raw().iter())
+                .map(|(&a, &b)| a.abs_diff(b))
+                .max()
+                .unwrap_or(0);
+            eprintln!("MoSR direct vs standard max_diff={max_diff}");
+            assert!(max_diff <= 4, "MoSR direct vs standard diverged: max_diff={max_diff}");
+            evict_resident();
+            assert!(!active_or_resident());
+        })
+        .await
+        .unwrap();
+    }
 }
 
 #[cfg(windows)]

@@ -43,7 +43,7 @@ function isValidDrawingRecord(family: 'anima' | 'krea2', value: Partial<DrawingS
     || [value.hiresScale, value.hiresDenoise, value.hiresCfg, value.teaCacheThresh].some(item => item !== undefined && !Number.isFinite(item))
     || (value.hiresSteps !== undefined && (!Number.isInteger(value.hiresSteps) || value.hiresSteps < 1 || value.hiresSteps > 60))
     || (value.hiresCfg !== undefined && (value.hiresCfg < 0.5 || value.hiresCfg > 10))
-    || (value.hiresUpscaler !== undefined && !['Auto', 'Latent', 'Remacri', '4x-UltraSharp'].includes(value.hiresUpscaler))) return false
+    || (value.hiresUpscaler !== undefined && !['Auto', 'Latent', '4xNomos2_hq_mosr', 'Remacri', '4x-UltraSharp'].includes(value.hiresUpscaler))) return false
   return true
 }
 

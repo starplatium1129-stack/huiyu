@@ -181,7 +181,7 @@ pub fn validate(body: &Value, family: &str) -> Result<Value> {
             .filter(|s| !s.is_empty())
             .map(str::to_string)
     };
-    let mut normalized = json!({"prompt":prompt,"negative":negative.trim(),"family":model["family"],"profileId":catalog::CATALOG["PROFILE_BY_MODEL"][model_id],"modelId":model_id,"loraStrength":strength,"width":width,"height":height,"steps":steps,"cfg":cfg,"sampler":model["sampler"],"scheduler":model["scheduler"],"seed":seed,"styleLoraId":null,"hiresFix":hires,"hiresScale":if hires{number(&or_default("hiresScale",1.5),"hiresScale",1.1,3.,false)?}else{json!(1)},"hiresDenoise":if hires{number(&or_default("hiresDenoise",0.8),"hiresDenoise",0.1,1.,false)?}else{json!(0.35)},"hiresUpscaler":match body["hiresUpscaler"].as_str(){Some(name @ ("4x-UltraSharp" | "Remacri" | "Latent" | "R-ESRGAN 4x+ Anime6B" | "R-ESRGAN 4x+"))=>Some(name),_=>hires.then_some("Auto")},"teaCache":object.get("teaCache").map(truthy).unwrap_or(true),"teaCacheThresh":object.get("teaCacheThresh").map(|v|validate_limit("teaCacheThresh",v)).transpose()?.unwrap_or_else(||model.get("teaCacheThresh").cloned().unwrap_or(json!(0.08))),"initImage":trimmed("initImage"),"maskImage":trimmed("maskImage"),"maskPrompt":trimmed("maskPrompt"),"denoisingStrength":object.get("denoisingStrength").map(|v|validate_limit("denoisingStrength",v)).transpose()?.unwrap_or(json!(0.8)),"growMaskBy":object.get("growMaskBy").map(|v|validate_limit("growMaskBy",v)).transpose()?.unwrap_or(json!(6)),"maskThreshold":object.get("maskThreshold").map(|v|validate_limit("maskThreshold",v)).transpose()?.unwrap_or(json!(0.45))});
+    let mut normalized = json!({"prompt":prompt,"negative":negative.trim(),"family":model["family"],"profileId":catalog::CATALOG["PROFILE_BY_MODEL"][model_id],"modelId":model_id,"loraStrength":strength,"width":width,"height":height,"steps":steps,"cfg":cfg,"sampler":model["sampler"],"scheduler":model["scheduler"],"seed":seed,"styleLoraId":null,"hiresFix":hires,"hiresScale":if hires{number(&or_default("hiresScale",1.5),"hiresScale",1.1,3.,false)?}else{json!(1)},"hiresDenoise":if hires{number(&or_default("hiresDenoise",0.8),"hiresDenoise",0.1,1.,false)?}else{json!(0.35)},"hiresUpscaler":match body["hiresUpscaler"].as_str(){Some(name @ ("4xNomos2_hq_mosr" | "4x-UltraSharp" | "Remacri" | "Latent" | "R-ESRGAN 4x+ Anime6B" | "R-ESRGAN 4x+"))=>Some(name),_=>hires.then_some("Auto")},"teaCache":object.get("teaCache").map(truthy).unwrap_or(true),"teaCacheThresh":object.get("teaCacheThresh").map(|v|validate_limit("teaCacheThresh",v)).transpose()?.unwrap_or_else(||model.get("teaCacheThresh").cloned().unwrap_or(json!(0.08))),"initImage":trimmed("initImage"),"maskImage":trimmed("maskImage"),"maskPrompt":trimmed("maskPrompt"),"denoisingStrength":object.get("denoisingStrength").map(|v|validate_limit("denoisingStrength",v)).transpose()?.unwrap_or(json!(0.8)),"growMaskBy":object.get("growMaskBy").map(|v|validate_limit("growMaskBy",v)).transpose()?.unwrap_or(json!(6)),"maskThreshold":object.get("maskThreshold").map(|v|validate_limit("maskThreshold",v)).transpose()?.unwrap_or(json!(0.45))});
     krea_styles::write_selection(&mut normalized, &styles);
     if !krea {
         for (key, allowed) in [
@@ -211,13 +211,13 @@ pub fn validate(body: &Value, family: &str) -> Result<Value> {
         if enabled {
             if krea
                 || !hires
-                || !matches!(normalized["hiresUpscaler"].as_str(), Some("4x-UltraSharp" | "Remacri"))
+                || !matches!(normalized["hiresUpscaler"].as_str(), Some("4xNomos2_hq_mosr" | "4x-UltraSharp" | "Remacri"))
                 || !normalized["initImage"].is_string()
                 || normalized["maskImage"].is_string()
                 || normalized["maskPrompt"].is_string()
                 || composition::requested(&normalized)
             {
-                return Err(error("INVALID_PARAMETER", "成片放大需要一张原图和 UltraSharp 或 Remacri"));
+                return Err(error("INVALID_PARAMETER", "成片放大需要一张原图和 MoSR、UltraSharp 或 Remacri"));
             }
             normalized["hiresOnly"] = json!(true);
         }

@@ -1078,7 +1078,7 @@ pub(super) async fn upscale_anima_result(
     let run = || upscale::run_esrgan(inner, job, upscale::UpscaleRequest {
         model, source, output, target, moss_scale: None,
         source_dimensions: Some(dimensions),
-    }, None, data["hiresUpscaler"] != "Remacri", cancel);
+    }, None, !matches!(data["hiresUpscaler"].as_str(), Some("Remacri" | "4xNomos2_hq_mosr")), cancel);
     let (report, pixels) = match run().await {
         Err(error) if keep && error.code == "OUT_OF_MEMORY" && !cancel.is_cancelled() => {
             inner.native.retire_worker().await?;
