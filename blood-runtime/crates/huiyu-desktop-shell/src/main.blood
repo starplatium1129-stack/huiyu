@@ -186,7 +186,7 @@ priv fn save_atelier_geometry(win: ShellWindow, state_dir: str) needs { std.sys.
     if !ws.minimized {
         let _ = save_window_bounds(
             std.path.join(state_dir, "atelier-window.json"),
-            WindowBounds { x: ws.x, y: ws.y, width: ws.width, height: ws.height },
+            WindowBounds { x: ws.x, y: ws.y, width: ws.width, height: ws.height, maximized: ws.maximized },
         )
     }
 }
@@ -199,7 +199,7 @@ priv fn save_companion_geometry(companion_slot: Vec<ShellWindow>, state_dir: str
     if !ws.minimized {
         let _ = save_window_bounds(
             std.path.join(state_dir, "companion-window.json"),
-            WindowBounds { x: ws.x, y: ws.y, width: ws.width, height: ws.height },
+            WindowBounds { x: ws.x, y: ws.y, width: ws.width, height: ws.height, maximized: false },
         )
     }
 }
@@ -355,7 +355,7 @@ priv fn handle_shell_ipc(
     }
     if msg.cmd == "set_bounds" {
         let clamped = clamp_window_bounds(
-            WindowBounds { x: msg.x, y: msg.y, width: msg.width, height: msg.height },
+            WindowBounds { x: msg.x, y: msg.y, width: msg.width, height: msg.height, maximized: false },
             320i32, 240i32, 7680i32, 4320i32,
         )
         let ok = win.set_bounds(clamped)
@@ -491,6 +491,67 @@ priv fn handle_shell_ipc(
         }
         let resp = "{\"activeRoot\":${std.json.encode(next_root)},\"savedRoot\":${std.json.encode(next_root)},\"pendingRestart\":true,\"suggestedRoot\":null,\"suggestedFreeBytes\":null}"
         post_reply(win, msg.id, true, "set_workspace", resp)
+        return
+    }
+    if msg.cmd == "native_ui_config_get" {
+        let cfg_path = if !ctx.config_root.is_empty() { std.path.join(ctx.config_root, "native-ui.json") } else { "" }
+        let cfg = load_native_ui_routes(cfg_path)
+        post_reply(win, msg.id, true, "native_ui_config_get", std.json.encode(cfg))
+        return
+    }
+    if msg.cmd == "native_ui_config_set" {
+        let parsed: Option<NativeUiRoutes> = try {
+            .Some(std.json.decode<NativeUiRoutes>(msg.payload)?)
+        } catch {
+            std.json.Bad { .. } => .None
+        }
+        match parsed {
+            .Some(next_cfg) => {
+                let cfg_path = if !ctx.config_root.is_empty() { std.path.join(ctx.config_root, "native-ui.json") } else { "" }
+                let saved = save_native_ui_routes(cfg_path, next_cfg)
+                post_reply(win, msg.id, saved, "native_ui_config_set", std.json.encode(next_cfg))
+            }
+            .None => post_reply(win, msg.id, false, "native_ui_config_set", "invalid native-ui config json")
+        }
+        return
+    }
+    if msg.cmd == "native_ui_open" {
+        let target = sanitize_native_ui_target(msg.payload)
+        let cfg_path = if !ctx.config_root.is_empty() { std.path.join(ctx.config_root, "native-ui.json") } else { "" }
+        let cfg = load_native_ui_routes(cfg_path)
+        let native_flag = is_route_native(cfg, target)
+        let exe_dir = get_exe_dir() ?? "."
+        let ui_exe = std.path.join(std.path.join(exe_dir, "Engine"), "huiyu-ui-app.exe")
+        if !fs_exists_quiet(ui_exe) {
+            post_reply(win, msg.id, false, "native_ui_open", "Engine\\huiyu-ui-app.exe not found")
+            return
+        }
+        // Extract gateway port from trusted_origin (`http://127.0.0.1:3124`)
+        let port_str = "3124"
+        let ob = std.bytes.of_str(ctx.trusted_origin)
+        let last_colon: Option<u64> = .None
+        for i in 0u64..ob.len() {
+            if ob[i] == 58u8 { last_colon = .Some(i) }
+        }
+        if last_colon is .Some(ci) && ci + 1u64 < ob.len() {
+            let p_bytes = std.bytes.Bytes.with_capacity(8u64)
+            let all_digits = for k in (ci + 1u64)..ob.len() {
+                if ob[k] >= 48u8 && ob[k] <= 57u8 {
+                    p_bytes.push_byte(ob[k])
+                } else {
+                    break false
+                }
+            } else {
+                true
+            }
+            if all_digits && p_bytes.len() > 0u64 {
+                let p_opt: Option<str> = try { .Some(p_bytes.to_str()?) } catch { std.Malformed { .. } => .None }
+                if p_opt is .Some(ps) { port_str = ps }
+            }
+        }
+        let cmd_line = "\"${ui_exe}\" --port ${port_str} --window ${target}"
+        let ok = launch_detached_with_env(cmd_line, "HUIYU_WORKSPACE_TOKEN", ctx.workspace_token)
+        post_reply(win, msg.id, ok, "native_ui_open", "${target}:${native_flag}")
         return
     }
     if msg.cmd == "get_startup_mode" {
@@ -677,6 +738,7 @@ priv fn run_shell_loop(
         companion: false,
         enable_tray: opts.enable_tray,
         close_to_tray: opts.close_to_tray,
+        start_maximized: !opts.smoke_mode && init_bounds.maximized,
     })?
     defer ShellWindow.destroy(move win)
 

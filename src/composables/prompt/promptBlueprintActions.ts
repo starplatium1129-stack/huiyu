@@ -250,7 +250,7 @@ export async function loadBlueprint(raw: Record<string, unknown>, ctx: Blueprint
     const hiresSteps = finite(anima.hiresSteps, 1, 60), hiresCfg = finite(anima.hiresCfg, 0.5, 10)
     if (hiresSteps !== undefined) patch.hiresSteps = Math.round(hiresSteps)
     if (hiresCfg !== undefined) patch.hiresCfg = hiresCfg
-    if (['Auto', 'Latent', 'Remacri', '4x-UltraSharp'].includes(String(anima.hiresUpscaler))) patch.hiresUpscaler = anima.hiresUpscaler as typeof ctx.animaState.value.hiresUpscaler
+    if (['Auto', 'Latent', '4xNomos2_hq_mosr', 'Remacri', '4x-UltraSharp'].includes(String(anima.hiresUpscaler))) patch.hiresUpscaler = anima.hiresUpscaler as typeof ctx.animaState.value.hiresUpscaler
     if (typeof anima.teaCache === 'boolean') patch.teaCache = anima.teaCache
     else if (ctx.animaState.value.provider === 'native' && anima.teaCache === undefined) patch.teaCache = undefined
     if (teaCacheThresh !== undefined) patch.teaCacheThresh = teaCacheThresh

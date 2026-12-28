@@ -160,9 +160,8 @@
 | **补测** `MangaScreen` 分阶段耗时 | `3bdc216ef`：`1536×2048` RGB（3 轮中位数） | — | `bilateral` `29.274` / `value_map` `75.394` / `median` `1.498` / `components_runs` `3.020` / `ink_layer` `16.905` / `print_screen` `5.257 ms` | 同步修复 `median_fill_holes` 越界 panic |
 | **补测** 3 阶段重复扫描 `duplicate_groups` | `3bdc216ef`：200 文件（含 130 处同尺寸过滤 + 10 组重复） | — | 冷态 `60.481 ms` / 热态 LRU `56.088 ms` | 跳过 130 处非重复全量哈希 |
 
-### 7.2 已落地待真机补测
-
-**#1** `catalogParse.worker`(129.9K)+`DATA_VERSION`缓存；**#2** `aics_kv_store` v2+5索引；**#3** WebGL2 TF粒子；**#4** `aics_chat_char_v1:*`+`markRaw`+`galleryExport.worker`(3.0K)；**#5** `draftRevision`；**#7** QQ原生WS(6测)；**#8** SHM HMAC+Keep-Alive；**#12** 并发导出+单遍校验+Ada复用DLL。
+### 7.2 已落地待补测
+**#1** `catalogParse.worker`(129.9K)；**#2** `aics_kv_store` v2；**#3** WebGL2粒子；**#4** `galleryExport.worker`；**#5** `draftRevision`；**#7** QQ WS(6测)；**#8** SHM+Keep-Alive；**#12** Ada复用DLL。
 
 ## 8. Blood 0.0.25 迁移（`exp/blood-migration`，2026-12-27–28）
 
@@ -179,7 +178,8 @@
 - **11 `P3-5` `net-ffi`(WinHTTP+CNG+SSRF)**：32M SHA256 **15.40ms(2,077.6M/s)** 持平`aws-lc-rs`；9场景E2E：32M下 **69.2ms(462.6M/s)**、50%续传 **54.7ms**、超时504(0重试)、IMDS 403、取消→SSE **19.3ms**。
 - **12 `P3-6` `ort-ffi`(1024×1536)**：MangaLine(DML)冷 **555**/1,013ms、热 **157.8**/158.0ms(**41.2×**CPU),`max_diff=1`；PixAI(WebGPU,30,877类)热 **437ms**(排榜 **0.97ms**),Top8一致(`rating:g 0.8115`)；`unload`租约归0。
 - **13 `P4-1~3` 桌面壳+双轨桥(466K零Rust Win32+WV2)**：`bloodShellAdapter`(+1.5K,0改`.vue`),双窗 **20.2M / nav 221ms**,`desktop_bootstrap`+`.window-controls`/托盘/伴侣窗/`IFileOpenDialog`/0孤儿全过。
-- **14 `v0.1`(55/55测,0 lint)**：`launch-blood-v01.ps1`拉起首页；工作区401+无损/分块/画廊/缩略图、8`sdcpp`+MoSR 2×/4×(CUDA **96ms**)、WebGPU反推(**2,096ms**,41签)、DML线稿(**883ms**,609K)、DPAPI零明文全绿。
-- **15 `P0`全闭环(19 crates,68测)**：WAL 50写 **368.4ms**、FTS5 **0.65ms**、画廊 **0.51ms**、VACUUM **24.26ms**、旧库导入 **2.98ms**、强杀恢复1/1；自检 **50.7ms**、4M WinHTTP+CNG **149.9ms**、Minisign+`bsdtar`防ZipSlip；13底模+16LoRA、CLIPSeg BPE **0.60ms**、MangaScreen 512 **33ms**。
-- **16 `P1`维护+语音+视频(74测,0 lint)**：195M活库全检 **1.02s**、`nene`44依赖 **23.1ms**、5角色流式 **2.94ms**、`prompt-guard`；Vulkan Irodori 1.3B 48kHz 3.24s **1,340ms**(RTF **0.414**)、流式 **1,211ms**；NVENC 720p24 **399ms**、`mp4_probe` **1µs**、`-c copy`拼接 **161ms**、尾帧 **203.6ms**。
-- **17 终局A零Rust达标+新版`sd.cpp` SM89(19 crates,74测,35契约测,0 lint)**：彻底移除`desktop-tauri`/`runtime-rs`/`@tauri-apps/cli`，零Rust构建`Huiyu.exe` **850.5K**+`huiyu-runtime.exe` **11.0M**+NSIS **121.34M**；自编`sd.cpp 400a530`+SnapRef `c449be7` SM89(`ggml-cuda.dll` **58.6M**,−6.5×；`stable-diffusion.dll` **61.1M**,−2.7×)，512×512 4步冷出 **3.40s**(14.53it/s)，SeedVR2图/视`sd_dgl_check` **1/0ms**、SnapRef 6项ABI与MOSS v4→400硬门禁真机全绿；H3 SM89异步取消0孤儿、GDI截屏与Live2D桥接全通。
+- **14 `v0.1`(55测,0 lint)**：工作区401/画廊/缩略图、MoSR 2×/4×(CUDA **96ms**)、WebGPU反推(**2,096ms**)、DML线稿(**883ms**)、DPAPI全绿。
+- **15 `P0`(19 crates,68测)**：WAL 50写 **368.4ms**、FTS5 **0.65ms**、画廊 **0.51ms**、VACUUM **24.26ms**、4M WinHTTP **149.9ms**、CLIPSeg **0.60ms**、MangaScreen **33ms**。
+- **16 `P1`(74测,0 lint)**：195M活库全检 **1.02s**、Irodori 1.3B **1,340ms**(RTF **0.414**)、NVENC 720p24 **399ms**、`-c copy` **161ms**。
+- **17 终局A零Rust(19 crates,74测,35契约测,0 lint)**：移除`desktop-tauri`/`runtime-rs`；`Huiyu.exe` **850.5K**+`huiyu-runtime.exe` **11.0M**+NSIS **121.34M**；`sd.cpp 400a530`+SnapRef SM89(`ggml-cuda` **58.6M**)，512² 4步 **3.40s**，SeedVR2/SnapRef/H3/Live2D全绿。
+- **18 终局B `pkg/ui` 原生D3D12+DirectWrite(`exp/blood-endgame-b`)**：B0压测(4070TiS/144Hz)：10k卡滚动P50 **7.00ms**/P99 **7.58–7.70ms**、128²上传 **562–593µs**、CJK/IMM32/HiDPI全绿、首帧 **273.5–276.3ms**；B1~B3 `huiyu-ui-app.exe`(**1.80 MiB** GUI,0 lint,UI **5/5**+runtime **75/75**测,已并入NSIS **121.35M**)实机带`HUIYU_WORKSPACE_TOKEN`直连活库全通：`host_total=32,557 MiB`、`models=13`、`loras=16`、`cat_items=20`、`gal_ok=true`、`rel_nodes=7/rel_edges=18`、WIC立绘上传`tex_uploads=8`、`/api/tts` WAV直播、NVENC自检与滚动分页/详情就绪；Vue3控制中心已接`ControlNativeUiCard`(`native-ui.json`逐页双轨回退)，重度岛(`@ikijs`/`ag-psd`/Live2D)保留WebView2。

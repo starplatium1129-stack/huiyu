@@ -1,0 +1,90 @@
+namespace huiyu_desktop_shell
+
+// Stage B1/B2 Dual-Track Native UI Route Config (`<config_root>\native-ui.json`).
+// Defaults every page to `false` (WebView2 / Vue 3 fallback) so Endgame A is 100% preserved.
+// Any route enabled here launches or routes through the sibling `Engine\huiyu-ui-app.exe`
+// sharing the exact same `huiyu-runtime.exe` gateway (port 3124) and lifecycle.
+
+@derive(Copy, std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct NativeUiRoutes {
+    pub monitor: bool = false
+    pub quickgen: bool = false
+    pub resources: bool = false
+    pub catalog: bool = false
+    pub gallery: bool = false
+    pub chat: bool = false
+    pub video: bool = false
+    pub settings: bool = false
+}
+
+pub fn NativeUiRoutes.all_webview_default() -> NativeUiRoutes {
+    NativeUiRoutes {}
+}
+
+/// Validates a requested native UI window/route token to prevent argument injection.
+pub fn sanitize_native_ui_target(raw: str) -> str {
+    let t = raw.trim()
+    if t == "monitor" || t == "quickgen" || t == "resources"
+        || t == "studio" || t == "catalog" || t == "gallery"
+        || t == "chat" || t == "video" || t == "settings" || t == "all" {
+        return t
+    }
+    "studio"
+}
+
+/// Returns whether a given logical page route is currently switched to native `pkg/ui`.
+pub fn is_route_native(cfg: NativeUiRoutes, route: str) -> bool {
+    let r = route.trim()
+    if r == "monitor" { return cfg.monitor }
+    if r == "quickgen" { return cfg.quickgen }
+    if r == "resources" { return cfg.resources }
+    if r == "catalog" { return cfg.catalog }
+    if r == "gallery" { return cfg.gallery }
+    if r == "chat" { return cfg.chat }
+    if r == "video" { return cfg.video }
+    if r == "settings" { return cfg.settings }
+    false
+}
+
+/// Loads `<config_root>\native-ui.json`; returns safe all-WebView2 defaults on missing/invalid file.
+pub fn load_native_ui_routes(path: str) -> NativeUiRoutes needs { std.sys.Fs } {
+    if path.trim().is_empty() {
+        return NativeUiRoutes.all_webview_default()
+    }
+    let raw_opt: Option<str> = try {
+        .Some(std.sys.Fs.read_text(path)?)
+    } catch {
+        std.sys.IoError { .. } => .None
+        std.Malformed { .. } => .None
+    }
+    let .Some(raw) = raw_opt else {
+        return NativeUiRoutes.all_webview_default()
+    }
+    if raw.len() > 8192u64 {
+        return NativeUiRoutes.all_webview_default()
+    }
+    let dec: Option<NativeUiRoutes> = try {
+        .Some(std.json.decode<NativeUiRoutes>(raw)?)
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+    match dec {
+        .Some(v) => v
+        .None => NativeUiRoutes.all_webview_default()
+    }
+}
+
+/// Persists `<config_root>\native-ui.json`.
+pub fn save_native_ui_routes(path: str, cfg: NativeUiRoutes) -> bool needs { std.sys.Fs } {
+    if path.trim().is_empty() {
+        return false
+    }
+    let payload = std.json.encode(cfg)
+    try {
+        std.sys.Fs.write(path, std.bytes.of_str(payload))?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+}

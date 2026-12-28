@@ -68,6 +68,11 @@ pub extern service ShellNative {
         protect_flag: i32,
         @ptr mut out_buf: [u8], out_cap: i32,
     ) -> i32 = "huiyu_shell_dpapi_crypt"
+    fn launch_with_env(
+        @ptr cmd_ptr: [u8], cmd_len: i32,
+        @ptr env_key_ptr: [u8], env_key_len: i32,
+        @ptr env_val_ptr: [u8], env_val_len: i32,
+    ) -> i32 = "huiyu_shell_launch_with_env"
 }
 
 @derive(Eq, Show)
@@ -86,6 +91,7 @@ pub struct ShellConfig {
     pub companion: bool = false
     pub enable_tray: bool = false
     pub close_to_tray: bool = false
+    pub start_maximized: bool = false
 }
 
 @derive(Eq, Show)
@@ -137,6 +143,7 @@ pub fn ShellWindow.create(cfg: ShellConfig) -> ShellWindow needs { ShellNative }
         | (if cfg.companion { 4u32 } else { 0u32 })
         | (if cfg.enable_tray { 8u32 } else { 0u32 })
         | (if cfg.close_to_tray { 16u32 } else { 0u32 })
+        | (if cfg.start_maximized { 32u32 } else { 0u32 })
     let out_h: [u64; 1] = [0u64]
     let rc = ShellNative.create(
         if title_b.is_empty() { dummy[0u64..1u64] } else { title_b.view_of() }, title_b.len().to_i32(),
@@ -304,6 +311,18 @@ pub fn open_os_path(path: str) -> bool needs { ShellNative } {
     let b = std.bytes.of_str(path)
     if b.is_empty() { return false }
     ShellNative.open_path(b.view_of(), b.len().to_i32()) == 0i32
+}
+
+pub fn launch_detached_with_env(cmd_line: str, env_key: str, env_val: str) -> bool needs { ShellNative } {
+    let cb = std.bytes.of_str(cmd_line)
+    if cb.is_empty() { return false }
+    let kb = std.bytes.of_str(env_key)
+    let vb = std.bytes.of_str(env_val)
+    ShellNative.launch_with_env(
+        cb.view_of(), cb.len().to_i32(),
+        kb.view_of(), kb.len().to_i32(),
+        vb.view_of(), vb.len().to_i32(),
+    ) > 0i32
 }
 
 pub fn ShellWindow.metrics(w: ShellWindow) -> ShellMetrics needs { ShellNative } {

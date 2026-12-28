@@ -465,3 +465,77 @@ export function bloodShellHostApi(): CompatibleDesktopHostApi | undefined {
   cachedAdapter = createBloodShellAdapter(shell)
   return cachedAdapter
 }
+
+export interface NativeUiRoutesConfig {
+  monitor: boolean
+  quickgen: boolean
+  resources: boolean
+  catalog: boolean
+  gallery: boolean
+  chat: boolean
+  video: boolean
+  settings: boolean
+}
+
+export type NativeUiLaunchTarget =
+  | 'studio'
+  | 'monitor'
+  | 'quickgen'
+  | 'resources'
+  | 'catalog'
+  | 'gallery'
+  | 'chat'
+  | 'relations'
+  | 'video'
+  | 'settings'
+  | 'all'
+
+export const DEFAULT_NATIVE_UI_ROUTES: Readonly<NativeUiRoutesConfig> = Object.freeze({
+  monitor: false,
+  quickgen: false,
+  resources: false,
+  catalog: false,
+  gallery: false,
+  chat: false,
+  video: false,
+  settings: false,
+})
+
+export function isBloodShellAvailable(): boolean {
+  return Boolean(getBloodShellGlobal())
+}
+
+export async function getNativeUiRoutes(): Promise<NativeUiRoutesConfig> {
+  const shell = getBloodShellGlobal()
+  if (!shell) return { ...DEFAULT_NATIVE_UI_ROUTES }
+  const reply = await shell.invoke('native_ui_config_get')
+  if (!reply?.ok) return { ...DEFAULT_NATIVE_UI_ROUTES }
+  const parsed = parseJsonOrThrow<Partial<NativeUiRoutesConfig>>(reply.data, 'native_ui_config_get')
+  return {
+    monitor: Boolean(parsed.monitor),
+    quickgen: Boolean(parsed.quickgen),
+    resources: Boolean(parsed.resources),
+    catalog: Boolean(parsed.catalog),
+    gallery: Boolean(parsed.gallery),
+    chat: Boolean(parsed.chat),
+    video: Boolean(parsed.video),
+    settings: Boolean(parsed.settings),
+  }
+}
+
+export async function saveNativeUiRoutes(config: NativeUiRoutesConfig): Promise<NativeUiRoutesConfig> {
+  const shell = getBloodShellGlobal()
+  if (!shell) return { ...config }
+  const reply = await shell.invoke('native_ui_config_set', { payload: JSON.stringify(config) })
+  if (!reply?.ok) {
+    throw new Error(reply?.data || 'Failed to save native-ui.json')
+  }
+  return parseJsonOrThrow<NativeUiRoutesConfig>(reply.data, 'native_ui_config_set')
+}
+
+export async function openNativeUiWindow(target: NativeUiLaunchTarget): Promise<{ ok: boolean; detail: string }> {
+  const shell = getBloodShellGlobal()
+  if (!shell) return { ok: false, detail: 'Blood Shell unavailable' }
+  const reply = await shell.invoke('native_ui_open', { payload: target })
+  return { ok: Boolean(reply?.ok), detail: reply?.data || '' }
+}

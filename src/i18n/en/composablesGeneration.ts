@@ -36,6 +36,7 @@ export default {
   arCompositionNoTeaCache: 'Composition control needs full sampling. Disable TeaCache first.',
   arNativeNoHires: 'Selected native model does not support hires fix. Disable it first.',
   arNativeNoHiresOnly: 'Current native runtime does not support upscale-only mode. Update the runtime.',
+  arMosrMissing: 'MoSR upscaler weights missing. Place 4xNomos2_hq_mosr.safetensors in upscale_models or pick another upscaler.',
   arRemacriMissing: 'Remacri model file missing. Prepare it or pick Auto / Latent.',
   arUltraSharpMissing: '4x-UltraSharp file missing. Prepare it in Control Room.',
   arTeaCacheMissing: 'Current native runtime lacks built-in TeaCache. Update runtime or disable TeaCache.',

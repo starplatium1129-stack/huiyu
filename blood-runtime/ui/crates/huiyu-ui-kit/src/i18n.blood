@@ -1,0 +1,538 @@
+namespace huiyu_ui_kit
+
+// Trilingual i18n dictionary (zh-CN / en / ja) — zero hardcoded un-i18n UI strings.
+// Covers Stage B1 (Monitor, QuickGen, Resources) + Stage B2 (Catalog, Gallery, Chat/Tavern, Video/Settings).
+
+@derive(Copy, Eq, Show)
+pub enum Locale {
+    ZhCn
+    En
+    Ja
+}
+
+pub fn next_locale(loc: Locale) -> Locale {
+    match loc {
+        .ZhCn => .En
+        .En => .Ja
+        .Ja => .ZhCn
+    }
+}
+
+pub fn locale_code(loc: Locale) -> str {
+    match loc {
+        .ZhCn => "中文"
+        .En => "EN"
+        .Ja => "日本語"
+    }
+}
+
+pub fn theme_label(loc: Locale, mode: ThemeMode) -> str {
+    match (loc, mode) {
+        (.ZhCn, .Dark) => "暗色"
+        (.ZhCn, .Light) => "纸白"
+        (.En, .Dark) => "Dark"
+        (.En, .Light) => "Light"
+        (.Ja, .Dark) => "ダーク"
+        (.Ja, .Light) => "ライト"
+    }
+}
+
+pub fn palette_label(loc: Locale, variant: PaletteVariant) -> str {
+    match (loc, variant) {
+        (.ZhCn, .Sakura) => "暖樱"
+        (.ZhCn, .Yozakura) => "夜樱"
+        (.En, .Sakura) => "Sakura"
+        (.En, .Yozakura) => "Yozakura"
+        (.Ja, .Sakura) => "暖桜"
+        (.Ja, .Yozakura) => "夜桜"
+    }
+}
+
+@derive(Copy, Eq, Show)
+pub enum TextKey {
+    AppTitle
+    WinMonitor
+    WinQuickGen
+    WinResources
+    WinStudio
+    Refresh
+    GatewayOnline
+    GatewayOffline
+    GpuDevice
+    VramUsage
+    HostRam
+    ActiveLeases
+    EngineCaps
+    SdStatus
+    PromptLabel
+    NegPromptLabel
+    Resolution
+    Steps
+    CfgScale
+    BtnGenerate
+    BtnCancel
+    BtnUpscaleMosr
+    BtnUpscaleSeedvr2
+    JobState
+    JobIdle
+    JobRunning
+    JobDone
+    JobCancelled
+    JobError
+    ResStatusTitle
+    ResCatalogTitle
+    ResActiveTask
+    ResNoTask
+    BtnStartDownload
+    BtnCancelTask
+    OpenMonitor
+    OpenQuickGen
+    OpenResources
+    OpenStudio
+    TabCatalog
+    TabGallery
+    TabChat
+    TabVideoSettings
+    CatalogSearchPlaceholder
+    BtnSearch
+    CatalogStatsLabel
+    CatalogResultsLabel
+    GalleryCountLabel
+    GalleryEmpty
+    GalleryHint
+    ChatCardsLabel
+    ChatStatusLabel
+    VoiceStatusLabel
+    ChatPromptPlaceholder
+    BtnSendChat
+    VideoEngineLabel
+    VideoJobsLabel
+    SettingsRouteNote
+    BtnFallbackWebview
+    TabRelations
+    HeroTagline
+    RelGraphTitle
+    BtnPlayVoice
+    BtnStopVoice
+    BtnConcatVideo
+    BtnApplyQuickGen
+    BtnDelete
+    BtnZoom
+    BtnPrevPage
+    BtnNextPage
+    BtnViewRelations
+    BtnNvencSelfTest
+    BtnSwitchModel
+    ModelsCountLabel
+    GalleryAuthNeeded
+    RelNoGraphHint
+    RelCharPlaceholder
+    BtnLoadRelations
+    DetailPanelTitle
+    NeedImageFirst
+}
+
+pub fn tr(loc: Locale, key: TextKey) -> str {
+    match key {
+        .AppTitle => match loc {
+            .ZhCn => "绘遇 · HUIYU 原生工作台"
+            .En => "HUIYU Native Studio"
+            .Ja => "絵遇 · HUIYU ネイティブスタジオ"
+        }
+        .WinMonitor => match loc {
+            .ZhCn => "显存与引擎监控"
+            .En => "VRAM & Engine Monitor"
+            .Ja => "VRAM・エンジン監視"
+        }
+        .WinQuickGen => match loc {
+            .ZhCn => "快速生图与放大"
+            .En => "Quick Generate & Upscale"
+            .Ja => "クイック生成・拡大"
+        }
+        .WinResources => match loc {
+            .ZhCn => "资源与模型管理"
+            .En => "Resources & Models"
+            .Ja => "リソース・モデル管理"
+        }
+        .WinStudio => match loc {
+            .ZhCn => "绘遇 · 原生创作主窗"
+            .En => "HUIYU · Native Studio"
+            .Ja => "絵遇 · ネイティブメイン"
+        }
+        .Refresh => match loc {
+            .ZhCn => "刷新"
+            .En => "Refresh"
+            .Ja => "更新"
+        }
+        .GatewayOnline => match loc {
+            .ZhCn => "网关在线 :3124"
+            .En => "Gateway Online :3124"
+            .Ja => "ゲートウェイ接続中 :3124"
+        }
+        .GatewayOffline => match loc {
+            .ZhCn => "网关未连接"
+            .En => "Gateway Offline"
+            .Ja => "ゲートウェイ未接続"
+        }
+        .GpuDevice => match loc {
+            .ZhCn => "图形处理器"
+            .En => "GPU Device"
+            .Ja => "GPU デバイス"
+        }
+        .VramUsage => match loc {
+            .ZhCn => "显存占用"
+            .En => "VRAM Usage"
+            .Ja => "VRAM 使用量"
+        }
+        .HostRam => match loc {
+            .ZhCn => "系统内存"
+            .En => "Host Memory"
+            .Ja => "システムメモリ"
+        }
+        .ActiveLeases => match loc {
+            .ZhCn => "活跃显存租约"
+            .En => "Active VRAM Leases"
+            .Ja => "有効な VRAM リース"
+        }
+        .EngineCaps => match loc {
+            .ZhCn => "推理后端能力"
+            .En => "Engine Capabilities"
+            .Ja => "推論エンジン機能"
+        }
+        .SdStatus => match loc {
+            .ZhCn => "生图引擎状态"
+            .En => "SD Engine Status"
+            .Ja => "画像生成エンジン状態"
+        }
+        .PromptLabel => match loc {
+            .ZhCn => "正向提示词"
+            .En => "Positive Prompt"
+            .Ja => "プロンプト"
+        }
+        .NegPromptLabel => match loc {
+            .ZhCn => "反向提示词"
+            .En => "Negative Prompt"
+            .Ja => "ネガティブプロンプト"
+        }
+        .Resolution => match loc {
+            .ZhCn => "画幅尺寸"
+            .En => "Resolution"
+            .Ja => "解像度"
+        }
+        .Steps => match loc {
+            .ZhCn => "采样步数"
+            .En => "Steps"
+            .Ja => "ステップ数"
+        }
+        .CfgScale => match loc {
+            .ZhCn => "引导系数 CFG"
+            .En => "CFG Scale"
+            .Ja => "CFG スケール"
+        }
+        .BtnGenerate => match loc {
+            .ZhCn => "开始生图"
+            .En => "Generate"
+            .Ja => "生成開始"
+        }
+        .BtnCancel => match loc {
+            .ZhCn => "立即取消"
+            .En => "Cancel Now"
+            .Ja => "即時キャンセル"
+        }
+        .BtnUpscaleMosr => match loc {
+            .ZhCn => "MoSR 2× 快档放大"
+            .En => "MoSR 2× Upscale"
+            .Ja => "MoSR 2× 高速拡大"
+        }
+        .BtnUpscaleSeedvr2 => match loc {
+            .ZhCn => "SeedVR2 7B 精修"
+            .En => "SeedVR2 7B Refine"
+            .Ja => "SeedVR2 7B 高精細"
+        }
+        .JobState => match loc {
+            .ZhCn => "任务状态"
+            .En => "Job State"
+            .Ja => "ジョブ状態"
+        }
+        .JobIdle => match loc {
+            .ZhCn => "空闲就绪"
+            .En => "Idle Ready"
+            .Ja => "待機中"
+        }
+        .JobRunning => match loc {
+            .ZhCn => "正在推理"
+            .En => "Running"
+            .Ja => "推論中"
+        }
+        .JobDone => match loc {
+            .ZhCn => "已完成"
+            .En => "Completed"
+            .Ja => "完了"
+        }
+        .JobCancelled => match loc {
+            .ZhCn => "已取消"
+            .En => "Cancelled"
+            .Ja => "キャンセル済"
+        }
+        .JobError => match loc {
+            .ZhCn => "任务失败"
+            .En => "Failed"
+            .Ja => "エラー"
+        }
+        .ResStatusTitle => match loc {
+            .ZhCn => "本地资源与模型状态"
+            .En => "Local Resource & Model Status"
+            .Ja => "ローカルリソース・モデル状態"
+        }
+        .ResCatalogTitle => match loc {
+            .ZhCn => "网关资源摘要"
+            .En => "Gateway Resource Summary"
+            .Ja => "ゲートウェイリソース概要"
+        }
+        .ResActiveTask => match loc {
+            .ZhCn => "断点续传任务"
+            .En => "Resumable Download Task"
+            .Ja => "レジューム対応ダウンロード"
+        }
+        .ResNoTask => match loc {
+            .ZhCn => "当前无活跃下载任务"
+            .En => "No active download task"
+            .Ja => "実行中のダウンロードはありません"
+        }
+        .BtnStartDownload => match loc {
+            .ZhCn => "校验/拉取基础模型"
+            .En => "Verify / Fetch Base Models"
+            .Ja => "基本モデルの確認・取得"
+        }
+        .BtnCancelTask => match loc {
+            .ZhCn => "取消下载"
+            .En => "Cancel Download"
+            .Ja => "ダウンロード中止"
+        }
+        .OpenMonitor => match loc {
+            .ZhCn => "监控"
+            .En => "Monitor"
+            .Ja => "監視"
+        }
+        .OpenQuickGen => match loc {
+            .ZhCn => "生图"
+            .En => "QuickGen"
+            .Ja => "生成"
+        }
+        .OpenResources => match loc {
+            .ZhCn => "资源"
+            .En => "Resources"
+            .Ja => "リソース"
+        }
+        .OpenStudio => match loc {
+            .ZhCn => "主窗"
+            .En => "Studio"
+            .Ja => "スタジオ"
+        }
+        .TabCatalog => match loc {
+            .ZhCn => "角色库"
+            .En => "Catalog"
+            .Ja => "カタログ"
+        }
+        .TabGallery => match loc {
+            .ZhCn => "画廊"
+            .En => "Gallery"
+            .Ja => "ギャラリー"
+        }
+        .TabChat => match loc {
+            .ZhCn => "对话·酒馆"
+            .En => "Chat & Tavern"
+            .Ja => "チャット"
+        }
+        .TabVideoSettings => match loc {
+            .ZhCn => "视频·设置"
+            .En => "Video & Settings"
+            .Ja => "動画・設定"
+        }
+        .CatalogSearchPlaceholder => match loc {
+            .ZhCn => "FTS5 搜索角色 / 作品 / 场景关键词…"
+            .En => "FTS5 search characters / series / scenes…"
+            .Ja => "FTS5 キャラクター・作品・シーン検索…"
+        }
+        .BtnSearch => match loc {
+            .ZhCn => "搜索"
+            .En => "Search"
+            .Ja => "検索"
+        }
+        .CatalogStatsLabel => match loc {
+            .ZhCn => "角色库活库索引"
+            .En => "Live Catalog Index"
+            .Ja => "ライブカタログ索引"
+        }
+        .CatalogResultsLabel => match loc {
+            .ZhCn => "检索命中"
+            .En => "Search Hits"
+            .Ja => "検索ヒット"
+        }
+        .GalleryCountLabel => match loc {
+            .ZhCn => "工作区作品数 (v9 SQLite)"
+            .En => "Workspace Artworks (v9 SQLite)"
+            .Ja => "ワークスペース作品数 (v9 SQLite)"
+        }
+        .GalleryEmpty => match loc {
+            .ZhCn => "当前工作区暂无作品，可在「快速生图」生成后自动同步"
+            .En => "No artworks yet — generate in QuickGen to populate"
+            .Ja => "作品がありません。クイック生成後に自動同期されます"
+        }
+        .GalleryHint => match loc {
+            .ZhCn => "支持一键 MoSR / SeedVR2 精修，保留全部 v9 元数据字段"
+            .En => "Supports 1-click MoSR / SeedVR2 refine while preserving all v9 metadata"
+            .Ja => "MoSR / SeedVR2 精細化対応（v9 メタデータ完全保持）"
+        }
+        .ChatCardsLabel => match loc {
+            .ZhCn => "酒馆角色卡库"
+            .En => "Tavern Character Cards"
+            .Ja => "タバーンキャラカード"
+        }
+        .ChatStatusLabel => match loc {
+            .ZhCn => "对话引擎状态"
+            .En => "Chat Engine Status"
+            .Ja => "チャットエンジン状態"
+        }
+        .VoiceStatusLabel => match loc {
+            .ZhCn => "语音合成 (Irodori / VoxCPM2)"
+            .En => "Voice TTS (Irodori / VoxCPM2)"
+            .Ja => "音声合成 (Irodori / VoxCPM2)"
+        }
+        .ChatPromptPlaceholder => match loc {
+            .ZhCn => "输入对话内容（直连 /api/chat）…"
+            .En => "Type a message (direct /api/chat)…"
+            .Ja => "メッセージを入力 (/api/chat 直結)…"
+        }
+        .BtnSendChat => match loc {
+            .ZhCn => "发送对话"
+            .En => "Send"
+            .Ja => "送信"
+        }
+        .VideoEngineLabel => match loc {
+            .ZhCn => "视频合成引擎 (H3 / FFmpeg NVENC)"
+            .En => "Video Engine (H3 / FFmpeg NVENC)"
+            .Ja => "動画エンジン (H3 / FFmpeg NVENC)"
+        }
+        .VideoJobsLabel => match loc {
+            .ZhCn => "视频任务队列"
+            .En => "Video Job Queue"
+            .Ja => "動画ジョブキュー"
+        }
+        .SettingsRouteNote => match loc {
+            .ZhCn => "双轨共存：由 native-ui.json 控制逐页接管，随时可无损回退 Vue 3"
+            .En => "Dual-track: per-route toggle via native-ui.json with instant Vue 3 fallback"
+            .Ja => "デュアルトラック：native-ui.json でページ単位切替・Vue 3 即時フォールバック"
+        }
+        .BtnFallbackWebview => match loc {
+            .ZhCn => "双轨路由：原生已激活"
+            .En => "Dual-Track: Native Active"
+            .Ja => "デュアルトラック：ネイティブ稼働中"
+        }
+        .TabRelations => match loc {
+            .ZhCn => "关系图谱"
+            .En => "Relations"
+            .Ja => "相関図"
+        }
+        .HeroTagline => match loc {
+            .ZhCn => "温暖、细腻的角色创作与故事画室 · 让想象成形，让故事相遇"
+            .En => "Warm, intimate character creation & story atelier"
+            .Ja => "温かく繊細なキャラクター創作と物語のアトリエ"
+        }
+        .RelGraphTitle => match loc {
+            .ZhCn => "角色羁绊图谱（原生 D3D12 贝塞尔向量画布）"
+            .En => "Character Relation Graph (Native D3D12 Bezier Canvas)"
+            .Ja => "キャラクター相関図（ネイティブ D3D12 ベジェキャンバス）"
+        }
+        .BtnPlayVoice => match loc {
+            .ZhCn => "试听语音"
+            .En => "Play WAV"
+            .Ja => "音声再生"
+        }
+        .BtnStopVoice => match loc {
+            .ZhCn => "停止"
+            .En => "Stop"
+            .Ja => "停止"
+        }
+        .BtnConcatVideo => match loc {
+            .ZhCn => "拼接分镜视频 (H3 / NVENC)"
+            .En => "Concat Storyboard (H3 / NVENC)"
+            .Ja => "絵コンテ結合 (H3 / NVENC)"
+        }
+        .BtnApplyQuickGen => match loc {
+            .ZhCn => "带入生图"
+            .En => "-> QuickGen"
+            .Ja => "生成へ送る"
+        }
+        .BtnDelete => match loc {
+            .ZhCn => "删除"
+            .En => "Delete"
+            .Ja => "削除"
+        }
+        .BtnZoom => match loc {
+            .ZhCn => "缩放"
+            .En => "Zoom"
+            .Ja => "拡大"
+        }
+        .BtnPrevPage => match loc {
+            .ZhCn => "上一页"
+            .En => "Prev"
+            .Ja => "前へ"
+        }
+        .BtnNextPage => match loc {
+            .ZhCn => "下一页"
+            .En => "Next"
+            .Ja => "次へ"
+        }
+        .BtnViewRelations => match loc {
+            .ZhCn => "查看关系图"
+            .En => "Relations"
+            .Ja => "相関図を見る"
+        }
+        .BtnNvencSelfTest => match loc {
+            .ZhCn => "NVENC 快速导出自检"
+            .En => "NVENC Export Test"
+            .Ja => "NVENC 出力テスト"
+        }
+        .BtnSwitchModel => match loc {
+            .ZhCn => "切换底模"
+            .En => "Switch Model"
+            .Ja => "モデル切替"
+        }
+        .ModelsCountLabel => match loc {
+            .ZhCn => "本地模型 / LoRA"
+            .En => "Local Models / LoRA"
+            .Ja => "ローカルモデル / LoRA"
+        }
+        .GalleryAuthNeeded => match loc {
+            .ZhCn => "需要工作区会话令牌（请从主程序启动，或设置 HUIYU_WORKSPACE_TOKEN）；若作品仍在旧 IndexedDB 请用主界面查看"
+            .En => "Workspace session token required (launch from Huiyu or set HUIYU_WORKSPACE_TOKEN); legacy IndexedDB artworks remain in WebView2"
+            .Ja => "ワークスペースセッショントークンが必要です（Huiyu 本体から起動してください）；旧 IndexedDB 作品は WebView2 側で表示されます"
+        }
+        .RelNoGraphHint => match loc {
+            .ZhCn => "当前角色暂无已录入的关系图谱，可切换其它角色（如 nene）查看"
+            .En => "No relationship graph recorded for this character; try another ID (e.g. nene)"
+            .Ja => "このキャラクターの相関図データはありません（例: nene を試してください）"
+        }
+        .RelCharPlaceholder => match loc {
+            .ZhCn => "角色 ID（如 nene）…"
+            .En => "Character ID (e.g. nene)…"
+            .Ja => "キャラクターID (例: nene)…"
+        }
+        .BtnLoadRelations => match loc {
+            .ZhCn => "加载图谱"
+            .En => "Load Graph"
+            .Ja => "相関図読込"
+        }
+        .DetailPanelTitle => match loc {
+            .ZhCn => "当前选中详情"
+            .En => "Selected Details"
+            .Ja => "選択中の詳細"
+        }
+        .NeedImageFirst => match loc {
+            .ZhCn => "请先生成一张图片再执行超分精修"
+            .En => "Generate an image first before running super-resolution"
+            .Ja => "先に画像を生成してから超解像を実行してください"
+        }
+    }
+}

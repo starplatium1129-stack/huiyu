@@ -507,6 +507,49 @@ static int g_class_registered = 0;
 static LRESULT CALLBACK shell_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     ShellWindow *w = (ShellWindow *)GetWindowLongPtrW(hwnd, GWLP_USERDATA);
     switch (msg) {
+        case WM_NCCALCSIZE:
+            if (w && !w->is_companion && wp == TRUE) {
+                NCCALCSIZE_PARAMS *ncp = (NCCALCSIZE_PARAMS *)lp;
+                if (IsZoomed(hwnd)) {
+                    UINT dpi = GetDpiForWindow(hwnd);
+                    if (dpi == 0) dpi = 96;
+                    int fx = GetSystemMetricsForDpi(SM_CXSIZEFRAME, dpi) + GetSystemMetricsForDpi(SM_CXPADDEDBORDER, dpi);
+                    int fy = GetSystemMetricsForDpi(SM_CYSIZEFRAME, dpi) + GetSystemMetricsForDpi(SM_CXPADDEDBORDER, dpi);
+                    ncp->rgrc[0].left += fx;
+                    ncp->rgrc[0].right -= fx;
+                    ncp->rgrc[0].top += fy;
+                    ncp->rgrc[0].bottom -= fy;
+                }
+                return 0;
+            }
+            return DefWindowProcW(hwnd, msg, wp, lp);
+        case WM_ACTIVATE:
+            if (w && !w->is_companion) {
+                MARGINS m = { 0, 0, 1, 0 };
+                DwmExtendFrameIntoClientArea(hwnd, &m);
+            }
+            return DefWindowProcW(hwnd, msg, wp, lp);
+        case WM_NCHITTEST:
+            if (w && !w->is_companion && !IsZoomed(hwnd)) {
+                RECT rc;
+                GetWindowRect(hwnd, &rc);
+                int px = (int)(short)LOWORD(lp);
+                int py = (int)(short)HIWORD(lp);
+                int b = 6;
+                int left = px < rc.left + b;
+                int right = px >= rc.right - b;
+                int top = py < rc.top + b;
+                int bottom = py >= rc.bottom - b;
+                if (top && left) return HTTOPLEFT;
+                if (top && right) return HTTOPRIGHT;
+                if (bottom && left) return HTBOTTOMLEFT;
+                if (bottom && right) return HTBOTTOMRIGHT;
+                if (left) return HTLEFT;
+                if (right) return HTRIGHT;
+                if (top) return HTTOP;
+                if (bottom) return HTBOTTOM;
+            }
+            return DefWindowProcW(hwnd, msg, wp, lp);
         case WM_SIZE:
             sync_controller_bounds(w);
             return 0;
@@ -693,6 +736,11 @@ int32_t huiyu_shell_create(
     if (w->is_companion) {
         MARGINS margins = { -1, -1, -1, -1 };
         DwmExtendFrameIntoClientArea(w->hwnd, &margins);
+    } else {
+        // Frameless main window: removes native Windows titlebar while retaining Win11 shadow/rounded corners/Aero Snap
+        MARGINS margins = { 0, 0, 1, 0 };
+        DwmExtendFrameIntoClientArea(w->hwnd, &margins);
+        SetWindowPos(w->hwnd, NULL, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
     }
 
     if ((flags & 8u) != 0u) {
@@ -713,7 +761,8 @@ int32_t huiyu_shell_create(
     w->t_window_ms = elapsed_ms(w);
 
     if ((flags & 1u) != 0u) {
-        ShowWindow(w->hwnd, SW_SHOW);
+        int show_cmd = ((flags & 32u) != 0u && !w->is_companion) ? SW_SHOWMAXIMIZED : SW_SHOW;
+        ShowWindow(w->hwnd, show_cmd);
         UpdateWindow(w->hwnd);
     }
 
@@ -1493,4 +1542,49 @@ void huiyu_shell_stop_gateway(uint64_t handle) {
         cg->h_proc = NULL;
     }
     free(cg);
+}
+
+int32_t huiyu_shell_launch_with_env(
+    const uint8_t *cmd_ptr, int32_t cmd_len,
+    const uint8_t *env_key_ptr, int32_t env_key_len,
+    const uint8_t *env_val_ptr, int32_t env_val_len
+) {
+    if (!cmd_ptr || cmd_len <= 0) return -1;
+    wchar_t *wcmd = utf8_to_wide(cmd_ptr, cmd_len);
+    if (!wcmd) return -2;
+
+    wchar_t *wkey = (env_key_ptr && env_key_len > 0) ? utf8_to_wide(env_key_ptr, env_key_len) : NULL;
+    wchar_t *wval = (env_val_ptr && env_val_len > 0) ? utf8_to_wide(env_val_ptr, env_val_len) : NULL;
+    wchar_t prev_buf[256];
+    DWORD prev_len = 0;
+    int had_prev = 0;
+    if (wkey && wval) {
+        prev_len = GetEnvironmentVariableW(wkey, prev_buf, 256);
+        had_prev = (prev_len > 0 && prev_len < 256) ? 1 : 0;
+        SetEnvironmentVariableW(wkey, wval);
+    }
+
+    STARTUPINFOW si;
+    PROCESS_INFORMATION pi;
+    memset(&si, 0, sizeof(si));
+    memset(&pi, 0, sizeof(pi));
+    si.cb = sizeof(si);
+
+    BOOL ok = CreateProcessW(
+        NULL, wcmd, NULL, NULL, FALSE,
+        0,
+        NULL, NULL, &si, &pi
+    );
+
+    if (wkey && wval) {
+        SetEnvironmentVariableW(wkey, had_prev ? prev_buf : NULL);
+    }
+    if (wval) free(wval);
+    if (wkey) free(wkey);
+    free(wcmd);
+
+    if (!ok) return -3;
+    CloseHandle(pi.hThread);
+    CloseHandle(pi.hProcess);
+    return (int32_t)pi.dwProcessId;
 }

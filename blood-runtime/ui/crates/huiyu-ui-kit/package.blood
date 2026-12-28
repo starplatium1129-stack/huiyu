@@ -1,0 +1,10 @@
+Package {
+    name: "huiyu_ui_kit"
+    version: "0.1.0"
+    caps: [.Net]
+    test_caps: []
+    deps: [
+        Dep { name: "ui", allow_ffi: true }
+        Dep { name: "ui.tokens" }
+    ]
+}

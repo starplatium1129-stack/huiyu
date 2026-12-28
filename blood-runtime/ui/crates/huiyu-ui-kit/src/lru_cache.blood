@@ -1,0 +1,96 @@
+namespace huiyu_ui_kit
+
+// Bounded LRU texture slot tracker respecting `pkg/ui/win/d3d12_win.c` `MAX_IMAGES = 256`.
+// Pure logic (`caps: []`) so gallery/catalog views can safely reuse GPU image slots without leaks.
+
+pub const DEFAULT_TEXTURE_SLOTS: u64 = 192u64
+pub const HARD_MAX_IMAGES: u64 = 256u64
+
+pub struct TextureSlotEntry {
+    pub key: str
+    pub image_id: ui.ImageId
+    pub last_tick: u64
+    pub occupied: bool
+}
+
+pub struct TextureLruCache {
+    pub cap: u64
+    pub tick: u64
+    pub entries: Vec<TextureSlotEntry>
+}
+
+@derive(Copy, Eq, Show)
+pub enum SlotDecision {
+    Hit(u64)
+    Insert(u64)
+    Evict(u64)
+}
+
+pub fn TextureLruCache.new(cap: u64) -> TextureLruCache {
+    let clamped = if cap == 0u64 {
+        1u64
+    } else if cap > HARD_MAX_IMAGES {
+        HARD_MAX_IMAGES
+    } else {
+        cap
+    }
+    let entries = Vec.with_capacity<TextureSlotEntry>(clamped)
+    for _ in 0..clamped {
+        entries.push(TextureSlotEntry {
+            key: "",
+            image_id: ui.ImageId.none(),
+            last_tick: 0u64,
+            occupied: false,
+        })
+    }
+    TextureLruCache { cap: clamped, tick: 0u64, entries: move entries }
+}
+
+pub fn TextureLruCache.lookup(mut c: TextureLruCache, key: str) -> Option<ui.ImageId> {
+    c.tick += 1u64
+    let now = c.tick
+    for i in 0..c.entries.len() {
+        if c.entries[i].occupied && c.entries[i].key == key {
+            c.entries[i].last_tick = now
+            return .Some(c.entries[i].image_id)
+        }
+    }
+    .None
+}
+
+pub fn TextureLruCache.plan_slot(mut c: TextureLruCache, key: str) -> SlotDecision {
+    c.tick += 1u64
+    let now = c.tick
+    let free_ix: Option<u64> = .None
+    let oldest_ix: u64 = 0u64
+    let oldest_tick: u64 = std.u64.MAX
+    for i in 0..c.entries.len() {
+        if c.entries[i].occupied {
+            if c.entries[i].key == key {
+                c.entries[i].last_tick = now
+                return .Hit(i)
+            }
+            if c.entries[i].last_tick < oldest_tick {
+                oldest_tick = c.entries[i].last_tick
+                oldest_ix = i
+            }
+        } else if free_ix is .None {
+            free_ix = .Some(i)
+        }
+    }
+    match free_ix {
+        .Some(ix) => .Insert(ix)
+        .None => .Evict(oldest_ix)
+    }
+}
+
+pub fn TextureLruCache.commit_slot(mut c: TextureLruCache, ix: u64, key: str, id: ui.ImageId) {
+    if ix >= c.entries.len() { return }
+    c.tick += 1u64
+    c.entries[ix] = TextureSlotEntry {
+        key: key.clone(),
+        image_id: id,
+        last_tick: c.tick,
+        occupied: true,
+    }
+}

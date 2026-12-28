@@ -87,6 +87,23 @@ const messages = {
   ollama: "本地模型服务",
   channelsTitle: "消息通道与外部桥接",
   channelsMeta: "QQ 机器人 · 微信桥接",
+  nativeUiTitle: "原生 D3D12 界面（Blood 终局 B 双轨预览）",
+  nativeUiMeta: "{count} / 8 已启用",
+  nativeUiDesc: "由 native-ui.json 持久化控制逐页切换，直连同一本地网关与会话鉴权，未开启页面默认保持 Vue 3 完整体验。",
+  nativeUiOpenStudio: "打开原生工作台",
+  nativeUiOpenRelations: "打开原生关系图谱",
+  nativeUiRouteMonitor: "显存监控",
+  nativeUiRouteQuickGen: "快速生图",
+  nativeUiRouteResources: "资源中心",
+  nativeUiRouteCatalog: "图鉴目录",
+  nativeUiRouteGallery: "作品画廊",
+  nativeUiRouteChat: "聊天与语音",
+  nativeUiRouteVideo: "视频引擎",
+  nativeUiRouteSettings: "设置",
+  nativeUiSaved: "已保存到 native-ui.json。",
+  nativeUiSaveFailed: "保存 native-ui.json 失败。",
+  nativeUiLaunched: "已拉起原生 D3D12 窗口。",
+  nativeUiMissingBinary: "未找到 Engine\\huiyu-ui-app.exe，请先通过最新版安装包或 scripts/build-blood-ui.ps1 部署。",
 } as const
 
 export type ControlServicesPanelMessageKey = keyof typeof messages

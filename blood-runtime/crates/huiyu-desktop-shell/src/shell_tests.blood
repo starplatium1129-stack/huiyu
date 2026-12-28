@@ -65,3 +65,15 @@ test "ShellWindow.create fails cleanly on missing loader and IFileOpenDialog COM
         assert failed
     }
 }
+
+test "NativeUiRoutes defaults all routes to WebView2 and sanitizes native window targets" {
+    let def = NativeUiRoutes.all_webview_default()
+    assert !is_route_native(def, "monitor") && !is_route_native(def, "catalog") && !is_route_native(def, "gallery")
+    let raw = "{\"monitor\":true,\"quickgen\":true,\"catalog\":true}"
+    let parsed = std.json.decode<NativeUiRoutes>(raw)?
+    assert is_route_native(parsed, "monitor") && is_route_native(parsed, "quickgen") && is_route_native(parsed, "catalog")
+    assert !is_route_native(parsed, "gallery") && !is_route_native(parsed, "chat")
+    assert sanitize_native_ui_target("catalog") == "catalog"
+    assert sanitize_native_ui_target("monitor") == "monitor"
+    assert sanitize_native_ui_target("; calc.exe") == "studio"
+}

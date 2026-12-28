@@ -1,0 +1,180 @@
+namespace huiyu_ui_kit
+
+// Stage B3 native GPU vector relation-graph widget (zero-WebView2 `@vue-flow` replacement).
+// Renders smooth quadratic Bezier edges with animated Drift.Slide data pulses,
+// directional arrowheads, breathing node aura rings, and spring-animated node cards.
+
+pub struct GraphNode {
+    pub id: str
+    pub label: str
+    pub role: str
+}
+
+pub struct GraphEdge {
+    pub from_id: str
+    pub to_id: str
+    pub relation: str
+}
+
+priv fn node_pos(idx: u64, count: u64, w: f32, h: f32) -> ui.canvas.Pt {
+    if count == 0u64 {
+        return ui.canvas.Pt.new(w * 0.5, h * 0.5)
+    }
+    let angle: f32 = (idx.to_f32() / count.to_f32()) * 6.2831853 - 1.5707963
+    let rx: f32 = w * 0.34
+    let ry: f32 = h * 0.33
+    ui.canvas.Pt.new(w * 0.5 + std.f32.cos(angle) * rx, h * 0.5 + std.f32.sin(angle) * ry)
+}
+
+priv fn find_node_index(nodes: [GraphNode], id: str) -> Option<u64> {
+    for i in 0..nodes.len() {
+        if nodes[i].id == id {
+            return .Some(i)
+        }
+    }
+    .None
+}
+
+pub fn render_relation_graph<Msg>(
+    mut v: ui.View<Msg>,
+    key: str,
+    p: Palette,
+    nodes: [GraphNode],
+    edges: [GraphEdge],
+    selected_id: str,
+    on_select: |str| -> Msg,
+) {
+    let card_st = card_style(mut v, p)
+    let pri_btn = btn_primary_style(mut v, p)
+    let sec_btn = btn_secondary_style(mut v, p)
+    let canvas_box_st = v.style(ui.Style {
+        bg: .Some(p.bg_deep),
+        corners: .Squircle,
+        radius: RADIUS_LG,
+        border_w: 1.0,
+        border: .Some(p.border_soft),
+        clip_children: true,
+    })
+    let edge_st = v.style(ui.Style {
+        bg: .Some(p.bg_elevated),
+        hover_bg: .Some(p.bg_hover),
+        corners: .Squircle,
+        radius: RADIUS_SM,
+        pad: ui.Insets.xy(12.0, 7.0),
+        border_w: 1.0,
+        border: .Some(p.border_soft),
+        color: .Some(p.text_reading),
+        font: ui.Font.sized(12.5, ui.FACE_REGULAR),
+        animate: true,
+        fade_enter: true,
+        enter_dy: 8.0,
+    })
+
+    let canvas_w: f32 = 820.0
+    let canvas_h: f32 = 240.0
+    let n_count = nodes.len()
+    let accent = p.accent
+    let accent_hover = p.accent_hover
+    let violet = p.secondary
+    let cyan = p.archive_cyan
+    let dim_wire = p.border_strong
+    let node_bg = p.bg_surface
+
+    v.col(key, ui.Box { gap: 12.0, style: card_st }) { mut v =>
+        // Interactive GPU Bezier Graph Canvas
+        v.canvas_styled("g_canvas", ui.Size { w: canvas_w, h: canvas_h }, canvas_box_st, |mut c, _t| {
+            // Subtle background cross-hair grid
+            let grid_ink = ui.Color.srgb(248u8, 240u8, 232u8, if p.is_dark { 0.04 } else { 0.07 })
+            for gx in 1u64..8u64 {
+                let x = (gx.to_f32() / 8.0) * canvas_w
+                c.line(ui.canvas.Pt.new(x, 0.0), ui.canvas.Pt.new(x, canvas_h), ui.canvas.StrokeStyle.plain(grid_ink))
+            }
+            for gy in 1u64..4u64 {
+                let y = (gy.to_f32() / 4.0) * canvas_h
+                c.line(ui.canvas.Pt.new(0.0, y), ui.canvas.Pt.new(canvas_w, y), ui.canvas.StrokeStyle.plain(grid_ink))
+            }
+
+            // Curved Bezier edges + travelling Drift.Slide pulse on active edges
+            for ei in 0..edges.len() {
+                let e = edges[ei]
+                match (find_node_index(nodes, e.from_id), find_node_index(nodes, e.to_id)) {
+                    (.Some(fi), .Some(ti)) => {
+                        let a = node_pos(fi, n_count, canvas_w, canvas_h)
+                        let b = node_pos(ti, n_count, canvas_w, canvas_h)
+                        let mid = ui.canvas.Pt.mid(a, b)
+                        let ctrl = ui.canvas.Pt.new(mid.x, mid.y - 26.0)
+                        let active_edge = selected_id.is_empty() || e.from_id == selected_id || e.to_id == selected_id
+                        let base_ink = if active_edge { violet } else { dim_wire }
+                        c.quad_bezier(a, ctrl, b, ui.canvas.StrokeStyle {
+                            width: if active_edge { 2.2 } else { 1.2 },
+                            ink: base_ink,
+                            caps: 1u32,
+                            drift: .Still,
+                        })
+                        if active_edge {
+                            c.quad_bezier(a, ctrl, b, ui.canvas.StrokeStyle {
+                                width: 3.4,
+                                ink: accent_hover,
+                                s0: 0.0,
+                                s1: 0.22,
+                                tail_feather_px: 22.0,
+                                caps: 1u32,
+                                drift: .Slide { period_ns: 2_100_000_000u64 },
+                            })
+                        }
+                    }
+                    _ => {}
+                }
+            }
+
+            // Nodes with breathing aura ring on selected node
+            for ni in 0..n_count {
+                let nd = nodes[ni]
+                let pt = node_pos(ni, n_count, canvas_w, canvas_h)
+                let is_sel = nd.id == selected_id
+                let ring_ink = if is_sel { accent } else if ni % 2u64 == 0u64 { violet } else { cyan }
+                if is_sel {
+                    c.arc(pt, 24.0, 0.0, 6.283, ui.canvas.StrokeStyle {
+                        width: 2.4,
+                        ink: accent_hover,
+                        drift: .Breathe { period_ns: 1_800_000_000u64, low: 0.22 },
+                    })
+                }
+                c.arc(pt, 14.0, 0.0, 6.283, ui.canvas.StrokeStyle {
+                    width: 14.0,
+                    ink: node_bg,
+                    drift: .Still,
+                })
+                c.arc(pt, 16.0, 0.0, 6.283, ui.canvas.StrokeStyle {
+                    width: if is_sel { 3.0 } else { 2.0 },
+                    ink: ring_ink,
+                    drift: .Still,
+                })
+            }
+        })
+
+        // Interactive spring-animated node selector chips
+        v.row("g_nodes", ui.Box { gap: 8.0, align: .Center }) { mut v =>
+            for i in 0..n_count {
+                let nd = nodes[i]
+                let is_sel = nd.id == selected_id
+                v.button_styled(
+                    "gn_${i}",
+                    "${nd.label} · ${nd.role}",
+                    if is_sel { pri_btn } else { sec_btn },
+                    on_select(nd.id.clone()),
+                )
+            }
+        }
+
+        // Filtered relation edge cards with reveal animation
+        v.col("g_edges", ui.Box { gap: 6.0 }) { mut v =>
+            for j in 0..edges.len() {
+                let e = edges[j]
+                if selected_id.is_empty() || e.from_id == selected_id || e.to_id == selected_id {
+                    v.text("ge_${j}", "${e.from_id}  ──[${e.relation}]──▶  ${e.to_id}", edge_st)
+                }
+            }
+        }
+    }
+}

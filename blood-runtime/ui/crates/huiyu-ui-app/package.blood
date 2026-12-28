@@ -1,0 +1,14 @@
+Package {
+    name: "huiyu_ui_app"
+    version: "0.2.0"
+    entry: "huiyu_ui_app.main"
+    caps: [.Net, .Clock, .Stdio, .Env]
+    test_caps: []
+    deps: [
+        Dep { name: "ui", allow_ffi: true }
+        Dep { name: "ui.app", allow_ffi: true }
+        Dep { name: "ui.tokens" }
+        Dep { name: "huiyu_ui_media_ffi", allow_ffi: true }
+        Dep { name: "huiyu_ui_kit", caps: [.Net] }
+    ]
+}

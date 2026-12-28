@@ -93,6 +93,9 @@ export function nativeAnimaRequestBlocker(models: AnimaOption[], request: Partia
   if (request.hiresOnly && model?.zeroPython && model.capabilities?.hiresOnly !== true) {
     return tComposablesGeneration('arNativeNoHiresOnly')
   }
+  if (request.hiresFix && request.hiresUpscaler === '4xNomos2_hq_mosr' && !model?.capabilities?.hiresUpscalers?.includes('4xNomos2_hq_mosr')) {
+    return tComposablesGeneration('arMosrMissing')
+  }
   if (request.hiresFix && request.hiresUpscaler === 'Remacri' && !model?.capabilities?.hiresUpscalers?.includes('Remacri')) {
     return tComposablesGeneration('arRemacriMissing')
   }

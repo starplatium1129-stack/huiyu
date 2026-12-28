@@ -1,0 +1,288 @@
+namespace huiyu_ui_app
+
+// Single-process multi-window native D3D12 + DirectWrite suite (`ui.app.Runner`).
+// Shares ONE D3D12 device context across Stage B1, B2, and B3 native windows with
+// Windows WIC image decoding -> GPU texture LRU upload, authenticated workspace session
+// header (`HUIYU_WORKSPACE_TOKEN`), and live `/api/tts` winmm WAV playback.
+
+fn parse_u64_simple(s: str, fallback: u64) -> u64 {
+    let b = std.bytes.of_str(s)
+    if b.is_empty() { return fallback }
+    let v: u64 = 0u64
+    for i in 0..b.len() {
+        let ch = b[i]
+        if ch < 48u8 || ch > 57u8 { return fallback }
+        v = v * 10u64 + (ch - 48u8).to_u64()
+    }
+    v
+}
+
+fn declare_windows(s: AppState, mut sh: ui.app.Shell<WinId, Msg>) {
+    let loc = s.locale
+    if s.show_studio {
+        sh.window(.Studio, huiyu_ui_kit.tr(loc, .WinStudio), 1120.0, 740.0)
+        sh.on_close(.CloseWindow(.Studio))
+    }
+    if s.show_monitor {
+        sh.window(.Monitor, huiyu_ui_kit.tr(loc, .WinMonitor), 680.0, 440.0)
+        sh.on_close(.CloseWindow(.Monitor))
+    }
+    if s.show_quickgen {
+        sh.window(.QuickGen, huiyu_ui_kit.tr(loc, .WinQuickGen), 780.0, 560.0)
+        sh.on_close(.CloseWindow(.QuickGen))
+    }
+    if s.show_resources {
+        sh.window(.Resources, huiyu_ui_kit.tr(loc, .WinResources), 640.0, 420.0)
+        sh.on_close(.CloseWindow(.Resources))
+    }
+    sh.every("gw_poll", std.time.millis(1200i64), .PollTick)
+    sh.on_quit(.Quit)
+}
+
+fn apply_window_mode(mut state: AppState, mode: str) {
+    if mode == "monitor" {
+        state.show_monitor = true; state.show_quickgen = false; state.show_resources = false; state.show_studio = false
+    } else if mode == "quickgen" {
+        state.show_monitor = false; state.show_quickgen = true; state.show_resources = false; state.show_studio = false
+    } else if mode == "resources" {
+        state.show_monitor = false; state.show_quickgen = false; state.show_resources = true; state.show_studio = false
+    } else if mode == "studio" || mode == "catalog" {
+        state.show_monitor = false; state.show_quickgen = false; state.show_resources = false; state.show_studio = true
+        state.studio.active_tab = .Catalog
+    } else if mode == "gallery" {
+        state.show_monitor = false; state.show_quickgen = false; state.show_resources = false; state.show_studio = true
+        state.studio.active_tab = .Gallery
+    } else if mode == "chat" {
+        state.show_monitor = false; state.show_quickgen = false; state.show_resources = false; state.show_studio = true
+        state.studio.active_tab = .Chat
+    } else if mode == "relations" {
+        state.show_monitor = false; state.show_quickgen = false; state.show_resources = false; state.show_studio = true
+        state.studio.active_tab = .Relations
+    } else if mode == "video" || mode == "settings" {
+        state.show_monitor = false; state.show_quickgen = false; state.show_resources = false; state.show_studio = true
+        state.studio.active_tab = .VideoSettings
+    } else if mode == "all" {
+        state.show_monitor = true; state.show_quickgen = true; state.show_resources = true; state.show_studio = false
+    }
+}
+
+fn run_app() -> u8 needs { ui.WindowHost, huiyu_ui_media_ffi.MediaNative, std.sys.Net, std.sys.Clock, std.sys.Stdio, std.sys.Env } {
+    let state = AppState {}
+    if std.sys.Env.var("HUIYU_WORKSPACE_TOKEN") is .Some(env_tok) {
+        state.session_token = env_tok.trim()
+    }
+    let smoke_ms: u64 = 0u64
+    let args = std.os.args()
+    let i: u64 = 0u64
+    while i < args.len() {
+        let a = args[i]
+        if a == "--port" && i + 1u64 < args.len() {
+            state.port = parse_u64_simple(args[i + 1u64], 3124u64).to_u16()
+            i += 2u64
+        } else if a == "--window" && i + 1u64 < args.len() {
+            apply_window_mode(mut state, args[i + 1u64])
+            i += 2u64
+        } else if a == "--token" && i + 1u64 < args.len() {
+            state.session_token = args[i + 1u64].trim()
+            i += 2u64
+        } else if a == "--smoke-ms" && i + 1u64 < args.len() {
+            smoke_ms = parse_u64_simple(args[i + 1u64], 0u64)
+            i += 2u64
+        } else {
+            i += 1u64
+        }
+    }
+
+    poll_gateway_state(mut state)
+
+    let runner = ui.app.Runner.open<WinId, Msg>()
+    defer {
+        huiyu_ui_media_ffi.stop_audio()
+        runner.close()
+    }
+    let started_ns = std.sys.Clock.now()
+    if smoke_ms > 0u64 {
+        state.smoke_deadline_ns = started_ns + smoke_ms * 1000000u64
+    }
+
+    let running = true
+    while running {
+        let studio_host = runner.window_handle(.Studio)
+        let gen_host = runner.window_handle(.QuickGen)
+        let keep = runner.next(
+            mut state,
+            |s, mut sh| { declare_windows(s, mut sh) },
+            |win, s, mut v| { draw_window(win, s, mut v) },
+            |mut s, move msg, mut _fx| {
+                match msg {
+                    .PollTick => {
+                        poll_gateway_state(mut s)
+                        hydrate_visible_textures(mut s, studio_host, gen_host)
+                        if s.smoke_deadline_ns > 0u64 && std.sys.Clock.now() >= s.smoke_deadline_ns {
+                            s.show_monitor = false
+                            s.show_quickgen = false
+                            s.show_resources = false
+                            s.show_studio = false
+                        }
+                    }
+                    .RefreshNow => {
+                        poll_models_and_loras(mut s)
+                        poll_gateway_state(mut s)
+                        hydrate_visible_textures(mut s, studio_host, gen_host)
+                    }
+                    .ToggleTheme => {
+                        s.theme = huiyu_ui_kit.toggle_theme(s.theme)
+                        s.toast_msg = "${huiyu_ui_kit.theme_label(s.locale, s.theme)} · ${huiyu_ui_kit.palette_label(s.locale, s.palette)}"
+                    }
+                    .TogglePalette => {
+                        s.palette = huiyu_ui_kit.toggle_palette(s.palette)
+                        s.toast_msg = "${huiyu_ui_kit.theme_label(s.locale, s.theme)} · ${huiyu_ui_kit.palette_label(s.locale, s.palette)}"
+                    }
+                    .CycleLocale => {
+                        s.locale = huiyu_ui_kit.next_locale(s.locale)
+                        s.toast_msg = huiyu_ui_kit.locale_code(s.locale)
+                    }
+                    .ToggleWindow(w) => {
+                        match w {
+                            .Monitor => s.show_monitor = !s.show_monitor
+                            .QuickGen => s.show_quickgen = !s.show_quickgen
+                            .Resources => s.show_resources = !s.show_resources
+                            .Studio => {
+                                s.show_studio = !s.show_studio
+                                if s.show_studio { poll_studio_state(mut s) }
+                            }
+                        }
+                    }
+                    .CloseWindow(w) => {
+                        match w {
+                            .Monitor => s.show_monitor = false
+                            .QuickGen => s.show_quickgen = false
+                            .Resources => s.show_resources = false
+                            .Studio => s.show_studio = false
+                        }
+                    }
+                    .SetStudioTab(tab) => {
+                        s.studio.active_tab = tab
+                        poll_studio_state(mut s)
+                        hydrate_visible_textures(mut s, studio_host, gen_host)
+                    }
+                    .SetPrompt(txt) => s.quickgen.prompt = txt
+                    .SetNegPrompt(txt) => s.quickgen.neg_prompt = txt
+                    .CycleModel => {
+                        if !s.quickgen.models.is_empty() {
+                            s.quickgen.model_ix = (s.quickgen.model_ix + 1u64) % s.quickgen.models.len()
+                        }
+                    }
+                    .SwitchModelNow => trigger_switch_model(mut s)
+                    .CycleLora => {
+                        if !s.quickgen.lora_names.is_empty() {
+                            s.quickgen.lora_ix = (s.quickgen.lora_ix + 1u64) % s.quickgen.lora_names.len()
+                        }
+                    }
+                    .CycleResolution => s.quickgen.res_ix = (s.quickgen.res_ix + 1u64) % 3u64
+                    .CycleSteps => s.quickgen.steps_ix = (s.quickgen.steps_ix + 1u64) % 3u64
+                    .CycleCfg => s.quickgen.cfg_ix = (s.quickgen.cfg_ix + 1u64) % 2u64
+                    .StartGenerate => trigger_generate(mut s)
+                    .CancelGenerate => trigger_cancel(mut s)
+                    .UpscaleMosr => trigger_upscale_mosr(mut s, gen_host)
+                    .UpscaleSeedvr2 => trigger_upscale_seedvr2(mut s)
+                    .StartResourceDownload => {
+                        let rep = huiyu_ui_kit.http_post_json(s.port, "/api/resources/tasks", "{\"action\":\"verify\"}")
+                        s.resources.status_summary = "POST tasks HTTP ${rep.status}"
+                        poll_gateway_state(mut s)
+                    }
+                    .CancelResourceTask => {
+                        if !s.resources.active_task_id.is_empty() {
+                            let rep = huiyu_ui_kit.http_post_json(s.port, "/api/resources/tasks/${s.resources.active_task_id}/cancel", "{}")
+                            s.resources.status_summary = "Cancel HTTP ${rep.status}"
+                        }
+                    }
+                    .SetCatalogQuery(q) => s.studio.catalog_query = q
+                    .SearchCatalog => {
+                        trigger_catalog_search(mut s)
+                        hydrate_visible_textures(mut s, studio_host, gen_host)
+                    }
+                    .CatalogPrevPage => {
+                        let prev = if s.studio.catalog_page > 1u64 { s.studio.catalog_page - 1u64 } else { 1u64 }
+                        load_catalog_page(mut s, prev)
+                        hydrate_visible_textures(mut s, studio_host, gen_host)
+                    }
+                    .CatalogNextPage => {
+                        load_catalog_page(mut s, s.studio.catalog_page + 1u64)
+                        hydrate_visible_textures(mut s, studio_host, gen_host)
+                    }
+                    .SelectCatalogItem(ix) => s.studio.selected_catalog_ix = ix
+                    .ApplyCatalogToQuickGen(ix) => {
+                        if ix < s.studio.catalog_items.len() {
+                            let item = s.studio.catalog_items[ix]
+                            s.quickgen.prompt = if !item.tags.is_empty() { "${item.name}, ${item.tags}" } else { item.name.clone() }
+                            s.show_quickgen = true
+                        }
+                    }
+                    .OpenCatalogRelations(ix) => {
+                        if ix < s.studio.catalog_items.len() {
+                            let cid = s.studio.catalog_items[ix].id.clone()
+                            s.studio.active_tab = .Relations
+                            load_relations_for(mut s, cid)
+                        }
+                    }
+                    .SelectArtwork(ix) => s.studio.selected_art_ix = ix
+                    .CycleGalleryZoom => s.studio.gallery_zoom_ix = (s.studio.gallery_zoom_ix + 1u64) % 3u64
+                    .DeleteSelectedArtwork => {
+                        if s.studio.selected_art_ix < s.studio.artworks.len() {
+                            let aid = s.studio.artworks[s.studio.selected_art_ix].id.clone()
+                            if !aid.is_empty() {
+                                let _ = huiyu_ui_kit.http_delete_auth(s.port, "/api/workspace/artworks/${aid}", s.session_token)
+                                poll_studio_state(mut s)
+                            }
+                        }
+                    }
+                    .SelectChatCard(ix) => s.studio.selected_card_ix = ix
+                    .SetChatInput(t) => s.studio.chat_input = t
+                    .SendChat => trigger_send_chat(mut s)
+                    .PlayVoiceSample => trigger_play_voice(mut s)
+                    .StopVoice => {
+                        huiyu_ui_media_ffi.stop_audio()
+                        s.studio.voice_playing = false
+                    }
+                    .SetRelQuery(q) => s.studio.rel_query_input = q
+                    .LoadRelationsNow => load_relations_for(mut s, s.studio.rel_query_input.clone())
+                    .SelectGraphNode(id) => s.studio.selected_graph_node = id
+                    .TriggerVideoSelfTest => trigger_video_nvenc_selftest(mut s)
+                    .Quit => {
+                        s.show_monitor = false
+                        s.show_quickgen = false
+                        s.show_resources = false
+                        s.show_studio = false
+                    }
+                }
+            },
+        )
+        if !keep { running = false }
+        if !state.show_monitor && !state.show_quickgen && !state.show_resources && !state.show_studio {
+            running = false
+        }
+        if state.smoke_deadline_ns > 0u64 && std.sys.Clock.now() >= state.smoke_deadline_ns {
+            running = false
+        }
+    }
+
+    if smoke_ms > 0u64 {
+        let line = "B1B2B3_SMOKE_OK port=${state.port} gw_ok=${state.monitor.gateway_ok} gpu=${state.monitor.device_name} vram_total=${state.monitor.vram_total_mib} vram_free=${state.monitor.vram_free_mib} host_total=${state.monitor.host_total_mib} models=${state.monitor.models_count} loras=${state.monitor.loras_count} res_ok=${state.resources.gateway_ok} cat_ok=${state.studio.catalog_ok} cat_items=${state.studio.catalog_items.len()} gal_ok=${state.studio.gallery_ok} chat_ok=${state.studio.chat_ok} vid_ok=${state.studio.video_ok} tex_uploads=${state.tex_uploads} rel_nodes=${state.studio.graph_nodes.len()} rel_edges=${state.studio.graph_edges.len()} polls=${state.monitor.poll_count}\n"
+        let _wrote = try { std.sys.Stdio.write_err_bytes(line)?; true } catch { std.sys.IoError { .. } => false }
+    }
+    0u8
+}
+
+pub fn main() -> u8 {
+    provide {
+        ui.WindowHost,
+        huiyu_ui_media_ffi.MediaNative,
+        std.sys.Net.Live,
+        std.sys.Clock.Live,
+        std.sys.SystemStdio,
+        std.sys.SystemEnv,
+    } {
+        run_app()
+    }
+}

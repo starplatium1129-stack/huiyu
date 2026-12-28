@@ -1,6 +1,7 @@
 import { createLocaleBook } from './runtime.ts'
 
 export const configCatalogZh = {
+  hiresMosr: "MoSR 极速纯放大",
   hiresUltraSharp: "UltraSharp 放大并重绘",
   hiresRemacri: "Remacri 纯放大",
   comboCinematicPureLabel: "电影通透感",

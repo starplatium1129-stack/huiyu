@@ -10,6 +10,7 @@ pub struct WindowBounds {
     pub y: i32
     pub width: i32
     pub height: i32
+    pub maximized: bool = true
 }
 
 @derive(Copy, std.Json, Eq, Show)
@@ -28,11 +29,11 @@ pub struct WindowRuntimeState {
 }
 
 pub fn WindowBounds.default_atelier() -> WindowBounds {
-    WindowBounds { x: 120i32, y: 80i32, width: 1280i32, height: 820i32 }
+    WindowBounds { x: 120i32, y: 80i32, width: 1280i32, height: 820i32, maximized: true }
 }
 
 pub fn WindowBounds.default_companion() -> WindowBounds {
-    WindowBounds { x: 960i32, y: 140i32, width: 460i32, height: 680i32 }
+    WindowBounds { x: 960i32, y: 140i32, width: 460i32, height: 680i32, maximized: false }
 }
 
 /// Sanitizes persisted bounds to guarantee a sane size and prevent off-screen restores.
@@ -47,7 +48,7 @@ pub fn clamp_window_bounds(
     let h = if b.height < min_h { min_h } else if b.height > max_h { max_h } else { b.height }
     let x = if b.x < -32000i32 || b.x > 32000i32 { 100i32 } else { b.x }
     let y = if b.y < -32000i32 || b.y > 32000i32 { 80i32 } else { b.y }
-    WindowBounds { x, y, width: w, height: h }
+    WindowBounds { x, y, width: w, height: h, maximized: b.maximized }
 }
 
 /// Loads `atelier-window.json` or `companion-window.json` if present and valid.

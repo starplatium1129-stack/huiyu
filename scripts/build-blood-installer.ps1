@@ -17,7 +17,8 @@
 #>
 param(
     [switch]$SkipBuild,
-    [switch]$SkipNsis
+    [switch]$SkipNsis,
+    [string]$DefaultInstallDir = "E:\HUIYU-Blood"
 )
 
 $ErrorActionPreference = "Stop"
@@ -86,6 +87,15 @@ New-Item -ItemType Directory -Force -Path `
 $AppExe = Join-Path $StageDir "Huiyu.exe"
 Copy-Item $ShellSrc $AppExe -Force
 Copy-Item $GatewaySrc (Join-Path $StageDir "Engine\huiyu-runtime.exe") -Force
+# Optional Stage B native D3D12 UI companion binary (`Engine\huiyu-ui-app.exe`)
+$NativeUiOut = Join-Path $StageDir "Engine\huiyu-ui-app.exe"
+$NativeUiScript = Join-Path $RepoRoot "scripts\build-blood-ui.ps1"
+$NativeUiUpstream = if (-not [string]::IsNullOrWhiteSpace($env:BLOOD_UI_UPSTREAM)) { $env:BLOOD_UI_UPSTREAM } else { Join-Path $RepoRoot "runtime\tmp\b0-lab\upstream" }
+if ((Test-Path $NativeUiScript) -and (Test-Path (Join-Path $NativeUiUpstream "workspace.blood"))) {
+    Write-Host "[Production Blood] Building optional native D3D12 UI (huiyu-ui-app.exe)..." -ForegroundColor Cyan
+    & $NativeUiScript -OutExe $NativeUiOut -UpstreamDir $NativeUiUpstream
+    if ($LASTEXITCODE -ne 0) { throw "scripts/build-blood-ui.ps1 failed with exit $LASTEXITCODE" }
+}
 Copy-Item $LoaderDll (Join-Path $StageDir "WebView2Loader.dll") -Force
 Copy-Item $IconPath (Join-Path $StageDir "icon.ico") -Force
 Copy-Item $IconPath (Join-Path $StageDir "System\Icons\Huiyu.ico") -Force
@@ -146,22 +156,35 @@ if ([string]::IsNullOrWhiteSpace($Makensis)) {
     throw "makensis.exe not found"
 }
 
+$NativeUiNsiLine = if (Test-Path (Join-Path $StageDir "Engine\huiyu-ui-app.exe")) {
+    "    File `"$StageDir\Engine\huiyu-ui-app.exe`""
+} else {
+    "    ; native D3D12 UI optional binary not staged"
+}
+
+# Build Chinese strings via Unicode code points so Windows PowerShell 5.1 never mangles UTF-8 without BOM into GBK mojibake
+$HuiyuZh = ([char]0x7ED8) + ([char]0x9047)
+$LaunchZh = ([char]0x7ACB) + ([char]0x5373) + ([char]0x542F) + ([char]0x52A8)
+$AppNameNsi = "$HuiyuZh Blood"
+$ShortcutLnk = "$HuiyuZh Blood.lnk"
+$FinishRunText = "$LaunchZh $HuiyuZh Blood"
+
 $NsiPath = Join-Path $StageDir "installer.nsi"
 $NsiContent = @"
 Unicode True
 !include "MUI2.nsh"
 
-Name "绘遇 · HUIYU"
+Name "$AppNameNsi"
 OutFile "$OutExe"
-InstallDir "`$PROGRAMFILES64\AI-CG-Studio"
-RequestExecutionLevel admin
+InstallDir "$DefaultInstallDir"
+RequestExecutionLevel user
 SetCompressor /SOLID lzma
 
 !define MUI_ICON "$IconPath"
 !define MUI_UNICON "$IconPath"
 !define MUI_ABORTWARNING
 !define MUI_FINISHPAGE_RUN "`$INSTDIR\Huiyu.exe"
-!define MUI_FINISHPAGE_RUN_TEXT "立即启动 绘遇 · HUIYU"
+!define MUI_FINISHPAGE_RUN_TEXT "$FinishRunText"
 
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_DIRECTORY
@@ -183,6 +206,7 @@ Section "Main" SecMain
 skip_cfg:
     SetOutPath "`$INSTDIR\Engine"
     File "$StageDir\Engine\huiyu-runtime.exe"
+$NativeUiNsiLine
     SetOutPath "`$INSTDIR\System\Icons"
     File "$StageDir\System\Icons\Huiyu.ico"
     SetOutPath "`$INSTDIR\Resources\dist"
@@ -192,14 +216,18 @@ skip_cfg:
     SetOutPath "`$INSTDIR\Resources\data"
     File /r "$StageDir\Resources\data\*.*"
 
-    CreateShortCut "`$DESKTOP\绘遇.lnk" "`$INSTDIR\Huiyu.exe" "" "`$INSTDIR\icon.ico" 0
+    ; Isolated Blood shortcut on current user's Desktop; never touches Rust's Program Files install or public shortcut
+    SetShellVarContext current
+    CreateShortCut "`$DESKTOP\$ShortcutLnk" "`$INSTDIR\Huiyu.exe" "" "`$INSTDIR\icon.ico" 0
     WriteUninstaller "`$INSTDIR\Uninstall-Blood.exe"
 SectionEnd
 
 Section "Uninstall"
-    Delete "`$DESKTOP\绘遇.lnk"
+    SetShellVarContext current
+    Delete "`$DESKTOP\$ShortcutLnk"
     Delete "`$INSTDIR\Huiyu.exe"
     Delete "`$INSTDIR\Engine\huiyu-runtime.exe"
+    Delete "`$INSTDIR\Engine\huiyu-ui-app.exe"
     Delete "`$INSTDIR\huiyu-app.json"
     Delete "`$INSTDIR\Uninstall-Blood.exe"
 SectionEnd

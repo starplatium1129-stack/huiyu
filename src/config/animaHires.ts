@@ -1,6 +1,7 @@
 import { tConfigCatalog } from '../i18n/configCatalog.ts'
-export type AnimaPixelUpscaler = '4x-UltraSharp' | 'Remacri'
+export type AnimaPixelUpscaler = '4xNomos2_hq_mosr' | '4x-UltraSharp' | 'Remacri'
 export const ANIMA_PIXEL_UPSCALERS = {
+  '4xNomos2_hq_mosr': { get label() { return tConfigCatalog('hiresMosr') }, resource: 'mosr-4x' },
   '4x-UltraSharp': { get label() { return tConfigCatalog('hiresUltraSharp') }, resource: 'ultrasharp-4x' },
   Remacri: { get label() { return tConfigCatalog('hiresRemacri') }, resource: 'remacri-4x' },
 } as const
@@ -17,7 +18,7 @@ export function animaUpscaleResourceId(query: string): string {
 
 export function animaResultUpscaleSettings(method: AnimaPixelUpscaler, classic = false) {
   const base = { hiresFix: true, hiresOnly: true, hiresScale: ANIMA_HIRES_PRESET.hiresScale, teaCache: false } as const
-  return method === 'Remacri'
+  return method === 'Remacri' || method === '4xNomos2_hq_mosr'
     ? { ...base, hiresUpscaler: method }
     : { ...ANIMA_HIRES_PRESET, ...base, ...(classic ? { ultraSharpClassic: true } : {}) }
 }

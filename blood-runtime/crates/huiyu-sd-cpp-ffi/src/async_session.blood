@@ -76,18 +76,22 @@ pub struct AsyncJobPoll {
 @derive(Eq, Show)
 pub struct AsyncSessionConfig {
     pub runtime_dir: str
+    pub sd_dll_dir: str = ""
     pub diffusion_path: str
     pub llm_path: str
     pub vae_path: str
+    pub linear_type: str = ""
     pub shm_bytes: u64
 }
 
 pub fn AsyncSessionConfig.default_anima_8step() -> AsyncSessionConfig {
     AsyncSessionConfig {
         runtime_dir: "E:\\code\\2\\lora\\AI\\inference\\models\\_runners\\sd-cpp",
+        sd_dll_dir: "",
         diffusion_path: "E:\\code\\2\\lora\\AI\\inference\\models\\anima-miaomiao-8step-v1.0-sdcpp\\miaomiaoHarem_anima8Step10.safetensors",
         llm_path: "E:\\code\\2\\lora\\AI\\inference\\models\\_shared\\qwen_3_06b_base.safetensors",
         vae_path: "E:\\code\\2\\lora\\AI\\inference\\models\\_shared\\qwen_image_vae.safetensors",
+        linear_type: "",
         // Fits full 2048x2048 RGB8 init image + 2048x2048 Gray8 inpaint mask simultaneously
         shm_bytes: 2048u64 * 2048u64 * 4u64,
     }
@@ -221,10 +225,12 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
         let out: [u64; 1] = [0u64]
         let rc = provide { std.mem.Arena } {
             let c_dir = try { std.ffi.CStr.from_str(cfg.runtime_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad runtime_dir" } }
+            let c_sd_dir = try { std.ffi.CStr.from_str(cfg.sd_dll_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad sd_dll_dir" } }
             let c_diff = try { std.ffi.CStr.from_str(cfg.diffusion_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad diffusion_path" } }
             let c_llm = try { std.ffi.CStr.from_str(cfg.llm_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad llm_path" } }
             let c_vae = try { std.ffi.CStr.from_str(cfg.vae_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad vae_path" } }
-            SdCppNative.async_create(c_dir, c_diff, c_llm, c_vae, cfg.shm_bytes, mut out)
+            let c_lin = try { std.ffi.CStr.from_str(cfg.linear_type)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad linear_type" } }
+            SdCppNative.async_create(c_dir, c_sd_dir, c_diff, c_llm, c_vae, c_lin, cfg.shm_bytes, mut out)
         }
         if rc != 0i32 || out[0] == 0u64 {
             fail SdError { code: rc, message: "failed to open async sd session (rc=${rc})" }
@@ -235,6 +241,7 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
     fn submit_async(s: SdAsyncSession, cmd: WorkerCommand, init_rgb: [u8], mask_gray: [u8]) -> u64 fails { SdError } {
         let out_seq: [u64; 1] = [0u64]
         let enable_prev: i32 = if cmd.enable_preview { 1i32 } else { 0i32 }
+        let tea_cache_flag: i32 = if cmd.tea_cache { 1i32 } else { 0i32 }
         let dummy: [u8; 1] = [0u8]
         let init_view: [u8] = if init_rgb.len() > 0u64 { init_rgb } else { dummy }
         let mask_view: [u8] = if mask_gray.len() > 0u64 { mask_gray } else { dummy }
@@ -259,6 +266,8 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
                 c_sched,
                 c_loras,
                 enable_prev,
+                tea_cache_flag,
+                cmd.tea_cache_thresh,
                 init_view,
                 init_rgb.len(),
                 mask_view,

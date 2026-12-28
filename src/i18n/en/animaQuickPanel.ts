@@ -4,6 +4,7 @@ export default {
   notInstalled: "{value} · Not installed",
   useScene: "Use scene settings",
   offLevel: "Off",
+  mosrFast: "Fast upscale · MoSR 4×",
   ultraSharp: "HD redraw · UltraSharp",
   remacri: "Upscale only · Remacri",
   auto: "Auto",

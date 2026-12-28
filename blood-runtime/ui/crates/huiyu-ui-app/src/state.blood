@@ -1,0 +1,954 @@
+namespace huiyu_ui_app
+
+// Production Stage B1 + B2 + B3 native UI state, authenticated localhost HTTP/SSE client,
+// WIC image decode -> D3D12 GPU texture LRU upload (`<= 256` slots), real `/api/tts` WAV
+// synthesis playback via winmm, dynamic model/LoRA discovery, and live `/api/catalog/relations`.
+// Strictly talks to `huiyu-runtime.exe` (127.0.0.1:3124) with zero duplicated backend logic.
+
+@derive(Copy, Eq, Show)
+pub enum WinId {
+    Monitor
+    QuickGen
+    Resources
+    Studio
+}
+
+@derive(Copy, Eq, Show)
+pub enum StudioTab {
+    Catalog
+    Gallery
+    Chat
+    Relations
+    VideoSettings
+}
+
+@derive(Eq, Show)
+pub enum Msg {
+    PollTick
+    RefreshNow
+    ToggleTheme
+    TogglePalette
+    CycleLocale
+    ToggleWindow(WinId)
+    CloseWindow(WinId)
+    SetStudioTab(StudioTab)
+    // QuickGen
+    SetPrompt(str)
+    SetNegPrompt(str)
+    CycleModel
+    SwitchModelNow
+    CycleLora
+    CycleResolution
+    CycleSteps
+    CycleCfg
+    StartGenerate
+    CancelGenerate
+    UpscaleMosr
+    UpscaleSeedvr2
+    // Resources
+    StartResourceDownload
+    CancelResourceTask
+    // Catalog
+    SetCatalogQuery(str)
+    SearchCatalog
+    CatalogPrevPage
+    CatalogNextPage
+    SelectCatalogItem(u64)
+    ApplyCatalogToQuickGen(u64)
+    OpenCatalogRelations(u64)
+    // Gallery
+    SelectArtwork(u64)
+    CycleGalleryZoom
+    DeleteSelectedArtwork
+    // Chat / Tavern + Voice
+    SelectChatCard(u64)
+    SetChatInput(str)
+    SendChat
+    PlayVoiceSample
+    StopVoice
+    // Relations (Stage B3 real `/api/catalog/relations`)
+    SetRelQuery(str)
+    LoadRelationsNow
+    SelectGraphNode(str)
+    // Video & Settings
+    TriggerVideoSelfTest
+    Quit
+}
+
+pub struct CatalogEntry {
+    pub id: str
+    pub name: str
+    pub series: str
+    pub tags: str
+    pub thumb_path: str
+    pub thumb_tex: ui.ImageId = ui.ImageId.none()
+}
+
+pub struct ArtworkEntry {
+    pub id: str
+    pub alias: str
+    pub prompt: str
+    pub width: u64
+    pub height: u64
+    pub thumb_path: str
+    pub thumb_tex: ui.ImageId = ui.ImageId.none()
+}
+
+pub struct ChatCardEntry {
+    pub id: str
+    pub name: str
+    pub avatar_path: str
+    pub avatar_tex: ui.ImageId = ui.ImageId.none()
+}
+
+pub struct ChatBubble {
+    pub role: str
+    pub text: str
+}
+
+pub struct MonitorData {
+    pub gateway_ok: bool = false
+    pub device_name: str = "—"
+    pub pci_bus_id: str = "—"
+    pub vram_total_mib: u64 = 0u64
+    pub vram_free_mib: u64 = 0u64
+    pub host_total_mib: u64 = 0u64
+    pub host_avail_mib: u64 = 0u64
+    pub active_leases: u64 = 0u64
+    pub reserved_mib: u64 = 0u64
+    pub sd_ready: bool = false
+    pub sd_backend: str = "sd.cpp"
+    pub seedvr2_ready: bool = false
+    pub snapref_ready: bool = false
+    pub upgraded_runner: bool = false
+    pub models_count: u64 = 0u64
+    pub loras_count: u64 = 0u64
+    pub poll_count: u64 = 0u64
+}
+
+pub struct QuickGenData {
+    pub prompt: str = "masterpiece, best quality, 1girl, solo, anime, sakura atelier"
+    pub neg_prompt: str = "lowres, worst quality, blurry"
+    pub models: Vec<str> = []
+    pub active_model_id: str = ""
+    pub model_ix: u64 = 0u64
+    pub lora_names: Vec<str> = ["none"]
+    pub lora_paths: Vec<str> = [""]
+    pub lora_ix: u64 = 0u64
+    pub res_ix: u64 = 0u64
+    pub steps_ix: u64 = 0u64
+    pub cfg_ix: u64 = 0u64
+    pub active_job_id: str = ""
+    pub last_finished_job_id: str = ""
+    pub loaded_result_job_id: str = ""
+    pub job_state: str = "idle"
+    pub current_step: u64 = 0u64
+    pub total_steps: u64 = 8u64
+    pub sampling_ms: u64 = 0u64
+    pub preview_tex: ui.ImageId = ui.ImageId.none()
+    pub preview_w: u32 = 0u32
+    pub preview_h: u32 = 0u32
+    pub sse_events_seen: u64 = 0u64
+    pub last_message: str = ""
+    pub models_loaded: bool = false
+}
+
+pub struct ResourcesData {
+    pub gateway_ok: bool = false
+    pub active_task_id: str = ""
+    pub task_state: str = "idle"
+    pub task_phase: str = ""
+    pub bytes_done: u64 = 0u64
+    pub bytes_total: u64 = 0u64
+    pub status_summary: str = ""
+}
+
+pub struct StudioData {
+    pub active_tab: StudioTab = .Catalog
+    // Catalog
+    pub catalog_query: str = ""
+    pub catalog_page: u64 = 1u64
+    pub catalog_total: u64 = 0u64
+    pub catalog_hits_summary: str = "—"
+    pub catalog_ok: bool = false
+    pub catalog_items: Vec<CatalogEntry> = []
+    pub selected_catalog_ix: u64 = 0u64
+    // Gallery
+    pub gallery_count: u64 = 0u64
+    pub gallery_summary: str = "—"
+    pub gallery_ok: bool = false
+    pub gallery_auth_required: bool = false
+    pub artworks: Vec<ArtworkEntry> = []
+    pub selected_art_ix: u64 = 0u64
+    pub gallery_zoom_ix: u64 = 1u64
+    // Chat / Tavern + Voice
+    pub chat_cards_count: u64 = 0u64
+    pub chat_status: str = "—"
+    pub voice_status: str = "—"
+    pub voice_last_msg: str = ""
+    pub chat_cards: Vec<ChatCardEntry> = []
+    pub selected_card_ix: u64 = 0u64
+    pub chat_input: str = ""
+    pub chat_history: Vec<ChatBubble> = []
+    pub chat_ok: bool = false
+    pub voice_playing: bool = false
+    // Stage B3 Relations (live `/api/catalog/relations`)
+    pub rel_char_id: str = "nene"
+    pub rel_query_input: str = "nene"
+    pub rel_work_title: str = ""
+    pub rel_status: str = "—"
+    pub rel_loaded_id: str = ""
+    pub graph_nodes: Vec<huiyu_ui_kit.GraphNode> = []
+    pub graph_edges: Vec<huiyu_ui_kit.GraphEdge> = []
+    pub selected_graph_node: str = ""
+    // Video & Settings
+    pub video_status: str = "—"
+    pub video_jobs_summary: str = "—"
+    pub video_ok: bool = false
+}
+
+pub struct AppState {
+    pub port: u16 = 3124u16
+    pub session_token: str = ""
+    pub theme: huiyu_ui_kit.ThemeMode = .Dark
+    pub palette: huiyu_ui_kit.PaletteVariant = .Sakura
+    pub locale: huiyu_ui_kit.Locale = .ZhCn
+    pub toast_msg: str = ""
+    pub show_monitor: bool = true
+    pub show_quickgen: bool = true
+    pub show_resources: bool = true
+    pub show_studio: bool = false
+    pub monitor: MonitorData = MonitorData {}
+    pub quickgen: QuickGenData = QuickGenData {}
+    pub resources: ResourcesData = ResourcesData {}
+    pub studio: StudioData = StudioData {}
+    pub tex_cache: huiyu_ui_kit.TextureLruCache = huiyu_ui_kit.TextureLruCache.new(128u64)
+    pub tex_uploads: u64 = 0u64
+    pub smoke_deadline_ns: u64 = 0u64
+}
+
+pub fn res_width(ix: u64) -> i32 {
+    if ix == 1u64 { 1024i32 } else if ix == 2u64 { 1152i32 } else { 832i32 }
+}
+
+pub fn res_height(ix: u64) -> i32 {
+    if ix == 1u64 { 1024i32 } else if ix == 2u64 { 1536i32 } else { 1216i32 }
+}
+
+pub fn res_label(ix: u64) -> str {
+    if ix == 1u64 { "1024 × 1024" } else if ix == 2u64 { "1152 × 1536" } else { "832 × 1216" }
+}
+
+pub fn steps_value(ix: u64) -> i32 {
+    if ix == 1u64 { 20i32 } else if ix == 2u64 { 30i32 } else { 8i32 }
+}
+
+pub fn cfg_label(ix: u64) -> str {
+    if ix == 1u64 { "4.5" } else { "1.0" }
+}
+
+pub fn zoom_label(ix: u64) -> str {
+    if ix == 0u64 { "50%" } else if ix == 2u64 { "200%" } else { "100%" }
+}
+
+pub fn zoom_px(ix: u64) -> f32 {
+    if ix == 0u64 { 136.0 } else if ix == 2u64 { 260.0 } else { 188.0 }
+}
+
+priv fn join_tags(tags: Vec<str>, limit: u64) -> str {
+    let out = ""
+    let n = if tags.len() < limit { tags.len() } else { limit }
+    for i in 0u64..n {
+        if i > 0u64 { out = "${out}, " }
+        out = "${out}${tags[i]}"
+    }
+    out
+}
+
+// Fetches an HTTP image from `127.0.0.1:<port>` (with optional workspace session token),
+// decodes via Windows WIC to RGBA, and uploads to the live D3D12 WindowHost LRU cache.
+pub fn fetch_and_upload_texture(
+    mut s: AppState,
+    host: u64,
+    cache_key: str,
+    http_path: str,
+    max_w: u32,
+    max_h: u32,
+) -> ui.ImageId needs { ui.WindowHost, std.sys.Net, huiyu_ui_media_ffi.MediaNative } {
+    if host == 0u64 || http_path.is_empty() {
+        return ui.ImageId.none()
+    }
+    match s.tex_cache.plan_slot(cache_key) {
+        .Hit(ix) => {
+            if ix < s.tex_cache.entries.len() {
+                return s.tex_cache.entries[ix].image_id
+            }
+        }
+        .Insert(ix) => {
+            let brep = huiyu_ui_kit.http_get_bytes_auth(s.port, http_path, s.session_token, 1200u64)
+            if brep.ok && !brep.data.is_empty() {
+                if huiyu_ui_media_ffi.decode_image_rgba(brep.data.view_of(), max_w, max_h) is .Some(img) {
+                    let raw = ui.WindowHost.image(host, 0u64, img.rgba.view_of(), img.width.to_u64(), img.height.to_u64())
+                    if raw != 0u64 {
+                        let id = ui.ImageId { raw: raw.to_u32() }
+                        s.tex_cache.commit_slot(ix, cache_key, id)
+                        s.tex_uploads += 1u64
+                        return id
+                    }
+                }
+            }
+        }
+        .Evict(ix) => {
+            let brep = huiyu_ui_kit.http_get_bytes_auth(s.port, http_path, s.session_token, 1200u64)
+            if brep.ok && !brep.data.is_empty() {
+                if huiyu_ui_media_ffi.decode_image_rgba(brep.data.view_of(), max_w, max_h) is .Some(img) {
+                    let prev_raw = if ix < s.tex_cache.entries.len() {
+                        s.tex_cache.entries[ix].image_id.raw.to_u64()
+                    } else {
+                        0u64
+                    }
+                    let raw = ui.WindowHost.image(host, prev_raw, img.rgba.view_of(), img.width.to_u64(), img.height.to_u64())
+                    if raw != 0u64 {
+                        let id = ui.ImageId { raw: raw.to_u32() }
+                        s.tex_cache.commit_slot(ix, cache_key, id)
+                        s.tex_uploads += 1u64
+                        return id
+                    }
+                }
+            }
+        }
+    }
+    ui.ImageId.none()
+}
+
+pub fn hydrate_visible_textures(mut s: AppState, studio_host: u64, gen_host: u64) needs { ui.WindowHost, std.sys.Net, huiyu_ui_media_ffi.MediaNative } {
+    // 1. Live QuickGen mid-sampling preview OR final full-res image once job finishes
+    if gen_host != 0u64 {
+        if !s.quickgen.active_job_id.is_empty() && s.quickgen.job_state == "running" {
+            let p_path = "/api/sd/jobs/${s.quickgen.active_job_id}/preview.png"
+            let brep = huiyu_ui_kit.http_get_bytes(s.port, p_path, 600u64)
+            if brep.ok && !brep.data.is_empty() {
+                if huiyu_ui_media_ffi.decode_image_rgba(brep.data.view_of(), 320u32, 320u32) is .Some(img) {
+                    let raw = ui.WindowHost.image(gen_host, s.quickgen.preview_tex.raw.to_u64(), img.rgba.view_of(), img.width.to_u64(), img.height.to_u64())
+                    if raw != 0u64 {
+                        s.quickgen.preview_tex = ui.ImageId { raw: raw.to_u32() }
+                        s.quickgen.preview_w = img.width
+                        s.quickgen.preview_h = img.height
+                        s.tex_uploads += 1u64
+                    }
+                }
+            }
+        } else if !s.quickgen.last_finished_job_id.is_empty() && s.quickgen.loaded_result_job_id != s.quickgen.last_finished_job_id {
+            let img_path = "/api/sd/jobs/${s.quickgen.last_finished_job_id}/image.png"
+            let brep = huiyu_ui_kit.http_get_bytes(s.port, img_path, 1500u64)
+            if brep.ok && !brep.data.is_empty() {
+                if huiyu_ui_media_ffi.decode_image_rgba(brep.data.view_of(), 512u32, 512u32) is .Some(img) {
+                    let raw = ui.WindowHost.image(gen_host, s.quickgen.preview_tex.raw.to_u64(), img.rgba.view_of(), img.width.to_u64(), img.height.to_u64())
+                    if raw != 0u64 {
+                        s.quickgen.preview_tex = ui.ImageId { raw: raw.to_u32() }
+                        s.quickgen.preview_w = img.width
+                        s.quickgen.preview_h = img.height
+                        s.quickgen.loaded_result_job_id = s.quickgen.last_finished_job_id.clone()
+                        s.tex_uploads += 1u64
+                    }
+                }
+            }
+        }
+    }
+    if studio_host == 0u64 { return }
+
+    // 2. Hydrate up to 4 visible thumbnails per tick to keep UI frame latency < 8ms
+    let budget: u64 = 0u64
+    match s.studio.active_tab {
+        .Gallery => {
+            for i in 0u64..s.studio.artworks.len() {
+                if budget >= 4u64 { break }
+                if s.studio.artworks[i].thumb_tex.is_none() && !s.studio.artworks[i].thumb_path.is_empty() {
+                    let key = "art:${s.studio.artworks[i].id}"
+                    let path = s.studio.artworks[i].thumb_path.clone()
+                    let tid = fetch_and_upload_texture(mut s, studio_host, key, path, 256u32, 256u32)
+                    if !tid.is_none() {
+                        s.studio.artworks[i].thumb_tex = tid
+                    }
+                    budget += 1u64
+                }
+            }
+        }
+        .Chat => {
+            for i in 0u64..s.studio.chat_cards.len() {
+                if budget >= 4u64 { break }
+                if s.studio.chat_cards[i].avatar_tex.is_none() && !s.studio.chat_cards[i].avatar_path.is_empty() {
+                    let key = "card:${s.studio.chat_cards[i].id}"
+                    let path = s.studio.chat_cards[i].avatar_path.clone()
+                    let tid = fetch_and_upload_texture(mut s, studio_host, key, path, 96u32, 96u32)
+                    if !tid.is_none() {
+                        s.studio.chat_cards[i].avatar_tex = tid
+                    }
+                    budget += 1u64
+                }
+            }
+        }
+        .Catalog => {
+            for i in 0u64..s.studio.catalog_items.len() {
+                if budget >= 4u64 { break }
+                if s.studio.catalog_items[i].thumb_tex.is_none() && !s.studio.catalog_items[i].thumb_path.is_empty() {
+                    let key = "cat:${s.studio.catalog_items[i].id}"
+                    let path = s.studio.catalog_items[i].thumb_path.clone()
+                    let tid = fetch_and_upload_texture(mut s, studio_host, key, path, 192u32, 256u32)
+                    if !tid.is_none() {
+                        s.studio.catalog_items[i].thumb_tex = tid
+                    }
+                    budget += 1u64
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
+pub fn load_catalog_page(mut s: AppState, page: u64) needs { std.sys.Net } {
+    let p = if page == 0u64 { 1u64 } else { page }
+    let list_rep = huiyu_ui_kit.http_get(s.port, "/api/catalog/list/${p}")
+    if list_rep.ok {
+        let objs = huiyu_ui_kit.json_extract_objects(list_rep.body, "items", 24u64)
+        let tot = huiyu_ui_kit.json_find_u64(list_rep.body, "total")
+        if tot > 0u64 { s.studio.catalog_total = tot }
+        let parsed: Vec<CatalogEntry> = []
+        for i in 0u64..objs.len() {
+            let o = objs[i]
+            let id = huiyu_ui_kit.json_find_str(o, "id")
+            let name = huiyu_ui_kit.json_find_str(o, "name")
+            let series = huiyu_ui_kit.json_find_str(o, "series")
+            let tag_arr = huiyu_ui_kit.json_extract_string_array(o, "tags", 12u64)
+            let tags_str = join_tags(tag_arr, 10u64)
+            let purl = huiyu_ui_kit.json_find_str(o, "portraitUrl")
+            let resolved_thumb = if !purl.is_empty() {
+                purl
+            } else if !id.is_empty() {
+                if id == "nene" || id == "natsume" {
+                    "/assets/characters/${id}-portrait.webp"
+                } else {
+                    "/assets/characters/popular-${id}.png"
+                }
+            } else {
+                ""
+            }
+            if !id.is_empty() || !name.is_empty() {
+                parsed.push(CatalogEntry {
+                    id: if id.is_empty() { "item_${i}" } else { id },
+                    name: if name.is_empty() { "Character #${i}" } else { name },
+                    series,
+                    tags: tags_str,
+                    thumb_path: resolved_thumb,
+                })
+            }
+        }
+        s.studio.catalog_page = p
+        s.studio.catalog_items = parsed
+        s.studio.selected_catalog_ix = 0u64
+        s.studio.catalog_hits_summary = "P${p} · ${s.studio.catalog_items.len()} / ${s.studio.catalog_total}"
+    } else {
+        s.studio.catalog_hits_summary = "HTTP ${list_rep.status} ${list_rep.error}"
+    }
+}
+
+pub fn load_relations_for(mut s: AppState, char_id: str) needs { std.sys.Net } {
+    let cid = char_id.trim()
+    if cid.is_empty() { return }
+    let enc = huiyu_ui_kit.url_encode_query(cid)
+    let rep = huiyu_ui_kit.http_get(s.port, "/api/catalog/relations?id=${enc}")
+    s.studio.rel_char_id = cid.clone()
+    s.studio.rel_query_input = cid.clone()
+    s.studio.rel_loaded_id = cid.clone()
+    if rep.ok {
+        let has_graph = huiyu_ui_kit.json_find_bool(rep.body, "hasGraph")
+        let work = huiyu_ui_kit.json_find_str(rep.body, "work")
+        s.studio.rel_work_title = work
+        if has_graph {
+            let p_objs = huiyu_ui_kit.json_extract_objects(rep.body, "people", 16u64)
+            let nodes: Vec<huiyu_ui_kit.GraphNode> = []
+            for i in 0u64..p_objs.len() {
+                let po = p_objs[i]
+                let pid = huiyu_ui_kit.json_find_str(po, "id")
+                let pname = huiyu_ui_kit.json_find_str(po, "name")
+                let prole = huiyu_ui_kit.json_find_str(po, "role")
+                if !pid.is_empty() {
+                    nodes.push(huiyu_ui_kit.GraphNode {
+                        id: pid.clone(),
+                        label: if pname.is_empty() { pid } else { pname },
+                        role: if prole.is_empty() { "Character" } else { prole },
+                    })
+                }
+            }
+            let e_objs = huiyu_ui_kit.json_extract_objects(rep.body, "relations", 32u64)
+            let edges: Vec<huiyu_ui_kit.GraphEdge> = []
+            for j in 0u64..e_objs.len() {
+                let eo = e_objs[j]
+                let src = huiyu_ui_kit.json_find_str(eo, "source")
+                let tgt = huiyu_ui_kit.json_find_str(eo, "target")
+                let lbl = huiyu_ui_kit.json_find_str(eo, "label")
+                if !src.is_empty() && !tgt.is_empty() {
+                    edges.push(huiyu_ui_kit.GraphEdge {
+                        from_id: src,
+                        to_id: tgt,
+                        relation: if lbl.is_empty() { "related" } else { lbl },
+                    })
+                }
+            }
+            s.studio.graph_nodes = nodes
+            s.studio.graph_edges = edges
+            s.studio.selected_graph_node = if !s.studio.graph_nodes.is_empty() { s.studio.graph_nodes[0u64].id.clone() } else { "" }
+            s.studio.rel_status = "Live: ${s.studio.graph_nodes.len()} nodes · ${s.studio.graph_edges.len()} edges"
+        } else {
+            s.studio.graph_nodes = []
+            s.studio.graph_edges = []
+            s.studio.selected_graph_node = ""
+            s.studio.rel_status = "No graph for ${cid}"
+        }
+    } else {
+        s.studio.rel_status = "HTTP ${rep.status} ${rep.error}"
+    }
+}
+
+pub fn poll_models_and_loras(mut s: AppState) needs { std.sys.Net } {
+    let mrep = huiyu_ui_kit.http_get(s.port, "/api/models/catalog")
+    if mrep.ok {
+        let active_id = huiyu_ui_kit.json_find_str(mrep.body, "activeModelId")
+        let objs = huiyu_ui_kit.json_extract_objects(mrep.body, "models", 64u64)
+        let list: Vec<str> = []
+        let active_ix: u64 = 0u64
+        for i in 0u64..objs.len() {
+            let id = huiyu_ui_kit.json_find_str(objs[i], "id")
+            if !id.is_empty() {
+                if id == active_id { active_ix = list.len() }
+                list.push(id)
+            }
+        }
+        s.monitor.models_count = list.len()
+        if !list.is_empty() {
+            s.quickgen.models = list
+            if !s.quickgen.models_loaded {
+                s.quickgen.model_ix = active_ix
+            } else if s.quickgen.model_ix >= s.quickgen.models.len() {
+                s.quickgen.model_ix = 0u64
+            }
+            s.quickgen.active_model_id = active_id
+            s.quickgen.models_loaded = true
+        }
+    }
+
+    let lrep = huiyu_ui_kit.http_get(s.port, "/api/loras")
+    if lrep.ok {
+        let objs = huiyu_ui_kit.json_extract_objects(lrep.body, "loras", 64u64)
+        s.monitor.loras_count = objs.len()
+        let names: Vec<str> = ["none"]
+        let paths: Vec<str> = [""]
+        for i in 0u64..objs.len() {
+            let nm = huiyu_ui_kit.json_find_str(objs[i], "name")
+            let pt = huiyu_ui_kit.json_find_str(objs[i], "path")
+            if !nm.is_empty() {
+                names.push(nm)
+                paths.push(pt)
+            }
+        }
+        s.quickgen.lora_names = names
+        s.quickgen.lora_paths = paths
+        if s.quickgen.lora_ix >= s.quickgen.lora_names.len() {
+            s.quickgen.lora_ix = 0u64
+        }
+    }
+}
+
+pub fn poll_studio_state(mut s: AppState) needs { std.sys.Net } {
+    let cat_rep = huiyu_ui_kit.http_get(s.port, "/api/catalog/stats")
+    if cat_rep.ok {
+        s.studio.catalog_ok = true
+        let tot = huiyu_ui_kit.json_find_u64(cat_rep.body, "characters")
+        let all = huiyu_ui_kit.json_find_u64(cat_rep.body, "total_records")
+        s.studio.catalog_total = if tot > 0u64 { tot } else { all }
+    } else {
+        s.studio.catalog_ok = false
+    }
+
+    if s.studio.catalog_items.is_empty() {
+        load_catalog_page(mut s, s.studio.catalog_page)
+    }
+
+    if s.studio.rel_loaded_id.is_empty() {
+        load_relations_for(mut s, s.studio.rel_char_id.clone())
+    }
+
+    let gal_rep = huiyu_ui_kit.http_get_auth(s.port, "/api/workspace/artworks?limit=24", s.session_token)
+    if gal_rep.ok {
+        s.studio.gallery_ok = true
+        s.studio.gallery_auth_required = false
+        let objs = huiyu_ui_kit.json_extract_objects(gal_rep.body, "items", 24u64)
+        let tot = huiyu_ui_kit.json_find_u64(gal_rep.body, "total")
+        s.studio.gallery_count = if tot > 0u64 { tot } else { objs.len() }
+        s.studio.gallery_summary = "HTTP ${gal_rep.status} · ${s.studio.gallery_count} items"
+        if s.studio.artworks.len() != objs.len() {
+            let arts: Vec<ArtworkEntry> = []
+            for i in 0u64..objs.len() {
+                let o = objs[i]
+                let id = huiyu_ui_kit.json_find_str(o, "id")
+                let alias = huiyu_ui_kit.json_find_str(o, "imageAlias")
+                let prompt = huiyu_ui_kit.json_find_str(o, "prompt")
+                let w = huiyu_ui_kit.json_find_u64(o, "width")
+                let h = huiyu_ui_kit.json_find_u64(o, "height")
+                let tpath = if !alias.is_empty() { "/api/workspace/media/${alias}/thumbnail?w=256" } else { "" }
+                arts.push(ArtworkEntry { id, alias, prompt, width: w, height: h, thumb_path: tpath })
+            }
+            s.studio.artworks = arts
+        }
+    } else if gal_rep.status == 401u16 {
+        s.studio.gallery_ok = false
+        s.studio.gallery_auth_required = true
+        s.studio.gallery_summary = "HTTP 401 · Session Token Required"
+    } else {
+        s.studio.gallery_ok = false
+        s.studio.gallery_auth_required = false
+    }
+
+    let cards_rep = huiyu_ui_kit.http_get(s.port, "/api/chat/cards")
+    if cards_rep.ok {
+        s.studio.chat_ok = true
+        let objs = huiyu_ui_kit.json_extract_objects(cards_rep.body, "cards", 24u64)
+        s.studio.chat_cards_count = objs.len()
+        if s.studio.chat_cards.len() != objs.len() {
+            let cards: Vec<ChatCardEntry> = []
+            for i in 0u64..objs.len() {
+                let o = objs[i]
+                let id = huiyu_ui_kit.json_find_str(o, "id")
+                let name = huiyu_ui_kit.json_find_str(o, "name")
+                let aurl = huiyu_ui_kit.json_find_str(o, "avatarUrl")
+                let resolved_av = if !aurl.is_empty() {
+                    aurl
+                } else if !id.is_empty() {
+                    if id == "nene" || id == "natsume" {
+                        "/assets/characters/${id}-portrait.webp"
+                    } else {
+                        "/assets/characters/popular-${id}.png"
+                    }
+                } else {
+                    ""
+                }
+                cards.push(ChatCardEntry {
+                    id: if id.is_empty() { "card_${i}" } else { id.clone() },
+                    name: if name.is_empty() { id.clone() } else { name },
+                    avatar_path: resolved_av,
+                })
+            }
+            s.studio.chat_cards = cards
+        }
+    } else {
+        s.studio.chat_ok = false
+    }
+
+    let chat_st = huiyu_ui_kit.http_get(s.port, "/api/chat-status")
+    if chat_st.ok {
+        let prov = huiyu_ui_kit.json_find_str(chat_st.body, "provider")
+        s.studio.chat_status = if !prov.is_empty() { prov } else { "HTTP ${chat_st.status} Ready" }
+    }
+
+    let voice_st = huiyu_ui_kit.http_get(s.port, "/api/voice/setup-status")
+    if voice_st.ok {
+        let ok_iro = huiyu_ui_kit.json_find_bool(voice_st.body, "irodoriRunner") || huiyu_ui_kit.json_find_bool(voice_st.body, "irodori_runner")
+        s.studio.voice_status = if ok_iro { "Irodori-TTS Ready" } else { "HTTP ${voice_st.status} Standby" }
+    }
+
+    let vid_st = huiyu_ui_kit.http_get(s.port, "/api/video/status")
+    if vid_st.ok {
+        s.studio.video_ok = true
+        let nv = huiyu_ui_kit.json_find_bool(vid_st.body, "h264Nvenc") || huiyu_ui_kit.json_find_bool(vid_st.body, "h264_nvenc")
+        let enc = huiyu_ui_kit.json_find_str(vid_st.body, "encoder")
+        s.studio.video_status = if !enc.is_empty() { enc } else if nv { "H3 + FFmpeg h264_nvenc Ready" } else { "FFmpeg HTTP ${vid_st.status}" }
+    } else {
+        s.studio.video_ok = false
+    }
+
+    let vid_jobs = huiyu_ui_kit.http_get(s.port, "/api/video/jobs")
+    if vid_jobs.ok {
+        let jobs = huiyu_ui_kit.json_extract_objects(vid_jobs.body, "jobs", 16u64)
+        s.studio.video_jobs_summary = "${jobs.len()} jobs (HTTP ${vid_jobs.status})"
+    }
+}
+
+pub fn trigger_catalog_search(mut s: AppState) needs { std.sys.Net } {
+    let q = s.studio.catalog_query.trim()
+    if q.is_empty() {
+        load_catalog_page(mut s, 1u64)
+        return
+    }
+    let enc = huiyu_ui_kit.url_encode_query(q)
+    let rep = huiyu_ui_kit.http_get(s.port, "/api/catalog/search?q=${enc}&limit=24")
+    if rep.ok {
+        let objs = huiyu_ui_kit.json_extract_objects(rep.body, "hits", 24u64)
+        let parsed: Vec<CatalogEntry> = []
+        for i in 0u64..objs.len() {
+            let o = objs[i]
+            let id = huiyu_ui_kit.json_find_str(o, "id")
+            let title = huiyu_ui_kit.json_find_str(o, "title")
+            let kind = huiyu_ui_kit.json_find_str(o, "kind")
+            let thumb = if kind == "character" && !id.is_empty() {
+                if id == "nene" || id == "natsume" {
+                    "/assets/characters/${id}-portrait.webp"
+                } else {
+                    "/assets/characters/popular-${id}.png"
+                }
+            } else {
+                ""
+            }
+            parsed.push(CatalogEntry {
+                id: id.clone(),
+                name: if title.is_empty() { id } else { title },
+                series: kind,
+                tags: "",
+                thumb_path: thumb,
+            })
+        }
+        s.studio.catalog_items = parsed
+        s.studio.selected_catalog_ix = 0u64
+        s.studio.catalog_hits_summary = "${s.studio.catalog_items.len()} hits · HTTP ${rep.status}"
+    } else {
+        s.studio.catalog_hits_summary = "HTTP ${rep.status} ${rep.error}"
+    }
+}
+
+pub fn trigger_send_chat(mut s: AppState) needs { std.sys.Net } {
+    let msg_txt = s.studio.chat_input.trim()
+    if msg_txt.is_empty() { return }
+    let card_id = if s.studio.selected_card_ix < s.studio.chat_cards.len() {
+        s.studio.chat_cards[s.studio.selected_card_ix].id.clone()
+    } else {
+        "nene"
+    }
+    s.studio.chat_history.push(ChatBubble { role: "user", text: msg_txt.clone() })
+    let body = "{\"characterId\":${std.json.encode(card_id)},\"messages\":[{\"role\":\"user\",\"content\":${std.json.encode(msg_txt)}}],\"stream\":false}"
+    let rep = huiyu_ui_kit.http_post_json(s.port, "/api/chat", body)
+    let reply_txt = if rep.ok {
+        let content = huiyu_ui_kit.json_find_str(rep.body, "content")
+        if !content.is_empty() { content } else { "HTTP ${rep.status} (${std.bytes.of_str(rep.body).len()} B)" }
+    } else {
+        "HTTP ${rep.status} ${rep.error}"
+    }
+    s.studio.chat_history.push(ChatBubble { role: "assistant", text: reply_txt })
+    s.studio.chat_input = ""
+}
+
+pub fn trigger_play_voice(mut s: AppState) needs { std.sys.Net, huiyu_ui_media_ffi.MediaNative } {
+    let voice_id = if s.studio.selected_card_ix < s.studio.chat_cards.len() {
+        s.studio.chat_cards[s.studio.selected_card_ix].id.clone()
+    } else {
+        "nene"
+    }
+    let sample_text = "こんにちは、今日もよろしくお願いします。"
+    if !s.studio.chat_history.is_empty() {
+        let last = s.studio.chat_history[s.studio.chat_history.len() - 1u64].text.trim()
+        if !last.is_empty() && last.len() <= 240u64 {
+            sample_text = last
+        }
+    }
+    let body = "{\"text\":${std.json.encode(sample_text)},\"voice\":${std.json.encode(voice_id)},\"language\":\"ja\",\"steps\":4}"
+    let brep = huiyu_ui_kit.http_post_json_bytes_auth(s.port, "/api/tts", body, s.session_token, 12000u64)
+    if brep.ok && brep.data.len() >= 44u64 {
+        let started = huiyu_ui_media_ffi.play_wav_bytes(brep.data.view_of())
+        s.studio.voice_playing = started
+        s.studio.voice_last_msg = if started { "WAV ${brep.data.len()} B (${voice_id})" } else { "winmm play failed" }
+    } else {
+        s.studio.voice_playing = false
+        s.studio.voice_last_msg = "TTS HTTP ${brep.status} ${brep.error}"
+    }
+}
+
+pub fn poll_gateway_state(mut s: AppState) needs { std.sys.Net } {
+    s.monitor.poll_count += 1u64
+    let vram_rep = huiyu_ui_kit.http_get(s.port, "/api/control/vram-scheduler")
+    if vram_rep.ok {
+        s.monitor.gateway_ok = true
+        let dev = huiyu_ui_kit.json_find_str(vram_rep.body, "deviceName")
+        if !dev.is_empty() { s.monitor.device_name = dev }
+        let pci = huiyu_ui_kit.json_find_str(vram_rep.body, "pciBusId")
+        if !pci.is_empty() { s.monitor.pci_bus_id = pci }
+        s.monitor.vram_total_mib = huiyu_ui_kit.json_find_u64(vram_rep.body, "totalVramBytes") / 1048576u64
+        s.monitor.vram_free_mib = huiyu_ui_kit.json_find_u64(vram_rep.body, "freeVramBytes") / 1048576u64
+        let phys_tot = huiyu_ui_kit.json_find_u64(vram_rep.body, "totalPhysBytes")
+        let phys_avail = huiyu_ui_kit.json_find_u64(vram_rep.body, "availPhysBytes")
+        s.monitor.host_total_mib = phys_tot / 1048576u64
+        s.monitor.host_avail_mib = phys_avail / 1048576u64
+        s.monitor.active_leases = huiyu_ui_kit.json_find_u64(vram_rep.body, "activeLeases")
+        s.monitor.reserved_mib = huiyu_ui_kit.json_find_u64(vram_rep.body, "reservedLeaseBytes") / 1048576u64
+    } else {
+        s.monitor.gateway_ok = false
+    }
+
+    let caps_rep = huiyu_ui_kit.http_get(s.port, "/api/sd/capabilities")
+    if caps_rep.ok {
+        s.monitor.upgraded_runner = huiyu_ui_kit.json_find_bool(caps_rep.body, "upgradedRunner")
+        s.monitor.seedvr2_ready = huiyu_ui_kit.json_find_bool(caps_rep.body, "seedvr2Supported") || huiyu_ui_kit.json_find_bool(caps_rep.body, "hasDglRunAbi")
+        s.monitor.snapref_ready = huiyu_ui_kit.json_find_bool(caps_rep.body, "snaprefSupported") || huiyu_ui_kit.json_find_bool(caps_rep.body, "hasOptSetTensors")
+    }
+
+    let sd_rep = huiyu_ui_kit.http_get(s.port, "/api/sd-status")
+    if sd_rep.ok {
+        s.monitor.sd_ready = huiyu_ui_kit.json_find_bool(sd_rep.body, "ok") || huiyu_ui_kit.json_find_bool(sd_rep.body, "available") || sd_rep.status == 200u16
+        let b = huiyu_ui_kit.json_find_str(sd_rep.body, "backend")
+        if !b.is_empty() { s.monitor.sd_backend = b }
+    }
+
+    if !s.quickgen.models_loaded || s.monitor.poll_count == 1u64 {
+        poll_models_and_loras(mut s)
+    }
+
+    if !s.quickgen.active_job_id.is_empty() && s.quickgen.job_state == "running" {
+        let frames = huiyu_ui_kit.sse_poll_events(s.port, "/api/sd/jobs/${s.quickgen.active_job_id}/events", 4u64, 250u64)
+        for fi in 0u64..frames.len() {
+            s.quickgen.sse_events_seen += 1u64
+            let d = frames[fi].data
+            let st = huiyu_ui_kit.json_find_str(d, "state")
+            if !st.is_empty() { s.quickgen.job_state = st }
+            let cs = huiyu_ui_kit.json_find_u64(d, "currentStep")
+            if cs > 0u64 { s.quickgen.current_step = cs }
+        }
+        let jrep = huiyu_ui_kit.http_get(s.port, "/api/sd/jobs/${s.quickgen.active_job_id}")
+        if jrep.ok {
+            let st = huiyu_ui_kit.json_find_str(jrep.body, "state")
+            if !st.is_empty() { s.quickgen.job_state = st }
+            s.quickgen.current_step = huiyu_ui_kit.json_find_u64(jrep.body, "currentStep")
+            let ts = huiyu_ui_kit.json_find_u64(jrep.body, "totalSteps")
+            if ts > 0u64 { s.quickgen.total_steps = ts }
+            s.quickgen.sampling_ms = huiyu_ui_kit.json_find_u64(jrep.body, "samplingMs")
+            if s.quickgen.job_state == "done" {
+                s.quickgen.last_finished_job_id = s.quickgen.active_job_id.clone()
+                s.quickgen.last_message = "Done in ${s.quickgen.sampling_ms} ms (${s.quickgen.active_job_id})"
+            }
+        }
+    }
+
+    let res_rep = huiyu_ui_kit.http_get(s.port, "/api/resources/status")
+    if res_rep.ok {
+        s.resources.gateway_ok = true
+        let tid = huiyu_ui_kit.json_find_str(res_rep.body, "id")
+        let st = huiyu_ui_kit.json_find_str(res_rep.body, "state")
+        let ph = huiyu_ui_kit.json_find_str(res_rep.body, "phase")
+        s.resources.active_task_id = tid
+        s.resources.task_state = if st.is_empty() { "idle" } else { st }
+        s.resources.task_phase = ph
+        s.resources.bytes_done = huiyu_ui_kit.json_find_u64(res_rep.body, "bytes")
+        s.resources.bytes_total = huiyu_ui_kit.json_find_u64(res_rep.body, "total")
+        s.resources.status_summary = "HTTP ${res_rep.status} · ${std.bytes.of_str(res_rep.body).len()} B"
+    } else {
+        s.resources.gateway_ok = false
+        s.resources.status_summary = res_rep.error
+    }
+
+    if s.show_studio {
+        poll_studio_state(mut s)
+    }
+}
+
+pub fn trigger_switch_model(mut s: AppState) needs { std.sys.Net } {
+    if s.quickgen.model_ix >= s.quickgen.models.len() { return }
+    let target = s.quickgen.models[s.quickgen.model_ix].clone()
+    let rep = huiyu_ui_kit.http_post_json(s.port, "/api/models/switch", "{\"modelId\":${std.json.encode(target)}}")
+    if rep.ok {
+        s.quickgen.active_model_id = target.clone()
+        s.quickgen.last_message = "Switched model -> ${target}"
+    } else {
+        s.quickgen.last_message = "Switch HTTP ${rep.status} ${rep.error}"
+    }
+}
+
+pub fn trigger_generate(mut s: AppState) needs { std.sys.Net } {
+    let w = res_width(s.quickgen.res_ix)
+    let h = res_height(s.quickgen.res_ix)
+    let steps = steps_value(s.quickgen.steps_ix)
+    let cfg = cfg_label(s.quickgen.cfg_ix)
+    let loras_json = if s.quickgen.lora_ix > 0u64 && s.quickgen.lora_ix < s.quickgen.lora_paths.len() && !s.quickgen.lora_paths[s.quickgen.lora_ix].is_empty() {
+        "[{\"path\":${std.json.encode(s.quickgen.lora_paths[s.quickgen.lora_ix])},\"strength\":0.8}]"
+    } else {
+        "[]"
+    }
+    let body = "{\"width\":${w},\"height\":${h},\"steps\":${steps},\"cfg\":${cfg},\"prompt\":${std.json.encode(s.quickgen.prompt)},\"negativePrompt\":${std.json.encode(s.quickgen.neg_prompt)},\"loras\":${loras_json},\"preview\":true}"
+    let rep = huiyu_ui_kit.http_post_json(s.port, "/api/sd/generate", body)
+    if rep.ok {
+        s.quickgen.active_job_id = huiyu_ui_kit.json_find_str(rep.body, "jobId")
+        s.quickgen.job_state = "running"
+        s.quickgen.current_step = 0u64
+        s.quickgen.total_steps = steps.to_u64()
+        s.quickgen.last_message = "Accepted: ${s.quickgen.active_job_id}"
+    } else {
+        s.quickgen.job_state = "error"
+        s.quickgen.last_message = "HTTP ${rep.status} ${rep.error}"
+    }
+}
+
+pub fn trigger_upscale_mosr(mut s: AppState, gen_host: u64) needs { ui.WindowHost, std.sys.Net, huiyu_ui_media_ffi.MediaNative } {
+    let jid = if !s.quickgen.last_finished_job_id.is_empty() {
+        s.quickgen.last_finished_job_id.clone()
+    } else {
+        s.quickgen.active_job_id.clone()
+    }
+    if jid.is_empty() {
+        s.quickgen.last_message = huiyu_ui_kit.tr(s.locale, .NeedImageFirst)
+        return
+    }
+    let body = "{\"upscaler\":\"mosr\",\"initJobId\":${std.json.encode(jid)}}"
+    let rep = huiyu_ui_kit.http_post_json(s.port, "/api/sd/upscale", body)
+    if rep.ok {
+        let up_ms = huiyu_ui_kit.json_find_u64(rep.body, "upscaleMs")
+        let img_url = huiyu_ui_kit.json_find_str(rep.body, "imageUrl")
+        s.quickgen.last_message = "MoSR 2x OK (${up_ms} ms)"
+        if gen_host != 0u64 && !img_url.is_empty() {
+            let brep = huiyu_ui_kit.http_get_bytes(s.port, img_url, 1500u64)
+            if brep.ok && !brep.data.is_empty() {
+                if huiyu_ui_media_ffi.decode_image_rgba(brep.data.view_of(), 512u32, 512u32) is .Some(img) {
+                    let raw = ui.WindowHost.image(gen_host, s.quickgen.preview_tex.raw.to_u64(), img.rgba.view_of(), img.width.to_u64(), img.height.to_u64())
+                    if raw != 0u64 {
+                        s.quickgen.preview_tex = ui.ImageId { raw: raw.to_u32() }
+                        s.tex_uploads += 1u64
+                    }
+                }
+            }
+        }
+    } else {
+        s.quickgen.last_message = "MoSR HTTP ${rep.status} ${rep.error}"
+    }
+}
+
+pub fn trigger_upscale_seedvr2(mut s: AppState) needs { std.sys.Net } {
+    let rep = huiyu_ui_kit.http_post_json(s.port, "/api/sd/seedvr2/upscale", "{\"dryRun\":true,\"mode\":\"image\",\"backend\":\"cuda0\",\"scale\":2}")
+    if rep.ok {
+        let chk_ms = huiyu_ui_kit.json_find_u64(rep.body, "checkMs")
+        let w_ok = huiyu_ui_kit.json_find_bool(rep.body, "weightsInstalled")
+        s.quickgen.last_message = if w_ok {
+            "SeedVR2 DGL OK (${chk_ms} ms, weights ready)"
+        } else {
+            "SeedVR2 DGL ABI OK (${chk_ms} ms; download weights via Resources)"
+        }
+    } else {
+        s.quickgen.last_message = "SeedVR2 HTTP ${rep.status} ${rep.error}"
+    }
+}
+
+pub fn trigger_video_nvenc_selftest(mut s: AppState) needs { std.sys.Net } {
+    let body = "{\"testPattern\":true,\"preferNvenc\":true,\"width\":1280,\"height\":720,\"fps\":24,\"durationSec\":1}"
+    let rep = huiyu_ui_kit.http_post_json(s.port, "/api/video/export", body)
+    if rep.ok {
+        let enc = huiyu_ui_kit.json_find_str(rep.body, "encoder")
+        let ms = huiyu_ui_kit.json_find_u64(rep.body, "elapsedMs")
+        s.studio.video_jobs_summary = "NVENC OK: ${enc} · ${ms} ms"
+    } else {
+        s.studio.video_jobs_summary = "Export HTTP ${rep.status} ${rep.error}"
+    }
+}
+
+pub fn trigger_cancel(mut s: AppState) needs { std.sys.Net } {
+    if s.quickgen.active_job_id.is_empty() { return }
+    let rep = huiyu_ui_kit.http_delete(s.port, "/api/sd/jobs/${s.quickgen.active_job_id}")
+    if rep.ok {
+        s.quickgen.job_state = "cancelled"
+        s.quickgen.last_message = "Cancelled ${s.quickgen.active_job_id}"
+    } else {
+        s.quickgen.last_message = "Cancel HTTP ${rep.status}"
+    }
+}

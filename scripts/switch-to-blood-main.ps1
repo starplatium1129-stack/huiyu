@@ -101,6 +101,9 @@ Write-Host "[Switch] Deploying zero-Rust Blood binaries into $InstallDir..." -Fo
 Copy-Item (Join-Path $StageDir "Huiyu.exe") (Join-Path $InstallDir "Huiyu.exe") -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $InstallDir "Engine") | Out-Null
 Copy-Item (Join-Path $StageDir "Engine\huiyu-runtime.exe") (Join-Path $InstallDir "Engine\huiyu-runtime.exe") -Force
+if (Test-Path (Join-Path $StageDir "Engine\huiyu-ui-app.exe")) {
+    Copy-Item (Join-Path $StageDir "Engine\huiyu-ui-app.exe") (Join-Path $InstallDir "Engine\huiyu-ui-app.exe") -Force
+}
 Copy-Item (Join-Path $StageDir "WebView2Loader.dll") (Join-Path $InstallDir "WebView2Loader.dll") -Force
 Copy-Item (Join-Path $StageDir "icon.ico") (Join-Path $InstallDir "icon.ico") -Force
 Copy-Item (Join-Path $StageDir "huiyu-app.json") (Join-Path $InstallDir "huiyu-app.json") -Force

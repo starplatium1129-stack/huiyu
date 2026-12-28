@@ -36,6 +36,7 @@ export default {
   arCompositionNoTeaCache: '構図制御には完全サンプリングが必要です。TeaCache をオフにしてください。',
   arNativeNoHires: '選択したネイティブモデルは高解像度化に非対応です。先にオフにしてください。',
   arNativeNoHiresOnly: '現在のネイティブランタイムは拡大専用モードに非対応です。更新してください。',
+  arMosrMissing: 'MoSR アップスケール重みが未準備です。4xNomos2_hq_mosr.safetensors を配置するか別モデルを選択してください。',
   arRemacriMissing: 'Remacri ファイル未準備です。準備するか Auto / Latent を選択してください。',
   arUltraSharpMissing: '4x-UltraSharp ファイル未準備です。コントロール室で準備してください。',
   arTeaCacheMissing: '現在のランタイムに内蔵 TeaCache がありません。更新するか無効化してください。',

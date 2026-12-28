@@ -64,6 +64,7 @@ const ROUTE_MP_SCREEN_SOURCES: u32 = 11552u32
 const ROUTE_MP_SCREEN_FRAME: u32 = 11553u32
 const ROUTE_MP_LLAMA_GET: u32 = 11554u32
 const ROUTE_MP_LLAMA_ENSURE: u32 = 11555u32
+const ROUTE_MP_LLAMA_DEL: u32 = 11565u32
 const ROUTE_MP_QQ_BOTS_GET: u32 = 11556u32
 const ROUTE_MP_QQ_BOTS_POST: u32 = 11557u32
 const ROUTE_MP_WECHAT_GET: u32 = 11558u32
@@ -714,6 +715,9 @@ priv fn mp_dispatch(
     if rid == ROUTE_MP_LLAMA_GET || rid == ROUTE_MP_LLAMA_ENSURE {
         return ws_json_response(200u16, "{\"ok\":true,\"online\":false,\"installed\":false,\"managed\":false,\"models\":[]}")
     }
+    if rid == ROUTE_MP_LLAMA_DEL {
+        return ws_json_response(200u16, "{\"ok\":true,\"released\":true,\"online\":false,\"running\":false}")
+    }
     if rid == ROUTE_MP_QQ_BOTS_GET || rid == ROUTE_MP_QQ_BOTS_POST {
         return ws_json_response(200u16, "{\"ok\":true,\"bots\":[]}")
     }
@@ -797,6 +801,7 @@ pub fn register_main_parity_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Get, "/api/desktop-tools/screen-sources", ROUTE_MP_SCREEN_SOURCES)?
     b.add(.Post, "/api/desktop-tools/screen-frame", ROUTE_MP_SCREEN_FRAME)?
     b.add(.Get, "/api/local-setup/llama", ROUTE_MP_LLAMA_GET)?
+    b.add(.Delete, "/api/local-setup/llama", ROUTE_MP_LLAMA_DEL)?
     b.add(.Post, "/api/local-setup/llama-ensure", ROUTE_MP_LLAMA_ENSURE)?
     b.add(.Get, "/api/workspace/companion-channels/qq/bots", ROUTE_MP_QQ_BOTS_GET)?
     b.add(.Post, "/api/workspace/companion-channels/qq/bots", ROUTE_MP_QQ_BOTS_POST)?
@@ -809,7 +814,7 @@ pub fn handle_main_parity_route(
     meta: http.RequestMeta,
     mut req: http.Request,
 ) -> Option<http.Outcome> needs { MainParityService } {
-    if meta.route_id < 11501u32 || meta.route_id > 11564u32 {
+    if meta.route_id < 11501u32 || meta.route_id > 11565u32 {
         return .None
     }
     let p0 = req.param(0u64) ?? ""

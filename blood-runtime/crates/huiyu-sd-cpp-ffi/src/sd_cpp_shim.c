@@ -14,6 +14,9 @@
 #ifndef LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR
 #define LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR 0x00000100
 #endif
+#ifndef LOAD_LIBRARY_SEARCH_USER_DIRS
+#define LOAD_LIBRARY_SEARCH_USER_DIRS 0x00000400
+#endif
 #ifndef LOAD_LIBRARY_SEARCH_SYSTEM32
 #define LOAD_LIBRARY_SEARCH_SYSTEM32 0x00000800
 #endif
@@ -745,6 +748,31 @@ static HMODULE load_pinned_dll(const char *path) {
     return LoadLibraryExA(norm, NULL, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
 }
 
+static HMODULE load_sd_dll_with_base(const char *sd_dll_path, const char *base_runtime_dir) {
+    char norm_sd[MAX_PATH];
+    snprintf(norm_sd, sizeof(norm_sd), "%s", sd_dll_path);
+    normalize_slashes(norm_sd);
+    if (base_runtime_dir != NULL && base_runtime_dir[0] != '\0') {
+        char norm_base[MAX_PATH];
+        snprintf(norm_base, sizeof(norm_base), "%s", base_runtime_dir);
+        normalize_slashes(norm_base);
+        wchar_t wbase[MAX_PATH];
+        int wn = MultiByteToWideChar(CP_UTF8, 0, norm_base, -1, wbase, MAX_PATH);
+        if (wn > 0) {
+            AddDllDirectory(wbase);
+        }
+        HMODULE h = LoadLibraryExA(
+            norm_sd,
+            NULL,
+            LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_USER_DIRS | LOAD_LIBRARY_SEARCH_SYSTEM32
+        );
+        if (h != NULL) {
+            return h;
+        }
+    }
+    return load_pinned_dll(norm_sd);
+}
+
 static int file_exists_a(const char *path) {
     DWORD attr = GetFileAttributesA(path);
     return attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY) == 0;
@@ -809,10 +837,12 @@ static int load_sd_api(HMODULE lib, SdApi *api, uint8_t *err_buf, int32_t err_ca
 
 int32_t huiyu_sd_ctx_open(
     const char *runtime_dir,
+    const char *sd_dll_dir,
     const char *backend,
     const char *diffusion_path,
     const char *llm_path,
     const char *vae_path,
+    const char *linear_type,
     int32_t eager_load,
     int32_t cond_cache_size,
     uint64_t *out_ctx,
@@ -825,6 +855,10 @@ int32_t huiyu_sd_ctx_open(
         return -1;
     }
     *out_ctx = 0;
+
+    if (strncmp(backend, "cuda", 4) == 0 && (linear_type == NULL || linear_type[0] == '\0')) {
+        SetEnvironmentVariableA("GGML_CUDA_CUBLAS_COMPUTE_TYPE", "bf16");
+    }
 
     char path_ggml[MAX_PATH];
     char path_cpu[MAX_PATH];
@@ -846,8 +880,19 @@ int32_t huiyu_sd_ctx_open(
     const char *accel_name = strncmp(backend, "vulkan", 6) == 0 ? "ggml-vulkan.dll" : "ggml-cuda.dll";
     snprintf(path_accel, sizeof(path_accel), "%s\\%s", runtime_dir, accel_name);
     normalize_slashes(path_accel);
-    snprintf(path_sd, sizeof(path_sd), "%s\\stable-diffusion.dll", runtime_dir);
-    normalize_slashes(path_sd);
+
+    int use_overlay_sd = 0;
+    if (sd_dll_dir != NULL && sd_dll_dir[0] != '\0') {
+        snprintf(path_sd, sizeof(path_sd), "%s\\stable-diffusion.dll", sd_dll_dir);
+        normalize_slashes(path_sd);
+        if (file_exists_a(path_sd)) {
+            use_overlay_sd = 1;
+        }
+    }
+    if (!use_overlay_sd) {
+        snprintf(path_sd, sizeof(path_sd), "%s\\stable-diffusion.dll", runtime_dir);
+        normalize_slashes(path_sd);
+    }
 
     HMODULE ggml = load_pinned_dll(path_ggml);
     if (ggml == NULL) {
@@ -871,7 +916,14 @@ int32_t huiyu_sd_ctx_open(
         return -5;
     }
 
-    HMODULE sd_lib = load_pinned_dll(path_sd);
+    HMODULE sd_lib = use_overlay_sd
+        ? load_sd_dll_with_base(path_sd, runtime_dir)
+        : load_pinned_dll(path_sd);
+    if (sd_lib == NULL && use_overlay_sd) {
+        snprintf(path_sd, sizeof(path_sd), "%s\\stable-diffusion.dll", runtime_dir);
+        normalize_slashes(path_sd);
+        sd_lib = load_pinned_dll(path_sd);
+    }
     if (sd_lib == NULL) {
         copy_err("failed to load stable-diffusion.dll", err_buf, err_cap);
         return -6;
@@ -898,14 +950,16 @@ int32_t huiyu_sd_ctx_open(
         return -9;
     }
 
+    int32_t eff_cache = cond_cache_size > 0 ? cond_cache_size : 32;
     int32_t st = 0;
     if (st == 0) st = wrap->api.sd_opt_set_string(opt, "backend", backend);
     if (st == 0) st = wrap->api.sd_opt_set_string(opt, "rng_type", "cpu");
     if (st == 0) st = wrap->api.sd_opt_set_string(opt, "flash_attn_mode", "on");
     if (st == 0) st = wrap->api.sd_opt_set_bool(opt, "enable_mmap", true);
     if (st == 0 && eager_load != 0) st = wrap->api.sd_opt_set_bool(opt, "eager_load", true);
-    if (st == 0 && cond_cache_size > 0) {
-        st = wrap->api.sd_opt_set_int(opt, "conditioning_cache_size", (int64_t)cond_cache_size);
+    if (st == 0) st = wrap->api.sd_opt_set_int(opt, "conditioning_cache_size", (int64_t)eff_cache);
+    if (st == 0 && linear_type != NULL && linear_type[0] != '\0') {
+        st = wrap->api.sd_opt_set_string(opt, "linear_type", linear_type);
     }
     if (st == 0) st = wrap->api.sd_opt_set_string(opt, "diffusion_model_path", diffusion_path);
     if (st == 0) st = wrap->api.sd_opt_set_string(opt, "llm_path", llm_path);
@@ -1095,6 +1149,8 @@ int32_t huiyu_sd_generate_to_shm(
     int32_t has_init_image,
     int32_t has_mask,
     int32_t enable_preview,
+    int32_t tea_cache,
+    double tea_cache_thresh,
     const char *loras_spec,
     uint64_t *out_metrics_6,
     uint8_t *info_buf,
@@ -1140,6 +1196,20 @@ int32_t huiyu_sd_generate_to_shm(
     if (st == 0) st = wrap->api.sd_opt_set_float(opt, "sample.flow_shift", flow_shift);
     if (st == 0) st = wrap->api.sd_opt_set_float(opt, "sample.guidance.txt_cfg", cfg);
     if (st == 0) st = wrap->api.sd_opt_set_bool(opt, "vae_tiling.enabled", false);
+
+    // Apply sd.cpp EasyCache (TeaCache) for pure txt2img passes (matches runtime-rs payload.rs)
+    if (st == 0 && !has_init_image && tea_cache != 0) {
+        double thresh = tea_cache_thresh;
+        if (!(thresh >= 0.0 && thresh <= 1.0)) {
+            thresh = 0.10;
+        }
+        double start_pct = (thresh >= 0.18) ? 0.10 : 0.12;
+        double end_pct = 0.95;
+        st = wrap->api.sd_opt_set_string(opt, "cache.mode", "easycache");
+        if (st == 0) st = wrap->api.sd_opt_set_float(opt, "cache.reuse_threshold", thresh);
+        if (st == 0) st = wrap->api.sd_opt_set_float(opt, "cache.start_percent", start_pct);
+        if (st == 0) st = wrap->api.sd_opt_set_float(opt, "cache.end_percent", end_pct);
+    }
 
     // Apply custom FlowMatch sigmas only for pure txt2img (matches runtime-rs payload.rs:406).
     if (st == 0 && !has_init_image && sigmas != NULL && sigmas_len > 1) {
@@ -1391,9 +1461,11 @@ int32_t huiyu_sd_generate_to_shm(
 
 typedef struct {
     char runtime_dir[MAX_PATH];
+    char sd_dll_dir[MAX_PATH];
     char diffusion_path[MAX_PATH];
     char llm_path[MAX_PATH];
     char vae_path[MAX_PATH];
+    char linear_type[64];
     uint64_t shm_bytes;
 
     uint64_t shm_handle;
@@ -1434,8 +1506,10 @@ typedef struct {
     int32_t req_has_init;
     int32_t req_has_mask;
     int32_t req_enable_preview;
-    char req_prompt[2048];
-    char req_neg_prompt[1024];
+    int32_t req_tea_cache;
+    double req_tea_cache_thresh;
+    char req_prompt[8192];
+    char req_neg_prompt[4096];
     char req_sampler[64];
     char req_scheduler[64];
     char req_loras_spec[2048];
@@ -1584,24 +1658,28 @@ static int async_ensure_worker(HuiyuSdAsyncSession *s, char *err_out, size_t err
     }
 
     char esc_dir[MAX_PATH * 2];
+    char esc_sd_dir[MAX_PATH * 2];
     char esc_diff[MAX_PATH * 2];
     char esc_llm[MAX_PATH * 2];
     char esc_vae[MAX_PATH * 2];
+    char esc_lin[128];
     char esc_shm[256];
     char esc_ev[256];
     json_escape_into(s->runtime_dir, esc_dir, sizeof(esc_dir));
+    json_escape_into(s->sd_dll_dir, esc_sd_dir, sizeof(esc_sd_dir));
     json_escape_into(s->diffusion_path, esc_diff, sizeof(esc_diff));
     json_escape_into(s->llm_path, esc_llm, sizeof(esc_llm));
     json_escape_into(s->vae_path, esc_vae, sizeof(esc_vae));
+    json_escape_into(s->linear_type, esc_lin, sizeof(esc_lin));
     json_escape_into(shm_name, esc_shm, sizeof(esc_shm));
     json_escape_into(ev_name, esc_ev, sizeof(esc_ev));
 
-    char launch_json[4096];
+    char launch_json[6144];
     int n = snprintf(
         launch_json,
         sizeof(launch_json),
-        "{\"runtime_dir\":\"%s\",\"backend\":\"cuda0\",\"diffusion_path\":\"%s\",\"llm_path\":\"%s\",\"vae_path\":\"%s\",\"eager_load\":true,\"cond_cache_size\":4,\"shm_name\":\"%s\",\"shm_event_name\":\"%s\",\"shm_bytes\":%llu}",
-        esc_dir, esc_diff, esc_llm, esc_vae, esc_shm, esc_ev, (unsigned long long)s->shm_bytes
+        "{\"runtime_dir\":\"%s\",\"sd_dll_dir\":\"%s\",\"backend\":\"cuda0\",\"diffusion_path\":\"%s\",\"llm_path\":\"%s\",\"vae_path\":\"%s\",\"linear_type\":\"%s\",\"eager_load\":true,\"cond_cache_size\":32,\"shm_name\":\"%s\",\"shm_event_name\":\"%s\",\"shm_bytes\":%llu}",
+        esc_dir, esc_sd_dir, esc_diff, esc_llm, esc_vae, esc_lin, esc_shm, esc_ev, (unsigned long long)s->shm_bytes
     );
     if (n <= 0 || huiyu_sd_pipe_send_frame(pipe, (const uint8_t *)launch_json, (uint32_t)n) != 0) {
         huiyu_sd_pipe_close(pipe);
@@ -1674,13 +1752,15 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
         int32_t has_init = s->req_has_init;
         int32_t has_mask = s->req_has_mask;
         int32_t enable_preview = s->req_enable_preview;
-        char prompt[2048];
-        char neg_prompt[1024];
+        int32_t tea_cache = s->req_tea_cache;
+        double tea_cache_thresh = s->req_tea_cache_thresh;
+        char *prompt = (char *)malloc(8192);
+        char *neg_prompt = (char *)malloc(4096);
         char sampler[64];
         char scheduler[64];
         char loras_spec[2048];
-        snprintf(prompt, sizeof(prompt), "%s", s->req_prompt);
-        snprintf(neg_prompt, sizeof(neg_prompt), "%s", s->req_neg_prompt);
+        if (prompt != NULL) snprintf(prompt, 8192, "%s", s->req_prompt);
+        if (neg_prompt != NULL) snprintf(neg_prompt, 4096, "%s", s->req_neg_prompt);
         snprintf(sampler, sizeof(sampler), "%s", s->req_sampler);
         snprintf(scheduler, sizeof(scheduler), "%s", s->req_scheduler);
         snprintf(loras_spec, sizeof(loras_spec), "%s", s->req_loras_spec);
@@ -1688,7 +1768,20 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
         s->job_state = s->worker_ready ? ASYNC_RUNNING : ASYNC_LOADING;
         LeaveCriticalSection(&s->lock);
 
+        if (prompt == NULL || neg_prompt == NULL) {
+            if (prompt) free(prompt);
+            if (neg_prompt) free(neg_prompt);
+            EnterCriticalSection(&s->lock);
+            snprintf(s->msg_buf, sizeof(s->msg_buf), "oom allocating prompt buffers");
+            s->job_state = ASYNC_FAILED;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+
         if (was_cancelled_early) {
+            free(prompt);
+            free(neg_prompt);
             EnterCriticalSection(&s->lock);
             s->job_state = ASYNC_CANCELLED;
             s->cancel_ack_us = 0;
@@ -1699,6 +1792,8 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
 
         char err_buf[256] = {0};
         if (async_ensure_worker(s, err_buf, sizeof(err_buf)) != 0) {
+            free(prompt);
+            free(neg_prompt);
             EnterCriticalSection(&s->lock);
             snprintf(s->msg_buf, sizeof(s->msg_buf), "%s", err_buf);
             s->job_state = ASYNC_FAILED;
@@ -1731,6 +1826,8 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
         LeaveCriticalSection(&s->lock);
 
         if (cancelled_after_load) {
+            free(prompt);
+            free(neg_prompt);
             EnterCriticalSection(&s->lock);
             s->job_state = ASYNC_CANCELLED;
             s->cancel_ack_us = 0;
@@ -1739,6 +1836,8 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
             continue;
         }
         if (shm_write_err) {
+            free(prompt);
+            free(neg_prompt);
             EnterCriticalSection(&s->lock);
             snprintf(s->msg_buf, sizeof(s->msg_buf), "failed to stage img2img/mask pixels into SHM");
             s->job_state = ASYNC_FAILED;
@@ -1747,26 +1846,46 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
             continue;
         }
 
-        char esc_prompt[4096];
-        char esc_neg[2048];
+        char *esc_prompt = (char *)malloc(16384);
+        char *esc_neg = (char *)malloc(8192);
         char esc_samp[128];
         char esc_sched[128];
         char esc_loras[4096];
-        json_escape_into(prompt, esc_prompt, sizeof(esc_prompt));
-        json_escape_into(neg_prompt, esc_neg, sizeof(esc_neg));
+        char *cmd_json = (char *)malloc(32768);
+        if (esc_prompt == NULL || esc_neg == NULL || cmd_json == NULL) {
+            free(prompt);
+            free(neg_prompt);
+            if (esc_prompt) free(esc_prompt);
+            if (esc_neg) free(esc_neg);
+            if (cmd_json) free(cmd_json);
+            EnterCriticalSection(&s->lock);
+            snprintf(s->msg_buf, sizeof(s->msg_buf), "oom allocating command buffer");
+            s->job_state = ASYNC_FAILED;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+        json_escape_into(prompt, esc_prompt, 16384);
+        json_escape_into(neg_prompt, esc_neg, 8192);
         json_escape_into(sampler, esc_samp, sizeof(esc_samp));
         json_escape_into(scheduler, esc_sched, sizeof(esc_sched));
         json_escape_into(loras_spec, esc_loras, sizeof(esc_loras));
+        free(prompt);
+        free(neg_prompt);
 
-        char cmd_json[12288];
         int cn = snprintf(
             cmd_json,
-            sizeof(cmd_json),
-            "{\"kind\":\"generate\",\"width\":%d,\"height\":%d,\"steps\":%d,\"cfg\":%.4f,\"flow_shift\":%.4f,\"strength\":%.4f,\"seed\":%lld,\"prompt\":\"%s\",\"neg_prompt\":\"%s\",\"sampler\":\"%s\",\"scheduler\":\"%s\",\"has_init_image\":%s,\"has_mask\":%s,\"enable_preview\":%s,\"loras_spec\":\"%s\"}",
+            32768,
+            "{\"kind\":\"generate\",\"width\":%d,\"height\":%d,\"steps\":%d,\"cfg\":%.4f,\"flow_shift\":%.4f,\"strength\":%.4f,\"seed\":%lld,\"prompt\":\"%s\",\"neg_prompt\":\"%s\",\"sampler\":\"%s\",\"scheduler\":\"%s\",\"has_init_image\":%s,\"has_mask\":%s,\"enable_preview\":%s,\"tea_cache\":%s,\"tea_cache_thresh\":%.4f,\"loras_spec\":\"%s\"}",
             width, height, steps, cfg, flow_shift, strength, (long long)seed, esc_prompt, esc_neg, esc_samp, esc_sched,
-            has_init ? "true" : "false", has_mask ? "true" : "false", enable_preview ? "true" : "false", esc_loras
+            has_init ? "true" : "false", has_mask ? "true" : "false", enable_preview ? "true" : "false",
+            tea_cache ? "true" : "false", tea_cache_thresh, esc_loras
         );
-        if (cn <= 0 || huiyu_sd_pipe_send_frame(pipe, (const uint8_t *)cmd_json, (uint32_t)cn) != 0) {
+        free(esc_prompt);
+        free(esc_neg);
+        int send_rc = (cn <= 0 || cn >= 32768) ? -1 : huiyu_sd_pipe_send_frame(pipe, (const uint8_t *)cmd_json, (uint32_t)cn);
+        free(cmd_json);
+        if (send_rc != 0) {
             async_teardown_worker(s);
             EnterCriticalSection(&s->lock);
             snprintf(s->msg_buf, sizeof(s->msg_buf), "failed to send generate command to worker");
@@ -1853,9 +1972,11 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
 
 int32_t huiyu_sd_async_create(
     const char *runtime_dir,
+    const char *sd_dll_dir,
     const char *diffusion_path,
     const char *llm_path,
     const char *vae_path,
+    const char *linear_type,
     uint64_t shm_bytes,
     uint64_t *out_handle
 ) {
@@ -1868,9 +1989,11 @@ int32_t huiyu_sd_async_create(
         return -2;
     }
     snprintf(s->runtime_dir, sizeof(s->runtime_dir), "%s", runtime_dir);
+    snprintf(s->sd_dll_dir, sizeof(s->sd_dll_dir), "%s", sd_dll_dir != NULL ? sd_dll_dir : "");
     snprintf(s->diffusion_path, sizeof(s->diffusion_path), "%s", diffusion_path);
     snprintf(s->llm_path, sizeof(s->llm_path), "%s", llm_path);
     snprintf(s->vae_path, sizeof(s->vae_path), "%s", vae_path);
+    snprintf(s->linear_type, sizeof(s->linear_type), "%s", linear_type != NULL ? linear_type : "");
     s->shm_bytes = shm_bytes;
     InitializeCriticalSection(&s->lock);
     s->wake_event = CreateEventA(NULL, FALSE, FALSE, NULL);
@@ -1909,6 +2032,8 @@ int32_t huiyu_sd_async_submit(
     const char *scheduler,
     const char *loras_spec,
     int32_t enable_preview,
+    int32_t tea_cache,
+    double tea_cache_thresh,
     const uint8_t *init_rgb,
     uint64_t init_rgb_len,
     const uint8_t *mask_gray,
@@ -1999,6 +2124,8 @@ int32_t huiyu_sd_async_submit(
     s->req_has_init = init_rgb_len > 0 ? 1 : 0;
     s->req_has_mask = mask_gray_len > 0 ? 1 : 0;
     s->req_enable_preview = enable_preview != 0 ? 1 : 0;
+    s->req_tea_cache = tea_cache != 0 ? 1 : 0;
+    s->req_tea_cache_thresh = tea_cache_thresh;
     snprintf(s->req_prompt, sizeof(s->req_prompt), "%s", prompt != NULL ? prompt : "");
     snprintf(s->req_neg_prompt, sizeof(s->req_neg_prompt), "%s", neg_prompt != NULL ? neg_prompt : "");
     snprintf(s->req_sampler, sizeof(s->req_sampler), "%s", sampler != NULL ? sampler : "euler");

@@ -1,6 +1,7 @@
 import type { ConfigCatalogMessageKey } from '../configCatalog.ts'
 
 export default {
+  hiresMosr: "MoSR 高速アップスケール",
   hiresUltraSharp: "UltraSharp 高解像度化＆再描画",
   hiresRemacri: "Remacri 純粋アップスケール",
   comboCinematicPureLabel: "映画的な透明感",
