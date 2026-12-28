@@ -628,6 +628,12 @@ typedef struct {
     int64_t (*sd_tensor_dim)(const void *, size_t);
     size_t (*sd_tensor_byte_size)(const void *);
     const void *(*sd_tensor_data)(const void *);
+    void *(*sd_upscaler_opt_create)(void);
+    void *(*sd_upscale_opt_create)(void);
+    int32_t (*sd_upscaler_create)(const void *, void **);
+    void (*sd_upscaler_free)(void *);
+    int32_t (*sd_upscale)(void *, const void *, void **);
+    int32_t (*sd_upscaler_get_scale)(const void *);
 } SdApi;
 
 typedef struct {
@@ -772,6 +778,12 @@ static int load_sd_api(HMODULE lib, SdApi *api, uint8_t *err_buf, int32_t err_ca
     LOAD_SYM(api->sd_tensor_dim, lib, "sd_tensor_dim");
     LOAD_SYM(api->sd_tensor_byte_size, lib, "sd_tensor_byte_size");
     LOAD_SYM(api->sd_tensor_data, lib, "sd_tensor_data");
+    api->sd_upscaler_opt_create = (void *(*)(void))(void *)GetProcAddress(lib, "sd_upscaler_opt_create");
+    api->sd_upscale_opt_create = (void *(*)(void))(void *)GetProcAddress(lib, "sd_upscale_opt_create");
+    api->sd_upscaler_create = (int32_t (*)(const void *, void **))(void *)GetProcAddress(lib, "sd_upscaler_create");
+    api->sd_upscaler_free = (void (*)(void *))(void *)GetProcAddress(lib, "sd_upscaler_free");
+    api->sd_upscale = (int32_t (*)(void *, const void *, void **))(void *)GetProcAddress(lib, "sd_upscale");
+    api->sd_upscaler_get_scale = (int32_t (*)(const void *))(void *)GetProcAddress(lib, "sd_upscaler_get_scale");
     return 0;
 }
 
@@ -2129,7 +2141,223 @@ int32_t huiyu_sd_async_close(uint64_t handle) {
     return 0;
 }
 
+// --- Native GPU/CPU Pixel Upscaler (MoSR 2x/4x & ESRGAN 4x via sd_upscaler_create) ---
+
+typedef struct {
+    SdApi api;
+    void *upscaler;
+    int32_t scale;
+} HuiyuSdUpscaler;
+
+static INIT_ONCE g_upscaler_dll_once = INIT_ONCE_STATIC_INIT;
+static HMODULE g_upscaler_sd_dll = NULL;
+static SdApi g_upscaler_api;
+static int g_upscaler_loaded_backends = 0;
+
+static int ensure_upscaler_dll(const char *runtime_dir, const char *backend, uint8_t *err_buf, int32_t err_cap) {
+    if (g_upscaler_sd_dll == NULL) {
+        char path_ggml[MAX_PATH];
+        char path_cpu[MAX_PATH];
+        char path_accel[MAX_PATH];
+        char path_sd[MAX_PATH];
+
+        snprintf(path_ggml, sizeof(path_ggml), "%s\\ggml.dll", runtime_dir);
+        normalize_slashes(path_ggml);
+        snprintf(path_cpu, sizeof(path_cpu), "%s\\ggml-cpu-haswell.dll", runtime_dir);
+        normalize_slashes(path_cpu);
+        if (!file_exists_a(path_cpu)) {
+            snprintf(path_cpu, sizeof(path_cpu), "%s\\ggml-cpu-x64.dll", runtime_dir);
+            normalize_slashes(path_cpu);
+        }
+        const char *accel_name = (strcmp(backend, "vulkan0") == 0) ? "ggml-vulkan.dll" : "ggml-cuda.dll";
+        snprintf(path_accel, sizeof(path_accel), "%s\\%s", runtime_dir, accel_name);
+        normalize_slashes(path_accel);
+        snprintf(path_sd, sizeof(path_sd), "%s\\stable-diffusion.dll", runtime_dir);
+        normalize_slashes(path_sd);
+
+        HMODULE ggml = load_pinned_dll(path_ggml);
+        if (ggml == NULL) { copy_err("failed to load ggml.dll for upscaler", err_buf, err_cap); return -2; }
+        typedef void *(*ggml_backend_load_fn)(const char *);
+        ggml_backend_load_fn backend_load = (ggml_backend_load_fn)(void *)GetProcAddress(ggml, "ggml_backend_load");
+        if (backend_load != NULL && !g_upscaler_loaded_backends) {
+            if (file_exists_a(path_cpu)) { load_pinned_dll(path_cpu); backend_load(path_cpu); }
+            if (file_exists_a(path_accel)) { load_pinned_dll(path_accel); backend_load(path_accel); }
+            g_upscaler_loaded_backends = 1;
+        }
+        HMODULE sd = load_pinned_dll(path_sd);
+        if (sd == NULL) { copy_err("failed to load stable-diffusion.dll for upscaler", err_buf, err_cap); return -3; }
+        memset(&g_upscaler_api, 0, sizeof(g_upscaler_api));
+        if (load_sd_api(sd, &g_upscaler_api, err_buf, err_cap) != 0) {
+            return -4;
+        }
+        g_upscaler_sd_dll = sd;
+    }
+    if (g_upscaler_api.sd_upscaler_create == NULL || g_upscaler_api.sd_upscale == NULL ||
+        g_upscaler_api.sd_upscaler_opt_create == NULL || g_upscaler_api.sd_upscale_opt_create == NULL ||
+        g_upscaler_api.sd_upscaler_get_scale == NULL || g_upscaler_api.sd_upscaler_free == NULL) {
+        copy_err("stable-diffusion.dll missing sd_upscaler_* C ABI symbols", err_buf, err_cap);
+        return -5;
+    }
+    return 0;
+}
+
+int32_t huiyu_sd_upscaler_open(
+    const char *runtime_dir,
+    const char *backend,
+    const char *model_path,
+    int32_t tile_size,
+    int32_t conv_direct,
+    uint64_t *out_handle,
+    int32_t *out_scale,
+    uint8_t *err_buf,
+    int32_t err_cap
+) {
+    if (runtime_dir == NULL || backend == NULL || model_path == NULL || out_handle == NULL || out_scale == NULL) {
+        copy_err("null argument to huiyu_sd_upscaler_open", err_buf, err_cap);
+        return -1;
+    }
+    *out_handle = 0;
+    *out_scale = 0;
+    int rc = ensure_upscaler_dll(runtime_dir, backend, err_buf, err_cap);
+    if (rc != 0) return rc;
+
+    void *opt = g_upscaler_api.sd_upscaler_opt_create();
+    if (opt == NULL) { copy_err("sd_upscaler_opt_create failed", err_buf, err_cap); return -6; }
+    char norm_model[MAX_PATH];
+    snprintf(norm_model, sizeof(norm_model), "%s", model_path);
+    normalize_slashes(norm_model);
+
+    int32_t st = g_upscaler_api.sd_opt_set_string(opt, "model_path", norm_model);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "backend", backend);
+    if (st == SD_STATUS_OK && tile_size > 0) st = g_upscaler_api.sd_opt_set_int(opt, "tile_size", (int64_t)tile_size);
+    if (st == SD_STATUS_OK && conv_direct != 0) st = g_upscaler_api.sd_opt_set_bool(opt, "conv_direct", true);
+    if (st != SD_STATUS_OK) {
+        const char *m = g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "sd_upscaler opt setup failed", err_buf, err_cap);
+        g_upscaler_api.sd_opt_free(opt);
+        return -7;
+    }
+    void *up = NULL;
+    st = g_upscaler_api.sd_upscaler_create(opt, &up);
+    g_upscaler_api.sd_opt_free(opt);
+    if (st != SD_STATUS_OK || up == NULL) {
+        const char *m = g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "sd_upscaler_create failed", err_buf, err_cap);
+        return -8;
+    }
+    int32_t scale = g_upscaler_api.sd_upscaler_get_scale(up);
+    if (scale != 2 && scale != 4) {
+        g_upscaler_api.sd_upscaler_free(up);
+        copy_err("unsupported upscaler scale (expected 2x or 4x)", err_buf, err_cap);
+        return -9;
+    }
+    HuiyuSdUpscaler *wrap = (HuiyuSdUpscaler *)calloc(1, sizeof(HuiyuSdUpscaler));
+    if (wrap == NULL) {
+        g_upscaler_api.sd_upscaler_free(up);
+        copy_err("oom allocating upscaler wrapper", err_buf, err_cap);
+        return -10;
+    }
+    wrap->api = g_upscaler_api;
+    wrap->upscaler = up;
+    wrap->scale = scale;
+    *out_handle = (uint64_t)(uintptr_t)wrap;
+    *out_scale = scale;
+    return 0;
+}
+
+int32_t huiyu_sd_upscaler_run(
+    uint64_t handle,
+    const uint8_t *rgb_in,
+    uint32_t width,
+    uint32_t height,
+    uint8_t *out_rgb,
+    uint64_t out_cap,
+    uint32_t *out_w,
+    uint32_t *out_h,
+    uint64_t *out_ms,
+    uint8_t *err_buf,
+    int32_t err_cap
+) {
+    if (handle == 0 || rgb_in == NULL || out_rgb == NULL || out_w == NULL || out_h == NULL || width == 0 || height == 0) {
+        copy_err("invalid argument to huiyu_sd_upscaler_run", err_buf, err_cap);
+        return -1;
+    }
+    HuiyuSdUpscaler *wrap = (HuiyuSdUpscaler *)(uintptr_t)handle;
+    LARGE_INTEGER freq, t0, t1;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&t0);
+
+    int64_t shape[3] = { 3, (int64_t)width, (int64_t)height };
+    size_t in_bytes = (size_t)width * (size_t)height * 3u;
+    void *tensor = wrap->api.sd_tensor_create(1, 3, shape, rgb_in, in_bytes);
+    if (tensor == NULL) { copy_err("sd_tensor_create failed", err_buf, err_cap); return -2; }
+
+    void *opt = wrap->api.sd_upscale_opt_create();
+    if (opt == NULL) { wrap->api.sd_tensor_free(tensor); copy_err("sd_upscale_opt_create failed", err_buf, err_cap); return -3; }
+
+    int32_t st = wrap->api.sd_opt_set_tensor(opt, "image", tensor);
+    wrap->api.sd_tensor_free(tensor);
+    if (st != SD_STATUS_OK) {
+        wrap->api.sd_opt_free(opt);
+        copy_err("sd_opt_set_tensor(image) failed", err_buf, err_cap);
+        return -4;
+    }
+    void *result = NULL;
+    st = wrap->api.sd_upscale(wrap->upscaler, opt, &result);
+    wrap->api.sd_opt_free(opt);
+    if (st != SD_STATUS_OK || result == NULL) {
+        const char *m = wrap->api.sd_get_last_error();
+        copy_err(m ? m : "sd_upscale failed", err_buf, err_cap);
+        if (result != NULL) wrap->api.sd_result_free(result);
+        return -5;
+    }
+    if (wrap->api.sd_result_get_image_count(result) < 1) {
+        wrap->api.sd_result_free(result);
+        copy_err("sd_upscale returned 0 images", err_buf, err_cap);
+        return -6;
+    }
+    const void *img = wrap->api.sd_result_get_image(result, 0);
+    if (img == NULL || wrap->api.sd_tensor_rank(img) != 3) {
+        wrap->api.sd_result_free(result);
+        copy_err("sd_upscale returned invalid tensor rank", err_buf, err_cap);
+        return -7;
+    }
+    uint32_t rw = (uint32_t)wrap->api.sd_tensor_dim(img, 1);
+    uint32_t rh = (uint32_t)wrap->api.sd_tensor_dim(img, 2);
+    size_t rbytes = wrap->api.sd_tensor_byte_size(img);
+    const void *rdata = wrap->api.sd_tensor_data(img);
+    if (rdata == NULL || rbytes != (size_t)rw * (size_t)rh * 3u || (uint64_t)rbytes > out_cap) {
+        wrap->api.sd_result_free(result);
+        copy_err("sd_upscale output buffer mismatch", err_buf, err_cap);
+        return -8;
+    }
+    memcpy(out_rgb, rdata, rbytes);
+    wrap->api.sd_result_free(result);
+
+    QueryPerformanceCounter(&t1);
+    *out_w = rw;
+    *out_h = rh;
+    if (out_ms != NULL && freq.QuadPart > 0) {
+        *out_ms = (uint64_t)(((t1.QuadPart - t0.QuadPart) * 1000LL) / freq.QuadPart);
+    }
+    return 0;
+}
+
+int32_t huiyu_sd_upscaler_close(uint64_t handle) {
+    if (handle == 0) return 0;
+    HuiyuSdUpscaler *wrap = (HuiyuSdUpscaler *)(uintptr_t)handle;
+    if (wrap->upscaler != NULL && wrap->api.sd_upscaler_free != NULL) {
+        wrap->api.sd_upscaler_free(wrap->upscaler);
+    }
+    free(wrap);
+    return 0;
+}
+
 #else
+
+int32_t huiyu_sd_upscaler_open(const char *a, const char *b, const char *c, int32_t d, int32_t e, uint64_t *f, int32_t *g, uint8_t *h, int32_t i) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)h;(void)i; if(f)*f=0; if(g)*g=0; return -1; }
+int32_t huiyu_sd_upscaler_run(uint64_t a, const uint8_t *b, uint32_t c, uint32_t d, uint8_t *e, uint64_t f, uint32_t *g, uint32_t *h, uint64_t *i, uint8_t *j, int32_t k) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)j;(void)k; if(g)*g=0; if(h)*h=0; if(i)*i=0; return -1; }
+int32_t huiyu_sd_upscaler_close(uint64_t a) { (void)a; return 0; }
 
 int32_t huiyu_sd_shm_create(const char *a, const char *b, uint64_t c, uint64_t *d) { (void)a;(void)b;(void)c; if(d)*d=0; return -1; }
 int32_t huiyu_sd_shm_open(const char *a, const char *b, uint64_t c, uint64_t *d) { (void)a;(void)b;(void)c; if(d)*d=0; return -1; }

@@ -112,3 +112,32 @@ test "linear ShmSlot transfers pixels and propagates atomic cancel across open h
         assert !peer.is_cancelled()
     }
 }
+
+test "SdUpscaler loads real upscaler weights on CUDA and upscales RGB8 cleanly" {
+    provide { std.sys.SystemFs, SdCppNative, SdRuntime.Native } {
+        let model_path = "E:\\code\\2\\lora\\AI\\inference\\models\\upscale_models\\4x_foolhardy_Remacri.safetensors"
+        let runtime_dir = "E:\\code\\2\\lora\\AI\\inference\\models\\_runners\\sd-cpp"
+        let has_model = try { std.sys.Fs.exists(model_path)? } catch { std.sys.IoError { .. } => false }
+        let has_rt = try { std.sys.Fs.exists(runtime_dir)? } catch { std.sys.IoError { .. } => false }
+        if !has_model || !has_rt {
+            return
+        }
+        let up = SdRuntime.open_upscaler(UpscaleConfig {
+            runtime_dir,
+            backend: "cuda0",
+            model_path,
+            tile_size: 128i32,
+            conv_direct: true,
+        })?
+        defer SdRuntime.close_upscaler(move up)
+        assert up.scale == 2i32 || up.scale == 4i32
+
+        let w = 64u32
+        let h = 64u32
+        let rgb = Vec.filled<u8>(w.to_u64() * h.to_u64() * 3u64, 128u8)
+        let out = SdRuntime.run_upscaler(up, rgb.view_of(), w, h)?
+        assert out.width == w * up.scale.to_u32()
+        assert out.height == h * up.scale.to_u32()
+        assert out.rgb.len() == out.width.to_u64() * out.height.to_u64() * 3u64
+    }
+}

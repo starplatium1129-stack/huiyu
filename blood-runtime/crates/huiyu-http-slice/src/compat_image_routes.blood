@@ -1,0 +1,820 @@
+namespace huiyu_http_slice
+
+// Production-compatible image, MoSR/ESRGAN upscaler, MangaLine, PixAI interrogate,
+// and unified `/api/tasks/v1` routes bridging existing Vue 3 frontend APIs directly to
+// Blood + C++ + CUDA (`huiyu_sd_cpp_ffi`) & DirectML/WebGPU (`huiyu_ort_ffi`).
+// Zero `ffi` declared here: all native calls flow through `SdRuntime`, `OrtService`, and `GpuRuntime`.
+
+const ROUTE_SD_UPSCALE: u32 = 10701u32
+const ROUTE_SD_UPSCALE_IMG: u32 = 10702u32
+const ROUTE_ANIMA_STATUS: u32 = 10703u32
+const ROUTE_CREATIVE_STATUS: u32 = 10704u32
+const ROUTE_ANIMA_UPLOAD_RAW: u32 = 10705u32
+const ROUTE_ANIMA_JOB_GET: u32 = 10706u32
+const ROUTE_ANIMA_JOB_DEL: u32 = 10707u32
+const ROUTE_ANIMA_JOB_RESULT: u32 = 10708u32
+const ROUTE_MANGA_STATUS: u32 = 10709u32
+const ROUTE_MANGA_UPLOAD_RAW: u32 = 10710u32
+const ROUTE_INTERROGATE_STATUS: u32 = 10711u32
+const ROUTE_INTERROGATE_RAW: u32 = 10712u32
+const ROUTE_INTERROGATE_WARMUP: u32 = 10713u32
+const ROUTE_TASKS_LIST: u32 = 10720u32
+const ROUTE_TASKS_CREATE: u32 = 10721u32
+const ROUTE_TASKS_EVENTS: u32 = 10722u32
+const ROUTE_TASKS_LEGACY_HIST: u32 = 10723u32
+const ROUTE_TASKS_BY_KEY_GET: u32 = 10724u32
+const ROUTE_TASKS_BY_KEY_DEL: u32 = 10725u32
+const ROUTE_TASKS_GET: u32 = 10726u32
+const ROUTE_TASKS_DELIVERY: u32 = 10727u32
+const ROUTE_TASKS_RESULT: u32 = 10728u32
+
+const DEFAULT_MODELS_DIR: str = "E:\\code\\2\\lora\\AI\\inference\\models"
+const DEFAULT_SD_RUNNER_DIR: str = "E:\\code\\2\\lora\\AI\\inference\\models\\_runners\\sd-cpp"
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdUpscaleRequest {
+    pub init_job_id: Option<str> = .None
+    pub init_image_path: Option<str> = .None
+    pub upscaler: str = "2x-AnimeSharpV2_MoSR_Sharp"
+    pub tile_size: i32 = 128i32
+    pub backend: str = "cuda0"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdUpscaleResponse {
+    pub ok: bool
+    pub upscale_id: str
+    pub upscaler: str
+    pub model_file: str
+    pub scale: i32
+    pub input_width: u32
+    pub input_height: u32
+    pub width: u32
+    pub height: u32
+    pub upscale_ms: u64
+    pub png_encode_ms: u64
+    pub png_bytes: u64
+    pub image_url: str
+}
+
+priv struct CompatTask {
+    pub task_id: str
+    pub request_key: str
+    pub kind: str
+    pub provider: str
+    pub sd_job_id: Option<str>
+    pub status: str
+    pub delivery_state: str
+    pub revision: u64
+    pub created_at: i64
+    pub updated_at: i64
+    pub input_json: str
+    pub metadata_json: str
+    pub error_code: Option<str>
+    pub result_png: Option<Vec<u8>>
+}
+
+priv struct StudioTaskStore {
+    pub next_seq: u64
+    pub revision: u64
+    pub tasks: Vec<CompatTask>
+    pub uploads: Map<str, Vec<u8>>
+    pub upscales: Map<str, Vec<u8>>
+}
+
+priv fn new_studio_task_shared() -> std.sync.Shared<std.sync.Mutex<StudioTaskStore>> {
+    std.sync.Shared.new_mutex(StudioTaskStore {
+        next_seq: 0u64,
+        revision: 0u64,
+        tasks: [],
+        uploads: Map.new<str, Vec<u8>>(),
+        upscales: Map.new<str, Vec<u8>>(),
+    })
+}
+
+priv fn release_studio_task_shared(move shared: std.sync.Shared<std.sync.Mutex<StudioTaskStore>>) {
+    std.sync.Shared.release_mutex(move shared)
+}
+
+priv fn st_models_root() -> str needs { WorkspaceEnv } {
+    let cfg = WorkspaceEnv.config()
+    if !cfg.models_dir.is_empty() { cfg.models_dir } else { DEFAULT_MODELS_DIR }
+}
+
+priv fn st_path_exists(p: str) -> bool needs { std.sys.Fs } {
+    if p.is_empty() { return false }
+    try { std.sys.Fs.exists(p)? } catch { std.sys.IoError { .. } => false }
+}
+
+/// Resolves an upscaler preset name (`2x-AnimeSharpV2_MoSR_Sharp`, `4xNomos2_hq_mosr`,
+/// `4x-UltraSharp`, `Remacri`) to a concrete weight file under `<models_dir>/upscale_models/`.
+/// Falls back cleanly to available installed upscaler weights when requested MoSR weights
+/// have not been downloaded yet, while reporting the exact filename used.
+pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, str)> needs { std.sys.Fs } {
+    let up_dir = std.path.join(models_root, "upscale_models")
+    let candidates: Vec<str> = []
+    if requested == "2x-AnimeSharpV2_MoSR_Sharp" || requested == "mosr-anime" {
+        candidates.push("2x-AnimeSharpV2_MoSR_Sharp.safetensors")
+        candidates.push("2x-AnimeSharpV2_MoSR_Sharp.pth")
+        candidates.push("2x-AnimeSharpV2_MoSR_Sharp.onnx")
+    } else if requested == "4xNomos2_hq_mosr" || requested == "mosr-photo" {
+        candidates.push("4xNomos2_hq_mosr.safetensors")
+        candidates.push("4xNomos2_hq_mosr.pth")
+    } else if requested == "Remacri" || requested == "remacri-4x" {
+        candidates.push("4x_foolhardy_Remacri.safetensors")
+        candidates.push("4x_foolhardy_Remacri.pth")
+    } else if requested == "4x-UltraSharp" || requested == "ultrasharp-4x" {
+        candidates.push("4x-UltraSharp.safetensors")
+        candidates.push("4x-UltraSharp.pth")
+    } else if !requested.is_empty() && !requested.contains("..") && !requested.contains("/") && !requested.contains("\\") {
+        candidates.push(requested.clone())
+    }
+    // Check explicit preference first
+    for i in 0u64..candidates.len() {
+        let p = std.path.join(up_dir, candidates[i])
+        if st_path_exists(p) {
+            return .Some((candidates[i].clone(), p))
+        }
+    }
+    // Fallback to any known installed weight for seamless first-run upscaling
+    let fallbacks: Vec<str> = [
+        "2x-AnimeSharpV2_MoSR_Sharp.safetensors",
+        "2x-AnimeSharpV2_MoSR_Sharp.pth",
+        "4xNomos2_hq_mosr.safetensors",
+        "4xNomos2_hq_mosr.pth",
+        "4x_foolhardy_Remacri.safetensors",
+        "4x-UltraSharp.pth",
+    ]
+    for i in 0u64..fallbacks.len() {
+        let p = std.path.join(up_dir, fallbacks[i])
+        if st_path_exists(p) {
+            return .Some((fallbacks[i].clone(), p))
+        }
+    }
+    .None
+}
+
+priv fn build_anima_status_json(models_root: str) -> str needs { std.sys.Fs } {
+    let entries_opt: Option<Vec<std.sys.DirEntry>> = try {
+        .Some(std.sys.Fs.list(models_root)?)
+    } catch {
+        std.sys.IoError { .. } => .None
+    }
+    let model_objs = std.bytes.Bytes.with_capacity(512u64)
+    model_objs.push_byte('[')
+    let count: u64 = 0u64
+    if entries_opt is .Some(entries) {
+        for i in 0u64..entries.len() {
+            let name = entries[i].name
+            if name.ends_with("-sdcpp") {
+                if count > 0u64 { model_objs.push_byte(',') }
+                let is_8step = name.contains("8step")
+                let steps: u64 = if is_8step { 8u64 } else { 20u64 }
+                let cfg_str = if is_8step { "1.0" } else { "4.0" }
+                model_objs.push_str("{\"id\":")
+                model_objs.push_str(std.json.encode(name))
+                model_objs.push_str(",\"label\":")
+                model_objs.push_str(std.json.encode(name))
+                model_objs.push_str(",\"available\":true,\"provider\":\"native\",\"defaults\":{\"width\":832,\"height\":1216,\"steps\":")
+                model_objs.push_u64(steps)
+                model_objs.push_str(",\"cfg\":")
+                model_objs.push_str(cfg_str)
+                model_objs.push_str(",\"sampler\":\"euler\",\"scheduler\":\"normal\"},\"capabilities\":{\"noLora\":true,\"inpaint\":true,\"img2img\":true,\"hires\":true}}")
+                count += 1u64
+            }
+        }
+    }
+    model_objs.push_byte(']')
+    let models_json = try { model_objs.to_str()? } catch { std.Malformed { .. } => "[]" }
+    let super_res = match resolve_upscaler_model(models_root, "2x-AnimeSharpV2_MoSR_Sharp") {
+        .Some((fname, _)) => std.json.encode(fname)
+        .None => "null"
+    }
+    let online = count > 0u64
+    "{\"ok\":true,\"online\":${online},\"provider\":\"native\",\"managedStartAvailable\":false,\"capabilities\":{\"automaticMask\":false},\"hires\":{\"superResModel\":${super_res},\"upscalers\":[\"2x-AnimeSharpV2_MoSR_Sharp\",\"4xNomos2_hq_mosr\",\"4x-UltraSharp\",\"Remacri\"]},\"models\":${models_json},\"loras\":[],\"styleLoras\":[]}"
+}
+
+priv fn build_manga_status_json() -> str needs { std.sys.Fs } {
+    let lineart_ok = st_path_exists(DEFAULT_MANGA_LINE_MODEL) && st_path_exists(DEFAULT_ORT_RUNTIME_DIR)
+    let lineart_reason = if lineart_ok { "null" } else { "\"line-fp32.onnx not installed\"" }
+    "{\"ok\":true,\"provider\":\"native\",\"processor\":{\"revision\":\"d0eb8dcc6c45274e3eee118ff0dabe05b56039b9\",\"schemaVersion\":5},\"available\":true,\"unavailableReason\":null,\"pending\":0,\"capabilities\":{\"memoryPolicy\":\"resident\",\"lineart\":{\"available\":${lineart_ok},\"unavailableReason\":${lineart_reason}},\"rewrite\":[{\"id\":\"qwen-image-2.1-manga-int8\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted in v0.1\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"setupModelId\":\"qwen-image-2.1-manga-int8\",\"defaults\":{\"steps\":8}},{\"id\":\"qwen-image-2.1-turbo\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted in v0.1\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"defaults\":{\"steps\":8}},{\"id\":\"qwen-image-2.1\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted in v0.1\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"defaults\":{\"steps\":20}}]}}"
+}
+
+priv fn build_interrogate_status_json(query: str) -> str needs { std.sys.Fs } {
+    let model_ok = st_path_exists(DEFAULT_PIXAI_MODEL) && st_path_exists(DEFAULT_PIXAI_TAGS)
+    let dep_ok = st_path_exists(DEFAULT_ORT_RUNTIME_DIR)
+    let avail = model_ok && dep_ok
+    let reason = if avail { "null" } else if !model_ok { "\"PixAI model missing\"" } else { "\"ONNX Runtime missing\"" }
+    let policy_part = if query.contains("assistPolicy=room") { ",\"assistPolicy\":\"room\"" } else { "" }
+    "{\"ok\":true,\"local\":true,\"defaultEngine\":\"pixai\"${policy_part},\"pixai\":{\"engine\":\"pixai\",\"model\":\"pixai-tagger-v1.0\",\"available\":${avail},\"modelPresent\":${model_ok},\"dependencyPresent\":${dep_ok},\"reason\":${reason}},\"assist\":{\"available\":false,\"provider\":null,\"model\":null,\"label\":null}}"
+}
+
+priv fn format_pixai_interrogate_json(res: huiyu_ort_ffi.PixaiRankResult, threshold: f64) -> str {
+    let out = std.bytes.Bytes.with_capacity(1024u64)
+    out.push_str("{\"ok\":true,\"engine\":\"pixai\",\"model\":\"pixai-tagger-v1.0\",\"threshold\":")
+    out.push_str("${threshold}")
+    out.push_str(",\"tags\":")
+    out.push_str(std.json.encode(res.tags))
+    out.push_str(",\"scores\":{")
+    for i in 0u64..res.scored_tags.len() {
+        if i > 0u64 { out.push_byte(',') }
+        out.push_str(std.json.encode(res.scored_tags[i].tag))
+        out.push_byte(':')
+        out.push_str("${res.scored_tags[i].score}")
+    }
+    out.push_str("},\"characterTags\":")
+    out.push_str(std.json.encode(res.character_tags))
+    out.push_str(",\"copyrightTags\":")
+    out.push_str(std.json.encode(res.copyright_tags))
+    out.push_str(",\"styleTags\":")
+    out.push_str(std.json.encode(res.style_tags))
+    let caption = std.text.join(res.tags, ", ")
+    out.push_str(",\"caption\":")
+    out.push_str(std.json.encode(caption))
+    out.push_str(",\"captionDerived\":\"pixai-tags\",\"rating\":{\"general\":")
+    out.push_str("${res.rating.general}")
+    out.push_str(",\"sensitive\":")
+    out.push_str("${res.rating.sensitive}")
+    out.push_str(",\"questionable\":")
+    out.push_str("${res.rating.questionable}")
+    out.push_str(",\"explicit\":")
+    out.push_str("${res.rating.explicit}")
+    out.push_str("}}")
+    try { out.to_str()? } catch { std.Malformed { .. } => "{\"ok\":false,\"error\":\"encode failed\"}" }
+}
+
+priv fn format_task_record_json(t: CompatTask, cfg: WorkspaceConfig, summary: bool) -> str {
+    let settled = t.status == "succeeded" || t.status == "failed" || t.status == "cancelled"
+    let has_res = t.result_png is .Some(_)
+    let res_state = if has_res { "available" } else { "none" }
+    let res_refs = match t.result_png {
+        .Some(png) => "[{\"alias\":\"task-${t.task_id}-0\",\"sha256\":\"\",\"bytes\":${png.len()},\"mime\":\"image/png\",\"index\":0}]"
+        .None => "[]"
+    }
+    let err_json = match t.error_code {
+        .Some(c) => std.json.encode(c)
+        .None => "null"
+    }
+    let up_id = match t.sd_job_id {
+        .Some(s) => std.json.encode(s)
+        .None => "null"
+    }
+    let deadline = t.created_at + 600_000i64
+    if summary {
+        "{\"taskId\":${std.json.encode(t.task_id)},\"workspaceId\":${std.json.encode(cfg.workspace_id)},\"principalId\":\"atelier\",\"requestKey\":${std.json.encode(t.request_key)},\"kind\":${std.json.encode(t.kind)},\"provider\":${std.json.encode(t.provider)},\"upstreamId\":${up_id},\"status\":${std.json.encode(t.status)},\"recoveryState\":\"normal\",\"revision\":${t.revision},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"createdAt\":${t.created_at},\"updatedAt\":${t.updated_at},\"submissionIntentAt\":${t.created_at},\"submissionObservedAt\":${t.created_at},\"cancelRequestedAt\":null,\"upstreamSettled\":${settled},\"executionDeadline\":${deadline},\"resultState\":${std.json.encode(res_state)},\"resultRefs\":${res_refs},\"deliveryState\":${std.json.encode(t.delivery_state)},\"errorCode\":${err_json},\"parentBatchId\":null,\"stepIndex\":null,\"sourceBatchId\":null,\"canConcat\":false,\"retryOfTaskId\":null,\"retryTaskId\":null}"
+    } else {
+        "{\"taskId\":${std.json.encode(t.task_id)},\"workspaceId\":${std.json.encode(cfg.workspace_id)},\"principalId\":\"atelier\",\"requestKey\":${std.json.encode(t.request_key)},\"requestFingerprint\":\"blood-v01\",\"kind\":${std.json.encode(t.kind)},\"provider\":${std.json.encode(t.provider)},\"providerFingerprint\":\"blood-cuda\",\"upstreamId\":${up_id},\"status\":${std.json.encode(t.status)},\"recoveryState\":\"normal\",\"revision\":${t.revision},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"createdAt\":${t.created_at},\"updatedAt\":${t.updated_at},\"submissionIntentAt\":${t.created_at},\"submissionObservedAt\":${t.created_at},\"cancelRequestedAt\":null,\"upstreamSettled\":${settled},\"executionDeadline\":${deadline},\"input\":${t.input_json},\"inputMediaRefs\":[],\"resultState\":${std.json.encode(res_state)},\"resultRefs\":${res_refs},\"deliveryState\":${std.json.encode(t.delivery_state)},\"errorCode\":${err_json},\"metadata\":${t.metadata_json},\"checkpoint\":null,\"parentBatchId\":null,\"stepIndex\":null}"
+    }
+}
+
+priv fn sync_task_from_sd(mut t: CompatTask, mut rev: u64, now_ms: i64) needs { SdRenderService } {
+    if t.status == "succeeded" || t.status == "failed" || t.status == "cancelled" { return }
+    let .Some(sd_id) = t.sd_job_id else { return }
+    let .Some(wire) = SdRenderService.get_status(sd_id) else { return }
+    let next_status = if wire.state == "completed" {
+        "succeeded"
+    } else if wire.state == "cancelled" {
+        "cancelled"
+    } else if wire.state == "failed" {
+        "failed"
+    } else {
+        "running"
+    }
+    if next_status != t.status {
+        rev += 1u64
+        t.status = next_status
+        t.revision = rev
+        t.updated_at = now_ms
+    }
+    if t.status == "succeeded" && t.result_png is .None {
+        if SdRenderService.get_image(sd_id) is .Some(png) {
+            t.result_png = .Some(png)
+        }
+    }
+    if t.status == "failed" && !wire.error.is_empty() {
+        t.error_code = .Some("GENERATION_FAILED")
+        t.metadata_json = "{\"error\":${std.json.encode(wire.error)}}"
+    }
+}
+
+priv fn extract_json_i64_or(raw: str, key: str, fallback: i64) -> i64 {
+    let .Some(v) = extract_raw_json_field(raw, key) else { return fallback }
+    try { std.num.parse_i64(v.trim())? } catch { std.Malformed { .. } => fallback, std.Overflow { .. } => fallback }
+}
+
+priv fn extract_json_f64_or(raw: str, key: str, fallback: f64) -> f64 {
+    let .Some(v) = extract_raw_json_field(raw, key) else { return fallback }
+    try { std.num.parse_f64(v.trim())? } catch { std.Malformed { .. } => fallback }
+}
+
+pub service StudioTaskService {
+    fn handle_request(route_id: u32, param0: str, param1: str, query: str, session_hdr: Option<str>, body: Vec<u8>) -> http.Response
+}
+
+priv fn run_sd_upscale_impl(
+    mut st: StudioTaskStore,
+    body_str: str,
+) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService } {
+    let req = try {
+        std.json.decode<SdUpscaleRequest>(body_str)?
+    } catch {
+        std.json.Bad { .. } => return http.Response.error_json(400u16, "BAD_JSON", "invalid upscale request json")
+    }
+    let models_root = st_models_root()
+    let .Some((model_file, model_path)) = resolve_upscaler_model(models_root, req.upscaler) else {
+        return http.Response.error_json(404u16, "UPSCALER_MODEL_MISSING", "no upscaler weights found under upscale_models")
+    }
+    let png_bytes: Vec<u8> = if req.init_job_id is .Some(jid) {
+        match SdRenderService.get_image(jid) {
+            .Some(b) => b
+            .None => return http.Response.error_json(404u16, "JOB_IMAGE_NOT_FOUND", "initJobId not found in sd image cache")
+        }
+    } else if req.init_image_path is .Some(p) {
+        try {
+            std.sys.Fs.read(p)?
+        } catch {
+            std.sys.IoError { .. } => return http.Response.error_json(404u16, "IMAGE_READ_FAILED", "cannot read initImagePath")
+        }
+    } else {
+        return http.Response.error_json(400u16, "MISSING_INPUT", "provide initJobId or initImagePath")
+    }
+
+    let decoded = try {
+        huiyu_sd_cpp_ffi.decode_rgb8_png(png_bytes.view_of())?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(400u16, "BAD_PNG", message)
+    }
+
+    // Reserve VRAM lease via huiyu_control planner + run native GPU upscaler (`linear struct` guarantees zero leak)
+    let planned = try {
+        huiyu_gpu_ffi.plan_and_acquire_lease(
+            0i32,
+            .Comfy,
+            1073741824u64,
+            huiyu_control.VramResidentState {},
+            huiyu_control.VramDemand {
+                required_free_bytes: 1073741824u64,
+                allow_voice_coexist: true,
+                native_only: true,
+                is_foreground: true,
+            },
+        )?
+    } catch {
+        huiyu_gpu_ffi.GpuError { message, .. } => return http.Response.error_json(503u16, "VRAM_LEASE_FAILED", message)
+    }
+    let (lease, _snap, _plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+    defer huiyu_gpu_ffi.VramLease.release(move lease)
+
+    let up = try {
+        huiyu_sd_cpp_ffi.SdRuntime.open_upscaler(huiyu_sd_cpp_ffi.UpscaleConfig {
+            runtime_dir: DEFAULT_SD_RUNNER_DIR,
+            backend: req.backend.clone(),
+            model_path,
+            tile_size: if req.tile_size >= 64i32 { req.tile_size } else { 128i32 },
+            conv_direct: true,
+        })?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(503u16, "UPSCALER_OPEN_FAILED", message)
+    }
+    defer huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move up)
+
+    let out = try {
+        huiyu_sd_cpp_ffi.SdRuntime.run_upscaler(up, decoded.rgb.view_of(), decoded.width, decoded.height)?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(500u16, "UPSCALER_RUN_FAILED", message)
+    }
+
+    let t_png0 = std.sys.Clock.now()
+    let out_png = try {
+        huiyu_sd_cpp_ffi.encode_rgb8_png(out.width, out.height, out.rgb.view_of())?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(500u16, "PNG_ENCODE_FAILED", message)
+    }
+    let png_ms = (std.sys.Clock.now() - t_png0) / 1_000_000u64
+    let png_len = out_png.len()
+
+    st.next_seq += 1u64
+    let up_id = "up-${st.next_seq}"
+    st.upscales.insert(up_id.clone(), out_png)
+
+    let resp = SdUpscaleResponse {
+        ok: true,
+        upscale_id: up_id.clone(),
+        upscaler: req.upscaler.clone(),
+        model_file,
+        scale: out.scale,
+        input_width: decoded.width,
+        input_height: decoded.height,
+        width: out.width,
+        height: out.height,
+        upscale_ms: out.elapsed_ms,
+        png_encode_ms: png_ms,
+        png_bytes: png_len,
+        image_url: "/api/sd/upscales/${up_id}.png",
+    }
+    http.Response.json(200u16, resp)
+}
+
+priv fn studio_task_dispatch(
+    mut st: StudioTaskStore,
+    route_id: u32,
+    param0: str,
+    param1: str,
+    query: str,
+    session_hdr: Option<str>,
+    body: Vec<u8>,
+) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService } {
+    let cfg = WorkspaceEnv.config()
+    let models_root = st_models_root()
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+
+    if route_id == ROUTE_ANIMA_STATUS || route_id == ROUTE_CREATIVE_STATUS {
+        return ws_json_response(200u16, build_anima_status_json(models_root))
+    }
+    if route_id == ROUTE_MANGA_STATUS {
+        return ws_json_response(200u16, build_manga_status_json())
+    }
+    if route_id == ROUTE_INTERROGATE_STATUS {
+        return ws_json_response(200u16, build_interrogate_status_json(query))
+    }
+    if route_id == ROUTE_INTERROGATE_WARMUP {
+        return ws_json_response(200u16, "{\"ok\":true,\"ready\":true}")
+    }
+    if route_id == ROUTE_ANIMA_UPLOAD_RAW || route_id == ROUTE_MANGA_UPLOAD_RAW {
+        st.next_seq += 1u64
+        let name = "upload-${st.next_seq}.png"
+        st.uploads.insert(name.clone(), body.clone())
+        if !cfg.workspace_dir.is_empty() {
+            let up_dir = std.path.join(cfg.workspace_dir, "uploads")
+            let _ = ws_try_mkdir(up_dir)
+            let _ = ws_try_write_bytes(std.path.join(up_dir, name), body)
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"name\":${std.json.encode(name)}}")
+    }
+    if route_id == ROUTE_SD_UPSCALE {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        return run_sd_upscale_impl(mut st, body_str)
+    }
+    if route_id == ROUTE_SD_UPSCALE_IMG {
+        let clean_id = if param0.ends_with(".png") { param0[0u64..(param0.len() - 4u64)].clone() } else { param0.clone() }
+        match st.upscales.lookup(clean_id) {
+            .Some(png) => return http.Response {
+                status: 200u16,
+                content_type: "image/png",
+                headers: "Cache-Control: private, max-age=3600\r\n",
+                body: http.Body.Bytes(move png),
+            }
+            .None => return http.Response.error_json(404u16, "UPSCALE_NOT_FOUND", "upscaled image not found")
+        }
+    }
+    if route_id == ROUTE_INTERROGATE_RAW {
+        if body.len() == 0u64 {
+            return http.Response.error_json(400u16, "EMPTY_IMAGE", "empty image body")
+        }
+        let thresh_s = ws_query_param(query, "threshold") ?? "0.35"
+        let threshold = try { std.num.parse_f64(thresh_s)? } catch { std.Malformed { .. } => 0.35 }
+        let base_dir = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "." }
+        let tmp_dir = std.path.join(base_dir, "tmp")
+        let _ = ws_try_mkdir(tmp_dir)
+        st.next_seq += 1u64
+        let tmp_img = std.path.join(tmp_dir, "interrogate-${st.next_seq}.png")
+        let _ = try { std.sys.Fs.write(tmp_img, body)? } catch { std.sys.IoError { .. } => return http.Response.error_json(500u16, "TMP_WRITE_FAILED", "failed to stage interrogate image") }
+        let tag_res = try {
+            OrtService.run_pixai_tag(OrtPixaiTagRequest {
+                image_path: tmp_img,
+                threshold,
+            })?
+        } catch {
+            huiyu_ort_ffi.OrtError { status, message, .. } => return http.Response.error_json(status, "INTERROGATE_FAILED", message)
+        }
+        return ws_json_response(200u16, format_pixai_interrogate_json(tag_res.result, threshold))
+    }
+
+    // Direct `/api/anima/jobs/{id}` compatibility routes
+    if route_id == ROUTE_ANIMA_JOB_GET {
+        match SdRenderService.get_status(param0) {
+            .Some(wire) => {
+                let st_str = if wire.state == "completed" { "succeeded" } else if wire.state == "cancelled" { "cancelled" } else if wire.state == "failed" { "failed" } else { "running" }
+                let settled = st_str == "succeeded" || st_str == "cancelled" || st_str == "failed"
+                let res_avail = st_str == "succeeded"
+                let res_url = if res_avail { std.json.encode("/api/anima/jobs/${param0}/result") } else { "null" }
+                let json = "{\"ok\":true,\"job\":{\"id\":${std.json.encode(param0)},\"status\":${std.json.encode(st_str)},\"provider\":\"native\",\"resultAvailable\":${res_avail},\"resultUrl\":${res_url},\"upstreamSettled\":${settled},\"unknown\":false,\"error\":${if wire.error.is_empty() { "null" } else { std.json.encode(wire.error) }}}}"
+                return ws_json_response(200u16, json)
+            }
+            .None => return http.Response.error_json(404u16, "JOB_NOT_FOUND", "anima job not found")
+        }
+    }
+    if route_id == ROUTE_ANIMA_JOB_DEL {
+        let _ = SdRenderService.cancel(param0)
+        return ws_json_response(200u16, "{\"ok\":true,\"job\":{\"id\":${std.json.encode(param0)},\"status\":\"cancelled\",\"provider\":\"native\",\"resultAvailable\":false,\"resultUrl\":null,\"upstreamSettled\":true,\"unknown\":false}}")
+    }
+    if route_id == ROUTE_ANIMA_JOB_RESULT {
+        match SdRenderService.get_image(param0) {
+            .Some(png) => return http.Response {
+                status: 200u16,
+                content_type: "image/png",
+                headers: "Cache-Control: private, max-age=3600\r\n",
+                body: http.Body.Bytes(move png),
+            }
+            .None => return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "anima result not found")
+        }
+    }
+
+    // `/api/tasks/v1/*` requires workspace session token when configured
+    if !cfg.workspace_token.is_empty() {
+        let authed = match session_hdr {
+            .Some(tok) => tok == cfg.workspace_token
+            .None => false
+        }
+        if !authed {
+            return http.Response.error_json(401u16, "WORKSPACE_SESSION_REQUIRED", "invalid or missing workspace session token")
+        }
+    }
+
+    // Sync active SD tasks before answering any `/api/tasks/v1` query
+    for i in 0u64..st.tasks.len() {
+        sync_task_from_sd(mut st.tasks[i], mut st.revision, now_ms)
+    }
+
+    if route_id == ROUTE_TASKS_LEGACY_HIST {
+        return ws_json_response(200u16, "{\"result\":{\"snapshots\":[]},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+    if route_id == ROUTE_TASKS_EVENTS {
+        return http.Response {
+            status: 200u16,
+            content_type: "text/event-stream",
+            headers: "Cache-Control: no-cache\r\n",
+            body: http.Body.Bytes(std.bytes.of_str(": ok\n\n")),
+        }
+    }
+    if route_id == ROUTE_TASKS_LIST {
+        let out = std.bytes.Bytes.with_capacity(512u64)
+        out.push_str("{\"result\":{\"items\":[")
+        for i in 0u64..st.tasks.len() {
+            if i > 0u64 { out.push_byte(',') }
+            out.push_str(format_task_record_json(st.tasks[i], cfg, true))
+        }
+        out.push_str("],\"nextCursor\":null,\"throughRevision\":")
+        out.push_u64(st.revision)
+        out.push_str("},\"runtimeEpoch\":")
+        out.push_str(std.json.encode(cfg.runtime_epoch))
+        out.push_str("}")
+        let s = try { out.to_str()? } catch { std.Malformed { .. } => "{\"result\":{\"items\":[],\"nextCursor\":null,\"throughRevision\":0},\"runtimeEpoch\":\"blood-v01-epoch-1\"}" }
+        return ws_json_response(200u16, s)
+    }
+    if route_id == ROUTE_TASKS_CREATE {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let kind = extract_json_str_field(body_str, "kind") ?? "anima"
+        let req_key = extract_json_str_field(body_str, "requestKey") ?? "key-${now_ms}"
+        let input_raw = extract_raw_json_field(body_str, "input") ?? "{}"
+
+        // Idempotency by requestKey (never double-submit)
+        for i in 0u64..st.tasks.len() {
+            if st.tasks[i].request_key == req_key {
+                return ws_json_response(200u16, "{\"result\":${format_task_record_json(st.tasks[i], cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            }
+        }
+
+        st.next_seq += 1u64
+        st.revision += 1u64
+        let tid = "task-${st.next_seq}"
+        let rev = st.revision
+
+        if kind == "lineart" || kind == "manga" {
+            let init_name = extract_json_str_field(input_raw, "initImage") ?? ""
+            let base_dir = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "." }
+            let tmp_dir = std.path.join(base_dir, "tmp")
+            let _ = ws_try_mkdir(tmp_dir)
+            let in_path = std.path.join(std.path.join(base_dir, "uploads"), init_name)
+            let out_path = std.path.join(tmp_dir, "${tid}-lineart.png")
+            let ml_res = try {
+                OrtService.run_manga_line(OrtMangaLineRequest {
+                    image_path: in_path,
+                    out_png_path: out_path.clone(),
+                })?
+            } catch {
+                huiyu_ort_ffi.OrtError { message, .. } => {
+                    let failed = CompatTask {
+                        task_id: tid.clone(),
+                        request_key: req_key,
+                        kind,
+                        provider: "native",
+                        sd_job_id: .None,
+                        status: "failed",
+                        delivery_state: "unseen",
+                        revision: rev,
+                        created_at: now_ms,
+                        updated_at: now_ms,
+                        input_json: input_raw,
+                        metadata_json: "{\"family\":\"manga-screen\",\"operation\":\"lineart\",\"error\":${std.json.encode(message)}}",
+                        error_code: .Some("MANGA_LINE_FAILED"),
+                        result_png: .None,
+                    }
+                    st.tasks.push(failed.clone())
+                    return ws_json_response(200u16, "{\"result\":${format_task_record_json(failed, cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+                }
+            }
+            let out_bytes: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(out_path)?) } catch { std.sys.IoError { .. } => .None }
+            let done_task = CompatTask {
+                task_id: tid.clone(),
+                request_key: req_key,
+                kind,
+                provider: "native",
+                sd_job_id: .None,
+                status: "succeeded",
+                delivery_state: "unseen",
+                revision: rev,
+                created_at: now_ms,
+                updated_at: now_ms,
+                input_json: input_raw,
+                metadata_json: "{\"family\":\"manga-screen\",\"operation\":\"lineart\",\"lineartResult\":{\"polarity\":\"black-on-white\",\"stage\":\"extracted\",\"width\":${ml_res.width},\"height\":${ml_res.height}}}",
+                error_code: .None,
+                result_png: out_bytes,
+            }
+            st.tasks.push(done_task.clone())
+            return ws_json_response(200u16, "{\"result\":${format_task_record_json(done_task, cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+        }
+
+        // Default: Anima CUDA generation via live `SdRenderService`
+        let width = extract_json_i64_or(input_raw, "width", 832i64).to_i32()
+        let height = extract_json_i64_or(input_raw, "height", 1216i64).to_i32()
+        let steps = extract_json_i64_or(input_raw, "steps", 8i64).to_i32()
+        let cfg_scale = extract_json_f64_or(input_raw, "cfg", 1.0f64)
+        let seed = extract_json_i64_or(input_raw, "seed", now_ms)
+        let prompt = extract_json_str_field(input_raw, "prompt") ?? "masterpiece, best quality, 1girl"
+        let neg = extract_json_str_field(input_raw, "negative") ?? "lowres, worst quality"
+        let sampler = extract_json_str_field(input_raw, "sampler") ?? "euler"
+        let scheduler = extract_json_str_field(input_raw, "scheduler") ?? "normal"
+
+        let sd_resp = try {
+            SdRenderService.submit(SdGenerateRequest {
+                width,
+                height,
+                steps,
+                cfg: cfg_scale,
+                seed,
+                prompt,
+                negative_prompt: neg,
+                sampler,
+                scheduler,
+                preview: true,
+            })?
+        } catch {
+            huiyu_sd_cpp_ffi.SdError { message, .. } => {
+                return ws_json_response(400u16, "{\"ok\":false,\"submissionNotAccepted\":true,\"error\":${std.json.encode(message)}}")
+            }
+        }
+        let task = CompatTask {
+            task_id: tid.clone(),
+            request_key: req_key,
+            kind,
+            provider: "native",
+            sd_job_id: .Some(sd_resp.job_id.clone()),
+            status: "running",
+            delivery_state: "unseen",
+            revision: rev,
+            created_at: now_ms,
+            updated_at: now_ms,
+            input_json: input_raw,
+            metadata_json: "{\"seed\":${seed},\"provider\":\"native\"}",
+            error_code: .None,
+            result_png: .None,
+        }
+        st.tasks.push(task.clone())
+        return ws_json_response(200u16, "{\"result\":${format_task_record_json(task, cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+    if route_id == ROUTE_TASKS_BY_KEY_GET {
+        for i in 0u64..st.tasks.len() {
+            if st.tasks[i].request_key == param0 {
+                return ws_json_response(200u16, "{\"result\":${format_task_record_json(st.tasks[i], cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            }
+        }
+        return ws_json_response(200u16, "{\"result\":null,\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+    if route_id == ROUTE_TASKS_BY_KEY_DEL {
+        for i in 0u64..st.tasks.len() {
+            if st.tasks[i].request_key == param0 {
+                if st.tasks[i].sd_job_id is .Some(sd_id) {
+                    let _ = SdRenderService.cancel(sd_id)
+                }
+                st.revision += 1u64
+                st.tasks[i].status = "cancelled"
+                st.tasks[i].revision = st.revision
+                st.tasks[i].updated_at = now_ms
+                return ws_json_response(200u16, "{\"result\":${format_task_record_json(st.tasks[i], cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            }
+        }
+        return ws_json_response(200u16, "{\"result\":null,\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+    if route_id == ROUTE_TASKS_GET {
+        let is_sum = query.contains("summary=true")
+        for i in 0u64..st.tasks.len() {
+            if st.tasks[i].task_id == param0 {
+                return ws_json_response(200u16, "{\"result\":${format_task_record_json(st.tasks[i], cfg, is_sum)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            }
+        }
+        return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found")
+    }
+    if route_id == ROUTE_TASKS_DELIVERY {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+        let next_del = extract_json_str_field(body_str, "state") ?? "seen"
+        for i in 0u64..st.tasks.len() {
+            if st.tasks[i].task_id == param0 {
+                st.revision += 1u64
+                st.tasks[i].delivery_state = next_del
+                st.tasks[i].revision = st.revision
+                st.tasks[i].updated_at = now_ms
+                return ws_json_response(200u16, "{\"result\":${format_task_record_json(st.tasks[i], cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            }
+        }
+        return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found")
+    }
+    if route_id == ROUTE_TASKS_RESULT {
+        let _ = param1
+        for i in 0u64..st.tasks.len() {
+            if st.tasks[i].task_id == param0 {
+                match st.tasks[i].result_png {
+                    .Some(png) => return http.Response {
+                        status: 200u16,
+                        content_type: "image/png",
+                        headers: "Cache-Control: private, max-age=3600\r\n",
+                        body: http.Body.Bytes(png.clone()),
+                    }
+                    .None => return http.Response.error_json(404u16, "RESULT_NOT_READY", "task result not ready")
+                }
+            }
+        }
+        return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found")
+    }
+
+    http.Response.error_json(404u16, "NOT_FOUND", "unknown studio image/task route")
+}
+
+pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService } {
+    let store: std.sync.Shared<std.sync.Mutex<StudioTaskStore>> = new_studio_task_shared()
+    defer release_studio_task_shared(move store)
+
+    fn handle_request(
+        route_id: u32,
+        param0: str,
+        param1: str,
+        query: str,
+        session_hdr: Option<str>,
+        body: Vec<u8>,
+    ) -> http.Response {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            studio_task_dispatch(mut st, route_id, param0, param1, query, session_hdr, body)
+        }
+    }
+}
+
+pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Post, "/api/sd/upscale", ROUTE_SD_UPSCALE)?
+    b.add(.Get, "/api/sd/upscales/{id}", ROUTE_SD_UPSCALE_IMG)?
+    b.add(.Get, "/api/anima/status", ROUTE_ANIMA_STATUS)?
+    b.add(.Get, "/api/creative/status", ROUTE_CREATIVE_STATUS)?
+    b.add(.Post, "/api/anima/images/raw", ROUTE_ANIMA_UPLOAD_RAW)?
+    b.add(.Get, "/api/anima/jobs/{id}", ROUTE_ANIMA_JOB_GET)?
+    b.add(.Delete, "/api/anima/jobs/{id}", ROUTE_ANIMA_JOB_DEL)?
+    b.add(.Get, "/api/anima/jobs/{id}/result", ROUTE_ANIMA_JOB_RESULT)?
+    b.add(.Get, "/api/manga/status", ROUTE_MANGA_STATUS)?
+    b.add(.Post, "/api/manga/images/raw", ROUTE_MANGA_UPLOAD_RAW)?
+    b.add(.Get, "/api/interrogate/status", ROUTE_INTERROGATE_STATUS)?
+    b.add(.Post, "/api/interrogate/raw", ROUTE_INTERROGATE_RAW)?
+    b.add(.Post, "/api/interrogate/warmup", ROUTE_INTERROGATE_WARMUP)?
+    b.add(.Get, "/api/tasks/v1", ROUTE_TASKS_LIST)?
+    b.add(.Post, "/api/tasks/v1", ROUTE_TASKS_CREATE)?
+    b.add(.Get, "/api/tasks/v1/events", ROUTE_TASKS_EVENTS)?
+    b.add(.Get, "/api/tasks/v1/legacy-history", ROUTE_TASKS_LEGACY_HIST)?
+    b.add(.Get, "/api/tasks/v1/by-key/{key}", ROUTE_TASKS_BY_KEY_GET)?
+    b.add(.Delete, "/api/tasks/v1/by-key/{key}", ROUTE_TASKS_BY_KEY_DEL)?
+    b.add(.Get, "/api/tasks/v1/{id}", ROUTE_TASKS_GET)?
+    b.add(.Patch, "/api/tasks/v1/{id}/delivery", ROUTE_TASKS_DELIVERY)?
+    b.add(.Get, "/api/tasks/v1/{id}/results/{index}", ROUTE_TASKS_RESULT)?
+}
+
+pub fn handle_compat_image_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { StudioTaskService } {
+    if meta.route_id < 10701u32 || meta.route_id > 10730u32 {
+        return .None
+    }
+    let param0 = req.param(0u64) ?? ""
+    let param1 = req.param(1u64) ?? ""
+    let q_opt: Option<str> = try {
+        .Some(std.text.from_utf8_slice(req.query())?)
+    } catch {
+        std.Malformed { .. } => .None
+    }
+    let query = q_opt ?? ""
+    let session_hdr = req.header("x-aics-workspace-session")
+    let body_slice = req.body_bytes()
+    let body: Vec<u8> = Vec.with_capacity(body_slice.len())
+    for i in 0u64..body_slice.len() {
+        body.push(body_slice[i])
+    }
+    .Some(.Reply(StudioTaskService.handle_request(meta.route_id, param0, param1, query, session_hdr, body)))
+}

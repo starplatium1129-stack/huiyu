@@ -549,7 +549,7 @@ pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs 
 /// Unified HTTP Exchange: serves all existing `CatalogApi.Http.App` routes plus live GPU/VRAM
 /// scheduler telemetry, linear `VramLease` jobs, non-blocking SSE streams, atomic cancellation,
 /// and real `sd.cpp` CUDA image rendering (`/api/sd/*`).
-pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, StaticDist } {
+pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceService, StudioTaskService, ChatHostService, StaticDist } {
     fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
         http.App.routes(mut b)?
         b.add(.Get, "/api/control/vram-scheduler", ROUTE_VRAM_SCHEDULER)?
@@ -562,6 +562,9 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu
         register_chat_cli_routes(mut b)?
         register_net_routes(mut b)?
         register_ort_routes(mut b)?
+        register_workspace_routes(mut b)?
+        register_compat_image_routes(mut b)?
+        register_compat_chat_routes(mut b)?
         register_static_routes(mut b)?
     }
 
@@ -577,6 +580,15 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu
         }
         if handle_ort_route(meta, mut req) is .Some(ort_outcome) {
             return ort_outcome
+        }
+        if handle_workspace_route(meta, mut req) is .Some(ws_outcome) {
+            return ws_outcome
+        }
+        if handle_compat_image_route(meta, mut req) is .Some(img_outcome) {
+            return img_outcome
+        }
+        if handle_compat_chat_route(meta, mut req) is .Some(ch_outcome) {
+            return ch_outcome
         }
         if handle_static_route(meta, mut req) is .Some(static_outcome) {
             return static_outcome

@@ -9,7 +9,7 @@ Package {
         symbols: ["huiyu_net_*"]
         windows: Link {
             c_sources: ["src/net_shim.c"]
-            libs: ["winhttp", "bcrypt", "ws2_32"]
+            libs: ["winhttp", "bcrypt", "ws2_32", "crypt32"]
         }
     }
 }

@@ -1,0 +1,104 @@
+namespace huiyu_http_slice
+
+test "DPAPI chat host config encrypts API keys on disk and serves status/config contracts cleanly" {
+    provide {
+        std.sys.SystemEnv,
+        std.sys.SystemFs,
+        std.sys.Clock.Live,
+        huiyu_net_ffi.NetNative,
+        huiyu_net_ffi.NetRuntime.Native,
+    } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-chat-dpapi-")?
+        defer close_temp_dir(move tmp)
+        let cfg = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
+            models_dir: DEFAULT_MODELS_DIR,
+            workspace_id: "blood-v01",
+            runtime_epoch: "epoch-dpapi-1",
+            workspace_token: "blood_v01_workspace_session_token_000000001",
+            port: 18821u16,
+        }
+        let secret = "sk-test-super-secret-huiyu-key-987654"
+        provide { WorkspaceEnv.Fixed(cfg.clone()), ChatHostService.Live } {
+            let post_body = std.bytes.of_str("{\"apiUrl\":\"https://api.example.com/v1\",\"model\":\"gpt-5-mini\",\"apiKey\":\"${secret}\"}")
+            let save_resp = ChatHostService.handle_request(ROUTE_CHAT_HOST_POST, post_body)
+            assert save_resp.status == 200u16
+            let save_str = resp_body_str(save_resp)
+            assert save_str.contains("\"configured\":true")
+            assert save_str.contains("\"hasApiKey\":true")
+            assert save_str.contains("sk-t****7654")
+            assert !save_str.contains(secret)
+
+            // Verify raw disk file contains DPAPI ciphertext, NEVER plaintext secret
+            let disk_raw = std.sys.Fs.read_text(std.path.join(tmp.path(), "chat-host-config.dpapi.json"))?
+            assert !disk_raw.contains(secret)
+            assert disk_raw.contains("apiKeyDpapiHex")
+
+            let st_resp = ChatHostService.handle_request(ROUTE_CHAT_STATUS, [])
+            assert resp_body_str(st_resp).contains("\"online\":true")
+            let strata_resp = ChatHostService.handle_request(ROUTE_CHAT_STRATA_STATUS, [])
+            assert resp_body_str(strata_resp).contains("\"profiles\":[]")
+        }
+
+        // Reload in a fresh service instance: verify DPAPI decrypts cleanly for current Windows user
+        provide { WorkspaceEnv.Fixed(cfg), ChatHostService.Live } {
+            let get_resp = ChatHostService.handle_request(ROUTE_CHAT_HOST_GET, [])
+            let get_str = resp_body_str(get_resp)
+            assert get_str.contains("\"configured\":true")
+            assert get_str.contains("sk-t****7654")
+            assert !get_str.contains(secret)
+
+            let del_resp = ChatHostService.handle_request(ROUTE_CHAT_HOST_DEL, [])
+            assert resp_body_str(del_resp).contains("\"configured\":false")
+        }
+    }
+}
+
+test "StudioTaskService scans local models/upscalers and satisfies anima/manga/interrogate/tasks contracts" {
+    provide {
+        std.sys.SystemEnv,
+        std.sys.SystemFs,
+        std.sys.Clock.Live,
+        huiyu_gpu_ffi.GpuNative,
+        huiyu_gpu_ffi.GpuRuntime.Native,
+        huiyu_sd_cpp_ffi.SdCppNative,
+        huiyu_sd_cpp_ffi.SdRuntime.Native,
+        huiyu_ort_ffi.OrtNative,
+        huiyu_ort_ffi.OrtRuntime.Native,
+        SdRenderService.Live,
+        OrtService.Live,
+    } {
+        let tok = "blood_v01_workspace_session_token_000000001"
+        let cfg = WorkspaceConfig {
+            workspace_dir: "",
+            models_dir: DEFAULT_MODELS_DIR,
+            workspace_id: "blood-v01",
+            runtime_epoch: "epoch-studio-1",
+            workspace_token: tok.clone(),
+            port: 18822u16,
+        }
+        provide { WorkspaceEnv.Fixed(cfg), StudioTaskService.Live } {
+            let anima_st = resp_body_str(StudioTaskService.handle_request(ROUTE_ANIMA_STATUS, "", "", "", .None, []))
+            assert anima_st.contains("\"provider\":\"native\"")
+            assert anima_st.contains("2x-AnimeSharpV2_MoSR_Sharp")
+            assert anima_st.contains("4xNomos2_hq_mosr")
+
+            let manga_st = resp_body_str(StudioTaskService.handle_request(ROUTE_MANGA_STATUS, "", "", "", .None, []))
+            assert manga_st.contains("d0eb8dcc6c45274e3eee118ff0dabe05b56039b9")
+            assert manga_st.contains("\"schemaVersion\":5")
+
+            let inter_st = resp_body_str(StudioTaskService.handle_request(ROUTE_INTERROGATE_STATUS, "", "", "assistPolicy=room", .None, []))
+            assert inter_st.contains("\"defaultEngine\":\"pixai\"")
+            assert inter_st.contains("\"assistPolicy\":\"room\"")
+
+            let unauth = StudioTaskService.handle_request(ROUTE_TASKS_LIST, "", "", "", .None, [])
+            assert unauth.status == 401u16
+
+            let list_ok = StudioTaskService.handle_request(ROUTE_TASKS_LIST, "", "", "", .Some(tok), [])
+            assert list_ok.status == 200u16
+            let list_body = resp_body_str(list_ok)
+            assert list_body.contains("\"throughRevision\":0")
+            assert list_body.contains("\"runtimeEpoch\":\"epoch-studio-1\"")
+        }
+    }
+}

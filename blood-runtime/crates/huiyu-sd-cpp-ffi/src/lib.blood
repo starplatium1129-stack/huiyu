@@ -108,6 +108,31 @@ pub extern service SdCppNative {
     fn async_read_preview(handle: u64, expected_seq: u64, @ptr mut dst: [u8], len: u64) -> i32 = "huiyu_sd_async_read_preview"
     fn async_wait_done(handle: u64, timeout_ms: u32) -> i32 = "huiyu_sd_async_wait_done"
     fn async_close(handle: u64) -> i32 = "huiyu_sd_async_close"
+    fn upscaler_open(
+        runtime_dir: std.ffi.CStr,
+        backend: std.ffi.CStr,
+        model_path: std.ffi.CStr,
+        tile_size: i32,
+        conv_direct: i32,
+        @ptr mut out_handle: [u64],
+        @ptr mut out_scale: [i32],
+        @ptr mut err_buf: [u8],
+        err_cap: i32,
+    ) -> i32 = "huiyu_sd_upscaler_open"
+    fn upscaler_run(
+        handle: u64,
+        @ptr rgb_in: [u8],
+        width: u32,
+        height: u32,
+        @ptr mut out_rgb: [u8],
+        out_cap: u64,
+        @ptr mut out_w: [u32],
+        @ptr mut out_h: [u32],
+        @ptr mut out_ms: [u64],
+        @ptr mut err_buf: [u8],
+        err_cap: i32,
+    ) -> i32 = "huiyu_sd_upscaler_run"
+    fn upscaler_close(handle: u64) -> i32 = "huiyu_sd_upscaler_close"
 }
 
 @derive(Eq, Show)

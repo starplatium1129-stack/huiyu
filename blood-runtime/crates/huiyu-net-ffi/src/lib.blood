@@ -48,6 +48,8 @@ pub extern service NetNative {
     fn download_cancel(handle: u64) -> i32 = "huiyu_net_download_cancel"
     fn download_wait(handle: u64, timeout_ms: u32) -> i32 = "huiyu_net_download_wait"
     fn download_close(handle: u64) = "huiyu_net_download_close"
+    fn dpapi_protect(@ptr plain: [u8], plain_len: i32, @ptr mut out_hex: [u8], out_cap: i32) -> i32 = "huiyu_net_dpapi_protect"
+    fn dpapi_unprotect(@ptr hex_in: [u8], hex_len: i32, @ptr mut out_plain: [u8], out_cap: i32) -> i32 = "huiyu_net_dpapi_unprotect"
 }
 
 /// Linear WinHTTP stream handle: callers MUST release it via `NetStream.close(move s)` (e.g. `defer`).
@@ -357,7 +359,10 @@ pub fn DownloadJob.close(move j: DownloadJob) needs { NetNative } {
 /// streaming OpenAI Responses SSE decoding, and async verified file downloads.
 pub service NetRuntime {
     fn sha256_hex(data: [u8]) -> str fails { NetError }
+    fn dpapi_protect(plaintext: str) -> str fails { NetError }
+    fn dpapi_unprotect(hex_blob: str) -> str fails { NetError }
     fn http_get_text(url: str, max_bytes: u64, allow_loopback_http: bool, timeout_ms: i32) -> (u16, str) fails { NetError }
+    fn http_request_text(req: StreamRequest, max_bytes: u64) -> (u16, str) fails { NetError }
     fn stream_openai_responses(req: StreamRequest, speak_japanese: bool) -> ResponsesStreamSummary fails { NetError }
     fn start_download(spec: DownloadSpec) -> DownloadJob fails { NetError }
     fn poll_download(j: DownloadJob) -> DownloadSnapshot
@@ -413,6 +418,38 @@ pub layer NetRuntime.Native: NetRuntime needs { NetNative } {
         cng_sha256_hex(data)?
     }
 
+    fn dpapi_protect(plaintext: str) -> str fails { NetError } {
+        if plaintext.is_empty() { return "" }
+        let bs = std.bytes.of_str(plaintext)
+        let cap: u64 = bs.len() * 4u64 + 1024u64
+        let out = Vec.filled<u8>(cap, 0u8)
+        let n = NetNative.dpapi_protect(bs.view_of(), bs.len().to_i32(), mut out.items.slice_mut(0u64, cap), cap.to_i32())
+        if n < 0i32 {
+            fail NetError.upstream("DPAPI_PROTECT_FAILED", "Windows DPAPI 加密失败 (${n})")
+        }
+        try {
+            std.text.from_utf8_slice(out.view_of()[0u64..n.to_u64()])?
+        } catch {
+            std.Malformed { .. } => fail NetError.upstream("DPAPI_BAD_HEX", "DPAPI 密文编码异常")
+        }
+    }
+
+    fn dpapi_unprotect(hex_blob: str) -> str fails { NetError } {
+        if hex_blob.is_empty() { return "" }
+        let bs = std.bytes.of_str(hex_blob)
+        let cap: u64 = bs.len() + 256u64
+        let out = Vec.filled<u8>(cap, 0u8)
+        let n = NetNative.dpapi_unprotect(bs.view_of(), bs.len().to_i32(), mut out.items.slice_mut(0u64, cap), cap.to_i32())
+        if n < 0i32 {
+            fail NetError.upstream("DPAPI_UNPROTECT_FAILED", "Windows DPAPI 解密失败 (${n})")
+        }
+        try {
+            std.text.from_utf8_slice(out.view_of()[0u64..n.to_u64()])?
+        } catch {
+            std.Malformed { .. } => fail NetError.upstream("DPAPI_BAD_UTF8", "DPAPI 明文 UTF-8 异常")
+        }
+    }
+
     fn http_get_text(url: str, max_bytes: u64, allow_loopback_http: bool, timeout_ms: i32) -> (u16, str) fails { NetError } {
         let stream = NetStream.open(StreamRequest {
             method: "GET",
@@ -421,6 +458,30 @@ pub layer NetRuntime.Native: NetRuntime needs { NetNative } {
             recv_timeout_ms: timeout_ms,
             allow_loopback_http,
         })?
+        defer NetStream.close(move stream)
+        let status = stream.http_status
+        let out = std.bytes.Bytes.new()
+        let chunk: [u8; 8192] = [0u8; 8192]
+        while true {
+            let n = stream.read_chunk(mut chunk)?
+            if n == 0u64 {
+                break
+            }
+            if out.len() + n > max_bytes {
+                fail NetError.upstream("RESPONSE_TOO_LARGE", "响应体超过最大限制")
+            }
+            out.push_bytes(chunk[0u64..n])
+        }
+        let body = try {
+            out.to_str()?
+        } catch {
+            std.Malformed { .. } => fail NetError.upstream("BAD_UTF8", "响应体非有效 UTF-8")
+        }
+        (status, body)
+    }
+
+    fn http_request_text(req: StreamRequest, max_bytes: u64) -> (u16, str) fails { NetError } {
+        let stream = NetStream.open(req)?
         defer NetStream.close(move stream)
         let status = stream.http_status
         let out = std.bytes.Bytes.new()

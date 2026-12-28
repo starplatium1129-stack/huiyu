@@ -12,6 +12,9 @@ priv struct ShellAppContext {
     pub loader_dll: str
     pub user_data_dir: str
     pub state_dir: str
+    pub workspace_id: str
+    pub runtime_epoch: str
+    pub workspace_token: str
     pub smoke_mode: bool
     pub tray_active: bool
     pub close_to_tray: bool
@@ -103,7 +106,7 @@ priv fn handle_shell_ipc(
     source_url: str,
     raw_json: str,
     mut smoke_report: Option<SmokeProbePayload>,
-) needs { std.sys.Fs, ShellNative } {
+) needs { std.sys.Fs, std.sys.Clock, ShellNative } {
     let msg = try {
         decode_inbound_message(source_url, ctx.trusted_origin, raw_json)?
     } catch {
@@ -118,7 +121,14 @@ priv fn handle_shell_ipc(
         } else {
             "atelier"
         }
-        let bootstrap_json = "{\"protocolVersion\":1,\"windowRole\":\"${role}\",\"windowId\":\"${role}\",\"sourceProfileId\":\"profile-0000000000000000000000000000000000000000000000000000000000000001\",\"sourceOrigin\":\"${ctx.trusted_origin}\",\"bundledUiAvailable\":true,\"connection\":\"ready\",\"runtime\":{\"protocolVersion\":1,\"ownership\":\"managed\",\"origin\":\"${ctx.trusted_origin}\",\"runtimeEpoch\":\"blood-shell-v1\",\"workspace\":null}}"
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        let expires_at = now_ms + 86_400_000i64
+        let ws_json = if !ctx.workspace_token.is_empty() {
+            "{\"workspaceId\":\"${ctx.workspace_id}\",\"runtimeEpoch\":\"${ctx.runtime_epoch}\",\"principalId\":\"${role}\",\"token\":\"${ctx.workspace_token}\",\"expiresAt\":${expires_at},\"domains\":[\"artwork\",\"settings\",\"chat\",\"draft\"],\"generation\":1,\"bundledUi\":true,\"activeMigrationId\":null}"
+        } else {
+            "null"
+        }
+        let bootstrap_json = "{\"protocolVersion\":1,\"windowRole\":\"${role}\",\"windowId\":\"${role}\",\"sourceProfileId\":\"profile-0000000000000000000000000000000000000000000000000000000000000001\",\"sourceOrigin\":\"${ctx.trusted_origin}\",\"bundledUiAvailable\":true,\"connection\":\"ready\",\"runtime\":{\"protocolVersion\":1,\"ownership\":\"managed\",\"origin\":\"${ctx.trusted_origin}\",\"runtimeEpoch\":\"${ctx.runtime_epoch}\",\"workspace\":${ws_json}}}"
         post_reply(win, msg.id, true, "desktop_bootstrap", bootstrap_json)
         return
     }
@@ -319,6 +329,9 @@ priv struct ShellLaunchOptions {
     pub loader_dll: str
     pub user_data_dir: str
     pub state_dir: str
+    pub workspace_id: str
+    pub runtime_epoch: str
+    pub workspace_token: str
     pub smoke_mode: bool
     pub enable_tray: bool
     pub close_to_tray: bool
@@ -326,7 +339,7 @@ priv struct ShellLaunchOptions {
 
 priv fn run_shell_loop(
     opts: ShellLaunchOptions,
-) -> u8 needs { std.sys.Fs, std.sys.Stdio, ShellNative } fails { std.sys.IoError, ShellError } {
+) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Clock, ShellNative } fails { std.sys.IoError, ShellError } {
     let trusted_origin = extract_origin(opts.url)
     if trusted_origin.is_empty() {
         fail ShellError.invalid("URL 必须以 http:// 或 https:// 开头：${opts.url}")
@@ -363,6 +376,9 @@ priv fn run_shell_loop(
         loader_dll: opts.loader_dll.clone(),
         user_data_dir: opts.user_data_dir.clone(),
         state_dir: opts.state_dir.clone(),
+        workspace_id: opts.workspace_id.clone(),
+        runtime_epoch: opts.runtime_epoch.clone(),
+        workspace_token: opts.workspace_token.clone(),
         smoke_mode: opts.smoke_mode,
         tray_active: opts.enable_tray,
         close_to_tray: opts.close_to_tray,
@@ -467,15 +483,19 @@ pub fn main() -> u8 fails { std.sys.IoError } {
         std.sys.SystemStdio,
         std.sys.SystemEnv,
         std.sys.SystemFs,
+        std.sys.Clock.Live,
         ShellNative,
     } {
         let args = std.os.args()
         let smoke_mode = false
-        let url = "http://127.0.0.1:18810/index.html"
+        let url = "http://127.0.0.1:18810/"
         let loader_dll = std.sys.Env.var("HUIYU_WEBVIEW2_LOADER") ?? ""
         let user_data_dir = ""
         let state_dir = ""
         let gateway_cmd = ""
+        let workspace_id = "blood-v01"
+        let runtime_epoch = "blood-v01-epoch-1"
+        let workspace_token = "blood_v01_workspace_session_token_000000001"
         let enable_tray = false
         let close_to_tray = false
 
@@ -501,6 +521,15 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             } else if a == "--gateway-cmd" && i + 1u64 < args.len() {
                 gateway_cmd = args[i + 1u64].clone()
                 i += 2u64
+            } else if a == "--workspace-id" && i + 1u64 < args.len() {
+                workspace_id = args[i + 1u64].clone()
+                i += 2u64
+            } else if a == "--runtime-epoch" && i + 1u64 < args.len() {
+                runtime_epoch = args[i + 1u64].clone()
+                i += 2u64
+            } else if a == "--workspace-token" && i + 1u64 < args.len() {
+                workspace_token = args[i + 1u64].clone()
+                i += 2u64
             } else if a == "--tray" {
                 enable_tray = true
                 i += 1u64
@@ -518,6 +547,9 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             loader_dll,
             user_data_dir,
             state_dir,
+            workspace_id,
+            runtime_epoch,
+            workspace_token,
             smoke_mode,
             enable_tray,
             close_to_tray,

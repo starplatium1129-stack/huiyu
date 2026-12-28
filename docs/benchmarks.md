@@ -166,16 +166,17 @@
 
 ## 8. Blood 0.0.25 迁移（2026-12-27，`exp/blood-migration`）
 
-- **1 `MangaScreen`**(1536×2048 16t,0差)：Blood **185.9ms**(558K DLL 193.7)；反哺Rust **194.8→128.1ms**。
-- **2 `pkg/http` vs `axum`**(808K/5.1M,c1/16)：health **39.5/61.8k** vs 34.7/51k,35/103k；list **33.4/53.4k** vs 24/28k,22/94k；POST 19.2/49.4k vs 28/40k,31/100k。
-- **3 `bsqlite`/`sqlite3`/Rust**(195/44M)：seed **1.5**/8.9/8.8µs；活库GROUP **263**/322µs、PK **11.6**/12.5µs、覆盖 **36.8**/48.7µs、回表 **4.70**/4.74ms、json **1.95**/1.99ms、FTS5 **26.1µs**。
-- **4 `P1-1~4`**：`wave` **6.62**/8.25ns、`mp4` **115.5**/140.3ns、`Avi` **0.011**/0.012ms(**283×**)；`seed` **27.6**/63.8µs、gzip+SHA **62.1**/107µs；`docs` **93.3**/201.9ms。
-- **5 `P2-B` 活库网关**(195M,c1)：池char `686→98µs`、16c×16k 0错/30.7M；反哺`blueprints` **334µs(2.24×)**、`record` **113µs**、`cards` **3.71ms**、`relations` **163µs**、`browse` **238µs**；Blood 7/8胜。
-- **6 `P2-C` 热视图+`control`**：14路由；`nene` **169.9**/204.8µs、`hina` **420.1**/460.7µs、`chat-dir` **10.71**/10.98ms、`archive` **13.30**/11.34ms；`control`：`plan` **7.3ns**、`redact` **1.89**/2.51µs、`interrupt` **0.71**/3.20µs(**4.5×**)。
-- **7 `P2-D` `gpu-ffi`+SSE**(4070TiS)：`nvcuda+nvml`(0Ctx)：`host` **366**/369ns、`vram` **0.69**/1.73µs(**2.51×**)、`Lease` **29ns**；`vram-sched` **30.9**/38.6µs；取消C **6/44µs**,E2E **0.38/0.84ms**。
-- **8 `P3-1~3` `sd-cpp-ffi`+SSE**(Anima `832×1216`,零Rust/Py)：**607万RGB`max_diff=0`**：冷 **77**/111ms、首 **4,731**/4,787ms、热 **2,950**/2,949ms、取消 **2.22**/3ms、编 **5.2**/67s；HTTP热 **2,977ms**、`preview`3帧、LoRA **3,398ms**、`img2img` **2,608ms**、`inpaint` **3,164ms**。
-- **9 `P3-4` 目录写**(195M WAL双池)：预览 **5.25**/5.62ms、新建 **6.09**/6.47ms、补丁 **0.85**/1.74ms(**2.05×**)、10批 **8.56**/9.13ms、软删 **6.00**/51.88ms*；**双向`HYZ1`**；HTTP **1.12ms**(并发browse **1.72ms**,13M)。
-- **10 `P2-E` `chat`+`cli`(`caps:[]`,5/5胜)**：`nene.json` **2.1**/8.2µs(**3.9×**)、24世界书 **11.1**/26.5µs(**2.39×**)、日语+Irodori **5.7**/9.7µs(**1.7×**)、SSE **2.5**/5.6µs(**2.24×**)、CLI **0.8**/1.2µs(**1.5×**)。
-- **11 `P3-5` `net-ffi`(WinHTTP+CNG+SSRF)**：32M SHA256 **15.40ms(2,077.6M/s)** 持平`aws-lc-rs`/`sha2`；HTTPS 200(694ms)；9场景E2E全过：32M下 **69.2ms(462.6M/s)**、50%续传 **54.7ms**、超时504(0重试)、IMDS 403、取消→SSE **19.3ms**。
-- **12 `P3-6` `ort-ffi`(ORT 1.31.1,1024×1536)**：MangaLine(172M DML)冷 **555**/1,013ms、热 **157.8**/158.0ms(**41.2×** CPU),`max_diff=1`；PixAI(980M WebGPU,30,877类)冷 **1,347–1,698ms**、热 **437ms**(排榜 **0.97ms**)、Top8 8/8一致(`rating:g 0.8115`/`.8118`)；`unload`租约归0。
-- **13 `P4-1~3` `desktop-shell`+双轨桥(456K零Rust Win32+WV2/200%HiDPI)**：`hostApi`回退`bloodShellAdapter`(+1.5K,0改`.vue`),托管147k Vue 3+195M活库+GPU/ORT，热启 **win 2.2→nav 228ms(双窗20.3M)**，`desktop_bootstrap`握手+`.window-controls`挂载、托盘/几何/透明伴侣窗/`IFileOpenDialog`/0孤儿全过。
+- **1 `MangaScreen`**(1536×2048 16t,0差)：Blood **185.9ms**(DLL 193.7)；反哺Rust **194.8→128.1ms**。
+- **2 `pkg/http` vs `axum`**(808K/5.1M,c1/16)：health **39.5/61.8k** vs 35/103k；list **33.4/53.4k** vs 22/94k；POST 19.2/49.4k vs 31/100k。
+- **3 `bsqlite`/`sqlite3`/Rust**(195/44M)：seed **1.5**/8.9µs；活库GROUP **263**/322µs、PK **11.6**/12.5µs、覆盖 **36.8**/48.7µs、回表 **4.70**/4.74ms、FTS5 **26.1µs**。
+- **4 `P1-1~4`**：`wave` **6.62**/8.25ns、`mp4` **115.5**/140.3ns、`Avi` **0.011**/0.012ms(**283×**)；`seed` **27.6**/63.8µs、`docs` **93.3**/201.9ms。
+- **5 `P2-B` 活库网关**(195M,c1)：池char `686→98µs`、16c×16k 0错/30.7M；`blueprints` **334µs(2.24×)**、`record` **113µs**、`browse` **238µs**；Blood 7/8胜。
+- **6 `P2-C` 热视图+`control`**：14路由；`nene` **169.9**/204.8µs、`hina` **420.1**/460.7µs；`control`：`plan` **7.3ns**、`redact` **1.89**/2.51µs、`interrupt` **0.71**/3.20µs(**4.5×**)。
+- **7 `P2-D` `gpu-ffi`+SSE**(4070TiS)：`vram` **0.69**/1.73µs(**2.51×**)、`Lease` **29ns**、`vram-sched` **30.9**/38.6µs；取消C **6µs**,E2E **0.38ms**。
+- **8 `P3-1~3` `sd-cpp-ffi`+SSE**(Anima `832×1216`)：**607万RGB`max_diff=0`**：冷 **77**/111ms、热 **2,950**/2,949ms、取消 **2.22**/3ms；HTTP热 **2,977ms**、`preview`3帧、LoRA **3,398ms**、`img2img` **2,608ms**、`inpaint` **3,164ms**。
+- **9 `P3-4` 目录写**(195M WAL双池)：补丁 **0.85**/1.74ms(**2.05×**)、新建 **6.09**/6.47ms、10批 **8.56**/9.13ms、**双向`HYZ1`**；HTTP **1.12ms**(并发browse **1.72ms**)。
+- **10 `P2-E` `chat`+`cli`(`caps:[]`,5/5胜)**：`nene.json` **2.1**/8.2µs(**3.9×**)、24世界书 **11.1**/26.5µs、日语+Irodori **5.7**/9.7µs、SSE **2.5**/5.6µs、CLI **0.8**/1.2µs。
+- **11 `P3-5` `net-ffi`(WinHTTP+CNG+SSRF)**：32M SHA256 **15.40ms(2,077.6M/s)** 持平`aws-lc-rs`；9场景E2E全过：32M下 **69.2ms(462.6M/s)**、50%续传 **54.7ms**、超时504(0重试)、IMDS 403、取消→SSE **19.3ms**。
+- **12 `P3-6` `ort-ffi`(1024×1536)**：MangaLine(DML)冷 **555**/1,013ms、热 **157.8**/158.0ms(**41.2×**CPU),`max_diff=1`；PixAI(WebGPU,30,877类)热 **437ms**(排榜 **0.97ms**),Top8 8/8一致(`rating:g 0.8115`)；`unload`租约归0。
+- **13 `P4-1~3` 桌面壳+双轨桥(466K零Rust Win32+WV2)**：`bloodShellAdapter`(+1.5K,0改`.vue`),双窗 **20.2M / nav 221ms**,`desktop_bootstrap`+`.window-controls`/托盘/伴侣窗/`IFileOpenDialog`/0孤儿全过。
+- **14 `v0.1` 体验版(55/55测,0 lint)**：`scripts/launch-blood-v01.ps1`一键拉起首页(`绘遇 · HUIYU`)；工作区401+无损设置/分块保存/画廊/缩略图、扫描8`sdcpp`+MoSR 2×/4×(CUDA **96ms**,租约归0)、WebGPU反推(**2,096ms**,41标签)、DML线稿(**883ms**,609K PNG)、DPAPI零明文密钥全绿。

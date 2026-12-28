@@ -99,6 +99,30 @@ pub linear struct SdAsyncSession {
     priv raw: u64
 }
 
+@derive(Eq, Show)
+pub struct UpscaleConfig {
+    pub runtime_dir: str
+    pub backend: str = "cuda0"
+    pub model_path: str
+    pub tile_size: i32 = 128i32
+    pub conv_direct: bool = true
+}
+
+@derive(Eq, Show)
+pub struct UpscaleRgbOutput {
+    pub width: u32
+    pub height: u32
+    pub scale: i32
+    pub elapsed_ms: u64
+    pub rgb: Vec<u8>
+}
+
+/// Compile-time linear handle owning a loaded native `sd_upscaler` (MoSR 2x/4x or ESRGAN 4x).
+pub linear struct SdUpscaler {
+    priv raw: u64
+    pub scale: i32
+}
+
 /// Safe service boundary isolating `SdCppNative` inside `huiyu_sd_cpp_ffi`.
 pub service SdRuntime {
     fn open_async(cfg: AsyncSessionConfig) -> SdAsyncSession fails { SdError }
@@ -109,6 +133,21 @@ pub service SdRuntime {
     fn read_preview_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError }
     fn wait_done_async(s: SdAsyncSession, timeout_ms: u32) -> bool
     fn close_async(move s: SdAsyncSession)
+    fn open_upscaler(cfg: UpscaleConfig) -> SdUpscaler fails { SdError }
+    fn run_upscaler(u: SdUpscaler, rgb_in: [u8], width: u32, height: u32) -> UpscaleRgbOutput fails { SdError }
+    fn close_upscaler(move u: SdUpscaler)
+}
+
+priv fn upscaler_cstr_to_str(buf: [u8]) -> str {
+    let end = buf.len()
+    for i in 0u64..buf.len() {
+        if buf[i] == 0u8 {
+            end = i
+            break
+        }
+    }
+    let s_opt: Option<str> = try { .Some(std.text.from_utf8_slice(buf[0u64..end])?) } catch { std.Malformed { .. } => .None }
+    s_opt ?? ""
 }
 
 pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
@@ -233,5 +272,68 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
     fn close_async(move s: SdAsyncSession) {
         let SdAsyncSession { raw } = s
         let _ = SdCppNative.async_close(raw)
+    }
+
+    fn open_upscaler(cfg: UpscaleConfig) -> SdUpscaler fails { SdError } {
+        let out_h: [u64; 1] = [0u64]
+        let out_scale: [i32; 1] = [0i32]
+        let err_buf = Vec.filled<u8>(512u64, 0u8)
+        let conv_d: i32 = if cfg.conv_direct { 1i32 } else { 0i32 }
+        let rc = provide { std.mem.Arena } {
+            let c_dir = try { std.ffi.CStr.from_str(cfg.runtime_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad runtime_dir" } }
+            let c_bk = try { std.ffi.CStr.from_str(cfg.backend)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad backend" } }
+            let c_mod = try { std.ffi.CStr.from_str(cfg.model_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad model_path" } }
+            SdCppNative.upscaler_open(
+                c_dir, c_bk, c_mod, cfg.tile_size, conv_d,
+                mut out_h, mut out_scale, mut err_buf.items.slice_mut(0u64, 512u64), 512i32,
+            )
+        }
+        if rc != 0i32 || out_h[0] == 0u64 {
+            let msg = upscaler_cstr_to_str(err_buf.view_of())
+            fail SdError { code: rc, message: if msg.is_empty() { "upscaler_open failed (rc=${rc})" } else { msg } }
+        }
+        SdUpscaler { raw: out_h[0], scale: out_scale[0] }
+    }
+
+    fn run_upscaler(u: SdUpscaler, rgb_in: [u8], width: u32, height: u32) -> UpscaleRgbOutput fails { SdError } {
+        if width == 0u32 || height == 0u32 || rgb_in.len() != width.to_u64() * height.to_u64() * 3u64 {
+            fail SdError { code: 400i32, message: "invalid input RGB dimensions for upscaler" }
+        }
+        let scale_u64 = u.scale.to_u64()
+        let out_cap = width.to_u64() * scale_u64 * height.to_u64() * scale_u64 * 3u64
+        let out_rgb = Vec.filled<u8>(out_cap, 0u8)
+        let out_w: [u32; 1] = [0u32]
+        let out_h: [u32; 1] = [0u32]
+        let out_ms: [u64; 1] = [0u64]
+        let err_buf = Vec.filled<u8>(512u64, 0u8)
+        let rc = SdCppNative.upscaler_run(
+            u.raw,
+            rgb_in,
+            width,
+            height,
+            mut out_rgb.items.slice_mut(0u64, out_cap),
+            out_cap,
+            mut out_w,
+            mut out_h,
+            mut out_ms,
+            mut err_buf.items.slice_mut(0u64, 512u64),
+            512i32,
+        )
+        if rc != 0i32 {
+            let msg = upscaler_cstr_to_str(err_buf.view_of())
+            fail SdError { code: rc, message: if msg.is_empty() { "upscaler_run failed (rc=${rc})" } else { msg } }
+        }
+        UpscaleRgbOutput {
+            width: out_w[0],
+            height: out_h[0],
+            scale: u.scale,
+            elapsed_ms: out_ms[0],
+            rgb: out_rgb,
+        }
+    }
+
+    fn close_upscaler(move u: SdUpscaler) {
+        let SdUpscaler { raw, scale: _ } = u
+        let _ = SdCppNative.upscaler_close(raw)
     }
 }

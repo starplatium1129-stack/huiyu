@@ -55,6 +55,50 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             std.sys.Stdio.write_out(line)?
             return 0u8
         }
+        let port: u16 = if args.len() > 0u64 {
+            let parsed = std.num.parse_u64(args[0]) ?? 18765u64
+            if parsed > 0u64 && parsed <= 65535u64 { parsed.to_u16() } else { 18765u16 }
+        } else {
+            18765u16
+        }
+        let ws_dir = std.sys.Env.var("HUIYU_WORKSPACE_DIR") ?? ""
+        let models_dir = std.sys.Env.var("HUIYU_MODELS_DIR") ?? ""
+        let ws_token = std.sys.Env.var("HUIYU_WORKSPACE_TOKEN") ?? ""
+        let ws_id = std.sys.Env.var("HUIYU_WORKSPACE_ID") ?? "blood-v01"
+        let runtime_epoch = std.sys.Env.var("HUIYU_RUNTIME_EPOCH") ?? "blood-v01-epoch-1"
+        let dist_dir_flag = ""
+        let ai: u64 = 1u64
+        while ai < args.len() {
+            if args[ai] == "--workspace-dir" && ai + 1u64 < args.len() {
+                ws_dir = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--models-dir" && ai + 1u64 < args.len() {
+                models_dir = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--workspace-token" && ai + 1u64 < args.len() {
+                ws_token = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--workspace-id" && ai + 1u64 < args.len() {
+                ws_id = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--runtime-epoch" && ai + 1u64 < args.len() {
+                runtime_epoch = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--dist" && ai + 1u64 < args.len() {
+                dist_dir_flag = args[ai + 1u64].clone()
+                ai += 2u64
+            } else {
+                ai += 1u64
+            }
+        }
+        let ws_cfg = WorkspaceConfig {
+            workspace_dir: ws_dir,
+            models_dir,
+            workspace_id: ws_id,
+            runtime_epoch,
+            workspace_token: ws_token,
+            port,
+        }
         provide {
             http.SseHub.Memory(http.SseHubConfig {}),
             http.WorkerLane.None,
@@ -63,15 +107,16 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             SdRenderService.Live,
             NetDownloadService.Live,
             OrtService.Live,
+            WorkspaceEnv.Fixed(ws_cfg),
+            WorkspaceService.Live,
+            StudioTaskService.Live,
+            ChatHostService.Live,
             GpuJobTicker,
         } {
-            let port: u16 = if args.len() > 0u64 {
-                let parsed = std.num.parse_u64(args[0]) ?? 18765u64
-                if parsed > 0u64 && parsed <= 65535u64 { parsed.to_u16() } else { 18765u16 }
-            } else {
-                18765u16
+            let serve_opts = http.ServeOptions {
+                config: http.Config { max_body: 25165824u64 },
+                tick_ms: .Some(2u64),
             }
-            let serve_opts = http.ServeOptions { tick_ms: .Some(2u64) }
             if args.len() >= 3u64 && args[1] == "--dist" {
                 let dist_dir = args[2].clone()
                 provide { StaticDist.Dir(dist_dir), CatalogApi.Fixture, CatalogApi.Http.App, GpuCatalogExchange } {
@@ -80,14 +125,8 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
                 }
             } else if args.len() >= 3u64 && (args[1] == "--live" || args[1] == "--live-rw" || args[1] == "--live-stateless") {
                 let catalog_path = args[2].clone()
-                let seed_path = if args.len() >= 4u64 && args[3] != "--dist" { args[3].clone() } else { "" }
-                let dist_dir = if args.len() >= 5u64 && args[3] == "--dist" {
-                    args[4].clone()
-                } else if args.len() >= 6u64 && args[4] == "--dist" {
-                    args[5].clone()
-                } else {
-                    ""
-                }
+                let seed_path = if args.len() >= 4u64 && !args[3].starts_with("--") { args[3].clone() } else { "" }
+                let dist_dir = dist_dir_flag.clone()
                 if args[1] == "--live-stateless" {
                     provide { StaticDist.None, huiyu_sqlite_ffi.SqliteCatalog.Stateless(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, GpuCatalogExchange } {
                         std.sys.Stdio.write_out("READY LIVE_STATELESS 127.0.0.1:${port}\n")?

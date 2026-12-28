@@ -1,0 +1,321 @@
+namespace huiyu_http_slice
+
+// Production-compatible AI chat & DPAPI-encrypted provider config routes for Blood v0.1:
+// - `GET/POST/DELETE /api/chat-provider/host-config` (Windows DPAPI `CryptProtectData` on disk; zero plaintext API key)
+// - `POST /api/chat-provider/test` (live WinHTTP Schannel TLS probe)
+// - `POST /api/chat` (live WinHTTP OpenAI-compatible chat completion / streaming proxy)
+// - `GET /api/chat-status`, `GET /api/chat/cards`, `GET /api/chat/{strata,muse,chatgpt}/status`
+// Zero `ffi` declared here: all DPAPI & TLS calls flow through `huiyu_net_ffi.NetRuntime`.
+
+const ROUTE_CHAT_STATUS: u32 = 10801u32
+const ROUTE_CHAT_HOST_GET: u32 = 10802u32
+const ROUTE_CHAT_HOST_POST: u32 = 10803u32
+const ROUTE_CHAT_HOST_DEL: u32 = 10804u32
+const ROUTE_CHAT_HOST_TEST: u32 = 10805u32
+const ROUTE_CHAT_COMPLETIONS: u32 = 10806u32
+const ROUTE_CHAT_CARDS: u32 = 10807u32
+const ROUTE_CHAT_STRATA_STATUS: u32 = 10808u32
+const ROUTE_CHAT_MUSE_STATUS: u32 = 10809u32
+const ROUTE_CHAT_CHATGPT_STATUS: u32 = 10810u32
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct StoredChatHostConfig {
+    pub api_url: str = ""
+    pub model: str = ""
+    pub api_key_dpapi_hex: str = ""
+    pub provider_type: str = "openai"
+    pub updated_at: i64 = 0i64
+}
+
+priv struct ChatHostState {
+    pub loaded: bool
+    pub configured: bool
+    pub saved: StoredChatHostConfig
+}
+
+priv fn new_chat_host_shared() -> std.sync.Shared<std.sync.Mutex<ChatHostState>> {
+    std.sync.Shared.new_mutex(ChatHostState {
+        loaded: false,
+        configured: false,
+        saved: StoredChatHostConfig {},
+    })
+}
+
+priv fn release_chat_host_shared(move shared: std.sync.Shared<std.sync.Mutex<ChatHostState>>) {
+    std.sync.Shared.release_mutex(move shared)
+}
+
+priv fn mask_api_key(plain: str) -> str {
+    if plain.is_empty() { return "" }
+    if plain.len() <= 8u64 { return "****" }
+    let head = plain[0u64..4u64]
+    let tail = plain[(plain.len() - 4u64)..plain.len()]
+    "${head}****${tail}"
+}
+
+priv fn chat_config_path() -> str needs { WorkspaceEnv } {
+    let cfg = WorkspaceEnv.config()
+    if cfg.workspace_dir.is_empty() { return "" }
+    std.path.join(cfg.workspace_dir, "chat-host-config.dpapi.json")
+}
+
+priv fn chat_ensure_loaded(mut st: ChatHostState) needs { std.sys.Fs, WorkspaceEnv } {
+    if st.loaded { return }
+    st.loaded = true
+    let path = chat_config_path()
+    if path.is_empty() { return }
+    let raw_opt: Option<str> = try {
+        .Some(std.sys.Fs.read_text(path)?)
+    } catch {
+        std.sys.IoError { .. } => .None
+        std.Malformed { .. } => .None
+    }
+    if raw_opt is .Some(raw) {
+        let dec: Option<StoredChatHostConfig> = try {
+            .Some(std.json.decode<StoredChatHostConfig>(raw)?)
+        } catch {
+            std.json.Bad { .. } => .None
+        }
+        if dec is .Some(c) {
+            st.configured = !c.api_url.is_empty() && !c.model.is_empty()
+            st.saved = c
+        }
+    }
+}
+
+priv fn chat_flush_disk(st: ChatHostState) needs { std.sys.Fs, WorkspaceEnv } {
+    let cfg = WorkspaceEnv.config()
+    if cfg.workspace_dir.is_empty() { return }
+    let _ = ws_try_mkdir(cfg.workspace_dir)
+    let path = chat_config_path()
+    if !st.configured {
+        let _ = ws_try_write_text(path, "{}")
+        return
+    }
+    let _ = ws_try_write_text(path, std.json.encode(st.saved))
+}
+
+priv fn chat_decrypt_key(hex_blob: str) -> str needs { huiyu_net_ffi.NetRuntime } {
+    if hex_blob.is_empty() { return "" }
+    let opt: Option<str> = try {
+        .Some(huiyu_net_ffi.NetRuntime.dpapi_unprotect(hex_blob)?)
+    } catch {
+        huiyu_net_ffi.NetError { .. } => .None
+    }
+    opt ?? ""
+}
+
+priv fn format_host_config_json(st: ChatHostState, include_ok: bool) -> str needs { huiyu_net_ffi.NetRuntime } {
+    let ok_prefix = if include_ok { "\"ok\":true," } else { "" }
+    if !st.configured {
+        return "{${ok_prefix}\"configured\":false,\"apiUrl\":\"\",\"model\":\"\",\"hasApiKey\":false,\"apiKeyMasked\":\"\",\"providerType\":\"openai\"}"
+    }
+    let plain_key = chat_decrypt_key(st.saved.api_key_dpapi_hex)
+    let has_key = !plain_key.is_empty()
+    let masked = mask_api_key(plain_key)
+    "{${ok_prefix}\"configured\":true,\"apiUrl\":${std.json.encode(st.saved.api_url)},\"model\":${std.json.encode(st.saved.model)},\"hasApiKey\":${has_key},\"apiKeyMasked\":${std.json.encode(masked)},\"providerType\":${std.json.encode(st.saved.provider_type)}}"
+}
+
+priv fn build_chat_endpoint_url(base_url: str) -> str {
+    let clean = base_url.trim()
+    if clean.ends_with("/chat/completions") || clean.ends_with("/responses") {
+        return clean
+    }
+    if clean.ends_with("/") {
+        "${clean}chat/completions"
+    } else if clean.ends_with("/v1") {
+        "${clean}/chat/completions"
+    } else {
+        "${clean}/v1/chat/completions"
+    }
+}
+
+pub service ChatHostService {
+    fn handle_request(route_id: u32, body: Vec<u8>) -> http.Response
+}
+
+priv fn chat_host_dispatch(
+    mut st: ChatHostState,
+    route_id: u32,
+    body: Vec<u8>,
+) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
+    chat_ensure_loaded(mut st)
+
+    if route_id == ROUTE_CHAT_STRATA_STATUS {
+        return ws_json_response(200u16, "{\"ok\":true,\"ready\":false,\"profile\":null,\"model\":\"\",\"context\":0,\"vision\":false,\"running\":false,\"runningProfile\":null,\"runningLabel\":null,\"profiles\":[]}")
+    }
+    if route_id == ROUTE_CHAT_MUSE_STATUS {
+        return ws_json_response(200u16, "{\"available\":false,\"receiving\":false,\"transport\":null}")
+    }
+    if route_id == ROUTE_CHAT_CHATGPT_STATUS {
+        return ws_json_response(200u16, "{\"ok\":true,\"configured\":false,\"signedIn\":false,\"accounts\":[],\"activeClientId\":null,\"authPending\":false,\"welcomeConfirmed\":true}")
+    }
+    if route_id == ROUTE_CHAT_CARDS {
+        return ws_json_response(200u16, "{\"cards\":[]}")
+    }
+    if route_id == ROUTE_CHAT_STATUS {
+        let models_json = if st.configured && !st.saved.model.is_empty() {
+            "[{\"name\":${std.json.encode(st.saved.model)}}]"
+        } else {
+            "[]"
+        }
+        let json = "{\"online\":${st.configured},\"model\":${std.json.encode(st.saved.model)},\"models\":${models_json}}"
+        return ws_json_response(200u16, json)
+    }
+    if route_id == ROUTE_CHAT_HOST_GET {
+        return ws_json_response(200u16, format_host_config_json(st, false))
+    }
+    if route_id == ROUTE_CHAT_HOST_DEL {
+        st.configured = false
+        st.saved = StoredChatHostConfig {}
+        chat_flush_disk(st)
+        return ws_json_response(200u16, format_host_config_json(st, true))
+    }
+    if route_id == ROUTE_CHAT_HOST_POST {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let api_url = (extract_json_str_field(body_str, "apiUrl") ?? extract_json_str_field(body_str, "baseUrl") ?? "").trim()
+        let model = (extract_json_str_field(body_str, "model") ?? "").trim()
+        let api_key_in = extract_json_str_field(body_str, "apiKey") ?? ""
+        let provider_type = extract_json_str_field(body_str, "providerType") ?? "openai"
+        if api_url.is_empty() || model.is_empty() {
+            return http.Response.error_json(400u16, "INVALID_HOST_CONFIG", "apiUrl 和 model 不能为空")
+        }
+        let enc_hex = if !api_key_in.is_empty() {
+            try {
+                huiyu_net_ffi.NetRuntime.dpapi_protect(api_key_in)?
+            } catch {
+                huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "DPAPI_ERROR", message)
+            }
+        } else {
+            st.saved.api_key_dpapi_hex.clone()
+        }
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        st.saved = StoredChatHostConfig {
+            api_url,
+            model,
+            api_key_dpapi_hex: enc_hex,
+            provider_type,
+            updated_at: now_ms,
+        }
+        st.configured = true
+        chat_flush_disk(st)
+        return ws_json_response(200u16, format_host_config_json(st, true))
+    }
+    if route_id == ROUTE_CHAT_HOST_TEST {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let api_url = (extract_json_str_field(body_str, "apiUrl") ?? st.saved.api_url).trim()
+        let model = (extract_json_str_field(body_str, "model") ?? st.saved.model).trim()
+        let raw_key = extract_json_str_field(body_str, "apiKey") ?? ""
+        let key = if !raw_key.is_empty() {
+            raw_key
+        } else {
+            chat_decrypt_key(st.saved.api_key_dpapi_hex)
+        }
+        if api_url.is_empty() || model.is_empty() {
+            return http.Response.error_json(400u16, "INVALID_TEST_CONFIG", "请先填写 apiUrl 和 model")
+        }
+        let target_url = build_chat_endpoint_url(api_url)
+        let auth_hdr = if !key.is_empty() {
+            "Content-Type: application/json\r\nAuthorization: Bearer ${key}\r\n"
+        } else {
+            "Content-Type: application/json\r\n"
+        }
+        let probe_body = "{\"model\":${std.json.encode(model)},\"messages\":[{\"role\":\"user\",\"content\":\"ping\"}],\"max_tokens\":4,\"stream\":false}"
+        let allow_local = target_url.starts_with("http://127.0.0.1") || target_url.starts_with("http://localhost")
+        let (status, _) = try {
+            huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
+                method: "POST",
+                url: target_url,
+                headers: auth_hdr,
+                body: probe_body,
+                connect_timeout_ms: 10000i32,
+                recv_timeout_ms: 20000i32,
+                allow_loopback_http: allow_local,
+            }, 262144u64)?
+        } catch {
+            huiyu_net_ffi.NetError { status: es, message, .. } => {
+                return ws_json_response(es, "{\"ok\":false,\"error\":${std.json.encode(message)}}")
+            }
+        }
+        let ok = status >= 200u16 && status < 300u16
+        return ws_json_response(200u16, "{\"ok\":${ok},\"status\":${status},\"model\":${std.json.encode(model)}}")
+    }
+    if route_id == ROUTE_CHAT_COMPLETIONS {
+        if !st.configured {
+            return http.Response.error_json(400u16, "CHAT_NOT_CONFIGURED", "尚未配置对话 API，请先在设置中填写 API 地址与密钥")
+        }
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let key = chat_decrypt_key(st.saved.api_key_dpapi_hex)
+        let target_url = build_chat_endpoint_url(st.saved.api_url)
+        let auth_hdr = if !key.is_empty() {
+            "Content-Type: application/json\r\nAuthorization: Bearer ${key}\r\n"
+        } else {
+            "Content-Type: application/json\r\n"
+        }
+        let allow_local = target_url.starts_with("http://127.0.0.1") || target_url.starts_with("http://localhost")
+        let (status, upstream_text) = try {
+            huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
+                method: "POST",
+                url: target_url,
+                headers: auth_hdr,
+                body: body_str,
+                connect_timeout_ms: 15000i32,
+                recv_timeout_ms: 90000i32,
+                allow_loopback_http: allow_local,
+            }, 4194304u64)?
+        } catch {
+            huiyu_net_ffi.NetError { status: es, message, .. } => {
+                return http.Response.error_json(es, "CHAT_UPSTREAM_FAILED", message)
+            }
+        }
+        let ct = if upstream_text.starts_with("data:") { "text/event-stream" } else { "application/json; charset=utf-8" }
+        return http.Response {
+            status,
+            content_type: ct,
+            headers: "Cache-Control: no-store\r\n",
+            body: http.Body.Bytes(std.bytes.of_str(upstream_text)),
+        }
+    }
+
+    http.Response.error_json(404u16, "NOT_FOUND", "unknown chat route")
+}
+
+pub layer ChatHostService.Live: ChatHostService needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
+    let store: std.sync.Shared<std.sync.Mutex<ChatHostState>> = new_chat_host_shared()
+    defer release_chat_host_shared(move store)
+
+    fn handle_request(route_id: u32, body: Vec<u8>) -> http.Response {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            chat_host_dispatch(mut st, route_id, body)
+        }
+    }
+}
+
+pub fn register_compat_chat_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Get, "/api/chat-status", ROUTE_CHAT_STATUS)?
+    b.add(.Get, "/api/chat-provider/host-config", ROUTE_CHAT_HOST_GET)?
+    b.add(.Post, "/api/chat-provider/host-config", ROUTE_CHAT_HOST_POST)?
+    b.add(.Delete, "/api/chat-provider/host-config", ROUTE_CHAT_HOST_DEL)?
+    b.add(.Post, "/api/chat-provider/test", ROUTE_CHAT_HOST_TEST)?
+    b.add(.Post, "/api/chat", ROUTE_CHAT_COMPLETIONS)?
+    b.add(.Get, "/api/chat/cards", ROUTE_CHAT_CARDS)?
+    b.add(.Get, "/api/chat/strata/status", ROUTE_CHAT_STRATA_STATUS)?
+    b.add(.Get, "/api/chat/muse/status", ROUTE_CHAT_MUSE_STATUS)?
+    b.add(.Get, "/api/chat/chatgpt/status", ROUTE_CHAT_CHATGPT_STATUS)?
+}
+
+pub fn handle_compat_chat_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { ChatHostService } {
+    if meta.route_id < 10801u32 || meta.route_id > 10815u32 {
+        return .None
+    }
+    let body_slice = req.body_bytes()
+    let body: Vec<u8> = Vec.with_capacity(body_slice.len())
+    for i in 0u64..body_slice.len() {
+        body.push(body_slice[i])
+    }
+    .Some(.Reply(ChatHostService.handle_request(meta.route_id, body)))
+}

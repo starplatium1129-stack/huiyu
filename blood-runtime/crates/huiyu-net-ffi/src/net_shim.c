@@ -14,6 +14,7 @@
 #include <windows.h>
 #include <winhttp.h>
 #include <bcrypt.h>
+#include <dpapi.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -948,4 +949,83 @@ void huiyu_net_download_close(uint64_t handle) {
         j->thread = NULL;
     }
     free(j);
+}
+
+// ---------------------------------------------------------------------------
+// 5. Windows DPAPI user-scoped credential encryption (`crypt32.dll`)
+// ---------------------------------------------------------------------------
+
+static int hex_nibble(uint8_t c) {
+    if (c >= '0' && c <= '9') return (int)(c - '0');
+    if (c >= 'a' && c <= 'f') return (int)(c - 'a' + 10);
+    if (c >= 'A' && c <= 'F') return (int)(c - 'A' + 10);
+    return -1;
+}
+
+int32_t huiyu_net_dpapi_protect(
+    const uint8_t *plain, int32_t plain_len,
+    uint8_t *out_hex, int32_t out_cap
+) {
+    if (!out_hex || out_cap <= 0 || plain_len < 0) return -1;
+    if (plain_len == 0) return 0;
+    if (!plain) return -1;
+    DATA_BLOB in_blob;
+    in_blob.pbData = (BYTE *)plain;
+    in_blob.cbData = (DWORD)plain_len;
+    DATA_BLOB out_blob;
+    memset(&out_blob, 0, sizeof(out_blob));
+    if (!CryptProtectData(&in_blob, L"huiyu-api-key", NULL, NULL, NULL, CRYPTPROTECT_UI_FORBIDDEN, &out_blob)) {
+        return -2;
+    }
+    int32_t needed = (int32_t)(out_blob.cbData * 2u);
+    if (needed >= out_cap) {
+        SecureZeroMemory(out_blob.pbData, out_blob.cbData);
+        LocalFree(out_blob.pbData);
+        return -3;
+    }
+    bytes_to_hex_lower(out_blob.pbData, (size_t)out_blob.cbData, (char *)out_hex);
+    SecureZeroMemory(out_blob.pbData, out_blob.cbData);
+    LocalFree(out_blob.pbData);
+    return needed;
+}
+
+int32_t huiyu_net_dpapi_unprotect(
+    const uint8_t *hex_in, int32_t hex_len,
+    uint8_t *out_plain, int32_t out_cap
+) {
+    if (!out_plain || out_cap <= 0 || hex_len < 0 || (hex_len & 1) != 0) return -1;
+    if (hex_len == 0) return 0;
+    if (!hex_in) return -1;
+    size_t bin_len = (size_t)(hex_len / 2);
+    uint8_t *bin = (uint8_t *)malloc(bin_len);
+    if (!bin) return -2;
+    for (size_t i = 0; i < bin_len; ++i) {
+        int hi = hex_nibble(hex_in[i * 2]);
+        int lo = hex_nibble(hex_in[i * 2 + 1]);
+        if (hi < 0 || lo < 0) {
+            free(bin);
+            return -3;
+        }
+        bin[i] = (uint8_t)((hi << 4) | lo);
+    }
+    DATA_BLOB in_blob;
+    in_blob.pbData = (BYTE *)bin;
+    in_blob.cbData = (DWORD)bin_len;
+    DATA_BLOB out_blob;
+    memset(&out_blob, 0, sizeof(out_blob));
+    BOOL ok = CryptUnprotectData(&in_blob, NULL, NULL, NULL, NULL, CRYPTPROTECT_UI_FORBIDDEN, &out_blob);
+    free(bin);
+    if (!ok) return -4;
+    if ((int32_t)out_blob.cbData > out_cap) {
+        SecureZeroMemory(out_blob.pbData, out_blob.cbData);
+        LocalFree(out_blob.pbData);
+        return -5;
+    }
+    int32_t written = (int32_t)out_blob.cbData;
+    if (written > 0) {
+        memcpy(out_plain, out_blob.pbData, (size_t)written);
+    }
+    SecureZeroMemory(out_blob.pbData, out_blob.cbData);
+    LocalFree(out_blob.pbData);
+    return written;
 }

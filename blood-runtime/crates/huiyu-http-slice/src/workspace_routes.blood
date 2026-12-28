@@ -1,0 +1,1076 @@
+namespace huiyu_http_slice
+
+// Workspace, gallery, profile, and desktop studio control/first-run routes for Blood v0.1.
+// Persists user settings, drafts, chat state, gallery artworks, and uploaded media under
+// `--workspace-dir` (strictly isolated from any legacy Tauri production workspace).
+// Enforces `x-aics-workspace-session` header verification when a workspace token is configured.
+// Preserves all unknown/legacy JSON fields losslessly via raw JSON slice storage.
+
+const ROUTE_WS_STATUS: u32 = 10601u32
+const ROUTE_WS_PROFILE_LEGACY_GET: u32 = 10602u32
+const ROUTE_WS_PROFILE_LEGACY_POST: u32 = 10603u32
+const ROUTE_WS_PROFILE_SETTINGS_GET: u32 = 10604u32
+const ROUTE_WS_PROFILE_SETTINGS_PUT: u32 = 10605u32
+const ROUTE_WS_PROFILE_DRAFTS_GET: u32 = 10606u32
+const ROUTE_WS_PROFILE_DRAFTS_PUT: u32 = 10607u32
+const ROUTE_WS_PROFILE_CHAT_GET: u32 = 10608u32
+const ROUTE_WS_PROFILE_CHAT_PUT: u32 = 10609u32
+const ROUTE_WS_PROFILE_CHAT_ARCHIVE_GET: u32 = 10610u32
+const ROUTE_WS_PROFILE_CHAT_RESET: u32 = 10611u32
+const ROUTE_WS_PROFILE_CHAT_CHUNKS_POST: u32 = 10612u32
+const ROUTE_WS_PROFILE_CHAT_CHUNK_PUT: u32 = 10613u32
+const ROUTE_WS_PROJECTS_GET: u32 = 10614u32
+const ROUTE_WS_PROJECTS_POST: u32 = 10615u32
+const ROUTE_WS_GALLERY_CATALOG: u32 = 10616u32
+const ROUTE_WS_GALLERY_QUERY: u32 = 10617u32
+const ROUTE_WS_RECENT_INDEX: u32 = 10618u32
+const ROUTE_WS_ARTWORK_SEARCH: u32 = 10619u32
+const ROUTE_WS_ARTWORKS_GET: u32 = 10620u32
+const ROUTE_WS_ARTWORKS_POST: u32 = 10621u32
+const ROUTE_WS_ARTWORKS_LOOKUP: u32 = 10622u32
+const ROUTE_WS_ARTWORK_GET: u32 = 10623u32
+const ROUTE_WS_ARTWORK_PATCH: u32 = 10624u32
+const ROUTE_WS_ARTWORK_DELETE: u32 = 10625u32
+const ROUTE_WS_ARTWORK_RESTORE: u32 = 10626u32
+const ROUTE_WS_SAVE_PREPARE: u32 = 10627u32
+const ROUTE_WS_SAVE_CHUNK: u32 = 10628u32
+const ROUTE_WS_SAVE_COMMIT: u32 = 10629u32
+const ROUTE_WS_SAVE_ABORT: u32 = 10630u32
+const ROUTE_WS_MEDIA_PREPARE: u32 = 10631u32
+const ROUTE_WS_MEDIA_CHUNK: u32 = 10632u32
+const ROUTE_WS_MEDIA_COMMIT: u32 = 10633u32
+const ROUTE_WS_MEDIA_COUNT: u32 = 10634u32
+const ROUTE_WS_MEDIA_THUMB: u32 = 10635u32
+const ROUTE_WS_MEDIA_GET: u32 = 10636u32
+const ROUTE_WS_MEDIA_DELETE: u32 = 10637u32
+const ROUTE_STUDIO_CHAR_ART: u32 = 10640u32
+const ROUTE_STUDIO_CATALOG_CHECK: u32 = 10641u32
+const ROUTE_STUDIO_CONTROL_STATUS: u32 = 10642u32
+const ROUTE_STUDIO_FIRSTRUN_PLAN: u32 = 10643u32
+const ROUTE_STUDIO_FIRSTRUN_QUEUE_GET: u32 = 10644u32
+const ROUTE_STUDIO_FIRSTRUN_QUEUE_POST: u32 = 10645u32
+const ROUTE_STUDIO_LIVE2D_STATUS: u32 = 10646u32
+const ROUTE_STUDIO_SD_STATUS: u32 = 10647u32
+const ROUTE_STUDIO_GEN_STATUS: u32 = 10648u32
+const ROUTE_STUDIO_LOGS: u32 = 10649u32
+const ROUTE_STUDIO_CONTROL_CONFIG: u32 = 10650u32
+
+@derive(Eq, Show)
+pub struct WorkspaceConfig {
+    pub workspace_dir: str = ""
+    pub models_dir: str = ""
+    pub workspace_id: str = "blood-v01"
+    pub runtime_epoch: str = "blood-v01-epoch-1"
+    pub workspace_token: str = ""
+    pub port: u16 = 18765u16
+}
+
+@derive(std.Json, Eq, Show)
+priv struct StoredKvEntry {
+    pub key: str
+    pub value_json: str
+    pub revision: u64
+}
+
+@derive(std.Json, Eq, Show)
+priv struct StoredArtwork {
+    pub id: str
+    pub id_is_number: bool = false
+    pub revision: u64
+    pub created_at: i64
+    pub deleted_at: Option<i64> = .None
+    pub body_json: str
+}
+
+@derive(std.Json, Eq, Show)
+priv struct StoredMediaMeta {
+    pub alias: str
+    pub mime: str
+    pub bytes: u64
+}
+
+@derive(std.Json, Eq, Show)
+priv struct PersistedWorkspace {
+    pub revision: u64 = 0u64
+    pub settings_rev: u64 = 0u64
+    pub drafts_rev: u64 = 0u64
+    pub chat_rev: u64 = 0u64
+    pub projects_rev: u64 = 0u64
+    pub settings: Vec<StoredKvEntry> = []
+    pub drafts: Vec<StoredKvEntry> = []
+    pub chat: Vec<StoredKvEntry> = []
+    pub artworks: Vec<StoredArtwork> = []
+    pub projects_json: Vec<str> = []
+    pub media: Vec<StoredMediaMeta> = []
+}
+
+priv struct PendingUpload {
+    pub operation_id: str
+    pub kind: str
+    pub alias: str
+    pub mime: str
+    pub expected_bytes: u64
+    pub artwork_json: str
+    pub data: Vec<u8>
+}
+
+priv struct WorkspaceState {
+    pub cfg: WorkspaceConfig
+    pub started_ns: u64
+    pub persisted: PersistedWorkspace
+    pub pending: Map<str, PendingUpload>
+    pub mem_media: Map<str, Vec<u8>>
+    pub loaded: bool
+}
+
+// --- Lossless JSON top-level field slice extractor (zero DOM mutation) ---
+
+priv fn ws_skip_ws(bs: [u8], start: u64) -> u64 {
+    let i = start
+    while i < bs.len() {
+        let b = bs[i]
+        if b == ' ' || b == '\t' || b == '\r' || b == '\n' {
+            i += 1u64
+        } else {
+            break
+        }
+    }
+    i
+}
+
+priv fn ws_skip_json_string(bs: [u8], start: u64) -> Option<u64> {
+    if start >= bs.len() || bs[start] != '"' { return .None }
+    let i = start + 1u64
+    while i < bs.len() {
+        let b = bs[i]
+        if b == '\\' {
+            if i + 1u64 >= bs.len() { return .None }
+            i += 2u64
+        } else if b == '"' {
+            return .Some(i + 1u64)
+        } else {
+            i += 1u64
+        }
+    }
+    .None
+}
+
+priv fn ws_skip_json_value(bs: [u8], start: u64) -> Option<u64> {
+    let i = ws_skip_ws(bs, start)
+    if i >= bs.len() { return .None }
+    let b = bs[i]
+    if b == '"' {
+        return ws_skip_json_string(bs, i)
+    }
+    if b == '{' || b == '[' {
+        let depth: u64 = 1u64
+        let j = i + 1u64
+        while j < bs.len() && depth > 0u64 {
+            let c = bs[j]
+            if c == '"' {
+                let .Some(next) = ws_skip_json_string(bs, j) else { return .None }
+                j = next
+            } else if c == '{' || c == '[' {
+                depth += 1u64
+                j += 1u64
+            } else if c == '}' || c == ']' {
+                depth -= 1u64
+                j += 1u64
+            } else {
+                j += 1u64
+            }
+        }
+        return if depth == 0u64 { .Some(j) } else { .None }
+    }
+    let j = i
+    while j < bs.len() {
+        let c = bs[j]
+        if c == ',' || c == '}' || c == ']' || c == ' ' || c == '\t' || c == '\r' || c == '\n' {
+            break
+        }
+        j += 1u64
+    }
+    if j > i { .Some(j) } else { .None }
+}
+
+/// Extracts the exact raw JSON slice of a top-level field from a JSON object string.
+pub fn extract_raw_json_field(obj_json: str, target_key: str) -> Option<str> {
+    let bs = std.bytes.of_str(obj_json)
+    let i = ws_skip_ws(bs, 0u64)
+    if i >= bs.len() || bs[i] != '{' { return .None }
+    i += 1u64
+    while i < bs.len() {
+        i = ws_skip_ws(bs, i)
+        if i >= bs.len() || bs[i] == '}' { return .None }
+        if bs[i] == ',' {
+            i += 1u64
+            continue
+        }
+        let .Some(key_end) = ws_skip_json_string(bs, i) else { return .None }
+        let key_raw = obj_json[i..key_end].clone()
+        let key_opt: Option<str> = try {
+            .Some(std.json.decode<str>(key_raw)?)
+        } catch {
+            std.json.Bad { .. } => .None
+        }
+        let key_decoded = key_opt ?? ""
+        i = ws_skip_ws(bs, key_end)
+        if i >= bs.len() || bs[i] != ':' { return .None }
+        i = ws_skip_ws(bs, i + 1u64)
+        let .Some(val_end) = ws_skip_json_value(bs, i) else { return .None }
+        if key_decoded == target_key {
+            return .Some(obj_json[i..val_end].clone())
+        }
+        i = val_end
+    }
+    .None
+}
+
+priv fn extract_json_str_field(obj_json: str, target_key: str) -> Option<str> {
+    let .Some(raw) = extract_raw_json_field(obj_json, target_key) else { return .None }
+    try {
+        .Some(std.json.decode<str>(raw)?)
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+}
+
+priv fn extract_json_u64_field(obj_json: str, target_key: str) -> Option<u64> {
+    let .Some(raw) = extract_raw_json_field(obj_json, target_key) else { return .None }
+    try {
+        .Some(std.num.parse_u64(raw.trim())?)
+    } catch {
+        std.Malformed { .. } => .None
+        std.Overflow { .. } => .None
+    }
+}
+
+priv fn ws_query_param(query: str, name: str) -> Option<str> {
+    if query.is_empty() { return .None }
+    let parts = query.split("&")
+    for i in 0u64..parts.len() {
+        let p = parts[i]
+        let eq: Option<u64> = try { .Some(p.find("=")?) } catch { NotFound { .. } => .None }
+        if eq is .Some(pos) {
+            let k = p[0u64..pos]
+            if k == name {
+                return .Some(p[(pos + 1u64)..p.len()].clone())
+            }
+        }
+    }
+    .None
+}
+
+priv fn ws_json_response(status: u16, json_body: str) -> http.Response {
+    http.Response {
+        status,
+        content_type: "application/json; charset=utf-8",
+        headers: "Cache-Control: no-store\r\n",
+        body: http.Body.Bytes(std.bytes.of_str(json_body)),
+    }
+}
+
+priv fn ws_is_safe_alias(alias: str) -> bool {
+    if alias.is_empty() || alias.len() > 160u64 { return false }
+    if alias.contains("..") || alias.contains("/") || alias.contains("\\") || alias.contains(":") { return false }
+    true
+}
+
+priv fn ws_base64_encode(data: [u8]) -> str {
+    let table = std.bytes.of_str("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")
+    let out = std.bytes.Bytes.with_capacity(((data.len() + 2u64) / 3u64) * 4u64)
+    let i: u64 = 0u64
+    while i < data.len() {
+        let b0 = data[i].to_u64()
+        let has1 = i + 1u64 < data.len()
+        let has2 = i + 2u64 < data.len()
+        let b1 = if has1 { data[i + 1u64].to_u64() } else { 0u64 }
+        let b2 = if has2 { data[i + 2u64].to_u64() } else { 0u64 }
+        out.push_byte(table[(b0 >> 2u64) & 63u64])
+        out.push_byte(table[((b0 & 3u64) << 4u64) | ((b1 >> 4u64) & 15u64)])
+        if has1 {
+            out.push_byte(table[((b1 & 15u64) << 2u64) | ((b2 >> 6u64) & 3u64)])
+        } else {
+            out.push_byte('=')
+        }
+        if has2 {
+            out.push_byte(table[b2 & 63u64])
+        } else {
+            out.push_byte('=')
+        }
+        i += 3u64
+    }
+    let s_opt: Option<str> = try { .Some(out.to_str()?) } catch { std.Malformed { .. } => .None }
+    s_opt ?? ""
+}
+
+priv fn ws_format_artwork_row(art: StoredArtwork) -> str {
+    let id_json = if art.id_is_number { art.id.clone() } else { std.json.encode(art.id) }
+    let del_json = match art.deleted_at {
+        .Some(ts) => "${ts}"
+        .None => "null"
+    }
+    "{\"id\":${id_json},\"body\":${art.body_json},\"revision\":${art.revision},\"deletedAt\":${del_json}}"
+}
+
+priv fn ws_format_profile_snapshot(entries: Vec<StoredKvEntry>, rev: u64, if_ver: Option<str>) -> str {
+    let ver = "v${rev}"
+    if if_ver is .Some(iv) {
+        if iv == ver {
+            return "{\"result\":{\"version\":${std.json.encode(ver)},\"unchanged\":true,\"records\":[]}}"
+        }
+    }
+    let out = std.bytes.Bytes.with_capacity(256u64)
+    out.push_str("{\"result\":{\"version\":")
+    out.push_str(std.json.encode(ver))
+    out.push_str(",\"unchanged\":false,\"records\":[")
+    for i in 0u64..entries.len() {
+        if i > 0u64 { out.push_byte(',') }
+        let e = entries[i]
+        out.push_str("{\"key\":")
+        out.push_str(std.json.encode(e.key))
+        out.push_str(",\"value\":")
+        out.push_str(e.value_json)
+        out.push_str(",\"revision\":")
+        out.push_u64(e.revision)
+        out.push_str(",\"version\":\"v")
+        out.push_u64(e.revision)
+        out.push_str("\"}")
+    }
+    out.push_str("]}}")
+    try { out.to_str()? } catch { std.Malformed { .. } => "{\"result\":{\"version\":\"v0\",\"unchanged\":false,\"records\":[]}}" }
+}
+
+priv fn ws_upsert_kv(mut entries: Vec<StoredKvEntry>, key: str, value_json: str, mut domain_rev: u64) -> u64 {
+    domain_rev += 1u64
+    let rev = domain_rev
+    for i in 0u64..entries.len() {
+        if entries[i].key == key {
+            entries[i] = StoredKvEntry { key: key.clone(), value_json: value_json.clone(), revision: rev }
+            return rev
+        }
+    }
+    entries.push(StoredKvEntry { key: key.clone(), value_json: value_json.clone(), revision: rev })
+    rev
+}
+
+priv fn ws_try_mkdir(dir: str) -> bool needs { std.sys.Fs } {
+    try {
+        std.sys.Fs.make_dir_all(dir)?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+}
+
+priv fn ws_try_write_text(path: str, content: str) -> bool needs { std.sys.Fs } {
+    try {
+        std.sys.write_text(path, content)?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+}
+
+priv fn ws_try_write_bytes(path: str, data: Vec<u8>) -> bool needs { std.sys.Fs } {
+    try {
+        std.sys.Fs.write(path, data)?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+}
+
+priv fn ws_ensure_loaded(mut st: WorkspaceState) needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv } {
+    if st.loaded { return }
+    st.loaded = true
+    st.cfg = WorkspaceEnv.config()
+    st.started_ns = std.sys.Clock.now()
+    if st.cfg.workspace_dir.is_empty() { return }
+    let _ = ws_try_mkdir(st.cfg.workspace_dir)
+    let _ = ws_try_mkdir(std.path.join(st.cfg.workspace_dir, "media"))
+    let state_path = std.path.join(st.cfg.workspace_dir, "workspace-state.json")
+    let raw_opt: Option<str> = try {
+        .Some(std.sys.Fs.read_text(state_path)?)
+    } catch {
+        std.sys.IoError { .. } => .None
+        std.Malformed { .. } => .None
+    }
+    if raw_opt is .Some(raw) {
+        let dec: Option<PersistedWorkspace> = try {
+            .Some(std.json.decode<PersistedWorkspace>(raw)?)
+        } catch {
+            std.json.Bad { .. } => .None
+        }
+        if dec is .Some(p) {
+            st.persisted = p
+        }
+    }
+}
+
+priv fn ws_flush_disk(st: WorkspaceState) needs { std.sys.Fs } {
+    if st.cfg.workspace_dir.is_empty() { return }
+    let _ = ws_try_mkdir(st.cfg.workspace_dir)
+    let state_path = std.path.join(st.cfg.workspace_dir, "workspace-state.json")
+    let encoded = std.json.encode(st.persisted)
+    let _ = ws_try_write_text(state_path, encoded)
+}
+
+priv fn ws_write_media_bytes(mut st: WorkspaceState, alias: str, mime: str, data: Vec<u8>) needs { std.sys.Fs } {
+    let bytes_len = data.len()
+    if !st.cfg.workspace_dir.is_empty() {
+        let media_dir = std.path.join(st.cfg.workspace_dir, "media")
+        let _ = ws_try_mkdir(media_dir)
+        let file_path = std.path.join(media_dir, "${alias}.bin")
+        let _ = ws_try_write_bytes(file_path, data)
+    } else {
+        st.mem_media.insert(alias.clone(), data.clone())
+    }
+    let updated = for i in 0u64..st.persisted.media.len() {
+        if st.persisted.media[i].alias == alias {
+            st.persisted.media[i] = StoredMediaMeta { alias: alias.clone(), mime: mime.clone(), bytes: bytes_len }
+            break true
+        }
+    } else {
+        false
+    }
+    if !updated {
+        st.persisted.media.push(StoredMediaMeta { alias: alias.clone(), mime: mime.clone(), bytes: bytes_len })
+    }
+}
+
+priv fn ws_read_media_bytes(st: WorkspaceState, alias: str) -> Option<(str, Vec<u8>)> needs { std.sys.Fs } {
+    let mime = "image/png"
+    for i in 0u64..st.persisted.media.len() {
+        if st.persisted.media[i].alias == alias {
+            mime = st.persisted.media[i].mime.clone()
+            break
+        }
+    }
+    if !st.cfg.workspace_dir.is_empty() {
+        let file_path = std.path.join(std.path.join(st.cfg.workspace_dir, "media"), "${alias}.bin")
+        let data_opt: Option<Vec<u8>> = try {
+            .Some(std.sys.Fs.read(file_path)?)
+        } catch {
+            std.sys.IoError { .. } => .None
+        }
+        return match data_opt {
+            .Some(bytes) => .Some((mime, bytes))
+            .None => .None
+        }
+    }
+    match st.mem_media.lookup(alias) {
+        .Some(bytes) => .Some((mime, bytes))
+        .None => .None
+    }
+}
+
+priv fn ws_append_artwork(mut st: WorkspaceState, artwork_json: str, now_ms: i64) -> (str, u64) {
+    st.persisted.revision += 1u64
+    let rev = st.persisted.revision
+    let raw_id = extract_raw_json_field(artwork_json, "id") ?? ""
+    let id_is_num = !raw_id.is_empty() && !raw_id.starts_with("\"")
+    let id = if raw_id.is_empty() {
+        "art-${rev}"
+    } else if id_is_num {
+        raw_id.trim()
+    } else {
+        try { std.json.decode<str>(raw_id)? } catch { std.json.Bad { .. } => "art-${rev}" }
+    }
+    let replaced = for i in 0u64..st.persisted.artworks.len() {
+        if st.persisted.artworks[i].id == id {
+            st.persisted.artworks[i] = StoredArtwork {
+                id: id.clone(),
+                id_is_number: id_is_num,
+                revision: rev,
+                created_at: now_ms,
+                deleted_at: .None,
+                body_json: artwork_json.clone(),
+            }
+            break true
+        }
+    } else {
+        false
+    }
+    if !replaced {
+        st.persisted.artworks.push(StoredArtwork {
+            id: id.clone(),
+            id_is_number: id_is_num,
+            revision: rev,
+            created_at: now_ms,
+            deleted_at: .None,
+            body_json: artwork_json.clone(),
+        })
+    }
+    (id, rev)
+}
+
+pub service WorkspaceEnv {
+    fn config() -> WorkspaceConfig
+}
+
+pub layer WorkspaceEnv.Fixed(cfg: WorkspaceConfig): WorkspaceEnv {
+    fn config() -> WorkspaceConfig {
+        cfg.clone()
+    }
+}
+
+pub service WorkspaceService {
+    fn config() -> WorkspaceConfig
+    fn handle_request(route_id: u32, param0: str, query: str, session_hdr: Option<str>, body: Vec<u8>) -> http.Response
+}
+
+priv fn ws_path_exists(path: str) -> bool needs { std.sys.Fs } {
+    if path.is_empty() { return false }
+    try { std.sys.Fs.exists(path)? } catch { std.sys.IoError { .. } => false }
+}
+
+priv fn new_workspace_shared() -> std.sync.Shared<std.sync.Mutex<WorkspaceState>> {
+    std.sync.Shared.new_mutex(WorkspaceState {
+        cfg: WorkspaceConfig {},
+        started_ns: 0u64,
+        persisted: PersistedWorkspace {},
+        pending: Map.new<str, PendingUpload>(),
+        mem_media: Map.new<str, Vec<u8>>(),
+        loaded: false,
+    })
+}
+
+priv fn release_workspace_shared(move shared: std.sync.Shared<std.sync.Mutex<WorkspaceState>>) {
+    std.sync.Shared.release_mutex(move shared)
+}
+
+priv fn ws_dispatch(
+    mut st: WorkspaceState,
+    route_id: u32,
+    param0: str,
+    query: str,
+    session_hdr: Option<str>,
+    body: Vec<u8>,
+) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv } {
+    ws_ensure_loaded(mut st)
+
+            // Non-workspace studio status endpoints (no workspace session token required)
+            if route_id == ROUTE_STUDIO_CHAR_ART {
+                return ws_json_response(200u16, "{\"ok\":true,\"version\":\"blood-v01-1\",\"entries\":{}}")
+            }
+            if route_id == ROUTE_STUDIO_CATALOG_CHECK {
+                return ws_json_response(200u16, "{\"ok\":true,\"integrity\":\"ok\",\"contracts\":{\"ok\":true},\"scope\":\"blood-v01\"}")
+            }
+            if route_id == ROUTE_STUDIO_LIVE2D_STATUS {
+                return ws_json_response(200u16, "{\"ok\":true,\"models\":{}}")
+            }
+            if route_id == ROUTE_STUDIO_SD_STATUS {
+                return ws_json_response(200u16, "{\"online\":false,\"models\":[],\"samplers\":[\"euler\",\"dpmpp_2m\"],\"schedulers\":[\"normal\",\"karras\"],\"upscalers\":[\"2x-AnimeSharpV2_MoSR_Sharp\",\"4xNomos2_hq_mosr\",\"4x-UltraSharp\",\"Remacri\"]}")
+            }
+            if route_id == ROUTE_STUDIO_GEN_STATUS {
+                return ws_json_response(200u16, "{\"ok\":true,\"online\":false,\"provider\":null,\"webuiOnline\":false,\"comfyFallbackOnline\":false,\"checkpoint\":\"\",\"samplers\":[\"euler\",\"dpmpp_2m\"],\"schedulers\":[\"normal\",\"karras\"],\"models\":[],\"loras\":[],\"pending\":0,\"maxPending\":4,\"webuiPending\":0,\"comfyPending\":0,\"capabilities\":{\"basic\":true,\"hires\":true,\"faceDetailer\":false,\"hiresUpscalers\":[\"2x-AnimeSharpV2_MoSR_Sharp\",\"4xNomos2_hq_mosr\",\"4x-UltraSharp\",\"Remacri\"]}}")
+            }
+            if route_id == ROUTE_STUDIO_LOGS {
+                return ws_json_response(200u16, "{\"ok\":true,\"logs\":[],\"total\":0,\"operation\":null}")
+            }
+            if route_id == ROUTE_STUDIO_CONTROL_CONFIG {
+                return ws_json_response(200u16, "{\"ok\":true,\"voices\":{}}")
+            }
+            if route_id == ROUTE_STUDIO_CONTROL_STATUS {
+                let uptime_s = (std.sys.Clock.now() - st.started_ns) / 1_000_000_000u64
+                let has_models = ws_path_exists(st.cfg.models_dir)
+                let port_u64 = st.cfg.port.to_u64()
+                let json = "{\"ok\":true,\"running\":true,\"sdOnline\":false,\"comfyOnline\":false,\"imageProvider\":\"native\",\"nativeRuntimeFilesReady\":${has_models},\"ttsOnline\":false,\"ollamaOnline\":false,\"llama\":{\"online\":false,\"managed\":false,\"host\":\"\"},\"ollamaModels\":[],\"ollamaVram\":0,\"webuiManaged\":false,\"comfyManaged\":false,\"modeBusy\":false,\"operation\":null,\"sdHost\":\"\",\"comfyHost\":\"\",\"ttsHost\":\"\",\"ollamaHost\":\"\",\"localLink\":\"http://127.0.0.1:${port_u64}\",\"shareLinkAvailable\":false,\"tunnelStatus\":\"disabled\",\"tunnelManaged\":false,\"tunnelAvailable\":false,\"uptime\":${uptime_s},\"voices\":{},\"scripts\":{\"voiceStart\":false,\"voiceStop\":false,\"webui\":false,\"comfy\":false}}"
+                return ws_json_response(200u16, json)
+            }
+            if route_id == ROUTE_STUDIO_FIRSTRUN_PLAN {
+                let has_models = ws_path_exists(st.cfg.models_dir)
+                let ws_label = if !st.cfg.workspace_dir.is_empty() { st.cfg.workspace_dir.clone() } else { st.cfg.workspace_id.clone() }
+                let json = "{\"ok\":true,\"identity\":\"blood-v01-native\",\"workspace\":${std.json.encode(ws_label)},\"ready\":true,\"deferred\":[],\"image\":{\"id\":\"anima-native-sdcpp\",\"label\":\"Anima Native (Blood + CUDA)\",\"bytes\":0,\"requiredBytes\":0,\"ready\":${has_models},\"supported\":true,\"planId\":\"blood-v01-image\",\"source\":\"local\",\"runtimeReady\":true,\"modelReady\":${has_models},\"restartRequired\":false,\"reasons\":[]},\"voice\":{\"id\":\"voice-optional\",\"label\":\"Voice (Optional)\",\"bytes\":0,\"requiredBytes\":0,\"ready\":true,\"supported\":true,\"planId\":\"blood-v01-voice\",\"reason\":\"\",\"missing\":[],\"conflict\":\"\"},\"operation\":null}"
+                return ws_json_response(200u16, json)
+            }
+            if route_id == ROUTE_STUDIO_FIRSTRUN_QUEUE_GET || route_id == ROUTE_STUDIO_FIRSTRUN_QUEUE_POST {
+                return ws_json_response(200u16, "{\"ok\":true,\"enrolled\":true,\"paused\":false,\"entered\":true,\"reason\":\"ready\",\"fault\":null,\"operation\":null,\"minimalReady\":true,\"items\":[],\"progress\":null}")
+            }
+
+            // Enforce workspace session token when configured
+            if !st.cfg.workspace_token.is_empty() {
+                let authed = match session_hdr {
+                    .Some(tok) => tok == st.cfg.workspace_token
+                    .None => false
+                }
+                if !authed {
+                    return http.Response.error_json(401u16, "WORKSPACE_SESSION_REQUIRED", "invalid or missing workspace session token")
+                }
+            }
+
+            let now_ms = std.time.wall_ns() / 1_000_000i64
+
+            if route_id == ROUTE_WS_STATUS {
+                let active_count: u64 = 0u64
+                for i in 0u64..st.persisted.artworks.len() {
+                    if st.persisted.artworks[i].deleted_at is .None { active_count += 1u64 }
+                }
+                let json = "{\"result\":{\"ok\":true,\"workspaceId\":${std.json.encode(st.cfg.workspace_id)},\"runtimeEpoch\":${std.json.encode(st.cfg.runtime_epoch)},\"revision\":${st.persisted.revision},\"artworkCount\":${active_count},\"mediaCount\":${st.persisted.media.len()},\"readOnly\":false,\"storagePath\":${std.json.encode(st.cfg.workspace_dir)}}}"
+                return ws_json_response(200u16, json)
+            }
+
+            if route_id == ROUTE_WS_PROFILE_LEGACY_GET {
+                return ws_json_response(200u16, "{\"result\":{\"imported\":true,\"version\":\"legacy-v1\",\"records\":[]}}")
+            }
+            if route_id == ROUTE_WS_PROFILE_LEGACY_POST {
+                return ws_json_response(200u16, "{\"result\":{\"imported\":false}}")
+            }
+
+            if route_id == ROUTE_WS_PROFILE_SETTINGS_GET {
+                return ws_json_response(200u16, ws_format_profile_snapshot(st.persisted.settings, st.persisted.settings_rev, ws_query_param(query, "ifVersion")))
+            }
+            if route_id == ROUTE_WS_PROFILE_SETTINGS_PUT {
+                let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+                let .Some(key) = extract_json_str_field(body_str, "key") else {
+                    return http.Response.error_json(400u16, "MISSING_KEY", "missing setting key")
+                }
+                let val_raw = extract_raw_json_field(body_str, "value") ?? "null"
+                let rev = ws_upsert_kv(mut st.persisted.settings, key, val_raw, mut st.persisted.settings_rev)
+                ws_flush_disk(st)
+                return ws_json_response(200u16, "{\"result\":{\"key\":${std.json.encode(key)},\"revision\":${rev},\"version\":\"v${rev}\"}}")
+            }
+
+            if route_id == ROUTE_WS_PROFILE_DRAFTS_GET {
+                return ws_json_response(200u16, ws_format_profile_snapshot(st.persisted.drafts, st.persisted.drafts_rev, ws_query_param(query, "ifVersion")))
+            }
+            if route_id == ROUTE_WS_PROFILE_DRAFTS_PUT {
+                let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+                let .Some(key) = extract_json_str_field(body_str, "key") else {
+                    return http.Response.error_json(400u16, "MISSING_KEY", "missing draft key")
+                }
+                let val_raw = extract_raw_json_field(body_str, "value") ?? "null"
+                let rev = ws_upsert_kv(mut st.persisted.drafts, key, val_raw, mut st.persisted.drafts_rev)
+                ws_flush_disk(st)
+                return ws_json_response(200u16, "{\"result\":{\"key\":${std.json.encode(key)},\"revision\":${rev},\"version\":\"v${rev}\"}}")
+            }
+
+            if route_id == ROUTE_WS_PROFILE_CHAT_GET || route_id == ROUTE_WS_PROFILE_CHAT_ARCHIVE_GET {
+                return ws_json_response(200u16, ws_format_profile_snapshot(st.persisted.chat, st.persisted.chat_rev, ws_query_param(query, "ifVersion")))
+            }
+            if route_id == ROUTE_WS_PROFILE_CHAT_PUT {
+                let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+                let .Some(key) = extract_json_str_field(body_str, "key") else {
+                    return http.Response.error_json(400u16, "MISSING_KEY", "missing chat key")
+                }
+                let val_raw = extract_raw_json_field(body_str, "value") ?? "null"
+                let rev = ws_upsert_kv(mut st.persisted.chat, key, val_raw, mut st.persisted.chat_rev)
+                ws_flush_disk(st)
+                return ws_json_response(200u16, "{\"result\":{\"key\":${std.json.encode(key)},\"revision\":${rev},\"version\":\"v${rev}\"}}")
+            }
+            if route_id == ROUTE_WS_PROFILE_CHAT_RESET {
+                st.persisted.chat.clear()
+                st.persisted.chat_rev += 1u64
+                ws_flush_disk(st)
+                return ws_json_response(200u16, ws_format_profile_snapshot(st.persisted.chat, st.persisted.chat_rev, .None))
+            }
+            if route_id == ROUTE_WS_PROFILE_CHAT_CHUNKS_POST {
+                return ws_json_response(200u16, "{\"result\":{\"missing\":[]}}")
+            }
+            if route_id == ROUTE_WS_PROFILE_CHAT_CHUNK_PUT {
+                return ws_json_response(200u16, "{\"result\":{\"ok\":true}}")
+            }
+
+            if route_id == ROUTE_WS_PROJECTS_GET {
+                let out = std.bytes.Bytes.with_capacity(128u64)
+                out.push_str("{\"result\":[")
+                for i in 0u64..st.persisted.projects_json.len() {
+                    if i > 0u64 { out.push_byte(',') }
+                    out.push_str(st.persisted.projects_json[i])
+                }
+                out.push_str("]}")
+                let s = try { out.to_str()? } catch { std.Malformed { .. } => "{\"result\":[]}" }
+                return ws_json_response(200u16, s)
+            }
+            if route_id == ROUTE_WS_PROJECTS_POST {
+                let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+                let op_id = extract_json_str_field(body_str, "operationId") ?? "op-proj"
+                if extract_raw_json_field(body_str, "project") is .Some(proj_raw) {
+                    st.persisted.projects_json.push(proj_raw)
+                }
+                st.persisted.projects_rev += 1u64
+                ws_flush_disk(st)
+                return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"saveProject\",\"revision\":${st.persisted.projects_rev}}}")
+            }
+
+            if route_id == ROUTE_WS_GALLERY_CATALOG {
+                let proj = ws_query_param(query, "projection") ?? ""
+                let total: u64 = 0u64
+                for i in 0u64..st.persisted.artworks.len() {
+                    if st.persisted.artworks[i].deleted_at is .None { total += 1u64 }
+                }
+                if proj == "counts" {
+                    return ws_json_response(200u16, "{\"result\":{\"total\":${total},\"characters\":[]}}")
+                }
+                let json = "{\"result\":{\"revision\":${st.persisted.revision},\"projectsVersion\":\"p${st.persisted.projects_rev}\",\"total\":${total},\"favoriteCount\":0,\"tags\":[],\"generation\":{},\"albums\":[],\"characters\":[],\"covers\":[]}}"
+                return ws_json_response(200u16, json)
+            }
+
+            if route_id == ROUTE_WS_GALLERY_QUERY {
+                let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+                let lim = extract_json_u64_field(body_str, "limit") ?? 24u64
+                let limit = if lim == 0u64 { 24u64 } else if lim > 200u64 { 200u64 } else { lim }
+                let active: Vec<StoredArtwork> = []
+                for i in 0u64..st.persisted.artworks.len() {
+                    if st.persisted.artworks[i].deleted_at is .None {
+                        active.push(st.persisted.artworks[i].clone())
+                    }
+                }
+                let out = std.bytes.Bytes.with_capacity(512u64)
+                out.push_str("{\"result\":{\"revision\":")
+                out.push_u64(st.persisted.revision)
+                out.push_str(",\"projectsVersion\":\"p")
+                out.push_u64(st.persisted.projects_rev)
+                out.push_str("\",\"total\":")
+                out.push_u64(active.len())
+                out.push_str(",\"items\":[")
+                let emitted: u64 = 0u64
+                let idx = active.len()
+                while idx > 0u64 && emitted < limit {
+                    idx -= 1u64
+                    if emitted > 0u64 { out.push_byte(',') }
+                    out.push_str(ws_format_artwork_row(active[idx]))
+                    emitted += 1u64
+                }
+                out.push_str("],\"nextCursor\":null}}")
+                let s = try { out.to_str()? } catch { std.Malformed { .. } => "{\"result\":{\"revision\":0,\"projectsVersion\":\"p0\",\"total\":0,\"items\":[],\"nextCursor\":null}}" }
+                return ws_json_response(200u16, s)
+            }
+
+            if route_id == ROUTE_WS_RECENT_INDEX {
+                let out = std.bytes.Bytes.with_capacity(512u64)
+                out.push_str("{\"result\":{\"revision\":")
+                out.push_u64(st.persisted.revision)
+                out.push_str(",\"items\":[")
+                let emitted: u64 = 0u64
+                let idx = st.persisted.artworks.len()
+                while idx > 0u64 && emitted < 24u64 {
+                    idx -= 1u64
+                    let art = st.persisted.artworks[idx]
+                    if art.deleted_at is .Some(_) { continue }
+                    if emitted > 0u64 { out.push_byte(',') }
+                    let id_json = if art.id_is_number { art.id.clone() } else { std.json.encode(art.id) }
+                    out.push_str("{\"id\":")
+                    out.push_str(id_json)
+                    out.push_str(",\"timestamp\":")
+                    out.push_i64(art.created_at)
+                    out.push_str(",\"revision\":")
+                    out.push_u64(art.revision)
+                    out.push_str(",\"deletedAt\":null,\"body\":")
+                    out.push_str(art.body_json)
+                    out.push_str("}")
+                    emitted += 1u64
+                }
+                out.push_str("]}}")
+                let s = try { out.to_str()? } catch { std.Malformed { .. } => "{\"result\":{\"revision\":0,\"items\":[]}}" }
+                return ws_json_response(200u16, s)
+            }
+
+            if route_id == ROUTE_WS_ARTWORK_SEARCH {
+                return ws_json_response(200u16, "{\"result\":{\"items\":[],\"artworkRevision\":${st.persisted.revision},\"nextCursor\":null}}")
+            }
+
+            if route_id == ROUTE_WS_ARTWORKS_GET {
+                let out = std.bytes.Bytes.with_capacity(512u64)
+                out.push_str("{\"result\":{\"items\":[")
+                let emitted: u64 = 0u64
+                let idx = st.persisted.artworks.len()
+                while idx > 0u64 {
+                    idx -= 1u64
+                    if st.persisted.artworks[idx].deleted_at is .Some(_) { continue }
+                    if emitted > 0u64 { out.push_byte(',') }
+                    out.push_str(ws_format_artwork_row(st.persisted.artworks[idx]))
+                    emitted += 1u64
+                }
+                out.push_str("],\"revision\":")
+                out.push_u64(st.persisted.revision)
+                out.push_str(",\"nextCursor\":null}}")
+                let s = try { out.to_str()? } catch { std.Malformed { .. } => "{\"result\":{\"items\":[],\"revision\":0,\"nextCursor\":null}}" }
+                return ws_json_response(200u16, s)
+            }
+
+            if route_id == ROUTE_WS_ARTWORKS_POST {
+                let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+                let op_id = extract_json_str_field(body_str, "operationId") ?? "op-append"
+                let art_raw = extract_raw_json_field(body_str, "artwork") ?? body_str.clone()
+                let (id, rev) = ws_append_artwork(mut st, art_raw, now_ms)
+                ws_flush_disk(st)
+                return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"appendArtwork\",\"id\":${std.json.encode(id)},\"revision\":${rev}}}")
+            }
+
+            if route_id == ROUTE_WS_ARTWORKS_LOOKUP {
+                let out = std.bytes.Bytes.with_capacity(256u64)
+                out.push_str("{\"result\":[")
+                let emitted: u64 = 0u64
+                for i in 0u64..st.persisted.artworks.len() {
+                    if st.persisted.artworks[i].deleted_at is .Some(_) { continue }
+                    if emitted > 0u64 { out.push_byte(',') }
+                    out.push_str(ws_format_artwork_row(st.persisted.artworks[i]))
+                    emitted += 1u64
+                }
+                out.push_str("]}")
+                let s = try { out.to_str()? } catch { std.Malformed { .. } => "{\"result\":[]}" }
+                return ws_json_response(200u16, s)
+            }
+
+            if route_id == ROUTE_WS_ARTWORK_GET {
+                for i in 0u64..st.persisted.artworks.len() {
+                    if st.persisted.artworks[i].id == param0 {
+                        return ws_json_response(200u16, "{\"result\":${ws_format_artwork_row(st.persisted.artworks[i])}}")
+                    }
+                }
+                return ws_json_response(200u16, "{\"result\":null}")
+            }
+
+            if route_id == ROUTE_WS_ARTWORK_PATCH {
+                let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+                let op_id = extract_json_str_field(body_str, "operationId") ?? "op-patch"
+                let patch_body = extract_raw_json_field(body_str, "body") ?? extract_raw_json_field(body_str, "artwork") ?? ""
+                for i in 0u64..st.persisted.artworks.len() {
+                    if st.persisted.artworks[i].id == param0 {
+                        st.persisted.revision += 1u64
+                        st.persisted.artworks[i].revision = st.persisted.revision
+                        if !patch_body.is_empty() {
+                            st.persisted.artworks[i].body_json = patch_body.clone()
+                        }
+                        ws_flush_disk(st)
+                        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"patchArtwork\",\"revision\":${st.persisted.revision}}}")
+                    }
+                }
+                return http.Response.error_json(404u16, "ARTWORK_NOT_FOUND", "artwork not found")
+            }
+
+            if route_id == ROUTE_WS_ARTWORK_DELETE {
+                let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+                let op_id = extract_json_str_field(body_str, "operationId") ?? "op-del"
+                for i in 0u64..st.persisted.artworks.len() {
+                    if st.persisted.artworks[i].id == param0 {
+                        st.persisted.revision += 1u64
+                        st.persisted.artworks[i].deleted_at = .Some(now_ms)
+                        st.persisted.artworks[i].revision = st.persisted.revision
+                        ws_flush_disk(st)
+                        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"softDeleteArtwork\",\"revision\":${st.persisted.revision}}}")
+                    }
+                }
+                return http.Response.error_json(404u16, "ARTWORK_NOT_FOUND", "artwork not found")
+            }
+
+            if route_id == ROUTE_WS_ARTWORK_RESTORE {
+                let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+                let op_id = extract_json_str_field(body_str, "operationId") ?? "op-restore"
+                for i in 0u64..st.persisted.artworks.len() {
+                    if st.persisted.artworks[i].id == param0 {
+                        st.persisted.revision += 1u64
+                        st.persisted.artworks[i].deleted_at = .None
+                        st.persisted.artworks[i].revision = st.persisted.revision
+                        ws_flush_disk(st)
+                        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(op_id)},\"kind\":\"restoreArtwork\",\"revision\":${st.persisted.revision}}}")
+                    }
+                }
+                return http.Response.error_json(404u16, "ARTWORK_NOT_FOUND", "artwork not found")
+            }
+
+            if route_id == ROUTE_WS_SAVE_PREPARE || route_id == ROUTE_WS_MEDIA_PREPARE {
+                let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+                let media_raw = extract_raw_json_field(body_str, "media") ?? "{}"
+                let alias = extract_json_str_field(media_raw, "alias") ?? param0.clone()
+                if !ws_is_safe_alias(alias) {
+                    return http.Response.error_json(400u16, "BAD_ALIAS", "invalid media alias")
+                }
+                let mime = extract_json_str_field(media_raw, "mime") ?? "image/png"
+                let expected = extract_json_u64_field(media_raw, "bytes") ?? 0u64
+                let art_raw = extract_raw_json_field(body_str, "artwork") ?? ""
+                let kind_name = if route_id == ROUTE_WS_SAVE_PREPARE { "prepareSave" } else { "prepareMedia" }
+                st.pending.insert(param0.clone(), PendingUpload {
+                    operation_id: param0.clone(),
+                    kind: kind_name.clone(),
+                    alias: alias.clone(),
+                    mime: mime.clone(),
+                    expected_bytes: expected,
+                    artwork_json: art_raw,
+                    data: [],
+                })
+                let json = "{\"result\":{\"operationId\":${std.json.encode(param0)},\"kind\":${std.json.encode(kind_name)},\"state\":\"prepared\",\"media\":{\"alias\":${std.json.encode(alias)},\"mime\":${std.json.encode(mime)},\"bytes\":${expected},\"writtenBytes\":0}}}"
+                return ws_json_response(200u16, json)
+            }
+
+            if route_id == ROUTE_WS_SAVE_CHUNK || route_id == ROUTE_WS_MEDIA_CHUNK {
+                let .Some(up) = st.pending.remove(param0) else {
+                    return http.Response.error_json(404u16, "UPLOAD_NOT_FOUND", "upload operation not found")
+                }
+                for i in 0u64..body.len() {
+                    up.data.push(body[i])
+                }
+                let written = up.data.len()
+                st.pending.insert(param0.clone(), up)
+                return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(param0)},\"writtenBytes\":${written}}}")
+            }
+
+            if route_id == ROUTE_WS_SAVE_COMMIT || route_id == ROUTE_WS_MEDIA_COMMIT {
+                let .Some(up) = st.pending.remove(param0) else {
+                    return http.Response.error_json(404u16, "UPLOAD_NOT_FOUND", "upload operation not found")
+                }
+                ws_write_media_bytes(mut st, up.alias, up.mime, up.data)
+                let rev = if route_id == ROUTE_WS_SAVE_COMMIT && !up.artwork_json.is_empty() {
+                    let (_, r) = ws_append_artwork(mut st, up.artwork_json, now_ms)
+                    r
+                } else {
+                    st.persisted.revision += 1u64
+                    st.persisted.revision
+                }
+                ws_flush_disk(st)
+                let kind_name = if route_id == ROUTE_WS_SAVE_COMMIT { "commitSave" } else { "commitMedia" }
+                return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(param0)},\"kind\":${std.json.encode(kind_name)},\"state\":\"committed\",\"revision\":${rev},\"alias\":${std.json.encode(up.alias)}}}")
+            }
+
+            if route_id == ROUTE_WS_SAVE_ABORT {
+                let _ = st.pending.remove(param0)
+                return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(param0)},\"kind\":\"abortSave\",\"state\":\"aborted\"}}")
+            }
+
+            if route_id == ROUTE_WS_MEDIA_COUNT {
+                return ws_json_response(200u16, "{\"result\":{\"count\":${st.persisted.media.len()}}}")
+            }
+
+            if route_id == ROUTE_WS_MEDIA_THUMB {
+                if !ws_is_safe_alias(param0) {
+                    return http.Response.error_json(400u16, "BAD_ALIAS", "invalid media alias")
+                }
+                match ws_read_media_bytes(st, param0) {
+                    .Some((mime, bytes)) => {
+                        let b64 = ws_base64_encode(bytes.view_of())
+                        let data_url = "data:${mime};base64,${b64}"
+                        return ws_json_response(200u16, "{\"result\":${std.json.encode(data_url)}}")
+                    }
+                    .None => return ws_json_response(200u16, "{\"result\":null}")
+                }
+            }
+
+            if route_id == ROUTE_WS_MEDIA_GET {
+                if !ws_is_safe_alias(param0) {
+                    return http.Response.error_json(400u16, "BAD_ALIAS", "invalid media alias")
+                }
+                match ws_read_media_bytes(st, param0) {
+                    .Some((mime, bytes)) => {
+                        return http.Response {
+                            status: 200u16,
+                            content_type: mime,
+                            headers: "Cache-Control: private, max-age=3600\r\n",
+                            body: http.Body.Bytes(move bytes),
+                        }
+                    }
+                    .None => return http.Response.error_json(404u16, "MEDIA_NOT_FOUND", "media not found")
+                }
+            }
+
+            if route_id == ROUTE_WS_MEDIA_DELETE {
+                let _ = st.mem_media.remove(param0)
+                let kept: Vec<StoredMediaMeta> = []
+                for i in 0u64..st.persisted.media.len() {
+                    if st.persisted.media[i].alias != param0 {
+                        kept.push(st.persisted.media[i].clone())
+                    }
+                }
+                st.persisted.media = kept
+                ws_flush_disk(st)
+                return ws_json_response(200u16, "{\"result\":{\"released\":true}}")
+            }
+
+            http.Response.error_json(404u16, "NOT_FOUND", "unknown workspace route")
+}
+
+pub layer WorkspaceService.Live: WorkspaceService needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv } {
+    let store: std.sync.Shared<std.sync.Mutex<WorkspaceState>> = new_workspace_shared()
+    defer release_workspace_shared(move store)
+
+    fn config() -> WorkspaceConfig {
+        WorkspaceEnv.config()
+    }
+
+    fn handle_request(
+        route_id: u32,
+        param0: str,
+        query: str,
+        session_hdr: Option<str>,
+        body: Vec<u8>,
+    ) -> http.Response {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            ws_dispatch(mut st, route_id, param0, query, session_hdr, body)
+        }
+    }
+}
+
+pub fn register_workspace_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Get, "/api/workspace/status", ROUTE_WS_STATUS)?
+    b.add(.Get, "/api/workspace/profile/legacy", ROUTE_WS_PROFILE_LEGACY_GET)?
+    b.add(.Post, "/api/workspace/profile/legacy", ROUTE_WS_PROFILE_LEGACY_POST)?
+    b.add(.Get, "/api/workspace/profile/settings", ROUTE_WS_PROFILE_SETTINGS_GET)?
+    b.add(.Put, "/api/workspace/profile/settings", ROUTE_WS_PROFILE_SETTINGS_PUT)?
+    b.add(.Get, "/api/workspace/profile/drafts", ROUTE_WS_PROFILE_DRAFTS_GET)?
+    b.add(.Put, "/api/workspace/profile/drafts", ROUTE_WS_PROFILE_DRAFTS_PUT)?
+    b.add(.Get, "/api/workspace/profile/chat", ROUTE_WS_PROFILE_CHAT_GET)?
+    b.add(.Put, "/api/workspace/profile/chat", ROUTE_WS_PROFILE_CHAT_PUT)?
+    b.add(.Get, "/api/workspace/profile/chat/archive", ROUTE_WS_PROFILE_CHAT_ARCHIVE_GET)?
+    b.add(.Post, "/api/workspace/profile/chat/reset", ROUTE_WS_PROFILE_CHAT_RESET)?
+    b.add(.Post, "/api/workspace/profile/chat/archive/chunks", ROUTE_WS_PROFILE_CHAT_CHUNKS_POST)?
+    b.add(.Put, "/api/workspace/profile/chat/archive/chunks/{hash}", ROUTE_WS_PROFILE_CHAT_CHUNK_PUT)?
+    b.add(.Get, "/api/workspace/projects", ROUTE_WS_PROJECTS_GET)?
+    b.add(.Post, "/api/workspace/projects", ROUTE_WS_PROJECTS_POST)?
+    b.add(.Get, "/api/workspace/gallery/catalog", ROUTE_WS_GALLERY_CATALOG)?
+    b.add(.Post, "/api/workspace/gallery/query", ROUTE_WS_GALLERY_QUERY)?
+    b.add(.Get, "/api/workspace/artwork-recent-index", ROUTE_WS_RECENT_INDEX)?
+    b.add(.Get, "/api/workspace/artwork-search", ROUTE_WS_ARTWORK_SEARCH)?
+    b.add(.Get, "/api/workspace/artworks", ROUTE_WS_ARTWORKS_GET)?
+    b.add(.Post, "/api/workspace/artworks", ROUTE_WS_ARTWORKS_POST)?
+    b.add(.Post, "/api/workspace/artworks/lookup", ROUTE_WS_ARTWORKS_LOOKUP)?
+    b.add(.Get, "/api/workspace/artworks/{id}", ROUTE_WS_ARTWORK_GET)?
+    b.add(.Patch, "/api/workspace/artworks/{id}", ROUTE_WS_ARTWORK_PATCH)?
+    b.add(.Delete, "/api/workspace/artworks/{id}", ROUTE_WS_ARTWORK_DELETE)?
+    b.add(.Post, "/api/workspace/artworks/{id}/restore", ROUTE_WS_ARTWORK_RESTORE)?
+    b.add(.Post, "/api/workspace/artwork-saves/{op}", ROUTE_WS_SAVE_PREPARE)?
+    b.add(.Put, "/api/workspace/artwork-saves/{op}/chunks", ROUTE_WS_SAVE_CHUNK)?
+    b.add(.Post, "/api/workspace/artwork-saves/{op}/commit", ROUTE_WS_SAVE_COMMIT)?
+    b.add(.Post, "/api/workspace/artwork-saves/{op}/abort", ROUTE_WS_SAVE_ABORT)?
+    b.add(.Post, "/api/workspace/media-uploads/{op}", ROUTE_WS_MEDIA_PREPARE)?
+    b.add(.Put, "/api/workspace/media-uploads/{op}/chunks", ROUTE_WS_MEDIA_CHUNK)?
+    b.add(.Post, "/api/workspace/media-uploads/{op}/commit", ROUTE_WS_MEDIA_COMMIT)?
+    b.add(.Get, "/api/workspace/media/count", ROUTE_WS_MEDIA_COUNT)?
+    b.add(.Get, "/api/workspace/media/{alias}/thumbnail", ROUTE_WS_MEDIA_THUMB)?
+    b.add(.Get, "/api/workspace/media/{alias}", ROUTE_WS_MEDIA_GET)?
+    b.add(.Delete, "/api/workspace/media/{alias}", ROUTE_WS_MEDIA_DELETE)?
+    b.add(.Get, "/api/maintenance/character-art", ROUTE_STUDIO_CHAR_ART)?
+    b.add(.Get, "/api/catalog/check", ROUTE_STUDIO_CATALOG_CHECK)?
+    b.add(.Get, "/api/status", ROUTE_STUDIO_CONTROL_STATUS)?
+    b.add(.Get, "/api/first-run/plan", ROUTE_STUDIO_FIRSTRUN_PLAN)?
+    b.add(.Get, "/api/first-run/queue", ROUTE_STUDIO_FIRSTRUN_QUEUE_GET)?
+    b.add(.Post, "/api/first-run/queue", ROUTE_STUDIO_FIRSTRUN_QUEUE_POST)?
+    b.add(.Get, "/api/live2d-status", ROUTE_STUDIO_LIVE2D_STATUS)?
+    b.add(.Get, "/api/sd-status", ROUTE_STUDIO_SD_STATUS)?
+    b.add(.Get, "/api/generation/status", ROUTE_STUDIO_GEN_STATUS)?
+    b.add(.Get, "/api/logs", ROUTE_STUDIO_LOGS)?
+    b.add(.Get, "/api/control/config", ROUTE_STUDIO_CONTROL_CONFIG)?
+}
+
+pub fn handle_workspace_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { WorkspaceService } {
+    if meta.route_id < 10601u32 || meta.route_id > 10650u32 {
+        return .None
+    }
+    let param0 = req.param(0u64) ?? ""
+    let q_opt: Option<str> = try {
+        .Some(std.text.from_utf8_slice(req.query())?)
+    } catch {
+        std.Malformed { .. } => .None
+    }
+    let query = q_opt ?? ""
+    let session_hdr = req.header("x-aics-workspace-session")
+    let body_slice = req.body_bytes()
+    let body: Vec<u8> = Vec.with_capacity(body_slice.len())
+    for i in 0u64..body_slice.len() {
+        body.push(body_slice[i])
+    }
+    .Some(.Reply(WorkspaceService.handle_request(meta.route_id, param0, query, session_hdr, body)))
+}

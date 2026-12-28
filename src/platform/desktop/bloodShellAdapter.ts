@@ -262,6 +262,12 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
       case 'window_zoom_get': {
         return 1 as T
       }
+      case 'window_zoom_set': {
+        const next = typeof args?.value === 'number' && Number.isFinite(args.value)
+          ? Math.max(0.75, Math.min(2, args.value))
+          : 1
+        return next as T
+      }
       case 'set_ui_locale':
       case 'desktop_shell_task_progress':
       case 'desktop_shell_notify_task': {

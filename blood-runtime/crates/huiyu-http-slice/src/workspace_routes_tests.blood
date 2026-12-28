@@ -1,0 +1,99 @@
+namespace huiyu_http_slice
+
+priv fn resp_body_str(resp: http.Response) -> str {
+    match resp.body {
+        .Bytes(bs) => {
+            let opt: Option<str> = try { .Some(std.text.from_utf8_slice(bs.view_of())?) } catch { std.Malformed { .. } => .None }
+            opt ?? ""
+        }
+        .Text(s) => s.clone()
+        _ => ""
+    }
+}
+
+priv fn close_temp_dir(move t: std.r#test.TempDir) needs { std.sys.Fs } {
+    let _ = try {
+        std.r#test.TempDir.close(move t)?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+}
+
+test "WorkspaceService enforces session token, persists lossless settings/artworks, and serves studio status contracts" {
+    provide {
+        std.sys.SystemEnv,
+        std.sys.SystemFs,
+        std.sys.Clock.Live,
+    } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-ws-v01-")?
+        defer close_temp_dir(move tmp)
+        let tok = "blood_v01_workspace_session_token_000000001"
+        let cfg = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
+            models_dir: tmp.path().clone(),
+            workspace_id: "blood-v01",
+            runtime_epoch: "epoch-test-1",
+            workspace_token: tok.clone(),
+            port: 18820u16,
+        }
+        provide { WorkspaceEnv.Fixed(cfg.clone()), WorkspaceService.Live } {
+            // 1. Studio status endpoints work without workspace token & match frontend validators
+            let st_resp = WorkspaceService.handle_request(ROUTE_STUDIO_CONTROL_STATUS, "", "", .None, [])
+            assert st_resp.status == 200u16
+            let st_body = resp_body_str(st_resp)
+            assert st_body.contains("\"imageProvider\":\"native\"")
+            assert st_body.contains("\"tunnelStatus\":\"disabled\"")
+
+            let fr_resp = WorkspaceService.handle_request(ROUTE_STUDIO_FIRSTRUN_PLAN, "", "", .None, [])
+            assert fr_resp.status == 200u16
+            assert resp_body_str(fr_resp).contains("\"ready\":true")
+
+            // 2. Workspace endpoints reject missing/wrong session token with 401
+            let unauth = WorkspaceService.handle_request(ROUTE_WS_STATUS, "", "", .None, [])
+            assert unauth.status == 401u16
+            let bad = WorkspaceService.handle_request(ROUTE_WS_STATUS, "", "", .Some("wrong-token"), [])
+            assert bad.status == 401u16
+
+            // 3. Settings PUT preserves arbitrary nested/unknown JSON fields losslessly
+            let put_body = std.bytes.of_str("{\"key\":\"theme_prefs\",\"value\":{\"mode\":\"dark\",\"unknownField\":[1,true,\"keep\"]}}")
+            let put_resp = WorkspaceService.handle_request(ROUTE_WS_PROFILE_SETTINGS_PUT, "", "", .Some(tok.clone()), put_body)
+            assert put_resp.status == 200u16
+            assert resp_body_str(put_resp).contains("\"revision\":1")
+
+            let get_resp = WorkspaceService.handle_request(ROUTE_WS_PROFILE_SETTINGS_GET, "", "", .Some(tok.clone()), [])
+            assert get_resp.status == 200u16
+            let get_body = resp_body_str(get_resp)
+            assert get_body.contains("\"unknownField\":[1,true,\"keep\"]")
+
+            let unch_resp = WorkspaceService.handle_request(ROUTE_WS_PROFILE_SETTINGS_GET, "", "ifVersion=v1", .Some(tok.clone()), [])
+            assert resp_body_str(unch_resp).contains("\"unchanged\":true")
+
+            // 4. Atomic artwork save (prepare -> chunk -> commit) + gallery query + thumbnail data URL
+            let prep_body = std.bytes.of_str("{\"media\":{\"alias\":\"art-1-img\",\"mime\":\"image/png\",\"bytes\":4},\"artwork\":{\"id\":\"art-1\",\"prompt\":\"1girl, nene\",\"extraUnknown\":42}}")
+            let prep = WorkspaceService.handle_request(ROUTE_WS_SAVE_PREPARE, "op-save-1", "", .Some(tok.clone()), prep_body)
+            assert prep.status == 200u16
+            let chunk = WorkspaceService.handle_request(ROUTE_WS_SAVE_CHUNK, "op-save-1", "", .Some(tok.clone()), [137u8, 80u8, 78u8, 71u8])
+            assert chunk.status == 200u16
+            let commit = WorkspaceService.handle_request(ROUTE_WS_SAVE_COMMIT, "op-save-1", "", .Some(tok.clone()), [])
+            assert commit.status == 200u16
+
+            let gq = WorkspaceService.handle_request(ROUTE_WS_GALLERY_QUERY, "", "", .Some(tok.clone()), std.bytes.of_str("{\"limit\":24}"))
+            assert gq.status == 200u16
+            let gq_body = resp_body_str(gq)
+            assert gq_body.contains("\"id\":\"art-1\"") && gq_body.contains("\"extraUnknown\":42")
+
+            let thumb = WorkspaceService.handle_request(ROUTE_WS_MEDIA_THUMB, "art-1-img", "", .Some(tok.clone()), [])
+            assert thumb.status == 200u16
+            assert resp_body_str(thumb).contains("data:image/png;base64,")
+        }
+
+        // 5. Re-open from disk: verify persisted settings & artwork survive restart
+        provide { WorkspaceEnv.Fixed(cfg), WorkspaceService.Live } {
+            let get2 = WorkspaceService.handle_request(ROUTE_WS_PROFILE_SETTINGS_GET, "", "", .Some(tok.clone()), [])
+            assert resp_body_str(get2).contains("\"unknownField\":[1,true,\"keep\"]")
+            let gq2 = WorkspaceService.handle_request(ROUTE_WS_GALLERY_QUERY, "", "", .Some(tok.clone()), std.bytes.of_str("{\"limit\":24}"))
+            assert resp_body_str(gq2).contains("\"id\":\"art-1\"")
+        }
+    }
+}

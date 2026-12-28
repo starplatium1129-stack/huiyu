@@ -9,7 +9,21 @@ pub struct HealthStatus {
 }
 
 @derive(std.Json, Copy, Eq, Show)
+pub struct CatalogKindCounts {
+    pub character: u64 = 0u64
+    pub outfit: u64 = 0u64
+    pub scene: u64 = 0u64
+    pub blueprint: u64 = 0u64
+    pub document: u64 = 0u64
+}
+
+@derive(std.Json, Eq, Show)
 pub struct CatalogStats {
+    pub ok: bool = true
+    pub version: u64 = 1u64
+    pub counts: CatalogKindCounts = CatalogKindCounts {}
+    @std.Json(rename: "nextSceneId")
+    pub next_scene_id: str = "scene-0001"
     pub total_records: u64
     pub characters: u64
     pub scenes: u64
@@ -136,6 +150,10 @@ pub fn build_fixture(count: u64) -> CatalogFixture {
         })
     }
     let stats = CatalogStats {
+        ok: true,
+        version: 1u64,
+        counts: CatalogKindCounts { character: count, outfit: 0u64, scene: count, blueprint: count, document: 0u64 },
+        next_scene_id: "scene-${count + 1u64}",
         total_records: count * 3u64,
         characters: count,
         scenes: count,
@@ -228,7 +246,7 @@ pub layer CatalogApi.Fixture: CatalogApi {
     }
 
     fn stats() -> CatalogStats fails { StorageUnavailable } {
-        fixture.stats
+        fixture.stats.clone()
     }
 
     fn character(id: str) -> CharacterSummary fails { std.NotFound, StorageUnavailable } {
@@ -496,18 +514,26 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
             let counts = huiyu_catalog_sqlite.query_kind_counts(mut db)?
             let total: u64 = 0u64
             let chars: u64 = 0u64
+            let outfits: u64 = 0u64
             let scenes: u64 = 0u64
             let bps: u64 = 0u64
+            let docs: u64 = 0u64
             for c in counts {
                 if c.deleted == 0i64 {
                     let n = c.count.to_u64()
                     total += n
                     if c.kind == "character" { chars = n }
+                    else if c.kind == "outfit" { outfits = n }
                     else if c.kind == "scene" { scenes = n }
                     else if c.kind == "blueprint" { bps = n }
+                    else if c.kind == "document" { docs = n }
                 }
             }
             CatalogStats {
+                ok: true,
+                version: 1u64,
+                counts: CatalogKindCounts { character: chars, outfit: outfits, scene: scenes, blueprint: bps, document: docs },
+                next_scene_id: "scene-${scenes + 1u64}",
                 total_records: total,
                 characters: chars,
                 scenes,
@@ -845,18 +871,26 @@ pub layer CatalogApi.SqliteFfi(move seed_path: str): CatalogApi needs { std.sys.
             let counts = huiyu_sqlite_ffi.SqliteCatalog.kind_counts()?
             let total: u64 = 0u64
             let chars: u64 = 0u64
+            let outfits: u64 = 0u64
             let scenes: u64 = 0u64
             let bps: u64 = 0u64
+            let docs: u64 = 0u64
             for c in counts {
                 if c.deleted == 0i64 {
                     let n = c.count.to_u64()
                     total += n
                     if c.kind == "character" { chars = n }
+                    else if c.kind == "outfit" { outfits = n }
                     else if c.kind == "scene" { scenes = n }
                     else if c.kind == "blueprint" { bps = n }
+                    else if c.kind == "document" { docs = n }
                 }
             }
             CatalogStats {
+                ok: true,
+                version: 1u64,
+                counts: CatalogKindCounts { character: chars, outfit: outfits, scene: scenes, blueprint: bps, document: docs },
+                next_scene_id: "scene-${scenes + 1u64}",
                 total_records: total,
                 characters: chars,
                 scenes,
