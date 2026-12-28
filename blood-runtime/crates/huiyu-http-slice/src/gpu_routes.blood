@@ -559,11 +559,15 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu
         b.add(.Delete, "/api/gpu/jobs/{id}", ROUTE_GPU_JOB_CANCEL_DEL)?
         b.add(.Post, "/api/gpu/jobs/{id}/cancel", ROUTE_GPU_JOB_CANCEL_POST)?
         register_sd_routes(mut b)?
+        register_chat_cli_routes(mut b)?
     }
 
     fn handle(meta: http.RequestMeta, mut req: http.Request, _body: http.CompletedBody) -> http.Outcome {
         if handle_sd_route(meta, mut req) is .Some(sd_outcome) {
             return sd_outcome
+        }
+        if handle_chat_cli_route(meta, mut req) is .Some(chat_outcome) {
+            return chat_outcome
         }
         if meta.route_id == ROUTE_VRAM_SCHEDULER {
             let query = try {

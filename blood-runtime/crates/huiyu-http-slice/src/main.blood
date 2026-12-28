@@ -20,6 +20,17 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             huiyu_sd_cpp_ffi.run_worker_child(args[1])?
             return 0u8
         }
+        if args.len() >= 2u64 && args[0] == "--bench-chat" {
+            let line = try {
+                run_chat_cli_bench(args[1])?
+            } catch {
+                huiyu_chat.ChatError { code, message } => "CHAT_BENCH ERR ${code}: ${message}\n"
+                huiyu_cli.CliError { code, message } => "CLI_BENCH ERR ${code}: ${message}\n"
+                std.sys.IoError { .. } => "CHAT_BENCH IO_ERR\n"
+            }
+            std.sys.Stdio.write_out(line)?
+            return 0u8
+        }
         provide {
             http.SseHub.Memory(http.SseHubConfig {}),
             http.WorkerLane.None,

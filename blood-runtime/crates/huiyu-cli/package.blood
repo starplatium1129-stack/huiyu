@@ -1,0 +1,5 @@
+Package {
+    name: "huiyu_cli"
+    version: "0.1.0"
+    caps: []
+}

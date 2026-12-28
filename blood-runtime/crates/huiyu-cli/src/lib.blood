@@ -1,0 +1,425 @@
+namespace huiyu_cli
+
+// Pure-Blood CLI argument normalizer, group-chat scope guard, and REST route/query
+// compiler (1:1 parity with `runtime-rs/crates/huiyu-cli/src/{arguments,query}.rs`).
+// Strictly `caps: []` (zero IO, zero network, zero FFI).
+
+pub const MAX_SAFE_INT: i64 = 9_007_199_254_740_991i64
+
+@derive(Eq, Show)
+pub struct CliError {
+    pub code: str
+    pub message: str
+}
+
+pub fn CliError.invalid(message: str) -> CliError {
+    CliError { code: "INVALID_INPUT", message: message.clone() }
+}
+
+pub fn CliError.scope_denied() -> CliError {
+    CliError {
+        code: "DRAWING_SCOPE_DENIED",
+        message: "群聊只可操作本群当前发起人名下的共享批次；全机状态、作品册、音视频和原图归档仅在机主私聊可用。",
+    }
+}
+
+@derive(Eq, Show)
+pub struct NormalizedCall {
+    pub tool: str
+    pub action: str
+    pub batch_key: Option<str>
+    pub item: Option<u64>
+    pub params_json: str
+}
+
+pub fn valid_request_key(s: str) -> bool {
+    let n = s.len()
+    if n == 0u64 || n > 160u64 {
+        return false
+    }
+    let bs = std.bytes.of_str(s)
+    for i in 0u64..n {
+        let b = bs[i]
+        let ok = (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9') || b == '_' || b == '-'
+        if !ok {
+            return false
+        }
+    }
+    true
+}
+
+pub fn valid_agent_name(s: str) -> bool {
+    let n = s.len()
+    if n == 0u64 || n > 32u64 {
+        return false
+    }
+    let bs = std.bytes.of_str(s)
+    let b0 = bs[0u64]
+    let first_ok = (b0 >= 'a' && b0 <= 'z') || (b0 >= 'A' && b0 <= 'Z') || (b0 >= '0' && b0 <= '9')
+    if !first_ok {
+        return false
+    }
+    for i in 0u64..n {
+        let b = bs[i]
+        let ok = (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9') || b == '-'
+        if !ok {
+            return false
+        }
+    }
+    true
+}
+
+priv fn has_ctrl(s: str) -> bool {
+    let bs = std.bytes.of_str(s)
+    let n = bs.len()
+    let i: u64 = 0u64
+    while i < n {
+        let b = bs[i]
+        if b < 0x20u8 || b == 0x7Fu8 {
+            return true
+        }
+        if b == 0xC2u8 && i + 1u64 < n && bs[i + 1u64] >= 0x80u8 && bs[i + 1u64] <= 0x9Fu8 {
+            return true
+        }
+        i += 1u64
+    }
+    false
+}
+
+priv fn char_len(s: str) -> u64 {
+    let cnt: u64 = 0u64
+    for _c in s.chars() {
+        cnt += 1u64
+    }
+    cnt
+}
+
+pub fn valid_project_id(id: str) -> bool {
+    !id.trim().is_empty()
+        && char_len(id) <= 160u64
+        && !has_ctrl(id)
+        && !id.contains("/")
+        && !id.contains("\\")
+        && !id.contains("..")
+}
+
+pub fn safe_text(s: str, max_chars: u64, label: str) -> str fails { CliError } {
+    if s.trim().is_empty() || char_len(s) > max_chars || has_ctrl(s) {
+        fail CliError.invalid("${label} 须为 1–${max_chars} 字且不含控制字符。")
+    }
+    s.trim()
+}
+
+pub fn int_range(text: str, max_val: i64, label: str) -> i64 fails { CliError } {
+    let bs = std.bytes.of_str(text)
+    if bs.is_empty() {
+        fail CliError.invalid("${label} 须为 1–${max_val} 的整数。")
+    }
+    for i in 0u64..bs.len() {
+        if bs[i] < '0' || bs[i] > '9' {
+            fail CliError.invalid("${label} 须为 1–${max_val} 的整数。")
+        }
+    }
+    let parsed = std.num.parse_i64(text) ?? -1i64
+    if parsed < 1i64 || parsed > max_val {
+        if max_val == MAX_SAFE_INT {
+            fail CliError.invalid("${label} 需要正整数。")
+        }
+        fail CliError.invalid("${label} 须为 1–${max_val} 的整数。")
+    }
+    parsed
+}
+
+priv fn is_query_action(a: str) -> bool {
+    a == "status" || a == "health" || a == "key" || a == "models" || a == "catalog"
+        || a == "detail" || a == "queue" || a == "recent" || a == "job" || a == "errors"
+        || a == "gallery_list" || a == "gallery_show" || a == "preview" || a == "memory_search"
+        || a == "studio_projects" || a == "studio_project" || a == "card_list" || a == "card_show"
+}
+
+priv fn is_draw_action(a: str) -> bool {
+    a == "draw" || a == "draw_preview" || a == "batch" || a == "cancel" || a == "save"
+}
+
+priv fn is_vision_action(a: str) -> bool {
+    a == "upscale" || a == "interrogate_status" || a == "interrogate"
+}
+
+priv fn is_media_action(a: str) -> bool {
+    a == "voice_status" || a == "voice_say" || a == "video_status" || a == "video_preview"
+        || a == "video_create" || a == "video_job" || a == "video_cancel" || a == "video_batch"
+        || a == "video_concat" || a == "video_retry" || a == "storyboard"
+}
+
+pub fn action_allowed_for_tool(tool: str, action: str) -> bool {
+    if tool == "huiyu_query" { return is_query_action(action) }
+    if tool == "huiyu_draw" { return is_draw_action(action) }
+    if tool == "huiyu_vision" { return is_vision_action(action) }
+    if tool == "huiyu_media" { return is_media_action(action) }
+    if tool == "huiyu_drawing" {
+        return is_query_action(action) || is_draw_action(action) || is_vision_action(action) || is_media_action(action)
+    }
+    false
+}
+
+priv fn is_scoped_action(a: str) -> bool {
+    a == "status" || a == "key" || a == "catalog" || a == "detail" || a == "models"
+        || a == "draw" || a == "draw_preview" || a == "batch" || a == "upscale"
+        || a == "job" || a == "errors" || a == "cancel"
+}
+
+priv fn accepts_batch_key(a: str) -> bool {
+    a == "job" || a == "preview" || a == "errors" || a == "cancel" || a == "save"
+        || a == "draw" || a == "batch" || a == "upscale" || a == "interrogate"
+        || a == "voice_say" || a == "video_create" || a == "video_job"
+        || a == "video_cancel" || a == "video_batch" || a == "video_concat" || a == "video_retry"
+}
+
+priv fn node_safe_pos_int(node: std.json.DocNode) -> Option<u64> {
+    if node.as_i64() is .Some(v) {
+        if v > 0i64 && v <= MAX_SAFE_INT {
+            return .Some(v.to_u64())
+        }
+        return .None
+    }
+    .None
+}
+
+/// Group-chat scope guard matching `runtime-rs/crates/huiyu-cli/src/arguments.rs::check_scope`.
+pub fn check_scope(input_json: str, agent: str, scoped: bool) fails { CliError } {
+    if !valid_agent_name(agent) {
+        fail CliError.invalid("助手名须为 1–32 个字母、数字或连字符。")
+    }
+    if !scoped {
+        return
+    }
+    let doc = try {
+        std.json.Doc.parse(input_json)?
+    } catch {
+        std.json.Bad { .. } => fail CliError.invalid("工具参数须为 JSON 对象。")
+    }
+    let root = doc.root()
+    let .Some(act_node) = root.get("action") else { return }
+    let .Some(action) = act_node.as_str() else { return }
+
+    let batch_node = root.get("batchKey")
+    let include_preview_top = match root.get("includePreview") { .Some(v) => v.as_bool() == .Some(true), .None => false }
+    let include_preview_nested = match root.get("params") {
+        .Some(p) => match p.get("includePreview") { .Some(v) => v.as_bool() == .Some(true), .None => false }
+        .None => false
+    }
+    let batch_owner_bad = match batch_node {
+        .Some(bn) => match bn.as_str() {
+            .Some(bk) => !bk.starts_with("${agent}_")
+            .None => true
+        }
+        .None => false
+    }
+    if !is_scoped_action(action)
+        || (action == "job" && (include_preview_top || include_preview_nested))
+        || (action == "errors" && batch_node.is_none())
+        || batch_owner_bad
+    {
+        fail CliError.scope_denied()
+    }
+}
+
+/// Normalizes and validates a CLI tool call (typed `huiyu_*` or legacy `huiyu_drawing`)
+/// matching `runtime-rs/crates/huiyu-cli/src/arguments.rs::Call::normalize + validate`.
+pub fn normalize_and_validate_call(tool: str, input_json: str) -> NormalizedCall fails { CliError } {
+    if tool != "huiyu_query"
+        && tool != "huiyu_draw"
+        && tool != "huiyu_vision"
+        && tool != "huiyu_media"
+        && tool != "huiyu_drawing"
+    {
+        fail CliError.invalid("未知工具：${tool}")
+    }
+    let doc = try {
+        std.json.Doc.parse(input_json)?
+    } catch {
+        std.json.Bad { .. } => fail CliError.invalid("工具参数须为 JSON 对象。")
+    }
+    let root = doc.root()
+    if !root.is_object() {
+        fail CliError.invalid("工具参数须为 JSON 对象。")
+    }
+    let legacy = tool == "huiyu_drawing"
+    if legacy {
+        let it = root.fields()
+        while it.next(root) is .Some(f) {
+            let k = f.key_str()
+            if k != "action" && k != "batchKey" && k != "item" && k != "params" {
+                fail CliError.invalid("工具请求格式无效。")
+            }
+        }
+    }
+    let action = match root.get("action") { .Some(v) => v.as_str() ?? "", .None => "" }
+    if !action_allowed_for_tool(tool, action) {
+        if legacy {
+            fail CliError.invalid("请选择有效的绘图操作。")
+        }
+        fail CliError.invalid("工具 ${tool} 不支持 action=${action}。")
+    }
+
+    let params_json = if legacy {
+        match root.get("params") {
+            .Some(p) => {
+                if !p.is_object() {
+                    fail CliError.invalid("params 须为 JSON 对象。")
+                }
+                p.encode()
+            }
+            .None => "{}"
+        }
+    } else {
+        let buf = std.bytes.Bytes.new()
+        buf.push_byte('{')
+        let first = true
+        let it = root.fields()
+        while it.next(root) is .Some(f) {
+            let k = f.key_str()
+            if k == "action" || k == "batchKey" || k == "item" {
+                continue
+            }
+            if !first {
+                buf.push_byte(',')
+            }
+            first = false
+            std.json.push_str(mut buf, k)
+            buf.push_byte(':')
+            f.value.encode_into(mut buf)
+        }
+        buf.push_byte('}')
+        buf.to_str() ?? "{}"
+    }
+
+    let batch_key: Option<str> = match root.get("batchKey") {
+        .Some(bn) => {
+            if !accepts_batch_key(action) {
+                fail CliError.invalid("该操作不接受 batchKey。")
+            }
+            let .Some(bk) = bn.as_str() else {
+                fail CliError.invalid("任务编号须为 1–160 个字母、数字、下划线或连字符。")
+            }
+            if !valid_request_key(bk) {
+                fail CliError.invalid("任务编号须为 1–160 个字母、数字、下划线或连字符。")
+            }
+            .Some(bk)
+        }
+        .None => .None
+    }
+
+    let pdoc = try { std.json.Doc.parse(params_json)? } catch { std.json.Bad { .. } => fail CliError.invalid("params 须为 JSON 对象。") }
+    let proot = pdoc.root()
+
+    let item_val: Option<u64> = match root.get("item") {
+        .Some(inode) => {
+            let include_prev = match proot.get("includePreview") { .Some(v) => v.as_bool() == .Some(true), .None => false }
+            let accepts_item = action == "save"
+                || action == "cancel"
+                || (action == "preview" && batch_key.is_some())
+                || (action == "job" && include_prev)
+            let parsed_item = node_safe_pos_int(inode)
+            if !accepts_item || parsed_item.is_none() {
+                fail CliError.invalid("item 仅用于批次预览、带预览的 job、取图或取消，序号从 1 开始。")
+            }
+            parsed_item
+        }
+        .None => .None
+    }
+
+    let dry_run = false
+    if proot.get("dryRun") is .Some(dr) {
+        let .Some(b) = dr.as_bool() else {
+            fail CliError.invalid("dryRun 须为布尔值。")
+        }
+        dry_run = b
+    }
+    if (action == "draw_preview" || dry_run) && ((action != "draw" && action != "draw_preview") || batch_key.is_some()) {
+        fail CliError.invalid("单图预览请用 draw_preview，省略 batchKey。")
+    }
+
+    NormalizedCall {
+        tool: tool.clone(),
+        action,
+        batch_key,
+        item: item_val,
+        params_json,
+    }
+}
+
+priv fn hex_upper(v: u8) -> u8 {
+    if v < 10u8 { '0' + v } else { 'A' + (v - 10u8) }
+}
+
+priv fn is_component_unreserved(b: u8) -> bool {
+    (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9')
+        || b == '-' || b == '_' || b == '.' || b == '!' || b == '~' || b == '*' || b == '\'' || b == '(' || b == ')'
+}
+
+/// RFC 3986 component encoder matching `runtime-rs/crates/huiyu-cli/src/query.rs::segment`.
+pub fn encode_url_segment(s: str) -> str {
+    let bs = std.bytes.of_str(s)
+    let out = std.bytes.Bytes.with_capacity(bs.len() + 16u64)
+    for i in 0u64..bs.len() {
+        let b = bs[i]
+        if is_component_unreserved(b) {
+            out.push_byte(b)
+        } else {
+            out.push_byte('%')
+            out.push_byte(hex_upper((b >> 4u8) & 0x0Fu8))
+            out.push_byte(hex_upper(b & 0x0Fu8))
+        }
+    }
+    out.to_str() ?? ""
+}
+
+/// Compiles normalized read-only CLI query calls into exact `/api/muse/...` routes.
+pub fn compile_query_route(call: NormalizedCall) -> str fails { CliError } {
+    if call.action == "health" {
+        return "/api/muse/health"
+    }
+    if call.action == "queue" {
+        if call.params_json != "{}" {
+            fail CliError.invalid("queue 不接受额外参数")
+        }
+        return "/api/muse/queue"
+    }
+    if call.action == "studio_projects" {
+        if call.params_json != "{}" {
+            fail CliError.invalid("studio_projects 不接受额外参数")
+        }
+        return "/api/muse/studio/projects"
+    }
+    let pdoc = try { std.json.Doc.parse(call.params_json)? } catch { std.json.Bad { .. } => fail CliError.invalid("无效参数") }
+    let proot = pdoc.root()
+    if call.action == "detail" {
+        let kind = match proot.get("kind") { .Some(v) => v.as_str() ?? "", .None => "" }
+        let id = match proot.get("id") { .Some(v) => v.as_str() ?? "", .None => "" }
+        if proot.len() != 2u64 || kind.is_empty() || id.is_empty() {
+            fail CliError.invalid("detail 需要 params.kind 和 params.id。")
+        }
+        if kind != "character" && kind != "outfit" && kind != "scene" && kind != "blueprint" {
+            fail CliError.invalid("请使用目录返回的类型和完整 ID。")
+        }
+        let parts = id.split("/")
+        let encoded_parts = Vec.with_capacity<str>(parts.len())
+        for part in parts {
+            if part.is_empty() || part == "." || part == ".." {
+                fail CliError.invalid("请使用目录返回的类型和完整 ID。")
+            }
+            encoded_parts.push(encode_url_segment(part))
+        }
+        let joined = std.text.join(encoded_parts, "/")
+        return "/api/muse/catalog/${kind}/${joined}"
+    }
+    if call.action == "studio_project" {
+        let id = match proot.get("id") { .Some(v) => v.as_str() ?? "", .None => "" }
+        if proot.len() != 1u64 || !valid_project_id(id) {
+            fail CliError.invalid("工作室项目 ID 无效。")
+        }
+        return "/api/muse/studio/projects/${encode_url_segment(id)}"
+    }
+    fail CliError.invalid("不支持该路由编译：${call.action}")
+}

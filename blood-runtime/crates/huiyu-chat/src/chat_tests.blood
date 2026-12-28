@@ -1,0 +1,114 @@
+namespace huiyu_chat
+
+test "parse_card_document handles V1/V2/V3 cards, BOM, UTF-16 limits, catalog_id, voice_id, and greetings" {
+    let v2 = "{\"spec\":\"chara_card_v2\",\"data\":{\"name\":\"绫地宁宁\",\"description\":\"温柔的少女\",\"first_mes\":\"你好呀\",\"alternate_greetings\":[\"早上好\",\"你好呀\",\"   \"],\"personality\":\"温柔\",\"scenario\":\"社团教室\",\"mes_example\":\"<START>\",\"extensions\":{\"depth_prompt\":{\"prompt\":\"保持语气\",\"depth\":3},\"huiyu\":{\"character_id\":\"nene\",\"voice_id\":\"nene_jp-01\"}},\"character_book\":{\"scan_depth\":4,\"token_budget\":1000,\"recursive_scanning\":true,\"entries\":[{\"comment\":\"魔女身份\",\"keys\":[\"魔女\",\"magic\"],\"content\":\"宁宁其实拥有不可思议的力量。\",\"insertion_order\":10,\"position\":\"before_char\",\"whole_words\":true},{\"comment\":\"触发链路\",\"keys\":[\"不可思议\"],\"content\":\"在星夜下会展现出温柔的一面。\",\"insertion_order\":20,\"position\":4,\"depth\":2}]}}}"
+    let raw = Vec.new<u8>()
+    raw.push(0xEFu8)
+    raw.push(0xBBu8)
+    raw.push(0xBFu8)
+    let bs = std.bytes.of_str(v2)
+    for i in 0u64..bs.len() { raw.push(bs[i]) }
+
+    let parsed = parse_card_document(raw.view_of())?
+    assert(parsed.spec == "chara_card_v2")
+    assert(parsed.card.name == "绫地宁宁")
+    assert(parsed.card.catalog_character_id == .Some("nene"))
+    assert(parsed.card.voice_id_val == .Some("nene_jp-01"))
+    assert(parsed.card.lore_count() == 2u64)
+    let gs = parsed.card.greetings()
+    assert(gs.len() == 2u64 && gs[0] == "你好呀" && gs[1] == "早上好")
+
+    // Recursive lorebook match: "magic" (whole-word!) triggers entry 1 -> content triggers entry 2
+    let no_match = match_lore(parsed.card.character_book, [], ["magical world"], .None, .None)
+    assert(no_match.is_empty())
+
+    let matched = match_lore(parsed.card.character_book, [], ["tell me about magic"], .None, .None)
+    assert(matched.len() == 2u64)
+    assert(matched[0].title == "魔女身份" && matched[0].position == .BeforeChar)
+    assert(matched[1].title == "触发链路" && matched[1].position == .AtDepth { depth: 2u64 })
+
+    // UTF-16 length check (surrogate pair emoji = 2 UTF-16 units)
+    assert(utf16_len("A宁😀") == 4u64)
+    assert(is_card_id("card-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"))
+    assert(!is_card_id("card-short"))
+}
+
+test "SseFrameParser, Irodori cues, JapaneseVoiceSplitter, and ResponsesDecoder match Rust stream semantics" {
+    // 1. SSE framing (BOM + single-line JSON + multi-line JSON + [DONE])
+    let sse = SseFrameParser.new()
+    let f1 = sse.push("\u{FEFF}data: {\"type\":\"response.output_text.delta\",\"delta\":\"Hi\"}")?
+    assert(f1 is .Some(.Event { .. }))
+    let f2 = sse.push("data: {\"type\":\"response.completed\",")?
+    assert(f2.is_none())
+    let f3 = sse.push("data: \"response\":{\"output\":[]}}")?
+    assert(f3.is_none())
+    let f4 = sse.push("")?
+    assert(f4 is .Some(.Event { .. }))
+    let f5 = sse.push("data: [DONE]")?
+    assert(f5 == .Some(.Done))
+    sse.end(true)?
+
+    // 2. Irodori cues
+    assert(is_allowed_irodori_paren_content("吃醋"))
+    assert(is_allowed_irodori_paren_content("＞＜"))
+    assert(!is_allowed_irodori_paren_content("长篇动作描写"))
+    assert(infer_irodori_cue_emotion("（吃醋）べ、別に気にしてないもん……") == .Some("jealous"))
+    assert(infer_irodori_cue_emotion("うれしいな♪") == .Some("happy"))
+    assert(infer_irodori_cue_emotion("それ面白いww") == .Some("happy"))
+    assert(infer_irodori_cue_emotion("（小声）ここだけの話♡") == .Some("gentle"))
+
+    // 3. JapaneseVoiceSplitter across chunk boundaries
+    let splitter = JapaneseVoiceSplitter.new()
+    let evs = Vec.new<StreamEvent>()
+    splitter.push("[mood=happy][[voi", true, mut evs)
+    splitter.push("ce-ja]]慌てなくていいよ！♡ゆっくり話してね。[[/voi", true, mut evs)
+    splitter.push("ce-ja]]不用着急，慢慢说。", true, mut evs)
+    splitter.finish(true, mut evs)
+    let has_chunk1 = false
+    let has_chunk2 = false
+    let has_full = false
+    let has_cn = false
+    for ev in evs {
+        match ev {
+            .JapaneseSpeechChunk { content } => {
+                if content == "慌てなくていいよ！♡" { has_chunk1 = true }
+                if content == "ゆっくり話してね。" { has_chunk2 = true }
+            }
+            .JapaneseSpeech { content } => {
+                if content.contains("慌てなくていいよ！♡") && content.contains("ゆっくり話してね。") { has_full = true }
+            }
+            .Token { content } => {
+                if content.contains("不用着急") { has_cn = true }
+            }
+            _ => ()
+        }
+    }
+    assert(has_chunk1 && has_chunk2 && has_full && has_cn)
+
+    // 4. OpenAI ResponsesDecoder with streamed tool call
+    let dec = ResponsesDecoder.new()
+    let e1 = dec.decode("{\"type\":\"response.reasoning_text.delta\",\"delta\":\"thinking\"}")?
+    assert(e1.len() == 1u64)
+    let _ = dec.decode("{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"fc_1\",\"type\":\"function_call\",\"call_id\":\"call_42\",\"name\":\"huiyu_draw\"}}")?
+    let _ = dec.decode("{\"type\":\"response.function_call_arguments.delta\",\"item_id\":\"fc_1\",\"delta\":\"{\\\"action\\\":\"}")?
+    let _ = dec.decode("{\"type\":\"response.function_call_arguments.delta\",\"item_id\":\"fc_1\",\"delta\":\"\\\"draw\\\"}\"}")?
+    let done_evs = dec.decode("{\"type\":\"response.completed\",\"response\":{\"output\":[]}}")?
+    assert(dec.completed && done_evs.len() == 2u64)
+    assert(done_evs[0] is .ToolCall { call } && call.name == "huiyu_draw" && call.arguments == "{\"action\":\"draw\"}" && call.reasoning == "thinking")
+}
+
+test "validate_api_config enforces HTTPS/local HTTP, deduplicates /chat/completions, and classifies vendors" {
+    let ds = validate_api_config("https://api.deepseek.com/v1/chat/completions", "deepseek-chat", "sk-1", true)?
+    assert(ds.vendor == "deepseek" && ds.pathname == "/v1/chat/completions" && ds.base_url == "https://api.deepseek.com")
+
+    let strata = validate_api_config("http://127.0.0.1:8080/v1", "qwen4-35b-a3b-it", "", true)?
+    assert(strata.vendor == "strata" && strata.pathname == "/v1/chat/completions")
+
+    let remote_http = try validate_api_config("http://api.openai.com/v1", "gpt-4o", "sk", true)
+    assert(remote_http.is_err())
+
+    validate_session_id("sess_2026-01")?
+    validate_reasoning("medium")?
+    validate_multimodal_data_url("data:image/png;base64,iVBORw0KGgo=")?
+    assert(known_tool("huiyu_draw") && known_tool("send_voice_message") && !known_tool("evil_tool"))
+}

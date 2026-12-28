@@ -1,0 +1,213 @@
+namespace huiyu_chat
+
+// Pure-Blood chat API validation, vendor classification, tool allowlist, and
+// multimodal/session validation (1:1 parity with `huiyu-chat/src/chat/validation.rs`
+// and `persona/tools.rs`). Strictly `caps: []`.
+
+pub const MAX_IMAGE_DATA_URL_BYTES: u64 = 12_582_912u64
+
+@derive(Eq, Show)
+pub struct ValidatedApi {
+    pub base_url: str
+    pub pathname: str
+    pub model: str
+    pub key: str
+    pub vendor: str
+}
+
+/// Complete allowlist matching `runtime-rs/crates/huiyu-chat/src/chat/persona/tools.rs::known_tool`.
+pub fn known_tool(name: str) -> bool {
+    name == "send_voice_message"
+        || name == "huiyu_query"
+        || name == "huiyu_draw"
+        || name == "huiyu_vision"
+        || name == "huiyu_media"
+        || name == "huiyu_drawing"
+        || name == "get_drawing_options"
+        || name == "get_drawing_catalog_item"
+        || name == "search_web"
+        || name == "list_files"
+        || name == "read_file"
+        || name == "write_file"
+        || name == "run_command"
+        || name == "read_image"
+        || name == "get_workspace_info"
+        || name == "capture_screen"
+        || name == "generate_character_image"
+        || name == "search_drawing_catalog"
+        || name == "generate_drawing_batch"
+        || name == "generate_image_from_reference"
+}
+
+pub fn validate_session_id(id: str) fails { ChatError } {
+    if id.is_empty() || id.len() > 128u64 {
+        fail ChatError.invalid("聊天会话 ID 格式无效")
+    }
+    let bs = std.bytes.of_str(id)
+    for i in 0u64..bs.len() {
+        let b = bs[i]
+        let ok = (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9') || b == '_' || b == '-'
+        if !ok {
+            fail ChatError.invalid("聊天会话 ID 格式无效")
+        }
+    }
+}
+
+pub fn validate_reasoning(reasoning: str) fails { ChatError } {
+    if !reasoning.is_empty()
+        && reasoning != "off"
+        && reasoning != "low"
+        && reasoning != "medium"
+        && reasoning != "high"
+    {
+        fail ChatError.invalid("推理强度必须是 off / low / medium / high")
+    }
+}
+
+pub fn validate_multimodal_data_url(url: str) fails { ChatError } {
+    if url.len() > MAX_IMAGE_DATA_URL_BYTES && utf16_len(url) > MAX_IMAGE_DATA_URL_BYTES {
+        fail ChatError.invalid("图片消息只接受工作区图片的 data URL")
+    }
+    let ok = url.starts_with("data:image/png;base64,")
+        || url.starts_with("data:image/jpeg;base64,")
+        || url.starts_with("data:image/webp;base64,")
+        || url.starts_with("data:image/gif;base64,")
+    if !ok {
+        fail ChatError.invalid("图片消息只接受工作区图片的 data URL")
+    }
+}
+
+priv fn trim_trailing_slashes(s: str) -> str {
+    let end = s.len()
+    let bs = std.bytes.of_str(s)
+    while end > 0u64 && bs[end - 1u64] == '/' {
+        end -= 1u64
+    }
+    s[0u64..end].clone()
+}
+
+pub fn classify_vendor(scheme: str, host: str, port: Option<u16>, pathname: str, model: str) -> str {
+    let h = std.text.lower(host)
+    if (model == "qwen3.5-35b-a3b" || model.starts_with("qwen4-35b-a3b"))
+        && scheme == "http"
+        && (h == "127.0.0.1" || h == "localhost" || h == "[::1]")
+        && port == .Some(8080u16)
+        && pathname == "/v1/chat/completions"
+    {
+        return "strata"
+    }
+    if h == "api.deepseek.com" { return "deepseek" }
+    if h == "api.openai.com" { return "openai" }
+    if h == "openrouter.ai" && pathname.starts_with("/api/v1/") { return "openrouter" }
+    if h == "api.siliconflow.cn" { return "siliconflow" }
+    if h == "generativelanguage.googleapis.com" && pathname.starts_with("/v1beta/openai/") { return "gemini" }
+    if h == "api.moonshot.cn" || h == "api.moonshot.ai" { return "kimi" }
+    if h == "dashscope.aliyuncs.com"
+        || h == "dashscope-intl.aliyuncs.com"
+        || h == "dashscope-us.aliyuncs.com"
+        || h == "cn-hongkong.dashscope.aliyuncs.com"
+    {
+        return "qwen"
+    }
+    if h == "opencode.ai" && (pathname.starts_with("/zen/") || pathname.starts_with("/inference/")) {
+        return "opencode"
+    }
+    if h.ends_with(".maas.aliyuncs.com") && pathname.starts_with("/compatible-mode/") {
+        return "qwen"
+    }
+    "custom"
+}
+
+/// Validates and normalizes an OpenAI-compatible API endpoint (1:1 parity with `validation.rs::parse_api`).
+pub fn validate_api_config(
+    raw_base_url: str,
+    raw_model: str,
+    raw_api_key: str,
+    require_model: bool,
+) -> ValidatedApi fails { ChatError } {
+    let base = raw_base_url.trim()
+    let model = raw_model.trim()
+    let key = raw_api_key.trim()
+    if base.is_empty() || utf16_len(base) > 500u64 {
+        fail ChatError.invalid("API 地址不能为空或过长")
+    }
+    if (require_model && model.is_empty()) || utf16_len(model) > 200u64 {
+        fail ChatError.invalid("API 模型名不能为空或过长")
+    }
+    if utf16_len(key) > 1000u64 {
+        fail ChatError.invalid("API Key 过长")
+    }
+    if base.contains("?") || base.contains("#") {
+        fail ChatError.invalid("API 地址不能包含账号、查询参数或锚点")
+    }
+    let sep_pos = try { base.find("://")? } catch { std.NotFound {} => fail ChatError.invalid("API 地址格式无效") }
+    let scheme = std.text.lower(base[0u64..sep_pos].clone())
+    let rest = base[(sep_pos + 3u64)..base.len()].clone()
+    let slash_pos: Option<u64> = try { .Some(rest.find("/")?) } catch { std.NotFound {} => .None }
+    let (authority, raw_path) = match slash_pos {
+        .Some(idx) => (rest[0u64..idx].clone(), rest[idx..rest.len()].clone())
+        .None => (rest, "")
+    }
+    if authority.is_empty() || authority.contains("@") {
+        fail ChatError.invalid("API 地址不能包含账号、查询参数或锚点")
+    }
+    let (host, port): (str, Option<u16>) = if authority.starts_with("[") {
+        let close = try { authority.find("]")? } catch { std.NotFound {} => fail ChatError.invalid("API 地址格式无效") }
+        let h = authority[0u64..(close + 1u64)].clone()
+        if close + 1u64 < authority.len() {
+            if authority[close + 1u64..close + 2u64] != ":" {
+                fail ChatError.invalid("API 地址格式无效")
+            }
+            let pnum = std.num.parse_u64(authority[(close + 2u64)..authority.len()].clone()) ?? 0u64
+            if pnum == 0u64 || pnum > 65535u64 {
+                fail ChatError.invalid("API 地址格式无效")
+            }
+            (h, .Some(pnum.to_u16()))
+        } else {
+            (h, .None)
+        }
+    } else {
+        let colon: Option<u64> = try { .Some(authority.find(":")?) } catch { std.NotFound {} => .None }
+        match colon {
+            .Some(cidx) => {
+                let h = authority[0u64..cidx].clone()
+                let pnum = std.num.parse_u64(authority[(cidx + 1u64)..authority.len()].clone()) ?? 0u64
+                if h.is_empty() || pnum == 0u64 || pnum > 65535u64 {
+                    fail ChatError.invalid("API 地址格式无效")
+                }
+                (h, .Some(pnum.to_u16()))
+            }
+            .None => (authority.clone(), .None)
+        }
+    }
+    let host_lower = std.text.lower(host)
+    let is_local = host_lower == "127.0.0.1" || host_lower == "localhost" || host_lower == "::1" || host_lower == "[::1]"
+    if scheme != "https" && !(scheme == "http" && is_local) {
+        fail ChatError.invalid("远程 API 必须使用 HTTPS；本机地址可以使用 HTTP")
+    }
+    let trimmed_path = trim_trailing_slashes(raw_path)
+    let base_path = if trimmed_path.ends_with("/chat/completions") {
+        trimmed_path[0u64..(trimmed_path.len() - 17u64)].clone()
+    } else {
+        trimmed_path
+    }
+    let pathname = "${base_path}/chat/completions"
+    let origin = match port {
+        .Some(p) => {
+            if (scheme == "https" && p == 443u16) || (scheme == "http" && p == 80u16) {
+                "${scheme}://${host_lower}"
+            } else {
+                "${scheme}://${host_lower}:${p}"
+            }
+        }
+        .None => "${scheme}://${host_lower}"
+    }
+    let vendor = classify_vendor(scheme, host_lower, port, pathname, model)
+    ValidatedApi {
+        base_url: origin,
+        pathname,
+        model,
+        key,
+        vendor,
+    }
+}

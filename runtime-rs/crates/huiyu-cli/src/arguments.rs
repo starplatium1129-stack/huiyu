@@ -351,3 +351,36 @@ pub fn js_string(v: &Value) -> String {
         _ => huiyu_core::canonical::stringify(v),
     }
 }
+
+#[cfg(test)]
+mod blood_cli_bench {
+    use super::*;
+    use crate::query::segment;
+    use std::time::Instant;
+
+    #[test]
+    #[ignore]
+    fn rust_cli_vs_blood_bench() {
+        let raw = r#"{"action":"detail","kind":"outfit","id":"nene/school uniform"}"#;
+        let mut samples = Vec::with_capacity(2001);
+        let mut route = String::new();
+        for _ in 0..2001 {
+            let t0 = Instant::now();
+            let val: Value = serde_json::from_str(raw).unwrap();
+            check_scope(&val, "nene", true).unwrap();
+            let call = Call::normalize("huiyu_query", &val).unwrap();
+            call.validate().unwrap();
+            let kind = call.params.get("kind").and_then(Value::as_str).unwrap();
+            let id = call.params.get("id").and_then(Value::as_str).unwrap();
+            let encoded = id.split('/').map(segment).collect::<Vec<_>>().join("/");
+            route = format!("/api/muse/catalog/{kind}/{encoded}");
+            samples.push(t0.elapsed().as_nanos());
+        }
+        samples.sort_unstable();
+        println!(
+            "RUST_CLI_BENCH cli_ns={}(route={})",
+            samples[samples.len() / 2],
+            route
+        );
+    }
+}

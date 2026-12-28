@@ -565,3 +565,164 @@ pub fn from_events(
     headers.insert("x-chat-queue-wait", wait.to_string().parse().unwrap());
     response
 }
+
+#[cfg(test)]
+mod blood_chat_bench {
+    use super::*;
+    use crate::chat::persona::card::{ExternalLorebook, match_lore};
+    use huiyu_catalog::card::{LoreEntry, parse_document};
+    use std::time::Instant;
+
+    fn median_ns(samples: &mut [u128]) -> u128 {
+        samples.sort_unstable();
+        samples[samples.len() / 2]
+    }
+
+    fn build_bench_lore() -> ExternalLorebook {
+        let mut entries = Vec::with_capacity(24);
+        entries.push(LoreEntry {
+            comment: "常驻背景".into(),
+            constant: true,
+            insertion_order: 1,
+            position: json!("before_char"),
+            content: "姬松学园位于安静的海滨小镇。".into(),
+            ..Default::default()
+        });
+        entries.push(LoreEntry {
+            comment: "魔女契约".into(),
+            keys: vec!["魔女".into(), "magic".into(), "契约".into()],
+            whole_words: true,
+            insertion_order: 10,
+            position: json!("after_char"),
+            content: "星夜下觉醒了星尘秘术与心之碎片。".into(),
+            ..Default::default()
+        });
+        entries.push(LoreEntry {
+            comment: "递归连锁".into(),
+            keys: vec!["星尘秘术".into()],
+            insertion_order: 20,
+            position: json!(4),
+            depth: Some(2),
+            content: "星尘秘术需要在宁静的社团教室才能稳定施展。".into(),
+            ..Default::default()
+        });
+        for i in 3..24 {
+            entries.push(LoreEntry {
+                comment: format!("条目_{i}"),
+                keys: vec![format!("keyword_{i}"), format!("词条_{i}")],
+                secondary_keys: vec![format!("辅助_{i}")],
+                selective: true,
+                insertion_order: (i * 10) as i64,
+                position: json!("after_char"),
+                content: format!("无关世界书内容编号 {i}，用于模拟真实 24 条世界书扫描开销。"),
+                ..Default::default()
+            });
+        }
+        ExternalLorebook {
+            entries,
+            budget: Some(4000),
+            recursive: Some(true),
+        }
+    }
+
+    #[test]
+    #[ignore]
+    fn rust_chat_vs_blood_bench() {
+        let card_bytes: &[u8] = include_bytes!("../../../../src/chat/cards/nene.json");
+        let (_, warm) = parse_document(card_bytes).unwrap();
+        let mut card_samples = Vec::with_capacity(1001);
+        let mut name = warm.name;
+        for _ in 0..1001 {
+            let t0 = Instant::now();
+            let (_, c) = parse_document(card_bytes).unwrap();
+            card_samples.push(t0.elapsed().as_nanos());
+            name = c.name;
+        }
+
+        let ext = build_bench_lore();
+        let body = json!({
+            "messages": [
+                {"role": "user", "content": "今天放学后我们去天台看看风景吧。"},
+                {"role": "assistant", "content": "对了，刚才聊到的 magic 到底是怎么回事呀？"},
+                {"role": "user", "content": "我有点好奇社团活动室里的秘密。"}
+            ]
+        });
+        let mut lore_samples = Vec::with_capacity(2001);
+        let mut lore_hits = 0usize;
+        for _ in 0..2001 {
+            let t0 = Instant::now();
+            let hits = match_lore(None, Some(&ext), &body);
+            lore_samples.push(t0.elapsed().as_nanos());
+            lore_hits = hits.len();
+        }
+
+        let voice_chunks = [
+            "[mood=jealous][[voi",
+            "ce-ja]]（吃醋）べ、別に気にしてないもん……（小声）本当はちょっとだけ寂しかったんだよ？♡",
+            "ゆっくり話してね、ちゃんと聞いてるから！♪[[/voi",
+            "ce-ja]]才、才没有在意呢……其实只是有一点点寂寞啦。你慢慢说，我会认真听的。",
+        ];
+        let mut voice_samples = Vec::with_capacity(2001);
+        let mut voice_evs = 0usize;
+        let mut voice_emo = "";
+        for _ in 0..2001 {
+            let t0 = Instant::now();
+            let mut sp = JapaneseVoice::default();
+            let mut evs = VecDeque::new();
+            for c in &voice_chunks {
+                sp.push((*c).to_owned(), &mut evs, true);
+            }
+            sp.finish(&mut evs, true);
+            let mut emo = "";
+            for ev in &evs {
+                if let Event::JapaneseSpeechChunk { content } = ev
+                    && let Some(e) = infer_irodori_cue_emotion(content)
+                {
+                    emo = e;
+                }
+            }
+            voice_samples.push(t0.elapsed().as_nanos());
+            voice_evs = evs.len();
+            voice_emo = emo;
+        }
+
+        let sse_lines = [
+            r#"data: {"type":"response.reasoning_text.delta","delta":"thinking about draw"}"#,
+            r#"data: {"type":"response.output_text.delta","delta":"好的，这就帮你画。"}"#,
+            r#"data: {"type":"response.output_item.added","output_index":0,"item":{"id":"fc_1","type":"function_call","call_id":"call_01","name":"huiyu_draw"}}"#,
+            r#"data: {"type":"response.function_call_arguments.delta","item_id":"fc_1","delta":"{\"action\":\"draw\","}"#,
+            r#"data: {"type":"response.function_call_arguments.delta","item_id":"fc_1","delta":"\"kind\":\"scene\"}"}"#,
+            r#"data: {"type":"response.completed","response":{"output":[]}}"#,
+            "data: [DONE]",
+        ];
+        let mut sse_samples = Vec::with_capacity(1001);
+        let mut sse_evs = 0usize;
+        for _ in 0..1001 {
+            let t0 = Instant::now();
+            let mut framer = sse::Frames::default();
+            let mut dec = ResponsesDecoder::default();
+            let mut cnt = 0usize;
+            for ln in &sse_lines {
+                if let Some(sse::Frame::Event(val)) = framer.push(ln).unwrap() {
+                    cnt += dec.decode(val, None).unwrap().len();
+                }
+            }
+            framer.end(true).unwrap();
+            sse_samples.push(t0.elapsed().as_nanos());
+            sse_evs = cnt;
+        }
+
+        println!(
+            "RUST_CHAT_BENCH card_ns={}(name={}) lore24_ns={}(hits={}) voice_ns={}(evs={},emo={}) sse_resp_ns={}(evs={})",
+            median_ns(&mut card_samples),
+            name,
+            median_ns(&mut lore_samples),
+            lore_hits,
+            median_ns(&mut voice_samples),
+            voice_evs,
+            voice_emo,
+            median_ns(&mut sse_samples),
+            sse_evs,
+        );
+    }
+}

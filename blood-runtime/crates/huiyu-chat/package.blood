@@ -1,0 +1,5 @@
+Package {
+    name: "huiyu_chat"
+    version: "0.1.0"
+    caps: []
+}

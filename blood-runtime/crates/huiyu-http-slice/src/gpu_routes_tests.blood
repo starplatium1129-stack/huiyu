@@ -124,3 +124,21 @@ test "SdRenderService rejects invalid dimensions and steps with zero lease leak"
         assert after.reserved_bytes == before.reserved_bytes
     }
 }
+
+test "chat_cli_routes handles Tavern card validation, Irodori Japanese splitter, and CLI scope guard" {
+    let b1 = std.bytes.of_str("{\"card\":{\"spec\":\"chara_card_v2\",\"data\":{\"name\":\"宁宁\",\"first_mes\":\"你好\",\"character_book\":{\"entries\":[{\"comment\":\"测试\",\"keys\":[\"星夜\"],\"content\":\"星夜下的约定\"}]}}},\"messages\":[\"今晚星夜真美\"]}")
+    let resp1 = handle_chat_card_validate_body(b1.view_of())
+    assert resp1.status == 200u16
+
+    let b2 = std.bytes.of_str("{\"chunks\":[\"[[voice-ja]]（笑）こんにちは！♪[[/voice-ja]]你好！\"],\"speak\":true}")
+    let resp2 = handle_irodori_analyze_body(b2.view_of())
+    assert resp2.status == 200u16
+
+    let b3 = std.bytes.of_str("{\"tool\":\"huiyu_query\",\"input\":{\"action\":\"detail\",\"kind\":\"outfit\",\"id\":\"nene/school uniform\"},\"agent\":\"nene\",\"scoped\":true,\"compileRoute\":true}")
+    let resp3 = handle_cli_validate_body(b3.view_of())
+    assert resp3.status == 200u16
+
+    let b4 = std.bytes.of_str("{\"tool\":\"huiyu_query\",\"input\":{\"action\":\"gallery_list\"},\"agent\":\"nene\",\"scoped\":true}")
+    let resp4 = handle_cli_validate_body(b4.view_of())
+    assert resp4.status == 403u16
+}

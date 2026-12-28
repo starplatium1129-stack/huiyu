@@ -59,7 +59,8 @@ flowchart LR
 - **Phase 2-D ✅**：完成 [huiyu-gpu-ffi](../blood-runtime/crates/huiyu-gpu-ffi/package.blood) 真机闭环——`nvcuda+nvml` 零 CUDA Context 显存采样（**0.69 µs** vs Rust 1.73 µs，2.51×）+ `GlobalMemoryStatusEx`（365.7 ns，持平）+ 编译期 `linear struct VramLease`（29.0 ns/op，0 泄漏）+ 直连 `huiyu-control` 调度（`/api/control/vram-scheduler` P50 **30.9 vs 38.6 µs**，1.25×）+ `http.Outcome.Sse` + `SseHub` + C 原子取消（端到端 TCP `DELETE` → SSE `cancelled` P50 **0.38 ms** / C 线程唤醒 **6 µs**）。
 - **Phase 3-1 ~ 3-3 ✅**：完成 [huiyu-sd-cpp-ffi](../blood-runtime/crates/huiyu-sd-cpp-ffi/package.blood) + [sd_routes.blood](../blood-runtime/crates/huiyu-http-slice/src/sd_routes.blood) **Blood HTTP SSE + C++ + CUDA 全特性生图闭环**（零 Rust、零 Python）——独立常驻 worker + PID 校验 Named Pipe + `file_access` 动态 LoRA 白名单 + Pagefile SHM（含 512 KiB 预览槽）+ Kill-On-Close Job + `linear struct SdAsyncSession`/`VramLease` + 纯 Blood PNG 双向编解码器；在 RTX 4070 Ti SUPER 上 1:1 对照 Rust 达到 **607 万字节 `max_diff=0` 逐像素一致**（热出图 **2,950 vs 2,949 ms**、冷载 **77 vs 111 ms**、取消 **2.22 vs 3 ms**），HTTP 端跑通实时 `preview:proj` 预览流（`104×152` PNG）、`ayachi_nene` LoRA 热挂（**3,398 ms**）、SHM `img2img`（**2,608 ms**）与 `inpaint`（**3,164 ms**）。
 - **Phase 3-4 ✅**：完成 [huiyu-sqlite-ffi](../blood-runtime/crates/huiyu-sqlite-ffi/src/write.blood) + [huiyu-http-slice](../blood-runtime/crates/huiyu-http-slice/src/catalog_routes.blood) **目录完整事务读写闭环**——WAL 读写双池隔离（`SqliteCatalog.NativeRw` 独立读/写互斥锁，`--live` 默认只读防误写，`--live-rw` 显式开写）、`BEGIN IMMEDIATE` + `PRAGMA synchronous=FULL` + `expectedRevision` 乐观锁（409）、零 DOM `std.json.DocNode` 无损递归补丁（保留全部未知/旧字段 + `generatedRecipe` 不可改写护栏）、FTS5 触发器增量同步、`relationsV1` 关系校验与重认证、以及与 Rust **双向二进制兼容的 `HYZ1` zlib 历史快照**（`GET /api/catalog/history` + `GET /api/catalog/record?revision=N` + `POST /api/catalog/changes`）；195 MiB 克隆活库 1:1 实测无损补丁 **0.85 ms vs Rust 1.74 ms（2.05×）**、新建 **6.09 vs 6.47 ms**、10 条批写 **8.56 vs 9.13 ms**、HTTP 并发读写 **1.12 ms / 1.72 ms**（0 `SQLITE_BUSY`）。
-- **Phase 2/3 后续项 🟡**：推进 `huiyu-chat` 纯层与 `huiyu-cli`、或 `ort`（DirectML/放大/反推）/ 语音 / 视频编排及目录级联维护（`dependencies::expand` + `prompt_guard`）。
+- **Phase 2-E ✅（Phase 2 全部收官）**：完成纯 Blood [huiyu-chat](../blood-runtime/crates/huiyu-chat/package.blood)（`caps: []`，酒馆 V1/V2/V3 卡片解析与校验、递归世界书匹配、SSE 分帧 + OpenAI Responses 工具调用流解码、`[[voice-ja]]` 日语语音流式切句 + Irodori 语气情绪分析、API 端点/供应商/多模态校验）与 [huiyu-cli](../blood-runtime/crates/huiyu-cli/package.blood)（`caps: []`，现代/旧版工具参数规范化、群聊范围守卫 `DRAWING_SCOPE_DENIED`、RFC 3986 路由编译），并接入 `huiyu-http-slice`；1:1 实测 5/5 全面快于 Rust `--release`（实卡 `nene.json` 解析 **2.1 vs 8.2 µs, 3.90×**、24 条递归世界书 **11.1 vs 26.5 µs, 2.39×**、日语语音+Irodori **5.7 vs 9.7 µs, 1.70×**、SSE+Responses 流 **2.5 vs 5.6 µs, 2.24×**、CLI 守卫+路由 **0.8 vs 1.2 µs, 1.50×**）。
+- **Phase 3 后续项 🟡**：推进 `ort`（DirectML/放大/反推）/ 语音 / 视频编排、目录级联维护（`dependencies::expand` + `prompt_guard`）及外网 TLS 边界（WinHTTP/Schannel + libsodium/7z C shim）。
 
 ---
 
@@ -68,7 +69,7 @@ flowchart LR
 ### Phase 2 收尾：目录/控制/聊天纯逻辑 + GPU 显存调度真机闭环
 - **交付物**：
   1. ✅ **`huiyu-gpu-ffi`（`Blood + C++ + CUDA` 第一块真机闭环，已完成）**：薄 C shim 调 `GlobalMemoryStatusEx` + 动态加载 `nvcuda.dll` + `nvml.dll`（按 PCI Bus ID 对齐、0 CUDA Context 分配），封装 `linear struct VramLease` 与 `linear struct NativeJob`，直连 `huiyu-control` 在 RTX 4070 Ti SUPER 上完成实时显存调度、HTTP SSE 进度流与亚毫秒原子取消闭环。
-  2. 🟡 **`huiyu-chat` 非网络层 + `huiyu-cli`**：迁移角色卡解析、搜索索引、历史兼容解析与 CLI 子命令（`caps: []` 纯库优先）。
+  2. ✅ **`huiyu-chat` 非网络层 + `huiyu-cli`（已完成，Phase 2 全面收官）**：已迁入 `blood-runtime/crates/huiyu-chat` 与 `blood-runtime/crates/huiyu-cli`（均严格 `caps: []`）并接入 `huiyu-http-slice`，5 项核心热路径 1:1 实测快于 Rust **1.50×–3.90×**。
 - **Go/No-Go 门禁**：真机显存采样与 `runtime-rs` 一致；取消信号到 worker 落停 < 150 ms；24 小时桌面伴随运行 RSS 无增长、零 exit 101 trap。
 
 ### Phase 3：`Blood + C++ + CUDA` 后端核心全面迁移（替换 `runtime-rs` 主干）
