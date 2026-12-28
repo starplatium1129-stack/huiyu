@@ -203,6 +203,14 @@ pub service CatalogApi {
     @http.get(path: "/api/catalog/projection/{name}")
     fn catalog_projection(name: str) -> RawJsonBody fails { std.Malformed, std.NotFound, StorageUnavailable }
 
+    @http.get(path: "/api/catalog/history")
+    @http.query_struct(params)
+    fn record_history(params: RecordKeyQuery) -> CatalogHistoryResponse fails { std.Malformed, StorageUnavailable }
+
+    @http.post(path: "/api/catalog/changes")
+    @http.body(req)
+    fn apply_changes(req: CatalogChangesRequest) -> ApplyChangesResponse fails { CatalogWriteHttpError }
+
     @http.get(path: "/api/metrics")
     fn metrics() -> GatewayMetrics fails { StorageUnavailable }
 }
@@ -427,6 +435,15 @@ pub layer CatalogApi.Fixture: CatalogApi {
             fail std.NotFound {}
         }
         RawJsonBody { json: "[]" }
+    }
+
+    fn record_history(params: RecordKeyQuery) -> CatalogHistoryResponse fails { std.Malformed, StorageUnavailable } {
+        validate_catalog_key(params.kind, params.id)?
+        CatalogHistoryResponse { ok: true, items: [] }
+    }
+
+    fn apply_changes(_req: CatalogChangesRequest) -> ApplyChangesResponse fails { CatalogWriteHttpError } {
+        fail CatalogWriteHttpError { status: 503u16, code: "CATALOG_READ_ONLY", detail: "fixture mode is read-only" }
     }
 
     fn metrics() -> GatewayMetrics fails { StorageUnavailable } {
@@ -770,6 +787,15 @@ pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs }
         fail StorageUnavailable { detail: "catalog_projection requires sqlite3 FFI layer" }
     }
 
+    fn record_history(params: RecordKeyQuery) -> CatalogHistoryResponse fails { std.Malformed, StorageUnavailable } {
+        validate_catalog_key(params.kind, params.id)?
+        fail StorageUnavailable { detail: "record_history requires sqlite3 FFI layer" }
+    }
+
+    fn apply_changes(_req: CatalogChangesRequest) -> ApplyChangesResponse fails { CatalogWriteHttpError } {
+        fail CatalogWriteHttpError { status: 503u16, code: "CATALOG_READ_ONLY", detail: "bsqlite layer is read-only" }
+    }
+
     fn metrics() -> GatewayMetrics fails { StorageUnavailable } {
         GatewayMetrics {
             rss_bytes: 0u64,
@@ -996,7 +1022,11 @@ pub layer CatalogApi.SqliteFfi(move seed_path: str): CatalogApi needs { std.sys.
     fn record_detail(params: RecordKeyQuery) -> RecordDetailResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
         validate_catalog_key(params.kind, params.id)?
         let rec_opt = try {
-            huiyu_sqlite_ffi.SqliteCatalog.record_full(params.kind, params.id)?
+            if params.revision > 0i64 {
+                huiyu_sqlite_ffi.SqliteCatalog.record_historical(params.kind, params.id, params.revision)?
+            } else {
+                huiyu_sqlite_ffi.SqliteCatalog.record_full(params.kind, params.id)?
+            }
         } catch {
             e => fail sqlite_ffi_err(e)
         }
@@ -1082,6 +1112,80 @@ pub layer CatalogApi.SqliteFfi(move seed_path: str): CatalogApi needs { std.sys.
         match proj_opt {
             .Some(json) => RawJsonBody { json }
             .None => fail std.NotFound {}
+        }
+    }
+
+    fn record_history(params: RecordKeyQuery) -> CatalogHistoryResponse fails { std.Malformed, StorageUnavailable } {
+        validate_catalog_key(params.kind, params.id)?
+        let res = try {
+            huiyu_sqlite_ffi.SqliteCatalog.record_history(params.kind, params.id)?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        let items = Vec.with_capacity<HistoryItemWire>(res.items.len())
+        for h in move res.items {
+            items.push(HistoryItemWire {
+                revision: h.revision,
+                at: h.at,
+                batch: h.batch,
+                removed: h.removed,
+            })
+        }
+        CatalogHistoryResponse { ok: true, items }
+    }
+
+    fn apply_changes(req: CatalogChangesRequest) -> ApplyChangesResponse fails { CatalogWriteHttpError } {
+        let mapped = Vec.with_capacity<huiyu_sqlite_ffi.CatalogChange>(req.changes.len())
+        for ch in req.changes {
+            let data_json: Option<str> = match ch.data {
+                .Some(raw) => .Some(raw.json.clone())
+                .None => .None
+            }
+            let patch_json: Option<str> = match ch.patch {
+                .Some(raw) => .Some(raw.json.clone())
+                .None => .None
+            }
+            mapped.push(huiyu_sqlite_ffi.CatalogChange {
+                kind: ch.kind.clone(),
+                id: ch.id.clone(),
+                expected_revision: ch.expected_revision,
+                data_json,
+                patch_json,
+                sort_order: ch.sort_order,
+                created_at: ch.created_at.clone(),
+                remove: ch.remove,
+            })
+        }
+        let res = try {
+            huiyu_sqlite_ffi.SqliteCatalog.apply_changes(mapped, req.preview)?
+        } catch {
+            huiyu_sqlite_ffi.CatalogWriteError { status, code, message } => fail CatalogWriteHttpError { status, code, detail: message }
+        }
+        let items = Vec.with_capacity<AppliedChangeItemWire>(res.items.len())
+        for it in move res.items {
+            items.push(AppliedChangeItemWire {
+                kind: it.kind,
+                id: it.id,
+                revision: it.revision,
+                removed: it.removed,
+            })
+        }
+        let diffs = Vec.with_capacity<ChangeDiffWire>(res.diffs.len())
+        for d in move res.diffs {
+            diffs.push(ChangeDiffWire {
+                kind: d.kind,
+                id: d.id,
+                before: d.before_json,
+                after: d.after_json,
+            })
+        }
+        ApplyChangesResponse {
+            ok: true,
+            preview: res.preview,
+            batch: res.batch,
+            version: res.version,
+            items,
+            diffs,
         }
     }
 

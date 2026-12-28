@@ -48,6 +48,8 @@ priv linear struct StmtCache {
     pub proj_char_archive: Option<SqliteStmt>
     pub proj_popular_dir: Option<SqliteStmt>
     pub proj_scene_blueprints: Option<SqliteStmt>
+    pub history_list: Option<SqliteStmt>
+    pub history_rev: Option<SqliteStmt>
 }
 
 priv fn StmtCache.empty() -> StmtCache {
@@ -74,6 +76,8 @@ priv fn StmtCache.empty() -> StmtCache {
         proj_char_archive: .None,
         proj_popular_dir: .None,
         proj_scene_blueprints: .None,
+        history_list: .None,
+        history_rev: .None,
     }
 }
 
@@ -108,6 +112,8 @@ priv fn StmtCache.finalize_all(move cache: StmtCache) needs { Sqlite3Native } {
         proj_char_archive,
         proj_popular_dir,
         proj_scene_blueprints,
+        history_list,
+        history_rev,
     } = cache
     finalize_opt(move kind_counts)
     finalize_opt(move record_by_pk)
@@ -131,6 +137,8 @@ priv fn StmtCache.finalize_all(move cache: StmtCache) needs { Sqlite3Native } {
     finalize_opt(move proj_char_archive)
     finalize_opt(move proj_popular_dir)
     finalize_opt(move proj_scene_blueprints)
+    finalize_opt(move history_list)
+    finalize_opt(move history_rev)
 }
 
 priv linear struct PooledSqlite {
@@ -199,9 +207,23 @@ priv fn new_pooled_shared(move db_path: str) -> std.sync.Shared<std.sync.Mutex<P
     std.sync.Shared.new_mutex<PooledSqlite>(PooledSqlite.new(move db_path))
 }
 
+priv fn new_pooled_shared_borrow(db_path: str) -> std.sync.Shared<std.sync.Mutex<PooledSqlite>> {
+    std.sync.Shared.new_mutex<PooledSqlite>(PooledSqlite.new(db_path.clone()))
+}
+
 priv fn release_pooled_sqlite(move shared: std.sync.Shared<std.sync.Mutex<PooledSqlite>>) needs { Sqlite3Native } {
     std.sync.Shared.release_mutex_with(move shared) { move state =>
         PooledSqlite.dispose(move state)
+    }
+}
+
+priv fn new_writer_shared(move db_path: str) -> std.sync.Shared<std.sync.Mutex<PooledWriter>> {
+    std.sync.Shared.new_mutex<PooledWriter>(PooledWriter.new(move db_path))
+}
+
+priv fn release_pooled_writer(move shared: std.sync.Shared<std.sync.Mutex<PooledWriter>>) needs { Sqlite3Native } {
+    std.sync.Shared.release_mutex_with(move shared) { move state =>
+        PooledWriter.dispose(move state)
     }
 }
 
@@ -540,6 +562,30 @@ priv fn PooledSqlite.run_projection_json(mut p: PooledSqlite, name: str) -> Opti
     res
 }
 
+priv fn PooledSqlite.run_record_history(mut p: PooledSqlite, kind: str, id: str) -> CatalogHistoryResult needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    let stmt = take_or_prepare(mut conn, mut p.stmts.history_list, SQL_HISTORY_LIST, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.history_list, move stmt)
+    exec_history_list_stmt(mut stmt, kind, id)?
+}
+
+priv fn PooledSqlite.run_record_historical(mut p: PooledSqlite, kind: str, id: str, revision: i64) -> Option<FullRecord> needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    let stmt = take_or_prepare(mut conn, mut p.stmts.history_rev, SQL_HISTORY_REV, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.history_rev, move stmt)
+    exec_history_rev_stmt(mut stmt, kind, id, revision)?
+}
+
 /// Persistent pooled `SqliteCatalog.Native` layer: keeps a warm RO SQLite connection + 16 MiB
 /// page cache + 15 cached prepared statements across requests, automatically detecting file
 /// deletion/replacement while avoiding per-request `CreateFileW`/`open_ro`/schema reload.
@@ -607,6 +653,22 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
         }
     }
 
+    fn record_history(kind: str, id: str) -> CatalogHistoryResult fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_record_history(kind, id)?
+        }
+    }
+
+    fn record_historical(kind: str, id: str, revision: i64) -> Option<FullRecord> fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_record_historical(kind, id, revision)?
+        }
+    }
+
+    fn apply_changes(_changes: Vec<CatalogChange>, _preview: bool) -> ApplyChangesResult fails { CatalogWriteError } {
+        fail CatalogWriteError.read_only()
+    }
+
     fn pool_stats() -> PoolStats fails { SqliteError } {
         std.sync.Shared.with_mutex(shared) { mut state =>
             PoolStats {
@@ -624,6 +686,117 @@ pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3
     fn evict_connection() fails { SqliteError } {
         std.sync.Shared.with_mutex(shared) { mut state =>
             state.close_conn()
+        }
+    }
+}
+
+/// Dual-pool RW `SqliteCatalog.NativeRw` layer: keeps the warm RO WAL pool on its own mutex
+/// (reads never block behind write fsync!) and pairs it with a lazy-opened, serialized
+/// `BEGIN IMMEDIATE` RW writer connection + cached write statements.
+pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlite3Native, std.sys.Clock, std.sys.Random } {
+    let reader: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared_borrow(db_path)
+    defer release_pooled_sqlite(move reader)
+    let writer: std.sync.Shared<std.sync.Mutex<PooledWriter>> = new_writer_shared(move db_path)
+    defer release_pooled_writer(move writer)
+
+    fn kind_counts() -> Vec<KindCount> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_kind_counts()?
+        }
+    }
+
+    fn record_by_pk(kind: str, id: str) -> Option<RecordHeader> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_record_by_pk(kind, id)?
+        }
+    }
+
+    fn character_page(limit: i64, offset: i64) -> Vec<RecordHeader> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_character_page(limit, offset)?
+        }
+    }
+
+    fn search_fts(term: str, limit: i64) -> Vec<FtsMatch> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_search_fts(term, limit)?
+        }
+    }
+
+    fn record_full(kind: str, id: str) -> Option<FullRecord> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_record_full(kind, id)?
+        }
+    }
+
+    fn query_catalog(filter: CatalogFilter) -> CatalogPageResult fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_query_catalog(filter)?
+        }
+    }
+
+    fn character_relations(id: str) -> Option<RelationsResult> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_character_relations(id)?
+        }
+    }
+
+    fn character_blueprints(id: str) -> BlueprintsResult fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_character_blueprints(id)?
+        }
+    }
+
+    fn character_bundle(id: str) -> Option<CharacterBundleResult> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_character_bundle(id)?
+        }
+    }
+
+    fn projection_json(name: str) -> Option<str> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_projection_json(name)?
+        }
+    }
+
+    fn record_history(kind: str, id: str) -> CatalogHistoryResult fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_record_history(kind, id)?
+        }
+    }
+
+    fn record_historical(kind: str, id: str, revision: i64) -> Option<FullRecord> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_record_historical(kind, id, revision)?
+        }
+    }
+
+    fn apply_changes(changes: Vec<CatalogChange>, preview: bool) -> ApplyChangesResult fails { CatalogWriteError } {
+        std.sync.Shared.with_mutex(writer) { mut state =>
+            state.run_apply_changes(changes, preview)?
+        }
+    }
+
+    fn pool_stats() -> PoolStats fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            PoolStats {
+                rss_bytes: std.perf.rss_bytes() ?? 0u64,
+                peak_rss_bytes: std.perf.peak_rss_bytes() ?? 0u64,
+                opens: state.opens,
+                reopens: state.reopens,
+                queries: state.queries,
+                stmt_cache_hits: state.stmt_cache_hits,
+                stmt_cache_misses: state.stmt_cache_misses,
+            }
+        }
+    }
+
+    fn evict_connection() fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.close_conn()
+        }
+        std.sync.Shared.with_mutex(writer) { mut wstate =>
+            wstate.close_conn()
         }
     }
 }

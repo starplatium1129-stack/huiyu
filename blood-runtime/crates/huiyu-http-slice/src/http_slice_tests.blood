@@ -213,3 +213,129 @@ test "CatalogApi.SqliteFfi serves a live Windows WAL (-shm) DB through the exact
         }
     }
 }
+
+test "CatalogApi.SqliteFfi + NativeRw serves POST /api/catalog/changes, history, historical revision, and conflict/validation codes" {
+    provide { std.sys.SystemFs, std.sys.SystemEnv, std.sys.Clock.Live, std.sys.Random.Live, huiyu_sqlite_ffi.Sqlite3Native } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-http-rw-")?
+        defer { let _ = try tmp.close() }
+        let db_path = std.path.join(tmp.path(), "catalog-http-rw.sqlite")
+        {
+            let init = huiyu_sqlite_ffi.SqliteDb.open_rw(db_path)?
+            defer huiyu_sqlite_ffi.SqliteDb.close(move init)
+            init.exec(
+                "PRAGMA journal_mode = WAL;
+                 CREATE TABLE catalog_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+                 INSERT INTO catalog_meta VALUES ('schema', '1'), ('version', '500');
+                 CREATE TABLE content_records (
+                     kind TEXT NOT NULL, id TEXT NOT NULL, revision INTEGER NOT NULL, sort_order INTEGER NOT NULL,
+                     created_at TEXT, updated_at TEXT, payload TEXT NOT NULL CHECK(json_valid(payload)),
+                     title TEXT NOT NULL, character_id TEXT NOT NULL, category TEXT NOT NULL, rating TEXT NOT NULL, search_text TEXT NOT NULL,
+                     deleted INTEGER NOT NULL DEFAULT 0 CHECK(deleted IN(0,1)), PRIMARY KEY(kind, id)
+                 );
+                 CREATE TABLE content_history (
+                     sequence INTEGER PRIMARY KEY AUTOINCREMENT, batch TEXT NOT NULL, kind TEXT NOT NULL, id TEXT NOT NULL,
+                     revision INTEGER NOT NULL, at TEXT NOT NULL, record TEXT NOT NULL, deleted INTEGER NOT NULL,
+                     UNIQUE(kind, id, revision)
+                 );
+                 CREATE VIRTUAL TABLE catalog_search USING fts5(search_text, content='content_records', content_rowid='rowid', tokenize='trigram case_sensitive 1', detail=none, columnsize=0);
+                 CREATE TRIGGER catalog_search_insert AFTER INSERT ON content_records BEGIN
+                     INSERT INTO catalog_search(rowid, search_text) VALUES(new.rowid, new.search_text);
+                 END;
+                 CREATE TRIGGER catalog_search_delete AFTER DELETE ON content_records BEGIN
+                     INSERT INTO catalog_search(catalog_search, rowid, search_text) VALUES('delete', old.rowid, old.search_text);
+                 END;
+                 CREATE TRIGGER catalog_search_update AFTER UPDATE OF search_text ON content_records WHEN old.search_text IS NOT new.search_text BEGIN
+                     INSERT INTO catalog_search(catalog_search, rowid, search_text) VALUES('delete', old.rowid, old.search_text);
+                     INSERT INTO catalog_search(rowid, search_text) VALUES(new.rowid, new.search_text);
+                 END;
+                 INSERT INTO content_records VALUES (
+                     'character', 'nene', 1, 0, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z',
+                     '{\"id\":\"nene\",\"profile\":{\"id\":\"nene\",\"name\":\"绫地宁宁\"}}',
+                     '绫地宁宁', 'nene', 'yuzusoft', 'All', 'nene 绫地宁宁', 0
+                 );
+                 INSERT INTO content_records VALUES (
+                     'document', 'retired-scenes', 1, 0, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z',
+                     '{\"records\":[]}',
+                     'retired-scenes', '', '', 'All', 'retired-scenes', 0
+                 );",
+            )?
+        }
+
+        provide { huiyu_sqlite_ffi.SqliteCatalog.NativeRw(db_path), CatalogApi.SqliteFfi(""), CatalogApi.Http.App, http.Call.Loopback } {
+            let api = CatalogApi.Http.Client { base: "http://local" }
+
+            // 1. Preview create -> rollback
+            let scene_raw = "{\"id\":\"sc007\",\"title\":\"月下走廊\",\"story\":\"安静的夜晚\",\"char\":\"nene\",\"category\":\"school\",\"rating\":\"All\",\"mature\":false,\"unknownField\":999}"
+            let prev = api.apply_changes(CatalogChangesRequest {
+                changes: [CatalogChangeWire {
+                    kind: "scene",
+                    id: "sc007",
+                    expected_revision: 0i64,
+                    data: .Some(RawJsonBody { json: scene_raw.clone() }),
+                }],
+                preview: true,
+            })?
+            assert prev.ok && prev.preview && prev.version == 501i64 && prev.items.len() == 1u64
+
+            let miss_after_prev = try {
+                let _ = api.record_detail(RecordKeyQuery { kind: "scene", id: "sc007" })?
+                200u16
+            } catch {
+                err => err.status() ?? 0u16
+            }
+            assert miss_after_prev == 404u16
+
+            // 2. Commit create + verify live read & FTS5 search
+            let created = api.apply_changes(CatalogChangesRequest {
+                changes: [CatalogChangeWire {
+                    kind: "scene",
+                    id: "sc007",
+                    expected_revision: 0i64,
+                    data: .Some(RawJsonBody { json: scene_raw }),
+                }],
+                preview: false,
+            })?
+            assert created.ok && !created.preview && created.version == 501i64 && created.diffs.len() == 1u64
+            let fts_hit = api.search(SearchQuery { q: "月下走廊" })?
+            assert fts_hit.total == 1u64 && fts_hit.hits[0].id == "sc007"
+
+            // 3. Patch update preserving unknownField + check history & historical rev=1
+            let patched = api.apply_changes(CatalogChangesRequest {
+                changes: [CatalogChangeWire {
+                    kind: "scene",
+                    id: "sc007",
+                    expected_revision: 1i64,
+                    patch: .Some(RawJsonBody { json: "{\"title\":\"黄昏画室\"}" }),
+                }],
+                preview: false,
+            })?
+            assert patched.ok && patched.version == 502i64 && patched.items[0].revision == 2i64
+
+            let latest = api.record_detail(RecordKeyQuery { kind: "scene", id: "sc007" })?
+            assert latest.record.revision == 2i64 && latest.record.data.contains("黄昏画室") && latest.record.data.contains("\"unknownField\":999")
+
+            let hist = api.record_history(RecordKeyQuery { kind: "scene", id: "sc007" })?
+            assert hist.ok && hist.items.len() == 2u64 && hist.items[0].revision == 2i64 && hist.items[1].revision == 1i64
+
+            let rev1 = api.record_detail(RecordKeyQuery { kind: "scene", id: "sc007", revision: 1i64 })?
+            assert rev1.record.revision == 1i64 && rev1.record.data.contains("月下走廊") && rev1.record.data.contains("\"unknownField\":999")
+
+            // 4. Stale revision -> HTTP 409 Conflict
+            let conflict_code = try {
+                let _ = api.apply_changes(CatalogChangesRequest {
+                    changes: [CatalogChangeWire {
+                        kind: "scene",
+                        id: "sc007",
+                        expected_revision: 1i64,
+                        patch: .Some(RawJsonBody { json: "{\"title\":\"冲突\"}" }),
+                    }],
+                    preview: false,
+                })?
+                200u16
+            } catch {
+                err => err.status() ?? 0u16
+            }
+            assert conflict_code == 409u16
+        }
+    }
+}

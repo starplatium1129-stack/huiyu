@@ -20,6 +20,7 @@ pub struct CatalogBrowseQuery {
 pub struct RecordKeyQuery {
     pub kind: str
     pub id: str
+    pub revision: i64 = 0i64
 }
 
 @derive(http.Query, Eq, Show)
@@ -109,6 +110,82 @@ pub struct CharacterBundleResponse {
 pub struct RawJsonBody {
     @std.Json(raw: true)
     pub json: str
+}
+
+@derive(Show)
+pub struct CatalogWriteHttpError {
+    pub status: u16
+    pub code: str
+    pub detail: str
+}
+
+impl http.Status for CatalogWriteHttpError {
+    fn status(e: CatalogWriteHttpError) -> u16 { e.status }
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase", deny_unknown_fields: true)
+pub struct CatalogChangeWire {
+    pub kind: str
+    pub id: str
+    pub expected_revision: i64
+    pub data: Option<RawJsonBody> = .None
+    pub patch: Option<RawJsonBody> = .None
+    pub sort_order: Option<i64> = .None
+    pub created_at: Option<str> = .None
+    pub remove: bool = false
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase", deny_unknown_fields: true)
+pub struct CatalogChangesRequest {
+    pub changes: Vec<CatalogChangeWire>
+    pub preview: bool = false
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct AppliedChangeItemWire {
+    pub kind: str
+    pub id: str
+    pub revision: i64
+    pub removed: bool
+}
+
+@derive(std.Json, Eq, Show)
+pub struct ChangeDiffWire {
+    pub kind: str
+    pub id: str
+    @std.Json(raw: true)
+    pub before: str
+    @std.Json(raw: true)
+    pub after: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ApplyChangesResponse {
+    pub ok: bool
+    pub preview: bool
+    pub batch: str
+    pub version: i64
+    pub items: Vec<AppliedChangeItemWire>
+    pub diffs: Vec<ChangeDiffWire>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct HistoryItemWire {
+    pub revision: i64
+    pub at: str
+    pub batch: str
+    pub removed: bool
+}
+
+@derive(std.Json, Eq, Show)
+pub struct CatalogHistoryResponse {
+    pub ok: bool
+    pub items: Vec<HistoryItemWire>
 }
 
 @derive(std.Json, Copy, Eq, Show)

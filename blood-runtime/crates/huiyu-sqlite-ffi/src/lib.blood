@@ -6,21 +6,29 @@ namespace huiyu_sqlite_ffi
 pub const SQLITE_OK: i32 = 0i32
 pub const SQLITE_ROW: i32 = 100i32
 pub const SQLITE_DONE: i32 = 101i32
+pub const SQLITE_TEXT: i32 = 3i32
+pub const SQLITE_BLOB: i32 = 4i32
+pub const SQLITE_NULL_TYPE: i32 = 5i32
 
 pub extern service Sqlite3Native {
     fn open_ro(path: std.ffi.CStr, @ptr mut out_db: [u64]) -> i32 = "huiyu_sqlite_open_ro"
     fn open_rw(path: std.ffi.CStr, @ptr mut out_db: [u64]) -> i32 = "huiyu_sqlite_open_rw"
+    fn open_rw_existing(path: std.ffi.CStr, @ptr mut out_db: [u64]) -> i32 = "huiyu_sqlite_open_rw_existing"
     fn close(db: u64) -> i32 = "huiyu_sqlite_close"
     fn exec(db: u64, sql: std.ffi.CStr) -> i32 = "huiyu_sqlite_exec"
     fn prepare(db: u64, @ptr sql: [u8], sql_len: i32, @ptr mut out_stmt: [u64]) -> i32 = "huiyu_sqlite_prepare"
     fn finalize(stmt: u64) -> i32 = "huiyu_sqlite_finalize"
     fn reset(stmt: u64) -> i32 = "huiyu_sqlite_reset"
     fn bind_text(stmt: u64, idx: i32, @ptr ptr: [u8], len: i32) -> i32 = "huiyu_sqlite_bind_text"
+    fn bind_blob(stmt: u64, idx: i32, @ptr ptr: [u8], len: i32) -> i32 = "huiyu_sqlite_bind_blob"
+    fn bind_null(stmt: u64, idx: i32) -> i32 = "huiyu_sqlite_bind_null"
     fn bind_i64(stmt: u64, idx: i32, val: i64) -> i32 = "huiyu_sqlite_bind_i64"
     fn step(stmt: u64) -> i32 = "huiyu_sqlite_step"
     fn col_i64(stmt: u64, col: i32) -> i64 = "huiyu_sqlite_col_i64"
     fn col_bytes(stmt: u64, col: i32) -> i32 = "huiyu_sqlite_col_bytes"
     fn col_copy_text(stmt: u64, col: i32, @ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_sqlite_col_copy_text"
+    fn col_copy_blob(stmt: u64, col: i32, @ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_sqlite_col_copy_blob"
+    fn col_type(stmt: u64, col: i32) -> i32 = "huiyu_sqlite_col_type"
     fn col_is_null(stmt: u64, col: i32) -> i32 = "huiyu_sqlite_col_is_null"
     fn errmsg(db: u64, @ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_sqlite_errmsg"
     fn file_stat(path: std.ffi.CStr, @ptr mut out_stat2: [u64]) -> i32 = "huiyu_sqlite_file_stat"
@@ -93,6 +101,22 @@ pub fn SqliteDb.open_rw(path: str) -> SqliteDb needs { Sqlite3Native } fails { S
     SqliteDb { raw: out[0] }
 }
 
+pub fn SqliteDb.open_rw_existing(path: str) -> SqliteDb needs { Sqlite3Native } fails { SqliteError } {
+    let out: [u64; 1] = [0u64]
+    let rc = provide { std.mem.Arena } {
+        let cpath = try {
+            std.ffi.CStr.from_str(path)?
+        } catch {
+            std.Malformed { .. } => fail SqliteError { code: -1i32, message: "path contains NUL byte" }
+        }
+        Sqlite3Native.open_rw_existing(cpath, mut out)
+    }
+    if rc != SQLITE_OK || out[0] == 0u64 {
+        fail SqliteError { code: rc, message: "sqlite3_open_v2(RW_EXISTING) failed for ${path} (rc=${rc})" }
+    }
+    SqliteDb { raw: out[0] }
+}
+
 pub fn SqliteDb.close(move db: SqliteDb) needs { Sqlite3Native } {
     let SqliteDb { raw } = db
     let _ = Sqlite3Native.close(raw)
@@ -139,11 +163,47 @@ pub fn SqliteStmt.bind_text(mut stmt: SqliteStmt, idx: i32, text: str) needs { S
     }
 }
 
+pub fn SqliteStmt.bind_opt_text(mut stmt: SqliteStmt, idx: i32, opt: Option<str>) needs { Sqlite3Native } fails { SqliteError } {
+    match opt {
+        .Some(text) => stmt.bind_text(idx, text)?
+        .None => stmt.bind_null(idx)?
+    }
+}
+
+pub fn SqliteStmt.bind_null(mut stmt: SqliteStmt, idx: i32) needs { Sqlite3Native } fails { SqliteError } {
+    let rc = Sqlite3Native.bind_null(stmt.raw, idx)
+    if rc != SQLITE_OK {
+        fail SqliteError { code: rc, message: "sqlite3_bind_null failed (rc=${rc})" }
+    }
+}
+
+pub fn SqliteStmt.bind_blob(mut stmt: SqliteStmt, idx: i32, data: [u8]) needs { Sqlite3Native } fails { SqliteError } {
+    let rc = Sqlite3Native.bind_blob(stmt.raw, idx, data, data.len().to_i32())
+    if rc != SQLITE_OK {
+        fail SqliteError { code: rc, message: "sqlite3_bind_blob failed (rc=${rc})" }
+    }
+}
+
 pub fn SqliteStmt.bind_i64(mut stmt: SqliteStmt, idx: i32, val: i64) needs { Sqlite3Native } fails { SqliteError } {
     let rc = Sqlite3Native.bind_i64(stmt.raw, idx, val)
     if rc != SQLITE_OK {
         fail SqliteError { code: rc, message: "sqlite3_bind_int64 failed (rc=${rc})" }
     }
+}
+
+pub fn SqliteStmt.col_type(stmt: SqliteStmt, col: i32) -> i32 needs { Sqlite3Native } {
+    Sqlite3Native.col_type(stmt.raw, col)
+}
+
+pub fn SqliteStmt.col_blob(stmt: SqliteStmt, col: i32) -> Vec<u8> needs { Sqlite3Native } {
+    let raw_len = Sqlite3Native.col_bytes(stmt.raw, col)
+    if raw_len <= 0i32 {
+        return Vec.new<u8>()
+    }
+    let n = raw_len.to_u64()
+    let out = Vec.filled<u8>(n, 0u8)
+    let _ = Sqlite3Native.col_copy_blob(stmt.raw, col, mut out.items.slice_mut(0u64, n), raw_len)
+    out
 }
 
 pub fn SqliteStmt.step(mut stmt: SqliteStmt) -> i32 needs { Sqlite3Native } fails { SqliteError } {
@@ -605,6 +665,9 @@ pub service SqliteCatalog {
     fn character_blueprints(id: str) -> BlueprintsResult fails { SqliteError }
     fn character_bundle(id: str) -> Option<CharacterBundleResult> fails { SqliteError }
     fn projection_json(name: str) -> Option<str> fails { SqliteError }
+    fn record_history(kind: str, id: str) -> CatalogHistoryResult fails { SqliteError }
+    fn record_historical(kind: str, id: str, revision: i64) -> Option<FullRecord> fails { SqliteError }
+    fn apply_changes(changes: Vec<CatalogChange>, preview: bool) -> ApplyChangesResult fails { CatalogWriteError }
     fn pool_stats() -> PoolStats fails { SqliteError }
     fn evict_connection() fails { SqliteError }
 }
@@ -670,6 +733,22 @@ pub layer SqliteCatalog.Stateless(move db_path: str): SqliteCatalog needs { Sqli
         let db = SqliteDb.open_ro(db_path)?
         defer SqliteDb.close(move db)
         query_projection_json(mut db, name)?
+    }
+
+    fn record_history(kind: str, id: str) -> CatalogHistoryResult fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_record_history(mut db, kind, id)?
+    }
+
+    fn record_historical(kind: str, id: str, revision: i64) -> Option<FullRecord> fails { SqliteError } {
+        let db = SqliteDb.open_ro(db_path)?
+        defer SqliteDb.close(move db)
+        query_record_historical(mut db, kind, id, revision)?
+    }
+
+    fn apply_changes(_changes: Vec<CatalogChange>, _preview: bool) -> ApplyChangesResult fails { CatalogWriteError } {
+        fail CatalogWriteError.read_only()
     }
 
     fn pool_stats() -> PoolStats fails { SqliteError } {

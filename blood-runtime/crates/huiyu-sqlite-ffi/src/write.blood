@@ -1,0 +1,1420 @@
+namespace huiyu_sqlite_ffi
+
+// Transactional SQLite catalog write path matching `runtime-rs/crates/huiyu-catalog/src/catalog/{write,validation,codec}.rs`:
+// - Serialized `BEGIN IMMEDIATE` transactions with automatic `defer ROLLBACK` on error or `preview: true`
+// - Optimistic concurrency (`expectedRevision` + active `deleted = 0` check -> 409 CATALOG_CONFLICT)
+// - Lossless zero-DOM recursive JSON object patch (`std.json.DocNode` -> `Bytes`, preserving all unknown/legacy fields)
+// - Legacy `generatedRecipe` immutability guard & `retired-scenes` ID reuse guard
+// - Exact derived column extraction (`title`, `character_id`, `category`, `rating`, `search_text`)
+// - Incremental FTS5 `catalog_search` sync via SQLite triggers + `relationsV1` fast-path/full relation verification
+// - Binary-compatible `HYZ1` zlib history blobs in `content_history` + monotonic `catalog_meta.version` bump
+
+const SQL_SELECT_CURRENT_RW: str =
+    "SELECT kind, id, revision, sort_order, created_at, updated_at, payload, deleted FROM content_records WHERE kind = ?1 AND id = ?2"
+const SQL_MAX_SORT_ORDER: str =
+    "SELECT COALESCE(MAX(sort_order), -1) + 1 FROM (SELECT MAX(sort_order) AS sort_order FROM content_records WHERE kind = ?1 AND deleted = 0 UNION ALL SELECT MAX(sort_order) AS sort_order FROM content_records WHERE kind = ?1 AND deleted = 1)"
+const SQL_UPSERT_RECORD: str =
+    "INSERT INTO content_records(kind,id,revision,sort_order,created_at,updated_at,payload,title,character_id,category,rating,search_text,deleted) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13) ON CONFLICT(kind,id) DO UPDATE SET revision=excluded.revision,sort_order=excluded.sort_order,created_at=excluded.created_at,updated_at=excluded.updated_at,payload=excluded.payload,title=excluded.title,character_id=excluded.character_id,category=excluded.category,rating=excluded.rating,search_text=excluded.search_text,deleted=excluded.deleted"
+const SQL_INSERT_HISTORY: str =
+    "INSERT INTO content_history(batch,kind,id,revision,at,record,deleted) VALUES(?1,?2,?3,?4,?5,?6,?7)"
+const SQL_BUMP_VERSION: str =
+    "UPDATE catalog_meta SET value = CAST(value AS INTEGER) + 1 WHERE key = 'version'"
+const SQL_RETIRED_SCENES: str =
+    "SELECT payload FROM content_records WHERE kind = 'document' AND id = 'retired-scenes'"
+const SQL_HISTORY_LIST: str =
+    "SELECT revision, at, batch, deleted FROM content_history WHERE kind = ?1 AND id = ?2 ORDER BY revision DESC LIMIT 100"
+const SQL_HISTORY_REV: str =
+    "SELECT record FROM content_history WHERE kind = ?1 AND id = ?2 AND revision = ?3"
+
+const REL_GUARD_1: str =
+    "catalog_relations_insert AFTER INSERT ON content_records\n     BEGIN DELETE FROM catalog_meta WHERE key='relationsV1'; END"
+const REL_GUARD_2: str =
+    "catalog_relations_delete AFTER DELETE ON content_records\n     BEGIN DELETE FROM catalog_meta WHERE key='relationsV1'; END"
+const REL_GUARD_3: str =
+    "catalog_relations_update AFTER UPDATE ON content_records\n     WHEN old.rowid IS NOT new.rowid OR old.kind IS NOT new.kind OR old.id IS NOT new.id\n       OR old.deleted IS NOT new.deleted OR old.character_id IS NOT new.character_id\n       OR (old.payload IS NOT new.payload AND CASE\n           WHEN new.kind='character' THEN\n               json_type(old.payload,'$.popular') IS NOT json_type(new.payload,'$.popular')\n           WHEN new.kind='outfit' THEN\n               json_extract(old.payload,'$.outfit.default') IS NOT json_extract(new.payload,'$.outfit.default')\n           WHEN new.kind IN ('scene','blueprint') THEN\n               CAST(json_extract(old.payload,'$.outfitId') AS TEXT)\n               IS NOT CAST(json_extract(new.payload,'$.outfitId') AS TEXT)\n           ELSE 0 END)\n     BEGIN DELETE FROM catalog_meta WHERE key='relationsV1'; END"
+
+const SQL_RELATIONS_CERTIFIED: str =
+    "SELECT 1 FROM catalog_meta WHERE key='relationsV1' AND value=CAST((SELECT schema_version FROM pragma_schema_version) AS TEXT) AND (SELECT count(*) FROM sqlite_schema WHERE type='trigger' AND tbl_name='content_records' AND sql IN ('CREATE TRIGGER '||?1,'CREATE TRIGGER '||?2,'CREATE TRIGGER '||?3))=3"
+const SQL_REL_MISSING_CHAR: str =
+    "SELECT kind||':'||id FROM content_records r WHERE deleted=0 AND kind IN('scene','blueprint','outfit') AND character_id<>'' AND character_id<>'triad' AND character_id NOT IN (SELECT id FROM content_records WHERE kind='character' AND deleted=0 AND id IS NOT NULL) LIMIT 1"
+const SQL_REL_MISSING_OUTFIT: str =
+    "SELECT r.kind||':'||r.id FROM content_records r JOIN content_records c ON c.kind='character' AND c.id=r.character_id AND c.deleted=0 WHERE r.deleted=0 AND r.kind IN('blueprint','scene') AND json_type(c.payload,'$.popular')='object' AND COALESCE(json_extract(r.payload,'$.outfitId'),'')<>'' AND (r.character_id||'/'||json_extract(r.payload,'$.outfitId')) NOT IN (SELECT id FROM content_records WHERE kind='outfit' AND deleted=0 AND id IS NOT NULL) LIMIT 1"
+const SQL_REL_DEFAULT_OUTFIT: str =
+    "SELECT c.id FROM content_records c WHERE c.kind='character' AND c.deleted=0 AND json_type(c.payload,'$.popular')='object' AND (SELECT count(*) FROM content_records o WHERE o.kind='outfit' AND o.deleted=0 AND o.character_id=c.id AND json_extract(o.payload,'$.outfit.default')=1)<>1 LIMIT 1"
+
+@derive(Eq, Show)
+pub struct CatalogWriteError {
+    pub status: u16
+    pub code: str
+    pub message: str
+}
+
+pub fn CatalogWriteError.invalid(message: str) -> CatalogWriteError {
+    CatalogWriteError { status: 400u16, code: "INVALID_INPUT", message: message.clone() }
+}
+
+pub fn CatalogWriteError.conflict(message: str) -> CatalogWriteError {
+    CatalogWriteError { status: 409u16, code: "CATALOG_CONFLICT", message: message.clone() }
+}
+
+pub fn CatalogWriteError.storage(message: str) -> CatalogWriteError {
+    CatalogWriteError { status: 503u16, code: "CATALOG_STORAGE_ERROR", message: message.clone() }
+}
+
+pub fn CatalogWriteError.read_only() -> CatalogWriteError {
+    CatalogWriteError { status: 503u16, code: "CATALOG_READ_ONLY", message: "catalog service mounted read-only; start with --live-rw to enable writes" }
+}
+
+@derive(Eq, Show)
+pub struct CatalogChange {
+    pub kind: str
+    pub id: str
+    pub expected_revision: i64
+    pub data_json: Option<str> = .None
+    pub patch_json: Option<str> = .None
+    pub sort_order: Option<i64> = .None
+    pub created_at: Option<str> = .None
+    pub remove: bool = false
+}
+
+@derive(Eq, Show)
+pub struct AppliedChangeItem {
+    pub kind: str
+    pub id: str
+    pub revision: i64
+    pub removed: bool
+}
+
+@derive(Eq, Show)
+pub struct ChangeDiff {
+    pub kind: str
+    pub id: str
+    pub before_json: str
+    pub after_json: str
+}
+
+@derive(Eq, Show)
+pub struct ApplyChangesResult {
+    pub preview: bool
+    pub batch: str
+    pub version: i64
+    pub items: Vec<AppliedChangeItem>
+    pub diffs: Vec<ChangeDiff>
+}
+
+@derive(Eq, Show)
+pub struct HistoryItem {
+    pub revision: i64
+    pub at: str
+    pub batch: str
+    pub removed: bool
+}
+
+@derive(Eq, Show)
+pub struct CatalogHistoryResult {
+    pub items: Vec<HistoryItem>
+}
+
+priv struct CurrentRow {
+    pub kind: str
+    pub id: str
+    pub revision: i64
+    pub sort_order: i64
+    pub created_at: Option<str>
+    pub updated_at: Option<str>
+    pub payload_json: str
+    pub deleted: bool
+}
+
+priv struct RecordRow {
+    pub kind: str
+    pub id: str
+    pub revision: i64
+    pub sort_order: i64
+    pub created_at: Option<str>
+    pub updated_at: Option<str>
+    pub payload_json: str
+}
+
+priv struct DerivedFields {
+    pub title: str
+    pub character_id: str
+    pub category: str
+    pub rating: str
+    pub search_text: str
+}
+
+priv fn rollback_best_effort(mut db: SqliteDb) needs { Sqlite3Native } {
+    let res = try db.exec("ROLLBACK")
+    if res.is_err() {
+        ()
+    }
+}
+
+priv fn from_sqlite_err(e: SqliteError) -> CatalogWriteError {
+    CatalogWriteError.storage(e.message)
+}
+
+priv fn is_valid_catalog_kind(kind: str) -> bool {
+    kind == "character"
+        || kind == "outfit"
+        || kind == "scene"
+        || kind == "blueprint"
+        || kind == "document"
+}
+
+priv fn is_editable_document(id: str) -> bool {
+    id == "curation"
+        || id == "tags"
+        || id == "tag-dictionary-policy"
+        || id == "chat-cards"
+}
+
+priv fn has_ctrl_char(s: str) -> bool {
+    let bs = std.bytes.of_str(s)
+    let n = bs.len()
+    let i: u64 = 0u64
+    while i < n {
+        let b = bs[i]
+        if b < 0x20u8 || b == 0x7Fu8 {
+            return true
+        }
+        if b == 0xC2u8 && i + 1u64 < n {
+            let b1 = bs[i + 1u64]
+            if b1 >= 0x80u8 && b1 <= 0x9Fu8 {
+                return true
+            }
+        }
+        i += 1u64
+    }
+    false
+}
+
+priv fn validate_key(kind: str, id: str) fails { CatalogWriteError } {
+    if !is_valid_catalog_kind(kind)
+        || id.is_empty()
+        || id.trim() != id
+        || id.len() > 240u64
+        || has_ctrl_char(id)
+    {
+        fail CatalogWriteError.invalid("记录类型或 ID 无效")
+    }
+}
+
+priv fn scene_number_valid(id: str) -> bool {
+    if !id.starts_with("sc") {
+        return false
+    }
+    let digits = id[2u64..id.len()].clone()
+    let len = digits.len()
+    if len < 3u64 {
+        return false
+    }
+    let bs = std.bytes.of_str(digits)
+    if len > 3u64 && bs[0u64] == '0' {
+        return false
+    }
+    for i in 0u64..len {
+        if bs[i] < '0' || bs[i] > '9' {
+            return false
+        }
+    }
+    let n = std.num.parse_u64(digits) ?? 0u64
+    n > 0u64 && n <= 9_007_199_254_740_991u64
+}
+
+priv fn is_non_empty_str_node(node: Option<std.json.DocNode>) -> bool {
+    match node {
+        .Some(n) => {
+            match n.as_str() {
+                .Some(s) => !s.trim().is_empty()
+                .None => false
+            }
+        }
+        .None => false
+    }
+}
+
+priv fn node_str_eq(node: Option<std.json.DocNode>, expected: str) -> bool {
+    match node {
+        .Some(n) => {
+            match n.as_str() {
+                .Some(s) => s == expected
+                .None => false
+            }
+        }
+        .None => false
+    }
+}
+
+priv fn node_str_or_empty(node: Option<std.json.DocNode>) -> str {
+    match node {
+        .Some(n) => n.as_str() ?? ""
+        .None => ""
+    }
+}
+
+priv fn valid_moss_box(node: std.json.DocNode) -> bool {
+    if !node.is_array() || node.len() != 4u64 {
+        return false
+    }
+    let mut_vals: [f64; 4] = [0.0f64; 4]
+    let it = node.elems()
+    let idx: u64 = 0u64
+    while it.next(node) is .Some(el) {
+        let .Some(f) = el.as_f64() else { return false }
+        if !(f >= 0.0f64 && f <= 1.0f64) {
+            return false
+        }
+        if idx < 4u64 {
+            mut_vals[idx] = f
+        }
+        idx += 1u64
+    }
+    idx == 4u64 && mut_vals[0u64] < mut_vals[2u64] && mut_vals[1u64] < mut_vals[3u64]
+}
+
+priv fn validate_moss_boxes(root: std.json.DocNode, label: str) fails { CatalogWriteError } {
+    if root.get("mossCharacterBox") is .Some(cb) {
+        if !cb.is_null() && !valid_moss_box(cb) {
+            fail CatalogWriteError.invalid("${label} mossCharacterBox 必须为归一化 [y1, x1, y2, x2]")
+        }
+    }
+    if root.get("mossObjects") is .Some(objs) {
+        if !objs.is_null() {
+            if !objs.is_array() {
+                fail CatalogWriteError.invalid("${label} mossObjects 必须为数组")
+            }
+            if objs.len() > 8u64 {
+                fail CatalogWriteError.invalid("${label} mossObjects 最多支持 8 个道具框")
+            }
+            let it = objs.elems()
+            while it.next(objs) is .Some(obj) {
+                if !obj.is_object() || !is_non_empty_str_node(obj.get("caption")) {
+                    fail CatalogWriteError.invalid("${label} mossObjects 条目需包含非空 caption 与归一化 bbox")
+                }
+                let .Some(bbox) = obj.get("bbox") else {
+                    fail CatalogWriteError.invalid("${label} mossObjects 条目需包含非空 caption 与归一化 bbox")
+                }
+                if !valid_moss_box(bbox) {
+                    fail CatalogWriteError.invalid("${label} mossObjects 条目需包含非空 caption 与归一化 bbox")
+                }
+            }
+        }
+    }
+}
+
+priv fn validate_string_array_non_empty(node: Option<std.json.DocNode>, allow_empty_str: bool) -> bool {
+    let .Some(arr) = node else { return false }
+    if !arr.is_array() || arr.len() == 0u64 {
+        return false
+    }
+    let it = arr.elems()
+    while it.next(arr) is .Some(el) {
+        let .Some(s) = el.as_str() else { return false }
+        if !allow_empty_str && s.is_empty() {
+            return false
+        }
+    }
+    true
+}
+
+priv fn validate_data_node(kind: str, id: str, root: std.json.DocNode) fails { CatalogWriteError } {
+    validate_key(kind, id)?
+    if kind == "document" {
+        if !is_editable_document(id) {
+            fail CatalogWriteError.invalid("此系统记录只能通过专用维护流程更新")
+        }
+        if (id == "tags" && !root.is_array()) || (id != "tags" && !root.is_object()) {
+            fail CatalogWriteError.invalid("标签或策展格式无效")
+        }
+        return
+    }
+    if !root.is_object() {
+        fail CatalogWriteError.invalid("内容必须是对象")
+    }
+    if kind == "character" {
+        let has_profile = match root.get("profile") { .Some(p) => p.is_object(), .None => false }
+        let has_popular = match root.get("popular") { .Some(p) => p.is_object(), .None => false }
+        if !node_str_eq(root.get("id"), id) || (!has_profile && !has_popular) {
+            fail CatalogWriteError.invalid("人物需要稳定 ID 和档案或提示词身份")
+        }
+        if root.get("profile") is .Some(p) {
+            if p.is_object() && !node_str_eq(p.get("id"), id) {
+                fail CatalogWriteError.invalid("人物档案和身份 ID 必须一致")
+            }
+        }
+        if root.get("popular") is .Some(pop) {
+            if pop.is_object() {
+                if !node_str_eq(pop.get("id"), id) {
+                    fail CatalogWriteError.invalid("人物档案和身份 ID 必须一致")
+                }
+                if pop.get("outfits").is_some() {
+                    fail CatalogWriteError.invalid("服装应独立维护，不能嵌入人物身份")
+                }
+                if !is_non_empty_str_node(pop.get("displayName"))
+                    || !is_non_empty_str_node(pop.get("originalName"))
+                    || !is_non_empty_str_node(pop.get("franchise"))
+                    || !is_non_empty_str_node(pop.get("identityProse"))
+                    || !is_non_empty_str_node(pop.get("recommendedEngine"))
+                {
+                    fail CatalogWriteError.invalid("人物身份缺少必填字段")
+                }
+                if !validate_string_array_non_empty(pop.get("identityTokens"), true) {
+                    fail CatalogWriteError.invalid("人物身份词条无效")
+                }
+            }
+        }
+    } else if kind == "outfit" {
+        let char_id = node_str_or_empty(root.get("characterId"))
+        let .Some(outfit) = root.get("outfit") else {
+            fail CatalogWriteError.invalid("服装 ID 与人物关联不一致")
+        }
+        let oid = node_str_or_empty(outfit.get("id"))
+        if char_id.trim().is_empty() || !outfit.is_object() || oid.is_empty() || id != "${char_id}/${oid}" {
+            fail CatalogWriteError.invalid("服装 ID 与人物关联不一致")
+        }
+        if !is_non_empty_str_node(outfit.get("name"))
+            || !is_non_empty_str_node(outfit.get("prose"))
+            || !validate_string_array_non_empty(outfit.get("tokens"), false)
+        {
+            fail CatalogWriteError.invalid("服装名称、描述与词条必填")
+        }
+    } else if kind == "scene" {
+        let ch = node_str_or_empty(root.get("char"))
+        if !node_str_eq(root.get("id"), id)
+            || !is_non_empty_str_node(root.get("title"))
+            || !is_non_empty_str_node(root.get("story"))
+            || ch.trim().is_empty()
+            || !scene_number_valid(id)
+        {
+            fail CatalogWriteError.invalid("场景 ID、标题、故事和角色必填")
+        }
+        if ch != "nene" && ch != "natsume" && ch != "triad" {
+            fail CatalogWriteError.invalid("工作室场景使用宁宁、夏目或双人；其他人物请创建蓝图")
+        }
+        let rating = node_str_or_empty(root.get("rating"))
+        let mature_opt: Option<bool> = match root.get("mature") { .Some(m) => m.as_bool(), .None => .None }
+        let .Some(mature) = mature_opt else {
+            fail CatalogWriteError.invalid("场景分级与 mature 不一致")
+        }
+        if (rating != "All" && rating != "R15" && rating != "R18") || (rating == "R18" && !mature) {
+            fail CatalogWriteError.invalid("场景分级与 mature 不一致")
+        }
+        if root.get("prompt") is .Some(v) { if !v.is_str() { fail CatalogWriteError.invalid("提示词字段必须是字符串") } }
+        if root.get("negative") is .Some(v) { if !v.is_str() { fail CatalogWriteError.invalid("提示词字段必须是字符串") } }
+        if root.get("animaCaption") is .Some(v) { if !v.is_str() { fail CatalogWriteError.invalid("提示词字段必须是字符串") } }
+        validate_moss_boxes(root, "场景")?
+    } else if kind == "blueprint" {
+        let has_prose_str = match root.get("promptProse") { .Some(v) => v.is_str(), .None => false }
+        let has_ptokens = match root.get("promptTokens") { .Some(v) => v.is_array(), .None => false }
+        let has_ntokens = match root.get("negativeTokens") { .Some(v) => v.is_array(), .None => false }
+        if !node_str_eq(root.get("id"), id)
+            || !is_non_empty_str_node(root.get("title"))
+            || !is_non_empty_str_node(root.get("characterId"))
+            || !has_prose_str
+            || !has_ptokens
+            || !has_ntokens
+        {
+            fail CatalogWriteError.invalid("蓝图 ID、标题、角色与提示词字段不完整")
+        }
+        if root.get("compositionIntent") is .Some(ci) {
+            let s = ci.as_str() ?? ""
+            if s != "single" && s != "group" && s != "triptych" {
+                fail CatalogWriteError.invalid("蓝图构图类型无效")
+            }
+        }
+        validate_moss_boxes(root, "蓝图")?
+        if !is_non_empty_str_node(root.get("category"))
+            || !is_non_empty_str_node(root.get("description"))
+            || !is_non_empty_str_node(root.get("recommendedSize"))
+        {
+            fail CatalogWriteError.invalid("蓝图缺少必填元数据字段")
+        }
+        if root.get("generatedRecipe").is_none() {
+            if !is_non_empty_str_node(root.get("location"))
+                || !is_non_empty_str_node(root.get("action"))
+                || !is_non_empty_str_node(root.get("timeOfDay"))
+                || !is_non_empty_str_node(root.get("lighting"))
+                || !is_non_empty_str_node(root.get("camera"))
+                || !is_non_empty_str_node(root.get("mood"))
+                || !is_non_empty_str_node(root.get("promptProse"))
+            {
+                fail CatalogWriteError.invalid("蓝图缺少必填场景字段")
+            }
+            let ptok_len = match root.get("promptTokens") { .Some(v) => v.len(), .None => 0u64 }
+            if ptok_len == 0u64 {
+                fail CatalogWriteError.invalid("蓝图正向词条不能为空")
+            }
+        }
+    }
+}
+
+/// Lossless recursive JSON object merge directly on `std.json.DocNode` into `Bytes`.
+/// Preserves every untouched & unknown legacy field verbatim (exact key order & numeric text).
+priv fn merge_doc_objects_into(base: std.json.DocNode, patch: std.json.DocNode, mut out: std.bytes.Bytes) {
+    out.push_byte('{')
+    let first = true
+    let bit = base.fields()
+    while bit.next(base) is .Some(bf) {
+        if !first {
+            out.push_byte(',')
+        }
+        first = false
+        let key = bf.key_str()
+        std.json.push_str(mut out, key)
+        out.push_byte(':')
+        match patch.get(key) {
+            .Some(pv) => {
+                if bf.value.is_object() && pv.is_object() {
+                    merge_doc_objects_into(bf.value, pv, mut out)
+                } else {
+                    pv.encode_into(mut out)
+                }
+            }
+            .None => {
+                bf.value.encode_into(mut out)
+            }
+        }
+    }
+    let pit = patch.fields()
+    while pit.next(patch) is .Some(pf) {
+        let key = pf.key_str()
+        if base.get(key).is_none() {
+            if !first {
+                out.push_byte(',')
+            }
+            first = false
+            std.json.push_str(mut out, key)
+            out.push_byte(':')
+            pf.value.encode_into(mut out)
+        }
+    }
+    out.push_byte('}')
+}
+
+pub fn merge_json_patch(base_json: str, patch_json: str) -> str fails { CatalogWriteError } {
+    let base_doc = try {
+        std.json.Doc.parse(base_json)?
+    } catch {
+        std.json.Bad { .. } => fail CatalogWriteError.storage("现有记录 JSON 损坏")
+    }
+    let patch_doc = try {
+        std.json.Doc.parse(patch_json)?
+    } catch {
+        std.json.Bad { .. } => fail CatalogWriteError.invalid("字段补丁 JSON 无效")
+    }
+    let base_root = base_doc.root()
+    let patch_root = patch_doc.root()
+    if !patch_root.is_object() {
+        fail CatalogWriteError.invalid("字段补丁必须是对象")
+    }
+    if !base_root.is_object() {
+        fail CatalogWriteError.invalid("此记录需要完整替换，不能使用字段补丁")
+    }
+    let out = std.bytes.Bytes.with_capacity(base_json.len() + patch_json.len() + 32u64)
+    merge_doc_objects_into(base_root, patch_root, mut out)
+    try {
+        out.to_str()?
+    } catch {
+        std.Malformed { .. } => fail CatalogWriteError.storage("合并结果非有效 UTF-8")
+    }
+}
+
+priv fn doc_nodes_equal(a: std.json.DocNode, b: std.json.DocNode) -> bool {
+    let ak = a.kind()
+    if ak != b.kind() {
+        return false
+    }
+    if ak == .Null {
+        return true
+    }
+    if ak == .Bool {
+        return a.as_bool() == b.as_bool()
+    }
+    if ak == .Str {
+        return a.as_str() == b.as_str()
+    }
+    if ak == .Number {
+        let ra = a.raw_bytes()
+        let rb = b.raw_bytes()
+        if ra == rb {
+            return true
+        }
+        return a.as_f64() == b.as_f64()
+    }
+    if ak == .Array {
+        if a.len() != b.len() {
+            return false
+        }
+        let ita = a.elems()
+        let itb = b.elems()
+        while ita.next(a) is .Some(ea) {
+            let .Some(eb) = itb.next(b) else { return false }
+            if !doc_nodes_equal(ea, eb) {
+                return false
+            }
+        }
+        return true
+    }
+    if ak == .Object {
+        if a.len() != b.len() {
+            return false
+        }
+        let ita = a.fields()
+        while ita.next(a) is .Some(fa) {
+            let .Some(bv) = b.get(fa.key_str()) else { return false }
+            if !doc_nodes_equal(fa.value, bv) {
+                return false
+            }
+        }
+        return true
+    }
+    false
+}
+
+/// Exact 1:1 derived-column extraction matching `runtime-rs/crates/huiyu-catalog/src/catalog/write.rs::fields`.
+priv fn extract_derived_fields(kind: str, id: str, root: std.json.DocNode, payload_json: str, removed: bool) -> DerivedFields {
+    let raw_title = if kind == "character" {
+        match root.get("popular") { .Some(p) => node_str_or_empty(p.get("displayName")), .None => "" }
+    } else if kind == "outfit" {
+        match root.get("outfit") { .Some(o) => node_str_or_empty(o.get("name")), .None => "" }
+    } else if kind == "document" {
+        id.clone()
+    } else {
+        node_str_or_empty(root.get("title"))
+    }
+    let title = if raw_title.is_empty() {
+        let prof_name = match root.get("profile") { .Some(p) => node_str_or_empty(p.get("name")), .None => "" }
+        if prof_name.is_empty() { id.clone() } else { prof_name }
+    } else {
+        raw_title
+    }
+    let character_id = if kind == "character" {
+        id.clone()
+    } else if kind == "scene" {
+        node_str_or_empty(root.get("char"))
+    } else {
+        node_str_or_empty(root.get("characterId"))
+    }
+    let category = if kind == "character" {
+        match root.get("popular") { .Some(p) => node_str_or_empty(p.get("franchise")), .None => "" }
+    } else if kind == "outfit" {
+        match root.get("outfit") { .Some(o) => node_str_or_empty(o.get("category")), .None => "" }
+    } else {
+        node_str_or_empty(root.get("category"))
+    }
+    let adult_flag = (match root.get("adult") { .Some(v) => v.as_bool() ?? false, .None => false })
+        || (match root.get("mature") { .Some(v) => v.as_bool() ?? false, .None => false })
+        || (match root.get("outfit") {
+            .Some(o) => match o.get("adult") { .Some(v) => v.as_bool() ?? false, .None => false }
+            .None => false
+        })
+    let rating = if adult_flag {
+        "R18"
+    } else {
+        let r1 = node_str_or_empty(root.get("rating"))
+        if !r1.is_empty() {
+            r1
+        } else {
+            let r2 = node_str_or_empty(root.get("sampleRating"))
+            if !r2.is_empty() { r2 } else { "All" }
+        }
+    }
+    let search_text = if removed {
+        ""
+    } else {
+        let sb = std.bytes.Bytes.with_capacity(id.len() + title.len() + payload_json.len() + 4u64)
+        sb.push_str(id)
+        sb.push_byte(' ')
+        sb.push_str(title)
+        sb.push_byte(' ')
+        sb.push_str(payload_json)
+        let joined = sb.to_str() ?? ""
+        std.text.lower(joined)
+    }
+    DerivedFields {
+        title,
+        character_id,
+        category,
+        rating,
+        search_text,
+    }
+}
+
+priv fn push_opt_json_str(mut out: std.bytes.Bytes, opt: Option<str>) {
+    match opt {
+        .Some(s) => std.json.push_str(mut out, s)
+        .None => out.push_str("null")
+    }
+}
+
+/// Builds exact Rust `Record` JSON envelope `{"kind":...,"id":...,"revision":...,"sortOrder":...,"createdAt":...,"updatedAt":...,"data":<raw>}`.
+priv fn build_record_envelope_bytes(row: RecordRow) -> std.bytes.Bytes {
+    let out = std.bytes.Bytes.with_capacity(row.payload_json.len() + 192u64)
+    out.push_str("{\"kind\":")
+    std.json.push_str(mut out, row.kind)
+    out.push_str(",\"id\":")
+    std.json.push_str(mut out, row.id)
+    out.push_str(",\"revision\":")
+    out.push_i64(row.revision)
+    out.push_str(",\"sortOrder\":")
+    out.push_i64(row.sort_order)
+    out.push_str(",\"createdAt\":")
+    push_opt_json_str(mut out, row.created_at)
+    out.push_str(",\"updatedAt\":")
+    push_opt_json_str(mut out, row.updated_at)
+    out.push_str(",\"data\":")
+    out.push_str(row.payload_json)
+    out.push_byte('}')
+    out
+}
+
+/// Encodes a catalog `RecordRow` into the exact binary-compatible `HYZ1` zlib BLOB format
+/// used by `runtime-rs/crates/huiyu-catalog/src/catalog/codec.rs::encode_record_with_payload`.
+priv fn encode_hyz1_record(row: RecordRow) -> Vec<u8> {
+    let json_bytes = build_record_envelope_bytes(row)
+    let compressed = std.compress.deflate.deflate_zlib(json_bytes.view_of())
+    let out = Vec.with_capacity<u8>(4u64 + compressed.len())
+    out.push('H')
+    out.push('Y')
+    out.push('Z')
+    out.push('1')
+    for i in 0u64..compressed.len() {
+        out.push(compressed[i])
+    }
+    out
+}
+
+/// Decodes a `content_history.record` value (plain UTF-8 TEXT or `HYZ1` zlib BLOB) to JSON text.
+pub fn decode_hyz1_or_text(raw: [u8], is_blob: bool) -> str fails { SqliteError } {
+    if !is_blob {
+        return try {
+            std.text.from_utf8_slice(raw)?
+        } catch {
+            std.Malformed { .. } => fail SqliteError { code: -2i32, message: "invalid UTF-8 in history text" }
+        }
+    }
+    if raw.len() < 4u64 {
+        fail SqliteError { code: -3i32, message: "truncated compressed history record" }
+    }
+    if raw[0u64] == 'H' && raw[1u64] == 'Y' && raw[2u64] == 'Z' && raw[3u64] == '1' {
+        let payload = raw[4u64..raw.len()]
+        let inflated = try {
+            std.compress.deflate.inflate_zlib(payload, std.compress.deflate.Options.default())?
+        } catch {
+            e => fail SqliteError { code: -4i32, message: "HYZ1 inflate failed: ${e}" }
+        }
+        return try {
+            std.text.from_utf8(inflated)?
+        } catch {
+            std.Malformed { .. } => fail SqliteError { code: -2i32, message: "invalid UTF-8 after HYZ1 inflate" }
+        }
+    }
+    fail SqliteError { code: -5i32, message: "unsupported history compression header" }
+}
+
+priv fn hex_nibble(v: u8) -> u8 {
+    if v < 10u8 { '0' + v } else { 'a' + (v - 10u8) }
+}
+
+priv fn generate_uuid_v4() -> str needs { std.sys.Random } fails { CatalogWriteError } {
+    let raw = try {
+        std.sys.Random.bytes(16u64)?
+    } catch {
+        e => fail CatalogWriteError.storage("failed to generate batch uuid: ${e}")
+    }
+    if raw.len() < 16u64 {
+        fail CatalogWriteError.storage("short random read for batch uuid")
+    }
+    let b = raw
+    b[6u64] = (b[6u64] & 0x0Fu8) | 0x40u8
+    b[8u64] = (b[8u64] & 0x3Fu8) | 0x80u8
+    let out = std.bytes.Bytes.with_capacity(36u64)
+    for i in 0u64..16u64 {
+        if i == 4u64 || i == 6u64 || i == 8u64 || i == 10u64 {
+            out.push_byte('-')
+        }
+        let byte = b[i]
+        out.push_byte(hex_nibble((byte >> 4u8) & 0x0Fu8))
+        out.push_byte(hex_nibble(byte & 0x0Fu8))
+    }
+    out.to_str() ?? "00000000-0000-4000-8000-000000000000"
+}
+
+pub fn exec_history_list_stmt(mut stmt: SqliteStmt, kind: str, id: str) -> CatalogHistoryResult needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, kind)?
+    stmt.bind_text(2i32, id)?
+    let items = Vec.new<HistoryItem>()
+    while stmt.step()? == SQLITE_ROW {
+        items.push(HistoryItem {
+            revision: stmt.col_i64(0i32),
+            at: stmt.col_text(1i32)?,
+            batch: stmt.col_text(2i32)?,
+            removed: stmt.col_i64(3i32) != 0i64,
+        })
+    }
+    CatalogHistoryResult { items }
+}
+
+pub fn parse_full_record_envelope(raw_json: str) -> FullRecord fails { SqliteError } {
+    let doc = try {
+        std.json.Doc.parse(raw_json)?
+    } catch {
+        std.json.Bad { .. } => fail SqliteError { code: -6i32, message: "corrupt history record JSON" }
+    }
+    let root = doc.root()
+    let kind = node_str_or_empty(root.get("kind"))
+    let id = node_str_or_empty(root.get("id"))
+    let revision = match root.get("revision") { .Some(v) => v.as_i64() ?? 0i64, .None => 0i64 }
+    let sort_order = match root.get("sortOrder") { .Some(v) => v.as_i64() ?? 0i64, .None => 0i64 }
+    let created_at: Option<str> = match root.get("createdAt") {
+        .Some(v) => v.as_str()
+        .None => .None
+    }
+    let updated_at: Option<str> = match root.get("updatedAt") {
+        .Some(v) => v.as_str()
+        .None => .None
+    }
+    let payload_json = match root.get("data") {
+        .Some(v) => v.encode()
+        .None => "null"
+    }
+    FullRecord {
+        kind,
+        id,
+        revision,
+        sort_order,
+        created_at,
+        updated_at,
+        payload_json,
+    }
+}
+
+pub fn exec_history_rev_stmt(mut stmt: SqliteStmt, kind: str, id: str, revision: i64) -> Option<FullRecord> needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, kind)?
+    stmt.bind_text(2i32, id)?
+    stmt.bind_i64(3i32, revision)?
+    if stmt.step()? != SQLITE_ROW {
+        return .None
+    }
+    let col_ty = stmt.col_type(0i32)
+    let raw_json = if col_ty == SQLITE_BLOB {
+        let blob = stmt.col_blob(0i32)
+        decode_hyz1_or_text(blob.view_of(), true)?
+    } else {
+        stmt.col_text(0i32)?
+    }
+    .Some(parse_full_record_envelope(raw_json)?)
+}
+
+pub fn query_record_history(mut db: SqliteDb, kind: str, id: str) -> CatalogHistoryResult needs { Sqlite3Native } fails { SqliteError } {
+    let stmt = db.prepare(SQL_HISTORY_LIST)?
+    defer SqliteStmt.finalize(move stmt)
+    exec_history_list_stmt(mut stmt, kind, id)?
+}
+
+pub fn query_record_historical(mut db: SqliteDb, kind: str, id: str, revision: i64) -> Option<FullRecord> needs { Sqlite3Native } fails { SqliteError } {
+    let stmt = db.prepare(SQL_HISTORY_REV)?
+    defer SqliteStmt.finalize(move stmt)
+    exec_history_rev_stmt(mut stmt, kind, id, revision)?
+}
+
+priv fn select_current_row(mut stmt: SqliteStmt, kind: str, id: str) -> Option<CurrentRow> needs { Sqlite3Native } fails { CatalogWriteError } {
+    defer stmt.reset()
+    try {
+        stmt.bind_text(1i32, kind)?
+        stmt.bind_text(2i32, id)?
+        if stmt.step()? != SQLITE_ROW {
+            return .None
+        }
+        .Some(CurrentRow {
+            kind: stmt.col_text(0i32)?,
+            id: stmt.col_text(1i32)?,
+            revision: stmt.col_i64(2i32),
+            sort_order: stmt.col_i64(3i32),
+            created_at: stmt.col_opt_text(4i32)?,
+            updated_at: stmt.col_opt_text(5i32)?,
+            payload_json: stmt.col_text(6i32)?,
+            deleted: stmt.col_i64(7i32) != 0i64,
+        })
+    } catch {
+        e => fail from_sqlite_err(e)
+    }
+}
+
+priv fn next_sort_order(mut stmt: SqliteStmt, kind: str) -> i64 needs { Sqlite3Native } fails { CatalogWriteError } {
+    defer stmt.reset()
+    try {
+        stmt.bind_text(1i32, kind)?
+        if stmt.step()? == SQLITE_ROW { stmt.col_i64(0i32) } else { 0i64 }
+    } catch {
+        e => fail from_sqlite_err(e)
+    }
+}
+
+priv fn load_retired_scene_ids(mut stmt: SqliteStmt) -> Set<str> needs { Sqlite3Native } fails { CatalogWriteError } {
+    defer stmt.reset()
+    let out = Set.new<str>()
+    let raw = try {
+        if stmt.step()? != SQLITE_ROW {
+            return out
+        }
+        stmt.col_text(0i32)?
+    } catch {
+        e => fail from_sqlite_err(e)
+    }
+    let doc = try {
+        std.json.Doc.parse(raw)?
+    } catch {
+        std.json.Bad { .. } => return out
+    }
+    if doc.root().get("records") is .Some(recs) {
+        if recs.is_array() {
+            let it = recs.elems()
+            while it.next(recs) is .Some(row) {
+                if row.get("id") is .Some(id_node) {
+                    if id_node.as_str() is .Some(sid) {
+                        let _ = out.insert(sid)
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
+priv fn exec_upsert_stmt(mut stmt: SqliteStmt, row: RecordRow, derived: DerivedFields, removed: bool) needs { Sqlite3Native } fails { CatalogWriteError } {
+    defer stmt.reset()
+    try {
+        stmt.bind_text(1i32, row.kind)?
+        stmt.bind_text(2i32, row.id)?
+        stmt.bind_i64(3i32, row.revision)?
+        stmt.bind_i64(4i32, row.sort_order)?
+        stmt.bind_opt_text(5i32, row.created_at)?
+        stmt.bind_opt_text(6i32, row.updated_at)?
+        stmt.bind_text(7i32, row.payload_json)?
+        stmt.bind_text(8i32, derived.title)?
+        stmt.bind_text(9i32, derived.character_id)?
+        stmt.bind_text(10i32, derived.category)?
+        stmt.bind_text(11i32, derived.rating)?
+        stmt.bind_text(12i32, derived.search_text)?
+        stmt.bind_i64(13i32, if removed { 1i64 } else { 0i64 })?
+        let _ = stmt.step()?
+    } catch {
+        e => fail from_sqlite_err(e)
+    }
+}
+
+priv fn exec_insert_history_stmt(
+    mut stmt: SqliteStmt,
+    batch: str,
+    at: str,
+    row: RecordRow,
+    removed: bool,
+) needs { Sqlite3Native } fails { CatalogWriteError } {
+    defer stmt.reset()
+    let encoded = encode_hyz1_record(RecordRow {
+        kind: row.kind.clone(),
+        id: row.id.clone(),
+        revision: row.revision,
+        sort_order: row.sort_order,
+        created_at: row.created_at.clone(),
+        updated_at: row.updated_at.clone(),
+        payload_json: row.payload_json.clone(),
+    })
+    try {
+        stmt.bind_text(1i32, batch)?
+        stmt.bind_text(2i32, row.kind)?
+        stmt.bind_text(3i32, row.id)?
+        stmt.bind_i64(4i32, row.revision)?
+        stmt.bind_text(5i32, at)?
+        stmt.bind_blob(6i32, encoded.view_of())?
+        stmt.bind_i64(7i32, if removed { 1i64 } else { 0i64 })?
+        let _ = stmt.step()?
+    } catch {
+        e => fail from_sqlite_err(e)
+    }
+}
+
+priv fn query_single_text(mut db: SqliteDb, sql: str) -> Option<str> needs { Sqlite3Native } fails { CatalogWriteError } {
+    try {
+        let stmt = db.prepare(sql)?
+        defer SqliteStmt.finalize(move stmt)
+        if stmt.step()? == SQLITE_ROW {
+            .Some(stmt.col_text(0i32)?)
+        } else {
+            .None
+        }
+    } catch {
+        e => fail from_sqlite_err(e)
+    }
+}
+
+/// Exact parity with `runtime-rs/crates/huiyu-catalog/src/catalog/validation.rs::edit_relations`.
+/// O(1) fast path when `relationsV1` matches `pragma_schema_version` and all 3 guard triggers exist;
+/// falls back to the 3 exact SQL relation checks if any relation edge was touched, then re-certifies.
+priv fn verify_edit_relations(
+    mut db: SqliteDb,
+    mut rel_cert_stmt: SqliteStmt,
+    publish: bool,
+) needs { Sqlite3Native } fails { CatalogWriteError } {
+    let certified = {
+        defer rel_cert_stmt.reset()
+        try {
+            rel_cert_stmt.bind_text(1i32, REL_GUARD_1)?
+            rel_cert_stmt.bind_text(2i32, REL_GUARD_2)?
+            rel_cert_stmt.bind_text(3i32, REL_GUARD_3)?
+            rel_cert_stmt.step()? == SQLITE_ROW
+        } catch {
+            e => fail from_sqlite_err(e)
+        }
+    }
+    if certified {
+        return
+    }
+    if query_single_text(mut db, SQL_REL_MISSING_CHAR)? is .Some(id) {
+        fail CatalogWriteError.invalid("人物关联不存在：${id}")
+    }
+    if query_single_text(mut db, SQL_REL_MISSING_OUTFIT)? is .Some(id) {
+        fail CatalogWriteError.invalid("服装关联不存在：${id}")
+    }
+    if query_single_text(mut db, SQL_REL_DEFAULT_OUTFIT)? is .Some(id) {
+        fail CatalogWriteError.invalid("角色必须有且仅有一个默认服装：${id}")
+    }
+    if publish {
+        try {
+            db.exec("CREATE TRIGGER IF NOT EXISTS ${REL_GUARD_1};")?
+            db.exec("CREATE TRIGGER IF NOT EXISTS ${REL_GUARD_2};")?
+            db.exec("CREATE TRIGGER IF NOT EXISTS ${REL_GUARD_3};")?
+            db.exec("INSERT OR REPLACE INTO catalog_meta(key,value) SELECT 'relationsV1',schema_version FROM pragma_schema_version")?
+        } catch {
+            e => fail from_sqlite_err(e)
+        }
+    }
+}
+
+priv linear struct WriteStmtCache {
+    pub select_current: Option<SqliteStmt>
+    pub max_sort_order: Option<SqliteStmt>
+    pub upsert_record: Option<SqliteStmt>
+    pub insert_history: Option<SqliteStmt>
+    pub bump_version: Option<SqliteStmt>
+    pub read_version: Option<SqliteStmt>
+    pub retired_scenes: Option<SqliteStmt>
+    pub rel_certified: Option<SqliteStmt>
+}
+
+priv fn WriteStmtCache.empty() -> WriteStmtCache {
+    WriteStmtCache {
+        select_current: .None,
+        max_sort_order: .None,
+        upsert_record: .None,
+        insert_history: .None,
+        bump_version: .None,
+        read_version: .None,
+        retired_scenes: .None,
+        rel_certified: .None,
+    }
+}
+
+priv fn WriteStmtCache.finalize_all(move cache: WriteStmtCache) needs { Sqlite3Native } {
+    let WriteStmtCache {
+        select_current,
+        max_sort_order,
+        upsert_record,
+        insert_history,
+        bump_version,
+        read_version,
+        retired_scenes,
+        rel_certified,
+    } = cache
+    finalize_opt(move select_current)
+    finalize_opt(move max_sort_order)
+    finalize_opt(move upsert_record)
+    finalize_opt(move insert_history)
+    finalize_opt(move bump_version)
+    finalize_opt(move read_version)
+    finalize_opt(move retired_scenes)
+    finalize_opt(move rel_certified)
+}
+
+pub linear struct PooledWriter {
+    pub db_path: str
+    pub db: Option<SqliteDb>
+    pub stmts: WriteStmtCache
+    pub stat_mtime: u64
+    pub stat_size: u64
+    pub file_vol: u64
+    pub file_idx: u64
+    pub opens: u64
+    pub writes: u64
+    pub stmt_cache_hits: u64
+    pub stmt_cache_misses: u64
+}
+
+pub fn PooledWriter.new(move db_path: str) -> PooledWriter {
+    PooledWriter {
+        db_path,
+        db: .None,
+        stmts: WriteStmtCache.empty(),
+        stat_mtime: 0u64,
+        stat_size: 0u64,
+        file_vol: 0u64,
+        file_idx: 0u64,
+        opens: 0u64,
+        writes: 0u64,
+        stmt_cache_hits: 0u64,
+        stmt_cache_misses: 0u64,
+    }
+}
+
+pub fn PooledWriter.close_conn(mut w: PooledWriter) needs { Sqlite3Native } {
+    let old_stmts = std.mem.replace(mut w.stmts, WriteStmtCache.empty())
+    WriteStmtCache.finalize_all(move old_stmts)
+    let old_db = std.mem.replace(mut w.db, .None)
+    close_db_opt(move old_db)
+}
+
+pub fn PooledWriter.dispose(move w: PooledWriter) needs { Sqlite3Native } {
+    let PooledWriter { db, stmts, .. } = w
+    WriteStmtCache.finalize_all(move stmts)
+    close_db_opt(move db)
+}
+
+priv fn PooledWriter.ensure_open(mut w: PooledWriter) needs { Sqlite3Native } fails { CatalogWriteError } {
+    let .Some((mtime, size)) = file_stat(w.db_path) else {
+        w.close_conn()
+        fail CatalogWriteError.storage("catalog database unavailable: ${w.db_path}")
+    }
+    if w.db.is_some() {
+        if mtime == w.stat_mtime && size == w.stat_size {
+            return
+        }
+        if file_id(w.db_path) is .Some((vol, idx)) {
+            if vol == w.file_vol && idx == w.file_idx {
+                w.stat_mtime = mtime
+                w.stat_size = size
+                return
+            }
+            w.close_conn()
+            let conn = try { SqliteDb.open_rw_existing(w.db_path)? } catch { e => fail from_sqlite_err(e) }
+            put_db(mut w.db, move conn)
+            w.stat_mtime = mtime
+            w.stat_size = size
+            w.file_vol = vol
+            w.file_idx = idx
+            w.opens += 1u64
+            return
+        }
+        w.close_conn()
+        fail CatalogWriteError.storage("catalog database disappeared during write refresh: ${w.db_path}")
+    }
+    let (vol, idx) = file_id(w.db_path) ?? (0u64, 0u64)
+    let conn = try { SqliteDb.open_rw_existing(w.db_path)? } catch { e => fail from_sqlite_err(e) }
+    put_db(mut w.db, move conn)
+    w.stat_mtime = mtime
+    w.stat_size = size
+    w.file_vol = vol
+    w.file_idx = idx
+    w.opens += 1u64
+}
+
+priv fn take_write_stmt(
+    mut db: SqliteDb,
+    mut slot: Option<SqliteStmt>,
+    sql: str,
+    mut hits: u64,
+    mut misses: u64,
+) -> SqliteStmt needs { Sqlite3Native } fails { CatalogWriteError } {
+    try {
+        take_or_prepare(mut db, mut slot, sql, mut hits, mut misses)?
+    } catch {
+        e => fail from_sqlite_err(e)
+    }
+}
+
+/// Core transactional batch apply matching `runtime-rs/crates/huiyu-catalog/src/catalog/write.rs::apply`.
+pub fn PooledWriter.run_apply_changes(
+    mut w: PooledWriter,
+    changes: Vec<CatalogChange>,
+    preview: bool,
+) -> ApplyChangesResult needs { Sqlite3Native, std.sys.Clock, std.sys.Random } fails { CatalogWriteError } {
+    if changes.is_empty() || changes.len() > 10_000u64 {
+        fail CatalogWriteError.invalid("变更集不能为空且不能超过 10000 条")
+    }
+    for ch in changes {
+        if ch.kind == "document" && !is_editable_document(ch.id) {
+            fail CatalogWriteError.invalid("此系统记录只能通过专用维护流程更新")
+        }
+    }
+    w.ensure_open()?
+    w.writes += 1u64
+
+    let batch = generate_uuid_v4()?
+    let at = std.time.format_rfc3339(std.sys.Clock.wall())
+
+    let .Some(conn) = std.mem.replace(mut w.db, .None) else {
+        fail CatalogWriteError.storage("writer connection missing")
+    }
+    defer put_db(mut w.db, move conn)
+
+    try { conn.exec("BEGIN IMMEDIATE")? } catch { e => fail from_sqlite_err(e) }
+    let finished = false
+    defer {
+        if !finished {
+            rollback_best_effort(mut conn)
+        }
+    }
+
+    let sel_stmt = take_write_stmt(mut conn, mut w.stmts.select_current, SQL_SELECT_CURRENT_RW, mut w.stmt_cache_hits, mut w.stmt_cache_misses)?
+    defer put_stmt(mut w.stmts.select_current, move sel_stmt)
+    let ord_stmt = take_write_stmt(mut conn, mut w.stmts.max_sort_order, SQL_MAX_SORT_ORDER, mut w.stmt_cache_hits, mut w.stmt_cache_misses)?
+    defer put_stmt(mut w.stmts.max_sort_order, move ord_stmt)
+    let ups_stmt = take_write_stmt(mut conn, mut w.stmts.upsert_record, SQL_UPSERT_RECORD, mut w.stmt_cache_hits, mut w.stmt_cache_misses)?
+    defer put_stmt(mut w.stmts.upsert_record, move ups_stmt)
+    let hist_stmt = take_write_stmt(mut conn, mut w.stmts.insert_history, SQL_INSERT_HISTORY, mut w.stmt_cache_hits, mut w.stmt_cache_misses)?
+    defer put_stmt(mut w.stmts.insert_history, move hist_stmt)
+    let bump_stmt = take_write_stmt(mut conn, mut w.stmts.bump_version, SQL_BUMP_VERSION, mut w.stmt_cache_hits, mut w.stmt_cache_misses)?
+    defer put_stmt(mut w.stmts.bump_version, move bump_stmt)
+    let ver_stmt = take_write_stmt(mut conn, mut w.stmts.read_version, SQL_VERSION, mut w.stmt_cache_hits, mut w.stmt_cache_misses)?
+    defer put_stmt(mut w.stmts.read_version, move ver_stmt)
+    let ret_stmt = take_write_stmt(mut conn, mut w.stmts.retired_scenes, SQL_RETIRED_SCENES, mut w.stmt_cache_hits, mut w.stmt_cache_misses)?
+    defer put_stmt(mut w.stmts.retired_scenes, move ret_stmt)
+    let rel_stmt = take_write_stmt(mut conn, mut w.stmts.rel_certified, SQL_RELATIONS_CERTIFIED, mut w.stmt_cache_hits, mut w.stmt_cache_misses)?
+    defer put_stmt(mut w.stmts.rel_certified, move rel_stmt)
+
+    let seen = Set.new<str>()
+    let items = Vec.new<AppliedChangeItem>()
+    let diffs = Vec.new<ChangeDiff>()
+    let retired_loaded = false
+    let retired_ids = Set.new<str>()
+
+    for ch in changes {
+        validate_key(ch.kind, ch.id)?
+        let composite_key = "${ch.kind}\u{0000}${ch.id}"
+        if !seen.insert(composite_key) {
+            fail CatalogWriteError.invalid("变更集中有重复记录")
+        }
+        let current = select_current_row(mut sel_stmt, ch.kind, ch.id)?
+        let cur_rev = match current { .Some(c) => c.revision, .None => 0i64 }
+        let cur_deleted = match current { .Some(c) => c.deleted, .None => false }
+        if cur_rev != ch.expected_revision || cur_deleted {
+            fail CatalogWriteError.conflict("记录 ${ch.kind}:${ch.id} 已改变或下架（读取修订 ${ch.expected_revision}，当前 ${cur_rev}）")
+        }
+        if ch.remove && (ch.kind == "document" || current.is_none()) {
+            fail CatalogWriteError.invalid("不能删除不存在的记录或系统文档")
+        }
+        if ch.patch_json.is_some() && ch.data_json.is_some() {
+            fail CatalogWriteError.invalid("不能同时提交完整内容和字段补丁")
+        }
+
+        let next_payload = match ch.data_json {
+            .Some(raw) => {
+                // Validate well-formed JSON and preserve verbatim compact/raw payload
+                let doc = try { std.json.Doc.parse(raw)? } catch { std.json.Bad { .. } => fail CatalogWriteError.invalid("记录 JSON 无效") }
+                doc.root().encode()
+            }
+            .None => match ch.patch_json {
+                .Some(patch_raw) => {
+                    let .Some(cur) = current else {
+                        fail CatalogWriteError.invalid("字段补丁只能用于已有记录")
+                    }
+                    merge_json_patch(cur.payload_json, patch_raw)?
+                }
+                .None => {
+                    let .Some(cur) = current else {
+                        fail CatalogWriteError.invalid("新记录缺少内容")
+                    }
+                    cur.payload_json.clone()
+                }
+            }
+        }
+
+        let after_doc = try { std.json.Doc.parse(next_payload)? } catch { std.json.Bad { .. } => fail CatalogWriteError.invalid("记录 JSON 无效") }
+        let after_root = after_doc.root()
+
+        // Preserve generatedRecipe immutability on existing records
+        if current is .Some(cur) {
+            let before_doc = try { std.json.Doc.parse(cur.payload_json)? } catch { std.json.Bad { .. } => fail CatalogWriteError.storage("现有记录 JSON 损坏") }
+            if before_doc.root().get("generatedRecipe") is .Some(before_rec) {
+                let same = match after_root.get("generatedRecipe") {
+                    .Some(after_rec) => doc_nodes_equal(before_rec, after_rec)
+                    .None => false
+                }
+                if !same {
+                    fail CatalogWriteError.invalid("生成来源配方不能在普通编辑中改写")
+                }
+            }
+        }
+
+        if !ch.remove && !(ch.kind == "document" && !is_editable_document(ch.id)) {
+            validate_data_node(ch.kind, ch.id, after_root)?
+        }
+
+        if ch.kind == "scene" && current.is_none() && !ch.remove {
+            if !retired_loaded {
+                retired_ids = load_retired_scene_ids(mut ret_stmt)?
+                retired_loaded = true
+            }
+            if retired_ids.contains(ch.id) {
+                fail CatalogWriteError.invalid("已退役的场景 ID 不能复用")
+            }
+        }
+
+        let sort_order = match ch.sort_order {
+            .Some(o) => o
+            .None => match current {
+                .Some(cur) => cur.sort_order
+                .None => next_sort_order(mut ord_stmt, ch.kind)?
+            }
+        }
+
+        let created_at: Option<str> = match ch.created_at {
+            .Some(date_str) => {
+                let parsed = try {
+                    std.time.parse_rfc3339(date_str)?
+                } catch {
+                    std.Malformed { .. } => fail CatalogWriteError.invalid("createdAt 需要有来源的 RFC3339 日期时间")
+                }
+                let old_created: Option<str> = match current { .Some(cur) => cur.created_at.clone(), .None => .None }
+                match old_created {
+                    .Some(old_str) => {
+                        let old_ts: Option<std.time.Timestamp> = try {
+                            .Some(std.time.parse_rfc3339(old_str)?)
+                        } catch {
+                            std.Malformed { .. } => .None
+                        }
+                        if old_ts != .Some(parsed) {
+                            fail CatalogWriteError.invalid("已有创建时间不能重写；createdAt 只补录未知时间")
+                        }
+                        .Some(old_str)
+                    }
+                    .None => .Some(std.time.format_rfc3339(parsed))
+                }
+            }
+            .None => match current {
+                .Some(cur) => cur.created_at.clone()
+                .None => .Some(at.clone())
+            }
+        }
+
+        // No-op detection: skip write if nothing changed
+        if !ch.remove {
+            if current is .Some(cur) {
+                if cur.sort_order == sort_order && cur.created_at == created_at {
+                    let same_data = if cur.payload_json == next_payload {
+                        true
+                    } else {
+                        let bdoc = try { std.json.Doc.parse(cur.payload_json)? } catch { std.json.Bad { .. } => fail CatalogWriteError.storage("现有记录 JSON 损坏") }
+                        doc_nodes_equal(bdoc.root(), after_root)
+                    }
+                    if same_data {
+                        continue
+                    }
+                }
+            }
+        }
+
+        let derived = extract_derived_fields(ch.kind, ch.id, after_root, next_payload, ch.remove)
+        let next_row = RecordRow {
+            kind: ch.kind.clone(),
+            id: ch.id.clone(),
+            revision: ch.expected_revision + 1i64,
+            sort_order,
+            created_at,
+            updated_at: .Some(at.clone()),
+            payload_json: next_payload,
+        }
+
+        exec_upsert_stmt(mut ups_stmt, RecordRow {
+            kind: next_row.kind.clone(),
+            id: next_row.id.clone(),
+            revision: next_row.revision,
+            sort_order: next_row.sort_order,
+            created_at: next_row.created_at.clone(),
+            updated_at: next_row.updated_at.clone(),
+            payload_json: next_row.payload_json.clone(),
+        }, derived, ch.remove)?
+
+        if next_row.kind == "document" && next_row.id == "retired-scenes" {
+            retired_loaded = false
+        }
+
+        exec_insert_history_stmt(mut hist_stmt, batch, at, RecordRow {
+            kind: next_row.kind.clone(),
+            id: next_row.id.clone(),
+            revision: next_row.revision,
+            sort_order: next_row.sort_order,
+            created_at: next_row.created_at.clone(),
+            updated_at: next_row.updated_at.clone(),
+            payload_json: next_row.payload_json.clone(),
+        }, ch.remove)?
+
+        items.push(AppliedChangeItem {
+            kind: next_row.kind.clone(),
+            id: next_row.id.clone(),
+            revision: next_row.revision,
+            removed: ch.remove,
+        })
+
+        let before_json = match current {
+            .Some(cur) => {
+                let bbytes = build_record_envelope_bytes(RecordRow {
+                    kind: cur.kind,
+                    id: cur.id,
+                    revision: cur.revision,
+                    sort_order: cur.sort_order,
+                    created_at: cur.created_at,
+                    updated_at: cur.updated_at,
+                    payload_json: cur.payload_json,
+                })
+                bbytes.to_str() ?? "null"
+            }
+            .None => "null"
+        }
+        let after_json = if ch.remove {
+            "null"
+        } else {
+            let abytes = build_record_envelope_bytes(next_row)
+            abytes.to_str() ?? "null"
+        }
+        diffs.push(ChangeDiff {
+            kind: ch.kind.clone(),
+            id: ch.id.clone(),
+            before_json,
+            after_json,
+        })
+    }
+
+    verify_edit_relations(mut conn, mut rel_stmt, !preview && !items.is_empty())?
+
+    if !items.is_empty() {
+        defer bump_stmt.reset()
+        try { let _ = bump_stmt.step()? } catch { e => fail from_sqlite_err(e) }
+    }
+
+    let version = try {
+        exec_version_stmt(mut ver_stmt)?
+    } catch {
+        e => fail from_sqlite_err(e)
+    }
+
+    if preview {
+        rollback_best_effort(mut conn)
+        finished = true
+    } else {
+        try { conn.exec("COMMIT")? } catch { e => fail from_sqlite_err(e) }
+        finished = true
+    }
+
+    ApplyChangesResult {
+        preview,
+        batch,
+        version,
+        items,
+        diffs,
+    }
+}

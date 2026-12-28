@@ -2,7 +2,7 @@ Package {
     name: "huiyu_sqlite_ffi"
     version: "0.1.0"
     entry: "huiyu_sqlite_ffi.main"
-    caps: [.Env, .Fs, .Stdio]
+    caps: [.Clock, .Env, .Fs, .Random, .Stdio]
     ffi: Ffi {
         symbols: ["huiyu_sqlite_*"]
         windows: Link {

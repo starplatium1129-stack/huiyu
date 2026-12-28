@@ -35,12 +35,17 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
                 18765u16
             }
             let serve_opts = http.ServeOptions { tick_ms: .Some(2u64) }
-            if args.len() >= 3u64 && (args[1] == "--live" || args[1] == "--live-stateless") {
+            if args.len() >= 3u64 && (args[1] == "--live" || args[1] == "--live-rw" || args[1] == "--live-stateless") {
                 let catalog_path = args[2].clone()
                 let seed_path = if args.len() >= 4u64 { args[3].clone() } else { "" }
                 if args[1] == "--live-stateless" {
                     provide { huiyu_sqlite_ffi.SqliteCatalog.Stateless(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, GpuCatalogExchange } {
                         std.sys.Stdio.write_out("READY LIVE_STATELESS 127.0.0.1:${port}\n")?
+                        http.serve_exchange(port, serve_opts)?
+                    }
+                } else if args[1] == "--live-rw" {
+                    provide { huiyu_sqlite_ffi.SqliteCatalog.NativeRw(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, GpuCatalogExchange } {
+                        std.sys.Stdio.write_out("READY LIVE_RW 127.0.0.1:${port}\n")?
                         http.serve_exchange(port, serve_opts)?
                     }
                 } else {

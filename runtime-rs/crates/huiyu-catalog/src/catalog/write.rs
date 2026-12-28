@@ -561,3 +561,245 @@ impl Catalog {
         Ok(value)
     }
 }
+
+#[cfg(test)]
+mod blood_write_bench {
+    use super::*;
+    use std::path::PathBuf;
+    use std::time::Instant;
+
+    fn make_scene(id: &str, idx: u64) -> Value {
+        json!({
+            "id": id,
+            "title": format!("绘遇实测场景_{idx}"),
+            "story": "黄昏时分在樱花树下整理画板与笔记，微风吹动发梢。",
+            "char": "nene",
+            "category": "school",
+            "rating": "All",
+            "mature": false,
+            "prompt": "1girl, solo, sunset, cherry blossoms, sketchbook",
+            "negative": "lowres, bad anatomy",
+            "animaCaption": "A quiet anime scene at dusk beneath cherry blossoms.",
+            "recommendedSize": "832x1216",
+            "legacyExtra": { "keep": 42, "origin": "blood-bench", "idx": idx }
+        })
+    }
+
+    fn p50_us(samples: &mut [u128]) -> f64 {
+        samples.sort_unstable();
+        samples[samples.len() / 2] as f64 / 1000.0
+    }
+
+    #[test]
+    #[ignore]
+    fn rust_catalog_write_vs_blood_bench() {
+        let repo_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .parent().unwrap()
+            .parent().unwrap()
+            .parent().unwrap()
+            .to_path_buf();
+
+        // 1. Cross-language parity check on Blood-mutated 195 MiB catalog clone
+        if let Ok(blood_db) = std::env::var("BLOOD_MUTATED_DB") {
+            let mut cat = Catalog::open_existing(Options {
+                source: repo_root.clone(),
+                seed_source: None,
+                database: PathBuf::from(&blood_db),
+            })
+            .expect("Rust open_existing on Blood-mutated DB");
+
+            let rec = cat.get("scene", "sc99001").expect("Rust get Blood-written scene");
+            assert_eq!(rec.revision, 32);
+            assert_eq!(rec.data["title"], "绘遇补丁场景_30");
+            assert_eq!(rec.data["legacyExtra"]["keep"], 42);
+            assert_eq!(rec.data["legacyExtra"]["step"], 30);
+
+            let hist = cat.history("scene", "sc99001").expect("Rust history on Blood rows");
+            let hist_items = hist["items"].as_array().unwrap();
+            assert_eq!(hist_items.len(), 32);
+
+            let rev1 = cat
+                .historical("scene", "sc99001", 1)
+                .expect("Rust decode Blood HYZ1 blob rev 1");
+            assert_eq!(rev1.revision, 1);
+            assert_eq!(rev1.data["title"], "绘遇实测场景_1");
+            assert_eq!(rev1.data["legacyExtra"]["keep"], 42);
+
+            let deleted_res = cat.get("scene", "sc99022");
+            assert!(deleted_res.is_err(), "soft-deleted sc99022 must be hidden");
+
+            let fts_page = cat
+                .query(&Query {
+                    kind: "scene".into(),
+                    search: "绘遇补丁场景_30".into(),
+                    character: String::new(),
+                    category: String::new(),
+                    rating: String::new(),
+                    sort: String::new(),
+                    created_from: String::new(),
+                    created_to: String::new(),
+                    semantic: false,
+                    page: Some(1),
+                    page_size: Some(10),
+                })
+                .expect("Rust FTS5 query on Blood-written scene");
+            assert_eq!(fts_page["total"], 1);
+            assert_eq!(fts_page["items"][0]["id"], "sc99001");
+
+            validation::relations(&cat.connection).expect("Rust relation check on Blood DB");
+            let ver = cat.version().unwrap();
+            println!(
+                "CROSS_LANG_OK blood_db_version={ver} rev1_hyz1=ok fts_hit=1 relations=ok"
+            );
+            // Also verify Rust can write on top of Blood's revision 32 seamlessly
+            let rust_on_blood = cat
+                .apply(
+                    &[Change {
+                        kind: "scene".into(),
+                        id: "sc99001".into(),
+                        expected_revision: 32,
+                        data: None,
+                        patch: Some(json!({"title": "跨语言接力场景_33"})),
+                        sort_order: None,
+                        created_at: None,
+                        remove: false,
+                    }],
+                    false,
+                )
+                .expect("Rust write on top of Blood rev 32");
+            assert_eq!(rust_on_blood["items"][0]["revision"], 33);
+        }
+
+        // 2. 1:1 Rust write benchmark on identical cloned 195 MiB catalog
+        let rust_db = std::env::var("RUST_CLONE_DB").expect("set RUST_CLONE_DB");
+        let mut cat = Catalog::open_existing(Options {
+            source: repo_root,
+            seed_source: None,
+            database: PathBuf::from(&rust_db),
+        })
+        .expect("Rust open_existing on clone");
+
+        // Warmup
+        cat.apply(
+            &[Change {
+                kind: "scene".into(),
+                id: "sc98999".into(),
+                expected_revision: 0,
+                data: Some(make_scene("sc98999", 0)),
+                patch: None,
+                sort_order: None,
+                created_at: None,
+                remove: false,
+            }],
+            true,
+        )
+        .unwrap();
+
+        let mut prev_samples = Vec::with_capacity(31);
+        for i in 0u64..31 {
+            let ch = Change {
+                kind: "scene".into(),
+                id: "sc99000".into(),
+                expected_revision: 0,
+                data: Some(make_scene("sc99000", i)),
+                patch: None,
+                sort_order: None,
+                created_at: None,
+                remove: false,
+            };
+            let t0 = Instant::now();
+            let r = cat.apply(&[ch], true).unwrap();
+            prev_samples.push(t0.elapsed().as_nanos());
+            assert_eq!(r["items"].as_array().unwrap().len(), 1);
+        }
+
+        let mut create_samples = Vec::with_capacity(31);
+        for i in 0u64..31 {
+            let sid = format!("sc{}", 99001 + i);
+            let ch = Change {
+                kind: "scene".into(),
+                id: sid.clone(),
+                expected_revision: 0,
+                data: Some(make_scene(&sid, i + 1)),
+                patch: None,
+                sort_order: None,
+                created_at: None,
+                remove: false,
+            };
+            let t0 = Instant::now();
+            let r = cat.apply(&[ch], false).unwrap();
+            create_samples.push(t0.elapsed().as_nanos());
+            assert_eq!(r["items"].as_array().unwrap().len(), 1);
+        }
+
+        let mut patch_samples = Vec::with_capacity(31);
+        for i in 0u64..31 {
+            let ch = Change {
+                kind: "scene".into(),
+                id: "sc99001".into(),
+                expected_revision: (i + 1) as i64,
+                data: None,
+                patch: Some(json!({"title": format!("绘遇补丁场景_{i}"), "legacyExtra": {"step": i}})),
+                sort_order: None,
+                created_at: None,
+                remove: false,
+            };
+            let t0 = Instant::now();
+            let r = cat.apply(&[ch], false).unwrap();
+            patch_samples.push(t0.elapsed().as_nanos());
+            assert_eq!(r["items"][0]["revision"], (i + 2) as i64);
+        }
+
+        let mut batch_samples = Vec::with_capacity(10);
+        for b in 0u64..10 {
+            let changes: Vec<Change> = (0u64..10)
+                .map(|j| {
+                    let num = 99100 + b * 10 + j;
+                    let sid = format!("sc{num}");
+                    Change {
+                        kind: "scene".into(),
+                        id: sid.clone(),
+                        expected_revision: 0,
+                        data: Some(make_scene(&sid, num)),
+                        patch: None,
+                        sort_order: None,
+                        created_at: None,
+                        remove: false,
+                    }
+                })
+                .collect();
+            let t0 = Instant::now();
+            let r = cat.apply(&changes, false).unwrap();
+            batch_samples.push(t0.elapsed().as_nanos());
+            assert_eq!(r["items"].as_array().unwrap().len(), 10);
+        }
+
+        let mut del_samples = Vec::with_capacity(10);
+        for d in 0u64..10 {
+            let sid = format!("sc{}", 99022 + d);
+            let ch = Change {
+                kind: "scene".into(),
+                id: sid,
+                expected_revision: 1,
+                data: None,
+                patch: None,
+                sort_order: None,
+                created_at: None,
+                remove: true,
+            };
+            let t0 = Instant::now();
+            let r = cat.apply(&[ch], false).unwrap();
+            del_samples.push(t0.elapsed().as_nanos());
+            assert_eq!(r["items"][0]["removed"], true);
+        }
+
+        println!(
+            "RUST_WRITE_BENCH preview_p50_us={:.1} create_p50_us={:.1} patch_p50_us={:.1} batch10_p50_us={:.1} delete_p50_us={:.1}",
+            p50_us(&mut prev_samples),
+            p50_us(&mut create_samples),
+            p50_us(&mut patch_samples),
+            p50_us(&mut batch_samples),
+            p50_us(&mut del_samples),
+        );
+    }
+}

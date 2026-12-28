@@ -203,3 +203,187 @@ test "SqliteCatalog.Native supports lazy open, clean Windows handle eviction, fi
         }
     }
 }
+
+test "SqliteCatalog.NativeRw enforces transactional writes, lossless JSON patch, FTS5 sync, HYZ1 history, preview rollback, and guards" {
+    provide { std.sys.SystemFs, std.sys.SystemEnv, std.sys.Clock.Live, std.sys.Random.Live, Sqlite3Native } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-sqlite-rw-")?
+        defer { let _ = try tmp.close() }
+        let db_path = std.path.join(tmp.path(), "catalog-rw.sqlite")
+        {
+            let init = SqliteDb.open_rw(db_path)?
+            defer SqliteDb.close(move init)
+            init.exec(
+                "PRAGMA journal_mode = WAL;
+                 CREATE TABLE catalog_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+                 INSERT INTO catalog_meta VALUES ('schema', '1'), ('version', '100');
+                 CREATE TABLE content_records (
+                     kind TEXT NOT NULL, id TEXT NOT NULL, revision INTEGER NOT NULL, sort_order INTEGER NOT NULL,
+                     created_at TEXT, updated_at TEXT, payload TEXT NOT NULL CHECK(json_valid(payload)),
+                     title TEXT NOT NULL, character_id TEXT NOT NULL, category TEXT NOT NULL, rating TEXT NOT NULL, search_text TEXT NOT NULL,
+                     deleted INTEGER NOT NULL DEFAULT 0 CHECK(deleted IN(0,1)), PRIMARY KEY(kind, id)
+                 );
+                 CREATE TABLE content_history (
+                     sequence INTEGER PRIMARY KEY AUTOINCREMENT, batch TEXT NOT NULL, kind TEXT NOT NULL, id TEXT NOT NULL,
+                     revision INTEGER NOT NULL, at TEXT NOT NULL, record TEXT NOT NULL, deleted INTEGER NOT NULL,
+                     UNIQUE(kind, id, revision)
+                 );
+                 CREATE VIRTUAL TABLE catalog_search USING fts5(search_text, content='content_records', content_rowid='rowid', tokenize='trigram case_sensitive 1', detail=none, columnsize=0);
+                 CREATE TRIGGER catalog_search_insert AFTER INSERT ON content_records BEGIN
+                     INSERT INTO catalog_search(rowid, search_text) VALUES(new.rowid, new.search_text);
+                 END;
+                 CREATE TRIGGER catalog_search_delete AFTER DELETE ON content_records BEGIN
+                     INSERT INTO catalog_search(catalog_search, rowid, search_text) VALUES('delete', old.rowid, old.search_text);
+                 END;
+                 CREATE TRIGGER catalog_search_update AFTER UPDATE OF search_text ON content_records WHEN old.search_text IS NOT new.search_text BEGIN
+                     INSERT INTO catalog_search(catalog_search, rowid, search_text) VALUES('delete', old.rowid, old.search_text);
+                     INSERT INTO catalog_search(rowid, search_text) VALUES(new.rowid, new.search_text);
+                 END;
+                 INSERT INTO content_records VALUES (
+                     'character', 'nene', 1, 0, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z',
+                     '{\"id\":\"nene\",\"profile\":{\"id\":\"nene\",\"name\":\"绫地宁宁\"}}',
+                     '绫地宁宁', 'nene', 'yuzusoft', 'All', 'nene 绫地宁宁', 0
+                 );
+                 INSERT INTO content_records VALUES (
+                     'document', 'retired-scenes', 1, 0, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z',
+                     '{\"records\":[{\"id\":\"sc099\"}]}',
+                     'retired-scenes', '', '', 'All', 'retired-scenes', 0
+                 );",
+            )?
+        }
+
+        // Read-only layer must reject writes cleanly
+        provide { SqliteCatalog.Native(db_path.clone()) } {
+            let ro_err = try {
+                let _ = SqliteCatalog.apply_changes([CatalogChange { kind: "scene", id: "sc001", expected_revision: 0i64 }], false)?
+                ""
+            } catch {
+                e => e.code
+            }
+            assert(ro_err == "CATALOG_READ_ONLY")
+        }
+
+        provide { SqliteCatalog.NativeRw(db_path.clone()) } {
+            // 1. Preview creates nothing & rolls back version
+            let scene_v1 = "{\"id\":\"sc001\",\"title\":\"星夜天台\",\"story\":\"晚风轻拂\",\"char\":\"nene\",\"category\":\"school\",\"rating\":\"All\",\"mature\":false,\"legacyExtra\":{\"keep\":42,\"tags\":[\"a\",\"b\"]},\"generatedRecipe\":{\"engine\":\"anima\",\"seed\":7}}"
+            let prev = SqliteCatalog.apply_changes([CatalogChange {
+                kind: "scene",
+                id: "sc001",
+                expected_revision: 0i64,
+                data_json: .Some(scene_v1.clone()),
+            }], true)?
+            assert(prev.preview && prev.version == 101i64 && prev.items.len() == 1u64 && prev.items[0].revision == 1i64)
+            let after_prev = SqliteCatalog.record_full("scene", "sc001")?
+            assert(after_prev.is_none())
+
+            // 2. Commit creates scene, bumps version to 101, syncs FTS5 via trigger, writes HYZ1 history
+            let c1 = SqliteCatalog.apply_changes([CatalogChange {
+                kind: "scene",
+                id: "sc001",
+                expected_revision: 0i64,
+                data_json: .Some(scene_v1),
+            }], false)?
+            assert(!c1.preview && c1.version == 101i64 && c1.items.len() == 1u64 && c1.batch.len() == 36u64)
+
+            let fts1 = SqliteCatalog.search_fts("星夜天台", 10i64)?
+            assert(fts1.len() == 1u64 && fts1[0].id == "sc001")
+
+            // 3. Lossless JSON patch preserves unknown `legacyExtra` & nested keys, updates FTS5
+            let c2 = SqliteCatalog.apply_changes([CatalogChange {
+                kind: "scene",
+                id: "sc001",
+                expected_revision: 1i64,
+                patch_json: .Some("{\"title\":\"樱花庭院\",\"legacyExtra\":{\"added\":\"yes\"}}"),
+            }], false)?
+            assert(c2.version == 102i64 && c2.items.len() == 1u64 && c2.items[0].revision == 2i64)
+
+            let rec2 = SqliteCatalog.record_full("scene", "sc001")?
+            assert(rec2 is .Some(r2) && r2.revision == 2i64 && r2.payload_json.contains("\"keep\":42") && r2.payload_json.contains("\"added\":\"yes\"") && r2.payload_json.contains("樱花庭院"))
+            let fts_old = SqliteCatalog.search_fts("星夜天台", 10i64)?
+            assert(fts_old.is_empty())
+            let fts_new = SqliteCatalog.search_fts("樱花庭院", 10i64)?
+            assert(fts_new.len() == 1u64 && fts_new[0].id == "sc001")
+
+            // 4. No-op patch skips write & leaves version untouched
+            let noop = SqliteCatalog.apply_changes([CatalogChange {
+                kind: "scene",
+                id: "sc001",
+                expected_revision: 2i64,
+                patch_json: .Some("{\"title\":\"樱花庭院\"}"),
+            }], false)?
+            assert(noop.items.is_empty() && noop.version == 102i64)
+
+            // 5. Optimistic concurrency conflict (stale revision -> 409)
+            let conflict_status = try {
+                let _ = SqliteCatalog.apply_changes([CatalogChange {
+                    kind: "scene",
+                    id: "sc001",
+                    expected_revision: 1i64,
+                    patch_json: .Some("{\"title\":\"过期写入\"}"),
+                }], false)?
+                200u16
+            } catch {
+                e => e.status
+            }
+            assert(conflict_status == 409u16)
+
+            // 6. Guards: generatedRecipe immutability, retired-scenes reuse, dangling character relation
+            let recipe_err = try {
+                let _ = SqliteCatalog.apply_changes([CatalogChange {
+                    kind: "scene",
+                    id: "sc001",
+                    expected_revision: 2i64,
+                    patch_json: .Some("{\"generatedRecipe\":{\"engine\":\"other\"}}"),
+                }], false)?
+                200u16
+            } catch {
+                e => e.status
+            }
+            assert(recipe_err == 400u16)
+
+            let retired_err = try {
+                let _ = SqliteCatalog.apply_changes([CatalogChange {
+                    kind: "scene",
+                    id: "sc099",
+                    expected_revision: 0i64,
+                    data_json: .Some("{\"id\":\"sc099\",\"title\":\"旧场景\",\"story\":\"测试\",\"char\":\"nene\",\"rating\":\"All\",\"mature\":false}"),
+                }], false)?
+                200u16
+            } catch {
+                e => e.status
+            }
+            assert(retired_err == 400u16)
+
+            let rel_err = try {
+                let _ = SqliteCatalog.apply_changes([CatalogChange {
+                    kind: "blueprint",
+                    id: "bp-orphan",
+                    expected_revision: 0i64,
+                    data_json: .Some("{\"id\":\"bp-orphan\",\"title\":\"孤立蓝图\",\"characterId\":\"ghost\",\"category\":\"cg\",\"description\":\"d\",\"recommendedSize\":\"832x1216\",\"location\":\"l\",\"action\":\"a\",\"timeOfDay\":\"night\",\"lighting\":\"soft\",\"camera\":\"close\",\"mood\":\"calm\",\"promptProse\":\"1girl\",\"promptTokens\":[\"1girl\"],\"negativeTokens\":[]}"),
+                }], false)?
+                200u16
+            } catch {
+                e => e.status
+            }
+            assert(rel_err == 400u16)
+
+            // 7. HYZ1 history list & historical revision decode
+            let hist = SqliteCatalog.record_history("scene", "sc001")?
+            assert(hist.items.len() == 2u64 && hist.items[0].revision == 2i64 && hist.items[1].revision == 1i64)
+            let rev1 = SqliteCatalog.record_historical("scene", "sc001", 1i64)?
+            assert(rev1 is .Some(h1) && h1.revision == 1i64 && h1.payload_json.contains("星夜天台") && h1.payload_json.contains("\"keep\":42"))
+
+            // 8. Soft delete removes active record & clears FTS5 index
+            let del = SqliteCatalog.apply_changes([CatalogChange {
+                kind: "scene",
+                id: "sc001",
+                expected_revision: 2i64,
+                remove: true,
+            }], false)?
+            assert(del.version == 103i64 && del.items.len() == 1u64 && del.items[0].removed)
+            let after_del = SqliteCatalog.record_full("scene", "sc001")?
+            assert(after_del.is_none())
+            let fts_after_del = SqliteCatalog.search_fts("樱花庭院", 10i64)?
+            assert(fts_after_del.is_empty())
+        }
+    }
+}

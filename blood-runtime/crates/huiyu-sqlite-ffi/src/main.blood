@@ -156,11 +156,142 @@ priv fn run_memory_selftest() -> str needs { Sqlite3Native } fails { SqliteError
     "MEM_RW_OK\n"
 }
 
+priv fn pct_us(mut samples: Vec<u64>, num: u64, den: u64) -> f64 {
+    samples.sort()
+    let idx = (samples.len() * num) / den
+    let clamped = if idx >= samples.len() { samples.len() - 1u64 } else { idx }
+    samples[clamped].to_f64() / 1000.0
+}
+
+priv fn make_bench_scene_json(id: str, idx: u64) -> str {
+    "{\"id\":\"${id}\",\"title\":\"绘遇实测场景_${idx}\",\"story\":\"黄昏时分在樱花树下整理画板与笔记，微风吹动发梢。\",\"char\":\"nene\",\"category\":\"school\",\"rating\":\"All\",\"mature\":false,\"prompt\":\"1girl, solo, sunset, cherry blossoms, sketchbook\",\"negative\":\"lowres, bad anatomy\",\"animaCaption\":\"A quiet anime scene at dusk beneath cherry blossoms.\",\"recommendedSize\":\"832x1216\",\"legacyExtra\":{\"keep\":42,\"origin\":\"blood-bench\",\"idx\":${idx}}}"
+}
+
+priv fn run_write_bench(clone_path: str) -> str needs { Sqlite3Native, std.sys.Clock, std.sys.Random } fails { CatalogWriteError, SqliteError } {
+    provide { SqliteCatalog.NativeRw(clone_path.clone()) } {
+        // Warm up writer connection + prepared statements via preview rollback
+        let _ = SqliteCatalog.apply_changes([CatalogChange {
+            kind: "scene",
+            id: "sc98999",
+            expected_revision: 0i64,
+            data_json: .Some(make_bench_scene_json("sc98999", 0u64)),
+        }], true)?
+
+        // 1. Preview create + ROLLBACK (31 rounds, zero disk fsync)
+        let prev_samples = Vec.with_capacity<u64>(31u64)
+        for i in 0u64..31u64 {
+            let sid = "sc99000"
+            let body = make_bench_scene_json(sid, i)
+            let t0 = std.perf.now_ns()
+            let r = SqliteCatalog.apply_changes([CatalogChange {
+                kind: "scene",
+                id: sid,
+                expected_revision: 0i64,
+                data_json: .Some(body),
+            }], true)?
+            let dt = std.perf.now_ns() - t0
+            assert(r.preview && r.items.len() == 1u64)
+            prev_samples.push(dt)
+        }
+
+        // 2. Committed single-scene create (31 rounds, PRAGMA synchronous=FULL)
+        let create_samples = Vec.with_capacity<u64>(31u64)
+        for i in 0u64..31u64 {
+            let sid = "sc${99001u64 + i}"
+            let body = make_bench_scene_json(sid, i + 1u64)
+            let t0 = std.perf.now_ns()
+            let r = SqliteCatalog.apply_changes([CatalogChange {
+                kind: "scene",
+                id: sid,
+                expected_revision: 0i64,
+                data_json: .Some(body),
+            }], false)?
+            let dt = std.perf.now_ns() - t0
+            assert(!r.preview && r.items.len() == 1u64)
+            create_samples.push(dt)
+        }
+
+        // 3. Committed lossless JSON patch on sc99001 (31 rounds, synchronous=FULL)
+        let patch_samples = Vec.with_capacity<u64>(31u64)
+        for i in 0u64..31u64 {
+            let expected_rev = (i + 1u64).to_i64()
+            let patch = "{\"title\":\"绘遇补丁场景_${i}\",\"legacyExtra\":{\"step\":${i}}}"
+            let t0 = std.perf.now_ns()
+            let r = SqliteCatalog.apply_changes([CatalogChange {
+                kind: "scene",
+                id: "sc99001",
+                expected_revision: expected_rev,
+                patch_json: .Some(patch),
+            }], false)?
+            let dt = std.perf.now_ns() - t0
+            assert(!r.preview && r.items.len() == 1u64 && r.items[0].revision == expected_rev + 1i64)
+            patch_samples.push(dt)
+        }
+
+        // 4. Committed 10-scene batch transaction (10 rounds = 100 scenes, synchronous=FULL)
+        let batch_samples = Vec.with_capacity<u64>(10u64)
+        for b in 0u64..10u64 {
+            let batch_changes = Vec.with_capacity<CatalogChange>(10u64)
+            for j in 0u64..10u64 {
+                let num = 99100u64 + b * 10u64 + j
+                let sid = "sc${num}"
+                batch_changes.push(CatalogChange {
+                    kind: "scene",
+                    id: sid.clone(),
+                    expected_revision: 0i64,
+                    data_json: .Some(make_bench_scene_json(sid, num)),
+                })
+            }
+            let t0 = std.perf.now_ns()
+            let r = SqliteCatalog.apply_changes(batch_changes, false)?
+            let dt = std.perf.now_ns() - t0
+            assert(r.items.len() == 10u64)
+            batch_samples.push(dt)
+        }
+
+        // 5. Committed soft delete (10 rounds: sc99022..sc99031, synchronous=FULL)
+        let del_samples = Vec.with_capacity<u64>(10u64)
+        for d in 0u64..10u64 {
+            let sid = "sc${99022u64 + d}"
+            let t0 = std.perf.now_ns()
+            let r = SqliteCatalog.apply_changes([CatalogChange {
+                kind: "scene",
+                id: sid,
+                expected_revision: 1i64,
+                remove: true,
+            }], false)?
+            let dt = std.perf.now_ns() - t0
+            assert(r.items.len() == 1u64 && r.items[0].removed)
+            del_samples.push(dt)
+        }
+
+        // Verify live RO pool sees FTS5 update, HYZ1 history, and soft delete immediately
+        let fts_hit = SqliteCatalog.search_fts("绘遇补丁场景_30", 5i64)?
+        let fts_del = SqliteCatalog.search_fts("绘遇实测场景_22", 5i64)?
+        let hist = SqliteCatalog.record_history("scene", "sc99001")?
+        let rev1 = SqliteCatalog.record_historical("scene", "sc99001", 1i64)?
+        let rev1_ok = match rev1 { .Some(h) => h.payload_json.contains("\"keep\":42") && h.payload_json.contains("绘遇实测场景_1"), .None => false }
+        let st = SqliteCatalog.pool_stats()?
+
+        "WRITE_BENCH preview_p50_us=${pct_us(mut prev_samples, 1u64, 2u64)} create_p50_us=${pct_us(mut create_samples, 1u64, 2u64)} patch_p50_us=${pct_us(mut patch_samples, 1u64, 2u64)} batch10_p50_us=${pct_us(mut batch_samples, 1u64, 2u64)} delete_p50_us=${pct_us(mut del_samples, 1u64, 2u64)} fts_hit=${fts_hit.len()} fts_del=${fts_del.len()} hist_len=${hist.items.len()} rev1_ok=${rev1_ok} rss_mb=${st.rss_bytes / 1048576u64}\n"
+    }
+}
+
 pub fn main() -> u8 fails { std.sys.IoError } {
-    provide { std.sys.SystemEnv, std.sys.SystemStdio, Sqlite3Native } {
+    provide { std.sys.SystemEnv, std.sys.SystemStdio, std.sys.Clock.Live, std.sys.Random.Live, Sqlite3Native } {
         let args = std.os.args()
         if args.len() > 0u64 && args[0] == "--selftest" {
             let line = try { run_memory_selftest()? } catch { e => "SELFTEST ERR: ${e.message}\n" }
+            std.sys.Stdio.write_out(line)?
+            return 0u8
+        }
+        if args.len() >= 2u64 && args[0] == "--write-bench" {
+            let line = try {
+                run_write_bench(args[1])?
+            } catch {
+                CatalogWriteError { status, code, message } => "WRITE_BENCH ERR ${status} ${code}: ${message}\n"
+                SqliteError { code, message } => "WRITE_BENCH SQLITE_ERR ${code}: ${message}\n"
+            }
             std.sys.Stdio.write_out(line)?
             return 0u8
         }
