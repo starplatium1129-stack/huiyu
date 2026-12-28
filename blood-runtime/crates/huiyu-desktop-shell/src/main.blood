@@ -110,6 +110,42 @@ priv fn handle_shell_ipc(
         ShellError { .. } => return
     }
 
+    if msg.cmd == "desktop_bootstrap" {
+        let role = if msg.payload == "companion" {
+            "companion"
+        } else if msg.payload == "companion-chat" {
+            "companion-chat"
+        } else {
+            "atelier"
+        }
+        let bootstrap_json = "{\"protocolVersion\":1,\"windowRole\":\"${role}\",\"windowId\":\"${role}\",\"sourceProfileId\":\"profile-0000000000000000000000000000000000000000000000000000000000000001\",\"sourceOrigin\":\"${ctx.trusted_origin}\",\"bundledUiAvailable\":true,\"connection\":\"ready\",\"runtime\":{\"protocolVersion\":1,\"ownership\":\"managed\",\"origin\":\"${ctx.trusted_origin}\",\"runtimeEpoch\":\"blood-shell-v1\",\"workspace\":null}}"
+        post_reply(win, msg.id, true, "desktop_bootstrap", bootstrap_json)
+        return
+    }
+    if msg.cmd == "open_atelier" {
+        let ok = win.show_and_focus()
+        post_reply(win, msg.id, ok, "open_atelier", "")
+        return
+    }
+    if msg.cmd == "toggle_companion" {
+        if companion_slot.len() > 0u64 {
+            let cv = Vec.view_linear(companion_slot)
+            let st = cv[0u64].get_state()
+            if st.visible {
+                save_companion_geometry(companion_slot, ctx.state_dir)
+                let ok = cv[0u64].hide()
+                post_reply(win, msg.id, ok, "toggle_companion", "hidden")
+            } else {
+                let ok = if ctx.smoke_mode { true } else { cv[0u64].show_and_focus() }
+                post_reply(win, msg.id, ok, "toggle_companion", "open")
+            }
+        } else {
+            let ok = ensure_companion_open(mut companion_slot, ctx)
+            if ok { save_companion_geometry(companion_slot, ctx.state_dir) }
+            post_reply(win, msg.id, ok, "toggle_companion", if ok { "open" } else { "closed" })
+        }
+        return
+    }
     if msg.cmd == "ping" {
         post_reply(win, msg.id, true, "ping", "pong:${msg.payload}")
         return
@@ -409,10 +445,11 @@ priv fn run_shell_loop(
             .Some(rep) => {
                 let all_ok = rep.app_mounted && rep.skeleton_gone && rep.health_ok && rep.ort_ok
                     && rep.ipc_pong_ok && rep.tray_ok && rep.bounds_ok && rep.companion_ok
-                    && rep.dialog_com_ok && !rep.vram_gpu_name.is_empty() && rep.error.is_empty()
+                    && rep.dialog_com_ok && rep.bootstrap_ok && rep.desktop_controls_mounted
+                    && !rep.vram_gpu_name.is_empty() && rep.error.is_empty()
                 let tag = if all_ok { "BLOOD_SHELL_SMOKE_OK" } else { "BLOOD_SHELL_SMOKE_FAIL" }
                 std.sys.Stdio.write_out(
-                    "${tag} wv2=${m.browser_version} dpi=${m.dpi} rss_mib=${rss_mib} win_ms=${m.window_ms} env_ms=${m.env_ms} ctrl_ms=${m.controller_ms} nav_ms=${m.nav_ms} vue_mount_ms=${rep.mount_ms} app_mounted=${rep.app_mounted} skeleton_gone=${rep.skeleton_gone} html_len=${rep.app_html_len} health=${rep.health_ok} ort=${rep.ort_ok} ipc_pong=${rep.ipc_pong_ok} tray=${rep.tray_ok} bounds=${rep.bounds_ok} companion=${rep.companion_ok} dialog_com=${rep.dialog_com_ok} gpu=\"${rep.vram_gpu_name}\" title=\"${rep.title}\" err=\"${rep.error}\"\n"
+                    "${tag} wv2=${m.browser_version} dpi=${m.dpi} rss_mib=${rss_mib} win_ms=${m.window_ms} env_ms=${m.env_ms} ctrl_ms=${m.controller_ms} nav_ms=${m.nav_ms} vue_mount_ms=${rep.mount_ms} app_mounted=${rep.app_mounted} skeleton_gone=${rep.skeleton_gone} controls=${rep.desktop_controls_mounted} html_len=${rep.app_html_len} health=${rep.health_ok} ort=${rep.ort_ok} ipc_pong=${rep.ipc_pong_ok} tray=${rep.tray_ok} bounds=${rep.bounds_ok} companion=${rep.companion_ok} dialog_com=${rep.dialog_com_ok} bootstrap=${rep.bootstrap_ok} gpu=\"${rep.vram_gpu_name}\" title=\"${rep.title}\" err=\"${rep.error}\"\n"
                 )?
                 return if all_ok { 0u8 } else { 5u8 }
             }

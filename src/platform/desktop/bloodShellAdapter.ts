@@ -1,0 +1,313 @@
+/**
+ * Dual-track adapter exposing `window.__HUIYU_BLOOD_SHELL__` through the exact
+ * `DesktopHostApi` contract consumed by `src/platform/desktop/hostApi.ts`.
+ *
+ * - Never activates when `window.__TAURI__` is present (100% zero intrusion on Tauri).
+ * - Never activates in plain browsers (requires exact same-origin Blood Shell injection).
+ * - Maps core desktop bridge commands (bootstrap, window controls, tray, companion window,
+ *   notifications, folder picker) directly to `huiyu-desktop-shell` WebView2 JSON IPC.
+ */
+
+export interface BloodShellReply {
+  id: string
+  ok: boolean
+  cmd: string
+  data: string
+}
+
+export interface BloodShellGlobal {
+  readonly version: string
+  readonly engine: string
+  readonly origin: string
+  invoke(cmd: string, extra?: Record<string, unknown>): Promise<BloodShellReply>
+  send(cmd: string, extra?: Record<string, unknown>): void
+}
+
+export interface CompatibleDesktopHostApi {
+  core: {
+    invoke<T>(
+      command: string,
+      args?: Record<string, unknown> | Uint8Array,
+      options?: { headers?: HeadersInit },
+    ): Promise<T>
+  }
+  event: {
+    listen<T>(
+      name: string,
+      listener: (event: { payload: T }) => void,
+      options?: { target: string },
+    ): Promise<() => void>
+    emit<T>(name: string, payload: T): Promise<void>
+  }
+  window: {
+    getCurrentWindow(): { label: string; startDragging(): Promise<void> }
+  }
+}
+
+interface ShellPreferencesPayload {
+  closeBehavior: 'tray' | 'quit'
+  shortcuts: Array<{ enabled: boolean; accelerator: string }>
+}
+
+const DEFAULT_SHORTCUTS = [
+  { enabled: true, accelerator: 'Ctrl+Shift+P' },
+  { enabled: true, accelerator: 'Ctrl+Shift+Space' },
+  { enabled: true, accelerator: 'Ctrl+Shift+A' },
+  { enabled: true, accelerator: 'Ctrl+Shift+X' },
+]
+
+function detectWindowLabel(): 'atelier' | 'companion' | 'companion-chat' {
+  if (typeof window === 'undefined') return 'atelier'
+  const path = window.location?.pathname || '/'
+  if (path.endsWith('/companion.html') || path === '/companion') return 'companion'
+  if (path === '/companion-chat') return 'companion-chat'
+  return 'atelier'
+}
+
+export function getBloodShellGlobal(): BloodShellGlobal | undefined {
+  if (typeof window === 'undefined') return undefined
+  const shell = (window as Window & { __HUIYU_BLOOD_SHELL__?: BloodShellGlobal }).__HUIYU_BLOOD_SHELL__
+  if (!shell || shell.engine !== 'blood-win32-webview2' || typeof shell.invoke !== 'function') {
+    return undefined
+  }
+  if (shell.origin !== window.location?.origin) return undefined
+  return shell
+}
+
+let cachedAdapter: CompatibleDesktopHostApi | undefined
+let cachedShellRef: BloodShellGlobal | undefined
+
+function parseJsonOrThrow<T>(raw: string, command: string): T {
+  try {
+    return JSON.parse(raw) as T
+  } catch {
+    throw new Error(`Blood Shell returned invalid JSON for ${command}`)
+  }
+}
+
+function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHostApi {
+  const listeners = new Map<string, Set<(event: { payload: unknown }) => void>>()
+  let currentCloseBehavior: 'tray' | 'quit' = 'tray'
+  let currentShortcuts = DEFAULT_SHORTCUTS.map(item => ({ ...item }))
+
+  const emitLocal = (name: string, payload: unknown) => {
+    const set = listeners.get(name)
+    if (!set) return
+    for (const fn of [...set]) {
+      try {
+        fn({ payload })
+      } catch { /* isolate listener exceptions */ }
+    }
+  }
+
+  const callShell = async (cmd: string, extra?: Record<string, unknown>): Promise<BloodShellReply> => {
+    const reply = await shell.invoke(cmd, extra)
+    if (!reply || !reply.ok) {
+      throw new Error(`Blood Shell command failed: ${cmd}`)
+    }
+    return reply
+  }
+
+  const invoke = async <T>(
+    command: string,
+    rawArgs?: Record<string, unknown> | Uint8Array,
+  ): Promise<T> => {
+    const args = rawArgs && !(rawArgs instanceof Uint8Array) ? rawArgs : undefined
+    const label = detectWindowLabel()
+
+    switch (command) {
+      case 'desktop_bootstrap': {
+        const reply = await callShell('desktop_bootstrap', { payload: label })
+        return parseJsonOrThrow<T>(reply.data, command)
+      }
+      case 'window_minimize': {
+        await callShell('window_minimize')
+        return undefined as T
+      }
+      case 'window_maximize_toggle': {
+        await callShell('window_maximize_toggle')
+        const st = await invoke<{ maximized: boolean }>('get_window_state')
+        emitLocal('aics:maximized', st.maximized)
+        return undefined as T
+      }
+      case 'window_close': {
+        shell.send('window_close')
+        return undefined as T
+      }
+      case 'get_window_state': {
+        const reply = await callShell('get_window_state')
+        const ws = parseJsonOrThrow<{
+          visible: boolean
+          minimized: boolean
+          maximized: boolean
+          x: number
+          y: number
+          width: number
+          height: number
+        }>(reply.data, command)
+        return {
+          maximized: Boolean(ws.maximized),
+          focused: Boolean(ws.visible && !ws.minimized),
+          x: ws.x,
+          y: ws.y,
+          width: ws.width,
+          height: ws.height,
+        } as T
+      }
+      case 'get_state': {
+        const reply = await callShell('get_state')
+        const st = parseJsonOrThrow<{
+          alwaysOnTop: boolean
+          ignoreMouseEvents: boolean
+          companionVisible: boolean
+          bounds: { x: number; y: number; width: number; height: number }
+        }>(reply.data, command)
+        return {
+          alwaysOnTop: Boolean(st.alwaysOnTop),
+          ignoreMouseEvents: Boolean(st.ignoreMouseEvents),
+          visible: Boolean(st.companionVisible),
+          preparing: false,
+          startupFailed: false,
+          chatVisible: false,
+          onBatteryPower: false,
+          live2dEnabled: false,
+          bounds: st.bounds,
+        } as T
+      }
+      case 'toggle_always_on_top': {
+        await callShell('toggle_always_on_top')
+        const st = await invoke<{ alwaysOnTop: boolean }>('get_state')
+        emitLocal('aics:companion-pin', st.alwaysOnTop)
+        return st.alwaysOnTop as T
+      }
+      case 'set_ignore_mouse_events_cmd': {
+        const ignore = Boolean(args?.ignore)
+        await callShell('set_ignore_mouse_events', { enabled: ignore })
+        emitLocal('aics:interaction-mode', ignore)
+        return undefined as T
+      }
+      case 'companion_set_capture_excluded': {
+        await callShell('companion_set_capture_excluded', { enabled: Boolean(args?.excluded) })
+        return undefined as T
+      }
+      case 'hide': {
+        await callShell('companion_hide')
+        emitLocal('aics:desktop-companion', false)
+        return undefined as T
+      }
+      case 'open_atelier': {
+        await callShell('open_atelier')
+        return undefined as T
+      }
+      case 'notify': {
+        await callShell('notify', {
+          title: typeof args?.title === 'string' ? args.title : 'HUIYU',
+          body: typeof args?.body === 'string' ? args.body : '',
+        })
+        return undefined as T
+      }
+      case 'pick_workspace': {
+        const reply = await shell.invoke('pick_folder', { title: '' })
+        return (reply?.ok && reply.data ? reply.data : null) as T
+      }
+      case 'open_workspace': {
+        const target = typeof args?.root === 'string' ? args.root : ''
+        if (!target) return false as T
+        const reply = await shell.invoke('open_workspace', { payload: target })
+        return Boolean(reply?.ok) as T
+      }
+      case 'desktop_shell_companion_state': {
+        const reply = await callShell('get_state')
+        const st = parseJsonOrThrow<{ companionVisible: boolean }>(reply.data, command)
+        return Boolean(st.companionVisible) as T
+      }
+      case 'desktop_shell_toggle_companion': {
+        const reply = await callShell('toggle_companion')
+        const visible = reply.data === 'open'
+        emitLocal('aics:desktop-companion', visible)
+        return undefined as T
+      }
+      case 'desktop_shell_preferences': {
+        return {
+          preferences: { closeBehavior: currentCloseBehavior, shortcuts: currentShortcuts },
+          saved: true,
+          conflicts: [],
+        } as T
+      }
+      case 'desktop_shell_set_preferences': {
+        const prefs = args?.preferences as ShellPreferencesPayload | undefined
+        if (prefs?.closeBehavior === 'tray' || prefs?.closeBehavior === 'quit') {
+          currentCloseBehavior = prefs.closeBehavior
+          await callShell('set_close_behavior', { payload: currentCloseBehavior })
+        }
+        if (Array.isArray(prefs?.shortcuts)) {
+          currentShortcuts = prefs.shortcuts
+        }
+        return {
+          preferences: { closeBehavior: currentCloseBehavior, shortcuts: currentShortcuts },
+          saved: true,
+          conflicts: [],
+        } as T
+      }
+      case 'desktop_gateway_recovery': {
+        return { revision: 1, phase: 'ready', reason: '' } as T
+      }
+      case 'is_packaged':
+      case 'desktop_shell_autostart':
+      case 'desktop_shell_take_action':
+      case 'desktop_live2d_isolation':
+      case 'desktop_get_clipboard_awareness': {
+        return false as T
+      }
+      case 'window_zoom_get': {
+        return 1 as T
+      }
+      case 'set_ui_locale':
+      case 'desktop_shell_task_progress':
+      case 'desktop_shell_notify_task': {
+        return undefined as T
+      }
+      default: {
+        throw new Error(`Blood Shell bridge does not implement command: ${command}`)
+      }
+    }
+  }
+
+  return {
+    core: { invoke },
+    event: {
+      async listen<T>(name: string, listener: (event: { payload: T }) => void) {
+        let set = listeners.get(name)
+        if (!set) {
+          set = new Set()
+          listeners.set(name, set)
+        }
+        const wrapped = listener as (event: { payload: unknown }) => void
+        set.add(wrapped)
+        return () => {
+          set?.delete(wrapped)
+        }
+      },
+      async emit<T>(name: string, payload: T) {
+        emitLocal(name, payload)
+      },
+    },
+    window: {
+      getCurrentWindow() {
+        return {
+          label: detectWindowLabel(),
+          async startDragging() { /* handled natively by Win32 titlebar / companion drag */ },
+        }
+      },
+    },
+  }
+}
+
+export function bloodShellHostApi(): CompatibleDesktopHostApi | undefined {
+  const shell = getBloodShellGlobal()
+  if (!shell) return undefined
+  if (cachedAdapter && cachedShellRef === shell) return cachedAdapter
+  cachedShellRef = shell
+  cachedAdapter = createBloodShellAdapter(shell)
+  return cachedAdapter
+}
