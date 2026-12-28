@@ -2,9 +2,10 @@ namespace huiyu_http_slice
 
 // Production static asset & SPA server mirroring `runtime-rs/src/static_files.rs`:
 // - `/_app/*` -> `<dist_root>/_app/*` (immutable cache)
-// - `/assets/*` -> `<assets_root>/*` (fallback `<dist_root>/assets/*`, plus `.webp` sibling fallback)
+// - `/assets/*` -> `<assets_root>/*` -> `<portraits_assets_root>/*` -> `<dist_root>/assets/*`
+//   with transparent `.avif`/`.webp`/`.png`/`.jpg` sibling fallback & accurate MIME
 // - `/data/*` -> `<content_data_root>/*` (`l10n/*` -> `<app_data_root>/*`)
-// - `/scene-showcase/*` -> `<showcase_root>/*`
+// - `/scene-showcase/*` -> `<showcase_root>/*` (resolved latest edition, fallback `<showcase_fallback_root>/*`)
 // - `/character-references/*` -> `<char_refs_root>/*`
 // - `/css/*`, `/src/assets/css/*`, `/favicon.*`, SPA fallback -> `<dist_root>`
 // Enforces strict path traversal rejection (`..`, `\`, `:`, control bytes).
@@ -13,10 +14,132 @@ namespace huiyu_http_slice
 pub struct StaticAssetsConfig {
     pub dist_root: str = ""
     pub assets_root: str = ""
+    pub portraits_assets_root: str = ""
     pub content_data_root: str = ""
     pub app_data_root: str = ""
     pub showcase_root: str = ""
+    pub showcase_fallback_root: str = ""
     pub char_refs_root: str = ""
+    pub live2d_imports_root: str = ""
+}
+
+priv fn static_path_decode(s: str) -> str {
+    let bs = std.bytes.of_str(s)
+    let out = std.bytes.Bytes.with_capacity(bs.len())
+    let i: u64 = 0u64
+    while i < bs.len() {
+        if bs[i] == '%' && i + 2u64 < bs.len() {
+            let h1 = hex_val(bs[i + 1u64])
+            let h2 = hex_val(bs[i + 2u64])
+            if h1 >= 0i32 && h2 >= 0i32 {
+                out.push_byte(((h1 << 4i32) | h2).to_u8())
+                i += 3u64
+                continue
+            }
+        }
+        out.push_byte(bs[i])
+        i += 1u64
+    }
+    out.to_str() catch { std.Malformed { .. } => s.clone() }
+}
+
+/// Resolves a showcase root directory to its active edition directory (mirroring
+/// `runtime-rs/crates/huiyu-resources/src/resources/offline/paths.rs::edition`):
+/// - If `<dir>/manifest.json` is a file, returns `<dir>`.
+/// - Otherwise scans immediate subdirectories containing `manifest.json` and picks
+///   the lexicographically highest (newest, e.g. `2026-12-23_v47`).
+pub fn resolve_showcase_edition(dir: str) -> Option<str> needs { std.sys.Fs } {
+    if dir.is_empty() || !dc_dir_exists(dir) {
+        return .None
+    }
+    if dc_file_exists(std.path.join(dir, "manifest.json")) {
+        return .Some(dir.clone())
+    }
+    let entries = dc_list_dir(dir)
+    let best_name = ""
+    let best_path = ""
+    for i in 0u64..entries.len() {
+        let name = entries[i].name.clone()
+        if name.starts_with(".") { continue }
+        let cand = std.path.join(dir, name)
+        if dc_file_exists(std.path.join(cand, "manifest.json")) {
+            if best_name.is_empty() || name > best_name {
+                best_name = name
+                best_path = cand
+            }
+        }
+    }
+    if !best_path.is_empty() {
+        .Some(best_path)
+    } else {
+        .None
+    }
+}
+
+/// Resolves the production `media-packs` root (`%APPDATA%\com.aics.studio\media-packs`
+/// or parent of `runtime_root` + `media-packs`).
+pub fn resolve_media_packs_root(runtime_root: str) -> str needs { std.sys.Env, std.sys.Fs } {
+    let env_mp = std.sys.Env.var("HUIYU_MEDIA_PACKS_DIR") ?? ""
+    if !env_mp.is_empty() {
+        return env_mp
+    }
+    if !runtime_root.is_empty() {
+        if parent_dir_any(runtime_root) is .Some(cfg_root) {
+            let cand = std.path.join(cfg_root, "media-packs")
+            if dc_dir_exists(cand) {
+                return cand
+            }
+        }
+        let legacy = std.path.join(runtime_root, "media-packs")
+        if dc_dir_exists(legacy) {
+            return legacy
+        }
+        if parent_dir_any(runtime_root) is .Some(cfg_root) {
+            return std.path.join(cfg_root, "media-packs")
+        }
+    }
+    if std.sys.Env.var("APPDATA") is .Some(appdata) && !appdata.is_empty() {
+        return std.path.join(std.path.join(appdata, "com.aics.studio"), "media-packs")
+    }
+    "runtime/media-packs"
+}
+
+/// Resolves `<media-packs>/portraits/current/assets` (plus custom dir from `settings.json` if set).
+pub fn resolve_portraits_assets_root(runtime_root: str) -> str needs { std.sys.Env, std.sys.Fs } {
+    let mp_root = resolve_media_packs_root(runtime_root)
+    let settings_path = std.path.join(mp_root, "settings.json")
+    let settings_raw: Option<str> = try {
+        .Some(std.sys.Fs.read_text(settings_path)?)
+    } catch {
+        std.sys.IoError { .. } => .None
+        std.Malformed { .. } => .None
+    }
+    if settings_raw is .Some(raw) {
+        let custom_dir = extract_json_str_field(raw, "portraitsDir")
+            ?? (extract_json_str_field(raw, "storageRoot") ?? "")
+        if !custom_dir.is_empty() {
+            let c1 = std.path.join(std.path.join(std.path.join(custom_dir, "portraits"), "current"), "assets")
+            if dc_dir_exists(c1) { return c1 }
+            let c2 = std.path.join(custom_dir, "assets")
+            if dc_dir_exists(c2) { return c2 }
+            if dc_dir_exists(custom_dir) { return custom_dir }
+        }
+    }
+    let primary = std.path.join(std.path.join(std.path.join(mp_root, "portraits"), "current"), "assets")
+    if dc_dir_exists(primary) {
+        return primary
+    }
+    let direct = std.path.join(mp_root, "portraits")
+    if dc_dir_exists(std.path.join(direct, "characters")) {
+        return direct
+    }
+    if !runtime_root.is_empty() {
+        let legacy = std.path.join(std.path.join(std.path.join(std.path.join(runtime_root, "media-packs"), "portraits"), "current"), "assets")
+        if dc_dir_exists(legacy) {
+            return legacy
+        }
+    }
+    ""
 }
 
 priv fn is_safe_asset_rel_path(rel: str) -> bool {
@@ -31,24 +154,28 @@ priv fn is_safe_asset_rel_path(rel: str) -> bool {
 }
 
 priv fn mime_for_path(path: str) -> str {
-    if path.ends_with(".html") { "text/html; charset=utf-8" }
-    else if path.ends_with(".js") || path.ends_with(".mjs") { "application/javascript; charset=utf-8" }
-    else if path.ends_with(".css") { "text/css; charset=utf-8" }
-    else if path.ends_with(".json") || path.ends_with(".moc3.json") { "application/json; charset=utf-8" }
-    else if path.ends_with(".svg") { "image/svg+xml" }
-    else if path.ends_with(".png") { "image/png" }
-    else if path.ends_with(".jpg") || path.ends_with(".jpeg") { "image/jpeg" }
-    else if path.ends_with(".webp") { "image/webp" }
-    else if path.ends_with(".gif") { "image/gif" }
-    else if path.ends_with(".ico") { "image/x-icon" }
-    else if path.ends_with(".woff2") { "font/woff2" }
-    else if path.ends_with(".woff") { "font/woff" }
-    else if path.ends_with(".wasm") { "application/wasm" }
-    else if path.ends_with(".mp3") { "audio/mpeg" }
-    else if path.ends_with(".wav") { "audio/wav" }
-    else if path.ends_with(".ogg") { "audio/ogg" }
-    else if path.ends_with(".mp4") { "video/mp4" }
-    else if path.ends_with(".txt") || path.ends_with(".md") { "text/plain; charset=utf-8" }
+    let low = huiyu_workspace_core.ascii_to_lower(path)
+    if low.ends_with(".html") { "text/html; charset=utf-8" }
+    else if low.ends_with(".js") || low.ends_with(".mjs") { "application/javascript; charset=utf-8" }
+    else if low.ends_with(".css") { "text/css; charset=utf-8" }
+    else if low.ends_with(".json") || low.ends_with(".moc3.json") { "application/json; charset=utf-8" }
+    else if low.ends_with(".svg") { "image/svg+xml" }
+    else if low.ends_with(".avif") { "image/avif" }
+    else if low.ends_with(".png") { "image/png" }
+    else if low.ends_with(".jpg") || low.ends_with(".jpeg") { "image/jpeg" }
+    else if low.ends_with(".webp") { "image/webp" }
+    else if low.ends_with(".gif") { "image/gif" }
+    else if low.ends_with(".ico") { "image/x-icon" }
+    else if low.ends_with(".woff2") { "font/woff2" }
+    else if low.ends_with(".woff") { "font/woff" }
+    else if low.ends_with(".wasm") { "application/wasm" }
+    else if low.ends_with(".mp3") { "audio/mpeg" }
+    else if low.ends_with(".m4a") { "audio/mp4" }
+    else if low.ends_with(".wav") { "audio/wav" }
+    else if low.ends_with(".ogg") { "audio/ogg" }
+    else if low.ends_with(".mp4") { "video/mp4" }
+    else if low.ends_with(".moc3") { "application/octet-stream" }
+    else if low.ends_with(".txt") || low.ends_with(".md") { "text/plain; charset=utf-8" }
     else { "application/octet-stream" }
 }
 
@@ -74,42 +201,78 @@ priv fn try_read_static_file(base: str, rel: str, immutable: bool) -> Option<htt
     }
 }
 
-priv fn try_webp_sibling(base: str, rel: str) -> Option<http.Response> needs { std.sys.Fs } {
-    let stem = if rel.ends_with(".png") {
-        rel[0u64..(rel.len() - 4u64)].clone()
-    } else if rel.ends_with(".jpg") {
-        rel[0u64..(rel.len() - 4u64)].clone()
-    } else if rel.ends_with(".jpeg") {
-        rel[0u64..(rel.len() - 5u64)].clone()
+priv fn strip_image_ext(rel: str) -> Option<(str, str)> {
+    let low = huiyu_workspace_core.ascii_to_lower(rel)
+    if low.ends_with(".png") {
+        .Some((rel[0u64..(rel.len() - 4u64)].clone(), ".png"))
+    } else if low.ends_with(".webp") {
+        .Some((rel[0u64..(rel.len() - 5u64)].clone(), ".webp"))
+    } else if low.ends_with(".avif") {
+        .Some((rel[0u64..(rel.len() - 5u64)].clone(), ".avif"))
+    } else if low.ends_with(".jpg") {
+        .Some((rel[0u64..(rel.len() - 4u64)].clone(), ".jpg"))
+    } else if low.ends_with(".jpeg") {
+        .Some((rel[0u64..(rel.len() - 5u64)].clone(), ".jpeg"))
     } else {
-        return .None
+        .None
     }
-    try_read_static_file(base, "${stem}.webp", false)
+}
+
+priv fn try_image_with_siblings(base: str, rel: str) -> Option<http.Response> needs { std.sys.Fs } {
+    if base.is_empty() || rel.is_empty() { return .None }
+    if try_read_static_file(base, rel, false) is .Some(r) { return .Some(r) }
+    let .Some((stem, orig_ext)) = strip_image_ext(rel) else { return .None }
+    let alts: [str; 4] = [".webp", ".avif", ".png", ".jpg"]
+    for i in 0u64..4u64 {
+        let ext = alts[i]
+        if ext == orig_ext { continue }
+        if try_read_static_file(base, "${stem}${ext}", false) is .Some(r) {
+            return .Some(r)
+        }
+    }
+    .None
 }
 
 priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req_path: str) -> Option<http.Response> needs { std.sys.Fs } {
     if req_path.starts_with("/api/") {
         return .None
     }
-    let clean = if req_path == "/" || req_path.is_empty() {
+    let decoded = static_path_decode(req_path)
+    let clean = if decoded == "/" || decoded.is_empty() {
         "index.html"
-    } else if req_path.starts_with("/") {
-        req_path[1u64..req_path.len()].clone()
+    } else if decoded.starts_with("/") {
+        decoded[1u64..decoded.len()].clone()
     } else {
-        req_path.clone()
+        decoded.clone()
+    }
+    if clean == "api" || clean.starts_with("api/") {
+        if clean.starts_with("api/live2d-local/") {
+            let rel = clean[17u64..clean.len()].clone()
+            if try_read_static_file(cfg.live2d_imports_root, rel, false) is .Some(r) {
+                return .Some(r)
+            }
+        }
+        return .None
     }
     if !is_safe_asset_rel_path(clean) {
         return .Some(http.Response.error_json(400u16, "BAD_ASSET_PATH", "invalid asset path"))
     }
 
+    if clean.starts_with("assets/live2d-current/") {
+        let rel = clean[22u64..clean.len()].clone()
+        let l2d_root = if !cfg.assets_root.is_empty() { std.path.join(cfg.assets_root, "live2d") } else { "" }
+        if try_read_static_file(l2d_root, rel, false) is .Some(r) { return .Some(r) }
+        return .None
+    }
     if clean.starts_with("assets/") {
         let rel = clean[7u64..clean.len()].clone()
-        if rel.starts_with("live2d-candidates/") || rel == "live2d-candidates" {
+        let low_rel = huiyu_workspace_core.ascii_to_lower(rel)
+        if low_rel.starts_with("live2d-candidates/") || low_rel == "live2d-candidates" {
             return .None
         }
-        if try_read_static_file(cfg.assets_root, rel, false) is .Some(r) { return .Some(r) }
-        if try_webp_sibling(cfg.assets_root, rel) is .Some(r) { return .Some(r) }
-        if try_read_static_file(cfg.dist_root, clean, false) is .Some(r) { return .Some(r) }
+        if try_image_with_siblings(cfg.assets_root, rel) is .Some(r) { return .Some(r) }
+        if try_image_with_siblings(cfg.portraits_assets_root, rel) is .Some(r) { return .Some(r) }
+        if try_image_with_siblings(cfg.dist_root, clean) is .Some(r) { return .Some(r) }
         return .None
     }
     if clean.starts_with("data/") {
@@ -124,6 +287,7 @@ priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req_path: str) -> Option<
     if clean.starts_with("scene-showcase/") {
         let rel = clean[15u64..clean.len()].clone()
         if try_read_static_file(cfg.showcase_root, rel, false) is .Some(r) { return .Some(r) }
+        if try_read_static_file(cfg.showcase_fallback_root, rel, false) is .Some(r) { return .Some(r) }
         return .None
     }
     if clean.starts_with("character-references/") {
@@ -154,6 +318,8 @@ priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req_path: str) -> Option<
 
 const ROUTE_STATIC_ROOT: u32 = 10501u32
 const ROUTE_STATIC_CATCHALL: u32 = 10502u32
+const ROUTE_STATIC_HEAD_ROOT: u32 = 10503u32
+const ROUTE_STATIC_HEAD_CATCHALL: u32 = 10504u32
 
 pub service StaticDist {
     fn try_serve(req_path: str) -> Option<http.Response>
@@ -179,20 +345,22 @@ pub layer StaticDist.Full(cfg: StaticAssetsConfig): StaticDist needs { std.sys.F
 
 pub fn register_static_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
     b.add(.Get, "/", ROUTE_STATIC_ROOT)?
+    b.add(.Head, "/", ROUTE_STATIC_HEAD_ROOT)?
     b.add(.Get, "/*path", ROUTE_STATIC_CATCHALL)?
+    b.add(.Head, "/*path", ROUTE_STATIC_HEAD_CATCHALL)?
 }
 
 pub fn handle_static_route(
     meta: http.RequestMeta,
     mut req: http.Request,
 ) -> Option<http.Outcome> needs { StaticDist } {
-    if meta.route_id == ROUTE_STATIC_ROOT {
+    if meta.route_id == ROUTE_STATIC_ROOT || meta.route_id == ROUTE_STATIC_HEAD_ROOT {
         return match StaticDist.try_serve("/") {
             .Some(resp) => .Some(.Reply(resp))
             .None => .Some(.Reply(http.Response.error_json(404u16, "DIST_NOT_ENABLED", "static dist not configured")))
         }
     }
-    if meta.route_id == ROUTE_STATIC_CATCHALL {
+    if meta.route_id == ROUTE_STATIC_CATCHALL || meta.route_id == ROUTE_STATIC_HEAD_CATCHALL {
         let rel = req.param(0u64) ?? ""
         return match StaticDist.try_serve(rel) {
             .Some(resp) => .Some(.Reply(resp))

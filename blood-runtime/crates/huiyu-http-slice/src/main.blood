@@ -112,20 +112,46 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
                 ai += 1u64
             }
         }
-        // Auto-discover showcase_dir / ai_ws_dir from `<runtime_root>/config.json` when omitted
-        if !runtime_root.is_empty() && (showcase_dir.is_empty() || ai_ws_dir.is_empty()) {
-            let gw_cfg_raw = mp_read_gateway_config_text(runtime_root)
-            if showcase_dir.is_empty() {
-                let sc1 = extract_json_str_field(gw_cfg_raw, "localShowcaseDir") ?? ""
-                let sc2 = extract_json_str_field(gw_cfg_raw, "sceneShowcaseDir") ?? ""
-                if !sc1.is_empty() && ws_path_exists(sc1) {
-                    showcase_dir = sc1
-                } else if !sc2.is_empty() && ws_path_exists(sc2) {
-                    showcase_dir = sc2
-                }
+        // Auto-discover showcase_dir / ai_ws_dir / models_dir from `<runtime_root>/config.json`
+        // and resolve showcase versioned editions (e.g. `SceneShowcase/2026-12-23_v47`) matching `runtime-rs`.
+        let gw_cfg_raw = if !runtime_root.is_empty() { mp_read_gateway_config_text(runtime_root) } else { "{}" }
+        if ai_ws_dir.is_empty() {
+            ai_ws_dir = extract_json_str_field(gw_cfg_raw, "inferenceWorkspacePath") ?? ""
+        }
+        if models_dir.is_empty() {
+            if extract_raw_json_field(gw_cfg_raw, "inference") is .Some(inf_raw) {
+                let m = extract_json_str_field(inf_raw, "modelsRoot") ?? ""
+                if !m.is_empty() { models_dir = m }
             }
-            if ai_ws_dir.is_empty() {
-                ai_ws_dir = extract_json_str_field(gw_cfg_raw, "inferenceWorkspacePath") ?? ""
+            if models_dir.is_empty() && !ai_ws_dir.is_empty() {
+                models_dir = std.path.join(std.path.join(ai_ws_dir, "inference"), "models")
+            }
+        }
+        let mp_root = resolve_media_packs_root(runtime_root)
+        let portraits_assets_root = resolve_portraits_assets_root(runtime_root)
+        let showcase_fallback_root = ""
+        if !showcase_dir.is_empty() {
+            if resolve_showcase_edition(showcase_dir) is .Some(ed) {
+                showcase_dir = ed
+            }
+        } else {
+            let sc1 = extract_json_str_field(gw_cfg_raw, "localShowcaseDir") ?? ""
+            let sc2 = extract_json_str_field(gw_cfg_raw, "sceneShowcaseDir") ?? ""
+            let sc_mp = std.path.join(std.path.join(mp_root, "showcase"), "current")
+            let sc_ai = if !ai_ws_dir.is_empty() { std.path.join(ai_ws_dir, "SceneShowcase") } else { "" }
+            if resolve_showcase_edition(sc1) is .Some(ed1) {
+                showcase_dir = ed1
+            } else if resolve_showcase_edition(sc2) is .Some(ed2) {
+                showcase_dir = ed2
+            } else if resolve_showcase_edition(sc_mp) is .Some(ed3) {
+                showcase_dir = ed3
+            } else if resolve_showcase_edition(sc_ai) is .Some(ed4) {
+                showcase_dir = ed4
+            }
+            if resolve_showcase_edition(sc2) is .Some(fb2) && fb2 != showcase_dir {
+                showcase_fallback_root = fb2
+            } else if resolve_showcase_edition(sc_mp) is .Some(fb3) && fb3 != showcase_dir {
+                showcase_fallback_root = fb3
             }
         }
         let cards_db_path = if !runtime_root.is_empty() {
@@ -158,13 +184,21 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             showcase_dir: showcase_dir.clone(),
             ai_workspace_dir: ai_ws_dir.clone(),
         }
+        let live2d_imports_root = if !runtime_root.is_empty() {
+            std.path.join(runtime_root, "live2d-imports")
+        } else {
+            "runtime/live2d-imports"
+        }
         let static_cfg = StaticAssetsConfig {
             dist_root: dist_dir_flag.clone(),
             assets_root: assets_dir,
+            portraits_assets_root,
             content_data_root,
             app_data_root: data_dir,
             showcase_root: showcase_dir,
+            showcase_fallback_root,
             char_refs_root,
+            live2d_imports_root,
         }
         provide {
             http.SseHub.Memory(http.SseHubConfig {}),

@@ -244,7 +244,18 @@ pub fn discover_h3_runner(models_dir: str) -> str needs { std.sys.Env, std.sys.F
             }
         }
     }
+    let pf_h3 = "C:\\Program Files\\AI-CG-Studio\\Tools\\h3\\native\\huiyu-h3.exe"
+    if video_file_exists(pf_h3) { return pf_h3 }
     ""
+}
+
+priv fn dir_contains_cuda_dll(dir: str) -> bool needs { std.sys.Fs } {
+    let files = video_list_dir(dir)
+    for i in 0u64..files.len() {
+        let low = huiyu_workspace_core.ascii_to_lower(files[i].name)
+        if low.ends_with(".dll") { return true }
+    }
+    false
 }
 
 pub fn discover_shared_cuda_dir(models_dir: str) -> str needs { std.sys.Fs } {
@@ -254,8 +265,15 @@ pub fn discover_shared_cuda_dir(models_dir: str) -> str needs { std.sys.Fs } {
     }
     cands.push("E:\\code\\2\\lora\\AI\\inference\\models\\_runners\\cuda-runtime")
     for i in 0u64..cands.len() {
-        if video_dir_exists(cands[i]) {
-            return cands[i].clone()
+        let root = cands[i].clone()
+        if !video_dir_exists(root) { continue }
+        if dir_contains_cuda_dll(root) { return root }
+        let subs = video_list_dir(root)
+        for si in 0u64..subs.len() {
+            let sub_dir = std.path.join(root, subs[si].name)
+            if video_dir_exists(sub_dir) && dir_contains_cuda_dll(sub_dir) {
+                return sub_dir
+            }
         }
     }
     ""

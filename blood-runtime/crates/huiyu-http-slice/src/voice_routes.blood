@@ -425,6 +425,46 @@ pub fn discover_voice_profiles(voice_root: str) -> Vec<VoiceProfileWire> needs {
     out
 }
 
+priv fn strip_win_verbatim_prefix(p: str) -> str {
+    if p.starts_with("\\\\?\\") && p.len() > 4u64 {
+        p[4u64..p.len()].clone()
+    } else {
+        p.clone()
+    }
+}
+
+priv fn pick_reference_wav_from_config(runtime_root: str, voice_id: str, emotion: str) -> Option<str> needs { std.sys.Fs } {
+    if runtime_root.is_empty() || voice_id.is_empty() { return .None }
+    let gw = mp_read_gateway_config_text(runtime_root)
+    if extract_raw_json_field(gw, "irodoriVoices") is .Some(iv) {
+        if extract_raw_json_field(iv, voice_id) is .Some(prof) {
+            if extract_json_str_field(prof, "refAudioPath") is .Some(rp) {
+                let clean = strip_win_verbatim_prefix(rp)
+                if voice_file_exists(clean) { return .Some(clean) }
+            }
+        }
+    }
+    if extract_raw_json_field(gw, "voices") is .Some(vs) {
+        if extract_raw_json_field(vs, voice_id) is .Some(prof) {
+            if !emotion.is_empty() {
+                if extract_raw_json_field(prof, "references") is .Some(refs) {
+                    if extract_raw_json_field(refs, emotion) is .Some(emo_obj) {
+                        if extract_json_str_field(emo_obj, "refAudioPath") is .Some(rp) {
+                            let clean = strip_win_verbatim_prefix(rp)
+                            if voice_file_exists(clean) { return .Some(clean) }
+                        }
+                    }
+                }
+            }
+            if extract_json_str_field(prof, "refAudioPath") is .Some(rp) {
+                let clean = strip_win_verbatim_prefix(rp)
+                if voice_file_exists(clean) { return .Some(clean) }
+            }
+        }
+    }
+    .None
+}
+
 pub fn pick_reference_wav(voice_root: str, voice_id: str, emotion: str) -> Option<str> needs { std.sys.Fs } {
     if voice_root.is_empty() || voice_id.is_empty() {
         return .None
@@ -562,7 +602,11 @@ priv fn run_voice_synthesize(
         huiyu_chat.infer_irodori_cue_emotion(text) ?? "neutral"
     }
     let voice_id = if req.voice.is_empty() { "nene" } else { req.voice.clone() }
-    let .Some(ref_wav) = pick_reference_wav(voice_root, voice_id, inferred_emo) else {
+    let ref_opt: Option<str> = match pick_reference_wav_from_config(cfg.runtime_root, voice_id, inferred_emo) {
+        .Some(p) => .Some(p)
+        .None => pick_reference_wav(voice_root, voice_id, inferred_emo)
+    }
+    let .Some(ref_wav) = ref_opt else {
         return .Err("VOICE_REFERENCE_MISSING: no reference wav found for ${voice_id}")
     }
 
@@ -592,7 +636,14 @@ priv fn run_voice_synthesize(
         let _ = try { std.sys.Fs.remove(out_wav)?; true } catch { std.sys.IoError { .. } => false }
     }
 
-    let dev_arg = if req.device.is_empty() { "auto" } else { req.device.clone() }
+    let cached_dev = std.sync.Shared.with_mutex(state) { mut s => s.last_device.clone() }
+    let dev_arg = if !req.device.is_empty() && req.device != "auto" {
+        req.device.clone()
+    } else if !cached_dev.is_empty() && cached_dev != "cold" && cached_dev != "auto" {
+        cached_dev
+    } else {
+        "auto"
+    }
     let steps_clamped = if req.steps == 0u64 { 4u64 } else if req.steps > 16u64 { 16u64 } else { req.steps }
     let lang = if req.language.is_empty() { "ja" } else { req.language.clone() }
     let speed_arg = if req.speed.is_empty() { "1.0" } else { req.speed.clone() }
@@ -743,13 +794,30 @@ pub layer VoiceService.Live: VoiceService
     fn prepare(req: VoicePrepareRequestWire) -> VoicePrepareResponseWire {
         let st = build_tts_status(state)
         let prepared = st.irodori.runner_present && st.irodori.model_present
+        let dev = st.irodori.device.clone()
+        if prepared && (dev.is_empty() || dev == "cold" || dev == "auto") {
+            let cmd = std.sys.command(st.irodori.runner_path)
+            cmd.args.push("devices")
+            let res: Option<std.sys.Output> = try {
+                .Some(std.sys.Process.run(cmd)?)
+            } catch {
+                std.sys.IoError { .. } => .None
+                std.sys.Nonzero { .. } => .None
+            }
+            if res is .Some(out) {
+                dev = parse_speech_devices_gpu(out.stdout.trim())
+                std.sync.Shared.with_mutex(state) { mut s =>
+                    s.last_device = dev.clone()
+                }
+            }
+        }
         VoicePrepareResponseWire {
             ok: true,
             voice: req.voice.clone(),
             translation: req.translation,
             prepared,
             engine_id: if req.expected_engine_id.is_empty() { "irodori" } else { req.expected_engine_id.clone() },
-            device: st.irodori.device,
+            device: dev,
             coexist_ok: st.coexist_ok,
         }
     }

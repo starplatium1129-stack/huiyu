@@ -39,6 +39,9 @@ const ROUTE_WS_MEDIA_CAPS: u32 = 11430u32
 const ROUTE_WS_VIDEO_IMAGES: u32 = 11431u32
 const ROUTE_WS_STORAGE_DIAG_SUMMARY: u32 = 11432u32
 const ROUTE_WS_INTERROGATE: u32 = 11433u32
+const ROUTE_MEDIA_PACKS_SETTINGS: u32 = 11434u32
+
+const DEFAULT_MEDIA_PACKS_MANIFEST_URL: str = "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/media-packs.json"
 
 // Exact upstream license URLs verified against `tools/inference/adapter-models.json`
 const LICENSE_MOSS_BASE: str = "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base/blob/85975793d8b3d432f1b6e27f352abaa4c2a4c0d3/LICENSE"
@@ -433,11 +436,71 @@ pub struct StorageDiagSummaryResp {
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
+pub struct MediaPackRemoteWire {
+    pub available: bool
+    pub version: Option<str>
+    pub label: str
+    pub description: str
+    pub bytes: u64
+    pub file_count: u64
+    pub update_available: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaPackItemWire {
+    pub id: str
+    pub label: str
+    pub description: str
+    pub installed: bool
+    pub source: str
+    pub can_uninstall: bool
+    pub installed_version: Option<str>
+    pub installed_files: u64
+    pub installed_bytes: u64
+    pub partial_bytes: u64
+    pub remote: MediaPackRemoteWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaPacksSettingsWire {
+    pub mirror_origin: str
+    pub manifest_url: str
+    pub default_manifest_url: str
+    pub onboarding_dismissed: bool
+    pub auto_update: bool
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaPacksOnboardingWire {
+    pub should_prompt: bool
+    pub dismissed: bool
+    pub missing_portraits: bool
+    pub missing_showcase: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
 pub struct MediaPacksStatusResp {
     pub ok: bool
-    pub root: str
-    pub present: bool
-    pub packs: Vec<str>
+    pub busy: bool
+    pub storage_root: str
+    pub remote_ready: bool
+    pub remote_updated_at: Option<str>
+    pub remote_error: Option<str>
+    pub settings: MediaPacksSettingsWire
+    pub onboarding: MediaPacksOnboardingWire
+    pub packs: Vec<MediaPackItemWire>
+    pub task: Option<str>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaPacksSettingsSaveResp {
+    pub ok: bool
+    pub settings: MediaPacksSettingsWire
 }
 
 @derive(std.Json, Eq, Show)
@@ -539,10 +602,51 @@ priv fn parent_dir_any(p: str) -> Option<str> {
     try { .Some(std.path.parent(trimmed)?) } catch { NotFound { .. } => .None }
 }
 
+priv fn dc_dir_has_model_weights(dir: str) -> bool needs { std.sys.Fs } {
+    if !dc_dir_exists(dir) { return false }
+    let entries = dc_list_dir(dir)
+    for i in 0u64..entries.len() {
+        let low = huiyu_workspace_core.ascii_to_lower(entries[i].name)
+        if low.ends_with(".safetensors")
+            || low.ends_with(".gguf")
+            || low.ends_with(".onnx")
+            || low.ends_with(".bin")
+            || low.ends_with(".ckpt")
+            || low.ends_with(".pth")
+            || low == "model_index.json"
+            || low == "config.json"
+            || low == "transformer"
+            || low == "unet"
+        {
+            return true
+        }
+    }
+    false
+}
+
+priv fn dc_extract_bool_or(raw: str, key: str, fallback: bool) -> bool {
+    match extract_raw_json_field(raw, key) {
+        .Some(v) => {
+            let t = v.trim()
+            if t == "true" { true } else if t == "false" { false } else { fallback }
+        }
+        .None => fallback
+    }
+}
+
+priv fn dc_read_gateway_inference_raw(cfg: WorkspaceConfig) -> str needs { std.sys.Fs } {
+    if cfg.runtime_root.is_empty() { return "{}" }
+    let gw = mp_read_gateway_config_text(cfg.runtime_root)
+    extract_raw_json_field(gw, "inference") ?? "{}"
+}
+
 priv fn resolve_effective_roots(
     state: view std.sync.Shared<std.sync.Mutex<DailyCompatState>>,
-) -> (str, str) needs { WorkspaceEnv } {
+) -> (str, str) needs { WorkspaceEnv, std.sys.Fs } {
     let cfg = WorkspaceEnv.config()
+    let inf_raw = dc_read_gateway_inference_raw(cfg)
+    let cfg_models = extract_json_str_field(inf_raw, "modelsRoot") ?? ""
+    let cfg_loras = extract_json_str_field(inf_raw, "lorasRoot") ?? ""
     let (m_ov, l_ov) = std.sync.Shared.with_mutex(state) { mut s =>
         (s.models_root_override.clone(), s.loras_root_override.clone())
     }
@@ -550,11 +654,17 @@ priv fn resolve_effective_roots(
         m_ov
     } else if !cfg.models_dir.is_empty() {
         cfg.models_dir.clone()
+    } else if !cfg_models.is_empty() {
+        cfg_models
+    } else if !cfg.ai_workspace_dir.is_empty() {
+        std.path.join(std.path.join(cfg.ai_workspace_dir, "inference"), "models")
     } else {
         "E:\\code\\2\\lora\\AI\\inference\\models"
     }
     let loras_root = if !l_ov.is_empty() {
         l_ov
+    } else if !cfg_loras.is_empty() {
+        cfg_loras
     } else {
         match parent_dir_any(models_root) {
             .Some(p) => std.path.join(p, "loras")
@@ -566,25 +676,38 @@ priv fn resolve_effective_roots(
 
 priv fn build_inference_settings(
     state: view std.sync.Shared<std.sync.Mutex<DailyCompatState>>,
-) -> InferenceSettingsWire needs { WorkspaceEnv } {
+) -> InferenceSettingsWire needs { WorkspaceEnv, std.sys.Fs } {
+    let cfg = WorkspaceEnv.config()
+    let inf_raw = dc_read_gateway_inference_raw(cfg)
     let (models_root, loras_root) = resolve_effective_roots(state)
-    let (acc, mp, amp) = std.sync.Shared.with_mutex(state) { mut s =>
+    let (acc_st, mp_st, amp_st) = std.sync.Shared.with_mutex(state) { mut s =>
         (s.acceleration.clone(), s.memory_policy.clone(), s.adapter_memory_policy.clone())
     }
+    let cfg_engine = extract_json_str_field(inf_raw, "engine") ?? "native"
+    let cfg_video_engine = extract_json_str_field(inf_raw, "videoEngine") ?? "native"
+    let cfg_acc = extract_json_str_field(inf_raw, "acceleration") ?? ""
+    let cfg_mp = extract_json_str_field(inf_raw, "memoryPolicy") ?? ""
+    let cfg_amp = extract_json_str_field(inf_raw, "adapterMemoryPolicy") ?? ""
+    let cfg_py = extract_json_str_field(inf_raw, "python") ?? ""
+    let cfg_worker = extract_json_str_field(inf_raw, "worker") ?? "blood-native"
+    let cfg_remote_url = extract_json_str_field(inf_raw, "remoteUrl") ?? ""
+    let cfg_remote_key = extract_json_str_field(inf_raw, "remoteKey") ?? ""
+    let cfg_remote_serve = dc_extract_bool_or(inf_raw, "remoteServe", false)
+    let cfg_remote_port = extract_json_u64_field(inf_raw, "remotePort") ?? 0u64
     InferenceSettingsWire {
-        engine: "native",
-        video_engine: "native",
-        acceleration: acc,
-        memory_policy: mp,
-        adapter_memory_policy: amp,
-        python: "",
-        worker: "blood-native",
+        engine: if !cfg_engine.is_empty() { cfg_engine } else { "native" },
+        video_engine: if !cfg_video_engine.is_empty() { cfg_video_engine } else { "native" },
+        acceleration: if acc_st != "auto" { acc_st } else if !cfg_acc.is_empty() { cfg_acc } else { "auto" },
+        memory_policy: if mp_st != "auto" { mp_st } else if !cfg_mp.is_empty() { cfg_mp } else { "auto" },
+        adapter_memory_policy: if amp_st != "offload" { amp_st } else if !cfg_amp.is_empty() { cfg_amp } else { "offload" },
+        python: cfg_py,
+        worker: if !cfg_worker.is_empty() { cfg_worker } else { "blood-native" },
         models_root,
         loras_root,
-        remote_url: "",
-        remote_key: "",
-        remote_serve: false,
-        remote_port: 0u64,
+        remote_url: cfg_remote_url,
+        remote_key: cfg_remote_key,
+        remote_serve: cfg_remote_serve,
+        remote_port: cfg_remote_port,
     }
 }
 
@@ -625,7 +748,11 @@ priv fn build_moss_runtime(
 }
 
 priv fn make_moss_model(models_root: str, id: str, license_url: str) -> MossModelWire needs { std.sys.Fs } {
-    let present = dc_dir_exists(std.path.join(models_root, id))
+    let present = dc_dir_has_model_weights(std.path.join(models_root, id))
+    let up_dir = std.path.join(models_root, "upscale_models")
+    let has_remacri = dc_file_exists(std.path.join(up_dir, "4x_foolhardy_Remacri.safetensors"))
+        || dc_file_exists(std.path.join(up_dir, "4x_foolhardy_Remacri.pth"))
+        || dc_file_exists(std.path.join(up_dir, "2x-AnimeSharpV2_MoSR_Sharp.safetensors"))
     MossModelWire {
         id: id.clone(),
         family: "moss-image",
@@ -633,11 +760,11 @@ priv fn make_moss_model(models_root: str, id: str, license_url: str) -> MossMode
         unavailable_reason: if present { .None } else { .Some("model directory not found locally") },
         license_url: license_url.clone(),
         zero_python: true,
-        moss_acceleration: ["off"],
+        moss_acceleration: ["off", "spectrum"],
         moss_text_precision: ["bf16", "fp8", "int8"],
         moss_adaptive_spectrum: false,
         moss_er_sde: true,
-        moss_remacri: false,
+        moss_remacri: has_remacri,
         moss_spectrum_flex_window: false,
         moss_compile: false,
         moss_fp16_ready: present,
@@ -648,7 +775,7 @@ priv fn make_moss_model(models_root: str, id: str, license_url: str) -> MossMode
 }
 
 priv fn make_qwen_model(models_root: str, id: str, license_url: str) -> QwenModelWire needs { std.sys.Fs } {
-    let present = dc_dir_exists(std.path.join(models_root, id))
+    let present = dc_dir_has_model_weights(std.path.join(models_root, id))
     QwenModelWire {
         id: id.clone(),
         family: "qwen-image",
@@ -752,6 +879,7 @@ pub service DailyCompatService {
     fn speech_input_probe(req: SpeechProbeReqWire) -> SpeechProbeRespWire
     fn interrogate_setup_plan() -> InterrogateSetupPlanResp
     fn media_packs_status() -> MediaPacksStatusResp
+    fn media_packs_update_settings(raw_body: str) -> MediaPacksSettingsSaveResp
     fn media_capability(alias: str) -> MediaCapabilityRespWire
     fn import_workspace_video_image(alias: str) -> Result<ImageRawUploadWire, str>
     fn storage_diag_summary() -> StorageDiagSummaryResp
@@ -1061,16 +1189,185 @@ pub layer DailyCompatService.Live: DailyCompatService
     }
 
     fn media_packs_status() -> MediaPacksStatusResp {
-        let root = "E:\\code\\2\\lora\\AI\\media-packs"
-        let present = dc_dir_exists(root)
-        let packs: Vec<str> = []
-        if present {
-            let entries = dc_list_dir(root)
-            for i in 0u64..entries.len() {
-                packs.push(entries[i].name.clone())
+        let cfg = WorkspaceEnv.config()
+        let mp_root = resolve_media_packs_root(cfg.runtime_root)
+        let settings_path = std.path.join(mp_root, "settings.json")
+        let settings_raw = try {
+            std.sys.Fs.read_text(settings_path)?
+        } catch {
+            std.sys.IoError { .. } => "{}"
+            std.Malformed { .. } => "{}"
+        }
+        let settings = MediaPacksSettingsWire {
+            mirror_origin: extract_json_str_field(settings_raw, "mirrorOrigin") ?? "",
+            manifest_url: extract_json_str_field(settings_raw, "manifestUrl") ?? "",
+            default_manifest_url: DEFAULT_MEDIA_PACKS_MANIFEST_URL,
+            onboarding_dismissed: dc_extract_bool_or(settings_raw, "onboardingDismissed", false),
+            auto_update: dc_extract_bool_or(settings_raw, "autoUpdate", false),
+        }
+
+        // 1) Portraits pack status (mirrors `runtime-rs/crates/huiyu-resources/src/media_packs.rs`)
+        let portraits_dir = resolve_portraits_assets_root(cfg.runtime_root)
+        let p_rec_path = std.path.join(std.path.join(mp_root, "portraits"), "installed.json")
+        let p_rec_raw: Option<str> = if !portraits_dir.is_empty() && dc_file_exists(p_rec_path) {
+            try { .Some(std.sys.Fs.read_text(p_rec_path)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+        } else {
+            .None
+        }
+        let bundled_cnt: u64 = 0u64
+        if !cfg.assets_dir.is_empty() {
+            let char_entries = dc_list_dir(std.path.join(cfg.assets_dir, "characters"))
+            for i in 0u64..char_entries.len() {
+                let low = huiyu_workspace_core.ascii_to_lower(char_entries[i].name)
+                if low.starts_with("popular-") && (low.ends_with(".png") || low.ends_with(".webp") || low.ends_with(".avif") || low.ends_with(".jpg")) {
+                    bundled_cnt += 1u64
+                }
             }
         }
-        MediaPacksStatusResp { ok: true, root, present, packs }
+        let p_installed = false
+        let p_source = "none"
+        let p_ver: Option<str> = .None
+        let p_files: u64 = 0u64
+        let p_bytes: u64 = 0u64
+        if p_rec_raw is .Some(raw) {
+            p_installed = true
+            p_source = "downloaded"
+            p_ver = extract_json_str_field(raw, "version")
+            p_files = extract_json_u64_field(raw, "fileCount") ?? 0u64
+            p_bytes = extract_json_u64_field(raw, "bytes") ?? 0u64
+        } else if !portraits_dir.is_empty() {
+            let p_entries = dc_list_dir(std.path.join(portraits_dir, "characters"))
+            p_installed = !p_entries.is_empty()
+            p_source = if p_installed { "downloaded" } else { "none" }
+            p_ver = if p_installed { .Some("local") } else { .None }
+            p_files = p_entries.len()
+        } else if bundled_cnt > 0u64 {
+            p_installed = true
+            p_source = "bundled"
+            p_ver = .Some("bundled")
+            p_files = bundled_cnt
+        }
+
+        // 2) Showcase pack status
+        let sc_rec_path = std.path.join(std.path.join(mp_root, "showcase"), "installed.json")
+        let sc_rec_raw: Option<str> = if dc_file_exists(sc_rec_path) {
+            try { .Some(std.sys.Fs.read_text(sc_rec_path)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+        } else {
+            .None
+        }
+        let sc_local_ok = !cfg.showcase_dir.is_empty() && dc_file_exists(std.path.join(cfg.showcase_dir, "manifest.json"))
+        let sc_dl_dir = std.path.join(std.path.join(mp_root, "showcase"), "current")
+        let sc_dl_ok = dc_file_exists(std.path.join(sc_dl_dir, "manifest.json"))
+        let sc_installed = false
+        let sc_source = "none"
+        let sc_ver: Option<str> = .None
+        let sc_files: u64 = 0u64
+        let sc_bytes: u64 = 0u64
+        if sc_local_ok {
+            sc_installed = true
+            sc_source = "local"
+            sc_ver = .Some("local")
+            if sc_rec_raw is .Some(raw) {
+                sc_files = extract_json_u64_field(raw, "fileCount") ?? 0u64
+                sc_bytes = extract_json_u64_field(raw, "bytes") ?? 0u64
+            }
+        } else if sc_dl_ok && sc_rec_raw is .Some(raw) {
+            sc_installed = true
+            sc_source = "downloaded"
+            sc_ver = extract_json_str_field(raw, "version")
+            sc_files = extract_json_u64_field(raw, "fileCount") ?? 0u64
+            sc_bytes = extract_json_u64_field(raw, "bytes") ?? 0u64
+        }
+
+        let missing_portraits = !p_installed
+        let missing_showcase = !sc_installed
+        let should_prompt = !settings.onboarding_dismissed && (missing_portraits || missing_showcase)
+
+        let packs: Vec<MediaPackItemWire> = [
+            MediaPackItemWire {
+                id: "portraits",
+                label: "Character Portraits Pack",
+                description: "High-resolution character portrait pack",
+                installed: p_installed,
+                source: p_source.clone(),
+                can_uninstall: p_source == "downloaded",
+                installed_version: p_ver,
+                installed_files: p_files,
+                installed_bytes: p_bytes,
+                partial_bytes: 0u64,
+                remote: MediaPackRemoteWire {
+                    available: false,
+                    version: .None,
+                    label: "Character Portraits Pack",
+                    description: "High-resolution character portrait pack",
+                    bytes: 436500000u64,
+                    file_count: p_files,
+                    update_available: false,
+                },
+            },
+            MediaPackItemWire {
+                id: "showcase",
+                label: "Scene Showcase Pack",
+                description: "Scene showcase preview and style gallery pack",
+                installed: sc_installed,
+                source: sc_source.clone(),
+                can_uninstall: sc_source == "downloaded",
+                installed_version: sc_ver,
+                installed_files: sc_files,
+                installed_bytes: sc_bytes,
+                partial_bytes: 0u64,
+                remote: MediaPackRemoteWire {
+                    available: false,
+                    version: .None,
+                    label: "Scene Showcase Pack",
+                    description: "Scene showcase preview and style gallery pack",
+                    bytes: 1650000000u64,
+                    file_count: sc_files,
+                    update_available: false,
+                },
+            },
+        ]
+
+        MediaPacksStatusResp {
+            ok: true,
+            busy: false,
+            storage_root: mp_root,
+            remote_ready: false,
+            remote_updated_at: .None,
+            remote_error: .None,
+            settings: settings.clone(),
+            onboarding: MediaPacksOnboardingWire {
+                should_prompt,
+                dismissed: settings.onboarding_dismissed,
+                missing_portraits,
+                missing_showcase,
+            },
+            packs,
+            task: .None,
+        }
+    }
+
+    fn media_packs_update_settings(raw_body: str) -> MediaPacksSettingsSaveResp {
+        let cfg = WorkspaceEnv.config()
+        let mp_root = resolve_media_packs_root(cfg.runtime_root)
+        let _ = ws_try_mkdir(mp_root)
+        let settings_path = std.path.join(mp_root, "settings.json")
+        let existing = try {
+            std.sys.Fs.read_text(settings_path)?
+        } catch {
+            std.sys.IoError { .. } => "{}"
+            std.Malformed { .. } => "{}"
+        }
+        let merged = huiyu_workspace_core.merge_json_objects(existing, raw_body, false)
+        let _ = ws_try_write_text(settings_path, merged)
+        let settings = MediaPacksSettingsWire {
+            mirror_origin: extract_json_str_field(merged, "mirrorOrigin") ?? "",
+            manifest_url: extract_json_str_field(merged, "manifestUrl") ?? "",
+            default_manifest_url: DEFAULT_MEDIA_PACKS_MANIFEST_URL,
+            onboarding_dismissed: dc_extract_bool_or(merged, "onboardingDismissed", false),
+            auto_update: dc_extract_bool_or(merged, "autoUpdate", false),
+        }
+        MediaPacksSettingsSaveResp { ok: true, settings }
     }
 
     fn media_capability(alias: str) -> MediaCapabilityRespWire {
@@ -1174,6 +1471,7 @@ pub fn register_daily_compat_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Post, "/api/speech-input/probe", ROUTE_SPEECH_INPUT_PROBE)?
     b.add(.Get, "/api/interrogate/setup/plan", ROUTE_INTERROGATE_SETUP_PLAN)?
     b.add(.Get, "/api/media-packs/status", ROUTE_MEDIA_PACKS_STATUS)?
+    b.add(.Post, "/api/media-packs/settings", ROUTE_MEDIA_PACKS_SETTINGS)?
     b.add(.Post, "/api/workspace/media-capabilities", ROUTE_WS_MEDIA_CAPS)?
     b.add(.Post, "/api/workspace/video-images", ROUTE_WS_VIDEO_IMAGES)?
     b.add(.Get, "/api/workspace/storage-diagnostics/summary", ROUTE_WS_STORAGE_DIAG_SUMMARY)?
@@ -1184,7 +1482,7 @@ pub fn handle_daily_compat_route(
     meta: http.RequestMeta,
     mut req: http.Request,
 ) -> Option<http.Outcome> needs { DailyCompatService, VoiceService, WorkspaceEnv, std.sys.Fs } {
-    if meta.route_id < 11401u32 || meta.route_id > 11433u32 {
+    if meta.route_id < 11401u32 || meta.route_id > 11434u32 {
         return .None
     }
     if meta.route_id == ROUTE_INF_STATUS || meta.route_id == ROUTE_INF_SETUP_PLAN {
@@ -1348,6 +1646,14 @@ pub fn handle_daily_compat_route(
     }
     if meta.route_id == ROUTE_MEDIA_PACKS_STATUS {
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.media_packs_status())))
+    }
+    if meta.route_id == ROUTE_MEDIA_PACKS_SETTINGS {
+        let body_str = try {
+            std.text.from_utf8_slice(req.body_bytes())?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+        }
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.media_packs_update_settings(body_str))))
     }
     if meta.route_id == ROUTE_WS_MEDIA_CAPS {
         let body = try {

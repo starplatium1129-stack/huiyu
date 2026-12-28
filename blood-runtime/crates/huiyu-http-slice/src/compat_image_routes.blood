@@ -108,9 +108,197 @@ priv fn release_studio_task_shared(move shared: std.sync.Shared<std.sync.Mutex<S
     std.sync.Shared.release_mutex(move shared)
 }
 
-priv fn st_models_root() -> str needs { WorkspaceEnv } {
+priv fn st_models_root() -> str needs { WorkspaceEnv, std.sys.Fs } {
     let cfg = WorkspaceEnv.config()
-    if !cfg.models_dir.is_empty() { cfg.models_dir } else { DEFAULT_MODELS_DIR }
+    if !cfg.models_dir.is_empty() { return cfg.models_dir }
+    if !cfg.runtime_root.is_empty() {
+        let gw = mp_read_gateway_config_text(cfg.runtime_root)
+        if extract_raw_json_field(gw, "inference") is .Some(inf) {
+            let m = extract_json_str_field(inf, "modelsRoot") ?? ""
+            if !m.is_empty() { return m }
+        }
+    }
+    if !cfg.ai_workspace_dir.is_empty() {
+        return std.path.join(std.path.join(cfg.ai_workspace_dir, "inference"), "models")
+    }
+    DEFAULT_MODELS_DIR
+}
+
+priv fn st_loras_root(models_root: str) -> str needs { WorkspaceEnv, std.sys.Fs } {
+    let cfg = WorkspaceEnv.config()
+    if !cfg.runtime_root.is_empty() {
+        let gw = mp_read_gateway_config_text(cfg.runtime_root)
+        if extract_raw_json_field(gw, "inference") is .Some(inf) {
+            let l = extract_json_str_field(inf, "lorasRoot") ?? ""
+            if !l.is_empty() { return l }
+        }
+    }
+    match parent_dir_any(models_root) {
+        .Some(p) => std.path.join(p, "loras")
+        .None => DEFAULT_LORAS_DIR
+    }
+}
+
+priv fn st_sd_cpp_ready(models_root: str) -> bool needs { std.sys.Fs } {
+    let runner_dir = std.path.join(std.path.join(models_root, "_runners"), "sd-cpp")
+    dc_file_exists(std.path.join(runner_dir, "stable-diffusion.dll"))
+        || dc_file_exists(std.path.join(runner_dir, "sd-cli.exe"))
+        || dc_file_exists(std.path.join(DEFAULT_SD_RUNNER_DIR, "stable-diffusion.dll"))
+}
+
+priv fn st_scan_hires_upscalers(models_root: str) -> Vec<str> needs { std.sys.Fs } {
+    let up_dir = std.path.join(models_root, "upscale_models")
+    let out: Vec<str> = ["Auto"]
+    if dc_file_exists(std.path.join(up_dir, "2x-AnimeSharpV2_MoSR_Sharp.safetensors"))
+        || dc_file_exists(std.path.join(up_dir, "2x-AnimeSharpV2_MoSR_Sharp.pth"))
+    {
+        out.push("2x-AnimeSharpV2_MoSR_Sharp")
+    }
+    if dc_file_exists(std.path.join(up_dir, "4xNomos2_hq_mosr.safetensors"))
+        || dc_file_exists(std.path.join(up_dir, "4xNomos2_hq_mosr.pth"))
+    {
+        out.push("4xNomos2_hq_mosr")
+    }
+    if dc_file_exists(std.path.join(up_dir, "4x_foolhardy_Remacri.safetensors"))
+        || dc_file_exists(std.path.join(up_dir, "4x_foolhardy_Remacri.pth"))
+    {
+        out.push("Remacri")
+    }
+    if dc_file_exists(std.path.join(up_dir, "4x-UltraSharp.safetensors"))
+        || dc_file_exists(std.path.join(up_dir, "4x-UltraSharp.pth"))
+    {
+        out.push("4x-UltraSharp")
+    }
+    out.push("Latent")
+    out.push("Latent (nearest-exact)")
+    out
+}
+
+priv fn st_lora_file_exists(loras_root: str, fname: str) -> bool needs { std.sys.Fs } {
+    if dc_file_exists(std.path.join(loras_root, fname)) { return true }
+    if dc_file_exists(std.path.join(std.path.join(loras_root, "krea2"), fname)) { return true }
+    false
+}
+
+priv fn st_anima_model_meta(id: str) -> (str, str, str, bool, bool, u64, str, str, str, str, str) {
+    // Returns (label, family, arch, lora_ok, zero_python, steps, cfg_s, sampler, scheduler, sizes_json, profile_id)
+    if id == "anima-miaomiao-v1.6-sdcpp" {
+        return ("MiaoMiao Harem Anima 1.6 · sd.cpp", "anima", "anima-2b", true, true, 30u64, "4.5", "euler", "normal", "[\"832x1216\",\"960x1536\",\"1152x1536\",\"1536x1152\",\"1024x1024\",\"1216x832\"]", "anima_miaomiao_v16")
+    }
+    if id == "anima-miaomiao-v1.2-sdcpp" {
+        return ("MiaoMiao Harem Anima 1.2 · sd.cpp", "anima", "anima-2b", true, true, 30u64, "4.5", "euler", "normal", "[\"832x1216\",\"960x1536\",\"1152x1536\",\"1536x1152\",\"1024x1024\",\"1216x832\"]", "anima_miaomiao_v12")
+    }
+    if id == "anima-miaomiao-8step-v1.0-sdcpp" {
+        return ("MiaoMiao Anima 8-Step 1.0 · sd.cpp", "anima", "anima-2b", true, true, 12u64, "1.0", "euler", "normal", "[\"928x1536\",\"832x1216\",\"960x1536\",\"1152x1536\",\"1536x1152\",\"1024x1024\",\"1216x832\"]", "anima_miaomiao_8step_v10")
+    }
+    if id == "anima-base-v1.0-sdcpp" {
+        return ("Anima Base v1.0 · sd.cpp", "anima", "anima-2b", true, true, 30u64, "4.5", "res_multistep", "simple", "[\"832x1216\",\"960x1536\",\"1024x1024\",\"1216x832\"]", "anima_base_v10")
+    }
+    if id == "anima-aesthetic-v1.1-sdcpp" {
+        return ("Anima Aesthetic v1.1 · sd.cpp", "anima", "anima-2b", true, true, 30u64, "4.5", "res_multistep", "simple", "[\"832x1216\",\"1024x1024\",\"1216x832\"]", "anima_aesthetic_v11")
+    }
+    if id == "anima-yume-v1.0-sdcpp" {
+        return ("Anima Yume v1.0 · sd.cpp", "anima", "anima-2b", true, true, 30u64, "5.5", "euler", "normal", "[\"832x1216\",\"960x1536\",\"1024x1024\",\"1216x832\"]", "anima_yume_v10")
+    }
+    if id == "anima-miaomiao-2.9b-beta1.1-sdcpp" {
+        return ("MiaoMiao Anima 2.9B Beta 1.1 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.5", "euler", "sgm_uniform", "[\"832x1216\",\"960x1536\",\"1152x1536\",\"1536x1152\",\"1024x1024\",\"1216x832\"]", "anima_miaomiao_29b_beta11")
+    }
+    if id == "anima-miaomiao-realskin-2.9b-v1.0-sdcpp" {
+        return ("MiaoMiao RealSkin Anima 2.9B 1.0 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "sgm_uniform", "[\"928x1536\",\"1536x928\",\"1024x1024\",\"832x1216\",\"1216x832\"]", "anima_miaomiao_realskin_29b_v10")
+    }
+    if id == "anima-miaomiao-3d-2.9b-v1.0-sdcpp" {
+        return ("MiaoMiao 3D Harem Anima 2.9B 1.0 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "sgm_uniform", "[\"928x1536\",\"1536x928\",\"1024x1024\",\"832x1216\",\"1216x832\"]", "anima_miaomiao_3d_29b_v10")
+    }
+    if id == "anima-miaomiao-pvc-2.9b-v1.0-sdcpp" {
+        return ("MiaoMiao PVC Anima 2.9B 1.0 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "sgm_uniform", "[\"928x1536\",\"1536x928\",\"1024x1024\",\"832x1216\",\"1216x832\"]", "anima_miaomiao_pvc_29b_v10")
+    }
+    if id == "anima-miaomiao-mature-2.9b-v1.0-sdcpp" {
+        return ("MiaoMiao Mature Anima 2.9B 1.0 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "sgm_uniform", "[\"928x1536\",\"1536x928\",\"1024x1024\",\"832x1216\",\"1216x832\"]", "anima_miaomiao_mature_29b_v10")
+    }
+    if id == "anima-miaomiao-nyanya-2.9b-v1.0-sdcpp" {
+        return ("NyaNya Harem Anima 2.9B 1.0 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "sgm_uniform", "[\"928x1536\",\"1536x928\",\"1024x1024\",\"832x1216\",\"1216x832\"]", "anima_miaomiao_nyanya_29b_v10")
+    }
+    if id == "anima-miaomiao-coloring-v1.0-sdcpp" || id == "anima-miaomiao-reality-v1.1-sdcpp" || id == "anima-miaomiao-blocks-v1.0-sdcpp" || id == "anima-miaomiao-25d-v1.0-sdcpp" {
+        return (id.clone(), "anima", "anima-2b", true, true, 30u64, "4.0", "euler", "normal", "[\"928x1536\",\"832x1216\",\"960x1536\",\"1152x1536\",\"1536x1152\",\"1024x1024\",\"1216x832\"]", id.clone())
+    }
+    if id == "krea2-turbo-int8-convrot" {
+        return ("Krea 2 Turbo · INT8 ConvRot", "krea2", "krea2", false, true, 8u64, "1.0", "er_sde", "simple", "[\"1024x1024\",\"1024x1536\",\"1536x1024\",\"1536x864\"]", "krea2_turbo_int8")
+    }
+    if id.starts_with("krea2-") {
+        let is_raw = id.contains("raw")
+        let steps: u64 = if is_raw { 52u64 } else { 8u64 }
+        let cfg_s = if is_raw { "3.5" } else { "1.0" }
+        return (id.clone(), "krea2", "krea2", false, false, steps, cfg_s, "er_sde", "simple", "[\"1024x1024\",\"1024x1536\",\"1536x1024\",\"1536x864\"]", id.clone())
+    }
+    let is_29b = id.contains("2.9b") || id.contains("29b")
+    let is_8step = id.contains("8step")
+    let arch = if is_29b { "anima-2.9b" } else { "anima-2b" }
+    let zp = id.ends_with("-sdcpp")
+    let steps: u64 = if is_8step { 12u64 } else { 30u64 }
+    let cfg_s = if is_8step { "1.0" } else { "4.5" }
+    let sched = if is_29b { "sgm_uniform" } else { "normal" }
+    (id.clone(), "anima", arch, !is_29b, zp, steps, cfg_s, "euler", sched, "[\"832x1216\",\"960x1536\",\"1024x1024\",\"1216x832\"]", id.clone())
+}
+
+pub fn build_sd_status_json(models_root: str, loras_root: str) -> str needs { std.sys.Fs } {
+    let entries = dc_list_dir(models_root)
+    let models: Vec<str> = []
+    let preferred = ""
+    for i in 0u64..entries.len() {
+        let name = entries[i].name.clone()
+        if name.starts_with("_") || name.starts_with(".") { continue }
+        let is_img = name.starts_with("anima-") || name.starts_with("krea2-") || name.starts_with("moss-") || name.starts_with("qwen-image") || name.starts_with("flux-")
+        if !is_img { continue }
+        if !dc_dir_has_model_weights(std.path.join(models_root, name)) { continue }
+        if name == "anima-miaomiao-v1.6-sdcpp" {
+            preferred = name.clone()
+        } else if preferred.is_empty() && name.ends_with("-sdcpp") {
+            preferred = name.clone()
+        }
+        models.push(name)
+    }
+    if preferred.is_empty() && !models.is_empty() {
+        preferred = models[0].clone()
+    }
+    let _ = loras_root
+    let upscalers = st_scan_hires_upscalers(models_root)
+    let online = !models.is_empty() && st_sd_cpp_ready(models_root)
+    "{\"online\":${online},\"checkpoint\":${std.json.encode(preferred)},\"models\":${std.json.encode(models)},\"samplers\":[\"euler\",\"euler_a\",\"res_multistep\",\"dpmpp_2m\",\"dpmpp_2s_a\",\"er_sde\",\"heun\",\"ddim\"],\"schedulers\":[\"normal\",\"simple\",\"sgm_uniform\",\"karras\",\"exponential\",\"beta\"],\"upscalers\":${std.json.encode(upscalers)}}"
+}
+
+pub fn build_generation_status_json(models_root: str, loras_root: str) -> str needs { std.sys.Fs } {
+    let entries = dc_list_dir(models_root)
+    let models: Vec<str> = []
+    let preferred = ""
+    for i in 0u64..entries.len() {
+        let name = entries[i].name.clone()
+        if name.starts_with("_") || name.starts_with(".") { continue }
+        let is_img = name.starts_with("anima-") || name.starts_with("krea2-") || name.starts_with("moss-") || name.starts_with("qwen-image") || name.starts_with("flux-")
+        if !is_img { continue }
+        if !dc_dir_has_model_weights(std.path.join(models_root, name)) { continue }
+        if name == "anima-miaomiao-v1.6-sdcpp" {
+            preferred = name.clone()
+        } else if preferred.is_empty() && name.ends_with("-sdcpp") {
+            preferred = name.clone()
+        }
+        models.push(name)
+    }
+    if preferred.is_empty() && !models.is_empty() {
+        preferred = models[0].clone()
+    }
+    let upscalers = st_scan_hires_upscalers(models_root)
+    let super_res = match resolve_upscaler_model(models_root, "2x-AnimeSharpV2_MoSR_Sharp") {
+        .Some((fname, _)) => std.json.encode(fname)
+        .None => "null"
+    }
+    let nene_ok = st_lora_file_exists(loras_root, "ayachi_nene_v21_anima.safetensors")
+    let nat_ok = st_lora_file_exists(loras_root, "shiki_natsume_v21_anima.safetensors")
+    let si_ok = st_lora_file_exists(loras_root, "si_arknights_anima_base_r32_v1.safetensors")
+    let arc_ok = st_lora_file_exists(loras_root, "arcane_anima_v2.safetensors")
+    let loras_json = "[{\"id\":\"L_NENE_V21_ANIMA\",\"character\":\"nene\",\"available\":${nene_ok}},{\"id\":\"L_NAT_V21_ANIMA\",\"character\":\"natsume\",\"available\":${nat_ok}},{\"id\":\"L_SI_ANIMA_BASE_V1\",\"character\":\"si_arknights\",\"available\":${si_ok}},{\"id\":\"L_ARCANE_ANIMA_V2\",\"character\":\"arcane_arknights\",\"available\":${arc_ok}}]"
+    let online = !models.is_empty() && st_sd_cpp_ready(models_root)
+    // Note: `src/api/generationApi.ts::isGenerationStatus` validates `provider` is strictly `null | 'comfy' | 'webui'`.
+    "{\"ok\":true,\"online\":${online},\"provider\":null,\"webuiOnline\":false,\"comfyFallbackOnline\":false,\"checkpoint\":${std.json.encode(preferred)},\"samplers\":[\"euler\",\"euler_a\",\"res_multistep\",\"dpmpp_2m\",\"er_sde\"],\"schedulers\":[\"normal\",\"simple\",\"sgm_uniform\",\"karras\"],\"models\":${std.json.encode(models)},\"loras\":${loras_json},\"pending\":0,\"maxPending\":4,\"webuiPending\":0,\"comfyPending\":0,\"capabilities\":{\"basic\":${online},\"hires\":${online},\"faceDetailer\":false,\"hiresUpscalers\":${std.json.encode(upscalers)},\"superResModel\":${super_res}}}"
 }
 
 priv fn st_path_exists(p: str) -> bool needs { std.sys.Fs } {
@@ -160,44 +348,119 @@ pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, 
     .None
 }
 
-priv fn build_anima_status_json(models_root: str) -> str needs { std.sys.Fs } {
-    let entries_opt: Option<Vec<std.sys.DirEntry>> = try {
-        .Some(std.sys.Fs.list(models_root)?)
-    } catch {
-        std.sys.IoError { .. } => .None
-    }
-    let model_objs = std.bytes.Bytes.with_capacity(512u64)
-    model_objs.push_byte('[')
-    let count: u64 = 0u64
-    if entries_opt is .Some(entries) {
-        for i in 0u64..entries.len() {
-            let name = entries[i].name
-            if name.ends_with("-sdcpp") {
-                if count > 0u64 { model_objs.push_byte(',') }
-                let is_8step = name.contains("8step")
-                let steps: u64 = if is_8step { 8u64 } else { 20u64 }
-                let cfg_str = if is_8step { "1.0" } else { "4.0" }
-                model_objs.push_str("{\"id\":")
-                model_objs.push_str(std.json.encode(name))
-                model_objs.push_str(",\"label\":")
-                model_objs.push_str(std.json.encode(name))
-                model_objs.push_str(",\"available\":true,\"provider\":\"native\",\"defaults\":{\"width\":832,\"height\":1216,\"steps\":")
-                model_objs.push_u64(steps)
-                model_objs.push_str(",\"cfg\":")
-                model_objs.push_str(cfg_str)
-                model_objs.push_str(",\"sampler\":\"euler\",\"scheduler\":\"normal\"},\"capabilities\":{\"noLora\":true,\"inpaint\":true,\"img2img\":true,\"hires\":true}}")
-                count += 1u64
-            }
-        }
-    }
-    model_objs.push_byte(']')
-    let models_json = model_objs.to_str() catch { std.Malformed { .. } => "[]" }
+priv fn build_anima_status_json(models_root: str, loras_root: str) -> str needs { std.sys.Fs } {
+    let entries = dc_list_dir(models_root)
+    let sd_ready = st_sd_cpp_ready(models_root)
+    let hires_upscalers = st_scan_hires_upscalers(models_root)
+    let hires_up_json = std.json.encode(hires_upscalers)
+    let clipseg_ok = dc_dir_exists(std.path.join(models_root, "clipseg-rd64-refined"))
+        || dc_dir_exists(std.path.join(models_root, "clipseg-rd64-refined-onnx"))
     let super_res = match resolve_upscaler_model(models_root, "2x-AnimeSharpV2_MoSR_Sharp") {
         .Some((fname, _)) => std.json.encode(fname)
         .None => "null"
     }
-    let online = count > 0u64
-    "{\"ok\":true,\"online\":${online},\"provider\":\"native\",\"managedStartAvailable\":false,\"capabilities\":{\"automaticMask\":false},\"hires\":{\"superResModel\":${super_res},\"upscalers\":[\"2x-AnimeSharpV2_MoSR_Sharp\",\"4xNomos2_hq_mosr\",\"4x-UltraSharp\",\"Remacri\"]},\"models\":${models_json},\"loras\":[],\"styleLoras\":[]}"
+
+    let model_objs = std.bytes.Bytes.with_capacity(4096u64)
+    model_objs.push_byte('[')
+    let avail_count: u64 = 0u64
+    let emitted: u64 = 0u64
+    let compat_2b_models: Vec<str> = [
+        "anima-base-v1.0",
+        "anima-aesthetic-v1.1",
+        "anima-yume-v1.0",
+        "anima-miaomiao-v1.2",
+        "anima-miaomiao-v1.6",
+    ]
+    for i in 0u64..entries.len() {
+        let name = entries[i].name.clone()
+        if !name.starts_with("anima-") && !name.starts_with("krea2-") { continue }
+        let full_dir = std.path.join(models_root, name)
+        if !dc_dir_exists(full_dir) { continue }
+        let has_weights = dc_dir_has_model_weights(full_dir)
+        let (label, fam, arch, lora_ok, zero_py, steps, cfg_s, sampler, sched, sizes_json, profile_id) = st_anima_model_meta(name)
+        // Legacy non-sdcpp Anima Python directories are retired; native `-sdcpp` & `krea2-*` with weights are available
+        let is_legacy_py_anima = fam == "anima" && !zero_py
+        let avail = has_weights && !is_legacy_py_anima && (sd_ready || fam == "krea2")
+        if avail {
+            avail_count += 1u64
+            if fam == "anima" && lora_ok && !compat_2b_models.contains(name) {
+                compat_2b_models.push(name.clone())
+            }
+        }
+        let reason_json = if avail {
+            "null"
+        } else if is_legacy_py_anima {
+            "\"Legacy Python Anima retired; use -sdcpp native model\""
+        } else if !has_weights {
+            "\"Model weights not found in directory\""
+        } else {
+            "\"sd.cpp native runner not ready\""
+        }
+        let is_krea = fam == "krea2"
+        let tea_ok = fam == "anima" && zero_py && sd_ready
+        let hires_ok = fam == "anima" && zero_py && sd_ready
+        let char_id_ok = fam == "anima" && lora_ok
+        let lora_str_part = if name.starts_with("anima-miaomiao-v1.6") { ",\"loraStrength\":0.8" } else { "" }
+        let def_w: u64 = if is_krea { 1024u64 } else { 832u64 }
+        let def_h: u64 = if is_krea { 1024u64 } else { 1216u64 }
+        let readiness = if avail { "files-ready" } else { "unavailable" }
+        if emitted > 0u64 { model_objs.push_byte(',') }
+        model_objs.push_str("{\"id\":${std.json.encode(name)},\"label\":${std.json.encode(label)},\"family\":${std.json.encode(fam)},\"architecture\":${std.json.encode(arch)},\"profileId\":${std.json.encode(profile_id)},\"available\":${avail},\"zeroPython\":${zero_py},\"readiness\":${std.json.encode(readiness)},\"unavailableReason\":${reason_json},\"provider\":\"native\",\"sizes\":${sizes_json},\"defaults\":{\"width\":${def_w},\"height\":${def_h},\"steps\":${steps},\"cfg\":${cfg_s},\"sampler\":${std.json.encode(sampler)},\"scheduler\":${std.json.encode(sched)},\"teaCache\":false,\"teaCacheThresh\":0.10${lora_str_part}},\"capabilities\":{\"txt2img\":true,\"img2img\":true,\"negative\":${!is_krea},\"lora\":${lora_ok},\"noLora\":true,\"characterIdentity\":${char_id_ok},\"mask\":${hires_ok},\"manualMask\":${hires_ok},\"automaticMask\":${hires_ok && clipseg_ok},\"teaCache\":${tea_ok},\"hires\":${hires_ok},\"hiresOnly\":${hires_ok},\"hiresUpscalers\":${if hires_ok { hires_up_json } else { "[]" }},\"rcas\":${hires_ok},\"weightSyntax\":${hires_ok},\"fixedSampling\":${is_krea},\"experimental\":true,\"customSize\":{\"min\":512,\"max\":2048,\"step\":16,\"maxPixels\":2621440}}}")
+        emitted += 1u64
+    }
+    model_objs.push_byte(']')
+    let models_json = model_objs.to_str() catch { std.Malformed { .. } => "[]" }
+
+    // Real LoRA scanning matching `runtime-rs/src/images/catalog.json` + local custom LoRAs
+    let compat_json = std.json.encode(compat_2b_models)
+    let lora_objs = std.bytes.Bytes.with_capacity(2048u64)
+    lora_objs.push_byte('[')
+    let nene_ok = st_lora_file_exists(loras_root, "ayachi_nene_v21_anima.safetensors")
+    let nat_ok = st_lora_file_exists(loras_root, "shiki_natsume_v21_anima.safetensors")
+    let si_ok = st_lora_file_exists(loras_root, "si_arknights_anima_base_r32_v1.safetensors")
+    let arc_ok = st_lora_file_exists(loras_root, "arcane_anima_v2.safetensors")
+    lora_objs.push_str("{\"id\":\"L_NENE_V21_ANIMA\",\"name\":\"ayachi_nene_v21_anima\",\"character\":\"nene\",\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"production\",\"available\":${nene_ok},\"formatValidation\":\"on-load\"}")
+    lora_objs.push_str(",{\"id\":\"L_NAT_V21_ANIMA\",\"name\":\"shiki_natsume_v21_anima\",\"character\":\"natsume\",\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"production\",\"available\":${nat_ok},\"formatValidation\":\"on-load\"}")
+    lora_objs.push_str(",{\"id\":\"L_SI_ANIMA_BASE_V1\",\"name\":\"si_arknights_anima_base_r32_v1\",\"character\":\"si_arknights\",\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"production\",\"available\":${si_ok},\"formatValidation\":\"on-load\"}")
+    lora_objs.push_str(",{\"id\":\"L_ARCANE_ANIMA_V2\",\"name\":\"arcane_anima_v2\",\"character\":\"arcane_arknights\",\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"production\",\"available\":${arc_ok},\"formatValidation\":\"on-load\"}")
+    if st_lora_file_exists(loras_root, "endfield_all_v3-000012.safetensors") {
+        lora_objs.push_str(",{\"id\":\"L_ENDFIELD_ALL_V3\",\"name\":\"endfield_all_v3-000012\",\"character\":\"endfield\",\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"production\",\"available\":true,\"formatValidation\":\"on-load\"}")
+    }
+    lora_objs.push_byte(']')
+    let loras_json = lora_objs.to_str() catch { std.Malformed { .. } => "[]" }
+
+    // Real Krea 2 style LoRAs scan matching `runtime-rs/src/images/catalog.json::KREA_STYLE_LORAS`
+    let style_ids: [str; 11] = [
+        "bartstyle", "darkbrush", "dotmatrix", "flatcelanime", "kidsdrawing",
+        "neondrip", "rainywindow", "retroanime", "softwatercolor", "sunsetblur", "vintagetarot",
+    ]
+    let style_files: [str; 11] = [
+        "BArtstyle-KREA2-V2-1024.safetensors", "krea2_darkbrush.safetensors", "krea2_dotmatrix.safetensors",
+        "flat-cel-anime-comfy.safetensors", "krea2_kidsdrawing.safetensors", "krea2_neondrip.safetensors",
+        "krea2_rainywindow.safetensors", "krea2_retroanime.safetensors", "krea2_softwatercolor.safetensors",
+        "krea2_sunsetblur.safetensors", "krea2_vintagetarot.safetensors",
+    ]
+    let style_triggers: [str; 11] = [
+        "azure youth anime style", "monochrome ink wash style", "monochrome stippling style",
+        "flat cel anime style", "naive expressive sketch style", "textured abstract style",
+        "rainy window style", "purple retro anime style", "art deco watercolor style",
+        "ethereal motion blur style", "vintage tarot style",
+    ]
+    let style_objs = std.bytes.Bytes.with_capacity(2048u64)
+    style_objs.push_byte('[')
+    for s_i in 0u64..11u64 {
+        if s_i > 0u64 { style_objs.push_byte(',') }
+        let ok_s = st_lora_file_exists(loras_root, style_files[s_i])
+        let rec_str = if s_i == 0u64 { "0.8" } else { "1.0" }
+        style_objs.push_str("{\"id\":${std.json.encode(style_ids[s_i])},\"label\":${std.json.encode(style_ids[s_i])},\"trigger\":${std.json.encode(style_triggers[s_i])},\"recommendedStrength\":${rec_str},\"available\":${ok_s}}")
+    }
+    style_objs.push_byte(']')
+    let styles_json = style_objs.to_str() catch { std.Malformed { .. } => "[]" }
+
+    let supported_up_presets = "[\"2x-AnimeSharpV2_MoSR_Sharp\",\"4xNomos2_hq_mosr\",\"Remacri\",\"4x-UltraSharp\"]"
+    let chars_json = "[{\"id\":\"nene\",\"label\":\"Nene\",\"loraId\":\"L_NENE_V21_ANIMA\"},{\"id\":\"natsume\",\"label\":\"Natsume\",\"loraId\":\"L_NAT_V21_ANIMA\"},{\"id\":\"si_arknights\",\"label\":\"Si\",\"loraId\":\"L_SI_ANIMA_BASE_V1\"},{\"id\":\"arcane_arknights\",\"label\":\"Arcane\",\"loraId\":\"L_ARCANE_ANIMA_V2\"}]"
+    let online = avail_count > 0u64
+    "{\"ok\":true,\"ready\":${online},\"online\":${online},\"provider\":\"native\",\"engine\":\"native\",\"readiness\":\"files-only\",\"managedStartAvailable\":false,\"capabilities\":{\"txt2img\":true,\"img2img\":true,\"mask\":${sd_ready},\"manualMask\":${sd_ready},\"automaticMask\":${sd_ready && clipseg_ok},\"experimental\":true,\"lora\":true,\"teaCache\":${sd_ready},\"rcas\":${sd_ready},\"hires\":${sd_ready},\"hiresOnly\":${sd_ready},\"hiresTeaCache\":${sd_ready},\"upscalers\":${super_res != "null"},\"hiresUpscalers\":${hires_up_json},\"weightSyntax\":${sd_ready}},\"hires\":{\"superResModel\":${super_res},\"upscalers\":${supported_up_presets}},\"models\":${models_json},\"loras\":${loras_json},\"styleLoras\":${styles_json},\"characters\":${chars_json},\"pending\":0,\"maxPending\":4}"
 }
 
 priv fn build_manga_status_json() -> str needs { std.sys.Fs } {
@@ -812,7 +1075,8 @@ priv fn studio_task_dispatch(
     let now_ms = std.time.wall_ns() / 1_000_000i64
 
     if route_id == ROUTE_ANIMA_STATUS || route_id == ROUTE_CREATIVE_STATUS {
-        return ws_json_response(200u16, build_anima_status_json(models_root))
+        let loras_root = st_loras_root(models_root)
+        return ws_json_response(200u16, build_anima_status_json(models_root, loras_root))
     }
     if route_id == ROUTE_MANGA_STATUS {
         return ws_json_response(200u16, build_manga_status_json())

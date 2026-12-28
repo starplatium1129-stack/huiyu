@@ -28,6 +28,51 @@ pub extern service GpuNative {
     fn job_poll(handle: u64, @ptr mut out8: [u64]) -> i32 = "huiyu_gpu_job_poll"
     fn job_wait(handle: u64, timeout_ms: u32) -> i32 = "huiyu_gpu_job_wait"
     fn job_close(handle: u64) -> i32 = "huiyu_gpu_job_close"
+    fn screen_list_sources(@ptr mut out_json: [u8], cap: i32) -> i32 = "huiyu_screen_list_sources"
+    fn screen_capture_rgb(
+        @ptr source_id: [u8],
+        source_len: i32,
+        max_dim: i32,
+        @ptr mut out_rgb: [u8],
+        rgb_cap: i32,
+        @ptr mut out_dims_3: [i32],
+        @ptr mut out_luma_1296: [u8],
+        @ptr mut out_title: [u8],
+        title_cap: i32,
+    ) -> i32 = "huiyu_screen_capture_rgb"
+    fn h3_start(
+        @ptr cmd_utf8: [u8],
+        cmd_len: i32,
+        @ptr work_dir_utf8: [u8],
+        wd_len: i32,
+        @ptr cuda_dir_utf8: [u8],
+        cuda_len: i32,
+        @ptr req_jsonl: [u8],
+        req_len: i32,
+        @ptr mut out_handle: [u64],
+    ) -> i32 = "huiyu_h3_start"
+    fn h3_poll(handle: u64, @ptr mut out_u64_5: [u64], @ptr mut out_msg: [u8], msg_cap: i32) -> i32 = "huiyu_h3_poll"
+    fn h3_cancel(handle: u64) -> i32 = "huiyu_h3_cancel"
+    fn h3_close(handle: u64) -> i32 = "huiyu_h3_close"
+}
+
+@derive(Eq, Show)
+pub struct ScreenCaptureResult {
+    pub width: u32
+    pub height: u32
+    pub title: str
+    pub rgb: Vec<u8>
+    pub luma: Vec<u8>
+}
+
+@derive(Eq, Show)
+pub struct H3JobPollSnapshot {
+    pub state: u64
+    pub step: u64
+    pub total_steps: u64
+    pub elapsed_ms: u64
+    pub exit_code: u64
+    pub message: str
 }
 
 @derive(Eq, Show)
@@ -135,6 +180,12 @@ pub service GpuRuntime {
     fn poll_job(job: NativeJob) -> JobProgressSnapshot fails { GpuError }
     fn wait_job(job: NativeJob, timeout_ms: u32) -> bool
     fn close_job(move job: NativeJob)
+    fn screen_list_sources_json() -> str
+    fn screen_capture(source_id: str, max_dim: i32) -> ScreenCaptureResult fails { GpuError }
+    fn h3_start(cmd_line: str, work_dir: str, cuda_dir: str, req_jsonl: str) -> u64 fails { GpuError }
+    fn h3_poll(handle: u64) -> H3JobPollSnapshot fails { GpuError }
+    fn h3_cancel(handle: u64) -> bool
+    fn h3_close(handle: u64)
 }
 
 pub fn consumer_tag(consumer: huiyu_control.VramConsumer) -> u32 {
@@ -339,6 +390,94 @@ pub layer GpuRuntime.Native: GpuRuntime needs { GpuNative } {
     fn close_job(move job: NativeJob) {
         let NativeJob { raw } = job
         let _ = GpuNative.job_close(raw)
+    }
+
+    fn screen_list_sources_json() -> str {
+        let buf = Vec.filled<u8>(32768u64, 0u8)
+        let n = GpuNative.screen_list_sources(mut buf, 32768i32)
+        if n <= 0i32 {
+            return "[]"
+        }
+        decode_utf8_lossy(buf.view_of(), n)
+    }
+
+    fn screen_capture(source_id: str, max_dim: i32) -> ScreenCaptureResult fails { GpuError } {
+        let clamped = if max_dim < 320i32 { 320i32 } else if max_dim > 1920i32 { 1920i32 } else { max_dim }
+        let rgb_cap: u64 = clamped.to_u64() * clamped.to_u64() * 3u64
+        let rgb = Vec.filled<u8>(rgb_cap, 0u8)
+        let luma = Vec.filled<u8>(1296u64, 0u8)
+        let dims: [i32; 3] = [0i32; 3]
+        let title_buf: [u8; 256] = [0u8; 256]
+        let sid_bytes = std.bytes.of_str(source_id)
+        let rc = GpuNative.screen_capture_rgb(
+            sid_bytes.view_of(),
+            sid_bytes.len().to_i32(),
+            clamped,
+            mut rgb,
+            rgb_cap.to_i32(),
+            mut dims,
+            mut luma,
+            mut title_buf,
+            256i32,
+        )
+        if rc != 0i32 || dims[0] <= 0i32 || dims[1] <= 0i32 {
+            fail GpuError { code: rc, message: "GDI screen capture failed (rc=${rc})" }
+        }
+        let w = dims[0].to_u32()
+        let h = dims[1].to_u32()
+        let exact_rgb_len = w.to_u64() * h.to_u64() * 3u64
+        let trimmed = rgb.slice(0u64, exact_rgb_len)
+        ScreenCaptureResult {
+            width: w,
+            height: h,
+            title: decode_utf8_lossy(title_buf, dims[2]),
+            rgb: trimmed,
+            luma,
+        }
+    }
+
+    fn h3_start(cmd_line: str, work_dir: str, cuda_dir: str, req_jsonl: str) -> u64 fails { GpuError } {
+        let cmd_b = std.bytes.of_str(cmd_line)
+        let wd_b = std.bytes.of_str(work_dir)
+        let cu_b = std.bytes.of_str(cuda_dir)
+        let rq_b = std.bytes.of_str(req_jsonl)
+        let out_h: [u64; 1] = [0u64]
+        let rc = GpuNative.h3_start(
+            cmd_b.view_of(), cmd_b.len().to_i32(),
+            wd_b.view_of(), wd_b.len().to_i32(),
+            cu_b.view_of(), cu_b.len().to_i32(),
+            rq_b.view_of(), rq_b.len().to_i32(),
+            mut out_h,
+        )
+        if rc != 0i32 || out_h[0] == 0u64 {
+            fail GpuError { code: rc, message: "failed to launch huiyu-h3.exe (rc=${rc})" }
+        }
+        out_h[0]
+    }
+
+    fn h3_poll(handle: u64) -> H3JobPollSnapshot fails { GpuError } {
+        let out_u64: [u64; 5] = [0u64; 5]
+        let msg_buf: [u8; 512] = [0u8; 512]
+        let mlen = GpuNative.h3_poll(handle, mut out_u64, mut msg_buf, 512i32)
+        if mlen < 0i32 {
+            fail GpuError { code: mlen, message: "failed to poll huiyu-h3 job" }
+        }
+        H3JobPollSnapshot {
+            state: out_u64[0],
+            step: out_u64[1],
+            total_steps: out_u64[2],
+            elapsed_ms: out_u64[3],
+            exit_code: out_u64[4],
+            message: decode_utf8_lossy(msg_buf, mlen),
+        }
+    }
+
+    fn h3_cancel(handle: u64) -> bool {
+        GpuNative.h3_cancel(handle) == 0i32
+    }
+
+    fn h3_close(handle: u64) {
+        let _ = GpuNative.h3_close(handle)
     }
 }
 

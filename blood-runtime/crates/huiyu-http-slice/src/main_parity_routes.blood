@@ -72,6 +72,7 @@ const ROUTE_MP_VIDEO_AI_DIALOGUE: u32 = 11560u32
 const ROUTE_MP_VIDEO_AI_POLISH: u32 = 11561u32
 const ROUTE_MP_VIDEO_AI_REWRITE: u32 = 11562u32
 const ROUTE_MP_VIDEO_AI_REVIEW: u32 = 11563u32
+const ROUTE_MP_LIVE2D_COMPANIONS: u32 = 11564u32
 
 priv struct ParityReq {
     pub route_id: u32
@@ -81,26 +82,140 @@ priv struct ParityReq {
     pub body: Vec<u8>
 }
 
+priv struct ParityVideoJob {
+    pub id: str
+    pub prompt: str
+    pub model_id: str
+    pub engine: str
+    pub created_at: i64
+    pub output_path: str
+    pub h3_handle: u64
+    pub static_status: str
+    pub static_error: str
+}
+
 priv struct ParityState {
-    pub video_jobs: Map<str, str>
+    pub video_jobs: Map<str, ParityVideoJob>
     pub video_requests: Map<str, str>
     pub video_batches: Map<str, str>
+    pub video_drivers: Map<str, str>
     pub studio_projects: Map<str, str>
     pub seq: u64
 }
 
 priv fn new_parity_shared() -> std.sync.Shared<std.sync.Mutex<ParityState>> {
     std.sync.Shared.new_mutex(ParityState {
-        video_jobs: Map.new<str, str>(),
+        video_jobs: Map.new<str, ParityVideoJob>(),
         video_requests: Map.new<str, str>(),
         video_batches: Map.new<str, str>(),
+        video_drivers: Map.new<str, str>(),
         studio_projects: Map.new<str, str>(),
         seq: 1u64,
     })
 }
 
-priv fn release_parity_shared(move s: std.sync.Shared<std.sync.Mutex<ParityState>>) {
+priv fn release_parity_shared(move s: std.sync.Shared<std.sync.Mutex<ParityState>>) needs { huiyu_gpu_ffi.GpuRuntime } {
+    std.sync.Shared.with_mutex(s) { mut st =>
+        let ks = st.video_jobs.keys()
+        for i in 0u64..ks.len() {
+            if st.video_jobs.lookup(ks[i]) is .Some(j) && j.h3_handle != 0u64 {
+                huiyu_gpu_ffi.GpuRuntime.h3_close(j.h3_handle)
+            }
+        }
+    }
     std.sync.Shared.release_mutex(move s)
+}
+
+priv fn mp_remove_nested_config_key(runtime_root: str, section_key: str, item_key: str) -> bool needs { std.sys.Fs } {
+    if runtime_root.is_empty() || item_key.is_empty() { return false }
+    let existing = mp_read_gateway_config_text(runtime_root)
+    let had_key = match extract_raw_json_field(existing, section_key) {
+        .Some(sec) => extract_raw_json_field(sec, item_key).is_some()
+        .None => false
+    }
+    if !had_key { return false }
+    let patch = "{\"${section_key}\":{${std.json.encode(item_key)}:null}}"
+    let merged = huiyu_workspace_core.merge_json_objects(existing, patch, true)
+    ws_try_write_text(std.path.join(runtime_root, "config.json"), merged)
+}
+
+priv fn mp_luma_changed(before_b64: str, after: [u8]) -> bool {
+    if before_b64.is_empty() || after.len() != 1296u64 { return true }
+    let before = match huiyu_net_ffi.base64_decode_strict(before_b64) {
+        .Ok(bs) => bs
+        .Err(_) => return true
+    }
+    if before.len() != 1296u64 { return true }
+    let total: u64 = 0u64
+    let strongest: u64 = 0u64
+    let ty: u64 = 0u64
+    while ty < 27u64 {
+        let tx: u64 = 0u64
+        while tx < 48u64 {
+            let tile_ch: u64 = 0u64
+            for row in ty..(ty + 9u64) {
+                for col in tx..(tx + 8u64) {
+                    let idx = row * 48u64 + col
+                    let a = before[idx]
+                    let b = after[idx]
+                    let diff = if a >= b { a - b } else { b - a }
+                    if diff >= 20u8 { tile_ch += 1u64 }
+                }
+            }
+            total += tile_ch
+            if tile_ch > strongest { strongest = tile_ch }
+            tx += 8u64
+        }
+        ty += 9u64
+    }
+    total >= 72u64 || strongest >= 16u64
+}
+
+priv fn mp_format_video_job_json(job: ParityVideoJob) -> str needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime } {
+    let status = job.static_status.clone()
+    let progress_str = if status == "succeeded" { "1.0" } else { "0.0" }
+    let step_u: u64 = 0u64
+    let total_u: u64 = 4u64
+    let elapsed_ms: u64 = 0u64
+    let stage = status.clone()
+    let err_msg = job.static_error.clone()
+    if job.h3_handle != 0u64 {
+        let poll_res: Result<huiyu_gpu_ffi.H3JobPollSnapshot, huiyu_gpu_ffi.GpuError> = try {
+            Result.Ok(huiyu_gpu_ffi.GpuRuntime.h3_poll(job.h3_handle)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        if poll_res is .Ok(snap) {
+            step_u = snap.step
+            total_u = if snap.total_steps > 0u64 { snap.total_steps } else { 4u64 }
+            elapsed_ms = snap.elapsed_ms
+            stage = snap.message.clone()
+            if snap.state == 0u64 {
+                status = "running"
+                let pct_x100 = (step_u * 100u64) / total_u
+                let whole = pct_x100 / 100u64
+                let frac = pct_x100 % 100u64
+                let pad = if frac < 10u64 { "0" } else { "" }
+                progress_str = "${whole}.${pad}${frac}"
+            } else if snap.state == 1u64 {
+                status = "succeeded"
+                progress_str = "1.0"
+            } else if snap.state == 3u64 {
+                status = "cancelled"
+            } else {
+                status = "failed"
+                err_msg = snap.message
+            }
+        }
+    }
+    let res_avail = !job.output_path.is_empty() && dc_file_exists(job.output_path)
+    if res_avail && status == "running" {
+        status = "succeeded"
+        progress_str = "1.0"
+    }
+    let res_url = if res_avail { std.json.encode("/api/video/jobs/${job.id}/result") } else { "null" }
+    let err_json = if err_msg.is_empty() { "null" } else { std.json.encode(err_msg) }
+    "{\"id\":${std.json.encode(job.id)},\"status\":${std.json.encode(status)},\"progress\":${progress_str},\"step\":${step_u},\"totalSteps\":${total_u},\"elapsedMs\":${elapsed_ms},\"stage\":${std.json.encode(stage)},\"prompt\":${std.json.encode(job.prompt)},\"modelId\":${std.json.encode(job.model_id)},\"engine\":${std.json.encode(job.engine)},\"resultAvailable\":${res_avail},\"resultUrl\":${res_url},\"error\":${err_json},\"createdAt\":${job.created_at}}"
 }
 
 priv fn mp_safe_segment(seg: str) -> bool {
@@ -164,7 +279,7 @@ priv fn mp_handle_character_art_asset(runtime_root: str, req: ParityReq) -> http
 priv fn mp_dispatch(
     mut st: ParityState,
     req: ParityReq,
-) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.CatalogMaintenanceStore } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, VideoService } {
     let cfg = WorkspaceEnv.config()
     let rid = req.route_id
     let now_ms = std.time.wall_ns() / 1_000_000i64
@@ -270,7 +385,9 @@ priv fn mp_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"saved\":true}")
     }
     if rid == ROUTE_MP_VOICE_PROFILE_DEL || rid == ROUTE_MP_IRODORI_PROFILE_DEL {
-        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"deleted\":true}")
+        let sec = if rid == ROUTE_MP_IRODORI_PROFILE_DEL { "irodoriVoices" } else { "voices" }
+        let removed = mp_remove_nested_config_key(cfg.runtime_root, sec, req.p0)
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"removed\":${removed},\"deleted\":${removed}}")
     }
     if rid == ROUTE_MP_VOICE_SETUP_PLAN {
         return ws_json_response(200u16, "{\"ok\":true,\"engine\":\"irodori-tts\",\"ready\":true,\"installed\":true,\"steps\":[]}")
@@ -282,12 +399,14 @@ priv fn mp_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"text\":\"\",\"language\":\"zh\"}")
     }
     if rid == ROUTE_MP_VIDEO_JOBS_LIST {
-        let out = std.bytes.Bytes.with_capacity(128u64)
+        let out = std.bytes.Bytes.with_capacity(256u64)
         out.push_str("{\"ok\":true,\"jobs\":[")
         let ks = st.video_jobs.keys()
         for i in 0u64..ks.len() {
             if i > 0u64 { out.push_byte(',') }
-            if st.video_jobs.lookup(ks[i]) is .Some(v) { out.push_str(v) }
+            if st.video_jobs.lookup(ks[i]) is .Some(j) {
+                out.push_str(mp_format_video_job_json(j))
+            }
         }
         out.push_str("]}")
         let json = out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"jobs\":[]}" }
@@ -299,22 +418,146 @@ priv fn mp_dispatch(
         let id = "vjob-${seq}"
         let body_str = mp_body_text(req.body.view_of())
         let prompt = extract_json_str_field(body_str, "prompt") ?? ""
-        let rec = "{\"id\":${std.json.encode(id)},\"status\":\"queued\",\"progress\":0,\"prompt\":${std.json.encode(prompt)},\"engine\":\"native-h3\",\"createdAt\":${now_ms}}"
-        st.video_jobs.insert(id.clone(), rec.clone())
-        return ws_json_response(200u16, "{\"ok\":true,\"job\":${rec}}")
+        let model_id = extract_json_str_field(body_str, "modelId") ?? "minimax-h3"
+        let mode = extract_json_str_field(body_str, "mode") ?? ""
+        let width = extract_json_u64_field(body_str, "width") ?? 480u64
+        let height = extract_json_u64_field(body_str, "height") ?? 832u64
+        let frames = extract_json_u64_field(body_str, "frames") ?? 73u64
+        let steps = extract_json_u64_field(body_str, "steps") ?? 4u64
+        let fps = extract_json_u64_field(body_str, "fps") ?? 24u64
+        let seed = extract_json_u64_field(body_str, "seed") ?? 42u64
+        let out_dir = if !cfg.workspace_dir.is_empty() {
+            std.path.join(cfg.workspace_dir, "video-outputs")
+        } else {
+            "runtime\\video-outputs"
+        }
+        let _ = ws_try_mkdir(out_dir)
+        let out_mp4 = std.path.join(out_dir, "${id}.mp4")
+
+        // Fast FFmpeg NVENC export mode (image-to-video / clip export / testPattern)
+        let img_path = extract_json_str_field(body_str, "imagePath") ?? ""
+        let is_test = dc_extract_bool_or(body_str, "testPattern", false)
+        if mode == "ffmpeg" || is_test || !img_path.is_empty() {
+            let exp_req = VideoExportRequestWire {
+                image_path: img_path,
+                output_path: out_mp4.clone(),
+                prefer_nvenc: true,
+                width,
+                height,
+                fps,
+                duration_sec: if frames >= fps && fps > 0u64 { frames / fps } else { 2u64 },
+                test_pattern: is_test,
+            }
+            match VideoService.export_video(exp_req) {
+                .Ok(exp_res) => {
+                    let rec = ParityVideoJob {
+                        id: id.clone(),
+                        prompt,
+                        model_id,
+                        engine: exp_res.encoder,
+                        created_at: now_ms,
+                        output_path: exp_res.output_path,
+                        h3_handle: 0u64,
+                        static_status: "succeeded",
+                        static_error: "",
+                    }
+                    st.video_jobs.insert(id.clone(), rec.clone())
+                    return ws_json_response(200u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(rec)}}")
+                }
+                .Err(msg) => {
+                    return http.Response.error_json(500u16, "VIDEO_EXPORT_FAILED", msg)
+                }
+            }
+        }
+
+        // Native SM89 `huiyu-h3.exe` asynchronous video generation with Kill-On-Close Job & JSONL progress
+        let models_root = st_models_root()
+        let h3_exe = discover_h3_runner(models_root)
+        if h3_exe.is_empty() {
+            return http.Response.error_json(503u16, "H3_RUNNER_MISSING", "huiyu-h3.exe not found on this machine")
+        }
+        let h3_model_dir = std.path.join(models_root, model_id)
+        if !dc_dir_exists(h3_model_dir) {
+            return http.Response.error_json(400u16, "H3_MODEL_MISSING", "model directory not found: ${h3_model_dir}")
+        }
+        let work_dir = match parent_dir_any(h3_exe) {
+            .Some(d) => d
+            .None => "."
+        }
+        let cuda_dir = discover_shared_cuda_dir(models_root)
+        let cmd_line = "\"${h3_exe}\" \"ffmpeg\" 0 --serve"
+        let input_img = extract_json_str_field(body_str, "inputImagePath") ?? ""
+        let input_img_json = if input_img.is_empty() { "null" } else { std.json.encode(input_img) }
+        let wire_req = "{\"id\":${std.json.encode(id)},\"op\":\"generate\",\"modelDir\":${std.json.encode(h3_model_dir)},\"outputPath\":${std.json.encode(out_mp4)},\"inputImagePath\":${input_img_json},\"input\":{\"modelId\":${std.json.encode(model_id)},\"nativeModelFormat\":\"h3-comfy-packed-v1\",\"h3Decoder\":\"lightvae\",\"h3VideoShift\":12.0,\"videoAttention\":\"auto\",\"prompt\":${std.json.encode(prompt)},\"width\":${width},\"height\":${height},\"frames\":${frames},\"steps\":${steps},\"fps\":${fps},\"cfg\":1.0,\"seed\":${seed}}}"
+        let launch_res: Result<u64, huiyu_gpu_ffi.GpuError> = try {
+            Result.Ok(huiyu_gpu_ffi.GpuRuntime.h3_start(cmd_line, work_dir, cuda_dir, wire_req)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        match launch_res {
+            .Ok(handle) => {
+                let rec = ParityVideoJob {
+                    id: id.clone(),
+                    prompt,
+                    model_id,
+                    engine: "huiyu-h3-cuda",
+                    created_at: now_ms,
+                    output_path: out_mp4,
+                    h3_handle: handle,
+                    static_status: "running",
+                    static_error: "",
+                }
+                st.video_jobs.insert(id.clone(), rec.clone())
+                return ws_json_response(202u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(rec)}}")
+            }
+            .Err(err) => {
+                return http.Response.error_json(503u16, "H3_LAUNCH_FAILED", err.message)
+            }
+        }
     }
     if rid == ROUTE_MP_VIDEO_JOB_GET {
         match st.video_jobs.lookup(req.p0) {
-            .Some(rec) => return ws_json_response(200u16, "{\"ok\":true,\"job\":${rec}}")
+            .Some(rec) => return ws_json_response(200u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(rec)}}")
             .None => return http.Response.error_json(404u16, "VIDEO_JOB_NOT_FOUND", "video job not found")
         }
     }
     if rid == ROUTE_MP_VIDEO_JOB_DEL {
-        let _ = st.video_jobs.remove(req.p0)
+        if st.video_jobs.lookup(req.p0) is .Some(rec) {
+            if rec.h3_handle != 0u64 {
+                let _ = huiyu_gpu_ffi.GpuRuntime.h3_cancel(rec.h3_handle)
+                huiyu_gpu_ffi.GpuRuntime.h3_close(rec.h3_handle)
+            }
+            st.video_jobs.insert(req.p0.clone(), ParityVideoJob {
+                id: rec.id,
+                prompt: rec.prompt,
+                model_id: rec.model_id,
+                engine: rec.engine,
+                created_at: rec.created_at,
+                output_path: rec.output_path,
+                h3_handle: 0u64,
+                static_status: "cancelled",
+                static_error: "cancelled by user",
+            })
+        }
         return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":true}")
     }
     if rid == ROUTE_MP_VIDEO_JOB_RESULT {
-        return http.Response.error_json(404u16, "VIDEO_RESULT_NOT_READY", "video job result not available yet")
+        let .Some(rec) = st.video_jobs.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "VIDEO_JOB_NOT_FOUND", "video job not found")
+        }
+        if rec.output_path.is_empty() || !dc_file_exists(rec.output_path) {
+            return http.Response.error_json(404u16, "VIDEO_RESULT_NOT_READY", "video job result not available yet")
+        }
+        let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(rec.output_path)?) } catch { std.sys.IoError { .. } => .None }
+        let .Some(mp4_bytes) = data_opt else {
+            return http.Response.error_json(500u16, "VIDEO_RESULT_READ_FAILED", "failed to read video output")
+        }
+        return http.Response {
+            status: 200u16,
+            content_type: "video/mp4",
+            headers: "Cache-Control: private, max-age=3600\r\nAccept-Ranges: bytes\r\n",
+            body: http.Body.Bytes(move mp4_bytes),
+        }
     }
     if rid == ROUTE_MP_VIDEO_REQ_GET {
         match st.video_requests.lookup(req.p0) {
@@ -338,10 +581,44 @@ priv fn mp_dispatch(
         st.video_batches.insert(req.p0.clone(), body_str.clone())
         return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"saved\":true}")
     }
-    if rid == ROUTE_MP_VIDEO_DRIVER_AUDIO || rid == ROUTE_MP_VIDEO_DRIVER_GET {
+    if rid == ROUTE_MP_VIDEO_DRIVER_AUDIO {
+        let seq = st.seq
+        st.seq += 1u64
+        let did = "drv-audio-${seq}"
+        let ddir = if !cfg.workspace_dir.is_empty() { std.path.join(cfg.workspace_dir, "video-drivers") } else { "runtime\\video-drivers" }
+        let _ = ws_try_mkdir(ddir)
+        let dpath = std.path.join(ddir, "${did}.wav")
+        let _ = ws_try_write_bytes(dpath, req.body)
+        st.video_drivers.insert(did.clone(), dpath.clone())
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(did)},\"kind\":\"audio\",\"path\":${std.json.encode(dpath)}}")
+    }
+    if rid == ROUTE_MP_VIDEO_DRIVER_GET {
+        if st.video_drivers.lookup(req.p0) is .Some(dpath) && dc_file_exists(dpath) {
+            let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(dpath)?) } catch { std.sys.IoError { .. } => .None }
+            if data_opt is .Some(bs) {
+                return http.Response {
+                    status: 200u16,
+                    content_type: "audio/wav",
+                    headers: "Cache-Control: private, max-age=3600\r\n",
+                    body: http.Body.Bytes(move bs),
+                }
+            }
+        }
         return ws_json_response(200u16, "{\"ok\":true,\"drivers\":[]}")
     }
     if rid == ROUTE_MP_VIDEO_STORYBOARD {
+        let body_str = mp_body_text(req.body.view_of())
+        let parsed_opt: Option<VideoExportRequestWire> = try {
+            .Some(std.json.decode<VideoExportRequestWire>(body_str)?)
+        } catch {
+            std.json.Bad { .. } => .None
+        }
+        if parsed_opt is .Some(exp_req) && !exp_req.clip_paths.is_empty() {
+            match VideoService.export_video(exp_req) {
+                .Ok(res) => return http.Response.json(200u16, res)
+                .Err(msg) => return http.Response.error_json(400u16, "STORYBOARD_CONCAT_FAILED", msg)
+            }
+        }
         return ws_json_response(200u16, "{\"ok\":true,\"shots\":[]}")
     }
     if rid == ROUTE_MP_STUDIO_VIDEO_PROJ_GET {
@@ -367,10 +644,72 @@ priv fn mp_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"result\":${std.json.encode(prompt)},\"shots\":[]}")
     }
     if rid == ROUTE_MP_SCREEN_SOURCES {
-        return ws_json_response(200u16, "{\"ok\":true,\"sources\":[{\"id\":\"screen:primary\",\"name\":\"Primary Display\",\"kind\":\"screen\",\"width\":1920,\"height\":1080}]}")
+        let sources_json = huiyu_gpu_ffi.GpuRuntime.screen_list_sources_json()
+        return ws_json_response(200u16, "{\"ok\":true,\"sources\":${sources_json}}")
     }
     if rid == ROUTE_MP_SCREEN_FRAME {
-        return http.Response.error_json(501u16, "SCREEN_CAPTURE_DISABLED", "local screen frame capture requires desktop screen permission")
+        let body_str = mp_body_text(req.body.view_of())
+        if !dc_extract_bool_or(body_str, "userInitiated", false) {
+            return http.Response.error_json(403u16, "SCREEN_AUTH_REQUIRED", "local userInitiated screen capture permission is required")
+        }
+        let source_id = extract_json_str_field(body_str, "sourceId") ?? ""
+        let baseline = extract_json_str_field(body_str, "baselineLuma") ?? ""
+        let force_img = dc_extract_bool_or(body_str, "forceImage", false)
+        let max_dim = (extract_json_u64_field(body_str, "maxDim") ?? 1280u64).to_i32()
+        let cap_res: Result<huiyu_gpu_ffi.ScreenCaptureResult, huiyu_gpu_ffi.GpuError> = try {
+            Result.Ok(huiyu_gpu_ffi.GpuRuntime.screen_capture(source_id, max_dim)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        let cap = match cap_res {
+            .Ok(c) => c
+            .Err(err) => return http.Response.error_json(500u16, "SCREEN_CAPTURE_FAILED", err.message)
+        }
+        let luma_b64 = ws_base64_encode(cap.luma.view_of())
+        let changed = mp_luma_changed(baseline, cap.luma.view_of())
+        let img_part = if changed || force_img {
+            let png_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
+                Result.Ok(huiyu_sd_cpp_ffi.encode_rgb8_png(cap.width, cap.height, cap.rgb.view_of())?)
+            } catch {
+                e => Result.Err(e)
+            }
+            match png_res {
+                .Ok(png) => ",\"imageDataUrl\":${std.json.encode("data:image/png;base64,${ws_base64_encode(png.view_of())}")}"
+                .Err(_) => ""
+            }
+        } else {
+            ""
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"width\":${cap.width},\"height\":${cap.height},\"changed\":${changed},\"luma\":${std.json.encode(luma_b64)},\"sourceTitle\":${std.json.encode(cap.title)}${img_part}}")
+    }
+    if rid == ROUTE_MP_LIVE2D_COMPANIONS {
+        let imports_dir = if !cfg.runtime_root.is_empty() {
+            std.path.join(cfg.runtime_root, "live2d-imports")
+        } else {
+            "runtime/live2d-imports"
+        }
+        let entries = dc_list_dir(imports_dir)
+        let buf = std.bytes.Bytes.with_capacity(256u64)
+        buf.push_byte('[')
+        let cnt: u64 = 0u64
+        for i in 0u64..entries.len() {
+            let cid = entries[i].name.clone()
+            let rpath = std.path.join(std.path.join(imports_dir, cid), "receipt.json")
+            if !dc_file_exists(rpath) { continue }
+            let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(rpath)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+            if raw_opt is .Some(raw) {
+                if dc_extract_bool_or(raw, "disabled", false) { continue }
+                let ch = extract_raw_json_field(raw, "character") ?? "null"
+                let av = extract_raw_json_field(raw, "avatar") ?? "null"
+                let pr = extract_raw_json_field(raw, "profile") ?? "null"
+                if cnt > 0u64 { buf.push_byte(',') }
+                buf.push_str("{\"character\":${ch},\"avatar\":${av},\"profile\":${pr}}")
+                cnt += 1u64
+            }
+        }
+        buf.push_byte(']')
+        let json = buf.to_str() catch { std.Malformed { .. } => "[]" }
+        return ws_json_response(200u16, json)
     }
     if rid == ROUTE_MP_LLAMA_GET || rid == ROUTE_MP_LLAMA_ENSURE {
         return ws_json_response(200u16, "{\"ok\":true,\"online\":false,\"installed\":false,\"managed\":false,\"models\":[]}")
@@ -388,7 +727,7 @@ pub service MainParityService {
     fn handle(req: ParityReq) -> http.Response
 }
 
-pub layer MainParityService.Live: MainParityService needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.CatalogMaintenanceStore } {
+pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, VideoService } {
     let shared: std.sync.Shared<std.sync.Mutex<ParityState>> = new_parity_shared()
     defer release_parity_shared(move shared)
 
@@ -463,13 +802,14 @@ pub fn register_main_parity_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Post, "/api/workspace/companion-channels/qq/bots", ROUTE_MP_QQ_BOTS_POST)?
     b.add(.Get, "/api/workspace/companion-channels/wechat", ROUTE_MP_WECHAT_GET)?
     b.add(.Post, "/api/workspace/companion-channels/wechat", ROUTE_MP_WECHAT_POST)?
+    b.add(.Get, "/api/live2d-companions", ROUTE_MP_LIVE2D_COMPANIONS)?
 }
 
 pub fn handle_main_parity_route(
     meta: http.RequestMeta,
     mut req: http.Request,
 ) -> Option<http.Outcome> needs { MainParityService } {
-    if meta.route_id < 11501u32 || meta.route_id > 11563u32 {
+    if meta.route_id < 11501u32 || meta.route_id > 11564u32 {
         return .None
     }
     let p0 = req.param(0u64) ?? ""

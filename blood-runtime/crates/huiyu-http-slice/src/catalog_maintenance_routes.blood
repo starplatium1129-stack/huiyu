@@ -95,7 +95,7 @@ pub fn register_catalog_maintenance_routes(mut b: http.RouterBuilder) fails { ht
 pub fn handle_catalog_maintenance_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { huiyu_sqlite_ffi.CatalogMaintenanceStore } {
+) -> Option<http.Outcome> needs { huiyu_sqlite_ffi.CatalogMaintenanceStore, WorkspaceEnv, std.sys.Fs } {
     if meta.route_id == ROUTE_CAT_MAINT_CHECK {
         let report = try {
             huiyu_sqlite_ffi.CatalogMaintenanceStore.check_catalog()?
@@ -202,20 +202,56 @@ pub fn handle_catalog_maintenance_route(
     }
 
     if meta.route_id == ROUTE_MAINT_HOME_HERO {
-        return .Some(.Reply(http.Response.json(200u16, HomeHeroManifestWire {
-            ok: true,
-            version: 1u64,
-            entries: HomeHeroEntriesWire {
-                nene: HomeHeroEntryWire {
-                    image: "/scene-showcase/home/nene.jpg",
-                    updated_at: .None,
-                },
-                natsume: HomeHeroEntryWire {
-                    image: "/scene-showcase/home/natsume.jpg",
-                    updated_at: .None,
-                },
-            },
-        })))
+        // Mirror `runtime-rs/crates/huiyu-catalog/src/maintenance/showcase.rs::hero`:
+        // Only return a character override when `home-hero.json` has `source == "upload"`
+        // AND `<showcase_root>/home/<char>.jpg` actually exists on disk.
+        let cfg = WorkspaceEnv.config()
+        let root = cfg.showcase_dir
+        let version_raw = "1"
+        let nene_entry = ""
+        let natsume_entry = ""
+        if !root.is_empty() {
+            let hero_path = std.path.join(root, "home-hero.json")
+            let raw_opt: Option<str> = try {
+                .Some(std.sys.Fs.read_text(hero_path)?)
+            } catch {
+                std.sys.IoError { .. } => .None
+                std.Malformed { .. } => .None
+            }
+            if raw_opt is .Some(raw) {
+                if extract_raw_json_field(raw, "version") is .Some(v) && !v.is_empty() && v != "null" && v != "0" && v != "false" && v != "\"\"" {
+                    version_raw = v
+                }
+                if extract_raw_json_field(raw, "entries") is .Some(entries_raw) {
+                    if extract_raw_json_field(entries_raw, "nene") is .Some(e) {
+                        let src = extract_json_str_field(e, "source") ?? ""
+                        let img = extract_json_str_field(e, "image") ?? ""
+                        if src == "upload" && img == "home/nene.jpg" && dc_file_exists(std.path.join(root, "home/nene.jpg")) {
+                            let upd = extract_raw_json_field(e, "updatedAt") ?? "null"
+                            nene_entry = "\"nene\":{\"image\":\"/scene-showcase/home/nene.jpg\",\"updatedAt\":${upd},\"source\":\"upload\"}"
+                        }
+                    }
+                    if extract_raw_json_field(entries_raw, "natsume") is .Some(e) {
+                        let src = extract_json_str_field(e, "source") ?? ""
+                        let img = extract_json_str_field(e, "image") ?? ""
+                        if src == "upload" && img == "home/natsume.jpg" && dc_file_exists(std.path.join(root, "home/natsume.jpg")) {
+                            let upd = extract_raw_json_field(e, "updatedAt") ?? "null"
+                            natsume_entry = "\"natsume\":{\"image\":\"/scene-showcase/home/natsume.jpg\",\"updatedAt\":${upd},\"source\":\"upload\"}"
+                        }
+                    }
+                }
+            }
+        }
+        let body_entries = if !nene_entry.is_empty() && !natsume_entry.is_empty() {
+            "{${nene_entry},${natsume_entry}}"
+        } else if !nene_entry.is_empty() {
+            "{${nene_entry}}"
+        } else if !natsume_entry.is_empty() {
+            "{${natsume_entry}}"
+        } else {
+            "{}"
+        }
+        return .Some(.Reply(ws_json_response(200u16, "{\"ok\":true,\"version\":${version_raw},\"entries\":${body_entries}}")))
     }
 
     .None

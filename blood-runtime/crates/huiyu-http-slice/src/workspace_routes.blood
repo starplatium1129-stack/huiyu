@@ -479,13 +479,69 @@ priv fn ws_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"integrity\":\"ok\",\"contracts\":{\"ok\":true},\"scope\":\"blood-p0\"}")
     }
     if route_id == ROUTE_STUDIO_LIVE2D_STATUS {
-        return ws_json_response(200u16, "{\"ok\":true,\"models\":{}}")
+        let builtins_dir = if !st.cfg.assets_dir.is_empty() {
+            std.path.join(st.cfg.assets_dir, "live2d")
+        } else {
+            "assets/live2d"
+        }
+        let imports_dir = if !st.cfg.runtime_root.is_empty() {
+            std.path.join(st.cfg.runtime_root, "live2d-imports")
+        } else {
+            "runtime/live2d-imports"
+        }
+        let chars: Vec<str> = []
+        let models_buf = std.bytes.Bytes.with_capacity(1024u64)
+        models_buf.push_byte('{')
+        let m_cnt: u64 = 0u64
+        let builtin_ids: [str; 2] = ["nene", "natsume"]
+        for bi in 0u64..2u64 {
+            let cid = builtin_ids[bi]
+            let cdir = std.path.join(builtins_dir, cid)
+            let manifest = "${cid}.model3.json"
+            let ok_m = dc_file_exists(std.path.join(cdir, manifest))
+            if m_cnt > 0u64 { models_buf.push_byte(',') }
+            if ok_m {
+                chars.push(cid.clone())
+                models_buf.push_str("${std.json.encode(cid)}:{\"available\":true,\"modelUrl\":\"/assets/live2d-current/${cid}/${manifest}\",\"source\":\"project-local\",\"missing\":[],\"canvas\":{\"width\":420,\"height\":610}}")
+            } else {
+                models_buf.push_str("${std.json.encode(cid)}:{\"available\":false,\"modelUrl\":\"\",\"source\":\"missing\",\"missing\":[],\"canvas\":{\"width\":420,\"height\":610}}")
+            }
+            m_cnt += 1u64
+        }
+        let imp_entries = dc_list_dir(imports_dir)
+        for ii in 0u64..imp_entries.len() {
+            let cid = imp_entries[ii].name.clone()
+            if cid.starts_with(".") || cid == "nene" || cid == "natsume" { continue }
+            let rpath = std.path.join(std.path.join(imports_dir, cid), "receipt.json")
+            if !dc_file_exists(rpath) { continue }
+            let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(rpath)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+            if raw_opt is .Some(raw) {
+                if dc_extract_bool_or(raw, "disabled", false) { continue }
+                let mpath = if extract_raw_json_field(raw, "avatar") is .Some(av) {
+                    extract_json_str_field(av, "modelPath") ?? "/api/live2d-local/${cid}/${cid}.model3.json"
+                } else {
+                    "/api/live2d-local/${cid}/${cid}.model3.json"
+                }
+                if m_cnt > 0u64 { models_buf.push_byte(',') }
+                chars.push(cid.clone())
+                models_buf.push_str("${std.json.encode(cid)}:{\"available\":true,\"modelUrl\":${std.json.encode(mpath)},\"source\":\"local-import\",\"missing\":[],\"canvas\":{\"width\":420,\"height\":610}}")
+                m_cnt += 1u64
+            }
+        }
+        models_buf.push_byte('}')
+        let models_json = models_buf.to_str() catch { std.Malformed { .. } => "{}" }
+        let any_ok = !chars.is_empty()
+        return ws_json_response(200u16, "{\"ok\":true,\"available\":${any_ok},\"characters\":${std.json.encode(chars)},\"models\":${models_json}}")
     }
     if route_id == ROUTE_STUDIO_SD_STATUS {
-        return ws_json_response(200u16, "{\"online\":false,\"models\":[],\"samplers\":[\"euler\",\"dpmpp_2m\"],\"schedulers\":[\"normal\",\"karras\"],\"upscalers\":[\"2x-AnimeSharpV2_MoSR_Sharp\",\"4xNomos2_hq_mosr\",\"4x-UltraSharp\",\"Remacri\"]}")
+        let mroot = st_models_root()
+        let lroot = st_loras_root(mroot)
+        return ws_json_response(200u16, build_sd_status_json(mroot, lroot))
     }
     if route_id == ROUTE_STUDIO_GEN_STATUS {
-        return ws_json_response(200u16, "{\"ok\":true,\"online\":false,\"provider\":null,\"webuiOnline\":false,\"comfyFallbackOnline\":false,\"checkpoint\":\"\",\"samplers\":[\"euler\",\"dpmpp_2m\"],\"schedulers\":[\"normal\",\"karras\"],\"models\":[],\"loras\":[],\"pending\":0,\"maxPending\":4,\"webuiPending\":0,\"comfyPending\":0,\"capabilities\":{\"basic\":true,\"hires\":true,\"faceDetailer\":false,\"hiresUpscalers\":[\"2x-AnimeSharpV2_MoSR_Sharp\",\"4xNomos2_hq_mosr\",\"4x-UltraSharp\",\"Remacri\"]}}")
+        let mroot = st_models_root()
+        let lroot = st_loras_root(mroot)
+        return ws_json_response(200u16, build_generation_status_json(mroot, lroot))
     }
     if route_id == ROUTE_STUDIO_LOGS {
         return ws_json_response(200u16, "{\"ok\":true,\"logs\":[],\"total\":0,\"operation\":null}")
@@ -503,9 +559,17 @@ priv fn ws_dispatch(
     }
     if route_id == ROUTE_STUDIO_CONTROL_STATUS {
         let uptime_s = (std.sys.Clock.now() - st.started_ns) / 1_000_000_000u64
-        let has_models = ws_path_exists(st.cfg.models_dir)
+        let mroot = st_models_root()
+        let has_models = dc_dir_exists(mroot) && st_sd_cpp_ready(mroot)
+        let voices_raw = if !st.cfg.runtime_root.is_empty() {
+            let gw = mp_read_gateway_config_text(st.cfg.runtime_root)
+            extract_raw_json_field(gw, "irodoriVoices")
+                ?? (extract_raw_json_field(gw, "voices") ?? "{}")
+        } else {
+            "{}"
+        }
         let port_u64 = st.cfg.port.to_u64()
-        let json = "{\"ok\":true,\"running\":true,\"sdOnline\":false,\"comfyOnline\":false,\"imageProvider\":\"native\",\"nativeRuntimeFilesReady\":${has_models},\"ttsOnline\":false,\"ollamaOnline\":false,\"llama\":{\"online\":false,\"managed\":false,\"host\":\"\"},\"ollamaModels\":[],\"ollamaVram\":0,\"webuiManaged\":false,\"comfyManaged\":false,\"modeBusy\":false,\"operation\":null,\"sdHost\":\"\",\"comfyHost\":\"\",\"ttsHost\":\"\",\"ollamaHost\":\"\",\"localLink\":\"http://127.0.0.1:${port_u64}\",\"shareLinkAvailable\":false,\"tunnelStatus\":\"disabled\",\"tunnelManaged\":false,\"tunnelAvailable\":false,\"uptime\":${uptime_s},\"voices\":{},\"scripts\":{\"voiceStart\":false,\"voiceStop\":false,\"webui\":false,\"comfy\":false}}"
+        let json = "{\"ok\":true,\"running\":true,\"sdOnline\":false,\"comfyOnline\":false,\"imageProvider\":\"native\",\"nativeRuntimeFilesReady\":${has_models},\"ttsOnline\":false,\"ollamaOnline\":false,\"llama\":{\"online\":false,\"managed\":false,\"host\":\"\"},\"ollamaModels\":[],\"ollamaVram\":0,\"webuiManaged\":false,\"comfyManaged\":false,\"modeBusy\":false,\"operation\":null,\"sdHost\":\"\",\"comfyHost\":\"\",\"ttsHost\":\"\",\"ollamaHost\":\"\",\"localLink\":\"http://127.0.0.1:${port_u64}\",\"shareLinkAvailable\":false,\"tunnelStatus\":\"disabled\",\"tunnelManaged\":false,\"tunnelAvailable\":false,\"uptime\":${uptime_s},\"voices\":${voices_raw},\"scripts\":{\"voiceStart\":false,\"voiceStop\":false,\"webui\":false,\"comfy\":false}}"
         return ws_json_response(200u16, json)
     }
 
