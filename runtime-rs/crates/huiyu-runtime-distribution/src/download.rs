@@ -619,3 +619,54 @@ pub async fn download_result(
         )
     })
 }
+
+#[cfg(test)]
+mod bench_net_sha256 {
+    use sha2::Digest as _;
+    use std::time::Instant;
+
+    #[test]
+    #[ignore]
+    fn bench_rust_sha256_32mib() {
+        let buf = vec![0x5Au8; 32 * 1024 * 1024];
+
+        // 1. aws-lc-rs (used by download.rs / download_transport.rs)
+        let _ = aws_lc_rs::digest::digest(&aws_lc_rs::digest::SHA256, &buf);
+        let mut aws_samples = Vec::with_capacity(11);
+        let mut aws_hex = String::new();
+        for _ in 0..11 {
+            let t0 = Instant::now();
+            let d = aws_lc_rs::digest::digest(&aws_lc_rs::digest::SHA256, &buf);
+            aws_samples.push(t0.elapsed().as_nanos() as u64);
+            aws_hex = hex::encode(d.as_ref());
+        }
+        aws_samples.sort_unstable();
+        let aws_ms = aws_samples[aws_samples.len() / 2] as f64 / 1_000_000.0;
+        let aws_mibs = 32.0 / (aws_ms / 1000.0);
+
+        // 2. sha2 crate (used by artifact_verify.rs / native_runners.rs / sd_cpp_install.rs)
+        let _ = sha2::Sha256::digest(&buf);
+        let mut sha2_samples = Vec::with_capacity(11);
+        let mut sha2_hex = String::new();
+        for _ in 0..11 {
+            let t0 = Instant::now();
+            let d = sha2::Sha256::digest(&buf);
+            sha2_samples.push(t0.elapsed().as_nanos() as u64);
+            sha2_hex = hex::encode(d);
+        }
+        sha2_samples.sort_unstable();
+        let sha2_ms = sha2_samples[sha2_samples.len() / 2] as f64 / 1_000_000.0;
+        let sha2_mibs = 32.0 / (sha2_ms / 1000.0);
+
+        assert_eq!(aws_hex, sha2_hex);
+        assert!(aws_hex.starts_with("371036ccdfc7"));
+        println!(
+            "RUST_SHA256_BENCH aws_lc_rs_ms={:.4} aws_lc_rs_mibs={:.1} sha2_ms={:.4} sha2_mibs={:.1} digest={}",
+            aws_ms,
+            aws_mibs,
+            sha2_ms,
+            sha2_mibs,
+            &aws_hex[..12]
+        );
+    }
+}

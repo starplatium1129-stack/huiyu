@@ -1,0 +1,259 @@
+namespace huiyu_net_ffi
+
+// Pure SSRF public-IP filter (1:1 parity with `runtime-rs/crates/huiyu-chat/src/chat/transport/network.rs`)
+// and strict outbound URL parser for WinHTTP Schannel requests.
+
+@derive(Eq, Show)
+pub struct NetError {
+    pub status: u16
+    pub code: str
+    pub message: str
+}
+
+pub fn NetError.invalid(message: str) -> NetError {
+    NetError { status: 400u16, code: "INVALID_NET_REQUEST", message: message.clone() }
+}
+
+pub fn NetError.blocked(message: str) -> NetError {
+    NetError { status: 403u16, code: "SSRF_BLOCKED", message: message.clone() }
+}
+
+pub fn NetError.timeout(message: str) -> NetError {
+    NetError { status: 504u16, code: "NET_TIMEOUT", message: message.clone() }
+}
+
+pub fn NetError.cancelled() -> NetError {
+    NetError { status: 409u16, code: "CANCELLED", message: "network operation cancelled" }
+}
+
+pub fn NetError.upstream(code: str, message: str) -> NetError {
+    NetError { status: 502u16, code: code.clone(), message: message.clone() }
+}
+
+@derive(Eq, Show)
+pub struct OutboundUrl {
+    pub is_https: bool
+    pub is_loopback: bool
+    pub host: str
+    pub port: u16
+    pub path_and_query: str
+}
+
+priv fn parse_ipv4_u32(s: str) -> Option<u32> {
+    let parts = s.split(".")
+    if parts.len() != 4u64 {
+        return .None
+    }
+    let acc: u32 = 0u32
+    for i in 0u64..4u64 {
+        let seg = parts[i]
+        if seg.is_empty() || seg.len() > 3u64 {
+            return .None
+        }
+        let bs = std.bytes.of_str(seg)
+        for j in 0u64..bs.len() {
+            if bs[j] < '0' || bs[j] > '9' {
+                return .None
+            }
+        }
+        let n = std.num.parse_u64(seg) ?? 256u64
+        if n > 255u64 {
+            return .None
+        }
+        acc = (acc << 8u32) | n.to_u32()
+    }
+    .Some(acc)
+}
+
+priv fn ipv4_in_cidr(v: u32, base: u32, prefix: u32) -> bool {
+    let shift = 32u32 - prefix
+    (v >> shift) == (base >> shift)
+}
+
+/// Exact 14-range IPv4 public-IP check matching `runtime-rs/crates/huiyu-chat/src/chat/transport/network.rs`.
+pub fn is_public_ipv4(v: u32) -> bool {
+    !ipv4_in_cidr(v, 0x00000000u32, 8u32)
+        && !ipv4_in_cidr(v, 0x0A000000u32, 8u32)
+        && !ipv4_in_cidr(v, 0x64400000u32, 10u32)
+        && !ipv4_in_cidr(v, 0x7F000000u32, 8u32)
+        && !ipv4_in_cidr(v, 0xA9FE0000u32, 16u32)
+        && !ipv4_in_cidr(v, 0xAC100000u32, 12u32)
+        && !ipv4_in_cidr(v, 0xC0000000u32, 24u32)
+        && !ipv4_in_cidr(v, 0xC0000200u32, 24u32)
+        && !ipv4_in_cidr(v, 0xC0A80000u32, 16u32)
+        && !ipv4_in_cidr(v, 0xC6120000u32, 15u32)
+        && !ipv4_in_cidr(v, 0xC6336400u32, 24u32)
+        && !ipv4_in_cidr(v, 0xCB007100u32, 24u32)
+        && !ipv4_in_cidr(v, 0xE0000000u32, 4u32)
+        && !ipv4_in_cidr(v, 0xF0000000u32, 4u32)
+}
+
+priv fn parse_hex_u16(seg: str) -> Option<u16> {
+    if seg.is_empty() || seg.len() > 4u64 {
+        return .None
+    }
+    let bs = std.bytes.of_str(seg)
+    let acc: u32 = 0u32
+    for i in 0u64..bs.len() {
+        let b = bs[i]
+        let d: u32 = if b >= '0' && b <= '9' {
+            (b - '0').to_u32()
+        } else if b >= 'a' && b <= 'f' {
+            (b - 'a' + 10u8).to_u32()
+        } else if b >= 'A' && b <= 'F' {
+            (b - 'A' + 10u8).to_u32()
+        } else {
+            return .None
+        }
+        acc = (acc << 4u32) | d
+    }
+    .Some(acc.to_u16())
+}
+
+priv fn parse_ipv6_first2(s: str) -> Option<(u16, u16)> {
+    // Reject IPv4-mapped / scope IDs cleanly; parse leading 2 hextets for global-unicast prefix check.
+    if !s.contains(":") || s.contains("%") {
+        return .None
+    }
+    let groups: [u16; 8] = [0u16; 8]
+    if s.contains("::") {
+        let parts = s.split("::")
+        if parts.len() != 2u64 {
+            return .None
+        }
+        let left_str = parts[0u64]
+        let right_str = parts[1u64]
+        let left_cnt: u64 = 0u64
+        if !left_str.is_empty() {
+            let ls = left_str.split(":")
+            if ls.len() > 8u64 { return .None }
+            for i in 0u64..ls.len() {
+                let .Some(v) = parse_hex_u16(ls[i]) else { return .None }
+                groups[i] = v
+                left_cnt += 1u64
+            }
+        }
+        if !right_str.is_empty() {
+            let rs = right_str.split(":")
+            if left_cnt + rs.len() > 8u64 { return .None }
+            let start = 8u64 - rs.len()
+            for j in 0u64..rs.len() {
+                let .Some(v) = parse_hex_u16(rs[j]) else { return .None }
+                groups[start + j] = v
+            }
+        }
+        return .Some((groups[0u64], groups[1u64]))
+    }
+    let gs = s.split(":")
+    if gs.len() != 8u64 {
+        return .None
+    }
+    for i in 0u64..8u64 {
+        let .Some(v) = parse_hex_u16(gs[i]) else { return .None }
+        groups[i] = v
+    }
+    .Some((groups[0u64], groups[1u64]))
+}
+
+/// Exact IPv6 public global-unicast check matching `runtime-rs/crates/huiyu-chat/src/chat/transport/network.rs`.
+pub fn is_public_ipv6(h0: u16, h1: u16) -> bool {
+    let top32 = (h0.to_u32() << 16u32) | h1.to_u32()
+    // Must be inside 2000::/3
+    if (top32 >> 29u32) != 1u32 {
+        return false
+    }
+    // Exclude 2001:0::/23, 2001:db8::/32, 2002::/16, 3fff::/20
+    if (top32 >> 9u32) == (0x20010000u32 >> 9u32) { return false }
+    if top32 == 0x20010DB8u32 { return false }
+    if h0 == 0x2002u16 { return false }
+    if (top32 >> 12u32) == (0x3FFF0000u32 >> 12u32) { return false }
+    true
+}
+
+pub fn is_public_ip_str(ip: str) -> bool {
+    let trimmed = ip.trim()
+    if parse_ipv4_u32(trimmed) is .Some(v4) {
+        return is_public_ipv4(v4)
+    }
+    if parse_ipv6_first2(trimmed) is .Some((h0, h1)) {
+        return is_public_ipv6(h0, h1)
+    }
+    false
+}
+
+pub fn is_loopback_host(host: str) -> bool {
+    let h = std.text.lower(host.trim())
+    h == "127.0.0.1" || h == "localhost" || h == "::1" || h == "[::1]"
+}
+
+/// Strict outbound URL parser enforcing HTTPS for remote hosts and rejecting userinfo/fragments/control chars.
+pub fn parse_outbound_url(raw_url: str, allow_loopback_http: bool) -> OutboundUrl fails { NetError } {
+    let url = raw_url.trim()
+    if url.is_empty() || url.len() > 2048u64 || url.contains("#") {
+        fail NetError.invalid("URL 为空、过长或包含非法锚点")
+    }
+    let bs = std.bytes.of_str(url)
+    for i in 0u64..bs.len() {
+        if bs[i] < 0x20u8 || bs[i] == 0x7Fu8 {
+            fail NetError.invalid("URL 包含非法控制字符")
+        }
+    }
+    let sep = try { url.find("://")? } catch { std.NotFound {} => fail NetError.invalid("URL 缺少协议头") }
+    let scheme = std.text.lower(url[0u64..sep].clone())
+    let is_https = if scheme == "https" {
+        true
+    } else if scheme == "http" {
+        false
+    } else {
+        fail NetError.invalid("仅支持 https 或本机 http 协议")
+    }
+    let rest = url[(sep + 3u64)..url.len()].clone()
+    let slash: Option<u64> = try { .Some(rest.find("/")?) } catch { std.NotFound {} => .None }
+    let (authority, path_and_query) = match slash {
+        .Some(idx) => (rest[0u64..idx].clone(), rest[idx..rest.len()].clone())
+        .None => (rest, "/")
+    }
+    if authority.is_empty() || authority.contains("@") {
+        fail NetError.invalid("URL 不允许包含认证信息或空主机")
+    }
+    let (host, port): (str, u16) = if authority.starts_with("[") {
+        let close = try { authority.find("]")? } catch { std.NotFound {} => fail NetError.invalid("IPv6 主机格式无效") }
+        let h = authority[0u64..(close + 1u64)].clone()
+        if close + 1u64 < authority.len() {
+            if authority[(close + 1u64)..(close + 2u64)] != ":" {
+                fail NetError.invalid("端口格式无效")
+            }
+            let pnum = std.num.parse_u64(authority[(close + 2u64)..authority.len()].clone()) ?? 0u64
+            if pnum == 0u64 || pnum > 65535u64 {
+                fail NetError.invalid("端口超出有效范围")
+            }
+            (h, pnum.to_u16())
+        } else {
+            (h, if is_https { 443u16 } else { 80u16 })
+        }
+    } else {
+        let colon: Option<u64> = try { .Some(authority.find(":")?) } catch { std.NotFound {} => .None }
+        match colon {
+            .Some(cidx) => {
+                let h = authority[0u64..cidx].clone()
+                let pnum = std.num.parse_u64(authority[(cidx + 1u64)..authority.len()].clone()) ?? 0u64
+                if h.is_empty() || pnum == 0u64 || pnum > 65535u64 {
+                    fail NetError.invalid("主机或端口格式无效")
+                }
+                (h, pnum.to_u16())
+            }
+            .None => (authority, if is_https { 443u16 } else { 80u16 })
+        }
+    }
+    let is_loopback = is_loopback_host(host)
+    if !is_https && !(allow_loopback_http && is_loopback) {
+        fail NetError.invalid("远程地址必须使用 HTTPS（本机地址可显式开启 HTTP）")
+    }
+    OutboundUrl {
+        is_https,
+        is_loopback,
+        host,
+        port,
+        path_and_query,
+    }
+}

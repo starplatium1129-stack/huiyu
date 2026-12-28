@@ -14,6 +14,8 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
         huiyu_gpu_ffi.GpuRuntime.Native,
         huiyu_sd_cpp_ffi.SdCppNative,
         huiyu_sd_cpp_ffi.SdRuntime.Native,
+        huiyu_net_ffi.NetNative,
+        huiyu_net_ffi.NetRuntime.Native,
     } {
         let args = std.os.args()
         if args.len() >= 2u64 && args[0] == "--sd-worker" {
@@ -31,12 +33,23 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             std.sys.Stdio.write_out(line)?
             return 0u8
         }
+        if args.len() >= 1u64 && args[0] == "--bench-net" {
+            let probe_url: Option<str> = if args.len() >= 2u64 { .Some(args[1].clone()) } else { .None }
+            let line = try {
+                run_net_bench(probe_url)?
+            } catch {
+                huiyu_net_ffi.NetError { status, code, message } => "NET_BENCH ERR ${status} ${code}: ${message}\n"
+            }
+            std.sys.Stdio.write_out(line)?
+            return 0u8
+        }
         provide {
             http.SseHub.Memory(http.SseHubConfig {}),
             http.WorkerLane.None,
             http.PipeLane.None,
             GpuJobService.Live,
             SdRenderService.Live,
+            NetDownloadService.Live,
             GpuJobTicker,
         } {
             let port: u16 = if args.len() > 0u64 {

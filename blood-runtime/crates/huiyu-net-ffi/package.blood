@@ -1,0 +1,15 @@
+Package {
+    name: "huiyu_net_ffi"
+    version: "0.1.0"
+    caps: [.Clock, .Env, .Fs, .Net, .Stdio]
+    deps: [
+        Dep { name: "huiyu_chat", caps: [] }
+    ]
+    ffi: Ffi {
+        symbols: ["huiyu_net_*"]
+        windows: Link {
+            c_sources: ["src/net_shim.c"]
+            libs: ["winhttp", "bcrypt", "ws2_32"]
+        }
+    }
+}

@@ -1,0 +1,576 @@
+namespace huiyu_net_ffi
+
+// Safe Blood FFI boundary over Windows native WinHTTP (Schannel TLS 1.2/1.3) + CNG SHA-256 (`bcrypt.dll`).
+// - Zero unaudited TLS/crypto: all TLS handshakes use OS Schannel + Windows Cert Store.
+// - Compile-time resource safety: `linear struct NetStream` & `linear struct DownloadJob` enforce cleanup.
+// - Consumer crates (like `huiyu_http_slice`) only depend on `NetRuntime` and never declare `ffi`.
+
+pub const WINHTTP_ERR_TIMEOUT: i32 = -12002i32
+pub const WINHTTP_ERR_CANCELLED: i32 = -12017i32
+
+pub extern service NetNative {
+    fn sha256_bytes(@ptr data: [u8], len: u64, @ptr mut out_hex64: [u8]) -> i32 = "huiyu_net_sha256_bytes"
+    fn resolve_host(@ptr host_ptr: [u8], host_len: i32, @ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_net_resolve_host"
+    fn stream_open(
+        @ptr method_ptr: [u8], method_len: i32,
+        @ptr host_ptr: [u8], host_len: i32,
+        port: u16,
+        @ptr path_ptr: [u8], path_len: i32,
+        @ptr headers_ptr: [u8], headers_len: i32,
+        @ptr body_ptr: [u8], body_len: i32,
+        connect_ms: i32, recv_ms: i32,
+        flags: u32,
+        @ptr mut out_handle: [u64],
+        @ptr mut out_meta2: [u64],
+    ) -> i32 = "huiyu_net_stream_open"
+    fn stream_content_type(handle: u64, @ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_net_stream_content_type"
+    fn stream_read(handle: u64, @ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_net_stream_read"
+    fn stream_cancel(handle: u64) -> i32 = "huiyu_net_stream_cancel"
+    fn stream_close(handle: u64) = "huiyu_net_stream_close"
+    fn download_start(
+        @ptr host_ptr: [u8], host_len: i32,
+        port: u16,
+        @ptr path_ptr: [u8], path_len: i32,
+        @ptr dest_ptr: [u8], dest_len: i32,
+        @ptr part_ptr: [u8], part_len: i32,
+        @ptr sha_ptr: [u8], sha_len: i32,
+        expected_bytes: u64,
+        connect_ms: i32, recv_ms: i32,
+        flags: u32,
+        @ptr mut out_handle: [u64],
+    ) -> i32 = "huiyu_net_download_start"
+    fn download_poll(
+        handle: u64,
+        @ptr mut out_u64_7: [u64],
+        @ptr mut out_sha64: [u8],
+        @ptr mut out_err: [u8], err_cap: i32,
+    ) -> i32 = "huiyu_net_download_poll"
+    fn download_cancel(handle: u64) -> i32 = "huiyu_net_download_cancel"
+    fn download_wait(handle: u64, timeout_ms: u32) -> i32 = "huiyu_net_download_wait"
+    fn download_close(handle: u64) = "huiyu_net_download_close"
+}
+
+/// Linear WinHTTP stream handle: callers MUST release it via `NetStream.close(move s)` (e.g. `defer`).
+pub linear struct NetStream {
+    priv raw: u64
+    pub http_status: u16
+    pub content_length: u64
+}
+
+/// Linear async verified download job handle: callers MUST release via `DownloadJob.close(move j)`.
+pub linear struct DownloadJob {
+    priv raw: u64
+}
+
+@derive(Eq, Show)
+pub struct StreamRequest {
+    pub method: str = "GET"
+    pub url: str
+    pub headers: str = ""
+    pub body: str = ""
+    pub connect_timeout_ms: i32 = 15000i32
+    pub recv_timeout_ms: i32 = 60000i32
+    pub allow_loopback_http: bool = false
+    pub disallow_redirects: bool = false
+}
+
+@derive(Eq, Show)
+pub struct DownloadSpec {
+    pub url: str
+    pub dest_path: str
+    pub part_path: str
+    pub expected_sha256: str = ""
+    pub expected_bytes: u64 = 0u64
+    pub connect_timeout_ms: i32 = 15000i32
+    pub recv_timeout_ms: i32 = 60000i32
+    pub allow_loopback_http: bool = false
+}
+
+@derive(Copy, Eq, Show)
+pub enum DownloadState {
+    Pending
+    Connecting
+    Downloading
+    Verifying
+    Completed
+    Cancelled
+    Failed
+}
+
+@derive(Eq, Show)
+pub struct DownloadSnapshot {
+    pub state: DownloadState
+    pub http_status: u16
+    pub bytes_read: u64
+    pub expected_bytes: u64
+    pub cancel_requested: bool
+    pub error_code: u16
+    pub elapsed_us: u64
+    pub actual_sha256: str
+    pub error_message: str
+}
+
+@derive(Eq, Show)
+pub struct ResponsesStreamSummary {
+    pub http_status: u16
+    pub completed: bool
+    pub display_text: str
+    pub reasoning_text: str
+    pub speech_chunks: Vec<str>
+    pub full_speech: str
+    pub emotions: Vec<str>
+    pub tool_calls: Vec<huiyu_chat.ToolCallEvent>
+    pub frames_read: u64
+}
+
+pub fn DownloadState.as_str(st: DownloadState) -> str {
+    match st {
+        .Pending => "pending"
+        .Connecting => "connecting"
+        .Downloading => "downloading"
+        .Verifying => "verifying"
+        .Completed => "completed"
+        .Cancelled => "cancelled"
+        .Failed => "failed"
+    }
+}
+
+pub fn DownloadState.is_terminal(st: DownloadState) -> bool {
+    st == .Completed || st == .Cancelled || st == .Failed
+}
+
+priv fn decode_download_state(v: u64) -> DownloadState {
+    if v == 1u64 { .Connecting }
+    else if v == 2u64 { .Downloading }
+    else if v == 3u64 { .Verifying }
+    else if v == 4u64 { .Completed }
+    else if v == 5u64 { .Cancelled }
+    else if v == 6u64 { .Failed }
+    else { .Pending }
+}
+
+priv fn validate_sha256_hex_opt(s: str) fails { NetError } {
+    if s.is_empty() {
+        return
+    }
+    if s.len() != 64u64 {
+        fail NetError.invalid("expectedSha256 必须为 64 位十六进制")
+    }
+    let bs = std.bytes.of_str(s)
+    for i in 0u64..64u64 {
+        let b = bs[i]
+        let ok = (b >= '0' && b <= '9') || (b >= 'a' && b <= 'f') || (b >= 'A' && b <= 'F')
+        if !ok {
+            fail NetError.invalid("expectedSha256 含非法十六进制字符")
+        }
+    }
+}
+
+priv fn verify_dns_public_if_remote(parsed: OutboundUrl) needs { NetNative } fails { NetError } {
+    if parsed.is_loopback {
+        return
+    }
+    let host_bytes = std.bytes.of_str(parsed.host)
+    let buf: [u8; 2048] = [0u8; 2048]
+    let n = NetNative.resolve_host(host_bytes.view_of(), host_bytes.len().to_i32(), mut buf, 2048i32)
+    if n <= 0i32 {
+        fail NetError.upstream("DNS_FAILED", "DNS 解析失败：${parsed.host}")
+    }
+    let text = try {
+        std.text.from_utf8_slice(buf[0u64..n.to_u64()])?
+    } catch {
+        std.Malformed { .. } => fail NetError.upstream("DNS_FAILED", "DNS 返回非 UTF-8")
+    }
+    let ips = text.split("\n")
+    if ips.is_empty() {
+        fail NetError.upstream("DNS_FAILED", "未解析到有效 IP：${parsed.host}")
+    }
+    for ip in ips {
+        if !is_public_ip_str(ip) {
+            fail NetError.blocked("SSRF 拦截：远程主机 ${parsed.host} 解析到非公网地址 ${ip}")
+        }
+    }
+}
+
+priv fn map_winhttp_err(rc: i32) -> NetError {
+    if rc == WINHTTP_ERR_CANCELLED {
+        return NetError.cancelled()
+    }
+    if rc == WINHTTP_ERR_TIMEOUT {
+        return NetError.timeout("上游响应超时（遵循超时不自动重发策略）")
+    }
+    NetError.upstream("WINHTTP_ERROR", "WinHTTP 请求失败（err=${rc}）")
+}
+
+pub fn cng_sha256_hex(data: [u8]) -> str needs { NetNative } fails { NetError } {
+    let out: [u8; 64] = [0u8; 64]
+    let dummy: [u8; 1] = [0u8]
+    let rc = if data.len() == 0u64 {
+        NetNative.sha256_bytes(dummy, 0u64, mut out)
+    } else {
+        NetNative.sha256_bytes(data, data.len(), mut out)
+    }
+    if rc != 0i32 {
+        fail NetError.upstream("CNG_SHA256_ERROR", "CNG SHA-256 计算失败 (rc=${rc})")
+    }
+    try {
+        std.text.from_utf8_slice(out)?
+    } catch {
+        std.Malformed { .. } => fail NetError.upstream("CNG_SHA256_ERROR", "CNG SHA-256 输出异常")
+    }
+}
+
+pub fn NetStream.open(req: StreamRequest) -> NetStream needs { NetNative } fails { NetError } {
+    let parsed = parse_outbound_url(req.url, req.allow_loopback_http)?
+    verify_dns_public_if_remote(parsed)?
+    let method_b = std.bytes.of_str(req.method)
+    let host_b = std.bytes.of_str(parsed.host)
+    let path_b = std.bytes.of_str(parsed.path_and_query)
+    let hdr_b = std.bytes.of_str(req.headers)
+    let body_b = std.bytes.of_str(req.body)
+    let dummy: [u8; 1] = [0u8]
+    let flags: u32 = (if parsed.is_https { 1u32 } else { 0u32 })
+        | (if req.disallow_redirects { 2u32 } else { 0u32 })
+    let out_h: [u64; 1] = [0u64]
+    let out_m: [u64; 2] = [0u64; 2]
+    let rc = NetNative.stream_open(
+        method_b.view_of(), method_b.len().to_i32(),
+        host_b.view_of(), host_b.len().to_i32(),
+        parsed.port,
+        path_b.view_of(), path_b.len().to_i32(),
+        if hdr_b.is_empty() { dummy[0u64..1u64] } else { hdr_b.view_of() }, hdr_b.len().to_i32(),
+        if body_b.is_empty() { dummy[0u64..1u64] } else { body_b.view_of() }, body_b.len().to_i32(),
+        req.connect_timeout_ms, req.recv_timeout_ms,
+        flags,
+        mut out_h,
+        mut out_m,
+    )
+    if rc != 0i32 || out_h[0u64] == 0u64 {
+        fail map_winhttp_err(rc)
+    }
+    NetStream {
+        raw: out_h[0u64],
+        http_status: out_m[0u64].to_u16(),
+        content_length: out_m[1u64],
+    }
+}
+
+pub fn NetStream.content_type(s: NetStream) -> str needs { NetNative } {
+    let buf: [u8; 128] = [0u8; 128]
+    let n = NetNative.stream_content_type(s.raw, mut buf, 128i32)
+    if n <= 0i32 { return "" }
+    std.text.from_utf8_slice(buf[0u64..n.to_u64()]) ?? ""
+}
+
+pub fn NetStream.read_chunk(s: NetStream, mut dst: [u8]) -> u64 needs { NetNative } fails { NetError } {
+    let rc = NetNative.stream_read(s.raw, mut dst, dst.len().to_i32())
+    if rc < 0i32 {
+        fail map_winhttp_err(rc)
+    }
+    rc.to_u64()
+}
+
+pub fn NetStream.cancel(s: NetStream) -> bool needs { NetNative } {
+    NetNative.stream_cancel(s.raw) != 0i32
+}
+
+pub fn NetStream.close(move s: NetStream) needs { NetNative } {
+    let NetStream { raw, .. } = s
+    NetNative.stream_close(raw)
+}
+
+pub fn DownloadJob.start(spec: DownloadSpec) -> DownloadJob needs { NetNative } fails { NetError } {
+    validate_sha256_hex_opt(spec.expected_sha256)?
+    if spec.dest_path.trim().is_empty() || spec.part_path.trim().is_empty() {
+        fail NetError.invalid("destPath 与 partPath 不能为空")
+    }
+    let parsed = parse_outbound_url(spec.url, spec.allow_loopback_http)?
+    verify_dns_public_if_remote(parsed)?
+    let host_b = std.bytes.of_str(parsed.host)
+    let path_b = std.bytes.of_str(parsed.path_and_query)
+    let dest_b = std.bytes.of_str(spec.dest_path)
+    let part_b = std.bytes.of_str(spec.part_path)
+    let sha_b = std.bytes.of_str(spec.expected_sha256)
+    let dummy: [u8; 1] = [0u8]
+    let flags: u32 = if parsed.is_https { 1u32 } else { 0u32 }
+    let out_h: [u64; 1] = [0u64]
+    let rc = NetNative.download_start(
+        host_b.view_of(), host_b.len().to_i32(),
+        parsed.port,
+        path_b.view_of(), path_b.len().to_i32(),
+        dest_b.view_of(), dest_b.len().to_i32(),
+        part_b.view_of(), part_b.len().to_i32(),
+        if sha_b.is_empty() { dummy[0u64..1u64] } else { sha_b.view_of() }, sha_b.len().to_i32(),
+        spec.expected_bytes,
+        spec.connect_timeout_ms, spec.recv_timeout_ms,
+        flags,
+        mut out_h,
+    )
+    if rc != 0i32 || out_h[0u64] == 0u64 {
+        fail NetError.upstream("DOWNLOAD_START_FAILED", "启动下载线程失败 (rc=${rc})")
+    }
+    DownloadJob { raw: out_h[0u64] }
+}
+
+pub fn DownloadJob.poll(j: DownloadJob) -> DownloadSnapshot needs { NetNative } {
+    let vals: [u64; 7] = [0u64; 7]
+    let sha_buf: [u8; 64] = [0u8; 64]
+    let err_buf: [u8; 256] = [0u8; 256]
+    let err_len = NetNative.download_poll(j.raw, mut vals, mut sha_buf, mut err_buf, 256i32)
+    let actual_sha = if sha_buf[0u64] != 0u8 {
+        std.text.from_utf8_slice(sha_buf) ?? ""
+    } else {
+        ""
+    }
+    let err_msg = if err_len > 0i32 {
+        std.text.from_utf8_slice(err_buf[0u64..err_len.to_u64()]) ?? ""
+    } else {
+        ""
+    }
+    DownloadSnapshot {
+        state: decode_download_state(vals[0u64]),
+        http_status: vals[1u64].to_u16(),
+        bytes_read: vals[2u64],
+        expected_bytes: vals[3u64],
+        cancel_requested: vals[4u64] != 0u64,
+        error_code: vals[5u64].to_u16(),
+        elapsed_us: vals[6u64],
+        actual_sha256: actual_sha,
+        error_message: err_msg,
+    }
+}
+
+pub fn DownloadJob.cancel(j: DownloadJob) -> bool needs { NetNative } {
+    NetNative.download_cancel(j.raw) != 0i32
+}
+
+pub fn DownloadJob.wait(j: DownloadJob, timeout_ms: u32) -> bool needs { NetNative } {
+    NetNative.download_wait(j.raw, timeout_ms) != 0i32
+}
+
+pub fn DownloadJob.close(move j: DownloadJob) needs { NetNative } {
+    let DownloadJob { raw } = j
+    NetNative.download_close(raw)
+}
+
+/// Safe, FFI-encapsulated Blood service boundary for outbound WinHTTP TLS, CNG SHA-256,
+/// streaming OpenAI Responses SSE decoding, and async verified file downloads.
+pub service NetRuntime {
+    fn sha256_hex(data: [u8]) -> str fails { NetError }
+    fn http_get_text(url: str, max_bytes: u64, allow_loopback_http: bool, timeout_ms: i32) -> (u16, str) fails { NetError }
+    fn stream_openai_responses(req: StreamRequest, speak_japanese: bool) -> ResponsesStreamSummary fails { NetError }
+    fn start_download(spec: DownloadSpec) -> DownloadJob fails { NetError }
+    fn poll_download(j: DownloadJob) -> DownloadSnapshot
+    fn cancel_download(j: DownloadJob) -> bool
+    fn wait_download(j: DownloadJob, timeout_ms: u32) -> bool
+    fn close_download(move j: DownloadJob)
+}
+
+priv fn process_sse_line(
+    line: str,
+    mut framer: huiyu_chat.SseFrameParser,
+    mut dec: huiyu_chat.ResponsesDecoder,
+    mut splitter: huiyu_chat.JapaneseVoiceSplitter,
+    speak_japanese: bool,
+    mut frames_read: u64,
+    mut saw_done: bool,
+    mut reasoning_text: str,
+    mut voice_evs: Vec<huiyu_chat.StreamEvent>,
+    mut tool_calls: Vec<huiyu_chat.ToolCallEvent>,
+) fails { NetError } {
+    let frame = try {
+        framer.push(line)?
+    } catch {
+        huiyu_chat.ChatError { code, message } => fail NetError.upstream(code, message)
+    }
+    match frame {
+        .Some(.Done) => {
+            saw_done = true
+        }
+        .Some(.Event { raw_json }) => {
+            frames_read += 1u64
+            let evs = try {
+                dec.decode(raw_json)?
+            } catch {
+                huiyu_chat.ChatError { code, message } => fail NetError.upstream(code, message)
+            }
+            for ev in move evs {
+                match ev {
+                    .Token { content } => splitter.push(content, speak_japanese, mut voice_evs)
+                    .Reasoning { content } => reasoning_text.push(content)
+                    .ToolCall { call } => tool_calls.push(call)
+                    .Done => { saw_done = true }
+                    _ => ()
+                }
+            }
+        }
+        .None => ()
+    }
+}
+
+pub layer NetRuntime.Native: NetRuntime needs { NetNative } {
+    fn sha256_hex(data: [u8]) -> str fails { NetError } {
+        cng_sha256_hex(data)?
+    }
+
+    fn http_get_text(url: str, max_bytes: u64, allow_loopback_http: bool, timeout_ms: i32) -> (u16, str) fails { NetError } {
+        let stream = NetStream.open(StreamRequest {
+            method: "GET",
+            url: url.clone(),
+            connect_timeout_ms: timeout_ms,
+            recv_timeout_ms: timeout_ms,
+            allow_loopback_http,
+        })?
+        defer NetStream.close(move stream)
+        let status = stream.http_status
+        let out = std.bytes.Bytes.new()
+        let chunk: [u8; 8192] = [0u8; 8192]
+        while true {
+            let n = stream.read_chunk(mut chunk)?
+            if n == 0u64 {
+                break
+            }
+            if out.len() + n > max_bytes {
+                fail NetError.upstream("RESPONSE_TOO_LARGE", "响应体超过最大限制")
+            }
+            out.push_bytes(chunk[0u64..n])
+        }
+        let body = try {
+            out.to_str()?
+        } catch {
+            std.Malformed { .. } => fail NetError.upstream("BAD_UTF8", "响应体非有效 UTF-8")
+        }
+        (status, body)
+    }
+
+    fn stream_openai_responses(req: StreamRequest, speak_japanese: bool) -> ResponsesStreamSummary fails { NetError } {
+        let stream = NetStream.open(req)?
+        defer NetStream.close(move stream)
+        let status = stream.http_status
+        if status < 200u16 || status >= 300u16 {
+            fail NetError.upstream("UPSTREAM_HTTP", "上游返回非 2xx 状态码 (${status})")
+        }
+        let framer = huiyu_chat.SseFrameParser.new()
+        let dec = huiyu_chat.ResponsesDecoder.new()
+        let splitter = huiyu_chat.JapaneseVoiceSplitter.new()
+        let voice_evs = Vec.new<huiyu_chat.StreamEvent>()
+        let tool_calls = Vec.new<huiyu_chat.ToolCallEvent>()
+        let reasoning_text = ""
+        let frames_read: u64 = 0u64
+        let saw_done = false
+
+        let line_buf = std.bytes.Bytes.new()
+        let raw_chunk: [u8; 8192] = [0u8; 8192]
+        while true {
+            let n = stream.read_chunk(mut raw_chunk)?
+            if n == 0u64 {
+                break
+            }
+            let start: u64 = 0u64
+            for i in 0u64..n {
+                if raw_chunk[i] == '\n' {
+                    if i > start {
+                        line_buf.push_bytes(raw_chunk[start..i])
+                    }
+                    let line = try {
+                        line_buf.to_str()?
+                    } catch {
+                        std.Malformed { .. } => fail NetError.upstream("INVALID_SSE", "SSE 行含非法 UTF-8")
+                    }
+                    line_buf.clear()
+                    process_sse_line(
+                        line,
+                        mut framer,
+                        mut dec,
+                        mut splitter,
+                        speak_japanese,
+                        mut frames_read,
+                        mut saw_done,
+                        mut reasoning_text,
+                        mut voice_evs,
+                        mut tool_calls,
+                    )?
+                    start = i + 1u64
+                }
+            }
+            if start < n {
+                line_buf.push_bytes(raw_chunk[start..n])
+            }
+            if line_buf.len() > huiyu_chat.SSE_FRAME_LIMIT {
+                fail NetError.upstream("STREAM_BUDGET", "单行 SSE 超出预算")
+            }
+        }
+        if !line_buf.is_empty() {
+            let tail = try { line_buf.to_str()? } catch { std.Malformed { .. } => fail NetError.upstream("INVALID_SSE", "SSE 尾行含非法 UTF-8") }
+            process_sse_line(
+                tail,
+                mut framer,
+                mut dec,
+                mut splitter,
+                speak_japanese,
+                mut frames_read,
+                mut saw_done,
+                mut reasoning_text,
+                mut voice_evs,
+                mut tool_calls,
+            )?
+        }
+        try {
+            framer.end(saw_done || dec.completed)?
+        } catch {
+            huiyu_chat.ChatError { code, message } => fail NetError.upstream(code, message)
+        }
+        splitter.finish(speak_japanese, mut voice_evs)
+
+        let display_text = ""
+        let speech_chunks = Vec.new<str>()
+        let full_speech = ""
+        let emotions = Vec.new<str>()
+        for ev in move voice_evs {
+            match ev {
+                .Token { content } => display_text.push(content)
+                .JapaneseSpeechChunk { content } => {
+                    if !content.is_empty() {
+                        if huiyu_chat.infer_irodori_cue_emotion(content) is .Some(emo) {
+                            emotions.push(emo)
+                        }
+                        speech_chunks.push(content)
+                    }
+                }
+                .JapaneseSpeech { content } => full_speech = content
+                _ => ()
+            }
+        }
+        ResponsesStreamSummary {
+            http_status: status,
+            completed: dec.completed || saw_done,
+            display_text,
+            reasoning_text,
+            speech_chunks,
+            full_speech,
+            emotions,
+            tool_calls,
+            frames_read,
+        }
+    }
+
+    fn start_download(spec: DownloadSpec) -> DownloadJob fails { NetError } {
+        DownloadJob.start(spec)?
+    }
+
+    fn poll_download(j: DownloadJob) -> DownloadSnapshot {
+        j.poll()
+    }
+
+    fn cancel_download(j: DownloadJob) -> bool {
+        j.cancel()
+    }
+
+    fn wait_download(j: DownloadJob, timeout_ms: u32) -> bool {
+        j.wait(timeout_ms)
+    }
+
+    fn close_download(move j: DownloadJob) {
+        DownloadJob.close(move j)
+    }
+}

@@ -142,3 +142,56 @@ test "chat_cli_routes handles Tavern card validation, Irodori Japanese splitter,
     let resp4 = handle_cli_validate_body(b4.view_of())
     assert resp4.status == 403u16
 }
+
+test "NetDownloadService enforces SSRF guard, loopback HTTP opt-in, and SHA-256 validation" {
+    provide {
+        huiyu_net_ffi.NetNative,
+        huiyu_net_ffi.NetRuntime.Native,
+        NetDownloadService.Live,
+    } {
+        let ssrf_blocked = try {
+            let _ = NetDownloadService.start(StartDownloadRequest {
+                url: "https://169.254.169.254/latest/meta-data/",
+                dest_path: "unused.bin",
+                part_path: "unused.bin.part",
+            })?
+            false
+        } catch {
+            huiyu_net_ffi.NetError { status, code, .. } => status == 403u16 && code == "SSRF_BLOCKED"
+        }
+        assert ssrf_blocked
+
+        let http_loopback_denied = try {
+            let _ = NetDownloadService.start(StartDownloadRequest {
+                url: "http://127.0.0.1:18804/model.safetensors",
+                dest_path: "unused.bin",
+                part_path: "unused.bin.part",
+                allow_loopback_http: false,
+            })?
+            false
+        } catch {
+            huiyu_net_ffi.NetError { status, .. } => status == 400u16
+        }
+        assert http_loopback_denied
+
+        let bad_sha = try {
+            let _ = NetDownloadService.start(StartDownloadRequest {
+                url: "http://127.0.0.1:18804/model.safetensors",
+                dest_path: "unused.bin",
+                part_path: "unused.bin.part",
+                expected_sha256: "not-a-valid-sha256",
+                allow_loopback_http: true,
+            })?
+            false
+        } catch {
+            huiyu_net_ffi.NetError { status, .. } => status == 400u16
+        }
+        assert bad_sha
+
+        assert NetDownloadService.get_status("missing") is .None
+        assert !NetDownloadService.cancel("missing")
+
+        let h = huiyu_net_ffi.NetRuntime.sha256_hex(std.bytes.of_str("abc").view_of())?
+        assert h == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    }
+}

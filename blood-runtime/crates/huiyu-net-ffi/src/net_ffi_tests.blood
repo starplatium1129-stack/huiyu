@@ -1,0 +1,41 @@
+namespace huiyu_net_ffi
+
+test "CNG SHA-256 matches NIST test vectors and SSRF public-IP filter matches Rust network.rs 1:1" {
+    provide { NetNative, NetRuntime.Native } {
+        let empty: [u8; 0] = []
+        assert(NetRuntime.sha256_hex(empty)? == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+
+        let abc = std.bytes.of_str("abc")
+        assert(NetRuntime.sha256_hex(abc.view_of())? == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+    }
+
+    // IPv4 public vs reserved/private/loopback/CGNAT
+    assert(is_public_ip_str("8.8.8.8"))
+    assert(is_public_ip_str("1.1.1.1"))
+    assert(!is_public_ip_str("127.0.0.1"))
+    assert(!is_public_ip_str("10.0.0.1"))
+    assert(!is_public_ip_str("172.16.5.1"))
+    assert(!is_public_ip_str("192.168.1.1"))
+    assert(!is_public_ip_str("100.64.0.1"))
+    assert(!is_public_ip_str("169.254.169.254"))
+    assert(!is_public_ip_str("224.0.0.1"))
+
+    // IPv6 public global unicast vs loopback/link-local/doc/6to4
+    assert(is_public_ip_str("2606:4700:4700::1111"))
+    assert(!is_public_ip_str("::1"))
+    assert(!is_public_ip_str("fe80::1"))
+    assert(!is_public_ip_str("fc00::1"))
+    assert(!is_public_ip_str("2001:db8::1"))
+    assert(!is_public_ip_str("2002:0102:0304::1"))
+
+    // Outbound URL strictness
+    let ok_https = parse_outbound_url("https://api.openai.com/v1/responses", false)?
+    assert(ok_https.is_https && ok_https.port == 443u16 && ok_https.host == "api.openai.com")
+
+    let ok_local = parse_outbound_url("http://127.0.0.1:18805/v1/responses?stream=true", true)?
+    assert(!ok_local.is_https && ok_local.is_loopback && ok_local.port == 18805u16)
+
+    assert((try parse_outbound_url("http://api.openai.com/v1", true)).is_err())
+    assert((try parse_outbound_url("https://user:pass@api.openai.com/v1", false)).is_err())
+    assert((try parse_outbound_url("https://api.openai.com/v1#frag", false)).is_err())
+}
