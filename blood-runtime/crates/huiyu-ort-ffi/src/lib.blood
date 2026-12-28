@@ -93,6 +93,16 @@ pub extern service OrtNative {
         @ptr mut out_logits: [f32],
         out_cap: u32,
     ) -> i32 = "huiyu_ort_pixai_tagger_rgb"
+    fn clipseg_infer(
+        handle: u64,
+        @ptr rgb: [u8],
+        width: u32,
+        height: u32,
+        @ptr input_ids: [i64],
+        @ptr attention_mask: [i64],
+        n_phrases: u32,
+        @ptr mut out_logits: [f32],
+    ) -> i32 = "huiyu_ort_clipseg_infer"
 }
 
 /// Linear native ONNX Runtime session handle. Must be closed via `OrtSession.close(move s)`.
@@ -209,6 +219,7 @@ pub service OrtRuntime {
     fn cancel_session(s: LeasedOrtSession) -> bool
     fn run_manga_line(s: LeasedOrtSession, rgb: [u8], width: u32, height: u32) -> Vec<u8> fails { OrtError }
     fn run_pixai_logits(s: LeasedOrtSession, rgb: [u8], width: u32, height: u32) -> Vec<f32> fails { OrtError }
+    fn run_clipseg_logits(s: LeasedOrtSession, rgb: [u8], width: u32, height: u32, input_ids: [i64], attention_mask: [i64], n_phrases: u32) -> Vec<f32> fails { OrtError }
 }
 
 pub layer OrtRuntime.Native: OrtRuntime needs { OrtNative, huiyu_gpu_ffi.GpuRuntime } {
@@ -273,6 +284,34 @@ pub layer OrtRuntime.Native: OrtRuntime needs { OrtNative, huiyu_gpu_ffi.GpuRunt
             fail OrtError.cancelled()
         }
         if rc != PIXAI_CLASSES.to_i32() {
+            fail OrtError.runtime(read_last_error())
+        }
+        out
+    }
+
+    fn run_clipseg_logits(
+        s: LeasedOrtSession,
+        rgb: [u8],
+        width: u32,
+        height: u32,
+        input_ids: [i64],
+        attention_mask: [i64],
+        n_phrases: u32,
+    ) -> Vec<f32> fails { OrtError } {
+        let expected_rgb = width.to_u64() * height.to_u64() * 3u64
+        let expected_toks = n_phrases.to_u64() * CLIPSEG_CONTEXT
+        if width == 0u32 || height == 0u32 || rgb.len() != expected_rgb || n_phrases == 0u32 || input_ids.len() != expected_toks || attention_mask.len() != expected_toks {
+            fail OrtError.invalid("CLIPSeg input dimensions mismatch")
+        }
+        let out = Vec.filled<f32>(CLIPSEG_AREA, 0.0f32)
+        let rc = OrtNative.clipseg_infer(
+            s.session.raw, rgb, width, height, input_ids, attention_mask, n_phrases,
+            mut out.items.slice_mut(0u64, CLIPSEG_AREA),
+        )
+        if rc == -499i32 {
+            fail OrtError.cancelled()
+        }
+        if rc != CLIPSEG_AREA.to_i32() {
             fail OrtError.runtime(read_last_error())
         }
         out

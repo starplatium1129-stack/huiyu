@@ -1,8 +1,8 @@
 # 绘遇实测数据存档
 
-汇总已核验的同机性能实测、显存数据、安装包体积对照、**已证伪的负面结论**（避免重复踩坑）以及面向智能体文本的盲法消融结果。
+汇总已核验同机性能、显存、包体对照、**已证伪负面结论**与智能体盲法消融结果。
 
-> **口径声明**：除显式标明 Linux CPU / 无头 Chromium 的条目外，Windows GPU 数据均采自同一台开发机：**RTX 4070 Ti SUPER 16 GB（SM 8.9）、CUDA 12.8、32 GB RAM、i5-12600KF**。单机样本不直接外推至实体 6/8 GB 显卡、其他驱动或未测模型。
+> **口径**：未注明者均采自 **RTX 4070 Ti SUPER 16GB (SM89) / CUDA 12.8 / 32GB / i5-12600KF**，不直接外推至 6/8GB 显卡或未测环境。
 
 ---
 
@@ -77,7 +77,7 @@
 - **`panic = "abort"` 破坏 `catch_unwind`**：实证致图库与 Live2D 恢复失效，保留 `unwind`。
 - **`sha2` 换 `aws-lc-rs` 与 4 MiB 缓冲无增益**：256 MiB 内存 `2,056` vs `2,053 MB/s`；热文件 4 MiB（`167.21 ms`）略慢于 256 KiB（`162.09 ms`）。
 - **图像与 SQLite 局部反优化**：`MangaScreen` `gaussian` 条带 `4.87→6.64 ms`、`box_blur` `7.60→7.59 ms`；手写 AVX2 PNG `Up`（`1.48 ms`）慢于 LLVM（`1.25 ms`）；`tasks::read_summaries` `json_each`（`0.709 ms`）慢于 `prepare_cached`（`0.575 ms`）；`character-chat.json` 并行解（`11.6 ms`）慢于 `json_object`（`11.1 ms`）；Windows 维持 `PRAGMA mmap_size=0` 防 `ERROR_USER_MAPPED_FILE`。
-- **单机空白**：缺 Python 显存与 MOSS 基线；6/8 GB 显卡、RTX 30/50 及慢盘断电待真机补测。
+- **空白**：缺 Python 显存/MOSS 基线；6/8GB、RTX 30/50、慢盘断电待补测。
 
 ---
 
@@ -97,7 +97,7 @@
 
 ## 6. 全栈运行时、存储、图像、推理与前端实测（2026-12-26）
 
-以下数据均采自同机 Release 串行隔离基准或真实构建产物（`dist/.vite/manifest.json`）；数值与图像类优化全部通过逐字节/逐像素 **bit-exact（`max_diff = 0`）** 校验。
+同机 Release 串行基准或真实构建产物（`dist/.vite/manifest.json`）；数值与图像优化均通过 **bit-exact（`max_diff=0`）** 校验。
 
 ### 6.1 SQLite 统计信息、索引与热查询（`57f0056d3`，真实 195–224 MB 目录库）
 
@@ -164,7 +164,7 @@
 
 **#1** `catalogParse.worker`(129.9K)+`DATA_VERSION`缓存；**#2** `aics_kv_store` v2+5索引；**#3** WebGL2 TF粒子；**#4** `aics_chat_char_v1:*`+`markRaw`+`galleryExport.worker`(3.0K)；**#5** `draftRevision`；**#7** QQ原生WS(6测)；**#8** SHM HMAC+Keep-Alive；**#12** 并发导出+单遍校验+Ada复用DLL。
 
-## 8. Blood 0.0.25 迁移（2026-12-27，`exp/blood-migration`）
+## 8. Blood 0.0.25 迁移（`exp/blood-migration`，2026-12-27–28）
 
 - **1 `MangaScreen`**(1536×2048 16t,0差)：Blood **185.9ms**(DLL 193.7)；反哺Rust **194.8→128.1ms**。
 - **2 `pkg/http` vs `axum`**(808K/5.1M,c1/16)：health **39.5/61.8k** vs 35/103k；list **33.4/53.4k** vs 22/94k；POST 19.2/49.4k vs 31/100k。
@@ -176,7 +176,8 @@
 - **8 `P3-1~3` `sd-cpp-ffi`+SSE**(Anima `832×1216`)：**607万RGB`max_diff=0`**：冷 **77**/111ms、热 **2,950**/2,949ms、取消 **2.22**/3ms；HTTP热 **2,977ms**、`preview`3帧、LoRA **3,398ms**、`img2img` **2,608ms**、`inpaint` **3,164ms**。
 - **9 `P3-4` 目录写**(195M WAL双池)：补丁 **0.85**/1.74ms(**2.05×**)、新建 **6.09**/6.47ms、10批 **8.56**/9.13ms、**双向`HYZ1`**；HTTP **1.12ms**(并发browse **1.72ms**)。
 - **10 `P2-E` `chat`+`cli`(`caps:[]`,5/5胜)**：`nene.json` **2.1**/8.2µs(**3.9×**)、24世界书 **11.1**/26.5µs、日语+Irodori **5.7**/9.7µs、SSE **2.5**/5.6µs、CLI **0.8**/1.2µs。
-- **11 `P3-5` `net-ffi`(WinHTTP+CNG+SSRF)**：32M SHA256 **15.40ms(2,077.6M/s)** 持平`aws-lc-rs`；9场景E2E全过：32M下 **69.2ms(462.6M/s)**、50%续传 **54.7ms**、超时504(0重试)、IMDS 403、取消→SSE **19.3ms**。
-- **12 `P3-6` `ort-ffi`(1024×1536)**：MangaLine(DML)冷 **555**/1,013ms、热 **157.8**/158.0ms(**41.2×**CPU),`max_diff=1`；PixAI(WebGPU,30,877类)热 **437ms**(排榜 **0.97ms**),Top8 8/8一致(`rating:g 0.8115`)；`unload`租约归0。
+- **11 `P3-5` `net-ffi`(WinHTTP+CNG+SSRF)**：32M SHA256 **15.40ms(2,077.6M/s)** 持平`aws-lc-rs`；9场景E2E：32M下 **69.2ms(462.6M/s)**、50%续传 **54.7ms**、超时504(0重试)、IMDS 403、取消→SSE **19.3ms**。
+- **12 `P3-6` `ort-ffi`(1024×1536)**：MangaLine(DML)冷 **555**/1,013ms、热 **157.8**/158.0ms(**41.2×**CPU),`max_diff=1`；PixAI(WebGPU,30,877类)热 **437ms**(排榜 **0.97ms**),Top8一致(`rating:g 0.8115`)；`unload`租约归0。
 - **13 `P4-1~3` 桌面壳+双轨桥(466K零Rust Win32+WV2)**：`bloodShellAdapter`(+1.5K,0改`.vue`),双窗 **20.2M / nav 221ms**,`desktop_bootstrap`+`.window-controls`/托盘/伴侣窗/`IFileOpenDialog`/0孤儿全过。
-- **14 `v0.1` 体验版(55/55测,0 lint)**：`scripts/launch-blood-v01.ps1`一键拉起首页(`绘遇 · HUIYU`)；工作区401+无损设置/分块保存/画廊/缩略图、扫描8`sdcpp`+MoSR 2×/4×(CUDA **96ms**,租约归0)、WebGPU反推(**2,096ms**,41标签)、DML线稿(**883ms**,609K PNG)、DPAPI零明文密钥全绿。
+- **14 `v0.1`(55/55测,0 lint)**：`launch-blood-v01.ps1`拉起首页；工作区401+无损/分块/画廊/缩略图、8`sdcpp`+MoSR 2×/4×(CUDA **96ms**)、WebGPU反推(**2,096ms**,41签)、DML线稿(**883ms**,609K)、DPAPI零明文全绿。
+- **15 `P0`全闭环(19 crates,68/68测,0 lint)**：P0-1 WAL库50写 **368.4ms**(7.37ms/条)、FTS5中文 **0.65ms**、画廊过滤 **0.51ms**、VACUUM备份 **24.26ms**、旧Tauri导入 **2.98ms**(保未知字段)、强杀恢复1/1(`TASK_AWAITING_RESUME`,0重发)；P0-2 自检 **50.7ms**(4070TiS)、4M WinHTTP+CNG **149.9ms**、Minisign RFC8032+`bsdtar`防ZipSlip；P0-3 扫13底模+16LoRA、SnapRef硬门禁(MOSS v4→400,Anima v3未下→424)、CLIPSeg BPE(49,408词)冷 **7.6ms**/热 **0.60ms**、MangaScreen 512 **33ms**；SeedVR2 7B INT8与SnapRef双后端实权待权重与Vulkan SDK。

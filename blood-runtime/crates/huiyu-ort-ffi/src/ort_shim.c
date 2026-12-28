@@ -53,7 +53,8 @@ typedef enum {
 } OrtMemType;
 
 typedef enum {
-    ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT = 1
+    ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT = 1,
+    ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64 = 7
 } OnnxElementType;
 
 // Verified native Windows 0-based slot indices inside `struct OrtApi` (API v17, 276 slots).
@@ -921,4 +922,111 @@ int32_t huiyu_ort_pixai_tagger_rgb(
     memcpy(out_logits, out_f32, out_cnt * sizeof(float));
     free(out_f32);
     return (int32_t)out_cnt;
+}
+
+int32_t huiyu_ort_clipseg_infer(
+    uint64_t handle,
+    const uint8_t *rgb,
+    uint32_t width,
+    uint32_t height,
+    const int64_t *input_ids,
+    const int64_t *attention_mask,
+    uint32_t n_phrases,
+    float *out_logits_352x352
+) {
+    if (!handle || !rgb || !input_ids || !attention_mask || !out_logits_352x352
+        || width == 0 || height == 0 || n_phrases == 0 || n_phrases > 32u) {
+        set_last_err("invalid arguments to clipseg_infer");
+        return -1;
+    }
+    HuiyuOrtSession *wrap = (HuiyuOrtSession *)(uintptr_t)handle;
+    const uint32_t SIDE = 352u;
+    const size_t PLANE = (size_t)SIDE * (size_t)SIDE;
+
+    uint8_t *resized = (uint8_t *)malloc(PLANE * 3u);
+    float *pixel_values = (float *)malloc((size_t)n_phrases * 3u * PLANE * sizeof(float));
+    if (!resized || !pixel_values) {
+        free(resized); free(pixel_values);
+        set_last_err("out of memory in clipseg_infer");
+        return -2;
+    }
+    resize_rgb_triangle(rgb, width, height, resized, SIDE, SIDE);
+
+    // CLIP standard normalization mean=(0.48145466, 0.4578275, 0.40821073), std=(0.26862954, 0.26130258, 0.27577711)
+    const float mean[3] = { 0.48145466f, 0.4578275f, 0.40821073f };
+    const float inv_std[3] = { 1.0f / 0.26862954f, 1.0f / 0.26130258f, 1.0f / 0.27577711f };
+    for (size_t i = 0; i < PLANE; ++i) {
+        pixel_values[i] = ((float)resized[i * 3u + 0u] / 255.0f - mean[0]) * inv_std[0];
+        pixel_values[PLANE + i] = ((float)resized[i * 3u + 1u] / 255.0f - mean[1]) * inv_std[1];
+        pixel_values[2u * PLANE + i] = ((float)resized[i * 3u + 2u] / 255.0f - mean[2]) * inv_std[2];
+    }
+    free(resized);
+    for (uint32_t b = 1u; b < n_phrases; ++b) {
+        memcpy(pixel_values + (size_t)b * 3u * PLANE, pixel_values, 3u * PLANE * sizeof(float));
+    }
+
+    int64_t ids_shape[2] = { (int64_t)n_phrases, 77 };
+    int64_t px_shape[4] = { (int64_t)n_phrases, 3, (int64_t)SIDE, (int64_t)SIDE };
+    OrtValue *t_ids = NULL, *t_mask = NULL, *t_px = NULL;
+    OrtStatusPtr st = NULL;
+
+    st = ORT_FN(g_ort_api, ORT_SLOT_CreateTensorWithDataAsOrtValue, FnCreateTensorWithData)(
+        g_cpu_mem, (void *)input_ids, (size_t)n_phrases * 77u * sizeof(int64_t),
+        ids_shape, 2, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64, &t_ids
+    );
+    if (check_ort_status(st, "CreateTensor(input_ids)") != 0) { free(pixel_values); return -3; }
+
+    st = ORT_FN(g_ort_api, ORT_SLOT_CreateTensorWithDataAsOrtValue, FnCreateTensorWithData)(
+        g_cpu_mem, (void *)attention_mask, (size_t)n_phrases * 77u * sizeof(int64_t),
+        ids_shape, 2, ONNX_TENSOR_ELEMENT_DATA_TYPE_INT64, &t_mask
+    );
+    if (check_ort_status(st, "CreateTensor(attention_mask)") != 0) {
+        ORT_FN(g_ort_api, ORT_SLOT_ReleaseValue, FnReleasePtr)(t_ids);
+        free(pixel_values); return -4;
+    }
+
+    st = ORT_FN(g_ort_api, ORT_SLOT_CreateTensorWithDataAsOrtValue, FnCreateTensorWithData)(
+        g_cpu_mem, (void *)pixel_values, (size_t)n_phrases * 3u * PLANE * sizeof(float),
+        px_shape, 4, ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT, &t_px
+    );
+    if (check_ort_status(st, "CreateTensor(pixel_values)") != 0) {
+        ORT_FN(g_ort_api, ORT_SLOT_ReleaseValue, FnReleasePtr)(t_ids);
+        ORT_FN(g_ort_api, ORT_SLOT_ReleaseValue, FnReleasePtr)(t_mask);
+        free(pixel_values); return -5;
+    }
+
+    const char *in_names[3] = { "input_ids", "pixel_values", "attention_mask" };
+    const OrtValue *inputs[3] = { t_ids, t_px, t_mask };
+    const char *out_names[1] = { "logits" };
+    OrtValue *outputs[1] = { NULL };
+
+    st = ORT_FN(g_ort_api, ORT_SLOT_Run, FnRun)(
+        wrap->session, wrap->run_opts, in_names, inputs, 3, out_names, 1, outputs
+    );
+    ORT_FN(g_ort_api, ORT_SLOT_ReleaseValue, FnReleasePtr)(t_ids);
+    ORT_FN(g_ort_api, ORT_SLOT_ReleaseValue, FnReleasePtr)(t_mask);
+    ORT_FN(g_ort_api, ORT_SLOT_ReleaseValue, FnReleasePtr)(t_px);
+    free(pixel_values);
+    if (check_ort_status(st, "Run(clipseg)") != 0) {
+        return -6;
+    }
+
+    float *raw_out = NULL;
+    st = ORT_FN(g_ort_api, ORT_SLOT_GetTensorMutableData, FnGetTensorMutableData)(outputs[0], (void **)&raw_out);
+    if (check_ort_status(st, "GetTensorMutableData(clipseg)") != 0 || !raw_out) {
+        ORT_FN(g_ort_api, ORT_SLOT_ReleaseValue, FnReleasePtr)(outputs[0]);
+        return -7;
+    }
+
+    // Average logits across all phrases
+    float inv_n = 1.0f / (float)n_phrases;
+    for (size_t i = 0; i < PLANE; ++i) {
+        float acc = 0.0f;
+        for (uint32_t b = 0u; b < n_phrases; ++b) {
+            acc += raw_out[(size_t)b * PLANE + i];
+        }
+        out_logits_352x352[i] = acc * inv_n;
+    }
+    ORT_FN(g_ort_api, ORT_SLOT_ReleaseValue, FnReleasePtr)(outputs[0]);
+    return (int32_t)PLANE;
 }

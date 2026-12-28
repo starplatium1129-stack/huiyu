@@ -1,0 +1,210 @@
+namespace huiyu_contracts
+
+// Pure contracts (`caps: []`) for multi-model orchestration, next-gen upscaler tiers
+// (MoSR / SeedVR2 7B INT8 / optional Kandinsky ImageSR 2.0 Flash 2B / legacy UltraSharp & Remacri),
+// and strict Anima SnapRef v3 hard-gate validation (Anima v3 ONLY; explicitly rejects MOSS v4, no silent fallback).
+
+@derive(std.Json, Copy, Eq, Show)
+pub enum BaseModelFamily {
+    AnimaV1
+    AnimaV3
+    MossV4
+    QwenImage
+    Flux
+    Krea
+    Unknown
+}
+
+pub fn BaseModelFamily.as_str(f: BaseModelFamily) -> str {
+    match f {
+        .AnimaV1 => "anima-v1"
+        .AnimaV3 => "anima-v3"
+        .MossV4 => "moss-v4"
+        .QwenImage => "qwen-image"
+        .Flux => "flux"
+        .Krea => "krea"
+        .Unknown => "unknown"
+    }
+}
+
+pub fn classify_base_model_family(model_id: str) -> BaseModelFamily {
+    let lower = model_id.trim()
+    if lower.contains("moss") || lower.contains("MOSS") {
+        return .MossV4
+    }
+    if lower.contains("qwen") || lower.contains("Qwen") {
+        return .QwenImage
+    }
+    if lower.contains("flux") || lower.contains("Flux") {
+        return .Flux
+    }
+    if lower.contains("krea") || lower.contains("Krea") {
+        return .Krea
+    }
+    if lower.contains("anima") || lower.contains("Anima") {
+        if lower.contains("v3") || lower.contains("-3.") || lower.contains("_3.") || lower.contains("anima3") {
+            return .AnimaV3
+        }
+        return .AnimaV1
+    }
+    .Unknown
+}
+
+@derive(std.Json, Copy, Eq, Show)
+pub enum SnapRefMode {
+    SingleCharacter
+    DualCharacter
+    StyleTransfer
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SnapRefValidationRequest {
+    pub base_model_id: str
+    pub ref_image_count: u32
+    pub mode: str = "single-character"
+    pub weight: f64 = 1.0f64
+    pub low_vram_mode: bool = true
+    pub backend: str = "cuda0"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SnapRefValidationError {
+    pub code: str
+    pub message: str
+    pub base_model_family: str
+}
+
+/// HARD GATE #1: Strictly restricts Anima SnapRef v3 (`snapref_v3.safetensors`) to `AnimaV3` base models ONLY.
+/// Explicitly rejects `MossV4`, `AnimaV1`, `QwenImage`, `Flux`, and `Unknown` with zero silent fallback.
+pub fn validate_snapref_v3_gate(req: SnapRefValidationRequest) -> Result<SnapRefMode, SnapRefValidationError> {
+    let fam = classify_base_model_family(req.base_model_id)
+    if fam != .AnimaV3 {
+        let fam_str = fam.as_str()
+        let msg = if fam == .MossV4 {
+            "Anima SnapRef v3 is strictly incompatible with MOSS v4 base models (silent fallback is forbidden)"
+        } else {
+            "Anima SnapRef v3 requires an Anima v3 base model; got ${fam_str} (${req.base_model_id})"
+        }
+        return .Err(SnapRefValidationError {
+            code: "SNAPREF_UNSUPPORTED_BASE_MODEL",
+            message: msg,
+            base_model_family: fam_str,
+        })
+    }
+    if req.ref_image_count == 0u32 || req.ref_image_count > 2u32 {
+        return .Err(SnapRefValidationError {
+            code: "SNAPREF_INVALID_REF_COUNT",
+            message: "Anima SnapRef v3 supports 1 or 2 reference images",
+            base_model_family: fam.as_str(),
+        })
+    }
+    if req.weight < 0.05f64 || req.weight > 2.0f64 {
+        return .Err(SnapRefValidationError {
+            code: "SNAPREF_INVALID_WEIGHT",
+            message: "SnapRef attention injection weight must be within [0.05, 2.0]",
+            base_model_family: fam.as_str(),
+        })
+    }
+    if req.backend != "cuda0" && req.backend != "cuda" && req.backend != "vulkan0" && req.backend != "vulkan" {
+        return .Err(SnapRefValidationError {
+            code: "SNAPREF_UNSUPPORTED_BACKEND",
+            message: "SnapRef v3 requires verified CUDA or Vulkan backend",
+            base_model_family: fam.as_str(),
+        })
+    }
+    if req.mode == "dual-character" {
+        if req.ref_image_count != 2u32 {
+            return .Err(SnapRefValidationError {
+                code: "SNAPREF_DUAL_REQUIRES_TWO_REFS",
+                message: "dual-character mode requires exactly 2 reference images",
+                base_model_family: fam.as_str(),
+            })
+        }
+        return .Ok(.DualCharacter)
+    }
+    if req.mode == "style-transfer" {
+        return .Ok(.StyleTransfer)
+    }
+    .Ok(.SingleCharacter)
+}
+
+@derive(std.Json, Copy, Eq, Show)
+pub enum UpscalerEngineKind {
+    EsrganMosr
+    SeedVr2Diffusion
+    KandinskyFlashSr
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct UpscalerPresetSpec {
+    pub id: str
+    pub engine: UpscalerEngineKind
+    pub default_scale: u32
+    pub supports_video: bool
+    pub legacy_compat: bool
+    pub vram_estimate_mb: u64
+}
+
+pub fn resolve_upscaler_preset(name: str) -> UpscalerPresetSpec {
+    if name == "seedvr2-7b-int8" || name == "seedvr2" {
+        return UpscalerPresetSpec {
+            id: "seedvr2-7b-int8",
+            engine: .SeedVr2Diffusion,
+            default_scale: 2u32,
+            supports_video: true,
+            legacy_compat: false,
+            vram_estimate_mb: 9200u64,
+        }
+    }
+    if name == "kandinsky-imagesr-2b" || name == "kandinsky-sr" {
+        return UpscalerPresetSpec {
+            id: "kandinsky-imagesr-2b",
+            engine: .KandinskyFlashSr,
+            default_scale: 2u32,
+            supports_video: false,
+            legacy_compat: false,
+            vram_estimate_mb: 5120u64,
+        }
+    }
+    if name == "4xNomos2_hq_mosr" || name == "mosr-photo" {
+        return UpscalerPresetSpec {
+            id: "4xNomos2_hq_mosr",
+            engine: .EsrganMosr,
+            default_scale: 4u32,
+            supports_video: false,
+            legacy_compat: false,
+            vram_estimate_mb: 1024u64,
+        }
+    }
+    if name == "4x-UltraSharp" || name == "ultrasharp-4x" {
+        return UpscalerPresetSpec {
+            id: "4x-UltraSharp",
+            engine: .EsrganMosr,
+            default_scale: 4u32,
+            supports_video: false,
+            legacy_compat: true,
+            vram_estimate_mb: 1024u64,
+        }
+    }
+    if name == "Remacri" || name == "remacri-4x" {
+        return UpscalerPresetSpec {
+            id: "Remacri",
+            engine: .EsrganMosr,
+            default_scale: 4u32,
+            supports_video: false,
+            legacy_compat: true,
+            vram_estimate_mb: 1024u64,
+        }
+    }
+    UpscalerPresetSpec {
+        id: "2x-AnimeSharpV2_MoSR_Sharp",
+        engine: .EsrganMosr,
+        default_scale: 2u32,
+        supports_video: false,
+        legacy_compat: false,
+        vram_estimate_mb: 1024u64,
+    }
+}

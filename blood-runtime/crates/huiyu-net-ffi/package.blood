@@ -8,7 +8,7 @@ Package {
     ffi: Ffi {
         symbols: ["huiyu_net_*"]
         windows: Link {
-            c_sources: ["src/net_shim.c"]
+            c_sources: ["src/net_shim.c", "src/minisign_shim.c"]
             libs: ["winhttp", "bcrypt", "ws2_32", "crypt32"]
         }
     }

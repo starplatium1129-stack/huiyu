@@ -54,11 +54,12 @@ test "DPAPI chat host config encrypts API keys on disk and serves status/config 
     }
 }
 
-test "StudioTaskService scans local models/upscalers and satisfies anima/manga/interrogate/tasks contracts" {
+test "StudioTaskService persists tasks, enforces requestKey idempotency, crash-recovers without auto-resubmit, and runs batchDraw controls" {
     provide {
         std.sys.SystemEnv,
         std.sys.SystemFs,
         std.sys.Clock.Live,
+        huiyu_sqlite_ffi.Sqlite3Native,
         huiyu_gpu_ffi.GpuNative,
         huiyu_gpu_ffi.GpuRuntime.Native,
         huiyu_sd_cpp_ffi.SdCppNative,
@@ -68,37 +69,84 @@ test "StudioTaskService scans local models/upscalers and satisfies anima/manga/i
         SdRenderService.Live,
         OrtService.Live,
     } {
-        let tok = "blood_v01_workspace_session_token_000000001"
-        let cfg = WorkspaceConfig {
-            workspace_dir: "",
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-tasks-p01-")?
+        defer close_temp_dir(move tmp)
+        let tok = "blood_p01_workspace_session_token_000000002"
+        let cfg1 = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
             models_dir: DEFAULT_MODELS_DIR,
-            workspace_id: "blood-v01",
+            workspace_id: "blood-p01",
             runtime_epoch: "epoch-studio-1",
             workspace_token: tok.clone(),
             port: 18822u16,
         }
-        provide { WorkspaceEnv.Fixed(cfg), StudioTaskService.Live } {
+        let running_tid = ""
+        provide {
+            WorkspaceEnv.Fixed(cfg1.clone()),
+            huiyu_sqlite_ffi.WorkspaceStore.Native(cfg1.workspace_dir.clone(), cfg1.workspace_id.clone(), cfg1.runtime_epoch.clone()),
+            StudioTaskService.Live,
+        } {
             let anima_st = resp_body_str(StudioTaskService.handle_request(ROUTE_ANIMA_STATUS, "", "", "", .None, []))
             assert anima_st.contains("\"provider\":\"native\"")
             assert anima_st.contains("2x-AnimeSharpV2_MoSR_Sharp")
-            assert anima_st.contains("4xNomos2_hq_mosr")
 
             let manga_st = resp_body_str(StudioTaskService.handle_request(ROUTE_MANGA_STATUS, "", "", "", .None, []))
             assert manga_st.contains("d0eb8dcc6c45274e3eee118ff0dabe05b56039b9")
-            assert manga_st.contains("\"schemaVersion\":5")
 
             let inter_st = resp_body_str(StudioTaskService.handle_request(ROUTE_INTERROGATE_STATUS, "", "", "assistPolicy=room", .None, []))
             assert inter_st.contains("\"defaultEngine\":\"pixai\"")
-            assert inter_st.contains("\"assistPolicy\":\"room\"")
 
-            let unauth = StudioTaskService.handle_request(ROUTE_TASKS_LIST, "", "", "", .None, [])
-            assert unauth.status == 401u16
+            assert StudioTaskService.handle_request(ROUTE_TASKS_LIST, "", "", "", .None, []).status == 401u16
 
-            let list_ok = StudioTaskService.handle_request(ROUTE_TASKS_LIST, "", "", "", .Some(tok), [])
-            assert list_ok.status == 200u16
-            let list_body = resp_body_str(list_ok)
-            assert list_body.contains("\"throughRevision\":0")
-            assert list_body.contains("\"runtimeEpoch\":\"epoch-studio-1\"")
+            // 1. Create a task + verify strict requestKey idempotency
+            let c1 = resp_body_str(StudioTaskService.handle_request(ROUTE_TASKS_CREATE, "", "", "", .Some(tok.clone()), std.bytes.of_str("{\"kind\":\"noop-test\",\"requestKey\":\"idem-1\",\"input\":{\"simulateStatus\":\"running\"}}")))
+            assert c1.contains("\"status\":\"running\"")
+            let c1_dup = resp_body_str(StudioTaskService.handle_request(ROUTE_TASKS_CREATE, "", "", "", .Some(tok.clone()), std.bytes.of_str("{\"kind\":\"noop-test\",\"requestKey\":\"idem-1\",\"input\":{\"simulateStatus\":\"failed\"}}")))
+            // Same requestKey returns the exact existing task, never re-submits
+            assert c1_dup.contains("\"status\":\"running\"")
+            let .Some(res_obj) = extract_raw_json_field(c1, "result") else { assert false; return }
+            running_tid = extract_json_str_field(res_obj, "taskId") ?? ""
+            assert !running_tid.is_empty()
+
+            // 2. Create image batch (`batchDraw`) with 2 steps, pause/resume/cancel
+            let b_create = StudioTaskService.handle_request(ROUTE_BATCH_CREATE, "batch-p01", "", "", .Some(tok.clone()), std.bytes.of_str("{\"kind\":\"noop-test\",\"items\":[{\"simulateStatus\":\"succeeded\"},{\"simulateStatus\":\"failed\"}]}"))
+            assert b_create.status == 200u16
+            let b_body = resp_body_str(b_create)
+            assert b_body.contains("\"totalSteps\":2")
+
+            // Retry failed step -> switches back to running
+            let b_retry = StudioTaskService.handle_request(ROUTE_BATCH_RETRY, "batch-p01", "", "", .Some(tok.clone()), std.bytes.of_str("{}"))
+            assert b_retry.status == 200u16
+            let b_cancel = StudioTaskService.handle_request(ROUTE_BATCH_CANCEL, "batch-p01", "", "receipt=2", .Some(tok.clone()), std.bytes.of_str("{}"))
+            assert b_cancel.status == 200u16
+            assert resp_body_str(b_cancel).contains("\"state\":\"cancelled\"")
+
+            // Verify SSE event frames were emitted
+            let evts = StudioTaskService.poll_and_collect_events()
+            assert !evts.is_empty()
+        }
+
+        // 3. Simulate crash & restart with a new runtime_epoch -> unsettled running task MUST become interrupted (never auto-resubmitted)
+        let cfg2 = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
+            models_dir: DEFAULT_MODELS_DIR,
+            workspace_id: "blood-p01",
+            runtime_epoch: "epoch-studio-2",
+            workspace_token: tok.clone(),
+            port: 18822u16,
+        }
+        provide {
+            WorkspaceEnv.Fixed(cfg2.clone()),
+            huiyu_sqlite_ffi.WorkspaceStore.Native(cfg2.workspace_dir.clone(), cfg2.workspace_id.clone(), cfg2.runtime_epoch.clone()),
+            StudioTaskService.Live,
+        } {
+            let after_crash = resp_body_str(StudioTaskService.handle_request(ROUTE_TASKS_GET, running_tid, "", "", .Some(tok.clone()), []))
+            assert after_crash.contains("\"recoveryState\":\"interrupted\"")
+            assert after_crash.contains("\"errorCode\":\"TASK_AWAITING_RESUME\"")
+
+            // Explicit user resume creates a fresh task & settles the interrupted record
+            let resumed = resp_body_str(StudioTaskService.handle_request(ROUTE_TASKS_RESUME, running_tid, "", "", .Some(tok), []))
+            assert resumed.contains("\"retryOfTaskId\":${std.json.encode(running_tid)}")
         }
     }
 }

@@ -549,7 +549,7 @@ pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs 
 /// Unified HTTP Exchange: serves all existing `CatalogApi.Http.App` routes plus live GPU/VRAM
 /// scheduler telemetry, linear `VramLease` jobs, non-blocking SSE streams, atomic cancellation,
 /// and real `sd.cpp` CUDA image rendering (`/api/sd/*`).
-pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceService, StudioTaskService, ChatHostService, StaticDist } {
+pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceService, StudioTaskService, ChatHostService, ResourceSetupService, MultiModelService, StaticDist } {
     fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
         http.App.routes(mut b)?
         b.add(.Get, "/api/control/vram-scheduler", ROUTE_VRAM_SCHEDULER)?
@@ -565,6 +565,8 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu
         register_workspace_routes(mut b)?
         register_compat_image_routes(mut b)?
         register_compat_chat_routes(mut b)?
+        register_resource_setup_routes(mut b)?
+        register_studio_models_routes(mut b)?
         register_static_routes(mut b)?
     }
 
@@ -589,6 +591,12 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu
         }
         if handle_compat_chat_route(meta, mut req) is .Some(ch_outcome) {
             return ch_outcome
+        }
+        if handle_resource_setup_route(meta, mut req) is .Some(res_outcome) {
+            return res_outcome
+        }
+        if handle_studio_models_route(meta, mut req) is .Some(mm_outcome) {
+            return mm_outcome
         }
         if handle_static_route(meta, mut req) is .Some(static_outcome) {
             return static_outcome
@@ -700,7 +708,7 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu
 
 /// Reactor tick driver: polls active C/CUDA workers lock-free, releases linear `VramLease`
 /// + `NativeJob` on terminal states, and fans out SSE frames outside any tracked mutex.
-pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetDownloadService, http.SseHub } {
+pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetDownloadService, StudioTaskService, http.SseHub } {
     fn on_tick(_now_ms: u64) -> http.TickAction {
         let events = GpuJobService.poll_and_collect_events()
         for i in 0u64..events.len() {
@@ -724,6 +732,14 @@ pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetD
                 event: dl_events[k].frame.event.clone(),
                 id: dl_events[k].frame.id.clone(),
                 data: dl_events[k].frame.data.clone(),
+            })
+        }
+        let task_events = StudioTaskService.poll_and_collect_events()
+        for m in 0u64..task_events.len() {
+            let _ = http.SseHub.publish(task_events[m].topic.clone(), http.SseFrame {
+                event: task_events[m].frame.event.clone(),
+                id: task_events[m].frame.id.clone(),
+                data: task_events[m].frame.data.clone(),
             })
         }
         .Continue

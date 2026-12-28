@@ -1,0 +1,4 @@
+Package {
+    name: "huiyu_workspace_core"
+    caps: []
+}

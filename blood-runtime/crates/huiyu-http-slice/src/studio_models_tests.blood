@@ -1,0 +1,80 @@
+namespace huiyu_http_slice
+
+test "MultiModelService discovers all families & LoRAs, enforces SnapRef v3 gate, tokenizes CLIPSeg BPE, and renders MangaScreen PNG" {
+    provide { std.tasks.PoolTasks } {
+    provide {
+        std.sys.SystemEnv,
+        std.sys.SystemFs,
+        std.sys.Clock.Live,
+        huiyu_gpu_ffi.GpuNative,
+        huiyu_gpu_ffi.GpuRuntime.Native,
+        huiyu_sd_cpp_ffi.SdCppNative,
+        huiyu_sd_cpp_ffi.SdRuntime.Native,
+        huiyu_ort_ffi.OrtNative,
+        huiyu_ort_ffi.OrtRuntime.Native,
+        OrtService.Live,
+    } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-p03a-")?
+        defer close_temp_dir(move tmp)
+        let cfg = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
+            models_dir: DEFAULT_MODELS_DIR,
+            workspace_id: "blood-p03a",
+            runtime_epoch: "epoch-p03a-1",
+            workspace_token: "",
+            port: 18830u16,
+        }
+        provide { WorkspaceEnv.Fixed(cfg), MultiModelService.Live } {
+            // 1. Multi-model catalog & LoRA scan against real local models directory
+            let cat = resp_body_str(MultiModelService.handle_request(ROUTE_MODELS_CATALOG, []))
+            assert cat.contains("\"anima-v1\"") && cat.contains("\"moss-v4\"") && cat.contains("\"seedvr2-7b-int8\"")
+            let loras = resp_body_str(MultiModelService.handle_request(ROUTE_LORAS_LIST, []))
+            assert loras.contains("ayachi_nene_v21_anima.safetensors")
+
+            // 2. Dynamic model switch with VramLease planner coordination
+            let sw = MultiModelService.handle_request(ROUTE_MODELS_SWITCH, std.bytes.of_str("{\"modelId\":\"moss-miaomiao-base-v1.1-sdcpp\"}"))
+            assert sw.status == 200u16 && resp_body_str(sw).contains("\"snapRefV3Supported\":false")
+
+            // 3. SnapRef v3 Hard Gate: Anima v3 allowed; MOSS v4 strictly rejected (400, zero silent fallback)
+            let ok_ref = MultiModelService.handle_request(ROUTE_SNAPREF_VALIDATE, std.bytes.of_str("{\"baseModelId\":\"anima-v3-miaomiao-sdcpp\",\"refImageCount\":2,\"mode\":\"dual-character\",\"backend\":\"vulkan0\"}"))
+            assert ok_ref.status == 200u16 && resp_body_str(ok_ref).contains("\"allowed\":true")
+            let bad_moss = MultiModelService.handle_request(ROUTE_SNAPREF_VALIDATE, std.bytes.of_str("{\"baseModelId\":\"moss-v4-miaomiao-sdcpp\",\"refImageCount\":1,\"backend\":\"cuda0\"}"))
+            assert bad_moss.status == 400u16 && resp_body_str(bad_moss).contains("SNAPREF_UNSUPPORTED_BASE_MODEL")
+
+            // 3b. Capabilities probe + SnapRef generate hard gate + SeedVR2 on-demand download hint
+            let caps_resp = MultiModelService.handle_request(ROUTE_SD_CAPABILITIES, [])
+            assert caps_resp.status == 200u16 && resp_body_str(caps_resp).contains("\"hasCudaBackend\":true")
+            let sr_moss = MultiModelService.handle_request(ROUTE_SD_SNAPREF_GENERATE, std.bytes.of_str("{\"baseModelId\":\"moss-v4-sdcpp\",\"refImageCount\":1,\"backend\":\"cuda0\"}"))
+            assert sr_moss.status == 400u16 && resp_body_str(sr_moss).contains("SNAPREF_UNSUPPORTED_BASE_MODEL")
+            let sr_v3 = MultiModelService.handle_request(ROUTE_SD_SNAPREF_GENERATE, std.bytes.of_str("{\"baseModelId\":\"anima-v3-sdcpp\",\"refImageCount\":1,\"backend\":\"cuda0\"}"))
+            assert sr_v3.status == 424u16 && resp_body_str(sr_v3).contains("anima-snapref-v3")
+            let svr2 = MultiModelService.handle_request(ROUTE_SD_SEEDVR2_UPSCALE, std.bytes.of_str("{\"upscaler\":\"seedvr2-7b-int8\",\"mode\":\"video\"}"))
+            assert svr2.status == 424u16 && resp_body_str(svr2).contains("seedvr2-7b-int8")
+
+            // 4. CLIPSeg BPE endpoint against real 49408 vocab.json
+            let cs = MultiModelService.handle_request(ROUTE_CLIPSEG_MASK, std.bytes.of_str("{\"prompt\":\"hair | eyes\"}"))
+            assert cs.status == 200u16 && resp_body_str(cs).contains("\"vocabSize\":49408")
+
+            // 5. Pure Blood MangaScreen screentone PNG closure
+            let w: u32 = 64u32
+            let h: u32 = 64u32
+            let rgb = Vec.filled<u8>(w.to_u64() * h.to_u64() * 3u64, 180u8)
+            for y in 16u64..48u64 {
+                for x in 16u64..48u64 {
+                    let off = (y * w.to_u64() + x) * 3u64
+                    rgb[off] = 40u8
+                    rgb[off + 1u64] = 40u8
+                    rgb[off + 2u64] = 40u8
+                }
+            }
+            let in_png = huiyu_sd_cpp_ffi.encode_rgb8_png(w, h, rgb.view_of())?
+            let in_path = std.path.join(tmp.path(), "manga-in.png")
+            let out_path = std.path.join(tmp.path(), "manga-out.png")
+            std.sys.Fs.write(in_path, in_png)?
+            let ms_resp = handle_manga_screen_request(std.bytes.of_str("{\"imagePath\":${std.json.encode(in_path)},\"outPngPath\":${std.json.encode(out_path)}}"))
+            assert ms_resp.status == 200u16 && resp_body_str(ms_resp).contains("\"ok\":true")
+            assert std.sys.Fs.exists(out_path)?
+        }
+    }
+    }
+}

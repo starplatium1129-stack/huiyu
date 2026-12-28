@@ -133,6 +133,7 @@ pub extern service SdCppNative {
         err_cap: i32,
     ) -> i32 = "huiyu_sd_upscaler_run"
     fn upscaler_close(handle: u64) -> i32 = "huiyu_sd_upscaler_close"
+    fn probe_capabilities(runtime_dir: std.ffi.CStr, @ptr mut out_flags: [u32]) -> i32 = "huiyu_sd_probe_capabilities"
 }
 
 @derive(Eq, Show)

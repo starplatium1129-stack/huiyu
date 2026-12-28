@@ -1,0 +1,352 @@
+namespace huiyu_ort_ffi
+
+// Pure Blood CLIP Byte-Level BPE Tokenizer + CLIPSeg logits -> dilated binary mask postprocessor.
+// Reads real CLIPSeg `vocab.json` (49,408 tokens) and `merges.txt` (48,894 BPE merge rules)
+// directly from `clipseg-rd64-refined/`.
+
+pub const CLIPSEG_SIDE: u64 = 352u64
+pub const CLIPSEG_AREA: u64 = 352u64 * 352u64
+pub const CLIPSEG_BOS: i64 = 49406i64
+pub const CLIPSEG_EOS: i64 = 49407i64
+pub const CLIPSEG_CONTEXT: u64 = 77u64
+
+pub struct ClipBpeTokenizer {
+    pub vocab: Map<str, i64>
+    pub merge_ranks: Map<str, u64>
+    pub byte_syms: Vec<str>
+}
+
+priv fn push_utf8_cp(mut out: std.bytes.Bytes, cp: u32) {
+    if cp < 0x80u32 {
+        out.push_byte(cp.to_u8())
+    } else if cp < 0x800u32 {
+        out.push_byte((0xC0u32 | (cp >> 6u32)).to_u8())
+        out.push_byte((0x80u32 | (cp & 0x3Fu32)).to_u8())
+    } else {
+        out.push_byte((0xE0u32 | (cp >> 12u32)).to_u8())
+        out.push_byte((0x80u32 | ((cp >> 6u32) & 0x3Fu32)).to_u8())
+        out.push_byte((0x80u32 | (cp & 0x3Fu32)).to_u8())
+    }
+}
+
+priv fn build_clip_byte_encoder() -> Vec<str> {
+    let out: Vec<str> = Vec.with_capacity(256u64)
+    let ext: u32 = 256u32
+    for b in 0u32..256u32 {
+        let cp = if (b >= 33u32 && b <= 126u32) || (b >= 161u32 && b <= 172u32) || (b >= 174u32 && b <= 255u32) {
+            b
+        } else {
+            let v = ext
+            ext += 1u32
+            v
+        }
+        let buf = std.bytes.Bytes.with_capacity(4u64)
+        push_utf8_cp(mut buf, cp)
+        let s = buf.to_str() catch { std.Malformed { .. } => "?" }
+        out.push(s)
+    }
+    out
+}
+
+priv fn parse_vocab_json_fast(json_text: str) -> Map<str, i64> fails { OrtError } {
+    // Fast streaming flat JSON object parser for 49,408-entry `vocab.json` (`{"token": id, ...}`)
+    let bs = std.bytes.of_str(json_text)
+    let vocab: Map<str, i64> = Map.new()
+    let i: u64 = 0u64
+    let n = bs.len()
+    while i < n && bs[i] != '{' { i += 1u64 }
+    if i >= n { fail OrtError.invalid("vocab.json missing opening brace") }
+    i += 1u64
+    while i < n {
+        while i < n && (bs[i] == ' ' || bs[i] == '\t' || bs[i] == '\r' || bs[i] == '\n' || bs[i] == ',') {
+            i += 1u64
+        }
+        if i >= n || bs[i] == '}' { break }
+        if bs[i] != '"' { fail OrtError.invalid("vocab.json expected string key") }
+        let k_start = i
+        i += 1u64
+        while i < n {
+            if bs[i] == '\\' { i += 2u64; continue }
+            if bs[i] == '"' { i += 1u64; break }
+            i += 1u64
+        }
+        let k_raw = json_text[k_start..i].clone()
+        let key = try { std.json.decode<str>(k_raw)? } catch { std.json.Bad { .. } => fail OrtError.invalid("vocab.json bad string key") }
+        while i < n && (bs[i] == ' ' || bs[i] == '\t' || bs[i] == ':' || bs[i] == '\r' || bs[i] == '\n') {
+            i += 1u64
+        }
+        let v_start = i
+        while i < n && (bs[i] >= '0' && bs[i] <= '9') { i += 1u64 }
+        let val = try {
+            std.num.parse_i64(json_text[v_start..i])?
+        } catch {
+            std.Malformed { .. } => fail OrtError.invalid("vocab.json bad token id")
+            std.Overflow { .. } => fail OrtError.invalid("vocab.json overflow token id")
+        }
+        vocab.insert(key, val)
+    }
+    vocab
+}
+
+pub fn ClipBpeTokenizer.from_texts(vocab_json: str, merges_txt: str) -> ClipBpeTokenizer fails { OrtError } {
+    let vocab = parse_vocab_json_fast(vocab_json)?
+    let merge_ranks: Map<str, u64> = Map.new()
+    let lines = merges_txt.lines()
+    let rank: u64 = 0u64
+    for idx in 1u64..lines.len() {
+        let ln = lines[idx].trim()
+        if ln.is_empty() { continue }
+        merge_ranks.insert(ln.clone(), rank)
+        rank += 1u64
+    }
+    ClipBpeTokenizer {
+        vocab,
+        merge_ranks,
+        byte_syms: build_clip_byte_encoder(),
+    }
+}
+
+pub fn ClipBpeTokenizer.load_dir(model_dir: str) -> ClipBpeTokenizer needs { std.sys.Fs } fails { OrtError } {
+    let v_path = std.path.join(model_dir, "vocab.json")
+    let m_path = std.path.join(model_dir, "merges.txt")
+    let v_txt = try { std.sys.Fs.read_text(v_path)? } catch {
+        std.sys.IoError { .. } => fail OrtError.runtime("failed to read CLIPSeg vocab.json")
+        std.Malformed { .. } => fail OrtError.runtime("invalid UTF-8 in CLIPSeg vocab.json")
+    }
+    let m_txt = try { std.sys.Fs.read_text(m_path)? } catch {
+        std.sys.IoError { .. } => fail OrtError.runtime("failed to read CLIPSeg merges.txt")
+        std.Malformed { .. } => fail OrtError.runtime("invalid UTF-8 in CLIPSeg merges.txt")
+    }
+    ClipBpeTokenizer.from_texts(v_txt, m_txt)?
+}
+
+priv fn ascii_lower_str(s: str) -> str {
+    let bs = std.bytes.of_str(s)
+    let out = std.bytes.Bytes.with_capacity(bs.len())
+    for i in 0u64..bs.len() {
+        let b = bs[i]
+        out.push_byte(if b >= 'A' && b <= 'Z' { b + 32u8 } else { b })
+    }
+    out.to_str() catch { std.Malformed { .. } => s.clone() }
+}
+
+priv fn split_clip_words(text: str) -> Vec<str> {
+    // Splits lowercased normalized text into alphanumeric runs and punctuation runs matching CLIP pre-tokenization
+    let low = ascii_lower_str(text.trim())
+    let bs = std.bytes.of_str(low)
+    let words: Vec<str> = []
+    let i: u64 = 0u64
+    let n = bs.len()
+    while i < n {
+        let b = bs[i]
+        if b == ' ' || b == '\t' || b == '\r' || b == '\n' {
+            i += 1u64
+            continue
+        }
+        let start = i
+        if (b >= 'a' && b <= 'z') || b >= 128u8 {
+            while i < n && ((bs[i] >= 'a' && bs[i] <= 'z') || bs[i] >= 128u8) { i += 1u64 }
+        } else if b >= '0' && b <= '9' {
+            i += 1u64
+        } else {
+            while i < n && !(bs[i] == ' ' || bs[i] == '\t' || bs[i] == '\r' || bs[i] == '\n' || (bs[i] >= 'a' && bs[i] <= 'z') || (bs[i] >= '0' && bs[i] <= '9') || bs[i] >= 128u8) {
+                i += 1u64
+            }
+        }
+        words.push(low[start..i].clone())
+    }
+    words
+}
+
+/// Encodes a prompt phrase into a fixed 77-token `(input_ids, attention_mask)` pair for CLIPSeg ONNX.
+pub fn ClipBpeTokenizer.encode_padded(tok: ClipBpeTokenizer, text: str) -> (Vec<i64>, Vec<i64>) fails { OrtError } {
+    let words = split_clip_words(text)
+    let ids: Vec<i64> = Vec.with_capacity(CLIPSEG_CONTEXT)
+    ids.push(CLIPSEG_BOS)
+
+    for wi in 0u64..words.len() {
+        let w = words[wi]
+        let wbs = std.bytes.of_str(w)
+        if wbs.is_empty() { continue }
+        let pieces: Vec<str> = Vec.with_capacity(wbs.len())
+        for bi in 0u64..wbs.len() {
+            let sym = tok.byte_syms[wbs[bi].to_u64()].clone()
+            if bi + 1u64 == wbs.len() {
+                pieces.push("${sym}</w>")
+            } else {
+                pieces.push(sym)
+            }
+        }
+        // Greedy BPE merge loop (pick lowest rank adjacent pair)
+        while pieces.len() > 1u64 {
+            let best_rank: u64 = std.u64.MAX
+            let best_idx: u64 = std.u64.MAX
+            for pi in 0u64..(pieces.len() - 1u64) {
+                let pair_key = "${pieces[pi]} ${pieces[pi + 1u64]}"
+                if tok.merge_ranks.lookup(pair_key) is .Some(r) {
+                    if r < best_rank {
+                        best_rank = r
+                        best_idx = pi
+                    }
+                }
+            }
+            if best_idx == std.u64.MAX { break }
+            let left = pieces[best_idx].clone()
+            let right = pieces[best_idx + 1u64].clone()
+            let merged = "${left}${right}"
+            let next: Vec<str> = Vec.with_capacity(pieces.len() - 1u64)
+            let k: u64 = 0u64
+            while k < pieces.len() {
+                if k + 1u64 < pieces.len() && pieces[k] == left && pieces[k + 1u64] == right {
+                    next.push(merged.clone())
+                    k += 2u64
+                } else {
+                    next.push(pieces[k].clone())
+                    k += 1u64
+                }
+            }
+            pieces = next
+        }
+        for pi in 0u64..pieces.len() {
+            if ids.len() + 1u64 >= CLIPSEG_CONTEXT {
+                fail OrtError.invalid("CLIPSeg phrase exceeds 77-token context limit")
+            }
+            let tid = tok.vocab.lookup(pieces[pi]) ?? CLIPSEG_EOS
+            ids.push(tid)
+        }
+    }
+    ids.push(CLIPSEG_EOS)
+    let valid_len = ids.len()
+    let mask: Vec<i64> = Vec.with_capacity(CLIPSEG_CONTEXT)
+    for i in 0u64..CLIPSEG_CONTEXT {
+        if i < valid_len {
+            mask.push(1i64)
+        } else {
+            ids.push(0i64)
+            mask.push(0i64)
+        }
+    }
+    (ids, mask)
+}
+
+pub fn split_clipseg_phrases(prompt: str) -> Vec<str> fails { OrtError } {
+    if prompt.len() > 4096u64 {
+        fail OrtError.invalid("CLIPSeg prompt exceeds 4096 bytes")
+    }
+    let parts = prompt.split("|")
+    let out: Vec<str> = []
+    for i in 0u64..parts.len() {
+        let t = parts[i].trim()
+        if !t.is_empty() { out.push(t) }
+    }
+    if out.is_empty() || out.len() > 32u64 {
+        fail OrtError.invalid("CLIPSeg requires 1..32 non-empty phrases separated by '|'")
+    }
+    out
+}
+
+/// Converts 352x352 CLIPSeg logits into an output `(out_w x out_h)` binary mask (0 or 255)
+/// using exact logit threshold `ln(t/(1-t))`, bilinear upsampling, and separable Chebyshev dilation (`grow` px).
+pub fn clipseg_logits_to_mask(
+    logits_352: [f32],
+    out_w: u32,
+    out_h: u32,
+    threshold: f64,
+    grow: u32,
+) -> Vec<u8> fails { OrtError } {
+    if logits_352.len() != CLIPSEG_AREA || out_w == 0u32 || out_h == 0u32 {
+        fail OrtError.invalid("invalid CLIPSeg logits buffer or output dimensions")
+    }
+    if threshold < 0.05f64 || threshold > 0.95f64 || grow > 64u32 {
+        fail OrtError.invalid("CLIPSeg threshold must be [0.05, 0.95] and grow <= 64")
+    }
+    // Exact inverse-sigmoid threshold via Newton-Raphson on sigmoid(x) = t (avoids std.math.ln dep)
+    let lo = -10.0f64
+    let hi = 10.0f64
+    for _ in 0u64..48u64 {
+        let mid = (lo + hi) * 0.5f64
+        let sig = 1.0f64 / (1.0f64 + exp_approx(-mid))
+        if sig < threshold { lo = mid } else { hi = mid }
+    }
+    let logit_thresh = ((lo + hi) * 0.5f64).to_f32()
+
+    let dw = out_w.to_u64()
+    let dh = out_h.to_u64()
+    let mask = Vec.filled<u8>(dw * dh, 0u8)
+
+    for y in 0u64..dh {
+        let sy = if dh > 1u64 { (y.to_f64() * 351.0f64) / (dh - 1u64).to_f64() } else { 0.0f64 }
+        let y0 = sy.to_u64()
+        let y1 = if y0 + 1u64 < 352u64 { y0 + 1u64 } else { 351u64 }
+        let fy = (sy - y0.to_f64()).to_f32()
+        let iy = 1.0f32 - fy
+
+        for x in 0u64..dw {
+            let sx = if dw > 1u64 { (x.to_f64() * 351.0f64) / (dw - 1u64).to_f64() } else { 0.0f64 }
+            let x0 = sx.to_u64()
+            let x1 = if x0 + 1u64 < 352u64 { x0 + 1u64 } else { 351u64 }
+            let fx = (sx - x0.to_f64()).to_f32()
+            let ix = 1.0f32 - fx
+
+            let v00 = logits_352[y0 * 352u64 + x0]
+            let v10 = logits_352[y0 * 352u64 + x1]
+            let v01 = logits_352[y1 * 352u64 + x0]
+            let v11 = logits_352[y1 * 352u64 + x1]
+            let val = (v00 * ix + v10 * fx) * iy + (v01 * ix + v11 * fx) * fy
+            if val >= logit_thresh {
+                mask[y * dw + x] = 255u8
+            }
+        }
+    }
+
+    if grow == 0u32 {
+        return mask
+    }
+
+    // Separable O(W*H) prefix-sum box dilation (horizontal then vertical)
+    let r = grow.to_u64()
+    let horiz = Vec.filled<u8>(dw * dh, 0u8)
+    for y in 0u64..dh {
+        let row_off = y * dw
+        let run: u64 = 0u64
+        let init_end = if r < dw { r } else { dw - 1u64 }
+        for k in 0u64..=init_end {
+            if mask[row_off + k] > 0u8 { run += 1u64 }
+        }
+        for x in 0u64..dw {
+            if run > 0u64 { horiz[row_off + x] = 255u8 }
+            if x >= r && mask[row_off + x - r] > 0u8 { run -= 1u64 }
+            if x + r + 1u64 < dw && mask[row_off + x + r + 1u64] > 0u8 { run += 1u64 }
+        }
+    }
+    let dilated = Vec.filled<u8>(dw * dh, 0u8)
+    for x in 0u64..dw {
+        let run: u64 = 0u64
+        let init_end = if r < dh { r } else { dh - 1u64 }
+        for k in 0u64..=init_end {
+            if horiz[k * dw + x] > 0u8 { run += 1u64 }
+        }
+        for y in 0u64..dh {
+            if run > 0u64 { dilated[y * dw + x] = 255u8 }
+            if y >= r && horiz[(y - r) * dw + x] > 0u8 { run -= 1u64 }
+            if y + r + 1u64 < dh && horiz[(y + r + 1u64) * dw + x] > 0u8 { run += 1u64 }
+        }
+    }
+    dilated
+}
+
+priv fn exp_approx(x: f64) -> f64 {
+    // High-accuracy range-reduced exp(x) via exp(x) = (exp(x/64))^64 using 8-term Taylor
+    let scaled = x / 64.0f64
+    let term = 1.0f64
+    let sum = 1.0f64
+    for k in 1u64..=8u64 {
+        term = term * scaled / k.to_f64()
+        sum += term
+    }
+    let res = sum
+    for _ in 0u64..6u64 {
+        res = res * res
+    }
+    res
+}

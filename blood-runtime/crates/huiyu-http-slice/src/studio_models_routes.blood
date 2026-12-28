@@ -1,0 +1,448 @@
+namespace huiyu_http_slice
+
+// P0-3A Multi-model family orchestration (Anima / MOSS / Qwen / Flux / Krea),
+// custom LoRA discovery, unified VramLease eviction/hot-switch, CLIPSeg BPE + ONNX mask,
+// pure Blood `huiyu_manga_screen` screentone + DirectML MangaLine closure,
+// and hard-gated Anima SnapRef v3 validation (Anima v3 ONLY; rejects MOSS v4, no silent fallback).
+
+const ROUTE_MODELS_CATALOG: u32 = 11001u32
+const ROUTE_MODELS_SWITCH: u32 = 11002u32
+const ROUTE_LORAS_LIST: u32 = 11003u32
+const ROUTE_SNAPREF_VALIDATE: u32 = 11004u32
+const ROUTE_CLIPSEG_MASK: u32 = 11005u32
+const ROUTE_MANGA_SCREEN: u32 = 11006u32
+const ROUTE_SD_SEEDVR2_PRESET: u32 = 11007u32
+const ROUTE_SD_CAPABILITIES: u32 = 11008u32
+const ROUTE_SD_SNAPREF_GENERATE: u32 = 11009u32
+const ROUTE_SD_SEEDVR2_UPSCALE: u32 = 11010u32
+
+const DEFAULT_LORAS_DIR: str = "E:\\code\\2\\lora\\AI\\inference\\loras"
+const DEFAULT_CLIPSEG_DIR: str = "E:\\code\\2\\lora\\AI\\inference\\models\\clipseg-rd64-refined"
+
+priv struct MultiModelState {
+    pub active_model_id: str
+    pub active_family: str
+    pub switch_count: u64
+    pub tokenizer_loaded: bool
+    pub tokenizer: Option<huiyu_ort_ffi.ClipBpeTokenizer>
+}
+
+priv fn new_multi_model_shared() -> std.sync.Shared<std.sync.Mutex<MultiModelState>> {
+    std.sync.Shared.new_mutex(MultiModelState {
+        active_model_id: "anima-miaomiao-8step-v1.0-sdcpp",
+        active_family: "anima-v1",
+        switch_count: 0u64,
+        tokenizer_loaded: false,
+        tokenizer: .None,
+    })
+}
+
+priv fn release_multi_model_shared(move shared: std.sync.Shared<std.sync.Mutex<MultiModelState>>) {
+    std.sync.Shared.release_mutex(move shared)
+}
+
+priv fn detect_lora_family(fname: str) -> str {
+    let low = huiyu_workspace_core.ascii_to_lower(fname)
+    if low.contains("krea") { "krea" }
+    else if low.contains("moss") { "moss-v4" }
+    else if low.contains("flux") { "flux" }
+    else if low.contains("qwen") { "qwen-image" }
+    else if low.contains("anima") { "anima" }
+    else { "custom" }
+}
+
+priv fn scan_all_models_json(models_root: str, active_id: str) -> str needs { std.sys.Fs } {
+    let entries_opt: Option<Vec<std.sys.DirEntry>> = try {
+        .Some(std.sys.Fs.list(models_root)?)
+    } catch {
+        std.sys.IoError { .. } => .None
+    }
+    let out = std.bytes.Bytes.with_capacity(2048u64)
+    out.push_str("{\"ok\":true,\"modelsRoot\":")
+    out.push_str(std.json.encode(models_root))
+    out.push_str(",\"activeModelId\":")
+    out.push_str(std.json.encode(active_id))
+    out.push_str(",\"models\":[")
+    let cnt: u64 = 0u64
+    if entries_opt is .Some(entries) {
+        for i in 0u64..entries.len() {
+            let name = entries[i].name
+            if name.starts_with("_") || name == "upscale_models" || name == "controlnet" || name == "studio-export" || name == "clipseg-rd64-refined" || name == "manga-line-extraction" {
+                continue
+            }
+            let fam = huiyu_contracts.classify_base_model_family(name)
+            if fam == .Unknown { continue }
+            let fam_str = fam.as_str()
+            let snapref_ok = fam == .AnimaV3
+            let is_sdcpp = name.ends_with("-sdcpp") || name.contains("gguf") || fam == .Flux
+            let active = name == active_id
+            if cnt > 0u64 { out.push_byte(',') }
+            out.push_str("{\"id\":")
+            out.push_str(std.json.encode(name))
+            out.push_str(",\"family\":")
+            out.push_str(std.json.encode(fam_str))
+            out.push_str(",\"sdCppNative\":")
+            out.push_str(if is_sdcpp { "true" } else { "false" })
+            out.push_str(",\"snapRefV3Supported\":")
+            out.push_str(if snapref_ok { "true" } else { "false" })
+            out.push_str(",\"active\":")
+            out.push_str(if active { "true" } else { "false" })
+            out.push_byte('}')
+            cnt += 1u64
+        }
+    }
+    out.push_str("],\"upscalers\":[")
+    let up_presets: [str; 6] = [
+        "2x-AnimeSharpV2_MoSR_Sharp",
+        "4xNomos2_hq_mosr",
+        "seedvr2-7b-int8",
+        "kandinsky-imagesr-2b",
+        "4x-UltraSharp",
+        "Remacri",
+    ]
+    for i in 0u64..6u64 {
+        if i > 0u64 { out.push_byte(',') }
+        let spec = huiyu_contracts.resolve_upscaler_preset(up_presets[i])
+        out.push_str(std.json.encode(spec))
+    }
+    out.push_str("]}")
+    out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"models\":[]}" }
+}
+
+priv fn scan_loras_json(loras_dir: str) -> str needs { std.sys.Fs } {
+    let entries_opt: Option<Vec<std.sys.DirEntry>> = try {
+        .Some(std.sys.Fs.list(loras_dir)?)
+    } catch {
+        std.sys.IoError { .. } => .None
+    }
+    let out = std.bytes.Bytes.with_capacity(1024u64)
+    out.push_str("{\"ok\":true,\"lorasDir\":")
+    out.push_str(std.json.encode(loras_dir))
+    out.push_str(",\"loras\":[")
+    let cnt: u64 = 0u64
+    if entries_opt is .Some(entries) {
+        for i in 0u64..entries.len() {
+            let name = entries[i].name
+            if !name.ends_with(".safetensors") && !name.ends_with(".gguf") { continue }
+            let full = std.path.join(loras_dir, name)
+            let sz = file_size_or_none(full) ?? 0u64
+            let fam = detect_lora_family(name)
+            if cnt > 0u64 { out.push_byte(',') }
+            out.push_str("{\"name\":")
+            out.push_str(std.json.encode(name))
+            out.push_str(",\"family\":")
+            out.push_str(std.json.encode(fam))
+            out.push_str(",\"bytes\":")
+            out.push_u64(sz)
+            out.push_str(",\"path\":")
+            out.push_str(std.json.encode(full))
+            out.push_byte('}')
+            cnt += 1u64
+        }
+    }
+    out.push_str("]}")
+    out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"loras\":[]}" }
+}
+
+priv fn run_manga_screen_png(
+    png_bytes: [u8],
+    white_point: f64,
+    black_point: f64,
+    screen_lines: f64,
+) -> Result<(u32, u32, Vec<u8>, u64), str> needs { std.sys.Clock } {
+    let dec = try {
+        huiyu_sd_cpp_ffi.decode_rgb8_png(png_bytes)?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => return .Err("BAD_PNG: ${message}")
+    }
+    let t0 = std.sys.Clock.now()
+    let opts = huiyu_manga_screen.FinishOptions {
+        white_point,
+        black_point,
+        screen_lines,
+    }
+    let page = provide { std.tasks.Tasks.Deterministic } {
+        huiyu_manga_screen.finish_fast(
+            dec.rgb.view_of(),
+            huiyu_manga_screen.Size { w: dec.width.to_u64(), h: dec.height.to_u64() },
+            opts,
+            .None,
+        )
+    }
+    let screen_ms = (std.sys.Clock.now() - t0) / 1_000_000u64
+    let rgb_out = Vec.with_capacity<u8>(page.len() * 3u64)
+    for i in 0u64..page.len() {
+        let v = if page[i] != 0u8 { 255u8 } else { 0u8 }
+        rgb_out.push(v)
+        rgb_out.push(v)
+        rgb_out.push(v)
+    }
+    let out_png = try {
+        huiyu_sd_cpp_ffi.encode_rgb8_png(dec.width, dec.height, rgb_out.view_of())?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => return .Err("PNG_ENCODE_FAILED: ${message}")
+    }
+    .Ok((dec.width, dec.height, out_png, screen_ms))
+}
+
+pub service MultiModelService {
+    fn handle_request(route_id: u32, body: Vec<u8>) -> http.Response
+}
+
+priv fn multi_model_dispatch(
+    mut st: MultiModelState,
+    route_id: u32,
+    body: Vec<u8>,
+) -> http.Response needs { std.sys.Fs, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService } {
+    let models_root = st_models_root()
+
+    if route_id == ROUTE_SD_CAPABILITIES {
+        let caps = huiyu_sd_cpp_ffi.SdRuntime.probe_capabilities(DEFAULT_SD_RUNNER_DIR)
+        let mosr_anime = ws_path_exists(std.path.join(models_root, "upscale_models/2x-AnimeSharpV2_MoSR_Sharp.safetensors"))
+        let mosr_photo = ws_path_exists(std.path.join(models_root, "upscale_models/4xNomos2_hq_mosr.safetensors"))
+        let seedvr2_ok = ws_path_exists(std.path.join(models_root, "upscale_models/seedvr2_ema_7b_sharp_Q8_0.gguf"))
+        let kand_ok = ws_path_exists(std.path.join(models_root, "upscale_models/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf"))
+        let snapref_ok = ws_path_exists(std.path.join(models_root, "adapters/snapref_v3.safetensors"))
+        let json = "{\"ok\":true,\"runtime\":${std.json.encode(caps)},\"artifacts\":{\"mosrAnime2x\":{\"installed\":${mosr_anime},\"resourceId\":\"mosr-anime-2x\"},\"mosrPhoto4x\":{\"installed\":${mosr_photo},\"resourceId\":\"mosr-photo-4x\"},\"seedvr2_7b_int8\":{\"installed\":${seedvr2_ok},\"resourceId\":\"seedvr2-7b-int8\"},\"kandinskyImageSr2b\":{\"installed\":${kand_ok},\"resourceId\":\"kandinsky-imagesr-2b\"},\"animaSnapRefV3\":{\"installed\":${snapref_ok},\"resourceId\":\"anima-snapref-v3\",\"allowedFamilies\":[\"anima-v3\"]}}}"
+        return ws_json_response(200u16, json)
+    }
+
+    if route_id == ROUTE_SD_SNAPREF_GENERATE {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let req = try {
+            std.json.decode<huiyu_contracts.SnapRefValidationRequest>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "BAD_JSON", "invalid snapref generate payload")
+        }
+        // HARD GATE #1: strictly Anima v3 only, never silently fall back for MOSS v4 or Anima v1
+        let mode = match huiyu_contracts.validate_snapref_v3_gate(req) {
+            .Ok(m) => m
+            .Err(err) => return ws_json_response(400u16, "{\"ok\":false,\"code\":${std.json.encode(err.code)},\"message\":${std.json.encode(err.message)},\"baseModelFamily\":${std.json.encode(err.base_model_family)}}")
+        }
+        let _ = mode
+        let caps = huiyu_sd_cpp_ffi.SdRuntime.probe_capabilities(DEFAULT_SD_RUNNER_DIR)
+        let wants_vk = req.backend.starts_with("vulkan")
+        if wants_vk && !caps.has_vulkan_backend {
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"VULKAN_BACKEND_NOT_BUILT\",\"message\":\"ggml-vulkan.dll not installed; run scripts/build-sd-cpp-blood.ps1 with Vulkan SDK\"}")
+        }
+        let snap_path = std.path.join(models_root, "adapters/snapref_v3.safetensors")
+        if !ws_path_exists(snap_path) {
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"ARTIFACT_NOT_DOWNLOADED\",\"resourceId\":\"anima-snapref-v3\",\"message\":\"snapref_v3.safetensors not installed; download via POST /api/resources/tasks\"}")
+        }
+        if !caps.has_ref_tensors_abi {
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"SD_CPP_UPGRADE_REQUIRED\",\"message\":\"current stable-diffusion.dll lacks sd_opt_set_tensors ABI; rebuild via scripts/build-sd-cpp-blood.ps1\"}")
+        }
+        return ws_json_response(202u16, "{\"ok\":true,\"accepted\":true,\"backend\":${std.json.encode(req.backend)},\"adapter\":${std.json.encode(snap_path)}}")
+    }
+
+    if route_id == ROUTE_SD_SEEDVR2_UPSCALE {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+        let preset_name = extract_json_str_field(body_str, "upscaler") ?? "seedvr2-7b-int8"
+        let media_mode = extract_json_str_field(body_str, "mode") ?? "image"
+        let spec = huiyu_contracts.resolve_upscaler_preset(preset_name)
+        if media_mode == "video" && !spec.supports_video {
+            return http.Response.error_json(400u16, "VIDEO_SR_UNSUPPORTED", "preset ${spec.id} does not support video super-resolution")
+        }
+        let rel = if spec.id == "kandinsky-imagesr-2b" {
+            "upscale_models/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf"
+        } else {
+            "upscale_models/seedvr2_ema_7b_sharp_Q8_0.gguf"
+        }
+        let weight_path = std.path.join(models_root, rel)
+        if !ws_path_exists(weight_path) {
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"ARTIFACT_NOT_DOWNLOADED\",\"resourceId\":${std.json.encode(spec.id)},\"message\":\"${rel} not installed; download via POST /api/resources/tasks\"}")
+        }
+        let caps = huiyu_sd_cpp_ffi.SdRuntime.probe_capabilities(DEFAULT_SD_RUNNER_DIR)
+        if media_mode == "video" && !caps.has_video_sr_abi {
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"SD_CPP_UPGRADE_REQUIRED\",\"message\":\"current stable-diffusion.dll lacks SeedVR2 video SR ABI; rebuild via scripts/build-sd-cpp-blood.ps1\"}")
+        }
+        return ws_json_response(202u16, "{\"ok\":true,\"accepted\":true,\"preset\":${std.json.encode(spec)},\"mode\":${std.json.encode(media_mode)},\"weightPath\":${std.json.encode(weight_path)}}")
+    }
+
+    if route_id == ROUTE_MODELS_CATALOG {
+        return ws_json_response(200u16, scan_all_models_json(models_root, st.active_model_id))
+    }
+
+    if route_id == ROUTE_LORAS_LIST {
+        return ws_json_response(200u16, scan_loras_json(DEFAULT_LORAS_DIR))
+    }
+
+    if route_id == ROUTE_MODELS_SWITCH {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+        let .Some(target_id) = extract_json_str_field(body_str, "modelId") else {
+            return http.Response.error_json(400u16, "MISSING_MODEL_ID", "missing modelId")
+        }
+        let fam = huiyu_contracts.classify_base_model_family(target_id)
+        if fam == .Unknown {
+            return http.Response.error_json(400u16, "UNKNOWN_MODEL_FAMILY", "unrecognized base model family: ${target_id}")
+        }
+        // Coordinate VRAM reclamation via huiyu_control planner & evict resident ORT if needed
+        let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        let host = huiyu_gpu_ffi.GpuRuntime.host_memory()
+        let plan = huiyu_control.plan_reclamation(
+            huiyu_control.InferenceMemorySnapshot { total_vram: dev.total_vram, free_vram: dev.free_vram, host },
+            huiyu_control.VramResidentState { upscaler_resident: true, interrogate_gpu_resident: true },
+            huiyu_control.VramDemand { required_free_bytes: 6442450944u64, allow_voice_coexist: true, native_only: true, is_foreground: true },
+        )
+        let evicted_ort = false
+        for i in 0u64..plan.evict.len() {
+            if plan.evict[i] == .Interrogate || plan.evict[i] == .Upscaler {
+                let _ = OrtService.unload_all()
+                evicted_ort = true
+            }
+        }
+        st.active_model_id = target_id.clone()
+        st.active_family = fam.as_str()
+        st.switch_count += 1u64
+        let snapref_ok = fam == .AnimaV3
+        return ws_json_response(200u16, "{\"ok\":true,\"activeModelId\":${std.json.encode(st.active_model_id)},\"family\":${std.json.encode(st.active_family)},\"snapRefV3Supported\":${snapref_ok},\"evictedOrt\":${evicted_ort},\"switchCount\":${st.switch_count}}")
+    }
+
+    if route_id == ROUTE_SNAPREF_VALIDATE {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let req = try {
+            std.json.decode<huiyu_contracts.SnapRefValidationRequest>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "BAD_JSON", "invalid snapref validation payload")
+        }
+        match huiyu_contracts.validate_snapref_v3_gate(req) {
+            .Ok(mode) => {
+                let mode_str = match mode {
+                    .SingleCharacter => "single-character"
+                    .DualCharacter => "dual-character"
+                    .StyleTransfer => "style-transfer"
+                }
+                return ws_json_response(200u16, "{\"ok\":true,\"allowed\":true,\"baseModelFamily\":\"anima-v3\",\"mode\":${std.json.encode(mode_str)},\"weightFile\":\"adapters/snapref_v3.safetensors\"}")
+            }
+            .Err(err) => {
+                return ws_json_response(400u16, "{\"ok\":false,\"allowed\":false,\"code\":${std.json.encode(err.code)},\"message\":${std.json.encode(err.message)},\"baseModelFamily\":${std.json.encode(err.base_model_family)}}")
+            }
+        }
+    }
+
+    if route_id == ROUTE_SD_SEEDVR2_PRESET {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+        let name = extract_json_str_field(body_str, "upscaler") ?? "seedvr2-7b-int8"
+        let spec = huiyu_contracts.resolve_upscaler_preset(name)
+        return ws_json_response(200u16, "{\"ok\":true,\"preset\":${std.json.encode(spec)}}")
+    }
+
+    if route_id == ROUTE_CLIPSEG_MASK {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let prompt = extract_json_str_field(body_str, "prompt") ?? ""
+        let phrases = try {
+            huiyu_ort_ffi.split_clipseg_phrases(prompt)?
+        } catch {
+            huiyu_ort_ffi.OrtError { status, code, message } => return http.Response.error_json(status, code, message)
+        }
+        let clip_dir = extract_json_str_field(body_str, "modelDir") ?? DEFAULT_CLIPSEG_DIR
+        if !st.tokenizer_loaded {
+            let tok_res: Result<huiyu_ort_ffi.ClipBpeTokenizer, huiyu_ort_ffi.OrtError> = try {
+                Result.Ok(huiyu_ort_ffi.ClipBpeTokenizer.load_dir(clip_dir)?)
+            } catch {
+                e => Result.Err(e)
+            }
+            match tok_res {
+                .Ok(t) => {
+                    st.tokenizer = .Some(t)
+                    st.tokenizer_loaded = true
+                }
+                .Err(e) => return http.Response.error_json(e.status, e.code, e.message)
+            }
+        }
+        let .Some(tok) = st.tokenizer else {
+            return http.Response.error_json(503u16, "CLIPSEG_TOKENIZER_UNAVAILABLE", "tokenizer not loaded")
+        }
+        let token_counts: Vec<u64> = []
+        let first_ids: Vec<i64> = []
+        for i in 0u64..phrases.len() {
+            let (ids, mask) = try {
+                tok.encode_padded(phrases[i])?
+            } catch {
+                huiyu_ort_ffi.OrtError { status, code, message } => return http.Response.error_json(status, code, message)
+            }
+            let valid: u64 = 0u64
+            for k in 0u64..mask.len() {
+                if mask[k] != 0i64 { valid += 1u64 }
+            }
+            token_counts.push(valid)
+            if i == 0u64 {
+                for k in 0u64..valid { first_ids.push(ids[k]) }
+            }
+        }
+        let onnx_path = std.path.join(std.path.join(models_root, "clipseg-rd64-refined-onnx"), "onnx/model.onnx")
+        let onnx_ready = ws_path_exists(onnx_path)
+        return ws_json_response(200u16, "{\"ok\":true,\"phrases\":${std.json.encode(phrases)},\"tokenCounts\":${std.json.encode(token_counts)},\"firstPhraseTokenIds\":${std.json.encode(first_ids)},\"vocabSize\":${tok.vocab.len()},\"onnxModelPresent\":${onnx_ready},\"onnxModelPath\":${std.json.encode(onnx_path)}}")
+    }
+
+    http.Response.error_json(404u16, "NOT_FOUND", "unknown studio models route")
+}
+
+pub fn handle_manga_screen_request(body: Vec<u8>) -> http.Response needs { std.sys.Fs, std.sys.Clock } {
+    let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+    let .Some(in_path) = extract_json_str_field(body_str, "imagePath") else {
+        return http.Response.error_json(400u16, "MISSING_IMAGE_PATH", "missing imagePath")
+    }
+    let out_path = extract_json_str_field(body_str, "outPngPath") ?? ""
+    let wp = extract_json_f64_or(body_str, "whitePoint", 0.8f64)
+    let bp = extract_json_f64_or(body_str, "blackPoint", 0.3f64)
+    let sl = extract_json_f64_or(body_str, "screenLines", 250.0f64)
+
+    let png_in = try {
+        std.sys.Fs.read(in_path)?
+    } catch {
+        std.sys.IoError { .. } => return http.Response.error_json(404u16, "IMAGE_NOT_FOUND", "cannot read input PNG")
+    }
+    match run_manga_screen_png(png_in.view_of(), wp, bp, sl) {
+        .Ok((w, h, out_png, screen_ms)) => {
+            let nbytes = out_png.len()
+            if !out_path.is_empty() {
+                let _ = ws_try_write_bytes(out_path, out_png)
+            }
+            return ws_json_response(200u16, "{\"ok\":true,\"width\":${w},\"height\":${h},\"screenMs\":${screen_ms},\"pngBytes\":${nbytes},\"outPngPath\":${std.json.encode(out_path)}}")
+        }
+        .Err(msg) => return http.Response.error_json(400u16, "MANGA_SCREEN_FAILED", msg)
+    }
+}
+
+pub layer MultiModelService.Live: MultiModelService needs { std.sys.Fs, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService } {
+    let store: std.sync.Shared<std.sync.Mutex<MultiModelState>> = new_multi_model_shared()
+    defer release_multi_model_shared(move store)
+
+    fn handle_request(route_id: u32, body: Vec<u8>) -> http.Response {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            multi_model_dispatch(mut st, route_id, body)
+        }
+    }
+}
+
+pub fn register_studio_models_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Get, "/api/models/catalog", ROUTE_MODELS_CATALOG)?
+    b.add(.Post, "/api/models/switch", ROUTE_MODELS_SWITCH)?
+    b.add(.Get, "/api/loras", ROUTE_LORAS_LIST)?
+    b.add(.Post, "/api/sd/snapref/validate", ROUTE_SNAPREF_VALIDATE)?
+    b.add(.Post, "/api/clipseg/mask", ROUTE_CLIPSEG_MASK)?
+    b.add(.Post, "/api/manga/screen", ROUTE_MANGA_SCREEN)?
+    b.add(.Post, "/api/sd/upscaler-preset", ROUTE_SD_SEEDVR2_PRESET)?
+    b.add(.Get, "/api/sd/capabilities", ROUTE_SD_CAPABILITIES)?
+    b.add(.Post, "/api/sd/snapref/generate", ROUTE_SD_SNAPREF_GENERATE)?
+    b.add(.Post, "/api/sd/seedvr2/upscale", ROUTE_SD_SEEDVR2_UPSCALE)?
+}
+
+pub fn handle_studio_models_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { MultiModelService, std.sys.Fs, std.sys.Clock } {
+    if meta.route_id < 11001u32 || meta.route_id > 11020u32 {
+        return .None
+    }
+    let body_slice = req.body_bytes()
+    let body: Vec<u8> = Vec.with_capacity(body_slice.len())
+    for i in 0u64..body_slice.len() {
+        body.push(body_slice[i])
+    }
+    if meta.route_id == ROUTE_MANGA_SCREEN {
+        return .Some(.Reply(handle_manga_screen_request(body)))
+    }
+    .Some(.Reply(MultiModelService.handle_request(meta.route_id, body)))
+}

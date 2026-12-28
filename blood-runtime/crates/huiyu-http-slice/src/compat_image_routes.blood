@@ -1,9 +1,11 @@
 namespace huiyu_http_slice
 
-// Production-compatible image, MoSR/ESRGAN upscaler, MangaLine, PixAI interrogate,
-// and unified `/api/tasks/v1` routes bridging existing Vue 3 frontend APIs directly to
-// Blood + C++ + CUDA (`huiyu_sd_cpp_ffi`) & DirectML/WebGPU (`huiyu_ort_ffi`).
-// Zero `ffi` declared here: all native calls flow through `SdRuntime`, `OrtService`, and `GpuRuntime`.
+// Production SQLite-backed image, MoSR/ESRGAN upscaler, MangaLine, PixAI interrogate,
+// and unified persistent `/api/tasks/v1` task engine + `image-batches` queue + live SSE streams.
+// - Strictly persists every task & batch plan into `huiyu_sqlite_ffi.WorkspaceStore` (WAL SQLite + `task_outputs` on disk)
+// - Enforces `requestKey` idempotency across restarts & NEVER auto-resubmits on crash or timeout
+// - Pushes live task/batch progress frames via `http.SseHub` (`tasks:list` & `task:<id>`)
+// - Zero `ffi` declared here: all native calls flow through `huiyu_sqlite_ffi.WorkspaceStore`, `SdRenderService`, `OrtService`, `GpuRuntime`.
 
 const ROUTE_SD_UPSCALE: u32 = 10701u32
 const ROUTE_SD_UPSCALE_IMG: u32 = 10702u32
@@ -27,9 +29,26 @@ const ROUTE_TASKS_BY_KEY_DEL: u32 = 10725u32
 const ROUTE_TASKS_GET: u32 = 10726u32
 const ROUTE_TASKS_DELIVERY: u32 = 10727u32
 const ROUTE_TASKS_RESULT: u32 = 10728u32
+// P0-1 persistent task control, SSE stream, and batchDraw routes
+const ROUTE_TASKS_DELETE: u32 = 10729u32
+const ROUTE_TASKS_ONE_EVENTS: u32 = 10730u32
+const ROUTE_TASKS_RECONCILE: u32 = 10731u32
+const ROUTE_TASKS_RESUME: u32 = 10732u32
+const ROUTE_TASKS_RETRY: u32 = 10733u32
+const ROUTE_BATCH_GET: u32 = 10734u32
+const ROUTE_BATCH_CREATE: u32 = 10735u32
+const ROUTE_BATCH_PAUSE: u32 = 10736u32
+const ROUTE_BATCH_RESUME: u32 = 10737u32
+const ROUTE_BATCH_RETRY: u32 = 10738u32
+const ROUTE_BATCH_CANCEL: u32 = 10739u32
 
 const DEFAULT_MODELS_DIR: str = "E:\\code\\2\\lora\\AI\\inference\\models"
 const DEFAULT_SD_RUNNER_DIR: str = "E:\\code\\2\\lora\\AI\\inference\\models\\_runners\\sd-cpp"
+const TASK_LIST_TOPIC: str = "tasks:list"
+
+priv fn task_one_topic(task_id: str) -> str {
+    "task:${task_id}"
+}
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
@@ -59,42 +78,33 @@ pub struct SdUpscaleResponse {
     pub image_url: str
 }
 
-priv struct CompatTask {
+priv struct ActiveTaskBinding {
     pub task_id: str
-    pub request_key: str
-    pub kind: str
-    pub provider: str
-    pub sd_job_id: Option<str>
-    pub status: str
-    pub delivery_state: str
-    pub revision: u64
-    pub created_at: i64
-    pub updated_at: i64
-    pub input_json: str
-    pub metadata_json: str
-    pub error_code: Option<str>
-    pub result_png: Option<Vec<u8>>
+    pub sd_job_id: str
+    pub deadline_ms: i64
+    pub last_step: i32
+    pub last_status: str
 }
 
-priv struct StudioTaskStore {
-    pub next_seq: u64
-    pub revision: u64
-    pub tasks: Vec<CompatTask>
+priv struct StudioTaskRuntimeState {
+    pub next_local_seq: u64
+    pub active: Vec<ActiveTaskBinding>
     pub uploads: Map<str, Vec<u8>>
     pub upscales: Map<str, Vec<u8>>
+    pub pending_events: Vec<SseDispatch>
 }
 
-priv fn new_studio_task_shared() -> std.sync.Shared<std.sync.Mutex<StudioTaskStore>> {
-    std.sync.Shared.new_mutex(StudioTaskStore {
-        next_seq: 0u64,
-        revision: 0u64,
-        tasks: [],
+priv fn new_studio_task_shared() -> std.sync.Shared<std.sync.Mutex<StudioTaskRuntimeState>> {
+    std.sync.Shared.new_mutex(StudioTaskRuntimeState {
+        next_local_seq: 0u64,
+        active: [],
         uploads: Map.new<str, Vec<u8>>(),
         upscales: Map.new<str, Vec<u8>>(),
+        pending_events: [],
     })
 }
 
-priv fn release_studio_task_shared(move shared: std.sync.Shared<std.sync.Mutex<StudioTaskStore>>) {
+priv fn release_studio_task_shared(move shared: std.sync.Shared<std.sync.Mutex<StudioTaskRuntimeState>>) {
     std.sync.Shared.release_mutex(move shared)
 }
 
@@ -108,10 +118,6 @@ priv fn st_path_exists(p: str) -> bool needs { std.sys.Fs } {
     try { std.sys.Fs.exists(p)? } catch { std.sys.IoError { .. } => false }
 }
 
-/// Resolves an upscaler preset name (`2x-AnimeSharpV2_MoSR_Sharp`, `4xNomos2_hq_mosr`,
-/// `4x-UltraSharp`, `Remacri`) to a concrete weight file under `<models_dir>/upscale_models/`.
-/// Falls back cleanly to available installed upscaler weights when requested MoSR weights
-/// have not been downloaded yet, while reporting the exact filename used.
 pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, str)> needs { std.sys.Fs } {
     let up_dir = std.path.join(models_root, "upscale_models")
     let candidates: Vec<str> = []
@@ -131,14 +137,12 @@ pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, 
     } else if !requested.is_empty() && !requested.contains("..") && !requested.contains("/") && !requested.contains("\\") {
         candidates.push(requested.clone())
     }
-    // Check explicit preference first
     for i in 0u64..candidates.len() {
         let p = std.path.join(up_dir, candidates[i])
         if st_path_exists(p) {
             return .Some((candidates[i].clone(), p))
         }
     }
-    // Fallback to any known installed weight for seamless first-run upscaling
     let fallbacks: Vec<str> = [
         "2x-AnimeSharpV2_MoSR_Sharp.safetensors",
         "2x-AnimeSharpV2_MoSR_Sharp.pth",
@@ -187,7 +191,7 @@ priv fn build_anima_status_json(models_root: str) -> str needs { std.sys.Fs } {
         }
     }
     model_objs.push_byte(']')
-    let models_json = try { model_objs.to_str()? } catch { std.Malformed { .. } => "[]" }
+    let models_json = model_objs.to_str() catch { std.Malformed { .. } => "[]" }
     let super_res = match resolve_upscaler_model(models_root, "2x-AnimeSharpV2_MoSR_Sharp") {
         .Some((fname, _)) => std.json.encode(fname)
         .None => "null"
@@ -199,7 +203,7 @@ priv fn build_anima_status_json(models_root: str) -> str needs { std.sys.Fs } {
 priv fn build_manga_status_json() -> str needs { std.sys.Fs } {
     let lineart_ok = st_path_exists(DEFAULT_MANGA_LINE_MODEL) && st_path_exists(DEFAULT_ORT_RUNTIME_DIR)
     let lineart_reason = if lineart_ok { "null" } else { "\"line-fp32.onnx not installed\"" }
-    "{\"ok\":true,\"provider\":\"native\",\"processor\":{\"revision\":\"d0eb8dcc6c45274e3eee118ff0dabe05b56039b9\",\"schemaVersion\":5},\"available\":true,\"unavailableReason\":null,\"pending\":0,\"capabilities\":{\"memoryPolicy\":\"resident\",\"lineart\":{\"available\":${lineart_ok},\"unavailableReason\":${lineart_reason}},\"rewrite\":[{\"id\":\"qwen-image-2.1-manga-int8\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted in v0.1\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"setupModelId\":\"qwen-image-2.1-manga-int8\",\"defaults\":{\"steps\":8}},{\"id\":\"qwen-image-2.1-turbo\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted in v0.1\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"defaults\":{\"steps\":8}},{\"id\":\"qwen-image-2.1\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted in v0.1\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"defaults\":{\"steps\":20}}]}}"
+    "{\"ok\":true,\"provider\":\"native\",\"processor\":{\"revision\":\"d0eb8dcc6c45274e3eee118ff0dabe05b56039b9\",\"schemaVersion\":5},\"available\":true,\"unavailableReason\":null,\"pending\":0,\"capabilities\":{\"memoryPolicy\":\"resident\",\"lineart\":{\"available\":${lineart_ok},\"unavailableReason\":${lineart_reason}},\"rewrite\":[{\"id\":\"qwen-image-2.1-manga-int8\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"setupModelId\":\"qwen-image-2.1-manga-int8\",\"defaults\":{\"steps\":8}},{\"id\":\"qwen-image-2.1-turbo\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"defaults\":{\"steps\":8}},{\"id\":\"qwen-image-2.1\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"defaults\":{\"steps\":20}}]}}"
 }
 
 priv fn build_interrogate_status_json(query: str) -> str needs { std.sys.Fs } {
@@ -242,61 +246,7 @@ priv fn format_pixai_interrogate_json(res: huiyu_ort_ffi.PixaiRankResult, thresh
     out.push_str(",\"explicit\":")
     out.push_str("${res.rating.explicit}")
     out.push_str("}}")
-    try { out.to_str()? } catch { std.Malformed { .. } => "{\"ok\":false,\"error\":\"encode failed\"}" }
-}
-
-priv fn format_task_record_json(t: CompatTask, cfg: WorkspaceConfig, summary: bool) -> str {
-    let settled = t.status == "succeeded" || t.status == "failed" || t.status == "cancelled"
-    let has_res = t.result_png is .Some(_)
-    let res_state = if has_res { "available" } else { "none" }
-    let res_refs = match t.result_png {
-        .Some(png) => "[{\"alias\":\"task-${t.task_id}-0\",\"sha256\":\"\",\"bytes\":${png.len()},\"mime\":\"image/png\",\"index\":0}]"
-        .None => "[]"
-    }
-    let err_json = match t.error_code {
-        .Some(c) => std.json.encode(c)
-        .None => "null"
-    }
-    let up_id = match t.sd_job_id {
-        .Some(s) => std.json.encode(s)
-        .None => "null"
-    }
-    let deadline = t.created_at + 600_000i64
-    if summary {
-        "{\"taskId\":${std.json.encode(t.task_id)},\"workspaceId\":${std.json.encode(cfg.workspace_id)},\"principalId\":\"atelier\",\"requestKey\":${std.json.encode(t.request_key)},\"kind\":${std.json.encode(t.kind)},\"provider\":${std.json.encode(t.provider)},\"upstreamId\":${up_id},\"status\":${std.json.encode(t.status)},\"recoveryState\":\"normal\",\"revision\":${t.revision},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"createdAt\":${t.created_at},\"updatedAt\":${t.updated_at},\"submissionIntentAt\":${t.created_at},\"submissionObservedAt\":${t.created_at},\"cancelRequestedAt\":null,\"upstreamSettled\":${settled},\"executionDeadline\":${deadline},\"resultState\":${std.json.encode(res_state)},\"resultRefs\":${res_refs},\"deliveryState\":${std.json.encode(t.delivery_state)},\"errorCode\":${err_json},\"parentBatchId\":null,\"stepIndex\":null,\"sourceBatchId\":null,\"canConcat\":false,\"retryOfTaskId\":null,\"retryTaskId\":null}"
-    } else {
-        "{\"taskId\":${std.json.encode(t.task_id)},\"workspaceId\":${std.json.encode(cfg.workspace_id)},\"principalId\":\"atelier\",\"requestKey\":${std.json.encode(t.request_key)},\"requestFingerprint\":\"blood-v01\",\"kind\":${std.json.encode(t.kind)},\"provider\":${std.json.encode(t.provider)},\"providerFingerprint\":\"blood-cuda\",\"upstreamId\":${up_id},\"status\":${std.json.encode(t.status)},\"recoveryState\":\"normal\",\"revision\":${t.revision},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"createdAt\":${t.created_at},\"updatedAt\":${t.updated_at},\"submissionIntentAt\":${t.created_at},\"submissionObservedAt\":${t.created_at},\"cancelRequestedAt\":null,\"upstreamSettled\":${settled},\"executionDeadline\":${deadline},\"input\":${t.input_json},\"inputMediaRefs\":[],\"resultState\":${std.json.encode(res_state)},\"resultRefs\":${res_refs},\"deliveryState\":${std.json.encode(t.delivery_state)},\"errorCode\":${err_json},\"metadata\":${t.metadata_json},\"checkpoint\":null,\"parentBatchId\":null,\"stepIndex\":null}"
-    }
-}
-
-priv fn sync_task_from_sd(mut t: CompatTask, mut rev: u64, now_ms: i64) needs { SdRenderService } {
-    if t.status == "succeeded" || t.status == "failed" || t.status == "cancelled" { return }
-    let .Some(sd_id) = t.sd_job_id else { return }
-    let .Some(wire) = SdRenderService.get_status(sd_id) else { return }
-    let next_status = if wire.state == "completed" {
-        "succeeded"
-    } else if wire.state == "cancelled" {
-        "cancelled"
-    } else if wire.state == "failed" {
-        "failed"
-    } else {
-        "running"
-    }
-    if next_status != t.status {
-        rev += 1u64
-        t.status = next_status
-        t.revision = rev
-        t.updated_at = now_ms
-    }
-    if t.status == "succeeded" && t.result_png is .None {
-        if SdRenderService.get_image(sd_id) is .Some(png) {
-            t.result_png = .Some(png)
-        }
-    }
-    if t.status == "failed" && !wire.error.is_empty() {
-        t.error_code = .Some("GENERATION_FAILED")
-        t.metadata_json = "{\"error\":${std.json.encode(wire.error)}}"
-    }
+    out.to_str() catch { std.Malformed { .. } => "{\"ok\":false,\"error\":\"encode failed\"}" }
 }
 
 priv fn extract_json_i64_or(raw: str, key: str, fallback: i64) -> i64 {
@@ -309,12 +259,397 @@ priv fn extract_json_f64_or(raw: str, key: str, fallback: f64) -> f64 {
     try { std.num.parse_f64(v.trim())? } catch { std.Malformed { .. } => fallback }
 }
 
+priv fn build_task_record_json(
+    task_id: str,
+    cfg: WorkspaceConfig,
+    req_key: str,
+    kind: str,
+    provider: str,
+    sd_job_id: Option<str>,
+    status: str,
+    recovery_state: str,
+    delivery_state: str,
+    rev: i64,
+    created_at: i64,
+    updated_at: i64,
+    deadline_ms: i64,
+    input_json: str,
+    metadata_json: str,
+    error_code: Option<str>,
+    result_bytes: Option<u64>,
+    parent_batch_id: Option<str>,
+    step_index: Option<u64>,
+    retry_of_task_id: Option<str>,
+) -> str {
+    let settled = status == "succeeded" || status == "failed" || status == "cancelled"
+    let res_state = if result_bytes is .Some(_) { "available" } else { "none" }
+    let res_refs = match result_bytes {
+        .Some(nb) => "[{\"alias\":\"task-${task_id}-0\",\"sha256\":\"\",\"bytes\":${nb},\"mime\":\"image/png\",\"index\":0}]"
+        .None => "[]"
+    }
+    let err_json = match error_code { .Some(c) => std.json.encode(c), .None => "null" }
+    let up_id = match sd_job_id { .Some(s) => std.json.encode(s), .None => "null" }
+    let pb_json = match parent_batch_id { .Some(s) => std.json.encode(s), .None => "null" }
+    let si_json = match step_index { .Some(n) => "${n}", .None => "null" }
+    let rot_json = match retry_of_task_id { .Some(s) => std.json.encode(s), .None => "null" }
+    "{\"taskId\":${std.json.encode(task_id)},\"workspaceId\":${std.json.encode(cfg.workspace_id)},\"principalId\":\"atelier\",\"requestKey\":${std.json.encode(req_key)},\"requestFingerprint\":\"blood-p0\",\"kind\":${std.json.encode(kind)},\"provider\":${std.json.encode(provider)},\"providerFingerprint\":\"blood-cuda\",\"upstreamId\":${up_id},\"status\":${std.json.encode(status)},\"recoveryState\":${std.json.encode(recovery_state)},\"revision\":${rev},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"createdAt\":${created_at},\"updatedAt\":${updated_at},\"submissionIntentAt\":${created_at},\"submissionObservedAt\":${created_at},\"cancelRequestedAt\":null,\"upstreamSettled\":${settled},\"executionDeadline\":${deadline_ms},\"input\":${input_json},\"inputMediaRefs\":[],\"resultState\":${std.json.encode(res_state)},\"resultRefs\":${res_refs},\"deliveryState\":${std.json.encode(delivery_state)},\"errorCode\":${err_json},\"metadata\":${metadata_json},\"checkpoint\":null,\"parentBatchId\":${pb_json},\"stepIndex\":${si_json},\"sourceBatchId\":null,\"canConcat\":false,\"retryOfTaskId\":${rot_json},\"retryTaskId\":null}"
+}
+
+priv fn push_task_sse_events(mut st: StudioTaskRuntimeState, task_id: str, rev: i64, record_json: str, cfg: WorkspaceConfig) {
+    let envelope = "{\"ok\":true,\"result\":${record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"executionAvailable\":true}"
+    st.pending_events.push(SseDispatch {
+        topic: task_one_topic(task_id),
+        frame: http.SseFrame {
+            event: "task",
+            id: "${rev}",
+            data: envelope.clone(),
+        },
+    })
+    st.pending_events.push(SseDispatch {
+        topic: TASK_LIST_TOPIC,
+        frame: http.SseFrame {
+            event: "task-change",
+            id: "${rev}",
+            data: "{\"revision\":${rev},\"taskId\":${std.json.encode(task_id)}}",
+        },
+    })
+}
+
+priv fn persist_task_png(task_id: str, png: Vec<u8>) -> Option<str> needs { huiyu_sqlite_ffi.WorkspaceStore, std.sys.Fs } {
+    let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+    let out_dir = std.path.join(root, "task_outputs")
+    let _ = ws_try_mkdir(out_dir)
+    let rel = "task_outputs/${task_id}-0.png"
+    let abs = std.path.join(root, rel)
+    if !ws_try_write_bytes(abs, png) {
+        return .None
+    }
+    let media_json = "{\"alias\":\"task-${task_id}-0\",\"bytes\":${png.len()},\"mime\":\"image/png\",\"index\":0}"
+    let _ = try {
+        huiyu_sqlite_ffi.WorkspaceStore.save_task_output(task_id, 0i64, media_json, rel)?
+        true
+    } catch {
+        huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
+    }
+    .Some(rel)
+}
+
+priv fn submit_native_task_row(
+    mut st: StudioTaskRuntimeState,
+    cfg: WorkspaceConfig,
+    kind: str,
+    req_key: str,
+    input_raw: str,
+    parent_batch_id: Option<str>,
+    step_index: Option<u64>,
+    retry_of_task_id: Option<str>,
+    now_ms: i64,
+) -> Result<huiyu_sqlite_ffi.WsTaskRow, http.Response> needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, OrtService } {
+    // 1. Strict `requestKey` idempotency persisted in SQLite across restarts
+    let existing_opt = try {
+        huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key("atelier", req_key)?
+    } catch {
+        e => return .Err(ws_db_err_response(e))
+    }
+    if existing_opt is .Some(existing) {
+        return .Ok(existing)
+    }
+
+    let (tid, rev) = try {
+        huiyu_sqlite_ffi.WorkspaceStore.next_task_id_and_rev()?
+    } catch {
+        e => return .Err(ws_db_err_response(e))
+    }
+    let timeout_ms = extract_json_i64_or(input_raw, "timeoutMs", 600_000i64)
+    let deadline_ms = now_ms + (if timeout_ms > 0i64 { timeout_ms } else { 600_000i64 })
+
+    // 2. Synchronous fast-path: MangaLine extraction via DirectML ORT
+    if kind == "lineart" || kind == "manga" {
+        let init_name = extract_json_str_field(input_raw, "initImage") ?? ""
+        let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+        let tmp_dir = std.path.join(root, "tmp")
+        let _ = ws_try_mkdir(tmp_dir)
+        let in_path = std.path.join(std.path.join(root, "uploads"), init_name)
+        let out_path = std.path.join(tmp_dir, "${tid}-lineart.png")
+        let ml_res: Result<OrtMangaLineResponse, str> = try {
+            Result.Ok(OrtService.run_manga_line(OrtMangaLineRequest {
+                image_path: in_path,
+                out_png_path: out_path.clone(),
+            })?)
+        } catch {
+            huiyu_ort_ffi.OrtError { message, .. } => Result.Err(message)
+        }
+        match ml_res {
+            .Err(msg) => {
+                let rec_json = build_task_record_json(
+                    tid, cfg, req_key, kind, "native", .None,
+                    "failed", "normal", "unseen", rev, now_ms, now_ms, deadline_ms,
+                    input_raw, "{\"family\":\"manga-screen\",\"operation\":\"lineart\",\"error\":${std.json.encode(msg)}}",
+                    .Some("MANGA_LINE_FAILED"), .None, parent_batch_id, step_index, retry_of_task_id,
+                )
+                let row = huiyu_sqlite_ffi.WsTaskRow {
+                    task_id: tid.clone(), principal_id: "atelier", request_key: req_key.clone(), kind: kind.clone(), provider: "native",
+                    upstream_settled: true, status: "failed", recovery_state: "normal",
+                    runtime_epoch: cfg.runtime_epoch.clone(), revision: rev, created_at: now_ms, updated_at: now_ms,
+                    record_json: rec_json.clone(),
+                }
+                let _ = try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(row)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                push_task_sse_events(mut st, tid, rev, rec_json, cfg)
+                return .Ok(row)
+            }
+            .Ok(res) => {
+                let png_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(out_path)?) } catch { std.sys.IoError { .. } => .None }
+                let bytes_opt: Option<u64> = match png_opt {
+                    .Some(bs) => {
+                        let n = bs.len()
+                        let _ = persist_task_png(tid, bs)
+                        .Some(n)
+                    }
+                    .None => Option.None
+                }
+                let rec_json = build_task_record_json(
+                    tid, cfg, req_key, kind, "native", .None,
+                    "succeeded", "normal", "unseen", rev, now_ms, now_ms, deadline_ms,
+                    input_raw, "{\"family\":\"manga-screen\",\"operation\":\"lineart\",\"lineartResult\":{\"polarity\":\"black-on-white\",\"stage\":\"extracted\",\"width\":${res.width},\"height\":${res.height}}}",
+                    .None, bytes_opt, parent_batch_id, step_index, retry_of_task_id,
+                )
+                let row = huiyu_sqlite_ffi.WsTaskRow {
+                    task_id: tid.clone(), principal_id: "atelier", request_key: req_key.clone(), kind: kind.clone(), provider: "native",
+                    upstream_settled: true, status: "succeeded", recovery_state: "normal",
+                    runtime_epoch: cfg.runtime_epoch.clone(), revision: rev, created_at: now_ms, updated_at: now_ms,
+                    record_json: rec_json.clone(),
+                }
+                let _ = try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(row)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                push_task_sse_events(mut st, tid, rev, rec_json, cfg)
+                return .Ok(row)
+            }
+        }
+    }
+
+    // 3. Dry-run / mock task mode (used in automated tests without occupying GPU)
+    if kind == "noop-test" {
+        let sim_status = extract_json_str_field(input_raw, "simulateStatus") ?? "succeeded"
+        let settled = sim_status == "succeeded" || sim_status == "failed" || sim_status == "cancelled"
+        let err_c: Option<str> = if sim_status == "failed" { .Some("SIMULATED_FAILURE") } else { Option.None }
+        let rec_json = build_task_record_json(
+            tid, cfg, req_key, kind, "native", .None,
+            sim_status, "normal", "unseen", rev, now_ms, now_ms, deadline_ms,
+            input_raw, "{\"simulated\":true}", err_c, .None, parent_batch_id, step_index, retry_of_task_id,
+        )
+        let row = huiyu_sqlite_ffi.WsTaskRow {
+            task_id: tid.clone(), principal_id: "atelier", request_key: req_key.clone(), kind: kind.clone(), provider: "native",
+            upstream_settled: settled, status: sim_status, recovery_state: "normal",
+            runtime_epoch: cfg.runtime_epoch.clone(), revision: rev, created_at: now_ms, updated_at: now_ms,
+            record_json: rec_json.clone(),
+        }
+        try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(row)? } catch { e => return .Err(ws_db_err_response(e)) }
+        push_task_sse_events(mut st, tid, rev, rec_json, cfg)
+        return .Ok(row)
+    }
+
+    // 4. Default: Anima / native CUDA generation via live `SdRenderService`
+    let width = extract_json_i64_or(input_raw, "width", 832i64).to_i32()
+    let height = extract_json_i64_or(input_raw, "height", 1216i64).to_i32()
+    let steps = extract_json_i64_or(input_raw, "steps", 8i64).to_i32()
+    let cfg_scale = extract_json_f64_or(input_raw, "cfg", 1.0f64)
+    let seed = extract_json_i64_or(input_raw, "seed", now_ms)
+    let prompt = extract_json_str_field(input_raw, "prompt") ?? "masterpiece, best quality, 1girl"
+    let neg = extract_json_str_field(input_raw, "negative") ?? "lowres, worst quality"
+    let sampler = extract_json_str_field(input_raw, "sampler") ?? "euler"
+    let scheduler = extract_json_str_field(input_raw, "scheduler") ?? "normal"
+
+    let sd_resp = try {
+        SdRenderService.submit(SdGenerateRequest {
+            width,
+            height,
+            steps,
+            cfg: cfg_scale,
+            seed,
+            prompt,
+            negative_prompt: neg,
+            sampler,
+            scheduler,
+            preview: true,
+        })?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => {
+            return .Err(ws_json_response(400u16, "{\"ok\":false,\"submissionNotAccepted\":true,\"error\":${std.json.encode(message)}}"))
+        }
+    }
+
+    let rec_json = build_task_record_json(
+        tid, cfg, req_key, kind, "native", .Some(sd_resp.job_id.clone()),
+        "running", "normal", "unseen", rev, now_ms, now_ms, deadline_ms,
+        input_raw, "{\"seed\":${seed},\"provider\":\"native\"}",
+        .None, .None, parent_batch_id, step_index, retry_of_task_id,
+    )
+    let row = huiyu_sqlite_ffi.WsTaskRow {
+        task_id: tid.clone(), principal_id: "atelier", request_key: req_key.clone(), kind: kind.clone(), provider: "native",
+        upstream_settled: false, status: "running", recovery_state: "normal",
+        runtime_epoch: cfg.runtime_epoch.clone(), revision: rev, created_at: now_ms, updated_at: now_ms,
+        record_json: rec_json.clone(),
+    }
+    try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(row)? } catch { e => return .Err(ws_db_err_response(e)) }
+    st.active.push(ActiveTaskBinding {
+        task_id: tid.clone(),
+        sd_job_id: sd_resp.job_id,
+        deadline_ms,
+        last_step: -1i32,
+        last_status: "running",
+    })
+    push_task_sse_events(mut st, tid, rev, rec_json, cfg)
+    .Ok(row)
+}
+
+/// Syncs active SD tasks into SQLite, enforces timeout-no-retry, persists completed PNGs,
+/// advances any running `ImageBatchPlan`, and drains queued SSE frames.
+priv fn sync_active_tasks_and_batches(
+    mut st: StudioTaskRuntimeState,
+    cfg: WorkspaceConfig,
+    now_ms: i64,
+) needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, OrtService } {
+    // 1. Poll active SD task bindings
+    let remaining: Vec<ActiveTaskBinding> = []
+    for i in 0u64..st.active.len() {
+        let b = st.active[i]
+        let wire_opt = SdRenderService.get_status(b.sd_job_id)
+        let timed_out = now_ms > b.deadline_ms
+        let next_status = if timed_out {
+            let _ = SdRenderService.cancel(b.sd_job_id)
+            "failed"
+        } else {
+            match wire_opt {
+                .Some(w) => if w.state == "completed" { "succeeded" } else if w.state == "cancelled" { "cancelled" } else if w.state == "failed" { "failed" } else { "running" }
+                .None => b.last_status.clone()
+            }
+        }
+        let cur_step: i32 = match wire_opt { .Some(w) => w.current_step.to_i32(), .None => b.last_step }
+        let changed = next_status != b.last_status || cur_step != b.last_step
+
+        if changed {
+            let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(b.task_id)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None }
+            if row_opt is .Some(row) {
+                let rev = try { huiyu_sqlite_ffi.WorkspaceStore.bump_task_revision()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => row.revision + 1i64 }
+                let settled = next_status == "succeeded" || next_status == "failed" || next_status == "cancelled"
+                let extra_patch = if next_status == "succeeded" {
+                    let bytes_len: u64 = match SdRenderService.get_image(b.sd_job_id) {
+                        .Some(png) => {
+                            let n = png.len()
+                            let _ = persist_task_png(b.task_id, png)
+                            n
+                        }
+                        .None => 0u64
+                    }
+                    "{\"status\":\"succeeded\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"resultState\":\"available\",\"resultRefs\":[{\"alias\":\"task-${b.task_id}-0\",\"sha256\":\"\",\"bytes\":${bytes_len},\"mime\":\"image/png\",\"index\":0}]}"
+                } else if timed_out {
+                    "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":\"TASK_TIMED_OUT\"}"
+                } else if next_status == "failed" {
+                    "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":\"GENERATION_FAILED\"}"
+                } else if next_status == "cancelled" {
+                    "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms}}"
+                } else {
+                    let total_s: i32 = match wire_opt { .Some(w) => w.total_steps.to_i32(), .None => 0i32 }
+                    "{\"status\":\"running\",\"revision\":${rev},\"updatedAt\":${now_ms},\"liveProgress\":{\"step\":${cur_step},\"totalSteps\":${total_s}}}"
+                }
+                let updated_json = huiyu_workspace_core.merge_json_objects(row.record_json, extra_patch, false)
+                let _ = try {
+                    huiyu_sqlite_ffi.WorkspaceStore.upsert_task(huiyu_sqlite_ffi.WsTaskRow {
+                        task_id: row.task_id.clone(),
+                        principal_id: row.principal_id.clone(),
+                        request_key: row.request_key.clone(),
+                        kind: row.kind.clone(),
+                        provider: row.provider.clone(),
+                        upstream_settled: settled,
+                        status: next_status.clone(),
+                        recovery_state: row.recovery_state.clone(),
+                        runtime_epoch: row.runtime_epoch.clone(),
+                        revision: rev,
+                        created_at: row.created_at,
+                        updated_at: now_ms,
+                        record_json: updated_json.clone(),
+                    })?
+                    true
+                } catch {
+                    huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
+                }
+                push_task_sse_events(mut st, b.task_id, rev, updated_json, cfg)
+            }
+        }
+        if next_status == "running" {
+            remaining.push(ActiveTaskBinding {
+                task_id: b.task_id.clone(),
+                sd_job_id: b.sd_job_id.clone(),
+                deadline_ms: b.deadline_ms,
+                last_step: cur_step,
+                last_status: next_status,
+            })
+        }
+    }
+    st.active = remaining
+
+    // 2. Advance active persisted `image_batch_plans` (sync step states & submit next runnable step)
+    let batches = try { huiyu_sqlite_ffi.WorkspaceStore.list_active_image_batches()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for bi in 0u64..batches.len() {
+        let plan = batches[bi]
+        if plan.state != "running" { continue }
+        let dirty = false
+        for si in 0u64..plan.steps.len() {
+            if plan.steps[si].state == "running" {
+                if plan.steps[si].task_id is .Some(tid) {
+                    let trow = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(tid)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None }
+                    if trow is .Some(r) {
+                        if r.status == "succeeded" || r.status == "failed" || r.status == "cancelled" {
+                            plan.steps[si].state = r.status.clone()
+                            plan.steps[si].error_code = huiyu_workspace_core.extract_str_field(r.record_json, "errorCode")
+                            dirty = true
+                        }
+                    }
+                }
+            }
+        }
+        if huiyu_workspace_core.next_runnable_batch_step(plan) is .Some(next_idx) {
+            let step = plan.steps[next_idx]
+            match submit_native_task_row(
+                mut st, cfg, plan.kind, step.request_key, step.input_json,
+                .Some(plan.id.clone()), .Some(next_idx), .None, now_ms,
+            ) {
+                .Ok(row) => {
+                    plan.steps[next_idx].task_id = .Some(row.task_id.clone())
+                    plan.steps[next_idx].state = row.status.clone()
+                    dirty = true
+                }
+                .Err(_) => {
+                    plan.steps[next_idx].state = "failed"
+                    plan.steps[next_idx].error_code = .Some("STEP_SUBMIT_FAILED")
+                    dirty = true
+                }
+            }
+        }
+        if dirty {
+            plan.revision += 1u64
+            huiyu_workspace_core.recompute_batch_summary(mut plan, now_ms)
+            let _ = try { huiyu_sqlite_ffi.WorkspaceStore.save_image_batch(plan)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+            st.pending_events.push(SseDispatch {
+                topic: TASK_LIST_TOPIC,
+                frame: http.SseFrame {
+                    event: "batch-change",
+                    id: "${plan.revision}",
+                    data: std.json.encode(plan),
+                },
+            })
+        }
+    }
+}
+
 pub service StudioTaskService {
     fn handle_request(route_id: u32, param0: str, param1: str, query: str, session_hdr: Option<str>, body: Vec<u8>) -> http.Response
+    fn poll_and_collect_events() -> Vec<SseDispatch>
+    fn get_task_sse_initial(task_id: str, session_hdr: Option<str>) -> Result<str, http.Response>
+    fn check_tasks_sse_auth(session_hdr: Option<str>) -> Option<http.Response>
 }
 
 priv fn run_sd_upscale_impl(
-    mut st: StudioTaskStore,
+    mut st: StudioTaskRuntimeState,
     body_str: str,
 ) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService } {
     let req = try {
@@ -347,7 +682,6 @@ priv fn run_sd_upscale_impl(
         huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(400u16, "BAD_PNG", message)
     }
 
-    // Reserve VRAM lease via huiyu_control planner + run native GPU upscaler (`linear struct` guarantees zero leak)
     let planned = try {
         huiyu_gpu_ffi.plan_and_acquire_lease(
             0i32,
@@ -395,8 +729,8 @@ priv fn run_sd_upscale_impl(
     let png_ms = (std.sys.Clock.now() - t_png0) / 1_000_000u64
     let png_len = out_png.len()
 
-    st.next_seq += 1u64
-    let up_id = "up-${st.next_seq}"
+    st.next_local_seq += 1u64
+    let up_id = "up-${st.next_local_seq}"
     st.upscales.insert(up_id.clone(), out_png)
 
     let resp = SdUpscaleResponse {
@@ -417,15 +751,62 @@ priv fn run_sd_upscale_impl(
     http.Response.json(200u16, resp)
 }
 
+priv fn parse_batch_step_inputs(body_str: str) -> Vec<str> {
+    // Accepts `{items: [{...}, ...]}`, `{steps: [{...}, ...]}`, or `{count: N, input: {...}}`
+    let inputs: Vec<str> = []
+    let arr_raw_opt: Option<str> = match extract_raw_json_field(body_str, "items") {
+        .Some(v) => .Some(v)
+        .None => extract_raw_json_field(body_str, "steps")
+    }
+    if arr_raw_opt is .Some(arr_raw) {
+        let bs = std.bytes.of_str(arr_raw)
+        let i: u64 = 0u64
+        while i < bs.len() {
+            if bs[i] == '{' {
+                let start = i
+                let depth: u64 = 1u64
+                i += 1u64
+                let in_str = false
+                while i < bs.len() && depth > 0u64 {
+                    let c = bs[i]
+                    if in_str {
+                        if c == '\\' { i += 2u64; continue }
+                        if c == '"' { in_str = false }
+                    } else {
+                        if c == '"' { in_str = true }
+                        else if c == '{' { depth += 1u64 }
+                        else if c == '}' { depth -= 1u64 }
+                    }
+                    i += 1u64
+                }
+                if depth == 0u64 {
+                    inputs.push(arr_raw[start..i].clone())
+                }
+            } else {
+                i += 1u64
+            }
+        }
+    }
+    if inputs.is_empty() {
+        let count = extract_json_u64_field(body_str, "count") ?? 1u64
+        let capped = if count == 0u64 { 1u64 } else if count > 50u64 { 50u64 } else { count }
+        let base_in = extract_raw_json_field(body_str, "input") ?? "{}"
+        for _ in 0u64..capped {
+            inputs.push(base_in.clone())
+        }
+    }
+    inputs
+}
+
 priv fn studio_task_dispatch(
-    mut st: StudioTaskStore,
+    mut st: StudioTaskRuntimeState,
     route_id: u32,
     param0: str,
     param1: str,
     query: str,
     session_hdr: Option<str>,
     body: Vec<u8>,
-) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService } {
+) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService } {
     let cfg = WorkspaceEnv.config()
     let models_root = st_models_root()
     let now_ms = std.time.wall_ns() / 1_000_000i64
@@ -443,14 +824,13 @@ priv fn studio_task_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"ready\":true}")
     }
     if route_id == ROUTE_ANIMA_UPLOAD_RAW || route_id == ROUTE_MANGA_UPLOAD_RAW {
-        st.next_seq += 1u64
-        let name = "upload-${st.next_seq}.png"
+        st.next_local_seq += 1u64
+        let name = "upload-${st.next_local_seq}.png"
         st.uploads.insert(name.clone(), body.clone())
-        if !cfg.workspace_dir.is_empty() {
-            let up_dir = std.path.join(cfg.workspace_dir, "uploads")
-            let _ = ws_try_mkdir(up_dir)
-            let _ = ws_try_write_bytes(std.path.join(up_dir, name), body)
-        }
+        let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+        let up_dir = std.path.join(root, "uploads")
+        let _ = ws_try_mkdir(up_dir)
+        let _ = ws_try_write_bytes(std.path.join(up_dir, name), body)
         return ws_json_response(200u16, "{\"ok\":true,\"name\":${std.json.encode(name)}}")
     }
     if route_id == ROUTE_SD_UPSCALE {
@@ -475,11 +855,11 @@ priv fn studio_task_dispatch(
         }
         let thresh_s = ws_query_param(query, "threshold") ?? "0.35"
         let threshold = try { std.num.parse_f64(thresh_s)? } catch { std.Malformed { .. } => 0.35 }
-        let base_dir = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "." }
-        let tmp_dir = std.path.join(base_dir, "tmp")
+        let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+        let tmp_dir = std.path.join(root, "tmp")
         let _ = ws_try_mkdir(tmp_dir)
-        st.next_seq += 1u64
-        let tmp_img = std.path.join(tmp_dir, "interrogate-${st.next_seq}.png")
+        st.next_local_seq += 1u64
+        let tmp_img = std.path.join(tmp_dir, "interrogate-${st.next_local_seq}.png")
         let _ = try { std.sys.Fs.write(tmp_img, body)? } catch { std.sys.IoError { .. } => return http.Response.error_json(500u16, "TMP_WRITE_FAILED", "failed to stage interrogate image") }
         let tag_res = try {
             OrtService.run_pixai_tag(OrtPixaiTagRequest {
@@ -492,7 +872,6 @@ priv fn studio_task_dispatch(
         return ws_json_response(200u16, format_pixai_interrogate_json(tag_res.result, threshold))
     }
 
-    // Direct `/api/anima/jobs/{id}` compatibility routes
     if route_id == ROUTE_ANIMA_JOB_GET {
         match SdRenderService.get_status(param0) {
             .Some(wire) => {
@@ -533,227 +912,278 @@ priv fn studio_task_dispatch(
         }
     }
 
-    // Sync active SD tasks before answering any `/api/tasks/v1` query
-    for i in 0u64..st.tasks.len() {
-        sync_task_from_sd(mut st.tasks[i], mut st.revision, now_ms)
-    }
+    sync_active_tasks_and_batches(mut st, cfg, now_ms)
 
     if route_id == ROUTE_TASKS_LEGACY_HIST {
         return ws_json_response(200u16, "{\"result\":{\"snapshots\":[]},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
     }
-    if route_id == ROUTE_TASKS_EVENTS {
-        return http.Response {
-            status: 200u16,
-            content_type: "text/event-stream",
-            headers: "Cache-Control: no-cache\r\n",
-            body: http.Body.Bytes(std.bytes.of_str(": ok\n\n")),
-        }
-    }
+
     if route_id == ROUTE_TASKS_LIST {
+        let after_rev = match ws_query_param(query, "afterRevision") {
+            .Some(v) => std.num.parse_i64(v) catch { std.Malformed { .. } => 0i64, std.Overflow { .. } => 0i64 }
+            .None => 0i64
+        }
+        let lim = match ws_query_param(query, "limit") {
+            .Some(v) => std.num.parse_u64(v) catch { std.Malformed { .. } => 100u64, std.Overflow { .. } => 100u64 }
+            .None => 100u64
+        }
+        let (through_rev, rows) = try { huiyu_sqlite_ffi.WorkspaceStore.list_tasks("atelier", after_rev, lim)? } catch { e => return ws_db_err_response(e) }
         let out = std.bytes.Bytes.with_capacity(512u64)
-        out.push_str("{\"result\":{\"items\":[")
-        for i in 0u64..st.tasks.len() {
+        out.push_str("{\"ok\":true,\"result\":{\"items\":[")
+        for i in 0u64..rows.len() {
             if i > 0u64 { out.push_byte(',') }
-            out.push_str(format_task_record_json(st.tasks[i], cfg, true))
+            out.push_str(rows[i].record_json)
         }
         out.push_str("],\"nextCursor\":null,\"throughRevision\":")
-        out.push_u64(st.revision)
+        out.push_i64(through_rev)
         out.push_str("},\"runtimeEpoch\":")
         out.push_str(std.json.encode(cfg.runtime_epoch))
-        out.push_str("}")
-        let s = try { out.to_str()? } catch { std.Malformed { .. } => "{\"result\":{\"items\":[],\"nextCursor\":null,\"throughRevision\":0},\"runtimeEpoch\":\"blood-v01-epoch-1\"}" }
+        out.push_str(",\"executionAvailable\":true}")
+        let s = out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"result\":{\"items\":[],\"nextCursor\":null,\"throughRevision\":0}}" }
         return ws_json_response(200u16, s)
     }
+
     if route_id == ROUTE_TASKS_CREATE {
         let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
         let kind = extract_json_str_field(body_str, "kind") ?? "anima"
         let req_key = extract_json_str_field(body_str, "requestKey") ?? "key-${now_ms}"
         let input_raw = extract_raw_json_field(body_str, "input") ?? "{}"
-
-        // Idempotency by requestKey (never double-submit)
-        for i in 0u64..st.tasks.len() {
-            if st.tasks[i].request_key == req_key {
-                return ws_json_response(200u16, "{\"result\":${format_task_record_json(st.tasks[i], cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
-            }
+        match submit_native_task_row(mut st, cfg, kind, req_key, input_raw, .None, .None, .None, now_ms) {
+            .Ok(row) => return ws_json_response(200u16, "{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            .Err(resp) => return resp
         }
+    }
 
-        st.next_seq += 1u64
-        st.revision += 1u64
-        let tid = "task-${st.next_seq}"
-        let rev = st.revision
-
-        if kind == "lineart" || kind == "manga" {
-            let init_name = extract_json_str_field(input_raw, "initImage") ?? ""
-            let base_dir = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "." }
-            let tmp_dir = std.path.join(base_dir, "tmp")
-            let _ = ws_try_mkdir(tmp_dir)
-            let in_path = std.path.join(std.path.join(base_dir, "uploads"), init_name)
-            let out_path = std.path.join(tmp_dir, "${tid}-lineart.png")
-            let ml_res = try {
-                OrtService.run_manga_line(OrtMangaLineRequest {
-                    image_path: in_path,
-                    out_png_path: out_path.clone(),
-                })?
-            } catch {
-                huiyu_ort_ffi.OrtError { message, .. } => {
-                    let failed = CompatTask {
-                        task_id: tid.clone(),
-                        request_key: req_key,
-                        kind,
-                        provider: "native",
-                        sd_job_id: .None,
-                        status: "failed",
-                        delivery_state: "unseen",
-                        revision: rev,
-                        created_at: now_ms,
-                        updated_at: now_ms,
-                        input_json: input_raw,
-                        metadata_json: "{\"family\":\"manga-screen\",\"operation\":\"lineart\",\"error\":${std.json.encode(message)}}",
-                        error_code: .Some("MANGA_LINE_FAILED"),
-                        result_png: .None,
-                    }
-                    st.tasks.push(failed.clone())
-                    return ws_json_response(200u16, "{\"result\":${format_task_record_json(failed, cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
-                }
-            }
-            let out_bytes: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(out_path)?) } catch { std.sys.IoError { .. } => .None }
-            let done_task = CompatTask {
-                task_id: tid.clone(),
-                request_key: req_key,
-                kind,
-                provider: "native",
-                sd_job_id: .None,
-                status: "succeeded",
-                delivery_state: "unseen",
-                revision: rev,
-                created_at: now_ms,
-                updated_at: now_ms,
-                input_json: input_raw,
-                metadata_json: "{\"family\":\"manga-screen\",\"operation\":\"lineart\",\"lineartResult\":{\"polarity\":\"black-on-white\",\"stage\":\"extracted\",\"width\":${ml_res.width},\"height\":${ml_res.height}}}",
-                error_code: .None,
-                result_png: out_bytes,
-            }
-            st.tasks.push(done_task.clone())
-            return ws_json_response(200u16, "{\"result\":${format_task_record_json(done_task, cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    if route_id == ROUTE_TASKS_BY_KEY_GET {
+        let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key("atelier", param0)? } catch { e => return ws_db_err_response(e) }
+        match row_opt {
+            .Some(row) => return ws_json_response(200u16, "{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            .None => return ws_json_response(200u16, "{\"ok\":true,\"result\":null,\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
         }
+    }
 
-        // Default: Anima CUDA generation via live `SdRenderService`
-        let width = extract_json_i64_or(input_raw, "width", 832i64).to_i32()
-        let height = extract_json_i64_or(input_raw, "height", 1216i64).to_i32()
-        let steps = extract_json_i64_or(input_raw, "steps", 8i64).to_i32()
-        let cfg_scale = extract_json_f64_or(input_raw, "cfg", 1.0f64)
-        let seed = extract_json_i64_or(input_raw, "seed", now_ms)
-        let prompt = extract_json_str_field(input_raw, "prompt") ?? "masterpiece, best quality, 1girl"
-        let neg = extract_json_str_field(input_raw, "negative") ?? "lowres, worst quality"
-        let sampler = extract_json_str_field(input_raw, "sampler") ?? "euler"
-        let scheduler = extract_json_str_field(input_raw, "scheduler") ?? "normal"
-
-        let sd_resp = try {
-            SdRenderService.submit(SdGenerateRequest {
-                width,
-                height,
-                steps,
-                cfg: cfg_scale,
-                seed,
-                prompt,
-                negative_prompt: neg,
-                sampler,
-                scheduler,
-                preview: true,
+    if route_id == ROUTE_TASKS_BY_KEY_DEL || route_id == ROUTE_TASKS_DELETE {
+        let row_opt = if route_id == ROUTE_TASKS_BY_KEY_DEL {
+            try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key("atelier", param0)? } catch { e => return ws_db_err_response(e) }
+        } else {
+            try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(param0)? } catch { e => return ws_db_err_response(e) }
+        }
+        let .Some(row) = row_opt else {
+            return ws_json_response(200u16, "{\"ok\":true,\"result\":null,\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+        }
+        if huiyu_workspace_core.extract_str_field(row.record_json, "upstreamId") is .Some(sd_id) {
+            let _ = SdRenderService.cancel(sd_id)
+        }
+        let rev = try { huiyu_sqlite_ffi.WorkspaceStore.bump_task_revision()? } catch { e => return ws_db_err_response(e) }
+        let updated_json = huiyu_workspace_core.merge_json_objects(
+            row.record_json,
+            "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"cancelRequestedAt\":${now_ms},\"revision\":${rev},\"updatedAt\":${now_ms}}",
+            false,
+        )
+        try {
+            huiyu_sqlite_ffi.WorkspaceStore.upsert_task(huiyu_sqlite_ffi.WsTaskRow {
+                task_id: row.task_id.clone(), principal_id: row.principal_id.clone(), request_key: row.request_key.clone(),
+                kind: row.kind.clone(), provider: row.provider.clone(), upstream_settled: true,
+                status: "cancelled", recovery_state: "normal", runtime_epoch: cfg.runtime_epoch.clone(),
+                revision: rev, created_at: row.created_at, updated_at: now_ms, record_json: updated_json.clone(),
             })?
         } catch {
-            huiyu_sd_cpp_ffi.SdError { message, .. } => {
-                return ws_json_response(400u16, "{\"ok\":false,\"submissionNotAccepted\":true,\"error\":${std.json.encode(message)}}")
-            }
+            e => return ws_db_err_response(e)
         }
-        let task = CompatTask {
-            task_id: tid.clone(),
-            request_key: req_key,
-            kind,
-            provider: "native",
-            sd_job_id: .Some(sd_resp.job_id.clone()),
-            status: "running",
-            delivery_state: "unseen",
-            revision: rev,
-            created_at: now_ms,
-            updated_at: now_ms,
-            input_json: input_raw,
-            metadata_json: "{\"seed\":${seed},\"provider\":\"native\"}",
-            error_code: .None,
-            result_png: .None,
-        }
-        st.tasks.push(task.clone())
-        return ws_json_response(200u16, "{\"result\":${format_task_record_json(task, cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+        push_task_sse_events(mut st, row.task_id, rev, updated_json, cfg)
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":${updated_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
     }
-    if route_id == ROUTE_TASKS_BY_KEY_GET {
-        for i in 0u64..st.tasks.len() {
-            if st.tasks[i].request_key == param0 {
-                return ws_json_response(200u16, "{\"result\":${format_task_record_json(st.tasks[i], cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
-            }
+
+    if route_id == ROUTE_TASKS_GET || route_id == ROUTE_TASKS_RECONCILE {
+        let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(param0)? } catch { e => return ws_db_err_response(e) }
+        match row_opt {
+            .Some(row) => return ws_json_response(200u16, "{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"executionAvailable\":true}")
+            .None => return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found")
         }
-        return ws_json_response(200u16, "{\"result\":null,\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
     }
-    if route_id == ROUTE_TASKS_BY_KEY_DEL {
-        for i in 0u64..st.tasks.len() {
-            if st.tasks[i].request_key == param0 {
-                if st.tasks[i].sd_job_id is .Some(sd_id) {
-                    let _ = SdRenderService.cancel(sd_id)
+
+    if route_id == ROUTE_TASKS_RESUME {
+        // Explicit user-driven resume for crash-interrupted tasks (`TASK_AWAITING_RESUME`)
+        let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(param0)? } catch { e => return ws_db_err_response(e) }
+        let .Some(row) = row_opt else { return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found") }
+        if row.recovery_state != "interrupted" {
+            return ws_json_response(200u16, "{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+        }
+        let input_raw = extract_raw_json_field(row.record_json, "input") ?? "{}"
+        let retry_key = "${row.request_key}:resume:${now_ms}"
+        match submit_native_task_row(mut st, cfg, row.kind, retry_key, input_raw, .None, .None, .Some(row.task_id.clone()), now_ms) {
+            .Ok(new_row) => {
+                // Mark old interrupted row settled with pointer to resumed task
+                let rev = try { huiyu_sqlite_ffi.WorkspaceStore.bump_task_revision()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => row.revision + 1i64 }
+                let old_patched = huiyu_workspace_core.merge_json_objects(
+                    row.record_json,
+                    "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"recoveryState\":\"resumed\",\"retryTaskId\":${std.json.encode(new_row.task_id)},\"revision\":${rev},\"updatedAt\":${now_ms}}",
+                    false,
+                )
+                let _ = try {
+                    huiyu_sqlite_ffi.WorkspaceStore.upsert_task(huiyu_sqlite_ffi.WsTaskRow {
+                        task_id: row.task_id.clone(), principal_id: row.principal_id.clone(), request_key: row.request_key.clone(),
+                        kind: row.kind.clone(), provider: row.provider.clone(), upstream_settled: true,
+                        status: "cancelled", recovery_state: "resumed", runtime_epoch: cfg.runtime_epoch.clone(),
+                        revision: rev, created_at: row.created_at, updated_at: now_ms, record_json: old_patched,
+                    })?
+                    true
+                } catch {
+                    huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
                 }
-                st.revision += 1u64
-                st.tasks[i].status = "cancelled"
-                st.tasks[i].revision = st.revision
-                st.tasks[i].updated_at = now_ms
-                return ws_json_response(200u16, "{\"result\":${format_task_record_json(st.tasks[i], cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+                return ws_json_response(200u16, "{\"ok\":true,\"result\":${new_row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
             }
+            .Err(resp) => return resp
         }
-        return ws_json_response(200u16, "{\"result\":null,\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
     }
-    if route_id == ROUTE_TASKS_GET {
-        let is_sum = query.contains("summary=true")
-        for i in 0u64..st.tasks.len() {
-            if st.tasks[i].task_id == param0 {
-                return ws_json_response(200u16, "{\"result\":${format_task_record_json(st.tasks[i], cfg, is_sum)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
-            }
+
+    if route_id == ROUTE_TASKS_RETRY {
+        let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(param0)? } catch { e => return ws_db_err_response(e) }
+        let .Some(row) = row_opt else { return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found") }
+        let input_raw = extract_raw_json_field(row.record_json, "input") ?? "{}"
+        let retry_key = "${row.request_key}:retry:${now_ms}"
+        match submit_native_task_row(mut st, cfg, row.kind, retry_key, input_raw, .None, .None, .Some(row.task_id.clone()), now_ms) {
+            .Ok(new_row) => return ws_json_response(200u16, "{\"ok\":true,\"result\":${new_row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            .Err(resp) => return resp
         }
-        return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found")
     }
+
     if route_id == ROUTE_TASKS_DELIVERY {
         let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
         let next_del = extract_json_str_field(body_str, "state") ?? "seen"
-        for i in 0u64..st.tasks.len() {
-            if st.tasks[i].task_id == param0 {
-                st.revision += 1u64
-                st.tasks[i].delivery_state = next_del
-                st.tasks[i].revision = st.revision
-                st.tasks[i].updated_at = now_ms
-                return ws_json_response(200u16, "{\"result\":${format_task_record_json(st.tasks[i], cfg, false)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
-            }
+        let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(param0)? } catch { e => return ws_db_err_response(e) }
+        let .Some(row) = row_opt else { return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found") }
+        let rev = try { huiyu_sqlite_ffi.WorkspaceStore.bump_task_revision()? } catch { e => return ws_db_err_response(e) }
+        let updated_json = huiyu_workspace_core.merge_json_objects(
+            row.record_json,
+            "{\"deliveryState\":${std.json.encode(next_del)},\"revision\":${rev},\"updatedAt\":${now_ms}}",
+            false,
+        )
+        try {
+            huiyu_sqlite_ffi.WorkspaceStore.upsert_task(huiyu_sqlite_ffi.WsTaskRow {
+                task_id: row.task_id.clone(), principal_id: row.principal_id.clone(), request_key: row.request_key.clone(),
+                kind: row.kind.clone(), provider: row.provider.clone(), upstream_settled: row.upstream_settled,
+                status: row.status.clone(), recovery_state: row.recovery_state.clone(), runtime_epoch: row.runtime_epoch.clone(),
+                revision: rev, created_at: row.created_at, updated_at: now_ms, record_json: updated_json.clone(),
+            })?
+        } catch {
+            e => return ws_db_err_response(e)
         }
-        return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found")
+        push_task_sse_events(mut st, row.task_id, rev, updated_json, cfg)
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":${updated_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
     }
+
     if route_id == ROUTE_TASKS_RESULT {
-        let _ = param1
-        for i in 0u64..st.tasks.len() {
-            if st.tasks[i].task_id == param0 {
-                match st.tasks[i].result_png {
-                    .Some(png) => return http.Response {
-                        status: 200u16,
-                        content_type: "image/png",
-                        headers: "Cache-Control: private, max-age=3600\r\n",
-                        body: http.Body.Bytes(png.clone()),
-                    }
-                    .None => return http.Response.error_json(404u16, "RESULT_NOT_READY", "task result not ready")
+        let idx = std.num.parse_i64(param1) catch { std.Malformed { .. } => 0i64, std.Overflow { .. } => 0i64 }
+        let rel_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_output_path(param0, idx)? } catch { e => return ws_db_err_response(e) }
+        if rel_opt is .Some(rel) {
+            let abs = std.path.join(huiyu_sqlite_ffi.WorkspaceStore.resolved_dir(), rel)
+            let bytes_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(abs)?) } catch { std.sys.IoError { .. } => .None }
+            if bytes_opt is .Some(png) {
+                return http.Response {
+                    status: 200u16,
+                    content_type: "image/png",
+                    headers: "Cache-Control: private, max-age=3600\r\n",
+                    body: http.Body.Bytes(move png),
                 }
             }
         }
-        return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found")
+        return http.Response.error_json(404u16, "RESULT_NOT_READY", "task result not ready")
+    }
+
+    // --- Persistent Image Batch Plans (`batchDraw`: create / get / pause / resume / retry / cancel) ---
+    if route_id == ROUTE_BATCH_GET {
+        let plan_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(param0)? } catch { e => return ws_db_err_response(e) }
+        let .Some(plan) = plan_opt else { return http.Response.error_json(404u16, "BATCH_NOT_FOUND", "image batch not found") }
+        let wire_plan = plan.clone()
+        if wire_plan.state == "cancelled" && !query.contains("receipt=2") {
+            wire_plan.state = "failed"
+            wire_plan.outcome = .Some("cancelled")
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":${std.json.encode(wire_plan)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+
+    if route_id == ROUTE_BATCH_CREATE {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+        // Idempotent by batch id
+        let existing_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(param0)? } catch { e => return ws_db_err_response(e) }
+        if existing_opt is .Some(existing) {
+            return ws_json_response(200u16, "{\"ok\":true,\"result\":${std.json.encode(existing)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+        }
+        let kind = extract_json_str_field(body_str, "kind") ?? "anima"
+        let step_inputs = parse_batch_step_inputs(body_str)
+        let steps: Vec<huiyu_workspace_core.BatchStepState> = []
+        for i in 0u64..step_inputs.len() {
+            steps.push(huiyu_workspace_core.BatchStepState {
+                index: i,
+                request_key: "${param0}-step-${i}",
+                input_json: step_inputs[i].clone(),
+            })
+        }
+        let plan = huiyu_workspace_core.ImageBatchPlan {
+            id: param0.clone(),
+            principal: "atelier",
+            kind,
+            state: "running",
+            revision: 1u64,
+            created_at: now_ms,
+            updated_at: now_ms,
+            total_steps: steps.len(),
+            steps,
+        }
+        try { huiyu_sqlite_ffi.WorkspaceStore.save_image_batch(plan)? } catch { e => return ws_db_err_response(e) }
+        // Advance immediately so synchronous/noop or first GPU step begins right away
+        sync_active_tasks_and_batches(mut st, cfg, now_ms)
+        let refreshed = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(param0)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None } ?? plan
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":${std.json.encode(refreshed)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+
+    if route_id == ROUTE_BATCH_PAUSE || route_id == ROUTE_BATCH_RESUME || route_id == ROUTE_BATCH_RETRY || route_id == ROUTE_BATCH_CANCEL {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+        let exp_rev = extract_json_u64_field(body_str, "expectedRevision")
+        let plan_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(param0)? } catch { e => return ws_db_err_response(e) }
+        let .Some(plan) = plan_opt else { return http.Response.error_json(404u16, "BATCH_NOT_FOUND", "image batch not found") }
+        let action = if route_id == ROUTE_BATCH_PAUSE { "pause" } else if route_id == ROUTE_BATCH_RESUME { "resume" } else if route_id == ROUTE_BATCH_RETRY { "retry" } else { "cancel" }
+
+        // If cancelling, cancel any currently running child SD task as well
+        if action == "cancel" {
+            for i in 0u64..plan.steps.len() {
+                if plan.steps[i].state == "running" {
+                    if plan.steps[i].task_id is .Some(tid) {
+                        let trow = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(tid)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None }
+                        if trow is .Some(r) {
+                            if huiyu_workspace_core.extract_str_field(r.record_json, "upstreamId") is .Some(sd_id) {
+                                let _ = SdRenderService.cancel(sd_id)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        match huiyu_workspace_core.apply_batch_control(mut plan, action, exp_rev, now_ms) {
+            .Ok(_) => {
+                try { huiyu_sqlite_ffi.WorkspaceStore.save_image_batch(plan)? } catch { e => return ws_db_err_response(e) }
+                if plan.state == "running" {
+                    sync_active_tasks_and_batches(mut st, cfg, now_ms)
+                }
+                let final_plan = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(param0)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None } ?? plan
+                let wire_plan = final_plan.clone()
+                if wire_plan.state == "cancelled" && !query.contains("receipt=2") {
+                    wire_plan.state = "failed"
+                    wire_plan.outcome = .Some("cancelled")
+                }
+                return ws_json_response(200u16, "{\"ok\":true,\"result\":${std.json.encode(wire_plan)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            }
+            .Err(code) => return http.Response.error_json(409u16, code, "image batch control rejected: ${code}")
+        }
     }
 
     http.Response.error_json(404u16, "NOT_FOUND", "unknown studio image/task route")
 }
 
-pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService } {
-    let store: std.sync.Shared<std.sync.Mutex<StudioTaskStore>> = new_studio_task_shared()
+pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService } {
+    let store: std.sync.Shared<std.sync.Mutex<StudioTaskRuntimeState>> = new_studio_task_shared()
     defer release_studio_task_shared(move store)
 
     fn handle_request(
@@ -767,6 +1197,47 @@ pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Fs, std.sys.
         std.sync.Shared.with_mutex(store) { mut st =>
             studio_task_dispatch(mut st, route_id, param0, param1, query, session_hdr, body)
         }
+    }
+
+    fn poll_and_collect_events() -> Vec<SseDispatch> {
+        let cfg = WorkspaceEnv.config()
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(store) { mut st =>
+            if !st.active.is_empty() {
+                sync_active_tasks_and_batches(mut st, cfg, now_ms)
+            }
+            std.mem.take(mut st.pending_events)
+        }
+    }
+
+    fn check_tasks_sse_auth(session_hdr: Option<str>) -> Option<http.Response> {
+        let cfg = WorkspaceEnv.config()
+        if !cfg.workspace_token.is_empty() {
+            let authed = match session_hdr {
+                .Some(tok) => tok == cfg.workspace_token
+                .None => false
+            }
+            if !authed {
+                return .Some(http.Response.error_json(401u16, "WORKSPACE_SESSION_REQUIRED", "invalid or missing workspace session token"))
+            }
+        }
+        Option.None
+    }
+
+    fn get_task_sse_initial(task_id: str, session_hdr: Option<str>) -> Result<str, http.Response> {
+        let cfg = WorkspaceEnv.config()
+        if !cfg.workspace_token.is_empty() {
+            let authed = match session_hdr {
+                .Some(tok) => tok == cfg.workspace_token
+                .None => false
+            }
+            if !authed {
+                return .Err(http.Response.error_json(401u16, "WORKSPACE_SESSION_REQUIRED", "invalid or missing workspace session token"))
+            }
+        }
+        let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(task_id)? } catch { e => return .Err(ws_db_err_response(e)) }
+        let .Some(row) = row_opt else { return .Err(http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found")) }
+        .Ok("{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"executionAvailable\":true}")
     }
 }
 
@@ -786,11 +1257,22 @@ pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Post, "/api/interrogate/warmup", ROUTE_INTERROGATE_WARMUP)?
     b.add(.Get, "/api/tasks/v1", ROUTE_TASKS_LIST)?
     b.add(.Post, "/api/tasks/v1", ROUTE_TASKS_CREATE)?
-    b.add(.Get, "/api/tasks/v1/events", ROUTE_TASKS_EVENTS)?
+    b.add_stream(.Get, "/api/tasks/v1/events", ROUTE_TASKS_EVENTS)?
     b.add(.Get, "/api/tasks/v1/legacy-history", ROUTE_TASKS_LEGACY_HIST)?
     b.add(.Get, "/api/tasks/v1/by-key/{key}", ROUTE_TASKS_BY_KEY_GET)?
     b.add(.Delete, "/api/tasks/v1/by-key/{key}", ROUTE_TASKS_BY_KEY_DEL)?
+    b.add(.Get, "/api/tasks/v1/image-batches/{id}", ROUTE_BATCH_GET)?
+    b.add(.Post, "/api/tasks/v1/image-batches/{id}", ROUTE_BATCH_CREATE)?
+    b.add(.Post, "/api/tasks/v1/image-batches/{id}/pause", ROUTE_BATCH_PAUSE)?
+    b.add(.Post, "/api/tasks/v1/image-batches/{id}/resume", ROUTE_BATCH_RESUME)?
+    b.add(.Post, "/api/tasks/v1/image-batches/{id}/retry", ROUTE_BATCH_RETRY)?
+    b.add(.Post, "/api/tasks/v1/image-batches/{id}/cancel", ROUTE_BATCH_CANCEL)?
     b.add(.Get, "/api/tasks/v1/{id}", ROUTE_TASKS_GET)?
+    b.add(.Delete, "/api/tasks/v1/{id}", ROUTE_TASKS_DELETE)?
+    b.add_stream(.Get, "/api/tasks/v1/{id}/events", ROUTE_TASKS_ONE_EVENTS)?
+    b.add(.Post, "/api/tasks/v1/{id}/reconcile", ROUTE_TASKS_RECONCILE)?
+    b.add(.Post, "/api/tasks/v1/{id}/resume", ROUTE_TASKS_RESUME)?
+    b.add(.Post, "/api/tasks/v1/{id}/retry", ROUTE_TASKS_RETRY)?
     b.add(.Patch, "/api/tasks/v1/{id}/delivery", ROUTE_TASKS_DELIVERY)?
     b.add(.Get, "/api/tasks/v1/{id}/results/{index}", ROUTE_TASKS_RESULT)?
 }
@@ -798,10 +1280,53 @@ pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.Rout
 pub fn handle_compat_image_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { StudioTaskService } {
-    if meta.route_id < 10701u32 || meta.route_id > 10730u32 {
+) -> Option<http.Outcome> needs { StudioTaskService, http.SseHub } {
+    if meta.route_id < 10701u32 || meta.route_id > 10745u32 {
         return .None
     }
+    let session_hdr = req.header("x-aics-workspace-session")
+
+    // Live SSE: Task list events
+    if meta.route_id == ROUTE_TASKS_EVENTS {
+        if StudioTaskService.check_tasks_sse_auth(session_hdr) is .Some(err_resp) {
+            return .Some(.Reply(err_resp))
+        }
+        if !http.SseHub.subscribe(meta.conn_id, TASK_LIST_TOPIC) {
+            return .Some(.Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers")))
+        }
+        let _ = http.SseHub.push_to(meta.conn_id, http.SseFrame {
+            event: "ready",
+            id: "0",
+            data: "{\"ok\":true}",
+        })
+        return .Some(.Sse {
+            head: http.ResponseHead.sse(),
+            config: http.SseConfig { heartbeat_ms: 15000u64 },
+        })
+    }
+
+    // Live SSE: Single task progress & result stream
+    if meta.route_id == ROUTE_TASKS_ONE_EVENTS {
+        let task_id = req.param(0u64) ?? ""
+        match StudioTaskService.get_task_sse_initial(task_id, session_hdr) {
+            .Err(err_resp) => return .Some(.Reply(err_resp))
+            .Ok(initial_data) => {
+                if !http.SseHub.subscribe(meta.conn_id, task_one_topic(task_id)) {
+                    return .Some(.Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers")))
+                }
+                let _ = http.SseHub.push_to(meta.conn_id, http.SseFrame {
+                    event: "task",
+                    id: "0",
+                    data: initial_data,
+                })
+                return .Some(.Sse {
+                    head: http.ResponseHead.sse(),
+                    config: http.SseConfig { heartbeat_ms: 15000u64 },
+                })
+            }
+        }
+    }
+
     let param0 = req.param(0u64) ?? ""
     let param1 = req.param(1u64) ?? ""
     let q_opt: Option<str> = try {
@@ -810,7 +1335,6 @@ pub fn handle_compat_image_route(
         std.Malformed { .. } => .None
     }
     let query = q_opt ?? ""
-    let session_hdr = req.header("x-aics-workspace-session")
     let body_slice = req.body_bytes()
     let body: Vec<u8> = Vec.with_capacity(body_slice.len())
     for i in 0u64..body_slice.len() {

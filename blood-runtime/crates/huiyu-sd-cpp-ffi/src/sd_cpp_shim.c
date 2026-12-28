@@ -2353,7 +2353,37 @@ int32_t huiyu_sd_upscaler_close(uint64_t handle) {
     return 0;
 }
 
+int32_t huiyu_sd_probe_capabilities(const char *runtime_dir, uint32_t *out_flags) {
+    if (runtime_dir == NULL || out_flags == NULL) return -1;
+    uint32_t flags = 0u;
+    char buf[MAX_PATH];
+    snprintf(buf, sizeof(buf), "%s\\ggml-cuda.dll", runtime_dir);
+    normalize_slashes(buf);
+    if (file_exists_a(buf)) flags |= 0x01u;
+
+    snprintf(buf, sizeof(buf), "%s\\ggml-vulkan.dll", runtime_dir);
+    normalize_slashes(buf);
+    if (file_exists_a(buf)) flags |= 0x02u;
+
+    snprintf(buf, sizeof(buf), "%s\\stable-diffusion.dll", runtime_dir);
+    normalize_slashes(buf);
+    if (file_exists_a(buf)) {
+        flags |= 0x04u;
+        HMODULE lib = LoadLibraryExA(buf, NULL, DONT_RESOLVE_DLL_REFERENCES);
+        if (lib != NULL) {
+            if (GetProcAddress(lib, "sd_upscaler_create") != NULL) flags |= 0x08u;
+            if (GetProcAddress(lib, "sd_opt_set_tensors") != NULL) flags |= 0x10u;
+            if (GetProcAddress(lib, "sd_generate_video") != NULL) flags |= 0x20u;
+            FreeLibrary(lib);
+        }
+    }
+    *out_flags = flags;
+    return 0;
+}
+
 #else
+
+int32_t huiyu_sd_probe_capabilities(const char *a, uint32_t *b) { (void)a; if (b) *b = 0; return 0; }
 
 int32_t huiyu_sd_upscaler_open(const char *a, const char *b, const char *c, int32_t d, int32_t e, uint64_t *f, int32_t *g, uint8_t *h, int32_t i) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)h;(void)i; if(f)*f=0; if(g)*g=0; return -1; }
 int32_t huiyu_sd_upscaler_run(uint64_t a, const uint8_t *b, uint32_t c, uint32_t d, uint8_t *e, uint64_t f, uint32_t *g, uint32_t *h, uint64_t *i, uint8_t *j, int32_t k) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)j;(void)k; if(g)*g=0; if(h)*h=0; if(i)*i=0; return -1; }

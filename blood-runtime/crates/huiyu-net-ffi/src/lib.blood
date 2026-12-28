@@ -50,6 +50,9 @@ pub extern service NetNative {
     fn download_close(handle: u64) = "huiyu_net_download_close"
     fn dpapi_protect(@ptr plain: [u8], plain_len: i32, @ptr mut out_hex: [u8], out_cap: i32) -> i32 = "huiyu_net_dpapi_protect"
     fn dpapi_unprotect(@ptr hex_in: [u8], hex_len: i32, @ptr mut out_plain: [u8], out_cap: i32) -> i32 = "huiyu_net_dpapi_unprotect"
+    fn blake2b512(@ptr data: [u8], len: u64, @ptr mut out64: [u8]) -> i32 = "huiyu_net_blake2b512"
+    fn ed25519_verify(@ptr sig64: [u8], @ptr msg: [u8], msg_len: u64, @ptr pk32: [u8]) -> i32 = "huiyu_net_ed25519_verify"
+    fn ed25519_sign_seed(@ptr seed32: [u8], @ptr msg: [u8], msg_len: u64, @ptr mut out_pk32: [u8], @ptr mut out_sig64: [u8]) -> i32 = "huiyu_net_ed25519_sign_seed"
 }
 
 /// Linear WinHTTP stream handle: callers MUST release it via `NetStream.close(move s)` (e.g. `defer`).
@@ -359,6 +362,7 @@ pub fn DownloadJob.close(move j: DownloadJob) needs { NetNative } {
 /// streaming OpenAI Responses SSE decoding, and async verified file downloads.
 pub service NetRuntime {
     fn sha256_hex(data: [u8]) -> str fails { NetError }
+    fn verify_minisign(pubkey_b64: str, minisig_text: str, payload: [u8]) -> MinisignVerified fails { NetError }
     fn dpapi_protect(plaintext: str) -> str fails { NetError }
     fn dpapi_unprotect(hex_blob: str) -> str fails { NetError }
     fn http_get_text(url: str, max_bytes: u64, allow_loopback_http: bool, timeout_ms: i32) -> (u16, str) fails { NetError }
@@ -416,6 +420,10 @@ priv fn process_sse_line(
 pub layer NetRuntime.Native: NetRuntime needs { NetNative } {
     fn sha256_hex(data: [u8]) -> str fails { NetError } {
         cng_sha256_hex(data)?
+    }
+
+    fn verify_minisign(pubkey_b64: str, minisig_text: str, payload: [u8]) -> MinisignVerified fails { NetError } {
+        verify_minisign_v1(pubkey_b64, minisig_text, payload)?
     }
 
     fn dpapi_protect(plaintext: str) -> str fails { NetError } {

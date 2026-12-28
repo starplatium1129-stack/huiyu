@@ -123,6 +123,17 @@ pub linear struct SdUpscaler {
     pub scale: i32
 }
 
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdRuntimeCapabilities {
+    pub has_cuda_backend: bool
+    pub has_vulkan_backend: bool
+    pub has_sd_dll: bool
+    pub has_upscaler_abi: bool
+    pub has_ref_tensors_abi: bool
+    pub has_video_sr_abi: bool
+}
+
 /// Safe service boundary isolating `SdCppNative` inside `huiyu_sd_cpp_ffi`.
 pub service SdRuntime {
     fn open_async(cfg: AsyncSessionConfig) -> SdAsyncSession fails { SdError }
@@ -136,6 +147,7 @@ pub service SdRuntime {
     fn open_upscaler(cfg: UpscaleConfig) -> SdUpscaler fails { SdError }
     fn run_upscaler(u: SdUpscaler, rgb_in: [u8], width: u32, height: u32) -> UpscaleRgbOutput fails { SdError }
     fn close_upscaler(move u: SdUpscaler)
+    fn probe_capabilities(runtime_dir: str) -> SdRuntimeCapabilities
 }
 
 priv fn upscaler_cstr_to_str(buf: [u8]) -> str {
@@ -335,5 +347,25 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
     fn close_upscaler(move u: SdUpscaler) {
         let SdUpscaler { raw, scale: _ } = u
         let _ = SdCppNative.upscaler_close(raw)
+    }
+
+    fn probe_capabilities(runtime_dir: str) -> SdRuntimeCapabilities {
+        let out: [u32; 1] = [0u32]
+        let _ = provide { std.mem.Arena } {
+            let c_opt: Option<std.ffi.CStr> = try { .Some(std.ffi.CStr.from_str(runtime_dir)?) } catch { std.Malformed { .. } => .None }
+            match c_opt {
+                .Some(c_dir) => SdCppNative.probe_capabilities(c_dir, mut out)
+                .None => -1i32
+            }
+        }
+        let f = out[0]
+        SdRuntimeCapabilities {
+            has_cuda_backend: (f & 1u32) != 0u32,
+            has_vulkan_backend: (f & 2u32) != 0u32,
+            has_sd_dll: (f & 4u32) != 0u32,
+            has_upscaler_abi: (f & 8u32) != 0u32,
+            has_ref_tensors_abi: (f & 16u32) != 0u32,
+            has_video_sr_abi: (f & 32u32) != 0u32,
+        }
     }
 }

@@ -1,0 +1,225 @@
+namespace huiyu_net_ffi
+
+// Minisign v1 signature verifier backed by RFC 8032 Ed25519 + RFC 7693 BLAKE2b-512 C shim.
+// Supports both pure ("Ed") and BLAKE2b-512 prehashed ("ED") Minisign signatures,
+// strict 8-byte key_id binding, and mandatory global `trusted comment:` signature verification.
+
+@derive(Eq, Show)
+pub struct MinisignVerified {
+    pub key_id_hex: str
+    pub trusted_comment: str
+    pub prehashed: bool
+}
+
+priv fn b64_dec_char(c: u8) -> i32 {
+    if c >= 'A' && c <= 'Z' { (c - 'A').to_i32() }
+    else if c >= 'a' && c <= 'z' { (c - 'a' + 26u8).to_i32() }
+    else if c >= '0' && c <= '9' { (c - '0' + 52u8).to_i32() }
+    else if c == '+' { 62i32 }
+    else if c == '/' { 63i32 }
+    else { -1i32 }
+}
+
+pub fn base64_decode_strict(input: str) -> Result<Vec<u8>, str> {
+    let trimmed = input.trim()
+    let bs = std.bytes.of_str(trimmed)
+    if bs.len() == 0u64 || (bs.len() % 4u64) != 0u64 {
+        return .Err("invalid base64 length")
+    }
+    let out: Vec<u8> = Vec.with_capacity((bs.len() / 4u64) * 3u64)
+    let i: u64 = 0u64
+    while i < bs.len() {
+        let a = b64_dec_char(bs[i])
+        let b = b64_dec_char(bs[i + 1u64])
+        if a < 0i32 || b < 0i32 { return .Err("invalid base64 char") }
+        let c_byte = bs[i + 2u64]
+        let d_byte = bs[i + 3u64]
+        let c = if c_byte == '=' { -2i32 } else { b64_dec_char(c_byte) }
+        let d = if d_byte == '=' { -2i32 } else { b64_dec_char(d_byte) }
+        if c == -1i32 || d == -1i32 { return .Err("invalid base64 char") }
+        out.push(((a << 2i32) | (b >> 4i32)).to_u8())
+        if c != -2i32 {
+            out.push((((b & 15i32) << 4i32) | (c >> 2i32)).to_u8())
+            if d != -2i32 {
+                out.push((((c & 3i32) << 6i32) | d).to_u8())
+            }
+        }
+        i += 4u64
+    }
+    .Ok(out)
+}
+
+pub fn base64_encode(data: [u8]) -> str {
+    let tbl = std.bytes.of_str("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")
+    let out = std.bytes.Bytes.with_capacity(((data.len() + 2u64) / 3u64) * 4u64)
+    let i: u64 = 0u64
+    while i < data.len() {
+        let b0 = data[i].to_u64()
+        let h1 = i + 1u64 < data.len()
+        let h2 = i + 2u64 < data.len()
+        let b1 = if h1 { data[i + 1u64].to_u64() } else { 0u64 }
+        let b2 = if h2 { data[i + 2u64].to_u64() } else { 0u64 }
+        out.push_byte(tbl[(b0 >> 2u64) & 63u64])
+        out.push_byte(tbl[((b0 & 3u64) << 4u64) | ((b1 >> 4u64) & 15u64)])
+        out.push_byte(if h1 { tbl[((b1 & 15u64) << 2u64) | ((b2 >> 6u64) & 3u64)] } else { '=' })
+        out.push_byte(if h2 { tbl[b2 & 63u64] } else { '=' })
+        i += 3u64
+    }
+    out.to_str() catch { std.Malformed { .. } => "B64_ERR" }
+}
+
+priv fn bytes_to_hex(bs: [u8]) -> str {
+    let hex = std.bytes.of_str("0123456789abcdef")
+    let out = std.bytes.Bytes.with_capacity(bs.len() * 2u64)
+    for i in 0u64..bs.len() {
+        out.push_byte(hex[(bs[i] >> 4u8).to_u64()])
+        out.push_byte(hex[(bs[i] & 15u8).to_u64()])
+    }
+    out.to_str() catch { std.Malformed { .. } => "HEX_ERR" }
+}
+
+/// Verifies a standard Minisign v1 `.minisig` text against `payload` and a Base64 Minisign public key (`RW...`).
+pub fn verify_minisign_v1(
+    pubkey_b64: str,
+    minisig_text: str,
+    payload: [u8],
+) -> MinisignVerified needs { NetNative } fails { NetError } {
+    // 1. Decode Minisign public key (42 bytes: "Ed" [2] + key_id [8] + ed25519_pk [32])
+    let pk_raw = match base64_decode_strict(pubkey_b64) {
+        .Ok(v) => v
+        .Err(m) => fail NetError { status: 400u16, code: "MINISIGN_BAD_PUBKEY", message: m }
+    }
+    if pk_raw.len() != 42u64 || pk_raw[0] != 'E' || pk_raw[1] != 'd' {
+        fail NetError { status: 400u16, code: "MINISIGN_BAD_PUBKEY", message: "pubkey must be 42B Ed25519 Minisign key" }
+    }
+    let pk32 = pk_raw.slice(10u64, 42u64)
+    let pk_key_id = pk_raw.slice(2u64, 10u64)
+
+    // 2. Parse 4-line Minisign signature file
+    let raw_lines = minisig_text.lines()
+    let lines: Vec<str> = []
+    for i in 0u64..raw_lines.len() {
+        let ln = raw_lines[i].trim()
+        if !ln.is_empty() { lines.push(ln) }
+    }
+    if lines.len() < 4u64 {
+        fail NetError { status: 400u16, code: "MINISIGN_BAD_FORMAT", message: "minisig requires 4 lines" }
+    }
+    if !lines[0].starts_with("untrusted comment:") {
+        fail NetError { status: 400u16, code: "MINISIGN_BAD_FORMAT", message: "missing untrusted comment header" }
+    }
+    if !lines[2].starts_with("trusted comment:") {
+        fail NetError { status: 400u16, code: "MINISIGN_BAD_FORMAT", message: "missing trusted comment header" }
+    }
+    let trusted_comment = lines[2][16u64..lines[2].len()].trim()
+
+    let sig_raw = match base64_decode_strict(lines[1]) {
+        .Ok(v) => v
+        .Err(m) => fail NetError { status: 400u16, code: "MINISIGN_BAD_SIG", message: m }
+    }
+    if sig_raw.len() != 74u64 {
+        fail NetError { status: 400u16, code: "MINISIGN_BAD_SIG", message: "minisig payload must be 74 bytes" }
+    }
+    let is_prehashed = if sig_raw[0] == 'E' && sig_raw[1] == 'D' {
+        true
+    } else if sig_raw[0] == 'E' && sig_raw[1] == 'd' {
+        false
+    } else {
+        fail NetError { status: 400u16, code: "MINISIGN_BAD_ALG", message: "unsupported minisign algorithm" }
+    }
+
+    // 3. Enforce exact 8-byte key_id match
+    for i in 0u64..8u64 {
+        if sig_raw[2u64 + i] != pk_key_id[i] {
+            fail NetError { status: 400u16, code: "MINISIGN_KEY_ID_MISMATCH", message: "signature key id does not match public key" }
+        }
+    }
+    let sig64 = sig_raw.slice(10u64, 74u64)
+
+    // 4. Verify primary signature (Ed over raw payload, or ED over BLAKE2b-512(payload))
+    let rc1 = if is_prehashed {
+        let digest: [u8; 64] = [0u8; 64]
+        let brc = NetNative.blake2b512(payload, payload.len(), mut digest)
+        if brc != 0i32 {
+            fail NetError { status: 500u16, code: "BLAKE2B_FAILED", message: "blake2b512 failed" }
+        }
+        NetNative.ed25519_verify(sig64.view_of(), digest, 64u64, pk32.view_of())
+    } else {
+        NetNative.ed25519_verify(sig64.view_of(), payload, payload.len(), pk32.view_of())
+    }
+    if rc1 != 0i32 {
+        fail NetError { status: 400u16, code: "MINISIGN_INVALID_SIGNATURE", message: "primary Ed25519 signature verification failed" }
+    }
+
+    // 5. Verify global signature over (sig64 || trusted_comment_bytes)
+    let gsig = match base64_decode_strict(lines[3]) {
+        .Ok(v) => v
+        .Err(m) => fail NetError { status: 400u16, code: "MINISIGN_BAD_GLOBAL_SIG", message: m }
+    }
+    if gsig.len() != 64u64 {
+        fail NetError { status: 400u16, code: "MINISIGN_BAD_GLOBAL_SIG", message: "global signature must be 64 bytes" }
+    }
+    let tc_bytes = std.bytes.of_str(trusted_comment)
+    let gmsg = Vec.with_capacity<u8>(64u64 + tc_bytes.len())
+    for i in 0u64..64u64 { gmsg.push(sig64[i]) }
+    for i in 0u64..tc_bytes.len() { gmsg.push(tc_bytes[i]) }
+    let rc2 = NetNative.ed25519_verify(gsig.view_of(), gmsg.view_of(), gmsg.len(), pk32.view_of())
+    if rc2 != 0i32 {
+        fail NetError { status: 400u16, code: "MINISIGN_INVALID_GLOBAL_SIG", message: "trusted comment global signature verification failed" }
+    }
+
+    MinisignVerified {
+        key_id_hex: bytes_to_hex(pk_key_id.view_of()),
+        trusted_comment,
+        prehashed: is_prehashed,
+    }
+}
+
+/// Helper used in unit tests & fixture generation to construct a genuine Minisign v1 keypair + `.minisig`.
+pub fn sign_minisign_v1_for_test(
+    seed32: [u8],
+    key_id8: [u8],
+    payload: [u8],
+    trusted_comment: str,
+    prehashed: bool,
+) -> (str, str) needs { NetNative } fails { NetError } {
+    if seed32.len() != 32u64 || key_id8.len() != 8u64 {
+        fail NetError { status: 400u16, code: "BAD_SEED", message: "seed32=32B and key_id8=8B required" }
+    }
+    let pk32: [u8; 32] = [0u8; 32]
+    let sig64: [u8; 64] = [0u8; 64]
+    let rc1 = if prehashed {
+        let digest: [u8; 64] = [0u8; 64]
+        let _ = NetNative.blake2b512(payload, payload.len(), mut digest)
+        NetNative.ed25519_sign_seed(seed32, digest, 64u64, mut pk32, mut sig64)
+    } else {
+        NetNative.ed25519_sign_seed(seed32, payload, payload.len(), mut pk32, mut sig64)
+    }
+    if rc1 != 0i32 {
+        fail NetError { status: 500u16, code: "SIGN_FAILED", message: "ed25519 sign failed" }
+    }
+
+    let tc_bytes = std.bytes.of_str(trusted_comment)
+    let gmsg = Vec.with_capacity<u8>(64u64 + tc_bytes.len())
+    for i in 0u64..64u64 { gmsg.push(sig64[i]) }
+    for i in 0u64..tc_bytes.len() { gmsg.push(tc_bytes[i]) }
+    let pk_tmp: [u8; 32] = [0u8; 32]
+    let gsig: [u8; 64] = [0u8; 64]
+    let _ = NetNative.ed25519_sign_seed(seed32, gmsg.view_of(), gmsg.len(), mut pk_tmp, mut gsig)
+
+    let pk_blob = Vec.with_capacity<u8>(42u64)
+    pk_blob.push('E')
+    pk_blob.push('d')
+    for i in 0u64..8u64 { pk_blob.push(key_id8[i]) }
+    for i in 0u64..32u64 { pk_blob.push(pk32[i]) }
+
+    let sig_blob = Vec.with_capacity<u8>(74u64)
+    sig_blob.push('E')
+    sig_blob.push(if prehashed { 'D' } else { 'd' })
+    for i in 0u64..8u64 { sig_blob.push(key_id8[i]) }
+    for i in 0u64..64u64 { sig_blob.push(sig64[i]) }
+
+    let pk_b64 = base64_encode(pk_blob.view_of())
+    let sig_text = "untrusted comment: signature from huiyu test key\n${base64_encode(sig_blob.view_of())}\ntrusted comment: ${trusted_comment}\n${base64_encode(gsig)}\n"
+    (pk_b64, sig_text)
+}

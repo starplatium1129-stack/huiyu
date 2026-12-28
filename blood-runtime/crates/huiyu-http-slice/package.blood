@@ -7,6 +7,10 @@ Package {
         Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }
         Dep { name: "bsqlite", source: .Blood, caps: [.Clock, .Fs, .Stdio] }
         Dep { name: "huiyu_catalog_sqlite", caps: [.Clock, .Env, .Fs, .Stdio] }
+        Dep { name: "huiyu_workspace_core", caps: [] }
+        Dep { name: "huiyu_resources_core", caps: [] }
+        Dep { name: "huiyu_contracts", caps: [] }
+        Dep { name: "huiyu_manga_screen", caps: [] }
         Dep { name: "huiyu_sqlite_ffi", caps: [.Clock, .Env, .Fs, .Random, .Stdio], allow_ffi: true }
         Dep { name: "huiyu_control", caps: [] }
         Dep { name: "huiyu_chat", caps: [] }

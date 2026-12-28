@@ -1,0 +1,55 @@
+namespace huiyu_workspace_core
+
+/// Downsamples an RGB8 image buffer to target `max_width` using bilinear interpolation
+/// for deterministic fast workspace thumbnails (zero external C/image crates).
+pub fn resize_rgb8_bilinear(src: [u8], src_w: u32, src_h: u32, max_width: u32) -> (u32, u32, Vec<u8>) {
+    if src_w == 0u32 || src_h == 0u32 || max_width == 0u32 {
+        return (src_w, src_h, [])
+    }
+    if src_w <= max_width {
+        let copy = Vec.with_capacity<u8>(src.len())
+        for i in 0u64..src.len() {
+            copy.push(src[i])
+        }
+        return (src_w, src_h, copy)
+    }
+    let dst_w = max_width
+    let dst_h_u64 = (src_h.to_u64() * dst_w.to_u64() + (src_w.to_u64() / 2u64)) / src_w.to_u64()
+    let dst_h = if dst_h_u64 == 0u64 { 1u32 } else { dst_h_u64.to_u32() }
+
+    let sw = src_w.to_u64()
+    let sh = src_h.to_u64()
+    let dw = dst_w.to_u64()
+    let dh = dst_h.to_u64()
+    let out = Vec.with_capacity<u8>(dw * dh * 3u64)
+
+    for y in 0u64..dh {
+        // 16.16 fixed-point mapping from destination center to source coordinate
+        let sy_fp = if dh > 1u64 { (y * (sh - 1u64) * 65536u64) / (dh - 1u64) } else { 0u64 }
+        let y0 = sy_fp >> 16u64
+        let y1 = if y0 + 1u64 < sh { y0 + 1u64 } else { sh - 1u64 }
+        let fy = sy_fp & 65535u64
+        let iy = 65536u64 - fy
+
+        for x in 0u64..dw {
+            let sx_fp = if dw > 1u64 { (x * (sw - 1u64) * 65536u64) / (dw - 1u64) } else { 0u64 }
+            let x0 = sx_fp >> 16u64
+            let x1 = if x0 + 1u64 < sw { x0 + 1u64 } else { sw - 1u64 }
+            let fx = sx_fp & 65535u64
+            let ix = 65536u64 - fx
+
+            let o00 = (y0 * sw + x0) * 3u64
+            let o10 = (y0 * sw + x1) * 3u64
+            let o01 = (y1 * sw + x0) * 3u64
+            let o11 = (y1 * sw + x1) * 3u64
+
+            for c in 0u64..3u64 {
+                let top = src[o00 + c].to_u64() * ix + src[o10 + c].to_u64() * fx
+                let bot = src[o01 + c].to_u64() * ix + src[o11 + c].to_u64() * fx
+                let val = ((top >> 8u64) * (iy >> 8u64) + (bot >> 8u64) * (fy >> 8u64) + 32768u64) >> 16u64
+                out.push(if val > 255u64 { 255u8 } else { val.to_u8() })
+            }
+        }
+    }
+    (dst_w, dst_h, out)
+}

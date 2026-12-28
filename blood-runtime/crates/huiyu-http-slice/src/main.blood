@@ -5,6 +5,7 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
         std.sys.SystemStdio,
         std.sys.SystemEnv,
         std.sys.SystemFs,
+        std.sys.SystemProcess,
         std.sys.Net.Live,
         std.sys.Poll.Live,
         std.sys.Clock.Live,
@@ -107,10 +108,13 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             SdRenderService.Live,
             NetDownloadService.Live,
             OrtService.Live,
-            WorkspaceEnv.Fixed(ws_cfg),
+            WorkspaceEnv.Fixed(ws_cfg.clone()),
+            huiyu_sqlite_ffi.WorkspaceStore.Native(ws_cfg.workspace_dir.clone(), ws_cfg.workspace_id.clone(), ws_cfg.runtime_epoch.clone()),
             WorkspaceService.Live,
             StudioTaskService.Live,
             ChatHostService.Live,
+            ResourceSetupService.Live,
+            MultiModelService.Live,
             GpuJobTicker,
         } {
             let serve_opts = http.ServeOptions {
