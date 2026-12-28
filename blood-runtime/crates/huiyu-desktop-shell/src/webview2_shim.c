@@ -1,21 +1,37 @@
-// huiyu-desktop-shell: Ultra-thin Win32 + WebView2 COM C ABI shim for Blood.
+// huiyu-desktop-shell v0.2: Production Win32 + WebView2 COM C ABI shim for Blood.
 // - Zero Rust, zero Tauri, zero C++ ATL/WIL, zero static WebView2 .lib dependency.
-// - Dynamically loads `WebView2Loader.dll` via LoadLibraryW + GetProcAddress.
-// - Per-Monitor-V2 HiDPI, optional single-instance mutex, Kill-On-Close Job Object
-//   for child Blood HTTP gateway, bidirectional JSON WebMessage queue polled by Blood.
-// - COM vtable layouts verified 1:1 against `webview2-com-sys 0.39.1`.
+// - Per-Monitor-V2 HiDPI, single-instance mutex, Kill-On-Close Job Object child gateway.
+// - System tray (`Shell_NotifyIconW` + native Win32 context menu + balloon notifications).
+// - Transparent always-on-top borderless companion window (`WS_POPUP`, `DwmExtendFrameIntoClientArea`,
+//   `ICoreWebView2Controller2::SetDefaultBackgroundColor({0,0,0,0})`, `WS_EX_TRANSPARENT` click-through,
+//   `SetWindowDisplayAffinity(WDA_EXCLUDEFROMCAPTURE)`).
+// - Native Windows file/folder picker (`IFileOpenDialog` COM) + `ShellExecuteW`.
+// - Window geometry get/set & close-to-tray behavior.
 
 #define WIN32_LEAN_AND_MEAN
+#define COBJMACROS
 #include <windows.h>
 #include <objbase.h>
+#include <shellapi.h>
+#include <shobjidl.h>
+#include <dwmapi.h>
 #include <psapi.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
 
+#ifndef WDA_EXCLUDEFROMCAPTURE
+#define WDA_EXCLUDEFROMCAPTURE 0x00000011
+#endif
+
+#define WM_HUIYU_TRAY (WM_APP + 101)
+#define TRAY_CMD_OPEN_ATELIER 40001
+#define TRAY_CMD_TOGGLE_COMPANION 40002
+#define TRAY_CMD_QUIT 40003
+
 // ---------------------------------------------------------------------------
-// 1. Minimal Verified WebView2 COM VTable Declarations (x64 Windows ABI)
+// 1. Verified WebView2 COM VTable Declarations (x64 Windows ABI, webview2-com-sys 0.39.1)
 // ---------------------------------------------------------------------------
 
 typedef struct IUnknownVtblMin {
@@ -24,7 +40,6 @@ typedef struct IUnknownVtblMin {
     ULONG (__stdcall *Release)(void *This);
 } IUnknownVtblMin;
 
-// ICoreWebView2Environment: slot 3 = CreateCoreWebView2Controller, slot 5 = BrowserVersionString
 typedef struct {
     IUnknownVtblMin base;
     HRESULT (__stdcall *CreateCoreWebView2Controller)(void *This, HWND parent, void *handler);
@@ -33,7 +48,13 @@ typedef struct {
 } Wv2EnvVtbl;
 typedef struct { const Wv2EnvVtbl *lpVtbl; } Wv2Env;
 
-// ICoreWebView2Controller: slot 4 = SetIsVisible, slot 6 = SetBounds, slot 24 = Close, slot 25 = CoreWebView2
+typedef struct {
+    uint8_t A;
+    uint8_t R;
+    uint8_t G;
+    uint8_t B;
+} Wv2Color;
+
 typedef struct {
     IUnknownVtblMin base;
     void *IsVisible;
@@ -59,11 +80,16 @@ typedef struct {
     void *NotifyParentWindowPositionChanged;
     HRESULT (__stdcall *Close)(void *This);
     HRESULT (__stdcall *CoreWebView2)(void *This, void **out_wv);
-} Wv2ControllerVtbl;
-typedef struct { const Wv2ControllerVtbl *lpVtbl; } Wv2Controller;
+    // ICoreWebView2Controller2 extension (slots 26 & 27)
+    HRESULT (__stdcall *DefaultBackgroundColor)(void *This, Wv2Color *out_color);
+    HRESULT (__stdcall *SetDefaultBackgroundColor)(void *This, Wv2Color color);
+} Wv2Controller2Vtbl;
+typedef struct { const Wv2Controller2Vtbl *lpVtbl; } Wv2Controller;
 
-// ICoreWebView2: slot 3=Settings, 5=Navigate, 15=add_NavigationCompleted,
-// 27=AddScriptToExecuteOnDocumentCreated, 29=ExecuteScript, 32=PostWebMessageAsJson, 34=add_WebMessageReceived
+static const GUID kIidController2 = {
+    0xc979903eu, 0xd4cau, 0x4228u, { 0x92u, 0xebu, 0x47u, 0xeeu, 0x3fu, 0xa9u, 0x6eu, 0xabu }
+};
+
 typedef struct {
     IUnknownVtblMin base;
     HRESULT (__stdcall *Settings)(void *This, void **out_settings); // 3
@@ -124,13 +150,21 @@ typedef HRESULT (__stdcall *FnCreateWv2EnvWithOptions)(
 );
 
 // ---------------------------------------------------------------------------
-// 2. Shell Window State & Thread-Safe Inbound Event Queue
+// 2. Shell Window State & Event Queue
 // ---------------------------------------------------------------------------
+// Event kinds:
+//   1 = nav_ok
+//   2 = nav_err
+//   3 = web_message
+//   4 = closed
+//   5 = init_err
+//   6 = tray_action (payload: "open_atelier" | "toggle_companion" | "quit")
+//   7 = close_to_tray (user clicked X while close_to_tray enabled)
 
 #define SHELL_QUEUE_CAP 64
 
 typedef struct {
-    int32_t kind; // 1=nav_ok, 2=nav_err, 3=web_message, 4=closed, 5=init_err
+    int32_t kind;
     char *source;
     char *payload;
 } ShellEvent;
@@ -163,8 +197,14 @@ struct ShellWindow {
     int closed;
     int nav_done;
     int init_failed;
+    int is_companion;
+    int close_to_tray;
+    int tray_added;
+    int always_on_top;
+    int ignore_mouse;
+    int capture_excluded;
+    int quit_on_destroy;
     UINT dpi;
-    // Ring queue of events consumed by Blood on the UI thread (no re-entrant Blood FFI callbacks)
     ShellEvent queue[SHELL_QUEUE_CAP];
     int q_head;
     int q_tail;
@@ -187,10 +227,7 @@ static wchar_t *utf8_to_wide(const char *s, size_t len) {
 }
 
 static char *wide_to_utf8(LPCWSTR ws) {
-    if (!ws) {
-        char *empty = (char *)calloc(1, 1);
-        return empty;
-    }
+    if (!ws) return (char *)calloc(1, 1);
     int need = WideCharToMultiByte(CP_UTF8, 0, ws, -1, NULL, 0, NULL, NULL);
     if (need <= 0) return (char *)calloc(1, 1);
     char *out = (char *)calloc((size_t)need, 1);
@@ -201,10 +238,7 @@ static char *wide_to_utf8(LPCWSTR ws) {
 
 static void shell_set_err(ShellWindow *w, const char *msg) {
     if (!w || !msg) return;
-    size_t n = strlen(msg);
-    if (n >= sizeof(w->last_error)) n = sizeof(w->last_error) - 1;
-    memcpy(w->last_error, msg, n);
-    w->last_error[n] = '\0';
+    snprintf(w->last_error, sizeof(w->last_error), "%s", msg);
 }
 
 static void queue_push(ShellWindow *w, int32_t kind, char *source_owned, char *payload_owned) {
@@ -229,7 +263,7 @@ static void sync_controller_bounds(ShellWindow *w) {
 }
 
 // ---------------------------------------------------------------------------
-// 3. Manual C COM Callback Handlers (Zero C++/ATL/WIL)
+// 3. Manual C COM Callback Handlers
 // ---------------------------------------------------------------------------
 
 static HRESULT __stdcall handler_qi(void *This, const GUID *riid, void **ppv) {
@@ -250,7 +284,6 @@ static ULONG __stdcall handler_release(void *This) {
     return (ULONG)r;
 }
 
-// 3a. WebMessageReceived handler
 typedef struct {
     IUnknownVtblMin base;
     HRESULT (__stdcall *Invoke)(void *This, Wv2Core *sender, Wv2WebMsgArgs *args);
@@ -278,7 +311,6 @@ static const WebMsgHandlerVtbl g_webmsg_vtbl = {
     on_web_message_invoke
 };
 
-// 3b. NavigationCompleted handler
 typedef struct {
     IUnknownVtblMin base;
     HRESULT (__stdcall *Invoke)(void *This, Wv2Core *sender, Wv2NavArgs *args);
@@ -310,7 +342,6 @@ static const NavCompletedHandlerVtbl g_nav_vtbl = {
     on_nav_completed_invoke
 };
 
-// 3c. CreateControllerCompleted handler
 typedef struct {
     IUnknownVtblMin base;
     HRESULT (__stdcall *Invoke)(void *This, HRESULT hr, Wv2Controller *controller);
@@ -332,6 +363,16 @@ static HRESULT __stdcall on_controller_created_invoke(void *This, HRESULT hr, Wv
     controller->lpVtbl->base.AddRef(controller);
     w->controller = controller;
 
+    // Enable fully transparent WebView2 surface for companion window
+    if (w->is_companion) {
+        Wv2Controller *ctrl2 = NULL;
+        if (SUCCEEDED(controller->lpVtbl->base.QueryInterface(controller, &kIidController2, (void **)&ctrl2)) && ctrl2) {
+            Wv2Color transparent = { 0, 0, 0, 0 };
+            ctrl2->lpVtbl->SetDefaultBackgroundColor(ctrl2, transparent);
+            ctrl2->lpVtbl->base.Release(ctrl2);
+        }
+    }
+
     void *wv_raw = NULL;
     hr = controller->lpVtbl->CoreWebView2(controller, &wv_raw);
     if (FAILED(hr) || !wv_raw) {
@@ -345,7 +386,6 @@ static HRESULT __stdcall on_controller_created_invoke(void *This, HRESULT hr, Wv
     sync_controller_bounds(w);
     controller->lpVtbl->SetIsVisible(controller, TRUE);
 
-    // Attach NavigationCompleted and WebMessageReceived handlers
     ComHandler *nav_h = (ComHandler *)calloc(1, sizeof(ComHandler));
     nav_h->lpVtbl = &g_nav_vtbl;
     nav_h->ref_count = 1;
@@ -362,12 +402,9 @@ static HRESULT __stdcall on_controller_created_invoke(void *This, HRESULT hr, Wv
     w->webview->lpVtbl->add_WebMessageReceived(w->webview, msg_h, &tok2);
     handler_release(msg_h);
 
-    // Inject Blood shell bridge script before any page JS executes
     if (w->init_script && wcslen(w->init_script) > 0) {
         w->webview->lpVtbl->AddScriptToExecuteOnDocumentCreated(w->webview, w->init_script, NULL);
     }
-
-    // Navigate to initial URL
     if (w->initial_url && wcslen(w->initial_url) > 0) {
         w->webview->lpVtbl->Navigate(w->webview, w->initial_url);
     }
@@ -379,7 +416,6 @@ static const CtrlCompletedHandlerVtbl g_ctrl_vtbl = {
     on_controller_created_invoke
 };
 
-// 3d. CreateEnvironmentCompleted handler
 typedef struct {
     IUnknownVtblMin base;
     HRESULT (__stdcall *Invoke)(void *This, HRESULT hr, Wv2Env *env);
@@ -433,8 +469,35 @@ static const EnvCompletedHandlerVtbl g_env_vtbl = {
 };
 
 // ---------------------------------------------------------------------------
-// 4. Win32 Window Procedure (HiDPI, Resize, Clean Shutdown)
+// 4. Native Win32 System Tray Context Menu & Window Procedure
 // ---------------------------------------------------------------------------
+
+static void show_tray_context_menu(ShellWindow *w) {
+    if (!w || !w->hwnd) return;
+    HMENU menu = CreatePopupMenu();
+    if (!menu) return;
+    AppendMenuW(menu, MF_STRING, TRAY_CMD_OPEN_ATELIER, L"\x6253\x5F00\x4E3B\x753B\x5BA4 (Atelier)");
+    AppendMenuW(menu, MF_STRING, TRAY_CMD_TOGGLE_COMPANION, L"\x663E\x793A/\x9690\x85CF\x684C\x5BA0 (Companion)");
+    AppendMenuW(menu, MF_SEPARATOR, 0, NULL);
+    AppendMenuW(menu, MF_STRING, TRAY_CMD_QUIT, L"\x9000\x51FA\x7ED8\x9047 (Quit)");
+
+    POINT pt;
+    GetCursorPos(&pt);
+    SetForegroundWindow(w->hwnd);
+    UINT cmd = (UINT)TrackPopupMenu(
+        menu,
+        TPM_RIGHTBUTTON | TPM_NONOTIFY | TPM_RETURNCMD,
+        pt.x, pt.y, 0, w->hwnd, NULL
+    );
+    DestroyMenu(menu);
+    if (cmd == TRAY_CMD_OPEN_ATELIER) {
+        queue_push(w, 6, _strdup("tray"), _strdup("open_atelier"));
+    } else if (cmd == TRAY_CMD_TOGGLE_COMPANION) {
+        queue_push(w, 6, _strdup("tray"), _strdup("toggle_companion"));
+    } else if (cmd == TRAY_CMD_QUIT) {
+        queue_push(w, 6, _strdup("tray"), _strdup("quit"));
+    }
+}
 
 static const wchar_t *kWindowClass = L"HuiyuBloodWebView2ShellClass";
 static int g_class_registered = 0;
@@ -460,7 +523,21 @@ static LRESULT CALLBACK shell_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
             sync_controller_bounds(w);
             return 0;
         }
+        case WM_HUIYU_TRAY: {
+            UINT ev = LOWORD(lp);
+            if (ev == WM_LBUTTONUP || ev == WM_LBUTTONDBLCLK) {
+                if (w) queue_push(w, 6, _strdup("tray"), _strdup("open_atelier"));
+            } else if (ev == WM_RBUTTONUP || ev == WM_CONTEXTMENU) {
+                show_tray_context_menu(w);
+            }
+            return 0;
+        }
         case WM_CLOSE:
+            if (w && w->close_to_tray && !w->closed) {
+                ShowWindow(hwnd, SW_HIDE);
+                queue_push(w, 7, _strdup(""), _strdup("{\"hiddenToTray\":true}"));
+                return 0;
+            }
             if (w && !w->closed) {
                 w->closed = 1;
                 queue_push(w, 4, _strdup(""), _strdup("{\"closed\":true}"));
@@ -468,7 +545,9 @@ static LRESULT CALLBACK shell_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
             DestroyWindow(hwnd);
             return 0;
         case WM_DESTROY:
-            PostQuitMessage(0);
+            if (w && w->quit_on_destroy) {
+                PostQuitMessage(0);
+            }
             return 0;
         default:
             return DefWindowProcW(hwnd, msg, wp, lp);
@@ -479,14 +558,19 @@ static LRESULT CALLBACK shell_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
 // 5. Exported C FFI for Blood (`huiyu_shell_*`)
 // ---------------------------------------------------------------------------
 
-// Creates Win32 window + starts async WebView2 environment & controller init.
-// `flags`: bit 0 = visible window (SW_SHOW), bit 1 = enforce single-instance mutex.
+// `flags`:
+//   bit 0 = visible (SW_SHOW)
+//   bit 1 = enforce single-instance mutex
+//   bit 2 = companion transparent borderless always-on-top window
+//   bit 3 = enable system tray icon immediately
+//   bit 4 = close-to-tray behavior
 int32_t huiyu_shell_create(
     const uint8_t *title_ptr, int32_t title_len,
     const uint8_t *url_ptr, int32_t url_len,
     const uint8_t *user_data_ptr, int32_t user_data_len,
     const uint8_t *loader_dll_ptr, int32_t loader_dll_len,
     const uint8_t *init_js_ptr, int32_t init_js_len,
+    int32_t x, int32_t y,
     int32_t width, int32_t height,
     uint32_t flags,
     uint64_t *out_handle
@@ -494,7 +578,6 @@ int32_t huiyu_shell_create(
     if (!out_handle || !url_ptr || url_len <= 0) return -1;
     *out_handle = 0;
 
-    // Per-Monitor-V2 HiDPI awareness (ignore error if already set)
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
 
@@ -506,6 +589,10 @@ int32_t huiyu_shell_create(
     QueryPerformanceCounter(&start);
     w->qpc_freq = (double)freq.QuadPart;
     w->t_start = start.QuadPart;
+    w->is_companion = (flags & 4u) != 0u ? 1 : 0;
+    w->close_to_tray = (flags & 16u) != 0u ? 1 : 0;
+    w->always_on_top = w->is_companion;
+    w->quit_on_destroy = w->is_companion ? 0 : 1;
 
     if ((flags & 2u) != 0u) {
         w->single_instance_mutex = CreateMutexW(NULL, TRUE, L"Local\\HuiyuBloodDesktopShell_SingleInstance");
@@ -516,7 +603,6 @@ int32_t huiyu_shell_create(
         }
     }
 
-    // Load WebView2Loader.dll dynamically (zero static .lib dependency)
     wchar_t *wloader = (loader_dll_ptr && loader_dll_len > 0)
         ? utf8_to_wide((const char *)loader_dll_ptr, (size_t)loader_dll_len)
         : NULL;
@@ -566,15 +652,20 @@ int32_t huiyu_shell_create(
         ? utf8_to_wide((const char *)user_data_ptr, (size_t)user_data_len)
         : NULL;
 
-    int win_w = width > 200 ? width : 1280;
-    int win_h = height > 150 ? height : 800;
+    int win_w = width > 200 ? width : (w->is_companion ? 460 : 1280);
+    int win_h = height > 150 ? height : (w->is_companion ? 680 : 820);
+    int win_x = (x > -16000 && x < 16000) ? x : CW_USEDEFAULT;
+    int win_y = (y > -16000 && y < 16000) ? y : CW_USEDEFAULT;
+
+    DWORD style = w->is_companion ? (WS_POPUP | WS_CLIPCHILDREN) : WS_OVERLAPPEDWINDOW;
+    DWORD ex_style = w->is_companion ? (WS_EX_TOPMOST | WS_EX_TOOLWINDOW) : 0;
 
     w->hwnd = CreateWindowExW(
-        0,
+        ex_style,
         kWindowClass,
         wtitle ? wtitle : L"Huiyu Blood Shell",
-        WS_OVERLAPPEDWINDOW,
-        CW_USEDEFAULT, CW_USEDEFAULT,
+        style,
+        win_x, win_y,
         win_w, win_h,
         NULL, NULL, hinst, NULL
     );
@@ -590,6 +681,27 @@ int32_t huiyu_shell_create(
     SetWindowLongPtrW(w->hwnd, GWLP_USERDATA, (LONG_PTR)w);
     w->dpi = GetDpiForWindow(w->hwnd);
     if (w->dpi == 0) w->dpi = 96;
+
+    if (w->is_companion) {
+        MARGINS margins = { -1, -1, -1, -1 };
+        DwmExtendFrameIntoClientArea(w->hwnd, &margins);
+    }
+
+    if ((flags & 8u) != 0u) {
+        NOTIFYICONDATAW nid;
+        memset(&nid, 0, sizeof(nid));
+        nid.cbSize = sizeof(nid);
+        nid.hWnd = w->hwnd;
+        nid.uID = 1;
+        nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
+        nid.uCallbackMessage = WM_HUIYU_TRAY;
+        nid.hIcon = LoadIconW(NULL, MAKEINTRESOURCEW(32512));
+        wcsncpy_s(nid.szTip, sizeof(nid.szTip) / sizeof(wchar_t), L"\x7ED8\x9047 \x00B7 HUIYU (Blood Shell)", _TRUNCATE);
+        if (Shell_NotifyIconW(NIM_ADD, &nid)) {
+            w->tray_added = 1;
+        }
+    }
+
     w->t_window_ms = elapsed_ms(w);
 
     if ((flags & 1u) != 0u) {
@@ -606,6 +718,11 @@ int32_t huiyu_shell_create(
     handler_release(env_h);
     free(wuserdata);
     if (FAILED(hr)) {
+        if (w->tray_added) {
+            NOTIFYICONDATAW nid; memset(&nid, 0, sizeof(nid));
+            nid.cbSize = sizeof(nid); nid.hWnd = w->hwnd; nid.uID = 1;
+            Shell_NotifyIconW(NIM_DELETE, &nid);
+        }
         DestroyWindow(w->hwnd);
         free(w->initial_url); free(w->init_script);
         FreeLibrary(w->h_loader);
@@ -618,8 +735,6 @@ int32_t huiyu_shell_create(
     return 0;
 }
 
-// Pumps Win32 messages (up to `wait_ms` wait if idle) and returns next queued event if available.
-// Returns: >0 event kind (1=nav_ok, 2=nav_err, 3=web_msg, 4=closed, 5=init_err), 0 = no event yet.
 int32_t huiyu_shell_pump_event(
     uint64_t handle,
     uint32_t wait_ms,
@@ -709,17 +824,241 @@ int32_t huiyu_shell_set_title(uint64_t handle, const uint8_t *title_ptr, int32_t
     return ok ? 0 : -4;
 }
 
-int32_t huiyu_shell_request_close(uint64_t handle) {
+// Window operations (`op`):
+//   1 = show & focus, 2 = hide, 3 = minimize, 4 = maximize_toggle,
+//   5 = force_close (bypasses close_to_tray), 6 = set_always_on_top (arg!=0),
+//   7 = set_ignore_mouse (arg!=0), 8 = set_capture_excluded (arg!=0),
+//   9 = set_close_to_tray (arg!=0), 10 = enable_tray (arg!=0)
+int32_t huiyu_shell_window_op(uint64_t handle, int32_t op, int32_t arg) {
     if (!handle) return 0;
     ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
-    if (w->hwnd && !w->closed) {
-        PostMessageW(w->hwnd, WM_CLOSE, 0, 0);
+    if (!w->hwnd || !IsWindow(w->hwnd)) return 0;
+
+    switch (op) {
+        case 1:
+            ShowWindow(w->hwnd, IsIconic(w->hwnd) ? SW_RESTORE : SW_SHOW);
+            SetForegroundWindow(w->hwnd);
+            return 1;
+        case 2:
+            ShowWindow(w->hwnd, SW_HIDE);
+            return 1;
+        case 3:
+            ShowWindow(w->hwnd, SW_MINIMIZE);
+            return 1;
+        case 4:
+            ShowWindow(w->hwnd, IsZoomed(w->hwnd) ? SW_RESTORE : SW_MAXIMIZE);
+            return 1;
+        case 5:
+            w->close_to_tray = 0;
+            PostMessageW(w->hwnd, WM_CLOSE, 0, 0);
+            return 1;
+        case 6: {
+            w->always_on_top = arg ? 1 : 0;
+            BOOL ok = SetWindowPos(
+                w->hwnd,
+                arg ? HWND_TOPMOST : HWND_NOTOPMOST,
+                0, 0, 0, 0,
+                SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE
+            );
+            return ok ? 1 : 0;
+        }
+        case 7: {
+            w->ignore_mouse = arg ? 1 : 0;
+            LONG_PTR ex = GetWindowLongPtrW(w->hwnd, GWL_EXSTYLE);
+            if (arg) {
+                ex |= (WS_EX_LAYERED | WS_EX_TRANSPARENT);
+            } else {
+                ex &= ~WS_EX_TRANSPARENT;
+            }
+            SetWindowLongPtrW(w->hwnd, GWL_EXSTYLE, ex);
+            return 1;
+        }
+        case 8: {
+            w->capture_excluded = arg ? 1 : 0;
+            BOOL ok = SetWindowDisplayAffinity(w->hwnd, arg ? WDA_EXCLUDEFROMCAPTURE : WDA_NONE);
+            return ok ? 1 : 0;
+        }
+        case 9:
+            w->close_to_tray = arg ? 1 : 0;
+            return 1;
+        case 10: {
+            NOTIFYICONDATAW nid;
+            memset(&nid, 0, sizeof(nid));
+            nid.cbSize = sizeof(nid);
+            nid.hWnd = w->hwnd;
+            nid.uID = 1;
+            if (arg && !w->tray_added) {
+                nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
+                nid.uCallbackMessage = WM_HUIYU_TRAY;
+                nid.hIcon = LoadIconW(NULL, MAKEINTRESOURCEW(32512));
+                wcsncpy_s(nid.szTip, sizeof(nid.szTip) / sizeof(wchar_t), L"\x7ED8\x9047 \x00B7 HUIYU (Blood Shell)", _TRUNCATE);
+                if (Shell_NotifyIconW(NIM_ADD, &nid)) {
+                    w->tray_added = 1;
+                    return 1;
+                }
+                return 0;
+            } else if (!arg && w->tray_added) {
+                Shell_NotifyIconW(NIM_DELETE, &nid);
+                w->tray_added = 0;
+                return 1;
+            }
+            return w->tray_added ? 1 : 0;
+        }
+        default:
+            return 0;
     }
+}
+
+// Reads current window geometry & state into `out_i32_10`:
+// [x, y, width, height, visible, minimized, maximized, always_on_top, ignore_mouse, capture_excluded]
+int32_t huiyu_shell_get_window_state(uint64_t handle, int32_t *out_i32_10) {
+    if (!handle || !out_i32_10) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    if (!w->hwnd || !IsWindow(w->hwnd)) return -2;
+    RECT rc;
+    memset(&rc, 0, sizeof(rc));
+    GetWindowRect(w->hwnd, &rc);
+    out_i32_10[0] = (int32_t)rc.left;
+    out_i32_10[1] = (int32_t)rc.top;
+    out_i32_10[2] = (int32_t)(rc.right - rc.left);
+    out_i32_10[3] = (int32_t)(rc.bottom - rc.top);
+    out_i32_10[4] = IsWindowVisible(w->hwnd) ? 1 : 0;
+    out_i32_10[5] = IsIconic(w->hwnd) ? 1 : 0;
+    out_i32_10[6] = IsZoomed(w->hwnd) ? 1 : 0;
+    out_i32_10[7] = w->always_on_top;
+    out_i32_10[8] = w->ignore_mouse;
+    out_i32_10[9] = w->capture_excluded;
+    return 0;
+}
+
+int32_t huiyu_shell_set_bounds(uint64_t handle, int32_t x, int32_t y, int32_t width, int32_t height) {
+    if (!handle || width < 200 || height < 150) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    if (!w->hwnd || !IsWindow(w->hwnd)) return -2;
+    BOOL ok = SetWindowPos(w->hwnd, NULL, x, y, width, height, SWP_NOZORDER | SWP_NOACTIVATE);
+    sync_controller_bounds(w);
+    return ok ? 0 : -3;
+}
+
+int32_t huiyu_shell_notify_balloon(
+    uint64_t handle,
+    const uint8_t *title_ptr, int32_t title_len,
+    const uint8_t *body_ptr, int32_t body_len
+) {
+    if (!handle) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    if (!w->hwnd || !w->tray_added) return -2;
+    wchar_t *wt = utf8_to_wide((const char *)title_ptr, (size_t)(title_len > 0 ? title_len : 0));
+    wchar_t *wb = utf8_to_wide((const char *)body_ptr, (size_t)(body_len > 0 ? body_len : 0));
+    NOTIFYICONDATAW nid;
+    memset(&nid, 0, sizeof(nid));
+    nid.cbSize = sizeof(nid);
+    nid.hWnd = w->hwnd;
+    nid.uID = 1;
+    nid.uFlags = NIF_INFO;
+    nid.dwInfoFlags = NIIF_INFO;
+    if (wt) wcsncpy_s(nid.szInfoTitle, sizeof(nid.szInfoTitle) / sizeof(wchar_t), wt, _TRUNCATE);
+    if (wb) wcsncpy_s(nid.szInfo, sizeof(nid.szInfo) / sizeof(wchar_t), wb, _TRUNCATE);
+    BOOL ok = Shell_NotifyIconW(NIM_MODIFY, &nid);
+    free(wt);
+    free(wb);
+    return ok ? 0 : -3;
+}
+
+// Native Windows COM `IFileOpenDialog` picker (`pick_folder != 0` selects directory, else file).
+// Returns: >0 UTF-8 path length written to `out_path`, 0 = user cancelled, <0 = error.
+int32_t huiyu_shell_pick_path(
+    uint64_t handle,
+    const uint8_t *title_ptr, int32_t title_len,
+    int32_t pick_folder,
+    uint8_t *out_path, int32_t out_cap
+) {
+    if (!out_path || out_cap <= 0) return -1;
+    CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    HWND owner = NULL;
+    if (handle) {
+        ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+        owner = w->hwnd;
+    }
+
+    IFileOpenDialog *dlg = NULL;
+    HRESULT hr = CoCreateInstance(
+        &CLSID_FileOpenDialog, NULL, CLSCTX_INPROC_SERVER, &IID_IFileOpenDialog, (void **)&dlg
+    );
+    if (FAILED(hr) || !dlg) return -2;
+
+    DWORD opts = 0;
+    if (SUCCEEDED(IFileOpenDialog_GetOptions(dlg, &opts))) {
+        opts |= FOS_FORCEFILESYSTEM | FOS_PATHMUSTEXIST;
+        if (pick_folder) opts |= FOS_PICKFOLDERS;
+        IFileOpenDialog_SetOptions(dlg, opts);
+    }
+
+    if (title_ptr && title_len > 0) {
+        wchar_t *wt = utf8_to_wide((const char *)title_ptr, (size_t)title_len);
+        if (wt) {
+            IFileOpenDialog_SetTitle(dlg, wt);
+            free(wt);
+        }
+    }
+
+    hr = IFileOpenDialog_Show(dlg, owner);
+    if (hr == HRESULT_FROM_WIN32(ERROR_CANCELLED)) {
+        IFileOpenDialog_Release(dlg);
+        return 0;
+    }
+    if (FAILED(hr)) {
+        IFileOpenDialog_Release(dlg);
+        return -3;
+    }
+
+    IShellItem *item = NULL;
+    hr = IFileOpenDialog_GetResult(dlg, &item);
+    if (FAILED(hr) || !item) {
+        IFileOpenDialog_Release(dlg);
+        return -4;
+    }
+
+    PWSTR wpath = NULL;
+    hr = IShellItem_GetDisplayName(item, SIGDN_FILESYSPATH, &wpath);
+    IShellItem_Release(item);
+    IFileOpenDialog_Release(dlg);
+    if (FAILED(hr) || !wpath) return -5;
+
+    char *u8 = wide_to_utf8(wpath);
+    CoTaskMemFree(wpath);
+    if (!u8) return -6;
+    size_t n = strlen(u8);
+    if (n > (size_t)out_cap) n = (size_t)out_cap;
+    if (n > 0) memcpy(out_path, u8, n);
+    free(u8);
+    return (int32_t)n;
+}
+
+// Verifies COM `IFileOpenDialog` instantiation works without showing a modal UI (for automated tests).
+int32_t huiyu_shell_probe_file_dialog(void) {
+    CoInitializeEx(NULL, COINIT_APARTMENTTHREADED);
+    IFileOpenDialog *dlg = NULL;
+    HRESULT hr = CoCreateInstance(
+        &CLSID_FileOpenDialog, NULL, CLSCTX_INPROC_SERVER, &IID_IFileOpenDialog, (void **)&dlg
+    );
+    if (FAILED(hr) || !dlg) return -1;
+    DWORD opts = 0;
+    IFileOpenDialog_GetOptions(dlg, &opts);
+    IFileOpenDialog_SetOptions(dlg, opts | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM);
+    IFileOpenDialog_Release(dlg);
     return 1;
 }
 
-// Writes telemetry into `out_f64_5`: [t_window_ms, t_env_ms, t_controller_ms, t_nav_ms, dpi]
-// and `out_rss_bytes[0]` = process working set bytes; returns browser_version length in `out_ver`.
+int32_t huiyu_shell_open_path(const uint8_t *path_ptr, int32_t path_len) {
+    if (!path_ptr || path_len <= 0) return -1;
+    wchar_t *wp = utf8_to_wide((const char *)path_ptr, (size_t)path_len);
+    if (!wp) return -2;
+    HINSTANCE res = ShellExecuteW(NULL, L"open", wp, NULL, NULL, SW_SHOWNORMAL);
+    free(wp);
+    return ((uintptr_t)res > 32u) ? 0 : -3;
+}
+
 int32_t huiyu_shell_metrics(
     uint64_t handle,
     double *out_f64_5,
@@ -754,6 +1093,15 @@ int32_t huiyu_shell_metrics(
 void huiyu_shell_destroy(uint64_t handle) {
     if (!handle) return;
     ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    if (w->tray_added && w->hwnd) {
+        NOTIFYICONDATAW nid;
+        memset(&nid, 0, sizeof(nid));
+        nid.cbSize = sizeof(nid);
+        nid.hWnd = w->hwnd;
+        nid.uID = 1;
+        Shell_NotifyIconW(NIM_DELETE, &nid);
+        w->tray_added = 0;
+    }
     if (w->controller) {
         w->controller->lpVtbl->Close(w->controller);
         w->controller->lpVtbl->base.Release(w->controller);
@@ -768,6 +1116,7 @@ void huiyu_shell_destroy(uint64_t handle) {
         w->env = NULL;
     }
     if (w->hwnd && IsWindow(w->hwnd)) {
+        w->quit_on_destroy = 0;
         SetWindowLongPtrW(w->hwnd, GWLP_USERDATA, 0);
         DestroyWindow(w->hwnd);
         w->hwnd = NULL;
@@ -783,12 +1132,11 @@ void huiyu_shell_destroy(uint64_t handle) {
         CloseHandle(w->single_instance_mutex);
         w->single_instance_mutex = NULL;
     }
-    // Keep WebView2Loader.dll loaded until OS exit to avoid COM rundown races
     free(w);
 }
 
 // ---------------------------------------------------------------------------
-// 6. Kill-On-Close Child Process Helper (for embedded Blood HTTP Gateway)
+// 6. Kill-On-Close Child Process Helper (embedded Blood HTTP Gateway)
 // ---------------------------------------------------------------------------
 
 typedef struct {
@@ -853,7 +1201,6 @@ void huiyu_shell_stop_gateway(uint64_t handle) {
     if (!handle) return;
     ChildGateway *cg = (ChildGateway *)(uintptr_t)handle;
     if (cg->h_job) {
-        // KILL_ON_JOB_CLOSE tears down the gateway tree atomically
         CloseHandle(cg->h_job);
         cg->h_job = NULL;
     }

@@ -10,6 +10,7 @@ pub extern service ShellNative {
         @ptr user_data_ptr: [u8], user_data_len: i32,
         @ptr loader_ptr: [u8], loader_len: i32,
         @ptr init_js_ptr: [u8], init_js_len: i32,
+        x: i32, y: i32,
         width: i32, height: i32,
         flags: u32,
         @ptr mut out_handle: [u64],
@@ -23,7 +24,22 @@ pub extern service ShellNative {
     fn post_json(handle: u64, @ptr json_ptr: [u8], json_len: i32) -> i32 = "huiyu_shell_post_json"
     fn eval_js(handle: u64, @ptr js_ptr: [u8], js_len: i32) -> i32 = "huiyu_shell_eval_js"
     fn set_title(handle: u64, @ptr title_ptr: [u8], title_len: i32) -> i32 = "huiyu_shell_set_title"
-    fn request_close(handle: u64) -> i32 = "huiyu_shell_request_close"
+    fn window_op(handle: u64, op: i32, arg: i32) -> i32 = "huiyu_shell_window_op"
+    fn get_window_state(handle: u64, @ptr mut out_i32_10: [i32]) -> i32 = "huiyu_shell_get_window_state"
+    fn set_bounds(handle: u64, x: i32, y: i32, width: i32, height: i32) -> i32 = "huiyu_shell_set_bounds"
+    fn notify_balloon(
+        handle: u64,
+        @ptr title_ptr: [u8], title_len: i32,
+        @ptr body_ptr: [u8], body_len: i32,
+    ) -> i32 = "huiyu_shell_notify_balloon"
+    fn pick_path(
+        handle: u64,
+        @ptr title_ptr: [u8], title_len: i32,
+        pick_folder: i32,
+        @ptr mut out_path: [u8], out_cap: i32,
+    ) -> i32 = "huiyu_shell_pick_path"
+    fn probe_file_dialog() -> i32 = "huiyu_shell_probe_file_dialog"
+    fn open_path(@ptr path_ptr: [u8], path_len: i32) -> i32 = "huiyu_shell_open_path"
     fn metrics(
         handle: u64,
         @ptr mut out_f64_5: [f64],
@@ -42,10 +58,15 @@ pub struct ShellConfig {
     pub user_data_dir: str = ""
     pub loader_dll_path: str = ""
     pub init_js: str = ""
+    pub x: i32 = -20000i32
+    pub y: i32 = -20000i32
     pub width: i32 = 1280i32
     pub height: i32 = 820i32
     pub visible: bool = true
     pub single_instance: bool = false
+    pub companion: bool = false
+    pub enable_tray: bool = false
+    pub close_to_tray: bool = false
 }
 
 @derive(Eq, Show)
@@ -56,6 +77,8 @@ pub enum ShellEvent {
     WebMessage { source: str, payload: str }
     Closed
     InitError { message: str }
+    TrayAction { action: str }
+    HiddenToTray
 }
 
 @derive(Eq, Show)
@@ -92,6 +115,9 @@ pub fn ShellWindow.create(cfg: ShellConfig) -> ShellWindow needs { ShellNative }
     let dummy: [u8; 1] = [0u8]
     let flags: u32 = (if cfg.visible { 1u32 } else { 0u32 })
         | (if cfg.single_instance { 2u32 } else { 0u32 })
+        | (if cfg.companion { 4u32 } else { 0u32 })
+        | (if cfg.enable_tray { 8u32 } else { 0u32 })
+        | (if cfg.close_to_tray { 16u32 } else { 0u32 })
     let out_h: [u64; 1] = [0u64]
     let rc = ShellNative.create(
         if title_b.is_empty() { dummy[0u64..1u64] } else { title_b.view_of() }, title_b.len().to_i32(),
@@ -99,6 +125,7 @@ pub fn ShellWindow.create(cfg: ShellConfig) -> ShellWindow needs { ShellNative }
         if ud_b.is_empty() { dummy[0u64..1u64] } else { ud_b.view_of() }, ud_b.len().to_i32(),
         if ld_b.is_empty() { dummy[0u64..1u64] } else { ld_b.view_of() }, ld_b.len().to_i32(),
         if js_b.is_empty() { dummy[0u64..1u64] } else { js_b.view_of() }, js_b.len().to_i32(),
+        cfg.x, cfg.y,
         cfg.width, cfg.height,
         flags,
         mut out_h,
@@ -137,6 +164,8 @@ pub fn ShellWindow.pump_event(w: ShellWindow, wait_ms: u32) -> ShellEvent needs 
     else if kind == 3i32 { .WebMessage { source: src, payload: pay } }
     else if kind == 4i32 { .Closed }
     else if kind == 5i32 { .InitError { message: pay } }
+    else if kind == 6i32 { .TrayAction { action: pay } }
+    else if kind == 7i32 { .HiddenToTray }
     else { .Idle }
 }
 
@@ -158,8 +187,104 @@ pub fn ShellWindow.set_title(w: ShellWindow, title: str) -> bool needs { ShellNa
     ShellNative.set_title(w.raw, b.view_of(), b.len().to_i32()) == 0i32
 }
 
+pub fn ShellWindow.show_and_focus(w: ShellWindow) -> bool needs { ShellNative } {
+    ShellNative.window_op(w.raw, 1i32, 0i32) != 0i32
+}
+
+pub fn ShellWindow.hide(w: ShellWindow) -> bool needs { ShellNative } {
+    ShellNative.window_op(w.raw, 2i32, 0i32) != 0i32
+}
+
+pub fn ShellWindow.minimize(w: ShellWindow) -> bool needs { ShellNative } {
+    ShellNative.window_op(w.raw, 3i32, 0i32) != 0i32
+}
+
+pub fn ShellWindow.maximize_toggle(w: ShellWindow) -> bool needs { ShellNative } {
+    ShellNative.window_op(w.raw, 4i32, 0i32) != 0i32
+}
+
 pub fn ShellWindow.request_close(w: ShellWindow) needs { ShellNative } {
-    let _ = ShellNative.request_close(w.raw)
+    let _ = ShellNative.window_op(w.raw, 5i32, 0i32)
+}
+
+pub fn ShellWindow.set_always_on_top(w: ShellWindow, enabled: bool) -> bool needs { ShellNative } {
+    ShellNative.window_op(w.raw, 6i32, if enabled { 1i32 } else { 0i32 }) != 0i32
+}
+
+pub fn ShellWindow.set_ignore_mouse(w: ShellWindow, enabled: bool) -> bool needs { ShellNative } {
+    ShellNative.window_op(w.raw, 7i32, if enabled { 1i32 } else { 0i32 }) != 0i32
+}
+
+pub fn ShellWindow.set_capture_excluded(w: ShellWindow, enabled: bool) -> bool needs { ShellNative } {
+    ShellNative.window_op(w.raw, 8i32, if enabled { 1i32 } else { 0i32 }) != 0i32
+}
+
+pub fn ShellWindow.set_close_to_tray(w: ShellWindow, enabled: bool) -> bool needs { ShellNative } {
+    ShellNative.window_op(w.raw, 9i32, if enabled { 1i32 } else { 0i32 }) != 0i32
+}
+
+pub fn ShellWindow.set_tray_enabled(w: ShellWindow, enabled: bool) -> bool needs { ShellNative } {
+    ShellNative.window_op(w.raw, 10i32, if enabled { 1i32 } else { 0i32 }) != 0i32
+}
+
+pub fn ShellWindow.get_state(w: ShellWindow) -> WindowRuntimeState needs { ShellNative } {
+    let v: [i32; 10] = [0i32; 10]
+    let _ = ShellNative.get_window_state(w.raw, mut v)
+    WindowRuntimeState {
+        x: v[0u64],
+        y: v[1u64],
+        width: v[2u64],
+        height: v[3u64],
+        visible: v[4u64] != 0i32,
+        minimized: v[5u64] != 0i32,
+        maximized: v[6u64] != 0i32,
+        always_on_top: v[7u64] != 0i32,
+        ignore_mouse_events: v[8u64] != 0i32,
+        capture_excluded: v[9u64] != 0i32,
+    }
+}
+
+pub fn ShellWindow.set_bounds(w: ShellWindow, b: WindowBounds) -> bool needs { ShellNative } {
+    ShellNative.set_bounds(w.raw, b.x, b.y, b.width, b.height) == 0i32
+}
+
+pub fn ShellWindow.notify_balloon(w: ShellWindow, title: str, body: str) -> bool needs { ShellNative } {
+    let tb = std.bytes.of_str(title)
+    let bb = std.bytes.of_str(body)
+    let dummy: [u8; 1] = [0u8]
+    ShellNative.notify_balloon(
+        w.raw,
+        if tb.is_empty() { dummy[0u64..1u64] } else { tb.view_of() }, tb.len().to_i32(),
+        if bb.is_empty() { dummy[0u64..1u64] } else { bb.view_of() }, bb.len().to_i32(),
+    ) == 0i32
+}
+
+pub fn ShellWindow.pick_path(w: ShellWindow, title: str, pick_folder: bool) -> Option<str> needs { ShellNative } {
+    let tb = std.bytes.of_str(title)
+    let dummy: [u8; 1] = [0u8]
+    let out: [u8; 4096] = [0u8; 4096]
+    let n = ShellNative.pick_path(
+        w.raw,
+        if tb.is_empty() { dummy[0u64..1u64] } else { tb.view_of() }, tb.len().to_i32(),
+        if pick_folder { 1i32 } else { 0i32 },
+        mut out, 4096i32,
+    )
+    if n <= 0i32 { return .None }
+    try {
+        .Some(std.text.from_utf8_slice(out[0u64..n.to_u64()])?)
+    } catch {
+        std.Malformed { .. } => .None
+    }
+}
+
+pub fn probe_native_file_dialog() -> bool needs { ShellNative } {
+    ShellNative.probe_file_dialog() == 1i32
+}
+
+pub fn open_os_path(path: str) -> bool needs { ShellNative } {
+    let b = std.bytes.of_str(path)
+    if b.is_empty() { return false }
+    ShellNative.open_path(b.view_of(), b.len().to_i32()) == 0i32
 }
 
 pub fn ShellWindow.metrics(w: ShellWindow) -> ShellMetrics needs { ShellNative } {

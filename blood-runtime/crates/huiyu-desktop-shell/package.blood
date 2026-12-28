@@ -1,13 +1,13 @@
 Package {
     name: "huiyu_desktop_shell"
-    version: "0.1.0"
+    version: "0.2.0"
     entry: "huiyu_desktop_shell.main"
     caps: [.Clock, .Env, .Fs, .Process, .Stdio]
     ffi: Ffi {
         symbols: ["huiyu_shell_*"]
         windows: Link {
             c_sources: ["src/webview2_shim.c"]
-            libs: ["user32", "ole32", "psapi"]
+            libs: ["user32", "ole32", "shell32", "psapi", "dwmapi"]
         }
     }
 }

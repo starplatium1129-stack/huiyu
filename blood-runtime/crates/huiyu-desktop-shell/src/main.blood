@@ -1,43 +1,260 @@
 namespace huiyu_desktop_shell
 
-// Ultra-thin Blood + Win32 + WebView2 desktop shell entrypoint.
-// Usage:
-//   huiyu_desktop_shell.exe --url <url> [--loader <WebView2Loader.dll>] [--userdata <dir>] [--gateway-cmd <cmd>]
-//   huiyu_desktop_shell.exe --smoke-test <url> [--loader <WebView2Loader.dll>] [--userdata <dir>] [--gateway-cmd <cmd>]
+// Production Blood + Win32 + WebView2 desktop shell entrypoint (v0.2):
+// - Atelier primary window + on-demand transparent always-on-top Companion window
+// - System tray (`Shell_NotifyIconW`) + native context menu + balloon notifications
+// - Window geometry persistence (`atelier-window.json` / `companion-window.json`)
+// - Native Windows `IFileOpenDialog` picker + `ShellExecuteW`
+// - Kill-On-Close Win32 Job Object self-hosted Blood HTTP gateway
+
+priv struct ShellAppContext {
+    pub trusted_origin: str
+    pub loader_dll: str
+    pub user_data_dir: str
+    pub state_dir: str
+    pub smoke_mode: bool
+    pub tray_active: bool
+    pub close_to_tray: bool
+}
+
+priv fn post_reply(win: ShellWindow, id: str, ok: bool, cmd: str, data: str) needs { ShellNative } {
+    let reply = ShellOutboundMsg { id: id.clone(), ok, cmd: cmd.clone(), data: data.clone() }
+    let _ = win.post_json(std.json.encode(reply))
+}
+
+priv fn save_atelier_geometry(win: ShellWindow, state_dir: str) needs { std.sys.Fs, ShellNative } {
+    if state_dir.is_empty() { return }
+    let ws = win.get_state()
+    if !ws.minimized {
+        let _ = save_window_bounds(
+            std.path.join(state_dir, "atelier-window.json"),
+            WindowBounds { x: ws.x, y: ws.y, width: ws.width, height: ws.height },
+        )
+    }
+}
+
+priv fn save_companion_geometry(companion_slot: Vec<ShellWindow>, state_dir: str) needs { std.sys.Fs, ShellNative } {
+    if state_dir.is_empty() { return }
+    let cv = Vec.view_linear(companion_slot)
+    if cv.len() == 0u64 { return }
+    let ws = cv[0u64].get_state()
+    if !ws.minimized {
+        let _ = save_window_bounds(
+            std.path.join(state_dir, "companion-window.json"),
+            WindowBounds { x: ws.x, y: ws.y, width: ws.width, height: ws.height },
+        )
+    }
+}
+
+priv fn ensure_companion_open(
+    mut companion_slot: Vec<ShellWindow>,
+    ctx: ShellAppContext,
+) -> bool needs { std.sys.Fs, ShellNative } {
+    if companion_slot.len() > 0u64 {
+        let cv = Vec.view_linear(companion_slot)
+        if !ctx.smoke_mode {
+            let _ = cv[0u64].show_and_focus()
+        }
+        return true
+    }
+    let comp_bounds = if !ctx.state_dir.is_empty() {
+        load_window_bounds(
+            std.path.join(ctx.state_dir, "companion-window.json"),
+            WindowBounds.default_companion(),
+        )
+    } else {
+        WindowBounds.default_companion()
+    }
+    let comp_url = "${ctx.trusted_origin}/companion.html"
+    let comp_js = build_shell_init_script(ctx.trusted_origin)
+    let created: Option<ShellWindow> = try {
+        .Some(ShellWindow.create(ShellConfig {
+            title: "绘遇 · 桌宠伴侣 (Blood Shell)",
+            url: comp_url,
+            user_data_dir: ctx.user_data_dir.clone(),
+            loader_dll_path: ctx.loader_dll.clone(),
+            init_js: comp_js,
+            x: comp_bounds.x,
+            y: comp_bounds.y,
+            width: comp_bounds.width,
+            height: comp_bounds.height,
+            visible: !ctx.smoke_mode,
+            single_instance: false,
+            companion: true,
+            enable_tray: false,
+            close_to_tray: false,
+        })?)
+    } catch {
+        ShellError { .. } => .None
+    }
+    match created {
+        .Some(cw) => {
+            companion_slot.push_linear(move cw)
+            true
+        }
+        .None => false
+    }
+}
 
 priv fn handle_shell_ipc(
     win: ShellWindow,
+    mut companion_slot: Vec<ShellWindow>,
+    mut ctx: ShellAppContext,
     source_url: str,
-    trusted_origin: str,
     raw_json: str,
     mut smoke_report: Option<SmokeProbePayload>,
-) needs { ShellNative } {
+) needs { std.sys.Fs, ShellNative } {
     let msg = try {
-        decode_inbound_message(source_url, trusted_origin, raw_json)?
+        decode_inbound_message(source_url, ctx.trusted_origin, raw_json)?
     } catch {
         ShellError { .. } => return
     }
+
     if msg.cmd == "ping" {
-        let reply = ShellOutboundMsg {
-            id: msg.id,
-            ok: true,
-            cmd: "ping",
-            data: "pong:${msg.payload}",
-        }
-        let _ = win.post_json(std.json.encode(reply))
+        post_reply(win, msg.id, true, "ping", "pong:${msg.payload}")
         return
     }
     if msg.cmd == "window.title" && !msg.title.is_empty() {
         let ok = win.set_title(msg.title)
-        let reply = ShellOutboundMsg { id: msg.id, ok, cmd: "window.title", data: msg.title }
-        let _ = win.post_json(std.json.encode(reply))
+        post_reply(win, msg.id, ok, "window.title", msg.title)
+        return
+    }
+    if msg.cmd == "window_minimize" {
+        let ok = win.minimize()
+        post_reply(win, msg.id, ok, "window_minimize", "")
+        return
+    }
+    if msg.cmd == "window_maximize_toggle" {
+        let ok = win.maximize_toggle()
+        post_reply(win, msg.id, ok, "window_maximize_toggle", "")
+        return
+    }
+    if msg.cmd == "window_close" {
+        save_atelier_geometry(win, ctx.state_dir)
+        save_companion_geometry(companion_slot, ctx.state_dir)
+        win.request_close()
+        return
+    }
+    if msg.cmd == "get_window_state" {
+        let ws = win.get_state()
+        post_reply(win, msg.id, true, "get_window_state", std.json.encode(ws))
+        return
+    }
+    if msg.cmd == "set_bounds" {
+        let clamped = clamp_window_bounds(
+            WindowBounds { x: msg.x, y: msg.y, width: msg.width, height: msg.height },
+            320i32, 240i32, 7680i32, 4320i32,
+        )
+        let ok = win.set_bounds(clamped)
+        if ok { save_atelier_geometry(win, ctx.state_dir) }
+        post_reply(win, msg.id, ok, "set_bounds", std.json.encode(clamped))
+        return
+    }
+    if msg.cmd == "tray_enable" {
+        let ok = win.set_tray_enabled(msg.enabled)
+        if ok { ctx.tray_active = msg.enabled }
+        post_reply(win, msg.id, ok, "tray_enable", if ctx.tray_active { "on" } else { "off" })
+        return
+    }
+    if msg.cmd == "set_close_behavior" {
+        let to_tray = msg.payload == "tray" || msg.enabled
+        let ok = win.set_close_to_tray(to_tray)
+        if ok { ctx.close_to_tray = to_tray }
+        post_reply(win, msg.id, ok, "set_close_behavior", if to_tray { "tray" } else { "quit" })
+        return
+    }
+    if msg.cmd == "notify" {
+        let ok = win.notify_balloon(msg.title, msg.body)
+        post_reply(win, msg.id, ok, "notify", "")
+        return
+    }
+    if msg.cmd == "companion_open" {
+        let ok = ensure_companion_open(mut companion_slot, ctx)
+        if ok { save_companion_geometry(companion_slot, ctx.state_dir) }
+        post_reply(win, msg.id, ok, "companion_open", "")
+        return
+    }
+    if msg.cmd == "companion_hide" {
+        let cv = Vec.view_linear(companion_slot)
+        let ok = if cv.len() > 0u64 {
+            save_companion_geometry(companion_slot, ctx.state_dir)
+            cv[0u64].hide()
+        } else { true }
+        post_reply(win, msg.id, ok, "companion_hide", "")
+        return
+    }
+    if msg.cmd == "toggle_always_on_top" {
+        let cv = Vec.view_linear(companion_slot)
+        let ok = if cv.len() > 0u64 {
+            let cur = cv[0u64].get_state()
+            cv[0u64].set_always_on_top(!cur.always_on_top)
+        } else {
+            let cur = win.get_state()
+            win.set_always_on_top(!cur.always_on_top)
+        }
+        post_reply(win, msg.id, ok, "toggle_always_on_top", "")
+        return
+    }
+    if msg.cmd == "set_ignore_mouse_events" {
+        let cv = Vec.view_linear(companion_slot)
+        let ok = if cv.len() > 0u64 {
+            cv[0u64].set_ignore_mouse(msg.enabled)
+        } else {
+            win.set_ignore_mouse(msg.enabled)
+        }
+        post_reply(win, msg.id, ok, "set_ignore_mouse_events", "")
+        return
+    }
+    if msg.cmd == "companion_set_capture_excluded" {
+        let cv = Vec.view_linear(companion_slot)
+        let ok = if cv.len() > 0u64 {
+            cv[0u64].set_capture_excluded(msg.enabled)
+        } else {
+            win.set_capture_excluded(msg.enabled)
+        }
+        post_reply(win, msg.id, ok, "companion_set_capture_excluded", "")
+        return
+    }
+    if msg.cmd == "get_state" {
+        let m = win.metrics()
+        let cv = Vec.view_linear(companion_slot)
+        let st = if cv.len() > 0u64 { cv[0u64].get_state() } else { win.get_state() }
+        let bridge_st = DesktopBridgeState {
+            always_on_top: st.always_on_top,
+            ignore_mouse_events: st.ignore_mouse_events,
+            capture_excluded: st.capture_excluded,
+            companion_visible: cv.len() > 0u64 && st.visible,
+            tray_active: ctx.tray_active,
+            close_to_tray: ctx.close_to_tray,
+            dpi: m.dpi,
+            bounds: WindowBounds { x: st.x, y: st.y, width: st.width, height: st.height },
+        }
+        post_reply(win, msg.id, true, "get_state", std.json.encode(bridge_st))
+        return
+    }
+    if msg.cmd == "pick_folder" || msg.cmd == "pick_file" {
+        let pick_folder = msg.cmd == "pick_folder"
+        let title = if !msg.title.is_empty() { msg.title } else if pick_folder { "选择目录" } else { "选择文件" }
+        match win.pick_path(title, pick_folder) {
+            .Some(picked) => post_reply(win, msg.id, true, msg.cmd, picked)
+            .None => post_reply(win, msg.id, false, msg.cmd, "")
+        }
+        return
+    }
+    if msg.cmd == "probe_file_dialog" {
+        let ok = probe_native_file_dialog()
+        post_reply(win, msg.id, ok, "probe_file_dialog", if ok { "ready" } else { "unavailable" })
+        return
+    }
+    if msg.cmd == "open_workspace" && !msg.payload.is_empty() {
+        let ok = open_os_path(msg.payload)
+        post_reply(win, msg.id, ok, "open_workspace", "")
         return
     }
     if msg.cmd == "shell.info" {
         let m = win.metrics()
         let info = "wv2=${m.browser_version} dpi=${m.dpi} rss_mib=${m.rss_bytes.to_f64() / 1048576.0}"
-        let reply = ShellOutboundMsg { id: msg.id, ok: true, cmd: "shell.info", data: info }
-        let _ = win.post_json(std.json.encode(reply))
+        post_reply(win, msg.id, true, "shell.info", info)
         return
     }
     if msg.cmd == "smoke.report" {
@@ -49,33 +266,73 @@ priv fn handle_shell_ipc(
         if parsed is .Some(rep) {
             smoke_report = .Some(rep)
         }
+        save_atelier_geometry(win, ctx.state_dir)
+        save_companion_geometry(companion_slot, ctx.state_dir)
         win.request_close()
     }
 }
 
+priv fn destroy_companion_slot(move slot: Vec<ShellWindow>) needs { ShellNative } {
+    Vec.drain_with(move slot) { move cw =>
+        ShellWindow.destroy(move cw)
+    }
+}
+
+priv struct ShellLaunchOptions {
+    pub url: str
+    pub loader_dll: str
+    pub user_data_dir: str
+    pub state_dir: str
+    pub smoke_mode: bool
+    pub enable_tray: bool
+    pub close_to_tray: bool
+}
+
 priv fn run_shell_loop(
-    url: str,
-    loader_dll: str,
-    user_data_dir: str,
-    smoke_mode: bool,
-) -> u8 needs { std.sys.Stdio, ShellNative } fails { std.sys.IoError, ShellError } {
-    let trusted_origin = extract_origin(url)
+    opts: ShellLaunchOptions,
+) -> u8 needs { std.sys.Fs, std.sys.Stdio, ShellNative } fails { std.sys.IoError, ShellError } {
+    let trusted_origin = extract_origin(opts.url)
     if trusted_origin.is_empty() {
-        fail ShellError.invalid("URL 必须以 http:// 或 https:// 开头：${url}")
+        fail ShellError.invalid("URL 必须以 http:// 或 https:// 开头：${opts.url}")
+    }
+    let init_bounds = if !opts.state_dir.is_empty() {
+        load_window_bounds(std.path.join(opts.state_dir, "atelier-window.json"), WindowBounds.default_atelier())
+    } else {
+        WindowBounds.default_atelier()
     }
     let init_js = build_shell_init_script(trusted_origin)
     let win = ShellWindow.create(ShellConfig {
         title: "绘遇 · HUIYU (Blood + WebView2)",
-        url: url.clone(),
-        user_data_dir: user_data_dir.clone(),
-        loader_dll_path: loader_dll.clone(),
+        url: opts.url.clone(),
+        user_data_dir: opts.user_data_dir.clone(),
+        loader_dll_path: opts.loader_dll.clone(),
         init_js,
-        width: 1280i32,
-        height: 820i32,
-        visible: !smoke_mode,
-        single_instance: !smoke_mode,
+        x: init_bounds.x,
+        y: init_bounds.y,
+        width: init_bounds.width,
+        height: init_bounds.height,
+        visible: !opts.smoke_mode,
+        single_instance: !opts.smoke_mode,
+        companion: false,
+        enable_tray: opts.enable_tray,
+        close_to_tray: opts.close_to_tray,
     })?
     defer ShellWindow.destroy(move win)
+
+    let companion_slot = Vec.new_linear<ShellWindow>()
+    defer destroy_companion_slot(move companion_slot)
+
+    let ctx = ShellAppContext {
+        trusted_origin: trusted_origin.clone(),
+        loader_dll: opts.loader_dll.clone(),
+        user_data_dir: opts.user_data_dir.clone(),
+        state_dir: opts.state_dir.clone(),
+        smoke_mode: opts.smoke_mode,
+        tray_active: opts.enable_tray,
+        close_to_tray: opts.close_to_tray,
+    }
+
+    let smoke_mode = opts.smoke_mode
 
     let smoke_injected = false
     let smoke_report: Option<SmokeProbePayload> = .None
@@ -83,7 +340,12 @@ priv fn run_shell_loop(
     let max_smoke_ns: u64 = 25_000_000_000u64
 
     while true {
-        let ev = win.pump_event(25u32)
+        // Pump companion events non-blocking if open
+        if companion_slot.len() > 0u64 {
+            let cv = Vec.view_linear(companion_slot)
+            let _ = cv[0u64].pump_event(0u32)
+        }
+        let ev = win.pump_event(20u32)
         match ev {
             .Idle => {
                 if smoke_mode && (std.perf.now_ns() - t0) > max_smoke_ns {
@@ -106,13 +368,35 @@ priv fn run_shell_loop(
                 }
             }
             .WebMessage { source, payload } => {
-                handle_shell_ipc(win, source, trusted_origin, payload, mut smoke_report)
+                handle_shell_ipc(win, mut companion_slot, mut ctx, source, payload, mut smoke_report)
+            }
+            .TrayAction { action } => {
+                if action == "open_atelier" {
+                    let _ = win.show_and_focus()
+                } else if action == "toggle_companion" {
+                    if companion_slot.len() > 0u64 {
+                        let cv = Vec.view_linear(companion_slot)
+                        let st = cv[0u64].get_state()
+                        if st.visible { let _ = cv[0u64].hide() } else { let _ = cv[0u64].show_and_focus() }
+                    } else {
+                        let _ = ensure_companion_open(mut companion_slot, ctx)
+                    }
+                } else if action == "quit" {
+                    save_atelier_geometry(win, ctx.state_dir)
+                    save_companion_geometry(companion_slot, ctx.state_dir)
+                    win.request_close()
+                }
+            }
+            .HiddenToTray => {
+                save_atelier_geometry(win, ctx.state_dir)
             }
             .InitError { message } => {
                 std.sys.Stdio.write_out("BLOOD_SHELL_ERR init failed: ${message}\n")?
                 return 4u8
             }
             .Closed => {
+                save_atelier_geometry(win, ctx.state_dir)
+                save_companion_geometry(companion_slot, ctx.state_dir)
                 break
             }
         }
@@ -123,10 +407,12 @@ priv fn run_shell_loop(
         let rss_mib = m.rss_bytes.to_f64() / 1_048_576.0
         match smoke_report {
             .Some(rep) => {
-                let all_ok = rep.app_mounted && rep.skeleton_gone && rep.health_ok && rep.ort_ok && rep.ipc_pong_ok && !rep.vram_gpu_name.is_empty() && rep.error.is_empty()
+                let all_ok = rep.app_mounted && rep.skeleton_gone && rep.health_ok && rep.ort_ok
+                    && rep.ipc_pong_ok && rep.tray_ok && rep.bounds_ok && rep.companion_ok
+                    && rep.dialog_com_ok && !rep.vram_gpu_name.is_empty() && rep.error.is_empty()
                 let tag = if all_ok { "BLOOD_SHELL_SMOKE_OK" } else { "BLOOD_SHELL_SMOKE_FAIL" }
                 std.sys.Stdio.write_out(
-                    "${tag} wv2=${m.browser_version} dpi=${m.dpi} rss_mib=${rss_mib} win_ms=${m.window_ms} env_ms=${m.env_ms} ctrl_ms=${m.controller_ms} nav_ms=${m.nav_ms} vue_mount_ms=${rep.mount_ms} app_mounted=${rep.app_mounted} skeleton_gone=${rep.skeleton_gone} html_len=${rep.app_html_len} health=${rep.health_ok} ort=${rep.ort_ok} ipc_pong=${rep.ipc_pong_ok} gpu=\"${rep.vram_gpu_name}\" title=\"${rep.title}\" err=\"${rep.error}\"\n"
+                    "${tag} wv2=${m.browser_version} dpi=${m.dpi} rss_mib=${rss_mib} win_ms=${m.window_ms} env_ms=${m.env_ms} ctrl_ms=${m.controller_ms} nav_ms=${m.nav_ms} vue_mount_ms=${rep.mount_ms} app_mounted=${rep.app_mounted} skeleton_gone=${rep.skeleton_gone} html_len=${rep.app_html_len} health=${rep.health_ok} ort=${rep.ort_ok} ipc_pong=${rep.ipc_pong_ok} tray=${rep.tray_ok} bounds=${rep.bounds_ok} companion=${rep.companion_ok} dialog_com=${rep.dialog_com_ok} gpu=\"${rep.vram_gpu_name}\" title=\"${rep.title}\" err=\"${rep.error}\"\n"
                 )?
                 return if all_ok { 0u8 } else { 5u8 }
             }
@@ -151,7 +437,10 @@ pub fn main() -> u8 fails { std.sys.IoError } {
         let url = "http://127.0.0.1:18810/index.html"
         let loader_dll = std.sys.Env.var("HUIYU_WEBVIEW2_LOADER") ?? ""
         let user_data_dir = ""
+        let state_dir = ""
         let gateway_cmd = ""
+        let enable_tray = false
+        let close_to_tray = false
 
         let i: u64 = 0u64
         while i < args.len() {
@@ -169,21 +458,40 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             } else if a == "--userdata" && i + 1u64 < args.len() {
                 user_data_dir = args[i + 1u64].clone()
                 i += 2u64
+            } else if a == "--state-dir" && i + 1u64 < args.len() {
+                state_dir = args[i + 1u64].clone()
+                i += 2u64
             } else if a == "--gateway-cmd" && i + 1u64 < args.len() {
                 gateway_cmd = args[i + 1u64].clone()
                 i += 2u64
+            } else if a == "--tray" {
+                enable_tray = true
+                i += 1u64
+            } else if a == "--close-to-tray" {
+                enable_tray = true
+                close_to_tray = true
+                i += 1u64
             } else {
                 i += 1u64
             }
         }
 
+        let launch = ShellLaunchOptions {
+            url,
+            loader_dll,
+            user_data_dir,
+            state_dir,
+            smoke_mode,
+            enable_tray,
+            close_to_tray,
+        }
         let code = try {
             if !gateway_cmd.is_empty() {
                 let gw = ChildGateway.spawn(gateway_cmd)?
                 defer ChildGateway.stop(move gw)
-                run_shell_loop(url, loader_dll, user_data_dir, smoke_mode)?
+                run_shell_loop(launch)?
             } else {
-                run_shell_loop(url, loader_dll, user_data_dir, smoke_mode)?
+                run_shell_loop(launch)?
             }
         } catch {
             ShellError { code: c, message: m } => {

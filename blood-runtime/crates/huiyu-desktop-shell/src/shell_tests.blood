@@ -7,7 +7,7 @@ test "extract_origin and is_trusted_message_source block untrusted origins and a
 
     let trusted = "http://127.0.0.1:18810"
     assert is_trusted_message_source("http://127.0.0.1:18810/index.html", trusted)
-    assert is_trusted_message_source("http://127.0.0.1:18810/prompt-builder", trusted)
+    assert is_trusted_message_source("http://127.0.0.1:18810/companion.html", trusted)
     assert !is_trusted_message_source("http://127.0.0.1:18811/index.html", trusted)
     assert !is_trusted_message_source("https://evil.example/index.html", trusted)
     assert !is_trusted_message_source("about:blank", trusted)
@@ -18,15 +18,15 @@ test "decode_inbound_message validates origin and decodes typed JSON IPC command
     let msg = decode_inbound_message(
         "http://127.0.0.1:18810/index.html",
         trusted,
-        "{\"id\":\"ipc_1\",\"cmd\":\"ping\",\"payload\":\"hello\"}",
+        "{\"id\":\"ipc_1\",\"cmd\":\"set_bounds\",\"x\":261,\"y\":35,\"width\":1642,\"height\":1075}",
     )?
-    assert msg.id == "ipc_1" && msg.cmd == "ping" && msg.payload == "hello"
+    assert msg.id == "ipc_1" && msg.cmd == "set_bounds" && msg.width == 1642i32 && msg.height == 1075i32
 
     let blocked = try {
         let _ = decode_inbound_message(
             "https://evil.example/",
             trusted,
-            "{\"id\":\"ipc_2\",\"cmd\":\"window.title\",\"title\":\"pwned\"}",
+            "{\"id\":\"ipc_2\",\"cmd\":\"pick_folder\",\"title\":\"pwned\"}",
         )?
         false
     } catch {
@@ -35,8 +35,22 @@ test "decode_inbound_message validates origin and decodes typed JSON IPC command
     assert blocked
 }
 
-test "ShellWindow.create fails cleanly when WebView2Loader.dll path does not exist" {
+test "clamp_window_bounds and legacy Tauri atelier-window.json schema round-trip cleanly" {
+    let legacy_json = "{\"x\":261,\"y\":35,\"width\":1642,\"height\":1075}"
+    let parsed = std.json.decode<WindowBounds>(legacy_json)?
+    assert parsed.x == 261i32 && parsed.y == 35i32 && parsed.width == 1642i32 && parsed.height == 1075i32
+
+    let clamped = clamp_window_bounds(
+        WindowBounds { x: -40000i32, y: 99999i32, width: 50i32, height: 20000i32 },
+        320i32, 240i32, 7680i32, 4320i32,
+    )
+    assert clamped.x == 100i32 && clamped.y == 80i32 && clamped.width == 320i32 && clamped.height == 4320i32
+}
+
+test "ShellWindow.create fails cleanly on missing loader and IFileOpenDialog COM instantiates cleanly" {
     provide { ShellNative } {
+        assert probe_native_file_dialog()
+
         let failed = try {
             let w = ShellWindow.create(ShellConfig {
                 url: "http://127.0.0.1:18810/index.html",
