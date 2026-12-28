@@ -69,6 +69,99 @@ priv struct GatewayPortJson {
 @std.Json(rename_all: "camelCase")
 priv struct WorkspacePointerJson {
     pub workspace_id: str = ""
+    pub domains: Vec<str> = []
+    pub generation: u64 = 0u64
+    pub bundled_ui: bool = false
+    pub migration_id: Option<str> = .None
+}
+
+priv fn is_lower_hex_byte(b: u8) -> bool {
+    (b >= 48u8 && b <= 57u8) || (b >= 97u8 && b <= 102u8)
+}
+
+priv fn is_valid_source_profile_id(s: str) -> bool {
+    if !s.starts_with("profile-") {
+        return false
+    }
+    let bytes = std.bytes.of_str(s)
+    if bytes.len() != 72u64 {
+        return false
+    }
+    for i in 8u64..72u64 {
+        if !is_lower_hex_byte(bytes[i]) {
+            return false
+        }
+    }
+    true
+}
+
+priv fn is_valid_migration_uuid(s: str) -> bool {
+    let bytes = std.bytes.of_str(s)
+    if bytes.len() != 36u64 {
+        return false
+    }
+    for i in 0u64..36u64 {
+        let b = bytes[i]
+        if !is_lower_hex_byte(b) && b != 45u8 {
+            return false
+        }
+    }
+    true
+}
+
+priv fn load_source_profile_id(user_data_dir: str) -> str needs { std.sys.Fs } {
+    let fallback = "profile-0000000000000000000000000000000000000000000000000000000000000001"
+    if user_data_dir.is_empty() {
+        return fallback
+    }
+    let direct = std.path.join(user_data_dir, ".huiyu-source-profile")
+    if fs_read_text_opt(direct) is .Some(raw) {
+        let trimmed = raw.trim()
+        if is_valid_source_profile_id(trimmed) {
+            return trimmed
+        }
+    }
+    let parent_cand = std.path.join(std.path.join(user_data_dir, ".."), ".huiyu-source-profile")
+    match fs_read_text_opt(parent_cand) {
+        .Some(raw) => {
+            let trimmed = raw.trim()
+            if is_valid_source_profile_id(trimmed) { trimmed } else { fallback }
+        }
+        .None => fallback
+    }
+}
+
+priv fn load_active_workspace_pointer(config_root: str) -> Option<WorkspacePointerJson> needs { std.sys.Fs } {
+    if config_root.is_empty() {
+        return .None
+    }
+    match fs_read_text_opt(std.path.join(config_root, "workspace-active.json")) {
+        .Some(raw) => try { .Some(std.json.decode<WorkspacePointerJson>(raw)?) } catch { std.json.Bad { .. } => .None }
+        .None => .None
+    }
+}
+
+priv fn encode_active_domains_json(domains: Vec<str>) -> str {
+    let out = "["
+    let first = true
+    for i in 0u64..domains.len() {
+        let d = domains[i]
+        if d == "artwork" || d == "settings" || d == "chat" || d == "draft" {
+            if !first {
+                out = "${out},"
+            }
+            out = "${out}\"${d}\""
+            first = false
+        }
+    }
+    "${out}]"
+}
+
+priv fn encode_migration_id_json(mid: Option<str>) -> str {
+    match mid {
+        .Some(s) => if is_valid_migration_uuid(s) { "\"${s}\"" } else { "null" }
+        .None => "null"
+    }
 }
 
 @derive(std.Json, Eq, Show)
@@ -185,12 +278,24 @@ priv fn handle_shell_ipc(
         }
         let now_ms = std.time.wall_ns() / 1_000_000i64
         let expires_at = now_ms + 86_400_000i64
+        let source_profile_id = load_source_profile_id(ctx.user_data_dir)
+        let active_ptr = load_active_workspace_pointer(ctx.config_root)
+        let (domains_json, gen_num, bundled_ui, mig_json) = match active_ptr {
+            .Some(ptr) => (
+                encode_active_domains_json(ptr.domains),
+                ptr.generation,
+                ptr.bundled_ui,
+                encode_migration_id_json(ptr.migration_id),
+            )
+            .None => ("[]", 0u64, false, "null")
+        }
+        let bundled_str = if bundled_ui { "true" } else { "false" }
         let ws_json = if !ctx.workspace_token.is_empty() {
-            "{\"workspaceId\":\"${ctx.workspace_id}\",\"runtimeEpoch\":\"${ctx.runtime_epoch}\",\"principalId\":\"${role}\",\"token\":\"${ctx.workspace_token}\",\"expiresAt\":${expires_at},\"domains\":[\"artwork\",\"settings\",\"chat\",\"draft\"],\"generation\":1,\"bundledUi\":true,\"activeMigrationId\":null}"
+            "{\"workspaceId\":\"${ctx.workspace_id}\",\"runtimeEpoch\":\"${ctx.runtime_epoch}\",\"principalId\":\"${role}\",\"token\":\"${ctx.workspace_token}\",\"expiresAt\":${expires_at},\"domains\":${domains_json},\"generation\":${gen_num},\"bundledUi\":${bundled_str},\"activeMigrationId\":${mig_json}}"
         } else {
             "null"
         }
-        let bootstrap_json = "{\"protocolVersion\":1,\"windowRole\":\"${role}\",\"windowId\":\"${role}\",\"sourceProfileId\":\"profile-0000000000000000000000000000000000000000000000000000000000000001\",\"sourceOrigin\":\"${ctx.trusted_origin}\",\"bundledUiAvailable\":true,\"connection\":\"ready\",\"runtime\":{\"protocolVersion\":1,\"ownership\":\"managed\",\"origin\":\"${ctx.trusted_origin}\",\"runtimeEpoch\":\"${ctx.runtime_epoch}\",\"workspace\":${ws_json}}}"
+        let bootstrap_json = "{\"protocolVersion\":1,\"windowRole\":\"${role}\",\"windowId\":\"${role}\",\"sourceProfileId\":\"${source_profile_id}\",\"sourceOrigin\":\"${ctx.trusted_origin}\",\"bundledUiAvailable\":true,\"connection\":\"ready\",\"runtime\":{\"protocolVersion\":1,\"ownership\":\"managed\",\"origin\":\"${ctx.trusted_origin}\",\"runtimeEpoch\":\"${ctx.runtime_epoch}\",\"workspace\":${ws_json}}}"
         post_reply(win, msg.id, true, "desktop_bootstrap", bootstrap_json)
         return
     }
@@ -909,7 +1014,8 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             }
             url = "http://127.0.0.1:${port}/"
 
-            // 3. Resolve WebView2Loader.dll & real `%LOCALAPPDATA%\com.aics.studio\EBWebView` profile
+            // 3. Resolve WebView2Loader.dll & real `%LOCALAPPDATA%\com.aics.studio` userDataFolder
+            //    (WebView2 automatically appends `\EBWebView`, matching Tauri's `%LOCALAPPDATA%\com.aics.studio\EBWebView` profile!)
             if loader_dll.is_empty() {
                 loader_dll = std.path.join(exe_dir, "WebView2Loader.dll")
             }
@@ -920,8 +1026,8 @@ pub fn main() -> u8 fails { std.sys.IoError } {
                 cfg.webview_dir.clone()
             } else if cfg.production_mode {
                 match std.sys.Env.var("LOCALAPPDATA") {
-                    .Some(la) => std.path.join(std.path.join(la, "com.aics.studio"), "EBWebView")
-                    .None => std.path.join(config_root, "EBWebView")
+                    .Some(la) => std.path.join(la, "com.aics.studio")
+                    .None => config_root.clone()
                 }
             } else {
                 std.path.join(config_root, "webview2-profile")
