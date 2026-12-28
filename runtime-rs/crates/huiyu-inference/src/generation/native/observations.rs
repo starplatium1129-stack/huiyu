@@ -199,12 +199,17 @@ fn capture_sd_cpp_hires(spec: &Value, value: &Value, result: &mut Value) {
     if value["runner"] != "sd-cpp" || value["hiresFix"] != true || spec["family"] != "anima" {
         return;
     }
-    let max = spec["maxSize"].as_u64().unwrap_or(3072);
+    let upscaler_name = value["hiresUpscaler"].as_str();
+    let max = if matches!(upscaler_name, Some("Remacri" | "4xNomos2_hq_mosr")) {
+        3072
+    } else {
+        spec["maxSize"].as_u64().unwrap_or(3072)
+    };
     let side = |key: &str| value[key].as_u64().filter(|n| (512..=max).contains(n) && n % 16 == 0);
     if let (Some(width), Some(height), Some(scale), Some(upscaler @ ("Latent" | "Remacri" | "4xNomos2_hq_mosr" | "4x-UltraSharp"))) = (
         side("hiresWidth"), side("hiresHeight"),
         value["hiresScale"].as_f64().filter(|n| (1.1..=2.0).contains(n)),
-        value["hiresUpscaler"].as_str(),
+        upscaler_name,
     ) {
         result["runner"] = json!("sd-cpp");
         result["hiresFix"] = json!(true);

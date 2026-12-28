@@ -216,8 +216,28 @@ pub(super) fn sd_cpp_assets(id: &str) -> Option<Vec<SdCppAsset>> {
 }
 
 pub fn anima_hires_dimensions(spec: &Value, width: u32, height: u32, scale: f64) -> (u32, u32) {
-    let max_side = spec["maxSize"].as_u64().unwrap_or(3072).min(3072) as u32;
-    let round = |side| ((f64::from(side) * scale / 16.).round() as u32).min(max_side / 16) * 16;
+    anima_hires_dimensions_for(spec, width, height, scale, false)
+}
+
+pub fn anima_hires_dimensions_for(
+    spec: &Value,
+    width: u32,
+    height: u32,
+    scale: f64,
+    pixel_only: bool,
+) -> (u32, u32) {
+    let max_side = if pixel_only {
+        3072
+    } else {
+        spec["maxSize"].as_u64().unwrap_or(3072).min(3072) as u32
+    };
+    let long_side = width.max(height).max(1);
+    let effective_scale = scale.min(f64::from(max_side) / f64::from(long_side));
+    let round = |side| {
+        ((f64::from(side) * effective_scale / 16.).round() as u32)
+            .clamp(1, max_side / 16)
+            * 16
+    };
     (round(width), round(height))
 }
 
@@ -839,4 +859,23 @@ pub async fn plan(
         sketch_model_path: None,
         loras: vec![],
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn anima_hires_dimensions_preserves_aspect_ratio_and_pixel_upscale_cap() {
+        let spec = json!({ "maxSize": 2048 });
+        // Pixel-only upscalers (MoSR / Remacri) allow up to 3072 without stretching.
+        assert_eq!(anima_hires_dimensions_for(&spec, 1216, 832, 2.0, true), (2432, 1664));
+        assert_eq!(anima_hires_dimensions_for(&spec, 1536, 864, 1.5, true), (2304, 1296));
+        assert_eq!(anima_hires_dimensions_for(&spec, 1536, 864, 2.0, true), (3072, 1728));
+        assert_eq!(anima_hires_dimensions_for(&spec, 1152, 1536, 2.0, true), (2304, 3072));
+        // Exceeding the cap scales both sides uniformly so the aspect ratio stays intact.
+        assert_eq!(anima_hires_dimensions_for(&spec, 2048, 1024, 2.0, true), (3072, 1536));
+        assert_eq!(anima_hires_dimensions_for(&spec, 1536, 864, 1.5, false), (2048, 1152));
+        assert_eq!(anima_hires_dimensions_for(&spec, 1152, 1536, 1.5, false), (1536, 2048));
+    }
 }

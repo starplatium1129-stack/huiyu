@@ -539,11 +539,17 @@ fn validate_hires(raw: &Value, spec: &Value, input: &mut Value) -> Result<()> {
         }
         input["hiresOnly"] = json!(true);
     }
-    let (width, height) = adapters::anima_hires_dimensions(
-        spec, input["width"].as_u64().unwrap() as u32, input["height"].as_u64().unwrap() as u32, scale.as_f64().unwrap(),
+    let pixel_only = matches!(upscaler.as_str(), "Remacri" | "4xNomos2_hq_mosr");
+    let (width, height) = adapters::anima_hires_dimensions_for(
+        spec, input["width"].as_u64().unwrap() as u32, input["height"].as_u64().unwrap() as u32, scale.as_f64().unwrap(), pixel_only,
     );
-    let max_side = spec["maxSize"].as_u64().unwrap_or(3072);
-    if u64::from(width) * u64::from(height) > spec["maxOutputPixels"].as_u64().unwrap_or(max_side * max_side) {
+    let max_side = if pixel_only { 3072 } else { spec["maxSize"].as_u64().unwrap_or(3072) };
+    let max_pixels = if pixel_only {
+        max_side * max_side
+    } else {
+        spec["maxOutputPixels"].as_u64().unwrap_or(max_side * max_side)
+    };
+    if u64::from(width) * u64::from(height) > max_pixels {
         return Err(error("INVALID_PARAMETER", "高清输出画布超过像素上限"));
     }
     input["hiresFix"] = json!(true);

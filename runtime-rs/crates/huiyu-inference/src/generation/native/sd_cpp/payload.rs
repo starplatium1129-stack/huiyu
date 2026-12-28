@@ -581,7 +581,8 @@ pub(super) fn anima_hires(spec: &Value, data: &Value) -> Result<((u32, u32), Val
     let height = data["height"].as_u64().ok_or_else(protocol_error)? as u32;
     let scale = data["hiresScale"].as_f64().ok_or_else(protocol_error)?;
     let upscaler = data["hiresUpscaler"].as_str().ok_or_else(protocol_error)?;
-    let target = adapters::anima_hires_dimensions(spec, width, height, scale);
+    let pixel_only = matches!(upscaler, "Remacri" | "4xNomos2_hq_mosr");
+    let target = adapters::anima_hires_dimensions_for(spec, width, height, scale, pixel_only);
     Ok((target, json!({"hiresFix":true, "hiresOnly":data["hiresOnly"] == true,
         "hiresUpscaler":upscaler,"hiresScale":scale,"hiresWidth":target.0,"hiresHeight":target.1})))
 }
