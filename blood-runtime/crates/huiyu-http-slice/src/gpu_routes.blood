@@ -549,7 +549,7 @@ pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs 
 /// Unified HTTP Exchange: serves all existing `CatalogApi.Http.App` routes plus live GPU/VRAM
 /// scheduler telemetry, linear `VramLease` jobs, non-blocking SSE streams, atomic cancellation,
 /// and real `sd.cpp` CUDA image rendering (`/api/sd/*`).
-pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService } {
+pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, StaticDist } {
     fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
         http.App.routes(mut b)?
         b.add(.Get, "/api/control/vram-scheduler", ROUTE_VRAM_SCHEDULER)?
@@ -562,6 +562,7 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu
         register_chat_cli_routes(mut b)?
         register_net_routes(mut b)?
         register_ort_routes(mut b)?
+        register_static_routes(mut b)?
     }
 
     fn handle(meta: http.RequestMeta, mut req: http.Request, _body: http.CompletedBody) -> http.Outcome {
@@ -576,6 +577,9 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, huiyu
         }
         if handle_ort_route(meta, mut req) is .Some(ort_outcome) {
             return ort_outcome
+        }
+        if handle_static_route(meta, mut req) is .Some(static_outcome) {
+            return static_outcome
         }
         if meta.route_id == ROUTE_VRAM_SCHEDULER {
             let query = try {

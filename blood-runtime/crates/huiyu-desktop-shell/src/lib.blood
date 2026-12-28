@@ -1,0 +1,205 @@
+namespace huiyu_desktop_shell
+
+// Safe Blood FFI wrapper over Win32 + WebView2 COM (`webview2_shim.c`).
+// `linear struct ShellWindow` & `linear struct ChildGateway` enforce compile-time cleanup.
+
+pub extern service ShellNative {
+    fn create(
+        @ptr title_ptr: [u8], title_len: i32,
+        @ptr url_ptr: [u8], url_len: i32,
+        @ptr user_data_ptr: [u8], user_data_len: i32,
+        @ptr loader_ptr: [u8], loader_len: i32,
+        @ptr init_js_ptr: [u8], init_js_len: i32,
+        width: i32, height: i32,
+        flags: u32,
+        @ptr mut out_handle: [u64],
+    ) -> i32 = "huiyu_shell_create"
+    fn pump_event(
+        handle: u64,
+        wait_ms: u32,
+        @ptr mut out_src: [u8], src_cap: i32, @ptr mut out_src_len: [i32],
+        @ptr mut out_payload: [u8], payload_cap: i32, @ptr mut out_payload_len: [i32],
+    ) -> i32 = "huiyu_shell_pump_event"
+    fn post_json(handle: u64, @ptr json_ptr: [u8], json_len: i32) -> i32 = "huiyu_shell_post_json"
+    fn eval_js(handle: u64, @ptr js_ptr: [u8], js_len: i32) -> i32 = "huiyu_shell_eval_js"
+    fn set_title(handle: u64, @ptr title_ptr: [u8], title_len: i32) -> i32 = "huiyu_shell_set_title"
+    fn request_close(handle: u64) -> i32 = "huiyu_shell_request_close"
+    fn metrics(
+        handle: u64,
+        @ptr mut out_f64_5: [f64],
+        @ptr mut out_rss: [u64],
+        @ptr mut out_ver: [u8], ver_cap: i32,
+    ) -> i32 = "huiyu_shell_metrics"
+    fn destroy(handle: u64) = "huiyu_shell_destroy"
+    fn spawn_gateway(@ptr cmd_ptr: [u8], cmd_len: i32, @ptr mut out_handle: [u64]) -> i32 = "huiyu_shell_spawn_gateway"
+    fn stop_gateway(handle: u64) = "huiyu_shell_stop_gateway"
+}
+
+@derive(Eq, Show)
+pub struct ShellConfig {
+    pub title: str = "绘遇 · HUIYU (Blood Shell)"
+    pub url: str
+    pub user_data_dir: str = ""
+    pub loader_dll_path: str = ""
+    pub init_js: str = ""
+    pub width: i32 = 1280i32
+    pub height: i32 = 820i32
+    pub visible: bool = true
+    pub single_instance: bool = false
+}
+
+@derive(Eq, Show)
+pub enum ShellEvent {
+    Idle
+    NavigationOk { detail: str }
+    NavigationError { detail: str }
+    WebMessage { source: str, payload: str }
+    Closed
+    InitError { message: str }
+}
+
+@derive(Eq, Show)
+pub struct ShellMetrics {
+    pub window_ms: f64
+    pub env_ms: f64
+    pub controller_ms: f64
+    pub nav_ms: f64
+    pub dpi: f64
+    pub rss_bytes: u64
+    pub browser_version: str
+}
+
+/// Linear native Win32 + WebView2 window handle. Must be consumed via `ShellWindow.destroy(move w)`.
+pub linear struct ShellWindow {
+    priv raw: u64
+}
+
+/// Linear Kill-On-Close Win32 Job Object child gateway handle. Must be consumed via `ChildGateway.stop(move g)`.
+pub linear struct ChildGateway {
+    priv raw: u64
+    pub pid: u32
+}
+
+pub fn ShellWindow.create(cfg: ShellConfig) -> ShellWindow needs { ShellNative } fails { ShellError } {
+    if cfg.url.trim().is_empty() {
+        fail ShellError.invalid("ShellConfig.url 不能为空")
+    }
+    let title_b = std.bytes.of_str(cfg.title)
+    let url_b = std.bytes.of_str(cfg.url)
+    let ud_b = std.bytes.of_str(cfg.user_data_dir)
+    let ld_b = std.bytes.of_str(cfg.loader_dll_path)
+    let js_b = std.bytes.of_str(cfg.init_js)
+    let dummy: [u8; 1] = [0u8]
+    let flags: u32 = (if cfg.visible { 1u32 } else { 0u32 })
+        | (if cfg.single_instance { 2u32 } else { 0u32 })
+    let out_h: [u64; 1] = [0u64]
+    let rc = ShellNative.create(
+        if title_b.is_empty() { dummy[0u64..1u64] } else { title_b.view_of() }, title_b.len().to_i32(),
+        url_b.view_of(), url_b.len().to_i32(),
+        if ud_b.is_empty() { dummy[0u64..1u64] } else { ud_b.view_of() }, ud_b.len().to_i32(),
+        if ld_b.is_empty() { dummy[0u64..1u64] } else { ld_b.view_of() }, ld_b.len().to_i32(),
+        if js_b.is_empty() { dummy[0u64..1u64] } else { js_b.view_of() }, js_b.len().to_i32(),
+        cfg.width, cfg.height,
+        flags,
+        mut out_h,
+    )
+    if rc == -409i32 {
+        fail ShellError.runtime("已有另一个绘遇桌面壳实例在运行 (single-instance mutex)")
+    }
+    if rc == -10i32 || rc == -11i32 {
+        fail ShellError.runtime("无法加载 WebView2Loader.dll (rc=${rc})")
+    }
+    if rc != 0i32 || out_h[0u64] == 0u64 {
+        fail ShellError.runtime("创建 Win32/WebView2 桌面壳失败 (rc=${rc})")
+    }
+    ShellWindow { raw: out_h[0u64] }
+}
+
+pub fn ShellWindow.pump_event(w: ShellWindow, wait_ms: u32) -> ShellEvent needs { ShellNative } {
+    let src_buf: [u8; 512] = [0u8; 512]
+    let src_len: [i32; 1] = [0i32]
+    let pay_buf: [u8; 16384] = [0u8; 16384]
+    let pay_len: [i32; 1] = [0i32]
+    let kind = ShellNative.pump_event(
+        w.raw,
+        wait_ms,
+        mut src_buf, 512i32, mut src_len,
+        mut pay_buf, 16384i32, mut pay_len,
+    )
+    let src = if src_len[0u64] > 0i32 {
+        std.text.from_utf8_slice(src_buf[0u64..src_len[0u64].to_u64()]) ?? ""
+    } else { "" }
+    let pay = if pay_len[0u64] > 0i32 {
+        std.text.from_utf8_slice(pay_buf[0u64..pay_len[0u64].to_u64()]) ?? ""
+    } else { "" }
+    if kind == 1i32 { .NavigationOk { detail: pay } }
+    else if kind == 2i32 { .NavigationError { detail: pay } }
+    else if kind == 3i32 { .WebMessage { source: src, payload: pay } }
+    else if kind == 4i32 { .Closed }
+    else if kind == 5i32 { .InitError { message: pay } }
+    else { .Idle }
+}
+
+pub fn ShellWindow.post_json(w: ShellWindow, json: str) -> bool needs { ShellNative } {
+    let b = std.bytes.of_str(json)
+    if b.is_empty() { return false }
+    ShellNative.post_json(w.raw, b.view_of(), b.len().to_i32()) == 0i32
+}
+
+pub fn ShellWindow.eval_js(w: ShellWindow, js: str) -> bool needs { ShellNative } {
+    let b = std.bytes.of_str(js)
+    if b.is_empty() { return false }
+    ShellNative.eval_js(w.raw, b.view_of(), b.len().to_i32()) == 0i32
+}
+
+pub fn ShellWindow.set_title(w: ShellWindow, title: str) -> bool needs { ShellNative } {
+    let b = std.bytes.of_str(title)
+    if b.is_empty() { return false }
+    ShellNative.set_title(w.raw, b.view_of(), b.len().to_i32()) == 0i32
+}
+
+pub fn ShellWindow.request_close(w: ShellWindow) needs { ShellNative } {
+    let _ = ShellNative.request_close(w.raw)
+}
+
+pub fn ShellWindow.metrics(w: ShellWindow) -> ShellMetrics needs { ShellNative } {
+    let vals: [f64; 5] = [0.0; 5]
+    let rss: [u64; 1] = [0u64]
+    let ver_buf: [u8; 64] = [0u8; 64]
+    let vn = ShellNative.metrics(w.raw, mut vals, mut rss, mut ver_buf, 64i32)
+    let ver = if vn > 0i32 {
+        std.text.from_utf8_slice(ver_buf[0u64..vn.to_u64()]) ?? ""
+    } else { "" }
+    ShellMetrics {
+        window_ms: vals[0u64],
+        env_ms: vals[1u64],
+        controller_ms: vals[2u64],
+        nav_ms: vals[3u64],
+        dpi: vals[4u64],
+        rss_bytes: rss[0u64],
+        browser_version: ver,
+    }
+}
+
+pub fn ShellWindow.destroy(move w: ShellWindow) needs { ShellNative } {
+    let ShellWindow { raw } = w
+    ShellNative.destroy(raw)
+}
+
+pub fn ChildGateway.spawn(cmd_line: str) -> ChildGateway needs { ShellNative } fails { ShellError } {
+    let b = std.bytes.of_str(cmd_line)
+    if b.is_empty() {
+        fail ShellError.invalid("gateway 命令行不能为空")
+    }
+    let out_h: [u64; 1] = [0u64]
+    let pid = ShellNative.spawn_gateway(b.view_of(), b.len().to_i32(), mut out_h)
+    if pid <= 0i32 || out_h[0u64] == 0u64 {
+        fail ShellError.runtime("启动本地 Blood 网关子进程失败 (rc=${pid})")
+    }
+    ChildGateway { raw: out_h[0u64], pid: pid.to_u32() }
+}
+
+pub fn ChildGateway.stop(move g: ChildGateway) needs { ShellNative } {
+    let ChildGateway { raw, .. } = g
+    ShellNative.stop_gateway(raw)
+}

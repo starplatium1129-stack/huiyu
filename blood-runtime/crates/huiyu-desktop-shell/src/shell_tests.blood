@@ -1,0 +1,53 @@
+namespace huiyu_desktop_shell
+
+test "extract_origin and is_trusted_message_source block untrusted origins and allow exact loopback origin" {
+    assert extract_origin("http://127.0.0.1:18810/index.html?x=1") == "http://127.0.0.1:18810"
+    assert extract_origin("https://localhost:8443/gallery#top") == "https://localhost:8443"
+    assert extract_origin("file:///C:/evil.html") == ""
+
+    let trusted = "http://127.0.0.1:18810"
+    assert is_trusted_message_source("http://127.0.0.1:18810/index.html", trusted)
+    assert is_trusted_message_source("http://127.0.0.1:18810/prompt-builder", trusted)
+    assert !is_trusted_message_source("http://127.0.0.1:18811/index.html", trusted)
+    assert !is_trusted_message_source("https://evil.example/index.html", trusted)
+    assert !is_trusted_message_source("about:blank", trusted)
+}
+
+test "decode_inbound_message validates origin and decodes typed JSON IPC commands" {
+    let trusted = "http://127.0.0.1:18810"
+    let msg = decode_inbound_message(
+        "http://127.0.0.1:18810/index.html",
+        trusted,
+        "{\"id\":\"ipc_1\",\"cmd\":\"ping\",\"payload\":\"hello\"}",
+    )?
+    assert msg.id == "ipc_1" && msg.cmd == "ping" && msg.payload == "hello"
+
+    let blocked = try {
+        let _ = decode_inbound_message(
+            "https://evil.example/",
+            trusted,
+            "{\"id\":\"ipc_2\",\"cmd\":\"window.title\",\"title\":\"pwned\"}",
+        )?
+        false
+    } catch {
+        ShellError { code, .. } => code == "SHELL_INVALID"
+    }
+    assert blocked
+}
+
+test "ShellWindow.create fails cleanly when WebView2Loader.dll path does not exist" {
+    provide { ShellNative } {
+        let failed = try {
+            let w = ShellWindow.create(ShellConfig {
+                url: "http://127.0.0.1:18810/index.html",
+                loader_dll_path: "Z:\\nonexistent\\WebView2Loader.dll",
+                visible: false,
+            })?
+            ShellWindow.destroy(move w)
+            false
+        } catch {
+            ShellError { code, .. } => code == "SHELL_RUNTIME"
+        }
+        assert failed
+    }
+}

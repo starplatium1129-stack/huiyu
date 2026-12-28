@@ -1,0 +1,106 @@
+namespace huiyu_desktop_shell
+
+// Pure typed JSON IPC protocol & strict origin guard for the Blood WebView2 desktop shell.
+// Only trusted loopback origins (matching the configured local Blood gateway origin) are
+// permitted to invoke privileged desktop shell commands via `window.chrome.webview.postMessage`.
+
+@derive(Eq, Show)
+pub struct ShellError {
+    pub code: str
+    pub message: str
+}
+
+pub fn ShellError.invalid(msg: str) -> ShellError {
+    ShellError { code: "SHELL_INVALID", message: msg.clone() }
+}
+
+pub fn ShellError.runtime(msg: str) -> ShellError {
+    ShellError { code: "SHELL_RUNTIME", message: msg.clone() }
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ShellInboundMsg {
+    pub id: str = ""
+    pub cmd: str
+    pub title: str = ""
+    pub payload: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ShellOutboundMsg {
+    pub id: str
+    pub ok: bool
+    pub cmd: str
+    pub data: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SmokeProbePayload {
+    pub title: str = ""
+    pub app_mounted: bool = false
+    pub skeleton_gone: bool = false
+    pub app_html_len: u64 = 0u64
+    pub health_ok: bool = false
+    pub vram_gpu_name: str = ""
+    pub ort_ok: bool = false
+    pub ipc_pong_ok: bool = false
+    pub mount_ms: f64 = 0.0
+    pub error: str = ""
+}
+
+/// Extracts `scheme://host[:port]` origin from an HTTP/HTTPS URL.
+pub fn extract_origin(url: str) -> str {
+    let scheme_end: u64 = if url.starts_with("http://") {
+        7u64
+    } else if url.starts_with("https://") {
+        8u64
+    } else {
+        return ""
+    }
+    let bs = std.bytes.of_str(url)
+    let end = bs.len()
+    for i in scheme_end..bs.len() {
+        let b = bs[i]
+        if b == '/' || b == '?' || b == '#' {
+            end = i
+            break
+        }
+    }
+    url[0u64..end].clone()
+}
+
+/// Verifies that a WebView2 `WebMessageReceived` source URL strictly matches the trusted origin.
+pub fn is_trusted_message_source(source_url: str, trusted_origin: str) -> bool {
+    if trusted_origin.is_empty() { return false }
+    let src_origin = extract_origin(source_url)
+    !src_origin.is_empty() && src_origin == trusted_origin
+}
+
+/// Builds the document-creation bootstrap JS injected into WebView2 before Vue 3 loads.
+pub fn build_shell_init_script(trusted_origin: str) -> str {
+    "(() => { if (window.top !== window) return; if (location.origin !== '${trusted_origin}') return; const pending = new Map(); let seq = 1; if (window.chrome && window.chrome.webview) { window.chrome.webview.addEventListener('message', (ev) => { const msg = ev.data; if (!msg || !msg.id) return; const entry = pending.get(msg.id); if (entry) { pending.delete(msg.id); entry(msg); } }); } Object.defineProperty(window, '__HUIYU_BLOOD_SHELL__', { value: Object.freeze({ version: '0.1.0', engine: 'blood-win32-webview2', origin: '${trusted_origin}', invoke(cmd, extra) { return new Promise((resolve) => { const id = 'ipc_' + (seq++); pending.set(id, resolve); window.chrome.webview.postMessage(Object.assign({ id, cmd }, extra || {})); }); }, send(cmd, extra) { window.chrome.webview.postMessage(Object.assign({ id: '', cmd }, extra || {})); } }) }); })();"
+}
+
+/// Builds the automated smoke-test JS executed after `NavigationCompleted`:
+/// 1) Waits for Vue 3 `#app` mount (replacing `[data-boot-skeleton]`),
+/// 2) Calls live Blood HTTP endpoints (`/health`, `/api/control/vram-scheduler`, `/api/ort/status`),
+/// 3) Performs a bidirectional `postMessage` <-> `PostWebMessageAsJson` `ping` round-trip with Blood,
+/// 4) Sends structured `smoke.report` back to Blood.
+pub fn build_smoke_probe_script() -> str {
+    "(() => { const t0 = performance.now(); const run = async () => { const report = { title: document.title || '', appMounted: false, skeletonGone: false, appHtmlLen: 0, healthOk: false, vramGpuName: '', ortOk: false, ipcPongOk: false, mountMs: 0, error: '' }; try { for (let i = 0; i < 120; i++) { const app = document.getElementById('app'); const sk = app ? app.querySelector('[data-boot-skeleton]') : null; if (app && !sk && app.innerHTML.length > 200) { report.appMounted = true; report.skeletonGone = true; report.appHtmlLen = app.innerHTML.length; report.mountMs = Number((performance.now() - t0).toFixed(2)); break; } await new Promise((r) => setTimeout(r, 50)); } report.title = document.title || ''; const h = await fetch('/health'); report.healthOk = h.ok; const v = await (await fetch('/api/control/vram-scheduler')).json(); if (v && v.ok && v.deviceName) report.vramGpuName = v.deviceName; const o = await (await fetch('/api/ort/status')).json(); report.ortOk = !!(o && o.ok); if (window.__HUIYU_BLOOD_SHELL__) { const pong = await window.__HUIYU_BLOOD_SHELL__.invoke('ping', { payload: 'vue3-live' }); report.ipcPongOk = !!(pong && pong.ok && pong.data === 'pong:vue3-live'); } } catch (e) { report.error = String(e); } window.chrome.webview.postMessage({ id: 'smoke', cmd: 'smoke.report', payload: JSON.stringify(report) }); }; run(); })();"
+}
+
+/// Parses an inbound WebView2 JSON message (enforcing origin allowlist).
+pub fn decode_inbound_message(source_url: str, trusted_origin: str, raw_json: str) -> ShellInboundMsg fails { ShellError } {
+    if !is_trusted_message_source(source_url, trusted_origin) {
+        fail ShellError.invalid("拒绝来自未授权来源的 WebView2 消息：${source_url}")
+    }
+    try {
+        std.json.decode<ShellInboundMsg>(raw_json)?
+    } catch {
+        std.json.Bad { .. } => fail ShellError.invalid("WebView2 IPC JSON 解析失败")
+    }
+}

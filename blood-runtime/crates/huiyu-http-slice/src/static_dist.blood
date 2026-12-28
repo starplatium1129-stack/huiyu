@@ -1,0 +1,129 @@
+namespace huiyu_http_slice
+
+// Safe static frontend asset server (`--dist <dir>`) for serving the built Vue 3 `dist/`
+// directly from the Blood HTTP gateway alongside live `/api/*` endpoints.
+// Enforces strict path traversal rejection (`..`, `\`, NUL) and accurate MIME headers.
+
+priv fn is_safe_asset_rel_path(rel: str) -> bool {
+    if rel.is_empty() || rel.len() > 260u64 { return false }
+    if rel.contains("..") || rel.contains("\\") || rel.contains(":") { return false }
+    let bs = std.bytes.of_str(rel)
+    for i in 0u64..bs.len() {
+        let b = bs[i]
+        if b == 0u8 || b < 32u8 { return false }
+    }
+    true
+}
+
+priv fn mime_for_path(path: str) -> str {
+    if path.ends_with(".html") { "text/html; charset=utf-8" }
+    else if path.ends_with(".js") || path.ends_with(".mjs") { "application/javascript; charset=utf-8" }
+    else if path.ends_with(".css") { "text/css; charset=utf-8" }
+    else if path.ends_with(".json") { "application/json; charset=utf-8" }
+    else if path.ends_with(".svg") { "image/svg+xml" }
+    else if path.ends_with(".png") { "image/png" }
+    else if path.ends_with(".jpg") || path.ends_with(".jpeg") { "image/jpeg" }
+    else if path.ends_with(".webp") { "image/webp" }
+    else if path.ends_with(".ico") { "image/x-icon" }
+    else if path.ends_with(".woff2") { "font/woff2" }
+    else if path.ends_with(".woff") { "font/woff" }
+    else if path.ends_with(".wasm") { "application/wasm" }
+    else if path.ends_with(".txt") { "text/plain; charset=utf-8" }
+    else { "application/octet-stream" }
+}
+
+const ROUTE_STATIC_ROOT: u32 = 10501u32
+const ROUTE_STATIC_CATCHALL: u32 = 10502u32
+
+pub service StaticDist {
+    fn try_serve(req_path: str) -> Option<http.Response>
+}
+
+pub layer StaticDist.None: StaticDist {
+    fn try_serve(_req_path: str) -> Option<http.Response> {
+        .None
+    }
+}
+
+pub layer StaticDist.Dir(dist_root: str): StaticDist needs { std.sys.Fs } {
+    fn try_serve(req_path: str) -> Option<http.Response> {
+        if req_path.starts_with("/api/") {
+            return .None
+        }
+        let clean = if req_path == "/" || req_path.is_empty() {
+            "index.html"
+        } else if req_path.starts_with("/") {
+            req_path[1u64..req_path.len()].clone()
+        } else {
+            req_path.clone()
+        }
+        if !is_safe_asset_rel_path(clean) {
+            return .Some(http.Response.error_json(400u16, "BAD_ASSET_PATH", "invalid asset path"))
+        }
+        let full_path = std.path.join(dist_root, clean)
+        let data_opt: Option<Vec<u8>> = try {
+            .Some(std.sys.Fs.read(full_path)?)
+        } catch {
+            std.sys.IoError { .. } => .None
+        }
+        match data_opt {
+            .Some(bytes) => {
+                let hdrs = if clean.starts_with("_app/") {
+                    "Cache-Control: public, max-age=31536000, immutable\r\n"
+                } else {
+                    "Cache-Control: no-cache\r\n"
+                }
+                .Some(http.Response {
+                    status: 200u16,
+                    content_type: mime_for_path(clean),
+                    headers: hdrs,
+                    body: http.Body.Bytes(move bytes),
+                })
+            }
+            .None => {
+                if !clean.contains(".") {
+                    let index_path = std.path.join(dist_root, "index.html")
+                    let idx_opt: Option<Vec<u8>> = try {
+                        .Some(std.sys.Fs.read(index_path)?)
+                    } catch {
+                        std.sys.IoError { .. } => .None
+                    }
+                    if idx_opt is .Some(idx_bytes) {
+                        return .Some(http.Response {
+                            status: 200u16,
+                            content_type: "text/html; charset=utf-8",
+                            headers: "Cache-Control: no-cache\r\n",
+                            body: http.Body.Bytes(move idx_bytes),
+                        })
+                    }
+                }
+                .None
+            }
+        }
+    }
+}
+
+pub fn register_static_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Get, "/", ROUTE_STATIC_ROOT)?
+    b.add(.Get, "/*path", ROUTE_STATIC_CATCHALL)?
+}
+
+pub fn handle_static_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { StaticDist } {
+    if meta.route_id == ROUTE_STATIC_ROOT {
+        return match StaticDist.try_serve("/") {
+            .Some(resp) => .Some(.Reply(resp))
+            .None => .Some(.Reply(http.Response.error_json(404u16, "DIST_NOT_ENABLED", "static dist not configured")))
+        }
+    }
+    if meta.route_id == ROUTE_STATIC_CATCHALL {
+        let rel = req.param(0u64) ?? ""
+        return match StaticDist.try_serve(rel) {
+            .Some(resp) => .Some(.Reply(resp))
+            .None => .Some(.Reply(http.Response.error_json(404u16, "NOT_FOUND", "resource not found")))
+        }
+    }
+    .None
+}
