@@ -17,6 +17,11 @@ export function applyUiLocale(value: unknown): void {
     const tauri = (window as { __TAURI__?: { core?: { invoke?: (cmd: string, args?: Record<string, unknown>) => Promise<unknown> } } }).__TAURI__
     if (tauri?.core?.invoke) {
       void tauri.core.invoke('set_ui_locale', { locale }).catch(() => {})
+    } else {
+      const blood = (window as { __HUIYU_BLOOD_SHELL__?: { invoke?: (cmd: string, extra?: Record<string, unknown>) => Promise<unknown> } }).__HUIYU_BLOOD_SHELL__
+      if (blood?.invoke) {
+        void blood.invoke('set_ui_locale', { locale }).catch(() => {})
+      }
     }
   }
 }

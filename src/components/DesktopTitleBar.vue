@@ -9,8 +9,8 @@
       </StudioTooltip>
     </div>
     <div class="titlebar-drag" data-tauri-drag-region>
-      <img src="../../desktop-tauri/src-tauri/icons/icon-32.png?no-inline"
-        srcset="../../desktop-tauri/src-tauri/icons/icon-32.png?no-inline 32w, ../../desktop-tauri/src-tauri/icons/icon-64.png?no-inline 64w"
+      <img src="../../assets/icons/icon-32.png?no-inline"
+        srcset="../../assets/icons/icon-32.png?no-inline 32w, ../../assets/icons/icon-64.png?no-inline 64w"
         sizes="22px" width="22" height="22" alt="" draggable="false" />
       <strong>{{ t('brand') }}</strong>
       <span v-if="pageTitle" class="titlebar-page">{{ pageTitle }}</span>

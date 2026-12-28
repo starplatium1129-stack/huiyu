@@ -100,7 +100,8 @@ skills-lock.json
 # 临时 UI 截图（Gemini 视觉复核用，不入库）
 scripts/maintenance/ui-shots/
 
-# Tauri generated artifacts
+# Tauri & legacy Rust generated artifacts
+runtime-rs/target/
 desktop-tauri/src-tauri/target/
 desktop-tauri/src-tauri/resources/
 desktop-tauri/src-tauri/resources.tmp-*/

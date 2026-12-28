@@ -16,7 +16,7 @@ import './assets/css/interaction-motion.css'
 // Bundled/isolated WebViews cannot assume that localStorage belongs to the main
 // window. The host supplies only an allow-listed presentation hint. A plain
 // browser preview can read and observe its own origin's existing setting.
-const nativeWindow = '__TAURI__' in window || '__TAURI_INTERNALS__' in window
+const nativeWindow = '__TAURI__' in window || '__TAURI_INTERNALS__' in window || '__HUIYU_BLOOD_SHELL__' in window
 const key = 'atelier-desktop-appearance-v1'
 function syncLocale() {
   if (nativeWindow) {

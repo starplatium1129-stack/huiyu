@@ -266,50 +266,34 @@ test('desktop direct-install accepts unified runner manifests and rolls back on 
   }
 })
 
-test('Tauri bundle stays zero-externalBin and vendored NSIS template matches @tauri-apps/cli version', () => {
+test('Blood Endgame A desktop packaging stays zero-Tauri/zero-Rust with strict capability boundaries', () => {
   const repoRoot = path.resolve(import.meta.dirname, '../..')
-  const tauriConf = JSON.parse(fs.readFileSync(path.join(repoRoot, 'desktop-tauri/src-tauri/tauri.conf.json'), 'utf8')) as {
-    bundle?: { externalBin?: unknown[] }
-  }
-  assert.deepEqual(tauriConf.bundle?.externalBin ?? [], [], 'tauri.conf.json bundle.externalBin must stay empty')
   const pkg = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')) as {
+    scripts?: Record<string, string>
     devDependencies?: Record<string, string>
   }
-  const tauriVersion = (pkg.devDependencies?.['@tauri-apps/cli'] ?? '').replace(/^[~^]/, '')
-  assert.ok(tauriVersion, '@tauri-apps/cli version must be declared in package.json')
-  const expectedTemplate = path.join(repoRoot, `desktop-tauri/src-tauri/installer/vendor/tauri-${tauriVersion}.nsi`)
-  assert.ok(fs.existsSync(expectedTemplate), `Missing vendored NSIS template matching @tauri-apps/cli@${tauriVersion}: ${expectedTemplate}`)
-})
+  assert.equal(pkg.devDependencies?.['@tauri-apps/cli'], undefined, 'Endgame A removes @tauri-apps/cli')
+  assert.ok(pkg.scripts?.['build:blood'] && pkg.scripts?.['package:blood'], 'Blood packaging scripts must be declared')
 
-test('runtime-rs workspace crates preserve domain dependency boundaries', () => {
-  const repoRoot = path.resolve(import.meta.dirname, '../..')
-  const cratesDir = path.join(repoRoot, 'runtime-rs/crates')
-  const allowedInternalDeps: Record<string, readonly string[]> = {
-    'huiyu-desktop-protocol': [],
-    'huiyu-contracts': [],
-    'huiyu-core': ['huiyu-desktop-protocol'],
-    'huiyu-runtime-distribution': ['huiyu-core', 'huiyu-desktop-protocol'],
-    'huiyu-sd-cpp': ['huiyu-core', 'huiyu-runtime-distribution'],
-    'huiyu-storage': ['huiyu-core', 'huiyu-desktop-protocol'],
-    'huiyu-catalog': ['huiyu-core', 'huiyu-desktop-protocol'],
-    'huiyu-channels': ['huiyu-core', 'huiyu-storage'],
-    'huiyu-chat': ['huiyu-core', 'huiyu-storage', 'huiyu-catalog'],
-    'huiyu-media': ['huiyu-core', 'huiyu-catalog'],
-    'huiyu-control': ['huiyu-core', 'huiyu-catalog', 'huiyu-contracts'],
-    'huiyu-resources': ['huiyu-core', 'huiyu-storage', 'huiyu-catalog'],
-    'huiyu-cli': ['huiyu-core'],
-    'huiyu-inference': ['huiyu-core', 'huiyu-storage', 'huiyu-catalog', 'huiyu-resources', 'huiyu-media', 'huiyu-sd-cpp', 'huiyu-runtime-distribution'],
-    'huiyu-images': ['huiyu-core', 'huiyu-catalog', 'huiyu-inference', 'huiyu-media', 'huiyu-storage'],
-    'huiyu-voice': ['huiyu-core', 'huiyu-inference'],
+  const pureBloodCrates = [
+    'huiyu-contracts',
+    'huiyu-control',
+    'huiyu-media-core',
+    'huiyu-chat',
+    'huiyu-cli',
+    'huiyu-desktop-protocol',
+    'huiyu-resources-core',
+    'huiyu-workspace-core',
+  ]
+  for (const crate of pureBloodCrates) {
+    const manifest = path.join(repoRoot, 'blood-runtime/crates', crate, 'package.blood')
+    assert.ok(fs.existsSync(manifest), `Missing Blood crate manifest: ${manifest}`)
+    const text = fs.readFileSync(manifest, 'utf8')
+    assert.match(text, /caps:\s*\[\s*\]/, `${crate} must remain pure logic with caps: []`)
+    assert.ok(!/^\s*ffi\s*:/m.test(text), `${crate} must never declare ffi`)
   }
-  for (const [crate, allowed] of Object.entries(allowedInternalDeps)) {
-    const manifest = path.join(cratesDir, crate, 'Cargo.toml')
-    assert.ok(fs.existsSync(manifest), `Missing crate manifest: ${manifest}`)
-    const normalSection = fs.readFileSync(manifest, 'utf8').split(/^\[dev-dependencies\]/m)[0] ?? ''
-    const actual = [...normalSection.matchAll(/^(huiyu-[a-z0-9-]+)(?:\.workspace)?\s*=/gm)].map(m => m[1])
-    const forbidden = actual.filter(dep => !allowed.includes(dep))
-    assert.deepEqual(forbidden, [], `${crate} has disallowed internal crate dependency: ${forbidden.join(', ')}`)
-  }
+  const httpManifest = fs.readFileSync(path.join(repoRoot, 'blood-runtime/crates/huiyu-http-slice/package.blood'), 'utf8')
+  assert.ok(!/^\s*ffi\s*:/m.test(httpManifest), 'huiyu-http-slice must never declare ffi directly')
 })
 
 test('sd-cpp distribution packs companion CUDA extension and DirectStorage DLLs and rejects tampering', () => {

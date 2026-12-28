@@ -113,7 +113,7 @@ D:\HuiyuAI\
 | **第三方** | **诀 / 李织烟** (`L_ARCANE_ANIMA_V2`) | `arcane_anima_v2.safetensors` | ~44 MB | [Civitai #2696000](https://civitai.com/models/2696000?modelVersionId=3201375) | 第三方角色 LoRA v2，建议强度 `0.95`；**若直链受限请登录 Civitai 在模型页手动下载** |
 
 > [!TIP]
-> - 完整 SHA-256 校验值与下载接口见 [setup-models.json](../../runtime-rs/src/control/setup-models.json)；Krea 2 风格 LoRA 清单与 HuggingFace 下载源见 [managed-image-resources.json](../../tools/inference/managed-image-resources.json)。
+> - 完整 SHA-256 校验值与下载接口见 [setup-models.json](../../contracts/setup-models.json)；Krea 2 风格 LoRA 清单与 HuggingFace 下载源见 [managed-image-resources.json](../../tools/inference/managed-image-resources.json)。
 > - 第三方 Civitai LoRA 需手动放入上述 `loras\` 目录（保持文件名不变）后重启检测，或在控制室「推理配置 → 资源准备」里核对来源并完成校验。
 > - 其余未单独列出的角色无需角色 LoRA，直接使用 Anima 底模原生生成即可；如有自备 LoRA，也可通过专业模式的自定义 LoRA 登记功能导入。
 
@@ -203,7 +203,7 @@ python -I -B tools/inference/studio_export_assets.py --models-root "D:\HuiyuAI\i
 - **M2M100 418M 翻译模型**：CPU 推理，约 1.94 GB。放置于 `Voice/models/translation/m2m100_418m`。
 - **角色配音**：支持 **VoxCPM2**（基座 + 角色 LoRA，推荐主力）与 **GPT-SoVITS**（角色双权重 `.ckpt` / `.pth` + 参考音频）。
 - **日语直配**时，AI 先给日语台词，再给中文显示文本。等待回复时会在资源允许的情况下提前加载声线，直接用日语合成。只在需要把中文转成日语时加载翻译模型。
-- **播放方式**。VoxCPM2 和本机 GPT-SoVITS 支持 PCM 分片播放。若本机 GPT-SoVITS 版本不兼容，可在启动前设置 `AICS_GPT_SOVITS_STREAMING=0`，使用整句播放。HTTP 配音和工作室导出保留完整音频。
+- **播放方式**。VoxCPM2、Irodori-TTS 和本机 GPT-SoVITS 支持流式分片播放，兼容异常时自动回退整句播放。HTTP 配音和工作室导出保留完整音频。
 - **连接中断处理**：网络短暂超时时，正在朗读的一轮保持当前播放，待状态恢复后再开始下一轮；引擎离线或切换服务后自动停止后续朗读。
 - **朗读内容**：流式回复先剥离代码块和隐藏状态，再分段送入翻译和合成；代码块之后的正常对白仍会朗读。
 - **宁宁 & 夏目官方自训语音包**（固定托管于 [huiyu-assets](https://github.com/starplatium1129-stack/huiyu/releases/tag/huiyu-assets)，内置相对路径 `profiles.json` 与 6 情绪参考音频）：

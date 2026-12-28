@@ -28,4 +28,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/voxcpm-native/build.ps
 
 ## 语音调度器接入与回退
 
-`runtime-rs/crates/huiyu-voice/src/voxcpm_native.rs` 会自动发现原生可执行文件与可校验的 `audiovae.safetensors`。原生就绪时优先使用常驻原生管道；旧 Python `voxcpm-server.py` 回退已退役，设置 `AICS_VOXCPM_NATIVE=0` 会显式禁用该原生引擎并提示未就绪。
+`blood-runtime/crates/huiyu-http-slice/src/voice_routes.blood` 会自动发现原生可执行文件与可校验的 `audiovae.safetensors`。原生就绪时优先使用常驻原生管道；旧 Python `voxcpm-server.py` 回退已退役。

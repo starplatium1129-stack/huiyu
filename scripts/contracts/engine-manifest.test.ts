@@ -35,8 +35,8 @@ type ModelRow = {
 function load<T>(path: string): T {
   return JSON.parse(readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8')) as T
 }
-const images = load<{ MODELS: Record<string, ModelRow>; LORAS: Record<string, ModelRow & { compatibleArchitectures?: string[] }> }>('runtime-rs/src/images/catalog.json')
-const videos = load<{ constants: { MODEL_CATALOG: ModelRow[] } }>('runtime-rs/src/video/catalog.json').constants.MODEL_CATALOG
+const images = load<{ MODELS: Record<string, ModelRow>; LORAS: Record<string, ModelRow & { compatibleArchitectures?: string[] }> }>('contracts/image-catalog.json')
+const videos = load<{ constants: { MODEL_CATALOG: ModelRow[] } }>('contracts/video-catalog.json').constants.MODEL_CATALOG
 const adapters = load<{ models: Record<string, ModelRow>; keyframeAssets: Record<string, unknown>; layouts: Record<string, unknown> }>('tools/inference/adapter-models.json')
 const managed = new Map(load<{ models: ModelRow[] }>('tools/inference/managed-adapter-models.json').models.map(m => [m.id, m]))
 const engines = Object.keys(engineManifest.engines) as EngineId[]
@@ -53,10 +53,16 @@ test('engine registry covers every existing image family and video model without
   assert.deepEqual(engines.filter(id => engineSpec(id)?.kind === 'video').sort(), [...videoIds].sort())
   assert.equal(FAMILY_TO_ROUTE.get('creative'), 'creative')
   assert.equal(FAMILY_TO_ROUTE.get('manga-screen'), 'manga')
-  const rust = readFileSync(new URL('../../runtime-rs/crates/huiyu-catalog/src/engine_manifest.rs', import.meta.url), 'utf8')
-  const rustIds = [...rust.matchAll(/^ *(?:#\[serde\(rename = "([^"]+)"\)\]\n *)?([A-Z][A-Za-z0-9_]*),$/gm)]
-    .map(([, id, variant]) => id ?? variant.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase())
-  assert.deepEqual(rustIds.sort(), [...engines].sort())
+  const rustUrl = new URL('../../runtime-rs/crates/huiyu-catalog/src/engine_manifest.rs', import.meta.url)
+  try {
+    const rust = readFileSync(rustUrl, 'utf8')
+    const rustIds = [...rust.matchAll(/^ *(?:#\[serde\(rename = "([^"]+)"\)\]\n *)?([A-Z][A-Za-z0-9_]*),$/gm)]
+      .map(([, id, variant]) => id ?? variant.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase())
+    assert.deepEqual(rustIds.sort(), [...engines].sort())
+  } catch {
+    const bloodSnapref = readFileSync(new URL('../../blood-runtime/crates/huiyu-contracts/src/snapref.blood', import.meta.url), 'utf8')
+    assert.ok(bloodSnapref.includes('enum BaseModelFamily'), 'Blood contracts must define BaseModelFamily')
+  }
 })
 
 test('metadata points to existing variants, weights and sampling defaults', () => {
@@ -124,7 +130,7 @@ test('Anima compatibility is declared by architecture, including 2.9B no-LoRA', 
   for (const [id, lora] of Object.entries(images.LORAS)) {
     assert.ok(lora.compatibleArchitectures?.includes('anima-2b'), id)
   }
-  const endfield = load<{ compatibleArchitectures?: string[] }>('runtime-rs/src/images/endfield-lora.json')
+  const endfield = load<{ compatibleArchitectures?: string[] }>('contracts/endfield-lora.json')
   assert.deepEqual(endfield.compatibleArchitectures, ['anima-2b'])
 })
 

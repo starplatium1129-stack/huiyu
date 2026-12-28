@@ -1,6 +1,6 @@
 # 绘遇 · AI-CG-Studio Blood 渐进迁移路线图
 
-> **制定与更新依据**：基于分支 `exp/blood-migration` 在 Windows 11（i5-12600KF / 32 GB RAM / RTX 4070 Ti SUPER 16 GB）上对 `blood 0.0.25` 完成的 **Phase 0 → Phase 4-3 + v0.1 核心体验版** 真刀真枪实测（17 个 Blood crate、55/55 单测、0 lint findings，已可通过 [launch-blood-v01.ps1](../scripts/launch-blood-v01.ps1) 一键拉起零 Rust / 零 Tauri 的 **466 KiB Blood + Win32/WebView2 桌面端 + 真实 147k LOC Vue 3 主页 + 隔离工作区/画廊持久化 + 195 MiB 活库 + CUDA `sd.cpp`/MoSR 放大 + DirectML/WebGPU ORT + Windows DPAPI 凭据加密**），全部结论均有同机 1:1 实测数据支撑（详见 [benchmarks.md](benchmarks.md) 第 8 节）。
+> **制定与更新依据**：基于分支 `exp/blood-migration` 在 Windows 11（i5-12600KF / 32 GB RAM / RTX 4070 Ti SUPER 16 GB）上对 `blood 0.0.25` 完成的 **Phase 0 → Phase 4（终局 A 100% 彻底零 Rust / 零 Tauri 达成）** 实测（**19 个 Blood crate、74/74 单测、0 lint findings**，已移除本分支 `desktop-tauri/`、`runtime-rs/` 与 `@tauri-apps/cli`，可独立构建零 Rust 桌面壳 `Huiyu.exe` 850.5 KiB + 网关 `huiyu-runtime.exe` 11.0 MiB 与 **121.34 MB** NSIS 安装包，并通过 [switch-to-blood-main.ps1](../scripts/switch-to-blood-main.ps1) 原地切换主力端，全部结论均有同机 1:1 实测数据支撑，详见 [benchmarks.md](benchmarks.md) 第 8 节）。
 
 ---
 
@@ -51,7 +51,7 @@ flowchart LR
 5. `1ae681936` `huiyu-catalog` + `catalog/http.rs` 零 DOM `RawValue` + `PageRowData` + `prepare_cached` + `sqlite_stat1` 防毒化护栏（**1.23×–2.24×**，根治 61×–186× 规划器退化）
 6. `2f8d3eca0` `character_bundle_raw` + `archive` 零解析快路径（`bundle_nene` 345.7 → **204.8 µs**，`bundle_hina` 1,035 → **460.7 µs**、P95 12.5 → **0.58 ms**）
 
-### 当前 `exp/blood-migration` 工作区（17 crates / 51/51 tests）
+### 当前 `exp/blood-migration` 工作区（19 crates / 74/74 tests / 0 lint / 零 Rust）
 - **Phase 0 ✅**：钉死 `blood 0.0.25`，打通 `huiyu-manga-screen`（含 Windows `cdylib`）、`huiyu-http-slice`、`huiyu-catalog-sqlite` 三支柱摸底。
 - **Phase 1 ✅（P1-1 ~ P1-4）**：完成 `huiyu-contracts`、`huiyu-desktop-protocol`、`huiyu-media-core`、`huiyu-catalog-sqlite` 种子层、`huiyu-doc-check`（93.3 ms vs Node 201.9 ms）。
 - **Phase 2-A & 2-B ✅**：完成 `huiyu-sqlite-ffi` 安全 C shim + `linear struct` 15+ 槽常驻只读连接池 + `huiyu-http-slice` 双引擎生产路由 + 32 项对抗 fuzz 零 trap + 16 并发 16,000 次活库稳态压测。
@@ -64,7 +64,7 @@ flowchart LR
 - **Phase 3-6 ✅**：完成 [huiyu-ort-ffi](../blood-runtime/crates/huiyu-ort-ffi/package.blood) + [ort_routes.blood](../blood-runtime/crates/huiyu-http-slice/src/ort_routes.blood) **Windows 动态 ONNX Runtime（DirectML / WebGPU D3D12 / CPU）视觉推理边界**——零静态 `.lib`、零 `ort-sys`，以冻结的 ORT C API v17 精确槽位表安全预加载 `DirectML.dll` + `dxcompiler.dll` + `onnxruntime.dll`，`linear struct LeasedOrtSession` 强绑定 `huiyu-gpu-ffi` `VramLease` 与 `RunOptionsSetTerminate` 原子取消；真机 RTX 4070 Ti SUPER（1024×1536 高清真图）1:1 实测：172.5 MB MangaLine（DirectML）冷载 **555.4 vs 1,013.5 ms（1.82×）**、热推理 **157.8 vs 158.0 ms**（vs CPU 6,499 ms，**41.2×**），157 万像素与 Rust 生产 `max_diff = 1`；980 MB PixAI Tagger v1.0（WebGPU D3D12，30,877 类）冷载 **1,347–1,698 ms**、热推理 **437.0 ms**、纯 Blood 30,877 类排榜 **0.97 ms**、Top-8 标签 **8/8 完全一致**（`rating:g 0.8115` vs `0.8118`）；HTTP 常驻热命中 `loadMs = 0` 且 `/api/ort/unload` 释放后租约精确归 0。
 - **Phase 4-1 ~ 4-3 ✅（终局 A 零 Rust 桌面壳与现役 Vue 3 前端双轨直连达成）**：完成 [huiyu-desktop-shell](../blood-runtime/crates/huiyu-desktop-shell/package.blood)（零 Rust/Tauri/ATL/静态 `.lib`，产物 **456.5 KiB**）+ [static_dist.blood](../blood-runtime/crates/huiyu-http-slice/src/static_dist.blood) + [bloodShellAdapter.ts](../src/platform/desktop/bloodShellAdapter.ts)（在 [hostApi.ts](../src/platform/desktop/hostApi.ts) 与 [documentPolicy.ts](../src/router/documentPolicy.ts) 实现零侵入双轨回退：有 Tauri 走 Tauri、无 Tauri 且有 Blood Shell 走 Blood Shell，零改动任何 `.vue` 组件、入口包体仅 +1.5 KiB）；Windows 11 真机双窗 E2E 全绿（**win 2.2 ms → nav 228 ms，双窗 RSS 20.25 MiB**，现役 Vue 3 自动完成 `desktop_bootstrap` 握手并挂载真实 `.window-controls` 桌面标题栏，托盘/气泡/几何持久化/透明防截屏伴侣窗/`IFileOpenDialog`/自托管 0 孤儿全过）。
 - **v0.1 核心体验版 ✅（已可直接上手运行）**：交付一键启动器 [launch-blood-v01.ps1](../scripts/launch-blood-v01.ps1)（默认隔离工作区 `runtime/blood-v01-workspace`，默认 `--live` 只读保护 195 MiB 活库，Win32 Kill-On-Close Job 0 孤儿）、完整工作区/画廊/设置/草稿/分块保存与缩略图路由（[workspace_routes.blood](../blood-runtime/crates/huiyu-http-slice/src/workspace_routes.blood)，含 43 字符 `x-aics-workspace-session` 401 鉴权）、现役生图/线稿/反推与 `/api/tasks/v1` 任务路由（[compat_image_routes.blood](../blood-runtime/crates/huiyu-http-slice/src/compat_image_routes.blood)）、**`sd_upscaler_create` 真机 CUDA 2×/4× 放大（原生支持 `2x-AnimeSharpV2_MoSR_Sharp` / `4xNomos2_hq_mosr` 及旧 `4x-UltraSharp` / `Remacri`）**，以及 Windows DPAPI（`CryptProtectData`/`CryptUnprotectData`）零明文密钥对话代理（[compat_chat_routes.blood](../blood-runtime/crates/huiyu-http-slice/src/compat_chat_routes.blood)）；8 阶段真机 RTX 4070 Ti SUPER 全链路 E2E 全绿（真实首页 `绘遇 · HUIYU` 221 ms 挂载、双窗 RSS 20.2 MiB、8 本地 `sdcpp` 模型自动发现、CUDA 放大 96 ms、WebGPU PixAI 反推 41 标签、DirectML 线稿 609 KiB PNG、DPAPI 零明文落盘）。
-- **Phase 3-B / Phase 4 后续项 🟡**：升级新版 `sd.cpp`（接入 **SeedVR2 7B INT8** 图/视频精修 + 移植 `sepiablue-ai/stable-diffusion.cpp` 的 **Anima SnapRef v3** 并双测 Windows CUDA/Vulkan）、补齐目录级联维护与备份导入导出、语音/视频（VoxCPM2/Irodori/H3）、Live2D 桥接及 `minisign`/7z 制品解包验签。
+- **终局 A 收官 ✅（零 Rust / 零 Tauri 彻底达成）**：完成原生 Tauri v9 `huiyu.sqlite3` 兼容读写、163 卡 `chat-cards.sqlite`、`media-packs/portraits` 与 `SceneShowcase` 静态回退、全量模型/LoRA/状态扫描、真实 `huiyu-h3.exe`（SM89）+ FFmpeg NVENC/无损拼接视频闭环、Irodori/VoxCPM2 语音常驻与 CRUD 回写、Live2D 渲染桥 + Win32 GDI 截屏、新版 `sd.cpp`（SM89 `ggml-cuda.dll` 58.6 MB + SeedVR2 7B DGL + Anima SnapRef v3 硬门禁）、共享契约抽离至 `contracts/`、`HUIYU-Setup-Blood.exe`（121.34 MB）完整安装包，并正式在本分支移除 `desktop-tauri/`、`runtime-rs/` 与 `@tauri-apps/cli`。仅剩 Vulkan SDK 装机后的 SnapRef 双后端复测与大权重下载实跑（代码与 DGL/ABI 门禁均已就绪）。
 
 ---
 
@@ -101,8 +101,8 @@ flowchart LR
 ### Phase 4（终局 A）：超薄 Blood 桌面壳替换 Tauri 2，实现全仓零 Rust
 - **交付物**：
   - ✅ **Phase 4-1 ~ 4-3 生产桌面壳 + 前端双轨直连已全通**：[huiyu-desktop-shell](../blood-runtime/crates/huiyu-desktop-shell/package.blood)（456.5 KiB）与 [bloodShellAdapter.ts](../src/platform/desktop/bloodShellAdapter.ts) 已实现与现役 Vue 3 `DesktopTitleBar`/`DesktopWindowControls`/`desktopShell` 零侵入无缝对接，完成 `desktop_bootstrap` 握手、系统托盘/气泡、窗口几何持久化、透明防截屏伴侣副窗、`IFileOpenDialog` 与 Kill-On-Close 子网关自托管（双窗就绪 ~228 ms / RSS 20.25 MiB）。
-  - 🟡 待补 Windows 凭据存储（DPAPI/CredWrite）、安装升级与 Live2D 渲染桥，即可完整替换 `desktop-tauri/src-tauri`（15.7k LOC Rust）。
-  - **保留 `src/` 147.2k LOC Vue 3 前端不动**，至此全项目彻底告别 Rust/Cargo 与 55 GB 构建缓存，实现 `Vue 3（前端）+ Blood + C++ + CUDA（桌面壳与后端）`。
+  - ✅ **终局 A 已 100% 达成**：已完成 Windows DPAPI 凭据、Live2D 渲染桥、Win32 GDI 截屏、完整 NSIS 安装包（`121.34 MB`）、`contracts/` 与 `assets/icons/` 独立解耦，并在 `exp/blood-migration` 彻底移除 `desktop-tauri/`、`runtime-rs/` 与 `@tauri-apps/cli`；全量契约测试（35/35）、`blood check/lint/test`（74/74）、`npm run build`、`docs:check` 与安装包构建在零 Rust 环境下全绿通过。
+  - **保留 `src/` 147.2k LOC Vue 3 前端不动**，至此全项目彻底告别 Rust/Cargo 与 55 GB 构建缓存，实现 `Vue 3（前端）+ Blood + C++ + CUDA（桌面壳与后端）`。下一阶段正式进入 **Phase 5（终局 B · `pkg/ui` 原生 UI 渐进替代 Vue 3）**。
 - **进入硬门槛**：Phase 3 后端在真实日常创作中稳定运行；Blood 工具链版本与升级路径（`blood rewrite`）可控。
 
 ### Phase 5（终局 B · 远期可选）：`pkg/ui` 原生 UI 渐进试点与评估
@@ -121,9 +121,9 @@ flowchart LR
 | --- | --- | ---: | ---: | --- |
 | **Phase 2 全量 + Phase 3 核心 + Phase 4-1~4-3** | ✅ **已完成**：17 crates / 51 tests（GPU 显存+取消、聊天/CLI、SQLite 读写、WinHTTP/CNG、CUDA `sd.cpp`、ORT DirectML/WebGPU、456 KiB 桌面壳 + Vue 3 双轨桥） | 已交付 | — | 全部在 RTX 4070 Ti SUPER 真机闭环验证 |
 | **v0.1 核心体验版** | ✅ **已交付**：一键启动器、隔离工作区/画廊持久化、现役生图/线稿/反推/对话协议对齐、Windows DPAPI 零明文凭据、**MoSR 2×/4× CUDA 放大** | 已交付 | — | 8 阶段真机 RTX 4070 Ti SUPER E2E 全绿，可直接启动体验 |
-| **Phase 3-B（新能力 + 后端收尾）** | 升级新版 `sd.cpp`（**SeedVR2 7B INT8 图/视频超分** + 可选 Kandinsky 2B + 移植 **Anima SnapRef v3**）、目录级联/备份、语音/视频/分发验签 | 20–28 次 | **3–6 周** | **Windows CUDA + Vulkan 双后端复测 SnapRef v3**；SeedVR2 7B INT8 显存/时延真机验收 |
-| **Phase 4 终局 A 收尾** | Live2D 渲染桥、NSIS 安装升级，彻底移除 `desktop-tauri` 与 `runtime-rs` | 5–8 次 | **1–2 周** | Win32/WebView2/NSIS/Live2D 实机验收 |
-| **终局 A 剩余合计（彻底去 Rust）** | **v0.1 → 新一代放大/参考图 → 全功能零 Rust 替代版** | **~25–38 次** | **约 1–2 个月** | 不受 Blood `pkg/ui` 制约，Rust 主线冻结功能迭代 |
+| **Phase 3-B（新能力 + 后端收尾）** | ✅ **核心已完成**：新版 `sd.cpp` SM89（SeedVR2 7B DGL + Anima SnapRef v3 移植与 CUDA ABI 实测）、目录级联/备份、H3+NVENC 视频、Irodori/VoxCPM2 语音、`minisign`/7z | 已交付 | — | 仅剩 Vulkan SDK 装机复测与 7B/SnapRef 大权重按需下载实跑 |
+| **Phase 4 终局 A 收尾** | ✅ **已完成（100% 零 Rust）**：Live2D 渲染桥、Win32 GDI 截屏、NSIS 安装包（121.34 MB），已彻底移除 `desktop-tauri` 与 `runtime-rs` | 已交付 | — | 零 Rust 全套门禁与安装包构建实机全绿 |
+| **终局 A 合计（彻底去 Rust）** | ✅ **已全部交付**（`Vue 3 + Blood + C++ + CUDA`） | **已完成** | — | 进入下一阶段终局 B（`pkg/ui` 蜂窝集群推进） |
 | **Phase 5（终局 B · 远期可选）** | 重写 `src/` 147.2k LOC Vue 3（含 `@vue-flow`/`@ikijs`/PSD/Live2D/三语） | **100–160+ 次** | **约 6–9+ 个月** | **强依赖 Blood `pkg/ui` 上游成熟度** + 逐页人工视觉/IME/动效验收 |
 
 ---

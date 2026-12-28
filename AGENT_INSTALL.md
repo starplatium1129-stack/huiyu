@@ -148,7 +148,7 @@ if (-not (Test-Path -LiteralPath $CLI)) { $CLI = Join-Path $install 'gateway\too
   - **第三方 LoRA（托管于 Civitai，无法免登录静默拉取，必须提醒用户自行前往下载）**：
     - 终末地角色合集（`L_ENDFIELD_ALL_V1_ANIMA`，覆盖管理员/莱万汀/佩丽卡/洛茜/提弗洛斯/伊冯/庄方宜）：`endfield_all_v3-000012.safetensors`（[Civitai #2935110](https://civitai.com/models/2935110?modelVersionId=3322345)，约 175 MB，**需要登录 Civitai**）
     - 诀 / 李织烟（`L_ARCANE_ANIMA_V2`）：`arcane_anima_v2.safetensors`（[Civitai #2696000](https://civitai.com/models/2696000?modelVersionId=3201375)，约 44 MB，建议强度 `0.95`，**若直链受限请登录 Civitai 在模型页下载**）
-  - 若 AI 助手代为安装自训 LoRA，下载后应按 [setup-models.json](runtime-rs/src/control/setup-models.json) 中的 `sha256` 校验完整性；对于 Civitai 第三方 LoRA，**不要替用户绕过登录或验证**，请直接给出上述模型页链接与目标目录，请用户下载放入后再核对检测。
+  - 若 AI 助手代为安装自训 LoRA，下载后应按 [setup-models.json](contracts/setup-models.json) 中的 `sha256` 校验完整性；对于 Civitai 第三方 LoRA，**不要替用户绕过登录或验证**，请直接给出上述模型页链接与目标目录，请用户下载放入后再核对检测。
   - 更多说明（含 Krea 2 风格 LoRA 清单）见 [模型与资源配置指南](docs/guides/setup-and-models.md#角色与风格-lora)。
 
 ### 3.4 校验并激活原生推理引擎

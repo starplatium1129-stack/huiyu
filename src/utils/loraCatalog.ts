@@ -1,6 +1,6 @@
 import endfieldLora from '#contracts/endfield-lora.json' with { type: 'json' }
 import adapterModels from '../../tools/inference/adapter-models.json' with { type: 'json' }
-import imageCatalog from '../../runtime-rs/src/images/catalog.json' with { type: 'json' }
+import imageCatalog from '../../contracts/image-catalog.json' with { type: 'json' }
 
 type ModelCapabilities = { lora?: boolean; noLora?: boolean }
 

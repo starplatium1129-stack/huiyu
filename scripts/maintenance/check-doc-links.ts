@@ -125,7 +125,7 @@ export function checkDocCodePathContracts(rootDir = root): string[] {
   const errors: string[] = [];
   const mdFiles = activeMarkdownDocs(rootDir)
     .filter(file => !file.replaceAll('\\', '/').includes('/docs/releases/'));
-  const codePathRe = /(?:^|[\s`"'(=])((?:src|scripts|tools|runtime-rs|desktop-tauri|types)\/[A-Za-z0-9_./-]+\.(?:ts|mts|js|mjs|vue|rs|py|ps1|json|toml|nsh|nsi|patch|cuh|hpp|cu))(?:::\S+|:\d+(?:-\d+)?)?(?=$|[\s`"'),;:!?）\]，。；：])/gm;
+  const codePathRe = /(?:^|[\s`"'(=])((?:src|scripts|tools|blood-runtime|contracts|runtime-rs|desktop-tauri|types)\/[A-Za-z0-9_./-]+\.(?:ts|mts|js|mjs|vue|blood|c|rs|py|ps1|json|toml|nsh|nsi|patch|cuh|hpp|cu))(?:::\S+|:\d+(?:-\d+)?)?(?=$|[\s`"'),;:!?）\]，。；：])/gm;
   for (const file of mdFiles) {
     const rel = path.relative(rootDir, file).replaceAll('\\', '/');
     const text = fs.readFileSync(file, 'utf8');
@@ -171,7 +171,7 @@ export function checkDocEnvVarContracts(rootDir = root): string[] {
 
   // Check backend/script/desktop/tools roots first so passing runs short-circuit before scanning 1,800+ frontend files;
   // still walks all 5 roots (including `src`) whenever any documented env var remains unresolved.
-  const sourceRoots = ['runtime-rs', 'scripts', 'desktop-tauri', 'tools', 'src'];
+  const sourceRoots = ['blood-runtime', 'scripts', 'tools', 'src'];
   const envRe = /\b((?:AICS|HUIYU)_[A-Z0-9_]{3,})\b/g;
   function scanCode(dir: string) {
     if (!remaining.size || !fs.existsSync(dir)) return;
@@ -180,7 +180,7 @@ export function checkDocEnvVarContracts(rootDir = root): string[] {
       if (['node_modules', 'target', 'dist', 'resources', 'archive', '.git', '__pycache__'].includes(ent.name)) continue;
       const full = path.join(dir, ent.name);
       if (ent.isDirectory()) scanCode(full);
-      else if (/\.(?:ts|mts|js|mjs|vue|rs|py|ps1|bat|cmd|cs|cu|cuh|cpp|hpp|h|nsh|nsi|json|toml)$/.test(ent.name)) {
+      else if (/\.(?:ts|mts|js|mjs|vue|blood|c|rs|py|ps1|bat|cmd|cs|cu|cuh|cpp|hpp|h|nsh|nsi|json|toml)$/.test(ent.name)) {
         const content = fs.readFileSync(full, 'utf8');
         if (!content.includes('AICS_') && !content.includes('HUIYU_')) continue;
         for (const m of content.matchAll(envRe)) {

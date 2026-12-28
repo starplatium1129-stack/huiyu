@@ -28,7 +28,7 @@ $BenchDir = Join-Path $BloodRoot "target\bench"
 $DistDir = Join-Path $RepoRoot "dist"
 $AssetsDir = Join-Path $RepoRoot "assets"
 $DataDir = Join-Path $RepoRoot "data"
-$IconPath = Join-Path $RepoRoot "desktop-tauri\src-tauri\icons\icon.ico"
+$IconPath = Join-Path $RepoRoot "assets\icons\huiyu.ico"
 $StageDir = Join-Path $RepoRoot "runtime\blood-desktop-stage"
 $OutDir = Join-Path $RepoRoot "runtime\desktop-deploy-packages"
 $OutExe = Join-Path $OutDir "HUIYU-Setup-Blood.exe"
@@ -64,17 +64,10 @@ $LoaderDll = $env:HUIYU_WEBVIEW2_LOADER
 if ([string]::IsNullOrWhiteSpace($LoaderDll) -or -not (Test-Path $LoaderDll)) {
     $candidates = @(
         (Join-Path $BenchDir "WebView2Loader.dll"),
-        "C:\Program Files\AI-CG-Studio\WebView2Loader.dll",
-        (Join-Path $RepoRoot "desktop-tauri\src-tauri\target\release\WebView2Loader.dll"),
-        "C:\Users\Administrator\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\webview2-com-sys-0.39.1\x64\WebView2Loader.dll"
+        "C:\Program Files\AI-CG-Studio\WebView2Loader.dll"
     )
     foreach ($c in $candidates) {
         if (Test-Path $c) { $LoaderDll = $c; break }
-    }
-    if ([string]::IsNullOrWhiteSpace($LoaderDll)) {
-        $found = Get-ChildItem -Path "$env:USERPROFILE\.cargo\registry\src" -Filter "WebView2Loader.dll" -Recurse -ErrorAction SilentlyContinue |
-            Where-Object { $_.FullName -match "\\x64\\" } | Select-Object -First 1
-        if ($found) { $LoaderDll = $found.FullName }
     }
 }
 if ([string]::IsNullOrWhiteSpace($LoaderDll) -or -not (Test-Path $LoaderDll)) {

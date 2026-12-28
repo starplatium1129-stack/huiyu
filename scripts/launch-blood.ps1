@@ -79,16 +79,10 @@ $LoaderDll = $env:HUIYU_WEBVIEW2_LOADER
 if ([string]::IsNullOrWhiteSpace($LoaderDll) -or -not (Test-Path $LoaderDll)) {
     $candidates = @(
         (Join-Path $BinDir "WebView2Loader.dll"),
-        (Join-Path $RepoRoot "desktop-tauri\src-tauri\target\release\WebView2Loader.dll"),
-        "C:\Users\Administrator\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\webview2-com-sys-0.39.1\x64\WebView2Loader.dll"
+        "C:\Program Files\AI-CG-Studio\WebView2Loader.dll"
     )
     foreach ($c in $candidates) {
         if (Test-Path $c) { $LoaderDll = $c; break }
-    }
-    if ([string]::IsNullOrWhiteSpace($LoaderDll)) {
-        $found = Get-ChildItem -Path "$env:USERPROFILE\.cargo\registry\src" -Filter "WebView2Loader.dll" -Recurse -ErrorAction SilentlyContinue |
-            Where-Object { $_.FullName -match "\\x64\\" } | Select-Object -First 1
-        if ($found) { $LoaderDll = $found.FullName }
     }
 }
 if ([string]::IsNullOrWhiteSpace($LoaderDll) -or -not (Test-Path $LoaderDll)) {

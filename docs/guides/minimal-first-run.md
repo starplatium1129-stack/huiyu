@@ -13,4 +13,4 @@
 - 进入画室且两个必需包就绪后，扩展按队列逐项下载，支持断点续传。
 - 前台生图、语音排队或离线维护时，后台下载会自动让路并在空闲后恢复。短暂网络波动会自动退避重试，遇到磁盘空间不足或校验异常时会暂停并在资源助手中提示原因。
 - 更换工作区或模型目录后重新确认列表即可；需要登录或本地导入的高级扩展可继续在控制室手动准备。
-- 分层清单位于 `runtime-rs/src/control/first-run-tiers.json`（`minimal.image` / `minimal.voice` 对应必需包，`deferred` 对应可选扩展队列）。
+- 分层清单位于 `contracts/first-run-tiers.json`（`minimal.image` / `minimal.voice` 对应必需包，`deferred` 对应可选扩展队列）。
