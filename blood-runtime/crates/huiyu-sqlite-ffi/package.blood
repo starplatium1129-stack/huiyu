@@ -4,6 +4,7 @@ Package {
     entry: "huiyu_sqlite_ffi.main"
     caps: [.Clock, .Env, .Fs, .Random, .Stdio]
     deps: [
+        Dep { name: "huiyu_contracts", caps: [] }
         Dep { name: "huiyu_workspace_core", caps: [] }
     ]
     ffi: Ffi {

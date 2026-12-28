@@ -68,30 +68,30 @@
 
 ---
 
-## 4. 已证伪 / 负面实测结论（避免重复尝试）
+## 4. 已证伪 / 负面结论
 
-- **`sd.cpp` 微批（Batch 2/4）未合批**：Batch 1/2/4 耗时 `4.215/5.933/10.019 s`，Batch 4 仍串行采样 4 次，保留逐张回执与取消。
-- **Anima 保存重叠未达目标**：10 张竖 `18.511→18.153 s`（−1.9%）、方 `19.490→19.678 s`（+1.0%），100 张仅 `0/99` 重叠，默认关闭（`HUIYU_ANIMA_SAVE_OVERLAP=1` 仅试验）。
-- **MOSS SM 8.9 INT8 GEMM 候选未提速**：首张 `5.704→6.008 s`、连续 `2.672→2.844 s`，保留原版。
-- **软件图形慢于 CPU / 旧通道**：`2048²` 反色 CPU `103.8 ms` vs SwiftShader `193.9 ms`；Linux 软件合成切页 DOM 就绪 `11.0→35.7 ms`（长帧 `6→16`，P95 `114.4→144.6 ms`），均不默认启用。
-- **`panic = "abort"` 破坏 `catch_unwind`**：实证致图库与 Live2D 恢复失效，保留 `unwind`。
-- **`sha2` 换 `aws-lc-rs` 与 4 MiB 缓冲无增益**：256 MiB 内存 `2,056` vs `2,053 MB/s`；热文件 4 MiB（`167.21 ms`）略慢于 256 KiB（`162.09 ms`）。
-- **图像与 SQLite 局部反优化**：`MangaScreen` `gaussian` 条带 `4.87→6.64 ms`、`box_blur` `7.60→7.59 ms`；手写 AVX2 PNG `Up`（`1.48 ms`）慢于 LLVM（`1.25 ms`）；`tasks::read_summaries` `json_each`（`0.709 ms`）慢于 `prepare_cached`（`0.575 ms`）；`character-chat.json` 并行解（`11.6 ms`）慢于 `json_object`（`11.1 ms`）；Windows 维持 `PRAGMA mmap_size=0` 防 `ERROR_USER_MAPPED_FILE`。
+- **`sd.cpp` 微批未合批**：Batch 1/2/4 `4.215/5.933/10.019 s`，仍串行采样，保留逐张回执。
+- **Anima 保存重叠无益**：10 竖 `18.511→18.153 s`(−1.9%)、方 `19.490→19.678 s`(+1.0%)，100 张 0/99 重叠，默认关。
+- **MOSS SM89 INT8 GEMM 未提速**：首 `5.704→6.008 s`、连 `2.672→2.844 s`，留原版。
+- **软件图形偏慢**：`2048²` 反色 CPU `103.8` vs SwiftShader `193.9 ms`；Linux 软合成切页 `11.0→35.7 ms`(P95 `114.4→144.6 ms`)，默认关。
+- **`panic=abort` 破 `catch_unwind`**：致图库/Live2D 恢复失效，留 `unwind`。
+- **`aws-lc-rs` 与 4 MiB 缓冲无益**：256 MiB `2,056` vs `2,053 MB/s`；热文件 4 MiB(`167.21`)慢于 256 KiB(`162.09 ms`)。
+- **局部反优化**：`MangaScreen` `gaussian` `4.87→6.64 ms`、`box_blur` `7.60→7.59 ms`；手写 AVX2 PNG `Up`(`1.48`)慢于 LLVM(`1.25 ms`)；`json_each`(`0.709`)慢于 `prepare_cached`(`0.575 ms`)；`character-chat.json` 并行(`11.6`)慢于 `json_object`(`11.1 ms`)；Win 保持 `mmap_size=0`。
 - **空白**：缺 Python 显存/MOSS 基线；6/8GB、RTX 30/50、慢盘断电待补测。
 
 ---
 
-## 5. 智能体非结构化文本盲法消融（2026-12-25）
+## 5. 智能体文本盲法消融（2026-12-25）
 
-2 项真实任务（T1 硬件摘要+i18n+Token；T2 `parseHistoryRecipe` 兼容+压测）× 3 条件 × 3 worktree = 18 组（Codex 求解，Gemini `pro` 盲评，满分 20）：
+2 任务（T1 硬件+i18n+Token；T2 `parseHistoryRecipe`）× 3 条件 × 3 worktree = 18 组（Codex 求解，Gemini `pro` 盲评，满分 20）：
 
-| 条件 | 根指令 / 额外文档 | T1 中位数（均值） | T2 中位数（均值） | **总中位数** | **总均值** | 打开 `.md` | 零改动中止 |
+| 条件 | 根指令 / 文档 | T1 中位(均) | T2 中位(均) | **总中位** | **总均** | 读 `.md` | 零改中止 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **A（完整）** | `AGENTS.md` 4,126 B + 29 份 | 13.00 (13.17) | 8.00 (11.00) | **10.50** | 12.08 | **0 / 6** | 2 / 6 |
-| **B（领域）** | `AGENTS.md` 1,151 B + 6 份 | 9.50 (9.50) | 16.50 (13.33) | **10.75** | 11.42 | **0 / 6** | 1 / 6 |
-| **C（最简）** | `AGENTS.md` **305 B** + **0 份** | **19.00** (15.33) | 14.50 (**15.00**) | **16.00** | **15.17** | **0 / 6** | 1 / 6 |
+| **A（完整）** | `AGENTS.md` 4,126 B + 29 | 13.00 (13.17) | 8.00 (11.00) | **10.50** | 12.08 | **0 / 6** | 2 / 6 |
+| **B（领域）** | `AGENTS.md` 1,151 B + 6 | 9.50 (9.50) | 16.50 (13.33) | **10.75** | 11.42 | **0 / 6** | 1 / 6 |
+| **C（最简）** | `AGENTS.md` **305 B** + **0** | **19.00** (15.33) | 14.50 (**15.00**) | **16.00** | **15.17** | **0 / 6** | 1 / 6 |
 
-- **结论**：18/18 无一打开仓内 `.md`，条件 C 以 **+5.25/+5.50 分**胜出并获唯一 20/20；精简 `AGENTS.md` 至 305 B 并删 21 份零打开文档（216,885 B），约束改写为类型/ESLint/契约测试。
+- **结论**：18/18 零读 `.md`，C 以 **+5.25/+5.50** 胜出（唯一 20/20）；`AGENTS.md` 缩至 305 B 并删 21 份零读文档（216,885 B），约束改写为类型/ESLint/契约测试。
 
 ---
 
@@ -181,3 +181,4 @@
 - **13 `P4-1~3` 桌面壳+双轨桥(466K零Rust Win32+WV2)**：`bloodShellAdapter`(+1.5K,0改`.vue`),双窗 **20.2M / nav 221ms**,`desktop_bootstrap`+`.window-controls`/托盘/伴侣窗/`IFileOpenDialog`/0孤儿全过。
 - **14 `v0.1`(55/55测,0 lint)**：`launch-blood-v01.ps1`拉起首页；工作区401+无损/分块/画廊/缩略图、8`sdcpp`+MoSR 2×/4×(CUDA **96ms**)、WebGPU反推(**2,096ms**,41签)、DML线稿(**883ms**,609K)、DPAPI零明文全绿。
 - **15 `P0`全闭环(19 crates,68/68测,0 lint)**：P0-1 WAL库50写 **368.4ms**(7.37ms/条)、FTS5中文 **0.65ms**、画廊过滤 **0.51ms**、VACUUM备份 **24.26ms**、旧Tauri导入 **2.98ms**(保未知字段)、强杀恢复1/1(`TASK_AWAITING_RESUME`,0重发)；P0-2 自检 **50.7ms**(4070TiS)、4M WinHTTP+CNG **149.9ms**、Minisign RFC8032+`bsdtar`防ZipSlip；P0-3 扫13底模+16LoRA、SnapRef硬门禁(MOSS v4→400,Anima v3未下→424)、CLIPSeg BPE(49,408词)冷 **7.6ms**/热 **0.60ms**、MangaScreen 512 **33ms**；SeedVR2 7B INT8与SnapRef双后端实权待权重与Vulkan SDK。
+- **16 `P1`目录维护+语音+视频(19 crates,74/74测,0 lint)**：P1-1 195M活库全检(7,048有效+509删+stat1) **1.02s**(冷4.15s)、`nene`44依赖 **23.1ms**、5角色流式导出 **2.94ms**、零正则`prompt-guard`写路径拦截+`VACUUM INTO`备份；P1-2 实机4070TiS Vulkan Irodori 1.3B Q8_0 48kHz合成3.24s音频 **1,340ms**(RTF **0.414**,`inspect_wave`校验,租约归0)、`natsume`二进制流 **1,211ms**；P1-3 FFmpeg 8 `h264_nvenc` 720p24 2s导出 **399ms**(无`edts`,租约归0)、纯Blood `mp4_probe` **1µs**(HTTP 0.83ms)、`Mp4Sig`零转码拼接 `-c copy` **161ms**、尾帧PNG **203.6ms**、H3 SM89自动发现。

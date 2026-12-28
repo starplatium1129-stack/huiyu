@@ -1252,6 +1252,13 @@ pub fn PooledWriter.run_apply_changes(
 
         if !ch.remove && !(ch.kind == "document" && !is_editable_document(ch.id)) {
             validate_data_node(ch.kind, ch.id, after_root)?
+            let payload_changed = match current {
+                .Some(cur) => cur.payload_json != next_payload
+                .None => true
+            }
+            if payload_changed {
+                check_payload_prompt_guard(ch.kind, ch.id, next_payload)?
+            }
         }
 
         if ch.kind == "scene" && current.is_none() && !ch.remove {

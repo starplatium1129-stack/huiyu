@@ -7,6 +7,8 @@ test "DPAPI chat host config encrypts API keys on disk and serves status/config 
         std.sys.Clock.Live,
         huiyu_net_ffi.NetNative,
         huiyu_net_ffi.NetRuntime.Native,
+        huiyu_sqlite_ffi.Sqlite3Native,
+        huiyu_sqlite_ffi.ChatCardsStore.Native(""),
     } {
         let tmp = std.r#test.TempDir.with_prefix("huiyu-chat-dpapi-")?
         defer close_temp_dir(move tmp)
@@ -21,7 +23,7 @@ test "DPAPI chat host config encrypts API keys on disk and serves status/config 
         let secret = "sk-test-super-secret-huiyu-key-987654"
         provide { WorkspaceEnv.Fixed(cfg.clone()), ChatHostService.Live } {
             let post_body = std.bytes.of_str("{\"apiUrl\":\"https://api.example.com/v1\",\"model\":\"gpt-5-mini\",\"apiKey\":\"${secret}\"}")
-            let save_resp = ChatHostService.handle_request(ROUTE_CHAT_HOST_POST, post_body)
+            let save_resp = ChatHostService.handle_request(ROUTE_CHAT_HOST_POST, "", post_body)
             assert save_resp.status == 200u16
             let save_str = resp_body_str(save_resp)
             assert save_str.contains("\"configured\":true")
@@ -34,21 +36,21 @@ test "DPAPI chat host config encrypts API keys on disk and serves status/config 
             assert !disk_raw.contains(secret)
             assert disk_raw.contains("apiKeyDpapiHex")
 
-            let st_resp = ChatHostService.handle_request(ROUTE_CHAT_STATUS, [])
+            let st_resp = ChatHostService.handle_request(ROUTE_CHAT_STATUS, "", [])
             assert resp_body_str(st_resp).contains("\"online\":true")
-            let strata_resp = ChatHostService.handle_request(ROUTE_CHAT_STRATA_STATUS, [])
+            let strata_resp = ChatHostService.handle_request(ROUTE_CHAT_STRATA_STATUS, "", [])
             assert resp_body_str(strata_resp).contains("\"profiles\":[]")
         }
 
         // Reload in a fresh service instance: verify DPAPI decrypts cleanly for current Windows user
         provide { WorkspaceEnv.Fixed(cfg), ChatHostService.Live } {
-            let get_resp = ChatHostService.handle_request(ROUTE_CHAT_HOST_GET, [])
+            let get_resp = ChatHostService.handle_request(ROUTE_CHAT_HOST_GET, "", [])
             let get_str = resp_body_str(get_resp)
             assert get_str.contains("\"configured\":true")
             assert get_str.contains("sk-t****7654")
             assert !get_str.contains(secret)
 
-            let del_resp = ChatHostService.handle_request(ROUTE_CHAT_HOST_DEL, [])
+            let del_resp = ChatHostService.handle_request(ROUTE_CHAT_HOST_DEL, "", [])
             assert resp_body_str(del_resp).contains("\"configured\":false")
         }
     }

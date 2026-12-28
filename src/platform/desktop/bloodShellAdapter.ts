@@ -108,9 +108,54 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
     return reply
   }
 
+  const decodeHeaderUtf8 = (headers: HeadersInit | undefined, key: string): string => {
+    if (!headers) return ''
+    const raw = headers instanceof Headers
+      ? headers.get(key)
+      : Array.isArray(headers)
+        ? headers.find(([k]) => k.toLowerCase() === key.toLowerCase())?.[1]
+        : (headers as Record<string, string>)[key]
+    if (!raw) return ''
+    try {
+      const bin = atob(raw)
+      const bytes = new Uint8Array(bin.length)
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+      return new TextDecoder().decode(bytes)
+    } catch {
+      return raw
+    }
+  }
+
+  const bytesToBase64 = (bytes: Uint8Array): string => {
+    let bin = ''
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]!)
+    return btoa(bin)
+  }
+
+  const writeBinaryChunked = async (token: string, leafName: string, data: Uint8Array): Promise<string> => {
+    const CHUNK = 6144 // ~8 KiB base64 fits well under 16 KiB WebMessage buffer
+    let lastPath = ''
+    if (data.length === 0) {
+      const r = await callShell('export_write_chunk', { title: token, body: leafName, payload: '', enabled: true })
+      return r.data
+    }
+    for (let off = 0; off < data.length; off += CHUNK) {
+      const slice = data.subarray(off, Math.min(off + CHUNK, data.length))
+      const r = await callShell('export_write_chunk', {
+        title: token,
+        body: leafName,
+        payload: bytesToBase64(slice),
+        enabled: off === 0,
+      })
+      lastPath = r.data
+    }
+    return lastPath
+  }
+
   const invoke = async <T>(
     command: string,
     rawArgs?: Record<string, unknown> | Uint8Array,
+    options?: { headers?: HeadersInit },
   ): Promise<T> => {
     const args = rawArgs && !(rawArgs instanceof Uint8Array) ? rawArgs : undefined
     const label = detectWindowLabel()
@@ -212,7 +257,6 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
       }
       case 'open_workspace': {
         const target = typeof args?.root === 'string' ? args.root : ''
-        if (!target) return false as T
         const reply = await shell.invoke('open_workspace', { payload: target })
         return Boolean(reply?.ok) as T
       }
@@ -252,12 +296,94 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
       case 'desktop_gateway_recovery': {
         return { revision: 1, phase: 'ready', reason: '' } as T
       }
-      case 'is_packaged':
+      case 'get_workspace': {
+        const reply = await callShell('get_workspace')
+        return parseJsonOrThrow<T>(reply.data, command)
+      }
+      case 'set_workspace': {
+        const root = typeof args?.root === 'string' ? args.root : ''
+        const reply = await callShell('set_workspace', { payload: root })
+        return parseJsonOrThrow<T>(reply.data, command)
+      }
+      case 'get_startup_mode': {
+        const reply = await callShell('get_startup_mode')
+        return (reply.data === 'companion' ? 'companion' : 'atelier') as T
+      }
+      case 'set_startup_mode': {
+        const mode = typeof args?.mode === 'string' ? args.mode : 'atelier'
+        const reply = await callShell('set_startup_mode', { payload: mode })
+        return reply.data as T
+      }
+      case 'chat_credential_read': {
+        const endpoint = typeof args?.endpoint === 'string' ? args.endpoint : ''
+        const reply = await callShell('chat_credential_read', { payload: endpoint })
+        return (reply.data || null) as T
+      }
+      case 'chat_credential_write': {
+        const endpoint = typeof args?.endpoint === 'string' ? args.endpoint : ''
+        const secret = typeof args?.secret === 'string' ? args.secret : ''
+        await callShell('chat_credential_write', { title: endpoint, payload: secret })
+        return undefined as T
+      }
+      case 'save_image': {
+        const data = rawArgs instanceof Uint8Array ? rawArgs : new Uint8Array()
+        const name = decodeHeaderUtf8(options?.headers, 'x-aics-image-name') || 'artwork.png'
+        const picked = parseJsonOrThrow<{ token: string | null; path: string | null }>(
+          (await callShell('save_file_dialog', { title: name })).data,
+          command,
+        )
+        if (!picked.token || !picked.path) return null as T
+        try {
+          const outPath = await writeBinaryChunked(picked.token, '', data)
+          return outPath as T
+        } finally {
+          await shell.invoke('export_finish', { payload: picked.token }).catch(() => {})
+        }
+      }
+      case 'pick_export_directory': {
+        const picked = parseJsonOrThrow<{ token: string | null; path: string | null }>(
+          (await callShell('pick_export_directory')).data,
+          command,
+        )
+        return (picked.token ? { token: picked.token, path: picked.path } : null) as T
+      }
+      case 'save_image_to_export_dir': {
+        const data = rawArgs instanceof Uint8Array ? rawArgs : new Uint8Array()
+        const token = decodeHeaderUtf8(options?.headers, 'x-aics-export-token')
+        const name = decodeHeaderUtf8(options?.headers, 'x-aics-image-name') || 'artwork.png'
+        if (!token) throw new Error('Missing export directory token')
+        const outPath = await writeBinaryChunked(token, name, data)
+        return outPath as T
+      }
+      case 'finish_export_directory': {
+        const token = typeof args?.token === 'string' ? args.token : ''
+        if (token) await shell.invoke('export_finish', { payload: token }).catch(() => {})
+        return undefined as T
+      }
+      case 'desktop_workspace_prepare':
+      case 'desktop_workspace_activate':
+      case 'desktop_workspace_enable_bundled': {
+        const reply = await callShell('desktop_bootstrap', { payload: label })
+        return parseJsonOrThrow<T>(reply.data, command)
+      }
+      case 'start_companion_move': {
+        await shell.invoke('start_drag')
+        return true as T
+      }
+      case 'is_packaged': {
+        return true as T
+      }
       case 'desktop_shell_autostart':
       case 'desktop_shell_take_action':
       case 'desktop_live2d_isolation':
-      case 'desktop_get_clipboard_awareness': {
+      case 'desktop_get_clipboard_awareness':
+      case 'get_chat_docked':
+      case 'desktop_export_diagnostics': {
         return false as T
+      }
+      case 'desktop_update_state':
+      case 'desktop_update_check': {
+        return { status: 'up-to-date', available: false, currentVersion: '0.2.6-blood', latestVersion: '0.2.6-blood' } as T
       }
       case 'window_zoom_get': {
         return 1 as T
@@ -270,7 +396,27 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
       }
       case 'set_ui_locale':
       case 'desktop_shell_task_progress':
-      case 'desktop_shell_notify_task': {
+      case 'desktop_shell_notify_task':
+      case 'desktop_shell_set_autostart':
+      case 'desktop_set_live2d_isolation':
+      case 'desktop_set_clipboard_awareness':
+      case 'desktop_gateway_retry':
+      case 'desktop_update_install':
+      case 'desktop_update_cancel':
+      case 'desktop_update_reminder':
+      case 'desktop_update_release_page':
+      case 'restart_for_setup':
+      case 'window_backdrop_set':
+      case 'companion_mark_ready':
+      case 'companion_set_interactive_regions':
+      case 'companion_set_static_mask':
+      case 'open_companion_chat':
+      case 'hide_companion_chat':
+      case 'set_chat_docked':
+      case 'chat_relay':
+      case 'set_live2d_enabled':
+      case 'tray_menu_hide':
+      case 'tray_menu_action': {
         return undefined as T
       }
       default: {
@@ -302,7 +448,9 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
       getCurrentWindow() {
         return {
           label: detectWindowLabel(),
-          async startDragging() { /* handled natively by Win32 titlebar / companion drag */ },
+          async startDragging() {
+            await shell.invoke('start_drag').catch(() => {})
+          },
         }
       },
     },

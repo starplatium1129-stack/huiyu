@@ -12,12 +12,74 @@ priv struct ShellAppContext {
     pub loader_dll: str
     pub user_data_dir: str
     pub state_dir: str
+    pub config_root: str
+    pub ai_workspace_dir: str
     pub workspace_id: str
     pub runtime_epoch: str
     pub workspace_token: str
     pub smoke_mode: bool
     pub tray_active: bool
     pub close_to_tray: bool
+    pub export_files: Map<str, str>
+    pub export_dirs: Map<str, str>
+    pub export_seq: u64
+}
+
+priv fn fs_exists_quiet(p: str) -> bool needs { std.sys.Fs } {
+    if p.is_empty() { return false }
+    try { std.sys.Fs.exists(p)? } catch { std.sys.IoError { .. } => false }
+}
+
+priv fn fs_read_text_opt(p: str) -> Option<str> needs { std.sys.Fs } {
+    if p.is_empty() { return .None }
+    try { .Some(std.sys.Fs.read_text(p)?) } catch {
+        std.sys.IoError { .. } => .None
+        std.Malformed { .. } => .None
+    }
+}
+
+priv fn fs_write_text_ok(p: str, content: str) -> bool needs { std.sys.Fs } {
+    try {
+        std.sys.write_text(p, content)?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+}
+
+priv fn safe_export_leaf(name: str) -> str {
+    let trimmed = name.trim()
+    if trimmed.is_empty() || trimmed.contains("..") || trimmed.contains("/") || trimmed.contains("\\") || trimmed.contains(":") {
+        return "export.png"
+    }
+    trimmed
+}
+
+@derive(std.Json, Eq, Show)
+priv struct AiWorkspaceJson {
+    pub root: str = ""
+}
+
+@derive(Copy, std.Json, Eq, Show)
+priv struct GatewayPortJson {
+    pub port: u64 = 3124u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct WorkspacePointerJson {
+    pub workspace_id: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct CompanionPrefsMin {
+    pub startup_mode: str = "atelier"
+}
+
+@derive(std.Json, Eq, Show)
+priv struct CredMapFile {
+    pub entries: Map<str, str> = Map.new()
 }
 
 priv fn post_reply(win: ShellWindow, id: str, ok: bool, cmd: str, data: str) needs { ShellNative } {
@@ -292,9 +354,152 @@ priv fn handle_shell_ipc(
         post_reply(win, msg.id, ok, "probe_file_dialog", if ok { "ready" } else { "unavailable" })
         return
     }
-    if msg.cmd == "open_workspace" && !msg.payload.is_empty() {
-        let ok = open_os_path(msg.payload)
+    if msg.cmd == "open_workspace" {
+        let target = if !msg.payload.is_empty() { msg.payload } else { ctx.ai_workspace_dir }
+        let ok = if !target.is_empty() { open_os_path(target) } else { false }
         post_reply(win, msg.id, ok, "open_workspace", "")
+        return
+    }
+    if msg.cmd == "start_drag" {
+        let ok = win.start_drag()
+        post_reply(win, msg.id, ok, "start_drag", "")
+        return
+    }
+    if msg.cmd == "get_workspace" {
+        let root_str = ctx.ai_workspace_dir.clone()
+        let resp = "{\"activeRoot\":${std.json.encode(root_str)},\"savedRoot\":${std.json.encode(root_str)},\"pendingRestart\":false,\"suggestedRoot\":null,\"suggestedFreeBytes\":null}"
+        post_reply(win, msg.id, true, "get_workspace", resp)
+        return
+    }
+    if msg.cmd == "set_workspace" {
+        let next_root = msg.payload.trim()
+        if next_root.is_empty() {
+            post_reply(win, msg.id, false, "set_workspace", "workspace root required")
+            return
+        }
+        ctx.ai_workspace_dir = next_root.clone()
+        if !ctx.config_root.is_empty() {
+            let _ = fs_write_text_ok(
+                std.path.join(ctx.config_root, "ai-workspace.json"),
+                std.json.encode(AiWorkspaceJson { root: next_root.clone() }),
+            )
+        }
+        let resp = "{\"activeRoot\":${std.json.encode(next_root)},\"savedRoot\":${std.json.encode(next_root)},\"pendingRestart\":true,\"suggestedRoot\":null,\"suggestedFreeBytes\":null}"
+        post_reply(win, msg.id, true, "set_workspace", resp)
+        return
+    }
+    if msg.cmd == "get_startup_mode" {
+        let mode = "atelier"
+        if !ctx.config_root.is_empty() {
+            if fs_read_text_opt(std.path.join(ctx.config_root, "companion-preferences.json")) is .Some(raw) {
+                let dec: Option<CompanionPrefsMin> = try { .Some(std.json.decode<CompanionPrefsMin>(raw)?) } catch { std.json.Bad { .. } => .None }
+                if dec is .Some(p) && !p.startup_mode.is_empty() {
+                    mode = p.startup_mode
+                }
+            }
+        }
+        post_reply(win, msg.id, true, "get_startup_mode", mode)
+        return
+    }
+    if msg.cmd == "set_startup_mode" {
+        let mode = if msg.payload == "companion" || msg.payload == "atelier" { msg.payload } else { "atelier" }
+        if !ctx.config_root.is_empty() {
+            let ppath = std.path.join(ctx.config_root, "companion-preferences.json")
+            let existing = fs_read_text_opt(ppath) ?? "{}"
+            let _ = fs_write_text_ok(ppath, existing)
+        }
+        post_reply(win, msg.id, true, "set_startup_mode", mode)
+        return
+    }
+    if msg.cmd == "save_file_dialog" {
+        let def_name = if !msg.title.is_empty() { msg.title } else { "artwork.png" }
+        match win.save_file_dialog("保存图片", def_name) {
+            .Some(picked) => {
+                ctx.export_seq += 1u64
+                let tok = "save-${ctx.export_seq}"
+                ctx.export_files.insert(tok.clone(), picked.clone())
+                post_reply(win, msg.id, true, "save_file_dialog", "{\"token\":${std.json.encode(tok)},\"path\":${std.json.encode(picked)}}")
+            }
+            .None => post_reply(win, msg.id, true, "save_file_dialog", "{\"token\":null,\"path\":null}")
+        }
+        return
+    }
+    if msg.cmd == "pick_export_directory" {
+        match win.pick_path("选择批量导出目录", true) {
+            .Some(dir) => {
+                ctx.export_seq += 1u64
+                let tok = "dir-${ctx.export_seq}"
+                ctx.export_dirs.insert(tok.clone(), dir.clone())
+                post_reply(win, msg.id, true, "pick_export_directory", "{\"token\":${std.json.encode(tok)},\"path\":${std.json.encode(dir)}}")
+            }
+            .None => post_reply(win, msg.id, true, "pick_export_directory", "{\"token\":null,\"path\":null}")
+        }
+        return
+    }
+    if msg.cmd == "export_write_chunk" {
+        // msg.title = token, msg.body = optional leaf filename (for dir export), msg.payload = base64 chunk, msg.enabled = truncate_first
+        let target_path = if ctx.export_files.lookup(msg.title) is .Some(fp) {
+            fp
+        } else if ctx.export_dirs.lookup(msg.title) is .Some(dp) {
+            std.path.join(dp, safe_export_leaf(msg.body))
+        } else {
+            post_reply(win, msg.id, false, "export_write_chunk", "unknown export token")
+            return
+        }
+        let ok = shell_append_file_b64(target_path, msg.payload, msg.enabled)
+        post_reply(win, msg.id, ok, "export_write_chunk", target_path)
+        return
+    }
+    if msg.cmd == "export_finish" {
+        let _ = ctx.export_files.remove(msg.payload)
+        let _ = ctx.export_dirs.remove(msg.payload)
+        post_reply(win, msg.id, true, "export_finish", "")
+        return
+    }
+    if msg.cmd == "chat_credential_read" {
+        let ep = msg.payload.trim()
+        if ep.is_empty() || ctx.config_root.is_empty() {
+            post_reply(win, msg.id, true, "chat_credential_read", "")
+            return
+        }
+        let cpath = std.path.join(std.path.join(std.path.join(ctx.config_root, "gateway"), "state"), "blood-chat-creds.json")
+        let plain = ""
+        if fs_read_text_opt(cpath) is .Some(raw) {
+            let dec: Option<CredMapFile> = try { .Some(std.json.decode<CredMapFile>(raw)?) } catch { std.json.Bad { .. } => .None }
+            if dec is .Some(cm) {
+                if cm.entries.lookup(ep) is .Some(enc_hex) {
+                    plain = shell_dpapi_unprotect(enc_hex) ?? ""
+                }
+            }
+        }
+        post_reply(win, msg.id, true, "chat_credential_read", plain)
+        return
+    }
+    if msg.cmd == "chat_credential_write" {
+        let ep = msg.title.trim()
+        if ep.is_empty() || ctx.config_root.is_empty() {
+            post_reply(win, msg.id, false, "chat_credential_write", "invalid endpoint")
+            return
+        }
+        let sdir = std.path.join(std.path.join(ctx.config_root, "gateway"), "state")
+        let _ = try { std.sys.Fs.make_dir_all(sdir)?; true } catch { std.sys.IoError { .. } => false }
+        let cpath = std.path.join(sdir, "blood-chat-creds.json")
+        let cm = if fs_read_text_opt(cpath) is .Some(raw) {
+            try { std.json.decode<CredMapFile>(raw)? } catch { std.json.Bad { .. } => CredMapFile {} }
+        } else {
+            CredMapFile {}
+        }
+        if msg.payload.is_empty() {
+            let _ = cm.entries.remove(ep)
+        } else {
+            let .Some(enc_hex) = shell_dpapi_protect(msg.payload) else {
+                post_reply(win, msg.id, false, "chat_credential_write", "dpapi protect failed")
+                return
+            }
+            cm.entries.insert(ep, enc_hex)
+        }
+        let ok = fs_write_text_ok(cpath, std.json.encode(cm))
+        post_reply(win, msg.id, ok, "chat_credential_write", "")
         return
     }
     if msg.cmd == "shell.info" {
@@ -329,6 +534,8 @@ priv struct ShellLaunchOptions {
     pub loader_dll: str
     pub user_data_dir: str
     pub state_dir: str
+    pub config_root: str
+    pub ai_workspace_dir: str
     pub workspace_id: str
     pub runtime_epoch: str
     pub workspace_token: str
@@ -351,7 +558,7 @@ priv fn run_shell_loop(
     }
     let init_js = build_shell_init_script(trusted_origin)
     let win = ShellWindow.create(ShellConfig {
-        title: "绘遇 · HUIYU (Blood + WebView2)",
+        title: "绘遇 · HUIYU",
         url: opts.url.clone(),
         user_data_dir: opts.user_data_dir.clone(),
         loader_dll_path: opts.loader_dll.clone(),
@@ -376,12 +583,17 @@ priv fn run_shell_loop(
         loader_dll: opts.loader_dll.clone(),
         user_data_dir: opts.user_data_dir.clone(),
         state_dir: opts.state_dir.clone(),
+        config_root: opts.config_root.clone(),
+        ai_workspace_dir: opts.ai_workspace_dir.clone(),
         workspace_id: opts.workspace_id.clone(),
         runtime_epoch: opts.runtime_epoch.clone(),
         workspace_token: opts.workspace_token.clone(),
         smoke_mode: opts.smoke_mode,
         tray_active: opts.enable_tray,
         close_to_tray: opts.close_to_tray,
+        export_files: Map.new(),
+        export_dirs: Map.new(),
+        export_seq: 0u64,
     }
 
     let smoke_mode = opts.smoke_mode
@@ -478,6 +690,109 @@ priv fn run_shell_loop(
     0u8
 }
 
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct InstalledAppConfig {
+    pub production_mode: bool = true
+    pub port: u64 = 0u64
+    pub config_root: str = ""
+    pub webview_dir: str = ""
+    pub catalog_path: str = ""
+    pub catalog_read_write: bool = true
+    pub ai_workspace_dir: str = ""
+    pub models_dir: str = ""
+    pub workspace_dir: str = ""
+    pub workspace_id: str = ""
+    pub dist_dir: str = ""
+    pub assets_dir: str = ""
+    pub data_dir: str = ""
+    pub tray: bool = true
+    pub close_to_tray: bool = false
+}
+
+priv fn ensure_pre_blood_backup(db_path: str) needs { std.sys.Fs } {
+    if !fs_exists_quiet(db_path) { return }
+    let bak = "${db_path}.pre-blood.bak"
+    if fs_exists_quiet(bak) { return }
+    let _ = try { std.sys.Fs.copy_file(db_path, bak)?; 1u64 } catch { std.sys.IoError { .. } => 0u64 }
+}
+
+priv fn pick_production_workspace(config_root: str, preferred_id: str) -> (str, str) needs { std.sys.Fs } {
+    let ws_base = std.path.join(config_root, "workspaces")
+    if !preferred_id.is_empty() {
+        let d = std.path.join(ws_base, preferred_id)
+        if fs_exists_quiet(std.path.join(d, "huiyu.sqlite3")) {
+            return (preferred_id.clone(), d)
+        }
+    }
+    // 1. Check workspace-active.json
+    if fs_read_text_opt(std.path.join(config_root, "workspace-active.json")) is .Some(raw) {
+        let dec: Option<WorkspacePointerJson> = try { .Some(std.json.decode<WorkspacePointerJson>(raw)?) } catch { std.json.Bad { .. } => .None }
+        if dec is .Some(p) && !p.workspace_id.is_empty() {
+            let d = std.path.join(ws_base, p.workspace_id)
+            if fs_exists_quiet(std.path.join(d, "huiyu.sqlite3")) {
+                return (p.workspace_id, d)
+            }
+        }
+    }
+    // 2. Scan workspaces/* and prefer one with existing media/objects (real user artworks)
+    let entries_opt: Option<Vec<std.sys.DirEntry>> = try { .Some(std.sys.Fs.list(ws_base)?) } catch { std.sys.IoError { .. } => .None }
+    let fallback_id = ""
+    let fallback_dir = ""
+    if entries_opt is .Some(entries) {
+        for i in 0u64..entries.len() {
+            let name = entries[i].name.clone()
+            let cand_dir = std.path.join(ws_base, name)
+            let db_file = std.path.join(cand_dir, "huiyu.sqlite3")
+            if fs_exists_quiet(db_file) {
+                let objs_dir = std.path.join(std.path.join(cand_dir, "media"), "objects")
+                let has_objs = try {
+                    let sub = std.sys.Fs.list(objs_dir)?
+                    !sub.is_empty()
+                } catch {
+                    std.sys.IoError { .. } => false
+                }
+                if has_objs {
+                    return (name, cand_dir)
+                }
+                if fallback_id.is_empty() {
+                    fallback_id = name
+                    fallback_dir = cand_dir
+                }
+            }
+        }
+    }
+    // 3. Check workspace-candidate.json
+    if fs_read_text_opt(std.path.join(config_root, "workspace-candidate.json")) is .Some(raw) {
+        let dec: Option<WorkspacePointerJson> = try { .Some(std.json.decode<WorkspacePointerJson>(raw)?) } catch { std.json.Bad { .. } => .None }
+        if dec is .Some(p) && !p.workspace_id.is_empty() {
+            let d = std.path.join(ws_base, p.workspace_id)
+            if fs_exists_quiet(std.path.join(d, "huiyu.sqlite3")) {
+                return (p.workspace_id, d)
+            }
+        }
+    }
+    if !fallback_id.is_empty() {
+        return (fallback_id, fallback_dir)
+    }
+    let def_id = "blood-main"
+    (def_id, std.path.join(ws_base, def_id))
+}
+
+priv fn load_installed_app_config(path: str) -> Option<InstalledAppConfig> needs { std.sys.Fs } {
+    if !fs_exists_quiet(path) {
+        return .None
+    }
+    try {
+        let raw = std.sys.Fs.read_text(path)?
+        .Some(std.json.decode<InstalledAppConfig>(raw)?)
+    } catch {
+        std.sys.IoError { .. } => .None
+        std.Malformed { .. } => .None
+        std.json.Bad { .. } => .None
+    }
+}
+
 pub fn main() -> u8 fails { std.sys.IoError } {
     provide {
         std.sys.SystemStdio,
@@ -488,21 +803,37 @@ pub fn main() -> u8 fails { std.sys.IoError } {
     } {
         let args = std.os.args()
         let smoke_mode = false
-        let url = "http://127.0.0.1:18810/"
+        let url = "http://127.0.0.1:3124/"
         let loader_dll = std.sys.Env.var("HUIYU_WEBVIEW2_LOADER") ?? ""
         let user_data_dir = ""
         let state_dir = ""
+        let config_root = ""
+        let ai_workspace_dir = ""
         let gateway_cmd = ""
-        let workspace_id = "blood-v01"
-        let runtime_epoch = "blood-v01-epoch-1"
+        let workspace_id = "blood-main"
+        let runtime_epoch = "blood-main-epoch-1"
         let workspace_token = "blood_v01_workspace_session_token_000000001"
         let enable_tray = false
         let close_to_tray = false
+        let app_config_path = ""
+        let auto_boot = false
+
+        // Zero-arg double-click desktop app boot: directly attaches to production `%APPDATA%\com.aics.studio`
+        if args.is_empty() {
+            auto_boot = true
+            if get_exe_dir() is .Some(exe_dir) {
+                app_config_path = std.path.join(exe_dir, "huiyu-app.json")
+            }
+        }
 
         let i: u64 = 0u64
         while i < args.len() {
             let a = args[i]
-            if a == "--smoke-test" && i + 1u64 < args.len() {
+            if a == "--app-config" && i + 1u64 < args.len() {
+                app_config_path = args[i + 1u64].clone()
+                auto_boot = true
+                i += 2u64
+            } else if a == "--smoke-test" && i + 1u64 < args.len() {
                 smoke_mode = true
                 url = args[i + 1u64].clone()
                 i += 2u64
@@ -542,11 +873,153 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             }
         }
 
+        if auto_boot {
+            let cfg = load_installed_app_config(app_config_path) ?? InstalledAppConfig {}
+            let exe_dir = get_exe_dir() ?? "."
+
+            // 1. Resolve production `%APPDATA%\com.aics.studio` config root
+            let env_cfg_root = std.sys.Env.var("AICS_DESKTOP_CONFIG_ROOT") ?? ""
+            config_root = if !env_cfg_root.is_empty() {
+                env_cfg_root
+            } else if !cfg.config_root.is_empty() {
+                cfg.config_root.clone()
+            } else {
+                match std.sys.Env.var("APPDATA") {
+                    .Some(ap) => std.path.join(ap, "com.aics.studio")
+                    .None => exe_dir.clone()
+                }
+            }
+            let runtime_root = std.path.join(config_root, "gateway")
+
+            // 2. Resolve port from `<config_root>\desktop-gateway.json` (default 3124 for 100% WebView2 origin continuity)
+            let port: u64 = if cfg.port > 0u64 && cfg.port <= 65535u64 {
+                cfg.port
+            } else {
+                let p_opt = fs_read_text_opt(std.path.join(config_root, "desktop-gateway.json"))
+                match p_opt {
+                    .Some(raw) => {
+                        let dec: Option<GatewayPortJson> = try { .Some(std.json.decode<GatewayPortJson>(raw)?) } catch { std.json.Bad { .. } => .None }
+                        match dec {
+                            .Some(g) => if g.port > 0u64 && g.port <= 65535u64 { g.port } else { 3124u64 }
+                            .None => 3124u64
+                        }
+                    }
+                    .None => 3124u64
+                }
+            }
+            url = "http://127.0.0.1:${port}/"
+
+            // 3. Resolve WebView2Loader.dll & real `%LOCALAPPDATA%\com.aics.studio\EBWebView` profile
+            if loader_dll.is_empty() {
+                loader_dll = std.path.join(exe_dir, "WebView2Loader.dll")
+            }
+            let env_wv = std.sys.Env.var("AICS_DESKTOP_WEBVIEW_DIR") ?? ""
+            user_data_dir = if !env_wv.is_empty() {
+                env_wv
+            } else if !cfg.webview_dir.is_empty() {
+                cfg.webview_dir.clone()
+            } else if cfg.production_mode {
+                match std.sys.Env.var("LOCALAPPDATA") {
+                    .Some(la) => std.path.join(std.path.join(la, "com.aics.studio"), "EBWebView")
+                    .None => std.path.join(config_root, "EBWebView")
+                }
+            } else {
+                std.path.join(config_root, "webview2-profile")
+            }
+            state_dir = config_root.clone()
+            let _ = try { std.sys.Fs.make_dir_all(user_data_dir)?; true } catch { std.sys.IoError { .. } => false }
+            let _ = try { std.sys.Fs.make_dir_all(state_dir)?; true } catch { std.sys.IoError { .. } => false }
+
+            // 4. Resolve AI workspace (`ai-workspace.json`) & models directory
+            ai_workspace_dir = if !cfg.ai_workspace_dir.is_empty() {
+                cfg.ai_workspace_dir.clone()
+            } else {
+                match fs_read_text_opt(std.path.join(config_root, "ai-workspace.json")) {
+                    .Some(raw) => {
+                        let dec: Option<AiWorkspaceJson> = try { .Some(std.json.decode<AiWorkspaceJson>(raw)?) } catch { std.json.Bad { .. } => .None }
+                        match dec { .Some(a) => a.root, .None => "" }
+                    }
+                    .None => ""
+                }
+            }
+            let models_dir = if !cfg.models_dir.is_empty() {
+                cfg.models_dir.clone()
+            } else if !ai_workspace_dir.is_empty() {
+                std.path.join(std.path.join(ai_workspace_dir, "inference"), "models")
+            } else {
+                "E:\\code\\2\\lora\\AI\\inference\\models"
+            }
+
+            // 5. Resolve production workspace DB (`workspaces\<id>\huiyu.sqlite3`) & live catalog DB (`gateway\content\catalog.sqlite`)
+            let (resolved_ws_id, ws_root) = if !cfg.workspace_dir.is_empty() {
+                (if !cfg.workspace_id.is_empty() { cfg.workspace_id.clone() } else { "blood-main" }, cfg.workspace_dir.clone())
+            } else {
+                pick_production_workspace(config_root, cfg.workspace_id)
+            }
+            workspace_id = resolved_ws_id
+            let _ = try { std.sys.Fs.make_dir_all(ws_root)?; true } catch { std.sys.IoError { .. } => false }
+            ensure_pre_blood_backup(std.path.join(ws_root, "huiyu.sqlite3"))
+
+            let catalog_path = if !cfg.catalog_path.is_empty() {
+                cfg.catalog_path.clone()
+            } else {
+                std.path.join(std.path.join(runtime_root, "content"), "catalog.sqlite")
+            }
+            if cfg.catalog_read_write {
+                ensure_pre_blood_backup(catalog_path)
+            }
+
+            // 6. Resolve sibling layout (`Resources\{dist,assets,data}` & `Engine\huiyu-runtime.exe`, falling back to flat layout)
+            let res_dir = std.path.join(exe_dir, "Resources")
+            let dist_dir = if !cfg.dist_dir.is_empty() {
+                cfg.dist_dir.clone()
+            } else if fs_exists_quiet(std.path.join(std.path.join(res_dir, "dist"), "index.html")) {
+                std.path.join(res_dir, "dist")
+            } else {
+                std.path.join(exe_dir, "dist")
+            }
+            let assets_dir = if !cfg.assets_dir.is_empty() {
+                cfg.assets_dir.clone()
+            } else if fs_exists_quiet(std.path.join(res_dir, "assets")) {
+                std.path.join(res_dir, "assets")
+            } else {
+                std.path.join(exe_dir, "assets")
+            }
+            let data_dir = if !cfg.data_dir.is_empty() {
+                cfg.data_dir.clone()
+            } else if fs_exists_quiet(std.path.join(res_dir, "data")) {
+                std.path.join(res_dir, "data")
+            } else {
+                std.path.join(exe_dir, "data")
+            }
+            let eng_gw = std.path.join(std.path.join(exe_dir, "Engine"), "huiyu-runtime.exe")
+            let gw_exe = if fs_exists_quiet(eng_gw) {
+                eng_gw
+            } else {
+                std.path.join(exe_dir, "huiyu_http_slice.exe")
+            }
+
+            workspace_token = generate_session_token43()
+            let now_ms = std.sys.Clock.now() / 1_000_000u64
+            runtime_epoch = "blood-main-${now_ms}"
+            enable_tray = cfg.tray
+            close_to_tray = cfg.close_to_tray
+            let cat_flag = if cfg.catalog_read_write { "--live-rw" } else { "--live" }
+            let extra_flags = "--dist \"${dist_dir}\" --assets-dir \"${assets_dir}\" --data-dir \"${data_dir}\" --runtime-root \"${runtime_root}\" --ai-workspace-dir \"${ai_workspace_dir}\" --workspace-dir \"${ws_root}\" --models-dir \"${models_dir}\" --workspace-token ${workspace_token} --workspace-id ${workspace_id} --runtime-epoch ${runtime_epoch}"
+            if !catalog_path.is_empty() && fs_exists_quiet(catalog_path) {
+                gateway_cmd = "\"${gw_exe}\" ${port} ${cat_flag} \"${catalog_path}\" ${extra_flags}"
+            } else {
+                gateway_cmd = "\"${gw_exe}\" ${port} ${extra_flags}"
+            }
+        }
+
         let launch = ShellLaunchOptions {
             url,
             loader_dll,
             user_data_dir,
             state_dir,
+            config_root,
+            ai_workspace_dir,
             workspace_id,
             runtime_epoch,
             workspace_token,
@@ -558,6 +1031,7 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             if !gateway_cmd.is_empty() {
                 let gw = ChildGateway.spawn(gateway_cmd)?
                 defer ChildGateway.stop(move gw)
+                std.sys.Clock.sleep(std.time.millis(250i64))
                 run_shell_loop(launch)?
             } else {
                 run_shell_loop(launch)?

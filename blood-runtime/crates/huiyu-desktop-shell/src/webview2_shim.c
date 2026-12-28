@@ -30,6 +30,8 @@
 #define TRAY_CMD_TOGGLE_COMPANION 40002
 #define TRAY_CMD_QUIT 40003
 
+static HICON load_sibling_app_icon(int size_px);
+
 // ---------------------------------------------------------------------------
 // 1. Verified WebView2 COM VTable Declarations (x64 Windows ABI, webview2-com-sys 0.39.1)
 // ---------------------------------------------------------------------------
@@ -682,6 +684,12 @@ int32_t huiyu_shell_create(
     w->dpi = GetDpiForWindow(w->hwnd);
     if (w->dpi == 0) w->dpi = 96;
 
+    // Apply sibling icon.ico to titlebar, taskbar, Alt+Tab, and system tray when present
+    HICON h_icon_big = load_sibling_app_icon(48);
+    HICON h_icon_small = load_sibling_app_icon(16);
+    if (h_icon_big) SendMessageW(w->hwnd, WM_SETICON, ICON_BIG, (LPARAM)h_icon_big);
+    if (h_icon_small) SendMessageW(w->hwnd, WM_SETICON, ICON_SMALL, (LPARAM)h_icon_small);
+
     if (w->is_companion) {
         MARGINS margins = { -1, -1, -1, -1 };
         DwmExtendFrameIntoClientArea(w->hwnd, &margins);
@@ -695,8 +703,8 @@ int32_t huiyu_shell_create(
         nid.uID = 1;
         nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
         nid.uCallbackMessage = WM_HUIYU_TRAY;
-        nid.hIcon = LoadIconW(NULL, MAKEINTRESOURCEW(32512));
-        wcsncpy_s(nid.szTip, sizeof(nid.szTip) / sizeof(wchar_t), L"\x7ED8\x9047 \x00B7 HUIYU (Blood Shell)", _TRUNCATE);
+        nid.hIcon = h_icon_small ? h_icon_small : (h_icon_big ? h_icon_big : LoadIconW(NULL, MAKEINTRESOURCEW(32512)));
+        wcsncpy_s(nid.szTip, sizeof(nid.szTip) / sizeof(wchar_t), L"\x7ED8\x9047 \x00B7 HUIYU (Blood)", _TRUNCATE);
         if (Shell_NotifyIconW(NIM_ADD, &nid)) {
             w->tray_added = 1;
         }
@@ -1135,7 +1143,282 @@ void huiyu_shell_destroy(uint64_t handle) {
     free(w);
 }
 
-// ---------------------------------------------------------------------------
+static int get_exe_dir_wide(wchar_t *out_dir, size_t cap) {
+    if (!out_dir || cap < 4) return 0;
+    DWORD n = GetModuleFileNameW(NULL, out_dir, (DWORD)cap);
+    if (n == 0 || n >= cap) return 0;
+    while (n > 0 && out_dir[n - 1] != L'\\' && out_dir[n - 1] != L'/') {
+        n--;
+    }
+    if (n > 0) n--;
+    out_dir[n] = L'\0';
+    return (int)n;
+}
+
+static HICON load_sibling_app_icon(int size_px) {
+    wchar_t dir[MAX_PATH];
+    if (get_exe_dir_wide(dir, MAX_PATH) <= 0) return NULL;
+    wchar_t ico_path[MAX_PATH + 32];
+    _snwprintf_s(ico_path, MAX_PATH + 32, _TRUNCATE, L"%ls\\icon.ico", dir);
+    HICON h = (HICON)LoadImageW(NULL, ico_path, IMAGE_ICON, size_px, size_px, LR_LOADFROMFILE);
+    if (h) return h;
+    _snwprintf_s(ico_path, MAX_PATH + 32, _TRUNCATE, L"%ls\\System\\Icons\\Huiyu.ico", dir);
+    return (HICON)LoadImageW(NULL, ico_path, IMAGE_ICON, size_px, size_px, LR_LOADFROMFILE);
+}
+
+int32_t huiyu_shell_start_drag(uint64_t handle) {
+    if (!handle) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    if (!w->hwnd) return -2;
+    ReleaseCapture();
+    SendMessageW(w->hwnd, WM_NCLBUTTONDOWN, HTCAPTION, 0);
+    return 0;
+}
+
+typedef struct {
+    DWORD lStructSize;
+    HWND hwndOwner;
+    HINSTANCE hInstance;
+    LPCWSTR lpstrFilter;
+    LPWSTR lpstrCustomFilter;
+    DWORD nMaxCustFilter;
+    DWORD nFilterIndex;
+    LPWSTR lpstrFile;
+    DWORD nMaxFile;
+    LPWSTR lpstrFileTitle;
+    DWORD nMaxFileTitle;
+    LPCWSTR lpstrInitialDir;
+    LPCWSTR lpstrTitle;
+    DWORD Flags;
+    WORD nFileOffset;
+    WORD nFileExtension;
+    LPCWSTR lpstrDefExt;
+    LPARAM lCustData;
+    void *lpfnHook;
+    LPCWSTR lpTemplateName;
+    void *pvReserved;
+    DWORD dwReserved;
+    DWORD FlagsEx;
+} OpenFileNameWMin;
+typedef BOOL (WINAPI *FnGetSaveFileNameW)(OpenFileNameWMin *);
+
+int32_t huiyu_shell_save_file_dialog(
+    uint64_t handle,
+    const uint8_t *title_ptr, int32_t title_len,
+    const uint8_t *def_name_ptr, int32_t def_name_len,
+    uint8_t *out_path, int32_t out_cap
+) {
+    if (!out_path || out_cap <= 0) return -1;
+    HWND owner = NULL;
+    if (handle) {
+        ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+        owner = w->hwnd;
+    }
+    HMODULE h_dlg = LoadLibraryW(L"comdlg32.dll");
+    if (!h_dlg) return -2;
+    FnGetSaveFileNameW fn = (FnGetSaveFileNameW)GetProcAddress(h_dlg, "GetSaveFileNameW");
+    if (!fn) { FreeLibrary(h_dlg); return -3; }
+
+    wchar_t file_buf[4096];
+    memset(file_buf, 0, sizeof(file_buf));
+    if (def_name_ptr && def_name_len > 0) {
+        wchar_t *wdef = utf8_to_wide((const char *)def_name_ptr, (size_t)def_name_len);
+        if (wdef) {
+            wcsncpy_s(file_buf, 4096, wdef, _TRUNCATE);
+            free(wdef);
+        }
+    }
+    wchar_t *wtitle = (title_ptr && title_len > 0) ? utf8_to_wide((const char *)title_ptr, (size_t)title_len) : NULL;
+    static const wchar_t kFilter[] = L"PNG Image (*.png)\0*.png\0WebP Image (*.webp)\0*.webp\0JPEG Image (*.jpg;*.jpeg)\0*.jpg;*.jpeg\0All Files (*.*)\0*.*\0\0";
+
+    OpenFileNameWMin ofn;
+    memset(&ofn, 0, sizeof(ofn));
+    ofn.lStructSize = (DWORD)sizeof(ofn);
+    ofn.hwndOwner = owner;
+    ofn.lpstrFilter = kFilter;
+    ofn.nFilterIndex = 1;
+    ofn.lpstrFile = file_buf;
+    ofn.nMaxFile = 4096;
+    ofn.lpstrTitle = wtitle ? wtitle : L"\x4FDD\x5B58\x56FE\x7247";
+    ofn.lpstrDefExt = L"png";
+    ofn.Flags = 0x00000002u | 0x00000800u | 0x00000008u; // OFN_OVERWRITEPROMPT | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR
+
+    BOOL ok = fn(&ofn);
+    free(wtitle);
+    FreeLibrary(h_dlg);
+    if (!ok) return 0;
+
+    int need = WideCharToMultiByte(CP_UTF8, 0, file_buf, -1, NULL, 0, NULL, NULL);
+    if (need <= 1 || need - 1 > out_cap) return -4;
+    int written = WideCharToMultiByte(CP_UTF8, 0, file_buf, -1, (char *)out_path, out_cap, NULL, NULL);
+    return written > 0 ? (int32_t)(written - 1) : -5;
+}
+
+static int b64_dec_val(uint8_t c) {
+    if (c >= 'A' && c <= 'Z') return c - 'A';
+    if (c >= 'a' && c <= 'z') return c - 'a' + 26;
+    if (c >= '0' && c <= '9') return c - '0' + 52;
+    if (c == '+' || c == '-') return 62;
+    if (c == '/' || c == '_') return 63;
+    return -1;
+}
+
+int32_t huiyu_shell_append_file_b64(
+    const uint8_t *path_ptr, int32_t path_len,
+    const uint8_t *b64_ptr, int32_t b64_len,
+    int32_t truncate_first
+) {
+    if (!path_ptr || path_len <= 0) return -1;
+    wchar_t *wpath = utf8_to_wide((const char *)path_ptr, (size_t)path_len);
+    if (!wpath) return -2;
+    DWORD disp = truncate_first ? CREATE_ALWAYS : OPEN_ALWAYS;
+    HANDLE hf = CreateFileW(wpath, GENERIC_WRITE, 0, NULL, disp, FILE_ATTRIBUTE_NORMAL, NULL);
+    free(wpath);
+    if (hf == INVALID_HANDLE_VALUE) return -3;
+    if (!truncate_first) {
+        SetFilePointer(hf, 0, NULL, FILE_END);
+    }
+    if (b64_ptr && b64_len > 0) {
+        uint8_t *raw = (uint8_t *)malloc((size_t)b64_len);
+        if (!raw) { CloseHandle(hf); return -4; }
+        size_t out_n = 0;
+        uint32_t acc = 0;
+        int bits = 0;
+        for (int32_t i = 0; i < b64_len; i++) {
+            int v = b64_dec_val(b64_ptr[i]);
+            if (v < 0) continue;
+            acc = (acc << 6) | (uint32_t)v;
+            bits += 6;
+            if (bits >= 8) {
+                bits -= 8;
+                raw[out_n++] = (uint8_t)((acc >> bits) & 0xFFu);
+            }
+        }
+        DWORD written = 0;
+        BOOL wok = out_n == 0 ? TRUE : WriteFile(hf, raw, (DWORD)out_n, &written, NULL);
+        free(raw);
+        CloseHandle(hf);
+        return (wok && written == (DWORD)out_n) ? (int32_t)written : -5;
+    }
+    CloseHandle(hf);
+    return 0;
+}
+
+typedef struct {
+    DWORD cbData;
+    BYTE *pbData;
+} CryptoBlobMin;
+typedef BOOL (WINAPI *FnCryptProtectData)(CryptoBlobMin *, LPCWSTR, CryptoBlobMin *, PVOID, PVOID, DWORD, CryptoBlobMin *);
+typedef BOOL (WINAPI *FnCryptUnprotectData)(CryptoBlobMin *, LPWSTR *, CryptoBlobMin *, PVOID, PVOID, DWORD, CryptoBlobMin *);
+
+static int hex_nibble(uint8_t c) {
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    return -1;
+}
+
+int32_t huiyu_shell_dpapi_crypt(
+    const uint8_t *in_ptr, int32_t in_len,
+    int32_t protect_flag,
+    uint8_t *out_buf, int32_t out_cap
+) {
+    if (!in_ptr || in_len <= 0 || !out_buf || out_cap <= 0) return -1;
+    HMODULE hc = LoadLibraryW(L"crypt32.dll");
+    if (!hc) return -2;
+    if (protect_flag) {
+        FnCryptProtectData fn = (FnCryptProtectData)GetProcAddress(hc, "CryptProtectData");
+        if (!fn) { FreeLibrary(hc); return -3; }
+        CryptoBlobMin inp = { (DWORD)in_len, (BYTE *)in_ptr };
+        CryptoBlobMin outp = { 0, NULL };
+        BOOL ok = fn(&inp, L"HUIYU_CHAT_CRED", NULL, NULL, NULL, 1u, &outp); // CRYPTPROTECT_UI_FORBIDDEN
+        FreeLibrary(hc);
+        if (!ok || !outp.pbData) return -4;
+        int32_t need = (int32_t)(outp.cbData * 2u);
+        if (need > out_cap) { LocalFree(outp.pbData); return -5; }
+        static const char kHex[] = "0123456789abcdef";
+        for (DWORD i = 0; i < outp.cbData; i++) {
+            out_buf[i * 2] = (uint8_t)kHex[(outp.pbData[i] >> 4) & 0xF];
+            out_buf[i * 2 + 1] = (uint8_t)kHex[outp.pbData[i] & 0xF];
+        }
+        LocalFree(outp.pbData);
+        return need;
+    } else {
+        FnCryptUnprotectData fn = (FnCryptUnprotectData)GetProcAddress(hc, "CryptUnprotectData");
+        if (!fn) { FreeLibrary(hc); return -3; }
+        if ((in_len & 1) != 0) { FreeLibrary(hc); return -6; }
+        DWORD raw_len = (DWORD)(in_len / 2);
+        BYTE *raw = (BYTE *)malloc(raw_len);
+        if (!raw) { FreeLibrary(hc); return -7; }
+        for (DWORD i = 0; i < raw_len; i++) {
+            int hi = hex_nibble(in_ptr[i * 2]);
+            int lo = hex_nibble(in_ptr[i * 2 + 1]);
+            if (hi < 0 || lo < 0) { free(raw); FreeLibrary(hc); return -8; }
+            raw[i] = (BYTE)((hi << 4) | lo);
+        }
+        CryptoBlobMin inp = { raw_len, raw };
+        CryptoBlobMin outp = { 0, NULL };
+        BOOL ok = fn(&inp, NULL, NULL, NULL, NULL, 1u, &outp);
+        free(raw);
+        FreeLibrary(hc);
+        if (!ok || !outp.pbData) return -9;
+        if ((int32_t)outp.cbData > out_cap) { LocalFree(outp.pbData); return -5; }
+        memcpy(out_buf, outp.pbData, outp.cbData);
+        int32_t res = (int32_t)outp.cbData;
+        LocalFree(outp.pbData);
+        return res;
+    }
+}
+
+int32_t huiyu_shell_exe_dir(uint8_t *out_buf, int32_t out_cap) {
+    if (!out_buf || out_cap <= 0) return -1;
+    wchar_t wdir[MAX_PATH];
+    if (get_exe_dir_wide(wdir, MAX_PATH) <= 0) return -2;
+    int need = WideCharToMultiByte(CP_UTF8, 0, wdir, -1, NULL, 0, NULL, NULL);
+    if (need <= 1 || need - 1 > out_cap) return -3;
+    int written = WideCharToMultiByte(CP_UTF8, 0, wdir, -1, (char *)out_buf, out_cap, NULL, NULL);
+    return written > 0 ? (int32_t)(written - 1) : -4;
+}
+
+typedef BOOLEAN (WINAPI *FnRtlGenRandom)(PVOID, ULONG);
+
+int32_t huiyu_shell_random_token43(uint8_t *out_buf, int32_t out_cap) {
+    if (!out_buf || out_cap < 43) return -1;
+    uint8_t raw[32];
+    int got_rand = 0;
+    HMODULE h_adv = LoadLibraryW(L"advapi32.dll");
+    if (h_adv) {
+        FnRtlGenRandom fn = (FnRtlGenRandom)GetProcAddress(h_adv, "SystemFunction036");
+        if (fn && fn(raw, 32)) got_rand = 1;
+        FreeLibrary(h_adv);
+    }
+    if (!got_rand) {
+        LARGE_INTEGER pc;
+        QueryPerformanceCounter(&pc);
+        uint64_t s = (uint64_t)pc.QuadPart ^ ((uint64_t)GetCurrentProcessId() << 32) ^ (uint64_t)GetTickCount64();
+        for (int i = 0; i < 32; i++) {
+            s ^= s >> 12; s ^= s << 25; s ^= s >> 27;
+            raw[i] = (uint8_t)((s * 2685821657736338717ULL) >> 56);
+        }
+    }
+    static const char kB64[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    int pos = 0;
+    for (int i = 0; i < 30; i += 3) {
+        uint32_t v = ((uint32_t)raw[i] << 16) | ((uint32_t)raw[i + 1] << 8) | (uint32_t)raw[i + 2];
+        out_buf[pos++] = (uint8_t)kB64[(v >> 18) & 63];
+        out_buf[pos++] = (uint8_t)kB64[(v >> 12) & 63];
+        out_buf[pos++] = (uint8_t)kB64[(v >> 6) & 63];
+        out_buf[pos++] = (uint8_t)kB64[v & 63];
+    }
+    // Last 2 bytes (raw[30], raw[31]) -> 3 base64url chars (total 43)
+    uint32_t tail = ((uint32_t)raw[30] << 16) | ((uint32_t)raw[31] << 8);
+    out_buf[pos++] = (uint8_t)kB64[(tail >> 18) & 63];
+    out_buf[pos++] = (uint8_t)kB64[(tail >> 12) & 63];
+    out_buf[pos++] = (uint8_t)kB64[(tail >> 6) & 63];
+    return pos;
+}
+
+    // ---------------------------------------------------------------------------
 // 6. Kill-On-Close Child Process Helper (embedded Blood HTTP Gateway)
 // ---------------------------------------------------------------------------
 

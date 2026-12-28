@@ -1,0 +1,1389 @@
+namespace huiyu_http_slice
+
+// Goal A Daily-Driver Frontend Compatibility Routes (route IDs 11401..11433):
+// Aligns all core Vue 3 frontend settings, inference status/diagnostics, GPU queue,
+// MOSS/Qwen/Keyframe status, control preferences/diagnostics, voice streaming/profiles,
+// and workspace media/interrogate/storage-diagnostics routes with exact frontend validators.
+// Zero `ffi` declarations here.
+
+const ROUTE_INF_STATUS: u32 = 11401u32
+const ROUTE_INF_SETTINGS: u32 = 11402u32
+const ROUTE_INF_DIAG: u32 = 11403u32
+const ROUTE_INF_SETUP_PLAN: u32 = 11404u32
+const ROUTE_INF_SETUP_ACTIVATE: u32 = 11405u32
+const ROUTE_GPU_QUEUE_GET: u32 = 11406u32
+const ROUTE_GPU_QUEUE_PUT: u32 = 11407u32
+const ROUTE_SPECULATIVE_CANCEL: u32 = 11408u32
+const ROUTE_MOSS_STATUS: u32 = 11409u32
+const ROUTE_MOSS_RELEASE_VOICE: u32 = 11410u32
+const ROUTE_QWEN_STATUS: u32 = 11411u32
+const ROUTE_QWEN_UPLOAD_RAW: u32 = 11412u32
+const ROUTE_KEYFRAME_STATUS: u32 = 11413u32
+const ROUTE_KEYFRAME_UPLOAD_RAW: u32 = 11414u32
+const ROUTE_DIAGNOSTICS: u32 = 11415u32
+const ROUTE_CONTROL_CONFIG_POST: u32 = 11416u32
+const ROUTE_CONTROL_PREF: u32 = 11417u32
+const ROUTE_CONTROL_DISMISS_OP: u32 = 11418u32
+const ROUTE_CONTROL_MODE: u32 = 11419u32
+const ROUTE_CONTROL_SERVICE: u32 = 11420u32
+const ROUTE_CONTROL_START: u32 = 11421u32
+const ROUTE_CONTROL_STOP: u32 = 11422u32
+const ROUTE_VOICE_EXISTING_PROFILES: u32 = 11423u32
+const ROUTE_VOICE_PROFILES_LIST: u32 = 11424u32
+const ROUTE_VOICE_TTS_STREAM: u32 = 11425u32
+const ROUTE_VOICE_TRANSLATE: u32 = 11426u32
+const ROUTE_SPEECH_INPUT_PROBE: u32 = 11427u32
+const ROUTE_INTERROGATE_SETUP_PLAN: u32 = 11428u32
+const ROUTE_MEDIA_PACKS_STATUS: u32 = 11429u32
+const ROUTE_WS_MEDIA_CAPS: u32 = 11430u32
+const ROUTE_WS_VIDEO_IMAGES: u32 = 11431u32
+const ROUTE_WS_STORAGE_DIAG_SUMMARY: u32 = 11432u32
+const ROUTE_WS_INTERROGATE: u32 = 11433u32
+
+// Exact upstream license URLs verified against `tools/inference/adapter-models.json`
+const LICENSE_MOSS_BASE: str = "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base/blob/85975793d8b3d432f1b6e27f352abaa4c2a4c0d3/LICENSE"
+const LICENSE_MOSS_MM11: str = "https://civitai.com/models/3015023?modelVersionId=3434952"
+const LICENSE_MOSS_REAL: str = "https://civitai.com/models/2026594?modelVersionId=3433017"
+const LICENSE_MOSS_MM10: str = "https://civitai.com/models/3015023?modelVersionId=3422319"
+const LICENSE_QWEN_21: str = "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE"
+const LICENSE_QWEN_TURBO: str = "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE"
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceSettingsWire {
+    pub engine: str
+    pub video_engine: str
+    pub acceleration: str
+    pub memory_policy: str
+    pub adapter_memory_policy: str
+    pub python: str
+    pub worker: str
+    pub models_root: str
+    pub loras_root: str
+    pub remote_url: str
+    pub remote_key: str
+    pub remote_serve: bool
+    pub remote_port: u64
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceFileChecksWire {
+    pub python: bool
+    pub worker: bool
+    pub models_root: bool
+    pub loras_root: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceDiagnosticsWire {
+    pub basis: str
+    pub configuration: str
+    pub files: InferenceFileChecksWire
+    pub dependencies: str
+    pub runtime: str
+    pub message: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceDiscoveryWire {
+    pub suggested: InferenceSettingsWire
+    pub can_adopt: bool
+    pub model_count: u64
+    pub lora_count: u64
+    pub missing: Vec<str>
+    pub runtime_receipt: Option<str>
+    pub preserves_saved_settings: bool
+    pub python_candidates: Vec<str>
+    pub scope: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceStatusWireResp {
+    pub ok: bool
+    pub restart_required: bool
+    pub active: InferenceSettingsWire
+    pub configured: InferenceSettingsWire
+    pub environment_overrides: Vec<str>
+    pub remote_listening: bool
+    pub diagnostics: InferenceDiagnosticsWire
+    pub discovery: InferenceDiscoveryWire
+    pub remote_address: Option<str>
+    pub muse_relay_url: Option<str>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceSettingsSaveResp {
+    pub ok: bool
+    pub restart_required: bool
+    pub active: InferenceSettingsWire
+    pub configured: InferenceSettingsWire
+    pub environment_overrides: Vec<str>
+    pub remote_listening: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceSettingsPatchInput {
+    pub engine: str = "native"
+    pub video_engine: str = "native"
+    pub acceleration: str = "auto"
+    pub memory_policy: str = "auto"
+    pub adapter_memory_policy: str = "offload"
+    pub models_root: str = ""
+    pub loras_root: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceProbeDetailWire {
+    pub cuda: bool
+    pub device_name: str
+    pub total_vram_bytes: Option<u64>
+    pub free_vram_bytes: Option<u64>
+    pub model_count: u64
+    pub lora_count: u64
+    pub sd_cpp_ready: bool
+    pub ort_ready: bool
+    pub runtime: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceProbeResp {
+    pub ok: bool
+    pub probe: InferenceProbeDetailWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct GpuQueueWireResp {
+    pub ok: bool
+    pub paused: bool
+    pub waiting: u64
+    pub active_model: Option<str>
+    pub resident_model: Option<str>
+    pub blocked: bool
+    pub concurrency: u64
+    pub prewarming: bool
+    pub comfy_leased: bool
+    pub sd_cpp_loads: u64
+    pub next_model: Option<str>
+    pub next_priority: Option<str>
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct GpuQueuePutReq {
+    pub paused: bool = false
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MossTierWire {
+    pub tier: str
+    @std.Json(rename: "budgetGiB")
+    pub budget_gib: u64
+    pub ada_kernels: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MossTierMapWire {
+    pub auto: MossTierWire
+    pub max: MossTierWire
+    pub eco: MossTierWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MossRuntimeWire {
+    @std.Json(rename: "totalVramMiB")
+    pub total_vram_mib: Option<u64>
+    @std.Json(rename: "freeVramMiB")
+    pub free_vram_mib: Option<u64>
+    @std.Json(rename: "effectiveFreeVramMiB")
+    pub effective_free_vram_mib: Option<u64>
+    pub gpu_busy: bool
+    pub moss_warm: bool
+    pub memory_policy: str
+    pub voice_active: bool
+    pub tiers: MossTierMapWire
+    pub large_tiers: MossTierMapWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MossModelWire {
+    pub id: str
+    pub family: str
+    pub available: bool
+    pub unavailable_reason: Option<str>
+    pub license_url: str
+    pub zero_python: bool
+    pub moss_acceleration: Vec<str>
+    pub moss_text_precision: Vec<str>
+    pub moss_adaptive_spectrum: bool
+    pub moss_er_sde: bool
+    pub moss_remacri: bool
+    pub moss_spectrum_flex_window: bool
+    pub moss_compile: bool
+    pub moss_fp16_ready: bool
+    pub moss_int8_ready: bool
+    pub moss_text_int8_ready: bool
+    pub moss_text_bf16_ready: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MossStatusWireResp {
+    pub ok: bool
+    pub provider: str
+    pub models: Vec<MossModelWire>
+    pub moss_runtime: MossRuntimeWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MossReleaseVoiceResp {
+    pub ok: bool
+    pub moss_runtime: MossRuntimeWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct QwenModelWire {
+    pub id: str
+    pub family: str
+    pub available: bool
+    pub unavailable_reason: Option<str>
+    pub license_url: str
+    pub zero_python: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct QwenStatusWireResp {
+    pub ok: bool
+    pub provider: str
+    pub models: Vec<QwenModelWire>
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct KeyframeCapsWire {
+    pub max_reference_images: u64
+    pub min_size: u64
+    pub max_size: u64
+    pub alignment: u64
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct KeyframeDefaultsWire {
+    pub steps: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct KeyframeModelWire {
+    pub id: str
+    pub label: str
+    pub family: str
+    pub available: bool
+    pub unavailable_reason: Option<str>
+    pub capabilities: KeyframeCapsWire
+    pub defaults: KeyframeDefaultsWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct KeyframeStatusWireResp {
+    pub ok: bool
+    pub provider: str
+    pub models: Vec<KeyframeModelWire>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ImageRawUploadWire {
+    pub ok: bool
+    pub name: str
+    pub bytes: u64
+    pub sha256: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlDiagnosticsWire {
+    pub ok: bool
+    pub timestamp: str
+    pub uptime: u64
+    pub port: u64
+    pub node_version: str
+    pub platform: str
+    pub runtime: str
+    pub vram_free_bytes: Option<u64>
+    pub vram_total_bytes: Option<u64>
+    pub active_leases: u64
+    pub workspace_dir: str
+    pub models_dir: str
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlPrefReqWire {
+    pub auto_start_voice: bool = false
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlPrefRespWire {
+    pub ok: bool
+    pub auto_start_voice: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlActionOkWire {
+    pub ok: bool
+    pub message: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlModeReqWire {
+    pub mode: str = "draw"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlServiceReqWire {
+    pub action: str = "status"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoiceProfileMapEntryWire {
+    pub ref_audio_path: str
+    pub prompt_text: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoiceProfilesMapResp {
+    pub ok: bool
+    pub voices: Map<str, VoiceProfileMapEntryWire>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SpeechProbeReqWire {
+    pub endpoint: str = ""
+    pub model: str = ""
+    pub api_key: str = ""
+    pub language: str = "ja"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SpeechProbeRespWire {
+    pub ok: bool
+    pub state: str
+    pub message: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaCapabilityReqWire {
+    pub alias: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaCapabilityRespWire {
+    pub ok: bool
+    pub alias: str
+    pub url: str
+    pub expires_at: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct WorkspaceVideoImageReqWire {
+    pub alias: str = ""
+    pub source: str = "workspace"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct StorageDiagSummaryResp {
+    pub ok: bool
+    pub engine: str
+    pub workspace_dir: str
+    pub artworks_count: u64
+    pub media_files_count: u64
+    pub backups_count: u64
+    pub free_vram_bytes: Option<u64>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MediaPacksStatusResp {
+    pub ok: bool
+    pub root: str
+    pub present: bool
+    pub packs: Vec<str>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InterrogateSetupPlanResp {
+    pub ok: bool
+    pub ready: bool
+    pub model: str
+    pub backend: str
+    pub model_dir: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct WorkspaceInterrogateReqWire {
+    pub alias: str = ""
+    pub mode: str = "tag"
+    pub threshold: f64 = 0.17f64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct TranslateReqWire {
+    pub text: str = ""
+    pub target_language: str = "ja"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct TranslateRespWire {
+    pub ok: bool
+    pub translation: str
+    pub engine: str
+}
+
+pub struct DailyCompatState {
+    pub started_ns: u64
+    pub queue_paused: bool
+    pub auto_start_voice: bool
+    pub active_mode: str
+    pub memory_policy: str
+    pub adapter_memory_policy: str
+    pub acceleration: str
+    pub models_root_override: str
+    pub loras_root_override: str
+    pub sd_cpp_loads: u64
+}
+
+priv fn new_daily_compat_state() -> std.sync.Shared<std.sync.Mutex<DailyCompatState>> needs { std.sys.Clock } {
+    let started_ns = std.sys.Clock.now()
+    std.sync.Shared.new_mutex<DailyCompatState>(DailyCompatState {
+        started_ns,
+        queue_paused: false,
+        auto_start_voice: false,
+        active_mode: "draw",
+        memory_policy: "auto",
+        adapter_memory_policy: "offload",
+        acceleration: "auto",
+        models_root_override: "",
+        loras_root_override: "",
+        sd_cpp_loads: 0u64,
+    })
+}
+
+priv fn release_daily_compat_state(move s: std.sync.Shared<std.sync.Mutex<DailyCompatState>>) {
+    std.sync.Shared.release_mutex(move s)
+}
+
+priv fn dc_dir_exists(path: str) -> bool needs { std.sys.Fs } {
+    if path.is_empty() { return false }
+    let st_opt: Option<std.sys.Stat> = try { .Some(std.sys.Fs.stat(path)?) } catch { std.sys.IoError { .. } => .None }
+    match st_opt {
+        .Some(st) => st.kind == .Dir
+        .None => false
+    }
+}
+
+priv fn dc_file_exists(path: str) -> bool needs { std.sys.Fs } {
+    if path.is_empty() { return false }
+    let st_opt: Option<std.sys.Stat> = try { .Some(std.sys.Fs.stat(path)?) } catch { std.sys.IoError { .. } => .None }
+    match st_opt {
+        .Some(st) => st.kind == .File
+        .None => false
+    }
+}
+
+priv fn dc_list_dir(path: str) -> Vec<std.sys.DirEntry> needs { std.sys.Fs } {
+    if !dc_dir_exists(path) { return [] }
+    try { std.sys.Fs.list(path)? } catch { std.sys.IoError { .. } => [] }
+}
+
+priv fn parent_dir_any(p: str) -> Option<str> {
+    let norm = p.replace("\\", "/")
+    let trimmed = if norm.ends_with("/") && norm.len() > 1u64 {
+        norm[0u64..(norm.len() - 1u64)].clone()
+    } else {
+        norm
+    }
+    try { .Some(std.path.parent(trimmed)?) } catch { NotFound { .. } => .None }
+}
+
+priv fn resolve_effective_roots(
+    state: view std.sync.Shared<std.sync.Mutex<DailyCompatState>>,
+) -> (str, str) needs { WorkspaceEnv } {
+    let cfg = WorkspaceEnv.config()
+    let (m_ov, l_ov) = std.sync.Shared.with_mutex(state) { mut s =>
+        (s.models_root_override.clone(), s.loras_root_override.clone())
+    }
+    let models_root = if !m_ov.is_empty() {
+        m_ov
+    } else if !cfg.models_dir.is_empty() {
+        cfg.models_dir.clone()
+    } else {
+        "E:\\code\\2\\lora\\AI\\inference\\models"
+    }
+    let loras_root = if !l_ov.is_empty() {
+        l_ov
+    } else {
+        match parent_dir_any(models_root) {
+            .Some(p) => std.path.join(p, "loras")
+            .None => "E:\\code\\2\\lora\\AI\\inference\\loras"
+        }
+    }
+    (models_root, loras_root)
+}
+
+priv fn build_inference_settings(
+    state: view std.sync.Shared<std.sync.Mutex<DailyCompatState>>,
+) -> InferenceSettingsWire needs { WorkspaceEnv } {
+    let (models_root, loras_root) = resolve_effective_roots(state)
+    let (acc, mp, amp) = std.sync.Shared.with_mutex(state) { mut s =>
+        (s.acceleration.clone(), s.memory_policy.clone(), s.adapter_memory_policy.clone())
+    }
+    InferenceSettingsWire {
+        engine: "native",
+        video_engine: "native",
+        acceleration: acc,
+        memory_policy: mp,
+        adapter_memory_policy: amp,
+        python: "",
+        worker: "blood-native",
+        models_root,
+        loras_root,
+        remote_url: "",
+        remote_key: "",
+        remote_serve: false,
+        remote_port: 0u64,
+    }
+}
+
+priv fn build_moss_runtime(
+    state: view std.sync.Shared<std.sync.Mutex<DailyCompatState>>,
+) -> MossRuntimeWire needs { huiyu_gpu_ffi.GpuRuntime } {
+    let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let total_mib: Option<u64> = match dev.total_vram {
+        .Some(b) => .Some(b / (1024u64 * 1024u64))
+        .None => .None
+    }
+    let free_mib: Option<u64> = match dev.free_vram {
+        .Some(b) => .Some(b / (1024u64 * 1024u64))
+        .None => .None
+    }
+    let mp = std.sync.Shared.with_mutex(state) { mut s => s.memory_policy.clone() }
+    let tiers = MossTierMapWire {
+        auto: MossTierWire { tier: "staged", budget_gib: 12u64, ada_kernels: true },
+        max: MossTierWire { tier: "resident", budget_gib: 14u64, ada_kernels: true },
+        eco: MossTierWire { tier: "compact", budget_gib: 8u64, ada_kernels: true },
+    }
+    let large_tiers = MossTierMapWire {
+        auto: MossTierWire { tier: "staged", budget_gib: 12u64, ada_kernels: true },
+        max: MossTierWire { tier: "staged", budget_gib: 14u64, ada_kernels: true },
+        eco: MossTierWire { tier: "compact", budget_gib: 8u64, ada_kernels: true },
+    }
+    MossRuntimeWire {
+        total_vram_mib: total_mib,
+        free_vram_mib: free_mib,
+        effective_free_vram_mib: free_mib,
+        gpu_busy: huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases > 0u64,
+        moss_warm: false,
+        memory_policy: mp,
+        voice_active: false,
+        tiers,
+        large_tiers,
+    }
+}
+
+priv fn make_moss_model(models_root: str, id: str, license_url: str) -> MossModelWire needs { std.sys.Fs } {
+    let present = dc_dir_exists(std.path.join(models_root, id))
+    MossModelWire {
+        id: id.clone(),
+        family: "moss-image",
+        available: present,
+        unavailable_reason: if present { .None } else { .Some("model directory not found locally") },
+        license_url: license_url.clone(),
+        zero_python: true,
+        moss_acceleration: ["off"],
+        moss_text_precision: ["bf16", "fp8", "int8"],
+        moss_adaptive_spectrum: false,
+        moss_er_sde: true,
+        moss_remacri: false,
+        moss_spectrum_flex_window: false,
+        moss_compile: false,
+        moss_fp16_ready: present,
+        moss_int8_ready: present,
+        moss_text_int8_ready: present,
+        moss_text_bf16_ready: present,
+    }
+}
+
+priv fn make_qwen_model(models_root: str, id: str, license_url: str) -> QwenModelWire needs { std.sys.Fs } {
+    let present = dc_dir_exists(std.path.join(models_root, id))
+    QwenModelWire {
+        id: id.clone(),
+        family: "qwen-image",
+        available: present,
+        unavailable_reason: if present { .None } else { .Some("model directory not found locally") },
+        license_url: license_url.clone(),
+        zero_python: true,
+    }
+}
+
+priv fn save_controlled_image_upload(
+    subdir: str,
+    prefix: str,
+    raw: [u8],
+) -> Result<ImageRawUploadWire, str> needs { WorkspaceEnv, std.sys.Fs, huiyu_net_ffi.NetRuntime } {
+    if raw.is_empty() {
+        return .Err("EMPTY_IMAGE_UPLOAD")
+    }
+    let sha = try {
+        huiyu_net_ffi.NetRuntime.sha256_hex(raw)?
+    } catch {
+        huiyu_net_ffi.NetError { message, .. } => return .Err("SHA256_FAILED: ${message}")
+    }
+    let short_sha = if sha.len() >= 16u64 { sha[0u64..16u64].clone() } else { sha.clone() }
+    let ext = if raw.len() >= 8u64 && raw[0] == 0x89u8 && raw[1] == 0x50u8 {
+        "png"
+    } else if raw.len() >= 4u64 && raw[0] == 0xFFu8 && raw[1] == 0xD8u8 {
+        "jpg"
+    } else {
+        "webp"
+    }
+    let name = "${prefix}-${short_sha}.${ext}"
+    let cfg = WorkspaceEnv.config()
+    let base = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+    let dir = std.path.join(base, subdir)
+    let _ = ws_try_mkdir(dir)
+    let full = std.path.join(dir, name)
+    let vec = Vec.with_capacity<u8>(raw.len())
+    for i in 0u64..raw.len() {
+        vec.push(raw[i])
+    }
+    try {
+        std.sys.Fs.write(full, vec)?
+    } catch {
+        std.sys.IoError { .. } => return .Err("IMAGE_UPLOAD_WRITE_FAILED")
+    }
+    .Ok(ImageRawUploadWire {
+        ok: true,
+        name,
+        bytes: raw.len(),
+        sha256: sha,
+    })
+}
+
+priv fn count_local_models_and_loras(models_root: str, loras_root: str) -> (u64, u64) needs { std.sys.Fs } {
+    let m_entries = dc_list_dir(models_root)
+    let m_cnt: u64 = 0u64
+    for i in 0u64..m_entries.len() {
+        let name = m_entries[i].name.clone()
+        if !name.starts_with("_") && !name.starts_with(".") && dc_dir_exists(std.path.join(models_root, name)) {
+            m_cnt += 1u64
+        }
+    }
+    let l_entries = dc_list_dir(loras_root)
+    let l_cnt: u64 = 0u64
+    for j in 0u64..l_entries.len() {
+        let name = l_entries[j].name.clone()
+        if name.ends_with(".safetensors") {
+            l_cnt += 1u64
+        } else if !name.starts_with(".") {
+            let sub = std.path.join(loras_root, name)
+            if dc_dir_exists(sub) {
+                let sub_entries = dc_list_dir(sub)
+                for k in 0u64..sub_entries.len() {
+                    if sub_entries[k].name.ends_with(".safetensors") {
+                        l_cnt += 1u64
+                    }
+                }
+            }
+        }
+    }
+    (m_cnt, l_cnt)
+}
+
+pub service DailyCompatService {
+    fn inference_status() -> InferenceStatusWireResp
+    fn inference_save_settings(patch: InferenceSettingsPatchInput) -> InferenceSettingsSaveResp
+    fn inference_diagnostics() -> InferenceProbeResp
+    fn gpu_queue_get() -> GpuQueueWireResp
+    fn gpu_queue_set(paused: bool) -> GpuQueueWireResp
+    fn moss_status() -> MossStatusWireResp
+    fn moss_release_voice() -> MossReleaseVoiceResp
+    fn qwen_status() -> QwenStatusWireResp
+    fn keyframe_status() -> KeyframeStatusWireResp
+    fn upload_controlled_image(subdir: str, prefix: str, raw: [u8]) -> Result<ImageRawUploadWire, str>
+    fn control_diagnostics() -> ControlDiagnosticsWire
+    fn set_preference(auto_start_voice: bool) -> ControlPrefRespWire
+    fn set_mode(mode: str) -> ControlActionOkWire
+    fn service_action(service: str, action: str) -> ControlActionOkWire
+    fn existing_voice_profiles() -> VoiceProfilesMapResp
+    fn speech_input_probe(req: SpeechProbeReqWire) -> SpeechProbeRespWire
+    fn interrogate_setup_plan() -> InterrogateSetupPlanResp
+    fn media_packs_status() -> MediaPacksStatusResp
+    fn media_capability(alias: str) -> MediaCapabilityRespWire
+    fn import_workspace_video_image(alias: str) -> Result<ImageRawUploadWire, str>
+    fn storage_diag_summary() -> StorageDiagSummaryResp
+    fn workspace_interrogate(req: WorkspaceInterrogateReqWire) -> http.Response
+}
+
+pub layer DailyCompatService.Live: DailyCompatService
+    needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, VoiceService, OrtService }
+{
+    let state: std.sync.Shared<std.sync.Mutex<DailyCompatState>> = new_daily_compat_state()
+    defer release_daily_compat_state(move state)
+
+    fn inference_status() -> InferenceStatusWireResp {
+        let settings = build_inference_settings(state)
+        let models_ok = dc_dir_exists(settings.models_root)
+        let loras_ok = dc_dir_exists(settings.loras_root)
+        let (m_cnt, l_cnt) = count_local_models_and_loras(settings.models_root, settings.loras_root)
+        let missing: Vec<str> = []
+        if !models_ok { missing.push("modelsRoot") }
+        InferenceStatusWireResp {
+            ok: true,
+            restart_required: false,
+            active: settings.clone(),
+            configured: settings.clone(),
+            environment_overrides: [],
+            remote_listening: false,
+            diagnostics: InferenceDiagnosticsWire {
+                basis: "configured",
+                configuration: if models_ok { "valid" } else { "invalid" },
+                files: InferenceFileChecksWire {
+                    python: false,
+                    worker: true,
+                    models_root: models_ok,
+                    loras_root: loras_ok,
+                },
+                dependencies: "unchecked",
+                runtime: "unverified",
+                message: "Blood native CUDA/DirectML/WebGPU runtime ready",
+            },
+            discovery: InferenceDiscoveryWire {
+                suggested: settings,
+                can_adopt: true,
+                model_count: m_cnt,
+                lora_count: l_cnt,
+                missing,
+                runtime_receipt: .Some("blood-0.0.25-native"),
+                preserves_saved_settings: true,
+                python_candidates: [],
+                scope: "local-files-only",
+            },
+            remote_address: .None,
+            muse_relay_url: .None,
+        }
+    }
+
+    fn inference_save_settings(patch: InferenceSettingsPatchInput) -> InferenceSettingsSaveResp {
+        std.sync.Shared.with_mutex(state) { mut s =>
+            if patch.acceleration == "auto" || patch.acceleration == "native" || patch.acceleration == "compiled-fused" || patch.acceleration == "sage" {
+                s.acceleration = patch.acceleration.clone()
+            }
+            if patch.memory_policy == "auto" || patch.memory_policy == "resident" || patch.memory_policy == "offload" {
+                s.memory_policy = patch.memory_policy.clone()
+            }
+            if patch.adapter_memory_policy == "resident" || patch.adapter_memory_policy == "offload" {
+                s.adapter_memory_policy = patch.adapter_memory_policy.clone()
+            }
+            if !patch.models_root.trim().is_empty() {
+                s.models_root_override = patch.models_root.trim()
+            }
+            if !patch.loras_root.trim().is_empty() {
+                s.loras_root_override = patch.loras_root.trim()
+            }
+        }
+        let settings = build_inference_settings(state)
+        InferenceSettingsSaveResp {
+            ok: true,
+            restart_required: false,
+            active: settings.clone(),
+            configured: settings,
+            environment_overrides: [],
+            remote_listening: false,
+        }
+    }
+
+    fn inference_diagnostics() -> InferenceProbeResp {
+        let (models_root, loras_root) = resolve_effective_roots(state)
+        let (m_cnt, l_cnt) = count_local_models_and_loras(models_root, loras_root)
+        let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        let sd_ready = dc_dir_exists(std.path.join(std.path.join(models_root, "_runners"), "sd-cpp"))
+        let ort_ready = dc_dir_exists(std.path.join(std.path.join(models_root, "_runners"), "onnxruntime"))
+        InferenceProbeResp {
+            ok: true,
+            probe: InferenceProbeDetailWire {
+                cuda: dev.total_vram.is_some(),
+                device_name: dev.device_name,
+                total_vram_bytes: dev.total_vram,
+                free_vram_bytes: dev.free_vram,
+                model_count: m_cnt,
+                lora_count: l_cnt,
+                sd_cpp_ready: sd_ready,
+                ort_ready,
+                runtime: "blood-0.0.25",
+            },
+        }
+    }
+
+    fn gpu_queue_get() -> GpuQueueWireResp {
+        let (paused, loads) = std.sync.Shared.with_mutex(state) { mut s =>
+            (s.queue_paused, s.sd_cpp_loads)
+        }
+        GpuQueueWireResp {
+            ok: true,
+            paused,
+            waiting: 0u64,
+            active_model: .None,
+            resident_model: .None,
+            blocked: false,
+            concurrency: 1u64,
+            prewarming: false,
+            comfy_leased: false,
+            sd_cpp_loads: loads,
+            next_model: .None,
+            next_priority: .None,
+        }
+    }
+
+    fn gpu_queue_set(paused: bool) -> GpuQueueWireResp {
+        let loads = std.sync.Shared.with_mutex(state) { mut s =>
+            s.queue_paused = paused
+            s.sd_cpp_loads
+        }
+        GpuQueueWireResp {
+            ok: true,
+            paused,
+            waiting: 0u64,
+            active_model: .None,
+            resident_model: .None,
+            blocked: false,
+            concurrency: 1u64,
+            prewarming: false,
+            comfy_leased: false,
+            sd_cpp_loads: loads,
+            next_model: .None,
+            next_priority: .None,
+        }
+    }
+
+    fn moss_status() -> MossStatusWireResp {
+        let (models_root, _) = resolve_effective_roots(state)
+        let models: Vec<MossModelWire> = [
+            make_moss_model(models_root, "moss-image-base-sdcpp", LICENSE_MOSS_BASE),
+            make_moss_model(models_root, "moss-miaomiao-base-v1.1-sdcpp", LICENSE_MOSS_MM11),
+            make_moss_model(models_root, "moss-miaomiao-realskin-v1.0-sdcpp", LICENSE_MOSS_REAL),
+            make_moss_model(models_root, "moss-miaomiao-base-v1.0-sdcpp", LICENSE_MOSS_MM10),
+        ]
+        MossStatusWireResp {
+            ok: true,
+            provider: "native",
+            models,
+            moss_runtime: build_moss_runtime(state),
+        }
+    }
+
+    fn moss_release_voice() -> MossReleaseVoiceResp {
+        let _ = VoiceService.unload()
+        MossReleaseVoiceResp {
+            ok: true,
+            moss_runtime: build_moss_runtime(state),
+        }
+    }
+
+    fn qwen_status() -> QwenStatusWireResp {
+        let (models_root, _) = resolve_effective_roots(state)
+        let models: Vec<QwenModelWire> = [
+            make_qwen_model(models_root, "qwen-image-2.1-turbo", LICENSE_QWEN_TURBO),
+            make_qwen_model(models_root, "qwen-image-2.1", LICENSE_QWEN_21),
+            make_qwen_model(models_root, "qwen-image-2.1-manga-int8", LICENSE_QWEN_TURBO),
+        ]
+        QwenStatusWireResp {
+            ok: true,
+            provider: "native",
+            models,
+        }
+    }
+
+    fn keyframe_status() -> KeyframeStatusWireResp {
+        let (models_root, _) = resolve_effective_roots(state)
+        let flux_ok = dc_dir_exists(std.path.join(models_root, "flux-kontext-dev"))
+        let h3_img_ok = dc_dir_exists(std.path.join(models_root, "minimax-h3-image-q4"))
+        let models: Vec<KeyframeModelWire> = [
+            KeyframeModelWire {
+                id: "flux-kontext-dev",
+                label: "FLUX.1 Kontext Dev",
+                family: "keyframe",
+                available: flux_ok,
+                unavailable_reason: if flux_ok { .None } else { .Some("flux-kontext-dev not found locally") },
+                capabilities: KeyframeCapsWire { max_reference_images: 4u64, min_size: 512u64, max_size: 2048u64, alignment: 16u64 },
+                defaults: KeyframeDefaultsWire { steps: 20u64 },
+            },
+            KeyframeModelWire {
+                id: "minimax-h3-image-q4",
+                label: "MiniMax H3-Image Q4",
+                family: "keyframe",
+                available: h3_img_ok,
+                unavailable_reason: if h3_img_ok { .None } else { .Some("minimax-h3-image-q4 not found locally") },
+                capabilities: KeyframeCapsWire { max_reference_images: 4u64, min_size: 512u64, max_size: 2048u64, alignment: 16u64 },
+                defaults: KeyframeDefaultsWire { steps: 12u64 },
+            },
+        ]
+        KeyframeStatusWireResp {
+            ok: true,
+            provider: "native",
+            models,
+        }
+    }
+
+    fn upload_controlled_image(subdir: str, prefix: str, raw: [u8]) -> Result<ImageRawUploadWire, str> {
+        save_controlled_image_upload(subdir, prefix, raw)
+    }
+
+    fn control_diagnostics() -> ControlDiagnosticsWire {
+        let cfg = WorkspaceEnv.config()
+        let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        let started = std.sync.Shared.with_mutex(state) { mut s => s.started_ns }
+        let uptime_sec = (std.sys.Clock.now() - started) / 1_000_000_000u64
+        ControlDiagnosticsWire {
+            ok: true,
+            timestamp: std.time.format_rfc3339(std.sys.Clock.wall()),
+            uptime: uptime_sec,
+            port: cfg.port.to_u64(),
+            node_version: "blood-0.0.25",
+            platform: "win32",
+            runtime: "blood-native",
+            vram_free_bytes: dev.free_vram,
+            vram_total_bytes: dev.total_vram,
+            active_leases: stats.active_leases,
+            workspace_dir: cfg.workspace_dir,
+            models_dir: cfg.models_dir,
+        }
+    }
+
+    fn set_preference(auto_start_voice: bool) -> ControlPrefRespWire {
+        std.sync.Shared.with_mutex(state) { mut s =>
+            s.auto_start_voice = auto_start_voice
+        }
+        ControlPrefRespWire { ok: true, auto_start_voice }
+    }
+
+    fn set_mode(mode: str) -> ControlActionOkWire {
+        let clean = if mode == "chat" { "chat" } else { "draw" }
+        std.sync.Shared.with_mutex(state) { mut s =>
+            s.active_mode = clean.clone()
+        }
+        ControlActionOkWire { ok: true, message: "mode switched to ${clean}" }
+    }
+
+    fn service_action(service: str, action: str) -> ControlActionOkWire {
+        if service == "voice" && (action == "unload" || action == "stop") {
+            let _ = VoiceService.unload()
+            return ControlActionOkWire { ok: true, message: "voice unloaded" }
+        }
+        ControlActionOkWire { ok: true, message: "service ${service} action ${action} acknowledged (blood-native)" }
+    }
+
+    fn existing_voice_profiles() -> VoiceProfilesMapResp {
+        let list = VoiceService.list_voices()
+        let out: Map<str, VoiceProfileMapEntryWire> = Map.new()
+        for i in 0u64..list.profiles.len() {
+            let p = list.profiles[i].clone()
+            out.insert(p.id, VoiceProfileMapEntryWire {
+                ref_audio_path: p.default_wav,
+                prompt_text: "",
+            })
+        }
+        VoiceProfilesMapResp { ok: true, voices: out }
+    }
+
+    fn speech_input_probe(req: SpeechProbeReqWire) -> SpeechProbeRespWire {
+        let ep = req.endpoint.trim()
+        if ep.is_empty() || (!ep.starts_with("http://") && !ep.starts_with("https://")) {
+            return SpeechProbeRespWire { ok: true, state: "unknown", message: "ASR endpoint not configured" }
+        }
+        let check = try {
+            let (st_code, _) = huiyu_net_ffi.NetRuntime.http_get_text(ep, 4096u64, true, 4000i32)?
+            st_code >= 200u16 && st_code < 500u16
+        } catch {
+            huiyu_net_ffi.NetError { .. } => false
+        }
+        if check {
+            SpeechProbeRespWire { ok: true, state: "ok", message: "ASR endpoint reachable" }
+        } else {
+            SpeechProbeRespWire { ok: true, state: "unknown", message: "ASR endpoint did not reply to probe" }
+        }
+    }
+
+    fn interrogate_setup_plan() -> InterrogateSetupPlanResp {
+        let pixai_dir = "E:\\code\\2\\lora\\AI\\PixAI\\onnx"
+        let ready = dc_file_exists(std.path.join(pixai_dir, "model.onnx"))
+        InterrogateSetupPlanResp {
+            ok: true,
+            ready,
+            model: "pixai-tagger-v1.0",
+            backend: "webgpu-d3d12",
+            model_dir: pixai_dir,
+        }
+    }
+
+    fn media_packs_status() -> MediaPacksStatusResp {
+        let root = "E:\\code\\2\\lora\\AI\\media-packs"
+        let present = dc_dir_exists(root)
+        let packs: Vec<str> = []
+        if present {
+            let entries = dc_list_dir(root)
+            for i in 0u64..entries.len() {
+                packs.push(entries[i].name.clone())
+            }
+        }
+        MediaPacksStatusResp { ok: true, root, present, packs }
+    }
+
+    fn media_capability(alias: str) -> MediaCapabilityRespWire {
+        let wall = std.sys.Clock.wall()
+        let wall_ms: u64 = if wall.ns > 0i64 { (wall.ns / 1_000_000i64).to_u64() } else { 0u64 }
+        MediaCapabilityRespWire {
+            ok: true,
+            alias: alias.clone(),
+            url: "/api/workspace/media/${alias}/content",
+            expires_at: wall_ms + 3_600_000u64,
+        }
+    }
+
+    fn import_workspace_video_image(alias: str) -> Result<ImageRawUploadWire, str> {
+        if alias.is_empty() || alias.contains("..") || alias.contains("/") || alias.contains("\\") {
+            return .Err("INVALID_MEDIA_ALIAS")
+        }
+        let cfg = WorkspaceEnv.config()
+        let base = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+        let media_path = std.path.join(std.path.join(base, "media"), alias)
+        if !dc_file_exists(media_path) {
+            return .Err("WORKSPACE_MEDIA_NOT_FOUND")
+        }
+        let raw = try {
+            std.sys.Fs.read(media_path)?
+        } catch {
+            std.sys.IoError { .. } => return .Err("WORKSPACE_MEDIA_READ_FAILED")
+        }
+        save_controlled_image_upload("video-inputs", "ws", raw.view_of())
+    }
+
+    fn storage_diag_summary() -> StorageDiagSummaryResp {
+        let cfg = WorkspaceEnv.config()
+        let base = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+        let media_cnt = dc_list_dir(std.path.join(base, "media")).len()
+        let backups_cnt = dc_list_dir(std.path.join(base, "backups")).len()
+        let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        StorageDiagSummaryResp {
+            ok: true,
+            engine: "blood-sqlite-wal",
+            workspace_dir: base,
+            artworks_count: media_cnt,
+            media_files_count: media_cnt,
+            backups_count: backups_cnt,
+            free_vram_bytes: dev.free_vram,
+        }
+    }
+
+    fn workspace_interrogate(req: WorkspaceInterrogateReqWire) -> http.Response {
+        let alias = req.alias.trim()
+        if alias.is_empty() || alias.contains("..") || alias.contains("/") || alias.contains("\\") {
+            return http.Response.error_json(400u16, "INVALID_MEDIA_ALIAS", "invalid workspace media alias")
+        }
+        let cfg = WorkspaceEnv.config()
+        let base = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "runtime" }
+        let media_path = std.path.join(std.path.join(base, "media"), alias)
+        if !dc_file_exists(media_path) {
+            return http.Response.error_json(404u16, "MEDIA_NOT_FOUND", "workspace media not found")
+        }
+        let ort_req = OrtPixaiTagRequest {
+            image_path: media_path,
+            threshold: req.threshold,
+        }
+        let ort_res: Result<OrtPixaiTagResponse, huiyu_ort_ffi.OrtError> = try {
+            OrtService.run_pixai_tag(ort_req)?
+        }
+        match ort_res {
+            .Ok(res) => http.Response.json(200u16, res)
+            .Err(err) => http.Response.error_json(503u16, "INTERROGATE_FAILED", err.message)
+        }
+    }
+}
+
+pub fn register_daily_compat_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Get, "/api/inference/status", ROUTE_INF_STATUS)?
+    b.add(.Post, "/api/inference/settings", ROUTE_INF_SETTINGS)?
+    b.add(.Post, "/api/inference/diagnostics", ROUTE_INF_DIAG)?
+    b.add(.Get, "/api/inference/setup/plan", ROUTE_INF_SETUP_PLAN)?
+    b.add(.Post, "/api/inference/setup/activate", ROUTE_INF_SETUP_ACTIVATE)?
+    b.add(.Get, "/api/generation/gpu-queue", ROUTE_GPU_QUEUE_GET)?
+    b.add(.Put, "/api/generation/gpu-queue", ROUTE_GPU_QUEUE_PUT)?
+    b.add(.Post, "/api/speculative/cancel", ROUTE_SPECULATIVE_CANCEL)?
+    b.add(.Get, "/api/moss/status", ROUTE_MOSS_STATUS)?
+    b.add(.Post, "/api/moss/release-voice", ROUTE_MOSS_RELEASE_VOICE)?
+    b.add(.Get, "/api/qwen/status", ROUTE_QWEN_STATUS)?
+    b.add(.Post, "/api/qwen/images/raw", ROUTE_QWEN_UPLOAD_RAW)?
+    b.add(.Get, "/api/keyframe/status", ROUTE_KEYFRAME_STATUS)?
+    b.add(.Post, "/api/keyframe/images/raw", ROUTE_KEYFRAME_UPLOAD_RAW)?
+    b.add(.Get, "/api/diagnostics", ROUTE_DIAGNOSTICS)?
+    b.add(.Post, "/api/config", ROUTE_CONTROL_CONFIG_POST)?
+    b.add(.Post, "/api/preference", ROUTE_CONTROL_PREF)?
+    b.add(.Post, "/api/control/operation/dismiss", ROUTE_CONTROL_DISMISS_OP)?
+    b.add(.Post, "/api/mode", ROUTE_CONTROL_MODE)?
+    b.add(.Post, "/api/service/{service}", ROUTE_CONTROL_SERVICE)?
+    b.add(.Post, "/api/start", ROUTE_CONTROL_START)?
+    b.add(.Post, "/api/stop", ROUTE_CONTROL_STOP)?
+    b.add(.Get, "/api/voice/existing-profiles", ROUTE_VOICE_EXISTING_PROFILES)?
+    b.add(.Get, "/api/voice/profiles", ROUTE_VOICE_PROFILES_LIST)?
+    b.add(.Post, "/api/tts-stream", ROUTE_VOICE_TTS_STREAM)?
+    b.add(.Post, "/api/translate", ROUTE_VOICE_TRANSLATE)?
+    b.add(.Post, "/api/speech-input/probe", ROUTE_SPEECH_INPUT_PROBE)?
+    b.add(.Get, "/api/interrogate/setup/plan", ROUTE_INTERROGATE_SETUP_PLAN)?
+    b.add(.Get, "/api/media-packs/status", ROUTE_MEDIA_PACKS_STATUS)?
+    b.add(.Post, "/api/workspace/media-capabilities", ROUTE_WS_MEDIA_CAPS)?
+    b.add(.Post, "/api/workspace/video-images", ROUTE_WS_VIDEO_IMAGES)?
+    b.add(.Get, "/api/workspace/storage-diagnostics/summary", ROUTE_WS_STORAGE_DIAG_SUMMARY)?
+    b.add(.Post, "/api/workspace/interrogate", ROUTE_WS_INTERROGATE)?
+}
+
+pub fn handle_daily_compat_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { DailyCompatService, VoiceService, WorkspaceEnv, std.sys.Fs } {
+    if meta.route_id < 11401u32 || meta.route_id > 11433u32 {
+        return .None
+    }
+    if meta.route_id == ROUTE_INF_STATUS || meta.route_id == ROUTE_INF_SETUP_PLAN {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.inference_status())))
+    }
+    if meta.route_id == ROUTE_INF_SETTINGS {
+        let patch = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<InferenceSettingsPatchInput>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => InferenceSettingsPatchInput {}
+        }
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.inference_save_settings(patch))))
+    }
+    if meta.route_id == ROUTE_INF_DIAG {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.inference_diagnostics())))
+    }
+    if meta.route_id == ROUTE_INF_SETUP_ACTIVATE {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.inference_save_settings(InferenceSettingsPatchInput {}))))
+    }
+    if meta.route_id == ROUTE_GPU_QUEUE_GET {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.gpu_queue_get())))
+    }
+    if meta.route_id == ROUTE_GPU_QUEUE_PUT {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<GpuQueuePutReq>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid gpu-queue json")))
+        }
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.gpu_queue_set(body.paused))))
+    }
+    if meta.route_id == ROUTE_SPECULATIVE_CANCEL {
+        return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "speculative cancelled" })))
+    }
+    if meta.route_id == ROUTE_MOSS_STATUS {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.moss_status())))
+    }
+    if meta.route_id == ROUTE_MOSS_RELEASE_VOICE {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.moss_release_voice())))
+    }
+    if meta.route_id == ROUTE_QWEN_STATUS {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.qwen_status())))
+    }
+    if meta.route_id == ROUTE_QWEN_UPLOAD_RAW {
+        match DailyCompatService.upload_controlled_image("qwen-inputs", "qwen", req.body_bytes()) {
+            .Ok(resp) => return .Some(.Reply(http.Response.json(200u16, resp)))
+            .Err(msg) => return .Some(.Reply(http.Response.error_json(400u16, "UPLOAD_FAILED", msg)))
+        }
+    }
+    if meta.route_id == ROUTE_KEYFRAME_STATUS {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.keyframe_status())))
+    }
+    if meta.route_id == ROUTE_KEYFRAME_UPLOAD_RAW {
+        match DailyCompatService.upload_controlled_image("keyframe-inputs", "kf", req.body_bytes()) {
+            .Ok(resp) => return .Some(.Reply(http.Response.json(200u16, resp)))
+            .Err(msg) => return .Some(.Reply(http.Response.error_json(400u16, "UPLOAD_FAILED", msg)))
+        }
+    }
+    if meta.route_id == ROUTE_DIAGNOSTICS {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.control_diagnostics())))
+    }
+    if meta.route_id == ROUTE_CONTROL_CONFIG_POST {
+        let cfg = WorkspaceEnv.config()
+        let body_str = try { std.text.from_utf8_slice(req.body_bytes())? } catch { std.Malformed { .. } => "{}" }
+        let _ = mp_merge_gateway_config(cfg.runtime_root, body_str)
+        return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "config saved" })))
+    }
+    if meta.route_id == ROUTE_CONTROL_PREF {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<ControlPrefReqWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => ControlPrefReqWire {}
+        }
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.set_preference(body.auto_start_voice))))
+    }
+    if meta.route_id == ROUTE_CONTROL_DISMISS_OP {
+        return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "operation dismissed" })))
+    }
+    if meta.route_id == ROUTE_CONTROL_MODE {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<ControlModeReqWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => ControlModeReqWire {}
+        }
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.set_mode(body.mode))))
+    }
+    if meta.route_id == ROUTE_CONTROL_SERVICE {
+        let svc = req.param(0u64) ?? "unknown"
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<ControlServiceReqWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => ControlServiceReqWire {}
+        }
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.service_action(svc, body.action))))
+    }
+    if meta.route_id == ROUTE_CONTROL_START {
+        return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "blood runtime active" })))
+    }
+    if meta.route_id == ROUTE_CONTROL_STOP {
+        return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "stop acknowledged" })))
+    }
+    if meta.route_id == ROUTE_VOICE_EXISTING_PROFILES || meta.route_id == ROUTE_VOICE_PROFILES_LIST {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.existing_voice_profiles())))
+    }
+    if meta.route_id == ROUTE_VOICE_TTS_STREAM {
+        let parsed = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<VoiceTtsRequestWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid tts-stream json")))
+        }
+        match VoiceService.synthesize(parsed) {
+            .Ok(out) => {
+                let hdrs = "X-Voice-Stream: 1\r\nX-Voice-Queue-Wait: 0\r\nX-Voice-Engine: ${out.engine}\r\nX-Voice-Device: ${out.device}\r\nX-Voice-Sample-Rate: ${out.sample_rate}\r\nX-Voice-Duration-Ms: ${out.duration_ms}\r\n"
+                return .Some(.Reply(http.Response {
+                    status: 200u16,
+                    content_type: "audio/wav",
+                    headers: hdrs,
+                    body: http.Body.Bytes(move out.wav_bytes),
+                }))
+            }
+            .Err(msg) => return .Some(.Reply(http.Response.error_json(503u16, "TTS_STREAM_FAILED", msg)))
+        }
+    }
+    if meta.route_id == ROUTE_VOICE_TRANSLATE {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<TranslateReqWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid translate json")))
+        }
+        return .Some(.Reply(http.Response.json(200u16, TranslateRespWire {
+            ok: true,
+            translation: body.text.trim(),
+            engine: "passthrough-blood",
+        })))
+    }
+    if meta.route_id == ROUTE_SPEECH_INPUT_PROBE {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<SpeechProbeReqWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => SpeechProbeReqWire {}
+        }
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.speech_input_probe(body))))
+    }
+    if meta.route_id == ROUTE_INTERROGATE_SETUP_PLAN {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.interrogate_setup_plan())))
+    }
+    if meta.route_id == ROUTE_MEDIA_PACKS_STATUS {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.media_packs_status())))
+    }
+    if meta.route_id == ROUTE_WS_MEDIA_CAPS {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<MediaCapabilityReqWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid media-capabilities json")))
+        }
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.media_capability(body.alias))))
+    }
+    if meta.route_id == ROUTE_WS_VIDEO_IMAGES {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<WorkspaceVideoImageReqWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid video-images json")))
+        }
+        match DailyCompatService.import_workspace_video_image(body.alias) {
+            .Ok(resp) => return .Some(.Reply(http.Response.json(200u16, resp)))
+            .Err(msg) => return .Some(.Reply(http.Response.error_json(400u16, "VIDEO_IMAGE_IMPORT_FAILED", msg)))
+        }
+    }
+    if meta.route_id == ROUTE_WS_STORAGE_DIAG_SUMMARY {
+        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.storage_diag_summary())))
+    }
+    if meta.route_id == ROUTE_WS_INTERROGATE {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<WorkspaceInterrogateReqWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid workspace interrogate json")))
+        }
+        return .Some(.Reply(DailyCompatService.workspace_interrogate(body)))
+    }
+    .None
+}

@@ -261,6 +261,67 @@ pub linear struct WorkspaceDb {
     pub db_path: str
     pub workspace_id: str
     pub runtime_epoch: str
+    pub legacy_v9: bool
+}
+
+priv fn v9_domain_name(domain: str) -> str {
+    if domain == "drafts" { "draft" }
+    else if domain == "settings" || domain == "chat" || domain == "draft" { domain.clone() }
+    else { "settings" }
+}
+
+priv fn v9_media_rel_path(hash: str) -> str {
+    if hash.len() >= 2u64 {
+        let pfx = hash[0u64..2u64].clone()
+        "media/objects/${pfx}/${hash}"
+    } else {
+        "media/objects/${hash}"
+    }
+}
+
+priv fn legacy_column_exists(mut db: SqliteDb, table: str, col: str) -> bool needs { Sqlite3Native } {
+    let q = "PRAGMA table_info(${table})"
+    let stmt_opt: Option<SqliteStmt> = try { .Some(db.prepare(q)?) } catch { SqliteError { .. } => .None }
+    let .Some(stmt) = stmt_opt else { return false }
+    defer SqliteStmt.finalize(move stmt)
+    loop {
+        let rc = try { stmt.step()? } catch { SqliteError { .. } => SQLITE_DONE }
+        if rc != SQLITE_ROW { break }
+        let name_opt: Option<str> = try { .Some(stmt.col_text(1i32)?) } catch { SqliteError { .. } => .None }
+        if name_opt is .Some(name) && name == col { return true }
+    }
+    false
+}
+
+priv fn read_v9_task_row(stmt: SqliteStmt) -> WsTaskRow needs { Sqlite3Native } fails { WorkspaceDbError } {
+    let task_id = stmt.col_text(0i32) catch { e => fail map_sql_err(e) }
+    let principal_id = stmt.col_text(1i32) catch { e => fail map_sql_err(e) }
+    let request_key = stmt.col_text(2i32) catch { e => fail map_sql_err(e) }
+    let provider = stmt.col_text(3i32) catch { e => fail map_sql_err(e) }
+    let upstream_settled = stmt.col_i64(4i32) != 0i64
+    let record_json = stmt.col_text(5i32) catch { e => fail map_sql_err(e) }
+    let kind = huiyu_workspace_core.extract_str_field(record_json, "kind") ?? "image"
+    let status = huiyu_workspace_core.extract_str_field(record_json, "status") ?? (if upstream_settled { "completed" } else { "queued" })
+    let recovery_state = huiyu_workspace_core.extract_str_field(record_json, "recoveryState") ?? "normal"
+    let runtime_epoch = huiyu_workspace_core.extract_str_field(record_json, "runtimeEpoch") ?? ""
+    let revision = huiyu_workspace_core.extract_i64_field(record_json, "revision") ?? 1i64
+    let created_at = huiyu_workspace_core.extract_i64_field(record_json, "createdAt") ?? 0i64
+    let updated_at = huiyu_workspace_core.extract_i64_field(record_json, "updatedAt") ?? created_at
+    WsTaskRow {
+        task_id,
+        principal_id,
+        request_key,
+        kind,
+        provider,
+        upstream_settled,
+        status,
+        recovery_state,
+        runtime_epoch,
+        revision,
+        created_at,
+        updated_at,
+        record_json,
+    }
 }
 
 priv fn ensure_dir_ok(path: str) needs { std.sys.Fs } fails { WorkspaceDbError } {
@@ -342,7 +403,18 @@ pub fn WorkspaceDb.open(
     let db = SqliteDb.open_rw(db_path) catch { e => fail map_sql_err(e) }
     errdefer SqliteDb.close(move db)
 
-    db.exec(WS_INIT_DDL) catch { e => fail map_sql_err(e) }
+    // Detect an existing Tauri v9 production workspace DB and operate natively in-place
+    // without mutating its v9 schema (`PRAGMA user_version` stays 9 so Tauri rollback stays 100% safe).
+    let is_legacy_v9 = legacy_table_exists(mut db, "profile_records")
+        && legacy_table_exists(mut db, "artworks")
+        && !legacy_column_exists(mut db, "artworks", "search_text")
+
+    if is_legacy_v9 {
+        ensure_dir_ok(std.path.join(std.path.join(root_dir, "media"), "objects"))?
+        db.exec("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA mmap_size=0; PRAGMA temp_store=MEMORY; CREATE TABLE IF NOT EXISTS workspace_backups(backup_id TEXT PRIMARY KEY, created_at INTEGER NOT NULL, revision INTEGER NOT NULL, path TEXT NOT NULL, artwork_count INTEGER NOT NULL, media_count INTEGER NOT NULL);") catch { e => fail map_sql_err(e) }
+    } else {
+        db.exec(WS_INIT_DDL) catch { e => fail map_sql_err(e) }
+    }
 
     {
         begin_immediate(mut db)?
@@ -378,6 +450,7 @@ pub fn WorkspaceDb.open(
         db_path,
         workspace_id: workspace_id.clone(),
         runtime_epoch: runtime_epoch.clone(),
+        legacy_v9: is_legacy_v9,
     }
 }
 
@@ -413,9 +486,15 @@ pub fn WorkspaceDb.chat_reset_epoch(mut ws: WorkspaceDb) -> str needs { Sqlite3N
 
 pub fn WorkspaceDb.list_profile(mut ws: WorkspaceDb, domain: str) -> (i64, Vec<WsProfileRow>) needs { Sqlite3Native } fails { WorkspaceDbError } {
     let rev = ws.domain_revision(domain)?
-    let stmt = ws.db.prepare("SELECT key, value_json, revision FROM profile_entries WHERE domain = ?1 ORDER BY key ASC") catch { e => fail map_sql_err(e) }
+    let sql = if ws.legacy_v9 {
+        "SELECT record_key, body, revision FROM profile_records WHERE domain = ?1 ORDER BY record_key ASC"
+    } else {
+        "SELECT key, value_json, revision FROM profile_entries WHERE domain = ?1 ORDER BY key ASC"
+    }
+    let dom = if ws.legacy_v9 { v9_domain_name(domain) } else { domain.clone() }
+    let stmt = ws.db.prepare(sql) catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move stmt)
-    stmt.bind_text(1i32, domain) catch { e => fail map_sql_err(e) }
+    stmt.bind_text(1i32, dom) catch { e => fail map_sql_err(e) }
     let rows: Vec<WsProfileRow> = []
     loop {
         let rc = stmt.step() catch { e => fail map_sql_err(e) }
@@ -441,10 +520,16 @@ pub fn WorkspaceDb.save_profile(
     let committed = false
     defer if !committed { rollback_quiet(mut ws.db) }
 
+    let dom = if ws.legacy_v9 { v9_domain_name(domain) } else { domain.clone() }
     let existing_rev: Option<i64> = {
-        let s = ws.db.prepare("SELECT revision FROM profile_entries WHERE domain = ?1 AND key = ?2") catch { e => fail map_sql_err(e) }
+        let sel = if ws.legacy_v9 {
+            "SELECT revision FROM profile_records WHERE domain = ?1 AND record_key = ?2"
+        } else {
+            "SELECT revision FROM profile_entries WHERE domain = ?1 AND key = ?2"
+        }
+        let s = ws.db.prepare(sel) catch { e => fail map_sql_err(e) }
         defer SqliteStmt.finalize(move s)
-        s.bind_text(1i32, domain) catch { e => fail map_sql_err(e) }
+        s.bind_text(1i32, dom) catch { e => fail map_sql_err(e) }
         s.bind_text(2i32, key) catch { e => fail map_sql_err(e) }
         let rc = s.step() catch { e => fail map_sql_err(e) }
         if rc == SQLITE_ROW { .Some(s.col_i64(0i32)) } else { Option.None }
@@ -468,14 +553,24 @@ pub fn WorkspaceDb.save_profile(
     let next_rev = bump_meta_rev(mut ws.db, rev_key)?
     let _ = bump_meta_rev(mut ws.db, "revision")?
 
-    let up = ws.db.prepare("INSERT INTO profile_entries(domain, key, value_json, revision, updated_at) VALUES(?1, ?2, ?3, ?4, ?5) ON CONFLICT(domain, key) DO UPDATE SET value_json=excluded.value_json, revision=excluded.revision, updated_at=excluded.updated_at") catch { e => fail map_sql_err(e) }
-    defer SqliteStmt.finalize(move up)
-    up.bind_text(1i32, domain) catch { e => fail map_sql_err(e) }
-    up.bind_text(2i32, key) catch { e => fail map_sql_err(e) }
-    up.bind_text(3i32, value_json) catch { e => fail map_sql_err(e) }
-    up.bind_i64(4i32, next_rev) catch { e => fail map_sql_err(e) }
-    up.bind_i64(5i32, now_ms) catch { e => fail map_sql_err(e) }
-    let _ = up.step() catch { e => fail map_sql_err(e) }
+    if ws.legacy_v9 {
+        let up = ws.db.prepare("INSERT INTO profile_records(domain, record_key, body, revision) VALUES(?1, ?2, ?3, ?4) ON CONFLICT(domain, record_key) DO UPDATE SET body=excluded.body, revision=excluded.revision") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, dom) catch { e => fail map_sql_err(e) }
+        up.bind_text(2i32, key) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, value_json) catch { e => fail map_sql_err(e) }
+        up.bind_i64(4i32, next_rev) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+    } else {
+        let up = ws.db.prepare("INSERT INTO profile_entries(domain, key, value_json, revision, updated_at) VALUES(?1, ?2, ?3, ?4, ?5) ON CONFLICT(domain, key) DO UPDATE SET value_json=excluded.value_json, revision=excluded.revision, updated_at=excluded.updated_at") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, dom) catch { e => fail map_sql_err(e) }
+        up.bind_text(2i32, key) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, value_json) catch { e => fail map_sql_err(e) }
+        up.bind_i64(4i32, next_rev) catch { e => fail map_sql_err(e) }
+        up.bind_i64(5i32, now_ms) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+    }
 
     commit_tx(mut ws.db)?
     committed = true
@@ -487,7 +582,12 @@ pub fn WorkspaceDb.reset_chat_profile(mut ws: WorkspaceDb, now_ms: i64) -> (i64,
     let committed = false
     defer if !committed { rollback_quiet(mut ws.db) }
 
-    let del = ws.db.prepare("DELETE FROM profile_entries WHERE domain = 'chat'") catch { e => fail map_sql_err(e) }
+    let del_sql = if ws.legacy_v9 {
+        "DELETE FROM profile_records WHERE domain = 'chat'"
+    } else {
+        "DELETE FROM profile_entries WHERE domain = 'chat'"
+    }
+    let del = ws.db.prepare(del_sql) catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move del)
     let _ = del.step() catch { e => fail map_sql_err(e) }
 
@@ -599,15 +699,25 @@ pub fn WorkspaceDb.append_artwork(
         ?? now_ms
     let search_text = huiyu_workspace_core.build_artwork_search_text(final_body)
 
-    let up = ws.db.prepare("INSERT INTO artworks(id_key, id_json, body, revision, created_at, deleted_at, search_text) VALUES(?1, ?2, ?3, ?4, ?5, NULL, ?6) ON CONFLICT(id_key) DO UPDATE SET body=excluded.body, revision=excluded.revision, deleted_at=NULL, search_text=excluded.search_text") catch { e => fail map_sql_err(e) }
-    defer SqliteStmt.finalize(move up)
-    up.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
-    up.bind_text(2i32, id_json) catch { e => fail map_sql_err(e) }
-    up.bind_text(3i32, final_body) catch { e => fail map_sql_err(e) }
-    up.bind_i64(4i32, next_rev) catch { e => fail map_sql_err(e) }
-    up.bind_i64(5i32, created_at) catch { e => fail map_sql_err(e) }
-    up.bind_text(6i32, search_text) catch { e => fail map_sql_err(e) }
-    let _ = up.step() catch { e => fail map_sql_err(e) }
+    if ws.legacy_v9 {
+        let up = ws.db.prepare("INSERT INTO artworks(id_key, id_json, body, revision, deleted_at) VALUES(?1, ?2, ?3, ?4, NULL) ON CONFLICT(id_key) DO UPDATE SET body=excluded.body, revision=excluded.revision, deleted_at=NULL") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+        up.bind_text(2i32, id_json) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, final_body) catch { e => fail map_sql_err(e) }
+        up.bind_i64(4i32, next_rev) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+    } else {
+        let up = ws.db.prepare("INSERT INTO artworks(id_key, id_json, body, revision, created_at, deleted_at, search_text) VALUES(?1, ?2, ?3, ?4, ?5, NULL, ?6) ON CONFLICT(id_key) DO UPDATE SET body=excluded.body, revision=excluded.revision, deleted_at=NULL, search_text=excluded.search_text") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+        up.bind_text(2i32, id_json) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, final_body) catch { e => fail map_sql_err(e) }
+        up.bind_i64(4i32, next_rev) catch { e => fail map_sql_err(e) }
+        up.bind_i64(5i32, created_at) catch { e => fail map_sql_err(e) }
+        up.bind_text(6i32, search_text) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+    }
 
     commit_tx(mut ws.db)?
     committed = true
@@ -616,6 +726,28 @@ pub fn WorkspaceDb.append_artwork(
 
 pub fn WorkspaceDb.get_artwork(mut ws: WorkspaceDb, id_str: str) -> Option<huiyu_workspace_core.ArtworkRecord> needs { Sqlite3Native } fails { WorkspaceDbError } {
     let .Some(id_key) = find_artwork_id_key(mut ws.db, id_str)? else { return .None }
+    if ws.legacy_v9 {
+        let stmt = ws.db.prepare("SELECT id_key, id_json, body, revision, deleted_at FROM artworks WHERE id_key = ?1") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move stmt)
+        stmt.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
+        let rc = stmt.step() catch { e => fail map_sql_err(e) }
+        if rc != SQLITE_ROW { return .None }
+        let body = stmt.col_text(2i32) catch { e => fail map_sql_err(e) }
+        let del_opt: Option<i64> = if stmt.col_is_null(4i32) { .None } else { .Some(stmt.col_i64(4i32)) }
+        let pids = load_project_ids_for_artwork(mut ws.db, id_key)?
+        let ca = huiyu_workspace_core.extract_i64_field(body, "timestamp") ?? huiyu_workspace_core.extract_i64_field(body, "createdAt") ?? 0i64
+        let st = huiyu_workspace_core.build_artwork_search_text(body)
+        return .Some(huiyu_workspace_core.ArtworkRecord {
+            id_key: stmt.col_text(0i32) catch { e => fail map_sql_err(e) },
+            id_json: stmt.col_text(1i32) catch { e => fail map_sql_err(e) },
+            body_json: body,
+            revision: stmt.col_i64(3i32),
+            created_at: ca,
+            deleted_at: del_opt,
+            search_text: st,
+            project_ids: pids,
+        })
+    }
     let stmt = ws.db.prepare("SELECT id_key, id_json, body, revision, created_at, deleted_at, search_text FROM artworks WHERE id_key = ?1") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move stmt)
     stmt.bind_text(1i32, id_key) catch { e => fail map_sql_err(e) }
@@ -653,6 +785,33 @@ pub fn WorkspaceDb.list_all_artworks(mut ws: WorkspaceDb) -> Vec<huiyu_workspace
         }
     }
 
+    if ws.legacy_v9 {
+        let stmt = ws.db.prepare("SELECT id_key, id_json, body, revision, deleted_at FROM artworks ORDER BY revision DESC") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move stmt)
+        let out: Vec<huiyu_workspace_core.ArtworkRecord> = []
+        loop {
+            let rc = stmt.step() catch { e => fail map_sql_err(e) }
+            if rc != SQLITE_ROW { break }
+            let ak = stmt.col_text(0i32) catch { e => fail map_sql_err(e) }
+            let body = stmt.col_text(2i32) catch { e => fail map_sql_err(e) }
+            let del_opt: Option<i64> = if stmt.col_is_null(4i32) { .None } else { .Some(stmt.col_i64(4i32)) }
+            let pids = proj_map.lookup(ak) ?? []
+            let ca = huiyu_workspace_core.extract_i64_field(body, "timestamp") ?? huiyu_workspace_core.extract_i64_field(body, "createdAt") ?? 0i64
+            let st = huiyu_workspace_core.build_artwork_search_text(body)
+            out.push(huiyu_workspace_core.ArtworkRecord {
+                id_key: ak,
+                id_json: stmt.col_text(1i32) catch { e => fail map_sql_err(e) },
+                body_json: body,
+                revision: stmt.col_i64(3i32),
+                created_at: ca,
+                deleted_at: del_opt,
+                search_text: st,
+                project_ids: pids,
+            })
+        }
+        return out
+    }
+
     let stmt = ws.db.prepare("SELECT id_key, id_json, body, revision, created_at, deleted_at, search_text FROM artworks ORDER BY created_at DESC, revision DESC") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move stmt)
     let out: Vec<huiyu_workspace_core.ArtworkRecord> = []
@@ -676,14 +835,14 @@ pub fn WorkspaceDb.list_all_artworks(mut ws: WorkspaceDb) -> Vec<huiyu_workspace
     out
 }
 
-/// Full-text search across live artworks using SQLite FTS5 trigram index (with automatic LIKE fallback for 1-2 char queries).
+/// Full-text search across live artworks using SQLite FTS5 trigram index (with automatic LIKE fallback for 1-2 char queries or v9 DBs).
 pub fn WorkspaceDb.search_artworks_fts(
     mut ws: WorkspaceDb,
     terms: [str],
     limit: u64,
 ) -> Vec<huiyu_workspace_core.ArtworkRecord> needs { Sqlite3Native } fails { WorkspaceDbError } {
     let clean_terms: Vec<str> = []
-    let use_fts = true
+    let use_fts = !ws.legacy_v9
     for i in 0u64..terms.len() {
         let t = huiyu_workspace_core.ascii_to_lower(terms[i].trim())
         if !t.is_empty() {
@@ -775,13 +934,22 @@ pub fn WorkspaceDb.patch_artwork(
     let search_text = huiyu_workspace_core.build_artwork_search_text(merged)
     let next_rev = bump_meta_rev(mut ws.db, "revision")?
 
-    let up = ws.db.prepare("UPDATE artworks SET body = ?1, revision = ?2, search_text = ?3 WHERE id_key = ?4") catch { e => fail map_sql_err(e) }
-    defer SqliteStmt.finalize(move up)
-    up.bind_text(1i32, merged) catch { e => fail map_sql_err(e) }
-    up.bind_i64(2i32, next_rev) catch { e => fail map_sql_err(e) }
-    up.bind_text(3i32, search_text) catch { e => fail map_sql_err(e) }
-    up.bind_text(4i32, id_key) catch { e => fail map_sql_err(e) }
-    let _ = up.step() catch { e => fail map_sql_err(e) }
+    if ws.legacy_v9 {
+        let up = ws.db.prepare("UPDATE artworks SET body = ?1, revision = ?2 WHERE id_key = ?3") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, merged) catch { e => fail map_sql_err(e) }
+        up.bind_i64(2i32, next_rev) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, id_key) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+    } else {
+        let up = ws.db.prepare("UPDATE artworks SET body = ?1, revision = ?2, search_text = ?3 WHERE id_key = ?4") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, merged) catch { e => fail map_sql_err(e) }
+        up.bind_i64(2i32, next_rev) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, search_text) catch { e => fail map_sql_err(e) }
+        up.bind_text(4i32, id_key) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+    }
 
     commit_tx(mut ws.db)?
     committed = true
@@ -1087,13 +1255,22 @@ pub fn WorkspaceDb.organize_artworks(
             cur_body.clone()
         }
         let search_text = huiyu_workspace_core.build_artwork_search_text(next_body)
-        let up = ws.db.prepare("UPDATE artworks SET body = ?1, revision = ?2, search_text = ?3 WHERE id_key = ?4") catch { e => fail map_sql_err(e) }
-        defer SqliteStmt.finalize(move up)
-        up.bind_text(1i32, next_body) catch { e => fail map_sql_err(e) }
-        up.bind_i64(2i32, next_rev) catch { e => fail map_sql_err(e) }
-        up.bind_text(3i32, search_text) catch { e => fail map_sql_err(e) }
-        up.bind_text(4i32, ak) catch { e => fail map_sql_err(e) }
-        let _ = up.step() catch { e => fail map_sql_err(e) }
+        if ws.legacy_v9 {
+            let up = ws.db.prepare("UPDATE artworks SET body = ?1, revision = ?2 WHERE id_key = ?3") catch { e => fail map_sql_err(e) }
+            defer SqliteStmt.finalize(move up)
+            up.bind_text(1i32, next_body) catch { e => fail map_sql_err(e) }
+            up.bind_i64(2i32, next_rev) catch { e => fail map_sql_err(e) }
+            up.bind_text(3i32, ak) catch { e => fail map_sql_err(e) }
+            let _ = up.step() catch { e => fail map_sql_err(e) }
+        } else {
+            let up = ws.db.prepare("UPDATE artworks SET body = ?1, revision = ?2, search_text = ?3 WHERE id_key = ?4") catch { e => fail map_sql_err(e) }
+            defer SqliteStmt.finalize(move up)
+            up.bind_text(1i32, next_body) catch { e => fail map_sql_err(e) }
+            up.bind_i64(2i32, next_rev) catch { e => fail map_sql_err(e) }
+            up.bind_text(3i32, search_text) catch { e => fail map_sql_err(e) }
+            up.bind_text(4i32, ak) catch { e => fail map_sql_err(e) }
+            let _ = up.step() catch { e => fail map_sql_err(e) }
+        }
 
         if target_proj_key is .Some(pk) {
             // Only attach if the project exists
@@ -1114,14 +1291,18 @@ pub fn WorkspaceDb.organize_artworks(
         updated += 1u64
     }
 
-    let op_ins = ws.db.prepare("INSERT INTO operations(op_key, principal_id, kind, operation_id, fingerprint, state, input_json, receipt_json, revision) VALUES(?1, 'atelier', 'organizeArtworks', ?2, '', 'committed', ?3, ?4, ?5) ON CONFLICT(op_key) DO UPDATE SET receipt_json=excluded.receipt_json, revision=excluded.revision") catch { e => fail map_sql_err(e) }
-    defer SqliteStmt.finalize(move op_ins)
-    op_ins.bind_text(1i32, "org:${operation_id}") catch { e => fail map_sql_err(e) }
-    op_ins.bind_text(2i32, operation_id) catch { e => fail map_sql_err(e) }
-    op_ins.bind_text(3i32, "{}") catch { e => fail map_sql_err(e) }
-    op_ins.bind_text(4i32, std.json.encode(undo_entries)) catch { e => fail map_sql_err(e) }
-    op_ins.bind_i64(5i32, next_rev) catch { e => fail map_sql_err(e) }
-    let _ = op_ins.step() catch { e => fail map_sql_err(e) }
+    if ws.legacy_v9 {
+        meta_set_raw(mut ws.db, "blood_org_undo:${operation_id}", std.json.encode(undo_entries))?
+    } else {
+        let op_ins = ws.db.prepare("INSERT INTO operations(op_key, principal_id, kind, operation_id, fingerprint, state, input_json, receipt_json, revision) VALUES(?1, 'atelier', 'organizeArtworks', ?2, '', 'committed', ?3, ?4, ?5) ON CONFLICT(op_key) DO UPDATE SET receipt_json=excluded.receipt_json, revision=excluded.revision") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move op_ins)
+        op_ins.bind_text(1i32, "org:${operation_id}") catch { e => fail map_sql_err(e) }
+        op_ins.bind_text(2i32, operation_id) catch { e => fail map_sql_err(e) }
+        op_ins.bind_text(3i32, "{}") catch { e => fail map_sql_err(e) }
+        op_ins.bind_text(4i32, std.json.encode(undo_entries)) catch { e => fail map_sql_err(e) }
+        op_ins.bind_i64(5i32, next_rev) catch { e => fail map_sql_err(e) }
+        let _ = op_ins.step() catch { e => fail map_sql_err(e) }
+    }
 
     commit_tx(mut ws.db)?
     committed = true
@@ -1133,7 +1314,12 @@ pub fn WorkspaceDb.undo_organization(mut ws: WorkspaceDb, source_op_id: str) -> 
     let committed = false
     defer if !committed { rollback_quiet(mut ws.db) }
 
-    let snap_json = {
+    let snap_json = if ws.legacy_v9 {
+        match meta_get_raw(mut ws.db, "blood_org_undo:${source_op_id}")? {
+            .Some(v) => v
+            .None => fail WorkspaceDbError.not_found("organization undo snapshot not found: ${source_op_id}")
+        }
+    } else {
         let s = ws.db.prepare("SELECT receipt_json FROM operations WHERE op_key = ?1") catch { e => fail map_sql_err(e) }
         defer SqliteStmt.finalize(move s)
         s.bind_text(1i32, "org:${source_op_id}") catch { e => fail map_sql_err(e) }
@@ -1153,13 +1339,22 @@ pub fn WorkspaceDb.undo_organization(mut ws: WorkspaceDb, source_op_id: str) -> 
     for i in 0u64..entries.len() {
         let e = entries[i]
         let search_text = huiyu_workspace_core.build_artwork_search_text(e.prev_body)
-        let up = ws.db.prepare("UPDATE artworks SET body = ?1, revision = ?2, search_text = ?3 WHERE id_key = ?4") catch { ex => fail map_sql_err(ex) }
-        defer SqliteStmt.finalize(move up)
-        up.bind_text(1i32, e.prev_body) catch { ex => fail map_sql_err(ex) }
-        up.bind_i64(2i32, next_rev) catch { ex => fail map_sql_err(ex) }
-        up.bind_text(3i32, search_text) catch { ex => fail map_sql_err(ex) }
-        up.bind_text(4i32, e.id_key) catch { ex => fail map_sql_err(ex) }
-        let _ = up.step() catch { ex => fail map_sql_err(ex) }
+        if ws.legacy_v9 {
+            let up = ws.db.prepare("UPDATE artworks SET body = ?1, revision = ?2 WHERE id_key = ?3") catch { ex => fail map_sql_err(ex) }
+            defer SqliteStmt.finalize(move up)
+            up.bind_text(1i32, e.prev_body) catch { ex => fail map_sql_err(ex) }
+            up.bind_i64(2i32, next_rev) catch { ex => fail map_sql_err(ex) }
+            up.bind_text(3i32, e.id_key) catch { ex => fail map_sql_err(ex) }
+            let _ = up.step() catch { ex => fail map_sql_err(ex) }
+        } else {
+            let up = ws.db.prepare("UPDATE artworks SET body = ?1, revision = ?2, search_text = ?3 WHERE id_key = ?4") catch { ex => fail map_sql_err(ex) }
+            defer SqliteStmt.finalize(move up)
+            up.bind_text(1i32, e.prev_body) catch { ex => fail map_sql_err(ex) }
+            up.bind_i64(2i32, next_rev) catch { ex => fail map_sql_err(ex) }
+            up.bind_text(3i32, search_text) catch { ex => fail map_sql_err(ex) }
+            up.bind_text(4i32, e.id_key) catch { ex => fail map_sql_err(ex) }
+            let _ = up.step() catch { ex => fail map_sql_err(ex) }
+        }
 
         let clr = ws.db.prepare("DELETE FROM project_artworks WHERE artwork_key = ?1") catch { ex => fail map_sql_err(ex) }
         defer SqliteStmt.finalize(move clr)
@@ -1197,13 +1392,22 @@ pub fn WorkspaceDb.put_media(
     let committed = false
     defer if !committed { rollback_quiet(mut ws.db) }
 
-    let m1 = ws.db.prepare("INSERT INTO media_objects(hash, bytes, mime, rel_path) VALUES(?1, ?2, ?3, ?4) ON CONFLICT(hash) DO UPDATE SET bytes=excluded.bytes, mime=excluded.mime, rel_path=CASE WHEN media_objects.rel_path='' THEN excluded.rel_path ELSE media_objects.rel_path END") catch { e => fail map_sql_err(e) }
-    defer SqliteStmt.finalize(move m1)
-    m1.bind_text(1i32, hash) catch { e => fail map_sql_err(e) }
-    m1.bind_i64(2i32, bytes.to_i64()) catch { e => fail map_sql_err(e) }
-    m1.bind_text(3i32, mime) catch { e => fail map_sql_err(e) }
-    m1.bind_text(4i32, rel_path) catch { e => fail map_sql_err(e) }
-    let _ = m1.step() catch { e => fail map_sql_err(e) }
+    if ws.legacy_v9 {
+        let m1 = ws.db.prepare("INSERT INTO media_objects(hash, bytes, mime) VALUES(?1, ?2, ?3) ON CONFLICT(hash) DO UPDATE SET bytes=excluded.bytes, mime=excluded.mime") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move m1)
+        m1.bind_text(1i32, hash) catch { e => fail map_sql_err(e) }
+        m1.bind_i64(2i32, bytes.to_i64()) catch { e => fail map_sql_err(e) }
+        m1.bind_text(3i32, mime) catch { e => fail map_sql_err(e) }
+        let _ = m1.step() catch { e => fail map_sql_err(e) }
+    } else {
+        let m1 = ws.db.prepare("INSERT INTO media_objects(hash, bytes, mime, rel_path) VALUES(?1, ?2, ?3, ?4) ON CONFLICT(hash) DO UPDATE SET bytes=excluded.bytes, mime=excluded.mime, rel_path=CASE WHEN media_objects.rel_path='' THEN excluded.rel_path ELSE media_objects.rel_path END") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move m1)
+        m1.bind_text(1i32, hash) catch { e => fail map_sql_err(e) }
+        m1.bind_i64(2i32, bytes.to_i64()) catch { e => fail map_sql_err(e) }
+        m1.bind_text(3i32, mime) catch { e => fail map_sql_err(e) }
+        m1.bind_text(4i32, rel_path) catch { e => fail map_sql_err(e) }
+        let _ = m1.step() catch { e => fail map_sql_err(e) }
+    }
 
     let m2 = ws.db.prepare("INSERT INTO media_aliases(alias, hash) VALUES(?1, ?2) ON CONFLICT(alias) DO UPDATE SET hash=excluded.hash") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move m2)
@@ -1216,6 +1420,20 @@ pub fn WorkspaceDb.put_media(
 }
 
 pub fn WorkspaceDb.get_media_by_alias(mut ws: WorkspaceDb, alias: str) -> Option<WsMediaRow> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    if ws.legacy_v9 {
+        let stmt = ws.db.prepare("SELECT a.alias, o.hash, o.bytes, o.mime FROM media_aliases a JOIN media_objects o ON o.hash = a.hash WHERE a.alias = ?1") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move stmt)
+        stmt.bind_text(1i32, alias) catch { e => fail map_sql_err(e) }
+        if (stmt.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { return .None }
+        let hash = stmt.col_text(1i32) catch { e => fail map_sql_err(e) }
+        return .Some(WsMediaRow {
+            alias: stmt.col_text(0i32) catch { e => fail map_sql_err(e) },
+            hash: hash.clone(),
+            bytes: stmt.col_i64(2i32).to_u64(),
+            mime: stmt.col_text(3i32) catch { e => fail map_sql_err(e) },
+            rel_path: v9_media_rel_path(hash),
+        })
+    }
     let stmt = ws.db.prepare("SELECT a.alias, o.hash, o.bytes, o.mime, o.rel_path FROM media_aliases a JOIN media_objects o ON o.hash = a.hash WHERE a.alias = ?1") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move stmt)
     stmt.bind_text(1i32, alias) catch { e => fail map_sql_err(e) }
@@ -1230,6 +1448,23 @@ pub fn WorkspaceDb.get_media_by_alias(mut ws: WorkspaceDb, alias: str) -> Option
 }
 
 pub fn WorkspaceDb.list_media(mut ws: WorkspaceDb) -> Vec<WsMediaRow> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    if ws.legacy_v9 {
+        let stmt = ws.db.prepare("SELECT a.alias, o.hash, o.bytes, o.mime FROM media_aliases a JOIN media_objects o ON o.hash = a.hash ORDER BY a.alias ASC") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move stmt)
+        let out: Vec<WsMediaRow> = []
+        loop {
+            if (stmt.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { break }
+            let hash = stmt.col_text(1i32) catch { e => fail map_sql_err(e) }
+            out.push(WsMediaRow {
+                alias: stmt.col_text(0i32) catch { e => fail map_sql_err(e) },
+                hash: hash.clone(),
+                bytes: stmt.col_i64(2i32).to_u64(),
+                mime: stmt.col_text(3i32) catch { e => fail map_sql_err(e) },
+                rel_path: v9_media_rel_path(hash),
+            })
+        }
+        return out
+    }
     let stmt = ws.db.prepare("SELECT a.alias, o.hash, o.bytes, o.mime, o.rel_path FROM media_aliases a JOIN media_objects o ON o.hash = a.hash ORDER BY a.alias ASC") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move stmt)
     let out: Vec<WsMediaRow> = []
@@ -1594,8 +1829,26 @@ pub fn WorkspaceDb.import_legacy_tauri_workspace(
         }
     }
 
-    // 4. Read legacy profile tables if present (`profile_settings`, `profile_drafts`, `profile_chat`, `profile_legacy`)
+    // 4. Read legacy profile tables (`profile_records` in v9 + older `profile_settings`/`profile_drafts`/`profile_chat`)
     let src_profs: Vec<(str, str, str)> = []
+    if legacy_table_exists(mut src, "profile_records") {
+        let s_opt: Option<SqliteStmt> = try { .Some(src.prepare("SELECT domain, record_key, body FROM profile_records")?) } catch { SqliteError { .. } => .None }
+        match s_opt {
+            .Some(s) => {
+                defer SqliteStmt.finalize(move s)
+                loop {
+                    let rc = try { s.step()? } catch { SqliteError { .. } => SQLITE_DONE }
+                    if rc != SQLITE_ROW { break }
+                    let d_raw = try { s.col_text(0i32)? } catch { SqliteError { .. } => continue }
+                    let d = if d_raw == "draft" { "drafts" } else { d_raw }
+                    let k = try { s.col_text(1i32)? } catch { SqliteError { .. } => continue }
+                    let v = try { s.col_text(2i32)? } catch { SqliteError { .. } => continue }
+                    src_profs.push((d, k, v))
+                }
+            }
+            .None => ()
+        }
+    }
     let legacy_tables: [(str, str); 4] = [
         ("profile_settings", "settings"),
         ("profile_drafts", "drafts"),
@@ -1632,7 +1885,13 @@ pub fn WorkspaceDb.import_legacy_tauri_workspace(
         let dst_rel = "media/${hash}.bin"
         let dst_abs = std.path.join(ws.root_dir, dst_rel)
         if !try { std.sys.Fs.exists(dst_abs)? } catch { std.sys.IoError { .. } => false } {
-            // Check both content-addressed (<root>/media/<h0..2>/<hash>) and flat (<root>/media/<hash> or <alias>)
+            // Check v9 content-addressed (<root>/media/objects/<h0..2>/<hash>), older (<root>/media/<h0..2>/<hash>) and flat paths
+            let cand0 = if hash.len() >= 2u64 {
+                let prefix = hash[0u64..2u64].clone()
+                std.path.join(std.path.join(std.path.join(std.path.join(legacy_root, "media"), "objects"), prefix), hash)
+            } else {
+                ""
+            }
             let cand1 = if hash.len() >= 2u64 {
                 let prefix = hash[0u64..2u64].clone()
                 std.path.join(std.path.join(std.path.join(legacy_root, "media"), prefix), hash)
@@ -1641,7 +1900,9 @@ pub fn WorkspaceDb.import_legacy_tauri_workspace(
             }
             let cand2 = std.path.join(std.path.join(legacy_root, "media"), hash)
             let cand3 = std.path.join(std.path.join(legacy_root, "media"), alias)
-            let src_file = if !cand1.is_empty() && (try { std.sys.Fs.exists(cand1)? } catch { std.sys.IoError { .. } => false }) {
+            let src_file = if !cand0.is_empty() && (try { std.sys.Fs.exists(cand0)? } catch { std.sys.IoError { .. } => false }) {
+                cand0
+            } else if !cand1.is_empty() && (try { std.sys.Fs.exists(cand1)? } catch { std.sys.IoError { .. } => false }) {
                 cand1
             } else if try { std.sys.Fs.exists(cand2)? } catch { std.sys.IoError { .. } => false } {
                 cand2
@@ -1789,6 +2050,20 @@ pub fn WorkspaceDb.upsert_task(mut ws: WorkspaceDb, row: WsTaskRow) needs { Sqli
     begin_immediate(mut ws.db)?
     let committed = false
     defer if !committed { rollback_quiet(mut ws.db) }
+    if ws.legacy_v9 {
+        let up = ws.db.prepare("INSERT INTO tasks(task_id, principal_id, request_key, provider, upstream_settled, record_json) VALUES(?1, ?2, ?3, ?4, ?5, ?6) ON CONFLICT(task_id) DO UPDATE SET upstream_settled=excluded.upstream_settled, record_json=excluded.record_json") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, row.task_id) catch { e => fail map_sql_err(e) }
+        up.bind_text(2i32, row.principal_id) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, row.request_key) catch { e => fail map_sql_err(e) }
+        up.bind_text(4i32, row.provider) catch { e => fail map_sql_err(e) }
+        up.bind_i64(5i32, if row.upstream_settled { 1i64 } else { 0i64 }) catch { e => fail map_sql_err(e) }
+        up.bind_text(6i32, row.record_json) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+        commit_tx(mut ws.db)?
+        committed = true
+        return
+    }
     let up = ws.db.prepare("INSERT INTO tasks(task_id, principal_id, request_key, kind, provider, upstream_settled, status, recovery_state, runtime_epoch, revision, created_at, updated_at, record_json) VALUES(?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13) ON CONFLICT(task_id) DO UPDATE SET upstream_settled=excluded.upstream_settled, status=excluded.status, recovery_state=excluded.recovery_state, runtime_epoch=excluded.runtime_epoch, revision=excluded.revision, updated_at=excluded.updated_at, record_json=excluded.record_json") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move up)
     up.bind_text(1i32, row.task_id) catch { e => fail map_sql_err(e) }
@@ -1828,6 +2103,13 @@ priv fn read_task_row(stmt: SqliteStmt) -> WsTaskRow needs { Sqlite3Native } fai
 }
 
 pub fn WorkspaceDb.get_task_by_id(mut ws: WorkspaceDb, task_id: str) -> Option<WsTaskRow> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    if ws.legacy_v9 {
+        let stmt = ws.db.prepare("SELECT task_id, principal_id, request_key, provider, upstream_settled, record_json FROM tasks WHERE task_id = ?1") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move stmt)
+        stmt.bind_text(1i32, task_id) catch { e => fail map_sql_err(e) }
+        if (stmt.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { return .None }
+        return .Some(read_v9_task_row(stmt)?)
+    }
     let stmt = ws.db.prepare("SELECT task_id, principal_id, request_key, kind, provider, upstream_settled, status, recovery_state, runtime_epoch, revision, created_at, updated_at, record_json FROM tasks WHERE task_id = ?1") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move stmt)
     stmt.bind_text(1i32, task_id) catch { e => fail map_sql_err(e) }
@@ -1836,6 +2118,14 @@ pub fn WorkspaceDb.get_task_by_id(mut ws: WorkspaceDb, task_id: str) -> Option<W
 }
 
 pub fn WorkspaceDb.get_task_by_key(mut ws: WorkspaceDb, principal_id: str, request_key: str) -> Option<WsTaskRow> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    if ws.legacy_v9 {
+        let stmt = ws.db.prepare("SELECT task_id, principal_id, request_key, provider, upstream_settled, record_json FROM tasks WHERE principal_id = ?1 AND request_key = ?2") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move stmt)
+        stmt.bind_text(1i32, principal_id) catch { e => fail map_sql_err(e) }
+        stmt.bind_text(2i32, request_key) catch { e => fail map_sql_err(e) }
+        if (stmt.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { return .None }
+        return .Some(read_v9_task_row(stmt)?)
+    }
     let stmt = ws.db.prepare("SELECT task_id, principal_id, request_key, kind, provider, upstream_settled, status, recovery_state, runtime_epoch, revision, created_at, updated_at, record_json FROM tasks WHERE principal_id = ?1 AND request_key = ?2") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move stmt)
     stmt.bind_text(1i32, principal_id) catch { e => fail map_sql_err(e) }
@@ -1852,6 +2142,19 @@ pub fn WorkspaceDb.list_tasks(
 ) -> (i64, Vec<WsTaskRow>) needs { Sqlite3Native } fails { WorkspaceDbError } {
     let rev = ws.domain_revision("tasks")?
     let lim = if limit == 0u64 { 100u64 } else if limit > 500u64 { 500u64 } else { limit }
+    if ws.legacy_v9 {
+        let stmt = ws.db.prepare("SELECT task_id, principal_id, request_key, provider, upstream_settled, record_json FROM tasks WHERE principal_id = ?1 OR ?1 = 'atelier' ORDER BY rowid DESC LIMIT ?2") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move stmt)
+        stmt.bind_text(1i32, principal_id) catch { e => fail map_sql_err(e) }
+        stmt.bind_i64(2i32, lim.to_i64()) catch { e => fail map_sql_err(e) }
+        let out: Vec<WsTaskRow> = []
+        loop {
+            if (stmt.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { break }
+            let r = read_v9_task_row(stmt)?
+            if r.revision > after_revision { out.push(r) }
+        }
+        return (rev, out)
+    }
     let stmt = ws.db.prepare("SELECT task_id, principal_id, request_key, kind, provider, upstream_settled, status, recovery_state, runtime_epoch, revision, created_at, updated_at, record_json FROM tasks WHERE principal_id = ?1 AND revision > ?2 ORDER BY revision DESC LIMIT ?3") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move stmt)
     stmt.bind_text(1i32, principal_id) catch { e => fail map_sql_err(e) }
@@ -1874,7 +2177,17 @@ pub fn WorkspaceDb.recover_interrupted_tasks(
     now_ms: i64,
 ) -> u64 needs { Sqlite3Native } fails { WorkspaceDbError } {
     let candidates: Vec<WsTaskRow> = []
-    {
+    if ws.legacy_v9 {
+        let s = ws.db.prepare("SELECT task_id, principal_id, request_key, provider, upstream_settled, record_json FROM tasks WHERE upstream_settled = 0") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move s)
+        loop {
+            if (s.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { break }
+            let row = read_v9_task_row(s)?
+            if huiyu_workspace_core.should_mark_interrupted_on_boot(row.status, row.upstream_settled, row.runtime_epoch, current_epoch) {
+                candidates.push(row)
+            }
+        }
+    } else {
         let s = ws.db.prepare("SELECT task_id, principal_id, request_key, kind, provider, upstream_settled, status, recovery_state, runtime_epoch, revision, created_at, updated_at, record_json FROM tasks WHERE upstream_settled = 0") catch { e => fail map_sql_err(e) }
         defer SqliteStmt.finalize(move s)
         loop {
@@ -1900,14 +2213,22 @@ pub fn WorkspaceDb.recover_interrupted_tasks(
             "{\"status\":\"queued\",\"recoveryState\":\"interrupted\",\"errorCode\":\"TASK_AWAITING_RESUME\",\"revision\":${next_rev},\"updatedAt\":${now_ms},\"runtimeEpoch\":${std.json.encode(current_epoch)}}",
             false,
         )
-        let up = ws.db.prepare("UPDATE tasks SET status='queued', recovery_state='interrupted', runtime_epoch=?1, revision=?2, updated_at=?3, record_json=?4 WHERE task_id=?5") catch { e => fail map_sql_err(e) }
-        defer SqliteStmt.finalize(move up)
-        up.bind_text(1i32, current_epoch) catch { e => fail map_sql_err(e) }
-        up.bind_i64(2i32, next_rev) catch { e => fail map_sql_err(e) }
-        up.bind_i64(3i32, now_ms) catch { e => fail map_sql_err(e) }
-        up.bind_text(4i32, patched) catch { e => fail map_sql_err(e) }
-        up.bind_text(5i32, row.task_id) catch { e => fail map_sql_err(e) }
-        let _ = up.step() catch { e => fail map_sql_err(e) }
+        if ws.legacy_v9 {
+            let up = ws.db.prepare("UPDATE tasks SET record_json=?1 WHERE task_id=?2") catch { e => fail map_sql_err(e) }
+            defer SqliteStmt.finalize(move up)
+            up.bind_text(1i32, patched) catch { e => fail map_sql_err(e) }
+            up.bind_text(2i32, row.task_id) catch { e => fail map_sql_err(e) }
+            let _ = up.step() catch { e => fail map_sql_err(e) }
+        } else {
+            let up = ws.db.prepare("UPDATE tasks SET status='queued', recovery_state='interrupted', runtime_epoch=?1, revision=?2, updated_at=?3, record_json=?4 WHERE task_id=?5") catch { e => fail map_sql_err(e) }
+            defer SqliteStmt.finalize(move up)
+            up.bind_text(1i32, current_epoch) catch { e => fail map_sql_err(e) }
+            up.bind_i64(2i32, next_rev) catch { e => fail map_sql_err(e) }
+            up.bind_i64(3i32, now_ms) catch { e => fail map_sql_err(e) }
+            up.bind_text(4i32, patched) catch { e => fail map_sql_err(e) }
+            up.bind_text(5i32, row.task_id) catch { e => fail map_sql_err(e) }
+            let _ = up.step() catch { e => fail map_sql_err(e) }
+        }
         recovered += 1u64
     }
 
@@ -1926,6 +2247,18 @@ pub fn WorkspaceDb.save_task_output(
     begin_immediate(mut ws.db)?
     let committed = false
     defer if !committed { rollback_quiet(mut ws.db) }
+    if ws.legacy_v9 {
+        let merged_media = huiyu_workspace_core.merge_json_objects(media_json, "{\"relPath\":${std.json.encode(rel_path)}}", false)
+        let up = ws.db.prepare("INSERT INTO task_outputs(task_id, output_index, media_json, committed) VALUES(?1, ?2, ?3, 1) ON CONFLICT(task_id, output_index) DO UPDATE SET media_json=excluded.media_json, committed=1") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, task_id) catch { e => fail map_sql_err(e) }
+        up.bind_i64(2i32, output_index) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, merged_media) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+        commit_tx(mut ws.db)?
+        committed = true
+        return
+    }
     let up = ws.db.prepare("INSERT INTO task_outputs(task_id, output_index, media_json, rel_path, committed) VALUES(?1, ?2, ?3, ?4, 1) ON CONFLICT(task_id, output_index) DO UPDATE SET media_json=excluded.media_json, rel_path=excluded.rel_path, committed=1") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move up)
     up.bind_text(1i32, task_id) catch { e => fail map_sql_err(e) }
@@ -1942,6 +2275,17 @@ pub fn WorkspaceDb.get_task_output_path(
     task_id: str,
     output_index: i64,
 ) -> Option<str> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    if ws.legacy_v9 {
+        let s = ws.db.prepare("SELECT media_json FROM task_outputs WHERE task_id = ?1 AND output_index = ?2") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move s)
+        s.bind_text(1i32, task_id) catch { e => fail map_sql_err(e) }
+        s.bind_i64(2i32, output_index) catch { e => fail map_sql_err(e) }
+        if (s.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { return .None }
+        let mj = s.col_text(0i32) catch { e => fail map_sql_err(e) }
+        if huiyu_workspace_core.extract_str_field(mj, "relPath") is .Some(rp) { return .Some(rp) }
+        if huiyu_workspace_core.extract_str_field(mj, "hash") is .Some(h) { return .Some(v9_media_rel_path(h)) }
+        return .None
+    }
     let s = ws.db.prepare("SELECT rel_path FROM task_outputs WHERE task_id = ?1 AND output_index = ?2") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move s)
     s.bind_text(1i32, task_id) catch { e => fail map_sql_err(e) }
@@ -1960,6 +2304,18 @@ pub fn WorkspaceDb.save_image_batch(
     let committed = false
     defer if !committed { rollback_quiet(mut ws.db) }
     let body = std.json.encode(plan)
+    if ws.legacy_v9 {
+        let up = ws.db.prepare("INSERT INTO image_batch_plans(id, principal, body, revision) VALUES(?1, ?2, ?3, ?4) ON CONFLICT(id) DO UPDATE SET body=excluded.body, revision=excluded.revision") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move up)
+        up.bind_text(1i32, plan.id) catch { e => fail map_sql_err(e) }
+        up.bind_text(2i32, plan.principal) catch { e => fail map_sql_err(e) }
+        up.bind_text(3i32, body) catch { e => fail map_sql_err(e) }
+        up.bind_i64(4i32, plan.revision.to_i64()) catch { e => fail map_sql_err(e) }
+        let _ = up.step() catch { e => fail map_sql_err(e) }
+        commit_tx(mut ws.db)?
+        committed = true
+        return
+    }
     let up = ws.db.prepare("INSERT INTO image_batch_plans(id, principal, body, revision, updated_at) VALUES(?1, ?2, ?3, ?4, ?5) ON CONFLICT(id) DO UPDATE SET body=excluded.body, revision=excluded.revision, updated_at=excluded.updated_at") catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move up)
     up.bind_text(1i32, plan.id) catch { e => fail map_sql_err(e) }
@@ -1991,7 +2347,12 @@ pub fn WorkspaceDb.get_image_batch(
 pub fn WorkspaceDb.list_active_image_batches(
     mut ws: WorkspaceDb,
 ) -> Vec<huiyu_workspace_core.ImageBatchPlan> needs { Sqlite3Native } fails { WorkspaceDbError } {
-    let s = ws.db.prepare("SELECT body FROM image_batch_plans ORDER BY updated_at DESC LIMIT 64") catch { e => fail map_sql_err(e) }
+    let q = if ws.legacy_v9 {
+        "SELECT body FROM image_batch_plans ORDER BY revision DESC LIMIT 64"
+    } else {
+        "SELECT body FROM image_batch_plans ORDER BY updated_at DESC LIMIT 64"
+    }
+    let s = ws.db.prepare(q) catch { e => fail map_sql_err(e) }
     defer SqliteStmt.finalize(move s)
     let out: Vec<huiyu_workspace_core.ImageBatchPlan> = []
     loop {

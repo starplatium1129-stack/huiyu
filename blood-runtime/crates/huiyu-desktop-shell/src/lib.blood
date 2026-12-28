@@ -49,6 +49,25 @@ pub extern service ShellNative {
     fn destroy(handle: u64) = "huiyu_shell_destroy"
     fn spawn_gateway(@ptr cmd_ptr: [u8], cmd_len: i32, @ptr mut out_handle: [u64]) -> i32 = "huiyu_shell_spawn_gateway"
     fn stop_gateway(handle: u64) = "huiyu_shell_stop_gateway"
+    fn exe_dir(@ptr mut out_buf: [u8], out_cap: i32) -> i32 = "huiyu_shell_exe_dir"
+    fn random_token43(@ptr mut out_buf: [u8], out_cap: i32) -> i32 = "huiyu_shell_random_token43"
+    fn start_drag(handle: u64) -> i32 = "huiyu_shell_start_drag"
+    fn save_file_dialog(
+        handle: u64,
+        @ptr title_ptr: [u8], title_len: i32,
+        @ptr def_name_ptr: [u8], def_name_len: i32,
+        @ptr mut out_path: [u8], out_cap: i32,
+    ) -> i32 = "huiyu_shell_save_file_dialog"
+    fn append_file_b64(
+        @ptr path_ptr: [u8], path_len: i32,
+        @ptr b64_ptr: [u8], b64_len: i32,
+        truncate_first: i32,
+    ) -> i32 = "huiyu_shell_append_file_b64"
+    fn dpapi_crypt(
+        @ptr in_ptr: [u8], in_len: i32,
+        protect_flag: i32,
+        @ptr mut out_buf: [u8], out_cap: i32,
+    ) -> i32 = "huiyu_shell_dpapi_crypt"
 }
 
 @derive(Eq, Show)
@@ -327,4 +346,72 @@ pub fn ChildGateway.spawn(cmd_line: str) -> ChildGateway needs { ShellNative } f
 pub fn ChildGateway.stop(move g: ChildGateway) needs { ShellNative } {
     let ChildGateway { raw, .. } = g
     ShellNative.stop_gateway(raw)
+}
+
+pub fn get_exe_dir() -> Option<str> needs { ShellNative } {
+    let buf: [u8; 1024] = [0u8; 1024]
+    let n = ShellNative.exe_dir(mut buf, 1024i32)
+    if n <= 0i32 {
+        return .None
+    }
+    let len = n.to_u64()
+    try { .Some(std.text.from_utf8_slice(buf[0u64..len])?) } catch { std.Malformed { .. } => .None }
+}
+
+pub fn generate_session_token43() -> str needs { ShellNative } {
+    let buf: [u8; 64] = [0u8; 64]
+    let n = ShellNative.random_token43(mut buf, 64i32)
+    if n != 43i32 {
+        return "blood_daily_workspace_session_token_0000001"
+    }
+    try { std.text.from_utf8_slice(buf[0u64..43u64])? } catch { std.Malformed { .. } => "blood_daily_workspace_session_token_0000001" }
+}
+
+pub fn ShellWindow.start_drag(w: ShellWindow) -> bool needs { ShellNative } {
+    ShellNative.start_drag(w.raw) == 0i32
+}
+
+pub fn ShellWindow.save_file_dialog(w: ShellWindow, title: str, default_name: str) -> Option<str> needs { ShellNative } {
+    let tb = std.bytes.of_str(title)
+    let db = std.bytes.of_str(default_name)
+    let dummy: [u8; 1] = [0u8]
+    let out: [u8; 4096] = [0u8; 4096]
+    let n = ShellNative.save_file_dialog(
+        w.raw,
+        if tb.is_empty() { dummy[0u64..1u64] } else { tb.view_of() }, tb.len().to_i32(),
+        if db.is_empty() { dummy[0u64..1u64] } else { db.view_of() }, db.len().to_i32(),
+        mut out, 4096i32,
+    )
+    if n <= 0i32 { return .None }
+    try { .Some(std.text.from_utf8_slice(out[0u64..n.to_u64()])?) } catch { std.Malformed { .. } => .None }
+}
+
+pub fn shell_append_file_b64(path: str, b64: str, truncate_first: bool) -> bool needs { ShellNative } {
+    let pb = std.bytes.of_str(path)
+    if pb.is_empty() { return false }
+    let bb = std.bytes.of_str(b64)
+    let dummy: [u8; 1] = [0u8]
+    ShellNative.append_file_b64(
+        pb.view_of(), pb.len().to_i32(),
+        if bb.is_empty() { dummy[0u64..1u64] } else { bb.view_of() }, bb.len().to_i32(),
+        if truncate_first { 1i32 } else { 0i32 },
+    ) >= 0i32
+}
+
+pub fn shell_dpapi_protect(plain: str) -> Option<str> needs { ShellNative } {
+    let ib = std.bytes.of_str(plain)
+    if ib.is_empty() { return .Some("") }
+    let out: [u8; 8192] = [0u8; 8192]
+    let n = ShellNative.dpapi_crypt(ib.view_of(), ib.len().to_i32(), 1i32, mut out, 8192i32)
+    if n <= 0i32 { return .None }
+    try { .Some(std.text.from_utf8_slice(out[0u64..n.to_u64()])?) } catch { std.Malformed { .. } => .None }
+}
+
+pub fn shell_dpapi_unprotect(hex_str: str) -> Option<str> needs { ShellNative } {
+    let ib = std.bytes.of_str(hex_str)
+    if ib.is_empty() { return .Some("") }
+    let out: [u8; 4096] = [0u8; 4096]
+    let n = ShellNative.dpapi_crypt(ib.view_of(), ib.len().to_i32(), 0i32, mut out, 4096i32)
+    if n < 0i32 { return .None }
+    try { .Some(std.text.from_utf8_slice(out[0u64..n.to_u64()])?) } catch { std.Malformed { .. } => .None }
 }

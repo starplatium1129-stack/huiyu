@@ -549,7 +549,7 @@ pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs 
 /// Unified HTTP Exchange: serves all existing `CatalogApi.Http.App` routes plus live GPU/VRAM
 /// scheduler telemetry, linear `VramLease` jobs, non-blocking SSE streams, atomic cancellation,
 /// and real `sd.cpp` CUDA image rendering (`/api/sd/*`).
-pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceService, StudioTaskService, ChatHostService, ResourceSetupService, MultiModelService, StaticDist } {
+pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, WorkspaceService, StudioTaskService, ChatHostService, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, StaticDist } {
     fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
         http.App.routes(mut b)?
         b.add(.Get, "/api/control/vram-scheduler", ROUTE_VRAM_SCHEDULER)?
@@ -567,6 +567,11 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.s
         register_compat_chat_routes(mut b)?
         register_resource_setup_routes(mut b)?
         register_studio_models_routes(mut b)?
+        register_catalog_maintenance_routes(mut b)?
+        register_voice_routes(mut b)?
+        register_video_routes(mut b)?
+        register_daily_compat_routes(mut b)?
+        register_main_parity_routes(mut b)?
         register_static_routes(mut b)?
     }
 
@@ -597,6 +602,21 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.s
         }
         if handle_studio_models_route(meta, mut req) is .Some(mm_outcome) {
             return mm_outcome
+        }
+        if handle_catalog_maintenance_route(meta, mut req) is .Some(maint_outcome) {
+            return maint_outcome
+        }
+        if handle_voice_route(meta, mut req) is .Some(voice_outcome) {
+            return voice_outcome
+        }
+        if handle_video_route(meta, mut req) is .Some(video_outcome) {
+            return video_outcome
+        }
+        if handle_daily_compat_route(meta, mut req) is .Some(dc_outcome) {
+            return dc_outcome
+        }
+        if handle_main_parity_route(meta, mut req) is .Some(mp_outcome) {
+            return mp_outcome
         }
         if handle_static_route(meta, mut req) is .Some(static_outcome) {
             return static_outcome

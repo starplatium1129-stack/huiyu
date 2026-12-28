@@ -77,6 +77,11 @@ pub struct WorkspaceConfig {
     pub runtime_epoch: str = "blood-v01-epoch-1"
     pub workspace_token: str = ""
     pub port: u16 = 18765u16
+    pub runtime_root: str = ""
+    pub assets_dir: str = ""
+    pub data_dir: str = ""
+    pub showcase_dir: str = ""
+    pub ai_workspace_dir: str = ""
 }
 
 priv struct PendingUpload {
@@ -180,7 +185,7 @@ priv fn ws_is_safe_alias(alias: str) -> bool {
     true
 }
 
-priv fn ws_base64_encode(data: [u8]) -> str {
+pub fn ws_base64_encode(data: [u8]) -> str {
     let table = std.bytes.of_str("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")
     let out = std.bytes.Bytes.with_capacity(((data.len() + 2u64) / 3u64) * 4u64)
     let i: u64 = 0u64
@@ -279,9 +284,18 @@ priv fn ws_read_media_disk(alias: str) -> Option<(str, str, Vec<u8>)> needs { hu
     let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_media_by_alias(alias)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None }
     let .Some(row) = row_opt else { return .None }
     let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
-    let abs = std.path.join(root, row.rel_path)
-    let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(abs)?) } catch { std.sys.IoError { .. } => .None }
-    match data_opt {
+    let abs1 = std.path.join(root, row.rel_path)
+    let data1: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(abs1)?) } catch { std.sys.IoError { .. } => .None }
+    if data1 is .Some(bs) { return .Some((row.hash, row.mime, bs)) }
+    if row.hash.len() >= 2u64 {
+        let pfx = row.hash[0u64..2u64].clone()
+        let abs2 = std.path.join(std.path.join(std.path.join(std.path.join(root, "media"), "objects"), pfx), row.hash)
+        let data2: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(abs2)?) } catch { std.sys.IoError { .. } => .None }
+        if data2 is .Some(bs) { return .Some((row.hash, row.mime, bs)) }
+    }
+    let abs3 = std.path.join(std.path.join(root, "media"), "${row.hash}.bin")
+    let data3: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(abs3)?) } catch { std.sys.IoError { .. } => .None }
+    match data3 {
         .Some(bs) => .Some((row.hash, row.mime, bs))
         .None => .None
     }
@@ -452,7 +466,14 @@ priv fn ws_dispatch(
 
     // Non-workspace studio status endpoints (no workspace session token required)
     if route_id == ROUTE_STUDIO_CHAR_ART {
-        return ws_json_response(200u16, "{\"ok\":true,\"version\":\"blood-p0-1\",\"entries\":{}}")
+        if !st.cfg.runtime_root.is_empty() {
+            let mf_path = std.path.join(std.path.join(st.cfg.runtime_root, "character-art"), "manifest.json")
+            let mf_opt: Option<str> = try { .Some(std.sys.Fs.read_text(mf_path)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+            if mf_opt is .Some(raw) {
+                return ws_json_response(200u16, raw)
+            }
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"version\":\"blood-main\",\"entries\":{}}")
     }
     if route_id == ROUTE_STUDIO_CATALOG_CHECK {
         return ws_json_response(200u16, "{\"ok\":true,\"integrity\":\"ok\",\"contracts\":{\"ok\":true},\"scope\":\"blood-p0\"}")
@@ -470,6 +491,14 @@ priv fn ws_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"logs\":[],\"total\":0,\"operation\":null}")
     }
     if route_id == ROUTE_STUDIO_CONTROL_CONFIG {
+        if !st.cfg.runtime_root.is_empty() {
+            let cfg_path = std.path.join(st.cfg.runtime_root, "config.json")
+            let cfg_opt: Option<str> = try { .Some(std.sys.Fs.read_text(cfg_path)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+            if cfg_opt is .Some(raw) {
+                let merged = huiyu_workspace_core.merge_json_objects(raw, "{\"ok\":true}", false)
+                return ws_json_response(200u16, merged)
+            }
+        }
         return ws_json_response(200u16, "{\"ok\":true,\"voices\":{}}")
     }
     if route_id == ROUTE_STUDIO_CONTROL_STATUS {
@@ -1064,9 +1093,16 @@ priv fn ws_dispatch(
             return http.Response.error_json(400u16, "SHA256_MISMATCH", "uploaded content sha256 mismatch")
         }
         let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
-        let rel_path = "media/${actual_sha}.bin"
+        let v9_objects_dir = std.path.join(std.path.join(root, "media"), "objects")
+        let rel_path = if ws_path_exists(v9_objects_dir) && actual_sha.len() >= 2u64 {
+            let pfx = actual_sha[0u64..2u64].clone()
+            let _ = ws_try_mkdir(std.path.join(v9_objects_dir, pfx))
+            "media/objects/${pfx}/${actual_sha}"
+        } else {
+            let _ = ws_try_mkdir(std.path.join(root, "media"))
+            "media/${actual_sha}.bin"
+        }
         let abs_path = std.path.join(root, rel_path)
-        let _ = ws_try_mkdir(std.path.join(root, "media"))
         if !ws_path_exists(abs_path) {
             if !ws_try_write_bytes(abs_path, up.data) {
                 return http.Response.error_json(503u16, "MEDIA_WRITE_FAILED", "failed to persist media bytes")

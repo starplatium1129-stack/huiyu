@@ -1,0 +1,272 @@
+namespace huiyu_contracts
+
+// Pure-logic prompt guard matching `runtime-rs/crates/huiyu-catalog/src/catalog/prompt_guard.rs`.
+// Zero regex, zero FFI (`caps: []`), zero DOM mutation.
+
+pub const PROMPT_GUARD_POLICY_ID: str = "studio-prompt-craft/source-v1"
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct PromptGuardIssue {
+    pub kind: str
+    pub id: str
+    pub field: str
+    pub code: str
+    pub severity: str
+    pub message: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct PromptGuardReport {
+    pub ok: bool
+    pub policy_id: str
+    pub checked_fields: u64
+    pub issues: Vec<PromptGuardIssue>
+}
+
+priv fn ascii_lower_byte(b: u8) -> u8 {
+    if b >= 'A' && b <= 'Z' { b + 32u8 } else { b }
+}
+
+priv fn match_ascii_ci(bs: [u8], pos: u64, target: str) -> bool {
+    let tb = std.bytes.of_str(target)
+    if pos + tb.len() > bs.len() {
+        return false
+    }
+    for i in 0u64..tb.len() {
+        if ascii_lower_byte(bs[pos + i]) != ascii_lower_byte(tb[i]) {
+            return false
+        }
+    }
+    true
+}
+
+priv fn match_angle_placeholder(bs: [u8], pos: u64) -> Option<u64> {
+    if match_ascii_ci(bs, pos, "<character_id>") { return .Some(14u64) }
+    if match_ascii_ci(bs, pos, "<character>") { return .Some(11u64) }
+    if match_ascii_ci(bs, pos, "<outfit_id>") { return .Some(11u64) }
+    if match_ascii_ci(bs, pos, "<outfit>") { return .Some(8u64) }
+    if match_ascii_ci(bs, pos, "<scene>") { return .Some(7u64) }
+    if match_ascii_ci(bs, pos, "<prompt>") { return .Some(8u64) }
+    if match_ascii_ci(bs, pos, "<name>") { return .Some(6u64) }
+    .None
+}
+
+/// Scans `text` for unresolved template placeholders matching:
+/// `\{\{[^{}\r\n]+\}\}|\$\{[^{}\r\n]+\}|<(?:character|character_id|outfit|outfit_id|scene|prompt|name)>`
+pub fn find_unresolved_placeholder(text: str) -> Option<str> {
+    let bs = std.bytes.of_str(text)
+    let n = bs.len()
+    let i: u64 = 0u64
+    while i < n {
+        let b = bs[i]
+        if b == '{' && i + 1u64 < n && bs[i + 1u64] == '{' {
+            let j = i + 2u64
+            let valid = false
+            while j < n {
+                let c = bs[j]
+                if c == '{' || c == '\r' || c == '\n' {
+                    break
+                }
+                if c == '}' {
+                    if j > i + 2u64 && j + 1u64 < n && bs[j + 1u64] == '}' {
+                        return .Some(text[i..(j + 2u64)].clone())
+                    }
+                    break
+                }
+                valid = true
+                j += 1u64
+            }
+            if !valid {
+                i += 1u64
+                continue
+            }
+        } else if b == '$' && i + 1u64 < n && bs[i + 1u64] == '{' {
+            let j = i + 2u64
+            while j < n {
+                let c = bs[j]
+                if c == '{' || c == '\r' || c == '\n' {
+                    break
+                }
+                if c == '}' {
+                    if j > i + 2u64 {
+                        return .Some(text[i..(j + 1u64)].clone())
+                    }
+                    break
+                }
+                j += 1u64
+            }
+        } else if b == '<' {
+            if match_angle_placeholder(bs, i) is .Some(len) {
+                return .Some(text[i..(i + len)].clone())
+            }
+        }
+        i += 1u64
+    }
+    .None
+}
+
+pub fn prompt_guard_fields(kind: str) -> Vec<str> {
+    if kind == "character" {
+        return [
+            "popular.identityProse",
+            "popular.identityTokens",
+            "popular.negativeTokens",
+            "popular.exactTokens",
+            "popular.exactPrefixes",
+            "popular.aliases",
+            "popular.characterTokens",
+            "popular.copyrightTokens",
+        ]
+    }
+    if kind == "outfit" {
+        return [
+            "outfit.prose",
+            "outfit.tokens",
+            "outfit.identityTokensOverride",
+            "outfit.identityProseOverride",
+        ]
+    }
+    if kind == "scene" {
+        return [
+            "prompt",
+            "negative",
+            "animaCaption",
+            "promptProse",
+            "identityTokensOverride",
+            "identityProseOverride",
+        ]
+    }
+    if kind == "blueprint" {
+        return [
+            "promptTokens",
+            "negativeTokens",
+            "promptProse",
+            "animaCaption",
+            "nsfwTokens",
+            "nsfwProse",
+            "identityTokensOverride",
+            "identityProseOverride",
+            "characterTokens",
+        ]
+    }
+    []
+}
+
+priv fn check_dotted_field(
+    root: std.json.DocNode,
+    kind: str,
+    id: str,
+    field: str,
+    mut issues: Vec<PromptGuardIssue>,
+) -> bool {
+    let dot_opt: Option<u64> = try { .Some(field.find(".")?) } catch { NotFound { .. } => .None }
+    match dot_opt {
+        .Some(pos) => {
+            let head = field[0u64..pos].clone()
+            let tail = field[(pos + 1u64)..field.len()].clone()
+            if root.get(head) is .Some(parent) {
+                if parent.get(tail) is .Some(val) {
+                    check_node_strings(kind, id, field, val, mut issues)
+                    return true
+                }
+            }
+            false
+        }
+        .None => {
+            if root.get(field) is .Some(val) {
+                check_node_strings(kind, id, field, val, mut issues)
+                return true
+            }
+            false
+        }
+    }
+}
+
+priv fn check_node_strings(
+    kind: str,
+    id: str,
+    field: str,
+    node: std.json.DocNode,
+    mut issues: Vec<PromptGuardIssue>,
+) {
+    if node.as_str() is .Some(s) {
+        if find_unresolved_placeholder(s) is .Some(found) {
+            issues.push(PromptGuardIssue {
+                kind: kind.clone(),
+                id: id.clone(),
+                field: field.clone(),
+                code: "unresolved-placeholder",
+                severity: "error",
+                message: "unresolved placeholder ${found}",
+            })
+        }
+        return
+    }
+    if node.is_array() {
+        let it = node.elems()
+        while it.next(node) is .Some(el) {
+            if el.as_str() is .Some(s) {
+                if find_unresolved_placeholder(s) is .Some(found) {
+                    issues.push(PromptGuardIssue {
+                        kind: kind.clone(),
+                        id: id.clone(),
+                        field: field.clone(),
+                        code: "unresolved-placeholder",
+                        severity: "error",
+                        message: "unresolved placeholder ${found}",
+                    })
+                }
+            }
+        }
+    }
+}
+
+pub fn check_prompt_guard_record(kind: str, id: str, payload_json: str) -> PromptGuardReport {
+    let fields = prompt_guard_fields(kind)
+    let issues = Vec.new<PromptGuardIssue>()
+    if fields.is_empty() {
+        return PromptGuardReport {
+            ok: true,
+            policy_id: PROMPT_GUARD_POLICY_ID,
+            checked_fields: 0u64,
+            issues,
+        }
+    }
+    let parsed: Option<std.json.Doc> = try {
+        .Some(std.json.Doc.parse(payload_json)?)
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+    let .Some(doc) = parsed else {
+        issues.push(PromptGuardIssue {
+            kind: kind.clone(),
+            id: id.clone(),
+            field: "$",
+            code: "invalid-json",
+            severity: "error",
+            message: "payload is not valid JSON",
+        })
+        return PromptGuardReport {
+            ok: false,
+            policy_id: PROMPT_GUARD_POLICY_ID,
+            checked_fields: 0u64,
+            issues,
+        }
+    }
+    let root = doc.root()
+    let checked: u64 = 0u64
+    for i in 0u64..fields.len() {
+        let field = fields[i].clone()
+        if check_dotted_field(root, kind, id, field, mut issues) {
+            checked += 1u64
+        }
+    }
+    PromptGuardReport {
+        ok: issues.is_empty(),
+        policy_id: PROMPT_GUARD_POLICY_ID,
+        checked_fields: checked,
+        issues,
+    }
+}

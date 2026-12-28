@@ -17,6 +17,11 @@ const ROUTE_CHAT_CARDS: u32 = 10807u32
 const ROUTE_CHAT_STRATA_STATUS: u32 = 10808u32
 const ROUTE_CHAT_MUSE_STATUS: u32 = 10809u32
 const ROUTE_CHAT_CHATGPT_STATUS: u32 = 10810u32
+const ROUTE_CHAT_CARD_GET: u32 = 10811u32
+const ROUTE_CHAT_CARD_AVATAR: u32 = 10812u32
+const ROUTE_CHAT_CARDS_POST: u32 = 10813u32
+const ROUTE_CHAT_CARD_DEL: u32 = 10814u32
+const ROUTE_CHAT_CHATGPT_MODELS: u32 = 10815u32
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
@@ -132,14 +137,15 @@ priv fn build_chat_endpoint_url(base_url: str) -> str {
 }
 
 pub service ChatHostService {
-    fn handle_request(route_id: u32, body: Vec<u8>) -> http.Response
+    fn handle_request(route_id: u32, param0: str, body: Vec<u8>) -> http.Response
 }
 
 priv fn chat_host_dispatch(
     mut st: ChatHostState,
     route_id: u32,
+    param0: str,
     body: Vec<u8>,
-) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
+) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_sqlite_ffi.ChatCardsStore } {
     chat_ensure_loaded(mut st)
 
     if route_id == ROUTE_CHAT_STRATA_STATUS {
@@ -151,8 +157,73 @@ priv fn chat_host_dispatch(
     if route_id == ROUTE_CHAT_CHATGPT_STATUS {
         return ws_json_response(200u16, "{\"ok\":true,\"configured\":false,\"signedIn\":false,\"accounts\":[],\"activeClientId\":null,\"authPending\":false,\"welcomeConfirmed\":true}")
     }
+    if route_id == ROUTE_CHAT_CHATGPT_MODELS {
+        return ws_json_response(200u16, "{\"ok\":true,\"models\":[]}")
+    }
     if route_id == ROUTE_CHAT_CARDS {
-        return ws_json_response(200u16, "{\"cards\":[]}")
+        let rows = try { huiyu_sqlite_ffi.ChatCardsStore.list_summaries()? } catch { huiyu_sqlite_ffi.SqliteError { .. } => [] }
+        let out = std.bytes.Bytes.with_capacity(512u64)
+        out.push_str("{\"ok\":true,\"cards\":[")
+        for i in 0u64..rows.len() {
+            if i > 0u64 { out.push_byte(',') }
+            let r = rows[i]
+            let s = r.summary_json.trim()
+            if s.starts_with("{") && s.ends_with("}") {
+                let avatar_url = if r.has_avatar { "\"/api/chat/cards/${r.id}/avatar\"" } else { "null" }
+                let enriched = huiyu_workspace_core.merge_json_objects(s, "{\"id\":${std.json.encode(r.id)},\"hasAvatar\":${r.has_avatar},\"avatarUrl\":${avatar_url}}", false)
+                out.push_str(enriched)
+            } else {
+                out.push_str("{\"id\":${std.json.encode(r.id)},\"name\":${std.json.encode(r.id)},\"hasAvatar\":${r.has_avatar}}")
+            }
+        }
+        out.push_str("]}")
+        let json = out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"cards\":[]}" }
+        return ws_json_response(200u16, json)
+    }
+    if route_id == ROUTE_CHAT_CARD_GET {
+        let card_opt = try { huiyu_sqlite_ffi.ChatCardsStore.get_card(param0)? } catch { huiyu_sqlite_ffi.SqliteError { .. } => .None }
+        let .Some(card) = card_opt else {
+            return http.Response.error_json(404u16, "CARD_NOT_FOUND", "chat card not found")
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(card.id)},\"summary\":${card.summary_json},\"document\":${card.document_json}}")
+    }
+    if route_id == ROUTE_CHAT_CARD_AVATAR {
+        let card_opt = try { huiyu_sqlite_ffi.ChatCardsStore.get_card(param0)? } catch { huiyu_sqlite_ffi.SqliteError { .. } => .None }
+        let .Some(card) = card_opt else {
+            return http.Response.error_json(404u16, "CARD_NOT_FOUND", "chat card not found")
+        }
+        if card.avatar.is_empty() {
+            return http.Response.error_json(404u16, "AVATAR_NOT_FOUND", "card has no avatar")
+        }
+        return http.Response {
+            status: 200u16,
+            content_type: "image/png",
+            headers: "Cache-Control: private, max-age=3600\r\n",
+            body: http.Body.Bytes(card.avatar),
+        }
+    }
+    if route_id == ROUTE_CHAT_CARDS_POST {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let id = extract_json_str_field(body_str, "id") ?? "card-${std.sys.Clock.now()}"
+        let doc_raw = extract_raw_json_field(body_str, "document") ?? body_str.clone()
+        let sum_raw = extract_raw_json_field(body_str, "summary") ?? "{\"id\":${std.json.encode(id)},\"name\":${std.json.encode(extract_json_str_field(body_str, "name") ?? id)}}"
+        let ok = try {
+            huiyu_sqlite_ffi.ChatCardsStore.upsert_card(huiyu_sqlite_ffi.ChatCardFullRow {
+                id: id.clone(),
+                document_json: doc_raw,
+                summary_json: sum_raw,
+                avatar: [],
+            })?
+            true
+        } catch {
+            huiyu_sqlite_ffi.SqliteError { .. } => false
+        }
+        if !ok { return http.Response.error_json(503u16, "CARD_SAVE_FAILED", "failed to save chat card") }
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(id)}}")
+    }
+    if route_id == ROUTE_CHAT_CARD_DEL {
+        let _ = try { huiyu_sqlite_ffi.ChatCardsStore.delete_card(param0)? } catch { huiyu_sqlite_ffi.SqliteError { .. } => false }
+        return ws_json_response(200u16, "{\"ok\":true,\"deleted\":true,\"id\":${std.json.encode(param0)}}")
     }
     if route_id == ROUTE_CHAT_STATUS {
         let models_json = if st.configured && !st.saved.model.is_empty() {
@@ -281,13 +352,13 @@ priv fn chat_host_dispatch(
     http.Response.error_json(404u16, "NOT_FOUND", "unknown chat route")
 }
 
-pub layer ChatHostService.Live: ChatHostService needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
+pub layer ChatHostService.Live: ChatHostService needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_sqlite_ffi.ChatCardsStore } {
     let store: std.sync.Shared<std.sync.Mutex<ChatHostState>> = new_chat_host_shared()
     defer release_chat_host_shared(move store)
 
-    fn handle_request(route_id: u32, body: Vec<u8>) -> http.Response {
+    fn handle_request(route_id: u32, param0: str, body: Vec<u8>) -> http.Response {
         std.sync.Shared.with_mutex(store) { mut st =>
-            chat_host_dispatch(mut st, route_id, body)
+            chat_host_dispatch(mut st, route_id, param0, body)
         }
     }
 }
@@ -300,9 +371,14 @@ pub fn register_compat_chat_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Post, "/api/chat-provider/test", ROUTE_CHAT_HOST_TEST)?
     b.add(.Post, "/api/chat", ROUTE_CHAT_COMPLETIONS)?
     b.add(.Get, "/api/chat/cards", ROUTE_CHAT_CARDS)?
+    b.add(.Post, "/api/chat/cards", ROUTE_CHAT_CARDS_POST)?
+    b.add(.Get, "/api/chat/cards/{id}", ROUTE_CHAT_CARD_GET)?
+    b.add(.Get, "/api/chat/cards/{id}/avatar", ROUTE_CHAT_CARD_AVATAR)?
+    b.add(.Delete, "/api/chat/cards/{id}", ROUTE_CHAT_CARD_DEL)?
     b.add(.Get, "/api/chat/strata/status", ROUTE_CHAT_STRATA_STATUS)?
     b.add(.Get, "/api/chat/muse/status", ROUTE_CHAT_MUSE_STATUS)?
     b.add(.Get, "/api/chat/chatgpt/status", ROUTE_CHAT_CHATGPT_STATUS)?
+    b.add(.Get, "/api/chat/chatgpt/models", ROUTE_CHAT_CHATGPT_MODELS)?
 }
 
 pub fn handle_compat_chat_route(
@@ -312,10 +388,11 @@ pub fn handle_compat_chat_route(
     if meta.route_id < 10801u32 || meta.route_id > 10815u32 {
         return .None
     }
+    let param0 = req.param(0u64) ?? ""
     let body_slice = req.body_bytes()
     let body: Vec<u8> = Vec.with_capacity(body_slice.len())
     for i in 0u64..body_slice.len() {
         body.push(body_slice[i])
     }
-    .Some(.Reply(ChatHostService.handle_request(meta.route_id, body)))
+    .Some(.Reply(ChatHostService.handle_request(meta.route_id, param0, body)))
 }

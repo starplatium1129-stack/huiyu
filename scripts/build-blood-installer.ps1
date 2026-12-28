@@ -1,0 +1,221 @@
+<#
+.SYNOPSIS
+    Build the production zero-Rust Blood desktop distribution & NSIS installer for 绘遇 · HUIYU.
+.DESCRIPTION
+    Packages the full production layout matching `C:\Program Files\AI-CG-Studio`:
+      - `Huiyu.exe` (Blood + Win32/WebView2 GUI shell, PE Subsystem WINDOWS_GUI, zero console flash)
+      - `Engine\huiyu-runtime.exe` (Blood zero-Rust HTTP/SQLite/CUDA/ORT/FFmpeg gateway)
+      - `WebView2Loader.dll`, `icon.ico`, `System\Icons\Huiyu.ico`
+      - `Resources\dist\` (latest Vue 3 frontend with Blood dual-track bridge)
+      - `Resources\assets\` & `Resources\data\` (full static assets & l10n)
+      - `huiyu-app.json` (`productionMode: true` -> directly attaches to real `%APPDATA%\com.aics.studio`,
+        `%LOCALAPPDATA%\com.aics.studio\EBWebView`, port 3124, real RW `catalog.sqlite`, real v9 `huiyu.sqlite3`,
+        real `gateway\config.json`, real `character-art`, and real `chat-cards.sqlite`).
+    Produces both:
+      1. Staged production folder: `runtime\blood-desktop-stage` (ready for `scripts\switch-to-blood-main.ps1`)
+      2. Standard Windows NSIS installer: `runtime\desktop-deploy-packages\HUIYU-Setup-Blood.exe`
+#>
+param(
+    [switch]$SkipBuild,
+    [switch]$SkipNsis
+)
+
+$ErrorActionPreference = "Stop"
+
+$RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+$BloodRoot = Join-Path $RepoRoot "blood-runtime"
+$BenchDir = Join-Path $BloodRoot "target\bench"
+$DistDir = Join-Path $RepoRoot "dist"
+$AssetsDir = Join-Path $RepoRoot "assets"
+$DataDir = Join-Path $RepoRoot "data"
+$IconPath = Join-Path $RepoRoot "desktop-tauri\src-tauri\icons\icon.ico"
+$StageDir = Join-Path $RepoRoot "runtime\blood-desktop-stage"
+$OutDir = Join-Path $RepoRoot "runtime\desktop-deploy-packages"
+$OutExe = Join-Path $OutDir "HUIYU-Setup-Blood.exe"
+
+# 1. Build Vue 3 dist & Blood binaries
+if (-not $SkipBuild) {
+    Write-Host "[Production Blood] Building Vue 3 dist/..." -ForegroundColor Cyan
+    Push-Location $RepoRoot
+    try {
+        npm run build
+        if ($LASTEXITCODE -ne 0) { throw "npm run build failed" }
+    } finally { Pop-Location }
+
+    New-Item -ItemType Directory -Force -Path $BenchDir | Out-Null
+    Write-Host "[Production Blood] Building Blood gateway & desktop shell..." -ForegroundColor Cyan
+    Push-Location $BloodRoot
+    try {
+        blood build huiyu_http_slice.main -o target/bench/huiyu_http_slice.exe
+        if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_http_slice failed" }
+        blood build huiyu_desktop_shell.main -o target/bench/huiyu_desktop_shell.exe
+        if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_desktop_shell failed" }
+    } finally { Pop-Location }
+}
+
+$GatewaySrc = Join-Path $BenchDir "huiyu_http_slice.exe"
+$ShellSrc = Join-Path $BenchDir "huiyu_desktop_shell.exe"
+if (-not (Test-Path $GatewaySrc) -or -not (Test-Path $ShellSrc)) {
+    throw "Blood binaries missing in $BenchDir"
+}
+
+# 2. Locate WebView2Loader.dll (x64)
+$LoaderDll = $env:HUIYU_WEBVIEW2_LOADER
+if ([string]::IsNullOrWhiteSpace($LoaderDll) -or -not (Test-Path $LoaderDll)) {
+    $candidates = @(
+        (Join-Path $BenchDir "WebView2Loader.dll"),
+        "C:\Program Files\AI-CG-Studio\WebView2Loader.dll",
+        (Join-Path $RepoRoot "desktop-tauri\src-tauri\target\release\WebView2Loader.dll"),
+        "C:\Users\Administrator\.cargo\registry\src\rsproxy.cn-e3de039b2554c837\webview2-com-sys-0.39.1\x64\WebView2Loader.dll"
+    )
+    foreach ($c in $candidates) {
+        if (Test-Path $c) { $LoaderDll = $c; break }
+    }
+    if ([string]::IsNullOrWhiteSpace($LoaderDll)) {
+        $found = Get-ChildItem -Path "$env:USERPROFILE\.cargo\registry\src" -Filter "WebView2Loader.dll" -Recurse -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match "\\x64\\" } | Select-Object -First 1
+        if ($found) { $LoaderDll = $found.FullName }
+    }
+}
+if ([string]::IsNullOrWhiteSpace($LoaderDll) -or -not (Test-Path $LoaderDll)) {
+    throw "WebView2Loader.dll (x64) not found"
+}
+
+# 3. Stage full production layout (matching C:\Program Files\AI-CG-Studio)
+if (Test-Path $StageDir) { Remove-Item -Recurse -Force $StageDir }
+New-Item -ItemType Directory -Force -Path `
+    $StageDir, `
+    (Join-Path $StageDir "Engine"), `
+    (Join-Path $StageDir "Resources"), `
+    (Join-Path $StageDir "System\Icons"), `
+    $OutDir | Out-Null
+
+$AppExe = Join-Path $StageDir "Huiyu.exe"
+Copy-Item $ShellSrc $AppExe -Force
+Copy-Item $GatewaySrc (Join-Path $StageDir "Engine\huiyu-runtime.exe") -Force
+Copy-Item $LoaderDll (Join-Path $StageDir "WebView2Loader.dll") -Force
+Copy-Item $IconPath (Join-Path $StageDir "icon.ico") -Force
+Copy-Item $IconPath (Join-Path $StageDir "System\Icons\Huiyu.ico") -Force
+Copy-Item $DistDir (Join-Path $StageDir "Resources\dist") -Recurse -Force
+
+# Prefer production Program Files assets if present, else repo assets/data
+$AssetsSrc = if (Test-Path "C:\Program Files\AI-CG-Studio\Resources\assets") { "C:\Program Files\AI-CG-Studio\Resources\assets" } else { $AssetsDir }
+$DataSrc = if (Test-Path "C:\Program Files\AI-CG-Studio\Resources\data") { "C:\Program Files\AI-CG-Studio\Resources\data" } else { $DataDir }
+if (Test-Path $AssetsSrc) {
+    Copy-Item $AssetsSrc (Join-Path $StageDir "Resources\assets") -Recurse -Force
+}
+if (Test-Path $DataSrc) {
+    Copy-Item $DataSrc (Join-Path $StageDir "Resources\data") -Recurse -Force
+}
+
+# Flip PE OptionalHeader.Subsystem from IMAGE_SUBSYSTEM_WINDOWS_CUI (3) -> IMAGE_SUBSYSTEM_WINDOWS_GUI (2)
+$peBytes = [System.IO.File]::ReadAllBytes($AppExe)
+$peOff = [BitConverter]::ToInt32($peBytes, 0x3C)
+$optMagic = [BitConverter]::ToUInt16($peBytes, $peOff + 24)
+if ($optMagic -ne 0x20B) { throw "Expected PE32+ (x64) binary for Huiyu.exe" }
+$subOff = $peOff + 24 + 68
+$peBytes[$subOff] = 2
+$peBytes[$subOff + 1] = 0
+[System.IO.File]::WriteAllBytes($AppExe, $peBytes)
+
+# Write production huiyu-app.json (auto-resolves real %APPDATA%\com.aics.studio & %LOCALAPPDATA%\com.aics.studio\EBWebView)
+$appConfig = [ordered]@{
+    productionMode = $true
+    catalogReadWrite = $true
+    tray = $true
+    closeToTray = $false
+}
+[System.IO.File]::WriteAllText(
+    (Join-Path $StageDir "huiyu-app.json"),
+    ($appConfig | ConvertTo-Json -Depth 4),
+    (New-Object System.Text.UTF8Encoding($false))
+)
+
+$shellKB = [Math]::Round((Get-Item $AppExe).Length / 1KB, 1)
+$gwKB = [Math]::Round((Get-Item (Join-Path $StageDir "Engine\huiyu-runtime.exe")).Length / 1KB, 1)
+Write-Host "[Production Blood] Staged: $StageDir (Huiyu.exe ${shellKB} KiB, Engine\huiyu-runtime.exe ${gwKB} KiB)" -ForegroundColor Green
+
+if ($SkipNsis) { exit 0 }
+
+# 4. Locate NSIS makensis.exe & compile installer
+$Makensis = (Get-Command makensis -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -ErrorAction SilentlyContinue)
+if ([string]::IsNullOrWhiteSpace($Makensis)) {
+    $nsisCands = @(
+        (Join-Path $env:LOCALAPPDATA "tauri\NSIS\makensis.exe"),
+        "C:\Program Files (x86)\NSIS\makensis.exe",
+        "C:\Program Files\NSIS\makensis.exe"
+    )
+    foreach ($c in $nsisCands) {
+        if (Test-Path $c) { $Makensis = $c; break }
+    }
+}
+if ([string]::IsNullOrWhiteSpace($Makensis)) {
+    throw "makensis.exe not found"
+}
+
+$NsiPath = Join-Path $StageDir "installer.nsi"
+$NsiContent = @"
+Unicode True
+!include "MUI2.nsh"
+
+Name "绘遇 · HUIYU"
+OutFile "$OutExe"
+InstallDir "`$PROGRAMFILES64\AI-CG-Studio"
+RequestExecutionLevel admin
+SetCompressor /SOLID lzma
+
+!define MUI_ICON "$IconPath"
+!define MUI_UNICON "$IconPath"
+!define MUI_ABORTWARNING
+!define MUI_FINISHPAGE_RUN "`$INSTDIR\Huiyu.exe"
+!define MUI_FINISHPAGE_RUN_TEXT "立即启动 绘遇 · HUIYU"
+
+!insertmacro MUI_PAGE_WELCOME
+!insertmacro MUI_PAGE_DIRECTORY
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_PAGE_FINISH
+
+!insertmacro MUI_UNPAGE_CONFIRM
+!insertmacro MUI_UNPAGE_INSTFILES
+
+!insertmacro MUI_LANGUAGE "SimpChinese"
+
+Section "Main" SecMain
+    SetOutPath "`$INSTDIR"
+    File "$StageDir\Huiyu.exe"
+    File "$StageDir\WebView2Loader.dll"
+    File "$StageDir\icon.ico"
+    IfFileExists "`$INSTDIR\huiyu-app.json" skip_cfg 0
+    File "$StageDir\huiyu-app.json"
+skip_cfg:
+    SetOutPath "`$INSTDIR\Engine"
+    File "$StageDir\Engine\huiyu-runtime.exe"
+    SetOutPath "`$INSTDIR\System\Icons"
+    File "$StageDir\System\Icons\Huiyu.ico"
+    SetOutPath "`$INSTDIR\Resources\dist"
+    File /r "$StageDir\Resources\dist\*.*"
+    SetOutPath "`$INSTDIR\Resources\assets"
+    File /r "$StageDir\Resources\assets\*.*"
+    SetOutPath "`$INSTDIR\Resources\data"
+    File /r "$StageDir\Resources\data\*.*"
+
+    CreateShortCut "`$DESKTOP\绘遇.lnk" "`$INSTDIR\Huiyu.exe" "" "`$INSTDIR\icon.ico" 0
+    WriteUninstaller "`$INSTDIR\Uninstall-Blood.exe"
+SectionEnd
+
+Section "Uninstall"
+    Delete "`$DESKTOP\绘遇.lnk"
+    Delete "`$INSTDIR\Huiyu.exe"
+    Delete "`$INSTDIR\Engine\huiyu-runtime.exe"
+    Delete "`$INSTDIR\huiyu-app.json"
+    Delete "`$INSTDIR\Uninstall-Blood.exe"
+SectionEnd
+"@
+[System.IO.File]::WriteAllText($NsiPath, $NsiContent, (New-Object System.Text.UTF8Encoding($true)))
+
+Write-Host "[Production Blood] Compiling NSIS installer via $Makensis..." -ForegroundColor Cyan
+& $Makensis /V2 $NsiPath
+if ($LASTEXITCODE -ne 0) { throw "makensis failed with exit code $LASTEXITCODE" }
+
+$sizeMB = [Math]::Round((Get-Item $OutExe).Length / 1MB, 2)
+Write-Host "[Production Blood] Built installer: $OutExe ($sizeMB MB)" -ForegroundColor Green

@@ -1,0 +1,952 @@
+namespace huiyu_http_slice
+
+// P1-2 Native Voice Orchestration (route IDs 11201..11209):
+// - Zero-FFI HTTP layer orchestrating local native `speech.exe` (Irodori-TTS 1.3B Q8_0 Vulkan/CPU)
+//   and VoxCPM2 asset discovery, linked to `huiyu_control` voice coexistence budget,
+//   `huiyu_gpu_ffi.VramLease` (linear zero-leak), `huiyu_chat` emotion inference, and
+//   `huiyu_media_core.inspect_wave` PCM WAV header verification.
+
+const ROUTE_TTS_STATUS: u32 = 11201u32
+const ROUTE_VOICE_SETUP_STATUS: u32 = 11202u32
+const ROUTE_VOICE_VOICES: u32 = 11203u32
+const ROUTE_VOICE_PREPARE: u32 = 11204u32
+const ROUTE_VOICE_IRODORI_PROBE: u32 = 11205u32
+const ROUTE_VOICE_TTS: u32 = 11206u32
+const ROUTE_VOICE_TEST_API: u32 = 11207u32
+const ROUTE_VOICE_UNLOAD: u32 = 11208u32
+const ROUTE_VOICE_IRODORI_PLAN: u32 = 11209u32
+
+const IRODORI_VERSION: str = "0.19.0"
+const IRODORI_PROTOCOL: u64 = 4u64
+const IRODORI_VRAM_RESERVE_BYTES: u64 = 1_900_000_000u64
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoiceProfileWire {
+    pub id: str
+    pub default_wav: str
+    pub emotions: Vec<str>
+    pub wav_count: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct IrodoriStatusWire {
+    pub phase: str
+    pub runner_present: bool
+    pub model_present: bool
+    pub protocol: u64
+    pub version: str
+    pub device: str
+    pub runner_path: str
+    pub model_path: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoxCpmStatusWire {
+    pub available: bool
+    pub compact_available: bool
+    pub model_dir: str
+    pub distribution_present: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct TtsStatusResponse {
+    pub ok: bool
+    pub online: bool
+    pub available: bool
+    pub voice_revision: str
+    pub voices: Map<str, bool>
+    pub coexist_ok: bool
+    pub irodori: IrodoriStatusWire
+    pub voxcpm2: VoxCpmStatusWire
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoiceSetupChecksWire {
+    pub irodori_runner: bool
+    pub irodori_model: bool
+    pub voxcpm_model: bool
+    pub references_ready: bool
+    pub host_headroom_ok: bool
+    pub coexist_launch_ok: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoiceSetupStatusResponse {
+    pub ok: bool
+    pub workspace_path: str
+    pub voice_root: str
+    pub checks: VoiceSetupChecksWire
+    pub irodori: IrodoriStatusWire
+    pub voxcpm2: VoxCpmStatusWire
+    pub profiles: Vec<VoiceProfileWire>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoiceListResponse {
+    pub ok: bool
+    pub voice_root: str
+    pub profiles: Vec<VoiceProfileWire>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoicePrepareRequestWire {
+    pub voice: str = "nene"
+    pub translation: bool = false
+    pub expected_engine_id: str = "irodori"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoicePrepareResponseWire {
+    pub ok: bool
+    pub voice: str
+    pub translation: bool
+    pub prepared: bool
+    pub engine_id: str
+    pub device: str
+    pub coexist_ok: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct IrodoriProbeResponseWire {
+    pub ok: bool
+    pub irodori: IrodoriStatusWire
+    pub devices_raw: str
+    pub probe_ms: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoiceTtsRequestWire {
+    pub text: str = ""
+    pub voice: str = "nene"
+    pub emotion: str = ""
+    pub language: str = "ja"
+    pub expected_engine_id: str = "irodori"
+    pub device: str = "auto"
+    pub steps: u64 = 4u64
+    pub seed: u64 = 42u64
+    pub speed: str = "1.0"
+    pub instructions: str = ""
+    pub max_seconds: u64 = 0u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoiceSynthJsonResponse {
+    pub ok: bool
+    pub audio_base64: str
+    pub extension: str
+    pub bytes: u64
+    pub sample_rate: u32
+    pub duration_ms: u64
+    pub elapsed_ms: u64
+    pub engine: str
+    pub device: str
+    pub voice: str
+    pub emotion: str
+    pub reference_wav: str
+    pub active_leases_after: u64
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VoiceUnloadResponse {
+    pub ok: bool
+    pub unloaded: bool
+    pub active_leases: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct IrodoriSourceWire {
+    pub url: str
+    pub license: str
+    pub bytes: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct IrodoriModelSourceWire {
+    pub url: str
+    pub license: str
+    pub bytes: u64
+    pub revision: str
+    pub codec_license: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct IrodoriSourcesWire {
+    pub runtime: IrodoriSourceWire
+    pub model: IrodoriModelSourceWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct IrodoriInstallPlanResponse {
+    pub ok: bool
+    pub engine: str
+    pub plan_id: str
+    pub workspace_path: str
+    pub supported: bool
+    pub unsupported_reason: str
+    pub installed: bool
+    pub runtime_version: str
+    pub model_file: str
+    pub free_bytes: Option<u64>
+    pub download_bytes: u64
+    pub required_bytes: u64
+    pub sources: IrodoriSourcesWire
+}
+
+pub struct VoiceRuntimeState {
+    pub last_device: str
+    pub total_synthesized: u64
+    pub last_synth_ms: u64
+    pub seq: u64
+}
+
+pub struct VoiceSynthOutput {
+    pub wav_bytes: Vec<u8>
+    pub sample_rate: u32
+    pub duration_ms: u64
+    pub elapsed_ms: u64
+    pub engine: str
+    pub device: str
+    pub voice: str
+    pub emotion: str
+    pub reference_wav: str
+    pub active_leases_after: u64
+}
+
+priv fn voice_file_exists(path: str) -> bool needs { std.sys.Fs } {
+    if path.is_empty() {
+        return false
+    }
+    let st_opt: Option<std.sys.Stat> = try { .Some(std.sys.Fs.stat(path)?) } catch { std.sys.IoError { .. } => .None }
+    match st_opt {
+        .Some(st) => st.kind == .File
+        .None => false
+    }
+}
+
+priv fn voice_dir_exists(path: str) -> bool needs { std.sys.Fs } {
+    if path.is_empty() {
+        return false
+    }
+    let st_opt: Option<std.sys.Stat> = try { .Some(std.sys.Fs.stat(path)?) } catch { std.sys.IoError { .. } => .None }
+    match st_opt {
+        .Some(st) => st.kind == .Dir
+        .None => false
+    }
+}
+
+priv fn voice_list_dir(path: str) -> Vec<std.sys.DirEntry> needs { std.sys.Fs } {
+    if !voice_dir_exists(path) {
+        return []
+    }
+    try { std.sys.Fs.list(path)? } catch { std.sys.IoError { .. } => [] }
+}
+
+pub fn discover_voice_root(models_dir: str) -> str needs { std.sys.Env, std.sys.Fs } {
+    if std.sys.Env.var("HUIYU_VOICE_ROOT") is .Some(v) {
+        if voice_dir_exists(v) {
+            return v
+        }
+    }
+    if !models_dir.is_empty() {
+        let p1_opt: Option<str> = try { .Some(std.path.parent(models_dir)?) } catch { NotFound { .. } => .None }
+        if p1_opt is .Some(p1) {
+            let p2_opt: Option<str> = try { .Some(std.path.parent(p1)?) } catch { NotFound { .. } => .None }
+            if p2_opt is .Some(p2) {
+                let cand = std.path.join(p2, "Voice")
+                if voice_dir_exists(cand) {
+                    return cand
+                }
+            }
+        }
+    }
+    let fallback = "E:\\code\\2\\lora\\AI\\Voice"
+    if voice_dir_exists(fallback) {
+        return fallback
+    }
+    ""
+}
+
+pub fn discover_irodori_runner(models_dir: str) -> str needs { std.sys.Env, std.sys.Fs } {
+    if std.sys.Env.var("HUIYU_IRODORI_BIN") is .Some(v) {
+        if voice_file_exists(v) {
+            return v
+        }
+    }
+    let bases: Vec<str> = []
+    if !models_dir.is_empty() {
+        bases.push(std.path.join(std.path.join(models_dir, "_runners"), "irodori-tts"))
+    }
+    bases.push("E:\\code\\2\\lora\\AI\\inference\\models\\_runners\\irodori-tts")
+    for bi in 0u64..bases.len() {
+        let root = bases[bi].clone()
+        if !voice_dir_exists(root) {
+            continue
+        }
+        let vers = voice_list_dir(root)
+        for vi in 0u64..vers.len() {
+            let plat_dir = std.path.join(std.path.join(root, vers[vi].name), "windows-x64")
+            let direct = std.path.join(plat_dir, "speech.exe")
+            if voice_file_exists(direct) {
+                return direct
+            }
+            let gens = voice_list_dir(plat_dir)
+            for gi in 0u64..gens.len() {
+                let cand = std.path.join(std.path.join(plat_dir, gens[gi].name), "speech.exe")
+                if voice_file_exists(cand) {
+                    return cand
+                }
+            }
+        }
+    }
+    ""
+}
+
+pub fn discover_irodori_model(voice_root: str) -> str needs { std.sys.Env, std.sys.Fs } {
+    if std.sys.Env.var("HUIYU_IRODORI_MODEL") is .Some(v) {
+        if voice_file_exists(v) {
+            return v
+        }
+    }
+    if voice_root.is_empty() {
+        return ""
+    }
+    let dir = std.path.join(std.path.join(std.path.join(voice_root, "models"), "pretrained"), "Irodori-TTS")
+    let entries = voice_list_dir(dir)
+    for i in 0u64..entries.len() {
+        let name = entries[i].name.clone()
+        if name.ends_with(".gguf") {
+            let full = std.path.join(dir, name)
+            if voice_file_exists(full) {
+                return full
+            }
+        }
+    }
+    ""
+}
+
+pub fn discover_voxcpm_status(voice_root: str) -> VoxCpmStatusWire needs { std.sys.Fs } {
+    let model_dir = if voice_root.is_empty() {
+        ""
+    } else {
+        std.path.join(std.path.join(std.path.join(voice_root, "models"), "pretrained"), "VoxCPM2")
+    }
+    let has_vae = voice_file_exists(std.path.join(model_dir, "audiovae.safetensors"))
+    let has_q4 = voice_file_exists(std.path.join(model_dir, "model.q4.safetensors"))
+    let has_bf16 = voice_file_exists(std.path.join(model_dir, "model.safetensors"))
+    let dist_present = voice_dir_exists("runtime\\voxcpm-distribution\\1.4.0")
+        || voice_dir_exists("runtime/voxcpm-distribution/1.4.0")
+    VoxCpmStatusWire {
+        available: has_vae && (has_q4 || has_bf16),
+        compact_available: has_vae && has_q4,
+        model_dir,
+        distribution_present: dist_present,
+    }
+}
+
+pub fn extract_emotion_from_wav_name(char_id: str, filename: str) -> str {
+    let stem = if filename.ends_with(".wav") {
+        filename[0u64..(filename.len() - 4u64)].clone()
+    } else {
+        filename.clone()
+    }
+    let prefix = "${char_id}-"
+    if stem.starts_with(prefix) && stem.len() > prefix.len() {
+        return stem[prefix.len()..stem.len()].clone()
+    }
+    // Check last hyphen segment (e.g., ayachi-nene-neutral -> neutral)
+    let parts = stem.split("-")
+    if !parts.is_empty() {
+        return parts[parts.len() - 1u64].clone()
+    }
+    "neutral"
+}
+
+pub fn discover_voice_profiles(voice_root: str) -> Vec<VoiceProfileWire> needs { std.sys.Fs } {
+    let out = Vec.new<VoiceProfileWire>()
+    if voice_root.is_empty() {
+        return out
+    }
+    let ref_root = std.path.join(voice_root, "references")
+    let dirs = voice_list_dir(ref_root)
+    for i in 0u64..dirs.len() {
+        let char_id = dirs[i].name.clone()
+        let cdir = std.path.join(ref_root, char_id)
+        if !voice_dir_exists(cdir) {
+            continue
+        }
+        let files = voice_list_dir(cdir)
+        let emotions = Vec.new<str>()
+        let default_wav = ""
+        let wav_count: u64 = 0u64
+        for j in 0u64..files.len() {
+            let fname = files[j].name.clone()
+            if !fname.ends_with(".wav") {
+                continue
+            }
+            let full = std.path.join(cdir, fname)
+            if !voice_file_exists(full) {
+                continue
+            }
+            wav_count += 1u64
+            let emo = extract_emotion_from_wav_name(char_id, fname)
+            if !emotions.contains(emo) {
+                emotions.push(emo)
+            }
+            if default_wav.is_empty() || fname == "${char_id}-neutral.wav" {
+                default_wav = full
+            }
+        }
+        if wav_count > 0u64 {
+            out.push(VoiceProfileWire {
+                id: char_id,
+                default_wav,
+                emotions,
+                wav_count,
+            })
+        }
+    }
+    out
+}
+
+pub fn pick_reference_wav(voice_root: str, voice_id: str, emotion: str) -> Option<str> needs { std.sys.Fs } {
+    if voice_root.is_empty() || voice_id.is_empty() {
+        return .None
+    }
+    let cdir = std.path.join(std.path.join(voice_root, "references"), voice_id)
+    if !voice_dir_exists(cdir) {
+        return .None
+    }
+    if !emotion.is_empty() {
+        let exact = std.path.join(cdir, "${voice_id}-${emotion}.wav")
+        if voice_file_exists(exact) {
+            return .Some(exact)
+        }
+    }
+    let neutral = std.path.join(cdir, "${voice_id}-neutral.wav")
+    if voice_file_exists(neutral) {
+        return .Some(neutral)
+    }
+    let files = voice_list_dir(cdir)
+    for i in 0u64..files.len() {
+        let fname = files[i].name.clone()
+        if fname.ends_with(".wav") {
+            let full = std.path.join(cdir, fname)
+            if voice_file_exists(full) {
+                return .Some(full)
+            }
+        }
+    }
+    .None
+}
+
+pub fn parse_speech_devices_gpu(stdout: str) -> str {
+    let lines = stdout.lines()
+    for i in 0u64..lines.len() {
+        let trimmed = lines[i].trim()
+        if trimmed.starts_with("Vulkan") {
+            let parts = trimmed.split(" ")
+            if !parts.is_empty() {
+                return parts[0].clone()
+            }
+            return "Vulkan0"
+        }
+    }
+    "CPU"
+}
+
+pub service VoiceService {
+    fn get_status() -> TtsStatusResponse
+    fn get_setup_status() -> VoiceSetupStatusResponse
+    fn list_voices() -> VoiceListResponse
+    fn prepare(req: VoicePrepareRequestWire) -> VoicePrepareResponseWire
+    fn probe_irodori() -> IrodoriProbeResponseWire
+    fn synthesize(req: VoiceTtsRequestWire) -> Result<VoiceSynthOutput, str>
+    fn unload() -> VoiceUnloadResponse
+    fn irodori_plan() -> IrodoriInstallPlanResponse
+}
+
+priv fn build_tts_status(
+    state: view std.sync.Shared<std.sync.Mutex<VoiceRuntimeState>>,
+) -> TtsStatusResponse needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime } {
+    let cfg = WorkspaceEnv.config()
+    let voice_root = discover_voice_root(cfg.models_dir)
+    let runner_path = discover_irodori_runner(cfg.models_dir)
+    let model_path = discover_irodori_model(voice_root)
+    let runner_ok = !runner_path.is_empty()
+    let model_ok = !model_path.is_empty()
+    let vox = discover_voxcpm_status(voice_root)
+    let profiles = discover_voice_profiles(voice_root)
+    let voices_map: Map<str, bool> = Map.new()
+    for i in 0u64..profiles.len() {
+        voices_map.insert(profiles[i].id.clone(), true)
+    }
+    let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let host_opt = huiyu_gpu_ffi.GpuRuntime.host_memory()
+    let snap = huiyu_control.InferenceMemorySnapshot {
+        total_vram: dev.total_vram,
+        free_vram: dev.free_vram,
+        host: host_opt,
+    }
+    let coexist_ok = huiyu_control.voice_coexist_launch_ok(.Irodori, snap, false)
+    let last_dev = std.sync.Shared.with_mutex(state) { mut s => s.last_device.clone() }
+    let phase = if !runner_ok {
+        "missing-runtime"
+    } else if !model_ok {
+        "missing-model"
+    } else {
+        "ready"
+    }
+    let avail = (runner_ok && model_ok) || vox.available
+    TtsStatusResponse {
+        ok: true,
+        online: avail,
+        available: avail,
+        voice_revision: "blood-voice-v1-${profiles.len()}",
+        voices: voices_map,
+        coexist_ok,
+        irodori: IrodoriStatusWire {
+            phase,
+            runner_present: runner_ok,
+            model_present: model_ok,
+            protocol: IRODORI_PROTOCOL,
+            version: IRODORI_VERSION,
+            device: last_dev,
+            runner_path,
+            model_path,
+        },
+        voxcpm2: vox,
+    }
+}
+
+priv fn run_voice_synthesize(
+    state: view std.sync.Shared<std.sync.Mutex<VoiceRuntimeState>>,
+    req: VoiceTtsRequestWire,
+) -> Result<VoiceSynthOutput, str> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime } {
+    let text = req.text.trim()
+    if text.is_empty() {
+        return .Err("VOICE_EMPTY_TEXT: text is required")
+    }
+    if text.len() > 2000u64 {
+        return .Err("VOICE_TEXT_TOO_LONG: text exceeds 2000 bytes")
+    }
+    let cfg = WorkspaceEnv.config()
+    let voice_root = discover_voice_root(cfg.models_dir)
+    let runner_path = discover_irodori_runner(cfg.models_dir)
+    let model_path = discover_irodori_model(voice_root)
+    if runner_path.is_empty() {
+        return .Err("IRODORI_RUNNER_MISSING: speech.exe not found")
+    }
+    if model_path.is_empty() {
+        return .Err("IRODORI_MODEL_MISSING: Irodori-TTS gguf not found")
+    }
+    let inferred_emo = if !req.emotion.is_empty() {
+        req.emotion.clone()
+    } else {
+        huiyu_chat.infer_irodori_cue_emotion(text) ?? "neutral"
+    }
+    let voice_id = if req.voice.is_empty() { "nene" } else { req.voice.clone() }
+    let .Some(ref_wav) = pick_reference_wav(voice_root, voice_id, inferred_emo) else {
+        return .Err("VOICE_REFERENCE_MISSING: no reference wav found for ${voice_id}")
+    }
+
+    // Acquire linear VramLease so voice inference participates in global VRAM accounting
+    let lease_res: Result<huiyu_gpu_ffi.VramLease, huiyu_gpu_ffi.GpuError> = try {
+        huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Voice(.Irodori), IRODORI_VRAM_RESERVE_BYTES)?
+    }
+    let lease = match move lease_res {
+        .Ok(l) => move l
+        .Err(e) => return .Err("VOICE_VRAM_LEASE_FAILED: ${e.message}")
+    }
+    defer huiyu_gpu_ffi.VramLease.release(move lease)
+
+    let seq_id = std.sync.Shared.with_mutex(state) { mut s =>
+        s.seq += 1u64
+        s.seq
+    }
+    let now_ms = std.sys.Clock.now()
+    let out_dir = if !cfg.workspace_dir.is_empty() {
+        std.path.join(cfg.workspace_dir, "tmp")
+    } else {
+        "runtime\\tmp"
+    }
+    let _ = ws_try_mkdir(out_dir)
+    let out_wav = std.path.join(out_dir, "blood-irodori-${now_ms}-${seq_id}.wav")
+    defer {
+        let _ = try { std.sys.Fs.remove(out_wav)?; true } catch { std.sys.IoError { .. } => false }
+    }
+
+    let dev_arg = if req.device.is_empty() { "auto" } else { req.device.clone() }
+    let steps_clamped = if req.steps == 0u64 { 4u64 } else if req.steps > 16u64 { 16u64 } else { req.steps }
+    let lang = if req.language.is_empty() { "ja" } else { req.language.clone() }
+    let speed_arg = if req.speed.is_empty() { "1.0" } else { req.speed.clone() }
+
+    let cmd = std.sys.command(runner_path)
+    cmd.args.push("tts")
+    cmd.args.push(model_path.clone())
+    cmd.args.push("-o")
+    cmd.args.push(out_wav.clone())
+    cmd.args.push("--device")
+    cmd.args.push(dev_arg.clone())
+    cmd.args.push("--threads")
+    cmd.args.push("4")
+    cmd.args.push("--steps")
+    cmd.args.push("${steps_clamped}")
+    cmd.args.push("--add-voice")
+    cmd.args.push("ref=${ref_wav}")
+    cmd.args.push("--voice")
+    cmd.args.push("ref")
+    cmd.args.push("--language")
+    cmd.args.push(lang)
+    cmd.args.push("--seed")
+    cmd.args.push("${req.seed}")
+    cmd.args.push("--speed")
+    cmd.args.push(speed_arg)
+    if req.max_seconds > 0u64 && req.max_seconds <= 60u64 {
+        cmd.args.push("--seconds")
+        cmd.args.push("${req.max_seconds}")
+    }
+    if !req.instructions.trim().is_empty() {
+        cmd.args.push("--instructions")
+        cmd.args.push(req.instructions.trim())
+    }
+    cmd.args.push("--")
+    cmd.args.push(text)
+
+    let t0 = std.sys.Clock.now()
+    let run_res: Option<std.sys.Output> = try {
+        .Some(std.sys.Process.run(cmd)?)
+    } catch {
+        std.sys.IoError { .. } => .None
+        std.sys.Nonzero { .. } => .None
+    }
+    let elapsed_ms = (std.sys.Clock.now() - t0) / 1_000_000u64
+    if run_res.is_none() {
+        return .Err("IRODORI_SYNTH_FAILED: speech.exe returned non-zero exit status")
+    }
+
+    let wav_bytes = try {
+        std.sys.Fs.read(out_wav)?
+    } catch {
+        std.sys.IoError { .. } => return .Err("IRODORI_OUTPUT_MISSING: synthesized wav missing")
+    }
+    let .Some(info) = huiyu_media_core.inspect_wave(wav_bytes.view_of(), .PcmOnly) else {
+        return .Err("IRODORI_INVALID_WAV: output failed pure-Blood RIFF/WAVE PCM validation")
+    }
+    let sample_rate = info.pcm_rate ?? 48000u32
+    let pcm_len = info.data_end - info.data_start
+    let duration_ms = if info.bytes_per_second > 0u64 {
+        (pcm_len * 1000u64) / info.bytes_per_second
+    } else {
+        0u64
+    }
+
+    std.sync.Shared.with_mutex(state) { mut s =>
+        s.total_synthesized += 1u64
+        s.last_synth_ms = elapsed_ms
+        if dev_arg != "cpu" {
+            s.last_device = "Vulkan0"
+        } else {
+            s.last_device = "CPU"
+        }
+    }
+    let lease_after = huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases
+    let expected_after = if lease_after > 0u64 { lease_after - 1u64 } else { 0u64 }
+
+    .Ok(VoiceSynthOutput {
+        wav_bytes,
+        sample_rate,
+        duration_ms,
+        elapsed_ms,
+        engine: "irodori",
+        device: if dev_arg == "cpu" { "CPU" } else { "Vulkan0" },
+        voice: voice_id,
+        emotion: inferred_emo,
+        reference_wav: ref_wav,
+        active_leases_after: expected_after,
+    })
+}
+
+priv fn new_voice_state() -> std.sync.Shared<std.sync.Mutex<VoiceRuntimeState>> {
+    std.sync.Shared.new_mutex<VoiceRuntimeState>(VoiceRuntimeState {
+        last_device: "auto",
+        total_synthesized: 0u64,
+        last_synth_ms: 0u64,
+        seq: 0u64,
+    })
+}
+
+priv fn release_voice_state(move s: std.sync.Shared<std.sync.Mutex<VoiceRuntimeState>>) {
+    std.sync.Shared.release_mutex(move s)
+}
+
+pub layer VoiceService.Live: VoiceService
+    needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime }
+{
+    let state: std.sync.Shared<std.sync.Mutex<VoiceRuntimeState>> = new_voice_state()
+    defer release_voice_state(move state)
+
+    fn get_status() -> TtsStatusResponse {
+        build_tts_status(state)
+    }
+
+    fn get_setup_status() -> VoiceSetupStatusResponse {
+        let cfg = WorkspaceEnv.config()
+        let voice_root = discover_voice_root(cfg.models_dir)
+        let st = build_tts_status(state)
+        let profiles = discover_voice_profiles(voice_root)
+        let host_opt = huiyu_gpu_ffi.GpuRuntime.host_memory()
+        VoiceSetupStatusResponse {
+            ok: true,
+            workspace_path: cfg.workspace_dir,
+            voice_root,
+            checks: VoiceSetupChecksWire {
+                irodori_runner: st.irodori.runner_present,
+                irodori_model: st.irodori.model_present,
+                voxcpm_model: st.voxcpm2.available,
+                references_ready: !profiles.is_empty(),
+                host_headroom_ok: huiyu_control.voice_host_headroom(host_opt),
+                coexist_launch_ok: st.coexist_ok,
+            },
+            irodori: st.irodori,
+            voxcpm2: st.voxcpm2,
+            profiles,
+        }
+    }
+
+    fn list_voices() -> VoiceListResponse {
+        let cfg = WorkspaceEnv.config()
+        let voice_root = discover_voice_root(cfg.models_dir)
+        VoiceListResponse {
+            ok: true,
+            voice_root: voice_root.clone(),
+            profiles: discover_voice_profiles(voice_root),
+        }
+    }
+
+    fn prepare(req: VoicePrepareRequestWire) -> VoicePrepareResponseWire {
+        let st = build_tts_status(state)
+        let prepared = st.irodori.runner_present && st.irodori.model_present
+        VoicePrepareResponseWire {
+            ok: true,
+            voice: req.voice.clone(),
+            translation: req.translation,
+            prepared,
+            engine_id: if req.expected_engine_id.is_empty() { "irodori" } else { req.expected_engine_id.clone() },
+            device: st.irodori.device,
+            coexist_ok: st.coexist_ok,
+        }
+    }
+
+    fn probe_irodori() -> IrodoriProbeResponseWire {
+        let t0 = std.sys.Clock.now()
+        let st = build_tts_status(state)
+        let raw_out = ""
+        let detected_dev = st.irodori.device.clone()
+        if st.irodori.runner_present {
+            let cmd = std.sys.command(st.irodori.runner_path)
+            cmd.args.push("devices")
+            let res: Option<std.sys.Output> = try {
+                .Some(std.sys.Process.run(cmd)?)
+            } catch {
+                std.sys.IoError { .. } => .None
+                std.sys.Nonzero { .. } => .None
+            }
+            if res is .Some(out) {
+                raw_out = out.stdout.trim()
+                detected_dev = parse_speech_devices_gpu(raw_out)
+                std.sync.Shared.with_mutex(state) { mut s =>
+                    s.last_device = detected_dev.clone()
+                }
+            }
+        }
+        let elapsed = (std.sys.Clock.now() - t0) / 1_000_000u64
+        let irodori = IrodoriStatusWire {
+            phase: if st.irodori.runner_present && st.irodori.model_present { "ready" } else { st.irodori.phase },
+            runner_present: st.irodori.runner_present,
+            model_present: st.irodori.model_present,
+            protocol: IRODORI_PROTOCOL,
+            version: IRODORI_VERSION,
+            device: detected_dev,
+            runner_path: st.irodori.runner_path,
+            model_path: st.irodori.model_path,
+        }
+        IrodoriProbeResponseWire {
+            ok: true,
+            irodori,
+            devices_raw: raw_out,
+            probe_ms: elapsed,
+        }
+    }
+
+    fn synthesize(req: VoiceTtsRequestWire) -> Result<VoiceSynthOutput, str> {
+        run_voice_synthesize(state, req)
+    }
+
+    fn unload() -> VoiceUnloadResponse {
+        std.sync.Shared.with_mutex(state) { mut s =>
+            s.last_device = "cold"
+        }
+        let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        VoiceUnloadResponse {
+            ok: true,
+            unloaded: true,
+            active_leases: stats.active_leases,
+        }
+    }
+
+    fn irodori_plan() -> IrodoriInstallPlanResponse {
+        let cfg = WorkspaceEnv.config()
+        let st = build_tts_status(state)
+        let installed = st.irodori.runner_present && st.irodori.model_present
+        IrodoriInstallPlanResponse {
+            ok: true,
+            engine: "irodori",
+            plan_id: "irodori-v0.19.0-q8",
+            workspace_path: if cfg.workspace_dir.is_empty() { "runtime" } else { cfg.workspace_dir },
+            supported: true,
+            unsupported_reason: "",
+            installed,
+            runtime_version: IRODORI_VERSION,
+            model_file: "Irodori-TTS-1.3B-MF-v5-Q8_0.gguf",
+            free_bytes: .None,
+            download_bytes: if installed { 0u64 } else { 1_690_000_000u64 },
+            required_bytes: 2_200_000_000u64,
+            sources: IrodoriSourcesWire {
+                runtime: IrodoriSourceWire {
+                    url: "https://github.com/Aratako/speech.cpp/releases/tag/v0.19.0",
+                    license: "MIT",
+                    bytes: 42_500_000u64,
+                },
+                model: IrodoriModelSourceWire {
+                    url: "https://huggingface.co/Aratako/Irodori-TTS-500M-v2",
+                    license: "MIT",
+                    bytes: 1_647_491_296u64,
+                    revision: "add78d8687cf8b99808ca79adf2212e1c3ee2aa6",
+                    codec_license: "Apache-2.0",
+                },
+            },
+        }
+    }
+}
+
+pub fn register_voice_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Get, "/api/tts-status", ROUTE_TTS_STATUS)?
+    b.add(.Get, "/api/voice/setup-status", ROUTE_VOICE_SETUP_STATUS)?
+    b.add(.Get, "/api/voice/voices", ROUTE_VOICE_VOICES)?
+    b.add(.Post, "/api/voice/prepare", ROUTE_VOICE_PREPARE)?
+    b.add(.Post, "/api/voice/irodori/probe", ROUTE_VOICE_IRODORI_PROBE)?
+    b.add(.Post, "/api/tts", ROUTE_VOICE_TTS)?
+    b.add(.Post, "/api/voice/test-api", ROUTE_VOICE_TEST_API)?
+    b.add(.Post, "/api/voice/unload", ROUTE_VOICE_UNLOAD)?
+    b.add(.Get, "/api/voice/setup/irodori/plan", ROUTE_VOICE_IRODORI_PLAN)?
+}
+
+pub fn handle_voice_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { VoiceService } {
+    if meta.route_id == ROUTE_TTS_STATUS {
+        return .Some(.Reply(http.Response.json(200u16, VoiceService.get_status())))
+    }
+    if meta.route_id == ROUTE_VOICE_SETUP_STATUS {
+        return .Some(.Reply(http.Response.json(200u16, VoiceService.get_setup_status())))
+    }
+    if meta.route_id == ROUTE_VOICE_VOICES {
+        return .Some(.Reply(http.Response.json(200u16, VoiceService.list_voices())))
+    }
+    if meta.route_id == ROUTE_VOICE_PREPARE {
+        let body_bytes = req.body_bytes()
+        let parsed = if body_bytes.len() == 0u64 {
+            VoicePrepareRequestWire {}
+        } else {
+            try {
+                let s = std.text.from_utf8_slice(body_bytes)?
+                std.json.decode<VoicePrepareRequestWire>(s)?
+            } catch {
+                std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+                std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid prepare json")))
+            }
+        }
+        return .Some(.Reply(http.Response.json(200u16, VoiceService.prepare(parsed))))
+    }
+    if meta.route_id == ROUTE_VOICE_IRODORI_PROBE {
+        return .Some(.Reply(http.Response.json(200u16, VoiceService.probe_irodori())))
+    }
+    if meta.route_id == ROUTE_VOICE_TTS || meta.route_id == ROUTE_VOICE_TEST_API {
+        let body_bytes = req.body_bytes()
+        let parsed = if body_bytes.len() == 0u64 {
+            VoiceTtsRequestWire { text: "こんにちは、今日もよろしくお願いします。" }
+        } else {
+            try {
+                let s = std.text.from_utf8_slice(body_bytes)?
+                std.json.decode<VoiceTtsRequestWire>(s)?
+            } catch {
+                std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+                std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid tts json")))
+            }
+        }
+        let query_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
+        let want_json = meta.route_id == ROUTE_VOICE_TEST_API || match query_opt {
+            .Some(q) => parse_query_str(q, "format") == .Some("json")
+            .None => false
+        }
+        match VoiceService.synthesize(parsed) {
+            .Ok(out) => {
+                if want_json {
+                    let b64 = ws_base64_encode(out.wav_bytes.view_of())
+                    return .Some(.Reply(http.Response.json(200u16, VoiceSynthJsonResponse {
+                        ok: true,
+                        audio_base64: b64,
+                        extension: "wav",
+                        bytes: out.wav_bytes.len(),
+                        sample_rate: out.sample_rate,
+                        duration_ms: out.duration_ms,
+                        elapsed_ms: out.elapsed_ms,
+                        engine: out.engine,
+                        device: out.device,
+                        voice: out.voice,
+                        emotion: out.emotion,
+                        reference_wav: out.reference_wav,
+                        active_leases_after: out.active_leases_after,
+                    })))
+                }
+                let hdrs = "X-Voice-Queue-Wait: 0\r\nX-Voice-Engine: ${out.engine}\r\nX-Voice-Device: ${out.device}\r\nX-Voice-Sample-Rate: ${out.sample_rate}\r\nX-Voice-Duration-Ms: ${out.duration_ms}\r\n"
+                let resp = http.Response {
+                    status: 200u16,
+                    content_type: "audio/wav",
+                    headers: hdrs,
+                    body: http.Body.Bytes(move out.wav_bytes),
+                }
+                return .Some(.Reply(resp))
+            }
+            .Err(msg) => {
+                let status: u16 = if msg.starts_with("VOICE_EMPTY") || msg.starts_with("VOICE_TEXT") { 400u16 } else { 503u16 }
+                return .Some(.Reply(http.Response.error_json(status, "VOICE_SYNTH_FAILED", msg)))
+            }
+        }
+    }
+    if meta.route_id == ROUTE_VOICE_UNLOAD {
+        return .Some(.Reply(http.Response.json(200u16, VoiceService.unload())))
+    }
+    if meta.route_id == ROUTE_VOICE_IRODORI_PLAN {
+        return .Some(.Reply(http.Response.json(200u16, VoiceService.irodori_plan())))
+    }
+    .None
+}

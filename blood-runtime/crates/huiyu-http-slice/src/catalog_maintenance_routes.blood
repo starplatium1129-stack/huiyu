@@ -1,0 +1,222 @@
+namespace huiyu_http_slice
+
+// P1-1 Catalog maintenance HTTP routes (route IDs 11101..11108):
+// - GET  /api/catalog/maintenance/check
+// - GET  /api/catalog/maintenance/dependencies?kind=...&id=...
+// - POST /api/catalog/maintenance/prompt-guard
+// - GET  /api/catalog/maintenance/backups
+// - GET  /api/maintenance/backups              (src/api/maintenanceApi.ts parity)
+// - POST /api/catalog/maintenance/backups/create
+// - GET  /api/catalog/maintenance/export?kind=...&limit=...
+// - GET  /api/maintenance/home-hero            (src/api/maintenanceApi.ts parity)
+
+const ROUTE_CAT_MAINT_CHECK: u32 = 11101u32
+const ROUTE_CAT_MAINT_DEPS: u32 = 11102u32
+const ROUTE_CAT_MAINT_GUARD: u32 = 11103u32
+const ROUTE_CAT_MAINT_BACKUPS: u32 = 11104u32
+const ROUTE_MAINT_BACKUPS_ALIAS: u32 = 11105u32
+const ROUTE_CAT_MAINT_BACKUP_CREATE: u32 = 11106u32
+const ROUTE_CAT_MAINT_EXPORT: u32 = 11107u32
+const ROUTE_MAINT_HOME_HERO: u32 = 11108u32
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct PromptGuardCheckRequest {
+    pub kind: str
+    pub id: str
+    @std.Json(raw: true)
+    pub data: str = "{}"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CreateCatalogBackupRequest {
+    pub label: str = "manual"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CatalogBackupListResponse {
+    pub ok: bool
+    pub entries: Vec<huiyu_sqlite_ffi.CatalogBackupEntry>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CatalogBackupCreatedResponse {
+    pub ok: bool
+    pub backup: huiyu_sqlite_ffi.CatalogBackupEntry
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CatalogExportWireResponse {
+    pub ok: bool
+    pub kind: str
+    pub version: i64
+    pub total: u64
+    @std.Json(raw: true)
+    pub items: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct HomeHeroEntryWire {
+    pub image: str
+    pub updated_at: Option<str>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct HomeHeroEntriesWire {
+    pub nene: HomeHeroEntryWire
+    pub natsume: HomeHeroEntryWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct HomeHeroManifestWire {
+    pub ok: bool
+    pub version: u64
+    pub entries: HomeHeroEntriesWire
+}
+
+pub fn register_catalog_maintenance_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Get, "/api/catalog/maintenance/check", ROUTE_CAT_MAINT_CHECK)?
+    b.add(.Get, "/api/catalog/maintenance/dependencies", ROUTE_CAT_MAINT_DEPS)?
+    b.add(.Post, "/api/catalog/maintenance/prompt-guard", ROUTE_CAT_MAINT_GUARD)?
+    b.add(.Get, "/api/catalog/maintenance/backups", ROUTE_CAT_MAINT_BACKUPS)?
+    b.add(.Get, "/api/maintenance/backups", ROUTE_MAINT_BACKUPS_ALIAS)?
+    b.add(.Post, "/api/catalog/maintenance/backups/create", ROUTE_CAT_MAINT_BACKUP_CREATE)?
+    b.add(.Get, "/api/catalog/maintenance/export", ROUTE_CAT_MAINT_EXPORT)?
+    b.add(.Get, "/api/maintenance/home-hero", ROUTE_MAINT_HOME_HERO)?
+}
+
+pub fn handle_catalog_maintenance_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { huiyu_sqlite_ffi.CatalogMaintenanceStore } {
+    if meta.route_id == ROUTE_CAT_MAINT_CHECK {
+        let report = try {
+            huiyu_sqlite_ffi.CatalogMaintenanceStore.check_catalog()?
+        } catch {
+            huiyu_sqlite_ffi.SqliteError { message, .. } => {
+                return .Some(.Reply(http.Response.error_json(503u16, "CATALOG_MAINT_UNAVAILABLE", message)))
+            }
+        }
+        return .Some(.Reply(http.Response.json(200u16, report)))
+    }
+
+    if meta.route_id == ROUTE_CAT_MAINT_DEPS {
+        let query = try {
+            std.text.from_utf8_slice(req.query())?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_QUERY", "invalid utf-8 query")))
+        }
+        let kind = parse_query_str(query, "kind") ?? ""
+        let id = parse_query_str(query, "id") ?? ""
+        if kind.is_empty() || id.is_empty() {
+            return .Some(.Reply(http.Response.error_json(400u16, "INVALID_INPUT", "kind and id are required")))
+        }
+        let report = try {
+            huiyu_sqlite_ffi.CatalogMaintenanceStore.inspect_dependencies(kind, id)?
+        } catch {
+            huiyu_sqlite_ffi.SqliteError { message, .. } => {
+                return .Some(.Reply(http.Response.error_json(503u16, "CATALOG_MAINT_UNAVAILABLE", message)))
+            }
+        }
+        return .Some(.Reply(http.Response.json(200u16, report)))
+    }
+
+    if meta.route_id == ROUTE_CAT_MAINT_GUARD {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<PromptGuardCheckRequest>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid prompt-guard json")))
+        }
+        let report = huiyu_contracts.check_prompt_guard_record(body.kind, body.id, body.data)
+        let status: u16 = if report.ok { 200u16 } else { 422u16 }
+        return .Some(.Reply(http.Response.json(status, report)))
+    }
+
+    if meta.route_id == ROUTE_CAT_MAINT_BACKUPS || meta.route_id == ROUTE_MAINT_BACKUPS_ALIAS {
+        let entries = huiyu_sqlite_ffi.CatalogMaintenanceStore.list_backups()
+        return .Some(.Reply(http.Response.json(200u16, CatalogBackupListResponse {
+            ok: true,
+            entries,
+        })))
+    }
+
+    if meta.route_id == ROUTE_CAT_MAINT_BACKUP_CREATE {
+        let body_bytes = req.body_bytes()
+        let label = if body_bytes.len() == 0u64 {
+            "manual"
+        } else {
+            let parsed = try {
+                let s = std.text.from_utf8_slice(body_bytes)?
+                std.json.decode<CreateCatalogBackupRequest>(s)?
+            } catch {
+                std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+                std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid backup request")))
+            }
+            parsed.label
+        }
+        let entry = try {
+            huiyu_sqlite_ffi.CatalogMaintenanceStore.create_backup(label)?
+        } catch {
+            huiyu_sqlite_ffi.SqliteError { message, .. } => {
+                return .Some(.Reply(http.Response.error_json(503u16, "CATALOG_BACKUP_FAILED", message)))
+            }
+        }
+        return .Some(.Reply(http.Response.json(200u16, CatalogBackupCreatedResponse {
+            ok: true,
+            backup: entry,
+        })))
+    }
+
+    if meta.route_id == ROUTE_CAT_MAINT_EXPORT {
+        let query = try {
+            std.text.from_utf8_slice(req.query())?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_QUERY", "invalid utf-8 query")))
+        }
+        let kind = parse_query_str(query, "kind") ?? "character"
+        let limit = parse_query_u64(query, "limit", 100u64).to_i64()
+        let exported = try {
+            huiyu_sqlite_ffi.CatalogMaintenanceStore.export_kind(kind, limit)?
+        } catch {
+            huiyu_sqlite_ffi.SqliteError { message, .. } => {
+                return .Some(.Reply(http.Response.error_json(503u16, "CATALOG_EXPORT_FAILED", message)))
+            }
+        }
+        let raw_items = join_raw_json_array(exported.items_json)
+        return .Some(.Reply(http.Response.json(200u16, CatalogExportWireResponse {
+            ok: true,
+            kind: exported.kind,
+            version: exported.version,
+            total: exported.total,
+            items: raw_items,
+        })))
+    }
+
+    if meta.route_id == ROUTE_MAINT_HOME_HERO {
+        return .Some(.Reply(http.Response.json(200u16, HomeHeroManifestWire {
+            ok: true,
+            version: 1u64,
+            entries: HomeHeroEntriesWire {
+                nene: HomeHeroEntryWire {
+                    image: "/scene-showcase/home/nene.jpg",
+                    updated_at: .None,
+                },
+                natsume: HomeHeroEntryWire {
+                    image: "/scene-showcase/home/natsume.jpg",
+                    updated_at: .None,
+                },
+            },
+        })))
+    }
+
+    .None
+}

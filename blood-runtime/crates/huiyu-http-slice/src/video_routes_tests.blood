@@ -1,0 +1,22 @@
+namespace huiyu_http_slice
+
+test "video routes register without conflict and parse ffmpeg encoders" {
+    let builder = http.RouterBuilder.new()
+    register_video_routes(mut builder)?
+
+    let caps = parse_ffmpeg_encoders(" V....D libx264 H.264\n V....D h264_nvenc NVIDIA NVENC\n V....D hevc_nvenc HEVC")
+    assert caps.available
+    assert caps.h264_nvenc
+    assert caps.hevc_nvenc
+    assert caps.libx264
+
+    let sig = huiyu_media_core.VideoSig {
+        width: 1280u32,
+        height: 720u32,
+        timescale: 12288u32,
+        stts_delta: 512u32,
+        avcc: [1u8],
+        colr: .None,
+    }
+    assert mp4_sig_fps(sig) == 24u64
+}

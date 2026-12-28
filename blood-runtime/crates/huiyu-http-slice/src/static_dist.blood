@@ -1,8 +1,23 @@
 namespace huiyu_http_slice
 
-// Safe static frontend asset server (`--dist <dir>`) for serving the built Vue 3 `dist/`
-// directly from the Blood HTTP gateway alongside live `/api/*` endpoints.
-// Enforces strict path traversal rejection (`..`, `\`, NUL) and accurate MIME headers.
+// Production static asset & SPA server mirroring `runtime-rs/src/static_files.rs`:
+// - `/_app/*` -> `<dist_root>/_app/*` (immutable cache)
+// - `/assets/*` -> `<assets_root>/*` (fallback `<dist_root>/assets/*`, plus `.webp` sibling fallback)
+// - `/data/*` -> `<content_data_root>/*` (`l10n/*` -> `<app_data_root>/*`)
+// - `/scene-showcase/*` -> `<showcase_root>/*`
+// - `/character-references/*` -> `<char_refs_root>/*`
+// - `/css/*`, `/src/assets/css/*`, `/favicon.*`, SPA fallback -> `<dist_root>`
+// Enforces strict path traversal rejection (`..`, `\`, `:`, control bytes).
+
+@derive(Eq, Show)
+pub struct StaticAssetsConfig {
+    pub dist_root: str = ""
+    pub assets_root: str = ""
+    pub content_data_root: str = ""
+    pub app_data_root: str = ""
+    pub showcase_root: str = ""
+    pub char_refs_root: str = ""
+}
 
 priv fn is_safe_asset_rel_path(rel: str) -> bool {
     if rel.is_empty() || rel.len() > 260u64 { return false }
@@ -19,17 +34,122 @@ priv fn mime_for_path(path: str) -> str {
     if path.ends_with(".html") { "text/html; charset=utf-8" }
     else if path.ends_with(".js") || path.ends_with(".mjs") { "application/javascript; charset=utf-8" }
     else if path.ends_with(".css") { "text/css; charset=utf-8" }
-    else if path.ends_with(".json") { "application/json; charset=utf-8" }
+    else if path.ends_with(".json") || path.ends_with(".moc3.json") { "application/json; charset=utf-8" }
     else if path.ends_with(".svg") { "image/svg+xml" }
     else if path.ends_with(".png") { "image/png" }
     else if path.ends_with(".jpg") || path.ends_with(".jpeg") { "image/jpeg" }
     else if path.ends_with(".webp") { "image/webp" }
+    else if path.ends_with(".gif") { "image/gif" }
     else if path.ends_with(".ico") { "image/x-icon" }
     else if path.ends_with(".woff2") { "font/woff2" }
     else if path.ends_with(".woff") { "font/woff" }
     else if path.ends_with(".wasm") { "application/wasm" }
-    else if path.ends_with(".txt") { "text/plain; charset=utf-8" }
+    else if path.ends_with(".mp3") { "audio/mpeg" }
+    else if path.ends_with(".wav") { "audio/wav" }
+    else if path.ends_with(".ogg") { "audio/ogg" }
+    else if path.ends_with(".mp4") { "video/mp4" }
+    else if path.ends_with(".txt") || path.ends_with(".md") { "text/plain; charset=utf-8" }
     else { "application/octet-stream" }
+}
+
+priv fn try_read_static_file(base: str, rel: str, immutable: bool) -> Option<http.Response> needs { std.sys.Fs } {
+    if base.is_empty() || rel.is_empty() { return .None }
+    let full = std.path.join(base, rel)
+    let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(full)?) } catch { std.sys.IoError { .. } => .None }
+    match data_opt {
+        .Some(bytes) => {
+            let hdrs = if immutable {
+                "Cache-Control: public, max-age=31536000, immutable\r\n"
+            } else {
+                "Cache-Control: no-cache\r\n"
+            }
+            .Some(http.Response {
+                status: 200u16,
+                content_type: mime_for_path(rel),
+                headers: hdrs,
+                body: http.Body.Bytes(move bytes),
+            })
+        }
+        .None => .None
+    }
+}
+
+priv fn try_webp_sibling(base: str, rel: str) -> Option<http.Response> needs { std.sys.Fs } {
+    let stem = if rel.ends_with(".png") {
+        rel[0u64..(rel.len() - 4u64)].clone()
+    } else if rel.ends_with(".jpg") {
+        rel[0u64..(rel.len() - 4u64)].clone()
+    } else if rel.ends_with(".jpeg") {
+        rel[0u64..(rel.len() - 5u64)].clone()
+    } else {
+        return .None
+    }
+    try_read_static_file(base, "${stem}.webp", false)
+}
+
+priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req_path: str) -> Option<http.Response> needs { std.sys.Fs } {
+    if req_path.starts_with("/api/") {
+        return .None
+    }
+    let clean = if req_path == "/" || req_path.is_empty() {
+        "index.html"
+    } else if req_path.starts_with("/") {
+        req_path[1u64..req_path.len()].clone()
+    } else {
+        req_path.clone()
+    }
+    if !is_safe_asset_rel_path(clean) {
+        return .Some(http.Response.error_json(400u16, "BAD_ASSET_PATH", "invalid asset path"))
+    }
+
+    if clean.starts_with("assets/") {
+        let rel = clean[7u64..clean.len()].clone()
+        if rel.starts_with("live2d-candidates/") || rel == "live2d-candidates" {
+            return .None
+        }
+        if try_read_static_file(cfg.assets_root, rel, false) is .Some(r) { return .Some(r) }
+        if try_webp_sibling(cfg.assets_root, rel) is .Some(r) { return .Some(r) }
+        if try_read_static_file(cfg.dist_root, clean, false) is .Some(r) { return .Some(r) }
+        return .None
+    }
+    if clean.starts_with("data/") {
+        let rel = clean[5u64..clean.len()].clone()
+        if rel.starts_with("l10n/") {
+            if try_read_static_file(cfg.app_data_root, rel, false) is .Some(r) { return .Some(r) }
+        }
+        if try_read_static_file(cfg.content_data_root, rel, false) is .Some(r) { return .Some(r) }
+        if try_read_static_file(cfg.app_data_root, rel, false) is .Some(r) { return .Some(r) }
+        return .None
+    }
+    if clean.starts_with("scene-showcase/") {
+        let rel = clean[15u64..clean.len()].clone()
+        if try_read_static_file(cfg.showcase_root, rel, false) is .Some(r) { return .Some(r) }
+        return .None
+    }
+    if clean.starts_with("character-references/") {
+        let rel = clean[21u64..clean.len()].clone()
+        if try_read_static_file(cfg.char_refs_root, rel, false) is .Some(r) { return .Some(r) }
+        return .None
+    }
+    if clean == "favicon.ico" || clean == "favicon.svg" {
+        if try_read_static_file(cfg.dist_root, clean, false) is .Some(r) { return .Some(r) }
+        if try_read_static_file(cfg.assets_root, clean, false) is .Some(r) { return .Some(r) }
+    }
+
+    let is_immutable = clean.starts_with("_app/")
+    if try_read_static_file(cfg.dist_root, clean, is_immutable) is .Some(r) {
+        return .Some(r)
+    }
+
+    // SPA history fallback (only for extensionless routes, never for /assets, /data, /_app, /scene-showcase)
+    if !clean.contains(".")
+        && !clean.starts_with("_app/")
+        && !clean.starts_with("src/")
+        && !clean.starts_with("css/")
+    {
+        return try_read_static_file(cfg.dist_root, "index.html", false)
+    }
+    .None
 }
 
 const ROUTE_STATIC_ROOT: u32 = 10501u32
@@ -47,59 +167,13 @@ pub layer StaticDist.None: StaticDist {
 
 pub layer StaticDist.Dir(dist_root: str): StaticDist needs { std.sys.Fs } {
     fn try_serve(req_path: str) -> Option<http.Response> {
-        if req_path.starts_with("/api/") {
-            return .None
-        }
-        let clean = if req_path == "/" || req_path.is_empty() {
-            "index.html"
-        } else if req_path.starts_with("/") {
-            req_path[1u64..req_path.len()].clone()
-        } else {
-            req_path.clone()
-        }
-        if !is_safe_asset_rel_path(clean) {
-            return .Some(http.Response.error_json(400u16, "BAD_ASSET_PATH", "invalid asset path"))
-        }
-        let full_path = std.path.join(dist_root, clean)
-        let data_opt: Option<Vec<u8>> = try {
-            .Some(std.sys.Fs.read(full_path)?)
-        } catch {
-            std.sys.IoError { .. } => .None
-        }
-        match data_opt {
-            .Some(bytes) => {
-                let hdrs = if clean.starts_with("_app/") {
-                    "Cache-Control: public, max-age=31536000, immutable\r\n"
-                } else {
-                    "Cache-Control: no-cache\r\n"
-                }
-                .Some(http.Response {
-                    status: 200u16,
-                    content_type: mime_for_path(clean),
-                    headers: hdrs,
-                    body: http.Body.Bytes(move bytes),
-                })
-            }
-            .None => {
-                if !clean.contains(".") {
-                    let index_path = std.path.join(dist_root, "index.html")
-                    let idx_opt: Option<Vec<u8>> = try {
-                        .Some(std.sys.Fs.read(index_path)?)
-                    } catch {
-                        std.sys.IoError { .. } => .None
-                    }
-                    if idx_opt is .Some(idx_bytes) {
-                        return .Some(http.Response {
-                            status: 200u16,
-                            content_type: "text/html; charset=utf-8",
-                            headers: "Cache-Control: no-cache\r\n",
-                            body: http.Body.Bytes(move idx_bytes),
-                        })
-                    }
-                }
-                .None
-            }
-        }
+        serve_from_assets_cfg(StaticAssetsConfig { dist_root: dist_root.clone() }, req_path)
+    }
+}
+
+pub layer StaticDist.Full(cfg: StaticAssetsConfig): StaticDist needs { std.sys.Fs } {
+    fn try_serve(req_path: str) -> Option<http.Response> {
+        serve_from_assets_cfg(cfg, req_path)
     }
 }
 
