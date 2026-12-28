@@ -611,6 +611,7 @@ typedef struct {
     int32_t (*sd_opt_set_floats)(void *, const char *, const float *, size_t);
     int32_t (*sd_opt_set_loras)(void *, const char *, const SdLora *, size_t);
     int32_t (*sd_opt_set_tensor)(void *, const char *, const void *);
+    int32_t (*sd_opt_set_tensors)(void *, const char *, const void *const *, size_t);
     void *(*sd_tensor_create)(int32_t, size_t, const int64_t *, const void *, size_t);
     void (*sd_tensor_free)(void *);
     int32_t (*sd_ctx_create)(const void *, void **);
@@ -634,6 +635,15 @@ typedef struct {
     void (*sd_upscaler_free)(void *);
     int32_t (*sd_upscale)(void *, const void *, void **);
     int32_t (*sd_upscaler_get_scale)(const void *);
+    void *(*sd_dgl_ctx_create_once)(void);
+    void (*sd_dgl_ctx_free)(void *);
+    bool (*sd_dgl_ctx_set)(void *, const char *, const char *);
+    int32_t (*sd_dgl_ctx_set_file_access_callback)(void *, sd_file_access_cb_fn, void *);
+    int32_t (*sd_dgl_check)(const char *, bool);
+    int32_t (*sd_dgl_run)(void *, const char *, const void *, size_t, void **);
+    int32_t (*sd_dgl_ctx_cancel)(void *);
+    const char *(*sd_dgl_error)(void);
+    void (*sd_dgl_result_free)(void *);
 } SdApi;
 
 typedef struct {
@@ -784,6 +794,16 @@ static int load_sd_api(HMODULE lib, SdApi *api, uint8_t *err_buf, int32_t err_ca
     api->sd_upscaler_free = (void (*)(void *))(void *)GetProcAddress(lib, "sd_upscaler_free");
     api->sd_upscale = (int32_t (*)(void *, const void *, void **))(void *)GetProcAddress(lib, "sd_upscale");
     api->sd_upscaler_get_scale = (int32_t (*)(const void *))(void *)GetProcAddress(lib, "sd_upscaler_get_scale");
+    api->sd_opt_set_tensors = (int32_t (*)(void *, const char *, const void *const *, size_t))(void *)GetProcAddress(lib, "sd_opt_set_tensors");
+    api->sd_dgl_ctx_create_once = (void *(*)(void))(void *)GetProcAddress(lib, "sd_dgl_ctx_create_once");
+    api->sd_dgl_ctx_free = (void (*)(void *))(void *)GetProcAddress(lib, "sd_dgl_ctx_free");
+    api->sd_dgl_ctx_set = (bool (*)(void *, const char *, const char *))(void *)GetProcAddress(lib, "sd_dgl_ctx_set");
+    api->sd_dgl_ctx_set_file_access_callback = (int32_t (*)(void *, sd_file_access_cb_fn, void *))(void *)GetProcAddress(lib, "sd_dgl_ctx_set_file_access_callback");
+    api->sd_dgl_check = (int32_t (*)(const char *, bool))(void *)GetProcAddress(lib, "sd_dgl_check");
+    api->sd_dgl_run = (int32_t (*)(void *, const char *, const void *, size_t, void **))(void *)GetProcAddress(lib, "sd_dgl_run");
+    api->sd_dgl_ctx_cancel = (int32_t (*)(void *))(void *)GetProcAddress(lib, "sd_dgl_ctx_cancel");
+    api->sd_dgl_error = (const char *(*)(void))(void *)GetProcAddress(lib, "sd_dgl_error");
+    api->sd_dgl_result_free = (void (*)(void *))(void *)GetProcAddress(lib, "sd_dgl_result_free");
     return 0;
 }
 
@@ -817,6 +837,10 @@ int32_t huiyu_sd_ctx_open(
     normalize_slashes(path_cpu);
     if (!file_exists_a(path_cpu)) {
         snprintf(path_cpu, sizeof(path_cpu), "%s\\ggml-cpu-x64.dll", runtime_dir);
+        normalize_slashes(path_cpu);
+    }
+    if (!file_exists_a(path_cpu)) {
+        snprintf(path_cpu, sizeof(path_cpu), "%s\\ggml-cpu.dll", runtime_dir);
         normalize_slashes(path_cpu);
     }
     const char *accel_name = strncmp(backend, "vulkan", 6) == 0 ? "ggml-vulkan.dll" : "ggml-cuda.dll";
@@ -2153,6 +2177,7 @@ static INIT_ONCE g_upscaler_dll_once = INIT_ONCE_STATIC_INIT;
 static HMODULE g_upscaler_sd_dll = NULL;
 static SdApi g_upscaler_api;
 static int g_upscaler_loaded_backends = 0;
+static char g_upscaler_loaded_dir[MAX_PATH] = "";
 
 static int ensure_upscaler_dll(const char *runtime_dir, const char *backend, uint8_t *err_buf, int32_t err_cap) {
     if (g_upscaler_sd_dll == NULL) {
@@ -2169,7 +2194,11 @@ static int ensure_upscaler_dll(const char *runtime_dir, const char *backend, uin
             snprintf(path_cpu, sizeof(path_cpu), "%s\\ggml-cpu-x64.dll", runtime_dir);
             normalize_slashes(path_cpu);
         }
-        const char *accel_name = (strcmp(backend, "vulkan0") == 0) ? "ggml-vulkan.dll" : "ggml-cuda.dll";
+        if (!file_exists_a(path_cpu)) {
+            snprintf(path_cpu, sizeof(path_cpu), "%s\\ggml-cpu.dll", runtime_dir);
+            normalize_slashes(path_cpu);
+        }
+        const char *accel_name = (strncmp(backend, "vulkan", 6) == 0) ? "ggml-vulkan.dll" : "ggml-cuda.dll";
         snprintf(path_accel, sizeof(path_accel), "%s\\%s", runtime_dir, accel_name);
         normalize_slashes(path_accel);
         snprintf(path_sd, sizeof(path_sd), "%s\\stable-diffusion.dll", runtime_dir);
@@ -2191,6 +2220,7 @@ static int ensure_upscaler_dll(const char *runtime_dir, const char *backend, uin
             return -4;
         }
         g_upscaler_sd_dll = sd;
+        snprintf(g_upscaler_loaded_dir, sizeof(g_upscaler_loaded_dir), "%s", runtime_dir);
     }
     if (g_upscaler_api.sd_upscaler_create == NULL || g_upscaler_api.sd_upscale == NULL ||
         g_upscaler_api.sd_upscaler_opt_create == NULL || g_upscaler_api.sd_upscale_opt_create == NULL ||
@@ -2374,6 +2404,8 @@ int32_t huiyu_sd_probe_capabilities(const char *runtime_dir, uint32_t *out_flags
             if (GetProcAddress(lib, "sd_upscaler_create") != NULL) flags |= 0x08u;
             if (GetProcAddress(lib, "sd_opt_set_tensors") != NULL) flags |= 0x10u;
             if (GetProcAddress(lib, "sd_generate_video") != NULL) flags |= 0x20u;
+            if (GetProcAddress(lib, "sd_dgl_run") != NULL) flags |= 0x40u;
+            if (GetProcAddress(lib, "sd_dgl_check") != NULL) flags |= 0x80u;
             FreeLibrary(lib);
         }
     }
@@ -2381,9 +2413,478 @@ int32_t huiyu_sd_probe_capabilities(const char *runtime_dir, uint32_t *out_flags
     return 0;
 }
 
+// --- SeedVR2 7B INT8 Native DGL Image & Video Super-Resolution (zero Python) ---
+
+typedef struct {
+    char paths[4][MAX_PATH];
+} SeedVr2AllowCtx;
+
+static bool c_seedvr2_allow_file(const char *path, int32_t action, void *user_data) {
+    if (path == NULL || user_data == NULL || (action != 0 && action != 1 && action != 2)) {
+        return false;
+    }
+    SeedVr2AllowCtx *ctx = (SeedVr2AllowCtx *)user_data;
+    char cand[MAX_PATH];
+    normalize_allow_path(path, cand, sizeof(cand));
+    for (int i = 0; i < 4; ++i) {
+        if (ctx->paths[i][0] != '\0' && strcmp(cand, ctx->paths[i]) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static void dgl_escape_str(const char *src, char *dst, size_t cap) {
+    size_t out = 0;
+    if (src == NULL || dst == NULL || cap == 0) return;
+    for (size_t i = 0; src[i] != '\0' && out + 3 < cap; ++i) {
+        char c = src[i];
+        if (c == '\\') {
+            dst[out++] = '/';
+        } else if (c == '"') {
+            dst[out++] = '\\';
+            dst[out++] = '"';
+        } else if ((unsigned char)c >= 0x20) {
+            dst[out++] = c;
+        }
+    }
+    dst[out] = '\0';
+}
+
+int32_t huiyu_sd_seedvr2_dgl(
+    const char *runtime_dir,
+    const char *backend,
+    const char *dit_path,
+    const char *vae_path,
+    const char *input_path,
+    const char *output_path,
+    int32_t is_video,
+    int32_t scale_factor,
+    int32_t window_size,
+    int32_t fps,
+    int64_t seed,
+    int32_t check_only,
+    uint64_t *out_ms,
+    uint8_t *err_buf,
+    int32_t err_cap
+) {
+    if (out_ms) *out_ms = 0;
+    if (runtime_dir == NULL || backend == NULL || dit_path == NULL || vae_path == NULL ||
+        input_path == NULL || output_path == NULL) {
+        copy_err("null argument to huiyu_sd_seedvr2_dgl", err_buf, err_cap);
+        return -1;
+    }
+    int rc = ensure_upscaler_dll(runtime_dir, backend, err_buf, err_cap);
+    if (rc != 0) return rc;
+    if (g_upscaler_api.sd_dgl_check == NULL || g_upscaler_api.sd_dgl_run == NULL ||
+        g_upscaler_api.sd_dgl_ctx_create_once == NULL || g_upscaler_api.sd_dgl_ctx_free == NULL) {
+        copy_err("stable-diffusion.dll lacks sd_dgl_* SeedVR2 API symbols", err_buf, err_cap);
+        return -20;
+    }
+
+    int factor = (scale_factor == 4) ? 4 : 2;
+    int win = (window_size >= 1 && window_size <= 33) ? window_size : (is_video ? 1 : 5);
+    int vid_fps = (fps >= 1 && fps <= 120) ? fps : 24;
+    const char *rng_kind = (strncmp(backend, "vulkan", 6) == 0) ? "std_default" : "cuda";
+
+    char e_dit[MAX_PATH * 2], e_vae[MAX_PATH * 2], e_in[MAX_PATH * 2], e_out[MAX_PATH * 2];
+    dgl_escape_str(dit_path, e_dit, sizeof(e_dit));
+    dgl_escape_str(vae_path, e_vae, sizeof(e_vae));
+    dgl_escape_str(input_path, e_in, sizeof(e_in));
+    dgl_escape_str(output_path, e_out, sizeof(e_out));
+
+    char dgl[8192];
+    int n = 0;
+    if (is_video) {
+        n = snprintf(
+            dgl, sizeof(dgl),
+            "# version: 0.0.0\n"
+            "var {\n"
+            "    dit_path = \"%s\"\n"
+            "    vae_path = \"%s\"\n"
+            "    input_path = \"%s\"\n"
+            "    output_path = \"%s\"\n"
+            "    seed = %lld\n"
+            "    fps = %d\n"
+            "    window_size = %d\n"
+            "    factor = %d\n"
+            "}\n"
+            "fn prepare_seedvr2_frames(frames, width, height, count) {\n"
+            "    aligned_width = math::ceil_div(width, 16) * 16\n"
+            "    aligned_height = math::ceil_div(height, 16) * 16\n"
+            "    padded_count = math::ceil_div(count - 1, 4) * 4 + 1\n"
+            "    planar = tensor::permute(tensor::cast(frames, \"f32\"), axes = [1, 2, 3, 0])\n"
+            "    pixels = tensor::div(planar, 255.0)\n"
+            "    scaled = tensor::clamp(tensor::interpolate(pixels, [width, height], mode = \"bicubic\"), min = 0, max = 1)\n"
+            "    padded = tensor::pad(scaled, [0, aligned_width - width, 0, aligned_height - height])\n"
+            "    tail = tensor::full([padded_count - count], count - 1, dtype = \"i64\")\n"
+            "    indices = tensor::concat([tensor::arange(0, count), tail], axis = 0)\n"
+            "    extended = tensor::index_select(padded, axis = 2, indices = indices)\n"
+            "    return tensor::reshape(extended, [aligned_width, aligned_height, padded_count, 3, 1])\n"
+            "}\n"
+            "fn upscale_window(frames, dit, vae, embedding, factor, rng) {\n"
+            "    shape = tensor::shape(frames)\n"
+            "    width = shape[1] * factor\n"
+            "    height = shape[2] * factor\n"
+            "    count = shape[3]\n"
+            "    pixels = prepare_seedvr2_frames(frames, width, height, count)\n"
+            "    encoded = vae_encode(vae, pixels, rng = rng, posterior = \"mode\")\n"
+            "    condition_latent = vae_to_dit_latents(vae, encoded)\n"
+            "    encoded_shape = tensor::shape(encoded)\n"
+            "    mask_shape = [encoded_shape[0], encoded_shape[1], encoded_shape[2], 1, encoded_shape[4]]\n"
+            "    mask = tensor::full(mask_shape, 1)\n"
+            "    condition = { crossattn = embedding, concat = tensor::concat([condition_latent, mask], axis = 3) }\n"
+            "    noise = tensor::randn_like(condition_latent, rng = rng)\n"
+            "    sigmas = tensor::vector([1.0, 0.0])\n"
+            "    sampling_predictor = predictor(dit, condition)\n"
+            "    latent = sample(noise, sigmas, predict = sampling_predictor, method = \"euler\", rng = rng)\n"
+            "    decoded = vae_decode(vae, dit_to_vae_latents(vae, latent), dtype = \"f32\")\n"
+            "    cropped = tensor::crop(decoded, axes = [0, 1, 2], start = [0, 0, 0], size = [width, height, count])\n"
+            "    planar = tensor::reshape(cropped, [width, height, count, 3])\n"
+            "    output = tensor::cast(tensor::mul(tensor::permute(planar, axes = [3, 0, 1, 2]), 255.0), \"u8\")\n"
+            "    return output\n"
+            "}\n"
+            "fn main() {\n"
+            "    dit = load_dit(dit_path)\n"
+            "    vae = load_vae(vae_path)\n"
+            "    clip = video::load(input_path, fps_num = fps)\n"
+            "    rng = make_rng(\"%s\", seed = seed)\n"
+            "    embedding = seedvr2::positive_embedding(dit)\n"
+            "    windows = video::split_windows(clip.video.frames, size = window_size)\n"
+            "    upscaled = map(windows, process = upscale_window, dit = dit, vae = vae, embedding = embedding, factor = factor, rng = rng)\n"
+            "    output = video::join_windows(upscaled)\n"
+            "    saved_path = video::save(output_path, {frames = output, fps_num = clip.video.fps_num, fps_den = clip.video.fps_den}, audio = clip.audio)\n"
+            "    return {output_path = saved_path}\n"
+            "}\n",
+            e_dit, e_vae, e_in, e_out, (long long)seed, vid_fps, win, factor, rng_kind
+        );
+    } else {
+        n = snprintf(
+            dgl, sizeof(dgl),
+            "# version: 0.0.0\n"
+            "var {\n"
+            "    dit_path = \"%s\"\n"
+            "    vae_path = \"%s\"\n"
+            "    input_path = \"%s\"\n"
+            "    output_path = \"%s\"\n"
+            "    seed = %lld\n"
+            "    window_size = %d\n"
+            "    factor = %d\n"
+            "}\n"
+            "fn prepare_seedvr2_frames(frames, width, height, count) {\n"
+            "    aligned_width = math::ceil_div(width, 16) * 16\n"
+            "    aligned_height = math::ceil_div(height, 16) * 16\n"
+            "    padded_count = math::ceil_div(count - 1, 4) * 4 + 1\n"
+            "    planar = tensor::permute(tensor::cast(frames, \"f32\"), axes = [1, 2, 3, 0])\n"
+            "    pixels = tensor::div(planar, 255.0)\n"
+            "    scaled = tensor::clamp(tensor::interpolate(pixels, [width, height], mode = \"bicubic\"), min = 0, max = 1)\n"
+            "    padded = tensor::pad(scaled, [0, aligned_width - width, 0, aligned_height - height])\n"
+            "    tail = tensor::full([padded_count - count], count - 1, dtype = \"i64\")\n"
+            "    indices = tensor::concat([tensor::arange(0, count), tail], axis = 0)\n"
+            "    extended = tensor::index_select(padded, axis = 2, indices = indices)\n"
+            "    return tensor::reshape(extended, [aligned_width, aligned_height, padded_count, 3, 1])\n"
+            "}\n"
+            "fn upscale_window(frames, dit, vae, embedding, factor, rng) {\n"
+            "    shape = tensor::shape(frames)\n"
+            "    width = shape[1] * factor\n"
+            "    height = shape[2] * factor\n"
+            "    count = shape[3]\n"
+            "    pixels = prepare_seedvr2_frames(frames, width, height, count)\n"
+            "    encoded = vae_encode(vae, pixels, rng = rng, posterior = \"mode\")\n"
+            "    condition_latent = vae_to_dit_latents(vae, encoded)\n"
+            "    encoded_shape = tensor::shape(encoded)\n"
+            "    mask_shape = [encoded_shape[0], encoded_shape[1], encoded_shape[2], 1, encoded_shape[4]]\n"
+            "    mask = tensor::full(mask_shape, 1)\n"
+            "    condition = { crossattn = embedding, concat = tensor::concat([condition_latent, mask], axis = 3) }\n"
+            "    noise = tensor::randn_like(condition_latent, rng = rng)\n"
+            "    sigmas = tensor::vector([1.0, 0.0])\n"
+            "    sampling_predictor = predictor(dit, condition)\n"
+            "    latent = sample(noise, sigmas, predict = sampling_predictor, method = \"euler\", rng = rng)\n"
+            "    decoded = vae_decode(vae, dit_to_vae_latents(vae, latent), dtype = \"f32\")\n"
+            "    cropped = tensor::crop(decoded, axes = [0, 1, 2], start = [0, 0, 0], size = [width, height, count])\n"
+            "    planar = tensor::reshape(cropped, [width, height, count, 3])\n"
+            "    output = tensor::cast(tensor::mul(tensor::permute(planar, axes = [3, 0, 1, 2]), 255.0), \"u8\")\n"
+            "    return output\n"
+            "}\n"
+            "fn main() {\n"
+            "    dit = load_dit(dit_path)\n"
+            "    vae = load_vae(vae_path)\n"
+            "    image = image::load(input_path, channels = 3)\n"
+            "    source_frames = tensor::unsqueeze(image, axis = 3)\n"
+            "    rng = make_rng(\"%s\", seed = seed)\n"
+            "    embedding = seedvr2::positive_embedding(dit)\n"
+            "    windows = video::split_windows(source_frames, size = window_size)\n"
+            "    upscaled = map(windows, process = upscale_window, dit = dit, vae = vae, embedding = embedding, factor = factor, rng = rng)\n"
+            "    output = video::join_windows(upscaled)\n"
+            "    saved_path = image::save(output_path, output[:, :, :, 0])\n"
+            "    return {output_path = saved_path}\n"
+            "}\n",
+            e_dit, e_vae, e_in, e_out, (long long)seed, win, factor, rng_kind
+        );
+    }
+    if (n <= 0 || n >= (int)sizeof(dgl)) {
+        copy_err("seedvr2 dgl program overflow", err_buf, err_cap);
+        return -21;
+    }
+
+    LARGE_INTEGER freq, t0, t1;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&t0);
+
+    int32_t chk = g_upscaler_api.sd_dgl_check(dgl, false);
+    if (chk != SD_STATUS_OK) {
+        const char *m = g_upscaler_api.sd_dgl_error ? g_upscaler_api.sd_dgl_error() : g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "sd_dgl_check failed for SeedVR2", err_buf, err_cap);
+        return -22;
+    }
+    if (check_only != 0) {
+        QueryPerformanceCounter(&t1);
+        if (out_ms && freq.QuadPart > 0) {
+            *out_ms = (uint64_t)(((t1.QuadPart - t0.QuadPart) * 1000LL) / freq.QuadPart);
+        }
+        return 0;
+    }
+
+    void *dgl_ctx = g_upscaler_api.sd_dgl_ctx_create_once();
+    if (dgl_ctx == NULL) {
+        copy_err("sd_dgl_ctx_create_once failed", err_buf, err_cap);
+        return -23;
+    }
+    if (g_upscaler_api.sd_dgl_ctx_set != NULL) {
+        g_upscaler_api.sd_dgl_ctx_set(dgl_ctx, "enable_mmap", "true");
+    }
+    SeedVr2AllowCtx allow;
+    memset(&allow, 0, sizeof(allow));
+    normalize_allow_path(dit_path, allow.paths[0], MAX_PATH);
+    normalize_allow_path(vae_path, allow.paths[1], MAX_PATH);
+    normalize_allow_path(input_path, allow.paths[2], MAX_PATH);
+    normalize_allow_path(output_path, allow.paths[3], MAX_PATH);
+    if (g_upscaler_api.sd_dgl_ctx_set_file_access_callback != NULL) {
+        g_upscaler_api.sd_dgl_ctx_set_file_access_callback(dgl_ctx, c_seedvr2_allow_file, &allow);
+    }
+
+    void *res = NULL;
+    int32_t st = g_upscaler_api.sd_dgl_run(dgl_ctx, dgl, NULL, 0, &res);
+    if (res != NULL && g_upscaler_api.sd_dgl_result_free != NULL) {
+        g_upscaler_api.sd_dgl_result_free(res);
+    }
+    g_upscaler_api.sd_dgl_ctx_free(dgl_ctx);
+
+    if (st != SD_STATUS_OK) {
+        const char *m = g_upscaler_api.sd_dgl_error ? g_upscaler_api.sd_dgl_error() : g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "sd_dgl_run SeedVR2 failed", err_buf, err_cap);
+        return st != 0 ? st : -24;
+    }
+    QueryPerformanceCounter(&t1);
+    if (out_ms && freq.QuadPart > 0) {
+        *out_ms = (uint64_t)(((t1.QuadPart - t0.QuadPart) * 1000LL) / freq.QuadPart);
+    }
+    return 0;
+}
+
+// --- Anima SnapRef v3 Native C ABI Bridge (Anima v3 only, verified option probe + render) ---
+
+int32_t huiyu_sd_snapref_run(
+    const char *runtime_dir,
+    const char *backend,
+    const char *diffusion_path,
+    const char *llm_path,
+    const char *vae_path,
+    const char *snapref_path,
+    const char *snapref_mode,
+    double snapref_strength,
+    double snapref_mp,
+    const char *prompt,
+    const char *neg_prompt,
+    int32_t width,
+    int32_t height,
+    int32_t steps,
+    double cfg,
+    double flow_shift,
+    int64_t seed,
+    const uint8_t *ref1_rgb,
+    uint32_t ref1_w,
+    uint32_t ref1_h,
+    const uint8_t *ref2_rgb,
+    uint32_t ref2_w,
+    uint32_t ref2_h,
+    int32_t check_only,
+    uint8_t *out_rgb,
+    uint64_t out_cap,
+    uint32_t *out_w,
+    uint32_t *out_h,
+    uint64_t *out_ms,
+    uint8_t *err_buf,
+    int32_t err_cap
+) {
+    if (out_w) *out_w = 0;
+    if (out_h) *out_h = 0;
+    if (out_ms) *out_ms = 0;
+    if (runtime_dir == NULL || backend == NULL || snapref_path == NULL) {
+        copy_err("null argument to huiyu_sd_snapref_run", err_buf, err_cap);
+        return -1;
+    }
+    int rc = ensure_upscaler_dll(runtime_dir, backend, err_buf, err_cap);
+    if (rc != 0) return rc;
+    if (g_upscaler_api.sd_opt_set_tensors == NULL) {
+        copy_err("stable-diffusion.dll lacks sd_opt_set_tensors ABI", err_buf, err_cap);
+        return -30;
+    }
+
+    LARGE_INTEGER freq, t0, t1;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&t0);
+
+    void *opt = g_upscaler_api.sd_img_gen_opt_create();
+    if (opt == NULL) {
+        copy_err("sd_img_gen_opt_create failed", err_buf, err_cap);
+        return -31;
+    }
+    const char *mode_val = (snapref_mode != NULL && snapref_mode[0] != '\0') ? snapref_mode : "cs";
+    double strength_val = (snapref_strength >= 0.05 && snapref_strength <= 2.0) ? snapref_strength : 1.0;
+    double mp_val = (snapref_mp >= 0.05 && snapref_mp <= 4.0) ? snapref_mp : 0.25;
+
+    int32_t st = SD_STATUS_OK;
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "snapref_path", snapref_path);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "snapref_mode", mode_val);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "snapref_lora_type", "q8_0");
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_float(opt, "snapref_strength", strength_val);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_float(opt, "snapref_megapixels", mp_val);
+
+    void *t1_ref = NULL;
+    void *t2_ref = NULL;
+    const void *refs[2] = { NULL, NULL };
+    size_t ref_count = 0;
+
+    if (st == SD_STATUS_OK && ref1_rgb != NULL && ref1_w > 0 && ref1_h > 0) {
+        int64_t sh1[3] = { 3, (int64_t)ref1_w, (int64_t)ref1_h };
+        t1_ref = g_upscaler_api.sd_tensor_create(1, 3, sh1, ref1_rgb, (size_t)ref1_w * (size_t)ref1_h * 3u);
+        if (t1_ref == NULL) st = -32;
+        else refs[ref_count++] = t1_ref;
+    }
+    if (st == SD_STATUS_OK && ref2_rgb != NULL && ref2_w > 0 && ref2_h > 0) {
+        int64_t sh2[3] = { 3, (int64_t)ref2_w, (int64_t)ref2_h };
+        t2_ref = g_upscaler_api.sd_tensor_create(1, 3, sh2, ref2_rgb, (size_t)ref2_w * (size_t)ref2_h * 3u);
+        if (t2_ref == NULL) st = -33;
+        else refs[ref_count++] = t2_ref;
+    }
+    if (st == SD_STATUS_OK && ref_count > 0) {
+        st = g_upscaler_api.sd_opt_set_tensors(opt, "ref_images", refs, ref_count);
+    }
+    if (t1_ref != NULL) g_upscaler_api.sd_tensor_free(t1_ref);
+    if (t2_ref != NULL) g_upscaler_api.sd_tensor_free(t2_ref);
+
+    if (st != SD_STATUS_OK) {
+        const char *m = g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "SnapRef v3 option binding failed (upgrade stable-diffusion.dll)", err_buf, err_cap);
+        g_upscaler_api.sd_opt_free(opt);
+        return st != 0 ? st : -34;
+    }
+
+    if (check_only != 0) {
+        g_upscaler_api.sd_opt_free(opt);
+        QueryPerformanceCounter(&t1);
+        if (out_ms && freq.QuadPart > 0) {
+            *out_ms = (uint64_t)(((t1.QuadPart - t0.QuadPart) * 1000LL) / freq.QuadPart);
+        }
+        return 0;
+    }
+
+    if (diffusion_path == NULL || llm_path == NULL || vae_path == NULL || out_rgb == NULL || ref_count == 0) {
+        g_upscaler_api.sd_opt_free(opt);
+        copy_err("missing model paths, ref image, or output buffer for SnapRef render", err_buf, err_cap);
+        return -35;
+    }
+
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_int(opt, "width", (int64_t)width);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_int(opt, "height", (int64_t)height);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "prompt", prompt ? prompt : "");
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "negative_prompt", neg_prompt ? neg_prompt : "");
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_int(opt, "seed", seed);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_int(opt, "batch_count", 1);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_int(opt, "sample.steps", (int64_t)steps);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "sample.method", "euler");
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "sample.scheduler", "discrete");
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_float(opt, "sample.flow_shift", flow_shift);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_float(opt, "sample.guidance.txt_cfg", cfg);
+
+    void *copt = g_upscaler_api.sd_ctx_opt_create();
+    if (st != SD_STATUS_OK || copt == NULL) {
+        if (copt) g_upscaler_api.sd_opt_free(copt);
+        g_upscaler_api.sd_opt_free(opt);
+        copy_err("sd_ctx_opt_create failed for SnapRef", err_buf, err_cap);
+        return -36;
+    }
+    g_upscaler_api.sd_opt_set_string(copt, "backend", backend);
+    g_upscaler_api.sd_opt_set_string(copt, "rng_type", "cpu");
+    g_upscaler_api.sd_opt_set_string(copt, "flash_attn_mode", "on");
+    g_upscaler_api.sd_opt_set_bool(copt, "enable_mmap", true);
+    g_upscaler_api.sd_opt_set_bool(copt, "run_once", true);
+    g_upscaler_api.sd_opt_set_string(copt, "diffusion_model_path", diffusion_path);
+    g_upscaler_api.sd_opt_set_string(copt, "llm_path", llm_path);
+    g_upscaler_api.sd_opt_set_string(copt, "vae_path", vae_path);
+
+    void *sd_ctx = NULL;
+    st = g_upscaler_api.sd_ctx_create(copt, &sd_ctx);
+    g_upscaler_api.sd_opt_free(copt);
+    if (st != SD_STATUS_OK || sd_ctx == NULL) {
+        const char *m = g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "sd_ctx_create failed for SnapRef", err_buf, err_cap);
+        g_upscaler_api.sd_opt_free(opt);
+        return st != 0 ? st : -37;
+    }
+
+    SeedVr2AllowCtx allow;
+    memset(&allow, 0, sizeof(allow));
+    normalize_allow_path(diffusion_path, allow.paths[0], MAX_PATH);
+    normalize_allow_path(llm_path, allow.paths[1], MAX_PATH);
+    normalize_allow_path(vae_path, allow.paths[2], MAX_PATH);
+    normalize_allow_path(snapref_path, allow.paths[3], MAX_PATH);
+    g_upscaler_api.sd_ctx_set_file_access_callback(sd_ctx, c_seedvr2_allow_file, &allow);
+
+    void *result = NULL;
+    st = g_upscaler_api.sd_generate_image(sd_ctx, opt, &result);
+    g_upscaler_api.sd_opt_free(opt);
+    g_upscaler_api.sd_ctx_free(sd_ctx);
+
+    if (st != SD_STATUS_OK || result == NULL) {
+        if (result) g_upscaler_api.sd_result_free(result);
+        const char *m = g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "sd_generate_image SnapRef failed", err_buf, err_cap);
+        return st != 0 ? st : -38;
+    }
+    if (g_upscaler_api.sd_result_get_image_count(result) < 1) {
+        g_upscaler_api.sd_result_free(result);
+        copy_err("SnapRef returned 0 images", err_buf, err_cap);
+        return -39;
+    }
+    const void *img = g_upscaler_api.sd_result_get_image(result, 0);
+    uint32_t rw = (uint32_t)g_upscaler_api.sd_tensor_dim(img, 1);
+    uint32_t rh = (uint32_t)g_upscaler_api.sd_tensor_dim(img, 2);
+    size_t rbytes = g_upscaler_api.sd_tensor_byte_size(img);
+    const void *rdata = g_upscaler_api.sd_tensor_data(img);
+    if (rdata == NULL || rbytes != (size_t)rw * (size_t)rh * 3u || (uint64_t)rbytes > out_cap) {
+        g_upscaler_api.sd_result_free(result);
+        copy_err("SnapRef output buffer mismatch", err_buf, err_cap);
+        return -40;
+    }
+    memcpy(out_rgb, rdata, rbytes);
+    g_upscaler_api.sd_result_free(result);
+
+    QueryPerformanceCounter(&t1);
+    if (out_w) *out_w = rw;
+    if (out_h) *out_h = rh;
+    if (out_ms && freq.QuadPart > 0) {
+        *out_ms = (uint64_t)(((t1.QuadPart - t0.QuadPart) * 1000LL) / freq.QuadPart);
+    }
+    return 0;
+}
+
 #else
 
 int32_t huiyu_sd_probe_capabilities(const char *a, uint32_t *b) { (void)a; if (b) *b = 0; return 0; }
+int32_t huiyu_sd_seedvr2_dgl(const char *a, const char *b, const char *c, const char *d, const char *e, const char *f, int32_t g, int32_t h, int32_t i, int32_t j, int64_t k, int32_t l, uint64_t *m, uint8_t *n, int32_t o) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)k;(void)l;(void)n;(void)o; if(m)*m=0; return -1; }
+int32_t huiyu_sd_snapref_run(const char *a, const char *b, const char *c, const char *d, const char *e, const char *f, const char *g, double h, double i, const char *j, const char *k, int32_t l, int32_t m, int32_t n, double o, double p, int64_t q, const uint8_t *r, uint32_t s, uint32_t t, const uint8_t *u, uint32_t v, uint32_t w, int32_t x, uint8_t *y, uint64_t z, uint32_t *aa, uint32_t *ab, uint64_t *ac, uint8_t *ad, int32_t ae) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)k;(void)l;(void)m;(void)n;(void)o;(void)p;(void)q;(void)r;(void)s;(void)t;(void)u;(void)v;(void)w;(void)x;(void)y;(void)z;(void)ad;(void)ae; if(aa)*aa=0; if(ab)*ab=0; if(ac)*ac=0; return -1; }
 
 int32_t huiyu_sd_upscaler_open(const char *a, const char *b, const char *c, int32_t d, int32_t e, uint64_t *f, int32_t *g, uint8_t *h, int32_t i) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)h;(void)i; if(f)*f=0; if(g)*g=0; return -1; }
 int32_t huiyu_sd_upscaler_run(uint64_t a, const uint8_t *b, uint32_t c, uint32_t d, uint8_t *e, uint64_t f, uint32_t *g, uint32_t *h, uint64_t *i, uint8_t *j, int32_t k) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)j;(void)k; if(g)*g=0; if(h)*h=0; if(i)*i=0; return -1; }

@@ -51,15 +51,17 @@ try {
     git remote remove sepiablue 2>$null
     git remote add sepiablue $SnapRefRepo
     Write-Host "[sd-cpp-blood] Fetching sepiablue-ai/stable-diffusion.cpp (Anima SnapRef v3 MIT)..."
-    git fetch sepiablue --depth=50
-    if ($LASTEXITCODE -ne 0) { throw "git fetch sepiablue failed" }
+    git fetch sepiablue anima-snapref --depth=25
+    if ($LASTEXITCODE -ne 0) { throw "git fetch sepiablue anima-snapref failed" }
 
-    Write-Host "[sd-cpp-blood] Inspecting SnapRef v3 commits for cherry-pick review:"
-    git log --oneline sepiablue/HEAD -n 10
+    Write-Host "[sd-cpp-blood] Inspecting SnapRef v3 commits (sepiablue/anima-snapref):"
+    git log --oneline sepiablue/anima-snapref -n 5
 
     $buildDir = Join-Path $WorkDir "build-dual"
-    $vkFlag = if ($enableVulkan) { "-DGGML_VULKAN=ON" } else { "-DGGML_VULKAN=OFF" }
-    $cmakeCmd = "`"$vcvars`" && cmake -S `"$srcDir`" -B `"$buildDir`" -G Ninja -DCMAKE_BUILD_TYPE=Release -DSD_BUILD_SHARED_LIBS=ON -DGGML_BACKEND_DL=ON -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=$CudaArch $vkFlag && cmake --build `"$buildDir`" --parallel"
+    $vkFlag = if ($enableVulkan) { "-DSD_VULKAN=ON -DGGML_VULKAN=ON" } else { "-DSD_VULKAN=OFF -DGGML_VULKAN=OFF" }
+    $cudaBin = if ($env:CUDA_PATH) { Join-Path $env:CUDA_PATH "bin" } else { "" }
+    $pathPrefix = if ($cudaBin -and (Test-Path $cudaBin)) { "set `"PATH=$cudaBin;%PATH%`" && " } else { "" }
+    $cmakeCmd = "call `"$vcvars`" && ${pathPrefix}cmake -S `"$srcDir`" -B `"$buildDir`" -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DSD_BUILD_SHARED_LIBS=ON -DSD_BUILD_SHARED_GGML_LIB=ON -DGGML_BACKEND_DL=ON -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_CCACHE=OFF -DSD_OPENSSL=OFF -DSD_CUDA=ON -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=$CudaArch $vkFlag && cmake --build `"$buildDir`" --target stable-diffusion ggml-cuda ggml-cpu sd-cli --parallel"
     Write-Host "[sd-cpp-blood] Building CUDA SM$CudaArch + Vulkan=$enableVulkan..."
     cmd.exe /d /s /c $cmakeCmd
     if ($LASTEXITCODE -ne 0) { throw "CMake/Ninja build failed" }
@@ -69,6 +71,14 @@ try {
     }
     Get-ChildItem -Path (Join-Path $buildDir "bin") -Filter "sd-*.exe" -ErrorAction SilentlyContinue | ForEach-Object {
         Copy-Item $_.FullName -Destination $OutputDir -Force
+    }
+    $legacyRunner = Join-Path (Split-Path $OutputDir -Parent) "sd-cpp"
+    foreach ($cudaDll in @("cublas64_12.dll", "cublasLt64_12.dll", "cudart64_12.dll")) {
+        $dstDll = Join-Path $OutputDir $cudaDll
+        $srcDll = Join-Path $legacyRunner $cudaDll
+        if (-not (Test-Path $dstDll) -and (Test-Path $srcDll)) {
+            Copy-Item $srcDll -Destination $dstDll -Force
+        }
     }
     Write-Host "[sd-cpp-blood] Staged upgraded binaries to $OutputDir"
 } finally {

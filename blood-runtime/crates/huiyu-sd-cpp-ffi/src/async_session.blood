@@ -132,6 +132,58 @@ pub struct SdRuntimeCapabilities {
     pub has_upscaler_abi: bool
     pub has_ref_tensors_abi: bool
     pub has_video_sr_abi: bool
+    pub has_dgl_run_abi: bool = false
+    pub has_dgl_check_abi: bool = false
+}
+
+@derive(Eq, Show)
+pub struct SeedVr2DglRequest {
+    pub runtime_dir: str
+    pub backend: str = "cuda0"
+    pub dit_path: str
+    pub vae_path: str
+    pub input_path: str
+    pub output_path: str
+    pub is_video: bool = false
+    pub scale_factor: i32 = 2i32
+    pub window_size: i32 = 5i32
+    pub fps: i32 = 24i32
+    pub seed: i64 = 42i64
+    pub check_only: bool = false
+}
+
+@derive(Eq, Show)
+pub struct SnapRefRunRequest {
+    pub runtime_dir: str
+    pub backend: str = "cuda0"
+    pub diffusion_path: str = ""
+    pub llm_path: str = ""
+    pub vae_path: str = ""
+    pub snapref_path: str
+    pub snapref_mode: str = "cs"
+    pub snapref_strength: f64 = 1.0f64
+    pub snapref_mp: f64 = 0.25f64
+    pub prompt: str = ""
+    pub neg_prompt: str = ""
+    pub width: i32 = 832i32
+    pub height: i32 = 1216i32
+    pub steps: i32 = 8i32
+    pub cfg: f64 = 1.0f64
+    pub flow_shift: f64 = 3.0f64
+    pub seed: i64 = 42i64
+    pub ref1_w: u32 = 0u32
+    pub ref1_h: u32 = 0u32
+    pub ref2_w: u32 = 0u32
+    pub ref2_h: u32 = 0u32
+    pub check_only: bool = false
+}
+
+@derive(Eq, Show)
+pub struct SnapRefRgbOutput {
+    pub width: u32
+    pub height: u32
+    pub elapsed_ms: u64
+    pub rgb: Vec<u8>
 }
 
 /// Safe service boundary isolating `SdCppNative` inside `huiyu_sd_cpp_ffi`.
@@ -148,6 +200,8 @@ pub service SdRuntime {
     fn run_upscaler(u: SdUpscaler, rgb_in: [u8], width: u32, height: u32) -> UpscaleRgbOutput fails { SdError }
     fn close_upscaler(move u: SdUpscaler)
     fn probe_capabilities(runtime_dir: str) -> SdRuntimeCapabilities
+    fn run_seedvr2_dgl(req: SeedVr2DglRequest) -> u64 fails { SdError }
+    fn run_snapref_v3(req: SnapRefRunRequest, ref1_rgb: [u8], ref2_rgb: [u8]) -> SnapRefRgbOutput fails { SdError }
 }
 
 priv fn upscaler_cstr_to_str(buf: [u8]) -> str {
@@ -366,6 +420,85 @@ pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
             has_upscaler_abi: (f & 8u32) != 0u32,
             has_ref_tensors_abi: (f & 16u32) != 0u32,
             has_video_sr_abi: (f & 32u32) != 0u32,
+            has_dgl_run_abi: (f & 64u32) != 0u32,
+            has_dgl_check_abi: (f & 128u32) != 0u32,
+        }
+    }
+
+    fn run_seedvr2_dgl(req: SeedVr2DglRequest) -> u64 fails { SdError } {
+        let out_ms: [u64; 1] = [0u64]
+        let err_buf = Vec.filled<u8>(512u64, 0u8)
+        let is_vid: i32 = if req.is_video { 1i32 } else { 0i32 }
+        let chk_only: i32 = if req.check_only { 1i32 } else { 0i32 }
+        let rc = provide { std.mem.Arena } {
+            let c_dir = try { std.ffi.CStr.from_str(req.runtime_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad runtime_dir" } }
+            let c_bk = try { std.ffi.CStr.from_str(req.backend)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad backend" } }
+            let c_dit = try { std.ffi.CStr.from_str(req.dit_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad dit_path" } }
+            let c_vae = try { std.ffi.CStr.from_str(req.vae_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad vae_path" } }
+            let c_in = try { std.ffi.CStr.from_str(req.input_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad input_path" } }
+            let c_out = try { std.ffi.CStr.from_str(req.output_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad output_path" } }
+            SdCppNative.seedvr2_dgl(
+                c_dir, c_bk, c_dit, c_vae, c_in, c_out,
+                is_vid, req.scale_factor, req.window_size, req.fps, req.seed, chk_only,
+                mut out_ms, mut err_buf.items.slice_mut(0u64, 512u64), 512i32,
+            )
+        }
+        if rc != 0i32 {
+            let msg = upscaler_cstr_to_str(err_buf.view_of())
+            fail SdError { code: rc, message: if msg.is_empty() { "seedvr2_dgl failed (rc=${rc})" } else { msg } }
+        }
+        out_ms[0]
+    }
+
+    fn run_snapref_v3(req: SnapRefRunRequest, ref1_rgb: [u8], ref2_rgb: [u8]) -> SnapRefRgbOutput fails { SdError } {
+        let out_cap: u64 = if req.check_only {
+            16u64
+        } else {
+            let w_u64 = if req.width > 0i32 { req.width.to_u64() } else { 832u64 }
+            let h_u64 = if req.height > 0i32 { req.height.to_u64() } else { 1216u64 }
+            w_u64 * h_u64 * 3u64
+        }
+        let out_rgb = Vec.filled<u8>(out_cap, 0u8)
+        let out_w: [u32; 1] = [0u32]
+        let out_h: [u32; 1] = [0u32]
+        let out_ms: [u64; 1] = [0u64]
+        let err_buf = Vec.filled<u8>(512u64, 0u8)
+        let dummy: [u8; 1] = [0u8]
+        let r1_view: [u8] = if ref1_rgb.len() > 0u64 { ref1_rgb } else { dummy }
+        let r2_view: [u8] = if ref2_rgb.len() > 0u64 { ref2_rgb } else { dummy }
+        let r1_w: u32 = if ref1_rgb.len() > 0u64 { req.ref1_w } else { 0u32 }
+        let r1_h: u32 = if ref1_rgb.len() > 0u64 { req.ref1_h } else { 0u32 }
+        let r2_w: u32 = if ref2_rgb.len() > 0u64 { req.ref2_w } else { 0u32 }
+        let r2_h: u32 = if ref2_rgb.len() > 0u64 { req.ref2_h } else { 0u32 }
+        let chk_only: i32 = if req.check_only { 1i32 } else { 0i32 }
+        let rc = provide { std.mem.Arena } {
+            let c_dir = try { std.ffi.CStr.from_str(req.runtime_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad runtime_dir" } }
+            let c_bk = try { std.ffi.CStr.from_str(req.backend)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad backend" } }
+            let c_diff = try { std.ffi.CStr.from_str(req.diffusion_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad diffusion_path" } }
+            let c_llm = try { std.ffi.CStr.from_str(req.llm_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad llm_path" } }
+            let c_vae = try { std.ffi.CStr.from_str(req.vae_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad vae_path" } }
+            let c_snap = try { std.ffi.CStr.from_str(req.snapref_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad snapref_path" } }
+            let c_mode = try { std.ffi.CStr.from_str(req.snapref_mode)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad snapref_mode" } }
+            let c_prompt = try { std.ffi.CStr.from_str(req.prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad prompt" } }
+            let c_neg = try { std.ffi.CStr.from_str(req.neg_prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad neg_prompt" } }
+            SdCppNative.snapref_run(
+                c_dir, c_bk, c_diff, c_llm, c_vae, c_snap, c_mode,
+                req.snapref_strength, req.snapref_mp,
+                c_prompt, c_neg, req.width, req.height, req.steps, req.cfg, req.flow_shift, req.seed,
+                r1_view, r1_w, r1_h, r2_view, r2_w, r2_h, chk_only,
+                mut out_rgb.items.slice_mut(0u64, out_cap), out_cap,
+                mut out_w, mut out_h, mut out_ms, mut err_buf.items.slice_mut(0u64, 512u64), 512i32,
+            )
+        }
+        if rc != 0i32 {
+            let msg = upscaler_cstr_to_str(err_buf.view_of())
+            fail SdError { code: rc, message: if msg.is_empty() { "snapref_run failed (rc=${rc})" } else { msg } }
+        }
+        SnapRefRgbOutput {
+            width: out_w[0],
+            height: out_h[0],
+            elapsed_ms: out_ms[0],
+            rgb: if req.check_only { Vec.new<u8>() } else { out_rgb },
         }
     }
 }

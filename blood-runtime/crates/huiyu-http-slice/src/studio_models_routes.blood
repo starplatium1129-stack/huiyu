@@ -189,21 +189,33 @@ pub service MultiModelService {
     fn handle_request(route_id: u32, body: Vec<u8>) -> http.Response
 }
 
+priv fn resolve_active_sd_runner_dir(models_root: str) -> str needs { std.sys.Fs } {
+    let next_dir = std.path.join(models_root, "_runners/sd-cpp-blood-next")
+    if ws_path_exists(std.path.join(next_dir, "stable-diffusion.dll")) {
+        return next_dir
+    }
+    DEFAULT_SD_RUNNER_DIR
+}
+
 priv fn multi_model_dispatch(
     mut st: MultiModelState,
     route_id: u32,
     body: Vec<u8>,
 ) -> http.Response needs { std.sys.Fs, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService } {
     let models_root = st_models_root()
+    let active_runner_dir = resolve_active_sd_runner_dir(models_root)
+    let upgraded_runner = active_runner_dir != DEFAULT_SD_RUNNER_DIR
 
     if route_id == ROUTE_SD_CAPABILITIES {
-        let caps = huiyu_sd_cpp_ffi.SdRuntime.probe_capabilities(DEFAULT_SD_RUNNER_DIR)
+        let caps = huiyu_sd_cpp_ffi.SdRuntime.probe_capabilities(active_runner_dir)
         let mosr_anime = ws_path_exists(std.path.join(models_root, "upscale_models/2x-AnimeSharpV2_MoSR_Sharp.safetensors"))
         let mosr_photo = ws_path_exists(std.path.join(models_root, "upscale_models/4xNomos2_hq_mosr.safetensors"))
-        let seedvr2_ok = ws_path_exists(std.path.join(models_root, "upscale_models/seedvr2_ema_7b_sharp_Q8_0.gguf"))
+        let seedvr2_ok = ws_path_exists(std.path.join(models_root, "upscale_models/seedvr2_7b_sharp_int8_convrot.safetensors"))
+            || ws_path_exists(std.path.join(models_root, "upscale_models/seedvr2_ema_7b_sharp_Q8_0.gguf"))
+        let seedvr2_vae_ok = ws_path_exists(std.path.join(models_root, "upscale_models/seedvr2_ema_vae_fp16.safetensors"))
         let kand_ok = ws_path_exists(std.path.join(models_root, "upscale_models/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf"))
         let snapref_ok = ws_path_exists(std.path.join(models_root, "adapters/snapref_v3.safetensors"))
-        let json = "{\"ok\":true,\"runtime\":${std.json.encode(caps)},\"artifacts\":{\"mosrAnime2x\":{\"installed\":${mosr_anime},\"resourceId\":\"mosr-anime-2x\"},\"mosrPhoto4x\":{\"installed\":${mosr_photo},\"resourceId\":\"mosr-photo-4x\"},\"seedvr2_7b_int8\":{\"installed\":${seedvr2_ok},\"resourceId\":\"seedvr2-7b-int8\"},\"kandinskyImageSr2b\":{\"installed\":${kand_ok},\"resourceId\":\"kandinsky-imagesr-2b\"},\"animaSnapRefV3\":{\"installed\":${snapref_ok},\"resourceId\":\"anima-snapref-v3\",\"allowedFamilies\":[\"anima-v3\"]}}}"
+        let json = "{\"ok\":true,\"runnerDir\":${std.json.encode(active_runner_dir)},\"upgradedRunner\":${upgraded_runner},\"runtime\":${std.json.encode(caps)},\"artifacts\":{\"mosrAnime2x\":{\"installed\":${mosr_anime},\"resourceId\":\"mosr-anime-2x\"},\"mosrPhoto4x\":{\"installed\":${mosr_photo},\"resourceId\":\"mosr-photo-4x\"},\"seedvr2_7b_int8\":{\"installed\":${seedvr2_ok},\"vaeInstalled\":${seedvr2_vae_ok},\"resourceId\":\"seedvr2-7b-int8\",\"vaeResourceId\":\"seedvr2-ema-vae\"},\"kandinskyImageSr2b\":{\"installed\":${kand_ok},\"resourceId\":\"kandinsky-imagesr-2b\"},\"animaSnapRefV3\":{\"installed\":${snapref_ok},\"resourceId\":\"anima-snapref-v3\",\"allowedFamilies\":[\"anima-v3\"]}}}"
         return ws_json_response(200u16, json)
     }
 
@@ -219,44 +231,216 @@ priv fn multi_model_dispatch(
             .Ok(m) => m
             .Err(err) => return ws_json_response(400u16, "{\"ok\":false,\"code\":${std.json.encode(err.code)},\"message\":${std.json.encode(err.message)},\"baseModelFamily\":${std.json.encode(err.base_model_family)}}")
         }
-        let _ = mode
-        let caps = huiyu_sd_cpp_ffi.SdRuntime.probe_capabilities(DEFAULT_SD_RUNNER_DIR)
+        let snap_mode_str = match mode {
+            .StyleTransfer => "cs"
+            .SingleCharacter => "char"
+            .DualCharacter => "cs"
+        }
+        let caps = huiyu_sd_cpp_ffi.SdRuntime.probe_capabilities(active_runner_dir)
         let wants_vk = req.backend.starts_with("vulkan")
         if wants_vk && !caps.has_vulkan_backend {
             return ws_json_response(424u16, "{\"ok\":false,\"code\":\"VULKAN_BACKEND_NOT_BUILT\",\"message\":\"ggml-vulkan.dll not installed; run scripts/build-sd-cpp-blood.ps1 with Vulkan SDK\"}")
         }
         let snap_path = std.path.join(models_root, "adapters/snapref_v3.safetensors")
+        let dry_run = body_str.contains("\"dryRun\":true") || body_str.contains("\"dryRun\": true")
+        if dry_run {
+            let probe_res: Result<huiyu_sd_cpp_ffi.SnapRefRgbOutput, huiyu_sd_cpp_ffi.SdError> = try {
+                Result.Ok(huiyu_sd_cpp_ffi.SdRuntime.run_snapref_v3(
+                    huiyu_sd_cpp_ffi.SnapRefRunRequest {
+                        runtime_dir: active_runner_dir.clone(),
+                        backend: req.backend.clone(),
+                        snapref_path: snap_path.clone(),
+                        snapref_mode: snap_mode_str,
+                        snapref_strength: req.weight,
+                        check_only: true,
+                    },
+                    [],
+                    [],
+                )?)
+            } catch {
+                e => Result.Err(e)
+            }
+            match probe_res {
+                .Ok(out) => return ws_json_response(200u16, "{\"ok\":true,\"dryRun\":true,\"abiVerified\":true,\"backend\":${std.json.encode(req.backend)},\"runnerDir\":${std.json.encode(active_runner_dir)},\"probeMs\":${out.elapsed_ms},\"adapterInstalled\":${ws_path_exists(snap_path)}}")
+                .Err(e) => return ws_json_response(424u16, "{\"ok\":false,\"code\":\"SD_CPP_UPGRADE_REQUIRED\",\"message\":${std.json.encode(e.message)},\"runnerDir\":${std.json.encode(active_runner_dir)}}")
+            }
+        }
         if !ws_path_exists(snap_path) {
             return ws_json_response(424u16, "{\"ok\":false,\"code\":\"ARTIFACT_NOT_DOWNLOADED\",\"resourceId\":\"anima-snapref-v3\",\"message\":\"snapref_v3.safetensors not installed; download via POST /api/resources/tasks\"}")
         }
         if !caps.has_ref_tensors_abi {
             return ws_json_response(424u16, "{\"ok\":false,\"code\":\"SD_CPP_UPGRADE_REQUIRED\",\"message\":\"current stable-diffusion.dll lacks sd_opt_set_tensors ABI; rebuild via scripts/build-sd-cpp-blood.ps1\"}")
         }
-        return ws_json_response(202u16, "{\"ok\":true,\"accepted\":true,\"backend\":${std.json.encode(req.backend)},\"adapter\":${std.json.encode(snap_path)}}")
+        let ref1_path = extract_json_str_field(body_str, "refImagePath") ?? ""
+        let out_path = extract_json_str_field(body_str, "outPngPath") ?? ""
+        if ref1_path.is_empty() {
+            return ws_json_response(202u16, "{\"ok\":true,\"accepted\":true,\"backend\":${std.json.encode(req.backend)},\"runnerDir\":${std.json.encode(active_runner_dir)},\"adapter\":${std.json.encode(snap_path)}}")
+        }
+        let ref1_bytes = try {
+            std.sys.Fs.read(ref1_path)?
+        } catch {
+            std.sys.IoError { .. } => return http.Response.error_json(404u16, "REF_IMAGE_NOT_FOUND", "cannot read refImagePath")
+        }
+        let dec1 = try {
+            huiyu_sd_cpp_ffi.decode_rgb8_png(ref1_bytes.view_of())?
+        } catch {
+            huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(400u16, "BAD_REF_PNG", message)
+        }
+        let ref2_path = extract_json_str_field(body_str, "refImage2Path") ?? ""
+        let r2_rgb: Vec<u8> = Vec.new<u8>()
+        let r2_w: u32 = 0u32
+        let r2_h: u32 = 0u32
+        if !ref2_path.is_empty() {
+            let ref2_bytes = try {
+                std.sys.Fs.read(ref2_path)?
+            } catch {
+                std.sys.IoError { .. } => return http.Response.error_json(404u16, "REF_IMAGE2_NOT_FOUND", "cannot read refImage2Path")
+            }
+            let dec2 = try {
+                huiyu_sd_cpp_ffi.decode_rgb8_png(ref2_bytes.view_of())?
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(400u16, "BAD_REF2_PNG", message)
+            }
+            r2_w = dec2.width
+            r2_h = dec2.height
+            r2_rgb = dec2.rgb
+        }
+        let diff_path = extract_json_str_field(body_str, "diffusionPath") ?? std.path.join(models_root, "${req.base_model_id}/${req.base_model_id}.safetensors")
+        let llm_path = extract_json_str_field(body_str, "llmPath") ?? std.path.join(models_root, "_shared/qwen_3_06b_base.safetensors")
+        let vae_path = extract_json_str_field(body_str, "vaePath") ?? std.path.join(models_root, "_shared/qwen_image_vae.safetensors")
+        let prompt = extract_json_str_field(body_str, "prompt") ?? "masterpiece, best quality, 1girl, solo"
+        let neg_prompt = extract_json_str_field(body_str, "negativePrompt") ?? "lowres, worst quality, blurry"
+        let lease = try {
+            huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Comfy, 6442450944u64)?
+        } catch {
+            huiyu_gpu_ffi.GpuError { message, .. } => return http.Response.error_json(503u16, "VRAM_LEASE_FAILED", message)
+        }
+        defer huiyu_gpu_ffi.VramLease.release(move lease)
+        let render = try {
+            huiyu_sd_cpp_ffi.SdRuntime.run_snapref_v3(
+                huiyu_sd_cpp_ffi.SnapRefRunRequest {
+                    runtime_dir: active_runner_dir.clone(),
+                    backend: req.backend.clone(),
+                    diffusion_path: diff_path,
+                    llm_path,
+                    vae_path,
+                    snapref_path: snap_path.clone(),
+                    snapref_mode: snap_mode_str,
+                    snapref_strength: req.weight,
+                    prompt,
+                    neg_prompt,
+                    ref1_w: dec1.width,
+                    ref1_h: dec1.height,
+                    ref2_w: r2_w,
+                    ref2_h: r2_h,
+                    check_only: false,
+                },
+                dec1.rgb.view_of(),
+                r2_rgb.view_of(),
+            )?
+        } catch {
+            huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(500u16, "SNAPREF_RENDER_FAILED", message)
+        }
+        let png = try {
+            huiyu_sd_cpp_ffi.encode_rgb8_png(render.width, render.height, render.rgb.view_of())?
+        } catch {
+            huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(500u16, "PNG_ENCODE_FAILED", message)
+        }
+        let png_bytes = png.len()
+        if !out_path.is_empty() {
+            let _ = ws_try_write_bytes(out_path, png)
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"width\":${render.width},\"height\":${render.height},\"elapsedMs\":${render.elapsed_ms},\"pngBytes\":${png_bytes},\"outPngPath\":${std.json.encode(out_path)},\"backend\":${std.json.encode(req.backend)},\"adapter\":${std.json.encode(snap_path)}}")
     }
 
     if route_id == ROUTE_SD_SEEDVR2_UPSCALE {
         let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
         let preset_name = extract_json_str_field(body_str, "upscaler") ?? "seedvr2-7b-int8"
         let media_mode = extract_json_str_field(body_str, "mode") ?? "image"
+        let backend = extract_json_str_field(body_str, "backend") ?? "cuda0"
         let spec = huiyu_contracts.resolve_upscaler_preset(preset_name)
         if media_mode == "video" && !spec.supports_video {
             return http.Response.error_json(400u16, "VIDEO_SR_UNSUPPORTED", "preset ${spec.id} does not support video super-resolution")
         }
-        let rel = if spec.id == "kandinsky-imagesr-2b" {
-            "upscale_models/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf"
+        let dry_run = body_str.contains("\"dryRun\":true") || body_str.contains("\"dryRun\": true")
+        let is_video = media_mode == "video"
+        let dit_safetensors = std.path.join(models_root, "upscale_models/seedvr2_7b_sharp_int8_convrot.safetensors")
+        let dit_legacy_gguf = std.path.join(models_root, "upscale_models/seedvr2_ema_7b_sharp_Q8_0.gguf")
+        let dit_path = if spec.id == "kandinsky-imagesr-2b" {
+            std.path.join(models_root, "upscale_models/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf")
+        } else if ws_path_exists(dit_safetensors) {
+            dit_safetensors.clone()
         } else {
-            "upscale_models/seedvr2_ema_7b_sharp_Q8_0.gguf"
+            dit_legacy_gguf.clone()
         }
-        let weight_path = std.path.join(models_root, rel)
-        if !ws_path_exists(weight_path) {
-            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"ARTIFACT_NOT_DOWNLOADED\",\"resourceId\":${std.json.encode(spec.id)},\"message\":\"${rel} not installed; download via POST /api/resources/tasks\"}")
+        let vae_path = std.path.join(models_root, "upscale_models/seedvr2_ema_vae_fp16.safetensors")
+        let in_path = extract_json_str_field(body_str, "inputPath") ?? (if is_video { "input.avi" } else { "input.png" })
+        let out_path = extract_json_str_field(body_str, "outputPath") ?? (if is_video { "output.avi" } else { "output.png" })
+        let scale_f = extract_json_f64_or(body_str, "scale", spec.default_scale.to_f64()).to_i64().to_i32()
+        let win_sz = extract_json_f64_or(body_str, "windowSize", if is_video { 1.0f64 } else { 5.0f64 }).to_i64().to_i32()
+        let vid_fps = extract_json_f64_or(body_str, "fps", 24.0f64).to_i64().to_i32()
+
+        if dry_run {
+            let chk_res: Result<u64, huiyu_sd_cpp_ffi.SdError> = try {
+                Result.Ok(huiyu_sd_cpp_ffi.SdRuntime.run_seedvr2_dgl(huiyu_sd_cpp_ffi.SeedVr2DglRequest {
+                    runtime_dir: active_runner_dir.clone(),
+                    backend: backend.clone(),
+                    dit_path: dit_path.clone(),
+                    vae_path: vae_path.clone(),
+                    input_path: in_path.clone(),
+                    output_path: out_path.clone(),
+                    is_video,
+                    scale_factor: scale_f,
+                    window_size: win_sz,
+                    fps: vid_fps,
+                    check_only: true,
+                })?)
+            } catch {
+                e => Result.Err(e)
+            }
+            match chk_res {
+                .Ok(ms) => return ws_json_response(200u16, "{\"ok\":true,\"dryRun\":true,\"dglChecked\":true,\"mode\":${std.json.encode(media_mode)},\"backend\":${std.json.encode(backend)},\"runnerDir\":${std.json.encode(active_runner_dir)},\"checkMs\":${ms},\"preset\":${std.json.encode(spec)},\"weightsInstalled\":${ws_path_exists(dit_path) && ws_path_exists(vae_path)}}")
+                .Err(e) => return ws_json_response(424u16, "{\"ok\":false,\"code\":\"SD_CPP_UPGRADE_REQUIRED\",\"message\":${std.json.encode(e.message)},\"runnerDir\":${std.json.encode(active_runner_dir)}}")
+            }
         }
-        let caps = huiyu_sd_cpp_ffi.SdRuntime.probe_capabilities(DEFAULT_SD_RUNNER_DIR)
-        if media_mode == "video" && !caps.has_video_sr_abi {
-            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"SD_CPP_UPGRADE_REQUIRED\",\"message\":\"current stable-diffusion.dll lacks SeedVR2 video SR ABI; rebuild via scripts/build-sd-cpp-blood.ps1\"}")
+
+        if !ws_path_exists(dit_path) {
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"ARTIFACT_NOT_DOWNLOADED\",\"resourceId\":${std.json.encode(spec.id)},\"message\":\"SeedVR2 diffusion model not installed; download via POST /api/resources/tasks\"}")
         }
-        return ws_json_response(202u16, "{\"ok\":true,\"accepted\":true,\"preset\":${std.json.encode(spec)},\"mode\":${std.json.encode(media_mode)},\"weightPath\":${std.json.encode(weight_path)}}")
+        if spec.id == "seedvr2-7b-int8" && !ws_path_exists(vae_path) {
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"ARTIFACT_NOT_DOWNLOADED\",\"resourceId\":\"seedvr2-ema-vae\",\"message\":\"seedvr2_ema_vae_fp16.safetensors not installed; download via POST /api/resources/tasks\"}")
+        }
+        let caps = huiyu_sd_cpp_ffi.SdRuntime.probe_capabilities(active_runner_dir)
+        if !caps.has_dgl_run_abi {
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"SD_CPP_UPGRADE_REQUIRED\",\"message\":\"current stable-diffusion.dll lacks SeedVR2 DGL ABI; rebuild via scripts/build-sd-cpp-blood.ps1\"}")
+        }
+        if extract_json_str_field(body_str, "inputPath") is .None {
+            return ws_json_response(202u16, "{\"ok\":true,\"accepted\":true,\"preset\":${std.json.encode(spec)},\"mode\":${std.json.encode(media_mode)},\"runnerDir\":${std.json.encode(active_runner_dir)},\"weightPath\":${std.json.encode(dit_path)}}")
+        }
+        let lease = try {
+            huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Upscaler, spec.vram_estimate_mb * 1024u64 * 1024u64)?
+        } catch {
+            huiyu_gpu_ffi.GpuError { message, .. } => return http.Response.error_json(503u16, "VRAM_LEASE_FAILED", message)
+        }
+        defer huiyu_gpu_ffi.VramLease.release(move lease)
+        let elapsed_ms = try {
+            huiyu_sd_cpp_ffi.SdRuntime.run_seedvr2_dgl(huiyu_sd_cpp_ffi.SeedVr2DglRequest {
+                runtime_dir: active_runner_dir.clone(),
+                backend: backend.clone(),
+                dit_path: dit_path.clone(),
+                vae_path: vae_path.clone(),
+                input_path: in_path.clone(),
+                output_path: out_path.clone(),
+                is_video,
+                scale_factor: scale_f,
+                window_size: win_sz,
+                fps: vid_fps,
+                check_only: false,
+            })?
+        } catch {
+            huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(500u16, "SEEDVR2_RUN_FAILED", message)
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"mode\":${std.json.encode(media_mode)},\"backend\":${std.json.encode(backend)},\"elapsedMs\":${elapsed_ms},\"outputPath\":${std.json.encode(out_path)},\"preset\":${std.json.encode(spec)}}")
     }
 
     if route_id == ROUTE_MODELS_CATALOG {

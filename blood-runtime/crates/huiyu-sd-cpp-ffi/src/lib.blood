@@ -134,6 +134,56 @@ pub extern service SdCppNative {
     ) -> i32 = "huiyu_sd_upscaler_run"
     fn upscaler_close(handle: u64) -> i32 = "huiyu_sd_upscaler_close"
     fn probe_capabilities(runtime_dir: std.ffi.CStr, @ptr mut out_flags: [u32]) -> i32 = "huiyu_sd_probe_capabilities"
+    fn seedvr2_dgl(
+        runtime_dir: std.ffi.CStr,
+        backend: std.ffi.CStr,
+        dit_path: std.ffi.CStr,
+        vae_path: std.ffi.CStr,
+        input_path: std.ffi.CStr,
+        output_path: std.ffi.CStr,
+        is_video: i32,
+        scale_factor: i32,
+        window_size: i32,
+        fps: i32,
+        seed: i64,
+        check_only: i32,
+        @ptr mut out_ms: [u64],
+        @ptr mut err_buf: [u8],
+        err_cap: i32,
+    ) -> i32 = "huiyu_sd_seedvr2_dgl"
+    fn snapref_run(
+        runtime_dir: std.ffi.CStr,
+        backend: std.ffi.CStr,
+        diffusion_path: std.ffi.CStr,
+        llm_path: std.ffi.CStr,
+        vae_path: std.ffi.CStr,
+        snapref_path: std.ffi.CStr,
+        snapref_mode: std.ffi.CStr,
+        snapref_strength: f64,
+        snapref_mp: f64,
+        prompt: std.ffi.CStr,
+        neg_prompt: std.ffi.CStr,
+        width: i32,
+        height: i32,
+        steps: i32,
+        cfg: f64,
+        flow_shift: f64,
+        seed: i64,
+        @ptr ref1_rgb: [u8],
+        ref1_w: u32,
+        ref1_h: u32,
+        @ptr ref2_rgb: [u8],
+        ref2_w: u32,
+        ref2_h: u32,
+        check_only: i32,
+        @ptr mut out_rgb: [u8],
+        out_cap: u64,
+        @ptr mut out_w: [u32],
+        @ptr mut out_h: [u32],
+        @ptr mut out_ms: [u64],
+        @ptr mut err_buf: [u8],
+        err_cap: i32,
+    ) -> i32 = "huiyu_sd_snapref_run"
 }
 
 @derive(Eq, Show)
