@@ -1,0 +1,280 @@
+namespace huiyu_ort_ffi
+
+// Safe Blood FFI boundary over dynamically loaded Windows ONNX Runtime (`onnxruntime.dll`),
+// supporting DirectML (D3D12), WebGPU (Dawn D3D12), and multi-threaded CPU fallback.
+// - Compile-time resource safety: `linear struct OrtSession` & `LeasedOrtSession` guarantee
+//   both native OrtSession cleanup and `huiyu_gpu_ffi.VramLease` release.
+// - Consumer crates (`huiyu_http_slice`) never declare `ffi`.
+
+@derive(Eq, Show)
+pub struct OrtError {
+    pub status: u16
+    pub code: str
+    pub message: str
+}
+
+pub fn OrtError.invalid(msg: str) -> OrtError {
+    OrtError { status: 400u16, code: "ORT_INVALID_INPUT", message: msg.clone() }
+}
+
+pub fn OrtError.cancelled() -> OrtError {
+    OrtError { status: 499u16, code: "ABORT_ERR", message: "ONNX 推理已取消" }
+}
+
+pub fn OrtError.bad_output(msg: str) -> OrtError {
+    OrtError { status: 502u16, code: "ORT_BAD_OUTPUT", message: msg.clone() }
+}
+
+pub fn OrtError.runtime(msg: str) -> OrtError {
+    OrtError { status: 503u16, code: "ONNX_RUNTIME_FAILED", message: msg.clone() }
+}
+
+@derive(Copy, Eq, Show)
+pub enum EpPreference {
+    CpuOnly
+    DirectMlThenCpu
+    WebGpuThenCpu
+}
+
+@derive(Copy, Eq, Show)
+pub enum OrtDevice {
+    Cpu
+    DirectMl
+    WebGpu
+}
+
+pub fn OrtDevice.as_str(d: OrtDevice) -> str {
+    match d {
+        .Cpu => "cpu"
+        .DirectMl => "directml"
+        .WebGpu => "webgpu"
+    }
+}
+
+priv fn ep_pref_code(p: EpPreference) -> i32 {
+    match p {
+        .CpuOnly => 0i32
+        .DirectMlThenCpu => 1i32
+        .WebGpuThenCpu => 2i32
+    }
+}
+
+priv fn decode_device(v: i32) -> OrtDevice {
+    if v == 1i32 { .DirectMl }
+    else if v == 2i32 { .WebGpu }
+    else { .Cpu }
+}
+
+pub extern service OrtNative {
+    fn init(@ptr dir_ptr: [u8], dir_len: i32) -> i32 = "huiyu_ort_init"
+    fn runtime_version(@ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_ort_runtime_version"
+    fn last_error(@ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_ort_last_error"
+    fn session_open(
+        @ptr model_ptr: [u8], model_len: i32,
+        @ptr cache_ptr: [u8], cache_len: i32,
+        ep_pref: i32,
+        @ptr mut out_handle: [u64],
+        @ptr mut out_ep: [i32],
+    ) -> i32 = "huiyu_ort_session_open"
+    fn session_cancel(handle: u64) -> i32 = "huiyu_ort_session_cancel"
+    fn session_close(handle: u64) = "huiyu_ort_session_close"
+    fn manga_line_rgb(
+        handle: u64,
+        @ptr rgb: [u8],
+        width: u32,
+        height: u32,
+        @ptr mut out_gray: [u8],
+    ) -> i32 = "huiyu_ort_manga_line_rgb"
+    fn pixai_tagger_rgb(
+        handle: u64,
+        @ptr rgb: [u8],
+        width: u32,
+        height: u32,
+        @ptr mut out_logits: [f32],
+        out_cap: u32,
+    ) -> i32 = "huiyu_ort_pixai_tagger_rgb"
+}
+
+/// Linear native ONNX Runtime session handle. Must be closed via `OrtSession.close(move s)`.
+pub linear struct OrtSession {
+    priv raw: u64
+    pub device: OrtDevice
+}
+
+/// Linear ORT session paired with an optional `huiyu_gpu_ffi.VramLease` for GPU-backed EPs.
+pub linear struct LeasedOrtSession {
+    pub session: OrtSession
+    pub lease: huiyu_gpu_ffi.VramLease
+}
+
+priv fn read_last_error() -> str needs { OrtNative } {
+    let buf: [u8; 512] = [0u8; 512]
+    let n = OrtNative.last_error(mut buf, 512i32)
+    if n <= 0i32 { return "ONNX Runtime 调用失败" }
+    std.text.from_utf8_slice(buf[0u64..n.to_u64()]) ?? "ONNX Runtime 调用失败"
+}
+
+pub fn init_runtime(runtime_dir: str) -> str needs { OrtNative } fails { OrtError } {
+    if runtime_dir.trim().is_empty() {
+        fail OrtError.invalid("runtime_dir 不能为空")
+    }
+    let dir_b = std.bytes.of_str(runtime_dir)
+    let rc = OrtNative.init(dir_b.view_of(), dir_b.len().to_i32())
+    if rc != 0i32 {
+        fail OrtError.runtime(read_last_error())
+    }
+    let ver_buf: [u8; 64] = [0u8; 64]
+    let vn = OrtNative.runtime_version(mut ver_buf, 64i32)
+    if vn > 0i32 {
+        std.text.from_utf8_slice(ver_buf[0u64..vn.to_u64()]) ?? "unknown"
+    } else {
+        "unknown"
+    }
+}
+
+pub fn OrtSession.open(
+    model_path: str,
+    graph_cache_path: str,
+    pref: EpPreference,
+) -> OrtSession needs { OrtNative } fails { OrtError } {
+    if model_path.trim().is_empty() {
+        fail OrtError.invalid("model_path 不能为空")
+    }
+    let model_b = std.bytes.of_str(model_path)
+    let cache_b = std.bytes.of_str(graph_cache_path)
+    let dummy: [u8; 1] = [0u8]
+    let out_h: [u64; 1] = [0u64]
+    let out_ep: [i32; 1] = [0i32]
+    let rc = OrtNative.session_open(
+        model_b.view_of(), model_b.len().to_i32(),
+        if cache_b.is_empty() { dummy[0u64..1u64] } else { cache_b.view_of() }, cache_b.len().to_i32(),
+        ep_pref_code(pref),
+        mut out_h,
+        mut out_ep,
+    )
+    if rc != 0i32 || out_h[0u64] == 0u64 {
+        fail OrtError.runtime(read_last_error())
+    }
+    OrtSession {
+        raw: out_h[0u64],
+        device: decode_device(out_ep[0u64]),
+    }
+}
+
+pub fn OrtSession.cancel(s: OrtSession) -> bool needs { OrtNative } {
+    OrtNative.session_cancel(s.raw) != 0i32
+}
+
+pub fn OrtSession.close(move s: OrtSession) needs { OrtNative } {
+    let OrtSession { raw, .. } = s
+    OrtNative.session_close(raw)
+}
+
+pub fn LeasedOrtSession.open(
+    model_path: str,
+    graph_cache_path: str,
+    pref: EpPreference,
+    reserved_vram_bytes: u64,
+) -> LeasedOrtSession needs { OrtNative, huiyu_gpu_ffi.GpuRuntime } fails { OrtError } {
+    let lease = try {
+        huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Upscaler, reserved_vram_bytes)?
+    } catch {
+        huiyu_gpu_ffi.GpuError { message, .. } => fail OrtError.runtime("显存租约申请失败：${message}")
+    }
+    let session = try {
+        OrtSession.open(model_path, graph_cache_path, pref)?
+    } catch {
+        err => {
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            fail err
+        }
+    }
+    LeasedOrtSession {
+        session: move session,
+        lease: move lease,
+    }
+}
+
+pub fn LeasedOrtSession.close(move s: LeasedOrtSession) needs { OrtNative, huiyu_gpu_ffi.GpuRuntime } {
+    let LeasedOrtSession { session, lease } = s
+    OrtSession.close(move session)
+    huiyu_gpu_ffi.VramLease.release(move lease)
+}
+
+/// High-level safe Blood service boundary for ONNX Runtime visual inference.
+pub service OrtRuntime {
+    fn init(runtime_dir: str) -> str fails { OrtError }
+    fn open_leased(model_path: str, graph_cache_path: str, pref: EpPreference, reserved_vram_bytes: u64) -> LeasedOrtSession fails { OrtError }
+    fn close_leased(move s: LeasedOrtSession)
+    fn cancel_session(s: LeasedOrtSession) -> bool
+    fn run_manga_line(s: LeasedOrtSession, rgb: [u8], width: u32, height: u32) -> Vec<u8> fails { OrtError }
+    fn run_pixai_logits(s: LeasedOrtSession, rgb: [u8], width: u32, height: u32) -> Vec<f32> fails { OrtError }
+}
+
+pub layer OrtRuntime.Native: OrtRuntime needs { OrtNative, huiyu_gpu_ffi.GpuRuntime } {
+    fn init(runtime_dir: str) -> str fails { OrtError } {
+        init_runtime(runtime_dir)?
+    }
+
+    fn open_leased(
+        model_path: str,
+        graph_cache_path: str,
+        pref: EpPreference,
+        reserved_vram_bytes: u64,
+    ) -> LeasedOrtSession fails { OrtError } {
+        LeasedOrtSession.open(model_path, graph_cache_path, pref, reserved_vram_bytes)?
+    }
+
+    fn close_leased(move s: LeasedOrtSession) {
+        LeasedOrtSession.close(move s)
+    }
+
+    fn cancel_session(s: LeasedOrtSession) -> bool {
+        s.session.cancel()
+    }
+
+    fn run_manga_line(
+        s: LeasedOrtSession,
+        rgb: [u8],
+        width: u32,
+        height: u32,
+    ) -> Vec<u8> fails { OrtError } {
+        let expected_rgb = width.to_u64() * height.to_u64() * 3u64
+        if width == 0u32 || height == 0u32 || rgb.len() != expected_rgb {
+            fail OrtError.invalid("MangaLine 输入 RGB 缓冲尺寸不匹配")
+        }
+        let out_len = width.to_u64() * height.to_u64()
+        let out = Vec.filled<u8>(out_len, 0u8)
+        let rc = OrtNative.manga_line_rgb(s.session.raw, rgb, width, height, mut out.items.slice_mut(0u64, out_len))
+        if rc == -499i32 {
+            fail OrtError.cancelled()
+        }
+        if rc != 0i32 {
+            fail OrtError.runtime(read_last_error())
+        }
+        out
+    }
+
+    fn run_pixai_logits(
+        s: LeasedOrtSession,
+        rgb: [u8],
+        width: u32,
+        height: u32,
+    ) -> Vec<f32> fails { OrtError } {
+        let expected_rgb = width.to_u64() * height.to_u64() * 3u64
+        if width == 0u32 || height == 0u32 || rgb.len() != expected_rgb {
+            fail OrtError.invalid("PixAI 输入 RGB 缓冲尺寸不匹配")
+        }
+        let out = Vec.filled<f32>(PIXAI_CLASSES, 0.0f32)
+        let rc = OrtNative.pixai_tagger_rgb(
+            s.session.raw, rgb, width, height, mut out.items.slice_mut(0u64, PIXAI_CLASSES), PIXAI_CLASSES.to_u32()
+        )
+        if rc == -499i32 {
+            fail OrtError.cancelled()
+        }
+        if rc != PIXAI_CLASSES.to_i32() {
+            fail OrtError.runtime(read_last_error())
+        }
+        out
+    }
+}

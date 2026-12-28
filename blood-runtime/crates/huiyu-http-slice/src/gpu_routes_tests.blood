@@ -195,3 +195,46 @@ test "NetDownloadService enforces SSRF guard, loopback HTTP opt-in, and SHA-256 
         assert h == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
     }
 }
+
+test "OrtService enforces input bounds and leaves zero VramLease leak on failure" {
+    provide {
+        std.sys.SystemFs,
+        huiyu_gpu_ffi.GpuNative,
+        huiyu_gpu_ffi.GpuRuntime.Native,
+        huiyu_ort_ffi.OrtNative,
+        huiyu_ort_ffi.OrtRuntime.Native,
+        OrtService.Live,
+    } {
+        let before = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        let st = OrtService.status()
+        assert st.ok && !st.manga_line_loaded && !st.pixai_loaded
+
+        let bad_thresh = try {
+            let _ = OrtService.run_pixai_tag(OrtPixaiTagRequest {
+                image_path: "unused.png",
+                threshold: 1.5,
+            })?
+            false
+        } catch {
+            huiyu_ort_ffi.OrtError { status, .. } => status == 400u16
+        }
+        assert bad_thresh
+
+        let missing_img = try {
+            let _ = OrtService.run_manga_line(OrtMangaLineRequest {
+                image_path: "Z:\\nonexistent\\missing.png",
+            })?
+            false
+        } catch {
+            huiyu_ort_ffi.OrtError { status, .. } => status == 400u16
+        }
+        assert missing_img
+
+        let unl = OrtService.unload_all()
+        assert unl.ok && unl.unloaded_sessions == 0u64
+
+        let after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        assert after.active_leases == before.active_leases
+        assert after.reserved_bytes == before.reserved_bytes
+    }
+}

@@ -1,6 +1,6 @@
 # 绘遇 · AI-CG-Studio Blood 渐进迁移路线图
 
-> **制定与更新依据**：基于分支 `exp/blood-migration` 在 Windows 11（i5-12600KF / 32 GB RAM / RTX 4070 Ti SUPER 16 GB）上对 `blood 0.0.25` 完成的 **Phase 0 → Phase 3-5** 真刀真枪实测（15 个 Blood crate、44/44 单测、0 lint findings，已完成零 Rust / 零 Python 的 Blood HTTP SSE + C++ + CUDA 全特性出图、195 MiB 活库双池事务读写、纯 Blood `huiyu-chat`/`huiyu-cli` 及 Windows 原生 WinHTTP Schannel TLS + CNG SHA-256 外网/下载边界），全部结论均有同机 1:1 实测数据支撑（详见 [benchmarks.md](benchmarks.md) 第 8 节）。
+> **制定与更新依据**：基于分支 `exp/blood-migration` 在 Windows 11（i5-12600KF / 32 GB RAM / RTX 4070 Ti SUPER 16 GB）上对 `blood 0.0.25` 完成的 **Phase 0 → Phase 3-6** 真刀真枪实测（16 个 Blood crate、47/47 单测、0 lint findings，已完成零 Rust / 零 Python 的 Blood HTTP SSE + C++ + CUDA 全特性出图、DirectML/WebGPU ONNX Runtime 视觉推理、195 MiB 活库双池事务读写、纯 Blood `huiyu-chat`/`huiyu-cli` 及 Windows 原生 WinHTTP Schannel TLS + CNG SHA-256 外网/下载边界），全部结论均有同机 1:1 实测数据支撑（详见 [benchmarks.md](benchmarks.md) 第 8 节）。
 
 ---
 
@@ -51,7 +51,7 @@ flowchart LR
 5. `1ae681936` `huiyu-catalog` + `catalog/http.rs` 零 DOM `RawValue` + `PageRowData` + `prepare_cached` + `sqlite_stat1` 防毒化护栏（**1.23×–2.24×**，根治 61×–186× 规划器退化）
 6. `2f8d3eca0` `character_bundle_raw` + `archive` 零解析快路径（`bundle_nene` 345.7 → **204.8 µs**，`bundle_hina` 1,035 → **460.7 µs**、P95 12.5 → **0.58 ms**）
 
-### 当前 `exp/blood-migration` 工作区（15 crates / 44/44 tests）
+### 当前 `exp/blood-migration` 工作区（16 crates / 47/47 tests）
 - **Phase 0 ✅**：钉死 `blood 0.0.25`，打通 `huiyu-manga-screen`（含 Windows `cdylib`）、`huiyu-http-slice`、`huiyu-catalog-sqlite` 三支柱摸底。
 - **Phase 1 ✅（P1-1 ~ P1-4）**：完成 `huiyu-contracts`、`huiyu-desktop-protocol`、`huiyu-media-core`、`huiyu-catalog-sqlite` 种子层、`huiyu-doc-check`（93.3 ms vs Node 201.9 ms）。
 - **Phase 2-A & 2-B ✅**：完成 `huiyu-sqlite-ffi` 安全 C shim + `linear struct` 15+ 槽常驻只读连接池 + `huiyu-http-slice` 双引擎生产路由 + 32 项对抗 fuzz 零 trap + 16 并发 16,000 次活库稳态压测。
@@ -61,7 +61,8 @@ flowchart LR
 - **Phase 3-4 ✅**：完成 [huiyu-sqlite-ffi](../blood-runtime/crates/huiyu-sqlite-ffi/src/write.blood) + [huiyu-http-slice](../blood-runtime/crates/huiyu-http-slice/src/catalog_routes.blood) **目录完整事务读写闭环**——WAL 读写双池隔离（`SqliteCatalog.NativeRw` 独立读/写互斥锁，`--live` 默认只读防误写，`--live-rw` 显式开写）、`BEGIN IMMEDIATE` + `PRAGMA synchronous=FULL` + `expectedRevision` 乐观锁（409）、零 DOM `std.json.DocNode` 无损递归补丁（保留全部未知/旧字段 + `generatedRecipe` 不可改写护栏）、FTS5 触发器增量同步、`relationsV1` 关系校验与重认证、以及与 Rust **双向二进制兼容的 `HYZ1` zlib 历史快照**（`GET /api/catalog/history` + `GET /api/catalog/record?revision=N` + `POST /api/catalog/changes`）；195 MiB 克隆活库 1:1 实测无损补丁 **0.85 ms vs Rust 1.74 ms（2.05×）**、新建 **6.09 vs 6.47 ms**、10 条批写 **8.56 vs 9.13 ms**、HTTP 并发读写 **1.12 ms / 1.72 ms**（0 `SQLITE_BUSY`）。
 - **Phase 2-E ✅（Phase 2 全部收官）**：完成纯 Blood [huiyu-chat](../blood-runtime/crates/huiyu-chat/package.blood)（`caps: []`，酒馆 V1/V2/V3 卡片解析与校验、递归世界书匹配、SSE 分帧 + OpenAI Responses 工具调用流解码、`[[voice-ja]]` 日语语音流式切句 + Irodori 语气情绪分析、API 端点/供应商/多模态校验）与 [huiyu-cli](../blood-runtime/crates/huiyu-cli/package.blood)（`caps: []`，现代/旧版工具参数规范化、群聊范围守卫 `DRAWING_SCOPE_DENIED`、RFC 3986 路由编译），并接入 `huiyu-http-slice`；1:1 实测 5/5 全面快于 Rust `--release`（实卡 `nene.json` 解析 **2.1 vs 8.2 µs, 3.90×**、24 条递归世界书 **11.1 vs 26.5 µs, 2.39×**、日语语音+Irodori **5.7 vs 9.7 µs, 1.70×**、SSE+Responses 流 **2.5 vs 5.6 µs, 2.24×**、CLI 守卫+路由 **0.8 vs 1.2 µs, 1.50×**）。
 - **Phase 3-5 ✅**：完成 [huiyu-net-ffi](../blood-runtime/crates/huiyu-net-ffi/package.blood) + [net_routes.blood](../blood-runtime/crates/huiyu-http-slice/src/net_routes.blood) **Windows 原生外网 TLS / 流式 SSE / 单遍断点续传下载边界**——直链 OS `winhttp`（Schannel TLS 1.2/1.3 + 系统根证书）+ `bcrypt`（CNG 硬件 SHA-256）+ `ws2_32`（14 段 IPv4/IPv6 SSRF 护栏），完全绕开未审计 `pkg/tls` / `std.crypto`；`linear struct NetStream`/`DownloadJob` 保证句柄零泄漏，显式配置 `WINHTTP_OPTION_RECEIVE_RESPONSE_TIMEOUT` + 超时不自动重发（504）；32 MiB CNG SHA-256 **15.40 ms（2,077.6 MiB/s）** 与 Rust `aws-lc-rs`（15.43 ms）/`sha2`（15.40 ms）硬件极限持平，真实公网 `https://example.com` 200 通过，9 场景实时 E2E 全绿（OpenAI Responses SSE + Irodori 情绪 + 工具流、TTFB/流中超时 504 零重试、IMDS 403 SSRF、32 MiB 单遍下载 **69.2 ms / 462.6 MiB/s**、50% `Range` 续传 **54.7 ms**、409 不覆盖、错 SHA/HTML 拒收、`DELETE` 原子取消到 SSE **19.3 ms**）。
-- **Phase 3 后续项 🟡**：推进 `ort`（DirectML/放大/反推）/ 语音 / 视频编排、目录级联维护（`dependencies::expand` + `prompt_guard`）及 `minisign`/7z 制品解包验签。
+- **Phase 3-6 ✅**：完成 [huiyu-ort-ffi](../blood-runtime/crates/huiyu-ort-ffi/package.blood) + [ort_routes.blood](../blood-runtime/crates/huiyu-http-slice/src/ort_routes.blood) **Windows 动态 ONNX Runtime（DirectML / WebGPU D3D12 / CPU）视觉推理边界**——零静态 `.lib`、零 `ort-sys`，以冻结的 ORT C API v17 精确槽位表安全预加载 `DirectML.dll` + `dxcompiler.dll` + `onnxruntime.dll`，`linear struct LeasedOrtSession` 强绑定 `huiyu-gpu-ffi` `VramLease` 与 `RunOptionsSetTerminate` 原子取消；真机 RTX 4070 Ti SUPER（1024×1536 高清真图）1:1 实测：172.5 MB MangaLine（DirectML）冷载 **555.4 vs 1,013.5 ms（1.82×）**、热推理 **157.8 vs 158.0 ms**（vs CPU 6,499 ms，**41.2×**），157 万像素与 Rust 生产 `max_diff = 1`；980 MB PixAI Tagger v1.0（WebGPU D3D12，30,877 类）冷载 **1,347–1,698 ms**、热推理 **437.0 ms**、纯 Blood 30,877 类排榜 **0.97 ms**、Top-8 标签 **8/8 完全一致**（`rating:g 0.8115` vs `0.8118`）；HTTP 常驻热命中 `loadMs = 0` 且 `/api/ort/unload` 释放后租约精确归 0。
+- **Phase 3 后续项 🟡**：推进目录级联维护（`dependencies::expand` + `prompt_guard` + 备份导入导出）、语音/视频（VoxCPM2/Irodori/H3）及 `minisign`/7z 制品解包验签，并启动 Phase 4 超薄 Blood + Win32/WebView2 桌面壳原型。
 
 ---
 
@@ -76,7 +77,7 @@ flowchart LR
 ### Phase 3：`Blood + C++ + CUDA` 后端核心全面迁移（替换 `runtime-rs` 主干）
 - **交付物**：
   1. **存储与目录写路径**：✅ 核心事务读写闭环（`huiyu-sqlite-ffi` 双池 `NativeRw` + `BEGIN IMMEDIATE` + 无损 JSON 补丁 + FTS5 触发器同步 + `HYZ1` 历史双向互通 + HTTP `POST /api/catalog/changes`）已 1:1 真库实测跑通；待补目录级联维护（`dependencies::expand` / `prompt_guard` / 备份导入导出）与 `huiyu-storage` 索引与任务队列。
-  2. **推理与媒体编排（`Blood + C++ + CUDA`）**：以独立常驻 worker 进程 + SHM IPC + `linear struct` 上下文租约，依次接管 `sd.cpp`（✅ txt2img / 热驻留 / 中段取消 / HTTP SSE / LoRA 热挂 / SHM img2img & inpaint / 实时 `preview:proj` 预览 / 纯 Blood PNG 编解码已全部真机跑通）、`ort`（DirectML/CLIPSeg/放大/反推）、VoxCPM2/Irodori 语音与 H3/FFmpeg 视频封装。
+  2. **推理与媒体编排（`Blood + C++ + CUDA/DirectML/WebGPU`）**：以独立常驻 worker 进程 + SHM IPC + `linear struct` 上下文租约，依次接管 `sd.cpp`（✅ txt2img / 热驻留 / 中段取消 / HTTP SSE / LoRA 热挂 / SHM img2img & inpaint / 实时 `preview:proj` 预览 / 纯 Blood PNG 编解码已全部真机跑通）、`ort`（✅ DirectML MangaLine 线稿提取 + WebGPU D3D12 PixAI 30,877 类标签反推 + `LeasedOrtSession` 租约与 HTTP 常驻卸载已真机 1:1 跑通；待补 CLIPSeg BPE 分词）、VoxCPM2/Irodori 语音与 H3/FFmpeg 视频封装。
   3. **外网与分发边界**：✅ 已通过 [huiyu-net-ffi](../blood-runtime/crates/huiyu-net-ffi/package.blood) 以 OS 原生 WinHTTP（Schannel TLS 1.2/1.3）+ CNG `bcrypt.dll` SHA-256 + `ws2_32` SSRF 护栏替换 `reqwest + rustls + aws-lc-rs` 下载/流式主干（零第三方加密依赖、硬件 SHA-NI 2,077.6 MiB/s 持平）；待补 `libsodium` Ed25519/minisign 清单验签与 `7z` 解包。
 - **Go/No-Go 门禁**：全链路生图/视频/语音端到端耗时、显存峰值与安装包体积（不回退 181.6 MB 基准）100% 达标；所有取消/超时语义保持“超时不自动重发、保留旧数据与未知字段”。
 

@@ -134,3 +134,55 @@ fn preprocess(image: &RgbImage) -> (usize, usize, Vec<f32>) {
         });
     (width, height, data)
 }
+
+#[cfg(test)]
+mod bench_ort_manga_line {
+    use super::*;
+    use std::time::Instant;
+
+    #[tokio::test]
+    #[ignore]
+    async fn bench_rust_manga_line_1to1() {
+        let root = Path::new(r"E:\code\2\lora\AI\inference\models");
+        let img_path = Path::new(
+            r"E:\code\2\lora\AI-CG-Studio\runtime\outputs\anima\native-5f411f800f34411285c174d8eca9ae47.png",
+        );
+        let blood_png = Path::new(
+            r"C:\Users\Administrator\.gemini\antigravity\brain\b3c97891-3fc9-45e5-a3ef-ad197f25da41\scratch\blood_manga_line_out.png",
+        );
+        let cancel = CancellationToken::new();
+        let rgb = image::open(img_path).expect("open input").to_rgb8();
+
+        let t_load = Instant::now();
+        let mut aux = Auxiliary::load(root, graph(), &cancel).expect("load manga line");
+        let load_ms = t_load.elapsed().as_secs_f64() * 1000.0;
+        let mut pen = infer(&mut aux, &rgb, &cancel).expect("warmup");
+        let mut samples = Vec::with_capacity(3);
+        for _ in 0..3 {
+            let t0 = Instant::now();
+            pen = infer(&mut aux, &rgb, &cancel).expect("warm run");
+            samples.push(t0.elapsed().as_secs_f64() * 1000.0);
+        }
+        samples.sort_by(f64::total_cmp);
+
+        let blood_rgb = image::open(blood_png).expect("open blood line png").to_rgb8();
+        assert_eq!(blood_rgb.dimensions(), rgb.dimensions());
+        let mut max_diff: i32 = 0;
+        for (i, &p) in pen.iter().enumerate() {
+            let rust_u8 = ((1.0 - p) * 255.0).round().clamp(0.0, 255.0) as i32;
+            let blood_u8 = blood_rgb.as_raw()[i * 3] as i32;
+            let d = (rust_u8 - blood_u8).abs();
+            if d > max_diff {
+                max_diff = d;
+            }
+        }
+        println!(
+            "RUST_ORT_MANGALINE ep={} load_ms={:.3} warm_ms={:.3} rust_vs_blood_max_diff={} pixels={}",
+            aux.device,
+            load_ms,
+            samples[1],
+            max_diff,
+            pen.len()
+        );
+    }
+}

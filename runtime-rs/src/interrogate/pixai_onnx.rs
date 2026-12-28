@@ -292,3 +292,48 @@ fn letterbox(image: &DynamicImage, cancel: &CancellationToken) -> Result<Vec<f32
     }
     Ok(pixels)
 }
+
+#[cfg(test)]
+mod bench_ort_pixai {
+    use super::*;
+
+    #[tokio::test]
+    #[ignore]
+    async fn bench_rust_pixai_1to1() {
+        let settings = Settings::for_workspace(Path::new(r"E:\code\2\lora\AI"));
+        let img_bytes = std::fs::read(
+            r"E:\code\2\lora\AI-CG-Studio\runtime\outputs\anima\native-5f411f800f34411285c174d8eca9ae47.png",
+        )
+        .expect("read png");
+        let cancel = CancellationToken::new();
+
+        let t_load = Instant::now();
+        let mut resident = Resident::load(&settings, &cancel).expect("load pixai");
+        let load_ms = t_load.elapsed().as_secs_f64() * 1000.0;
+        let mut val = resident.infer(&img_bytes, 0.35, &cancel).expect("warmup");
+        let mut samples = Vec::with_capacity(3);
+        for _ in 0..3 {
+            let t0 = Instant::now();
+            val = resident.infer(&img_bytes, 0.35, &cancel).expect("warm run");
+            samples.push(t0.elapsed().as_secs_f64() * 1000.0);
+        }
+        samples.sort_by(f64::total_cmp);
+        let tags: Vec<&str> = val["tags"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|v| v.as_str())
+            .collect();
+        let top8 = tags.iter().take(8).copied().collect::<Vec<_>>().join(",");
+        println!(
+            "RUST_ORT_PIXAI ep={} load_ms={:.3} warm_ms={:.3} general_cnt={} char_cnt={} rating_g={:.6} top8=[{}]",
+            resident.device,
+            load_ms,
+            samples[1],
+            tags.len(),
+            val["characterTags"].as_array().unwrap().len(),
+            val["rating"]["general"].as_f64().unwrap(),
+            top8
+        );
+    }
+}
