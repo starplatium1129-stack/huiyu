@@ -4,6 +4,7 @@ const messages = {
   notInstalled: "{value} · 未安装",
   useScene: "跟随场景",
   offLevel: "关闭",
+  mosrFast: "极速纯放大 · MoSR 4×",
   ultraSharp: "高清重绘 · UltraSharp",
   remacri: "纯放大 · Remacri",
   auto: "自动",

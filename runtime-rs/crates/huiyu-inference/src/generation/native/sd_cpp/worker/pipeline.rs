@@ -405,7 +405,7 @@ pub(in super::super) async fn execute(
     let mut pixels_only = false;
     if hires {
         let (target, mut details) = anima_hires(spec, data)?;
-        pixels_only = data["hiresUpscaler"] == "Remacri";
+        pixels_only = matches!(data["hiresUpscaler"].as_str(), Some("Remacri" | "4xNomos2_hq_mosr"));
         let resized = if let Some((upscale, pixels)) = standalone {
             details["upscale"] = upscale;
             pixels

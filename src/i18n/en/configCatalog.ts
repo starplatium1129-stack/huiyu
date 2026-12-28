@@ -1,6 +1,7 @@
 import type { ConfigCatalogMessageKey } from '../configCatalog.ts'
 
 export default {
+  hiresMosr: "MoSR fast upscale",
   hiresUltraSharp: "UltraSharp upscale & refine",
   hiresRemacri: "Remacri upscale only",
   comboCinematicPureLabel: "Cinematic translucency",

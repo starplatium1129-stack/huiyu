@@ -1,5 +1,5 @@
 use super::*;
-use generation::native::resources::{self, REMACRI_FILE, ULTRASHARP_FILE};
+use generation::native::resources::{self, MOSR_FILE, REMACRI_FILE, ULTRASHARP_FILE};
 use generation::native::{Plan, Settings};
 use std::time::{Duration, Instant};
 
@@ -108,12 +108,12 @@ pub fn normalize(raw: &Value, mut input: Value) -> Result<Value> {
             raw.get("hiresUpscaler")
                 .unwrap_or(&input["hiresUpscaler"])
                 .as_str(),
-            Some("Auto" | "Latent" | "Remacri" | "4x-UltraSharp")
+            Some("Auto" | "Latent" | "4xNomos2_hq_mosr" | "Remacri" | "4x-UltraSharp")
         ) {
             return Err(ApiError::new(
                 501,
                 "NATIVE_FEATURE_UNSUPPORTED",
-                "原生高清放大仅支持 Auto、Latent、Remacri 或 4x-UltraSharp",
+                "原生高清放大仅支持 Auto、Latent、4xNomos2_hq_mosr、Remacri 或 4x-UltraSharp",
             ));
         }
     }
@@ -334,7 +334,9 @@ fn local_status(
     } else {
         vec!["Auto", "Latent"]
     };
-    let super_res = if hires_upscalers.contains(&"Remacri") {
+    let super_res = if hires_upscalers.contains(&"4xNomos2_hq_mosr") {
+        Some(MOSR_FILE)
+    } else if hires_upscalers.contains(&"Remacri") {
         Some(REMACRI_FILE)
     } else if hires_upscalers.contains(&"4x-UltraSharp") {
         Some(ULTRASHARP_FILE)

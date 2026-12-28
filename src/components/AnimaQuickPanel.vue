@@ -128,19 +128,25 @@ function toggleHiresSwitch(enabled: boolean) {
     patch({ hiresFix: false })
     return
   }
-  const supportsUltra = !native.value || Boolean(selectedModel.value?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp'))
+  const list = selectedModel.value?.capabilities?.hiresUpscalers
+  if (native.value && list?.includes('4xNomos2_hq_mosr')) {
+    patch({ hiresFix: true, hiresScale: 1.5, hiresUpscaler: '4xNomos2_hq_mosr' })
+    return
+  }
+  const supportsUltra = !native.value || Boolean(list?.includes('4x-UltraSharp'))
   if (supportsUltra) patch({ ...ANIMA_HIRES_PRESET })
   else patch({ hiresFix: true, hiresUpscaler: 'Auto' })
 }
 const comfyHiresPath = computed(() => {
   if (hiresUpscaler.value === '4x-UltraSharp') return 'refine'
   if (hiresUpscaler.value === 'Latent') return 'latent'
-  if (hiresUpscaler.value === 'Remacri') return 'pixel'
+  if (hiresUpscaler.value === 'Remacri' || hiresUpscaler.value === '4xNomos2_hq_mosr') return 'pixel'
   if (props.state.autoHiresModel === undefined) return 'unknown'
   return props.state.autoHiresModel ? 'pixel' : 'latent'
 })
 const hiresModes = computed(() => [
   { value: '', label: t('offLevel') },
+  { value: '4xNomos2_hq_mosr', label: t('mosrFast'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('4xNomos2_hq_mosr') },
   { value: '4x-UltraSharp', label: t('ultraSharp'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('4x-UltraSharp') },
   { value: 'Remacri', label: t('remacri'), disabled: native.value && !selectedModel.value?.capabilities?.hiresUpscalers?.includes('Remacri') },
   { value: 'Auto', label: t('auto') }, { value: 'Latent', label: t('latent') },
@@ -266,7 +272,7 @@ function randomSeed() { patch({ seed: Math.floor(Math.random() * 1_000_000_000) 
           <label :for="idOf('upscaler')">{{ t('upscale') }}</label>
           <StudioSelect :id="idOf('upscaler')" v-model="hiresMode" :label="t('upscale')" :disabled="busy || (!canEnableHires && !hiresFix)" :options="hiresModes" />
         </div>
-        <template v-if="hiresUpscaler !== 'Remacri'">
+        <template v-if="hiresUpscaler !== 'Remacri' && hiresUpscaler !== '4xNomos2_hq_mosr'">
           <div class="anima-field anima-field--slider">
             <label :for="idOf('denoise')">{{ t('redrawStrength') }}</label>
             <StudioSlider v-model="hiresDenoise" :min="0.1" :max="1" :step="0.05" compact :show-value="false"

@@ -424,7 +424,7 @@ pub(super) async fn execute_image(
         let hires_observation = if hires {
             let upscaler = data["hiresUpscaler"].as_str().ok_or_else(protocol_error)?;
             let (target, mut observation) = anima_hires(spec, data)?;
-            pixel_only = upscaler == "Remacri";
+            pixel_only = matches!(upscaler, "Remacri" | "4xNomos2_hq_mosr");
             let resized = if pixel_only { output.to_owned() } else { output.with_file_name("hires-init.png") };
             let init = if let Some((upscale, pixels)) = standalone_upscale {
                 observation["upscale"] = upscale;

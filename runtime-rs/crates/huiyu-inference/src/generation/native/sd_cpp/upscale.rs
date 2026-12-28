@@ -268,6 +268,7 @@ pub(super) async fn run_esrgan(
     let model_path = request.model.to_owned();
     let (upscaler, filename, expected_sha) =
         match model_path.file_name().and_then(|name| name.to_str()) {
+            Some(resources::MOSR_FILE) => ("4xNomos2_hq_mosr", resources::MOSR_FILE, None),
             Some(resources::REMACRI_FILE) => ("Remacri", resources::REMACRI_FILE, None),
             Some(resources::ULTRASHARP_FILE) => (
                 "4x-UltraSharp",

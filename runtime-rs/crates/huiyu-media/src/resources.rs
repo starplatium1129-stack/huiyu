@@ -2,10 +2,15 @@
 //! Call from a blocking filesystem job; readiness does not prove GPU compatibility.
 use std::path::{Path, PathBuf};
 
+pub const MOSR_FILE: &str = "4xNomos2_hq_mosr.safetensors";
 pub const REMACRI_FILE: &str = "4x_foolhardy_Remacri.safetensors";
 pub const ULTRASHARP_FILE: &str = "4x-UltraSharp.pth";
 
 pub use huiyu_core::file_paths::{file, within};
+
+pub fn mosr(root: &Path) -> Option<PathBuf> {
+    file(root, &format!("upscale_models/{MOSR_FILE}"), true)
+}
 
 pub fn remacri(root: &Path) -> Option<PathBuf> {
     file(root, &format!("upscale_models/{REMACRI_FILE}"), true)

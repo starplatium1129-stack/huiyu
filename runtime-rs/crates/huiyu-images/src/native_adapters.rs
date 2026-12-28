@@ -526,16 +526,16 @@ fn validate_hires(raw: &Value, spec: &Value, input: &mut Value) -> Result<()> {
     let scale = validation::number(raw.get("hiresScale").unwrap_or(&json!(1.5)), "hiresScale", 1.1, 2., false)?;
     let denoise = validation::number(raw.get("hiresDenoise").unwrap_or(&json!(0.8)), "hiresDenoise", 0.1, 1., false)?;
     let upscaler = match raw.get("hiresUpscaler").unwrap_or(&json!("Auto")).as_str() {
-        Some(name @ ("Auto" | "Latent" | "Remacri" | "4x-UltraSharp")) => name.to_owned(),
+        Some(name @ ("Auto" | "Latent" | "4xNomos2_hq_mosr" | "Remacri" | "4x-UltraSharp")) => name.to_owned(),
         _ => return Err(error("INVALID_PARAMETER", "不支持所选高清放大模型")),
     };
     if only {
-        if !matches!(upscaler.as_str(), "4x-UltraSharp" | "Remacri")
+        if !matches!(upscaler.as_str(), "4xNomos2_hq_mosr" | "4x-UltraSharp" | "Remacri")
             || !input["initImage"].as_str().is_some_and(inputs::valid_name)
             || input["maskImage"].is_string()
             || input["maskPrompt"].is_string()
         {
-            return Err(error("INVALID_PARAMETER", "成片放大需要一张原图和 UltraSharp 或 Remacri，且不接受遮罩"));
+            return Err(error("INVALID_PARAMETER", "成片放大需要一张原图和 MoSR、UltraSharp 或 Remacri，且不接受遮罩"));
         }
         input["hiresOnly"] = json!(true);
     }

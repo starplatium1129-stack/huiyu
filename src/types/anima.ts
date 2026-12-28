@@ -152,7 +152,7 @@ export interface AnimaGenerationState {
   hiresDenoise?: number
   hiresSteps?: number
   hiresCfg?: number
-  hiresUpscaler?: 'Auto' | 'Latent' | 'Remacri' | '4x-UltraSharp'
+  hiresUpscaler?: 'Auto' | 'Latent' | '4xNomos2_hq_mosr' | 'Remacri' | '4x-UltraSharp'
   /** Native: omitted selects an accepted matching profile automatically; false disables; true requires one. */
   teaCache?: boolean
   teaCacheThresh?: number

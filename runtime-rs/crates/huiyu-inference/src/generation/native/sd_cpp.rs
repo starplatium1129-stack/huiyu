@@ -311,7 +311,7 @@ pub(super) async fn run_attempt(
     }
 
     let standalone_upscale = if request["input"]["hiresOnly"] == true {
-        let pixel_only = request["input"]["hiresUpscaler"] == "Remacri";
+        let pixel_only = matches!(request["input"]["hiresUpscaler"].as_str(), Some("Remacri" | "4xNomos2_hq_mosr"));
         let prepared = async {
             begin_job(job, first_attempt).await?;
             upscale_anima_result(inner, job, request, spec, output, &attempt_cancel).await

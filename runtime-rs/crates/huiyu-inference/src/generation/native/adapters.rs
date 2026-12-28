@@ -223,6 +223,7 @@ pub fn anima_hires_dimensions(spec: &Value, width: u32, height: u32, scale: f64)
 
 fn sd_cpp_upscaler(root: &Path, name: &str) -> Option<PathBuf> {
     let (file, resource) = match name {
+        "4xNomos2_hq_mosr" => (resources::MOSR_FILE, resources::mosr(root)),
         "Remacri" => (resources::REMACRI_FILE, resources::remacri(root)),
         "4x-UltraSharp" => return super::sd_cpp::upscale::verified_ultrasharp(root),
         _ => return None,
@@ -234,8 +235,12 @@ fn sd_cpp_upscaler(root: &Path, name: &str) -> Option<PathBuf> {
 
 pub fn hires_upscalers(root: &Path, sd_cpp: bool) -> Vec<&'static str> {
     let mut upscalers = vec!["Auto", "Latent"];
+    let has_mosr = if sd_cpp { sd_cpp_upscaler(root, "4xNomos2_hq_mosr").is_some() } else { resources::mosr(root).is_some() };
     let has_remacri = if sd_cpp { sd_cpp_upscaler(root, "Remacri").is_some() } else { resources::remacri(root).is_some() };
     let has_ultra = if sd_cpp { sd_cpp_upscaler(root, "4x-UltraSharp").is_some() } else { resources::ultrasharp(root).is_some() };
+    if has_mosr {
+        upscalers.push("4xNomos2_hq_mosr");
+    }
     if has_remacri {
         upscalers.push("Remacri");
     }
@@ -669,7 +674,7 @@ pub async fn plan(
         .ok_or_else(|| ApiError::invalid("缺少模型 ID"))?;
     let upscale = input["mossUpscaleScale"].is_number();
     let anima_pixel_only = input["family"] == "anima" && input["hiresOnly"] == true
-        && input["hiresUpscaler"] == "Remacri";
+        && matches!(input["hiresUpscaler"].as_str(), Some("Remacri" | "4xNomos2_hq_mosr"));
     if !upscale && is_sd_cpp_id(id) && input["family"] == "moss-image" {
         if input["mossCompile"] == true {
             return Err(ApiError::invalid("免 Python MOSS 不需要 torch.compile（请保持 mossCompile=false）"));
@@ -777,10 +782,14 @@ pub async fn plan(
             return Err(ApiError::new(503, "NATIVE_MODEL_UNAVAILABLE", issue));
         }
         let upscaler = if hires {
-            let name = if requested_upscaler == "Auto" { "Remacri" } else { &requested_upscaler };
-            let path = sd_cpp_upscaler(&root, name);
-            if path.is_none() && matches!(requested_upscaler.as_str(), "Remacri" | "4x-UltraSharp") {
-                return Err(ApiError::new(503, "NATIVE_UPSCALER_UNAVAILABLE", format!("模型根目录 upscale_models 内缺少 {name} 权重文件")));
+            let path = if requested_upscaler == "Auto" {
+                sd_cpp_upscaler(&root, "4xNomos2_hq_mosr")
+                    .or_else(|| sd_cpp_upscaler(&root, "Remacri"))
+            } else {
+                sd_cpp_upscaler(&root, &requested_upscaler)
+            };
+            if path.is_none() && matches!(requested_upscaler.as_str(), "4xNomos2_hq_mosr" | "Remacri" | "4x-UltraSharp") {
+                return Err(ApiError::new(503, "NATIVE_UPSCALER_UNAVAILABLE", format!("模型根目录 upscale_models 内缺少 {requested_upscaler} 权重文件")));
             }
             path
         } else {
@@ -792,6 +801,7 @@ pub async fn plan(
     .map_err(|_| ApiError::new(503, "NATIVE_MODEL_UNAVAILABLE", "模型目录核验未完成"))??;
     if hires {
         let selected = match upscale_model_path.as_deref().and_then(Path::file_name).and_then(|name| name.to_str()) {
+            Some(resources::MOSR_FILE) => "4xNomos2_hq_mosr",
             Some(resources::ULTRASHARP_FILE) => "4x-UltraSharp",
             Some(resources::REMACRI_FILE) => "Remacri",
             _ => "Latent",

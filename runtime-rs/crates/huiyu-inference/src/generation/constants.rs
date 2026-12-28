@@ -1,8 +1,9 @@
 pub const CHECKPOINT: &str = "waiIllustriousSDXL_v170.safetensors";
 pub const MAX_PENDING: usize = 4;
 pub const MAX_IMAGE: usize = 16 * 1024 * 1024;
-pub const SUPER_RES: &[&str] = &["Remacri", "4x-UltraSharp", "R-ESRGAN 4x+ Anime6B", "R-ESRGAN 4x+"];
+pub const SUPER_RES: &[&str] = &["4xNomos2_hq_mosr", "Remacri", "4x-UltraSharp", "R-ESRGAN 4x+ Anime6B", "R-ESRGAN 4x+"];
 pub const SUPER_RES_FILES: &[(&str, &str)] = &[
+    ("4xNomos2_hq_mosr.safetensors", "4xNomos2_hq_mosr"),
     ("4x_foolhardy_Remacri.safetensors", "Remacri"),
     ("4x-UltraSharp.pth", "4x-UltraSharp"),
     ("RealESRGAN_x4plus_anime_6B.pth", "R-ESRGAN 4x+ Anime6B"),

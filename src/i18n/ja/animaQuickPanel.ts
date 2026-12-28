@@ -4,6 +4,7 @@ export default {
   notInstalled: "{value} · 未インストール",
   useScene: "シーン設定に従う",
   offLevel: "オフ",
+  mosrFast: "高速拡大 · MoSR 4×",
   ultraSharp: "高画質再描画 · UltraSharp",
   remacri: "拡大のみ · Remacri",
   auto: "自動",
