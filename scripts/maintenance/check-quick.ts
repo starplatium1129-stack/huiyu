@@ -236,7 +236,7 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
         single({ name: 'audit:orphans', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/detect-orphan-scripts.ts'), '--check'] }),
         ...(hasBloodRuntime ? [bloodRuntimeTask] : []),
         ...(hasRustRuntime ? [checkContracts, rustRuntimeTask] : []),
-        ...(fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/resources/Engine'))
+        ...(fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/Cargo.toml')) && fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/resources/Engine'))
           ? [single({ name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env })]
           : []),
       ],
