@@ -452,7 +452,7 @@ priv fn mp_inspect_model_path_response(path: str, compute_sha: bool) -> http.Res
 priv fn mp_dispatch(
     mut st: ParityState,
     req: ParityReq,
-) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VideoService, SdRenderService, MangaJobService } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MangaJobService } {
     mp_ensure_video_state_loaded(mut st)
     let cfg = WorkspaceEnv.config()
     let rid = req.route_id
@@ -873,13 +873,86 @@ priv fn mp_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"removed\":${removed},\"deleted\":${removed}}")
     }
     if rid == ROUTE_MP_VOICE_SETUP_PLAN {
-        return ws_json_response(200u16, "{\"ok\":true,\"engine\":\"irodori-tts\",\"ready\":true,\"installed\":true,\"steps\":[]}")
+        return http.Response.json(200u16, VoiceService.irodori_plan())
     }
-    if rid == ROUTE_MP_VOICE_SETUP_PREPARE || rid == ROUTE_MP_VOICE_IRODORI_PREPARE || rid == ROUTE_MP_VOICE_IMPORT_PACK {
-        return ws_json_response(200u16, "{\"ok\":true,\"ready\":true,\"engine\":\"irodori-tts\"}")
+    if rid == ROUTE_MP_VOICE_SETUP_PREPARE || rid == ROUTE_MP_VOICE_IRODORI_PREPARE {
+        let raw = mp_body_text(req.body.view_of())
+        if extract_json_str_field(raw, "url") is .Some(u) {
+            let dest = extract_json_str_field(raw, "destPath")
+            let sha = extract_json_str_field(raw, "sha256") ?? ""
+            let allow_lb = dc_extract_bool_or(raw, "allowLoopbackHttp", false)
+            return ResourceSetupService.start_catalog_download("voice-irodori", .Some(u), dest, sha, 0u64, allow_lb)
+        }
+        let setup = VoiceService.get_setup_status()
+        let missing: Vec<str> = []
+        if !setup.checks.irodori_runner { missing.push("irodori-runner (speech.exe)") }
+        if !setup.checks.irodori_model { missing.push("Irodori-TTS gguf model") }
+        if !missing.is_empty() {
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"VOICE_ASSETS_MISSING\",\"ready\":false,\"engine\":\"irodori-tts\",\"missing\":${std.json.encode(missing)},\"voiceRoot\":${std.json.encode(setup.voice_root)}}")
+        }
+        let probe = VoiceService.probe_irodori()
+        ControlLogService.push("info", "voice", "Voice Irodori prepared & probed (${probe.irodori.device})")
+        return http.Response.json(200u16, probe)
+    }
+    if rid == ROUTE_MP_VOICE_IMPORT_PACK {
+        let raw = mp_body_text(req.body.view_of())
+        let arc_path = (extract_json_str_field(raw, "archivePath") ?? extract_json_str_field(raw, "sourcePath") ?? "").trim()
+        if arc_path.is_empty() {
+            return http.Response.error_json(400u16, "MISSING_ARCHIVE_PATH", "请提供语音资源包 archivePath")
+        }
+        if !ws_path_exists(arc_path) {
+            return http.Response.error_json(404u16, "ARCHIVE_NOT_FOUND", "语音资源包不存在：${arc_path}")
+        }
+        let setup = VoiceService.get_setup_status()
+        let dest_dir = if !setup.voice_root.is_empty() { setup.voice_root } else { std.path.join(st_models_root(), "voice-packs") }
+        match safe_extract_archive(arc_path, dest_dir) {
+            .Ok(cnt) => {
+                ControlLogService.push("info", "voice", "Imported voice pack (${cnt} files) into ${dest_dir}")
+                return ws_json_response(200u16, "{\"ok\":true,\"imported\":true,\"extractedEntries\":${cnt},\"destDir\":${std.json.encode(dest_dir)}}")
+            }
+            .Err(code) => return http.Response.error_json(400u16, code, "语音包校验/解压失败：${code}")
+        }
     }
     if rid == ROUTE_MP_SPEECH_TRANSCRIBE {
-        return ws_json_response(200u16, "{\"ok\":true,\"text\":\"\",\"language\":\"zh\"}")
+        let raw = mp_body_text(req.body.view_of())
+        let gw_raw = if !cfg.runtime_root.is_empty() { mp_read_gateway_config_text(cfg.runtime_root) } else { "{}" }
+        let sp_cfg = extract_raw_json_field(gw_raw, "speechInput") ?? "{}"
+        let endpoint = (extract_json_str_field(raw, "endpoint") ?? extract_json_str_field(sp_cfg, "endpoint") ?? "").trim()
+        if endpoint.is_empty() {
+            return http.Response.error_json(503u16, "ASR_UNAVAILABLE", "语音识别（ASR）未配置云端 Whisper 接口且本机未安装离线 Whisper 权重")
+        }
+        let model = extract_json_str_field(raw, "model") ?? extract_json_str_field(sp_cfg, "model") ?? "whisper-1"
+        let api_key = extract_json_str_field(raw, "apiKey") ?? extract_json_str_field(sp_cfg, "apiKey") ?? ""
+        let allow_local = endpoint.starts_with("http://127.0.0.1") || endpoint.starts_with("http://localhost")
+        let hdrs = if !api_key.is_empty() {
+            "Content-Type: application/json\r\nAuthorization: Bearer ${api_key}\r\n"
+        } else {
+            "Content-Type: application/json\r\n"
+        }
+        let fwd_body = "{\"model\":${std.json.encode(model)},\"language\":${std.json.encode(extract_json_str_field(raw, "language") ?? "zh")},\"audioBase64\":${std.json.encode(extract_json_str_field(raw, "audioBase64") ?? "")}}"
+        let res_pair: Result<(u16, str), huiyu_net_ffi.NetError> = try {
+            Result.Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
+                method: "POST",
+                url: endpoint,
+                headers: hdrs,
+                body: fwd_body,
+                connect_timeout_ms: 10000i32,
+                recv_timeout_ms: 30000i32,
+                allow_loopback_http: allow_local,
+            }, 524288u64)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        match res_pair {
+            .Ok((st_code, text_body)) => {
+                if st_code < 200u16 || st_code >= 300u16 {
+                    return http.Response.error_json(502u16, "ASR_UPSTREAM_ERROR", "上游 ASR 返回 HTTP ${st_code}")
+                }
+                let tr_text = extract_json_str_field(text_body, "text") ?? text_body.trim()
+                return ws_json_response(200u16, "{\"ok\":true,\"text\":${std.json.encode(tr_text)},\"language\":${std.json.encode(extract_json_str_field(raw, "language") ?? "zh")},\"provider\":\"cloud-asr\"}")
+            }
+            .Err(err) => return http.Response.error_json(err.status, err.code, err.message)
+        }
     }
     if rid == ROUTE_MP_VIDEO_JOBS_LIST {
         let out = std.bytes.Bytes.with_capacity(256u64)
@@ -1306,7 +1379,7 @@ pub service MainParityService {
     fn handle(req: ParityReq) -> http.Response
 }
 
-pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VideoService, SdRenderService, MangaJobService } {
+pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MangaJobService } {
     let shared: std.sync.Shared<std.sync.Mutex<ParityState>> = new_parity_shared()
     defer release_parity_shared(move shared)
 

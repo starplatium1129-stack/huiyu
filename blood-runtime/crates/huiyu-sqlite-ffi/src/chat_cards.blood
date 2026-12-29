@@ -69,11 +69,31 @@ priv fn run_get_chat_card(db_path: str, id: str) -> Option<ChatCardFullRow> need
     })
 }
 
+priv fn ensure_parent_dir_for_cards(db_path: str) needs { std.sys.Fs } {
+    let bs = std.bytes.of_str(db_path)
+    let cut: u64 = 0u64
+    for i in 0u64..bs.len() {
+        if bs[i] == '/' || bs[i] == '\\' {
+            cut = i
+        }
+    }
+    if cut > 0u64 {
+        let dir = db_path[0u64..cut].clone()
+        let _ = try {
+            std.sys.Fs.make_dir_all(dir)?
+            true
+        } catch {
+            std.sys.IoError { .. } => false
+        }
+    }
+}
+
 priv fn run_upsert_chat_card(
     db_path: str,
     card: ChatCardFullRow,
-) needs { Sqlite3Native } fails { SqliteError } {
+) needs { Sqlite3Native, std.sys.Fs } fails { SqliteError } {
     if db_path.is_empty() { return }
+    ensure_parent_dir_for_cards(db_path)
     let db = SqliteDb.open_rw(db_path)?
     defer SqliteDb.close(move db)
     ensure_cards_schema(mut db)?

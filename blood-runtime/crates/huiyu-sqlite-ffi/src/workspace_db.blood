@@ -910,6 +910,316 @@ pub fn WorkspaceDb.search_artworks_fts(
     out
 }
 
+priv fn query_gallery_counts_sql_json1(
+    mut db: SqliteDb,
+) -> Option<(u64, Vec<huiyu_workspace_core.FacetCount>)> needs { Sqlite3Native } {
+    try {
+        let favs: u64 = {
+            let s = db.prepare("SELECT COUNT(*) FROM artworks WHERE deleted_at IS NULL AND (json_extract(body, '$.favorite') = 1 OR json_extract(body, '$.isFavorite') = 1)")?
+            defer SqliteStmt.finalize(move s)
+            let rc = s.step()?
+            if rc == SQLITE_ROW {
+                let v = s.col_i64(0i32)
+                if v > 0i64 { v.to_u64() } else { 0u64 }
+            } else {
+                0u64
+            }
+        }
+        let chars: Vec<huiyu_workspace_core.FacetCount> = []
+        {
+            let s = db.prepare("SELECT TRIM(COALESCE(NULLIF(TRIM(CAST(json_extract(body, '$.characterId') AS TEXT)), ''), NULLIF(TRIM(CAST(json_extract(body, '$.recipe.characterId') AS TEXT)), ''))) AS cid, COUNT(*) AS cnt FROM artworks WHERE deleted_at IS NULL AND cid IS NOT NULL AND cid != '' GROUP BY cid ORDER BY cnt DESC, cid ASC")?
+            defer SqliteStmt.finalize(move s)
+            loop {
+                let rc = s.step()?
+                if rc != SQLITE_ROW { break }
+                let cid = s.col_text(0i32)?
+                let cnt_i = s.col_i64(1i32)
+                let cnt = if cnt_i > 0i64 { cnt_i.to_u64() } else { 0u64 }
+                if !cid.is_empty() && cnt > 0u64 {
+                    chars.push(huiyu_workspace_core.FacetCount { name: cid, count: cnt })
+                }
+            }
+        }
+        .Some((favs, chars))
+    } catch {
+        SqliteError { .. } => .None
+    }
+}
+
+/// Fast SQL-aggregated counts for `gallery/catalog?projection=counts` without hydrating all artwork rows.
+pub fn WorkspaceDb.gallery_counts_fast(
+    mut ws: WorkspaceDb,
+) -> huiyu_workspace_core.GalleryCatalogFacets needs { Sqlite3Native } fails { WorkspaceDbError } {
+    let total_live: u64 = {
+        let s = ws.db.prepare("SELECT COUNT(*) FROM artworks WHERE deleted_at IS NULL") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move s)
+        let rc = s.step() catch { e => fail map_sql_err(e) }
+        if rc == SQLITE_ROW {
+            let v = s.col_i64(0i32)
+            if v > 0i64 { v.to_u64() } else { 0u64 }
+        } else {
+            0u64
+        }
+    }
+    let total_trash: u64 = {
+        let s = ws.db.prepare("SELECT COUNT(*) FROM artworks WHERE deleted_at IS NOT NULL") catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move s)
+        let rc = s.step() catch { e => fail map_sql_err(e) }
+        if rc == SQLITE_ROW {
+            let v = s.col_i64(0i32)
+            if v > 0i64 { v.to_u64() } else { 0u64 }
+        } else {
+            0u64
+        }
+    }
+    if query_gallery_counts_sql_json1(mut ws.db) is .Some((total_favorites, characters)) {
+        return huiyu_workspace_core.GalleryCatalogFacets {
+            total_live,
+            total_trash,
+            total_favorites,
+            tags: [],
+            models: [],
+            characters,
+        }
+    }
+    let all = ws.list_all_artworks()?
+    huiyu_workspace_core.compute_gallery_facets(all.view_of())
+}
+
+/// SQL-indexed gallery pagination (`artworks_live_idx` / `artworks_deleted_idx` / `artworks_fts` / `project_artworks`).
+/// Avoids full-table hydration in RAM for paginated queries; pushes deleted/project/search predicates into SQLite.
+pub fn WorkspaceDb.query_artworks_indexed(
+    mut ws: WorkspaceDb,
+    f: huiyu_workspace_core.GalleryFilter,
+) -> huiyu_workspace_core.GalleryPageResult needs { Sqlite3Native } fails { WorkspaceDbError } {
+    if ws.legacy_v9 {
+        let all = ws.list_all_artworks()?
+        return huiyu_workspace_core.query_gallery_page(all.view_of(), f)
+    }
+
+    let lim = if f.limit == 0u64 { 60u64 } else if f.limit > 500u64 { 500u64 } else { f.limit }
+    let q_lower = huiyu_workspace_core.ascii_to_lower(f.search.trim())
+    let clean_terms: Vec<str> = []
+    if !q_lower.is_empty() {
+        let raw_terms = q_lower.split(" ")
+        for i in 0u64..raw_terms.len() {
+            let t = raw_terms[i].trim()
+            if !t.is_empty() {
+                clean_terms.push(t)
+            }
+        }
+    }
+    let use_fts = if clean_terms.is_empty() {
+        false
+    } else {
+        for i in 0u64..clean_terms.len() {
+            if clean_terms[i].len() < 3u64 {
+                break false
+            }
+        } else {
+            true
+        }
+    }
+
+    let from_sql = if use_fts {
+        "artworks_fts fts JOIN artworks a ON a.id_key = fts.id_key"
+    } else {
+        "artworks a"
+    }
+    let conds: Vec<str> = []
+    let binds: Vec<str> = []
+
+    if f.deleted_only {
+        conds.push("a.deleted_at IS NOT NULL")
+    } else if !f.include_deleted {
+        conds.push("a.deleted_at IS NULL")
+    }
+
+    if use_fts {
+        let fts_parts: Vec<str> = []
+        for i in 0u64..clean_terms.len() {
+            fts_parts.push(huiyu_workspace_core.fts5_quote_term(clean_terms[i]))
+        }
+        let match_expr = std.text.join(fts_parts, " AND ")
+        let idx = binds.len() + 1u64
+        binds.push(match_expr)
+        conds.push("artworks_fts MATCH ?${idx}")
+    } else if !clean_terms.is_empty() {
+        for i in 0u64..clean_terms.len() {
+            let idx = binds.len() + 1u64
+            binds.push(clean_terms[i].clone())
+            conds.push("instr(a.search_text, ?${idx}) > 0")
+        }
+    }
+
+    if f.project_id is .Some(pid) {
+        let (p1, p2) = resolve_artwork_key_variants(pid)
+        let i1 = binds.len() + 1u64
+        binds.push(p1)
+        let i2 = binds.len() + 1u64
+        binds.push(p2)
+        let i3 = binds.len() + 1u64
+        binds.push(pid.clone())
+        conds.push("EXISTS (SELECT 1 FROM project_artworks pa WHERE pa.artwork_key = a.id_key AND (pa.project_key = ?${i1} OR pa.project_key = ?${i2} OR pa.project_key = ?${i3}))")
+    }
+
+    let where_sql = if conds.is_empty() {
+        ""
+    } else {
+        " WHERE ${std.text.join(conds, " AND ")}"
+    }
+    let order_sql = if f.sort_by == "oldest" || f.sort_by == "asc" {
+        "ORDER BY a.created_at ASC, a.revision ASC"
+    } else if f.sort_by == "revision" {
+        "ORDER BY a.revision DESC"
+    } else {
+        "ORDER BY a.created_at DESC, a.revision DESC"
+    }
+
+    let has_json_predicates = f.favorite_only
+        || f.tag is .Some(_)
+        || !f.tags.is_empty()
+        || f.model is .Some(_)
+        || f.character_id is .Some(_)
+        || f.media_kind is .Some(_)
+
+    if !has_json_predicates {
+        let total: u64 = {
+            let csql = "SELECT COUNT(*) FROM ${from_sql}${where_sql}"
+            let cs = ws.db.prepare(csql) catch { e => fail map_sql_err(e) }
+            defer SqliteStmt.finalize(move cs)
+            for i in 0u64..binds.len() {
+                cs.bind_text((i + 1u64).to_i32(), binds[i]) catch { e => fail map_sql_err(e) }
+            }
+            let rc = cs.step() catch { e => fail map_sql_err(e) }
+            if rc == SQLITE_ROW {
+                let v = cs.col_i64(0i32)
+                if v > 0i64 { v.to_u64() } else { 0u64 }
+            } else {
+                0u64
+            }
+        }
+        let lim_idx = binds.len() + 1u64
+        let off_idx = binds.len() + 2u64
+        let psql = "SELECT a.id_key, a.id_json, a.body, a.revision, a.created_at, a.deleted_at, a.search_text FROM ${from_sql}${where_sql} ${order_sql} LIMIT ?${lim_idx} OFFSET ?${off_idx}"
+        let raw_items: Vec<huiyu_workspace_core.ArtworkRecord> = []
+        {
+            let ps = ws.db.prepare(psql) catch { e => fail map_sql_err(e) }
+            defer SqliteStmt.finalize(move ps)
+            for i in 0u64..binds.len() {
+                ps.bind_text((i + 1u64).to_i32(), binds[i]) catch { e => fail map_sql_err(e) }
+            }
+            ps.bind_i64(lim_idx.to_i32(), lim.to_i64()) catch { e => fail map_sql_err(e) }
+            ps.bind_i64(off_idx.to_i32(), f.offset.to_i64()) catch { e => fail map_sql_err(e) }
+            loop {
+                let rc = ps.step() catch { e => fail map_sql_err(e) }
+                if rc != SQLITE_ROW { break }
+                let del_opt: Option<i64> = if ps.col_is_null(5i32) { .None } else { .Some(ps.col_i64(5i32)) }
+                raw_items.push(huiyu_workspace_core.ArtworkRecord {
+                    id_key: ps.col_text(0i32) catch { e => fail map_sql_err(e) },
+                    id_json: ps.col_text(1i32) catch { e => fail map_sql_err(e) },
+                    body_json: ps.col_text(2i32) catch { e => fail map_sql_err(e) },
+                    revision: ps.col_i64(3i32),
+                    created_at: ps.col_i64(4i32),
+                    deleted_at: del_opt,
+                    search_text: ps.col_text(6i32) catch { e => fail map_sql_err(e) },
+                    project_ids: [],
+                })
+            }
+        }
+        let items: Vec<huiyu_workspace_core.ArtworkRecord> = Vec.with_capacity(raw_items.len())
+        for i in 0u64..raw_items.len() {
+            let r = raw_items[i]
+            let pids = load_project_ids_for_artwork(mut ws.db, r.id_key)?
+            items.push(huiyu_workspace_core.ArtworkRecord {
+                id_key: r.id_key.clone(),
+                id_json: r.id_json.clone(),
+                body_json: r.body_json.clone(),
+                revision: r.revision,
+                created_at: r.created_at,
+                deleted_at: r.deleted_at,
+                search_text: r.search_text.clone(),
+                project_ids: pids,
+            })
+        }
+        let end = f.offset + items.len()
+        let next_cursor: Option<str> = if end < total && !items.is_empty() { .Some("${end}") } else { .None }
+        return huiyu_workspace_core.GalleryPageResult {
+            total,
+            items,
+            next_cursor,
+        }
+    }
+
+    // Narrowed SQL candidate scan + exact JSON predicate matching (tags/model/character/favorite/mediaKind).
+    let nsql = "SELECT a.id_key, a.id_json, a.body, a.revision, a.created_at, a.deleted_at, a.search_text FROM ${from_sql}${where_sql} ${order_sql}"
+    let f_check = huiyu_workspace_core.GalleryFilter {
+        search: f.search.clone(),
+        favorite_only: f.favorite_only,
+        include_deleted: f.include_deleted,
+        deleted_only: f.deleted_only,
+        project_id: .None,
+        tag: f.tag.clone(),
+        tags: f.tags.clone(),
+        model: f.model.clone(),
+        character_id: f.character_id.clone(),
+        media_kind: f.media_kind.clone(),
+        sort_by: f.sort_by.clone(),
+        offset: f.offset,
+        limit: lim,
+    }
+    let matched: Vec<huiyu_workspace_core.ArtworkRecord> = []
+    {
+        let ns = ws.db.prepare(nsql) catch { e => fail map_sql_err(e) }
+        defer SqliteStmt.finalize(move ns)
+        for i in 0u64..binds.len() {
+            ns.bind_text((i + 1u64).to_i32(), binds[i]) catch { e => fail map_sql_err(e) }
+        }
+        loop {
+            let rc = ns.step() catch { e => fail map_sql_err(e) }
+            if rc != SQLITE_ROW { break }
+            let del_opt: Option<i64> = if ns.col_is_null(5i32) { .None } else { .Some(ns.col_i64(5i32)) }
+            let rec = huiyu_workspace_core.ArtworkRecord {
+                id_key: ns.col_text(0i32) catch { e => fail map_sql_err(e) },
+                id_json: ns.col_text(1i32) catch { e => fail map_sql_err(e) },
+                body_json: ns.col_text(2i32) catch { e => fail map_sql_err(e) },
+                revision: ns.col_i64(3i32),
+                created_at: ns.col_i64(4i32),
+                deleted_at: del_opt,
+                search_text: ns.col_text(6i32) catch { e => fail map_sql_err(e) },
+                project_ids: [],
+            }
+            if huiyu_workspace_core.matches_gallery_filter(rec, f_check) {
+                matched.push(rec)
+            }
+        }
+    }
+    let total = matched.len()
+    let start = if f.offset < total { f.offset } else { total }
+    let end = if start + lim < total { start + lim } else { total }
+    let items: Vec<huiyu_workspace_core.ArtworkRecord> = Vec.with_capacity(end - start)
+    for i in start..end {
+        let r = matched[i]
+        let pids = load_project_ids_for_artwork(mut ws.db, r.id_key)?
+        items.push(huiyu_workspace_core.ArtworkRecord {
+            id_key: r.id_key.clone(),
+            id_json: r.id_json.clone(),
+            body_json: r.body_json.clone(),
+            revision: r.revision,
+            created_at: r.created_at,
+            deleted_at: r.deleted_at,
+            search_text: r.search_text.clone(),
+            project_ids: pids,
+        })
+    }
+    let next_cursor: Option<str> = if end < total { .Some("${end}") } else { .None }
+    huiyu_workspace_core.GalleryPageResult {
+        total,
+        items,
+        next_cursor,
+    }
+}
+
 /// Losslessly merges `patch_json` into an artwork record with optimistic concurrency checking.
 pub fn WorkspaceDb.patch_artwork(
     mut ws: WorkspaceDb,

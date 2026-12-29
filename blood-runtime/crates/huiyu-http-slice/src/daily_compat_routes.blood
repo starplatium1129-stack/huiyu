@@ -1776,7 +1776,6 @@ pub fn register_daily_compat_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Post, "/api/stop", ROUTE_CONTROL_STOP)?
     b.add(.Get, "/api/voice/existing-profiles", ROUTE_VOICE_EXISTING_PROFILES)?
     b.add(.Get, "/api/voice/profiles", ROUTE_VOICE_PROFILES_LIST)?
-    b.add(.Post, "/api/tts-stream", ROUTE_VOICE_TTS_STREAM)?
     b.add(.Post, "/api/translate", ROUTE_VOICE_TRANSLATE)?
     b.add(.Post, "/api/speech-input/probe", ROUTE_SPEECH_INPUT_PROBE)?
     b.add(.Get, "/api/interrogate/setup/plan", ROUTE_INTERROGATE_SETUP_PLAN)?
@@ -1794,7 +1793,7 @@ pub fn register_daily_compat_routes(mut b: http.RouterBuilder) fails { http.Rout
 pub fn handle_daily_compat_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { DailyCompatService, ResourceSetupService, ControlLogService, VoiceService, SdRenderService, WorkspaceEnv, std.sys.Fs } {
+) -> Option<http.Outcome> needs { DailyCompatService, ResourceSetupService, ControlLogService, ChatHostService, VoiceService, SdRenderService, WorkspaceEnv, std.sys.Fs } {
     if meta.route_id < 11401u32 || meta.route_id > 11442u32 {
         return .None
     }
@@ -1955,18 +1954,30 @@ pub fn handle_daily_compat_route(
         }
     }
     if meta.route_id == ROUTE_VOICE_TRANSLATE {
-        let body = try {
-            let s = std.text.from_utf8_slice(req.body_bytes())?
-            std.json.decode<TranslateReqWire>(s)?
+        let body_str = try {
+            std.text.from_utf8_slice(req.body_bytes())?
         } catch {
             std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
-            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid translate json")))
         }
-        return .Some(.Reply(http.Response.json(200u16, TranslateRespWire {
-            ok: true,
-            translation: body.text.trim(),
-            engine: "passthrough-blood",
-        })))
+        let text = (extract_json_str_field(body_str, "text") ?? "").trim()
+        if text.is_empty() || text.len() > 6000u64 {
+            return .Some(.Reply(http.Response.error_json(400u16, "TRANSLATION_INVALID", "待翻译文本需在 1—2000 字之间")))
+        }
+        let target_lang = extract_json_str_field(body_str, "targetLanguage") ?? "ja"
+        let (ov_url, ov_model, ov_key) = extract_chat_config_overrides(body_str)
+        let sys_prompt = if target_lang == "ja" {
+            "你是专业的二次元轻小说台词翻译官。将用户输入的中文字句忠实翻译为自然口语化的日语配音台词。只输出日语译文，不要加任何解释、括号注音或引号。"
+        } else {
+            "Translate the user's dialogue faithfully and naturally into ${target_lang}. Output ONLY the translated text without explanations or quotes."
+        }
+        let messages_json = "[{\"role\":\"system\",\"content\":${std.json.encode(sys_prompt)}},{\"role\":\"user\",\"content\":${std.json.encode(text)}}]"
+        match ChatHostService.complete_chat_text(messages_json, ov_url, ov_model, ov_key, 45000i32) {
+            .Ok((translated, src_name, used_model)) => {
+                ControlLogService.push("info", "translate", "Translated text to ${target_lang} via ${src_name}/${used_model}")
+                return .Some(.Reply(ws_json_response(200u16, "{\"ok\":true,\"sourceLanguage\":\"zh\",\"targetLanguage\":${std.json.encode(target_lang)},\"translation\":${std.json.encode(translated.trim())},\"engine\":${std.json.encode(src_name)},\"model\":${std.json.encode(used_model)},\"segments\":[]}")))
+            }
+            .Err((st, code, msg)) => return .Some(.Reply(http.Response.error_json(st, code, msg)))
+        }
     }
     if meta.route_id == ROUTE_SPEECH_INPUT_PROBE {
         let body = try {

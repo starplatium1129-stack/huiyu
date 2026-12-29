@@ -15,6 +15,9 @@ const ROUTE_VOICE_TTS: u32 = 11206u32
 const ROUTE_VOICE_TEST_API: u32 = 11207u32
 const ROUTE_VOICE_UNLOAD: u32 = 11208u32
 const ROUTE_VOICE_IRODORI_PLAN: u32 = 11209u32
+const ROUTE_VOICE_TTS_GET: u32 = 11210u32
+const ROUTE_VOICE_TTS_STREAM_GET: u32 = 11211u32
+const ROUTE_VOICE_TTS_STREAM_POST: u32 = 11212u32
 
 const IRODORI_VERSION: str = "0.19.0"
 const IRODORI_PROTOCOL: u64 = 4u64
@@ -209,11 +212,30 @@ pub struct IrodoriInstallPlanResponse {
     pub sources: IrodoriSourcesWire
 }
 
+pub struct VoiceCacheItem {
+    pub key: str
+    pub output: VoiceSynthOutput
+}
+
 pub struct VoiceRuntimeState {
     pub last_device: str
     pub total_synthesized: u64
     pub last_synth_ms: u64
     pub seq: u64
+    pub cache: Vec<VoiceCacheItem>
+    pub cache_bytes: u64
+}
+
+pub struct VoiceSynthPlan {
+    pub cmd_line: str
+    pub out_wav: str
+    pub cache_key: str
+    pub engine: str
+    pub device: str
+    pub voice: str
+    pub emotion: str
+    pub reference_wav: str
+    pub vram_reserve: u64
 }
 
 pub struct VoiceSynthOutput {
@@ -227,6 +249,108 @@ pub struct VoiceSynthOutput {
     pub emotion: str
     pub reference_wav: str
     pub active_leases_after: u64
+}
+
+pub fn voice_cache_key_for(req: VoiceTtsRequestWire) -> str {
+    let v = if req.voice.is_empty() { "nene" } else { req.voice.clone() }
+    let e = if req.emotion.is_empty() { "auto" } else { req.emotion.clone() }
+    let l = if req.language.is_empty() { "ja" } else { req.language.clone() }
+    let sp = if req.speed.is_empty() { "1.0" } else { req.speed.clone() }
+    let st = if req.steps == 0u64 { 4u64 } else { req.steps }
+    "${v}|${e}|${l}|${sp}|${st}|${req.seed}|${req.text.trim()}"
+}
+
+pub fn parse_tts_query_request(query: str) -> VoiceTtsRequestWire {
+    let text = ws_query_param(query, "text") ?? ""
+    let voice = ws_query_param(query, "voice") ?? ws_query_param(query, "speaker") ?? "nene"
+    let emotion = ws_query_param(query, "emotion") ?? ""
+    let language = ws_query_param(query, "language") ?? ws_query_param(query, "lang") ?? "ja"
+    let speed = ws_query_param(query, "speed") ?? "1.0"
+    let device = ws_query_param(query, "device") ?? "auto"
+    let steps = match ws_query_param(query, "steps") {
+        .Some(v) => std.num.parse_u64(v) catch { std.Malformed { .. } => 4u64, std.Overflow { .. } => 4u64 }
+        .None => 4u64
+    }
+    let seed = match ws_query_param(query, "seed") {
+        .Some(v) => std.num.parse_u64(v) catch { std.Malformed { .. } => 42u64, std.Overflow { .. } => 42u64 }
+        .None => 42u64
+    }
+    VoiceTtsRequestWire {
+        text,
+        voice,
+        emotion,
+        language,
+        speed,
+        device,
+        steps,
+        seed,
+    }
+}
+
+pub fn extract_pcm_from_wav(wav_bytes: [u8]) -> Result<(Vec<u8>, u32, u64), str> {
+    let .Some(info) = huiyu_media_core.inspect_wave(wav_bytes, .PcmOnly) else {
+        return .Err("IRODORI_INVALID_WAV: output failed RIFF/WAVE PCM validation")
+    }
+    let rate = info.pcm_rate ?? 48000u32
+    let pcm_len = info.data_end - info.data_start
+    let duration_ms = if info.bytes_per_second > 0u64 {
+        (pcm_len * 1000u64) / info.bytes_per_second
+    } else {
+        0u64
+    }
+    let pcm = Vec.with_capacity<u8>(pcm_len)
+    for i in info.data_start..info.data_end {
+        pcm.push(wav_bytes[i])
+    }
+    .Ok((pcm, rate, duration_ms))
+}
+
+priv fn build_voice_http_response(
+    out: VoiceSynthOutput,
+    want_pcm: bool,
+    want_json: bool,
+    cache_hit: bool,
+) -> http.Response {
+    let cache_hdr = if cache_hit { "hit" } else { "miss" }
+    if want_json {
+        let b64 = ws_base64_encode(out.wav_bytes.view_of())
+        return http.Response.json(200u16, VoiceSynthJsonResponse {
+            ok: true,
+            audio_base64: b64,
+            extension: "wav",
+            bytes: out.wav_bytes.len(),
+            sample_rate: out.sample_rate,
+            duration_ms: out.duration_ms,
+            elapsed_ms: out.elapsed_ms,
+            engine: out.engine.clone(),
+            device: out.device.clone(),
+            voice: out.voice.clone(),
+            emotion: out.emotion.clone(),
+            reference_wav: out.reference_wav.clone(),
+            active_leases_after: out.active_leases_after,
+        })
+    }
+    if want_pcm {
+        match extract_pcm_from_wav(out.wav_bytes.view_of()) {
+            .Ok((pcm, rate, dur_ms)) => {
+                let hdrs = "X-Audio-Sample-Rate: ${rate}\r\nX-Audio-Channels: 1\r\nX-Audio-Format: pcm_s16le\r\nX-Voice-Stream: 1\r\nX-Voice-Queue-Wait: 0\r\nX-Tts-Cache: ${cache_hdr}\r\nX-Tts-Speculative: miss\r\nX-Voice-Engine: ${out.engine}\r\nX-Voice-Device: ${out.device}\r\nX-Voice-Duration-Ms: ${dur_ms}\r\nAccess-Control-Expose-Headers: X-Audio-Sample-Rate, X-Audio-Channels, X-Audio-Format, X-Tts-Cache, X-Tts-Speculative, X-Voice-Queue-Wait\r\nX-Accel-Buffering: no\r\nCache-Control: no-store\r\n"
+                return http.Response {
+                    status: 200u16,
+                    content_type: "audio/pcm",
+                    headers: hdrs,
+                    body: http.Body.Bytes(move pcm),
+                }
+            }
+            .Err(msg) => return http.Response.error_json(500u16, "VOICE_PCM_EXTRACT_FAILED", msg)
+        }
+    }
+    let hdrs = "X-Voice-Queue-Wait: 0\r\nX-Tts-Cache: ${cache_hdr}\r\nX-Tts-Speculative: miss\r\nX-Voice-Engine: ${out.engine}\r\nX-Voice-Device: ${out.device}\r\nX-Voice-Sample-Rate: ${out.sample_rate}\r\nX-Voice-Duration-Ms: ${out.duration_ms}\r\nAccess-Control-Expose-Headers: X-Tts-Cache, X-Tts-Speculative, X-Voice-Queue-Wait\r\nX-Accel-Buffering: no\r\nCache-Control: no-store\r\n"
+    http.Response {
+        status: 200u16,
+        content_type: "audio/wav",
+        headers: hdrs,
+        body: http.Body.Bytes(out.wav_bytes.clone()),
+    }
 }
 
 priv fn voice_file_exists(path: str) -> bool needs { std.sys.Fs } {
@@ -518,6 +642,9 @@ pub service VoiceService {
     fn prepare(req: VoicePrepareRequestWire) -> VoicePrepareResponseWire
     fn probe_irodori() -> IrodoriProbeResponseWire
     fn synthesize(req: VoiceTtsRequestWire) -> Result<VoiceSynthOutput, str>
+    fn cache_lookup(req: VoiceTtsRequestWire) -> Option<VoiceSynthOutput>
+    fn cache_store(key: str, out: VoiceSynthOutput)
+    fn build_synth_plan(req: VoiceTtsRequestWire) -> Result<VoiceSynthPlan, str>
     fn unload() -> VoiceUnloadResponse
     fn irodori_plan() -> IrodoriInstallPlanResponse
 }
@@ -740,7 +867,39 @@ priv fn new_voice_state() -> std.sync.Shared<std.sync.Mutex<VoiceRuntimeState>> 
         total_synthesized: 0u64,
         last_synth_ms: 0u64,
         seq: 0u64,
+        cache: [],
+        cache_bytes: 0u64,
     })
+}
+
+priv fn voice_quote_arg(s: str) -> str {
+    let esc = s.replace("\"", "\\\"")
+    "\"${esc}\""
+}
+
+priv fn voice_cache_insert_locked(mut s: VoiceRuntimeState, key: str, out: VoiceSynthOutput) {
+    let sz = out.wav_bytes.len()
+    if sz > 16_777_216u64 { return }
+    let next: Vec<VoiceCacheItem> = []
+    let next_bytes: u64 = 0u64
+    for i in 0u64..s.cache.len() {
+        if s.cache[i].key != key {
+            next_bytes += s.cache[i].output.wav_bytes.len()
+            next.push(s.cache[i].clone())
+        }
+    }
+    next.push(VoiceCacheItem { key: key.clone(), output: out.clone() })
+    next_bytes += sz
+    while next.len() > 60u64 || next_bytes > 48_000_000u64 {
+        if next.len() <= 1u64 { break }
+        let drop_sz = next[0].output.wav_bytes.len()
+        let trimmed = Vec.with_capacity<VoiceCacheItem>(next.len() - 1u64)
+        for i in 1u64..next.len() { trimmed.push(next[i].clone()) }
+        next = trimmed
+        next_bytes = if next_bytes >= drop_sz { next_bytes - drop_sz } else { 0u64 }
+    }
+    s.cache = next
+    s.cache_bytes = next_bytes
 }
 
 priv fn release_voice_state(move s: std.sync.Shared<std.sync.Mutex<VoiceRuntimeState>>) {
@@ -864,12 +1023,126 @@ pub layer VoiceService.Live: VoiceService
     }
 
     fn synthesize(req: VoiceTtsRequestWire) -> Result<VoiceSynthOutput, str> {
-        run_voice_synthesize(state, req)
+        let key = voice_cache_key_for(req)
+        let cached: Option<VoiceSynthOutput> = std.sync.Shared.with_mutex(state) { s =>
+            let found: Option<VoiceSynthOutput> = .None
+            for i in 0u64..s.cache.len() {
+                if s.cache[i].key == key {
+                    found = .Some(s.cache[i].output.clone())
+                    break
+                }
+            }
+            found
+        }
+        if cached is .Some(hit) {
+            return .Ok(hit)
+        }
+        let res = run_voice_synthesize(state, req)
+        if res is .Ok(out) {
+            std.sync.Shared.with_mutex(state) { mut s =>
+                voice_cache_insert_locked(mut s, key, out.clone())
+            }
+            return .Ok(out.clone())
+        }
+        res
+    }
+
+    fn cache_lookup(req: VoiceTtsRequestWire) -> Option<VoiceSynthOutput> {
+        let key = voice_cache_key_for(req)
+        std.sync.Shared.with_mutex(state) { s =>
+            let found: Option<VoiceSynthOutput> = .None
+            for i in 0u64..s.cache.len() {
+                if s.cache[i].key == key {
+                    found = .Some(s.cache[i].output.clone())
+                    break
+                }
+            }
+            found
+        }
+    }
+
+    fn cache_store(key: str, out: VoiceSynthOutput) {
+        std.sync.Shared.with_mutex(state) { mut s =>
+            s.total_synthesized += 1u64
+            s.last_synth_ms = out.elapsed_ms
+            s.last_device = out.device.clone()
+            voice_cache_insert_locked(mut s, key, out)
+        }
+    }
+
+    fn build_synth_plan(req: VoiceTtsRequestWire) -> Result<VoiceSynthPlan, str> {
+        let text = req.text.trim()
+        if text.is_empty() {
+            return .Err("VOICE_EMPTY_TEXT: text is required")
+        }
+        if text.len() > 2000u64 {
+            return .Err("VOICE_TEXT_TOO_LONG: text exceeds 2000 bytes")
+        }
+        let cfg = WorkspaceEnv.config()
+        let voice_root = discover_voice_root(cfg.models_dir)
+        let runner_path = discover_irodori_runner(cfg.models_dir)
+        let model_path = discover_irodori_model(voice_root)
+        if runner_path.is_empty() {
+            return .Err("IRODORI_RUNNER_MISSING: speech.exe not found")
+        }
+        if model_path.is_empty() {
+            return .Err("IRODORI_MODEL_MISSING: Irodori-TTS gguf not found")
+        }
+        let inferred_emo = if !req.emotion.is_empty() {
+            req.emotion.clone()
+        } else {
+            huiyu_chat.infer_irodori_cue_emotion(text) ?? "neutral"
+        }
+        let voice_id = if req.voice.is_empty() { "nene" } else { req.voice.clone() }
+        let ref_opt: Option<str> = match pick_reference_wav_from_config(cfg.runtime_root, voice_id, inferred_emo) {
+            .Some(p) => .Some(p)
+            .None => pick_reference_wav(voice_root, voice_id, inferred_emo)
+        }
+        let .Some(ref_wav) = ref_opt else {
+            return .Err("VOICE_REFERENCE_MISSING: no reference wav found for ${voice_id}")
+        }
+        let (seq_id, cached_dev) = std.sync.Shared.with_mutex(state) { mut s =>
+            s.seq += 1u64
+            (s.seq, s.last_device.clone())
+        }
+        let out_dir = if !cfg.workspace_dir.is_empty() {
+            std.path.join(cfg.workspace_dir, "tmp")
+        } else {
+            "runtime\\tmp"
+        }
+        let _ = ws_try_mkdir(out_dir)
+        let out_wav = std.path.join(out_dir, "blood-irodori-${std.sys.Clock.now()}-${seq_id}.wav")
+        let dev_arg = if !req.device.is_empty() && req.device != "auto" {
+            req.device.clone()
+        } else if !cached_dev.is_empty() && cached_dev != "cold" && cached_dev != "auto" {
+            cached_dev
+        } else {
+            "auto"
+        }
+        let steps_clamped = if req.steps == 0u64 { 4u64 } else if req.steps > 16u64 { 16u64 } else { req.steps }
+        let lang = if req.language.is_empty() { "ja" } else { req.language.clone() }
+        let speed_arg = if req.speed.is_empty() { "1.0" } else { req.speed.clone() }
+        let sec_flag = if req.max_seconds > 0u64 && req.max_seconds <= 60u64 { " --seconds ${req.max_seconds}" } else { "" }
+        let inst_flag = if !req.instructions.trim().is_empty() { " --instructions ${voice_quote_arg(req.instructions.trim())}" } else { "" }
+        let cmd_line = "${voice_quote_arg(runner_path)} tts ${voice_quote_arg(model_path)} -o ${voice_quote_arg(out_wav)} --device ${voice_quote_arg(dev_arg)} --threads 4 --steps ${steps_clamped} --add-voice ${voice_quote_arg("ref=${ref_wav}")} --voice ref --language ${voice_quote_arg(lang)} --seed ${req.seed} --speed ${voice_quote_arg(speed_arg)}${sec_flag}${inst_flag} -- ${voice_quote_arg(text)}"
+        .Ok(VoiceSynthPlan {
+            cmd_line,
+            out_wav,
+            cache_key: voice_cache_key_for(req),
+            engine: "irodori",
+            device: if dev_arg == "cpu" { "CPU" } else { "Vulkan0" },
+            voice: voice_id,
+            emotion: inferred_emo,
+            reference_wav: ref_wav,
+            vram_reserve: IRODORI_VRAM_RESERVE_BYTES,
+        })
     }
 
     fn unload() -> VoiceUnloadResponse {
         std.sync.Shared.with_mutex(state) { mut s =>
             s.last_device = "cold"
+            s.cache = []
+            s.cache_bytes = 0u64
         }
         let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
         VoiceUnloadResponse {
@@ -920,7 +1193,10 @@ pub fn register_voice_routes(mut b: http.RouterBuilder) fails { http.RouteConfli
     b.add(.Get, "/api/voice/voices", ROUTE_VOICE_VOICES)?
     b.add(.Post, "/api/voice/prepare", ROUTE_VOICE_PREPARE)?
     b.add(.Post, "/api/voice/irodori/probe", ROUTE_VOICE_IRODORI_PROBE)?
-    b.add(.Post, "/api/tts", ROUTE_VOICE_TTS)?
+    b.add_with_plan(.Post, "/api/tts", ROUTE_VOICE_TTS, http.BodyPlan.Worker {})?
+    b.add_with_plan(.Get, "/api/tts", ROUTE_VOICE_TTS_GET, http.BodyPlan.Worker {})?
+    b.add_with_plan(.Get, "/api/tts-stream", ROUTE_VOICE_TTS_STREAM_GET, http.BodyPlan.Worker {})?
+    b.add_with_plan(.Post, "/api/tts-stream", ROUTE_VOICE_TTS_STREAM_POST, http.BodyPlan.Worker {})?
     b.add(.Post, "/api/voice/test-api", ROUTE_VOICE_TEST_API)?
     b.add(.Post, "/api/voice/unload", ROUTE_VOICE_UNLOAD)?
     b.add(.Get, "/api/voice/setup/irodori/plan", ROUTE_VOICE_IRODORI_PLAN)?
@@ -957,53 +1233,37 @@ pub fn handle_voice_route(
     if meta.route_id == ROUTE_VOICE_IRODORI_PROBE {
         return .Some(.Reply(http.Response.json(200u16, VoiceService.probe_irodori())))
     }
-    if meta.route_id == ROUTE_VOICE_TTS || meta.route_id == ROUTE_VOICE_TEST_API {
-        let body_bytes = req.body_bytes()
-        let parsed = if body_bytes.len() == 0u64 {
-            VoiceTtsRequestWire { text: "こんにちは、今日もよろしくお願いします。" }
+    if meta.route_id == ROUTE_VOICE_TTS
+        || meta.route_id == ROUTE_VOICE_TTS_GET
+        || meta.route_id == ROUTE_VOICE_TTS_STREAM_GET
+        || meta.route_id == ROUTE_VOICE_TTS_STREAM_POST
+        || meta.route_id == ROUTE_VOICE_TEST_API
+    {
+        let query_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
+        let query = query_opt ?? ""
+        let parsed = if meta.route_id == ROUTE_VOICE_TTS_GET || meta.route_id == ROUTE_VOICE_TTS_STREAM_GET {
+            parse_tts_query_request(query)
         } else {
-            try {
-                let s = std.text.from_utf8_slice(body_bytes)?
-                std.json.decode<VoiceTtsRequestWire>(s)?
-            } catch {
-                std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
-                std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid tts json")))
+            let body_bytes = req.body_bytes()
+            if body_bytes.len() == 0u64 {
+                VoiceTtsRequestWire { text: "こんにちは、今日もよろしくお願いします。" }
+            } else {
+                try {
+                    let s = std.text.from_utf8_slice(body_bytes)?
+                    std.json.decode<VoiceTtsRequestWire>(s)?
+                } catch {
+                    std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+                    std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid tts json")))
+                }
             }
         }
-        let query_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
-        let want_json = meta.route_id == ROUTE_VOICE_TEST_API || match query_opt {
-            .Some(q) => parse_query_str(q, "format") == .Some("json")
-            .None => false
+        let want_pcm = meta.route_id == ROUTE_VOICE_TTS_STREAM_GET || meta.route_id == ROUTE_VOICE_TTS_STREAM_POST
+        let want_json = meta.route_id == ROUTE_VOICE_TEST_API || parse_query_str(query, "format") == .Some("json")
+        if VoiceService.cache_lookup(parsed) is .Some(hit) {
+            return .Some(.Reply(build_voice_http_response(hit, want_pcm, want_json, true)))
         }
         match VoiceService.synthesize(parsed) {
-            .Ok(out) => {
-                if want_json {
-                    let b64 = ws_base64_encode(out.wav_bytes.view_of())
-                    return .Some(.Reply(http.Response.json(200u16, VoiceSynthJsonResponse {
-                        ok: true,
-                        audio_base64: b64,
-                        extension: "wav",
-                        bytes: out.wav_bytes.len(),
-                        sample_rate: out.sample_rate,
-                        duration_ms: out.duration_ms,
-                        elapsed_ms: out.elapsed_ms,
-                        engine: out.engine,
-                        device: out.device,
-                        voice: out.voice,
-                        emotion: out.emotion,
-                        reference_wav: out.reference_wav,
-                        active_leases_after: out.active_leases_after,
-                    })))
-                }
-                let hdrs = "X-Voice-Queue-Wait: 0\r\nX-Voice-Engine: ${out.engine}\r\nX-Voice-Device: ${out.device}\r\nX-Voice-Sample-Rate: ${out.sample_rate}\r\nX-Voice-Duration-Ms: ${out.duration_ms}\r\n"
-                let resp = http.Response {
-                    status: 200u16,
-                    content_type: "audio/wav",
-                    headers: hdrs,
-                    body: http.Body.Bytes(move out.wav_bytes),
-                }
-                return .Some(.Reply(resp))
-            }
+            .Ok(out) => return .Some(.Reply(build_voice_http_response(out, want_pcm, want_json, false)))
             .Err(msg) => {
                 let status: u16 = if msg.starts_with("VOICE_EMPTY") || msg.starts_with("VOICE_TEXT") { 400u16 } else { 503u16 }
                 return .Some(.Reply(http.Response.error_json(status, "VOICE_SYNTH_FAILED", msg)))

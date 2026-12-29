@@ -216,6 +216,8 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             WorkspaceService.Live,
             StudioTaskService.Live,
             ChatHostService.Live,
+            ChatGptOAuthService.Live,
+            ChatStreamService.Live,
             MultiModelService.Live,
             VoiceService.Live,
             VideoService.Live,

@@ -94,5 +94,21 @@ test "Streaming SHA-256, safetensors/GGUF binary header parser, and async exec r
         let snap = NetRuntime.exec_poll(h)
         assert(snap.is_terminal() && snap.state == 1u64 && snap.exit_code == 0i32)
         assert(snap.output.contains("blood-exec-ok"))
+
+        // 5. CSPRNG random bytes & streaming append_file
+        let r1 = NetRuntime.random_bytes(32u64)?
+        let r2 = NetRuntime.random_bytes(32u64)?
+        assert(r1.len() == 32u64 && r1 != r2)
+
+        let ap = std.path.join(tmp, "huiyu_append_test.bin")
+        let _ = try { std.sys.Fs.remove(ap)?; true } catch { std.sys.IoError { .. } => false }
+        defer {
+            let _ = try { std.sys.Fs.remove(ap)?; true } catch { std.sys.IoError { .. } => false }
+        }
+        let s1 = NetRuntime.append_file(ap, std.bytes.of_str("ab").view_of())?
+        let s2 = NetRuntime.append_file(ap, std.bytes.of_str("c").view_of())?
+        assert(s1 == 2u64 && s2 == 3u64)
+        let (ahex, asz) = NetRuntime.sha256_file(ap)?
+        assert(asz == 3u64 && ahex == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
     }
 }

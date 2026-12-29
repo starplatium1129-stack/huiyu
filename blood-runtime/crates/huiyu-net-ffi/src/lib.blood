@@ -60,6 +60,22 @@ pub extern service NetNative {
     fn exec_cancel(handle: u64) -> i32 = "huiyu_net_exec_cancel"
     fn exec_wait(handle: u64, timeout_ms: u32) -> i32 = "huiyu_net_exec_wait"
     fn exec_close(handle: u64) = "huiyu_net_exec_close"
+    fn async_stream_start(
+        @ptr method_ptr: [u8], method_len: i32,
+        @ptr host_ptr: [u8], host_len: i32,
+        port: u16,
+        @ptr path_ptr: [u8], path_len: i32,
+        @ptr headers_ptr: [u8], headers_len: i32,
+        @ptr body_ptr: [u8], body_len: i32,
+        connect_ms: i32, recv_ms: i32,
+        flags: u32,
+        @ptr mut out_handle: [u64],
+    ) -> i32 = "huiyu_net_async_stream_start"
+    fn async_stream_pull(handle: u64, @ptr mut dst: [u8], cap: i32, @ptr mut out_u64_2: [u64]) -> i32 = "huiyu_net_async_stream_pull"
+    fn async_stream_cancel(handle: u64) -> i32 = "huiyu_net_async_stream_cancel"
+    fn async_stream_close(handle: u64) = "huiyu_net_async_stream_close"
+    fn random_bytes(@ptr mut out: [u8], len: i32) -> i32 = "huiyu_net_random_bytes"
+    fn append_file(@ptr path_ptr: [u8], path_len: i32, @ptr data: [u8], data_len: i32, @ptr mut out_sz: [u64]) -> i32 = "huiyu_net_append_file"
 }
 
 /// Linear WinHTTP stream handle: callers MUST release it via `NetStream.close(move s)` (e.g. `defer`).
@@ -141,6 +157,13 @@ pub struct ExecPollSnapshot {
     pub exit_code: i32
     pub elapsed_ms: u64
     pub output: str
+}
+
+@derive(Copy, Eq, Show)
+pub struct AsyncStreamPullResult {
+    pub bytes_read: u64
+    pub state: u64      // 0=running, 1=done, 2=failed, 3=cancelled
+    pub http_status: u16
 }
 
 pub fn ExecPollSnapshot.is_terminal(snap: ExecPollSnapshot) -> bool {
@@ -607,6 +630,12 @@ pub service NetRuntime {
     fn exec_cancel(handle: u64) -> bool
     fn exec_wait(handle: u64, timeout_ms: u32) -> bool
     fn exec_close(handle: u64)
+    fn async_stream_start(req: StreamRequest) -> u64 fails { NetError }
+    fn async_stream_pull(handle: u64, mut dst: [u8]) -> AsyncStreamPullResult
+    fn async_stream_cancel(handle: u64) -> bool
+    fn async_stream_close(handle: u64)
+    fn random_bytes(len: u64) -> Vec<u8> fails { NetError }
+    fn append_file(path: str, data: [u8]) -> u64 fails { NetError }
 }
 
 priv fn process_sse_line(
@@ -974,5 +1003,82 @@ pub layer NetRuntime.Native: NetRuntime needs { NetNative } {
 
     fn exec_close(handle: u64) {
         NetNative.exec_close(handle)
+    }
+
+    fn async_stream_start(req: StreamRequest) -> u64 fails { NetError } {
+        let parsed = parse_outbound_url(req.url, req.allow_loopback_http)?
+        verify_dns_public_if_remote(parsed)?
+        let method_b = std.bytes.of_str(req.method)
+        let host_b = std.bytes.of_str(parsed.host)
+        let path_b = std.bytes.of_str(parsed.path_and_query)
+        let hdr_b = std.bytes.of_str(req.headers)
+        let body_b = std.bytes.of_str(req.body)
+        let dummy: [u8; 1] = [0u8]
+        let flags: u32 = (if parsed.is_https { 1u32 } else { 0u32 })
+            | (if req.disallow_redirects { 2u32 } else { 0u32 })
+        let out_h: [u64; 1] = [0u64]
+        let rc = NetNative.async_stream_start(
+            method_b.view_of(), method_b.len().to_i32(),
+            host_b.view_of(), host_b.len().to_i32(),
+            parsed.port,
+            path_b.view_of(), path_b.len().to_i32(),
+            if hdr_b.is_empty() { dummy[0u64..1u64] } else { hdr_b.view_of() }, hdr_b.len().to_i32(),
+            if body_b.is_empty() { dummy[0u64..1u64] } else { body_b.view_of() }, body_b.len().to_i32(),
+            req.connect_timeout_ms, req.recv_timeout_ms,
+            flags,
+            mut out_h,
+        )
+        if rc != 0i32 || out_h[0u64] == 0u64 {
+            fail NetError.upstream("ASYNC_STREAM_START_FAILED", "启动异步 WinHTTP 流失败 (rc=${rc})")
+        }
+        out_h[0u64]
+    }
+
+    fn async_stream_pull(handle: u64, mut dst: [u8]) -> AsyncStreamPullResult {
+        let u2: [u64; 2] = [0u64; 2]
+        let n = NetNative.async_stream_pull(handle, mut dst, dst.len().to_i32(), mut u2)
+        AsyncStreamPullResult {
+            bytes_read: if n > 0i32 { n.to_u64() } else { 0u64 },
+            state: u2[0u64],
+            http_status: u2[1u64].to_u16(),
+        }
+    }
+
+    fn async_stream_cancel(handle: u64) -> bool {
+        NetNative.async_stream_cancel(handle) != 0i32
+    }
+
+    fn async_stream_close(handle: u64) {
+        NetNative.async_stream_close(handle)
+    }
+
+    fn random_bytes(len: u64) -> Vec<u8> fails { NetError } {
+        if len == 0u64 || len > 4096u64 {
+            fail NetError.invalid("random_bytes 长度必须在 1..=4096 之间")
+        }
+        let buf = Vec.filled<u8>(len, 0u8)
+        let rc = NetNative.random_bytes(mut buf.items.slice_mut(0u64, len), len.to_i32())
+        if rc != 0i32 {
+            fail NetError.upstream("CSPRNG_FAILED", "Windows CNG 随机数生成失败 (rc=${rc})")
+        }
+        buf
+    }
+
+    fn append_file(path: str, data: [u8]) -> u64 fails { NetError } {
+        if path.trim().is_empty() {
+            fail NetError.invalid("append_file: path 不能为空")
+        }
+        let pb = std.bytes.of_str(path)
+        let dummy: [u8; 1] = [0u8]
+        let out_sz: [u64; 1] = [0u64]
+        let rc = NetNative.append_file(
+            pb.view_of(), pb.len().to_i32(),
+            if data.is_empty() { dummy[0u64..1u64] } else { data }, data.len().to_i32(),
+            mut out_sz,
+        )
+        if rc != 0i32 {
+            fail NetError.upstream("APPEND_FILE_FAILED", "追加文件块失败 (rc=${rc})")
+        }
+        out_sz[0u64]
     }
 }

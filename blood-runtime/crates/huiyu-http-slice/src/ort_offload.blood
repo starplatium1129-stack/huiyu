@@ -39,6 +39,7 @@ priv linear struct PendingOrtOffload {
 priv enum OffloadExecKind {
     Extract7z
     VideoExport
+    VoiceTts
 }
 
 priv linear struct PendingExecOffload {
@@ -52,6 +53,13 @@ priv linear struct PendingExecOffload {
     pub tmp_list_path: str
     pub encoder_name: str
     pub fast_copy: bool
+    pub voice_cache_key: str = ""
+    pub voice_id: str = ""
+    pub voice_emotion: str = ""
+    pub voice_ref_wav: str = ""
+    pub voice_device: str = ""
+    pub want_pcm: bool = false
+    pub want_json: bool = false
 }
 
 priv linear struct OrtOffloadStore {
@@ -702,7 +710,13 @@ pub service OrtOffloadService {
 }
 
 priv fn is_offload_exec_route(route_id: u32) -> bool {
-    route_id == ROUTE_RES_EXTRACT_7Z || route_id == ROUTE_VIDEO_EXPORT || route_id == ROUTE_VIDEO_CONCAT
+    route_id == ROUTE_RES_EXTRACT_7Z
+        || route_id == ROUTE_VIDEO_EXPORT
+        || route_id == ROUTE_VIDEO_CONCAT
+        || route_id == ROUTE_VOICE_TTS
+        || route_id == ROUTE_VOICE_TTS_GET
+        || route_id == ROUTE_VOICE_TTS_STREAM_GET
+        || route_id == ROUTE_VOICE_TTS_STREAM_POST
 }
 
 priv fn quote_win_arg(s: str) -> str {
@@ -722,7 +736,76 @@ priv fn submit_offload_exec_route(
     huiyu_gpu_ffi.GpuRuntime,
     huiyu_net_ffi.NetRuntime,
     VideoService,
+    VoiceService,
 } {
+    if meta.route_id == ROUTE_VOICE_TTS
+        || meta.route_id == ROUTE_VOICE_TTS_GET
+        || meta.route_id == ROUTE_VOICE_TTS_STREAM_GET
+        || meta.route_id == ROUTE_VOICE_TTS_STREAM_POST
+    {
+        let query_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
+        let query = query_opt ?? ""
+        let parsed = if meta.route_id == ROUTE_VOICE_TTS_GET || meta.route_id == ROUTE_VOICE_TTS_STREAM_GET {
+            parse_tts_query_request(query)
+        } else {
+            let bs = req.body_bytes()
+            if bs.len() == 0u64 {
+                VoiceTtsRequestWire { text: "こんにちは、今日もよろしくお願いします。" }
+            } else {
+                try {
+                    let s = std.text.from_utf8_slice(bs)?
+                    std.json.decode<VoiceTtsRequestWire>(s)?
+                } catch {
+                    std.Malformed { .. } => return .Err(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body"))
+                    std.json.Bad { .. } => return .Err(http.Response.error_json(400u16, "BAD_JSON", "invalid tts json"))
+                }
+            }
+        }
+        let want_pcm = meta.route_id == ROUTE_VOICE_TTS_STREAM_GET || meta.route_id == ROUTE_VOICE_TTS_STREAM_POST
+        let want_json = parse_query_str(query, "format") == .Some("json")
+        if VoiceService.cache_lookup(parsed) is .Some(hit) {
+            return .Err(build_voice_http_response(hit, want_pcm, want_json, true))
+        }
+        let plan = match VoiceService.build_synth_plan(parsed) {
+            .Ok(p) => p
+            .Err(msg) => {
+                let st_code: u16 = if msg.starts_with("VOICE_EMPTY") || msg.starts_with("VOICE_TEXT") { 400u16 } else { 503u16 }
+                return .Err(http.Response.error_json(st_code, "VOICE_SYNTH_FAILED", msg))
+            }
+        }
+        let lease = try {
+            huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Voice(.Irodori), plan.vram_reserve)?
+        } catch {
+            huiyu_gpu_ffi.GpuError { message, .. } => return .Err(http.Response.error_json(503u16, "VOICE_VRAM_LEASE_FAILED", message))
+        }
+        let h = try {
+            huiyu_net_ffi.NetRuntime.exec_start(plan.cmd_line, "", 180000u32)?
+        } catch {
+            huiyu_net_ffi.NetError { message, .. } => {
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                return .Err(http.Response.error_json(503u16, "VOICE_EXEC_FAILED", message))
+            }
+        }
+        return .Ok(PendingExecOffload {
+            conn,
+            kind: .VoiceTts,
+            exec_handle: h,
+            lease: .Some(move lease),
+            dest_dir: "",
+            entries: [],
+            out_path: plan.out_wav,
+            tmp_list_path: "",
+            encoder_name: plan.engine,
+            fast_copy: false,
+            voice_cache_key: plan.cache_key,
+            voice_id: plan.voice,
+            voice_emotion: plan.emotion,
+            voice_ref_wav: plan.reference_wav,
+            voice_device: plan.device,
+            want_pcm,
+            want_json,
+        })
+    }
     let body_str = try {
         std.text.from_utf8_slice(req.body_bytes())?
     } catch {
@@ -901,26 +984,37 @@ priv fn submit_offload_exec_route(
     })
 }
 
+priv struct CompletedExecMeta {
+    pub dest_dir: str
+    pub entries: Vec<str>
+    pub out_path: str
+    pub tmp_list_path: str
+    pub encoder_name: str
+    pub fast_copy: bool
+    pub voice_cache_key: str
+    pub voice_id: str
+    pub voice_emotion: str
+    pub voice_ref_wav: str
+    pub voice_device: str
+    pub want_pcm: bool
+    pub want_json: bool
+}
+
 priv fn build_completed_exec_reply(
     kind: OffloadExecKind,
     snap: huiyu_net_ffi.ExecPollSnapshot,
-    dest_dir: str,
-    entries: Vec<str>,
-    out_path: str,
-    tmp_list_path: str,
-    encoder_name: str,
-    fast_copy: bool,
-) -> http.Response needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime } {
-    if !tmp_list_path.is_empty() {
-        let _ = try { std.sys.Fs.remove(tmp_list_path)?; true } catch { std.sys.IoError { .. } => false }
+    meta: CompletedExecMeta,
+) -> http.Response needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, VoiceService } {
+    if !meta.tmp_list_path.is_empty() {
+        let _ = try { std.sys.Fs.remove(meta.tmp_list_path)?; true } catch { std.sys.IoError { .. } => false }
     }
     match kind {
         .Extract7z => {
             if snap.state != 1u64 {
                 return http.Response.error_json(400u16, "ARCHIVE_EXTRACT_FAILED", "archive extraction failed (state=${snap.state}, rc=${snap.exit_code}): ${snap.output}")
             }
-            for i in 0u64..entries.len() {
-                let full = std.path.join(dest_dir, entries[i])
+            for i in 0u64..meta.entries.len() {
+                let full = std.path.join(meta.dest_dir, meta.entries[i])
                 let st_opt: Option<std.sys.Stat> = try { .Some(std.sys.Fs.lstat(full)?) } catch { std.sys.IoError { .. } => .None }
                 if st_opt is .Some(st) {
                     if st.kind == .Symlink {
@@ -929,13 +1023,13 @@ priv fn build_completed_exec_reply(
                     }
                 }
             }
-            ws_json_response(200u16, "{\"ok\":true,\"extractedEntries\":${entries.len()},\"destDir\":${std.json.encode(dest_dir)},\"elapsedMs\":${snap.elapsed_ms}}")
+            ws_json_response(200u16, "{\"ok\":true,\"extractedEntries\":${meta.entries.len()},\"destDir\":${std.json.encode(meta.dest_dir)},\"elapsedMs\":${snap.elapsed_ms}}")
         }
         .VideoExport => {
             if snap.state != 1u64 {
                 return http.Response.error_json(400u16, "VIDEO_EXPORT_FAILED", "ffmpeg failed (state=${snap.state}, rc=${snap.exit_code}): ${snap.output}")
             }
-            let out_bytes_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(out_path)?) } catch { std.sys.IoError { .. } => .None }
+            let out_bytes_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(meta.out_path)?) } catch { std.sys.IoError { .. } => .None }
             let .Some(out_bytes) = out_bytes_opt else {
                 return http.Response.error_json(400u16, "VIDEO_EXPORT_FAILED", "VIDEO_OUTPUT_MISSING")
             }
@@ -947,10 +1041,10 @@ priv fn build_completed_exec_reply(
             let active_after = huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases
             http.Response.json(200u16, VideoExportResponseWire {
                 ok: true,
-                output_path: out_path.clone(),
+                output_path: meta.out_path.clone(),
                 bytes: out_bytes.len(),
-                encoder: encoder_name.clone(),
-                fast_copy,
+                encoder: meta.encoder_name.clone(),
+                fast_copy: meta.fast_copy,
                 width: pw,
                 height: ph,
                 fps: pfps,
@@ -959,12 +1053,45 @@ priv fn build_completed_exec_reply(
                 active_leases_after: active_after,
             })
         }
+        .VoiceTts => {
+            defer {
+                let _ = try { std.sys.Fs.remove(meta.out_path)?; true } catch { std.sys.IoError { .. } => false }
+            }
+            if snap.state != 1u64 {
+                return http.Response.error_json(503u16, "VOICE_SYNTH_FAILED", "Irodori speech.exe failed (state=${snap.state}, rc=${snap.exit_code}): ${snap.output}")
+            }
+            let wav_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(meta.out_path)?) } catch { std.sys.IoError { .. } => .None }
+            let .Some(wav_bytes) = wav_opt else {
+                return http.Response.error_json(503u16, "VOICE_OUTPUT_MISSING", "synthesized wav missing")
+            }
+            let .Some(info) = huiyu_media_core.inspect_wave(wav_bytes.view_of(), .PcmOnly) else {
+                return http.Response.error_json(503u16, "VOICE_INVALID_WAV", "output failed RIFF/WAVE PCM validation")
+            }
+            let rate = info.pcm_rate ?? 48000u32
+            let pcm_len = info.data_end - info.data_start
+            let dur_ms = if info.bytes_per_second > 0u64 { (pcm_len * 1000u64) / info.bytes_per_second } else { 0u64 }
+            let active_after = huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases
+            let out_obj = VoiceSynthOutput {
+                wav_bytes,
+                sample_rate: rate,
+                duration_ms: dur_ms,
+                elapsed_ms: snap.elapsed_ms,
+                engine: meta.encoder_name.clone(),
+                device: meta.voice_device.clone(),
+                voice: meta.voice_id.clone(),
+                emotion: meta.voice_emotion.clone(),
+                reference_wav: meta.voice_ref_wav.clone(),
+                active_leases_after: active_after,
+            }
+            VoiceService.cache_store(meta.voice_cache_key, out_obj)
+            build_voice_http_response(out_obj, meta.want_pcm, meta.want_json, false)
+        }
     }
 }
 
 priv fn poll_pending_offloads_locked(
     mut st: OrtOffloadStore,
-) -> bool needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, OrtService } {
+) -> bool needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, OrtService, VoiceService } {
     let completed_any = false
     if st.pending.len() > 0u64 {
         let old = std.mem.replace(mut st.pending, Vec.new_linear<PendingOrtOffload>())
@@ -1003,6 +1130,7 @@ priv fn poll_pending_offloads_locked(
                 let PendingExecOffload {
                     conn, kind, exec_handle, lease, dest_dir, entries,
                     out_path, tmp_list_path, encoder_name, fast_copy,
+                    voice_cache_key, voice_id, voice_emotion, voice_ref_wav, voice_device, want_pcm, want_json,
                 } = item
                 huiyu_net_ffi.NetRuntime.exec_close(exec_handle)
                 match lease {
@@ -1010,7 +1138,23 @@ priv fn poll_pending_offloads_locked(
                     .None => {}
                 }
                 let resp = build_completed_exec_reply(
-                    kind, snap, dest_dir, entries, out_path, tmp_list_path, encoder_name, fast_copy,
+                    kind,
+                    snap,
+                    CompletedExecMeta {
+                        dest_dir,
+                        entries,
+                        out_path,
+                        tmp_list_path,
+                        encoder_name,
+                        fast_copy,
+                        voice_cache_key,
+                        voice_id,
+                        voice_emotion,
+                        voice_ref_wav,
+                        voice_device,
+                        want_pcm,
+                        want_json,
+                    },
                 )
                 st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
                 completed_any = true
@@ -1044,6 +1188,7 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
     huiyu_net_ffi.NetRuntime,
     OrtService,
     VideoService,
+    VoiceService,
 } {
     let store: std.sync.Shared<std.sync.Mutex<OrtOffloadStore>> = new_ort_offload_shared()
     defer release_ort_offload_shared(move store)

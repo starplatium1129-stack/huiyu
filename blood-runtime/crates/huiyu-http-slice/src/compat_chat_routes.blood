@@ -21,6 +21,14 @@ const ROUTE_CHAT_CARD_AVATAR: u32 = 10812u32
 const ROUTE_CHAT_CARDS_POST: u32 = 10813u32
 const ROUTE_CHAT_CARD_DEL: u32 = 10814u32
 const ROUTE_CHAT_CHATGPT_MODELS: u32 = 10815u32
+const ROUTE_CHAT_CARDS_CREATE: u32 = 10816u32
+const ROUTE_CHAT_CARD_PUT: u32 = 10817u32
+const ROUTE_CHAT_CARD_EXPORT: u32 = 10818u32
+const ROUTE_CHAT_CARD_LORE: u32 = 10819u32
+const ROUTE_CHAT_SUMMARIZE: u32 = 10829u32
+const ROUTE_CHAT_ILLUSTRATE: u32 = 10830u32
+const ROUTE_CHAT_SEARCH: u32 = 10831u32
+const ROUTE_CGPT_AUTH_CALLBACK_GET: u32 = 10832u32
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
@@ -143,9 +151,18 @@ pub struct ChatHostSummary {
     pub provider_type: str
 }
 
+@derive(Eq, Show)
+pub struct ChatUpstreamTarget {
+    pub url: str
+    pub auth_headers: str
+    pub model: str
+    pub allow_loopback: bool
+}
+
 pub service ChatHostService {
     fn handle_request(route_id: u32, param0: str, body: Vec<u8>) -> http.Response
     fn status_summary() -> ChatHostSummary
+    fn resolve_host_upstream(override_url: str, override_model: str, override_key: str) -> Result<ChatUpstreamTarget, (u16, str, str)>
     fn complete_chat_text(
         messages_json: str,
         override_api_url: str,
@@ -447,6 +464,35 @@ pub layer ChatHostService.Live: ChatHostService needs { std.sys.Fs, std.sys.Cloc
         }
     }
 
+    fn resolve_host_upstream(override_url: str, override_model: str, override_key: str) -> Result<ChatUpstreamTarget, (u16, str, str)> {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            chat_ensure_loaded(mut st)
+            let eff_url = if !override_url.trim().is_empty() { override_url.trim() } else { st.saved.api_url.trim() }
+            let eff_model = if !override_model.trim().is_empty() { override_model.trim() } else { st.saved.model.trim() }
+            let eff_key = if !override_key.trim().is_empty() {
+                override_key.trim()
+            } else {
+                chat_decrypt_key(st.saved.api_key_dpapi_hex)
+            }
+            if eff_url.is_empty() {
+                return .Err((400u16, "CHAT_NOT_CONFIGURED", "尚未配置对话 API，请先在设置中填写 API 地址与密钥"))
+            }
+            let target_url = build_chat_endpoint_url(eff_url)
+            let auth_headers = if !eff_key.is_empty() {
+                "Content-Type: application/json\r\nAuthorization: Bearer ${eff_key}\r\n"
+            } else {
+                "Content-Type: application/json\r\n"
+            }
+            let allow_loopback = target_url.starts_with("http://127.0.0.1") || target_url.starts_with("http://localhost")
+            .Ok(ChatUpstreamTarget {
+                url: target_url,
+                auth_headers,
+                model: eff_model,
+                allow_loopback,
+            })
+        }
+    }
+
     fn complete_chat_text(
         messages_json: str,
         override_api_url: str,
@@ -506,6 +552,127 @@ pub layer ChatHostService.Live: ChatHostService needs { std.sys.Fs, std.sys.Cloc
     }
 }
 
+// --- Non-Blocking `http.Outcome.Pull` Streaming Proxy Manager for `POST /api/chat` ---
+
+@derive(Copy)
+priv struct ActiveChatPull {
+    pub flight_raw: u64
+    pub conn_raw: u64
+    pub stream_handle: u64
+}
+
+priv struct ChatPullStore {
+    pub next_flight: u64
+    pub active: Vec<ActiveChatPull>
+}
+
+priv fn new_chat_pull_shared() -> std.sync.Shared<std.sync.Mutex<ChatPullStore>> {
+    std.sync.Shared.new_mutex(ChatPullStore {
+        next_flight: 1u64,
+        active: [],
+    })
+}
+
+priv fn release_chat_pull_shared(move s: std.sync.Shared<std.sync.Mutex<ChatPullStore>>) needs { huiyu_net_ffi.NetRuntime } {
+    std.sync.Shared.with_mutex(s) { mut st =>
+        for i in 0u64..st.active.len() {
+            huiyu_net_ffi.NetRuntime.async_stream_close(st.active[i].stream_handle)
+        }
+        st.active = []
+    }
+    std.sync.Shared.release_mutex(move s)
+}
+
+pub service ChatStreamService {
+    fn open_pull(conn: http.ConnId, req: huiyu_net_ffi.StreamRequest) -> Result<http.FlightId, huiyu_net_ffi.NetError>
+    fn pull_chunk(flight: http.FlightId, mut out: std.bytes.Bytes) -> http.PullStep
+    fn cancel_conn(conn: http.ConnId)
+}
+
+pub layer ChatStreamService.Live: ChatStreamService needs { huiyu_net_ffi.NetRuntime } {
+    let shared: std.sync.Shared<std.sync.Mutex<ChatPullStore>> = new_chat_pull_shared()
+    defer release_chat_pull_shared(move shared)
+
+    fn open_pull(conn: http.ConnId, req: huiyu_net_ffi.StreamRequest) -> Result<http.FlightId, huiyu_net_ffi.NetError> {
+        let h = try {
+            huiyu_net_ffi.NetRuntime.async_stream_start(req)?
+        } catch {
+            e => return .Err(e)
+        }
+        let fid_raw = std.sync.Shared.with_mutex(shared) { mut st =>
+            let f = st.next_flight
+            st.next_flight = f + 1u64
+            st.active.push(ActiveChatPull {
+                flight_raw: f,
+                conn_raw: http.ConnId.raw(conn),
+                stream_handle: h,
+            })
+            f
+        }
+        .Ok(http.FlightId.new(fid_raw))
+    }
+
+    fn pull_chunk(flight: http.FlightId, mut out: std.bytes.Bytes) -> http.PullStep {
+        let fraw = http.FlightId.raw(flight)
+        let handle_opt: Option<u64> = std.sync.Shared.with_mutex(shared) { st =>
+            for i in 0u64..st.active.len() {
+                if st.active[i].flight_raw == fraw {
+                    return .Some(st.active[i].stream_handle)
+                }
+            }
+            Option.None
+        }
+        let .Some(h) = handle_opt else { return .Done }
+        let buf: [u8; 16384] = [0u8; 16384]
+        let pr = huiyu_net_ffi.NetRuntime.async_stream_pull(h, mut buf)
+        if pr.bytes_read > 0u64 {
+            out.push_bytes(buf[0u64..pr.bytes_read])
+            return .More
+        }
+        if pr.state == 0u64 {
+            return .Wait
+        }
+        // Terminal state (1=done, 2=failed, 3=cancelled): close handle & remove slot
+        let removed_h: Option<u64> = std.sync.Shared.with_mutex(shared) { mut st =>
+            let kept: Vec<ActiveChatPull> = []
+            let found: Option<u64> = .None
+            for i in 0u64..st.active.len() {
+                if st.active[i].flight_raw == fraw {
+                    found = .Some(st.active[i].stream_handle)
+                } else {
+                    kept.push(st.active[i])
+                }
+            }
+            st.active = kept
+            found
+        }
+        if removed_h is .Some(rh) {
+            huiyu_net_ffi.NetRuntime.async_stream_close(rh)
+        }
+        if pr.state == 1u64 { .Done } else { .Abort }
+    }
+
+    fn cancel_conn(conn: http.ConnId) {
+        let craw = http.ConnId.raw(conn)
+        let to_close: Vec<u64> = std.sync.Shared.with_mutex(shared) { mut st =>
+            let kept: Vec<ActiveChatPull> = []
+            let closing: Vec<u64> = []
+            for i in 0u64..st.active.len() {
+                if st.active[i].conn_raw == craw {
+                    closing.push(st.active[i].stream_handle)
+                } else {
+                    kept.push(st.active[i])
+                }
+            }
+            st.active = kept
+            closing
+        }
+        for i in 0u64..to_close.len() {
+            huiyu_net_ffi.NetRuntime.async_stream_close(to_close[i])
+        }
+    }
+}
+
 pub fn register_compat_chat_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
     b.add(.Get, "/api/chat-status", ROUTE_CHAT_STATUS)?
     b.add(.Get, "/api/chat-provider/host-config", ROUTE_CHAT_HOST_GET)?
@@ -515,26 +682,156 @@ pub fn register_compat_chat_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Post, "/api/chat", ROUTE_CHAT_COMPLETIONS)?
     b.add(.Get, "/api/chat/cards", ROUTE_CHAT_CARDS)?
     b.add(.Post, "/api/chat/cards", ROUTE_CHAT_CARDS_POST)?
+    b.add(.Post, "/api/chat/cards/create", ROUTE_CHAT_CARDS_CREATE)?
     b.add(.Get, "/api/chat/cards/{id}", ROUTE_CHAT_CARD_GET)?
+    b.add(.Put, "/api/chat/cards/{id}", ROUTE_CHAT_CARD_PUT)?
     b.add(.Get, "/api/chat/cards/{id}/avatar", ROUTE_CHAT_CARD_AVATAR)?
+    b.add(.Get, "/api/chat/cards/{id}/export", ROUTE_CHAT_CARD_EXPORT)?
+    b.add(.Post, "/api/chat/cards/{id}/lore-match", ROUTE_CHAT_CARD_LORE)?
     b.add(.Delete, "/api/chat/cards/{id}", ROUTE_CHAT_CARD_DEL)?
+    b.add(.Post, "/api/chat/summarize", ROUTE_CHAT_SUMMARIZE)?
+    b.add(.Post, "/api/chat/illustrate-prompt", ROUTE_CHAT_ILLUSTRATE)?
+    b.add(.Post, "/api/chat/search", ROUTE_CHAT_SEARCH)?
     b.add(.Get, "/api/chat/muse/status", ROUTE_CHAT_MUSE_STATUS)?
     b.add(.Get, "/api/chat/chatgpt/status", ROUTE_CHAT_CHATGPT_STATUS)?
     b.add(.Get, "/api/chat/chatgpt/models", ROUTE_CHAT_CHATGPT_MODELS)?
+    b.add(.Post, "/api/chat/chatgpt/auth/start", ROUTE_CGPT_AUTH_START)?
+    b.add(.Post, "/api/chat/chatgpt/auth/cancel", ROUTE_CGPT_AUTH_CANCEL)?
+    b.add(.Post, "/api/chat/chatgpt/auth/callback", ROUTE_CGPT_AUTH_CALLBACK)?
+    b.add(.Get, "/api/chat/chatgpt/auth/callback", ROUTE_CGPT_AUTH_CALLBACK_GET)?
+    b.add(.Post, "/api/chat/chatgpt/accounts/select", ROUTE_CGPT_ACCT_SELECT)?
+    b.add(.Post, "/api/chat/chatgpt/accounts/model", ROUTE_CGPT_ACCT_MODEL)?
+    b.add(.Post, "/api/chat/chatgpt/usage/resume", ROUTE_CGPT_USAGE_RESUME)?
+    b.add(.Post, "/api/chat/chatgpt/accounts/remove", ROUTE_CGPT_ACCT_REMOVE)?
+    b.add(.Post, "/api/chat/chatgpt/welcome-confirm", ROUTE_CGPT_WELCOME)?
+    b.add(.Post, "/api/chat/chatgpt/sign-out", ROUTE_CGPT_SIGN_OUT)?
 }
 
 pub fn handle_compat_chat_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { ChatHostService } {
-    if meta.route_id < 10801u32 || meta.route_id > 10815u32 {
+) -> Option<http.Outcome> needs { ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_net_ffi.NetRuntime, huiyu_sqlite_ffi.ChatCardsStore, ControlLogService } {
+    if meta.route_id < 10801u32 || meta.route_id > 10835u32 {
         return .None
     }
     let param0 = req.param(0u64) ?? ""
+    let q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
+    let query = q_opt ?? ""
+    let content_type = req.header("content-type") ?? ""
     let body_slice = req.body_bytes()
     let body: Vec<u8> = Vec.with_capacity(body_slice.len())
     for i in 0u64..body_slice.len() {
         body.push(body_slice[i])
     }
+
+    // 1. Unified Cloud ChatGPT OAuth Provider routes
+    if meta.route_id == ROUTE_CHAT_CHATGPT_STATUS
+        || meta.route_id == ROUTE_CHAT_CHATGPT_MODELS
+        || (meta.route_id >= 10820u32 && meta.route_id <= 10828u32)
+        || meta.route_id == ROUTE_CGPT_AUTH_CALLBACK_GET
+    {
+        let eff_rid = if meta.route_id == ROUTE_CGPT_AUTH_CALLBACK_GET { ROUTE_CGPT_AUTH_CALLBACK } else { meta.route_id }
+        return .Some(.Reply(ChatGptOAuthService.handle_request(eff_rid, query, body)))
+    }
+
+    // 2. PNG/JSON Character Card V1/V2/V3 import, create, update, export, and recursive Lorebook
+    if meta.route_id == ROUTE_CHAT_CARDS_POST || meta.route_id == ROUTE_CHAT_CARDS_CREATE {
+        return .Some(.Reply(handle_card_import_or_create(body.view_of(), content_type, .None)))
+    }
+    if meta.route_id == ROUTE_CHAT_CARD_PUT {
+        return .Some(.Reply(handle_card_import_or_create(body.view_of(), content_type, .Some(param0))))
+    }
+    if meta.route_id == ROUTE_CHAT_CARD_EXPORT {
+        return .Some(.Reply(handle_card_export(param0, query)))
+    }
+    if meta.route_id == ROUTE_CHAT_CARD_LORE {
+        let bs_opt: Option<str> = try { .Some(std.text.from_utf8_slice(body.view_of())?) } catch { std.Malformed { .. } => .None }
+        return .Some(.Reply(handle_card_lore_match(param0, bs_opt ?? "{}")))
+    }
+
+    // 3. Chat Helper Routes (`summarize`, `illustrate-prompt`, `search`)
+    if meta.route_id == ROUTE_CHAT_SUMMARIZE {
+        let bs_opt: Option<str> = try { .Some(std.text.from_utf8_slice(body.view_of())?) } catch { std.Malformed { .. } => .None }
+        return .Some(.Reply(handle_chat_summarize(bs_opt ?? "{}")))
+    }
+    if meta.route_id == ROUTE_CHAT_ILLUSTRATE {
+        let bs_opt: Option<str> = try { .Some(std.text.from_utf8_slice(body.view_of())?) } catch { std.Malformed { .. } => .None }
+        return .Some(.Reply(handle_chat_illustrate_prompt(bs_opt ?? "{}")))
+    }
+    if meta.route_id == ROUTE_CHAT_SEARCH {
+        let bs_opt: Option<str> = try { .Some(std.text.from_utf8_slice(body.view_of())?) } catch { std.Malformed { .. } => .None }
+        return .Some(.Reply(handle_chat_search(bs_opt ?? "{}")))
+    }
+
+    // 4. Non-blocking Pull-Streaming `POST /api/chat` (unified Cloud API + ChatGPT OAuth)
+    if meta.route_id == ROUTE_CHAT_COMPLETIONS {
+        let body_str = try {
+            std.text.from_utf8_slice(body.view_of())?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8")))
+        }
+        let provider = extract_json_str_field(body_str, "provider") ?? ""
+        let wants_stream = dc_extract_bool_or(body_str, "stream", true)
+        let (target_url, auth_headers, allow_local, fwd_body) = if provider == "chatgpt" {
+            let cid_opt = extract_json_str_field(body_str, "clientId")
+            match ChatGptOAuthService.resolve_active_bearer(cid_opt) {
+                .Ok((api_base, sel_model, bearer)) => {
+                    let url = build_chat_endpoint_url(api_base)
+                    let hdrs = "Content-Type: application/json\r\nAuthorization: Bearer ${bearer}\r\n"
+                    let allow_lb = url.starts_with("http://127.0.0.1") || url.starts_with("http://localhost")
+                    let patched = if extract_json_str_field(body_str, "model").is_none() && !sel_model.is_empty() {
+                        huiyu_workspace_core.merge_json_objects(body_str, "{\"model\":${std.json.encode(sel_model)}}", false)
+                    } else {
+                        body_str.clone()
+                    }
+                    (url, hdrs, allow_lb, patched)
+                }
+                .Err((st, code, msg)) => return .Some(.Reply(http.Response.error_json(st, code, msg)))
+            }
+        } else {
+            let (ov_url, ov_model, ov_key) = extract_chat_config_overrides(body_str)
+            match ChatHostService.resolve_host_upstream(ov_url, ov_model, ov_key) {
+                .Ok(t) => {
+                    let patched = if extract_json_str_field(body_str, "model").is_none() && !t.model.is_empty() {
+                        huiyu_workspace_core.merge_json_objects(body_str, "{\"model\":${std.json.encode(t.model)}}", false)
+                    } else {
+                        body_str.clone()
+                    }
+                    (t.url, t.auth_headers, t.allow_loopback, patched)
+                }
+                .Err((st, code, msg)) => return .Some(.Reply(http.Response.error_json(st, code, msg)))
+            }
+        }
+
+        let stream_req = huiyu_net_ffi.StreamRequest {
+            method: "POST",
+            url: target_url,
+            headers: auth_headers,
+            body: fwd_body,
+            connect_timeout_ms: 15000i32,
+            recv_timeout_ms: 90000i32,
+            allow_loopback_http: allow_local,
+        }
+        match ChatStreamService.open_pull(meta.conn_id, stream_req) {
+            .Ok(flight) => {
+                let head = if wants_stream {
+                    http.ResponseHead.sse()
+                } else {
+                    let base = http.ResponseHead.ok()
+                    try {
+                        base.with_content_type("application/json; charset=utf-8")?
+                    } catch {
+                        http.InvalidHeader.EmptyName => return .Some(.Reply(http.Response.error_json(500u16, "HEADER_ERROR", "empty header name")))
+                        http.InvalidHeader.BadNameByte { .. } => return .Some(.Reply(http.Response.error_json(500u16, "HEADER_ERROR", "bad header name byte")))
+                        http.InvalidHeader.BadValueByte { .. } => return .Some(.Reply(http.Response.error_json(500u16, "HEADER_ERROR", "bad header value byte")))
+                        http.InvalidHeader.EmptyBearerToken => return .Some(.Reply(http.Response.error_json(500u16, "HEADER_ERROR", "empty bearer token")))
+                    }
+                }
+                return .Some(.Pull { head, flight })
+            }
+            .Err(err) => return .Some(.Reply(http.Response.error_json(err.status, err.code, err.message)))
+        }
+    }
+
     .Some(.Reply(ChatHostService.handle_request(meta.route_id, param0, body)))
 }

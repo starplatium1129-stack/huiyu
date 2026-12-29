@@ -91,7 +91,38 @@ priv struct PendingUpload {
     pub expected_sha256: str
     pub expected_bytes: u64
     pub artwork_json: str
-    pub data: Vec<u8>
+    pub part_path: str
+    pub written_bytes: u64
+}
+
+priv fn ws_safe_upload_part_path(root: str, op_id: str) -> str needs { std.sys.Fs } {
+    let raw = std.bytes.of_str(op_id)
+    let out = std.bytes.Bytes.with_capacity(80u64)
+    let limit = if raw.len() > 80u64 { 80u64 } else { raw.len() }
+    for i in 0u64..limit {
+        let b = raw[i]
+        let ok = (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9') || b == '-' || b == '_' || b == '.'
+        if ok {
+            out.push_byte(b)
+        } else {
+            out.push_byte('_')
+        }
+    }
+    let clean = out.to_str() catch { std.Malformed { .. } => "op" }
+    let stem = if clean.is_empty() || clean == "." || clean == ".." { "op" } else { clean }
+    let tmp_dir = std.path.join(root, "tmp")
+    let _ = ws_try_mkdir(tmp_dir)
+    std.path.join(tmp_dir, "upload-${stem}.part")
+}
+
+priv fn ws_remove_quiet(path: str) needs { std.sys.Fs } {
+    if path.is_empty() { return () }
+    let _ = try {
+        std.sys.Fs.remove(path)?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
 }
 
 priv struct WorkspaceRuntimeState {
@@ -719,12 +750,8 @@ priv fn ws_dispatch(
 
     if route_id == ROUTE_WS_GALLERY_CATALOG {
         let proj = ws_query_param(query, "projection") ?? ""
-        let rev = try { huiyu_sqlite_ffi.WorkspaceStore.revision()? } catch { e => return ws_db_err_response(e) }
-        let all = try { huiyu_sqlite_ffi.WorkspaceStore.list_all_artworks()? } catch { e => return ws_db_err_response(e) }
-        let facets = huiyu_workspace_core.compute_gallery_facets(all.view_of())
-        let (_, projects) = try { huiyu_sqlite_ffi.WorkspaceStore.list_projects()? } catch { e => return ws_db_err_response(e) }
-
         if proj == "counts" {
+            let facets = try { huiyu_sqlite_ffi.WorkspaceStore.gallery_counts_fast()? } catch { e => return ws_db_err_response(e) }
             let out = std.bytes.Bytes.with_capacity(256u64)
             out.push_str("{\"result\":{\"total\":")
             out.push_u64(facets.total_live)
@@ -745,6 +772,11 @@ priv fn ws_dispatch(
             let s = out.to_str() catch { std.Malformed { .. } => "{\"result\":{\"total\":0,\"characters\":[]}}" }
             return ws_json_response(200u16, s)
         }
+
+        let rev = try { huiyu_sqlite_ffi.WorkspaceStore.revision()? } catch { e => return ws_db_err_response(e) }
+        let all = try { huiyu_sqlite_ffi.WorkspaceStore.list_all_artworks()? } catch { e => return ws_db_err_response(e) }
+        let facets = huiyu_workspace_core.compute_gallery_facets(all.view_of())
+        let (_, projects) = try { huiyu_sqlite_ffi.WorkspaceStore.list_projects()? } catch { e => return ws_db_err_response(e) }
 
         let out = std.bytes.Bytes.with_capacity(512u64)
         out.push_str("{\"result\":{\"revision\":")
@@ -808,8 +840,7 @@ priv fn ws_dispatch(
         let filter = huiyu_workspace_core.parse_gallery_filter(query_obj, cursor_opt, limit_opt)
 
         let rev = try { huiyu_sqlite_ffi.WorkspaceStore.revision()? } catch { e => return ws_db_err_response(e) }
-        let all = try { huiyu_sqlite_ffi.WorkspaceStore.list_all_artworks()? } catch { e => return ws_db_err_response(e) }
-        let page = huiyu_workspace_core.query_gallery_page(all.view_of(), filter)
+        let page = try { huiyu_sqlite_ffi.WorkspaceStore.query_artworks_indexed(filter)? } catch { e => return ws_db_err_response(e) }
 
         let out = std.bytes.Bytes.with_capacity(512u64)
         out.push_str("{\"result\":{\"revision\":")
@@ -835,12 +866,11 @@ priv fn ws_dispatch(
 
     if route_id == ROUTE_WS_RECENT_INDEX {
         let rev = try { huiyu_sqlite_ffi.WorkspaceStore.revision()? } catch { e => return ws_db_err_response(e) }
-        let all = try { huiyu_sqlite_ffi.WorkspaceStore.list_all_artworks()? } catch { e => return ws_db_err_response(e) }
         let lim = match ws_query_param(query, "candidateLimit") {
             .Some(v) => std.num.parse_u64(v) catch { std.Malformed { .. } => 24u64, std.Overflow { .. } => 24u64 }
             .None => 24u64
         }
-        let page = huiyu_workspace_core.query_gallery_page(all.view_of(), huiyu_workspace_core.GalleryFilter { limit: lim })
+        let page = try { huiyu_sqlite_ffi.WorkspaceStore.query_artworks_indexed(huiyu_workspace_core.GalleryFilter { limit: lim })? } catch { e => return ws_db_err_response(e) }
         let out = std.bytes.Bytes.with_capacity(512u64)
         out.push_str("{\"result\":{\"revision\":")
         out.push_i64(rev)
@@ -898,13 +928,16 @@ priv fn ws_dispatch(
             .Some(v) => std.num.parse_u64(v) catch { std.Malformed { .. } => 0u64, std.Overflow { .. } => 0u64 }
             .None => 0u64
         }
-        let all = try { huiyu_sqlite_ffi.WorkspaceStore.list_all_artworks()? } catch { e => return ws_db_err_response(e) }
-        let page = huiyu_workspace_core.query_gallery_page(all.view_of(), huiyu_workspace_core.GalleryFilter {
-            include_deleted: inc_del,
-            deleted_only: del_only,
-            offset: off,
-            limit: lim,
-        })
+        let page = try {
+            huiyu_sqlite_ffi.WorkspaceStore.query_artworks_indexed(huiyu_workspace_core.GalleryFilter {
+                include_deleted: inc_del,
+                deleted_only: del_only,
+                offset: off,
+                limit: lim,
+            })?
+        } catch {
+            e => return ws_db_err_response(e)
+        }
         let out = std.bytes.Bytes.with_capacity(512u64)
         out.push_str("{\"result\":{\"items\":[")
         for i in 0u64..page.items.len() {
@@ -1163,6 +1196,12 @@ priv fn ws_dispatch(
         let expected = extract_json_u64_field(media_raw, "bytes") ?? 0u64
         let art_raw = extract_raw_json_field(body_str, "artwork") ?? ""
         let kind_name = if route_id == ROUTE_WS_SAVE_PREPARE { "prepareSave" } else { "prepareMedia" }
+        let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+        let part_path = ws_safe_upload_part_path(root, param0)
+        if st.pending.remove(param0) is .Some(prev) {
+            ws_remove_quiet(prev.part_path)
+        }
+        ws_remove_quiet(part_path)
         st.pending.insert(param0.clone(), PendingUpload {
             operation_id: param0.clone(),
             kind: kind_name.clone(),
@@ -1171,7 +1210,8 @@ priv fn ws_dispatch(
             expected_sha256: expected_sha,
             expected_bytes: expected,
             artwork_json: art_raw,
-            data: [],
+            part_path,
+            written_bytes: 0u64,
         })
         let json = "{\"result\":{\"operationId\":${std.json.encode(param0)},\"kind\":${std.json.encode(kind_name)},\"state\":\"prepared\",\"media\":{\"alias\":${std.json.encode(alias)},\"mime\":${std.json.encode(mime)},\"bytes\":${expected},\"writtenBytes\":0}}}"
         return ws_json_response(200u16, json)
@@ -1181,25 +1221,52 @@ priv fn ws_dispatch(
         let .Some(up) = st.pending.remove(param0) else {
             return http.Response.error_json(404u16, "UPLOAD_NOT_FOUND", "upload operation not found")
         }
-        for i in 0u64..body.len() {
-            up.data.push(body[i])
+        let append_ok: Result<u64, str> = try {
+            let n = huiyu_net_ffi.NetRuntime.append_file(up.part_path, body.view_of())?
+            Result.Ok(n)
+        } catch {
+            huiyu_net_ffi.NetError { message, .. } => Result.Err(message)
         }
-        let written = up.data.len()
-        st.pending.insert(param0.clone(), up)
-        return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(param0)},\"writtenBytes\":${written}}}")
+        match append_ok {
+            .Ok(new_total_bytes) => {
+                up.written_bytes = new_total_bytes
+                let written = up.written_bytes
+                st.pending.insert(param0.clone(), up)
+                return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(param0)},\"writtenBytes\":${written}}}")
+            }
+            .Err(msg) => {
+                st.pending.insert(param0.clone(), up)
+                return http.Response.error_json(503u16, "UPLOAD_WRITE_FAILED", msg)
+            }
+        }
     }
 
     if route_id == ROUTE_WS_SAVE_COMMIT || route_id == ROUTE_WS_MEDIA_COMMIT {
         let .Some(up) = st.pending.remove(param0) else {
             return http.Response.error_json(404u16, "UPLOAD_NOT_FOUND", "upload operation not found")
         }
-        if up.expected_bytes > 0u64 && up.data.len() != up.expected_bytes {
-            return http.Response.error_json(400u16, "BYTE_LENGTH_MISMATCH", "uploaded byte count ${up.data.len()} != expected ${up.expected_bytes}")
+        let part_cleanup = up.part_path.clone()
+        defer ws_remove_quiet(part_cleanup)
+
+        if up.expected_bytes > 0u64 && up.written_bytes != up.expected_bytes {
+            return http.Response.error_json(400u16, "BYTE_LENGTH_MISMATCH", "uploaded byte count ${up.written_bytes} != expected ${up.expected_bytes}")
         }
-        let actual_sha = try {
-            huiyu_net_ffi.NetRuntime.sha256_hex(up.data.view_of())?
+        if up.written_bytes == 0u64 && !ws_path_exists(up.part_path) {
+            let empty_slice: Vec<u8> = []
+            let _ = try {
+                let _ = huiyu_net_ffi.NetRuntime.append_file(up.part_path, empty_slice.view_of())?
+                true
+            } catch {
+                huiyu_net_ffi.NetError { .. } => false
+            }
+        }
+        let (actual_sha, actual_disk_bytes) = try {
+            huiyu_net_ffi.NetRuntime.sha256_file(up.part_path)?
         } catch {
             huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "SHA256_FAILED", message)
+        }
+        if up.expected_bytes > 0u64 && actual_disk_bytes != up.expected_bytes {
+            return http.Response.error_json(400u16, "BYTE_LENGTH_MISMATCH", "disk byte count ${actual_disk_bytes} != expected ${up.expected_bytes}")
         }
         if !up.expected_sha256.is_empty() && huiyu_workspace_core.ascii_to_lower(up.expected_sha256) != huiyu_workspace_core.ascii_to_lower(actual_sha) {
             return http.Response.error_json(400u16, "SHA256_MISMATCH", "uploaded content sha256 mismatch")
@@ -1216,12 +1283,23 @@ priv fn ws_dispatch(
         }
         let abs_path = std.path.join(root, rel_path)
         if !ws_path_exists(abs_path) {
-            if !ws_try_write_bytes(abs_path, up.data) {
-                return http.Response.error_json(503u16, "MEDIA_WRITE_FAILED", "failed to persist media bytes")
+            let moved = try {
+                std.sys.Fs.rename(up.part_path, abs_path)?
+                true
+            } catch {
+                std.sys.IoError { .. } => try {
+                    std.sys.Fs.copy_file(up.part_path, abs_path)?
+                    true
+                } catch {
+                    std.sys.IoError { .. } => false
+                }
+            }
+            if !moved {
+                return http.Response.error_json(503u16, "MEDIA_WRITE_FAILED", "failed to persist media file")
             }
         }
         try {
-            huiyu_sqlite_ffi.WorkspaceStore.put_media(up.alias, actual_sha, up.mime, up.data.len(), rel_path)?
+            huiyu_sqlite_ffi.WorkspaceStore.put_media(up.alias, actual_sha, up.mime, actual_disk_bytes, rel_path)?
         } catch {
             e => return ws_db_err_response(e)
         }
@@ -1236,7 +1314,9 @@ priv fn ws_dispatch(
     }
 
     if route_id == ROUTE_WS_SAVE_ABORT {
-        let _ = st.pending.remove(param0)
+        if st.pending.remove(param0) is .Some(up) {
+            ws_remove_quiet(up.part_path)
+        }
         return ws_json_response(200u16, "{\"result\":{\"operationId\":${std.json.encode(param0)},\"kind\":\"abortSave\",\"state\":\"aborted\"}}")
     }
 

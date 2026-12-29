@@ -83,6 +83,8 @@ pub service WorkspaceStore {
     fn get_artwork(id_str: str) -> Option<huiyu_workspace_core.ArtworkRecord> fails { WorkspaceDbError }
     fn list_all_artworks() -> Vec<huiyu_workspace_core.ArtworkRecord> fails { WorkspaceDbError }
     fn search_artworks_fts(terms: Vec<str>, limit: u64) -> Vec<huiyu_workspace_core.ArtworkRecord> fails { WorkspaceDbError }
+    fn query_artworks_indexed(filter: huiyu_workspace_core.GalleryFilter) -> huiyu_workspace_core.GalleryPageResult fails { WorkspaceDbError }
+    fn gallery_counts_fast() -> huiyu_workspace_core.GalleryCatalogFacets fails { WorkspaceDbError }
     fn patch_artwork(id_str: str, patch_json: str, expected_rev: Option<i64>) -> i64 fails { WorkspaceDbError }
     fn soft_delete_artwork(id_str: str, expected_rev: Option<i64>, now_ms: i64) -> i64 fails { WorkspaceDbError }
     fn restore_artwork(id_str: str, expected_rev: Option<i64>) -> i64 fails { WorkspaceDbError }
@@ -255,6 +257,26 @@ pub layer WorkspaceStore.Native(
         std.sync.Shared.with_mutex(slot_shared) { mut slot =>
             let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
             let res: Result<Vec<huiyu_workspace_core.ArtworkRecord>, WorkspaceDbError> = try { Result.Ok(wdb.search_artworks_fts(terms.view_of(), limit)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn query_artworks_indexed(filter: huiyu_workspace_core.GalleryFilter) -> huiyu_workspace_core.GalleryPageResult fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<huiyu_workspace_core.GalleryPageResult, WorkspaceDbError> = try { Result.Ok(wdb.query_artworks_indexed(filter)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn gallery_counts_fast() -> huiyu_workspace_core.GalleryCatalogFacets fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<huiyu_workspace_core.GalleryCatalogFacets, WorkspaceDbError> = try { Result.Ok(wdb.gallery_counts_fast()?) } catch { e => Result.Err(e) }
             put_ws_db(mut slot, move wdb)
             match res { .Ok(v) => v, .Err(e) => fail e }
         }
