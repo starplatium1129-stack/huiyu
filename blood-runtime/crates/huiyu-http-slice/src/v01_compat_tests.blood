@@ -1,5 +1,9 @@
 namespace huiyu_http_slice
 
+priv fn v01_test_models_dir() -> str needs { std.sys.Env } {
+    std.sys.Env.var("HUIYU_MODELS_DIR") ?? "E:\\code\\2\\lora\\AI\\inference\\models"
+}
+
 test "DPAPI chat host config encrypts API keys on disk and serves status/config contracts cleanly" {
     provide {
         std.sys.SystemEnv,
@@ -14,7 +18,7 @@ test "DPAPI chat host config encrypts API keys on disk and serves status/config 
         defer close_temp_dir(move tmp)
         let cfg = WorkspaceConfig {
             workspace_dir: tmp.path().clone(),
-            models_dir: DEFAULT_MODELS_DIR,
+            models_dir: v01_test_models_dir(),
             workspace_id: "blood-v01",
             runtime_epoch: "epoch-dpapi-1",
             workspace_token: "blood_v01_workspace_session_token_000000001",
@@ -68,7 +72,6 @@ test "StudioTaskService persists tasks, enforces requestKey idempotency, crash-r
         huiyu_sd_cpp_ffi.SdRuntime.Native,
         huiyu_ort_ffi.OrtNative,
         huiyu_ort_ffi.OrtRuntime.Native,
-        SdRenderService.Live,
         OrtService.Live,
     } {
         let tmp = std.r#test.TempDir.with_prefix("huiyu-tasks-p01-")?
@@ -76,7 +79,7 @@ test "StudioTaskService persists tasks, enforces requestKey idempotency, crash-r
         let tok = "blood_p01_workspace_session_token_000000002"
         let cfg1 = WorkspaceConfig {
             workspace_dir: tmp.path().clone(),
-            models_dir: DEFAULT_MODELS_DIR,
+            models_dir: v01_test_models_dir(),
             workspace_id: "blood-p01",
             runtime_epoch: "epoch-studio-1",
             workspace_token: tok.clone(),
@@ -85,12 +88,14 @@ test "StudioTaskService persists tasks, enforces requestKey idempotency, crash-r
         let running_tid = ""
         provide {
             WorkspaceEnv.Fixed(cfg1.clone()),
+            SdRenderService.Live,
             huiyu_sqlite_ffi.WorkspaceStore.Native(cfg1.workspace_dir.clone(), cfg1.workspace_id.clone(), cfg1.runtime_epoch.clone()),
             StudioTaskService.Live,
         } {
             let anima_st = resp_body_str(StudioTaskService.handle_request(ROUTE_ANIMA_STATUS, "", "", "", .None, []))
             assert anima_st.contains("\"provider\":\"native\"")
-            assert anima_st.contains("2x-AnimeSharpV2_MoSR_Sharp")
+            assert anima_st.contains("4xNomos2_hq_mosr")
+            assert !anima_st.contains("\"Remacri\"")
 
             let manga_st = resp_body_str(StudioTaskService.handle_request(ROUTE_MANGA_STATUS, "", "", "", .None, []))
             assert manga_st.contains("d0eb8dcc6c45274e3eee118ff0dabe05b56039b9")
@@ -131,7 +136,7 @@ test "StudioTaskService persists tasks, enforces requestKey idempotency, crash-r
         // 3. Simulate crash & restart with a new runtime_epoch -> unsettled running task MUST become interrupted (never auto-resubmitted)
         let cfg2 = WorkspaceConfig {
             workspace_dir: tmp.path().clone(),
-            models_dir: DEFAULT_MODELS_DIR,
+            models_dir: v01_test_models_dir(),
             workspace_id: "blood-p01",
             runtime_epoch: "epoch-studio-2",
             workspace_token: tok.clone(),
@@ -139,6 +144,7 @@ test "StudioTaskService persists tasks, enforces requestKey idempotency, crash-r
         }
         provide {
             WorkspaceEnv.Fixed(cfg2.clone()),
+            SdRenderService.Live,
             huiyu_sqlite_ffi.WorkspaceStore.Native(cfg2.workspace_dir.clone(), cfg2.workspace_id.clone(), cfg2.runtime_epoch.clone()),
             StudioTaskService.Live,
         } {
@@ -149,6 +155,118 @@ test "StudioTaskService persists tasks, enforces requestKey idempotency, crash-r
             // Explicit user resume creates a fresh task & settles the interrupted record
             let resumed = resp_body_str(StudioTaskService.handle_request(ROUTE_TASKS_RESUME, running_tid, "", "", .Some(tok), []))
             assert resumed.contains("\"retryOfTaskId\":${std.json.encode(running_tid)}")
+        }
+    }
+}
+
+test "B1-1/B1-2 custom Anima assets CRUD, lease conflict, unknown fields, prompt LoRA/style parser, and Remacri rejection" {
+    provide {
+        std.sys.SystemEnv,
+        std.sys.SystemFs,
+        std.sys.Clock.Live,
+        huiyu_net_ffi.NetNative,
+        huiyu_net_ffi.NetRuntime.Native,
+        huiyu_gpu_ffi.GpuNative,
+        huiyu_gpu_ffi.GpuRuntime.Native,
+        huiyu_sd_cpp_ffi.SdCppNative,
+        huiyu_sd_cpp_ffi.SdRuntime.Native,
+    } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-b1-custom-")?
+        defer close_temp_dir(move tmp)
+        let loras_dir = std.path.join(tmp.path(), "loras")
+        let krea_dir = std.path.join(loras_dir, "krea2")
+        std.sys.Fs.make_dir_all(krea_dir)?
+        let fake_lora = std.path.join(loras_dir, "my_char.safetensors")
+        let fake_style1 = std.path.join(krea_dir, "BArtstyle-KREA2-V2-1024.safetensors")
+        let fake_style2 = std.path.join(krea_dir, "krea2_darkbrush.safetensors")
+        let fake_ckpt = std.path.join(tmp.path(), "my_anima_ckpt.safetensors")
+        std.sys.Fs.write(fake_lora, std.bytes.of_str("dummy-lora-bytes"))?
+        std.sys.Fs.write(fake_style1, std.bytes.of_str("dummy-style1-bytes"))?
+        std.sys.Fs.write(fake_style2, std.bytes.of_str("dummy-style2-bytes"))?
+        std.sys.Fs.write(fake_ckpt, std.bytes.of_str("dummy-ckpt-bytes"))?
+
+        let cfg = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
+            models_dir: std.path.join(tmp.path(), "models"),
+            workspace_id: "b1-test",
+            runtime_epoch: "epoch-b1-1",
+            workspace_token: "",
+            port: 18829u16,
+        }
+        provide { WorkspaceEnv.Fixed(cfg), SdRenderService.Live } {
+            // 1. Custom model CRUD with optimistic lease & unknown-field preservation
+            let post_resp = handle_custom_asset_mutate(CustomAssetMutateInput {
+                is_model: true,
+                op: "create",
+                body_str: "{\"id\":\"custom-anima-1\",\"label\":\"My Anima\",\"sourcePath\":${std.json.encode(fake_ckpt)},\"customExtra\":\"keep-me\"}",
+            })
+            assert post_resp.status == 201u16
+            let post_str = resp_body_str(post_resp)
+            assert post_str.contains("\"customExtra\":\"keep-me\"")
+            let .Some(asset_obj) = extract_raw_json_field(post_str, "asset") else { assert false; return }
+            let lease1 = extract_json_str_field(asset_obj, "lease") ?? ""
+            assert !lease1.is_empty()
+
+            // Stale lease MUST return 409 ASSET_LEASE_MISMATCH
+            let bad_lease = handle_custom_asset_mutate(CustomAssetMutateInput {
+                is_model: true,
+                op: "patch",
+                path_id: "custom-anima-1",
+                body_str: "{\"label\":\"Oops\",\"lease\":\"wrong-lease\"}",
+            })
+            assert bad_lease.status == 409u16
+
+            // Valid lease preserves unknown fields across PATCH
+            let patch_ok = handle_custom_asset_mutate(CustomAssetMutateInput {
+                is_model: true,
+                op: "patch",
+                path_id: "custom-anima-1",
+                body_str: "{\"label\":\"Renamed Anima\",\"lease\":${std.json.encode(lease1)}}",
+            })
+            assert patch_ok.status == 200u16
+            let patch_str = resp_body_str(patch_ok)
+            assert patch_str.contains("\"label\":\"Renamed Anima\"")
+            assert patch_str.contains("\"customExtra\":\"keep-me\"")
+            assert lookup_custom_anima_model("custom-anima-1").is_some()
+
+            // 2. build_sd_request_from_body: empty default negative, <lora:...> strip, sentinel steps/cfg, styleLoras, Remacri reject
+            let paths = DirectJobPaths {
+                models_root: std.path.join(tmp.path(), "models"),
+                loras_root: loras_dir.clone(),
+                uploads_dir: tmp.path().clone(),
+            }
+            let r_anima = build_sd_request_from_body(
+                "{\"modelId\":\"anima-miaomiao-v1.6-sdcpp\",\"prompt\":\"1girl, <lora:my_char:0.85>, blue sky\"}",
+                paths,
+                1000i64,
+            )
+            let .Ok(req_a) = r_anima else { assert false; return }
+            assert req_a.negative_prompt == ""
+            assert req_a.steps == -1i32
+            assert req_a.cfg < 0.0f64
+            assert !req_a.prompt.contains("<lora:")
+            assert req_a.loras.len() == 1u64
+
+            let r_krea = build_sd_request_from_body(
+                "{\"modelId\":\"krea2-turbo-int8-convrot\",\"prompt\":\"1girl\",\"styleLoraId\":\"bartstyle\",\"styleLoraStrength\":0.8,\"secondaryStyleLoraId\":\"darkbrush\",\"secondaryStyleLoraStrength\":0.6}",
+                paths,
+                1000i64,
+            )
+            let .Ok(req_k) = r_krea else { assert false; return }
+            assert req_k.loras.len() == 2u64
+            assert req_k.prompt.contains("azure youth anime style")
+            assert req_k.prompt.contains("monochrome ink wash style")
+
+            let r_remacri = build_sd_request_from_body(
+                "{\"modelId\":\"anima-miaomiao-v1.6-sdcpp\",\"prompt\":\"1girl\",\"hiresFix\":true,\"hiresUpscaler\":\"Remacri\"}",
+                paths,
+                1000i64,
+            )
+            assert r_remacri is .Err((400u16, _, _))
+
+            // 3. Prewarm family check rejects wrong family with 400
+            let bad_prewarm = handle_prewarm_request("anima", "{\"modelId\":\"moss-miaomiao-base-v1.1-sdcpp\"}")
+            assert bad_prewarm.status == 400u16
         }
     }
 }

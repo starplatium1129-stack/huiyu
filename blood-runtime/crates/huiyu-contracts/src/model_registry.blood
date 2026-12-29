@@ -1,0 +1,998 @@
+namespace huiyu_contracts
+
+// Unified image model specifications, exact sampling/sigma/VAE-tiling rules,
+// and aspect-preserving 3072px MoSR upscale dimensions matching `main` Rust baseline
+// (`tools/inference/adapter-models.json`, `adapters.rs`, `payload.rs`, `server.rs`).
+// Note: `Remacri` is retired and no longer supported; `4xNomos2_hq_mosr` is the replacement upgrade.
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ImageModelSpec {
+    pub id: str
+    pub label: str
+    pub family: str
+    pub architecture: str
+    pub profile_id: str
+    pub runner: str
+    pub checkpoint_filename: str
+    pub llm_rel: str
+    pub vae_rel: str
+    pub tokenizer_rel: str
+    pub clip_l_rel: str
+    pub t5xxl_rel: str
+    pub model_args: str
+    pub vram_budget_gib: u64
+    pub steps: u64
+    pub cfg: f64
+    pub sampler: str
+    pub scheduler: str
+    pub shift: f64
+    pub distilled_guidance: f64
+    pub min_size: u32
+    pub max_size: u32
+    pub alignment: u32
+    pub edit: bool
+    pub negative: bool
+    pub lora: bool
+    pub distilled: bool
+    pub default_lora_strength: f64
+    pub sigmas_kind: str
+    pub sizes: Vec<str>
+}
+
+pub const ANIMA_SHARED_LLM: str = "_shared/qwen_3_06b_base.safetensors"
+pub const ANIMA_SHARED_VAE: str = "_shared/qwen_image_vae.safetensors"
+pub const MOSS_SHARED_LLM: str = "_shared/Qwen3.5-9B-Q4_K_M.gguf"
+pub const MOSS_SHARED_VAE: str = "_shared/flux2-vae.safetensors"
+pub const MOSS_SHARED_TOKENIZER: str = "_shared/moss-qwen35-tokenizer.json"
+
+priv struct AnimaSpecDef {
+    pub id: str
+    pub label: str
+    pub profile_id: str
+    pub ckpt: str
+    pub steps: u64 = 30u64
+    pub cfg: f64
+    pub sampler: str = "euler"
+    pub scheduler: str = "normal"
+    pub sizes: Vec<str>
+}
+
+priv fn anima_2b_spec(def: AnimaSpecDef) -> ImageModelSpec {
+    ImageModelSpec {
+        id: def.id.clone(),
+        label: def.label.clone(),
+        family: "anima",
+        architecture: "anima-2b",
+        profile_id: def.profile_id.clone(),
+        runner: "sd-cpp",
+        checkpoint_filename: def.ckpt.clone(),
+        llm_rel: ANIMA_SHARED_LLM,
+        vae_rel: ANIMA_SHARED_VAE,
+        tokenizer_rel: "",
+        clip_l_rel: "",
+        t5xxl_rel: "",
+        model_args: "",
+        vram_budget_gib: 8u64,
+        steps: def.steps,
+        cfg: def.cfg,
+        sampler: def.sampler.clone(),
+        scheduler: def.scheduler.clone(),
+        shift: 0.0f64,
+        distilled_guidance: 0.0f64,
+        min_size: 512u32,
+        max_size: 2048u32,
+        alignment: 16u32,
+        edit: true,
+        negative: true,
+        lora: true,
+        distilled: false,
+        default_lora_strength: 0.8f64,
+        sigmas_kind: "anima-flowmatch",
+        sizes: def.sizes.clone(),
+    }
+}
+
+priv fn anima_29b_spec(def: AnimaSpecDef) -> ImageModelSpec {
+    ImageModelSpec {
+        id: def.id.clone(),
+        label: def.label.clone(),
+        family: "anima",
+        architecture: "anima-2.9b",
+        profile_id: def.profile_id.clone(),
+        runner: "sd-cpp",
+        checkpoint_filename: def.ckpt.clone(),
+        llm_rel: ANIMA_SHARED_LLM,
+        vae_rel: ANIMA_SHARED_VAE,
+        tokenizer_rel: "",
+        clip_l_rel: "",
+        t5xxl_rel: "",
+        model_args: "",
+        vram_budget_gib: 10u64,
+        steps: def.steps,
+        cfg: def.cfg,
+        sampler: def.sampler.clone(),
+        scheduler: def.scheduler.clone(),
+        shift: 0.0f64,
+        distilled_guidance: 0.0f64,
+        min_size: 512u32,
+        max_size: 2048u32,
+        alignment: 16u32,
+        edit: true,
+        negative: true,
+        lora: false,
+        distilled: false,
+        default_lora_strength: 0.8f64,
+        sigmas_kind: "anima-flowmatch",
+        sizes: def.sizes.clone(),
+    }
+}
+
+priv fn moss_sdcpp_spec(
+    id: str,
+    label: str,
+    ckpt: str,
+    cfg: f64,
+    scheduler: str,
+    sizes: Vec<str>,
+) -> ImageModelSpec {
+    ImageModelSpec {
+        id: id.clone(),
+        label: label.clone(),
+        family: "moss-image",
+        architecture: "moss-image",
+        profile_id: id.clone(),
+        runner: "sd-cpp",
+        checkpoint_filename: ckpt.clone(),
+        llm_rel: MOSS_SHARED_LLM,
+        vae_rel: MOSS_SHARED_VAE,
+        tokenizer_rel: MOSS_SHARED_TOKENIZER,
+        clip_l_rel: "",
+        t5xxl_rel: "",
+        model_args: "",
+        vram_budget_gib: 12u64,
+        steps: 50u64,
+        cfg,
+        sampler: "euler",
+        scheduler: scheduler.clone(),
+        shift: 5.0f64,
+        distilled_guidance: 0.0f64,
+        min_size: 512u32,
+        max_size: 1536u32,
+        alignment: 16u32,
+        edit: false,
+        negative: true,
+        lora: false,
+        distilled: false,
+        default_lora_strength: 0.8f64,
+        sigmas_kind: "moss-official",
+        sizes: sizes.clone(),
+    }
+}
+
+/// Official bundled image model registry matching `tools/inference/adapter-models.json`.
+pub fn lookup_image_model_spec(id: str) -> Option<ImageModelSpec> {
+    if id == "anima-base-v1.0-sdcpp" {
+        return .Some(anima_2b_spec(AnimaSpecDef {
+            id: id.clone(), label: "Anima Base v1.0 · sd.cpp", profile_id: "anima_base_v10",
+            ckpt: "anima-base-v1.0.safetensors", cfg: 4.5f64, sampler: "res_multistep", scheduler: "simple",
+            sizes: ["832x1216", "960x1536", "1024x1024", "1216x832"],
+        }))
+    }
+    if id == "anima-aesthetic-v1.1-sdcpp" {
+        return .Some(anima_2b_spec(AnimaSpecDef {
+            id: id.clone(), label: "Anima Aesthetic v1.1 · sd.cpp", profile_id: "anima_aesthetic_v11",
+            ckpt: "anima-aesthetic-v1.1.safetensors", cfg: 4.5f64, sampler: "res_multistep", scheduler: "simple",
+            sizes: ["832x1216", "1024x1024", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-v1.6-sdcpp" {
+        return .Some(anima_2b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao Harem Anima 1.6 · 免 Python 原生", profile_id: "anima_miaomiao_v16",
+            ckpt: "miaomiaoHarem_anima16.safetensors", cfg: 4.5f64,
+            sizes: ["832x1216", "960x1536", "1152x1536", "1536x1152", "1024x1024", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-v1.2-sdcpp" {
+        return .Some(anima_2b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao Harem Anima 1.2 · 免 Python 原生", profile_id: "anima_miaomiao_v12",
+            ckpt: "miaomiaoHarem_anima12.safetensors", cfg: 4.5f64,
+            sizes: ["832x1216", "960x1536", "1152x1536", "1536x1152", "1024x1024", "1216x832"],
+        }))
+    }
+    if id == "anima-yume-v1.0-sdcpp" {
+        return .Some(anima_2b_spec(AnimaSpecDef {
+            id: id.clone(), label: "Anima Yume v1.0 · 免 Python 原生", profile_id: "anima_yume_v10",
+            ckpt: "AnimaYume_v10_final_base.safetensors", cfg: 5.5f64,
+            sizes: ["832x1216", "960x1536", "1024x1024", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-coloring-v1.0-sdcpp" {
+        return .Some(anima_2b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao Anime Coloring 1.0 · 免 Python 原生", profile_id: "anima_miaomiao_coloring_v10",
+            ckpt: "miaomiaoHarem_animaColoring10.safetensors", cfg: 4.0f64,
+            sizes: ["832x1216", "928x1536", "960x1536", "1152x1536", "1536x1152", "1024x1024", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-8step-v1.0-sdcpp" {
+        return .Some(anima_2b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao Anima 8-Step 蒸馏 1.0 · 免 Python 原生", profile_id: "anima_miaomiao_8step_v10",
+            ckpt: "miaomiaoHarem_anima8Step10.safetensors", steps: 12u64, cfg: 1.0f64,
+            sizes: ["928x1536", "832x1216", "960x1536", "1152x1536", "1536x1152", "1024x1024", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-reality-v1.1-sdcpp" {
+        return .Some(anima_2b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao Anime Reality 1.1 · 免 Python 原生", profile_id: "anima_miaomiao_reality_v11",
+            ckpt: "miaomiaoAnimeReality_ani11.safetensors", cfg: 3.5f64,
+            sizes: ["928x1536", "1536x928", "832x1216", "1024x1024", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-blocks-v1.0-sdcpp" {
+        return .Some(anima_2b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao Blocks Anima 1.0 · 免 Python 原生", profile_id: "anima_miaomiao_blocks_v10",
+            ckpt: "miaomiaoBlocks_anima10.safetensors", cfg: 4.0f64,
+            sizes: ["928x1536", "832x1216", "960x1536", "1152x1536", "1536x1152", "1024x1024", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-25d-v1.0-sdcpp" {
+        return .Some(anima_2b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao Harem Ani 2.5D 1.0 · 免 Python 原生", profile_id: "anima_miaomiao_25d_v10",
+            ckpt: "miaomiaoHarem_ani25D10.safetensors", cfg: 4.0f64,
+            sizes: ["928x1536", "832x1216", "960x1536", "1152x1536", "1536x1152", "1024x1024", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-2.9b-beta1.1-sdcpp" {
+        return .Some(anima_29b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao Anima 2.9B Beta 1.1 · 免 Python 原生", profile_id: "anima_miaomiao_29b_beta11",
+            ckpt: "miaomiaoHarem_29BBETA11.safetensors", cfg: 4.5f64, scheduler: "sgm_uniform",
+            sizes: ["832x1216", "960x1536", "1152x1536", "1536x1152", "1024x1024", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-realskin-2.9b-v1.0-sdcpp" {
+        return .Some(anima_29b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao RealSkin Anima 2.9B 1.0 · 免 Python 原生", profile_id: "anima_miaomiao_realskin_29b_v10",
+            ckpt: "miaomiaoRealskin_anima29B10.safetensors", cfg: 4.0f64, scheduler: "sgm_uniform",
+            sizes: ["928x1536", "1536x928", "1024x1024", "832x1216", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-3d-2.9b-v1.0-sdcpp" {
+        return .Some(anima_29b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao 3D Harem Anima 2.9B 1.0 · 免 Python 原生", profile_id: "anima_miaomiao_3d_29b_v10",
+            ckpt: "miaomiao3DHarem_anima29B10.safetensors", cfg: 4.0f64, scheduler: "normal",
+            sizes: ["928x1536", "1536x928", "1024x1024", "832x1216", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-mature-2.9b-v1.0-sdcpp" {
+        return .Some(anima_29b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao Mature Edition 2.9B 1.0 · 免 Python 原生", profile_id: "anima_miaomiao_mature_29b_v10",
+            ckpt: "miaomiaoMature_anima29BGF10.safetensors", cfg: 4.0f64, scheduler: "sgm_uniform",
+            sizes: ["832x1216", "1152x1536", "1536x1152", "928x1536", "1024x1024", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-nyanya-2.9b-v1.0-sdcpp" {
+        return .Some(anima_29b_spec(AnimaSpecDef {
+            id: id.clone(), label: "NyaNya Harem Anima 2.9B 1.0 · 免 Python 原生", profile_id: "anima_miaomiao_nyanya_29b_v10",
+            ckpt: "nyanyaHarem_anima29B10.safetensors", cfg: 4.0f64, scheduler: "sgm_uniform",
+            sizes: ["928x1536", "1536x928", "1024x1024", "832x1216", "1216x832"],
+        }))
+    }
+    if id == "anima-miaomiao-pvc-2.9b-v1.0-sdcpp" {
+        return .Some(anima_29b_spec(AnimaSpecDef {
+            id: id.clone(), label: "MiaoMiao PVC 手办 Anima 2.9B 1.0 · 免 Python 原生", profile_id: "anima_miaomiao_pvc_29b_v10",
+            ckpt: "miaomiaoPVC_anima29B10.safetensors", cfg: 4.0f64, scheduler: "sgm_uniform",
+            sizes: ["928x1536", "1536x928", "1024x1024", "832x1216", "1216x832"],
+        }))
+    }
+    if id == "moss-image-base-sdcpp" {
+        return .Some(moss_sdcpp_spec(
+            id, "MOSS Image Base · 免 Python 原生",
+            "moss_image_base_int8_convrot.safetensors", 3.5f64, "discrete",
+            ["768x1280", "1280x768", "1280x1280", "960x1536", "1536x960", "1536x1536"],
+        ))
+    }
+    if id == "moss-miaomiao-base-v1.1-sdcpp" {
+        return .Some(moss_sdcpp_spec(
+            id, "MiaoMiao Harem MOSS · BASE v1.1 · 免 Python 原生",
+            "miaomiaoHaremMOSS_baseV11_int8.safetensors", 3.5f64, "discrete",
+            ["768x1280", "1280x768", "1280x1280", "960x1536", "1536x960", "1536x1536"],
+        ))
+    }
+    if id == "moss-miaomiao-realskin-v1.0-sdcpp" {
+        return .Some(moss_sdcpp_spec(
+            id, "MiaoMiao RealSkin MOSS 1.0 · 免 Python 原生",
+            "miaomiaoRealSkinMOSS_sft10_int8.safetensors", 3.0f64, "sgm_uniform",
+            ["768x1280", "1280x768", "928x1536", "1536x928", "1280x1280", "960x1536", "1536x960", "1536x1536"],
+        ))
+    }
+    if id == "moss-miaomiao-base-v1.0-sdcpp" {
+        return .Some(moss_sdcpp_spec(
+            id, "MiaoMiao Harem MOSS · BASE v1.0 · 免 Python 原生",
+            "miaomiaoHaremMOSS_baseV10_int8.safetensors", 3.5f64, "discrete",
+            ["768x1280", "1280x768", "1280x1280", "960x1536", "1536x960", "1536x1536"],
+        ))
+    }
+    if id == "flux-kontext-dev" {
+        return .Some(ImageModelSpec {
+            id: id.clone(),
+            label: "FLUX.1 Kontext dev · Q4_K_M",
+            family: "keyframe",
+            architecture: "flux-kontext",
+            profile_id: "flux_kontext_dev",
+            runner: "sd-cpp",
+            checkpoint_filename: "flux1-kontext-dev-Q4_K_M.gguf",
+            llm_rel: "",
+            vae_rel: "_shared/ae.safetensors",
+            tokenizer_rel: "",
+            clip_l_rel: "_shared/clip_l.safetensors",
+            t5xxl_rel: "_shared/t5-v1_1-xxl-encoder-Q4_K_M.gguf",
+            model_args: "",
+            vram_budget_gib: 8u64,
+            steps: 20u64,
+            cfg: 1.0f64,
+            sampler: "euler",
+            scheduler: "discrete",
+            shift: 0.0f64,
+            distilled_guidance: 2.5f64,
+            min_size: 512u32,
+            max_size: 1024u32,
+            alignment: 32u32,
+            edit: true,
+            negative: false,
+            lora: false,
+            distilled: false,
+            default_lora_strength: 0.8f64,
+            sigmas_kind: "none",
+            sizes: ["1024x1024", "768x1024", "1024x768"],
+        })
+    }
+    if id == "minimax-h3-image-q4" {
+        return .Some(ImageModelSpec {
+            id: id.clone(),
+            label: "MiniMax H3-Image · Q4_K_M",
+            family: "keyframe",
+            architecture: "minimax-h3-image",
+            profile_id: "minimax_h3_image_q4",
+            runner: "sd-cpp",
+            checkpoint_filename: "minimax_h3_image_pruned-Q4_K_M.gguf",
+            llm_rel: "_shared/qwen3vl_32b_minimax_h3-Q4_K_M.gguf",
+            vae_rel: "_shared/minimax_h3_image_vae_fp16.safetensors",
+            tokenizer_rel: "",
+            clip_l_rel: "",
+            t5xxl_rel: "",
+            model_args: "",
+            vram_budget_gib: 5u64,
+            steps: 6u64,
+            cfg: 1.0f64,
+            sampler: "euler",
+            scheduler: "discrete",
+            shift: 0.0f64,
+            distilled_guidance: 0.0f64,
+            min_size: 512u32,
+            max_size: 1024u32,
+            alignment: 32u32,
+            edit: true,
+            negative: false,
+            lora: false,
+            distilled: true,
+            default_lora_strength: 0.8f64,
+            sigmas_kind: "minimax-h3-image",
+            sizes: ["1024x1024"],
+        })
+    }
+    if id == "qwen-image-2.1-manga-int8" {
+        return .Some(ImageModelSpec {
+            id: id.clone(),
+            label: "QWEN-Manga · Turbo INT8 · 8 步",
+            family: "qwen-image",
+            architecture: "qwen-image-2.1",
+            profile_id: "qwen_image_21_manga_int8",
+            runner: "sd-cpp",
+            checkpoint_filename: "transformer/packed.safetensors",
+            llm_rel: "qwen-image-2.1-manga-int8/text_encoder/packed.safetensors",
+            vae_rel: "qwen-image-2.1-manga-int8/vae/diffusion_pytorch_model.safetensors",
+            tokenizer_rel: "",
+            clip_l_rel: "",
+            t5xxl_rel: "",
+            model_args: "qwen_image_2_1_prefix_cache=on",
+            vram_budget_gib: 12u64,
+            steps: 8u64,
+            cfg: 1.0f64,
+            sampler: "euler",
+            scheduler: "discrete",
+            shift: 0.0f64,
+            distilled_guidance: 0.0f64,
+            min_size: 512u32,
+            max_size: 2816u32,
+            alignment: 32u32,
+            edit: true,
+            negative: false,
+            lora: false,
+            distilled: true,
+            default_lora_strength: 0.8f64,
+            sigmas_kind: "qwen-turbo",
+            sizes: ["1024x1024", "832x1216", "1216x832"],
+        })
+    }
+    if id == "qwen-image-2.1-turbo" {
+        return .Some(ImageModelSpec {
+            id: id.clone(),
+            label: "Qwen-Image-2.1 Turbo · 原生 BF16",
+            family: "qwen-image",
+            architecture: "qwen-image-2.1",
+            profile_id: "qwen_image_21_turbo",
+            runner: "sd-cpp",
+            checkpoint_filename: "",
+            llm_rel: "",
+            vae_rel: "",
+            tokenizer_rel: "",
+            clip_l_rel: "",
+            t5xxl_rel: "",
+            model_args: "",
+            vram_budget_gib: 12u64,
+            steps: 8u64,
+            cfg: 1.0f64,
+            sampler: "euler",
+            scheduler: "discrete",
+            shift: 0.0f64,
+            distilled_guidance: 0.0f64,
+            min_size: 512u32,
+            max_size: 2816u32,
+            alignment: 32u32,
+            edit: true,
+            negative: false,
+            lora: false,
+            distilled: true,
+            default_lora_strength: 0.8f64,
+            sigmas_kind: "qwen-turbo",
+            sizes: ["1024x1024"],
+        })
+    }
+    if id == "qwen-image-2.1" {
+        return .Some(ImageModelSpec {
+            id: id.clone(),
+            label: "Qwen-Image-2.1 · 原生 BF16",
+            family: "qwen-image",
+            architecture: "qwen-image-2.1",
+            profile_id: "qwen_image_21",
+            runner: "sd-cpp",
+            checkpoint_filename: "",
+            llm_rel: "",
+            vae_rel: "",
+            tokenizer_rel: "",
+            clip_l_rel: "",
+            t5xxl_rel: "",
+            model_args: "",
+            vram_budget_gib: 12u64,
+            steps: 40u64,
+            cfg: 1.0f64,
+            sampler: "euler",
+            scheduler: "discrete",
+            shift: 0.0f64,
+            distilled_guidance: 0.0f64,
+            min_size: 512u32,
+            max_size: 2816u32,
+            alignment: 32u32,
+            edit: true,
+            negative: true,
+            lora: false,
+            distilled: false,
+            default_lora_strength: 0.8f64,
+            sigmas_kind: "none",
+            sizes: ["1024x1024"],
+        })
+    }
+    if id == "krea2-turbo-int8-convrot" {
+        return .Some(ImageModelSpec {
+            id: id.clone(),
+            label: "Krea 2 Turbo · INT8 ConvRot",
+            family: "krea2",
+            architecture: "krea2",
+            profile_id: "krea2_turbo_int8_convrot",
+            runner: "sd-cpp",
+            checkpoint_filename: "Krea2-Turbo-int8-ConvRot.safetensors",
+            llm_rel: "",
+            vae_rel: "",
+            tokenizer_rel: "",
+            clip_l_rel: "",
+            t5xxl_rel: "",
+            model_args: "",
+            vram_budget_gib: 12u64,
+            steps: 8u64,
+            cfg: 1.0f64,
+            sampler: "er_sde",
+            scheduler: "simple",
+            shift: 0.0f64,
+            distilled_guidance: 0.0f64,
+            min_size: 512u32,
+            max_size: 2048u32,
+            alignment: 16u32,
+            edit: false,
+            negative: false,
+            lora: false,
+            distilled: true,
+            default_lora_strength: 0.8f64,
+            sigmas_kind: "none",
+            sizes: ["1024x1024", "1024x1536", "1536x1024", "1536x864"],
+        })
+    }
+    if id == "krea2-turbo" {
+        return .Some(ImageModelSpec {
+            id: id.clone(),
+            label: "Krea 2 Turbo · 原生 BF16",
+            family: "krea2",
+            architecture: "krea2",
+            profile_id: "krea2_turbo",
+            runner: "sd-cpp",
+            checkpoint_filename: "",
+            llm_rel: "",
+            vae_rel: "",
+            tokenizer_rel: "",
+            clip_l_rel: "",
+            t5xxl_rel: "",
+            model_args: "",
+            vram_budget_gib: 12u64,
+            steps: 8u64,
+            cfg: 0.0f64,
+            sampler: "er_sde",
+            scheduler: "simple",
+            shift: 0.0f64,
+            distilled_guidance: 0.0f64,
+            min_size: 512u32,
+            max_size: 2048u32,
+            alignment: 16u32,
+            edit: false,
+            negative: false,
+            lora: false,
+            distilled: true,
+            default_lora_strength: 0.8f64,
+            sigmas_kind: "none",
+            sizes: ["1024x1024", "1024x1536", "1536x1024", "1536x864"],
+        })
+    }
+    if id == "krea2-raw" {
+        return .Some(ImageModelSpec {
+            id: id.clone(),
+            label: "Krea 2 RAW · 原生 BF16",
+            family: "krea2",
+            architecture: "krea2",
+            profile_id: "krea2_raw",
+            runner: "sd-cpp",
+            checkpoint_filename: "",
+            llm_rel: "",
+            vae_rel: "",
+            tokenizer_rel: "",
+            clip_l_rel: "",
+            t5xxl_rel: "",
+            model_args: "",
+            vram_budget_gib: 12u64,
+            steps: 52u64,
+            cfg: 3.5f64,
+            sampler: "er_sde",
+            scheduler: "simple",
+            shift: 0.0f64,
+            distilled_guidance: 0.0f64,
+            min_size: 512u32,
+            max_size: 1024u32,
+            alignment: 16u32,
+            edit: false,
+            negative: false,
+            lora: false,
+            distilled: false,
+            default_lora_strength: 0.8f64,
+            sigmas_kind: "none",
+            sizes: ["1024x1024", "768x1024", "1024x768", "1024x576"],
+        })
+    }
+    .None
+}
+
+/// Maps UI/Comfy scheduler name `"normal"` to sd.cpp's `"discrete"` (matching Rust `payload.rs:208`).
+pub fn map_sd_cpp_scheduler(scheduler: str) -> str {
+    if scheduler == "normal" {
+        "discrete"
+    } else if scheduler.is_empty() {
+        "discrete"
+    } else {
+        scheduler.clone()
+    }
+}
+
+/// Matches Rust `server.rs::should_use_sage_attn`: disabled for Anima and MOSS to preserve
+/// fine speculars/linework (+1.1~1.9 dB PSNR on Anima W8A8 INT8).
+pub fn should_use_sage_attn(model_id: str) -> bool {
+    match lookup_image_model_spec(model_id) {
+        .Some(spec) => spec.family != "anima" && spec.family != "moss-image"
+        .None => {
+            let fam = classify_base_model_family(model_id)
+            fam != .AnimaV1 && fam != .AnimaV3 && fam != .MossV4
+        }
+    }
+}
+
+/// Retired upscaler check: `Remacri` is no longer supported; upgraded to `4xNomos2_hq_mosr`.
+pub fn is_retired_upscaler(name: str) -> bool {
+    name == "Remacri" || name == "remacri-4x"
+}
+
+/// Pixel-only fast CUDA MoSR upscalers (no 2nd-pass diffusion refinement, 3072px cap).
+pub fn is_pixel_only_upscaler(name: str) -> bool {
+    name == "4xNomos2_hq_mosr" || name == "2x-AnimeSharpV2_MoSR_Sharp"
+}
+
+/// Validates hires upscaler choice, explicitly rejecting retired `Remacri`.
+pub fn validate_hires_upscaler(name: str) -> Result<str, str> {
+    if is_retired_upscaler(name) {
+        return .Err("Remacri 已不再支持，请升级使用 4xNomos2_hq_mosr")
+    }
+    if name.is_empty() || name == "Auto" {
+        return .Ok("Auto")
+    }
+    if name == "Latent"
+        || name == "Latent (nearest-exact)"
+        || name == "4xNomos2_hq_mosr"
+        || name == "2x-AnimeSharpV2_MoSR_Sharp"
+        || name == "4x-UltraSharp"
+    {
+        return .Ok(name.clone())
+    }
+    .Err("不支持所选高清放大模型: ${name}")
+}
+
+/// Exact port of Rust `adapters.rs::anima_hires_dimensions_for` (commit `e3d4391bc`).
+/// Preserves aspect ratio via uniform `effective_scale = min(scale, max_side / max(w, h))`,
+/// allows up to 3072px long edge for pixel-only MoSR upscalers, and aligns to 16px multiples.
+pub fn anima_hires_dimensions_for(
+    spec_max_size: u32,
+    width: u32,
+    height: u32,
+    scale: f64,
+    pixel_only: bool,
+) -> (u32, u32) {
+    let max_side: u32 = if pixel_only {
+        3072u32
+    } else if spec_max_size == 0u32 || spec_max_size > 3072u32 {
+        3072u32
+    } else {
+        spec_max_size
+    }
+    let long_raw = if width > height { width } else { height }
+    let long_side = if long_raw > 0u32 { long_raw } else { 1u32 }
+    let max_scale = max_side.to_f64() / long_side.to_f64()
+    let effective_scale = if scale < max_scale { scale } else { max_scale }
+    let max_blocks = if max_side >= 16u32 { max_side / 16u32 } else { 1u32 }
+
+    let rw_f = (width.to_f64() * effective_scale / 16.0f64) + 0.5f64
+    let rw_b = if rw_f <= 1.0f64 { 1u32 } else if rw_f.to_u32() > max_blocks { max_blocks } else { rw_f.to_u32() }
+
+    let rh_f = (height.to_f64() * effective_scale / 16.0f64) + 0.5f64
+    let rh_b = if rh_f <= 1.0f64 { 1u32 } else if rh_f.to_u32() > max_blocks { max_blocks } else { rh_f.to_u32() }
+
+    (rw_b * 16u32, rh_b * 16u32)
+}
+
+/// Exact port of Rust `payload.rs::forge_hires_total_steps`.
+/// Converts actual denoising steps (`hiresSteps`) to total `sample_steps` for sd.cpp img2img.
+pub fn forge_hires_total_steps(hires_steps: u64, strength: f64) -> u64 {
+    if !(strength > 0.0f64 && strength < 1.0f64) {
+        return hires_steps
+    }
+    let raw = hires_steps.to_f64() / strength
+    let floor_i = raw.to_u64()
+    let total = if raw > floor_i.to_f64() { floor_i + 1u64 } else { floor_i }
+    if (total.to_f64() * strength).to_u64() < hires_steps {
+        total = total + 1u64
+    }
+    if total < hires_steps {
+        hires_steps
+    } else if total > 100u64 {
+        100u64
+    } else {
+        total
+    }
+}
+
+/// Exact port of Rust `payload.rs::escape_moss_literal_prompt`.
+pub fn escape_moss_literal_prompt(prompt: str) -> str {
+    let out = std.bytes.Bytes.with_capacity(prompt.len() + 16u64)
+    let escaped = false
+    for i in 0u64..prompt.len() {
+        let b = prompt.byte(i)
+        if escaped {
+            out.push_byte(b)
+            escaped = false
+            continue
+        }
+        if b == 92u8 { // '\\'
+            out.push_byte(b)
+            escaped = true
+            continue
+        }
+        if b == 40u8 || b == 41u8 || b == 91u8 || b == 93u8 { // ( ) [ ]
+            out.push_byte(92u8)
+        }
+        out.push_byte(b)
+    }
+    out.to_str() catch { std.Malformed { .. } => prompt.clone() }
+}
+
+@derive(std.Json, Copy, Eq, Show)
+pub struct VaeTilingParams {
+    pub enabled: bool
+    pub tile_size_w: i32
+    pub tile_size_h: i32
+    pub target_overlap: f64
+}
+
+/// Exact port of Rust `payload.rs::set_image_vae_tiling` + MOSS 512x512@0.25 rule.
+pub fn compute_image_vae_tiling(
+    family: str,
+    width: u32,
+    height: u32,
+    resident_vram: bool,
+    moss_overlap: f64,
+) -> VaeTilingParams {
+    if family == "moss-image" {
+        let ov = if moss_overlap >= 0.125f64 && moss_overlap <= 0.50f64 { moss_overlap } else { 0.25f64 }
+        return VaeTilingParams {
+            enabled: true,
+            tile_size_w: 512i32,
+            tile_size_h: 512i32,
+            target_overlap: ov,
+        }
+    }
+    let px = width.to_u64() * height.to_u64()
+    let untiled = resident_vram
+        && width > 0u32
+        && height > 0u32
+        && width <= 2048u32
+        && height <= 2048u32
+        && px <= (1536u64 * 1536u64)
+    if untiled {
+        VaeTilingParams {
+            enabled: false,
+            tile_size_w: 0i32,
+            tile_size_h: 0i32,
+            target_overlap: 0.0f64,
+        }
+    } else {
+        VaeTilingParams {
+            enabled: true,
+            tile_size_w: 512i32,
+            tile_size_h: 512i32,
+            target_overlap: 0.25f64,
+        }
+    }
+}
+
+pub fn moss_spectrum_warmup(steps: u64) -> u64 {
+    if steps >= 26u64 { 8u64 } else { 4u64 }
+}
+
+// --- Exact Model-Family Sigma Schedules ---
+
+priv fn anima_flow_shift(t: f32) -> f32 {
+    (3.0f32 * t) / (1.0f32 + 2.0f32 * t)
+}
+
+/// Exact port of Rust `payload.rs::anima_text_sigmas`.
+pub fn anima_flowmatch_sigmas(scheduler: str, steps: u64) -> Option<Vec<f32>> {
+    if steps < 2u64 {
+        return .None
+    }
+    let intervals: u64 = if scheduler == "normal" {
+        steps - 1u64
+    } else if scheduler == "sgm_uniform" {
+        steps
+    } else {
+        return .None
+    }
+    let minimum = anima_flow_shift(1.0f32 / 1000.0f32)
+    let step = (minimum - 1.0f32) / intervals.to_f32()
+    let half = intervals / 2u64
+    let out = Vec.with_capacity<f32>(steps + 1u64)
+    for i in 0u64..steps {
+        let t = if i <= half {
+            1.0f32 + step * i.to_f32()
+        } else {
+            minimum - step * (intervals - i).to_f32()
+        }
+        out.push(anima_flow_shift(t))
+    }
+    out.push(0.0f32)
+    .Some(out)
+}
+
+/// Exact port of Rust `payload.rs::moss_official_sigmas` (OpenMOSS V2 nearest-grid schedule).
+pub fn moss_official_sigmas(steps: u64, shift: f64) -> Vec<f32> {
+    let total: u64 = 1000u64
+    let count = if steps > 0u64 { steps } else { 1u64 }
+    let s = if shift > 0.0f64 { shift } else { 5.0f64 }
+
+    // Build ascending training grid (reversed from 1.0..lower for binary search)
+    let training = Vec.with_capacity<f64>(total)
+    let t_lower = 1.0f64 / total.to_f64()
+    for i in 0u64..total {
+        let rev_i = total - 1u64 - i
+        let v = 1.0f64 + (t_lower - 1.0f64) * rev_i.to_f64() / (total - 1u64).to_f64()
+        training.push(v)
+    }
+
+    let raw_lower = s / (total.to_f64() + s - 1.0f64)
+    let sigmas = Vec.with_capacity<f32>(count + 1u64)
+    let has_last = false
+    let last_val = 0.0f64
+
+    for i in 0u64..count {
+        let v = if count == 1u64 {
+            1.0f64
+        } else {
+            1.0f64 + (raw_lower - 1.0f64) * i.to_f64() / (count - 1u64).to_f64()
+        }
+        let x = s * v / (1.0f64 + (s - 1.0f64) * v)
+        // Binary search partition_point(|&t| t < x) on ascending `training`
+        let lo: u64 = 0u64
+        let hi: u64 = total
+        while lo < hi {
+            let mid = lo + (hi - lo) / 2u64
+            if training[mid] < x {
+                lo = mid + 1u64
+            } else {
+                hi = mid
+            }
+        }
+        let upper = if lo < total { lo } else { total - 1u64 }
+        let lower = if upper > 0u64 { upper - 1u64 } else { 0u64 }
+        let d_lo = if x >= training[lower] { x - training[lower] } else { training[lower] - x }
+        let d_hi = if training[upper] >= x { training[upper] - x } else { x - training[upper] }
+        let pick = if d_lo <= d_hi { training[lower] } else { training[upper] }
+        let scaled = pick * 1_000_000.0f64 + 0.5f64
+        let rounded = (scaled.to_u64().to_f64()) / 1_000_000.0f64
+        if !has_last || last_val != rounded {
+            sigmas.push(rounded.to_f32())
+            last_val = rounded
+            has_last = true
+        }
+    }
+    sigmas.push(0.0f32)
+    sigmas
+}
+
+/// Exact `H3_PDD` sigma schedule for `minimax-h3-image-q4`.
+pub fn h3_image_pdd_sigmas() -> Vec<f32> {
+    [
+        1.0f32,
+        0.967523694f32,
+        0.887548506f32,
+        0.75f32,
+        0.532773912f32,
+        0.232008874f32,
+        0.0f32,
+    ]
+}
+
+/// Exact `sampleSigmas + [0.0]` for `qwen-image-2.1-turbo` and `qwen-image-2.1-manga-int8`.
+pub fn qwen_turbo_sigmas() -> Vec<f32> {
+    [
+        1.0f32,
+        0.978453f32,
+        0.95418f32,
+        0.926626f32,
+        0.89508f32,
+        0.845148f32,
+        0.704534f32,
+        0.414568f32,
+        0.0f32,
+    ]
+}
+
+@derive(std.Json, Eq, Show)
+pub struct CustomSigmasRequest {
+    pub family: str
+    pub sigmas_kind: str
+    pub raw_scheduler: str
+    pub steps: u64
+    pub shift: f64 = 0.0f64
+    pub hires_fix: bool = false
+    pub has_init_image: bool = false
+    pub moss_preview: bool = false
+}
+
+/// Dispatches custom sigmas strictly by model family and pass mode (matching Rust `payload.rs:212-235`).
+/// - Anima: ONLY pure non-hires txt2img (`family == "anima" && !hires_fix && !has_init_image`)
+/// - MOSS: non-preview (`!moss_preview`) -> `moss_official_sigmas(steps, shift)`
+/// - H3-Image: `H3_PDD`
+/// - Qwen Turbo / Manga INT8: `qwen_turbo_sigmas()`
+/// - All others / hires / img2img: empty vector (let sd.cpp use mapped scheduler)
+pub fn compute_image_custom_sigmas(req: CustomSigmasRequest) -> Vec<f32> {
+    if req.sigmas_kind == "minimax-h3-image" {
+        return h3_image_pdd_sigmas()
+    }
+    if req.sigmas_kind == "qwen-turbo" {
+        return qwen_turbo_sigmas()
+    }
+    if req.family == "moss-image" {
+        if !req.moss_preview {
+            return moss_official_sigmas(req.steps, req.shift)
+        }
+        return Vec.new<f32>()
+    }
+    if req.family == "anima" && !req.hires_fix && !req.has_init_image {
+        return match anima_flowmatch_sigmas(req.raw_scheduler, req.steps) {
+            .Some(v) => v
+            .None => Vec.new<f32>()
+        }
+    }
+    Vec.new<f32>()
+}
+
+/// Exact port of Rust `payload.rs::moss_rgb_corrupted_slice` neon-green corruption detector.
+pub fn moss_rgb_corrupted_slice(pixels: [u8], w: u32, h: u32) -> bool {
+    if w < 16u32 || h < 16u32 || pixels.len() < w.to_u64() * h.to_u64() * 3u64 {
+        return false
+    }
+    let stride: u64 = 4u64
+    let wu = w.to_u64()
+    let hu = h.to_u64()
+    let row_bytes = wu * 3u64
+    let sx = ((wu - 1u64) + stride - 1u64) / stride
+    let sy = ((hu - 1u64) + stride - 1u64) / stride
+    let samples = sx * sy
+    if samples == 0u64 {
+        return false
+    }
+    let neon_green: u64 = 0u64
+    let clipped: u64 = 0u64
+    let y: u64 = 0u64
+    while y + 1u64 < hu {
+        let x: u64 = 0u64
+        let rbase = y * row_bytes
+        while x + 1u64 < wu {
+            let off = rbase + x * 3u64
+            let r = pixels[off]
+            let g = pixels[off + 1u64]
+            let b = pixels[off + 2u64]
+            if g >= 180u8 && g.to_u64() >= r.to_u64() + 60u64 && g.to_u64() >= b.to_u64() + 60u64 {
+                neon_green += 1u64
+            }
+            if r >= 250u8 || g >= 250u8 || b >= 250u8 {
+                clipped += 1u64
+            }
+            x += stride
+        }
+        y += stride
+    }
+    if (neon_green.to_f64() / samples.to_f64()) < 0.12f64 || (clipped.to_f64() / samples.to_f64()) < 0.15f64 {
+        return false
+    }
+    let tv_sum: u64 = 0u64
+    let y2: u64 = 0u64
+    while y2 + 1u64 < hu {
+        let x2: u64 = 0u64
+        let rbase = y2 * row_bytes
+        let next_rbase = (y2 + 1u64) * row_bytes
+        while x2 + 1u64 < wu {
+            let off = rbase + x2 * 3u64
+            let r = pixels[off].to_i64()
+            let g = pixels[off + 1u64].to_i64()
+            let b = pixels[off + 2u64].to_i64()
+            let rx = pixels[off + 3u64].to_i64()
+            let gx = pixels[off + 4u64].to_i64()
+            let bx = pixels[off + 5u64].to_i64()
+            let off_y = next_rbase + x2 * 3u64
+            let ry = pixels[off_y].to_i64()
+            let gy = pixels[off_y + 1u64].to_i64()
+            let by = pixels[off_y + 2u64].to_i64()
+            let drx = if r >= rx { (r - rx).to_u64() } else { (rx - r).to_u64() }
+            let dgx = if g >= gx { (g - gx).to_u64() } else { (gx - g).to_u64() }
+            let dbx = if b >= bx { (b - bx).to_u64() } else { (bx - b).to_u64() }
+            let dry = if r >= ry { (r - ry).to_u64() } else { (ry - r).to_u64() }
+            let dgy = if g >= gy { (g - gy).to_u64() } else { (gy - g).to_u64() }
+            let dby = if b >= by { (b - by).to_u64() } else { (by - b).to_u64() }
+            tv_sum += drx + dgx + dbx + dry + dgy + dby
+            x2 += stride
+        }
+        y2 += stride
+    }
+    (tv_sum.to_f64() / (samples * 6u64).to_f64()) >= 12.0f64
+}

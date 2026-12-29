@@ -1,22 +1,19 @@
 namespace huiyu_sd_cpp_ffi
 
-priv fn default_runtime_dir() -> str {
-    "E:\\code\\2\\lora\\AI\\inference\\models\\_runners\\sd-cpp"
+priv fn demo_models_root() -> str needs { std.sys.Env } fails { SdError } {
+    let root = std.sys.Env.var("HUIYU_MODELS_DIR") ?? ""
+    if root.trim().is_empty() {
+        fail SdError { code: 400i32, message: "HUIYU_MODELS_DIR environment variable is required for --render-demo" }
+    }
+    root.trim()
 }
 
-priv fn default_diffusion() -> str {
-    "E:\\code\\2\\lora\\AI\\inference\\models\\anima-miaomiao-8step-v1.0-sdcpp\\miaomiaoHarem_anima8Step10.safetensors"
-}
-
-priv fn default_llm() -> str {
-    "E:\\code\\2\\lora\\AI\\inference\\models\\_shared\\qwen_3_06b_base.safetensors"
-}
-
-priv fn default_vae() -> str {
-    "E:\\code\\2\\lora\\AI\\inference\\models\\_shared\\qwen_image_vae.safetensors"
-}
-
-priv fn run_render_demo(out_dir: str) needs { std.sys.Stdio, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, SdCppNative } fails { std.sys.IoError, SdError } {
+priv fn run_render_demo(out_dir: str) needs { std.sys.Stdio, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, SdCppNative } fails { std.sys.IoError, SdError } {
+    let models_root = demo_models_root()?
+    let runtime_dir = std.path.join(std.path.join(models_root, "_runners"), "sd-cpp")
+    let diffusion_path = std.path.join(std.path.join(models_root, "anima-miaomiao-8step-v1.0-sdcpp"), "miaomiaoHarem_anima8Step10.safetensors")
+    let llm_path = std.path.join(std.path.join(models_root, "_shared"), "qwen_3_06b_base.safetensors")
+    let vae_path = std.path.join(std.path.join(models_root, "_shared"), "qwen_image_vae.safetensors")
     let stats_before = huiyu_gpu_ffi.GpuRuntime.lease_stats()
     let dev_before = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
     let free_before_mib = (dev_before.free_vram ?? 0u64) / (1024u64 * 1024u64)
@@ -30,10 +27,10 @@ priv fn run_render_demo(out_dir: str) needs { std.sys.Stdio, std.sys.Fs, std.sys
 
     let session = SdWorkerSession.launch(SdLaunchParams {
         session_id,
-        runtime_dir: default_runtime_dir(),
-        diffusion_path: default_diffusion(),
-        llm_path: default_llm(),
-        vae_path: default_vae(),
+        runtime_dir,
+        diffusion_path,
+        llm_path,
+        vae_path,
         shm_pixel_bytes: shm_bytes,
         reserved_vram_bytes: 4u64 * huiyu_control.GIB,
     })?
@@ -51,12 +48,14 @@ priv fn run_render_demo(out_dir: str) needs { std.sys.Stdio, std.sys.Fs, std.sys
             height,
             steps: 8i32,
             cfg: 1.0f64,
-            flow_shift: 3.0f64,
+            use_flow_shift: false,
+            flow_shift: 0.0f64,
             seed: 20261228i64,
             prompt: "masterpiece, best quality, newest, 1girl, solo, silver hair, blue eyes, white sundress, cherry blossoms, sunlit rooftop, anime coloring, detailed lighting",
-            neg_prompt: "lowres, bad anatomy, bad hands, worst quality, blurry, watermark",
+            neg_prompt: "",
             sampler: "euler",
-            scheduler: "normal",
+            scheduler: "discrete",
+            custom_sigmas: anima_text_sigmas("normal", 8u64) ?? [],
         },
     ) { _step, _total => true }?
     let wall1_ms = (std.sys.Clock.now() - t1) / 1000000u64
@@ -77,12 +76,13 @@ priv fn run_render_demo(out_dir: str) needs { std.sys.Stdio, std.sys.Fs, std.sys
             height,
             steps: 8i32,
             cfg: 1.0f64,
-            flow_shift: 3.0f64,
+            use_flow_shift: false,
+            flow_shift: 0.0f64,
             seed: 20261229i64,
             prompt: "masterpiece, best quality, newest, 1girl, solo, long dark hair, school uniform, twilight classroom, golden hour window light, cinematic anime illustration",
-            neg_prompt: "lowres, bad anatomy, bad hands, worst quality, blurry, watermark",
+            neg_prompt: "",
             sampler: "euler",
-            scheduler: "normal",
+            scheduler: "discrete",
         },
     ) { _step, _total => true }?
     let wall2_ms = (std.sys.Clock.now() - t2) / 1000000u64
@@ -103,12 +103,13 @@ priv fn run_render_demo(out_dir: str) needs { std.sys.Stdio, std.sys.Fs, std.sys
             height,
             steps: 12i32,
             cfg: 1.0f64,
-            flow_shift: 3.0f64,
+            use_flow_shift: false,
+            flow_shift: 0.0f64,
             seed: 20261230i64,
             prompt: "masterpiece, best quality, 1girl, starry night sky, glowing lanterns, anime",
-            neg_prompt: "lowres, worst quality",
+            neg_prompt: "",
             sampler: "euler",
-            scheduler: "normal",
+            scheduler: "discrete",
         },
     ) { step, _total => step < 2u64 }?
     let wall3_ms = (std.sys.Clock.now() - t3) / 1000000u64
@@ -123,12 +124,13 @@ priv fn run_render_demo(out_dir: str) needs { std.sys.Stdio, std.sys.Fs, std.sys
             height: 512i32,
             steps: 8i32,
             cfg: 1.0f64,
-            flow_shift: 3.0f64,
+            use_flow_shift: false,
+            flow_shift: 0.0f64,
             seed: 20261231i64,
             prompt: "masterpiece, best quality, 1girl, smiling portrait, pastel sky, anime",
-            neg_prompt: "lowres, worst quality",
+            neg_prompt: "",
             sampler: "euler",
-            scheduler: "normal",
+            scheduler: "discrete",
         },
     ) { _step, _total => true }?
     let wall4_ms = (std.sys.Clock.now() - t4) / 1000000u64

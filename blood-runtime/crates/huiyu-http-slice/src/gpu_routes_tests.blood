@@ -58,70 +58,124 @@ test "vram-scheduler telemetry and GPU job atomic cancel SSE lifecycle release l
     }
 }
 
-test "SdRenderService rejects invalid dimensions and steps with zero lease leak" {
+test "SdRenderService rejects invalid params, Remacri, missing model weights, and unsupported caps with zero lease leak" {
     provide {
+        std.sys.SystemEnv,
         std.sys.Clock.Live,
         std.sys.SystemFs,
         huiyu_gpu_ffi.GpuNative,
         huiyu_gpu_ffi.GpuRuntime.Native,
         huiyu_sd_cpp_ffi.SdCppNative,
         huiyu_sd_cpp_ffi.SdRuntime.Native,
-        SdRenderService.Live,
     } {
-        let before = huiyu_gpu_ffi.GpuRuntime.lease_stats()
-
-        let bad_align = try {
-            let _ = SdRenderService.submit(SdGenerateRequest { width: 830i32, height: 1216i32 })?
-            false
-        } catch {
-            huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-sd-strict-")?
+        defer close_temp_dir(move tmp)
+        let cfg = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
+            models_dir: std.path.join(tmp.path(), "empty-models"),
+            workspace_id: "sd-strict-test",
+            runtime_epoch: "epoch-sd-1",
+            workspace_token: "",
+            port: 18820u16,
         }
-        assert bad_align
+        provide { WorkspaceEnv.Fixed(cfg), SdRenderService.Live } {
+            let before = huiyu_gpu_ffi.GpuRuntime.lease_stats()
 
-        let bad_size = try {
-            let _ = SdRenderService.submit(SdGenerateRequest { width: 128i32, height: 128i32 })?
-            false
-        } catch {
-            huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
+            let bad_align = try {
+                let _ = SdRenderService.submit(SdGenerateRequest { width: 830i32, height: 1216i32 })?
+                false
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
+            }
+            assert bad_align
+
+            let bad_size = try {
+                let _ = SdRenderService.submit(SdGenerateRequest { width: 128i32, height: 128i32 })?
+                false
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
+            }
+            assert bad_size
+
+            let bad_steps = try {
+                let _ = SdRenderService.submit(SdGenerateRequest { steps: 0i32 })?
+                false
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
+            }
+            assert bad_steps
+
+            let bad_lora = try {
+                let _ = SdRenderService.submit(SdGenerateRequest {
+                    loras: [huiyu_sd_cpp_ffi.LoraSpec { path: "E:\\loras\\..\\evil.safetensors", multiplier: 0.8f64 }],
+                })?
+                false
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
+            }
+            assert bad_lora
+
+            let bad_inpaint = try {
+                let _ = SdRenderService.submit(SdGenerateRequest {
+                    inpaint_box: .Some(InpaintBox { x: 10u32, y: 10u32, w: 64u32, h: 64u32 }),
+                })?
+                false
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
+            }
+            assert bad_inpaint
+
+            // Remacri is retired -> explicit 400 recommending 4xNomos2_hq_mosr
+            let bad_remacri = try {
+                let _ = SdRenderService.submit(SdGenerateRequest {
+                    model_id: "anima-miaomiao-v1.6-sdcpp",
+                    prompt: "1girl",
+                    hires_fix: true,
+                    hires_upscaler: "Remacri",
+                })?
+                false
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { code, message } => code == 400i32 && message.contains("4xNomos2_hq_mosr")
+            }
+            assert bad_remacri
+
+            // Missing model_id or missing runner/weights -> NEVER silently falls back to default_anima_8step!
+            let missing_id = try {
+                let _ = SdRenderService.submit(SdGenerateRequest { model_id: "", prompt: "1girl" })?
+                false
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
+            }
+            assert missing_id
+
+            let missing_weights = try {
+                let _ = SdRenderService.submit(SdGenerateRequest {
+                    model_id: "anima-miaomiao-v1.6-sdcpp",
+                    prompt: "1girl",
+                })?
+                false
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { code, .. } => code == 503i32
+            }
+            assert missing_weights
+
+            // Live GPU queue pause/unpause & telemetry
+            let q0 = SdRenderService.queue_snapshot()
+            assert !q0.paused && q0.waiting == 0u64 && q0.active_model.is_none()
+            let q1 = SdRenderService.set_queue_paused(true)
+            assert q1.paused
+            let q2 = SdRenderService.set_queue_paused(false)
+            assert !q2.paused
+
+            assert SdRenderService.get_status("missing") is .None
+            assert SdRenderService.get_image("missing") is .None
+            assert SdRenderService.get_preview("missing") is .None
+            assert !SdRenderService.cancel("missing")
+
+            let after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+            assert after.active_leases == before.active_leases
+            assert after.reserved_bytes == before.reserved_bytes
         }
-        assert bad_size
-
-        let bad_steps = try {
-            let _ = SdRenderService.submit(SdGenerateRequest { steps: 0i32 })?
-            false
-        } catch {
-            huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
-        }
-        assert bad_steps
-
-        let bad_lora = try {
-            let _ = SdRenderService.submit(SdGenerateRequest {
-                loras: [huiyu_sd_cpp_ffi.LoraSpec { path: "E:\\loras\\..\\evil.safetensors", multiplier: 0.8f64 }],
-            })?
-            false
-        } catch {
-            huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
-        }
-        assert bad_lora
-
-        let bad_inpaint = try {
-            let _ = SdRenderService.submit(SdGenerateRequest {
-                inpaint_box: .Some(InpaintBox { x: 10u32, y: 10u32, w: 64u32, h: 64u32 }),
-            })?
-            false
-        } catch {
-            huiyu_sd_cpp_ffi.SdError { code, .. } => code == 400i32
-        }
-        assert bad_inpaint
-
-        assert SdRenderService.get_status("missing") is .None
-        assert SdRenderService.get_image("missing") is .None
-        assert SdRenderService.get_preview("missing") is .None
-        assert !SdRenderService.cancel("missing")
-
-        let after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
-        assert after.active_leases == before.active_leases
-        assert after.reserved_bytes == before.reserved_bytes
     }
 }
 

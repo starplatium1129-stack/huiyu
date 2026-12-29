@@ -315,7 +315,7 @@ priv fn resource_setup_dispatch(
     param0: str,
     query: str,
     body: Vec<u8>,
-) -> http.Response needs { std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, NetDownloadService } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, NetDownloadService } {
     let cfg = WorkspaceEnv.config()
     let models_root = st_models_root()
     let now_ms = std.time.wall_ns() / 1_000_000i64
@@ -609,7 +609,7 @@ priv fn resource_setup_dispatch(
     http.Response.error_json(404u16, "NOT_FOUND", "unknown resource/setup route")
 }
 
-pub layer ResourceSetupService.Live: ResourceSetupService needs { std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, NetDownloadService } {
+pub layer ResourceSetupService.Live: ResourceSetupService needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, NetDownloadService } {
     let store: std.sync.Shared<std.sync.Mutex<ResourceSetupStore>> = new_resource_setup_shared()
     defer release_resource_setup_shared(move store)
 

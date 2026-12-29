@@ -16,7 +16,7 @@ test "ResourceSetupService probes live GPU/models, verifies Minisign & CNG SHA-2
         defer close_temp_dir(move tmp)
         let cfg = WorkspaceConfig {
             workspace_dir: tmp.path().clone(),
-            models_dir: DEFAULT_MODELS_DIR,
+            models_dir: std.sys.Env.var("HUIYU_MODELS_DIR") ?? "E:\\code\\2\\lora\\AI\\inference\\models",
             workspace_id: "blood-p02",
             runtime_epoch: "epoch-p02-1",
             workspace_token: "",

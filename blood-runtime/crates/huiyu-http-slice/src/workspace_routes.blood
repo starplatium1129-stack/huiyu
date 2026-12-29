@@ -457,7 +457,7 @@ priv fn ws_dispatch(
     query: str,
     session_hdr: Option<str>,
     body: Vec<u8>,
-) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime } {
     if !st.loaded {
         st.loaded = true
         st.cfg = WorkspaceEnv.config()
@@ -1270,7 +1270,7 @@ priv fn ws_dispatch(
     http.Response.error_json(404u16, "NOT_FOUND", "unknown workspace route")
 }
 
-pub layer WorkspaceService.Live: WorkspaceService needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime } {
+pub layer WorkspaceService.Live: WorkspaceService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime } {
     let store: std.sync.Shared<std.sync.Mutex<WorkspaceRuntimeState>> = new_workspace_shared()
     defer release_workspace_shared(move store)
 

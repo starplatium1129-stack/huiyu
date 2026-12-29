@@ -30,12 +30,23 @@ pub extern service SdCppNative {
         runtime_dir: std.ffi.CStr,
         sd_dll_dir: std.ffi.CStr,
         backend: std.ffi.CStr,
+        rng_type: std.ffi.CStr,
         diffusion_path: std.ffi.CStr,
         llm_path: std.ffi.CStr,
         vae_path: std.ffi.CStr,
+        tokenizer_path: std.ffi.CStr,
+        llm_vision_path: std.ffi.CStr,
+        clip_l_path: std.ffi.CStr,
+        t5xxl_path: std.ffi.CStr,
         linear_type: std.ffi.CStr,
+        wtype: std.ffi.CStr,
+        max_vram: std.ffi.CStr,
+        params_backend: std.ffi.CStr,
+        disable_prefetch: i32,
         eager_load: i32,
         cond_cache_size: i32,
+        sage_attn: i32,
+        model_args: std.ffi.CStr,
         @ptr mut out_ctx: [u64],
         @ptr mut err_buf: [u8],
         err_cap: i32,
@@ -49,6 +60,8 @@ pub extern service SdCppNative {
         height: i32,
         steps: i32,
         cfg: f64,
+        distilled_guidance: f64,
+        use_flow_shift: i32,
         flow_shift: f64,
         strength: f64,
         seed: i64,
@@ -61,8 +74,16 @@ pub extern service SdCppNative {
         has_init_image: i32,
         has_mask: i32,
         enable_preview: i32,
-        tea_cache: i32,
+        vae_tiling_enabled: i32,
+        vae_tile_w: i32,
+        vae_tile_h: i32,
+        vae_tile_overlap: f64,
+        cache_mode: std.ffi.CStr,
         tea_cache_thresh: f64,
+        spectrum_warmup: i32,
+        spectrum_window: i32,
+        spectrum_flex: f64,
+        spectrum_stop: f64,
         loras_spec: std.ffi.CStr,
         @ptr mut out_metrics_6: [u64],
         @ptr mut info_buf: [u8],
@@ -71,12 +92,7 @@ pub extern service SdCppNative {
     ) -> i32 = "huiyu_sd_generate_to_shm"
 
     fn async_create(
-        runtime_dir: std.ffi.CStr,
-        sd_dll_dir: std.ffi.CStr,
-        diffusion_path: std.ffi.CStr,
-        llm_path: std.ffi.CStr,
-        vae_path: std.ffi.CStr,
-        linear_type: std.ffi.CStr,
+        launch_base_json: std.ffi.CStr,
         shm_bytes: u64,
         @ptr mut out_handle: [u64],
     ) -> i32 = "huiyu_sd_async_create"
@@ -85,24 +101,30 @@ pub extern service SdCppNative {
         width: i32,
         height: i32,
         steps: i32,
-        cfg: f64,
-        flow_shift: f64,
-        strength: f64,
-        seed: i64,
-        prompt: std.ffi.CStr,
-        neg_prompt: std.ffi.CStr,
-        sampler: std.ffi.CStr,
-        scheduler: std.ffi.CStr,
-        loras_spec: std.ffi.CStr,
-        enable_preview: i32,
-        tea_cache: i32,
-        tea_cache_thresh: f64,
+        is_prewarm: i32,
+        cmd_json: std.ffi.CStr,
         @ptr init_rgb: [u8],
         init_rgb_len: u64,
         @ptr mask_gray: [u8],
         mask_gray_len: u64,
         @ptr mut out_seq: [u64],
     ) -> i32 = "huiyu_sd_async_submit"
+    fn rcas_rgb8(
+        @ptr src: [u8],
+        @ptr mut dst: [u8],
+        width: u32,
+        height: u32,
+        channels: u32,
+        strength: f32,
+    ) -> i32 = "huiyu_sd_rcas_rgb8"
+    fn resize_lanczos3_rgb8(
+        @ptr src: [u8],
+        src_w: u32,
+        src_h: u32,
+        @ptr mut dst: [u8],
+        dst_w: u32,
+        dst_h: u32,
+    ) -> i32 = "huiyu_sd_resize_lanczos3_rgb8"
     fn async_cancel(handle: u64, expected_seq: u64) -> i32 = "huiyu_sd_async_cancel"
     fn async_poll(
         handle: u64,
@@ -219,16 +241,51 @@ pub linear struct SdModelCtx {
 }
 
 @derive(std.Json, Eq, Show)
+pub struct WorkerLaunchBase {
+    pub runtime_dir: str
+    pub sd_dll_dir: str = ""
+    pub backend: str = "cuda0"
+    pub rng_type: str = "cpu"
+    pub diffusion_path: str
+    pub llm_path: str = ""
+    pub vae_path: str
+    pub tokenizer_path: str = ""
+    pub llm_vision_path: str = ""
+    pub clip_l_path: str = ""
+    pub t5xxl_path: str = ""
+    pub linear_type: str = ""
+    pub wtype: str = ""
+    pub max_vram: str = ""
+    pub params_backend: str = ""
+    pub disable_prefetch: bool = false
+    pub eager_load: bool = true
+    pub cond_cache_size: i32 = 32i32
+    pub sage_attn: bool = false
+    pub model_args: str = ""
+}
+
+@derive(std.Json, Eq, Show)
 pub struct WorkerLaunchConfig {
     pub runtime_dir: str
     pub sd_dll_dir: str = ""
     pub backend: str = "cuda0"
+    pub rng_type: str = "cpu"
     pub diffusion_path: str
-    pub llm_path: str
+    pub llm_path: str = ""
     pub vae_path: str
+    pub tokenizer_path: str = ""
+    pub llm_vision_path: str = ""
+    pub clip_l_path: str = ""
+    pub t5xxl_path: str = ""
     pub linear_type: str = ""
+    pub wtype: str = ""
+    pub max_vram: str = ""
+    pub params_backend: str = ""
+    pub disable_prefetch: bool = false
     pub eager_load: bool = true
     pub cond_cache_size: i32 = 32i32
+    pub sage_attn: bool = false
+    pub model_args: str = ""
     pub shm_name: str
     pub shm_event_name: str
     pub shm_bytes: u64
@@ -239,20 +296,32 @@ pub struct WorkerCommand {
     pub kind: str
     pub width: i32 = 832i32
     pub height: i32 = 1216i32
-    pub steps: i32 = 8i32
-    pub cfg: f64 = 1.0f64
-    pub flow_shift: f64 = 3.0f64
-    pub strength: f64 = 0.65f64
+    pub steps: i32 = 30i32
+    pub cfg: f64 = 4.5f64
+    pub distilled_guidance: f64 = 0.0f64
+    pub use_flow_shift: bool = false
+    pub flow_shift: f64 = 0.0f64
+    pub strength: f64 = 0.8f64
     pub seed: i64 = 42i64
     pub prompt: str = ""
     pub neg_prompt: str = ""
     pub sampler: str = "euler"
-    pub scheduler: str = "normal"
+    pub scheduler: str = "discrete"
+    pub custom_sigmas: Vec<f32> = []
     pub has_init_image: bool = false
     pub has_mask: bool = false
     pub enable_preview: bool = false
+    pub vae_tiling_enabled: bool = false
+    pub vae_tile_w: i32 = 512i32
+    pub vae_tile_h: i32 = 512i32
+    pub vae_tile_overlap: f64 = 0.25f64
+    pub cache_mode: str = ""
     pub tea_cache: bool = false
     pub tea_cache_thresh: f64 = 0.10f64
+    pub spectrum_warmup: i32 = 8i32
+    pub spectrum_window: i32 = 2i32
+    pub spectrum_flex: f64 = 0.0f64
+    pub spectrum_stop: f64 = 0.80f64
     pub loras_spec: str = ""
 }
 
@@ -474,24 +543,46 @@ pub fn SdModelCtx.open(cfg: WorkerLaunchConfig) -> SdModelCtx needs { SdCppNativ
     let out: [u64; 1] = [0u64]
     let err_buf: [u8; 512] = [0u8; 512]
     let eager: i32 = if cfg.eager_load { 1i32 } else { 0i32 }
+    let dis_pre: i32 = if cfg.disable_prefetch { 1i32 } else { 0i32 }
+    let sage: i32 = if cfg.sage_attn { 1i32 } else { 0i32 }
     let rc = provide { std.mem.Arena } {
         let c_dir = try { std.ffi.CStr.from_str(cfg.runtime_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad runtime_dir" } }
         let c_sd_dir = try { std.ffi.CStr.from_str(cfg.sd_dll_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad sd_dll_dir" } }
         let c_be = try { std.ffi.CStr.from_str(cfg.backend)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad backend" } }
+        let c_rng = try { std.ffi.CStr.from_str(cfg.rng_type)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad rng_type" } }
         let c_diff = try { std.ffi.CStr.from_str(cfg.diffusion_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad diffusion_path" } }
         let c_llm = try { std.ffi.CStr.from_str(cfg.llm_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad llm_path" } }
         let c_vae = try { std.ffi.CStr.from_str(cfg.vae_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad vae_path" } }
+        let c_tok = try { std.ffi.CStr.from_str(cfg.tokenizer_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad tokenizer_path" } }
+        let c_vis = try { std.ffi.CStr.from_str(cfg.llm_vision_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad llm_vision_path" } }
+        let c_clipl = try { std.ffi.CStr.from_str(cfg.clip_l_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad clip_l_path" } }
+        let c_t5 = try { std.ffi.CStr.from_str(cfg.t5xxl_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad t5xxl_path" } }
         let c_lin = try { std.ffi.CStr.from_str(cfg.linear_type)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad linear_type" } }
+        let c_wtype = try { std.ffi.CStr.from_str(cfg.wtype)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad wtype" } }
+        let c_mv = try { std.ffi.CStr.from_str(cfg.max_vram)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad max_vram" } }
+        let c_pb = try { std.ffi.CStr.from_str(cfg.params_backend)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad params_backend" } }
+        let c_margs = try { std.ffi.CStr.from_str(cfg.model_args)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad model_args" } }
         SdCppNative.ctx_open(
             c_dir,
             c_sd_dir,
             c_be,
+            c_rng,
             c_diff,
             c_llm,
             c_vae,
+            c_tok,
+            c_vis,
+            c_clipl,
+            c_t5,
             c_lin,
+            c_wtype,
+            c_mv,
+            c_pb,
+            dis_pre,
             eager,
             cfg.cond_cache_size,
+            sage,
+            c_margs,
             mut out,
             mut err_buf,
             512i32,
@@ -592,10 +683,7 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
             continue(iter + 1u64)
         }
 
-        let sigmas_vec = match anima_text_sigmas(cmd.scheduler, cmd.steps.to_u64()) {
-            .Some(v) => v
-            .None => Vec.new<f32>()
-        }
+        let sigmas_vec = cmd.custom_sigmas
         let dummy_sigma: [f32; 1] = [0.0f32]
         let metrics: [u64; 6] = [0u64; 6]
         let info_buf: [u8; 2048] = [0u8; 2048]
@@ -604,14 +692,24 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
         let has_init: i32 = if cmd.has_init_image { 1i32 } else { 0i32 }
         let has_mask: i32 = if cmd.has_mask { 1i32 } else { 0i32 }
         let enable_prev: i32 = if cmd.enable_preview { 1i32 } else { 0i32 }
-        let tea_cache_flag: i32 = if cmd.tea_cache { 1i32 } else { 0i32 }
+        let use_shift: i32 = if cmd.use_flow_shift { 1i32 } else { 0i32 }
+        let vae_tile: i32 = if cmd.vae_tiling_enabled { 1i32 } else { 0i32 }
+        let mapped_sched = if cmd.scheduler == "normal" { "discrete" } else { cmd.scheduler.clone() }
+        let eff_cache_mode = if !cmd.cache_mode.is_empty() {
+            cmd.cache_mode.clone()
+        } else if cmd.tea_cache && !cmd.has_init_image {
+            "easycache"
+        } else {
+            ""
+        }
         let gen_rc = provide { std.mem.Arena } {
             let c_prompt = try { std.ffi.CStr.from_str(cmd.prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad prompt" } }
             let c_neg = try { std.ffi.CStr.from_str(cmd.neg_prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad neg_prompt" } }
             let c_samp = try { std.ffi.CStr.from_str(cmd.sampler)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad sampler" } }
-            let c_sched = try { std.ffi.CStr.from_str(cmd.scheduler)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad scheduler" } }
+            let c_sched = try { std.ffi.CStr.from_str(mapped_sched)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad scheduler" } }
+            let c_cache = try { std.ffi.CStr.from_str(eff_cache_mode)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad cache_mode" } }
             let c_loras = try { std.ffi.CStr.from_str(cmd.loras_spec)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad loras_spec" } }
-            if !cmd.has_init_image && sigmas_vec.len() > 1u64 {
+            if sigmas_vec.len() > 1u64 {
                 SdCppNative.generate_to_shm(
                     ctx.raw,
                     shm.raw,
@@ -620,6 +718,8 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
                     cmd.height,
                     cmd.steps,
                     cmd.cfg,
+                    cmd.distilled_guidance,
+                    use_shift,
                     cmd.flow_shift,
                     cmd.strength,
                     cmd.seed,
@@ -632,8 +732,16 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
                     has_init,
                     has_mask,
                     enable_prev,
-                    tea_cache_flag,
+                    vae_tile,
+                    cmd.vae_tile_w,
+                    cmd.vae_tile_h,
+                    cmd.vae_tile_overlap,
+                    c_cache,
                     cmd.tea_cache_thresh,
+                    cmd.spectrum_warmup,
+                    cmd.spectrum_window,
+                    cmd.spectrum_flex,
+                    cmd.spectrum_stop,
                     c_loras,
                     mut metrics,
                     mut info_buf,
@@ -649,6 +757,8 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
                     cmd.height,
                     cmd.steps,
                     cmd.cfg,
+                    cmd.distilled_guidance,
+                    use_shift,
                     cmd.flow_shift,
                     cmd.strength,
                     cmd.seed,
@@ -661,8 +771,16 @@ pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRu
                     has_init,
                     has_mask,
                     enable_prev,
-                    tea_cache_flag,
+                    vae_tile,
+                    cmd.vae_tile_w,
+                    cmd.vae_tile_h,
+                    cmd.vae_tile_overlap,
+                    c_cache,
                     cmd.tea_cache_thresh,
+                    cmd.spectrum_warmup,
+                    cmd.spectrum_window,
+                    cmd.spectrum_flex,
+                    cmd.spectrum_stop,
                     c_loras,
                     mut metrics,
                     mut info_buf,

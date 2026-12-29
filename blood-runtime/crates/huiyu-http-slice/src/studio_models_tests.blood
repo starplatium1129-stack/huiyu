@@ -18,7 +18,7 @@ test "MultiModelService discovers all families & LoRAs, enforces SnapRef v3 gate
         defer close_temp_dir(move tmp)
         let cfg = WorkspaceConfig {
             workspace_dir: tmp.path().clone(),
-            models_dir: DEFAULT_MODELS_DIR,
+            models_dir: std.sys.Env.var("HUIYU_MODELS_DIR") ?? "E:\\code\\2\\lora\\AI\\inference\\models",
             workspace_id: "blood-p03a",
             runtime_epoch: "epoch-p03a-1",
             workspace_token: "",

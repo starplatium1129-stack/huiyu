@@ -177,6 +177,10 @@ pub struct GpuQueueWireResp {
     pub sd_cpp_loads: u64
     pub next_model: Option<str>
     pub next_priority: Option<str>
+    pub oldest_wait_ms: Option<u64>
+    pub last_wait_ms: Option<u64>
+    pub last_run_ms: Option<u64>
+    pub active_run_ms: Option<u64>
 }
 
 @derive(std.Json, Copy, Eq, Show)
@@ -642,41 +646,22 @@ priv fn dc_read_gateway_inference_raw(cfg: WorkspaceConfig) -> str needs { std.s
 
 priv fn resolve_effective_roots(
     state: view std.sync.Shared<std.sync.Mutex<DailyCompatState>>,
-) -> (str, str) needs { WorkspaceEnv, std.sys.Fs } {
-    let cfg = WorkspaceEnv.config()
-    let inf_raw = dc_read_gateway_inference_raw(cfg)
-    let cfg_models = extract_json_str_field(inf_raw, "modelsRoot") ?? ""
-    let cfg_loras = extract_json_str_field(inf_raw, "lorasRoot") ?? ""
+) -> (str, str) needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
     let (m_ov, l_ov) = std.sync.Shared.with_mutex(state) { mut s =>
         (s.models_root_override.clone(), s.loras_root_override.clone())
     }
-    let models_root = if !m_ov.is_empty() {
-        m_ov
-    } else if !cfg.models_dir.is_empty() {
-        cfg.models_dir.clone()
-    } else if !cfg_models.is_empty() {
-        cfg_models
-    } else if !cfg.ai_workspace_dir.is_empty() {
-        std.path.join(std.path.join(cfg.ai_workspace_dir, "inference"), "models")
-    } else {
-        "E:\\code\\2\\lora\\AI\\inference\\models"
-    }
+    let models_root = resolve_effective_models_root(m_ov)
     let loras_root = if !l_ov.is_empty() {
         l_ov
-    } else if !cfg_loras.is_empty() {
-        cfg_loras
     } else {
-        match parent_dir_any(models_root) {
-            .Some(p) => std.path.join(p, "loras")
-            .None => "E:\\code\\2\\lora\\AI\\inference\\loras"
-        }
+        resolve_effective_loras_root(models_root)
     }
     (models_root, loras_root)
 }
 
 priv fn build_inference_settings(
     state: view std.sync.Shared<std.sync.Mutex<DailyCompatState>>,
-) -> InferenceSettingsWire needs { WorkspaceEnv, std.sys.Fs } {
+) -> InferenceSettingsWire needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
     let cfg = WorkspaceEnv.config()
     let inf_raw = dc_read_gateway_inference_raw(cfg)
     let (models_root, loras_root) = resolve_effective_roots(state)
@@ -713,7 +698,7 @@ priv fn build_inference_settings(
 
 priv fn build_moss_runtime(
     state: view std.sync.Shared<std.sync.Mutex<DailyCompatState>>,
-) -> MossRuntimeWire needs { huiyu_gpu_ffi.GpuRuntime } {
+) -> MossRuntimeWire needs { huiyu_gpu_ffi.GpuRuntime, SdRenderService } {
     let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
     let total_mib: Option<u64> = match dev.total_vram {
         .Some(b) => .Some(b / (1024u64 * 1024u64))
@@ -724,6 +709,11 @@ priv fn build_moss_runtime(
         .None => .None
     }
     let mp = std.sync.Shared.with_mutex(state) { mut s => s.memory_policy.clone() }
+    let qsnap = SdRenderService.queue_snapshot()
+    let moss_warm = match qsnap.resident_model {
+        .Some(m) => m.starts_with("moss-")
+        .None => false
+    }
     let tiers = MossTierMapWire {
         auto: MossTierWire { tier: "staged", budget_gib: 12u64, ada_kernels: true },
         max: MossTierWire { tier: "resident", budget_gib: 14u64, ada_kernels: true },
@@ -738,8 +728,8 @@ priv fn build_moss_runtime(
         total_vram_mib: total_mib,
         free_vram_mib: free_mib,
         effective_free_vram_mib: free_mib,
-        gpu_busy: huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases > 0u64,
-        moss_warm: false,
+        gpu_busy: huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases > 0u64 || qsnap.active_model.is_some(),
+        moss_warm,
         memory_policy: mp,
         voice_active: false,
         tiers,
@@ -750,8 +740,9 @@ priv fn build_moss_runtime(
 priv fn make_moss_model(models_root: str, id: str, license_url: str) -> MossModelWire needs { std.sys.Fs } {
     let present = dc_dir_has_model_weights(std.path.join(models_root, id))
     let up_dir = std.path.join(models_root, "upscale_models")
-    let has_remacri = dc_file_exists(std.path.join(up_dir, "4x_foolhardy_Remacri.safetensors"))
-        || dc_file_exists(std.path.join(up_dir, "4x_foolhardy_Remacri.pth"))
+    // Remacri retired; 4xNomos2_hq_mosr & 2x-AnimeSharpV2_MoSR_Sharp are the supported CUDA MoSR upgrades
+    let has_mosr = dc_file_exists(std.path.join(up_dir, "4xNomos2_hq_mosr.safetensors"))
+        || dc_file_exists(std.path.join(up_dir, "4xNomos2_hq_mosr.pth"))
         || dc_file_exists(std.path.join(up_dir, "2x-AnimeSharpV2_MoSR_Sharp.safetensors"))
     MossModelWire {
         id: id.clone(),
@@ -764,7 +755,7 @@ priv fn make_moss_model(models_root: str, id: str, license_url: str) -> MossMode
         moss_text_precision: ["bf16", "fp8", "int8"],
         moss_adaptive_spectrum: false,
         moss_er_sde: true,
-        moss_remacri: has_remacri,
+        moss_remacri: has_mosr,
         moss_spectrum_flex_window: false,
         moss_compile: false,
         moss_fp16_ready: present,
@@ -887,7 +878,7 @@ pub service DailyCompatService {
 }
 
 pub layer DailyCompatService.Live: DailyCompatService
-    needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, VoiceService, OrtService }
+    needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, SdRenderService, VoiceService, OrtService }
 {
     let state: std.sync.Shared<std.sync.Mutex<DailyCompatState>> = new_daily_compat_state()
     defer release_daily_compat_state(move state)
@@ -987,43 +978,49 @@ pub layer DailyCompatService.Live: DailyCompatService
     }
 
     fn gpu_queue_get() -> GpuQueueWireResp {
-        let (paused, loads) = std.sync.Shared.with_mutex(state) { mut s =>
-            (s.queue_paused, s.sd_cpp_loads)
-        }
+        let snap = SdRenderService.queue_snapshot()
         GpuQueueWireResp {
             ok: true,
-            paused,
-            waiting: 0u64,
-            active_model: .None,
-            resident_model: .None,
-            blocked: false,
+            paused: snap.paused,
+            waiting: snap.waiting,
+            active_model: snap.active_model,
+            resident_model: snap.resident_model,
+            blocked: snap.blocked,
             concurrency: 1u64,
-            prewarming: false,
+            prewarming: snap.prewarming,
             comfy_leased: false,
-            sd_cpp_loads: loads,
-            next_model: .None,
-            next_priority: .None,
+            sd_cpp_loads: snap.sd_cpp_loads,
+            next_model: snap.next_model,
+            next_priority: snap.next_priority,
+            oldest_wait_ms: snap.oldest_wait_ms,
+            last_wait_ms: snap.last_wait_ms,
+            last_run_ms: snap.last_run_ms,
+            active_run_ms: snap.active_run_ms,
         }
     }
 
     fn gpu_queue_set(paused: bool) -> GpuQueueWireResp {
-        let loads = std.sync.Shared.with_mutex(state) { mut s =>
+        let snap = SdRenderService.set_queue_paused(paused)
+        std.sync.Shared.with_mutex(state) { mut s =>
             s.queue_paused = paused
-            s.sd_cpp_loads
         }
         GpuQueueWireResp {
             ok: true,
-            paused,
-            waiting: 0u64,
-            active_model: .None,
-            resident_model: .None,
-            blocked: false,
+            paused: snap.paused,
+            waiting: snap.waiting,
+            active_model: snap.active_model,
+            resident_model: snap.resident_model,
+            blocked: snap.blocked,
             concurrency: 1u64,
-            prewarming: false,
+            prewarming: snap.prewarming,
             comfy_leased: false,
-            sd_cpp_loads: loads,
-            next_model: .None,
-            next_priority: .None,
+            sd_cpp_loads: snap.sd_cpp_loads,
+            next_model: snap.next_model,
+            next_priority: snap.next_priority,
+            oldest_wait_ms: snap.oldest_wait_ms,
+            last_wait_ms: snap.last_wait_ms,
+            last_run_ms: snap.last_run_ms,
+            active_run_ms: snap.active_run_ms,
         }
     }
 
@@ -1177,8 +1174,15 @@ pub layer DailyCompatService.Live: DailyCompatService
     }
 
     fn interrogate_setup_plan() -> InterrogateSetupPlanResp {
-        let pixai_dir = "E:\\code\\2\\lora\\AI\\PixAI\\onnx"
-        let ready = dc_file_exists(std.path.join(pixai_dir, "model.onnx"))
+        let (models_root, _) = resolve_effective_roots(state)
+        let pixai_dir = match parent_dir_any(models_root) {
+            .Some(inf_dir) => match parent_dir_any(inf_dir) {
+                .Some(ai_dir) => std.path.join(std.path.join(ai_dir, "PixAI"), "onnx")
+                .None => ""
+            }
+            .None => ""
+        }
+        let ready = !pixai_dir.is_empty() && dc_file_exists(std.path.join(pixai_dir, "model.onnx"))
         InterrogateSetupPlanResp {
             ok: true,
             ready,

@@ -1,7 +1,8 @@
 namespace huiyu_contracts
 
 // Pure contracts (`caps: []`) for multi-model orchestration, next-gen upscaler tiers
-// (MoSR / SeedVR2 7B INT8 / optional Kandinsky ImageSR 2.0 Flash 2B / legacy UltraSharp & Remacri),
+// (MoSR / SeedVR2 7B INT8 / optional Kandinsky ImageSR 2.0 Flash 2B / legacy UltraSharp;
+// Remacri retired and replaced by 4xNomos2_hq_mosr),
 // and strict Anima SnapRef v3 hard-gate validation (Anima v3 ONLY; explicitly rejects MOSS v4, no silent fallback).
 
 @derive(std.Json, Copy, Eq, Show)
@@ -189,22 +190,40 @@ pub fn resolve_upscaler_preset(name: str) -> UpscalerPresetSpec {
             vram_estimate_mb: 1024u64,
         }
     }
-    if name == "Remacri" || name == "remacri-4x" {
-        return UpscalerPresetSpec {
-            id: "Remacri",
-            engine: .EsrganMosr,
-            default_scale: 4u32,
-            supports_video: false,
-            legacy_compat: true,
-            vram_estimate_mb: 1024u64,
-        }
-    }
     UpscalerPresetSpec {
-        id: "2x-AnimeSharpV2_MoSR_Sharp",
+        id: "4xNomos2_hq_mosr",
         engine: .EsrganMosr,
-        default_scale: 2u32,
+        default_scale: 4u32,
         supports_video: false,
         legacy_compat: false,
         vram_estimate_mb: 1024u64,
     }
+}
+
+pub fn resolve_upscaler_preset_strict(name: str) -> Result<UpscalerPresetSpec, str> {
+    if is_retired_upscaler(name) {
+        return .Err("Remacri 已不再支持，请升级使用 4xNomos2_hq_mosr")
+    }
+    if name == "2x-AnimeSharpV2_MoSR_Sharp" || name == "mosr-anime" {
+        return .Ok(UpscalerPresetSpec {
+            id: "2x-AnimeSharpV2_MoSR_Sharp",
+            engine: .EsrganMosr,
+            default_scale: 2u32,
+            supports_video: false,
+            legacy_compat: false,
+            vram_estimate_mb: 1024u64,
+        })
+    }
+    if name == "4xNomos2_hq_mosr"
+        || name == "mosr-photo"
+        || name == "4x-UltraSharp"
+        || name == "ultrasharp-4x"
+        || name == "seedvr2-7b-int8"
+        || name == "seedvr2"
+        || name == "kandinsky-imagesr-2b"
+        || name == "kandinsky-sr"
+    {
+        return .Ok(resolve_upscaler_preset(name))
+    }
+    .Err("不支持的放大模型: ${name}")
 }

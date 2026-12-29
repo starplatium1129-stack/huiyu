@@ -72,8 +72,6 @@ const ROUTE_DIRECT_MANGA_JOB_GET: u32 = 10766u32
 const ROUTE_DIRECT_MANGA_JOB_DEL: u32 = 10767u32
 const ROUTE_DIRECT_MANGA_RESULT: u32 = 10768u32
 
-const DEFAULT_MODELS_DIR: str = "E:\\code\\2\\lora\\AI\\inference\\models"
-const DEFAULT_SD_RUNNER_DIR: str = "E:\\code\\2\\lora\\AI\\inference\\models\\_runners\\sd-cpp"
 const TASK_LIST_TOPIC: str = "tasks:list"
 
 priv fn task_one_topic(task_id: str) -> str {
@@ -163,6 +161,8 @@ priv fn format_direct_job_json(family: str, job_id: str, meta_opt: Option<Direct
                 "succeeded"
             } else if wire.state == "failed" {
                 "failed"
+            } else if wire.state == "queued" && wire.queue_position > 0u64 {
+                "queued"
             } else {
                 "running"
             }
@@ -176,10 +176,10 @@ priv fn format_direct_job_json(family: str, job_id: str, meta_opt: Option<Direct
             } else {
                 0.0f64
             }
-            let node = if st_str == "succeeded" { "presenting" } else if wire.current_step > 0u64 { "sampling" } else { "loading" }
+            let node = if st_str == "succeeded" { "presenting" } else if st_str == "queued" { "queued" } else if wire.current_step > 0u64 { "sampling" } else { "loading" }
             let elapsed_s = (wire.load_ms + wire.sampling_ms + wire.vae_decode_ms) / 1000u64
             let err_json = if wire.error.is_empty() { "null" } else { std.json.encode(wire.error) }
-            .Some("{\"id\":${std.json.encode(job_id)},\"status\":${std.json.encode(st_str)},\"provider\":\"native\",\"progress\":${prog},\"currentNode\":${std.json.encode(node)},\"seed\":${seed_val},\"elapsedSeconds\":${elapsed_s},\"resultAvailable\":${res_avail},\"resultUrl\":${res_url},\"upstreamSettled\":${settled},\"unknown\":false,\"error\":${err_json}}")
+            .Some("{\"id\":${std.json.encode(job_id)},\"status\":${std.json.encode(st_str)},\"provider\":\"native\",\"progress\":${prog},\"currentNode\":${std.json.encode(node)},\"seed\":${seed_val},\"elapsedSeconds\":${elapsed_s},\"rcasStrength\":${wire.rcas_strength},\"queuePosition\":${wire.queue_position},\"resultAvailable\":${res_avail},\"resultUrl\":${res_url},\"upstreamSettled\":${settled},\"unknown\":false,\"error\":${err_json}}")
         }
         .None => .None
     }
@@ -191,74 +191,230 @@ priv fn extract_json_bool_or(raw: str, key: str, fallback: bool) -> bool {
     if t == "true" { true } else if t == "false" { false } else { fallback }
 }
 
-priv fn resolve_lora_id_to_path(loras_root: str, lora_id: str) -> Option<str> needs { std.sys.Fs } {
+priv fn extract_opt_nonempty_str(raw: str, key: str) -> Option<str> {
+    let .Some(s) = extract_json_str_field(raw, key) else { return .None }
+    let t = s.trim()
+    if t.is_empty() || t == "none" || t == "null" { .None } else { .Some(t) }
+}
+
+priv fn extract_opt_f64(raw: str, key: str) -> Option<f64> {
+    let .Some(v) = extract_raw_json_field(raw, key) else { return .None }
+    let t = v.trim()
+    if t.is_empty() || t == "null" { return .None }
+    try { .Some(std.num.parse_f64(t)?) } catch { std.Malformed { .. } => .None }
+}
+
+priv fn extract_opt_i64(raw: str, key: str) -> Option<i64> {
+    let .Some(v) = extract_raw_json_field(raw, key) else { return .None }
+    let t = v.trim()
+    if t.is_empty() || t == "null" { return .None }
+    try { .Some(std.num.parse_i64(t)?) } catch { std.Malformed { .. } => .None, std.Overflow { .. } => .None }
+}
+
+priv fn verify_nonempty_lora_file(p: str) -> Option<str> needs { std.sys.Fs } {
+    if !dc_file_exists(p) { return .None }
+    let sz = file_size_or_none(p) ?? 0u64
+    if sz == 0u64 { return .None }
+    .Some(p.clone())
+}
+
+priv fn resolve_lora_id_to_path(loras_root: str, lora_id: str) -> Option<str> needs { WorkspaceEnv, std.sys.Fs } {
     if lora_id.is_empty() || lora_id == "none" || lora_id == "null" {
         return .None
     }
-    let fname = if lora_id == "L_NENE_V21_ANIMA" {
-        "ayachi_nene_v21_anima.safetensors"
-    } else if lora_id == "L_NAT_V21_ANIMA" {
-        "shiki_natsume_v21_anima.safetensors"
-    } else if lora_id == "L_SI_ANIMA_BASE_V1" {
-        "si_arknights_anima_base_r32_v1.safetensors"
-    } else if lora_id == "L_ARCANE_ANIMA_V2" {
-        "arcane_anima_v2.safetensors"
-    } else if lora_id == "L_ENDFIELD_ALL_V3" {
+    // 1. Official builtin Anima character LoRA catalog
+    if huiyu_contracts.lookup_builtin_anima_lora(lora_id) is .Some(entry) {
+        if !loras_root.is_empty() {
+            if verify_nonempty_lora_file(std.path.join(loras_root, entry.file)) is .Some(p) {
+                return .Some(p)
+            }
+        }
+        return .None
+    }
+    // 2. Registered custom Anima LoRA
+    if lookup_custom_anima_lora(lora_id) is .Some(c) {
+        if !c.managed_path.is_empty() {
+            if verify_nonempty_lora_file(c.managed_path) is .Some(p) { return .Some(p) }
+        }
+        if !loras_root.is_empty() && !c.file.is_empty() {
+            if verify_nonempty_lora_file(std.path.join(loras_root, c.file)) is .Some(p) { return .Some(p) }
+        }
+        return .None
+    }
+    // 3. Builtin extra or safe stem/filename under loras_root
+    let fname = if lora_id == "L_ENDFIELD_ALL_V3" {
         "endfield_all_v3-000012.safetensors"
     } else if !lora_id.contains("..") && !lora_id.contains("/") && !lora_id.contains("\\") {
-        if lora_id.ends_with(".safetensors") { lora_id } else { "${lora_id}.safetensors" }
+        if lora_id.ends_with(".safetensors") { lora_id.clone() } else { "${lora_id}.safetensors" }
     } else {
         ""
     }
-    if fname.is_empty() { return .None }
-    let direct = std.path.join(loras_root, fname)
-    if dc_file_exists(direct) { return .Some(direct) }
-    let sub = std.path.join(std.path.join(loras_root, "krea2"), fname)
-    if dc_file_exists(sub) { return .Some(sub) }
+    if fname.is_empty() || loras_root.is_empty() { return .None }
+    if verify_nonempty_lora_file(std.path.join(loras_root, fname)) is .Some(p) { return .Some(p) }
+    if verify_nonempty_lora_file(std.path.join(std.path.join(loras_root, "krea2"), fname)) is .Some(p) { return .Some(p) }
     .None
 }
 
-priv struct DirectJobPaths {
+priv fn resolve_style_lora_file_path(loras_root: str, file: str) -> Option<str> needs { std.sys.Fs } {
+    if loras_root.is_empty() || file.is_empty() || file.contains("..") {
+        return .None
+    }
+    if file.starts_with("krea2/") {
+        let sub_name = file[6u64..file.len()].clone()
+        return verify_nonempty_lora_file(std.path.join(std.path.join(loras_root, "krea2"), sub_name))
+    }
+    if verify_nonempty_lora_file(std.path.join(loras_root, file)) is .Some(p) { return .Some(p) }
+    verify_nonempty_lora_file(std.path.join(std.path.join(loras_root, "krea2"), file))
+}
+
+priv fn push_lora_dedup(mut loras: Vec<huiyu_sd_cpp_ffi.LoraSpec>, path: str, multiplier: f64) -> Result<(), (u16, str, str)> {
+    for i in 0u64..loras.len() {
+        if huiyu_contracts.eq_ignore_ascii_case(loras[i].path, path) {
+            return .Ok(())
+        }
+    }
+    if loras.len() >= huiyu_contracts.MAX_PROMPT_LORAS {
+        return .Err((400u16, "TOO_MANY_LORAS", "单次生成最多叠加 4 个 LoRA"))
+    }
+    loras.push(huiyu_sd_cpp_ffi.LoraSpec { path: path.clone(), multiplier })
+    .Ok(())
+}
+
+pub struct DirectJobPaths {
     pub models_root: str
     pub loras_root: str
     pub uploads_dir: str
 }
 
-priv fn build_sd_request_from_body(
+pub fn build_sd_request_from_body(
     body_str: str,
     paths: DirectJobPaths,
     now_ms: i64,
-) -> SdGenerateRequest needs { std.sys.Fs } {
+) -> Result<SdGenerateRequest, (u16, str, str)> needs { WorkspaceEnv, std.sys.Fs } {
     let model_id = extract_json_str_field(body_str, "modelId") ?? ""
     let width = extract_json_i64_or(body_str, "width", 832i64).to_i32()
     let height = extract_json_i64_or(body_str, "height", 1216i64).to_i32()
-    let steps = extract_json_i64_or(body_str, "steps", 8i64).to_i32()
-    let cfg_scale = extract_json_f64_or(body_str, "cfg", 1.0f64)
+    // Omit steps/cfg/sampler/scheduler -> sentinel (-1 / "") so SdRenderService inherits exact ModelSpec defaults!
+    let steps = match extract_opt_i64(body_str, "steps") {
+        .Some(v) => v.to_i32()
+        .None => -1i32
+    }
+    let cfg_scale = extract_opt_f64(body_str, "cfg") ?? -1.0f64
     let raw_seed = extract_json_i64_or(body_str, "seed", -1i64)
     let seed = if raw_seed > 0i64 { raw_seed } else { now_ms }
-    let prompt = extract_json_str_field(body_str, "prompt") ?? "masterpiece, best quality, 1girl"
+    let raw_prompt = extract_json_str_field(body_str, "prompt") ?? ""
+    // NEVER hardcode "lowres, worst quality": empty string is the canonical default!
     let neg = extract_json_str_field(body_str, "negative")
-        ?? (extract_json_str_field(body_str, "negativePrompt") ?? "lowres, worst quality")
-    let sampler = extract_json_str_field(body_str, "sampler") ?? "euler"
-    let scheduler = extract_json_str_field(body_str, "scheduler") ?? "normal"
+        ?? (extract_json_str_field(body_str, "negativePrompt") ?? "")
+    let sampler = extract_json_str_field(body_str, "sampler") ?? ""
+    let scheduler = extract_json_str_field(body_str, "scheduler") ?? ""
     let tea_cache = extract_json_bool_or(body_str, "teaCache", false)
     let tea_cache_thresh = extract_json_f64_or(body_str, "teaCacheThresh", 0.10f64)
-    let denoise = extract_json_f64_or(body_str, "denoisingStrength", 0.65f64)
+    let denoise = extract_json_f64_or(body_str, "denoisingStrength", 0.8f64)
     let hires_fix = extract_json_bool_or(body_str, "hiresFix", false)
     let hires_only = extract_json_bool_or(body_str, "hiresOnly", false)
     let hires_scale = extract_json_f64_or(body_str, "hiresScale", 1.5f64)
     let hires_upscaler = extract_json_str_field(body_str, "hiresUpscaler") ?? "Auto"
-    let hires_denoise = extract_json_f64_or(body_str, "hiresDenoise", 0.45f64)
-    let hires_steps = extract_json_i64_or(body_str, "hiresSteps", 12i64).to_i32()
-    let hires_cfg = extract_json_f64_or(body_str, "hiresCfg", cfg_scale)
+    let hires_denoise = extract_json_f64_or(body_str, "hiresDenoise", 0.8f64)
+    let hires_steps = extract_json_i64_or(body_str, "hiresSteps", 0i64).to_i32()
+    let hires_cfg = extract_json_f64_or(body_str, "hiresCfg", 0.0f64)
+    let moss_sampler = extract_json_str_field(body_str, "mossSampler") ?? "euler"
+    let moss_acceleration = extract_json_str_field(body_str, "mossAcceleration") ?? "off"
+    let moss_memory_mode = extract_json_str_field(body_str, "mossMemoryMode") ?? "auto"
+    let moss_spectrum_flex_window = extract_json_f64_or(body_str, "mossSpectrumFlexWindow", 0.0f64)
 
-    let loras: Vec<huiyu_sd_cpp_ffi.LoraSpec> = []
-    if extract_json_str_field(body_str, "loraId") is .Some(lid) {
-        if resolve_lora_id_to_path(paths.loras_root, lid) is .Some(lpath) {
-            let lstr = extract_json_f64_or(body_str, "loraStrength", 0.8f64)
-            let eff_str = if lstr >= -2.0f64 && lstr <= 2.0f64 { lstr } else { 0.8f64 }
-            loras.push(huiyu_sd_cpp_ffi.LoraSpec { path: lpath, multiplier: eff_str })
+    // Explicitly reject retired Remacri upscaler upfront
+    if hires_fix || hires_only {
+        match huiyu_contracts.validate_hires_upscaler(hires_upscaler) {
+            .Ok(u) => hires_upscaler = u
+            .Err(msg) => return .Err((400u16, "RETIRED_UPSCALER", msg))
         }
+    }
+
+    let spec_opt = huiyu_contracts.lookup_image_model_spec(model_id)
+    let is_krea = match spec_opt {
+        .Some(s) => s.family == "krea2"
+        .None => model_id.starts_with("krea2-")
+    }
+    let is_moss = match spec_opt {
+        .Some(s) => s.family == "moss-image"
+        .None => model_id.starts_with("moss-")
+    }
+
+    // 1. Parse & strip inline `<lora:stem:weight>` tags from prompt (for non-MOSS models)
+    let loras: Vec<huiyu_sd_cpp_ffi.LoraSpec> = []
+    let clean_prompt = raw_prompt.trim()
+    if !is_moss && clean_prompt.contains("<") {
+        let parsed = match huiyu_contracts.parse_lora_prompt(clean_prompt) {
+            .Ok(p) => p
+            .Err(msg) => return .Err((400u16, "INVALID_LORA_SYNTAX", msg))
+        }
+        clean_prompt = parsed.clean_prompt
+        for ti in 0u64..parsed.tags.len() {
+            let tag = parsed.tags[ti]
+            let .Some(lpath) = resolve_lora_id_to_path(paths.loras_root, tag.stem) else {
+                return .Err((400u16, "LORA_NOT_FOUND", "提示词中引用的 LoRA 文件不存在: ${tag.stem}"))
+            }
+            match push_lora_dedup(mut loras, lpath, tag.weight) {
+                .Ok(_) => ()
+                .Err(e) => return .Err(e)
+            }
+        }
+    }
+
+    // 2. Merge explicit `loraId` / `loraStrength`
+    if extract_opt_nonempty_str(body_str, "loraId") is .Some(lid) {
+        let .Some(lpath) = resolve_lora_id_to_path(paths.loras_root, lid) else {
+            return .Err((400u16, "LORA_NOT_FOUND", "指定的 LoRA 文件不存在: ${lid}"))
+        }
+        let lstr = extract_json_f64_or(body_str, "loraStrength", 0.8f64)
+        if !(lstr >= -2.0f64 && lstr <= 2.0f64) {
+            return .Err((400u16, "INVALID_LORA_STRENGTH", "loraStrength 须在 -2 至 2 之间"))
+        }
+        match push_lora_dedup(mut loras, lpath, lstr) {
+            .Ok(_) => ()
+            .Err(e) => return .Err(e)
+        }
+    }
+
+    // 3. Parse Krea 2 `styleLoraId` / `secondaryStyleLoraId` / `styleLoras[]` + append style triggers
+    let style_id = extract_opt_nonempty_str(body_str, "styleLoraId")
+    let style_strength = extract_opt_f64(body_str, "styleLoraStrength")
+    let sec_style_id = extract_opt_nonempty_str(body_str, "secondaryStyleLoraId")
+    let sec_style_strength = extract_opt_f64(body_str, "secondaryStyleLoraStrength")
+    let style_stack: Option<Vec<huiyu_contracts.StyleLoraInput>> = match extract_raw_json_field(body_str, "styleLoras") {
+        .Some(raw_arr) => {
+            let trimmed_arr = raw_arr.trim()
+            if trimmed_arr == "null" {
+                .None
+            } else {
+                try {
+                    .Some(std.json.decode<Vec<huiyu_contracts.StyleLoraInput>>(trimmed_arr)?)
+                } catch {
+                    std.json.Bad { .. } => return .Err((400u16, "INVALID_STYLE_LORAS", "styleLoras 必须是有效的风格数组"))
+                }
+            }
+        }
+        .None => .None
+    }
+    let resolved_styles = match huiyu_contracts.resolve_style_lora_selection(
+        style_id, style_strength, sec_style_id, sec_style_strength, style_stack, is_krea,
+    ) {
+        .Ok(list) => list
+        .Err(msg) => return .Err((400u16, "INVALID_STYLE_LORA", msg))
+    }
+    for si in 0u64..resolved_styles.len() {
+        let st_item = resolved_styles[si]
+        let .Some(spath) = resolve_style_lora_file_path(paths.loras_root, st_item.file) else {
+            return .Err((400u16, "STYLE_LORA_NOT_FOUND", "风格 LoRA 文件未安装: ${st_item.id}"))
+        }
+        match push_lora_dedup(mut loras, spath, st_item.strength) {
+            .Ok(_) => ()
+            .Err(e) => return .Err(e)
+        }
+    }
+    if !resolved_styles.is_empty() {
+        clean_prompt = huiyu_contracts.append_style_triggers(clean_prompt, resolved_styles.view_of())
     }
 
     let init_image_path: Option<str> = match extract_json_str_field(body_str, "initImage") {
@@ -273,19 +429,19 @@ priv fn build_sd_request_from_body(
         .None => .None
     }
 
-    SdGenerateRequest {
+    .Ok(SdGenerateRequest {
         model_id,
         models_root: paths.models_root.clone(),
-        width: if width >= 256i32 && width <= 2048i32 { width } else { 832i32 },
-        height: if height >= 256i32 && height <= 2048i32 { height } else { 1216i32 },
-        steps: if steps >= 1i32 && steps <= 60i32 { steps } else { 8i32 },
-        cfg: if cfg_scale > 0.0f64 && cfg_scale <= 30.0f64 { cfg_scale } else { 1.0f64 },
-        denoising_strength: if denoise >= 0.05f64 && denoise <= 1.0f64 { denoise } else { 0.65f64 },
+        width,
+        height,
+        steps,
+        cfg: cfg_scale,
+        denoising_strength: if denoise >= 0.01f64 && denoise <= 1.0f64 { denoise } else { 0.8f64 },
         seed,
-        prompt,
+        prompt: clean_prompt,
         negative_prompt: neg,
-        sampler: if sampler.is_empty() { "euler" } else { sampler },
-        scheduler: if scheduler.is_empty() { "normal" } else { scheduler },
+        sampler,
+        scheduler,
         loras,
         init_image_path,
         preview: true,
@@ -298,7 +454,11 @@ priv fn build_sd_request_from_body(
         hires_denoise,
         hires_steps,
         hires_cfg,
-    }
+        moss_sampler,
+        moss_acceleration,
+        moss_memory_mode,
+        moss_spectrum_flex_window,
+    })
 }
 
 priv fn handle_direct_job_post(
@@ -307,7 +467,7 @@ priv fn handle_direct_job_post(
     body_str: str,
     paths: DirectJobPaths,
     now_ms: i64,
-) -> http.Response needs { std.sys.Fs, SdRenderService } {
+) -> http.Response needs { WorkspaceEnv, std.sys.Fs, SdRenderService } {
     let req_key = extract_json_str_field(body_str, "requestKey") ?? "direct-${now_ms}"
     let map_key = "${family}:${req_key}"
     if st.direct_by_key.lookup(map_key) is .Some(existing_id) {
@@ -317,13 +477,19 @@ priv fn handle_direct_job_post(
         }
     }
 
-    let sd_req = build_sd_request_from_body(body_str, paths, now_ms)
+    let sd_req = match build_sd_request_from_body(body_str, paths, now_ms) {
+        .Ok(r) => r
+        .Err((status, code, message)) => {
+            return ws_json_response(status, "{\"ok\":true,\"requestKey\":${std.json.encode(req_key)},\"job\":null,\"rejected\":{\"status\":${status},\"code\":${std.json.encode(code)},\"message\":${std.json.encode(message)}}}")
+        }
+    }
     let seed = sd_req.seed
     let sd_resp = try {
         SdRenderService.submit(sd_req)?
     } catch {
-        huiyu_sd_cpp_ffi.SdError { message, .. } => {
-            return ws_json_response(400u16, "{\"ok\":true,\"requestKey\":${std.json.encode(req_key)},\"job\":null,\"rejected\":{\"status\":400,\"code\":\"SD_SUBMIT_FAILED\",\"message\":${std.json.encode(message)}}}")
+        huiyu_sd_cpp_ffi.SdError { code, message } => {
+            let http_st: u16 = if code == 400i32 { 400u16 } else if code == 404i32 { 404u16 } else if code == 429i32 { 429u16 } else if code == 501i32 { 501u16 } else { 503u16 }
+            return ws_json_response(http_st, "{\"ok\":true,\"requestKey\":${std.json.encode(req_key)},\"job\":null,\"rejected\":{\"status\":${http_st},\"code\":\"SD_SUBMIT_FAILED\",\"message\":${std.json.encode(message)}}}")
         }
     }
 
@@ -355,42 +521,19 @@ priv fn release_studio_task_shared(move shared: std.sync.Shared<std.sync.Mutex<S
     std.sync.Shared.release_mutex(move shared)
 }
 
-priv fn st_models_root() -> str needs { WorkspaceEnv, std.sys.Fs } {
-    let cfg = WorkspaceEnv.config()
-    if !cfg.models_dir.is_empty() { return cfg.models_dir }
-    if !cfg.runtime_root.is_empty() {
-        let gw = mp_read_gateway_config_text(cfg.runtime_root)
-        if extract_raw_json_field(gw, "inference") is .Some(inf) {
-            let m = extract_json_str_field(inf, "modelsRoot") ?? ""
-            if !m.is_empty() { return m }
-        }
-    }
-    if !cfg.ai_workspace_dir.is_empty() {
-        return std.path.join(std.path.join(cfg.ai_workspace_dir, "inference"), "models")
-    }
-    DEFAULT_MODELS_DIR
+priv fn st_models_root() -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    resolve_effective_models_root("")
 }
 
-priv fn st_loras_root(models_root: str) -> str needs { WorkspaceEnv, std.sys.Fs } {
-    let cfg = WorkspaceEnv.config()
-    if !cfg.runtime_root.is_empty() {
-        let gw = mp_read_gateway_config_text(cfg.runtime_root)
-        if extract_raw_json_field(gw, "inference") is .Some(inf) {
-            let l = extract_json_str_field(inf, "lorasRoot") ?? ""
-            if !l.is_empty() { return l }
-        }
-    }
-    match parent_dir_any(models_root) {
-        .Some(p) => std.path.join(p, "loras")
-        .None => DEFAULT_LORAS_DIR
-    }
+priv fn st_loras_root(models_root: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    resolve_effective_loras_root(models_root)
 }
 
 priv fn st_sd_cpp_ready(models_root: str) -> bool needs { std.sys.Fs } {
+    if models_root.is_empty() { return false }
     let runner_dir = std.path.join(std.path.join(models_root, "_runners"), "sd-cpp")
     dc_file_exists(std.path.join(runner_dir, "stable-diffusion.dll"))
         || dc_file_exists(std.path.join(runner_dir, "sd-cli.exe"))
-        || dc_file_exists(std.path.join(DEFAULT_SD_RUNNER_DIR, "stable-diffusion.dll"))
 }
 
 priv fn st_scan_hires_upscalers(models_root: str) -> Vec<str> needs { std.sys.Fs } {
@@ -405,11 +548,6 @@ priv fn st_scan_hires_upscalers(models_root: str) -> Vec<str> needs { std.sys.Fs
         || dc_file_exists(std.path.join(up_dir, "4xNomos2_hq_mosr.pth"))
     {
         out.push("4xNomos2_hq_mosr")
-    }
-    if dc_file_exists(std.path.join(up_dir, "4x_foolhardy_Remacri.safetensors"))
-        || dc_file_exists(std.path.join(up_dir, "4x_foolhardy_Remacri.pth"))
-    {
-        out.push("Remacri")
     }
     if dc_file_exists(std.path.join(up_dir, "4x-UltraSharp.safetensors"))
         || dc_file_exists(std.path.join(up_dir, "4x-UltraSharp.pth"))
@@ -554,6 +692,9 @@ priv fn st_path_exists(p: str) -> bool needs { std.sys.Fs } {
 }
 
 pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, str)> needs { std.sys.Fs } {
+    if huiyu_contracts.is_retired_upscaler(requested) {
+        return .None
+    }
     let up_dir = std.path.join(models_root, "upscale_models")
     let candidates: Vec<str> = []
     if requested == "2x-AnimeSharpV2_MoSR_Sharp" || requested == "mosr-anime" {
@@ -563,9 +704,6 @@ pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, 
     } else if requested == "4xNomos2_hq_mosr" || requested == "mosr-photo" {
         candidates.push("4xNomos2_hq_mosr.safetensors")
         candidates.push("4xNomos2_hq_mosr.pth")
-    } else if requested == "Remacri" || requested == "remacri-4x" {
-        candidates.push("4x_foolhardy_Remacri.safetensors")
-        candidates.push("4x_foolhardy_Remacri.pth")
     } else if requested == "4x-UltraSharp" || requested == "ultrasharp-4x" {
         candidates.push("4x-UltraSharp.safetensors")
         candidates.push("4x-UltraSharp.pth")
@@ -579,11 +717,10 @@ pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, 
         }
     }
     let fallbacks: Vec<str> = [
-        "2x-AnimeSharpV2_MoSR_Sharp.safetensors",
-        "2x-AnimeSharpV2_MoSR_Sharp.pth",
         "4xNomos2_hq_mosr.safetensors",
         "4xNomos2_hq_mosr.pth",
-        "4x_foolhardy_Remacri.safetensors",
+        "2x-AnimeSharpV2_MoSR_Sharp.safetensors",
+        "2x-AnimeSharpV2_MoSR_Sharp.pth",
         "4x-UltraSharp.pth",
     ]
     for i in 0u64..fallbacks.len() {
@@ -595,7 +732,7 @@ pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, 
     .None
 }
 
-priv fn build_anima_status_json(models_root: str, loras_root: str) -> str needs { std.sys.Fs } {
+priv fn build_anima_status_json(models_root: str, loras_root: str) -> str needs { WorkspaceEnv, std.sys.Fs, SdRenderService } {
     let entries = dc_list_dir(models_root)
     let sd_ready = st_sd_cpp_ready(models_root)
     let hires_upscalers = st_scan_hires_upscalers(models_root)
@@ -661,6 +798,25 @@ priv fn build_anima_status_json(models_root: str, loras_root: str) -> str needs 
         model_objs.push_str("{\"id\":${std.json.encode(name)},\"label\":${std.json.encode(label)},\"family\":${std.json.encode(fam)},\"architecture\":${std.json.encode(arch)},\"profileId\":${std.json.encode(profile_id)},\"available\":${avail},\"zeroPython\":${zero_py},\"readiness\":${std.json.encode(readiness)},\"unavailableReason\":${reason_json},\"provider\":\"native\",\"sizes\":${sizes_json},\"defaults\":{\"width\":${def_w},\"height\":${def_h},\"steps\":${steps},\"cfg\":${cfg_s},\"sampler\":${std.json.encode(sampler)},\"scheduler\":${std.json.encode(sched)},\"teaCache\":${tea_default},\"teaCacheThresh\":0.10${lora_str_part}}${tea_profile_part},\"capabilities\":{\"txt2img\":true,\"img2img\":true,\"negative\":${!is_krea},\"lora\":${lora_ok},\"noLora\":true,\"characterIdentity\":${char_id_ok},\"mask\":${hires_ok},\"manualMask\":${hires_ok},\"automaticMask\":${hires_ok && clipseg_ok},\"teaCache\":${tea_ok},\"hires\":${hires_ok},\"hiresOnly\":${hires_ok},\"hiresUpscalers\":${if hires_ok { hires_up_json } else { "[]" }},\"rcas\":${hires_ok},\"weightSyntax\":${hires_ok},\"fixedSampling\":${is_krea},\"experimental\":true,\"customSize\":{\"min\":512,\"max\":2048,\"step\":16,\"maxPixels\":2621440}}}")
         emitted += 1u64
     }
+    // Merge registered custom Anima models from durable state store
+    let (custom_models, custom_loras) = load_custom_anima_assets_lists()
+    for ci in 0u64..custom_models.len() {
+        let cm = custom_models[ci]
+        let has_w = !cm.managed_path.is_empty() && dc_file_exists(cm.managed_path)
+        let avail = has_w && sd_ready
+        if avail {
+            avail_count += 1u64
+            if cm.architecture != "anima-2.9b" && !compat_2b_models.contains(cm.id) {
+                compat_2b_models.push(cm.id.clone())
+            }
+        }
+        let cm_lora_ok = cm.architecture != "anima-2.9b"
+        let cm_sched = if cm.architecture == "anima-2.9b" { "sgm_uniform" } else { "normal" }
+        let cm_label = if cm.label.is_empty() { cm.id.clone() } else { cm.label.clone() }
+        if emitted > 0u64 { model_objs.push_byte(',') }
+        model_objs.push_str("{\"id\":${std.json.encode(cm.id)},\"label\":${std.json.encode(cm_label)},\"family\":\"anima\",\"architecture\":${std.json.encode(cm.architecture)},\"profileId\":${std.json.encode(cm.id)},\"custom\":true,\"available\":${avail},\"zeroPython\":true,\"readiness\":${if avail { "\"files-ready\"" } else { "\"unavailable\"" }},\"unavailableReason\":${if avail { "null" } else { "\"Custom model file missing or sd.cpp not ready\"" }},\"provider\":\"native\",\"sizes\":[\"832x1216\",\"1024x1024\",\"1216x832\"],\"defaults\":{\"width\":832,\"height\":1216,\"steps\":30,\"cfg\":4.5,\"sampler\":\"euler\",\"scheduler\":${std.json.encode(cm_sched)},\"teaCache\":${sd_ready},\"teaCacheThresh\":0.10},\"capabilities\":{\"txt2img\":true,\"img2img\":true,\"negative\":true,\"lora\":${cm_lora_ok},\"noLora\":true,\"characterIdentity\":${cm_lora_ok},\"mask\":${sd_ready},\"manualMask\":${sd_ready},\"automaticMask\":${sd_ready && clipseg_ok},\"teaCache\":${sd_ready},\"hires\":${sd_ready},\"hiresOnly\":${sd_ready},\"hiresUpscalers\":${if sd_ready { hires_up_json } else { "[]" }},\"rcas\":${sd_ready},\"weightSyntax\":${sd_ready},\"fixedSampling\":false,\"experimental\":true,\"customSize\":{\"min\":512,\"max\":2048,\"step\":16,\"maxPixels\":2621440}}}")
+        emitted += 1u64
+    }
     model_objs.push_byte(']')
     let models_json = model_objs.to_str() catch { std.Malformed { .. } => "[]" }
 
@@ -678,6 +834,12 @@ priv fn build_anima_status_json(models_root: str, loras_root: str) -> str needs 
     lora_objs.push_str(",{\"id\":\"L_ARCANE_ANIMA_V2\",\"name\":\"arcane_anima_v2\",\"character\":\"arcane_arknights\",\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"production\",\"available\":${arc_ok},\"formatValidation\":\"on-load\"}")
     if st_lora_file_exists(loras_root, "endfield_all_v3-000012.safetensors") {
         lora_objs.push_str(",{\"id\":\"L_ENDFIELD_ALL_V3\",\"name\":\"endfield_all_v3-000012\",\"character\":\"endfield\",\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"production\",\"available\":true,\"formatValidation\":\"on-load\"}")
+    }
+    for cli in 0u64..custom_loras.len() {
+        let cl = custom_loras[cli]
+        let cl_ok = !cl.managed_path.is_empty() && dc_file_exists(cl.managed_path)
+        let cl_name = if cl.label.is_empty() { cl.id.clone() } else { cl.label.clone() }
+        lora_objs.push_str(",{\"id\":${std.json.encode(cl.id)},\"name\":${std.json.encode(cl_name)},\"custom\":true,\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"custom\",\"available\":${cl_ok},\"formatValidation\":\"on-load\"}")
     }
     lora_objs.push_byte(']')
     let loras_json = lora_objs.to_str() catch { std.Malformed { .. } => "[]" }
@@ -710,10 +872,11 @@ priv fn build_anima_status_json(models_root: str, loras_root: str) -> str needs 
     style_objs.push_byte(']')
     let styles_json = style_objs.to_str() catch { std.Malformed { .. } => "[]" }
 
-    let supported_up_presets = "[\"2x-AnimeSharpV2_MoSR_Sharp\",\"4xNomos2_hq_mosr\",\"Remacri\",\"4x-UltraSharp\"]"
+    let supported_up_presets = "[\"2x-AnimeSharpV2_MoSR_Sharp\",\"4xNomos2_hq_mosr\",\"4x-UltraSharp\"]"
     let chars_json = "[{\"id\":\"nene\",\"label\":\"Nene\",\"loraId\":\"L_NENE_V21_ANIMA\"},{\"id\":\"natsume\",\"label\":\"Natsume\",\"loraId\":\"L_NAT_V21_ANIMA\"},{\"id\":\"si_arknights\",\"label\":\"Si\",\"loraId\":\"L_SI_ANIMA_BASE_V1\"},{\"id\":\"arcane_arknights\",\"label\":\"Arcane\",\"loraId\":\"L_ARCANE_ANIMA_V2\"}]"
+    let q_snap = SdRenderService.queue_snapshot()
     let online = avail_count > 0u64
-    "{\"ok\":true,\"ready\":${online},\"online\":${online},\"provider\":\"native\",\"engine\":\"native\",\"readiness\":\"files-only\",\"managedStartAvailable\":false,\"capabilities\":{\"txt2img\":true,\"img2img\":true,\"mask\":${sd_ready},\"manualMask\":${sd_ready},\"automaticMask\":${sd_ready && clipseg_ok},\"experimental\":true,\"lora\":true,\"teaCache\":${sd_ready},\"rcas\":${sd_ready},\"hires\":${sd_ready},\"hiresOnly\":${sd_ready},\"hiresTeaCache\":${sd_ready},\"upscalers\":${super_res != "null"},\"hiresUpscalers\":${hires_up_json},\"weightSyntax\":${sd_ready}},\"hires\":{\"superResModel\":${super_res},\"upscalers\":${supported_up_presets}},\"models\":${models_json},\"loras\":${loras_json},\"styleLoras\":${styles_json},\"characters\":${chars_json},\"pending\":0,\"maxPending\":4}"
+    "{\"ok\":true,\"ready\":${online},\"online\":${online},\"provider\":\"native\",\"engine\":\"native\",\"readiness\":\"files-only\",\"managedStartAvailable\":false,\"capabilities\":{\"txt2img\":true,\"img2img\":true,\"mask\":${sd_ready},\"manualMask\":${sd_ready},\"automaticMask\":${sd_ready && clipseg_ok},\"experimental\":true,\"lora\":true,\"teaCache\":${sd_ready},\"rcas\":${sd_ready},\"hires\":${sd_ready},\"hiresOnly\":${sd_ready},\"hiresTeaCache\":${sd_ready},\"upscalers\":${super_res != "null"},\"hiresUpscalers\":${hires_up_json},\"weightSyntax\":${sd_ready}},\"hires\":{\"superResModel\":${super_res},\"upscalers\":${supported_up_presets}},\"models\":${models_json},\"loras\":${loras_json},\"styleLoras\":${styles_json},\"characters\":${chars_json},\"pending\":${q_snap.waiting},\"maxPending\":16}"
 }
 
 priv fn build_manga_status_json() -> str needs { std.sys.Fs } {
@@ -860,7 +1023,7 @@ priv fn submit_native_task_row(
     step_index: Option<u64>,
     retry_of_task_id: Option<str>,
     now_ms: i64,
-) -> Result<huiyu_sqlite_ffi.WsTaskRow, http.Response> needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, OrtService } {
+) -> Result<huiyu_sqlite_ffi.WsTaskRow, http.Response> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, OrtService } {
     // 1. Strict `requestKey` idempotency persisted in SQLite across restarts
     let existing_opt = try {
         huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key("atelier", req_key)?
@@ -964,16 +1127,22 @@ priv fn submit_native_task_row(
     }
 
     // 4. Default: Anima / native CUDA generation via live `SdRenderService`
-    let models_root = if !cfg.models_dir.is_empty() { cfg.models_dir.clone() } else { DEFAULT_MODELS_DIR }
-    let loras_root = match parent_dir_any(models_root) { .Some(p) => std.path.join(p, "loras"), .None => DEFAULT_LORAS_DIR }
+    let models_root = resolve_effective_models_root(cfg.models_dir)
+    let loras_root = resolve_effective_loras_root(models_root)
     let uploads_dir = std.path.join(huiyu_sqlite_ffi.WorkspaceStore.resolved_dir(), "uploads")
-    let sd_req = build_sd_request_from_body(input_raw, DirectJobPaths { models_root, loras_root, uploads_dir }, now_ms)
+    let sd_req = match build_sd_request_from_body(input_raw, DirectJobPaths { models_root, loras_root, uploads_dir }, now_ms) {
+        .Ok(r) => r
+        .Err((status, code, message)) => {
+            return .Err(ws_json_response(status, "{\"ok\":false,\"submissionNotAccepted\":true,\"code\":${std.json.encode(code)},\"error\":${std.json.encode(message)}}"))
+        }
+    }
     let seed = sd_req.seed
     let sd_resp = try {
         SdRenderService.submit(sd_req)?
     } catch {
-        huiyu_sd_cpp_ffi.SdError { message, .. } => {
-            return .Err(ws_json_response(400u16, "{\"ok\":false,\"submissionNotAccepted\":true,\"error\":${std.json.encode(message)}}"))
+        huiyu_sd_cpp_ffi.SdError { code, message } => {
+            let http_st: u16 = if code == 400i32 { 400u16 } else if code == 404i32 { 404u16 } else if code == 429i32 { 429u16 } else if code == 501i32 { 501u16 } else { 503u16 }
+            return .Err(ws_json_response(http_st, "{\"ok\":false,\"submissionNotAccepted\":true,\"error\":${std.json.encode(message)}}"))
         }
     }
 
@@ -1007,7 +1176,7 @@ priv fn sync_active_tasks_and_batches(
     mut st: StudioTaskRuntimeState,
     cfg: WorkspaceConfig,
     now_ms: i64,
-) needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, OrtService } {
+) needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, OrtService } {
     // 1. Poll active SD task bindings
     let remaining: Vec<ActiveTaskBinding> = []
     for i in 0u64..st.active.len() {
@@ -1151,13 +1320,20 @@ pub service StudioTaskService {
 priv fn run_sd_upscale_impl(
     mut st: StudioTaskRuntimeState,
     body_str: str,
-) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService } {
     let req = try {
         std.json.decode<SdUpscaleRequest>(body_str)?
     } catch {
         std.json.Bad { .. } => return http.Response.error_json(400u16, "BAD_JSON", "invalid upscale request json")
     }
+    if huiyu_contracts.is_retired_upscaler(req.upscaler) {
+        return http.Response.error_json(400u16, "RETIRED_UPSCALER", "Remacri 已不再支持，请升级使用 4xNomos2_hq_mosr")
+    }
     let models_root = st_models_root()
+    let runner_dir = match resolve_sd_runner_dir_strict(models_root) {
+        .Ok(r) => r
+        .Err(e) => return http.Response.error_json(503u16, "RUNNER_MISSING", e.message)
+    }
     let .Some((model_file, model_path)) = resolve_upscaler_model(models_root, req.upscaler) else {
         return http.Response.error_json(404u16, "UPSCALER_MODEL_MISSING", "no upscaler weights found under upscale_models")
     }
@@ -1203,7 +1379,7 @@ priv fn run_sd_upscale_impl(
 
     let up = try {
         huiyu_sd_cpp_ffi.SdRuntime.open_upscaler(huiyu_sd_cpp_ffi.UpscaleConfig {
-            runtime_dir: DEFAULT_SD_RUNNER_DIR,
+            runtime_dir: runner_dir,
             backend: req.backend.clone(),
             model_path,
             tile_size: if req.tile_size >= 64i32 { req.tile_size } else { 256i32 },
@@ -1306,7 +1482,7 @@ priv fn studio_task_dispatch(
     query: str,
     session_hdr: Option<str>,
     body: Vec<u8>,
-) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService } {
     let cfg = WorkspaceEnv.config()
     let models_root = st_models_root()
     let now_ms = std.time.wall_ns() / 1_000_000i64
@@ -1738,7 +1914,7 @@ priv fn studio_task_dispatch(
     http.Response.error_json(404u16, "NOT_FOUND", "unknown studio image/task route")
 }
 
-pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService } {
+pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService } {
     let store: std.sync.Shared<std.sync.Mutex<StudioTaskRuntimeState>> = new_studio_task_shared()
     defer release_studio_task_shared(move store)
 
