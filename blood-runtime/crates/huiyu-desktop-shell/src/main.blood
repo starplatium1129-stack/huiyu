@@ -9,7 +9,7 @@ namespace huiyu_desktop_shell
 //   RegisterHotKey global shortcuts, HKCU Run autostart, privacy-filtered clipboard awareness,
 //   system tray, native COM file dialogs, diagnostics export, and bidirectional server-push IPC.
 
-const SHELL_APP_VERSION: str = "0.2.6-blood"
+const SHELL_APP_VERSION: str = "0.2.6"
 const SHELL_RELEASE_URL: str = "https://github.com/starplatium1129-stack/huiyu/releases"
 const SHELL_UPDATE_ENDPOINT: str = "https://github.com/starplatium1129-stack/huiyu/releases/latest/download/latest.json"
 const SHELL_UPDATE_PUBKEY: str = "RWRBHSRCoNYFZu/vx7mGF9S7ceaWyO3JXyVNs+yyUIFmQpLNKDDDpJzE"
@@ -48,6 +48,7 @@ priv struct ShellAppContext {
     pub registered_hotkey_ids: Vec<i32>
     pub hotkey_actions: Map<i32, u64>
     // Companion & Live2D state
+    pub dark_theme: bool
     pub chat_docked: bool
     pub live2d_enabled: bool
     pub live2d_seq: u64
@@ -570,6 +571,108 @@ priv fn ensure_companion_chat_open(
     }
 }
 
+priv fn ensure_tray_menu_window(
+    mut tray_menu_slot: Vec<ShellWindow>,
+    ctx: ShellAppContext,
+) -> bool needs { ShellNative } {
+    if tray_menu_slot.len() > 0u64 { return true }
+    let url = "${ctx.trusted_origin}/tray-menu.html"
+    let init_js = build_shell_init_script(ctx.trusted_origin)
+    let created: Option<ShellWindow> = try {
+        .Some(ShellWindow.create(ShellConfig {
+            title: "HUIYU Tray",
+            url,
+            user_data_dir: ctx.user_data_dir.clone(),
+            loader_dll_path: ctx.loader_dll.clone(),
+            init_js,
+            x: 0i32,
+            y: 0i32,
+            width: 258i32,
+            height: 318i32,
+            visible: false,
+            single_instance: false,
+            companion: false,
+            tray_menu: true,
+            enable_tray: false,
+            close_to_tray: false,
+        })?)
+    } catch {
+        ShellError { .. } => .None
+    }
+    match created {
+        .Some(tw) => {
+            tray_menu_slot.push_linear(move tw)
+            true
+        }
+        .None => false
+    }
+}
+
+priv fn hide_tray_menu_window(tray_menu_slot: Vec<ShellWindow>) needs { ShellNative } {
+    let tv = Vec.view_linear(tray_menu_slot)
+    if tv.len() > 0u64 {
+        let _ = tv[0u64].hide()
+    }
+}
+
+priv struct TrayL10n {
+    pub zh: str
+    pub en: str
+    pub ja: str
+}
+
+priv fn tray_tr(locale: str, l: TrayL10n) -> str {
+    if locale.starts_with("en") { l.en.clone() } else if locale.starts_with("ja") { l.ja.clone() } else { l.zh.clone() }
+}
+
+priv fn build_tray_menu_snapshot_json(
+    companion_slot: Vec<ShellWindow>,
+    ctx: ShellAppContext,
+) -> str needs { ShellNative } {
+    let loc = ctx.prefs.ui_locale.clone()
+    let comp_open = if companion_slot.len() > 0u64 {
+        Vec.view_linear(companion_slot)[0u64].get_state().visible
+    } else { false }
+    let brand = tray_tr(loc, TrayL10n { zh: "绘遇 · HUIYU", en: "HUIYU Studio", ja: "HUIYU" })
+    let menu_label = tray_tr(loc, TrayL10n { zh: "绘遇托盘菜单", en: "HUIYU Tray Menu", ja: "HUIYU トレイメニュー" })
+    let lbl_atelier = tray_tr(loc, TrayL10n { zh: "打开绘图画室", en: "Open Drawing Studio", ja: "描画スタジオを開く" })
+    let lbl_chat = tray_tr(loc, TrayL10n { zh: "打开聊天", en: "Open Chat", ja: "チャットを開く" })
+    let lbl_comp = if comp_open {
+        tray_tr(loc, TrayL10n { zh: "隐藏桌面角色", en: "Hide Companion", ja: "キャラを隠す" })
+    } else {
+        tray_tr(loc, TrayL10n { zh: "显示桌面角色", en: "Show Companion", ja: "キャラを表示" })
+    }
+    let badge_comp = if comp_open {
+        tray_tr(loc, TrayL10n { zh: "显示中", en: "On", ja: "表示中" })
+    } else {
+        tray_tr(loc, TrayL10n { zh: "已隐藏", en: "Off", ja: "非表示" })
+    }
+    let lbl_ws = tray_tr(loc, TrayL10n { zh: "打开 AI 工作区", en: "Open AI Workspace", ja: "AI ワークスペース" })
+    let lbl_upd = tray_tr(loc, TrayL10n { zh: "检查更新", en: "Check for Updates", ja: "アップデート確認" })
+    let lbl_quit = tray_tr(loc, TrayL10n { zh: "退出绘遇", en: "Quit HUIYU", ja: "HUIYU を終了" })
+    let dark_s = if ctx.dark_theme { "true" } else { "false" }
+    let comp_s = if comp_open { "true" } else { "false" }
+    "{\"brand\":${std.json.encode(brand)},\"version\":${std.json.encode("v${SHELL_APP_VERSION}")},\"menuLabel\":${std.json.encode(menu_label)},\"locale\":${std.json.encode(loc)},\"dark\":${dark_s},\"items\":[{\"id\":\"open_atelier\",\"label\":${std.json.encode(lbl_atelier)},\"group\":\"primary\",\"emphasis\":\"primary\"},{\"id\":\"open_chat\",\"label\":${std.json.encode(lbl_chat)},\"group\":\"primary\"},{\"id\":\"show_companion\",\"label\":${std.json.encode(lbl_comp)},\"group\":\"primary\",\"active\":${comp_s},\"badge\":${std.json.encode(badge_comp)}},{\"id\":\"open_workspace\",\"label\":${std.json.encode(lbl_ws)},\"group\":\"utility\"},{\"id\":\"check_updates\",\"label\":${std.json.encode(lbl_upd)},\"group\":\"utility\"},{\"id\":\"quit\",\"label\":${std.json.encode(lbl_quit)},\"group\":\"danger\",\"emphasis\":\"danger\"}]}"
+}
+
+priv fn parse_tray_context_coords(action: str) -> Option<(i32, i32)> {
+    let prefix = "context_menu:"
+    if !action.starts_with(prefix) { return .None }
+    let rest = action[prefix.len()..action.len()].trim()
+    let bs = std.bytes.of_str(rest)
+    let comma: Option<u64> = for i in 0u64..bs.len() {
+        if bs[i] == ',' { break .Some(i) }
+    } else {
+        .None
+    }
+    let .Some(ci) = comma else { return .None }
+    let xs = rest[0u64..ci].trim()
+    let ys = rest[(ci + 1u64)..rest.len()].trim()
+    let x = try { std.num.parse_i64(xs)?.to_i32() } catch { std.Malformed { .. } => return .None, std.Overflow { .. } => return .None }
+    let y = try { std.num.parse_i64(ys)?.to_i32() } catch { std.Malformed { .. } => return .None, std.Overflow { .. } => return .None }
+    .Some((x, y))
+}
+
 priv fn find_live2d_renderer_exe() -> Option<str> needs { std.sys.Fs, ShellNative } {
     let exe_dir = get_exe_dir() ?? "."
     let cands: [str; 5] = [
@@ -1036,6 +1139,7 @@ priv fn handle_shell_ipc(
     atelier: ShellWindow,
     mut companion_slot: Vec<ShellWindow>,
     mut chat_slot: Vec<ShellWindow>,
+    mut tray_menu_slot: Vec<ShellWindow>,
     mut live2d_slot: Vec<Live2DChild>,
     mut update_dl_slot: Vec<huiyu_net_ffi.DownloadJob>,
     mut ctx: ShellAppContext,
@@ -1248,10 +1352,14 @@ priv fn handle_shell_ipc(
             reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "window_backdrop_set", "expected mica or none")
             return
         }
+        ctx.dark_theme = msg.enabled
         let (supported, active) = if sender_role == "atelier" {
             atelier.set_backdrop(BackdropConfig { enable_mica: mode == "mica", dark: msg.enabled })
         } else {
             (false, false)
+        }
+        if tray_menu_slot.len() > 0u64 {
+            post_event(Vec.view_linear(tray_menu_slot)[0u64], "aics:tray-menu-state", build_tray_menu_snapshot_json(companion_slot, ctx))
         }
         let resp = "{\"supported\":${if supported { "true" } else { "false" }},\"active\":${if active { "true" } else { "false" }}}"
         reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "window_backdrop_set", resp)
@@ -1612,29 +1720,59 @@ priv fn handle_shell_ipc(
         reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, msg.cmd, "")
         return
     }
+    if msg.cmd == "tray_menu_state" {
+        let snap = build_tray_menu_snapshot_json(companion_slot, ctx)
+        if sender_role == "tray-menu" && tray_menu_slot.len() > 0u64 {
+            post_reply(Vec.view_linear(tray_menu_slot)[0u64], msg.id, true, "tray_menu_state", snap)
+        } else {
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "tray_menu_state", snap)
+        }
+        return
+    }
     if msg.cmd == "tray_menu_hide" {
-        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "tray_menu_hide", "")
+        hide_tray_menu_window(tray_menu_slot)
+        if sender_role == "tray-menu" && tray_menu_slot.len() > 0u64 {
+            post_reply(Vec.view_linear(tray_menu_slot)[0u64], msg.id, true, "tray_menu_hide", "")
+        } else {
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "tray_menu_hide", "")
+        }
         return
     }
     if msg.cmd == "tray_menu_action" {
+        hide_tray_menu_window(tray_menu_slot)
         let act = msg.payload.trim()
         if act == "open-atelier" || act == "open_atelier" {
             let _ = atelier.show_and_focus()
-        } else if act == "toggle-companion" || act == "toggle_companion" {
+        } else if act == "toggle-companion" || act == "toggle_companion" || act == "show_companion" {
             dispatch_hotkey_action(1u64, atelier, mut companion_slot, mut chat_slot, mut ctx)
-        } else if act == "open-chat" || act == "companion-chat" {
+        } else if act == "open-chat" || act == "open_chat" || act == "companion-chat" {
             let _ = ensure_companion_chat_open(mut chat_slot, ctx)
-        } else if act == "check-updates" || act == "export-diagnostics" {
-            ctx.pending_menu_actions.push(act.clone())
+        } else if act == "open_workspace" || act == "open-workspace" {
+            let target = if !ctx.ai_workspace_dir.is_empty() {
+                ctx.ai_workspace_dir.clone()
+            } else {
+                match shell_suggest_workspace() {
+                    .Some((sug, _)) => sug
+                    .None => std.path.join(ctx.config_root, "AI")
+                }
+            }
+            let _ = open_os_path(target)
+        } else if act == "check-updates" || act == "check_updates" || act == "export-diagnostics" {
+            let norm = if act == "check_updates" { "check-updates" } else { act.clone() }
+            ctx.pending_menu_actions.push(norm.clone())
             let _ = atelier.show_and_focus()
-            post_event(atelier, "desktop-${act}", "true")
+            post_event(atelier, "desktop-${norm}", "true")
         } else if act == "quit" {
             save_atelier_geometry(atelier, ctx.state_dir)
             save_companion_geometry(companion_slot, ctx.state_dir)
             save_chat_geometry(chat_slot, ctx.state_dir)
             atelier.request_close()
         }
-        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "tray_menu_action", "")
+        if sender_role == "tray-menu" && tray_menu_slot.len() > 0u64 {
+            post_reply(Vec.view_linear(tray_menu_slot)[0u64], msg.id, true, "tray_menu_action", "")
+        } else {
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "tray_menu_action", "")
+        }
         return
     }
     if msg.cmd == "restart_for_setup" {
@@ -2198,6 +2336,9 @@ priv fn run_shell_loop(
     let chat_slot = Vec.new_linear<ShellWindow>()
     defer destroy_window_slot(move chat_slot)
 
+    let tray_menu_slot = Vec.new_linear<ShellWindow>()
+    defer destroy_window_slot(move tray_menu_slot)
+
     let live2d_slot = Vec.new_linear<Live2DChild>()
     defer destroy_live2d_slot(move live2d_slot)
 
@@ -2237,6 +2378,7 @@ priv fn run_shell_loop(
         prefs: loaded_prefs,
         registered_hotkey_ids: [],
         hotkey_actions: Map.new(),
+        dark_theme: false,
         chat_docked: cp_min.chat_docked,
         live2d_enabled: false,
         live2d_seq: 0u64,
@@ -2357,7 +2499,7 @@ priv fn run_shell_loop(
             let cev = Vec.view_linear(companion_slot)[0u64].pump_event(0u32)
             match cev {
                 .WebMessage { source, payload } => {
-                    handle_shell_ipc("companion", win, mut companion_slot, mut chat_slot, mut live2d_slot, mut update_dl_slot, mut ctx, source, payload, mut smoke_report)
+                    handle_shell_ipc("companion", win, mut companion_slot, mut chat_slot, mut tray_menu_slot, mut live2d_slot, mut update_dl_slot, mut ctx, source, payload, mut smoke_report)
                 }
                 _ => {}
             }
@@ -2368,11 +2510,22 @@ priv fn run_shell_loop(
             let chev = Vec.view_linear(chat_slot)[0u64].pump_event(0u32)
             match chev {
                 .WebMessage { source, payload } => {
-                    handle_shell_ipc("companion-chat", win, mut companion_slot, mut chat_slot, mut live2d_slot, mut update_dl_slot, mut ctx, source, payload, mut smoke_report)
+                    handle_shell_ipc("companion-chat", win, mut companion_slot, mut chat_slot, mut tray_menu_slot, mut live2d_slot, mut update_dl_slot, mut ctx, source, payload, mut smoke_report)
                 }
                 .HiddenToTray => {
                     save_chat_geometry(chat_slot, ctx.state_dir)
                     broadcast_event(win, companion_slot, chat_slot, "aics:chat-visibility", "false")
+                }
+                _ => {}
+            }
+        }
+
+        // 5b. Pump & dispatch custom Tray Menu WebView2 popup IPC events
+        if tray_menu_slot.len() > 0u64 {
+            let tev = Vec.view_linear(tray_menu_slot)[0u64].pump_event(0u32)
+            match tev {
+                .WebMessage { source, payload } => {
+                    handle_shell_ipc("tray-menu", win, mut companion_slot, mut chat_slot, mut tray_menu_slot, mut live2d_slot, mut update_dl_slot, mut ctx, source, payload, mut smoke_report)
                 }
                 _ => {}
             }
@@ -2392,6 +2545,8 @@ priv fn run_shell_loop(
                 if smoke_mode && !smoke_injected {
                     smoke_injected = true
                     let _ = win.eval_js(build_smoke_probe_script())
+                } else if !smoke_mode && tray_menu_slot.len() == 0u64 {
+                    let _ = ensure_tray_menu_window(mut tray_menu_slot, ctx)
                 }
             }
             .NavigationError { detail } => {
@@ -2402,7 +2557,7 @@ priv fn run_shell_loop(
                 }
             }
             .WebMessage { source, payload } => {
-                handle_shell_ipc("atelier", win, mut companion_slot, mut chat_slot, mut live2d_slot, mut update_dl_slot, mut ctx, source, payload, mut smoke_report)
+                handle_shell_ipc("atelier", win, mut companion_slot, mut chat_slot, mut tray_menu_slot, mut live2d_slot, mut update_dl_slot, mut ctx, source, payload, mut smoke_report)
             }
             .Hotkey { id } => {
                 if ctx.hotkey_actions.lookup(id) is .Some(action_idx) {
@@ -2411,7 +2566,16 @@ priv fn run_shell_loop(
             }
             .TrayAction { action } => {
                 if action == "open_atelier" {
+                    hide_tray_menu_window(tray_menu_slot)
                     let _ = win.show_and_focus()
+                } else if parse_tray_context_coords(action) is .Some((cx, cy)) {
+                    if ensure_tray_menu_window(mut tray_menu_slot, ctx) {
+                        let tw = Vec.view_linear(tray_menu_slot)[0u64]
+                        let shown = tw.show_tray_popup(cx, cy, 258i32, 318i32)
+                        if shown {
+                            post_event(tw, "aics:tray-menu-open", build_tray_menu_snapshot_json(companion_slot, ctx))
+                        }
+                    }
                 } else if action == "toggle_companion" {
                     dispatch_hotkey_action(1u64, win, mut companion_slot, mut chat_slot, mut ctx)
                 } else if action == "quit" {

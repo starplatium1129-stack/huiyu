@@ -127,6 +127,7 @@ pub extern service ShellNative {
         @ptr b64_ptr: [u8], b64_len: i32,
     ) -> i32 = "huiyu_shell_set_live2d_mask_b64"
     fn poll_companion_cursor(handle: u64, @ptr mut out_i32_8: [i32]) -> i32 = "huiyu_shell_poll_companion_cursor"
+    fn show_tray_popup(handle: u64, click_x: i32, click_y: i32, logical_w: i32, logical_h: i32) -> i32 = "huiyu_shell_show_tray_popup"
 }
 
 @derive(Eq, Show)
@@ -143,6 +144,7 @@ pub struct ShellConfig {
     pub visible: bool = true
     pub single_instance: bool = false
     pub companion: bool = false
+    pub tray_menu: bool = false
     pub enable_tray: bool = false
     pub close_to_tray: bool = false
     pub start_maximized: bool = false
@@ -205,6 +207,7 @@ pub fn ShellWindow.create(cfg: ShellConfig) -> ShellWindow needs { ShellNative }
         | (if cfg.enable_tray { 8u32 } else { 0u32 })
         | (if cfg.close_to_tray { 16u32 } else { 0u32 })
         | (if cfg.start_maximized { 32u32 } else { 0u32 })
+        | (if cfg.tray_menu { 64u32 } else { 0u32 })
     let out_h: [u64; 1] = [0u64]
     let rc = ShellNative.create(
         if title_b.is_empty() { dummy[0u64..1u64] } else { title_b.view_of() }, title_b.len().to_i32(),
@@ -284,6 +287,10 @@ pub fn ShellWindow.show_and_focus(w: ShellWindow) -> bool needs { ShellNative } 
 
 pub fn ShellWindow.hide(w: ShellWindow) -> bool needs { ShellNative } {
     ShellNative.window_op(w.raw, 2i32, 0i32) != 0i32
+}
+
+pub fn ShellWindow.show_tray_popup(w: ShellWindow, click_x: i32, click_y: i32, logical_w: i32, logical_h: i32) -> bool needs { ShellNative } {
+    ShellNative.show_tray_popup(w.raw, click_x, click_y, logical_w, logical_h) == 1i32
 }
 
 pub fn ShellWindow.minimize(w: ShellWindow) -> bool needs { ShellNative } {

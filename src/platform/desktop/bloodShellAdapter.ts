@@ -418,6 +418,10 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
         await callShell('restart_for_setup')
         return undefined as T
       }
+      case 'tray_menu_state': {
+        const reply = await callShell('tray_menu_state')
+        return parseJsonOrThrow<T>(reply.data, command)
+      }
       case 'tray_menu_hide': {
         await callShell('tray_menu_hide')
         return undefined as T

@@ -225,6 +225,10 @@ struct ShellWindow {
     int nav_done;
     int init_failed;
     int is_companion;
+    int is_tray_menu;
+    ULONGLONG shown_at_tick;
+    HICON h_icon_big;
+    HICON h_icon_small;
     int close_to_tray;
     int tray_added;
     int always_on_top;
@@ -403,8 +407,8 @@ static HRESULT __stdcall on_controller_created_invoke(void *This, HRESULT hr, Wv
     controller->lpVtbl->base.AddRef(controller);
     w->controller = controller;
 
-    // Enable fully transparent WebView2 surface for companion window
-    if (w->is_companion) {
+    // Enable fully transparent WebView2 surface for companion and custom tray menu popup
+    if (w->is_companion || w->is_tray_menu) {
         Wv2Controller *ctrl2 = NULL;
         if (SUCCEEDED(controller->lpVtbl->base.QueryInterface(controller, &kIidController2, (void **)&ctrl2)) && ctrl2) {
             Wv2Color transparent = { 0, 0, 0, 0 };
@@ -515,31 +519,45 @@ static const EnvCompletedHandlerVtbl g_env_vtbl = {
 // 4. Native Win32 System Tray Context Menu & Window Procedure
 // ---------------------------------------------------------------------------
 
-static void show_tray_context_menu(ShellWindow *w) {
+static void apply_window_and_tray_icons(ShellWindow *w, int update_tray) {
     if (!w || !w->hwnd) return;
-    HMENU menu = CreatePopupMenu();
-    if (!menu) return;
-    AppendMenuW(menu, MF_STRING, TRAY_CMD_OPEN_ATELIER, L"\x6253\x5F00\x4E3B\x753B\x5BA4 (Atelier)");
-    AppendMenuW(menu, MF_STRING, TRAY_CMD_TOGGLE_COMPANION, L"\x663E\x793A/\x9690\x85CF\x684C\x5BA0 (Companion)");
-    AppendMenuW(menu, MF_SEPARATOR, 0, NULL);
-    AppendMenuW(menu, MF_STRING, TRAY_CMD_QUIT, L"\x9000\x51FA\x7ED8\x9047 (Quit)");
+    UINT dpi = w->dpi ? w->dpi : 96;
+    int big_px = GetSystemMetricsForDpi(SM_CXICON, dpi);
+    int small_px = GetSystemMetricsForDpi(SM_CXSMICON, dpi);
+    if (big_px < 32) big_px = 32;
+    if (small_px < 16) small_px = 16;
 
+    HICON next_big = load_sibling_app_icon(big_px);
+    HICON next_small = load_sibling_app_icon(small_px);
+    if (next_big) {
+        if (w->h_icon_big) DestroyIcon(w->h_icon_big);
+        w->h_icon_big = next_big;
+        SendMessageW(w->hwnd, WM_SETICON, ICON_BIG, (LPARAM)w->h_icon_big);
+    }
+    if (next_small) {
+        if (w->h_icon_small) DestroyIcon(w->h_icon_small);
+        w->h_icon_small = next_small;
+        SendMessageW(w->hwnd, WM_SETICON, ICON_SMALL, (LPARAM)w->h_icon_small);
+    }
+    if (update_tray && w->tray_added && (w->h_icon_small || w->h_icon_big)) {
+        NOTIFYICONDATAW nid;
+        memset(&nid, 0, sizeof(nid));
+        nid.cbSize = sizeof(nid);
+        nid.hWnd = w->hwnd;
+        nid.uID = 1;
+        nid.uFlags = NIF_ICON;
+        nid.hIcon = w->h_icon_small ? w->h_icon_small : w->h_icon_big;
+        Shell_NotifyIconW(NIM_MODIFY, &nid);
+    }
+}
+
+static void notify_tray_context_menu(ShellWindow *w) {
+    if (!w || !w->hwnd) return;
     POINT pt;
     GetCursorPos(&pt);
-    SetForegroundWindow(w->hwnd);
-    UINT cmd = (UINT)TrackPopupMenu(
-        menu,
-        TPM_RIGHTBUTTON | TPM_NONOTIFY | TPM_RETURNCMD,
-        pt.x, pt.y, 0, w->hwnd, NULL
-    );
-    DestroyMenu(menu);
-    if (cmd == TRAY_CMD_OPEN_ATELIER) {
-        queue_push(w, 6, _strdup("tray"), _strdup("open_atelier"));
-    } else if (cmd == TRAY_CMD_TOGGLE_COMPANION) {
-        queue_push(w, 6, _strdup("tray"), _strdup("toggle_companion"));
-    } else if (cmd == TRAY_CMD_QUIT) {
-        queue_push(w, 6, _strdup("tray"), _strdup("quit"));
-    }
+    char buf[64];
+    snprintf(buf, sizeof(buf), "context_menu:%ld,%ld", (long)pt.x, (long)pt.y);
+    queue_push(w, 6, _strdup("tray"), _strdup(buf));
 }
 
 static const wchar_t *kWindowClass = L"HuiyuBloodWebView2ShellClass";
@@ -549,7 +567,7 @@ static LRESULT CALLBACK shell_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
     ShellWindow *w = (ShellWindow *)GetWindowLongPtrW(hwnd, GWLP_USERDATA);
     switch (msg) {
         case WM_NCCALCSIZE:
-            if (w && !w->is_companion && wp == TRUE) {
+            if (w && !w->is_companion && !w->is_tray_menu && wp == TRUE) {
                 NCCALCSIZE_PARAMS *ncp = (NCCALCSIZE_PARAMS *)lp;
                 if (IsZoomed(hwnd)) {
                     UINT dpi = GetDpiForWindow(hwnd);
@@ -565,13 +583,21 @@ static LRESULT CALLBACK shell_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
             }
             return DefWindowProcW(hwnd, msg, wp, lp);
         case WM_ACTIVATE:
+            if (w && w->is_tray_menu) {
+                if (LOWORD(wp) == WA_INACTIVE && IsWindowVisible(hwnd)) {
+                    if ((GetTickCount64() - w->shown_at_tick) >= 160ULL) {
+                        ShowWindow(hwnd, SW_HIDE);
+                    }
+                }
+                return 0;
+            }
             if (w && !w->is_companion) {
                 MARGINS m = { 0, 0, 1, 0 };
                 DwmExtendFrameIntoClientArea(hwnd, &m);
             }
             return DefWindowProcW(hwnd, msg, wp, lp);
         case WM_NCHITTEST:
-            if (w && !w->is_companion && !IsZoomed(hwnd)) {
+            if (w && !w->is_companion && !w->is_tray_menu && !IsZoomed(hwnd)) {
                 RECT rc;
                 GetWindowRect(hwnd, &rc);
                 int px = (int)(short)LOWORD(lp);
@@ -607,6 +633,9 @@ static LRESULT CALLBACK shell_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
                 );
             }
             sync_controller_bounds(w);
+            if (w && !w->is_companion && !w->is_tray_menu) {
+                apply_window_and_tray_icons(w, 1);
+            }
             return 0;
         }
         case WM_HUIYU_TRAY: {
@@ -614,7 +643,7 @@ static LRESULT CALLBACK shell_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
             if (ev == WM_LBUTTONUP || ev == WM_LBUTTONDBLCLK) {
                 if (w) queue_push(w, 6, _strdup("tray"), _strdup("open_atelier"));
             } else if (ev == WM_RBUTTONUP || ev == WM_CONTEXTMENU) {
-                show_tray_context_menu(w);
+                notify_tray_context_menu(w);
             }
             return 0;
         }
@@ -627,6 +656,10 @@ static LRESULT CALLBACK shell_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
             return 0;
         }
         case WM_CLOSE:
+            if (w && w->is_tray_menu && !w->closed) {
+                ShowWindow(hwnd, SW_HIDE);
+                return 0;
+            }
             if (w && w->close_to_tray && !w->closed) {
                 ShowWindow(hwnd, SW_HIDE);
                 queue_push(w, 7, _strdup(""), _strdup("{\"hiddenToTray\":true}"));
@@ -684,9 +717,11 @@ int32_t huiyu_shell_create(
     w->qpc_freq = (double)freq.QuadPart;
     w->t_start = start.QuadPart;
     w->is_companion = (flags & 4u) != 0u ? 1 : 0;
+    w->is_tray_menu = (flags & 64u) != 0u ? 1 : 0;
+    int is_popup = w->is_companion || w->is_tray_menu;
     w->close_to_tray = (flags & 16u) != 0u ? 1 : 0;
-    w->always_on_top = w->is_companion;
-    w->quit_on_destroy = w->is_companion ? 0 : 1;
+    w->always_on_top = is_popup;
+    w->quit_on_destroy = is_popup ? 0 : 1;
 
     if ((flags & 2u) != 0u) {
         w->single_instance_mutex = CreateMutexW(NULL, TRUE, L"Local\\HuiyuBloodDesktopShell_SingleInstance");
@@ -746,13 +781,13 @@ int32_t huiyu_shell_create(
         ? utf8_to_wide((const char *)user_data_ptr, (size_t)user_data_len)
         : NULL;
 
-    int win_w = width > 200 ? width : (w->is_companion ? 460 : 1280);
-    int win_h = height > 150 ? height : (w->is_companion ? 680 : 820);
+    int win_w = width > 120 ? width : (w->is_tray_menu ? 258 : (w->is_companion ? 460 : 1280));
+    int win_h = height > 120 ? height : (w->is_tray_menu ? 318 : (w->is_companion ? 680 : 820));
     int win_x = (x > -16000 && x < 16000) ? x : CW_USEDEFAULT;
     int win_y = (y > -16000 && y < 16000) ? y : CW_USEDEFAULT;
 
-    DWORD style = w->is_companion ? (WS_POPUP | WS_CLIPCHILDREN) : WS_OVERLAPPEDWINDOW;
-    DWORD ex_style = w->is_companion ? (WS_EX_TOPMOST | WS_EX_TOOLWINDOW) : 0;
+    DWORD style = is_popup ? (WS_POPUP | WS_CLIPCHILDREN) : WS_OVERLAPPEDWINDOW;
+    DWORD ex_style = is_popup ? (WS_EX_TOPMOST | WS_EX_TOOLWINDOW) : 0;
 
     w->hwnd = CreateWindowExW(
         ex_style,
@@ -776,13 +811,12 @@ int32_t huiyu_shell_create(
     w->dpi = GetDpiForWindow(w->hwnd);
     if (w->dpi == 0) w->dpi = 96;
 
-    // Apply sibling icon.ico to titlebar, taskbar, Alt+Tab, and system tray when present
-    HICON h_icon_big = load_sibling_app_icon(48);
-    HICON h_icon_small = load_sibling_app_icon(16);
-    if (h_icon_big) SendMessageW(w->hwnd, WM_SETICON, ICON_BIG, (LPARAM)h_icon_big);
-    if (h_icon_small) SendMessageW(w->hwnd, WM_SETICON, ICON_SMALL, (LPARAM)h_icon_small);
+    // Apply crisp per-monitor DPI icons to titlebar, taskbar, Alt+Tab, and system tray
+    if (!is_popup) {
+        apply_window_and_tray_icons(w, 0);
+    }
 
-    if (w->is_companion) {
+    if (is_popup) {
         MARGINS margins = { -1, -1, -1, -1 };
         DwmExtendFrameIntoClientArea(w->hwnd, &margins);
     } else {
@@ -802,8 +836,8 @@ int32_t huiyu_shell_create(
         nid.uID = 1;
         nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
         nid.uCallbackMessage = WM_HUIYU_TRAY;
-        nid.hIcon = h_icon_small ? h_icon_small : (h_icon_big ? h_icon_big : LoadIconW(NULL, MAKEINTRESOURCEW(32512)));
-        wcsncpy_s(nid.szTip, sizeof(nid.szTip) / sizeof(wchar_t), L"\x7ED8\x9047 \x00B7 HUIYU (Blood)", _TRUNCATE);
+        nid.hIcon = w->h_icon_small ? w->h_icon_small : (w->h_icon_big ? w->h_icon_big : LoadIconW(NULL, MAKEINTRESOURCEW(32512)));
+        wcsncpy_s(nid.szTip, sizeof(nid.szTip) / sizeof(wchar_t), L"\x7ED8\x9047 \x00B7 HUIYU", _TRUNCATE);
         if (Shell_NotifyIconW(NIM_ADD, &nid)) {
             w->tray_added = 1;
         }
@@ -997,10 +1031,13 @@ int32_t huiyu_shell_window_op(uint64_t handle, int32_t op, int32_t arg) {
             nid.hWnd = w->hwnd;
             nid.uID = 1;
             if (arg && !w->tray_added) {
+                if (!w->h_icon_small && !w->h_icon_big) {
+                    apply_window_and_tray_icons(w, 0);
+                }
                 nid.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
                 nid.uCallbackMessage = WM_HUIYU_TRAY;
-                nid.hIcon = LoadIconW(NULL, MAKEINTRESOURCEW(32512));
-                wcsncpy_s(nid.szTip, sizeof(nid.szTip) / sizeof(wchar_t), L"\x7ED8\x9047 \x00B7 HUIYU (Blood Shell)", _TRUNCATE);
+                nid.hIcon = w->h_icon_small ? w->h_icon_small : (w->h_icon_big ? w->h_icon_big : LoadIconW(NULL, MAKEINTRESOURCEW(32512)));
+                wcsncpy_s(nid.szTip, sizeof(nid.szTip) / sizeof(wchar_t), L"\x7ED8\x9047 \x00B7 HUIYU", _TRUNCATE);
                 if (Shell_NotifyIconW(NIM_ADD, &nid)) {
                     w->tray_added = 1;
                     return 1;
@@ -1243,11 +1280,104 @@ void huiyu_shell_destroy(uint64_t handle) {
     free(w->init_script);
     free(w->static_alpha);
     free(w->l2d_bits);
+    if (w->h_icon_big) {
+        DestroyIcon(w->h_icon_big);
+        w->h_icon_big = NULL;
+    }
+    if (w->h_icon_small) {
+        DestroyIcon(w->h_icon_small);
+        w->h_icon_small = NULL;
+    }
     if (w->single_instance_mutex) {
         CloseHandle(w->single_instance_mutex);
         w->single_instance_mutex = NULL;
     }
     free(w);
+}
+
+typedef HRESULT (WINAPI *FnGetDpiForMonitor)(HMONITOR, int, UINT *, UINT *);
+
+// Toggle/present custom transparent tray-menu WebView2 popup near cursor `(click_x, click_y)`,
+// matching Tauri `tray.rs::popup_position` work-area clamping and 160 ms blur grace.
+// Returns 1 if shown, 0 if toggled hidden, <0 on error.
+int32_t huiyu_shell_show_tray_popup(
+    uint64_t handle,
+    int32_t click_x,
+    int32_t click_y,
+    int32_t logical_w,
+    int32_t logical_h
+) {
+    if (!handle) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    if (!w->hwnd || !IsWindow(w->hwnd)) return -2;
+
+    if (IsWindowVisible(w->hwnd) && (GetTickCount64() - w->shown_at_tick) >= 160ULL) {
+        ShowWindow(w->hwnd, SW_HIDE);
+        return 0;
+    }
+
+    POINT pt = { click_x, click_y };
+    HMONITOR mon = MonitorFromPoint(pt, MONITOR_DEFAULTTONEAREST);
+    MONITORINFO mi;
+    memset(&mi, 0, sizeof(mi));
+    mi.cbSize = sizeof(mi);
+    BOOL has_mon = mon && GetMonitorInfoW(mon, &mi);
+
+    UINT dpi_x = 0, dpi_y = 0;
+    if (mon) {
+        HMODULE shcore = GetModuleHandleW(L"shcore.dll");
+        if (!shcore) shcore = LoadLibraryW(L"shcore.dll");
+        if (shcore) {
+            FnGetDpiForMonitor fn = (FnGetDpiForMonitor)(void *)GetProcAddress(shcore, "GetDpiForMonitor");
+            if (fn && FAILED(fn(mon, 0, &dpi_x, &dpi_y))) {
+                dpi_x = 0;
+            }
+        }
+    }
+    if (dpi_x == 0) dpi_x = GetDpiForWindow(w->hwnd);
+    if (dpi_x == 0) dpi_x = 96;
+    double scale = (double)dpi_x / 96.0;
+    if (scale < 0.5) scale = 0.5;
+
+    int lw = logical_w > 120 ? logical_w : 258;
+    int lh = logical_h > 120 ? logical_h : 318;
+    int win_w = (int)((double)lw * scale + 0.5);
+    int win_h = (int)((double)lh * scale + 0.5);
+    int pad = (int)(12.0 * scale + 0.5);
+    int margin = (int)(4.0 * scale + 0.5);
+
+    int x = click_x - win_w / 2;
+    int y = click_y - win_h;
+    if (has_mon) {
+        int ax = mi.rcWork.left;
+        int ay = mi.rcWork.top;
+        int aw = mi.rcWork.right - mi.rcWork.left;
+        int ah = mi.rcWork.bottom - mi.rcWork.top;
+        int min_x = ax - pad + margin;
+        int max_x = ax + aw - win_w + pad - margin;
+        if (max_x < min_x) max_x = min_x;
+        int min_y = ay - pad + margin;
+        int max_y = ay + ah - win_h + pad - margin;
+        if (max_y < min_y) max_y = min_y;
+
+        if (x < min_x) x = min_x;
+        if (x > max_x) x = max_x;
+        if (click_y >= ay + ah) {
+            y = max_y;
+        } else if (click_y < ay) {
+            y = min_y;
+        } else {
+            y = click_y - win_h + pad;
+            if (y < min_y) y = min_y;
+            if (y > max_y) y = max_y;
+        }
+    }
+
+    w->shown_at_tick = GetTickCount64();
+    SetWindowPos(w->hwnd, HWND_TOPMOST, x, y, win_w, win_h, SWP_SHOWWINDOW);
+    sync_controller_bounds(w);
+    SetForegroundWindow(w->hwnd);
+    return 1;
 }
 
 static int get_exe_dir_wide(wchar_t *out_dir, size_t cap) {

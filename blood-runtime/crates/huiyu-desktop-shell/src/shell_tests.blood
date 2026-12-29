@@ -128,8 +128,10 @@ test "build_shell_init_script exposes bidirectional onEvent hook and bounded_win
 }
 
 test "updater semver comparison, manifest parsing, and Ed25519 Minisign signature verification" {
+    assert is_newer_semver("0.2.7", "0.2.6")
     assert is_newer_semver("0.2.7", "0.2.6-blood")
     assert is_newer_semver("0.2.6", "0.2.6-blood")
+    assert !is_newer_semver("0.2.6", "0.2.6")
     assert is_newer_semver("v1.0.0", "0.9.9")
     assert !is_newer_semver("0.2.6-blood", "0.2.6-blood")
     assert !is_newer_semver("0.2.5", "0.2.6-blood")
