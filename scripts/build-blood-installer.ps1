@@ -47,10 +47,22 @@ if (-not $SkipBuild) {
     Write-Host "[Production Blood] Building Blood gateway & desktop shell..." -ForegroundColor Cyan
     Push-Location $BloodRoot
     try {
-        blood build huiyu_http_slice.main -o target/bench/huiyu_http_slice.exe
+        blood build --release crates/huiyu-http-slice -o target/bench/huiyu_http_slice.exe
         if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_http_slice failed" }
-        blood build huiyu_desktop_shell.main -o target/bench/huiyu_desktop_shell.exe
+        blood build --release crates/huiyu-desktop-shell -o target/bench/huiyu_desktop_shell.exe
         if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_desktop_shell failed" }
+        $L2dSrcDir = Join-Path $BloodRoot "native-live2d-cpp"
+        $L2dBuildDir = Join-Path $BloodRoot "target\native-live2d-build"
+        if (Test-Path (Join-Path $L2dSrcDir "CMakeLists.txt")) {
+            Write-Host "[Production Blood] Building native Cubism Live2D D3D11+BC7 renderer..." -ForegroundColor Cyan
+            if (-not (Test-Path (Join-Path $L2dBuildDir "CMakeCache.txt"))) {
+                cmake -S $L2dSrcDir -B $L2dBuildDir -A x64
+                if ($LASTEXITCODE -ne 0) { throw "cmake configure native-live2d-cpp failed" }
+            }
+            cmake --build $L2dBuildDir --config Release
+            if ($LASTEXITCODE -ne 0) { throw "cmake build native-live2d-cpp failed" }
+            Copy-Item (Join-Path $L2dBuildDir "Release\huiyu-live2d-renderer.exe") (Join-Path $BenchDir "huiyu-live2d-renderer.exe") -Force
+        }
     } finally { Pop-Location }
 }
 
@@ -87,6 +99,10 @@ New-Item -ItemType Directory -Force -Path `
 $AppExe = Join-Path $StageDir "Huiyu.exe"
 Copy-Item $ShellSrc $AppExe -Force
 Copy-Item $GatewaySrc (Join-Path $StageDir "Engine\huiyu-runtime.exe") -Force
+$Live2dSrc = Join-Path $BenchDir "huiyu-live2d-renderer.exe"
+if (Test-Path $Live2dSrc) {
+    Copy-Item $Live2dSrc (Join-Path $StageDir "Engine\huiyu-live2d-renderer.exe") -Force
+}
 # Optional Stage B native D3D12 UI companion binary (`Engine\huiyu-ui-app.exe`)
 $NativeUiOut = Join-Path $StageDir "Engine\huiyu-ui-app.exe"
 $NativeUiScript = Join-Path $RepoRoot "scripts\build-blood-ui.ps1"
@@ -161,6 +177,11 @@ $NativeUiNsiLine = if (Test-Path (Join-Path $StageDir "Engine\huiyu-ui-app.exe")
 } else {
     "    ; native D3D12 UI optional binary not staged"
 }
+$Live2dNsiLine = if (Test-Path (Join-Path $StageDir "Engine\huiyu-live2d-renderer.exe")) {
+    "    File `"$StageDir\Engine\huiyu-live2d-renderer.exe`""
+} else {
+    "    ; native Live2D D3D11+BC7 renderer binary not staged"
+}
 
 # Build Chinese strings via Unicode code points so Windows PowerShell 5.1 never mangles UTF-8 without BOM into GBK mojibake
 $HuiyuZh = ([char]0x7ED8) + ([char]0x9047)
@@ -206,6 +227,7 @@ Section "Main" SecMain
 skip_cfg:
     SetOutPath "`$INSTDIR\Engine"
     File "$StageDir\Engine\huiyu-runtime.exe"
+$Live2dNsiLine
 $NativeUiNsiLine
     SetOutPath "`$INSTDIR\System\Icons"
     File "$StageDir\System\Icons\Huiyu.ico"
@@ -227,6 +249,7 @@ Section "Uninstall"
     Delete "`$DESKTOP\$ShortcutLnk"
     Delete "`$INSTDIR\Huiyu.exe"
     Delete "`$INSTDIR\Engine\huiyu-runtime.exe"
+    Delete "`$INSTDIR\Engine\huiyu-live2d-renderer.exe"
     Delete "`$INSTDIR\Engine\huiyu-ui-app.exe"
     Delete "`$INSTDIR\huiyu-app.json"
     Delete "`$INSTDIR\Uninstall-Blood.exe"

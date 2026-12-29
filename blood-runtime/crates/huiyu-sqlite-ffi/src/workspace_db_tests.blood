@@ -140,5 +140,14 @@ test "workspace_db WAL CRUD, optimistic lock, FTS5 search, organize/undo, backup
         }
         assert rec_task.recovery_state == "interrupted"
         assert huiyu_workspace_core.extract_str_field(rec_task.record_json, "errorCode") == .Some("TASK_AWAITING_RESUME")
+
+        // 7. Phase B4-3: Verify tasks_recovery_scan_v2 index and automatic ANALYZE (sqlite_stat1)
+        let idx_stmt = ws.db.prepare("SELECT COUNT(*) FROM sqlite_master WHERE type='index' AND name='tasks_recovery_scan_v2'")?
+        defer SqliteStmt.finalize(move idx_stmt)
+        assert idx_stmt.step()? == SQLITE_ROW && idx_stmt.col_i64(0i32) == 1i64
+
+        let stat_stmt = ws.db.prepare("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='sqlite_stat1'")?
+        defer SqliteStmt.finalize(move stat_stmt)
+        assert stat_stmt.step()? == SQLITE_ROW && stat_stmt.col_i64(0i32) == 1i64
     }
 }

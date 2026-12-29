@@ -285,13 +285,31 @@ static void emit_event(const std::string& name, const std::string& payload_json)
     emit_line("{\"type\":\"event\",\"name\":\"" + json_escape(name) + "\",\"payload\":" + payload_json + "}");
 }
 
+static std::string base64_encode(const std::vector<uint8_t>& src) {
+    static const char T[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    std::string out;
+    out.reserve(((src.size() + 2) / 3) * 4);
+    for (size_t i = 0; i < src.size(); i += 3) {
+        uint32_t v = ((uint32_t)src[i]) << 16;
+        if (i + 1 < src.size()) v |= ((uint32_t)src[i + 1]) << 8;
+        if (i + 2 < src.size()) v |= (uint32_t)src[i + 2];
+        out.push_back(T[(v >> 18) & 63]);
+        out.push_back(T[(v >> 12) & 63]);
+        out.push_back(i + 1 < src.size() ? T[(v >> 6) & 63] : '=');
+        out.push_back(i + 2 < src.size() ? T[v & 63] : '=');
+    }
+    return out;
+}
+
 struct Live2DRuntimeState {
     D3D11Live2DRenderer renderer;
     l2d_model* model = nullptr;
     std::string assets_root;
     std::string local_root;
+    std::string cache_root;
     std::string current_character;
     uint32_t texture_scale = 1;
+    L2dTextureLoadStats last_tex_stats{};
     std::vector<std::string> expression_names;
     std::vector<std::string> motion_groups;
     std::vector<std::string> lip_sync_params;
@@ -425,7 +443,7 @@ struct Live2DRuntimeState {
             return false;
         }
 
-        if (!renderer.load_textures(tex_paths, tex_scale, err)) {
+        if (!renderer.load_textures(tex_paths, tex_scale, err, &last_tex_stats)) {
             l2d_model_destroy(next);
             return false;
         }
@@ -569,6 +587,7 @@ int main(int argc, char** argv) {
 
     bool running = true;
     auto last_tick = std::chrono::steady_clock::now();
+    auto last_alpha_emit = std::chrono::steady_clock::now() - std::chrono::seconds(1);
 
     while (running) {
         state.renderer.pump_window_messages();
@@ -594,7 +613,18 @@ int main(int argc, char** argv) {
             if (ctype == "initialize") {
                 state.assets_root = json_get_str(cmd_raw, "assets_root", json_get_str(cmd_raw, "assetsRoot"));
                 state.local_root = json_get_str(cmd_raw, "local_root", json_get_str(cmd_raw, "localRoot"));
-                emit_reply_ok(id, "{\"ok\":true,\"adapter\":\"" + json_escape(state.renderer.adapter_name()) + "\",\"backend\":\"d3d11-dcomp-cubism5\"}");
+                state.cache_root = json_get_str(cmd_raw, "cache_root", json_get_str(cmd_raw, "cacheRoot"));
+                if (state.cache_root.empty() && !state.local_root.empty()) {
+                    state.cache_root = (fs::path(state.local_root).parent_path() / "cache" / "live2d-bc7-v1").string();
+                }
+                if (state.cache_root.empty()) {
+                    const char* la = std::getenv("LOCALAPPDATA");
+                    if (la && *la) {
+                        state.cache_root = (fs::path(la) / "com.aics.studio" / "cache" / "live2d-bc7-v1").string();
+                    }
+                }
+                state.renderer.set_cache_root(state.cache_root);
+                emit_reply_ok(id, "{\"ok\":true,\"adapter\":\"" + json_escape(state.renderer.adapter_name()) + "\",\"backend\":\"d3d11-dcomp-cubism5\",\"cacheRoot\":\"" + json_escape(state.cache_root) + "\"}");
             } else if (ctype == "setCharacter") {
                 std::string ch = json_get_str(cmd_raw, "character", "nene");
                 uint32_t ts = (uint32_t)json_get_num(cmd_raw, "texture_scale", json_get_num(cmd_raw, "textureScale", 1.0));
@@ -610,13 +640,18 @@ int main(int argc, char** argv) {
                 }
                 std::string err;
                 if (state.load_character(ch, ts, extra_hidden, err)) {
-                    emit_reply_ok(id, "{\"ok\":true,\"character\":\"" + json_escape(ch) + "\",\"drawables\":" +
-                        std::to_string(l2d_model_drawable_count(state.model)) + ",\"expressions\":" +
-                        std::to_string(state.expression_names.size()) + ",\"motions\":" +
-                        std::to_string(state.motion_groups.size()) + ",\"adapter\":\"" +
-                        json_escape(state.renderer.adapter_name()) + "\",\"textureFormat\":\"" +
-                        json_escape(state.renderer.texture_format_name()) + "\",\"vramBytes\":" +
-                        std::to_string(state.renderer.vram_estimate_bytes()) + "}");
+                    std::ostringstream oss;
+                    oss << "{\"ok\":true,\"character\":\"" << json_escape(ch)
+                        << "\",\"drawables\":" << l2d_model_drawable_count(state.model)
+                        << ",\"expressions\":" << state.expression_names.size()
+                        << ",\"motions\":" << state.motion_groups.size()
+                        << ",\"adapter\":\"" << json_escape(state.renderer.adapter_name())
+                        << "\",\"textureFormat\":\"" << json_escape(state.renderer.texture_format_name())
+                        << "\",\"vramBytes\":" << state.renderer.vram_estimate_bytes()
+                        << ",\"cacheHits\":" << state.last_tex_stats.cache_hits
+                        << ",\"cacheMisses\":" << state.last_tex_stats.cache_misses
+                        << ",\"textureLoadMs\":" << state.last_tex_stats.load_ms << "}";
+                    emit_reply_ok(id, oss.str());
                 } else {
                     emit_reply_ok(id, "{\"ok\":false,\"error\":\"" + json_escape(err) + "\"}");
                 }
@@ -791,6 +826,18 @@ int main(int argc, char** argv) {
                 if (!state.first_frame_sent) {
                     state.first_frame_sent = true;
                     emit_event("aics:live2d:first-frame", "{\"character\":\"" + json_escape(state.current_character) + "\"}");
+                }
+                // Emit compact 64x96 (768 B) per-pixel alpha bitmask to desktop shell for click-through hit-testing
+                if (std::chrono::duration<double, std::milli>(now - last_alpha_emit).count() >= 250.0) {
+                    last_alpha_emit = now;
+                    std::vector<uint8_t> bits;
+                    if (state.renderer.capture_alpha_mask_bits(64u, 96u, bits)) {
+                        std::ostringstream aoss;
+                        aoss << "{\"rect\":{\"x\":" << state.rect_x << ",\"y\":" << state.rect_y
+                             << ",\"width\":" << state.rect_w << ",\"height\":" << state.rect_h
+                             << "},\"maskWidth\":64,\"maskHeight\":96,\"bitsB64\":\"" << base64_encode(bits) << "\"}";
+                        emit_event("aics:live2d:alpha-mask", aoss.str());
+                    }
                 }
             }
         } else {

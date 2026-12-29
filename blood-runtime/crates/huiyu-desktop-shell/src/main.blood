@@ -10,7 +10,9 @@ namespace huiyu_desktop_shell
 //   system tray, native COM file dialogs, diagnostics export, and bidirectional server-push IPC.
 
 const SHELL_APP_VERSION: str = "0.2.6-blood"
-const SHELL_RELEASE_URL: str = "https://github.com/huiyu-studio/AI-CG-Studio/releases"
+const SHELL_RELEASE_URL: str = "https://github.com/starplatium1129-stack/huiyu/releases"
+const SHELL_UPDATE_ENDPOINT: str = "https://github.com/starplatium1129-stack/huiyu/releases/latest/download/latest.json"
+const SHELL_UPDATE_PUBKEY: str = "RWRBHSRCoNYFZu/vx7mGF9S7ceaWyO3JXyVNs+yyUIFmQpLNKDDDpJzE"
 
 priv struct ShellAppContext {
     pub trusted_origin: str
@@ -51,6 +53,9 @@ priv struct ShellAppContext {
     pub live2d_seq: u64
     pub live2d_inited: bool
     pub companion_ready: bool
+    pub last_cursor_poll_ns: u64
+    pub last_cursor_x: i32
+    pub last_cursor_y: i32
     // Clipboard watcher state
     pub clipboard_seq: u32
     pub clipboard_last_poll_ns: u64
@@ -58,6 +63,18 @@ priv struct ShellAppContext {
     // Tray menu queued actions & updater state
     pub pending_menu_actions: Vec<str>
     pub update_revision: u64
+    pub update_phase: str
+    pub update_version: str
+    pub update_status_text: str
+    pub update_error_text: str
+    pub update_can_cancel: bool
+    pub update_progress: Option<f64>
+    pub update_avail_ver: str
+    pub update_avail_notes: str
+    pub update_avail_url: str
+    pub update_avail_sig: str
+    pub update_target_path: str
+    pub update_last_poll_ns: u64
     pub update_reminder_ver: str
     pub update_reminder_choice: str
     pub restart_requested: bool
@@ -600,7 +617,12 @@ priv fn ensure_live2d_running(
     }
     let .Some(child) = started else { return false }
     ctx.live2d_seq += 1u64
-    let init_cmd = "{\"type\":\"initialize\",\"assetsRoot\":${std.json.encode(ctx.assets_dir)},\"localRoot\":${std.json.encode(ctx.live2d_imports_root)}}"
+    let cache_root = if !ctx.config_root.is_empty() {
+        std.path.join(std.path.join(ctx.config_root, "cache"), "live2d-bc7-v1")
+    } else {
+        ""
+    }
+    let init_cmd = "{\"type\":\"initialize\",\"assetsRoot\":${std.json.encode(ctx.assets_dir)},\"localRoot\":${std.json.encode(ctx.live2d_imports_root)},\"cacheRoot\":${std.json.encode(cache_root)}}"
     let _ = child.call(ctx.live2d_seq, init_cmd)
     ctx.live2d_inited = true
     live2d_slot.push_linear(move child)
@@ -611,8 +633,253 @@ priv fn build_gateway_recovery_json(ctx: ShellAppContext) -> str {
     "{\"revision\":${ctx.gateway_rev},\"phase\":${std.json.encode(ctx.gateway_phase)},\"reason\":${std.json.encode(ctx.gateway_reason)}}"
 }
 
+priv struct UpdateStatePatch {
+    pub phase: str
+    pub version: str
+    pub status_text: str
+    pub error_text: str
+    pub can_cancel: bool
+    pub progress: Option<f64>
+}
+
 priv fn build_update_state_json(ctx: ShellAppContext) -> str {
-    "{\"revision\":${ctx.update_revision},\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"phase\":\"idle\",\"version\":\"\",\"statusText\":\"当前已是最新 Blood 原生版本\",\"errorText\":\"\",\"canCancel\":false,\"progress\":null}"
+    let can_c = if ctx.update_can_cancel { "true" } else { "false" }
+    let prog_s = match ctx.update_progress {
+        .Some(v) => "${v}"
+        .None => "null"
+    }
+    "{\"revision\":${ctx.update_revision},\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"phase\":${std.json.encode(ctx.update_phase)},\"version\":${std.json.encode(ctx.update_version)},\"statusText\":${std.json.encode(ctx.update_status_text)},\"errorText\":${std.json.encode(ctx.update_error_text)},\"canCancel\":${can_c},\"progress\":${prog_s}}"
+}
+
+priv fn set_update_state(
+    atelier: ShellWindow,
+    mut ctx: ShellAppContext,
+    patch: UpdateStatePatch,
+) needs { ShellNative } {
+    ctx.update_revision += 1u64
+    ctx.update_phase = patch.phase.clone()
+    ctx.update_version = patch.version.clone()
+    ctx.update_status_text = patch.status_text.clone()
+    ctx.update_error_text = patch.error_text.clone()
+    ctx.update_can_cancel = patch.can_cancel
+    ctx.update_progress = patch.progress
+    post_event(atelier, "desktop-update-state", build_update_state_json(ctx))
+}
+
+priv fn load_update_reminder(config_root: str) -> UpdateReminderFileJson needs { std.sys.Fs } {
+    if config_root.is_empty() { return UpdateReminderFileJson {} }
+    let .Some(raw) = fs_read_text_opt(std.path.join(config_root, "update-reminder.json")) else {
+        return UpdateReminderFileJson {}
+    }
+    try { std.json.decode<UpdateReminderFileJson>(raw)? } catch { std.json.Bad { .. } => UpdateReminderFileJson {} }
+}
+
+priv fn save_update_reminder(config_root: str, ver: str, choice: str) -> bool needs { std.sys.Fs } {
+    if config_root.is_empty() { return true }
+    fs_mkdir_quiet(config_root)
+    fs_write_text_ok(
+        std.path.join(config_root, "update-reminder.json"),
+        std.json.encode(UpdateReminderFileJson { version: ver.clone(), choice: choice.clone() }),
+    )
+}
+
+priv fn resolve_update_endpoint() -> str needs { std.sys.Env } {
+    let ov = std.sys.Env.var("AICS_UPDATE_ENDPOINT") ?? ""
+    if !ov.trim().is_empty() { ov.trim() } else { SHELL_UPDATE_ENDPOINT }
+}
+
+priv fn resolve_update_pubkey() -> str needs { std.sys.Env } {
+    let ov = std.sys.Env.var("AICS_UPDATE_PUBKEY") ?? ""
+    if !ov.trim().is_empty() { ov.trim() } else { SHELL_UPDATE_PUBKEY }
+}
+
+priv fn destroy_download_slot(move slot: Vec<huiyu_net_ffi.DownloadJob>) needs { huiyu_net_ffi.NetRuntime } {
+    Vec.drain_with(move slot) { move job =>
+        huiyu_net_ffi.NetRuntime.close_download(move job)
+    }
+}
+
+priv fn clear_download_slot(mut slot: Vec<huiyu_net_ffi.DownloadJob>) needs { huiyu_net_ffi.NetRuntime } {
+    if slot.len() == 0u64 { return }
+    let old = Vec.new_linear<huiyu_net_ffi.DownloadJob>()
+    Vec.drain_with(move slot) { move j => old.push_linear(move j) }
+    destroy_download_slot(move old)
+    slot = Vec.new_linear<huiyu_net_ffi.DownloadJob>()
+}
+
+priv fn fetch_updater_manifest() -> Result<UpdaterManifestWin64, str> needs { std.sys.Env, huiyu_net_ffi.NetRuntime } {
+    let endpoint = resolve_update_endpoint()
+    let allow_lo = is_loopback_http_url(endpoint)
+    let fetched: Result<(u16, str), str> = try {
+        .Ok(huiyu_net_ffi.NetRuntime.http_get_text(endpoint, 524_288u64, allow_lo, 15_000i32)?)
+    } catch {
+        huiyu_net_ffi.NetError { message, .. } => .Err(message)
+    }
+    let (status, body) = match fetched {
+        .Ok(pair) => pair
+        .Err(m) => return .Err("检查更新网络请求失败：${m}")
+    }
+    if status < 200u16 || status >= 300u16 {
+        return .Err("更新清单接口返回 HTTP ${status}")
+    }
+    match extract_updater_manifest_win64(body) {
+        .Some(m) => .Ok(m)
+        .None => .Err("更新清单缺少有效的 windows-x86_64 安装包或签名")
+    }
+}
+
+priv fn verify_downloaded_update_file(
+    file_path: str,
+    sig_field: str,
+) -> Result<huiyu_net_ffi.MinisignVerified, str> needs { std.sys.Fs, std.sys.Env, huiyu_net_ffi.NetRuntime } {
+    let minisig_text = match decode_minisig_field(sig_field) {
+        .Ok(s) => s
+        .Err(e) => return .Err(e)
+    }
+    let bytes_res: Result<Vec<u8>, str> = try {
+        .Ok(std.sys.Fs.read(file_path)?)
+    } catch {
+        std.sys.IoError { .. } => .Err("无法读取已下载的更新安装包")
+    }
+    let file_bytes = match bytes_res {
+        .Ok(b) => b
+        .Err(e) => return .Err(e)
+    }
+    let pubkey = resolve_update_pubkey()
+    try {
+        .Ok(huiyu_net_ffi.NetRuntime.verify_minisign(pubkey, minisig_text, file_bytes.view_of())?)
+    } catch {
+        huiyu_net_ffi.NetError { code, message, .. } => .Err("${code}: ${message}")
+    }
+}
+
+priv fn poll_updater_tick(
+    atelier: ShellWindow,
+    mut update_dl_slot: Vec<huiyu_net_ffi.DownloadJob>,
+    mut ctx: ShellAppContext,
+    now_ns: u64,
+) needs { std.sys.Fs, std.sys.Env, ShellNative, huiyu_net_ffi.NetRuntime } {
+    if update_dl_slot.len() == 0u64 { return }
+    if ctx.update_last_poll_ns != 0u64 && (now_ns - ctx.update_last_poll_ns) < 150_000_000u64 {
+        return
+    }
+    ctx.update_last_poll_ns = now_ns
+
+    let snap = huiyu_net_ffi.NetRuntime.poll_download(Vec.view_linear(update_dl_slot)[0u64])
+    match snap.state {
+        .Pending | .Connecting | .Downloading => {
+            let prog_opt: Option<f64> = if snap.expected_bytes > 0u64 {
+                let raw = snap.bytes_read.to_f64() / snap.expected_bytes.to_f64()
+                let clamped = if raw < 0.0 { 0.0 } else if raw > 1.0 { 1.0 } else { raw }
+                .Some(clamped)
+            } else {
+                .None
+            }
+            let mb_done = snap.bytes_read.to_f64() / 1_048_576.0
+            let status_txt = if snap.expected_bytes > 0u64 {
+                let pct = ((prog_opt ?? 0.0) * 100.0).to_i64()
+                "正在下载更新包 v${ctx.update_avail_ver} (${pct}%)..."
+            } else {
+                "正在下载更新包 v${ctx.update_avail_ver} (${mb_done} MiB)..."
+            }
+            let can_c = ctx.update_phase != "cancelling"
+            let next_phase = if can_c { "downloading" } else { "cancelling" }
+            set_update_state(atelier, mut ctx, UpdateStatePatch {
+                phase: next_phase,
+                version: ctx.update_avail_ver.clone(),
+                status_text: status_txt,
+                error_text: "",
+                can_cancel: can_c,
+                progress: prog_opt,
+            })
+        }
+        .Completed => {
+            clear_download_slot(mut update_dl_slot)
+            set_update_state(atelier, mut ctx, UpdateStatePatch {
+                phase: "verifying",
+                version: ctx.update_avail_ver.clone(),
+                status_text: "正在校验 Ed25519 / Minisign 数字签名...",
+                error_text: "",
+                can_cancel: false,
+                progress: .Some(1.0),
+            })
+            match verify_downloaded_update_file(ctx.update_target_path, ctx.update_avail_sig) {
+                .Ok(verified) => {
+                    let dry_run = (std.sys.Env.var("AICS_UPDATE_DRY_RUN") ?? "") == "1"
+                    if dry_run {
+                        set_update_state(atelier, mut ctx, UpdateStatePatch {
+                            phase: "installing",
+                            version: ctx.update_avail_ver.clone(),
+                            status_text: "Minisign 签名校验通过 (key=${verified.key_id_hex}) [dry-run]",
+                            error_text: "",
+                            can_cancel: false,
+                            progress: .Some(1.0),
+                        })
+                    } else {
+                        set_update_state(atelier, mut ctx, UpdateStatePatch {
+                            phase: "installing",
+                            version: ctx.update_avail_ver.clone(),
+                            status_text: "签名校验通过 (key=${verified.key_id_hex})，正在启动安装程序...",
+                            error_text: "",
+                            can_cancel: false,
+                            progress: .Some(1.0),
+                        })
+                        let launched = open_os_path(ctx.update_target_path)
+                        if launched {
+                            save_atelier_geometry(atelier, ctx.state_dir)
+                            atelier.request_close()
+                        } else {
+                            set_update_state(atelier, mut ctx, UpdateStatePatch {
+                                phase: "failed",
+                                version: ctx.update_avail_ver.clone(),
+                                status_text: "",
+                                error_text: "签名已通过，但无法启动安装程序：${ctx.update_target_path}",
+                                can_cancel: false,
+                                progress: .None,
+                            })
+                        }
+                    }
+                }
+                .Err(err_msg) => {
+                    let _ = try { std.sys.Fs.remove(ctx.update_target_path)?; true } catch { std.sys.IoError { .. } => false }
+                    set_update_state(atelier, mut ctx, UpdateStatePatch {
+                        phase: "failed",
+                        version: ctx.update_avail_ver.clone(),
+                        status_text: "",
+                        error_text: "更新包 Minisign 签名校验失败，已自动删除：${err_msg}",
+                        can_cancel: false,
+                        progress: .None,
+                    })
+                }
+            }
+        }
+        .Cancelled => {
+            clear_download_slot(mut update_dl_slot)
+            let _ = try { std.sys.Fs.remove("${ctx.update_target_path}.part")?; true } catch { std.sys.IoError { .. } => false }
+            let _ = try { std.sys.Fs.remove(ctx.update_target_path)?; true } catch { std.sys.IoError { .. } => false }
+            set_update_state(atelier, mut ctx, UpdateStatePatch {
+                phase: "cancelled",
+                version: ctx.update_avail_ver.clone(),
+                status_text: "已取消更新下载",
+                error_text: "",
+                can_cancel: false,
+                progress: .None,
+            })
+        }
+        .Failed => {
+            clear_download_slot(mut update_dl_slot)
+            let _ = try { std.sys.Fs.remove("${ctx.update_target_path}.part")?; true } catch { std.sys.IoError { .. } => false }
+            set_update_state(atelier, mut ctx, UpdateStatePatch {
+                phase: "failed",
+                version: ctx.update_avail_ver.clone(),
+                status_text: "",
+                error_text: "更新包下载失败：${snap.error_message}",
+                can_cancel: false,
+                progress: .None,
+            })
+        }
+        .Verifying => {}
+    }
 }
 
 priv fn build_bootstrap_json(ctx: ShellAppContext, role: str) -> str needs { std.sys.Fs, std.sys.Clock } {
@@ -770,11 +1037,12 @@ priv fn handle_shell_ipc(
     mut companion_slot: Vec<ShellWindow>,
     mut chat_slot: Vec<ShellWindow>,
     mut live2d_slot: Vec<Live2DChild>,
+    mut update_dl_slot: Vec<huiyu_net_ffi.DownloadJob>,
     mut ctx: ShellAppContext,
     source_url: str,
     raw_json: str,
     mut smoke_report: Option<SmokeProbePayload>,
-) needs { std.sys.Fs, std.sys.Clock, ShellNative } {
+) needs { std.sys.Fs, std.sys.Env, std.sys.Clock, ShellNative, huiyu_net_ffi.NetRuntime } {
     let msg = try {
         decode_inbound_message(source_url, ctx.trusted_origin, raw_json)?
     } catch {
@@ -1144,17 +1412,135 @@ priv fn handle_shell_ipc(
         return
     }
     if msg.cmd == "desktop_update_check" {
-        let resp = "{\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"available\":null}"
-        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_check", resp)
+        let manual = msg.enabled
+        set_update_state(atelier, mut ctx, UpdateStatePatch {
+            phase: "checking",
+            version: "",
+            status_text: "正在检查更新...",
+            error_text: "",
+            can_cancel: false,
+            progress: .None,
+        })
+        match fetch_updater_manifest() {
+            .Ok(m) => {
+                let newer = is_newer_semver(m.version, SHELL_APP_VERSION)
+                let skipped = !manual && ctx.update_reminder_choice == "skip" && ctx.update_reminder_ver == m.version
+                if newer && !skipped {
+                    ctx.update_avail_ver = m.version.clone()
+                    ctx.update_avail_notes = m.notes.clone()
+                    ctx.update_avail_url = m.url.clone()
+                    ctx.update_avail_sig = m.signature.clone()
+                    set_update_state(atelier, mut ctx, UpdateStatePatch {
+                        phase: "idle",
+                        version: m.version.clone(),
+                        status_text: "发现新版本 v${m.version}",
+                        error_text: "",
+                        can_cancel: false,
+                        progress: .None,
+                    })
+                    post_event(atelier, "desktop-update-found", std.json.encode(m.version))
+                    let resp = "{\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"available\":{\"version\":${std.json.encode(m.version)},\"notes\":${std.json.encode(m.notes)}}}"
+                    reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_check", resp)
+                } else {
+                    set_update_state(atelier, mut ctx, UpdateStatePatch {
+                        phase: "idle",
+                        version: "",
+                        status_text: "当前已是最新 Blood 原生版本",
+                        error_text: "",
+                        can_cancel: false,
+                        progress: .None,
+                    })
+                    let resp = "{\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"available\":null}"
+                    reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_check", resp)
+                }
+            }
+            .Err(err_msg) => {
+                set_update_state(atelier, mut ctx, UpdateStatePatch {
+                    phase: "failed",
+                    version: "",
+                    status_text: "",
+                    error_text: err_msg.clone(),
+                    can_cancel: false,
+                    progress: .None,
+                })
+                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "desktop_update_check", err_msg)
+            }
+        }
         return
     }
-    if msg.cmd == "desktop_update_install" || msg.cmd == "desktop_update_cancel" {
-        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, msg.cmd, "")
+    if msg.cmd == "desktop_update_install" {
+        if update_dl_slot.len() > 0u64 {
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_install", "downloading")
+            return
+        }
+        if ctx.update_avail_url.is_empty() || ctx.update_avail_sig.is_empty() {
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "desktop_update_install", "暂无待安装的已发现更新")
+            return
+        }
+        let upd_dir = if !ctx.config_root.is_empty() { std.path.join(ctx.config_root, "updates") } else { "updates" }
+        fs_mkdir_quiet(upd_dir)
+        let dest = std.path.join(upd_dir, safe_update_filename(ctx.update_avail_ver))
+        let part = "${dest}.part"
+        let started: Result<huiyu_net_ffi.DownloadJob, str> = try {
+            .Ok(huiyu_net_ffi.NetRuntime.start_download(huiyu_net_ffi.DownloadSpec {
+                url: ctx.update_avail_url.clone(),
+                dest_path: dest.clone(),
+                part_path: part,
+                connect_timeout_ms: 15_000i32,
+                recv_timeout_ms: 120_000i32,
+                allow_loopback_http: is_loopback_http_url(ctx.update_avail_url),
+            })?)
+        } catch {
+            huiyu_net_ffi.NetError { message, .. } => .Err(message)
+        }
+        match started {
+            .Ok(job) => {
+                ctx.update_target_path = dest
+                ctx.update_last_poll_ns = 0u64
+                update_dl_slot.push_linear(move job)
+                set_update_state(atelier, mut ctx, UpdateStatePatch {
+                    phase: "downloading",
+                    version: ctx.update_avail_ver.clone(),
+                    status_text: "正在下载更新包 v${ctx.update_avail_ver}...",
+                    error_text: "",
+                    can_cancel: true,
+                    progress: .Some(0.0),
+                })
+                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_install", "")
+            }
+            .Err(err_msg) => {
+                set_update_state(atelier, mut ctx, UpdateStatePatch {
+                    phase: "failed",
+                    version: ctx.update_avail_ver.clone(),
+                    status_text: "",
+                    error_text: "启动更新下载失败：${err_msg}",
+                    can_cancel: false,
+                    progress: .None,
+                })
+                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "desktop_update_install", err_msg)
+            }
+        }
+        return
+    }
+    if msg.cmd == "desktop_update_cancel" {
+        if update_dl_slot.len() > 0u64 {
+            let _ = huiyu_net_ffi.NetRuntime.cancel_download(Vec.view_linear(update_dl_slot)[0u64])
+            set_update_state(atelier, mut ctx, UpdateStatePatch {
+                phase: "cancelling",
+                version: ctx.update_avail_ver.clone(),
+                status_text: "正在取消下载...",
+                error_text: "",
+                can_cancel: false,
+                progress: ctx.update_progress,
+            })
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_cancel", "")
         return
     }
     if msg.cmd == "desktop_update_reminder" {
         ctx.update_reminder_ver = msg.title.clone()
         ctx.update_reminder_choice = msg.payload.clone()
+        let _ = save_update_reminder(ctx.config_root, ctx.update_reminder_ver, ctx.update_reminder_choice)
         reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_reminder", "")
         return
     }
@@ -1187,8 +1573,42 @@ priv fn handle_shell_ipc(
         reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "companion_mark_ready", "")
         return
     }
-    if msg.cmd == "companion_set_interactive_regions" || msg.cmd == "companion_set_static_mask" {
-        // Track interactive region updates cleanly (D3D11 Live2D overlay is WS_EX_TRANSPARENT)
+    if msg.cmd == "companion_set_interactive_regions" {
+        let rects: Vec<CompanionRectJson> = try {
+            std.json.decode<Vec<CompanionRectJson>>(msg.payload)?
+        } catch {
+            std.json.Bad { .. } => []
+        }
+        let flat = Vec.with_capacity<i32>(rects.len() * 4u64)
+        for i in 0u64..rects.len() {
+            flat.push(rects[i].x)
+            flat.push(rects[i].y)
+            flat.push(rects[i].width)
+            flat.push(rects[i].height)
+        }
+        if companion_slot.len() > 0u64 {
+            let _ = Vec.view_linear(companion_slot)[0u64].set_interactive_regions(flat.view_of(), rects.len().to_i32(), msg.enabled)
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, msg.cmd, "")
+        return
+    }
+    if msg.cmd == "companion_set_static_mask" {
+        if companion_slot.len() > 0u64 {
+            let cwin = Vec.view_linear(companion_slot)[0u64]
+            if msg.payload.trim() == "null" || msg.payload.trim().is_empty() {
+                let empty: [u8; 0] = []
+                let _ = cwin.set_static_mask(CompanionRectJson {}, 0i32, 0i32, empty[0u64..0u64])
+            } else {
+                let parsed: Option<CompanionStaticMaskJson> = try {
+                    .Some(std.json.decode<CompanionStaticMaskJson>(msg.payload)?)
+                } catch {
+                    std.json.Bad { .. } => .None
+                }
+                if parsed is .Some(m) {
+                    let _ = cwin.set_static_mask(m.rect, m.mask_width.to_i32(), m.mask_height.to_i32(), m.data.view_of())
+                }
+            }
+        }
         reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, msg.cmd, "")
         return
     }
@@ -1705,7 +2125,7 @@ priv struct ShellLaunchOptions {
 
 priv fn run_shell_loop(
     opts: ShellLaunchOptions,
-) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.sys.Clock, ShellNative } fails { std.sys.IoError, ShellError } {
+) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Clock, ShellNative, huiyu_net_ffi.NetRuntime } fails { std.sys.IoError, ShellError } {
     let trusted_origin = extract_origin(opts.url)
     if trusted_origin.is_empty() {
         fail ShellError.invalid("URL 必须以 http:// 或 https:// 开头：${opts.url}")
@@ -1781,6 +2201,11 @@ priv fn run_shell_loop(
     let live2d_slot = Vec.new_linear<Live2DChild>()
     defer destroy_live2d_slot(move live2d_slot)
 
+    let update_dl_slot = Vec.new_linear<huiyu_net_ffi.DownloadJob>()
+    defer destroy_download_slot(move update_dl_slot)
+
+    let loaded_rem = load_update_reminder(opts.config_root)
+
     let ctx = ShellAppContext {
         trusted_origin: trusted_origin.clone(),
         loader_dll: opts.loader_dll.clone(),
@@ -1817,13 +2242,28 @@ priv fn run_shell_loop(
         live2d_seq: 0u64,
         live2d_inited: false,
         companion_ready: false,
+        last_cursor_poll_ns: 0u64,
+        last_cursor_x: -99999i32,
+        last_cursor_y: -99999i32,
         clipboard_seq: shell_clipboard_seq(),
         clipboard_last_poll_ns: 0u64,
         clipboard_last_text: "",
         pending_menu_actions: [],
         update_revision: 1u64,
-        update_reminder_ver: "",
-        update_reminder_choice: "",
+        update_phase: "idle",
+        update_version: "",
+        update_status_text: "当前已是最新 Blood 原生版本",
+        update_error_text: "",
+        update_can_cancel: false,
+        update_progress: .None,
+        update_avail_ver: "",
+        update_avail_notes: "",
+        update_avail_url: "",
+        update_avail_sig: "",
+        update_target_path: "",
+        update_last_poll_ns: 0u64,
+        update_reminder_ver: loaded_rem.version,
+        update_reminder_choice: loaded_rem.choice,
         restart_requested: false,
     }
 
@@ -1843,15 +2283,50 @@ priv fn run_shell_loop(
         // 1. Supervise child gateway health + HMAC desktopProof + crash recovery
         supervise_gateway_tick(win, mut gw_slot, mut ctx, now_ns)
 
-        // 2. Drain Live2D child-process events -> Companion WebView2
+        // 1b. Poll active online auto-update download & Ed25519/Minisign signature verification
+        poll_updater_tick(win, mut update_dl_slot, mut ctx, now_ns)
+
+        // 2. Drain Live2D child-process events -> Companion WebView2 (and internal alpha mask -> native hit-test)
         if live2d_slot.len() > 0u64 {
             let lv = Vec.view_linear(live2d_slot)
             while lv[0u64].poll_event() is .Some((ev_name, ev_pay)) {
-                let cv = Vec.view_linear(companion_slot)
-                if cv.len() > 0u64 {
-                    post_event(cv[0u64], ev_name, ev_pay)
+                if ev_name == "aics:live2d:alpha-mask" {
+                    if companion_slot.len() > 0u64 {
+                        let parsed: Option<Live2dAlphaMaskEventJson> = try {
+                            .Some(std.json.decode<Live2dAlphaMaskEventJson>(ev_pay)?)
+                        } catch {
+                            std.json.Bad { .. } => .None
+                        }
+                        if parsed is .Some(am) {
+                            let _ = Vec.view_linear(companion_slot)[0u64].set_live2d_mask_b64(
+                                am.rect, am.mask_width.to_i32(), am.mask_height.to_i32(), am.bits_b64,
+                            )
+                        }
+                    }
                 } else {
-                    post_event(win, ev_name, ev_pay)
+                    let cv = Vec.view_linear(companion_slot)
+                    if cv.len() > 0u64 {
+                        post_event(cv[0u64], ev_name, ev_pay)
+                    } else {
+                        post_event(win, ev_name, ev_pay)
+                    }
+                }
+            }
+        }
+
+        // 2b. Per-pixel alpha & interactive region click-through polling (40 Hz) + `aics:global-mouse`
+        if !smoke_mode && companion_slot.len() > 0u64 && (now_ns - ctx.last_cursor_poll_ns) >= 25_000_000u64 {
+            ctx.last_cursor_poll_ns = now_ns
+            let cwin = Vec.view_linear(companion_slot)[0u64]
+            if cwin.get_state().visible {
+                if cwin.poll_companion_cursor() is .Some(cp) {
+                    if cp.cursor_x != ctx.last_cursor_x || cp.cursor_y != ctx.last_cursor_y {
+                        ctx.last_cursor_x = cp.cursor_x
+                        ctx.last_cursor_y = cp.cursor_y
+                        let in_s = if cp.in_window { "true" } else { "false" }
+                        let gm = "{\"x\":${cp.cursor_x},\"y\":${cp.cursor_y},\"inWindow\":${in_s},\"bounds\":{\"x\":${cp.bounds_x},\"y\":${cp.bounds_y},\"width\":${cp.bounds_w},\"height\":${cp.bounds_h}}}"
+                        post_event(cwin, "aics:global-mouse", gm)
+                    }
                 }
             }
         }
@@ -1882,7 +2357,7 @@ priv fn run_shell_loop(
             let cev = Vec.view_linear(companion_slot)[0u64].pump_event(0u32)
             match cev {
                 .WebMessage { source, payload } => {
-                    handle_shell_ipc("companion", win, mut companion_slot, mut chat_slot, mut live2d_slot, mut ctx, source, payload, mut smoke_report)
+                    handle_shell_ipc("companion", win, mut companion_slot, mut chat_slot, mut live2d_slot, mut update_dl_slot, mut ctx, source, payload, mut smoke_report)
                 }
                 _ => {}
             }
@@ -1893,7 +2368,7 @@ priv fn run_shell_loop(
             let chev = Vec.view_linear(chat_slot)[0u64].pump_event(0u32)
             match chev {
                 .WebMessage { source, payload } => {
-                    handle_shell_ipc("companion-chat", win, mut companion_slot, mut chat_slot, mut live2d_slot, mut ctx, source, payload, mut smoke_report)
+                    handle_shell_ipc("companion-chat", win, mut companion_slot, mut chat_slot, mut live2d_slot, mut update_dl_slot, mut ctx, source, payload, mut smoke_report)
                 }
                 .HiddenToTray => {
                     save_chat_geometry(chat_slot, ctx.state_dir)
@@ -1927,7 +2402,7 @@ priv fn run_shell_loop(
                 }
             }
             .WebMessage { source, payload } => {
-                handle_shell_ipc("atelier", win, mut companion_slot, mut chat_slot, mut live2d_slot, mut ctx, source, payload, mut smoke_report)
+                handle_shell_ipc("atelier", win, mut companion_slot, mut chat_slot, mut live2d_slot, mut update_dl_slot, mut ctx, source, payload, mut smoke_report)
             }
             .Hotkey { id } => {
                 if ctx.hotkey_actions.lookup(id) is .Some(action_idx) {
@@ -2088,6 +2563,58 @@ priv fn load_installed_app_config(path: str) -> Option<InstalledAppConfig> needs
     }
 }
 
+priv fn run_updater_cli_selftest(out_dir: str) -> u8 needs { std.sys.Fs, std.sys.Env, std.sys.Stdio, huiyu_net_ffi.NetRuntime } fails { std.sys.IoError } {
+    let manifest = match fetch_updater_manifest() {
+        .Ok(m) => m
+        .Err(e) => {
+            std.sys.Stdio.write_out("UPDATER_TEST_ERR manifest: ${e}\n")?
+            return 1u8
+        }
+    }
+    let newer = is_newer_semver(manifest.version, SHELL_APP_VERSION)
+    fs_mkdir_quiet(out_dir)
+    let dest = std.path.join(out_dir, safe_update_filename(manifest.version))
+    let part = "${dest}.part"
+    let job_res: Result<huiyu_net_ffi.DownloadJob, str> = try {
+        .Ok(huiyu_net_ffi.NetRuntime.start_download(huiyu_net_ffi.DownloadSpec {
+            url: manifest.url.clone(),
+            dest_path: dest.clone(),
+            part_path: part,
+            connect_timeout_ms: 10_000i32,
+            recv_timeout_ms: 30_000i32,
+            allow_loopback_http: is_loopback_http_url(manifest.url),
+        })?)
+    } catch {
+        huiyu_net_ffi.NetError { message, .. } => .Err(message)
+    }
+    let job = match job_res {
+        .Ok(j) => j
+        .Err(e) => {
+            std.sys.Stdio.write_out("UPDATER_TEST_ERR download_start: ${e}\n")?
+            return 2u8
+        }
+    }
+    let _ = huiyu_net_ffi.NetRuntime.wait_download(job, 20_000u32)
+    let snap = huiyu_net_ffi.NetRuntime.poll_download(job)
+    huiyu_net_ffi.NetRuntime.close_download(move job)
+    if !(snap.state is .Completed) {
+        std.sys.Stdio.write_out("UPDATER_TEST_ERR download_state=${snap.error_message}\n")?
+        return 3u8
+    }
+    match verify_downloaded_update_file(dest, manifest.signature) {
+        .Ok(v) => {
+            std.sys.Stdio.write_out("UPDATER_TEST_OK version=${manifest.version} newer=${newer} bytes=${snap.bytes_read} key_id=${v.key_id_hex} prehashed=${v.prehashed}\n")?
+            0u8
+        }
+        .Err(e) => {
+            let _ = try { std.sys.Fs.remove(dest)?; true } catch { std.sys.IoError { .. } => false }
+            let still_exists = fs_exists_quiet(dest)
+            std.sys.Stdio.write_out("UPDATER_TEST_REJECTED deleted=${!still_exists} err=${e}\n")?
+            4u8
+        }
+    }
+}
+
 pub fn main() -> u8 fails { std.sys.IoError } {
     provide {
         std.sys.SystemStdio,
@@ -2095,8 +2622,13 @@ pub fn main() -> u8 fails { std.sys.IoError } {
         std.sys.SystemFs,
         std.sys.Clock.Live,
         ShellNative,
+        huiyu_net_ffi.NetNative,
+        huiyu_net_ffi.NetRuntime.Native,
     } {
         let args = std.os.args()
+        if args.len() >= 2u64 && args[0u64] == "--test-updater" {
+            return run_updater_cli_selftest(args[1u64])?
+        }
         let smoke_mode = false
         let url = "http://127.0.0.1:3124/"
         let loader_dll = std.sys.Env.var("HUIYU_WEBVIEW2_LOADER") ?? ""

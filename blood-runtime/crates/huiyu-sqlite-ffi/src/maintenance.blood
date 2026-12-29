@@ -466,7 +466,18 @@ pub fn run_catalog_import_changes(
     }
     let w = PooledWriter.new(db_path.clone())
     defer PooledWriter.dispose(move w)
-    PooledWriter.run_apply_changes(mut w, changes, preview)?
+    let res = PooledWriter.run_apply_changes(mut w, changes, preview)?
+    if !preview {
+        let _ = try {
+            let ac = SqliteDb.open_rw(db_path)?
+            defer SqliteDb.close(move ac)
+            ac.exec("ANALYZE;")?
+            true
+        } catch {
+            SqliteError { .. } => false
+        }
+    }
+    res
 }
 
 pub service CatalogMaintenanceStore {

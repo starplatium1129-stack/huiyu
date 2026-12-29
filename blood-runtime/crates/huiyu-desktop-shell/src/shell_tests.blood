@@ -126,3 +126,46 @@ test "build_shell_init_script exposes bidirectional onEvent hook and bounded_win
     assert bounded_window_zoom(1.25) == 1.25
     assert bounded_window_zoom(5.0) == 2.0
 }
+
+test "updater semver comparison, manifest parsing, and Ed25519 Minisign signature verification" {
+    assert is_newer_semver("0.2.7", "0.2.6-blood")
+    assert is_newer_semver("0.2.6", "0.2.6-blood")
+    assert is_newer_semver("v1.0.0", "0.9.9")
+    assert !is_newer_semver("0.2.6-blood", "0.2.6-blood")
+    assert !is_newer_semver("0.2.5", "0.2.6-blood")
+    assert !is_newer_semver("not-a-ver", "0.2.6")
+    assert safe_update_filename("0.2.7/evil..exe") == "huiyu-update-0.2.7_evil..exe.exe"
+
+    provide { huiyu_net_ffi.NetNative, huiyu_net_ffi.NetRuntime.Native } {
+        let seed: [u8; 32] = [7u8; 32]
+        let key_id: [u8; 8] = [0x11u8, 0x22u8, 0x33u8, 0x44u8, 0x55u8, 0x66u8, 0x77u8, 0x88u8]
+        let payload = std.bytes.of_str("MZ-fake-huiyu-installer-bytes-v0.2.7")
+        let (pk_b64, sig_text) = huiyu_net_ffi.sign_minisign_v1_for_test(
+            seed, key_id, payload.view_of(), "timestamp:1767000000\tfile:huiyu.exe", true,
+        )?
+        let sig_b64 = huiyu_net_ffi.base64_encode(std.bytes.of_str(sig_text).view_of())
+        let manifest_json = "{\"version\":\"0.2.7\",\"notes\":\"Phase B4 release\",\"platforms\":{\"windows-x86_64\":{\"url\":\"http://127.0.0.1:19999/huiyu.exe\",\"signature\":${std.json.encode(sig_b64)}}}}"
+        let .Some(m) = extract_updater_manifest_win64(manifest_json) else {
+            assert false
+            return
+        }
+        assert m.version == "0.2.7" && m.notes == "Phase B4 release"
+        assert is_loopback_http_url(m.url)
+        let .Ok(decoded_sig) = decode_minisig_field(m.signature) else {
+            assert false
+            return
+        }
+        let verified = huiyu_net_ffi.NetRuntime.verify_minisign(pk_b64, decoded_sig, payload.view_of())?
+        assert verified.prehashed && verified.key_id_hex == "1122334455667788"
+
+        // Tampered payload MUST be rejected
+        let tampered = std.bytes.of_str("MZ-TAMPERED-installer-bytes-v0.2.7!!")
+        let rejected = try {
+            let _ = huiyu_net_ffi.NetRuntime.verify_minisign(pk_b64, decoded_sig, tampered.view_of())?
+            false
+        } catch {
+            huiyu_net_ffi.NetError { code, .. } => code == "MINISIGN_INVALID_SIGNATURE"
+        }
+        assert rejected
+    }
+}

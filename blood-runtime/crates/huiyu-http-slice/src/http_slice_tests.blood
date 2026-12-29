@@ -339,3 +339,58 @@ test "CatalogApi.SqliteFfi + NativeRw serves POST /api/catalog/changes, history,
         }
     }
 }
+
+test "Phase B4-2 parse_http_byte_range handles closed, open-ended, suffix, and out-of-range byte requests" {
+    let r1 = parse_http_byte_range("bytes=0-1023", 10_000u64)
+    assert r1.valid && r1.satisfiable && r1.start == 0u64 && r1.end == 1023u64
+
+    let r2 = parse_http_byte_range("bytes=500-", 10_000u64)
+    assert r2.valid && r2.satisfiable && r2.start == 500u64 && r2.end == 9999u64
+
+    // Open-ended range on a 20 MiB video caps at 4 MiB chunk
+    let r3 = parse_http_byte_range("bytes=0-", 20_000_000u64)
+    assert r3.valid && r3.satisfiable && r3.start == 0u64 && r3.end == 4_194_303u64
+
+    // Suffix byte range
+    let r4 = parse_http_byte_range("bytes=-256", 10_000u64)
+    assert r4.valid && r4.satisfiable && r4.start == 9744u64 && r4.end == 9999u64
+
+    // Out-of-range -> 416
+    let r5 = parse_http_byte_range("bytes=20000-", 10_000u64)
+    assert r5.valid && !r5.satisfiable
+
+    // Malformed / multi-range -> invalid (ignored -> full 200)
+    let r6 = parse_http_byte_range("bytes=0-10,20-30", 10_000u64)
+    assert !r6.valid
+}
+
+test "all production gateway routes register without http.RouteConflict" {
+    provide { CatalogApi.Fixture, CatalogApi.Http.App } {
+        let b = http.RouterBuilder.new()
+        http.App.routes(mut b)?
+        b.add(.Get, "/api/control/vram-scheduler", ROUTE_VRAM_SCHEDULER)?
+        b.add(.Post, "/api/gpu/jobs", ROUTE_GPU_JOBS_START)?
+        b.add(.Get, "/api/gpu/jobs/{id}", ROUTE_GPU_JOB_STATUS)?
+        b.add_stream(.Get, "/api/gpu/jobs/{id}/events", ROUTE_GPU_JOB_EVENTS)?
+        b.add(.Delete, "/api/gpu/jobs/{id}", ROUTE_GPU_JOB_CANCEL_DEL)?
+        b.add(.Post, "/api/gpu/jobs/{id}/cancel", ROUTE_GPU_JOB_CANCEL_POST)?
+        register_sd_routes(mut b)?
+        register_chat_cli_routes(mut b)?
+        register_net_routes(mut b)?
+        register_ort_routes(mut b)?
+        register_workspace_routes(mut b)?
+        register_compat_image_routes(mut b)?
+        register_compat_chat_routes(mut b)?
+        register_resource_setup_routes(mut b)?
+        register_studio_models_routes(mut b)?
+        register_catalog_maintenance_routes(mut b)?
+        register_voice_routes(mut b)?
+        register_video_routes(mut b)?
+        register_daily_compat_routes(mut b)?
+        register_custom_anima_routes(mut b)?
+        register_main_parity_routes(mut b)?
+        register_live2d_import_routes(mut b)?
+        register_remote_relay_routes(mut b)?
+        register_static_routes(mut b)?
+    }
+}

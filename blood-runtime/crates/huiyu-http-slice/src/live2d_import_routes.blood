@@ -1,0 +1,541 @@
+namespace huiyu_http_slice
+
+// Live2D local model import studio & browser quality-derived routes (Phase B4-2):
+// Mirrors `runtime-rs/crates/huiyu-resources/src/live2d.rs`:
+//   GET    /api/live2d-model/{character}/{quality}
+//   GET    /api/live2d-texture/{character}/{quality}/{index}
+//   POST   /api/live2d-import
+//   GET    /api/live2d-import/{id}
+//   PUT    /api/live2d-import/{id}
+//   DELETE /api/live2d-import/{id}
+//   POST   /api/live2d-import/{id}/rollback
+
+const ROUTE_L2D_MODEL_DERIVED: u32 = 11801u32
+const ROUTE_L2D_TEX_DERIVED: u32 = 11802u32
+const ROUTE_L2D_IMPORT_POST: u32 = 11803u32
+const ROUTE_L2D_IMPORT_GET: u32 = 11804u32
+const ROUTE_L2D_IMPORT_PUT: u32 = 11805u32
+const ROUTE_L2D_IMPORT_DEL: u32 = 11806u32
+const ROUTE_L2D_IMPORT_ROLLBACK: u32 = 11807u32
+
+priv fn l2d_is_valid_char_id(id: str) -> bool {
+    let bs = std.bytes.of_str(id)
+    if bs.is_empty() || bs.len() > 80u64 { return false }
+    let first = bs[0u64]
+    let first_ok = (first >= 'a' && first <= 'z') || (first >= '0' && first <= '9')
+    if !first_ok { return false }
+    for i in 1u64..bs.len() {
+        let c = bs[i]
+        let ok = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' || c == '-'
+        if !ok { return false }
+    }
+    true
+}
+
+priv fn l2d_is_valid_quality(q: str) -> bool {
+    q == "high" || q == "medium" || q == "low" || q == "original"
+}
+
+priv fn l2d_is_safe_rel_path(p: str) -> bool {
+    let clean = p.trim()
+    if clean.is_empty() || clean.len() > 240u64 { return false }
+    if clean.starts_with("/") || clean.starts_with("\\") || clean.contains("..") || clean.contains(":") {
+        return false
+    }
+    let bs = std.bytes.of_str(clean)
+    for i in 0u64..bs.len() {
+        if bs[i] < 32u8 { return false }
+    }
+    true
+}
+
+priv fn l2d_imports_dir(cfg: WorkspaceConfig) -> str {
+    if !cfg.runtime_root.is_empty() {
+        std.path.join(cfg.runtime_root, "live2d-imports")
+    } else {
+        "runtime/live2d-imports"
+    }
+}
+
+priv fn l2d_builtins_dir(cfg: WorkspaceConfig) -> str {
+    if !cfg.assets_dir.is_empty() {
+        std.path.join(cfg.assets_dir, "live2d")
+    } else {
+        "assets/live2d"
+    }
+}
+
+priv fn l2d_find_manifest_in_dir(dir: str) -> Option<str> needs { std.sys.Fs } {
+    let entries = dc_list_dir(dir)
+    for i in 0u64..entries.len() {
+        let name = entries[i].name.clone()
+        if name.ends_with(".model3.json") {
+            return .Some(name)
+        }
+    }
+    .None
+}
+
+/// Resolves `(model_dir, manifest_filename, is_local)` for a character ID.
+priv fn l2d_resolve_model_dir(cfg: WorkspaceConfig, character: str) -> Option<(str, str, bool)> needs { std.sys.Fs } {
+    if !l2d_is_valid_char_id(character) { return .None }
+    let bdir = std.path.join(l2d_builtins_dir(cfg), character)
+    if l2d_find_manifest_in_dir(bdir) is .Some(mf) {
+        return .Some((bdir, mf, false))
+    }
+    let ldir = std.path.join(l2d_imports_dir(cfg), character)
+    if l2d_find_manifest_in_dir(ldir) is .Some(mf) {
+        return .Some((ldir, mf, true))
+    }
+    .None
+}
+
+/// Extracts the `"Textures"` string array from inside `"FileReferences"` (falling back to root).
+priv fn l2d_extract_textures(model3_raw: str) -> Vec<str> {
+    if extract_raw_json_field(model3_raw, "FileReferences") is .Some(refs_raw) {
+        let nested = huiyu_workspace_core.extract_str_array_field(refs_raw, "Textures")
+        if !nested.is_empty() { return nested }
+    }
+    huiyu_workspace_core.extract_str_array_field(model3_raw, "Textures")
+}
+
+/// Replaces `"Textures": [...]` inside a `.model3.json` document with quality-derived texture URLs.
+priv fn l2d_rewrite_model3_textures(
+    model3_raw: str,
+    character: str,
+    quality: str,
+    tex_count: u64,
+) -> str {
+    let key = "\"Textures\""
+    let bs = std.bytes.of_str(model3_raw)
+    let kb = std.bytes.of_str(key)
+    let key_pos: Option<u64> = for i in 0u64..bs.len() {
+        if i + kb.len() <= bs.len() && model3_raw[i..(i + kb.len())] == key {
+            break .Some(i + kb.len())
+        }
+    } else {
+        .None
+    }
+    let .Some(after_key) = key_pos else { return model3_raw.clone() }
+    let arr_start: Option<u64> = for i in after_key..bs.len() {
+        if bs[i] == '[' { break .Some(i) }
+    } else {
+        .None
+    }
+    let .Some(s) = arr_start else { return model3_raw.clone() }
+    let depth: i32 = 0i32
+    let in_str = false
+    let arr_end: Option<u64> = .None
+    let idx = s
+    while idx < bs.len() {
+        let c = bs[idx]
+        if in_str {
+            if c == '\\' && idx + 1u64 < bs.len() { idx += 2u64; continue }
+            if c == '"' { in_str = false }
+        } else {
+            if c == '"' { in_str = true }
+            else if c == '[' { depth += 1i32 }
+            else if c == ']' {
+                depth -= 1i32
+                if depth == 0i32 { arr_end = .Some(idx + 1u64); break }
+            }
+        }
+        idx += 1u64
+    }
+    let .Some(e) = arr_end else { return model3_raw.clone() }
+
+    let out = std.bytes.Bytes.with_capacity(bs.len() + 256u64)
+    out.push_str(model3_raw[0u64..s])
+    out.push_byte('[')
+    for ti in 0u64..tex_count {
+        if ti > 0u64 { out.push_byte(',') }
+        out.push_str("\"/api/live2d-texture/${character}/${quality}/${ti}.webp\"")
+    }
+    out.push_byte(']')
+    out.push_str(model3_raw[e..bs.len()])
+    out.to_str() catch { std.Malformed { .. } => model3_raw.clone() }
+}
+
+priv struct MultipartEntry {
+    pub name: str
+    pub filename: str
+    pub bytes: Vec<u8>
+}
+
+priv fn parse_all_multipart_entries(raw: [u8], content_type: str) -> Vec<MultipartEntry> {
+    let out = Vec.new<MultipartEntry>()
+    let bkey = "boundary="
+    let ct_bs = std.bytes.of_str(content_type)
+    let kb = std.bytes.of_str(bkey)
+    let bpos: Option<u64> = for i in 0u64..ct_bs.len() {
+        if i + kb.len() <= ct_bs.len() && content_type[i..(i + kb.len())] == bkey {
+            break .Some(i + kb.len())
+        }
+    } else {
+        .None
+    }
+    let .Some(bs_off) = bpos else { return out }
+    let boundary_raw = content_type[bs_off..ct_bs.len()].trim()
+    // Strip optional quotes or trailing `;` params
+    let b_end = boundary_raw.len()
+    let b_bs = std.bytes.of_str(boundary_raw)
+    for i in 0u64..b_bs.len() {
+        if b_bs[i] == ';' || b_bs[i] == ' ' { b_end = i; break }
+    }
+    let clean_b = boundary_raw[0u64..b_end].trim()
+    if clean_b.starts_with("\"") && clean_b.ends_with("\"") && clean_b.len() >= 2u64 {
+        clean_b = clean_b[1u64..(clean_b.len() - 1u64)].clone()
+    }
+    if clean_b.is_empty() { return out }
+
+    let delim = std.bytes.of_str("--${clean_b}")
+    let dlen = delim.len()
+    if raw.len() < dlen + 4u64 { return out }
+
+    let positions = Vec.new<u64>()
+    let i: u64 = 0u64
+    while i + dlen <= raw.len() {
+        let matched = for j in 0u64..dlen {
+            if raw[i + j] != delim[j] { break false }
+        } else {
+            true
+        }
+        if matched {
+            positions.push(i)
+            i += dlen
+        } else {
+            i += 1u64
+        }
+    }
+    if positions.len() < 2u64 { return out }
+
+    for p in 0u64..(positions.len() - 1u64) {
+        let start = positions[p] + dlen
+        let end = positions[p + 1u64]
+        if start + 2u64 > end { continue }
+        // Skip CRLF after boundary
+        let hs = if raw[start] == '\r' && start + 1u64 < end && raw[start + 1u64] == '\n' {
+            start + 2u64
+        } else {
+            start
+        }
+        // Locate `\r\n\r\n` separating headers from part body
+        let body_start_opt: Option<u64> = for k in hs..end {
+            if k + 4u64 <= end && raw[k] == '\r' && raw[k + 1u64] == '\n' && raw[k + 2u64] == '\r' && raw[k + 3u64] == '\n' {
+                break .Some(k + 4u64)
+            }
+        } else {
+            .None
+        }
+        let .Some(body_start) = body_start_opt else { continue }
+        let hdr_text = std.text.from_utf8_slice(raw[hs..(body_start - 4u64)]) ?? ""
+        let body_end = if end >= body_start + 2u64 && raw[end - 2u64] == '\r' && raw[end - 1u64] == '\n' {
+            end - 2u64
+        } else {
+            end
+        }
+        // Extract name="..." and optional filename="..."
+        let field_name = extract_disp_attr(hdr_text, "name=\"")
+        let file_name = extract_disp_attr(hdr_text, "filename=\"")
+        let data = Vec.with_capacity<u8>(body_end - body_start)
+        for bi in body_start..body_end { data.push(raw[bi]) }
+        out.push(MultipartEntry { name: field_name, filename: file_name, bytes: data })
+    }
+    out
+}
+
+priv fn extract_disp_attr(hdr: str, prefix: str) -> str {
+    let hbs = std.bytes.of_str(hdr)
+    let pbs = std.bytes.of_str(prefix)
+    let start_opt: Option<u64> = for i in 0u64..hbs.len() {
+        if i + pbs.len() <= hbs.len() && hdr[i..(i + pbs.len())] == prefix {
+            break .Some(i + pbs.len())
+        }
+    } else {
+        .None
+    }
+    let .Some(s) = start_opt else { return "" }
+    let e = for j in s..hbs.len() {
+        if hbs[j] == '"' { break j }
+    } else {
+        hbs.len()
+    }
+    hdr[s..e].clone()
+}
+
+priv fn l2d_build_saved_view(receipt_raw: str, id: str) -> str {
+    let rev = extract_json_str_field(receipt_raw, "revision") ?? "1"
+    let fp = extract_json_str_field(receipt_raw, "fingerprint") ?? ""
+    let prof = extract_raw_json_field(receipt_raw, "profile") ?? "{}"
+    let disabled = dc_extract_bool_or(receipt_raw, "disabled", false)
+    let hist = extract_raw_json_field(receipt_raw, "history") ?? "[]"
+    let can_rb = hist.trim() != "[]" && hist.trim() != "null" && !hist.trim().is_empty()
+    "{\"id\":${std.json.encode(id)},\"revision\":${std.json.encode(rev)},\"fingerprint\":${std.json.encode(fp)},\"profile\":${prof},\"disabled\":${disabled},\"canRollback\":${can_rb}}"
+}
+
+priv fn l2d_handle_import_post(
+    cfg: WorkspaceConfig,
+    content_type: str,
+    raw_body: [u8],
+) -> http.Response needs { std.sys.Fs, std.sys.Clock, huiyu_net_ffi.NetRuntime } {
+    if !content_type.contains("multipart/form-data") {
+        return http.Response.error_json(400u16, "LIVE2D_IMPORT_MULTIPART", "expected multipart/form-data")
+    }
+    let parts = parse_all_multipart_entries(raw_body, content_type)
+    let meta_raw = ""
+    let paths_raw = "[]"
+    let file_blobs = Vec.new<(str, Vec<u8>)>()
+    for i in 0u64..parts.len() {
+        if parts[i].name == "metadata" {
+            meta_raw = std.text.from_utf8_slice(parts[i].bytes.view_of()) ?? ""
+        } else if parts[i].name == "paths" {
+            paths_raw = std.text.from_utf8_slice(parts[i].bytes.view_of()) ?? "[]"
+        } else if parts[i].name == "files" {
+            let copied = Vec.with_capacity<u8>(parts[i].bytes.len())
+            for k in 0u64..parts[i].bytes.len() { copied.push(parts[i].bytes[k]) }
+            file_blobs.push((parts[i].filename.clone(), copied))
+        }
+    }
+    let id = (extract_json_str_field(meta_raw, "id") ?? "").trim()
+    if !l2d_is_valid_char_id(id) || id == "nene" || id == "natsume" {
+        return http.Response.error_json(400u16, "LIVE2D_INVALID_ID", "invalid or reserved Live2D character id")
+    }
+    let name = (extract_json_str_field(meta_raw, "name") ?? id).trim()
+    let persona = (extract_json_str_field(meta_raw, "persona") ?? "").trim()
+    let entry_path = (extract_json_str_field(meta_raw, "entryPath") ?? "").trim()
+    let profile_raw = extract_raw_json_field(meta_raw, "profile") ?? "{}"
+    if file_blobs.is_empty() {
+        return http.Response.error_json(400u16, "LIVE2D_NO_FILES", "no model files uploaded")
+    }
+
+    let rel_paths: Vec<str> = try { std.json.decode<Vec<str>>(paths_raw)? } catch { std.json.Bad { .. } => [] }
+    let base_dir = std.path.join(l2d_imports_dir(cfg), id)
+    if !ws_try_mkdir(base_dir) {
+        return http.Response.error_json(500u16, "LIVE2D_DIR_FAILED", "failed to create import directory")
+    }
+
+    let manifest_rel = if !entry_path.is_empty() && l2d_is_safe_rel_path(entry_path) { entry_path.clone() } else { "" }
+    let hash_acc = std.bytes.Bytes.with_capacity(512u64)
+    for i in 0u64..file_blobs.len() {
+        let (fname, blob_vec) = (file_blobs[i].0.clone(), file_blobs[i].1.clone())
+        let rel = if i < rel_paths.len() && l2d_is_safe_rel_path(rel_paths[i]) {
+            rel_paths[i].replace("\\", "/")
+        } else if l2d_is_safe_rel_path(fname) {
+            fname.replace("\\", "/")
+        } else {
+            return http.Response.error_json(400u16, "LIVE2D_BAD_PATH", "unsafe file path in Live2D upload")
+        }
+        if manifest_rel.is_empty() && rel.ends_with(".model3.json") {
+            manifest_rel = rel.clone()
+        }
+        let target = std.path.join(base_dir, rel)
+        if parent_dir_any(target) is .Some(pdir) {
+            let _ = ws_try_mkdir(pdir)
+        }
+        let fhash_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(blob_vec.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+        let .Some(fhash) = fhash_opt else {
+            return http.Response.error_json(500u16, "LIVE2D_HASH_FAILED", "failed hashing uploaded Live2D asset")
+        }
+        let write_ok = try { std.sys.Fs.write(target, blob_vec)?; true } catch { std.sys.IoError { .. } => false }
+        if !write_ok {
+            return http.Response.error_json(500u16, "LIVE2D_WRITE_FAILED", "failed writing uploaded Live2D asset")
+        }
+        hash_acc.push_str("${rel}:${fhash}\n")
+    }
+    if manifest_rel.is_empty() {
+        return http.Response.error_json(400u16, "LIVE2D_MISSING_MANIFEST", "upload must include a .model3.json manifest")
+    }
+
+    let fp = try {
+        huiyu_net_ffi.NetRuntime.sha256_hex(hash_acc.view_of())?
+    } catch {
+        huiyu_net_ffi.NetError { .. } => "fp-local-${id}"
+    }
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+    let rev = "rev-${now_ms}"
+    let model_url = "/api/live2d-local/${id}/${manifest_rel}"
+    let char_json = "{\"id\":${std.json.encode(id)},\"name\":${std.json.encode(name)},\"personaPrompt\":${std.json.encode(persona)},\"description\":\"本机导入模型\",\"icon\":\"character\",\"greeting\":\"你好，今天想聊些什么？\",\"roomCode\":\"LOCAL · LIVE2D\",\"roomMood\":\"一起聊聊今天的生活与灵感\",\"starters\":[\"聊聊今天吧\"],\"voice\":\"\",\"accent\":\"var(--accent)\",\"live2dLayout\":{\"scale\":1,\"anchorX\":0.5,\"bottomOffset\":0}}"
+    let avatar_json = "{\"id\":${std.json.encode("avatar-${id}")},\"characterId\":${std.json.encode(id)},\"name\":${std.json.encode(name)},\"modelPath\":${std.json.encode(model_url)},\"version\":\"1.0.0\",\"profileId\":${std.json.encode(id)},\"defaultOutfitId\":\"default\",\"outfits\":[{\"id\":\"default\",\"name\":\"默认\",\"modelPath\":${std.json.encode(model_url)}}]}"
+    let receipt_json = "{\"id\":${std.json.encode(id)},\"revision\":${std.json.encode(rev)},\"fingerprint\":${std.json.encode(fp)},\"disabled\":false,\"character\":${char_json},\"avatar\":${avatar_json},\"profile\":${profile_raw},\"history\":[]}"
+
+    let rpath = std.path.join(base_dir, "receipt.json")
+    let saved = try { std.sys.write_text(rpath, receipt_json)?; true } catch { std.sys.IoError { .. } => false }
+    if !saved {
+        return http.Response.error_json(500u16, "LIVE2D_RECEIPT_WRITE_FAILED", "failed to save receipt.json")
+    }
+    ws_json_response(201u16, l2d_build_saved_view(receipt_json, id))
+}
+
+priv fn l2d_handle_import_edit(
+    cfg: WorkspaceConfig,
+    id: str,
+    body_str: str,
+    action: str,
+) -> http.Response needs { std.sys.Fs, std.sys.Clock } {
+    if !l2d_is_valid_char_id(id) {
+        return http.Response.error_json(400u16, "LIVE2D_INVALID_ID", "invalid Live2D model id")
+    }
+    let rpath = std.path.join(std.path.join(l2d_imports_dir(cfg), id), "receipt.json")
+    let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(rpath)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+    let .Some(receipt_raw) = raw_opt else {
+        return http.Response.error_json(404u16, "LIVE2D_IMPORT_NOT_FOUND", "imported model not found")
+    }
+    let cur_rev = extract_json_str_field(receipt_raw, "revision") ?? ""
+    let exp_rev = extract_json_str_field(body_str, "revision") ?? ""
+    if !exp_rev.is_empty() && !cur_rev.is_empty() && exp_rev != cur_rev {
+        return http.Response.error_json(409u16, "LIVE2D_REVISION_CONFLICT", "model configuration revision mismatch")
+    }
+
+    let fp = extract_json_str_field(receipt_raw, "fingerprint") ?? ""
+    let ch = extract_raw_json_field(receipt_raw, "character") ?? "{}"
+    let av = extract_raw_json_field(receipt_raw, "avatar") ?? "{}"
+    let cur_prof = extract_raw_json_field(receipt_raw, "profile") ?? "{}"
+    let cur_hist = extract_raw_json_field(receipt_raw, "history") ?? "[]"
+    let cur_disabled = dc_extract_bool_or(receipt_raw, "disabled", false)
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+    let next_rev = "rev-${now_ms}"
+
+    let next_prof = cur_prof.clone()
+    let next_hist = cur_hist.clone()
+    let next_disabled = cur_disabled
+
+    if action == "save" {
+        let .Some(inc_prof) = extract_raw_json_field(body_str, "profile") else {
+            return http.Response.error_json(400u16, "LIVE2D_MISSING_PROFILE", "missing profile payload")
+        }
+        next_prof = inc_prof
+        next_hist = "[${cur_prof}]"
+    } else if action == "rollback" {
+        let h_trimmed = cur_hist.trim()
+        if h_trimmed == "[]" || h_trimmed.len() < 4u64 || !h_trimmed.starts_with("[") || !h_trimmed.ends_with("]") {
+            return http.Response.error_json(409u16, "LIVE2D_NO_ROLLBACK", "no previous Live2D profile snapshot to restore")
+        }
+        next_prof = h_trimmed[1u64..(h_trimmed.len() - 1u64)].trim().clone()
+        next_hist = "[]"
+    } else if action == "disable" {
+        next_disabled = true
+    }
+
+    let next_receipt = "{\"id\":${std.json.encode(id)},\"revision\":${std.json.encode(next_rev)},\"fingerprint\":${std.json.encode(fp)},\"disabled\":${next_disabled},\"character\":${ch},\"avatar\":${av},\"profile\":${next_prof},\"history\":${next_hist}}"
+    let ok = try { std.sys.write_text(rpath, next_receipt)?; true } catch { std.sys.IoError { .. } => false }
+    if !ok {
+        return http.Response.error_json(500u16, "LIVE2D_RECEIPT_WRITE_FAILED", "failed to update receipt.json")
+    }
+    ws_json_response(200u16, l2d_build_saved_view(next_receipt, id))
+}
+
+pub fn register_live2d_import_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Get, "/api/live2d-model/{character}/{quality}", ROUTE_L2D_MODEL_DERIVED)?
+    b.add(.Get, "/api/live2d-texture/{character}/{quality}/{index}", ROUTE_L2D_TEX_DERIVED)?
+    b.add(.Post, "/api/live2d-import", ROUTE_L2D_IMPORT_POST)?
+    b.add(.Get, "/api/live2d-import/{id}", ROUTE_L2D_IMPORT_GET)?
+    b.add(.Put, "/api/live2d-import/{id}", ROUTE_L2D_IMPORT_PUT)?
+    b.add(.Delete, "/api/live2d-import/{id}", ROUTE_L2D_IMPORT_DEL)?
+    b.add(.Post, "/api/live2d-import/{id}/rollback", ROUTE_L2D_IMPORT_ROLLBACK)?
+}
+
+pub fn handle_live2d_import_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
+    if meta.route_id < 11801u32 || meta.route_id > 11807u32 {
+        return .None
+    }
+    let cfg = WorkspaceEnv.config()
+
+    if meta.route_id == ROUTE_L2D_MODEL_DERIVED {
+        let character = req.param(0u64) ?? ""
+        let quality = req.param(1u64) ?? ""
+        if !l2d_is_valid_quality(quality) {
+            return .Some(.Reply(http.Response.error_json(404u16, "LIVE2D_BAD_QUALITY", "unsupported Live2D quality")))
+        }
+        let .Some((mdir, mf, _)) = l2d_resolve_model_dir(cfg, character) else {
+            return .Some(.Reply(http.Response.error_json(404u16, "LIVE2D_MODEL_NOT_FOUND", "Live2D model not found")))
+        }
+        let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(std.path.join(mdir, mf))?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+        let .Some(model3_raw) = raw_opt else {
+            return .Some(.Reply(http.Response.error_json(404u16, "LIVE2D_MANIFEST_UNREADABLE", "failed to read model3.json")))
+        }
+        let tex_list = l2d_extract_textures(model3_raw)
+        let rewritten = if quality == "original" || tex_list.is_empty() {
+            model3_raw
+        } else {
+            l2d_rewrite_model3_textures(model3_raw, character, quality, tex_list.len())
+        }
+        return .Some(.Reply(http.Response {
+            status: 200u16,
+            content_type: "application/json; charset=utf-8",
+            headers: "Cache-Control: private, no-cache\r\n",
+            body: http.Body.Bytes(std.bytes.of_str(rewritten)),
+        }))
+    }
+
+    if meta.route_id == ROUTE_L2D_TEX_DERIVED {
+        let character = req.param(0u64) ?? ""
+        let quality = req.param(1u64) ?? ""
+        let index_param = req.param(2u64) ?? ""
+        if !l2d_is_valid_quality(quality) || !index_param.ends_with(".webp") {
+            return .Some(.Reply(http.Response.error_json(404u16, "LIVE2D_TEX_NOT_FOUND", "invalid texture request")))
+        }
+        let num_str = index_param[0u64..(index_param.len() - 5u64)].clone()
+        let tex_idx = try { std.num.parse_u64(num_str)? } catch { std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(404u16, "LIVE2D_TEX_INDEX", "bad texture index"))), std.Overflow { .. } => return .Some(.Reply(http.Response.error_json(404u16, "LIVE2D_TEX_INDEX", "bad texture index"))) }
+        if tex_idx > 63u64 {
+            return .Some(.Reply(http.Response.error_json(404u16, "LIVE2D_TEX_INDEX", "texture index out of bounds")))
+        }
+        let .Some((mdir, mf, _)) = l2d_resolve_model_dir(cfg, character) else {
+            return .Some(.Reply(http.Response.error_json(404u16, "LIVE2D_MODEL_NOT_FOUND", "model not found")))
+        }
+        let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(std.path.join(mdir, mf))?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+        let .Some(model3_raw) = raw_opt else {
+            return .Some(.Reply(http.Response.error_json(404u16, "LIVE2D_MANIFEST_UNREADABLE", "manifest unreadable")))
+        }
+        let tex_list = l2d_extract_textures(model3_raw)
+        if tex_idx >= tex_list.len() || !l2d_is_safe_rel_path(tex_list[tex_idx]) {
+            return .Some(.Reply(http.Response.error_json(404u16, "LIVE2D_TEX_NOT_FOUND", "texture index missing")))
+        }
+        let full_tex = std.path.join(mdir, tex_list[tex_idx])
+        let inm = req.header("if-none-match") ?? ""
+        match serve_file_with_range(RangeFileReq {
+            full_path: full_tex,
+            mime: mime_for_path(tex_list[tex_idx]),
+            cache_hdr: "Cache-Control: private, no-cache\r\n",
+            range_hdr: "",
+            if_none_match: inm,
+            head_only: false,
+        }) {
+            .Some(r) => return .Some(.Reply(r))
+            .None => return .Some(.Reply(http.Response.error_json(404u16, "LIVE2D_TEX_MISSING", "texture file missing")))
+        }
+    }
+
+    if meta.route_id == ROUTE_L2D_IMPORT_POST {
+        let ct = req.header("content-type") ?? ""
+        let raw_body = req.body_bytes()
+        return .Some(.Reply(l2d_handle_import_post(cfg, ct, raw_body)))
+    }
+
+    let id = req.param(0u64) ?? ""
+    if meta.route_id == ROUTE_L2D_IMPORT_GET {
+        if !l2d_is_valid_char_id(id) {
+            return .Some(.Reply(http.Response.error_json(400u16, "LIVE2D_INVALID_ID", "invalid id")))
+        }
+        let rpath = std.path.join(std.path.join(l2d_imports_dir(cfg), id), "receipt.json")
+        let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(rpath)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+        let .Some(raw) = raw_opt else {
+            return .Some(.Reply(http.Response.error_json(404u16, "LIVE2D_IMPORT_NOT_FOUND", "imported model not found")))
+        }
+        return .Some(.Reply(ws_json_response(200u16, l2d_build_saved_view(raw, id))))
+    }
+
+    let body_str = std.text.from_utf8_slice(req.body_bytes()) ?? "{}"
+    if meta.route_id == ROUTE_L2D_IMPORT_PUT {
+        return .Some(.Reply(l2d_handle_import_edit(cfg, id, body_str, "save")))
+    }
+    if meta.route_id == ROUTE_L2D_IMPORT_ROLLBACK {
+        return .Some(.Reply(l2d_handle_import_edit(cfg, id, body_str, "rollback")))
+    }
+    if meta.route_id == ROUTE_L2D_IMPORT_DEL {
+        return .Some(.Reply(l2d_handle_import_edit(cfg, id, body_str, "disable")))
+    }
+    .None
+}

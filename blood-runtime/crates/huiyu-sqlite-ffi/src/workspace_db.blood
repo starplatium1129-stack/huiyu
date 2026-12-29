@@ -139,6 +139,7 @@ CREATE TABLE IF NOT EXISTS tasks(
 );
 CREATE INDEX IF NOT EXISTS tasks_revision_idx ON tasks(principal_id, revision DESC);
 CREATE INDEX IF NOT EXISTS tasks_unsettled_idx ON tasks(principal_id) WHERE upstream_settled = 0;
+CREATE INDEX IF NOT EXISTS tasks_recovery_scan_v2 ON tasks(principal_id, upstream_settled, status, revision DESC);
 
 CREATE TABLE IF NOT EXISTS task_outputs(
   task_id TEXT NOT NULL REFERENCES tasks(task_id) ON DELETE CASCADE,
@@ -422,6 +423,12 @@ pub fn WorkspaceDb.open(
         db.exec("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA mmap_size=0; PRAGMA temp_store=MEMORY; CREATE TABLE IF NOT EXISTS workspace_backups(backup_id TEXT PRIMARY KEY, created_at INTEGER NOT NULL, revision INTEGER NOT NULL, path TEXT NOT NULL, artwork_count INTEGER NOT NULL, media_count INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS video_records(kind TEXT NOT NULL, id TEXT NOT NULL, body_json TEXT NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY(kind, id));") catch { e => fail map_sql_err(e) }
     } else {
         db.exec(WS_INIT_DDL) catch { e => fail map_sql_err(e) }
+    }
+    // Keep SQLite query-planner `sqlite_stat1` populated (matches `main` 2026-12-26 optimization)
+    if !legacy_table_exists(mut db, "sqlite_stat1") {
+        let _ = try { db.exec("ANALYZE;")?; true } catch { SqliteError { .. } => false }
+    } else {
+        let _ = try { db.exec("PRAGMA optimize;")?; true } catch { SqliteError { .. } => false }
     }
 
     {

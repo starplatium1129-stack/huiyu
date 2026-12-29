@@ -57,6 +57,174 @@ pub struct DesktopBridgeState {
     pub bounds: WindowBounds
 }
 
+@derive(Copy, std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CompanionRectJson {
+    pub x: i32 = 0i32
+    pub y: i32 = 0i32
+    pub width: i32 = 0i32
+    pub height: i32 = 0i32
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CompanionStaticMaskJson {
+    pub rect: CompanionRectJson = CompanionRectJson {}
+    pub mask_width: u32 = 0u32
+    pub mask_height: u32 = 0u32
+    pub data: Vec<u8> = []
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct Live2dAlphaMaskEventJson {
+    pub rect: CompanionRectJson = CompanionRectJson {}
+    pub mask_width: u32 = 0u32
+    pub mask_height: u32 = 0u32
+    pub bits_b64: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+pub struct TauriPlatformAssetJson {
+    pub url: str = ""
+    pub signature: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+pub struct TauriLatestManifestJson {
+    pub version: str = ""
+    pub notes: str = ""
+    pub platforms: Map<str, TauriPlatformAssetJson> = Map.new()
+}
+
+@derive(Eq, Show)
+pub struct UpdaterManifestWin64 {
+    pub version: str
+    pub notes: str
+    pub url: str
+    pub signature: str
+}
+
+@derive(std.Json, Eq, Show)
+pub struct UpdateReminderFileJson {
+    pub version: str = ""
+    pub choice: str = ""
+}
+
+priv fn parse_semver_tuple(raw: str) -> Option<(u64, u64, u64, bool)> {
+    let t = raw.trim()
+    if t.is_empty() { return .None }
+    let s = if t.starts_with("v") || t.starts_with("V") { t[1u64..t.len()].clone() } else { t.clone() }
+    let bs = std.bytes.of_str(s)
+    let dash_pos = bs.len()
+    let has_pre = false
+    for i in 0u64..bs.len() {
+        if bs[i] == '-' || bs[i] == '+' {
+            if bs[i] == '-' { has_pre = true }
+            dash_pos = i
+            break
+        }
+    }
+    let core = s[0u64..dash_pos].clone()
+    let cb = std.bytes.of_str(core)
+    let parts = Vec.new<u64>()
+    let start: u64 = 0u64
+    for i in 0u64..cb.len() {
+        if cb[i] == '.' {
+            let tok = core[start..i].clone()
+            let n = try { std.num.parse_u64(tok)? } catch { std.Malformed { .. } => return .None, std.Overflow { .. } => return .None }
+            parts.push(n)
+            start = i + 1u64
+        }
+    }
+    let last_tok = core[start..cb.len()].clone()
+    let last_n = try { std.num.parse_u64(last_tok)? } catch { std.Malformed { .. } => return .None, std.Overflow { .. } => return .None }
+    parts.push(last_n)
+    if parts.is_empty() || parts.len() > 3u64 { return .None }
+    let maj = parts[0u64]
+    let min = if parts.len() > 1u64 { parts[1u64] } else { 0u64 }
+    let pat = if parts.len() > 2u64 { parts[2u64] } else { 0u64 }
+    .Some((maj, min, pat, has_pre))
+}
+
+/// Returns true iff `latest` is strictly newer than `current` (stable > prerelease on equal core version).
+pub fn is_newer_semver(latest: str, current: str) -> bool {
+    let .Some((lmaj, lmin, lpat, lpre)) = parse_semver_tuple(latest) else { return false }
+    let .Some((cmaj, cmin, cpat, cpre)) = parse_semver_tuple(current) else { return false }
+    if lmaj != cmaj { return lmaj > cmaj }
+    if lmin != cmin { return lmin > cmin }
+    if lpat != cpat { return lpat > cpat }
+    !lpre && cpre
+}
+
+/// Extracts the Windows x86_64 update asset & signature from a Tauri v2 `latest.json` manifest.
+pub fn extract_updater_manifest_win64(raw_json: str) -> Option<UpdaterManifestWin64> {
+    let parsed: Option<TauriLatestManifestJson> = try {
+        .Some(std.json.decode<TauriLatestManifestJson>(raw_json)?)
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+    let .Some(m) = parsed else { return .None }
+    let ver = m.version.trim()
+    if ver.is_empty() { return .None }
+    let asset = if m.platforms.lookup("windows-x86_64") is .Some(a) {
+        a
+    } else if m.platforms.lookup("windows-x86_64-nsis") is .Some(a) {
+        a
+    } else {
+        return .None
+    }
+    let url = asset.url.trim()
+    let sig = asset.signature.trim()
+    if url.is_empty() || sig.is_empty() { return .None }
+    .Some(UpdaterManifestWin64 {
+        version: ver,
+        notes: m.notes.trim(),
+        url,
+        signature: sig,
+    })
+}
+
+/// Returns true only for loopback HTTP URLs (used for local E2E testing when AICS_UPDATE_ENDPOINT is overridden).
+pub fn is_loopback_http_url(url: str) -> bool {
+    url.starts_with("http://127.0.0.1:") || url.starts_with("http://localhost:") || url.starts_with("http://[::1]:")
+}
+
+/// Decodes a Tauri `signature` field (either raw 4-line `.minisig` text or base64-encoded `.minisig` text).
+pub fn decode_minisig_field(sig_field: str) -> Result<str, str> {
+    let trimmed = sig_field.trim()
+    if trimmed.is_empty() { return .Err("empty signature") }
+    if trimmed.starts_with("untrusted comment:") {
+        return .Ok(trimmed)
+    }
+    let raw_bytes = match huiyu_net_ffi.base64_decode_strict(trimmed) {
+        .Ok(b) => b
+        .Err(m) => return .Err("invalid base64 signature: ${m}")
+    }
+    let decoded = try {
+        std.text.from_utf8_slice(raw_bytes.view_of())?
+    } catch {
+        std.Malformed { .. } => return .Err("signature payload is not valid UTF-8")
+    }
+    if !decoded.trim().starts_with("untrusted comment:") {
+        return .Err("decoded signature missing minisign header")
+    }
+    .Ok(decoded)
+}
+
+pub fn safe_update_filename(version: str) -> str {
+    let bs = std.bytes.of_str(version.trim())
+    let out = std.bytes.Bytes.with_capacity(bs.len() + 20u64)
+    for i in 0u64..bs.len() {
+        let c = bs[i]
+        let ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '.' || c == '-' || c == '_'
+        out.push_byte(if ok { c } else { '_' })
+    }
+    let clean = out.to_str() catch { std.Malformed { .. } => "latest" }
+    let leaf = if clean.is_empty() { "latest" } else { clean }
+    "huiyu-update-${leaf}.exe"
+}
+
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
 pub struct ShortcutBinding {

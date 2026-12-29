@@ -1791,3 +1791,72 @@ int32_t huiyu_net_append_file(
     CloseHandle(h);
     return rc;
 }
+
+int32_t huiyu_net_file_stat_mtime(
+    const uint8_t *path_ptr, int32_t path_len,
+    uint64_t *out_size, uint64_t *out_mtime
+) {
+    if (!path_ptr || path_len <= 0) return -1;
+    if (out_size) *out_size = 0;
+    if (out_mtime) *out_mtime = 0;
+    wchar_t *wpath = utf8_to_wide_alloc((const char *)path_ptr, (size_t)path_len);
+    if (!wpath) return -2;
+    WIN32_FILE_ATTRIBUTE_DATA fad;
+    BOOL ok = GetFileAttributesExW(wpath, GetFileExInfoStandard, &fad);
+    free(wpath);
+    if (!ok || (fad.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0) return -3;
+    if (out_size) {
+        *out_size = ((uint64_t)fad.nFileSizeHigh << 32) | (uint64_t)fad.nFileSizeLow;
+    }
+    if (out_mtime) {
+        *out_mtime = ((uint64_t)fad.ftLastWriteTime.dwHighDateTime << 32) | (uint64_t)fad.ftLastWriteTime.dwLowDateTime;
+    }
+    return 0;
+}
+
+int32_t huiyu_net_read_file_range(
+    const uint8_t *path_ptr, int32_t path_len,
+    uint64_t offset, uint64_t req_len,
+    uint8_t *out_buf, int32_t out_cap,
+    uint64_t *out_total_size
+) {
+    if (!path_ptr || path_len <= 0 || !out_buf || out_cap <= 0) return -1;
+    if (out_total_size) *out_total_size = 0;
+    wchar_t *wpath = utf8_to_wide_alloc((const char *)path_ptr, (size_t)path_len);
+    if (!wpath) return -2;
+    HANDLE h = CreateFileW(
+        wpath, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+        NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL
+    );
+    free(wpath);
+    if (h == INVALID_HANDLE_VALUE) return -3;
+
+    LARGE_INTEGER fsz;
+    if (!GetFileSizeEx(h, &fsz) || fsz.QuadPart < 0) {
+        CloseHandle(h);
+        return -4;
+    }
+    uint64_t total = (uint64_t)fsz.QuadPart;
+    if (out_total_size) *out_total_size = total;
+    if (offset >= total || req_len == 0) {
+        CloseHandle(h);
+        return 0;
+    }
+    LARGE_INTEGER seek_pos;
+    seek_pos.QuadPart = (LONGLONG)offset;
+    if (!SetFilePointerEx(h, seek_pos, NULL, FILE_BEGIN)) {
+        CloseHandle(h);
+        return -5;
+    }
+    uint64_t remain = total - offset;
+    uint64_t want = req_len < remain ? req_len : remain;
+    if (want > (uint64_t)out_cap) want = (uint64_t)out_cap;
+    DWORD total_read = 0;
+    while (total_read < (DWORD)want) {
+        DWORD got = 0;
+        if (!ReadFile(h, out_buf + total_read, (DWORD)want - total_read, &got, NULL) || got == 0) break;
+        total_read += got;
+    }
+    CloseHandle(h);
+    return (int32_t)total_read;
+}

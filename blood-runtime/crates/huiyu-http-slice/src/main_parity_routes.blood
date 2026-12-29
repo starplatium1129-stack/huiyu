@@ -99,6 +99,8 @@ priv struct ParityReq {
     pub p1: str
     pub p2: str
     pub session_hdr: Option<str>
+    pub range_hdr: str = ""
+    pub if_none_match: str = ""
     pub body: Vec<u8>
 }
 
@@ -1108,15 +1110,16 @@ priv fn mp_dispatch(
         if rec.output_path.is_empty() || !dc_file_exists(rec.output_path) {
             return http.Response.error_json(404u16, "VIDEO_RESULT_NOT_READY", "video job result not available yet")
         }
-        let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(rec.output_path)?) } catch { std.sys.IoError { .. } => .None }
-        let .Some(mp4_bytes) = data_opt else {
-            return http.Response.error_json(500u16, "VIDEO_RESULT_READ_FAILED", "failed to read video output")
-        }
-        return http.Response {
-            status: 200u16,
-            content_type: "video/mp4",
-            headers: "Cache-Control: private, max-age=3600\r\nAccept-Ranges: bytes\r\n",
-            body: http.Body.Bytes(move mp4_bytes),
+        match serve_file_with_range(RangeFileReq {
+            full_path: rec.output_path,
+            mime: "video/mp4",
+            cache_hdr: "Cache-Control: private, max-age=3600\r\n",
+            range_hdr: req.range_hdr.clone(),
+            if_none_match: req.if_none_match.clone(),
+            head_only: false,
+        }) {
+            .Some(r) => return r
+            .None => return http.Response.error_json(500u16, "VIDEO_RESULT_READ_FAILED", "failed to read video output")
         }
     }
     if rid == ROUTE_MP_VIDEO_REQ_GET {
@@ -1224,15 +1227,16 @@ priv fn mp_dispatch(
         if out_p.is_empty() || !dc_file_exists(out_p) {
             return http.Response.error_json(404u16, "VIDEO_BATCH_RESULT_NOT_READY", "video batch output not ready")
         }
-        let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(out_p)?) } catch { std.sys.IoError { .. } => .None }
-        let .Some(mp4_bytes) = data_opt else {
-            return http.Response.error_json(500u16, "VIDEO_RESULT_READ_FAILED", "failed to read batch mp4")
-        }
-        return http.Response {
-            status: 200u16,
-            content_type: "video/mp4",
-            headers: "Cache-Control: private, max-age=3600\r\nAccept-Ranges: bytes\r\n",
-            body: http.Body.Bytes(move mp4_bytes),
+        match serve_file_with_range(RangeFileReq {
+            full_path: out_p,
+            mime: "video/mp4",
+            cache_hdr: "Cache-Control: private, max-age=3600\r\n",
+            range_hdr: req.range_hdr.clone(),
+            if_none_match: req.if_none_match.clone(),
+            head_only: false,
+        }) {
+            .Some(r) => return r
+            .None => return http.Response.error_json(500u16, "VIDEO_RESULT_READ_FAILED", "failed to read batch mp4")
         }
     }
     if rid == ROUTE_MP_VIDEO_DRIVER_AUDIO {
@@ -1462,6 +1466,8 @@ pub fn handle_main_parity_route(
     let p1 = req.param(1u64) ?? ""
     let p2 = req.param(2u64) ?? ""
     let session_hdr = req.header("x-aics-workspace-session")
+    let range_hdr = req.header("range") ?? ""
+    let if_none_match = req.header("if-none-match") ?? ""
     let bs = req.body_bytes()
     let body: Vec<u8> = Vec.with_capacity(bs.len())
     for i in 0u64..bs.len() { body.push(bs[i]) }
@@ -1471,6 +1477,8 @@ pub fn handle_main_parity_route(
         p1,
         p2,
         session_hdr,
+        range_hdr,
+        if_none_match,
         body,
     })))
 }

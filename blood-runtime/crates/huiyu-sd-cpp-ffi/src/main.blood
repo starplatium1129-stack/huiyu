@@ -142,6 +142,69 @@ priv fn run_render_demo(out_dir: str) needs { std.sys.Stdio, std.sys.Env, std.sy
     let _ = stats_before
 }
 
+priv fn run_cpu_kernel_bench() needs { std.sys.Stdio, std.sys.Clock, SdCppNative, SdRuntime } fails { std.sys.IoError, SdError } {
+    let w: u32 = 1248u32
+    let h: u32 = 1824u32
+    let wu = w.to_u64()
+    let hu = h.to_u64()
+    let n_px = wu * hu
+    let rgb = Vec.filled<u8>(n_px * 3u64, 128u8)
+    let ref_rgb = Vec.filled<u8>(n_px * 3u64, 64u8)
+    let mask = Vec.filled<u8>(n_px, 128u8)
+    let mrgb = Vec.filled<u8>(n_px * 3u64, 0u8)
+    for i in 0u64..n_px {
+        let x = i % wu
+        let y = i / wu
+        rgb[i * 3u64] = ((x * 7u64 + y * 13u64) % 256u64).to_u8()
+        rgb[i * 3u64 + 1u64] = ((255u64 - ((x * 5u64 + y * 3u64) % 256u64)) % 256u64).to_u8()
+        rgb[i * 3u64 + 2u64] = (((x ^ y) * 11u64) % 256u64).to_u8()
+        mask[i] = ((x + y) % 256u64).to_u8()
+    }
+    // Realistic large inpaint mask covering the central 624x912 region (~569k painted px)
+    for y in (hu / 4u64)..((hu * 3u64) / 4u64) {
+        for x in (wu / 4u64)..((wu * 3u64) / 4u64) {
+            mrgb[(y * wu + x) * 3u64] = 255u8
+        }
+    }
+
+    // Warmup
+    let _ = SdRuntime.rcas_rgb8(rgb.view_of(), w, h, 0.65f32)?
+    let _ = SdRuntime.prepare_manual_mask_gray8(mrgb.view_of(), w, h, w, h, 16u32)?
+    let _ = SdRuntime.composite_inpaint_rgb8(rgb.view_of(), ref_rgb.view_of(), mask.view_of(), w, h)?
+
+    let best_rcas_us: u64 = 999_999_999u64
+    let best_d16_us: u64 = 999_999_999u64
+    let best_d48_us: u64 = 999_999_999u64
+    let best_comp_us: u64 = 999_999_999u64
+
+    for _ in 0u64..5u64 {
+        let t0 = std.sys.Clock.now()
+        let out_r = SdRuntime.rcas_rgb8(rgb.view_of(), w, h, 0.65f32)?
+        let dt = (std.sys.Clock.now() - t0) / 1000u64
+        if dt < best_rcas_us && !out_r.is_empty() { best_rcas_us = dt }
+
+        let t1 = std.sys.Clock.now()
+        let out_d16 = SdRuntime.prepare_manual_mask_gray8(mrgb.view_of(), w, h, w, h, 16u32)?
+        let dt1 = (std.sys.Clock.now() - t1) / 1000u64
+        if dt1 < best_d16_us && !out_d16.is_empty() { best_d16_us = dt1 }
+
+        let t2 = std.sys.Clock.now()
+        let out_d48 = SdRuntime.prepare_manual_mask_gray8(mrgb.view_of(), w, h, w, h, 48u32)?
+        let dt2 = (std.sys.Clock.now() - t2) / 1000u64
+        if dt2 < best_d48_us && !out_d48.is_empty() { best_d48_us = dt2 }
+
+        let t3 = std.sys.Clock.now()
+        let out_c = SdRuntime.composite_inpaint_rgb8(rgb.view_of(), ref_rgb.view_of(), mask.view_of(), w, h)?
+        let dt3 = (std.sys.Clock.now() - t3) / 1000u64
+        if dt3 < best_comp_us && !out_c.is_empty() { best_comp_us = dt3 }
+    }
+    let rcas_ms = best_rcas_us.to_f64() / 1000.0
+    let d16_ms = best_d16_us.to_f64() / 1000.0
+    let d48_ms = best_d48_us.to_f64() / 1000.0
+    let comp_ms = best_comp_us.to_f64() / 1000.0
+    std.sys.Stdio.write_out("CPU_KERNELS_BENCH_OK size=${w}x${h} rcas_ms=${rcas_ms} dilate16_ms=${d16_ms} dilate48_ms=${d48_ms} composite_ms=${comp_ms}\n")?
+}
+
 pub fn main() -> u8 fails { std.sys.IoError, SdError } {
     provide {
         std.sys.SystemStdio,
@@ -151,8 +214,13 @@ pub fn main() -> u8 fails { std.sys.IoError, SdError } {
         huiyu_gpu_ffi.GpuNative,
         huiyu_gpu_ffi.GpuRuntime.Native,
         SdCppNative,
+        SdRuntime.Native,
     } {
         let args = std.os.args()
+        if args.len() >= 1u64 && args[0] == "--bench-cpu-kernels" {
+            run_cpu_kernel_bench()?
+            return 0u8
+        }
         if args.len() >= 2u64 && args[0] == "--sd-worker" {
             run_worker_child(args[1])?
             return 0u8

@@ -13,6 +13,34 @@
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#if defined(_M_X64) || defined(__x86_64__)
+#include <immintrin.h>
+#include <intrin.h>
+#if defined(__clang__) || defined(__GNUC__)
+#define HUIYU_TARGET_AVX2 __attribute__((target("avx2")))
+#else
+#define HUIYU_TARGET_AVX2
+#endif
+static int huiyu_cpu_has_avx2(void) {
+    static int cached = -1;
+    if (cached >= 0) return cached;
+    int regs[4] = { 0, 0, 0, 0 };
+    __cpuid(regs, 0);
+    if (regs[0] < 7) { cached = 0; return 0; }
+    __cpuid(regs, 1);
+    int osxsave = (regs[2] & (1 << 27)) != 0;
+    int avx = (regs[2] & (1 << 28)) != 0;
+    if (!osxsave || !avx) { cached = 0; return 0; }
+    unsigned long long xcr0 = _xgetbv(0);
+    if ((xcr0 & 6ULL) != 6ULL) { cached = 0; return 0; }
+    __cpuidex(regs, 7, 0);
+    cached = ((regs[1] & (1 << 5)) != 0) ? 1 : 0;
+    return cached;
+}
+#else
+#define HUIYU_TARGET_AVX2
+static int huiyu_cpu_has_avx2(void) { return 0; }
+#endif
 
 #ifndef LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR
 #define LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR 0x00000100
@@ -2437,8 +2465,165 @@ typedef struct {
     const float *rgb_unit;
 } RcasThreadJob;
 
+#if defined(_M_X64) || defined(__x86_64__)
+HUIYU_TARGET_AVX2
+static void rcas_sharpen_band_avx2(
+    const uint8_t *src,
+    uint8_t *dst,
+    uint32_t width,
+    uint32_t height,
+    uint32_t channels,
+    float strength,
+    uint32_t y_start,
+    uint32_t y_end,
+    const float rgb_unit[256]
+) {
+    size_t stride = (size_t)width * (size_t)channels;
+    const __m256 v_inv255_div = _mm256_set1_ps(255.0f);
+    const __m256 v_zero = _mm256_setzero_ps();
+    const __m256 v_one = _mm256_set1_ps(1.0f);
+    const __m256 v_four = _mm256_set1_ps(4.0f);
+    const __m256 v_eps = _mm256_set1_ps(1e-6f);
+    const __m256 v_str = _mm256_set1_ps(strength);
+    const __m256 v_min_lobe = _mm256_set1_ps(-0.1875f);
+    const __m256 v_half = _mm256_set1_ps(0.5f);
+
+    for (uint32_t y = y_start; y < y_end; ++y) {
+        uint32_t north = (y == 0u) ? (height > 1u ? 1u : 0u) : (y - 1u);
+        uint32_t south = (y + 1u == height) ? (height > 1u ? y - 1u : 0u) : (y + 1u);
+        const uint8_t *center_row = src + (size_t)y * stride;
+        const uint8_t *north_row = src + (size_t)north * stride;
+        const uint8_t *south_row = src + (size_t)south * stride;
+        uint8_t *out_row = dst + (size_t)y * stride;
+
+        uint32_t x = 0u;
+        // Left border pixel x = 0 (scalar)
+        for (; x < width && x < 1u; ++x) {
+            uint32_t west = (width > 1u) ? 1u : 0u;
+            uint32_t east = (width > 1u) ? 1u : 0u;
+            size_t o = 0u, wo = (size_t)west * channels, eo = (size_t)east * channels;
+            float lobe = 0.0f;
+            for (size_t i = 0; i < 3; ++i) {
+                uint8_t c = center_row[o + i], n = north_row[o + i], s = south_row[o + i], e = center_row[eo + i], w = center_row[wo + i];
+                uint8_t lo_u = c; if (n < lo_u) lo_u = n; if (s < lo_u) lo_u = s; if (e < lo_u) lo_u = e; if (w < lo_u) lo_u = w;
+                uint8_t hi_u = c; if (n > hi_u) hi_u = n; if (s > hi_u) hi_u = s; if (e > hi_u) hi_u = e; if (w > hi_u) hi_u = w;
+                float low = rgb_unit[lo_u], high = rgb_unit[hi_u];
+                float dark = (-low) / (4.0f * high + 1e-6f);
+                float light = (-(1.0f - high)) / (4.0f * (1.0f - low) + 1e-6f);
+                float ch_lobe = (dark > light) ? dark : light;
+                if (ch_lobe < lobe) lobe = ch_lobe;
+            }
+            float sl = lobe * strength; if (sl < -0.1875f) sl = -0.1875f; if (sl > 0.0f) sl = 0.0f;
+            float norm = 1.0f / (1.0f + 4.0f * sl);
+            for (size_t i = 0; i < 3; ++i) {
+                float nb = ((rgb_unit[north_row[o + i]] + rgb_unit[south_row[o + i]]) + rgb_unit[center_row[eo + i]]) + rgb_unit[center_row[wo + i]];
+                float val = (rgb_unit[center_row[o + i]] + nb * sl) * norm;
+                if (val < 0.0f) val = 0.0f; if (val > 1.0f) val = 1.0f;
+                float sc = val * 255.0f; uint8_t tr = (uint8_t)sc;
+                out_row[o + i] = (uint8_t)(tr + (((sc - (float)tr) >= 0.5f) ? 1u : 0u));
+            }
+            if (channels == 4u) out_row[o + 3] = center_row[o + 3];
+        }
+
+        // Interior 8-pixel AVX2 SIMD loop (exact non-FMA IEEE-754 float ops)
+        for (; x + 8u < width; x += 8u) {
+            __m256 vc[3], vn[3], vs[3], vw[3], ve[3];
+            __m256 lobe = v_zero;
+            for (int i = 0; i < 3; ++i) {
+                int ic[8], in_[8], is_[8], iw[8], ie[8];
+                for (int k = 0; k < 8; ++k) {
+                    size_t o = (size_t)(x + (uint32_t)k) * (size_t)channels + (size_t)i;
+                    ic[k] = center_row[o];
+                    in_[k] = north_row[o];
+                    is_[k] = south_row[o];
+                    iw[k] = center_row[o - (size_t)channels];
+                    ie[k] = center_row[o + (size_t)channels];
+                }
+                __m256i mic = _mm256_loadu_si256((const __m256i *)ic);
+                __m256i min_ = _mm256_loadu_si256((const __m256i *)in_);
+                __m256i mis_ = _mm256_loadu_si256((const __m256i *)is_);
+                __m256i miw = _mm256_loadu_si256((const __m256i *)iw);
+                __m256i mie = _mm256_loadu_si256((const __m256i *)ie);
+
+                __m256i mlo = _mm256_min_epi32(_mm256_min_epi32(mic, _mm256_min_epi32(min_, mis_)), _mm256_min_epi32(miw, mie));
+                __m256i mhi = _mm256_max_epi32(_mm256_max_epi32(mic, _mm256_max_epi32(min_, mis_)), _mm256_max_epi32(miw, mie));
+
+                vc[i] = _mm256_div_ps(_mm256_cvtepi32_ps(mic), v_inv255_div);
+                vn[i] = _mm256_div_ps(_mm256_cvtepi32_ps(min_), v_inv255_div);
+                vs[i] = _mm256_div_ps(_mm256_cvtepi32_ps(mis_), v_inv255_div);
+                vw[i] = _mm256_div_ps(_mm256_cvtepi32_ps(miw), v_inv255_div);
+                ve[i] = _mm256_div_ps(_mm256_cvtepi32_ps(mie), v_inv255_div);
+
+                __m256 low = _mm256_div_ps(_mm256_cvtepi32_ps(mlo), v_inv255_div);
+                __m256 high = _mm256_div_ps(_mm256_cvtepi32_ps(mhi), v_inv255_div);
+                __m256 dark = _mm256_div_ps(_mm256_sub_ps(v_zero, low), _mm256_add_ps(_mm256_mul_ps(v_four, high), v_eps));
+                __m256 light = _mm256_div_ps(_mm256_sub_ps(high, v_one), _mm256_add_ps(_mm256_mul_ps(v_four, _mm256_sub_ps(v_one, low)), v_eps));
+                __m256 ch_lobe = _mm256_max_ps(dark, light);
+                lobe = _mm256_min_ps(lobe, ch_lobe);
+            }
+            __m256 sl = _mm256_min_ps(v_zero, _mm256_max_ps(v_min_lobe, _mm256_mul_ps(lobe, v_str)));
+            __m256 norm = _mm256_div_ps(v_one, _mm256_add_ps(v_one, _mm256_mul_ps(v_four, sl)));
+            for (int i = 0; i < 3; ++i) {
+                __m256 nb = _mm256_add_ps(_mm256_add_ps(_mm256_add_ps(vn[i], vs[i]), ve[i]), vw[i]);
+                __m256 val = _mm256_mul_ps(_mm256_add_ps(vc[i], _mm256_mul_ps(nb, sl)), norm);
+                val = _mm256_min_ps(v_one, _mm256_max_ps(v_zero, val));
+                __m256 sc = _mm256_mul_ps(val, v_inv255_div);
+                __m256i res = _mm256_cvttps_epi32(_mm256_add_ps(sc, v_half));
+                int out_i[8];
+                _mm256_storeu_si256((__m256i *)out_i, res);
+                for (int k = 0; k < 8; ++k) {
+                    out_row[(size_t)(x + (uint32_t)k) * (size_t)channels + (size_t)i] = (uint8_t)out_i[k];
+                }
+            }
+            if (channels == 4u) {
+                for (int k = 0; k < 8; ++k) {
+                    size_t o = (size_t)(x + (uint32_t)k) * 4u + 3u;
+                    out_row[o] = center_row[o];
+                }
+            }
+        }
+
+        // Right tail pixels (scalar)
+        for (; x < width; ++x) {
+            uint32_t west = (x == 0u) ? (width > 1u ? 1u : 0u) : (x - 1u);
+            uint32_t east = (x + 1u == width) ? (width > 1u ? x - 1u : 0u) : (x + 1u);
+            size_t o = (size_t)x * (size_t)channels;
+            size_t wo = (size_t)west * (size_t)channels;
+            size_t eo = (size_t)east * (size_t)channels;
+            float lobe = 0.0f;
+            for (size_t i = 0; i < 3; ++i) {
+                uint8_t c = center_row[o + i], n = north_row[o + i], s = south_row[o + i], e = center_row[eo + i], w = center_row[wo + i];
+                uint8_t lo_u = c; if (n < lo_u) lo_u = n; if (s < lo_u) lo_u = s; if (e < lo_u) lo_u = e; if (w < lo_u) lo_u = w;
+                uint8_t hi_u = c; if (n > hi_u) hi_u = n; if (s > hi_u) hi_u = s; if (e > hi_u) hi_u = e; if (w > hi_u) hi_u = w;
+                float low = rgb_unit[lo_u], high = rgb_unit[hi_u];
+                float dark = (-low) / (4.0f * high + 1e-6f);
+                float light = (-(1.0f - high)) / (4.0f * (1.0f - low) + 1e-6f);
+                float ch_lobe = (dark > light) ? dark : light;
+                if (ch_lobe < lobe) lobe = ch_lobe;
+            }
+            float sl = lobe * strength; if (sl < -0.1875f) sl = -0.1875f; if (sl > 0.0f) sl = 0.0f;
+            float norm = 1.0f / (1.0f + 4.0f * sl);
+            for (size_t i = 0; i < 3; ++i) {
+                float nb = ((rgb_unit[north_row[o + i]] + rgb_unit[south_row[o + i]]) + rgb_unit[center_row[eo + i]]) + rgb_unit[center_row[wo + i]];
+                float val = (rgb_unit[center_row[o + i]] + nb * sl) * norm;
+                if (val < 0.0f) val = 0.0f; if (val > 1.0f) val = 1.0f;
+                float sc = val * 255.0f; uint8_t tr = (uint8_t)sc;
+                out_row[o + i] = (uint8_t)(tr + (((sc - (float)tr) >= 0.5f) ? 1u : 0u));
+            }
+            if (channels == 4u) out_row[o + 3] = center_row[o + 3];
+        }
+    }
+}
+#endif
+
 static DWORD WINAPI rcas_worker_proc(LPVOID arg) {
     RcasThreadJob *j = (RcasThreadJob *)arg;
+#if defined(_M_X64) || defined(__x86_64__)
+    if (huiyu_cpu_has_avx2() && j->width >= 16u) {
+        rcas_sharpen_band_avx2(j->src, j->dst, j->width, j->height, j->channels, j->strength, j->y_start, j->y_end, j->rgb_unit);
+        return 0;
+    }
+#endif
     rcas_sharpen_band(j->src, j->dst, j->width, j->height, j->channels, j->strength, j->y_start, j->y_end, j->rgb_unit);
     return 0;
 }
@@ -2496,7 +2681,7 @@ int32_t huiyu_sd_rcas_rgb8(
             }
         }
     }
-    rcas_sharpen_band(src, dst, width, height, channels, strength, jobs[0].y_start, jobs[0].y_end, rgb_unit);
+    rcas_worker_proc(&jobs[0]);
     if (spawned > 0u) {
         WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
         for (uint32_t i = 0u; i < spawned; ++i) {
@@ -2931,6 +3116,92 @@ int32_t huiyu_sd_fit_canvas_rgb8(
     return 0;
 }
 
+#if defined(_M_X64) || defined(__x86_64__)
+HUIYU_TARGET_AVX2
+static void dilate_band_avx2(
+    const uint8_t *cur, uint8_t *nxt,
+    uint32_t width, uint32_t height,
+    uint32_t min_x, uint32_t max_x,
+    uint32_t y_start, uint32_t y_end
+) {
+    for (uint32_t y = y_start; y <= y_end; ++y) {
+        const uint8_t *row = cur + (size_t)y * (size_t)width;
+        const uint8_t *up = y > 0u ? (cur + (size_t)(y - 1u) * (size_t)width) : row;
+        const uint8_t *dn = (y + 1u < height) ? (cur + (size_t)(y + 1u) * (size_t)width) : row;
+        uint8_t *out = nxt + (size_t)y * (size_t)width;
+        uint32_t x = min_x;
+        if (x == 0u) {
+            uint8_t v = row[0];
+            if (width > 1u && row[1] > v) v = row[1];
+            if (up[0] > v) v = up[0];
+            if (dn[0] > v) v = dn[0];
+            out[0] = v;
+            x = 1u;
+        }
+        uint32_t vec_limit = (max_x + 1u < width) ? (max_x + 1u) : (width > 0u ? width - 1u : 0u);
+        while (x + 32u <= vec_limit) {
+            __m256i vc = _mm256_loadu_si256((const __m256i *)(row + x));
+            __m256i vl = _mm256_loadu_si256((const __m256i *)(row + x - 1u));
+            __m256i vr = _mm256_loadu_si256((const __m256i *)(row + x + 1u));
+            __m256i vu = _mm256_loadu_si256((const __m256i *)(up + x));
+            __m256i vd = _mm256_loadu_si256((const __m256i *)(dn + x));
+            __m256i m = _mm256_max_epu8(_mm256_max_epu8(vc, _mm256_max_epu8(vl, vr)), _mm256_max_epu8(vu, vd));
+            _mm256_storeu_si256((__m256i *)(out + x), m);
+            x += 32u;
+        }
+        for (; x <= max_x; ++x) {
+            uint8_t v = row[x];
+            if (x > 0u && row[x - 1u] > v) v = row[x - 1u];
+            if (x + 1u < width && row[x + 1u] > v) v = row[x + 1u];
+            if (up[x] > v) v = up[x];
+            if (dn[x] > v) v = dn[x];
+            out[x] = v;
+        }
+    }
+}
+#endif
+
+static void dilate_band_scalar(
+    const uint8_t *cur, uint8_t *nxt,
+    uint32_t width, uint32_t height,
+    uint32_t min_x, uint32_t max_x,
+    uint32_t y_start, uint32_t y_end
+) {
+    for (uint32_t y = y_start; y <= y_end; ++y) {
+        const uint8_t *row = cur + (size_t)y * (size_t)width;
+        const uint8_t *up = y > 0u ? (cur + (size_t)(y - 1u) * (size_t)width) : row;
+        const uint8_t *dn = (y + 1u < height) ? (cur + (size_t)(y + 1u) * (size_t)width) : row;
+        uint8_t *out = nxt + (size_t)y * (size_t)width;
+        for (uint32_t x = min_x; x <= max_x; ++x) {
+            uint8_t v = row[x];
+            if (x > 0u && row[x - 1u] > v) v = row[x - 1u];
+            if (x + 1u < width && row[x + 1u] > v) v = row[x + 1u];
+            if (up[x] > v) v = up[x];
+            if (dn[x] > v) v = dn[x];
+            out[x] = v;
+        }
+    }
+}
+
+typedef struct {
+    const uint8_t *cur;
+    uint8_t *nxt;
+    uint32_t width, height, min_x, max_x, y_start, y_end;
+    int use_avx2;
+} DilateBandJob;
+
+static DWORD WINAPI dilate_band_worker(LPVOID arg) {
+    DilateBandJob *j = (DilateBandJob *)arg;
+#if defined(_M_X64) || defined(__x86_64__)
+    if (j->use_avx2) {
+        dilate_band_avx2(j->cur, j->nxt, j->width, j->height, j->min_x, j->max_x, j->y_start, j->y_end);
+        return 0;
+    }
+#endif
+    dilate_band_scalar(j->cur, j->nxt, j->width, j->height, j->min_x, j->max_x, j->y_start, j->y_end);
+    return 0;
+}
+
 int32_t huiyu_sd_dilate_mask_gray8(
     const uint8_t *src,
     uint8_t *dst,
@@ -2969,23 +3240,36 @@ int32_t huiyu_sd_dilate_mask_gray8(
     }
     memcpy(cur, src, n);
     memset(nxt, 0, n);
+    int use_avx2 = huiyu_cpu_has_avx2();
     for (uint32_t p = 0u; p < passes; ++p) {
         if (min_x > 0u) min_x -= 1u;
         if (min_y > 0u) min_y -= 1u;
         if (max_x + 1u < width) max_x += 1u;
         if (max_y + 1u < height) max_y += 1u;
-        for (uint32_t y = min_y; y <= max_y; ++y) {
-            const uint8_t *row = cur + (size_t)y * (size_t)width;
-            const uint8_t *up = y > 0u ? (cur + (size_t)(y - 1u) * (size_t)width) : row;
-            const uint8_t *dn = (y + 1u < height) ? (cur + (size_t)(y + 1u) * (size_t)width) : row;
-            uint8_t *out = nxt + (size_t)y * (size_t)width;
-            for (uint32_t x = min_x; x <= max_x; ++x) {
-                uint8_t v = row[x];
-                if (x > 0u && row[x - 1u] > v) v = row[x - 1u];
-                if (x + 1u < width && row[x + 1u] > v) v = row[x + 1u];
-                if (up[x] > v) v = up[x];
-                if (dn[x] > v) v = dn[x];
-                out[x] = v;
+        uint32_t span_h = max_y - min_y + 1u;
+        uint32_t span_w = max_x - min_x + 1u;
+        uint32_t workers = ((uint64_t)span_h * (uint64_t)span_w >= 262144ULL && span_h >= 128u) ? 4u : 1u;
+        if (workers <= 1u) {
+            DilateBandJob j = { cur, nxt, width, height, min_x, max_x, min_y, max_y, use_avx2 };
+            dilate_band_worker(&j);
+        } else {
+            DilateBandJob jobs[4];
+            HANDLE threads[3];
+            uint32_t spawned = 0u;
+            for (uint32_t t = 0u; t < workers; ++t) {
+                uint32_t y0 = min_y + (uint32_t)(((uint64_t)span_h * t) / workers);
+                uint32_t y1 = min_y + (uint32_t)(((uint64_t)span_h * (t + 1u)) / workers) - 1u;
+                jobs[t] = (DilateBandJob){ cur, nxt, width, height, min_x, max_x, y0, y1, use_avx2 };
+                if (t > 0u) {
+                    HANDLE h = CreateThread(NULL, 0, dilate_band_worker, &jobs[t], 0, NULL);
+                    if (h) threads[spawned++] = h;
+                    else dilate_band_worker(&jobs[t]);
+                }
+            }
+            dilate_band_worker(&jobs[0]);
+            if (spawned > 0u) {
+                WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
+                for (uint32_t i = 0u; i < spawned; ++i) CloseHandle(threads[i]);
             }
         }
         uint8_t *tmp = cur;
@@ -3067,26 +3351,25 @@ int32_t huiyu_sd_prepare_manual_mask_gray8(
     return rc;
 }
 
-int32_t huiyu_sd_composite_inpaint_rgb8(
-    const uint8_t *generated_rgb,
-    const uint8_t *reference_rgb,
-    const uint8_t *mask_gray,
-    uint32_t width,
-    uint32_t height,
-    uint8_t *dst_rgb
-) {
-    if (generated_rgb == NULL || reference_rgb == NULL || mask_gray == NULL || dst_rgb == NULL || width == 0u || height == 0u) {
-        return -1;
-    }
-    size_t row_bytes = (size_t)width * 3u;
-    for (uint32_t y = 0u; y < height; ++y) {
-        const uint8_t *mrow = mask_gray + (size_t)y * (size_t)width;
-        const uint8_t *grow_p = generated_rgb + (size_t)y * row_bytes;
-        const uint8_t *rrow = reference_rgb + (size_t)y * row_bytes;
-        uint8_t *drow = dst_rgb + (size_t)y * row_bytes;
+typedef struct {
+    const uint8_t *gen;
+    const uint8_t *ref;
+    const uint8_t *mask;
+    uint8_t *dst;
+    uint32_t width, y_start, y_end;
+} CompositeBandJob;
+
+static DWORD WINAPI composite_inpaint_worker(LPVOID arg) {
+    CompositeBandJob *j = (CompositeBandJob *)arg;
+    size_t row_bytes = (size_t)j->width * 3u;
+    for (uint32_t y = j->y_start; y < j->y_end; ++y) {
+        const uint8_t *mrow = j->mask + (size_t)y * (size_t)j->width;
+        const uint8_t *grow_p = j->gen + (size_t)y * row_bytes;
+        const uint8_t *rrow = j->ref + (size_t)y * row_bytes;
+        uint8_t *drow = j->dst + (size_t)y * row_bytes;
         int all_zero = 1;
         int all_full = 1;
-        for (uint32_t x = 0u; x < width; ++x) {
+        for (uint32_t x = 0u; x < j->width; ++x) {
             uint8_t a = mrow[x];
             if (a != 0u) all_zero = 0;
             if (a != 255u) all_full = 0;
@@ -3100,7 +3383,7 @@ int32_t huiyu_sd_composite_inpaint_rgb8(
             if (drow != grow_p) memcpy(drow, grow_p, row_bytes);
             continue;
         }
-        for (uint32_t x = 0u; x < width; ++x) {
+        for (uint32_t x = 0u; x < j->width; ++x) {
             uint32_t a = (uint32_t)mrow[x];
             size_t off = (size_t)x * 3u;
             if (a == 0u) {
@@ -3113,11 +3396,53 @@ int32_t huiyu_sd_composite_inpaint_rgb8(
                 drow[off + 2u] = grow_p[off + 2u];
             } else {
                 uint32_t inv = 255u - a;
-                drow[off + 0u] = (uint8_t)(((uint32_t)grow_p[off + 0u] * a + (uint32_t)rrow[off + 0u] * inv + 127u) / 255u);
-                drow[off + 1u] = (uint8_t)(((uint32_t)grow_p[off + 1u] * a + (uint32_t)rrow[off + 1u] * inv + 127u) / 255u);
-                drow[off + 2u] = (uint8_t)(((uint32_t)grow_p[off + 2u] * a + (uint32_t)rrow[off + 2u] * inv + 127u) / 255u);
+                // Exact `/255` identity for 0..65534 eliminating hardware integer division: (x + 1 + (x >> 8)) >> 8
+                uint32_t t0 = (uint32_t)grow_p[off + 0u] * a + (uint32_t)rrow[off + 0u] * inv + 127u;
+                uint32_t t1 = (uint32_t)grow_p[off + 1u] * a + (uint32_t)rrow[off + 1u] * inv + 127u;
+                uint32_t t2 = (uint32_t)grow_p[off + 2u] * a + (uint32_t)rrow[off + 2u] * inv + 127u;
+                drow[off + 0u] = (uint8_t)((t0 + 1u + (t0 >> 8u)) >> 8u);
+                drow[off + 1u] = (uint8_t)((t1 + 1u + (t1 >> 8u)) >> 8u);
+                drow[off + 2u] = (uint8_t)((t2 + 1u + (t2 >> 8u)) >> 8u);
             }
         }
+    }
+    return 0;
+}
+
+int32_t huiyu_sd_composite_inpaint_rgb8(
+    const uint8_t *generated_rgb,
+    const uint8_t *reference_rgb,
+    const uint8_t *mask_gray,
+    uint32_t width,
+    uint32_t height,
+    uint8_t *dst_rgb
+) {
+    if (generated_rgb == NULL || reference_rgb == NULL || mask_gray == NULL || dst_rgb == NULL || width == 0u || height == 0u) {
+        return -1;
+    }
+    uint32_t workers = (height >= 256u && (uint64_t)width * (uint64_t)height >= 262144ULL) ? 4u : 1u;
+    if (workers <= 1u) {
+        CompositeBandJob j = { generated_rgb, reference_rgb, mask_gray, dst_rgb, width, 0u, height };
+        composite_inpaint_worker(&j);
+        return 0;
+    }
+    CompositeBandJob jobs[4];
+    HANDLE threads[3];
+    uint32_t spawned = 0u;
+    for (uint32_t t = 0u; t < workers; ++t) {
+        uint32_t y0 = (uint32_t)(((uint64_t)height * t) / workers);
+        uint32_t y1 = (uint32_t)(((uint64_t)height * (t + 1u)) / workers);
+        jobs[t] = (CompositeBandJob){ generated_rgb, reference_rgb, mask_gray, dst_rgb, width, y0, y1 };
+        if (t > 0u) {
+            HANDLE h = CreateThread(NULL, 0, composite_inpaint_worker, &jobs[t], 0, NULL);
+            if (h) threads[spawned++] = h;
+            else composite_inpaint_worker(&jobs[t]);
+        }
+    }
+    composite_inpaint_worker(&jobs[0]);
+    if (spawned > 0u) {
+        WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
+        for (uint32_t i = 0u; i < spawned; ++i) CloseHandle(threads[i]);
     }
     return 0;
 }

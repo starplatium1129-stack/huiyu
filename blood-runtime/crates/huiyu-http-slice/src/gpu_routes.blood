@@ -573,6 +573,7 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.s
         register_daily_compat_routes(mut b)?
         register_custom_anima_routes(mut b)?
         register_main_parity_routes(mut b)?
+        register_live2d_import_routes(mut b)?
         register_remote_relay_routes(mut b)?
         register_static_routes(mut b)?
     }
@@ -661,6 +662,9 @@ priv fn dispatch_catalog_exchange_inner(
         }
         if handle_main_parity_route(meta, mut req) is .Some(mp_outcome) {
             return mp_outcome
+        }
+        if handle_live2d_import_route(meta, mut req) is .Some(l2d_outcome) {
+            return l2d_outcome
         }
         if handle_remote_relay_route(meta, mut req) is .Some(rem_outcome) {
             return rem_outcome

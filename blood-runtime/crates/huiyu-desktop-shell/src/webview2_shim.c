@@ -229,11 +229,22 @@ struct ShellWindow {
     int tray_added;
     int always_on_top;
     int ignore_mouse;
+    int effective_transparent;
     int capture_excluded;
     int quit_on_destroy;
     double pending_zoom;
     ITaskbarList3 *taskbar;
     UINT dpi;
+    // Companion per-pixel alpha & interactive region click-through state
+    int interactive_lock;
+    int interactive_count;
+    int32_t interactive_rects[64 * 4];
+    int static_rx, static_ry, static_rw, static_rh, static_mw, static_mh;
+    uint8_t *static_alpha;
+    size_t static_len;
+    int l2d_rx, l2d_ry, l2d_rw, l2d_rh, l2d_mw, l2d_mh;
+    uint8_t *l2d_bits;
+    size_t l2d_len;
     ShellEvent queue[SHELL_QUEUE_CAP];
     int q_head;
     int q_tail;
@@ -961,6 +972,7 @@ int32_t huiyu_shell_window_op(uint64_t handle, int32_t op, int32_t arg) {
         }
         case 7: {
             w->ignore_mouse = arg ? 1 : 0;
+            w->effective_transparent = w->ignore_mouse;
             LONG_PTR ex = GetWindowLongPtrW(w->hwnd, GWL_EXSTYLE);
             if (arg) {
                 ex |= (WS_EX_LAYERED | WS_EX_TRANSPARENT);
@@ -1229,6 +1241,8 @@ void huiyu_shell_destroy(uint64_t handle) {
     }
     free(w->initial_url);
     free(w->init_script);
+    free(w->static_alpha);
+    free(w->l2d_bits);
     if (w->single_instance_mutex) {
         CloseHandle(w->single_instance_mutex);
         w->single_instance_mutex = NULL;
@@ -2557,4 +2571,185 @@ void huiyu_shell_l2d_stop(uint64_t handle) {
     free(c->reply_json);
     DeleteCriticalSection(&c->cs);
     free(c);
+}
+
+// ---------------------------------------------------------------------------
+// 9. Companion Window Per-Pixel Alpha Mask & Interactive Region Click-Through
+// ---------------------------------------------------------------------------
+
+int32_t huiyu_shell_set_interactive_regions(
+    uint64_t handle,
+    const int32_t *rects_i32_4n,
+    int32_t count,
+    int32_t lock
+) {
+    if (!handle) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    w->interactive_lock = lock ? 1 : 0;
+    int n = (count < 0) ? 0 : (count > 64 ? 64 : count);
+    w->interactive_count = n;
+    if (n > 0 && rects_i32_4n) {
+        memcpy(w->interactive_rects, rects_i32_4n, (size_t)n * 4u * sizeof(int32_t));
+    }
+    return 0;
+}
+
+int32_t huiyu_shell_set_static_mask(
+    uint64_t handle,
+    int32_t rx, int32_t ry, int32_t rw, int32_t rh,
+    int32_t mw, int32_t mh,
+    const uint8_t *alpha_ptr, int32_t alpha_len
+) {
+    if (!handle) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    free(w->static_alpha);
+    w->static_alpha = NULL;
+    w->static_len = 0;
+    w->static_rx = rx; w->static_ry = ry; w->static_rw = rw; w->static_rh = rh;
+    w->static_mw = mw; w->static_mh = mh;
+    if (alpha_ptr && alpha_len > 0 && mw > 0 && mh > 0 && (size_t)alpha_len == (size_t)mw * (size_t)mh && alpha_len <= 1048576) {
+        w->static_alpha = (uint8_t *)malloc((size_t)alpha_len);
+        if (w->static_alpha) {
+            memcpy(w->static_alpha, alpha_ptr, (size_t)alpha_len);
+            w->static_len = (size_t)alpha_len;
+        }
+    }
+    return 0;
+}
+
+int32_t huiyu_shell_set_live2d_mask_b64(
+    uint64_t handle,
+    int32_t rx, int32_t ry, int32_t rw, int32_t rh,
+    int32_t mw, int32_t mh,
+    const uint8_t *b64_ptr, int32_t b64_len
+) {
+    if (!handle) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    free(w->l2d_bits);
+    w->l2d_bits = NULL;
+    w->l2d_len = 0;
+    w->l2d_rx = rx; w->l2d_ry = ry; w->l2d_rw = rw; w->l2d_rh = rh;
+    w->l2d_mw = mw; w->l2d_mh = mh;
+    if (!b64_ptr || b64_len <= 0 || mw <= 0 || mh <= 0) return 0;
+
+    size_t want_bytes = ((size_t)mw * (size_t)mh + 7u) / 8u;
+    if (want_bytes == 0 || want_bytes > 131072u) return -2;
+    uint8_t *raw = (uint8_t *)calloc(want_bytes, 1);
+    if (!raw) return -3;
+    size_t out_n = 0;
+    uint32_t acc = 0;
+    int bits = 0;
+    for (int32_t i = 0; i < b64_len && out_n < want_bytes; i++) {
+        int v = b64_dec_val(b64_ptr[i]);
+        if (v < 0) continue;
+        acc = (acc << 6) | (uint32_t)v;
+        bits += 6;
+        if (bits >= 8) {
+            bits -= 8;
+            raw[out_n++] = (uint8_t)((acc >> bits) & 0xFFu);
+        }
+    }
+    if (out_n == want_bytes) {
+        w->l2d_bits = raw;
+        w->l2d_len = out_n;
+        return 0;
+    }
+    free(raw);
+    return -4;
+}
+
+static int eval_companion_hit_local(const ShellWindow *w, int lx, int ly) {
+    if (w->interactive_lock) return 1;
+    for (int i = 0; i < w->interactive_count; i++) {
+        int rx = w->interactive_rects[i * 4 + 0];
+        int ry = w->interactive_rects[i * 4 + 1];
+        int rw = w->interactive_rects[i * 4 + 2];
+        int rh = w->interactive_rects[i * 4 + 3];
+        if (rw > 0 && rh > 0 && lx >= rx && lx < rx + rw && ly >= ry && ly < ry + rh) {
+            return 1;
+        }
+    }
+    int has_any_mask = (w->static_alpha != NULL) || (w->l2d_bits != NULL);
+    if (!has_any_mask) {
+        return (w->interactive_count == 0) ? 1 : 0;
+    }
+    // Check 3x3 neighborhood in static alpha mask (exact parity with alpha_mask.rs::AlphaMaskSnapshot::hit)
+    if (w->static_alpha && w->static_rw > 0 && w->static_rh > 0 && w->static_mw > 0 && w->static_mh > 0) {
+        if (lx >= w->static_rx && lx < w->static_rx + w->static_rw &&
+            ly >= w->static_ry && ly < w->static_ry + w->static_rh) {
+            int col = (int)(((int64_t)(lx - w->static_rx) * w->static_mw) / w->static_rw);
+            int row = (int)(((int64_t)(ly - w->static_ry) * w->static_mh) / w->static_rh);
+            int r0 = (row > 0) ? row - 1 : 0;
+            int r1 = (row + 1 < w->static_mh) ? row + 1 : w->static_mh - 1;
+            int c0 = (col > 0) ? col - 1 : 0;
+            int c1 = (col + 1 < w->static_mw) ? col + 1 : w->static_mw - 1;
+            for (int r = r0; r <= r1; r++) {
+                for (int c = c0; c <= c1; c++) {
+                    size_t idx = (size_t)r * (size_t)w->static_mw + (size_t)c;
+                    if (idx < w->static_len && w->static_alpha[idx] > 16u) return 1;
+                }
+            }
+        }
+    }
+    // Check 3x3 neighborhood in Live2D 1-bit alpha mask
+    if (w->l2d_bits && w->l2d_rw > 0 && w->l2d_rh > 0 && w->l2d_mw > 0 && w->l2d_mh > 0) {
+        if (lx >= w->l2d_rx && lx < w->l2d_rx + w->l2d_rw &&
+            ly >= w->l2d_ry && ly < w->l2d_ry + w->l2d_rh) {
+            int col = (int)(((int64_t)(lx - w->l2d_rx) * w->l2d_mw) / w->l2d_rw);
+            int row = (int)(((int64_t)(ly - w->l2d_ry) * w->l2d_mh) / w->l2d_rh);
+            int r0 = (row > 0) ? row - 1 : 0;
+            int r1 = (row + 1 < w->l2d_mh) ? row + 1 : w->l2d_mh - 1;
+            int c0 = (col > 0) ? col - 1 : 0;
+            int c1 = (col + 1 < w->l2d_mw) ? col + 1 : w->l2d_mw - 1;
+            for (int r = r0; r <= r1; r++) {
+                for (int c = c0; c <= c1; c++) {
+                    size_t bit_idx = (size_t)r * (size_t)w->l2d_mw + (size_t)c;
+                    size_t bi = bit_idx >> 3u;
+                    if (bi < w->l2d_len && (w->l2d_bits[bi] & (uint8_t)(1u << (bit_idx & 7u))) != 0) {
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+// Polls cursor vs companion window, dynamically updates WS_EX_TRANSPARENT, and writes:
+// out_i32_8 = [cursor_x, cursor_y, in_window, bounds_x, bounds_y, bounds_w, bounds_h, is_hit]
+int32_t huiyu_shell_poll_companion_cursor(uint64_t handle, int32_t *out_i32_8) {
+    if (!handle || !out_i32_8) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    if (!w->hwnd || !IsWindow(w->hwnd)) return -2;
+    POINT pt;
+    RECT rc;
+    if (!GetCursorPos(&pt) || !GetWindowRect(w->hwnd, &rc)) return -3;
+    int bw = (int)(rc.right - rc.left);
+    int bh = (int)(rc.bottom - rc.top);
+    int lx = (int)(pt.x - rc.left);
+    int ly = (int)(pt.y - rc.top);
+    int in_win = (lx >= 0 && lx < bw && ly >= 0 && ly < bh) ? 1 : 0;
+    int is_hit = in_win ? eval_companion_hit_local(w, lx, ly) : 0;
+
+    int want_trans = w->ignore_mouse ? 1 : ((in_win && !is_hit) ? 1 : 0);
+    if (want_trans != w->effective_transparent) {
+        w->effective_transparent = want_trans;
+        LONG_PTR ex = GetWindowLongPtrW(w->hwnd, GWL_EXSTYLE);
+        if (want_trans) {
+            ex |= (WS_EX_LAYERED | WS_EX_TRANSPARENT);
+        } else {
+            ex &= ~WS_EX_TRANSPARENT;
+        }
+        SetWindowLongPtrW(w->hwnd, GWL_EXSTYLE, ex);
+    }
+
+    out_i32_8[0] = (int32_t)pt.x;
+    out_i32_8[1] = (int32_t)pt.y;
+    out_i32_8[2] = in_win;
+    out_i32_8[3] = (int32_t)rc.left;
+    out_i32_8[4] = (int32_t)rc.top;
+    out_i32_8[5] = bw;
+    out_i32_8[6] = bh;
+    out_i32_8[7] = is_hit;
+    return 0;
 }

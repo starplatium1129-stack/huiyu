@@ -113,6 +113,20 @@ pub extern service ShellNative {
     ) -> i32 = "huiyu_shell_l2d_poll_event"
     fn l2d_alive(handle: u64) -> i32 = "huiyu_shell_l2d_alive"
     fn l2d_stop(handle: u64) = "huiyu_shell_l2d_stop"
+    fn set_interactive_regions(handle: u64, @ptr rects_i32: [i32], count: i32, lock: i32) -> i32 = "huiyu_shell_set_interactive_regions"
+    fn set_static_mask(
+        handle: u64,
+        rx: i32, ry: i32, rw: i32, rh: i32,
+        mw: i32, mh: i32,
+        @ptr alpha_ptr: [u8], alpha_len: i32,
+    ) -> i32 = "huiyu_shell_set_static_mask"
+    fn set_live2d_mask_b64(
+        handle: u64,
+        rx: i32, ry: i32, rw: i32, rh: i32,
+        mw: i32, mh: i32,
+        @ptr b64_ptr: [u8], b64_len: i32,
+    ) -> i32 = "huiyu_shell_set_live2d_mask_b64"
+    fn poll_companion_cursor(handle: u64, @ptr mut out_i32_8: [i32]) -> i32 = "huiyu_shell_poll_companion_cursor"
 }
 
 @derive(Eq, Show)
@@ -663,4 +677,72 @@ pub fn Live2DChild.is_alive(c: Live2DChild) -> bool needs { ShellNative } {
 pub fn Live2DChild.stop(move c: Live2DChild) needs { ShellNative } {
     let Live2DChild { raw, .. } = c
     ShellNative.l2d_stop(raw)
+}
+
+@derive(Copy, Eq, Show)
+pub struct CompanionCursorPoll {
+    pub cursor_x: i32
+    pub cursor_y: i32
+    pub in_window: bool
+    pub bounds_x: i32
+    pub bounds_y: i32
+    pub bounds_w: i32
+    pub bounds_h: i32
+    pub is_hit: bool
+}
+
+pub fn ShellWindow.set_interactive_regions(w: ShellWindow, flat_rects: [i32], count: i32, lock: bool) -> bool needs { ShellNative } {
+    let dummy: [i32; 4] = [0i32; 4]
+    let slice = if count > 0i32 && flat_rects.len() >= (count.to_u64() * 4u64) { flat_rects } else { dummy[0u64..4u64] }
+    ShellNative.set_interactive_regions(w.raw, slice, count, if lock { 1i32 } else { 0i32 }) == 0i32
+}
+
+pub fn ShellWindow.set_static_mask(
+    w: ShellWindow,
+    rect: CompanionRectJson,
+    mw: i32,
+    mh: i32,
+    alpha: [u8],
+) -> bool needs { ShellNative } {
+    let dummy: [u8; 1] = [0u8]
+    ShellNative.set_static_mask(
+        w.raw,
+        rect.x, rect.y, rect.width, rect.height,
+        mw, mh,
+        if alpha.is_empty() { dummy[0u64..1u64] } else { alpha },
+        alpha.len().to_i32(),
+    ) == 0i32
+}
+
+pub fn ShellWindow.set_live2d_mask_b64(
+    w: ShellWindow,
+    rect: CompanionRectJson,
+    mw: i32,
+    mh: i32,
+    bits_b64: str,
+) -> bool needs { ShellNative } {
+    let b = std.bytes.of_str(bits_b64)
+    let dummy: [u8; 1] = [0u8]
+    ShellNative.set_live2d_mask_b64(
+        w.raw,
+        rect.x, rect.y, rect.width, rect.height,
+        mw, mh,
+        if b.is_empty() { dummy[0u64..1u64] } else { b.view_of() },
+        b.len().to_i32(),
+    ) == 0i32
+}
+
+pub fn ShellWindow.poll_companion_cursor(w: ShellWindow) -> Option<CompanionCursorPoll> needs { ShellNative } {
+    let out: [i32; 8] = [0i32; 8]
+    if ShellNative.poll_companion_cursor(w.raw, mut out) != 0i32 { return .None }
+    .Some(CompanionCursorPoll {
+        cursor_x: out[0u64],
+        cursor_y: out[1u64],
+        in_window: out[2u64] != 0i32,
+        bounds_x: out[3u64],
+        bounds_y: out[4u64],
+        bounds_w: out[5u64],
+        bounds_h: out[6u64],
+        is_hit: out[7u64] != 0i32,
+    })
 }

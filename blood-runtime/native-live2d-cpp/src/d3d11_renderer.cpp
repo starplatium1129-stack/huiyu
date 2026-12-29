@@ -6,15 +6,25 @@
 #include <d3dcompiler.h>
 #include <wincodec.h>
 #include <dwmapi.h>
+#include <bcrypt.h>
 #include <wrl/client.h>
 
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cmath>
+#include <condition_variable>
 #include <cstdio>
 #include <cstring>
+#include <filesystem>
+#include <fstream>
+#include <mutex>
 #include <numeric>
+#include <queue>
+#include <thread>
 #include <vector>
+
+namespace fs = std::filesystem;
 
 using Microsoft::WRL::ComPtr;
 
@@ -450,6 +460,94 @@ struct D3D11Live2DRenderer::Impl {
 
     std::vector<LoadedTexture> textures;
     std::vector<int> hidden_drawables;
+    std::string cache_root;
+
+    // Background atomic write-behind queue for AICSBC71 disk cache
+    struct CacheWriteJob {
+        std::string path;
+        uint32_t width;
+        uint32_t height;
+        uint8_t mip_count;
+        uint8_t format; // 0 = RGBA8, 1 = BC7
+        std::vector<uint8_t> payload;
+    };
+    std::mutex cache_mtx;
+    std::condition_variable cache_cv;
+    std::queue<CacheWriteJob> cache_queue;
+    std::thread cache_thread;
+    bool cache_stop = false;
+    bool cache_thread_started = false;
+    std::atomic<uint64_t> cache_write_seq{ 0 };
+
+    // Small reusable GPU target for per-pixel alpha mask readback (64x96 = 24 KiB)
+    uint32_t alpha_grid_w = 0, alpha_grid_h = 0;
+    ComPtr<ID3D11Texture2D> alpha_rt_tex;
+    ComPtr<ID3D11RenderTargetView> alpha_rtv;
+    ComPtr<ID3D11Texture2D> alpha_staging;
+
+    void start_cache_writer() {
+        if (cache_thread_started) return;
+        cache_thread_started = true;
+        cache_stop = false;
+        cache_thread = std::thread([this]() {
+            while (true) {
+                CacheWriteJob job;
+                {
+                    std::unique_lock<std::mutex> lk(cache_mtx);
+                    cache_cv.wait(lk, [&]() { return cache_stop || !cache_queue.empty(); });
+                    if (cache_stop && cache_queue.empty()) break;
+                    job = std::move(cache_queue.front());
+                    cache_queue.pop();
+                }
+                std::error_code ec;
+                fs::path dst(utf8_to_wstring(job.path));
+                fs::create_directories(dst.parent_path(), ec);
+                uint64_t seq = cache_write_seq.fetch_add(1) + 1;
+                fs::path tmp = dst;
+                tmp += L"." + std::to_wstring(GetCurrentProcessId()) + L"." + std::to_wstring(seq) + L".tmp";
+                {
+                    std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
+                    if (!out) continue;
+                    uint8_t hdr[24] = { 'A','I','C','S','B','C','7','1' };
+                    std::memcpy(hdr + 8, &job.width, 4);
+                    std::memcpy(hdr + 12, &job.height, 4);
+                    hdr[16] = job.mip_count;
+                    hdr[17] = job.format;
+                    out.write(reinterpret_cast<const char*>(hdr), 24);
+                    out.write(reinterpret_cast<const char*>(job.payload.data()), (std::streamsize)job.payload.size());
+                    if (!out.good()) {
+                        out.close();
+                        fs::remove(tmp, ec);
+                        continue;
+                    }
+                }
+                if (!MoveFileExW(tmp.c_str(), dst.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+                    fs::remove(tmp, ec);
+                }
+            }
+        });
+    }
+
+    void stop_cache_writer() {
+        if (!cache_thread_started) return;
+        {
+            std::lock_guard<std::mutex> lk(cache_mtx);
+            cache_stop = true;
+        }
+        cache_cv.notify_all();
+        if (cache_thread.joinable()) cache_thread.join();
+        cache_thread_started = false;
+    }
+
+    void enqueue_cache_write(CacheWriteJob&& job) {
+        if (job.path.empty() || job.payload.empty() || job.payload.size() > 384ULL * 1024 * 1024) return;
+        start_cache_writer();
+        std::lock_guard<std::mutex> lk(cache_mtx);
+        if (cache_queue.size() < 16) {
+            cache_queue.push(std::move(job));
+            cache_cv.notify_one();
+        }
+    }
 
     // 2x supersampled offscreen color + R8 mask target
     uint32_t ss_w = 0, ss_h = 0;
@@ -920,7 +1018,11 @@ bool D3D11Live2DRenderer::initialize(std::string& out_error) {
 
 void D3D11Live2DRenderer::shutdown() {
     if (!impl_) return;
+    impl_->stop_cache_writer();
     release_model_resources();
+    impl_->alpha_staging.Reset();
+    impl_->alpha_rtv.Reset();
+    impl_->alpha_rt_tex.Reset();
     hide_overlay();
     if (impl_->overlay_hwnd) {
         DestroyWindow(impl_->overlay_hwnd);
@@ -957,6 +1059,159 @@ void D3D11Live2DRenderer::set_hidden_drawables(const std::vector<int>& hidden_id
     if (impl_) impl_->hidden_drawables = hidden_ids;
 }
 
+void D3D11Live2DRenderer::set_cache_root(const std::string& cache_root) {
+    if (!impl_) return;
+    impl_->cache_root = cache_root;
+    if (!cache_root.empty()) {
+        std::error_code ec;
+        fs::path root(utf8_to_wstring(cache_root));
+        if (fs::exists(root, ec) && fs::is_directory(root, ec)) {
+            for (const auto& entry : fs::directory_iterator(root, ec)) {
+                if (entry.path().extension() == L".tmp") {
+                    fs::remove(entry.path(), ec);
+                }
+            }
+        }
+    }
+}
+
+static std::string compute_bc7_cache_path(
+    const std::string& cache_root,
+    const std::string& src_path,
+    uint32_t div,
+    bool supports_bc7
+) {
+    if (cache_root.empty()) return {};
+    WIN32_FILE_ATTRIBUTE_DATA fad{};
+    std::wstring wp = utf8_to_wstring(src_path);
+    if (!GetFileAttributesExW(wp.c_str(), GetFileExInfoStandard, &fad)) return {};
+    uint64_t fsize = ((uint64_t)fad.nFileSizeHigh << 32) | (uint64_t)fad.nFileSizeLow;
+    uint64_t mtime = ((uint64_t)fad.ftLastWriteTime.dwHighDateTime << 32) | (uint64_t)fad.ftLastWriteTime.dwLowDateTime;
+
+    BCRYPT_ALG_HANDLE h_alg = nullptr;
+    BCRYPT_HASH_HANDLE h_hash = nullptr;
+    uint8_t digest[32]{};
+    bool ok = false;
+    if (BCryptOpenAlgorithmProvider(&h_alg, BCRYPT_SHA256_ALGORITHM, nullptr, 0) == 0) {
+        if (BCryptCreateHash(h_alg, &h_hash, nullptr, 0, nullptr, 0, 0) == 0) {
+            uint8_t bc7_b = supports_bc7 ? 1 : 0;
+            if (BCryptHashData(h_hash, (PUCHAR)src_path.data(), (ULONG)src_path.size(), 0) == 0 &&
+                BCryptHashData(h_hash, (PUCHAR)&fsize, sizeof(fsize), 0) == 0 &&
+                BCryptHashData(h_hash, (PUCHAR)&mtime, sizeof(mtime), 0) == 0 &&
+                BCryptHashData(h_hash, (PUCHAR)&div, sizeof(div), 0) == 0 &&
+                BCryptHashData(h_hash, (PUCHAR)&bc7_b, 1, 0) == 0 &&
+                BCryptFinishHash(h_hash, digest, sizeof(digest), 0) == 0) {
+                ok = true;
+            }
+            BCryptDestroyHash(h_hash);
+        }
+        BCryptCloseAlgorithmProvider(h_alg, 0);
+    }
+    if (!ok) return {};
+    static const char kHex[] = "0123456789abcdef";
+    std::string hex(64, '0');
+    for (int i = 0; i < 32; ++i) {
+        hex[i * 2] = kHex[(digest[i] >> 4) & 0xF];
+        hex[i * 2 + 1] = kHex[digest[i] & 0xF];
+    }
+    return (fs::path(utf8_to_wstring(cache_root)) / utf8_to_wstring(hex + ".bc7m")).string();
+}
+
+static uint64_t expected_mip_payload_bytes(uint32_t w, uint32_t h, uint32_t mip_count, bool is_bc7) {
+    uint64_t total = 0;
+    uint32_t mw = w, mh = h;
+    for (uint32_t lvl = 0; lvl < mip_count; ++lvl) {
+        if (is_bc7) {
+            uint32_t bx = std::max(1u, (mw + 3u) / 4u);
+            uint32_t by = std::max(1u, (mh + 3u) / 4u);
+            total += (uint64_t)bx * by * 16u;
+        } else {
+            total += (uint64_t)mw * mh * 4u;
+        }
+        mw = std::max(1u, mw >> 1u);
+        mh = std::max(1u, mh >> 1u);
+    }
+    return total;
+}
+
+static bool try_load_cached_bc7_texture(
+    ID3D11Device* device,
+    const std::string& cache_path,
+    bool supports_bc7,
+    LoadedTexture& out_lt
+) {
+    if (cache_path.empty()) return false;
+    std::ifstream in(utf8_to_wstring(cache_path), std::ios::binary | std::ios::ate);
+    if (!in) return false;
+    auto sz = in.tellg();
+    if (sz < 24 || sz > 384LL * 1024 * 1024) return false;
+    in.seekg(0, std::ios::beg);
+
+    uint8_t hdr[24]{};
+    if (!in.read(reinterpret_cast<char*>(hdr), 24)) return false;
+    if (std::memcmp(hdr, "AICSBC71", 8) != 0) return false;
+
+    uint32_t w = 0, h = 0;
+    std::memcpy(&w, hdr + 8, 4);
+    std::memcpy(&h, hdr + 12, 4);
+    uint32_t mip_count = hdr[16];
+    uint8_t fmt = hdr[17];
+    if (w == 0 || h == 0 || w > 8192 || h > 8192 || (fmt != 0 && fmt != 1)) return false;
+    bool is_bc7 = (fmt == 1);
+    if (is_bc7 && (!supports_bc7 || w < 4 || h < 4 || (w % 4) != 0 || (h % 4) != 0)) return false;
+
+    uint32_t want_mips = 1;
+    for (uint32_t m = std::max(w, h); m > 1u; m >>= 1u) want_mips++;
+    if (mip_count != want_mips) return false;
+
+    uint64_t want_bytes = expected_mip_payload_bytes(w, h, mip_count, is_bc7);
+    if ((uint64_t)sz != 24ULL + want_bytes) return false;
+
+    std::vector<uint8_t> data((size_t)want_bytes);
+    if (!in.read(reinterpret_cast<char*>(data.data()), (std::streamsize)want_bytes)) return false;
+
+    std::vector<D3D11_SUBRESOURCE_DATA> init_sr(mip_count);
+    size_t off = 0;
+    uint32_t mw = w, mh = h;
+    for (uint32_t lvl = 0; lvl < mip_count; ++lvl) {
+        init_sr[lvl].pSysMem = data.data() + off;
+        if (is_bc7) {
+            uint32_t bx = std::max(1u, (mw + 3u) / 4u);
+            uint32_t by = std::max(1u, (mh + 3u) / 4u);
+            init_sr[lvl].SysMemPitch = bx * 16u;
+            init_sr[lvl].SysMemSlicePitch = 0;
+            off += (size_t)bx * by * 16u;
+        } else {
+            init_sr[lvl].SysMemPitch = mw * 4u;
+            init_sr[lvl].SysMemSlicePitch = 0;
+            off += (size_t)mw * mh * 4u;
+        }
+        mw = std::max(1u, mw >> 1u);
+        mh = std::max(1u, mh >> 1u);
+    }
+
+    D3D11_TEXTURE2D_DESC td{};
+    td.Width = w; td.Height = h; td.MipLevels = mip_count; td.ArraySize = 1;
+    td.Format = is_bc7 ? DXGI_FORMAT_BC7_UNORM : DXGI_FORMAT_R8G8B8A8_UNORM;
+    td.SampleDesc.Count = 1;
+    td.Usage = D3D11_USAGE_IMMUTABLE;
+    td.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+
+    LoadedTexture lt;
+    lt.width = w; lt.height = h; lt.is_bc7 = is_bc7; lt.vram_bytes = want_bytes;
+    if (FAILED(device->CreateTexture2D(&td, init_sr.data(), &lt.tex))) return false;
+
+    D3D11_SHADER_RESOURCE_VIEW_DESC srvd{};
+    srvd.Format = td.Format;
+    srvd.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
+    srvd.Texture2D.MostDetailedMip = 0;
+    srvd.Texture2D.MipLevels = mip_count;
+    if (FAILED(device->CreateShaderResourceView(lt.tex.Get(), &srvd, &lt.srv))) return false;
+
+    out_lt = std::move(lt);
+    return true;
+}
+
 uint64_t D3D11Live2DRenderer::vram_estimate_bytes() const {
     return impl_ ? impl_->vram_total() : 0;
 }
@@ -970,9 +1225,15 @@ void D3D11Live2DRenderer::release_model_resources() {
     impl_->ss_w = impl_->ss_h = 0;
 }
 
-bool D3D11Live2DRenderer::load_textures(const std::vector<std::string>& texture_paths, uint32_t texture_scale, std::string& out_error) {
+bool D3D11Live2DRenderer::load_textures(const std::vector<std::string>& texture_paths, uint32_t texture_scale, std::string& out_error, L2dTextureLoadStats* out_stats) {
+    auto t0 = std::chrono::steady_clock::now();
+    L2dTextureLoadStats stats{};
     impl_->textures.clear();
     uint32_t div = (texture_scale == 2 || texture_scale == 4) ? texture_scale : 1u;
+
+    UINT bc7_dev_support = 0;
+    bool dev_supports_bc7 = SUCCEEDED(impl_->device->CheckFormatSupport(DXGI_FORMAT_BC7_UNORM, &bc7_dev_support))
+        && ((bc7_dev_support & D3D11_FORMAT_SUPPORT_TEXTURE2D) != 0);
 
     auto set_cs_params = [&](uint32_t a, uint32_t b, uint32_t c, uint32_t d) {
         D3D11_MAPPED_SUBRESOURCE ms{};
@@ -993,6 +1254,15 @@ bool D3D11Live2DRenderer::load_textures(const std::vector<std::string>& texture_
     };
 
     for (const auto& p : texture_paths) {
+        // Fast path: AICSBC71 pre-encoded BC7 mipmap disk cache hit (zero WIC decode, zero GPU compute!)
+        std::string cache_path = compute_bc7_cache_path(impl_->cache_root, p, div, dev_supports_bc7);
+        LoadedTexture cached_lt;
+        if (try_load_cached_bc7_texture(impl_->device.Get(), cache_path, dev_supports_bc7, cached_lt)) {
+            impl_->textures.push_back(std::move(cached_lt));
+            stats.cache_hits++;
+            continue;
+        }
+        stats.cache_misses++;
         std::wstring wp = utf8_to_wstring(p);
         ComPtr<IWICBitmapDecoder> decoder;
         if (FAILED(impl_->wic->CreateDecoderFromFilename(wp.c_str(), nullptr, GENERIC_READ, WICDecodeMetadataCacheOnLoad, &decoder))) {
@@ -1141,6 +1411,12 @@ bool D3D11Live2DRenderer::load_textures(const std::vector<std::string>& texture_
         }
 
         uint64_t total_vram = 0;
+        std::vector<uint8_t> cache_blob;
+        bool want_cache_write = !cache_path.empty();
+        if (want_cache_write) {
+            cache_blob.reserve((size_t)expected_mip_payload_bytes(tw, th, mip_count, use_bc7));
+        }
+
         for (uint32_t lvl = 0; lvl < mip_count; ++lvl) {
             if (use_bc7) {
                 uint32_t bx = std::max(1u, (mip_w[lvl] + 3u) / 4u);
@@ -1169,16 +1445,58 @@ bool D3D11Live2DRenderer::load_textures(const std::vector<std::string>& texture_
                 impl_->ctx->Dispatch((bx + 7u) / 8u, (by + 7u) / 8u, 1u);
                 clear_cs_bindings();
 
-                // Direct GPU-to-GPU 128-bit block copy into BC7_UNORM mip subresource (zero CPU readback!)
+                // Direct GPU-to-GPU 128-bit block copy into BC7_UNORM mip subresource
                 D3D11_BOX src_box{ 0u, 0u, 0u, bx, by, 1u };
                 impl_->ctx->CopySubresourceRegion(lt.tex.Get(), lvl, 0u, 0u, 0u, blk_tex.Get(), 0u, &src_box);
+
+                // Read back compact BC7 blocks (4x smaller than RGBA8) for background disk cache
+                if (want_cache_write) {
+                    D3D11_TEXTURE2D_DESC sd_st = bd;
+                    sd_st.Usage = D3D11_USAGE_STAGING;
+                    sd_st.BindFlags = 0;
+                    sd_st.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+                    ComPtr<ID3D11Texture2D> st_tex;
+                    if (SUCCEEDED(impl_->device->CreateTexture2D(&sd_st, nullptr, &st_tex))) {
+                        impl_->ctx->CopyResource(st_tex.Get(), blk_tex.Get());
+                        D3D11_MAPPED_SUBRESOURCE mapped{};
+                        if (SUCCEEDED(impl_->ctx->Map(st_tex.Get(), 0, D3D11_MAP_READ, 0, &mapped))) {
+                            size_t row_bytes = (size_t)bx * 16u;
+                            size_t old_sz = cache_blob.size();
+                            cache_blob.resize(old_sz + row_bytes * by);
+                            for (uint32_t y = 0; y < by; ++y) {
+                                std::memcpy(
+                                    cache_blob.data() + old_sz + (size_t)y * row_bytes,
+                                    (const uint8_t*)mapped.pData + (size_t)y * mapped.RowPitch,
+                                    row_bytes
+                                );
+                            }
+                            impl_->ctx->Unmap(st_tex.Get(), 0);
+                        } else {
+                            want_cache_write = false;
+                        }
+                    } else {
+                        want_cache_write = false;
+                    }
+                }
             } else {
                 total_vram += (uint64_t)mip_w[lvl] * mip_h[lvl] * 4u;
                 impl_->ctx->CopySubresourceRegion(lt.tex.Get(), lvl, 0u, 0u, 0u, mip_tex[lvl].Get(), 0u, nullptr);
+                want_cache_write = false;
             }
         }
         impl_->ctx->CSSetShader(nullptr, nullptr, 0);
         lt.vram_bytes = total_vram;
+
+        if (want_cache_write && cache_blob.size() == total_vram) {
+            Impl::CacheWriteJob job;
+            job.path = cache_path;
+            job.width = tw;
+            job.height = th;
+            job.mip_count = (uint8_t)mip_count;
+            job.format = use_bc7 ? 1 : 0;
+            job.payload = std::move(cache_blob);
+            impl_->enqueue_cache_write(std::move(job));
+        }
 
         D3D11_SHADER_RESOURCE_VIEW_DESC srvd{};
         srvd.Format = final_desc.Format;
@@ -1191,6 +1509,8 @@ bool D3D11Live2DRenderer::load_textures(const std::vector<std::string>& texture_
         }
         impl_->textures.push_back(std::move(lt));
     }
+    stats.load_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count();
+    if (out_stats) *out_stats = stats;
     return true;
 }
 
@@ -1331,6 +1651,75 @@ bool D3D11Live2DRenderer::render_to_overlay(l2d_model* model, const L2dFraming& 
     }
     impl_->swapchain->Present(1, 0);
     if (out_stats) *out_stats = st;
+    return true;
+}
+
+bool D3D11Live2DRenderer::capture_alpha_mask_bits(uint32_t grid_w, uint32_t grid_h, std::vector<uint8_t>& out_bits) {
+    if (!impl_ || !impl_->device || !impl_->ss_color_srv || grid_w == 0 || grid_h == 0 || grid_w > 256 || grid_h > 256) {
+        return false;
+    }
+    if (impl_->alpha_grid_w != grid_w || impl_->alpha_grid_h != grid_h || !impl_->alpha_rt_tex || !impl_->alpha_staging) {
+        impl_->alpha_rt_tex.Reset(); impl_->alpha_rtv.Reset(); impl_->alpha_staging.Reset();
+        D3D11_TEXTURE2D_DESC td{};
+        td.Width = grid_w; td.Height = grid_h; td.MipLevels = 1; td.ArraySize = 1;
+        td.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+        td.SampleDesc.Count = 1;
+        td.Usage = D3D11_USAGE_DEFAULT;
+        td.BindFlags = D3D11_BIND_RENDER_TARGET;
+        if (FAILED(impl_->device->CreateTexture2D(&td, nullptr, &impl_->alpha_rt_tex)) ||
+            FAILED(impl_->device->CreateRenderTargetView(impl_->alpha_rt_tex.Get(), nullptr, &impl_->alpha_rtv))) {
+            return false;
+        }
+        td.Usage = D3D11_USAGE_STAGING;
+        td.BindFlags = 0;
+        td.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+        if (FAILED(impl_->device->CreateTexture2D(&td, nullptr, &impl_->alpha_staging))) {
+            return false;
+        }
+        impl_->alpha_grid_w = grid_w;
+        impl_->alpha_grid_h = grid_h;
+    }
+
+    const float clear_zero[4] = { 0, 0, 0, 0 };
+    const float bf[4] = { 0, 0, 0, 0 };
+    D3D11_VIEWPORT vp{ 0.0f, 0.0f, (float)grid_w, (float)grid_h, 0.0f, 1.0f };
+    impl_->ctx->RSSetViewports(1, &vp);
+    ID3D11RenderTargetView* rtv = impl_->alpha_rtv.Get();
+    impl_->ctx->OMSetRenderTargets(1, &rtv, nullptr);
+    impl_->ctx->ClearRenderTargetView(rtv, clear_zero);
+    impl_->ctx->IASetInputLayout(nullptr);
+    impl_->ctx->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+    impl_->ctx->VSSetShader(impl_->vs_blit.Get(), nullptr, 0);
+    impl_->ctx->PSSetShader(impl_->ps_blit.Get(), nullptr, 0);
+    ID3D11ShaderResourceView* s0 = impl_->ss_color_srv.Get();
+    impl_->ctx->PSSetShaderResources(0, 1, &s0);
+    ID3D11SamplerState* smp = impl_->blit_sampler.Get();
+    impl_->ctx->PSSetSamplers(0, 1, &smp);
+    impl_->ctx->OMSetBlendState(impl_->blend_opaque.Get(), bf, 0xFFFFFFFF);
+    impl_->ctx->RSSetState(impl_->rs_nocull.Get());
+    DrawUniforms bu{};
+    bu.misc[0] = 1.0f;
+    impl_->update_uniforms(bu);
+    impl_->ctx->Draw(3, 0);
+
+    ID3D11ShaderResourceView* null_s = nullptr;
+    impl_->ctx->PSSetShaderResources(0, 1, &null_s);
+    impl_->ctx->CopyResource(impl_->alpha_staging.Get(), impl_->alpha_rt_tex.Get());
+
+    D3D11_MAPPED_SUBRESOURCE mapped{};
+    if (FAILED(impl_->ctx->Map(impl_->alpha_staging.Get(), 0, D3D11_MAP_READ, 0, &mapped))) return false;
+    size_t total_cells = (size_t)grid_w * grid_h;
+    out_bits.assign((total_cells + 7u) / 8u, 0u);
+    for (uint32_t y = 0; y < grid_h; ++y) {
+        const uint8_t* row = (const uint8_t*)mapped.pData + (size_t)y * mapped.RowPitch;
+        for (uint32_t x = 0; x < grid_w; ++x) {
+            if (row[x * 4 + 3] > 16u) {
+                size_t bit_idx = (size_t)y * grid_w + x;
+                out_bits[bit_idx >> 3u] |= (uint8_t)(1u << (bit_idx & 7u));
+            }
+        }
+    }
+    impl_->ctx->Unmap(impl_->alpha_staging.Get(), 0);
     return true;
 }
 

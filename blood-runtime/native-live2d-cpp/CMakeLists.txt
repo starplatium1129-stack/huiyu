@@ -67,4 +67,5 @@ target_link_libraries(huiyu-live2d-renderer PRIVATE
     user32
     gdi32
     dwmapi
+    bcrypt
 )

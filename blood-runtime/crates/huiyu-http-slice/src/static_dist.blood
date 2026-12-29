@@ -179,26 +179,234 @@ priv fn mime_for_path(path: str) -> str {
     else { "application/octet-stream" }
 }
 
-priv fn try_read_static_file(base: str, rel: str, immutable: bool) -> Option<http.Response> needs { std.sys.Fs } {
-    if base.is_empty() || rel.is_empty() { return .None }
-    let full = std.path.join(base, rel)
-    let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(full)?) } catch { std.sys.IoError { .. } => .None }
-    match data_opt {
-        .Some(bytes) => {
-            let hdrs = if immutable {
-                "Cache-Control: public, max-age=31536000, immutable\r\n"
-            } else {
-                "Cache-Control: no-cache\r\n"
+@derive(Eq, Show)
+pub struct StaticServeReq {
+    pub path: str
+    pub accept_encoding: str = ""
+    pub if_none_match: str = ""
+    pub range_header: str = ""
+    pub head_only: bool = false
+}
+
+@derive(Copy, Eq, Show)
+pub struct ByteRangeSpec {
+    pub start: u64
+    pub end: u64
+    pub valid: bool
+    pub satisfiable: bool
+}
+
+/// Parses RFC 9110 `Range: bytes=<start>-<end>` header against `total_size`.
+pub fn parse_http_byte_range(raw_range: str, total_size: u64) -> ByteRangeSpec {
+    let trimmed = raw_range.trim()
+    let low = huiyu_workspace_core.ascii_to_lower(trimmed)
+    if !low.starts_with("bytes=") {
+        return ByteRangeSpec { start: 0u64, end: 0u64, valid: false, satisfiable: false }
+    }
+    if total_size == 0u64 {
+        return ByteRangeSpec { start: 0u64, end: 0u64, valid: true, satisfiable: false }
+    }
+    let spec = trimmed[6u64..trimmed.len()].trim()
+    // Reject multi-range lists cleanly (fall back to first range only if single)
+    if spec.contains(",") {
+        return ByteRangeSpec { start: 0u64, end: 0u64, valid: false, satisfiable: false }
+    }
+    let bs = std.bytes.of_str(spec)
+    let dash_opt: Option<u64> = for i in 0u64..bs.len() {
+        if bs[i] == '-' { break .Some(i) }
+    } else {
+        .None
+    }
+    let .Some(dash) = dash_opt else {
+        return ByteRangeSpec { start: 0u64, end: 0u64, valid: false, satisfiable: false }
+    }
+    let left = spec[0u64..dash].trim()
+    let right = spec[(dash + 1u64)..spec.len()].trim()
+    if left.is_empty() && right.is_empty() {
+        return ByteRangeSpec { start: 0u64, end: 0u64, valid: false, satisfiable: false }
+    }
+    if left.is_empty() {
+        // Suffix byte range: bytes=-N
+        let suffix = try { std.num.parse_u64(right)? } catch { std.Malformed { .. } => return ByteRangeSpec { start: 0u64, end: 0u64, valid: false, satisfiable: false }, std.Overflow { .. } => return ByteRangeSpec { start: 0u64, end: 0u64, valid: false, satisfiable: false } }
+        if suffix == 0u64 {
+            return ByteRangeSpec { start: 0u64, end: 0u64, valid: true, satisfiable: false }
+        }
+        let s = if suffix >= total_size { 0u64 } else { total_size - suffix }
+        return ByteRangeSpec { start: s, end: total_size - 1u64, valid: true, satisfiable: true }
+    }
+    let s = try { std.num.parse_u64(left)? } catch { std.Malformed { .. } => return ByteRangeSpec { start: 0u64, end: 0u64, valid: false, satisfiable: false }, std.Overflow { .. } => return ByteRangeSpec { start: 0u64, end: 0u64, valid: false, satisfiable: false } }
+    if s >= total_size {
+        return ByteRangeSpec { start: s, end: 0u64, valid: true, satisfiable: false }
+    }
+    if right.is_empty() {
+        // Open-ended range `bytes=start-`: cap chunk at 4 MiB for smooth browser video seeking
+        let max_end = s + 4194303u64
+        let e = if max_end >= total_size { total_size - 1u64 } else { max_end }
+        return ByteRangeSpec { start: s, end: e, valid: true, satisfiable: true }
+    }
+    let e_raw = try { std.num.parse_u64(right)? } catch { std.Malformed { .. } => return ByteRangeSpec { start: 0u64, end: 0u64, valid: false, satisfiable: false }, std.Overflow { .. } => return ByteRangeSpec { start: 0u64, end: 0u64, valid: false, satisfiable: false } }
+    if e_raw < s {
+        return ByteRangeSpec { start: s, end: e_raw, valid: true, satisfiable: false }
+    }
+    let e = if e_raw >= total_size { total_size - 1u64 } else { e_raw }
+    ByteRangeSpec { start: s, end: e, valid: true, satisfiable: true }
+}
+
+@derive(Eq, Show)
+pub struct RangeFileReq {
+    pub full_path: str
+    pub mime: str
+    pub cache_hdr: str
+    pub range_hdr: str = ""
+    pub if_none_match: str = ""
+    pub head_only: bool = false
+}
+
+/// Serves a local file with true RFC 9110 `Range` (`206 Partial Content` / `416`),
+/// constant-RAM seeked reads (`huiyu_net_read_file_range`), and `ETag`/`If-None-Match` (`304`).
+pub fn serve_file_with_range(r: RangeFileReq) -> Option<http.Response> needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
+    let .Some((total_size, mtime)) = huiyu_net_ffi.NetRuntime.file_stat_mtime(r.full_path) else {
+        return .None
+    }
+    let etag = "\"hy-${total_size}-${mtime}\""
+    if !r.if_none_match.is_empty() && r.if_none_match.trim() == etag {
+        return .Some(http.Response {
+            status: 304u16,
+            content_type: r.mime.clone(),
+            headers: "${r.cache_hdr}ETag: ${etag}\r\nAccept-Ranges: bytes\r\n",
+            body: http.Body.Bytes([]),
+        })
+    }
+    if !r.range_hdr.trim().is_empty() {
+        let br = parse_http_byte_range(r.range_hdr, total_size)
+        if br.valid {
+            if !br.satisfiable {
+                return .Some(http.Response {
+                    status: 416u16,
+                    content_type: "text/plain; charset=utf-8",
+                    headers: "Content-Range: bytes */${total_size}\r\nAccept-Ranges: bytes\r\n",
+                    body: http.Body.Bytes([]),
+                })
             }
-            .Some(http.Response {
-                status: 200u16,
-                content_type: mime_for_path(rel),
+            let slice_len = br.end - br.start + 1u64
+            let hdrs = "${r.cache_hdr}ETag: ${etag}\r\nAccept-Ranges: bytes\r\nContent-Range: bytes ${br.start}-${br.end}/${total_size}\r\n"
+            if r.head_only {
+                return .Some(http.Response {
+                    status: 206u16,
+                    content_type: r.mime.clone(),
+                    headers: hdrs,
+                    body: http.Body.Bytes([]),
+                })
+            }
+            let read_res: Option<Vec<u8>> = try {
+                let (chunk, _) = huiyu_net_ffi.NetRuntime.read_file_range(r.full_path, br.start, slice_len)?
+                .Some(chunk)
+            } catch {
+                huiyu_net_ffi.NetError { .. } => .None
+            }
+            let .Some(bytes) = read_res else { return .None }
+            return .Some(http.Response {
+                status: 206u16,
+                content_type: r.mime.clone(),
                 headers: hdrs,
                 body: http.Body.Bytes(move bytes),
             })
         }
-        .None => .None
     }
+    let hdrs = "${r.cache_hdr}ETag: ${etag}\r\nAccept-Ranges: bytes\r\n"
+    if r.head_only {
+        return .Some(http.Response {
+            status: 200u16,
+            content_type: r.mime.clone(),
+            headers: hdrs,
+            body: http.Body.Bytes([]),
+        })
+    }
+    let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(r.full_path)?) } catch { std.sys.IoError { .. } => .None }
+    let .Some(bytes) = data_opt else { return .None }
+    .Some(http.Response {
+        status: 200u16,
+        content_type: r.mime.clone(),
+        headers: hdrs,
+        body: http.Body.Bytes(move bytes),
+    })
+}
+
+priv fn try_read_static_file_ex(
+    base: str,
+    rel: str,
+    immutable: bool,
+    req: StaticServeReq,
+) -> Option<http.Response> needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
+    if base.is_empty() || rel.is_empty() { return .None }
+    let full = std.path.join(base, rel)
+    let cache_hdr = if immutable {
+        "Cache-Control: public, max-age=31536000, immutable\r\n"
+    } else {
+        "Cache-Control: no-cache\r\n"
+    }
+    let mime = mime_for_path(rel)
+
+    // Precompressed Brotli / Gzip negotiation (skip when client asks for a raw byte Range)
+    if req.range_header.trim().is_empty() {
+        let ae_low = huiyu_workspace_core.ascii_to_lower(req.accept_encoding)
+        let enc_path = ""
+        let enc_name = ""
+        if ae_low.contains("br") {
+            let br_cand = "${full}.br"
+            if huiyu_net_ffi.NetRuntime.file_stat_mtime(br_cand) is .Some(_) {
+                enc_path = br_cand
+                enc_name = "br"
+            }
+        }
+        if enc_name.is_empty() && ae_low.contains("gzip") {
+            let gz_cand = "${full}.gz"
+            if huiyu_net_ffi.NetRuntime.file_stat_mtime(gz_cand) is .Some(_) {
+                enc_path = gz_cand
+                enc_name = "gzip"
+            }
+        }
+        if !enc_name.is_empty() {
+            if huiyu_net_ffi.NetRuntime.file_stat_mtime(enc_path) is .Some((sz, mt)) {
+                let etag = "\"hy-${sz}-${mt}-${enc_name}\""
+                let hdrs = "${cache_hdr}Content-Encoding: ${enc_name}\r\nVary: Accept-Encoding\r\nETag: ${etag}\r\n"
+                if !req.if_none_match.is_empty() && req.if_none_match.trim() == etag {
+                    return .Some(http.Response {
+                        status: 304u16,
+                        content_type: mime.clone(),
+                        headers: hdrs,
+                        body: http.Body.Bytes([]),
+                    })
+                }
+                if req.head_only {
+                    return .Some(http.Response {
+                        status: 200u16,
+                        content_type: mime.clone(),
+                        headers: hdrs,
+                        body: http.Body.Bytes([]),
+                    })
+                }
+                let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(enc_path)?) } catch { std.sys.IoError { .. } => .None }
+                if data_opt is .Some(bytes) {
+                    return .Some(http.Response {
+                        status: 200u16,
+                        content_type: mime.clone(),
+                        headers: hdrs,
+                        body: http.Body.Bytes(move bytes),
+                    })
+                }
+            }
+        }
+    }
+
+    serve_file_with_range(RangeFileReq {
+        full_path: full,
+        mime,
+        cache_hdr,
+        range_hdr: req.range_header.clone(),
+        if_none_match: req.if_none_match.clone(),
+        head_only: req.head_only,
+    })
 }
 
 priv fn strip_image_ext(rel: str) -> Option<(str, str)> {
@@ -218,26 +426,26 @@ priv fn strip_image_ext(rel: str) -> Option<(str, str)> {
     }
 }
 
-priv fn try_image_with_siblings(base: str, rel: str) -> Option<http.Response> needs { std.sys.Fs } {
+priv fn try_image_with_siblings(base: str, rel: str, req: StaticServeReq) -> Option<http.Response> needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
     if base.is_empty() || rel.is_empty() { return .None }
-    if try_read_static_file(base, rel, false) is .Some(r) { return .Some(r) }
+    if try_read_static_file_ex(base, rel, false, req) is .Some(r) { return .Some(r) }
     let .Some((stem, orig_ext)) = strip_image_ext(rel) else { return .None }
     let alts: [str; 4] = [".webp", ".avif", ".png", ".jpg"]
     for i in 0u64..4u64 {
         let ext = alts[i]
         if ext == orig_ext { continue }
-        if try_read_static_file(base, "${stem}${ext}", false) is .Some(r) {
+        if try_read_static_file_ex(base, "${stem}${ext}", false, req) is .Some(r) {
             return .Some(r)
         }
     }
     .None
 }
 
-priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req_path: str) -> Option<http.Response> needs { std.sys.Fs } {
-    if req_path.starts_with("/api/") {
+priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req: StaticServeReq) -> Option<http.Response> needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
+    if req.path.starts_with("/api/") {
         return .None
     }
-    let decoded = static_path_decode(req_path)
+    let decoded = static_path_decode(req.path)
     let clean = if decoded == "/" || decoded.is_empty() {
         "index.html"
     } else if decoded.starts_with("/") {
@@ -248,7 +456,7 @@ priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req_path: str) -> Option<
     if clean == "api" || clean.starts_with("api/") {
         if clean.starts_with("api/live2d-local/") {
             let rel = clean[17u64..clean.len()].clone()
-            if try_read_static_file(cfg.live2d_imports_root, rel, false) is .Some(r) {
+            if try_read_static_file_ex(cfg.live2d_imports_root, rel, false, req) is .Some(r) {
                 return .Some(r)
             }
         }
@@ -261,7 +469,7 @@ priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req_path: str) -> Option<
     if clean.starts_with("assets/live2d-current/") {
         let rel = clean[22u64..clean.len()].clone()
         let l2d_root = if !cfg.assets_root.is_empty() { std.path.join(cfg.assets_root, "live2d") } else { "" }
-        if try_read_static_file(l2d_root, rel, false) is .Some(r) { return .Some(r) }
+        if try_read_static_file_ex(l2d_root, rel, false, req) is .Some(r) { return .Some(r) }
         return .None
     }
     if clean.starts_with("assets/") {
@@ -270,38 +478,38 @@ priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req_path: str) -> Option<
         if low_rel.starts_with("live2d-candidates/") || low_rel == "live2d-candidates" {
             return .None
         }
-        if try_image_with_siblings(cfg.assets_root, rel) is .Some(r) { return .Some(r) }
-        if try_image_with_siblings(cfg.portraits_assets_root, rel) is .Some(r) { return .Some(r) }
-        if try_image_with_siblings(cfg.dist_root, clean) is .Some(r) { return .Some(r) }
+        if try_image_with_siblings(cfg.assets_root, rel, req) is .Some(r) { return .Some(r) }
+        if try_image_with_siblings(cfg.portraits_assets_root, rel, req) is .Some(r) { return .Some(r) }
+        if try_image_with_siblings(cfg.dist_root, clean, req) is .Some(r) { return .Some(r) }
         return .None
     }
     if clean.starts_with("data/") {
         let rel = clean[5u64..clean.len()].clone()
         if rel.starts_with("l10n/") {
-            if try_read_static_file(cfg.app_data_root, rel, false) is .Some(r) { return .Some(r) }
+            if try_read_static_file_ex(cfg.app_data_root, rel, false, req) is .Some(r) { return .Some(r) }
         }
-        if try_read_static_file(cfg.content_data_root, rel, false) is .Some(r) { return .Some(r) }
-        if try_read_static_file(cfg.app_data_root, rel, false) is .Some(r) { return .Some(r) }
+        if try_read_static_file_ex(cfg.content_data_root, rel, false, req) is .Some(r) { return .Some(r) }
+        if try_read_static_file_ex(cfg.app_data_root, rel, false, req) is .Some(r) { return .Some(r) }
         return .None
     }
     if clean.starts_with("scene-showcase/") {
         let rel = clean[15u64..clean.len()].clone()
-        if try_read_static_file(cfg.showcase_root, rel, false) is .Some(r) { return .Some(r) }
-        if try_read_static_file(cfg.showcase_fallback_root, rel, false) is .Some(r) { return .Some(r) }
+        if try_read_static_file_ex(cfg.showcase_root, rel, false, req) is .Some(r) { return .Some(r) }
+        if try_read_static_file_ex(cfg.showcase_fallback_root, rel, false, req) is .Some(r) { return .Some(r) }
         return .None
     }
     if clean.starts_with("character-references/") {
         let rel = clean[21u64..clean.len()].clone()
-        if try_read_static_file(cfg.char_refs_root, rel, false) is .Some(r) { return .Some(r) }
+        if try_read_static_file_ex(cfg.char_refs_root, rel, false, req) is .Some(r) { return .Some(r) }
         return .None
     }
     if clean == "favicon.ico" || clean == "favicon.svg" {
-        if try_read_static_file(cfg.dist_root, clean, false) is .Some(r) { return .Some(r) }
-        if try_read_static_file(cfg.assets_root, clean, false) is .Some(r) { return .Some(r) }
+        if try_read_static_file_ex(cfg.dist_root, clean, false, req) is .Some(r) { return .Some(r) }
+        if try_read_static_file_ex(cfg.assets_root, clean, false, req) is .Some(r) { return .Some(r) }
     }
 
     let is_immutable = clean.starts_with("_app/")
-    if try_read_static_file(cfg.dist_root, clean, is_immutable) is .Some(r) {
+    if try_read_static_file_ex(cfg.dist_root, clean, is_immutable, req) is .Some(r) {
         return .Some(r)
     }
 
@@ -311,7 +519,7 @@ priv fn serve_from_assets_cfg(cfg: StaticAssetsConfig, req_path: str) -> Option<
         && !clean.starts_with("src/")
         && !clean.starts_with("css/")
     {
-        return try_read_static_file(cfg.dist_root, "index.html", false)
+        return try_read_static_file_ex(cfg.dist_root, "index.html", false, req)
     }
     .None
 }
@@ -323,23 +531,29 @@ const ROUTE_STATIC_HEAD_CATCHALL: u32 = 10504u32
 
 pub service StaticDist {
     fn try_serve(req_path: str) -> Option<http.Response>
+    fn try_serve_req(req: StaticServeReq) -> Option<http.Response>
 }
 
 pub layer StaticDist.None: StaticDist {
-    fn try_serve(_req_path: str) -> Option<http.Response> {
-        .None
+    fn try_serve(_req_path: str) -> Option<http.Response> { .None }
+    fn try_serve_req(_req: StaticServeReq) -> Option<http.Response> { .None }
+}
+
+pub layer StaticDist.Dir(dist_root: str): StaticDist needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
+    fn try_serve(req_path: str) -> Option<http.Response> {
+        serve_from_assets_cfg(StaticAssetsConfig { dist_root: dist_root.clone() }, StaticServeReq { path: req_path.clone() })
+    }
+    fn try_serve_req(req: StaticServeReq) -> Option<http.Response> {
+        serve_from_assets_cfg(StaticAssetsConfig { dist_root: dist_root.clone() }, req)
     }
 }
 
-pub layer StaticDist.Dir(dist_root: str): StaticDist needs { std.sys.Fs } {
+pub layer StaticDist.Full(cfg: StaticAssetsConfig): StaticDist needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
     fn try_serve(req_path: str) -> Option<http.Response> {
-        serve_from_assets_cfg(StaticAssetsConfig { dist_root: dist_root.clone() }, req_path)
+        serve_from_assets_cfg(cfg, StaticServeReq { path: req_path.clone() })
     }
-}
-
-pub layer StaticDist.Full(cfg: StaticAssetsConfig): StaticDist needs { std.sys.Fs } {
-    fn try_serve(req_path: str) -> Option<http.Response> {
-        serve_from_assets_cfg(cfg, req_path)
+    fn try_serve_req(req: StaticServeReq) -> Option<http.Response> {
+        serve_from_assets_cfg(cfg, req)
     }
 }
 
@@ -354,15 +568,32 @@ pub fn handle_static_route(
     meta: http.RequestMeta,
     mut req: http.Request,
 ) -> Option<http.Outcome> needs { StaticDist } {
+    let ae = req.header("accept-encoding") ?? ""
+    let inm = req.header("if-none-match") ?? ""
+    let rng = req.header("range") ?? ""
     if meta.route_id == ROUTE_STATIC_ROOT || meta.route_id == ROUTE_STATIC_HEAD_ROOT {
-        return match StaticDist.try_serve("/") {
+        let sreq = StaticServeReq {
+            path: "/",
+            accept_encoding: ae,
+            if_none_match: inm,
+            range_header: rng,
+            head_only: meta.route_id == ROUTE_STATIC_HEAD_ROOT,
+        }
+        return match StaticDist.try_serve_req(sreq) {
             .Some(resp) => .Some(.Reply(resp))
             .None => .Some(.Reply(http.Response.error_json(404u16, "DIST_NOT_ENABLED", "static dist not configured")))
         }
     }
     if meta.route_id == ROUTE_STATIC_CATCHALL || meta.route_id == ROUTE_STATIC_HEAD_CATCHALL {
         let rel = req.param(0u64) ?? ""
-        return match StaticDist.try_serve(rel) {
+        let sreq = StaticServeReq {
+            path: rel,
+            accept_encoding: ae,
+            if_none_match: inm,
+            range_header: rng,
+            head_only: meta.route_id == ROUTE_STATIC_HEAD_CATCHALL,
+        }
+        return match StaticDist.try_serve_req(sreq) {
             .Some(resp) => .Some(.Reply(resp))
             .None => .Some(.Reply(http.Response.error_json(404u16, "NOT_FOUND", "resource not found")))
         }
