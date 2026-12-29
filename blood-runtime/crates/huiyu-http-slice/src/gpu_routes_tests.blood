@@ -67,6 +67,9 @@ test "SdRenderService rejects invalid params, Remacri, missing model weights, an
         huiyu_gpu_ffi.GpuRuntime.Native,
         huiyu_sd_cpp_ffi.SdCppNative,
         huiyu_sd_cpp_ffi.SdRuntime.Native,
+        huiyu_ort_ffi.OrtNative,
+        huiyu_ort_ffi.OrtRuntime.Native,
+        OrtService.Live,
     } {
         let tmp = std.r#test.TempDir.with_prefix("huiyu-sd-strict-")?
         defer close_temp_dir(move tmp)

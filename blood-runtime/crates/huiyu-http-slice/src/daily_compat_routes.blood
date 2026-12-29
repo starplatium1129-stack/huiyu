@@ -1431,9 +1431,13 @@ pub layer DailyCompatService.Live: DailyCompatService
         if !dc_file_exists(media_path) {
             return http.Response.error_json(404u16, "MEDIA_NOT_FOUND", "workspace media not found")
         }
+        let pp = resolve_pixai_model_paths(PixaiPathQuery {})
         let ort_req = OrtPixaiTagRequest {
             image_path: media_path,
             threshold: req.threshold,
+            runtime_dir: resolve_ort_runtime_dir(""),
+            model_path: pp.model_path,
+            tags_path: pp.tags_path,
         }
         let ort_res: Result<OrtPixaiTagResponse, huiyu_ort_ffi.OrtError> = try {
             OrtService.run_pixai_tag(ort_req)?
@@ -1479,7 +1483,7 @@ pub fn register_daily_compat_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Post, "/api/workspace/media-capabilities", ROUTE_WS_MEDIA_CAPS)?
     b.add(.Post, "/api/workspace/video-images", ROUTE_WS_VIDEO_IMAGES)?
     b.add(.Get, "/api/workspace/storage-diagnostics/summary", ROUTE_WS_STORAGE_DIAG_SUMMARY)?
-    b.add(.Post, "/api/workspace/interrogate", ROUTE_WS_INTERROGATE)?
+    b.add_with_plan(.Post, "/api/workspace/interrogate", ROUTE_WS_INTERROGATE, http.BodyPlan.Worker {})?
 }
 
 pub fn handle_daily_compat_route(

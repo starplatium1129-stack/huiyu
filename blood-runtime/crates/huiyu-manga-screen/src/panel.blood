@@ -1,0 +1,253 @@
+namespace huiyu_manga_screen
+
+@derive(Copy, Eq, Show)
+pub struct LevelsOptions {
+    pub black: f64 = 0.2
+    pub white: f64 = 0.7
+    pub gamma: f64 = 1.3
+}
+
+@derive(Eq, Show)
+pub struct PanelOptions {
+    pub frame: str = "original"
+    pub crop_x: f64 = 0.5
+    pub crop_y: f64 = 0.4
+    pub border: u64 = 5u64
+    pub margin: u64 = 60u64
+    pub paper: str = "white"
+    pub ink: f64 = 0.5
+}
+
+/// Exact BT.601 black/white/gamma levels adjustment matching `manga_screen_rs.rs::levels`.
+@overflow(wrap)
+pub fn levels_adjust(rgb: [u8], size: Size, opts: LevelsOptions) -> Vec<f32> needs { std.tasks.Tasks } {
+    let n = size.len()
+    let black = opts.black.to_f32()
+    let raw_range = opts.white - opts.black
+    let range = (if raw_range > 0.001 { raw_range } else { 0.001 }).to_f32()
+    let inv_gamma = (1.0 / opts.gamma).to_f32()
+    let out = Vec.filled<f32>(n, 0.0f32)
+    if n < 32_768 || size.h <= 1 {
+        for i in 0..n {
+            let p = i * 3
+            let r = rgb[p].to_f32() / 255.0f32
+            let g = rgb[p + 1].to_f32() / 255.0f32
+            let b = rgb[p + 2].to_f32() / 255.0f32
+            let v = std.f32.clamp((0.299f32 * r + 0.587f32 * g + 0.114f32 * b - black) / range, 0.0f32, 1.0f32)
+            out[i] = std.f32.pow(v, inv_gamma)
+        }
+        return out
+    }
+    let w = size.w
+    let band = choose_band(size.h, n)
+    std.tasks.par_for_chunks_mut(mut out, band * w) { chunk_idx, mut dst =>
+        let base_px = chunk_idx * band * w
+        let count = dst.len()
+        for i in 0..count {
+            let p = (base_px + i) * 3
+            let r = rgb[p].to_f32() / 255.0f32
+            let g = rgb[p + 1].to_f32() / 255.0f32
+            let b = rgb[p + 2].to_f32() / 255.0f32
+            let v = std.f32.clamp((0.299f32 * r + 0.587f32 * g + 0.114f32 * b - black) / range, 0.0f32, 1.0f32)
+            dst[i] = std.f32.pow(v, inv_gamma)
+        }
+    }
+    out
+}
+
+/// Computes cropped panel dimensions for named manga aspect frames.
+pub fn panel_crop_size(size: Size, frame: str) -> Size {
+    let ratio: Option<f64> = if frame == "4:3 wide" {
+        .Some(4.0 / 3.0)
+    } else if frame == "16:9 wide" {
+        .Some(16.0 / 9.0)
+    } else if frame == "3:4 tall" {
+        .Some(3.0 / 4.0)
+    } else if frame == "1:1" {
+        .Some(1.0)
+    } else {
+        .None
+    }
+    let .Some(r) = ratio else { return size }
+    let w_f = size.w.to_f64()
+    let h_f = size.h.to_f64()
+    if w_f / h_f <= r {
+        let ch = std.f64.round_ties_even(w_f / r).to_u64()
+        Size { w: size.w, h: min_u64(max_u64(ch, 1), size.h) }
+    } else {
+        let cw = std.f64.round_ties_even(h_f * r).to_u64()
+        Size { w: min_u64(max_u64(cw, 1), size.w), h: size.h }
+    }
+}
+
+/// Crops `ink` (`1` = black ink, `0` = white paper) into panel frame with border & outer margin.
+pub fn cut_panel(
+    ink: [u8],
+    size: Size,
+    crop: Size,
+    crop_x: f64,
+    crop_y: f64,
+    border: u64,
+    margin: u64,
+) -> (Vec<u8>, Size) {
+    let left = std.f64.round_ties_even(sat_sub(size.w, crop.w).to_f64() * crop_x).to_u64()
+    let top = std.f64.round_ties_even(sat_sub(size.h, crop.h).to_f64() * crop_y).to_u64()
+    let out_size = Size { w: crop.w + 2 * margin, h: crop.h + 2 * margin }
+    let framed = Vec.filled<u8>(out_size.len(), 0u8)
+    let right_border_start = sat_sub(crop.w, border)
+    let bottom_border_start = sat_sub(crop.h, border)
+    for y in 0..crop.h {
+        let dst_row = (y + margin) * out_size.w + margin
+        if y < border || y >= bottom_border_start {
+            for x in 0..crop.w {
+                framed[dst_row + x] = 1u8
+            }
+        } else {
+            let src_row = (y + top) * size.w + left
+            for x in 0..crop.w {
+                if x < border || x >= right_border_start {
+                    framed[dst_row + x] = 1u8
+                } else {
+                    framed[dst_row + x] = ink[src_row + x]
+                }
+            }
+        }
+    }
+    (framed, out_size)
+}
+
+@overflow(wrap)
+priv fn hash_normal_sample(x: u64, y: u64, seed: u64) -> f32 {
+    // Fast deterministic Irwin-Hall ~N(0,1) texture sample (zero heap RNG overhead)
+    let h1 = ((x * 0x9E3779B97F4A7C15u64) ^ (y * 0xBF58476D1CE4E5B9u64) ^ seed) * 0x94D049BB133111EBu64
+    let h2 = (h1 ^ (h1 >> 31)) * 0xD6E8FEB86659FD93u64
+    let u0 = ((h1 & 0xFFFFu64).to_f32()) / 65535.0f32
+    let u1 = (((h1 >> 16) & 0xFFFFu64).to_f32()) / 65535.0f32
+    let u2 = (((h1 >> 32) & 0xFFFFu64).to_f32()) / 65535.0f32
+    let u3 = ((h2 & 0xFFFFu64).to_f32()) / 65535.0f32
+    let u4 = (((h2 >> 16) & 0xFFFFu64).to_f32()) / 65535.0f32
+    let u5 = (((h2 >> 32) & 0xFFFFu64).to_f32()) / 65535.0f32
+    (u0 + u1 + u2 + u3 + u4 + u5 - 3.0f32) * 1.41421356f32
+}
+
+/// Renders printed manga look (`white` / `off-white` / `cream` paper + ink bleed/strength) into RGB8.
+@overflow(wrap)
+pub fn print_look_rgb8(
+    ink: [u8],
+    size: Size,
+    paper: str,
+    strength: f32,
+    k: f64,
+) -> Vec<u8> needs { std.tasks.Tasks } {
+    let n = size.len()
+    let base_r: f32 = if paper == "off-white" { 251.0f32 } else if paper == "cream" { 246.0f32 } else { 255.0f32 }
+    let base_g: f32 = if paper == "off-white" { 250.0f32 } else if paper == "cream" { 243.0f32 } else { 255.0f32 }
+    let base_b: f32 = if paper == "off-white" { 247.0f32 } else if paper == "cream" { 236.0f32 } else { 255.0f32 }
+    let fibre: f32 = if paper == "off-white" { 1.5f32 } else if paper == "cream" { 3.0f32 } else { 0.0f32 }
+
+    let alpha = Vec.filled<f32>(n, 0.0f32)
+    for i in 0..n {
+        alpha[i] = if ink[i] != 0u8 { 1.0f32 } else { 0.0f32 }
+    }
+    if strength > 0.0f32 {
+        let blurred = gaussian(alpha.view_of(), size, 0.6 * k * strength.to_f64())
+        let w = size.w
+        let cell = max_u64((16.0 * k).to_u64(), 1)
+        let gw = (w + cell - 1) / cell + 1
+        let gh = (size.h + cell - 1) / cell + 1
+        let grid = Vec.filled<f32>(gw * gh, 1.0f32)
+        for gy in 0..gh {
+            let grow = gy * gw
+            for gx in 0..gw {
+                let density = hash_normal_sample(gx, gy, 0xA511E9B3u64)
+                grid[grow + gx] = 1.0f32 - 0.05f32 * strength * (0.5f32 + 0.5f32 * std.f32.tanh(density))
+            }
+        }
+        for y in 0..size.h {
+            let row = y * w
+            let grow = (y / cell) * gw
+            for x in 0..w {
+                let a = std.f32.clamp((blurred[row + x] - 0.35f32) / 0.4f32, 0.0f32, 1.0f32)
+                alpha[row + x] = a * grid[grow + (x / cell)]
+            }
+        }
+    }
+
+    let out = Vec.filled<u8>(n * 3, 255u8)
+    let w = size.w
+    let ink_r = 26.0f32 * strength
+    let ink_g = 25.0f32 * strength
+    let ink_b = 28.0f32 * strength
+    for y in 0..size.h {
+        let row = y * w
+        let fy = y / 2
+        let cached_fx: u64 = 0xFFFFFFFFFFFFFFFFu64
+        let cached_noise: f32 = 0.0f32
+        for x in 0..w {
+            let idx = row + x
+            let a = alpha[idx]
+            let inv_a = 1.0f32 - a
+            let noise_val = if fibre > 0.0f32 {
+                let fx = x / 2
+                if fx != cached_fx {
+                    cached_fx = fx
+                    cached_noise = fibre * hash_normal_sample(fx, fy, 0xC6A4A793u64)
+                }
+                cached_noise
+            } else {
+                0.0f32
+            }
+            let r = std.f32.round_ties_even(std.f32.clamp((base_r + noise_val) * inv_a + ink_r * a, 0.0f32, 255.0f32)).to_u8()
+            let g = std.f32.round_ties_even(std.f32.clamp((base_g + noise_val) * inv_a + ink_g * a, 0.0f32, 255.0f32)).to_u8()
+            let b = std.f32.round_ties_even(std.f32.clamp((base_b + noise_val) * inv_a + ink_b * a, 0.0f32, 255.0f32)).to_u8()
+            let p = idx * 3
+            out[p] = r
+            out[p + 1] = g
+            out[p + 2] = b
+        }
+    }
+    out
+}
+
+/// Converts external RGB pen-lines image into `[0..1]` pen stroke intensity (`black_on_white`: dark=stroke).
+pub fn external_pen_map(
+    rgb: [u8],
+    src_size: Size,
+    dst_size: Size,
+    polarity: str,
+) -> Vec<f32> {
+    let black_lines = polarity == "black-on-white"
+    let src_n = src_size.len()
+    let raw = Vec.filled<f32>(src_n, 0.0f32)
+    for i in 0..src_n {
+        let p = i * 3
+        let mean = (rgb[p].to_f32() + rgb[p + 1].to_f32() + rgb[p + 2].to_f32()) / 765.0f32
+        raw[i] = if black_lines { 1.0f32 - mean } else { mean }
+    }
+    if src_size.w == dst_size.w && src_size.h == dst_size.h {
+        return raw
+    }
+    let out = Vec.filled<f32>(dst_size.len(), 0.0f32)
+    for y in 0..dst_size.h {
+        let sy = (y.to_f64() + 0.5) * src_size.h.to_f64() / dst_size.h.to_f64() - 0.5
+        let sy_c = if sy < 0.0 { 0.0 } else if sy > (src_size.h - 1).to_f64() { (src_size.h - 1).to_f64() } else { sy }
+        let y0 = std.f64.floor(sy_c).to_u64()
+        let y1 = min_u64(y0 + 1, src_size.h - 1)
+        let fy = (sy_c - y0.to_f64()).to_f32()
+        for x in 0..dst_size.w {
+            let sx = (x.to_f64() + 0.5) * src_size.w.to_f64() / dst_size.w.to_f64() - 0.5
+            let sx_c = if sx < 0.0 { 0.0 } else if sx > (src_size.w - 1).to_f64() { (src_size.w - 1).to_f64() } else { sx }
+            let x0 = std.f64.floor(sx_c).to_u64()
+            let x1 = min_u64(x0 + 1, src_size.w - 1)
+            let fx = (sx_c - x0.to_f64()).to_f32()
+            let v00 = raw[y0 * src_size.w + x0]
+            let v10 = raw[y0 * src_size.w + x1]
+            let v01 = raw[y1 * src_size.w + x0]
+            let v11 = raw[y1 * src_size.w + x1]
+            let top = v00 * (1.0f32 - fx) + v10 * fx
+            let bot = v01 * (1.0f32 - fx) + v11 * fx
+            out[y * dst_size.w + x] = top * (1.0f32 - fy) + bot * fy
+        }
+    }
+    out
+}

@@ -1,0 +1,907 @@
+namespace huiyu_http_slice
+
+// Real async MangaScreen + DirectML MangaLine job engine powering:
+//   POST   /api/manga/jobs
+//   GET    /api/manga/requests/{key}
+//   DELETE /api/manga/requests/{key}
+//   GET    /api/manga/jobs/{id}
+//   DELETE /api/manga/jobs/{id}
+//   GET    /api/manga/jobs/{id}/result
+//   GET    /api/manga/jobs/{id}/lineart
+// Matches `runtime-rs/crates/huiyu-images/src/manga.rs` + `manga_screen_rs.rs` + `manga-screen.json`.
+// DirectML MangaLine runs asynchronously on the dedicated Win32 ORT worker thread (0 ms WSAPoll block),
+// and pure Blood `huiyu_manga_screen` executes the levels/halftone/panel stages cleanly.
+
+const MAX_CACHED_MANGA_JOBS: u64 = 12u64
+
+@derive(Eq, Show)
+pub struct MangaJobSpec {
+    pub operation: str
+    pub init_image: str
+    pub pen_lines: Option<str>
+    pub pen_lines_polarity: str
+    pub pen_lines_fit: str
+    pub auto_lines: bool
+    pub has_levels: bool
+    pub levels: huiyu_manga_screen.LevelsOptions
+    pub has_finish: bool
+    pub finish_white_point: f64
+    pub finish_black_point: f64
+    pub finish_light_tone: f32
+    pub finish_dark_tone: f32
+    pub finish_gradation: f32
+    pub finish_white_lines: f64
+    pub finish_pen_threshold: f32
+    pub finish_screen_lines: f64
+    pub has_panel: bool
+    pub panel: huiyu_manga_screen.PanelOptions
+}
+
+@derive(Eq, Show)
+pub struct MangaJobSnapshot {
+    pub job_id: str
+    pub request_key: str
+    pub operation: str
+    pub status: str
+    pub progress: f64
+    pub current_node: str
+    pub device: str
+    pub width: u32
+    pub height: u32
+    pub elapsed_ms: u64
+    pub lineart_ms: u64
+    pub screen_ms: u64
+    pub result_available: bool
+    pub lineart_available: bool
+    pub error: str
+}
+
+priv linear struct ActiveMangaJob {
+    pub job_id: str
+    pub request_key: str
+    pub spec: MangaJobSpec
+    pub src_rgb: Vec<u8>
+    pub src_w: u32
+    pub src_h: u32
+    pub ext_pen: Option<Vec<f32>>
+    pub ort_job_id: u64
+    pub lease: Option<huiyu_gpu_ffi.VramLease>
+    pub started_ns: u64
+    pub cancelled: bool
+}
+
+priv linear struct MangaJobStore {
+    pub next_seq: u64
+    pub active: Vec<ActiveMangaJob>
+    pub snapshots: Map<str, MangaJobSnapshot>
+    pub by_key: Map<str, str>
+    pub results: Map<str, Vec<u8>>
+    pub linearts: Map<str, Vec<u8>>
+    pub result_order: Vec<str>
+}
+
+priv fn new_manga_job_shared() -> std.sync.Shared<std.sync.Mutex<MangaJobStore>> {
+    std.sync.Shared.new_mutex<MangaJobStore>(MangaJobStore {
+        next_seq: 1u64,
+        active: Vec.new_linear<ActiveMangaJob>(),
+        snapshots: Map.new<str, MangaJobSnapshot>(),
+        by_key: Map.new<str, str>(),
+        results: Map.new<str, Vec<u8>>(),
+        linearts: Map.new<str, Vec<u8>>(),
+        result_order: [],
+    })
+}
+
+priv fn release_manga_job_shared(
+    move shared: std.sync.Shared<std.sync.Mutex<MangaJobStore>>,
+) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime } {
+    std.sync.Shared.release_mutex_with(move shared) { move st =>
+        let MangaJobStore { active, .. } = st
+        Vec.drain_with(move active) { move j =>
+            let ActiveMangaJob { ort_job_id, lease, .. } = j
+            if ort_job_id > 0u64 {
+                let _ = huiyu_ort_ffi.OrtRuntime.cancel_async(ort_job_id)
+            }
+            match lease {
+                .Some(l) => huiyu_gpu_ffi.VramLease.release(move l)
+                .None => {}
+            }
+        }
+    }
+}
+
+priv fn cache_manga_png(mut st: MangaJobStore, jid: str, move png: Vec<u8>, is_lineart: bool) {
+    if is_lineart {
+        st.linearts.insert(jid.clone(), move png)
+    } else {
+        st.results.insert(jid.clone(), move png)
+        st.result_order.push(jid.clone())
+        while st.result_order.len() > MAX_CACHED_MANGA_JOBS {
+            let evict_id = st.result_order[0u64].clone()
+            let next: Vec<str> = Vec.with_capacity(st.result_order.len())
+            for i in 1u64..st.result_order.len() {
+                next.push(st.result_order[i].clone())
+            }
+            st.result_order = next
+            let _ = st.results.remove(evict_id)
+            let _ = st.linearts.remove(evict_id)
+        }
+    }
+}
+
+priv fn validate_safe_upload_name(name: str) -> bool {
+    !name.is_empty() && !name.contains("..") && !name.contains("/") && !name.contains("\\")
+}
+
+/// Validates and normalizes a `/api/manga/jobs` request payload matching `tools/inference/manga-screen.json`.
+pub fn parse_manga_job_spec(body_str: str) -> Result<MangaJobSpec, (u16, str, str)> {
+    let op = extract_json_str_field(body_str, "operation") ?? "lite"
+    let valid_op = op == "lite" || op == "comic" || op == "finish" || op == "levels" || op == "panel" || op == "lineart"
+    if !valid_op {
+        return .Err((400u16, "INVALID_PARAMETER", "未知漫画处理操作: ${op}"))
+    }
+    let init_img = extract_json_str_field(body_str, "initImage") ?? ""
+    if !validate_safe_upload_name(init_img) {
+        return .Err((400u16, "INVALID_PARAMETER", "漫画处理需要已上传的 initImage"))
+    }
+    let has_levels = op == "levels" || op == "lite"
+    let has_finish = op == "finish" || op == "lite" || op == "comic"
+    let has_panel = op == "panel" || op == "lite" || op == "comic"
+
+    let pen_lines: Option<str> = match extract_opt_nonempty_str(body_str, "penLines") {
+        .Some(p) => {
+            if !has_finish || !validate_safe_upload_name(p) {
+                return .Err((400u16, "INVALID_PARAMETER", "penLines 仅用于 finish/lite/comic，需为已上传的线稿"))
+            }
+            .Some(p)
+        }
+        .None => .None
+    }
+    let polarity = extract_json_str_field(body_str, "penLinesPolarity") ?? "white-on-black"
+    if polarity != "white-on-black" && polarity != "black-on-white" {
+        return .Err((400u16, "INVALID_PARAMETER", "未知 penLinesPolarity"))
+    }
+    let fit = extract_json_str_field(body_str, "penLinesFit") ?? "stretch"
+    if fit != "stretch" && fit != "exact" {
+        return .Err((400u16, "INVALID_PARAMETER", "未知 penLinesFit"))
+    }
+    let default_auto = op == "lineart"
+    let auto_lines = extract_json_bool_or(body_str, "autoLines", default_auto)
+    if op == "lineart" && !auto_lines {
+        return .Err((400u16, "INVALID_PARAMETER", "仅提取线稿须启用自动提取"))
+    }
+    if auto_lines && op != "lineart" && !has_finish {
+        return .Err((400u16, "INVALID_PARAMETER", "模型步骤需要包含网点与线条的处理方式"))
+    }
+    if pen_lines is .Some(_) && auto_lines {
+        return .Err((400u16, "INVALID_PARAMETER", "外部线稿不能与自动线稿组合"))
+    }
+
+    // Levels group
+    let levels_raw = extract_raw_json_field(body_str, "levels") ?? "{}"
+    let lv_black = extract_json_f64_or(levels_raw, "black", 0.2)
+    let lv_white = extract_json_f64_or(levels_raw, "white", 0.7)
+    let lv_gamma = extract_json_f64_or(levels_raw, "gamma", 1.3)
+    if has_levels {
+        if !(lv_black >= 0.0 && lv_black <= 0.9 && lv_white >= 0.1 && lv_white <= 1.0 && lv_gamma >= 0.3 && lv_gamma <= 3.0) {
+            return .Err((400u16, "INVALID_PARAMETER", "levels 参数超出支持范围"))
+        }
+        if lv_white <= lv_black {
+            return .Err((400u16, "INVALID_PARAMETER", "levels.white 必须大于 black"))
+        }
+    }
+
+    // Finish group
+    let fin_raw = extract_raw_json_field(body_str, "finish") ?? "{}"
+    let f_sl = extract_json_f64_or(fin_raw, "screen_lines", 250.0)
+    let f_wp = extract_json_f64_or(fin_raw, "white_point", 0.8)
+    let f_bp = extract_json_f64_or(fin_raw, "black_point", 0.3)
+    let f_lt = extract_json_f64_or(fin_raw, "light_tone", 0.18)
+    let f_dt = extract_json_f64_or(fin_raw, "dark_tone", 0.42)
+    let f_gr = extract_json_f64_or(fin_raw, "gradation", 1.0)
+    let f_pt = extract_json_f64_or(fin_raw, "pen_threshold", 0.3)
+    let f_wl = extract_json_f64_or(fin_raw, "white_lines", 0.4)
+    if has_finish {
+        if !(f_sl >= 40.0 && f_sl <= 600.0 && f_wp >= 0.3 && f_wp <= 1.0 && f_bp >= 0.0 && f_bp <= 0.7) {
+            return .Err((400u16, "INVALID_PARAMETER", "finish 数值超出支持范围"))
+        }
+        if !(f_lt >= 0.02 && f_lt <= 0.9 && f_dt >= 0.02 && f_dt <= 0.95 && f_gr >= 0.0 && f_gr <= 1.0 && f_pt >= 0.05 && f_pt <= 0.95 && f_wl >= 0.0 && f_wl <= 1.0) {
+            return .Err((400u16, "INVALID_PARAMETER", "finish 灰度/网点参数超出支持范围"))
+        }
+        if f_wp <= f_bp || f_dt < f_lt {
+            return .Err((400u16, "INVALID_PARAMETER", "white_point 必须大于 black_point，dark_tone 不小于 light_tone"))
+        }
+    }
+
+    // Panel group
+    let pan_raw = extract_raw_json_field(body_str, "panel") ?? "{}"
+    let p_frame = extract_json_str_field(pan_raw, "frame") ?? "original"
+    let p_cx = extract_json_f64_or(pan_raw, "crop_x", 0.5)
+    let p_cy = extract_json_f64_or(pan_raw, "crop_y", 0.4)
+    let p_border = extract_json_i64_or(pan_raw, "border", 5i64)
+    let p_margin = extract_json_i64_or(pan_raw, "margin", 60i64)
+    let p_paper = extract_json_str_field(pan_raw, "paper") ?? "white"
+    let p_ink = extract_json_f64_or(pan_raw, "ink", 0.5)
+    if has_panel {
+        let frame_ok = p_frame == "original" || p_frame == "4:3 wide" || p_frame == "16:9 wide" || p_frame == "3:4 tall" || p_frame == "1:1"
+        let paper_ok = p_paper == "white" || p_paper == "off-white" || p_paper == "cream"
+        if !frame_ok || !paper_ok || !(p_cx >= 0.0 && p_cx <= 1.0 && p_cy >= 0.0 && p_cy <= 1.0 && p_border >= 0i64 && p_border <= 40i64 && p_margin >= 0i64 && p_margin <= 400i64 && p_ink >= 0.0 && p_ink <= 1.0) {
+            return .Err((400u16, "INVALID_PARAMETER", "panel 参数超出支持范围"))
+        }
+    }
+
+    .Ok(MangaJobSpec {
+        operation: op,
+        init_image: init_img,
+        pen_lines,
+        pen_lines_polarity: polarity,
+        pen_lines_fit: fit,
+        auto_lines,
+        has_levels,
+        levels: huiyu_manga_screen.LevelsOptions { black: lv_black, white: lv_white, gamma: lv_gamma },
+        has_finish,
+        finish_white_point: f_wp,
+        finish_black_point: f_bp,
+        finish_light_tone: f_lt.to_f32(),
+        finish_dark_tone: f_dt.to_f32(),
+        finish_gradation: f_gr.to_f32(),
+        finish_white_lines: f_wl,
+        finish_pen_threshold: f_pt.to_f32(),
+        finish_screen_lines: f_sl,
+        has_panel,
+        panel: huiyu_manga_screen.PanelOptions {
+            frame: p_frame,
+            crop_x: p_cx,
+            crop_y: p_cy,
+            border: p_border.to_u64(),
+            margin: p_margin.to_u64(),
+            paper: p_paper,
+            ink: p_ink,
+        },
+    })
+}
+
+pub fn format_manga_job_json(s: MangaJobSnapshot) -> str {
+    let settled = s.status == "succeeded" || s.status == "failed" || s.status == "cancelled"
+    let res_url = if s.result_available { std.json.encode("/api/manga/jobs/${s.job_id}/result") } else { "null" }
+    let line_url = if s.lineart_available { std.json.encode("/api/manga/jobs/${s.job_id}/lineart") } else { "null" }
+    let err_json = if s.error.is_empty() { "null" } else { std.json.encode(s.error) }
+    let elapsed_s = s.elapsed_ms.to_f64() / 1000.0
+    "{\"id\":${std.json.encode(s.job_id)},\"status\":${std.json.encode(s.status)},\"provider\":\"native\",\"operation\":${std.json.encode(s.operation)},\"device\":${std.json.encode(s.device)},\"progress\":${s.progress},\"currentNode\":${std.json.encode(s.current_node)},\"width\":${s.width},\"height\":${s.height},\"elapsedSeconds\":${elapsed_s},\"lineartMs\":${s.lineart_ms},\"screenMs\":${s.screen_ms},\"resultAvailable\":${s.result_available},\"resultUrl\":${res_url},\"lineartAvailable\":${s.lineart_available},\"lineartUrl\":${line_url},\"upstreamSettled\":${settled},\"unknown\":false,\"error\":${err_json}}"
+}
+
+pub struct MangaCpuWork {
+    pub job_id: str
+    pub request_key: str
+    pub spec: MangaJobSpec
+    pub src_rgb: Vec<u8>
+    pub src_w: u32
+    pub src_h: u32
+    pub pen_map: Option<Vec<f32>>
+    pub lineart_png: Option<Vec<u8>>
+    pub device: str
+    pub lineart_ms: u64
+    pub started_ns: u64
+}
+
+pub struct MangaCpuResult {
+    pub job_id: str
+    pub request_key: str
+    pub operation: str
+    pub device: str
+    pub width: u32
+    pub height: u32
+    pub rgb_out: Vec<u8>
+    pub lineart_png: Option<Vec<u8>>
+    pub lineart_ms: u64
+    pub screen_ms: u64
+    pub started_ns: u64
+}
+
+/// Pure Blood MangaScreen CPU stage (needs ONLY Clock; zero FFI!).
+pub fn run_manga_cpu_work(move work: MangaCpuWork) -> MangaCpuResult needs { std.sys.Clock } {
+    let t0 = std.sys.Clock.now()
+    let MangaCpuWork {
+        job_id, request_key, spec, src_rgb, src_w, src_h, pen_map, lineart_png, device, lineart_ms, started_ns,
+    } = work
+    let size = huiyu_manga_screen.Size { w: src_w.to_u64(), h: src_h.to_u64() }
+    let n = size.len()
+    let k = size.scale()
+
+    let (ow, oh, out_rgb): (u32, u32, Vec<u8>) = provide { std.tasks.Tasks.Deterministic } {
+        let work_rgb = Vec.with_capacity<u8>(src_rgb.len())
+        for i in 0u64..src_rgb.len() { work_rgb.push(src_rgb[i]) }
+        let grey_only: Option<Vec<f32>> = .None
+
+        if spec.has_levels {
+            let adj = huiyu_manga_screen.levels_adjust(work_rgb.view_of(), size, spec.levels)
+            if spec.has_finish {
+                for i in 0u64..n {
+                    let v = (adj[i] * 255.0f32).to_u8()
+                    let p = i * 3u64
+                    work_rgb[p] = v
+                    work_rgb[p + 1u64] = v
+                    work_rgb[p + 2u64] = v
+                }
+            } else {
+                grey_only = .Some(adj)
+            }
+        }
+
+        let page_opt: Option<Vec<u8>> = if spec.has_finish {
+            let opts = huiyu_manga_screen.FinishOptions {
+                white_point: spec.finish_white_point,
+                black_point: spec.finish_black_point,
+                light_tone: spec.finish_light_tone,
+                dark_tone: spec.finish_dark_tone,
+                gradation: spec.finish_gradation,
+                white_lines: spec.finish_white_lines,
+                pen_threshold: spec.finish_pen_threshold,
+                screen_lines: spec.finish_screen_lines,
+            }
+            let pg = match pen_map {
+                .Some(pv) => huiyu_manga_screen.finish_fast(work_rgb.view_of(), size, opts, .Some(pv.view_of()))
+                .None => huiyu_manga_screen.finish_fast(work_rgb.view_of(), size, opts, .None)
+            }
+            .Some(pg)
+        } else {
+            .None
+        }
+
+        if spec.has_panel {
+            let ink = Vec.filled<u8>(n, 0u8)
+            match page_opt {
+                .Some(pg) => {
+                    for i in 0u64..n {
+                        ink[i] = if pg[i] == 0u8 { 1u8 } else { 0u8 }
+                    }
+                }
+                .None => {
+                    for i in 0u64..n {
+                        let p = i * 3u64
+                        let sum = work_rgb[p].to_u32() + work_rgb[p + 1u64].to_u32() + work_rgb[p + 2u64].to_u32()
+                        ink[i] = if sum <= 382u32 { 1u8 } else { 0u8 }
+                    }
+                }
+            }
+            let crop = huiyu_manga_screen.panel_crop_size(size, spec.panel.frame)
+            let border = std.f64.round_ties_even(spec.panel.border.to_f64() * k).to_u64()
+            let margin = std.f64.round_ties_even(spec.panel.margin.to_f64() * k).to_u64()
+            let (framed, out_sz) = huiyu_manga_screen.cut_panel(
+                ink.view_of(), size, crop, spec.panel.crop_x, spec.panel.crop_y, border, margin,
+            )
+            let rgb_out = huiyu_manga_screen.print_look_rgb8(
+                framed.view_of(), out_sz, spec.panel.paper, spec.panel.ink.to_f32(), k,
+            )
+            (out_sz.w.to_u32(), out_sz.h.to_u32(), rgb_out)
+        } else {
+            let rgb_out = Vec.filled<u8>(n * 3u64, 255u8)
+            match page_opt {
+                .Some(pg) => {
+                    for i in 0u64..n {
+                        let v = if pg[i] != 0u8 { 255u8 } else { 0u8 }
+                        let p = i * 3u64
+                        rgb_out[p] = v
+                        rgb_out[p + 1u64] = v
+                        rgb_out[p + 2u64] = v
+                    }
+                }
+                .None => {
+                    if grey_only is .Some(g) {
+                        for i in 0u64..n {
+                            let v = std.f32.round_ties_even(std.f32.clamp(g[i] * 255.0f32, 0.0f32, 255.0f32)).to_u8()
+                            let p = i * 3u64
+                            rgb_out[p] = v
+                            rgb_out[p + 1u64] = v
+                            rgb_out[p + 2u64] = v
+                        }
+                    }
+                }
+            }
+            (src_w, src_h, rgb_out)
+        }
+    }
+
+    let screen_ms = (std.sys.Clock.now() - t0) / 1_000_000u64
+    MangaCpuResult {
+        job_id,
+        request_key,
+        operation: spec.operation,
+        device,
+        width: ow,
+        height: oh,
+        rgb_out: out_rgb,
+        lineart_png,
+        lineart_ms,
+        screen_ms,
+        started_ns,
+    }
+}
+
+pub fn tick_manga_jobs_parallel() needs { MangaJobService, std.sys.Clock } {
+    if MangaJobService.poll_next_cpu_work() is .Some(work) {
+        let res = run_manga_cpu_work(move work)
+        MangaJobService.commit_cpu_result(move res)
+    }
+}
+
+pub service MangaJobService {
+    fn submit(body_str: str, uploads_dir: str, req_key: str) -> Result<MangaJobSnapshot, (u16, str, str)>
+    fn get_by_id(job_id: str) -> Option<MangaJobSnapshot>
+    fn get_by_key(req_key: str) -> Option<MangaJobSnapshot>
+    fn cancel_by_id(job_id: str) -> Option<MangaJobSnapshot>
+    fn cancel_by_key(req_key: str) -> Option<MangaJobSnapshot>
+    fn get_result_png(job_id: str) -> Option<Vec<u8>>
+    fn get_lineart_png(job_id: str) -> Option<Vec<u8>>
+    fn pending_count() -> u64
+    fn poll_next_cpu_work() -> Option<MangaCpuWork>
+    fn commit_cpu_result(move res: MangaCpuResult)
+}
+
+priv fn drop_active_manga_vec(move v: Vec<ActiveMangaJob>) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime } {
+    Vec.drain_with(move v) { move j =>
+        let ActiveMangaJob { ort_job_id, lease, .. } = j
+        if ort_job_id > 0u64 {
+            let _ = huiyu_ort_ffi.OrtRuntime.cancel_async(ort_job_id)
+        }
+        match lease {
+            .Some(l) => huiyu_gpu_ffi.VramLease.release(move l)
+            .None => {}
+        }
+    }
+}
+
+priv fn cancel_manga_job_by_id_locked(
+    mut st: MangaJobStore,
+    job_id: str,
+) -> Option<MangaJobSnapshot> needs { std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime } {
+    let old = std.mem.replace(mut st.active, Vec.new_linear<ActiveMangaJob>())
+    let kept = Vec.new_linear<ActiveMangaJob>()
+    Vec.drain_with(move old) { move j =>
+        if j.job_id == job_id {
+            let ActiveMangaJob {
+                job_id: jid, request_key, spec, ort_job_id, lease, started_ns, src_w, src_h, ..
+            } = j
+            if ort_job_id > 0u64 {
+                let _ = huiyu_ort_ffi.OrtRuntime.cancel_async(ort_job_id)
+            }
+            match lease {
+                .Some(l) => huiyu_gpu_ffi.VramLease.release(move l)
+                .None => {}
+            }
+            let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
+            st.snapshots.insert(jid.clone(), MangaJobSnapshot {
+                job_id: jid,
+                request_key,
+                operation: spec.operation,
+                status: "cancelled",
+                progress: 0.0,
+                current_node: "cancelled",
+                device: "cpu",
+                width: src_w,
+                height: src_h,
+                elapsed_ms: elapsed,
+                lineart_ms: 0u64,
+                screen_ms: 0u64,
+                result_available: false,
+                lineart_available: false,
+                error: "",
+            })
+        } else {
+            kept.push_linear(move j)
+        }
+    }
+    let prev_empty = std.mem.replace(mut st.active, move kept)
+    drop_active_manga_vec(move prev_empty)
+    st.snapshots.lookup(job_id)
+}
+
+pub layer MangaJobService.Live: MangaJobService needs {
+    WorkspaceEnv,
+    std.sys.Env,
+    std.sys.Fs,
+    std.sys.Clock,
+    huiyu_gpu_ffi.GpuRuntime,
+    huiyu_ort_ffi.OrtRuntime,
+} {
+    let store: std.sync.Shared<std.sync.Mutex<MangaJobStore>> = new_manga_job_shared()
+    defer release_manga_job_shared(move store)
+
+    fn submit(body_str: str, uploads_dir: str, req_key: str) -> Result<MangaJobSnapshot, (u16, str, str)> {
+        // 1. Strict requestKey idempotency
+        let existing: Option<MangaJobSnapshot> = std.sync.Shared.with_mutex(store) { st =>
+            match st.by_key.lookup(req_key) {
+                .Some(jid) => st.snapshots.lookup(jid)
+                .None => .None
+            }
+        }
+        if existing is .Some(snap) {
+            return .Ok(snap)
+        }
+
+        // 2. Validate contract parameters
+        let spec = match parse_manga_job_spec(body_str) {
+            .Ok(s) => s
+            .Err(e) => return .Err(e)
+        }
+
+        // 3. Load & decode input PNG (and optional external penLines)
+        let init_path = std.path.join(uploads_dir, spec.init_image)
+        let img = try {
+            read_png_rgb_from_file(init_path)?
+        } catch {
+            huiyu_ort_ffi.OrtError { message, .. } => return .Err((400u16, "MANGA_INPUT_INVALID", message))
+        }
+        let min_side = if img.width < img.height { img.width } else { img.height }
+        let max_side = if img.width > img.height { img.width } else { img.height }
+        if min_side < 128u32 || max_side > 4096u32 || img.width.to_u64() * img.height.to_u64() > 2_097_152u64 {
+            return .Err((400u16, "MANGA_INPUT_SIZE", "输入图像尺寸须满足短边 >= 128、长边 <= 4096 且总像素 <= 2097152"))
+        }
+
+        let ext_pen: Option<Vec<f32>> = match spec.pen_lines {
+            .Some(pname) => {
+                let ppath = std.path.join(uploads_dir, pname)
+                let pimg = try {
+                    read_png_rgb_from_file(ppath)?
+                } catch {
+                    huiyu_ort_ffi.OrtError { message, .. } => return .Err((400u16, "MANGA_LINE_INVALID", message))
+                }
+                if spec.pen_lines_fit == "exact" && (pimg.width != img.width || pimg.height != img.height) {
+                    return .Err((400u16, "MANGA_LINE_SIZE", "The line image and input must have the same dimensions with exact fit"))
+                }
+                .Some(huiyu_manga_screen.external_pen_map(
+                    pimg.rgb.view_of(),
+                    huiyu_manga_screen.Size { w: pimg.width.to_u64(), h: pimg.height.to_u64() },
+                    huiyu_manga_screen.Size { w: img.width.to_u64(), h: img.height.to_u64() },
+                    spec.pen_lines_polarity,
+                ))
+            }
+            .None => .None
+        }
+
+        // 4. If autoLines requested, verify DirectML MangaLine model & submit asynchronously to Win32 ORT worker
+        let (ort_job_id, lease_opt): (u64, Option<huiyu_gpu_ffi.VramLease>) = if spec.auto_lines {
+            let rt_dir = resolve_ort_runtime_dir("")
+            let m_path = resolve_manga_line_model_path("")
+            if !dc_file_exists(m_path) || !dc_file_exists(std.path.join(rt_dir, "onnxruntime.dll")) {
+                return .Err((503u16, "MANGA_LINE_MODEL_MISSING", "请在控制室准备 MangaLine 漫画线稿（line-fp32.onnx）与 ONNX Runtime"))
+            }
+            let lease = try {
+                huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Upscaler, 536870912u64)?
+            } catch {
+                huiyu_gpu_ffi.GpuError { message, .. } => return .Err((503u16, "VRAM_LEASE_FAILED", message))
+            }
+            let jid_res: Result<u64, huiyu_ort_ffi.OrtError> = try {
+                .Ok(huiyu_ort_ffi.OrtRuntime.submit_manga_line_async(
+                    huiyu_ort_ffi.OrtAsyncJobSpec {
+                        runtime_dir: rt_dir,
+                        model_path: m_path,
+                        pref: .DirectMlThenCpu,
+                        width: img.width,
+                        height: img.height,
+                    },
+                    img.rgb.view_of(),
+                )?)
+            } catch {
+                e => .Err(e)
+            }
+            match jid_res {
+                .Ok(oid) => (oid, .Some(move lease))
+                .Err(e) => {
+                    huiyu_gpu_ffi.VramLease.release(move lease)
+                    return .Err((e.status, e.code, e.message))
+                }
+            }
+        } else {
+            (0u64, .None)
+        }
+
+        let now_ns = std.sys.Clock.now()
+        let snap = std.sync.Shared.with_mutex(store) { mut st =>
+            let seq = st.next_seq
+            st.next_seq = seq + 1u64
+            let jid = "manga_${seq}"
+            let node = if spec.auto_lines { "lineart" } else { "screentone" }
+            let dev = if spec.auto_lines { "directml" } else { "cpu" }
+            let s = MangaJobSnapshot {
+                job_id: jid.clone(),
+                request_key: req_key.clone(),
+                operation: spec.operation.clone(),
+                status: "running",
+                progress: 0.05,
+                current_node: node,
+                device: dev,
+                width: img.width,
+                height: img.height,
+                elapsed_ms: 0u64,
+                lineart_ms: 0u64,
+                screen_ms: 0u64,
+                result_available: false,
+                lineart_available: false,
+                error: "",
+            }
+            st.by_key.insert(req_key.clone(), jid.clone())
+            st.snapshots.insert(jid.clone(), s.clone())
+            st.active.push_linear(ActiveMangaJob {
+                job_id: jid,
+                request_key: req_key.clone(),
+                spec,
+                src_rgb: img.rgb,
+                src_w: img.width,
+                src_h: img.height,
+                ext_pen,
+                ort_job_id,
+                lease: move lease_opt,
+                started_ns: now_ns,
+                cancelled: false,
+            })
+            s
+        }
+        .Ok(snap)
+    }
+
+    fn get_by_id(job_id: str) -> Option<MangaJobSnapshot> {
+        std.sync.Shared.with_mutex(store) { st =>
+            st.snapshots.lookup(job_id)
+        }
+    }
+
+    fn get_by_key(req_key: str) -> Option<MangaJobSnapshot> {
+        std.sync.Shared.with_mutex(store) { st =>
+            match st.by_key.lookup(req_key) {
+                .Some(jid) => st.snapshots.lookup(jid)
+                .None => .None
+            }
+        }
+    }
+
+    fn cancel_by_id(job_id: str) -> Option<MangaJobSnapshot> {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            cancel_manga_job_by_id_locked(mut st, job_id)
+        }
+    }
+
+    fn cancel_by_key(req_key: str) -> Option<MangaJobSnapshot> {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            match st.by_key.lookup(req_key) {
+                .Some(jid) => cancel_manga_job_by_id_locked(mut st, jid)
+                .None => .None
+            }
+        }
+    }
+
+    fn get_result_png(job_id: str) -> Option<Vec<u8>> {
+        std.sync.Shared.with_mutex(store) { st => st.results.lookup(job_id) }
+    }
+
+    fn get_lineart_png(job_id: str) -> Option<Vec<u8>> {
+        std.sync.Shared.with_mutex(store) { st => st.linearts.lookup(job_id) }
+    }
+
+    fn pending_count() -> u64 {
+        std.sync.Shared.with_mutex(store) { st => st.active.len() }
+    }
+
+    fn poll_next_cpu_work() -> Option<MangaCpuWork> {
+        let (picked_vec, ort_poll_opt): (Vec<ActiveMangaJob>, Option<huiyu_ort_ffi.OrtAsyncPoll>) = std.sync.Shared.with_mutex(store) { mut st =>
+            if st.active.len() == 0u64 {
+                return (Vec.new_linear<ActiveMangaJob>(), .None)
+            }
+            let old = std.mem.replace(mut st.active, Vec.new_linear<ActiveMangaJob>())
+            let kept = Vec.new_linear<ActiveMangaJob>()
+            let picked = Vec.new_linear<ActiveMangaJob>()
+            let picked_poll: Option<huiyu_ort_ffi.OrtAsyncPoll> = .None
+            Vec.drain_with(move old) { move j =>
+                if picked.len() == 0u64 {
+                    if j.ort_job_id == 0u64 {
+                        picked.push_linear(move j)
+                    } else {
+                        let p = huiyu_ort_ffi.OrtRuntime.poll_async(j.ort_job_id)
+                        if p.state.is_terminal() {
+                            picked.push_linear(move j)
+                            picked_poll = .Some(p)
+                        } else {
+                            kept.push_linear(move j)
+                        }
+                    }
+                } else {
+                    kept.push_linear(move j)
+                }
+            }
+            let prev_empty = std.mem.replace(mut st.active, move kept)
+            drop_active_manga_vec(move prev_empty)
+            (move picked, picked_poll)
+        }
+
+        if picked_vec.len() == 0u64 {
+            drop_active_manga_vec(move picked_vec)
+            return .None
+        }
+        let work_out: Option<MangaCpuWork> = .None
+        Vec.drain_with(move picked_vec) { move job =>
+            let ActiveMangaJob {
+                job_id, request_key, spec, src_rgb, src_w, src_h, ext_pen, ort_job_id, lease, started_ns, ..
+            } = job
+            match lease {
+                .Some(l) => huiyu_gpu_ffi.VramLease.release(move l)
+                .None => {}
+            }
+
+            let device_str = "cpu"
+            let lineart_ms: u64 = 0u64
+            let pen_map: Option<Vec<f32>> = ext_pen
+            let lineart_png_opt: Option<Vec<u8>> = .None
+
+            if ort_poll_opt is .Some(p) {
+                lineart_ms = (p.load_ms + p.infer_ms).to_u64()
+                device_str = p.device.as_str()
+                if p.state != .Completed {
+                    huiyu_ort_ffi.OrtRuntime.discard_async(ort_job_id)
+                    let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
+                    let st_str = if p.state == .Cancelled { "cancelled" } else { "failed" }
+                    let err_m = if p.state == .Cancelled { "" } else if p.error.is_empty() { "MangaLine 推理失败" } else { p.error.clone() }
+                    std.sync.Shared.with_mutex(store) { mut st =>
+                        st.snapshots.insert(job_id.clone(), MangaJobSnapshot {
+                            job_id, request_key, operation: spec.operation, status: st_str.clone(),
+                            progress: 0.0, current_node: st_str, device: device_str,
+                            width: src_w, height: src_h, elapsed_ms: elapsed,
+                            lineart_ms, screen_ms: 0u64, result_available: false, lineart_available: false, error: err_m,
+                        })
+                    }
+                    return
+                }
+                let expected = src_w.to_u64() * src_h.to_u64()
+                let gray_res: Result<Vec<u8>, huiyu_ort_ffi.OrtError> = try {
+                    .Ok(huiyu_ort_ffi.OrtRuntime.take_bytes_async(ort_job_id, expected)?)
+                } catch {
+                    e => .Err(e)
+                }
+                let .Ok(gray) = gray_res else {
+                    let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
+                    std.sync.Shared.with_mutex(store) { mut st =>
+                        st.snapshots.insert(job_id.clone(), MangaJobSnapshot {
+                            job_id, request_key, operation: spec.operation, status: "failed",
+                            progress: 0.0, current_node: "failed", device: device_str,
+                            width: src_w, height: src_h, elapsed_ms: elapsed,
+                            lineart_ms, screen_ms: 0u64, result_available: false, lineart_available: false,
+                            error: "读取 MangaLine 输出失败",
+                        })
+                    }
+                    return
+                }
+                let pvec = Vec.with_capacity<f32>(gray.len())
+                for i in 0u64..gray.len() {
+                    pvec.push(1.0f32 - gray[i].to_f32() / 255.0f32)
+                }
+                pen_map = .Some(pvec)
+                let lrgb = gray_to_rgb_vec(gray.view_of())
+                let lpng_opt: Option<Vec<u8>> = try {
+                    .Some(huiyu_sd_cpp_ffi.encode_rgb8_png(src_w, src_h, lrgb.view_of())?)
+                } catch {
+                    huiyu_sd_cpp_ffi.SdError { .. } => .None
+                }
+                lineart_png_opt = lpng_opt
+            } else if pen_map is .Some(pv) {
+                let lrgb = Vec.with_capacity<u8>(pv.len() * 3u64)
+                for i in 0u64..pv.len() {
+                    let v = std.f32.round_ties_even((1.0f32 - std.f32.clamp(pv[i], 0.0f32, 1.0f32)) * 255.0f32).to_u8()
+                    lrgb.push(v); lrgb.push(v); lrgb.push(v)
+                }
+                let lpng_opt: Option<Vec<u8>> = try {
+                    .Some(huiyu_sd_cpp_ffi.encode_rgb8_png(src_w, src_h, lrgb.view_of())?)
+                } catch {
+                    huiyu_sd_cpp_ffi.SdError { .. } => .None
+                }
+                lineart_png_opt = lpng_opt
+            }
+
+            if spec.operation == "lineart" {
+                let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
+                match lineart_png_opt {
+                    .Some(lpng) => {
+                        let lcopy = lpng.clone()
+                        std.sync.Shared.with_mutex(store) { mut st =>
+                            cache_manga_png(mut st, job_id.clone(), move lcopy, true)
+                            cache_manga_png(mut st, job_id.clone(), move lpng, false)
+                            st.snapshots.insert(job_id.clone(), MangaJobSnapshot {
+                                job_id, request_key, operation: spec.operation, status: "succeeded",
+                                progress: 1.0, current_node: "presenting", device: device_str,
+                                width: src_w, height: src_h, elapsed_ms: elapsed,
+                                lineart_ms, screen_ms: 0u64, result_available: true, lineart_available: true, error: "",
+                            })
+                        }
+                    }
+                    .None => {
+                        std.sync.Shared.with_mutex(store) { mut st =>
+                            st.snapshots.insert(job_id.clone(), MangaJobSnapshot {
+                                job_id, request_key, operation: spec.operation, status: "failed",
+                                progress: 0.0, current_node: "failed", device: device_str,
+                                width: src_w, height: src_h, elapsed_ms: elapsed,
+                                lineart_ms, screen_ms: 0u64, result_available: false, lineart_available: false,
+                                error: "线稿 PNG 编码失败",
+                            })
+                        }
+                    }
+                }
+                return
+            }
+
+            work_out = .Some(MangaCpuWork {
+                job_id,
+                request_key,
+                spec,
+                src_rgb,
+                src_w,
+                src_h,
+                pen_map,
+                lineart_png: lineart_png_opt,
+                device: device_str,
+                lineart_ms,
+                started_ns,
+            })
+        }
+        work_out
+    }
+
+    fn commit_cpu_result(move res: MangaCpuResult) {
+        let MangaCpuResult {
+            job_id, request_key, operation, device, width, height, rgb_out, lineart_png, lineart_ms, screen_ms, started_ns,
+        } = res
+        let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
+        let enc: Result<Vec<u8>, str> = try {
+            .Ok(huiyu_sd_cpp_ffi.encode_rgb8_png(width, height, rgb_out.view_of())?)
+        } catch {
+            huiyu_sd_cpp_ffi.SdError { message, .. } => .Err("PNG_ENCODE_FAILED: ${message}")
+        }
+        match enc {
+            .Ok(out_png) => {
+                let has_la = lineart_png is .Some(_)
+                std.sync.Shared.with_mutex(store) { mut st =>
+                    match lineart_png {
+                        .Some(lpng) => cache_manga_png(mut st, job_id.clone(), move lpng, true)
+                        .None => {}
+                    }
+                    cache_manga_png(mut st, job_id.clone(), move out_png, false)
+                    st.snapshots.insert(job_id.clone(), MangaJobSnapshot {
+                        job_id,
+                        request_key,
+                        operation,
+                        status: "succeeded",
+                        progress: 1.0,
+                        current_node: "presenting",
+                        device,
+                        width,
+                        height,
+                        elapsed_ms: elapsed,
+                        lineart_ms,
+                        screen_ms,
+                        result_available: true,
+                        lineart_available: has_la,
+                        error: "",
+                    })
+                }
+            }
+            .Err(err_msg) => {
+                std.sync.Shared.with_mutex(store) { mut st =>
+                    st.snapshots.insert(job_id.clone(), MangaJobSnapshot {
+                        job_id,
+                        request_key,
+                        operation,
+                        status: "failed",
+                        progress: 0.0,
+                        current_node: "failed",
+                        device,
+                        width,
+                        height,
+                        elapsed_ms: elapsed,
+                        lineart_ms,
+                        screen_ms: 0u64,
+                        result_available: false,
+                        lineart_available: false,
+                        error: err_msg,
+                    })
+                }
+            }
+        }
+    }
+}

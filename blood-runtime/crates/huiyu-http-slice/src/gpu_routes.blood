@@ -732,8 +732,10 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.s
 
 /// Reactor tick driver: polls active C/CUDA workers lock-free, releases linear `VramLease`
 /// + `NativeJob` on terminal states, and fans out SSE frames outside any tracked mutex.
-pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetDownloadService, StudioTaskService, http.SseHub } {
+pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetDownloadService, StudioTaskService, MangaJobService, OrtOffloadService, http.SseHub, std.sys.Clock } {
     fn on_tick(_now_ms: u64) -> http.TickAction {
+        OrtOffloadService.tick_poll()
+        tick_manga_jobs_parallel()
         let events = GpuJobService.poll_and_collect_events()
         for i in 0u64..events.len() {
             let _ = http.SseHub.publish(events[i].topic.clone(), http.SseFrame {

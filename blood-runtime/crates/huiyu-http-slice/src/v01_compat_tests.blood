@@ -88,6 +88,7 @@ test "StudioTaskService persists tasks, enforces requestKey idempotency, crash-r
         let running_tid = ""
         provide {
             WorkspaceEnv.Fixed(cfg1.clone()),
+            MangaJobService.Live,
             SdRenderService.Live,
             huiyu_sqlite_ffi.WorkspaceStore.Native(cfg1.workspace_dir.clone(), cfg1.workspace_id.clone(), cfg1.runtime_epoch.clone()),
             StudioTaskService.Live,
@@ -144,6 +145,7 @@ test "StudioTaskService persists tasks, enforces requestKey idempotency, crash-r
         }
         provide {
             WorkspaceEnv.Fixed(cfg2.clone()),
+            MangaJobService.Live,
             SdRenderService.Live,
             huiyu_sqlite_ffi.WorkspaceStore.Native(cfg2.workspace_dir.clone(), cfg2.workspace_id.clone(), cfg2.runtime_epoch.clone()),
             StudioTaskService.Live,
@@ -170,6 +172,9 @@ test "B1-1/B1-2 custom Anima assets CRUD, lease conflict, unknown fields, prompt
         huiyu_gpu_ffi.GpuRuntime.Native,
         huiyu_sd_cpp_ffi.SdCppNative,
         huiyu_sd_cpp_ffi.SdRuntime.Native,
+        huiyu_ort_ffi.OrtNative,
+        huiyu_ort_ffi.OrtRuntime.Native,
+        OrtService.Live,
     } {
         let tmp = std.r#test.TempDir.with_prefix("huiyu-b1-custom-")?
         defer close_temp_dir(move tmp)
@@ -267,6 +272,94 @@ test "B1-1/B1-2 custom Anima assets CRUD, lease conflict, unknown fields, prompt
             // 3. Prewarm family check rejects wrong family with 400
             let bad_prewarm = handle_prewarm_request("anima", "{\"modelId\":\"moss-miaomiao-base-v1.1-sdcpp\"}")
             assert bad_prewarm.status == 400u16
+
+            // 4. Phase B1-3 mask validation & real MangaJobService contract parity
+            let img_png = huiyu_sd_cpp_ffi.encode_rgb8_png(160u32, 160u32, Vec.filled<u8>(160u64 * 160u64 * 3u64, 180u8).view_of())?
+            let zero_mask_png = huiyu_sd_cpp_ffi.encode_rgb8_png(160u32, 160u32, Vec.filled<u8>(160u64 * 160u64 * 3u64, 0u8).view_of())?
+            let active_mask_rgb = Vec.filled<u8>(160u64 * 160u64 * 3u64, 0u8)
+            active_mask_rgb[(80u64 * 160u64 + 80u64) * 3u64] = 255u8
+            let active_mask_png = huiyu_sd_cpp_ffi.encode_rgb8_png(160u32, 160u32, active_mask_rgb.view_of())?
+            std.sys.Fs.write(std.path.join(tmp.path(), "src.png"), img_png)?
+            std.sys.Fs.write(std.path.join(tmp.path(), "zero_mask.png"), zero_mask_png)?
+            std.sys.Fs.write(std.path.join(tmp.path(), "active_mask.png"), active_mask_png)?
+
+            // Mutual exclusion: maskImage + maskPrompt -> 400
+            let both_masks = build_sd_request_from_body(
+                "{\"modelId\":\"anima-miaomiao-v1.6-sdcpp\",\"prompt\":\"1girl\",\"initImage\":\"src.png\",\"maskImage\":\"active_mask.png\",\"maskPrompt\":\"hair\"}",
+                paths,
+                1000i64,
+            )
+            assert both_masks is .Err((400u16, _, _))
+
+            // Mask without initImage -> 400
+            let no_init = build_sd_request_from_body(
+                "{\"modelId\":\"anima-miaomiao-v1.6-sdcpp\",\"prompt\":\"1girl\",\"maskImage\":\"active_mask.png\"}",
+                paths,
+                1000i64,
+            )
+            assert no_init is .Err((400u16, _, _))
+
+            // Valid manual mask request parses maskImage + growMaskBy + maskThreshold
+            let ok_mask_req = build_sd_request_from_body(
+                "{\"modelId\":\"anima-miaomiao-v1.6-sdcpp\",\"prompt\":\"1girl\",\"initImage\":\"src.png\",\"maskImage\":\"active_mask.png\",\"growMaskBy\":12,\"maskThreshold\":0.5}",
+                paths,
+                1000i64,
+            )
+            let .Ok(mreq) = ok_mask_req else { assert false; return }
+            assert mreq.mask_image_path is .Some(_) && mreq.mask_grow == 12u32
+
+            // All-zero manual mask MUST be rejected by SdRenderService.submit with 400 ("遮罩没有可编辑的像素")
+            let zero_rejected = try {
+                let _ = SdRenderService.submit(SdGenerateRequest {
+                    model_id: "anima-miaomiao-v1.6-sdcpp",
+                    prompt: "1girl",
+                    width: 256i32,
+                    height: 256i32,
+                    init_image_path: .Some(std.path.join(tmp.path(), "src.png")),
+                    mask_image_path: .Some(std.path.join(tmp.path(), "zero_mask.png")),
+                    mask_grow: 8u32,
+                })?
+                false
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { code, message } => code == 400i32 && message.contains("可编辑")
+            }
+            assert zero_rejected
+
+            // Real async MangaJobService: validation + idempotency + panel framing PNG output + cancel
+            provide { MangaJobService.Live } {
+                let bad_op = MangaJobService.submit("{\"operation\":\"invalid_op\",\"initImage\":\"src.png\"}", tmp.path(), "mk-bad-1")
+                assert bad_op is .Err((400u16, _, _))
+
+                let bad_levels = MangaJobService.submit("{\"operation\":\"levels\",\"initImage\":\"src.png\",\"levels\":{\"black\":0.8,\"white\":0.2,\"gamma\":1.0}}", tmp.path(), "mk-bad-2")
+                assert bad_levels is .Err((400u16, _, _))
+
+                // Submit real `lite` job (levels + finish + panel with margin=10)
+                let sub1 = MangaJobService.submit("{\"operation\":\"lite\",\"initImage\":\"src.png\",\"autoLines\":false,\"panel\":{\"frame\":\"original\",\"margin\":10,\"border\":2,\"paper\":\"white\",\"ink\":0.5}}", tmp.path(), "mk-ok-1")
+                let .Ok(s1) = sub1 else { assert false; return }
+                assert s1.status == "running" && s1.operation == "lite"
+
+                // Strict requestKey idempotency returns same job_id
+                let sub1_dup = MangaJobService.submit("{\"operation\":\"lite\",\"initImage\":\"src.png\",\"autoLines\":false}", tmp.path(), "mk-ok-1")
+                let .Ok(s1_dup) = sub1_dup else { assert false; return }
+                assert s1_dup.job_id == s1.job_id
+
+                // Advance ticker -> executes pure Blood huiyu_manga_screen + panel framing and produces valid PNG
+                tick_manga_jobs_parallel()
+                let done_opt = MangaJobService.get_by_id(s1.job_id)
+                let .Some(done_s) = done_opt else { assert false; return }
+                assert done_s.status == "succeeded" && done_s.result_available && done_s.width > 160u32 && done_s.height > 160u32
+                let png_opt = MangaJobService.get_result_png(s1.job_id)
+                let .Some(png_bytes) = png_opt else { assert false; return }
+                let dec_out = huiyu_sd_cpp_ffi.decode_rgb8_png(png_bytes.view_of())?
+                assert dec_out.width == done_s.width && dec_out.height == done_s.height
+
+                // Cancel active job before tick
+                let sub2 = MangaJobService.submit("{\"operation\":\"finish\",\"initImage\":\"src.png\",\"autoLines\":false}", tmp.path(), "mk-cancel-1")
+                let .Ok(s2) = sub2 else { assert false; return }
+                let can_opt = MangaJobService.cancel_by_id(s2.job_id)
+                let .Some(can_s) = can_opt else { assert false; return }
+                assert can_s.status == "cancelled" && MangaJobService.pending_count() == 0u64
+            }
         }
     }
 }

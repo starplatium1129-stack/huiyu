@@ -71,6 +71,7 @@ const ROUTE_DIRECT_MANGA_REQ_DEL: u32 = 10765u32
 const ROUTE_DIRECT_MANGA_JOB_GET: u32 = 10766u32
 const ROUTE_DIRECT_MANGA_JOB_DEL: u32 = 10767u32
 const ROUTE_DIRECT_MANGA_RESULT: u32 = 10768u32
+const ROUTE_DIRECT_MANGA_LINEART: u32 = 10769u32
 
 const TASK_LIST_TOPIC: str = "tasks:list"
 
@@ -429,6 +430,57 @@ pub fn build_sd_request_from_body(
         .None => .None
     }
 
+    // 4. Parse & validate manual / auto inpaint mask fields (`maskImage`, `maskMode`, `maskPrompt`, `growMaskBy`/`maskGrow`, `maskThreshold`)
+    let mask_mode = extract_json_str_field(body_str, "maskMode") ?? ""
+    if !mask_mode.is_empty() && mask_mode != "manual" && mask_mode != "auto" {
+        return .Err((400u16, "INVALID_PARAMETER", "maskMode 仅支持 manual 或 auto"))
+    }
+    let mask_image_path: Option<str> = match extract_opt_nonempty_str(body_str, "maskImage") {
+        .Some(mname) => {
+            if mname.contains("..") || mname.contains("/") || mname.contains("\\") {
+                return .Err((400u16, "INVALID_PARAMETER", "手绘遮罩必须是已上传的图像名称"))
+            }
+            let mp = std.path.join(paths.uploads_dir, mname)
+            if !dc_file_exists(mp) {
+                return .Err((400u16, "INVALID_PARAMETER", "找不到已上传的手绘遮罩图像: ${mname}"))
+            }
+            .Some(mp)
+        }
+        .None => .None
+    }
+    let mask_prompt = extract_opt_nonempty_str(body_str, "maskPrompt") ?? ""
+    if mask_image_path is .Some(_) && !mask_prompt.is_empty() {
+        return .Err((400u16, "INVALID_PARAMETER", "手绘遮罩与自动识别不能同时提交"))
+    }
+    let raw_grow = match extract_opt_i64(body_str, "growMaskBy") {
+        .Some(v) => v
+        .None => extract_json_i64_or(body_str, "maskGrow", 8i64)
+    }
+    if raw_grow < 0i64 || raw_grow > 64i64 {
+        return .Err((400u16, "INVALID_PARAMETER", "growMaskBy/maskGrow 须位于 [0, 64]"))
+    }
+    let mask_threshold = extract_json_f64_or(body_str, "maskThreshold", 0.45f64)
+    if !(mask_threshold >= 0.05f64 && mask_threshold <= 0.95f64) {
+        return .Err((400u16, "INVALID_PARAMETER", "maskThreshold 须位于 [0.05, 0.95]"))
+    }
+    if mask_image_path is .Some(_) || !mask_prompt.is_empty() || !mask_mode.is_empty() {
+        if init_image_path is .None {
+            return .Err((400u16, "INVALID_PARAMETER", "局部遮罩重绘必须同时提供原图"))
+        }
+        if hires_only {
+            return .Err((400u16, "INVALID_PARAMETER", "成片放大不接受遮罩"))
+        }
+        if !mask_prompt.is_empty() {
+            let valid_cs = try {
+                let _ = huiyu_ort_ffi.split_clipseg_phrases(mask_prompt)?
+                true
+            } catch {
+                huiyu_ort_ffi.OrtError { message, .. } => return .Err((400u16, "INVALID_PARAMETER", message))
+            }
+            let _ = valid_cs
+        }
+    }
+
     .Ok(SdGenerateRequest {
         model_id,
         models_root: paths.models_root.clone(),
@@ -444,6 +496,11 @@ pub fn build_sd_request_from_body(
         scheduler,
         loras,
         init_image_path,
+        mask_image_path,
+        mask_mode,
+        mask_prompt,
+        mask_grow: raw_grow.to_u32(),
+        mask_threshold,
         preview: true,
         tea_cache,
         tea_cache_thresh,
@@ -513,7 +570,7 @@ priv fn direct_family_for_route(route_id: u32) -> str {
     if route_id >= ROUTE_DIRECT_CREATIVE_POST && route_id <= ROUTE_DIRECT_CREATIVE_PREVIEW { "creative" }
     else if route_id >= ROUTE_DIRECT_MOSS_POST && route_id <= ROUTE_DIRECT_MOSS_RESULT { "moss" }
     else if route_id >= ROUTE_DIRECT_QWEN_POST && route_id <= ROUTE_DIRECT_QWEN_RESULT { "qwen" }
-    else if route_id >= ROUTE_DIRECT_MANGA_POST && route_id <= ROUTE_DIRECT_MANGA_RESULT { "manga" }
+    else if route_id >= ROUTE_DIRECT_MANGA_POST && route_id <= ROUTE_DIRECT_MANGA_LINEART { "manga" }
     else { "anima" }
 }
 
@@ -732,13 +789,14 @@ pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, 
     .None
 }
 
-priv fn build_anima_status_json(models_root: str, loras_root: str) -> str needs { WorkspaceEnv, std.sys.Fs, SdRenderService } {
+priv fn build_anima_status_json(models_root: str, loras_root: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, SdRenderService } {
     let entries = dc_list_dir(models_root)
     let sd_ready = st_sd_cpp_ready(models_root)
     let hires_upscalers = st_scan_hires_upscalers(models_root)
     let hires_up_json = std.json.encode(hires_upscalers)
-    let clipseg_ok = dc_dir_exists(std.path.join(models_root, "clipseg-rd64-refined"))
-        || dc_dir_exists(std.path.join(models_root, "clipseg-rd64-refined-onnx"))
+    let ort_rt_ok = dc_file_exists(std.path.join(resolve_ort_runtime_dir(""), "onnxruntime.dll"))
+    let cs_paths = resolve_clipseg_paths(ClipsegPathQuery { models_root: models_root.clone() })
+    let clipseg_ok = ort_rt_ok && dc_file_exists(cs_paths.onnx_path)
     let super_res = match resolve_upscaler_model(models_root, "2x-AnimeSharpV2_MoSR_Sharp") {
         .Some((fname, _)) => std.json.encode(fname)
         .None => "null"
@@ -879,22 +937,27 @@ priv fn build_anima_status_json(models_root: str, loras_root: str) -> str needs 
     "{\"ok\":true,\"ready\":${online},\"online\":${online},\"provider\":\"native\",\"engine\":\"native\",\"readiness\":\"files-only\",\"managedStartAvailable\":false,\"capabilities\":{\"txt2img\":true,\"img2img\":true,\"mask\":${sd_ready},\"manualMask\":${sd_ready},\"automaticMask\":${sd_ready && clipseg_ok},\"experimental\":true,\"lora\":true,\"teaCache\":${sd_ready},\"rcas\":${sd_ready},\"hires\":${sd_ready},\"hiresOnly\":${sd_ready},\"hiresTeaCache\":${sd_ready},\"upscalers\":${super_res != "null"},\"hiresUpscalers\":${hires_up_json},\"weightSyntax\":${sd_ready}},\"hires\":{\"superResModel\":${super_res},\"upscalers\":${supported_up_presets}},\"models\":${models_json},\"loras\":${loras_json},\"styleLoras\":${styles_json},\"characters\":${chars_json},\"pending\":${q_snap.waiting},\"maxPending\":16}"
 }
 
-priv fn build_manga_status_json() -> str needs { std.sys.Fs } {
-    let lineart_ok = st_path_exists(DEFAULT_MANGA_LINE_MODEL) && st_path_exists(DEFAULT_ORT_RUNTIME_DIR)
+priv fn build_manga_status_json() -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, MangaJobService } {
+    let rt_dir = resolve_ort_runtime_dir("")
+    let ml_model = resolve_manga_line_model_path("")
+    let lineart_ok = st_path_exists(ml_model) && st_path_exists(std.path.join(rt_dir, "onnxruntime.dll"))
     let lineart_reason = if lineart_ok { "null" } else { "\"line-fp32.onnx not installed\"" }
-    "{\"ok\":true,\"provider\":\"native\",\"processor\":{\"revision\":\"d0eb8dcc6c45274e3eee118ff0dabe05b56039b9\",\"schemaVersion\":5},\"available\":true,\"unavailableReason\":null,\"pending\":0,\"capabilities\":{\"memoryPolicy\":\"resident\",\"lineart\":{\"available\":${lineart_ok},\"unavailableReason\":${lineart_reason}},\"rewrite\":[{\"id\":\"qwen-image-2.1-manga-int8\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"setupModelId\":\"qwen-image-2.1-manga-int8\",\"defaults\":{\"steps\":8}},{\"id\":\"qwen-image-2.1-turbo\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"defaults\":{\"steps\":8}},{\"id\":\"qwen-image-2.1\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"defaults\":{\"steps\":20}}]}}"
+    let pending = MangaJobService.pending_count()
+    "{\"ok\":true,\"provider\":\"native\",\"processor\":{\"revision\":\"d0eb8dcc6c45274e3eee118ff0dabe05b56039b9\",\"schemaVersion\":5},\"available\":true,\"unavailableReason\":null,\"pending\":${pending},\"capabilities\":{\"memoryPolicy\":\"resident\",\"lineart\":{\"available\":${lineart_ok},\"unavailableReason\":${lineart_reason}},\"rewrite\":[{\"id\":\"qwen-image-2.1-manga-int8\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"setupModelId\":\"qwen-image-2.1-manga-int8\",\"defaults\":{\"steps\":8}},{\"id\":\"qwen-image-2.1-turbo\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"defaults\":{\"steps\":8}},{\"id\":\"qwen-image-2.1\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"defaults\":{\"steps\":20}}]}}"
 }
 
-priv fn build_interrogate_status_json(query: str) -> str needs { std.sys.Fs } {
-    let model_ok = st_path_exists(DEFAULT_PIXAI_MODEL) && st_path_exists(DEFAULT_PIXAI_TAGS)
-    let dep_ok = st_path_exists(DEFAULT_ORT_RUNTIME_DIR)
+priv fn build_interrogate_status_json(query: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    let pp = resolve_pixai_model_paths(PixaiPathQuery {})
+    let rt_dir = resolve_ort_runtime_dir("")
+    let model_ok = st_path_exists(pp.model_path) && st_path_exists(pp.tags_path)
+    let dep_ok = st_path_exists(std.path.join(rt_dir, "onnxruntime.dll"))
     let avail = model_ok && dep_ok
     let reason = if avail { "null" } else if !model_ok { "\"PixAI model missing\"" } else { "\"ONNX Runtime missing\"" }
     let policy_part = if query.contains("assistPolicy=room") { ",\"assistPolicy\":\"room\"" } else { "" }
     "{\"ok\":true,\"local\":true,\"defaultEngine\":\"pixai\"${policy_part},\"pixai\":{\"engine\":\"pixai\",\"model\":\"pixai-tagger-v1.0\",\"available\":${avail},\"modelPresent\":${model_ok},\"dependencyPresent\":${dep_ok},\"reason\":${reason}},\"assist\":{\"available\":false,\"provider\":null,\"model\":null,\"label\":null}}"
 }
 
-priv fn format_pixai_interrogate_json(res: huiyu_ort_ffi.PixaiRankResult, threshold: f64) -> str {
+pub fn format_pixai_interrogate_json(res: huiyu_ort_ffi.PixaiRankResult, threshold: f64) -> str {
     let out = std.bytes.Bytes.with_capacity(1024u64)
     out.push_str("{\"ok\":true,\"engine\":\"pixai\",\"model\":\"pixai-tagger-v1.0\",\"threshold\":")
     out.push_str("${threshold}")
@@ -1054,6 +1117,8 @@ priv fn submit_native_task_row(
             Result.Ok(OrtService.run_manga_line(OrtMangaLineRequest {
                 image_path: in_path,
                 out_png_path: out_path.clone(),
+                runtime_dir: resolve_ort_runtime_dir(""),
+                model_path: resolve_manga_line_model_path(""),
             })?)
         } catch {
             huiyu_ort_ffi.OrtError { message, .. } => Result.Err(message)
@@ -1482,7 +1547,7 @@ priv fn studio_task_dispatch(
     query: str,
     session_hdr: Option<str>,
     body: Vec<u8>,
-) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService, MangaJobService } {
     let cfg = WorkspaceEnv.config()
     let models_root = st_models_root()
     let now_ms = std.time.wall_ns() / 1_000_000i64
@@ -1538,10 +1603,14 @@ priv fn studio_task_dispatch(
         st.next_local_seq += 1u64
         let tmp_img = std.path.join(tmp_dir, "interrogate-${st.next_local_seq}.png")
         let _ = try { std.sys.Fs.write(tmp_img, body)? } catch { std.sys.IoError { .. } => return http.Response.error_json(500u16, "TMP_WRITE_FAILED", "failed to stage interrogate image") }
+        let pp = resolve_pixai_model_paths(PixaiPathQuery {})
         let tag_res = try {
             OrtService.run_pixai_tag(OrtPixaiTagRequest {
                 image_path: tmp_img,
                 threshold,
+                runtime_dir: resolve_ort_runtime_dir(""),
+                model_path: pp.model_path,
+                tags_path: pp.tags_path,
             })?
         } catch {
             huiyu_ort_ffi.OrtError { status, message, .. } => return http.Response.error_json(status, "INTERROGATE_FAILED", message)
@@ -1549,9 +1618,65 @@ priv fn studio_task_dispatch(
         return ws_json_response(200u16, format_pixai_interrogate_json(tag_res.result, threshold))
     }
 
+    // Real DirectML MangaLine + pure Blood huiyu-manga-screen async job routes (`/api/manga/*`)
+    if route_id == ROUTE_DIRECT_MANGA_POST {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let req_key = extract_json_str_field(body_str, "requestKey") ?? "manga-${now_ms}"
+        let uploads_dir = std.path.join(huiyu_sqlite_ffi.WorkspaceStore.resolved_dir(), "uploads")
+        match MangaJobService.submit(body_str, uploads_dir, req_key) {
+            .Ok(snap) => return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(req_key)},\"job\":${format_manga_job_json(snap)}}")
+            .Err((status, code, message)) => return ws_json_response(status, "{\"ok\":true,\"requestKey\":${std.json.encode(req_key)},\"job\":null,\"rejected\":{\"status\":${status},\"code\":${std.json.encode(code)},\"message\":${std.json.encode(message)}}}")
+        }
+    }
+    if route_id == ROUTE_DIRECT_MANGA_REQ_GET {
+        match MangaJobService.get_by_key(param0) {
+            .Some(snap) => return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"job\":${format_manga_job_json(snap)}}")
+            .None => return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"job\":null}")
+        }
+    }
+    if route_id == ROUTE_DIRECT_MANGA_REQ_DEL {
+        match MangaJobService.cancel_by_key(param0) {
+            .Some(snap) => return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"cancelRequested\":true,\"job\":${format_manga_job_json(snap)}}")
+            .None => return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"cancelRequested\":true,\"job\":null}")
+        }
+    }
+    if route_id == ROUTE_DIRECT_MANGA_JOB_GET {
+        match MangaJobService.get_by_id(param0) {
+            .Some(snap) => return ws_json_response(200u16, "{\"ok\":true,\"job\":${format_manga_job_json(snap)}}")
+            .None => return http.Response.error_json(404u16, "JOB_NOT_FOUND", "manga job not found")
+        }
+    }
+    if route_id == ROUTE_DIRECT_MANGA_JOB_DEL {
+        match MangaJobService.cancel_by_id(param0) {
+            .Some(snap) => return ws_json_response(200u16, "{\"ok\":true,\"job\":${format_manga_job_json(snap)}}")
+            .None => return http.Response.error_json(404u16, "JOB_NOT_FOUND", "manga job not found")
+        }
+    }
+    if route_id == ROUTE_DIRECT_MANGA_RESULT {
+        match MangaJobService.get_result_png(param0) {
+            .Some(png) => return http.Response {
+                status: 200u16,
+                content_type: "image/png",
+                headers: "Cache-Control: private, max-age=3600\r\n",
+                body: http.Body.Bytes(move png),
+            }
+            .None => return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "manga result not found")
+        }
+    }
+    if route_id == ROUTE_DIRECT_MANGA_LINEART {
+        match MangaJobService.get_lineart_png(param0) {
+            .Some(png) => return http.Response {
+                status: 200u16,
+                content_type: "image/png",
+                headers: "Cache-Control: private, max-age=3600\r\n",
+                body: http.Body.Bytes(move png),
+            }
+            .None => return http.Response.error_json(404u16, "LINEART_NOT_FOUND", "manga lineart result not found")
+        }
+    }
+
     if route_id == ROUTE_DIRECT_ANIMA_POST || route_id == ROUTE_DIRECT_CREATIVE_POST
-        || route_id == ROUTE_DIRECT_MOSS_POST || route_id == ROUTE_DIRECT_QWEN_POST
-        || route_id == ROUTE_DIRECT_MANGA_POST {
+        || route_id == ROUTE_DIRECT_MOSS_POST || route_id == ROUTE_DIRECT_QWEN_POST {
         let fam = direct_family_for_route(route_id)
         let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
         let loras_root = st_loras_root(models_root)
@@ -1559,8 +1684,7 @@ priv fn studio_task_dispatch(
         return handle_direct_job_post(mut st, fam, body_str, DirectJobPaths { models_root, loras_root, uploads_dir }, now_ms)
     }
     if route_id == ROUTE_DIRECT_ANIMA_REQ_GET || route_id == ROUTE_DIRECT_CREATIVE_REQ_GET
-        || route_id == ROUTE_DIRECT_MOSS_REQ_GET || route_id == ROUTE_DIRECT_QWEN_REQ_GET
-        || route_id == ROUTE_DIRECT_MANGA_REQ_GET {
+        || route_id == ROUTE_DIRECT_MOSS_REQ_GET || route_id == ROUTE_DIRECT_QWEN_REQ_GET {
         let fam = direct_family_for_route(route_id)
         let map_key = "${fam}:${param0}"
         if st.direct_by_key.lookup(map_key) is .Some(jid) {
@@ -1571,8 +1695,7 @@ priv fn studio_task_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"job\":null}")
     }
     if route_id == ROUTE_DIRECT_ANIMA_REQ_DEL || route_id == ROUTE_DIRECT_CREATIVE_REQ_DEL
-        || route_id == ROUTE_DIRECT_MOSS_REQ_DEL || route_id == ROUTE_DIRECT_QWEN_REQ_DEL
-        || route_id == ROUTE_DIRECT_MANGA_REQ_DEL {
+        || route_id == ROUTE_DIRECT_MOSS_REQ_DEL || route_id == ROUTE_DIRECT_QWEN_REQ_DEL {
         let fam = direct_family_for_route(route_id)
         let map_key = "${fam}:${param0}"
         if st.direct_by_key.lookup(map_key) is .Some(jid) {
@@ -1589,8 +1712,7 @@ priv fn studio_task_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"cancelRequested\":true,\"job\":null}")
     }
     if route_id == ROUTE_ANIMA_JOB_GET || route_id == ROUTE_DIRECT_CREATIVE_JOB_GET
-        || route_id == ROUTE_DIRECT_MOSS_JOB_GET || route_id == ROUTE_DIRECT_QWEN_JOB_GET
-        || route_id == ROUTE_DIRECT_MANGA_JOB_GET {
+        || route_id == ROUTE_DIRECT_MOSS_JOB_GET || route_id == ROUTE_DIRECT_QWEN_JOB_GET {
         let fam = direct_family_for_route(route_id)
         match format_direct_job_json(fam, param0, st.direct_jobs.lookup(param0)) {
             .Some(j) => return ws_json_response(200u16, "{\"ok\":true,\"job\":${j}}")
@@ -1598,8 +1720,7 @@ priv fn studio_task_dispatch(
         }
     }
     if route_id == ROUTE_ANIMA_JOB_DEL || route_id == ROUTE_DIRECT_CREATIVE_JOB_DEL
-        || route_id == ROUTE_DIRECT_MOSS_JOB_DEL || route_id == ROUTE_DIRECT_QWEN_JOB_DEL
-        || route_id == ROUTE_DIRECT_MANGA_JOB_DEL {
+        || route_id == ROUTE_DIRECT_MOSS_JOB_DEL || route_id == ROUTE_DIRECT_QWEN_JOB_DEL {
         let _ = SdRenderService.cancel(param0)
         if st.direct_jobs.lookup(param0) is .Some(m) {
             st.direct_jobs.insert(param0.clone(), DirectJobMeta {
@@ -1609,8 +1730,7 @@ priv fn studio_task_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"job\":{\"id\":${std.json.encode(param0)},\"status\":\"cancelled\",\"provider\":\"native\",\"resultAvailable\":false,\"resultUrl\":null,\"upstreamSettled\":true,\"unknown\":false}}")
     }
     if route_id == ROUTE_ANIMA_JOB_RESULT || route_id == ROUTE_DIRECT_CREATIVE_RESULT
-        || route_id == ROUTE_DIRECT_MOSS_RESULT || route_id == ROUTE_DIRECT_QWEN_RESULT
-        || route_id == ROUTE_DIRECT_MANGA_RESULT {
+        || route_id == ROUTE_DIRECT_MOSS_RESULT || route_id == ROUTE_DIRECT_QWEN_RESULT {
         match SdRenderService.get_image(param0) {
             .Some(png) => return http.Response {
                 status: 200u16,
@@ -1914,7 +2034,7 @@ priv fn studio_task_dispatch(
     http.Response.error_json(404u16, "NOT_FOUND", "unknown studio image/task route")
 }
 
-pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService } {
+pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService, MangaJobService } {
     let store: std.sync.Shared<std.sync.Mutex<StudioTaskRuntimeState>> = new_studio_task_shared()
     defer release_studio_task_shared(move store)
 
@@ -2011,10 +2131,11 @@ pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Get, "/api/manga/jobs/{id}", ROUTE_DIRECT_MANGA_JOB_GET)?
     b.add(.Delete, "/api/manga/jobs/{id}", ROUTE_DIRECT_MANGA_JOB_DEL)?
     b.add(.Get, "/api/manga/jobs/{id}/result", ROUTE_DIRECT_MANGA_RESULT)?
+    b.add(.Get, "/api/manga/jobs/{id}/lineart", ROUTE_DIRECT_MANGA_LINEART)?
     b.add(.Get, "/api/manga/status", ROUTE_MANGA_STATUS)?
     b.add(.Post, "/api/manga/images/raw", ROUTE_MANGA_UPLOAD_RAW)?
     b.add(.Get, "/api/interrogate/status", ROUTE_INTERROGATE_STATUS)?
-    b.add(.Post, "/api/interrogate/raw", ROUTE_INTERROGATE_RAW)?
+    b.add_with_plan(.Post, "/api/interrogate/raw", ROUTE_INTERROGATE_RAW, http.BodyPlan.Worker {})?
     b.add(.Post, "/api/interrogate/warmup", ROUTE_INTERROGATE_WARMUP)?
     b.add(.Get, "/api/tasks/v1", ROUTE_TASKS_LIST)?
     b.add(.Post, "/api/tasks/v1", ROUTE_TASKS_CREATE)?

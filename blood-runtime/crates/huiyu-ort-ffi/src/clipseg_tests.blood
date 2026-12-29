@@ -34,4 +34,35 @@ test "CLIPSeg BPE tokenizer loads real 49408 vocab.json + merges.txt and generat
     assert mask_grow2[176u64 * 352u64 + 174u64] == 255u8
     assert mask_grow2[178u64 * 352u64 + 178u64] == 255u8
     assert mask_grow2[176u64 * 352u64 + 173u64] == 0u8
+
+    // Phase B1-3: Verify native C Rust-parity CLIPSeg logits_to_mask (pre-blur r=2 + sigmoid + grow + feather blur r=12)
+    provide { huiyu_gpu_ffi.GpuNative, huiyu_gpu_ffi.GpuRuntime.Native, OrtNative, OrtRuntime.Native } {
+        let blob = Vec.filled<f32>(CLIPSEG_AREA, -5.0f32)
+        for y in 80u64..272u64 {
+            for x in 80u64..272u64 {
+                blob[y * 352u64 + x] = 5.0f32
+            }
+        }
+        let soft = OrtRuntime.clipseg_logits_to_mask_native(blob.view_of(), 256u32, 256u32, 0.45f64, 4u32)?
+        assert soft.len() == 256u64 * 256u64
+        // Center is fully editable (255), far corner is untouched (0), and feather band has intermediate alpha
+        assert soft[128u64 * 256u64 + 128u64] == 255u8
+        assert soft[0u64] == 0u8
+        let has_feather = for i in 0u64..soft.len() {
+            if soft[i] > 0u8 && soft[i] < 255u8 { break true }
+        } else {
+            false
+        }
+        assert has_feather
+
+        // All-negative logits MUST fail explicitly with 400 (zero silent empty mask!)
+        let empty_logits = Vec.filled<f32>(CLIPSEG_AREA, -10.0f32)
+        let rejected = try {
+            let _ = OrtRuntime.clipseg_logits_to_mask_native(empty_logits.view_of(), 64u32, 64u32, 0.45f64, 4u32)?
+            false
+        } catch {
+            OrtError { status, .. } => status == 400u16
+        }
+        assert rejected
+    }
 }

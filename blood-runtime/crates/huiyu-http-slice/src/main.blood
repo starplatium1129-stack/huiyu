@@ -202,13 +202,13 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
         }
         provide {
             http.SseHub.Memory(http.SseHubConfig {}),
-            http.WorkerLane.None,
             http.PipeLane.None,
             WorkspaceEnv.Fixed(ws_cfg.clone()),
             GpuJobService.Live,
+            OrtService.Live,
+            MangaJobService.Live,
             SdRenderService.Live,
             NetDownloadService.Live,
-            OrtService.Live,
             huiyu_sqlite_ffi.WorkspaceStore.Native(ws_cfg.workspace_dir.clone(), ws_cfg.workspace_id.clone(), ws_cfg.runtime_epoch.clone()),
             huiyu_sqlite_ffi.ChatCardsStore.Native(cards_db_path),
             WorkspaceService.Live,
@@ -219,7 +219,6 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             VoiceService.Live,
             VideoService.Live,
             DailyCompatService.Live,
-            GpuJobTicker,
         } {
             let serve_opts = http.ServeOptions {
                 config: http.Config { max_body: 25165824u64 },
@@ -228,8 +227,10 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
             if args.len() >= 3u64 && args[1] == "--dist" {
                 let dist_dir = args[2].clone()
                 provide { StaticDist.Dir(dist_dir), huiyu_sqlite_ffi.CatalogMaintenanceStore.Native("", ""), MainParityService.Live, CatalogApi.Fixture, CatalogApi.Http.App, GpuCatalogExchange } {
-                    std.sys.Stdio.write_out("READY DIST 127.0.0.1:${port}\n")?
-                    http.serve_exchange(port, serve_opts)?
+                    provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                        std.sys.Stdio.write_out("READY DIST 127.0.0.1:${port}\n")?
+                        http.serve_exchange(port, serve_opts)?
+                    }
                 }
             } else if args.len() >= 3u64 && (args[1] == "--live" || args[1] == "--live-rw" || args[1] == "--live-stateless") {
                 let catalog_path = args[2].clone()
@@ -242,38 +243,50 @@ pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ff
                 }
                 if args[1] == "--live-stateless" {
                     provide { StaticDist.None, huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), MainParityService.Live, huiyu_sqlite_ffi.SqliteCatalog.Stateless(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, GpuCatalogExchange } {
-                        std.sys.Stdio.write_out("READY LIVE_STATELESS 127.0.0.1:${port}\n")?
-                        http.serve_exchange(port, serve_opts)?
+                        provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                            std.sys.Stdio.write_out("READY LIVE_STATELESS 127.0.0.1:${port}\n")?
+                            http.serve_exchange(port, serve_opts)?
+                        }
                     }
                 } else if args[1] == "--live-rw" {
                     if !dist_dir.is_empty() {
                         provide { StaticDist.Full(static_cfg), huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), MainParityService.Live, huiyu_sqlite_ffi.SqliteCatalog.NativeRw(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, GpuCatalogExchange } {
-                            std.sys.Stdio.write_out("READY LIVE_RW_DIST 127.0.0.1:${port}\n")?
-                            http.serve_exchange(port, serve_opts)?
+                            provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                                std.sys.Stdio.write_out("READY LIVE_RW_DIST 127.0.0.1:${port}\n")?
+                                http.serve_exchange(port, serve_opts)?
+                            }
                         }
                     } else {
                         provide { StaticDist.None, huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), MainParityService.Live, huiyu_sqlite_ffi.SqliteCatalog.NativeRw(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, GpuCatalogExchange } {
-                            std.sys.Stdio.write_out("READY LIVE_RW 127.0.0.1:${port}\n")?
-                            http.serve_exchange(port, serve_opts)?
+                            provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                                std.sys.Stdio.write_out("READY LIVE_RW 127.0.0.1:${port}\n")?
+                                http.serve_exchange(port, serve_opts)?
+                            }
                         }
                     }
                 } else {
                     if !dist_dir.is_empty() {
                         provide { StaticDist.Full(static_cfg), huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), MainParityService.Live, huiyu_sqlite_ffi.SqliteCatalog.Native(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, GpuCatalogExchange } {
-                            std.sys.Stdio.write_out("READY LIVE_DIST 127.0.0.1:${port}\n")?
-                            http.serve_exchange(port, serve_opts)?
+                            provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                                std.sys.Stdio.write_out("READY LIVE_DIST 127.0.0.1:${port}\n")?
+                                http.serve_exchange(port, serve_opts)?
+                            }
                         }
                     } else {
                         provide { StaticDist.None, huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), MainParityService.Live, huiyu_sqlite_ffi.SqliteCatalog.Native(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, GpuCatalogExchange } {
-                            std.sys.Stdio.write_out("READY LIVE_DIST 127.0.0.1:${port}\n")?
-                            http.serve_exchange(port, serve_opts)?
+                            provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                                std.sys.Stdio.write_out("READY LIVE_DIST 127.0.0.1:${port}\n")?
+                                http.serve_exchange(port, serve_opts)?
+                            }
                         }
                     }
                 }
             } else {
                 provide { StaticDist.None, huiyu_sqlite_ffi.CatalogMaintenanceStore.Native("", ""), MainParityService.Live, CatalogApi.Fixture, CatalogApi.Http.App, GpuCatalogExchange } {
-                    std.sys.Stdio.write_out("READY 127.0.0.1:${port}\n")?
-                    http.serve_exchange(port, serve_opts)?
+                    provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                        std.sys.Stdio.write_out("READY 127.0.0.1:${port}\n")?
+                        http.serve_exchange(port, serve_opts)?
+                    }
                 }
             }
         }

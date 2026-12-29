@@ -125,6 +125,54 @@ pub extern service SdCppNative {
         dst_w: u32,
         dst_h: u32,
     ) -> i32 = "huiyu_sd_resize_lanczos3_rgb8"
+    fn resize_lanczos3_gray8(
+        @ptr src: [u8],
+        src_w: u32,
+        src_h: u32,
+        @ptr mut dst: [u8],
+        dst_w: u32,
+        dst_h: u32,
+    ) -> i32 = "huiyu_sd_resize_lanczos3_gray8"
+    fn resize_nearest_gray8(
+        @ptr src: [u8],
+        src_w: u32,
+        src_h: u32,
+        @ptr mut dst: [u8],
+        dst_w: u32,
+        dst_h: u32,
+    ) -> i32 = "huiyu_sd_resize_nearest_gray8"
+    fn fit_canvas_rgb8(
+        @ptr src: [u8],
+        src_w: u32,
+        src_h: u32,
+        @ptr mut dst: [u8],
+        dst_w: u32,
+        dst_h: u32,
+    ) -> i32 = "huiyu_sd_fit_canvas_rgb8"
+    fn dilate_mask_gray8(
+        @ptr src: [u8],
+        @ptr mut dst: [u8],
+        width: u32,
+        height: u32,
+        passes: u32,
+    ) -> i32 = "huiyu_sd_dilate_mask_gray8"
+    fn prepare_manual_mask_gray8(
+        @ptr mask_rgb: [u8],
+        mask_w: u32,
+        mask_h: u32,
+        target_w: u32,
+        target_h: u32,
+        grow: u32,
+        @ptr mut dst_mask: [u8],
+    ) -> i32 = "huiyu_sd_prepare_manual_mask_gray8"
+    fn composite_inpaint_rgb8(
+        @ptr generated_rgb: [u8],
+        @ptr reference_rgb: [u8],
+        @ptr mask_gray: [u8],
+        width: u32,
+        height: u32,
+        @ptr mut dst_rgb: [u8],
+    ) -> i32 = "huiyu_sd_composite_inpaint_rgb8"
     fn async_cancel(handle: u64, expected_seq: u64) -> i32 = "huiyu_sd_async_cancel"
     fn async_poll(
         handle: u64,

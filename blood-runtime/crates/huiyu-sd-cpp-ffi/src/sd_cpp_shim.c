@@ -2728,6 +2728,400 @@ int32_t huiyu_sd_resize_lanczos3_rgb8(
     return 0;
 }
 
+// --- Native Anima Inpaint Kernels (1:1 bit-exact with runtime-rs anima_inpaint.rs) ---
+
+static void lanczos3_resize_gray8_band(
+    const uint8_t *src,
+    uint32_t src_w,
+    uint8_t *dst,
+    uint32_t dst_w,
+    const LanczosSpans *rows,
+    const LanczosSpans *cols,
+    uint32_t y_start,
+    uint32_t y_end
+) {
+    float *scratch = (float *)malloc((size_t)src_w * sizeof(float));
+    if (scratch == NULL) return;
+    for (uint32_t y = y_start; y < y_end; ++y) {
+        uint32_t rstart = rows->starts[y];
+        uint32_t rw0 = rows->offsets[y];
+        uint32_t rw1 = rows->offsets[y + 1u];
+        if (rw0 < rw1) {
+            float w0 = rows->weights[rw0];
+            const uint8_t *first = src + (size_t)rstart * (size_t)src_w;
+            for (uint32_t i = 0u; i < src_w; ++i) {
+                scratch[i] = (float)first[i] * w0;
+            }
+            for (uint32_t k = rw0 + 1u; k < rw1; ++k) {
+                float wk = rows->weights[k];
+                const uint8_t *line = src + (size_t)(rstart + (k - rw0)) * (size_t)src_w;
+                for (uint32_t i = 0u; i < src_w; ++i) {
+                    float prod = (float)line[i] * wk;
+                    scratch[i] = scratch[i] + prod;
+                }
+            }
+        } else {
+            memset(scratch, 0, (size_t)src_w * sizeof(float));
+        }
+        uint8_t *out_row = dst + (size_t)y * (size_t)dst_w;
+        for (uint32_t x = 0u; x < dst_w; ++x) {
+            uint32_t cstart = cols->starts[x];
+            uint32_t cw0 = cols->offsets[x];
+            uint32_t cw1 = cols->offsets[x + 1u];
+            float acc = 0.0f;
+            for (uint32_t k = cw0; k < cw1; ++k) {
+                float prod = scratch[cstart + (k - cw0)] * cols->weights[k];
+                acc = acc + prod;
+            }
+            out_row[x] = lanczos_round_clamp_u8(acc);
+        }
+    }
+    free(scratch);
+}
+
+static DWORD WINAPI lanczos_gray8_worker_proc(LPVOID arg) {
+    LanczosThreadJob *j = (LanczosThreadJob *)arg;
+    lanczos3_resize_gray8_band(j->src, j->src_w, j->dst, j->dst_w, j->rows, j->cols, j->y_start, j->y_end);
+    return 0;
+}
+
+int32_t huiyu_sd_resize_lanczos3_gray8(
+    const uint8_t *src,
+    uint32_t src_w,
+    uint32_t src_h,
+    uint8_t *dst,
+    uint32_t dst_w,
+    uint32_t dst_h
+) {
+    if (src == NULL || dst == NULL || src_w == 0u || src_h == 0u || dst_w == 0u || dst_h == 0u) {
+        return -1;
+    }
+    if (src_w == dst_w && src_h == dst_h) {
+        memcpy(dst, src, (size_t)src_w * (size_t)src_h);
+        return 0;
+    }
+    LanczosSpans rows, cols;
+    if (build_lanczos3_spans(src_h, dst_h, &rows) != 0) return -2;
+    if (build_lanczos3_spans(src_w, dst_w, &cols) != 0) {
+        free_lanczos3_spans(&rows);
+        return -2;
+    }
+    uint32_t workers = 1u;
+    if (dst_h >= 256u) {
+        workers = dst_h / 128u;
+        if (workers > 8u) workers = 8u;
+        if (workers < 1u) workers = 1u;
+    }
+    if (workers <= 1u) {
+        lanczos3_resize_gray8_band(src, src_w, dst, dst_w, &rows, &cols, 0u, dst_h);
+    } else {
+        LanczosThreadJob jobs[8];
+        HANDLE threads[7];
+        uint32_t spawned = 0u;
+        for (uint32_t t = 0u; t < workers; ++t) {
+            uint32_t y0 = (uint32_t)(((uint64_t)dst_h * (uint64_t)t) / (uint64_t)workers);
+            uint32_t y1 = (uint32_t)(((uint64_t)dst_h * (uint64_t)(t + 1u)) / (uint64_t)workers);
+            jobs[t].src = src;
+            jobs[t].src_w = src_w;
+            jobs[t].dst = dst;
+            jobs[t].dst_w = dst_w;
+            jobs[t].rows = &rows;
+            jobs[t].cols = &cols;
+            jobs[t].y_start = y0;
+            jobs[t].y_end = y1;
+            if (t > 0u) {
+                HANDLE h = CreateThread(NULL, 0, lanczos_gray8_worker_proc, &jobs[t], 0, NULL);
+                if (h != NULL) {
+                    threads[spawned++] = h;
+                } else {
+                    lanczos3_resize_gray8_band(src, src_w, dst, dst_w, &rows, &cols, y0, y1);
+                }
+            }
+        }
+        lanczos3_resize_gray8_band(src, src_w, dst, dst_w, &rows, &cols, jobs[0].y_start, jobs[0].y_end);
+        if (spawned > 0u) {
+            WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
+            for (uint32_t i = 0u; i < spawned; ++i) CloseHandle(threads[i]);
+        }
+    }
+    free_lanczos3_spans(&cols);
+    free_lanczos3_spans(&rows);
+    return 0;
+}
+
+int32_t huiyu_sd_resize_nearest_gray8(
+    const uint8_t *src,
+    uint32_t src_w,
+    uint32_t src_h,
+    uint8_t *dst,
+    uint32_t dst_w,
+    uint32_t dst_h
+) {
+    if (src == NULL || dst == NULL || src_w == 0u || src_h == 0u || dst_w == 0u || dst_h == 0u) {
+        return -1;
+    }
+    if (src_w == dst_w && src_h == dst_h) {
+        memcpy(dst, src, (size_t)src_w * (size_t)src_h);
+        return 0;
+    }
+    for (uint32_t y = 0u; y < dst_h; ++y) {
+        uint32_t sy = (uint32_t)(((uint64_t)y * (uint64_t)src_h) / (uint64_t)dst_h);
+        const uint8_t *srow = src + (size_t)sy * (size_t)src_w;
+        uint8_t *drow = dst + (size_t)y * (size_t)dst_w;
+        for (uint32_t x = 0u; x < dst_w; ++x) {
+            uint32_t sx = (uint32_t)(((uint64_t)x * (uint64_t)src_w) / (uint64_t)dst_w);
+            drow[x] = srow[sx];
+        }
+    }
+    return 0;
+}
+
+static void compute_fit_dims(uint32_t src_w, uint32_t src_h, uint32_t dst_w, uint32_t dst_h, uint32_t *out_fw, uint32_t *out_fh) {
+    double sx = (double)dst_w / (double)src_w;
+    double sy = (double)dst_h / (double)src_h;
+    double scale = sx < sy ? sx : sy;
+    double fw = round((double)src_w * scale);
+    double fh = round((double)src_h * scale);
+    if (fw < 1.0) fw = 1.0;
+    if (fw > (double)dst_w) fw = (double)dst_w;
+    if (fh < 1.0) fh = 1.0;
+    if (fh > (double)dst_h) fh = (double)dst_h;
+    *out_fw = (uint32_t)fw;
+    *out_fh = (uint32_t)fh;
+}
+
+int32_t huiyu_sd_fit_canvas_rgb8(
+    const uint8_t *src,
+    uint32_t src_w,
+    uint32_t src_h,
+    uint8_t *dst,
+    uint32_t dst_w,
+    uint32_t dst_h
+) {
+    if (src == NULL || dst == NULL || src_w == 0u || src_h == 0u || dst_w == 0u || dst_h == 0u) {
+        return -1;
+    }
+    if (src_w == dst_w && src_h == dst_h) {
+        memcpy(dst, src, (size_t)src_w * (size_t)src_h * 3u);
+        return 0;
+    }
+    uint32_t fw = 0u, fh = 0u;
+    compute_fit_dims(src_w, src_h, dst_w, dst_h, &fw, &fh);
+    if (fw == dst_w && fh == dst_h) {
+        return huiyu_sd_resize_lanczos3_rgb8(src, src_w, src_h, dst, dst_w, dst_h);
+    }
+    uint8_t *fitted = (uint8_t *)malloc((size_t)fw * (size_t)fh * 3u);
+    if (fitted == NULL) return -2;
+    int32_t rc = huiyu_sd_resize_lanczos3_rgb8(src, src_w, src_h, fitted, fw, fh);
+    if (rc != 0) {
+        free(fitted);
+        return rc;
+    }
+    memset(dst, 0, (size_t)dst_w * (size_t)dst_h * 3u);
+    uint32_t left = (dst_w - fw) / 2u;
+    uint32_t top = (dst_h - fh) / 2u;
+    for (uint32_t y = 0u; y < fh; ++y) {
+        memcpy(
+            dst + ((size_t)(top + y) * (size_t)dst_w + (size_t)left) * 3u,
+            fitted + (size_t)y * (size_t)fw * 3u,
+            (size_t)fw * 3u
+        );
+    }
+    free(fitted);
+    return 0;
+}
+
+int32_t huiyu_sd_dilate_mask_gray8(
+    const uint8_t *src,
+    uint8_t *dst,
+    uint32_t width,
+    uint32_t height,
+    uint32_t passes
+) {
+    if (src == NULL || dst == NULL || width == 0u || height == 0u) return -1;
+    size_t n = (size_t)width * (size_t)height;
+    if (passes == 0u) {
+        if (dst != src) memcpy(dst, src, n);
+        return 0;
+    }
+    uint32_t min_x = width, max_x = 0u, min_y = height, max_y = 0u;
+    for (uint32_t y = 0u; y < height; ++y) {
+        const uint8_t *row = src + (size_t)y * (size_t)width;
+        for (uint32_t x = 0u; x < width; ++x) {
+            if (row[x] != 0u) {
+                if (x < min_x) min_x = x;
+                if (x > max_x) max_x = x;
+                if (y < min_y) min_y = y;
+                if (y > max_y) max_y = y;
+            }
+        }
+    }
+    if (min_x > max_x) {
+        memset(dst, 0, n);
+        return 0;
+    }
+    uint8_t *cur = (uint8_t *)malloc(n);
+    uint8_t *nxt = (uint8_t *)malloc(n);
+    if (cur == NULL || nxt == NULL) {
+        free(cur);
+        free(nxt);
+        return -2;
+    }
+    memcpy(cur, src, n);
+    memset(nxt, 0, n);
+    for (uint32_t p = 0u; p < passes; ++p) {
+        if (min_x > 0u) min_x -= 1u;
+        if (min_y > 0u) min_y -= 1u;
+        if (max_x + 1u < width) max_x += 1u;
+        if (max_y + 1u < height) max_y += 1u;
+        for (uint32_t y = min_y; y <= max_y; ++y) {
+            const uint8_t *row = cur + (size_t)y * (size_t)width;
+            const uint8_t *up = y > 0u ? (cur + (size_t)(y - 1u) * (size_t)width) : row;
+            const uint8_t *dn = (y + 1u < height) ? (cur + (size_t)(y + 1u) * (size_t)width) : row;
+            uint8_t *out = nxt + (size_t)y * (size_t)width;
+            for (uint32_t x = min_x; x <= max_x; ++x) {
+                uint8_t v = row[x];
+                if (x > 0u && row[x - 1u] > v) v = row[x - 1u];
+                if (x + 1u < width && row[x + 1u] > v) v = row[x + 1u];
+                if (up[x] > v) v = up[x];
+                if (dn[x] > v) v = dn[x];
+                out[x] = v;
+            }
+        }
+        uint8_t *tmp = cur;
+        cur = nxt;
+        nxt = tmp;
+    }
+    memcpy(dst, cur, n);
+    free(cur);
+    free(nxt);
+    return 0;
+}
+
+int32_t huiyu_sd_prepare_manual_mask_gray8(
+    const uint8_t *mask_rgb,
+    uint32_t mask_w,
+    uint32_t mask_h,
+    uint32_t target_w,
+    uint32_t target_h,
+    uint32_t grow,
+    uint8_t *dst_mask
+) {
+    if (mask_rgb == NULL || dst_mask == NULL || mask_w == 0u || mask_h == 0u || target_w == 0u || target_h == 0u) {
+        return -1;
+    }
+    size_t src_n = (size_t)mask_w * (size_t)mask_h;
+    uint8_t *red = (uint8_t *)malloc(src_n);
+    if (red == NULL) return -2;
+    for (size_t i = 0; i < src_n; ++i) {
+        red[i] = mask_rgb[i * 3u];
+    }
+    size_t dst_n = (size_t)target_w * (size_t)target_h;
+    uint8_t *fitted_canvas = (uint8_t *)malloc(dst_n);
+    if (fitted_canvas == NULL) {
+        free(red);
+        return -2;
+    }
+    if (mask_w == target_w && mask_h == target_h) {
+        memcpy(fitted_canvas, red, dst_n);
+    } else {
+        uint32_t fw = 0u, fh = 0u;
+        compute_fit_dims(mask_w, mask_h, target_w, target_h, &fw, &fh);
+        if (fw == target_w && fh == target_h) {
+            int32_t rc = huiyu_sd_resize_lanczos3_gray8(red, mask_w, mask_h, fitted_canvas, target_w, target_h);
+            if (rc != 0) {
+                free(red);
+                free(fitted_canvas);
+                return rc;
+            }
+        } else {
+            uint8_t *small = (uint8_t *)malloc((size_t)fw * (size_t)fh);
+            if (small == NULL) {
+                free(red);
+                free(fitted_canvas);
+                return -2;
+            }
+            int32_t rc = huiyu_sd_resize_lanczos3_gray8(red, mask_w, mask_h, small, fw, fh);
+            if (rc != 0) {
+                free(small);
+                free(red);
+                free(fitted_canvas);
+                return rc;
+            }
+            memset(fitted_canvas, 0, dst_n);
+            uint32_t left = (target_w - fw) / 2u;
+            uint32_t top = (target_h - fh) / 2u;
+            for (uint32_t y = 0u; y < fh; ++y) {
+                memcpy(
+                    fitted_canvas + (size_t)(top + y) * (size_t)target_w + (size_t)left,
+                    small + (size_t)y * (size_t)fw,
+                    (size_t)fw
+                );
+            }
+            free(small);
+        }
+    }
+    free(red);
+    int32_t rc = huiyu_sd_dilate_mask_gray8(fitted_canvas, dst_mask, target_w, target_h, grow);
+    free(fitted_canvas);
+    return rc;
+}
+
+int32_t huiyu_sd_composite_inpaint_rgb8(
+    const uint8_t *generated_rgb,
+    const uint8_t *reference_rgb,
+    const uint8_t *mask_gray,
+    uint32_t width,
+    uint32_t height,
+    uint8_t *dst_rgb
+) {
+    if (generated_rgb == NULL || reference_rgb == NULL || mask_gray == NULL || dst_rgb == NULL || width == 0u || height == 0u) {
+        return -1;
+    }
+    size_t row_bytes = (size_t)width * 3u;
+    for (uint32_t y = 0u; y < height; ++y) {
+        const uint8_t *mrow = mask_gray + (size_t)y * (size_t)width;
+        const uint8_t *grow_p = generated_rgb + (size_t)y * row_bytes;
+        const uint8_t *rrow = reference_rgb + (size_t)y * row_bytes;
+        uint8_t *drow = dst_rgb + (size_t)y * row_bytes;
+        int all_zero = 1;
+        int all_full = 1;
+        for (uint32_t x = 0u; x < width; ++x) {
+            uint8_t a = mrow[x];
+            if (a != 0u) all_zero = 0;
+            if (a != 255u) all_full = 0;
+            if (!all_zero && !all_full) break;
+        }
+        if (all_zero) {
+            if (drow != rrow) memcpy(drow, rrow, row_bytes);
+            continue;
+        }
+        if (all_full) {
+            if (drow != grow_p) memcpy(drow, grow_p, row_bytes);
+            continue;
+        }
+        for (uint32_t x = 0u; x < width; ++x) {
+            uint32_t a = (uint32_t)mrow[x];
+            size_t off = (size_t)x * 3u;
+            if (a == 0u) {
+                drow[off + 0u] = rrow[off + 0u];
+                drow[off + 1u] = rrow[off + 1u];
+                drow[off + 2u] = rrow[off + 2u];
+            } else if (a == 255u) {
+                drow[off + 0u] = grow_p[off + 0u];
+                drow[off + 1u] = grow_p[off + 1u];
+                drow[off + 2u] = grow_p[off + 2u];
+            } else {
+                uint32_t inv = 255u - a;
+                drow[off + 0u] = (uint8_t)(((uint32_t)grow_p[off + 0u] * a + (uint32_t)rrow[off + 0u] * inv + 127u) / 255u);
+                drow[off + 1u] = (uint8_t)(((uint32_t)grow_p[off + 1u] * a + (uint32_t)rrow[off + 1u] * inv + 127u) / 255u);
+                drow[off + 2u] = (uint8_t)(((uint32_t)grow_p[off + 2u] * a + (uint32_t)rrow[off + 2u] * inv + 127u) / 255u);
+            }
+        }
+    }
+    return 0;
+}
+
 // --- Native GPU/CPU Pixel Upscaler (MoSR 2x/4x & ESRGAN 4x via sd_upscaler_create) ---
 
 typedef struct {
@@ -3482,5 +3876,11 @@ int32_t huiyu_sd_async_wait_done(uint64_t a, uint32_t b) { (void)a;(void)b; retu
 int32_t huiyu_sd_async_close(uint64_t a) { (void)a; return 0; }
 int32_t huiyu_sd_rcas_rgb8(const uint8_t *a, uint8_t *b, uint32_t c, uint32_t d, uint32_t e, float f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
 int32_t huiyu_sd_resize_lanczos3_rgb8(const uint8_t *a, uint32_t b, uint32_t c, uint8_t *d, uint32_t e, uint32_t f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
+int32_t huiyu_sd_resize_lanczos3_gray8(const uint8_t *a, uint32_t b, uint32_t c, uint8_t *d, uint32_t e, uint32_t f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
+int32_t huiyu_sd_resize_nearest_gray8(const uint8_t *a, uint32_t b, uint32_t c, uint8_t *d, uint32_t e, uint32_t f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
+int32_t huiyu_sd_fit_canvas_rgb8(const uint8_t *a, uint32_t b, uint32_t c, uint8_t *d, uint32_t e, uint32_t f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
+int32_t huiyu_sd_dilate_mask_gray8(const uint8_t *a, uint8_t *b, uint32_t c, uint32_t d, uint32_t e) { (void)a;(void)b;(void)c;(void)d;(void)e; return -1; }
+int32_t huiyu_sd_prepare_manual_mask_gray8(const uint8_t *a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f, uint8_t *g) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g; return -1; }
+int32_t huiyu_sd_composite_inpaint_rgb8(const uint8_t *a, const uint8_t *b, const uint8_t *c, uint32_t d, uint32_t e, uint8_t *f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
 
 #endif

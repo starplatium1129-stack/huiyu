@@ -517,7 +517,12 @@ priv fn multi_model_dispatch(
         } catch {
             huiyu_ort_ffi.OrtError { status, code, message } => return http.Response.error_json(status, code, message)
         }
-        let clip_dir = extract_json_str_field(body_str, "modelDir") ?? std.path.join(models_root, "clipseg-rd64-refined")
+        let cp = resolve_clipseg_paths(ClipsegPathQuery {
+            tokenizer_dir: extract_json_str_field(body_str, "modelDir") ?? "",
+            onnx_path: extract_json_str_field(body_str, "onnxModelPath") ?? "",
+            models_root: models_root.clone(),
+        })
+        let clip_dir = cp.tokenizer_dir
         if !st.tokenizer_loaded {
             let tok_res: Result<huiyu_ort_ffi.ClipBpeTokenizer, huiyu_ort_ffi.OrtError> = try {
                 Result.Ok(huiyu_ort_ffi.ClipBpeTokenizer.load_dir(clip_dir)?)
@@ -534,6 +539,34 @@ priv fn multi_model_dispatch(
         }
         let .Some(tok) = st.tokenizer else {
             return http.Response.error_json(503u16, "CLIPSEG_TOKENIZER_UNAVAILABLE", "tokenizer not loaded")
+        }
+        // If caller supplies imagePath, execute real CLIPSeg ONNX inference + Rust-parity logits post-processing
+        if extract_json_str_field(body_str, "imagePath") is .Some(img_path) {
+            let threshold = extract_json_f64_or(body_str, "threshold", extract_json_f64_or(body_str, "maskThreshold", 0.45f64))
+            let grow_i = extract_json_i64_or(body_str, "grow", extract_json_i64_or(body_str, "growMaskBy", 8i64))
+            let grow: u32 = if grow_i < 0i64 { 0u32 } else if grow_i > 64i64 { 64u32 } else { grow_i.to_u32() }
+            let ep_str = extract_json_str_field(body_str, "ep") ?? "directml"
+            let out_png_path = extract_json_str_field(body_str, "outPngPath") ?? ""
+            let rt_dir = resolve_ort_runtime_dir(extract_json_str_field(body_str, "runtimeDir") ?? "")
+            let cs_res: Result<OrtClipsegMaskResponse, huiyu_ort_ffi.OrtError> = try {
+                .Ok(OrtService.run_clipseg_mask(OrtClipsegMaskRequest {
+                    image_path: img_path,
+                    prompt: prompt.clone(),
+                    threshold,
+                    grow,
+                    out_png_path,
+                    runtime_dir: rt_dir,
+                    model_path: cp.onnx_path.clone(),
+                    tokenizer_dir: clip_dir,
+                    ep: ep_str,
+                })?)
+            } catch {
+                e => .Err(e)
+            }
+            match cs_res {
+                .Ok(r) => return http.Response.json(200u16, r)
+                .Err(e) => return http.Response.error_json(e.status, e.code, e.message)
+            }
         }
         let token_counts: Vec<u64> = []
         let first_ids: Vec<i64> = []
@@ -552,7 +585,7 @@ priv fn multi_model_dispatch(
                 for k in 0u64..valid { first_ids.push(ids[k]) }
             }
         }
-        let onnx_path = std.path.join(std.path.join(models_root, "clipseg-rd64-refined-onnx"), "onnx/model.onnx")
+        let onnx_path = cp.onnx_path
         let onnx_ready = ws_path_exists(onnx_path)
         return ws_json_response(200u16, "{\"ok\":true,\"phrases\":${std.json.encode(phrases)},\"tokenCounts\":${std.json.encode(token_counts)},\"firstPhraseTokenIds\":${std.json.encode(first_ids)},\"vocabSize\":${tok.vocab.len()},\"onnxModelPresent\":${onnx_ready},\"onnxModelPath\":${std.json.encode(onnx_path)}}")
     }
@@ -603,7 +636,7 @@ pub fn register_studio_models_routes(mut b: http.RouterBuilder) fails { http.Rou
     b.add(.Post, "/api/models/switch", ROUTE_MODELS_SWITCH)?
     b.add(.Get, "/api/loras", ROUTE_LORAS_LIST)?
     b.add(.Post, "/api/sd/snapref/validate", ROUTE_SNAPREF_VALIDATE)?
-    b.add(.Post, "/api/clipseg/mask", ROUTE_CLIPSEG_MASK)?
+    b.add_with_plan(.Post, "/api/clipseg/mask", ROUTE_CLIPSEG_MASK, http.BodyPlan.Worker {})?
     b.add(.Post, "/api/manga/screen", ROUTE_MANGA_SCREEN)?
     b.add(.Post, "/api/sd/upscaler-preset", ROUTE_SD_SEEDVR2_PRESET)?
     b.add(.Get, "/api/sd/capabilities", ROUTE_SD_CAPABILITIES)?

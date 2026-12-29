@@ -222,7 +222,7 @@ pub fn ClipBpeTokenizer.encode_padded(tok: ClipBpeTokenizer, text: str) -> (Vec<
         if i < valid_len {
             mask.push(1i64)
         } else {
-            ids.push(0i64)
+            ids.push(CLIPSEG_EOS)
             mask.push(0i64)
         }
     }

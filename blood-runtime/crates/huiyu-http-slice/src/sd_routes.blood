@@ -62,6 +62,11 @@ pub struct SdGenerateRequest {
     pub init_job_id: Option<str> = .None
     pub init_image_path: Option<str> = .None
     pub inpaint_box: Option<InpaintBox> = .None
+    pub mask_image_path: Option<str> = .None
+    pub mask_mode: str = ""
+    pub mask_prompt: str = ""
+    pub mask_grow: u32 = 8u32
+    pub mask_threshold: f64 = 0.45f64
     pub preview: bool = false
     pub tea_cache: bool = false
     pub tea_cache_thresh: f64 = 0.10f64
@@ -189,6 +194,8 @@ priv struct QueuedSdJob {
     pub cmd: huiyu_sd_cpp_ffi.WorkerCommand
     pub init_rgb: Vec<u8>
     pub mask_gray: Vec<u8>
+    pub composite_ref: Vec<u8>
+    pub composite_mask: Vec<u8>
     pub hires_plan: Option<HiresPlan>
     pub rcas_strength: f32
     pub check_moss: bool
@@ -216,6 +223,8 @@ priv linear struct ActiveSdJob {
     pub cmd: huiyu_sd_cpp_ffi.WorkerCommand
     pub init_rgb: Vec<u8>
     pub mask_gray: Vec<u8>
+    pub composite_ref: Vec<u8>
+    pub composite_mask: Vec<u8>
 }
 
 priv linear struct SdRenderStore {
@@ -432,7 +441,7 @@ priv fn drop_sd_render_store(move store: SdRenderStore) needs { huiyu_gpu_ffi.Gp
                 job_id: _, model_id: _, family: _, seq: _, lease_id: _, mode: _, lora_count: _, lease,
                 last_step: _, last_state: _, last_preview_seq: _, hires_plan: _, rcas_strength: _,
                 check_moss: _, is_prewarm: _, oom_retried: _, started_ns: _, sess_cfg: _, cmd: _,
-                init_rgb: _, mask_gray: _,
+                init_rgb: _, mask_gray: _, composite_ref: _, composite_mask: _,
             } = a
             huiyu_gpu_ffi.VramLease.release(move lease)
         }
@@ -1005,6 +1014,8 @@ priv fn start_queued_job_locked(
                 cmd: job.cmd,
                 init_rgb: job.init_rgb,
                 mask_gray: job.mask_gray,
+                composite_ref: job.composite_ref,
+                composite_mask: job.composite_mask,
             })
             .None
         }
@@ -1113,7 +1124,7 @@ pub service SdRenderService {
     fn prewarm(model_id: str, models_root: str) -> str
 }
 
-pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.Env, std.sys.Clock, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime } {
+pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.Env, std.sys.Clock, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService } {
     let state: std.sync.Shared<std.sync.Mutex<SdRenderStore>> = new_sd_render_shared()
     defer release_sd_render_shared(move state)
 
@@ -1139,8 +1150,24 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
         let loras_wire = huiyu_sd_cpp_ffi.encode_loras_wire(req.loras.view_of())?
         let lora_count = req.loras.len()
 
+        let mask_prompt_clean = req.mask_prompt.trim()
+        let has_manual_mask = req.mask_image_path is .Some(_)
+        let has_auto_mask = !mask_prompt_clean.is_empty()
+        if has_manual_mask && has_auto_mask {
+            fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "手绘遮罩与自动识别不能同时提交" }
+        }
+        if req.mask_mode == "manual" && !has_manual_mask {
+            fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "manual 遮罩模式需要提供 maskImage" }
+        }
+        if req.mask_mode == "auto" && !has_auto_mask {
+            fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "auto 遮罩模式需要提供 maskPrompt" }
+        }
+        let has_inpaint_mask = has_manual_mask || has_auto_mask
+
         // Optional img2img / inpaint / hiresOnly source image decoded in pure Blood PNG decoder
         let init_rgb: Vec<u8> = Vec.new<u8>()
+        let src_w: u32 = 0u32
+        let src_h: u32 = 0u32
         let eff_width = req.width
         let eff_height = req.height
 
@@ -1152,8 +1179,8 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 fail huiyu_sd_cpp_ffi.SdError { code: 404i32, message: "initJobId not found in image cache: ${ref_id}" }
             }
             let decoded = huiyu_sd_cpp_ffi.decode_rgb8_png(png_bytes.view_of())?
-            eff_width = decoded.width.to_i32()
-            eff_height = decoded.height.to_i32()
+            src_w = decoded.width
+            src_h = decoded.height
             init_rgb = decoded.rgb
         } else if req.init_image_path is .Some(img_path) {
             let png_bytes = try {
@@ -1162,9 +1189,25 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 std.sys.IoError { .. } => fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "cannot read initImagePath: ${img_path}" }
             }
             let decoded = huiyu_sd_cpp_ffi.decode_rgb8_png(png_bytes.view_of())?
-            eff_width = decoded.width.to_i32()
-            eff_height = decoded.height.to_i32()
+            src_w = decoded.width
+            src_h = decoded.height
             init_rgb = decoded.rgb
+        }
+
+        if has_inpaint_mask {
+            if init_rgb.is_empty() {
+                fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "局部遮罩重绘必须同时提供原图" }
+            }
+            if req.hires_only {
+                fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "成片放大不接受遮罩" }
+            }
+            if req.mask_grow > 64u32 || req.mask_threshold < 0.05f64 || req.mask_threshold > 0.95f64 {
+                fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "遮罩阈值须在 [0.05, 0.95]，扩张须 <= 64" }
+            }
+        } else if !init_rgb.is_empty() {
+            // Plain img2img / hiresOnly keeps source image dimensions
+            eff_width = src_w.to_i32()
+            eff_height = src_h.to_i32()
         }
 
         let is_pixel_only_standalone = req.hires_only && !init_rgb.is_empty() && huiyu_contracts.is_pixel_only_upscaler(eff_upscaler)
@@ -1181,17 +1224,76 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             }
         }
 
-        let mask_gray: Vec<u8> = match req.inpaint_box {
-            .Some(box) => {
-                if init_rgb.is_empty() {
-                    fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "inpaintBox requires initJobId or initImagePath" }
+        let eff_models_root = resolve_effective_models_root(req.models_root)
+        let mask_gray: Vec<u8> = Vec.new<u8>()
+        let composite_ref: Vec<u8> = Vec.new<u8>()
+        let composite_mask: Vec<u8> = Vec.new<u8>()
+
+        if has_inpaint_mask {
+            let tw = eff_width.to_u32()
+            let th = eff_height.to_u32()
+            // Exact Rust `anima_inpaint::fit_reference`: aspect-preserving Lanczos3 fit into black canvas
+            let fitted = huiyu_sd_cpp_ffi.SdRuntime.fit_canvas_rgb8(init_rgb.view_of(), src_w, src_h, tw, th)?
+            let prepared_mask = if req.mask_image_path is .Some(mpath) {
+                let mbytes = try {
+                    std.sys.Fs.read(mpath)?
+                } catch {
+                    std.sys.IoError { .. } => fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "无法读取手绘遮罩文件：${mpath}" }
                 }
-                build_inpaint_mask(eff_width.to_u32(), eff_height.to_u32(), box)
+                let mdec = huiyu_sd_cpp_ffi.decode_rgb8_png(mbytes.view_of())?
+                if mdec.width != src_w || mdec.height != src_h {
+                    fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "手绘遮罩尺寸必须与原图一致" }
+                }
+                huiyu_sd_cpp_ffi.SdRuntime.prepare_manual_mask_gray8(
+                    mdec.rgb.view_of(), mdec.width, mdec.height, tw, th, req.mask_grow,
+                )?
+            } else {
+                // Automatic semantic mask via live CLIPSeg ONNX (`clipseg_onnx.rs` 1:1 parity)
+                let cp = resolve_clipseg_paths(ClipsegPathQuery { models_root: eff_models_root.clone() })
+                let rt_dir = resolve_ort_runtime_dir("")
+                let cs_out = try {
+                    OrtService.run_clipseg_mask_rgb(
+                        OrtClipsegRgbInput {
+                            width: tw,
+                            height: th,
+                            prompt: mask_prompt_clean,
+                            threshold: req.mask_threshold,
+                            grow: req.mask_grow,
+                            runtime_dir: rt_dir,
+                            model_path: cp.onnx_path,
+                            tokenizer_dir: cp.tokenizer_dir,
+                            ep: "directml",
+                        },
+                        fitted.view_of(),
+                    )?
+                } catch {
+                    huiyu_ort_ffi.OrtError { status, message, .. } => fail huiyu_sd_cpp_ffi.SdError { code: status.to_i32(), message }
+                }
+                cs_out.mask_gray
             }
-            .None => Vec.new<u8>()
+            let has_editable = for mi in 0u64..prepared_mask.len() {
+                if prepared_mask[mi] != 0u8 {
+                    break true
+                }
+            } else {
+                false
+            }
+            if !has_editable {
+                fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "遮罩没有可编辑的像素" }
+            }
+            init_rgb = fitted.clone()
+            mask_gray = prepared_mask.clone()
+            composite_ref = fitted
+            composite_mask = prepared_mask
+        } else if req.inpaint_box is .Some(box) {
+            if init_rgb.is_empty() {
+                fail huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "inpaintBox requires initJobId or initImagePath" }
+            }
+            mask_gray = build_inpaint_mask(eff_width.to_u32(), eff_height.to_u32(), box)
+            composite_ref = init_rgb.clone()
+            composite_mask = mask_gray.clone()
         }
 
-        let eff_models_root = resolve_effective_models_root(req.models_root)
         let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
 
         // Fast path: standalone pixel-only MoSR upscale (3072px aspect-preserving cap + C Lanczos3!)
@@ -1538,7 +1640,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             0.0f32
         }
 
-        let hires_plan: Option<HiresPlan> = if stage_hires_fix && stage_init_rgb.is_empty() {
+        let hires_plan: Option<HiresPlan> = if stage_hires_fix && (stage_init_rgb.is_empty() || !composite_mask.is_empty()) {
             .Some(HiresPlan {
                 models_root: eff_models_root,
                 runtime_dir: sess_cfg.runtime_dir.clone(),
@@ -1587,6 +1689,8 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 cmd,
                 init_rgb: stage_init_rgb,
                 mask_gray,
+                composite_ref,
+                composite_mask,
                 hires_plan,
                 rcas_strength,
                 check_moss: is_moss,
@@ -1846,6 +1950,8 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                         cmd: huiyu_sd_cpp_ffi.WorkerCommand { kind: "prewarm" },
                         init_rgb: [],
                         mask_gray: [],
+                        composite_ref: [],
+                        composite_mask: [],
                     })
                     "warming"
                 }
@@ -1874,7 +1980,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 job_id, model_id, family, seq, lease_id, mode, lora_count, lease,
                 last_step, last_state, last_preview_seq, hires_plan, rcas_strength,
                 check_moss, is_prewarm, oom_retried, started_ns, sess_cfg, cmd,
-                init_rgb, mask_gray,
+                init_rgb, mask_gray, composite_ref, composite_mask,
             } = entry
 
             let polled: Option<huiyu_sd_cpp_ffi.AsyncJobPoll> = if st.session is .Some(sess) {
@@ -1904,7 +2010,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                     job_id, model_id, family, seq, lease_id, mode, lora_count, lease: move lease,
                     last_step: p.current_step, last_state: p.state, last_preview_seq, hires_plan,
                     rcas_strength, check_moss, is_prewarm: true, oom_retried, started_ns,
-                    sess_cfg, cmd, init_rgb, mask_gray,
+                    sess_cfg, cmd, init_rgb, mask_gray, composite_ref, composite_mask,
                 })
                 return out
             }
@@ -1995,7 +2101,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                                     job_id, model_id, family, seq: rseq, lease_id, mode, lora_count, lease: move lease,
                                     last_step: 0u64, last_state: .Queued, last_preview_seq: next_prev_seq, hires_plan,
                                     rcas_strength, check_moss, is_prewarm: false, oom_retried: true, started_ns,
-                                    sess_cfg: fb_cfg, cmd: fb_cmd, init_rgb, mask_gray,
+                                    sess_cfg: fb_cfg, cmd: fb_cmd, init_rgb, mask_gray, composite_ref, composite_mask,
                                 })
                                 return out
                             }
@@ -2057,7 +2163,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                                                 job_id, model_id, family, seq: sseq, lease_id, mode, lora_count, lease: move lease,
                                                 last_step: 0u64, last_state: .Queued, last_preview_seq: next_prev_seq, hires_plan,
                                                 rcas_strength, check_moss: false, is_prewarm: false, oom_retried: true, started_ns,
-                                                sess_cfg: safe_cfg, cmd, init_rgb, mask_gray,
+                                                sess_cfg: safe_cfg, cmd, init_rgb, mask_gray, composite_ref, composite_mask,
                                             })
                                             return out
                                         }
@@ -2067,6 +2173,20 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                             }
 
                             let final_rgb = rgb
+                            // Exact Rust `anima_inpaint::Composite::paste_pixels`: preserve unmasked reference pixels bit-for-bit!
+                            if !composite_ref.is_empty() && !composite_mask.is_empty() {
+                                let comp_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
+                                    .Ok(huiyu_sd_cpp_ffi.SdRuntime.composite_inpaint_rgb8(
+                                        final_rgb.view_of(), composite_ref.view_of(), composite_mask.view_of(), p.width, p.height,
+                                    )?)
+                                } catch {
+                                    err => .Err(err)
+                                }
+                                match comp_res {
+                                    .Ok(blended) => final_rgb = blended
+                                    .Err(err) => err_override = err.message
+                                }
+                            }
                             if hires_plan is .Some(hp) {
                                 let pixel_only = huiyu_contracts.is_pixel_only_upscaler(hp.upscaler)
                                 let (tw, th) = huiyu_contracts.anima_hires_dimensions_for(
@@ -2116,6 +2236,25 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                                         sess_cfg.eager_load,
                                         0.25f64,
                                     )
+                                    let comp_ref2: Vec<u8> = Vec.new<u8>()
+                                    let comp_mask2: Vec<u8> = Vec.new<u8>()
+                                    if !composite_ref.is_empty() && !composite_mask.is_empty() {
+                                        let r2: Option<Vec<u8>> = try {
+                                            .Some(huiyu_sd_cpp_ffi.SdRuntime.resize_lanczos3_rgb8(composite_ref.view_of(), p.width, p.height, tw, th)?)
+                                        } catch {
+                                            huiyu_sd_cpp_ffi.SdError { .. } => .None
+                                        }
+                                        let m2: Option<Vec<u8>> = try {
+                                            .Some(huiyu_sd_cpp_ffi.SdRuntime.resize_nearest_gray8(composite_mask.view_of(), p.width, p.height, tw, th)?)
+                                        } catch {
+                                            huiyu_sd_cpp_ffi.SdError { .. } => .None
+                                        }
+                                        if r2 is .Some(rr) && m2 is .Some(mm) {
+                                            comp_ref2 = rr
+                                            comp_mask2 = mm
+                                        }
+                                    }
+                                    let has_comp2 = !comp_ref2.is_empty() && !comp_mask2.is_empty()
                                     let cmd2 = huiyu_sd_cpp_ffi.WorkerCommand {
                                         kind: "generate",
                                         width: tw.to_i32(),
@@ -2133,7 +2272,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                                         scheduler: if is_ultrasharp { "discrete" } else { huiyu_contracts.map_sd_cpp_scheduler(hp.scheduler) },
                                         custom_sigmas: [],
                                         has_init_image: true,
-                                        has_mask: false,
+                                        has_mask: has_comp2,
                                         enable_preview: hp.enable_preview,
                                         vae_tiling_enabled: tiling2.enabled,
                                         vae_tile_w: tiling2.tile_size_w,
@@ -2144,20 +2283,20 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                                         tea_cache_thresh: 0.10f64,
                                         loras_spec: hp.loras_spec,
                                     }
-                                    let empty_mask: [u8; 0] = []
                                     let s2_res: Option<u64> = try {
-                                        .Some(huiyu_sd_cpp_ffi.SdRuntime.submit_async(sess, cmd2.clone(), resized.view_of(), empty_mask)?)
+                                        .Some(huiyu_sd_cpp_ffi.SdRuntime.submit_async(sess, cmd2.clone(), resized.view_of(), comp_mask2.view_of())?)
                                     } catch {
                                         huiyu_sd_cpp_ffi.SdError { .. } => .None
                                     }
                                     if s2_res is .Some(seq2) {
-                                        let s2_rcas = if is_ultrasharp { RCAS_HIRES_STRENGTH } else { 0.0f32 }
+                                        let s2_rcas = if is_ultrasharp && !has_comp2 { RCAS_HIRES_STRENGTH } else { 0.0f32 }
                                         put_active(mut st.active, ActiveSdJob {
                                             job_id, model_id, family, seq: seq2, lease_id, mode: "hires",
                                             lora_count, lease: move lease, last_step: 0u64, last_state: .Queued,
                                             last_preview_seq: next_prev_seq, hires_plan: .None,
                                             rcas_strength: s2_rcas, check_moss: false, is_prewarm: false,
-                                            oom_retried, started_ns, sess_cfg, cmd: cmd2, init_rgb: resized, mask_gray: [],
+                                            oom_retried, started_ns, sess_cfg, cmd: cmd2, init_rgb: resized,
+                                            mask_gray: comp_mask2.clone(), composite_ref: comp_ref2, composite_mask: comp_mask2,
                                         })
                                         return out
                                     }
@@ -2268,7 +2407,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                 job_id, model_id, family, seq, lease_id, mode, lora_count, lease: move lease,
                 last_step: p.current_step, last_state: p.state, last_preview_seq: next_prev_seq, hires_plan,
                 rcas_strength, check_moss, is_prewarm: false, oom_retried, started_ns,
-                sess_cfg, cmd, init_rgb, mask_gray,
+                sess_cfg, cmd, init_rgb, mask_gray, composite_ref, composite_mask,
             })
             out
         }

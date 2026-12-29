@@ -238,5 +238,43 @@ test "C RCAS matches Rust anima_rcas.rs bit-for-bit (max_diff == 0) and Lanczos3
         let resized = SdRuntime.resize_lanczos3_rgb8(solid.view_of(), 64u32, 64u32, 96u32, 48u32)?
         assert resized.len() == 96u64 * 48u64 * 3u64
         assert resized[0] == 173u8 && resized[resized.len() - 1u64] == 173u8
+
+        // Phase B1-3: Verify anima_inpaint fit_canvas_rgb8, red-channel prepare_manual_mask_gray8 + 4-connected dilate,
+        // nearest resize, and exact paste_pixels alpha composite (`(gen*a + ref*(255-a) + 127) / 255`)
+        let src_ref = Vec.filled<u8>(32u64 * 16u64 * 3u64, 200u8)
+        let fitted = SdRuntime.fit_canvas_rgb8(src_ref.view_of(), 32u32, 16u32, 32u32, 32u32)?
+        // Top 8 rows and bottom 8 rows are black padding (0), middle 16 rows are 200
+        assert fitted[0] == 0u8 && fitted[7u64 * 32u64 * 3u64] == 0u8
+        assert fitted[8u64 * 32u64 * 3u64] == 200u8 && fitted[23u64 * 32u64 * 3u64] == 200u8
+        assert fitted[24u64 * 32u64 * 3u64] == 0u8
+
+        // Manual mask uses ONLY red channel (green/blue ignored) + 4-connected Manhattan dilation
+        let mrgb = Vec.filled<u8>(16u64 * 16u64 * 3u64, 0u8)
+        // Put green=255 at (2,2) -> must NOT become active
+        let g_off = (2u64 * 16u64 + 2u64) * 3u64
+        mrgb[g_off + 1u64] = 255u8
+        // Put red=255 at center (8,8)
+        let r_off = (8u64 * 16u64 + 8u64) * 3u64
+        mrgb[r_off] = 255u8
+        let grown = SdRuntime.prepare_manual_mask_gray8(mrgb.view_of(), 16u32, 16u32, 16u32, 16u32, 2u32)?
+        assert grown[2u64 * 16u64 + 2u64] == 0u8
+        assert grown[8u64 * 16u64 + 8u64] == 255u8
+        assert grown[8u64 * 16u64 + 10u64] == 255u8
+        assert grown[9u64 * 16u64 + 9u64] == 255u8
+        assert grown[10u64 * 16u64 + 10u64] == 0u8 // Manhattan distance 4 > 2
+
+        // Nearest gray8 resize (hires stage 2 mask)
+        let up_mask = SdRuntime.resize_nearest_gray8(grown.view_of(), 16u32, 16u32, 32u32, 32u32)?
+        assert up_mask.len() == 32u64 * 32u64 && up_mask[16u64 * 32u64 + 16u64] == 255u8 && up_mask[0] == 0u8
+
+        // Exact alpha blend composite: a=0 keeps ref, a=255 keeps gen, a=128 blends ((200*128 + 100*127 + 127)/255 = 150)
+        let gen_px = Vec.filled<u8>(4u64 * 1u64 * 3u64, 200u8)
+        let ref_px = Vec.filled<u8>(4u64 * 1u64 * 3u64, 100u8)
+        let blend_m: [u8; 4] = [0u8, 255u8, 128u8, 1u8]
+        let comp = SdRuntime.composite_inpaint_rgb8(gen_px.view_of(), ref_px.view_of(), blend_m, 4u32, 1u32)?
+        assert comp[0] == 100u8
+        assert comp[3] == 200u8
+        assert comp[6] == 150u8
+        assert comp[9] == 100u8
     }
 }
