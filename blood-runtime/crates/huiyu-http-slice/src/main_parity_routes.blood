@@ -1396,8 +1396,6 @@ pub fn register_main_parity_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Get, "/api/catalog/export", ROUTE_MP_CATALOG_EXPORT)?
     b.add(.Post, "/api/catalog/import", ROUTE_MP_CATALOG_IMPORT)?
     b.add(.Get, "/api/client", ROUTE_MP_CLIENT)?
-    b.add(.Get, "/api/share-link", ROUTE_MP_SHARE_LINK)?
-    b.add(.Get, "/api/control/muse-relay/status", ROUTE_MP_MUSE_RELAY_STATUS)?
     b.add(.Get, "/api/generation/jobs/{id}", ROUTE_MP_GEN_JOB_GET)?
     b.add(.Delete, "/api/generation/jobs/{id}", ROUTE_MP_GEN_JOB_DEL)?
     b.add(.Post, "/api/tasks/v1/companion-draw", ROUTE_MP_COMPANION_DRAW)?
@@ -1411,8 +1409,6 @@ pub fn register_main_parity_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Post, "/api/inference/runtime/install", ROUTE_MP_INF_RUNTIME_INSTALL)?
     b.add(.Post, "/api/inference/runners/install", ROUTE_MP_INF_RUNNERS_INSTALL)?
     b.add(.Post, "/api/inference/runners/rollback", ROUTE_MP_INF_RUNNERS_ROLLBACK)?
-    b.add(.Get, "/api/inference/muse-token", ROUTE_MP_INF_MUSE_TOKEN_GET)?
-    b.add(.Post, "/api/inference/muse-token", ROUTE_MP_INF_MUSE_TOKEN_POST)?
     b.add(.Post, "/api/interrogate/fuse-cast", ROUTE_MP_INTERROGATE_FUSE)?
     b.add(.Post, "/api/interrogate/setup/prepare", ROUTE_MP_INTERROGATE_PREPARE)?
     b.add(.Get, "/api/voice/profiles/{id}", ROUTE_MP_VOICE_PROFILE_GET)?

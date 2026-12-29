@@ -206,12 +206,39 @@ pub struct SecurityCheckPass {
     pub desktop_secret_present: bool
 }
 
+priv fn security_is_remote_data_plane_path(path: str) -> bool {
+    if path.starts_with("/api/muse/") || path == "/api/muse" {
+        return true
+    }
+    if path.starts_with("/api/remote/v1/") {
+        if path.starts_with("/api/remote/v1/clients")
+            || path.starts_with("/api/remote/v1/tunnel")
+            || path.starts_with("/api/remote/v1/inbox/enqueue")
+            || path.starts_with("/api/remote/v1/turns")
+            || path == "/api/remote/v1/status"
+        {
+            return false
+        }
+        return true
+    }
+    false
+}
+
 /// Runs Host validation & direct-local guard before route dispatch.
+/// Authenticated remote data-plane endpoints (`/api/remote/v1/*` non-admin & `/api/muse/*`)
+/// are allowed over tunnels/proxies when carrying Bearer/remote token auth and no foreign browser Origin.
 pub fn security_guard_request(
     req: http.Request,
 ) -> Result<SecurityCheckPass, http.Response> needs { std.sys.Env } {
+    let path_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.path())?) } catch { std.Malformed { .. } => .None }
+    let path = path_opt ?? ""
+    let has_remote_tok = req.header("authorization").is_some()
+        || req.header("x-remote-token").is_some()
+        || req.header("x-muse-token").is_some()
+    let is_remote_dp = security_is_remote_data_plane_path(path) && has_remote_tok
+
     let host = req.header("host") ?? ""
-    if !security_host_allowed(host) {
+    if !is_remote_dp && !security_host_allowed(host) {
         return .Err(http.Response.error_json(421u16, "HOST_REJECTED", "Host is not allowed"))
     }
     let secret = std.sys.Env.var("AICS_DESKTOP_GATEWAY_TOKEN") ?? ""
@@ -225,6 +252,17 @@ pub fn security_guard_request(
             }
         }
         .None => .None
+    }
+    if is_remote_dp {
+        if req.header("origin") is .Some(orig) {
+            if !security_is_local_origin(orig) {
+                return .Err(http.Response.error_json(403u16, "REMOTE_ORIGIN_REJECTED", "Cross-origin browser requests are not allowed on remote relay"))
+            }
+        }
+        return .Ok(SecurityCheckPass {
+            cors_origin,
+            desktop_secret_present: has_secret,
+        })
     }
     if !security_is_direct_local(req) && cors_origin.is_none() {
         return .Err(http.Response.error_json(403u16, "LOCAL_ONLY", "This runtime only serves direct local requests"))

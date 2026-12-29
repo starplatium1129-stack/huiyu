@@ -692,7 +692,6 @@ pub fn register_compat_chat_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Post, "/api/chat/summarize", ROUTE_CHAT_SUMMARIZE)?
     b.add(.Post, "/api/chat/illustrate-prompt", ROUTE_CHAT_ILLUSTRATE)?
     b.add(.Post, "/api/chat/search", ROUTE_CHAT_SEARCH)?
-    b.add(.Get, "/api/chat/muse/status", ROUTE_CHAT_MUSE_STATUS)?
     b.add(.Get, "/api/chat/chatgpt/status", ROUTE_CHAT_CHATGPT_STATUS)?
     b.add(.Get, "/api/chat/chatgpt/models", ROUTE_CHAT_CHATGPT_MODELS)?
     b.add(.Post, "/api/chat/chatgpt/auth/start", ROUTE_CGPT_AUTH_START)?
