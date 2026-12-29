@@ -58,38 +58,10 @@ if ($existing) {
     Read-Host '  Press Enter to exit'
     exit 1
 }
-# 5. Start server; Cargo may need to compile before the gateway can listen.
-Write-Host '  Starting Rust gateway; the browser will open when it is ready...' -ForegroundColor Yellow
-
-$browserOpened = $false
-node scripts/maintenance/run-rust-runtime.js start 2>&1 | ForEach-Object {
-    $isError = $_ -is [System.Management.Automation.ErrorRecord]
-    foreach ($line in ($_.ToString() -split '\r?\n')) {
-        Add-Content -LiteralPath $startupLog -Value $line -Encoding UTF8
-        $plainLine = $line -replace '\x1b\[[0-9;]*m', ''
-        $cargoProgress = $plainLine -match '^\s{2,}(?:Compiling\s+\S+\s+v\d|Finished\s+.+target\(s\)|Running\s+`)'
-        if ($isError -and -not $cargoProgress -and $plainLine -and $plainLine -ne 'System.Management.Automation.RemoteException') {
-            Write-Host "  $line" -ForegroundColor Yellow
-        }
-        if (-not $isError -and -not $browserOpened -and $line -match '^\s*\{') {
-            try { $ready = $line | ConvertFrom-Json -ErrorAction Stop }
-            catch { $ready = $null }
-            if ($ready.event -eq 'ready' -and $ready.runtime -eq 'rust' -and
-                $ready.origin -match '^http://(?:127\.0\.0\.1|\[::1\]|0\.0\.0\.0|\[::\]):(\d+)$') {
-                $controlUrl = "http://127.0.0.1:$($Matches[1])/control"
-                if ($ready.origin -match '^http://\[::') {
-                    $controlUrl = "http://[::1]:$(([Uri]$ready.origin).Port)/control"
-                }
-                $browserOpened = $true
-                Write-Host "  Control panel ready: $controlUrl" -ForegroundColor Green
-                Write-Host "  Log: $startupLog" -ForegroundColor DarkGray
-                Write-Host '  Press Ctrl+C to stop' -ForegroundColor DarkGray
-                try { Start-Process $controlUrl -ErrorAction Stop }
-                catch { Write-Warning "Could not open the browser. Open $controlUrl manually. $_" }
-            }
-        }
-    }
-}
+# 5. Start Blood native desktop shell & gateway (Zero Rust / Zero Tauri).
+Write-Host '  Starting HUIYU Blood desktop shell & gateway...' -ForegroundColor Cyan
+$bloodLauncher = Join-Path $PSScriptRoot 'scripts\launch-blood.ps1'
+& powershell -ExecutionPolicy Bypass -File $bloodLauncher -Port $port
 $serverExitCode = $LASTEXITCODE
 
 Write-Host ""

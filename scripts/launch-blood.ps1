@@ -22,7 +22,7 @@
 #>
 param(
     [int]$Port = 18830,
-    [string]$ModelsDir = "E:\code\2\lora\AI\inference\models",
+    [string]$ModelsDir = "",
     [string]$WorkspaceDir = "",
     [string]$ImportLegacyFrom = "",
     [switch]$ReadWriteCatalog,
@@ -39,6 +39,21 @@ $ShellExe = Join-Path $BinDir "huiyu_desktop_shell.exe"
 $DistDir = Join-Path $RepoRoot "dist"
 $CatalogDb = Join-Path $RepoRoot "runtime\content\catalog.sqlite"
 
+if ([string]::IsNullOrWhiteSpace($ModelsDir)) {
+    if (-not [string]::IsNullOrWhiteSpace($env:HUIYU_MODELS_DIR)) {
+        $ModelsDir = $env:HUIYU_MODELS_DIR
+    } else {
+        $aiCfg = Join-Path $env:APPDATA "com.aics.studio\ai-workspace.json"
+        if (Test-Path $aiCfg) {
+            try {
+                $aiRoot = (Get-Content -Raw -Path $aiCfg | ConvertFrom-Json).root
+                if (-not [string]::IsNullOrWhiteSpace($aiRoot)) {
+                    $ModelsDir = Join-Path $aiRoot "inference\models"
+                }
+            } catch {}
+        }
+    }
+}
 if ([string]::IsNullOrWhiteSpace($WorkspaceDir)) {
     $WorkspaceDir = Join-Path $RepoRoot "runtime\blood-workspace"
 }
@@ -65,9 +80,9 @@ if ($Rebuild -or -not (Test-Path $GatewayExe) -or -not (Test-Path $ShellExe)) {
     Write-Host "[HUIYU Blood] Building Blood gateway & desktop shell..." -ForegroundColor Cyan
     Push-Location $BloodRoot
     try {
-        blood build huiyu_http_slice.main -o target/bench/huiyu_http_slice.exe
+        blood build --release crates/huiyu-http-slice -o target/bench/huiyu_http_slice.exe
         if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_http_slice failed" }
-        blood build huiyu_desktop_shell.main -o target/bench/huiyu_desktop_shell.exe
+        blood build --release crates/huiyu-desktop-shell -o target/bench/huiyu_desktop_shell.exe
         if ($LASTEXITCODE -ne 0) { throw "blood build huiyu_desktop_shell failed" }
     } finally {
         Pop-Location
