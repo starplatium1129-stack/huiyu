@@ -1033,15 +1033,15 @@ priv fn build_task_record_json(
     input_json: str,
     metadata_json: str,
     error_code: Option<str>,
-    result_bytes: Option<u64>,
+    result_info: Option<(u64, str)>,
     parent_batch_id: Option<str>,
     step_index: Option<u64>,
     retry_of_task_id: Option<str>,
 ) -> str {
     let settled = status == "succeeded" || status == "failed" || status == "cancelled"
-    let res_state = if result_bytes is .Some(_) { "available" } else { "none" }
-    let res_refs = match result_bytes {
-        .Some(nb) => "[{\"alias\":\"task-${task_id}-0\",\"sha256\":\"\",\"bytes\":${nb},\"mime\":\"image/png\",\"index\":0}]"
+    let res_state = if result_info is .Some(_) { "available" } else { "none" }
+    let res_refs = match result_info {
+        .Some((nb, sha)) => "[{\"alias\":\"task-${task_id}-0\",\"sha256\":${std.json.encode(sha)},\"bytes\":${nb},\"mime\":\"image/png\",\"index\":0}]"
         .None => "[]"
     }
     let err_json = match error_code { .Some(c) => std.json.encode(c), .None => "null" }
@@ -1101,7 +1101,7 @@ priv fn submit_native_task_row(
     step_index: Option<u64>,
     retry_of_task_id: Option<str>,
     now_ms: i64,
-) -> Result<huiyu_sqlite_ffi.WsTaskRow, http.Response> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, OrtService } {
+) -> Result<huiyu_sqlite_ffi.WsTaskRow, http.Response> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, SdRenderService, OrtService } {
     // 1. Strict `requestKey` idempotency persisted in SQLite across restarts
     let existing_opt = try {
         huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key("atelier", req_key)?
@@ -1158,11 +1158,13 @@ priv fn submit_native_task_row(
             }
             .Ok(res) => {
                 let png_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(out_path)?) } catch { std.sys.IoError { .. } => .None }
-                let bytes_opt: Option<u64> = match png_opt {
+                let res_info_opt: Option<(u64, str)> = match png_opt {
                     .Some(bs) => {
                         let n = bs.len()
+                        let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(bs.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+                        let sha = sha_opt ?? "0000000000000000000000000000000000000000000000000000000000000000"
                         let _ = persist_task_png(tid, bs)
-                        .Some(n)
+                        .Some((n, sha))
                     }
                     .None => Option.None
                 }
@@ -1170,7 +1172,7 @@ priv fn submit_native_task_row(
                     tid, cfg, req_key, kind, "native", .None,
                     "succeeded", "normal", "unseen", rev, now_ms, now_ms, deadline_ms,
                     input_raw, "{\"family\":\"manga-screen\",\"operation\":\"lineart\",\"lineartResult\":{\"polarity\":\"black-on-white\",\"stage\":\"extracted\",\"width\":${res.width},\"height\":${res.height}}}",
-                    .None, bytes_opt, parent_batch_id, step_index, retry_of_task_id,
+                    .None, res_info_opt, parent_batch_id, step_index, retry_of_task_id,
                 )
                 let row = huiyu_sqlite_ffi.WsTaskRow {
                     task_id: tid.clone(), principal_id: "atelier", request_key: req_key.clone(), kind: kind.clone(), provider: "native",
@@ -1256,7 +1258,7 @@ priv fn sync_active_tasks_and_batches(
     mut st: StudioTaskRuntimeState,
     cfg: WorkspaceConfig,
     now_ms: i64,
-) needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, OrtService } {
+) needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, SdRenderService, OrtService } {
     // 1. Poll active SD task bindings
     let remaining: Vec<ActiveTaskBinding> = []
     for i in 0u64..st.active.len() {
@@ -1281,15 +1283,17 @@ priv fn sync_active_tasks_and_batches(
                 let rev = try { huiyu_sqlite_ffi.WorkspaceStore.bump_task_revision()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => row.revision + 1i64 }
                 let settled = next_status == "succeeded" || next_status == "failed" || next_status == "cancelled"
                 let extra_patch = if next_status == "succeeded" {
-                    let bytes_len: u64 = match SdRenderService.get_image(b.sd_job_id) {
+                    let (bytes_len, sha_hex): (u64, str) = match SdRenderService.get_image(b.sd_job_id) {
                         .Some(png) => {
                             let n = png.len()
+                            let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+                            let sha = sha_opt ?? "0000000000000000000000000000000000000000000000000000000000000000"
                             let _ = persist_task_png(b.task_id, png)
-                            n
+                            (n, sha)
                         }
-                        .None => 0u64
+                        .None => (0u64, "")
                     }
-                    "{\"status\":\"succeeded\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"resultState\":\"available\",\"resultRefs\":[{\"alias\":\"task-${b.task_id}-0\",\"sha256\":\"\",\"bytes\":${bytes_len},\"mime\":\"image/png\",\"index\":0}]}"
+                    "{\"status\":\"succeeded\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"resultState\":\"available\",\"resultRefs\":[{\"alias\":\"task-${b.task_id}-0\",\"sha256\":${std.json.encode(sha_hex)},\"bytes\":${bytes_len},\"mime\":\"image/png\",\"index\":0}]}"
                 } else if timed_out {
                     "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":\"TASK_TIMED_OUT\"}"
                 } else if next_status == "failed" {
@@ -1563,7 +1567,7 @@ priv fn studio_task_dispatch(
     query: str,
     session_hdr: Option<str>,
     body: Vec<u8>,
-) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService, MangaJobService } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService, MangaJobService } {
     let cfg = WorkspaceEnv.config()
     let models_root = st_models_root()
     let now_ms = std.time.wall_ns() / 1_000_000i64
@@ -1960,10 +1964,15 @@ priv fn studio_task_dispatch(
             let abs = std.path.join(huiyu_sqlite_ffi.WorkspaceStore.resolved_dir(), rel)
             let bytes_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(abs)?) } catch { std.sys.IoError { .. } => .None }
             if bytes_opt is .Some(png) {
+                let n = png.len()
+                let sha_opt: Option<str> = try { .Some(huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?) } catch { huiyu_net_ffi.NetError { .. } => .None }
+                let .Some(sha) = sha_opt else {
+                    return http.Response.error_json(500u16, "RESULT_HASH_FAILED", "failed hashing task output")
+                }
                 return http.Response {
                     status: 200u16,
                     content_type: "image/png",
-                    headers: "Cache-Control: private, max-age=3600\r\n",
+                    headers: "Cache-Control: private, max-age=3600\r\nX-Workspace-Media-Sha256: ${sha}\r\nX-Workspace-Media-Total-Bytes: ${n}\r\nX-Workspace-Media-Mime: image/png\r\nX-Workspace-Media-Offset: 0\r\n",
                     body: http.Body.Bytes(move png),
                 }
             }
@@ -2062,7 +2071,7 @@ priv fn studio_task_dispatch(
     http.Response.error_json(404u16, "NOT_FOUND", "unknown studio image/task route")
 }
 
-pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService, MangaJobService } {
+pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_net_ffi.NetRuntime, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService, MangaJobService } {
     let store: std.sync.Shared<std.sync.Mutex<StudioTaskRuntimeState>> = new_studio_task_shared()
     defer release_studio_task_shared(move store)
 

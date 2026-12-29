@@ -85,6 +85,8 @@ test "StudioTaskService persists tasks, enforces requestKey idempotency, crash-r
         }
         let running_tid = ""
         provide {
+            huiyu_net_ffi.NetNative,
+            huiyu_net_ffi.NetRuntime.Native,
             WorkspaceEnv.Fixed(cfg1.clone()),
             MangaJobService.Live,
             SdRenderService.Live,
@@ -142,6 +144,8 @@ test "StudioTaskService persists tasks, enforces requestKey idempotency, crash-r
             port: 18822u16,
         }
         provide {
+            huiyu_net_ffi.NetNative,
+            huiyu_net_ffi.NetRuntime.Native,
             WorkspaceEnv.Fixed(cfg2.clone()),
             MangaJobService.Live,
             SdRenderService.Live,

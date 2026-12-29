@@ -64,7 +64,6 @@
   transform: translateY(-140%);
   transition: transform var(--motion-hover);
 }
-.skip-link:focus,
 .skip-link:focus-visible {
   transform: translateY(0);
   outline: none;

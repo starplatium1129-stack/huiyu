@@ -22,6 +22,7 @@ const ROUTE_LOCAL_SETUP_OP_GET: u32 = 10923u32
 const ROUTE_LOCAL_SETUP_VERIFY: u32 = 10924u32
 const ROUTE_LOCAL_SETUP_DOWNLOAD: u32 = 10925u32
 const ROUTE_LOCAL_SETUP_DOWNLOAD_BATCH: u32 = 10926u32
+const ROUTE_LOCAL_SETUP_LLAMA_DEL: u32 = 10928u32
 const ROUTE_RES_TASK_EVENTS: u32 = 10927u32
 
 priv struct ResourceTaskState {
@@ -551,6 +552,12 @@ priv fn resource_setup_dispatch(
     }
 
     // --- `/api/local-setup/*` ---
+    if route_id == ROUTE_LOCAL_SETUP_LLAMA_DEL {
+        // Local Llama is retired; image generation still calls DELETE /api/local-setup/llama
+        // as an idempotent pre-flight VRAM release before submitting GPU tasks.
+        return ws_json_response(200u16, "{\"ok\":true,\"stopped\":true,\"released\":true}")
+    }
+
     if route_id == ROUTE_LOCAL_SETUP_GET {
         return ws_json_response(200u16, build_local_setup_json(cfg, models_root, now_ms))
     }
@@ -869,6 +876,7 @@ pub fn register_resource_setup_routes(mut b: http.RouterBuilder) fails { http.Ro
     b.add(.Post, "/api/local-setup/verify/{model}", ROUTE_LOCAL_SETUP_VERIFY)?
     b.add(.Post, "/api/local-setup/download/{model}", ROUTE_LOCAL_SETUP_DOWNLOAD)?
     b.add(.Post, "/api/local-setup/download-batch", ROUTE_LOCAL_SETUP_DOWNLOAD_BATCH)?
+    b.add(.Delete, "/api/local-setup/llama", ROUTE_LOCAL_SETUP_LLAMA_DEL)?
 }
 
 pub fn handle_resource_setup_route(

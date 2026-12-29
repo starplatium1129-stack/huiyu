@@ -1521,14 +1521,16 @@ priv fn handle_shell_ipc(
     }
     if msg.cmd == "desktop_update_check" {
         let manual = msg.enabled
-        set_update_state(atelier, mut ctx, UpdateStatePatch {
-            phase: "checking",
-            version: "",
-            status_text: "正在检查更新...",
-            error_text: "",
-            can_cancel: false,
-            progress: .None,
-        })
+        if manual {
+            set_update_state(atelier, mut ctx, UpdateStatePatch {
+                phase: "checking",
+                version: "",
+                status_text: "正在检查更新...",
+                error_text: "",
+                can_cancel: false,
+                progress: .None,
+            })
+        }
         match fetch_updater_manifest() {
             .Ok(m) => {
                 let newer = is_newer_semver(m.version, SHELL_APP_VERSION)
@@ -1541,7 +1543,7 @@ priv fn handle_shell_ipc(
                     set_update_state(atelier, mut ctx, UpdateStatePatch {
                         phase: "idle",
                         version: m.version.clone(),
-                        status_text: "发现新版本 v${m.version}",
+                        status_text: "",
                         error_text: "",
                         can_cancel: false,
                         progress: .None,
@@ -1550,27 +1552,31 @@ priv fn handle_shell_ipc(
                     let resp = "{\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"available\":{\"version\":${std.json.encode(m.version)},\"notes\":${std.json.encode(m.notes)}}}"
                     reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_check", resp)
                 } else {
-                    set_update_state(atelier, mut ctx, UpdateStatePatch {
-                        phase: "idle",
-                        version: "",
-                        status_text: "当前已是最新 Blood 原生版本",
-                        error_text: "",
-                        can_cancel: false,
-                        progress: .None,
-                    })
+                    if manual || ctx.update_phase != "idle" || !ctx.update_status_text.is_empty() {
+                        set_update_state(atelier, mut ctx, UpdateStatePatch {
+                            phase: "idle",
+                            version: "",
+                            status_text: "",
+                            error_text: "",
+                            can_cancel: false,
+                            progress: .None,
+                        })
+                    }
                     let resp = "{\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"available\":null}"
                     reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_check", resp)
                 }
             }
             .Err(err_msg) => {
-                set_update_state(atelier, mut ctx, UpdateStatePatch {
-                    phase: "failed",
-                    version: "",
-                    status_text: "",
-                    error_text: err_msg.clone(),
-                    can_cancel: false,
-                    progress: .None,
-                })
+                if manual {
+                    set_update_state(atelier, mut ctx, UpdateStatePatch {
+                        phase: "failed",
+                        version: "",
+                        status_text: "",
+                        error_text: err_msg.clone(),
+                        can_cancel: false,
+                        progress: .None,
+                    })
+                }
                 reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "desktop_update_check", err_msg)
             }
         }
@@ -2394,7 +2400,7 @@ priv fn run_shell_loop(
         update_revision: 1u64,
         update_phase: "idle",
         update_version: "",
-        update_status_text: "当前已是最新 Blood 原生版本",
+        update_status_text: "",
         update_error_text: "",
         update_can_cancel: false,
         update_progress: .None,

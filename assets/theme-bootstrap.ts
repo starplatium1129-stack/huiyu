@@ -3,7 +3,7 @@
 const startupRoute = (location.hash.startsWith('#/') ? location.hash.slice(1) : location.pathname)
   .split('?')[0]?.replace(/\/+$/, '') || '/'
 const bootVisuals = (window as Window & { __HUIYU_BOOT__?: import('../types/desktop-boot').DesktopBootVisuals }).__HUIYU_BOOT__
-const startupDesktop = '__TAURI_INTERNALS__' in window || 'companionDesktop' in window
+const startupDesktop = '__TAURI_INTERNALS__' in window || '__HUIYU_BLOOD_SHELL__' in window || 'companionDesktop' in window
 const atelierSeed = startupDesktop && window.top === window && bootVisuals?.version === 1 && bootVisuals.windowRole === 'atelier'
   && Object.isFrozen(bootVisuals) && (['http://tauri.localhost','https://tauri.localhost'].includes(location.origin)
     || bootVisuals.gatewayOrigin === location.origin && /^http:\/\/127\.0\.0\.1(?::[0-9]{1,5})?$/.test(location.origin)) ? bootVisuals : null
