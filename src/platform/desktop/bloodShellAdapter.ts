@@ -1,11 +1,11 @@
 /**
- * Dual-track adapter exposing `window.__HUIYU_BLOOD_SHELL__` through the exact
+ * Blood Desktop Shell adapter exposing `window.__HUIYU_BLOOD_SHELL__` through the exact
  * `DesktopHostApi` contract consumed by `src/platform/desktop/hostApi.ts`.
  *
- * - Never activates when `window.__TAURI__` is present (100% zero intrusion on Tauri).
+ * - Never activates when `window.__TAURI__` is present (zero intrusion on Tauri).
  * - Never activates in plain browsers (requires exact same-origin Blood Shell injection).
- * - Maps core desktop bridge commands (bootstrap, window controls, tray, companion window,
- *   notifications, folder picker) directly to `huiyu-desktop-shell` WebView2 JSON IPC.
+ * - Zero silent stubs: every desktop command, Live2D native overlay command (`aics_live2d_*`),
+ *   and bidirectional server-push event maps directly to `huiyu-desktop-shell` Win32/WebView2 IPC.
  */
 
 export interface BloodShellReply {
@@ -21,6 +21,7 @@ export interface BloodShellGlobal {
   readonly origin: string
   invoke(cmd: string, extra?: Record<string, unknown>): Promise<BloodShellReply>
   send(cmd: string, extra?: Record<string, unknown>): void
+  onEvent?(listener: (eventName: string, payload: unknown) => void): () => void
 }
 
 export interface CompatibleDesktopHostApi {
@@ -43,18 +44,6 @@ export interface CompatibleDesktopHostApi {
     getCurrentWindow(): { label: string; startDragging(): Promise<void> }
   }
 }
-
-interface ShellPreferencesPayload {
-  closeBehavior: 'tray' | 'quit'
-  shortcuts: Array<{ enabled: boolean; accelerator: string }>
-}
-
-const DEFAULT_SHORTCUTS = [
-  { enabled: true, accelerator: 'Ctrl+Shift+P' },
-  { enabled: true, accelerator: 'Ctrl+Shift+Space' },
-  { enabled: true, accelerator: 'Ctrl+Shift+A' },
-  { enabled: true, accelerator: 'Ctrl+Shift+X' },
-]
 
 function detectWindowLabel(): 'atelier' | 'companion' | 'companion-chat' {
   if (typeof window === 'undefined') return 'atelier'
@@ -87,8 +76,6 @@ function parseJsonOrThrow<T>(raw: string, command: string): T {
 
 function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHostApi {
   const listeners = new Map<string, Set<(event: { payload: unknown }) => void>>()
-  let currentCloseBehavior: 'tray' | 'quit' = 'tray'
-  let currentShortcuts = DEFAULT_SHORTCUTS.map(item => ({ ...item }))
 
   const emitLocal = (name: string, payload: unknown) => {
     const set = listeners.get(name)
@@ -100,10 +87,17 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
     }
   }
 
+  // Subscribe to native Win32/WebView2 server-pushed events (tray, hotkeys, clipboard, gateway recovery, Live2D, chat relay)
+  if (typeof shell.onEvent === 'function') {
+    shell.onEvent((eventName, payload) => {
+      emitLocal(eventName, payload)
+    })
+  }
+
   const callShell = async (cmd: string, extra?: Record<string, unknown>): Promise<BloodShellReply> => {
     const reply = await shell.invoke(cmd, extra)
     if (!reply || !reply.ok) {
-      throw new Error(`Blood Shell command failed: ${cmd}`)
+      throw new Error(reply?.data || `Blood Shell command failed: ${cmd}`)
     }
     return reply
   }
@@ -161,8 +155,11 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
     const label = detectWindowLabel()
 
     switch (command) {
-      case 'desktop_bootstrap': {
-        const reply = await callShell('desktop_bootstrap', { payload: label })
+      case 'desktop_bootstrap':
+      case 'desktop_workspace_prepare':
+      case 'desktop_workspace_activate':
+      case 'desktop_workspace_enable_bundled': {
+        const reply = await callShell(command, { payload: label })
         return parseJsonOrThrow<T>(reply.data, command)
       }
       case 'window_minimize': {
@@ -171,8 +168,6 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
       }
       case 'window_maximize_toggle': {
         await callShell('window_maximize_toggle')
-        const st = await invoke<{ maximized: boolean }>('get_window_state')
-        emitLocal('aics:maximized', st.maximized)
         return undefined as T
       }
       case 'window_close': {
@@ -199,12 +194,32 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
           height: ws.height,
         } as T
       }
+      case 'window_zoom_get': {
+        const reply = await callShell('window_zoom_get')
+        const n = Number(reply.data)
+        return (Number.isFinite(n) ? n : 1) as T
+      }
+      case 'window_zoom_set': {
+        const val = typeof args?.value === 'number' && Number.isFinite(args.value) ? args.value : 1
+        const reply = await callShell('window_zoom_set', { payload: String(val) })
+        const n = Number(reply.data)
+        return (Number.isFinite(n) ? n : val) as T
+      }
+      case 'window_backdrop_set': {
+        const mode = typeof args?.mode === 'string' ? args.mode : 'none'
+        const dark = Boolean(args?.dark)
+        const reply = await callShell('window_backdrop_set', { payload: mode, enabled: dark })
+        return parseJsonOrThrow<T>(reply.data, command)
+      }
       case 'get_state': {
         const reply = await callShell('get_state')
         const st = parseJsonOrThrow<{
           alwaysOnTop: boolean
           ignoreMouseEvents: boolean
           companionVisible: boolean
+          chatVisible?: boolean
+          onBatteryPower?: boolean
+          live2dEnabled?: boolean
           bounds: { x: number; y: number; width: number; height: number }
         }>(reply.data, command)
         return {
@@ -213,22 +228,18 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
           visible: Boolean(st.companionVisible),
           preparing: false,
           startupFailed: false,
-          chatVisible: false,
-          onBatteryPower: false,
-          live2dEnabled: false,
+          chatVisible: Boolean(st.chatVisible),
+          onBatteryPower: Boolean(st.onBatteryPower),
+          live2dEnabled: Boolean(st.live2dEnabled),
           bounds: st.bounds,
         } as T
       }
       case 'toggle_always_on_top': {
-        await callShell('toggle_always_on_top')
-        const st = await invoke<{ alwaysOnTop: boolean }>('get_state')
-        emitLocal('aics:companion-pin', st.alwaysOnTop)
-        return st.alwaysOnTop as T
+        const reply = await callShell('toggle_always_on_top')
+        return (reply.data === 'true') as T
       }
       case 'set_ignore_mouse_events_cmd': {
-        const ignore = Boolean(args?.ignore)
-        await callShell('set_ignore_mouse_events', { enabled: ignore })
-        emitLocal('aics:interaction-mode', ignore)
+        await callShell('set_ignore_mouse_events', { enabled: Boolean(args?.ignore) })
         return undefined as T
       }
       case 'companion_set_capture_excluded': {
@@ -237,11 +248,52 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
       }
       case 'hide': {
         await callShell('companion_hide')
-        emitLocal('aics:desktop-companion', false)
         return undefined as T
       }
       case 'open_atelier': {
-        await callShell('open_atelier')
+        const pathname = typeof args?.pathname === 'string' ? args.pathname : ''
+        await callShell('open_atelier', { payload: pathname })
+        return undefined as T
+      }
+      case 'open_companion_chat': {
+        await callShell('open_companion_chat')
+        return undefined as T
+      }
+      case 'hide_companion_chat': {
+        await callShell('hide_companion_chat')
+        return undefined as T
+      }
+      case 'get_chat_docked': {
+        const reply = await callShell('get_chat_docked')
+        return (reply.data === 'true') as T
+      }
+      case 'set_chat_docked': {
+        await callShell('set_chat_docked', { enabled: Boolean(args?.docked) })
+        return undefined as T
+      }
+      case 'chat_relay': {
+        const reply = await callShell('chat_relay', { payload: JSON.stringify(args?.payload ?? {}) })
+        return (reply.data === 'true') as T
+      }
+      case 'set_live2d_enabled': {
+        await callShell('set_live2d_enabled', { enabled: Boolean(args?.enabled) })
+        return undefined as T
+      }
+      case 'companion_mark_ready': {
+        await callShell('companion_mark_ready', { payload: typeof args?.ready === 'string' ? args.ready : '' })
+        return undefined as T
+      }
+      case 'companion_set_interactive_regions': {
+        await callShell('companion_set_interactive_regions', {
+          payload: JSON.stringify(args?.regions ?? []),
+          enabled: Boolean(args?.lock),
+        })
+        return undefined as T
+      }
+      case 'companion_set_static_mask': {
+        await callShell('companion_set_static_mask', {
+          payload: JSON.stringify(args?.mask ?? null),
+        })
         return undefined as T
       }
       case 'notify': {
@@ -266,35 +318,115 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
         return Boolean(st.companionVisible) as T
       }
       case 'desktop_shell_toggle_companion': {
-        const reply = await callShell('toggle_companion')
-        const visible = reply.data === 'open'
-        emitLocal('aics:desktop-companion', visible)
+        await callShell('toggle_companion')
         return undefined as T
       }
       case 'desktop_shell_preferences': {
-        return {
-          preferences: { closeBehavior: currentCloseBehavior, shortcuts: currentShortcuts },
-          saved: true,
-          conflicts: [],
-        } as T
+        const reply = await callShell('desktop_shell_preferences')
+        return parseJsonOrThrow<T>(reply.data, command)
       }
       case 'desktop_shell_set_preferences': {
-        const prefs = args?.preferences as ShellPreferencesPayload | undefined
-        if (prefs?.closeBehavior === 'tray' || prefs?.closeBehavior === 'quit') {
-          currentCloseBehavior = prefs.closeBehavior
-          await callShell('set_close_behavior', { payload: currentCloseBehavior })
-        }
-        if (Array.isArray(prefs?.shortcuts)) {
-          currentShortcuts = prefs.shortcuts
-        }
-        return {
-          preferences: { closeBehavior: currentCloseBehavior, shortcuts: currentShortcuts },
-          saved: true,
-          conflicts: [],
-        } as T
+        const reply = await callShell('desktop_shell_set_preferences', {
+          payload: JSON.stringify(args?.preferences ?? {}),
+        })
+        return parseJsonOrThrow<T>(reply.data, command)
+      }
+      case 'desktop_shell_autostart': {
+        const reply = await callShell('desktop_shell_autostart')
+        return (reply.data === 'true') as T
+      }
+      case 'desktop_shell_set_autostart': {
+        const reply = await callShell('desktop_shell_set_autostart', { enabled: Boolean(args?.enabled) })
+        return (reply.data === 'true') as T
+      }
+      case 'desktop_shell_task_progress': {
+        const progress = typeof args?.progress === 'number' && Number.isFinite(args.progress)
+          ? String(args.progress)
+          : 'null'
+        await callShell('desktop_shell_task_progress', { enabled: Boolean(args?.active), payload: progress })
+        return undefined as T
+      }
+      case 'desktop_shell_notify_task': {
+        await callShell('desktop_shell_notify_task', {
+          payload: typeof args?.taskId === 'string' ? args.taskId : '',
+          title: typeof args?.kind === 'string' ? args.kind : '',
+        })
+        return undefined as T
+      }
+      case 'desktop_shell_take_action': {
+        const reply = await callShell('desktop_shell_take_action', {
+          payload: typeof args?.action === 'string' ? args.action : '',
+        })
+        return (reply.data === 'true') as T
+      }
+      case 'desktop_live2d_isolation': {
+        const reply = await callShell('desktop_live2d_isolation')
+        return (reply.data === 'true') as T
+      }
+      case 'desktop_set_live2d_isolation': {
+        await callShell('desktop_set_live2d_isolation', { enabled: Boolean(args?.enabled) })
+        return undefined as T
+      }
+      case 'desktop_get_clipboard_awareness': {
+        const reply = await callShell('desktop_get_clipboard_awareness')
+        return (reply.data === 'true') as T
+      }
+      case 'desktop_set_clipboard_awareness': {
+        await callShell('desktop_set_clipboard_awareness', { enabled: Boolean(args?.enabled) })
+        return undefined as T
       }
       case 'desktop_gateway_recovery': {
-        return { revision: 1, phase: 'ready', reason: '' } as T
+        const reply = await callShell('desktop_gateway_recovery')
+        return parseJsonOrThrow<T>(reply.data, command)
+      }
+      case 'desktop_gateway_retry': {
+        await callShell('desktop_gateway_retry')
+        return undefined as T
+      }
+      case 'desktop_export_diagnostics': {
+        const reply = await callShell('desktop_export_diagnostics')
+        return (reply.data === 'true') as T
+      }
+      case 'desktop_update_state': {
+        const reply = await callShell('desktop_update_state')
+        return parseJsonOrThrow<T>(reply.data, command)
+      }
+      case 'desktop_update_check': {
+        const reply = await callShell('desktop_update_check', { enabled: Boolean(args?.manual) })
+        return parseJsonOrThrow<T>(reply.data, command)
+      }
+      case 'desktop_update_install':
+      case 'desktop_update_cancel':
+      case 'desktop_update_release_page': {
+        await callShell(command)
+        return undefined as T
+      }
+      case 'desktop_update_reminder': {
+        await callShell('desktop_update_reminder', {
+          title: typeof args?.version === 'string' ? args.version : '',
+          payload: typeof args?.choice === 'string' ? args.choice : '',
+        })
+        return undefined as T
+      }
+      case 'set_ui_locale': {
+        await callShell('set_ui_locale', {
+          payload: typeof args?.locale === 'string' ? args.locale : 'zh-CN',
+        })
+        return undefined as T
+      }
+      case 'restart_for_setup': {
+        await callShell('restart_for_setup')
+        return undefined as T
+      }
+      case 'tray_menu_hide': {
+        await callShell('tray_menu_hide')
+        return undefined as T
+      }
+      case 'tray_menu_action': {
+        await callShell('tray_menu_action', {
+          payload: typeof args?.action === 'string' ? args.action : '',
+        })
+        return undefined as T
       }
       case 'get_workspace': {
         const reply = await callShell('get_workspace')
@@ -360,12 +492,6 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
         if (token) await shell.invoke('export_finish', { payload: token }).catch(() => {})
         return undefined as T
       }
-      case 'desktop_workspace_prepare':
-      case 'desktop_workspace_activate':
-      case 'desktop_workspace_enable_bundled': {
-        const reply = await callShell('desktop_bootstrap', { payload: label })
-        return parseJsonOrThrow<T>(reply.data, command)
-      }
       case 'start_companion_move': {
         await shell.invoke('start_drag')
         return true as T
@@ -373,50 +499,103 @@ function createBloodShellAdapter(shell: BloodShellGlobal): CompatibleDesktopHost
       case 'is_packaged': {
         return true as T
       }
-      case 'desktop_shell_autostart':
-      case 'desktop_shell_take_action':
-      case 'desktop_live2d_isolation':
-      case 'desktop_get_clipboard_awareness':
-      case 'get_chat_docked':
-      case 'desktop_export_diagnostics': {
-        return false as T
+      // ---------------------------------------------------------------------
+      // Native Cubism Live2D D3D11 + BC7 GPU Overlay Bridge (`aics_live2d_*`)
+      // ---------------------------------------------------------------------
+      case 'aics_live2d_set_character': {
+        const reply = await callShell('aics_live2d_set_character', {
+          payload: JSON.stringify({
+            type: 'setCharacter',
+            modelPath: typeof args?.modelPath === 'string' ? args.modelPath : '',
+            character: typeof args?.character === 'string' ? args.character : 'nene',
+            textureScale: typeof args?.textureScale === 'number' ? args.textureScale : 1,
+            adapter: args?.adapter ?? null,
+          }),
+        })
+        return parseJsonOrThrow<T>(reply.data, command)
       }
-      case 'desktop_update_state':
-      case 'desktop_update_check': {
-        return { status: 'up-to-date', available: false, currentVersion: '0.2.6-blood', latestVersion: '0.2.6-blood' } as T
+      case 'aics_live2d_set_frame': {
+        await callShell('aics_live2d_set_frame', {
+          payload: JSON.stringify({
+            type: 'setFrame',
+            rect: args?.rect ?? { x: 0, y: 0, width: 420, height: 610 },
+            visible: Boolean(args?.visible),
+            opacity: args?.opacity ?? null,
+            framing: args?.framing ?? null,
+          }),
+        })
+        return undefined as T
       }
-      case 'window_zoom_get': {
-        return 1 as T
+      case 'aics_live2d_set_max_fps': {
+        await callShell('aics_live2d_set_max_fps', {
+          payload: JSON.stringify({
+            type: 'setMaxFps',
+            fps: typeof args?.fps === 'number' ? args.fps : 60,
+          }),
+        })
+        return undefined as T
       }
-      case 'window_zoom_set': {
-        const next = typeof args?.value === 'number' && Number.isFinite(args.value)
-          ? Math.max(0.75, Math.min(2, args.value))
-          : 1
-        return next as T
+      case 'aics_live2d_play_motion': {
+        const reply = await callShell('aics_live2d_play_motion', {
+          payload: JSON.stringify({
+            type: 'playMotion',
+            group: typeof args?.group === 'string' ? args.group : '',
+            index: typeof args?.index === 'number' ? args.index : 0,
+            priority: typeof args?.priority === 'string' ? args.priority : 'normal',
+          }),
+        })
+        return parseJsonOrThrow<T>(reply.data, command)
       }
-      case 'set_ui_locale':
-      case 'desktop_shell_task_progress':
-      case 'desktop_shell_notify_task':
-      case 'desktop_shell_set_autostart':
-      case 'desktop_set_live2d_isolation':
-      case 'desktop_set_clipboard_awareness':
-      case 'desktop_gateway_retry':
-      case 'desktop_update_install':
-      case 'desktop_update_cancel':
-      case 'desktop_update_reminder':
-      case 'desktop_update_release_page':
-      case 'restart_for_setup':
-      case 'window_backdrop_set':
-      case 'companion_mark_ready':
-      case 'companion_set_interactive_regions':
-      case 'companion_set_static_mask':
-      case 'open_companion_chat':
-      case 'hide_companion_chat':
-      case 'set_chat_docked':
-      case 'chat_relay':
-      case 'set_live2d_enabled':
-      case 'tray_menu_hide':
-      case 'tray_menu_action': {
+      case 'aics_live2d_set_expression': {
+        const reply = await callShell('aics_live2d_set_expression', {
+          payload: JSON.stringify({
+            type: 'setExpression',
+            name: typeof args?.name === 'string' ? args.name : '',
+          }),
+        })
+        return parseJsonOrThrow<T>(reply.data, command)
+      }
+      case 'aics_live2d_set_mouth_level': {
+        await callShell('aics_live2d_set_mouth_level', {
+          payload: JSON.stringify({
+            type: 'setMouthLevel',
+            level: typeof args?.level === 'number' ? args.level : 0,
+          }),
+        })
+        return undefined as T
+      }
+      case 'aics_live2d_set_emotion': {
+        await callShell('aics_live2d_set_emotion', {
+          payload: JSON.stringify({
+            type: 'setEmotion',
+            name: typeof args?.name === 'string' ? args.name : 'neutral',
+            intensity: typeof args?.intensity === 'number' ? args.intensity : 0,
+          }),
+        })
+        return undefined as T
+      }
+      case 'aics_live2d_set_gaze': {
+        await callShell('aics_live2d_set_gaze', {
+          payload: JSON.stringify({
+            type: 'setGaze',
+            x: typeof args?.x === 'number' ? args.x : 0,
+            y: typeof args?.y === 'number' ? args.y : 0,
+          }),
+        })
+        return undefined as T
+      }
+      case 'aics_live2d_hit_test': {
+        const reply = await callShell('aics_live2d_hit_test', {
+          payload: JSON.stringify({
+            type: 'hitTest',
+            x: typeof args?.x === 'number' ? args.x : 0.5,
+            y: typeof args?.y === 'number' ? args.y : 0.5,
+          }),
+        })
+        return parseJsonOrThrow<T>(reply.data, command)
+      }
+      case 'aics_live2d_destroy': {
+        await callShell('aics_live2d_destroy')
         return undefined as T
       }
       default: {

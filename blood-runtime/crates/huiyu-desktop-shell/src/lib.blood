@@ -73,6 +73,46 @@ pub extern service ShellNative {
         @ptr env_key_ptr: [u8], env_key_len: i32,
         @ptr env_val_ptr: [u8], env_val_len: i32,
     ) -> i32 = "huiyu_shell_launch_with_env"
+    fn get_hwnd(handle: u64) -> u64 = "huiyu_shell_get_hwnd"
+    fn get_zoom(handle: u64, @ptr mut out_zoom: [f64]) -> i32 = "huiyu_shell_get_zoom"
+    fn set_zoom(handle: u64, zoom: f64) -> i32 = "huiyu_shell_set_zoom"
+    fn set_backdrop(handle: u64, enable_mica: i32, dark: i32) -> i32 = "huiyu_shell_set_backdrop"
+    fn set_taskbar_progress(handle: u64, active: i32, permille: i32) -> i32 = "huiyu_shell_set_taskbar_progress"
+    fn register_hotkey(handle: u64, id: i32, mods: u32, vk: u32) -> i32 = "huiyu_shell_register_hotkey"
+    fn unregister_hotkey(handle: u64, id: i32) -> i32 = "huiyu_shell_unregister_hotkey"
+    fn autostart_get() -> i32 = "huiyu_shell_autostart_get"
+    fn autostart_set(enabled: i32, @ptr cmd_ptr: [u8], cmd_len: i32) -> i32 = "huiyu_shell_autostart_set"
+    fn suggest_workspace(@ptr mut out_path: [u8], out_cap: i32, @ptr mut out_free: [u64]) -> i32 = "huiyu_shell_suggest_workspace"
+    fn on_battery() -> i32 = "huiyu_shell_on_battery"
+    fn clipboard_seq() -> u32 = "huiyu_shell_clipboard_seq"
+    fn clipboard_poll(
+        last_seq: u32,
+        @ptr mut out_new_seq: [u32],
+        @ptr mut out_kind: [i32],
+        @ptr mut out_buf: [u8], out_cap: i32,
+    ) -> i32 = "huiyu_shell_clipboard_poll"
+    fn random_hex64(@ptr mut out_buf: [u8], out_cap: i32) -> i32 = "huiyu_shell_random_hex64"
+    fn spawn_gateway_env(
+        @ptr cmd_ptr: [u8], cmd_len: i32,
+        @ptr secret_ptr: [u8], secret_len: i32,
+        @ptr mut out_handle: [u64],
+    ) -> i32 = "huiyu_shell_spawn_gateway_env"
+    fn gateway_alive(handle: u64) -> i32 = "huiyu_shell_gateway_alive"
+    fn probe_gateway_health(port: u16, @ptr secret_ptr: [u8], secret_len: i32) -> i32 = "huiyu_shell_probe_gateway_health"
+    fn l2d_start(@ptr exe_ptr: [u8], exe_len: i32, @ptr mut out_handle: [u64]) -> i32 = "huiyu_shell_l2d_start"
+    fn l2d_call(
+        handle: u64,
+        req_id: u64,
+        @ptr cmd_ptr: [u8], cmd_len: i32,
+        @ptr mut out_reply: [u8], out_cap: i32,
+    ) -> i32 = "huiyu_shell_l2d_call"
+    fn l2d_poll_event(
+        handle: u64,
+        @ptr mut out_name: [u8], name_cap: i32, @ptr mut out_name_len: [i32],
+        @ptr mut out_pay: [u8], pay_cap: i32, @ptr mut out_pay_len: [i32],
+    ) -> i32 = "huiyu_shell_l2d_poll_event"
+    fn l2d_alive(handle: u64) -> i32 = "huiyu_shell_l2d_alive"
+    fn l2d_stop(handle: u64) = "huiyu_shell_l2d_stop"
 }
 
 @derive(Eq, Show)
@@ -104,6 +144,7 @@ pub enum ShellEvent {
     InitError { message: str }
     TrayAction { action: str }
     HiddenToTray
+    Hotkey { id: i32 }
 }
 
 @derive(Eq, Show)
@@ -124,6 +165,12 @@ pub linear struct ShellWindow {
 
 /// Linear Kill-On-Close Win32 Job Object child gateway handle. Must be consumed via `ChildGateway.stop(move g)`.
 pub linear struct ChildGateway {
+    priv raw: u64
+    pub pid: u32
+}
+
+/// Linear Kill-On-Close native Cubism Live2D D3D11 GPU child process handle.
+pub linear struct Live2DChild {
     priv raw: u64
     pub pid: u32
 }
@@ -192,6 +239,10 @@ pub fn ShellWindow.pump_event(w: ShellWindow, wait_ms: u32) -> ShellEvent needs 
     else if kind == 5i32 { .InitError { message: pay } }
     else if kind == 6i32 { .TrayAction { action: pay } }
     else if kind == 7i32 { .HiddenToTray }
+    else if kind == 8i32 {
+        let hid = try { std.num.parse_i64(pay)? } catch { std.Malformed { .. } => -1i64, std.Overflow { .. } => -1i64 }
+        .Hotkey { id: hid.to_i32() }
+    }
     else { .Idle }
 }
 
@@ -433,4 +484,183 @@ pub fn shell_dpapi_unprotect(hex_str: str) -> Option<str> needs { ShellNative } 
     let n = ShellNative.dpapi_crypt(ib.view_of(), ib.len().to_i32(), 0i32, mut out, 4096i32)
     if n < 0i32 { return .None }
     try { .Some(std.text.from_utf8_slice(out[0u64..n.to_u64()])?) } catch { std.Malformed { .. } => .None }
+}
+
+pub fn ShellWindow.get_hwnd(w: ShellWindow) -> u64 needs { ShellNative } {
+    ShellNative.get_hwnd(w.raw)
+}
+
+pub fn ShellWindow.get_zoom(w: ShellWindow) -> f64 needs { ShellNative } {
+    let out: [f64; 1] = [1.0]
+    let _ = ShellNative.get_zoom(w.raw, mut out)
+    bounded_window_zoom(out[0u64])
+}
+
+pub fn ShellWindow.set_zoom(w: ShellWindow, zoom: f64) -> bool needs { ShellNative } {
+    ShellNative.set_zoom(w.raw, bounded_window_zoom(zoom)) == 0i32
+}
+
+@derive(Copy, Eq, Show)
+pub struct BackdropConfig {
+    pub enable_mica: bool
+    pub dark: bool
+}
+
+/// Returns `(supported, active)`.
+pub fn ShellWindow.set_backdrop(w: ShellWindow, cfg: BackdropConfig) -> (bool, bool) needs { ShellNative } {
+    let rc = ShellNative.set_backdrop(w.raw, if cfg.enable_mica { 1i32 } else { 0i32 }, if cfg.dark { 1i32 } else { 0i32 })
+    if rc < 0i32 { (false, false) } else { (true, rc == 1i32) }
+}
+
+pub fn ShellWindow.set_taskbar_progress(w: ShellWindow, active: bool, permille: i32) -> bool needs { ShellNative } {
+    ShellNative.set_taskbar_progress(w.raw, if active { 1i32 } else { 0i32 }, permille) == 0i32
+}
+
+pub fn ShellWindow.register_hotkey(w: ShellWindow, id: i32, mods: u32, vk: u32) -> bool needs { ShellNative } {
+    ShellNative.register_hotkey(w.raw, id, mods, vk) == 1i32
+}
+
+pub fn ShellWindow.unregister_hotkey(w: ShellWindow, id: i32) -> bool needs { ShellNative } {
+    ShellNative.unregister_hotkey(w.raw, id) == 1i32
+}
+
+pub fn shell_autostart_get() -> bool needs { ShellNative } {
+    ShellNative.autostart_get() == 1i32
+}
+
+pub fn shell_autostart_set(enabled: bool, cmd_override: str) -> bool needs { ShellNative } {
+    let cb = std.bytes.of_str(cmd_override)
+    let dummy: [u8; 1] = [0u8]
+    ShellNative.autostart_set(
+        if enabled { 1i32 } else { 0i32 },
+        if cb.is_empty() { dummy[0u64..1u64] } else { cb.view_of() },
+        cb.len().to_i32(),
+    ) == 0i32
+}
+
+pub fn shell_suggest_workspace() -> Option<(str, u64)> needs { ShellNative } {
+    let out: [u8; 128] = [0u8; 128]
+    let free_b: [u64; 1] = [0u64]
+    let n = ShellNative.suggest_workspace(mut out, 128i32, mut free_b)
+    if n <= 0i32 { return .None }
+    try {
+        let p = std.text.from_utf8_slice(out[0u64..n.to_u64()])?
+        .Some((p, free_b[0u64]))
+    } catch {
+        std.Malformed { .. } => .None
+    }
+}
+
+pub fn shell_is_on_battery() -> bool needs { ShellNative } {
+    ShellNative.on_battery() == 1i32
+}
+
+pub fn shell_clipboard_seq() -> u32 needs { ShellNative } {
+    ShellNative.clipboard_seq()
+}
+
+/// Returns `(new_seq, kind, content)` where `kind`: 0=none, 1=utf8 text, 2=png base64.
+pub fn shell_clipboard_poll(last_seq: u32) -> (u32, i32, str) needs { ShellNative } {
+    let new_seq: [u32; 1] = [last_seq]
+    let kind: [i32; 1] = [0i32]
+    let buf = Vec.with_capacity<u8>(65536u64)
+    for _ in 0u64..65536u64 { buf.push(0u8) }
+    let n = ShellNative.clipboard_poll(last_seq, mut new_seq, mut kind, mut buf, 65536i32)
+    if n <= 0i32 || kind[0u64] == 0i32 {
+        return (new_seq[0u64], 0i32, "")
+    }
+    let slice = buf.view_of()[0u64..n.to_u64()]
+    let text = std.text.from_utf8_slice(slice) ?? ""
+    (new_seq[0u64], kind[0u64], text)
+}
+
+pub fn generate_hex64_secret() -> str needs { ShellNative } {
+    let out: [u8; 64] = [0u8; 64]
+    let n = ShellNative.random_hex64(mut out, 64i32)
+    if n != 64i32 { return "" }
+    std.text.from_utf8_slice(out[0u64..64u64]) ?? ""
+}
+
+pub fn ChildGateway.spawn_with_secret(cmd_line: str, secret: str) -> ChildGateway needs { ShellNative } fails { ShellError } {
+    let b = std.bytes.of_str(cmd_line)
+    if b.is_empty() {
+        fail ShellError.invalid("gateway 命令行不能为空")
+    }
+    let sb = std.bytes.of_str(secret)
+    let dummy: [u8; 1] = [0u8]
+    let out_h: [u64; 1] = [0u64]
+    let pid = ShellNative.spawn_gateway_env(
+        b.view_of(), b.len().to_i32(),
+        if sb.is_empty() { dummy[0u64..1u64] } else { sb.view_of() }, sb.len().to_i32(),
+        mut out_h,
+    )
+    if pid <= 0i32 || out_h[0u64] == 0u64 {
+        fail ShellError.runtime("启动本地 Blood 网关子进程失败 (rc=${pid})")
+    }
+    ChildGateway { raw: out_h[0u64], pid: pid.to_u32() }
+}
+
+pub fn ChildGateway.is_alive(g: ChildGateway) -> bool needs { ShellNative } {
+    ShellNative.gateway_alive(g.raw) == 1i32
+}
+
+/// Probes `GET http://127.0.0.1:<port>/api/health` with `X-AICS-Desktop-Challenge` + HMAC-SHA256 `desktopProof`.
+/// Returns: `1` = healthy & verified, `0` = unreachable/starting, `-1` = HMAC proof mismatch.
+pub fn probe_gateway_health(port: u16, secret: str) -> i32 needs { ShellNative } {
+    let sb = std.bytes.of_str(secret)
+    let dummy: [u8; 1] = [0u8]
+    ShellNative.probe_gateway_health(
+        port,
+        if sb.is_empty() { dummy[0u64..1u64] } else { sb.view_of() },
+        sb.len().to_i32(),
+    )
+}
+
+pub fn Live2DChild.start(exe_path: str) -> Live2DChild needs { ShellNative } fails { ShellError } {
+    let b = std.bytes.of_str(exe_path)
+    if b.is_empty() {
+        fail ShellError.invalid("huiyu-live2d-renderer.exe 路径不能为空")
+    }
+    let out_h: [u64; 1] = [0u64]
+    let pid = ShellNative.l2d_start(b.view_of(), b.len().to_i32(), mut out_h)
+    if pid <= 0i32 || out_h[0u64] == 0u64 {
+        fail ShellError.runtime("启动原生 Live2D 渲染器失败 (rc=${pid})")
+    }
+    Live2DChild { raw: out_h[0u64], pid: pid.to_u32() }
+}
+
+pub fn Live2DChild.call(c: Live2DChild, req_id: u64, cmd_json: str) -> Option<str> needs { ShellNative } {
+    let cb = std.bytes.of_str(cmd_json)
+    if cb.is_empty() { return .None }
+    let out: [u8; 8192] = [0u8; 8192]
+    let n = ShellNative.l2d_call(c.raw, req_id, cb.view_of(), cb.len().to_i32(), mut out, 8192i32)
+    if n <= 0i32 { return .None }
+    try { .Some(std.text.from_utf8_slice(out[0u64..n.to_u64()])?) } catch { std.Malformed { .. } => .None }
+}
+
+pub fn Live2DChild.poll_event(c: Live2DChild) -> Option<(str, str)> needs { ShellNative } {
+    let name_buf: [u8; 128] = [0u8; 128]
+    let name_len: [i32; 1] = [0i32]
+    let pay_buf: [u8; 4096] = [0u8; 4096]
+    let pay_len: [i32; 1] = [0i32]
+    let got = ShellNative.l2d_poll_event(
+        c.raw,
+        mut name_buf, 128i32, mut name_len,
+        mut pay_buf, 4096i32, mut pay_len,
+    )
+    if got != 1i32 || name_len[0u64] <= 0i32 { return .None }
+    let nm = std.text.from_utf8_slice(name_buf[0u64..name_len[0u64].to_u64()]) ?? ""
+    let py = if pay_len[0u64] > 0i32 {
+        std.text.from_utf8_slice(pay_buf[0u64..pay_len[0u64].to_u64()]) ?? "{}"
+    } else { "{}" }
+    .Some((nm, py))
+}
+
+pub fn Live2DChild.is_alive(c: Live2DChild) -> bool needs { ShellNative } {
+    ShellNative.l2d_alive(c.raw) == 1i32
+}
+
+pub fn Live2DChild.stop(move c: Live2DChild) needs { ShellNative } {
+    let Live2DChild { raw, .. } = c
+    ShellNative.l2d_stop(raw)
 }

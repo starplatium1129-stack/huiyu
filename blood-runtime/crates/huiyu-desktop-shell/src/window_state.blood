@@ -11,6 +11,11 @@ pub struct WindowBounds {
     pub width: i32
     pub height: i32
     pub maximized: bool = true
+    pub zoom: f64 = 1.0
+}
+
+pub fn bounded_window_zoom(z: f64) -> f64 {
+    if z < 0.75 { 0.75 } else if z > 2.0 { 2.0 } else { z }
 }
 
 @derive(Copy, std.Json, Eq, Show)
@@ -48,7 +53,7 @@ pub fn clamp_window_bounds(
     let h = if b.height < min_h { min_h } else if b.height > max_h { max_h } else { b.height }
     let x = if b.x < -32000i32 || b.x > 32000i32 { 100i32 } else { b.x }
     let y = if b.y < -32000i32 || b.y > 32000i32 { 80i32 } else { b.y }
-    WindowBounds { x, y, width: w, height: h, maximized: b.maximized }
+    WindowBounds { x, y, width: w, height: h, maximized: b.maximized, zoom: bounded_window_zoom(b.zoom) }
 }
 
 /// Loads `atelier-window.json` or `companion-window.json` if present and valid.

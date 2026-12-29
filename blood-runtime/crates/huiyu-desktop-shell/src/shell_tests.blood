@@ -77,3 +77,52 @@ test "NativeUiRoutes defaults all routes to WebView2 and sanitizes native window
     assert sanitize_native_ui_target("monitor") == "monitor"
     assert sanitize_native_ui_target("; calc.exe") == "studio"
 }
+
+test "parse_hotkey_accelerator validates modifiers and rejects bare keys" {
+    let p1 = parse_hotkey_accelerator("Ctrl+Shift+P")
+    assert p1 is .Some(ParsedHotkey { mods: 0x0006u32, vk: 0x50u32 })
+    let p2 = parse_hotkey_accelerator("Ctrl+Shift+Space")
+    assert p2 is .Some(ParsedHotkey { mods: 0x0006u32, vk: 0x20u32 })
+    let p3 = parse_hotkey_accelerator("Alt+F4")
+    assert p3 is .Some(ParsedHotkey { mods: 0x0001u32, vk: 0x73u32 })
+    assert parse_hotkey_accelerator("Shift+P") is .None
+    assert parse_hotkey_accelerator("P") is .None
+    assert parse_hotkey_accelerator("") is .None
+}
+
+test "is_sensitive_clipboard_text filters secrets and allows ordinary chat prompts" {
+    assert is_sensitive_clipboard_text("sk-proj-abc1234567890")
+    assert is_sensitive_clipboard_text("Authorization: Bearer secret123")
+    assert is_sensitive_clipboard_text("您的验证码是 482910")
+    assert is_sensitive_clipboard_text("1234567890")
+    assert is_sensitive_clipboard_text("AbCdEf123456789")
+    assert !is_sensitive_clipboard_text("今天想画一张星空下的少女插画")
+    assert !is_sensitive_clipboard_text("https://example.com/artwork/12345")
+}
+
+test "upsert_json_object_field preserves unknown user keys while updating target field" {
+    let raw = "{\"customPlugin\":42,\"startupMode\":\"atelier\",\"nested\":{\"a\":1}}"
+    let updated = upsert_json_object_field(raw, "startupMode", "\"companion\"")
+    assert updated.contains("\"customPlugin\":42")
+    assert updated.contains("\"nested\":{\"a\":1}")
+    assert updated.contains("\"startupMode\":\"companion\"")
+    let added = upsert_json_object_field(updated, "chatDocked", "false")
+    assert added.contains("\"chatDocked\":false")
+    assert added.contains("\"customPlugin\":42")
+}
+
+test "extract_l2d_reply_payload parses Ok and Err envelopes cleanly" {
+    let (ok1, p1) = extract_l2d_reply_payload("{\"type\":\"reply\",\"id\":7,\"result\":{\"Ok\":{\"ok\":true,\"areas\":[\"Head\"]}}}")
+    assert ok1 && p1 == "{\"ok\":true,\"areas\":[\"Head\"]}"
+    let (ok2, p2) = extract_l2d_reply_payload("{\"type\":\"reply\",\"id\":8,\"result\":{\"Err\":\"no model loaded\"}}")
+    assert !ok2 && p2 == "\"no model loaded\""
+}
+
+test "build_shell_init_script exposes bidirectional onEvent hook and bounded_window_zoom clamps cleanly" {
+    let js = build_shell_init_script("http://127.0.0.1:3124")
+    assert js.contains("onEvent(fn)")
+    assert js.contains("msg.event")
+    assert bounded_window_zoom(0.2) == 0.75
+    assert bounded_window_zoom(1.25) == 1.25
+    assert bounded_window_zoom(5.0) == 2.0
+}

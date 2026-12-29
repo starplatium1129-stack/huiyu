@@ -1,11 +1,16 @@
 namespace huiyu_desktop_shell
 
-// Production Blood + Win32 + WebView2 desktop shell entrypoint (v0.2):
-// - Atelier primary window + on-demand transparent always-on-top Companion window
-// - System tray (`Shell_NotifyIconW`) + native context menu + balloon notifications
-// - Window geometry persistence (`atelier-window.json` / `companion-window.json`)
-// - Native Windows `IFileOpenDialog` picker + `ShellExecuteW`
-// - Kill-On-Close Win32 Job Object self-hosted Blood HTTP gateway
+// Production Blood + Win32 + WebView2 desktop shell entrypoint (Phase B3 — v0.3):
+// - Atelier primary window + transparent always-on-top Companion window + Companion Chat window
+// - Supervised Blood HTTP Gateway (Kill-On-Close Job Object, AICS_DESKTOP_GATEWAY_TOKEN +
+//   RFC 2104 HMAC-SHA256 desktopProof health check, crash auto-restart up to 3x)
+// - Native Cubism Live2D D3D11 + BC7 GPU child-process bridge (`huiyu-live2d-renderer.exe`)
+// - Win11 DWM Mica/Dark backdrop, WebView2 zoom persistence, ITaskbarList3 progress,
+//   RegisterHotKey global shortcuts, HKCU Run autostart, privacy-filtered clipboard awareness,
+//   system tray, native COM file dialogs, diagnostics export, and bidirectional server-push IPC.
+
+const SHELL_APP_VERSION: str = "0.2.6-blood"
+const SHELL_RELEASE_URL: str = "https://github.com/huiyu-studio/AI-CG-Studio/releases"
 
 priv struct ShellAppContext {
     pub trusted_origin: str
@@ -14,6 +19,8 @@ priv struct ShellAppContext {
     pub state_dir: str
     pub config_root: str
     pub ai_workspace_dir: str
+    pub assets_dir: str
+    pub live2d_imports_root: str
     pub workspace_id: str
     pub runtime_epoch: str
     pub workspace_token: str
@@ -23,6 +30,37 @@ priv struct ShellAppContext {
     pub export_files: Map<str, str>
     pub export_dirs: Map<str, str>
     pub export_seq: u64
+    // Gateway supervisor state
+    pub gateway_port: u16
+    pub gateway_cmd: str
+    pub gateway_secret: str
+    pub gateway_rev: u64
+    pub gateway_phase: str
+    pub gateway_reason: str
+    pub gateway_restarts: u32
+    pub gateway_healthy_since_ns: u64
+    pub gateway_last_probe_ns: u64
+    pub gateway_retry_requested: bool
+    // Preferences & global hotkeys
+    pub prefs: DesktopShellPreferences
+    pub registered_hotkey_ids: Vec<i32>
+    pub hotkey_actions: Map<i32, u64>
+    // Companion & Live2D state
+    pub chat_docked: bool
+    pub live2d_enabled: bool
+    pub live2d_seq: u64
+    pub live2d_inited: bool
+    pub companion_ready: bool
+    // Clipboard watcher state
+    pub clipboard_seq: u32
+    pub clipboard_last_poll_ns: u64
+    pub clipboard_last_text: str
+    // Tray menu queued actions & updater state
+    pub pending_menu_actions: Vec<str>
+    pub update_revision: u64
+    pub update_reminder_ver: str
+    pub update_reminder_choice: str
+    pub restart_requested: bool
 }
 
 priv fn fs_exists_quiet(p: str) -> bool needs { std.sys.Fs } {
@@ -47,12 +85,30 @@ priv fn fs_write_text_ok(p: str, content: str) -> bool needs { std.sys.Fs } {
     }
 }
 
+priv fn fs_mkdir_quiet(p: str) needs { std.sys.Fs } {
+    if p.is_empty() { return }
+    let _ = try { std.sys.Fs.make_dir_all(p)?; true } catch { std.sys.IoError { .. } => false }
+}
+
 priv fn safe_export_leaf(name: str) -> str {
     let trimmed = name.trim()
     if trimmed.is_empty() || trimmed.contains("..") || trimmed.contains("/") || trimmed.contains("\\") || trimmed.contains(":") {
         return "export.png"
     }
     trimmed
+}
+
+priv fn extract_port_from_origin(origin: str) -> u16 {
+    let ob = std.bytes.of_str(origin)
+    let last_colon: Option<u64> = .None
+    for i in 0u64..ob.len() {
+        if ob[i] == ':' { last_colon = .Some(i) }
+    }
+    let .Some(ci) = last_colon else { return 3124u16 }
+    if ci + 1u64 >= ob.len() { return 3124u16 }
+    let port_str = origin[(ci + 1u64)..ob.len()].clone()
+    let parsed = try { std.num.parse_u64(port_str)? } catch { std.Malformed { .. } => 3124u64, std.Overflow { .. } => 3124u64 }
+    if parsed >= 1u64 && parsed <= 65535u64 { parsed.to_u16() } else { 3124u16 }
 }
 
 @derive(std.Json, Eq, Show)
@@ -75,51 +131,57 @@ priv struct WorkspacePointerJson {
     pub migration_id: Option<str> = .None
 }
 
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct CompanionPrefsMin {
+    pub startup_mode: str = "atelier"
+    pub chat_docked: bool = true
+}
+
+@derive(std.Json, Eq, Show)
+priv struct CredMapFile {
+    pub entries: Map<str, str> = Map.new()
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct PreferenceResultJson {
+    pub preferences: DesktopShellPreferences
+    pub saved: bool
+    pub conflicts: Vec<ShortcutConflict>
+}
+
 priv fn is_lower_hex_byte(b: u8) -> bool {
     (b >= 48u8 && b <= 57u8) || (b >= 97u8 && b <= 102u8)
 }
 
 priv fn is_valid_source_profile_id(s: str) -> bool {
-    if !s.starts_with("profile-") {
-        return false
-    }
+    if !s.starts_with("profile-") { return false }
     let bytes = std.bytes.of_str(s)
-    if bytes.len() != 72u64 {
-        return false
-    }
+    if bytes.len() != 72u64 { return false }
     for i in 8u64..72u64 {
-        if !is_lower_hex_byte(bytes[i]) {
-            return false
-        }
+        if !is_lower_hex_byte(bytes[i]) { return false }
     }
     true
 }
 
 priv fn is_valid_migration_uuid(s: str) -> bool {
     let bytes = std.bytes.of_str(s)
-    if bytes.len() != 36u64 {
-        return false
-    }
+    if bytes.len() != 36u64 { return false }
     for i in 0u64..36u64 {
         let b = bytes[i]
-        if !is_lower_hex_byte(b) && b != 45u8 {
-            return false
-        }
+        if !is_lower_hex_byte(b) && b != 45u8 { return false }
     }
     true
 }
 
 priv fn load_source_profile_id(user_data_dir: str) -> str needs { std.sys.Fs } {
     let fallback = "profile-0000000000000000000000000000000000000000000000000000000000000001"
-    if user_data_dir.is_empty() {
-        return fallback
-    }
+    if user_data_dir.is_empty() { return fallback }
     let direct = std.path.join(user_data_dir, ".huiyu-source-profile")
     if fs_read_text_opt(direct) is .Some(raw) {
         let trimmed = raw.trim()
-        if is_valid_source_profile_id(trimmed) {
-            return trimmed
-        }
+        if is_valid_source_profile_id(trimmed) { return trimmed }
     }
     let parent_cand = std.path.join(std.path.join(user_data_dir, ".."), ".huiyu-source-profile")
     match fs_read_text_opt(parent_cand) {
@@ -132,9 +194,7 @@ priv fn load_source_profile_id(user_data_dir: str) -> str needs { std.sys.Fs } {
 }
 
 priv fn load_active_workspace_pointer(config_root: str) -> Option<WorkspacePointerJson> needs { std.sys.Fs } {
-    if config_root.is_empty() {
-        return .None
-    }
+    if config_root.is_empty() { return .None }
     match fs_read_text_opt(std.path.join(config_root, "workspace-active.json")) {
         .Some(raw) => try { .Some(std.json.decode<WorkspacePointerJson>(raw)?) } catch { std.json.Bad { .. } => .None }
         .None => .None
@@ -147,9 +207,7 @@ priv fn encode_active_domains_json(domains: Vec<str>) -> str {
     for i in 0u64..domains.len() {
         let d = domains[i]
         if d == "artwork" || d == "settings" || d == "chat" || d == "draft" {
-            if !first {
-                out = "${out},"
-            }
+            if !first { out = "${out}," }
             out = "${out}\"${d}\""
             first = false
         }
@@ -164,15 +222,54 @@ priv fn encode_migration_id_json(mid: Option<str>) -> str {
     }
 }
 
-@derive(std.Json, Eq, Show)
-@std.Json(rename_all: "camelCase")
-priv struct CompanionPrefsMin {
-    pub startup_mode: str = "atelier"
+priv fn load_shell_preferences(config_root: str) -> DesktopShellPreferences needs { std.sys.Fs } {
+    let def = default_shell_preferences()
+    if config_root.is_empty() { return def }
+    let ppath = std.path.join(config_root, "desktop-shell-preferences.json")
+    let .Some(raw) = fs_read_text_opt(ppath) else { return def }
+    let parsed: Option<DesktopShellPreferences> = try {
+        .Some(std.json.decode<DesktopShellPreferences>(raw)?)
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+    match parsed {
+        .Some(p) => {
+            let close_b = if p.close_behavior == "quit" { "quit" } else { "tray" }
+            let scs = if p.shortcuts.is_empty() { default_shortcut_bindings() } else { p.shortcuts }
+            let loc = if p.ui_locale.is_empty() { "zh-CN" } else { p.ui_locale }
+            DesktopShellPreferences {
+                close_behavior: close_b,
+                shortcuts: scs,
+                clipboard_awareness: p.clipboard_awareness,
+                isolated_live2d_renderer: p.isolated_live2d_renderer,
+                ui_locale: loc,
+            }
+        }
+        .None => def
+    }
 }
 
-@derive(std.Json, Eq, Show)
-priv struct CredMapFile {
-    pub entries: Map<str, str> = Map.new()
+priv fn save_shell_preferences(config_root: str, prefs: DesktopShellPreferences) -> bool needs { std.sys.Fs } {
+    if config_root.is_empty() { return true }
+    fs_mkdir_quiet(config_root)
+    fs_write_text_ok(std.path.join(config_root, "desktop-shell-preferences.json"), std.json.encode(prefs))
+}
+
+priv fn load_companion_prefs_min(config_root: str) -> CompanionPrefsMin needs { std.sys.Fs } {
+    if config_root.is_empty() { return CompanionPrefsMin {} }
+    let .Some(raw) = fs_read_text_opt(std.path.join(config_root, "companion-preferences.json")) else {
+        return CompanionPrefsMin {}
+    }
+    try { std.json.decode<CompanionPrefsMin>(raw)? } catch { std.json.Bad { .. } => CompanionPrefsMin {} }
+}
+
+priv fn upsert_companion_pref_field(config_root: str, key: str, raw_val_json: str) -> bool needs { std.sys.Fs } {
+    if config_root.is_empty() { return true }
+    fs_mkdir_quiet(config_root)
+    let ppath = std.path.join(config_root, "companion-preferences.json")
+    let existing = fs_read_text_opt(ppath) ?? "{}"
+    let updated = upsert_json_object_field(existing, key, raw_val_json)
+    fs_write_text_ok(ppath, updated)
 }
 
 priv fn post_reply(win: ShellWindow, id: str, ok: bool, cmd: str, data: str) needs { ShellNative } {
@@ -180,27 +277,178 @@ priv fn post_reply(win: ShellWindow, id: str, ok: bool, cmd: str, data: str) nee
     let _ = win.post_json(std.json.encode(reply))
 }
 
-priv fn save_atelier_geometry(win: ShellWindow, state_dir: str) needs { std.sys.Fs, ShellNative } {
-    if state_dir.is_empty() { return }
+priv fn post_event(win: ShellWindow, event_name: str, payload_raw_json: str) needs { ShellNative } {
+    let msg = "{\"event\":${std.json.encode(event_name)},\"payload\":${payload_raw_json}}"
+    let _ = win.post_json(msg)
+}
+
+priv fn broadcast_event(
+    atelier: ShellWindow,
+    companion_slot: Vec<ShellWindow>,
+    chat_slot: Vec<ShellWindow>,
+    event_name: str,
+    payload_raw_json: str,
+) needs { ShellNative } {
+    post_event(atelier, event_name, payload_raw_json)
+    let cv = Vec.view_linear(companion_slot)
+    if cv.len() > 0u64 {
+        post_event(cv[0u64], event_name, payload_raw_json)
+    }
+    let chv = Vec.view_linear(chat_slot)
+    if chv.len() > 0u64 {
+        post_event(chv[0u64], event_name, payload_raw_json)
+    }
+}
+
+priv fn save_window_geometry_file(win: ShellWindow, file_path: str, allow_maximized: bool) needs { std.sys.Fs, ShellNative } {
+    if file_path.is_empty() { return }
     let ws = win.get_state()
     if !ws.minimized {
+        let z = win.get_zoom()
         let _ = save_window_bounds(
-            std.path.join(state_dir, "atelier-window.json"),
-            WindowBounds { x: ws.x, y: ws.y, width: ws.width, height: ws.height, maximized: ws.maximized },
+            file_path,
+            WindowBounds {
+                x: ws.x,
+                y: ws.y,
+                width: ws.width,
+                height: ws.height,
+                maximized: allow_maximized && ws.maximized,
+                zoom: z,
+            },
         )
     }
+}
+
+priv fn save_atelier_geometry(win: ShellWindow, state_dir: str) needs { std.sys.Fs, ShellNative } {
+    if state_dir.is_empty() { return }
+    save_window_geometry_file(win, std.path.join(state_dir, "atelier-window.json"), true)
 }
 
 priv fn save_companion_geometry(companion_slot: Vec<ShellWindow>, state_dir: str) needs { std.sys.Fs, ShellNative } {
     if state_dir.is_empty() { return }
     let cv = Vec.view_linear(companion_slot)
     if cv.len() == 0u64 { return }
-    let ws = cv[0u64].get_state()
-    if !ws.minimized {
-        let _ = save_window_bounds(
-            std.path.join(state_dir, "companion-window.json"),
-            WindowBounds { x: ws.x, y: ws.y, width: ws.width, height: ws.height, maximized: false },
-        )
+    save_window_geometry_file(cv[0u64], std.path.join(state_dir, "companion-window.json"), false)
+}
+
+priv fn save_chat_geometry(chat_slot: Vec<ShellWindow>, state_dir: str) needs { std.sys.Fs, ShellNative } {
+    if state_dir.is_empty() { return }
+    let cv = Vec.view_linear(chat_slot)
+    if cv.len() == 0u64 { return }
+    save_window_geometry_file(cv[0u64], std.path.join(state_dir, "companion-chat-window.json"), false)
+}
+
+priv fn apply_global_hotkeys(
+    atelier: ShellWindow,
+    mut ctx: ShellAppContext,
+    next_prefs: DesktopShellPreferences,
+    persist: bool,
+) -> PreferenceResultJson needs { std.sys.Fs, ShellNative } {
+    let conflicts = Vec.new<ShortcutConflict>()
+    let parsed_list = Vec.new<(u64, ParsedHotkey)>()
+
+    for i in 0u64..next_prefs.shortcuts.len() {
+        let binding = next_prefs.shortcuts[i]
+        match parse_hotkey_accelerator(binding.accelerator) {
+            .None => {
+                conflicts.push(ShortcutConflict {
+                    index: i,
+                    message: "请选择包含 Ctrl、Alt 或 Windows 键的有效组合键。",
+                })
+            }
+            .Some(ph) => {
+                if !binding.enabled { continue }
+                let dup = for j in 0u64..parsed_list.len() {
+                    let (_, prior) = parsed_list[j]
+                    if prior.mods == ph.mods && prior.vk == ph.vk { break true }
+                } else {
+                    false
+                }
+                if dup {
+                    conflicts.push(ShortcutConflict {
+                        index: i,
+                        message: "${binding.accelerator} 已分配给绘遇的另一项操作。",
+                    })
+                } else {
+                    parsed_list.push((i, ph))
+                }
+            }
+        }
+    }
+
+    if !conflicts.is_empty() && persist {
+        return PreferenceResultJson {
+            preferences: ctx.prefs.clone(),
+            saved: false,
+            conflicts,
+        }
+    }
+
+    // Unregister previous hotkeys before registering the validated set (skip OS registration in smoke mode)
+    for k in 0u64..ctx.registered_hotkey_ids.len() {
+        let _ = atelier.unregister_hotkey(ctx.registered_hotkey_ids[k])
+    }
+    let next_ids = Vec.new<i32>()
+    let next_actions = Map.new<i32, u64>()
+    let reg_failed = false
+
+    if !ctx.smoke_mode && conflicts.is_empty() {
+        for i in 0u64..parsed_list.len() {
+            let (idx, ph) = parsed_list[i]
+            let hid = 100i32 + idx.to_i32()
+            if atelier.register_hotkey(hid, ph.mods, ph.vk) {
+                next_ids.push(hid)
+                next_actions.insert(hid, idx)
+            } else {
+                reg_failed = true
+                let acc = next_prefs.shortcuts[idx].accelerator
+                conflicts.push(ShortcutConflict {
+                    index: idx,
+                    message: "${acc} 已被其他应用或 Windows 占用。",
+                })
+            }
+        }
+    }
+
+    if reg_failed && persist {
+        // Roll back newly registered hotkeys and restore previous set
+        for k in 0u64..next_ids.len() {
+            let _ = atelier.unregister_hotkey(next_ids[k])
+        }
+        let restored_ids = Vec.new<i32>()
+        let restored_actions = Map.new<i32, u64>()
+        for i in 0u64..ctx.prefs.shortcuts.len() {
+            let b = ctx.prefs.shortcuts[i]
+            if b.enabled {
+                if parse_hotkey_accelerator(b.accelerator) is .Some(ph) {
+                    let hid = 100i32 + i.to_i32()
+                    if atelier.register_hotkey(hid, ph.mods, ph.vk) {
+                        restored_ids.push(hid)
+                        restored_actions.insert(hid, i)
+                    }
+                }
+            }
+        }
+        ctx.registered_hotkey_ids = restored_ids
+        ctx.hotkey_actions = restored_actions
+        return PreferenceResultJson {
+            preferences: ctx.prefs.clone(),
+            saved: false,
+            conflicts,
+        }
+    }
+
+    ctx.registered_hotkey_ids = next_ids
+    ctx.hotkey_actions = next_actions
+    let to_tray = next_prefs.close_behavior != "quit"
+    let _ = atelier.set_close_to_tray(to_tray)
+    ctx.close_to_tray = to_tray
+    ctx.prefs = next_prefs.clone()
+    let saved = if persist { save_shell_preferences(ctx.config_root, ctx.prefs) } else { true }
+    PreferenceResultJson {
+        preferences: ctx.prefs.clone(),
+        saved,
+        conflicts,
     }
 }
 
@@ -254,9 +502,274 @@ priv fn ensure_companion_open(
     }
 }
 
-priv fn handle_shell_ipc(
-    win: ShellWindow,
+priv fn ensure_companion_chat_open(
+    mut chat_slot: Vec<ShellWindow>,
+    ctx: ShellAppContext,
+) -> bool needs { std.sys.Fs, ShellNative } {
+    if chat_slot.len() > 0u64 {
+        let cv = Vec.view_linear(chat_slot)
+        if !ctx.smoke_mode {
+            let _ = cv[0u64].show_and_focus()
+        }
+        return true
+    }
+    let chat_bounds = if !ctx.state_dir.is_empty() {
+        load_window_bounds(
+            std.path.join(ctx.state_dir, "companion-chat-window.json"),
+            WindowBounds { x: 520i32, y: 160i32, width: 420i32, height: 640i32, maximized: false, zoom: 1.0 },
+        )
+    } else {
+        WindowBounds { x: 520i32, y: 160i32, width: 420i32, height: 640i32, maximized: false, zoom: 1.0 }
+    }
+    let chat_url = "${ctx.trusted_origin}/companion-chat"
+    let chat_js = build_shell_init_script(ctx.trusted_origin)
+    let created: Option<ShellWindow> = try {
+        .Some(ShellWindow.create(ShellConfig {
+            title: "绘遇 · 伴侣对话",
+            url: chat_url,
+            user_data_dir: ctx.user_data_dir.clone(),
+            loader_dll_path: ctx.loader_dll.clone(),
+            init_js: chat_js,
+            x: chat_bounds.x,
+            y: chat_bounds.y,
+            width: chat_bounds.width,
+            height: chat_bounds.height,
+            visible: !ctx.smoke_mode,
+            single_instance: false,
+            companion: false,
+            enable_tray: false,
+            close_to_tray: true,
+        })?)
+    } catch {
+        ShellError { .. } => .None
+    }
+    match created {
+        .Some(cw) => {
+            let _ = cw.set_zoom(chat_bounds.zoom)
+            chat_slot.push_linear(move cw)
+            true
+        }
+        .None => false
+    }
+}
+
+priv fn find_live2d_renderer_exe() -> Option<str> needs { std.sys.Fs, ShellNative } {
+    let exe_dir = get_exe_dir() ?? "."
+    let cands: [str; 5] = [
+        std.path.join(std.path.join(exe_dir, "Engine"), "huiyu-live2d-renderer.exe"),
+        std.path.join(exe_dir, "huiyu-live2d-renderer.exe"),
+        std.path.join(std.path.join(std.path.join(exe_dir, ".."), "bench"), "huiyu-live2d-renderer.exe"),
+        std.path.join(std.path.join(std.path.join(std.path.join(exe_dir, ".."), ".."), "bench"), "huiyu-live2d-renderer.exe"),
+        "blood-runtime\\target\\bench\\huiyu-live2d-renderer.exe",
+    ]
+    for i in 0u64..5u64 {
+        if fs_exists_quiet(cands[i]) {
+            return .Some(cands[i].clone())
+        }
+    }
+    .None
+}
+
+priv fn destroy_live2d_slot(move slot: Vec<Live2DChild>) needs { ShellNative } {
+    Vec.drain_with(move slot) { move child =>
+        Live2DChild.stop(move child)
+    }
+}
+
+priv fn ensure_live2d_running(
+    mut live2d_slot: Vec<Live2DChild>,
+    mut ctx: ShellAppContext,
+) -> bool needs { std.sys.Fs, ShellNative } {
+    if live2d_slot.len() > 0u64 {
+        let lv = Vec.view_linear(live2d_slot)
+        if lv[0u64].is_alive() {
+            return true
+        }
+        // Dead child: stop & clear before respawning
+        let old = Vec.new_linear<Live2DChild>()
+        Vec.drain_with(move live2d_slot) { move c => old.push_linear(move c) }
+        destroy_live2d_slot(move old)
+        live2d_slot = Vec.new_linear<Live2DChild>()
+        ctx.live2d_inited = false
+    }
+    let .Some(exe) = find_live2d_renderer_exe() else { return false }
+    let started: Option<Live2DChild> = try {
+        .Some(Live2DChild.start(exe)?)
+    } catch {
+        ShellError { .. } => .None
+    }
+    let .Some(child) = started else { return false }
+    ctx.live2d_seq += 1u64
+    let init_cmd = "{\"type\":\"initialize\",\"assetsRoot\":${std.json.encode(ctx.assets_dir)},\"localRoot\":${std.json.encode(ctx.live2d_imports_root)}}"
+    let _ = child.call(ctx.live2d_seq, init_cmd)
+    ctx.live2d_inited = true
+    live2d_slot.push_linear(move child)
+    true
+}
+
+priv fn build_gateway_recovery_json(ctx: ShellAppContext) -> str {
+    "{\"revision\":${ctx.gateway_rev},\"phase\":${std.json.encode(ctx.gateway_phase)},\"reason\":${std.json.encode(ctx.gateway_reason)}}"
+}
+
+priv fn build_update_state_json(ctx: ShellAppContext) -> str {
+    "{\"revision\":${ctx.update_revision},\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"phase\":\"idle\",\"version\":\"\",\"statusText\":\"当前已是最新 Blood 原生版本\",\"errorText\":\"\",\"canCancel\":false,\"progress\":null}"
+}
+
+priv fn build_bootstrap_json(ctx: ShellAppContext, role: str) -> str needs { std.sys.Fs, std.sys.Clock } {
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+    let expires_at = now_ms + 86_400_000i64
+    let source_profile_id = load_source_profile_id(ctx.user_data_dir)
+    let active_ptr = load_active_workspace_pointer(ctx.config_root)
+    let (domains_json, gen_num, bundled_ui, mig_json) = match active_ptr {
+        .Some(ptr) => (
+            encode_active_domains_json(ptr.domains),
+            ptr.generation,
+            ptr.bundled_ui,
+            encode_migration_id_json(ptr.migration_id),
+        )
+        .None => ("[]", 0u64, false, "null")
+    }
+    let bundled_str = if bundled_ui { "true" } else { "false" }
+    let ws_json = if !ctx.workspace_token.is_empty() {
+        "{\"workspaceId\":\"${ctx.workspace_id}\",\"runtimeEpoch\":\"${ctx.runtime_epoch}\",\"principalId\":\"${role}\",\"token\":\"${ctx.workspace_token}\",\"expiresAt\":${expires_at},\"domains\":${domains_json},\"generation\":${gen_num},\"bundledUi\":${bundled_str},\"activeMigrationId\":${mig_json}}"
+    } else {
+        "null"
+    }
+    let conn_state = if ctx.gateway_phase == "failed" { "unavailable" } else { "ready" }
+    "{\"protocolVersion\":1,\"windowRole\":\"${role}\",\"windowId\":\"${role}\",\"sourceProfileId\":\"${source_profile_id}\",\"sourceOrigin\":\"${ctx.trusted_origin}\",\"bundledUiAvailable\":true,\"connection\":\"${conn_state}\",\"runtime\":{\"protocolVersion\":1,\"ownership\":\"managed\",\"origin\":\"${ctx.trusted_origin}\",\"runtimeEpoch\":\"${ctx.runtime_epoch}\",\"workspace\":${ws_json}}}"
+}
+
+priv fn build_workspace_info_json(ctx: ShellAppContext, pending_restart: bool) -> str needs { ShellNative } {
+    let root_str = ctx.ai_workspace_dir.clone()
+    let pending_s = if pending_restart { "true" } else { "false" }
+    match shell_suggest_workspace() {
+        .Some((sug_path, sug_free)) => "{\"activeRoot\":${std.json.encode(root_str)},\"savedRoot\":${std.json.encode(root_str)},\"pendingRestart\":${pending_s},\"suggestedRoot\":${std.json.encode(sug_path)},\"suggestedFreeBytes\":${sug_free}}"
+        .None => "{\"activeRoot\":${std.json.encode(root_str)},\"savedRoot\":${std.json.encode(root_str)},\"pendingRestart\":${pending_s},\"suggestedRoot\":null,\"suggestedFreeBytes\":null}"
+    }
+}
+
+priv fn export_diagnostics_file(
+    atelier: ShellWindow,
+    live2d_slot: Vec<Live2DChild>,
+    ctx: ShellAppContext,
+) -> bool needs { std.sys.Fs, std.sys.Clock, ShellNative } {
+    let m = atelier.metrics()
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+    let l2d_alive = if live2d_slot.len() > 0u64 {
+        let lv = Vec.view_linear(live2d_slot)
+        lv[0u64].is_alive()
+    } else { false }
+    let diag_json = "{\"version\":${std.json.encode(SHELL_APP_VERSION)},\"engine\":\"blood-win32-webview2\",\"exportedAtMs\":${now_ms},\"origin\":${std.json.encode(ctx.trusted_origin)},\"workspaceId\":${std.json.encode(ctx.workspace_id)},\"aiWorkspaceDir\":${std.json.encode(ctx.ai_workspace_dir)},\"browserVersion\":${std.json.encode(m.browser_version)},\"dpi\":${m.dpi},\"rssBytes\":${m.rss_bytes},\"gateway\":${build_gateway_recovery_json(ctx)},\"live2d\":{\"enabled\":${if ctx.live2d_enabled { "true" } else { "false" }},\"isolated\":${if ctx.prefs.isolated_live2d_renderer { "true" } else { "false" }},\"childAlive\":${if l2d_alive { "true" } else { "false" }}},\"clipboardAwareness\":${if ctx.prefs.clipboard_awareness { "true" } else { "false" }},\"autostart\":${if shell_autostart_get() { "true" } else { "false" }}}"
+    let base_dir = if !ctx.config_root.is_empty() {
+        std.path.join(ctx.config_root, "diagnostics")
+    } else if !ctx.state_dir.is_empty() {
+        std.path.join(ctx.state_dir, "diagnostics")
+    } else {
+        "diagnostics"
+    }
+    fs_mkdir_quiet(base_dir)
+    let out_path = std.path.join(base_dir, "huiyu-diagnostics-${now_ms}.json")
+    let ok = fs_write_text_ok(out_path, diag_json)
+    if ok && !ctx.smoke_mode {
+        let _ = open_os_path(base_dir)
+    }
+    ok
+}
+
+priv fn dispatch_hotkey_action(
+    action_idx: u64,
+    atelier: ShellWindow,
     mut companion_slot: Vec<ShellWindow>,
+    mut chat_slot: Vec<ShellWindow>,
+    mut ctx: ShellAppContext,
+) needs { std.sys.Fs, ShellNative } {
+    if action_idx == 0u64 {
+        let cv = Vec.view_linear(companion_slot)
+        if cv.len() > 0u64 {
+            let cur = cv[0u64].get_state()
+            let next = !cur.ignore_mouse_events
+            let _ = cv[0u64].set_ignore_mouse(next)
+            broadcast_event(atelier, companion_slot, chat_slot, "aics:interaction-mode", if next { "true" } else { "false" })
+        }
+    } else if action_idx == 1u64 {
+        let next_vis = if companion_slot.len() > 0u64 {
+            let cv = Vec.view_linear(companion_slot)
+            let st = cv[0u64].get_state()
+            if st.visible {
+                save_companion_geometry(companion_slot, ctx.state_dir)
+                let _ = cv[0u64].hide()
+                false
+            } else {
+                let _ = cv[0u64].show_and_focus()
+                true
+            }
+        } else {
+            ensure_companion_open(mut companion_slot, ctx)
+        }
+        broadcast_event(atelier, companion_slot, chat_slot, "aics:desktop-companion", if next_vis { "true" } else { "false" })
+    } else if action_idx == 2u64 {
+        let _ = atelier.show_and_focus()
+    } else if action_idx == 3u64 {
+        let next_vis = if chat_slot.len() > 0u64 {
+            let cv = Vec.view_linear(chat_slot)
+            let st = cv[0u64].get_state()
+            if st.visible {
+                save_chat_geometry(chat_slot, ctx.state_dir)
+                let _ = cv[0u64].hide()
+                false
+            } else {
+                let _ = cv[0u64].show_and_focus()
+                true
+            }
+        } else {
+            ensure_companion_chat_open(mut chat_slot, ctx)
+        }
+        broadcast_event(atelier, companion_slot, chat_slot, "aics:chat-visibility", if next_vis { "true" } else { "false" })
+    }
+}
+
+priv fn reply_role(
+    role: str,
+    atelier: ShellWindow,
+    companion_slot: Vec<ShellWindow>,
+    chat_slot: Vec<ShellWindow>,
+    id: str,
+    ok: bool,
+    cmd: str,
+    data: str,
+) needs { ShellNative } {
+    if role == "companion" && companion_slot.len() > 0u64 {
+        post_reply(Vec.view_linear(companion_slot)[0u64], id, ok, cmd, data)
+    } else if role == "companion-chat" && chat_slot.len() > 0u64 {
+        post_reply(Vec.view_linear(chat_slot)[0u64], id, ok, cmd, data)
+    } else {
+        post_reply(atelier, id, ok, cmd, data)
+    }
+}
+
+priv fn event_role(
+    role: str,
+    atelier: ShellWindow,
+    companion_slot: Vec<ShellWindow>,
+    chat_slot: Vec<ShellWindow>,
+    event_name: str,
+    payload_raw_json: str,
+) needs { ShellNative } {
+    if role == "companion" && companion_slot.len() > 0u64 {
+        post_event(Vec.view_linear(companion_slot)[0u64], event_name, payload_raw_json)
+    } else if role == "companion-chat" && chat_slot.len() > 0u64 {
+        post_event(Vec.view_linear(chat_slot)[0u64], event_name, payload_raw_json)
+    } else {
+        post_event(atelier, event_name, payload_raw_json)
+    }
+}
+
+priv fn handle_shell_ipc(
+    sender_role: str,
+    atelier: ShellWindow,
+    mut companion_slot: Vec<ShellWindow>,
+    mut chat_slot: Vec<ShellWindow>,
+    mut live2d_slot: Vec<Live2DChild>,
     mut ctx: ShellAppContext,
     source_url: str,
     raw_json: str,
@@ -268,40 +781,33 @@ priv fn handle_shell_ipc(
         ShellError { .. } => return
     }
 
-    if msg.cmd == "desktop_bootstrap" {
+    if msg.cmd == "desktop_bootstrap"
+        || msg.cmd == "desktop_workspace_prepare"
+        || msg.cmd == "desktop_workspace_activate"
+        || msg.cmd == "desktop_workspace_enable_bundled"
+    {
+        if msg.cmd == "desktop_workspace_enable_bundled" && !ctx.config_root.is_empty() {
+            let ppath = std.path.join(ctx.config_root, "workspace-active.json")
+            if fs_read_text_opt(ppath) is .Some(raw_ptr) {
+                let _ = fs_write_text_ok(ppath, upsert_json_object_field(raw_ptr, "bundledUi", "true"))
+            }
+        }
         let role = if msg.payload == "companion" {
             "companion"
         } else if msg.payload == "companion-chat" {
             "companion-chat"
         } else {
-            "atelier"
+            sender_role.clone()
         }
-        let now_ms = std.time.wall_ns() / 1_000_000i64
-        let expires_at = now_ms + 86_400_000i64
-        let source_profile_id = load_source_profile_id(ctx.user_data_dir)
-        let active_ptr = load_active_workspace_pointer(ctx.config_root)
-        let (domains_json, gen_num, bundled_ui, mig_json) = match active_ptr {
-            .Some(ptr) => (
-                encode_active_domains_json(ptr.domains),
-                ptr.generation,
-                ptr.bundled_ui,
-                encode_migration_id_json(ptr.migration_id),
-            )
-            .None => ("[]", 0u64, false, "null")
-        }
-        let bundled_str = if bundled_ui { "true" } else { "false" }
-        let ws_json = if !ctx.workspace_token.is_empty() {
-            "{\"workspaceId\":\"${ctx.workspace_id}\",\"runtimeEpoch\":\"${ctx.runtime_epoch}\",\"principalId\":\"${role}\",\"token\":\"${ctx.workspace_token}\",\"expiresAt\":${expires_at},\"domains\":${domains_json},\"generation\":${gen_num},\"bundledUi\":${bundled_str},\"activeMigrationId\":${mig_json}}"
-        } else {
-            "null"
-        }
-        let bootstrap_json = "{\"protocolVersion\":1,\"windowRole\":\"${role}\",\"windowId\":\"${role}\",\"sourceProfileId\":\"${source_profile_id}\",\"sourceOrigin\":\"${ctx.trusted_origin}\",\"bundledUiAvailable\":true,\"connection\":\"ready\",\"runtime\":{\"protocolVersion\":1,\"ownership\":\"managed\",\"origin\":\"${ctx.trusted_origin}\",\"runtimeEpoch\":\"${ctx.runtime_epoch}\",\"workspace\":${ws_json}}}"
-        post_reply(win, msg.id, true, "desktop_bootstrap", bootstrap_json)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, msg.cmd, build_bootstrap_json(ctx, role))
         return
     }
     if msg.cmd == "open_atelier" {
-        let ok = win.show_and_focus()
-        post_reply(win, msg.id, ok, "open_atelier", "")
+        let ok = atelier.show_and_focus()
+        if !msg.payload.is_empty() && msg.payload.starts_with("/") {
+            post_event(atelier, "aics:navigate", std.json.encode(msg.payload))
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "open_atelier", "")
         return
     }
     if msg.cmd == "toggle_companion" {
@@ -311,80 +817,467 @@ priv fn handle_shell_ipc(
             if st.visible {
                 save_companion_geometry(companion_slot, ctx.state_dir)
                 let ok = cv[0u64].hide()
-                post_reply(win, msg.id, ok, "toggle_companion", "hidden")
+                broadcast_event(atelier, companion_slot, chat_slot, "aics:desktop-companion", "false")
+                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "toggle_companion", "hidden")
             } else {
                 let ok = if ctx.smoke_mode { true } else { cv[0u64].show_and_focus() }
-                post_reply(win, msg.id, ok, "toggle_companion", "open")
+                broadcast_event(atelier, companion_slot, chat_slot, "aics:desktop-companion", "true")
+                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "toggle_companion", "open")
             }
         } else {
             let ok = ensure_companion_open(mut companion_slot, ctx)
-            if ok { save_companion_geometry(companion_slot, ctx.state_dir) }
-            post_reply(win, msg.id, ok, "toggle_companion", if ok { "open" } else { "closed" })
+            if ok {
+                save_companion_geometry(companion_slot, ctx.state_dir)
+                broadcast_event(atelier, companion_slot, chat_slot, "aics:desktop-companion", "true")
+            }
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "toggle_companion", if ok { "open" } else { "closed" })
         }
         return
     }
+    if msg.cmd == "open_companion_chat" {
+        let ok = ensure_companion_chat_open(mut chat_slot, ctx)
+        if ok {
+            save_chat_geometry(chat_slot, ctx.state_dir)
+            broadcast_event(atelier, companion_slot, chat_slot, "aics:chat-visibility", "true")
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "open_companion_chat", "")
+        return
+    }
+    if msg.cmd == "hide_companion_chat" {
+        let cv = Vec.view_linear(chat_slot)
+        let ok = if cv.len() > 0u64 {
+            save_chat_geometry(chat_slot, ctx.state_dir)
+            cv[0u64].hide()
+        } else { true }
+        broadcast_event(atelier, companion_slot, chat_slot, "aics:chat-visibility", "false")
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "hide_companion_chat", "")
+        return
+    }
+    if msg.cmd == "get_chat_docked" {
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "get_chat_docked", if ctx.chat_docked { "true" } else { "false" })
+        return
+    }
+    if msg.cmd == "set_chat_docked" {
+        ctx.chat_docked = msg.enabled
+        let _ = upsert_companion_pref_field(ctx.config_root, "chatDocked", if msg.enabled { "true" } else { "false" })
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "set_chat_docked", if ctx.chat_docked { "true" } else { "false" })
+        return
+    }
+    if msg.cmd == "chat_relay" {
+        let pay = if msg.payload.is_empty() { "{}" } else { msg.payload }
+        if sender_role == "companion" {
+            let chv = Vec.view_linear(chat_slot)
+            if chv.len() > 0u64 { post_event(chv[0u64], "aics:chat-command", pay) }
+            post_event(atelier, "aics:chat-command", pay)
+        } else {
+            let cv = Vec.view_linear(companion_slot)
+            if cv.len() > 0u64 { post_event(cv[0u64], "aics:chat-command", pay) }
+            if sender_role != "companion-chat" {
+                let chv = Vec.view_linear(chat_slot)
+                if chv.len() > 0u64 { post_event(chv[0u64], "aics:chat-command", pay) }
+            }
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "chat_relay", "true")
+        return
+    }
     if msg.cmd == "ping" {
-        post_reply(win, msg.id, true, "ping", "pong:${msg.payload}")
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "ping", "pong:${msg.payload}")
         return
     }
     if msg.cmd == "window.title" && !msg.title.is_empty() {
-        let ok = win.set_title(msg.title)
-        post_reply(win, msg.id, ok, "window.title", msg.title)
+        let ok = if sender_role == "companion" && companion_slot.len() > 0u64 {
+            Vec.view_linear(companion_slot)[0u64].set_title(msg.title)
+        } else if sender_role == "companion-chat" && chat_slot.len() > 0u64 {
+            Vec.view_linear(chat_slot)[0u64].set_title(msg.title)
+        } else {
+            atelier.set_title(msg.title)
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "window.title", msg.title)
         return
     }
     if msg.cmd == "window_minimize" {
-        let ok = win.minimize()
-        post_reply(win, msg.id, ok, "window_minimize", "")
+        let ok = if sender_role == "companion" && companion_slot.len() > 0u64 {
+            Vec.view_linear(companion_slot)[0u64].minimize()
+        } else if sender_role == "companion-chat" && chat_slot.len() > 0u64 {
+            Vec.view_linear(chat_slot)[0u64].minimize()
+        } else {
+            atelier.minimize()
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "window_minimize", "")
         return
     }
     if msg.cmd == "window_maximize_toggle" {
-        let ok = win.maximize_toggle()
-        post_reply(win, msg.id, ok, "window_maximize_toggle", "")
+        let (ok, is_max) = if sender_role == "companion-chat" && chat_slot.len() > 0u64 {
+            let w = Vec.view_linear(chat_slot)[0u64]
+            let r = w.maximize_toggle()
+            (r, w.get_state().maximized)
+        } else {
+            let r = atelier.maximize_toggle()
+            (r, atelier.get_state().maximized)
+        }
+        event_role(sender_role, atelier, companion_slot, chat_slot, "aics:maximized", if is_max { "true" } else { "false" })
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "window_maximize_toggle", "")
         return
     }
     if msg.cmd == "window_close" {
-        save_atelier_geometry(win, ctx.state_dir)
-        save_companion_geometry(companion_slot, ctx.state_dir)
-        win.request_close()
+        if sender_role == "companion" {
+            save_companion_geometry(companion_slot, ctx.state_dir)
+            if companion_slot.len() > 0u64 { let _ = Vec.view_linear(companion_slot)[0u64].hide() }
+            broadcast_event(atelier, companion_slot, chat_slot, "aics:desktop-companion", "false")
+        } else if sender_role == "companion-chat" {
+            save_chat_geometry(chat_slot, ctx.state_dir)
+            if chat_slot.len() > 0u64 { let _ = Vec.view_linear(chat_slot)[0u64].hide() }
+            broadcast_event(atelier, companion_slot, chat_slot, "aics:chat-visibility", "false")
+        } else {
+            save_atelier_geometry(atelier, ctx.state_dir)
+            save_companion_geometry(companion_slot, ctx.state_dir)
+            save_chat_geometry(chat_slot, ctx.state_dir)
+            atelier.request_close()
+        }
         return
     }
     if msg.cmd == "get_window_state" {
-        let ws = win.get_state()
-        post_reply(win, msg.id, true, "get_window_state", std.json.encode(ws))
+        let ws = if sender_role == "companion" && companion_slot.len() > 0u64 {
+            Vec.view_linear(companion_slot)[0u64].get_state()
+        } else if sender_role == "companion-chat" && chat_slot.len() > 0u64 {
+            Vec.view_linear(chat_slot)[0u64].get_state()
+        } else {
+            atelier.get_state()
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "get_window_state", std.json.encode(ws))
+        return
+    }
+    if msg.cmd == "window_zoom_get" {
+        let z = if sender_role == "companion-chat" && chat_slot.len() > 0u64 {
+            Vec.view_linear(chat_slot)[0u64].get_zoom()
+        } else {
+            atelier.get_zoom()
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "window_zoom_get", "${z}")
+        return
+    }
+    if msg.cmd == "window_zoom_set" {
+        let parsed = try { std.num.parse_f64(msg.payload.trim())? } catch { std.Malformed { .. } => 1.0 }
+        let clamped = bounded_window_zoom(parsed)
+        let ok = if sender_role == "companion-chat" && chat_slot.len() > 0u64 {
+            Vec.view_linear(chat_slot)[0u64].set_zoom(clamped)
+        } else {
+            atelier.set_zoom(clamped)
+        }
+        if ok {
+            if sender_role == "companion-chat" {
+                save_chat_geometry(chat_slot, ctx.state_dir)
+            } else if sender_role == "atelier" {
+                save_atelier_geometry(atelier, ctx.state_dir)
+            }
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "window_zoom_set", "${clamped}")
+        return
+    }
+    if msg.cmd == "window_backdrop_set" {
+        let mode = msg.payload.trim()
+        if mode != "mica" && mode != "none" {
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "window_backdrop_set", "expected mica or none")
+            return
+        }
+        let (supported, active) = if sender_role == "atelier" {
+            atelier.set_backdrop(BackdropConfig { enable_mica: mode == "mica", dark: msg.enabled })
+        } else {
+            (false, false)
+        }
+        let resp = "{\"supported\":${if supported { "true" } else { "false" }},\"active\":${if active { "true" } else { "false" }}}"
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "window_backdrop_set", resp)
         return
     }
     if msg.cmd == "set_bounds" {
+        let cur_zoom = if sender_role == "companion-chat" && chat_slot.len() > 0u64 {
+            Vec.view_linear(chat_slot)[0u64].get_zoom()
+        } else {
+            atelier.get_zoom()
+        }
         let clamped = clamp_window_bounds(
-            WindowBounds { x: msg.x, y: msg.y, width: msg.width, height: msg.height, maximized: false },
+            WindowBounds { x: msg.x, y: msg.y, width: msg.width, height: msg.height, maximized: false, zoom: cur_zoom },
             320i32, 240i32, 7680i32, 4320i32,
         )
-        let ok = win.set_bounds(clamped)
-        if ok { save_atelier_geometry(win, ctx.state_dir) }
-        post_reply(win, msg.id, ok, "set_bounds", std.json.encode(clamped))
+        let ok = if sender_role == "companion" && companion_slot.len() > 0u64 {
+            Vec.view_linear(companion_slot)[0u64].set_bounds(clamped)
+        } else if sender_role == "companion-chat" && chat_slot.len() > 0u64 {
+            Vec.view_linear(chat_slot)[0u64].set_bounds(clamped)
+        } else {
+            atelier.set_bounds(clamped)
+        }
+        if ok && sender_role == "atelier" { save_atelier_geometry(atelier, ctx.state_dir) }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "set_bounds", std.json.encode(clamped))
         return
     }
     if msg.cmd == "tray_enable" {
-        let ok = win.set_tray_enabled(msg.enabled)
+        let ok = atelier.set_tray_enabled(msg.enabled)
         if ok { ctx.tray_active = msg.enabled }
-        post_reply(win, msg.id, ok, "tray_enable", if ctx.tray_active { "on" } else { "off" })
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "tray_enable", if ctx.tray_active { "on" } else { "off" })
         return
     }
     if msg.cmd == "set_close_behavior" {
         let to_tray = msg.payload == "tray" || msg.enabled
-        let ok = win.set_close_to_tray(to_tray)
-        if ok { ctx.close_to_tray = to_tray }
-        post_reply(win, msg.id, ok, "set_close_behavior", if to_tray { "tray" } else { "quit" })
+        let ok = atelier.set_close_to_tray(to_tray)
+        if ok {
+            ctx.close_to_tray = to_tray
+            ctx.prefs.close_behavior = if to_tray { "tray" } else { "quit" }
+            let _ = save_shell_preferences(ctx.config_root, ctx.prefs)
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "set_close_behavior", if to_tray { "tray" } else { "quit" })
+        return
+    }
+    if msg.cmd == "desktop_shell_preferences" {
+        let res = PreferenceResultJson {
+            preferences: ctx.prefs.clone(),
+            saved: true,
+            conflicts: [],
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_shell_preferences", std.json.encode(res))
+        return
+    }
+    if msg.cmd == "desktop_shell_set_preferences" {
+        let parsed: Option<DesktopShellPreferences> = try {
+            .Some(std.json.decode<DesktopShellPreferences>(msg.payload)?)
+        } catch {
+            std.json.Bad { .. } => .None
+        }
+        match parsed {
+            .Some(inc) => {
+                let merged = DesktopShellPreferences {
+                    close_behavior: if inc.close_behavior == "quit" { "quit" } else { "tray" },
+                    shortcuts: if inc.shortcuts.is_empty() { ctx.prefs.shortcuts.clone() } else { inc.shortcuts },
+                    clipboard_awareness: ctx.prefs.clipboard_awareness,
+                    isolated_live2d_renderer: ctx.prefs.isolated_live2d_renderer,
+                    ui_locale: ctx.prefs.ui_locale.clone(),
+                }
+                let res = apply_global_hotkeys(atelier, mut ctx, merged, true)
+                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_shell_set_preferences", std.json.encode(res))
+            }
+            .None => reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "desktop_shell_set_preferences", "invalid preferences json")
+        }
+        return
+    }
+    if msg.cmd == "desktop_shell_autostart" {
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_shell_autostart", if shell_autostart_get() { "true" } else { "false" })
+        return
+    }
+    if msg.cmd == "desktop_shell_set_autostart" {
+        let ok = shell_autostart_set(msg.enabled, "")
+        let actual = shell_autostart_get()
+        post_event(atelier, "aics:desktop-autostart", if actual { "true" } else { "false" })
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "desktop_shell_set_autostart", if actual { "true" } else { "false" })
+        return
+    }
+    if msg.cmd == "desktop_shell_task_progress" {
+        let permille = if !msg.enabled {
+            0i32
+        } else if msg.payload.is_empty() || msg.payload == "null" {
+            -1i32
+        } else {
+            let f = try { std.num.parse_f64(msg.payload.trim())? } catch { std.Malformed { .. } => -1.0 }
+            if f < 0.0 { -1i32 } else if f > 1.0 { 1000i32 } else { (f * 1000.0).to_i32() }
+        }
+        let ok = atelier.set_taskbar_progress(msg.enabled, permille)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "desktop_shell_task_progress", "")
+        return
+    }
+    if msg.cmd == "desktop_shell_notify_task" {
+        let title = if !msg.title.is_empty() { msg.title } else { "绘遇 · 任务完成" }
+        let body = if !msg.body.is_empty() { msg.body } else { "任务已完成 (${msg.payload})" }
+        let ok = if ctx.tray_active { atelier.notify_balloon(title, body) } else { true }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "desktop_shell_notify_task", "")
+        return
+    }
+    if msg.cmd == "desktop_shell_take_action" {
+        let want = msg.payload.trim()
+        let found = false
+        let kept = Vec.new<str>()
+        for i in 0u64..ctx.pending_menu_actions.len() {
+            if !found && ctx.pending_menu_actions[i] == want {
+                found = true
+            } else {
+                kept.push(ctx.pending_menu_actions[i].clone())
+            }
+        }
+        ctx.pending_menu_actions = kept
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_shell_take_action", if found { "true" } else { "false" })
+        return
+    }
+    if msg.cmd == "desktop_live2d_isolation" {
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_live2d_isolation", if ctx.prefs.isolated_live2d_renderer { "true" } else { "false" })
+        return
+    }
+    if msg.cmd == "desktop_set_live2d_isolation" {
+        ctx.prefs.isolated_live2d_renderer = msg.enabled
+        let ok = save_shell_preferences(ctx.config_root, ctx.prefs)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "desktop_set_live2d_isolation", "")
+        return
+    }
+    if msg.cmd == "desktop_get_clipboard_awareness" {
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_get_clipboard_awareness", if ctx.prefs.clipboard_awareness { "true" } else { "false" })
+        return
+    }
+    if msg.cmd == "desktop_set_clipboard_awareness" {
+        ctx.prefs.clipboard_awareness = msg.enabled
+        ctx.clipboard_seq = shell_clipboard_seq()
+        let ok = save_shell_preferences(ctx.config_root, ctx.prefs)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "desktop_set_clipboard_awareness", "")
+        return
+    }
+    if msg.cmd == "desktop_gateway_recovery" {
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_gateway_recovery", build_gateway_recovery_json(ctx))
+        return
+    }
+    if msg.cmd == "desktop_gateway_retry" {
+        ctx.gateway_retry_requested = true
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_gateway_retry", "")
+        return
+    }
+    if msg.cmd == "desktop_export_diagnostics" {
+        let ok = export_diagnostics_file(atelier, live2d_slot, ctx)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_export_diagnostics", if ok { "true" } else { "false" })
+        return
+    }
+    if msg.cmd == "desktop_update_state" {
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_state", build_update_state_json(ctx))
+        return
+    }
+    if msg.cmd == "desktop_update_check" {
+        let resp = "{\"currentVersion\":${std.json.encode(SHELL_APP_VERSION)},\"available\":null}"
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_check", resp)
+        return
+    }
+    if msg.cmd == "desktop_update_install" || msg.cmd == "desktop_update_cancel" {
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, msg.cmd, "")
+        return
+    }
+    if msg.cmd == "desktop_update_reminder" {
+        ctx.update_reminder_ver = msg.title.clone()
+        ctx.update_reminder_choice = msg.payload.clone()
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "desktop_update_reminder", "")
+        return
+    }
+    if msg.cmd == "desktop_update_release_page" {
+        let ok = open_os_path(SHELL_RELEASE_URL)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "desktop_update_release_page", "")
+        return
+    }
+    if msg.cmd == "set_ui_locale" {
+        let loc = msg.payload.trim()
+        if !loc.is_empty() {
+            ctx.prefs.ui_locale = loc
+            let _ = save_shell_preferences(ctx.config_root, ctx.prefs)
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "set_ui_locale", "")
+        return
+    }
+    if msg.cmd == "set_live2d_enabled" {
+        ctx.live2d_enabled = msg.enabled
+        if !msg.enabled && live2d_slot.len() > 0u64 {
+            let lv = Vec.view_linear(live2d_slot)
+            ctx.live2d_seq += 1u64
+            let _ = lv[0u64].call(ctx.live2d_seq, "{\"type\":\"destroy\"}")
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "set_live2d_enabled", "")
+        return
+    }
+    if msg.cmd == "companion_mark_ready" {
+        ctx.companion_ready = true
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "companion_mark_ready", "")
+        return
+    }
+    if msg.cmd == "companion_set_interactive_regions" || msg.cmd == "companion_set_static_mask" {
+        // Track interactive region updates cleanly (D3D11 Live2D overlay is WS_EX_TRANSPARENT)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, msg.cmd, "")
+        return
+    }
+    if msg.cmd == "tray_menu_hide" {
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "tray_menu_hide", "")
+        return
+    }
+    if msg.cmd == "tray_menu_action" {
+        let act = msg.payload.trim()
+        if act == "open-atelier" || act == "open_atelier" {
+            let _ = atelier.show_and_focus()
+        } else if act == "toggle-companion" || act == "toggle_companion" {
+            dispatch_hotkey_action(1u64, atelier, mut companion_slot, mut chat_slot, mut ctx)
+        } else if act == "open-chat" || act == "companion-chat" {
+            let _ = ensure_companion_chat_open(mut chat_slot, ctx)
+        } else if act == "check-updates" || act == "export-diagnostics" {
+            ctx.pending_menu_actions.push(act.clone())
+            let _ = atelier.show_and_focus()
+            post_event(atelier, "desktop-${act}", "true")
+        } else if act == "quit" {
+            save_atelier_geometry(atelier, ctx.state_dir)
+            save_companion_geometry(companion_slot, ctx.state_dir)
+            save_chat_geometry(chat_slot, ctx.state_dir)
+            atelier.request_close()
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "tray_menu_action", "")
+        return
+    }
+    if msg.cmd == "restart_for_setup" {
+        ctx.restart_requested = true
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "restart_for_setup", "")
+        if !ctx.smoke_mode {
+            save_atelier_geometry(atelier, ctx.state_dir)
+            save_companion_geometry(companion_slot, ctx.state_dir)
+            save_chat_geometry(chat_slot, ctx.state_dir)
+            atelier.request_close()
+        }
+        return
+    }
+    // -----------------------------------------------------------------------
+    // Native Cubism Live2D D3D11 GPU Bridge (`aics_live2d_*`)
+    // -----------------------------------------------------------------------
+    if msg.cmd.starts_with("aics_live2d_") {
+        if msg.cmd == "aics_live2d_destroy" {
+            if live2d_slot.len() > 0u64 {
+                let lv = Vec.view_linear(live2d_slot)
+                ctx.live2d_seq += 1u64
+                let _ = lv[0u64].call(ctx.live2d_seq, "{\"type\":\"destroy\"}")
+            }
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, msg.cmd, "{\"ok\":true}")
+            return
+        }
+        if !ensure_live2d_running(mut live2d_slot, mut ctx) {
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, msg.cmd, "huiyu-live2d-renderer.exe unavailable")
+            return
+        }
+        let cmd_json = if msg.cmd == "aics_live2d_set_frame" {
+            let comp_hwnd: u64 = if companion_slot.len() > 0u64 {
+                let cv = Vec.view_linear(companion_slot)
+                cv[0u64].get_hwnd()
+            } else {
+                atelier.get_hwnd()
+            }
+            upsert_json_object_field(msg.payload, "companionHwnd", "${comp_hwnd}")
+        } else {
+            msg.payload.clone()
+        }
+        let lv = Vec.view_linear(live2d_slot)
+        ctx.live2d_seq += 1u64
+        match lv[0u64].call(ctx.live2d_seq, cmd_json) {
+            .Some(raw_reply) => {
+                let (ok, body) = extract_l2d_reply_payload(raw_reply)
+                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, msg.cmd, body)
+            }
+            .None => {
+                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, msg.cmd, "live2d renderer call timed out or disconnected")
+            }
+        }
         return
     }
     if msg.cmd == "notify" {
-        let ok = win.notify_balloon(msg.title, msg.body)
-        post_reply(win, msg.id, ok, "notify", "")
+        let ok = atelier.notify_balloon(msg.title, msg.body)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "notify", "")
         return
     }
     if msg.cmd == "companion_open" {
         let ok = ensure_companion_open(mut companion_slot, ctx)
         if ok { save_companion_geometry(companion_slot, ctx.state_dir) }
-        post_reply(win, msg.id, ok, "companion_open", "")
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "companion_open", "")
         return
     }
     if msg.cmd == "companion_hide" {
@@ -393,19 +1286,25 @@ priv fn handle_shell_ipc(
             save_companion_geometry(companion_slot, ctx.state_dir)
             cv[0u64].hide()
         } else { true }
-        post_reply(win, msg.id, ok, "companion_hide", "")
+        broadcast_event(atelier, companion_slot, chat_slot, "aics:desktop-companion", "false")
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "companion_hide", "")
         return
     }
     if msg.cmd == "toggle_always_on_top" {
         let cv = Vec.view_linear(companion_slot)
-        let ok = if cv.len() > 0u64 {
+        let next_pin = if cv.len() > 0u64 {
             let cur = cv[0u64].get_state()
-            cv[0u64].set_always_on_top(!cur.always_on_top)
+            let next = !cur.always_on_top
+            let _ = cv[0u64].set_always_on_top(next)
+            next
         } else {
-            let cur = win.get_state()
-            win.set_always_on_top(!cur.always_on_top)
+            let cur = atelier.get_state()
+            let next = !cur.always_on_top
+            let _ = atelier.set_always_on_top(next)
+            next
         }
-        post_reply(win, msg.id, ok, "toggle_always_on_top", "")
+        broadcast_event(atelier, companion_slot, chat_slot, "aics:companion-pin", if next_pin { "true" } else { "false" })
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "toggle_always_on_top", if next_pin { "true" } else { "false" })
         return
     }
     if msg.cmd == "set_ignore_mouse_events" {
@@ -413,9 +1312,10 @@ priv fn handle_shell_ipc(
         let ok = if cv.len() > 0u64 {
             cv[0u64].set_ignore_mouse(msg.enabled)
         } else {
-            win.set_ignore_mouse(msg.enabled)
+            atelier.set_ignore_mouse(msg.enabled)
         }
-        post_reply(win, msg.id, ok, "set_ignore_mouse_events", "")
+        broadcast_event(atelier, companion_slot, chat_slot, "aics:interaction-mode", if msg.enabled { "true" } else { "false" })
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "set_ignore_mouse_events", "")
         return
     }
     if msg.cmd == "companion_set_capture_excluded" {
@@ -423,63 +1323,78 @@ priv fn handle_shell_ipc(
         let ok = if cv.len() > 0u64 {
             cv[0u64].set_capture_excluded(msg.enabled)
         } else {
-            win.set_capture_excluded(msg.enabled)
+            atelier.set_capture_excluded(msg.enabled)
         }
-        post_reply(win, msg.id, ok, "companion_set_capture_excluded", "")
+        if live2d_slot.len() > 0u64 {
+            let lv = Vec.view_linear(live2d_slot)
+            ctx.live2d_seq += 1u64
+            let ex_s = if msg.enabled { "true" } else { "false" }
+            let _ = lv[0u64].call(ctx.live2d_seq, "{\"type\":\"setCaptureExcluded\",\"excluded\":${ex_s}}")
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "companion_set_capture_excluded", "")
         return
     }
     if msg.cmd == "get_state" {
-        let m = win.metrics()
+        let m = atelier.metrics()
         let cv = Vec.view_linear(companion_slot)
-        let st = if cv.len() > 0u64 { cv[0u64].get_state() } else { win.get_state() }
+        let st = if cv.len() > 0u64 { cv[0u64].get_state() } else { atelier.get_state() }
+        let chv = Vec.view_linear(chat_slot)
+        let chat_vis = if chv.len() > 0u64 { chv[0u64].get_state().visible } else { false }
         let bridge_st = DesktopBridgeState {
             always_on_top: st.always_on_top,
             ignore_mouse_events: st.ignore_mouse_events,
             capture_excluded: st.capture_excluded,
             companion_visible: cv.len() > 0u64 && st.visible,
+            chat_visible: chat_vis,
+            on_battery_power: shell_is_on_battery(),
+            live2d_enabled: ctx.live2d_enabled,
             tray_active: ctx.tray_active,
             close_to_tray: ctx.close_to_tray,
             dpi: m.dpi,
-            bounds: WindowBounds { x: st.x, y: st.y, width: st.width, height: st.height },
+            bounds: WindowBounds { x: st.x, y: st.y, width: st.width, height: st.height, maximized: false, zoom: 1.0 },
         }
-        post_reply(win, msg.id, true, "get_state", std.json.encode(bridge_st))
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "get_state", std.json.encode(bridge_st))
         return
     }
     if msg.cmd == "pick_folder" || msg.cmd == "pick_file" {
         let pick_folder = msg.cmd == "pick_folder"
         let title = if !msg.title.is_empty() { msg.title } else if pick_folder { "选择目录" } else { "选择文件" }
-        match win.pick_path(title, pick_folder) {
-            .Some(picked) => post_reply(win, msg.id, true, msg.cmd, picked)
-            .None => post_reply(win, msg.id, false, msg.cmd, "")
+        match atelier.pick_path(title, pick_folder) {
+            .Some(picked) => reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, msg.cmd, picked)
+            .None => reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, msg.cmd, "")
         }
         return
     }
     if msg.cmd == "probe_file_dialog" {
         let ok = probe_native_file_dialog()
-        post_reply(win, msg.id, ok, "probe_file_dialog", if ok { "ready" } else { "unavailable" })
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "probe_file_dialog", if ok { "ready" } else { "unavailable" })
         return
     }
     if msg.cmd == "open_workspace" {
         let target = if !msg.payload.is_empty() { msg.payload } else { ctx.ai_workspace_dir }
         let ok = if !target.is_empty() { open_os_path(target) } else { false }
-        post_reply(win, msg.id, ok, "open_workspace", "")
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "open_workspace", "")
         return
     }
     if msg.cmd == "start_drag" {
-        let ok = win.start_drag()
-        post_reply(win, msg.id, ok, "start_drag", "")
+        let ok = if sender_role == "companion" && companion_slot.len() > 0u64 {
+            Vec.view_linear(companion_slot)[0u64].start_drag()
+        } else if sender_role == "companion-chat" && chat_slot.len() > 0u64 {
+            Vec.view_linear(chat_slot)[0u64].start_drag()
+        } else {
+            atelier.start_drag()
+        }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "start_drag", "")
         return
     }
     if msg.cmd == "get_workspace" {
-        let root_str = ctx.ai_workspace_dir.clone()
-        let resp = "{\"activeRoot\":${std.json.encode(root_str)},\"savedRoot\":${std.json.encode(root_str)},\"pendingRestart\":false,\"suggestedRoot\":null,\"suggestedFreeBytes\":null}"
-        post_reply(win, msg.id, true, "get_workspace", resp)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "get_workspace", build_workspace_info_json(ctx, false))
         return
     }
     if msg.cmd == "set_workspace" {
         let next_root = msg.payload.trim()
         if next_root.is_empty() {
-            post_reply(win, msg.id, false, "set_workspace", "workspace root required")
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "set_workspace", "workspace root required")
             return
         }
         ctx.ai_workspace_dir = next_root.clone()
@@ -489,14 +1404,13 @@ priv fn handle_shell_ipc(
                 std.json.encode(AiWorkspaceJson { root: next_root.clone() }),
             )
         }
-        let resp = "{\"activeRoot\":${std.json.encode(next_root)},\"savedRoot\":${std.json.encode(next_root)},\"pendingRestart\":true,\"suggestedRoot\":null,\"suggestedFreeBytes\":null}"
-        post_reply(win, msg.id, true, "set_workspace", resp)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "set_workspace", build_workspace_info_json(ctx, true))
         return
     }
     if msg.cmd == "native_ui_config_get" {
         let cfg_path = if !ctx.config_root.is_empty() { std.path.join(ctx.config_root, "native-ui.json") } else { "" }
         let cfg = load_native_ui_routes(cfg_path)
-        post_reply(win, msg.id, true, "native_ui_config_get", std.json.encode(cfg))
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "native_ui_config_get", std.json.encode(cfg))
         return
     }
     if msg.cmd == "native_ui_config_set" {
@@ -509,9 +1423,9 @@ priv fn handle_shell_ipc(
             .Some(next_cfg) => {
                 let cfg_path = if !ctx.config_root.is_empty() { std.path.join(ctx.config_root, "native-ui.json") } else { "" }
                 let saved = save_native_ui_routes(cfg_path, next_cfg)
-                post_reply(win, msg.id, saved, "native_ui_config_set", std.json.encode(next_cfg))
+                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, saved, "native_ui_config_set", std.json.encode(next_cfg))
             }
-            .None => post_reply(win, msg.id, false, "native_ui_config_set", "invalid native-ui config json")
+            .None => reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "native_ui_config_set", "invalid native-ui config json")
         }
         return
     }
@@ -523,109 +1437,75 @@ priv fn handle_shell_ipc(
         let exe_dir = get_exe_dir() ?? "."
         let ui_exe = std.path.join(std.path.join(exe_dir, "Engine"), "huiyu-ui-app.exe")
         if !fs_exists_quiet(ui_exe) {
-            post_reply(win, msg.id, false, "native_ui_open", "Engine\\huiyu-ui-app.exe not found")
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "native_ui_open", "Engine\\huiyu-ui-app.exe not found")
             return
         }
-        // Extract gateway port from trusted_origin (`http://127.0.0.1:3124`)
-        let port_str = "3124"
-        let ob = std.bytes.of_str(ctx.trusted_origin)
-        let last_colon: Option<u64> = .None
-        for i in 0u64..ob.len() {
-            if ob[i] == 58u8 { last_colon = .Some(i) }
-        }
-        if last_colon is .Some(ci) && ci + 1u64 < ob.len() {
-            let p_bytes = std.bytes.Bytes.with_capacity(8u64)
-            let all_digits = for k in (ci + 1u64)..ob.len() {
-                if ob[k] >= 48u8 && ob[k] <= 57u8 {
-                    p_bytes.push_byte(ob[k])
-                } else {
-                    break false
-                }
-            } else {
-                true
-            }
-            if all_digits && p_bytes.len() > 0u64 {
-                let p_opt: Option<str> = try { .Some(p_bytes.to_str()?) } catch { std.Malformed { .. } => .None }
-                if p_opt is .Some(ps) { port_str = ps }
-            }
-        }
-        let cmd_line = "\"${ui_exe}\" --port ${port_str} --window ${target}"
+        let port_u16 = extract_port_from_origin(ctx.trusted_origin)
+        let cmd_line = "\"${ui_exe}\" --port ${port_u16} --window ${target}"
         let ok = launch_detached_with_env(cmd_line, "HUIYU_WORKSPACE_TOKEN", ctx.workspace_token)
-        post_reply(win, msg.id, ok, "native_ui_open", "${target}:${native_flag}")
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "native_ui_open", "${target}:${native_flag}")
         return
     }
     if msg.cmd == "get_startup_mode" {
-        let mode = "atelier"
-        if !ctx.config_root.is_empty() {
-            if fs_read_text_opt(std.path.join(ctx.config_root, "companion-preferences.json")) is .Some(raw) {
-                let dec: Option<CompanionPrefsMin> = try { .Some(std.json.decode<CompanionPrefsMin>(raw)?) } catch { std.json.Bad { .. } => .None }
-                if dec is .Some(p) && !p.startup_mode.is_empty() {
-                    mode = p.startup_mode
-                }
-            }
-        }
-        post_reply(win, msg.id, true, "get_startup_mode", mode)
+        let cp = load_companion_prefs_min(ctx.config_root)
+        let mode = if cp.startup_mode == "companion" { "companion" } else { "atelier" }
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "get_startup_mode", mode)
         return
     }
     if msg.cmd == "set_startup_mode" {
         let mode = if msg.payload == "companion" || msg.payload == "atelier" { msg.payload } else { "atelier" }
-        if !ctx.config_root.is_empty() {
-            let ppath = std.path.join(ctx.config_root, "companion-preferences.json")
-            let existing = fs_read_text_opt(ppath) ?? "{}"
-            let _ = fs_write_text_ok(ppath, existing)
-        }
-        post_reply(win, msg.id, true, "set_startup_mode", mode)
+        let ok = upsert_companion_pref_field(ctx.config_root, "startupMode", std.json.encode(mode))
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "set_startup_mode", mode)
         return
     }
     if msg.cmd == "save_file_dialog" {
         let def_name = if !msg.title.is_empty() { msg.title } else { "artwork.png" }
-        match win.save_file_dialog("保存图片", def_name) {
+        match atelier.save_file_dialog("保存图片", def_name) {
             .Some(picked) => {
                 ctx.export_seq += 1u64
                 let tok = "save-${ctx.export_seq}"
                 ctx.export_files.insert(tok.clone(), picked.clone())
-                post_reply(win, msg.id, true, "save_file_dialog", "{\"token\":${std.json.encode(tok)},\"path\":${std.json.encode(picked)}}")
+                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "save_file_dialog", "{\"token\":${std.json.encode(tok)},\"path\":${std.json.encode(picked)}}")
             }
-            .None => post_reply(win, msg.id, true, "save_file_dialog", "{\"token\":null,\"path\":null}")
+            .None => reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "save_file_dialog", "{\"token\":null,\"path\":null}")
         }
         return
     }
     if msg.cmd == "pick_export_directory" {
-        match win.pick_path("选择批量导出目录", true) {
+        match atelier.pick_path("选择批量导出目录", true) {
             .Some(dir) => {
                 ctx.export_seq += 1u64
                 let tok = "dir-${ctx.export_seq}"
                 ctx.export_dirs.insert(tok.clone(), dir.clone())
-                post_reply(win, msg.id, true, "pick_export_directory", "{\"token\":${std.json.encode(tok)},\"path\":${std.json.encode(dir)}}")
+                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "pick_export_directory", "{\"token\":${std.json.encode(tok)},\"path\":${std.json.encode(dir)}}")
             }
-            .None => post_reply(win, msg.id, true, "pick_export_directory", "{\"token\":null,\"path\":null}")
+            .None => reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "pick_export_directory", "{\"token\":null,\"path\":null}")
         }
         return
     }
     if msg.cmd == "export_write_chunk" {
-        // msg.title = token, msg.body = optional leaf filename (for dir export), msg.payload = base64 chunk, msg.enabled = truncate_first
         let target_path = if ctx.export_files.lookup(msg.title) is .Some(fp) {
             fp
         } else if ctx.export_dirs.lookup(msg.title) is .Some(dp) {
             std.path.join(dp, safe_export_leaf(msg.body))
         } else {
-            post_reply(win, msg.id, false, "export_write_chunk", "unknown export token")
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "export_write_chunk", "unknown export token")
             return
         }
         let ok = shell_append_file_b64(target_path, msg.payload, msg.enabled)
-        post_reply(win, msg.id, ok, "export_write_chunk", target_path)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "export_write_chunk", target_path)
         return
     }
     if msg.cmd == "export_finish" {
         let _ = ctx.export_files.remove(msg.payload)
         let _ = ctx.export_dirs.remove(msg.payload)
-        post_reply(win, msg.id, true, "export_finish", "")
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "export_finish", "")
         return
     }
     if msg.cmd == "chat_credential_read" {
         let ep = msg.payload.trim()
         if ep.is_empty() || ctx.config_root.is_empty() {
-            post_reply(win, msg.id, true, "chat_credential_read", "")
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "chat_credential_read", "")
             return
         }
         let cpath = std.path.join(std.path.join(std.path.join(ctx.config_root, "gateway"), "state"), "blood-chat-creds.json")
@@ -638,17 +1518,17 @@ priv fn handle_shell_ipc(
                 }
             }
         }
-        post_reply(win, msg.id, true, "chat_credential_read", plain)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "chat_credential_read", plain)
         return
     }
     if msg.cmd == "chat_credential_write" {
         let ep = msg.title.trim()
         if ep.is_empty() || ctx.config_root.is_empty() {
-            post_reply(win, msg.id, false, "chat_credential_write", "invalid endpoint")
+            reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "chat_credential_write", "invalid endpoint")
             return
         }
         let sdir = std.path.join(std.path.join(ctx.config_root, "gateway"), "state")
-        let _ = try { std.sys.Fs.make_dir_all(sdir)?; true } catch { std.sys.IoError { .. } => false }
+        fs_mkdir_quiet(sdir)
         let cpath = std.path.join(sdir, "blood-chat-creds.json")
         let cm = if fs_read_text_opt(cpath) is .Some(raw) {
             try { std.json.decode<CredMapFile>(raw)? } catch { std.json.Bad { .. } => CredMapFile {} }
@@ -659,19 +1539,19 @@ priv fn handle_shell_ipc(
             let _ = cm.entries.remove(ep)
         } else {
             let .Some(enc_hex) = shell_dpapi_protect(msg.payload) else {
-                post_reply(win, msg.id, false, "chat_credential_write", "dpapi protect failed")
+                reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, false, "chat_credential_write", "dpapi protect failed")
                 return
             }
             cm.entries.insert(ep, enc_hex)
         }
         let ok = fs_write_text_ok(cpath, std.json.encode(cm))
-        post_reply(win, msg.id, ok, "chat_credential_write", "")
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, ok, "chat_credential_write", "")
         return
     }
     if msg.cmd == "shell.info" {
-        let m = win.metrics()
+        let m = atelier.metrics()
         let info = "wv2=${m.browser_version} dpi=${m.dpi} rss_mib=${m.rss_bytes.to_f64() / 1048576.0}"
-        post_reply(win, msg.id, true, "shell.info", info)
+        reply_role(sender_role, atelier, companion_slot, chat_slot, msg.id, true, "shell.info", info)
         return
     }
     if msg.cmd == "smoke.report" {
@@ -683,15 +1563,124 @@ priv fn handle_shell_ipc(
         if parsed is .Some(rep) {
             smoke_report = .Some(rep)
         }
-        save_atelier_geometry(win, ctx.state_dir)
+        save_atelier_geometry(atelier, ctx.state_dir)
         save_companion_geometry(companion_slot, ctx.state_dir)
-        win.request_close()
+        save_chat_geometry(chat_slot, ctx.state_dir)
+        atelier.request_close()
     }
 }
 
-priv fn destroy_companion_slot(move slot: Vec<ShellWindow>) needs { ShellNative } {
+priv fn destroy_window_slot(move slot: Vec<ShellWindow>) needs { ShellNative } {
     Vec.drain_with(move slot) { move cw =>
         ShellWindow.destroy(move cw)
+    }
+}
+
+priv fn destroy_gateway_slot(move slot: Vec<ChildGateway>) needs { ShellNative } {
+    Vec.drain_with(move slot) { move gw =>
+        ChildGateway.stop(move gw)
+    }
+}
+
+priv fn set_gateway_phase(
+    atelier: ShellWindow,
+    mut ctx: ShellAppContext,
+    next_phase: str,
+    reason: str,
+) needs { ShellNative } {
+    if ctx.gateway_phase == next_phase && ctx.gateway_reason == reason { return }
+    ctx.gateway_rev += 1u64
+    ctx.gateway_phase = next_phase.clone()
+    ctx.gateway_reason = reason.clone()
+    post_event(atelier, "aics:gateway-recovery", build_gateway_recovery_json(ctx))
+    if next_phase == "ready" {
+        post_event(atelier, "aics:gateway-ready", "true")
+    } else if next_phase == "reconnecting" || next_phase == "failed" {
+        post_event(atelier, "aics:gateway-unavailable", std.json.encode(reason))
+    }
+}
+
+priv fn supervise_gateway_tick(
+    atelier: ShellWindow,
+    mut gw_slot: Vec<ChildGateway>,
+    mut ctx: ShellAppContext,
+    now_ns: u64,
+) needs { ShellNative } {
+    if ctx.gateway_cmd.is_empty() || ctx.gateway_port == 0u16 { return }
+
+    // Manual retry requested from UI
+    if ctx.gateway_retry_requested {
+        ctx.gateway_retry_requested = false
+        ctx.gateway_restarts = 0u32
+        let old = Vec.new_linear<ChildGateway>()
+        Vec.drain_with(move gw_slot) { move g => old.push_linear(move g) }
+        destroy_gateway_slot(move old)
+        gw_slot = Vec.new_linear<ChildGateway>()
+        let spawned: Option<ChildGateway> = try {
+            .Some(ChildGateway.spawn_with_secret(ctx.gateway_cmd, ctx.gateway_secret)?)
+        } catch {
+            ShellError { .. } => .None
+        }
+        match spawned {
+            .Some(g) => {
+                gw_slot.push_linear(move g)
+                set_gateway_phase(atelier, mut ctx, "reconnecting", "retrying")
+            }
+            .None => set_gateway_phase(atelier, mut ctx, "failed", "spawn_failed")
+        }
+        ctx.gateway_last_probe_ns = 0u64
+        return
+    }
+
+    // Check child liveness
+    let alive = if gw_slot.len() > 0u64 {
+        let gv = Vec.view_linear(gw_slot)
+        gv[0u64].is_alive()
+    } else { false }
+
+    if !alive && ctx.gateway_phase != "failed" {
+        if ctx.gateway_restarts < 3u32 {
+            ctx.gateway_restarts += 1u32
+            let old = Vec.new_linear<ChildGateway>()
+            Vec.drain_with(move gw_slot) { move g => old.push_linear(move g) }
+            destroy_gateway_slot(move old)
+            gw_slot = Vec.new_linear<ChildGateway>()
+            let spawned: Option<ChildGateway> = try {
+                .Some(ChildGateway.spawn_with_secret(ctx.gateway_cmd, ctx.gateway_secret)?)
+            } catch {
+                ShellError { .. } => .None
+            }
+            match spawned {
+                .Some(g) => {
+                    gw_slot.push_linear(move g)
+                    set_gateway_phase(atelier, mut ctx, "reconnecting", "child_exited_restart_${ctx.gateway_restarts}")
+                }
+                .None => set_gateway_phase(atelier, mut ctx, "failed", "restart_spawn_failed")
+            }
+            ctx.gateway_last_probe_ns = 0u64
+            return
+        } else {
+            set_gateway_phase(atelier, mut ctx, "failed", "max_restarts_exceeded")
+            return
+        }
+    }
+
+    let interval_ns: u64 = if ctx.gateway_phase == "ready" { 3_000_000_000u64 } else { 300_000_000u64 }
+    if ctx.gateway_last_probe_ns != 0u64 && (now_ns - ctx.gateway_last_probe_ns) < interval_ns {
+        return
+    }
+    ctx.gateway_last_probe_ns = now_ns
+
+    let rc = probe_gateway_health(ctx.gateway_port, ctx.gateway_secret)
+    if rc == 1i32 {
+        if ctx.gateway_phase != "ready" {
+            ctx.gateway_healthy_since_ns = now_ns
+            set_gateway_phase(atelier, mut ctx, "ready", "")
+        } else if ctx.gateway_restarts > 0u32 && (now_ns - ctx.gateway_healthy_since_ns) >= 25_000_000_000u64 {
+            ctx.gateway_restarts = 0u32
+        }
+    } else if rc == -1i32 {
+        set_gateway_phase(atelier, mut ctx, "failed", "gateway_desktop_proof_mismatch")
     }
 }
 
@@ -702,9 +1691,13 @@ priv struct ShellLaunchOptions {
     pub state_dir: str
     pub config_root: str
     pub ai_workspace_dir: str
+    pub assets_dir: str
+    pub live2d_imports_root: str
     pub workspace_id: str
     pub runtime_epoch: str
     pub workspace_token: str
+    pub gateway_cmd: str
+    pub gateway_secret: str
     pub smoke_mode: bool
     pub enable_tray: bool
     pub close_to_tray: bool
@@ -717,6 +1710,42 @@ priv fn run_shell_loop(
     if trusted_origin.is_empty() {
         fail ShellError.invalid("URL 必须以 http:// 或 https:// 开头：${opts.url}")
     }
+    let gw_port = extract_port_from_origin(trusted_origin)
+
+    // Spawn & verify managed gateway with HMAC-SHA256 desktopProof BEFORE opening WebView2
+    let gw_slot = Vec.new_linear<ChildGateway>()
+    defer destroy_gateway_slot(move gw_slot)
+
+    let init_gw_phase = "ready"
+    let init_gw_reason = ""
+    if !opts.gateway_cmd.is_empty() {
+        let gw = ChildGateway.spawn_with_secret(opts.gateway_cmd, opts.gateway_secret)?
+        gw_slot.push_linear(move gw)
+        init_gw_phase = "starting"
+        let waited = for _ in 0u64..40u64 {
+            let pr = probe_gateway_health(gw_port, opts.gateway_secret)
+            if pr == 1i32 {
+                init_gw_phase = "ready"
+                break true
+            } else if pr == -1i32 {
+                init_gw_phase = "failed"
+                init_gw_reason = "gateway_desktop_proof_mismatch"
+                break true
+            }
+            std.sys.Clock.sleep(std.time.millis(100i64))
+        } else {
+            false
+        }
+        if !waited {
+            init_gw_phase = "starting"
+            init_gw_reason = "gateway_warmup"
+        }
+    }
+
+    let loaded_prefs = load_shell_preferences(opts.config_root)
+    let cp_min = load_companion_prefs_min(opts.config_root)
+    let eff_close_to_tray = opts.close_to_tray || loaded_prefs.close_behavior == "tray"
+
     let init_bounds = if !opts.state_dir.is_empty() {
         load_window_bounds(std.path.join(opts.state_dir, "atelier-window.json"), WindowBounds.default_atelier())
     } else {
@@ -737,13 +1766,20 @@ priv fn run_shell_loop(
         single_instance: !opts.smoke_mode,
         companion: false,
         enable_tray: opts.enable_tray,
-        close_to_tray: opts.close_to_tray,
+        close_to_tray: eff_close_to_tray,
         start_maximized: !opts.smoke_mode && init_bounds.maximized,
     })?
     defer ShellWindow.destroy(move win)
+    let _ = win.set_zoom(init_bounds.zoom)
 
     let companion_slot = Vec.new_linear<ShellWindow>()
-    defer destroy_companion_slot(move companion_slot)
+    defer destroy_window_slot(move companion_slot)
+
+    let chat_slot = Vec.new_linear<ShellWindow>()
+    defer destroy_window_slot(move chat_slot)
+
+    let live2d_slot = Vec.new_linear<Live2DChild>()
+    defer destroy_live2d_slot(move live2d_slot)
 
     let ctx = ShellAppContext {
         trusted_origin: trusted_origin.clone(),
@@ -752,30 +1788,122 @@ priv fn run_shell_loop(
         state_dir: opts.state_dir.clone(),
         config_root: opts.config_root.clone(),
         ai_workspace_dir: opts.ai_workspace_dir.clone(),
+        assets_dir: opts.assets_dir.clone(),
+        live2d_imports_root: opts.live2d_imports_root.clone(),
         workspace_id: opts.workspace_id.clone(),
         runtime_epoch: opts.runtime_epoch.clone(),
         workspace_token: opts.workspace_token.clone(),
         smoke_mode: opts.smoke_mode,
         tray_active: opts.enable_tray,
-        close_to_tray: opts.close_to_tray,
+        close_to_tray: eff_close_to_tray,
         export_files: Map.new(),
         export_dirs: Map.new(),
         export_seq: 0u64,
+        gateway_port: gw_port,
+        gateway_cmd: opts.gateway_cmd.clone(),
+        gateway_secret: opts.gateway_secret.clone(),
+        gateway_rev: 1u64,
+        gateway_phase: init_gw_phase,
+        gateway_reason: init_gw_reason,
+        gateway_restarts: 0u32,
+        gateway_healthy_since_ns: std.perf.now_ns(),
+        gateway_last_probe_ns: std.perf.now_ns(),
+        gateway_retry_requested: false,
+        prefs: loaded_prefs,
+        registered_hotkey_ids: [],
+        hotkey_actions: Map.new(),
+        chat_docked: cp_min.chat_docked,
+        live2d_enabled: false,
+        live2d_seq: 0u64,
+        live2d_inited: false,
+        companion_ready: false,
+        clipboard_seq: shell_clipboard_seq(),
+        clipboard_last_poll_ns: 0u64,
+        clipboard_last_text: "",
+        pending_menu_actions: [],
+        update_revision: 1u64,
+        update_reminder_ver: "",
+        update_reminder_choice: "",
+        restart_requested: false,
     }
 
-    let smoke_mode = opts.smoke_mode
+    // Register startup global hotkeys (non-fatal if a key is occupied)
+    let startup_prefs = ctx.prefs.clone()
+    let _ = apply_global_hotkeys(win, mut ctx, startup_prefs, false)
 
+    let smoke_mode = opts.smoke_mode
     let smoke_injected = false
     let smoke_report: Option<SmokeProbePayload> = .None
     let t0 = std.perf.now_ns()
     let max_smoke_ns: u64 = 25_000_000_000u64
 
     while true {
-        // Pump companion events non-blocking if open
-        if companion_slot.len() > 0u64 {
-            let cv = Vec.view_linear(companion_slot)
-            let _ = cv[0u64].pump_event(0u32)
+        let now_ns = std.perf.now_ns()
+
+        // 1. Supervise child gateway health + HMAC desktopProof + crash recovery
+        supervise_gateway_tick(win, mut gw_slot, mut ctx, now_ns)
+
+        // 2. Drain Live2D child-process events -> Companion WebView2
+        if live2d_slot.len() > 0u64 {
+            let lv = Vec.view_linear(live2d_slot)
+            while lv[0u64].poll_event() is .Some((ev_name, ev_pay)) {
+                let cv = Vec.view_linear(companion_slot)
+                if cv.len() > 0u64 {
+                    post_event(cv[0u64], ev_name, ev_pay)
+                } else {
+                    post_event(win, ev_name, ev_pay)
+                }
+            }
         }
+
+        // 3. Poll privacy-filtered clipboard awareness every 1.25s when enabled and companion/chat visible
+        if ctx.prefs.clipboard_awareness && !smoke_mode && (now_ns - ctx.clipboard_last_poll_ns) >= 1_250_000_000u64 {
+            ctx.clipboard_last_poll_ns = now_ns
+            let comp_vis = if companion_slot.len() > 0u64 { Vec.view_linear(companion_slot)[0u64].get_state().visible } else { false }
+            let chat_vis = if chat_slot.len() > 0u64 { Vec.view_linear(chat_slot)[0u64].get_state().visible } else { false }
+            if comp_vis || chat_vis {
+                let (new_seq, kind, content) = shell_clipboard_poll(ctx.clipboard_seq)
+                ctx.clipboard_seq = new_seq
+                if kind == 1i32 && !is_sensitive_clipboard_text(content) && content != ctx.clipboard_last_text {
+                    ctx.clipboard_last_text = content.clone()
+                    let encoded = std.json.encode(content)
+                    if comp_vis { post_event(Vec.view_linear(companion_slot)[0u64], "aics:clipboard-text", encoded) }
+                    if chat_vis { post_event(Vec.view_linear(chat_slot)[0u64], "aics:clipboard-text", encoded) }
+                } else if kind == 2i32 && !content.is_empty() {
+                    let encoded = std.json.encode(content)
+                    if comp_vis { post_event(Vec.view_linear(companion_slot)[0u64], "aics:clipboard-image", encoded) }
+                    if chat_vis { post_event(Vec.view_linear(chat_slot)[0u64], "aics:clipboard-image", encoded) }
+                }
+            }
+        }
+
+        // 4. Pump & dispatch Companion window IPC events
+        if companion_slot.len() > 0u64 {
+            let cev = Vec.view_linear(companion_slot)[0u64].pump_event(0u32)
+            match cev {
+                .WebMessage { source, payload } => {
+                    handle_shell_ipc("companion", win, mut companion_slot, mut chat_slot, mut live2d_slot, mut ctx, source, payload, mut smoke_report)
+                }
+                _ => {}
+            }
+        }
+
+        // 5. Pump & dispatch Companion Chat window IPC events
+        if chat_slot.len() > 0u64 {
+            let chev = Vec.view_linear(chat_slot)[0u64].pump_event(0u32)
+            match chev {
+                .WebMessage { source, payload } => {
+                    handle_shell_ipc("companion-chat", win, mut companion_slot, mut chat_slot, mut live2d_slot, mut ctx, source, payload, mut smoke_report)
+                }
+                .HiddenToTray => {
+                    save_chat_geometry(chat_slot, ctx.state_dir)
+                    broadcast_event(win, companion_slot, chat_slot, "aics:chat-visibility", "false")
+                }
+                _ => {}
+            }
+        }
+
+        // 6. Pump Atelier primary window events
         let ev = win.pump_event(20u32)
         match ev {
             .Idle => {
@@ -799,22 +1927,22 @@ priv fn run_shell_loop(
                 }
             }
             .WebMessage { source, payload } => {
-                handle_shell_ipc(win, mut companion_slot, mut ctx, source, payload, mut smoke_report)
+                handle_shell_ipc("atelier", win, mut companion_slot, mut chat_slot, mut live2d_slot, mut ctx, source, payload, mut smoke_report)
+            }
+            .Hotkey { id } => {
+                if ctx.hotkey_actions.lookup(id) is .Some(action_idx) {
+                    dispatch_hotkey_action(action_idx, win, mut companion_slot, mut chat_slot, mut ctx)
+                }
             }
             .TrayAction { action } => {
                 if action == "open_atelier" {
                     let _ = win.show_and_focus()
                 } else if action == "toggle_companion" {
-                    if companion_slot.len() > 0u64 {
-                        let cv = Vec.view_linear(companion_slot)
-                        let st = cv[0u64].get_state()
-                        if st.visible { let _ = cv[0u64].hide() } else { let _ = cv[0u64].show_and_focus() }
-                    } else {
-                        let _ = ensure_companion_open(mut companion_slot, ctx)
-                    }
+                    dispatch_hotkey_action(1u64, win, mut companion_slot, mut chat_slot, mut ctx)
                 } else if action == "quit" {
                     save_atelier_geometry(win, ctx.state_dir)
                     save_companion_geometry(companion_slot, ctx.state_dir)
+                    save_chat_geometry(chat_slot, ctx.state_dir)
                     win.request_close()
                 }
             }
@@ -828,9 +1956,15 @@ priv fn run_shell_loop(
             .Closed => {
                 save_atelier_geometry(win, ctx.state_dir)
                 save_companion_geometry(companion_slot, ctx.state_dir)
+                save_chat_geometry(chat_slot, ctx.state_dir)
                 break
             }
         }
+    }
+
+    // Unregister global hotkeys cleanly before window destruction
+    for k in 0u64..ctx.registered_hotkey_ids.len() {
+        let _ = win.unregister_hotkey(ctx.registered_hotkey_ids[k])
     }
 
     if smoke_mode {
@@ -838,13 +1972,16 @@ priv fn run_shell_loop(
         let rss_mib = m.rss_bytes.to_f64() / 1_048_576.0
         match smoke_report {
             .Some(rep) => {
+                let gw_ok = ctx.gateway_phase == "ready"
                 let all_ok = rep.app_mounted && rep.skeleton_gone && rep.health_ok && rep.ort_ok
                     && rep.ipc_pong_ok && rep.tray_ok && rep.bounds_ok && rep.companion_ok
                     && rep.dialog_com_ok && rep.bootstrap_ok && rep.desktop_controls_mounted
+                    && rep.zoom_ok && rep.backdrop_ok && rep.prefs_ok && rep.startup_mode_ok
+                    && rep.diagnostics_ok && rep.live2d_bridge_ok && gw_ok
                     && !rep.vram_gpu_name.is_empty() && rep.error.is_empty()
                 let tag = if all_ok { "BLOOD_SHELL_SMOKE_OK" } else { "BLOOD_SHELL_SMOKE_FAIL" }
                 std.sys.Stdio.write_out(
-                    "${tag} wv2=${m.browser_version} dpi=${m.dpi} rss_mib=${rss_mib} win_ms=${m.window_ms} env_ms=${m.env_ms} ctrl_ms=${m.controller_ms} nav_ms=${m.nav_ms} vue_mount_ms=${rep.mount_ms} app_mounted=${rep.app_mounted} skeleton_gone=${rep.skeleton_gone} controls=${rep.desktop_controls_mounted} html_len=${rep.app_html_len} health=${rep.health_ok} ort=${rep.ort_ok} ipc_pong=${rep.ipc_pong_ok} tray=${rep.tray_ok} bounds=${rep.bounds_ok} companion=${rep.companion_ok} dialog_com=${rep.dialog_com_ok} bootstrap=${rep.bootstrap_ok} gpu=\"${rep.vram_gpu_name}\" title=\"${rep.title}\" err=\"${rep.error}\"\n"
+                    "${tag} wv2=${m.browser_version} dpi=${m.dpi} rss_mib=${rss_mib} win_ms=${m.window_ms} env_ms=${m.env_ms} ctrl_ms=${m.controller_ms} nav_ms=${m.nav_ms} vue_mount_ms=${rep.mount_ms} app_mounted=${rep.app_mounted} skeleton_gone=${rep.skeleton_gone} controls=${rep.desktop_controls_mounted} html_len=${rep.app_html_len} health=${rep.health_ok} ort=${rep.ort_ok} ipc_pong=${rep.ipc_pong_ok} tray=${rep.tray_ok} bounds=${rep.bounds_ok} companion=${rep.companion_ok} dialog_com=${rep.dialog_com_ok} bootstrap=${rep.bootstrap_ok} zoom=${rep.zoom_ok} backdrop=${rep.backdrop_ok} prefs=${rep.prefs_ok} startup_mode=${rep.startup_mode_ok} diag=${rep.diagnostics_ok} live2d_bridge=${rep.live2d_bridge_ok} gw_proof=${gw_ok} gpu=\"${rep.vram_gpu_name}\" title=\"${rep.title}\" err=\"${rep.error}\"\n"
                 )?
                 return if all_ok { 0u8 } else { 5u8 }
             }
@@ -892,7 +2029,6 @@ priv fn pick_production_workspace(config_root: str, preferred_id: str) -> (str, 
             return (preferred_id.clone(), d)
         }
     }
-    // 1. Check workspace-active.json
     if fs_read_text_opt(std.path.join(config_root, "workspace-active.json")) is .Some(raw) {
         let dec: Option<WorkspacePointerJson> = try { .Some(std.json.decode<WorkspacePointerJson>(raw)?) } catch { std.json.Bad { .. } => .None }
         if dec is .Some(p) && !p.workspace_id.is_empty() {
@@ -902,7 +2038,6 @@ priv fn pick_production_workspace(config_root: str, preferred_id: str) -> (str, 
             }
         }
     }
-    // 2. Scan workspaces/* and prefer one with existing media/objects (real user artworks)
     let entries_opt: Option<Vec<std.sys.DirEntry>> = try { .Some(std.sys.Fs.list(ws_base)?) } catch { std.sys.IoError { .. } => .None }
     let fallback_id = ""
     let fallback_dir = ""
@@ -919,9 +2054,7 @@ priv fn pick_production_workspace(config_root: str, preferred_id: str) -> (str, 
                 } catch {
                     std.sys.IoError { .. } => false
                 }
-                if has_objs {
-                    return (name, cand_dir)
-                }
+                if has_objs { return (name, cand_dir) }
                 if fallback_id.is_empty() {
                     fallback_id = name
                     fallback_dir = cand_dir
@@ -929,7 +2062,6 @@ priv fn pick_production_workspace(config_root: str, preferred_id: str) -> (str, 
             }
         }
     }
-    // 3. Check workspace-candidate.json
     if fs_read_text_opt(std.path.join(config_root, "workspace-candidate.json")) is .Some(raw) {
         let dec: Option<WorkspacePointerJson> = try { .Some(std.json.decode<WorkspacePointerJson>(raw)?) } catch { std.json.Bad { .. } => .None }
         if dec is .Some(p) && !p.workspace_id.is_empty() {
@@ -939,17 +2071,13 @@ priv fn pick_production_workspace(config_root: str, preferred_id: str) -> (str, 
             }
         }
     }
-    if !fallback_id.is_empty() {
-        return (fallback_id, fallback_dir)
-    }
+    if !fallback_id.is_empty() { return (fallback_id, fallback_dir) }
     let def_id = "blood-main"
     (def_id, std.path.join(ws_base, def_id))
 }
 
 priv fn load_installed_app_config(path: str) -> Option<InstalledAppConfig> needs { std.sys.Fs } {
-    if !fs_exists_quiet(path) {
-        return .None
-    }
+    if !fs_exists_quiet(path) { return .None }
     try {
         let raw = std.sys.Fs.read_text(path)?
         .Some(std.json.decode<InstalledAppConfig>(raw)?)
@@ -976,6 +2104,8 @@ pub fn main() -> u8 fails { std.sys.IoError } {
         let state_dir = ""
         let config_root = ""
         let ai_workspace_dir = ""
+        let assets_dir = ""
+        let live2d_imports_root = ""
         let gateway_cmd = ""
         let workspace_id = "blood-main"
         let runtime_epoch = "blood-main-epoch-1"
@@ -985,7 +2115,6 @@ pub fn main() -> u8 fails { std.sys.IoError } {
         let app_config_path = ""
         let auto_boot = false
 
-        // Zero-arg double-click desktop app boot: directly attaches to production `%APPDATA%\com.aics.studio`
         if args.is_empty() {
             auto_boot = true
             if get_exe_dir() is .Some(exe_dir) {
@@ -1015,6 +2144,13 @@ pub fn main() -> u8 fails { std.sys.IoError } {
                 i += 2u64
             } else if a == "--state-dir" && i + 1u64 < args.len() {
                 state_dir = args[i + 1u64].clone()
+                if config_root.is_empty() { config_root = state_dir.clone() }
+                i += 2u64
+            } else if a == "--config-root" && i + 1u64 < args.len() {
+                config_root = args[i + 1u64].clone()
+                i += 2u64
+            } else if a == "--assets-dir" && i + 1u64 < args.len() {
+                assets_dir = args[i + 1u64].clone()
                 i += 2u64
             } else if a == "--gateway-cmd" && i + 1u64 < args.len() {
                 gateway_cmd = args[i + 1u64].clone()
@@ -1044,7 +2180,6 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             let cfg = load_installed_app_config(app_config_path) ?? InstalledAppConfig {}
             let exe_dir = get_exe_dir() ?? "."
 
-            // 1. Resolve production `%APPDATA%\com.aics.studio` config root
             let env_cfg_root = std.sys.Env.var("AICS_DESKTOP_CONFIG_ROOT") ?? ""
             config_root = if !env_cfg_root.is_empty() {
                 env_cfg_root
@@ -1057,8 +2192,8 @@ pub fn main() -> u8 fails { std.sys.IoError } {
                 }
             }
             let runtime_root = std.path.join(config_root, "gateway")
+            live2d_imports_root = std.path.join(runtime_root, "live2d-imports")
 
-            // 2. Resolve port from `<config_root>\desktop-gateway.json` (default 3124 for 100% WebView2 origin continuity)
             let port: u64 = if cfg.port > 0u64 && cfg.port <= 65535u64 {
                 cfg.port
             } else {
@@ -1076,8 +2211,6 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             }
             url = "http://127.0.0.1:${port}/"
 
-            // 3. Resolve WebView2Loader.dll & real `%LOCALAPPDATA%\com.aics.studio` userDataFolder
-            //    (WebView2 automatically appends `\EBWebView`, matching Tauri's `%LOCALAPPDATA%\com.aics.studio\EBWebView` profile!)
             if loader_dll.is_empty() {
                 loader_dll = std.path.join(exe_dir, "WebView2Loader.dll")
             }
@@ -1095,10 +2228,9 @@ pub fn main() -> u8 fails { std.sys.IoError } {
                 std.path.join(config_root, "webview2-profile")
             }
             state_dir = config_root.clone()
-            let _ = try { std.sys.Fs.make_dir_all(user_data_dir)?; true } catch { std.sys.IoError { .. } => false }
-            let _ = try { std.sys.Fs.make_dir_all(state_dir)?; true } catch { std.sys.IoError { .. } => false }
+            fs_mkdir_quiet(user_data_dir)
+            fs_mkdir_quiet(state_dir)
 
-            // 4. Resolve AI workspace (`ai-workspace.json`) & models directory
             ai_workspace_dir = if !cfg.ai_workspace_dir.is_empty() {
                 cfg.ai_workspace_dir.clone()
             } else {
@@ -1110,22 +2242,24 @@ pub fn main() -> u8 fails { std.sys.IoError } {
                     .None => ""
                 }
             }
+            let fallback_ai_root = match shell_suggest_workspace() {
+                .Some((sug, _)) => sug
+                .None => std.path.join(config_root, "AI")
+            }
+            let effective_ai_root = if !ai_workspace_dir.is_empty() { ai_workspace_dir.clone() } else { fallback_ai_root }
             let models_dir = if !cfg.models_dir.is_empty() {
                 cfg.models_dir.clone()
-            } else if !ai_workspace_dir.is_empty() {
-                std.path.join(std.path.join(ai_workspace_dir, "inference"), "models")
             } else {
-                "E:\\code\\2\\lora\\AI\\inference\\models"
+                std.path.join(std.path.join(effective_ai_root, "inference"), "models")
             }
 
-            // 5. Resolve production workspace DB (`workspaces\<id>\huiyu.sqlite3`) & live catalog DB (`gateway\content\catalog.sqlite`)
             let (resolved_ws_id, ws_root) = if !cfg.workspace_dir.is_empty() {
                 (if !cfg.workspace_id.is_empty() { cfg.workspace_id.clone() } else { "blood-main" }, cfg.workspace_dir.clone())
             } else {
                 pick_production_workspace(config_root, cfg.workspace_id)
             }
             workspace_id = resolved_ws_id
-            let _ = try { std.sys.Fs.make_dir_all(ws_root)?; true } catch { std.sys.IoError { .. } => false }
+            fs_mkdir_quiet(ws_root)
             ensure_pre_blood_backup(std.path.join(ws_root, "huiyu.sqlite3"))
 
             let catalog_path = if !cfg.catalog_path.is_empty() {
@@ -1137,7 +2271,6 @@ pub fn main() -> u8 fails { std.sys.IoError } {
                 ensure_pre_blood_backup(catalog_path)
             }
 
-            // 6. Resolve sibling layout (`Resources\{dist,assets,data}` & `Engine\huiyu-runtime.exe`, falling back to flat layout)
             let res_dir = std.path.join(exe_dir, "Resources")
             let dist_dir = if !cfg.dist_dir.is_empty() {
                 cfg.dist_dir.clone()
@@ -1146,7 +2279,7 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             } else {
                 std.path.join(exe_dir, "dist")
             }
-            let assets_dir = if !cfg.assets_dir.is_empty() {
+            assets_dir = if !cfg.assets_dir.is_empty() {
                 cfg.assets_dir.clone()
             } else if fs_exists_quiet(std.path.join(res_dir, "assets")) {
                 std.path.join(res_dir, "assets")
@@ -1181,6 +2314,8 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             }
         }
 
+        let gateway_secret = if !gateway_cmd.is_empty() { generate_hex64_secret() } else { "" }
+
         let launch = ShellLaunchOptions {
             url,
             loader_dll,
@@ -1188,22 +2323,19 @@ pub fn main() -> u8 fails { std.sys.IoError } {
             state_dir,
             config_root,
             ai_workspace_dir,
+            assets_dir,
+            live2d_imports_root,
             workspace_id,
             runtime_epoch,
             workspace_token,
+            gateway_cmd,
+            gateway_secret,
             smoke_mode,
             enable_tray,
             close_to_tray,
         }
         let code = try {
-            if !gateway_cmd.is_empty() {
-                let gw = ChildGateway.spawn(gateway_cmd)?
-                defer ChildGateway.stop(move gw)
-                std.sys.Clock.sleep(std.time.millis(250i64))
-                run_shell_loop(launch)?
-            } else {
-                run_shell_loop(launch)?
-            }
+            run_shell_loop(launch)?
         } catch {
             ShellError { code: c, message: m } => {
                 std.sys.Stdio.write_out("BLOOD_SHELL_ERR ${c}: ${m}\n")?

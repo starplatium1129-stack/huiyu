@@ -8,6 +8,7 @@
 // - Native Windows file/folder picker (`IFileOpenDialog` COM) + `ShellExecuteW`.
 // - Window geometry get/set & close-to-tray behavior.
 
+#define _CRT_SECURE_NO_WARNINGS
 #define WIN32_LEAN_AND_MEAN
 #define COBJMACROS
 #include <windows.h>
@@ -16,6 +17,9 @@
 #include <shobjidl.h>
 #include <dwmapi.h>
 #include <psapi.h>
+#include <winhttp.h>
+#include <bcrypt.h>
+#include <wincodec.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -23,6 +27,27 @@
 
 #ifndef WDA_EXCLUDEFROMCAPTURE
 #define WDA_EXCLUDEFROMCAPTURE 0x00000011
+#endif
+#ifndef DWMWA_USE_IMMERSIVE_DARK_MODE
+#define DWMWA_USE_IMMERSIVE_DARK_MODE 20
+#endif
+#ifndef DWMWA_WINDOW_CORNER_PREFERENCE
+#define DWMWA_WINDOW_CORNER_PREFERENCE 33
+#endif
+#ifndef DWMWA_SYSTEMBACKDROP_TYPE
+#define DWMWA_SYSTEMBACKDROP_TYPE 38
+#endif
+#ifndef DWMWCP_ROUND
+#define DWMWCP_ROUND 2
+#endif
+#ifndef DWMSBT_NONE
+#define DWMSBT_NONE 1
+#endif
+#ifndef DWMSBT_MAINWINDOW
+#define DWMSBT_MAINWINDOW 2
+#endif
+#ifndef MOD_NOREPEAT
+#define MOD_NOREPEAT 0x4000
 #endif
 
 #define WM_HUIYU_TRAY (WM_APP + 101)
@@ -61,10 +86,10 @@ typedef struct {
     IUnknownVtblMin base;
     void *IsVisible;
     HRESULT (__stdcall *SetIsVisible)(void *This, BOOL visible);
-    void *Bounds;
+    HRESULT (__stdcall *Bounds)(void *This, RECT *out_bounds);
     HRESULT (__stdcall *SetBounds)(void *This, RECT bounds);
-    void *ZoomFactor;
-    void *SetZoomFactor;
+    HRESULT (__stdcall *ZoomFactor)(void *This, double *out_zoom);
+    HRESULT (__stdcall *SetZoomFactor)(void *This, double zoom);
     void *add_ZoomFactorChanged;
     void *remove_ZoomFactorChanged;
     void *SetBoundsAndZoomFactor;
@@ -206,6 +231,8 @@ struct ShellWindow {
     int ignore_mouse;
     int capture_excluded;
     int quit_on_destroy;
+    double pending_zoom;
+    ITaskbarList3 *taskbar;
     UINT dpi;
     ShellEvent queue[SHELL_QUEUE_CAP];
     int q_head;
@@ -386,6 +413,9 @@ static HRESULT __stdcall on_controller_created_invoke(void *This, HRESULT hr, Wv
     w->webview = (Wv2Core *)wv_raw;
 
     sync_controller_bounds(w);
+    if (w->pending_zoom >= 0.5 && w->pending_zoom <= 3.0) {
+        controller->lpVtbl->SetZoomFactor(controller, w->pending_zoom);
+    }
     controller->lpVtbl->SetIsVisible(controller, TRUE);
 
     ComHandler *nav_h = (ComHandler *)calloc(1, sizeof(ComHandler));
@@ -577,6 +607,14 @@ static LRESULT CALLBACK shell_wnd_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp
             }
             return 0;
         }
+        case WM_HOTKEY: {
+            if (w) {
+                char id_buf[32];
+                snprintf(id_buf, sizeof(id_buf), "%d", (int)wp);
+                queue_push(w, 8, _strdup("hotkey"), _strdup(id_buf));
+            }
+            return 0;
+        }
         case WM_CLOSE:
             if (w && w->close_to_tray && !w->closed) {
                 ShowWindow(hwnd, SW_HIDE);
@@ -737,7 +775,9 @@ int32_t huiyu_shell_create(
         MARGINS margins = { -1, -1, -1, -1 };
         DwmExtendFrameIntoClientArea(w->hwnd, &margins);
     } else {
-        // Frameless main window: removes native Windows titlebar while retaining Win11 shadow/rounded corners/Aero Snap
+        // Frameless main window: retains Win11 shadow/rounded corners/Aero Snap
+        int corner = DWMWCP_ROUND;
+        DwmSetWindowAttribute(w->hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, &corner, sizeof(corner));
         MARGINS margins = { 0, 0, 1, 0 };
         DwmExtendFrameIntoClientArea(w->hwnd, &margins);
         SetWindowPos(w->hwnd, NULL, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
@@ -1158,6 +1198,10 @@ void huiyu_shell_destroy(uint64_t handle) {
         nid.uID = 1;
         Shell_NotifyIconW(NIM_DELETE, &nid);
         w->tray_added = 0;
+    }
+    if (w->taskbar) {
+        ITaskbarList3_Release(w->taskbar);
+        w->taskbar = NULL;
     }
     if (w->controller) {
         w->controller->lpVtbl->Close(w->controller);
@@ -1587,4 +1631,930 @@ int32_t huiyu_shell_launch_with_env(
     CloseHandle(pi.hThread);
     CloseHandle(pi.hProcess);
     return (int32_t)pi.dwProcessId;
+}
+
+// ---------------------------------------------------------------------------
+// 7. Phase B3 Production Win32 Extensions:
+//    Zoom, DWM Mica/Dark Backdrop, Taskbar Progress, Global Hotkeys,
+//    Windows Autostart Registry, Non-System Drive Suggestion, Clipboard Poll,
+//    Power State, HMAC-SHA256 Gateway Health Proof, and Native Live2D Child Bridge.
+// ---------------------------------------------------------------------------
+
+uint64_t huiyu_shell_get_hwnd(uint64_t handle) {
+    if (!handle) return 0;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    return (uint64_t)(uintptr_t)w->hwnd;
+}
+
+int32_t huiyu_shell_get_zoom(uint64_t handle, double *out_zoom) {
+    if (!handle || !out_zoom) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    if (w->controller) {
+        double z = 1.0;
+        if (SUCCEEDED(w->controller->lpVtbl->ZoomFactor(w->controller, &z)) && z > 0.1) {
+            *out_zoom = z;
+            return 0;
+        }
+    }
+    *out_zoom = (w->pending_zoom >= 0.5 && w->pending_zoom <= 3.0) ? w->pending_zoom : 1.0;
+    return 0;
+}
+
+int32_t huiyu_shell_set_zoom(uint64_t handle, double zoom) {
+    if (!handle || zoom < 0.5 || zoom > 3.0) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    w->pending_zoom = zoom;
+    if (!w->controller) return 0;
+    HRESULT hr = w->controller->lpVtbl->SetZoomFactor(w->controller, zoom);
+    return SUCCEEDED(hr) ? 0 : -2;
+}
+
+// Returns: 1 = supported & mica active, 0 = supported & inactive, -1 = unsupported OS/error
+int32_t huiyu_shell_set_backdrop(uint64_t handle, int32_t enable_mica, int32_t dark) {
+    if (!handle) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    if (!w->hwnd || !IsWindow(w->hwnd)) return -1;
+
+    int use_dark = dark ? 1 : 0;
+    int corner = DWMWCP_ROUND;
+    DwmSetWindowAttribute(w->hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, &use_dark, sizeof(use_dark));
+    DwmSetWindowAttribute(w->hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, &corner, sizeof(corner));
+
+    int backdrop = enable_mica ? DWMSBT_MAINWINDOW : DWMSBT_NONE;
+    HRESULT hr = DwmSetWindowAttribute(w->hwnd, DWMWA_SYSTEMBACKDROP_TYPE, &backdrop, sizeof(backdrop));
+    if (FAILED(hr)) return -1;
+
+    MARGINS m;
+    if (enable_mica) {
+        m.cxLeftWidth = -1; m.cxRightWidth = -1; m.cyTopHeight = -1; m.cyBottomHeight = -1;
+    } else {
+        m.cxLeftWidth = 0; m.cxRightWidth = 0; m.cyTopHeight = 1; m.cyBottomHeight = 0;
+    }
+    DwmExtendFrameIntoClientArea(w->hwnd, &m);
+
+    if (w->controller) {
+        Wv2Controller *ctrl2 = NULL;
+        if (SUCCEEDED(w->controller->lpVtbl->base.QueryInterface(w->controller, &kIidController2, (void **)&ctrl2)) && ctrl2) {
+            Wv2Color bg;
+            if (enable_mica) {
+                bg.A = 0; bg.R = 0; bg.G = 0; bg.B = 0;
+            } else if (dark) {
+                bg.A = 255; bg.R = 16; bg.G = 20; bg.B = 31;
+            } else {
+                bg.A = 255; bg.R = 245; bg.G = 242; bg.B = 238;
+            }
+            ctrl2->lpVtbl->SetDefaultBackgroundColor(ctrl2, bg);
+            ctrl2->lpVtbl->base.Release(ctrl2);
+        }
+    }
+    return enable_mica ? 1 : 0;
+}
+
+int32_t huiyu_shell_set_taskbar_progress(uint64_t handle, int32_t active, int32_t permille) {
+    if (!handle) return -1;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    if (!w->hwnd || !IsWindow(w->hwnd)) return -2;
+    if (!w->taskbar) {
+        ITaskbarList3 *tb = NULL;
+        HRESULT hr = CoCreateInstance(&CLSID_TaskbarList, NULL, CLSCTX_INPROC_SERVER, &IID_ITaskbarList3, (void **)&tb);
+        if (FAILED(hr) || !tb) return -3;
+        if (FAILED(ITaskbarList3_HrInit(tb))) {
+            ITaskbarList3_Release(tb);
+            return -4;
+        }
+        w->taskbar = tb;
+    }
+    if (!active) {
+        ITaskbarList3_SetProgressState(w->taskbar, w->hwnd, TBPF_NOPROGRESS);
+        return 0;
+    }
+    if (permille < 0) {
+        ITaskbarList3_SetProgressState(w->taskbar, w->hwnd, TBPF_INDETERMINATE);
+        return 0;
+    }
+    if (permille > 1000) permille = 1000;
+    ITaskbarList3_SetProgressState(w->taskbar, w->hwnd, TBPF_NORMAL);
+    ITaskbarList3_SetProgressValue(w->taskbar, w->hwnd, (ULONGLONG)permille, 1000ULL);
+    return 0;
+}
+
+int32_t huiyu_shell_register_hotkey(uint64_t handle, int32_t id, uint32_t mods, uint32_t vk) {
+    if (!handle || vk == 0) return 0;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    if (!w->hwnd || !IsWindow(w->hwnd)) return 0;
+    return RegisterHotKey(w->hwnd, id, mods | MOD_NOREPEAT, vk) ? 1 : 0;
+}
+
+int32_t huiyu_shell_unregister_hotkey(uint64_t handle, int32_t id) {
+    if (!handle) return 0;
+    ShellWindow *w = (ShellWindow *)(uintptr_t)handle;
+    if (!w->hwnd || !IsWindow(w->hwnd)) return 0;
+    return UnregisterHotKey(w->hwnd, id) ? 1 : 0;
+}
+
+static const wchar_t *kRunRegSubkey = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
+static const wchar_t *kRunValueName = L"HuiyuStudio";
+
+int32_t huiyu_shell_autostart_get(void) {
+    HKEY hkey = NULL;
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, kRunRegSubkey, 0, KEY_READ, &hkey) != ERROR_SUCCESS) {
+        return 0;
+    }
+    DWORD type = 0, cb = 0;
+    LONG rc = RegQueryValueExW(hkey, kRunValueName, NULL, &type, NULL, &cb);
+    RegCloseKey(hkey);
+    return (rc == ERROR_SUCCESS && (type == REG_SZ || type == REG_EXPAND_SZ) && cb > 2) ? 1 : 0;
+}
+
+int32_t huiyu_shell_autostart_set(int32_t enabled, const uint8_t *cmd_ptr, int32_t cmd_len) {
+    HKEY hkey = NULL;
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, kRunRegSubkey, 0, KEY_SET_VALUE, &hkey) != ERROR_SUCCESS) {
+        return -1;
+    }
+    LONG rc = ERROR_SUCCESS;
+    if (enabled) {
+        wchar_t exe_buf[MAX_PATH + 8];
+        wchar_t *wval = NULL;
+        if (cmd_ptr && cmd_len > 0) {
+            wval = utf8_to_wide((const char *)cmd_ptr, (size_t)cmd_len);
+        } else {
+            wchar_t raw_exe[MAX_PATH];
+            DWORD n = GetModuleFileNameW(NULL, raw_exe, MAX_PATH);
+            if (n == 0 || n >= MAX_PATH) {
+                RegCloseKey(hkey);
+                return -2;
+            }
+            _snwprintf_s(exe_buf, MAX_PATH + 8, _TRUNCATE, L"\"%ls\"", raw_exe);
+            wval = _wcsdup(exe_buf);
+        }
+        if (!wval) { RegCloseKey(hkey); return -3; }
+        DWORD cb = (DWORD)((wcslen(wval) + 1) * sizeof(wchar_t));
+        rc = RegSetValueExW(hkey, kRunValueName, 0, REG_SZ, (const BYTE *)wval, cb);
+        free(wval);
+    } else {
+        rc = RegDeleteValueW(hkey, kRunValueName);
+        if (rc == ERROR_FILE_NOT_FOUND) rc = ERROR_SUCCESS;
+    }
+    RegCloseKey(hkey);
+    return (rc == ERROR_SUCCESS) ? 0 : -4;
+}
+
+int32_t huiyu_shell_suggest_workspace(uint8_t *out_path, int32_t out_cap, uint64_t *out_free_bytes) {
+    if (!out_path || out_cap < 16) return 0;
+    if (out_free_bytes) *out_free_bytes = 0;
+
+    wchar_t sys_drive[8] = L"C:";
+    GetEnvironmentVariableW(L"SystemDrive", sys_drive, 8);
+    wchar_t sys_letter = (sys_drive[0] >= L'a' && sys_drive[0] <= L'z') ? (wchar_t)(sys_drive[0] - 32) : sys_drive[0];
+
+    DWORD mask = GetLogicalDrives();
+    wchar_t best_letter = 0;
+    uint64_t best_free = 0;
+    const uint64_t kMinFree = 20ULL * 1024ULL * 1024ULL * 1024ULL; // 20 GiB
+
+    for (int i = 0; i < 26; i++) {
+        if ((mask & (1u << i)) == 0) continue;
+        wchar_t letter = (wchar_t)(L'A' + i);
+        if (letter == sys_letter) continue;
+        wchar_t root[4] = { letter, L':', L'\\', L'\0' };
+        if (GetDriveTypeW(root) != DRIVE_FIXED) continue;
+        ULARGE_INTEGER avail;
+        avail.QuadPart = 0;
+        if (GetDiskFreeSpaceExW(root, &avail, NULL, NULL)) {
+            if (avail.QuadPart >= kMinFree && avail.QuadPart > best_free) {
+                best_free = avail.QuadPart;
+                best_letter = letter;
+            }
+        }
+    }
+    if (!best_letter) return 0;
+    char cand[32];
+    int n = snprintf(cand, sizeof(cand), "%c:\\HuiyuAI", (char)best_letter);
+    if (n <= 0 || n > out_cap) return 0;
+    memcpy(out_path, cand, (size_t)n);
+    if (out_free_bytes) *out_free_bytes = best_free;
+    return n;
+}
+
+int32_t huiyu_shell_on_battery(void) {
+    SYSTEM_POWER_STATUS sps;
+    if (!GetSystemPowerStatus(&sps)) return 0;
+    return (sps.ACLineStatus == 0) ? 1 : 0;
+}
+
+uint32_t huiyu_shell_clipboard_seq(void) {
+    return (uint32_t)GetClipboardSequenceNumber();
+}
+
+static int b64_encode_buf(const uint8_t *src, size_t src_len, uint8_t *dst, size_t dst_cap) {
+    static const char T[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    size_t need = ((src_len + 2) / 3) * 4;
+    if (need > dst_cap) return -1;
+    size_t o = 0;
+    for (size_t i = 0; i < src_len; i += 3) {
+        uint32_t v = ((uint32_t)src[i]) << 16;
+        if (i + 1 < src_len) v |= ((uint32_t)src[i + 1]) << 8;
+        if (i + 2 < src_len) v |= (uint32_t)src[i + 2];
+        dst[o++] = (uint8_t)T[(v >> 18) & 63];
+        dst[o++] = (uint8_t)T[(v >> 12) & 63];
+        dst[o++] = (i + 1 < src_len) ? (uint8_t)T[(v >> 6) & 63] : '=';
+        dst[o++] = (i + 2 < src_len) ? (uint8_t)T[v & 63] : '=';
+    }
+    return (int)o;
+}
+
+static int encode_dib_to_png_b64(const uint8_t *dib, size_t dib_len, uint8_t *out_buf, int32_t out_cap) {
+    if (!dib || dib_len < 40) return -1;
+    uint32_t hdr_size = 0;
+    int32_t w = 0, h_signed = 0;
+    uint16_t bpp = 0;
+    uint32_t comp = 0;
+    memcpy(&hdr_size, dib + 0, 4);
+    memcpy(&w, dib + 4, 4);
+    memcpy(&h_signed, dib + 8, 4);
+    memcpy(&bpp, dib + 14, 2);
+    memcpy(&comp, dib + 16, 4);
+    uint32_t h = (h_signed < 0) ? (uint32_t)(-h_signed) : (uint32_t)h_signed;
+    if (hdr_size < 40 || hdr_size > dib_len || w <= 0 || w > 4096 || h == 0 || h > 4096) return -1;
+    if ((uint64_t)w * (uint64_t)h > 8500000ULL) return -1;
+    if (bpp != 24 && bpp != 32) return -1;
+    if (comp != 0 && comp != 3) return -1; // BI_RGB or BI_BITFIELDS
+
+    size_t px_off = hdr_size + ((comp == 3 && hdr_size == 40) ? 12u : 0u);
+    size_t row_stride = (((size_t)w * bpp + 31u) / 32u) * 4u;
+    if (px_off + row_stride * h > dib_len) return -1;
+
+    uint8_t *bgra = (uint8_t *)malloc((size_t)w * h * 4u);
+    if (!bgra) return -1;
+    int top_down = (h_signed < 0);
+    for (uint32_t y = 0; y < h; y++) {
+        uint32_t sy = top_down ? y : (h - 1u - y);
+        const uint8_t *sr = dib + px_off + (size_t)sy * row_stride;
+        uint8_t *dr = bgra + (size_t)y * (size_t)w * 4u;
+        if (bpp == 32) {
+            for (int32_t x = 0; x < w; x++) {
+                dr[x * 4 + 0] = sr[x * 4 + 0];
+                dr[x * 4 + 1] = sr[x * 4 + 1];
+                dr[x * 4 + 2] = sr[x * 4 + 2];
+                dr[x * 4 + 3] = 255;
+            }
+        } else {
+            for (int32_t x = 0; x < w; x++) {
+                dr[x * 4 + 0] = sr[x * 3 + 0];
+                dr[x * 4 + 1] = sr[x * 3 + 1];
+                dr[x * 4 + 2] = sr[x * 3 + 2];
+                dr[x * 4 + 3] = 255;
+            }
+        }
+    }
+
+    IWICImagingFactory *wic = NULL;
+    IStream *mem_stream = NULL;
+    IWICBitmapEncoder *enc = NULL;
+    IWICBitmapFrameEncode *frame = NULL;
+    int out_len = -1;
+
+    if (SUCCEEDED(CoCreateInstance(&CLSID_WICImagingFactory, NULL, CLSCTX_INPROC_SERVER, &IID_IWICImagingFactory, (void **)&wic)) &&
+        SUCCEEDED(CreateStreamOnHGlobal(NULL, TRUE, &mem_stream)) &&
+        SUCCEEDED(IWICImagingFactory_CreateEncoder(wic, &GUID_ContainerFormatPng, NULL, &enc)) &&
+        SUCCEEDED(IWICBitmapEncoder_Initialize(enc, mem_stream, WICBitmapEncoderNoCache)) &&
+        SUCCEEDED(IWICBitmapEncoder_CreateNewFrame(enc, &frame, NULL)) &&
+        SUCCEEDED(IWICBitmapFrameEncode_Initialize(frame, NULL)) &&
+        SUCCEEDED(IWICBitmapFrameEncode_SetSize(frame, (UINT)w, (UINT)h))) {
+        WICPixelFormatGUID pf = GUID_WICPixelFormat32bppBGRA;
+        IWICBitmapFrameEncode_SetPixelFormat(frame, &pf);
+        if (SUCCEEDED(IWICBitmapFrameEncode_WritePixels(frame, (UINT)h, (UINT)w * 4u, (UINT)((size_t)w * h * 4u), bgra)) &&
+            SUCCEEDED(IWICBitmapFrameEncode_Commit(frame)) &&
+            SUCCEEDED(IWICBitmapEncoder_Commit(enc))) {
+            HGLOBAL hg = NULL;
+            if (SUCCEEDED(GetHGlobalFromStream(mem_stream, &hg)) && hg) {
+                STATSTG st;
+                memset(&st, 0, sizeof(st));
+                IStream_Stat(mem_stream, &st, STATFLAG_NONAME);
+                size_t png_sz = (size_t)st.cbSize.QuadPart;
+                if (png_sz > 0 && png_sz <= 3 * 1024 * 1024) {
+                    void *ptr = GlobalLock(hg);
+                    if (ptr) {
+                        out_len = b64_encode_buf((const uint8_t *)ptr, png_sz, out_buf, (size_t)out_cap);
+                        GlobalUnlock(hg);
+                    }
+                }
+            }
+        }
+    }
+    if (frame) IWICBitmapFrameEncode_Release(frame);
+    if (enc) IWICBitmapEncoder_Release(enc);
+    if (mem_stream) IStream_Release(mem_stream);
+    if (wic) IWICImagingFactory_Release(wic);
+    free(bgra);
+    return out_len;
+}
+
+// Polls Windows clipboard if sequence changed, honoring Windows private/password-manager exclusion formats.
+// Writes *out_kind: 0 = no change/ignored, 1 = text UTF-8, 2 = PNG base64. Returns byte length written.
+int32_t huiyu_shell_clipboard_poll(
+    uint32_t last_seq,
+    uint32_t *out_new_seq,
+    int32_t *out_kind,
+    uint8_t *out_buf,
+    int32_t out_cap
+) {
+    if (out_kind) *out_kind = 0;
+    uint32_t seq = (uint32_t)GetClipboardSequenceNumber();
+    if (out_new_seq) *out_new_seq = seq;
+    if (!out_buf || out_cap <= 0 || (seq != 0 && seq == last_seq)) return 0;
+
+    static UINT fmt_excl = 0, fmt_pw = 0, fmt_hist = 0, fmt_cloud = 0;
+    if (!fmt_excl) {
+        fmt_excl = RegisterClipboardFormatW(L"ExcludeClipboardContentFromMonitorProcessing");
+        fmt_pw = RegisterClipboardFormatW(L"Clipboard Viewer Ignore");
+        fmt_hist = RegisterClipboardFormatW(L"CanIncludeInClipboardHistory");
+        fmt_cloud = RegisterClipboardFormatW(L"CanUploadToCloudClipboard");
+    }
+
+    if (!OpenClipboard(NULL)) return 0;
+
+    int excluded = 0;
+    if ((fmt_excl && IsClipboardFormatAvailable(fmt_excl)) ||
+        (fmt_pw && IsClipboardFormatAvailable(fmt_pw))) {
+        excluded = 1;
+    }
+    if (!excluded && fmt_hist && IsClipboardFormatAvailable(fmt_hist)) {
+        HANDLE h = GetClipboardData(fmt_hist);
+        if (h && GlobalSize(h) >= 4) {
+            uint32_t *v = (uint32_t *)GlobalLock(h);
+            if (v) { if (*v == 0) excluded = 1; GlobalUnlock(h); }
+        }
+    }
+    if (!excluded && fmt_cloud && IsClipboardFormatAvailable(fmt_cloud)) {
+        HANDLE h = GetClipboardData(fmt_cloud);
+        if (h && GlobalSize(h) >= 4) {
+            uint32_t *v = (uint32_t *)GlobalLock(h);
+            if (v) { if (*v == 0) excluded = 1; GlobalUnlock(h); }
+        }
+    }
+    if (excluded) {
+        CloseClipboard();
+        return 0;
+    }
+
+    // Prefer CF_DIB image first (matches watchers/clipboard.rs)
+    if (IsClipboardFormatAvailable(CF_DIB)) {
+        HANDLE h = GetClipboardData(CF_DIB);
+        if (h) {
+            size_t sz = GlobalSize(h);
+            if (sz >= 40 && sz <= 32 * 1024 * 1024) {
+                void *ptr = GlobalLock(h);
+                uint8_t *copy = ptr ? (uint8_t *)malloc(sz) : NULL;
+                if (copy) memcpy(copy, ptr, sz);
+                if (ptr) GlobalUnlock(h);
+                CloseClipboard();
+                if (copy) {
+                    int n = encode_dib_to_png_b64(copy, sz, out_buf, out_cap);
+                    free(copy);
+                    if (n > 0) {
+                        if (out_kind) *out_kind = 2;
+                        return (int32_t)n;
+                    }
+                }
+                return 0;
+            }
+        }
+    }
+
+    if (IsClipboardFormatAvailable(CF_UNICODETEXT)) {
+        HANDLE h = GetClipboardData(CF_UNICODETEXT);
+        if (h) {
+            size_t sz = GlobalSize(h);
+            if (sz >= 2 && sz <= 4096) {
+                const wchar_t *ws = (const wchar_t *)GlobalLock(h);
+                if (ws) {
+                    size_t wmax = sz / sizeof(wchar_t);
+                    size_t wlen = 0;
+                    while (wlen < wmax && ws[wlen] != L'\0') wlen++;
+                    int u8_len = 0;
+                    if (wlen >= 4 && wlen <= 400) {
+                        u8_len = WideCharToMultiByte(CP_UTF8, 0, ws, (int)wlen, (char *)out_buf, out_cap, NULL, NULL);
+                    }
+                    GlobalUnlock(h);
+                    CloseClipboard();
+                    if (u8_len > 0) {
+                        if (out_kind) *out_kind = 1;
+                        return (int32_t)u8_len;
+                    }
+                    return 0;
+                }
+            }
+        }
+    }
+
+    CloseClipboard();
+    return 0;
+}
+
+int32_t huiyu_shell_random_hex64(uint8_t *out_buf, int32_t out_cap) {
+    if (!out_buf || out_cap < 64) return -1;
+    uint8_t raw[32];
+    if (BCryptGenRandom(NULL, raw, sizeof(raw), BCRYPT_USE_SYSTEM_PREFERRED_RNG) != 0) {
+        return -2;
+    }
+    static const char kHex[] = "0123456789abcdef";
+    for (int i = 0; i < 32; i++) {
+        out_buf[i * 2] = (uint8_t)kHex[(raw[i] >> 4) & 0xF];
+        out_buf[i * 2 + 1] = (uint8_t)kHex[raw[i] & 0xF];
+    }
+    return 64;
+}
+
+static int cng_hmac_sha256_hex(const uint8_t *key, size_t key_len, const uint8_t *msg, size_t msg_len, char out_hex[65]) {
+    BCRYPT_ALG_HANDLE h_alg = NULL;
+    BCRYPT_HASH_HANDLE h_hash = NULL;
+    uint8_t digest[32];
+    int ok = 0;
+    if (BCryptOpenAlgorithmProvider(&h_alg, BCRYPT_SHA256_ALGORITHM, NULL, BCRYPT_ALG_HANDLE_HMAC_FLAG) == 0) {
+        if (BCryptCreateHash(h_alg, &h_hash, NULL, 0, (PUCHAR)key, (ULONG)key_len, 0) == 0) {
+            if (BCryptHashData(h_hash, (PUCHAR)msg, (ULONG)msg_len, 0) == 0 &&
+                BCryptFinishHash(h_hash, digest, sizeof(digest), 0) == 0) {
+                static const char kHex[] = "0123456789abcdef";
+                for (int i = 0; i < 32; i++) {
+                    out_hex[i * 2] = kHex[(digest[i] >> 4) & 0xF];
+                    out_hex[i * 2 + 1] = kHex[digest[i] & 0xF];
+                }
+                out_hex[64] = '\0';
+                ok = 1;
+            }
+            BCryptDestroyHash(h_hash);
+        }
+        BCryptCloseAlgorithmProvider(h_alg, 0);
+    }
+    return ok;
+}
+
+int32_t huiyu_shell_spawn_gateway_env(
+    const uint8_t *cmd_ptr, int32_t cmd_len,
+    const uint8_t *secret_ptr, int32_t secret_len,
+    uint64_t *out_handle
+) {
+    wchar_t prev_buf[256];
+    DWORD prev_len = 0;
+    int set_secret = (secret_ptr && secret_len > 0);
+    if (set_secret) {
+        prev_len = GetEnvironmentVariableW(L"AICS_DESKTOP_GATEWAY_TOKEN", prev_buf, 256);
+        wchar_t *wsec = utf8_to_wide((const char *)secret_ptr, (size_t)secret_len);
+        if (wsec) {
+            SetEnvironmentVariableW(L"AICS_DESKTOP_GATEWAY_TOKEN", wsec);
+            free(wsec);
+        }
+    }
+    int32_t pid = huiyu_shell_spawn_gateway(cmd_ptr, cmd_len, out_handle);
+    if (set_secret) {
+        SetEnvironmentVariableW(L"AICS_DESKTOP_GATEWAY_TOKEN", (prev_len > 0 && prev_len < 256) ? prev_buf : NULL);
+    }
+    return pid;
+}
+
+int32_t huiyu_shell_gateway_alive(uint64_t handle) {
+    if (!handle) return 0;
+    ChildGateway *cg = (ChildGateway *)(uintptr_t)handle;
+    if (!cg->h_proc) return 0;
+    return (WaitForSingleObject(cg->h_proc, 0) == WAIT_TIMEOUT) ? 1 : 0;
+}
+
+// Probes `GET http://127.0.0.1:<port>/api/health` with `X-AICS-Desktop-Challenge` and verifies
+// RFC 2104 HMAC-SHA256 `desktopProof` when `secret_len > 0`.
+// Returns: 1 = healthy & proof verified, 0 = unreachable/not-ready, -1 = proof mismatch (rogue listener).
+int32_t huiyu_shell_probe_gateway_health(uint16_t port, const uint8_t *secret_ptr, int32_t secret_len) {
+    if (port == 0) return 0;
+    uint8_t chal_u8[65];
+    if (huiyu_shell_random_hex64(chal_u8, 64) != 64) return 0;
+    chal_u8[64] = '\0';
+
+    char expected_mac[65] = { 0 };
+    if (secret_ptr && secret_len > 0) {
+        if (!cng_hmac_sha256_hex(secret_ptr, (size_t)secret_len, chal_u8, 64, expected_mac)) return 0;
+    }
+
+    HINTERNET h_sess = WinHttpOpen(L"HuiyuBloodShell/0.2", WINHTTP_ACCESS_TYPE_NO_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
+    if (!h_sess) return 0;
+    WinHttpSetTimeouts(h_sess, 800, 800, 800, 1200);
+
+    HINTERNET h_conn = WinHttpConnect(h_sess, L"127.0.0.1", (INTERNET_PORT)port, 0);
+    if (!h_conn) { WinHttpCloseHandle(h_sess); return 0; }
+
+    HINTERNET h_req = WinHttpOpenRequest(h_conn, L"GET", L"/api/health", NULL, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, 0);
+    if (!h_req) { WinHttpCloseHandle(h_conn); WinHttpCloseHandle(h_sess); return 0; }
+
+    wchar_t hdr[160];
+    wchar_t *wchal = utf8_to_wide((const char *)chal_u8, 64);
+    if (wchal) {
+        _snwprintf_s(hdr, 160, _TRUNCATE, L"X-AICS-Desktop-Challenge: %ls\r\n", wchal);
+        WinHttpAddRequestHeaders(h_req, hdr, (DWORD)-1, WINHTTP_ADDREQ_FLAG_ADD);
+        free(wchal);
+    }
+
+    int32_t result = 0;
+    if (WinHttpSendRequest(h_req, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0) &&
+        WinHttpReceiveResponse(h_req, NULL)) {
+        DWORD status = 0, st_sz = sizeof(status);
+        WinHttpQueryHeaders(h_req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, NULL, &status, &st_sz, NULL);
+        if (status == 200) {
+            char body[4096];
+            size_t total = 0;
+            DWORD avail = 0;
+            while (WinHttpQueryDataAvailable(h_req, &avail) && avail > 0 && total + 1 < sizeof(body)) {
+                DWORD want = (DWORD)((avail < sizeof(body) - 1 - total) ? avail : (sizeof(body) - 1 - total));
+                DWORD got = 0;
+                if (!WinHttpReadData(h_req, body + total, want, &got) || got == 0) break;
+                total += got;
+            }
+            body[total] = '\0';
+            if (strstr(body, "\"ok\":true") != NULL) {
+                if (secret_ptr && secret_len > 0) {
+                    const char *needle = "\"desktopProof\":\"";
+                    const char *p = strstr(body, needle);
+                    if (p) {
+                        p += strlen(needle);
+                        if (strlen(p) >= 64) {
+                            unsigned char diff = 0;
+                            for (int i = 0; i < 64; i++) diff |= (unsigned char)(p[i] ^ expected_mac[i]);
+                            result = (diff == 0) ? 1 : -1;
+                        } else {
+                            result = -1;
+                        }
+                    } else {
+                        result = -1;
+                    }
+                } else {
+                    result = 1;
+                }
+            }
+        }
+    }
+
+    WinHttpCloseHandle(h_req);
+    WinHttpCloseHandle(h_conn);
+    WinHttpCloseHandle(h_sess);
+    return result;
+}
+
+// ---------------------------------------------------------------------------
+// 8. Native Cubism Live2D Child Process Bridge (`huiyu-live2d-renderer.exe`)
+// ---------------------------------------------------------------------------
+
+#define L2D_EV_CAP 32
+
+typedef struct {
+    char *name;
+    char *payload;
+} L2dEvent;
+
+typedef struct {
+    HANDLE h_job;
+    HANDLE h_proc;
+    HANDLE h_stdin_wr;
+    HANDLE h_stdout_rd;
+    HANDLE h_thread;
+    CRITICAL_SECTION cs;
+    CONDITION_VARIABLE cv;
+    int alive;
+    int stop_req;
+    uint64_t wait_id;
+    int reply_ready;
+    char *reply_json;
+    L2dEvent evs[L2D_EV_CAP];
+    int ev_head;
+    int ev_tail;
+} L2dChild;
+
+static void l2d_push_event_locked(L2dChild *c, char *name_owned, char *payload_owned) {
+    int next = (c->ev_tail + 1) % L2D_EV_CAP;
+    if (next == c->ev_head) {
+        free(name_owned);
+        free(payload_owned);
+        return;
+    }
+    c->evs[c->ev_tail].name = name_owned;
+    c->evs[c->ev_tail].payload = payload_owned;
+    c->ev_tail = next;
+}
+
+static const char *find_json_key_val(const char *s, const char *key_quoted) {
+    const char *p = strstr(s, key_quoted);
+    if (!p) return NULL;
+    p += strlen(key_quoted);
+    while (*p == ' ' || *p == ':' || *p == '\t') p++;
+    return p;
+}
+
+static char *extract_json_str_dup(const char *p) {
+    if (!p || *p != '"') return _strdup("");
+    p++;
+    const char *start = p;
+    while (*p && *p != '"') {
+        if (*p == '\\' && p[1]) p += 2;
+        else p++;
+    }
+    size_t n = (size_t)(p - start);
+    char *out = (char *)malloc(n + 1);
+    if (!out) return NULL;
+    memcpy(out, start, n);
+    out[n] = '\0';
+    return out;
+}
+
+static DWORD WINAPI l2d_reader_thread(LPVOID param) {
+    L2dChild *c = (L2dChild *)param;
+    size_t cap = 65536;
+    char *buf = (char *)malloc(cap);
+    size_t len = 0;
+    if (!buf) return 0;
+
+    char chunk[4096];
+    DWORD got = 0;
+    while (ReadFile(c->h_stdout_rd, chunk, sizeof(chunk), &got, NULL) && got > 0) {
+        if (len + got + 1 > cap) {
+            size_t ncap = (len + got + 1) * 2;
+            char *nb = (char *)realloc(buf, ncap);
+            if (!nb) break;
+            buf = nb;
+            cap = ncap;
+        }
+        memcpy(buf + len, chunk, got);
+        len += got;
+        buf[len] = '\0';
+
+        char *nl = NULL;
+        size_t pos = 0;
+        while ((nl = strchr(buf + pos, '\n')) != NULL) {
+            *nl = '\0';
+            char *line = buf + pos;
+            size_t lsz = (size_t)(nl - line);
+            if (lsz > 0 && line[lsz - 1] == '\r') line[--lsz] = '\0';
+            pos = (size_t)(nl - buf) + 1;
+            if (lsz == 0) continue;
+
+            if (strstr(line, "\"type\":\"reply\"") != NULL) {
+                const char *idp = find_json_key_val(line, "\"id\"");
+                uint64_t rid = idp ? _strtoui64(idp, NULL, 10) : 0;
+                EnterCriticalSection(&c->cs);
+                if (c->wait_id == rid) {
+                    free(c->reply_json);
+                    c->reply_json = _strdup(line);
+                    c->reply_ready = 1;
+                    WakeAllConditionVariable(&c->cv);
+                }
+                LeaveCriticalSection(&c->cs);
+            } else if (strstr(line, "\"type\":\"event\"") != NULL) {
+                const char *np = find_json_key_val(line, "\"name\"");
+                const char *pp = find_json_key_val(line, "\"payload\"");
+                char *ev_name = extract_json_str_dup(np);
+                char *ev_pay = NULL;
+                if (pp) {
+                    size_t plen = strlen(pp);
+                    while (plen > 0 && (pp[plen - 1] == ' ' || pp[plen - 1] == '}')) {
+                        if (pp[plen - 1] == '}') { plen--; break; }
+                        plen--;
+                    }
+                    ev_pay = (char *)malloc(plen + 1);
+                    if (ev_pay) { memcpy(ev_pay, pp, plen); ev_pay[plen] = '\0'; }
+                }
+                EnterCriticalSection(&c->cs);
+                l2d_push_event_locked(c, ev_name ? ev_name : _strdup("aics:live2d:stopped"), ev_pay ? ev_pay : _strdup("{}"));
+                LeaveCriticalSection(&c->cs);
+            }
+        }
+        if (pos > 0) {
+            size_t rem = len - pos;
+            if (rem > 0) memmove(buf, buf + pos, rem);
+            len = rem;
+            buf[len] = '\0';
+        }
+    }
+
+    free(buf);
+    EnterCriticalSection(&c->cs);
+    c->alive = 0;
+    if (!c->stop_req) {
+        l2d_push_event_locked(c, _strdup("aics:live2d:stopped"), _strdup("{\"reason\":\"renderer_process_exited\"}"));
+    }
+    WakeAllConditionVariable(&c->cv);
+    LeaveCriticalSection(&c->cs);
+    return 0;
+}
+
+int32_t huiyu_shell_l2d_start(const uint8_t *exe_ptr, int32_t exe_len, uint64_t *out_handle) {
+    if (!exe_ptr || exe_len <= 0 || !out_handle) return -1;
+    *out_handle = 0;
+    wchar_t *wexe = utf8_to_wide((const char *)exe_ptr, (size_t)exe_len);
+    if (!wexe) return -2;
+
+    SECURITY_ATTRIBUTES sa;
+    memset(&sa, 0, sizeof(sa));
+    sa.nLength = sizeof(sa);
+    sa.bInheritHandle = TRUE;
+
+    HANDLE in_rd = NULL, in_wr = NULL, out_rd = NULL, out_wr = NULL;
+    if (!CreatePipe(&in_rd, &in_wr, &sa, 0) || !CreatePipe(&out_rd, &out_wr, &sa, 0)) {
+        if (in_rd) CloseHandle(in_rd); if (in_wr) CloseHandle(in_wr);
+        if (out_rd) CloseHandle(out_rd); if (out_wr) CloseHandle(out_wr);
+        free(wexe);
+        return -3;
+    }
+    SetHandleInformation(in_wr, HANDLE_FLAG_INHERIT, 0);
+    SetHandleInformation(out_rd, HANDLE_FLAG_INHERIT, 0);
+
+    HANDLE h_job = CreateJobObjectW(NULL, NULL);
+    if (h_job) {
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION jeli;
+        memset(&jeli, 0, sizeof(jeli));
+        jeli.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        SetInformationJobObject(h_job, JobObjectExtendedLimitInformation, &jeli, sizeof(jeli));
+    }
+
+    STARTUPINFOW si;
+    PROCESS_INFORMATION pi;
+    memset(&si, 0, sizeof(si));
+    memset(&pi, 0, sizeof(pi));
+    si.cb = sizeof(si);
+    si.dwFlags = STARTF_USESTDHANDLES;
+    si.hStdInput = in_rd;
+    si.hStdOutput = out_wr;
+    si.hStdError = GetStdHandle(STD_ERROR_HANDLE);
+
+    BOOL ok = CreateProcessW(wexe, NULL, NULL, NULL, TRUE, CREATE_NO_WINDOW | CREATE_SUSPENDED, NULL, NULL, &si, &pi);
+    CloseHandle(in_rd);
+    CloseHandle(out_wr);
+    free(wexe);
+
+    if (!ok) {
+        CloseHandle(in_wr);
+        CloseHandle(out_rd);
+        if (h_job) CloseHandle(h_job);
+        return -4;
+    }
+
+    if (h_job) AssignProcessToJobObject(h_job, pi.hProcess);
+    ResumeThread(pi.hThread);
+    CloseHandle(pi.hThread);
+
+    L2dChild *c = (L2dChild *)calloc(1, sizeof(L2dChild));
+    if (!c) {
+        TerminateProcess(pi.hProcess, 1);
+        CloseHandle(pi.hProcess);
+        CloseHandle(in_wr);
+        CloseHandle(out_rd);
+        if (h_job) CloseHandle(h_job);
+        return -5;
+    }
+    c->h_job = h_job;
+    c->h_proc = pi.hProcess;
+    c->h_stdin_wr = in_wr;
+    c->h_stdout_rd = out_rd;
+    c->alive = 1;
+    InitializeCriticalSection(&c->cs);
+    InitializeConditionVariable(&c->cv);
+    c->h_thread = CreateThread(NULL, 0, l2d_reader_thread, c, 0, NULL);
+
+    *out_handle = (uint64_t)(uintptr_t)c;
+    return (int32_t)pi.dwProcessId;
+}
+
+int32_t huiyu_shell_l2d_call(
+    uint64_t handle,
+    uint64_t req_id,
+    const uint8_t *cmd_json_ptr, int32_t cmd_json_len,
+    uint8_t *out_reply, int32_t out_cap
+) {
+    if (!handle || !cmd_json_ptr || cmd_json_len <= 0 || !out_reply || out_cap <= 0) return -1;
+    L2dChild *c = (L2dChild *)(uintptr_t)handle;
+
+    EnterCriticalSection(&c->cs);
+    if (!c->alive) {
+        LeaveCriticalSection(&c->cs);
+        return -2;
+    }
+    c->wait_id = req_id;
+    c->reply_ready = 0;
+    free(c->reply_json);
+    c->reply_json = NULL;
+    LeaveCriticalSection(&c->cs);
+
+    size_t line_cap = (size_t)cmd_json_len + 64;
+    char *line = (char *)malloc(line_cap);
+    if (!line) return -3;
+    int pre = snprintf(line, line_cap, "{\"id\":%llu,\"command\":", (unsigned long long)req_id);
+    memcpy(line + pre, cmd_json_ptr, (size_t)cmd_json_len);
+    line[pre + cmd_json_len] = '}';
+    line[pre + cmd_json_len + 1] = '\n';
+    DWORD total = (DWORD)(pre + cmd_json_len + 2);
+    DWORD written = 0;
+    BOOL wok = WriteFile(c->h_stdin_wr, line, total, &written, NULL);
+    free(line);
+    if (!wok || written != total) return -4;
+
+    EnterCriticalSection(&c->cs);
+    ULONGLONG deadline = GetTickCount64() + 15000ULL;
+    while (!c->reply_ready && c->alive) {
+        ULONGLONG now = GetTickCount64();
+        if (now >= deadline) break;
+        SleepConditionVariableCS(&c->cv, &c->cs, (DWORD)(deadline - now));
+    }
+    int32_t res = -5;
+    if (c->reply_ready && c->reply_json) {
+        size_t n = strlen(c->reply_json);
+        if (n > (size_t)out_cap) n = (size_t)out_cap;
+        memcpy(out_reply, c->reply_json, n);
+        res = (int32_t)n;
+    }
+    c->wait_id = 0;
+    LeaveCriticalSection(&c->cs);
+    return res;
+}
+
+int32_t huiyu_shell_l2d_poll_event(
+    uint64_t handle,
+    uint8_t *out_name, int32_t name_cap, int32_t *out_name_len,
+    uint8_t *out_pay, int32_t pay_cap, int32_t *out_pay_len
+) {
+    if (out_name_len) *out_name_len = 0;
+    if (out_pay_len) *out_pay_len = 0;
+    if (!handle) return 0;
+    L2dChild *c = (L2dChild *)(uintptr_t)handle;
+
+    EnterCriticalSection(&c->cs);
+    if (c->ev_head == c->ev_tail) {
+        LeaveCriticalSection(&c->cs);
+        return 0;
+    }
+    L2dEvent ev = c->evs[c->ev_head];
+    c->ev_head = (c->ev_head + 1) % L2D_EV_CAP;
+    LeaveCriticalSection(&c->cs);
+
+    if (ev.name && out_name && name_cap > 0) {
+        size_t n = strlen(ev.name);
+        if (n > (size_t)name_cap) n = (size_t)name_cap;
+        memcpy(out_name, ev.name, n);
+        if (out_name_len) *out_name_len = (int32_t)n;
+    }
+    if (ev.payload && out_pay && pay_cap > 0) {
+        size_t n = strlen(ev.payload);
+        if (n > (size_t)pay_cap) n = (size_t)pay_cap;
+        memcpy(out_pay, ev.payload, n);
+        if (out_pay_len) *out_pay_len = (int32_t)n;
+    }
+    free(ev.name);
+    free(ev.payload);
+    return 1;
+}
+
+int32_t huiyu_shell_l2d_alive(uint64_t handle) {
+    if (!handle) return 0;
+    L2dChild *c = (L2dChild *)(uintptr_t)handle;
+    EnterCriticalSection(&c->cs);
+    int a = c->alive;
+    LeaveCriticalSection(&c->cs);
+    return a;
+}
+
+void huiyu_shell_l2d_stop(uint64_t handle) {
+    if (!handle) return;
+    L2dChild *c = (L2dChild *)(uintptr_t)handle;
+    EnterCriticalSection(&c->cs);
+    c->stop_req = 1;
+    LeaveCriticalSection(&c->cs);
+    if (c->h_stdin_wr) {
+        const char *bye = "{\"id\":999999,\"command\":{\"type\":\"shutdown\"}}\n";
+        DWORD w = 0;
+        WriteFile(c->h_stdin_wr, bye, (DWORD)strlen(bye), &w, NULL);
+        CloseHandle(c->h_stdin_wr);
+        c->h_stdin_wr = NULL;
+    }
+    if (c->h_proc) {
+        WaitForSingleObject(c->h_proc, 1200);
+    }
+    if (c->h_job) {
+        CloseHandle(c->h_job);
+        c->h_job = NULL;
+    }
+    if (c->h_stdout_rd) {
+        CloseHandle(c->h_stdout_rd);
+        c->h_stdout_rd = NULL;
+    }
+    if (c->h_thread) {
+        WaitForSingleObject(c->h_thread, 1500);
+        CloseHandle(c->h_thread);
+        c->h_thread = NULL;
+    }
+    if (c->h_proc) {
+        CloseHandle(c->h_proc);
+        c->h_proc = NULL;
+    }
+    while (c->ev_head != c->ev_tail) {
+        free(c->evs[c->ev_head].name);
+        free(c->evs[c->ev_head].payload);
+        c->ev_head = (c->ev_head + 1) % L2D_EV_CAP;
+    }
+    free(c->reply_json);
+    DeleteCriticalSection(&c->cs);
+    free(c);
 }

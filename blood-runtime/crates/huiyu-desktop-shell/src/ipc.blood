@@ -48,10 +48,295 @@ pub struct DesktopBridgeState {
     pub ignore_mouse_events: bool
     pub capture_excluded: bool
     pub companion_visible: bool
+    pub chat_visible: bool
+    pub on_battery_power: bool
+    pub live2d_enabled: bool
     pub tray_active: bool
     pub close_to_tray: bool
     pub dpi: f64
     pub bounds: WindowBounds
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ShortcutBinding {
+    pub enabled: bool = true
+    pub accelerator: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ShortcutConflict {
+    pub index: u64
+    pub message: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct DesktopShellPreferences {
+    pub close_behavior: str = "tray"
+    pub shortcuts: Vec<ShortcutBinding> = []
+    pub clipboard_awareness: bool = false
+    pub isolated_live2d_renderer: bool = true
+    pub ui_locale: str = "zh-CN"
+}
+
+pub fn default_shortcut_bindings() -> Vec<ShortcutBinding> {
+    [
+        ShortcutBinding { enabled: true, accelerator: "Ctrl+Shift+P" },
+        ShortcutBinding { enabled: true, accelerator: "Ctrl+Shift+Space" },
+        ShortcutBinding { enabled: true, accelerator: "Ctrl+Shift+A" },
+        ShortcutBinding { enabled: true, accelerator: "Ctrl+Shift+X" },
+    ]
+}
+
+pub fn default_shell_preferences() -> DesktopShellPreferences {
+    DesktopShellPreferences {
+        close_behavior: "tray",
+        shortcuts: default_shortcut_bindings(),
+        clipboard_awareness: false,
+        isolated_live2d_renderer: true,
+        ui_locale: "zh-CN",
+    }
+}
+
+@derive(Copy, Eq, Show)
+pub struct ParsedHotkey {
+    pub mods: u32
+    pub vk: u32
+}
+
+priv fn ascii_lower(s: str) -> str {
+    let bs = std.bytes.of_str(s)
+    let out = std.bytes.Bytes.with_capacity(bs.len())
+    for i in 0u64..bs.len() {
+        let b = bs[i]
+        if b >= 'A' && b <= 'Z' { out.push_byte(b + 32u8) } else { out.push_byte(b) }
+    }
+    out.to_str() catch { std.Malformed { .. } => s.clone() }
+}
+
+/// Parses a desktop shortcut accelerator (`Ctrl+Shift+P`, `Alt+F4`, `Super+Space`) into Win32 `RegisterHotKey` flags + VK.
+/// Matches `desktop-tauri/src-tauri/src/desktop_shell/shortcuts.rs`: requires Ctrl, Alt, or Super/Win.
+pub fn parse_hotkey_accelerator(acc: str) -> Option<ParsedHotkey> {
+    let trimmed = acc.trim()
+    if trimmed.is_empty() || trimmed.len() > 48u64 { return .None }
+    let bs = std.bytes.of_str(trimmed)
+    let parts = Vec.new<str>()
+    let start: u64 = 0u64
+    for i in 0u64..bs.len() {
+        if bs[i] == '+' {
+            parts.push(trimmed[start..i].trim().clone())
+            start = i + 1u64
+        }
+    }
+    parts.push(trimmed[start..bs.len()].trim().clone())
+    if parts.len() < 2u64 { return .None }
+
+    let mods: u32 = 0u32
+    let has_primary = false
+    let vk: u32 = 0u32
+    for i in 0u64..parts.len() {
+        let p = ascii_lower(parts[i])
+        if p == "ctrl" || p == "control" {
+            mods |= 0x0002u32
+            has_primary = true
+        } else if p == "alt" {
+            mods |= 0x0001u32
+            has_primary = true
+        } else if p == "shift" {
+            mods |= 0x0004u32
+        } else if p == "super" || p == "win" || p == "meta" {
+            mods |= 0x0008u32
+            has_primary = true
+        } else {
+            if vk != 0u32 { return .None }
+            let pb = std.bytes.of_str(p)
+            if pb.len() == 1u64 {
+                let c = pb[0u64]
+                if c >= 'a' && c <= 'z' { vk = (c - 'a' + 0x41u8).to_u32() }
+                else if c >= '0' && c <= '9' { vk = c.to_u32() }
+                else { return .None }
+            } else if p == "space" { vk = 0x20u32 }
+            else if p == "tab" { vk = 0x09u32 }
+            else if p == "enter" || p == "return" { vk = 0x0Du32 }
+            else if p == "esc" || p == "escape" { vk = 0x1Bu32 }
+            else if p == "up" { vk = 0x26u32 }
+            else if p == "down" { vk = 0x28u32 }
+            else if p == "left" { vk = 0x25u32 }
+            else if p == "right" { vk = 0x27u32 }
+            else if p == "f1" { vk = 0x70u32 }
+            else if p == "f2" { vk = 0x71u32 }
+            else if p == "f3" { vk = 0x72u32 }
+            else if p == "f4" { vk = 0x73u32 }
+            else if p == "f5" { vk = 0x74u32 }
+            else if p == "f6" { vk = 0x75u32 }
+            else if p == "f7" { vk = 0x76u32 }
+            else if p == "f8" { vk = 0x77u32 }
+            else if p == "f9" { vk = 0x78u32 }
+            else if p == "f10" { vk = 0x79u32 }
+            else if p == "f11" { vk = 0x7Au32 }
+            else if p == "f12" { vk = 0x7Bu32 }
+            else { return .None }
+        }
+    }
+    if !has_primary || vk == 0u32 { return .None }
+    .Some(ParsedHotkey { mods, vk })
+}
+
+/// Exact port of `desktop-tauri/src-tauri/src/watchers/clipboard.rs::sensitive_text`.
+pub fn is_sensitive_clipboard_text(value: str) -> bool {
+    let trimmed = value.trim()
+    if trimmed.is_empty() { return true }
+    let low = ascii_lower(trimmed)
+    let keywords: [str; 16] = [
+        "password", "passphrase", "authorization:", "bearer ", "cookie:", "api_key", "api-key",
+        "api key", "access_token", "secret_key", "private key", "client_secret",
+        "密码", "口令", "验证码", "访问令牌",
+    ]
+    for i in 0u64..16u64 {
+        if low.contains(keywords[i]) { return true }
+    }
+    let prefixes: [str; 6] = ["sk-", "ghp_", "github_pat_", "xoxb-", "xoxp-", "eyj"]
+    for i in 0u64..6u64 {
+        if low.starts_with(prefixes[i]) { return true }
+    }
+    let bs = std.bytes.of_str(trimmed)
+    let all_digits = true
+    let all_ascii_nospace = true
+    let has_alpha = false
+    let has_digit = false
+    for i in 0u64..bs.len() {
+        let c = bs[i]
+        if c < '0' || c > '9' { all_digits = false }
+        if c >= 128u8 || c == ' ' || c == '\t' || c == '\r' || c == '\n' { all_ascii_nospace = false }
+        if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') { has_alpha = true }
+        if c >= '0' && c <= '9' { has_digit = true }
+    }
+    if all_digits { return true }
+    if all_ascii_nospace && bs.len() >= 12u64 && has_alpha && has_digit && !trimmed.contains("://") {
+        return true
+    }
+    false
+}
+
+priv fn skip_ws_idx(bs: [u8], pos: u64) -> u64 {
+    let i = pos
+    while i < bs.len() && (bs[i] == ' ' || bs[i] == '\t' || bs[i] == '\r' || bs[i] == '\n') {
+        i += 1u64
+    }
+    i
+}
+
+priv fn skip_json_val_idx(bs: [u8], start: u64) -> u64 {
+    let i = skip_ws_idx(bs, start)
+    if i >= bs.len() { return i }
+    if bs[i] == '"' {
+        i += 1u64
+        while i < bs.len() {
+            if bs[i] == '\\' && i + 1u64 < bs.len() { i += 2u64; continue }
+            if bs[i] == '"' { return i + 1u64 }
+            i += 1u64
+        }
+        return i
+    }
+    if bs[i] == '{' || bs[i] == '[' {
+        let open = bs[i]
+        let close: u8 = if open == '{' { '}' } else { ']' }
+        let depth: i32 = 1i32
+        let in_str = false
+        i += 1u64
+        while i < bs.len() && depth > 0i32 {
+            if in_str {
+                if bs[i] == '\\' && i + 1u64 < bs.len() { i += 2u64; continue }
+                if bs[i] == '"' { in_str = false }
+            } else {
+                if bs[i] == '"' { in_str = true }
+                else if bs[i] == open { depth += 1i32 }
+                else if bs[i] == close { depth -= 1i32 }
+            }
+            i += 1u64
+        }
+        return i
+    }
+    while i < bs.len() && bs[i] != ',' && bs[i] != '}' && bs[i] != ']' && bs[i] != ' ' && bs[i] != '\r' && bs[i] != '\n' && bs[i] != '\t' {
+        i += 1u64
+    }
+    i
+}
+
+/// Lossless top-level JSON object field upsert (preserves all unknown keys & user settings).
+pub fn upsert_json_object_field(raw_json: str, key: str, raw_value_json: str) -> str {
+    let trimmed = raw_json.trim()
+    let key_encoded = std.json.encode(key)
+    let bs = std.bytes.of_str(trimmed)
+    if bs.len() < 2u64 || bs[0u64] != '{' {
+        return "{${key_encoded}:${raw_value_json}}"
+    }
+    let i = skip_ws_idx(bs, 1u64)
+    if i < bs.len() && bs[i] == '}' {
+        return "{${key_encoded}:${raw_value_json}}"
+    }
+    let close_brace: Option<u64> = .None
+    let k = bs.len()
+    while k > 0u64 {
+        k -= 1u64
+        if bs[k] == '}' { close_brace = .Some(k); break }
+    }
+    let .Some(end_brace) = close_brace else {
+        return "{${key_encoded}:${raw_value_json}}"
+    }
+    // Walk top-level key-value pairs to replace existing key in-place
+    while i < end_brace {
+        i = skip_ws_idx(bs, i)
+        if i >= end_brace || bs[i] == '}' { break }
+        if bs[i] == ',' { i += 1u64; continue }
+        if bs[i] != '"' { break }
+        let k_end = skip_json_val_idx(bs, i)
+        let k_tok = trimmed[i..k_end].clone()
+        let colon = skip_ws_idx(bs, k_end)
+        if colon >= end_brace || bs[colon] != ':' { break }
+        let v_start = skip_ws_idx(bs, colon + 1u64)
+        let v_end = skip_json_val_idx(bs, v_start)
+        if k_tok == key_encoded {
+            let prefix = trimmed[0u64..v_start].clone()
+            let suffix = trimmed[v_end..bs.len()].clone()
+            return "${prefix}${raw_value_json}${suffix}"
+        }
+        i = v_end
+    }
+    let before_close = trimmed[0u64..end_brace].trim()
+    "${before_close},${key_encoded}:${raw_value_json}}"
+}
+
+/// Extracts `(ok, payload_json)` from a `huiyu-live2d-renderer.exe` NDJSON reply line.
+pub fn extract_l2d_reply_payload(raw_reply: str) -> (bool, str) {
+    let trimmed = raw_reply.trim()
+    let bs = std.bytes.of_str(trimmed)
+    // Locate `"result":` then `"Ok":` or `"Err":`
+    let ok_key = "\"Ok\":"
+    let err_key = "\"Err\":"
+    if trimmed.contains(ok_key) {
+        let kb = std.bytes.of_str(ok_key)
+        for i in 0u64..bs.len() {
+            if i + kb.len() <= bs.len() && trimmed[i..(i + kb.len())] == ok_key {
+                let vs = skip_ws_idx(bs, i + kb.len())
+                let ve = skip_json_val_idx(bs, vs)
+                return (true, trimmed[vs..ve].clone())
+            }
+        }
+    }
+    if trimmed.contains(err_key) {
+        let kb = std.bytes.of_str(err_key)
+        for i in 0u64..bs.len() {
+            if i + kb.len() <= bs.len() && trimmed[i..(i + kb.len())] == err_key {
+                let vs = skip_ws_idx(bs, i + kb.len())
+                let ve = skip_json_val_idx(bs, vs)
+                return (false, trimmed[vs..ve].clone())
+            }
+        }
+    }
+    (false, std.json.encode("invalid live2d renderer reply"))
 }
 
 @derive(std.Json, Eq, Show)
@@ -71,6 +356,12 @@ pub struct SmokeProbePayload {
     pub dialog_com_ok: bool = false
     pub bootstrap_ok: bool = false
     pub desktop_controls_mounted: bool = false
+    pub zoom_ok: bool = false
+    pub backdrop_ok: bool = false
+    pub prefs_ok: bool = false
+    pub startup_mode_ok: bool = false
+    pub diagnostics_ok: bool = false
+    pub live2d_bridge_ok: bool = false
     pub mount_ms: f64 = 0.0
     pub error: str = ""
 }
@@ -104,15 +395,16 @@ pub fn is_trusted_message_source(source_url: str, trusted_origin: str) -> bool {
 }
 
 /// Builds the document-creation bootstrap JS injected into WebView2 before Vue 3 loads.
+/// Supports both request-response `invoke(...)` and bidirectional server-pushed `onEvent(cb)` subscriptions.
 pub fn build_shell_init_script(trusted_origin: str) -> str {
-    "(() => { if (window.top !== window) return; if (location.origin !== '${trusted_origin}') return; const pending = new Map(); let seq = 1; if (window.chrome && window.chrome.webview) { window.chrome.webview.addEventListener('message', (ev) => { const msg = ev.data; if (!msg || !msg.id) return; const entry = pending.get(msg.id); if (entry) { pending.delete(msg.id); entry(msg); } }); } Object.defineProperty(window, '__HUIYU_BLOOD_SHELL__', { value: Object.freeze({ version: '0.2.0', engine: 'blood-win32-webview2', origin: '${trusted_origin}', invoke(cmd, extra) { return new Promise((resolve) => { const id = 'ipc_' + (seq++); pending.set(id, resolve); window.chrome.webview.postMessage(Object.assign({ id, cmd }, extra || {})); }); }, send(cmd, extra) { window.chrome.webview.postMessage(Object.assign({ id: '', cmd }, extra || {})); } }) }); })();"
+    "(() => { if (window.top !== window) return; if (location.origin !== '${trusted_origin}') return; const pending = new Map(); const eventListeners = new Set(); let seq = 1; if (window.chrome && window.chrome.webview) { window.chrome.webview.addEventListener('message', (ev) => { const msg = ev.data; if (!msg) return; if (msg.id) { const entry = pending.get(msg.id); if (entry) { pending.delete(msg.id); entry(msg); } return; } if (msg.event) { for (const fn of [...eventListeners]) { try { fn(msg.event, msg.payload); } catch {} } } }); } Object.defineProperty(window, '__HUIYU_BLOOD_SHELL__', { value: Object.freeze({ version: '0.3.0', engine: 'blood-win32-webview2', origin: '${trusted_origin}', invoke(cmd, extra) { return new Promise((resolve) => { const id = 'ipc_' + (seq++); pending.set(id, resolve); window.chrome.webview.postMessage(Object.assign({ id, cmd }, extra || {})); }); }, send(cmd, extra) { window.chrome.webview.postMessage(Object.assign({ id: '', cmd }, extra || {})); }, onEvent(fn) { if (typeof fn !== 'function') return () => {}; eventListeners.add(fn); return () => { eventListeners.delete(fn); }; } }) }); })();"
 }
 
-/// Builds the automated Phase 4-2 smoke-test JS executed after `NavigationCompleted`:
-/// Tests Vue 3 mount, live Blood HTTP APIs, bidirectional IPC, system tray, window geometry
-/// resize+readback, transparent companion window creation+controls, and COM `IFileOpenDialog` probe.
+/// Builds the automated smoke-test JS executed after `NavigationCompleted`:
+/// Verifies Vue 3 mount, live Blood HTTP APIs, bidirectional IPC, tray, bounds, companion,
+/// COM file dialog, WebView2 zoom, DWM backdrop, preferences persistence, startup mode, and diagnostics export.
 pub fn build_smoke_probe_script() -> str {
-    "(() => { const t0 = performance.now(); const run = async () => { const report = { title: document.title || '', appMounted: false, skeletonGone: false, appHtmlLen: 0, healthOk: false, vramGpuName: '', ortOk: false, ipcPongOk: false, trayOk: false, boundsOk: false, companionOk: false, dialogComOk: false, bootstrapOk: false, desktopControlsMounted: false, mountMs: 0, error: '' }; try { for (let i = 0; i < 120; i++) { const app = document.getElementById('app'); const sk = app ? app.querySelector('[data-boot-skeleton]') : null; const ctrl = document.querySelector('.window-controls'); if (app && !sk && app.innerHTML.length > 200 && (ctrl || i > 20)) { report.appMounted = true; report.skeletonGone = true; report.desktopControlsMounted = !!ctrl; report.appHtmlLen = app.innerHTML.length; report.mountMs = Number((performance.now() - t0).toFixed(2)); break; } await new Promise((r) => setTimeout(r, 50)); } report.title = document.title || ''; const h = await fetch('/health'); report.healthOk = h.ok; const v = await (await fetch('/api/control/vram-scheduler')).json(); if (v && v.ok && v.deviceName) report.vramGpuName = v.deviceName; const o = await (await fetch('/api/ort/status')).json(); report.ortOk = !!(o && o.ok); const sh = window.__HUIYU_BLOOD_SHELL__; if (sh) { const bs = await sh.invoke('desktop_bootstrap', { payload: 'atelier' }); const bsd = bs && bs.ok ? JSON.parse(bs.data) : null; report.bootstrapOk = !!(bsd && bsd.protocolVersion === 1 && bsd.connection === 'ready' && bsd.windowRole === 'atelier' && bsd.runtime && bsd.runtime.origin === location.origin); const pong = await sh.invoke('ping', { payload: 'vue3-live' }); report.ipcPongOk = !!(pong && pong.ok && pong.data === 'pong:vue3-live'); const tr = await sh.invoke('tray_enable', { enabled: true }); const nt = await sh.invoke('notify', { title: 'Huiyu', body: 'Blood Shell Ready' }); report.trayOk = !!(tr && tr.ok && nt && nt.ok); const sb = await sh.invoke('set_bounds', { x: 140, y: 90, width: 1180, height: 760 }); const ws = await sh.invoke('get_window_state'); const wsd = ws && ws.ok ? JSON.parse(ws.data) : null; report.boundsOk = !!(sb && sb.ok && wsd && wsd.width === 1180 && wsd.height === 760); const co = await sh.invoke('companion_open'); const c1 = await sh.invoke('set_ignore_mouse_events', { enabled: true }); const c2 = await sh.invoke('companion_set_capture_excluded', { enabled: true }); const c3 = await sh.invoke('toggle_always_on_top'); const st = await sh.invoke('get_state'); const std = st && st.ok ? JSON.parse(st.data) : null; const ch = await sh.invoke('companion_hide'); report.companionOk = !!(co && co.ok && c1 && c1.ok && c2 && c2.ok && c3 && c3.ok && ch && ch.ok && std && std.trayActive && std.ignoreMouseEvents && std.captureExcluded); const dl = await sh.invoke('probe_file_dialog'); report.dialogComOk = !!(dl && dl.ok); } } catch (e) { report.error = String(e); } window.chrome.webview.postMessage({ id: 'smoke', cmd: 'smoke.report', payload: JSON.stringify(report) }); }; run(); })();"
+    "(() => { const t0 = performance.now(); const run = async () => { const report = { title: document.title || '', appMounted: false, skeletonGone: false, appHtmlLen: 0, healthOk: false, vramGpuName: '', ortOk: false, ipcPongOk: false, trayOk: false, boundsOk: false, companionOk: false, dialogComOk: false, bootstrapOk: false, desktopControlsMounted: false, zoomOk: false, backdropOk: false, prefsOk: false, startupModeOk: false, diagnosticsOk: false, live2dBridgeOk: false, mountMs: 0, error: '' }; try { for (let i = 0; i < 120; i++) { const app = document.getElementById('app'); const sk = app ? app.querySelector('[data-boot-skeleton]') : null; const ctrl = document.querySelector('.window-controls'); if (app && !sk && app.innerHTML.length > 200 && (ctrl || i > 20)) { report.appMounted = true; report.skeletonGone = true; report.desktopControlsMounted = !!ctrl; report.appHtmlLen = app.innerHTML.length; report.mountMs = Number((performance.now() - t0).toFixed(2)); break; } await new Promise((r) => setTimeout(r, 50)); } report.title = document.title || ''; const h = await fetch('/health'); report.healthOk = h.ok; const v = await (await fetch('/api/control/vram-scheduler')).json(); if (v && v.ok && v.deviceName) report.vramGpuName = v.deviceName; const o = await (await fetch('/api/ort/status')).json(); report.ortOk = !!(o && o.ok); const sh = window.__HUIYU_BLOOD_SHELL__; if (sh) { const bs = await sh.invoke('desktop_bootstrap', { payload: 'atelier' }); const bsd = bs && bs.ok ? JSON.parse(bs.data) : null; report.bootstrapOk = !!(bsd && bsd.protocolVersion === 1 && bsd.connection === 'ready' && bsd.windowRole === 'atelier' && bsd.runtime && bsd.runtime.origin === location.origin); const pong = await sh.invoke('ping', { payload: 'vue3-live' }); report.ipcPongOk = !!(pong && pong.ok && pong.data === 'pong:vue3-live'); const tr = await sh.invoke('tray_enable', { enabled: true }); const nt = await sh.invoke('notify', { title: 'Huiyu', body: 'Blood Shell Ready' }); report.trayOk = !!(tr && tr.ok && nt && nt.ok); const sb = await sh.invoke('set_bounds', { x: 140, y: 90, width: 1180, height: 760 }); const ws = await sh.invoke('get_window_state'); const wsd = ws && ws.ok ? JSON.parse(ws.data) : null; report.boundsOk = !!(sb && sb.ok && wsd && wsd.width === 1180 && wsd.height === 760); const co = await sh.invoke('companion_open'); const c1 = await sh.invoke('set_ignore_mouse_events', { enabled: true }); const c2 = await sh.invoke('companion_set_capture_excluded', { enabled: true }); const c3 = await sh.invoke('toggle_always_on_top'); const st = await sh.invoke('get_state'); const std = st && st.ok ? JSON.parse(st.data) : null; const ch = await sh.invoke('companion_hide'); report.companionOk = !!(co && co.ok && c1 && c1.ok && c2 && c2.ok && c3 && c3.ok && ch && ch.ok && std && std.trayActive && std.ignoreMouseEvents && std.captureExcluded); const dl = await sh.invoke('probe_file_dialog'); report.dialogComOk = !!(dl && dl.ok); const zs = await sh.invoke('window_zoom_set', { payload: '1.15' }); const zg = await sh.invoke('window_zoom_get'); await sh.invoke('window_zoom_set', { payload: '1.0' }); report.zoomOk = !!(zs && zs.ok && zg && zg.ok && Math.abs(Number(zg.data) - 1.15) < 0.02); const bd = await sh.invoke('window_backdrop_set', { payload: 'mica', enabled: true }); const bdd = bd && bd.ok ? JSON.parse(bd.data) : null; report.backdropOk = !!(bd && bd.ok && bdd && typeof bdd.supported === 'boolean'); const pr = await sh.invoke('desktop_shell_preferences'); const prd = pr && pr.ok ? JSON.parse(pr.data) : null; report.prefsOk = !!(pr && pr.ok && prd && prd.saved === true && prd.preferences && Array.isArray(prd.preferences.shortcuts)); const sm1 = await sh.invoke('set_startup_mode', { payload: 'companion' }); const smg = await sh.invoke('get_startup_mode'); await sh.invoke('set_startup_mode', { payload: 'atelier' }); report.startupModeOk = !!(sm1 && sm1.ok && smg && smg.ok && smg.data === 'companion'); const l2c = await sh.invoke('aics_live2d_set_character', { payload: JSON.stringify({ type: 'setCharacter', character: 'nene', textureScale: 1 }) }); const l2cd = l2c && l2c.ok ? JSON.parse(l2c.data) : null; const l2h = await sh.invoke('aics_live2d_hit_test', { payload: JSON.stringify({ type: 'hitTest', x: 0.5, y: 0.35 }) }); const l2hd = l2h && l2h.ok ? JSON.parse(l2h.data) : null; const l2d = await sh.invoke('aics_live2d_destroy'); report.live2dBridgeOk = !!(l2c && l2c.ok && l2cd && l2cd.ok && l2cd.textureFormat === 'BC7_UNORM' && l2cd.vramBytes < 100000000 && l2h && l2h.ok && l2hd && Array.isArray(l2hd.areas) && l2hd.areas.length > 0 && l2d && l2d.ok); const dg = await sh.invoke('desktop_export_diagnostics'); report.diagnosticsOk = !!(dg && dg.ok && dg.data === 'true'); } } catch (e) { report.error = String(e); } window.chrome.webview.postMessage({ id: 'smoke', cmd: 'smoke.report', payload: JSON.stringify(report) }); }; run(); })();"
 }
 
 /// Parses an inbound WebView2 JSON message (enforcing origin allowlist).
