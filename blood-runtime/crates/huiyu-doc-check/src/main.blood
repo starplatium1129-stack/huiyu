@@ -1,0 +1,19 @@
+namespace huiyu_doc_check
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.sys.SystemProcess, std.sys.SystemStdio } {
+        let args = std.os.args()
+        let root_dir = if args.len() > 0u64 { args[0] } else { "." }
+        let report = run_doc_check(root_dir)
+        std.sys.Stdio.write_out(
+            "Documentation: ${report.files_count} files, ${report.links_count} local links, ${report.redirects_count} redirects, ${report.errors.len()} broken links.\n",
+        )?
+        if !report.errors.is_empty() {
+            for err in report.errors {
+                std.sys.Stdio.eprintln(err)
+            }
+            return 1u8
+        }
+        0u8
+    }
+}

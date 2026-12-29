@@ -1,0 +1,139 @@
+namespace huiyu_sqlite_ffi
+
+// Direct SQLite reader/writer for production `gateway/state/chat-cards.sqlite`
+// (`CREATE TABLE cards (id TEXT PRIMARY KEY, document BLOB NOT NULL, summary TEXT NOT NULL, avatar BLOB)`).
+// Keeps all SQLite FFI isolated in `huiyu_sqlite_ffi`.
+
+@derive(Eq, Show)
+pub struct ChatCardSummaryRow {
+    pub id: str
+    pub summary_json: str
+    pub has_avatar: bool
+}
+
+@derive(Eq, Show)
+pub struct ChatCardFullRow {
+    pub id: str
+    pub document_json: str
+    pub summary_json: str
+    pub avatar: Vec<u8>
+}
+
+pub service ChatCardsStore {
+    fn list_summaries() -> Vec<ChatCardSummaryRow> fails { SqliteError }
+    fn get_card(id: str) -> Option<ChatCardFullRow> fails { SqliteError }
+    fn upsert_card(card: ChatCardFullRow) fails { SqliteError }
+    fn delete_card(id: str) -> bool fails { SqliteError }
+}
+
+priv fn ensure_cards_schema(mut db: SqliteDb) needs { Sqlite3Native } fails { SqliteError } {
+    db.exec("PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS cards (id TEXT PRIMARY KEY, document BLOB NOT NULL, summary TEXT NOT NULL, avatar BLOB);")?
+}
+
+priv fn run_list_card_summaries(db_path: str) -> Vec<ChatCardSummaryRow> needs { Sqlite3Native, std.sys.Fs } fails { SqliteError } {
+    if db_path.is_empty() { return [] }
+    let exists = try { std.sys.Fs.exists(db_path)? } catch { std.sys.IoError { .. } => false }
+    if !exists { return [] }
+    let db = SqliteDb.open_ro(db_path)?
+    defer SqliteDb.close(move db)
+    let stmt = db.prepare("SELECT id, summary, avatar IS NOT NULL FROM cards ORDER BY rowid DESC")?
+    defer SqliteStmt.finalize(move stmt)
+    let out: Vec<ChatCardSummaryRow> = []
+    loop {
+        if stmt.step()? != SQLITE_ROW { break }
+        out.push(ChatCardSummaryRow {
+            id: stmt.col_text(0i32)?,
+            summary_json: stmt.col_text(1i32)?,
+            has_avatar: stmt.col_i64(2i32) != 0i64,
+        })
+    }
+    out
+}
+
+priv fn run_get_chat_card(db_path: str, id: str) -> Option<ChatCardFullRow> needs { Sqlite3Native, std.sys.Fs } fails { SqliteError } {
+    if db_path.is_empty() || id.is_empty() { return .None }
+    let exists = try { std.sys.Fs.exists(db_path)? } catch { std.sys.IoError { .. } => false }
+    if !exists { return .None }
+    let db = SqliteDb.open_ro(db_path)?
+    defer SqliteDb.close(move db)
+    let stmt = db.prepare("SELECT id, CAST(document AS TEXT), summary, avatar FROM cards WHERE id = ?1")?
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_text(1i32, id)?
+    if stmt.step()? != SQLITE_ROW { return .None }
+    let avatar_bytes = if stmt.col_is_null(3i32) { [] } else { stmt.col_blob(3i32) }
+    .Some(ChatCardFullRow {
+        id: stmt.col_text(0i32)?,
+        document_json: stmt.col_text(1i32)?,
+        summary_json: stmt.col_text(2i32)?,
+        avatar: avatar_bytes,
+    })
+}
+
+priv fn ensure_parent_dir_for_cards(db_path: str) needs { std.sys.Fs } {
+    let bs = std.bytes.of_str(db_path)
+    let cut: u64 = 0u64
+    for i in 0u64..bs.len() {
+        if bs[i] == '/' || bs[i] == '\\' {
+            cut = i
+        }
+    }
+    if cut > 0u64 {
+        let dir = db_path[0u64..cut].clone()
+        let _ = try {
+            std.sys.Fs.make_dir_all(dir)?
+            true
+        } catch {
+            std.sys.IoError { .. } => false
+        }
+    }
+}
+
+priv fn run_upsert_chat_card(
+    db_path: str,
+    card: ChatCardFullRow,
+) needs { Sqlite3Native, std.sys.Fs } fails { SqliteError } {
+    if db_path.is_empty() { return }
+    ensure_parent_dir_for_cards(db_path)
+    let db = SqliteDb.open_rw(db_path)?
+    defer SqliteDb.close(move db)
+    ensure_cards_schema(mut db)?
+    let stmt = db.prepare("INSERT INTO cards(id, document, summary, avatar) VALUES(?1, ?2, ?3, ?4) ON CONFLICT(id) DO UPDATE SET document=excluded.document, summary=excluded.summary, avatar=excluded.avatar")?
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_text(1i32, card.id)?
+    stmt.bind_blob(2i32, std.bytes.of_str(card.document_json))?
+    stmt.bind_text(3i32, card.summary_json)?
+    if card.avatar.is_empty() {
+        stmt.bind_null(4i32)?
+    } else {
+        stmt.bind_blob(4i32, card.avatar.view_of())?
+    }
+    let _ = stmt.step()?
+}
+
+priv fn run_delete_chat_card(db_path: str, id: str) -> bool needs { Sqlite3Native, std.sys.Fs } fails { SqliteError } {
+    if db_path.is_empty() || id.is_empty() { return false }
+    let exists = try { std.sys.Fs.exists(db_path)? } catch { std.sys.IoError { .. } => false }
+    if !exists { return false }
+    let db = SqliteDb.open_rw_existing(db_path)?
+    defer SqliteDb.close(move db)
+    let stmt = db.prepare("DELETE FROM cards WHERE id = ?1")?
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_text(1i32, id)?
+    let _ = stmt.step()?
+    true
+}
+
+pub layer ChatCardsStore.Native(db_path: str): ChatCardsStore needs { Sqlite3Native, std.sys.Fs } {
+    fn list_summaries() -> Vec<ChatCardSummaryRow> fails { SqliteError } {
+        run_list_card_summaries(db_path)?
+    }
+    fn get_card(id: str) -> Option<ChatCardFullRow> fails { SqliteError } {
+        run_get_chat_card(db_path, id)?
+    }
+    fn upsert_card(card: ChatCardFullRow) fails { SqliteError } {
+        run_upsert_chat_card(db_path, card)?
+    }
+    fn delete_card(id: str) -> bool fails { SqliteError } {
+        run_delete_chat_card(db_path, id)?
+    }
+}

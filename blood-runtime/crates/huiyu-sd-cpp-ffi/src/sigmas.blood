@@ -1,0 +1,36 @@
+namespace huiyu_sd_cpp_ffi
+
+// Pure Blood FlowMatch sigma schedule matching
+// `runtime-rs/crates/huiyu-inference/src/generation/native/sd_cpp/payload.rs::anima_text_sigmas`.
+
+priv fn anima_shift(t: f32) -> f32 {
+    (3.0f32 * t) / (1.0f32 + 2.0f32 * t)
+}
+
+/// Computes the exact Anima Python FlowMatch shifted sigma schedule (`steps + 1` elements, ending with `0.0`).
+pub fn anima_text_sigmas(scheduler: str, steps: u64) -> Option<Vec<f32>> {
+    if steps < 2u64 {
+        return .None
+    }
+    let intervals: u64 = if scheduler == "normal" {
+        steps - 1u64
+    } else if scheduler == "sgm_uniform" {
+        steps
+    } else {
+        return .None
+    }
+    let minimum = anima_shift(1.0f32 / 1000.0f32)
+    let step = (minimum - 1.0f32) / intervals.to_f32()
+    let half = intervals / 2u64
+    let out = Vec.with_capacity<f32>(steps + 1u64)
+    for i in 0u64..steps {
+        let t = if i <= half {
+            1.0f32 + step * i.to_f32()
+        } else {
+            minimum - step * (intervals - i).to_f32()
+        }
+        out.push(anima_shift(t))
+    }
+    out.push(0.0f32)
+    .Some(out)
+}

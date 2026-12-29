@@ -1,0 +1,12 @@
+namespace huiyu_http_slice
+
+test "voice routes register without conflict and extract emotions" {
+    let builder = http.RouterBuilder.new()
+    register_voice_routes(mut builder)?
+
+    assert extract_emotion_from_wav_name("nene", "nene-happy.wav") == "happy"
+    assert extract_emotion_from_wav_name("nene", "ayachi-nene-neutral.wav") == "neutral"
+    assert extract_emotion_from_wav_name("natsume", "natsume-shy.wav") == "shy"
+    assert parse_speech_devices_gpu("Vulkan0    gpu   NVIDIA RTX 4070 Ti SUPER\nCPU        cpu   Intel") == "Vulkan0"
+    assert parse_speech_devices_gpu("CPU        cpu   Intel") == "CPU"
+}

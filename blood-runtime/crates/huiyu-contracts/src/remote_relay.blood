@@ -1,0 +1,200 @@
+namespace huiyu_contracts
+
+// Pure, zero-FFI contracts for the Generic Remote Relay / Bridge layer (`/api/remote/v1/*` + thin `/api/muse/*` adapter).
+// Supports Muse, Grok Bot, CLI, and arbitrary external bots under unified Bearer token + scope auth
+// and `requestKey` idempotency. Explicitly excludes retired QQ / WeChat companion channels.
+
+pub const REMOTE_RELAY_PROTOCOL_VERSION: str = "1.0"
+pub const REMOTE_MAX_REQUEST_KEY_LEN: u64 = 128u64
+pub const REMOTE_MAX_CLIENT_NAME_LEN: u64 = 64u64
+pub const REMOTE_INBOX_MAX_PENDING: u64 = 16u64
+pub const REMOTE_INBOX_RECENT_POLL_MS: i64 = 90_000i64
+pub const REMOTE_INBOX_TURN_TTL_MS: i64 = 300_000i64
+
+/// Valid client kinds supported by the generic Remote Relay.
+pub fn is_valid_remote_client_kind(kind: str) -> bool {
+    kind == "muse" || kind == "grok-bot" || kind == "cli" || kind == "custom"
+}
+
+/// Normalizes client kind (empty defaults to `"custom"`).
+pub fn normalize_remote_client_kind(raw: str) -> Option<str> {
+    let k = raw.trim()
+    if k.is_empty() {
+        return .Some("custom")
+    }
+    if is_valid_remote_client_kind(k) {
+        return .Some(k)
+    }
+    .None
+}
+
+/// Valid fine-grained capability scopes for remote clients.
+pub fn is_valid_remote_scope(scope: str) -> bool {
+    scope == "read"
+        || scope == "draw"
+        || scope == "video"
+        || scope == "voice"
+        || scope == "interrogate"
+        || scope == "chat"
+        || scope == "admin"
+}
+
+/// Default scopes granted to a newly registered remote client when caller omits explicit scopes.
+pub fn default_remote_scopes() -> Vec<str> {
+    ["read", "draw", "video", "voice", "interrogate", "chat"]
+}
+
+/// Validates and deduplicates requested scopes; returns `.None` if any unknown scope is present.
+pub fn normalize_remote_scopes(raw: [str]) -> Option<Vec<str>> {
+    if raw.is_empty() {
+        return .Some(default_remote_scopes())
+    }
+    let out: Vec<str> = []
+    for i in 0u64..raw.len() {
+        let s = raw[i].trim()
+        if s.is_empty() { continue }
+        if !is_valid_remote_scope(s) {
+            return .None
+        }
+        let exists = for j in 0u64..out.len() {
+            if out[j] == s { break true }
+        } else {
+            false
+        }
+        if !exists {
+            out.push(s)
+        }
+    }
+    if out.is_empty() {
+        return .Some(default_remote_scopes())
+    }
+    .Some(out)
+}
+
+/// Returns true iff `granted` includes `required` or wildcard `"admin"`.
+pub fn remote_scopes_satisfy(granted: [str], required: str) -> bool {
+    if required.is_empty() { return true }
+    for i in 0u64..granted.len() {
+        if granted[i] == "admin" || granted[i] == required {
+            break true
+        }
+    } else {
+        false
+    }
+}
+
+/// Validates remote `requestKey` / `batchKey` / `clientId` identifiers (strict ASCII safe charset).
+pub fn validate_remote_request_key(key: str) -> bool {
+    let bs = std.bytes.of_str(key)
+    if bs.is_empty() || bs.len() > REMOTE_MAX_REQUEST_KEY_LEN {
+        return false
+    }
+    if key.contains("..") {
+        return false
+    }
+    for i in 0u64..bs.len() {
+        let b = bs[i]
+        let ok = (b >= 'a' && b <= 'z')
+            || (b >= 'A' && b <= 'Z')
+            || (b >= '0' && b <= '9')
+            || b == '-'
+            || b == '_'
+            || b == '.'
+            || b == ':'
+        if !ok {
+            return false
+        }
+    }
+    true
+}
+
+/// Constant-time string comparison for Bearer token SHA-256 hex digest checks.
+pub fn constant_time_eq_str(a: str, b: str) -> bool {
+    let ba = std.bytes.of_str(a)
+    let bb = std.bytes.of_str(b)
+    if ba.len() != bb.len() {
+        return false
+    }
+    let diff: u8 = 0u8
+    for i in 0u64..ba.len() {
+        diff = diff | (ba[i] ^ bb[i])
+    }
+    diff == 0u8
+}
+
+/// Redacts a remote Bearer token for safe display in UI/status JSON (`hy_rem_ab...yz`).
+pub fn mask_remote_token(token: str) -> str {
+    let t = token.trim()
+    let n = t.len()
+    if n == 0u64 { return "" }
+    if n <= 8u64 { return "****" }
+    let head = t[0u64..6u64].clone()
+    let tail = t[(n - 4u64)..n].clone()
+    "${head}...${tail}"
+}
+
+/// Extracts Bearer token from `Authorization: Bearer <tok>` header value.
+pub fn parse_bearer_token(auth_header: str) -> Option<str> {
+    let s = auth_header.trim()
+    if s.len() <= 7u64 { return .None }
+    let pfx = s[0u64..7u64].clone()
+    let bs = std.bytes.of_str(pfx)
+    // ASCII case-insensitive match for "bearer "
+    let want: [u8; 7] = ['b', 'e', 'a', 'r', 'e', 'r', ' ']
+    for i in 0u64..7u64 {
+        let b = bs[i]
+        let low = if b >= 'A' && b <= 'Z' { b + 32u8 } else { b }
+        if low != want[i] {
+            return .None
+        }
+    }
+    let tok = s[7u64..s.len()].trim()
+    if tok.is_empty() { return .None }
+    .Some(tok)
+}
+
+/// Validates a fixed custom hostname for managed Cloudflare Tunnel (`HUIYU_SHARE_HOSTNAME`).
+pub fn is_valid_managed_tunnel_hostname(raw: str) -> bool {
+    let h = raw.trim()
+    if h.is_empty() || h.len() > 253u64 { return false }
+    if !h.contains(".") || h.ends_with(".trycloudflare.com") { return false }
+    if h.starts_with(".") || h.ends_with(".") || h.contains("..") { return false }
+    if h.contains("/") || h.contains(":") || h.contains("@") || h.contains("?") || h.contains("#") || h.contains(" ") {
+        return false
+    }
+    let bs = std.bytes.of_str(h)
+    for i in 0u64..bs.len() {
+        let b = bs[i]
+        let ok = (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9') || b == '-' || b == '.'
+        if !ok { return false }
+    }
+    true
+}
+
+/// Extracts `https://<slug>.trycloudflare.com` from `cloudflared` quick-tunnel log output.
+pub fn extract_trycloudflare_url(log_text: str) -> Option<str> {
+    let marker = ".trycloudflare.com"
+    let pos_opt: Option<u64> = try { .Some(log_text.find(marker)?) } catch { NotFound { .. } => .None }
+    let .Some(mpos) = pos_opt else { return .None }
+    let pfx = "https://"
+    let bs = std.bytes.of_str(log_text)
+    let start = mpos
+    while start > 0u64 {
+        let b = bs[start - 1u64]
+        let ok = (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9') || b == '-'
+        if ok {
+            start -= 1u64
+        } else {
+            break
+        }
+    }
+    if start < pfx.len() || start == mpos {
+        return .None
+    }
+    let scheme_start = start - pfx.len()
+    if log_text[scheme_start..start] != pfx {
+        return .None
+    }
+    let end = mpos + marker.len()
+    .Some(log_text[scheme_start..end].clone())
+}

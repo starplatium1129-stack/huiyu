@@ -1,0 +1,122 @@
+namespace huiyu_contracts
+
+test "anima_hires_dimensions_for preserves aspect ratio and allows 3072px pixel-only MoSR upscale" {
+    // Portrait 832x1216 @ 1.5x -> 1248x1824 (both modes)
+    assert anima_hires_dimensions_for(2048u32, 832u32, 1216u32, 1.5f64, true) == (1248u32, 1824u32)
+    assert anima_hires_dimensions_for(2048u32, 832u32, 1216u32, 1.5f64, false) == (1248u32, 1824u32)
+
+    // 1024x1536 @ 2.0x pixel-only -> 2048x3072 (exact 3072px long edge, zero stretch)
+    assert anima_hires_dimensions_for(2048u32, 1024u32, 1536u32, 2.0f64, true) == (2048u32, 3072u32)
+
+    // 1536x2048 @ 2.0x pixel-only -> clamped uniformly to 1.5x => 2304x3072 (exact 3:4 aspect ratio!)
+    assert anima_hires_dimensions_for(2048u32, 1536u32, 2048u32, 2.0f64, true) == (2304u32, 3072u32)
+
+    // 1024x2048 @ 2.0x diffusion hires (maxSize=2048) -> clamped uniformly to 1.0x => 1024x2048 (no 2048x2048 squash!)
+    assert anima_hires_dimensions_for(2048u32, 1024u32, 2048u32, 2.0f64, false) == (1024u32, 2048u32)
+
+    // Landscape 1536x1024 @ 2.0x pixel-only -> 3072x2048
+    assert anima_hires_dimensions_for(2048u32, 1536u32, 1024u32, 2.0f64, true) == (3072u32, 2048u32)
+}
+
+test "Remacri is retired and rejected while 4xNomos2_hq_mosr and 2x-AnimeSharpV2_MoSR_Sharp are pixel-only" {
+    assert is_retired_upscaler("Remacri")
+    assert is_retired_upscaler("remacri-4x")
+    assert !is_pixel_only_upscaler("Remacri")
+    assert is_pixel_only_upscaler("4xNomos2_hq_mosr")
+    assert is_pixel_only_upscaler("2x-AnimeSharpV2_MoSR_Sharp")
+    assert !is_pixel_only_upscaler("4x-UltraSharp")
+    assert validate_hires_upscaler("Remacri") is .Err(_)
+    assert resolve_upscaler_preset_strict("Remacri") is .Err(_)
+    assert validate_hires_upscaler("4xNomos2_hq_mosr") is .Ok("4xNomos2_hq_mosr")
+    assert validate_hires_upscaler("4x-UltraSharp") is .Ok("4x-UltraSharp")
+}
+
+test "parse_lora_prompt extracts and strips valid tags while rejecting malformed, reserved, duplicate, or >4 LoRAs" {
+    let res = parse_lora_prompt("masterpiece, <lora:ayachi_nene_v21_anima:0.8> 1girl, <lora:arcane-v2:-0.5>, solo")
+    assert match res {
+        .Ok(p) => p.clean_prompt == "masterpiece,  1girl, , solo"
+            && p.tags.len() == 2u64
+            && p.tags[0].stem == "ayachi_nene_v21_anima"
+            && p.tags[0].weight == 0.8f64
+            && p.tags[1].stem == "arcane-v2"
+            && p.tags[1].weight == -0.5f64
+        .Err(_) => false
+    }
+
+    // Reject uppercase/spaced malformed tag, out-of-range weight, reserved Windows name, duplicate, and 5 tags
+    assert parse_lora_prompt("<LORA:foo:0.8> 1girl") is .Err(_)
+    assert parse_lora_prompt("< lora:foo:0.8> 1girl") is .Err(_)
+    assert parse_lora_prompt("<lora:foo:2.5> 1girl") is .Err(_)
+    assert parse_lora_prompt("<lora:CON:0.8> 1girl") is .Err(_)
+    assert parse_lora_prompt("<lora:COM1:0.8> 1girl") is .Err(_)
+    assert parse_lora_prompt("<lora:foo:0.8> <lora:FOO:0.5> 1girl") is .Err(_)
+    assert parse_lora_prompt("<lora:a:0.5><lora:b:0.5><lora:c:0.5><lora:d:0.5><lora:e:0.5> 1girl") is .Err(_)
+}
+
+test "Krea 2 style LoRAs support primary, secondary, styleLoras[], custom krea2/ paths, and deduped triggers" {
+    let sel = resolve_style_lora_selection(
+        .Some("bartstyle"), .Some(0.8f64),
+        .Some("darkbrush"), .Some(0.6f64),
+        .None, true,
+    )
+    assert match sel {
+        .Ok(styles) => styles.len() == 2u64
+            && styles[0].file == "BArtstyle-KREA2-V2-1024.safetensors"
+            && styles[1].file == "krea2_darkbrush.safetensors"
+            && append_style_triggers("1girl, azure youth anime style", styles.view_of()) == "1girl, azure youth anime style, monochrome ink wash style"
+        .Err(_) => false
+    }
+    // Reject style LoRA on non-Krea model
+    assert resolve_style_lora_selection(.Some("bartstyle"), .None, .None, .None, .None, false) is .Err(_)
+    // Reject duplicate style LoRA
+    assert resolve_style_lora_selection(.Some("bartstyle"), .None, .Some("BARTSTYLE"), .None, .None, true) is .Err(_)
+    // Custom krea2/ safety guard
+    assert validate_krea_custom_style_name("krea2/my_style.safetensors") is .Some("my_style.safetensors")
+    assert validate_krea_custom_style_name("krea2/CON.safetensors") is .None
+    assert validate_krea_custom_style_name("krea2/../evil.safetensors") is .None
+}
+
+test "ModelSpec defaults, scheduler mapping, VAE tiling, and family-specific sigmas match Rust payload.rs" {
+    let .Some(v16) = lookup_image_model_spec("anima-miaomiao-v1.6-sdcpp") else { assert false; return }
+    assert v16.steps == 30u64 && v16.cfg == 4.5f64 && v16.sampler == "euler" && v16.scheduler == "normal" && v16.lora
+    assert map_sd_cpp_scheduler(v16.scheduler) == "discrete"
+    assert !should_use_sage_attn("anima-miaomiao-v1.6-sdcpp")
+    assert !should_use_sage_attn("moss-miaomiao-base-v1.1-sdcpp")
+    assert should_use_sage_attn("flux-kontext-dev")
+
+    let .Some(m29) = lookup_image_model_spec("anima-miaomiao-2.9b-beta1.1-sdcpp") else { assert false; return }
+    assert !m29.lora && m29.scheduler == "sgm_uniform"
+
+    let .Some(moss) = lookup_image_model_spec("moss-miaomiao-base-v1.1-sdcpp") else { assert false; return }
+    assert moss.steps == 50u64 && moss.cfg == 3.5f64 && moss.shift == 5.0f64 && moss.tokenizer_rel == MOSS_SHARED_TOKENIZER
+    assert escape_moss_literal_prompt("1girl (arknights) [0,1] \\(keep)") == "1girl \\(arknights\\) \\[0,1\\] \\(keep\\)"
+
+    // VAE tiling rules: Anima 1248x1824 resident -> untiled; >1536^2 or non-resident or MOSS -> 512x512@0.25
+    let t_res = compute_image_vae_tiling("anima", 1248u32, 1824u32, true, 0.25f64)
+    assert !t_res.enabled
+    let t_big = compute_image_vae_tiling("anima", 1600u32, 1600u32, true, 0.25f64)
+    assert t_big.enabled && t_big.tile_size_w == 512i32 && t_big.target_overlap == 0.25f64
+    let t_moss = compute_image_vae_tiling("moss-image", 768u32, 1280u32, true, 0.25f64)
+    assert t_moss.enabled && t_moss.tile_size_w == 512i32
+
+    // Sigmas gating: Anima pure txt2img gets sigmas; Anima hires or img2img gets empty; MOSS gets official sigmas; H3 gets H3_PDD
+    let s_anima = compute_image_custom_sigmas(CustomSigmasRequest {
+        family: "anima", sigmas_kind: "anima-flowmatch", raw_scheduler: "normal", steps: 30u64,
+    })
+    assert s_anima.len() == 31u64 && s_anima[30] == 0.0f32
+    let s_hires = compute_image_custom_sigmas(CustomSigmasRequest {
+        family: "anima", sigmas_kind: "anima-flowmatch", raw_scheduler: "normal", steps: 30u64, hires_fix: true,
+    })
+    assert s_hires.is_empty()
+    let s_moss = compute_image_custom_sigmas(CustomSigmasRequest {
+        family: "moss-image", sigmas_kind: "moss-official", raw_scheduler: "discrete", steps: 50u64, shift: 5.0f64,
+    })
+    assert s_moss.len() > 2u64 && s_moss[s_moss.len() - 1u64] == 0.0f32
+    let s_h3 = compute_image_custom_sigmas(CustomSigmasRequest {
+        family: "keyframe", sigmas_kind: "minimax-h3-image", raw_scheduler: "discrete", steps: 6u64, has_init_image: true,
+    })
+    assert s_h3.len() == 7u64 && s_h3[6] == 0.0f32
+
+    // Forge hires step conversion: 10 steps @ 0.8 denoise -> 13 total steps (floor(13 * 0.8) = 10)
+    assert forge_hires_total_steps(10u64, 0.8f64) == 13u64
+}

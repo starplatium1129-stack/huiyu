@@ -1,0 +1,400 @@
+namespace huiyu_sd_cpp_ffi
+
+test "pure Blood RGB8 PNG encoder produces valid PNG with exact zlib round-trip" {
+    // 4x3 deterministic gradient image (RGB8)
+    let w = 4u32
+    let h = 3u32
+    let rgb = Vec.with_capacity<u8>(36u64)
+    for y in 0u64..3u64 {
+        for x in 0u64..4u64 {
+            rgb.push(((x * 60u64 + y * 20u64) % 256u64).to_u8())
+            rgb.push(((x * 30u64 + y * 70u64) % 256u64).to_u8())
+            rgb.push(((200u64 - x * 25u64) % 256u64).to_u8())
+        }
+    }
+
+    let png = encode_rgb8_png(w, h, rgb.view_of())?
+    // Verify 8-byte PNG signature
+    assert png.len() > 57u64
+    assert png[0] == 137u8 && png[1] == 80u8 && png[2] == 78u8 && png[3] == 71u8
+    assert png[4] == 13u8 && png[5] == 10u8 && png[6] == 26u8 && png[7] == 10u8
+
+    // Verify IHDR chunk length (13) and tag ('IHDR')
+    assert png[8] == 0u8 && png[9] == 0u8 && png[10] == 0u8 && png[11] == 13u8
+    assert png[12] == 73u8 && png[13] == 72u8 && png[14] == 68u8 && png[15] == 82u8
+
+    // Extract IDAT payload (starts at byte 33: 8 sig + 25 IHDR chunk) and verify zlib inflate
+    let idat_len = (png[33].to_u64() << 24u64)
+        | (png[34].to_u64() << 16u64)
+        | (png[35].to_u64() << 8u64)
+        | png[36].to_u64()
+    assert png[37] == 73u8 && png[38] == 68u8 && png[39] == 65u8 && png[40] == 84u8
+    let inflated = std.compress.deflate.inflate_zlib(
+        png.view_of()[41u64..(41u64 + idat_len)],
+        std.compress.deflate.Options.default(),
+    )?
+    // 3 rows * (1 filter byte + 12 RGB bytes) = 39 bytes
+    assert inflated.len() == 39u64
+    assert inflated[0] == 1u8 && inflated[13] == 1u8 && inflated[26] == 1u8
+    // First pixel of row 0 has left=0 so Sub filter byte equals original RGB
+    assert inflated[1] == rgb[0] && inflated[2] == rgb[1] && inflated[3] == rgb[2]
+
+    // Full pure Blood PNG decode round-trip must recover exact RGB8 bytes
+    let decoded = decode_rgb8_png(png.view_of())?
+    assert decoded.width == w && decoded.height == h
+    assert decoded.rgb == rgb
+}
+
+test "LoRA validator accepts valid safetensors paths and rejects traversal, non-safetensors, and overflow" {
+    let valid: Vec<LoraSpec> = [
+        LoraSpec { path: "E:\\loras\\ayachi_nene_v21_anima.safetensors", multiplier: 0.8f64 },
+        LoraSpec { path: "E:/loras/arcane-anima_v2.safetensors", multiplier: 0.5f64 },
+    ]
+    let wire = encode_loras_wire(valid.view_of())?
+    assert wire.contains("ayachi_nene_v21_anima.safetensors|0.8")
+    assert wire.contains("arcane-anima_v2.safetensors|0.5")
+
+    let bad_cases: Vec<LoraSpec> = [
+        LoraSpec { path: "relative.safetensors", multiplier: 0.8f64 },
+        LoraSpec { path: "E:\\loras\\..\\evil.safetensors", multiplier: 0.8f64 },
+        LoraSpec { path: "E:\\loras\\evil.dll", multiplier: 0.8f64 },
+        LoraSpec { path: "E:\\loras\\bad name.safetensors", multiplier: 0.8f64 },
+        LoraSpec { path: "E:\\loras\\ok.safetensors", multiplier: 9.0f64 },
+    ]
+    for i in 0u64..bad_cases.len() {
+        let rejected = try {
+            validate_lora_spec(bad_cases[i])?
+            false
+        } catch {
+            SdError { code, .. } => code == 400i32
+        }
+        assert rejected
+    }
+}
+
+test "anima_text_sigmas matches FlowMatch shifted grid endpoints and monotonicity" {
+    let .Some(s8) = anima_text_sigmas("normal", 8u64) else {
+        assert false
+        return
+    }
+    assert s8.len() == 9u64
+    assert s8[0] > 0.999f32 && s8[0] <= 1.001f32
+    assert s8[8] == 0.0f32
+    for i in 0u64..8u64 {
+        assert s8[i] > s8[i + 1u64]
+    }
+    assert anima_text_sigmas("discrete", 8u64) is .None
+    assert anima_text_sigmas("normal", 1u64) is .None
+}
+
+test "linear ShmSlot transfers pixels and propagates atomic cancel across open handles" {
+    provide { std.sys.Clock.Live, SdCppNative } {
+        let nonce = std.sys.Clock.now()
+        let map_name = "Local\\huiyu-blood-sd-test-${nonce}"
+        let ev_name = "Local\\huiyu-blood-sd-test-ev-${nonce}"
+
+        let creator = ShmSlot.create(map_name, ev_name, 4096u64)?
+        defer ShmSlot.close(move creator)
+
+        let peer = ShmSlot.open(map_name, ev_name, 4096u64)?
+        defer ShmSlot.close(move peer)
+
+        let payload: [u8; 6] = [10u8, 20u8, 30u8, 240u8, 250u8, 255u8]
+        shm_write_pixels(peer, 128u64, payload)?
+        let read_back = creator.read_pixels(128u64, 6u64)?
+        assert read_back.len() == 6u64
+        assert read_back[0] == 10u8 && read_back[3] == 240u8 && read_back[5] == 255u8
+
+        assert !peer.is_cancelled()
+        creator.signal_cancel()
+        assert peer.is_cancelled()
+        creator.reset_cancel()
+        assert !peer.is_cancelled()
+    }
+}
+
+test "SdUpscaler loads real 4xNomos2_hq_mosr weights on CUDA and upscales RGB8 cleanly" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, SdCppNative, SdRuntime.Native } {
+        let models_root = std.sys.Env.var("HUIYU_MODELS_DIR") ?? "E:\\code\\2\\lora\\AI\\inference\\models"
+        let model_path = std.path.join(std.path.join(models_root, "upscale_models"), "4xNomos2_hq_mosr.safetensors")
+        let runtime_dir = std.path.join(std.path.join(models_root, "_runners"), "sd-cpp")
+        let has_model = try { std.sys.Fs.exists(model_path)? } catch { std.sys.IoError { .. } => false }
+        let has_rt = try { std.sys.Fs.exists(runtime_dir)? } catch { std.sys.IoError { .. } => false }
+        if !has_model || !has_rt {
+            return
+        }
+        let up = SdRuntime.open_upscaler(UpscaleConfig {
+            runtime_dir,
+            backend: "cuda0",
+            model_path,
+            tile_size: 128i32,
+            conv_direct: true,
+        })?
+        defer SdRuntime.close_upscaler(move up)
+        assert up.scale == 4i32
+
+        let w = 64u32
+        let h = 64u32
+        let rgb = Vec.filled<u8>(w.to_u64() * h.to_u64() * 3u64, 128u8)
+        let out = SdRuntime.run_upscaler(up, rgb.view_of(), w, h)?
+        assert out.width == w * up.scale.to_u32()
+        assert out.height == h * up.scale.to_u32()
+        assert out.rgb.len() == out.width.to_u64() * out.height.to_u64() * 3u64
+    }
+}
+
+priv fn ref_rcas_pixel_channel(c: u8, n: u8, s: u8, e: u8, w: u8, lobe: f32, norm: f32) -> u8 {
+    let cf = c.to_f32() / 255.0f32
+    let nf = n.to_f32() / 255.0f32
+    let sf = s.to_f32() / 255.0f32
+    let ef = e.to_f32() / 255.0f32
+    let wf = w.to_f32() / 255.0f32
+    let neighbors = ((nf + sf) + ef) + wf
+    let val = (cf + neighbors * lobe) * norm
+    let clamped = if val < 0.0f32 { 0.0f32 } else if val > 1.0f32 { 1.0f32 } else { val }
+    let scaled = clamped * 255.0f32
+    let trunc = scaled.to_u8()
+    let carry: u8 = if scaled - trunc.to_f32() >= 0.5f32 { 1u8 } else { 0u8 }
+    trunc + carry
+}
+
+test "C RCAS matches Rust anima_rcas.rs bit-for-bit (max_diff == 0) and Lanczos3 resizes cleanly" {
+    provide { SdCppNative, SdRuntime.Native } {
+        let w: u32 = 37u32
+        let h: u32 = 29u32
+        let wu = w.to_u64()
+        let hu = h.to_u64()
+        let src = Vec.with_capacity<u8>(wu * hu * 3u64)
+        for y in 0u64..hu {
+            for x in 0u64..wu {
+                // High-contrast checkerboard + gradient + saturation corners
+                let edge: u64 = if ((x / 3u64) + (y / 3u64)) % 2u64 == 0u64 { 210u64 } else { 42u64 }
+                src.push(((edge + x * 5u64) % 256u64).to_u8())
+                src.push(((y * 9u64 + x * 3u64) % 256u64).to_u8())
+                src.push(((255u64 - ((edge + y * 4u64) % 256u64)) % 256u64).to_u8())
+            }
+        }
+        let strength = 0.75f32
+        let got = SdRuntime.rcas_rgb8(src.view_of(), w, h, strength)?
+        assert got.len() == src.len()
+
+        // Verify bit-exact match (max_diff == 0) against Rust anima_rcas.rs scalar spec
+        let stride = wu * 3u64
+        let diffs: u64 = 0u64
+        for y in 0u64..hu {
+            let ny = if y == 0u64 { 1u64 } else { y - 1u64 }
+            let sy = if y + 1u64 == hu { y - 1u64 } else { y + 1u64 }
+            for x in 0u64..wu {
+                let wx = if x == 0u64 { 1u64 } else { x - 1u64 }
+                let ex = if x + 1u64 == wu { x - 1u64 } else { x + 1u64 }
+                let lobe = 0.0f32
+                for ch in 0u64..3u64 {
+                    let c = src[y * stride + x * 3u64 + ch]
+                    let n = src[ny * stride + x * 3u64 + ch]
+                    let s = src[sy * stride + x * 3u64 + ch]
+                    let e = src[y * stride + ex * 3u64 + ch]
+                    let ww = src[y * stride + wx * 3u64 + ch]
+                    let lo_u = c
+                    if n < lo_u { lo_u = n }
+                    if s < lo_u { lo_u = s }
+                    if e < lo_u { lo_u = e }
+                    if ww < lo_u { lo_u = ww }
+                    let hi_u = c
+                    if n > hi_u { hi_u = n }
+                    if s > hi_u { hi_u = s }
+                    if e > hi_u { hi_u = e }
+                    if ww > hi_u { hi_u = ww }
+                    let low = lo_u.to_f32() / 255.0f32
+                    let high = hi_u.to_f32() / 255.0f32
+                    let dark = -low / (4.0f32 * high + 0.000001f32)
+                    let light = -(1.0f32 - high) / (4.0f32 * (1.0f32 - low) + 0.000001f32)
+                    let ch_lobe = if dark > light { dark } else { light }
+                    if ch_lobe < lobe { lobe = ch_lobe }
+                }
+                let sl = lobe * strength
+                let cl = if sl < -0.1875f32 { -0.1875f32 } else if sl > 0.0f32 { 0.0f32 } else { sl }
+                let norm = 1.0f32 / (1.0f32 + 4.0f32 * cl)
+                for ch in 0u64..3u64 {
+                    let off = y * stride + x * 3u64 + ch
+                    let exp = ref_rcas_pixel_channel(
+                        src[off],
+                        src[ny * stride + x * 3u64 + ch],
+                        src[sy * stride + x * 3u64 + ch],
+                        src[y * stride + ex * 3u64 + ch],
+                        src[y * stride + wx * 3u64 + ch],
+                        cl,
+                        norm,
+                    )
+                    if got[off] != exp {
+                        diffs += 1u64
+                    }
+                }
+            }
+        }
+        assert diffs == 0u64
+
+        // Verify Lanczos3 identity & downscale/upscale bounds
+        let solid = Vec.filled<u8>(64u64 * 64u64 * 3u64, 173u8)
+        let resized = SdRuntime.resize_lanczos3_rgb8(solid.view_of(), 64u32, 64u32, 96u32, 48u32)?
+        assert resized.len() == 96u64 * 48u64 * 3u64
+        assert resized[0] == 173u8 && resized[resized.len() - 1u64] == 173u8
+
+        // Phase B1-3: Verify anima_inpaint fit_canvas_rgb8, red-channel prepare_manual_mask_gray8 + 4-connected dilate,
+        // nearest resize, and exact paste_pixels alpha composite (`(gen*a + ref*(255-a) + 127) / 255`)
+        let src_ref = Vec.filled<u8>(32u64 * 16u64 * 3u64, 200u8)
+        let fitted = SdRuntime.fit_canvas_rgb8(src_ref.view_of(), 32u32, 16u32, 32u32, 32u32)?
+        // Top 8 rows and bottom 8 rows are black padding (0), middle 16 rows are 200
+        assert fitted[0] == 0u8 && fitted[7u64 * 32u64 * 3u64] == 0u8
+        assert fitted[8u64 * 32u64 * 3u64] == 200u8 && fitted[23u64 * 32u64 * 3u64] == 200u8
+        assert fitted[24u64 * 32u64 * 3u64] == 0u8
+
+        // Manual mask uses ONLY red channel (green/blue ignored) + 4-connected Manhattan dilation
+        let mrgb = Vec.filled<u8>(16u64 * 16u64 * 3u64, 0u8)
+        // Put green=255 at (2,2) -> must NOT become active
+        let g_off = (2u64 * 16u64 + 2u64) * 3u64
+        mrgb[g_off + 1u64] = 255u8
+        // Put red=255 at center (8,8)
+        let r_off = (8u64 * 16u64 + 8u64) * 3u64
+        mrgb[r_off] = 255u8
+        let grown = SdRuntime.prepare_manual_mask_gray8(mrgb.view_of(), 16u32, 16u32, 16u32, 16u32, 2u32)?
+        assert grown[2u64 * 16u64 + 2u64] == 0u8
+        assert grown[8u64 * 16u64 + 8u64] == 255u8
+        assert grown[8u64 * 16u64 + 10u64] == 255u8
+        assert grown[9u64 * 16u64 + 9u64] == 255u8
+        assert grown[10u64 * 16u64 + 10u64] == 0u8 // Manhattan distance 4 > 2
+
+        // Nearest gray8 resize (hires stage 2 mask)
+        let up_mask = SdRuntime.resize_nearest_gray8(grown.view_of(), 16u32, 16u32, 32u32, 32u32)?
+        assert up_mask.len() == 32u64 * 32u64 && up_mask[16u64 * 32u64 + 16u64] == 255u8 && up_mask[0] == 0u8
+
+        // Exact alpha blend composite: a=0 keeps ref, a=255 keeps gen, a=128 blends ((200*128 + 100*127 + 127)/255 = 150)
+        let gen_px = Vec.filled<u8>(4u64 * 1u64 * 3u64, 200u8)
+        let ref_px = Vec.filled<u8>(4u64 * 1u64 * 3u64, 100u8)
+        let blend_m: [u8; 4] = [0u8, 255u8, 128u8, 1u8]
+        let comp = SdRuntime.composite_inpaint_rgb8(gen_px.view_of(), ref_px.view_of(), blend_m, 4u32, 1u32)?
+        assert comp[0] == 100u8
+        assert comp[3] == 200u8
+        assert comp[6] == 150u8
+        assert comp[9] == 100u8
+    }
+}
+
+test "Phase B4-3 AVX2 + multi-thread RCAS, dilate, and alpha-composite stay bit-exact on wide odd images" {
+    provide { SdCppNative, SdRuntime.Native } {
+        // 257x131 exercises 8-pixel AVX2 RCAS, 32-pixel AVX2 dilate, multi-thread splits, AND odd scalar tails!
+        let w: u32 = 257u32
+        let h: u32 = 131u32
+        let wu = w.to_u64()
+        let hu = h.to_u64()
+        let src = Vec.with_capacity<u8>(wu * hu * 3u64)
+        for y in 0u64..hu {
+            for x in 0u64..wu {
+                let r = ((x * 17u64 + y * 31u64 + ((x ^ y) * 7u64)) % 256u64).to_u8()
+                let g = ((255u64 - ((x * 13u64 + y * 19u64) % 256u64)) % 256u64).to_u8()
+                let b = (((x * y + x * 3u64 + y * 5u64) * 11u64) % 256u64).to_u8()
+                src.push(r)
+                src.push(g)
+                src.push(b)
+            }
+        }
+        let strength = 0.65f32
+        let got = SdRuntime.rcas_rgb8(src.view_of(), w, h, strength)?
+        let stride = wu * 3u64
+        let max_diff: u64 = 0u64
+        let diff_cnt: u64 = 0u64
+        for y in 0u64..hu {
+            let ny = if y == 0u64 { 1u64 } else { y - 1u64 }
+            let sy = if y + 1u64 == hu { y - 1u64 } else { y + 1u64 }
+            for x in 0u64..wu {
+                let wx = if x == 0u64 { 1u64 } else { x - 1u64 }
+                let ex = if x + 1u64 == wu { x - 1u64 } else { x + 1u64 }
+                let lobe = 0.0f32
+                for ch in 0u64..3u64 {
+                    let c = src[y * stride + x * 3u64 + ch]
+                    let n = src[ny * stride + x * 3u64 + ch]
+                    let s = src[sy * stride + x * 3u64 + ch]
+                    let e = src[y * stride + ex * 3u64 + ch]
+                    let ww = src[y * stride + wx * 3u64 + ch]
+                    let lo_u = c
+                    if n < lo_u { lo_u = n }
+                    if s < lo_u { lo_u = s }
+                    if e < lo_u { lo_u = e }
+                    if ww < lo_u { lo_u = ww }
+                    let hi_u = c
+                    if n > hi_u { hi_u = n }
+                    if s > hi_u { hi_u = s }
+                    if e > hi_u { hi_u = e }
+                    if ww > hi_u { hi_u = ww }
+                    let low = lo_u.to_f32() / 255.0f32
+                    let high = hi_u.to_f32() / 255.0f32
+                    let dark = -low / (4.0f32 * high + 0.000001f32)
+                    let light = -(1.0f32 - high) / (4.0f32 * (1.0f32 - low) + 0.000001f32)
+                    let ch_lobe = if dark > light { dark } else { light }
+                    if ch_lobe < lobe { lobe = ch_lobe }
+                }
+                let sl = lobe * strength
+                let cl = if sl < -0.1875f32 { -0.1875f32 } else if sl > 0.0f32 { 0.0f32 } else { sl }
+                let norm = 1.0f32 / (1.0f32 + 4.0f32 * cl)
+                for ch in 0u64..3u64 {
+                    let off = y * stride + x * 3u64 + ch
+                    let exp = ref_rcas_pixel_channel(
+                        src[off],
+                        src[ny * stride + x * 3u64 + ch],
+                        src[sy * stride + x * 3u64 + ch],
+                        src[y * stride + ex * 3u64 + ch],
+                        src[y * stride + wx * 3u64 + ch],
+                        cl,
+                        norm,
+                    )
+                    if got[off] != exp {
+                        diff_cnt += 1u64
+                        let d = if got[off] > exp { (got[off] - exp).to_u64() } else { (exp - got[off]).to_u64() }
+                        if d > max_diff { max_diff = d }
+                    }
+                }
+            }
+        }
+        assert diff_cnt == 0u64 && max_diff == 0u64
+
+        // AVX2 32-px/instr + multi-thread Manhattan dilation (grow=16) on 257x131
+        let mrgb = Vec.filled<u8>(wu * hu * 3u64, 0u8)
+        let cx: u64 = 128u64
+        let cy: u64 = 65u64
+        mrgb[(cy * wu + cx) * 3u64] = 255u8
+        let grown = SdRuntime.prepare_manual_mask_gray8(mrgb.view_of(), w, h, w, h, 16u32)?
+        for y in 0u64..hu {
+            let dy = if y >= cy { y - cy } else { cy - y }
+            for x in 0u64..wu {
+                let dx = if x >= cx { x - cx } else { cx - x }
+                let exp_v: u8 = if dx + dy <= 16u64 { 255u8 } else { 0u8 }
+                assert grown[y * wu + x] == exp_v
+            }
+        }
+
+        // Exact /255 bit-shift alpha composite across ALL 256 alpha values (0..255) & wide multi-thread size
+        let gen_all = Vec.with_capacity<u8>(256u64 * 128u64 * 3u64)
+        let ref_all = Vec.with_capacity<u8>(256u64 * 128u64 * 3u64)
+        let mask_all = Vec.with_capacity<u8>(256u64 * 128u64)
+        for y in 0u64..128u64 {
+            for x in 0u64..256u64 {
+                gen_all.push(((x * 3u64 + y) % 256u64).to_u8())
+                gen_all.push(((255u64 - x) % 256u64).to_u8())
+                gen_all.push(((y * 7u64 + 13u64) % 256u64).to_u8())
+                ref_all.push(((y * 5u64 + 19u64) % 256u64).to_u8())
+                ref_all.push(((x + y * 2u64) % 256u64).to_u8())
+                ref_all.push(((200u64 - (x % 150u64)) % 256u64).to_u8())
+                mask_all.push(x.to_u8())
+            }
+        }
+        let comp = SdRuntime.composite_inpaint_rgb8(gen_all.view_of(), ref_all.view_of(), mask_all.view_of(), 256u32, 128u32)?
+        for i in 0u64..(256u64 * 128u64) {
+            let a = mask_all[i].to_u64()
+            let inv = 255u64 - a
+            for c in 0u64..3u64 {
+                let off = i * 3u64 + c
+                let exp_c = ((gen_all[off].to_u64() * a + ref_all[off].to_u64() * inv + 127u64) / 255u64).to_u8()
+                assert comp[off] == exp_c
+            }
+        }
+    }
+}

@@ -91,6 +91,8 @@
         </div>
       </details>
 
+      <ControlNativeUiCard v-if="desktop" />
+
       <details id="control-connection-settings" class="panel-card service-config-panel">
         <StudioDisclosureSummary>
           <span>{{ controlServicesPanelText('addresses') }}</span>
@@ -157,6 +159,7 @@ import GpuQueueStatus from './GpuQueueStatus.vue'
 import DownloadSourceSelector from './DownloadSourceSelector.vue'
 import CompanionQqPanel from './CompanionQqPanel.vue'
 import CompanionWeChatPanel from './CompanionWeChatPanel.vue'
+import ControlNativeUiCard from './ControlNativeUiCard.vue'
 import { isDesktopHost } from '@/platform/initializePlatform'
 import { runtimeResourceIdentity } from '@/platform/runtimeUrl'
 defineProps<{ active: boolean }>()

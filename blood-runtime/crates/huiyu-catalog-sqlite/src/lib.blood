@@ -1,0 +1,138 @@
+namespace huiyu_catalog_sqlite
+
+@derive(Eq, Show)
+pub struct KindCount {
+    pub kind: str
+    pub deleted: i64
+    pub count: i64
+}
+
+@derive(Eq, Show)
+pub struct RecordHeader {
+    pub id: str
+    pub title: str
+    pub category: str
+    pub rating: str
+    pub revision: i64
+    pub payload_len: i64
+}
+
+@derive(Copy, Eq, Show)
+pub struct SeedSummary {
+    pub total_records: i64
+    pub json_assets: i64
+    pub nene_blob_len: i64
+}
+
+priv fn cell_str(rows: bsqlite.RowSet, row: u64, col: u64) -> str {
+    if rows.cell(row, col) is .Some(v) {
+        v.as_str() ?? ""
+    } else {
+        ""
+    }
+}
+
+priv fn cell_i64(rows: bsqlite.RowSet, row: u64, col: u64) -> i64 {
+    if rows.cell(row, col) is .Some(v) {
+        v.as_i64() ?? 0i64
+    } else {
+        0i64
+    }
+}
+
+pub fn query_kind_counts(mut db: bsqlite.Database) -> Vec<KindCount> needs { std.sys.Fs } fails { bsqlite.Error } {
+    let rows = db.query(
+        "SELECT kind, deleted, COUNT(*) FROM content_records GROUP BY kind, deleted ORDER BY kind, deleted",
+    )?
+    let out = Vec.with_capacity<KindCount>(rows.len())
+    for i in 0..rows.len() {
+        out.push(KindCount {
+            kind: cell_str(rows, i, 0),
+            deleted: cell_i64(rows, i, 1),
+            count: cell_i64(rows, i, 2),
+        })
+    }
+    out
+}
+
+pub fn query_record_by_pk(
+    mut db: bsqlite.Database,
+    kind: str,
+    id: str,
+) -> Option<RecordHeader> needs { std.sys.Fs } fails { bsqlite.Error } {
+    let params: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text(kind), bsqlite.OwnedVal.text(id)]
+    let rows = db.query_params(
+        "SELECT id, title, category, rating, revision, length(payload) FROM content_records WHERE kind = ? AND id = ?",
+        params.view_of(),
+    )?
+    if rows.is_empty() {
+        return .None
+    }
+    .Some(RecordHeader {
+        id: cell_str(rows, 0, 0),
+        title: cell_str(rows, 0, 1),
+        category: cell_str(rows, 0, 2),
+        rating: cell_str(rows, 0, 3),
+        revision: cell_i64(rows, 0, 4),
+        payload_len: cell_i64(rows, 0, 5),
+    })
+}
+
+pub fn query_character_page(
+    mut db: bsqlite.Database,
+    limit: i64,
+    offset: i64,
+) -> Vec<RecordHeader> needs { std.sys.Fs } fails { bsqlite.Error } {
+    let params: Vec<bsqlite.OwnedVal> = [
+        bsqlite.OwnedVal.text("character"),
+        bsqlite.OwnedVal.Int(limit),
+        bsqlite.OwnedVal.Int(offset),
+    ]
+    let rows = db.query_params(
+        "SELECT id, title, category, rating, revision, length(payload) FROM content_records WHERE kind = ? AND deleted = 0 ORDER BY sort_order, id LIMIT ? OFFSET ?",
+        params.view_of(),
+    )?
+    let out = Vec.with_capacity<RecordHeader>(rows.len())
+    for i in 0..rows.len() {
+        out.push(RecordHeader {
+            id: cell_str(rows, i, 0),
+            title: cell_str(rows, i, 1),
+            category: cell_str(rows, i, 2),
+            rating: cell_str(rows, i, 3),
+            revision: cell_i64(rows, i, 4),
+            payload_len: cell_i64(rows, i, 5),
+        })
+    }
+    out
+}
+
+pub fn query_character_profile_ids(
+    mut db: bsqlite.Database,
+    limit: i64,
+) -> Vec<(str, str)> needs { std.sys.Fs } fails { bsqlite.Error } {
+    let params: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.Int(limit)]
+    let rows = db.query_params(
+        "SELECT id, COALESCE(json_extract(payload, '$.profile.id'), '') FROM content_records WHERE kind = 'character' AND deleted = 0 ORDER BY sort_order, id LIMIT ?",
+        params.view_of(),
+    )?
+    let out = Vec.with_capacity<(str, str)>(rows.len())
+    for i in 0..rows.len() {
+        out.push((cell_str(rows, i, 0), cell_str(rows, i, 1)))
+    }
+    out
+}
+
+pub fn query_seed_summary(mut db: bsqlite.Database) -> SeedSummary needs { std.sys.Fs } fails { bsqlite.Error } {
+    let r1 = db.query("SELECT COUNT(*) FROM seed_records")?
+    let r2 = db.query("SELECT COUNT(*) FROM seed_json_assets")?
+    let params: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text("character"), bsqlite.OwnedVal.text("nene")]
+    let r3 = db.query_params(
+        "SELECT length(record) FROM seed_records WHERE kind = ? AND id = ?",
+        params.view_of(),
+    )?
+    SeedSummary {
+        total_records: cell_i64(r1, 0, 0),
+        json_assets: cell_i64(r2, 0, 0),
+        nene_blob_len: if r3.is_empty() { -1i64 } else { cell_i64(r3, 0, 0) },
+    }
+}

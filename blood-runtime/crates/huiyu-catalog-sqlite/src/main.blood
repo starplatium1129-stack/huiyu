@@ -1,0 +1,266 @@
+namespace huiyu_catalog_sqlite
+
+priv fn median_ns(mut times: Vec<u64>) -> u64 {
+    times.sort()
+    times[times.len() / 2]
+}
+
+priv fn fmt_us(ns: u64) -> str {
+    let whole = ns / 1_000u64
+    let frac = (ns % 1_000u64) / 100u64
+    "${whole}.${frac} us"
+}
+
+priv fn bench_us(warmup: u64, rounds: u64, f: () -> i64 fails E) -> (u64, i64) fails E {
+    let last: i64 = 0
+    for _w in 0..warmup {
+        last = f()?
+    }
+    let times = Vec.with_capacity<u64>(rounds)
+    for _r in 0..rounds {
+        let t0 = std.perf.now_ns()
+        last = f()?
+        times.push(std.perf.now_ns() - t0)
+    }
+    (median_ns(mut times), last)
+}
+
+priv fn finish_stmt(move st: bsqlite.Statement, mut db: bsqlite.Database) needs { std.sys.Fs } {
+    match bsqlite.Statement.finish(move st, mut db) {
+        .Closed => ()
+        .Failed(_) => ()
+        .WrongOwner(orphan) => {
+            bsqlite.internal.release_statement(move orphan)
+        }
+    }
+}
+
+priv fn run_catalog_probe(path: str) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("=== bsqlite Probe: ${path} ===\n")?
+    let t0 = std.perf.now_ns()
+    let open_res = try bsqlite.Database.open(path)
+    match open_res {
+        .Err(err) => {
+            std.sys.Stdio.write_out("  OPEN FAILED: ${bsqlite.error_text(err)}\n")?
+            return
+        }
+        .Ok(db_val) => {
+            let db = move db_val
+            defer bsqlite.Database.close(move db)
+            let open_ns = std.perf.now_ns() - t0
+            std.sys.Stdio.write_out("  OPEN OK in ${fmt_us(open_ns)}\n")?
+
+            // Q1: Kind counts
+            let q1_res = try bench_us(5u64, 50u64) { =>
+                let cs = query_kind_counts(mut db)?
+                let sum: i64 = 0
+                for c in cs { sum += c.count }
+                sum
+            }
+            match q1_res {
+                .Ok((ns, total)) => std.sys.Stdio.write_out("  Q1 kind_counts       : ${fmt_us(ns)} | total_rows=${total}\n")?
+                .Err(e) => std.sys.Stdio.write_out("  Q1 kind_counts FAIL  : ${bsqlite.error_text(e)}\n")?
+            }
+
+            // Q2: PK point lookup (query_params)
+            let q2_res = try bench_us(20u64, 200u64) { =>
+                let rec = query_record_by_pk(mut db, "character", "nene")?
+                match rec {
+                    .Some(r) => r.payload_len
+                    .None => -1i64
+                }
+            }
+            match q2_res {
+                .Ok((ns, plen)) => {
+                    let sample = try query_record_by_pk(mut db, "character", "nene")
+                    let title = match sample {
+                        .Ok(.Some(r)) => r.title
+                        _ => "?"
+                    }
+                    std.sys.Stdio.write_out("  Q2 pk_lookup(query)  : ${fmt_us(ns)} | nene title=${title} payload_len=${plen}\n")?
+                }
+                .Err(e) => std.sys.Stdio.write_out("  Q2 pk_lookup FAIL    : ${bsqlite.error_text(e)}\n")?
+            }
+
+            // Q2b: Prepared statement reuse PK lookup
+            let prep_res = try bsqlite.Database.prepare(
+                mut db,
+                "SELECT id, title, category, rating, revision, length(payload) FROM content_records WHERE kind = ? AND id = ?",
+            )
+            match prep_res {
+                .Err(e) => std.sys.Stdio.write_out("  Q2b prepare FAIL     : ${bsqlite.error_text(e)}\n")?
+                .Ok(st_val) => {
+                    let st = move st_val
+                    let q2b_res = try bench_us(20u64, 200u64) { =>
+                        st.reset(mut db)?
+                        st.bind(1u32, bsqlite.OwnedVal.text("character"))?
+                        st.bind(2u32, bsqlite.OwnedVal.text("nene"))?
+                        let step = st.step(mut db)?
+                        let plen: i64 = match step {
+                            .Row => {
+                                let col = st.column(5u32)?
+                                col.as_i64() ?? -1i64
+                            }
+                            .Done => -1i64
+                        }
+                        st.reset(mut db)?
+                        plen
+                    }
+                    finish_stmt(move st, mut db)
+                    match q2b_res {
+                        .Ok((ns, plen)) => std.sys.Stdio.write_out("  Q2b pk_lookup(prep)  : ${fmt_us(ns)} | payload_len=${plen}\n")?
+                        .Err(e) => std.sys.Stdio.write_out("  Q2b pk_prep FAIL     : ${bsqlite.error_text(e)}\n")?
+                    }
+                }
+            }
+
+            // Q3: Indexed paginated character browse (20 rows)
+            let q3_res = try bench_us(10u64, 100u64) { =>
+                let rows = query_character_page(mut db, 20i64, 40i64)?
+                rows.len().to_i64()
+            }
+            match q3_res {
+                .Ok((ns, cnt)) => std.sys.Stdio.write_out("  Q3 char_page(20)     : ${fmt_us(ns)} | rows=${cnt}\n")?
+                .Err(e) => std.sys.Stdio.write_out("  Q3 char_page FAIL    : ${bsqlite.error_text(e)}\n")?
+            }
+
+            // Q3b: Same paginated browse with literal predicate + no length(payload) (tests covering index)
+            let q3b_res = try bench_us(10u64, 100u64) { =>
+                let rows = db.query("SELECT id, sort_order FROM content_records WHERE kind = 'character' AND deleted = 0 ORDER BY sort_order, id LIMIT 20 OFFSET 40")?
+                rows.len().to_i64()
+            }
+            match q3b_res {
+                .Ok((ns, cnt)) => std.sys.Stdio.write_out("  Q3b char_covering(20): ${fmt_us(ns)} | rows=${cnt}\n")?
+                .Err(e) => std.sys.Stdio.write_out("  Q3b covering FAIL    : ${bsqlite.error_text(e)}\n")?
+            }
+
+            // Q4: JSON1 json_extract query
+            let q4_res = try bench_us(5u64, 50u64) { =>
+                let rows = query_character_profile_ids(mut db, 10i64)?
+                rows.len().to_i64()
+            }
+            match q4_res {
+                .Ok((ns, cnt)) => std.sys.Stdio.write_out("  Q4 json_extract(10)  : ${fmt_us(ns)} | rows=${cnt}\n")?
+                .Err(e) => std.sys.Stdio.write_out("  Q4 json_extract FAIL : ${bsqlite.error_text(e)}\n")?
+            }
+
+            // Q5: FTS5 trigram test (expected to test whether bsqlite rejects or supports trigram)
+            let q5_res = try db.query("SELECT COUNT(*) FROM catalog_search WHERE catalog_search MATCH '宁宁'")
+            match q5_res {
+                .Ok(r) => std.sys.Stdio.write_out("  Q5 fts5_trigram OK   : count=${cell_i64(r, 0, 0)}\n")?
+                .Err(e) => std.sys.Stdio.write_out("  Q5 fts5_trigram ERR  : ${bsqlite.error_text(e)}\n")?
+            }
+        }
+    }
+}
+
+priv fn run_seed_probe(path: str) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("=== bsqlite Probe: ${path} ===\n")?
+    let t0 = std.perf.now_ns()
+    let open_res = try bsqlite.Database.open(path)
+    match open_res {
+        .Err(err) => {
+            std.sys.Stdio.write_out("  OPEN FAILED: ${bsqlite.error_text(err)}\n")?
+            return
+        }
+        .Ok(db_val) => {
+            let db = move db_val
+            defer bsqlite.Database.close(move db)
+            let open_ns = std.perf.now_ns() - t0
+            std.sys.Stdio.write_out("  OPEN OK in ${fmt_us(open_ns)}\n")?
+
+            let s_res = try query_seed_summary(mut db)
+            match s_res {
+                .Ok(s) => std.sys.Stdio.write_out("  SUMMARY: seed_records=${s.total_records}, seed_json_assets=${s.json_assets}, nene_blob=${s.nene_blob_len}B\n")?
+                .Err(e) => std.sys.Stdio.write_out("  SUMMARY FAIL: ${bsqlite.error_text(e)}\n")?
+            }
+
+            let prep_res = try bsqlite.Database.prepare(
+                mut db,
+                "SELECT length(record) FROM seed_records WHERE kind = ? AND id = ?",
+            )
+            match prep_res {
+                .Err(e) => std.sys.Stdio.write_out("  SEED PREP FAIL: ${bsqlite.error_text(e)}\n")?
+                .Ok(st_val) => {
+                    let st = move st_val
+                    let q_res = try bench_us(20u64, 200u64) { =>
+                        st.reset(mut db)?
+                        st.bind(1u32, bsqlite.OwnedVal.text("character"))?
+                        st.bind(2u32, bsqlite.OwnedVal.text("nene"))?
+                        let step = st.step(mut db)?
+                        let blen: i64 = match step {
+                            .Row => {
+                                let col = st.column(0u32)?
+                                col.as_i64() ?? -1i64
+                            }
+                            .Done => -1i64
+                        }
+                        st.reset(mut db)?
+                        blen
+                    }
+                    finish_stmt(move st, mut db)
+                    match q_res {
+                        .Ok((ns, blen)) => std.sys.Stdio.write_out("  SEED pk_lookup(prep) : ${fmt_us(ns)} | nene_blob=${blen}B\n")?
+                        .Err(e) => std.sys.Stdio.write_out("  SEED pk_prep FAIL    : ${bsqlite.error_text(e)}\n")?
+                    }
+                }
+            }
+
+            // Full P1-3 seed verification: header + manifest + record decode + gzip asset + sha256
+            let fmt_res = try inspect_seed_file(path)
+            match fmt_res {
+                .Err(e) => std.sys.Stdio.write_out("  SEED HEADER FAIL     : ${e}\n")?
+                .Ok(fmt) => {
+                    let tm0 = std.perf.now_ns()
+                    let m_res = try read_seed_manifest(mut db, fmt)
+                    let tm_ns = std.perf.now_ns() - tm0
+                    match m_res {
+                        .Ok(m) => std.sys.Stdio.write_out("  SEED manifest(1.5MB) : ${fmt_us(tm_ns)} | files=${m.files.len()} retired=${m.retired.len()} fmt=${fmt}\n")?
+                        .Err(e) => std.sys.Stdio.write_out("  SEED manifest FAIL   : ${e}\n")?
+                    }
+
+                    let rec_bench = try bench_us(10u64, 50u64) { =>
+                        let rec = find_seed_record(mut db, fmt, "character", "nene")?
+                        match rec {
+                            .Some(r) => r.data.len().to_i64()
+                            .None => -1i64
+                        }
+                    }
+                    match rec_bench {
+                        .Ok((ns, dlen)) => std.sys.Stdio.write_out("  SEED find_record(JS) : ${fmt_us(ns)} | nene data_raw=${dlen}B\n")?
+                        .Err(e) => std.sys.Stdio.write_out("  SEED find_record ERR : ${e}\n")?
+                    }
+
+                    let asset_bench = try bench_us(5u64, 30u64) { =>
+                        let a = read_seed_asset(mut db, "data/l10n/display-en.json")?
+                        match a {
+                            .Some(v) => v.json_body.len().to_i64()
+                            .None => -1i64
+                        }
+                    }
+                    match asset_bench {
+                        .Ok((ns, alen)) => std.sys.Stdio.write_out("  SEED asset(gz+sha256): ${fmt_us(ns)} | display-en=${alen}B\n")?
+                        .Err(e) => std.sys.Stdio.write_out("  SEED asset ERR       : ${e}\n")?
+                    }
+
+                    let paths_res = try list_seed_asset_paths(mut db, "data/l10n/", 10i64)
+                    match paths_res {
+                        .Ok(ps) => std.sys.Stdio.write_out("  SEED asset list      : count=${ps.len()}\n")?
+                        .Err(e) => std.sys.Stdio.write_out("  SEED asset list ERR  : ${e}\n")?
+                    }
+                }
+            }
+        }
+    }
+}
+
+pub fn main() -> u8 fails { std.sys.IoError } {
+    provide { std.sys.SystemFs, std.sys.SystemStdio, std.sys.SystemEnv } {
+        let args = std.os.args()
+        let catalog_path = if args.len() > 0 { args[0] } else { "../runtime/content/catalog.sqlite" }
+        let seed_path = if args.len() > 1 { args[1] } else { "../runtime/desktop-build-cache/catalog-seed/seed.sqlite" }
+        run_catalog_probe(catalog_path)?
+        run_seed_probe(seed_path)?
+    }
+    0
+}

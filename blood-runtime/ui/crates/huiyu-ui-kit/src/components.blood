@@ -1,0 +1,326 @@
+namespace huiyu_ui_kit
+
+// DESIGN.md + Crystal Acrylic + Native Spring/GPU Motion component library.
+// Replicates Vue 3 studio visuals and motion physics:
+// - Crystal Acrylic glass rim + 3-tier elevation shadows
+// - reveal-wave-rise (fade_enter + enter_dy: 16.0) & cross-fade exit ghosts (fade_exit)
+// - FLIP springs (animate: true) + GPU-only hover/press states
+// - Rotated 45-deg Sakura Brand Diamond mark
+// - GPU Drift animations: breathing pulse, cel-sheen sweep, spinning loader ring
+
+pub fn pill_style<Msg>(mut v: ui.View<Msg>, bg: ui.Color, fg: ui.Color) -> ui.StyleId {
+    v.style(ui.Style {
+        bg: .Some(bg),
+        color: .Some(fg),
+        corners: .Capsule,
+        pad: ui.Insets.xy(11.0, 4.0),
+        font: ui.Font.sized(11.5, ui.FACE_SEMIBOLD),
+        animate: true,
+        glass: .Pill,
+        glass_rim: .Some(ui.GlassRim {
+            width: 0.6,
+            glow_spread: 3.0,
+            glow: 0.03,
+            sheen: 0.5,
+            corner: 0.4,
+            wash: 0.01,
+        }),
+    })
+}
+
+pub fn card_style<Msg>(mut v: ui.View<Msg>, p: Palette) -> ui.StyleId {
+    v.style(ui.Style {
+        bg: .Some(p.bg_surface),
+        corners: .Squircle,
+        radius: RADIUS_LG,
+        pad: ui.Insets.all(SPACE_LG),
+        border_w: 1.0,
+        border: .Some(p.border_soft),
+        shadow_blur: if p.is_dark { 20.0 } else { 14.0 },
+        shadow_dy: 8.0,
+        shadow_alpha: if p.is_dark { 0.32 } else { 0.09 },
+        glass: .Surface,
+        glass_rim: .Some(ui.GlassRim {
+            width: 0.75,
+            glow_spread: 5.0,
+            glow: if p.is_dark { 0.03 } else { 0.0 },
+            sheen: 0.55,
+            corner: 0.45,
+            wash: if p.is_dark { 0.015 } else { 0.0 },
+        }),
+        animate: true,
+        fade_enter: true,
+        fade_exit: true,
+        enter_dy: 14.0,
+    })
+}
+
+pub fn stage_hero_style<Msg>(mut v: ui.View<Msg>, p: Palette, amber: bool) -> ui.StyleId {
+    v.style(ui.Style {
+        corners: .Squircle,
+        radius: RADIUS_STAGE,
+        pad: ui.Insets.all(SPACE_XL),
+        border_w: 1.0,
+        border: .Some(p.border_strong),
+        gradient: .Some(ui.Gradient {
+            from: if amber { p.stage_amber_from } else { p.stage_violet_from },
+            to: if amber { p.stage_amber_to } else { p.stage_violet_to },
+            vertical: true,
+            rim_alpha: 0.35,
+        }),
+        shadow_blur: if p.is_dark { 28.0 } else { 18.0 },
+        shadow_dy: 10.0,
+        shadow_alpha: if p.is_dark { 0.40 } else { 0.12 },
+        animate: true,
+        fade_enter: true,
+        fade_exit: true,
+        enter_dy: 16.0,
+    })
+}
+
+pub fn elevated_style<Msg>(mut v: ui.View<Msg>, p: Palette) -> ui.StyleId {
+    v.style(ui.Style {
+        bg: .Some(p.bg_elevated),
+        hover_bg: .Some(p.bg_hover),
+        corners: .Squircle,
+        radius: RADIUS_MD,
+        pad: ui.Insets.xy(SPACE_MD, SPACE_SM),
+        border_w: 1.0,
+        border: .Some(p.border_soft),
+        hover_border: .Some(p.border_strong),
+        shadow_blur: 8.0,
+        shadow_dy: 3.0,
+        shadow_alpha: if p.is_dark { 0.22 } else { 0.06 },
+        animate: true,
+    })
+}
+
+pub fn btn_primary_style<Msg>(mut v: ui.View<Msg>, p: Palette) -> ui.StyleId {
+    v.style(ui.Style {
+        bg: .Some(p.accent),
+        hover_bg: .Some(p.accent_hover),
+        pressed_bg: .Some(p.accent),
+        gradient: .Some(ui.Gradient {
+            from: p.accent,
+            to: p.accent_hover,
+            vertical: false,
+            rim_alpha: 0.32,
+        }),
+        color: .Some(p.on_primary),
+        corners: .Squircle,
+        radius: RADIUS_SM,
+        pad: ui.Insets.xy(15.0, 9.0),
+        font: ui.Font.sized(13.0, ui.FACE_SEMIBOLD),
+        shadow_blur: 14.0,
+        shadow_dy: 4.0,
+        shadow_alpha: if p.is_dark { 0.28 } else { 0.14 },
+        animate: true,
+    })
+}
+
+pub fn btn_secondary_style<Msg>(mut v: ui.View<Msg>, p: Palette) -> ui.StyleId {
+    v.style(ui.Style {
+        bg: .Some(p.bg_elevated),
+        hover_bg: .Some(p.bg_hover),
+        pressed_bg: .Some(p.accent_soft),
+        color: .Some(p.text_primary),
+        hover_color: .Some(p.accent),
+        corners: .Squircle,
+        radius: RADIUS_SM,
+        pad: ui.Insets.xy(12.0, 7.5),
+        border_w: 1.0,
+        border: .Some(p.border_strong),
+        hover_border: .Some(p.accent),
+        font: ui.Font.sized(12.5, ui.FACE_MEDIUM),
+        animate: true,
+    })
+}
+
+pub fn btn_nav_style<Msg>(mut v: ui.View<Msg>, p: Palette, active: bool) -> ui.StyleId {
+    v.style(ui.Style {
+        bg: .Some(if active { p.accent_soft } else { ui.Color.clear() }),
+        hover_bg: .Some(if active { p.accent_soft } else { p.bg_elevated }),
+        pressed_bg: .Some(p.accent_glow),
+        color: .Some(if active { p.text_primary } else { p.text_secondary }),
+        hover_color: .Some(p.text_primary),
+        corners: .Squircle,
+        radius: RADIUS_SM,
+        pad: ui.Insets.xy(12.0, 8.0),
+        border_w: if active { 1.0 } else { 0.0 },
+        border: .Some(if active { p.accent } else { ui.Color.clear() }),
+        font: ui.Font.sized(13.0, if active { ui.FACE_SEMIBOLD } else { ui.FACE_REGULAR }),
+        animate: true,
+    })
+}
+
+pub fn btn_danger_style<Msg>(mut v: ui.View<Msg>, p: Palette) -> ui.StyleId {
+    v.style(ui.Style {
+        bg: .Some(p.danger),
+        hover_opacity: .Some(0.9),
+        pressed_opacity: .Some(0.78),
+        color: .Some(p.on_primary),
+        corners: .Squircle,
+        radius: RADIUS_SM,
+        pad: ui.Insets.xy(14.0, 8.0),
+        font: ui.Font.sized(13.0, ui.FACE_SEMIBOLD),
+        animate: true,
+    })
+}
+
+// Exact `.nav-brand .dot` 45-degree sakura gradient diamond with asymmetric radii (9/15/9/15).
+pub fn brand_diamond_mark<Msg>(mut v: ui.View<Msg>, key: str, p: Palette) {
+    let dot_st = v.style(ui.Style {
+        radii: .Some(ui.CornerRadii { tl: 5.0, tr: 9.0, br: 5.0, bl: 9.0 }),
+        rotation: 45.0,
+        anchor_x: 0.5,
+        anchor_y: 0.5,
+        gradient: .Some(ui.Gradient {
+            from: p.accent,
+            to: p.accent_hover,
+            vertical: false,
+            rim_alpha: 0.45,
+        }),
+        shadow_blur: 14.0,
+        shadow_dy: 2.0,
+        shadow_alpha: if p.is_dark { 0.45 } else { 0.25 },
+        animate: true,
+    })
+    v.rect(key, ui.Box { w: .Fixed(18.0), h: .Fixed(18.0), style: dot_st })
+}
+
+// GPU Drift.Breathe live connection/status indicator dot (0 CPU rebuild per frame).
+pub fn breathing_status_dot<Msg>(mut v: ui.View<Msg>, key: str, color: ui.Color) {
+    v.canvas(key, ui.Size { w: 14.0, h: 14.0 }, |mut c, _t| {
+        let center = ui.canvas.Pt.new(7.0, 7.0)
+        // Soft breathing halo
+        c.arc(center, 5.2, 0.0, 6.283, ui.canvas.StrokeStyle {
+            width: 2.2,
+            ink: color,
+            drift: .Breathe { period_ns: 2_200_000_000u64, low: 0.20 },
+        })
+        // Solid core dot
+        c.arc(center, 2.2, 0.0, 6.283, ui.canvas.StrokeStyle {
+            width: 4.0,
+            ink: color,
+            drift: .Still,
+        })
+    })
+}
+
+// GPU Drift.Spin smooth loading spinner ring for active SD/Video/Download jobs.
+pub fn gpu_spinner_ring<Msg>(mut v: ui.View<Msg>, key: str, p: Palette, size_px: f32) {
+    let accent = p.accent
+    let track = p.border_strong
+    v.canvas(key, ui.Size { w: size_px, h: size_px }, |mut c, _t| {
+        let half = size_px * 0.5
+        let r = half - 2.5
+        let center = ui.canvas.Pt.new(half, half)
+        c.arc(center, r, 0.0, 6.283, ui.canvas.StrokeStyle {
+            width: 2.0,
+            ink: track,
+            drift: .Still,
+        })
+        c.arc(center, r, 0.0, 2.35, ui.canvas.StrokeStyle {
+            width: 2.5,
+            ink: accent,
+            caps: 1u32,
+            drift: .Spin { rad_per_s: 5.4 },
+        })
+    })
+}
+
+// Progress bar with optional GPU cel-sheen light sweep (`anime-cel-sheen-sweep` replica).
+pub fn progress_bar<Msg>(mut v: ui.View<Msg>, key: str, p: Palette, pct: f32, bar_w: f32, fill_color: ui.Color) {
+    let clamped = if pct < 0.0 { 0.0 } else if pct > 1.0 { 1.0 } else { pct }
+    let fill_w = bar_w * clamped
+    let track_st = v.style(ui.Style {
+        bg: .Some(p.bg_deep),
+        corners: .Capsule,
+        clip_children: true,
+        border_w: 1.0,
+        border: .Some(p.border_soft),
+    })
+    let fill_st = v.style(ui.Style {
+        bg: .Some(fill_color),
+        corners: .Capsule,
+        animate: true,
+    })
+    v.col(key, ui.Box { w: .Fixed(bar_w), h: .Fixed(10.0), style: track_st }) { mut v =>
+        if fill_w > 1.0 {
+            v.rect("fill", ui.Box { w: .Fixed(fill_w), h: .Fill, style: fill_st })
+        }
+    }
+}
+
+pub fn cel_sheen_progress_bar<Msg>(mut v: ui.View<Msg>, key: str, p: Palette, pct: f32, bar_w: f32, active: bool) {
+    let clamped = if pct < 0.0 { 0.0 } else if pct > 1.0 { 1.0 } else { pct }
+    let fill_w = bar_w * clamped
+    let accent = p.accent
+    let sheen = p.accent_hover
+    let track = p.bg_deep
+    v.col(key, ui.Box { gap: 4.0 }) { mut v =>
+        progress_bar(mut v, "bar", p, clamped, bar_w, accent)
+        if active {
+            v.canvas("sheen", ui.Size { w: bar_w, h: 4.0 }, |mut c, _t| {
+                c.line(
+                    ui.canvas.Pt.new(0.0, 2.0),
+                    ui.canvas.Pt.new(if fill_w > 16.0 { fill_w } else { bar_w }, 2.0),
+                    ui.canvas.StrokeStyle {
+                        width: 3.0,
+                        ink: sheen,
+                        s0: 0.0,
+                        s1: 0.28,
+                        tail_feather_px: 18.0,
+                        drift: .Slide { period_ns: 1_350_000_000u64 },
+                    },
+                )
+                let _ = track
+            })
+        }
+    }
+}
+
+pub fn toast_banner<Msg>(mut v: ui.View<Msg>, key: str, p: Palette, text: str) {
+    let st = v.style(ui.Style {
+        bg: .Some(p.bg_elevated),
+        color: .Some(p.text_primary),
+        corners: .Capsule,
+        pad: ui.Insets.xy(16.0, 8.0),
+        border_w: 1.0,
+        border: .Some(p.accent),
+        shadow_blur: 20.0,
+        shadow_dy: 8.0,
+        shadow_alpha: if p.is_dark { 0.36 } else { 0.12 },
+        glass: .Pill,
+        font: ui.Font.sized(12.5, ui.FACE_MEDIUM),
+        animate: true,
+        fade_enter: true,
+        fade_exit: true,
+        enter_dy: 10.0,
+    })
+    v.text(key, text, st)
+}
+
+pub fn kv_row<Msg>(mut v: ui.View<Msg>, key: str, p: Palette, label: str, value: str) {
+    let k_st = v.style(ui.Style { color: .Some(p.text_secondary), font: ui.Font.sized(13.0, ui.FACE_REGULAR) })
+    let v_st = v.style(ui.Style { color: .Some(p.text_primary), font: ui.Font.sized(13.0, ui.FACE_MEDIUM) })
+    v.row(key, ui.Box { align: .Center, gap: SPACE_SM }) { mut v =>
+        v.text("k", label, k_st)
+        v.space()
+        v.text("v", value, v_st)
+    }
+}
+
+pub fn metric_tile<Msg>(mut v: ui.View<Msg>, key: str, p: Palette, label: str, value: str, sub: str) {
+    let tile_st = elevated_style(mut v, p)
+    let lbl_st = v.style(ui.Style { color: .Some(p.text_secondary), font: ui.Font.sized(12.0, ui.FACE_REGULAR) })
+    let val_st = v.style(ui.Style { color: .Some(p.text_primary), font: ui.Font.sized(18.0, ui.FACE_SEMIBOLD) })
+    let sub_st = v.style(ui.Style { color: .Some(p.text_muted), font: ui.Font.sized(11.5, ui.FACE_REGULAR) })
+    v.col(key, ui.Box { w: .Fill, gap: 4.0, style: tile_st }) { mut v =>
+        v.text("lbl", label, lbl_st)
+        v.text("val", value, val_st)
+        if !sub.is_empty() {
+            v.text("sub", sub, sub_st)
+        }
+    }
+}

@@ -1,0 +1,118 @@
+namespace huiyu_control
+
+// Pure VRAM priority-ordered residency scheduler matching
+// `runtime-rs/crates/huiyu-control/src/vram_scheduler.rs`.
+
+@derive(Copy, Eq, Show)
+pub enum VramPriority {
+    Foreground
+    CoexistingResident
+    BackgroundPrewarm
+}
+
+pub fn VramPriority.rank(p: VramPriority) -> u8 {
+    match p {
+        .Foreground => 0u8
+        .CoexistingResident => 1u8
+        .BackgroundPrewarm => 2u8
+    }
+}
+
+@derive(Copy, Eq, Show)
+pub enum VramConsumer {
+    SpeculativePrewarm
+    Upscaler
+    StandbyWorker
+    Interrogate
+    Voice(VoiceCoexistKind)
+    Llama
+    Comfy
+}
+
+pub fn VramConsumer.priority(c: VramConsumer) -> VramPriority {
+    match c {
+        .SpeculativePrewarm | .Upscaler | .StandbyWorker | .Interrogate => .BackgroundPrewarm
+        .Voice(_) | .Llama | .Comfy => .CoexistingResident
+    }
+}
+
+@derive(Copy, Eq, Show)
+pub struct VramResidentState {
+    pub upscaler_resident: bool = false
+    pub standby_worker_resident: bool = false
+    pub interrogate_gpu_resident: bool = false
+    pub voice_resident: Option<VoiceCoexistKind> = .None
+    pub llama_active: bool = false
+    pub comfy_active: bool = false
+}
+
+@derive(Copy, Eq, Show)
+pub struct VramDemand {
+    pub required_free_bytes: u64
+    pub allow_voice_coexist: bool
+    pub native_only: bool
+    pub is_foreground: bool
+}
+
+@derive(Eq, Show)
+pub struct ReclamationPlan {
+    pub evict: Vec<VramConsumer>
+    pub allow_background: bool
+}
+
+pub fn plan_reclamation(
+    snapshot: InferenceMemorySnapshot,
+    residents: VramResidentState,
+    demand: VramDemand,
+) -> ReclamationPlan {
+    if !demand.is_foreground {
+        let free_ok = demand.required_free_bytes == 0u64 || match snapshot.free_vram {
+            .Some(free) => free >= demand.required_free_bytes
+            .None => false
+        }
+        let allow_background = free_ok && !residents.llama_active && !residents.comfy_active
+        return ReclamationPlan {
+            evict: Vec.new<VramConsumer>(),
+            allow_background,
+        }
+    }
+
+    let evict = Vec.with_capacity<VramConsumer>(7u64)
+    evict.push(.SpeculativePrewarm)
+    if residents.llama_active {
+        evict.push(.Llama)
+    }
+    if residents.comfy_active || !demand.native_only {
+        evict.push(.Comfy)
+    }
+
+    let needs_headroom = demand.required_free_bytes > 0u64 && match snapshot.free_vram {
+        .Some(free) => free < demand.required_free_bytes
+        .None => true
+    }
+
+    if needs_headroom {
+        if residents.upscaler_resident {
+            evict.push(.Upscaler)
+        }
+        if residents.standby_worker_resident {
+            evict.push(.StandbyWorker)
+        }
+        if residents.interrogate_gpu_resident {
+            evict.push(.Interrogate)
+        }
+    }
+
+    if residents.voice_resident is .Some(voice_kind) {
+        let keep_voice = demand.allow_voice_coexist
+            && voice_coexist_keep_ok(voice_kind, snapshot, demand.required_free_bytes)
+        if !keep_voice {
+            evict.push(.Voice(voice_kind))
+        }
+    }
+
+    ReclamationPlan {
+        evict,
+        allow_background: false,
+    }
+}

@@ -1,0 +1,16 @@
+Package {
+    name: "huiyu_gpu_ffi"
+    version: "0.1.0"
+    entry: "huiyu_gpu_ffi.main"
+    caps: [.Clock, .Env, .Stdio]
+    deps: [
+        Dep { name: "huiyu_control", caps: [] }
+    ]
+    ffi: Ffi {
+        symbols: ["huiyu_gpu_*", "huiyu_screen_*", "huiyu_h3_*"]
+        windows: Link {
+            c_sources: ["src/gpu_shim.c"]
+            libs: ["kernel32"]
+        }
+    }
+}

@@ -1,5 +1,6 @@
 import type { DesktopCommands } from '../../../types/runtime.generated'
 import { tPlatformCore } from '../../i18n/platformCore.ts'
+import { bloodShellHostApi } from './bloodShellAdapter.ts'
 
 /** Exact bundled application origins; a hostname substring never grants access. */
 const NATIVE_DESKTOP_ORIGINS: readonly string[] = Object.freeze([
@@ -24,7 +25,8 @@ export function hostApi(): DesktopHostApi | undefined {
   const host = (window as Window & { __TAURI__?: DesktopHostApi }).__TAURI__
   // No event bridge is a failed subscription, not proof that this is a web
   // window. Keep the real invocation channel and require the same handshake.
-  return host && !host.event ? { core: host.core, window: host.window, event: unavailableEvents } : host
+  if (host) return !host.event ? { core: host.core, window: host.window, event: unavailableEvents } : host
+  return bloodShellHostApi()
 }
 /** Synchronous host identity is available even before the workspace handshake. */
 export function isDesktopHost(): boolean {

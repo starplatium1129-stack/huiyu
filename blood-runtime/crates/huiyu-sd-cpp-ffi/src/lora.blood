@@ -1,0 +1,120 @@
+namespace huiyu_sd_cpp_ffi
+
+// Pure Blood LoRA specification validator matching
+// `runtime-rs/crates/huiyu-sd-cpp/src/worker/ffi.rs::extend_loras`.
+
+pub const MAX_REGISTERED_LORAS: u64 = 8u64
+
+@derive(std.Json, Eq, Show)
+pub struct LoraSpec {
+    pub path: str
+    pub multiplier: f64 = 0.8f64
+}
+
+priv fn is_ascii_alpha(b: u8) -> bool {
+    (b >= 65u8 && b <= 90u8) || (b >= 97u8 && b <= 122u8)
+}
+
+priv fn is_safe_stem_byte(b: u8) -> bool {
+    is_ascii_alpha(b) || (b >= 48u8 && b <= 57u8) || b == 95u8 || b == 45u8
+}
+
+priv fn is_abs_windows_path(p: str) -> bool {
+    if p.len() < 4u64 {
+        return false
+    }
+    let d = p.byte(0u64)
+    let sep = p.byte(2u64)
+    is_ascii_alpha(d) && p.byte(1u64) == 58u8 && (sep == 92u8 || sep == 47u8)
+}
+
+priv fn extract_basename(p: str) -> str {
+    let last_sep = 0u64
+    let found = false
+    for i in 0u64..p.len() {
+        let b = p.byte(i)
+        if b == 92u8 || b == 47u8 {
+            last_sep = i
+            found = true
+        }
+    }
+    if found {
+        p[(last_sep + 1u64)..p.len()].clone()
+    } else {
+        p.clone()
+    }
+}
+
+priv fn has_parent_dir_segment(p: str) -> bool {
+    let n = p.len()
+    let i = 0u64
+    while i < n {
+        let start = i
+        while i < n && p.byte(i) != 92u8 && p.byte(i) != 47u8 {
+            i += 1u64
+        }
+        let seg_len = i - start
+        if seg_len == 2u64 && p.byte(start) == 46u8 && p.byte(start + 1u64) == 46u8 {
+            return true
+        }
+        i += 1u64
+    }
+    false
+}
+
+/// Validates a single LoRA path and multiplier against `runtime-rs` safety invariants.
+pub fn validate_lora_spec(spec: LoraSpec) fails { SdError } {
+    let p = spec.path
+    if p.is_empty() || p.len() > 240u64 {
+        fail SdError { code: 400i32, message: "lora path length invalid" }
+    }
+    if !is_abs_windows_path(p) || has_parent_dir_segment(p) {
+        fail SdError { code: 400i32, message: "lora path must be absolute without parent traversal" }
+    }
+    if p.contains("|") || p.contains(";") || p.contains("\"") {
+        fail SdError { code: 400i32, message: "lora path contains forbidden delimiter" }
+    }
+    let base = extract_basename(p)
+    let suffix = ".safetensors"
+    if !base.ends_with(suffix) || base.len() <= suffix.len() {
+        fail SdError { code: 400i32, message: "lora file must end with .safetensors" }
+    }
+    let stem_len = base.len() - suffix.len()
+    if stem_len == 0u64 || stem_len > 100u64 {
+        fail SdError { code: 400i32, message: "lora filename stem length out of range" }
+    }
+    for i in 0u64..stem_len {
+        if !is_safe_stem_byte(base.byte(i)) {
+            fail SdError { code: 400i32, message: "lora filename stem must be ASCII alphanumeric, _ or -" }
+        }
+    }
+    if spec.multiplier < -4.0f64 || spec.multiplier > 4.0f64 {
+        fail SdError { code: 400i32, message: "lora multiplier must be in [-4.0, 4.0]" }
+    }
+}
+
+/// Validates a LoRA batch (<= 8 entries, no duplicate filenames) and encodes into the
+/// compact `path|multiplier;...` wire string accepted by the C worker shim.
+pub fn encode_loras_wire(loras: [LoraSpec]) -> str fails { SdError } {
+    if loras.len() == 0u64 {
+        return ""
+    }
+    if loras.len() > MAX_REGISTERED_LORAS {
+        fail SdError { code: 400i32, message: "at most 8 LoRAs supported per render" }
+    }
+    let out = std.bytes.Bytes.with_capacity(loras.len() * 96u64)
+    for i in 0u64..loras.len() {
+        validate_lora_spec(loras[i])?
+        if i > 0u64 {
+            out.push_byte(59u8)
+        }
+        out.push_str(loras[i].path)
+        out.push_byte(124u8)
+        out.push_str("${loras[i].multiplier}")
+    }
+    try {
+        out.to_str()?
+    } catch {
+        std.Malformed { .. } => fail SdError { code: 400i32, message: "invalid utf-8 in lora wire" }
+    }
+}

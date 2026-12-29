@@ -1,0 +1,339 @@
+namespace huiyu_workspace_core
+
+// Pure zero-DOM lossless JSON object utilities for workspace artworks, settings, and tasks.
+// Preserves all unknown and legacy fields byte-for-byte on merge/patch without dropping keys.
+
+priv fn skip_ws(bs: [u8], start: u64) -> u64 {
+    let i = start
+    while i < bs.len() {
+        let b = bs[i]
+        if b == ' ' || b == '\t' || b == '\r' || b == '\n' {
+            i += 1u64
+        } else {
+            break
+        }
+    }
+    i
+}
+
+priv fn skip_json_string(bs: [u8], start: u64) -> Option<u64> {
+    if start >= bs.len() || bs[start] != '"' { return .None }
+    let i = start + 1u64
+    while i < bs.len() {
+        let b = bs[i]
+        if b == '\\' {
+            if i + 1u64 >= bs.len() { return .None }
+            i += 2u64
+        } else if b == '"' {
+            return .Some(i + 1u64)
+        } else {
+            i += 1u64
+        }
+    }
+    .None
+}
+
+priv fn skip_json_value(bs: [u8], start: u64) -> Option<u64> {
+    let i = skip_ws(bs, start)
+    if i >= bs.len() { return .None }
+    let b = bs[i]
+    if b == '"' {
+        return skip_json_string(bs, i)
+    }
+    if b == '{' || b == '[' {
+        let depth: u64 = 1u64
+        let j = i + 1u64
+        while j < bs.len() && depth > 0u64 {
+            let c = bs[j]
+            if c == '"' {
+                let .Some(next) = skip_json_string(bs, j) else { return .None }
+                j = next
+            } else if c == '{' || c == '[' {
+                depth += 1u64
+                j += 1u64
+            } else if c == '}' || c == ']' {
+                depth -= 1u64
+                j += 1u64
+            } else {
+                j += 1u64
+            }
+        }
+        return if depth == 0u64 { .Some(j) } else { .None }
+    }
+    let j = i
+    while j < bs.len() {
+        let c = bs[j]
+        if c == ',' || c == '}' || c == ']' || c == ' ' || c == '\t' || c == '\r' || c == '\n' {
+            break
+        }
+        j += 1u64
+    }
+    if j > i { .Some(j) } else { .None }
+}
+
+@derive(Eq, Show)
+pub struct JsonFieldSlice {
+    pub key: str
+    pub raw_value: str
+}
+
+/// Parses top-level fields of a JSON object into ordered `(key, raw_value)` slices.
+pub fn parse_object_fields(obj_json: str) -> Option<Vec<JsonFieldSlice>> {
+    let bs = std.bytes.of_str(obj_json)
+    let i = skip_ws(bs, 0u64)
+    if i >= bs.len() || bs[i] != '{' { return .None }
+    i += 1u64
+    let out: Vec<JsonFieldSlice> = []
+    while i < bs.len() {
+        i = skip_ws(bs, i)
+        if i >= bs.len() { return .None }
+        if bs[i] == '}' { return .Some(out) }
+        if bs[i] == ',' {
+            i += 1u64
+            continue
+        }
+        let .Some(key_end) = skip_json_string(bs, i) else { return .None }
+        let key_raw = obj_json[i..key_end].clone()
+        let key_opt: Option<str> = try {
+            .Some(std.json.decode<str>(key_raw)?)
+        } catch {
+            std.json.Bad { .. } => .None
+        }
+        let .Some(key) = key_opt else { return .None }
+        i = skip_ws(bs, key_end)
+        if i >= bs.len() || bs[i] != ':' { return .None }
+        i = skip_ws(bs, i + 1u64)
+        let .Some(val_end) = skip_json_value(bs, i) else { return .None }
+        out.push(JsonFieldSlice {
+            key,
+            raw_value: obj_json[i..val_end].clone(),
+        })
+        i = val_end
+    }
+    .None
+}
+
+/// Extracts the exact raw JSON slice for a top-level key.
+pub fn extract_raw_field(obj_json: str, target_key: str) -> Option<str> {
+    let .Some(fields) = parse_object_fields(obj_json) else { return .None }
+    for i in 0u64..fields.len() {
+        if fields[i].key == target_key {
+            return .Some(fields[i].raw_value.clone())
+        }
+    }
+    .None
+}
+
+pub fn extract_str_field(obj_json: str, target_key: str) -> Option<str> {
+    let .Some(raw) = extract_raw_field(obj_json, target_key) else { return .None }
+    try {
+        .Some(std.json.decode<str>(raw)?)
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+}
+
+pub fn extract_bool_field(obj_json: str, target_key: str) -> Option<bool> {
+    let .Some(raw) = extract_raw_field(obj_json, target_key) else { return .None }
+    let t = raw.trim()
+    if t == "true" { .Some(true) } else if t == "false" { .Some(false) } else { .None }
+}
+
+pub fn extract_i64_field(obj_json: str, target_key: str) -> Option<i64> {
+    let .Some(raw) = extract_raw_field(obj_json, target_key) else { return .None }
+    try {
+        .Some(std.num.parse_i64(raw.trim())?)
+    } catch {
+        std.Malformed { .. } => .None
+        std.Overflow { .. } => .None
+    }
+}
+
+pub fn extract_u64_field(obj_json: str, target_key: str) -> Option<u64> {
+    let .Some(raw) = extract_raw_field(obj_json, target_key) else { return .None }
+    try {
+        .Some(std.num.parse_u64(raw.trim())?)
+    } catch {
+        std.Malformed { .. } => .None
+        std.Overflow { .. } => .None
+    }
+}
+
+pub fn extract_str_array_field(obj_json: str, target_key: str) -> Vec<str> {
+    let .Some(raw) = extract_raw_field(obj_json, target_key) else { return [] }
+    try {
+        std.json.decode<Vec<str>>(raw)?
+    } catch {
+        std.json.Bad { .. } => []
+    }
+}
+
+/// Lossless shallow+recursive merge of JSON object `patch_json` onto `base_json`.
+/// Unknown/legacy fields in `base_json` are strictly preserved verbatim.
+/// Setting a field to `null` in `patch_json` sets it to `null` (preserving key if needed)
+/// unless `delete_nulls` is true.
+pub fn merge_json_objects(base_json: str, patch_json: str, delete_nulls: bool) -> str {
+    let .Some(base_fields) = parse_object_fields(base_json) else { return patch_json.clone() }
+    let .Some(patch_fields) = parse_object_fields(patch_json) else { return base_json.clone() }
+
+    let patch_map: Map<str, str> = Map.new()
+    for i in 0u64..patch_fields.len() {
+        patch_map.insert(patch_fields[i].key.clone(), patch_fields[i].raw_value.clone())
+    }
+
+    let seen: Set<str> = Set.new()
+    let out = std.bytes.Bytes.with_capacity(base_json.len() + patch_json.len() + 16u64)
+    out.push_byte('{')
+    let emitted: u64 = 0u64
+
+    for i in 0u64..base_fields.len() {
+        let k = base_fields[i].key
+        let v = base_fields[i].raw_value
+        let _ = seen.insert(k.clone())
+        let final_v = match patch_map.lookup(k) {
+            .Some(pv) => {
+                if delete_nulls && pv.trim() == "null" {
+                    continue
+                }
+                let base_trim = v.trim()
+                let patch_trim = pv.trim()
+                if base_trim.starts_with("{") && patch_trim.starts_with("{") {
+                    merge_json_objects(base_trim, patch_trim, delete_nulls)
+                } else {
+                    pv.clone()
+                }
+            }
+            .None => v.clone()
+        }
+        if emitted > 0u64 { out.push_byte(',') }
+        out.push_str(std.json.encode(k))
+        out.push_byte(':')
+        out.push_str(final_v)
+        emitted += 1u64
+    }
+
+    for i in 0u64..patch_fields.len() {
+        let k = patch_fields[i].key
+        if seen.contains(k) { continue }
+        let pv = patch_fields[i].raw_value
+        if delete_nulls && pv.trim() == "null" { continue }
+        if emitted > 0u64 { out.push_byte(',') }
+        out.push_str(std.json.encode(k))
+        out.push_byte(':')
+        out.push_str(pv)
+        emitted += 1u64
+    }
+
+    out.push_byte('}')
+    try { out.to_str()? } catch { std.Malformed { .. } => base_json.clone() }
+}
+
+/// Builds a lowercased full-text search projection string from an artwork JSON body.
+pub fn build_artwork_search_text(body_json: str) -> str {
+    let buf = std.bytes.Bytes.with_capacity(256u64)
+    let keys: [str; 12] = [
+        "title",
+        "name",
+        "prompt",
+        "positivePrompt",
+        "negativePrompt",
+        "characterName",
+        "characterId",
+        "model",
+        "modelId",
+        "checkpoint",
+        "notes",
+        "memo",
+    ]
+    for i in 0u64..12u64 {
+        if extract_str_field(body_json, keys[i]) is .Some(v) {
+            let trimmed = v.trim()
+            if !trimmed.is_empty() {
+                if !buf.is_empty() { buf.push_byte(' ') }
+                buf.push_str(trimmed)
+            }
+        }
+    }
+    let tag_keys: [str; 3] = ["tags", "collectionTags", "userTags"]
+    for i in 0u64..3u64 {
+        let tags = extract_str_array_field(body_json, tag_keys[i])
+        for j in 0u64..tags.len() {
+            let trimmed = tags[j].trim()
+            if !trimmed.is_empty() {
+                if !buf.is_empty() { buf.push_byte(' ') }
+                buf.push_str(trimmed)
+            }
+        }
+    }
+    // Also inspect nested `recipe` or `metadata` for prompt/model/character tags
+    let nested_keys: [str; 2] = ["recipe", "metadata"]
+    for i in 0u64..2u64 {
+        if extract_raw_field(body_json, nested_keys[i]) is .Some(sub) {
+            if sub.trim().starts_with("{") {
+                for j in 0u64..6u64 {
+                    if extract_str_field(sub, keys[j]) is .Some(v) {
+                        let trimmed = v.trim()
+                        if !trimmed.is_empty() {
+                            if !buf.is_empty() { buf.push_byte(' ') }
+                            buf.push_str(trimmed)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let raw = buf.to_str() catch { std.Malformed { .. } => body_json.clone() }
+    ascii_to_lower(raw)
+}
+
+pub fn ascii_to_lower(s: str) -> str {
+    let bs = std.bytes.of_str(s)
+    let out = std.bytes.Bytes.with_capacity(bs.len())
+    for i in 0u64..bs.len() {
+        let b = bs[i]
+        if b >= 'A' && b <= 'Z' {
+            out.push_byte(b + 32u8)
+        } else {
+            out.push_byte(b)
+        }
+    }
+    try { out.to_str()? } catch { std.Malformed { .. } => s }
+}
+
+/// Escapes an arbitrary user query term into a safe SQLite FTS5 double-quoted literal.
+pub fn fts5_quote_term(term: str) -> str {
+    let trimmed = term.trim()
+    if trimmed.is_empty() { return "" }
+    let out = std.bytes.Bytes.with_capacity(trimmed.len() + 4u64)
+    out.push_byte('"')
+    let bs = std.bytes.of_str(trimmed)
+    for i in 0u64..bs.len() {
+        let b = bs[i]
+        if b == '"' {
+            out.push_byte('"')
+            out.push_byte('"')
+        } else if b != 0u8 {
+            out.push_byte(b)
+        }
+    }
+    out.push_byte('"')
+    out.to_str() catch { std.Malformed { .. } => trimmed.clone() }
+}
+
+/// Normalizes a workspace ID key (`id_key`) from a JSON ID value (number or string).
+pub fn normalize_id_key(id_raw: str) -> (str, str, bool) {
+    let trimmed = id_raw.trim()
+    if trimmed.starts_with("\"") {
+        let decoded: Option<str> = try {
+            .Some(std.json.decode<str>(trimmed)?)
+        } catch {
+            std.json.Bad { .. } => .None
+        }
+        match decoded {
+            .Some(s) => ("s:${s}", std.json.encode(s), false)
+            .None => ("s:${trimmed}", std.json.encode(trimmed), false)
+        }
+    } else {
+        ("n:${trimmed}", trimmed.clone(), true)
+    }
+}

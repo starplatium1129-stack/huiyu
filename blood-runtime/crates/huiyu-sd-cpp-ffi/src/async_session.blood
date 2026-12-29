@@ -1,0 +1,650 @@
+namespace huiyu_sd_cpp_ffi
+
+// Non-blocking resident CUDA worker session wrapper (`linear struct SdAsyncSession`)
+// behind safe service `SdRuntime` so HTTP gateway crates never declare `ffi`.
+
+@derive(Copy, Eq, Show)
+pub enum AsyncJobState {
+    Idle
+    Queued
+    Loading
+    Running
+    Decoding
+    Completed
+    Cancelled
+    Failed
+}
+
+pub fn AsyncJobState.as_str(s: AsyncJobState) -> str {
+    match s {
+        .Idle => "idle"
+        .Queued => "queued"
+        .Loading => "loading"
+        .Running => "running"
+        .Decoding => "decoding"
+        .Completed => "completed"
+        .Cancelled => "cancelled"
+        .Failed => "failed"
+    }
+}
+
+pub fn AsyncJobState.is_terminal(s: AsyncJobState) -> bool {
+    match s {
+        .Completed | .Cancelled | .Failed => true
+        .Idle | .Queued | .Loading | .Running | .Decoding => false
+    }
+}
+
+priv fn decode_async_state(code: u64) -> AsyncJobState {
+    if code == 1u64 {
+        .Queued
+    } else if code == 2u64 {
+        .Loading
+    } else if code == 3u64 {
+        .Running
+    } else if code == 4u64 {
+        .Decoding
+    } else if code == 5u64 {
+        .Completed
+    } else if code == 6u64 {
+        .Cancelled
+    } else if code == 7u64 {
+        .Failed
+    } else {
+        .Idle
+    }
+}
+
+@derive(Eq, Show)
+pub struct AsyncJobPoll {
+    pub state: AsyncJobState
+    pub current_step: u64
+    pub total_steps: u64
+    pub width: u32
+    pub height: u32
+    pub sampling_ms: u64
+    pub vae_decode_ms: u64
+    pub cancel_ack_us: u64
+    pub load_ms: u64
+    pub cancel_requested: bool
+    pub preview_width: u32
+    pub preview_height: u32
+    pub preview_seq: u64
+    pub message: str
+}
+
+@derive(Eq, Show)
+pub struct AsyncSessionConfig {
+    pub runtime_dir: str
+    pub sd_dll_dir: str = ""
+    pub backend: str = "cuda0"
+    pub rng_type: str = "cpu"
+    pub diffusion_path: str
+    pub llm_path: str = ""
+    pub vae_path: str
+    pub tokenizer_path: str = ""
+    pub llm_vision_path: str = ""
+    pub clip_l_path: str = ""
+    pub t5xxl_path: str = ""
+    pub linear_type: str = ""
+    pub wtype: str = ""
+    pub max_vram: str = ""
+    pub params_backend: str = ""
+    pub disable_prefetch: bool = false
+    pub eager_load: bool = true
+    pub cond_cache_size: i32 = 32i32
+    pub sage_attn: bool = false
+    pub model_args: str = ""
+    // 28.3 MiB fits both 3072x3072 RGB8 (28,311,552 B) and 2048x2048 RGB8+Gray8 (16,777,216 B)
+    pub shm_bytes: u64 = 28311552u64
+}
+
+/// Compile-time linear handle owning the background CUDA coordinator thread,
+/// persistent `--sd-worker` child process, Named Pipe, and Pagefile SHM.
+pub linear struct SdAsyncSession {
+    priv raw: u64
+}
+
+@derive(Eq, Show)
+pub struct UpscaleConfig {
+    pub runtime_dir: str
+    pub backend: str = "cuda0"
+    pub model_path: str
+    pub tile_size: i32 = 128i32
+    pub conv_direct: bool = true
+}
+
+@derive(Eq, Show)
+pub struct UpscaleRgbOutput {
+    pub width: u32
+    pub height: u32
+    pub scale: i32
+    pub elapsed_ms: u64
+    pub rgb: Vec<u8>
+}
+
+/// Compile-time linear handle owning a loaded native `sd_upscaler` (MoSR 2x/4x or ESRGAN 4x).
+pub linear struct SdUpscaler {
+    priv raw: u64
+    pub scale: i32
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdRuntimeCapabilities {
+    pub has_cuda_backend: bool
+    pub has_vulkan_backend: bool
+    pub has_sd_dll: bool
+    pub has_upscaler_abi: bool
+    pub has_ref_tensors_abi: bool
+    pub has_video_sr_abi: bool
+    pub has_dgl_run_abi: bool = false
+    pub has_dgl_check_abi: bool = false
+}
+
+@derive(Eq, Show)
+pub struct SeedVr2DglRequest {
+    pub runtime_dir: str
+    pub backend: str = "cuda0"
+    pub dit_path: str
+    pub vae_path: str
+    pub input_path: str
+    pub output_path: str
+    pub is_video: bool = false
+    pub scale_factor: i32 = 2i32
+    pub window_size: i32 = 5i32
+    pub fps: i32 = 24i32
+    pub seed: i64 = 42i64
+    pub check_only: bool = false
+}
+
+@derive(Eq, Show)
+pub struct SnapRefRunRequest {
+    pub runtime_dir: str
+    pub backend: str = "cuda0"
+    pub diffusion_path: str = ""
+    pub llm_path: str = ""
+    pub vae_path: str = ""
+    pub snapref_path: str
+    pub snapref_mode: str = "cs"
+    pub snapref_strength: f64 = 1.0f64
+    pub snapref_mp: f64 = 0.25f64
+    pub prompt: str = ""
+    pub neg_prompt: str = ""
+    pub width: i32 = 832i32
+    pub height: i32 = 1216i32
+    pub steps: i32 = 8i32
+    pub cfg: f64 = 1.0f64
+    pub flow_shift: f64 = 3.0f64
+    pub seed: i64 = 42i64
+    pub ref1_w: u32 = 0u32
+    pub ref1_h: u32 = 0u32
+    pub ref2_w: u32 = 0u32
+    pub ref2_h: u32 = 0u32
+    pub check_only: bool = false
+}
+
+@derive(Eq, Show)
+pub struct SnapRefRgbOutput {
+    pub width: u32
+    pub height: u32
+    pub elapsed_ms: u64
+    pub rgb: Vec<u8>
+}
+
+/// Safe service boundary isolating `SdCppNative` inside `huiyu_sd_cpp_ffi`.
+pub service SdRuntime {
+    fn open_async(cfg: AsyncSessionConfig) -> SdAsyncSession fails { SdError }
+    fn submit_async(s: SdAsyncSession, cmd: WorkerCommand, init_rgb: [u8], mask_gray: [u8]) -> u64 fails { SdError }
+    fn prewarm_async(s: SdAsyncSession) -> u64 fails { SdError }
+    fn cancel_async(s: SdAsyncSession, seq: u64) -> bool
+    fn poll_async(s: SdAsyncSession, seq: u64) -> AsyncJobPoll fails { SdError }
+    fn read_pixels_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError }
+    fn read_preview_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError }
+    fn wait_done_async(s: SdAsyncSession, timeout_ms: u32) -> bool
+    fn close_async(move s: SdAsyncSession)
+    fn open_upscaler(cfg: UpscaleConfig) -> SdUpscaler fails { SdError }
+    fn run_upscaler(u: SdUpscaler, rgb_in: [u8], width: u32, height: u32) -> UpscaleRgbOutput fails { SdError }
+    fn close_upscaler(move u: SdUpscaler)
+    fn probe_capabilities(runtime_dir: str) -> SdRuntimeCapabilities
+    fn run_seedvr2_dgl(req: SeedVr2DglRequest) -> u64 fails { SdError }
+    fn run_snapref_v3(req: SnapRefRunRequest, ref1_rgb: [u8], ref2_rgb: [u8]) -> SnapRefRgbOutput fails { SdError }
+    fn rcas_rgb8(rgb: [u8], width: u32, height: u32, strength: f32) -> Vec<u8> fails { SdError }
+    fn resize_lanczos3_rgb8(rgb: [u8], src_w: u32, src_h: u32, dst_w: u32, dst_h: u32) -> Vec<u8> fails { SdError }
+    fn resize_nearest_gray8(gray: [u8], src_w: u32, src_h: u32, dst_w: u32, dst_h: u32) -> Vec<u8> fails { SdError }
+    fn fit_canvas_rgb8(rgb: [u8], src_w: u32, src_h: u32, dst_w: u32, dst_h: u32) -> Vec<u8> fails { SdError }
+    fn dilate_mask_gray8(mask: [u8], width: u32, height: u32, passes: u32) -> Vec<u8> fails { SdError }
+    fn prepare_manual_mask_gray8(mask_rgb: [u8], mask_w: u32, mask_h: u32, target_w: u32, target_h: u32, grow: u32) -> Vec<u8> fails { SdError }
+    fn composite_inpaint_rgb8(generated_rgb: [u8], reference_rgb: [u8], mask_gray: [u8], width: u32, height: u32) -> Vec<u8> fails { SdError }
+}
+
+priv fn upscaler_cstr_to_str(buf: [u8]) -> str {
+    let end = buf.len()
+    for i in 0u64..buf.len() {
+        if buf[i] == 0u8 {
+            end = i
+            break
+        }
+    }
+    let s_opt: Option<str> = try { .Some(std.text.from_utf8_slice(buf[0u64..end])?) } catch { std.Malformed { .. } => .None }
+    s_opt ?? ""
+}
+
+pub layer SdRuntime.Native: SdRuntime needs { SdCppNative } {
+    fn open_async(cfg: AsyncSessionConfig) -> SdAsyncSession fails { SdError } {
+        let out: [u64; 1] = [0u64]
+        let base = WorkerLaunchBase {
+            runtime_dir: cfg.runtime_dir.clone(),
+            sd_dll_dir: cfg.sd_dll_dir.clone(),
+            backend: cfg.backend.clone(),
+            rng_type: cfg.rng_type.clone(),
+            diffusion_path: cfg.diffusion_path.clone(),
+            llm_path: cfg.llm_path.clone(),
+            vae_path: cfg.vae_path.clone(),
+            tokenizer_path: cfg.tokenizer_path.clone(),
+            llm_vision_path: cfg.llm_vision_path.clone(),
+            clip_l_path: cfg.clip_l_path.clone(),
+            t5xxl_path: cfg.t5xxl_path.clone(),
+            linear_type: cfg.linear_type.clone(),
+            wtype: cfg.wtype.clone(),
+            max_vram: cfg.max_vram.clone(),
+            params_backend: cfg.params_backend.clone(),
+            disable_prefetch: cfg.disable_prefetch,
+            eager_load: cfg.eager_load,
+            cond_cache_size: cfg.cond_cache_size,
+            sage_attn: cfg.sage_attn,
+            model_args: cfg.model_args.clone(),
+        }
+        let base_json = std.json.encode(base)
+        let rc = provide { std.mem.Arena } {
+            let c_base = try { std.ffi.CStr.from_str(base_json)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad launch_base_json" } }
+            SdCppNative.async_create(c_base, cfg.shm_bytes, mut out)
+        }
+        if rc != 0i32 || out[0] == 0u64 {
+            fail SdError { code: rc, message: "failed to open async sd session (rc=${rc})" }
+        }
+        SdAsyncSession { raw: out[0] }
+    }
+
+    fn submit_async(s: SdAsyncSession, cmd: WorkerCommand, init_rgb: [u8], mask_gray: [u8]) -> u64 fails { SdError } {
+        let out_seq: [u64; 1] = [0u64]
+        let dummy: [u8; 1] = [0u8]
+        let init_view: [u8] = if init_rgb.len() > 0u64 { init_rgb } else { dummy }
+        let mask_view: [u8] = if mask_gray.len() > 0u64 { mask_gray } else { dummy }
+        let cmd_json = std.json.encode(cmd)
+        let rc = provide { std.mem.Arena } {
+            let c_json = try { std.ffi.CStr.from_str(cmd_json)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad cmd_json" } }
+            SdCppNative.async_submit(
+                s.raw,
+                cmd.width,
+                cmd.height,
+                cmd.steps,
+                0i32,
+                c_json,
+                init_view,
+                init_rgb.len(),
+                mask_view,
+                mask_gray.len(),
+                mut out_seq,
+            )
+        }
+        if rc == -10i32 {
+            fail SdError { code: 409i32, message: "CUDA worker is busy with an active render" }
+        }
+        if rc == -11i32 || rc == -12i32 || rc == -13i32 {
+            fail SdError { code: 400i32, message: "requested dimensions or init/mask buffer invalid" }
+        }
+        if rc != 0i32 || out_seq[0] == 0u64 {
+            fail SdError { code: rc, message: "async_submit failed (rc=${rc})" }
+        }
+        out_seq[0]
+    }
+
+    fn prewarm_async(s: SdAsyncSession) -> u64 fails { SdError } {
+        let out_seq: [u64; 1] = [0u64]
+        let dummy: [u8; 1] = [0u8]
+        let rc = provide { std.mem.Arena } {
+            let c_empty = try { std.ffi.CStr.from_str("")? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad empty cstr" } }
+            SdCppNative.async_submit(
+                s.raw,
+                0i32,
+                0i32,
+                0i32,
+                1i32,
+                c_empty,
+                dummy,
+                0u64,
+                dummy,
+                0u64,
+                mut out_seq,
+            )
+        }
+        if rc == -10i32 {
+            fail SdError { code: 409i32, message: "CUDA worker is busy" }
+        }
+        if rc != 0i32 || out_seq[0] == 0u64 {
+            fail SdError { code: rc, message: "prewarm_async failed (rc=${rc})" }
+        }
+        out_seq[0]
+    }
+
+    fn cancel_async(s: SdAsyncSession, seq: u64) -> bool {
+        SdCppNative.async_cancel(s.raw, seq) == 0i32
+    }
+
+    fn poll_async(s: SdAsyncSession, seq: u64) -> AsyncJobPoll fails { SdError } {
+        let out13: [u64; 13] = [0u64; 13]
+        let msg_buf: [u8; 512] = [0u8; 512]
+        let msg_len: [i32; 1] = [0i32]
+        let rc = SdCppNative.async_poll(s.raw, seq, mut out13, mut msg_buf, 512i32, mut msg_len)
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "async_poll failed (rc=${rc})" }
+        }
+        let msg = if msg_len[0] > 0i32 {
+            decode_len_buf(msg_buf, msg_len[0])
+        } else {
+            ""
+        }
+        AsyncJobPoll {
+            state: decode_async_state(out13[0]),
+            current_step: out13[1],
+            total_steps: out13[2],
+            width: out13[3].to_u32(),
+            height: out13[4].to_u32(),
+            sampling_ms: out13[5],
+            vae_decode_ms: out13[6],
+            cancel_ack_us: out13[7],
+            load_ms: out13[8],
+            cancel_requested: out13[9] != 0u64,
+            preview_width: out13[10].to_u32(),
+            preview_height: out13[11].to_u32(),
+            preview_seq: out13[12],
+            message: msg,
+        }
+    }
+
+    fn read_pixels_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError } {
+        let buf = Vec.filled<u8>(byte_len, 0u8)
+        let rc = SdCppNative.async_read_pixels(s.raw, seq, mut buf.items.slice_mut(0u64, byte_len), byte_len)
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "async_read_pixels failed (rc=${rc})" }
+        }
+        buf
+    }
+
+    fn read_preview_async(s: SdAsyncSession, seq: u64, byte_len: u64) -> Vec<u8> fails { SdError } {
+        let buf = Vec.filled<u8>(byte_len, 0u8)
+        let rc = SdCppNative.async_read_preview(s.raw, seq, mut buf.items.slice_mut(0u64, byte_len), byte_len)
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "async_read_preview failed (rc=${rc})" }
+        }
+        buf
+    }
+
+    fn wait_done_async(s: SdAsyncSession, timeout_ms: u32) -> bool {
+        SdCppNative.async_wait_done(s.raw, timeout_ms) == 0i32
+    }
+
+    fn close_async(move s: SdAsyncSession) {
+        let SdAsyncSession { raw } = s
+        let _ = SdCppNative.async_close(raw)
+    }
+
+    fn open_upscaler(cfg: UpscaleConfig) -> SdUpscaler fails { SdError } {
+        let out_h: [u64; 1] = [0u64]
+        let out_scale: [i32; 1] = [0i32]
+        let err_buf = Vec.filled<u8>(512u64, 0u8)
+        let conv_d: i32 = if cfg.conv_direct { 1i32 } else { 0i32 }
+        let rc = provide { std.mem.Arena } {
+            let c_dir = try { std.ffi.CStr.from_str(cfg.runtime_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad runtime_dir" } }
+            let c_bk = try { std.ffi.CStr.from_str(cfg.backend)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad backend" } }
+            let c_mod = try { std.ffi.CStr.from_str(cfg.model_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad model_path" } }
+            SdCppNative.upscaler_open(
+                c_dir, c_bk, c_mod, cfg.tile_size, conv_d,
+                mut out_h, mut out_scale, mut err_buf.items.slice_mut(0u64, 512u64), 512i32,
+            )
+        }
+        if rc != 0i32 || out_h[0] == 0u64 {
+            let msg = upscaler_cstr_to_str(err_buf.view_of())
+            fail SdError { code: rc, message: if msg.is_empty() { "upscaler_open failed (rc=${rc})" } else { msg } }
+        }
+        SdUpscaler { raw: out_h[0], scale: out_scale[0] }
+    }
+
+    fn run_upscaler(u: SdUpscaler, rgb_in: [u8], width: u32, height: u32) -> UpscaleRgbOutput fails { SdError } {
+        if width == 0u32 || height == 0u32 || rgb_in.len() != width.to_u64() * height.to_u64() * 3u64 {
+            fail SdError { code: 400i32, message: "invalid input RGB dimensions for upscaler" }
+        }
+        let scale_u64 = u.scale.to_u64()
+        let out_cap = width.to_u64() * scale_u64 * height.to_u64() * scale_u64 * 3u64
+        let out_rgb = Vec.filled<u8>(out_cap, 0u8)
+        let out_w: [u32; 1] = [0u32]
+        let out_h: [u32; 1] = [0u32]
+        let out_ms: [u64; 1] = [0u64]
+        let err_buf = Vec.filled<u8>(512u64, 0u8)
+        let rc = SdCppNative.upscaler_run(
+            u.raw,
+            rgb_in,
+            width,
+            height,
+            mut out_rgb.items.slice_mut(0u64, out_cap),
+            out_cap,
+            mut out_w,
+            mut out_h,
+            mut out_ms,
+            mut err_buf.items.slice_mut(0u64, 512u64),
+            512i32,
+        )
+        if rc != 0i32 {
+            let msg = upscaler_cstr_to_str(err_buf.view_of())
+            fail SdError { code: rc, message: if msg.is_empty() { "upscaler_run failed (rc=${rc})" } else { msg } }
+        }
+        UpscaleRgbOutput {
+            width: out_w[0],
+            height: out_h[0],
+            scale: u.scale,
+            elapsed_ms: out_ms[0],
+            rgb: out_rgb,
+        }
+    }
+
+    fn close_upscaler(move u: SdUpscaler) {
+        let SdUpscaler { raw, scale: _ } = u
+        let _ = SdCppNative.upscaler_close(raw)
+    }
+
+    fn probe_capabilities(runtime_dir: str) -> SdRuntimeCapabilities {
+        let out: [u32; 1] = [0u32]
+        let _ = provide { std.mem.Arena } {
+            let c_opt: Option<std.ffi.CStr> = try { .Some(std.ffi.CStr.from_str(runtime_dir)?) } catch { std.Malformed { .. } => .None }
+            match c_opt {
+                .Some(c_dir) => SdCppNative.probe_capabilities(c_dir, mut out)
+                .None => -1i32
+            }
+        }
+        let f = out[0]
+        SdRuntimeCapabilities {
+            has_cuda_backend: (f & 1u32) != 0u32,
+            has_vulkan_backend: (f & 2u32) != 0u32,
+            has_sd_dll: (f & 4u32) != 0u32,
+            has_upscaler_abi: (f & 8u32) != 0u32,
+            has_ref_tensors_abi: (f & 16u32) != 0u32,
+            has_video_sr_abi: (f & 32u32) != 0u32,
+            has_dgl_run_abi: (f & 64u32) != 0u32,
+            has_dgl_check_abi: (f & 128u32) != 0u32,
+        }
+    }
+
+    fn run_seedvr2_dgl(req: SeedVr2DglRequest) -> u64 fails { SdError } {
+        let out_ms: [u64; 1] = [0u64]
+        let err_buf = Vec.filled<u8>(512u64, 0u8)
+        let is_vid: i32 = if req.is_video { 1i32 } else { 0i32 }
+        let chk_only: i32 = if req.check_only { 1i32 } else { 0i32 }
+        let rc = provide { std.mem.Arena } {
+            let c_dir = try { std.ffi.CStr.from_str(req.runtime_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad runtime_dir" } }
+            let c_bk = try { std.ffi.CStr.from_str(req.backend)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad backend" } }
+            let c_dit = try { std.ffi.CStr.from_str(req.dit_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad dit_path" } }
+            let c_vae = try { std.ffi.CStr.from_str(req.vae_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad vae_path" } }
+            let c_in = try { std.ffi.CStr.from_str(req.input_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad input_path" } }
+            let c_out = try { std.ffi.CStr.from_str(req.output_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad output_path" } }
+            SdCppNative.seedvr2_dgl(
+                c_dir, c_bk, c_dit, c_vae, c_in, c_out,
+                is_vid, req.scale_factor, req.window_size, req.fps, req.seed, chk_only,
+                mut out_ms, mut err_buf.items.slice_mut(0u64, 512u64), 512i32,
+            )
+        }
+        if rc != 0i32 {
+            let msg = upscaler_cstr_to_str(err_buf.view_of())
+            fail SdError { code: rc, message: if msg.is_empty() { "seedvr2_dgl failed (rc=${rc})" } else { msg } }
+        }
+        out_ms[0]
+    }
+
+    fn run_snapref_v3(req: SnapRefRunRequest, ref1_rgb: [u8], ref2_rgb: [u8]) -> SnapRefRgbOutput fails { SdError } {
+        let out_cap: u64 = if req.check_only {
+            16u64
+        } else {
+            let w_u64 = if req.width > 0i32 { req.width.to_u64() } else { 832u64 }
+            let h_u64 = if req.height > 0i32 { req.height.to_u64() } else { 1216u64 }
+            w_u64 * h_u64 * 3u64
+        }
+        let out_rgb = Vec.filled<u8>(out_cap, 0u8)
+        let out_w: [u32; 1] = [0u32]
+        let out_h: [u32; 1] = [0u32]
+        let out_ms: [u64; 1] = [0u64]
+        let err_buf = Vec.filled<u8>(512u64, 0u8)
+        let dummy: [u8; 1] = [0u8]
+        let r1_view: [u8] = if ref1_rgb.len() > 0u64 { ref1_rgb } else { dummy }
+        let r2_view: [u8] = if ref2_rgb.len() > 0u64 { ref2_rgb } else { dummy }
+        let r1_w: u32 = if ref1_rgb.len() > 0u64 { req.ref1_w } else { 0u32 }
+        let r1_h: u32 = if ref1_rgb.len() > 0u64 { req.ref1_h } else { 0u32 }
+        let r2_w: u32 = if ref2_rgb.len() > 0u64 { req.ref2_w } else { 0u32 }
+        let r2_h: u32 = if ref2_rgb.len() > 0u64 { req.ref2_h } else { 0u32 }
+        let chk_only: i32 = if req.check_only { 1i32 } else { 0i32 }
+        let rc = provide { std.mem.Arena } {
+            let c_dir = try { std.ffi.CStr.from_str(req.runtime_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad runtime_dir" } }
+            let c_bk = try { std.ffi.CStr.from_str(req.backend)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad backend" } }
+            let c_diff = try { std.ffi.CStr.from_str(req.diffusion_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad diffusion_path" } }
+            let c_llm = try { std.ffi.CStr.from_str(req.llm_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad llm_path" } }
+            let c_vae = try { std.ffi.CStr.from_str(req.vae_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad vae_path" } }
+            let c_snap = try { std.ffi.CStr.from_str(req.snapref_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad snapref_path" } }
+            let c_mode = try { std.ffi.CStr.from_str(req.snapref_mode)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad snapref_mode" } }
+            let c_prompt = try { std.ffi.CStr.from_str(req.prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad prompt" } }
+            let c_neg = try { std.ffi.CStr.from_str(req.neg_prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad neg_prompt" } }
+            SdCppNative.snapref_run(
+                c_dir, c_bk, c_diff, c_llm, c_vae, c_snap, c_mode,
+                req.snapref_strength, req.snapref_mp,
+                c_prompt, c_neg, req.width, req.height, req.steps, req.cfg, req.flow_shift, req.seed,
+                r1_view, r1_w, r1_h, r2_view, r2_w, r2_h, chk_only,
+                mut out_rgb.items.slice_mut(0u64, out_cap), out_cap,
+                mut out_w, mut out_h, mut out_ms, mut err_buf.items.slice_mut(0u64, 512u64), 512i32,
+            )
+        }
+        if rc != 0i32 {
+            let msg = upscaler_cstr_to_str(err_buf.view_of())
+            fail SdError { code: rc, message: if msg.is_empty() { "snapref_run failed (rc=${rc})" } else { msg } }
+        }
+        SnapRefRgbOutput {
+            width: out_w[0],
+            height: out_h[0],
+            elapsed_ms: out_ms[0],
+            rgb: if req.check_only { Vec.new<u8>() } else { out_rgb },
+        }
+    }
+
+    fn rcas_rgb8(rgb: [u8], width: u32, height: u32, strength: f32) -> Vec<u8> fails { SdError } {
+        let byte_len = width.to_u64() * height.to_u64() * 3u64
+        if width == 0u32 || height == 0u32 || rgb.len() != byte_len {
+            fail SdError { code: 400i32, message: "invalid RGB8 buffer dimensions for RCAS" }
+        }
+        let out = Vec.filled<u8>(byte_len, 0u8)
+        let rc = SdCppNative.rcas_rgb8(rgb, mut out.items.slice_mut(0u64, byte_len), width, height, 3u32, strength)
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "rcas_rgb8 failed (rc=${rc})" }
+        }
+        out
+    }
+
+    fn resize_lanczos3_rgb8(rgb: [u8], src_w: u32, src_h: u32, dst_w: u32, dst_h: u32) -> Vec<u8> fails { SdError } {
+        let in_len = src_w.to_u64() * src_h.to_u64() * 3u64
+        if src_w == 0u32 || src_h == 0u32 || dst_w == 0u32 || dst_h == 0u32 || rgb.len() != in_len {
+            fail SdError { code: 400i32, message: "invalid RGB8 dimensions for Lanczos3 resize" }
+        }
+        let out_len = dst_w.to_u64() * dst_h.to_u64() * 3u64
+        let out = Vec.filled<u8>(out_len, 0u8)
+        let rc = SdCppNative.resize_lanczos3_rgb8(rgb, src_w, src_h, mut out.items.slice_mut(0u64, out_len), dst_w, dst_h)
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "resize_lanczos3_rgb8 failed (rc=${rc})" }
+        }
+        out
+    }
+
+    fn resize_nearest_gray8(gray: [u8], src_w: u32, src_h: u32, dst_w: u32, dst_h: u32) -> Vec<u8> fails { SdError } {
+        let in_len = src_w.to_u64() * src_h.to_u64()
+        if src_w == 0u32 || src_h == 0u32 || dst_w == 0u32 || dst_h == 0u32 || gray.len() != in_len {
+            fail SdError { code: 400i32, message: "invalid Gray8 dimensions for nearest resize" }
+        }
+        let out_len = dst_w.to_u64() * dst_h.to_u64()
+        let out = Vec.filled<u8>(out_len, 0u8)
+        let rc = SdCppNative.resize_nearest_gray8(gray, src_w, src_h, mut out.items.slice_mut(0u64, out_len), dst_w, dst_h)
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "resize_nearest_gray8 failed (rc=${rc})" }
+        }
+        out
+    }
+
+    fn fit_canvas_rgb8(rgb: [u8], src_w: u32, src_h: u32, dst_w: u32, dst_h: u32) -> Vec<u8> fails { SdError } {
+        let in_len = src_w.to_u64() * src_h.to_u64() * 3u64
+        if src_w == 0u32 || src_h == 0u32 || dst_w == 0u32 || dst_h == 0u32 || rgb.len() != in_len {
+            fail SdError { code: 400i32, message: "invalid RGB8 dimensions for fit_canvas_rgb8" }
+        }
+        let out_len = dst_w.to_u64() * dst_h.to_u64() * 3u64
+        let out = Vec.filled<u8>(out_len, 0u8)
+        let rc = SdCppNative.fit_canvas_rgb8(rgb, src_w, src_h, mut out.items.slice_mut(0u64, out_len), dst_w, dst_h)
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "fit_canvas_rgb8 failed (rc=${rc})" }
+        }
+        out
+    }
+
+    fn dilate_mask_gray8(mask: [u8], width: u32, height: u32, passes: u32) -> Vec<u8> fails { SdError } {
+        let n = width.to_u64() * height.to_u64()
+        if width == 0u32 || height == 0u32 || mask.len() != n {
+            fail SdError { code: 400i32, message: "invalid Gray8 mask dimensions for dilate" }
+        }
+        let out = Vec.filled<u8>(n, 0u8)
+        let rc = SdCppNative.dilate_mask_gray8(mask, mut out.items.slice_mut(0u64, n), width, height, passes)
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "dilate_mask_gray8 failed (rc=${rc})" }
+        }
+        out
+    }
+
+    fn prepare_manual_mask_gray8(mask_rgb: [u8], mask_w: u32, mask_h: u32, target_w: u32, target_h: u32, grow: u32) -> Vec<u8> fails { SdError } {
+        let in_len = mask_w.to_u64() * mask_h.to_u64() * 3u64
+        if mask_w == 0u32 || mask_h == 0u32 || target_w == 0u32 || target_h == 0u32 || mask_rgb.len() != in_len {
+            fail SdError { code: 400i32, message: "invalid mask RGB8 dimensions" }
+        }
+        let out_len = target_w.to_u64() * target_h.to_u64()
+        let out = Vec.filled<u8>(out_len, 0u8)
+        let rc = SdCppNative.prepare_manual_mask_gray8(mask_rgb, mask_w, mask_h, target_w, target_h, grow, mut out.items.slice_mut(0u64, out_len))
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "prepare_manual_mask_gray8 failed (rc=${rc})" }
+        }
+        out
+    }
+
+    fn composite_inpaint_rgb8(generated_rgb: [u8], reference_rgb: [u8], mask_gray: [u8], width: u32, height: u32) -> Vec<u8> fails { SdError } {
+        let rgb_len = width.to_u64() * height.to_u64() * 3u64
+        let mask_len = width.to_u64() * height.to_u64()
+        if width == 0u32 || height == 0u32 || generated_rgb.len() != rgb_len || reference_rgb.len() != rgb_len || mask_gray.len() != mask_len {
+            fail SdError { code: 400i32, message: "invalid buffer dimensions for inpaint composite" }
+        }
+        let out = Vec.filled<u8>(rgb_len, 0u8)
+        let rc = SdCppNative.composite_inpaint_rgb8(generated_rgb, reference_rgb, mask_gray, width, height, mut out.items.slice_mut(0u64, rgb_len))
+        if rc != 0i32 {
+            fail SdError { code: rc, message: "composite_inpaint_rgb8 failed (rc=${rc})" }
+        }
+        out
+    }
+}

@@ -1,0 +1,936 @@
+namespace huiyu_http_slice
+
+// P1-3 Native Video & FFmpeg-NVENC Orchestration (route IDs 11301..11308):
+// - Pure-Blood `huiyu_media_core.probe_mp4_bytes` (zero-ffprobe ISOBMFF parser, ~115 ns)
+//   for MP4 probing and bit-exact stream-copy (`-c copy`) eligibility check across clip concat
+// - Pure-Blood `huiyu_media_core.AviLastFrameScanner` for AVI MJPEG tail-frame bypass
+// - Real FFmpeg 8 + NVIDIA NVENC (`h264_nvenc` P6 CQ24 / `libx264` fallback) encoding & concat
+//   guarded by linear `huiyu_gpu_ffi.VramLease`
+// - Native MiniMax H3 (`huiyu-h3.exe` SM89) + shared CUDA runtime discovery
+
+const ROUTE_VIDEO_STATUS: u32 = 11301u32
+const ROUTE_VIDEO_PROBE: u32 = 11302u32
+const ROUTE_VIDEO_EXPORT: u32 = 11303u32
+const ROUTE_VIDEO_CONCAT: u32 = 11304u32
+const ROUTE_VIDEO_LAST_FRAME: u32 = 11305u32
+const ROUTE_VIDEO_PROMPT_PREVIEW: u32 = 11306u32
+const ROUTE_VIDEO_UPLOAD_RAW: u32 = 11307u32
+const ROUTE_VIDEO_BOARD: u32 = 11308u32
+
+const NVENC_VRAM_RESERVE_BYTES: u64 = 384_000_000u64
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoT8Wire {
+    pub available: bool
+    pub reason: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoModelInfoWire {
+    pub id: str
+    pub label: str
+    pub family: str
+    pub ready: bool
+    pub runner_path: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoDefaultsWire {
+    pub model_id: str
+    pub quality: str
+    pub fps: u64
+    pub duration: u64
+    pub camera: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoStatusWireResponse {
+    pub ok: bool
+    pub provider: str
+    pub online: bool
+    pub pending: u64
+    pub max_pending: u64
+    pub ffmpeg_available: bool
+    pub nvenc_available: bool
+    pub hevc_nvenc_available: bool
+    pub h3_runner_present: bool
+    pub h3_runner_path: str
+    pub cuda_runtime_dir: str
+    pub models: Vec<VideoModelInfoWire>
+    pub defaults: VideoDefaultsWire
+    pub t8: VideoT8Wire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoProbeRequestWire {
+    pub path: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoProbeResponseWire {
+    pub ok: bool
+    pub engine: str
+    pub path: str
+    pub bytes: u64
+    pub width: u32
+    pub height: u32
+    pub timescale: u32
+    pub stts_delta: u32
+    pub fps: u64
+    pub has_audio: bool
+    pub audio_sample_rate: u32
+    pub audio_channels: u16
+    pub probe_us: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoExportRequestWire {
+    pub clip_paths: Vec<str> = []
+    pub image_path: str = ""
+    pub output_path: str = ""
+    pub prefer_nvenc: bool = true
+    pub width: u64 = 1280u64
+    pub height: u64 = 720u64
+    pub fps: u64 = 24u64
+    pub duration_sec: u64 = 2u64
+    pub test_pattern: bool = false
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoExportResponseWire {
+    pub ok: bool
+    pub output_path: str
+    pub bytes: u64
+    pub encoder: str
+    pub fast_copy: bool
+    pub width: u32
+    pub height: u32
+    pub fps: u64
+    pub elapsed_ms: u64
+    pub probe_valid: bool
+    pub active_leases_after: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoLastFrameRequestWire {
+    pub path: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoLastFrameResponseWire {
+    pub ok: bool
+    pub mode: str
+    pub frame_bytes: u64
+    pub elapsed_ms: u64
+    pub data_url: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoPromptPreviewReqWire {
+    pub prompt: str = ""
+    pub camera: str = "fixed"
+    pub motion: str = "medium"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoPromptPreviewRespWire {
+    pub ok: bool
+    pub prompt: str
+    pub camera: str
+    pub motion: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VideoUploadRespWire {
+    pub ok: bool
+    pub name: str
+    pub path: str
+    pub bytes: u64
+    pub sha256: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct StudioVideoTemplateWire {
+    pub id: str
+    pub version: u64
+    pub label: str
+    pub mode: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct StudioVideoBoardRespWire {
+    pub ok: bool
+    pub templates: Vec<StudioVideoTemplateWire>
+    pub runs: Vec<str>
+    pub nvenc_available: bool
+    pub h3_runner_present: bool
+}
+
+@derive(Copy, Eq, Show)
+pub struct FfmpegCaps {
+    pub available: bool
+    pub h264_nvenc: bool
+    pub hevc_nvenc: bool
+    pub libx264: bool
+}
+
+@derive(Copy, Eq, Show)
+pub struct VideoRuntimeState {
+    pub caps_probed: bool
+    pub caps: FfmpegCaps
+    pub exports_completed: u64
+    pub seq: u64
+}
+
+priv fn video_file_exists(path: str) -> bool needs { std.sys.Fs } {
+    if path.is_empty() { return false }
+    let st_opt: Option<std.sys.Stat> = try { .Some(std.sys.Fs.stat(path)?) } catch { std.sys.IoError { .. } => .None }
+    match st_opt {
+        .Some(st) => st.kind == .File
+        .None => false
+    }
+}
+
+priv fn video_dir_exists(path: str) -> bool needs { std.sys.Fs } {
+    if path.is_empty() { return false }
+    let st_opt: Option<std.sys.Stat> = try { .Some(std.sys.Fs.stat(path)?) } catch { std.sys.IoError { .. } => .None }
+    match st_opt {
+        .Some(st) => st.kind == .Dir
+        .None => false
+    }
+}
+
+priv fn video_list_dir(path: str) -> Vec<std.sys.DirEntry> needs { std.sys.Fs } {
+    if !video_dir_exists(path) { return [] }
+    try { std.sys.Fs.list(path)? } catch { std.sys.IoError { .. } => [] }
+}
+
+pub fn discover_h3_runner(models_dir: str) -> str needs { std.sys.Env, std.sys.Fs } {
+    if std.sys.Env.var("HUIYU_H3_BIN") is .Some(v) {
+        if video_file_exists(v) { return v }
+    }
+    let bases: Vec<str> = []
+    if !models_dir.is_empty() {
+        bases.push(std.path.join(std.path.join(models_dir, "_runners"), "h3-native"))
+    }
+    bases.push("E:\\code\\2\\lora\\AI\\inference\\models\\_runners\\h3-native")
+    for bi in 0u64..bases.len() {
+        let root = bases[bi].clone()
+        if !video_dir_exists(root) { continue }
+        let archs = video_list_dir(root)
+        for ai in 0u64..archs.len() {
+            let adir = std.path.join(root, archs[ai].name)
+            let direct = std.path.join(adir, "huiyu-h3.exe")
+            if video_file_exists(direct) { return direct }
+            let hashes = video_list_dir(adir)
+            for hi in 0u64..hashes.len() {
+                let cand = std.path.join(std.path.join(adir, hashes[hi].name), "huiyu-h3.exe")
+                if video_file_exists(cand) { return cand }
+            }
+        }
+    }
+    let pf_h3 = "C:\\Program Files\\AI-CG-Studio\\Tools\\h3\\native\\huiyu-h3.exe"
+    if video_file_exists(pf_h3) { return pf_h3 }
+    ""
+}
+
+priv fn dir_contains_cuda_dll(dir: str) -> bool needs { std.sys.Fs } {
+    let files = video_list_dir(dir)
+    for i in 0u64..files.len() {
+        let low = huiyu_workspace_core.ascii_to_lower(files[i].name)
+        if low.ends_with(".dll") { return true }
+    }
+    false
+}
+
+pub fn discover_shared_cuda_dir(models_dir: str) -> str needs { std.sys.Fs } {
+    let cands: Vec<str> = []
+    if !models_dir.is_empty() {
+        cands.push(std.path.join(std.path.join(models_dir, "_runners"), "cuda-runtime"))
+    }
+    cands.push("E:\\code\\2\\lora\\AI\\inference\\models\\_runners\\cuda-runtime")
+    for i in 0u64..cands.len() {
+        let root = cands[i].clone()
+        if !video_dir_exists(root) { continue }
+        if dir_contains_cuda_dll(root) { return root }
+        let subs = video_list_dir(root)
+        for si in 0u64..subs.len() {
+            let sub_dir = std.path.join(root, subs[si].name)
+            if video_dir_exists(sub_dir) && dir_contains_cuda_dll(sub_dir) {
+                return sub_dir
+            }
+        }
+    }
+    ""
+}
+
+pub fn parse_ffmpeg_encoders(stdout: str) -> FfmpegCaps {
+    FfmpegCaps {
+        available: !stdout.is_empty(),
+        h264_nvenc: stdout.contains("h264_nvenc"),
+        hevc_nvenc: stdout.contains("hevc_nvenc"),
+        libx264: stdout.contains("libx264"),
+    }
+}
+
+priv fn probe_ffmpeg_caps_live() -> FfmpegCaps needs { std.sys.Process } {
+    let cmd = std.sys.command("ffmpeg")
+    cmd.args.push("-hide_banner")
+    cmd.args.push("-encoders")
+    let out_opt: Option<std.sys.Output> = try {
+        .Some(std.sys.Process.run(cmd)?)
+    } catch {
+        std.sys.IoError { .. } => .None
+        std.sys.Nonzero { .. } => .None
+    }
+    match out_opt {
+        .Some(out) => parse_ffmpeg_encoders(out.stdout)
+        .None => FfmpegCaps { available: false, h264_nvenc: false, hevc_nvenc: false, libx264: false }
+    }
+}
+
+pub fn mp4_sig_fps(sig: huiyu_media_core.VideoSig) -> u64 {
+    if sig.stts_delta == 0u32 {
+        return 0u64
+    }
+    (sig.timescale.to_u64() + (sig.stts_delta.to_u64() / 2u64)) / sig.stts_delta.to_u64()
+}
+
+pub fn clips_match_for_fast_copy(sigs: [huiyu_media_core.Mp4Sig]) -> bool {
+    if sigs.len() < 2u64 {
+        return false
+    }
+    for i in 1u64..sigs.len() {
+        if sigs[i] != sigs[0] {
+            return false
+        }
+    }
+    true
+}
+
+priv fn new_video_state() -> std.sync.Shared<std.sync.Mutex<VideoRuntimeState>> {
+    std.sync.Shared.new_mutex<VideoRuntimeState>(VideoRuntimeState {
+        caps_probed: false,
+        caps: FfmpegCaps { available: false, h264_nvenc: false, hevc_nvenc: false, libx264: false },
+        exports_completed: 0u64,
+        seq: 0u64,
+    })
+}
+
+priv fn release_video_state(move s: std.sync.Shared<std.sync.Mutex<VideoRuntimeState>>) {
+    std.sync.Shared.release_mutex(move s)
+}
+
+priv fn get_or_probe_ffmpeg(
+    state: view std.sync.Shared<std.sync.Mutex<VideoRuntimeState>>,
+) -> FfmpegCaps needs { std.sys.Process } {
+    let cached: Option<FfmpegCaps> = std.sync.Shared.with_mutex(state) { mut s =>
+        if s.caps_probed { .Some(s.caps) } else { .None }
+    }
+    match cached {
+        .Some(c) => c
+        .None => {
+            let live = probe_ffmpeg_caps_live()
+            std.sync.Shared.with_mutex(state) { mut s =>
+                s.caps = live
+                s.caps_probed = true
+            }
+            live
+        }
+    }
+}
+
+priv fn run_video_probe_bytes(path_label: str, raw: [u8]) -> Result<VideoProbeResponseWire, str> needs { std.sys.Clock } {
+    let t0_ns = std.sys.Clock.now()
+    let sig_opt = huiyu_media_core.probe_mp4_bytes(raw)
+    let elapsed_ns = std.sys.Clock.now() - t0_ns
+    let .Some(sig) = sig_opt else {
+        return .Err("MP4_PROBE_UNSUPPORTED: file is not a standard fast-path H.264/MP4 container")
+    }
+    let fps = mp4_sig_fps(sig.video)
+    let (has_audio, sr, ch) = match sig.audio {
+        .Some(a) => (true, a.sample_rate, a.channels)
+        .None => (false, 0u32, 0u16)
+    }
+    .Ok(VideoProbeResponseWire {
+        ok: true,
+        engine: "blood-mp4-probe",
+        path: path_label.clone(),
+        bytes: raw.len(),
+        width: sig.video.width,
+        height: sig.video.height,
+        timescale: sig.video.timescale,
+        stts_delta: sig.video.stts_delta,
+        fps,
+        has_audio,
+        audio_sample_rate: sr,
+        audio_channels: ch,
+        probe_us: elapsed_ns / 1_000u64,
+    })
+}
+
+priv fn run_video_export_impl(
+    state: view std.sync.Shared<std.sync.Mutex<VideoRuntimeState>>,
+    req: VideoExportRequestWire,
+) -> Result<VideoExportResponseWire, str> needs { WorkspaceEnv, std.sys.Fs, std.sys.Process, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime } {
+    let caps = get_or_probe_ffmpeg(state)
+    if !caps.available {
+        return .Err("FFMPEG_NOT_FOUND: ffmpeg executable not available in PATH")
+    }
+    let cfg = WorkspaceEnv.config()
+    let seq_id = std.sync.Shared.with_mutex(state) { mut s =>
+        s.seq += 1u64
+        s.seq
+    }
+    let now_ms = std.sys.Clock.now()
+    let out_dir = if !cfg.workspace_dir.is_empty() {
+        std.path.join(cfg.workspace_dir, "exports")
+    } else {
+        "runtime\\tmp"
+    }
+    let _ = ws_try_mkdir(out_dir)
+    let out_path = if !req.output_path.trim().is_empty() {
+        req.output_path.trim()
+    } else {
+        std.path.join(out_dir, "blood-export-${now_ms}-${seq_id}.mp4")
+    }
+
+    let use_nvenc = req.prefer_nvenc && caps.h264_nvenc
+    let encoder_name = if use_nvenc { "h264_nvenc" } else { "libx264" }
+    let fast_copy = false
+
+    let t0 = std.sys.Clock.now()
+
+    if !req.clip_paths.is_empty() {
+        // Multi-clip concat: probe all clips with pure-Blood mp4_probe first to decide zero-transcode stream copy!
+        let sigs = Vec.new<huiyu_media_core.Mp4Sig>()
+        let all_probed = true
+        for i in 0u64..req.clip_paths.len() {
+            let p = req.clip_paths[i].clone()
+            if !video_file_exists(p) {
+                return .Err("CLIP_NOT_FOUND: ${p}")
+            }
+            let b_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(p)?) } catch { std.sys.IoError { .. } => .None }
+            match b_opt {
+                .Some(bs) => match huiyu_media_core.probe_mp4_bytes(bs.view_of()) {
+                    .Some(sig) => sigs.push(sig)
+                    .None => { all_probed = false }
+                }
+                .None => { all_probed = false }
+            }
+        }
+        fast_copy = all_probed && clips_match_for_fast_copy(sigs.view_of())
+
+        let list_path = std.path.join(out_dir, "concat-${now_ms}-${seq_id}.txt")
+        let list_buf = std.bytes.Bytes.new()
+        for i in 0u64..req.clip_paths.len() {
+            let escaped = req.clip_paths[i].replace("'", "'\\''")
+            list_buf.push_str("file '${escaped}'\n")
+        }
+        let list_txt = list_buf.to_str() ?? ""
+        try {
+            std.sys.write_text(list_path, list_txt)?
+        } catch {
+            std.sys.IoError { .. } => return .Err("CONCAT_LIST_WRITE_FAILED")
+        }
+        defer {
+            let _ = try { std.sys.Fs.remove(list_path)?; true } catch { std.sys.IoError { .. } => false }
+        }
+
+        let cmd = std.sys.command("ffmpeg")
+        cmd.args.push("-y")
+        cmd.args.push("-hide_banner")
+        cmd.args.push("-loglevel")
+        cmd.args.push("error")
+        cmd.args.push("-f")
+        cmd.args.push("concat")
+        cmd.args.push("-safe")
+        cmd.args.push("0")
+        cmd.args.push("-i")
+        cmd.args.push(list_path.clone())
+        if fast_copy {
+            encoder_name = "copy"
+            cmd.args.push("-c")
+            cmd.args.push("copy")
+        } else if use_nvenc {
+            cmd.args.push("-c:v")
+            cmd.args.push("h264_nvenc")
+            cmd.args.push("-preset")
+            cmd.args.push("p6")
+            cmd.args.push("-cq")
+            cmd.args.push("24")
+            cmd.args.push("-bf")
+            cmd.args.push("0")
+            cmd.args.push("-pix_fmt")
+            cmd.args.push("yuv420p")
+        } else {
+            cmd.args.push("-c:v")
+            cmd.args.push("libx264")
+            cmd.args.push("-preset")
+            cmd.args.push("veryfast")
+            cmd.args.push("-crf")
+            cmd.args.push("22")
+            cmd.args.push("-bf")
+            cmd.args.push("0")
+            cmd.args.push("-pix_fmt")
+            cmd.args.push("yuv420p")
+        }
+        cmd.args.push("-use_editlist")
+        cmd.args.push("0")
+        cmd.args.push("-movflags")
+        cmd.args.push("+faststart")
+        cmd.args.push(out_path.clone())
+
+        if !fast_copy && use_nvenc {
+            let lease_res: Result<huiyu_gpu_ffi.VramLease, huiyu_gpu_ffi.GpuError> = try {
+                huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Upscaler, NVENC_VRAM_RESERVE_BYTES)?
+            }
+            let lease = match move lease_res {
+                .Ok(l) => move l
+                .Err(e) => return .Err("NVENC_VRAM_LEASE_FAILED: ${e.message}")
+            }
+            defer huiyu_gpu_ffi.VramLease.release(move lease)
+            let ok_run = try { let _ = std.sys.Process.run(cmd)?; true } catch {
+                std.sys.IoError { .. } => false
+                std.sys.Nonzero { .. } => false
+            }
+            if !ok_run { return .Err("FFMPEG_CONCAT_FAILED") }
+        } else {
+            let ok_run = try { let _ = std.sys.Process.run(cmd)?; true } catch {
+                std.sys.IoError { .. } => false
+                std.sys.Nonzero { .. } => false
+            }
+            if !ok_run { return .Err("FFMPEG_CONCAT_FAILED") }
+        }
+    } else {
+        let w = if req.width < 64u64 { 640u64 } else if req.width > 3840u64 { 3840u64 } else { (req.width / 2u64) * 2u64 }
+        let h = if req.height < 64u64 { 360u64 } else if req.height > 2160u64 { 2160u64 } else { (req.height / 2u64) * 2u64 }
+        let fps = if req.fps == 0u64 { 24u64 } else if req.fps > 120u64 { 120u64 } else { req.fps }
+        let dur = if req.duration_sec == 0u64 { 2u64 } else if req.duration_sec > 60u64 { 60u64 } else { req.duration_sec }
+
+        let cmd = std.sys.command("ffmpeg")
+        cmd.args.push("-y")
+        cmd.args.push("-hide_banner")
+        cmd.args.push("-loglevel")
+        cmd.args.push("error")
+        if !req.image_path.trim().is_empty() && video_file_exists(req.image_path.trim()) {
+            cmd.args.push("-loop")
+            cmd.args.push("1")
+            cmd.args.push("-i")
+            cmd.args.push(req.image_path.trim())
+            cmd.args.push("-t")
+            cmd.args.push("${dur}")
+            cmd.args.push("-r")
+            cmd.args.push("${fps}")
+            cmd.args.push("-vf")
+            cmd.args.push("scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2,format=yuv420p")
+        } else if req.test_pattern {
+            cmd.args.push("-f")
+            cmd.args.push("lavfi")
+            cmd.args.push("-i")
+            cmd.args.push("testsrc2=size=${w}x${h}:rate=${fps}:duration=${dur}")
+        } else {
+            return .Err("VIDEO_EXPORT_INPUT_MISSING: provide clipPaths, imagePath, or testPattern=true")
+        }
+        if use_nvenc {
+            cmd.args.push("-c:v")
+            cmd.args.push("h264_nvenc")
+            cmd.args.push("-preset")
+            cmd.args.push("p6")
+            cmd.args.push("-cq")
+            cmd.args.push("24")
+            cmd.args.push("-bf")
+            cmd.args.push("0")
+            cmd.args.push("-pix_fmt")
+            cmd.args.push("yuv420p")
+        } else {
+            cmd.args.push("-c:v")
+            cmd.args.push("libx264")
+            cmd.args.push("-preset")
+            cmd.args.push("veryfast")
+            cmd.args.push("-crf")
+            cmd.args.push("22")
+            cmd.args.push("-bf")
+            cmd.args.push("0")
+            cmd.args.push("-pix_fmt")
+            cmd.args.push("yuv420p")
+        }
+        cmd.args.push("-use_editlist")
+        cmd.args.push("0")
+        cmd.args.push("-movflags")
+        cmd.args.push("+faststart")
+        cmd.args.push(out_path.clone())
+
+        if use_nvenc {
+            let lease_res: Result<huiyu_gpu_ffi.VramLease, huiyu_gpu_ffi.GpuError> = try {
+                huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Upscaler, NVENC_VRAM_RESERVE_BYTES)?
+            }
+            let lease = match move lease_res {
+                .Ok(l) => move l
+                .Err(e) => return .Err("NVENC_VRAM_LEASE_FAILED: ${e.message}")
+            }
+            defer huiyu_gpu_ffi.VramLease.release(move lease)
+            let ok_run = try { let _ = std.sys.Process.run(cmd)?; true } catch {
+                std.sys.IoError { .. } => false
+                std.sys.Nonzero { .. } => false
+            }
+            if !ok_run { return .Err("FFMPEG_NVENC_EXPORT_FAILED") }
+        } else {
+            let ok_run = try { let _ = std.sys.Process.run(cmd)?; true } catch {
+                std.sys.IoError { .. } => false
+                std.sys.Nonzero { .. } => false
+            }
+            if !ok_run { return .Err("FFMPEG_CPU_EXPORT_FAILED") }
+        }
+    }
+
+    let elapsed_ms = (std.sys.Clock.now() - t0) / 1_000_000u64
+    let out_bytes = try {
+        std.sys.Fs.read(out_path)?
+    } catch {
+        std.sys.IoError { .. } => return .Err("VIDEO_OUTPUT_MISSING")
+    }
+    let probed = huiyu_media_core.probe_mp4_bytes(out_bytes.view_of())
+    let (probe_valid, pw, ph, pfps) = match probed {
+        .Some(sig) => (true, sig.video.width, sig.video.height, mp4_sig_fps(sig.video))
+        .None => (false, 0u32, 0u32, 0u64)
+    }
+    std.sync.Shared.with_mutex(state) { mut s =>
+        s.exports_completed += 1u64
+    }
+    let active_after = huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases
+    .Ok(VideoExportResponseWire {
+        ok: true,
+        output_path: out_path,
+        bytes: out_bytes.len(),
+        encoder: encoder_name,
+        fast_copy,
+        width: pw,
+        height: ph,
+        fps: pfps,
+        elapsed_ms,
+        probe_valid,
+        active_leases_after: active_after,
+    })
+}
+
+priv fn run_video_last_frame(path: str) -> Result<VideoLastFrameResponseWire, str> needs { WorkspaceEnv, std.sys.Fs, std.sys.Process, std.sys.Clock } {
+    if !video_file_exists(path) {
+        return .Err("VIDEO_FILE_NOT_FOUND: ${path}")
+    }
+    let t0 = std.sys.Clock.now()
+    if path.ends_with(".avi") {
+        let raw = try {
+            std.sys.Fs.read(path)?
+        } catch {
+            std.sys.IoError { .. } => return .Err("AVI_READ_FAILED")
+        }
+        let scanner = huiyu_media_core.AviLastFrameScanner.new()
+        scanner.push(raw.view_of())
+        let frame_opt = huiyu_media_core.AviLastFrameScanner.finish(move scanner)
+        let elapsed_ms = (std.sys.Clock.now() - t0) / 1_000_000u64
+        let .Some(frame) = frame_opt else {
+            return .Err("AVI_NO_MJPEG_FRAME")
+        }
+        let b64 = ws_base64_encode(frame.view_of())
+        return .Ok(VideoLastFrameResponseWire {
+            ok: true,
+            mode: "blood-avi-scanner",
+            frame_bytes: frame.len(),
+            elapsed_ms,
+            data_url: "data:image/jpeg;base64,${b64}",
+        })
+    }
+    let cfg = WorkspaceEnv.config()
+    let tmp_dir = if !cfg.workspace_dir.is_empty() { std.path.join(cfg.workspace_dir, "tmp") } else { "runtime\\tmp" }
+    let _ = ws_try_mkdir(tmp_dir)
+    let out_png = std.path.join(tmp_dir, "blood-tail-${std.sys.Clock.now()}.png")
+    defer {
+        let _ = try { std.sys.Fs.remove(out_png)?; true } catch { std.sys.IoError { .. } => false }
+    }
+    let cmd = std.sys.command("ffmpeg")
+    cmd.args.push("-y")
+    cmd.args.push("-hide_banner")
+    cmd.args.push("-loglevel")
+    cmd.args.push("error")
+    cmd.args.push("-sseof")
+    cmd.args.push("-0.1")
+    cmd.args.push("-i")
+    cmd.args.push(path.clone())
+    cmd.args.push("-update")
+    cmd.args.push("1")
+    cmd.args.push("-frames:v")
+    cmd.args.push("1")
+    cmd.args.push(out_png.clone())
+    let ok_run = try { let _ = std.sys.Process.run(cmd)?; true } catch {
+        std.sys.IoError { .. } => false
+        std.sys.Nonzero { .. } => false
+    }
+    if !ok_run {
+        return .Err("FFMPEG_LAST_FRAME_FAILED")
+    }
+    let png = try {
+        std.sys.Fs.read(out_png)?
+    } catch {
+        std.sys.IoError { .. } => return .Err("LAST_FRAME_OUTPUT_MISSING")
+    }
+    let elapsed_ms = (std.sys.Clock.now() - t0) / 1_000_000u64
+    let b64 = ws_base64_encode(png.view_of())
+    .Ok(VideoLastFrameResponseWire {
+        ok: true,
+        mode: "ffmpeg-sseof-png",
+        frame_bytes: png.len(),
+        elapsed_ms,
+        data_url: "data:image/png;base64,${b64}",
+    })
+}
+
+pub service VideoService {
+    fn get_status() -> VideoStatusWireResponse
+    fn probe_path(path: str) -> Result<VideoProbeResponseWire, str>
+    fn export_video(req: VideoExportRequestWire) -> Result<VideoExportResponseWire, str>
+    fn last_frame(path: str) -> Result<VideoLastFrameResponseWire, str>
+    fn upload_raw(raw: [u8], kind: str) -> Result<VideoUploadRespWire, str>
+    fn studio_board() -> StudioVideoBoardRespWire
+}
+
+pub layer VideoService.Live: VideoService
+    needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime }
+{
+    let state: std.sync.Shared<std.sync.Mutex<VideoRuntimeState>> = new_video_state()
+    defer release_video_state(move state)
+
+    fn get_status() -> VideoStatusWireResponse {
+        let cfg = WorkspaceEnv.config()
+        let caps = get_or_probe_ffmpeg(state)
+        let h3_path = discover_h3_runner(cfg.models_dir)
+        let cuda_dir = discover_shared_cuda_dir(cfg.models_dir)
+        let h3_ok = !h3_path.is_empty()
+        let models: Vec<VideoModelInfoWire> = [
+            VideoModelInfoWire {
+                id: "minimax-h3-ref2va",
+                label: "MiniMax H3 Ref2VA (Native CUDA SM89)",
+                family: "minimax-h3",
+                ready: h3_ok,
+                runner_path: h3_path.clone(),
+            },
+            VideoModelInfoWire {
+                id: "ffmpeg-nvenc-export",
+                label: "FFmpeg 8 NVIDIA NVENC Exporter",
+                family: "ffmpeg-nvenc",
+                ready: caps.available && caps.h264_nvenc,
+                runner_path: if caps.available { "ffmpeg" } else { "" },
+            },
+        ]
+        VideoStatusWireResponse {
+            ok: true,
+            provider: "native",
+            online: caps.available || h3_ok,
+            pending: 0u64,
+            max_pending: 4u64,
+            ffmpeg_available: caps.available,
+            nvenc_available: caps.h264_nvenc,
+            hevc_nvenc_available: caps.hevc_nvenc,
+            h3_runner_present: h3_ok,
+            h3_runner_path: h3_path,
+            cuda_runtime_dir: cuda_dir,
+            models,
+            defaults: VideoDefaultsWire {
+                model_id: "minimax-h3-ref2va",
+                quality: "standard",
+                fps: 24u64,
+                duration: 3u64,
+                camera: "fixed",
+            },
+            t8: VideoT8Wire {
+                available: h3_ok,
+                reason: if h3_ok { "" } else { "h3-native runner not found" },
+            },
+        }
+    }
+
+    fn probe_path(path: str) -> Result<VideoProbeResponseWire, str> {
+        if !video_file_exists(path) {
+            return .Err("VIDEO_FILE_NOT_FOUND: ${path}")
+        }
+        let raw = try {
+            std.sys.Fs.read(path)?
+        } catch {
+            std.sys.IoError { .. } => return .Err("VIDEO_READ_FAILED")
+        }
+        run_video_probe_bytes(path, raw.view_of())
+    }
+
+    fn export_video(req: VideoExportRequestWire) -> Result<VideoExportResponseWire, str> {
+        run_video_export_impl(state, req)
+    }
+
+    fn last_frame(path: str) -> Result<VideoLastFrameResponseWire, str> {
+        run_video_last_frame(path)
+    }
+
+    fn upload_raw(raw: [u8], kind: str) -> Result<VideoUploadRespWire, str> {
+        if raw.is_empty() {
+            return .Err("EMPTY_VIDEO_UPLOAD")
+        }
+        let sha = try {
+            huiyu_net_ffi.NetRuntime.sha256_hex(raw)?
+        } catch {
+            huiyu_net_ffi.NetError { message, .. } => return .Err("SHA256_FAILED: ${message}")
+        }
+        let prefix = if kind == "reference" { "ref-" } else if kind == "studio-frame" { "frame-" } else { "vid-" }
+        let short_sha = if sha.len() >= 16u64 { sha[0u64..16u64].clone() } else { sha.clone() }
+        let name = "${prefix}${short_sha}.bin"
+        let cfg = WorkspaceEnv.config()
+        let dir = if !cfg.workspace_dir.is_empty() {
+            std.path.join(cfg.workspace_dir, "video-inputs")
+        } else {
+            "runtime\\inputs"
+        }
+        let _ = ws_try_mkdir(dir)
+        let full = std.path.join(dir, name)
+        let vec = Vec.with_capacity<u8>(raw.len())
+        for i in 0u64..raw.len() {
+            vec.push(raw[i])
+        }
+        try {
+            std.sys.Fs.write(full, vec)?
+        } catch {
+            std.sys.IoError { .. } => return .Err("VIDEO_UPLOAD_WRITE_FAILED")
+        }
+        .Ok(VideoUploadRespWire {
+            ok: true,
+            name,
+            path: full,
+            bytes: raw.len(),
+            sha256: sha,
+        })
+    }
+
+    fn studio_board() -> StudioVideoBoardRespWire {
+        let cfg = WorkspaceEnv.config()
+        let caps = get_or_probe_ffmpeg(state)
+        let h3_ok = !discover_h3_runner(cfg.models_dir).is_empty()
+        StudioVideoBoardRespWire {
+            ok: true,
+            templates: [
+                StudioVideoTemplateWire { id: "h3-ref2va-first", version: 1u64, label: "MiniMax H3 First Frame", mode: "first" },
+                StudioVideoTemplateWire { id: "h3-ref2va-first-last", version: 1u64, label: "MiniMax H3 First+Last", mode: "first-last" },
+                StudioVideoTemplateWire { id: "h3-ref2va-dialogue", version: 1u64, label: "MiniMax H3 Dialogue", mode: "dialogue" },
+            ],
+            runs: [],
+            nvenc_available: caps.h264_nvenc,
+            h3_runner_present: h3_ok,
+        }
+    }
+}
+
+pub fn register_video_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Get, "/api/video/status", ROUTE_VIDEO_STATUS)?
+    b.add(.Post, "/api/video/probe", ROUTE_VIDEO_PROBE)?
+    b.add_with_plan(.Post, "/api/video/export", ROUTE_VIDEO_EXPORT, http.BodyPlan.Worker {})?
+    b.add_with_plan(.Post, "/api/video/concat", ROUTE_VIDEO_CONCAT, http.BodyPlan.Worker {})?
+    b.add(.Post, "/api/video/last-frame", ROUTE_VIDEO_LAST_FRAME)?
+    b.add(.Post, "/api/video/prompt/preview", ROUTE_VIDEO_PROMPT_PREVIEW)?
+    b.add(.Post, "/api/video/images/raw", ROUTE_VIDEO_UPLOAD_RAW)?
+    b.add(.Get, "/api/video/board", ROUTE_VIDEO_BOARD)?
+}
+
+pub fn handle_video_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { VideoService } {
+    if meta.route_id == ROUTE_VIDEO_STATUS {
+        return .Some(.Reply(http.Response.json(200u16, VideoService.get_status())))
+    }
+    if meta.route_id == ROUTE_VIDEO_PROBE {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<VideoProbeRequestWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid probe json")))
+        }
+        match VideoService.probe_path(body.path) {
+            .Ok(resp) => return .Some(.Reply(http.Response.json(200u16, resp)))
+            .Err(msg) => return .Some(.Reply(http.Response.error_json(400u16, "VIDEO_PROBE_FAILED", msg)))
+        }
+    }
+    if meta.route_id == ROUTE_VIDEO_EXPORT || meta.route_id == ROUTE_VIDEO_CONCAT {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<VideoExportRequestWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid export json")))
+        }
+        match VideoService.export_video(body) {
+            .Ok(resp) => return .Some(.Reply(http.Response.json(200u16, resp)))
+            .Err(msg) => return .Some(.Reply(http.Response.error_json(400u16, "VIDEO_EXPORT_FAILED", msg)))
+        }
+    }
+    if meta.route_id == ROUTE_VIDEO_LAST_FRAME {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<VideoLastFrameRequestWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid last-frame json")))
+        }
+        match VideoService.last_frame(body.path) {
+            .Ok(resp) => return .Some(.Reply(http.Response.json(200u16, resp)))
+            .Err(msg) => return .Some(.Reply(http.Response.error_json(400u16, "VIDEO_LAST_FRAME_FAILED", msg)))
+        }
+    }
+    if meta.route_id == ROUTE_VIDEO_PROMPT_PREVIEW {
+        let body = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<VideoPromptPreviewReqWire>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid prompt preview json")))
+        }
+        let cleaned = body.prompt.trim()
+        let out_prompt = if cleaned.is_empty() {
+            "cinematic ${body.camera} shot, ${body.motion} motion"
+        } else {
+            "${cleaned}, ${body.camera} camera, ${body.motion} motion"
+        }
+        return .Some(.Reply(http.Response.json(200u16, VideoPromptPreviewRespWire {
+            ok: true,
+            prompt: out_prompt,
+            camera: body.camera,
+            motion: body.motion,
+        })))
+    }
+    if meta.route_id == ROUTE_VIDEO_UPLOAD_RAW {
+        let query_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
+        let kind = match query_opt {
+            .Some(q) => parse_query_str(q, "kind") ?? "raw"
+            .None => "raw"
+        }
+        match VideoService.upload_raw(req.body_bytes(), kind) {
+            .Ok(resp) => return .Some(.Reply(http.Response.json(200u16, resp)))
+            .Err(msg) => return .Some(.Reply(http.Response.error_json(400u16, "VIDEO_UPLOAD_FAILED", msg)))
+        }
+    }
+    if meta.route_id == ROUTE_VIDEO_BOARD {
+        return .Some(.Reply(http.Response.json(200u16, VideoService.studio_board())))
+    }
+    .None
+}

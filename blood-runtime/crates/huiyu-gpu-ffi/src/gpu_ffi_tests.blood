@@ -1,0 +1,166 @@
+namespace huiyu_gpu_ffi
+
+test "live host memory and CUDA/NVML probe succeed without leaking CUDA context" {
+    provide { GpuNative, GpuRuntime.Native } {
+        let host = GpuRuntime.host_memory()
+        assert host is .Some(_)
+        let .Some(h) = host else { return }
+        assert h.total_phys >= 4u64 * huiyu_control.GIB
+        assert h.avail_phys > 0u64 && h.avail_phys <= h.total_phys
+        assert h.avail_commit > 0u64
+
+        let dev = GpuRuntime.cuda_probe(0i32)
+        if dev.cuda_ok {
+            assert dev.total_vram is .Some(_)
+            let .Some(total) = dev.total_vram else { return }
+            assert total >= 2u64 * huiyu_control.GIB
+            assert dev.device_name.len() > 0u64
+            assert dev.pci_bus_id.len() > 0u64
+            assert dev.driver_version > 0i32
+            assert dev.compute_major >= 5i32
+
+            if dev.nvml_ok {
+                let .Some(free_before) = dev.free_vram else { return }
+                assert free_before <= total
+
+                // Repeated NVML probes must not create a CUDA context (~300 MiB drop).
+                let last_free = free_before
+                for _i in 0u64..100u64 {
+                    let pair = GpuRuntime.cuda_free_vram(0i32)
+                    assert pair is .Some(_)
+                    let .Some((t2, f2)) = pair else { return }
+                    assert t2 == total && f2 <= total
+                    last_free = f2
+                }
+                let drop = if free_before > last_free { free_before - last_free } else { 0u64 }
+                assert drop < 128u64 * 1024u64 * 1024u64
+            }
+        }
+    }
+}
+
+priv fn simulate_failing_stage(fail_midway: bool) -> u64 needs { GpuRuntime } fails { GpuError } {
+    let planned = plan_and_acquire_lease(
+        0i32,
+        .Upscaler,
+        512u64 * 1024u64 * 1024u64,
+        huiyu_control.VramResidentState {
+            upscaler_resident: true,
+            standby_worker_resident: true,
+            voice_resident: .Some(.GptSoVits),
+        },
+        huiyu_control.VramDemand {
+            required_free_bytes: 1024u64 * 1024u64 * 1024u64,
+            allow_voice_coexist: true,
+            native_only: true,
+            is_foreground: true,
+        },
+    )?
+    let PlannedVramLease { lease, snapshot: _, plan } = planned
+    defer VramLease.release(move lease)
+
+    assert plan.evict.len() >= 1u64
+    assert plan.evict[0] == .SpeculativePrewarm
+    if fail_midway {
+        fail GpuError { code: 500i32, message: "simulated mid-stage failure" }
+    }
+    lease.id()
+}
+
+test "linear VramLease integrates with huiyu_control and releases on both normal and error paths" {
+    provide { GpuNative, GpuRuntime.Native } {
+        let before = GpuRuntime.lease_stats()
+
+        // Normal path
+        let id_ok = simulate_failing_stage(false)?
+        assert id_ok > 0u64
+        let after_ok = GpuRuntime.lease_stats()
+        assert after_ok.active_leases == before.active_leases
+        assert after_ok.reserved_bytes == before.reserved_bytes
+        assert after_ok.acquired_total == before.acquired_total + 1u64
+        assert after_ok.released_total == before.released_total + 1u64
+
+        // Early-failure path: defer still releases linear VramLease with zero leak
+        let failed = try {
+            let _ = simulate_failing_stage(true)?
+            false
+        } catch {
+            GpuError { code, .. } => code == 500i32
+        }
+        assert failed
+        let after_err = GpuRuntime.lease_stats()
+        assert after_err.active_leases == before.active_leases
+        assert after_err.reserved_bytes == before.reserved_bytes
+        assert after_err.acquired_total == before.acquired_total + 2u64
+        assert after_err.released_total == before.released_total + 2u64
+
+        // Background rejection when Llama is active must not leak any lease
+        let bg_rejected = try {
+            let planned = plan_and_acquire_lease(
+                0i32,
+                .SpeculativePrewarm,
+                256u64 * 1024u64 * 1024u64,
+                huiyu_control.VramResidentState { llama_active: true },
+                huiyu_control.VramDemand {
+                    required_free_bytes: 0u64,
+                    allow_voice_coexist: false,
+                    native_only: true,
+                    is_foreground: false,
+                },
+            )?
+            let PlannedVramLease { lease, snapshot: _, plan: _ } = planned
+            VramLease.release(move lease)
+            false
+        } catch {
+            GpuError { code, .. } => code == 409i32
+        }
+        assert bg_rejected
+        let after_bg = GpuRuntime.lease_stats()
+        assert after_bg.active_leases == before.active_leases
+        assert after_bg.acquired_total == before.acquired_total + 2u64
+    }
+}
+
+test "native worker completes steps and atomic cancel aborts swiftly with zero lease leak" {
+    provide { GpuNative, GpuRuntime.Native } {
+        let before = GpuRuntime.lease_stats()
+
+        // 1. Short job completes naturally (event-driven wait, zero polling sleep)
+        {
+            let lease = GpuRuntime.acquire_lease(.Comfy, 128u64 * 1024u64 * 1024u64)?
+            defer VramLease.release(move lease)
+            let job = GpuRuntime.start_job(3u32, 2u32, 0i32)?
+            defer NativeJob.close(move job)
+
+            assert job.wait(2000u32)
+            let p = job.poll()?
+            assert p.state == .Completed
+            assert p.current_step == 3u64 && p.total_steps == 3u64
+            assert !p.cancel_requested
+        }
+
+        // 2. Long job (20 steps x 250ms = 5s) cancelled immediately via atomic flag + Event wakeup
+        {
+            let lease = GpuRuntime.acquire_lease(.StandbyWorker, 256u64 * 1024u64 * 1024u64)?
+            defer VramLease.release(move lease)
+            let job = GpuRuntime.start_job(20u32, 250u32, 0i32)?
+            defer NativeJob.close(move job)
+
+            // Wait briefly for thread startup (timeout 10ms) then trigger atomic cancel
+            let _ = job.wait(10u32)
+            assert job.cancel()
+            assert job.wait(2000u32)
+
+            let p = job.poll()?
+            assert p.state == .Cancelled
+            assert p.cancel_requested
+            assert p.current_step < 20u64
+            // Win32 Event wakeup must acknowledge cancel well under 50 ms (target < 150 ms)
+            assert p.cancel_latency_us < 50000u64
+        }
+
+        let after = GpuRuntime.lease_stats()
+        assert after.active_leases == before.active_leases
+        assert after.reserved_bytes == before.reserved_bytes
+    }
+}

@@ -1,0 +1,259 @@
+namespace huiyu_resources_core
+
+// Pure-logic resource distribution manifest, archive path safety auditor (ZipSlip/7zSlip guard),
+// and control operation journal models (`caps: []` — zero OS/network/FFI privileges).
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ResourceArtifact {
+    pub id: str
+    pub label: str
+    pub category: str
+    pub family: str
+    pub relative_path: str
+    pub url: str
+    pub mirror_url: str = ""
+    pub model_card_url: str = ""
+    pub license_url: str = ""
+    pub expected_bytes: u64 = 0u64
+    pub sha256: str = ""
+    pub required: bool = false
+    pub blood_exclusive: bool = false
+    pub supported_base_families: Vec<str> = []
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct OperationJournalEntry {
+    pub id: str
+    pub kind: str
+    pub target: str
+    pub status: str
+    pub phase: str = "queued"
+    pub message: str = ""
+    pub downloaded_bytes: u64 = 0u64
+    pub total_bytes: u64 = 0u64
+    pub started_at: i64 = 0i64
+    pub updated_at: i64 = 0i64
+    pub finished_at: i64 = 0i64
+    pub error_code: Option<str> = .None
+    pub error_message: Option<str> = .None
+}
+
+/// Canonical unified resource catalog covering Blood-exclusive next-gen models
+/// (MoSR, SeedVR2 7B INT8, Kandinsky ImageSR 2.0 Flash 2B optional, Anima SnapRef v3),
+/// core base models (Anima / MOSS / Qwen / Flux), and native runners (`sd-cpp`, `onnxruntime`).
+pub fn builtin_resource_catalog() -> Vec<ResourceArtifact> {
+    [
+        ResourceArtifact {
+            id: "mosr-anime-2x",
+            label: "2x-AnimeSharpV2_MoSR_Sharp (Anime Fast Upscaler)",
+            category: "upscaler",
+            family: "mosr",
+            relative_path: "upscale_models/2x-AnimeSharpV2_MoSR_Sharp.safetensors",
+            url: "https://huggingface.co/Kim2091/AnimeSharpV2/resolve/main/2x-AnimeSharpV2_MoSR_Sharp.safetensors",
+            mirror_url: "https://hf-mirror.com/Kim2091/AnimeSharpV2/resolve/main/2x-AnimeSharpV2_MoSR_Sharp.safetensors",
+            model_card_url: "https://huggingface.co/Kim2091/AnimeSharpV2",
+            license_url: "https://huggingface.co/Kim2091/AnimeSharpV2",
+            expected_bytes: 0u64,
+            sha256: "",
+            required: false,
+            blood_exclusive: true,
+        },
+        ResourceArtifact {
+            id: "mosr-photo-4x",
+            label: "4xNomos2_hq_mosr (Photo/General Fast Upscaler)",
+            category: "upscaler",
+            family: "mosr",
+            relative_path: "upscale_models/4xNomos2_hq_mosr.safetensors",
+            url: "https://huggingface.co/Phhofm/4xNomos2_hq_mosr/resolve/main/4xNomos2_hq_mosr.safetensors",
+            mirror_url: "https://hf-mirror.com/Phhofm/4xNomos2_hq_mosr/resolve/main/4xNomos2_hq_mosr.safetensors",
+            model_card_url: "https://huggingface.co/Phhofm/4xNomos2_hq_mosr",
+            license_url: "https://huggingface.co/Phhofm/4xNomos2_hq_mosr",
+            expected_bytes: 0u64,
+            sha256: "",
+            required: false,
+            blood_exclusive: true,
+        },
+        ResourceArtifact {
+            id: "seedvr2-7b-int8",
+            label: "SeedVR2 7B Sharp INT8 ConvRot (High-Quality Image & Video SR)",
+            category: "upscaler",
+            family: "seedvr2",
+            relative_path: "upscale_models/seedvr2_7b_sharp_int8_convrot.safetensors",
+            url: "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/seedvr2_7b_sharp_int8_convrot.safetensors",
+            mirror_url: "https://hf-mirror.com/Comfy-Org/SeedVR2/resolve/main/seedvr2_7b_sharp_int8_convrot.safetensors",
+            model_card_url: "https://huggingface.co/Comfy-Org/SeedVR2",
+            license_url: "https://huggingface.co/ByteDance-Seed/SeedVR2-7B",
+            expected_bytes: 0u64,
+            sha256: "",
+            required: false,
+            blood_exclusive: true,
+        },
+        ResourceArtifact {
+            id: "seedvr2-ema-vae",
+            label: "SeedVR2 Shared Causal VAE FP16 (Required by SeedVR2 3B/7B)",
+            category: "upscaler",
+            family: "seedvr2",
+            relative_path: "upscale_models/seedvr2_ema_vae_fp16.safetensors",
+            url: "https://huggingface.co/Comfy-Org/SeedVR2/resolve/main/seedvr2_ema_vae_fp16.safetensors",
+            mirror_url: "https://hf-mirror.com/Comfy-Org/SeedVR2/resolve/main/seedvr2_ema_vae_fp16.safetensors",
+            model_card_url: "https://huggingface.co/Comfy-Org/SeedVR2",
+            license_url: "https://huggingface.co/ByteDance-Seed/SeedVR2-7B",
+            expected_bytes: 0u64,
+            sha256: "",
+            required: false,
+            blood_exclusive: true,
+        },
+        ResourceArtifact {
+            id: "kandinsky-imagesr-2b",
+            label: "Kandinsky ImageSR 2.0 Flash 2B (Optional Detail SR)",
+            category: "upscaler",
+            family: "kandinsky-sr",
+            relative_path: "upscale_models/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf",
+            url: "https://huggingface.co/kandinskylab/Kandinsky-5.0-ImageSR-Flash/resolve/main/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf",
+            mirror_url: "https://hf-mirror.com/kandinskylab/Kandinsky-5.0-ImageSR-Flash/resolve/main/kandinsky_imagesr_2.0_flash_2b_q8_0.gguf",
+            model_card_url: "https://huggingface.co/kandinskylab/Kandinsky-5.0-ImageSR-Flash",
+            license_url: "https://huggingface.co/kandinskylab/Kandinsky-5.0-ImageSR-Flash",
+            expected_bytes: 0u64,
+            sha256: "",
+            required: false,
+            blood_exclusive: true,
+        },
+        ResourceArtifact {
+            id: "anima-snapref-v3",
+            label: "Anima SnapRef v3 Reference Adapter (Anima v3 Only)",
+            category: "adapter",
+            family: "snapref-v3",
+            relative_path: "adapters/snapref_v3.safetensors",
+            url: "https://huggingface.co/0ppxnhximxr/snapref-v3/resolve/main/snapref_v3.safetensors",
+            mirror_url: "https://hf-mirror.com/0ppxnhximxr/snapref-v3/resolve/main/snapref_v3.safetensors",
+            model_card_url: "https://huggingface.co/0ppxnhximxr/snapref-v3",
+            license_url: "https://www.apache.org/licenses/LICENSE-2.0",
+            expected_bytes: 0u64,
+            sha256: "",
+            required: false,
+            blood_exclusive: true,
+            supported_base_families: ["anima-v3"],
+        },
+        ResourceArtifact {
+            id: "anima-miaomiao-8step-sdcpp",
+            label: "Anima Miaomiao 8-Step (sd.cpp)",
+            category: "base-model",
+            family: "anima",
+            relative_path: "anima-miaomiao-8step-v1.0-sdcpp",
+            url: "https://huggingface.co/circlestone-labs/Anima",
+            model_card_url: "https://huggingface.co/circlestone-labs/Anima",
+            license_url: "https://huggingface.co/circlestone-labs/Anima",
+            required: true,
+        },
+        ResourceArtifact {
+            id: "qwen-encoder",
+            label: "Qwen Text Encoder",
+            category: "shared-component",
+            family: "anima",
+            relative_path: "_shared/qwen_3_06b_base.safetensors",
+            url: "https://huggingface.co/circlestone-labs/Anima",
+            model_card_url: "https://huggingface.co/circlestone-labs/Anima",
+            license_url: "https://huggingface.co/circlestone-labs/Anima",
+            required: true,
+        },
+        ResourceArtifact {
+            id: "qwen-vae",
+            label: "Qwen Image VAE",
+            category: "shared-component",
+            family: "anima",
+            relative_path: "_shared/qwen_image_vae.safetensors",
+            url: "https://huggingface.co/circlestone-labs/Anima",
+            model_card_url: "https://huggingface.co/circlestone-labs/Anima",
+            license_url: "https://huggingface.co/circlestone-labs/Anima",
+            required: true,
+        },
+        ResourceArtifact {
+            id: "runner-sd-cpp",
+            label: "stable-diffusion.cpp Native Runner (CUDA/Vulkan)",
+            category: "runner",
+            family: "sd-cpp",
+            relative_path: "_runners/sd-cpp/stable-diffusion.dll",
+            url: "https://github.com/leejet/stable-diffusion.cpp/releases",
+            model_card_url: "https://github.com/leejet/stable-diffusion.cpp",
+            license_url: "https://github.com/leejet/stable-diffusion.cpp/blob/master/LICENSE",
+            required: true,
+        },
+        ResourceArtifact {
+            id: "runner-onnxruntime",
+            label: "ONNX Runtime (DirectML / WebGPU)",
+            category: "runner",
+            family: "onnxruntime",
+            relative_path: "_runners/onnxruntime/onnxruntime.dll",
+            url: "https://github.com/microsoft/onnxruntime/releases",
+            model_card_url: "https://github.com/microsoft/onnxruntime",
+            license_url: "https://github.com/microsoft/onnxruntime/blob/main/LICENSE",
+            required: true,
+        },
+    ]
+}
+
+pub fn find_resource_by_id(id: str) -> Option<ResourceArtifact> {
+    let all = builtin_resource_catalog()
+    for i in 0u64..all.len() {
+        if all[i].id == id {
+            return .Some(all[i].clone())
+        }
+    }
+    .None
+}
+
+/// Audits a single archive entry path (from `7z`/`tar`/`zip`) against ZipSlip/7zSlip,
+/// absolute paths, Windows drive letters, NUL bytes, trailing dots/spaces, and reserved names.
+pub fn validate_archive_entry_path(raw_entry: str) -> Result<str, str> {
+    let entry = raw_entry.trim()
+    if entry.is_empty() {
+        return .Err("ARCHIVE_EMPTY_ENTRY")
+    }
+    if entry.len() > 260u64 {
+        return .Err("ARCHIVE_PATH_TOO_LONG")
+    }
+    if entry.starts_with("/") || entry.starts_with("\\") {
+        return .Err("ARCHIVE_ABSOLUTE_PATH")
+    }
+    if entry.contains(":") {
+        return .Err("ARCHIVE_DRIVE_OR_STREAM")
+    }
+    let bs = std.bytes.of_str(entry)
+    for i in 0u64..bs.len() {
+        if bs[i] < 32u8 {
+            return .Err("ARCHIVE_CONTROL_CHAR")
+        }
+    }
+    let norm = entry.replace("\\", "/")
+    let parts = norm.split("/")
+    for i in 0u64..parts.len() {
+        let seg = parts[i]
+        if seg == ".." {
+            return .Err("ARCHIVE_PATH_TRAVERSAL")
+        }
+        if seg.ends_with(" ") || (seg.ends_with(".") && seg != ".") {
+            return .Err("ARCHIVE_WINDOWS_TRAILING_DOT_OR_SPACE")
+        }
+    }
+    .Ok(norm)
+}
+
+/// Audits all archive entry paths returned by `tar -tf` / `7z` before extraction.
+pub fn audit_archive_listing(lines: [str], max_entries: u64) -> Result<Vec<str>, str> {
+    let out: Vec<str> = []
+    for i in 0u64..lines.len() {
+        let line = lines[i].trim()
+        if line.is_empty() { continue }
+        if out.len() >= max_entries {
+            return .Err("ARCHIVE_TOO_MANY_ENTRIES")
+        }
+        let clean = validate_archive_entry_path(line)?
+        out.push(clean)
+    }
+    if out.is_empty() {
+        return .Err("ARCHIVE_EMPTY")
+    }
+    .Ok(out)
+}

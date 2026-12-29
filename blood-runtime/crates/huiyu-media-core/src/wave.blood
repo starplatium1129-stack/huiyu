@@ -1,0 +1,161 @@
+namespace huiyu_media_core
+
+// Little-endian FourCC tags for RIFF/WAVE parsing.
+priv const FOURCC_RIFF_LE: u32 = 0x4646_4952u32 // "RIFF"
+priv const FOURCC_WAVE_LE: u32 = 0x4556_4157u32 // "WAVE"
+priv const FOURCC_FMT_LE: u32 = 0x2074_6D66u32  // "fmt "
+priv const FOURCC_DATA_LE: u32 = 0x6174_6164u32 // "data"
+
+@derive(Copy, Eq, Show)
+pub enum WaveMode {
+    Any
+    PcmOnly
+}
+
+@derive(Copy, Eq, Show)
+pub struct WaveInfo {
+    pub data_start: u64
+    pub data_end: u64
+    pub pcm_rate: Option<u32>
+    pub bytes_per_second: u64
+}
+
+pub fn inspect_wave(bytes: [u8], mode: WaveMode) -> Option<WaveInfo> {
+    let total = bytes.len()
+    if total < 44u64 {
+        return .None
+    }
+    if std.bytes.load_u32_le(bytes, 0u64) != FOURCC_RIFF_LE
+        || std.bytes.load_u32_le(bytes, 8u64) != FOURCC_WAVE_LE
+    {
+        return .None
+    }
+    let riff = std.bytes.load_u32_le(bytes, 4u64).to_u64()
+    if riff != total - 8u64 && riff != 0u64 && riff != 36u64 && riff != 0xFFFF_FFFFu64 {
+        return .None
+    }
+
+    let require_pcm = mode == .PcmOnly
+    let offset: u64 = 12u64
+    let has_fmt = false
+    let fmt_align: u64 = 0u64
+    let fmt_pcm_rate: Option<u32> = .None
+    let fmt_byte_rate: u64 = 0u64
+    let result: Option<WaveInfo> = .None
+
+    while offset + 8u64 <= total {
+        let tag = std.bytes.load_u32_le(bytes, offset)
+        let declared = std.bytes.load_u32_le(bytes, offset + 4u64).to_u64()
+        let start = offset + 8u64
+        let size = if tag == FOURCC_DATA_LE && (declared == 0u64 || declared == 0xFFFF_FFFFu64) {
+            total - start
+        } else {
+            declared
+        }
+        if size > total - start {
+            return .None
+        }
+        let end = start + size
+        if tag == FOURCC_FMT_LE {
+            if size < 16u64 || has_fmt {
+                return .None
+            }
+            let encoding = std.bytes.load_u16_le(bytes, start)
+            let channels = std.bytes.load_u16_le(bytes, start + 2u64).to_u64()
+            let rate = std.bytes.load_u32_le(bytes, start + 4u64).to_u64()
+            let byte_rate = std.bytes.load_u32_le(bytes, start + 8u64).to_u64()
+            let align = std.bytes.load_u16_le(bytes, start + 12u64).to_u64()
+            let bits = std.bytes.load_u16_le(bytes, start + 14u64).to_u64()
+
+            let valid_encoding = encoding == 1u16 || encoding == 3u16
+            let valid_pcm = !require_pcm || (
+                encoding == 1u16
+                    && (channels == 1u64 || channels == 2u64)
+                    && rate >= 8000u64
+                    && rate <= 192000u64
+                    && (bits == 8u64 || bits == 16u64 || bits == 24u64 || bits == 32u64)
+            )
+            if !valid_encoding
+                || !valid_pcm
+                || channels == 0u64
+                || rate == 0u64
+                || bits == 0u64
+                || (bits % 8u64) != 0u64
+                || align != channels * (bits / 8u64)
+                || rate > (std.u64.MAX / align)
+                || byte_rate != rate * align
+            {
+                return .None
+            }
+            fmt_align = align
+            fmt_byte_rate = byte_rate
+            fmt_pcm_rate = if encoding == 1u16
+                && channels == 1u64
+                && bits == 16u64
+                && rate >= 8000u64
+                && rate <= 96000u64
+            {
+                .Some(rate.to_u32())
+            } else {
+                .None
+            }
+            has_fmt = true
+        } else if tag == FOURCC_DATA_LE {
+            if !has_fmt || size == 0u64 || (size % fmt_align) != 0u64 || result.is_some() {
+                return .None
+            }
+            result = .Some(WaveInfo {
+                data_start: start,
+                data_end: end,
+                pcm_rate: fmt_pcm_rate,
+                bytes_per_second: fmt_byte_rate,
+            })
+        }
+        let pad = size & 1u64
+        if pad > total - end {
+            return .None
+        }
+        offset = end + pad
+    }
+    if offset != total {
+        return .None
+    }
+    result
+}
+
+/// Patches streaming RIFF and `data` chunk lengths in place, matching `huiyu_media::wave::finish`.
+pub fn finish_wave(mut bytes: [u8]) -> Option<WaveInfo> {
+    let info = match inspect_wave(bytes, .Any) {
+        .Some(v) => v
+        .None => return .None
+    }
+    let total = bytes.len()
+    std.bytes.store_u32_le_slice(mut bytes, 4u64, (total - 8u64).to_u32())
+    std.bytes.store_u32_le_slice(mut bytes, info.data_start - 4u64, (info.data_end - info.data_start).to_u32())
+    .Some(info)
+}
+
+pub fn is_pcm_wave(bytes: [u8]) -> bool {
+    inspect_wave(bytes, .PcmOnly).is_some()
+}
+
+/// Round up to a whole video frame so the final speech sample is retained.
+pub fn pcm_video_frames(bytes: [u8], fps: u64) -> Option<u64> {
+    let info = match inspect_wave(bytes, .PcmOnly) {
+        .Some(v) => v
+        .None => return .None
+    }
+    let data_len = info.data_end - info.data_start
+    if fps == 0u64 {
+        return .Some(0u64)
+    }
+    if data_len > std.u64.MAX / fps {
+        return .None
+    }
+    let num = data_len * fps
+    let denom = info.bytes_per_second
+    if num == 0u64 {
+        return .Some(0u64)
+    }
+    .Some(((num - 1u64) / denom) + 1u64)
+}

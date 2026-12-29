@@ -1,0 +1,504 @@
+namespace huiyu_workspace_core
+
+// Pure gallery multi-dimensional filtering, sorting, pagination, catalog facets,
+// artwork organization (tags/favorites/albums), and 3-stage duplicate detection rules.
+
+@derive(Eq, Show)
+pub struct ArtworkRecord {
+    pub id_key: str
+    pub id_json: str
+    pub body_json: str
+    pub revision: i64
+    pub created_at: i64
+    pub deleted_at: Option<i64> = .None
+    pub search_text: str = ""
+    pub project_ids: Vec<str> = []
+}
+
+@derive(Eq, Show)
+pub struct GalleryFilter {
+    pub search: str = ""
+    pub favorite_only: bool = false
+    pub include_deleted: bool = false
+    pub deleted_only: bool = false
+    pub project_id: Option<str> = .None
+    pub tag: Option<str> = .None
+    pub tags: Vec<str> = []
+    pub model: Option<str> = .None
+    pub character_id: Option<str> = .None
+    pub media_kind: Option<str> = .None
+    pub sort_by: str = "newest"
+    pub offset: u64 = 0u64
+    pub limit: u64 = 60u64
+}
+
+@derive(Eq, Show)
+pub struct GalleryPageResult {
+    pub total: u64
+    pub items: Vec<ArtworkRecord>
+    pub next_cursor: Option<str> = .None
+}
+
+@derive(Eq, Show)
+pub struct FacetCount {
+    pub name: str
+    pub count: u64
+}
+
+@derive(Eq, Show)
+pub struct GalleryCatalogFacets {
+    pub total_live: u64
+    pub total_trash: u64
+    pub total_favorites: u64
+    pub tags: Vec<FacetCount>
+    pub models: Vec<FacetCount>
+    pub characters: Vec<FacetCount>
+}
+
+pub fn artwork_is_favorite(body_json: str) -> bool {
+    if extract_bool_field(body_json, "favorite") is .Some(b) {
+        return b
+    }
+    if extract_bool_field(body_json, "isFavorite") is .Some(b) {
+        return b
+    }
+    false
+}
+
+pub fn artwork_all_tags(body_json: str) -> Vec<str> {
+    let seen: Set<str> = Set.new()
+    let out: Vec<str> = []
+    let fields: [str; 3] = ["collectionTags", "tags", "userTags"]
+    for f in 0u64..3u64 {
+        let arr = extract_str_array_field(body_json, fields[f])
+        for i in 0u64..arr.len() {
+            let t = arr[i].trim()
+            if !t.is_empty() && seen.insert(t.clone()) {
+                out.push(t)
+            }
+        }
+    }
+    out
+}
+
+pub fn artwork_model_name(body_json: str) -> str {
+    if extract_str_field(body_json, "model") is .Some(m) {
+        if !m.trim().is_empty() { return m.trim() }
+    }
+    if extract_str_field(body_json, "modelId") is .Some(m) {
+        if !m.trim().is_empty() { return m.trim() }
+    }
+    if extract_raw_field(body_json, "recipe") is .Some(r) {
+        if extract_str_field(r, "model") is .Some(m) {
+            if !m.trim().is_empty() { return m.trim() }
+        }
+    }
+    ""
+}
+
+pub fn artwork_character_id(body_json: str) -> str {
+    if extract_str_field(body_json, "characterId") is .Some(c) {
+        if !c.trim().is_empty() { return c.trim() }
+    }
+    if extract_raw_field(body_json, "recipe") is .Some(r) {
+        if extract_str_field(r, "characterId") is .Some(c) {
+            if !c.trim().is_empty() { return c.trim() }
+        }
+    }
+    ""
+}
+
+pub fn artwork_media_kind(body_json: str) -> str {
+    if extract_str_field(body_json, "mediaKind") is .Some(k) {
+        if !k.trim().is_empty() { return k.trim() }
+    }
+    if extract_str_field(body_json, "kind") is .Some(k) {
+        if !k.trim().is_empty() { return k.trim() }
+    }
+    "image"
+}
+
+pub fn artwork_timestamp(rec: ArtworkRecord) -> i64 {
+    if extract_i64_field(rec.body_json, "timestamp") is .Some(ts) {
+        if ts > 0i64 { return ts }
+    }
+    if extract_i64_field(rec.body_json, "createdAt") is .Some(ts) {
+        if ts > 0i64 { return ts }
+    }
+    rec.created_at
+}
+
+pub fn parse_gallery_filter(query_obj_json: str, cursor_opt: Option<str>, limit_opt: Option<u64>) -> GalleryFilter {
+    let search = extract_str_field(query_obj_json, "search")
+        ?? extract_str_field(query_obj_json, "q")
+        ?? extract_str_field(query_obj_json, "query")
+        ?? ""
+    let fav = extract_bool_field(query_obj_json, "favoriteOnly")
+        ?? extract_bool_field(query_obj_json, "favoritesOnly")
+        ?? extract_bool_field(query_obj_json, "favorite")
+        ?? false
+    let inc_del = extract_bool_field(query_obj_json, "includeDeleted") ?? false
+    let del_only = extract_bool_field(query_obj_json, "deletedOnly")
+        ?? extract_bool_field(query_obj_json, "trashOnly")
+        ?? false
+    let proj_opt = extract_str_field(query_obj_json, "projectId")
+    let project_id: Option<str> = match proj_opt {
+        .Some(p) => if p.trim().is_empty() { Option.None } else { .Some(p.trim()) }
+        .None => Option.None
+    }
+    let tag_opt = extract_str_field(query_obj_json, "tag")
+    let tag: Option<str> = match tag_opt {
+        .Some(t) => if t.trim().is_empty() { Option.None } else { .Some(t.trim()) }
+        .None => Option.None
+    }
+    let tags = extract_str_array_field(query_obj_json, "tags")
+    let model_opt = extract_str_field(query_obj_json, "model")
+    let model: Option<str> = match model_opt {
+        .Some(m) => if m.trim().is_empty() { Option.None } else { .Some(m.trim()) }
+        .None => Option.None
+    }
+    let char_opt = extract_str_field(query_obj_json, "characterId")
+    let character_id: Option<str> = match char_opt {
+        .Some(c) => if c.trim().is_empty() { Option.None } else { .Some(c.trim()) }
+        .None => Option.None
+    }
+    let kind_opt = extract_str_field(query_obj_json, "mediaKind")
+    let media_kind: Option<str> = match kind_opt {
+        .Some(k) => if k.trim().is_empty() { Option.None } else { .Some(k.trim()) }
+        .None => Option.None
+    }
+    let sort_by = extract_str_field(query_obj_json, "sortBy")
+        ?? extract_str_field(query_obj_json, "sort")
+        ?? "newest"
+    let offset: u64 = match cursor_opt {
+        .Some(c) => try { std.num.parse_u64(c.trim())? } catch {
+            std.Malformed { .. } => 0u64
+            std.Overflow { .. } => 0u64
+        }
+        .None => 0u64
+    }
+    let raw_limit = limit_opt ?? extract_u64_field(query_obj_json, "limit") ?? 60u64
+    let limit = if raw_limit == 0u64 { 60u64 } else if raw_limit > 500u64 { 500u64 } else { raw_limit }
+    GalleryFilter {
+        search,
+        favorite_only: fav,
+        include_deleted: inc_del,
+        deleted_only: del_only,
+        project_id,
+        tag,
+        tags,
+        model,
+        character_id,
+        media_kind,
+        sort_by,
+        offset,
+        limit,
+    }
+}
+
+pub fn matches_gallery_filter(rec: ArtworkRecord, f: GalleryFilter) -> bool {
+    let is_deleted = rec.deleted_at is .Some(_)
+    if f.deleted_only {
+        if !is_deleted { return false }
+    } else if !f.include_deleted {
+        if is_deleted { return false }
+    }
+
+    if f.favorite_only && !artwork_is_favorite(rec.body_json) {
+        return false
+    }
+
+    if f.project_id is .Some(pid) {
+        let found = for i in 0u64..rec.project_ids.len() {
+            if rec.project_ids[i] == pid {
+                break true
+            }
+        } else {
+            false
+        }
+        if !found { return false }
+    }
+
+    if f.model is .Some(m) {
+        if ascii_to_lower(artwork_model_name(rec.body_json)) != ascii_to_lower(m) {
+            return false
+        }
+    }
+
+    if f.character_id is .Some(cid) {
+        if artwork_character_id(rec.body_json) != cid {
+            return false
+        }
+    }
+
+    if f.media_kind is .Some(mk) {
+        if artwork_media_kind(rec.body_json) != mk {
+            return false
+        }
+    }
+
+    if f.tag is .Some(req_tag) {
+        let art_tags = artwork_all_tags(rec.body_json)
+        let want = ascii_to_lower(req_tag)
+        let ok = for i in 0u64..art_tags.len() {
+            if ascii_to_lower(art_tags[i]) == want {
+                break true
+            }
+        } else {
+            false
+        }
+        if !ok { return false }
+    }
+
+    if !f.tags.is_empty() {
+        let art_tags = artwork_all_tags(rec.body_json)
+        for t in 0u64..f.tags.len() {
+            let want = ascii_to_lower(f.tags[t])
+            if want.is_empty() { continue }
+            let ok = for i in 0u64..art_tags.len() {
+                if ascii_to_lower(art_tags[i]) == want {
+                    break true
+                }
+            } else {
+                false
+            }
+            if !ok { return false }
+        }
+    }
+
+    let q = ascii_to_lower(f.search.trim())
+    if !q.is_empty() {
+        let hay = if !rec.search_text.is_empty() {
+            rec.search_text
+        } else {
+            build_artwork_search_text(rec.body_json)
+        }
+        let terms = q.split(" ")
+        for i in 0u64..terms.len() {
+            let term = terms[i].trim()
+            if !term.is_empty() && !hay.contains(term) {
+                return false
+            }
+        }
+    }
+
+    true
+}
+
+/// Applies full multi-dimensional gallery filtering, deterministic sorting, and cursor pagination.
+pub fn query_gallery_page(all: [ArtworkRecord], f: GalleryFilter) -> GalleryPageResult {
+    let matched: Vec<ArtworkRecord> = []
+    for i in 0u64..all.len() {
+        if matches_gallery_filter(all[i], f) {
+            matched.push(all[i].clone())
+        }
+    }
+    let sort_mode = f.sort_by
+    matched.sort_by { a, b =>
+        let ta = artwork_timestamp(a)
+        let tb = artwork_timestamp(b)
+        if sort_mode == "oldest" || sort_mode == "asc" {
+            if ta < tb { .Less } else if ta > tb { .Greater } else if a.revision < b.revision { .Less } else if a.revision > b.revision { .Greater } else { .Equal }
+        } else if sort_mode == "revision" {
+            if a.revision > b.revision { .Less } else if a.revision < b.revision { .Greater } else { .Equal }
+        } else {
+            // default: newest first
+            if ta > tb { .Less } else if ta < tb { .Greater } else if a.revision > b.revision { .Less } else if a.revision < b.revision { .Greater } else { .Equal }
+        }
+    }
+    let total = matched.len()
+    let start = if f.offset < total { f.offset } else { total }
+    let end = if start + f.limit < total { start + f.limit } else { total }
+    let page: Vec<ArtworkRecord> = Vec.with_capacity(end - start)
+    for i in start..end {
+        page.push(matched[i].clone())
+    }
+    let next_cursor: Option<str> = if end < total { .Some("${end}") } else { .None }
+    GalleryPageResult {
+        total,
+        items: page,
+        next_cursor,
+    }
+}
+
+priv fn sort_facets(mut map: Map<str, u64>) -> Vec<FacetCount> {
+    let keys = map.keys_view()
+    let out: Vec<FacetCount> = Vec.with_capacity(keys.len())
+    for i in 0u64..keys.len() {
+        let k = keys[i]
+        let c = map.lookup(k) ?? 0u64
+        out.push(FacetCount { name: k.clone(), count: c })
+    }
+    out.sort_by { a, b =>
+        if a.count > b.count { .Less } else if a.count < b.count { .Greater } else if a.name < b.name { .Less } else if a.name > b.name { .Greater } else { .Equal }
+    }
+    out
+}
+
+pub fn compute_gallery_facets(all: [ArtworkRecord]) -> GalleryCatalogFacets {
+    let live: u64 = 0u64
+    let trash: u64 = 0u64
+    let favs: u64 = 0u64
+    let tag_counts: Map<str, u64> = Map.new()
+    let model_counts: Map<str, u64> = Map.new()
+    let char_counts: Map<str, u64> = Map.new()
+
+    for i in 0u64..all.len() {
+        let rec = all[i]
+        if rec.deleted_at is .Some(_) {
+            trash += 1u64
+            continue
+        }
+        live += 1u64
+        if artwork_is_favorite(rec.body_json) {
+            favs += 1u64
+        }
+        let tags = artwork_all_tags(rec.body_json)
+        for j in 0u64..tags.len() {
+            let cur = tag_counts.lookup(tags[j]) ?? 0u64
+            tag_counts.insert(tags[j].clone(), cur + 1u64)
+        }
+        let m = artwork_model_name(rec.body_json)
+        if !m.is_empty() {
+            let cur = model_counts.lookup(m) ?? 0u64
+            model_counts.insert(m, cur + 1u64)
+        }
+        let c = artwork_character_id(rec.body_json)
+        if !c.is_empty() {
+            let cur = char_counts.lookup(c) ?? 0u64
+            char_counts.insert(c, cur + 1u64)
+        }
+    }
+
+    GalleryCatalogFacets {
+        total_live: live,
+        total_trash: trash,
+        total_favorites: favs,
+        tags: sort_facets(mut tag_counts),
+        models: sort_facets(mut model_counts),
+        characters: sort_facets(mut char_counts),
+    }
+}
+
+/// Applies `collectionTags` add/remove mutations to an artwork body JSON while preserving all other fields.
+pub fn apply_collection_tags(body_json: str, add_tags: [str], remove_tags: [str]) -> str {
+    let existing = extract_str_array_field(body_json, "collectionTags")
+    let remove_set: Set<str> = Set.new()
+    for i in 0u64..remove_tags.len() {
+        let t = remove_tags[i].trim()
+        if !t.is_empty() {
+            let _ = remove_set.insert(ascii_to_lower(t))
+        }
+    }
+    let out: Vec<str> = []
+    let seen: Set<str> = Set.new()
+    for i in 0u64..existing.len() {
+        let t = existing[i].trim()
+        let lower = ascii_to_lower(t)
+        if !t.is_empty() && !remove_set.contains(lower) && seen.insert(lower) {
+            out.push(t)
+        }
+    }
+    for i in 0u64..add_tags.len() {
+        let t = add_tags[i].trim()
+        let lower = ascii_to_lower(t)
+        if !t.is_empty() && !remove_set.contains(lower) && seen.insert(lower) {
+            out.push(t)
+        }
+    }
+    let patch = "{\"collectionTags\":${std.json.encode(out)}}"
+    merge_json_objects(body_json, patch, false)
+}
+
+@derive(Eq, Show)
+pub struct DupFileCandidate {
+    pub path: str
+    pub alias: str
+    pub bytes: u64
+    pub sample_hash: str = ""
+    pub full_sha256: str = ""
+}
+
+@derive(Eq, Show)
+pub struct DuplicateGroup {
+    pub sha256: str
+    pub bytes: u64
+    pub paths: Vec<str>
+    pub aliases: Vec<str>
+}
+
+/// Stage 1 of 3-stage duplicate scan: groups candidates by exact byte size, discarding unique sizes.
+pub fn dup_stage1_by_size(files: [DupFileCandidate]) -> Vec<DupFileCandidate> {
+    let counts: Map<u64, u64> = Map.new()
+    for i in 0u64..files.len() {
+        if files[i].bytes == 0u64 { continue }
+        let cur = counts.lookup(files[i].bytes) ?? 0u64
+        counts.insert(files[i].bytes, cur + 1u64)
+    }
+    let kept: Vec<DupFileCandidate> = []
+    for i in 0u64..files.len() {
+        let c = counts.lookup(files[i].bytes) ?? 0u64
+        if c >= 2u64 {
+            kept.push(files[i].clone())
+        }
+    }
+    kept
+}
+
+/// Stage 2 of 3-stage duplicate scan: narrows by `(bytes, sample_hash)` before full-file hashing.
+pub fn dup_stage2_by_sample(files: [DupFileCandidate]) -> Vec<DupFileCandidate> {
+    let counts: Map<str, u64> = Map.new()
+    for i in 0u64..files.len() {
+        let key = "${files[i].bytes}:${files[i].sample_hash}"
+        let cur = counts.lookup(key) ?? 0u64
+        counts.insert(key, cur + 1u64)
+    }
+    let kept: Vec<DupFileCandidate> = []
+    for i in 0u64..files.len() {
+        let key = "${files[i].bytes}:${files[i].sample_hash}"
+        let c = counts.lookup(key) ?? 0u64
+        if c >= 2u64 {
+            kept.push(files[i].clone())
+        }
+    }
+    kept
+}
+
+/// Stage 3 of 3-stage duplicate scan: emits confirmed duplicate groups sharing identical SHA-256.
+pub fn dup_stage3_finalize(files: [DupFileCandidate]) -> Vec<DuplicateGroup> {
+    let by_hash: Map<str, Vec<u64>> = Map.new()
+    for i in 0u64..files.len() {
+        let h = files[i].full_sha256
+        if h.is_empty() { continue }
+        let list = by_hash.remove(h) ?? []
+        list.push(i)
+        by_hash.insert(h.clone(), list)
+    }
+    let groups: Vec<DuplicateGroup> = []
+    let keys = by_hash.keys_view()
+    for k in 0u64..keys.len() {
+        let h = keys[k]
+        if by_hash.get_view(h) is .Some(idxs) {
+            if idxs.len() < 2u64 { continue }
+            let paths: Vec<str> = []
+            let aliases: Vec<str> = []
+            let sz = files[idxs[0]].bytes
+            for j in 0u64..idxs.len() {
+                paths.push(files[idxs[j]].path.clone())
+                aliases.push(files[idxs[j]].alias.clone())
+            }
+            groups.push(DuplicateGroup {
+                sha256: h.clone(),
+                bytes: sz,
+                paths,
+                aliases,
+            })
+        }
+    }
+    groups.sort_by { a, b =>
+        let sa = a.bytes * (a.paths.len() - 1u64)
+        let sb = b.bytes * (b.paths.len() - 1u64)
+        if sa > sb { .Less } else if sa < sb { .Greater } else { .Equal }
+    }
+    groups
+}

@@ -1,0 +1,188 @@
+namespace huiyu_workspace_core
+
+// Pure persistent task & batchDraw state-machine rules.
+// Enforces two strict invariants:
+// 1. Idempotent `requestKey` deduplication (never double-submits upstream work).
+// 2. Zero automatic resubmission on crash recovery or timeout (`TASK_AWAITING_RESUME` / `TASK_TIMED_OUT`).
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct BatchStepState {
+    pub index: u64
+    pub request_key: str
+    pub task_id: Option<str> = .None
+    pub state: str = "pending"
+    pub input_json: str = "{}"
+    pub error_code: Option<str> = .None
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ImageBatchPlan {
+    pub id: str
+    pub principal: str = "atelier"
+    pub kind: str = "anima"
+    pub state: str = "running"
+    pub outcome: Option<str> = .None
+    pub revision: u64 = 1u64
+    pub created_at: i64 = 0i64
+    pub updated_at: i64 = 0i64
+    pub current_index: u64 = 0u64
+    pub total_steps: u64 = 0u64
+    pub completed_steps: u64 = 0u64
+    pub failed_steps: u64 = 0u64
+    pub steps: Vec<BatchStepState> = []
+}
+
+/// Evaluates whether a persisted task row from an earlier `runtime_epoch` needs crash recovery.
+/// Unsettled tasks from previous epochs are NEVER auto-resubmitted; they transition to
+/// `recoveryState = "interrupted"` + `errorCode = "TASK_AWAITING_RESUME"`.
+pub fn should_mark_interrupted_on_boot(
+    status: str,
+    upstream_settled: bool,
+    stored_epoch: str,
+    current_epoch: str,
+) -> bool {
+    if upstream_settled { return false }
+    if status == "succeeded" || status == "failed" || status == "cancelled" {
+        return false
+    }
+    stored_epoch != current_epoch
+}
+
+/// Returns the next runnable step index in an `ImageBatchPlan`, or `.None` if paused/terminal/busy.
+pub fn next_runnable_batch_step(plan: ImageBatchPlan) -> Option<u64> {
+    if plan.state != "running" { return .None }
+    // Ensure at most one step is actively running at a time for predictable VRAM & ordering.
+    for i in 0u64..plan.steps.len() {
+        if plan.steps[i].state == "running" {
+            return .None
+        }
+    }
+    for i in 0u64..plan.steps.len() {
+        if plan.steps[i].state == "pending" {
+            return .Some(i)
+        }
+    }
+    .None
+}
+
+/// Recomputes aggregate counters and terminal batch state after any step state transition.
+pub fn recompute_batch_summary(mut plan: ImageBatchPlan, now_ms: i64) {
+    let completed: u64 = 0u64
+    let failed: u64 = 0u64
+    let cancelled: u64 = 0u64
+    let pending: u64 = 0u64
+    let running: u64 = 0u64
+    let cur_idx: u64 = plan.steps.len()
+
+    for i in 0u64..plan.steps.len() {
+        let st = plan.steps[i].state
+        if st == "succeeded" {
+            completed += 1u64
+        } else if st == "failed" {
+            failed += 1u64
+        } else if st == "cancelled" {
+            cancelled += 1u64
+        } else if st == "running" {
+            running += 1u64
+            if cur_idx == plan.steps.len() { cur_idx = i }
+        } else {
+            pending += 1u64
+            if cur_idx == plan.steps.len() { cur_idx = i }
+        }
+    }
+
+    plan.total_steps = plan.steps.len()
+    plan.completed_steps = completed
+    plan.failed_steps = failed
+    plan.current_index = cur_idx
+    plan.updated_at = now_ms
+
+    if plan.state == "cancelled" {
+        plan.outcome = .Some("cancelled")
+        return
+    }
+    if running == 0u64 && pending == 0u64 {
+        if failed == 0u64 && cancelled == 0u64 {
+            plan.state = "succeeded"
+            plan.outcome = .Some("succeeded")
+        } else if cancelled > 0u64 && failed == 0u64 {
+            plan.state = "cancelled"
+            plan.outcome = .Some("cancelled")
+        } else {
+            plan.state = "failed"
+            plan.outcome = .Some("failed")
+        }
+    }
+}
+
+/// Applies user control actions (`pause`, `resume`, `retry`, `cancel`) to an `ImageBatchPlan`.
+/// Returns `Ok(changed)` or `Err(reason)` if the transition violates state invariants.
+pub fn apply_batch_control(
+    mut plan: ImageBatchPlan,
+    action: str,
+    expected_revision: Option<u64>,
+    now_ms: i64,
+) -> Result<bool, str> {
+    if expected_revision is .Some(exp) {
+        if exp != plan.revision {
+            return .Err("BATCH_REVISION_CONFLICT")
+        }
+    }
+    if action == "pause" {
+        if plan.state == "running" {
+            plan.state = "paused"
+            plan.revision += 1u64
+            plan.updated_at = now_ms
+            return .Ok(true)
+        }
+        return .Ok(false)
+    }
+    if action == "resume" {
+        if plan.state == "paused" || plan.state == "interrupted" {
+            plan.state = "running"
+            plan.outcome = .None
+            plan.revision += 1u64
+            plan.updated_at = now_ms
+            return .Ok(true)
+        }
+        return .Ok(false)
+    }
+    if action == "cancel" {
+        if plan.state == "succeeded" || plan.state == "cancelled" {
+            return .Ok(false)
+        }
+        plan.state = "cancelled"
+        plan.outcome = .Some("cancelled")
+        for i in 0u64..plan.steps.len() {
+            if plan.steps[i].state == "pending" || plan.steps[i].state == "running" {
+                plan.steps[i].state = "cancelled"
+            }
+        }
+        plan.revision += 1u64
+        recompute_batch_summary(mut plan, now_ms)
+        return .Ok(true)
+    }
+    if action == "retry" {
+        let reset_any = false
+        for i in 0u64..plan.steps.len() {
+            if plan.steps[i].state == "failed" || plan.steps[i].state == "cancelled" {
+                plan.steps[i].state = "pending"
+                plan.steps[i].task_id = .None
+                plan.steps[i].error_code = .None
+                plan.steps[i].request_key = "${plan.id}-step-${i}-r${plan.revision + 1u64}"
+                reset_any = true
+            }
+        }
+        if !reset_any {
+            return .Ok(false)
+        }
+        plan.state = "running"
+        plan.outcome = .None
+        plan.revision += 1u64
+        recompute_batch_summary(mut plan, now_ms)
+        return .Ok(true)
+    }
+    .Err("UNKNOWN_BATCH_ACTION")
+}

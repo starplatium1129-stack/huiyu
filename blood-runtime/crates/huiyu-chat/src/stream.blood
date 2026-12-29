@@ -1,0 +1,750 @@
+namespace huiyu_chat
+
+// Pure-Blood LLM stream decoders, SSE framer, Japanese voice splitter (`[[voice-ja]]`),
+// and Irodori paralinguistic cue analyzer (1:1 parity with `stream/{sse,irodori_cues,japanese_voice}.rs`
+// and `responses/decoder.rs`). Strictly `caps: []`.
+
+pub const SSE_FRAME_LIMIT: u64 = 1_048_576u64
+pub const JAPANESE_VOICE_MAX_CHARS: u64 = 2000u64
+
+const VOICE_OPEN: str = "[[voice-ja]]"
+const VOICE_CLOSE: str = "[[/voice-ja]]"
+
+// ---------------------------------------------------------------------------
+// 1. SSE frame parser (`stream/sse.rs`)
+// ---------------------------------------------------------------------------
+
+@derive(Eq, Show)
+pub enum SseFrame {
+    Event { raw_json: str }
+    Done
+}
+
+pub struct SseFrameParser {
+    priv partial: str
+    priv started: bool
+}
+
+pub fn SseFrameParser.new() -> SseFrameParser {
+    SseFrameParser { partial: "", started: false }
+}
+
+priv fn validate_json_event(raw: str) -> i32 {
+    // Returns: 0 = valid complete JSON, 1 = truncated/EOF (buffer until blank line), -1 = malformed
+    let res = try std.json.Doc.parse(raw)
+    match res {
+        .Ok(_) => 0i32
+        .Err(b) => {
+            // If failure offset reached the end of trimmed input, treat as incomplete multi-line JSON
+            let trimmed = raw.trim()
+            if b.offset() >= trimmed.len() || (trimmed.starts_with("{") && !trimmed.ends_with("}")) {
+                1i32
+            } else {
+                -1i32
+            }
+        }
+    }
+}
+
+pub fn SseFrameParser.push(mut p: SseFrameParser, raw_line: str) -> Option<SseFrame> fails { ChatError } {
+    let line_no_bom = if p.started {
+        raw_line.clone()
+    } else {
+        p.started = true
+        let bs = std.bytes.of_str(raw_line)
+        if bs.len() >= 3u64 && bs[0u64] == 0xEFu8 && bs[1u64] == 0xBBu8 && bs[2u64] == 0xBFu8 {
+            raw_line[3u64..raw_line.len()].clone()
+        } else {
+            raw_line.clone()
+        }
+    }
+    let line = line_no_bom.trim()
+    if line.is_empty() {
+        if p.partial.is_empty() {
+            return .None
+        }
+        let candidate = std.mem.replace(mut p.partial, "")
+        let check = validate_json_event(candidate)
+        if check != 0i32 {
+            fail ChatError.stream("INVALID_SSE", "自定义 API 返回了畸形 SSE")
+        }
+        return .Some(.Event { raw_json: candidate })
+    }
+    if !line.starts_with("data:") {
+        return .None
+    }
+    let data = line[5u64..line.len()].trim()
+    if !p.partial.is_empty() {
+        if p.partial.len() + 1u64 + data.len() > SSE_FRAME_LIMIT {
+            fail ChatError.stream("STREAM_BUDGET", "响应超过单帧预算")
+        }
+        p.partial.push("\n")
+        p.partial.push(data)
+        return .None
+    }
+    if data.is_empty() {
+        return .None
+    }
+    if data == "[DONE]" {
+        return .Some(.Done)
+    }
+    let status = validate_json_event(data)
+    if status == 0i32 {
+        return .Some(.Event { raw_json: data })
+    }
+    if status == 1i32 {
+        if data.len() > SSE_FRAME_LIMIT {
+            fail ChatError.stream("STREAM_BUDGET", "响应超过单帧预算")
+        }
+        p.partial.push(data)
+        return .None
+    }
+    fail ChatError.stream("INVALID_SSE", "自定义 API 返回了畸形 SSE")
+}
+
+pub fn SseFrameParser.end(p: SseFrameParser, terminal: bool) fails { ChatError } {
+    if !p.partial.is_empty() || !terminal {
+        fail ChatError.stream("INVALID_SSE", "自定义 API 返回了畸形 SSE")
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 2. Irodori paralinguistic cues (`stream/irodori_cues.rs`)
+// ---------------------------------------------------------------------------
+
+priv fn is_allowed_cue_word(w: str) -> bool {
+    w == "小声" || w == "ささやき" || w == "囁き" || w == "ひそひそ"
+        || w == "哭" || w == "哭腔" || w == "泣" || w == "泣き" || w == "泣き声" || w == "泣きそう" || w == "涙声" || w == "ぐすっ" || w == "うるうる"
+        || w == "怒" || w == "怒り" || w == "生气" || w == "イライラ" || w == "ぷんすか"
+        || w == "吃醋" || w == "拗ね" || w == "むすっ" || w == "ムスッ" || w == "妬き" || w == "やきもち" || w == "嫉妬" || w == "ふてくされ"
+        || w == "害羞" || w == "照れ" || w == "恥ずかしい" || w == "もじもじ"
+        || w == "笑" || w == "くすっ" || w == "ふふ" || w == "えへへ" || w == "笑い"
+        || w == "ため息" || w == "嘆息" || w == "叹气" || w == "ほっ"
+}
+
+priv fn is_cjk_or_kana_code(c: u32) -> bool {
+    (c >= 0x3040u32 && c <= 0x30FFu32)
+        || (c >= 0x4E00u32 && c <= 0x9FFFu32)
+        || (c >= 0x3400u32 && c <= 0x4DBFu32)
+}
+
+pub fn is_kana_code(c: u32) -> bool {
+    c >= 0x3040u32 && c <= 0x30FFu32
+}
+
+priv fn is_kaomoji_code(c: u32) -> bool {
+    c == 0xFF1Eu32 || c == 0xFF1Cu32 || c == 0x3Eu32 || c == 0x3Cu32
+        || c == 0x5Eu32 || c == 0xFF3Eu32 || c == 0x5Fu32 || c == 0xFF3Fu32
+        || c == 0x03C9u32 || c == 0x3Bu32 || c == 0xFF1Bu32 || c == 0x25BDu32
+        || c == 0x3003u32 || c == 0x30FBu32 || c == 0x00B4u32 || c == 0xFF40u32
+        || c == 0x2Au32 || c == 0xFF0Au32 || c == 0x00B0u32 || c == 0x309Cu32
+        || c == 0x0414u32 || c == 0xFF9Fu32 || c == 0x2200u32 || c == 0x2207u32
+        || c == 0x2267u32 || c == 0x2266u32 || c == 0x02D8u32 || c == 0x03C2u32
+        || c == 0x2229u32 || c == 0x222Au32 || c == 0xFF65u32 || c == 0xFF61u32
+        || c == 0xFF5Eu32 || c == 0x7Eu32 || c == 0x3Du32 || c == 0x2Fu32
+        || c == 0xFF0Fu32 || c == 0xFF3Cu32 || c == 0x2665u32 || c == 0x2661u32
+        || c == 0x2606u32 || c == 0x2605u32 || c == 0x266Au32 || c == 0x266Bu32
+}
+
+pub fn is_allowed_irodori_paren_content(inner: str) -> bool {
+    let trimmed = inner.trim()
+    if trimmed.is_empty() {
+        return false
+    }
+    let char_count: u64 = 0u64
+    for _c in trimmed.chars() {
+        char_count += 1u64
+    }
+    if char_count > 14u64 {
+        return false
+    }
+    if is_allowed_cue_word(trimmed) {
+        return true
+    }
+    let has_symbol = false
+    let ascii_run: u64 = 0u64
+    for c in trimmed.chars() {
+        if is_cjk_or_kana_code(c) {
+            return false
+        }
+        if (c >= 0x41u32 && c <= 0x5Au32) || (c >= 0x61u32 && c <= 0x7Au32) {
+            ascii_run += 1u64
+            if ascii_run >= 2u64 {
+                return false
+            }
+        } else {
+            ascii_run = 0u64
+        }
+        if is_kaomoji_code(c) {
+            has_symbol = true
+        }
+    }
+    has_symbol
+}
+
+priv fn contains_paren_cue(text: str, cue: str) -> bool {
+    text.contains("（${cue}）") || text.contains("(${cue})")
+}
+
+priv fn has_laugh_ww(text: str) -> bool {
+    let bs = std.bytes.of_str(text)
+    let n = bs.len()
+    let i: u64 = 0u64
+    while i + 1u64 < n {
+        if bs[i] == 'w' && bs[i + 1u64] == 'w' {
+            let before_ok = i == 0u64 || !is_ascii_alnum(bs[i - 1u64])
+            let end = i + 2u64
+            while end < n && bs[end] == 'w' {
+                end += 1u64
+            }
+            let after_ok = end == n || !is_ascii_alnum(bs[end])
+            if before_ok && after_ok {
+                return true
+            }
+            i = end
+        } else {
+            i += 1u64
+        }
+    }
+    false
+}
+
+priv fn is_ascii_alnum(b: u8) -> bool {
+    (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9')
+}
+
+/// Infers dominant Irodori-TTS emotion from inline cues/kaomoji/symbols (1:1 with `irodori_cues.rs`).
+pub fn infer_irodori_cue_emotion(text: str) -> Option<str> {
+    if contains_paren_cue(text, "哭") || contains_paren_cue(text, "哭腔")
+        || contains_paren_cue(text, "泣") || contains_paren_cue(text, "泣き")
+        || contains_paren_cue(text, "泣き声") || contains_paren_cue(text, "泣きそう")
+        || contains_paren_cue(text, "涙声") || contains_paren_cue(text, "ぐすっ")
+        || contains_paren_cue(text, "うるうる")
+        || text.contains("(;_;)") || text.contains("（;_;）")
+        || text.contains("(；_；)") || text.contains("（；_；）")
+        || text.contains("(T_T)") || text.contains("（T_T）")
+        || text.contains("；ω；") || text.contains(";ω;")
+    {
+        return .Some("tearful")
+    }
+    if contains_paren_cue(text, "怒") || contains_paren_cue(text, "怒り")
+        || contains_paren_cue(text, "生气") || contains_paren_cue(text, "イライラ")
+        || contains_paren_cue(text, "ぷんすか")
+    {
+        return .Some("angry")
+    }
+    if contains_paren_cue(text, "吃醋") || contains_paren_cue(text, "拗ね")
+        || contains_paren_cue(text, "むすっ") || contains_paren_cue(text, "ムスッ")
+        || contains_paren_cue(text, "妬き") || contains_paren_cue(text, "やきもち")
+        || contains_paren_cue(text, "嫉妬") || contains_paren_cue(text, "ふてくされ")
+    {
+        return .Some("jealous")
+    }
+    if contains_paren_cue(text, "害羞") || contains_paren_cue(text, "照れ")
+        || contains_paren_cue(text, "恥ずかしい") || contains_paren_cue(text, "もじもじ")
+        || text.contains("///")
+        || text.contains("（＞＜）") || text.contains("(><)")
+        || text.contains("(>_<)") || text.contains("（>_<）")
+    {
+        return .Some("shy")
+    }
+    if contains_paren_cue(text, "笑") || contains_paren_cue(text, "くすっ")
+        || contains_paren_cue(text, "ふふ") || contains_paren_cue(text, "えへへ")
+        || contains_paren_cue(text, "笑い")
+        || text.contains("♪") || text.contains("♫") || text.contains("☆")
+        || has_laugh_ww(text)
+    {
+        return .Some("happy")
+    }
+    if contains_paren_cue(text, "ため息") || contains_paren_cue(text, "嘆息") || contains_paren_cue(text, "叹气") {
+        return .Some("sad")
+    }
+    if contains_paren_cue(text, "小声") || contains_paren_cue(text, "ささやき")
+        || contains_paren_cue(text, "囁き") || contains_paren_cue(text, "ひそひそ")
+        || contains_paren_cue(text, "ほっ") || text.contains("♡") || text.contains("♥")
+    {
+        return .Some("gentle")
+    }
+    .None
+}
+
+// ---------------------------------------------------------------------------
+// 3. Stream events & Japanese voice splitter (`stream/japanese_voice.rs`)
+// ---------------------------------------------------------------------------
+
+@derive(Eq, Show)
+pub struct ToolCallEvent {
+    pub index: u64
+    pub id: str
+    pub name: str
+    pub arguments: str
+    pub reasoning: str
+}
+
+@derive(Eq, Show)
+pub enum StreamEvent {
+    Token { content: str }
+    Reasoning { content: str }
+    JapaneseSpeechChunk { content: str }
+    JapaneseSpeech { content: str }
+    ToolCall { call: ToolCallEvent }
+    Done
+}
+
+priv fn is_sentence_terminator(c: u32) -> bool {
+    c == 0x3002u32 || c == 0xFF01u32 || c == 0xFF1Fu32 || c == 0x21u32 || c == 0x3Fu32
+}
+
+priv fn is_sentence_tail(c: u32) -> bool {
+    is_sentence_terminator(c)
+        || c == 0x2026u32 || c == 0x266Au32 || c == 0x266Bu32
+        || c == 0x2661u32 || c == 0x2665u32 || c == 0x2606u32 || c == 0x2605u32
+        || c == 0xFF5Eu32 || c == 0x301Cu32 || c == 0x2Fu32
+        || c == 0x77u32 || c == 0x57u32
+}
+
+priv fn find_stream_sentence_end(unread: str) -> Option<u64> {
+    let n = unread.len()
+    let pos: u64 = 0u64
+    let paren_depth: u64 = 0u64
+    while pos < n {
+        let dec = std.text.decode_char(unread, pos)
+        let ch = dec.c
+        let next_pos = pos + dec.len
+        if ch == 0xFF08u32 || ch == 0x28u32 {
+            paren_depth += 1u64
+            pos = next_pos
+            continue
+        }
+        if (ch == 0xFF09u32 || ch == 0x29u32) && paren_depth > 0u64 {
+            paren_depth -= 1u64
+            pos = next_pos
+            continue
+        }
+        if paren_depth > 0u64 {
+            pos = next_pos
+            continue
+        }
+        if is_sentence_terminator(ch) {
+            let end = next_pos
+            while end < n {
+                let ndec = std.text.decode_char(unread, end)
+                if is_sentence_tail(ndec.c) {
+                    end += ndec.len
+                } else {
+                    break
+                }
+            }
+            if end < n {
+                return .Some(end)
+            }
+            return .None
+        }
+        pos = next_pos
+    }
+    .None
+}
+
+priv fn count_chars(s: str) -> u64 {
+    let cnt: u64 = 0u64
+    for _c in s.chars() {
+        cnt += 1u64
+    }
+    cnt
+}
+
+priv fn has_any_kana(s: str) -> bool {
+    for c in s.chars() {
+        if is_kana_code(c) {
+            return true
+        }
+    }
+    false
+}
+
+pub struct JapaneseVoiceSplitter {
+    priv buffer: str
+    priv reading: bool
+    priv oversized: bool
+    priv speech: str
+    priv emitted_prefix: u64
+}
+
+pub fn JapaneseVoiceSplitter.new() -> JapaneseVoiceSplitter {
+    JapaneseVoiceSplitter {
+        buffer: "",
+        reading: false,
+        oversized: false,
+        speech: "",
+        emitted_prefix: 0u64,
+    }
+}
+
+priv fn record_speech(mut speech: str, text: str, require_kana: bool) -> bool {
+    let sep: u64 = if speech.is_empty() { 0u64 } else { 1u64 }
+    if count_chars(speech) + sep + count_chars(text) > JAPANESE_VOICE_MAX_CHARS {
+        return false
+    }
+    if require_kana && !has_any_kana(text) {
+        return false
+    }
+    if sep > 0u64 {
+        speech.push("\n")
+    }
+    speech.push(text)
+    true
+}
+
+priv fn trailing_marker_prefix_len(buf: str, marker: str) -> u64 {
+    let mlen = marker.len()
+    let blen = buf.len()
+    let max_k = if mlen > 1u64 { mlen - 1u64 } else { 0u64 }
+    let k = if max_k < blen { max_k } else { blen }
+    while k > 0u64 {
+        let prefix = marker[0u64..k].clone()
+        if buf.ends_with(prefix) {
+            return k
+        }
+        k -= 1u64
+    }
+    0u64
+}
+
+pub fn JapaneseVoiceSplitter.push(mut s: JapaneseVoiceSplitter, content: str, speak: bool, mut events: Vec<StreamEvent>) {
+    if !s.reading && s.buffer.is_empty() && !content.contains("[") {
+        events.push(.Token { content: content.clone() })
+        return
+    }
+    s.buffer.push(content)
+    let display = ""
+    while !s.buffer.is_empty() {
+        let marker = if s.reading { VOICE_CLOSE } else { VOICE_OPEN }
+        let found: Option<u64> = try { .Some(s.buffer.find(marker)?) } catch { std.NotFound {} => .None }
+        if found is .Some(index) {
+            if s.reading {
+                let remainder = s.buffer[s.emitted_prefix..index].trim()
+                if speak {
+                    if !display.is_empty() {
+                        events.push(.Token { content: std.mem.replace(mut display, "") })
+                    }
+                    let valid = !s.oversized
+                        && !remainder.is_empty()
+                        && record_speech(mut s.speech, remainder, s.emitted_prefix == 0u64)
+                    let chunk = if valid { remainder } else { "" }
+                    if s.emitted_prefix == 0u64 || !chunk.is_empty() {
+                        events.push(.JapaneseSpeechChunk { content: chunk })
+                    }
+                }
+            } else {
+                display.push(s.buffer[0u64..index])
+            }
+            s.buffer = s.buffer[(index + marker.len())..s.buffer.len()].clone()
+            s.reading = !s.reading
+            s.emitted_prefix = 0u64
+            s.oversized = false
+            continue
+        }
+        if s.reading && !s.oversized && s.buffer.len() <= JAPANESE_VOICE_MAX_CHARS * 4u64 + VOICE_CLOSE.len() {
+            if speak {
+                while true {
+                    let unread = s.buffer[s.emitted_prefix..s.buffer.len()].clone()
+                    let .Some(rel_end) = find_stream_sentence_end(unread) else { break }
+                    let end = s.emitted_prefix + rel_end
+                    let sentence = s.buffer[s.emitted_prefix..end].trim()
+                    if utf16_len(sentence) >= 4u64
+                        && !sentence.contains("[")
+                        && record_speech(mut s.speech, sentence, s.emitted_prefix == 0u64)
+                    {
+                        if !display.is_empty() {
+                            events.push(.Token { content: std.mem.replace(mut display, "") })
+                        }
+                        events.push(.JapaneseSpeechChunk { content: sentence })
+                        s.emitted_prefix = end
+                    } else {
+                        break
+                    }
+                }
+            }
+            break
+        }
+        let keep = trailing_marker_prefix_len(s.buffer, marker)
+        let split_at = s.buffer.len() - keep
+        let head = s.buffer[0u64..split_at].clone()
+        let pending = s.buffer[split_at..s.buffer.len()].clone()
+        if s.reading {
+            s.oversized = true
+        } else {
+            display.push(head)
+        }
+        s.buffer = pending
+        break
+    }
+    if !display.is_empty() {
+        events.push(.Token { content: display })
+    }
+}
+
+pub fn JapaneseVoiceSplitter.finish(mut s: JapaneseVoiceSplitter, speak: bool, mut events: Vec<StreamEvent>) {
+    if s.reading {
+        if speak && s.emitted_prefix <= s.buffer.len() {
+            let remainder = s.buffer[s.emitted_prefix..s.buffer.len()].trim()
+            if !s.oversized
+                && !remainder.is_empty()
+                && record_speech(mut s.speech, remainder, s.emitted_prefix == 0u64)
+            {
+                events.push(.JapaneseSpeechChunk { content: remainder })
+            } else if !remainder.is_empty() && !remainder.contains("[[") {
+                events.push(.Token { content: remainder })
+            }
+        }
+    } else if !s.buffer.is_empty() {
+        events.push(.Token { content: std.mem.replace(mut s.buffer, "") })
+    }
+    if speak && !s.speech.is_empty() {
+        events.push(.JapaneseSpeech { content: std.mem.replace(mut s.speech, "") })
+    }
+}
+
+// ---------------------------------------------------------------------------
+// 4. OpenAI Responses API streaming delta decoder (`responses/decoder.rs`)
+// ---------------------------------------------------------------------------
+
+priv struct PendingCall {
+    pub index: u64
+    pub call_id: str
+    pub name: str
+    pub args: str
+}
+
+pub struct ResponsesDecoder {
+    priv calls: Vec<PendingCall>
+    priv item_indices: Map<str, u64>
+    priv next_index: u64
+    priv reasoning: str
+    pub completed: bool
+}
+
+pub fn ResponsesDecoder.new() -> ResponsesDecoder {
+    ResponsesDecoder {
+        calls: Vec.new<PendingCall>(),
+        item_indices: Map.new<str, u64>(),
+        next_index: 0u64,
+        reasoning: "",
+        completed: false,
+    }
+}
+
+priv fn ResponsesDecoder.find_call_pos(d: ResponsesDecoder, index: u64) -> Option<u64> {
+    for i in 0u64..d.calls.len() {
+        if d.calls[i].index == index {
+            return .Some(i)
+        }
+    }
+    .None
+}
+
+priv fn ResponsesDecoder.resolve_index(
+    mut d: ResponsesDecoder,
+    output_index: Option<u64>,
+    item_id: Option<str>,
+) -> u64 fails { ChatError } {
+    if item_id is .Some(id) {
+        if d.item_indices.lookup(id) is .Some(existing) {
+            return existing
+        }
+    }
+    let index = match output_index {
+        .Some(idx) => {
+            if idx >= 32u64 {
+                fail ChatError.stream("STREAM_BUDGET", "工具索引无效")
+            }
+            idx
+        }
+        .None => {
+            let idx = d.next_index
+            d.next_index += 1u64
+            idx
+        }
+    }
+    if d.find_call_pos(index).is_none() {
+        if d.calls.len() >= 8u64 {
+            fail ChatError.stream("STREAM_BUDGET", "工具数量超限")
+        }
+        d.calls.push(PendingCall { index, call_id: "", name: "", args: "" })
+    }
+    if item_id is .Some(id) {
+        if !id.is_empty() {
+            d.item_indices.insert(id.clone(), index)
+        }
+    }
+    index
+}
+
+pub fn ResponsesDecoder.decode(mut d: ResponsesDecoder, event_json: str) -> Vec<StreamEvent> fails { ChatError } {
+    let doc = try {
+        std.json.Doc.parse(event_json)?
+    } catch {
+        std.json.Bad { .. } => fail ChatError.stream("INVALID_SSE", "无效的 Responses 事件 JSON")
+    }
+    let root = doc.root()
+    let kind = doc_opt_str(root, "type") ?? ""
+    let out = Vec.new<StreamEvent>()
+
+    if kind == "response.output_text.delta" || kind == "response.refusal.delta" {
+        if doc_opt_str(root, "delta") is .Some(delta) {
+            if !delta.is_empty() {
+                out.push(.Token { content: delta })
+            }
+        }
+        return out
+    }
+    if kind == "response.reasoning_summary_text.delta" || kind == "response.reasoning_text.delta" {
+        if doc_opt_str(root, "delta") is .Some(delta) {
+            if !delta.is_empty() {
+                if d.reasoning.len() + delta.len() <= 64_000u64 {
+                    d.reasoning.push(delta)
+                }
+                out.push(.Reasoning { content: delta })
+            }
+        }
+        return out
+    }
+    if kind == "response.output_item.added" || kind == "response.output_item.done" {
+        if root.get("item") is .Some(item) {
+            if doc_opt_str(item, "type") == .Some("function_call") {
+                let index = d.resolve_index(doc_opt_u64(root, "output_index"), doc_opt_str(item, "id"))?
+                let .Some(pos) = d.find_call_pos(index) else { return out }
+                if doc_opt_str(item, "call_id") is .Some(cid) {
+                    if !cid.is_empty() {
+                        if utf16_len(cid) > 128u64 {
+                            fail ChatError.stream("STREAM_BUDGET", "工具 ID 超限")
+                        }
+                        d.calls[pos].call_id = cid
+                    }
+                }
+                if doc_opt_str(item, "name") is .Some(nm) {
+                    if !nm.is_empty() {
+                        if utf16_len(nm) > 128u64 {
+                            fail ChatError.stream("STREAM_BUDGET", "工具名称超限")
+                        }
+                        d.calls[pos].name = nm
+                    }
+                }
+                if doc_opt_str(item, "arguments") is .Some(args) {
+                    if !args.is_empty() && (kind == "response.output_item.done" || d.calls[pos].args.is_empty()) {
+                        if args.len() > 65_536u64 {
+                            fail ChatError.stream("STREAM_BUDGET", "工具参数超限")
+                        }
+                        d.calls[pos].args = args
+                    }
+                }
+            }
+        }
+        return out
+    }
+    if kind == "response.function_call_arguments.delta" {
+        let index = d.resolve_index(doc_opt_u64(root, "output_index"), doc_opt_str(root, "item_id"))?
+        if doc_opt_str(root, "delta") is .Some(delta) {
+            if !delta.is_empty() {
+                let .Some(pos) = d.find_call_pos(index) else { return out }
+                if d.calls[pos].args.len() + delta.len() > 65_536u64 {
+                    fail ChatError.stream("STREAM_BUDGET", "工具参数超限")
+                }
+                d.calls[pos].args.push(delta)
+            }
+        }
+        return out
+    }
+    if kind == "response.function_call_arguments.done" {
+        let index = d.resolve_index(doc_opt_u64(root, "output_index"), doc_opt_str(root, "item_id"))?
+        let .Some(pos) = d.find_call_pos(index) else { return out }
+        if doc_opt_str(root, "arguments") is .Some(args) {
+            if args.len() > 65_536u64 {
+                fail ChatError.stream("STREAM_BUDGET", "工具参数超限")
+            }
+            d.calls[pos].args = args
+        }
+        if doc_opt_str(root, "name") is .Some(nm) {
+            if !nm.is_empty() && d.calls[pos].name.is_empty() {
+                d.calls[pos].name = nm
+            }
+        }
+        return out
+    }
+    if kind == "response.completed" {
+        if d.calls.is_empty() {
+            if root.get("response") is .Some(resp) {
+                if resp.get("output") is .Some(outputs) {
+                    if outputs.is_array() {
+                        let it = outputs.elems()
+                        let idx: u64 = 0u64
+                        while it.next(outputs) is .Some(item) {
+                            if doc_opt_str(item, "type") == .Some("function_call") {
+                                if d.calls.len() >= 8u64 {
+                                    fail ChatError.stream("STREAM_BUDGET", "工具数量超限")
+                                }
+                                let cid = doc_str_or(item, "call_id", "")
+                                let nm = doc_str_or(item, "name", "")
+                                let args = doc_str_or(item, "arguments", "{}")
+                                if utf16_len(cid) > 128u64 || utf16_len(nm) > 128u64 || args.len() > 4000u64 {
+                                    fail ChatError.stream("STREAM_BUDGET", "工具调用超限")
+                                }
+                                d.calls.push(PendingCall { index: idx, call_id: cid, name: nm, args })
+                            }
+                            idx += 1u64
+                        }
+                    }
+                }
+            }
+        }
+        d.completed = true
+        // Sort calls by output index and validate tool name + JSON object args
+        d.calls.sort_by { a, b =>
+            if a.index < b.index { .Less } else if a.index > b.index { .Greater } else { .Equal }
+        }
+        for c in d.calls {
+            if c.call_id.is_empty() || !known_tool(c.name) {
+                fail ChatError.stream("INVALID_SSE", "工具调用不完整")
+            }
+            let args_ok = try {
+                let adoc = std.json.Doc.parse(c.args)?
+                adoc.root().is_object()
+            } catch {
+                std.json.Bad { .. } => false
+            }
+            if !args_ok {
+                fail ChatError.stream("INVALID_SSE", "工具参数不完整")
+            }
+        }
+        let count = d.calls.len()
+        let taken_calls = std.mem.replace(mut d.calls, Vec.new<PendingCall>())
+        for i in 0u64..count {
+            let reason = if i + 1u64 == count {
+                std.mem.replace(mut d.reasoning, "")
+            } else {
+                d.reasoning.clone()
+            }
+            out.push(.ToolCall {
+                call: ToolCallEvent {
+                    index: taken_calls[i].index,
+                    id: taken_calls[i].call_id.clone(),
+                    name: taken_calls[i].name.clone(),
+                    arguments: taken_calls[i].args.clone(),
+                    reasoning: reason,
+                },
+            })
+        }
+        out.push(.Done)
+        return out
+    }
+    if kind == "response.failed" {
+        fail ChatError.stream("CHATGPT_FAILED", "ChatGPT 响应失败")
+    }
+    if kind == "response.incomplete" {
+        fail ChatError.stream("CHATGPT_INCOMPLETE", "ChatGPT 回复未完成即中断，请重试。")
+    }
+    if kind == "error" {
+        fail ChatError.stream("CHATGPT_ERROR", "ChatGPT 返回错误事件")
+    }
+    out
+}

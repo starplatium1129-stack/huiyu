@@ -1,0 +1,627 @@
+namespace huiyu_ort_ffi
+
+// Safe Blood FFI boundary over dynamically loaded Windows ONNX Runtime (`onnxruntime.dll`),
+// supporting DirectML (D3D12), WebGPU (Dawn D3D12), and multi-threaded CPU fallback.
+// - Compile-time resource safety: `linear struct OrtSession` & `LeasedOrtSession` guarantee
+//   both native OrtSession cleanup and `huiyu_gpu_ffi.VramLease` release.
+// - Consumer crates (`huiyu_http_slice`) never declare `ffi`.
+
+@derive(Eq, Show)
+pub struct OrtError {
+    pub status: u16
+    pub code: str
+    pub message: str
+}
+
+pub fn OrtError.invalid(msg: str) -> OrtError {
+    OrtError { status: 400u16, code: "ORT_INVALID_INPUT", message: msg.clone() }
+}
+
+pub fn OrtError.cancelled() -> OrtError {
+    OrtError { status: 499u16, code: "ABORT_ERR", message: "ONNX 推理已取消" }
+}
+
+pub fn OrtError.bad_output(msg: str) -> OrtError {
+    OrtError { status: 502u16, code: "ORT_BAD_OUTPUT", message: msg.clone() }
+}
+
+pub fn OrtError.runtime(msg: str) -> OrtError {
+    OrtError { status: 503u16, code: "ONNX_RUNTIME_FAILED", message: msg.clone() }
+}
+
+@derive(Copy, Eq, Show)
+pub enum EpPreference {
+    CpuOnly
+    DirectMlThenCpu
+    WebGpuThenCpu
+}
+
+@derive(Copy, Eq, Show)
+pub enum OrtDevice {
+    Cpu
+    DirectMl
+    WebGpu
+}
+
+pub fn OrtDevice.as_str(d: OrtDevice) -> str {
+    match d {
+        .Cpu => "cpu"
+        .DirectMl => "directml"
+        .WebGpu => "webgpu"
+    }
+}
+
+priv fn ep_pref_code(p: EpPreference) -> i32 {
+    match p {
+        .CpuOnly => 0i32
+        .DirectMlThenCpu => 1i32
+        .WebGpuThenCpu => 2i32
+    }
+}
+
+priv fn decode_device(v: i32) -> OrtDevice {
+    if v == 1i32 { .DirectMl }
+    else if v == 2i32 { .WebGpu }
+    else { .Cpu }
+}
+
+pub extern service OrtNative {
+    fn init(@ptr dir_ptr: [u8], dir_len: i32) -> i32 = "huiyu_ort_init"
+    fn runtime_version(@ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_ort_runtime_version"
+    fn last_error(@ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_ort_last_error"
+    fn session_open(
+        @ptr model_ptr: [u8], model_len: i32,
+        @ptr cache_ptr: [u8], cache_len: i32,
+        ep_pref: i32,
+        @ptr mut out_handle: [u64],
+        @ptr mut out_ep: [i32],
+    ) -> i32 = "huiyu_ort_session_open"
+    fn session_cancel(handle: u64) -> i32 = "huiyu_ort_session_cancel"
+    fn session_close(handle: u64) = "huiyu_ort_session_close"
+    fn manga_line_rgb(
+        handle: u64,
+        @ptr rgb: [u8],
+        width: u32,
+        height: u32,
+        @ptr mut out_gray: [u8],
+    ) -> i32 = "huiyu_ort_manga_line_rgb"
+    fn pixai_tagger_rgb(
+        handle: u64,
+        @ptr rgb: [u8],
+        width: u32,
+        height: u32,
+        @ptr mut out_logits: [f32],
+        out_cap: u32,
+    ) -> i32 = "huiyu_ort_pixai_tagger_rgb"
+    fn clipseg_infer(
+        handle: u64,
+        @ptr rgb: [u8],
+        width: u32,
+        height: u32,
+        @ptr input_ids: [i64],
+        @ptr attention_mask: [i64],
+        n_phrases: u32,
+        @ptr mut out_logits: [f32],
+    ) -> i32 = "huiyu_ort_clipseg_infer"
+    fn clipseg_logits_to_mask(
+        @ptr logits_352: [f32],
+        out_w: u32,
+        out_h: u32,
+        threshold: f64,
+        grow: u32,
+        @ptr mut out_mask: [u8],
+    ) -> i32 = "huiyu_ort_clipseg_logits_to_mask"
+    fn async_submit_manga_line(
+        @ptr runtime_dir: [u8], rlen: i32,
+        @ptr model_path: [u8], mlen: i32,
+        ep_pref: i32,
+        @ptr rgb: [u8], width: u32, height: u32,
+        @ptr mut out_job_id: [u64],
+    ) -> i32 = "huiyu_ort_async_submit_manga_line"
+    fn async_submit_pixai(
+        @ptr runtime_dir: [u8], rlen: i32,
+        @ptr model_path: [u8], mlen: i32,
+        ep_pref: i32,
+        @ptr rgb: [u8], width: u32, height: u32,
+        @ptr mut out_job_id: [u64],
+    ) -> i32 = "huiyu_ort_async_submit_pixai"
+    fn async_submit_clipseg(
+        @ptr runtime_dir: [u8], rlen: i32,
+        @ptr model_path: [u8], mlen: i32,
+        ep_pref: i32,
+        @ptr rgb: [u8], width: u32, height: u32,
+        @ptr input_ids: [i64],
+        @ptr attention_mask: [i64],
+        n_phrases: u32,
+        threshold: f64,
+        grow: u32,
+        @ptr mut out_job_id: [u64],
+    ) -> i32 = "huiyu_ort_async_submit_clipseg"
+    fn async_submit_unload(@ptr mut out_job_id: [u64]) -> i32 = "huiyu_ort_async_submit_unload"
+    fn async_poll(
+        job_id: u64,
+        @ptr mut out6: [u64],
+        @ptr mut err_buf: [u8],
+        err_cap: i32,
+        @ptr mut out_err_len: [i32],
+    ) -> i32 = "huiyu_ort_async_poll"
+    fn async_cancel(job_id: u64) -> i32 = "huiyu_ort_async_cancel"
+    fn async_take_bytes(job_id: u64, @ptr mut dst: [u8], cap: u64) -> i32 = "huiyu_ort_async_take_bytes"
+    fn async_take_f32(job_id: u64, @ptr mut dst: [f32], cap: u64) -> i32 = "huiyu_ort_async_take_f32"
+    fn async_discard(job_id: u64) -> i32 = "huiyu_ort_async_discard"
+    fn async_status(@ptr mut out6: [i32]) -> i32 = "huiyu_ort_async_status"
+    fn async_wait(job_id: u64, timeout_ms: u32) -> i32 = "huiyu_ort_async_wait"
+}
+
+@derive(Copy, Eq, Show)
+pub enum OrtAsyncState {
+    Queued
+    Running
+    Completed
+    Failed
+    Cancelled
+    NotFound
+}
+
+pub fn OrtAsyncState.is_terminal(st: OrtAsyncState) -> bool {
+    st == .Completed || st == .Failed || st == .Cancelled || st == .NotFound
+}
+
+@derive(Eq, Show)
+pub struct OrtAsyncPoll {
+    pub state: OrtAsyncState
+    pub device: OrtDevice
+    pub load_ms: f64
+    pub infer_ms: f64
+    pub payload_len: u64
+    pub err_code: i32
+    pub error: str
+}
+
+@derive(Copy, Eq, Show)
+pub struct OrtWorkerStatus {
+    pub manga_line_loaded: bool
+    pub manga_line_device: OrtDevice
+    pub pixai_loaded: bool
+    pub pixai_device: OrtDevice
+    pub clipseg_loaded: bool
+    pub clipseg_device: OrtDevice
+}
+
+@derive(Eq, Show)
+pub struct OrtAsyncJobSpec {
+    pub runtime_dir: str
+    pub model_path: str
+    pub pref: EpPreference
+    pub width: u32
+    pub height: u32
+}
+
+@derive(Eq, Show)
+pub struct OrtAsyncClipsegSpec {
+    pub runtime_dir: str
+    pub model_path: str
+    pub pref: EpPreference
+    pub width: u32
+    pub height: u32
+    pub n_phrases: u32
+    pub threshold: f64
+    pub grow: u32
+}
+
+/// Linear native ONNX Runtime session handle. Must be closed via `OrtSession.close(move s)`.
+pub linear struct OrtSession {
+    priv raw: u64
+    pub device: OrtDevice
+}
+
+/// Linear ORT session paired with an optional `huiyu_gpu_ffi.VramLease` for GPU-backed EPs.
+pub linear struct LeasedOrtSession {
+    pub session: OrtSession
+    pub lease: huiyu_gpu_ffi.VramLease
+}
+
+priv fn read_last_error() -> str needs { OrtNative } {
+    let buf: [u8; 512] = [0u8; 512]
+    let n = OrtNative.last_error(mut buf, 512i32)
+    if n <= 0i32 { return "ONNX Runtime 调用失败" }
+    std.text.from_utf8_slice(buf[0u64..n.to_u64()]) ?? "ONNX Runtime 调用失败"
+}
+
+pub fn init_runtime(runtime_dir: str) -> str needs { OrtNative } fails { OrtError } {
+    if runtime_dir.trim().is_empty() {
+        fail OrtError.invalid("runtime_dir 不能为空")
+    }
+    let dir_b = std.bytes.of_str(runtime_dir)
+    let rc = OrtNative.init(dir_b.view_of(), dir_b.len().to_i32())
+    if rc != 0i32 {
+        fail OrtError.runtime(read_last_error())
+    }
+    let ver_buf: [u8; 64] = [0u8; 64]
+    let vn = OrtNative.runtime_version(mut ver_buf, 64i32)
+    if vn > 0i32 {
+        std.text.from_utf8_slice(ver_buf[0u64..vn.to_u64()]) ?? "unknown"
+    } else {
+        "unknown"
+    }
+}
+
+pub fn OrtSession.open(
+    model_path: str,
+    graph_cache_path: str,
+    pref: EpPreference,
+) -> OrtSession needs { OrtNative } fails { OrtError } {
+    if model_path.trim().is_empty() {
+        fail OrtError.invalid("model_path 不能为空")
+    }
+    let model_b = std.bytes.of_str(model_path)
+    let cache_b = std.bytes.of_str(graph_cache_path)
+    let dummy: [u8; 1] = [0u8]
+    let out_h: [u64; 1] = [0u64]
+    let out_ep: [i32; 1] = [0i32]
+    let rc = OrtNative.session_open(
+        model_b.view_of(), model_b.len().to_i32(),
+        if cache_b.is_empty() { dummy[0u64..1u64] } else { cache_b.view_of() }, cache_b.len().to_i32(),
+        ep_pref_code(pref),
+        mut out_h,
+        mut out_ep,
+    )
+    if rc != 0i32 || out_h[0u64] == 0u64 {
+        fail OrtError.runtime(read_last_error())
+    }
+    OrtSession {
+        raw: out_h[0u64],
+        device: decode_device(out_ep[0u64]),
+    }
+}
+
+pub fn OrtSession.cancel(s: OrtSession) -> bool needs { OrtNative } {
+    OrtNative.session_cancel(s.raw) != 0i32
+}
+
+pub fn OrtSession.close(move s: OrtSession) needs { OrtNative } {
+    let OrtSession { raw, .. } = s
+    OrtNative.session_close(raw)
+}
+
+pub fn LeasedOrtSession.open(
+    model_path: str,
+    graph_cache_path: str,
+    pref: EpPreference,
+    reserved_vram_bytes: u64,
+) -> LeasedOrtSession needs { OrtNative, huiyu_gpu_ffi.GpuRuntime } fails { OrtError } {
+    let lease = try {
+        huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Upscaler, reserved_vram_bytes)?
+    } catch {
+        huiyu_gpu_ffi.GpuError { message, .. } => fail OrtError.runtime("显存租约申请失败：${message}")
+    }
+    let session = try {
+        OrtSession.open(model_path, graph_cache_path, pref)?
+    } catch {
+        err => {
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            fail err
+        }
+    }
+    LeasedOrtSession {
+        session: move session,
+        lease: move lease,
+    }
+}
+
+pub fn LeasedOrtSession.close(move s: LeasedOrtSession) needs { OrtNative, huiyu_gpu_ffi.GpuRuntime } {
+    let LeasedOrtSession { session, lease } = s
+    OrtSession.close(move session)
+    huiyu_gpu_ffi.VramLease.release(move lease)
+}
+
+/// High-level safe Blood service boundary for ONNX Runtime visual inference.
+pub service OrtRuntime {
+    fn init(runtime_dir: str) -> str fails { OrtError }
+    fn open_leased(model_path: str, graph_cache_path: str, pref: EpPreference, reserved_vram_bytes: u64) -> LeasedOrtSession fails { OrtError }
+    fn close_leased(move s: LeasedOrtSession)
+    fn cancel_session(s: LeasedOrtSession) -> bool
+    fn run_manga_line(s: LeasedOrtSession, rgb: [u8], width: u32, height: u32) -> Vec<u8> fails { OrtError }
+    fn run_pixai_logits(s: LeasedOrtSession, rgb: [u8], width: u32, height: u32) -> Vec<f32> fails { OrtError }
+    fn run_clipseg_logits(s: LeasedOrtSession, rgb: [u8], width: u32, height: u32, input_ids: [i64], attention_mask: [i64], n_phrases: u32) -> Vec<f32> fails { OrtError }
+    fn clipseg_logits_to_mask_native(logits_352: [f32], out_w: u32, out_h: u32, threshold: f64, grow: u32) -> Vec<u8> fails { OrtError }
+    fn submit_manga_line_async(spec: OrtAsyncJobSpec, rgb: [u8]) -> u64 fails { OrtError }
+    fn submit_pixai_async(spec: OrtAsyncJobSpec, rgb: [u8]) -> u64 fails { OrtError }
+    fn submit_clipseg_async(spec: OrtAsyncClipsegSpec, rgb: [u8], input_ids: [i64], attention_mask: [i64]) -> u64 fails { OrtError }
+    fn submit_unload_async() -> u64 fails { OrtError }
+    fn poll_async(job_id: u64) -> OrtAsyncPoll
+    fn cancel_async(job_id: u64) -> bool
+    fn take_bytes_async(job_id: u64, expected_len: u64) -> Vec<u8> fails { OrtError }
+    fn take_f32_async(job_id: u64, expected_len: u64) -> Vec<f32> fails { OrtError }
+    fn discard_async(job_id: u64)
+    fn async_worker_status() -> OrtWorkerStatus
+    fn wait_async(job_id: u64, timeout_ms: u32) -> bool
+    fn runtime_version_now() -> str
+}
+
+pub layer OrtRuntime.Native: OrtRuntime needs { OrtNative, huiyu_gpu_ffi.GpuRuntime } {
+    fn init(runtime_dir: str) -> str fails { OrtError } {
+        init_runtime(runtime_dir)?
+    }
+
+    fn open_leased(
+        model_path: str,
+        graph_cache_path: str,
+        pref: EpPreference,
+        reserved_vram_bytes: u64,
+    ) -> LeasedOrtSession fails { OrtError } {
+        LeasedOrtSession.open(model_path, graph_cache_path, pref, reserved_vram_bytes)?
+    }
+
+    fn close_leased(move s: LeasedOrtSession) {
+        LeasedOrtSession.close(move s)
+    }
+
+    fn cancel_session(s: LeasedOrtSession) -> bool {
+        s.session.cancel()
+    }
+
+    fn run_manga_line(
+        s: LeasedOrtSession,
+        rgb: [u8],
+        width: u32,
+        height: u32,
+    ) -> Vec<u8> fails { OrtError } {
+        let expected_rgb = width.to_u64() * height.to_u64() * 3u64
+        if width == 0u32 || height == 0u32 || rgb.len() != expected_rgb {
+            fail OrtError.invalid("MangaLine 输入 RGB 缓冲尺寸不匹配")
+        }
+        let out_len = width.to_u64() * height.to_u64()
+        let out = Vec.filled<u8>(out_len, 0u8)
+        let rc = OrtNative.manga_line_rgb(s.session.raw, rgb, width, height, mut out.items.slice_mut(0u64, out_len))
+        if rc == -499i32 {
+            fail OrtError.cancelled()
+        }
+        if rc != 0i32 {
+            fail OrtError.runtime(read_last_error())
+        }
+        out
+    }
+
+    fn run_pixai_logits(
+        s: LeasedOrtSession,
+        rgb: [u8],
+        width: u32,
+        height: u32,
+    ) -> Vec<f32> fails { OrtError } {
+        let expected_rgb = width.to_u64() * height.to_u64() * 3u64
+        if width == 0u32 || height == 0u32 || rgb.len() != expected_rgb {
+            fail OrtError.invalid("PixAI 输入 RGB 缓冲尺寸不匹配")
+        }
+        let out = Vec.filled<f32>(PIXAI_CLASSES, 0.0f32)
+        let rc = OrtNative.pixai_tagger_rgb(
+            s.session.raw, rgb, width, height, mut out.items.slice_mut(0u64, PIXAI_CLASSES), PIXAI_CLASSES.to_u32()
+        )
+        if rc == -499i32 {
+            fail OrtError.cancelled()
+        }
+        if rc != PIXAI_CLASSES.to_i32() {
+            fail OrtError.runtime(read_last_error())
+        }
+        out
+    }
+
+    fn run_clipseg_logits(
+        s: LeasedOrtSession,
+        rgb: [u8],
+        width: u32,
+        height: u32,
+        input_ids: [i64],
+        attention_mask: [i64],
+        n_phrases: u32,
+    ) -> Vec<f32> fails { OrtError } {
+        let expected_rgb = width.to_u64() * height.to_u64() * 3u64
+        let expected_toks = n_phrases.to_u64() * CLIPSEG_CONTEXT
+        if width == 0u32 || height == 0u32 || rgb.len() != expected_rgb || n_phrases == 0u32 || input_ids.len() != expected_toks || attention_mask.len() != expected_toks {
+            fail OrtError.invalid("CLIPSeg input dimensions mismatch")
+        }
+        let out = Vec.filled<f32>(CLIPSEG_AREA, 0.0f32)
+        let rc = OrtNative.clipseg_infer(
+            s.session.raw, rgb, width, height, input_ids, attention_mask, n_phrases,
+            mut out.items.slice_mut(0u64, CLIPSEG_AREA),
+        )
+        if rc == -499i32 {
+            fail OrtError.cancelled()
+        }
+        if rc != CLIPSEG_AREA.to_i32() {
+            fail OrtError.runtime(read_last_error())
+        }
+        out
+    }
+
+    fn clipseg_logits_to_mask_native(
+        logits_352: [f32],
+        out_w: u32,
+        out_h: u32,
+        threshold: f64,
+        grow: u32,
+    ) -> Vec<u8> fails { OrtError } {
+        if logits_352.len() != CLIPSEG_AREA || out_w == 0u32 || out_h == 0u32 {
+            fail OrtError.invalid("invalid CLIPSeg logits buffer or output dimensions")
+        }
+        let n = out_w.to_u64() * out_h.to_u64()
+        let out = Vec.filled<u8>(n, 0u8)
+        let rc = OrtNative.clipseg_logits_to_mask(logits_352, out_w, out_h, threshold, grow, mut out.items.slice_mut(0u64, n))
+        if rc == -12i32 {
+            fail OrtError.invalid("自动遮罩未找到可编辑区域，请调整识别词或阈值")
+        }
+        if rc != 0i32 {
+            fail OrtError.invalid(read_last_error())
+        }
+        out
+    }
+
+    fn submit_manga_line_async(spec: OrtAsyncJobSpec, rgb: [u8]) -> u64 fails { OrtError } {
+        let expected_rgb = spec.width.to_u64() * spec.height.to_u64() * 3u64
+        if spec.width == 0u32 || spec.height == 0u32 || rgb.len() != expected_rgb {
+            fail OrtError.invalid("MangaLine 输入 RGB 缓冲尺寸不匹配")
+        }
+        let r_b = std.bytes.of_str(spec.runtime_dir)
+        let m_b = std.bytes.of_str(spec.model_path)
+        let out_id: [u64; 1] = [0u64]
+        let rc = OrtNative.async_submit_manga_line(
+            r_b.view_of(), r_b.len().to_i32(),
+            m_b.view_of(), m_b.len().to_i32(),
+            ep_pref_code(spec.pref),
+            rgb, spec.width, spec.height,
+            mut out_id,
+        )
+        if rc != 0i32 || out_id[0u64] == 0u64 {
+            fail OrtError.runtime(read_last_error())
+        }
+        out_id[0u64]
+    }
+
+    fn submit_pixai_async(spec: OrtAsyncJobSpec, rgb: [u8]) -> u64 fails { OrtError } {
+        let expected_rgb = spec.width.to_u64() * spec.height.to_u64() * 3u64
+        if spec.width == 0u32 || spec.height == 0u32 || rgb.len() != expected_rgb {
+            fail OrtError.invalid("PixAI 输入 RGB 缓冲尺寸不匹配")
+        }
+        let r_b = std.bytes.of_str(spec.runtime_dir)
+        let m_b = std.bytes.of_str(spec.model_path)
+        let out_id: [u64; 1] = [0u64]
+        let rc = OrtNative.async_submit_pixai(
+            r_b.view_of(), r_b.len().to_i32(),
+            m_b.view_of(), m_b.len().to_i32(),
+            ep_pref_code(spec.pref),
+            rgb, spec.width, spec.height,
+            mut out_id,
+        )
+        if rc != 0i32 || out_id[0u64] == 0u64 {
+            fail OrtError.runtime(read_last_error())
+        }
+        out_id[0u64]
+    }
+
+    fn submit_clipseg_async(
+        spec: OrtAsyncClipsegSpec,
+        rgb: [u8],
+        input_ids: [i64],
+        attention_mask: [i64],
+    ) -> u64 fails { OrtError } {
+        let expected_rgb = spec.width.to_u64() * spec.height.to_u64() * 3u64
+        let expected_toks = spec.n_phrases.to_u64() * CLIPSEG_CONTEXT
+        if spec.width == 0u32 || spec.height == 0u32 || rgb.len() != expected_rgb
+            || spec.n_phrases == 0u32 || input_ids.len() != expected_toks || attention_mask.len() != expected_toks
+        {
+            fail OrtError.invalid("CLIPSeg async input dimensions mismatch")
+        }
+        let r_b = std.bytes.of_str(spec.runtime_dir)
+        let m_b = std.bytes.of_str(spec.model_path)
+        let out_id: [u64; 1] = [0u64]
+        let rc = OrtNative.async_submit_clipseg(
+            r_b.view_of(), r_b.len().to_i32(),
+            m_b.view_of(), m_b.len().to_i32(),
+            ep_pref_code(spec.pref),
+            rgb, spec.width, spec.height,
+            input_ids, attention_mask, spec.n_phrases,
+            spec.threshold, spec.grow,
+            mut out_id,
+        )
+        if rc != 0i32 || out_id[0u64] == 0u64 {
+            fail OrtError.runtime(read_last_error())
+        }
+        out_id[0u64]
+    }
+
+    fn submit_unload_async() -> u64 fails { OrtError } {
+        let out_id: [u64; 1] = [0u64]
+        let rc = OrtNative.async_submit_unload(mut out_id)
+        if rc != 0i32 || out_id[0u64] == 0u64 {
+            fail OrtError.runtime(read_last_error())
+        }
+        out_id[0u64]
+    }
+
+    fn poll_async(job_id: u64) -> OrtAsyncPoll {
+        let out6: [u64; 6] = [0u64; 6]
+        let err_buf: [u8; 512] = [0u8; 512]
+        let err_len: [i32; 1] = [0i32]
+        let _ = OrtNative.async_poll(job_id, mut out6, mut err_buf, 512i32, mut err_len)
+        let st = if out6[0u64] == 0u64 {
+            OrtAsyncState.Queued
+        } else if out6[0u64] == 1u64 {
+            OrtAsyncState.Running
+        } else if out6[0u64] == 2u64 {
+            OrtAsyncState.Completed
+        } else if out6[0u64] == 3u64 {
+            OrtAsyncState.Failed
+        } else if out6[0u64] == 4u64 {
+            OrtAsyncState.Cancelled
+        } else {
+            OrtAsyncState.NotFound
+        }
+        let err_str = if err_len[0u64] > 0i32 {
+            std.text.from_utf8_slice(err_buf[0u64..err_len[0u64].to_u64()]) ?? ""
+        } else {
+            ""
+        }
+        OrtAsyncPoll {
+            state: st,
+            device: decode_device(out6[1u64].to_i32()),
+            load_ms: out6[2u64].to_f64() / 1000.0,
+            infer_ms: out6[3u64].to_f64() / 1000.0,
+            payload_len: out6[4u64],
+            err_code: out6[5u64].to_i64().to_i32(),
+            error: err_str,
+        }
+    }
+
+    fn cancel_async(job_id: u64) -> bool {
+        OrtNative.async_cancel(job_id) != 0i32
+    }
+
+    fn take_bytes_async(job_id: u64, expected_len: u64) -> Vec<u8> fails { OrtError } {
+        let out = Vec.filled<u8>(expected_len, 0u8)
+        let rc = OrtNative.async_take_bytes(job_id, mut out.items.slice_mut(0u64, expected_len), expected_len)
+        if rc < 0i32 {
+            fail OrtError.runtime("failed to read async ORT byte result (rc=${rc})")
+        }
+        out
+    }
+
+    fn take_f32_async(job_id: u64, expected_len: u64) -> Vec<f32> fails { OrtError } {
+        let out = Vec.filled<f32>(expected_len, 0.0f32)
+        let rc = OrtNative.async_take_f32(job_id, mut out.items.slice_mut(0u64, expected_len), expected_len)
+        if rc < 0i32 {
+            fail OrtError.runtime("failed to read async ORT float result (rc=${rc})")
+        }
+        out
+    }
+
+    fn discard_async(job_id: u64) {
+        let _ = OrtNative.async_discard(job_id)
+    }
+
+    fn async_worker_status() -> OrtWorkerStatus {
+        let out6: [i32; 6] = [0i32; 6]
+        let _ = OrtNative.async_status(mut out6)
+        OrtWorkerStatus {
+            manga_line_loaded: out6[0u64] != 0i32,
+            manga_line_device: decode_device(out6[1u64]),
+            pixai_loaded: out6[2u64] != 0i32,
+            pixai_device: decode_device(out6[3u64]),
+            clipseg_loaded: out6[4u64] != 0i32,
+            clipseg_device: decode_device(out6[5u64]),
+        }
+    }
+
+    fn wait_async(job_id: u64, timeout_ms: u32) -> bool {
+        OrtNative.async_wait(job_id, timeout_ms) != 0i32
+    }
+
+    fn runtime_version_now() -> str {
+        let ver_buf: [u8; 64] = [0u8; 64]
+        let vn = OrtNative.runtime_version(mut ver_buf, 64i32)
+        if vn > 0i32 {
+            std.text.from_utf8_slice(ver_buf[0u64..vn.to_u64()]) ?? ""
+        } else {
+            ""
+        }
+    }
+}

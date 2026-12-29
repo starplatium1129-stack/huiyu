@@ -1,0 +1,151 @@
+namespace huiyu_contracts
+
+/// Success-only boolean wire marker matching Rust `huiyu_contracts::HttpOk` (always encodes as `true`).
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(transparent: true)
+pub struct HttpOk {
+    pub value: bool = true
+}
+
+pub fn HttpOk.ok() -> HttpOk {
+    HttpOk { value: true }
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlPreferenceRequest {
+    pub auto_start_voice: bool
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlPreferenceResult {
+    pub ok: HttpOk
+    pub auto_start_voice: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlShareLinkResult {
+    pub ok: HttpOk
+    pub share_link: str
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub enum OperationStatus {
+    Running
+    Completed
+    Failed
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlOperationView {
+    pub id: str
+    pub kind: str
+    pub label: str
+    @std.Json(omit_empty: true)
+    pub workspace_path: Option<str> = .None
+    pub status: OperationStatus
+    pub stage_index: u64
+    pub stages: Vec<str>
+    pub message: str
+    pub started_at: u64
+    pub finished_at: u64
+    pub error: str
+    @std.Json(omit_empty: true)
+    pub cancel_allowed: Option<bool> = .None
+    @std.Json(omit_empty: true)
+    pub cancelled: Option<bool> = .None
+    @std.Json(omit_empty: true)
+    pub work_done: Option<u64> = .None
+    @std.Json(omit_empty: true)
+    pub work_total: Option<u64> = .None
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MuseTokenReply {
+    pub ok: HttpOk
+    pub url: str
+    pub token: str
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MuseRelayStorage {
+    pub used_bytes: u64
+    pub max_bytes: u64
+    pub ready_files: u64
+    pub transferring_files: u64
+    pub oldest_expires_at: Option<u64>
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MuseRelayCapabilities {
+    pub voice: bool
+    pub model_read: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MuseRelayStatus {
+    pub ok: HttpOk
+    pub url: str
+    pub laptop_online: bool
+    pub last_seen_at: Option<u64>
+    pub storage: Option<MuseRelayStorage>
+    pub capabilities: Option<MuseRelayCapabilities>
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct InferenceFileChecks {
+    pub python: bool
+    pub worker: bool
+    pub models_root: bool
+    pub loras_root: bool
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "lowercase")
+pub enum FileCheckBasis {
+    Configured
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "lowercase")
+pub enum ConfigurationCheck {
+    Valid
+    Invalid
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "lowercase")
+pub enum DependencyCheck {
+    Unchecked
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "lowercase")
+pub enum InferenceCheck {
+    Unverified
+}
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "kebab-case")
+pub enum DiscoveryScope {
+    LocalFilesOnly
+}
+
+@derive(std.Json, Eq, Show)
+pub struct InferenceDiagnostics {
+    pub basis: FileCheckBasis
+    pub configuration: ConfigurationCheck
+    pub files: InferenceFileChecks
+    pub dependencies: DependencyCheck
+    pub runtime: InferenceCheck
+    pub message: str
+}

@@ -1,0 +1,50 @@
+namespace huiyu_cli
+
+test "normalize_and_validate_call handles modern typed tools, legacy huiyu_drawing, scope guards, and route compilation" {
+    // 1. Modern typed tool call
+    let c1 = normalize_and_validate_call(
+        "huiyu_query",
+        "{\"action\":\"detail\",\"kind\":\"outfit\",\"id\":\"nene/school uniform\"}",
+    )?
+    assert(c1.action == "detail" && c1.batch_key.is_none())
+    let route1 = compile_query_route(c1)?
+    assert(route1 == "/api/muse/catalog/outfit/nene/school%20uniform")
+
+    // 2. Legacy `huiyu_drawing` with nested `params` + `batchKey` + `item`
+    let c2 = normalize_and_validate_call(
+        "huiyu_drawing",
+        "{\"action\":\"preview\",\"batchKey\":\"nene_batch-01\",\"item\":2,\"params\":{\"maxEdge\":512}}",
+    )?
+    assert(c2.action == "preview" && c2.batch_key == .Some("nene_batch-01") && c2.item == .Some(2u64))
+
+    // Reject unknown outer key on legacy `huiyu_drawing`
+    let bad_legacy = try normalize_and_validate_call("huiyu_drawing", "{\"action\":\"health\",\"extra\":1}")
+    assert(bad_legacy.is_err())
+
+    // Reject draw_preview with batchKey
+    let bad_prev = try normalize_and_validate_call("huiyu_draw", "{\"action\":\"draw_preview\",\"batchKey\":\"b1\"}")
+    assert(bad_prev.is_err())
+
+    // 3. Group-chat scope guard (`DRAWING_SCOPE_DENIED`)
+    check_scope("{\"action\":\"draw\",\"batchKey\":\"nene_job1\"}", "nene", true)?
+    let wrong_owner = try {
+        check_scope("{\"action\":\"cancel\",\"batchKey\":\"natsume_job1\"}", "nene", true)?
+        ""
+    } catch {
+        e => e.code
+    }
+    assert(wrong_owner == "DRAWING_SCOPE_DENIED")
+
+    let denied_private = try {
+        check_scope("{\"action\":\"gallery_list\"}", "nene", true)?
+        ""
+    } catch {
+        e => e.code
+    }
+    assert(denied_private == "DRAWING_SCOPE_DENIED")
+
+    // 4. Safe text, int range, and project ID guards
+    assert(safe_text("  宁宁  ", 20u64, "search")? == "宁宁")
+    assert(int_range("42", 200i64, "--page")? == 42i64)
+    assert(valid_project_id("proj_2026-01") && !valid_project_id("../escape"))
+}

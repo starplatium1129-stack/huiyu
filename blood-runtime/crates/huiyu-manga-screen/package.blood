@@ -1,0 +1,6 @@
+Package {
+    name: "huiyu_manga_screen"
+    version: "0.1.0"
+    caps: []
+    test_caps: [.Scheduler]
+}

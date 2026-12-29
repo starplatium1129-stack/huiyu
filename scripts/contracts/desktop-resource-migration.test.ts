@@ -57,7 +57,7 @@ test('legacy upgrades only copy verified assets to new, contained paths', { skip
   const dir = mkdtempSync(path.join(tmpdir(), 'huiyu-migration-'))
   try {
     const compiler = path.join(process.env.WINDIR!, 'Microsoft.NET/Framework64/v4.0.30319/csc.exe')
-    const verifier = path.resolve(import.meta.dirname, '../../desktop-tauri/src-tauri/installer/modern/UpgradeCheck.cs')
+    const verifier = path.resolve(import.meta.dirname, '../../scripts/installer/UpgradeCheck.cs')
     // Compile with the real verifier. Use this executable as the versioned legacy host.
     writeFileSync(path.join(dir, 'Check.cs'), `
 using System;

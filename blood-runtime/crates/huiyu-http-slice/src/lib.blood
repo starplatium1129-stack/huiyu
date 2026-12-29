@@ -1,0 +1,1243 @@
+namespace huiyu_http_slice
+
+@derive(std.Json, Eq, Show)
+pub struct HealthStatus {
+    pub ok: bool
+    pub runtime: str
+    pub version: str
+    pub record_count: u64
+}
+
+@derive(std.Json, Copy, Eq, Show)
+pub struct CatalogKindCounts {
+    pub character: u64 = 0u64
+    pub outfit: u64 = 0u64
+    pub scene: u64 = 0u64
+    pub blueprint: u64 = 0u64
+    pub document: u64 = 0u64
+}
+
+@derive(std.Json, Eq, Show)
+pub struct CatalogStats {
+    pub ok: bool = true
+    pub version: u64 = 1u64
+    pub counts: CatalogKindCounts = CatalogKindCounts {}
+    @std.Json(rename: "nextSceneId")
+    pub next_scene_id: str = "scene-0001"
+    pub total_records: u64
+    pub characters: u64
+    pub scenes: u64
+    pub blueprints: u64
+    pub revision: u64
+}
+
+@derive(std.Json, Eq, Show)
+pub struct CharacterSummary {
+    pub id: str
+    pub name: str
+    pub series: str
+    pub tags: Vec<str>
+    pub popularity: u64
+}
+
+@derive(std.Json, Eq, Show)
+pub struct CatalogPage {
+    pub page: u64
+    pub page_size: u64
+    pub total: u64
+    pub items: Vec<CharacterSummary>
+}
+
+@derive(std.Json, Eq, Show)
+pub struct ValidateRequest {
+    pub character_id: str
+    pub tags: Vec<str>
+}
+
+@derive(std.Json, Eq, Show)
+pub struct ValidateResponse {
+    pub exists: bool
+    pub accepted: u64
+    pub rejected: u64
+    pub normalized_tags: Vec<str>
+}
+
+@derive(http.Query, Eq, Show)
+pub struct SearchQuery {
+    pub q: str
+    pub limit: u64 = 20u64
+}
+
+@derive(std.Json, Eq, Show)
+pub struct SearchHit {
+    pub kind: str
+    pub id: str
+    pub title: str
+}
+
+@derive(std.Json, Eq, Show)
+pub struct SearchResponse {
+    pub query: str
+    pub total: u64
+    pub engine: str
+    pub hits: Vec<SearchHit>
+}
+
+@derive(std.Json, Eq, Show)
+pub struct SeedRecordView {
+    pub ok: bool
+    pub kind: str
+    pub id: str
+    pub revision: i64
+    pub sort_order: i64
+    pub raw_bytes: u64
+}
+
+pub struct CatalogFixture {
+    pub items: Vec<CharacterSummary>
+    pub by_id: Map<str, u64>
+    pub stats: CatalogStats
+}
+
+priv fn pad4(n: u64) -> str {
+    if n < 10 {
+        "000${n}"
+    } else if n < 100 {
+        "00${n}"
+    } else if n < 1000 {
+        "0${n}"
+    } else {
+        "${n}"
+    }
+}
+
+/// Deterministic 1,000-record catalog fixture matching the Rust `axum` benchmark counterpart.
+pub fn build_fixture(count: u64) -> CatalogFixture {
+    let series_list: [str; 5] = [
+        "arknights",
+        "fate",
+        "re-zero",
+        "sword-art-online",
+        "nikke",
+    ]
+    let tag_pool: [str; 8] = [
+        "1girl",
+        "solo",
+        "school_uniform",
+        "long_hair",
+        "moonlight",
+        "sunset",
+        "portrait",
+        "masterpiece",
+    ]
+    let items = Vec.with_capacity<CharacterSummary>(count)
+    let by_id: Map<str, u64> = Map.new()
+    for i in 0..count {
+        let id = "char_${pad4(i)}"
+        let series = series_list[i % 5].clone()
+        let t0 = tag_pool[i % 8].clone()
+        let t1 = tag_pool[(i + 3) % 8].clone()
+        let t2 = tag_pool[(i + 5) % 8].clone()
+        let tags: Vec<str> = [t0, t1, t2]
+        let pop = 1000u64 - (i % 900u64)
+        by_id.insert(id.clone(), i)
+        items.push(CharacterSummary {
+            id,
+            name: "Character ${i}",
+            series,
+            tags,
+            popularity: pop,
+        })
+    }
+    let stats = CatalogStats {
+        ok: true,
+        version: 1u64,
+        counts: CatalogKindCounts { character: count, outfit: 0u64, scene: count, blueprint: count, document: 0u64 },
+        next_scene_id: "scene-${count + 1u64}",
+        total_records: count * 3u64,
+        characters: count,
+        scenes: count,
+        blueprints: count,
+        revision: 20261227u64,
+    }
+    CatalogFixture { items, by_id, stats }
+}
+
+@derive(Show)
+pub struct StorageUnavailable {
+    pub detail: str
+}
+
+impl http.Status for StorageUnavailable {
+    fn status(_e: StorageUnavailable) -> u16 { 503u16 }
+}
+
+/// Typed HTTP API contract derived into both router (`CatalogApi.Http.App`) and client (`CatalogApi.Http.Client`).
+@derive(http.Api)
+pub service CatalogApi {
+    @http.get(path: "/api/health")
+    fn health() -> HealthStatus fails { StorageUnavailable }
+
+    @http.get(path: "/api/catalog/stats")
+    fn stats() -> CatalogStats fails { StorageUnavailable }
+
+    @http.get(path: "/api/catalog/character/{id}")
+    fn character(id: str) -> CharacterSummary fails { std.NotFound, StorageUnavailable }
+
+    @http.get(path: "/api/catalog/list/{page}")
+    fn list_page(page: u64) -> CatalogPage fails { std.Malformed, StorageUnavailable }
+
+    @http.post(path: "/api/catalog/validate")
+    @http.body(req)
+    fn validate(req: ValidateRequest) -> ValidateResponse fails { StorageUnavailable }
+
+    @http.get(path: "/api/catalog/search")
+    @http.query_struct(params)
+    fn search(params: SearchQuery) -> SearchResponse fails { std.Malformed, StorageUnavailable }
+
+    @http.get(path: "/api/seed/record/{kind}/{id}")
+    fn seed_record(kind: str, id: str) -> SeedRecordView fails { std.NotFound, StorageUnavailable }
+
+    @http.get(path: "/api/catalog")
+    @http.query_struct(params)
+    fn browse_catalog(params: CatalogBrowseQuery) -> CatalogBrowseResponse fails { std.Malformed, StorageUnavailable }
+
+    @http.get(path: "/api/catalog/record")
+    @http.query_struct(params)
+    fn record_detail(params: RecordKeyQuery) -> RecordDetailResponse fails { std.Malformed, std.NotFound, StorageUnavailable }
+
+    @http.get(path: "/api/catalog/relations")
+    @http.query_struct(params)
+    fn character_relations(params: CharacterIdQuery) -> RelationsResponse fails { std.Malformed, std.NotFound, StorageUnavailable }
+
+    @http.get(path: "/api/catalog/blueprints")
+    @http.query_struct(params)
+    fn character_blueprints(params: CharacterIdQuery) -> BlueprintsResponse fails { std.Malformed, StorageUnavailable }
+
+    @http.get(path: "/api/catalog/character")
+    @http.query_struct(params)
+    fn character_bundle(params: CharacterIdQuery) -> CharacterBundleResponse fails { std.Malformed, std.NotFound, StorageUnavailable }
+
+    @http.get(path: "/api/catalog/projection/{name}")
+    fn catalog_projection(name: str) -> RawJsonBody fails { std.Malformed, std.NotFound, StorageUnavailable }
+
+    @http.get(path: "/api/catalog/history")
+    @http.query_struct(params)
+    fn record_history(params: RecordKeyQuery) -> CatalogHistoryResponse fails { std.Malformed, StorageUnavailable }
+
+    @http.post(path: "/api/catalog/changes")
+    @http.body(req)
+    fn apply_changes(req: CatalogChangesRequest) -> ApplyChangesResponse fails { CatalogWriteHttpError }
+
+    @http.get(path: "/api/metrics")
+    fn metrics() -> GatewayMetrics fails { StorageUnavailable }
+}
+
+pub layer CatalogApi.Fixture: CatalogApi {
+    let fixture: CatalogFixture = build_fixture(1000u64)
+
+    fn health() -> HealthStatus fails { StorageUnavailable } {
+        HealthStatus {
+            ok: true,
+            runtime: "blood-0.0.25",
+            version: "0.2.6",
+            record_count: fixture.items.len(),
+        }
+    }
+
+    fn stats() -> CatalogStats fails { StorageUnavailable } {
+        fixture.stats.clone()
+    }
+
+    fn character(id: str) -> CharacterSummary fails { std.NotFound, StorageUnavailable } {
+        let idx = fixture.by_id.get(id)?
+        fixture.items.get(idx)?
+    }
+
+    fn list_page(page: u64) -> CatalogPage fails { std.Malformed, StorageUnavailable } {
+        let page_size: u64 = 20u64
+        let total = fixture.items.len()
+        if page > 10_000u64 {
+            fail std.Malformed { at: 0u64 }
+        }
+        let start = page * page_size
+        let out = Vec.with_capacity<CharacterSummary>(page_size)
+        if start < total {
+            let end = if start + page_size < total { start + page_size } else { total }
+            for i in start..end {
+                if fixture.items.get_view(i) is .Some(item) {
+                    out.push(item.to_owned())
+                }
+            }
+        }
+        CatalogPage {
+            page,
+            page_size,
+            total,
+            items: out,
+        }
+    }
+
+    fn validate(req: ValidateRequest) -> ValidateResponse fails { StorageUnavailable } {
+        let exists = fixture.by_id.contains(req.character_id)
+        let accepted: u64 = 0u64
+        let rejected: u64 = 0u64
+        let normalized = Vec.with_capacity<str>(req.tags.len())
+        for raw in req.tags {
+            let t = raw.trim()
+            if t.is_empty() || t.len() > 64u64 {
+                rejected += 1u64
+            } else {
+                accepted += 1u64
+                normalized.push(t)
+            }
+        }
+        ValidateResponse {
+            exists,
+            accepted,
+            rejected,
+            normalized_tags: normalized,
+        }
+    }
+
+    fn search(params: SearchQuery) -> SearchResponse fails { std.Malformed, StorageUnavailable } {
+        let q = params.q.trim()
+        if q.is_empty() || q.len() > 128u64 {
+            fail std.Malformed { at: 0u64 }
+        }
+        let cap = if params.limit == 0u64 || params.limit > 100u64 { 20u64 } else { params.limit }
+        let hits = Vec.new<SearchHit>()
+        for item in fixture.items {
+            if item.id.contains(q) || item.name.contains(q) || item.series.contains(q) {
+                hits.push(SearchHit { kind: "character", id: item.id.clone(), title: item.name.clone() })
+                if hits.len() >= cap { break }
+            }
+        }
+        SearchResponse {
+            query: q,
+            total: hits.len(),
+            engine: "fixture",
+            hits,
+        }
+    }
+
+    fn seed_record(kind: str, id: str) -> SeedRecordView fails { std.NotFound, StorageUnavailable } {
+        if kind != "character" {
+            fail std.NotFound {}
+        }
+        let idx = fixture.by_id.get(id)?
+        let item = fixture.items.get(idx)?
+        SeedRecordView {
+            ok: true,
+            kind: kind.clone(),
+            id: item.id,
+            revision: 1i64,
+            sort_order: idx.to_i64(),
+            raw_bytes: item.name.len(),
+        }
+    }
+
+    fn browse_catalog(params: CatalogBrowseQuery) -> CatalogBrowseResponse fails { std.Malformed, StorageUnavailable } {
+        validate_browse_query(params)?
+        let page = if params.page < 1u64 { 1u64 } else { params.page }
+        let size = if params.page_size < 1u64 { 1u64 } else if params.page_size > 100u64 { 100u64 } else { params.page_size }
+        let q = std.text.lower(params.search.trim())
+        let matched = Vec.new<CatalogBrowseItem>()
+        if params.kind == "character" {
+            for i in 0u64..fixture.items.len() {
+                if fixture.items.get_view(i) is .Some(it) {
+                    if !q.is_empty() && !std.text.lower(it.name).contains(q) && !std.text.lower(it.id).contains(q) {
+                        continue
+                    }
+                    if !params.category.is_empty() && it.series != params.category {
+                        continue
+                    }
+                    matched.push(CatalogBrowseItem {
+                        kind: "character",
+                        id: it.id.clone(),
+                        revision: 1i64,
+                        sort_order: i.to_i64(),
+                        created_at: .None,
+                        updated_at: .None,
+                        title: it.name.clone(),
+                        character_id: it.id.clone(),
+                        category: it.series.clone(),
+                        rating: "All",
+                    })
+                }
+            }
+        }
+        let total = matched.len().to_i64()
+        let start = (page - 1u64) * size
+        let out = Vec.with_capacity<CatalogBrowseItem>(size)
+        if start < matched.len() {
+            let end = if start + size < matched.len() { start + size } else { matched.len() }
+            for i in start..end {
+                if matched.get_view(i) is .Some(row) {
+                    out.push(row.to_owned())
+                }
+            }
+        }
+        CatalogBrowseResponse {
+            ok: true,
+            version: 1i64,
+            items: out,
+            total,
+            page: page.to_i64(),
+            page_size: size.to_i64(),
+        }
+    }
+
+    fn record_detail(params: RecordKeyQuery) -> RecordDetailResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        validate_catalog_key(params.kind, params.id)?
+        if params.kind != "character" {
+            fail std.NotFound {}
+        }
+        let idx = fixture.by_id.get(params.id)?
+        let item = fixture.items.get(idx)?
+        let raw_data = std.json.encode(item)
+        RecordDetailResponse {
+            ok: true,
+            record: CatalogRecordEnvelope {
+                kind: "character",
+                id: params.id.clone(),
+                revision: 1i64,
+                sort_order: idx.to_i64(),
+                created_at: .None,
+                updated_at: .None,
+                data: raw_data,
+            },
+        }
+    }
+
+    fn character_relations(params: CharacterIdQuery) -> RelationsResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        validate_catalog_key("character", params.id)?
+        if !fixture.by_id.contains(params.id) {
+            fail std.NotFound {}
+        }
+        RelationsResponse {
+            ok: true,
+            version: 1i64,
+            character_id: params.id.clone(),
+            owner_id: .None,
+            has_graph: false,
+            graph: "null",
+        }
+    }
+
+    fn character_blueprints(params: CharacterIdQuery) -> BlueprintsResponse fails { std.Malformed, StorageUnavailable } {
+        validate_catalog_key("character", params.id)?
+        BlueprintsResponse {
+            ok: true,
+            version: 1i64,
+            blueprints: "[]",
+        }
+    }
+
+    fn character_bundle(params: CharacterIdQuery) -> CharacterBundleResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        validate_catalog_key("character", params.id)?
+        let idx = fixture.by_id.get(params.id)?
+        let item = fixture.items.get(idx)?
+        let raw = std.json.encode(item)
+        CharacterBundleResponse {
+            ok: true,
+            version: 1i64,
+            profile: raw.clone(),
+            character: raw,
+            blueprints: "[]",
+        }
+    }
+
+    fn catalog_projection(name: str) -> RawJsonBody fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        if !is_projected_file(name) {
+            fail std.NotFound {}
+        }
+        RawJsonBody { json: "[]" }
+    }
+
+    fn record_history(params: RecordKeyQuery) -> CatalogHistoryResponse fails { std.Malformed, StorageUnavailable } {
+        validate_catalog_key(params.kind, params.id)?
+        CatalogHistoryResponse { ok: true, items: [] }
+    }
+
+    fn apply_changes(_req: CatalogChangesRequest) -> ApplyChangesResponse fails { CatalogWriteHttpError } {
+        fail CatalogWriteHttpError { status: 503u16, code: "CATALOG_READ_ONLY", detail: "fixture mode is read-only" }
+    }
+
+    fn metrics() -> GatewayMetrics fails { StorageUnavailable } {
+        GatewayMetrics {
+            rss_bytes: 0u64,
+            peak_rss_bytes: 0u64,
+            db_opens: 0u64,
+            db_reopens: 0u64,
+            db_queries: 0u64,
+            stmt_cache_hits: 0u64,
+            stmt_cache_misses: 0u64,
+            seed_opens: 0u64,
+        }
+    }
+}
+
+priv fn db_err(e: bsqlite.Error) -> StorageUnavailable {
+    StorageUnavailable { detail: bsqlite.error_text(e) }
+}
+
+/// Real SQLite-backed implementation of the exact same `CatalogApi` service contract.
+/// Swaps into `CatalogApi.Http.App` via `provide { CatalogApi.Bsqlite(db_path), CatalogApi.Http.App }`
+/// without changing a single HTTP route, JSON codec, or client signature.
+pub layer CatalogApi.Bsqlite(move db_path: str): CatalogApi needs { std.sys.Fs } {
+    fn health() -> HealthStatus fails { StorageUnavailable } {
+        let count = try {
+            let db = bsqlite.Database.open(db_path)?
+            defer bsqlite.Database.close(move db)
+            let counts = huiyu_catalog_sqlite.query_kind_counts(mut db)?
+            let sum: u64 = 0u64
+            for c in counts {
+                if c.deleted == 0i64 { sum += c.count.to_u64() }
+            }
+            sum
+        } catch {
+            e => fail db_err(e)
+        }
+        HealthStatus {
+            ok: true,
+            runtime: "blood-0.0.25-bsqlite",
+            version: "0.2.6",
+            record_count: count,
+        }
+    }
+
+    fn stats() -> CatalogStats fails { StorageUnavailable } {
+        try {
+            let db = bsqlite.Database.open(db_path)?
+            defer bsqlite.Database.close(move db)
+            let counts = huiyu_catalog_sqlite.query_kind_counts(mut db)?
+            let total: u64 = 0u64
+            let chars: u64 = 0u64
+            let outfits: u64 = 0u64
+            let scenes: u64 = 0u64
+            let bps: u64 = 0u64
+            let docs: u64 = 0u64
+            for c in counts {
+                if c.deleted == 0i64 {
+                    let n = c.count.to_u64()
+                    total += n
+                    if c.kind == "character" { chars = n }
+                    else if c.kind == "outfit" { outfits = n }
+                    else if c.kind == "scene" { scenes = n }
+                    else if c.kind == "blueprint" { bps = n }
+                    else if c.kind == "document" { docs = n }
+                }
+            }
+            CatalogStats {
+                ok: true,
+                version: 1u64,
+                counts: CatalogKindCounts { character: chars, outfit: outfits, scene: scenes, blueprint: bps, document: docs },
+                next_scene_id: "scene-${scenes + 1u64}",
+                total_records: total,
+                characters: chars,
+                scenes,
+                blueprints: bps,
+                revision: 20261227u64,
+            }
+        } catch {
+            e => fail db_err(e)
+        }
+    }
+
+    fn character(id: str) -> CharacterSummary fails { std.NotFound, StorageUnavailable } {
+        let rec_opt = try {
+            let db = bsqlite.Database.open(db_path)?
+            defer bsqlite.Database.close(move db)
+            huiyu_catalog_sqlite.query_record_by_pk(mut db, "character", id)?
+        } catch {
+            e => fail db_err(e)
+        }
+        match rec_opt {
+            .Some(r) => CharacterSummary {
+                id: r.id,
+                name: r.title,
+                series: r.category,
+                tags: [r.rating],
+                popularity: r.revision.to_u64(),
+            }
+            .None => fail std.NotFound {}
+        }
+    }
+
+    fn list_page(page: u64) -> CatalogPage fails { std.Malformed, StorageUnavailable } {
+        let page_size: u64 = 20u64
+        if page > 10_000u64 {
+            fail std.Malformed { at: 0u64 }
+        }
+        let rows = try {
+            let db = bsqlite.Database.open(db_path)?
+            defer bsqlite.Database.close(move db)
+            huiyu_catalog_sqlite.query_character_page(mut db, page_size.to_i64(), (page * page_size).to_i64())?
+        } catch {
+            e => fail db_err(e)
+        }
+        let items = Vec.with_capacity<CharacterSummary>(rows.len())
+        for r in move rows {
+            items.push(CharacterSummary {
+                id: r.id,
+                name: r.title,
+                series: r.category,
+                tags: [r.rating],
+                popularity: r.revision.to_u64(),
+            })
+        }
+        CatalogPage {
+            page,
+            page_size,
+            total: items.len(),
+            items,
+        }
+    }
+
+    fn validate(req: ValidateRequest) -> ValidateResponse fails { StorageUnavailable } {
+        let exists = try {
+            let db = bsqlite.Database.open(db_path)?
+            defer bsqlite.Database.close(move db)
+            huiyu_catalog_sqlite.query_record_by_pk(mut db, "character", req.character_id)?.is_some()
+        } catch {
+            e => fail db_err(e)
+        }
+        let accepted: u64 = 0u64
+        let rejected: u64 = 0u64
+        let normalized = Vec.with_capacity<str>(req.tags.len())
+        for raw in req.tags {
+            let t = raw.trim()
+            if t.is_empty() || t.len() > 64u64 {
+                rejected += 1u64
+            } else {
+                accepted += 1u64
+                normalized.push(t)
+            }
+        }
+        ValidateResponse {
+            exists,
+            accepted,
+            rejected,
+            normalized_tags: normalized,
+        }
+    }
+
+    fn search(params: SearchQuery) -> SearchResponse fails { std.Malformed, StorageUnavailable } {
+        let q = params.q.trim()
+        if q.is_empty() || q.len() > 128u64 {
+            fail std.Malformed { at: 0u64 }
+        }
+        let cap = if params.limit == 0u64 || params.limit > 100u64 { 20i64 } else { params.limit.to_i64() }
+        let rows = try {
+            let db = bsqlite.Database.open(db_path)?
+            defer bsqlite.Database.close(move db)
+            let like_pat = "%${q}%"
+            let sql_params: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text(like_pat), bsqlite.OwnedVal.Int(cap)]
+            db.query_params(
+                "SELECT kind, id, title FROM content_records WHERE deleted = 0 AND search_text LIKE ? ORDER BY sort_order, id LIMIT ?",
+                sql_params.view_of(),
+            )?
+        } catch {
+            e => fail db_err(e)
+        }
+        let hits = Vec.with_capacity<SearchHit>(rows.len())
+        for i in 0u64..rows.len() {
+            let kind = if rows.cell(i, 0u64) is .Some(v) { v.as_str() ?? "" } else { "" }
+            let id = if rows.cell(i, 1u64) is .Some(v) { v.as_str() ?? "" } else { "" }
+            let title = if rows.cell(i, 2u64) is .Some(v) { v.as_str() ?? "" } else { "" }
+            hits.push(SearchHit { kind, id, title })
+        }
+        SearchResponse {
+            query: q,
+            total: hits.len(),
+            engine: "bsqlite-like",
+            hits,
+        }
+    }
+
+    fn seed_record(kind: str, id: str) -> SeedRecordView fails { std.NotFound, StorageUnavailable } {
+        let rec_opt = try {
+            let fmt = huiyu_catalog_sqlite.inspect_seed_file(db_path)?
+            let db = bsqlite.Database.open(db_path) catch {
+                e => fail huiyu_catalog_sqlite.SeedError.Db(bsqlite.error_text(e))
+            }
+            defer bsqlite.Database.close(move db)
+            huiyu_catalog_sqlite.find_seed_record(mut db, fmt, kind, id)?
+        } catch {
+            e => fail StorageUnavailable { detail: "${e}" }
+        }
+        match rec_opt {
+            .Some(r) => SeedRecordView {
+                ok: true,
+                kind: r.kind,
+                id: r.id,
+                revision: r.revision,
+                sort_order: r.sort_order,
+                raw_bytes: r.data.len(),
+            }
+            .None => fail std.NotFound {}
+        }
+    }
+
+    fn browse_catalog(params: CatalogBrowseQuery) -> CatalogBrowseResponse fails { std.Malformed, StorageUnavailable } {
+        validate_browse_query(params)?
+        let page = if params.page < 1u64 { 1u64 } else { params.page }
+        let size = if params.page_size < 1u64 { 1u64 } else if params.page_size > 100u64 { 100u64 } else { params.page_size }
+        let rows = try {
+            let db = bsqlite.Database.open(db_path)?
+            defer bsqlite.Database.close(move db)
+            let sql_params: Vec<bsqlite.OwnedVal> = [
+                bsqlite.OwnedVal.text(params.kind),
+                bsqlite.OwnedVal.Int(size.to_i64()),
+                bsqlite.OwnedVal.Int(((page - 1u64) * size).to_i64()),
+            ]
+            db.query_params(
+                "SELECT kind, id, revision, sort_order, title, character_id, category, rating FROM content_records WHERE kind = ? AND deleted = 0 ORDER BY sort_order, id LIMIT ? OFFSET ?",
+                sql_params.view_of(),
+            )?
+        } catch {
+            e => fail db_err(e)
+        }
+        let items = Vec.with_capacity<CatalogBrowseItem>(rows.len())
+        for i in 0u64..rows.len() {
+            let k = if rows.cell(i, 0u64) is .Some(v) { v.as_str() ?? "" } else { "" }
+            let id = if rows.cell(i, 1u64) is .Some(v) { v.as_str() ?? "" } else { "" }
+            let rev = if rows.cell(i, 2u64) is .Some(v) { v.as_i64() ?? 0i64 } else { 0i64 }
+            let so = if rows.cell(i, 3u64) is .Some(v) { v.as_i64() ?? 0i64 } else { 0i64 }
+            let title = if rows.cell(i, 4u64) is .Some(v) { v.as_str() ?? "" } else { "" }
+            let cid = if rows.cell(i, 5u64) is .Some(v) { v.as_str() ?? "" } else { "" }
+            let cat = if rows.cell(i, 6u64) is .Some(v) { v.as_str() ?? "" } else { "" }
+            let rat = if rows.cell(i, 7u64) is .Some(v) { v.as_str() ?? "" } else { "" }
+            items.push(CatalogBrowseItem {
+                kind: k,
+                id,
+                revision: rev,
+                sort_order: so,
+                created_at: .None,
+                updated_at: .None,
+                title,
+                character_id: cid,
+                category: cat,
+                rating: rat,
+            })
+        }
+        CatalogBrowseResponse {
+            ok: true,
+            version: 0i64,
+            total: items.len().to_i64(),
+            items,
+            page: page.to_i64(),
+            page_size: size.to_i64(),
+        }
+    }
+
+    fn record_detail(params: RecordKeyQuery) -> RecordDetailResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        validate_catalog_key(params.kind, params.id)?
+        let rows = try {
+            let db = bsqlite.Database.open(db_path)?
+            defer bsqlite.Database.close(move db)
+            let sql_params: Vec<bsqlite.OwnedVal> = [
+                bsqlite.OwnedVal.text(params.kind),
+                bsqlite.OwnedVal.text(params.id),
+            ]
+            db.query_params(
+                "SELECT revision, sort_order, payload FROM content_records WHERE kind = ? AND id = ? AND deleted = 0",
+                sql_params.view_of(),
+            )?
+        } catch {
+            e => fail db_err(e)
+        }
+        if rows.len() == 0u64 {
+            fail std.NotFound {}
+        }
+        let rev = if rows.cell(0u64, 0u64) is .Some(v) { v.as_i64() ?? 0i64 } else { 0i64 }
+        let so = if rows.cell(0u64, 1u64) is .Some(v) { v.as_i64() ?? 0i64 } else { 0i64 }
+        let payload = if rows.cell(0u64, 2u64) is .Some(v) { v.as_str() ?? "{}" } else { "{}" }
+        RecordDetailResponse {
+            ok: true,
+            record: CatalogRecordEnvelope {
+                kind: params.kind.clone(),
+                id: params.id.clone(),
+                revision: rev,
+                sort_order: so,
+                created_at: .None,
+                updated_at: .None,
+                data: payload,
+            },
+        }
+    }
+
+    fn character_relations(params: CharacterIdQuery) -> RelationsResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        validate_catalog_key("character", params.id)?
+        fail StorageUnavailable { detail: "relations lookup requires sqlite3 FFI layer" }
+    }
+
+    fn character_blueprints(params: CharacterIdQuery) -> BlueprintsResponse fails { std.Malformed, StorageUnavailable } {
+        validate_catalog_key("character", params.id)?
+        let rows = try {
+            let db = bsqlite.Database.open(db_path)?
+            defer bsqlite.Database.close(move db)
+            let sql_params: Vec<bsqlite.OwnedVal> = [bsqlite.OwnedVal.text(params.id)]
+            db.query_params(
+                "SELECT payload FROM content_records WHERE kind = 'blueprint' AND character_id = ? AND deleted = 0 ORDER BY sort_order, id",
+                sql_params.view_of(),
+            )?
+        } catch {
+            e => fail db_err(e)
+        }
+        let raw_list = Vec.with_capacity<str>(rows.len())
+        for i in 0u64..rows.len() {
+            if rows.cell(i, 0u64) is .Some(v) {
+                if v.as_str() is .Some(s) {
+                    raw_list.push(s)
+                }
+            }
+        }
+        BlueprintsResponse {
+            ok: true,
+            version: 0i64,
+            blueprints: join_raw_json_array(raw_list),
+        }
+    }
+
+    fn character_bundle(params: CharacterIdQuery) -> CharacterBundleResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        validate_catalog_key("character", params.id)?
+        fail StorageUnavailable { detail: "character_bundle requires sqlite3 FFI layer" }
+    }
+
+    fn catalog_projection(name: str) -> RawJsonBody fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        if !is_projected_file(name) {
+            fail std.NotFound {}
+        }
+        fail StorageUnavailable { detail: "catalog_projection requires sqlite3 FFI layer" }
+    }
+
+    fn record_history(params: RecordKeyQuery) -> CatalogHistoryResponse fails { std.Malformed, StorageUnavailable } {
+        validate_catalog_key(params.kind, params.id)?
+        fail StorageUnavailable { detail: "record_history requires sqlite3 FFI layer" }
+    }
+
+    fn apply_changes(_req: CatalogChangesRequest) -> ApplyChangesResponse fails { CatalogWriteHttpError } {
+        fail CatalogWriteHttpError { status: 503u16, code: "CATALOG_READ_ONLY", detail: "bsqlite layer is read-only" }
+    }
+
+    fn metrics() -> GatewayMetrics fails { StorageUnavailable } {
+        GatewayMetrics {
+            rss_bytes: 0u64,
+            peak_rss_bytes: 0u64,
+            db_opens: 0u64,
+            db_reopens: 0u64,
+            db_queries: 0u64,
+            stmt_cache_hits: 0u64,
+            stmt_cache_misses: 0u64,
+            seed_opens: 0u64,
+        }
+    }
+}
+
+priv fn sqlite_ffi_err(e: huiyu_sqlite_ffi.SqliteError) -> StorageUnavailable {
+    StorageUnavailable { detail: e.message.clone() }
+}
+
+/// Dual-engine production gateway layer: serves live Windows WAL (`-shm`) catalog + FTS5 `trigram`
+/// search via safe `huiyu_sqlite_ffi.SqliteCatalog`, and serves static `seed.sqlite` lookups via
+/// pure-Blood `bsqlite` (`1.5 us` PK / `27.6 us` raw-JSON record decode).
+pub layer CatalogApi.SqliteFfi(move seed_path: str): CatalogApi needs { std.sys.Fs, huiyu_sqlite_ffi.SqliteCatalog } {
+    let seed_pool: std.sync.Shared<std.sync.Mutex<PooledSeed>> = new_pooled_seed(move seed_path)
+    defer release_pooled_seed(move seed_pool)
+
+    fn health() -> HealthStatus fails { StorageUnavailable } {
+        let count = try {
+            let counts = huiyu_sqlite_ffi.SqliteCatalog.kind_counts()?
+            let sum: u64 = 0u64
+            for c in counts {
+                if c.deleted == 0i64 { sum += c.count.to_u64() }
+            }
+            sum
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        HealthStatus {
+            ok: true,
+            runtime: "blood-0.0.25-sqlite3-ffi",
+            version: "0.2.6",
+            record_count: count,
+        }
+    }
+
+    fn stats() -> CatalogStats fails { StorageUnavailable } {
+        try {
+            let counts = huiyu_sqlite_ffi.SqliteCatalog.kind_counts()?
+            let total: u64 = 0u64
+            let chars: u64 = 0u64
+            let outfits: u64 = 0u64
+            let scenes: u64 = 0u64
+            let bps: u64 = 0u64
+            let docs: u64 = 0u64
+            for c in counts {
+                if c.deleted == 0i64 {
+                    let n = c.count.to_u64()
+                    total += n
+                    if c.kind == "character" { chars = n }
+                    else if c.kind == "outfit" { outfits = n }
+                    else if c.kind == "scene" { scenes = n }
+                    else if c.kind == "blueprint" { bps = n }
+                    else if c.kind == "document" { docs = n }
+                }
+            }
+            CatalogStats {
+                ok: true,
+                version: 1u64,
+                counts: CatalogKindCounts { character: chars, outfit: outfits, scene: scenes, blueprint: bps, document: docs },
+                next_scene_id: "scene-${scenes + 1u64}",
+                total_records: total,
+                characters: chars,
+                scenes,
+                blueprints: bps,
+                revision: 20261227u64,
+            }
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+    }
+
+    fn character(id: str) -> CharacterSummary fails { std.NotFound, StorageUnavailable } {
+        let rec_opt = try {
+            huiyu_sqlite_ffi.SqliteCatalog.record_by_pk("character", id)?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        match rec_opt {
+            .Some(r) => CharacterSummary {
+                id: r.id,
+                name: r.title,
+                series: r.category,
+                tags: [r.rating],
+                popularity: r.revision.to_u64(),
+            }
+            .None => fail std.NotFound {}
+        }
+    }
+
+    fn list_page(page: u64) -> CatalogPage fails { std.Malformed, StorageUnavailable } {
+        let page_size: u64 = 20u64
+        if page > 10_000u64 {
+            fail std.Malformed { at: 0u64 }
+        }
+        let rows = try {
+            huiyu_sqlite_ffi.SqliteCatalog.character_page(page_size.to_i64(), (page * page_size).to_i64())?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        let items = Vec.with_capacity<CharacterSummary>(rows.len())
+        for r in move rows {
+            items.push(CharacterSummary {
+                id: r.id,
+                name: r.title,
+                series: r.category,
+                tags: [r.rating],
+                popularity: r.revision.to_u64(),
+            })
+        }
+        CatalogPage {
+            page,
+            page_size,
+            total: items.len(),
+            items,
+        }
+    }
+
+    fn validate(req: ValidateRequest) -> ValidateResponse fails { StorageUnavailable } {
+        let exists = try {
+            huiyu_sqlite_ffi.SqliteCatalog.record_by_pk("character", req.character_id)?.is_some()
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        let accepted: u64 = 0u64
+        let rejected: u64 = 0u64
+        let normalized = Vec.with_capacity<str>(req.tags.len())
+        for raw in req.tags {
+            let t = raw.trim()
+            if t.is_empty() || t.len() > 64u64 {
+                rejected += 1u64
+            } else {
+                accepted += 1u64
+                normalized.push(t)
+            }
+        }
+        ValidateResponse {
+            exists,
+            accepted,
+            rejected,
+            normalized_tags: normalized,
+        }
+    }
+
+    fn search(params: SearchQuery) -> SearchResponse fails { std.Malformed, StorageUnavailable } {
+        let q = params.q.trim()
+        if q.is_empty() || q.len() > 128u64 {
+            fail std.Malformed { at: 0u64 }
+        }
+        let cap = if params.limit == 0u64 || params.limit > 100u64 { 20i64 } else { params.limit.to_i64() }
+        let matches = try {
+            huiyu_sqlite_ffi.SqliteCatalog.search_fts(q, cap)?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        let hits = Vec.with_capacity<SearchHit>(matches.len())
+        for m in move matches {
+            hits.push(SearchHit { kind: m.kind, id: m.id, title: m.title })
+        }
+        SearchResponse {
+            query: q,
+            total: hits.len(),
+            engine: "sqlite3-fts5-trigram",
+            hits,
+        }
+    }
+
+    fn seed_record(kind: str, id: str) -> SeedRecordView fails { std.NotFound, StorageUnavailable } {
+        let rec_opt = pooled_seed_find(seed_pool, kind, id)?
+        match rec_opt {
+            .Some(r) => SeedRecordView {
+                ok: true,
+                kind: r.kind,
+                id: r.id,
+                revision: r.revision,
+                sort_order: r.sort_order,
+                raw_bytes: r.data.len(),
+            }
+            .None => fail std.NotFound {}
+        }
+    }
+
+    fn browse_catalog(params: CatalogBrowseQuery) -> CatalogBrowseResponse fails { std.Malformed, StorageUnavailable } {
+        validate_browse_query(params)?
+        let res = try {
+            huiyu_sqlite_ffi.SqliteCatalog.query_catalog(huiyu_sqlite_ffi.CatalogFilter {
+                kind: params.kind.clone(),
+                search: params.search.clone(),
+                character: params.character.clone(),
+                category: params.category.clone(),
+                rating: params.rating.clone(),
+                sort: params.sort.clone(),
+                page: params.page.to_i64(),
+                page_size: params.page_size.to_i64(),
+            })?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        let items = Vec.with_capacity<CatalogBrowseItem>(res.items.len())
+        for row in move res.items {
+            items.push(CatalogBrowseItem {
+                kind: row.kind,
+                id: row.id,
+                revision: row.revision,
+                sort_order: row.sort_order,
+                created_at: row.created_at,
+                updated_at: row.updated_at,
+                title: row.title,
+                character_id: row.character_id,
+                category: row.category,
+                rating: row.rating,
+            })
+        }
+        CatalogBrowseResponse {
+            ok: true,
+            version: res.version,
+            items,
+            total: res.total,
+            page: res.page,
+            page_size: res.page_size,
+        }
+    }
+
+    fn record_detail(params: RecordKeyQuery) -> RecordDetailResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        validate_catalog_key(params.kind, params.id)?
+        let rec_opt = try {
+            if params.revision > 0i64 {
+                huiyu_sqlite_ffi.SqliteCatalog.record_historical(params.kind, params.id, params.revision)?
+            } else {
+                huiyu_sqlite_ffi.SqliteCatalog.record_full(params.kind, params.id)?
+            }
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        match rec_opt {
+            .Some(r) => RecordDetailResponse {
+                ok: true,
+                record: CatalogRecordEnvelope {
+                    kind: r.kind,
+                    id: r.id,
+                    revision: r.revision,
+                    sort_order: r.sort_order,
+                    created_at: r.created_at,
+                    updated_at: r.updated_at,
+                    data: r.payload_json,
+                },
+            }
+            .None => fail std.NotFound {}
+        }
+    }
+
+    fn character_relations(params: CharacterIdQuery) -> RelationsResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        validate_catalog_key("character", params.id)?
+        let rel_opt = try {
+            huiyu_sqlite_ffi.SqliteCatalog.character_relations(params.id)?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        match rel_opt {
+            .Some(r) => RelationsResponse {
+                ok: true,
+                version: r.version,
+                character_id: r.character_id,
+                owner_id: r.owner_id,
+                has_graph: r.has_graph,
+                graph: r.graph_json ?? "null",
+            }
+            .None => fail std.NotFound {}
+        }
+    }
+
+    fn character_blueprints(params: CharacterIdQuery) -> BlueprintsResponse fails { std.Malformed, StorageUnavailable } {
+        validate_catalog_key("character", params.id)?
+        let res = try {
+            huiyu_sqlite_ffi.SqliteCatalog.character_blueprints(params.id)?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        BlueprintsResponse {
+            ok: true,
+            version: res.version,
+            blueprints: join_raw_json_array(res.blueprints_json),
+        }
+    }
+
+    fn character_bundle(params: CharacterIdQuery) -> CharacterBundleResponse fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        validate_catalog_key("character", params.id)?
+        let bundle_opt = try {
+            huiyu_sqlite_ffi.SqliteCatalog.character_bundle(params.id)?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        match bundle_opt {
+            .Some(b) => CharacterBundleResponse {
+                ok: true,
+                version: b.version,
+                profile: b.profile_json,
+                character: b.character_json,
+                blueprints: join_raw_json_array(b.blueprints_json),
+            }
+            .None => fail std.NotFound {}
+        }
+    }
+
+    fn catalog_projection(name: str) -> RawJsonBody fails { std.Malformed, std.NotFound, StorageUnavailable } {
+        if !is_projected_file(name) {
+            fail std.NotFound {}
+        }
+        let proj_opt = try {
+            huiyu_sqlite_ffi.SqliteCatalog.projection_json(name)?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        match proj_opt {
+            .Some(json) => RawJsonBody { json }
+            .None => fail std.NotFound {}
+        }
+    }
+
+    fn record_history(params: RecordKeyQuery) -> CatalogHistoryResponse fails { std.Malformed, StorageUnavailable } {
+        validate_catalog_key(params.kind, params.id)?
+        let res = try {
+            huiyu_sqlite_ffi.SqliteCatalog.record_history(params.kind, params.id)?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        let items = Vec.with_capacity<HistoryItemWire>(res.items.len())
+        for h in move res.items {
+            items.push(HistoryItemWire {
+                revision: h.revision,
+                at: h.at,
+                batch: h.batch,
+                removed: h.removed,
+            })
+        }
+        CatalogHistoryResponse { ok: true, items }
+    }
+
+    fn apply_changes(req: CatalogChangesRequest) -> ApplyChangesResponse fails { CatalogWriteHttpError } {
+        let mapped = Vec.with_capacity<huiyu_sqlite_ffi.CatalogChange>(req.changes.len())
+        for ch in req.changes {
+            let data_json: Option<str> = match ch.data {
+                .Some(raw) => .Some(raw.json.clone())
+                .None => .None
+            }
+            let patch_json: Option<str> = match ch.patch {
+                .Some(raw) => .Some(raw.json.clone())
+                .None => .None
+            }
+            mapped.push(huiyu_sqlite_ffi.CatalogChange {
+                kind: ch.kind.clone(),
+                id: ch.id.clone(),
+                expected_revision: ch.expected_revision,
+                data_json,
+                patch_json,
+                sort_order: ch.sort_order,
+                created_at: ch.created_at.clone(),
+                remove: ch.remove,
+            })
+        }
+        let res = try {
+            huiyu_sqlite_ffi.SqliteCatalog.apply_changes(mapped, req.preview)?
+        } catch {
+            huiyu_sqlite_ffi.CatalogWriteError { status, code, message } => fail CatalogWriteHttpError { status, code, detail: message }
+        }
+        let items = Vec.with_capacity<AppliedChangeItemWire>(res.items.len())
+        for it in move res.items {
+            items.push(AppliedChangeItemWire {
+                kind: it.kind,
+                id: it.id,
+                revision: it.revision,
+                removed: it.removed,
+            })
+        }
+        let diffs = Vec.with_capacity<ChangeDiffWire>(res.diffs.len())
+        for d in move res.diffs {
+            diffs.push(ChangeDiffWire {
+                kind: d.kind,
+                id: d.id,
+                before: d.before_json,
+                after: d.after_json,
+            })
+        }
+        ApplyChangesResponse {
+            ok: true,
+            preview: res.preview,
+            batch: res.batch,
+            version: res.version,
+            items,
+            diffs,
+        }
+    }
+
+    fn metrics() -> GatewayMetrics fails { StorageUnavailable } {
+        let st = try {
+            huiyu_sqlite_ffi.SqliteCatalog.pool_stats()?
+        } catch {
+            e => fail sqlite_ffi_err(e)
+        }
+        GatewayMetrics {
+            rss_bytes: st.rss_bytes,
+            peak_rss_bytes: st.peak_rss_bytes,
+            db_opens: st.opens,
+            db_reopens: st.reopens,
+            db_queries: st.queries,
+            stmt_cache_hits: st.stmt_cache_hits,
+            stmt_cache_misses: st.stmt_cache_misses,
+            seed_opens: pooled_seed_opens(seed_pool),
+        }
+    }
+}

@@ -1,0 +1,369 @@
+namespace huiyu_http_slice
+
+priv fn v01_test_models_dir() -> str needs { std.sys.Env } {
+    std.sys.Env.var("HUIYU_MODELS_DIR") ?? "E:\\code\\2\\lora\\AI\\inference\\models"
+}
+
+test "DPAPI chat host config encrypts API keys on disk and serves status/config contracts cleanly" {
+    provide {
+        std.sys.SystemEnv,
+        std.sys.SystemFs,
+        std.sys.Clock.Live,
+        huiyu_net_ffi.NetNative,
+        huiyu_net_ffi.NetRuntime.Native,
+        huiyu_sqlite_ffi.Sqlite3Native,
+        huiyu_sqlite_ffi.ChatCardsStore.Native(""),
+    } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-chat-dpapi-")?
+        defer close_temp_dir(move tmp)
+        let cfg = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
+            models_dir: v01_test_models_dir(),
+            workspace_id: "blood-v01",
+            runtime_epoch: "epoch-dpapi-1",
+            workspace_token: "blood_v01_workspace_session_token_000000001",
+            port: 18821u16,
+        }
+        let secret = "sk-test-super-secret-huiyu-key-987654"
+        provide { WorkspaceEnv.Fixed(cfg.clone()), ChatHostService.Live } {
+            let post_body = std.bytes.of_str("{\"apiUrl\":\"https://api.example.com/v1\",\"model\":\"gpt-5-mini\",\"apiKey\":\"${secret}\"}")
+            let save_resp = ChatHostService.handle_request(ROUTE_CHAT_HOST_POST, "", post_body)
+            assert save_resp.status == 200u16
+            let save_str = resp_body_str(save_resp)
+            assert save_str.contains("\"configured\":true")
+            assert save_str.contains("\"hasApiKey\":true")
+            assert save_str.contains("sk-t****7654")
+            assert !save_str.contains(secret)
+
+            // Verify raw disk file contains DPAPI ciphertext, NEVER plaintext secret
+            let disk_raw = std.sys.Fs.read_text(std.path.join(tmp.path(), "chat-host-config.dpapi.json"))?
+            assert !disk_raw.contains(secret)
+            assert disk_raw.contains("apiKeyDpapiHex")
+
+            let st_resp = ChatHostService.handle_request(ROUTE_CHAT_STATUS, "", [])
+            assert resp_body_str(st_resp).contains("\"online\":true")
+        }
+
+        // Reload in a fresh service instance: verify DPAPI decrypts cleanly for current Windows user
+        provide { WorkspaceEnv.Fixed(cfg), ChatHostService.Live } {
+            let get_resp = ChatHostService.handle_request(ROUTE_CHAT_HOST_GET, "", [])
+            let get_str = resp_body_str(get_resp)
+            assert get_str.contains("\"configured\":true")
+            assert get_str.contains("sk-t****7654")
+            assert !get_str.contains(secret)
+
+            let del_resp = ChatHostService.handle_request(ROUTE_CHAT_HOST_DEL, "", [])
+            assert resp_body_str(del_resp).contains("\"configured\":false")
+        }
+    }
+}
+
+test "StudioTaskService persists tasks, enforces requestKey idempotency, crash-recovers without auto-resubmit, and runs batchDraw controls" {
+    provide {
+        std.sys.SystemEnv,
+        std.sys.SystemFs,
+        std.sys.Clock.Live,
+        huiyu_sqlite_ffi.Sqlite3Native,
+        huiyu_gpu_ffi.GpuNative,
+        huiyu_gpu_ffi.GpuRuntime.Native,
+        huiyu_sd_cpp_ffi.SdCppNative,
+        huiyu_sd_cpp_ffi.SdRuntime.Native,
+        huiyu_ort_ffi.OrtNative,
+        huiyu_ort_ffi.OrtRuntime.Native,
+        OrtService.Live,
+    } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-tasks-p01-")?
+        defer close_temp_dir(move tmp)
+        let tok = "blood_p01_workspace_session_token_000000002"
+        let cfg1 = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
+            models_dir: v01_test_models_dir(),
+            workspace_id: "blood-p01",
+            runtime_epoch: "epoch-studio-1",
+            workspace_token: tok.clone(),
+            port: 18822u16,
+        }
+        let running_tid = ""
+        provide {
+            WorkspaceEnv.Fixed(cfg1.clone()),
+            MangaJobService.Live,
+            SdRenderService.Live,
+            huiyu_sqlite_ffi.WorkspaceStore.Native(cfg1.workspace_dir.clone(), cfg1.workspace_id.clone(), cfg1.runtime_epoch.clone()),
+            StudioTaskService.Live,
+        } {
+            let anima_st = resp_body_str(StudioTaskService.handle_request(ROUTE_ANIMA_STATUS, "", "", "", .None, []))
+            assert anima_st.contains("\"provider\":\"native\"")
+            assert anima_st.contains("4xNomos2_hq_mosr")
+            assert !anima_st.contains("\"Remacri\"")
+
+            let manga_st = resp_body_str(StudioTaskService.handle_request(ROUTE_MANGA_STATUS, "", "", "", .None, []))
+            assert manga_st.contains("d0eb8dcc6c45274e3eee118ff0dabe05b56039b9")
+
+            let inter_st = resp_body_str(StudioTaskService.handle_request(ROUTE_INTERROGATE_STATUS, "", "", "assistPolicy=room", .None, []))
+            assert inter_st.contains("\"defaultEngine\":\"pixai\"")
+
+            assert StudioTaskService.handle_request(ROUTE_TASKS_LIST, "", "", "", .None, []).status == 401u16
+
+            // 1. Create a task + verify strict requestKey idempotency
+            let c1 = resp_body_str(StudioTaskService.handle_request(ROUTE_TASKS_CREATE, "", "", "", .Some(tok.clone()), std.bytes.of_str("{\"kind\":\"noop-test\",\"requestKey\":\"idem-1\",\"input\":{\"simulateStatus\":\"running\"}}")))
+            assert c1.contains("\"status\":\"running\"")
+            let c1_dup = resp_body_str(StudioTaskService.handle_request(ROUTE_TASKS_CREATE, "", "", "", .Some(tok.clone()), std.bytes.of_str("{\"kind\":\"noop-test\",\"requestKey\":\"idem-1\",\"input\":{\"simulateStatus\":\"failed\"}}")))
+            // Same requestKey returns the exact existing task, never re-submits
+            assert c1_dup.contains("\"status\":\"running\"")
+            let .Some(res_obj) = extract_raw_json_field(c1, "result") else { assert false; return }
+            running_tid = extract_json_str_field(res_obj, "taskId") ?? ""
+            assert !running_tid.is_empty()
+
+            // 2. Create image batch (`batchDraw`) with 2 steps, pause/resume/cancel
+            let b_create = StudioTaskService.handle_request(ROUTE_BATCH_CREATE, "batch-p01", "", "", .Some(tok.clone()), std.bytes.of_str("{\"kind\":\"noop-test\",\"items\":[{\"simulateStatus\":\"succeeded\"},{\"simulateStatus\":\"failed\"}]}"))
+            assert b_create.status == 200u16
+            let b_body = resp_body_str(b_create)
+            assert b_body.contains("\"totalSteps\":2")
+
+            // Retry failed step -> switches back to running
+            let b_retry = StudioTaskService.handle_request(ROUTE_BATCH_RETRY, "batch-p01", "", "", .Some(tok.clone()), std.bytes.of_str("{}"))
+            assert b_retry.status == 200u16
+            let b_cancel = StudioTaskService.handle_request(ROUTE_BATCH_CANCEL, "batch-p01", "", "receipt=2", .Some(tok.clone()), std.bytes.of_str("{}"))
+            assert b_cancel.status == 200u16
+            assert resp_body_str(b_cancel).contains("\"state\":\"cancelled\"")
+
+            // Verify SSE event frames were emitted
+            let evts = StudioTaskService.poll_and_collect_events()
+            assert !evts.is_empty()
+        }
+
+        // 3. Simulate crash & restart with a new runtime_epoch -> unsettled running task MUST become interrupted (never auto-resubmitted)
+        let cfg2 = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
+            models_dir: v01_test_models_dir(),
+            workspace_id: "blood-p01",
+            runtime_epoch: "epoch-studio-2",
+            workspace_token: tok.clone(),
+            port: 18822u16,
+        }
+        provide {
+            WorkspaceEnv.Fixed(cfg2.clone()),
+            MangaJobService.Live,
+            SdRenderService.Live,
+            huiyu_sqlite_ffi.WorkspaceStore.Native(cfg2.workspace_dir.clone(), cfg2.workspace_id.clone(), cfg2.runtime_epoch.clone()),
+            StudioTaskService.Live,
+        } {
+            let after_crash = resp_body_str(StudioTaskService.handle_request(ROUTE_TASKS_GET, running_tid, "", "", .Some(tok.clone()), []))
+            assert after_crash.contains("\"recoveryState\":\"interrupted\"")
+            assert after_crash.contains("\"errorCode\":\"TASK_AWAITING_RESUME\"")
+
+            // Explicit user resume creates a fresh task & settles the interrupted record
+            let resumed = resp_body_str(StudioTaskService.handle_request(ROUTE_TASKS_RESUME, running_tid, "", "", .Some(tok), []))
+            assert resumed.contains("\"retryOfTaskId\":${std.json.encode(running_tid)}")
+        }
+    }
+}
+
+test "B1-1/B1-2 custom Anima assets CRUD, lease conflict, unknown fields, prompt LoRA/style parser, and Remacri rejection" {
+    provide {
+        std.sys.SystemEnv,
+        std.sys.SystemFs,
+        std.sys.Clock.Live,
+        huiyu_net_ffi.NetNative,
+        huiyu_net_ffi.NetRuntime.Native,
+        huiyu_gpu_ffi.GpuNative,
+        huiyu_gpu_ffi.GpuRuntime.Native,
+        huiyu_sd_cpp_ffi.SdCppNative,
+        huiyu_sd_cpp_ffi.SdRuntime.Native,
+        huiyu_ort_ffi.OrtNative,
+        huiyu_ort_ffi.OrtRuntime.Native,
+        OrtService.Live,
+    } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-b1-custom-")?
+        defer close_temp_dir(move tmp)
+        let loras_dir = std.path.join(tmp.path(), "loras")
+        let krea_dir = std.path.join(loras_dir, "krea2")
+        std.sys.Fs.make_dir_all(krea_dir)?
+        let fake_lora = std.path.join(loras_dir, "my_char.safetensors")
+        let fake_style1 = std.path.join(krea_dir, "BArtstyle-KREA2-V2-1024.safetensors")
+        let fake_style2 = std.path.join(krea_dir, "krea2_darkbrush.safetensors")
+        let fake_ckpt = std.path.join(tmp.path(), "my_anima_ckpt.safetensors")
+        std.sys.Fs.write(fake_lora, std.bytes.of_str("dummy-lora-bytes"))?
+        std.sys.Fs.write(fake_style1, std.bytes.of_str("dummy-style1-bytes"))?
+        std.sys.Fs.write(fake_style2, std.bytes.of_str("dummy-style2-bytes"))?
+        std.sys.Fs.write(fake_ckpt, std.bytes.of_str("dummy-ckpt-bytes"))?
+
+        let cfg = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
+            models_dir: std.path.join(tmp.path(), "models"),
+            workspace_id: "b1-test",
+            runtime_epoch: "epoch-b1-1",
+            workspace_token: "",
+            port: 18829u16,
+        }
+        provide { WorkspaceEnv.Fixed(cfg), SdRenderService.Live } {
+            // 1. Custom model CRUD with optimistic lease & unknown-field preservation
+            let post_resp = handle_custom_asset_mutate(CustomAssetMutateInput {
+                is_model: true,
+                op: "create",
+                body_str: "{\"id\":\"custom-anima-1\",\"label\":\"My Anima\",\"sourcePath\":${std.json.encode(fake_ckpt)},\"customExtra\":\"keep-me\"}",
+            })
+            assert post_resp.status == 201u16
+            let post_str = resp_body_str(post_resp)
+            assert post_str.contains("\"customExtra\":\"keep-me\"")
+            let .Some(asset_obj) = extract_raw_json_field(post_str, "asset") else { assert false; return }
+            let lease1 = extract_json_str_field(asset_obj, "lease") ?? ""
+            assert !lease1.is_empty()
+
+            // Stale lease MUST return 409 ASSET_LEASE_MISMATCH
+            let bad_lease = handle_custom_asset_mutate(CustomAssetMutateInput {
+                is_model: true,
+                op: "patch",
+                path_id: "custom-anima-1",
+                body_str: "{\"label\":\"Oops\",\"lease\":\"wrong-lease\"}",
+            })
+            assert bad_lease.status == 409u16
+
+            // Valid lease preserves unknown fields across PATCH
+            let patch_ok = handle_custom_asset_mutate(CustomAssetMutateInput {
+                is_model: true,
+                op: "patch",
+                path_id: "custom-anima-1",
+                body_str: "{\"label\":\"Renamed Anima\",\"lease\":${std.json.encode(lease1)}}",
+            })
+            assert patch_ok.status == 200u16
+            let patch_str = resp_body_str(patch_ok)
+            assert patch_str.contains("\"label\":\"Renamed Anima\"")
+            assert patch_str.contains("\"customExtra\":\"keep-me\"")
+            assert lookup_custom_anima_model("custom-anima-1").is_some()
+
+            // 2. build_sd_request_from_body: empty default negative, <lora:...> strip, sentinel steps/cfg, styleLoras, Remacri reject
+            let paths = DirectJobPaths {
+                models_root: std.path.join(tmp.path(), "models"),
+                loras_root: loras_dir.clone(),
+                uploads_dir: tmp.path().clone(),
+            }
+            let r_anima = build_sd_request_from_body(
+                "{\"modelId\":\"anima-miaomiao-v1.6-sdcpp\",\"prompt\":\"1girl, <lora:my_char:0.85>, blue sky\"}",
+                paths,
+                1000i64,
+            )
+            let .Ok(req_a) = r_anima else { assert false; return }
+            assert req_a.negative_prompt == ""
+            assert req_a.steps == -1i32
+            assert req_a.cfg < 0.0f64
+            assert !req_a.prompt.contains("<lora:")
+            assert req_a.loras.len() == 1u64
+
+            let r_krea = build_sd_request_from_body(
+                "{\"modelId\":\"krea2-turbo-int8-convrot\",\"prompt\":\"1girl\",\"styleLoraId\":\"bartstyle\",\"styleLoraStrength\":0.8,\"secondaryStyleLoraId\":\"darkbrush\",\"secondaryStyleLoraStrength\":0.6}",
+                paths,
+                1000i64,
+            )
+            let .Ok(req_k) = r_krea else { assert false; return }
+            assert req_k.loras.len() == 2u64
+            assert req_k.prompt.contains("azure youth anime style")
+            assert req_k.prompt.contains("monochrome ink wash style")
+
+            let r_remacri = build_sd_request_from_body(
+                "{\"modelId\":\"anima-miaomiao-v1.6-sdcpp\",\"prompt\":\"1girl\",\"hiresFix\":true,\"hiresUpscaler\":\"Remacri\"}",
+                paths,
+                1000i64,
+            )
+            assert r_remacri is .Err((400u16, _, _))
+
+            // 3. Prewarm family check rejects wrong family with 400
+            let bad_prewarm = handle_prewarm_request("anima", "{\"modelId\":\"moss-miaomiao-base-v1.1-sdcpp\"}")
+            assert bad_prewarm.status == 400u16
+
+            // 4. Phase B1-3 mask validation & real MangaJobService contract parity
+            let img_png = huiyu_sd_cpp_ffi.encode_rgb8_png(160u32, 160u32, Vec.filled<u8>(160u64 * 160u64 * 3u64, 180u8).view_of())?
+            let zero_mask_png = huiyu_sd_cpp_ffi.encode_rgb8_png(160u32, 160u32, Vec.filled<u8>(160u64 * 160u64 * 3u64, 0u8).view_of())?
+            let active_mask_rgb = Vec.filled<u8>(160u64 * 160u64 * 3u64, 0u8)
+            active_mask_rgb[(80u64 * 160u64 + 80u64) * 3u64] = 255u8
+            let active_mask_png = huiyu_sd_cpp_ffi.encode_rgb8_png(160u32, 160u32, active_mask_rgb.view_of())?
+            std.sys.Fs.write(std.path.join(tmp.path(), "src.png"), img_png)?
+            std.sys.Fs.write(std.path.join(tmp.path(), "zero_mask.png"), zero_mask_png)?
+            std.sys.Fs.write(std.path.join(tmp.path(), "active_mask.png"), active_mask_png)?
+
+            // Mutual exclusion: maskImage + maskPrompt -> 400
+            let both_masks = build_sd_request_from_body(
+                "{\"modelId\":\"anima-miaomiao-v1.6-sdcpp\",\"prompt\":\"1girl\",\"initImage\":\"src.png\",\"maskImage\":\"active_mask.png\",\"maskPrompt\":\"hair\"}",
+                paths,
+                1000i64,
+            )
+            assert both_masks is .Err((400u16, _, _))
+
+            // Mask without initImage -> 400
+            let no_init = build_sd_request_from_body(
+                "{\"modelId\":\"anima-miaomiao-v1.6-sdcpp\",\"prompt\":\"1girl\",\"maskImage\":\"active_mask.png\"}",
+                paths,
+                1000i64,
+            )
+            assert no_init is .Err((400u16, _, _))
+
+            // Valid manual mask request parses maskImage + growMaskBy + maskThreshold
+            let ok_mask_req = build_sd_request_from_body(
+                "{\"modelId\":\"anima-miaomiao-v1.6-sdcpp\",\"prompt\":\"1girl\",\"initImage\":\"src.png\",\"maskImage\":\"active_mask.png\",\"growMaskBy\":12,\"maskThreshold\":0.5}",
+                paths,
+                1000i64,
+            )
+            let .Ok(mreq) = ok_mask_req else { assert false; return }
+            assert mreq.mask_image_path is .Some(_) && mreq.mask_grow == 12u32
+
+            // All-zero manual mask MUST be rejected by SdRenderService.submit with 400 ("遮罩没有可编辑的像素")
+            let zero_rejected = try {
+                let _ = SdRenderService.submit(SdGenerateRequest {
+                    model_id: "anima-miaomiao-v1.6-sdcpp",
+                    prompt: "1girl",
+                    width: 256i32,
+                    height: 256i32,
+                    init_image_path: .Some(std.path.join(tmp.path(), "src.png")),
+                    mask_image_path: .Some(std.path.join(tmp.path(), "zero_mask.png")),
+                    mask_grow: 8u32,
+                })?
+                false
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { code, message } => code == 400i32 && message.contains("可编辑")
+            }
+            assert zero_rejected
+
+            // Real async MangaJobService: validation + idempotency + panel framing PNG output + cancel
+            provide { MangaJobService.Live } {
+                let bad_op = MangaJobService.submit("{\"operation\":\"invalid_op\",\"initImage\":\"src.png\"}", tmp.path(), "mk-bad-1")
+                assert bad_op is .Err((400u16, _, _))
+
+                let bad_levels = MangaJobService.submit("{\"operation\":\"levels\",\"initImage\":\"src.png\",\"levels\":{\"black\":0.8,\"white\":0.2,\"gamma\":1.0}}", tmp.path(), "mk-bad-2")
+                assert bad_levels is .Err((400u16, _, _))
+
+                // Submit real `lite` job (levels + finish + panel with margin=10)
+                let sub1 = MangaJobService.submit("{\"operation\":\"lite\",\"initImage\":\"src.png\",\"autoLines\":false,\"panel\":{\"frame\":\"original\",\"margin\":10,\"border\":2,\"paper\":\"white\",\"ink\":0.5}}", tmp.path(), "mk-ok-1")
+                let .Ok(s1) = sub1 else { assert false; return }
+                assert s1.status == "running" && s1.operation == "lite"
+
+                // Strict requestKey idempotency returns same job_id
+                let sub1_dup = MangaJobService.submit("{\"operation\":\"lite\",\"initImage\":\"src.png\",\"autoLines\":false}", tmp.path(), "mk-ok-1")
+                let .Ok(s1_dup) = sub1_dup else { assert false; return }
+                assert s1_dup.job_id == s1.job_id
+
+                // Advance ticker -> executes pure Blood huiyu_manga_screen + panel framing and produces valid PNG
+                tick_manga_jobs_parallel()
+                let done_opt = MangaJobService.get_by_id(s1.job_id)
+                let .Some(done_s) = done_opt else { assert false; return }
+                assert done_s.status == "succeeded" && done_s.result_available && done_s.width > 160u32 && done_s.height > 160u32
+                let png_opt = MangaJobService.get_result_png(s1.job_id)
+                let .Some(png_bytes) = png_opt else { assert false; return }
+                let dec_out = huiyu_sd_cpp_ffi.decode_rgb8_png(png_bytes.view_of())?
+                assert dec_out.width == done_s.width && dec_out.height == done_s.height
+
+                // Cancel active job before tick
+                let sub2 = MangaJobService.submit("{\"operation\":\"finish\",\"initImage\":\"src.png\",\"autoLines\":false}", tmp.path(), "mk-cancel-1")
+                let .Ok(s2) = sub2 else { assert false; return }
+                let can_opt = MangaJobService.cancel_by_id(s2.job_id)
+                let .Some(can_s) = can_opt else { assert false; return }
+                assert can_s.status == "cancelled" && MangaJobService.pending_count() == 0u64
+
+                // B1-4: real prewarm cancel / unload when idle + MangaJobService SSE events collected
+                assert !SdRenderService.cancel_prewarm()
+                assert !SdRenderService.unload_session()
+                let manga_evts = MangaJobService.poll_and_collect_events()
+                assert manga_evts.len() >= 2u64
+            }
+        }
+    }
+}

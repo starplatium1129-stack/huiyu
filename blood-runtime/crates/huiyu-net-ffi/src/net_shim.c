@@ -1,0 +1,1862 @@
+// Native Windows outbound HTTPS/SSE + single-pass verified download shim for `huiyu-net-ffi`.
+// - TLS 1.2 / 1.3 via OS-maintained WinHTTP + Schannel (Windows Certificate Store, zero unaudited crypto)
+// - Hardware-accelerated SHA-256 via Windows CNG (`bcrypt.dll`)
+// - DNS resolution via `ws2_32` for SSRF public-IP filtering
+// - Lock-free atomic cancellation (`InterlockedExchange` + `WinHttpCloseHandle`)
+// - Zero automatic retry on timeout (`ERROR_WINHTTP_TIMEOUT` -> immediate 504)
+// - Resumable `.part` download with `FILE_SHARE_READ | FILE_SHARE_DELETE`, single-link anti-hardlink check,
+//   in-flight single-pass SHA-256, HTML rejection, exact size guard, and non-clobbering atomic publish.
+
+#define _CRT_SECURE_NO_WARNINGS
+#define WIN32_LEAN_AND_MEAN
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#include <windows.h>
+#include <winhttp.h>
+#include <bcrypt.h>
+#include <dpapi.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+
+#ifndef WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3
+#define WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3 0x00002000
+#endif
+
+#ifndef WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY
+#define WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY 4
+#endif
+
+// ---------------------------------------------------------------------------
+// Helpers: UTF-8 <-> UTF-16, hex encoding, QPC timing
+// ---------------------------------------------------------------------------
+
+static wchar_t *utf8_to_wide_alloc(const char *s, size_t len) {
+    if (!s) return NULL;
+    int needed = MultiByteToWideChar(CP_UTF8, 0, s, (int)len, NULL, 0);
+    if (needed < 0) return NULL;
+    wchar_t *w = (wchar_t *)malloc(((size_t)needed + 1) * sizeof(wchar_t));
+    if (!w) return NULL;
+    if (needed > 0) {
+        MultiByteToWideChar(CP_UTF8, 0, s, (int)len, w, needed);
+    }
+    w[needed] = L'\0';
+    return w;
+}
+
+static void bytes_to_hex_lower(const uint8_t *in, size_t len, char *out) {
+    static const char HEX[] = "0123456789abcdef";
+    for (size_t i = 0; i < len; i++) {
+        out[i * 2] = HEX[(in[i] >> 4) & 0x0F];
+        out[i * 2 + 1] = HEX[in[i] & 0x0F];
+    }
+    out[len * 2] = '\0';
+}
+
+static uint64_t qpc_now(void) {
+    LARGE_INTEGER li;
+    QueryPerformanceCounter(&li);
+    return (uint64_t)li.QuadPart;
+}
+
+static uint64_t qpc_diff_us(uint64_t start, uint64_t end) {
+    if (end <= start) return 0;
+    LARGE_INTEGER freq;
+    QueryPerformanceFrequency(&freq);
+    if (freq.QuadPart <= 0) return 0;
+    return ((end - start) * 1000000ULL) / (uint64_t)freq.QuadPart;
+}
+
+// ---------------------------------------------------------------------------
+// 1. Hardware-accelerated Windows CNG SHA-256 (`bcrypt.dll`)
+// ---------------------------------------------------------------------------
+
+static INIT_ONCE g_sha256_once = INIT_ONCE_STATIC_INIT;
+static BCRYPT_ALG_HANDLE g_sha256_alg = NULL;
+static DWORD g_sha256_obj_len = 0;
+
+static BOOL CALLBACK init_sha256_alg(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+    (void)once; (void)param; (void)ctx;
+    if (BCryptOpenAlgorithmProvider(&g_sha256_alg, BCRYPT_SHA256_ALGORITHM, NULL, 0) != 0) {
+        g_sha256_alg = NULL;
+        return FALSE;
+    }
+    DWORD cb = 0;
+    if (BCryptGetProperty(g_sha256_alg, BCRYPT_OBJECT_LENGTH, (PUCHAR)&g_sha256_obj_len, sizeof(DWORD), &cb, 0) != 0) {
+        BCryptCloseAlgorithmProvider(g_sha256_alg, 0);
+        g_sha256_alg = NULL;
+        return FALSE;
+    }
+    return TRUE;
+}
+
+typedef struct Sha256Ctx {
+    BCRYPT_HASH_HANDLE hash;
+    uint8_t *obj_buf;
+} Sha256Ctx;
+
+static int sha256_init(Sha256Ctx *ctx) {
+    memset(ctx, 0, sizeof(*ctx));
+    InitOnceExecuteOnce(&g_sha256_once, init_sha256_alg, NULL, NULL);
+    if (!g_sha256_alg || g_sha256_obj_len == 0) return -1;
+    ctx->obj_buf = (uint8_t *)malloc(g_sha256_obj_len);
+    if (!ctx->obj_buf) return -2;
+    if (BCryptCreateHash(g_sha256_alg, &ctx->hash, ctx->obj_buf, g_sha256_obj_len, NULL, 0, 0) != 0) {
+        free(ctx->obj_buf);
+        ctx->obj_buf = NULL;
+        return -3;
+    }
+    return 0;
+}
+
+static int sha256_update(Sha256Ctx *ctx, const uint8_t *data, size_t len) {
+    if (!ctx->hash) return -1;
+    if (len == 0) return 0;
+    size_t off = 0;
+    while (off < len) {
+        size_t chunk = len - off;
+        if (chunk > 0x40000000ULL) chunk = 0x40000000ULL;
+        if (BCryptHashData(ctx->hash, (PUCHAR)(data + off), (ULONG)chunk, 0) != 0) {
+            return -2;
+        }
+        off += chunk;
+    }
+    return 0;
+}
+
+static int sha256_finish_hex(Sha256Ctx *ctx, char out_hex[65]) {
+    uint8_t digest[32];
+    int rc = -1;
+    if (ctx->hash) {
+        if (BCryptFinishHash(ctx->hash, digest, 32, 0) == 0) {
+            bytes_to_hex_lower(digest, 32, out_hex);
+            rc = 0;
+        }
+        BCryptDestroyHash(ctx->hash);
+        ctx->hash = NULL;
+    }
+    if (ctx->obj_buf) {
+        free(ctx->obj_buf);
+        ctx->obj_buf = NULL;
+    }
+    return rc;
+}
+
+static void sha256_abort(Sha256Ctx *ctx) {
+    if (ctx->hash) {
+        BCryptDestroyHash(ctx->hash);
+        ctx->hash = NULL;
+    }
+    if (ctx->obj_buf) {
+        free(ctx->obj_buf);
+        ctx->obj_buf = NULL;
+    }
+}
+
+int32_t huiyu_net_sha256_bytes(const uint8_t *data, uint64_t len, uint8_t *out_hex64) {
+    if (!out_hex64) return -1;
+    Sha256Ctx ctx;
+    if (sha256_init(&ctx) != 0) return -2;
+    if (len > 0 && data != NULL) {
+        if (sha256_update(&ctx, data, (size_t)len) != 0) {
+            sha256_abort(&ctx);
+            return -3;
+        }
+    }
+    char hex[65];
+    if (sha256_finish_hex(&ctx, hex) != 0) return -4;
+    memcpy(out_hex64, hex, 64);
+    return 0;
+}
+
+// ---------------------------------------------------------------------------
+// 2. DNS resolution for SSRF public-IP filtering (`ws2_32`)
+// ---------------------------------------------------------------------------
+
+static INIT_ONCE g_wsa_once = INIT_ONCE_STATIC_INIT;
+static BOOL CALLBACK init_wsa(PINIT_ONCE once, PVOID param, PVOID *ctx) {
+    (void)once; (void)param; (void)ctx;
+    WSADATA wsa;
+    return WSAStartup(MAKEWORD(2, 2), &wsa) == 0;
+}
+
+// Resolves `host` and writes newline-separated IPv4/IPv6 strings into `dst`.
+// Returns byte count written (>= 0), or negative on DNS error.
+int32_t huiyu_net_resolve_host(const uint8_t *host_ptr, int32_t host_len, uint8_t *dst, int32_t cap) {
+    if (!host_ptr || host_len <= 0 || host_len > 512 || !dst || cap <= 0) return -1;
+    InitOnceExecuteOnce(&g_wsa_once, init_wsa, NULL, NULL);
+    char host[520];
+    memcpy(host, host_ptr, (size_t)host_len);
+    host[host_len] = '\0';
+    // Strip brackets around IPv6 literal if present
+    char *lookup = host;
+    if (host_len >= 2 && host[0] == '[' && host[host_len - 1] == ']') {
+        host[host_len - 1] = '\0';
+        lookup = host + 1;
+    }
+
+    struct addrinfo hints;
+    memset(&hints, 0, sizeof(hints));
+    hints.ai_family = AF_UNSPEC;
+    hints.ai_socktype = SOCK_STREAM;
+    struct addrinfo *res = NULL;
+    if (getaddrinfo(lookup, NULL, &hints, &res) != 0 || !res) {
+        return -2;
+    }
+    int32_t written = 0;
+    for (struct addrinfo *p = res; p != NULL; p = p->ai_next) {
+        char ip[INET6_ADDRSTRLEN];
+        ip[0] = '\0';
+        if (p->ai_family == AF_INET) {
+            struct sockaddr_in *s4 = (struct sockaddr_in *)p->ai_addr;
+            inet_ntop(AF_INET, &s4->sin_addr, ip, sizeof(ip));
+        } else if (p->ai_family == AF_INET6) {
+            struct sockaddr_in6 *s6 = (struct sockaddr_in6 *)p->ai_addr;
+            inet_ntop(AF_INET6, &s6->sin6_addr, ip, sizeof(ip));
+        } else {
+            continue;
+        }
+        int32_t ilen = (int32_t)strlen(ip);
+        if (ilen <= 0) continue;
+        if (written + ilen + 1 > cap) break;
+        if (written > 0) {
+            dst[written++] = '\n';
+        }
+        memcpy(dst + written, ip, (size_t)ilen);
+        written += ilen;
+    }
+    freeaddrinfo(res);
+    return written;
+}
+
+// ---------------------------------------------------------------------------
+// 3. WinHTTP Schannel TLS Streaming Client (`HuiyuNetStream`)
+// ---------------------------------------------------------------------------
+
+typedef struct HuiyuNetStream {
+    SRWLOCK lock;
+    HINTERNET h_session;
+    HINTERNET h_connect;
+    HINTERNET h_request;
+    volatile LONG cancelled;
+    int32_t http_status;
+    int32_t last_error;
+    uint64_t content_length;
+    char content_type[128];
+} HuiyuNetStream;
+
+static void close_winhttp_handles_locked(HuiyuNetStream *s) {
+    if (s->h_request) { WinHttpCloseHandle(s->h_request); s->h_request = NULL; }
+    if (s->h_connect) { WinHttpCloseHandle(s->h_connect); s->h_connect = NULL; }
+    if (s->h_session) { WinHttpCloseHandle(s->h_session); s->h_session = NULL; }
+}
+
+static void configure_winhttp_session(HINTERNET h_session, int32_t connect_ms, int32_t recv_ms) {
+    DWORD protos = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2 | WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3;
+    WinHttpSetOption(h_session, WINHTTP_OPTION_SECURE_PROTOCOLS, &protos, sizeof(protos));
+    // Fallback to TLS 1.2 if host OS predates TLS 1.3 flag support
+    if (GetLastError() == ERROR_INVALID_PARAMETER) {
+        protos = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_2;
+        WinHttpSetOption(h_session, WINHTTP_OPTION_SECURE_PROTOCOLS, &protos, sizeof(protos));
+    }
+    int c_ms = connect_ms > 0 ? connect_ms : 15000;
+    int r_ms = recv_ms > 0 ? recv_ms : 60000;
+    WinHttpSetTimeouts(h_session, c_ms, c_ms, c_ms, r_ms);
+    DWORD resp_ms = (DWORD)r_ms;
+    WinHttpSetOption(h_session, WINHTTP_OPTION_RECEIVE_RESPONSE_TIMEOUT, &resp_ms, sizeof(resp_ms));
+}
+
+static void configure_winhttp_request_timeouts(HINTERNET h_req, int32_t connect_ms, int32_t recv_ms) {
+    int c_ms = connect_ms > 0 ? connect_ms : 15000;
+    int r_ms = recv_ms > 0 ? recv_ms : 60000;
+    WinHttpSetTimeouts(h_req, c_ms, c_ms, c_ms, r_ms);
+    DWORD resp_ms = (DWORD)r_ms;
+    WinHttpSetOption(h_req, WINHTTP_OPTION_RECEIVE_RESPONSE_TIMEOUT, &resp_ms, sizeof(resp_ms));
+}
+
+static HINTERNET open_winhttp_session(int32_t connect_ms, int32_t recv_ms) {
+    HINTERNET h = WinHttpOpen(
+        L"Huiyu-AI-CG-Studio/0.2.6 (Blood-WinHTTP)",
+        WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+        WINHTTP_NO_PROXY_NAME,
+        WINHTTP_NO_PROXY_BYPASS,
+        0
+    );
+    if (!h) {
+        h = WinHttpOpen(
+            L"Huiyu-AI-CG-Studio/0.2.6 (Blood-WinHTTP)",
+            WINHTTP_ACCESS_TYPE_DEFAULT_PROXY,
+            WINHTTP_NO_PROXY_NAME,
+            WINHTTP_NO_PROXY_BYPASS,
+            0
+        );
+    }
+    if (h) {
+        configure_winhttp_session(h, connect_ms, recv_ms);
+    }
+    return h;
+}
+
+// Opens a WinHTTP request, sends optional headers/body, and waits for response headers.
+// `flags`: bit 0 = is_https, bit 1 = disallow_all_redirects (else disallow HTTPS->HTTP downgrade).
+// Returns 0 on success (`out_handle` set, `out_meta[0]=http_status`, `out_meta[1]=content_length`),
+// or negative WinHTTP error code (-12002 = timeout, -12017 = cancelled, etc.).
+int32_t huiyu_net_stream_open(
+    const uint8_t *method_ptr, int32_t method_len,
+    const uint8_t *host_ptr, int32_t host_len,
+    uint16_t port,
+    const uint8_t *path_ptr, int32_t path_len,
+    const uint8_t *headers_ptr, int32_t headers_len,
+    const uint8_t *body_ptr, int32_t body_len,
+    int32_t connect_ms, int32_t recv_ms,
+    uint32_t flags,
+    uint64_t *out_handle,
+    uint64_t *out_meta2
+) {
+    if (!out_handle || !out_meta2 || !method_ptr || !host_ptr || !path_ptr) return -1;
+    *out_handle = 0;
+    out_meta2[0] = 0;
+    out_meta2[1] = 0;
+
+    HuiyuNetStream *s = (HuiyuNetStream *)calloc(1, sizeof(HuiyuNetStream));
+    if (!s) return -2;
+    InitializeSRWLock(&s->lock);
+
+    wchar_t *wmethod = utf8_to_wide_alloc((const char *)method_ptr, (size_t)method_len);
+    wchar_t *whost = utf8_to_wide_alloc((const char *)host_ptr, (size_t)host_len);
+    wchar_t *wpath = utf8_to_wide_alloc((const char *)path_ptr, (size_t)path_len);
+    wchar_t *wheaders = (headers_ptr && headers_len > 0)
+        ? utf8_to_wide_alloc((const char *)headers_ptr, (size_t)headers_len)
+        : NULL;
+
+    if (!wmethod || !whost || !wpath) {
+        free(wmethod); free(whost); free(wpath); free(wheaders);
+        free(s);
+        return -3;
+    }
+
+    int32_t rc = 0;
+    s->h_session = open_winhttp_session(connect_ms, recv_ms);
+    if (!s->h_session) {
+        rc = -(int32_t)GetLastError();
+        goto fail;
+    }
+
+    s->h_connect = WinHttpConnect(s->h_session, whost, (INTERNET_PORT)port, 0);
+    if (!s->h_connect) {
+        rc = -(int32_t)GetLastError();
+        goto fail;
+    }
+
+    DWORD req_flags = (flags & 1u) ? WINHTTP_FLAG_SECURE : 0;
+    s->h_request = WinHttpOpenRequest(
+        s->h_connect,
+        wmethod,
+        wpath,
+        NULL,
+        WINHTTP_NO_REFERER,
+        WINHTTP_DEFAULT_ACCEPT_TYPES,
+        req_flags
+    );
+    if (!s->h_request) {
+        rc = -(int32_t)GetLastError();
+        goto fail;
+    }
+
+    configure_winhttp_request_timeouts(s->h_request, connect_ms, recv_ms);
+
+    DWORD redir = (flags & 2u)
+        ? WINHTTP_OPTION_REDIRECT_POLICY_NEVER
+        : WINHTTP_OPTION_REDIRECT_POLICY_DISALLOW_HTTPS_TO_HTTP;
+    WinHttpSetOption(s->h_request, WINHTTP_OPTION_REDIRECT_POLICY, &redir, sizeof(redir));
+
+    if (wheaders && wcslen(wheaders) > 0) {
+        if (!WinHttpAddRequestHeaders(s->h_request, wheaders, (DWORD)-1L, WINHTTP_ADDREQ_FLAG_ADD | WINHTTP_ADDREQ_FLAG_REPLACE)) {
+            rc = -(int32_t)GetLastError();
+            goto fail;
+        }
+    }
+
+    BOOL sent = WinHttpSendRequest(
+        s->h_request,
+        WINHTTP_NO_ADDITIONAL_HEADERS,
+        0,
+        (body_ptr && body_len > 0) ? (LPVOID)body_ptr : WINHTTP_NO_REQUEST_DATA,
+        (DWORD)(body_len > 0 ? body_len : 0),
+        (DWORD)(body_len > 0 ? body_len : 0),
+        0
+    );
+    if (!sent) {
+        rc = -(int32_t)GetLastError();
+        goto fail;
+    }
+
+    if (!WinHttpReceiveResponse(s->h_request, NULL)) {
+        rc = -(int32_t)GetLastError();
+        goto fail;
+    }
+
+    DWORD status_code = 0;
+    DWORD status_sz = sizeof(status_code);
+    if (WinHttpQueryHeaders(s->h_request, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, &status_code, &status_sz, WINHTTP_NO_HEADER_INDEX)) {
+        s->http_status = (int32_t)status_code;
+    }
+
+    wchar_t cl_buf[64];
+    DWORD cl_sz = sizeof(cl_buf);
+    if (WinHttpQueryHeaders(s->h_request, WINHTTP_QUERY_CONTENT_LENGTH, WINHTTP_HEADER_NAME_BY_INDEX, cl_buf, &cl_sz, WINHTTP_NO_HEADER_INDEX)) {
+        s->content_length = (uint64_t)_wcstoui64(cl_buf, NULL, 10);
+    }
+
+    wchar_t ct_buf[128];
+    DWORD ct_sz = sizeof(ct_buf);
+    if (WinHttpQueryHeaders(s->h_request, WINHTTP_QUERY_CONTENT_TYPE, WINHTTP_HEADER_NAME_BY_INDEX, ct_buf, &ct_sz, WINHTTP_NO_HEADER_INDEX)) {
+        WideCharToMultiByte(CP_UTF8, 0, ct_buf, -1, s->content_type, (int)sizeof(s->content_type), NULL, NULL);
+    }
+
+    free(wmethod); free(whost); free(wpath); free(wheaders);
+    *out_handle = (uint64_t)(uintptr_t)s;
+    out_meta2[0] = (uint64_t)s->http_status;
+    out_meta2[1] = s->content_length;
+    return 0;
+
+fail:
+    free(wmethod); free(whost); free(wpath); free(wheaders);
+    close_winhttp_handles_locked(s);
+    free(s);
+    return rc != 0 ? rc : -4;
+}
+
+int32_t huiyu_net_stream_content_type(uint64_t handle, uint8_t *dst, int32_t cap) {
+    if (!handle || !dst || cap <= 0) return 0;
+    HuiyuNetStream *s = (HuiyuNetStream *)(uintptr_t)handle;
+    size_t n = strlen(s->content_type);
+    if (n > (size_t)cap) n = (size_t)cap;
+    if (n > 0) memcpy(dst, s->content_type, n);
+    return (int32_t)n;
+}
+
+// Reads up to `cap` bytes from an open WinHTTP stream.
+// Returns: >0 bytes read, 0 = clean EOF, <0 = error (-12017 = cancelled, -12002 = timeout).
+int32_t huiyu_net_stream_read(uint64_t handle, uint8_t *dst, int32_t cap) {
+    if (!handle || !dst || cap <= 0) return -1;
+    HuiyuNetStream *s = (HuiyuNetStream *)(uintptr_t)handle;
+    if (InterlockedCompareExchange(&s->cancelled, 0, 0) != 0) {
+        return -(int32_t)ERROR_WINHTTP_OPERATION_CANCELLED;
+    }
+    AcquireSRWLockShared(&s->lock);
+    HINTERNET hreq = s->h_request;
+    ReleaseSRWLockShared(&s->lock);
+    if (!hreq) {
+        return -(int32_t)ERROR_WINHTTP_OPERATION_CANCELLED;
+    }
+    DWORD got = 0;
+    BOOL ok = WinHttpReadData(hreq, dst, (DWORD)cap, &got);
+    if (!ok) {
+        DWORD err = GetLastError();
+        if (InterlockedCompareExchange(&s->cancelled, 0, 0) != 0) {
+            return -(int32_t)ERROR_WINHTTP_OPERATION_CANCELLED;
+        }
+        return err != 0 ? -(int32_t)err : -5;
+    }
+    return (int32_t)got;
+}
+
+// Atomically cancels an active stream by closing the underlying WinHTTP request handle.
+int32_t huiyu_net_stream_cancel(uint64_t handle) {
+    if (!handle) return 0;
+    HuiyuNetStream *s = (HuiyuNetStream *)(uintptr_t)handle;
+    InterlockedExchange(&s->cancelled, 1);
+    AcquireSRWLockExclusive(&s->lock);
+    if (s->h_request) {
+        WinHttpCloseHandle(s->h_request);
+        s->h_request = NULL;
+    }
+    ReleaseSRWLockExclusive(&s->lock);
+    return 1;
+}
+
+void huiyu_net_stream_close(uint64_t handle) {
+    if (!handle) return;
+    HuiyuNetStream *s = (HuiyuNetStream *)(uintptr_t)handle;
+    AcquireSRWLockExclusive(&s->lock);
+    close_winhttp_handles_locked(s);
+    ReleaseSRWLockExclusive(&s->lock);
+    free(s);
+}
+
+// ---------------------------------------------------------------------------
+// 4. Async Single-Pass Verified Download Job (`HuiyuDownloadJob`)
+// ---------------------------------------------------------------------------
+// States: 0=pending, 1=connecting, 2=downloading, 3=verifying, 4=completed, 5=cancelled, 6=failed
+
+typedef struct HuiyuDownloadJob {
+    SRWLOCK lock;
+    HANDLE thread;
+    HINTERNET h_session;
+    HINTERNET h_connect;
+    HINTERNET h_request;
+
+    char host[256];
+    uint16_t port;
+    char path[2048];
+    char dest_path[1024];
+    char part_path[1024];
+    char expected_sha256[65];
+    uint64_t expected_bytes;
+    int32_t connect_ms;
+    int32_t recv_ms;
+    uint32_t flags; // bit 0 = is_https
+
+    volatile LONG state;
+    volatile LONG cancelled;
+    volatile LONG http_status;
+    volatile LONG error_code;
+    volatile LONG64 bytes_read;
+    volatile LONG64 start_qpc;
+    volatile LONG64 finish_qpc;
+    char actual_sha256[65];
+    char error_msg[256];
+} HuiyuDownloadJob;
+
+static int is_html_content_type(const char *ct) {
+    if (!ct || ct[0] == '\0') return 0;
+    char lower[64];
+    size_t i = 0;
+    while (ct[i] && ct[i] != ';' && i + 1 < sizeof(lower)) {
+        char c = ct[i];
+        if (c >= 'A' && c <= 'Z') c = (char)(c - 'A' + 'a');
+        lower[i++] = c;
+    }
+    lower[i] = '\0';
+    // Trim trailing spaces
+    while (i > 0 && (lower[i - 1] == ' ' || lower[i - 1] == '\t')) {
+        lower[--i] = '\0';
+    }
+    return strcmp(lower, "text/html") == 0 || strcmp(lower, "application/xhtml+xml") == 0;
+}
+
+static void dl_fail(HuiyuDownloadJob *j, int32_t code, const char *msg) {
+    AcquireSRWLockExclusive(&j->lock);
+    if (j->error_msg[0] == '\0' && msg) {
+        strncpy(j->error_msg, msg, sizeof(j->error_msg) - 1);
+        j->error_msg[sizeof(j->error_msg) - 1] = '\0';
+    }
+    InterlockedExchange(&j->error_code, code);
+    if (InterlockedCompareExchange(&j->cancelled, 0, 0) != 0) {
+        InterlockedExchange(&j->state, 5);
+    } else {
+        InterlockedExchange(&j->state, 6);
+    }
+    InterlockedExchange64(&j->finish_qpc, (LONG64)qpc_now());
+    ReleaseSRWLockExclusive(&j->lock);
+}
+
+static DWORD WINAPI download_worker_proc(LPVOID arg) {
+    HuiyuDownloadJob *j = (HuiyuDownloadJob *)arg;
+    InterlockedExchange(&j->state, 1); // connecting
+
+    wchar_t *wdest = utf8_to_wide_alloc(j->dest_path, strlen(j->dest_path));
+    wchar_t *wpart = utf8_to_wide_alloc(j->part_path, strlen(j->part_path));
+    wchar_t *whost = utf8_to_wide_alloc(j->host, strlen(j->host));
+    wchar_t *wpath = utf8_to_wide_alloc(j->path, strlen(j->path));
+    uint8_t *io_buf = (uint8_t *)malloc(262144); // 256 KiB streaming chunk buffer
+    HANDLE hfile = INVALID_HANDLE_VALUE;
+    Sha256Ctx sha;
+    int sha_active = 0;
+
+    if (!wdest || !wpart || !whost || !wpath || !io_buf) {
+        dl_fail(j, 500, "out of memory");
+        goto cleanup;
+    }
+
+    // Never clobber an existing destination file (matches Rust 409 MODEL_CONFLICT)
+    if (GetFileAttributesW(wdest) != INVALID_FILE_ATTRIBUTES) {
+        dl_fail(j, 409, "destination file already exists; refusing to overwrite");
+        goto cleanup;
+    }
+
+    // Open resumable `.part` file exclusively for writes (`FILE_SHARE_READ | FILE_SHARE_DELETE`)
+    hfile = CreateFileW(
+        wpart,
+        GENERIC_READ | GENERIC_WRITE,
+        FILE_SHARE_READ | FILE_SHARE_DELETE,
+        NULL,
+        OPEN_ALWAYS,
+        FILE_ATTRIBUTE_NORMAL,
+        NULL
+    );
+    if (hfile == INVALID_HANDLE_VALUE) {
+        dl_fail(j, 500, "failed to open partial download file");
+        goto cleanup;
+    }
+
+    // Anti-hardlink & regular-file check (matches Rust download.rs:322)
+    BY_HANDLE_FILE_INFORMATION fi;
+    if (!GetFileInformationByHandle(hfile, &fi)
+        || (fi.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY | FILE_ATTRIBUTE_REPARSE_POINT)) != 0
+        || fi.nNumberOfLinks != 1) {
+        dl_fail(j, 400, "partial download must be a single-link regular file");
+        goto cleanup;
+    }
+
+    uint64_t existing_len = (((uint64_t)fi.nFileSizeHigh) << 32) | (uint64_t)fi.nFileSizeLow;
+    if (j->expected_bytes > 0 && existing_len > j->expected_bytes) {
+        LARGE_INTEGER zero; zero.QuadPart = 0;
+        SetFilePointerEx(hfile, zero, NULL, FILE_BEGIN);
+        SetEndOfFile(hfile);
+        existing_len = 0;
+    }
+
+    if (sha256_init(&sha) != 0) {
+        dl_fail(j, 500, "CNG SHA-256 initialization failed");
+        goto cleanup;
+    }
+    sha_active = 1;
+
+    // Hash retained prefix once for resumable downloads
+    if (existing_len > 0) {
+        LARGE_INTEGER zero; zero.QuadPart = 0;
+        SetFilePointerEx(hfile, zero, NULL, FILE_BEGIN);
+        uint64_t hashed = 0;
+        while (hashed < existing_len) {
+            if (InterlockedCompareExchange(&j->cancelled, 0, 0) != 0) {
+                dl_fail(j, 409, "download cancelled");
+                goto cleanup;
+            }
+            DWORD want = (DWORD)((existing_len - hashed) > 262144ULL ? 262144ULL : (existing_len - hashed));
+            DWORD got = 0;
+            if (!ReadFile(hfile, io_buf, want, &got, NULL) || got == 0) {
+                dl_fail(j, 500, "failed reading retained partial file prefix");
+                goto cleanup;
+            }
+            sha256_update(&sha, io_buf, (size_t)got);
+            hashed += (uint64_t)got;
+        }
+    }
+    InterlockedExchange64(&j->bytes_read, (LONG64)existing_len);
+
+    // If `.part` is already full size, jump straight to verify + atomic publish
+    if (j->expected_bytes > 0 && existing_len == j->expected_bytes) {
+        goto verify_and_publish;
+    }
+
+    // Open WinHTTP Schannel request
+    HINTERNET h_sess = open_winhttp_session(j->connect_ms, j->recv_ms);
+    if (!h_sess) {
+        dl_fail(j, 502, "WinHttpOpen failed");
+        goto cleanup;
+    }
+    AcquireSRWLockExclusive(&j->lock);
+    j->h_session = h_sess;
+    ReleaseSRWLockExclusive(&j->lock);
+
+    HINTERNET h_conn = WinHttpConnect(h_sess, whost, (INTERNET_PORT)j->port, 0);
+    if (!h_conn) {
+        dl_fail(j, 502, "WinHttpConnect failed");
+        goto cleanup;
+    }
+    AcquireSRWLockExclusive(&j->lock);
+    j->h_connect = h_conn;
+    ReleaseSRWLockExclusive(&j->lock);
+
+    DWORD req_flags = (j->flags & 1u) ? WINHTTP_FLAG_SECURE : 0;
+    HINTERNET h_req = WinHttpOpenRequest(h_conn, L"GET", wpath, NULL, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, req_flags);
+    if (!h_req) {
+        dl_fail(j, 502, "WinHttpOpenRequest failed");
+        goto cleanup;
+    }
+    configure_winhttp_request_timeouts(h_req, j->connect_ms, j->recv_ms);
+    DWORD redir = WINHTTP_OPTION_REDIRECT_POLICY_DISALLOW_HTTPS_TO_HTTP;
+    WinHttpSetOption(h_req, WINHTTP_OPTION_REDIRECT_POLICY, &redir, sizeof(redir));
+
+    AcquireSRWLockExclusive(&j->lock);
+    j->h_request = h_req;
+    int already_cancelled = InterlockedCompareExchange(&j->cancelled, 0, 0) != 0;
+    ReleaseSRWLockExclusive(&j->lock);
+    if (already_cancelled) {
+        dl_fail(j, 409, "download cancelled");
+        goto cleanup;
+    }
+
+    if (existing_len > 0) {
+        wchar_t range_hdr[96];
+        swprintf(range_hdr, 96, L"Range: bytes=%llu-\r\n", (unsigned long long)existing_len);
+        WinHttpAddRequestHeaders(h_req, range_hdr, (DWORD)-1L, WINHTTP_ADDREQ_FLAG_ADD | WINHTTP_ADDREQ_FLAG_REPLACE);
+    }
+
+    if (!WinHttpSendRequest(h_req, WINHTTP_NO_ADDITIONAL_HEADERS, 0, WINHTTP_NO_REQUEST_DATA, 0, 0, 0)
+        || !WinHttpReceiveResponse(h_req, NULL)) {
+        DWORD err = GetLastError();
+        if (InterlockedCompareExchange(&j->cancelled, 0, 0) != 0 || err == ERROR_WINHTTP_OPERATION_CANCELLED) {
+            dl_fail(j, 409, "download cancelled");
+        } else if (err == ERROR_WINHTTP_TIMEOUT) {
+            dl_fail(j, 504, "download timed out (no auto-retry)");
+        } else {
+            dl_fail(j, 502, "upstream connection or TLS handshake failed");
+        }
+        goto cleanup;
+    }
+
+    DWORD status = 0;
+    DWORD status_sz = sizeof(status);
+    WinHttpQueryHeaders(h_req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, &status, &status_sz, WINHTTP_NO_HEADER_INDEX);
+    InterlockedExchange(&j->http_status, (LONG)status);
+
+    if (status == 401 || status == 403) {
+        dl_fail(j, 403, "download source denied access (401/403)");
+        goto cleanup;
+    }
+    if (existing_len == 0 && status != 200) {
+        dl_fail(j, 502, "unexpected HTTP status for full download");
+        goto cleanup;
+    }
+    if (existing_len > 0 && status != 206 && status != 200) {
+        dl_fail(j, 502, "unexpected HTTP status for resumed download");
+        goto cleanup;
+    }
+
+    // Reject HTML error/login pages masquerading as 200 OK
+    wchar_t ct_w[128];
+    DWORD ct_sz = sizeof(ct_w);
+    if (WinHttpQueryHeaders(h_req, WINHTTP_QUERY_CONTENT_TYPE, WINHTTP_HEADER_NAME_BY_INDEX, ct_w, &ct_sz, WINHTTP_NO_HEADER_INDEX)) {
+        char ct_utf8[128];
+        WideCharToMultiByte(CP_UTF8, 0, ct_w, -1, ct_utf8, (int)sizeof(ct_utf8), NULL, NULL);
+        if (is_html_content_type(ct_utf8)) {
+            dl_fail(j, 502, "download source returned HTML instead of binary artifact");
+            goto cleanup;
+        }
+    }
+
+    // If server ignored Range and returned 200 OK, restart cleanly from 0 and reset SHA-256
+    uint64_t total_written = existing_len;
+    if (existing_len > 0 && status == 200) {
+        LARGE_INTEGER zero; zero.QuadPart = 0;
+        SetFilePointerEx(hfile, zero, NULL, FILE_BEGIN);
+        SetEndOfFile(hfile);
+        sha256_abort(&sha);
+        if (sha256_init(&sha) != 0) {
+            dl_fail(j, 500, "CNG SHA-256 re-init failed");
+            goto cleanup;
+        }
+        total_written = 0;
+        InterlockedExchange64(&j->bytes_read, 0);
+    }
+
+    InterlockedExchange(&j->state, 2); // downloading
+
+    for (;;) {
+        if (InterlockedCompareExchange(&j->cancelled, 0, 0) != 0) {
+            dl_fail(j, 409, "download cancelled");
+            goto cleanup;
+        }
+        DWORD got = 0;
+        if (!WinHttpReadData(h_req, io_buf, 262144, &got)) {
+            DWORD err = GetLastError();
+            if (InterlockedCompareExchange(&j->cancelled, 0, 0) != 0 || err == ERROR_WINHTTP_OPERATION_CANCELLED) {
+                dl_fail(j, 409, "download cancelled");
+            } else if (err == ERROR_WINHTTP_TIMEOUT) {
+                dl_fail(j, 504, "download read timed out (no auto-retry)");
+            } else {
+                dl_fail(j, 502, "download stream read failed");
+            }
+            goto cleanup;
+        }
+        if (got == 0) {
+            break;
+        }
+        if (j->expected_bytes > 0 && total_written + (uint64_t)got > j->expected_bytes) {
+            dl_fail(j, 502, "upstream payload exceeded expectedBytes");
+            goto cleanup;
+        }
+        DWORD written = 0;
+        if (!WriteFile(hfile, io_buf, got, &written, NULL) || written != got) {
+            dl_fail(j, 500, "disk write failed");
+            goto cleanup;
+        }
+        sha256_update(&sha, io_buf, (size_t)got);
+        total_written += (uint64_t)got;
+        InterlockedExchange64(&j->bytes_read, (LONG64)total_written);
+    }
+
+    if (j->expected_bytes > 0 && total_written != j->expected_bytes) {
+        dl_fail(j, 502, "incomplete download: byte count mismatch");
+        goto cleanup;
+    }
+
+verify_and_publish:
+    InterlockedExchange(&j->state, 3); // verifying
+    FlushFileBuffers(hfile);
+    CloseHandle(hfile);
+    hfile = INVALID_HANDLE_VALUE;
+
+    char hex[65];
+    if (sha256_finish_hex(&sha, hex) != 0) {
+        sha_active = 0;
+        dl_fail(j, 500, "CNG SHA-256 finalize failed");
+        goto cleanup;
+    }
+    sha_active = 0;
+    AcquireSRWLockExclusive(&j->lock);
+    memcpy(j->actual_sha256, hex, 65);
+    ReleaseSRWLockExclusive(&j->lock);
+
+    if (j->expected_sha256[0] != '\0' && _stricmp(hex, j->expected_sha256) != 0) {
+        DeleteFileW(wpart);
+        dl_fail(j, 502, "SHA-256 verification mismatch; partial file removed");
+        goto cleanup;
+    }
+
+    // Atomic publish without overwriting existing destination
+    if (!MoveFileExW(wpart, wdest, 0)) {
+        DWORD err = GetLastError();
+        if (err == ERROR_ALREADY_EXISTS || err == ERROR_FILE_EXISTS) {
+            dl_fail(j, 409, "destination file appeared during download; refusing to overwrite");
+        } else {
+            dl_fail(j, 500, "atomic publish rename failed");
+        }
+        goto cleanup;
+    }
+
+    InterlockedExchange64(&j->finish_qpc, (LONG64)qpc_now());
+    InterlockedExchange(&j->state, 4); // completed
+
+cleanup:
+    if (sha_active) sha256_abort(&sha);
+    if (hfile != INVALID_HANDLE_VALUE) {
+        FlushFileBuffers(hfile);
+        CloseHandle(hfile);
+    }
+    AcquireSRWLockExclusive(&j->lock);
+    if (j->h_request) { WinHttpCloseHandle(j->h_request); j->h_request = NULL; }
+    if (j->h_connect) { WinHttpCloseHandle(j->h_connect); j->h_connect = NULL; }
+    if (j->h_session) { WinHttpCloseHandle(j->h_session); j->h_session = NULL; }
+    ReleaseSRWLockExclusive(&j->lock);
+    free(io_buf);
+    free(wdest);
+    free(wpart);
+    free(whost);
+    free(wpath);
+    return 0;
+}
+
+int32_t huiyu_net_download_start(
+    const uint8_t *host_ptr, int32_t host_len,
+    uint16_t port,
+    const uint8_t *path_ptr, int32_t path_len,
+    const uint8_t *dest_ptr, int32_t dest_len,
+    const uint8_t *part_ptr, int32_t part_len,
+    const uint8_t *sha_ptr, int32_t sha_len,
+    uint64_t expected_bytes,
+    int32_t connect_ms, int32_t recv_ms,
+    uint32_t flags,
+    uint64_t *out_handle
+) {
+    if (!out_handle || !host_ptr || !path_ptr || !dest_ptr || !part_ptr) return -1;
+    if (host_len <= 0 || host_len >= 256 || path_len <= 0 || path_len >= 2048
+        || dest_len <= 0 || dest_len >= 1024 || part_len <= 0 || part_len >= 1024) {
+        return -2;
+    }
+    HuiyuDownloadJob *j = (HuiyuDownloadJob *)calloc(1, sizeof(HuiyuDownloadJob));
+    if (!j) return -3;
+    InitializeSRWLock(&j->lock);
+    memcpy(j->host, host_ptr, (size_t)host_len);
+    j->port = port;
+    memcpy(j->path, path_ptr, (size_t)path_len);
+    memcpy(j->dest_path, dest_ptr, (size_t)dest_len);
+    memcpy(j->part_path, part_ptr, (size_t)part_len);
+    if (sha_ptr && sha_len == 64) {
+        memcpy(j->expected_sha256, sha_ptr, 64);
+    }
+    j->expected_bytes = expected_bytes;
+    j->connect_ms = connect_ms;
+    j->recv_ms = recv_ms;
+    j->flags = flags;
+    j->start_qpc = (LONG64)qpc_now();
+
+    j->thread = CreateThread(NULL, 0, download_worker_proc, j, 0, NULL);
+    if (!j->thread) {
+        free(j);
+        return -4;
+    }
+    *out_handle = (uint64_t)(uintptr_t)j;
+    return 0;
+}
+
+int32_t huiyu_net_download_poll(
+    uint64_t handle,
+    uint64_t *out_u64_7,
+    uint8_t *out_sha64,
+    uint8_t *out_err, int32_t err_cap
+) {
+    if (!handle || !out_u64_7) return -1;
+    HuiyuDownloadJob *j = (HuiyuDownloadJob *)(uintptr_t)handle;
+    LONG st = InterlockedCompareExchange(&j->state, 0, 0);
+    LONG64 fin = InterlockedCompareExchange64(&j->finish_qpc, 0, 0);
+    uint64_t end_qpc = fin > 0 ? (uint64_t)fin : qpc_now();
+    out_u64_7[0] = (uint64_t)st;
+    out_u64_7[1] = (uint64_t)InterlockedCompareExchange(&j->http_status, 0, 0);
+    out_u64_7[2] = (uint64_t)InterlockedCompareExchange64(&j->bytes_read, 0, 0);
+    out_u64_7[3] = j->expected_bytes;
+    out_u64_7[4] = (uint64_t)InterlockedCompareExchange(&j->cancelled, 0, 0);
+    out_u64_7[5] = (uint64_t)InterlockedCompareExchange(&j->error_code, 0, 0);
+    out_u64_7[6] = qpc_diff_us((uint64_t)j->start_qpc, end_qpc);
+
+    int32_t err_len = 0;
+    AcquireSRWLockShared(&j->lock);
+    if (out_sha64) {
+        memcpy(out_sha64, j->actual_sha256, 64);
+    }
+    if (out_err && err_cap > 0 && j->error_msg[0] != '\0') {
+        size_t n = strlen(j->error_msg);
+        if (n > (size_t)err_cap) n = (size_t)err_cap;
+        memcpy(out_err, j->error_msg, n);
+        err_len = (int32_t)n;
+    }
+    ReleaseSRWLockShared(&j->lock);
+    return err_len;
+}
+
+int32_t huiyu_net_download_cancel(uint64_t handle) {
+    if (!handle) return 0;
+    HuiyuDownloadJob *j = (HuiyuDownloadJob *)(uintptr_t)handle;
+    InterlockedExchange(&j->cancelled, 1);
+    AcquireSRWLockExclusive(&j->lock);
+    if (j->h_request) {
+        WinHttpCloseHandle(j->h_request);
+        j->h_request = NULL;
+    }
+    ReleaseSRWLockExclusive(&j->lock);
+    return 1;
+}
+
+int32_t huiyu_net_download_wait(uint64_t handle, uint32_t timeout_ms) {
+    if (!handle) return 1;
+    HuiyuDownloadJob *j = (HuiyuDownloadJob *)(uintptr_t)handle;
+    if (!j->thread) return 1;
+    DWORD r = WaitForSingleObject(j->thread, timeout_ms);
+    return r == WAIT_OBJECT_0 ? 1 : 0;
+}
+
+void huiyu_net_download_close(uint64_t handle) {
+    if (!handle) return;
+    HuiyuDownloadJob *j = (HuiyuDownloadJob *)(uintptr_t)handle;
+    huiyu_net_download_cancel(handle);
+    if (j->thread) {
+        WaitForSingleObject(j->thread, 10000);
+        CloseHandle(j->thread);
+        j->thread = NULL;
+    }
+    free(j);
+}
+
+// ---------------------------------------------------------------------------
+// 5. Windows DPAPI user-scoped credential encryption (`crypt32.dll`)
+// ---------------------------------------------------------------------------
+
+static int hex_nibble(uint8_t c) {
+    if (c >= '0' && c <= '9') return (int)(c - '0');
+    if (c >= 'a' && c <= 'f') return (int)(c - 'a' + 10);
+    if (c >= 'A' && c <= 'F') return (int)(c - 'A' + 10);
+    return -1;
+}
+
+int32_t huiyu_net_dpapi_protect(
+    const uint8_t *plain, int32_t plain_len,
+    uint8_t *out_hex, int32_t out_cap
+) {
+    if (!out_hex || out_cap <= 0 || plain_len < 0) return -1;
+    if (plain_len == 0) return 0;
+    if (!plain) return -1;
+    DATA_BLOB in_blob;
+    in_blob.pbData = (BYTE *)plain;
+    in_blob.cbData = (DWORD)plain_len;
+    DATA_BLOB out_blob;
+    memset(&out_blob, 0, sizeof(out_blob));
+    if (!CryptProtectData(&in_blob, L"huiyu-api-key", NULL, NULL, NULL, CRYPTPROTECT_UI_FORBIDDEN, &out_blob)) {
+        return -2;
+    }
+    int32_t needed = (int32_t)(out_blob.cbData * 2u);
+    if (needed >= out_cap) {
+        SecureZeroMemory(out_blob.pbData, out_blob.cbData);
+        LocalFree(out_blob.pbData);
+        return -3;
+    }
+    bytes_to_hex_lower(out_blob.pbData, (size_t)out_blob.cbData, (char *)out_hex);
+    SecureZeroMemory(out_blob.pbData, out_blob.cbData);
+    LocalFree(out_blob.pbData);
+    return needed;
+}
+
+int32_t huiyu_net_dpapi_unprotect(
+    const uint8_t *hex_in, int32_t hex_len,
+    uint8_t *out_plain, int32_t out_cap
+) {
+    if (!out_plain || out_cap <= 0 || hex_len < 0 || (hex_len & 1) != 0) return -1;
+    if (hex_len == 0) return 0;
+    if (!hex_in) return -1;
+    size_t bin_len = (size_t)(hex_len / 2);
+    uint8_t *bin = (uint8_t *)malloc(bin_len);
+    if (!bin) return -2;
+    for (size_t i = 0; i < bin_len; ++i) {
+        int hi = hex_nibble(hex_in[i * 2]);
+        int lo = hex_nibble(hex_in[i * 2 + 1]);
+        if (hi < 0 || lo < 0) {
+            free(bin);
+            return -3;
+        }
+        bin[i] = (uint8_t)((hi << 4) | lo);
+    }
+    DATA_BLOB in_blob;
+    in_blob.pbData = (BYTE *)bin;
+    in_blob.cbData = (DWORD)bin_len;
+    DATA_BLOB out_blob;
+    memset(&out_blob, 0, sizeof(out_blob));
+    BOOL ok = CryptUnprotectData(&in_blob, NULL, NULL, NULL, NULL, CRYPTPROTECT_UI_FORBIDDEN, &out_blob);
+    free(bin);
+    if (!ok) return -4;
+    if ((int32_t)out_blob.cbData > out_cap) {
+        SecureZeroMemory(out_blob.pbData, out_blob.cbData);
+        LocalFree(out_blob.pbData);
+        return -5;
+    }
+    int32_t written = (int32_t)out_blob.cbData;
+    if (written > 0) {
+        memcpy(out_plain, out_blob.pbData, (size_t)written);
+    }
+    SecureZeroMemory(out_blob.pbData, out_blob.cbData);
+    LocalFree(out_blob.pbData);
+    return written;
+}
+
+// ---------------------------------------------------------------------------
+// 6. Streaming File SHA-256 & Bounded Header Reader (Zero-OOM on Multi-GB Weights)
+// ---------------------------------------------------------------------------
+
+int32_t huiyu_net_sha256_file(
+    const uint8_t *path_ptr, int32_t path_len,
+    uint8_t *out_hex64,
+    uint64_t *out_bytes
+) {
+    if (!path_ptr || path_len <= 0 || !out_hex64) return -1;
+    if (out_bytes) *out_bytes = 0;
+    wchar_t *wpath = utf8_to_wide_alloc((const char *)path_ptr, (size_t)path_len);
+    if (!wpath) return -2;
+
+    DWORD attrs = GetFileAttributesW(wpath);
+    if (attrs == INVALID_FILE_ATTRIBUTES) {
+        free(wpath);
+        return -3; // NOT_FOUND
+    }
+    if ((attrs & FILE_ATTRIBUTE_DIRECTORY) != 0) {
+        free(wpath);
+        return -4; // IS_DIRECTORY
+    }
+
+    HANDLE h = CreateFileW(
+        wpath,
+        GENERIC_READ,
+        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+        NULL,
+        OPEN_EXISTING,
+        FILE_FLAG_SEQUENTIAL_SCAN,
+        NULL
+    );
+    free(wpath);
+    if (h == INVALID_HANDLE_VALUE) {
+        return -5;
+    }
+
+    Sha256Ctx ctx;
+    if (sha256_init(&ctx) != 0) {
+        CloseHandle(h);
+        return -6;
+    }
+
+    const size_t BUF_SZ = 1024 * 1024; // 1 MiB constant memory footprint
+    uint8_t *buf = (uint8_t *)malloc(BUF_SZ);
+    if (!buf) {
+        sha256_abort(&ctx);
+        CloseHandle(h);
+        return -7;
+    }
+
+    uint64_t total = 0;
+    DWORD got = 0;
+    int32_t rc = 0;
+    for (;;) {
+        if (!ReadFile(h, buf, (DWORD)BUF_SZ, &got, NULL)) {
+            rc = -8;
+            break;
+        }
+        if (got == 0) break;
+        if (sha256_update(&ctx, buf, (size_t)got) != 0) {
+            rc = -8;
+            break;
+        }
+        total += (uint64_t)got;
+    }
+    free(buf);
+    CloseHandle(h);
+
+    if (rc != 0) {
+        sha256_abort(&ctx);
+        return rc;
+    }
+
+    char hex[65];
+    if (sha256_finish_hex(&ctx, hex) != 0) return -9;
+    memcpy(out_hex64, hex, 64);
+    if (out_bytes) *out_bytes = total;
+    return 0;
+}
+
+int32_t huiyu_net_read_file_head(
+    const uint8_t *path_ptr, int32_t path_len,
+    uint8_t *out_buf, int32_t cap,
+    uint64_t *out_total_bytes
+) {
+    if (!path_ptr || path_len <= 0 || !out_buf || cap <= 0) return -1;
+    if (out_total_bytes) *out_total_bytes = 0;
+    wchar_t *wpath = utf8_to_wide_alloc((const char *)path_ptr, (size_t)path_len);
+    if (!wpath) return -2;
+
+    DWORD attrs = GetFileAttributesW(wpath);
+    if (attrs == INVALID_FILE_ATTRIBUTES) {
+        free(wpath);
+        return -3; // NOT_FOUND
+    }
+    if ((attrs & FILE_ATTRIBUTE_DIRECTORY) != 0) {
+        free(wpath);
+        return -4; // IS_DIRECTORY
+    }
+
+    HANDLE h = CreateFileW(
+        wpath,
+        GENERIC_READ,
+        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+        NULL,
+        OPEN_EXISTING,
+        FILE_ATTRIBUTE_NORMAL,
+        NULL
+    );
+    free(wpath);
+    if (h == INVALID_HANDLE_VALUE) {
+        return -5;
+    }
+
+    LARGE_INTEGER fsz;
+    if (GetFileSizeEx(h, &fsz) && fsz.QuadPart >= 0) {
+        if (out_total_bytes) *out_total_bytes = (uint64_t)fsz.QuadPart;
+    }
+
+    int32_t total_read = 0;
+    while (total_read < cap) {
+        DWORD want = (DWORD)(cap - total_read);
+        DWORD got = 0;
+        if (!ReadFile(h, out_buf + total_read, want, &got, NULL)) {
+            CloseHandle(h);
+            return -6;
+        }
+        if (got == 0) break;
+        total_read += (int32_t)got;
+    }
+    CloseHandle(h);
+    return total_read;
+}
+
+// ---------------------------------------------------------------------------
+// 7. Non-Blocking Background Subprocess Runner (Kill-On-Close Job, Zero Reactor Block)
+// ---------------------------------------------------------------------------
+
+typedef struct HuiyuExecJob {
+    SRWLOCK lock;
+    HANDLE thread;
+    HANDLE h_job;
+    HANDLE h_proc;
+    HANDLE h_pipe_read;
+    wchar_t *cmd_line;
+    wchar_t *work_dir;
+    uint32_t timeout_ms;
+    uint64_t start_qpc;
+    volatile LONG64 end_qpc;
+    volatile LONG state;      // 0=running, 1=completed(rc==0), 2=failed, 3=cancelled, 4=timeout
+    volatile LONG exit_code;
+    volatile LONG cancelled;
+    char output_buf[16384];
+    size_t output_len;
+} HuiyuExecJob;
+
+static void exec_append_output(HuiyuExecJob *j, const char *data, size_t len) {
+    if (!data || len == 0) return;
+    AcquireSRWLockExclusive(&j->lock);
+    size_t cap = sizeof(j->output_buf) - 1;
+    if (j->output_len < cap) {
+        size_t avail = cap - j->output_len;
+        size_t take = len < avail ? len : avail;
+        memcpy(j->output_buf + j->output_len, data, take);
+        j->output_len += take;
+        j->output_buf[j->output_len] = '\0';
+    }
+    ReleaseSRWLockExclusive(&j->lock);
+}
+
+static DWORD WINAPI exec_worker_proc(LPVOID param) {
+    HuiyuExecJob *j = (HuiyuExecJob *)param;
+
+    SECURITY_ATTRIBUTES sa;
+    memset(&sa, 0, sizeof(sa));
+    sa.nLength = sizeof(sa);
+    sa.bInheritHandle = TRUE;
+
+    HANDLE r_pipe = NULL;
+    HANDLE w_pipe = NULL;
+    if (!CreatePipe(&r_pipe, &w_pipe, &sa, 0)) {
+        exec_append_output(j, "CreatePipe failed", 17);
+        InterlockedExchange(&j->exit_code, -1);
+        InterlockedExchange(&j->state, 2);
+        InterlockedExchange64(&j->end_qpc, (LONG64)qpc_now());
+        return 0;
+    }
+    SetHandleInformation(r_pipe, HANDLE_FLAG_INHERIT, 0);
+
+    HANDLE h_job = CreateJobObjectW(NULL, NULL);
+    if (h_job) {
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION jeli;
+        memset(&jeli, 0, sizeof(jeli));
+        jeli.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        SetInformationJobObject(h_job, JobObjectExtendedLimitInformation, &jeli, sizeof(jeli));
+    }
+
+    STARTUPINFOW si;
+    PROCESS_INFORMATION pi;
+    memset(&si, 0, sizeof(si));
+    memset(&pi, 0, sizeof(pi));
+    si.cb = sizeof(si);
+    si.dwFlags = STARTF_USESTDHANDLES | STARTF_USESHOWWINDOW;
+    si.wShowWindow = SW_HIDE;
+    si.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
+    si.hStdOutput = w_pipe;
+    si.hStdError = w_pipe;
+
+    BOOL created = CreateProcessW(
+        NULL,
+        j->cmd_line,
+        NULL,
+        NULL,
+        TRUE,
+        CREATE_NO_WINDOW | CREATE_SUSPENDED,
+        NULL,
+        (j->work_dir && j->work_dir[0] != L'\0') ? j->work_dir : NULL,
+        &si,
+        &pi
+    );
+    CloseHandle(w_pipe);
+
+    if (!created) {
+        CloseHandle(r_pipe);
+        if (h_job) CloseHandle(h_job);
+        char msg[128];
+        int n = snprintf(msg, sizeof(msg), "CreateProcessW failed (err=%lu)", (unsigned long)GetLastError());
+        exec_append_output(j, msg, n > 0 ? (size_t)n : 0);
+        InterlockedExchange(&j->exit_code, -2);
+        InterlockedExchange(&j->state, 2);
+        InterlockedExchange64(&j->end_qpc, (LONG64)qpc_now());
+        return 0;
+    }
+
+    if (h_job) {
+        AssignProcessToJobObject(h_job, pi.hProcess);
+    }
+
+    AcquireSRWLockExclusive(&j->lock);
+    j->h_job = h_job;
+    j->h_proc = pi.hProcess;
+    j->h_pipe_read = r_pipe;
+    ReleaseSRWLockExclusive(&j->lock);
+
+    ResumeThread(pi.hThread);
+    CloseHandle(pi.hThread);
+
+    uint64_t deadline_us = j->timeout_ms > 0 ? ((uint64_t)j->timeout_ms * 1000ULL) : 0ULL;
+    int timed_out = 0;
+    char rbuf[4096];
+
+    for (;;) {
+        if (InterlockedCompareExchange(&j->cancelled, 0, 0) != 0) {
+            if (h_job) TerminateJobObject(h_job, 1);
+            else TerminateProcess(pi.hProcess, 1);
+            break;
+        }
+        if (deadline_us > 0 && qpc_diff_us(j->start_qpc, qpc_now()) >= deadline_us) {
+            timed_out = 1;
+            if (h_job) TerminateJobObject(h_job, 1);
+            else TerminateProcess(pi.hProcess, 1);
+            break;
+        }
+
+        DWORD avail = 0;
+        if (PeekNamedPipe(r_pipe, NULL, 0, NULL, &avail, NULL) && avail > 0) {
+            DWORD want = avail < sizeof(rbuf) ? avail : (DWORD)sizeof(rbuf);
+            DWORD got = 0;
+            if (ReadFile(r_pipe, rbuf, want, &got, NULL) && got > 0) {
+                exec_append_output(j, rbuf, (size_t)got);
+            }
+            continue;
+        }
+
+        DWORD wr = WaitForSingleObject(pi.hProcess, 20);
+        if (wr == WAIT_OBJECT_0) {
+            // Drain remaining buffered pipe output
+            for (;;) {
+                DWORD rem = 0;
+                if (!PeekNamedPipe(r_pipe, NULL, 0, NULL, &rem, NULL) || rem == 0) break;
+                DWORD want = rem < sizeof(rbuf) ? rem : (DWORD)sizeof(rbuf);
+                DWORD got = 0;
+                if (!ReadFile(r_pipe, rbuf, want, &got, NULL) || got == 0) break;
+                exec_append_output(j, rbuf, (size_t)got);
+            }
+            break;
+        }
+    }
+
+    DWORD code = 1;
+    GetExitCodeProcess(pi.hProcess, &code);
+    InterlockedExchange(&j->exit_code, (LONG)code);
+
+    AcquireSRWLockExclusive(&j->lock);
+    j->h_proc = NULL;
+    j->h_job = NULL;
+    j->h_pipe_read = NULL;
+    ReleaseSRWLockExclusive(&j->lock);
+
+    CloseHandle(r_pipe);
+    CloseHandle(pi.hProcess);
+    if (h_job) CloseHandle(h_job);
+
+    if (InterlockedCompareExchange(&j->cancelled, 0, 0) != 0) {
+        InterlockedExchange(&j->state, 3);
+    } else if (timed_out) {
+        exec_append_output(j, "\n[timeout]", 10);
+        InterlockedExchange(&j->state, 4);
+    } else if (code == 0) {
+        InterlockedExchange(&j->state, 1);
+    } else {
+        InterlockedExchange(&j->state, 2);
+    }
+    InterlockedExchange64(&j->end_qpc, (LONG64)qpc_now());
+    return 0;
+}
+
+int32_t huiyu_net_exec_start(
+    const uint8_t *cmd_ptr, int32_t cmd_len,
+    const uint8_t *dir_ptr, int32_t dir_len,
+    uint32_t timeout_ms,
+    uint64_t *out_handle
+) {
+    if (!cmd_ptr || cmd_len <= 0 || !out_handle) return -1;
+    *out_handle = 0;
+
+    HuiyuExecJob *j = (HuiyuExecJob *)calloc(1, sizeof(HuiyuExecJob));
+    if (!j) return -2;
+    InitializeSRWLock(&j->lock);
+    j->cmd_line = utf8_to_wide_alloc((const char *)cmd_ptr, (size_t)cmd_len);
+    j->work_dir = (dir_ptr && dir_len > 0) ? utf8_to_wide_alloc((const char *)dir_ptr, (size_t)dir_len) : NULL;
+    if (!j->cmd_line) {
+        free(j->work_dir);
+        free(j);
+        return -3;
+    }
+    j->timeout_ms = timeout_ms;
+    j->start_qpc = qpc_now();
+    j->state = 0;
+
+    j->thread = CreateThread(NULL, 0, exec_worker_proc, j, 0, NULL);
+    if (!j->thread) {
+        free(j->cmd_line);
+        free(j->work_dir);
+        free(j);
+        return -4;
+    }
+    *out_handle = (uint64_t)(uintptr_t)j;
+    return 0;
+}
+
+int32_t huiyu_net_exec_poll(
+    uint64_t handle,
+    uint64_t *out_u64_3,
+    uint8_t *out_text, int32_t text_cap
+) {
+    if (!handle || !out_u64_3) return -1;
+    HuiyuExecJob *j = (HuiyuExecJob *)(uintptr_t)handle;
+    LONG st = InterlockedCompareExchange(&j->state, 0, 0);
+    LONG code = InterlockedCompareExchange(&j->exit_code, 0, 0);
+    LONG64 eq = InterlockedCompareExchange64(&j->end_qpc, 0, 0);
+    uint64_t end_qpc = eq > 0 ? (uint64_t)eq : qpc_now();
+
+    out_u64_3[0] = (uint64_t)st;
+    out_u64_3[1] = (uint64_t)(uint32_t)code;
+    out_u64_3[2] = qpc_diff_us(j->start_qpc, end_qpc) / 1000ULL;
+
+    int32_t written = 0;
+    if (out_text && text_cap > 0) {
+        AcquireSRWLockShared(&j->lock);
+        size_t n = j->output_len;
+        if (n > (size_t)text_cap) n = (size_t)text_cap;
+        if (n > 0) memcpy(out_text, j->output_buf, n);
+        written = (int32_t)n;
+        ReleaseSRWLockShared(&j->lock);
+    }
+    return written;
+}
+
+int32_t huiyu_net_exec_cancel(uint64_t handle) {
+    if (!handle) return 0;
+    HuiyuExecJob *j = (HuiyuExecJob *)(uintptr_t)handle;
+    InterlockedExchange(&j->cancelled, 1);
+    AcquireSRWLockShared(&j->lock);
+    if (j->h_job) {
+        TerminateJobObject(j->h_job, 1);
+    } else if (j->h_proc) {
+        TerminateProcess(j->h_proc, 1);
+    }
+    ReleaseSRWLockShared(&j->lock);
+    return 1;
+}
+
+int32_t huiyu_net_exec_wait(uint64_t handle, uint32_t timeout_ms) {
+    if (!handle) return 1;
+    HuiyuExecJob *j = (HuiyuExecJob *)(uintptr_t)handle;
+    if (!j->thread) return 1;
+    DWORD r = WaitForSingleObject(j->thread, timeout_ms);
+    return r == WAIT_OBJECT_0 ? 1 : 0;
+}
+
+void huiyu_net_exec_close(uint64_t handle) {
+    if (!handle) return;
+    HuiyuExecJob *j = (HuiyuExecJob *)(uintptr_t)handle;
+    huiyu_net_exec_cancel(handle);
+    if (j->thread) {
+        WaitForSingleObject(j->thread, 5000);
+        CloseHandle(j->thread);
+        j->thread = NULL;
+    }
+    free(j->cmd_line);
+    free(j->work_dir);
+    free(j);
+}
+
+// ---------------------------------------------------------------------------
+// 8. Non-Blocking Async WinHTTP Chunk Streamer (for `http.Outcome.Pull` SSE)
+// ---------------------------------------------------------------------------
+
+#define ASYNC_STREAM_RING_CAP (512 * 1024)
+
+typedef struct HuiyuAsyncStream {
+    SRWLOCK lock;
+    HANDLE thread;
+    HINTERNET h_session;
+    HINTERNET h_connect;
+    HINTERNET h_request;
+    wchar_t *wmethod;
+    wchar_t *whost;
+    wchar_t *wpath;
+    wchar_t *wheaders;
+    uint8_t *body;
+    int32_t body_len;
+    uint16_t port;
+    int32_t connect_ms;
+    int32_t recv_ms;
+    uint32_t flags;
+    volatile LONG state;      // 0=running, 1=done, 2=failed, 3=cancelled
+    volatile LONG http_status;
+    volatile LONG cancelled;
+    uint8_t *ring;
+    size_t head;
+    size_t tail;
+    size_t count;
+    char content_type[128];
+    char err_msg[256];
+} HuiyuAsyncStream;
+
+static void async_stream_set_err(HuiyuAsyncStream *s, const char *msg) {
+    AcquireSRWLockExclusive(&s->lock);
+    snprintf(s->err_msg, sizeof(s->err_msg), "%s", msg ? msg : "stream error");
+    ReleaseSRWLockExclusive(&s->lock);
+}
+
+static int async_stream_ring_push(HuiyuAsyncStream *s, const uint8_t *data, size_t len) {
+    size_t off = 0;
+    while (off < len) {
+        if (InterlockedCompareExchange(&s->cancelled, 0, 0) != 0) return 0;
+        AcquireSRWLockExclusive(&s->lock);
+        size_t free_sp = ASYNC_STREAM_RING_CAP - s->count;
+        if (free_sp > 0) {
+            size_t take = (len - off) < free_sp ? (len - off) : free_sp;
+            size_t first = ASYNC_STREAM_RING_CAP - s->tail;
+            if (first > take) first = take;
+            memcpy(s->ring + s->tail, data + off, first);
+            if (take > first) {
+                memcpy(s->ring, data + off + first, take - first);
+            }
+            s->tail = (s->tail + take) % ASYNC_STREAM_RING_CAP;
+            s->count += take;
+            off += take;
+            ReleaseSRWLockExclusive(&s->lock);
+        } else {
+            ReleaseSRWLockExclusive(&s->lock);
+            Sleep(2);
+        }
+    }
+    return 1;
+}
+
+static DWORD WINAPI async_stream_worker(LPVOID param) {
+    HuiyuAsyncStream *s = (HuiyuAsyncStream *)param;
+    HINTERNET h_sess = open_winhttp_session(s->connect_ms, s->recv_ms);
+    if (!h_sess) {
+        async_stream_set_err(s, "WinHttpOpen failed");
+        InterlockedExchange(&s->state, 2);
+        return 0;
+    }
+    HINTERNET h_conn = WinHttpConnect(h_sess, s->whost, (INTERNET_PORT)s->port, 0);
+    if (!h_conn) {
+        WinHttpCloseHandle(h_sess);
+        async_stream_set_err(s, "WinHttpConnect failed");
+        InterlockedExchange(&s->state, 2);
+        return 0;
+    }
+    DWORD open_flags = (s->flags & 1u) ? WINHTTP_FLAG_SECURE : 0u;
+    HINTERNET h_req = WinHttpOpenRequest(h_conn, s->wmethod, s->wpath, NULL, WINHTTP_NO_REFERER, WINHTTP_DEFAULT_ACCEPT_TYPES, open_flags);
+    if (!h_req) {
+        WinHttpCloseHandle(h_conn);
+        WinHttpCloseHandle(h_sess);
+        async_stream_set_err(s, "WinHttpOpenRequest failed");
+        InterlockedExchange(&s->state, 2);
+        return 0;
+    }
+    configure_winhttp_request_timeouts(h_req, s->connect_ms, s->recv_ms);
+    DWORD redir = (s->flags & 2u) ? WINHTTP_OPTION_REDIRECT_POLICY_NEVER : WINHTTP_OPTION_REDIRECT_POLICY_DISALLOW_HTTPS_TO_HTTP;
+    WinHttpSetOption(h_req, WINHTTP_OPTION_REDIRECT_POLICY, &redir, sizeof(redir));
+
+    AcquireSRWLockExclusive(&s->lock);
+    s->h_session = h_sess;
+    s->h_connect = h_conn;
+    s->h_request = h_req;
+    ReleaseSRWLockExclusive(&s->lock);
+
+    BOOL ok = WinHttpSendRequest(
+        h_req,
+        s->wheaders ? s->wheaders : WINHTTP_NO_ADDITIONAL_HEADERS,
+        s->wheaders ? (DWORD)-1L : 0,
+        (s->body && s->body_len > 0) ? (LPVOID)s->body : WINHTTP_NO_REQUEST_DATA,
+        (DWORD)(s->body_len > 0 ? s->body_len : 0),
+        (DWORD)(s->body_len > 0 ? s->body_len : 0),
+        0
+    );
+    if (ok) {
+        ok = WinHttpReceiveResponse(h_req, NULL);
+    }
+    if (!ok) {
+        DWORD err = GetLastError();
+        char emsg[128];
+        snprintf(emsg, sizeof(emsg), "WinHTTP request failed (err=%lu)", (unsigned long)err);
+        async_stream_set_err(s, emsg);
+        AcquireSRWLockExclusive(&s->lock);
+        if (s->h_request) { WinHttpCloseHandle(s->h_request); s->h_request = NULL; }
+        if (s->h_connect) { WinHttpCloseHandle(s->h_connect); s->h_connect = NULL; }
+        if (s->h_session) { WinHttpCloseHandle(s->h_session); s->h_session = NULL; }
+        ReleaseSRWLockExclusive(&s->lock);
+        InterlockedExchange(&s->state, InterlockedCompareExchange(&s->cancelled, 0, 0) ? 3 : 2);
+        return 0;
+    }
+
+    DWORD status_code = 0;
+    DWORD sc_sz = sizeof(status_code);
+    WinHttpQueryHeaders(h_req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, WINHTTP_HEADER_NAME_BY_INDEX, &status_code, &sc_sz, WINHTTP_NO_HEADER_INDEX);
+    InterlockedExchange(&s->http_status, (LONG)status_code);
+
+    wchar_t wct[128];
+    DWORD wct_sz = sizeof(wct);
+    if (WinHttpQueryHeaders(h_req, WINHTTP_QUERY_CONTENT_TYPE, WINHTTP_HEADER_NAME_BY_INDEX, wct, &wct_sz, WINHTTP_NO_HEADER_INDEX)) {
+        AcquireSRWLockExclusive(&s->lock);
+        WideCharToMultiByte(CP_UTF8, 0, wct, -1, s->content_type, (int)sizeof(s->content_type), NULL, NULL);
+        ReleaseSRWLockExclusive(&s->lock);
+    }
+
+    uint8_t buf[8192];
+    int failed = 0;
+    for (;;) {
+        if (InterlockedCompareExchange(&s->cancelled, 0, 0) != 0) break;
+        DWORD avail = 0;
+        if (!WinHttpQueryDataAvailable(h_req, &avail)) {
+            if (InterlockedCompareExchange(&s->cancelled, 0, 0) == 0) {
+                DWORD err = GetLastError();
+                char emsg[128];
+                snprintf(emsg, sizeof(emsg), "WinHttpQueryDataAvailable failed (err=%lu)", (unsigned long)err);
+                async_stream_set_err(s, emsg);
+                failed = 1;
+            }
+            break;
+        }
+        if (avail == 0) break;
+        DWORD to_read = avail < (DWORD)sizeof(buf) ? avail : (DWORD)sizeof(buf);
+        DWORD got = 0;
+        if (!WinHttpReadData(h_req, buf, to_read, &got)) {
+            if (InterlockedCompareExchange(&s->cancelled, 0, 0) == 0) {
+                DWORD err = GetLastError();
+                char emsg[128];
+                snprintf(emsg, sizeof(emsg), "WinHttpReadData failed (err=%lu)", (unsigned long)err);
+                async_stream_set_err(s, emsg);
+                failed = 1;
+            }
+            break;
+        }
+        if (got == 0) break;
+        if (!async_stream_ring_push(s, buf, (size_t)got)) break;
+    }
+
+    AcquireSRWLockExclusive(&s->lock);
+    if (s->h_request) { WinHttpCloseHandle(s->h_request); s->h_request = NULL; }
+    if (s->h_connect) { WinHttpCloseHandle(s->h_connect); s->h_connect = NULL; }
+    if (s->h_session) { WinHttpCloseHandle(s->h_session); s->h_session = NULL; }
+    ReleaseSRWLockExclusive(&s->lock);
+
+    if (InterlockedCompareExchange(&s->cancelled, 0, 0) != 0) {
+        InterlockedExchange(&s->state, 3);
+    } else if (failed) {
+        InterlockedExchange(&s->state, 2);
+    } else {
+        InterlockedExchange(&s->state, 1);
+    }
+    return 0;
+}
+
+int32_t huiyu_net_async_stream_start(
+    const uint8_t *method_ptr, int32_t method_len,
+    const uint8_t *host_ptr, int32_t host_len,
+    uint16_t port,
+    const uint8_t *path_ptr, int32_t path_len,
+    const uint8_t *headers_ptr, int32_t headers_len,
+    const uint8_t *body_ptr, int32_t body_len,
+    int32_t connect_ms, int32_t recv_ms,
+    uint32_t flags,
+    uint64_t *out_handle
+) {
+    if (!out_handle || !method_ptr || !host_ptr || !path_ptr) return -1;
+    *out_handle = 0;
+    HuiyuAsyncStream *s = (HuiyuAsyncStream *)calloc(1, sizeof(HuiyuAsyncStream));
+    if (!s) return -2;
+    InitializeSRWLock(&s->lock);
+    s->ring = (uint8_t *)malloc(ASYNC_STREAM_RING_CAP);
+    s->wmethod = utf8_to_wide_alloc((const char *)method_ptr, (size_t)method_len);
+    s->whost = utf8_to_wide_alloc((const char *)host_ptr, (size_t)host_len);
+    s->wpath = utf8_to_wide_alloc((const char *)path_ptr, (size_t)path_len);
+    s->wheaders = (headers_ptr && headers_len > 0) ? utf8_to_wide_alloc((const char *)headers_ptr, (size_t)headers_len) : NULL;
+    if (body_ptr && body_len > 0) {
+        s->body = (uint8_t *)malloc((size_t)body_len);
+        if (s->body) {
+            memcpy(s->body, body_ptr, (size_t)body_len);
+            s->body_len = body_len;
+        }
+    }
+    if (!s->ring || !s->wmethod || !s->whost || !s->wpath) {
+        free(s->ring); free(s->wmethod); free(s->whost); free(s->wpath); free(s->wheaders); free(s->body); free(s);
+        return -3;
+    }
+    s->port = port;
+    s->connect_ms = connect_ms;
+    s->recv_ms = recv_ms;
+    s->flags = flags;
+    s->thread = CreateThread(NULL, 0, async_stream_worker, s, 0, NULL);
+    if (!s->thread) {
+        free(s->ring); free(s->wmethod); free(s->whost); free(s->wpath); free(s->wheaders); free(s->body); free(s);
+        return -4;
+    }
+    *out_handle = (uint64_t)(uintptr_t)s;
+    return 0;
+}
+
+int32_t huiyu_net_async_stream_pull(
+    uint64_t handle,
+    uint8_t *dst, int32_t cap,
+    uint64_t *out_u64_2
+) {
+    if (!handle || !out_u64_2) return -1;
+    HuiyuAsyncStream *s = (HuiyuAsyncStream *)(uintptr_t)handle;
+    int32_t taken = 0;
+    AcquireSRWLockExclusive(&s->lock);
+    if (dst && cap > 0 && s->count > 0) {
+        size_t want = (size_t)cap < s->count ? (size_t)cap : s->count;
+        size_t first = ASYNC_STREAM_RING_CAP - s->head;
+        if (first > want) first = want;
+        memcpy(dst, s->ring + s->head, first);
+        if (want > first) {
+            memcpy(dst + first, s->ring, want - first);
+        }
+        s->head = (s->head + want) % ASYNC_STREAM_RING_CAP;
+        s->count -= want;
+        taken = (int32_t)want;
+    }
+    size_t rem = s->count;
+    ReleaseSRWLockExclusive(&s->lock);
+    LONG st = InterlockedCompareExchange(&s->state, 0, 0);
+    // Keep reporting state=0 (running) while buffered ring bytes remain unread
+    out_u64_2[0] = (rem > 0 && st == 1) ? 0ULL : (uint64_t)st;
+    out_u64_2[1] = (uint64_t)(uint32_t)InterlockedCompareExchange(&s->http_status, 0, 0);
+    return taken;
+}
+
+int32_t huiyu_net_async_stream_cancel(uint64_t handle) {
+    if (!handle) return 0;
+    HuiyuAsyncStream *s = (HuiyuAsyncStream *)(uintptr_t)handle;
+    InterlockedExchange(&s->cancelled, 1);
+    AcquireSRWLockExclusive(&s->lock);
+    if (s->h_request) { WinHttpCloseHandle(s->h_request); s->h_request = NULL; }
+    ReleaseSRWLockExclusive(&s->lock);
+    return 1;
+}
+
+void huiyu_net_async_stream_close(uint64_t handle) {
+    if (!handle) return;
+    HuiyuAsyncStream *s = (HuiyuAsyncStream *)(uintptr_t)handle;
+    huiyu_net_async_stream_cancel(handle);
+    if (s->thread) {
+        WaitForSingleObject(s->thread, 5000);
+        CloseHandle(s->thread);
+        s->thread = NULL;
+    }
+    free(s->ring);
+    free(s->wmethod);
+    free(s->whost);
+    free(s->wpath);
+    free(s->wheaders);
+    free(s->body);
+    free(s);
+}
+
+// ---------------------------------------------------------------------------
+// 9. CNG CSPRNG Random Bytes & Streaming File Append (Chunked Uploads)
+// ---------------------------------------------------------------------------
+
+int32_t huiyu_net_random_bytes(uint8_t *out, int32_t len) {
+    if (!out || len <= 0) return -1;
+    if (BCryptGenRandom(NULL, out, (ULONG)len, BCRYPT_USE_SYSTEM_PREFERRED_RNG) != 0) {
+        return -2;
+    }
+    return 0;
+}
+
+int32_t huiyu_net_append_file(
+    const uint8_t *path_ptr, int32_t path_len,
+    const uint8_t *data, int32_t data_len,
+    uint64_t *out_new_size
+) {
+    if (!path_ptr || path_len <= 0 || data_len < 0) return -1;
+    if (out_new_size) *out_new_size = 0;
+    wchar_t *wpath = utf8_to_wide_alloc((const char *)path_ptr, (size_t)path_len);
+    if (!wpath) return -2;
+    HANDLE h = CreateFileW(
+        wpath,
+        FILE_APPEND_DATA | FILE_READ_ATTRIBUTES,
+        FILE_SHARE_READ,
+        NULL,
+        OPEN_ALWAYS,
+        FILE_ATTRIBUTE_NORMAL,
+        NULL
+    );
+    free(wpath);
+    if (h == INVALID_HANDLE_VALUE) return -3;
+
+    int32_t rc = 0;
+    if (data && data_len > 0) {
+        DWORD off = 0;
+        while (off < (DWORD)data_len) {
+            DWORD wrote = 0;
+            if (!WriteFile(h, data + off, (DWORD)data_len - off, &wrote, NULL)) {
+                rc = -4;
+                break;
+            }
+            if (wrote == 0) { rc = -5; break; }
+            off += wrote;
+        }
+    }
+    if (rc == 0 && out_new_size) {
+        LARGE_INTEGER fsz;
+        if (GetFileSizeEx(h, &fsz) && fsz.QuadPart >= 0) {
+            *out_new_size = (uint64_t)fsz.QuadPart;
+        }
+    }
+    CloseHandle(h);
+    return rc;
+}
+
+int32_t huiyu_net_file_stat_mtime(
+    const uint8_t *path_ptr, int32_t path_len,
+    uint64_t *out_size, uint64_t *out_mtime
+) {
+    if (!path_ptr || path_len <= 0) return -1;
+    if (out_size) *out_size = 0;
+    if (out_mtime) *out_mtime = 0;
+    wchar_t *wpath = utf8_to_wide_alloc((const char *)path_ptr, (size_t)path_len);
+    if (!wpath) return -2;
+    WIN32_FILE_ATTRIBUTE_DATA fad;
+    BOOL ok = GetFileAttributesExW(wpath, GetFileExInfoStandard, &fad);
+    free(wpath);
+    if (!ok || (fad.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) != 0) return -3;
+    if (out_size) {
+        *out_size = ((uint64_t)fad.nFileSizeHigh << 32) | (uint64_t)fad.nFileSizeLow;
+    }
+    if (out_mtime) {
+        *out_mtime = ((uint64_t)fad.ftLastWriteTime.dwHighDateTime << 32) | (uint64_t)fad.ftLastWriteTime.dwLowDateTime;
+    }
+    return 0;
+}
+
+int32_t huiyu_net_read_file_range(
+    const uint8_t *path_ptr, int32_t path_len,
+    uint64_t offset, uint64_t req_len,
+    uint8_t *out_buf, int32_t out_cap,
+    uint64_t *out_total_size
+) {
+    if (!path_ptr || path_len <= 0 || !out_buf || out_cap <= 0) return -1;
+    if (out_total_size) *out_total_size = 0;
+    wchar_t *wpath = utf8_to_wide_alloc((const char *)path_ptr, (size_t)path_len);
+    if (!wpath) return -2;
+    HANDLE h = CreateFileW(
+        wpath, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+        NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL
+    );
+    free(wpath);
+    if (h == INVALID_HANDLE_VALUE) return -3;
+
+    LARGE_INTEGER fsz;
+    if (!GetFileSizeEx(h, &fsz) || fsz.QuadPart < 0) {
+        CloseHandle(h);
+        return -4;
+    }
+    uint64_t total = (uint64_t)fsz.QuadPart;
+    if (out_total_size) *out_total_size = total;
+    if (offset >= total || req_len == 0) {
+        CloseHandle(h);
+        return 0;
+    }
+    LARGE_INTEGER seek_pos;
+    seek_pos.QuadPart = (LONGLONG)offset;
+    if (!SetFilePointerEx(h, seek_pos, NULL, FILE_BEGIN)) {
+        CloseHandle(h);
+        return -5;
+    }
+    uint64_t remain = total - offset;
+    uint64_t want = req_len < remain ? req_len : remain;
+    if (want > (uint64_t)out_cap) want = (uint64_t)out_cap;
+    DWORD total_read = 0;
+    while (total_read < (DWORD)want) {
+        DWORD got = 0;
+        if (!ReadFile(h, out_buf + total_read, (DWORD)want - total_read, &got, NULL) || got == 0) break;
+        total_read += got;
+    }
+    CloseHandle(h);
+    return (int32_t)total_read;
+}

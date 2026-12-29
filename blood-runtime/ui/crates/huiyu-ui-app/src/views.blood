@@ -1,0 +1,549 @@
+namespace huiyu_ui_app
+
+// Full Stage B1 + B2 + B3 native D3D12 + DirectWrite UI replicating DESIGN.md & Vue 3 studio:
+//   - Scrollable multi-row Catalog & Gallery grids + pagination + side detail panel
+//   - Real dynamic model/LoRA discovery & live result preview in QuickGen
+//   - Scrollable Chat card sidebar + multi-turn bubbles + real `/api/tts` WAV playback
+//   - Live `/api/catalog/relations` GPU Bezier relation graph with character ID switching
+
+fn active_palette(s: AppState) -> huiyu_ui_kit.Palette {
+    huiyu_ui_kit.palette_for_variant(s.theme, s.palette)
+}
+
+fn draw_chrome(s: AppState, active_win: WinId, title: str, mut v: ui.View<Msg>) {
+    let p = active_palette(s)
+    let loc = s.locale
+    let nav_st = v.style(ui.Style {
+        bg: .Some(p.bg_surface),
+        corners: .Squircle,
+        radius: huiyu_ui_kit.RADIUS_LG,
+        pad: ui.Insets.xy(16.0, 11.0),
+        border_w: 1.0,
+        border: .Some(p.border_soft),
+        shadow_blur: if p.is_dark { 16.0 } else { 10.0 },
+        shadow_dy: 4.0,
+        shadow_alpha: if p.is_dark { 0.28 } else { 0.08 },
+        glass: .Surface,
+        glass_rim: .Some(ui.GlassRim {
+            width: 0.7,
+            glow_spread: 4.0,
+            glow: if p.is_dark { 0.03 } else { 0.0 },
+            sheen: 0.55,
+            corner: 0.45,
+            wash: 0.01,
+        }),
+        animate: true,
+    })
+    let title_st = v.style(ui.Style { color: .Some(p.text_primary), font: ui.Font.sized(16.5, ui.FACE_BOLD) })
+    let sub_st = v.style(ui.Style { color: .Some(p.text_secondary), font: ui.Font.sized(11.5, ui.FACE_REGULAR) })
+    let sec_btn = huiyu_ui_kit.btn_secondary_style(mut v, p)
+    let nav_stu = huiyu_ui_kit.btn_nav_style(mut v, p, active_win == .Studio)
+    let nav_mon = huiyu_ui_kit.btn_nav_style(mut v, p, active_win == .Monitor)
+    let nav_gen = huiyu_ui_kit.btn_nav_style(mut v, p, active_win == .QuickGen)
+    let nav_res = huiyu_ui_kit.btn_nav_style(mut v, p, active_win == .Resources)
+
+    v.row("chrome", ui.Box { align: .Center, gap: 10.0, style: nav_st }) { mut v =>
+        huiyu_ui_kit.brand_diamond_mark(mut v, "brand_dot", p)
+        v.col("brand_txt", ui.Box { gap: 1.0 }) { mut v =>
+            v.text("win_title", title, title_st)
+            v.row("gw_row", ui.Box { align: .Center, gap: 5.0 }) { mut v =>
+                huiyu_ui_kit.breathing_status_dot(mut v, "gw_dot", if s.monitor.gateway_ok { p.success } else { p.danger })
+                v.text(
+                    "gw_lbl",
+                    huiyu_ui_kit.tr(loc, if s.monitor.gateway_ok { .GatewayOnline } else { .GatewayOffline }),
+                    sub_st,
+                )
+            }
+        }
+        v.space()
+        v.button_styled("nav_stu", huiyu_ui_kit.tr(loc, .OpenStudio), nav_stu, .ToggleWindow(.Studio))
+        v.button_styled("nav_mon", huiyu_ui_kit.tr(loc, .OpenMonitor), nav_mon, .ToggleWindow(.Monitor))
+        v.button_styled("nav_gen", huiyu_ui_kit.tr(loc, .OpenQuickGen), nav_gen, .ToggleWindow(.QuickGen))
+        v.button_styled("nav_res", huiyu_ui_kit.tr(loc, .OpenResources), nav_res, .ToggleWindow(.Resources))
+        v.button_styled("btn_pal", huiyu_ui_kit.palette_label(loc, s.palette), sec_btn, .TogglePalette)
+        v.button_styled("btn_theme", huiyu_ui_kit.theme_label(loc, s.theme), sec_btn, .ToggleTheme)
+        v.button_styled("btn_loc", huiyu_ui_kit.locale_code(loc), sec_btn, .CycleLocale)
+    }
+}
+
+pub fn draw_monitor(s: AppState, mut v: ui.View<Msg>) {
+    let p = active_palette(s)
+    let loc = s.locale
+    let root_st = v.style(ui.Style { bg: .Some(p.bg_base), pad: ui.Insets.all(18.0), animate: true })
+    let card_st = huiyu_ui_kit.card_style(mut v, p)
+    let sec_btn = huiyu_ui_kit.btn_secondary_style(mut v, p)
+    let h2_st = v.style(ui.Style { color: .Some(p.text_primary), font: ui.Font.sized(15.0, ui.FACE_SEMIBOLD) })
+    let ok_pill = huiyu_ui_kit.pill_style(mut v, p.success, p.on_primary)
+    let info_pill = huiyu_ui_kit.pill_style(mut v, p.info, p.on_primary)
+    let warn_pill = huiyu_ui_kit.pill_style(mut v, p.warning, p.on_primary)
+
+    let used_vram = if s.monitor.vram_total_mib > s.monitor.vram_free_mib { s.monitor.vram_total_mib - s.monitor.vram_free_mib } else { 0u64 }
+    let vram_pct = if s.monitor.vram_total_mib > 0u64 { used_vram.to_f32() / s.monitor.vram_total_mib.to_f32() } else { 0.0 }
+    let used_ram = if s.monitor.host_total_mib > s.monitor.host_avail_mib { s.monitor.host_total_mib - s.monitor.host_avail_mib } else { 0u64 }
+
+    v.col("mon_root", ui.Box { h: .Fill, gap: 14.0, style: root_st }) { mut v =>
+        draw_chrome(s, .Monitor, huiyu_ui_kit.tr(loc, .WinMonitor), mut v)
+
+        v.col("gpu_card", ui.Box { gap: 12.0, style: card_st }) { mut v =>
+            v.row("gpu_hdr", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                v.text("h", huiyu_ui_kit.tr(loc, .GpuDevice), h2_st)
+                v.space()
+                v.button_styled("refresh", huiyu_ui_kit.tr(loc, .Refresh), sec_btn, .RefreshNow)
+            }
+            v.row("tiles", ui.Box { gap: 10.0 }) { mut v =>
+                huiyu_ui_kit.metric_tile(mut v, "t_gpu", p, huiyu_ui_kit.tr(loc, .GpuDevice), s.monitor.device_name, "PCI ${s.monitor.pci_bus_id}")
+                huiyu_ui_kit.metric_tile(mut v, "t_vram", p, huiyu_ui_kit.tr(loc, .VramUsage), "${used_vram} / ${s.monitor.vram_total_mib} MiB", "Free ${s.monitor.vram_free_mib} MiB")
+                huiyu_ui_kit.metric_tile(mut v, "t_lease", p, huiyu_ui_kit.tr(loc, .ActiveLeases), "${s.monitor.active_leases}", "GPU Tex ${s.tex_uploads} / 256")
+            }
+            huiyu_ui_kit.cel_sheen_progress_bar(mut v, "vram_bar", p, vram_pct, 520.0, s.monitor.active_leases > 0u64)
+            huiyu_ui_kit.kv_row(mut v, "ram_row", p, huiyu_ui_kit.tr(loc, .HostRam), "${used_ram} / ${s.monitor.host_total_mib} MiB (Poll #${s.monitor.poll_count})")
+            huiyu_ui_kit.kv_row(mut v, "mdl_row", p, huiyu_ui_kit.tr(loc, .ModelsCountLabel), "${s.monitor.models_count} models · ${s.monitor.loras_count} LoRAs")
+        }
+
+        v.col("caps_card", ui.Box { gap: 10.0, style: card_st }) { mut v =>
+            v.text("h_caps", huiyu_ui_kit.tr(loc, .EngineCaps), h2_st)
+            v.row("cap_pills", ui.Box { gap: 8.0 }) { mut v =>
+                v.text("p_sd", "sd.cpp (${s.monitor.sd_backend})", if s.monitor.sd_ready { ok_pill } else { warn_pill })
+                v.text("p_sv2", "SeedVR2 7B", if s.monitor.seedvr2_ready { info_pill } else { warn_pill })
+                v.text("p_sr", "Anima SnapRef v3", if s.monitor.snapref_ready { info_pill } else { warn_pill })
+                v.text("p_up", if s.monitor.upgraded_runner { "SM89 Runner" } else { "Legacy Runner" }, if s.monitor.upgraded_runner { ok_pill } else { warn_pill })
+            }
+        }
+
+        if !s.toast_msg.is_empty() {
+            huiyu_ui_kit.toast_banner(mut v, "mon_toast", p, s.toast_msg)
+        }
+    }
+}
+
+pub fn draw_quickgen(s: AppState, mut v: ui.View<Msg>) {
+    let p = active_palette(s)
+    let loc = s.locale
+    let root_st = v.style(ui.Style { bg: .Some(p.bg_base), pad: ui.Insets.all(18.0), animate: true })
+    let card_st = huiyu_ui_kit.card_style(mut v, p)
+    let stage_frame_st = v.style(ui.Style {
+        bg: .Some(p.art_stage),
+        corners: .Squircle,
+        radius: huiyu_ui_kit.RADIUS_STAGE,
+        pad: ui.Insets.all(10.0),
+        border_w: 1.0,
+        border: .Some(p.border_strong),
+        shadow_blur: 20.0,
+        shadow_dy: 8.0,
+        shadow_alpha: 0.36,
+        animate: true,
+        fade_enter: true,
+        enter_dy: 12.0,
+    })
+    let lbl_st = v.style(ui.Style { color: .Some(p.text_secondary), font: ui.Font.sized(12.5, ui.FACE_MEDIUM) })
+    let pri_btn = huiyu_ui_kit.btn_primary_style(mut v, p)
+    let sec_btn = huiyu_ui_kit.btn_secondary_style(mut v, p)
+    let dng_btn = huiyu_ui_kit.btn_danger_style(mut v, p)
+    let is_running = s.quickgen.job_state == "running"
+    let pill_st = huiyu_ui_kit.pill_style(
+        mut v,
+        if is_running { p.info } else if s.quickgen.job_state == "done" { p.success } else if s.quickgen.job_state == "error" { p.danger } else { p.bg_elevated },
+        if s.quickgen.job_state == "idle" { p.text_primary } else { p.on_primary },
+    )
+    let step_pct = if s.quickgen.total_steps > 0u64 { s.quickgen.current_step.to_f32() / s.quickgen.total_steps.to_f32() } else { 0.0 }
+    let cur_model = if s.quickgen.model_ix < s.quickgen.models.len() { s.quickgen.models[s.quickgen.model_ix] } else { "(loading…)" }
+    let cur_lora = if s.quickgen.lora_ix < s.quickgen.lora_names.len() { s.quickgen.lora_names[s.quickgen.lora_ix] } else { "none" }
+
+    v.col("gen_root", ui.Box { h: .Fill, gap: 12.0, style: root_st }) { mut v =>
+        draw_chrome(s, .QuickGen, huiyu_ui_kit.tr(loc, .WinQuickGen), mut v)
+
+        v.col("prompt_card", ui.Box { gap: 8.0, style: card_st }) { mut v =>
+            v.row("model_row", ui.Box { gap: 8.0, align: .Center }) { mut v =>
+                v.button_styled("btn_mdl", "Model (${s.quickgen.models.len()}): ${cur_model}", sec_btn, .CycleModel)
+                v.button_styled("btn_sw", huiyu_ui_kit.tr(loc, .BtnSwitchModel), sec_btn, .SwitchModelNow)
+                v.button_styled("btn_lora", "LoRA: ${cur_lora}", sec_btn, .CycleLora)
+            }
+            v.text("p_lbl", huiyu_ui_kit.tr(loc, .PromptLabel), lbl_st)
+            v.field("prompt_in", huiyu_ui_kit.tr(loc, .PromptLabel), s.quickgen.prompt, ui.FieldSpec {}, |move txt| { Msg.SetPrompt(move txt) })
+            v.text("np_lbl", huiyu_ui_kit.tr(loc, .NegPromptLabel), lbl_st)
+            v.field("neg_in", huiyu_ui_kit.tr(loc, .NegPromptLabel), s.quickgen.neg_prompt, ui.FieldSpec {}, |move txt| { Msg.SetNegPrompt(move txt) })
+
+            v.row("params", ui.Box { gap: 8.0, align: .Center }) { mut v =>
+                v.button_styled("btn_res", "${huiyu_ui_kit.tr(loc, .Resolution)}: ${res_label(s.quickgen.res_ix)}", sec_btn, .CycleResolution)
+                v.button_styled("btn_steps", "${huiyu_ui_kit.tr(loc, .Steps)}: ${steps_value(s.quickgen.steps_ix)}", sec_btn, .CycleSteps)
+                v.button_styled("btn_cfg", "${huiyu_ui_kit.tr(loc, .CfgScale)}: ${cfg_label(s.quickgen.cfg_ix)}", sec_btn, .CycleCfg)
+            }
+
+            v.row("actions", ui.Box { gap: 10.0 }) { mut v =>
+                v.button_styled("go", huiyu_ui_kit.tr(loc, .BtnGenerate), pri_btn, .StartGenerate)
+                v.button_styled("cancel", huiyu_ui_kit.tr(loc, .BtnCancel), dng_btn, .CancelGenerate)
+                v.button_styled("mosr", huiyu_ui_kit.tr(loc, .BtnUpscaleMosr), sec_btn, .UpscaleMosr)
+                v.button_styled("sv2", huiyu_ui_kit.tr(loc, .BtnUpscaleSeedvr2), sec_btn, .UpscaleSeedvr2)
+            }
+        }
+
+        v.row("job_row", ui.Box { gap: 12.0, align: .Start }) { mut v =>
+            v.col("job_card", ui.Box { w: .Fill, gap: 10.0, style: card_st }) { mut v =>
+                v.row("j_hdr", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                    if is_running {
+                        huiyu_ui_kit.gpu_spinner_ring(mut v, "gen_spin", p, 18.0)
+                    }
+                    v.text("j_lbl", huiyu_ui_kit.tr(loc, .JobState), lbl_st)
+                    v.text("j_st", s.quickgen.job_state, pill_st)
+                    v.text("j_step", "${s.quickgen.current_step}/${s.quickgen.total_steps} (SSE:${s.quickgen.sse_events_seen})", lbl_st)
+                }
+                huiyu_ui_kit.cel_sheen_progress_bar(mut v, "gen_bar", p, step_pct, 380.0, is_running)
+                if !s.quickgen.last_message.is_empty() {
+                    v.text("j_msg", s.quickgen.last_message, lbl_st)
+                }
+            }
+            if !s.quickgen.preview_tex.is_none() {
+                v.col("gen_stage", ui.Box { style: stage_frame_st }) { mut v =>
+                    v.image("gen_prev", ui.Size { w: 200.0, h: 200.0 }, s.quickgen.preview_tex)
+                }
+            }
+        }
+    }
+}
+
+pub fn draw_resources(s: AppState, mut v: ui.View<Msg>) {
+    let p = active_palette(s)
+    let loc = s.locale
+    let root_st = v.style(ui.Style { bg: .Some(p.bg_base), pad: ui.Insets.all(18.0), animate: true })
+    let card_st = huiyu_ui_kit.card_style(mut v, p)
+    let h2_st = v.style(ui.Style { color: .Some(p.text_primary), font: ui.Font.sized(15.0, ui.FACE_SEMIBOLD) })
+    let lbl_st = v.style(ui.Style { color: .Some(p.text_secondary), font: ui.Font.sized(12.5, ui.FACE_REGULAR) })
+    let pri_btn = huiyu_ui_kit.btn_primary_style(mut v, p)
+    let sec_btn = huiyu_ui_kit.btn_secondary_style(mut v, p)
+    let dng_btn = huiyu_ui_kit.btn_danger_style(mut v, p)
+
+    let dl_pct = if s.resources.bytes_total > 0u64 { s.resources.bytes_done.to_f32() / s.resources.bytes_total.to_f32() } else { 0.0 }
+
+    v.col("res_root", ui.Box { h: .Fill, gap: 14.0, style: root_st }) { mut v =>
+        draw_chrome(s, .Resources, huiyu_ui_kit.tr(loc, .WinResources), mut v)
+
+        v.col("status_card", ui.Box { gap: 10.0, style: card_st }) { mut v =>
+            v.row("r_hdr", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                v.text("h", huiyu_ui_kit.tr(loc, .ResStatusTitle), h2_st)
+                v.space()
+                v.button_styled("r_ref", huiyu_ui_kit.tr(loc, .Refresh), sec_btn, .RefreshNow)
+            }
+            huiyu_ui_kit.kv_row(mut v, "r_sum", p, huiyu_ui_kit.tr(loc, .ResCatalogTitle), s.resources.status_summary)
+        }
+
+        v.col("task_card", ui.Box { gap: 10.0, style: card_st }) { mut v =>
+            v.row("t_row", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                if !s.resources.active_task_id.is_empty() {
+                    huiyu_ui_kit.gpu_spinner_ring(mut v, "dl_spin", p, 18.0)
+                }
+                v.text("t_hdr", huiyu_ui_kit.tr(loc, .ResActiveTask), h2_st)
+            }
+            if s.resources.active_task_id.is_empty() {
+                v.text("t_none", huiyu_ui_kit.tr(loc, .ResNoTask), lbl_st)
+            } else {
+                huiyu_ui_kit.kv_row(mut v, "t_id", p, s.resources.active_task_id, "${s.resources.task_state} ${s.resources.task_phase}")
+                huiyu_ui_kit.cel_sheen_progress_bar(mut v, "dl_bar", p, dl_pct, 520.0, true)
+            }
+            v.row("r_acts", ui.Box { gap: 10.0 }) { mut v =>
+                v.button_styled("r_start", huiyu_ui_kit.tr(loc, .BtnStartDownload), pri_btn, .StartResourceDownload)
+                v.button_styled("r_cancel", huiyu_ui_kit.tr(loc, .BtnCancelTask), dng_btn, .CancelResourceTask)
+            }
+        }
+    }
+}
+
+pub fn draw_studio(s: AppState, mut v: ui.View<Msg>) {
+    let p = active_palette(s)
+    let loc = s.locale
+    let root_st = v.style(ui.Style { bg: .Some(p.bg_base), pad: ui.Insets.all(18.0), animate: true })
+    let card_st = huiyu_ui_kit.card_style(mut v, p)
+    let elev_st = huiyu_ui_kit.elevated_style(mut v, p)
+    let hero_st = huiyu_ui_kit.stage_hero_style(mut v, p, s.studio.active_tab == .Chat)
+    let h1_st = v.style(ui.Style { color: .Some(p.text_primary), font: ui.Font.sized(20.0, ui.FACE_BOLD) })
+    let h2_st = v.style(ui.Style { color: .Some(p.text_primary), font: ui.Font.sized(15.0, ui.FACE_SEMIBOLD) })
+    let lbl_st = v.style(ui.Style { color: .Some(p.text_secondary), font: ui.Font.sized(12.5, ui.FACE_REGULAR) })
+    let pri_btn = huiyu_ui_kit.btn_primary_style(mut v, p)
+    let sec_btn = huiyu_ui_kit.btn_secondary_style(mut v, p)
+    let dng_btn = huiyu_ui_kit.btn_danger_style(mut v, p)
+    let ok_pill = huiyu_ui_kit.pill_style(mut v, p.success, p.on_primary)
+    let nene_pill = huiyu_ui_kit.pill_style(mut v, p.nene, p.on_primary)
+    let warn_pill = huiyu_ui_kit.pill_style(mut v, p.warning, p.on_primary)
+    let tab_cat = huiyu_ui_kit.btn_nav_style(mut v, p, s.studio.active_tab == .Catalog)
+    let tab_gal = huiyu_ui_kit.btn_nav_style(mut v, p, s.studio.active_tab == .Gallery)
+    let tab_chat = huiyu_ui_kit.btn_nav_style(mut v, p, s.studio.active_tab == .Chat)
+    let tab_rel = huiyu_ui_kit.btn_nav_style(mut v, p, s.studio.active_tab == .Relations)
+    let tab_vid = huiyu_ui_kit.btn_nav_style(mut v, p, s.studio.active_tab == .VideoSettings)
+
+    let art_mat_st = v.style(ui.Style {
+        bg: .Some(p.art_stage),
+        corners: .Squircle,
+        radius: huiyu_ui_kit.RADIUS_MD,
+        pad: ui.Insets.all(6.0),
+        border_w: 1.0,
+        border: .Some(p.border_soft),
+        clip_children: true,
+        animate: true,
+    })
+
+    v.col("stu_root", ui.Box { h: .Fill, gap: 12.0, style: root_st }) { mut v =>
+        draw_chrome(s, .Studio, huiyu_ui_kit.tr(loc, .WinStudio), mut v)
+
+        // Galgame Gradient Stage Banner
+        v.row("hero_stage", ui.Box { align: .Center, gap: 14.0, style: hero_st }) { mut v =>
+            v.col("hero_left", ui.Box { gap: 4.0 }) { mut v =>
+                v.row("hero_top", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                    v.text("hero_t", huiyu_ui_kit.tr(loc, .AppTitle), h1_st)
+                    v.text("hero_b", "D3D12 · DirectWrite", nene_pill)
+                }
+                v.text("hero_sub", huiyu_ui_kit.tr(loc, .HeroTagline), lbl_st)
+            }
+            v.space()
+            v.button_styled("stu_ref", huiyu_ui_kit.tr(loc, .Refresh), sec_btn, .RefreshNow)
+        }
+
+        // Animated Route Navigation Strip
+        v.row("stu_tabs", ui.Box { gap: 6.0, align: .Center }) { mut v =>
+            v.button_styled("tab_cat", huiyu_ui_kit.tr(loc, .TabCatalog), tab_cat, .SetStudioTab(.Catalog))
+            v.button_styled("tab_gal", huiyu_ui_kit.tr(loc, .TabGallery), tab_gal, .SetStudioTab(.Gallery))
+            v.button_styled("tab_chat", huiyu_ui_kit.tr(loc, .TabChat), tab_chat, .SetStudioTab(.Chat))
+            v.button_styled("tab_rel", huiyu_ui_kit.tr(loc, .TabRelations), tab_rel, .SetStudioTab(.Relations))
+            v.button_styled("tab_vid", huiyu_ui_kit.tr(loc, .TabVideoSettings), tab_vid, .SetStudioTab(.VideoSettings))
+        }
+
+        match s.studio.active_tab {
+            .Catalog => {
+                v.col("route_cat", ui.Box { h: .Fill, gap: 10.0, style: card_st }) { mut v =>
+                    v.row("cat_bar", ui.Box { gap: 8.0, align: .Center }) { mut v =>
+                        v.field("cat_q", huiyu_ui_kit.tr(loc, .CatalogSearchPlaceholder), s.studio.catalog_query, ui.FieldSpec {}, |move q| { Msg.SetCatalogQuery(move q) })
+                        v.button_styled("cat_go", huiyu_ui_kit.tr(loc, .BtnSearch), pri_btn, .SearchCatalog)
+                        v.button_styled("cat_prev", huiyu_ui_kit.tr(loc, .BtnPrevPage), sec_btn, .CatalogPrevPage)
+                        v.text("cat_pg", "P${s.studio.catalog_page} (${s.studio.catalog_hits_summary})", lbl_st)
+                        v.button_styled("cat_next", huiyu_ui_kit.tr(loc, .BtnNextPage), sec_btn, .CatalogNextPage)
+                    }
+                    v.row("cat_split", ui.Box { h: .Fill, gap: 12.0, align: .Start }) { mut v =>
+                        // Left scrollable 4-column character grid (full 20 items/page)
+                        v.scroll("cat_scroll", ui.Box { w: .Fill, h: .Fixed(380.0), gap: 10.0 }) { mut v =>
+                            let total_n = s.studio.catalog_items.len()
+                            let row_idx: u64 = 0u64
+                            while row_idx * 4u64 < total_n {
+                                let base = row_idx * 4u64
+                                v.row("crow_${row_idx}", ui.Box { gap: 10.0, align: .Start }) { mut v =>
+                                    for c in 0u64..4u64 {
+                                        let i = base + c
+                                        if i < total_n {
+                                            let item = s.studio.catalog_items[i]
+                                            v.col("ci_${i}", ui.Box { w: .Fixed(158.0), gap: 6.0, style: elev_st }) { mut v =>
+                                                if !item.thumb_tex.is_none() {
+                                                    v.col("cmat_${i}", ui.Box { style: art_mat_st }) { mut v =>
+                                                        v.image("cimg_${i}", ui.Size { w: 132.0, h: 150.0 }, item.thumb_tex)
+                                                    }
+                                                }
+                                                v.button_styled(
+                                                    "csel_${i}",
+                                                    item.name,
+                                                    if i == s.studio.selected_catalog_ix { pri_btn } else { sec_btn },
+                                                    .SelectCatalogItem(i),
+                                                )
+                                                if !item.series.is_empty() {
+                                                    v.text("cser_${i}", item.series, lbl_st)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                row_idx += 1u64
+                            }
+                        }
+                        // Right detail card for selected character
+                        v.col("cat_detail", ui.Box { w: .Fixed(260.0), gap: 8.0, style: elev_st }) { mut v =>
+                            v.text("cd_h", huiyu_ui_kit.tr(loc, .DetailPanelTitle), h2_st)
+                            if s.studio.selected_catalog_ix < s.studio.catalog_items.len() {
+                                let sel = s.studio.catalog_items[s.studio.selected_catalog_ix]
+                                if !sel.thumb_tex.is_none() {
+                                    v.col("cd_mat", ui.Box { style: art_mat_st }) { mut v =>
+                                        v.image("cd_img", ui.Size { w: 196.0, h: 220.0 }, sel.thumb_tex)
+                                    }
+                                }
+                                v.text("cd_name", "${sel.name} (${sel.id})", h2_st)
+                                if !sel.series.is_empty() {
+                                    v.text("cd_ser", sel.series, lbl_st)
+                                }
+                                if !sel.tags.is_empty() {
+                                    v.text("cd_tags", sel.tags, lbl_st)
+                                }
+                                v.row("cd_acts", ui.Box { gap: 8.0 }) { mut v =>
+                                    v.button_styled("cd_use", huiyu_ui_kit.tr(loc, .BtnApplyQuickGen), pri_btn, .ApplyCatalogToQuickGen(s.studio.selected_catalog_ix))
+                                    v.button_styled("cd_rel", huiyu_ui_kit.tr(loc, .BtnViewRelations), sec_btn, .OpenCatalogRelations(s.studio.selected_catalog_ix))
+                                }
+                            } else {
+                                v.text("cd_none", "—", lbl_st)
+                            }
+                        }
+                    }
+                }
+            }
+            .Gallery => {
+                v.col("route_gal", ui.Box { h: .Fill, gap: 10.0, style: card_st }) { mut v =>
+                    v.row("gal_hdr", ui.Box { gap: 8.0, align: .Center }) { mut v =>
+                        v.text("gal_h", "${huiyu_ui_kit.tr(loc, .GalleryCountLabel)}: ${s.studio.gallery_summary}", h2_st)
+                        v.space()
+                        v.button_styled("g_zoom", "${huiyu_ui_kit.tr(loc, .BtnZoom)} ${zoom_label(s.studio.gallery_zoom_ix)}", sec_btn, .CycleGalleryZoom)
+                        v.button_styled("g_mosr", huiyu_ui_kit.tr(loc, .BtnUpscaleMosr), sec_btn, .UpscaleMosr)
+                        v.button_styled("g_sv2", huiyu_ui_kit.tr(loc, .BtnUpscaleSeedvr2), pri_btn, .UpscaleSeedvr2)
+                        v.button_styled("g_del", huiyu_ui_kit.tr(loc, .BtnDelete), dng_btn, .DeleteSelectedArtwork)
+                    }
+                    if s.studio.gallery_auth_required {
+                        v.text("gal_auth", huiyu_ui_kit.tr(loc, .GalleryAuthNeeded), warn_pill)
+                    } else if s.studio.artworks.is_empty() {
+                        v.text("gal_empty", huiyu_ui_kit.tr(loc, .GalleryEmpty), lbl_st)
+                    } else {
+                        let sz = zoom_px(s.studio.gallery_zoom_ix)
+                        v.scroll("gal_scroll", ui.Box { w: .Fill, h: .Fixed(380.0), gap: 10.0 }) { mut v =>
+                            let total_a = s.studio.artworks.len()
+                            let r_ix: u64 = 0u64
+                            while r_ix * 4u64 < total_a {
+                                let base = r_ix * 4u64
+                                v.row("grow_${r_ix}", ui.Box { gap: 10.0, align: .Start }) { mut v =>
+                                    for c in 0u64..4u64 {
+                                        let i = base + c
+                                        if i < total_a {
+                                            let art = s.studio.artworks[i]
+                                            v.col("art_${i}", ui.Box { gap: 6.0, style: elev_st }) { mut v =>
+                                                if !art.thumb_tex.is_none() {
+                                                    v.col("amat_${i}", ui.Box { style: art_mat_st }) { mut v =>
+                                                        v.image("aimg_${i}", ui.Size { w: sz, h: sz }, art.thumb_tex)
+                                                    }
+                                                }
+                                                v.button_styled("asel_${i}", "${art.width}×${art.height}", if i == s.studio.selected_art_ix { pri_btn } else { sec_btn }, .SelectArtwork(i))
+                                            }
+                                        }
+                                    }
+                                }
+                                r_ix += 1u64
+                            }
+                        }
+                    }
+                }
+            }
+            .Chat => {
+                let user_bub = v.style(ui.Style {
+                    bg: .Some(p.accent_soft),
+                    color: .Some(p.text_primary),
+                    corners: .Squircle,
+                    radius: huiyu_ui_kit.RADIUS_MD,
+                    pad: ui.Insets.xy(12.0, 8.0),
+                    border_w: 1.0,
+                    border: .Some(p.accent),
+                    font: ui.Font.sized(13.0, ui.FACE_REGULAR),
+                    animate: true,
+                    fade_enter: true,
+                    enter_dy: 8.0,
+                })
+                let ai_bub = v.style(ui.Style {
+                    bg: .Some(p.bg_elevated),
+                    color: .Some(p.text_reading),
+                    corners: .Squircle,
+                    radius: huiyu_ui_kit.RADIUS_MD,
+                    pad: ui.Insets.xy(12.0, 8.0),
+                    border_w: 1.0,
+                    border: .Some(p.border_soft),
+                    font: ui.Font.sized(13.0, ui.FACE_REGULAR),
+                    animate: true,
+                    fade_enter: true,
+                    enter_dy: 8.0,
+                })
+                v.col("route_chat", ui.Box { h: .Fill, gap: 10.0, style: card_st }) { mut v =>
+                    v.row("chat_tiles", ui.Box { gap: 10.0 }) { mut v =>
+                        huiyu_ui_kit.metric_tile(mut v, "t_cards", p, huiyu_ui_kit.tr(loc, .ChatCardsLabel), "${s.studio.chat_cards_count}", "/api/chat/cards")
+                        huiyu_ui_kit.metric_tile(mut v, "t_chat", p, huiyu_ui_kit.tr(loc, .ChatStatusLabel), s.studio.chat_status, "/api/chat-status")
+                        huiyu_ui_kit.metric_tile(mut v, "t_voice", p, huiyu_ui_kit.tr(loc, .VoiceStatusLabel), s.studio.voice_status, if !s.studio.voice_last_msg.is_empty() { s.studio.voice_last_msg } else { "POST /api/tts -> winmm" })
+                    }
+                    v.row("chat_split", ui.Box { h: .Fill, gap: 12.0, align: .Start }) { mut v =>
+                        // Left scrollable character card selector (up to 24 cards)
+                        v.scroll("card_scroll", ui.Box { w: .Fixed(220.0), h: .Fixed(300.0), gap: 6.0 }) { mut v =>
+                            for i in 0u64..s.studio.chat_cards.len() {
+                                let c = s.studio.chat_cards[i]
+                                v.row("cc_${i}", ui.Box { gap: 6.0, align: .Center }) { mut v =>
+                                    if !c.avatar_tex.is_none() {
+                                        v.image("cav_${i}", ui.Size { w: 32.0, h: 32.0 }, c.avatar_tex)
+                                    }
+                                    v.button_styled("cs_${i}", c.name, if i == s.studio.selected_card_ix { pri_btn } else { sec_btn }, .SelectChatCard(i))
+                                }
+                            }
+                        }
+                        // Right scrollable conversation + voice playback controls
+                        v.col("chat_main", ui.Box { w: .Fill, gap: 8.0 }) { mut v =>
+                            v.row("v_ctrls", ui.Box { gap: 8.0, align: .Center }) { mut v =>
+                                v.button_styled("v_play", huiyu_ui_kit.tr(loc, .BtnPlayVoice), sec_btn, .PlayVoiceSample)
+                                v.button_styled("v_stop", huiyu_ui_kit.tr(loc, .BtnStopVoice), dng_btn, .StopVoice)
+                                if !s.studio.voice_last_msg.is_empty() {
+                                    v.text("v_msg", s.studio.voice_last_msg, lbl_st)
+                                }
+                            }
+                            v.scroll("chat_scroll", ui.Box { w: .Fill, h: .Fixed(220.0), gap: 6.0 }) { mut v =>
+                                for i in 0u64..s.studio.chat_history.len() {
+                                    let b = s.studio.chat_history[i]
+                                    let is_u = b.role == "user"
+                                    v.text("cb_${i}", "${b.role}: ${b.text}", if is_u { user_bub } else { ai_bub })
+                                }
+                            }
+                            v.row("chat_in_row", ui.Box { gap: 8.0, align: .Center }) { mut v =>
+                                v.field("chat_in", huiyu_ui_kit.tr(loc, .ChatPromptPlaceholder), s.studio.chat_input, ui.FieldSpec {}, |move t| { Msg.SetChatInput(move t) })
+                                v.button_styled("chat_go", huiyu_ui_kit.tr(loc, .BtnSendChat), pri_btn, .SendChat)
+                            }
+                        }
+                    }
+                }
+            }
+            .Relations => {
+                v.col("route_rel", ui.Box { gap: 10.0 }) { mut v =>
+                    v.row("rel_bar", ui.Box { gap: 8.0, align: .Center, style: elev_st }) { mut v =>
+                        v.text("rel_h", if !s.studio.rel_work_title.is_empty() { "${huiyu_ui_kit.tr(loc, .RelGraphTitle)} · ${s.studio.rel_work_title}" } else { huiyu_ui_kit.tr(loc, .RelGraphTitle) }, h2_st)
+                        v.space()
+                        v.field("rel_in", huiyu_ui_kit.tr(loc, .RelCharPlaceholder), s.studio.rel_query_input, ui.FieldSpec {}, |move q| { Msg.SetRelQuery(move q) })
+                        v.button_styled("rel_go", huiyu_ui_kit.tr(loc, .BtnLoadRelations), pri_btn, .LoadRelationsNow)
+                        v.text("rel_st", s.studio.rel_status, lbl_st)
+                    }
+                    if s.studio.graph_nodes.is_empty() {
+                        v.col("rel_empty_c", ui.Box { style: card_st }) { mut v =>
+                            v.text("rel_empty", huiyu_ui_kit.tr(loc, .RelNoGraphHint), lbl_st)
+                        }
+                    } else {
+                        huiyu_ui_kit.render_relation_graph(
+                            mut v,
+                            "rel_graph",
+                            p,
+                            s.studio.graph_nodes.view_of(),
+                            s.studio.graph_edges.view_of(),
+                            s.studio.selected_graph_node,
+                            |id| { Msg.SelectGraphNode(id.clone()) },
+                        )
+                    }
+                }
+            }
+            .VideoSettings => {
+                v.col("route_vid", ui.Box { gap: 12.0, style: card_st }) { mut v =>
+                    v.row("vid_hdr", ui.Box { align: .Center, gap: 8.0 }) { mut v =>
+                        v.text("vid_h", huiyu_ui_kit.tr(loc, .TabVideoSettings), h2_st)
+                        v.space()
+                        v.text("dual_pill", huiyu_ui_kit.tr(loc, .BtnFallbackWebview), ok_pill)
+                    }
+                    huiyu_ui_kit.kv_row(mut v, "v_eng", p, huiyu_ui_kit.tr(loc, .VideoEngineLabel), s.studio.video_status)
+                    huiyu_ui_kit.kv_row(mut v, "v_jobs", p, huiyu_ui_kit.tr(loc, .VideoJobsLabel), s.studio.video_jobs_summary)
+                    v.row("v_acts", ui.Box { gap: 8.0 }) { mut v =>
+                        v.button_styled("v_test", huiyu_ui_kit.tr(loc, .BtnNvencSelfTest), pri_btn, .TriggerVideoSelfTest)
+                    }
+                    v.text("v_note", huiyu_ui_kit.tr(loc, .SettingsRouteNote), lbl_st)
+                }
+            }
+        }
+
+        if !s.toast_msg.is_empty() {
+            huiyu_ui_kit.toast_banner(mut v, "stu_toast", p, s.toast_msg)
+        }
+    }
+}
+
+pub fn draw_window(win: WinId, s: AppState, mut v: ui.View<Msg>) {
+    match win {
+        .Monitor => draw_monitor(s, mut v)
+        .QuickGen => draw_quickgen(s, mut v)
+        .Resources => draw_resources(s, mut v)
+        .Studio => draw_studio(s, mut v)
+    }
+}

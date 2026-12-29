@@ -1,0 +1,1112 @@
+namespace huiyu_sqlite_ffi
+
+/// Production catalog read queries matching `runtime-rs/crates/huiyu-catalog`
+/// (`Catalog::get`, `Catalog::query_page`, `Catalog::character_relations`, `Catalog::character_blueprints`).
+const SQL_PAGE_COLUMNS: str =
+    "kind, id, revision, sort_order, created_at, updated_at, title, character_id, category, rating"
+
+const SQL_VERSION: str = "SELECT value FROM catalog_meta WHERE key = 'version'"
+const SQL_RECORD_FULL: str =
+    "SELECT kind, id, revision, sort_order, created_at, updated_at, payload FROM content_records WHERE kind = ?1 AND id = ?2 AND deleted = 0"
+const SQL_RELATIONS_SELF: str =
+    "SELECT json_extract(payload, '$.profile.relationshipGraph'), COALESCE(json_extract(payload, '$.profile.source'), ''), COALESCE(json_extract(payload, '$.popular.franchise'), ''), COALESCE(json_extract(payload, '$.profile.name'), ''), COALESCE(json_extract(payload, '$.popular.originalName'), ''), COALESCE(json_extract(payload, '$.profile.alias'), ''), COALESCE(json_extract(payload, '$.popular.aliases'), '') FROM content_records WHERE kind = 'character' AND id = ?1 AND deleted = 0"
+const SQL_RELATIONS_SCAN: str =
+    "SELECT id, json_extract(payload, '$.profile.relationshipGraph'), COALESCE(json_extract(payload, '$.profile.source'), ''), COALESCE(json_extract(payload, '$.popular.franchise'), '') FROM content_records WHERE kind = 'character' AND deleted = 0 AND json_type(payload, '$.profile.relationshipGraph') = 'object' ORDER BY sort_order, id"
+const SQL_BLUEPRINTS_BY_CHAR: str =
+    "SELECT payload FROM content_records WHERE kind = 'blueprint' AND character_id = ?1 AND deleted = 0 ORDER BY sort_order, id"
+const SQL_CHAR_PAYLOAD: str =
+    "SELECT payload FROM content_records WHERE kind = 'character' AND id = ?1 AND deleted = 0"
+const SQL_OUTFITS_BY_CHAR: str =
+    "SELECT payload FROM content_records WHERE kind = 'outfit' AND character_id = ?1 AND deleted = 0 ORDER BY sort_order, id"
+const SQL_DOCUMENT_PAYLOAD: str =
+    "SELECT payload FROM content_records WHERE kind = 'document' AND id = ?1 AND deleted = 0"
+const SQL_PROJ_CHAT_DIR: str =
+    "SELECT json_object('id', payload->>'$.profile.id', 'portrait', json_object('image', payload->>'$.profile.portrait.image'), 'source', payload->>'$.profile.source', 'alias', payload->'$.profile.alias', 'franchise', payload->>'$.popular.franchise', 'aliases', payload->'$.popular.aliases', 'originalName', payload->>'$.popular.originalName') FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile.id')='text' ORDER BY sort_order,id"
+const SQL_PROJ_CHAR_ARCHIVE: str =
+    "SELECT payload FROM content_records WHERE kind='character' AND deleted=0 ORDER BY sort_order,id"
+const SQL_PROJ_CHAR_CHAT: str =
+    "SELECT json_object('id', payload->>'$.profile.id', 'name', payload->>'$.profile.name', 'bg_story', payload->>'$.profile.bg_story', 'personality', payload->'$.profile.personality', 'likes', payload->'$.profile.likes', 'speech', payload->'$.profile.speech', 'identity', payload->'$.profile.identity', 'portrait', payload->'$.profile.portrait', 'source', payload->>'$.profile.source', 'alias', payload->'$.profile.alias', 'franchise', payload->>'$.popular.franchise', 'aliases', payload->'$.popular.aliases', 'originalName', payload->>'$.popular.originalName') FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile.id')='text' ORDER BY sort_order,id"
+const SQL_PROJ_CHAR_DRAWING: str =
+    "SELECT CASE WHEN payload->>'$.profile.type' = 'popular' THEN json_object('id', payload->>'$.profile.id', 'accent_color', payload->>'$.profile.accent_color') ELSE payload->'$.profile' END FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile.id')='text' ORDER BY sort_order,id"
+const SQL_PROJ_POPULAR_DIR: str =
+    "SELECT json_object('id', payload->>'$.popular.id', 'displayName', payload->>'$.popular.displayName', 'originalName', payload->>'$.popular.originalName', 'franchise', payload->>'$.popular.franchise', 'aliases', payload->'$.popular.aliases', 'characterTokens', payload->'$.popular.characterTokens', 'portraitPending', json(CASE WHEN payload->>'$.profile.portrait.image'='../assets/characters/portrait-pending.svg' THEN 'true' ELSE 'false' END)) FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.popular')='object' ORDER BY sort_order,id"
+const SQL_PROJ_CHARACTERS: str =
+    "SELECT payload->'$.profile' FROM content_records WHERE kind='character' AND deleted=0 AND json_type(payload,'$.profile') IS NOT NULL ORDER BY sort_order,id"
+const SQL_PROJ_SCENE_BLUEPRINTS: str =
+    "SELECT payload FROM content_records WHERE kind='blueprint' AND deleted=0 ORDER BY sort_order,id"
+const SQL_PROJ_SCENE_TITLES: str =
+    "SELECT json_object('id', id, 'title', title) FROM content_records WHERE kind='scene' AND deleted=0 ORDER BY sort_order,id"
+const SQL_PROJ_SCENES_ALL: str =
+    "SELECT json_set(payload, '$.sortOrder', sort_order, '$.createdAt', created_at, '$.updatedAt', updated_at) FROM content_records WHERE kind='scene' AND deleted=0 ORDER BY sort_order,id"
+const SQL_PROJ_SCENES_BY_CHAR: str =
+    "SELECT json_set(payload, '$.sortOrder', sort_order, '$.createdAt', created_at, '$.updatedAt', updated_at) FROM content_records WHERE kind='scene' AND deleted=0 AND character_id=?1 ORDER BY sort_order,id"
+
+pub fn exec_kind_counts_stmt(mut stmt: SqliteStmt) -> Vec<KindCount> needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    let out = Vec.new<KindCount>()
+    while stmt.step()? == SQLITE_ROW {
+        out.push(KindCount {
+            kind: stmt.col_text(0i32)?,
+            deleted: stmt.col_i64(1i32),
+            count: stmt.col_i64(2i32),
+        })
+    }
+    out
+}
+
+pub fn exec_record_by_pk_stmt(mut stmt: SqliteStmt, kind: str, id: str) -> Option<RecordHeader> needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, kind)?
+    stmt.bind_text(2i32, id)?
+    if stmt.step()? != SQLITE_ROW {
+        return .None
+    }
+    .Some(RecordHeader {
+        id: stmt.col_text(0i32)?,
+        title: stmt.col_text(1i32)?,
+        category: stmt.col_text(2i32)?,
+        rating: stmt.col_text(3i32)?,
+        revision: stmt.col_i64(4i32),
+        payload_len: stmt.col_i64(5i32),
+    })
+}
+
+pub fn exec_character_page_stmt(mut stmt: SqliteStmt, limit: i64, offset: i64) -> Vec<RecordHeader> needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, "character")?
+    stmt.bind_i64(2i32, limit)?
+    stmt.bind_i64(3i32, offset)?
+    let out = Vec.new<RecordHeader>()
+    while stmt.step()? == SQLITE_ROW {
+        out.push(RecordHeader {
+            id: stmt.col_text(0i32)?,
+            title: stmt.col_text(1i32)?,
+            category: stmt.col_text(2i32)?,
+            rating: stmt.col_text(3i32)?,
+            revision: stmt.col_i64(4i32),
+            payload_len: stmt.col_i64(5i32),
+        })
+    }
+    out
+}
+
+pub fn exec_fts_search_stmt(mut stmt: SqliteStmt, clause: str, trimmed: str, limit: i64) -> Vec<FtsMatch> needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, clause)?
+    stmt.bind_text(2i32, trimmed)?
+    stmt.bind_i64(3i32, limit)?
+    let out = Vec.new<FtsMatch>()
+    while stmt.step()? == SQLITE_ROW {
+        out.push(FtsMatch {
+            kind: stmt.col_text(0i32)?,
+            id: stmt.col_text(1i32)?,
+            title: stmt.col_text(2i32)?,
+        })
+    }
+    out
+}
+
+pub fn exec_instr_search_stmt(mut stmt: SqliteStmt, trimmed: str, limit: i64) -> Vec<FtsMatch> needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, trimmed)?
+    stmt.bind_i64(2i32, limit)?
+    let out = Vec.new<FtsMatch>()
+    while stmt.step()? == SQLITE_ROW {
+        out.push(FtsMatch {
+            kind: stmt.col_text(0i32)?,
+            id: stmt.col_text(1i32)?,
+            title: stmt.col_text(2i32)?,
+        })
+    }
+    out
+}
+
+pub fn exec_version_stmt(mut stmt: SqliteStmt) -> i64 needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    if stmt.step()? != SQLITE_ROW {
+        return 0i64
+    }
+    let text = stmt.col_text(0i32)?
+    std.num.parse_i64(text) ?? 0i64
+}
+
+pub fn exec_record_full_stmt(mut stmt: SqliteStmt, kind: str, id: str) -> Option<FullRecord> needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, kind)?
+    stmt.bind_text(2i32, id)?
+    if stmt.step()? != SQLITE_ROW {
+        return .None
+    }
+    .Some(FullRecord {
+        kind: stmt.col_text(0i32)?,
+        id: stmt.col_text(1i32)?,
+        revision: stmt.col_i64(2i32),
+        sort_order: stmt.col_i64(3i32),
+        created_at: stmt.col_opt_text(4i32)?,
+        updated_at: stmt.col_opt_text(5i32)?,
+        payload_json: stmt.col_text(6i32)?,
+    })
+}
+
+pub fn exec_blueprints_stmt(mut stmt: SqliteStmt, id: str) -> Vec<str> needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, id)?
+    let out = Vec.new<str>()
+    while stmt.step()? == SQLITE_ROW {
+        out.push(stmt.col_text(0i32)?)
+    }
+    out
+}
+
+priv fn read_page_item(stmt: SqliteStmt) -> CatalogPageItem needs { Sqlite3Native } fails { SqliteError } {
+    CatalogPageItem {
+        kind: stmt.col_text(0i32)?,
+        id: stmt.col_text(1i32)?,
+        revision: stmt.col_i64(2i32),
+        sort_order: stmt.col_i64(3i32),
+        created_at: stmt.col_opt_text(4i32)?,
+        updated_at: stmt.col_opt_text(5i32)?,
+        title: stmt.col_text(6i32)?,
+        character_id: stmt.col_text(7i32)?,
+        category: stmt.col_text(8i32)?,
+        rating: stmt.col_text(9i32)?,
+    }
+}
+
+pub fn exec_browse_count_kind_stmt(mut stmt: SqliteStmt, kind: str) -> i64 needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, kind)?
+    if stmt.step()? == SQLITE_ROW { stmt.col_i64(0i32) } else { 0i64 }
+}
+
+pub fn exec_browse_page_kind_stmt(mut stmt: SqliteStmt, kind: str, limit: i64, offset: i64) -> Vec<CatalogPageItem> needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, kind)?
+    stmt.bind_i64(2i32, limit)?
+    stmt.bind_i64(3i32, offset)?
+    let out = Vec.new<CatalogPageItem>()
+    while stmt.step()? == SQLITE_ROW {
+        out.push(read_page_item(stmt)?)
+    }
+    out
+}
+
+pub fn query_record_full(mut db: SqliteDb, kind: str, id: str) -> Option<FullRecord> needs { Sqlite3Native } fails { SqliteError } {
+    let stmt = db.prepare(SQL_RECORD_FULL)?
+    defer SqliteStmt.finalize(move stmt)
+    exec_record_full_stmt(mut stmt, kind, id)?
+}
+
+pub fn query_catalog_version(mut db: SqliteDb) -> i64 needs { Sqlite3Native } fails { SqliteError } {
+    let stmt = db.prepare(SQL_VERSION)?
+    defer SqliteStmt.finalize(move stmt)
+    exec_version_stmt(mut stmt)?
+}
+
+pub fn query_character_blueprints(mut db: SqliteDb, id: str) -> BlueprintsResult needs { Sqlite3Native } fails { SqliteError } {
+    db.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try db.exec("ROLLBACK")
+        }
+    }
+    let version = query_catalog_version(mut db)?
+    let stmt = db.prepare(SQL_BLUEPRINTS_BY_CHAR)?
+    defer SqliteStmt.finalize(move stmt)
+    let blueprints_json = exec_blueprints_stmt(mut stmt, id)?
+    db.exec("COMMIT")?
+    committed = true
+    BlueprintsResult { version, blueprints_json }
+}
+
+priv fn split_whitespace_terms(s: str) -> Vec<str> {
+    let bs = std.bytes.of_str(s)
+    let n = bs.len()
+    let out = Vec.new<str>()
+    let i: u64 = 0u64
+    while i < n {
+        while i < n && (bs[i] == ' ' || bs[i] == '\t' || bs[i] == '\r' || bs[i] == '\n') {
+            i += 1u64
+        }
+        let start = i
+        while i < n && bs[i] != ' ' && bs[i] != '\t' && bs[i] != '\r' && bs[i] != '\n' {
+            i += 1u64
+        }
+        if i > start {
+            let tok = s[start..i].clone()
+            if !out.contains(tok) {
+                out.push(tok)
+            }
+        }
+    }
+    out
+}
+
+priv fn count_utf8_chars(s: str) -> u64 {
+    let bs = std.bytes.of_str(s)
+    let n = bs.len()
+    let pos: u64 = 0u64
+    let cnt: u64 = 0u64
+    while pos < n {
+        cnt += 1u64
+        pos += utf8_char_width(bs[pos])
+    }
+    cnt
+}
+
+priv fn page_for_total(requested: i64, size: i64, total: i64) -> i64 {
+    let max_page = if total <= 0i64 { 1i64 } else { 1i64 + (total - 1i64) / size }
+    if requested < max_page { requested } else { max_page }
+}
+
+pub fn sort_order_sql(sort: str, has_search: bool) -> Option<str> {
+    if sort == "" || sort == "order" {
+        .Some("sort_order, id")
+    } else if sort == "title" {
+        .Some("title COLLATE NOCASE, sort_order, id")
+    } else if sort == "newest" {
+        .Some("created_at DESC, sort_order, id")
+    } else if sort == "updated" {
+        .Some("updated_at DESC, sort_order, id")
+    } else if sort == "id" {
+        .Some("id")
+    } else if sort == "relevance" {
+        if has_search {
+            .Some("CASE WHEN lower(title)=? THEN 0 WHEN instr(lower(title),?)=1 THEN 1 WHEN instr(lower(title),?)>0 THEN 2 ELSE 3 END, sort_order, id")
+        } else {
+            .Some("sort_order, id")
+        }
+    } else {
+        .None
+    }
+}
+
+/// Filtered, sorted, FTS5-narrowed paginated browse matching `runtime-rs/crates/huiyu-catalog/src/catalog/query.rs`.
+pub fn query_catalog_filtered_with_version(mut db: SqliteDb, version: i64, filter: CatalogFilter) -> CatalogPageResult needs { Sqlite3Native } fails { SqliteError } {
+    let page = if filter.page < 1i64 { 1i64 } else { filter.page }
+    let size = if filter.page_size < 1i64 { 1i64 } else if filter.page_size > 100i64 { 100i64 } else { filter.page_size }
+    let search = std.text.lower(filter.search.trim())
+    let has_search = !search.is_empty()
+    let order = match sort_order_sql(filter.sort, has_search) {
+        .Some(o) => o
+        .None => fail SqliteError { code: -10i32, message: "invalid sort order: ${filter.sort}" }
+    }
+    let is_media = filter.kind == "media"
+    let where_sql = if is_media { "kind IN (?,?) AND deleted=0" } else { "kind=? AND deleted=0" }
+    let bind_texts = Vec.new<str>()
+    if is_media {
+        bind_texts.push("scene")
+        bind_texts.push("blueprint")
+    } else {
+        bind_texts.push(filter.kind.clone())
+    }
+
+    if has_search {
+        let terms = split_whitespace_terms(search)
+        let best_term = ""
+        let best_len: u64 = 0u64
+        for term in terms {
+            where_sql.push(" AND instr(search_text,?)>0")
+            bind_texts.push(term.clone())
+            if count_utf8_chars(term) >= 3u64 && term.len() > best_len {
+                best_len = term.len()
+                best_term = term.clone()
+            }
+        }
+        if !best_term.is_empty() {
+            if fts5_trigram_clause(best_term) is .Some(clause) {
+                where_sql.push(" AND rowid IN (SELECT rowid FROM catalog_search WHERE catalog_search MATCH ?)")
+                bind_texts.push(clause)
+            }
+        }
+    }
+    if !filter.character.is_empty() {
+        where_sql.push(" AND character_id=?")
+        bind_texts.push(filter.character.clone())
+    }
+    if !filter.category.is_empty() {
+        where_sql.push(" AND category=?")
+        bind_texts.push(filter.category.clone())
+    }
+    if !filter.rating.is_empty() {
+        where_sql.push(" AND rating=?")
+        bind_texts.push(filter.rating.clone())
+    }
+
+    let count_sql = "SELECT count(*) FROM content_records WHERE ${where_sql}"
+    let count_stmt = db.prepare(count_sql)?
+    defer SqliteStmt.finalize(move count_stmt)
+    for i in 0u64..bind_texts.len() {
+        count_stmt.bind_text((i + 1u64).to_i32(), bind_texts[i])?
+    }
+    let total = if count_stmt.step()? == SQLITE_ROW { count_stmt.col_i64(0i32) } else { 0i64 }
+    let selected_page = page_for_total(page, size, total)
+    let offset = (selected_page - 1i64) * size
+
+    let branch_limit = offset + size
+    let use_media_top_k = is_media && !(filter.sort == "relevance" && has_search) && branch_limit <= 1000i64
+    let items = Vec.with_capacity<CatalogPageItem>(size.to_u64())
+
+    if use_media_top_k {
+        // Mirror runtime-rs split single-kind top-K UNION ALL to avoid full-table temp B-tree sort.
+        let rest = where_sql[13u64..where_sql.len()].clone()
+        let page_sql = "SELECT * FROM (SELECT ${SQL_PAGE_COLUMNS} FROM content_records WHERE kind=?${rest} ORDER BY ${order} LIMIT ?) UNION ALL SELECT * FROM (SELECT ${SQL_PAGE_COLUMNS} FROM content_records WHERE kind=?${rest} ORDER BY ${order} LIMIT ?) ORDER BY ${order} LIMIT ? OFFSET ?"
+        let stmt = db.prepare(page_sql)?
+        defer SqliteStmt.finalize(move stmt)
+        let idx: i32 = 1i32
+        stmt.bind_text(idx, "scene")?
+        idx += 1i32
+        for i in 2u64..bind_texts.len() {
+            stmt.bind_text(idx, bind_texts[i])?
+            idx += 1i32
+        }
+        stmt.bind_i64(idx, branch_limit)?
+        idx += 1i32
+        stmt.bind_text(idx, "blueprint")?
+        idx += 1i32
+        for i in 2u64..bind_texts.len() {
+            stmt.bind_text(idx, bind_texts[i])?
+            idx += 1i32
+        }
+        stmt.bind_i64(idx, branch_limit)?
+        idx += 1i32
+        stmt.bind_i64(idx, size)?
+        idx += 1i32
+        stmt.bind_i64(idx, offset)?
+        while stmt.step()? == SQLITE_ROW {
+            items.push(read_page_item(stmt)?)
+        }
+    } else {
+        let page_sql = "SELECT ${SQL_PAGE_COLUMNS} FROM content_records WHERE ${where_sql} ORDER BY ${order} LIMIT ? OFFSET ?"
+        let stmt = db.prepare(page_sql)?
+        defer SqliteStmt.finalize(move stmt)
+        let idx: i32 = 1i32
+        for i in 0u64..bind_texts.len() {
+            stmt.bind_text(idx, bind_texts[i])?
+            idx += 1i32
+        }
+        if filter.sort == "relevance" && has_search {
+            stmt.bind_text(idx, search)?
+            idx += 1i32
+            stmt.bind_text(idx, search)?
+            idx += 1i32
+            stmt.bind_text(idx, search)?
+            idx += 1i32
+        }
+        stmt.bind_i64(idx, size)?
+        idx += 1i32
+        stmt.bind_i64(idx, offset)?
+        while stmt.step()? == SQLITE_ROW {
+            items.push(read_page_item(stmt)?)
+        }
+    }
+
+    CatalogPageResult {
+        version,
+        items,
+        total,
+        page: selected_page,
+        page_size: size,
+    }
+}
+
+pub fn query_catalog_filtered(mut db: SqliteDb, filter: CatalogFilter) -> CatalogPageResult needs { Sqlite3Native } fails { SqliteError } {
+    db.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try db.exec("ROLLBACK")
+        }
+    }
+    let version = query_catalog_version(mut db)?
+    let res = query_catalog_filtered_with_version(mut db, version, filter)?
+    db.exec("COMMIT")?
+    committed = true
+    res
+}
+
+// ---------------------------------------------------------------------------
+// Character relationshipGraph lookup (1:1 parity with `views.rs::character_relations`)
+// using zero-DOM streaming `std.json.Pull` instead of full `Value` parsing.
+// ---------------------------------------------------------------------------
+
+priv fn push_unique_lower(mut list: Vec<str>, raw: str) {
+    let norm = std.text.lower(raw.trim())
+    if !norm.is_empty() && !list.contains(norm) {
+        list.push(norm)
+    }
+}
+
+priv fn append_json_string_array_lower(mut list: Vec<str>, raw_json: str) -> u64 {
+    let trimmed = raw_json.trim()
+    if !trimmed.starts_with("[") {
+        return 0u64
+    }
+    let bs = std.bytes.of_str(trimmed)
+    let p = std.json.Pull.new(bs.view_of())
+    let added: u64 = 0u64
+    try {
+        p.enter_array()?
+        while p.next_elem_kind()? is .Some(kind) {
+            if kind == .Str {
+                let s = p.read_str()?
+                let before = list.len()
+                push_unique_lower(mut list, s)
+                if list.len() > before {
+                    added += 1u64
+                }
+            } else {
+                p.skip_value()?
+            }
+        }
+        added
+    } catch {
+        std.json.Bad { .. } => added
+    }
+}
+
+/// Streaming scan of a `relationshipGraph` JSON object returning `(work_lower, mentions_any_name)`.
+/// Mirrors Rust `LightRelationshipGraph` (`MaybeStr` tolerates non-string fields without failing).
+priv fn scan_relationship_graph(raw_json: str, names: Vec<str>) -> Option<(str, bool)> {
+    let bs = std.bytes.of_str(raw_json)
+    let p = std.json.Pull.new(bs.view_of())
+    let work_lower = ""
+    let mentions = false
+    let ok = try {
+        p.enter_object()?
+        while p.next_field_key()? is .Some(key) {
+            if std.json.key_eq(key, "work") {
+                if p.peek_kind()? == .Str {
+                    work_lower = std.text.lower(p.read_str()?.trim())
+                } else {
+                    p.skip_value()?
+                }
+            } else if std.json.key_eq(key, "people") && !mentions {
+                if p.peek_kind()? == .Array {
+                    p.enter_array()?
+                    while p.next_elem_kind()? is .Some(ek) {
+                        if ek == .Object && !mentions {
+                            p.enter_object()?
+                            while p.next_field_key()? is .Some(pk) {
+                                if std.json.key_eq(pk, "id") || std.json.key_eq(pk, "name") {
+                                    if p.peek_kind()? == .Str {
+                                        let norm = std.text.lower(p.read_str()?.trim())
+                                        if !norm.is_empty() && names.contains(norm) {
+                                            mentions = true
+                                        }
+                                    } else {
+                                        p.skip_value()?
+                                    }
+                                } else if std.json.key_eq(pk, "aliases") && !mentions {
+                                    if p.peek_kind()? == .Array {
+                                        p.enter_array()?
+                                        while p.next_elem_kind()? is .Some(ak) {
+                                            if ak == .Str {
+                                                let norm = std.text.lower(p.read_str()?.trim())
+                                                if !norm.is_empty() && names.contains(norm) {
+                                                    mentions = true
+                                                }
+                                            } else {
+                                                p.skip_value()?
+                                            }
+                                        }
+                                    } else {
+                                        p.skip_value()?
+                                    }
+                                } else {
+                                    p.skip_value()?
+                                }
+                            }
+                        } else {
+                            p.skip_value()?
+                        }
+                    }
+                } else {
+                    p.skip_value()?
+                }
+            } else {
+                p.skip_value()?
+            }
+        }
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    if ok { .Some((work_lower, mentions)) } else { .None }
+}
+
+pub fn exec_character_relations_stmts(
+    version: i64,
+    mut self_stmt: SqliteStmt,
+    mut scan_stmt: SqliteStmt,
+    id: str,
+) -> Option<RelationsResult> needs { Sqlite3Native } fails { SqliteError } {
+    let source = ""
+    let franchise = ""
+    let names = Vec.new<str>()
+    push_unique_lower(mut names, id)
+    {
+        defer self_stmt.reset()
+        self_stmt.bind_text(1i32, id)?
+        if self_stmt.step()? != SQLITE_ROW {
+            return .None
+        }
+        if self_stmt.col_opt_text(0i32)? is .Some(own_graph) {
+            if own_graph.trim().starts_with("{") {
+                return .Some(RelationsResult {
+                    version,
+                    character_id: id.clone(),
+                    owner_id: .Some(id.clone()),
+                    has_graph: true,
+                    graph_json: .Some(own_graph),
+                })
+            }
+        }
+        source = std.text.lower(self_stmt.col_text(1i32)?.trim())
+        franchise = std.text.lower(self_stmt.col_text(2i32)?.trim())
+        push_unique_lower(mut names, self_stmt.col_text(3i32)?)
+        push_unique_lower(mut names, self_stmt.col_text(4i32)?)
+        let _ = append_json_string_array_lower(mut names, self_stmt.col_text(5i32)?)
+        let _ = append_json_string_array_lower(mut names, self_stmt.col_text(6i32)?)
+    }
+
+    let matched_owner: Option<str> = .None
+    let matched_graph: Option<str> = .None
+    let fallback_owner: Option<str> = .None
+    let fallback_graph: Option<str> = .None
+    {
+        defer scan_stmt.reset()
+        while scan_stmt.step()? == SQLITE_ROW {
+            let raw_graph = scan_stmt.col_text(1i32)?
+            let scanned = scan_relationship_graph(raw_graph, names)
+            let .Some((graph_work, mentions_person)) = scanned else { continue }
+            let row_source = std.text.lower(scan_stmt.col_text(2i32)?.trim())
+            let row_franchise = std.text.lower(scan_stmt.col_text(3i32)?.trim())
+            let same_work = (!source.is_empty() && (row_source == source || graph_work == source))
+                || (!franchise.is_empty() && (row_franchise == franchise || graph_work == franchise))
+            if mentions_person && same_work {
+                matched_owner = .Some(scan_stmt.col_text(0i32)?)
+                matched_graph = .Some(raw_graph)
+                break
+            }
+            if matched_owner.is_none() && mentions_person {
+                matched_owner = .Some(scan_stmt.col_text(0i32)?)
+                matched_graph = .Some(raw_graph)
+            } else if fallback_owner.is_none() && same_work {
+                fallback_owner = .Some(scan_stmt.col_text(0i32)?)
+                fallback_graph = .Some(raw_graph)
+            }
+        }
+    }
+
+    if matched_owner is .Some(owner) {
+        if matched_graph is .Some(graph) {
+            return .Some(RelationsResult {
+                version,
+                character_id: id.clone(),
+                owner_id: .Some(owner),
+                has_graph: true,
+                graph_json: .Some(graph),
+            })
+        }
+    }
+    if fallback_owner is .Some(owner) {
+        if fallback_graph is .Some(graph) {
+            return .Some(RelationsResult {
+                version,
+                character_id: id.clone(),
+                owner_id: .Some(owner),
+                has_graph: true,
+                graph_json: .Some(graph),
+            })
+        }
+    }
+    .Some(RelationsResult {
+        version,
+        character_id: id.clone(),
+        owner_id: .None,
+        has_graph: false,
+        graph_json: .None,
+    })
+}
+
+pub fn query_character_relations(mut db: SqliteDb, id: str) -> Option<RelationsResult> needs { Sqlite3Native } fails { SqliteError } {
+    db.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try db.exec("ROLLBACK")
+        }
+    }
+    let version = query_catalog_version(mut db)?
+    let self_stmt = db.prepare(SQL_RELATIONS_SELF)?
+    defer SqliteStmt.finalize(move self_stmt)
+    let scan_stmt = db.prepare(SQL_RELATIONS_SCAN)?
+    defer SqliteStmt.finalize(move scan_stmt)
+    let res = exec_character_relations_stmts(version, mut self_stmt, mut scan_stmt, id)?
+    db.exec("COMMIT")?
+    committed = true
+    res
+}
+
+// ---------------------------------------------------------------------------
+// Character bundle (`GET /api/catalog/character?id=...`) — zero-DOM Pull extraction
+// matching `runtime-rs/crates/huiyu-catalog/src/catalog/views.rs::character_bundle`.
+// ---------------------------------------------------------------------------
+
+priv fn raw_slice_to_str(slice: [u8]) -> str {
+    try {
+        std.text.from_utf8_slice(slice)?
+    } catch {
+        std.Malformed { .. } => "null"
+    }
+}
+
+priv fn extract_character_parts(payload: str) -> (str, str) {
+    let bs = std.bytes.of_str(payload)
+    let p = std.json.Pull.new(bs.view_of())
+    let profile = "null"
+    let popular = "null"
+    let ok = try {
+        p.enter_object()?
+        while p.next_field_key()? is .Some(key) {
+            if std.json.key_eq(key, "profile") {
+                profile = raw_slice_to_str(p.read_raw()?)
+            } else if std.json.key_eq(key, "popular") {
+                popular = raw_slice_to_str(p.read_raw()?)
+            } else {
+                p.skip_value()?
+            }
+        }
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    if ok { (profile, popular) } else { ("null", "null") }
+}
+
+priv fn extract_matching_outfit(payload: str, target_id: str) -> Option<str> {
+    let bs = std.bytes.of_str(payload)
+    let p = std.json.Pull.new(bs.view_of())
+    let matched = false
+    let outfit = "null"
+    let ok = try {
+        p.enter_object()?
+        while p.next_field_key()? is .Some(key) {
+            if std.json.key_eq(key, "characterId") {
+                if p.peek_kind()? == .Str {
+                    if p.read_str()? == target_id {
+                        matched = true
+                    }
+                } else {
+                    p.skip_value()?
+                }
+            } else if std.json.key_eq(key, "outfit") {
+                outfit = raw_slice_to_str(p.read_raw()?)
+            } else {
+                p.skip_value()?
+            }
+        }
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    if ok && matched { .Some(outfit) } else { .None }
+}
+
+priv fn push_outfits_field(mut out: std.bytes.Bytes, outfits: Vec<str>) {
+    out.push_str("\"outfits\":[")
+    for i in 0u64..outfits.len() {
+        if i > 0u64 {
+            out.push_byte(',')
+        }
+        out.push_str(outfits[i])
+    }
+    out.push_byte(']')
+}
+
+priv fn inject_outfits_into_popular(move popular_raw: str, outfits: Vec<str>) -> str {
+    let trimmed = popular_raw.trim()
+    if !trimmed.starts_with("{") || !trimmed.ends_with("}") {
+        return popular_raw
+    }
+    let extra: u64 = 16u64
+    for o in outfits {
+        extra += o.len() + 1u64
+    }
+    // Fast zero-parse splice when `popular` has no pre-existing `"outfits"` key.
+    if !trimmed.contains("\"outfits\"") {
+        let inner = trimmed[0u64..(trimmed.len() - 1u64)].trim()
+        let out = std.bytes.Bytes.with_capacity(trimmed.len() + extra)
+        out.push_str(inner)
+        if inner.len() > 1u64 {
+            out.push_byte(',')
+        }
+        push_outfits_field(mut out, outfits)
+        out.push_byte('}')
+        return out.to_str() ?? popular_raw
+    }
+    // Streaming fallback if `"outfits"` already appears anywhere inside `popular`:
+    // copy all top-level keys except `"outfits"` verbatim and append the fresh array.
+    let bs = std.bytes.of_str(trimmed)
+    let p = std.json.Pull.new(bs.view_of())
+    let out = std.bytes.Bytes.with_capacity(trimmed.len() + extra)
+    out.push_byte('{')
+    let first = true
+    let ok = try {
+        p.enter_object()?
+        while p.next_field_key()? is .Some(key) {
+            if std.json.key_eq(key, "outfits") {
+                p.skip_value()?
+            } else {
+                if !first {
+                    out.push_byte(',')
+                }
+                first = false
+                out.push_byte('"')
+                out.push_bytes(key)
+                out.push_str("\":")
+                out.push_bytes(p.read_raw()?)
+            }
+        }
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    if !ok {
+        return popular_raw
+    }
+    if !first {
+        out.push_byte(',')
+    }
+    push_outfits_field(mut out, outfits)
+    out.push_byte('}')
+    out.to_str() ?? popular_raw
+}
+
+pub fn exec_character_bundle_stmts(
+    version: i64,
+    mut char_stmt: SqliteStmt,
+    mut outfit_stmt: SqliteStmt,
+    mut bp_stmt: SqliteStmt,
+    id: str,
+) -> Option<CharacterBundleResult> needs { Sqlite3Native } fails { SqliteError } {
+    let char_payload = ""
+    {
+        defer char_stmt.reset()
+        char_stmt.bind_text(1i32, id)?
+        if char_stmt.step()? != SQLITE_ROW {
+            return .None
+        }
+        char_payload = char_stmt.col_text(0i32)?
+    }
+    let (profile_json, popular_raw) = extract_character_parts(char_payload)
+    let outfits = Vec.new<str>()
+    {
+        defer outfit_stmt.reset()
+        outfit_stmt.bind_text(1i32, id)?
+        while outfit_stmt.step()? == SQLITE_ROW {
+            let row_payload = outfit_stmt.col_text(0i32)?
+            if extract_matching_outfit(row_payload, id) is .Some(o) {
+                outfits.push(o)
+            }
+        }
+    }
+    let character_json = inject_outfits_into_popular(move popular_raw, outfits)
+    let blueprints_json = exec_blueprints_stmt(mut bp_stmt, id)?
+    .Some(CharacterBundleResult {
+        version,
+        profile_json,
+        character_json,
+        blueprints_json,
+    })
+}
+
+pub fn query_character_bundle(mut db: SqliteDb, id: str) -> Option<CharacterBundleResult> needs { Sqlite3Native } fails { SqliteError } {
+    db.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try db.exec("ROLLBACK")
+        }
+    }
+    let version = query_catalog_version(mut db)?
+    let char_stmt = db.prepare(SQL_CHAR_PAYLOAD)?
+    defer SqliteStmt.finalize(move char_stmt)
+    let outfit_stmt = db.prepare(SQL_OUTFITS_BY_CHAR)?
+    defer SqliteStmt.finalize(move outfit_stmt)
+    let bp_stmt = db.prepare(SQL_BLUEPRINTS_BY_CHAR)?
+    defer SqliteStmt.finalize(move bp_stmt)
+    let res = exec_character_bundle_stmts(version, mut char_stmt, mut outfit_stmt, mut bp_stmt, id)?
+    db.exec("COMMIT")?
+    committed = true
+    res
+}
+
+// ---------------------------------------------------------------------------
+// Streaming JSON projections matching `views.rs::projection_bytes`
+// ---------------------------------------------------------------------------
+
+pub fn exec_join_json_array_stmt(
+    mut stmt: SqliteStmt,
+    prefix: str,
+    suffix: str,
+    initial_cap: u64,
+) -> str needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    let out = std.bytes.Bytes.with_capacity(initial_cap)
+    out.push_str(prefix)
+    let scratch = Vec.filled<u8>(4096u64, 0u8)
+    let first = true
+    while stmt.step()? == SQLITE_ROW {
+        if !first {
+            out.push_byte(',')
+        }
+        first = false
+        stmt.col_append_bytes(0i32, mut out, mut scratch)
+    }
+    out.push_str(suffix)
+    try {
+        out.to_str()?
+    } catch {
+        std.Malformed { .. } => fail SqliteError { code: -2i32, message: "invalid UTF-8 in projection output" }
+    }
+}
+
+pub fn exec_join_json_array_bind1_stmt(
+    mut stmt: SqliteStmt,
+    arg1: str,
+    prefix: str,
+    suffix: str,
+    initial_cap: u64,
+) -> str needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, arg1)?
+    let out = std.bytes.Bytes.with_capacity(initial_cap)
+    out.push_str(prefix)
+    let scratch = Vec.filled<u8>(4096u64, 0u8)
+    let first = true
+    while stmt.step()? == SQLITE_ROW {
+        if !first {
+            out.push_byte(',')
+        }
+        first = false
+        stmt.col_append_bytes(0i32, mut out, mut scratch)
+    }
+    out.push_str(suffix)
+    try {
+        out.to_str()?
+    } catch {
+        std.Malformed { .. } => fail SqliteError { code: -2i32, message: "invalid UTF-8 in projection output" }
+    }
+}
+
+pub fn exec_document_payload_stmt(mut stmt: SqliteStmt, doc_id: str) -> Option<str> needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    stmt.bind_text(1i32, doc_id)?
+    if stmt.step()? != SQLITE_ROW {
+        return .None
+    }
+    .Some(stmt.col_text(0i32)?)
+}
+
+priv fn bytes_contains_ascii(hay: [u8], needle: [u8]) -> bool {
+    let hlen = hay.len()
+    let nlen = needle.len()
+    if nlen == 0u64 {
+        return true
+    }
+    if nlen > hlen {
+        return false
+    }
+    let first = needle[0u64]
+    let limit = hlen - nlen + 1u64
+    let i: u64 = 0u64
+    while i < limit {
+        if hay[i] == first {
+            let j: u64 = 1u64
+            while j < nlen && hay[i + j] == needle[j] {
+                j += 1u64
+            }
+            if j == nlen {
+                return true
+            }
+        }
+        i += 1u64
+    }
+    false
+}
+
+priv fn append_profile_stripped(raw_payload: [u8], mut out: std.bytes.Bytes, mut first_item: bool) {
+    let p = std.json.Pull.new(raw_payload)
+    let profile_slice: Option<[u8]> = try {
+        p.enter_object()?
+        let found: Option<[u8]> = .None
+        while p.next_field_key()? is .Some(key) {
+            if std.json.key_eq(key, "profile") {
+                found = .Some(p.read_raw()?)
+                break
+            } else {
+                p.skip_value()?
+            }
+        }
+        found
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+    let .Some(prof) = profile_slice else { return }
+    let start: u64 = 0u64
+    let end: u64 = prof.len()
+    while start < end && (prof[start] == ' ' || prof[start] == '\t' || prof[start] == '\r' || prof[start] == '\n') {
+        start += 1u64
+    }
+    while end > start && (prof[end - 1u64] == ' ' || prof[end - 1u64] == '\t' || prof[end - 1u64] == '\r' || prof[end - 1u64] == '\n') {
+        end -= 1u64
+    }
+    if start >= end || prof[start] != '{' || prof[end - 1u64] != '}' {
+        return
+    }
+    let trimmed = prof[start..end]
+    let rel_needle = std.bytes.of_str("relationshipGraph")
+    let esc_needle = std.bytes.of_str("\\u")
+    if !bytes_contains_ascii(trimmed, rel_needle.view_of()) && !bytes_contains_ascii(trimmed, esc_needle.view_of()) {
+        if !first_item {
+            out.push_byte(',')
+        }
+        first_item = false
+        out.push_bytes(trimmed)
+        return
+    }
+    let sp = std.json.Pull.new(trimmed)
+    let item_buf = std.bytes.Bytes.with_capacity(trimmed.len())
+    item_buf.push_byte('{')
+    let first_field = true
+    let ok = try {
+        sp.enter_object()?
+        while sp.next_field_key()? is .Some(k) {
+            if std.json.key_eq(k, "relationshipGraph") {
+                sp.skip_value()?
+            } else {
+                if !first_field {
+                    item_buf.push_byte(',')
+                }
+                first_field = false
+                item_buf.push_byte('"')
+                item_buf.push_bytes(k)
+                item_buf.push_str("\":")
+                item_buf.push_bytes(sp.read_raw()?)
+            }
+        }
+        true
+    } catch {
+        std.json.Bad { .. } => false
+    }
+    if ok {
+        item_buf.push_byte('}')
+        if !first_item {
+            out.push_byte(',')
+        }
+        first_item = false
+        out.push_bytes(item_buf.view_of())
+    }
+}
+
+pub fn exec_char_archive_stmt(mut stmt: SqliteStmt) -> str needs { Sqlite3Native } fails { SqliteError } {
+    defer stmt.reset()
+    let out = std.bytes.Bytes.with_capacity(1100000u64)
+    out.push_byte('[')
+    let scratch = Vec.filled<u8>(65536u64, 0u8)
+    let first_item = true
+    while stmt.step()? == SQLITE_ROW {
+        let raw_len = Sqlite3Native.col_bytes(stmt.raw, 0i32)
+        if raw_len <= 0i32 {
+            continue
+        }
+        let n = raw_len.to_u64()
+        if scratch.len() < n {
+            scratch = Vec.filled<u8>(n, 0u8)
+        }
+        let copied = Sqlite3Native.col_copy_text(stmt.raw, 0i32, mut scratch.items.slice_mut(0u64, n), raw_len)
+        if copied > 0i32 {
+            let cn = copied.to_u64()
+            let take = if cn <= n { cn } else { n }
+            append_profile_stripped(scratch.view_of()[0u64..take], mut out, mut first_item)
+        }
+    }
+    out.push_byte(']')
+    try {
+        out.to_str()?
+    } catch {
+        std.Malformed { .. } => fail SqliteError { code: -2i32, message: "invalid UTF-8 in character-archive projection" }
+    }
+}
+
+pub fn query_projection_json(mut db: SqliteDb, name: str) -> Option<str> needs { Sqlite3Native } fails { SqliteError } {
+    db.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try db.exec("ROLLBACK")
+        }
+    }
+    let res: Option<str> = if name == "character-chat-directory.json" {
+        let s = db.prepare(SQL_PROJ_CHAT_DIR)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 65536u64)?)
+    } else if name == "character-archive.json" {
+        let s = db.prepare(SQL_PROJ_CHAR_ARCHIVE)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_char_archive_stmt(mut s)?)
+    } else if name == "character-chat.json" {
+        let s = db.prepare(SQL_PROJ_CHAR_CHAT)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 524288u64)?)
+    } else if name == "character-drawing.json" {
+        let s = db.prepare(SQL_PROJ_CHAR_DRAWING)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 262144u64)?)
+    } else if name == "popular-directory.json" {
+        let s = db.prepare(SQL_PROJ_POPULAR_DIR)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 131072u64)?)
+    } else if name == "characters.json" {
+        let s = db.prepare(SQL_PROJ_CHARACTERS)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 524288u64)?)
+    } else if name == "scene-blueprints.json" {
+        let s = db.prepare(SQL_PROJ_SCENE_BLUEPRINTS)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "{\"version\":2,\"blueprints\":[", "]}", 262144u64)?)
+    } else if name == "scene-titles.json" {
+        let s = db.prepare(SQL_PROJ_SCENE_TITLES)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 32768u64)?)
+    } else if name == "scenes.json" {
+        let s = db.prepare(SQL_PROJ_SCENES_ALL)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 262144u64)?)
+    } else if name == "scenes-nene.json" {
+        let s = db.prepare(SQL_PROJ_SCENES_BY_CHAR)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_bind1_stmt(mut s, "nene", "[", "]", 131072u64)?)
+    } else if name == "scenes-natsume.json" {
+        let s = db.prepare(SQL_PROJ_SCENES_BY_CHAR)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_bind1_stmt(mut s, "natsume", "[", "]", 131072u64)?)
+    } else if name == "scenes-shared.json" {
+        let s = db.prepare(SQL_PROJ_SCENES_BY_CHAR)?
+        defer SqliteStmt.finalize(move s)
+        .Some(exec_join_json_array_bind1_stmt(mut s, "triad", "[", "]", 131072u64)?)
+    } else if name == "curation.json" || name == "tags.json" || name == "loras.json" || name == "prompt-pinned-scenes.json" || name == "retired-scenes.json" {
+        let doc_id = name[0u64..(name.len() - 5u64)].clone()
+        let s = db.prepare(SQL_DOCUMENT_PAYLOAD)?
+        defer SqliteStmt.finalize(move s)
+        exec_document_payload_stmt(mut s, doc_id)?
+    } else {
+        .None
+    }
+    db.exec("COMMIT")?
+    committed = true
+    res
+}

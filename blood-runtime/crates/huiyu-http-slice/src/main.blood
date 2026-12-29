@@ -1,0 +1,297 @@
+namespace huiyu_http_slice
+
+pub fn main() -> u8 fails { std.sys.IoError, http.RouteConflict, huiyu_sd_cpp_ffi.SdError } {
+    provide {
+        std.sys.SystemStdio,
+        std.sys.SystemEnv,
+        std.sys.SystemFs,
+        std.sys.SystemProcess,
+        std.sys.Net.Live,
+        std.sys.Poll.Live,
+        std.sys.Clock.Live,
+        std.sys.Random.Live,
+        huiyu_sqlite_ffi.Sqlite3Native,
+        huiyu_gpu_ffi.GpuNative,
+        huiyu_gpu_ffi.GpuRuntime.Native,
+        huiyu_sd_cpp_ffi.SdCppNative,
+        huiyu_sd_cpp_ffi.SdRuntime.Native,
+        huiyu_net_ffi.NetNative,
+        huiyu_net_ffi.NetRuntime.Native,
+        huiyu_ort_ffi.OrtNative,
+        huiyu_ort_ffi.OrtRuntime.Native,
+    } {
+        let args = std.os.args()
+        if args.len() >= 2u64 && args[0] == "--sd-worker" {
+            huiyu_sd_cpp_ffi.run_worker_child(args[1])?
+            return 0u8
+        }
+        if args.len() >= 2u64 && args[0] == "--bench-chat" {
+            let line = try {
+                run_chat_cli_bench(args[1])?
+            } catch {
+                huiyu_chat.ChatError { code, message } => "CHAT_BENCH ERR ${code}: ${message}\n"
+                huiyu_cli.CliError { code, message } => "CLI_BENCH ERR ${code}: ${message}\n"
+                std.sys.IoError { .. } => "CHAT_BENCH IO_ERR\n"
+            }
+            std.sys.Stdio.write_out(line)?
+            return 0u8
+        }
+        if args.len() >= 1u64 && args[0] == "--bench-net" {
+            let probe_url: Option<str> = if args.len() >= 2u64 { .Some(args[1].clone()) } else { .None }
+            let line = try {
+                run_net_bench(probe_url)?
+            } catch {
+                huiyu_net_ffi.NetError { status, code, message } => "NET_BENCH ERR ${status} ${code}: ${message}\n"
+            }
+            std.sys.Stdio.write_out(line)?
+            return 0u8
+        }
+        if args.len() >= 2u64 && args[0] == "--bench-ort" {
+            let out_png = if args.len() >= 3u64 { args[2].clone() } else { "" }
+            let line = try {
+                run_ort_bench(args[1], out_png)?
+            } catch {
+                huiyu_ort_ffi.OrtError { status, code, message } => "ORT_BENCH ERR ${status} ${code}: ${message}\n"
+            }
+            std.sys.Stdio.write_out(line)?
+            return 0u8
+        }
+        let port: u16 = if args.len() > 0u64 {
+            let parsed = std.num.parse_u64(args[0]) ?? 18765u64
+            if parsed > 0u64 && parsed <= 65535u64 { parsed.to_u16() } else { 18765u16 }
+        } else {
+            18765u16
+        }
+        let ws_dir = std.sys.Env.var("HUIYU_WORKSPACE_DIR") ?? ""
+        let models_dir = std.sys.Env.var("HUIYU_MODELS_DIR") ?? ""
+        let ws_token = std.sys.Env.var("HUIYU_WORKSPACE_TOKEN") ?? ""
+        let ws_id = std.sys.Env.var("HUIYU_WORKSPACE_ID") ?? "blood-v01"
+        let runtime_epoch = std.sys.Env.var("HUIYU_RUNTIME_EPOCH") ?? "blood-v01-epoch-1"
+        let runtime_root = std.sys.Env.var("HUIYU_RUNTIME_ROOT") ?? ""
+        let assets_dir = std.sys.Env.var("HUIYU_ASSETS_DIR") ?? ""
+        let data_dir = std.sys.Env.var("HUIYU_DATA_DIR") ?? ""
+        let showcase_dir = std.sys.Env.var("HUIYU_SHOWCASE_DIR") ?? ""
+        let ai_ws_dir = std.sys.Env.var("HUIYU_AI_WORKSPACE_DIR") ?? ""
+        let dist_dir_flag = ""
+        let ai: u64 = 1u64
+        while ai < args.len() {
+            if args[ai] == "--workspace-dir" && ai + 1u64 < args.len() {
+                ws_dir = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--models-dir" && ai + 1u64 < args.len() {
+                models_dir = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--workspace-token" && ai + 1u64 < args.len() {
+                ws_token = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--workspace-id" && ai + 1u64 < args.len() {
+                ws_id = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--runtime-epoch" && ai + 1u64 < args.len() {
+                runtime_epoch = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--dist" && ai + 1u64 < args.len() {
+                dist_dir_flag = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--runtime-root" && ai + 1u64 < args.len() {
+                runtime_root = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--assets-dir" && ai + 1u64 < args.len() {
+                assets_dir = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--data-dir" && ai + 1u64 < args.len() {
+                data_dir = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--showcase-dir" && ai + 1u64 < args.len() {
+                showcase_dir = args[ai + 1u64].clone()
+                ai += 2u64
+            } else if args[ai] == "--ai-workspace-dir" && ai + 1u64 < args.len() {
+                ai_ws_dir = args[ai + 1u64].clone()
+                ai += 2u64
+            } else {
+                ai += 1u64
+            }
+        }
+        // Auto-discover showcase_dir / ai_ws_dir / models_dir from `<runtime_root>/config.json`
+        // and resolve showcase versioned editions (e.g. `SceneShowcase/2026-12-23_v47`) matching `runtime-rs`.
+        let gw_cfg_raw = if !runtime_root.is_empty() { mp_read_gateway_config_text(runtime_root) } else { "{}" }
+        if ai_ws_dir.is_empty() {
+            ai_ws_dir = extract_json_str_field(gw_cfg_raw, "inferenceWorkspacePath") ?? ""
+        }
+        if models_dir.is_empty() {
+            if extract_raw_json_field(gw_cfg_raw, "inference") is .Some(inf_raw) {
+                let m = extract_json_str_field(inf_raw, "modelsRoot") ?? ""
+                if !m.is_empty() { models_dir = m }
+            }
+            if models_dir.is_empty() && !ai_ws_dir.is_empty() {
+                models_dir = std.path.join(std.path.join(ai_ws_dir, "inference"), "models")
+            }
+        }
+        let mp_root = resolve_media_packs_root(runtime_root)
+        let portraits_assets_root = resolve_portraits_assets_root(runtime_root)
+        let showcase_fallback_root = ""
+        if !showcase_dir.is_empty() {
+            if resolve_showcase_edition(showcase_dir) is .Some(ed) {
+                showcase_dir = ed
+            }
+        } else {
+            let sc1 = extract_json_str_field(gw_cfg_raw, "localShowcaseDir") ?? ""
+            let sc2 = extract_json_str_field(gw_cfg_raw, "sceneShowcaseDir") ?? ""
+            let sc_mp = std.path.join(std.path.join(mp_root, "showcase"), "current")
+            let sc_ai = if !ai_ws_dir.is_empty() { std.path.join(ai_ws_dir, "SceneShowcase") } else { "" }
+            if resolve_showcase_edition(sc1) is .Some(ed1) {
+                showcase_dir = ed1
+            } else if resolve_showcase_edition(sc2) is .Some(ed2) {
+                showcase_dir = ed2
+            } else if resolve_showcase_edition(sc_mp) is .Some(ed3) {
+                showcase_dir = ed3
+            } else if resolve_showcase_edition(sc_ai) is .Some(ed4) {
+                showcase_dir = ed4
+            }
+            if resolve_showcase_edition(sc2) is .Some(fb2) && fb2 != showcase_dir {
+                showcase_fallback_root = fb2
+            } else if resolve_showcase_edition(sc_mp) is .Some(fb3) && fb3 != showcase_dir {
+                showcase_fallback_root = fb3
+            }
+        }
+        let cards_db_path = if !runtime_root.is_empty() {
+            std.path.join(std.path.join(runtime_root, "state"), "chat-cards.sqlite")
+        } else if !ws_dir.is_empty() {
+            std.path.join(ws_dir, "chat-cards.sqlite")
+        } else {
+            ""
+        }
+        let content_data_root = if !runtime_root.is_empty() {
+            std.path.join(std.path.join(runtime_root, "content"), "data")
+        } else {
+            data_dir.clone()
+        }
+        let char_refs_root = if !ai_ws_dir.is_empty() {
+            std.path.join(ai_ws_dir, "CharacterReferences")
+        } else {
+            ""
+        }
+        let ws_cfg = WorkspaceConfig {
+            workspace_dir: ws_dir,
+            models_dir,
+            workspace_id: ws_id,
+            runtime_epoch,
+            workspace_token: ws_token,
+            port,
+            runtime_root: runtime_root.clone(),
+            assets_dir: assets_dir.clone(),
+            data_dir: data_dir.clone(),
+            showcase_dir: showcase_dir.clone(),
+            ai_workspace_dir: ai_ws_dir.clone(),
+        }
+        let live2d_imports_root = if !runtime_root.is_empty() {
+            std.path.join(runtime_root, "live2d-imports")
+        } else {
+            "runtime/live2d-imports"
+        }
+        let static_cfg = StaticAssetsConfig {
+            dist_root: dist_dir_flag.clone(),
+            assets_root: assets_dir,
+            portraits_assets_root,
+            content_data_root,
+            app_data_root: data_dir,
+            showcase_root: showcase_dir,
+            showcase_fallback_root,
+            char_refs_root,
+            live2d_imports_root,
+        }
+        provide {
+            http.SseHub.Memory(http.SseHubConfig {}),
+            http.PipeLane.None,
+            WorkspaceEnv.Fixed(ws_cfg.clone()),
+            ControlLogService.Live,
+            GpuJobService.Live,
+            OrtService.Live,
+            MangaJobService.Live,
+            SdRenderService.Live,
+            NetDownloadService.Live,
+            huiyu_sqlite_ffi.WorkspaceStore.Native(ws_cfg.workspace_dir.clone(), ws_cfg.workspace_id.clone(), ws_cfg.runtime_epoch.clone()),
+            huiyu_sqlite_ffi.ChatCardsStore.Native(cards_db_path),
+            ResourceSetupService.Live,
+            WorkspaceService.Live,
+            StudioTaskService.Live,
+            ChatHostService.Live,
+            ChatGptOAuthService.Live,
+            ChatStreamService.Live,
+            MultiModelService.Live,
+            VoiceService.Live,
+            VideoService.Live,
+            DailyCompatService.Live,
+        } {
+            let serve_opts = http.ServeOptions {
+                config: http.Config { max_body: 25165824u64 },
+                tick_ms: .Some(2u64),
+            }
+            if args.len() >= 3u64 && args[1] == "--dist" {
+                provide { StaticDist.Full(static_cfg), huiyu_sqlite_ffi.CatalogMaintenanceStore.Native("", ""), MainParityService.Live, CatalogApi.Fixture, CatalogApi.Http.App, RemoteRelayService.Live, GpuCatalogExchange } {
+                    provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                        std.sys.Stdio.write_out("READY DIST 127.0.0.1:${port}\n")?
+                        http.serve_exchange(port, serve_opts)?
+                    }
+                }
+            } else if args.len() >= 3u64 && (args[1] == "--live" || args[1] == "--live-rw" || args[1] == "--live-stateless") {
+                let catalog_path = args[2].clone()
+                let seed_path = if args.len() >= 4u64 && !args[3].starts_with("--") { args[3].clone() } else { "" }
+                let dist_dir = dist_dir_flag.clone()
+                let cat_backup_dir = if !ws_cfg.workspace_dir.is_empty() {
+                    std.path.join(ws_cfg.workspace_dir, "catalog-backups")
+                } else {
+                    std.path.join("runtime", "catalog-backups")
+                }
+                if args[1] == "--live-stateless" {
+                    provide { StaticDist.None, huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), MainParityService.Live, huiyu_sqlite_ffi.SqliteCatalog.Stateless(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, RemoteRelayService.Live, GpuCatalogExchange } {
+                        provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                            std.sys.Stdio.write_out("READY LIVE_STATELESS 127.0.0.1:${port}\n")?
+                            http.serve_exchange(port, serve_opts)?
+                        }
+                    }
+                } else if args[1] == "--live-rw" {
+                    if !dist_dir.is_empty() {
+                        provide { StaticDist.Full(static_cfg), huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), MainParityService.Live, huiyu_sqlite_ffi.SqliteCatalog.NativeRw(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, RemoteRelayService.Live, GpuCatalogExchange } {
+                            provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                                std.sys.Stdio.write_out("READY LIVE_RW_DIST 127.0.0.1:${port}\n")?
+                                http.serve_exchange(port, serve_opts)?
+                            }
+                        }
+                    } else {
+                        provide { StaticDist.None, huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), MainParityService.Live, huiyu_sqlite_ffi.SqliteCatalog.NativeRw(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, RemoteRelayService.Live, GpuCatalogExchange } {
+                            provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                                std.sys.Stdio.write_out("READY LIVE_RW 127.0.0.1:${port}\n")?
+                                http.serve_exchange(port, serve_opts)?
+                            }
+                        }
+                    }
+                } else {
+                    if !dist_dir.is_empty() {
+                        provide { StaticDist.Full(static_cfg), huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), MainParityService.Live, huiyu_sqlite_ffi.SqliteCatalog.Native(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, RemoteRelayService.Live, GpuCatalogExchange } {
+                            provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                                std.sys.Stdio.write_out("READY LIVE_DIST 127.0.0.1:${port}\n")?
+                                http.serve_exchange(port, serve_opts)?
+                            }
+                        }
+                    } else {
+                        provide { StaticDist.None, huiyu_sqlite_ffi.CatalogMaintenanceStore.Native(catalog_path.clone(), cat_backup_dir), MainParityService.Live, huiyu_sqlite_ffi.SqliteCatalog.Native(catalog_path), CatalogApi.SqliteFfi(seed_path), CatalogApi.Http.App, RemoteRelayService.Live, GpuCatalogExchange } {
+                            provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                                std.sys.Stdio.write_out("READY LIVE_DIST 127.0.0.1:${port}\n")?
+                                http.serve_exchange(port, serve_opts)?
+                            }
+                        }
+                    }
+                }
+            } else {
+                provide { StaticDist.None, huiyu_sqlite_ffi.CatalogMaintenanceStore.Native("", ""), MainParityService.Live, CatalogApi.Fixture, CatalogApi.Http.App, RemoteRelayService.Live, GpuCatalogExchange } {
+                    provide { OrtOffloadService.Live, OrtOffloadLane, GpuJobTicker } {
+                        std.sys.Stdio.write_out("READY 127.0.0.1:${port}\n")?
+                        http.serve_exchange(port, serve_opts)?
+                    }
+                }
+            }
+        }
+    }
+    0u8
+}

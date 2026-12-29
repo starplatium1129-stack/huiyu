@@ -80,7 +80,7 @@ npm run wf -- models:prepare-inference --target-dir "D:\HuiyuAI\inference" --app
 <a id="经架构核验的离线转换"></a>
 旧版 Python Diffusers 单文件转换脚本已退役。Anima 与 MOSS 均已统一至免 Python 原生 `-sdcpp` 模型，直接在控制室选择对应原生模型或在以下清单维护同架构变体：
 
-- Anima 单文件配置见 [绘图目录](../../runtime-rs/src/images/catalog.json) 与 [下载来源](../../runtime-rs/src/control/setup-models.json)；
+- Anima 单文件配置见 [绘图目录](../../contracts/image-catalog.json) 与 [下载来源](../../contracts/setup-models.json)；
 - 原生适配器变体配置见 [适配清单](../../tools/inference/adapter-models.json) 与 [受管下载清单](../../tools/inference/managed-adapter-models.json)。
 
 ---
@@ -149,7 +149,7 @@ Krea 按桌面专用显存、系统可提交余量和当前画幅决定常驻块
 
 #### LongCat 专用环境（约 63.1 GB 权重）
 
-需支持 BF16 的 NVIDIA 显卡 + `PyTorch 2.6.0 (CUDA 12.4)`、`torchvision 0.21.0`、`Triton 3.2`、`FlashAttention 2.7.4.post1`，默认放置于模型根目录旁的 `environments/longcat-avatar`（可通过 `HUIYU_LONGCAT_PYTHON` 与 `HUIYU_LONGCAT_SOURCE` 指定路径）：
+需支持 BF16 的 NVIDIA 显卡 + `PyTorch 2.6.0 (CUDA 12.4)`、`torchvision 0.21.0`、`Triton 3.2`、`FlashAttention 2.7.4.post1`，默认放置于模型根目录旁的 `environments/longcat-avatar`（可在网关配置中覆盖 Python 与源码路径）：
 
 ```powershell
 $avatarEnv = 'D:\HuiyuAI\inference\environments\longcat-avatar'
@@ -212,7 +212,7 @@ git -C $avatarSource switch --detach 58eb336edc5c8c63389838727e40b8c18434e54e
 
 默认桌面包将加速库单独分发。控制室只为匹配的单张 NVIDIA 显卡列出 `sm80`、`sm86`、`sm89` 或 `sm120` 对应的已发布包。准备零 Python 核心时可一并下载，也可在现有核心上单独准备。压缩文件和解包后的 DLL 都按安装包内的 SHA-256 清单核验。加速库与原版 sd.cpp 核心和 CUDA 依赖共享使用。未准备加速包时仍可使用原版 CUDA 或 Vulkan。
 
-Anima 使用已转换的常驻权重，或 MOSS 使用普通分阶段、常驻权重时，后端按实际 CUDA 设备及驱动再次选择。任务记录中的 `nativeRuntime.cudaKernels` 为 `ada-h256-v1` 表示选中了专用库，`ada-h256-ext-v1` 表示使用了本地安装的分离式扩展。MOSS 的 6 GiB 模式沿用原版核心。可用环境变量 `AICS_SDCPP_ADA=0` 选用原版核心。维护桌面发布时，使用 [单架构构建脚本](../../tools/inference/sdcpp-distribution/build.ps1) 生成该版本的独立 Brotli 资源。
+Anima 使用已转换的常驻权重，或 MOSS 使用普通分阶段、常驻权重时，后端按实际 CUDA 设备及驱动再次选择。任务记录中的 `nativeRuntime.cudaKernels` 为 `ada-h256-v1` 表示选中了专用库，`ada-h256-ext-v1` 表示使用了本地安装的分离式扩展。MOSS 的 6 GiB 模式沿用原版核心。维护桌面发布时，使用 [单架构构建脚本](../../tools/inference/sdcpp-distribution/build.ps1) 生成该版本的独立 Brotli 资源。
 
 专用库在 v1（Anima GELU/LayerNorm 与 MOSS RMSNorm + H256 融合量化）的基础上，进一步叠合了以下 SM 8.9 底层算子与 MOSS 协同推理优化：
 - **SM 8.9 CUTLASS INT8 GEMM 调优**：将 `1024 <= M < 8192, N >= 2048` 矩阵切至 `128×128×64`、3-stage、2 CTAs/SM、48 KB smem 配置，实测达 `313–340.9 TOPS`（RTX 4070 Ti SUPER INT8 理论峰值的 95%–96.5%），与原版 PNG 100% 比特一致。
@@ -264,7 +264,7 @@ Anima 使用已转换的常驻权重，或 MOSS 使用普通分阶段、常驻�
 
 > 关键实验结论：（1）FLUX.2 VAE 关闭分块会在同一份潜空间下抬升黑位（`<15` 从 `11.17%` 跌至 `2.00%`）并降低色度 ~20%，因此 MOSS 必须始终开启分块解码；（2）`spectrum.hpp` 在 `flex>0` 连跳 2–3 步时其固定一阶 Taylor 项（60% 权重）会原地停滞造成轻度朦胧感，因此正式版默认采用 **`P2`（`warmup=8, window=2, flex=0.00, stop=0.80`）**，在 12 秒级耗时下彻底消除朦胧感；`off` 完整计算模式下与原图保持 **100% 比特零误差（`MAE=0, PSNR=999`）**。
 
-复测时切换 `AICS_SDCPP_ADA` 后重启后端，核对任务记录，固定同一提示词和采样参数。两轮分别从种子 79311 和 79411 开始，之后每张加一。所有组使用 Euler，Anima 使用 discrete 调度，1.6 和 3D 2.9B 的 CFG 分别为 4.5 和 4。MOSS 使用分阶段模式，调度为 sgm_uniform，CFG 为 3，偏移为 5，并打开分块解码。
+复测时切换原版/专用 CUDA 扩展核心并重启后端，核对任务记录，固定同一提示词和采样参数。两轮分别从种子 79311 和 79411 开始，之后每张加一。所有组使用 Euler，Anima 使用 discrete 调度，1.6 和 3D 2.9B 的 CFG 分别为 4.5 和 4。MOSS 使用分阶段模式，调度为 sgm_uniform，CFG 为 3，偏移为 5，并打开分块解码。
 
 <details>
 <summary>从指定上游版本构建并校验专用库</summary>

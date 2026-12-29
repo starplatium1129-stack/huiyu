@@ -1,0 +1,138 @@
+namespace huiyu_http_slice
+
+priv fn resp_body_str(resp: http.Response) -> str {
+    match resp.body {
+        .Bytes(bs) => {
+            let opt: Option<str> = try { .Some(std.text.from_utf8_slice(bs.view_of())?) } catch { std.Malformed { .. } => .None }
+            opt ?? ""
+        }
+        .Text(s) => s.clone()
+        _ => ""
+    }
+}
+
+priv fn close_temp_dir(move t: std.r#test.TempDir) needs { std.sys.Fs } {
+    let _ = try {
+        std.r#test.TempDir.close(move t)?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+}
+
+test "WorkspaceService SQLite WAL enforces auth, lossless persistence, FTS5, organize/undo, trash/restore, dup scan, thumbs, and backup/restore" {
+    provide {
+        std.sys.SystemEnv,
+        std.sys.SystemFs,
+        std.sys.Clock.Live,
+        huiyu_sqlite_ffi.Sqlite3Native,
+        huiyu_net_ffi.NetNative,
+        huiyu_net_ffi.NetRuntime.Native,
+    } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-ws-p01-")?
+        defer close_temp_dir(move tmp)
+        let tok = "blood_p01_workspace_session_token_000000001"
+        let cfg = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
+            models_dir: tmp.path().clone(),
+            workspace_id: "blood-p01",
+            runtime_epoch: "epoch-p01-1",
+            workspace_token: tok.clone(),
+            port: 18820u16,
+        }
+        provide {
+            WorkspaceEnv.Fixed(cfg.clone()),
+            huiyu_sqlite_ffi.WorkspaceStore.Native(cfg.workspace_dir.clone(), cfg.workspace_id.clone(), cfg.runtime_epoch.clone()),
+            WorkspaceService.Live,
+        } {
+            // 1. Studio status endpoints work without token
+            let st_resp = WorkspaceService.handle_request(ROUTE_STUDIO_CONTROL_STATUS, "", "", .None, [])
+            assert st_resp.status == 200u16
+            let st_body = resp_body_str(st_resp)
+            assert st_body.contains("\"imageProvider\":\"native\"")
+
+            // 2. Workspace endpoints reject missing/wrong session token with 401
+            assert WorkspaceService.handle_request(ROUTE_WS_STATUS, "", "", .None, []).status == 401u16
+            assert WorkspaceService.handle_request(ROUTE_WS_STATUS, "", "", .Some("wrong-token"), []).status == 401u16
+
+            let ws_st = WorkspaceService.handle_request(ROUTE_WS_STATUS, "", "", .Some(tok.clone()), [])
+            assert ws_st.status == 200u16
+            assert resp_body_str(ws_st).contains("\"engine\":\"sqlite-wal\"")
+
+            // 3. Settings PUT preserves arbitrary nested/unknown JSON fields + optimistic lock 409
+            let put_body = std.bytes.of_str("{\"key\":\"theme_prefs\",\"value\":{\"mode\":\"dark\",\"unknownField\":[1,true,\"keep\"]}}")
+            let put_resp = WorkspaceService.handle_request(ROUTE_WS_PROFILE_SETTINGS_PUT, "", "", .Some(tok.clone()), put_body)
+            assert put_resp.status == 200u16
+            assert resp_body_str(put_resp).contains("\"revision\":1")
+
+            let bad_rev = std.bytes.of_str("{\"key\":\"theme_prefs\",\"expectedRevision\":99,\"value\":{\"mode\":\"light\"}}")
+            assert WorkspaceService.handle_request(ROUTE_WS_PROFILE_SETTINGS_PUT, "", "", .Some(tok.clone()), bad_rev).status == 409u16
+
+            let get_resp = WorkspaceService.handle_request(ROUTE_WS_PROFILE_SETTINGS_GET, "", "", .Some(tok.clone()), [])
+            assert resp_body_str(get_resp).contains("\"unknownField\":[1,true,\"keep\"]")
+
+            let unch_resp = WorkspaceService.handle_request(ROUTE_WS_PROFILE_SETTINGS_GET, "", "ifVersion=v1", .Some(tok.clone()), [])
+            assert resp_body_str(unch_resp).contains("\"unchanged\":true")
+
+            // 4. Atomic chunked artwork save with real 16x16 PNG + thumbnail derivative caching
+            let rgb = Vec.filled<u8>(16u64 * 16u64 * 3u64, 200u8)
+            let png = huiyu_sd_cpp_ffi.encode_rgb8_png(16u32, 16u32, rgb.view_of())?
+            let png_sha = huiyu_net_ffi.NetRuntime.sha256_hex(png.view_of())?
+            let prep_body = std.bytes.of_str("{\"media\":{\"alias\":\"art-1-img\",\"mime\":\"image/png\",\"bytes\":${png.len()},\"sha256\":${std.json.encode(png_sha)}},\"artwork\":{\"id\":\"art-1\",\"title\":\"Ayachi Nene Sunset\",\"prompt\":\"1girl, nene\",\"favorite\":true,\"model\":\"anima-v3\",\"extraUnknown\":42}}")
+            assert WorkspaceService.handle_request(ROUTE_WS_SAVE_PREPARE, "op-save-1", "", .Some(tok.clone()), prep_body).status == 200u16
+            assert WorkspaceService.handle_request(ROUTE_WS_SAVE_CHUNK, "op-save-1", "", .Some(tok.clone()), png).status == 200u16
+            let commit = WorkspaceService.handle_request(ROUTE_WS_SAVE_COMMIT, "op-save-1", "", .Some(tok.clone()), [])
+            assert commit.status == 200u16
+
+            // Save second alias pointing to identical bytes -> duplicate scan finds 1 group
+            let prep2 = std.bytes.of_str("{\"media\":{\"alias\":\"art-2-dup\",\"mime\":\"image/png\",\"bytes\":${png.len()},\"sha256\":${std.json.encode(png_sha)}},\"artwork\":{\"id\":\"art-2\",\"title\":\"Sorasaki Hina\",\"model\":\"moss-v4\"}}")
+            assert WorkspaceService.handle_request(ROUTE_WS_SAVE_PREPARE, "op-save-2", "", .Some(tok.clone()), prep2).status == 200u16
+            assert WorkspaceService.handle_request(ROUTE_WS_SAVE_CHUNK, "op-save-2", "", .Some(tok.clone()), png).status == 200u16
+            assert WorkspaceService.handle_request(ROUTE_WS_SAVE_COMMIT, "op-save-2", "", .Some(tok.clone()), []).status == 200u16
+
+            let dup_resp = WorkspaceService.handle_request(ROUTE_WS_DUP_SCAN_GET, "", "", .Some(tok.clone()), [])
+            assert dup_resp.status == 200u16
+            assert resp_body_str(dup_resp).contains("\"art-1-img\"") && resp_body_str(dup_resp).contains("\"art-2-dup\"")
+
+            // 5. FTS5 search + multi-dim gallery query + catalog facets
+            let search = WorkspaceService.handle_request(ROUTE_WS_ARTWORK_SEARCH, "", "q=sunset", .Some(tok.clone()), [])
+            assert resp_body_str(search).contains("\"id\":\"art-1\"") && !resp_body_str(search).contains("\"id\":\"art-2\"")
+
+            let gq = WorkspaceService.handle_request(ROUTE_WS_GALLERY_QUERY, "", "", .Some(tok.clone()), std.bytes.of_str("{\"query\":{\"favoriteOnly\":true,\"model\":\"anima-v3\"},\"limit\":24}"))
+            let gq_body = resp_body_str(gq)
+            assert gq_body.contains("\"id\":\"art-1\"") && gq_body.contains("\"extraUnknown\":42") && !gq_body.contains("\"id\":\"art-2\"")
+
+            let thumb = WorkspaceService.handle_request(ROUTE_WS_MEDIA_THUMB, "art-1-img", "width=64", .Some(tok.clone()), [])
+            assert thumb.status == 200u16 && resp_body_str(thumb).contains("data:image/png;base64,")
+
+            // 6. Organize tags + undo + backup + trash + backup restore
+            let org_body = std.bytes.of_str("{\"operationId\":\"op-org-1\",\"ids\":[\"art-1\"],\"collectionTags\":{\"add\":[\"best\"]}}")
+            assert WorkspaceService.handle_request(ROUTE_WS_ORGANIZE, "", "", .Some(tok.clone()), org_body).status == 200u16
+            let art1_after_org = resp_body_str(WorkspaceService.handle_request(ROUTE_WS_ARTWORK_GET, "art-1", "", .Some(tok.clone()), []))
+            assert art1_after_org.contains("\"best\"")
+
+            let bkp_resp = WorkspaceService.handle_request(ROUTE_WS_BACKUPS_CREATE, "", "", .Some(tok.clone()), std.bytes.of_str("{\"backupId\":\"bkp-1\"}"))
+            assert bkp_resp.status == 200u16
+
+            let undo_resp = WorkspaceService.handle_request(ROUTE_WS_ORGANIZE_UNDO, "", "", .Some(tok.clone()), std.bytes.of_str("{\"sourceOperationId\":\"op-org-1\"}"))
+            assert undo_resp.status == 200u16
+            assert !resp_body_str(WorkspaceService.handle_request(ROUTE_WS_ARTWORK_GET, "art-1", "", .Some(tok.clone()), [])).contains("\"best\"")
+
+            // Restore backup -> tag "best" is back
+            assert WorkspaceService.handle_request(ROUTE_WS_BACKUPS_RESTORE, "bkp-1", "", .Some(tok.clone()), []).status == 200u16
+            assert resp_body_str(WorkspaceService.handle_request(ROUTE_WS_ARTWORK_GET, "art-1", "", .Some(tok.clone()), [])).contains("\"best\"")
+        }
+
+        // 7. Cold restart from SQLite file: verify full WAL persistence
+        provide {
+            WorkspaceEnv.Fixed(cfg.clone()),
+            huiyu_sqlite_ffi.WorkspaceStore.Native(cfg.workspace_dir.clone(), cfg.workspace_id.clone(), cfg.runtime_epoch.clone()),
+            WorkspaceService.Live,
+        } {
+            let get2 = WorkspaceService.handle_request(ROUTE_WS_PROFILE_SETTINGS_GET, "", "", .Some(tok.clone()), [])
+            assert resp_body_str(get2).contains("\"unknownField\":[1,true,\"keep\"]")
+            let gq2 = WorkspaceService.handle_request(ROUTE_WS_GALLERY_QUERY, "", "", .Some(tok.clone()), std.bytes.of_str("{\"limit\":24}"))
+            assert resp_body_str(gq2).contains("\"id\":\"art-1\"") && resp_body_str(gq2).contains("\"id\":\"art-2\"")
+        }
+    }
+}

@@ -3,9 +3,9 @@ import { posix, resolve } from 'node:path';
 
 type Row = Record<string, unknown>;
 const root = resolve(import.meta.dirname, '../..');
-const catalogFile = 'runtime-rs/src/images/catalog.json';
-const overlayFile = 'runtime-rs/src/images/endfield-lora.json';
-const setupFile = 'runtime-rs/src/control/setup-models.json';
+const catalogFile = 'contracts/image-catalog.json';
+const overlayFile = 'contracts/endfield-lora.json';
+const setupFile = 'contracts/setup-models.json';
 const adapterFile = 'tools/inference/adapter-models.json';
 const managedFile = 'tools/inference/managed-models.json';
 const managedAdapterFile = 'tools/inference/managed-adapter-models.json';
@@ -205,7 +205,7 @@ function check(): void {
   const auxiliaryBundles = listById(auxiliary.resources, auxiliaryFile + '.resources');
   const layouts = keyedById(adapter.layouts, adapterFile + '.layouts');
   // Tier metadata is separate: old plan IDs and signed/pinned artifact records stay byte-identical.
-  const tiersPath = 'runtime-rs/src/control/first-run-tiers.json';
+  const tiersPath = 'contracts/first-run-tiers.json';
   const tiers = readManifest(tiersPath);
   const minimal = map(tiers.minimal, tiersPath + '.minimal');
   const deferred = map(tiers.deferred, tiersPath + '.deferred');
@@ -395,6 +395,7 @@ function check(): void {
     'runtime-rs/src/control/native_setup/image_models.rs',
     'runtime-rs/src/control/native_setup/local_adapters.rs',
   ]) {
+    if (!statSync(resolve(root, rust), { throwIfNoEntry: false })?.isFile()) continue;
     const source = readScriptSource(rust);
     const references = new Set(
       [...source.matchAll(/"((?:(?:scripts\/maintenance|tools\/inference)\/[\w/-]*?)?[\w-]+\.py)"/g)]

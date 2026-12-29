@@ -1,0 +1,78 @@
+namespace huiyu_http_slice
+
+test "ResourceSetupService probes live GPU/models, verifies Minisign & CNG SHA-256, extracts archives safely, and logs operations" {
+    provide {
+        std.sys.SystemEnv,
+        std.sys.SystemFs,
+        std.sys.SystemProcess,
+        std.sys.Clock.Live,
+        huiyu_gpu_ffi.GpuNative,
+        huiyu_gpu_ffi.GpuRuntime.Native,
+        huiyu_net_ffi.NetNative,
+        huiyu_net_ffi.NetRuntime.Native,
+        NetDownloadService.Live,
+    } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-p02-res-")?
+        defer close_temp_dir(move tmp)
+        let cfg = WorkspaceConfig {
+            workspace_dir: tmp.path().clone(),
+            models_dir: std.sys.Env.var("HUIYU_MODELS_DIR") ?? "E:\\code\\2\\lora\\AI\\inference\\models",
+            workspace_id: "blood-p02",
+            runtime_epoch: "epoch-p02-1",
+            workspace_token: "",
+            port: 18825u16,
+        }
+        provide { WorkspaceEnv.Fixed(cfg), ResourceSetupService.Live } {
+            // 1. Unified catalog contains MoSR, SeedVR2 7B INT8, Kandinsky 2B, SnapRef v3, and detects live runners
+            let cat = resp_body_str(ResourceSetupService.handle_request(ROUTE_RES_CATALOG, "", "", []))
+            assert cat.contains("\"mosr-anime-2x\"")
+            assert cat.contains("\"seedvr2-7b-int8\"")
+            assert cat.contains("\"anima-snapref-v3\"")
+            assert cat.contains("\"runner-sd-cpp\"")
+
+            // 2. First-run plan & queue pause/resume controls
+            let fr_plan = resp_body_str(ResourceSetupService.handle_request(ROUTE_FIRSTRUN_PLAN, "", "", []))
+            assert fr_plan.contains("\"ok\":true") && fr_plan.contains("\"anima-native-sdcpp\"")
+            let fr_pause = resp_body_str(ResourceSetupService.handle_request(ROUTE_FIRSTRUN_QUEUE_POST, "", "", std.bytes.of_str("{\"action\":\"pause\"}")))
+            assert fr_pause.contains("\"paused\":true")
+            let fr_res = resp_body_str(ResourceSetupService.handle_request(ROUTE_FIRSTRUN_QUEUE_POST, "", "", std.bytes.of_str("{\"action\":\"resume\"}")))
+            assert fr_res.contains("\"paused\":false")
+
+            // 3. Local setup live hardware + models probe + operation journal
+            let setup = resp_body_str(ResourceSetupService.handle_request(ROUTE_LOCAL_SETUP_GET, "", "", []))
+            assert setup.contains("\"ok\":true") && setup.contains("\"hardware\":{\"state\":\"reported\"")
+            let env_op = resp_body_str(ResourceSetupService.handle_request(ROUTE_LOCAL_SETUP_ENV_POST, "native-cuda", "", []))
+            assert env_op.contains("\"status\":\"completed\"")
+            let op_get = resp_body_str(ResourceSetupService.handle_request(ROUTE_LOCAL_SETUP_OP_GET, "", "", []))
+            assert op_get.contains("\"prepare-environment\"")
+
+            // 4. Minisign HTTP endpoint verifies valid Ed25519 signature & rejects tampered payload
+            let seed = Vec.filled<u8>(32u64, 7u8)
+            let kid: Vec<u8> = [1u8, 2u8, 3u8, 4u8, 5u8, 6u8, 7u8, 8u8]
+            let payload = "huiyu-p02-manifest-payload"
+            let (pk_b64, sig_txt) = huiyu_net_ffi.sign_minisign_v1_for_test(seed.view_of(), kid.view_of(), std.bytes.of_str(payload).view_of(), "trusted-p02", true)?
+            let v_ok = ResourceSetupService.handle_request(ROUTE_RES_VERIFY_MINISIGN, "", "", std.bytes.of_str("{\"pubkey\":${std.json.encode(pk_b64)},\"signature\":${std.json.encode(sig_txt)},\"payload\":${std.json.encode(payload)}}"))
+            assert v_ok.status == 200u16 && resp_body_str(v_ok).contains("\"verified\":true")
+            let v_bad = ResourceSetupService.handle_request(ROUTE_RES_VERIFY_MINISIGN, "", "", std.bytes.of_str("{\"pubkey\":${std.json.encode(pk_b64)},\"signature\":${std.json.encode(sig_txt)},\"payload\":\"tampered\"}"))
+            assert v_bad.status == 400u16
+
+            // 5. Real tar/zip archive create & safe two-phase extraction via `bsdtar`
+            let src_dir = std.path.join(tmp.path(), "pack-src")
+            std.sys.Fs.make_dir_all(src_dir)?
+            std.sys.write_text(std.path.join(src_dir, "hello.txt"), "blood-p02-7z-ok")?
+            let arc_path = std.path.join(tmp.path(), "test.zip")
+            let mk_cmd = std.sys.command("tar")
+            mk_cmd.args.push("-a")
+            mk_cmd.args.push("-cf")
+            mk_cmd.args.push(arc_path.clone())
+            mk_cmd.args.push("-C")
+            mk_cmd.args.push(src_dir)
+            mk_cmd.args.push("hello.txt")
+            let _ = std.sys.Process.run(mk_cmd)?
+            let dst_dir = std.path.join(tmp.path(), "pack-dst")
+            let ext_resp = ResourceSetupService.handle_request(ROUTE_RES_EXTRACT_7Z, "", "", std.bytes.of_str("{\"archivePath\":${std.json.encode(arc_path)},\"destDir\":${std.json.encode(dst_dir)}}"))
+            assert ext_resp.status == 200u16 && resp_body_str(ext_resp).contains("\"extractedEntries\":1")
+            assert std.sys.Fs.read_text(std.path.join(dst_dir, "hello.txt"))? == "blood-p02-7z-ok"
+        }
+    }
+}

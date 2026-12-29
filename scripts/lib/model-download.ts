@@ -1,5 +1,5 @@
 import imageResources from '../../tools/inference/managed-image-resources.json' with { type: 'json' };
-import setupModels from '../../runtime-rs/src/control/setup-models.json' with { type: 'json' };
+import setupModels from '../../contracts/setup-models.json' with { type: 'json' };
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';

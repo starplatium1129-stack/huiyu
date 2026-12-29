@@ -1,0 +1,1484 @@
+namespace huiyu_http_slice
+
+// Production main-app route parity layer (route IDs 11501..11548):
+// - Real character-art serving (`GET /api/character-art/{id}/{revision}/{file}`, `POST /api/maintenance/character-art`)
+// - Catalog export/import aliases (`/api/catalog/export`, `/api/catalog/import`)
+// - Voice profile CRUD & setup plans (backed by `<runtime_root>/config.json`)
+// - Video studio jobs/requests/batches/storyboard/drivers & `/api/video-ai/*`
+// - Generation jobs, companion-draw, inference model inspect/setup, interrogate extras
+// - Client metadata, share-link, muse-relay, llama setup, desktop screen tools, companion channels
+// Zero `ffi` declared here.
+
+const ROUTE_MP_CHAR_ART_ASSET: u32 = 11501u32
+const ROUTE_MP_CHAR_ART_SAVE: u32 = 11502u32
+const ROUTE_MP_CATALOG_EXPORT: u32 = 11503u32
+const ROUTE_MP_CATALOG_IMPORT: u32 = 11504u32
+const ROUTE_MP_CLIENT: u32 = 11505u32
+const ROUTE_MP_SHARE_LINK: u32 = 11506u32
+const ROUTE_MP_MUSE_RELAY_STATUS: u32 = 11507u32
+const ROUTE_MP_GEN_JOB_GET: u32 = 11508u32
+const ROUTE_MP_GEN_JOB_DEL: u32 = 11509u32
+const ROUTE_MP_COMPANION_DRAW: u32 = 11510u32
+const ROUTE_MP_INF_MODEL_INSPECT: u32 = 11511u32
+const ROUTE_MP_INF_MODEL_IMPORT: u32 = 11512u32
+const ROUTE_MP_INF_MODEL_DOWNLOAD: u32 = 11513u32
+const ROUTE_MP_INF_RES_DOWNLOAD: u32 = 11514u32
+const ROUTE_MP_INF_IDENTIFY_CKPT: u32 = 11515u32
+const ROUTE_MP_INF_SETUP_PREPARE: u32 = 11516u32
+const ROUTE_MP_INF_RUNTIME_PREPARE: u32 = 11517u32
+const ROUTE_MP_INF_RUNTIME_INSTALL: u32 = 11518u32
+const ROUTE_MP_INF_RUNNERS_INSTALL: u32 = 11519u32
+const ROUTE_MP_INF_RUNNERS_ROLLBACK: u32 = 11520u32
+const ROUTE_MP_INF_MUSE_TOKEN_GET: u32 = 11521u32
+const ROUTE_MP_INF_MUSE_TOKEN_POST: u32 = 11522u32
+const ROUTE_MP_INTERROGATE_FUSE: u32 = 11523u32
+const ROUTE_MP_INTERROGATE_PREPARE: u32 = 11524u32
+const ROUTE_MP_VOICE_PROFILE_GET: u32 = 11525u32
+const ROUTE_MP_VOICE_PROFILE_PUT: u32 = 11526u32
+const ROUTE_MP_VOICE_PROFILE_DEL: u32 = 11527u32
+const ROUTE_MP_IRODORI_PROFILE_GET: u32 = 11528u32
+const ROUTE_MP_IRODORI_PROFILE_PUT: u32 = 11529u32
+const ROUTE_MP_IRODORI_PROFILE_DEL: u32 = 11530u32
+const ROUTE_MP_VOICE_SETUP_PLAN: u32 = 11531u32
+const ROUTE_MP_VOICE_SETUP_PREPARE: u32 = 11532u32
+const ROUTE_MP_VOICE_IRODORI_PREPARE: u32 = 11533u32
+const ROUTE_MP_VOICE_IMPORT_PACK: u32 = 11534u32
+const ROUTE_MP_SPEECH_TRANSCRIBE: u32 = 11535u32
+const ROUTE_MP_VIDEO_JOBS_LIST: u32 = 11536u32
+const ROUTE_MP_VIDEO_JOBS_POST: u32 = 11537u32
+const ROUTE_MP_VIDEO_JOB_GET: u32 = 11538u32
+const ROUTE_MP_VIDEO_JOB_DEL: u32 = 11539u32
+const ROUTE_MP_VIDEO_JOB_RESULT: u32 = 11540u32
+const ROUTE_MP_VIDEO_REQ_GET: u32 = 11541u32
+const ROUTE_MP_VIDEO_REQ_POST: u32 = 11542u32
+const ROUTE_MP_VIDEO_BATCH_GET: u32 = 11543u32
+const ROUTE_MP_VIDEO_BATCH_POST: u32 = 11544u32
+const ROUTE_MP_VIDEO_DRIVER_AUDIO: u32 = 11545u32
+const ROUTE_MP_VIDEO_DRIVER_GET: u32 = 11546u32
+const ROUTE_MP_VIDEO_STORYBOARD: u32 = 11547u32
+const ROUTE_MP_STUDIO_VIDEO_PROJ_GET: u32 = 11548u32
+const ROUTE_MP_STUDIO_VIDEO_PROJ_POST: u32 = 11549u32
+const ROUTE_MP_VIDEO_AI_STATUS: u32 = 11550u32
+const ROUTE_MP_VIDEO_AI_SCRIPT: u32 = 11551u32
+const ROUTE_MP_SCREEN_SOURCES: u32 = 11552u32
+const ROUTE_MP_SCREEN_FRAME: u32 = 11553u32
+const ROUTE_MP_VIDEO_AI_DIALOGUE: u32 = 11560u32
+const ROUTE_MP_VIDEO_AI_POLISH: u32 = 11561u32
+const ROUTE_MP_VIDEO_AI_REWRITE: u32 = 11562u32
+const ROUTE_MP_VIDEO_AI_REVIEW: u32 = 11563u32
+const ROUTE_MP_LIVE2D_COMPANIONS: u32 = 11564u32
+const ROUTE_MP_VIDEO_BATCHES_LIST: u32 = 11565u32
+const ROUTE_MP_VIDEO_BATCHES_CREATE: u32 = 11566u32
+const ROUTE_MP_VIDEO_BATCH_RESULT: u32 = 11567u32
+const ROUTE_MP_VIDEO_BATCH_CONCAT: u32 = 11568u32
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct CatalogImportRecordWire {
+    pub kind: str
+    pub id: str
+    pub revision: i64 = 1i64
+    pub expected_revision: i64 = 0i64
+    pub sort_order: Option<i64> = .None
+    pub created_at: Option<str> = .None
+    pub data: Option<RawJsonBody> = .None
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct CatalogImportSnapshotWire {
+    pub version: i64 = 0i64
+    pub preview: bool = false
+    pub records: Vec<CatalogImportRecordWire> = []
+    pub retired: Vec<CatalogImportRecordWire> = []
+}
+
+priv struct ParityReq {
+    pub route_id: u32
+    pub p0: str
+    pub p1: str
+    pub p2: str
+    pub session_hdr: Option<str>
+    pub range_hdr: str = ""
+    pub if_none_match: str = ""
+    pub body: Vec<u8>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct PersistedVideoJobWire {
+    pub id: str
+    pub prompt: str = ""
+    pub model_id: str = "minimax-h3"
+    pub engine: str = "huiyu-h3-cuda"
+    pub created_at: i64 = 0i64
+    pub output_path: str = ""
+    pub status: str = "interrupted"
+    pub error: str = ""
+}
+
+priv struct ParityVideoJob {
+    pub id: str
+    pub prompt: str
+    pub model_id: str
+    pub engine: str
+    pub created_at: i64
+    pub output_path: str
+    pub h3_handle: u64
+    pub static_status: str
+    pub static_error: str
+}
+
+priv struct ParityState {
+    pub loaded: bool
+    pub video_jobs: Map<str, ParityVideoJob>
+    pub video_requests: Map<str, str>
+    pub video_batches: Map<str, str>
+    pub video_drivers: Map<str, str>
+    pub studio_projects: Map<str, str>
+    pub fuse_cache: Map<str, str>
+    pub seq: u64
+}
+
+priv fn new_parity_shared() -> std.sync.Shared<std.sync.Mutex<ParityState>> {
+    std.sync.Shared.new_mutex(ParityState {
+        loaded: false,
+        video_jobs: Map.new<str, ParityVideoJob>(),
+        video_requests: Map.new<str, str>(),
+        video_batches: Map.new<str, str>(),
+        video_drivers: Map.new<str, str>(),
+        studio_projects: Map.new<str, str>(),
+        fuse_cache: Map.new<str, str>(),
+        seq: 1u64,
+    })
+}
+
+priv fn mp_persist_video_job(job: ParityVideoJob, now_ms: i64) needs { huiyu_sqlite_ffi.WorkspaceStore } {
+    let wire = PersistedVideoJobWire {
+        id: job.id.clone(),
+        prompt: job.prompt.clone(),
+        model_id: job.model_id.clone(),
+        engine: job.engine.clone(),
+        created_at: job.created_at,
+        output_path: job.output_path.clone(),
+        status: job.static_status.clone(),
+        error: job.static_error.clone(),
+    }
+    let _ = try {
+        huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_job", job.id, std.json.encode(wire), now_ms)?
+        true
+    } catch {
+        huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
+    }
+}
+
+priv fn mp_ensure_video_state_loaded(mut st: ParityState) needs { std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore } {
+    if st.loaded { return }
+    st.loaded = true
+    let jobs_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("video_job")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for i in 0u64..jobs_rows.len() {
+        let (_, body) = jobs_rows[i]
+        let parsed: Option<PersistedVideoJobWire> = try { .Some(std.json.decode<PersistedVideoJobWire>(body)?) } catch { std.json.Bad { .. } => .None }
+        if parsed is .Some(w) {
+            // Crash-recovery rule: never auto-resubmit previously running GPU video jobs after restart
+            let recovered_status = if w.status == "running" || w.status == "queued" {
+                if !w.output_path.is_empty() && dc_file_exists(w.output_path) { "succeeded" } else { "interrupted" }
+            } else {
+                w.status.clone()
+            }
+            let recovered_err = if recovered_status == "interrupted" && w.error.is_empty() {
+                "runtime restarted while video job was running (not auto-resubmitted)"
+            } else {
+                w.error.clone()
+            }
+            st.video_jobs.insert(w.id.clone(), ParityVideoJob {
+                id: w.id,
+                prompt: w.prompt,
+                model_id: w.model_id,
+                engine: w.engine,
+                created_at: w.created_at,
+                output_path: w.output_path,
+                h3_handle: 0u64,
+                static_status: recovered_status,
+                static_error: recovered_err,
+            })
+        }
+    }
+    let req_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("video_request")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for i in 0u64..req_rows.len() {
+        let (k, v) = req_rows[i]
+        st.video_requests.insert(k.clone(), v.clone())
+    }
+    let batch_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("video_batch")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for i in 0u64..batch_rows.len() {
+        let (k, v) = batch_rows[i]
+        st.video_batches.insert(k.clone(), v.clone())
+    }
+    let drv_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("video_driver")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for i in 0u64..drv_rows.len() {
+        let (k, v) = drv_rows[i]
+        st.video_drivers.insert(k.clone(), v.clone())
+    }
+    let proj_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_video_records("studio_project")? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for i in 0u64..proj_rows.len() {
+        let (k, v) = proj_rows[i]
+        st.studio_projects.insert(k.clone(), v.clone())
+    }
+    let bump = jobs_rows.len() + batch_rows.len() + drv_rows.len() + 1u64
+    if bump > st.seq { st.seq = bump }
+}
+
+priv fn release_parity_shared(move s: std.sync.Shared<std.sync.Mutex<ParityState>>) needs { huiyu_gpu_ffi.GpuRuntime } {
+    std.sync.Shared.with_mutex(s) { mut st =>
+        let ks = st.video_jobs.keys()
+        for i in 0u64..ks.len() {
+            if st.video_jobs.lookup(ks[i]) is .Some(j) && j.h3_handle != 0u64 {
+                huiyu_gpu_ffi.GpuRuntime.h3_close(j.h3_handle)
+            }
+        }
+    }
+    std.sync.Shared.release_mutex(move s)
+}
+
+priv fn mp_remove_nested_config_key(runtime_root: str, section_key: str, item_key: str) -> bool needs { std.sys.Fs } {
+    if runtime_root.is_empty() || item_key.is_empty() { return false }
+    let existing = mp_read_gateway_config_text(runtime_root)
+    let had_key = match extract_raw_json_field(existing, section_key) {
+        .Some(sec) => extract_raw_json_field(sec, item_key).is_some()
+        .None => false
+    }
+    if !had_key { return false }
+    let patch = "{\"${section_key}\":{${std.json.encode(item_key)}:null}}"
+    let merged = huiyu_workspace_core.merge_json_objects(existing, patch, true)
+    ws_try_write_text(std.path.join(runtime_root, "config.json"), merged)
+}
+
+priv fn mp_luma_changed(before_b64: str, after: [u8]) -> bool {
+    if before_b64.is_empty() || after.len() != 1296u64 { return true }
+    let before = match huiyu_net_ffi.base64_decode_strict(before_b64) {
+        .Ok(bs) => bs
+        .Err(_) => return true
+    }
+    if before.len() != 1296u64 { return true }
+    let total: u64 = 0u64
+    let strongest: u64 = 0u64
+    let ty: u64 = 0u64
+    while ty < 27u64 {
+        let tx: u64 = 0u64
+        while tx < 48u64 {
+            let tile_ch: u64 = 0u64
+            for row in ty..(ty + 9u64) {
+                for col in tx..(tx + 8u64) {
+                    let idx = row * 48u64 + col
+                    let a = before[idx]
+                    let b = after[idx]
+                    let diff = if a >= b { a - b } else { b - a }
+                    if diff >= 20u8 { tile_ch += 1u64 }
+                }
+            }
+            total += tile_ch
+            if tile_ch > strongest { strongest = tile_ch }
+            tx += 8u64
+        }
+        ty += 9u64
+    }
+    total >= 72u64 || strongest >= 16u64
+}
+
+priv fn mp_format_video_job_json(job: ParityVideoJob) -> str needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime } {
+    let status = job.static_status.clone()
+    let progress_str = if status == "succeeded" { "1.0" } else { "0.0" }
+    let step_u: u64 = 0u64
+    let total_u: u64 = 4u64
+    let elapsed_ms: u64 = 0u64
+    let stage = status.clone()
+    let err_msg = job.static_error.clone()
+    if job.h3_handle != 0u64 {
+        let poll_res: Result<huiyu_gpu_ffi.H3JobPollSnapshot, huiyu_gpu_ffi.GpuError> = try {
+            Result.Ok(huiyu_gpu_ffi.GpuRuntime.h3_poll(job.h3_handle)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        if poll_res is .Ok(snap) {
+            step_u = snap.step
+            total_u = if snap.total_steps > 0u64 { snap.total_steps } else { 4u64 }
+            elapsed_ms = snap.elapsed_ms
+            stage = snap.message.clone()
+            if snap.state == 0u64 {
+                status = "running"
+                let pct_x100 = (step_u * 100u64) / total_u
+                let whole = pct_x100 / 100u64
+                let frac = pct_x100 % 100u64
+                let pad = if frac < 10u64 { "0" } else { "" }
+                progress_str = "${whole}.${pad}${frac}"
+            } else if snap.state == 1u64 {
+                status = "succeeded"
+                progress_str = "1.0"
+            } else if snap.state == 3u64 {
+                status = "cancelled"
+            } else {
+                status = "failed"
+                err_msg = snap.message
+            }
+        }
+    }
+    let res_avail = !job.output_path.is_empty() && dc_file_exists(job.output_path)
+    if res_avail && status == "running" {
+        status = "succeeded"
+        progress_str = "1.0"
+    }
+    let res_url = if res_avail { std.json.encode("/api/video/jobs/${job.id}/result") } else { "null" }
+    let err_json = if err_msg.is_empty() { "null" } else { std.json.encode(err_msg) }
+    "{\"id\":${std.json.encode(job.id)},\"status\":${std.json.encode(status)},\"progress\":${progress_str},\"step\":${step_u},\"totalSteps\":${total_u},\"elapsedMs\":${elapsed_ms},\"stage\":${std.json.encode(stage)},\"prompt\":${std.json.encode(job.prompt)},\"modelId\":${std.json.encode(job.model_id)},\"engine\":${std.json.encode(job.engine)},\"resultAvailable\":${res_avail},\"resultUrl\":${res_url},\"error\":${err_json},\"createdAt\":${job.created_at}}"
+}
+
+priv fn mp_safe_segment(seg: str) -> bool {
+    if seg.is_empty() || seg.len() > 160u64 { return false }
+    if seg.contains("..") || seg.contains("/") || seg.contains("\\") || seg.contains(":") { return false }
+    true
+}
+
+priv fn mp_body_text(body: [u8]) -> str {
+    try { std.text.from_utf8_slice(body)? } catch { std.Malformed { .. } => "{}" }
+}
+
+priv fn mp_read_gateway_config_text(runtime_root: str) -> str needs { std.sys.Fs } {
+    if runtime_root.is_empty() { return "{}" }
+    let path = std.path.join(runtime_root, "config.json")
+    try { std.sys.Fs.read_text(path)? } catch {
+        std.sys.IoError { .. } => "{}"
+        std.Malformed { .. } => "{}"
+    }
+}
+
+pub fn mp_merge_gateway_config(runtime_root: str, patch_json: str) -> bool needs { std.sys.Fs } {
+    if runtime_root.is_empty() { return false }
+    let existing = mp_read_gateway_config_text(runtime_root)
+    let merged = huiyu_workspace_core.merge_json_objects(existing, patch_json, false)
+    let _ = ws_try_mkdir(runtime_root)
+    ws_try_write_text(std.path.join(runtime_root, "config.json"), merged)
+}
+
+priv fn mp_handle_character_art_asset(runtime_root: str, req: ParityReq) -> http.Response needs { std.sys.Fs } {
+    if !mp_safe_segment(req.p0) || !mp_safe_segment(req.p1) || !mp_safe_segment(req.p2) {
+        return http.Response.error_json(400u16, "CHARACTER_ART_INVALID", "invalid character-art path segment")
+    }
+    if runtime_root.is_empty() {
+        return http.Response.error_json(404u16, "CHARACTER_ART_NOT_FOUND", "character-art root not configured")
+    }
+    let full = std.path.join(std.path.join(std.path.join(std.path.join(runtime_root, "character-art"), req.p0), req.p1), req.p2)
+    let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(full)?) } catch { std.sys.IoError { .. } => .None }
+    let .Some(bytes) = data_opt else {
+        return http.Response.error_json(404u16, "CHARACTER_ART_NOT_FOUND", "character-art asset not found")
+    }
+    let ct = if req.p2.ends_with(".png") {
+        "image/png"
+    } else if req.p2.ends_with(".webp") {
+        "image/webp"
+    } else if req.p2.ends_with(".jpg") || req.p2.ends_with(".jpeg") {
+        "image/jpeg"
+    } else if req.p2.ends_with(".json") {
+        "application/json; charset=utf-8"
+    } else {
+        "application/octet-stream"
+    }
+    http.Response {
+        status: 200u16,
+        content_type: ct,
+        headers: "Cache-Control: private, no-cache\r\nX-Content-Type-Options: nosniff\r\n",
+        body: http.Body.Bytes(move bytes),
+    }
+}
+
+priv fn mp_inspect_model_path_response(path: str, compute_sha: bool) -> http.Response needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
+    let clean = path.trim()
+    if clean.is_empty() {
+        return http.Response.error_json(400u16, "MISSING_PATH", "path / filePath / checkpointPath 不能为空")
+    }
+    if !ws_path_exists(clean) {
+        return http.Response.error_json(404u16, "FILE_NOT_FOUND", "模型文件或目录不存在：${clean}")
+    }
+    // If directory, find primary weight file inside directory
+    let target_file = clean.clone()
+    let is_dir = dc_dir_exists(clean)
+    if is_dir {
+        let entries = dc_list_dir(clean)
+        let picked = ""
+        for i in 0u64..entries.len() {
+            let n = entries[i].name.clone()
+            let low = huiyu_workspace_core.ascii_to_lower(n)
+            if low.ends_with(".safetensors") || low.ends_with(".gguf") || low.ends_with(".onnx") || low.ends_with(".pth") {
+                picked = std.path.join(clean, n)
+                break
+            }
+        }
+        if picked.is_empty() {
+            let is_diffusers = dc_file_exists(std.path.join(clean, "model_index.json"))
+            let reason = if is_diffusers {
+                "legacy Python Diffusers directory is retired; use native -sdcpp safetensors/GGUF weights"
+            } else {
+                "no safetensors/GGUF/ONNX weight file found in directory"
+            }
+            return ws_json_response(200u16, "{\"ok\":true,\"exists\":true,\"isDirectory\":true,\"path\":${std.json.encode(clean)},\"family\":\"unknown\",\"role\":\"directory\",\"format\":\"directory\",\"compatible\":false,\"reason\":${std.json.encode(reason)}}")
+        }
+        target_file = picked
+    }
+
+    let head_res: Result<(Vec<u8>, u64), huiyu_net_ffi.NetError> = try {
+        Result.Ok(huiyu_net_ffi.NetRuntime.read_file_head(target_file, 262144u64)?)
+    } catch {
+        e => Result.Err(e)
+    }
+    let (head_bytes, total_bytes) = match head_res {
+        .Ok(p) => p
+        .Err(err) => return http.Response.error_json(err.status, err.code, err.message)
+    }
+    let insp = huiyu_net_ffi.inspect_model_head_bytes(target_file, head_bytes.view_of(), total_bytes)
+    let sha_json = if compute_sha {
+        let h_res: Result<(str, u64), huiyu_net_ffi.NetError> = try {
+            Result.Ok(huiyu_net_ffi.NetRuntime.sha256_file(target_file)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        match h_res {
+            .Ok((hex, _)) => std.json.encode(hex)
+            .Err(_) => "null"
+        }
+    } else {
+        "null"
+    }
+    let reason_json = if insp.reason.is_empty() { "null" } else { std.json.encode(insp.reason) }
+    ws_json_response(200u16, "{\"ok\":true,\"exists\":true,\"isDirectory\":${is_dir},\"path\":${std.json.encode(clean)},\"inspectedFile\":${std.json.encode(target_file)},\"bytes\":${total_bytes},\"format\":${std.json.encode(insp.format)},\"family\":${std.json.encode(insp.family)},\"role\":${std.json.encode(insp.role)},\"compatible\":${insp.compatible},\"headerBytes\":${insp.header_bytes},\"tensorCount\":${insp.tensor_count},\"ggufVersion\":${insp.gguf_version},\"sha256\":${sha_json},\"reason\":${reason_json}}")
+}
+
+priv fn mp_dispatch(
+    mut st: ParityState,
+    req: ParityReq,
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MangaJobService } {
+    mp_ensure_video_state_loaded(mut st)
+    let cfg = WorkspaceEnv.config()
+    let rid = req.route_id
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+
+    if rid == ROUTE_MP_CHAR_ART_ASSET {
+        return mp_handle_character_art_asset(cfg.runtime_root, req)
+    }
+    if rid == ROUTE_MP_CHAR_ART_SAVE {
+        let art_root = if !cfg.runtime_root.is_empty() {
+            std.path.join(cfg.runtime_root, "character-art")
+        } else if !cfg.workspace_dir.is_empty() {
+            std.path.join(cfg.workspace_dir, "character-art")
+        } else {
+            return http.Response.error_json(503u16, "CHARACTER_ART_UNAVAILABLE", "runtime root not configured")
+        }
+        let body_str = mp_body_text(req.body.view_of())
+        let char_id = extract_json_str_field(body_str, "id") ?? ""
+        if !valid_reference_id(char_id) {
+            return http.Response.error_json(400u16, "CHARACTER_ART_INVALID", "角色 ID 无效")
+        }
+        let _ = ws_try_mkdir(art_root)
+        let mf_path = std.path.join(art_root, "manifest.json")
+        let cur_manifest = if dc_file_exists(mf_path) {
+            try { std.sys.Fs.read_text(mf_path)? } catch { std.sys.IoError { .. } => "{\"ok\":true,\"version\":\"0\",\"entries\":{}}", std.Malformed { .. } => "{\"ok\":true,\"version\":\"0\",\"entries\":{}}" }
+        } else {
+            "{\"ok\":true,\"version\":\"0\",\"entries\":{}}"
+        }
+        let cur_version = extract_json_str_field(cur_manifest, "version") ?? "0"
+        if extract_json_str_field(body_str, "baseVersion") is .Some(base_ver) {
+            if base_ver != cur_version {
+                return http.Response.error_json(409u16, "CHARACTER_ART_CONFLICT", "头像已更新，请刷新后重试")
+            }
+        }
+        let is_reset = dc_extract_bool_or(body_str, "reset", false)
+        let entries_patch = if is_reset {
+            "{\"entries\":{${std.json.encode(char_id)}:null}}"
+        } else {
+            let raw_img = extract_json_str_field(body_str, "image") ?? ""
+            let img_bytes = match decode_data_url_or_b64(raw_img) {
+                .Ok(bs) => bs
+                .Err(m) => return http.Response.error_json(400u16, "CHARACTER_ART_INVALID", m)
+            }
+            let rev_hash = try {
+                huiyu_net_ffi.NetRuntime.sha256_hex(img_bytes.view_of())?
+            } catch {
+                huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "CHARACTER_ART_HASH_FAILED", message)
+            }
+            let (img_w, img_h): (u32, u32) = try {
+                let dec = huiyu_sd_cpp_ffi.decode_rgb8_png(img_bytes.view_of())?
+                (dec.width, dec.height)
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { .. } => (512u32, 512u32)
+            }
+            let rev_dir = std.path.join(std.path.join(art_root, char_id), rev_hash)
+            let _ = ws_try_mkdir(rev_dir)
+            let p_path = std.path.join(rev_dir, "portrait.png")
+            let t_path = std.path.join(rev_dir, "thumbnail.png")
+            let part_path = std.path.join(rev_dir, "particles.json")
+            let part_json = "{\"version\":1,\"points\":[]}"
+            let part_bytes = std.bytes.of_str(part_json)
+            let part_hash = try { huiyu_net_ffi.NetRuntime.sha256_hex(part_bytes)? } catch { huiyu_net_ffi.NetError { .. } => rev_hash.clone() }
+            if !ws_try_write_bytes(p_path, img_bytes) || !ws_try_write_bytes(t_path, img_bytes) || !ws_try_write_text(part_path, part_json) {
+                return http.Response.error_json(503u16, "CHARACTER_ART_IO_ERROR", "failed to write character art assets")
+            }
+            let prefix = "/api/character-art/${char_id}/${rev_hash}"
+            "{\"entries\":{${std.json.encode(char_id)}:{\"revision\":${std.json.encode(rev_hash)},\"sourceSha256\":${std.json.encode(rev_hash)},\"width\":${img_w},\"height\":${img_h},\"hasTransparency\":true,\"portraitUrl\":${std.json.encode("${prefix}/portrait.png")},\"thumbnailUrl\":${std.json.encode("${prefix}/thumbnail.png")},\"particleUrl\":${std.json.encode("${prefix}/particles.json")},\"hashes\":{\"portrait.png\":${std.json.encode(rev_hash)},\"thumbnail.png\":${std.json.encode(rev_hash)},\"particles.json\":${std.json.encode(part_hash)}}}}}"
+        }
+        let merged_entries = huiyu_workspace_core.merge_json_objects(cur_manifest, entries_patch, is_reset)
+        let entries_only = extract_raw_json_field(merged_entries, "entries") ?? "{}"
+        let next_ver = try {
+            huiyu_net_ffi.NetRuntime.sha256_hex(std.bytes.of_str(entries_only))?
+        } catch {
+            huiyu_net_ffi.NetError { .. } => "${now_ms}"
+        }
+        let next_manifest = "{\"ok\":true,\"version\":${std.json.encode(next_ver)},\"entries\":${entries_only}}"
+        if !ws_try_write_text(mf_path, next_manifest) {
+            return http.Response.error_json(503u16, "CHARACTER_ART_IO_ERROR", "failed to write manifest.json")
+        }
+        return ws_json_response(200u16, next_manifest)
+    }
+    if rid == ROUTE_MP_CATALOG_EXPORT {
+        let exported = try {
+            huiyu_sqlite_ffi.CatalogMaintenanceStore.export_all()?
+        } catch {
+            huiyu_sqlite_ffi.SqliteError { message, .. } => {
+                return http.Response.error_json(503u16, "CATALOG_EXPORT_FAILED", message)
+            }
+        }
+        let raw_records = join_raw_json_array(exported.records_json)
+        let raw_retired = join_raw_json_array(exported.retired_json)
+        return ws_json_response(200u16, "{\"version\":1,\"catalogVersion\":${exported.catalog_version},\"records\":${raw_records},\"retired\":${raw_retired}}")
+    }
+    if rid == ROUTE_MP_CATALOG_IMPORT {
+        let body_str = mp_body_text(req.body.view_of())
+        let snap = try {
+            std.json.decode<CatalogImportSnapshotWire>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_SNAPSHOT", "无效的目录导入快照 JSON")
+        }
+        if snap.version != 1i64 {
+            return http.Response.error_json(400u16, "INVALID_SNAPSHOT_VERSION", "快照版本无效（仅支持 version=1）")
+        }
+        if snap.records.is_empty() && snap.retired.is_empty() {
+            return http.Response.error_json(400u16, "EMPTY_SNAPSHOT", "快照不能为空")
+        }
+        let changes = Vec.with_capacity<huiyu_sqlite_ffi.CatalogChange>(snap.records.len() + snap.retired.len())
+        for i in 0u64..snap.records.len() {
+            let r = snap.records[i]
+            let dj: Option<str> = match r.data {
+                .Some(raw) => .Some(raw.json.clone())
+                .None => .None
+            }
+            changes.push(huiyu_sqlite_ffi.CatalogChange {
+                kind: r.kind.clone(),
+                id: r.id.clone(),
+                expected_revision: r.expected_revision,
+                data_json: dj,
+                sort_order: r.sort_order,
+                created_at: r.created_at.clone(),
+                remove: false,
+            })
+        }
+        for i in 0u64..snap.retired.len() {
+            let r = snap.retired[i]
+            changes.push(huiyu_sqlite_ffi.CatalogChange {
+                kind: r.kind.clone(),
+                id: r.id.clone(),
+                expected_revision: r.expected_revision,
+                remove: true,
+            })
+        }
+        let applied = try {
+            huiyu_sqlite_ffi.CatalogMaintenanceStore.import_changes(changes, snap.preview)?
+        } catch {
+            huiyu_sqlite_ffi.CatalogWriteError { status, code, message } => {
+                return http.Response.error_json(status, code, message)
+            }
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"version\":${applied.version},\"applied\":${applied.items.len()},\"preview\":${applied.preview},\"batch\":${std.json.encode(applied.batch)}}")
+    }
+    if rid == ROUTE_MP_CLIENT {
+        let port_u64 = cfg.port.to_u64()
+        return ws_json_response(200u16, "{\"ok\":true,\"runtime\":\"blood\",\"version\":\"0.2.6-blood\",\"localOrigin\":\"http://127.0.0.1:${port_u64}\",\"bundledUi\":true,\"isLocal\":true}")
+    }
+    if rid == ROUTE_MP_SHARE_LINK {
+        let port_u64 = cfg.port.to_u64()
+        return ws_json_response(200u16, "{\"ok\":true,\"available\":false,\"url\":null,\"localUrl\":\"http://127.0.0.1:${port_u64}\",\"tunnelStatus\":\"disabled\"}")
+    }
+    if rid == ROUTE_MP_MUSE_RELAY_STATUS {
+        return ws_json_response(200u16, "{\"ok\":true,\"connected\":false,\"enabled\":false,\"status\":\"idle\",\"peers\":[]}")
+    }
+    if rid == ROUTE_MP_GEN_JOB_GET {
+        if SdRenderService.get_status(req.p0) is .Some(wire) {
+            return http.Response.json(200u16, wire)
+        }
+        if MangaJobService.get_by_id(req.p0) is .Some(snap) {
+            return ws_json_response(200u16, "{\"ok\":true,\"job\":${format_manga_job_json(snap)}}")
+        }
+        return http.Response.error_json(404u16, "GENERATION_JOB_NOT_FOUND", "generation job not found: ${req.p0}")
+    }
+    if rid == ROUTE_MP_GEN_JOB_DEL {
+        if SdRenderService.cancel(req.p0) {
+            return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":true,\"kind\":\"sd\"}")
+        }
+        if SdRenderService.get_status(req.p0) is .Some(_) {
+            return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":false,\"kind\":\"sd\"}")
+        }
+        if MangaJobService.cancel_by_id(req.p0) is .Some(snap) {
+            return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":true,\"kind\":\"manga\",\"job\":${format_manga_job_json(snap)}}")
+        }
+        return http.Response.error_json(404u16, "GENERATION_JOB_NOT_FOUND", "generation job not found: ${req.p0}")
+    }
+    if rid == ROUTE_MP_COMPANION_DRAW {
+        return StudioTaskService.submit_companion_draw(req.session_hdr, req.body)
+    }
+    if rid == ROUTE_MP_INF_MODEL_INSPECT || rid == ROUTE_MP_INF_IDENTIFY_CKPT {
+        let raw = mp_body_text(req.body.view_of())
+        let path = extract_json_str_field(raw, "path")
+            ?? extract_json_str_field(raw, "filePath")
+            ?? extract_json_str_field(raw, "checkpointPath")
+            ?? extract_json_str_field(raw, "sourceDir")
+            ?? ""
+        let compute_sha = dc_extract_bool_or(raw, "computeSha256", false)
+        return mp_inspect_model_path_response(path, compute_sha)
+    }
+    if rid == ROUTE_MP_INF_MODEL_IMPORT {
+        let raw = mp_body_text(req.body.view_of())
+        let src_path = (extract_json_str_field(raw, "sourcePath")
+            ?? extract_json_str_field(raw, "filePath")
+            ?? extract_json_str_field(raw, "sourceDir")
+            ?? "").trim()
+        if src_path.is_empty() {
+            return http.Response.error_json(400u16, "MISSING_SOURCE_PATH", "请提供 sourcePath 或 filePath")
+        }
+        if !ws_path_exists(src_path) {
+            return http.Response.error_json(404u16, "SOURCE_NOT_FOUND", "导入源路径不存在：${src_path}")
+        }
+        if dc_dir_exists(src_path) {
+            return http.Response.error_json(410u16, "LEGACY_ANIMA_RETIRED", "旧 Python Diffusers 目录导入已退役，请导入原生 safetensors/GGUF 单文件或直接放入 models 目录")
+        }
+        if !dc_extract_bool_or(raw, "reviewed", false) {
+            return http.Response.error_json(400u16, "IMPORT_REVIEW_REQUIRED", "请先审阅并确认模型导入（reviewed=true）")
+        }
+        let head_res: Result<(Vec<u8>, u64), huiyu_net_ffi.NetError> = try {
+            Result.Ok(huiyu_net_ffi.NetRuntime.read_file_head(src_path, 262144u64)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        let (head_bs, total_b) = match head_res {
+            .Ok(p) => p
+            .Err(err) => return http.Response.error_json(err.status, err.code, err.message)
+        }
+        let insp = huiyu_net_ffi.inspect_model_head_bytes(src_path, head_bs.view_of(), total_b)
+        if !insp.compatible {
+            return http.Response.error_json(400u16, "INCOMPATIBLE_MODEL_FILE", "文件校验失败：${insp.reason}")
+        }
+        let fname = extract_json_str_field(raw, "fileName") ?? ""
+        let target_name = if !fname.is_empty() && mp_safe_segment(fname) {
+            fname
+        } else {
+            let norm = src_path.replace("\\", "/")
+            let parts = norm.split("/")
+            if !parts.is_empty() { parts[parts.len() - 1u64].clone() } else { "imported.${insp.format}" }
+        }
+        if !mp_safe_segment(target_name) {
+            return http.Response.error_json(400u16, "INVALID_FILE_NAME", "非法目标文件名")
+        }
+        let models_root = st_models_root()
+        let subdir = if insp.role == "lora" {
+            "../loras"
+        } else if insp.role == "upscaler" {
+            "upscale_models"
+        } else {
+            extract_json_str_field(raw, "targetSubdir") ?? "custom"
+        }
+        let dest_dir = if subdir == "../loras" {
+            st_loras_root(models_root)
+        } else if mp_safe_segment(subdir) {
+            std.path.join(models_root, subdir)
+        } else {
+            return http.Response.error_json(400u16, "INVALID_TARGET_SUBDIR", "非法目标子目录")
+        }
+        let _ = ws_try_mkdir(dest_dir)
+        let dest_path = std.path.join(dest_dir, target_name)
+        let ok_cp = try {
+            std.sys.Fs.copy_file(src_path, dest_path)?
+            true
+        } catch {
+            std.sys.IoError { .. } => false
+        }
+        if !ok_cp {
+            return http.Response.error_json(503u16, "MODEL_IMPORT_COPY_FAILED", "复制权重文件到目标目录失败")
+        }
+        let op_json = ResourceSetupService.record_operation(
+            "import-inference-model",
+            dest_path,
+            "completed",
+            "imported",
+            "Imported verified ${insp.format} (${insp.family}/${insp.role}) to ${dest_path}",
+            .None,
+            .None,
+        )
+        ControlLogService.push("info", "models", "Imported model ${target_name} (${insp.family}/${insp.role}, ${total_b} bytes)")
+        return ws_json_response(200u16, "{\"ok\":true,\"imported\":true,\"destPath\":${std.json.encode(dest_path)},\"format\":${std.json.encode(insp.format)},\"family\":${std.json.encode(insp.family)},\"role\":${std.json.encode(insp.role)},\"bytes\":${total_b},\"operation\":${op_json}}")
+    }
+    if rid == ROUTE_MP_INF_MODEL_DOWNLOAD || rid == ROUTE_MP_INF_RES_DOWNLOAD {
+        let raw = mp_body_text(req.body.view_of())
+        let res_id = extract_json_str_field(raw, "resourceId")
+            ?? extract_json_str_field(raw, "modelId")
+            ?? extract_json_str_field(raw, "id")
+            ?? ""
+        let custom_url = extract_json_str_field(raw, "url")
+        let custom_dest = extract_json_str_field(raw, "destPath")
+        let sha = extract_json_str_field(raw, "sha256") ?? ""
+        let exp_b = extract_json_u64_field(raw, "expectedBytes") ?? 0u64
+        let allow_lb = dc_extract_bool_or(raw, "allowLoopbackHttp", false)
+        if res_id.is_empty() && custom_url.is_none() {
+            return http.Response.error_json(400u16, "MISSING_RESOURCE_ID", "请提供 modelId / resourceId 或 url")
+        }
+        return ResourceSetupService.start_catalog_download(res_id, custom_url, custom_dest, sha, exp_b, allow_lb)
+    }
+    if rid == ROUTE_MP_INF_SETUP_PREPARE
+        || rid == ROUTE_MP_INF_RUNTIME_PREPARE
+        || rid == ROUTE_MP_INF_RUNTIME_INSTALL
+        || rid == ROUTE_MP_INF_RUNNERS_INSTALL
+    {
+        let raw = mp_body_text(req.body.view_of())
+        let custom_url = extract_json_str_field(raw, "url")
+        if custom_url is .Some(u) {
+            let target_id = extract_json_str_field(raw, "runner") ?? extract_json_str_field(raw, "resourceId") ?? "runner-sd-cpp"
+            let dest = extract_json_str_field(raw, "destPath")
+            let sha = extract_json_str_field(raw, "sha256") ?? ""
+            let allow_lb = dc_extract_bool_or(raw, "allowLoopbackHttp", false)
+            return ResourceSetupService.start_catalog_download(target_id, .Some(u), dest, sha, 0u64, allow_lb)
+        }
+        let models_root = st_models_root()
+        let sd_next = std.path.join(models_root, "_runners/sd-cpp-blood-next/stable-diffusion.dll")
+        let sd_base = std.path.join(models_root, "_runners/sd-cpp/stable-diffusion.dll")
+        let ort_dll = std.path.join(models_root, "_runners/onnxruntime/onnxruntime.dll")
+        let has_sd = dc_file_exists(sd_next) || dc_file_exists(sd_base)
+        let has_ort = dc_file_exists(ort_dll)
+        let missing: Vec<str> = []
+        if !has_sd { missing.push("_runners/sd-cpp/stable-diffusion.dll") }
+        if !has_ort { missing.push("_runners/onnxruntime/onnxruntime.dll") }
+        if !missing.is_empty() {
+            let op_json = ResourceSetupService.record_operation(
+                "prepare-inference-runtime",
+                models_root,
+                "failed",
+                "missing-runners",
+                "Missing native runners: ${std.json.encode(missing)}",
+                .Some("RUNNER_MISSING"),
+                .Some("missing native runners on disk"),
+            )
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"RUNNER_MISSING\",\"ready\":false,\"missing\":${std.json.encode(missing)},\"operation\":${op_json}}")
+        }
+        let active_sd = if dc_file_exists(sd_next) { sd_next } else { sd_base }
+        let op_json = ResourceSetupService.record_operation(
+            "prepare-inference-runtime",
+            active_sd,
+            "completed",
+            "verified",
+            "Verified Blood native runners (sd-cpp + onnxruntime)",
+            .None,
+            .None,
+        )
+        ControlLogService.push("info", "runners", "Verified native runners: ${active_sd}")
+        return ws_json_response(200u16, "{\"ok\":true,\"status\":\"verified\",\"ready\":true,\"runtime\":\"blood\",\"sdRunner\":${std.json.encode(active_sd)},\"ortRunner\":${std.json.encode(ort_dll)},\"operation\":${op_json}}")
+    }
+    if rid == ROUTE_MP_INF_RUNNERS_ROLLBACK {
+        let raw = mp_body_text(req.body.view_of())
+        let runner = extract_json_str_field(raw, "runner") ?? "sd-cpp"
+        if !mp_safe_segment(runner) {
+            return http.Response.error_json(400u16, "INVALID_RUNNER", "非法的 runner 名称")
+        }
+        let models_root = st_models_root()
+        let rb_dir = std.path.join(std.path.join(std.path.join(models_root, "_runners"), ".rollback"), runner)
+        if !dc_dir_exists(rb_dir) || dc_list_dir(rb_dir).is_empty() {
+            let op_json = ResourceSetupService.record_operation(
+                "rollback-runner",
+                runner,
+                "failed",
+                "no-snapshot",
+                "No rollback snapshot found for runner ${runner}",
+                .Some("NO_ROLLBACK_SNAPSHOT"),
+                .Some("missing rollback snapshot at ${rb_dir}"),
+            )
+            return ws_json_response(409u16, "{\"ok\":false,\"code\":\"NO_ROLLBACK_SNAPSHOT\",\"rolledBack\":false,\"runner\":${std.json.encode(runner)},\"snapshotDir\":${std.json.encode(rb_dir)},\"operation\":${op_json}}")
+        }
+        let dst_dir = std.path.join(std.path.join(models_root, "_runners"), runner)
+        let _ = ws_try_mkdir(dst_dir)
+        let files = dc_list_dir(rb_dir)
+        let copied: u64 = 0u64
+        for i in 0u64..files.len() {
+            let src_f = std.path.join(rb_dir, files[i].name)
+            let dst_f = std.path.join(dst_dir, files[i].name)
+            if dc_file_exists(src_f) {
+                let ok_c = try { std.sys.Fs.copy_file(src_f, dst_f)?; true } catch { std.sys.IoError { .. } => false }
+                if ok_c { copied += 1u64 }
+            }
+        }
+        let op_json = ResourceSetupService.record_operation(
+            "rollback-runner",
+            runner,
+            "completed",
+            "rolled-back",
+            "Restored ${copied} files from rollback snapshot for ${runner}",
+            .None,
+            .None,
+        )
+        ControlLogService.push("info", "runners", "Rolled back runner ${runner} (${copied} files restored)")
+        return ws_json_response(200u16, "{\"ok\":true,\"rolledBack\":true,\"runner\":${std.json.encode(runner)},\"restoredFiles\":${copied},\"operation\":${op_json}}")
+    }
+    if rid == ROUTE_MP_INF_MUSE_TOKEN_GET || rid == ROUTE_MP_INF_MUSE_TOKEN_POST {
+        return ws_json_response(200u16, "{\"ok\":true,\"configured\":false,\"tokenMasked\":\"\"}")
+    }
+    if rid == ROUTE_MP_INTERROGATE_FUSE {
+        let raw = mp_body_text(req.body.view_of())
+        return handle_interrogate_fuse_cast(mut st.fuse_cache, raw)
+    }
+    if rid == ROUTE_MP_INTERROGATE_PREPARE {
+        let ppaths = resolve_pixai_model_paths(PixaiPathQuery {})
+        let ort_dir = resolve_ort_runtime_dir("")
+        let has_model = !ppaths.model_path.is_empty() && dc_file_exists(ppaths.model_path)
+        let has_tags = !ppaths.tags_path.is_empty() && dc_file_exists(ppaths.tags_path)
+        let has_ort = !ort_dir.is_empty() && dc_file_exists(std.path.join(ort_dir, "onnxruntime.dll"))
+        let missing: Vec<str> = []
+        if !has_model { missing.push("PixAI/onnx/model.onnx") }
+        if !has_tags { missing.push("PixAI/onnx/tags.json") }
+        if !has_ort { missing.push("_runners/onnxruntime/onnxruntime.dll") }
+        if !missing.is_empty() {
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"INTERROGATE_ASSETS_MISSING\",\"ready\":false,\"missing\":${std.json.encode(missing)},\"modelPath\":${std.json.encode(ppaths.model_path)},\"tagsPath\":${std.json.encode(ppaths.tags_path)}}")
+        }
+        ControlLogService.push("info", "interrogate", "Verified PixAI ONNX interrogate assets at ${ppaths.model_path}")
+        return ws_json_response(200u16, "{\"ok\":true,\"ready\":true,\"provider\":\"pixai-ort-webgpu\",\"modelPath\":${std.json.encode(ppaths.model_path)},\"tagsPath\":${std.json.encode(ppaths.tags_path)},\"ortDir\":${std.json.encode(ort_dir)}}")
+    }
+    if rid == ROUTE_MP_VOICE_PROFILE_GET || rid == ROUTE_MP_IRODORI_PROFILE_GET {
+        let raw_cfg = mp_read_gateway_config_text(cfg.runtime_root)
+        let sec = if rid == ROUTE_MP_IRODORI_PROFILE_GET {
+            extract_raw_json_field(raw_cfg, "irodoriVoices") ?? "{}"
+        } else {
+            extract_raw_json_field(raw_cfg, "voices") ?? "{}"
+        }
+        let prof = extract_raw_json_field(sec, req.p0) ?? "null"
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"profile\":${prof}}")
+    }
+    if rid == ROUTE_MP_VOICE_PROFILE_PUT || rid == ROUTE_MP_IRODORI_PROFILE_PUT {
+        let body_str = mp_body_text(req.body.view_of())
+        let key_name = if rid == ROUTE_MP_IRODORI_PROFILE_PUT { "irodoriVoices" } else { "voices" }
+        let patch = "{\"${key_name}\":{${std.json.encode(req.p0)}:${body_str}}}"
+        let _ = mp_merge_gateway_config(cfg.runtime_root, patch)
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"saved\":true}")
+    }
+    if rid == ROUTE_MP_VOICE_PROFILE_DEL || rid == ROUTE_MP_IRODORI_PROFILE_DEL {
+        let sec = if rid == ROUTE_MP_IRODORI_PROFILE_DEL { "irodoriVoices" } else { "voices" }
+        let removed = mp_remove_nested_config_key(cfg.runtime_root, sec, req.p0)
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"removed\":${removed},\"deleted\":${removed}}")
+    }
+    if rid == ROUTE_MP_VOICE_SETUP_PLAN {
+        return http.Response.json(200u16, VoiceService.irodori_plan())
+    }
+    if rid == ROUTE_MP_VOICE_SETUP_PREPARE || rid == ROUTE_MP_VOICE_IRODORI_PREPARE {
+        let raw = mp_body_text(req.body.view_of())
+        if extract_json_str_field(raw, "url") is .Some(u) {
+            let dest = extract_json_str_field(raw, "destPath")
+            let sha = extract_json_str_field(raw, "sha256") ?? ""
+            let allow_lb = dc_extract_bool_or(raw, "allowLoopbackHttp", false)
+            return ResourceSetupService.start_catalog_download("voice-irodori", .Some(u), dest, sha, 0u64, allow_lb)
+        }
+        let setup = VoiceService.get_setup_status()
+        let missing: Vec<str> = []
+        if !setup.checks.irodori_runner { missing.push("irodori-runner (speech.exe)") }
+        if !setup.checks.irodori_model { missing.push("Irodori-TTS gguf model") }
+        if !missing.is_empty() {
+            return ws_json_response(424u16, "{\"ok\":false,\"code\":\"VOICE_ASSETS_MISSING\",\"ready\":false,\"engine\":\"irodori-tts\",\"missing\":${std.json.encode(missing)},\"voiceRoot\":${std.json.encode(setup.voice_root)}}")
+        }
+        let probe = VoiceService.probe_irodori()
+        ControlLogService.push("info", "voice", "Voice Irodori prepared & probed (${probe.irodori.device})")
+        return http.Response.json(200u16, probe)
+    }
+    if rid == ROUTE_MP_VOICE_IMPORT_PACK {
+        let raw = mp_body_text(req.body.view_of())
+        let arc_path = (extract_json_str_field(raw, "archivePath") ?? extract_json_str_field(raw, "sourcePath") ?? "").trim()
+        if arc_path.is_empty() {
+            return http.Response.error_json(400u16, "MISSING_ARCHIVE_PATH", "请提供语音资源包 archivePath")
+        }
+        if !ws_path_exists(arc_path) {
+            return http.Response.error_json(404u16, "ARCHIVE_NOT_FOUND", "语音资源包不存在：${arc_path}")
+        }
+        let setup = VoiceService.get_setup_status()
+        let dest_dir = if !setup.voice_root.is_empty() { setup.voice_root } else { std.path.join(st_models_root(), "voice-packs") }
+        match safe_extract_archive(arc_path, dest_dir) {
+            .Ok(cnt) => {
+                ControlLogService.push("info", "voice", "Imported voice pack (${cnt} files) into ${dest_dir}")
+                return ws_json_response(200u16, "{\"ok\":true,\"imported\":true,\"extractedEntries\":${cnt},\"destDir\":${std.json.encode(dest_dir)}}")
+            }
+            .Err(code) => return http.Response.error_json(400u16, code, "语音包校验/解压失败：${code}")
+        }
+    }
+    if rid == ROUTE_MP_SPEECH_TRANSCRIBE {
+        let raw = mp_body_text(req.body.view_of())
+        let gw_raw = if !cfg.runtime_root.is_empty() { mp_read_gateway_config_text(cfg.runtime_root) } else { "{}" }
+        let sp_cfg = extract_raw_json_field(gw_raw, "speechInput") ?? "{}"
+        let endpoint = (extract_json_str_field(raw, "endpoint") ?? extract_json_str_field(sp_cfg, "endpoint") ?? "").trim()
+        if endpoint.is_empty() {
+            return http.Response.error_json(503u16, "ASR_UNAVAILABLE", "语音识别（ASR）未配置云端 Whisper 接口且本机未安装离线 Whisper 权重")
+        }
+        let model = extract_json_str_field(raw, "model") ?? extract_json_str_field(sp_cfg, "model") ?? "whisper-1"
+        let api_key = extract_json_str_field(raw, "apiKey") ?? extract_json_str_field(sp_cfg, "apiKey") ?? ""
+        let allow_local = endpoint.starts_with("http://127.0.0.1") || endpoint.starts_with("http://localhost")
+        let hdrs = if !api_key.is_empty() {
+            "Content-Type: application/json\r\nAuthorization: Bearer ${api_key}\r\n"
+        } else {
+            "Content-Type: application/json\r\n"
+        }
+        let fwd_body = "{\"model\":${std.json.encode(model)},\"language\":${std.json.encode(extract_json_str_field(raw, "language") ?? "zh")},\"audioBase64\":${std.json.encode(extract_json_str_field(raw, "audioBase64") ?? "")}}"
+        let res_pair: Result<(u16, str), huiyu_net_ffi.NetError> = try {
+            Result.Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
+                method: "POST",
+                url: endpoint,
+                headers: hdrs,
+                body: fwd_body,
+                connect_timeout_ms: 10000i32,
+                recv_timeout_ms: 30000i32,
+                allow_loopback_http: allow_local,
+            }, 524288u64)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        match res_pair {
+            .Ok((st_code, text_body)) => {
+                if st_code < 200u16 || st_code >= 300u16 {
+                    return http.Response.error_json(502u16, "ASR_UPSTREAM_ERROR", "上游 ASR 返回 HTTP ${st_code}")
+                }
+                let tr_text = extract_json_str_field(text_body, "text") ?? text_body.trim()
+                return ws_json_response(200u16, "{\"ok\":true,\"text\":${std.json.encode(tr_text)},\"language\":${std.json.encode(extract_json_str_field(raw, "language") ?? "zh")},\"provider\":\"cloud-asr\"}")
+            }
+            .Err(err) => return http.Response.error_json(err.status, err.code, err.message)
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_JOBS_LIST {
+        let out = std.bytes.Bytes.with_capacity(256u64)
+        out.push_str("{\"ok\":true,\"jobs\":[")
+        let ks = st.video_jobs.keys()
+        for i in 0u64..ks.len() {
+            if i > 0u64 { out.push_byte(',') }
+            if st.video_jobs.lookup(ks[i]) is .Some(j) {
+                out.push_str(mp_format_video_job_json(j))
+            }
+        }
+        out.push_str("]}")
+        let json = out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"jobs\":[]}" }
+        return ws_json_response(200u16, json)
+    }
+    if rid == ROUTE_MP_VIDEO_JOBS_POST {
+        let seq = st.seq
+        st.seq += 1u64
+        let id = "vjob-${seq}"
+        let body_str = mp_body_text(req.body.view_of())
+        let prompt = extract_json_str_field(body_str, "prompt") ?? ""
+        let model_id = extract_json_str_field(body_str, "modelId") ?? "minimax-h3"
+        let mode = extract_json_str_field(body_str, "mode") ?? ""
+        let width = extract_json_u64_field(body_str, "width") ?? 480u64
+        let height = extract_json_u64_field(body_str, "height") ?? 832u64
+        let frames = extract_json_u64_field(body_str, "frames") ?? 73u64
+        let steps = extract_json_u64_field(body_str, "steps") ?? 4u64
+        let fps = extract_json_u64_field(body_str, "fps") ?? 24u64
+        let seed = extract_json_u64_field(body_str, "seed") ?? 42u64
+        let out_dir = if !cfg.workspace_dir.is_empty() {
+            std.path.join(cfg.workspace_dir, "video-outputs")
+        } else {
+            "runtime\\video-outputs"
+        }
+        let _ = ws_try_mkdir(out_dir)
+        let out_mp4 = std.path.join(out_dir, "${id}.mp4")
+
+        // Fast FFmpeg NVENC export mode (image-to-video / clip export / testPattern)
+        let img_path = extract_json_str_field(body_str, "imagePath") ?? ""
+        let is_test = dc_extract_bool_or(body_str, "testPattern", false)
+        if mode == "ffmpeg" || is_test || !img_path.is_empty() {
+            let exp_req = VideoExportRequestWire {
+                image_path: img_path,
+                output_path: out_mp4.clone(),
+                prefer_nvenc: true,
+                width,
+                height,
+                fps,
+                duration_sec: if frames >= fps && fps > 0u64 { frames / fps } else { 2u64 },
+                test_pattern: is_test,
+            }
+            match VideoService.export_video(exp_req) {
+                .Ok(exp_res) => {
+                    let rec = ParityVideoJob {
+                        id: id.clone(),
+                        prompt,
+                        model_id,
+                        engine: exp_res.encoder,
+                        created_at: now_ms,
+                        output_path: exp_res.output_path,
+                        h3_handle: 0u64,
+                        static_status: "succeeded",
+                        static_error: "",
+                    }
+                    st.video_jobs.insert(id.clone(), rec.clone())
+                    mp_persist_video_job(rec.clone(), now_ms)
+                    return ws_json_response(200u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(rec)}}")
+                }
+                .Err(msg) => {
+                    return http.Response.error_json(500u16, "VIDEO_EXPORT_FAILED", msg)
+                }
+            }
+        }
+
+        // Native SM89 `huiyu-h3.exe` asynchronous video generation with Kill-On-Close Job & JSONL progress
+        let models_root = st_models_root()
+        let h3_exe = discover_h3_runner(models_root)
+        if h3_exe.is_empty() {
+            return http.Response.error_json(503u16, "H3_RUNNER_MISSING", "huiyu-h3.exe not found on this machine")
+        }
+        let h3_model_dir = std.path.join(models_root, model_id)
+        if !dc_dir_exists(h3_model_dir) {
+            return http.Response.error_json(400u16, "H3_MODEL_MISSING", "model directory not found: ${h3_model_dir}")
+        }
+        let work_dir = match parent_dir_any(h3_exe) {
+            .Some(d) => d
+            .None => "."
+        }
+        let cuda_dir = discover_shared_cuda_dir(models_root)
+        let cmd_line = "\"${h3_exe}\" \"ffmpeg\" 0 --serve"
+        let input_img = extract_json_str_field(body_str, "inputImagePath") ?? ""
+        let input_img_json = if input_img.is_empty() { "null" } else { std.json.encode(input_img) }
+        let wire_req = "{\"id\":${std.json.encode(id)},\"op\":\"generate\",\"modelDir\":${std.json.encode(h3_model_dir)},\"outputPath\":${std.json.encode(out_mp4)},\"inputImagePath\":${input_img_json},\"input\":{\"modelId\":${std.json.encode(model_id)},\"nativeModelFormat\":\"h3-comfy-packed-v1\",\"h3Decoder\":\"lightvae\",\"h3VideoShift\":12.0,\"videoAttention\":\"auto\",\"prompt\":${std.json.encode(prompt)},\"width\":${width},\"height\":${height},\"frames\":${frames},\"steps\":${steps},\"fps\":${fps},\"cfg\":1.0,\"seed\":${seed}}}"
+        let launch_res: Result<u64, huiyu_gpu_ffi.GpuError> = try {
+            Result.Ok(huiyu_gpu_ffi.GpuRuntime.h3_start(cmd_line, work_dir, cuda_dir, wire_req)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        match launch_res {
+            .Ok(handle) => {
+                let rec = ParityVideoJob {
+                    id: id.clone(),
+                    prompt,
+                    model_id,
+                    engine: "huiyu-h3-cuda",
+                    created_at: now_ms,
+                    output_path: out_mp4,
+                    h3_handle: handle,
+                    static_status: "running",
+                    static_error: "",
+                }
+                st.video_jobs.insert(id.clone(), rec.clone())
+                mp_persist_video_job(rec, now_ms)
+                return ws_json_response(202u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(rec)}}")
+            }
+            .Err(err) => {
+                return http.Response.error_json(503u16, "H3_LAUNCH_FAILED", err.message)
+            }
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_JOB_GET {
+        match st.video_jobs.lookup(req.p0) {
+            .Some(rec) => return ws_json_response(200u16, "{\"ok\":true,\"job\":${mp_format_video_job_json(rec)}}")
+            .None => return http.Response.error_json(404u16, "VIDEO_JOB_NOT_FOUND", "video job not found")
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_JOB_DEL {
+        if st.video_jobs.lookup(req.p0) is .Some(rec) {
+            if rec.h3_handle != 0u64 {
+                let _ = huiyu_gpu_ffi.GpuRuntime.h3_cancel(rec.h3_handle)
+                huiyu_gpu_ffi.GpuRuntime.h3_close(rec.h3_handle)
+            }
+            let cancelled = ParityVideoJob {
+                id: rec.id,
+                prompt: rec.prompt,
+                model_id: rec.model_id,
+                engine: rec.engine,
+                created_at: rec.created_at,
+                output_path: rec.output_path,
+                h3_handle: 0u64,
+                static_status: "cancelled",
+                static_error: "cancelled by user",
+            }
+            st.video_jobs.insert(req.p0.clone(), cancelled.clone())
+            mp_persist_video_job(cancelled, now_ms)
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":true}")
+    }
+    if rid == ROUTE_MP_VIDEO_JOB_RESULT {
+        let .Some(rec) = st.video_jobs.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "VIDEO_JOB_NOT_FOUND", "video job not found")
+        }
+        if rec.output_path.is_empty() || !dc_file_exists(rec.output_path) {
+            return http.Response.error_json(404u16, "VIDEO_RESULT_NOT_READY", "video job result not available yet")
+        }
+        match serve_file_with_range(RangeFileReq {
+            full_path: rec.output_path,
+            mime: "video/mp4",
+            cache_hdr: "Cache-Control: private, max-age=3600\r\n",
+            range_hdr: req.range_hdr.clone(),
+            if_none_match: req.if_none_match.clone(),
+            head_only: false,
+        }) {
+            .Some(r) => return r
+            .None => return http.Response.error_json(500u16, "VIDEO_RESULT_READ_FAILED", "failed to read video output")
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_REQ_GET {
+        match st.video_requests.lookup(req.p0) {
+            .Some(rec) => return ws_json_response(200u16, "{\"ok\":true,\"request\":${rec}}")
+            .None => return ws_json_response(200u16, "{\"ok\":true,\"request\":null}")
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_REQ_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        st.video_requests.insert(req.p0.clone(), body_str.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_request", req.p0, body_str, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, "{\"ok\":true,\"key\":${std.json.encode(req.p0)},\"saved\":true}")
+    }
+    if rid == ROUTE_MP_VIDEO_BATCHES_LIST {
+        let out = std.bytes.Bytes.with_capacity(256u64)
+        out.push_str("{\"ok\":true,\"batches\":[")
+        let ks = st.video_batches.keys()
+        for i in 0u64..ks.len() {
+            if i > 0u64 { out.push_byte(',') }
+            if st.video_batches.lookup(ks[i]) is .Some(b) {
+                out.push_str(b)
+            }
+        }
+        out.push_str("]}")
+        let js = out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"batches\":[]}" }
+        return ws_json_response(200u16, js)
+    }
+    if rid == ROUTE_MP_VIDEO_BATCHES_CREATE {
+        let body_str = mp_body_text(req.body.view_of())
+        let seq = st.seq
+        st.seq += 1u64
+        let bid = extract_json_str_field(body_str, "id") ?? "vbatch-${seq}"
+        let stored = huiyu_workspace_core.merge_json_objects(body_str, "{\"id\":${std.json.encode(bid)},\"updatedAt\":${now_ms}}", false)
+        st.video_batches.insert(bid.clone(), stored.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", bid, stored, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(bid)},\"batch\":${stored}}")
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_GET {
+        match st.video_batches.lookup(req.p0) {
+            .Some(rec) => return ws_json_response(200u16, "{\"ok\":true,\"batch\":${rec}}")
+            .None => return ws_json_response(200u16, "{\"ok\":true,\"batch\":null}")
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        let stored = huiyu_workspace_core.merge_json_objects(body_str, "{\"id\":${std.json.encode(req.p0)},\"updatedAt\":${now_ms}}", false)
+        st.video_batches.insert(req.p0.clone(), stored.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", req.p0, stored, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"saved\":true}")
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_CONCAT {
+        let body_str = mp_body_text(req.body.view_of())
+        let batch_raw = st.video_batches.lookup(req.p0) ?? "{}"
+        let clips = huiyu_workspace_core.extract_str_array_field(body_str, "clipPaths")
+        if clips.is_empty() {
+            clips = huiyu_workspace_core.extract_str_array_field(batch_raw, "clipPaths")
+        }
+        if clips.is_empty() {
+            let job_ids = huiyu_workspace_core.extract_str_array_field(body_str, "jobIds")
+            if job_ids.is_empty() {
+                job_ids = huiyu_workspace_core.extract_str_array_field(batch_raw, "jobIds")
+            }
+            for ji in 0u64..job_ids.len() {
+                if st.video_jobs.lookup(job_ids[ji]) is .Some(j) {
+                    if !j.output_path.is_empty() && dc_file_exists(j.output_path) {
+                        clips.push(j.output_path.clone())
+                    }
+                }
+            }
+        }
+        if clips.len() < 2u64 {
+            return http.Response.error_json(400u16, "BATCH_CONCAT_NEEDS_CLIPS", "批量合并至少需要 2 个有效的 MP4 片段（clipPaths 或已完成 jobIds）")
+        }
+        let out_dir = if !cfg.workspace_dir.is_empty() {
+            std.path.join(cfg.workspace_dir, "video-outputs")
+        } else {
+            "runtime\\video-outputs"
+        }
+        let _ = ws_try_mkdir(out_dir)
+        let out_mp4 = std.path.join(out_dir, "batch-${req.p0}.mp4")
+        match VideoService.export_video(VideoExportRequestWire {
+            clip_paths: clips,
+            output_path: out_mp4.clone(),
+            prefer_nvenc: true,
+        }) {
+            .Ok(res) => {
+                let updated = huiyu_workspace_core.merge_json_objects(
+                    batch_raw,
+                    "{\"id\":${std.json.encode(req.p0)},\"status\":\"succeeded\",\"outputPath\":${std.json.encode(res.output_path)},\"resultUrl\":${std.json.encode("/api/video/batches/${req.p0}/result")},\"encoder\":${std.json.encode(res.encoder)},\"fastCopy\":${res.fast_copy},\"updatedAt\":${now_ms}}",
+                    false,
+                )
+                st.video_batches.insert(req.p0.clone(), updated.clone())
+                let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_batch", req.p0, updated, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"resultUrl\":${std.json.encode("/api/video/batches/${req.p0}/result")},\"export\":${std.json.encode(res)}}")
+            }
+            .Err(msg) => return http.Response.error_json(400u16, "BATCH_CONCAT_FAILED", msg)
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_BATCH_RESULT {
+        let .Some(batch_raw) = st.video_batches.lookup(req.p0) else {
+            return http.Response.error_json(404u16, "VIDEO_BATCH_NOT_FOUND", "video batch not found")
+        }
+        let out_p = extract_json_str_field(batch_raw, "outputPath") ?? ""
+        if out_p.is_empty() || !dc_file_exists(out_p) {
+            return http.Response.error_json(404u16, "VIDEO_BATCH_RESULT_NOT_READY", "video batch output not ready")
+        }
+        match serve_file_with_range(RangeFileReq {
+            full_path: out_p,
+            mime: "video/mp4",
+            cache_hdr: "Cache-Control: private, max-age=3600\r\n",
+            range_hdr: req.range_hdr.clone(),
+            if_none_match: req.if_none_match.clone(),
+            head_only: false,
+        }) {
+            .Some(r) => return r
+            .None => return http.Response.error_json(500u16, "VIDEO_RESULT_READ_FAILED", "failed to read batch mp4")
+        }
+    }
+    if rid == ROUTE_MP_VIDEO_DRIVER_AUDIO {
+        let seq = st.seq
+        st.seq += 1u64
+        let did = "drv-audio-${seq}"
+        let ddir = if !cfg.workspace_dir.is_empty() { std.path.join(cfg.workspace_dir, "video-drivers") } else { "runtime\\video-drivers" }
+        let _ = ws_try_mkdir(ddir)
+        let dpath = std.path.join(ddir, "${did}.wav")
+        let _ = ws_try_write_bytes(dpath, req.body)
+        st.video_drivers.insert(did.clone(), dpath.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("video_driver", did, dpath, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(did)},\"kind\":\"audio\",\"path\":${std.json.encode(dpath)}}")
+    }
+    if rid == ROUTE_MP_VIDEO_DRIVER_GET {
+        if st.video_drivers.lookup(req.p0) is .Some(dpath) && dc_file_exists(dpath) {
+            let data_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(dpath)?) } catch { std.sys.IoError { .. } => .None }
+            if data_opt is .Some(bs) {
+                return http.Response {
+                    status: 200u16,
+                    content_type: "audio/wav",
+                    headers: "Cache-Control: private, max-age=3600\r\n",
+                    body: http.Body.Bytes(move bs),
+                }
+            }
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"drivers\":[]}")
+    }
+    if rid == ROUTE_MP_VIDEO_STORYBOARD {
+        let body_str = mp_body_text(req.body.view_of())
+        let parsed_opt: Option<VideoExportRequestWire> = try {
+            .Some(std.json.decode<VideoExportRequestWire>(body_str)?)
+        } catch {
+            std.json.Bad { .. } => .None
+        }
+        if parsed_opt is .Some(exp_req) && !exp_req.clip_paths.is_empty() {
+            match VideoService.export_video(exp_req) {
+                .Ok(res) => return http.Response.json(200u16, res)
+                .Err(msg) => return http.Response.error_json(400u16, "STORYBOARD_CONCAT_FAILED", msg)
+            }
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"shots\":[]}")
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_PROJ_GET {
+        let rec = st.studio_projects.lookup(req.p0) ?? "null"
+        return ws_json_response(200u16, "{\"ok\":true,\"project\":${rec}}")
+    }
+    if rid == ROUTE_MP_STUDIO_VIDEO_PROJ_POST {
+        let body_str = mp_body_text(req.body.view_of())
+        st.studio_projects.insert(req.p0.clone(), body_str.clone())
+        let _ = try { huiyu_sqlite_ffi.WorkspaceStore.put_video_record("studio_project", req.p0, body_str, now_ms)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"saved\":true}")
+    }
+    if rid == ROUTE_MP_VIDEO_AI_STATUS {
+        return handle_video_ai_status()
+    }
+    if rid == ROUTE_MP_VIDEO_AI_SCRIPT {
+        return handle_video_ai_action("script", mp_body_text(req.body.view_of()))
+    }
+    if rid == ROUTE_MP_VIDEO_AI_DIALOGUE {
+        return handle_video_ai_action("dialogue", mp_body_text(req.body.view_of()))
+    }
+    if rid == ROUTE_MP_VIDEO_AI_POLISH {
+        return handle_video_ai_action("polish", mp_body_text(req.body.view_of()))
+    }
+    if rid == ROUTE_MP_VIDEO_AI_REWRITE {
+        return handle_video_ai_action("rewrite", mp_body_text(req.body.view_of()))
+    }
+    if rid == ROUTE_MP_VIDEO_AI_REVIEW {
+        return handle_video_ai_action("review", mp_body_text(req.body.view_of()))
+    }
+    if rid == ROUTE_MP_SCREEN_SOURCES {
+        let sources_json = huiyu_gpu_ffi.GpuRuntime.screen_list_sources_json()
+        return ws_json_response(200u16, "{\"ok\":true,\"sources\":${sources_json}}")
+    }
+    if rid == ROUTE_MP_SCREEN_FRAME {
+        let body_str = mp_body_text(req.body.view_of())
+        if !dc_extract_bool_or(body_str, "userInitiated", false) {
+            return http.Response.error_json(403u16, "SCREEN_AUTH_REQUIRED", "local userInitiated screen capture permission is required")
+        }
+        let source_id = extract_json_str_field(body_str, "sourceId") ?? ""
+        let baseline = extract_json_str_field(body_str, "baselineLuma") ?? ""
+        let force_img = dc_extract_bool_or(body_str, "forceImage", false)
+        let max_dim = (extract_json_u64_field(body_str, "maxDim") ?? 1280u64).to_i32()
+        let cap_res: Result<huiyu_gpu_ffi.ScreenCaptureResult, huiyu_gpu_ffi.GpuError> = try {
+            Result.Ok(huiyu_gpu_ffi.GpuRuntime.screen_capture(source_id, max_dim)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        let cap = match cap_res {
+            .Ok(c) => c
+            .Err(err) => return http.Response.error_json(500u16, "SCREEN_CAPTURE_FAILED", err.message)
+        }
+        let luma_b64 = ws_base64_encode(cap.luma.view_of())
+        let changed = mp_luma_changed(baseline, cap.luma.view_of())
+        let img_part = if changed || force_img {
+            let png_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
+                Result.Ok(huiyu_sd_cpp_ffi.encode_rgb8_png(cap.width, cap.height, cap.rgb.view_of())?)
+            } catch {
+                e => Result.Err(e)
+            }
+            match png_res {
+                .Ok(png) => ",\"imageDataUrl\":${std.json.encode("data:image/png;base64,${ws_base64_encode(png.view_of())}")}"
+                .Err(_) => ""
+            }
+        } else {
+            ""
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"width\":${cap.width},\"height\":${cap.height},\"changed\":${changed},\"luma\":${std.json.encode(luma_b64)},\"sourceTitle\":${std.json.encode(cap.title)}${img_part}}")
+    }
+    if rid == ROUTE_MP_LIVE2D_COMPANIONS {
+        let imports_dir = if !cfg.runtime_root.is_empty() {
+            std.path.join(cfg.runtime_root, "live2d-imports")
+        } else {
+            "runtime/live2d-imports"
+        }
+        let entries = dc_list_dir(imports_dir)
+        let buf = std.bytes.Bytes.with_capacity(256u64)
+        buf.push_byte('[')
+        let cnt: u64 = 0u64
+        for i in 0u64..entries.len() {
+            let cid = entries[i].name.clone()
+            let rpath = std.path.join(std.path.join(imports_dir, cid), "receipt.json")
+            if !dc_file_exists(rpath) { continue }
+            let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(rpath)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+            if raw_opt is .Some(raw) {
+                if dc_extract_bool_or(raw, "disabled", false) { continue }
+                let ch = extract_raw_json_field(raw, "character") ?? "null"
+                let av = extract_raw_json_field(raw, "avatar") ?? "null"
+                let pr = extract_raw_json_field(raw, "profile") ?? "null"
+                if cnt > 0u64 { buf.push_byte(',') }
+                buf.push_str("{\"character\":${ch},\"avatar\":${av},\"profile\":${pr}}")
+                cnt += 1u64
+            }
+        }
+        buf.push_byte(']')
+        let json = buf.to_str() catch { std.Malformed { .. } => "[]" }
+        return ws_json_response(200u16, json)
+    }
+    http.Response.error_json(404u16, "NOT_FOUND", "unknown main parity route")
+}
+
+pub service MainParityService {
+    fn handle(req: ParityReq) -> http.Response
+}
+
+pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MangaJobService } {
+    let shared: std.sync.Shared<std.sync.Mutex<ParityState>> = new_parity_shared()
+    defer release_parity_shared(move shared)
+
+    fn handle(req: ParityReq) -> http.Response {
+        std.sync.Shared.with_mutex(shared) { mut st =>
+            mp_dispatch(mut st, req)
+        }
+    }
+}
+
+pub fn register_main_parity_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Get, "/api/character-art/{id}/{revision}/{file}", ROUTE_MP_CHAR_ART_ASSET)?
+    b.add(.Post, "/api/maintenance/character-art", ROUTE_MP_CHAR_ART_SAVE)?
+    b.add(.Get, "/api/catalog/export", ROUTE_MP_CATALOG_EXPORT)?
+    b.add(.Post, "/api/catalog/import", ROUTE_MP_CATALOG_IMPORT)?
+    b.add(.Get, "/api/client", ROUTE_MP_CLIENT)?
+    b.add(.Get, "/api/generation/jobs/{id}", ROUTE_MP_GEN_JOB_GET)?
+    b.add(.Delete, "/api/generation/jobs/{id}", ROUTE_MP_GEN_JOB_DEL)?
+    b.add(.Post, "/api/tasks/v1/companion-draw", ROUTE_MP_COMPANION_DRAW)?
+    b.add(.Post, "/api/inference/models/inspect", ROUTE_MP_INF_MODEL_INSPECT)?
+    b.add(.Post, "/api/inference/models/import", ROUTE_MP_INF_MODEL_IMPORT)?
+    b.add(.Post, "/api/inference/models/download", ROUTE_MP_INF_MODEL_DOWNLOAD)?
+    b.add(.Post, "/api/inference/resources/download", ROUTE_MP_INF_RES_DOWNLOAD)?
+    b.add(.Post, "/api/inference/setup/identify-checkpoint", ROUTE_MP_INF_IDENTIFY_CKPT)?
+    b.add(.Post, "/api/inference/setup/prepare", ROUTE_MP_INF_SETUP_PREPARE)?
+    b.add(.Post, "/api/inference/runtime/prepare", ROUTE_MP_INF_RUNTIME_PREPARE)?
+    b.add(.Post, "/api/inference/runtime/install", ROUTE_MP_INF_RUNTIME_INSTALL)?
+    b.add(.Post, "/api/inference/runners/install", ROUTE_MP_INF_RUNNERS_INSTALL)?
+    b.add(.Post, "/api/inference/runners/rollback", ROUTE_MP_INF_RUNNERS_ROLLBACK)?
+    b.add(.Post, "/api/interrogate/fuse-cast", ROUTE_MP_INTERROGATE_FUSE)?
+    b.add(.Post, "/api/interrogate/setup/prepare", ROUTE_MP_INTERROGATE_PREPARE)?
+    b.add(.Get, "/api/voice/profiles/{id}", ROUTE_MP_VOICE_PROFILE_GET)?
+    b.add(.Put, "/api/voice/profiles/{id}", ROUTE_MP_VOICE_PROFILE_PUT)?
+    b.add(.Delete, "/api/voice/profiles/{id}", ROUTE_MP_VOICE_PROFILE_DEL)?
+    b.add(.Get, "/api/voice/irodori/profiles/{id}", ROUTE_MP_IRODORI_PROFILE_GET)?
+    b.add(.Put, "/api/voice/irodori/profiles/{id}", ROUTE_MP_IRODORI_PROFILE_PUT)?
+    b.add(.Delete, "/api/voice/irodori/profiles/{id}", ROUTE_MP_IRODORI_PROFILE_DEL)?
+    b.add(.Get, "/api/voice/setup/plan", ROUTE_MP_VOICE_SETUP_PLAN)?
+    b.add(.Post, "/api/voice/setup/prepare", ROUTE_MP_VOICE_SETUP_PREPARE)?
+    b.add(.Post, "/api/voice/setup/irodori/prepare", ROUTE_MP_VOICE_IRODORI_PREPARE)?
+    b.add(.Post, "/api/voice/import-pack", ROUTE_MP_VOICE_IMPORT_PACK)?
+    b.add(.Post, "/api/speech-input/transcribe", ROUTE_MP_SPEECH_TRANSCRIBE)?
+    b.add(.Get, "/api/video/jobs", ROUTE_MP_VIDEO_JOBS_LIST)?
+    b.add(.Post, "/api/video/jobs", ROUTE_MP_VIDEO_JOBS_POST)?
+    b.add(.Get, "/api/video/jobs/{id}", ROUTE_MP_VIDEO_JOB_GET)?
+    b.add(.Delete, "/api/video/jobs/{id}", ROUTE_MP_VIDEO_JOB_DEL)?
+    b.add(.Get, "/api/video/jobs/{id}/result", ROUTE_MP_VIDEO_JOB_RESULT)?
+    b.add(.Get, "/api/video/requests/{key}", ROUTE_MP_VIDEO_REQ_GET)?
+    b.add(.Post, "/api/video/requests/{key}", ROUTE_MP_VIDEO_REQ_POST)?
+    b.add(.Get, "/api/video/batches", ROUTE_MP_VIDEO_BATCHES_LIST)?
+    b.add(.Post, "/api/video/batches", ROUTE_MP_VIDEO_BATCHES_CREATE)?
+    b.add(.Get, "/api/video/batches/{id}", ROUTE_MP_VIDEO_BATCH_GET)?
+    b.add(.Post, "/api/video/batches/{id}", ROUTE_MP_VIDEO_BATCH_POST)?
+    b.add(.Get, "/api/video/batches/{id}/result", ROUTE_MP_VIDEO_BATCH_RESULT)?
+    b.add(.Post, "/api/video/batches/{id}/concat", ROUTE_MP_VIDEO_BATCH_CONCAT)?
+    b.add(.Post, "/api/video/drivers/studio-audio", ROUTE_MP_VIDEO_DRIVER_AUDIO)?
+    b.add(.Get, "/api/video/drivers/{id}", ROUTE_MP_VIDEO_DRIVER_GET)?
+    b.add(.Post, "/api/video/storyboard", ROUTE_MP_VIDEO_STORYBOARD)?
+    b.add(.Get, "/api/tasks/v1/studio-video/projects/{id}", ROUTE_MP_STUDIO_VIDEO_PROJ_GET)?
+    b.add(.Post, "/api/tasks/v1/studio-video/projects/{id}", ROUTE_MP_STUDIO_VIDEO_PROJ_POST)?
+    b.add(.Get, "/api/video-ai/status", ROUTE_MP_VIDEO_AI_STATUS)?
+    b.add(.Post, "/api/video-ai/script", ROUTE_MP_VIDEO_AI_SCRIPT)?
+    b.add(.Post, "/api/video-ai/dialogue", ROUTE_MP_VIDEO_AI_DIALOGUE)?
+    b.add(.Post, "/api/video-ai/polish", ROUTE_MP_VIDEO_AI_POLISH)?
+    b.add(.Post, "/api/video-ai/rewrite", ROUTE_MP_VIDEO_AI_REWRITE)?
+    b.add(.Post, "/api/video-ai/review", ROUTE_MP_VIDEO_AI_REVIEW)?
+    b.add(.Get, "/api/desktop-tools/screen-sources", ROUTE_MP_SCREEN_SOURCES)?
+    b.add(.Post, "/api/desktop-tools/screen-frame", ROUTE_MP_SCREEN_FRAME)?
+    b.add(.Get, "/api/live2d-companions", ROUTE_MP_LIVE2D_COMPANIONS)?
+}
+
+pub fn handle_main_parity_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { MainParityService } {
+    if meta.route_id < 11501u32 || meta.route_id > 11570u32 {
+        return .None
+    }
+    let p0 = req.param(0u64) ?? ""
+    let p1 = req.param(1u64) ?? ""
+    let p2 = req.param(2u64) ?? ""
+    let session_hdr = req.header("x-aics-workspace-session")
+    let range_hdr = req.header("range") ?? ""
+    let if_none_match = req.header("if-none-match") ?? ""
+    let bs = req.body_bytes()
+    let body: Vec<u8> = Vec.with_capacity(bs.len())
+    for i in 0u64..bs.len() { body.push(bs[i]) }
+    .Some(.Reply(MainParityService.handle(ParityReq {
+        route_id: meta.route_id,
+        p0,
+        p1,
+        p2,
+        session_hdr,
+        range_hdr,
+        if_none_match,
+        body,
+    })))
+}

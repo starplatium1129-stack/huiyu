@@ -200,6 +200,14 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   };
   const pythonBin = process.platform === 'win32' ? 'python' : 'python3';
 
+  const hasRustRuntime = fs.existsSync(path.join(ROOT, 'runtime-rs/Cargo.toml'));
+  const hasBloodRuntime = fs.existsSync(path.join(ROOT, 'blood-runtime/workspace.blood'));
+  const bloodCmd = process.platform === 'win32' ? 'powershell' : 'sh';
+  const bloodArgs = process.platform === 'win32'
+    ? ['-NoProfile', '-Command', 'Set-Location blood-runtime; blood check; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; blood lint; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; blood test']
+    : ['-c', 'cd blood-runtime && blood check && blood lint && blood test'];
+  const bloodRuntimeTask = single({ name: 'blood:runtime', cmd: bloodCmd, args: bloodArgs });
+
   const i18nAudit = single({ name: 'i18n:audit', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/i18n-audit.mts'), '--check', '--all'] });
   const i18nAuditChanged = single({ name: 'i18n:audit', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/i18n-audit.mts'), '--check', '--changed'] });
   const dataL10nCheck = single({ name: 'data-l10n:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/build-data-l10n.ts'), '--check'] });
@@ -226,8 +234,8 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
         single({ name: 'models:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-model-manifests.ts')] }),
         single({ name: 'audit:workflows', cmd: node, args: [path.join(ROOT, 'scripts/workflow.ts'), 'audit:workflows', '--json'] }),
         single({ name: 'audit:orphans', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/detect-orphan-scripts.ts'), '--check'] }),
-        checkContracts,
-        rustRuntimeTask,
+        ...(hasBloodRuntime ? [bloodRuntimeTask] : []),
+        ...(hasRustRuntime ? [checkContracts, rustRuntimeTask] : []),
         ...(fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/resources/Engine'))
           ? [single({ name: 'cargo:desktop-tauri', cmd: 'cargo', args: ['check', '--manifest-path', 'desktop-tauri/src-tauri/Cargo.toml'], env })]
           : []),
@@ -246,9 +254,10 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   const scriptsChanged = changed.some(f => /^(?:scripts\/(?!archive\/)|eslint\.config\.mts$|tsconfig\.(?:node|browser-tools)\.json$)/.test(f));
   const browserToolsChanged = changed.some(f => /^(?:tools\/|assets\/theme-bootstrap\.ts$|docs\/guides\/prompts\/|tsconfig\.browser-tools\.json$)/.test(f));
   const docsChanged = changed.some(f => /^(?:docs\/|runtime-rs\/docs\/|tools\/.*\/README\.md$|desktop-tauri\/src-tauri\/installer\/vendor\/README\.md$|\.(?:cursorrules|cursor\/rules\/|claude\/CLAUDE\.md|gemini\/GEMINI\.md)|(?:README|README_zh|README_ja|DESIGN|AGENTS|AGENT_INSTALL|STARTUP|CLAUDE|GEMINI)\.md$)/.test(f));
-  const manifestsChanged = changed.some(f => /^(?:runtime-rs\/src\/(?:control\/(?:setup-models|first-run-tiers)|images\/(?:catalog|endfield-lora))\.json$|tools\/(?:inference|interrogate|voice)\/.*\.json$|scripts\/maintenance\/check-model-manifests\.ts$)/.test(f));
-  const runtimeRsChanged = changed.some(f => f.startsWith('runtime-rs/'));
-  const tauriChanged = changed.some(f => f.startsWith('desktop-tauri/'));
+  const manifestsChanged = changed.some(f => /^(?:contracts\/.*\.json$|runtime-rs\/src\/(?:control\/(?:setup-models|first-run-tiers)|images\/(?:catalog|endfield-lora))\.json$|tools\/(?:inference|interrogate|voice)\/.*\.json$|scripts\/maintenance\/check-model-manifests\.ts$)/.test(f));
+  const bloodChanged = changed.some(f => f.startsWith('blood-runtime/'));
+  const runtimeRsChanged = hasRustRuntime && changed.some(f => f.startsWith('runtime-rs/'));
+  const tauriChanged = fs.existsSync(path.join(ROOT, 'desktop-tauri/src-tauri/Cargo.toml')) && changed.some(f => f.startsWith('desktop-tauri/'));
   const lintFiles = changed.filter(f =>
     /^(?:src|scripts|tools)\/.+\.(?:[cm]?[jt]s|vue)$/.test(f)
     && !f.startsWith('scripts/archive/')
@@ -289,7 +298,8 @@ function buildTasks(all: boolean): { tasks: TaskEntry[]; scopeNote: string } {
   if (manifestsChanged) {
     tasks.push(single({ name: 'models:check', cmd: node, args: [path.join(ROOT, 'scripts/maintenance/check-model-manifests.ts')] }));
   }
-  if (runtimeRsChanged || tauriChanged || changed.includes('types/runtime.generated.ts')) tasks.push(checkContracts);
+  if (hasBloodRuntime && bloodChanged) tasks.push(bloodRuntimeTask);
+  if (hasRustRuntime && (runtimeRsChanged || tauriChanged || changed.includes('types/runtime.generated.ts'))) tasks.push(checkContracts);
   if (runtimeRsChanged) {
     const scopedPackages = resolveRustWorkspacePackages(changed);
     if (scopedPackages) {

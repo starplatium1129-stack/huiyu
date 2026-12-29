@@ -1,0 +1,543 @@
+namespace huiyu_sqlite_ffi
+
+// Catalog maintenance operations (P1-1):
+// - Health check (`PRAGMA quick_check`, relations integrity, `sqlite_stat1` health, kind counts)
+// - Pre-flight cascade dependency graph (`character` / `outfit` / `scene` / `tag`)
+// - Online atomic `VACUUM INTO` snapshot backup & backup listing
+// - Streaming zero-DOM kind export
+// - Exposed via `CatalogMaintenanceStore.Native` so `huiyu-http-slice` remains zero-FFI.
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CatalogKindCountWire {
+    pub kind: str
+    pub deleted: i64
+    pub count: i64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CatalogCheckReport {
+    pub ok: bool
+    pub integrity: str
+    pub version: i64
+    pub relations_ok: bool
+    pub relations_issue: Option<str>
+    pub stat1_present: bool
+    pub stat1_rows: i64
+    pub total_active: i64
+    pub total_deleted: i64
+    pub counts: Vec<CatalogKindCountWire>
+    pub scope: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CatalogDependencyRef {
+    pub kind: str
+    pub id: str
+    pub title: str
+    pub relation: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CatalogDependencyReport {
+    pub ok: bool
+    pub kind: str
+    pub id: str
+    pub total_dependents: u64
+    pub dependents: Vec<CatalogDependencyRef>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CatalogBackupEntry {
+    pub id: str
+    pub label: str
+    pub created_at: str
+    pub file_count: u64
+    pub bytes: u64
+    pub path: str
+    pub version: i64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CatalogExportResult {
+    pub ok: bool
+    pub kind: str
+    pub version: i64
+    pub total: u64
+    pub items_json: Vec<str>
+}
+
+@derive(Eq, Show)
+pub struct CatalogFullSnapshotExport {
+    pub ok: bool
+    pub catalog_version: i64
+    pub records_json: Vec<str>
+    pub retired_json: Vec<str>
+}
+
+pub fn check_payload_prompt_guard(kind: str, id: str, payload_json: str) fails { CatalogWriteError } {
+    let report = huiyu_contracts.check_prompt_guard_record(kind, id, payload_json)
+    if !report.ok && !report.issues.is_empty() {
+        let first = report.issues[0].clone()
+        fail CatalogWriteError {
+            status: 400u16,
+            code: "PROMPT_GUARD_BLOCKED",
+            message: "${first.kind}:${first.id}.${first.field} [${first.code}] ${first.message}",
+        }
+    }
+}
+
+priv fn maint_query_text(mut conn: SqliteDb, sql: str) -> Option<str> needs { Sqlite3Native } fails { SqliteError } {
+    let stmt = conn.prepare(sql)?
+    defer SqliteStmt.finalize(move stmt)
+    let rc = stmt.step()?
+    if rc == SQLITE_ROW {
+        .Some(stmt.col_text(0i32)?)
+    } else {
+        .None
+    }
+}
+
+priv fn maint_query_i64(mut conn: SqliteDb, sql: str) -> i64 needs { Sqlite3Native } fails { SqliteError } {
+    let stmt = conn.prepare(sql)?
+    defer SqliteStmt.finalize(move stmt)
+    let rc = stmt.step()?
+    if rc == SQLITE_ROW { stmt.col_i64(0i32) } else { 0i64 }
+}
+
+priv fn escape_sql_literal(s: str) -> str {
+    s.replace("'", "''")
+}
+
+priv fn sanitize_backup_label(label: str) -> str {
+    let out = std.bytes.Bytes.new()
+    let bs = std.bytes.of_str(label)
+    let i: u64 = 0u64
+    while i < bs.len() && out.len() < 48u64 {
+        let b = bs[i]
+        if (b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9') || b == '-' || b == '_' {
+            out.push_byte(b)
+        } else if b == ' ' || b == '.' {
+            out.push_byte('-')
+        }
+        i += 1u64
+    }
+    let s = out.to_str() ?? ""
+    if s.is_empty() { "manual" } else { s }
+}
+
+pub fn run_catalog_check(db_path: str) -> CatalogCheckReport needs { Sqlite3Native } fails { SqliteError } {
+    let conn = SqliteDb.open_ro(db_path)?
+    defer SqliteDb.close(move conn)
+
+    let integrity = maint_query_text(mut conn, "PRAGMA quick_check")? ?? "unknown"
+    let version = maint_query_i64(mut conn, "SELECT CAST(value AS INTEGER) FROM catalog_meta WHERE key = 'version'")?
+    let stat1_exists = maint_query_i64(mut conn, "SELECT count(*) FROM sqlite_master WHERE name = 'sqlite_stat1'")? > 0i64
+    let stat1_rows = if stat1_exists {
+        maint_query_i64(mut conn, "SELECT count(*) FROM sqlite_stat1")?
+    } else {
+        0i64
+    }
+
+    let rel_issue: Option<str> = match maint_query_text(mut conn, SQL_REL_MISSING_CHAR)? {
+        .Some(item) => .Some("missing character reference: ${item}")
+        .None => match maint_query_text(mut conn, SQL_REL_MISSING_OUTFIT)? {
+            .Some(item) => .Some("missing outfit reference: ${item}")
+            .None => match maint_query_text(mut conn, SQL_REL_DEFAULT_OUTFIT)? {
+                .Some(cid) => .Some("character default outfit count != 1: ${cid}")
+                .None => .None
+            }
+        }
+    }
+
+    let counts = Vec.new<CatalogKindCountWire>()
+    let total_active: i64 = 0i64
+    let total_deleted: i64 = 0i64
+    let cstmt = conn.prepare(SQL_KIND_COUNTS)?
+    defer SqliteStmt.finalize(move cstmt)
+    loop {
+        let rc = cstmt.step()?
+        if rc != SQLITE_ROW {
+            break
+        }
+        let k = cstmt.col_text(0i32)?
+        let del = cstmt.col_i64(1i32)
+        let cnt = cstmt.col_i64(2i32)
+        if del == 0i64 {
+            total_active += cnt
+        } else {
+            total_deleted += cnt
+        }
+        counts.push(CatalogKindCountWire { kind: k, deleted: del, count: cnt })
+    }
+
+    let relations_ok = rel_issue.is_none()
+    CatalogCheckReport {
+        ok: integrity == "ok" && relations_ok,
+        integrity,
+        version,
+        relations_ok,
+        relations_issue: rel_issue,
+        stat1_present: stat1_exists,
+        stat1_rows,
+        total_active,
+        total_deleted,
+        counts,
+        scope: "content-integrity-and-relations",
+    }
+}
+
+pub fn run_catalog_dependencies(db_path: str, kind: str, id: str) -> CatalogDependencyReport needs { Sqlite3Native } fails { SqliteError } {
+    let conn = SqliteDb.open_ro(db_path)?
+    defer SqliteDb.close(move conn)
+
+    let deps = Vec.new<CatalogDependencyRef>()
+    if kind == "character" {
+        let stmt = conn.prepare(
+            "SELECT kind, id, title FROM content_records WHERE deleted = 0 AND kind IN ('outfit','scene','blueprint') AND character_id = ?1 ORDER BY kind, sort_order, id LIMIT 500"
+        )?
+        defer SqliteStmt.finalize(move stmt)
+        stmt.bind_text(1i32, id)?
+        loop {
+            let rc = stmt.step()?
+            if rc != SQLITE_ROW { break }
+            deps.push(CatalogDependencyRef {
+                kind: stmt.col_text(0i32)?,
+                id: stmt.col_text(1i32)?,
+                title: stmt.col_text(2i32)?,
+                relation: "character_id",
+            })
+        }
+    } else if kind == "outfit" {
+        let slash_opt: Option<u64> = try { .Some(id.find("/")?) } catch { NotFound { .. } => .None }
+        let (char_id, outfit_slug) = match slash_opt {
+            .Some(pos) => (id[0u64..pos].clone(), id[(pos + 1u64)..id.len()].clone())
+            .None => ("", id.clone())
+        }
+        let stmt = conn.prepare(
+            "SELECT kind, id, title FROM content_records WHERE deleted = 0 AND kind IN ('scene','blueprint') AND (?1 = '' OR character_id = ?1) AND json_extract(payload, '$.outfitId') = ?2 ORDER BY kind, sort_order, id LIMIT 500"
+        )?
+        defer SqliteStmt.finalize(move stmt)
+        stmt.bind_text(1i32, char_id)?
+        stmt.bind_text(2i32, outfit_slug)?
+        loop {
+            let rc = stmt.step()?
+            if rc != SQLITE_ROW { break }
+            deps.push(CatalogDependencyRef {
+                kind: stmt.col_text(0i32)?,
+                id: stmt.col_text(1i32)?,
+                title: stmt.col_text(2i32)?,
+                relation: "outfitId",
+            })
+        }
+    } else if kind == "scene" {
+        let stmt = conn.prepare(
+            "SELECT c.kind, c.id, c.title FROM content_records c WHERE c.deleted = 0 AND c.kind = 'character' AND EXISTS (SELECT 1 FROM json_each(c.payload, '$.profile.lora.recommended_scene') WHERE value = ?1) ORDER BY c.sort_order, c.id LIMIT 500"
+        )?
+        defer SqliteStmt.finalize(move stmt)
+        stmt.bind_text(1i32, id)?
+        loop {
+            let rc = stmt.step()?
+            if rc != SQLITE_ROW { break }
+            deps.push(CatalogDependencyRef {
+                kind: stmt.col_text(0i32)?,
+                id: stmt.col_text(1i32)?,
+                title: stmt.col_text(2i32)?,
+                relation: "recommended_scene",
+            })
+        }
+    } else if kind == "tag" {
+        let stmt = conn.prepare(
+            "SELECT s.kind, s.id, s.title FROM content_records s WHERE s.deleted = 0 AND s.kind = 'scene' AND EXISTS (SELECT 1 FROM json_each(s.payload, '$.tags') WHERE value = ?1) ORDER BY s.sort_order, s.id LIMIT 500"
+        )?
+        defer SqliteStmt.finalize(move stmt)
+        stmt.bind_text(1i32, id)?
+        loop {
+            let rc = stmt.step()?
+            if rc != SQLITE_ROW { break }
+            deps.push(CatalogDependencyRef {
+                kind: stmt.col_text(0i32)?,
+                id: stmt.col_text(1i32)?,
+                title: stmt.col_text(2i32)?,
+                relation: "scene.tags",
+            })
+        }
+    }
+
+    CatalogDependencyReport {
+        ok: true,
+        kind: kind.clone(),
+        id: id.clone(),
+        total_dependents: deps.len(),
+        dependents: deps,
+    }
+}
+
+pub fn run_catalog_create_backup(
+    db_path: str,
+    backup_dir: str,
+    label: str,
+) -> CatalogBackupEntry needs { Sqlite3Native, std.sys.Fs, std.sys.Clock } fails { SqliteError } {
+    if backup_dir.is_empty() {
+        fail SqliteError { code: -1i32, message: "backup directory is empty" }
+    }
+    try {
+        std.sys.Fs.make_dir_all(backup_dir)?
+    } catch {
+        std.sys.IoError { .. } => fail SqliteError { code: -1i32, message: "failed to create backup directory" }
+    }
+    let now_ms = std.sys.Clock.now()
+    let created_at = std.time.format_rfc3339(std.sys.Clock.wall())
+    let safe_label = sanitize_backup_label(label)
+    let backup_id = "catalog-${now_ms}-${safe_label}"
+    let target_path = std.path.join(backup_dir, "${backup_id}.sqlite")
+
+    let conn = SqliteDb.open_rw_existing(db_path)?
+    defer SqliteDb.close(move conn)
+    let version = maint_query_i64(mut conn, "SELECT CAST(value AS INTEGER) FROM catalog_meta WHERE key = 'version'")?
+    let sql = "VACUUM INTO '${escape_sql_literal(target_path)}'"
+    conn.exec(sql)?
+
+    let bytes = match file_stat(target_path) {
+        .Some((_, sz)) => sz
+        .None => 0u64
+    }
+    CatalogBackupEntry {
+        id: backup_id,
+        label: safe_label,
+        created_at,
+        file_count: 1u64,
+        bytes,
+        path: target_path,
+        version,
+    }
+}
+
+pub fn run_catalog_list_backups(backup_dir: str) -> Vec<CatalogBackupEntry> needs { Sqlite3Native, std.sys.Fs } {
+    let out = Vec.new<CatalogBackupEntry>()
+    let exists = std.sys.Fs.exists(backup_dir) ?? false
+    if backup_dir.is_empty() || !exists {
+        return out
+    }
+    let entries: Vec<std.sys.DirEntry> = try {
+        std.sys.Fs.list(backup_dir)?
+    } catch {
+        std.sys.IoError { .. } => []
+    }
+    for i in 0u64..entries.len() {
+        let name = entries[i].name.clone()
+        if !name.ends_with(".sqlite") && !name.ends_with(".sqlite3") {
+            continue
+        }
+        let full = std.path.join(backup_dir, name)
+        let bytes = match file_stat(full) {
+            .Some((_, sz)) => sz
+            .None => 0u64
+        }
+        let stem = if name.ends_with(".sqlite3") {
+            name[0u64..(name.len() - 8u64)].clone()
+        } else {
+            name[0u64..(name.len() - 7u64)].clone()
+        }
+        out.push(CatalogBackupEntry {
+            id: stem.clone(),
+            label: stem,
+            created_at: "",
+            file_count: 1u64,
+            bytes,
+            path: full,
+            version: 0i64,
+        })
+    }
+    out
+}
+
+pub fn run_catalog_export_kind(
+    db_path: str,
+    kind: str,
+    limit: i64,
+) -> CatalogExportResult needs { Sqlite3Native } fails { SqliteError } {
+    let conn = SqliteDb.open_ro(db_path)?
+    defer SqliteDb.close(move conn)
+    let version = maint_query_i64(mut conn, "SELECT CAST(value AS INTEGER) FROM catalog_meta WHERE key = 'version'")?
+    let capped = if limit <= 0i64 { 200i64 } else if limit > 2000i64 { 2000i64 } else { limit }
+    let stmt = conn.prepare(
+        "SELECT id, revision, payload FROM content_records WHERE kind = ?1 AND deleted = 0 ORDER BY sort_order, id LIMIT ?2"
+    )?
+    defer SqliteStmt.finalize(move stmt)
+    stmt.bind_text(1i32, kind)?
+    stmt.bind_i64(2i32, capped)?
+    let items = Vec.new<str>()
+    loop {
+        let rc = stmt.step()?
+        if rc != SQLITE_ROW { break }
+        let rid = stmt.col_text(0i32)?
+        let rev = stmt.col_i64(1i32)
+        let payload = stmt.col_text(2i32)?
+        let buf = std.bytes.Bytes.with_capacity(payload.len() + 64u64)
+        buf.push_str("{\"id\":")
+        buf.push_str(std.json.encode(rid))
+        buf.push_str(",\"revision\":")
+        buf.push_i64(rev)
+        buf.push_str(",\"data\":")
+        buf.push_str(payload)
+        buf.push_byte('}')
+        items.push(buf.to_str() ?? "{}")
+    }
+    CatalogExportResult {
+        ok: true,
+        kind: kind.clone(),
+        version,
+        total: items.len(),
+        items_json: items,
+    }
+}
+
+pub fn run_catalog_export_all(
+    db_path: str,
+) -> CatalogFullSnapshotExport needs { Sqlite3Native } fails { SqliteError } {
+    let conn = SqliteDb.open_ro(db_path)?
+    defer SqliteDb.close(move conn)
+    let version = maint_query_i64(mut conn, "SELECT CAST(value AS INTEGER) FROM catalog_meta WHERE key = 'version'")?
+    let stmt = conn.prepare(
+        "SELECT kind, id, revision, sort_order, COALESCE(created_at,''), COALESCE(updated_at,''), payload, deleted FROM content_records ORDER BY deleted, kind, sort_order, id"
+    )?
+    defer SqliteStmt.finalize(move stmt)
+    let records = Vec.new<str>()
+    let retired = Vec.new<str>()
+    loop {
+        let rc = stmt.step()?
+        if rc != SQLITE_ROW { break }
+        let kind = stmt.col_text(0i32)?
+        let rid = stmt.col_text(1i32)?
+        let rev = stmt.col_i64(2i32)
+        let sort_ord = stmt.col_i64(3i32)
+        let created_at = stmt.col_text(4i32)?
+        let updated_at = stmt.col_text(5i32)?
+        let payload = stmt.col_text(6i32)?
+        let deleted = stmt.col_i64(7i32)
+        let buf = std.bytes.Bytes.with_capacity(payload.len() + 128u64)
+        buf.push_str("{\"kind\":")
+        buf.push_str(std.json.encode(kind))
+        buf.push_str(",\"id\":")
+        buf.push_str(std.json.encode(rid))
+        buf.push_str(",\"revision\":")
+        buf.push_i64(rev)
+        buf.push_str(",\"sortOrder\":")
+        buf.push_i64(sort_ord)
+        if !created_at.is_empty() {
+            buf.push_str(",\"createdAt\":")
+            buf.push_str(std.json.encode(created_at))
+        }
+        if !updated_at.is_empty() {
+            buf.push_str(",\"updatedAt\":")
+            buf.push_str(std.json.encode(updated_at))
+        }
+        buf.push_str(",\"data\":")
+        buf.push_str(payload)
+        buf.push_byte('}')
+        let row_json = buf.to_str() ?? "{}"
+        if deleted == 0i64 {
+            records.push(row_json)
+        } else {
+            retired.push(row_json)
+        }
+    }
+    CatalogFullSnapshotExport {
+        ok: true,
+        catalog_version: version,
+        records_json: records,
+        retired_json: retired,
+    }
+}
+
+pub fn run_catalog_import_changes(
+    db_path: str,
+    changes: Vec<CatalogChange>,
+    preview: bool,
+) -> ApplyChangesResult needs { Sqlite3Native, std.sys.Clock, std.sys.Random } fails { CatalogWriteError } {
+    if db_path.is_empty() {
+        fail CatalogWriteError.read_only()
+    }
+    let w = PooledWriter.new(db_path.clone())
+    defer PooledWriter.dispose(move w)
+    let res = PooledWriter.run_apply_changes(mut w, changes, preview)?
+    if !preview {
+        let _ = try {
+            let ac = SqliteDb.open_rw(db_path)?
+            defer SqliteDb.close(move ac)
+            ac.exec("ANALYZE;")?
+            true
+        } catch {
+            SqliteError { .. } => false
+        }
+    }
+    res
+}
+
+pub service CatalogMaintenanceStore {
+    fn configured() -> bool
+    fn check_catalog() -> CatalogCheckReport fails { SqliteError }
+    fn inspect_dependencies(kind: str, id: str) -> CatalogDependencyReport fails { SqliteError }
+    fn list_backups() -> Vec<CatalogBackupEntry>
+    fn create_backup(label: str) -> CatalogBackupEntry fails { SqliteError }
+    fn export_kind(kind: str, limit: i64) -> CatalogExportResult fails { SqliteError }
+    fn export_all() -> CatalogFullSnapshotExport fails { SqliteError }
+    fn import_changes(changes: Vec<CatalogChange>, preview: bool) -> ApplyChangesResult fails { CatalogWriteError }
+}
+
+pub layer CatalogMaintenanceStore.Native(move db_path: str, move backup_dir: str): CatalogMaintenanceStore
+    needs { Sqlite3Native, std.sys.Fs, std.sys.Clock, std.sys.Random }
+{
+    fn configured() -> bool {
+        !db_path.is_empty()
+    }
+
+    fn check_catalog() -> CatalogCheckReport fails { SqliteError } {
+        if db_path.is_empty() {
+            fail SqliteError { code: 14i32, message: "live catalog database not mounted" }
+        }
+        run_catalog_check(db_path)?
+    }
+
+    fn inspect_dependencies(kind: str, id: str) -> CatalogDependencyReport fails { SqliteError } {
+        if db_path.is_empty() {
+            fail SqliteError { code: 14i32, message: "live catalog database not mounted" }
+        }
+        run_catalog_dependencies(db_path, kind, id)?
+    }
+
+    fn list_backups() -> Vec<CatalogBackupEntry> {
+        run_catalog_list_backups(backup_dir)
+    }
+
+    fn create_backup(label: str) -> CatalogBackupEntry fails { SqliteError } {
+        if db_path.is_empty() {
+            fail SqliteError { code: 14i32, message: "live catalog database not mounted" }
+        }
+        run_catalog_create_backup(db_path, backup_dir, label)?
+    }
+
+    fn export_kind(kind: str, limit: i64) -> CatalogExportResult fails { SqliteError } {
+        if db_path.is_empty() {
+            fail SqliteError { code: 14i32, message: "live catalog database not mounted" }
+        }
+        run_catalog_export_kind(db_path, kind, limit)?
+    }
+
+    fn export_all() -> CatalogFullSnapshotExport fails { SqliteError } {
+        if db_path.is_empty() {
+            fail SqliteError { code: 14i32, message: "live catalog database not mounted" }
+        }
+        run_catalog_export_all(db_path)?
+    }
+
+    fn import_changes(changes: Vec<CatalogChange>, preview: bool) -> ApplyChangesResult fails { CatalogWriteError } {
+        run_catalog_import_changes(db_path, changes, preview)?
+    }
+}

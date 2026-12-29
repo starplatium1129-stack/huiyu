@@ -1,0 +1,75 @@
+namespace huiyu_control
+
+priv fn bench_log_corpus() -> Vec<str> {
+    [
+        "2026-12-27T10:00:01Z INFO gateway request method=GET path=/api/catalog/character?id=nene status=200 elapsed=165us",
+        "2026-12-27T10:00:02Z INFO tunnel active https://bright-meadow-42.trycloudflare.com/ws?room=1 connected",
+        "2026-12-27T10:00:03Z WARN proxy upstream http://operator:topsecret99@127.0.0.1:7890/v1/models timeout=30s",
+        "2026-12-27T10:00:04Z INFO auth header Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.abc.def, user=local",
+        "2026-12-27T10:00:05Z DEBUG config aics_token=\"secret-token-value\" api_key=sk-live-12345&mode=fast",
+        "2026-12-27T10:00:06Z INFO sha256 verified 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef ok",
+        "2026-12-27T10:00:07Z INFO anima drawing finished 832x1216 steps=8 seed=1698394529 vram_free=4608MiB",
+        "2026-12-27T10:00:08Z INFO voice worker resident kind=irodori rtf=0.137 first_chunk=46.1ms",
+    ]
+}
+
+pub fn bench_vram_plan_reclamation(mut b: std.perf.Bencher) -> u64 {
+    let host: Option<HostMemorySnapshot> = .Some(HostMemorySnapshot {
+        total_phys: 32u64 * GIB,
+        avail_phys: 16u64 * GIB,
+        avail_commit: 20u64 * GIB,
+    })
+    let residents = VramResidentState {
+        upscaler_resident: true,
+        standby_worker_resident: true,
+        interrogate_gpu_resident: true,
+        voice_resident: .Some(.Irodori),
+        llama_active: false,
+        comfy_active: false,
+    }
+    let demand = VramDemand {
+        required_free_bytes: 4u64 * GIB,
+        allow_voice_coexist: true,
+        native_only: true,
+        is_foreground: true,
+    }
+    let acc: u64 = 0u64
+    let step: u64 = 0u64
+    while b.step() {
+        let free = if (step & 1u64) == 0u64 { 2560u64 * (1u64 << 20u64) } else { 4608u64 * (1u64 << 20u64) }
+        let snap = InferenceMemorySnapshot {
+            total_vram: .Some(16u64 * GIB),
+            free_vram: .Some(free),
+            host,
+        }
+        let p = plan_reclamation(snap, residents, demand)
+        for c in p.evict {
+            acc = acc.wrapping_add(c.priority().rank().to_u64() + 1u64)
+        }
+        step += 1u64
+    }
+    acc
+}
+
+pub fn bench_redact_log_batch(mut b: std.perf.Bencher) -> u64 {
+    let lines = bench_log_corpus()
+    let secrets: [str; 2] = ["explicit-secret-1", "another-secret-2"]
+    let acc: u64 = 0u64
+    while b.step() {
+        for line in lines {
+            let out = redact(line, secrets)
+            acc = acc.wrapping_add(out.len())
+        }
+    }
+    acc
+}
+
+pub fn bench_operation_interrupt_json(mut b: std.perf.Bencher) -> u64 {
+    let raw = "{\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"kind\":\"anima-setup\",\"label\":\"anima-setup\",\"status\":\"running\",\"stageIndex\":1,\"stages\":[\"check\",\"download\",\"verify\"],\"message\":\"downloading\",\"startedAt\":1735260000000,\"finishedAt\":0,\"error\":\"\",\"customField\":\"preserve-me\"}"
+    let acc: u64 = 0u64
+    while b.step() {
+        let out = interrupt_running_json(raw, 1735260099000u64) ?? ""
+        acc = acc.wrapping_add(out.len())
+    }
+    acc
+}

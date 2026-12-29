@@ -1,0 +1,171 @@
+namespace huiyu_desktop_shell
+
+test "extract_origin and is_trusted_message_source block untrusted origins and allow exact loopback origin" {
+    assert extract_origin("http://127.0.0.1:18810/index.html?x=1") == "http://127.0.0.1:18810"
+    assert extract_origin("https://localhost:8443/gallery#top") == "https://localhost:8443"
+    assert extract_origin("file:///C:/evil.html") == ""
+
+    let trusted = "http://127.0.0.1:18810"
+    assert is_trusted_message_source("http://127.0.0.1:18810/index.html", trusted)
+    assert is_trusted_message_source("http://127.0.0.1:18810/companion.html", trusted)
+    assert !is_trusted_message_source("http://127.0.0.1:18811/index.html", trusted)
+    assert !is_trusted_message_source("https://evil.example/index.html", trusted)
+    assert !is_trusted_message_source("about:blank", trusted)
+}
+
+test "decode_inbound_message validates origin and decodes typed JSON IPC commands" {
+    let trusted = "http://127.0.0.1:18810"
+    let msg = decode_inbound_message(
+        "http://127.0.0.1:18810/index.html",
+        trusted,
+        "{\"id\":\"ipc_1\",\"cmd\":\"set_bounds\",\"x\":261,\"y\":35,\"width\":1642,\"height\":1075}",
+    )?
+    assert msg.id == "ipc_1" && msg.cmd == "set_bounds" && msg.width == 1642i32 && msg.height == 1075i32
+
+    let blocked = try {
+        let _ = decode_inbound_message(
+            "https://evil.example/",
+            trusted,
+            "{\"id\":\"ipc_2\",\"cmd\":\"pick_folder\",\"title\":\"pwned\"}",
+        )?
+        false
+    } catch {
+        ShellError { code, .. } => code == "SHELL_INVALID"
+    }
+    assert blocked
+}
+
+test "clamp_window_bounds and legacy Tauri atelier-window.json schema round-trip cleanly" {
+    let legacy_json = "{\"x\":261,\"y\":35,\"width\":1642,\"height\":1075}"
+    let parsed = std.json.decode<WindowBounds>(legacy_json)?
+    assert parsed.x == 261i32 && parsed.y == 35i32 && parsed.width == 1642i32 && parsed.height == 1075i32
+
+    let clamped = clamp_window_bounds(
+        WindowBounds { x: -40000i32, y: 99999i32, width: 50i32, height: 20000i32 },
+        320i32, 240i32, 7680i32, 4320i32,
+    )
+    assert clamped.x == 100i32 && clamped.y == 80i32 && clamped.width == 320i32 && clamped.height == 4320i32
+}
+
+test "ShellWindow.create fails cleanly on missing loader and IFileOpenDialog COM instantiates cleanly" {
+    provide { ShellNative } {
+        assert probe_native_file_dialog()
+
+        let failed = try {
+            let w = ShellWindow.create(ShellConfig {
+                url: "http://127.0.0.1:18810/index.html",
+                loader_dll_path: "Z:\\nonexistent\\WebView2Loader.dll",
+                visible: false,
+            })?
+            ShellWindow.destroy(move w)
+            false
+        } catch {
+            ShellError { code, .. } => code == "SHELL_RUNTIME"
+        }
+        assert failed
+    }
+}
+
+test "NativeUiRoutes defaults all routes to WebView2 and sanitizes native window targets" {
+    let def = NativeUiRoutes.all_webview_default()
+    assert !is_route_native(def, "monitor") && !is_route_native(def, "catalog") && !is_route_native(def, "gallery")
+    let raw = "{\"monitor\":true,\"quickgen\":true,\"catalog\":true}"
+    let parsed = std.json.decode<NativeUiRoutes>(raw)?
+    assert is_route_native(parsed, "monitor") && is_route_native(parsed, "quickgen") && is_route_native(parsed, "catalog")
+    assert !is_route_native(parsed, "gallery") && !is_route_native(parsed, "chat")
+    assert sanitize_native_ui_target("catalog") == "catalog"
+    assert sanitize_native_ui_target("monitor") == "monitor"
+    assert sanitize_native_ui_target("; calc.exe") == "studio"
+}
+
+test "parse_hotkey_accelerator validates modifiers and rejects bare keys" {
+    let p1 = parse_hotkey_accelerator("Ctrl+Shift+P")
+    assert p1 is .Some(ParsedHotkey { mods: 0x0006u32, vk: 0x50u32 })
+    let p2 = parse_hotkey_accelerator("Ctrl+Shift+Space")
+    assert p2 is .Some(ParsedHotkey { mods: 0x0006u32, vk: 0x20u32 })
+    let p3 = parse_hotkey_accelerator("Alt+F4")
+    assert p3 is .Some(ParsedHotkey { mods: 0x0001u32, vk: 0x73u32 })
+    assert parse_hotkey_accelerator("Shift+P") is .None
+    assert parse_hotkey_accelerator("P") is .None
+    assert parse_hotkey_accelerator("") is .None
+}
+
+test "is_sensitive_clipboard_text filters secrets and allows ordinary chat prompts" {
+    assert is_sensitive_clipboard_text("sk-proj-abc1234567890")
+    assert is_sensitive_clipboard_text("Authorization: Bearer secret123")
+    assert is_sensitive_clipboard_text("您的验证码是 482910")
+    assert is_sensitive_clipboard_text("1234567890")
+    assert is_sensitive_clipboard_text("AbCdEf123456789")
+    assert !is_sensitive_clipboard_text("今天想画一张星空下的少女插画")
+    assert !is_sensitive_clipboard_text("https://example.com/artwork/12345")
+}
+
+test "upsert_json_object_field preserves unknown user keys while updating target field" {
+    let raw = "{\"customPlugin\":42,\"startupMode\":\"atelier\",\"nested\":{\"a\":1}}"
+    let updated = upsert_json_object_field(raw, "startupMode", "\"companion\"")
+    assert updated.contains("\"customPlugin\":42")
+    assert updated.contains("\"nested\":{\"a\":1}")
+    assert updated.contains("\"startupMode\":\"companion\"")
+    let added = upsert_json_object_field(updated, "chatDocked", "false")
+    assert added.contains("\"chatDocked\":false")
+    assert added.contains("\"customPlugin\":42")
+}
+
+test "extract_l2d_reply_payload parses Ok and Err envelopes cleanly" {
+    let (ok1, p1) = extract_l2d_reply_payload("{\"type\":\"reply\",\"id\":7,\"result\":{\"Ok\":{\"ok\":true,\"areas\":[\"Head\"]}}}")
+    assert ok1 && p1 == "{\"ok\":true,\"areas\":[\"Head\"]}"
+    let (ok2, p2) = extract_l2d_reply_payload("{\"type\":\"reply\",\"id\":8,\"result\":{\"Err\":\"no model loaded\"}}")
+    assert !ok2 && p2 == "\"no model loaded\""
+}
+
+test "build_shell_init_script exposes bidirectional onEvent hook and bounded_window_zoom clamps cleanly" {
+    let js = build_shell_init_script("http://127.0.0.1:3124")
+    assert js.contains("onEvent(fn)")
+    assert js.contains("msg.event")
+    assert bounded_window_zoom(0.2) == 0.75
+    assert bounded_window_zoom(1.25) == 1.25
+    assert bounded_window_zoom(5.0) == 2.0
+}
+
+test "updater semver comparison, manifest parsing, and Ed25519 Minisign signature verification" {
+    assert is_newer_semver("0.2.7", "0.2.6-blood")
+    assert is_newer_semver("0.2.6", "0.2.6-blood")
+    assert is_newer_semver("v1.0.0", "0.9.9")
+    assert !is_newer_semver("0.2.6-blood", "0.2.6-blood")
+    assert !is_newer_semver("0.2.5", "0.2.6-blood")
+    assert !is_newer_semver("not-a-ver", "0.2.6")
+    assert safe_update_filename("0.2.7/evil..exe") == "huiyu-update-0.2.7_evil..exe.exe"
+
+    provide { huiyu_net_ffi.NetNative, huiyu_net_ffi.NetRuntime.Native } {
+        let seed: [u8; 32] = [7u8; 32]
+        let key_id: [u8; 8] = [0x11u8, 0x22u8, 0x33u8, 0x44u8, 0x55u8, 0x66u8, 0x77u8, 0x88u8]
+        let payload = std.bytes.of_str("MZ-fake-huiyu-installer-bytes-v0.2.7")
+        let (pk_b64, sig_text) = huiyu_net_ffi.sign_minisign_v1_for_test(
+            seed, key_id, payload.view_of(), "timestamp:1767000000\tfile:huiyu.exe", true,
+        )?
+        let sig_b64 = huiyu_net_ffi.base64_encode(std.bytes.of_str(sig_text).view_of())
+        let manifest_json = "{\"version\":\"0.2.7\",\"notes\":\"Phase B4 release\",\"platforms\":{\"windows-x86_64\":{\"url\":\"http://127.0.0.1:19999/huiyu.exe\",\"signature\":${std.json.encode(sig_b64)}}}}"
+        let .Some(m) = extract_updater_manifest_win64(manifest_json) else {
+            assert false
+            return
+        }
+        assert m.version == "0.2.7" && m.notes == "Phase B4 release"
+        assert is_loopback_http_url(m.url)
+        let .Ok(decoded_sig) = decode_minisig_field(m.signature) else {
+            assert false
+            return
+        }
+        let verified = huiyu_net_ffi.NetRuntime.verify_minisign(pk_b64, decoded_sig, payload.view_of())?
+        assert verified.prehashed && verified.key_id_hex == "1122334455667788"
+
+        // Tampered payload MUST be rejected
+        let tampered = std.bytes.of_str("MZ-TAMPERED-installer-bytes-v0.2.7!!")
+        let rejected = try {
+            let _ = huiyu_net_ffi.NetRuntime.verify_minisign(pk_b64, decoded_sig, tampered.view_of())?
+            false
+        } catch {
+            huiyu_net_ffi.NetError { code, .. } => code == "MINISIGN_INVALID_SIGNATURE"
+        }
+        assert rejected
+    }
+}

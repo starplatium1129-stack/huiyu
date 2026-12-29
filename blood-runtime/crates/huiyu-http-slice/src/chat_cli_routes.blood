@@ -1,0 +1,359 @@
+namespace huiyu_http_slice
+
+// Pure-Blood `huiyu_chat` (`caps: []`) and `huiyu_cli` (`caps: []`) HTTP endpoints
+// plus 1:1 native benchmark harness (`--bench-chat <nene.json>`).
+
+const ROUTE_CHAT_CARD_VALIDATE: u32 = 10201u32
+const ROUTE_CHAT_IRODORI_ANALYZE: u32 = 10202u32
+const ROUTE_CLI_VALIDATE: u32 = 10203u32
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ChatCardValidateRequest {
+    pub card: RawJsonBody
+    pub messages: Vec<str> = []
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct MatchedLoreWire {
+    pub title: str
+    pub content: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ChatCardValidateResponse {
+    pub ok: bool
+    pub spec: str
+    pub name: str
+    pub catalog_character_id: Option<str>
+    pub voice_id: Option<str>
+    pub lore_count: u64
+    pub greetings: Vec<str>
+    pub matched_lore: Vec<MatchedLoreWire>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct IrodoriAnalyzeRequest {
+    pub chunks: Vec<str>
+    pub speak: bool = true
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct IrodoriAnalyzeResponse {
+    pub ok: bool
+    pub display_text: str
+    pub speech_chunks: Vec<str>
+    pub full_speech: str
+    pub emotions: Vec<str>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CliValidateRequest {
+    pub tool: str
+    pub input: RawJsonBody
+    pub agent: str = "nene"
+    pub scoped: bool = false
+    pub compile_route: bool = false
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CliValidateResponse {
+    pub ok: bool
+    pub tool: str
+    pub action: str
+    pub batch_key: Option<str>
+    pub item: Option<u64>
+    pub route: Option<str>
+}
+
+pub fn register_chat_cli_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Post, "/api/chat/cards/validate", ROUTE_CHAT_CARD_VALIDATE)?
+    b.add(.Post, "/api/chat/irodori/analyze", ROUTE_CHAT_IRODORI_ANALYZE)?
+    b.add(.Post, "/api/cli/validate", ROUTE_CLI_VALIDATE)?
+}
+
+pub fn handle_chat_card_validate_body(body: [u8]) -> http.Response {
+    let parsed_req = try {
+        let s = std.text.from_utf8_slice(body)?
+        std.json.decode<ChatCardValidateRequest>(s)?
+    } catch {
+        std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")
+        std.json.Bad { .. } => return http.Response.error_json(400u16, "BAD_JSON", "invalid card validate payload")
+    }
+    let card_bytes = std.bytes.of_str(parsed_req.card.json)
+    let parsed = try {
+        huiyu_chat.parse_card_document(card_bytes.view_of())?
+    } catch {
+        huiyu_chat.ChatError { code, message } => return http.Response.error_json(400u16, code, message)
+    }
+    let lore_hits = huiyu_chat.match_lore(parsed.card.character_book, [], parsed_req.messages, .None, .None)
+    let matched = Vec.with_capacity<MatchedLoreWire>(lore_hits.len())
+    for m in move lore_hits {
+        matched.push(MatchedLoreWire { title: m.title, content: m.content })
+    }
+    let resp = ChatCardValidateResponse {
+        ok: true,
+        spec: parsed.spec,
+        name: parsed.card.name.clone(),
+        catalog_character_id: parsed.card.catalog_character_id.clone(),
+        voice_id: parsed.card.voice_id_val.clone(),
+        lore_count: parsed.card.lore_count(),
+        greetings: parsed.card.greetings(),
+        matched_lore: matched,
+    }
+    http.Response.json(200u16, resp)
+}
+
+pub fn handle_irodori_analyze_body(body: [u8]) -> http.Response {
+    let parsed_req = try {
+        let s = std.text.from_utf8_slice(body)?
+        std.json.decode<IrodoriAnalyzeRequest>(s)?
+    } catch {
+        std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")
+        std.json.Bad { .. } => return http.Response.error_json(400u16, "BAD_JSON", "invalid irodori payload")
+    }
+    let splitter = huiyu_chat.JapaneseVoiceSplitter.new()
+    let evs = Vec.new<huiyu_chat.StreamEvent>()
+    for chunk in parsed_req.chunks {
+        splitter.push(chunk, parsed_req.speak, mut evs)
+    }
+    splitter.finish(parsed_req.speak, mut evs)
+    let display_text = ""
+    let speech_chunks = Vec.new<str>()
+    let full_speech = ""
+    let emotions = Vec.new<str>()
+    for ev in move evs {
+        match ev {
+            .Token { content } => display_text.push(content)
+            .JapaneseSpeechChunk { content } => {
+                if !content.is_empty() {
+                    if huiyu_chat.infer_irodori_cue_emotion(content) is .Some(emo) {
+                        emotions.push(emo)
+                    }
+                    speech_chunks.push(content)
+                }
+            }
+            .JapaneseSpeech { content } => full_speech = content
+            _ => ()
+        }
+    }
+    let resp = IrodoriAnalyzeResponse {
+        ok: true,
+        display_text,
+        speech_chunks,
+        full_speech,
+        emotions,
+    }
+    http.Response.json(200u16, resp)
+}
+
+pub fn handle_cli_validate_body(body: [u8]) -> http.Response {
+    let parsed_req = try {
+        let s = std.text.from_utf8_slice(body)?
+        std.json.decode<CliValidateRequest>(s)?
+    } catch {
+        std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")
+        std.json.Bad { .. } => return http.Response.error_json(400u16, "BAD_JSON", "invalid cli validate payload")
+    }
+    let scope_res = try huiyu_cli.check_scope(parsed_req.input.json, parsed_req.agent, parsed_req.scoped)
+    if scope_res is .Err(ce) {
+        let status: u16 = if ce.code == "DRAWING_SCOPE_DENIED" { 403u16 } else { 400u16 }
+        return http.Response.error_json(status, ce.code, ce.message)
+    }
+    let norm = try {
+        huiyu_cli.normalize_and_validate_call(parsed_req.tool, parsed_req.input.json)?
+    } catch {
+        huiyu_cli.CliError { code, message } => return http.Response.error_json(400u16, code, message)
+    }
+    let route: Option<str> = if parsed_req.compile_route {
+        let r = try {
+            huiyu_cli.compile_query_route(norm)?
+        } catch {
+            huiyu_cli.CliError { code, message } => return http.Response.error_json(400u16, code, message)
+        }
+        .Some(r)
+    } else {
+        .None
+    }
+    let resp = CliValidateResponse {
+        ok: true,
+        tool: norm.tool,
+        action: norm.action,
+        batch_key: norm.batch_key,
+        item: norm.item,
+        route,
+    }
+    http.Response.json(200u16, resp)
+}
+
+pub fn handle_chat_cli_route(meta: http.RequestMeta, mut req: http.Request) -> Option<http.Outcome> {
+    if meta.route_id == ROUTE_CHAT_CARD_VALIDATE {
+        return .Some(.Reply(handle_chat_card_validate_body(req.body_bytes())))
+    }
+    if meta.route_id == ROUTE_CHAT_IRODORI_ANALYZE {
+        return .Some(.Reply(handle_irodori_analyze_body(req.body_bytes())))
+    }
+    if meta.route_id == ROUTE_CLI_VALIDATE {
+        return .Some(.Reply(handle_cli_validate_body(req.body_bytes())))
+    }
+    .None
+}
+
+priv fn bench_median_ns(mut samples: Vec<u64>) -> u64 {
+    samples.sort()
+    samples[samples.len() / 2u64]
+}
+
+priv fn build_bench_lore_entries() -> Vec<huiyu_chat.LoreEntry> {
+    let entries = Vec.with_capacity<huiyu_chat.LoreEntry>(24u64)
+    entries.push(huiyu_chat.LoreEntry {
+        comment: "常驻背景",
+        constant: true,
+        insertion_order: 1i64,
+        position: .BeforeChar,
+        content: "姬松学园位于安静的海滨小镇。",
+    })
+    entries.push(huiyu_chat.LoreEntry {
+        comment: "魔女契约",
+        keys: ["魔女", "magic", "契约"],
+        whole_words: true,
+        insertion_order: 10i64,
+        position: .AfterChar,
+        content: "星夜下觉醒了星尘秘术与心之碎片。",
+    })
+    entries.push(huiyu_chat.LoreEntry {
+        comment: "递归连锁",
+        keys: ["星尘秘术"],
+        insertion_order: 20i64,
+        position: .AtDepth { depth: 2u64 },
+        content: "星尘秘术需要在宁静的社团教室才能稳定施展。",
+    })
+    for i in 3u64..24u64 {
+        entries.push(huiyu_chat.LoreEntry {
+            comment: "条目_${i}",
+            keys: ["keyword_${i}", "词条_${i}"],
+            secondary_keys: ["辅助_${i}"],
+            selective: true,
+            insertion_order: (i * 10u64).to_i64(),
+            position: .AfterChar,
+            content: "无关世界书内容编号 ${i}，用于模拟真实 24 条世界书扫描开销。",
+        })
+    }
+    entries
+}
+
+/// 1:1 real-data benchmark comparing pure-Blood `huiyu_chat` + `huiyu_cli` against Rust.
+pub fn run_chat_cli_bench(card_path: str) -> str needs { std.sys.Fs } fails { std.sys.IoError, huiyu_chat.ChatError, huiyu_cli.CliError } {
+    let card_bytes = std.sys.Fs.read(card_path)?
+
+    // 1. Parse real production `nene.json` (6.6 KiB Tavern V2 card) — 1,001 rounds
+    let _ = huiyu_chat.parse_card_document(card_bytes.view_of())?
+    let card_samples = Vec.with_capacity<u64>(1001u64)
+    let card_name = ""
+    for _i in 0u64..1001u64 {
+        let t0 = std.perf.now_ns()
+        let p = huiyu_chat.parse_card_document(card_bytes.view_of())?
+        let dt = std.perf.now_ns() - t0
+        card_name = p.card.name
+        card_samples.push(dt)
+    }
+
+    // 2. Recursive 24-entry Lorebook scan — 2,001 rounds
+    let lore_entries = build_bench_lore_entries()
+    let msgs: Vec<str> = [
+        "今天放学后我们去天台看看风景吧。",
+        "对了，刚才聊到的 magic 到底是怎么回事呀？",
+        "我有点好奇社团活动室里的秘密。",
+    ]
+    let lore_samples = Vec.with_capacity<u64>(2001u64)
+    let lore_hits: u64 = 0u64
+    for _i in 0u64..2001u64 {
+        let t0 = std.perf.now_ns()
+        let hits = huiyu_chat.match_lore(.None, lore_entries, msgs, .Some(4000u64), .Some(true))
+        let dt = std.perf.now_ns() - t0
+        lore_hits = hits.len()
+        lore_samples.push(dt)
+    }
+
+    // 3. JapaneseVoiceSplitter + Irodori cue inference (4-chunk stream) — 2,001 rounds
+    let voice_chunks: Vec<str> = [
+        "[mood=jealous][[voi",
+        "ce-ja]]（吃醋）べ、別に気にしてないもん……（小声）本当はちょっとだけ寂しかったんだよ？♡",
+        "ゆっくり話してね、ちゃんと聞いてるから！♪[[/voi",
+        "ce-ja]]才、才没有在意呢……其实只是有一点点寂寞啦。你慢慢说，我会认真听的。",
+    ]
+    let voice_samples = Vec.with_capacity<u64>(2001u64)
+    let voice_ev_count: u64 = 0u64
+    let voice_emo = ""
+    for _i in 0u64..2001u64 {
+        let t0 = std.perf.now_ns()
+        let sp = huiyu_chat.JapaneseVoiceSplitter.new()
+        let evs = Vec.new<huiyu_chat.StreamEvent>()
+        for c in voice_chunks {
+            sp.push(c, true, mut evs)
+        }
+        sp.finish(true, mut evs)
+        let emo = ""
+        for ev in evs {
+            if ev is .JapaneseSpeechChunk { content } {
+                if huiyu_chat.infer_irodori_cue_emotion(content) is .Some(e) {
+                    emo = e
+                }
+            }
+        }
+        let dt = std.perf.now_ns() - t0
+        voice_ev_count = evs.len()
+        voice_emo = emo
+        voice_samples.push(dt)
+    }
+
+    // 4. SSE framer + OpenAI ResponsesDecoder (6-frame tool-call stream) — 1,001 rounds
+    let sse_lines: Vec<str> = [
+        "data: {\"type\":\"response.reasoning_text.delta\",\"delta\":\"thinking about draw\"}",
+        "data: {\"type\":\"response.output_text.delta\",\"delta\":\"好的，这就帮你画。\"}",
+        "data: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"id\":\"fc_1\",\"type\":\"function_call\",\"call_id\":\"call_01\",\"name\":\"huiyu_draw\"}}",
+        "data: {\"type\":\"response.function_call_arguments.delta\",\"item_id\":\"fc_1\",\"delta\":\"{\\\"action\\\":\\\"draw\\\",\"}",
+        "data: {\"type\":\"response.function_call_arguments.delta\",\"item_id\":\"fc_1\",\"delta\":\"\\\"kind\\\":\\\"scene\\\"}\"}",
+        "data: {\"type\":\"response.completed\",\"response\":{\"output\":[]}}",
+        "data: [DONE]",
+    ]
+    let sse_samples = Vec.with_capacity<u64>(1001u64)
+    let sse_total: u64 = 0u64
+    for _i in 0u64..1001u64 {
+        let t0 = std.perf.now_ns()
+        let framer = huiyu_chat.SseFrameParser.new()
+        let dec = huiyu_chat.ResponsesDecoder.new()
+        let cnt: u64 = 0u64
+        for ln in sse_lines {
+            if framer.push(ln)? is .Some(.Event { raw_json }) {
+                cnt += dec.decode(raw_json)?.len()
+            }
+        }
+        framer.end(true)?
+        let dt = std.perf.now_ns() - t0
+        sse_total = cnt
+        sse_samples.push(dt)
+    }
+
+    // 5. CLI check_scope + normalize + compile_query_route — 2,001 rounds
+    let cli_input = "{\"action\":\"detail\",\"kind\":\"outfit\",\"id\":\"nene/school uniform\"}"
+    let cli_samples = Vec.with_capacity<u64>(2001u64)
+    let cli_route = ""
+    for _i in 0u64..2001u64 {
+        let t0 = std.perf.now_ns()
+        huiyu_cli.check_scope(cli_input, "nene", true)?
+        let call = huiyu_cli.normalize_and_validate_call("huiyu_query", cli_input)?
+        let rt = huiyu_cli.compile_query_route(call)?
+        let dt = std.perf.now_ns() - t0
+        cli_route = rt
+        cli_samples.push(dt)
+    }
+
+    "BLOOD_CHAT_CLI_BENCH card_ns=${bench_median_ns(mut card_samples)}(name=${card_name}) lore24_ns=${bench_median_ns(mut lore_samples)}(hits=${lore_hits}) voice_ns=${bench_median_ns(mut voice_samples)}(evs=${voice_ev_count},emo=${voice_emo}) sse_resp_ns=${bench_median_ns(mut sse_samples)}(evs=${sse_total}) cli_ns=${bench_median_ns(mut cli_samples)}(route=${cli_route})\n"
+}

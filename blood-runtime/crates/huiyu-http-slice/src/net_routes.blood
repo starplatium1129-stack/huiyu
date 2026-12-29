@@ -1,0 +1,460 @@
+namespace huiyu_http_slice
+
+// Production-safe outbound WinHTTP Schannel TLS + single-pass CNG SHA-256 download
+// and streaming OpenAI Responses SSE proxy endpoints (zero `ffi` in this crate: all native
+// calls flow strictly through `huiyu_net_ffi.NetRuntime`).
+
+const ROUTE_NET_DOWNLOAD_START: u32 = 10301u32
+const ROUTE_NET_DOWNLOAD_STATUS: u32 = 10302u32
+const ROUTE_NET_DOWNLOAD_EVENTS: u32 = 10303u32
+const ROUTE_NET_DOWNLOAD_CANCEL: u32 = 10304u32
+const ROUTE_CHAT_PROXY_STREAM: u32 = 10305u32
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct StartDownloadRequest {
+    pub url: str
+    pub dest_path: str
+    pub part_path: str
+    pub expected_sha256: str = ""
+    pub expected_bytes: u64 = 0u64
+    pub connect_timeout_ms: i32 = 15000i32
+    pub recv_timeout_ms: i32 = 60000i32
+    pub allow_loopback_http: bool = false
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct StartDownloadResponse {
+    pub ok: bool
+    pub job_id: str
+    pub state: str
+    pub events_url: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct DownloadStatusWire {
+    pub ok: bool
+    pub job_id: str
+    pub state: str
+    pub http_status: u16
+    pub bytes_read: u64
+    pub expected_bytes: u64
+    pub cancel_requested: bool
+    pub error_code: u16
+    pub elapsed_us: u64
+    pub actual_sha256: str
+    pub error_message: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CancelDownloadResponse {
+    pub ok: bool
+    pub job_id: str
+    pub cancel_requested: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ChatProxyStreamRequest {
+    pub url: str
+    pub method: str = "POST"
+    pub headers: str = ""
+    pub body: str = ""
+    pub speak_japanese: bool = true
+    pub connect_timeout_ms: i32 = 15000i32
+    pub recv_timeout_ms: i32 = 60000i32
+    pub allow_loopback_http: bool = false
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ToolCallWire {
+    pub index: u64
+    pub id: str
+    pub name: str
+    pub arguments: str
+    pub reasoning: str
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ChatProxyStreamResponse {
+    pub ok: bool
+    pub http_status: u16
+    pub completed: bool
+    pub display_text: str
+    pub reasoning_text: str
+    pub speech_chunks: Vec<str>
+    pub full_speech: str
+    pub emotions: Vec<str>
+    pub tool_calls: Vec<ToolCallWire>
+    pub frames_read: u64
+}
+
+priv linear struct ActiveDownload {
+    pub job_id: str
+    pub job: huiyu_net_ffi.DownloadJob
+    pub last_bytes: u64
+    pub last_state: huiyu_net_ffi.DownloadState
+}
+
+priv linear struct DownloadStore {
+    pub active: Vec<ActiveDownload>
+    pub finished: Map<str, DownloadStatusWire>
+    pub next_seq: u64
+}
+
+priv fn dl_topic(job_id: str) -> str {
+    "net-dl:${job_id}"
+}
+
+priv fn dl_wire_from_snap(job_id: str, snap: huiyu_net_ffi.DownloadSnapshot) -> DownloadStatusWire {
+    DownloadStatusWire {
+        ok: snap.state != .Failed,
+        job_id: job_id.clone(),
+        state: snap.state.as_str(),
+        http_status: snap.http_status,
+        bytes_read: snap.bytes_read,
+        expected_bytes: snap.expected_bytes,
+        cancel_requested: snap.cancel_requested,
+        error_code: snap.error_code,
+        elapsed_us: snap.elapsed_us,
+        actual_sha256: snap.actual_sha256.clone(),
+        error_message: snap.error_message.clone(),
+    }
+}
+
+priv fn dl_wire_to_sse(wire: DownloadStatusWire) -> http.SseFrame {
+    let event = if wire.state == "completed" {
+        "done"
+    } else if wire.state == "cancelled" {
+        "cancelled"
+    } else if wire.state == "failed" {
+        "error"
+    } else {
+        "progress"
+    }
+    http.SseFrame {
+        event,
+        id: "${wire.job_id}:${wire.bytes_read}",
+        data: std.json.encode(wire),
+    }
+}
+
+priv fn new_download_store_shared() -> std.sync.Shared<std.sync.Mutex<DownloadStore>> {
+    std.sync.Shared.new_mutex<DownloadStore>(DownloadStore {
+        active: Vec.new_linear<ActiveDownload>(),
+        finished: Map.new<str, DownloadStatusWire>(),
+        next_seq: 1u64,
+    })
+}
+
+priv fn release_download_store_shared(
+    move shared: std.sync.Shared<std.sync.Mutex<DownloadStore>>,
+) needs { huiyu_net_ffi.NetRuntime } {
+    std.sync.Shared.release_mutex_with(move shared) { move store =>
+        let DownloadStore { active, .. } = store
+        Vec.drain_with(move active) { move item =>
+            let ActiveDownload { job, .. } = item
+            huiyu_net_ffi.NetRuntime.close_download(move job)
+        }
+    }
+}
+
+pub service NetDownloadService {
+    fn start(req: StartDownloadRequest) -> StartDownloadResponse fails { huiyu_net_ffi.NetError }
+    fn get_status(job_id: str) -> Option<DownloadStatusWire>
+    fn cancel(job_id: str) -> bool
+    fn wait_job(job_id: str, timeout_ms: u32) -> bool
+    fn poll_and_collect_events() -> Vec<SseDispatch>
+}
+
+pub layer NetDownloadService.Live: NetDownloadService needs { huiyu_net_ffi.NetRuntime } {
+    let store: std.sync.Shared<std.sync.Mutex<DownloadStore>> = new_download_store_shared()
+    defer release_download_store_shared(move store)
+
+    fn start(req: StartDownloadRequest) -> StartDownloadResponse fails { huiyu_net_ffi.NetError } {
+        let job = huiyu_net_ffi.NetRuntime.start_download(huiyu_net_ffi.DownloadSpec {
+            url: req.url.clone(),
+            dest_path: req.dest_path.clone(),
+            part_path: req.part_path.clone(),
+            expected_sha256: req.expected_sha256.clone(),
+            expected_bytes: req.expected_bytes,
+            connect_timeout_ms: req.connect_timeout_ms,
+            recv_timeout_ms: req.recv_timeout_ms,
+            allow_loopback_http: req.allow_loopback_http,
+        })?
+        let job_id = std.sync.Shared.with_mutex(store) { mut st =>
+            let seq = st.next_seq
+            st.next_seq += 1u64
+            let id = "dl_${seq}"
+            st.active.push_linear(ActiveDownload {
+                job_id: id.clone(),
+                job: move job,
+                last_bytes: 0u64,
+                last_state: .Pending,
+            })
+            id
+        }
+        StartDownloadResponse {
+            ok: true,
+            job_id: job_id.clone(),
+            state: "connecting",
+            events_url: "/api/net/downloads/${job_id}/events",
+        }
+    }
+
+    fn get_status(job_id: str) -> Option<DownloadStatusWire> {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            let view_active = Vec.view_linear(st.active)
+            for i in 0u64..view_active.len() {
+                if view_active[i].job_id == job_id {
+                    let snap = huiyu_net_ffi.NetRuntime.poll_download(view_active[i].job)
+                    return .Some(dl_wire_from_snap(job_id, snap))
+                }
+            }
+            st.finished.lookup(job_id)
+        }
+    }
+
+    fn cancel(job_id: str) -> bool {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            let view_active = Vec.view_linear(st.active)
+            for i in 0u64..view_active.len() {
+                if view_active[i].job_id == job_id {
+                    return huiyu_net_ffi.NetRuntime.cancel_download(view_active[i].job)
+                }
+            }
+            false
+        }
+    }
+
+    fn wait_job(job_id: str, timeout_ms: u32) -> bool {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            let view_active = Vec.view_linear(st.active)
+            for i in 0u64..view_active.len() {
+                if view_active[i].job_id == job_id {
+                    return huiyu_net_ffi.NetRuntime.wait_download(view_active[i].job, timeout_ms)
+                }
+            }
+            true
+        }
+    }
+
+    fn poll_and_collect_events() -> Vec<SseDispatch> {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            let dispatches = Vec.new<SseDispatch>()
+            let prev = std.mem.replace(mut st.active, Vec.new_linear<ActiveDownload>())
+            let next = Vec.new_linear<ActiveDownload>()
+            Vec.drain_with(move prev) { move item =>
+                let ActiveDownload { job_id, job, last_bytes, last_state } = item
+                let snap = huiyu_net_ffi.NetRuntime.poll_download(job)
+                let cur_state = snap.state
+                let cur_bytes = snap.bytes_read
+                let changed = cur_state != last_state || cur_bytes != last_bytes
+                let terminal = cur_state.is_terminal()
+                if changed || terminal {
+                    let wire = dl_wire_from_snap(job_id, snap)
+                    dispatches.push(SseDispatch {
+                        topic: dl_topic(job_id),
+                        frame: dl_wire_to_sse(wire),
+                    })
+                    if terminal {
+                        st.finished.insert(job_id, wire)
+                        huiyu_net_ffi.NetRuntime.close_download(move job)
+                    } else {
+                        next.push_linear(ActiveDownload {
+                            job_id,
+                            job: move job,
+                            last_bytes: cur_bytes,
+                            last_state: cur_state,
+                        })
+                    }
+                } else {
+                    next.push_linear(ActiveDownload {
+                        job_id,
+                        job: move job,
+                        last_bytes,
+                        last_state,
+                    })
+                }
+            }
+            let leftover = std.mem.replace(mut st.active, move next)
+            Vec.drain_with(move leftover) { move item =>
+                let ActiveDownload { job, .. } = item
+                huiyu_net_ffi.NetRuntime.close_download(move job)
+            }
+            dispatches
+        }
+    }
+}
+
+pub fn register_net_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Post, "/api/net/download", ROUTE_NET_DOWNLOAD_START)?
+    b.add(.Get, "/api/net/downloads/{id}", ROUTE_NET_DOWNLOAD_STATUS)?
+    b.add_stream(.Get, "/api/net/downloads/{id}/events", ROUTE_NET_DOWNLOAD_EVENTS)?
+    b.add(.Delete, "/api/net/downloads/{id}", ROUTE_NET_DOWNLOAD_CANCEL)?
+    b.add(.Post, "/api/chat/proxy-stream", ROUTE_CHAT_PROXY_STREAM)?
+}
+
+pub fn handle_net_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { huiyu_net_ffi.NetRuntime, NetDownloadService, http.SseHub } {
+    if meta.route_id == ROUTE_NET_DOWNLOAD_START {
+        let parsed = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<StartDownloadRequest>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid download request json")))
+        }
+        let resp = try {
+            NetDownloadService.start(parsed)?
+        } catch {
+            huiyu_net_ffi.NetError { status, code, message } => return .Some(.Reply(http.Response.error_json(status, code, message)))
+        }
+        return .Some(.Reply(http.Response.json(202u16, resp)))
+    }
+
+    if meta.route_id == ROUTE_NET_DOWNLOAD_STATUS {
+        let .Some(job_id) = req.param(0u64) else {
+            return .Some(.Reply(http.Response.error_json(400u16, "MISSING_ID", "missing download id")))
+        }
+        match NetDownloadService.get_status(job_id) {
+            .Some(wire) => return .Some(.Reply(http.Response.json(200u16, wire)))
+            .None => return .Some(.Reply(http.Response.error_json(404u16, "DOWNLOAD_NOT_FOUND", "download job not found")))
+        }
+    }
+
+    if meta.route_id == ROUTE_NET_DOWNLOAD_EVENTS {
+        let .Some(job_id) = req.param(0u64) else {
+            return .Some(.Reply(http.Response.error_json(400u16, "MISSING_ID", "missing download id")))
+        }
+        let .Some(initial) = NetDownloadService.get_status(job_id) else {
+            return .Some(.Reply(http.Response.error_json(404u16, "DOWNLOAD_NOT_FOUND", "download job not found")))
+        }
+        if !http.SseHub.subscribe(meta.conn_id, dl_topic(job_id)) {
+            return .Some(.Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers")))
+        }
+        let _ = http.SseHub.push_to(meta.conn_id, dl_wire_to_sse(initial))
+        return .Some(.Sse {
+            head: http.ResponseHead.sse(),
+            config: http.SseConfig { heartbeat_ms: 15000u64 },
+        })
+    }
+
+    if meta.route_id == ROUTE_NET_DOWNLOAD_CANCEL {
+        let .Some(job_id) = req.param(0u64) else {
+            return .Some(.Reply(http.Response.error_json(400u16, "MISSING_ID", "missing download id")))
+        }
+        let ok = NetDownloadService.cancel(job_id)
+        if !ok {
+            if NetDownloadService.get_status(job_id) is .Some(_) {
+                return .Some(.Reply(http.Response.json(200u16, CancelDownloadResponse {
+                    ok: true,
+                    job_id,
+                    cancel_requested: false,
+                })))
+            }
+            return .Some(.Reply(http.Response.error_json(404u16, "DOWNLOAD_NOT_FOUND", "download job not found")))
+        }
+        if NetDownloadService.wait_job(job_id, 5u32) {
+            let evs = NetDownloadService.poll_and_collect_events()
+            for i in 0u64..evs.len() {
+                let _ = http.SseHub.publish(evs[i].topic.clone(), http.SseFrame {
+                    event: evs[i].frame.event.clone(),
+                    id: evs[i].frame.id.clone(),
+                    data: evs[i].frame.data.clone(),
+                })
+            }
+        }
+        return .Some(.Reply(http.Response.json(200u16, CancelDownloadResponse {
+            ok: true,
+            job_id,
+            cancel_requested: true,
+        })))
+    }
+
+    if meta.route_id == ROUTE_CHAT_PROXY_STREAM {
+        let parsed = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<ChatProxyStreamRequest>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid chat proxy request")))
+        }
+        let summary = try {
+            huiyu_net_ffi.NetRuntime.stream_openai_responses(
+                huiyu_net_ffi.StreamRequest {
+                    method: parsed.method,
+                    url: parsed.url,
+                    headers: parsed.headers,
+                    body: parsed.body,
+                    connect_timeout_ms: parsed.connect_timeout_ms,
+                    recv_timeout_ms: parsed.recv_timeout_ms,
+                    allow_loopback_http: parsed.allow_loopback_http,
+                },
+                parsed.speak_japanese,
+            )?
+        } catch {
+            huiyu_net_ffi.NetError { status, code, message } => return .Some(.Reply(http.Response.error_json(status, code, message)))
+        }
+        let calls = Vec.with_capacity<ToolCallWire>(summary.tool_calls.len())
+        for c in move summary.tool_calls {
+            calls.push(ToolCallWire {
+                index: c.index,
+                id: c.id,
+                name: c.name,
+                arguments: c.arguments,
+                reasoning: c.reasoning,
+            })
+        }
+        let resp = ChatProxyStreamResponse {
+            ok: true,
+            http_status: summary.http_status,
+            completed: summary.completed,
+            display_text: summary.display_text,
+            reasoning_text: summary.reasoning_text,
+            speech_chunks: summary.speech_chunks,
+            full_speech: summary.full_speech,
+            emotions: summary.emotions,
+            tool_calls: calls,
+            frames_read: summary.frames_read,
+        }
+        return .Some(.Reply(http.Response.json(200u16, resp)))
+    }
+
+    .None
+}
+
+/// Benchmarks Windows CNG hardware-accelerated SHA-256 on 32 MiB and optional live HTTPS Schannel GET.
+pub fn run_net_bench(https_url: Option<str>) -> str needs { huiyu_net_ffi.NetRuntime } fails { huiyu_net_ffi.NetError } {
+    let size: u64 = 33_554_432u64
+    let buf = Vec.filled<u8>(size, 0x5Au8)
+    let _ = huiyu_net_ffi.NetRuntime.sha256_hex(buf.view_of())?
+    let samples = Vec.with_capacity<u64>(11u64)
+    let digest = ""
+    for _i in 0u64..11u64 {
+        let t0 = std.perf.now_ns()
+        digest = huiyu_net_ffi.NetRuntime.sha256_hex(buf.view_of())?
+        samples.push(std.perf.now_ns() - t0)
+    }
+    samples.sort()
+    let med_ns = samples[samples.len() / 2u64]
+    let med_ms = med_ns.to_f64() / 1_000_000.0
+    let mib_s = 32.0 / (med_ms / 1000.0)
+    let extra = match https_url {
+        .Some(url) => {
+            let t0 = std.perf.now_ns()
+            let (st, body) = huiyu_net_ffi.NetRuntime.http_get_text(url, 65536u64, false, 10000i32)?
+            let dt_ms = (std.perf.now_ns() - t0).to_f64() / 1_000_000.0
+            " https_status=${st} https_bytes=${body.len()} https_ms=${dt_ms}"
+        }
+        .None => ""
+    }
+    "BLOOD_NET_BENCH sha256_32mib_ms=${med_ms} throughput_mibs=${mib_s} digest=${digest[0u64..12u64]}${extra}\n"
+}

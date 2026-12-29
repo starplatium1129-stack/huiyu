@@ -1,0 +1,610 @@
+namespace huiyu_sqlite_ffi
+
+// Synchronized linear-safe `WorkspaceStore` service living inside `huiyu_sqlite_ffi`
+// so consumer crates (such as `huiyu_http_slice`) never declare `ffi` capability.
+
+priv linear struct WorkspaceDbSlot {
+    pub db: Option<WorkspaceDb>
+    pub recovered: bool
+    pub recovered_count: u64
+    pub resolved_dir: str
+}
+
+priv fn new_ws_db_slot() -> std.sync.Shared<std.sync.Mutex<WorkspaceDbSlot>> {
+    std.sync.Shared.new_mutex(WorkspaceDbSlot {
+        db: .None,
+        recovered: false,
+        recovered_count: 0u64,
+        resolved_dir: "",
+    })
+}
+
+priv fn release_ws_db_slot(move shared: std.sync.Shared<std.sync.Mutex<WorkspaceDbSlot>>) needs { Sqlite3Native } {
+    std.sync.Shared.release_mutex_with(move shared) { move slot =>
+        let WorkspaceDbSlot { db, .. } = slot
+        match db {
+            .Some(wdb) => WorkspaceDb.close(move wdb)
+            .None => ()
+        }
+    }
+}
+
+priv fn take_ws_db(
+    mut slot: WorkspaceDbSlot,
+    workspace_dir: str,
+    workspace_id: str,
+    runtime_epoch: str,
+    now_ms: i64,
+) -> WorkspaceDb needs { Sqlite3Native, std.sys.Fs, std.sys.Env } fails { WorkspaceDbError } {
+    let taken = std.mem.replace(mut slot.db, Option.None)
+    match taken {
+        .Some(wdb) => return wdb
+        .None => ()
+    }
+    let dir = if !workspace_dir.is_empty() {
+        workspace_dir.clone()
+    } else {
+        let tmp_base = std.sys.Env.var("TEMP") ?? std.sys.Env.var("TMP") ?? "."
+        std.path.join(tmp_base, "huiyu-blood-ws-${workspace_id}-${runtime_epoch}")
+    }
+    slot.resolved_dir = dir.clone()
+    let wdb = WorkspaceDb.open(dir, workspace_id, runtime_epoch, now_ms)?
+    if !slot.recovered {
+        let rec = try {
+            wdb.recover_interrupted_tasks(runtime_epoch, now_ms)?
+        } catch {
+            WorkspaceDbError { .. } => 0u64
+        }
+        slot.recovered = true
+        slot.recovered_count = rec
+    }
+    wdb
+}
+
+priv fn put_ws_db(mut slot: WorkspaceDbSlot, move wdb: WorkspaceDb) needs { Sqlite3Native } {
+    let old = std.mem.replace(mut slot.db, .Some(move wdb))
+    match old {
+        .Some(extra) => WorkspaceDb.close(move extra)
+        .None => ()
+    }
+}
+
+pub service WorkspaceStore {
+    fn resolved_dir() -> str
+    fn recovered_task_count() -> u64
+    fn revision() -> i64 fails { WorkspaceDbError }
+    fn chat_reset_epoch() -> str fails { WorkspaceDbError }
+    fn list_profile(domain: str) -> (i64, Vec<WsProfileRow>) fails { WorkspaceDbError }
+    fn save_profile(domain: str, key: str, value_json: str, expected_rev: Option<i64>, now_ms: i64) -> i64 fails { WorkspaceDbError }
+    fn reset_chat_profile(now_ms: i64) -> (i64, str) fails { WorkspaceDbError }
+    fn put_archive_chunk(hash: str, body: str, now_ms: i64) fails { WorkspaceDbError }
+    fn find_missing_archive_chunks(hashes: Vec<str>) -> Vec<str> fails { WorkspaceDbError }
+    fn append_artwork(body_json: str, now_ms: i64) -> (str, str, i64) fails { WorkspaceDbError }
+    fn get_artwork(id_str: str) -> Option<huiyu_workspace_core.ArtworkRecord> fails { WorkspaceDbError }
+    fn list_all_artworks() -> Vec<huiyu_workspace_core.ArtworkRecord> fails { WorkspaceDbError }
+    fn search_artworks_fts(terms: Vec<str>, limit: u64) -> Vec<huiyu_workspace_core.ArtworkRecord> fails { WorkspaceDbError }
+    fn query_artworks_indexed(filter: huiyu_workspace_core.GalleryFilter) -> huiyu_workspace_core.GalleryPageResult fails { WorkspaceDbError }
+    fn gallery_counts_fast() -> huiyu_workspace_core.GalleryCatalogFacets fails { WorkspaceDbError }
+    fn patch_artwork(id_str: str, patch_json: str, expected_rev: Option<i64>) -> i64 fails { WorkspaceDbError }
+    fn soft_delete_artwork(id_str: str, expected_rev: Option<i64>, now_ms: i64) -> i64 fails { WorkspaceDbError }
+    fn restore_artwork(id_str: str, expected_rev: Option<i64>) -> i64 fails { WorkspaceDbError }
+    fn hard_delete_artwork(id_str: str) -> i64 fails { WorkspaceDbError }
+    fn purge_trash(only_ids: Vec<str>) -> (u64, i64) fails { WorkspaceDbError }
+    fn list_projects() -> (i64, Vec<WsProjectRow>) fails { WorkspaceDbError }
+    fn save_project(project_json: str, artwork_ids: Vec<str>, expected_rev: Option<i64>) -> (str, i64) fails { WorkspaceDbError }
+    fn delete_project(id_str: str) -> i64 fails { WorkspaceDbError }
+    fn organize_artworks(op_id: str, artwork_ids: Vec<str>, project_id_opt: Option<str>, add_tags: Vec<str>, remove_tags: Vec<str>) -> (u64, i64) fails { WorkspaceDbError }
+    fn undo_organization(source_op_id: str) -> (u64, i64) fails { WorkspaceDbError }
+    fn put_media(alias: str, hash: str, mime: str, bytes: u64, rel_path: str) fails { WorkspaceDbError }
+    fn get_media_by_alias(alias: str) -> Option<WsMediaRow> fails { WorkspaceDbError }
+    fn list_media() -> Vec<WsMediaRow> fails { WorkspaceDbError }
+    fn media_count() -> u64 fails { WorkspaceDbError }
+    fn release_media_alias(alias: str) -> Option<str> fails { WorkspaceDbError }
+    fn create_backup(backup_id: str, now_ms: i64) -> WsBackupInfo fails { WorkspaceDbError }
+    fn restore_backup(backup_id: str) -> i64 fails { WorkspaceDbError }
+    fn import_legacy_tauri(legacy_root: str, now_ms: i64) -> LegacyImportReport fails { WorkspaceDbError }
+    fn next_task_id_and_rev() -> (str, i64) fails { WorkspaceDbError }
+    fn bump_task_revision() -> i64 fails { WorkspaceDbError }
+    fn upsert_task(row: WsTaskRow) fails { WorkspaceDbError }
+    fn get_task_by_id(task_id: str) -> Option<WsTaskRow> fails { WorkspaceDbError }
+    fn get_task_by_key(principal_id: str, request_key: str) -> Option<WsTaskRow> fails { WorkspaceDbError }
+    fn list_tasks(principal_id: str, after_rev: i64, limit: u64) -> (i64, Vec<WsTaskRow>) fails { WorkspaceDbError }
+    fn save_task_output(task_id: str, output_index: i64, media_json: str, rel_path: str) fails { WorkspaceDbError }
+    fn get_task_output_path(task_id: str, output_index: i64) -> Option<str> fails { WorkspaceDbError }
+    fn save_image_batch(plan: huiyu_workspace_core.ImageBatchPlan) fails { WorkspaceDbError }
+    fn get_image_batch(batch_id: str) -> Option<huiyu_workspace_core.ImageBatchPlan> fails { WorkspaceDbError }
+    fn list_active_image_batches() -> Vec<huiyu_workspace_core.ImageBatchPlan> fails { WorkspaceDbError }
+    fn put_video_record(kind: str, id: str, body_json: str, now_ms: i64) fails { WorkspaceDbError }
+    fn get_video_record(kind: str, id: str) -> Option<str> fails { WorkspaceDbError }
+    fn list_video_records(kind: str) -> Vec<(str, str)> fails { WorkspaceDbError }
+    fn delete_video_record(kind: str, id: str) -> bool fails { WorkspaceDbError }
+}
+
+pub layer WorkspaceStore.Native(
+    workspace_dir: str,
+    workspace_id: str,
+    runtime_epoch: str,
+): WorkspaceStore needs { Sqlite3Native, std.sys.Fs, std.sys.Env, std.sys.Clock } {
+    let slot_shared: std.sync.Shared<std.sync.Mutex<WorkspaceDbSlot>> = new_ws_db_slot()
+    defer release_ws_db_slot(move slot_shared)
+
+    fn resolved_dir() -> str {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let _ = try {
+                let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+                put_ws_db(mut slot, move wdb)
+                true
+            } catch {
+                WorkspaceDbError { .. } => false
+            }
+            slot.resolved_dir.clone()
+        }
+    }
+
+    fn recovered_task_count() -> u64 {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let _ = try {
+                let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+                put_ws_db(mut slot, move wdb)
+                true
+            } catch {
+                WorkspaceDbError { .. } => false
+            }
+            slot.recovered_count
+        }
+    }
+
+    fn revision() -> i64 fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<i64, WorkspaceDbError> = try { Result.Ok(wdb.revision()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn chat_reset_epoch() -> str fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<str, WorkspaceDbError> = try { Result.Ok(wdb.chat_reset_epoch()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn list_profile(domain: str) -> (i64, Vec<WsProfileRow>) fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<(i64, Vec<WsProfileRow>), WorkspaceDbError> = try { Result.Ok(wdb.list_profile(domain)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn save_profile(domain: str, key: str, value_json: str, expected_rev: Option<i64>, now_ms: i64) -> i64 fails { WorkspaceDbError } {
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<i64, WorkspaceDbError> = try { Result.Ok(wdb.save_profile(domain, key, value_json, expected_rev, now_ms)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn reset_chat_profile(now_ms: i64) -> (i64, str) fails { WorkspaceDbError } {
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<(i64, str), WorkspaceDbError> = try { Result.Ok(wdb.reset_chat_profile(now_ms)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn put_archive_chunk(hash: str, body: str, now_ms: i64) fails { WorkspaceDbError } {
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<bool, WorkspaceDbError> = try { wdb.put_archive_chunk(hash, body, now_ms)?; Result.Ok(true) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(_) => (), .Err(e) => fail e }
+        }
+    }
+
+    fn find_missing_archive_chunks(hashes: Vec<str>) -> Vec<str> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Vec<str>, WorkspaceDbError> = try { Result.Ok(wdb.find_missing_archive_chunks(hashes.view_of())?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn append_artwork(body_json: str, now_ms: i64) -> (str, str, i64) fails { WorkspaceDbError } {
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<(str, str, i64), WorkspaceDbError> = try { Result.Ok(wdb.append_artwork(body_json, now_ms)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn get_artwork(id_str: str) -> Option<huiyu_workspace_core.ArtworkRecord> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Option<huiyu_workspace_core.ArtworkRecord>, WorkspaceDbError> = try { Result.Ok(wdb.get_artwork(id_str)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn list_all_artworks() -> Vec<huiyu_workspace_core.ArtworkRecord> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Vec<huiyu_workspace_core.ArtworkRecord>, WorkspaceDbError> = try { Result.Ok(wdb.list_all_artworks()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn search_artworks_fts(terms: Vec<str>, limit: u64) -> Vec<huiyu_workspace_core.ArtworkRecord> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Vec<huiyu_workspace_core.ArtworkRecord>, WorkspaceDbError> = try { Result.Ok(wdb.search_artworks_fts(terms.view_of(), limit)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn query_artworks_indexed(filter: huiyu_workspace_core.GalleryFilter) -> huiyu_workspace_core.GalleryPageResult fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<huiyu_workspace_core.GalleryPageResult, WorkspaceDbError> = try { Result.Ok(wdb.query_artworks_indexed(filter)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn gallery_counts_fast() -> huiyu_workspace_core.GalleryCatalogFacets fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<huiyu_workspace_core.GalleryCatalogFacets, WorkspaceDbError> = try { Result.Ok(wdb.gallery_counts_fast()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn patch_artwork(id_str: str, patch_json: str, expected_rev: Option<i64>) -> i64 fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<i64, WorkspaceDbError> = try { Result.Ok(wdb.patch_artwork(id_str, patch_json, expected_rev)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn soft_delete_artwork(id_str: str, expected_rev: Option<i64>, now_ms: i64) -> i64 fails { WorkspaceDbError } {
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<i64, WorkspaceDbError> = try { Result.Ok(wdb.soft_delete_artwork(id_str, expected_rev, now_ms)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn restore_artwork(id_str: str, expected_rev: Option<i64>) -> i64 fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<i64, WorkspaceDbError> = try { Result.Ok(wdb.restore_artwork(id_str, expected_rev)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn hard_delete_artwork(id_str: str) -> i64 fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<i64, WorkspaceDbError> = try { Result.Ok(wdb.hard_delete_artwork(id_str)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn purge_trash(only_ids: Vec<str>) -> (u64, i64) fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<(u64, i64), WorkspaceDbError> = try { Result.Ok(wdb.purge_trash(only_ids.view_of())?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn list_projects() -> (i64, Vec<WsProjectRow>) fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<(i64, Vec<WsProjectRow>), WorkspaceDbError> = try { Result.Ok(wdb.list_projects()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn save_project(project_json: str, artwork_ids: Vec<str>, expected_rev: Option<i64>) -> (str, i64) fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<(str, i64), WorkspaceDbError> = try { Result.Ok(wdb.save_project(project_json, artwork_ids.view_of(), expected_rev)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn delete_project(id_str: str) -> i64 fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<i64, WorkspaceDbError> = try { Result.Ok(wdb.delete_project(id_str)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn organize_artworks(op_id: str, artwork_ids: Vec<str>, project_id_opt: Option<str>, add_tags: Vec<str>, remove_tags: Vec<str>) -> (u64, i64) fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<(u64, i64), WorkspaceDbError> = try { Result.Ok(wdb.organize_artworks(op_id, artwork_ids.view_of(), project_id_opt, add_tags.view_of(), remove_tags.view_of())?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn undo_organization(source_op_id: str) -> (u64, i64) fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<(u64, i64), WorkspaceDbError> = try { Result.Ok(wdb.undo_organization(source_op_id)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn put_media(alias: str, hash: str, mime: str, bytes: u64, rel_path: str) fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<bool, WorkspaceDbError> = try { wdb.put_media(alias, hash, mime, bytes, rel_path)?; Result.Ok(true) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(_) => (), .Err(e) => fail e }
+        }
+    }
+
+    fn get_media_by_alias(alias: str) -> Option<WsMediaRow> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Option<WsMediaRow>, WorkspaceDbError> = try { Result.Ok(wdb.get_media_by_alias(alias)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn list_media() -> Vec<WsMediaRow> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Vec<WsMediaRow>, WorkspaceDbError> = try { Result.Ok(wdb.list_media()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn media_count() -> u64 fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<u64, WorkspaceDbError> = try { Result.Ok(wdb.media_count()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn release_media_alias(alias: str) -> Option<str> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Option<str>, WorkspaceDbError> = try { Result.Ok(wdb.release_media_alias(alias)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn create_backup(backup_id: str, now_ms: i64) -> WsBackupInfo fails { WorkspaceDbError } {
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<WsBackupInfo, WorkspaceDbError> = try { Result.Ok(wdb.create_backup(backup_id, now_ms)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn restore_backup(backup_id: str) -> i64 fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<i64, WorkspaceDbError> = try { Result.Ok(wdb.restore_backup(backup_id)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn import_legacy_tauri(legacy_root: str, now_ms: i64) -> LegacyImportReport fails { WorkspaceDbError } {
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<LegacyImportReport, WorkspaceDbError> = try { Result.Ok(wdb.import_legacy_tauri_workspace(legacy_root, now_ms)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn next_task_id_and_rev() -> (str, i64) fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<(str, i64), WorkspaceDbError> = try { Result.Ok(wdb.next_task_id_and_rev()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn bump_task_revision() -> i64 fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<i64, WorkspaceDbError> = try { Result.Ok(wdb.bump_task_revision()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn upsert_task(row: WsTaskRow) fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<bool, WorkspaceDbError> = try { wdb.upsert_task(row)?; Result.Ok(true) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(_) => (), .Err(e) => fail e }
+        }
+    }
+
+    fn get_task_by_id(task_id: str) -> Option<WsTaskRow> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Option<WsTaskRow>, WorkspaceDbError> = try { Result.Ok(wdb.get_task_by_id(task_id)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn get_task_by_key(principal_id: str, request_key: str) -> Option<WsTaskRow> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Option<WsTaskRow>, WorkspaceDbError> = try { Result.Ok(wdb.get_task_by_key(principal_id, request_key)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn list_tasks(principal_id: str, after_rev: i64, limit: u64) -> (i64, Vec<WsTaskRow>) fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<(i64, Vec<WsTaskRow>), WorkspaceDbError> = try { Result.Ok(wdb.list_tasks(principal_id, after_rev, limit)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn save_task_output(task_id: str, output_index: i64, media_json: str, rel_path: str) fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<bool, WorkspaceDbError> = try { wdb.save_task_output(task_id, output_index, media_json, rel_path)?; Result.Ok(true) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(_) => (), .Err(e) => fail e }
+        }
+    }
+
+    fn get_task_output_path(task_id: str, output_index: i64) -> Option<str> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Option<str>, WorkspaceDbError> = try { Result.Ok(wdb.get_task_output_path(task_id, output_index)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn save_image_batch(plan: huiyu_workspace_core.ImageBatchPlan) fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<bool, WorkspaceDbError> = try { wdb.save_image_batch(plan)?; Result.Ok(true) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(_) => (), .Err(e) => fail e }
+        }
+    }
+
+    fn get_image_batch(batch_id: str) -> Option<huiyu_workspace_core.ImageBatchPlan> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Option<huiyu_workspace_core.ImageBatchPlan>, WorkspaceDbError> = try { Result.Ok(wdb.get_image_batch(batch_id)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn list_active_image_batches() -> Vec<huiyu_workspace_core.ImageBatchPlan> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Vec<huiyu_workspace_core.ImageBatchPlan>, WorkspaceDbError> = try { Result.Ok(wdb.list_active_image_batches()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn put_video_record(kind: str, id: str, body_json: str, now_ms: i64) fails { WorkspaceDbError } {
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<bool, WorkspaceDbError> = try { wdb.put_video_record(kind, id, body_json, now_ms)?; Result.Ok(true) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(_) => (), .Err(e) => fail e }
+        }
+    }
+
+    fn get_video_record(kind: str, id: str) -> Option<str> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Option<str>, WorkspaceDbError> = try { Result.Ok(wdb.get_video_record(kind, id)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn list_video_records(kind: str) -> Vec<(str, str)> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Vec<(str, str)>, WorkspaceDbError> = try { Result.Ok(wdb.list_video_records(kind)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn delete_video_record(kind: str, id: str) -> bool fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<bool, WorkspaceDbError> = try { Result.Ok(wdb.delete_video_record(kind, id)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+}

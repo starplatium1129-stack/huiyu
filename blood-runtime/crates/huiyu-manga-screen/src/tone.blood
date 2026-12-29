@@ -1,0 +1,734 @@
+namespace huiyu_manga_screen
+
+@inline
+priv fn median_category(v: u8) -> u64 {
+    if v < 4u8 { v.to_u64() } else { 4 }
+}
+
+/// Exact 5-bin sliding-window histogram median matching `manga_screen_rs::median`.
+@overflow(wrap)
+pub fn median(src: [u8], size: Size, radius: u64) -> Vec<u8> needs { std.tasks.Tasks } {
+    if radius == 0 {
+        return src.to_vec()
+    }
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    let width = 2 * radius + 1
+    let middle = width * width / 2
+    let out = Vec.filled<u8>(n, 0u8)
+    let threads = if n < 32_768 || h <= 1 {
+        1
+    } else {
+        let tw = std.tasks.Tasks.width()
+        if tw < 1 { 1 } else if tw > 16 { 16 } else { tw }
+    }
+    let band = max_u64(div_ceil(h, threads), 1)
+
+    std.tasks.par_for_chunks_mut(mut out, band * w) { band_idx, mut dst_band =>
+        let y_start = band_idx * band
+        let rows_in_band = dst_band.len() / w
+        let columns = Vec.filled<u32>(w * 5, 0u32)
+        for dy in 0..width {
+            let ry = min_u64(sat_sub(y_start + dy, radius), h - 1) * w
+            for x in 0..w {
+                let cat = median_category(src[ry + x])
+                let slot = x * 5 + cat
+                columns[slot] = columns[slot] + 1u32
+            }
+        }
+        for local_y in 0..rows_in_band {
+            let y = y_start + local_y
+            let dbase = local_y * w
+            let h0: u32 = 0
+            let h1: u32 = 0
+            let h2: u32 = 0
+            let h3: u32 = 0
+            let h4: u32 = 0
+            for dx in 0..width {
+                let cx = min_u64(sat_sub(dx, radius), w - 1) * 5
+                h0 += columns[cx]
+                h1 += columns[cx + 1]
+                h2 += columns[cx + 2]
+                h3 += columns[cx + 3]
+                h4 += columns[cx + 4]
+            }
+            for x in 0..w {
+                let m0 = h0.to_u64()
+                let bin: u8 = if m0 > middle {
+                    0u8
+                } else {
+                    let m1 = m0 + h1.to_u64()
+                    if m1 > middle {
+                        1u8
+                    } else {
+                        let m2 = m1 + h2.to_u64()
+                        if m2 > middle {
+                            2u8
+                        } else {
+                            let m3 = m2 + h3.to_u64()
+                            if m3 > middle { 3u8 } else { 255u8 }
+                        }
+                    }
+                }
+                dst_band[dbase + x] = bin
+                let rem_off = sat_sub(x, radius) * 5
+                let add_off = min_u64(x + radius + 1, w - 1) * 5
+                h0 = h0 + columns[add_off] - columns[rem_off]
+                h1 = h1 + columns[add_off + 1] - columns[rem_off + 1]
+                h2 = h2 + columns[add_off + 2] - columns[rem_off + 2]
+                h3 = h3 + columns[add_off + 3] - columns[rem_off + 3]
+                h4 = h4 + columns[add_off + 4] - columns[rem_off + 4]
+            }
+            if local_y + 1 < rows_in_band {
+                let rem_row = sat_sub(y, radius) * w
+                let add_row = min_u64(y + radius + 1, h - 1) * w
+                for x in 0..w {
+                    let c_rem = median_category(src[rem_row + x])
+                    let c_add = median_category(src[add_row + x])
+                    if c_rem != c_add {
+                        let base = x * 5
+                        columns[base + c_rem] = columns[base + c_rem] - 1u32
+                        columns[base + c_add] = columns[base + c_add] + 1u32
+                    }
+                }
+            }
+        }
+    }
+    out
+}
+
+@derive(Copy)
+pub struct HoleUpdate {
+    pub idx: u64
+    pub val: u8
+}
+
+/// Bit-exact sliding-window median computed only over 64x64 dirty tiles containing holes.
+@overflow(wrap)
+pub fn median_fill_holes(
+    marked: [u8],
+    hole: [u8],
+    dirty_tiles: [(u64, u64)],
+    tile_size: u64,
+    size: Size,
+    radius: u64,
+    mut level: [u8],
+) needs { std.tasks.Tasks } {
+    if radius == 0 || dirty_tiles.len() == 0 {
+        return
+    }
+    let w = size.w
+    let h = size.h
+    let width = 2 * radius + 1
+    let middle = width * width / 2
+    let patches = std.tasks.par_map(dirty_tiles) { tile =>
+        let tx = tile.0
+        let ty = tile.1
+        let x0 = tx * tile_size
+        let x1 = min_u64(x0 + tile_size, w)
+        let y0 = ty * tile_size
+        let y1 = min_u64(y0 + tile_size, h)
+        let col_left = sat_sub(x0, radius)
+        let col_right = min_u64(x1 - 1 + radius, w - 1)
+        let col_len = col_right - col_left + 1
+        let columns = Vec.filled<u32>(col_len * 5, 0u32)
+        for dy in 0..width {
+            let ry = min_u64(sat_sub(y0 + dy, radius), h - 1) * w
+            for off in 0..col_len {
+                let cat = median_category(marked[ry + col_left + off])
+                let slot = off * 5 + cat
+                columns[slot] = columns[slot] + 1u32
+            }
+        }
+        let updates = Vec.new<HoleUpdate>()
+        for y in y0..y1 {
+            let row_base = y * w
+            let h0: u32 = 0
+            let h1: u32 = 0
+            let h2: u32 = 0
+            let h3: u32 = 0
+            let h4: u32 = 0
+            for dx in 0..width {
+                let cx = min_u64(sat_sub(x0 + dx, radius), w - 1) - col_left
+                let off = cx * 5
+                h0 += columns[off]
+                h1 += columns[off + 1]
+                h2 += columns[off + 2]
+                h3 += columns[off + 3]
+                h4 += columns[off + 4]
+            }
+            for x in x0..x1 {
+                let idx = row_base + x
+                if hole[idx] != 0u8 {
+                    let m0 = h0.to_u64()
+                    let bin: u8 = if m0 > middle {
+                        0u8
+                    } else {
+                        let m1 = m0 + h1.to_u64()
+                        if m1 > middle {
+                            1u8
+                        } else {
+                            let m2 = m1 + h2.to_u64()
+                            if m2 > middle {
+                                2u8
+                            } else {
+                                let m3 = m2 + h3.to_u64()
+                                if m3 > middle { 3u8 } else { 4u8 }
+                            }
+                        }
+                    }
+                    if bin != 4u8 {
+                        updates.push(HoleUpdate { idx, val: bin })
+                    }
+                }
+                if x + 1 < x1 {
+                    let rem_off = (sat_sub(x, radius) - col_left) * 5
+                    let add_off = (min_u64(x + radius + 1, w - 1) - col_left) * 5
+                    h0 = h0 + columns[add_off] - columns[rem_off]
+                    h1 = h1 + columns[add_off + 1] - columns[rem_off + 1]
+                    h2 = h2 + columns[add_off + 2] - columns[rem_off + 2]
+                    h3 = h3 + columns[add_off + 3] - columns[rem_off + 3]
+                    h4 = h4 + columns[add_off + 4] - columns[rem_off + 4]
+                }
+            }
+            if y + 1 < y1 {
+                let rem_row = sat_sub(y, radius) * w
+                let add_row = min_u64(y + radius + 1, h - 1) * w
+                for off in 0..col_len {
+                    let cx = col_left + off
+                    let c_rem = median_category(marked[rem_row + cx])
+                    let c_add = median_category(marked[add_row + cx])
+                    if c_rem != c_add {
+                        let base = off * 5
+                        columns[base + c_rem] = columns[base + c_rem] - 1u32
+                        columns[base + c_add] = columns[base + c_add] + 1u32
+                    }
+                }
+            }
+        }
+        updates
+    }
+    for patch in patches {
+        for u in patch {
+            level[u.idx] = u.val
+        }
+    }
+}
+
+@overflow(wrap)
+pub fn tone_plan(
+    value: [f32],
+    size: Size,
+    k: f64,
+    white: f64,
+    split: f64,
+    black: f64,
+    min_region: f64,
+) -> Vec<u8> needs { std.tasks.Tasks } {
+    let tile: u64 = 64
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    let raw = Vec.filled<u8>(n, 0u8)
+    for i in 0..n {
+        let vf = value[i].to_f64()
+        let c: u8 = 0u8
+        if vf <= white { c += 1u8 }
+        if vf <= split { c += 1u8 }
+        if vf <= black { c += 1u8 }
+        raw[i] = c
+    }
+    let level = median(raw, size, odd_radius(k, 11.0))
+    let tiles_x = div_ceil(w, tile)
+    let tiles_y = div_ceil(h, tile)
+    let total_tiles = tiles_x * tiles_y
+    let min_area = min_region * k * k
+    let fill_radius = odd_radius(k, 21.0)
+
+    let hole = Vec.filled<u8>(n, 0u8)
+    let dirty_mask = Vec.filled<u8>(total_tiles, 0u8)
+    let marked = Vec.filled<u8>(n, 0u8)
+    let tones: [u8; 4] = [1u8, 2u8, 3u8, 0u8]
+    for ti in 0..4 {
+        let tone = tones[ti]
+        for i in 0..n { hole[i] = 0u8 }
+        for i in 0..total_tiles { dirty_mask[i] = 0u8 }
+        let any = false
+        components_runs_u8(
+            level,
+            size,
+            .Four,
+            .Exact(tone),
+            { area, _bw, _bh => area.to_f64() < min_area },
+            { y, x0, x1 =>
+                any = true
+                let row = y * w
+                for x in x0..x1 {
+                    hole[row + x] = 1u8
+                }
+                let ty = y / tile
+                let tx0 = x0 / tile
+                let tx1 = (x1 - 1) / tile
+                let tbase = ty * tiles_x
+                for tx in tx0..=tx1 {
+                    dirty_mask[tbase + tx] = 1u8
+                }
+            },
+        )
+        if any {
+            for i in 0..n {
+                marked[i] = if hole[i] != 0u8 { 255u8 } else { level[i] }
+            }
+            let dirty_tiles = Vec.new<(u64, u64)>()
+            for idx in 0..total_tiles {
+                if dirty_mask[idx] != 0u8 {
+                    dirty_tiles.push((idx % tiles_x, idx / tiles_x))
+                }
+            }
+            if dirty_tiles.len() * 2 >= total_tiles {
+                let fill = median(marked, size, fill_radius)
+                for i in 0..n {
+                    if hole[i] != 0u8 && fill[i] != 255u8 {
+                        level[i] = fill[i]
+                    }
+                }
+            } else {
+                median_fill_holes(marked, hole, dirty_tiles, tile, size, fill_radius, mut level)
+            }
+        }
+    }
+    level
+}
+
+/// 1:1 BFS `region_spread` matching `manga_screen_rs::region_spread`.
+@overflow(wrap)
+pub fn region_spread(level: [u8], value: [f32], size: Size) -> Vec<f32> {
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    let spread = Vec.filled<f32>(n, 0.0f32)
+    let seen = Vec.filled<u8>(n, 0u8)
+    let r_idx = Vec.new<u64>()
+    let r_x = Vec.new<u32>()
+    let r_y = Vec.new<u32>()
+    for sy in 0..h {
+        let row_base = sy * w
+        for sx in 0..w {
+            let start = row_base + sx
+            if seen[start] != 0u8 {
+                // skip
+            } else {
+                let tone = level[start]
+                if tone < 4u8 {
+                    seen[start] = 1u8
+                    r_idx.clear()
+                    r_x.clear()
+                    r_y.clear()
+                    r_idx.push(start)
+                    r_x.push(sx.to_u32())
+                    r_y.push(sy.to_u32())
+                    let sum = 0.0
+                    let squares = 0.0
+                    let next: u64 = 0
+                    while next < r_idx.len() {
+                        let i = r_idx[next]
+                        let xu = r_x[next]
+                        let yu = r_y[next]
+                        next += 1
+                        let v = value[i].to_f64()
+                        sum += v
+                        squares += v * v
+                        let x = xu.to_u64()
+                        let y = yu.to_u64()
+                        if x > 0 {
+                            let nb = i - 1
+                            if seen[nb] == 0u8 && level[nb] == tone {
+                                seen[nb] = 1u8
+                                r_idx.push(nb)
+                                r_x.push(xu - 1u32)
+                                r_y.push(yu)
+                            }
+                        }
+                        if x + 1 < w {
+                            let nb = i + 1
+                            if seen[nb] == 0u8 && level[nb] == tone {
+                                seen[nb] = 1u8
+                                r_idx.push(nb)
+                                r_x.push(xu + 1u32)
+                                r_y.push(yu)
+                            }
+                        }
+                        if y > 0 {
+                            let nb = i - w
+                            if seen[nb] == 0u8 && level[nb] == tone {
+                                seen[nb] = 1u8
+                                r_idx.push(nb)
+                                r_x.push(xu)
+                                r_y.push(yu - 1u32)
+                            }
+                        }
+                        if y + 1 < h {
+                            let nb = i + w
+                            if seen[nb] == 0u8 && level[nb] == tone {
+                                seen[nb] = 1u8
+                                r_idx.push(nb)
+                                r_x.push(xu)
+                                r_y.push(yu + 1u32)
+                            }
+                        }
+                    }
+                    let cnt = r_idx.len().to_f64()
+                    let mean = sum / cnt
+                    let var = squares / cnt - mean * mean
+                    let std_v = std.f64.sqrt(if var > 0.0 { var } else { 0.0 }).to_f32()
+                    for k in 0..r_idx.len() {
+                        spread[r_idx[k]] = std_v
+                    }
+                }
+            }
+        }
+    }
+    spread
+}
+
+@derive(Copy)
+priv struct ToneRun {
+    y: u32
+    x0: u32
+    x1: u32
+    tone: u8
+    sum: f64
+    sq: f64
+}
+
+priv fn tone_dsu_find(mut parent: [u32], start: u32) -> u32 {
+    let x = start
+    while parent[x.to_u64()] != x {
+        let p = parent[x.to_u64()]
+        parent[x.to_u64()] = parent[p.to_u64()]
+        x = p
+    }
+    x
+}
+
+/// Optimized scanline RLE Union-Find `region_spread`: eliminates the 3.15M-pixel BFS queue,
+/// `seen` array, and random 4-neighbor memory accesses.
+@overflow(wrap)
+pub fn region_spread_rle(level: [u8], value: [f32], size: Size) -> Vec<f32> {
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    let spread = Vec.filled<f32>(n, 0.0f32)
+    if w == 0 || h == 0 {
+        return spread
+    }
+    let runs = Vec.with_capacity<ToneRun>(h * 8)
+    let parent = Vec.with_capacity<u32>(h * 8)
+    let prev_start: u64 = 0
+    let prev_end: u64 = 0
+
+    for y in 0..h {
+        let row_base = y * w
+        let cur_start = runs.len()
+        let x: u64 = 0
+        while x < w {
+            let tone = level[row_base + x]
+            if tone >= 4u8 {
+                x += 1
+            } else {
+                let x0 = x
+                let sum = 0.0
+                let sq = 0.0
+                while x < w && level[row_base + x] == tone {
+                    let v = value[row_base + x].to_f64()
+                    sum += v
+                    sq += v * v
+                    x += 1
+                }
+                let id = runs.len().to_u32()
+                runs.push(ToneRun {
+                    y: y.to_u32(),
+                    x0: x0.to_u32(),
+                    x1: x.to_u32(),
+                    tone,
+                    sum,
+                    sq,
+                })
+                parent.push(id)
+            }
+        }
+        let cur_end = runs.len()
+        if prev_start < prev_end && cur_start < cur_end {
+            let pi = prev_start
+            let ci = cur_start
+            while pi < prev_end && ci < cur_end {
+                let pr = runs[pi]
+                let cr = runs[ci]
+                if pr.x0 < cr.x1 && cr.x0 < pr.x1 && pr.tone == cr.tone {
+                    let ra = tone_dsu_find(mut parent, pi.to_u32())
+                    let rb = tone_dsu_find(mut parent, ci.to_u32())
+                    if ra != rb {
+                        if ra < rb {
+                            parent[rb.to_u64()] = ra
+                        } else {
+                            parent[ra.to_u64()] = rb
+                        }
+                    }
+                }
+                if pr.x1 <= cr.x1 {
+                    pi += 1
+                } else {
+                    ci += 1
+                }
+            }
+        }
+        prev_start = cur_start
+        prev_end = cur_end
+    }
+
+    let num_runs = runs.len()
+    if num_runs == 0 {
+        return spread
+    }
+    let cnt = Vec.filled<u64>(num_runs, 0)
+    let sum_acc = Vec.filled<f64>(num_runs, 0.0)
+    let sq_acc = Vec.filled<f64>(num_runs, 0.0)
+    for i in 0..num_runs {
+        let root = tone_dsu_find(mut parent, i.to_u32()).to_u64()
+        parent[i] = root.to_u32()
+        let r = runs[i]
+        cnt[root] = cnt[root] + (r.x1 - r.x0).to_u64()
+        sum_acc[root] = sum_acc[root] + r.sum
+        sq_acc[root] = sq_acc[root] + r.sq
+    }
+    let root_std = Vec.filled<f32>(num_runs, 0.0f32)
+    for i in 0..num_runs {
+        let c = cnt[i]
+        if c > 0 {
+            let cf = c.to_f64()
+            let mean = sum_acc[i] / cf
+            let var = sq_acc[i] / cf - mean * mean
+            root_std[i] = std.f64.sqrt(if var > 0.0 { var } else { 0.0 }).to_f32()
+        }
+    }
+    for i in 0..num_runs {
+        let r = runs[i]
+        let sv = root_std[parent[i].to_u64()]
+        let row = r.y.to_u64() * w
+        let x0 = r.x0.to_u64()
+        let x1 = r.x1.to_u64()
+        for x in x0..x1 {
+            spread[row + x] = sv
+        }
+    }
+    spread
+}
+
+@derive(Copy)
+priv struct AxisTap {
+    left: u64
+    right: u64
+    frac: f32
+}
+
+priv fn linear_axis(length: u64) -> Vec<AxisTap> {
+    let total = length * 3
+    let out = Vec.with_capacity<AxisTap>(total)
+    let max_pos = (length - 1).to_f64()
+    for i in 0..total {
+        let pos = std.f64.clamp((i.to_f64() + 0.5) / 3.0 - 0.5, 0.0, max_pos).to_f32()
+        let left = std.f32.floor(pos).to_u64()
+        let right = min_u64(left + 1, length - 1)
+        out.push(AxisTap { left, right, frac: pos - left.to_f32() })
+    }
+    out
+}
+
+/// 1:1 rotated 3x supersampled halftone screening matching `manga_screen_rs::print_screen`.
+@overflow(wrap)
+pub fn print_screen(cover: [f32], size: Size, pitch: f64) -> Vec<u8> needs { std.tasks.Tasks } {
+    let frac_1_sqrt_2 = 0.707106781186547524400844362104849039
+    let alpha = std.f64.TAU / (pitch * 3.0) * frac_1_sqrt_2
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    let cos_x = Vec.with_capacity<f32>(w * 3)
+    for x in 0..(w * 3) {
+        cos_x.push(std.f64.cos(x.to_f64() * alpha).to_f32())
+    }
+    let neg_half_cos_y = Vec.with_capacity<f32>(h * 3)
+    for y in 0..(h * 3) {
+        neg_half_cos_y.push((-0.5 * std.f64.cos(y.to_f64() * alpha)).to_f32())
+    }
+    let xs = linear_axis(w)
+    let ys = linear_axis(h)
+    let out = Vec.filled<u8>(n, 0u8)
+    let band = choose_band(h, n)
+
+    std.tasks.par_for_chunks_mut(mut out, band * w) { chunk_idx, mut dst =>
+        let base_y = chunk_idx * band
+        let rows = dst.len() / w
+        for ly in 0..rows {
+            let y = base_y + ly
+            let dbase = ly * w
+            let sy0 = y * 3
+            let yt0 = ys[sy0]
+            let yt1 = ys[sy0 + 1]
+            let yt2 = ys[sy0 + 2]
+            let rt0 = yt0.left * w
+            let rb0 = yt0.right * w
+            let rt1 = yt1.left * w
+            let rb1 = yt1.right * w
+            let rt2 = yt2.left * w
+            let rb2 = yt2.right * w
+            let cy0 = neg_half_cos_y[sy0]
+            let cy1 = neg_half_cos_y[sy0 + 1]
+            let cy2 = neg_half_cos_y[sy0 + 2]
+            let fy0 = yt0.frac
+            let fy1 = yt1.frac
+            let fy2 = yt2.frac
+            let om_fy0 = 1.0f32 - fy0
+            let om_fy1 = 1.0f32 - fy1
+            let om_fy2 = 1.0f32 - fy2
+
+            for x in 0..w {
+                let sx0 = x * 3
+                let hits: u8 = 0u8
+                for k in 0..3 {
+                    let xt = xs[sx0 + k]
+                    let l = xt.left
+                    let r = xt.right
+                    let fx = xt.frac
+                    let om_fx = 1.0f32 - fx
+                    let cx = cos_x[sx0 + k]
+
+                    let a0 = cover[rt0 + l] * om_fx + cover[rt0 + r] * fx
+                    let b0v = cover[rb0 + l] * om_fx + cover[rb0 + r] * fx
+                    if 0.5f32 + cy0 * cx < a0 * om_fy0 + b0v * fy0 { hits += 1u8 }
+
+                    let a1 = cover[rt1 + l] * om_fx + cover[rt1 + r] * fx
+                    let b1v = cover[rb1 + l] * om_fx + cover[rb1 + r] * fx
+                    if 0.5f32 + cy1 * cx < a1 * om_fy1 + b1v * fy1 { hits += 1u8 }
+
+                    let a2 = cover[rt2 + l] * om_fx + cover[rt2 + r] * fx
+                    let b2v = cover[rb2 + l] * om_fx + cover[rb2 + r] * fx
+                    if 0.5f32 + cy2 * cx < a2 * om_fy2 + b2v * fy2 { hits += 1u8 }
+                }
+                dst[dbase + x] = if hits >= 5u8 { 1u8 } else { 0u8 }
+            }
+        }
+    }
+    out
+}
+
+/// Optimized 3x supersampled halftone screen exploiting exact 3x axis geometry:
+/// for each pixel (x, y), the center sub-row (`sy1`) has `t1 == b1 == y, fy1 == 0`,
+/// and the center sub-column (`k == 1`) has `l == r == x, fx == 0`, eliminating
+/// 40% of redundant bilinear interpolations and pre-blending the 3 vertical rows per x once.
+@overflow(wrap)
+pub fn print_screen_fast(cover: [f32], size: Size, pitch: f64) -> Vec<u8> needs { std.tasks.Tasks } {
+    let frac_1_sqrt_2 = 0.707106781186547524400844362104849039
+    let alpha = std.f64.TAU / (pitch * 3.0) * frac_1_sqrt_2
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    let cos_x = Vec.with_capacity<f32>(w * 3)
+    for x in 0..(w * 3) {
+        cos_x.push(std.f64.cos(x.to_f64() * alpha).to_f32())
+    }
+    let neg_half_cos_y = Vec.with_capacity<f32>(h * 3)
+    for y in 0..(h * 3) {
+        neg_half_cos_y.push((-0.5 * std.f64.cos(y.to_f64() * alpha)).to_f32())
+    }
+    let ys = linear_axis(h)
+    let xs = linear_axis(w)
+    let out = Vec.filled<u8>(n, 0u8)
+    let band = choose_band(h, n)
+
+    std.tasks.par_for_chunks_mut(mut out, band * w) { chunk_idx, mut dst =>
+        let base_y = chunk_idx * band
+        let rows = dst.len() / w
+        let v0 = Vec.filled<f32>(w, 0.0f32)
+        let v2 = Vec.filled<f32>(w, 0.0f32)
+        for ly in 0..rows {
+            let y = base_y + ly
+            let dbase = ly * w
+            let sy0 = y * 3
+            let yt0 = ys[sy0]
+            let yt2 = ys[sy0 + 2]
+            let rt0 = yt0.left * w
+            let rb0 = yt0.right * w
+            let rmid = y * w
+            let rt2 = yt2.left * w
+            let rb2 = yt2.right * w
+            let fy0 = yt0.frac
+            let om_fy0 = 1.0f32 - fy0
+            let fy2 = yt2.frac
+            let om_fy2 = 1.0f32 - fy2
+            let cy0 = neg_half_cos_y[sy0]
+            let cy1 = neg_half_cos_y[sy0 + 1]
+            let cy2 = neg_half_cos_y[sy0 + 2]
+
+            // Pre-blend vertical rows once per x (separable bilinear: vert first, then horiz).
+            let i: u64 = 0
+            let v_fy0 = std.simd.f32x8.splat(fy0)
+            let v_om0 = std.simd.f32x8.splat(om_fy0)
+            let v_fy2 = std.simd.f32x8.splat(fy2)
+            let v_om2 = std.simd.f32x8.splat(om_fy2)
+            while i + 8 <= w {
+                let t0v = std.simd.f32x8.load_slice(cover, rt0 + i)
+                let b0v = std.simd.f32x8.load_slice(cover, rb0 + i)
+                let res0 = std.simd.f32x8.add(std.simd.f32x8.mul(t0v, v_om0), std.simd.f32x8.mul(b0v, v_fy0))
+                std.simd.f32x8.store_slice(res0, mut v0, i)
+
+                let t2v = std.simd.f32x8.load_slice(cover, rt2 + i)
+                let b2v = std.simd.f32x8.load_slice(cover, rb2 + i)
+                let res2 = std.simd.f32x8.add(std.simd.f32x8.mul(t2v, v_om2), std.simd.f32x8.mul(b2v, v_fy2))
+                std.simd.f32x8.store_slice(res2, mut v2, i)
+                i += 8
+            }
+            while i < w {
+                v0[i] = cover[rt0 + i] * om_fy0 + cover[rb0 + i] * fy0
+                v2[i] = cover[rt2 + i] * om_fy2 + cover[rb2 + i] * fy2
+                i += 1
+            }
+
+            for x in 0..w {
+                let sx0 = x * 3
+                let hits: u8 = 0u8
+
+                // k = 0
+                let xt0 = xs[sx0]
+                let l0 = xt0.left
+                let r0 = xt0.right
+                let fx0 = xt0.frac
+                let om_fx0 = 1.0f32 - fx0
+                let cx0 = cos_x[sx0]
+                if 0.5f32 + cy0 * cx0 < v0[l0] * om_fx0 + v0[r0] * fx0 { hits += 1u8 }
+                if 0.5f32 + cy1 * cx0 < cover[rmid + l0] * om_fx0 + cover[rmid + r0] * fx0 { hits += 1u8 }
+                if 0.5f32 + cy2 * cx0 < v2[l0] * om_fx0 + v2[r0] * fx0 { hits += 1u8 }
+
+                // k = 1 (exact center tap: l == r == x, fx == 0)
+                let cx1 = cos_x[sx0 + 1]
+                if 0.5f32 + cy0 * cx1 < v0[x] { hits += 1u8 }
+                if 0.5f32 + cy1 * cx1 < cover[rmid + x] { hits += 1u8 }
+                if 0.5f32 + cy2 * cx1 < v2[x] { hits += 1u8 }
+
+                // k = 2
+                let xt2 = xs[sx0 + 2]
+                let l2 = xt2.left
+                let r2 = xt2.right
+                let fx2 = xt2.frac
+                let om_fx2 = 1.0f32 - fx2
+                let cx2 = cos_x[sx0 + 2]
+                if 0.5f32 + cy0 * cx2 < v0[l2] * om_fx2 + v0[r2] * fx2 { hits += 1u8 }
+                if 0.5f32 + cy1 * cx2 < cover[rmid + l2] * om_fx2 + cover[rmid + r2] * fx2 { hits += 1u8 }
+                if 0.5f32 + cy2 * cx2 < v2[l2] * om_fx2 + v2[r2] * fx2 { hits += 1u8 }
+
+                dst[dbase + x] = if hits >= 5u8 { 1u8 } else { 0u8 }
+            }
+        }
+    }
+    out
+}

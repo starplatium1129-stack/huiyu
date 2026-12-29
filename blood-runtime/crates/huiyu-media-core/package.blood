@@ -1,0 +1,4 @@
+Package {
+    name: "huiyu_media_core"
+    caps: []
+}

@@ -1,0 +1,1080 @@
+namespace huiyu_manga_screen
+
+priv fn build_gaussian_kernel(sigma: f64) -> (u64, Vec<f32>) {
+    let radius = std.f64.round_ties_even(8.0 * sigma + 1.0).to_u64() / 2
+    if radius == 0 {
+        return (0, [])
+    }
+    let klen = 2 * radius + 1
+    let raw = Vec.with_capacity<f64>(klen)
+    let normal = 0.0
+    let r_f = radius.to_f64()
+    for i in 0..klen {
+        let dist = i.to_f64() - r_f
+        let q = dist / sigma
+        let w = std.f64.exp(-0.5 * q * q)
+        raw.push(w)
+        normal += w
+    }
+    let kernel = Vec.with_capacity<f32>(klen)
+    for i in 0..klen {
+        kernel.push((raw[i] / normal).to_f32())
+    }
+    (radius, kernel)
+}
+
+@overflow(wrap)
+priv fn gaussian_row_horiz(
+    source: [f32],
+    mut dst: [f32],
+    dbase: u64,
+    w: u64,
+    radius: u64,
+    kernel: [f32],
+    xs: [u64],
+) requires source.len() >= w && dbase + w <= dst.len() && kernel.len() >= 2 * radius + 1 && xs.len() >= w + 2 * radius {
+    let center_w = kernel[radius]
+    if w > 2 * radius {
+        let inner = w - 2 * radius
+        let r = radius
+        let cwv = std.simd.f32x8.splat(center_w)
+        let i0: u64 = 0
+        while i0 + 8 <= inner {
+            let sv = std.simd.f32x8.load_slice(source, r + i0)
+            std.simd.f32x8.store_slice(std.simd.f32x8.mul(sv, cwv), mut dst, dbase + r + i0)
+            i0 += 8
+        }
+        while i0 < inner {
+            dst[dbase + r + i0] = source[r + i0] * center_w
+            i0 += 1
+        }
+        for offset in 1..=r {
+            let weight = kernel[r + offset]
+            let lbase = r - offset
+            let rbase = r + offset
+            let wv = std.simd.f32x8.splat(weight)
+            let i: u64 = 0
+            while i + 8 <= inner {
+                let dst_v = std.simd.f32x8.load_slice(dst, dbase + r + i)
+                let lv = std.simd.f32x8.load_slice(source, lbase + i)
+                let rv = std.simd.f32x8.load_slice(source, rbase + i)
+                let sum_lr = std.simd.f32x8.add(lv, rv)
+                let prod = std.simd.f32x8.mul(sum_lr, wv)
+                let next_v = std.simd.f32x8.add(dst_v, prod)
+                std.simd.f32x8.store_slice(next_v, mut dst, dbase + r + i)
+                i += 8
+            }
+            while i < inner {
+                dst[dbase + r + i] = dst[dbase + r + i] + (source[lbase + i] + source[rbase + i]) * weight
+                i += 1
+            }
+        }
+        for x in 0..r {
+            let acc = source[xs[x + r]] * center_w
+            for offset in 1..=r {
+                acc = acc + (source[xs[x + r - offset]] + source[xs[x + r + offset]]) * kernel[r + offset]
+            }
+            dst[dbase + x] = acc
+        }
+        for x in (w - r)..w {
+            let acc = source[xs[x + r]] * center_w
+            for offset in 1..=r {
+                acc = acc + (source[xs[x + r - offset]] + source[xs[x + r + offset]]) * kernel[r + offset]
+            }
+            dst[dbase + x] = acc
+        }
+    } else {
+        let r = radius
+        for x in 0..w {
+            let acc = source[xs[x + r]] * center_w
+            for offset in 1..=r {
+                acc = acc + (source[xs[x + r - offset]] + source[xs[x + r + offset]]) * kernel[r + offset]
+            }
+            dst[dbase + x] = acc
+        }
+    }
+}
+
+@overflow(wrap)
+priv fn gaussian_row_vert(
+    across: [f32],
+    mut dst: [f32],
+    dbase: u64,
+    y: u64,
+    w: u64,
+    radius: u64,
+    kernel: [f32],
+    ys: [u64],
+) requires dbase + w <= dst.len() && kernel.len() >= 2 * radius + 1 && ys.len() > y + 2 * radius {
+    let center_w = kernel[radius]
+    let cbase = ys[y + radius] * w
+    let cslice = across[cbase..cbase + w]
+    let i: u64 = 0
+    let cwv = std.simd.f32x8.splat(center_w)
+    while i + 8 <= w {
+        let cv = std.simd.f32x8.load_slice(cslice, i)
+        std.simd.f32x8.store_slice(std.simd.f32x8.mul(cv, cwv), mut dst, dbase + i)
+        i += 8
+    }
+    while i < w {
+        dst[dbase + i] = cslice[i] * center_w
+        i += 1
+    }
+    for offset in 1..=radius {
+        let tbase = ys[y + radius - offset] * w
+        let bbase = ys[y + radius + offset] * w
+        let tslice = across[tbase..tbase + w]
+        let bslice = across[bbase..bbase + w]
+        let weight = kernel[radius + offset]
+        let wv = std.simd.f32x8.splat(weight)
+        let j: u64 = 0
+        while j + 8 <= w {
+            let dv = std.simd.f32x8.load_slice(dst, dbase + j)
+            let tv = std.simd.f32x8.load_slice(tslice, j)
+            let bv = std.simd.f32x8.load_slice(bslice, j)
+            let sum_tb = std.simd.f32x8.add(tv, bv)
+            let prod = std.simd.f32x8.mul(sum_tb, wv)
+            std.simd.f32x8.store_slice(std.simd.f32x8.add(dv, prod), mut dst, dbase + j)
+            j += 8
+        }
+        while j < w {
+            dst[dbase + j] = dst[dbase + j] + (tslice[j] + bslice[j]) * weight
+            j += 1
+        }
+    }
+}
+
+@overflow(wrap)
+priv fn gaussian_horiz_pass(
+    src: [f32],
+    size: Size,
+    radius: u64,
+    kernel: [f32],
+    xs: [u64],
+) -> Vec<f32> needs { std.tasks.Tasks } {
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    let across = Vec.filled<f32>(n, 0.0f32)
+    let band = choose_band(h, n)
+    if n < 32_768 || h <= 1 {
+        for y in 0..h {
+            let srow = src[y * w..(y + 1) * w]
+            gaussian_row_horiz(srow, mut across, y * w, w, radius, kernel, xs)
+        }
+    } else {
+        std.tasks.par_for_chunks_mut(mut across, band * w) { chunk_idx, mut dst =>
+            let base_y = chunk_idx * band
+            let rows = dst.len() / w
+            for ly in 0..rows {
+                let y = base_y + ly
+                let srow = src[y * w..(y + 1) * w]
+                gaussian_row_horiz(srow, mut dst, ly * w, w, radius, kernel, xs)
+            }
+        }
+    }
+    across
+}
+
+@overflow(wrap)
+priv fn gaussian_vert_pass(
+    across: [f32],
+    size: Size,
+    radius: u64,
+    kernel: [f32],
+    ys: [u64],
+) -> Vec<f32> needs { std.tasks.Tasks } {
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    let out = Vec.filled<f32>(n, 0.0f32)
+    let band = choose_band(h, n)
+    if n < 32_768 || h <= 1 {
+        for y in 0..h {
+            gaussian_row_vert(across, mut out, y * w, y, w, radius, kernel, ys)
+        }
+    } else {
+        std.tasks.par_for_chunks_mut(mut out, band * w) { chunk_idx, mut dst =>
+            let base_y = chunk_idx * band
+            let rows = dst.len() / w
+            for ly in 0..rows {
+                let y = base_y + ly
+                gaussian_row_vert(across, mut dst, ly * w, y, w, radius, kernel, ys)
+            }
+        }
+    }
+    out
+}
+
+/// Separable reflective Gaussian blur matching `manga_screen_rs::gaussian`.
+pub fn gaussian(src: [f32], size: Size, sigma: f64) -> Vec<f32> needs { std.tasks.Tasks } {
+    let (radius, kernel) = build_gaussian_kernel(sigma)
+    if radius == 0 {
+        return src.to_vec()
+    }
+    let xs = reflected(size.w, radius)
+    let ys = reflected(size.h, radius)
+    let across = gaussian_horiz_pass(src, size, radius, kernel, xs)
+    gaussian_vert_pass(across, size, radius, kernel, ys)
+}
+
+/// Fused dual-channel Gaussian blur for `value_map` (`mask` and `light` share kernel & reflect tables).
+@overflow(wrap)
+pub fn gaussian_pair(
+    src_a: [f32],
+    src_b: [f32],
+    size: Size,
+    sigma: f64,
+) -> (Vec<f32>, Vec<f32>) needs { std.tasks.Tasks } {
+    let (radius, kernel) = build_gaussian_kernel(sigma)
+    if radius == 0 {
+        return (src_a.to_vec(), src_b.to_vec())
+    }
+    let xs = reflected(size.w, radius)
+    let ys = reflected(size.h, radius)
+    if size.len() < 32_768 || size.h <= 1 {
+        let aa = gaussian_horiz_pass(src_a, size, radius, kernel, xs)
+        let ab = gaussian_horiz_pass(src_b, size, radius, kernel, xs)
+        let oa = gaussian_vert_pass(aa, size, radius, kernel, ys)
+        let ob = gaussian_vert_pass(ab, size, radius, kernel, ys)
+        return (oa, ob)
+    }
+    let (aa, ab) = all {
+        gaussian_horiz_pass(src_a, size, radius, kernel, xs),
+        gaussian_horiz_pass(src_b, size, radius, kernel, xs),
+    }
+    all {
+        gaussian_vert_pass(aa, size, radius, kernel, ys),
+        gaussian_vert_pass(ab, size, radius, kernel, ys),
+    }
+}
+
+/// 1:1 faithful box blur matching `manga_screen_rs::box_blur` (parallel horizontal, serial vertical).
+@overflow(wrap)
+pub fn box_blur(src: [f32], size: Size, radius: u64) -> Vec<f32> needs { std.tasks.Tasks } {
+    if radius == 0 {
+        return src.to_vec()
+    }
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    let diameter = 2 * radius + 1
+    let xs = reflected(w, radius)
+    let ys = reflected(h, radius)
+
+    let across = Vec.filled<f64>(n, 0.0)
+    let band = choose_band(h, n)
+    if n < 32_768 || h <= 1 {
+        for y in 0..h {
+            let sbase = y * w
+            let sum = 0.0
+            for k in 0..diameter {
+                sum += src[sbase + xs[k]].to_f64()
+            }
+            across[sbase] = sum
+            for x in 1..w {
+                sum += src[sbase + xs[x + diameter - 1]].to_f64() - src[sbase + xs[x - 1]].to_f64()
+                across[sbase + x] = sum
+            }
+        }
+    } else {
+        std.tasks.par_for_chunks_mut(mut across, band * w) { chunk_idx, mut dst =>
+            let base_y = chunk_idx * band
+            let rows = dst.len() / w
+            for ly in 0..rows {
+                let sbase = (base_y + ly) * w
+                let dbase = ly * w
+                let sum = 0.0
+                for k in 0..diameter {
+                    sum += src[sbase + xs[k]].to_f64()
+                }
+                dst[dbase] = sum
+                for x in 1..w {
+                    sum += src[sbase + xs[x + diameter - 1]].to_f64() - src[sbase + xs[x - 1]].to_f64()
+                    dst[dbase + x] = sum
+                }
+            }
+        }
+    }
+
+    let total = Vec.filled<f64>(w, 0.0)
+    for k in 0..diameter {
+        let rbase = ys[k] * w
+        for x in 0..w {
+            total[x] += across[rbase + x]
+        }
+    }
+    let area = (diameter * diameter).to_f64()
+    let out = Vec.filled<f32>(n, 0.0f32)
+    for x in 0..w {
+        out[x] = (total[x] / area).to_f32()
+    }
+    for y in 1..h {
+        let out_base = ys[y - 1] * w
+        let in_base = ys[y + diameter - 1] * w
+        let dst_base = y * w
+        for x in 0..w {
+            total[x] += across[in_base + x] - across[out_base + x]
+            out[dst_base + x] = (total[x] / area).to_f32()
+        }
+    }
+    out
+}
+
+/// Parallelized vertical box blur: partitions rows into independent parallel bands, each
+/// initializing its own vertical sliding window in O(diameter * w) then sweeping sequentially.
+@overflow(wrap)
+pub fn box_blur_par(src: [f32], size: Size, radius: u64) -> Vec<f32> needs { std.tasks.Tasks } {
+    if radius == 0 {
+        return src.to_vec()
+    }
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    if n < 32_768 || h <= 1 {
+        return box_blur(src, size, radius)
+    }
+    let diameter = 2 * radius + 1
+    let xs = reflected(w, radius)
+    let ys = reflected(h, radius)
+
+    let across = Vec.filled<f64>(n, 0.0)
+    let band = choose_band(h, n)
+    std.tasks.par_for_chunks_mut(mut across, band * w) { chunk_idx, mut dst =>
+        let base_y = chunk_idx * band
+        let rows = dst.len() / w
+        for ly in 0..rows {
+            let sbase = (base_y + ly) * w
+            let dbase = ly * w
+            let sum = 0.0
+            for k in 0..diameter {
+                sum += src[sbase + xs[k]].to_f64()
+            }
+            dst[dbase] = sum
+            for x in 1..w {
+                sum += src[sbase + xs[x + diameter - 1]].to_f64() - src[sbase + xs[x - 1]].to_f64()
+                dst[dbase + x] = sum
+            }
+        }
+    }
+
+    let threads = std.tasks.Tasks.width()
+    let clamped = if threads < 1 { 1 } else if threads > 16 { 16 } else { threads }
+    let vband = max_u64(div_ceil(h, clamped), 1)
+    let area = (diameter * diameter).to_f64()
+    let out = Vec.filled<f32>(n, 0.0f32)
+    std.tasks.par_for_chunks_mut(mut out, vband * w) { chunk_idx, mut dst =>
+        let y_start = chunk_idx * vband
+        let rows = dst.len() / w
+        let total = Vec.filled<f64>(w, 0.0)
+        for k in 0..diameter {
+            let rbase = ys[y_start + k] * w
+            for x in 0..w {
+                total[x] += across[rbase + x]
+            }
+        }
+        for x in 0..w {
+            dst[x] = (total[x] / area).to_f32()
+        }
+        for ly in 1..rows {
+            let y = y_start + ly
+            let out_base = ys[y - 1] * w
+            let in_base = ys[y + diameter - 1] * w
+            let dbase = ly * w
+            for x in 0..w {
+                total[x] += across[in_base + x] - across[out_base + x]
+                dst[dbase + x] = (total[x] / area).to_f32()
+            }
+        }
+    }
+    out
+}
+
+@overflow(wrap)
+pub fn bilateral_exact(src: [f32], size: Size, radius: u64, sigma_space: f64) -> Vec<f32> needs { std.tasks.Tasks } {
+    let bins: u64 = 4096
+    let sigma_color = 0.10
+    let n = size.len()
+    let lo = std.f32.INFINITY
+    let hi = std.f32.NEG_INFINITY
+    for i in 0..n {
+        let p = src[i]
+        if p < lo { lo = p }
+        if p > hi { hi = p }
+    }
+    if hi - lo < std.f32.EPSILON {
+        return src.to_vec()
+    }
+    let scale = bins.to_f32() / (hi - lo)
+    let weights = Vec.with_capacity<f32>(bins + 2)
+    for i in 0..(bins + 2) {
+        let q = i.to_f64() / scale.to_f64() / sigma_color
+        weights.push(std.f64.exp(-0.5 * q * q).to_f32())
+    }
+    let w = size.w
+    let h = size.h
+    let xs = reflected(w, radius)
+    let ys = reflected(h, radius)
+    let stride = xs.len()
+    let padded = Vec.with_capacity<f32>(ys.len() * stride)
+    for iy in 0..ys.len() {
+        let row_base = ys[iy] * w
+        for ix in 0..stride {
+            padded.push(src[row_base + xs[ix]])
+        }
+    }
+    let offsets = Vec.new<u64>()
+    let spatials = Vec.new<f32>()
+    let r_i = radius.to_i64()
+    let r2_max = radius * radius
+    let sigma2 = sigma_space * sigma_space
+    for y in 0..(2 * radius + 1) {
+        for x in 0..(2 * radius + 1) {
+            let dy = y.to_i64() - r_i
+            let dx = x.to_i64() - r_i
+            let r2 = (dy * dy + dx * dx).to_u64()
+            if r2 != 0 && r2 <= r2_max {
+                offsets.push(y * stride + x)
+                spatials.push(std.f64.exp(-0.5 * r2.to_f64() / sigma2).to_f32())
+            }
+        }
+    }
+    let n_nbr = offsets.len()
+    let out = Vec.filled<f32>(n, 0.0f32)
+    let band = choose_band(h, n)
+    if n < 32_768 || h <= 1 {
+        for y in 0..h {
+            let band_base = y * stride
+            let center_base = band_base + radius * stride + radius
+            let dst_base = y * w
+            for x in 0..w {
+                let center = padded[center_base + x]
+                let sum = 0.0f32
+                let total = 0.0f32
+                for k in 0..n_nbr {
+                    let neighbor = padded[band_base + offsets[k] + x]
+                    let alpha = std.f32.abs(center - neighbor) * scale
+                    let bin = min_u64(alpha.to_u64(), bins)
+                    let frac = alpha - bin.to_f32()
+                    let weight = spatials[k] * std.f32.fma(weights[bin + 1], frac, weights[bin] * (1.0f32 - frac))
+                    sum = std.f32.fma(neighbor, weight, sum)
+                    total += weight
+                }
+                out[dst_base + x] = (sum + center) / (total + 1.0f32)
+            }
+        }
+    } else {
+        std.tasks.par_for_chunks_mut(mut out, band * w) { chunk_idx, mut dst =>
+            let base_y = chunk_idx * band
+            let rows = dst.len() / w
+            for ly in 0..rows {
+                let y = base_y + ly
+                let band_base = y * stride
+                let center_base = band_base + radius * stride + radius
+                let dbase = ly * w
+                for x in 0..w {
+                    let center = padded[center_base + x]
+                    let sum = 0.0f32
+                    let total = 0.0f32
+                    for k in 0..n_nbr {
+                        let neighbor = padded[band_base + offsets[k] + x]
+                        let alpha = std.f32.abs(center - neighbor) * scale
+                        let bin = min_u64(alpha.to_u64(), bins)
+                        let frac = alpha - bin.to_f32()
+                        let weight = spatials[k] * std.f32.fma(weights[bin + 1], frac, weights[bin] * (1.0f32 - frac))
+                        sum = std.f32.fma(neighbor, weight, sum)
+                        total += weight
+                    }
+                    dst[dbase + x] = (sum + center) / (total + 1.0f32)
+                }
+            }
+        }
+    }
+    out
+}
+
+/// Reusable single-grid scratch buffer for consecutive 3D bilateral passes.
+/// With Fused L2-Resident Splat+Z+X and Sliding-Row Y+Slice, only ONE `grid` buffer
+/// (~58.7 MiB on 1536x2048) is needed across both `value_map` passes instead of 4x58.7 MiB.
+pub struct BilateralScratch {
+    pub grid: Vec<f32>
+}
+
+pub fn BilateralScratch.new() -> BilateralScratch {
+    BilateralScratch { grid: [] }
+}
+
+@overflow(wrap)
+priv fn bilateral_y_blur_row(
+    grid: [f32],
+    gy: u64,
+    row_elems: u64,
+    rg: u64,
+    ks: [f32],
+    gys: [u64],
+    mut dst_row: [f32],
+) requires dst_row.len() >= row_elems && ks.len() > rg && gys.len() > gy + 2 * rg {
+    let cbase = gy * row_elems
+    let cslice = grid[cbase..cbase + row_elems]
+    let w0 = ks[0]
+    let w0v = std.simd.f32x8.splat(w0)
+    let i: u64 = 0
+    while i + 8 <= row_elems {
+        let cv = std.simd.f32x8.load_slice(cslice, i)
+        std.simd.f32x8.store_slice(std.simd.f32x8.mul(cv, w0v), mut dst_row, i)
+        i += 8
+    }
+    while i < row_elems {
+        dst_row[i] = cslice[i] * w0
+        i += 1
+    }
+    for o in 1..=rg {
+        let kw = ks[o]
+        let kwv = std.simd.f32x8.splat(kw)
+        let tbase = gys[gy + rg - o] * row_elems
+        let bbase = gys[gy + rg + o] * row_elems
+        let tslice = grid[tbase..tbase + row_elems]
+        let bslice = grid[bbase..bbase + row_elems]
+        let j: u64 = 0
+        while j + 8 <= row_elems {
+            let dv = std.simd.f32x8.load_slice(dst_row, j)
+            let tv = std.simd.f32x8.load_slice(tslice, j)
+            let bv = std.simd.f32x8.load_slice(bslice, j)
+            let sum_tb = std.simd.f32x8.add(tv, bv)
+            let prod = std.simd.f32x8.mul(sum_tb, kwv)
+            std.simd.f32x8.store_slice(std.simd.f32x8.add(dv, prod), mut dst_row, j)
+            j += 8
+        }
+        while j < row_elems {
+            dst_row[j] = dst_row[j] + (tslice[j] + bslice[j]) * kw
+            j += 1
+        }
+    }
+}
+
+/// Fused L2-Resident 3D Bilateral Grid (bit-exact with `bilateral`):
+/// - Pass 1 (per `gy` row): Splat each cell into a 168-byte L1 array -> Z-blur into an 86 KiB
+///   L2 row buffer -> X-blur straight into `scratch.grid[gy]`. Eliminates 2 global passes and
+///   58.7 MiB `blurred_z` allocation.
+/// - Pass 2 (per `y` band): Sliding 2-row parity-indexed Y-blur (`row_even`/`row_odd`, 172 KiB L2)
+///   + Trilinear slice with precomputed X-LUT. Keeps all slice lookups L2-resident!
+@overflow(wrap)
+pub fn bilateral_fast(
+    src: [f32],
+    size: Size,
+    radius: u64,
+    sigma_space: f64,
+    mut scratch: BilateralScratch,
+) -> Vec<f32> needs { std.tasks.Tasks } {
+    if radius <= 2 || size.w < 32 || size.h < 32 {
+        return bilateral_exact(src, size, radius, sigma_space)
+    }
+    let sigma_color = 0.10
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    let lo = std.f32.INFINITY
+    let hi = std.f32.NEG_INFINITY
+    for i in 0..n {
+        let p = src[i]
+        if p < lo { lo = p }
+        if p > hi { hi = p }
+    }
+    let span = hi - lo
+    if span < std.f32.EPSILON {
+        return src.to_vec()
+    }
+    let ss = max_u64(radius / 2, 1)
+    let gw = div_ceil(w, ss)
+    let gh = div_ceil(h, ss)
+    let gd_raw = std.f64.ceil(span.to_f64() / (sigma_color * 0.5)).to_u64() + 1
+    let gd = if gd_raw < 4 { 4 } else if gd_raw > 48 { 48 } else { gd_raw }
+    let inv_sr = (gd - 1).to_f32() / span
+    let sigma_z = sigma_color.to_f32() * inv_sr
+
+    let cell_floats = gd * 2
+    let row_elems = gw * cell_floats
+    let total_elems = gh * row_elems
+
+    if scratch.grid.len() < total_elems {
+        scratch.grid = Vec.filled<f32>(total_elems, 0.0f32)
+    } else if scratch.grid.len() > total_elems {
+        scratch.grid.truncate(total_elems)
+    }
+
+    let rz = std.f64.ceil(3.0 * sigma_z.to_f64()).to_u64()
+    let kz = Vec.with_capacity<f32>(rz + 1)
+    for d in 0..=rz {
+        let q = d.to_f64() / sigma_z.to_f64()
+        kz.push(std.f64.exp(-0.5 * q * q).to_f32())
+    }
+    let rg_f = std.f64.round(radius.to_f64() / ss.to_f64())
+    let rg = max_u64(rg_f.to_u64(), 1)
+    let ks = Vec.with_capacity<f32>(rg + 1)
+    for d in 0..=rg {
+        let q = (d * ss).to_f64() / sigma_space
+        ks.push(std.f64.exp(-0.5 * q * q).to_f32())
+    }
+    let gxs = reflected(gw, rg)
+    let gys = reflected(gh, rg)
+
+    // Pass 1: Fused Splat (L1 168B) -> Z-blur (L2 86KiB) -> X-blur (write grid[gy] once).
+    let max_zf = (gd - 1).to_f32()
+    let max_z0 = gd - 2
+    let kz0 = kz[0]
+    let ks0 = ks[0]
+    let gband = choose_band(gh, gh * gw)
+    std.tasks.par_for_chunks_mut(mut scratch.grid, gband * row_elems) { band_idx, mut band_rows =>
+        let base_gy = band_idx * gband
+        let num_gy = band_rows.len() / row_elems
+        let cell_splat = Vec.filled<f32>(cell_floats, 0.0f32)
+        let row_z = Vec.filled<f32>(row_elems, 0.0f32)
+        for lgy in 0..num_gy {
+            let gy = base_gy + lgy
+            let y0 = gy * ss
+            let y1 = min_u64(y0 + ss, h)
+            // Splat + Z-blur per spatial column cell gx
+            for gx in 0..gw {
+                for j in 0..cell_floats { cell_splat[j] = 0.0f32 }
+                let x0 = gx * ss
+                let x1 = min_u64(x0 + ss, w)
+                for y in y0..y1 {
+                    let srow_base = y * w
+                    for x in x0..x1 {
+                        let v = src[srow_base + x]
+                        let zf = std.f32.clamp((v - lo) * inv_sr, 0.0f32, max_zf)
+                        let z0 = min_u64(zf.to_u64(), max_z0)
+                        let fz = zf - z0.to_f32()
+                        let w0 = 1.0f32 - fz
+                        let p0 = z0 * 2
+                        cell_splat[p0] = cell_splat[p0] + w0 * v
+                        cell_splat[p0 + 1] = cell_splat[p0 + 1] + w0
+                        cell_splat[p0 + 2] = cell_splat[p0 + 2] + fz * v
+                        cell_splat[p0 + 3] = cell_splat[p0 + 3] + fz
+                    }
+                }
+                let cell_off = gx * cell_floats
+                for z in 0..gd {
+                    let p = z * 2
+                    let sv = cell_splat[p] * kz0
+                    let sw = cell_splat[p + 1] * kz0
+                    let right_span = gd - 1 - z
+                    let max_o = min_u64(rz, max_u64(z, right_span))
+                    for o in 1..=max_o {
+                        let kw = kz[o]
+                        if z >= o {
+                            let lp = (z - o) * 2
+                            sv = sv + cell_splat[lp] * kw
+                            sw = sw + cell_splat[lp + 1] * kw
+                        }
+                        if z + o < gd {
+                            let rp = (z + o) * 2
+                            sv = sv + cell_splat[rp] * kw
+                            sw = sw + cell_splat[rp + 1] * kw
+                        }
+                    }
+                    row_z[cell_off + p] = sv
+                    row_z[cell_off + p + 1] = sw
+                }
+            }
+            // X-blur row_z (hot in L2) -> band_rows[lgy]
+            let drow_base = lgy * row_elems
+            for gx in 0..gw {
+                let dst_off = drow_base + gx * cell_floats
+                let c_off = gx * cell_floats
+                let j0: u64 = 0
+                let w0v = std.simd.f32x8.splat(ks0)
+                while j0 + 8 <= cell_floats {
+                    let cv = std.simd.f32x8.load_slice(row_z, c_off + j0)
+                    std.simd.f32x8.store_slice(std.simd.f32x8.mul(cv, w0v), mut band_rows, dst_off + j0)
+                    j0 += 8
+                }
+                while j0 < cell_floats {
+                    band_rows[dst_off + j0] = row_z[c_off + j0] * ks0
+                    j0 += 1
+                }
+                for o in 1..=rg {
+                    let kw = ks[o]
+                    let lx = gxs[gx + rg - o] * cell_floats
+                    let rx = gxs[gx + rg + o] * cell_floats
+                    let kwv = std.simd.f32x8.splat(kw)
+                    let j: u64 = 0
+                    while j + 8 <= cell_floats {
+                        let dv = std.simd.f32x8.load_slice(band_rows, dst_off + j)
+                        let lv = std.simd.f32x8.load_slice(row_z, lx + j)
+                        let rv = std.simd.f32x8.load_slice(row_z, rx + j)
+                        let sum_lr = std.simd.f32x8.add(lv, rv)
+                        let prod = std.simd.f32x8.mul(sum_lr, kwv)
+                        std.simd.f32x8.store_slice(std.simd.f32x8.add(dv, prod), mut band_rows, dst_off + j)
+                        j += 8
+                    }
+                    while j < cell_floats {
+                        band_rows[dst_off + j] = band_rows[dst_off + j] + (row_z[lx + j] + row_z[rx + j]) * kw
+                        j += 1
+                    }
+                }
+            }
+        }
+    }
+
+    // Pass 2: Sliding 2-row L2-resident Y-blur + Trilinear Slice with X-LUT.
+    let inv_ss = 1.0f32 / ss.to_f32()
+    let max_gx = (gw - 1).to_f32()
+    let max_gy = (gh - 1).to_f32()
+    let max_gz = (gd - 1).to_f32()
+    let gx0_lut = Vec.with_capacity<u64>(w)
+    let gx1_lut = Vec.with_capacity<u64>(w)
+    let wx0_lut = Vec.with_capacity<f32>(w)
+    let wx1_lut = Vec.with_capacity<f32>(w)
+    for x in 0..w {
+        let fx = std.f32.clamp((x.to_f32() + 0.5f32) * inv_ss - 0.5f32, 0.0f32, max_gx)
+        let gx0 = min_u64(fx.to_u64(), gw - 1)
+        let gx1 = min_u64(gx0 + 1, gw - 1)
+        let tx = fx - gx0.to_f32()
+        gx0_lut.push(gx0 * cell_floats)
+        gx1_lut.push(gx1 * cell_floats)
+        wx0_lut.push(1.0f32 - tx)
+        wx1_lut.push(tx)
+    }
+
+    let grid_ro = scratch.grid.view_of()
+    let out = Vec.filled<f32>(n, 0.0f32)
+    let band = choose_band(h, n)
+    std.tasks.par_for_chunks_mut(mut out, band * w) { chunk_idx, mut dst =>
+        let base_y = chunk_idx * band
+        let rows = dst.len() / w
+        let row_even = Vec.filled<f32>(row_elems, 0.0f32)
+        let row_odd = Vec.filled<f32>(row_elems, 0.0f32)
+        let even_gy = gh
+        let odd_gy = gh
+        for ly in 0..rows {
+            let y = base_y + ly
+            let fy = std.f32.clamp((y.to_f32() + 0.5f32) * inv_ss - 0.5f32, 0.0f32, max_gy)
+            let gy0 = min_u64(fy.to_u64(), gh - 1)
+            let gy1 = min_u64(gy0 + 1, gh - 1)
+            let ty = fy - gy0.to_f32()
+            let wy0 = 1.0f32 - ty
+            let wy1 = ty
+
+            if (gy0 & 1) == 0 {
+                if even_gy != gy0 {
+                    bilateral_y_blur_row(grid_ro, gy0, row_elems, rg, ks, gys, mut row_even)
+                    even_gy = gy0
+                }
+            } else {
+                if odd_gy != gy0 {
+                    bilateral_y_blur_row(grid_ro, gy0, row_elems, rg, ks, gys, mut row_odd)
+                    odd_gy = gy0
+                }
+            }
+            if (gy1 & 1) == 0 {
+                if even_gy != gy1 {
+                    bilateral_y_blur_row(grid_ro, gy1, row_elems, rg, ks, gys, mut row_even)
+                    even_gy = gy1
+                }
+            } else {
+                if odd_gy != gy1 {
+                    bilateral_y_blur_row(grid_ro, gy1, row_elems, rg, ks, gys, mut row_odd)
+                    odd_gy = gy1
+                }
+            }
+
+            let r0 = if (gy0 & 1) == 0 { row_even.view_of() } else { row_odd.view_of() }
+            let r1 = if (gy1 & 1) == 0 { row_even.view_of() } else { row_odd.view_of() }
+            let srow = src[y * w..(y + 1) * w]
+            let dbase = ly * w
+            for x in 0..w {
+                let v = srow[x]
+                let gx0_off = gx0_lut[x]
+                let gx1_off = gx1_lut[x]
+                let wx0 = wx0_lut[x]
+                let wx1 = wx1_lut[x]
+
+                let fz = std.f32.clamp((v - lo) * inv_sr, 0.0f32, max_gz)
+                let gz0 = min_u64(fz.to_u64(), gd - 1)
+                let gz1 = min_u64(gz0 + 1, gd - 1)
+                let tz = fz - gz0.to_f32()
+                let wz0 = 1.0f32 - tz
+                let wz1 = tz
+
+                let w00 = wy0 * wx0
+                let w01 = wy0 * wx1
+                let w10 = wy1 * wx0
+                let w11 = wy1 * wx1
+
+                let gz0_2 = gz0 * 2
+                let gz1_2 = gz1 * 2
+                let p00_0 = gx0_off + gz0_2
+                let p00_1 = gx0_off + gz1_2
+                let p01_0 = gx1_off + gz0_2
+                let p01_1 = gx1_off + gz1_2
+
+                let sv = w00 * (r0[p00_0] * wz0 + r0[p00_1] * wz1)
+                    + w01 * (r0[p01_0] * wz0 + r0[p01_1] * wz1)
+                    + w10 * (r1[p00_0] * wz0 + r1[p00_1] * wz1)
+                    + w11 * (r1[p01_0] * wz0 + r1[p01_1] * wz1)
+                let sw = w00 * (r0[p00_0 + 1] * wz0 + r0[p00_1 + 1] * wz1)
+                    + w01 * (r0[p01_0 + 1] * wz0 + r0[p01_1 + 1] * wz1)
+                    + w10 * (r1[p00_0 + 1] * wz0 + r1[p00_1 + 1] * wz1)
+                    + w11 * (r1[p01_0 + 1] * wz0 + r1[p01_1 + 1] * wz1)
+                dst[dbase + x] = if sw > 1e-6f32 { sv / sw } else { v }
+            }
+        }
+    }
+    out
+}
+
+/// 1:1 bilateral matching `manga_screen_rs::bilateral` (unfused 5-pass baseline).
+@overflow(wrap)
+pub fn bilateral(src: [f32], size: Size, radius: u64, sigma_space: f64) -> Vec<f32> needs { std.tasks.Tasks } {
+    if radius <= 2 || size.w < 32 || size.h < 32 {
+        return bilateral_exact(src, size, radius, sigma_space)
+    }
+    let sigma_color = 0.10
+    let w = size.w
+    let h = size.h
+    let n = size.len()
+    let lo = std.f32.INFINITY
+    let hi = std.f32.NEG_INFINITY
+    for i in 0..n {
+        let p = src[i]
+        if p < lo { lo = p }
+        if p > hi { hi = p }
+    }
+    let span = hi - lo
+    if span < std.f32.EPSILON {
+        return src.to_vec()
+    }
+    let ss = max_u64(radius / 2, 1)
+    let gw = div_ceil(w, ss)
+    let gh = div_ceil(h, ss)
+    let gd_raw = std.f64.ceil(span.to_f64() / (sigma_color * 0.5)).to_u64() + 1
+    let gd = if gd_raw < 4 { 4 } else if gd_raw > 48 { 48 } else { gd_raw }
+    let inv_sr = (gd - 1).to_f32() / span
+    let sigma_z = sigma_color.to_f32() * inv_sr
+    let cell_floats = gd * 2
+    let row_elems = gw * cell_floats
+    let total_elems = gh * row_elems
+
+    let grid = Vec.filled<f32>(total_elems, 0.0f32)
+    let blurred_z = Vec.filled<f32>(total_elems, 0.0f32)
+
+    let max_zf = (gd - 1).to_f32()
+    let max_z0 = gd - 2
+    std.tasks.par_for_chunks_mut(mut grid, row_elems) { gy, mut row_cells =>
+        let y0 = gy * ss
+        let y1 = min_u64(y0 + ss, h)
+        for y in y0..y1 {
+            let srow_base = y * w
+            for gx in 0..gw {
+                let x0 = gx * ss
+                let x1 = min_u64(x0 + ss, w)
+                let cell_base = gx * cell_floats
+                for x in x0..x1 {
+                    let v = src[srow_base + x]
+                    let zf = std.f32.clamp((v - lo) * inv_sr, 0.0f32, max_zf)
+                    let z0 = min_u64(zf.to_u64(), max_z0)
+                    let fz = zf - z0.to_f32()
+                    let w0 = 1.0f32 - fz
+                    let p0 = cell_base + z0 * 2
+                    row_cells[p0] = row_cells[p0] + w0 * v
+                    row_cells[p0 + 1] = row_cells[p0 + 1] + w0
+                    row_cells[p0 + 2] = row_cells[p0 + 2] + fz * v
+                    row_cells[p0 + 3] = row_cells[p0 + 3] + fz
+                }
+            }
+        }
+    }
+
+    let rz = std.f64.ceil(3.0 * sigma_z.to_f64()).to_u64()
+    let kz = Vec.with_capacity<f32>(rz + 1)
+    for d in 0..=rz {
+        let q = d.to_f64() / sigma_z.to_f64()
+        kz.push(std.f64.exp(-0.5 * q * q).to_f32())
+    }
+    let grid_ro = grid.view_of()
+    std.tasks.par_for_chunks_mut(mut blurred_z, row_elems) { gy, mut dst_row =>
+        let src_base = gy * row_elems
+        let kz0 = kz[0]
+        for gx in 0..gw {
+            let cell_off = gx * cell_floats
+            let sbase = src_base + cell_off
+            for z in 0..gd {
+                let p = z * 2
+                let sv = grid_ro[sbase + p] * kz0
+                let sw = grid_ro[sbase + p + 1] * kz0
+                let right_span = gd - 1 - z
+                let max_o = min_u64(rz, max_u64(z, right_span))
+                for o in 1..=max_o {
+                    let kw = kz[o]
+                    if z >= o {
+                        let lp = (z - o) * 2
+                        sv = sv + grid_ro[sbase + lp] * kw
+                        sw = sw + grid_ro[sbase + lp + 1] * kw
+                    }
+                    if z + o < gd {
+                        let rp = (z + o) * 2
+                        sv = sv + grid_ro[sbase + rp] * kw
+                        sw = sw + grid_ro[sbase + rp + 1] * kw
+                    }
+                }
+                dst_row[cell_off + p] = sv
+                dst_row[cell_off + p + 1] = sw
+            }
+        }
+    }
+
+    let rg_f = std.f64.round(radius.to_f64() / ss.to_f64())
+    let rg = max_u64(rg_f.to_u64(), 1)
+    let ks = Vec.with_capacity<f32>(rg + 1)
+    for d in 0..=rg {
+        let q = (d * ss).to_f64() / sigma_space
+        ks.push(std.f64.exp(-0.5 * q * q).to_f32())
+    }
+    let gxs = reflected(gw, rg)
+    let gys = reflected(gh, rg)
+
+    let bz_ro = blurred_z.view_of()
+    std.tasks.par_for_chunks_mut(mut grid, row_elems) { gy, mut dst_row =>
+        let src_base = gy * row_elems
+        let w0 = ks[0]
+        for gx in 0..gw {
+            let dst_off = gx * cell_floats
+            let c_off = src_base + dst_off
+            for j in 0..cell_floats { dst_row[dst_off + j] = bz_ro[c_off + j] * w0 }
+            for o in 1..=rg {
+                let kw = ks[o]
+                let lx = src_base + gxs[gx + rg - o] * cell_floats
+                let rx = src_base + gxs[gx + rg + o] * cell_floats
+                let kwv = std.simd.f32x8.splat(kw)
+                let j: u64 = 0
+                while j + 8 <= cell_floats {
+                    let dv = std.simd.f32x8.load_slice(dst_row, dst_off + j)
+                    let lv = std.simd.f32x8.load_slice(bz_ro, lx + j)
+                    let rv = std.simd.f32x8.load_slice(bz_ro, rx + j)
+                    std.simd.f32x8.store_slice(std.simd.f32x8.add(dv, std.simd.f32x8.mul(std.simd.f32x8.add(lv, rv), kwv)), mut dst_row, dst_off + j)
+                    j += 8
+                }
+                while j < cell_floats {
+                    dst_row[dst_off + j] = dst_row[dst_off + j] + (bz_ro[lx + j] + bz_ro[rx + j]) * kw
+                    j += 1
+                }
+            }
+        }
+    }
+
+    let grid_ro2 = grid.view_of()
+    std.tasks.par_for_chunks_mut(mut blurred_z, row_elems) { gy, mut dst_row =>
+        bilateral_y_blur_row(grid_ro2, gy, row_elems, rg, ks, gys, mut dst_row)
+    }
+
+    let inv_ss = 1.0f32 / ss.to_f32()
+    let max_gx = (gw - 1).to_f32()
+    let max_gy = (gh - 1).to_f32()
+    let max_gz = (gd - 1).to_f32()
+    let bz_final = blurred_z.view_of()
+    let out = Vec.filled<f32>(n, 0.0f32)
+    let band = choose_band(h, n)
+    std.tasks.par_for_chunks_mut(mut out, band * w) { chunk_idx, mut dst =>
+        let base_y = chunk_idx * band
+        let rows = dst.len() / w
+        for ly in 0..rows {
+            let y = base_y + ly
+            let fy = std.f32.clamp((y.to_f32() + 0.5f32) * inv_ss - 0.5f32, 0.0f32, max_gy)
+            let gy0 = min_u64(fy.to_u64(), gh - 1)
+            let gy1 = min_u64(gy0 + 1, gh - 1)
+            let ty = fy - gy0.to_f32()
+            let wy0 = 1.0f32 - ty
+            let wy1 = ty
+            let r0_base = gy0 * row_elems
+            let r1_base = gy1 * row_elems
+            let sbase = y * w
+            let dbase = ly * w
+            for x in 0..w {
+                let v = src[sbase + x]
+                let fx = std.f32.clamp((x.to_f32() + 0.5f32) * inv_ss - 0.5f32, 0.0f32, max_gx)
+                let gx0 = min_u64(fx.to_u64(), gw - 1)
+                let gx1 = min_u64(gx0 + 1, gw - 1)
+                let tx = fx - gx0.to_f32()
+                let wx0 = 1.0f32 - tx
+                let wx1 = tx
+                let fz = std.f32.clamp((v - lo) * inv_sr, 0.0f32, max_gz)
+                let gz0 = min_u64(fz.to_u64(), gd - 1)
+                let gz1 = min_u64(gz0 + 1, gd - 1)
+                let tz = fz - gz0.to_f32()
+                let wz0 = 1.0f32 - tz
+                let wz1 = tz
+                let w00 = wy0 * wx0
+                let w01 = wy0 * wx1
+                let w10 = wy1 * wx0
+                let w11 = wy1 * wx1
+                let gx0_off = gx0 * cell_floats
+                let gx1_off = gx1 * cell_floats
+                let gz0_2 = gz0 * 2
+                let gz1_2 = gz1 * 2
+                let p00_0 = r0_base + gx0_off + gz0_2
+                let p00_1 = r0_base + gx0_off + gz1_2
+                let p01_0 = r0_base + gx1_off + gz0_2
+                let p01_1 = r0_base + gx1_off + gz1_2
+                let p10_0 = r1_base + gx0_off + gz0_2
+                let p10_1 = r1_base + gx0_off + gz1_2
+                let p11_0 = r1_base + gx1_off + gz0_2
+                let p11_1 = r1_base + gx1_off + gz1_2
+                let sv = w00 * (bz_final[p00_0] * wz0 + bz_final[p00_1] * wz1)
+                    + w01 * (bz_final[p01_0] * wz0 + bz_final[p01_1] * wz1)
+                    + w10 * (bz_final[p10_0] * wz0 + bz_final[p10_1] * wz1)
+                    + w11 * (bz_final[p11_0] * wz0 + bz_final[p11_1] * wz1)
+                let sw = w00 * (bz_final[p00_0 + 1] * wz0 + bz_final[p00_1 + 1] * wz1)
+                    + w01 * (bz_final[p01_0 + 1] * wz0 + bz_final[p01_1 + 1] * wz1)
+                    + w10 * (bz_final[p10_0 + 1] * wz0 + bz_final[p10_1 + 1] * wz1)
+                    + w11 * (bz_final[p11_0 + 1] * wz0 + bz_final[p11_1 + 1] * wz1)
+                dst[dbase + x] = if sw > 1e-6f32 { sv / sw } else { v }
+            }
+        }
+    }
+    out
+}
+
+/// 1:1 `value_map` matching `manga_screen_rs::value_map`.
+@overflow(wrap)
+pub fn value_map(luma: [f32], ink: [u8], size: Size, k: f64) -> Vec<f32> needs { std.tasks.Tasks } {
+    let n = size.len()
+    let mask = Vec.filled<f32>(n, 0.0f32)
+    let light = Vec.filled<f32>(n, 0.0f32)
+    for i in 0..n {
+        let m = if ink[i] == 0u8 { 1.0f32 } else { 0.0f32 }
+        mask[i] = m
+        light[i] = luma[i] * m
+    }
+    let normal = gaussian(mask, size, 2.5 * k)
+    let value = gaussian(light, size, 2.5 * k)
+    for i in 0..n {
+        let denom = std.f32.max(normal[i], 1e-3f32)
+        value[i] = value[i] / denom
+    }
+    let radius = max_u64(odd_radius(k, 9.0), 1)
+    let value = bilateral(value, size, radius, 9.0 * k)
+    bilateral(value, size, radius, 9.0 * k)
+}
+
+/// Optimized `value_map`: dual-channel Gaussian + shared `BilateralScratch` across both passes.
+@overflow(wrap)
+pub fn value_map_fast(luma: [f32], ink: [u8], size: Size, k: f64) -> Vec<f32> needs { std.tasks.Tasks } {
+    let n = size.len()
+    let mask = Vec.filled<f32>(n, 0.0f32)
+    let light = Vec.filled<f32>(n, 0.0f32)
+    for i in 0..n {
+        let m = if ink[i] == 0u8 { 1.0f32 } else { 0.0f32 }
+        mask[i] = m
+        light[i] = luma[i] * m
+    }
+    let (normal, value) = gaussian_pair(mask, light, size, 2.5 * k)
+    for i in 0..n {
+        let denom = std.f32.max(normal[i], 1e-3f32)
+        value[i] = value[i] / denom
+    }
+    let radius = max_u64(odd_radius(k, 9.0), 1)
+    let scratch = BilateralScratch.new()
+    let value = bilateral_fast(value, size, radius, 9.0 * k, mut scratch)
+    bilateral_fast(value, size, radius, 9.0 * k, mut scratch)
+}

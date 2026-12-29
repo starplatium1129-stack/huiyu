@@ -1,0 +1,68 @@
+namespace huiyu_ort_ffi
+
+test "CLIPSeg BPE tokenizer loads real 49408 vocab.json + merges.txt and generates dilated mask" {
+    provide { std.sys.SystemFs } {
+        let dir = "E:\\code\\2\\lora\\AI\\inference\\models\\clipseg-rd64-refined"
+        if try { std.sys.Fs.exists(std.path.join(dir, "vocab.json"))? } catch { std.sys.IoError { .. } => false } {
+            let tok = ClipBpeTokenizer.load_dir(dir)?
+            assert tok.vocab.len() >= 49000u64
+            let (ids, mask) = tok.encode_padded("hair | eyes")?
+            assert ids.len() == CLIPSEG_CONTEXT
+            assert mask.len() == CLIPSEG_CONTEXT
+            assert ids[0] == CLIPSEG_BOS
+            assert mask[0] == 1i64
+            assert mask[76] == 0i64
+            // Verified exact CLIP token IDs from real clipseg-rd64-refined/vocab.json
+            let (h_ids, _) = tok.encode_padded("hair")?
+            assert h_ids[0] == CLIPSEG_BOS
+            assert h_ids[1] == 2225i64
+            assert h_ids[2] == CLIPSEG_EOS
+            let (e_ids, _) = tok.encode_padded("eyes")?
+            assert e_ids[1] == 3095i64
+        }
+    }
+
+    // Verify logits -> binary mask + dilation math
+    let logits = Vec.filled<f32>(CLIPSEG_AREA, -5.0f32)
+    // Place a single hot pixel at center (176, 176)
+    logits[176u64 * 352u64 + 176u64] = 5.0f32
+    let mask_no_grow = clipseg_logits_to_mask(logits.view_of(), 352u32, 352u32, 0.5f64, 0u32)?
+    assert mask_no_grow[176u64 * 352u64 + 176u64] == 255u8
+    assert mask_no_grow[176u64 * 352u64 + 174u64] == 0u8
+
+    let mask_grow2 = clipseg_logits_to_mask(logits.view_of(), 352u32, 352u32, 0.5f64, 2u32)?
+    assert mask_grow2[176u64 * 352u64 + 174u64] == 255u8
+    assert mask_grow2[178u64 * 352u64 + 178u64] == 255u8
+    assert mask_grow2[176u64 * 352u64 + 173u64] == 0u8
+
+    // Phase B1-3: Verify native C Rust-parity CLIPSeg logits_to_mask (pre-blur r=2 + sigmoid + grow + feather blur r=12)
+    provide { huiyu_gpu_ffi.GpuNative, huiyu_gpu_ffi.GpuRuntime.Native, OrtNative, OrtRuntime.Native } {
+        let blob = Vec.filled<f32>(CLIPSEG_AREA, -5.0f32)
+        for y in 80u64..272u64 {
+            for x in 80u64..272u64 {
+                blob[y * 352u64 + x] = 5.0f32
+            }
+        }
+        let soft = OrtRuntime.clipseg_logits_to_mask_native(blob.view_of(), 256u32, 256u32, 0.45f64, 4u32)?
+        assert soft.len() == 256u64 * 256u64
+        // Center is fully editable (255), far corner is untouched (0), and feather band has intermediate alpha
+        assert soft[128u64 * 256u64 + 128u64] == 255u8
+        assert soft[0u64] == 0u8
+        let has_feather = for i in 0u64..soft.len() {
+            if soft[i] > 0u8 && soft[i] < 255u8 { break true }
+        } else {
+            false
+        }
+        assert has_feather
+
+        // All-negative logits MUST fail explicitly with 400 (zero silent empty mask!)
+        let empty_logits = Vec.filled<f32>(CLIPSEG_AREA, -10.0f32)
+        let rejected = try {
+            let _ = OrtRuntime.clipseg_logits_to_mask_native(empty_logits.view_of(), 64u32, 64u32, 0.45f64, 4u32)?
+            false
+        } catch {
+            OrtError { status, .. } => status == 400u16
+        }
+        assert rejected
+    }
+}

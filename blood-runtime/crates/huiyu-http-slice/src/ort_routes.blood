@@ -1,0 +1,932 @@
+namespace huiyu_http_slice
+
+// Production-safe ONNX Runtime visual inference routes (DirectML / WebGPU D3D12 / CPU):
+// MangaLine (`line-fp32.onnx`), PixAI Tagger v1.0 (`model.onnx` + `tags.json`, 30,877 classes),
+// and CLIPSeg (`clipseg-rd64-refined-onnx/onnx/model.onnx` + BPE tokenizer).
+// Zero `ffi` declared in `huiyu_http_slice`: all native ORT calls flow through `huiyu_ort_ffi.OrtRuntime`.
+
+const ROUTE_ORT_STATUS: u32 = 10401u32
+const ROUTE_ORT_MANGA_LINE: u32 = 10402u32
+const ROUTE_ORT_PIXAI_TAG: u32 = 10403u32
+const ROUTE_ORT_UNLOAD: u32 = 10404u32
+
+priv fn ort_file_exists(p: str) -> bool needs { std.sys.Fs } {
+    if p.is_empty() { return false }
+    try { std.sys.Fs.exists(p)? } catch { std.sys.IoError { .. } => false }
+}
+
+/// Resolves ONNX Runtime DLL directory dynamically from WorkspaceEnv / config / env (zero hardcoded paths).
+pub fn resolve_ort_runtime_dir(explicit: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    if !explicit.trim().is_empty() {
+        return explicit.trim()
+    }
+    let models_root = resolve_effective_models_root("")
+    if !models_root.is_empty() {
+        let p = std.path.join(std.path.join(models_root, "_runners"), "onnxruntime")
+        if ort_file_exists(std.path.join(p, "onnxruntime.dll")) {
+            return p
+        }
+        return p
+    }
+    ""
+}
+
+pub fn resolve_manga_line_model_path(explicit: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    if !explicit.trim().is_empty() {
+        return explicit.trim()
+    }
+    let models_root = resolve_effective_models_root("")
+    if !models_root.is_empty() {
+        return std.path.join(std.path.join(models_root, "manga-line-extraction"), "line-fp32.onnx")
+    }
+    ""
+}
+
+pub struct PixaiPathQuery {
+    pub model_path: str = ""
+    pub tags_path: str = ""
+}
+
+pub struct PixaiResolvedPaths {
+    pub model_path: str
+    pub tags_path: str
+}
+
+pub fn resolve_pixai_model_paths(q: PixaiPathQuery) -> PixaiResolvedPaths needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    let models_root = resolve_effective_models_root("")
+    let cfg = WorkspaceEnv.config()
+    let ai_ws = if !cfg.ai_workspace_dir.is_empty() {
+        cfg.ai_workspace_dir.clone()
+    } else if !models_root.is_empty() {
+        // `<ai_workspace>/inference/models` -> grandparent `<ai_workspace>`
+        match parent_dir_any(models_root) {
+            .Some(inf_dir) => parent_dir_any(inf_dir) ?? ""
+            .None => ""
+        }
+    } else {
+        ""
+    }
+    let base_dirs: Vec<str> = []
+    if !ai_ws.is_empty() {
+        base_dirs.push(std.path.join(std.path.join(ai_ws, "PixAI"), "onnx"))
+    }
+    if !models_root.is_empty() {
+        base_dirs.push(std.path.join(std.path.join(models_root, "pixai-tagger-v1.0"), "onnx"))
+        base_dirs.push(std.path.join(std.path.join(models_root, "PixAI"), "onnx"))
+    }
+    let model_out = q.model_path.trim()
+    if model_out.is_empty() {
+        for i in 0u64..base_dirs.len() {
+            let cand = std.path.join(base_dirs[i], "model.onnx")
+            if ort_file_exists(cand) {
+                model_out = cand
+                break
+            }
+        }
+        if model_out.is_empty() && !base_dirs.is_empty() {
+            model_out = std.path.join(base_dirs[0u64], "model.onnx")
+        }
+    }
+    let tags_out = q.tags_path.trim()
+    if tags_out.is_empty() {
+        for i in 0u64..base_dirs.len() {
+            let cand = std.path.join(base_dirs[i], "tags.json")
+            if ort_file_exists(cand) {
+                tags_out = cand
+                break
+            }
+        }
+        if tags_out.is_empty() && !base_dirs.is_empty() {
+            tags_out = std.path.join(base_dirs[0u64], "tags.json")
+        }
+    }
+    PixaiResolvedPaths { model_path: model_out, tags_path: tags_out }
+}
+
+pub struct ClipsegPathQuery {
+    pub tokenizer_dir: str = ""
+    pub onnx_path: str = ""
+    pub models_root: str = ""
+}
+
+pub struct ClipsegResolvedPaths {
+    pub tokenizer_dir: str
+    pub onnx_path: str
+}
+
+pub fn resolve_clipseg_paths(q: ClipsegPathQuery) -> ClipsegResolvedPaths needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    let models_root = resolve_effective_models_root(q.models_root)
+    let tok_dir = q.tokenizer_dir.trim()
+    if tok_dir.is_empty() && !models_root.is_empty() {
+        let onnx_dir = std.path.join(models_root, "clipseg-rd64-refined-onnx")
+        let pt_dir = std.path.join(models_root, "clipseg-rd64-refined")
+        if ort_file_exists(std.path.join(onnx_dir, "vocab.json")) {
+            tok_dir = onnx_dir
+        } else {
+            tok_dir = pt_dir
+        }
+    }
+    let onnx_p = q.onnx_path.trim()
+    if onnx_p.is_empty() && !models_root.is_empty() {
+        let c1 = std.path.join(std.path.join(models_root, "clipseg-rd64-refined-onnx"), "onnx/model.onnx")
+        let c2 = std.path.join(std.path.join(models_root, "clipseg-rd64-refined"), "onnx/model.onnx")
+        if ort_file_exists(c1) {
+            onnx_p = c1
+        } else if ort_file_exists(c2) {
+            onnx_p = c2
+        } else {
+            onnx_p = c1
+        }
+    }
+    ClipsegResolvedPaths { tokenizer_dir: tok_dir, onnx_path: onnx_p }
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct OrtStatusResponse {
+    pub ok: bool
+    pub ort_version: str
+    pub manga_line_loaded: bool
+    pub manga_line_device: str
+    pub pixai_loaded: bool
+    pub pixai_device: str
+    pub clipseg_loaded: bool = false
+    pub clipseg_device: str = "unloaded"
+    pub active_leases: u64
+    pub reserved_lease_bytes: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct OrtMangaLineRequest {
+    pub image_path: str
+    pub out_png_path: str = ""
+    pub runtime_dir: str = ""
+    pub model_path: str = ""
+    pub ep: str = "directml"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct OrtMangaLineResponse {
+    pub ok: bool
+    pub device: str
+    pub width: u32
+    pub height: u32
+    pub load_ms: f64
+    pub infer_ms: f64
+    pub mean_gray: f64
+    pub dark_pixel_ratio: f64
+    pub out_png_path: str
+    pub active_leases: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct OrtPixaiTagRequest {
+    pub image_path: str
+    pub threshold: f64 = 0.35
+    pub runtime_dir: str = ""
+    pub model_path: str = ""
+    pub tags_path: str = ""
+    pub ep: str = "webgpu"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct OrtPixaiTagResponse {
+    pub ok: bool
+    pub device: str
+    pub width: u32
+    pub height: u32
+    pub load_ms: f64
+    pub infer_ms: f64
+    pub active_leases: u64
+    pub result: huiyu_ort_ffi.PixaiRankResult
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct OrtClipsegMaskRequest {
+    pub image_path: str
+    pub prompt: str
+    pub threshold: f64 = 0.45
+    pub grow: u32 = 8u32
+    pub out_png_path: str = ""
+    pub runtime_dir: str = ""
+    pub model_path: str = ""
+    pub tokenizer_dir: str = ""
+    pub ep: str = "directml"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct OrtClipsegMaskResponse {
+    pub ok: bool
+    pub device: str
+    pub width: u32
+    pub height: u32
+    pub phrases: Vec<str>
+    pub load_ms: f64
+    pub infer_ms: f64
+    pub active_pixels: u64
+    pub coverage_ratio: f64
+    pub out_png_path: str
+    pub active_leases: u64
+}
+
+pub struct OrtClipsegRgbInput {
+    pub width: u32
+    pub height: u32
+    pub prompt: str
+    pub threshold: f64 = 0.45
+    pub grow: u32 = 8u32
+    pub runtime_dir: str
+    pub model_path: str
+    pub tokenizer_dir: str
+    pub ep: str = "directml"
+}
+
+pub struct OrtClipsegRgbOutput {
+    pub device: str
+    pub load_ms: f64
+    pub infer_ms: f64
+    pub mask_gray: Vec<u8>
+}
+
+@derive(Copy, std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct OrtUnloadResponse {
+    pub ok: bool
+    pub unloaded_sessions: u64
+    pub active_leases: u64
+    pub reserved_lease_bytes: u64
+}
+
+priv linear struct OrtStore {
+    pub ort_version: str
+    pub manga_line: Vec<huiyu_ort_ffi.LeasedOrtSession>
+    pub manga_line_key: str
+    pub pixai: Vec<huiyu_ort_ffi.LeasedOrtSession>
+    pub pixai_key: str
+    pub clipseg: Vec<huiyu_ort_ffi.LeasedOrtSession>
+    pub clipseg_key: str
+    pub pixai_tags: Option<huiyu_ort_ffi.PixaiTags>
+    pub pixai_tags_path: str
+    pub clipseg_tok: Option<huiyu_ort_ffi.ClipBpeTokenizer>
+    pub clipseg_tok_dir: str
+}
+
+pub fn parse_ort_ep_pref(ep: str) -> huiyu_ort_ffi.EpPreference {
+    if ep == "cpu" { .CpuOnly }
+    else if ep == "webgpu" { .WebGpuThenCpu }
+    else { .DirectMlThenCpu }
+}
+
+priv fn new_ort_store_shared() -> std.sync.Shared<std.sync.Mutex<OrtStore>> {
+    std.sync.Shared.new_mutex<OrtStore>(OrtStore {
+        ort_version: "",
+        manga_line: Vec.new_linear<huiyu_ort_ffi.LeasedOrtSession>(),
+        manga_line_key: "",
+        pixai: Vec.new_linear<huiyu_ort_ffi.LeasedOrtSession>(),
+        pixai_key: "",
+        clipseg: Vec.new_linear<huiyu_ort_ffi.LeasedOrtSession>(),
+        clipseg_key: "",
+        pixai_tags: .None,
+        pixai_tags_path: "",
+        clipseg_tok: .None,
+        clipseg_tok_dir: "",
+    })
+}
+
+priv fn release_ort_store_shared(
+    move shared: std.sync.Shared<std.sync.Mutex<OrtStore>>,
+) needs { huiyu_ort_ffi.OrtRuntime } {
+    std.sync.Shared.release_mutex_with(move shared) { move store =>
+        let OrtStore { manga_line, pixai, clipseg, .. } = store
+        Vec.drain_with(move manga_line) { move s =>
+            huiyu_ort_ffi.OrtRuntime.close_leased(move s)
+        }
+        Vec.drain_with(move pixai) { move s =>
+            huiyu_ort_ffi.OrtRuntime.close_leased(move s)
+        }
+        Vec.drain_with(move clipseg) { move s =>
+            huiyu_ort_ffi.OrtRuntime.close_leased(move s)
+        }
+    }
+}
+
+pub fn read_png_rgb_from_file(path: str) -> huiyu_sd_cpp_ffi.DecodedRgb8 needs { std.sys.Fs } fails { huiyu_ort_ffi.OrtError } {
+    if path.trim().is_empty() {
+        fail huiyu_ort_ffi.OrtError.invalid("imagePath 不能为空")
+    }
+    let bytes = try {
+        std.sys.Fs.read(path)?
+    } catch {
+        std.sys.IoError { .. } => fail huiyu_ort_ffi.OrtError.invalid("无法读取图片文件：${path}")
+    }
+    try {
+        huiyu_sd_cpp_ffi.decode_rgb8_png(bytes.view_of())?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => fail huiyu_ort_ffi.OrtError.invalid("PNG 解码失败：${message}")
+    }
+}
+
+pub fn gray_to_rgb_vec(gray: [u8]) -> Vec<u8> {
+    let out = Vec.with_capacity<u8>(gray.len() * 3u64)
+    for i in 0u64..gray.len() {
+        let v = gray[i]
+        out.push(v)
+        out.push(v)
+        out.push(v)
+    }
+    out
+}
+
+pub fn encode_clipseg_phrases(
+    tok: huiyu_ort_ffi.ClipBpeTokenizer,
+    phrases: [str],
+) -> (Vec<i64>, Vec<i64>) fails { huiyu_ort_ffi.OrtError } {
+    let total = phrases.len() * huiyu_ort_ffi.CLIPSEG_CONTEXT
+    let all_ids = Vec.with_capacity<i64>(total)
+    let all_mask = Vec.with_capacity<i64>(total)
+    for i in 0u64..phrases.len() {
+        let (ids, mask) = tok.encode_padded(phrases[i])?
+        for k in 0u64..ids.len() { all_ids.push(ids[k]) }
+        for k in 0u64..mask.len() { all_mask.push(mask[k]) }
+    }
+    (all_ids, all_mask)
+}
+
+pub service OrtService {
+    fn status() -> OrtStatusResponse
+    fn run_manga_line(req: OrtMangaLineRequest) -> OrtMangaLineResponse fails { huiyu_ort_ffi.OrtError }
+    fn run_pixai_tag(req: OrtPixaiTagRequest) -> OrtPixaiTagResponse fails { huiyu_ort_ffi.OrtError }
+    fn run_clipseg_mask(req: OrtClipsegMaskRequest) -> OrtClipsegMaskResponse fails { huiyu_ort_ffi.OrtError }
+    fn run_clipseg_mask_rgb(req: OrtClipsegRgbInput, rgb: [u8]) -> OrtClipsegRgbOutput fails { huiyu_ort_ffi.OrtError }
+    fn load_pixai_tags_cached(tags_path: str) -> huiyu_ort_ffi.PixaiTags fails { huiyu_ort_ffi.OrtError }
+    fn load_clipseg_tokenizer_cached(tok_dir: str) -> huiyu_ort_ffi.ClipBpeTokenizer fails { huiyu_ort_ffi.OrtError }
+    fn unload_all() -> OrtUnloadResponse
+}
+
+priv fn run_clipseg_mask_rgb_with_store(
+    store: std.sync.Shared<std.sync.Mutex<OrtStore>>,
+    req: OrtClipsegRgbInput,
+    rgb: [u8],
+) -> OrtClipsegRgbOutput needs { std.sys.Fs, huiyu_ort_ffi.OrtRuntime } fails { huiyu_ort_ffi.OrtError } {
+    if req.threshold < 0.05 || req.threshold > 0.95 || req.grow > 64u32 {
+        fail huiyu_ort_ffi.OrtError.invalid("自动遮罩阈值须在 [0.05, 0.95]，扩张须 <= 64")
+    }
+    let phrases = huiyu_ort_ffi.split_clipseg_phrases(req.prompt)?
+    if !ort_file_exists(req.model_path) {
+        fail huiyu_ort_ffi.OrtError {
+            status: 503u16,
+            code: "CLIPSEG_MODEL_MISSING",
+            message: "缺少 CLIPSeg ONNX 模型文件（clipseg-rd64-refined-onnx/onnx/model.onnx），请在控制室下载后再使用自动遮罩",
+        }
+    }
+    let pref = parse_ort_ep_pref(req.ep)
+    let key = "${req.model_path}|${req.ep}"
+    let (device, load_ms, infer_ms, mask_gray) = std.sync.Shared.with_mutex(store) { mut st =>
+        if st.clipseg_tok is .None || st.clipseg_tok_dir != req.tokenizer_dir {
+            let loaded = huiyu_ort_ffi.ClipBpeTokenizer.load_dir(req.tokenizer_dir)?
+            st.clipseg_tok = .Some(loaded)
+            st.clipseg_tok_dir = req.tokenizer_dir.clone()
+        }
+        let .Some(tok) = st.clipseg_tok else {
+            fail huiyu_ort_ffi.OrtError.runtime("CLIPSeg 分词器未加载")
+        }
+        let (all_ids, all_mask) = encode_clipseg_phrases(tok, phrases.view_of())?
+        let ver = huiyu_ort_ffi.OrtRuntime.init(req.runtime_dir)?
+        if st.ort_version.is_empty() {
+            st.ort_version = ver
+        }
+        let l_ms: f64 = 0.0
+        let need_load = st.clipseg.len() == 0u64 || st.clipseg_key != key
+        if need_load {
+            let prev = std.mem.replace(mut st.clipseg, Vec.new_linear<huiyu_ort_ffi.LeasedOrtSession>())
+            Vec.drain_with(move prev) { move s => huiyu_ort_ffi.OrtRuntime.close_leased(move s) }
+            let t0 = std.perf.now_ns()
+            let sess = huiyu_ort_ffi.OrtRuntime.open_leased(req.model_path, "", pref, 536870912u64)?
+            l_ms = (std.perf.now_ns() - t0).to_f64() / 1_000_000.0
+            st.clipseg.push_linear(move sess)
+            st.clipseg_key = key
+        }
+        let view = Vec.view_linear(st.clipseg)
+        let dev_name = view[0u64].session.device.as_str()
+        let t1 = std.perf.now_ns()
+        let logits = huiyu_ort_ffi.OrtRuntime.run_clipseg_logits(
+            view[0u64], rgb, req.width, req.height, all_ids.view_of(), all_mask.view_of(), phrases.len().to_u32(),
+        )?
+        let mask = huiyu_ort_ffi.OrtRuntime.clipseg_logits_to_mask_native(
+            logits.view_of(), req.width, req.height, req.threshold, req.grow,
+        )?
+        let i_ms = (std.perf.now_ns() - t1).to_f64() / 1_000_000.0
+        (dev_name, l_ms, i_ms, mask)
+    }
+    OrtClipsegRgbOutput {
+        device,
+        load_ms,
+        infer_ms,
+        mask_gray,
+    }
+}
+
+pub layer OrtService.Live: OrtService needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime } {
+    let store: std.sync.Shared<std.sync.Mutex<OrtStore>> = new_ort_store_shared()
+    defer release_ort_store_shared(move store)
+
+    fn status() -> OrtStatusResponse {
+        let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        let async_st = huiyu_ort_ffi.OrtRuntime.async_worker_status()
+        let rt_ver = huiyu_ort_ffi.OrtRuntime.runtime_version_now()
+        std.sync.Shared.with_mutex(store) { mut st =>
+            let ml_view = Vec.view_linear(st.manga_line)
+            let ml_loaded = ml_view.len() > 0u64 || async_st.manga_line_loaded
+            let ml_dev = if ml_view.len() > 0u64 {
+                ml_view[0u64].session.device.as_str()
+            } else if async_st.manga_line_loaded {
+                async_st.manga_line_device.as_str()
+            } else {
+                "unloaded"
+            }
+            let px_view = Vec.view_linear(st.pixai)
+            let px_loaded = px_view.len() > 0u64 || async_st.pixai_loaded
+            let px_dev = if px_view.len() > 0u64 {
+                px_view[0u64].session.device.as_str()
+            } else if async_st.pixai_loaded {
+                async_st.pixai_device.as_str()
+            } else {
+                "unloaded"
+            }
+            let cs_view = Vec.view_linear(st.clipseg)
+            let cs_loaded = cs_view.len() > 0u64 || async_st.clipseg_loaded
+            let cs_dev = if cs_view.len() > 0u64 {
+                cs_view[0u64].session.device.as_str()
+            } else if async_st.clipseg_loaded {
+                async_st.clipseg_device.as_str()
+            } else {
+                "unloaded"
+            }
+            let ver = if !st.ort_version.is_empty() { st.ort_version.clone() } else { rt_ver }
+            OrtStatusResponse {
+                ok: true,
+                ort_version: ver,
+                manga_line_loaded: ml_loaded,
+                manga_line_device: ml_dev,
+                pixai_loaded: px_loaded,
+                pixai_device: px_dev,
+                clipseg_loaded: cs_loaded,
+                clipseg_device: cs_dev,
+                active_leases: stats.active_leases,
+                reserved_lease_bytes: stats.reserved_bytes,
+            }
+        }
+    }
+
+    fn load_pixai_tags_cached(tags_path: str) -> huiyu_ort_ffi.PixaiTags fails { huiyu_ort_ffi.OrtError } {
+        if tags_path.trim().is_empty() {
+            fail huiyu_ort_ffi.OrtError.invalid("tagsPath 不能为空")
+        }
+        std.sync.Shared.with_mutex(store) { mut st =>
+            if st.pixai_tags_path == tags_path {
+                if st.pixai_tags is .Some(t) {
+                    return t.clone()
+                }
+            }
+            let raw_tags = try {
+                std.sys.Fs.read_text(tags_path)?
+            } catch {
+                std.sys.IoError { .. } => fail huiyu_ort_ffi.OrtError.invalid("无法读取 tags.json：${tags_path}")
+                std.Malformed { .. } => fail huiyu_ort_ffi.OrtError.bad_output("tags.json 含非法 UTF-8")
+            }
+            let parsed = huiyu_ort_ffi.parse_pixai_tags_json(raw_tags)?
+            st.pixai_tags = .Some(parsed.clone())
+            st.pixai_tags_path = tags_path.clone()
+            parsed
+        }
+    }
+
+    fn load_clipseg_tokenizer_cached(tok_dir: str) -> huiyu_ort_ffi.ClipBpeTokenizer fails { huiyu_ort_ffi.OrtError } {
+        if tok_dir.trim().is_empty() {
+            fail huiyu_ort_ffi.OrtError.invalid("CLIPSeg 词表目录不能为空")
+        }
+        std.sync.Shared.with_mutex(store) { mut st =>
+            if st.clipseg_tok_dir == tok_dir {
+                if st.clipseg_tok is .Some(t) {
+                    return t.clone()
+                }
+            }
+            let loaded = huiyu_ort_ffi.ClipBpeTokenizer.load_dir(tok_dir)?
+            st.clipseg_tok = .Some(loaded.clone())
+            st.clipseg_tok_dir = tok_dir.clone()
+            loaded
+        }
+    }
+
+    fn run_manga_line(req: OrtMangaLineRequest) -> OrtMangaLineResponse fails { huiyu_ort_ffi.OrtError } {
+        let img = read_png_rgb_from_file(req.image_path)?
+        let pref = parse_ort_ep_pref(req.ep)
+        let key = "${req.model_path}|${req.ep}"
+        let (device, load_ms, infer_ms, gray) = std.sync.Shared.with_mutex(store) { mut st =>
+            let ver = huiyu_ort_ffi.OrtRuntime.init(req.runtime_dir)?
+            if st.ort_version.is_empty() {
+                st.ort_version = ver
+            }
+            let l_ms: f64 = 0.0
+            let need_load = st.manga_line.len() == 0u64 || st.manga_line_key != key
+            if need_load {
+                let prev = std.mem.replace(mut st.manga_line, Vec.new_linear<huiyu_ort_ffi.LeasedOrtSession>())
+                Vec.drain_with(move prev) { move s => huiyu_ort_ffi.OrtRuntime.close_leased(move s) }
+                let t0 = std.perf.now_ns()
+                let sess = huiyu_ort_ffi.OrtRuntime.open_leased(req.model_path, "", pref, 536870912u64)?
+                l_ms = (std.perf.now_ns() - t0).to_f64() / 1_000_000.0
+                st.manga_line.push_linear(move sess)
+                st.manga_line_key = key
+            }
+            let view = Vec.view_linear(st.manga_line)
+            let dev_name = view[0u64].session.device.as_str()
+            let t1 = std.perf.now_ns()
+            let out_gray = huiyu_ort_ffi.OrtRuntime.run_manga_line(view[0u64], img.rgb.view_of(), img.width, img.height)?
+            let i_ms = (std.perf.now_ns() - t1).to_f64() / 1_000_000.0
+            (dev_name, l_ms, i_ms, out_gray)
+        }
+
+        let sum: u64 = 0u64
+        let dark: u64 = 0u64
+        for i in 0u64..gray.len() {
+            let v = gray[i]
+            sum += v.to_u64()
+            if v < 128u8 { dark += 1u64 }
+        }
+        let n_f = gray.len().to_f64()
+        let mean_gray = if gray.len() > 0u64 { sum.to_f64() / n_f } else { 0.0 }
+        let dark_ratio = if gray.len() > 0u64 { dark.to_f64() / n_f } else { 0.0 }
+
+        if !req.out_png_path.trim().is_empty() {
+            let rgb = gray_to_rgb_vec(gray.view_of())
+            let png = try {
+                huiyu_sd_cpp_ffi.encode_rgb8_png(img.width, img.height, rgb.view_of())?
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { message, .. } => fail huiyu_ort_ffi.OrtError.bad_output("线稿 PNG 编码失败：${message}")
+            }
+            try {
+                std.sys.Fs.write(req.out_png_path, png)?
+            } catch {
+                std.sys.IoError { .. } => fail huiyu_ort_ffi.OrtError.runtime("写出线稿 PNG 失败：${req.out_png_path}")
+            }
+        }
+        let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        OrtMangaLineResponse {
+            ok: true,
+            device,
+            width: img.width,
+            height: img.height,
+            load_ms,
+            infer_ms,
+            mean_gray,
+            dark_pixel_ratio: dark_ratio,
+            out_png_path: req.out_png_path.clone(),
+            active_leases: stats.active_leases,
+        }
+    }
+
+    fn run_pixai_tag(req: OrtPixaiTagRequest) -> OrtPixaiTagResponse fails { huiyu_ort_ffi.OrtError } {
+        if req.threshold < 0.01 || req.threshold > 0.99 {
+            fail huiyu_ort_ffi.OrtError.invalid("threshold 须位于 [0.01, 0.99]")
+        }
+        let img = read_png_rgb_from_file(req.image_path)?
+        let pref = parse_ort_ep_pref(req.ep)
+        let key = "${req.model_path}|${req.ep}"
+        let (device, load_ms, infer_ms, ranked) = std.sync.Shared.with_mutex(store) { mut st =>
+            let ver = huiyu_ort_ffi.OrtRuntime.init(req.runtime_dir)?
+            if st.ort_version.is_empty() {
+                st.ort_version = ver
+            }
+            if st.pixai_tags is .None || st.pixai_tags_path != req.tags_path {
+                let raw_tags = try {
+                    std.sys.Fs.read_text(req.tags_path)?
+                } catch {
+                    std.sys.IoError { .. } => fail huiyu_ort_ffi.OrtError.invalid("无法读取 tags.json：${req.tags_path}")
+                    std.Malformed { .. } => fail huiyu_ort_ffi.OrtError.bad_output("tags.json 含非法 UTF-8")
+                }
+                let parsed = huiyu_ort_ffi.parse_pixai_tags_json(raw_tags)?
+                st.pixai_tags = .Some(parsed)
+                st.pixai_tags_path = req.tags_path.clone()
+            }
+            let l_ms: f64 = 0.0
+            let need_load = st.pixai.len() == 0u64 || st.pixai_key != key
+            if need_load {
+                let prev = std.mem.replace(mut st.pixai, Vec.new_linear<huiyu_ort_ffi.LeasedOrtSession>())
+                Vec.drain_with(move prev) { move s => huiyu_ort_ffi.OrtRuntime.close_leased(move s) }
+                let t0 = std.perf.now_ns()
+                let sess = huiyu_ort_ffi.OrtRuntime.open_leased(req.model_path, "", pref, 1610612736u64)?
+                l_ms = (std.perf.now_ns() - t0).to_f64() / 1_000_000.0
+                st.pixai.push_linear(move sess)
+                st.pixai_key = key
+            }
+            let view = Vec.view_linear(st.pixai)
+            let dev_name = view[0u64].session.device.as_str()
+            let t1 = std.perf.now_ns()
+            let logits = huiyu_ort_ffi.OrtRuntime.run_pixai_logits(view[0u64], img.rgb.view_of(), img.width, img.height)?
+            let .Some(tags) = st.pixai_tags else {
+                fail huiyu_ort_ffi.OrtError.runtime("PixAI tags 未加载")
+            }
+            let ranked_res = huiyu_ort_ffi.rank_pixai_logits(tags, logits.view_of(), req.threshold)?
+            let i_ms = (std.perf.now_ns() - t1).to_f64() / 1_000_000.0
+            (dev_name, l_ms, i_ms, ranked_res)
+        }
+
+        let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        OrtPixaiTagResponse {
+            ok: true,
+            device,
+            width: img.width,
+            height: img.height,
+            load_ms,
+            infer_ms,
+            active_leases: stats.active_leases,
+            result: ranked,
+        }
+    }
+
+    fn run_clipseg_mask_rgb(req: OrtClipsegRgbInput, rgb: [u8]) -> OrtClipsegRgbOutput fails { huiyu_ort_ffi.OrtError } {
+        run_clipseg_mask_rgb_with_store(store, req, rgb)?
+    }
+
+    fn run_clipseg_mask(req: OrtClipsegMaskRequest) -> OrtClipsegMaskResponse fails { huiyu_ort_ffi.OrtError } {
+        let img = read_png_rgb_from_file(req.image_path)?
+        let phrases = huiyu_ort_ffi.split_clipseg_phrases(req.prompt)?
+        let out = run_clipseg_mask_rgb_with_store(
+            store,
+            OrtClipsegRgbInput {
+                width: img.width,
+                height: img.height,
+                prompt: req.prompt.clone(),
+                threshold: req.threshold,
+                grow: req.grow,
+                runtime_dir: req.runtime_dir.clone(),
+                model_path: req.model_path.clone(),
+                tokenizer_dir: req.tokenizer_dir.clone(),
+                ep: req.ep.clone(),
+            },
+            img.rgb.view_of(),
+        )?
+        let active: u64 = 0u64
+        for i in 0u64..out.mask_gray.len() {
+            if out.mask_gray[i] > 0u8 { active += 1u64 }
+        }
+        let cov = if out.mask_gray.len() > 0u64 { active.to_f64() / out.mask_gray.len().to_f64() } else { 0.0 }
+        if !req.out_png_path.trim().is_empty() {
+            let rgb_m = gray_to_rgb_vec(out.mask_gray.view_of())
+            let png = try {
+                huiyu_sd_cpp_ffi.encode_rgb8_png(img.width, img.height, rgb_m.view_of())?
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { message, .. } => fail huiyu_ort_ffi.OrtError.bad_output("遮罩 PNG 编码失败：${message}")
+            }
+            try {
+                std.sys.Fs.write(req.out_png_path, png)?
+            } catch {
+                std.sys.IoError { .. } => fail huiyu_ort_ffi.OrtError.runtime("写出遮罩 PNG 失败：${req.out_png_path}")
+            }
+        }
+        let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        OrtClipsegMaskResponse {
+            ok: true,
+            device: out.device,
+            width: img.width,
+            height: img.height,
+            phrases,
+            load_ms: out.load_ms,
+            infer_ms: out.infer_ms,
+            active_pixels: active,
+            coverage_ratio: cov,
+            out_png_path: req.out_png_path.clone(),
+            active_leases: stats.active_leases,
+        }
+    }
+
+    fn unload_all() -> OrtUnloadResponse {
+        let sync_count: u64 = std.sync.Shared.with_mutex(store) { mut st =>
+            let c: u64 = st.manga_line.len() + st.pixai.len() + st.clipseg.len()
+            let ml = std.mem.replace(mut st.manga_line, Vec.new_linear<huiyu_ort_ffi.LeasedOrtSession>())
+            Vec.drain_with(move ml) { move s => huiyu_ort_ffi.OrtRuntime.close_leased(move s) }
+            let px = std.mem.replace(mut st.pixai, Vec.new_linear<huiyu_ort_ffi.LeasedOrtSession>())
+            Vec.drain_with(move px) { move s => huiyu_ort_ffi.OrtRuntime.close_leased(move s) }
+            let cs = std.mem.replace(mut st.clipseg, Vec.new_linear<huiyu_ort_ffi.LeasedOrtSession>())
+            Vec.drain_with(move cs) { move s => huiyu_ort_ffi.OrtRuntime.close_leased(move s) }
+            st.manga_line_key = ""
+            st.pixai_key = ""
+            st.clipseg_key = ""
+            c
+        }
+        let async_unloaded: u64 = 0u64
+        let async_st = huiyu_ort_ffi.OrtRuntime.async_worker_status()
+        if async_st.manga_line_loaded || async_st.pixai_loaded || async_st.clipseg_loaded {
+            let jid_opt: Option<u64> = try {
+                .Some(huiyu_ort_ffi.OrtRuntime.submit_unload_async()?)
+            } catch {
+                huiyu_ort_ffi.OrtError { .. } => .None
+            }
+            if jid_opt is .Some(jid) {
+                let _ = huiyu_ort_ffi.OrtRuntime.wait_async(jid, 5000u32)
+                let p = huiyu_ort_ffi.OrtRuntime.poll_async(jid)
+                if p.state.is_terminal() {
+                    async_unloaded = p.payload_len
+                    huiyu_ort_ffi.OrtRuntime.discard_async(jid)
+                }
+            }
+        }
+        let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        OrtUnloadResponse {
+            ok: true,
+            unloaded_sessions: sync_count + async_unloaded,
+            active_leases: stats.active_leases,
+            reserved_lease_bytes: stats.reserved_bytes,
+        }
+    }
+}
+
+pub fn register_ort_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Get, "/api/ort/status", ROUTE_ORT_STATUS)?
+    b.add_with_plan(.Post, "/api/ort/manga-line", ROUTE_ORT_MANGA_LINE, http.BodyPlan.Worker {})?
+    b.add_with_plan(.Post, "/api/ort/pixai-tag", ROUTE_ORT_PIXAI_TAG, http.BodyPlan.Worker {})?
+    b.add(.Post, "/api/ort/unload", ROUTE_ORT_UNLOAD)?
+}
+
+pub fn handle_ort_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, OrtService } {
+    if meta.route_id == ROUTE_ORT_STATUS {
+        return .Some(.Reply(http.Response.json(200u16, OrtService.status())))
+    }
+    if meta.route_id == ROUTE_ORT_UNLOAD {
+        return .Some(.Reply(http.Response.json(200u16, OrtService.unload_all())))
+    }
+    if meta.route_id == ROUTE_ORT_MANGA_LINE {
+        let parsed = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<OrtMangaLineRequest>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid manga-line request")))
+        }
+        let filled = OrtMangaLineRequest {
+            image_path: parsed.image_path,
+            out_png_path: parsed.out_png_path,
+            runtime_dir: resolve_ort_runtime_dir(parsed.runtime_dir),
+            model_path: resolve_manga_line_model_path(parsed.model_path),
+            ep: parsed.ep,
+        }
+        let resp = try {
+            OrtService.run_manga_line(filled)?
+        } catch {
+            huiyu_ort_ffi.OrtError { status, code, message } => return .Some(.Reply(http.Response.error_json(status, code, message)))
+        }
+        return .Some(.Reply(http.Response.json(200u16, resp)))
+    }
+    if meta.route_id == ROUTE_ORT_PIXAI_TAG {
+        let parsed = try {
+            let s = std.text.from_utf8_slice(req.body_bytes())?
+            std.json.decode<OrtPixaiTagRequest>(s)?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid pixai-tag request")))
+        }
+        let ppaths = resolve_pixai_model_paths(PixaiPathQuery {
+            model_path: parsed.model_path,
+            tags_path: parsed.tags_path,
+        })
+        let filled = OrtPixaiTagRequest {
+            image_path: parsed.image_path,
+            threshold: parsed.threshold,
+            runtime_dir: resolve_ort_runtime_dir(parsed.runtime_dir),
+            model_path: ppaths.model_path,
+            tags_path: ppaths.tags_path,
+            ep: parsed.ep,
+        }
+        let resp = try {
+            OrtService.run_pixai_tag(filled)?
+        } catch {
+            huiyu_ort_ffi.OrtError { status, code, message } => return .Some(.Reply(http.Response.error_json(status, code, message)))
+        }
+        return .Some(.Reply(http.Response.json(200u16, resp)))
+    }
+    .None
+}
+
+/// Real-hardware ONNX Runtime benchmark: MangaLine (DirectML vs CPU) + PixAI Tagger v1.0 (WebGPU D3D12 vs CPU).
+pub fn run_ort_bench(
+    image_path: str,
+    out_line_png: str,
+) -> str needs { std.sys.Env, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime } fails { huiyu_ort_ffi.OrtError } {
+    let models_root = std.sys.Env.var("HUIYU_MODELS_DIR") ?? "E:\\code\\2\\lora\\AI\\inference\\models"
+    let rt_dir = std.path.join(std.path.join(models_root, "_runners"), "onnxruntime")
+    let ml_model = std.path.join(std.path.join(models_root, "manga-line-extraction"), "line-fp32.onnx")
+    let ai_ws = match parent_dir_any(models_root) {
+        .Some(inf_d) => parent_dir_any(inf_d) ?? "E:\\code\\2\\lora\\AI"
+        .None => "E:\\code\\2\\lora\\AI"
+    }
+    let px_model = std.path.join(std.path.join(ai_ws, "PixAI"), "onnx/model.onnx")
+    let px_tags = std.path.join(std.path.join(ai_ws, "PixAI"), "onnx/tags.json")
+    let before = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+    let ver = huiyu_ort_ffi.OrtRuntime.init(rt_dir)?
+    let img = read_png_rgb_from_file(image_path)?
+
+    // 1. MangaLine DirectML cold load + warmup + 3 warm runs
+    let (ml_dml_load_ms, ml_dml_dev, ml_dml_ms, ml_dml_out) = {
+        let t_ml_load = std.perf.now_ns()
+        let ml_dml = huiyu_ort_ffi.OrtRuntime.open_leased(ml_model, "", .DirectMlThenCpu, 536870912u64)?
+        defer huiyu_ort_ffi.OrtRuntime.close_leased(move ml_dml)
+        let load_ms = (std.perf.now_ns() - t_ml_load).to_f64() / 1_000_000.0
+        let dev = ml_dml.session.device.as_str()
+        let out = huiyu_ort_ffi.OrtRuntime.run_manga_line(ml_dml, img.rgb.view_of(), img.width, img.height)?
+        let samples = Vec.with_capacity<u64>(3u64)
+        for _i in 0u64..3u64 {
+            let t0 = std.perf.now_ns()
+            out = huiyu_ort_ffi.OrtRuntime.run_manga_line(ml_dml, img.rgb.view_of(), img.width, img.height)?
+            samples.push(std.perf.now_ns() - t0)
+        }
+        samples.sort()
+        (load_ms, dev, samples[1u64].to_f64() / 1_000_000.0, out)
+    }
+
+    // 1b. MangaLine CPU reference check (pixel max_diff vs DirectML)
+    let (ml_cpu_ms, ml_cpu_out) = {
+        let ml_cpu = huiyu_ort_ffi.OrtRuntime.open_leased(ml_model, "", .CpuOnly, 0u64)?
+        defer huiyu_ort_ffi.OrtRuntime.close_leased(move ml_cpu)
+        let t_ml_cpu = std.perf.now_ns()
+        let out = huiyu_ort_ffi.OrtRuntime.run_manga_line(ml_cpu, img.rgb.view_of(), img.width, img.height)?
+        ((std.perf.now_ns() - t_ml_cpu).to_f64() / 1_000_000.0, out)
+    }
+
+    let ml_max_diff: u64 = 0u64
+    let ml_sum: u64 = 0u64
+    for i in 0u64..ml_dml_out.len() {
+        let a = ml_dml_out[i].to_u64()
+        let b = ml_cpu_out[i].to_u64()
+        let d = if a >= b { a - b } else { b - a }
+        if d > ml_max_diff { ml_max_diff = d }
+        ml_sum += a
+    }
+    let ml_mean = ml_sum.to_f64() / ml_dml_out.len().to_f64()
+
+    if !out_line_png.is_empty() {
+        let rgb = gray_to_rgb_vec(ml_dml_out.view_of())
+        let png = try {
+            huiyu_sd_cpp_ffi.encode_rgb8_png(img.width, img.height, rgb.view_of())?
+        } catch {
+            huiyu_sd_cpp_ffi.SdError { message, .. } => fail huiyu_ort_ffi.OrtError.bad_output(message)
+        }
+        try {
+            std.sys.Fs.write(out_line_png, png)?
+        } catch {
+            std.sys.IoError { .. } => fail huiyu_ort_ffi.OrtError.runtime("写出基准线稿 PNG 失败：${out_line_png}")
+        }
+    }
+
+    // 2. PixAI Tagger v1.0 (30,877 classes, WebGPU D3D12)
+    let t_tags = std.perf.now_ns()
+    let raw_tags = try {
+        std.sys.Fs.read_text(px_tags)?
+    } catch {
+        std.sys.IoError { .. } => fail huiyu_ort_ffi.OrtError.invalid("无法读取 PixAI tags.json")
+        std.Malformed { .. } => fail huiyu_ort_ffi.OrtError.bad_output("PixAI tags.json 含非法 UTF-8")
+    }
+    let tags = huiyu_ort_ffi.parse_pixai_tags_json(raw_tags)?
+    let tags_parse_ms = (std.perf.now_ns() - t_tags).to_f64() / 1_000_000.0
+
+    let (px_load_ms, px_dev, px_ms, px_logits) = {
+        let t_px_load = std.perf.now_ns()
+        let px_gpu = huiyu_ort_ffi.OrtRuntime.open_leased(px_model, "", .WebGpuThenCpu, 1610612736u64)?
+        defer huiyu_ort_ffi.OrtRuntime.close_leased(move px_gpu)
+        let load_ms = (std.perf.now_ns() - t_px_load).to_f64() / 1_000_000.0
+        let dev = px_gpu.session.device.as_str()
+        let logits = huiyu_ort_ffi.OrtRuntime.run_pixai_logits(px_gpu, img.rgb.view_of(), img.width, img.height)?
+        let samples = Vec.with_capacity<u64>(3u64)
+        for _j in 0u64..3u64 {
+            let t0 = std.perf.now_ns()
+            logits = huiyu_ort_ffi.OrtRuntime.run_pixai_logits(px_gpu, img.rgb.view_of(), img.width, img.height)?
+            samples.push(std.perf.now_ns() - t0)
+        }
+        samples.sort()
+        (load_ms, dev, samples[1u64].to_f64() / 1_000_000.0, logits)
+    }
+
+    let t_rank = std.perf.now_ns()
+    let ranked = huiyu_ort_ffi.rank_pixai_logits(tags, px_logits.view_of(), 0.35)?
+    let rank_ms = (std.perf.now_ns() - t_rank).to_f64() / 1_000_000.0
+
+    let top5 = ""
+    let show_n = if ranked.tags.len() < 8u64 { ranked.tags.len() } else { 8u64 }
+    for k in 0u64..show_n {
+        if k > 0u64 { top5.push(",") }
+        top5.push(ranked.tags[k])
+    }
+
+    let after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+    let lease_ok = after.active_leases == before.active_leases && after.reserved_bytes == before.reserved_bytes
+
+    "BLOOD_ORT_BENCH ort=${ver} img=${img.width}x${img.height} lease_ok=${lease_ok}\n  MANGALINE ep=${ml_dml_dev} load_ms=${ml_dml_load_ms} warm_ms=${ml_dml_ms} cpu_ms=${ml_cpu_ms} dml_vs_cpu_max_diff=${ml_max_diff} mean_gray=${ml_mean}\n  PIXAI ep=${px_dev} tags_parse_ms=${tags_parse_ms} load_ms=${px_load_ms} warm_ms=${px_ms} rank_ms=${rank_ms} general_cnt=${ranked.tags.len()} char_cnt=${ranked.character_tags.len()} rating_g=${ranked.rating.general} top8=[${top5}]\n"
+}

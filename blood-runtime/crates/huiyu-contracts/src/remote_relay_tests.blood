@@ -1,0 +1,53 @@
+namespace huiyu_contracts
+
+test "remote client kind and fine-grained scopes" {
+    assert(normalize_remote_client_kind("") == .Some("custom"))
+    assert(normalize_remote_client_kind("muse") == .Some("muse"))
+    assert(normalize_remote_client_kind("grok-bot") == .Some("grok-bot"))
+    assert(normalize_remote_client_kind("cli") == .Some("cli"))
+    assert(normalize_remote_client_kind("qq-bot") == .None)
+
+    let def = normalize_remote_scopes([]) ?? []
+    assert(remote_scopes_satisfy(def.view_of(), "read"))
+    assert(remote_scopes_satisfy(def.view_of(), "draw"))
+    assert(remote_scopes_satisfy(def.view_of(), "chat"))
+    assert(!remote_scopes_satisfy(def.view_of(), "admin"))
+
+    let admin_only = normalize_remote_scopes(["admin"]) ?? []
+    assert(remote_scopes_satisfy(admin_only.view_of(), "draw"))
+    assert(remote_scopes_satisfy(admin_only.view_of(), "video"))
+
+    assert(normalize_remote_scopes(["read", "bogus"]) == .None)
+}
+
+test "remote request key, bearer parser, constant-time eq, and masking" {
+    assert(validate_remote_request_key("req-grok-2026_01:abc.1"))
+    assert(!validate_remote_request_key(""))
+    assert(!validate_remote_request_key("bad/../key"))
+    assert(!validate_remote_request_key("has space"))
+
+    assert(parse_bearer_token("Bearer hy_rem_secret123") == .Some("hy_rem_secret123"))
+    assert(parse_bearer_token("bearer   tok-xyz ") == .Some("tok-xyz"))
+    assert(parse_bearer_token("Basic abc") == .None)
+    assert(parse_bearer_token("Bearer   ") == .None)
+
+    assert(constant_time_eq_str("abcdef0123", "abcdef0123"))
+    assert(!constant_time_eq_str("abcdef0123", "abcdef0124"))
+    assert(!constant_time_eq_str("abc", "abcd"))
+
+    assert(mask_remote_token("hy_rem_1234567890abcd") == "hy_rem...abcd")
+    assert(mask_remote_token("short") == "****")
+    assert(mask_remote_token("") == "")
+}
+
+test "tunnel managed hostname validation and trycloudflare url extraction" {
+    assert(is_valid_managed_tunnel_hostname("play.huiyu.example.com"))
+    assert(!is_valid_managed_tunnel_hostname("foo.trycloudflare.com"))
+    assert(!is_valid_managed_tunnel_hostname("localhost"))
+    assert(!is_valid_managed_tunnel_hostname("https://play.example.com"))
+    assert(!is_valid_managed_tunnel_hostname("play.example.com:8443"))
+
+    let sample = "2026-12-29T10:00:02Z INF |  https://bright-meadow-42.trycloudflare.com  |"
+    assert(extract_trycloudflare_url(sample) == .Some("https://bright-meadow-42.trycloudflare.com"))
+    assert(extract_trycloudflare_url("no url here") == .None)
+}

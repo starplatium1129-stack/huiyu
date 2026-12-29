@@ -1,0 +1,58 @@
+namespace huiyu_doc_check
+
+test "markdown_heading_slugs handles Chinese headings, inline formatting, links, and duplicates" {
+    let md = "# Hello `World`!\n## 1. 性能与基准 [链接](a.md)\n## 重复标题\n## 重复标题\n```\n# Ignored Heading\n```\n"
+    let slugs = markdown_heading_slugs(md)
+    assert(slugs.contains("hello-world"))
+    assert(slugs.contains("1-性能与基准-链接"))
+    assert(slugs.contains("重复标题"))
+    assert(slugs.contains("重复标题-1"))
+    assert(!slugs.contains("ignored-heading"))
+}
+
+test "byte scanners extract env vars, npm/wf commands, code paths, and placeholder hrefs" {
+    let code = std.bytes.of_str("const a = process.env.AICS_DESKTOP_TOKEN; const b = HUIYU_ANIMA_SAVE_OVERLAP; const bad = AICS_AB;")
+    let vars = scan_env_vars_bytes(code.view_of())
+    assert(vars.len() == 2u64 && vars[0] == "AICS_DESKTOP_TOKEN" && vars[1] == "HUIYU_ANIMA_SAVE_OVERLAP")
+
+    let scripts = Vec.new<str>()
+    let wfs = Vec.new<str>()
+    extract_npm_and_wf("Run npm run build and npm run wf -- docs:check now.", mut scripts, mut wfs)
+    assert(scripts.len() == 2u64 && scripts[0] == "build" && scripts[1] == "wf")
+    assert(wfs.len() == 1u64 && wfs[0] == "docs:check")
+
+    let paths = extract_code_paths("See `scripts/workflow.ts` and runtime-rs/src/main.rs:12-20 now")
+    assert(paths.len() == 2u64 && paths[0] == "scripts/workflow.ts" && paths[1] == "runtime-rs/src/main.rs")
+
+    assert(has_placeholder_href("<a href=\"#\">x</a>"))
+    assert(!has_placeholder_href("<a href=\"#section\">x</a>"))
+}
+
+test "run_doc_check detects broken links, anchors, unknown scripts/env vars, and oversized AGENTS.md" {
+    provide { std.sys.SystemFs, std.sys.SystemEnv, std.sys.SystemProcess } {
+        let tmp = std.r#test.TempDir.with_prefix("huiyu-doc-check-")?
+        defer { let _ = try tmp.close() }
+        let r = tmp.path()
+        std.sys.Fs.make_dir_all("${r}/docs")?
+        std.sys.Fs.make_dir_all("${r}/src/router")?
+        std.sys.Fs.make_dir_all("${r}/scripts")?
+
+        std.sys.write_text("${r}/package.json", "{\"version\":\"0.2.6\",\"scripts\":{\"build\":\"vite\"}}")?
+        std.sys.write_text("${r}/src/router/index.ts", "export const routes = [{ path: '/home' }]")?
+        std.sys.write_text("${r}/scripts/workflow.ts", "const WF = { 'check': { cmd: [] } }")?
+        std.sys.write_text("${r}/docs/redirects.json", "{}")?
+        std.sys.write_text("${r}/docs/INDEX.md", "# Docs Index\nSee [Guide](guide.md#intro) and [Home](/home).\n")?
+        std.sys.write_text("${r}/docs/guide.md", "# Intro\nRun `npm run build` and `npm run missing_script` and `npm run wf -- badwf`.\nRef `AICS_GHOST_VAR` and [Missing](nope.md) and [BadAnchor](#no-such-anchor).\n<a href=\"#\">dead</a>\n")?
+
+        // Clean check passes when errors are absent on a clean copy; here we expect all 5 synthetic faults
+        let rep = run_doc_check(r)
+        assert(rep.files_count == 2u64)
+        let joined = std.text.join(rep.errors, "\n")
+        assert(joined.contains("nope.md"))
+        assert(joined.contains("no-such-anchor"))
+        assert(joined.contains("missing_script"))
+        assert(joined.contains("badwf"))
+        assert(joined.contains("AICS_GHOST_VAR"))
+        assert(joined.contains("href=\"#\""))
+    }
+}

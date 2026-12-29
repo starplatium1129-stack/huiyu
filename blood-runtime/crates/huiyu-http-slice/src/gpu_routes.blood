@@ -1,0 +1,823 @@
+namespace huiyu_http_slice
+
+// GPU/VRAM scheduler telemetry, linear VramLease job lifecycle, live non-blocking SSE
+// progress fan-out (`http.Outcome.Sse` + `http.SseHub`), and lock-free atomic cancellation.
+// Zero `ffi` declarations here: all native calls flow through `huiyu_gpu_ffi.GpuRuntime`.
+
+const ROUTE_VRAM_SCHEDULER: u32 = 10001u32
+const ROUTE_GPU_JOBS_START: u32 = 10002u32
+const ROUTE_GPU_JOB_STATUS: u32 = 10003u32
+const ROUTE_GPU_JOB_EVENTS: u32 = 10004u32
+const ROUTE_GPU_JOB_CANCEL_DEL: u32 = 10005u32
+const ROUTE_GPU_JOB_CANCEL_POST: u32 = 10006u32
+
+@derive(std.Json, Copy, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct HostMemoryWire {
+    pub total_phys_bytes: u64
+    pub avail_phys_bytes: u64
+    pub avail_commit_bytes: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VramResidentsWire {
+    pub upscaler: bool
+    pub standby_worker: bool
+    pub voice: Option<str>
+    pub interrogate_gpu: bool
+    pub llama: bool
+    pub comfy: bool
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VramPlanWire {
+    pub evict: Vec<str>
+    pub allow_background: bool
+    pub voice_host_headroom: bool
+    pub voice_coexist_launch_ok: bool
+    pub voice_coexist_keep_ok: bool
+}
+
+/// Matches `runtime-rs/src/control/inference.rs` `GET /api/control/vram-scheduler` JSON contract,
+/// enriched with live device metadata, linear lease accounting, and `huiyu_control` plan preview.
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct VramSchedulerResponse {
+    pub ok: bool
+    pub total_vram_bytes: Option<u64>
+    pub free_vram_bytes: Option<u64>
+    pub host: Option<HostMemoryWire>
+    pub residents: VramResidentsWire
+    pub device_name: str
+    pub pci_bus_id: str
+    pub driver_version: i32
+    pub active_leases: u64
+    pub reserved_lease_bytes: u64
+    pub plan: VramPlanWire
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct StartGpuJobRequest {
+    pub total_steps: u32 = 20u32
+    pub step_ms: u32 = 50u32
+    pub reserved_bytes: u64 = 536870912u64
+    pub required_free_bytes: u64 = 0u64
+    pub is_foreground: bool = true
+    pub allow_voice_coexist: bool = true
+    pub llama_active: bool = false
+    pub comfy_active: bool = false
+    pub upscaler_resident: bool = false
+    pub standby_worker_resident: bool = false
+    pub voice_resident: Option<str> = .None
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct StartGpuJobResponse {
+    pub ok: bool
+    pub job_id: str
+    pub lease_id: u64
+    pub total_steps: u64
+    pub vram_free_bytes: Option<u64>
+    pub evict: Vec<str>
+    pub active_leases: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct GpuJobSnapshotWire {
+    pub ok: bool
+    pub job_id: str
+    pub lease_id: u64
+    pub state: str
+    pub current_step: u64
+    pub total_steps: u64
+    pub cancel_requested: bool
+    pub elapsed_us: u64
+    pub cancel_latency_us: u64
+    pub vram_free_start: u64
+    pub vram_free_last: u64
+    pub lease_released: bool
+    pub active_leases: u64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct CancelGpuJobResponse {
+    pub ok: bool
+    pub job_id: str
+    pub cancel_requested: bool
+}
+
+pub linear struct ActiveGpuJob {
+    pub job_id: str
+    pub lease_id: u64
+    pub job: huiyu_gpu_ffi.NativeJob
+    pub lease: huiyu_gpu_ffi.VramLease
+    pub last_step: u64
+}
+
+pub linear struct GpuJobStore {
+    pub active: Vec<ActiveGpuJob>
+    pub finished: Map<str, GpuJobSnapshotWire>
+    pub next_seq: u64
+}
+
+pub struct SseDispatch {
+    pub topic: str
+    pub frame: http.SseFrame
+}
+
+priv fn parse_voice_kind(raw: Option<str>) -> Option<huiyu_control.VoiceCoexistKind> {
+    match raw {
+        .Some(s) => {
+            if s == "gpt-sovits" {
+                .Some(.GptSoVits)
+            } else if s == "voxcpm2-compact" {
+                .Some(.VoxCpm2Compact)
+            } else if s == "irodori" {
+                .Some(.Irodori)
+            } else if s == "voxcpm2" {
+                .Some(.VoxCpm2)
+            } else {
+                .None
+            }
+        }
+        .None => .None
+    }
+}
+
+priv fn format_voice_kind(kind: Option<huiyu_control.VoiceCoexistKind>) -> Option<str> {
+    match kind {
+        .Some(k) => match k {
+            .GptSoVits => .Some("gpt-sovits")
+            .VoxCpm2Compact => .Some("voxcpm2-compact")
+            .Irodori => .Some("irodori")
+            .VoxCpm2 => .Some("voxcpm2")
+        }
+        .None => .None
+    }
+}
+
+priv fn evict_names(evict: [huiyu_control.VramConsumer]) -> Vec<str> {
+    let out = Vec.with_capacity<str>(evict.len())
+    for i in 0u64..evict.len() {
+        out.push(huiyu_gpu_ffi.consumer_name(evict[i]))
+    }
+    out
+}
+
+priv fn job_topic(job_id: str) -> str {
+    "gpu-job:${job_id}"
+}
+
+priv fn make_job_wire(
+    job_id: str,
+    lease_id: u64,
+    snap: huiyu_gpu_ffi.JobProgressSnapshot,
+    lease_released: bool,
+    active_leases: u64,
+) -> GpuJobSnapshotWire {
+    GpuJobSnapshotWire {
+        ok: true,
+        job_id: job_id.clone(),
+        lease_id,
+        state: snap.state.as_str(),
+        current_step: snap.current_step,
+        total_steps: snap.total_steps,
+        cancel_requested: snap.cancel_requested,
+        elapsed_us: snap.elapsed_us,
+        cancel_latency_us: snap.cancel_latency_us,
+        vram_free_start: snap.vram_free_start,
+        vram_free_last: snap.vram_free_last,
+        lease_released,
+        active_leases,
+    }
+}
+
+priv fn wire_to_sse_frame(wire: GpuJobSnapshotWire) -> http.SseFrame {
+    let event = if wire.state == "completed" {
+        "done"
+    } else if wire.state == "cancelled" {
+        "cancelled"
+    } else {
+        "progress"
+    }
+    http.SseFrame {
+        event,
+        id: "${wire.job_id}-${wire.current_step}-${wire.state}",
+        data: std.json.encode(wire),
+    }
+}
+
+priv fn drop_gpu_job_store(move store: GpuJobStore) needs { huiyu_gpu_ffi.GpuRuntime } {
+    let GpuJobStore { active, finished: _, next_seq: _ } = store
+    Vec.drain_with(move active) { move entry =>
+        let ActiveGpuJob { job_id: _, lease_id: _, job, lease, last_step: _ } = entry
+        huiyu_gpu_ffi.NativeJob.close(move job)
+        huiyu_gpu_ffi.VramLease.release(move lease)
+    }
+}
+
+priv fn new_gpu_job_shared() -> std.sync.Shared<std.sync.Mutex<GpuJobStore>> {
+    std.sync.Shared.new_mutex(GpuJobStore {
+        active: Vec.new_linear<ActiveGpuJob>(),
+        finished: Map.new<str, GpuJobSnapshotWire>(),
+        next_seq: 1u64,
+    })
+}
+
+priv fn release_gpu_job_shared(move shared: std.sync.Shared<std.sync.Mutex<GpuJobStore>>) needs { huiyu_gpu_ffi.GpuRuntime } {
+    std.sync.Shared.release_mutex_with(move shared) { move store =>
+        drop_gpu_job_store(move store)
+    }
+}
+
+/// Manages active native GPU jobs (`linear struct NativeJob` + `linear struct VramLease`)
+/// safely across HTTP request handlers and periodic reactor ticks.
+pub service GpuJobService {
+    fn start(req: StartGpuJobRequest) -> StartGpuJobResponse fails { huiyu_gpu_ffi.GpuError }
+    fn get_status(job_id: str) -> Option<GpuJobSnapshotWire>
+    fn cancel(job_id: str) -> bool
+    fn wait_job(job_id: str, timeout_ms: u32) -> bool
+    fn poll_and_collect_events() -> Vec<SseDispatch>
+}
+
+pub layer GpuJobService.Live: GpuJobService needs { huiyu_gpu_ffi.GpuRuntime } {
+    let state: std.sync.Shared<std.sync.Mutex<GpuJobStore>> = new_gpu_job_shared()
+    defer release_gpu_job_shared(move state)
+
+    fn start(req: StartGpuJobRequest) -> StartGpuJobResponse fails { huiyu_gpu_ffi.GpuError } {
+        let total_steps = if req.total_steps == 0u32 { 1u32 } else if req.total_steps > 500u32 { 500u32 } else { req.total_steps }
+        let step_ms = if req.step_ms > 5000u32 { 5000u32 } else { req.step_ms }
+        let voice_resident = parse_voice_kind(req.voice_resident)
+        let residents = huiyu_control.VramResidentState {
+            upscaler_resident: req.upscaler_resident,
+            standby_worker_resident: req.standby_worker_resident,
+            voice_resident,
+            llama_active: req.llama_active,
+            comfy_active: req.comfy_active,
+        }
+        let demand = huiyu_control.VramDemand {
+            required_free_bytes: req.required_free_bytes,
+            allow_voice_coexist: req.allow_voice_coexist,
+            native_only: true,
+            is_foreground: req.is_foreground,
+        }
+
+        let planned = huiyu_gpu_ffi.plan_and_acquire_lease(
+            0i32,
+            .Comfy,
+            req.reserved_bytes,
+            residents,
+            demand,
+        )?
+        let (lease, snapshot, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+        let lease_id = lease.id()
+
+        let job = try {
+            huiyu_gpu_ffi.GpuRuntime.start_job(total_steps, step_ms, 0i32)?
+        } catch {
+            err => {
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                fail err
+            }
+        }
+
+        let job_id = std.sync.Shared.with_mutex(state) { mut s =>
+            let seq = s.next_seq
+            s.next_seq = seq + 1u64
+            let id = "gpu_${seq}"
+            Vec.push_linear(mut s.active, ActiveGpuJob {
+                job_id: id.clone(),
+                lease_id,
+                job: move job,
+                lease: move lease,
+                last_step: 0u64,
+            })
+            id
+        }
+
+        let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        StartGpuJobResponse {
+            ok: true,
+            job_id,
+            lease_id,
+            total_steps: total_steps.to_u64(),
+            vram_free_bytes: snapshot.free_vram,
+            evict: evict_names(plan.evict.view_of()),
+            active_leases: stats.active_leases,
+        }
+    }
+
+    fn get_status(job_id: str) -> Option<GpuJobSnapshotWire> {
+        let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        std.sync.Shared.with_mutex(state) { mut s =>
+            let view_active = Vec.view_linear(s.active)
+            for i in 0u64..view_active.len() {
+                if view_active[i].job_id == job_id {
+                    let polled: Option<huiyu_gpu_ffi.JobProgressSnapshot> = try {
+                        .Some(huiyu_gpu_ffi.NativeJob.poll(view_active[i].job)?)
+                    } catch {
+                        huiyu_gpu_ffi.GpuError { .. } => .None
+                    }
+                    if polled is .Some(snap) {
+                        return .Some(make_job_wire(
+                            view_active[i].job_id,
+                            view_active[i].lease_id,
+                            snap,
+                            false,
+                            stats.active_leases,
+                        ))
+                    }
+                }
+            }
+            s.finished.lookup(job_id)
+        }
+    }
+
+    fn cancel(job_id: str) -> bool {
+        std.sync.Shared.with_mutex(state) { mut s =>
+            let view_active = Vec.view_linear(s.active)
+            for i in 0u64..view_active.len() {
+                if view_active[i].job_id == job_id {
+                    return huiyu_gpu_ffi.NativeJob.cancel(view_active[i].job)
+                }
+            }
+            false
+        }
+    }
+
+    fn wait_job(job_id: str, timeout_ms: u32) -> bool {
+        std.sync.Shared.with_mutex(state) { mut s =>
+            let view_active = Vec.view_linear(s.active)
+            for i in 0u64..view_active.len() {
+                if view_active[i].job_id == job_id {
+                    return huiyu_gpu_ffi.NativeJob.wait(view_active[i].job, timeout_ms)
+                }
+            }
+            true
+        }
+    }
+
+    fn poll_and_collect_events() -> Vec<SseDispatch> {
+        std.sync.Shared.with_mutex(state) { mut s =>
+            if Vec.is_empty_linear(s.active) {
+                return Vec.new<SseDispatch>()
+            }
+            let out: Vec<SseDispatch> = Vec.new<SseDispatch>()
+            let draining = std.mem.replace(mut s.active, Vec.new_linear<ActiveGpuJob>())
+
+            Vec.drain_with(move draining) { move entry =>
+                let ActiveGpuJob { job_id, lease_id, job, lease, last_step } = entry
+                let polled: Option<huiyu_gpu_ffi.JobProgressSnapshot> = try {
+                    .Some(huiyu_gpu_ffi.NativeJob.poll(job)?)
+                } catch {
+                    huiyu_gpu_ffi.GpuError { .. } => .None
+                }
+                match polled {
+                    .Some(snap) => {
+                        if snap.state != .Running {
+                            // Terminal state: immediately close Win32 worker & release linear VramLease.
+                            huiyu_gpu_ffi.NativeJob.close(move job)
+                            huiyu_gpu_ffi.VramLease.release(move lease)
+                            let stats_after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+                            let wire = make_job_wire(
+                                job_id,
+                                lease_id,
+                                snap,
+                                true,
+                                stats_after.active_leases,
+                            )
+                            let frame = wire_to_sse_frame(wire)
+                            let wire_stored = make_job_wire(
+                                job_id,
+                                lease_id,
+                                snap,
+                                true,
+                                stats_after.active_leases,
+                            )
+                            s.finished.insert(job_id.clone(), move wire_stored)
+                            out.push(SseDispatch { topic: job_topic(job_id), frame })
+                        } else {
+                            let next_step = if snap.current_step != last_step {
+                                let stats_now = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+                                let wire = make_job_wire(
+                                    job_id,
+                                    lease_id,
+                                    snap,
+                                    false,
+                                    stats_now.active_leases,
+                                )
+                                out.push(SseDispatch {
+                                    topic: job_topic(job_id),
+                                    frame: wire_to_sse_frame(wire),
+                                })
+                                snap.current_step
+                            } else {
+                                last_step
+                            }
+                            Vec.push_linear(mut s.active, ActiveGpuJob {
+                                job_id,
+                                lease_id,
+                                job: move job,
+                                lease: move lease,
+                                last_step: next_step,
+                            })
+                        }
+                    }
+                    .None => {
+                        huiyu_gpu_ffi.NativeJob.close(move job)
+                        huiyu_gpu_ffi.VramLease.release(move lease)
+                    }
+                }
+            }
+            out
+        }
+    }
+}
+
+priv fn parse_query_u64(query: str, key: str, fallback: u64) -> u64 {
+    if query.is_empty() {
+        return fallback
+    }
+    let parts = query.split("&")
+    let prefix = "${key}="
+    for i in 0u64..parts.len() {
+        if parts[i].starts_with(prefix) {
+            let val = parts[i][prefix.len()..parts[i].len()]
+            return std.num.parse_u64(val) ?? fallback
+        }
+    }
+    fallback
+}
+
+priv fn parse_query_str(query: str, key: str) -> Option<str> {
+    if query.is_empty() {
+        return .None
+    }
+    let parts = query.split("&")
+    let prefix = "${key}="
+    for i in 0u64..parts.len() {
+        if parts[i].starts_with(prefix) {
+            let val = parts[i][prefix.len()..parts[i].len()]
+            if !val.is_empty() {
+                return .Some(val.clone())
+            }
+        }
+    }
+    .None
+}
+
+priv fn parse_query_bool(query: str, key: str) -> bool {
+    match parse_query_str(query, key) {
+        .Some(v) => v == "1" || v == "true"
+        .None => false
+    }
+}
+
+pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs { huiyu_gpu_ffi.GpuRuntime } {
+    let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let host_opt = huiyu_gpu_ffi.GpuRuntime.host_memory()
+    let snapshot = huiyu_control.InferenceMemorySnapshot {
+        total_vram: dev.total_vram,
+        free_vram: dev.free_vram,
+        host: host_opt,
+    }
+    let voice_kind = parse_voice_kind(parse_query_str(query, "voice"))
+    let residents = huiyu_control.VramResidentState {
+        upscaler_resident: parse_query_bool(query, "upscaler"),
+        standby_worker_resident: parse_query_bool(query, "standbyWorker"),
+        interrogate_gpu_resident: parse_query_bool(query, "interrogateGpu"),
+        voice_resident: voice_kind,
+        llama_active: parse_query_bool(query, "llama"),
+        comfy_active: parse_query_bool(query, "comfy"),
+    }
+    let required_free_bytes = parse_query_u64(query, "requiredFreeBytes", 0u64)
+    let is_foreground = !parse_query_bool(query, "background")
+    let plan = huiyu_control.plan_reclamation(
+        snapshot,
+        residents,
+        huiyu_control.VramDemand {
+            required_free_bytes,
+            allow_voice_coexist: true,
+            native_only: true,
+            is_foreground,
+        },
+    )
+    let probe_voice = voice_kind ?? .GptSoVits
+    let stats = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+
+    VramSchedulerResponse {
+        ok: true,
+        total_vram_bytes: dev.total_vram,
+        free_vram_bytes: dev.free_vram,
+        host: match host_opt {
+            .Some(h) => .Some(HostMemoryWire {
+                total_phys_bytes: h.total_phys,
+                avail_phys_bytes: h.avail_phys,
+                avail_commit_bytes: h.avail_commit,
+            })
+            .None => .None
+        },
+        residents: VramResidentsWire {
+            upscaler: residents.upscaler_resident,
+            standby_worker: residents.standby_worker_resident,
+            voice: format_voice_kind(residents.voice_resident),
+            interrogate_gpu: residents.interrogate_gpu_resident,
+            llama: residents.llama_active,
+            comfy: residents.comfy_active,
+        },
+        device_name: dev.device_name,
+        pci_bus_id: dev.pci_bus_id,
+        driver_version: dev.driver_version,
+        active_leases: stats.active_leases,
+        reserved_lease_bytes: stats.reserved_bytes,
+        plan: VramPlanWire {
+            evict: evict_names(plan.evict.view_of()),
+            allow_background: plan.allow_background,
+            voice_host_headroom: huiyu_control.voice_host_headroom(host_opt),
+            voice_coexist_launch_ok: huiyu_control.voice_coexist_launch_ok(probe_voice, snapshot, false),
+            voice_coexist_keep_ok: huiyu_control.voice_coexist_keep_ok(probe_voice, snapshot, required_free_bytes),
+        },
+    }
+}
+
+/// Unified HTTP Exchange: serves all existing `CatalogApi.Http.App` routes plus live GPU/VRAM
+/// scheduler telemetry, linear `VramLease` jobs, non-blocking SSE streams, atomic cancellation,
+/// and real `sd.cpp` CUDA image rendering (`/api/sd/*`).
+pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, MangaJobService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist } {
+    fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+        http.App.routes(mut b)?
+        b.add(.Get, "/api/control/vram-scheduler", ROUTE_VRAM_SCHEDULER)?
+        b.add(.Post, "/api/gpu/jobs", ROUTE_GPU_JOBS_START)?
+        b.add(.Get, "/api/gpu/jobs/{id}", ROUTE_GPU_JOB_STATUS)?
+        b.add_stream(.Get, "/api/gpu/jobs/{id}/events", ROUTE_GPU_JOB_EVENTS)?
+        b.add(.Delete, "/api/gpu/jobs/{id}", ROUTE_GPU_JOB_CANCEL_DEL)?
+        b.add(.Post, "/api/gpu/jobs/{id}/cancel", ROUTE_GPU_JOB_CANCEL_POST)?
+        register_sd_routes(mut b)?
+        register_chat_cli_routes(mut b)?
+        register_net_routes(mut b)?
+        register_ort_routes(mut b)?
+        register_workspace_routes(mut b)?
+        register_compat_image_routes(mut b)?
+        register_compat_chat_routes(mut b)?
+        register_resource_setup_routes(mut b)?
+        register_studio_models_routes(mut b)?
+        register_catalog_maintenance_routes(mut b)?
+        register_voice_routes(mut b)?
+        register_video_routes(mut b)?
+        register_daily_compat_routes(mut b)?
+        register_custom_anima_routes(mut b)?
+        register_main_parity_routes(mut b)?
+        register_live2d_import_routes(mut b)?
+        register_remote_relay_routes(mut b)?
+        register_static_routes(mut b)?
+    }
+
+    fn handle(meta: http.RequestMeta, mut req: http.Request, body: http.CompletedBody) -> http.Outcome {
+        let pass = match security_guard_request(req) {
+            .Ok(p) => p
+            .Err(err_resp) => {
+                return .Reply(security_apply_headers(
+                    move err_resp,
+                    SecurityCheckPass { cors_origin: .None, desktop_secret_present: false },
+                    false,
+                ))
+            }
+        }
+        let outcome = dispatch_catalog_exchange_inner(meta, mut req, body)
+        match outcome {
+            .Reply(resp) => {
+                let checked_resp = if meta.route_id == 0u32 && req.header("x-aics-desktop-challenge").is_some() {
+                    security_build_health_proof_response(req, move resp)
+                } else {
+                    move resp
+                }
+                .Reply(security_apply_headers(move checked_resp, pass, false))
+            }
+            other => other
+        }
+    }
+
+    fn pull(_meta: http.RequestMeta, flight: http.FlightId, mut out: std.bytes.Bytes) -> http.PullStep {
+        ChatStreamService.pull_chunk(flight, mut out)
+    }
+
+    fn on_close(meta: http.RequestMeta, _reason: http.StreamCloseReason) {
+        http.SseHub.unsubscribe_all(meta.conn_id)
+        ChatStreamService.cancel_conn(meta.conn_id)
+    }
+}
+
+priv fn dispatch_catalog_exchange_inner(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+    _body: http.CompletedBody,
+) -> http.Outcome needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, MangaJobService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, ControlLogService, WorkspaceService, StudioTaskService, ChatHostService, ChatGptOAuthService, ChatStreamService, huiyu_sqlite_ffi.ChatCardsStore, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, RemoteRelayService, StaticDist } {
+        if handle_sd_route(meta, mut req) is .Some(sd_outcome) {
+            return sd_outcome
+        }
+        if handle_chat_cli_route(meta, mut req) is .Some(chat_outcome) {
+            return chat_outcome
+        }
+        if handle_net_route(meta, mut req) is .Some(net_outcome) {
+            return net_outcome
+        }
+        if handle_ort_route(meta, mut req) is .Some(ort_outcome) {
+            return ort_outcome
+        }
+        if handle_workspace_route(meta, mut req) is .Some(ws_outcome) {
+            return ws_outcome
+        }
+        if handle_compat_image_route(meta, mut req) is .Some(img_outcome) {
+            return img_outcome
+        }
+        if handle_compat_chat_route(meta, mut req) is .Some(ch_outcome) {
+            return ch_outcome
+        }
+        if handle_resource_setup_route(meta, mut req) is .Some(res_outcome) {
+            return res_outcome
+        }
+        if handle_studio_models_route(meta, mut req) is .Some(mm_outcome) {
+            return mm_outcome
+        }
+        if handle_catalog_maintenance_route(meta, mut req) is .Some(maint_outcome) {
+            return maint_outcome
+        }
+        if handle_voice_route(meta, mut req) is .Some(voice_outcome) {
+            return voice_outcome
+        }
+        if handle_video_route(meta, mut req) is .Some(video_outcome) {
+            return video_outcome
+        }
+        if handle_daily_compat_route(meta, mut req) is .Some(dc_outcome) {
+            return dc_outcome
+        }
+        if handle_custom_anima_route(meta, mut req) is .Some(ca_outcome) {
+            return ca_outcome
+        }
+        if handle_main_parity_route(meta, mut req) is .Some(mp_outcome) {
+            return mp_outcome
+        }
+        if handle_live2d_import_route(meta, mut req) is .Some(l2d_outcome) {
+            return l2d_outcome
+        }
+        if handle_remote_relay_route(meta, mut req) is .Some(rem_outcome) {
+            return rem_outcome
+        }
+        if handle_static_route(meta, mut req) is .Some(static_outcome) {
+            return static_outcome
+        }
+        if meta.route_id == ROUTE_VRAM_SCHEDULER {
+            let query = try {
+                std.text.from_utf8_slice(req.query())?
+            } catch {
+                std.Malformed { .. } => return .Reply(http.Response.error_json(400u16, "BAD_QUERY", "invalid utf-8 query"))
+            }
+            let resp = build_vram_scheduler_response(query)
+            return .Reply(http.Response.json(200u16, resp))
+        }
+
+        if meta.route_id == ROUTE_GPU_JOBS_START {
+            let body_bytes = req.body_bytes()
+            let parsed = if body_bytes.len() == 0u64 {
+                StartGpuJobRequest {}
+            } else {
+                try {
+                    let s = std.text.from_utf8_slice(body_bytes)?
+                    std.json.decode<StartGpuJobRequest>(s)?
+                } catch {
+                    std.Malformed { .. } => return .Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body"))
+                    std.json.Bad { .. } => return .Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid start job json"))
+                }
+            }
+            let resp = try {
+                GpuJobService.start(parsed)?
+            } catch {
+                huiyu_gpu_ffi.GpuError { code, message } => {
+                    let status: u16 = if code == 409i32 { 409u16 } else { 503u16 }
+                    return .Reply(http.Response.error_json(status, "GPU_JOB_START_FAILED", message))
+                }
+            }
+            return .Reply(http.Response.json(200u16, resp))
+        }
+
+        if meta.route_id == ROUTE_GPU_JOB_STATUS {
+            let .Some(job_id) = req.param(0u64) else {
+                return .Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id"))
+            }
+            match GpuJobService.get_status(job_id) {
+                .Some(wire) => return .Reply(http.Response.json(200u16, wire))
+                .None => return .Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "job not found"))
+            }
+        }
+
+        if meta.route_id == ROUTE_GPU_JOB_EVENTS {
+            let .Some(job_id) = req.param(0u64) else {
+                return .Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id"))
+            }
+            let .Some(initial_wire) = GpuJobService.get_status(job_id) else {
+                return .Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "job not found"))
+            }
+            let subscribed = http.SseHub.subscribe(meta.conn_id, job_topic(job_id))
+            if !subscribed {
+                return .Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers"))
+            }
+            let _ = http.SseHub.push_to(meta.conn_id, wire_to_sse_frame(initial_wire))
+            return .Sse {
+                head: http.ResponseHead.sse(),
+                config: http.SseConfig { heartbeat_ms: 15000u64 },
+            }
+        }
+
+        if meta.route_id == ROUTE_GPU_JOB_CANCEL_DEL || meta.route_id == ROUTE_GPU_JOB_CANCEL_POST {
+            let .Some(job_id) = req.param(0u64) else {
+                return .Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id"))
+            }
+            let ok = GpuJobService.cancel(job_id)
+            if !ok {
+                if GpuJobService.get_status(job_id) is .Some(_) {
+                    return .Reply(http.Response.json(200u16, CancelGpuJobResponse {
+                        ok: true,
+                        job_id,
+                        cancel_requested: false,
+                    }))
+                }
+                return .Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "job not found"))
+            }
+            // Fast-path flush: if the C worker exits within 2 ms (typically 19-31 us via SetEvent),
+            // release VramLease & publish SSE 'cancelled' immediately without waiting for the
+            // 15.6 ms Windows WSAPoll timer quantum; slower CUDA kernels fall back to GpuJobTicker.
+            if GpuJobService.wait_job(job_id, 2u32) {
+                let events = GpuJobService.poll_and_collect_events()
+                for i in 0u64..events.len() {
+                    let _ = http.SseHub.publish(events[i].topic.clone(), http.SseFrame {
+                        event: events[i].frame.event.clone(),
+                        id: events[i].frame.id.clone(),
+                        data: events[i].frame.data.clone(),
+                    })
+                }
+            }
+            return .Reply(http.Response.json(200u16, CancelGpuJobResponse {
+                ok: true,
+                job_id,
+                cancel_requested: true,
+            }))
+        }
+
+        .Reply(http.App.handle(mut req))
+}
+
+/// Reactor tick driver: polls active C/CUDA workers lock-free, releases linear `VramLease`
+/// + `NativeJob` on terminal states, and fans out SSE frames outside any tracked mutex.
+pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetDownloadService, StudioTaskService, MangaJobService, OrtOffloadService, http.SseHub, std.sys.Clock } {
+    fn on_tick(_now_ms: u64) -> http.TickAction {
+        OrtOffloadService.tick_poll()
+        tick_manga_jobs_parallel()
+        let manga_events = MangaJobService.poll_and_collect_events()
+        for mi in 0u64..manga_events.len() {
+            let _ = http.SseHub.publish(manga_events[mi].topic.clone(), http.SseFrame {
+                event: manga_events[mi].frame.event.clone(),
+                id: manga_events[mi].frame.id.clone(),
+                data: manga_events[mi].frame.data.clone(),
+            })
+        }
+        let events = GpuJobService.poll_and_collect_events()
+        for i in 0u64..events.len() {
+            let _ = http.SseHub.publish(events[i].topic.clone(), http.SseFrame {
+                event: events[i].frame.event.clone(),
+                id: events[i].frame.id.clone(),
+                data: events[i].frame.data.clone(),
+            })
+        }
+        let sd_events = SdRenderService.poll_and_collect_events()
+        for j in 0u64..sd_events.len() {
+            let _ = http.SseHub.publish(sd_events[j].topic.clone(), http.SseFrame {
+                event: sd_events[j].frame.event.clone(),
+                id: sd_events[j].frame.id.clone(),
+                data: sd_events[j].frame.data.clone(),
+            })
+        }
+        let dl_events = NetDownloadService.poll_and_collect_events()
+        for k in 0u64..dl_events.len() {
+            let _ = http.SseHub.publish(dl_events[k].topic.clone(), http.SseFrame {
+                event: dl_events[k].frame.event.clone(),
+                id: dl_events[k].frame.id.clone(),
+                data: dl_events[k].frame.data.clone(),
+            })
+        }
+        let task_events = StudioTaskService.poll_and_collect_events()
+        for m in 0u64..task_events.len() {
+            let _ = http.SseHub.publish(task_events[m].topic.clone(), http.SseFrame {
+                event: task_events[m].frame.event.clone(),
+                id: task_events[m].frame.id.clone(),
+                data: task_events[m].frame.data.clone(),
+            })
+        }
+        .Continue
+    }
+}

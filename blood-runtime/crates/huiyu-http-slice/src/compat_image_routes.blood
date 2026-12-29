@@ -1,0 +1,2334 @@
+namespace huiyu_http_slice
+
+// Production SQLite-backed image, MoSR/ESRGAN upscaler, MangaLine, PixAI interrogate,
+// and unified persistent `/api/tasks/v1` task engine + `image-batches` queue + live SSE streams.
+// - Strictly persists every task & batch plan into `huiyu_sqlite_ffi.WorkspaceStore` (WAL SQLite + `task_outputs` on disk)
+// - Enforces `requestKey` idempotency across restarts & NEVER auto-resubmits on crash or timeout
+// - Pushes live task/batch progress frames via `http.SseHub` (`tasks:list` & `task:<id>`)
+// - Zero `ffi` declared here: all native calls flow through `huiyu_sqlite_ffi.WorkspaceStore`, `SdRenderService`, `OrtService`, `GpuRuntime`.
+
+const ROUTE_SD_UPSCALE: u32 = 10701u32
+const ROUTE_SD_UPSCALE_IMG: u32 = 10702u32
+const ROUTE_ANIMA_STATUS: u32 = 10703u32
+const ROUTE_CREATIVE_STATUS: u32 = 10704u32
+const ROUTE_ANIMA_UPLOAD_RAW: u32 = 10705u32
+const ROUTE_ANIMA_JOB_GET: u32 = 10706u32
+const ROUTE_ANIMA_JOB_DEL: u32 = 10707u32
+const ROUTE_ANIMA_JOB_RESULT: u32 = 10708u32
+const ROUTE_MANGA_STATUS: u32 = 10709u32
+const ROUTE_MANGA_UPLOAD_RAW: u32 = 10710u32
+const ROUTE_INTERROGATE_STATUS: u32 = 10711u32
+const ROUTE_INTERROGATE_RAW: u32 = 10712u32
+const ROUTE_INTERROGATE_WARMUP: u32 = 10713u32
+const ROUTE_TASKS_LIST: u32 = 10720u32
+const ROUTE_TASKS_CREATE: u32 = 10721u32
+const ROUTE_TASKS_EVENTS: u32 = 10722u32
+const ROUTE_TASKS_LEGACY_HIST: u32 = 10723u32
+const ROUTE_TASKS_BY_KEY_GET: u32 = 10724u32
+const ROUTE_TASKS_BY_KEY_DEL: u32 = 10725u32
+const ROUTE_TASKS_GET: u32 = 10726u32
+const ROUTE_TASKS_DELIVERY: u32 = 10727u32
+const ROUTE_TASKS_RESULT: u32 = 10728u32
+// P0-1 persistent task control, SSE stream, and batchDraw routes
+const ROUTE_TASKS_DELETE: u32 = 10729u32
+const ROUTE_TASKS_ONE_EVENTS: u32 = 10730u32
+const ROUTE_TASKS_RECONCILE: u32 = 10731u32
+const ROUTE_TASKS_RESUME: u32 = 10732u32
+const ROUTE_TASKS_RETRY: u32 = 10733u32
+const ROUTE_BATCH_GET: u32 = 10734u32
+const ROUTE_BATCH_CREATE: u32 = 10735u32
+const ROUTE_BATCH_PAUSE: u32 = 10736u32
+const ROUTE_BATCH_RESUME: u32 = 10737u32
+const ROUTE_BATCH_RETRY: u32 = 10738u32
+const ROUTE_BATCH_CANCEL: u32 = 10739u32
+// Direct browser-mode image job routes (`domains: []` IndexedDB mode: /api/{anima,creative,moss,qwen,keyframe,manga}/{jobs,requests})
+const ROUTE_DIRECT_ANIMA_POST: u32 = 10740u32
+const ROUTE_DIRECT_ANIMA_REQ_GET: u32 = 10741u32
+const ROUTE_DIRECT_ANIMA_REQ_DEL: u32 = 10742u32
+const ROUTE_DIRECT_ANIMA_PREVIEW: u32 = 10743u32
+const ROUTE_DIRECT_CREATIVE_POST: u32 = 10744u32
+const ROUTE_DIRECT_CREATIVE_REQ_GET: u32 = 10745u32
+const ROUTE_DIRECT_CREATIVE_REQ_DEL: u32 = 10746u32
+const ROUTE_DIRECT_CREATIVE_JOB_GET: u32 = 10747u32
+const ROUTE_DIRECT_CREATIVE_JOB_DEL: u32 = 10748u32
+const ROUTE_DIRECT_CREATIVE_RESULT: u32 = 10749u32
+const ROUTE_DIRECT_CREATIVE_PREVIEW: u32 = 10750u32
+const ROUTE_DIRECT_MOSS_POST: u32 = 10751u32
+const ROUTE_DIRECT_MOSS_REQ_GET: u32 = 10752u32
+const ROUTE_DIRECT_MOSS_REQ_DEL: u32 = 10753u32
+const ROUTE_DIRECT_MOSS_JOB_GET: u32 = 10754u32
+const ROUTE_DIRECT_MOSS_JOB_DEL: u32 = 10755u32
+const ROUTE_DIRECT_MOSS_RESULT: u32 = 10756u32
+const ROUTE_DIRECT_QWEN_POST: u32 = 10757u32
+const ROUTE_DIRECT_QWEN_REQ_GET: u32 = 10758u32
+const ROUTE_DIRECT_QWEN_REQ_DEL: u32 = 10759u32
+const ROUTE_DIRECT_QWEN_JOB_GET: u32 = 10760u32
+const ROUTE_DIRECT_QWEN_JOB_DEL: u32 = 10761u32
+const ROUTE_DIRECT_QWEN_RESULT: u32 = 10762u32
+const ROUTE_DIRECT_MANGA_POST: u32 = 10763u32
+const ROUTE_DIRECT_MANGA_REQ_GET: u32 = 10764u32
+const ROUTE_DIRECT_MANGA_REQ_DEL: u32 = 10765u32
+const ROUTE_DIRECT_MANGA_JOB_GET: u32 = 10766u32
+const ROUTE_DIRECT_MANGA_JOB_DEL: u32 = 10767u32
+const ROUTE_DIRECT_MANGA_RESULT: u32 = 10768u32
+const ROUTE_DIRECT_MANGA_LINEART: u32 = 10769u32
+const ROUTE_CREATIVE_UPLOAD_RAW: u32 = 10770u32
+const ROUTE_MOSS_UPLOAD_RAW: u32 = 10771u32
+const ROUTE_DIRECT_KEYFRAME_POST: u32 = 10772u32
+const ROUTE_DIRECT_KEYFRAME_REQ_GET: u32 = 10773u32
+const ROUTE_DIRECT_KEYFRAME_REQ_DEL: u32 = 10774u32
+const ROUTE_DIRECT_KEYFRAME_JOB_GET: u32 = 10775u32
+const ROUTE_DIRECT_KEYFRAME_JOB_DEL: u32 = 10776u32
+const ROUTE_DIRECT_KEYFRAME_RESULT: u32 = 10777u32
+const ROUTE_DIRECT_ANIMA_EVENTS: u32 = 10778u32
+const ROUTE_DIRECT_CREATIVE_EVENTS: u32 = 10779u32
+const ROUTE_DIRECT_MOSS_EVENTS: u32 = 10780u32
+const ROUTE_DIRECT_QWEN_EVENTS: u32 = 10781u32
+const ROUTE_DIRECT_KEYFRAME_EVENTS: u32 = 10782u32
+const ROUTE_DIRECT_MANGA_EVENTS: u32 = 10783u32
+
+const TASK_LIST_TOPIC: str = "tasks:list"
+
+priv fn task_one_topic(task_id: str) -> str {
+    "task:${task_id}"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdUpscaleRequest {
+    pub init_job_id: Option<str> = .None
+    pub init_image_path: Option<str> = .None
+    pub upscaler: str = "4xNomos2_hq_mosr"
+    pub tile_size: i32 = 256i32
+    pub backend: str = "cuda0"
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct SdUpscaleResponse {
+    pub ok: bool
+    pub upscale_id: str
+    pub upscaler: str
+    pub model_file: str
+    pub scale: i32
+    pub input_width: u32
+    pub input_height: u32
+    pub width: u32
+    pub height: u32
+    pub upscale_ms: u64
+    pub png_encode_ms: u64
+    pub png_bytes: u64
+    pub image_url: str
+}
+
+priv struct ActiveTaskBinding {
+    pub task_id: str
+    pub sd_job_id: str
+    pub deadline_ms: i64
+    pub last_step: i32
+    pub last_status: str
+}
+
+priv struct DirectJobMeta {
+    pub family: str
+    pub job_id: str
+    pub request_key: str
+    pub seed: i64
+    pub cancelled: bool
+}
+
+priv struct StudioTaskRuntimeState {
+    pub next_local_seq: u64
+    pub active: Vec<ActiveTaskBinding>
+    pub uploads: Map<str, Vec<u8>>
+    pub upscales: Map<str, Vec<u8>>
+    pub pending_events: Vec<SseDispatch>
+    pub direct_jobs: Map<str, DirectJobMeta>
+    pub direct_by_key: Map<str, str>
+}
+
+priv fn new_studio_task_shared() -> std.sync.Shared<std.sync.Mutex<StudioTaskRuntimeState>> {
+    std.sync.Shared.new_mutex(StudioTaskRuntimeState {
+        next_local_seq: 0u64,
+        active: [],
+        uploads: Map.new<str, Vec<u8>>(),
+        upscales: Map.new<str, Vec<u8>>(),
+        pending_events: [],
+        direct_jobs: Map.new<str, DirectJobMeta>(),
+        direct_by_key: Map.new<str, str>(),
+    })
+}
+
+priv fn format_direct_job_json(family: str, job_id: str, meta_opt: Option<DirectJobMeta>) -> Option<str> needs { SdRenderService } {
+    let seed_val: i64 = match meta_opt {
+        .Some(m) => m.seed
+        .None => 0i64
+    }
+    let force_cancelled = match meta_opt {
+        .Some(m) => m.cancelled
+        .None => false
+    }
+    match SdRenderService.get_status(job_id) {
+        .Some(wire) => {
+            let st_str = if force_cancelled || wire.state == "cancelled" {
+                "cancelled"
+            } else if wire.state == "completed" {
+                "succeeded"
+            } else if wire.state == "failed" {
+                "failed"
+            } else if wire.state == "queued" && wire.queue_position > 0u64 {
+                "queued"
+            } else {
+                "running"
+            }
+            let settled = st_str == "succeeded" || st_str == "cancelled" || st_str == "failed"
+            let res_avail = st_str == "succeeded"
+            let res_url = if res_avail { std.json.encode("/api/${family}/jobs/${job_id}/result") } else { "null" }
+            let prog: f64 = if st_str == "succeeded" {
+                1.0f64
+            } else if wire.total_steps > 0u64 {
+                wire.current_step.to_f64() / wire.total_steps.to_f64()
+            } else {
+                0.0f64
+            }
+            let node = if st_str == "succeeded" { "presenting" } else if st_str == "queued" { "queued" } else if wire.current_step > 0u64 { "sampling" } else { "loading" }
+            let elapsed_s = (wire.load_ms + wire.sampling_ms + wire.vae_decode_ms) / 1000u64
+            let err_json = if wire.error.is_empty() { "null" } else { std.json.encode(wire.error) }
+            .Some("{\"id\":${std.json.encode(job_id)},\"status\":${std.json.encode(st_str)},\"provider\":\"native\",\"progress\":${prog},\"currentNode\":${std.json.encode(node)},\"seed\":${seed_val},\"elapsedSeconds\":${elapsed_s},\"rcasStrength\":${wire.rcas_strength},\"queuePosition\":${wire.queue_position},\"resultAvailable\":${res_avail},\"resultUrl\":${res_url},\"upstreamSettled\":${settled},\"unknown\":false,\"error\":${err_json}}")
+        }
+        .None => .None
+    }
+}
+
+priv fn extract_json_bool_or(raw: str, key: str, fallback: bool) -> bool {
+    let .Some(v) = extract_raw_json_field(raw, key) else { return fallback }
+    let t = v.trim()
+    if t == "true" { true } else if t == "false" { false } else { fallback }
+}
+
+priv fn extract_opt_nonempty_str(raw: str, key: str) -> Option<str> {
+    let .Some(s) = extract_json_str_field(raw, key) else { return .None }
+    let t = s.trim()
+    if t.is_empty() || t == "none" || t == "null" { .None } else { .Some(t) }
+}
+
+priv fn extract_opt_f64(raw: str, key: str) -> Option<f64> {
+    let .Some(v) = extract_raw_json_field(raw, key) else { return .None }
+    let t = v.trim()
+    if t.is_empty() || t == "null" { return .None }
+    try { .Some(std.num.parse_f64(t)?) } catch { std.Malformed { .. } => .None }
+}
+
+priv fn extract_opt_i64(raw: str, key: str) -> Option<i64> {
+    let .Some(v) = extract_raw_json_field(raw, key) else { return .None }
+    let t = v.trim()
+    if t.is_empty() || t == "null" { return .None }
+    try { .Some(std.num.parse_i64(t)?) } catch { std.Malformed { .. } => .None, std.Overflow { .. } => .None }
+}
+
+priv fn verify_nonempty_lora_file(p: str) -> Option<str> needs { std.sys.Fs } {
+    if !dc_file_exists(p) { return .None }
+    let sz = file_size_or_none(p) ?? 0u64
+    if sz == 0u64 { return .None }
+    .Some(p.clone())
+}
+
+priv fn resolve_lora_id_to_path(loras_root: str, lora_id: str) -> Option<str> needs { WorkspaceEnv, std.sys.Fs } {
+    if lora_id.is_empty() || lora_id == "none" || lora_id == "null" {
+        return .None
+    }
+    // 1. Official builtin Anima character LoRA catalog
+    if huiyu_contracts.lookup_builtin_anima_lora(lora_id) is .Some(entry) {
+        if !loras_root.is_empty() {
+            if verify_nonempty_lora_file(std.path.join(loras_root, entry.file)) is .Some(p) {
+                return .Some(p)
+            }
+        }
+        return .None
+    }
+    // 2. Registered custom Anima LoRA
+    if lookup_custom_anima_lora(lora_id) is .Some(c) {
+        if !c.managed_path.is_empty() {
+            if verify_nonempty_lora_file(c.managed_path) is .Some(p) { return .Some(p) }
+        }
+        if !loras_root.is_empty() && !c.file.is_empty() {
+            if verify_nonempty_lora_file(std.path.join(loras_root, c.file)) is .Some(p) { return .Some(p) }
+        }
+        return .None
+    }
+    // 3. Builtin extra or safe stem/filename under loras_root
+    let fname = if lora_id == "L_ENDFIELD_ALL_V3" {
+        "endfield_all_v3-000012.safetensors"
+    } else if !lora_id.contains("..") && !lora_id.contains("/") && !lora_id.contains("\\") {
+        if lora_id.ends_with(".safetensors") { lora_id.clone() } else { "${lora_id}.safetensors" }
+    } else {
+        ""
+    }
+    if fname.is_empty() || loras_root.is_empty() { return .None }
+    if verify_nonempty_lora_file(std.path.join(loras_root, fname)) is .Some(p) { return .Some(p) }
+    if verify_nonempty_lora_file(std.path.join(std.path.join(loras_root, "krea2"), fname)) is .Some(p) { return .Some(p) }
+    .None
+}
+
+priv fn resolve_style_lora_file_path(loras_root: str, file: str) -> Option<str> needs { std.sys.Fs } {
+    if loras_root.is_empty() || file.is_empty() || file.contains("..") {
+        return .None
+    }
+    if file.starts_with("krea2/") {
+        let sub_name = file[6u64..file.len()].clone()
+        return verify_nonempty_lora_file(std.path.join(std.path.join(loras_root, "krea2"), sub_name))
+    }
+    if verify_nonempty_lora_file(std.path.join(loras_root, file)) is .Some(p) { return .Some(p) }
+    verify_nonempty_lora_file(std.path.join(std.path.join(loras_root, "krea2"), file))
+}
+
+priv fn push_lora_dedup(mut loras: Vec<huiyu_sd_cpp_ffi.LoraSpec>, path: str, multiplier: f64) -> Result<(), (u16, str, str)> {
+    for i in 0u64..loras.len() {
+        if huiyu_contracts.eq_ignore_ascii_case(loras[i].path, path) {
+            return .Ok(())
+        }
+    }
+    if loras.len() >= huiyu_contracts.MAX_PROMPT_LORAS {
+        return .Err((400u16, "TOO_MANY_LORAS", "单次生成最多叠加 4 个 LoRA"))
+    }
+    loras.push(huiyu_sd_cpp_ffi.LoraSpec { path: path.clone(), multiplier })
+    .Ok(())
+}
+
+pub struct DirectJobPaths {
+    pub models_root: str
+    pub loras_root: str
+    pub uploads_dir: str
+}
+
+pub fn build_sd_request_from_body(
+    body_str: str,
+    paths: DirectJobPaths,
+    now_ms: i64,
+) -> Result<SdGenerateRequest, (u16, str, str)> needs { WorkspaceEnv, std.sys.Fs } {
+    let model_id = extract_json_str_field(body_str, "modelId") ?? ""
+    let width = extract_json_i64_or(body_str, "width", 832i64).to_i32()
+    let height = extract_json_i64_or(body_str, "height", 1216i64).to_i32()
+    // Omit steps/cfg/sampler/scheduler -> sentinel (-1 / "") so SdRenderService inherits exact ModelSpec defaults!
+    let steps = match extract_opt_i64(body_str, "steps") {
+        .Some(v) => v.to_i32()
+        .None => -1i32
+    }
+    let cfg_scale = extract_opt_f64(body_str, "cfg") ?? -1.0f64
+    let raw_seed = extract_json_i64_or(body_str, "seed", -1i64)
+    let seed = if raw_seed > 0i64 { raw_seed } else { now_ms }
+    let raw_prompt = extract_json_str_field(body_str, "prompt") ?? ""
+    // NEVER hardcode "lowres, worst quality": empty string is the canonical default!
+    let neg = extract_json_str_field(body_str, "negative")
+        ?? (extract_json_str_field(body_str, "negativePrompt") ?? "")
+    let sampler = extract_json_str_field(body_str, "sampler") ?? ""
+    let scheduler = extract_json_str_field(body_str, "scheduler") ?? ""
+    let tea_cache = extract_json_bool_or(body_str, "teaCache", false)
+    let tea_cache_thresh = extract_json_f64_or(body_str, "teaCacheThresh", 0.10f64)
+    let denoise = extract_json_f64_or(body_str, "denoisingStrength", 0.8f64)
+    let hires_fix = extract_json_bool_or(body_str, "hiresFix", false)
+    let hires_only = extract_json_bool_or(body_str, "hiresOnly", false)
+    let hires_scale = extract_json_f64_or(body_str, "hiresScale", 1.5f64)
+    let hires_upscaler = extract_json_str_field(body_str, "hiresUpscaler") ?? "Auto"
+    let hires_denoise = extract_json_f64_or(body_str, "hiresDenoise", 0.8f64)
+    let hires_steps = extract_json_i64_or(body_str, "hiresSteps", 0i64).to_i32()
+    let hires_cfg = extract_json_f64_or(body_str, "hiresCfg", 0.0f64)
+    let moss_sampler = extract_json_str_field(body_str, "mossSampler") ?? "euler"
+    let moss_acceleration = extract_json_str_field(body_str, "mossAcceleration") ?? "off"
+    let moss_memory_mode = extract_json_str_field(body_str, "mossMemoryMode") ?? "auto"
+    let moss_spectrum_flex_window = extract_json_f64_or(body_str, "mossSpectrumFlexWindow", 0.0f64)
+
+    // Explicitly reject retired Remacri upscaler upfront
+    if hires_fix || hires_only {
+        match huiyu_contracts.validate_hires_upscaler(hires_upscaler) {
+            .Ok(u) => hires_upscaler = u
+            .Err(msg) => return .Err((400u16, "RETIRED_UPSCALER", msg))
+        }
+    }
+
+    let spec_opt = huiyu_contracts.lookup_image_model_spec(model_id)
+    let is_krea = match spec_opt {
+        .Some(s) => s.family == "krea2"
+        .None => model_id.starts_with("krea2-")
+    }
+    let is_moss = match spec_opt {
+        .Some(s) => s.family == "moss-image"
+        .None => model_id.starts_with("moss-")
+    }
+
+    // 1. Parse & strip inline `<lora:stem:weight>` tags from prompt (for non-MOSS models)
+    let loras: Vec<huiyu_sd_cpp_ffi.LoraSpec> = []
+    let clean_prompt = raw_prompt.trim()
+    if !is_moss && clean_prompt.contains("<") {
+        let parsed = match huiyu_contracts.parse_lora_prompt(clean_prompt) {
+            .Ok(p) => p
+            .Err(msg) => return .Err((400u16, "INVALID_LORA_SYNTAX", msg))
+        }
+        clean_prompt = parsed.clean_prompt
+        for ti in 0u64..parsed.tags.len() {
+            let tag = parsed.tags[ti]
+            let .Some(lpath) = resolve_lora_id_to_path(paths.loras_root, tag.stem) else {
+                return .Err((400u16, "LORA_NOT_FOUND", "提示词中引用的 LoRA 文件不存在: ${tag.stem}"))
+            }
+            match push_lora_dedup(mut loras, lpath, tag.weight) {
+                .Ok(_) => ()
+                .Err(e) => return .Err(e)
+            }
+        }
+    }
+
+    // 2. Merge explicit `loraId` / `loraStrength`
+    if extract_opt_nonempty_str(body_str, "loraId") is .Some(lid) {
+        let .Some(lpath) = resolve_lora_id_to_path(paths.loras_root, lid) else {
+            return .Err((400u16, "LORA_NOT_FOUND", "指定的 LoRA 文件不存在: ${lid}"))
+        }
+        let lstr = extract_json_f64_or(body_str, "loraStrength", 0.8f64)
+        if !(lstr >= -2.0f64 && lstr <= 2.0f64) {
+            return .Err((400u16, "INVALID_LORA_STRENGTH", "loraStrength 须在 -2 至 2 之间"))
+        }
+        match push_lora_dedup(mut loras, lpath, lstr) {
+            .Ok(_) => ()
+            .Err(e) => return .Err(e)
+        }
+    }
+
+    // 3. Parse Krea 2 `styleLoraId` / `secondaryStyleLoraId` / `styleLoras[]` + append style triggers
+    let style_id = extract_opt_nonempty_str(body_str, "styleLoraId")
+    let style_strength = extract_opt_f64(body_str, "styleLoraStrength")
+    let sec_style_id = extract_opt_nonempty_str(body_str, "secondaryStyleLoraId")
+    let sec_style_strength = extract_opt_f64(body_str, "secondaryStyleLoraStrength")
+    let style_stack: Option<Vec<huiyu_contracts.StyleLoraInput>> = match extract_raw_json_field(body_str, "styleLoras") {
+        .Some(raw_arr) => {
+            let trimmed_arr = raw_arr.trim()
+            if trimmed_arr == "null" {
+                .None
+            } else {
+                try {
+                    .Some(std.json.decode<Vec<huiyu_contracts.StyleLoraInput>>(trimmed_arr)?)
+                } catch {
+                    std.json.Bad { .. } => return .Err((400u16, "INVALID_STYLE_LORAS", "styleLoras 必须是有效的风格数组"))
+                }
+            }
+        }
+        .None => .None
+    }
+    let resolved_styles = match huiyu_contracts.resolve_style_lora_selection(
+        style_id, style_strength, sec_style_id, sec_style_strength, style_stack, is_krea,
+    ) {
+        .Ok(list) => list
+        .Err(msg) => return .Err((400u16, "INVALID_STYLE_LORA", msg))
+    }
+    for si in 0u64..resolved_styles.len() {
+        let st_item = resolved_styles[si]
+        let .Some(spath) = resolve_style_lora_file_path(paths.loras_root, st_item.file) else {
+            return .Err((400u16, "STYLE_LORA_NOT_FOUND", "风格 LoRA 文件未安装: ${st_item.id}"))
+        }
+        match push_lora_dedup(mut loras, spath, st_item.strength) {
+            .Ok(_) => ()
+            .Err(e) => return .Err(e)
+        }
+    }
+    if !resolved_styles.is_empty() {
+        clean_prompt = huiyu_contracts.append_style_triggers(clean_prompt, resolved_styles.view_of())
+    }
+
+    let init_image_path: Option<str> = match extract_json_str_field(body_str, "initImage") {
+        .Some(name) => {
+            if !name.is_empty() && !name.contains("..") && !name.contains("/") && !name.contains("\\") {
+                let p = std.path.join(paths.uploads_dir, name)
+                if dc_file_exists(p) { .Some(p) } else { .None }
+            } else {
+                .None
+            }
+        }
+        .None => .None
+    }
+
+    // 4. Parse & validate manual / auto inpaint mask fields (`maskImage`, `maskMode`, `maskPrompt`, `growMaskBy`/`maskGrow`, `maskThreshold`)
+    let mask_mode = extract_json_str_field(body_str, "maskMode") ?? ""
+    if !mask_mode.is_empty() && mask_mode != "manual" && mask_mode != "auto" {
+        return .Err((400u16, "INVALID_PARAMETER", "maskMode 仅支持 manual 或 auto"))
+    }
+    let mask_image_path: Option<str> = match extract_opt_nonempty_str(body_str, "maskImage") {
+        .Some(mname) => {
+            if mname.contains("..") || mname.contains("/") || mname.contains("\\") {
+                return .Err((400u16, "INVALID_PARAMETER", "手绘遮罩必须是已上传的图像名称"))
+            }
+            let mp = std.path.join(paths.uploads_dir, mname)
+            if !dc_file_exists(mp) {
+                return .Err((400u16, "INVALID_PARAMETER", "找不到已上传的手绘遮罩图像: ${mname}"))
+            }
+            .Some(mp)
+        }
+        .None => .None
+    }
+    let mask_prompt = extract_opt_nonempty_str(body_str, "maskPrompt") ?? ""
+    if mask_image_path is .Some(_) && !mask_prompt.is_empty() {
+        return .Err((400u16, "INVALID_PARAMETER", "手绘遮罩与自动识别不能同时提交"))
+    }
+    let raw_grow = match extract_opt_i64(body_str, "growMaskBy") {
+        .Some(v) => v
+        .None => extract_json_i64_or(body_str, "maskGrow", 8i64)
+    }
+    if raw_grow < 0i64 || raw_grow > 64i64 {
+        return .Err((400u16, "INVALID_PARAMETER", "growMaskBy/maskGrow 须位于 [0, 64]"))
+    }
+    let mask_threshold = extract_json_f64_or(body_str, "maskThreshold", 0.45f64)
+    if !(mask_threshold >= 0.05f64 && mask_threshold <= 0.95f64) {
+        return .Err((400u16, "INVALID_PARAMETER", "maskThreshold 须位于 [0.05, 0.95]"))
+    }
+    if mask_image_path is .Some(_) || !mask_prompt.is_empty() || !mask_mode.is_empty() {
+        if init_image_path is .None {
+            return .Err((400u16, "INVALID_PARAMETER", "局部遮罩重绘必须同时提供原图"))
+        }
+        if hires_only {
+            return .Err((400u16, "INVALID_PARAMETER", "成片放大不接受遮罩"))
+        }
+        if !mask_prompt.is_empty() {
+            let valid_cs = try {
+                let _ = huiyu_ort_ffi.split_clipseg_phrases(mask_prompt)?
+                true
+            } catch {
+                huiyu_ort_ffi.OrtError { message, .. } => return .Err((400u16, "INVALID_PARAMETER", message))
+            }
+            let _ = valid_cs
+        }
+    }
+
+    .Ok(SdGenerateRequest {
+        model_id,
+        models_root: paths.models_root.clone(),
+        width,
+        height,
+        steps,
+        cfg: cfg_scale,
+        denoising_strength: if denoise >= 0.01f64 && denoise <= 1.0f64 { denoise } else { 0.8f64 },
+        seed,
+        prompt: clean_prompt,
+        negative_prompt: neg,
+        sampler,
+        scheduler,
+        loras,
+        init_image_path,
+        mask_image_path,
+        mask_mode,
+        mask_prompt,
+        mask_grow: raw_grow.to_u32(),
+        mask_threshold,
+        preview: true,
+        tea_cache,
+        tea_cache_thresh,
+        hires_fix,
+        hires_only,
+        hires_scale,
+        hires_upscaler,
+        hires_denoise,
+        hires_steps,
+        hires_cfg,
+        moss_sampler,
+        moss_acceleration,
+        moss_memory_mode,
+        moss_spectrum_flex_window,
+    })
+}
+
+priv fn handle_direct_job_post(
+    mut st: StudioTaskRuntimeState,
+    family: str,
+    body_str: str,
+    paths: DirectJobPaths,
+    now_ms: i64,
+) -> http.Response needs { WorkspaceEnv, std.sys.Fs, SdRenderService } {
+    let req_key = extract_json_str_field(body_str, "requestKey") ?? "direct-${now_ms}"
+    let map_key = "${family}:${req_key}"
+    if st.direct_by_key.lookup(map_key) is .Some(existing_id) {
+        let meta_opt = st.direct_jobs.lookup(existing_id)
+        if format_direct_job_json(family, existing_id, meta_opt) is .Some(j) {
+            return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(req_key)},\"job\":${j}}")
+        }
+    }
+
+    let sd_req = match build_sd_request_from_body(body_str, paths, now_ms) {
+        .Ok(r) => r
+        .Err((status, code, message)) => {
+            return ws_json_response(status, "{\"ok\":true,\"requestKey\":${std.json.encode(req_key)},\"job\":null,\"rejected\":{\"status\":${status},\"code\":${std.json.encode(code)},\"message\":${std.json.encode(message)}}}")
+        }
+    }
+    let seed = sd_req.seed
+    let sd_resp = try {
+        SdRenderService.submit(sd_req)?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { code, message } => {
+            let http_st: u16 = if code == 400i32 { 400u16 } else if code == 404i32 { 404u16 } else if code == 429i32 { 429u16 } else if code == 501i32 { 501u16 } else { 503u16 }
+            return ws_json_response(http_st, "{\"ok\":true,\"requestKey\":${std.json.encode(req_key)},\"job\":null,\"rejected\":{\"status\":${http_st},\"code\":\"SD_SUBMIT_FAILED\",\"message\":${std.json.encode(message)}}}")
+        }
+    }
+
+    let jid = sd_resp.job_id.clone()
+    let meta = DirectJobMeta {
+        family: family.clone(),
+        job_id: jid.clone(),
+        request_key: req_key.clone(),
+        seed,
+        cancelled: false,
+    }
+    st.direct_by_key.insert(map_key, jid.clone())
+    st.direct_jobs.insert(jid.clone(), meta)
+
+    let job_json = format_direct_job_json(family, jid, st.direct_jobs.lookup(jid))
+        ?? "{\"id\":${std.json.encode(sd_resp.job_id)},\"status\":\"running\",\"provider\":\"native\",\"progress\":0,\"currentNode\":\"loading\",\"seed\":${seed},\"elapsedSeconds\":0,\"resultAvailable\":false,\"resultUrl\":null,\"upstreamSettled\":false,\"unknown\":false,\"error\":null}"
+    ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(req_key)},\"job\":${job_json}}")
+}
+
+priv fn direct_family_for_route(route_id: u32) -> str {
+    if route_id >= ROUTE_DIRECT_CREATIVE_POST && route_id <= ROUTE_DIRECT_CREATIVE_PREVIEW { "creative" }
+    else if route_id >= ROUTE_DIRECT_MOSS_POST && route_id <= ROUTE_DIRECT_MOSS_RESULT { "moss" }
+    else if route_id >= ROUTE_DIRECT_QWEN_POST && route_id <= ROUTE_DIRECT_QWEN_RESULT { "qwen" }
+    else if route_id >= ROUTE_DIRECT_MANGA_POST && route_id <= ROUTE_DIRECT_MANGA_LINEART { "manga" }
+    else if route_id >= ROUTE_DIRECT_KEYFRAME_POST && route_id <= ROUTE_DIRECT_KEYFRAME_RESULT { "keyframe" }
+    else { "anima" }
+}
+
+priv fn release_studio_task_shared(move shared: std.sync.Shared<std.sync.Mutex<StudioTaskRuntimeState>>) {
+    std.sync.Shared.release_mutex(move shared)
+}
+
+priv fn st_models_root() -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    resolve_effective_models_root("")
+}
+
+priv fn st_loras_root(models_root: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    resolve_effective_loras_root(models_root)
+}
+
+priv fn st_sd_cpp_ready(models_root: str) -> bool needs { std.sys.Fs } {
+    if models_root.is_empty() { return false }
+    let runner_dir = std.path.join(std.path.join(models_root, "_runners"), "sd-cpp")
+    dc_file_exists(std.path.join(runner_dir, "stable-diffusion.dll"))
+        || dc_file_exists(std.path.join(runner_dir, "sd-cli.exe"))
+}
+
+priv fn st_scan_hires_upscalers(models_root: str) -> Vec<str> needs { std.sys.Fs } {
+    let up_dir = std.path.join(models_root, "upscale_models")
+    let out: Vec<str> = ["Auto"]
+    if dc_file_exists(std.path.join(up_dir, "2x-AnimeSharpV2_MoSR_Sharp.safetensors"))
+        || dc_file_exists(std.path.join(up_dir, "2x-AnimeSharpV2_MoSR_Sharp.pth"))
+    {
+        out.push("2x-AnimeSharpV2_MoSR_Sharp")
+    }
+    if dc_file_exists(std.path.join(up_dir, "4xNomos2_hq_mosr.safetensors"))
+        || dc_file_exists(std.path.join(up_dir, "4xNomos2_hq_mosr.pth"))
+    {
+        out.push("4xNomos2_hq_mosr")
+    }
+    if dc_file_exists(std.path.join(up_dir, "4x-UltraSharp.safetensors"))
+        || dc_file_exists(std.path.join(up_dir, "4x-UltraSharp.pth"))
+    {
+        out.push("4x-UltraSharp")
+    }
+    out.push("Latent")
+    out.push("Latent (nearest-exact)")
+    out
+}
+
+priv fn st_lora_file_exists(loras_root: str, fname: str) -> bool needs { std.sys.Fs } {
+    if dc_file_exists(std.path.join(loras_root, fname)) { return true }
+    if dc_file_exists(std.path.join(std.path.join(loras_root, "krea2"), fname)) { return true }
+    false
+}
+
+priv fn st_anima_model_meta(id: str) -> (str, str, str, bool, bool, u64, str, str, str, str, str) {
+    // Returns (label, family, arch, lora_ok, zero_python, steps, cfg_s, sampler, scheduler, sizes_json, profile_id)
+    if id == "anima-miaomiao-v1.6-sdcpp" {
+        return ("MiaoMiao Harem Anima 1.6 · sd.cpp", "anima", "anima-2b", true, true, 30u64, "4.5", "euler", "normal", "[\"832x1216\",\"960x1536\",\"1152x1536\",\"1536x1152\",\"1024x1024\",\"1216x832\"]", "anima_miaomiao_v16")
+    }
+    if id == "anima-miaomiao-v1.2-sdcpp" {
+        return ("MiaoMiao Harem Anima 1.2 · sd.cpp", "anima", "anima-2b", true, true, 30u64, "4.5", "euler", "normal", "[\"832x1216\",\"960x1536\",\"1152x1536\",\"1536x1152\",\"1024x1024\",\"1216x832\"]", "anima_miaomiao_v12")
+    }
+    if id == "anima-miaomiao-8step-v1.0-sdcpp" {
+        return ("MiaoMiao Anima 8-Step 1.0 · sd.cpp", "anima", "anima-2b", true, true, 12u64, "1.0", "euler", "normal", "[\"928x1536\",\"832x1216\",\"960x1536\",\"1152x1536\",\"1536x1152\",\"1024x1024\",\"1216x832\"]", "anima_miaomiao_8step_v10")
+    }
+    if id == "anima-base-v1.0-sdcpp" {
+        return ("Anima Base v1.0 · sd.cpp", "anima", "anima-2b", true, true, 30u64, "4.5", "res_multistep", "simple", "[\"832x1216\",\"960x1536\",\"1024x1024\",\"1216x832\"]", "anima_base_v10")
+    }
+    if id == "anima-aesthetic-v1.1-sdcpp" {
+        return ("Anima Aesthetic v1.1 · sd.cpp", "anima", "anima-2b", true, true, 30u64, "4.5", "res_multistep", "simple", "[\"832x1216\",\"1024x1024\",\"1216x832\"]", "anima_aesthetic_v11")
+    }
+    if id == "anima-yume-v1.0-sdcpp" {
+        return ("Anima Yume v1.0 · sd.cpp", "anima", "anima-2b", true, true, 30u64, "5.5", "euler", "normal", "[\"832x1216\",\"960x1536\",\"1024x1024\",\"1216x832\"]", "anima_yume_v10")
+    }
+    if id == "anima-miaomiao-2.9b-beta1.1-sdcpp" {
+        return ("MiaoMiao Anima 2.9B Beta 1.1 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.5", "euler", "sgm_uniform", "[\"832x1216\",\"960x1536\",\"1152x1536\",\"1536x1152\",\"1024x1024\",\"1216x832\"]", "anima_miaomiao_29b_beta11")
+    }
+    if id == "anima-miaomiao-realskin-2.9b-v1.0-sdcpp" {
+        return ("MiaoMiao RealSkin Anima 2.9B 1.0 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "sgm_uniform", "[\"928x1536\",\"1536x928\",\"1024x1024\",\"832x1216\",\"1216x832\"]", "anima_miaomiao_realskin_29b_v10")
+    }
+    if id == "anima-miaomiao-3d-2.9b-v1.0-sdcpp" {
+        return ("MiaoMiao 3D Harem Anima 2.9B 1.0 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "sgm_uniform", "[\"928x1536\",\"1536x928\",\"1024x1024\",\"832x1216\",\"1216x832\"]", "anima_miaomiao_3d_29b_v10")
+    }
+    if id == "anima-miaomiao-pvc-2.9b-v1.0-sdcpp" {
+        return ("MiaoMiao PVC Anima 2.9B 1.0 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "sgm_uniform", "[\"928x1536\",\"1536x928\",\"1024x1024\",\"832x1216\",\"1216x832\"]", "anima_miaomiao_pvc_29b_v10")
+    }
+    if id == "anima-miaomiao-mature-2.9b-v1.0-sdcpp" {
+        return ("MiaoMiao Mature Anima 2.9B 1.0 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "sgm_uniform", "[\"928x1536\",\"1536x928\",\"1024x1024\",\"832x1216\",\"1216x832\"]", "anima_miaomiao_mature_29b_v10")
+    }
+    if id == "anima-miaomiao-nyanya-2.9b-v1.0-sdcpp" {
+        return ("NyaNya Harem Anima 2.9B 1.0 · sd.cpp", "anima", "anima-2.9b", false, true, 30u64, "4.0", "euler", "sgm_uniform", "[\"928x1536\",\"1536x928\",\"1024x1024\",\"832x1216\",\"1216x832\"]", "anima_miaomiao_nyanya_29b_v10")
+    }
+    if id == "anima-miaomiao-coloring-v1.0-sdcpp" || id == "anima-miaomiao-reality-v1.1-sdcpp" || id == "anima-miaomiao-blocks-v1.0-sdcpp" || id == "anima-miaomiao-25d-v1.0-sdcpp" {
+        return (id.clone(), "anima", "anima-2b", true, true, 30u64, "4.0", "euler", "normal", "[\"928x1536\",\"832x1216\",\"960x1536\",\"1152x1536\",\"1536x1152\",\"1024x1024\",\"1216x832\"]", id.clone())
+    }
+    if id == "krea2-turbo-int8-convrot" {
+        return ("Krea 2 Turbo · INT8 ConvRot", "krea2", "krea2", false, true, 8u64, "1.0", "er_sde", "simple", "[\"1024x1024\",\"1024x1536\",\"1536x1024\",\"1536x864\"]", "krea2_turbo_int8")
+    }
+    if id.starts_with("krea2-") {
+        let is_raw = id.contains("raw")
+        let steps: u64 = if is_raw { 52u64 } else { 8u64 }
+        let cfg_s = if is_raw { "3.5" } else { "1.0" }
+        return (id.clone(), "krea2", "krea2", false, false, steps, cfg_s, "er_sde", "simple", "[\"1024x1024\",\"1024x1536\",\"1536x1024\",\"1536x864\"]", id.clone())
+    }
+    let is_29b = id.contains("2.9b") || id.contains("29b")
+    let is_8step = id.contains("8step")
+    let arch = if is_29b { "anima-2.9b" } else { "anima-2b" }
+    let zp = id.ends_with("-sdcpp")
+    let steps: u64 = if is_8step { 12u64 } else { 30u64 }
+    let cfg_s = if is_8step { "1.0" } else { "4.5" }
+    let sched = if is_29b { "sgm_uniform" } else { "normal" }
+    (id.clone(), "anima", arch, !is_29b, zp, steps, cfg_s, "euler", sched, "[\"832x1216\",\"960x1536\",\"1024x1024\",\"1216x832\"]", id.clone())
+}
+
+pub fn build_sd_status_json(models_root: str, loras_root: str) -> str needs { std.sys.Fs } {
+    let entries = dc_list_dir(models_root)
+    let models: Vec<str> = []
+    let preferred = ""
+    for i in 0u64..entries.len() {
+        let name = entries[i].name.clone()
+        if name.starts_with("_") || name.starts_with(".") { continue }
+        let is_img = name.starts_with("anima-") || name.starts_with("krea2-") || name.starts_with("moss-") || name.starts_with("qwen-image") || name.starts_with("flux-")
+        if !is_img { continue }
+        if !dc_dir_has_model_weights(std.path.join(models_root, name)) { continue }
+        if name == "anima-miaomiao-v1.6-sdcpp" {
+            preferred = name.clone()
+        } else if preferred.is_empty() && name.ends_with("-sdcpp") {
+            preferred = name.clone()
+        }
+        models.push(name)
+    }
+    if preferred.is_empty() && !models.is_empty() {
+        preferred = models[0].clone()
+    }
+    let _ = loras_root
+    let upscalers = st_scan_hires_upscalers(models_root)
+    let online = !models.is_empty() && st_sd_cpp_ready(models_root)
+    "{\"online\":${online},\"checkpoint\":${std.json.encode(preferred)},\"models\":${std.json.encode(models)},\"samplers\":[\"euler\",\"euler_a\",\"res_multistep\",\"dpmpp_2m\",\"dpmpp_2s_a\",\"er_sde\",\"heun\",\"ddim\"],\"schedulers\":[\"normal\",\"simple\",\"sgm_uniform\",\"karras\",\"exponential\",\"beta\"],\"upscalers\":${std.json.encode(upscalers)}}"
+}
+
+pub fn build_generation_status_json(models_root: str, loras_root: str) -> str needs { std.sys.Fs } {
+    let entries = dc_list_dir(models_root)
+    let models: Vec<str> = []
+    let preferred = ""
+    for i in 0u64..entries.len() {
+        let name = entries[i].name.clone()
+        if name.starts_with("_") || name.starts_with(".") { continue }
+        let is_img = name.starts_with("anima-") || name.starts_with("krea2-") || name.starts_with("moss-") || name.starts_with("qwen-image") || name.starts_with("flux-")
+        if !is_img { continue }
+        if !dc_dir_has_model_weights(std.path.join(models_root, name)) { continue }
+        if name == "anima-miaomiao-v1.6-sdcpp" {
+            preferred = name.clone()
+        } else if preferred.is_empty() && name.ends_with("-sdcpp") {
+            preferred = name.clone()
+        }
+        models.push(name)
+    }
+    if preferred.is_empty() && !models.is_empty() {
+        preferred = models[0].clone()
+    }
+    let upscalers = st_scan_hires_upscalers(models_root)
+    let super_res = match resolve_upscaler_model(models_root, "2x-AnimeSharpV2_MoSR_Sharp") {
+        .Some((fname, _)) => std.json.encode(fname)
+        .None => "null"
+    }
+    let nene_ok = st_lora_file_exists(loras_root, "ayachi_nene_v21_anima.safetensors")
+    let nat_ok = st_lora_file_exists(loras_root, "shiki_natsume_v21_anima.safetensors")
+    let si_ok = st_lora_file_exists(loras_root, "si_arknights_anima_base_r32_v1.safetensors")
+    let arc_ok = st_lora_file_exists(loras_root, "arcane_anima_v2.safetensors")
+    let loras_json = "[{\"id\":\"L_NENE_V21_ANIMA\",\"character\":\"nene\",\"available\":${nene_ok}},{\"id\":\"L_NAT_V21_ANIMA\",\"character\":\"natsume\",\"available\":${nat_ok}},{\"id\":\"L_SI_ANIMA_BASE_V1\",\"character\":\"si_arknights\",\"available\":${si_ok}},{\"id\":\"L_ARCANE_ANIMA_V2\",\"character\":\"arcane_arknights\",\"available\":${arc_ok}}]"
+    let online = !models.is_empty() && st_sd_cpp_ready(models_root)
+    // Note: `src/api/generationApi.ts::isGenerationStatus` validates `provider` is strictly `null | 'comfy' | 'webui'`.
+    "{\"ok\":true,\"online\":${online},\"provider\":null,\"webuiOnline\":false,\"comfyFallbackOnline\":false,\"checkpoint\":${std.json.encode(preferred)},\"samplers\":[\"euler\",\"euler_a\",\"res_multistep\",\"dpmpp_2m\",\"er_sde\"],\"schedulers\":[\"normal\",\"simple\",\"sgm_uniform\",\"karras\"],\"models\":${std.json.encode(models)},\"loras\":${loras_json},\"pending\":0,\"maxPending\":4,\"webuiPending\":0,\"comfyPending\":0,\"capabilities\":{\"basic\":${online},\"hires\":${online},\"faceDetailer\":false,\"hiresUpscalers\":${std.json.encode(upscalers)},\"superResModel\":${super_res}}}"
+}
+
+priv fn st_path_exists(p: str) -> bool needs { std.sys.Fs } {
+    if p.is_empty() { return false }
+    try { std.sys.Fs.exists(p)? } catch { std.sys.IoError { .. } => false }
+}
+
+pub fn resolve_upscaler_model(models_root: str, requested: str) -> Option<(str, str)> needs { std.sys.Fs } {
+    if huiyu_contracts.is_retired_upscaler(requested) {
+        return .None
+    }
+    let up_dir = std.path.join(models_root, "upscale_models")
+    let candidates: Vec<str> = []
+    if requested == "2x-AnimeSharpV2_MoSR_Sharp" || requested == "mosr-anime" {
+        candidates.push("2x-AnimeSharpV2_MoSR_Sharp.safetensors")
+        candidates.push("2x-AnimeSharpV2_MoSR_Sharp.pth")
+        candidates.push("2x-AnimeSharpV2_MoSR_Sharp.onnx")
+    } else if requested == "4xNomos2_hq_mosr" || requested == "mosr-photo" {
+        candidates.push("4xNomos2_hq_mosr.safetensors")
+        candidates.push("4xNomos2_hq_mosr.pth")
+    } else if requested == "4x-UltraSharp" || requested == "ultrasharp-4x" {
+        candidates.push("4x-UltraSharp.safetensors")
+        candidates.push("4x-UltraSharp.pth")
+    } else if !requested.is_empty() && !requested.contains("..") && !requested.contains("/") && !requested.contains("\\") {
+        candidates.push(requested.clone())
+    }
+    for i in 0u64..candidates.len() {
+        let p = std.path.join(up_dir, candidates[i])
+        if st_path_exists(p) {
+            return .Some((candidates[i].clone(), p))
+        }
+    }
+    let fallbacks: Vec<str> = [
+        "4xNomos2_hq_mosr.safetensors",
+        "4xNomos2_hq_mosr.pth",
+        "2x-AnimeSharpV2_MoSR_Sharp.safetensors",
+        "2x-AnimeSharpV2_MoSR_Sharp.pth",
+        "4x-UltraSharp.pth",
+    ]
+    for i in 0u64..fallbacks.len() {
+        let p = std.path.join(up_dir, fallbacks[i])
+        if st_path_exists(p) {
+            return .Some((fallbacks[i].clone(), p))
+        }
+    }
+    .None
+}
+
+priv fn build_anima_status_json(models_root: str, loras_root: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, SdRenderService } {
+    let entries = dc_list_dir(models_root)
+    let sd_ready = st_sd_cpp_ready(models_root)
+    let hires_upscalers = st_scan_hires_upscalers(models_root)
+    let hires_up_json = std.json.encode(hires_upscalers)
+    let ort_rt_ok = dc_file_exists(std.path.join(resolve_ort_runtime_dir(""), "onnxruntime.dll"))
+    let cs_paths = resolve_clipseg_paths(ClipsegPathQuery { models_root: models_root.clone() })
+    let clipseg_ok = ort_rt_ok && dc_file_exists(cs_paths.onnx_path)
+    let super_res = match resolve_upscaler_model(models_root, "2x-AnimeSharpV2_MoSR_Sharp") {
+        .Some((fname, _)) => std.json.encode(fname)
+        .None => "null"
+    }
+
+    let model_objs = std.bytes.Bytes.with_capacity(4096u64)
+    model_objs.push_byte('[')
+    let avail_count: u64 = 0u64
+    let emitted: u64 = 0u64
+    let compat_2b_models: Vec<str> = [
+        "anima-base-v1.0",
+        "anima-aesthetic-v1.1",
+        "anima-yume-v1.0",
+        "anima-miaomiao-v1.2",
+        "anima-miaomiao-v1.6",
+    ]
+    for i in 0u64..entries.len() {
+        let name = entries[i].name.clone()
+        if !name.starts_with("anima-") && !name.starts_with("krea2-") { continue }
+        let full_dir = std.path.join(models_root, name)
+        if !dc_dir_exists(full_dir) { continue }
+        let has_weights = dc_dir_has_model_weights(full_dir)
+        let (label, fam, arch, lora_ok, zero_py, steps, cfg_s, sampler, sched, sizes_json, profile_id) = st_anima_model_meta(name)
+        // Legacy non-sdcpp Anima Python directories are retired; native `-sdcpp` & `krea2-*` with weights are available
+        let is_legacy_py_anima = fam == "anima" && !zero_py
+        let avail = has_weights && !is_legacy_py_anima && (sd_ready || fam == "krea2")
+        if avail {
+            avail_count += 1u64
+            if fam == "anima" && lora_ok && !compat_2b_models.contains(name) {
+                compat_2b_models.push(name.clone())
+            }
+        }
+        let reason_json = if avail {
+            "null"
+        } else if is_legacy_py_anima {
+            "\"Legacy Python Anima retired; use -sdcpp native model\""
+        } else if !has_weights {
+            "\"Model weights not found in directory\""
+        } else {
+            "\"sd.cpp native runner not ready\""
+        }
+        let is_krea = fam == "krea2"
+        let tea_ok = fam == "anima" && zero_py && sd_ready
+        let tea_default = tea_ok && steps > 12u64
+        let tea_profile_part = if tea_ok {
+            ",\"teaCacheProfile\":{\"support\":\"sd-cpp-easycache\",\"readiness\":\"builtin\",\"policy\":\"sd-cpp-easycache\",\"validation\":\"on-load\"}"
+        } else {
+            ""
+        }
+        let hires_ok = fam == "anima" && zero_py && sd_ready
+        let char_id_ok = fam == "anima" && lora_ok
+        let lora_str_part = if name.starts_with("anima-miaomiao-v1.6") { ",\"loraStrength\":0.8" } else { "" }
+        let def_w: u64 = if is_krea { 1024u64 } else { 832u64 }
+        let def_h: u64 = if is_krea { 1024u64 } else { 1216u64 }
+        let readiness = if avail { "files-ready" } else { "unavailable" }
+        if emitted > 0u64 { model_objs.push_byte(',') }
+        model_objs.push_str("{\"id\":${std.json.encode(name)},\"label\":${std.json.encode(label)},\"family\":${std.json.encode(fam)},\"architecture\":${std.json.encode(arch)},\"profileId\":${std.json.encode(profile_id)},\"available\":${avail},\"zeroPython\":${zero_py},\"readiness\":${std.json.encode(readiness)},\"unavailableReason\":${reason_json},\"provider\":\"native\",\"sizes\":${sizes_json},\"defaults\":{\"width\":${def_w},\"height\":${def_h},\"steps\":${steps},\"cfg\":${cfg_s},\"sampler\":${std.json.encode(sampler)},\"scheduler\":${std.json.encode(sched)},\"teaCache\":${tea_default},\"teaCacheThresh\":0.10${lora_str_part}}${tea_profile_part},\"capabilities\":{\"txt2img\":true,\"img2img\":true,\"negative\":${!is_krea},\"lora\":${lora_ok},\"noLora\":true,\"characterIdentity\":${char_id_ok},\"mask\":${hires_ok},\"manualMask\":${hires_ok},\"automaticMask\":${hires_ok && clipseg_ok},\"teaCache\":${tea_ok},\"hires\":${hires_ok},\"hiresOnly\":${hires_ok},\"hiresUpscalers\":${if hires_ok { hires_up_json } else { "[]" }},\"rcas\":${hires_ok},\"weightSyntax\":${hires_ok},\"fixedSampling\":${is_krea},\"experimental\":true,\"customSize\":{\"min\":512,\"max\":2048,\"step\":16,\"maxPixels\":2621440}}}")
+        emitted += 1u64
+    }
+    // Merge registered custom Anima models from durable state store
+    let (custom_models, custom_loras) = load_custom_anima_assets_lists()
+    for ci in 0u64..custom_models.len() {
+        let cm = custom_models[ci]
+        let has_w = !cm.managed_path.is_empty() && dc_file_exists(cm.managed_path)
+        let avail = has_w && sd_ready
+        if avail {
+            avail_count += 1u64
+            if cm.architecture != "anima-2.9b" && !compat_2b_models.contains(cm.id) {
+                compat_2b_models.push(cm.id.clone())
+            }
+        }
+        let cm_lora_ok = cm.architecture != "anima-2.9b"
+        let cm_sched = if cm.architecture == "anima-2.9b" { "sgm_uniform" } else { "normal" }
+        let cm_label = if cm.label.is_empty() { cm.id.clone() } else { cm.label.clone() }
+        if emitted > 0u64 { model_objs.push_byte(',') }
+        model_objs.push_str("{\"id\":${std.json.encode(cm.id)},\"label\":${std.json.encode(cm_label)},\"family\":\"anima\",\"architecture\":${std.json.encode(cm.architecture)},\"profileId\":${std.json.encode(cm.id)},\"custom\":true,\"available\":${avail},\"zeroPython\":true,\"readiness\":${if avail { "\"files-ready\"" } else { "\"unavailable\"" }},\"unavailableReason\":${if avail { "null" } else { "\"Custom model file missing or sd.cpp not ready\"" }},\"provider\":\"native\",\"sizes\":[\"832x1216\",\"1024x1024\",\"1216x832\"],\"defaults\":{\"width\":832,\"height\":1216,\"steps\":30,\"cfg\":4.5,\"sampler\":\"euler\",\"scheduler\":${std.json.encode(cm_sched)},\"teaCache\":${sd_ready},\"teaCacheThresh\":0.10},\"capabilities\":{\"txt2img\":true,\"img2img\":true,\"negative\":true,\"lora\":${cm_lora_ok},\"noLora\":true,\"characterIdentity\":${cm_lora_ok},\"mask\":${sd_ready},\"manualMask\":${sd_ready},\"automaticMask\":${sd_ready && clipseg_ok},\"teaCache\":${sd_ready},\"hires\":${sd_ready},\"hiresOnly\":${sd_ready},\"hiresUpscalers\":${if sd_ready { hires_up_json } else { "[]" }},\"rcas\":${sd_ready},\"weightSyntax\":${sd_ready},\"fixedSampling\":false,\"experimental\":true,\"customSize\":{\"min\":512,\"max\":2048,\"step\":16,\"maxPixels\":2621440}}}")
+        emitted += 1u64
+    }
+    model_objs.push_byte(']')
+    let models_json = model_objs.to_str() catch { std.Malformed { .. } => "[]" }
+
+    // Real LoRA scanning matching `runtime-rs/src/images/catalog.json` + local custom LoRAs
+    let compat_json = std.json.encode(compat_2b_models)
+    let lora_objs = std.bytes.Bytes.with_capacity(2048u64)
+    lora_objs.push_byte('[')
+    let nene_ok = st_lora_file_exists(loras_root, "ayachi_nene_v21_anima.safetensors")
+    let nat_ok = st_lora_file_exists(loras_root, "shiki_natsume_v21_anima.safetensors")
+    let si_ok = st_lora_file_exists(loras_root, "si_arknights_anima_base_r32_v1.safetensors")
+    let arc_ok = st_lora_file_exists(loras_root, "arcane_anima_v2.safetensors")
+    lora_objs.push_str("{\"id\":\"L_NENE_V21_ANIMA\",\"name\":\"ayachi_nene_v21_anima\",\"character\":\"nene\",\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"production\",\"available\":${nene_ok},\"formatValidation\":\"on-load\"}")
+    lora_objs.push_str(",{\"id\":\"L_NAT_V21_ANIMA\",\"name\":\"shiki_natsume_v21_anima\",\"character\":\"natsume\",\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"production\",\"available\":${nat_ok},\"formatValidation\":\"on-load\"}")
+    lora_objs.push_str(",{\"id\":\"L_SI_ANIMA_BASE_V1\",\"name\":\"si_arknights_anima_base_r32_v1\",\"character\":\"si_arknights\",\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"production\",\"available\":${si_ok},\"formatValidation\":\"on-load\"}")
+    lora_objs.push_str(",{\"id\":\"L_ARCANE_ANIMA_V2\",\"name\":\"arcane_anima_v2\",\"character\":\"arcane_arknights\",\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"production\",\"available\":${arc_ok},\"formatValidation\":\"on-load\"}")
+    if st_lora_file_exists(loras_root, "endfield_all_v3-000012.safetensors") {
+        lora_objs.push_str(",{\"id\":\"L_ENDFIELD_ALL_V3\",\"name\":\"endfield_all_v3-000012\",\"character\":\"endfield\",\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"production\",\"available\":true,\"formatValidation\":\"on-load\"}")
+    }
+    for cli in 0u64..custom_loras.len() {
+        let cl = custom_loras[cli]
+        let cl_ok = !cl.managed_path.is_empty() && dc_file_exists(cl.managed_path)
+        let cl_name = if cl.label.is_empty() { cl.id.clone() } else { cl.label.clone() }
+        lora_objs.push_str(",{\"id\":${std.json.encode(cl.id)},\"name\":${std.json.encode(cl_name)},\"custom\":true,\"compatibleModels\":${compat_json},\"compatibleArchitectures\":[\"anima-2b\"],\"preview\":false,\"validation\":\"custom\",\"available\":${cl_ok},\"formatValidation\":\"on-load\"}")
+    }
+    lora_objs.push_byte(']')
+    let loras_json = lora_objs.to_str() catch { std.Malformed { .. } => "[]" }
+
+    // Real Krea 2 style LoRAs scan matching `runtime-rs/src/images/catalog.json::KREA_STYLE_LORAS`
+    let style_ids: [str; 11] = [
+        "bartstyle", "darkbrush", "dotmatrix", "flatcelanime", "kidsdrawing",
+        "neondrip", "rainywindow", "retroanime", "softwatercolor", "sunsetblur", "vintagetarot",
+    ]
+    let style_files: [str; 11] = [
+        "BArtstyle-KREA2-V2-1024.safetensors", "krea2_darkbrush.safetensors", "krea2_dotmatrix.safetensors",
+        "flat-cel-anime-comfy.safetensors", "krea2_kidsdrawing.safetensors", "krea2_neondrip.safetensors",
+        "krea2_rainywindow.safetensors", "krea2_retroanime.safetensors", "krea2_softwatercolor.safetensors",
+        "krea2_sunsetblur.safetensors", "krea2_vintagetarot.safetensors",
+    ]
+    let style_triggers: [str; 11] = [
+        "azure youth anime style", "monochrome ink wash style", "monochrome stippling style",
+        "flat cel anime style", "naive expressive sketch style", "textured abstract style",
+        "rainy window style", "purple retro anime style", "art deco watercolor style",
+        "ethereal motion blur style", "vintage tarot style",
+    ]
+    let style_objs = std.bytes.Bytes.with_capacity(2048u64)
+    style_objs.push_byte('[')
+    for s_i in 0u64..11u64 {
+        if s_i > 0u64 { style_objs.push_byte(',') }
+        let ok_s = st_lora_file_exists(loras_root, style_files[s_i])
+        let rec_str = if s_i == 0u64 { "0.8" } else { "1.0" }
+        style_objs.push_str("{\"id\":${std.json.encode(style_ids[s_i])},\"label\":${std.json.encode(style_ids[s_i])},\"trigger\":${std.json.encode(style_triggers[s_i])},\"recommendedStrength\":${rec_str},\"available\":${ok_s}}")
+    }
+    style_objs.push_byte(']')
+    let styles_json = style_objs.to_str() catch { std.Malformed { .. } => "[]" }
+
+    let supported_up_presets = "[\"2x-AnimeSharpV2_MoSR_Sharp\",\"4xNomos2_hq_mosr\",\"4x-UltraSharp\"]"
+    let chars_json = "[{\"id\":\"nene\",\"label\":\"Nene\",\"loraId\":\"L_NENE_V21_ANIMA\"},{\"id\":\"natsume\",\"label\":\"Natsume\",\"loraId\":\"L_NAT_V21_ANIMA\"},{\"id\":\"si_arknights\",\"label\":\"Si\",\"loraId\":\"L_SI_ANIMA_BASE_V1\"},{\"id\":\"arcane_arknights\",\"label\":\"Arcane\",\"loraId\":\"L_ARCANE_ANIMA_V2\"}]"
+    let q_snap = SdRenderService.queue_snapshot()
+    let online = avail_count > 0u64
+    "{\"ok\":true,\"ready\":${online},\"online\":${online},\"provider\":\"native\",\"engine\":\"native\",\"readiness\":\"files-only\",\"managedStartAvailable\":false,\"capabilities\":{\"txt2img\":true,\"img2img\":true,\"mask\":${sd_ready},\"manualMask\":${sd_ready},\"automaticMask\":${sd_ready && clipseg_ok},\"experimental\":true,\"lora\":true,\"teaCache\":${sd_ready},\"rcas\":${sd_ready},\"hires\":${sd_ready},\"hiresOnly\":${sd_ready},\"hiresTeaCache\":${sd_ready},\"upscalers\":${super_res != "null"},\"hiresUpscalers\":${hires_up_json},\"weightSyntax\":${sd_ready}},\"hires\":{\"superResModel\":${super_res},\"upscalers\":${supported_up_presets}},\"models\":${models_json},\"loras\":${loras_json},\"styleLoras\":${styles_json},\"characters\":${chars_json},\"pending\":${q_snap.waiting},\"maxPending\":16}"
+}
+
+priv fn build_manga_status_json() -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, MangaJobService } {
+    let rt_dir = resolve_ort_runtime_dir("")
+    let ml_model = resolve_manga_line_model_path("")
+    let lineart_ok = st_path_exists(ml_model) && st_path_exists(std.path.join(rt_dir, "onnxruntime.dll"))
+    let lineart_reason = if lineart_ok { "null" } else { "\"line-fp32.onnx not installed\"" }
+    let pending = MangaJobService.pending_count()
+    "{\"ok\":true,\"provider\":\"native\",\"processor\":{\"revision\":\"d0eb8dcc6c45274e3eee118ff0dabe05b56039b9\",\"schemaVersion\":5},\"available\":true,\"unavailableReason\":null,\"pending\":${pending},\"capabilities\":{\"memoryPolicy\":\"resident\",\"lineart\":{\"available\":${lineart_ok},\"unavailableReason\":${lineart_reason}},\"rewrite\":[{\"id\":\"qwen-image-2.1-manga-int8\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"setupModelId\":\"qwen-image-2.1-manga-int8\",\"defaults\":{\"steps\":8}},{\"id\":\"qwen-image-2.1-turbo\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"defaults\":{\"steps\":8}},{\"id\":\"qwen-image-2.1\",\"available\":false,\"unavailableReason\":\"optional rewrite model not mounted\",\"licenseUrl\":\"https://huggingface.co/Qwen/Qwen-Image\",\"defaults\":{\"steps\":20}}]}}"
+}
+
+priv fn build_interrogate_status_json(query: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
+    let pp = resolve_pixai_model_paths(PixaiPathQuery {})
+    let rt_dir = resolve_ort_runtime_dir("")
+    let model_ok = st_path_exists(pp.model_path) && st_path_exists(pp.tags_path)
+    let dep_ok = st_path_exists(std.path.join(rt_dir, "onnxruntime.dll"))
+    let avail = model_ok && dep_ok
+    let reason = if avail { "null" } else if !model_ok { "\"PixAI model missing\"" } else { "\"ONNX Runtime missing\"" }
+    let policy_part = if query.contains("assistPolicy=room") { ",\"assistPolicy\":\"room\"" } else { "" }
+    "{\"ok\":true,\"local\":true,\"defaultEngine\":\"pixai\"${policy_part},\"pixai\":{\"engine\":\"pixai\",\"model\":\"pixai-tagger-v1.0\",\"available\":${avail},\"modelPresent\":${model_ok},\"dependencyPresent\":${dep_ok},\"reason\":${reason}},\"assist\":{\"available\":false,\"provider\":null,\"model\":null,\"label\":null}}"
+}
+
+pub fn format_pixai_interrogate_json(res: huiyu_ort_ffi.PixaiRankResult, threshold: f64) -> str {
+    let out = std.bytes.Bytes.with_capacity(1024u64)
+    out.push_str("{\"ok\":true,\"engine\":\"pixai\",\"model\":\"pixai-tagger-v1.0\",\"threshold\":")
+    out.push_str("${threshold}")
+    out.push_str(",\"tags\":")
+    out.push_str(std.json.encode(res.tags))
+    out.push_str(",\"scores\":{")
+    for i in 0u64..res.scored_tags.len() {
+        if i > 0u64 { out.push_byte(',') }
+        out.push_str(std.json.encode(res.scored_tags[i].tag))
+        out.push_byte(':')
+        out.push_str("${res.scored_tags[i].score}")
+    }
+    out.push_str("},\"characterTags\":")
+    out.push_str(std.json.encode(res.character_tags))
+    out.push_str(",\"copyrightTags\":")
+    out.push_str(std.json.encode(res.copyright_tags))
+    out.push_str(",\"styleTags\":")
+    out.push_str(std.json.encode(res.style_tags))
+    let caption = std.text.join(res.tags, ", ")
+    out.push_str(",\"caption\":")
+    out.push_str(std.json.encode(caption))
+    out.push_str(",\"captionDerived\":\"pixai-tags\",\"rating\":{\"general\":")
+    out.push_str("${res.rating.general}")
+    out.push_str(",\"sensitive\":")
+    out.push_str("${res.rating.sensitive}")
+    out.push_str(",\"questionable\":")
+    out.push_str("${res.rating.questionable}")
+    out.push_str(",\"explicit\":")
+    out.push_str("${res.rating.explicit}")
+    out.push_str("}}")
+    out.to_str() catch { std.Malformed { .. } => "{\"ok\":false,\"error\":\"encode failed\"}" }
+}
+
+priv fn extract_json_i64_or(raw: str, key: str, fallback: i64) -> i64 {
+    let .Some(v) = extract_raw_json_field(raw, key) else { return fallback }
+    try { std.num.parse_i64(v.trim())? } catch { std.Malformed { .. } => fallback, std.Overflow { .. } => fallback }
+}
+
+priv fn extract_json_f64_or(raw: str, key: str, fallback: f64) -> f64 {
+    let .Some(v) = extract_raw_json_field(raw, key) else { return fallback }
+    try { std.num.parse_f64(v.trim())? } catch { std.Malformed { .. } => fallback }
+}
+
+priv fn build_task_record_json(
+    task_id: str,
+    cfg: WorkspaceConfig,
+    req_key: str,
+    kind: str,
+    provider: str,
+    sd_job_id: Option<str>,
+    status: str,
+    recovery_state: str,
+    delivery_state: str,
+    rev: i64,
+    created_at: i64,
+    updated_at: i64,
+    deadline_ms: i64,
+    input_json: str,
+    metadata_json: str,
+    error_code: Option<str>,
+    result_bytes: Option<u64>,
+    parent_batch_id: Option<str>,
+    step_index: Option<u64>,
+    retry_of_task_id: Option<str>,
+) -> str {
+    let settled = status == "succeeded" || status == "failed" || status == "cancelled"
+    let res_state = if result_bytes is .Some(_) { "available" } else { "none" }
+    let res_refs = match result_bytes {
+        .Some(nb) => "[{\"alias\":\"task-${task_id}-0\",\"sha256\":\"\",\"bytes\":${nb},\"mime\":\"image/png\",\"index\":0}]"
+        .None => "[]"
+    }
+    let err_json = match error_code { .Some(c) => std.json.encode(c), .None => "null" }
+    let up_id = match sd_job_id { .Some(s) => std.json.encode(s), .None => "null" }
+    let pb_json = match parent_batch_id { .Some(s) => std.json.encode(s), .None => "null" }
+    let si_json = match step_index { .Some(n) => "${n}", .None => "null" }
+    let rot_json = match retry_of_task_id { .Some(s) => std.json.encode(s), .None => "null" }
+    "{\"taskId\":${std.json.encode(task_id)},\"workspaceId\":${std.json.encode(cfg.workspace_id)},\"principalId\":\"atelier\",\"requestKey\":${std.json.encode(req_key)},\"requestFingerprint\":\"blood-p0\",\"kind\":${std.json.encode(kind)},\"provider\":${std.json.encode(provider)},\"providerFingerprint\":\"blood-cuda\",\"upstreamId\":${up_id},\"status\":${std.json.encode(status)},\"recoveryState\":${std.json.encode(recovery_state)},\"revision\":${rev},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"createdAt\":${created_at},\"updatedAt\":${updated_at},\"submissionIntentAt\":${created_at},\"submissionObservedAt\":${created_at},\"cancelRequestedAt\":null,\"upstreamSettled\":${settled},\"executionDeadline\":${deadline_ms},\"input\":${input_json},\"inputMediaRefs\":[],\"resultState\":${std.json.encode(res_state)},\"resultRefs\":${res_refs},\"deliveryState\":${std.json.encode(delivery_state)},\"errorCode\":${err_json},\"metadata\":${metadata_json},\"checkpoint\":null,\"parentBatchId\":${pb_json},\"stepIndex\":${si_json},\"sourceBatchId\":null,\"canConcat\":false,\"retryOfTaskId\":${rot_json},\"retryTaskId\":null}"
+}
+
+priv fn push_task_sse_events(mut st: StudioTaskRuntimeState, task_id: str, rev: i64, record_json: str, cfg: WorkspaceConfig) {
+    let envelope = "{\"ok\":true,\"result\":${record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"executionAvailable\":true}"
+    st.pending_events.push(SseDispatch {
+        topic: task_one_topic(task_id),
+        frame: http.SseFrame {
+            event: "task",
+            id: "${rev}",
+            data: envelope.clone(),
+        },
+    })
+    st.pending_events.push(SseDispatch {
+        topic: TASK_LIST_TOPIC,
+        frame: http.SseFrame {
+            event: "task-change",
+            id: "${rev}",
+            data: "{\"revision\":${rev},\"taskId\":${std.json.encode(task_id)}}",
+        },
+    })
+}
+
+priv fn persist_task_png(task_id: str, png: Vec<u8>) -> Option<str> needs { huiyu_sqlite_ffi.WorkspaceStore, std.sys.Fs } {
+    let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+    let out_dir = std.path.join(root, "task_outputs")
+    let _ = ws_try_mkdir(out_dir)
+    let rel = "task_outputs/${task_id}-0.png"
+    let abs = std.path.join(root, rel)
+    if !ws_try_write_bytes(abs, png) {
+        return .None
+    }
+    let media_json = "{\"alias\":\"task-${task_id}-0\",\"bytes\":${png.len()},\"mime\":\"image/png\",\"index\":0}"
+    let _ = try {
+        huiyu_sqlite_ffi.WorkspaceStore.save_task_output(task_id, 0i64, media_json, rel)?
+        true
+    } catch {
+        huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
+    }
+    .Some(rel)
+}
+
+priv fn submit_native_task_row(
+    mut st: StudioTaskRuntimeState,
+    cfg: WorkspaceConfig,
+    kind: str,
+    req_key: str,
+    input_raw: str,
+    parent_batch_id: Option<str>,
+    step_index: Option<u64>,
+    retry_of_task_id: Option<str>,
+    now_ms: i64,
+) -> Result<huiyu_sqlite_ffi.WsTaskRow, http.Response> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, OrtService } {
+    // 1. Strict `requestKey` idempotency persisted in SQLite across restarts
+    let existing_opt = try {
+        huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key("atelier", req_key)?
+    } catch {
+        e => return .Err(ws_db_err_response(e))
+    }
+    if existing_opt is .Some(existing) {
+        return .Ok(existing)
+    }
+
+    let (tid, rev) = try {
+        huiyu_sqlite_ffi.WorkspaceStore.next_task_id_and_rev()?
+    } catch {
+        e => return .Err(ws_db_err_response(e))
+    }
+    let timeout_ms = extract_json_i64_or(input_raw, "timeoutMs", 600_000i64)
+    let deadline_ms = now_ms + (if timeout_ms > 0i64 { timeout_ms } else { 600_000i64 })
+
+    // 2. Synchronous fast-path: MangaLine extraction via DirectML ORT
+    if kind == "lineart" || kind == "manga" {
+        let init_name = extract_json_str_field(input_raw, "initImage") ?? ""
+        let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+        let tmp_dir = std.path.join(root, "tmp")
+        let _ = ws_try_mkdir(tmp_dir)
+        let in_path = std.path.join(std.path.join(root, "uploads"), init_name)
+        let out_path = std.path.join(tmp_dir, "${tid}-lineart.png")
+        let ml_res: Result<OrtMangaLineResponse, str> = try {
+            Result.Ok(OrtService.run_manga_line(OrtMangaLineRequest {
+                image_path: in_path,
+                out_png_path: out_path.clone(),
+                runtime_dir: resolve_ort_runtime_dir(""),
+                model_path: resolve_manga_line_model_path(""),
+            })?)
+        } catch {
+            huiyu_ort_ffi.OrtError { message, .. } => Result.Err(message)
+        }
+        match ml_res {
+            .Err(msg) => {
+                let rec_json = build_task_record_json(
+                    tid, cfg, req_key, kind, "native", .None,
+                    "failed", "normal", "unseen", rev, now_ms, now_ms, deadline_ms,
+                    input_raw, "{\"family\":\"manga-screen\",\"operation\":\"lineart\",\"error\":${std.json.encode(msg)}}",
+                    .Some("MANGA_LINE_FAILED"), .None, parent_batch_id, step_index, retry_of_task_id,
+                )
+                let row = huiyu_sqlite_ffi.WsTaskRow {
+                    task_id: tid.clone(), principal_id: "atelier", request_key: req_key.clone(), kind: kind.clone(), provider: "native",
+                    upstream_settled: true, status: "failed", recovery_state: "normal",
+                    runtime_epoch: cfg.runtime_epoch.clone(), revision: rev, created_at: now_ms, updated_at: now_ms,
+                    record_json: rec_json.clone(),
+                }
+                let _ = try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(row)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                push_task_sse_events(mut st, tid, rev, rec_json, cfg)
+                return .Ok(row)
+            }
+            .Ok(res) => {
+                let png_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(out_path)?) } catch { std.sys.IoError { .. } => .None }
+                let bytes_opt: Option<u64> = match png_opt {
+                    .Some(bs) => {
+                        let n = bs.len()
+                        let _ = persist_task_png(tid, bs)
+                        .Some(n)
+                    }
+                    .None => Option.None
+                }
+                let rec_json = build_task_record_json(
+                    tid, cfg, req_key, kind, "native", .None,
+                    "succeeded", "normal", "unseen", rev, now_ms, now_ms, deadline_ms,
+                    input_raw, "{\"family\":\"manga-screen\",\"operation\":\"lineart\",\"lineartResult\":{\"polarity\":\"black-on-white\",\"stage\":\"extracted\",\"width\":${res.width},\"height\":${res.height}}}",
+                    .None, bytes_opt, parent_batch_id, step_index, retry_of_task_id,
+                )
+                let row = huiyu_sqlite_ffi.WsTaskRow {
+                    task_id: tid.clone(), principal_id: "atelier", request_key: req_key.clone(), kind: kind.clone(), provider: "native",
+                    upstream_settled: true, status: "succeeded", recovery_state: "normal",
+                    runtime_epoch: cfg.runtime_epoch.clone(), revision: rev, created_at: now_ms, updated_at: now_ms,
+                    record_json: rec_json.clone(),
+                }
+                let _ = try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(row)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+                push_task_sse_events(mut st, tid, rev, rec_json, cfg)
+                return .Ok(row)
+            }
+        }
+    }
+
+    // 3. Dry-run / mock task mode (used in automated tests without occupying GPU)
+    if kind == "noop-test" {
+        let sim_status = extract_json_str_field(input_raw, "simulateStatus") ?? "succeeded"
+        let settled = sim_status == "succeeded" || sim_status == "failed" || sim_status == "cancelled"
+        let err_c: Option<str> = if sim_status == "failed" { .Some("SIMULATED_FAILURE") } else { Option.None }
+        let rec_json = build_task_record_json(
+            tid, cfg, req_key, kind, "native", .None,
+            sim_status, "normal", "unseen", rev, now_ms, now_ms, deadline_ms,
+            input_raw, "{\"simulated\":true}", err_c, .None, parent_batch_id, step_index, retry_of_task_id,
+        )
+        let row = huiyu_sqlite_ffi.WsTaskRow {
+            task_id: tid.clone(), principal_id: "atelier", request_key: req_key.clone(), kind: kind.clone(), provider: "native",
+            upstream_settled: settled, status: sim_status, recovery_state: "normal",
+            runtime_epoch: cfg.runtime_epoch.clone(), revision: rev, created_at: now_ms, updated_at: now_ms,
+            record_json: rec_json.clone(),
+        }
+        try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(row)? } catch { e => return .Err(ws_db_err_response(e)) }
+        push_task_sse_events(mut st, tid, rev, rec_json, cfg)
+        return .Ok(row)
+    }
+
+    // 4. Default: Anima / native CUDA generation via live `SdRenderService`
+    let models_root = resolve_effective_models_root(cfg.models_dir)
+    let loras_root = resolve_effective_loras_root(models_root)
+    let uploads_dir = std.path.join(huiyu_sqlite_ffi.WorkspaceStore.resolved_dir(), "uploads")
+    let sd_req = match build_sd_request_from_body(input_raw, DirectJobPaths { models_root, loras_root, uploads_dir }, now_ms) {
+        .Ok(r) => r
+        .Err((status, code, message)) => {
+            return .Err(ws_json_response(status, "{\"ok\":false,\"submissionNotAccepted\":true,\"code\":${std.json.encode(code)},\"error\":${std.json.encode(message)}}"))
+        }
+    }
+    let seed = sd_req.seed
+    let sd_resp = try {
+        SdRenderService.submit(sd_req)?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { code, message } => {
+            let http_st: u16 = if code == 400i32 { 400u16 } else if code == 404i32 { 404u16 } else if code == 429i32 { 429u16 } else if code == 501i32 { 501u16 } else { 503u16 }
+            return .Err(ws_json_response(http_st, "{\"ok\":false,\"submissionNotAccepted\":true,\"error\":${std.json.encode(message)}}"))
+        }
+    }
+
+    let rec_json = build_task_record_json(
+        tid, cfg, req_key, kind, "native", .Some(sd_resp.job_id.clone()),
+        "running", "normal", "unseen", rev, now_ms, now_ms, deadline_ms,
+        input_raw, "{\"seed\":${seed},\"provider\":\"native\"}",
+        .None, .None, parent_batch_id, step_index, retry_of_task_id,
+    )
+    let row = huiyu_sqlite_ffi.WsTaskRow {
+        task_id: tid.clone(), principal_id: "atelier", request_key: req_key.clone(), kind: kind.clone(), provider: "native",
+        upstream_settled: false, status: "running", recovery_state: "normal",
+        runtime_epoch: cfg.runtime_epoch.clone(), revision: rev, created_at: now_ms, updated_at: now_ms,
+        record_json: rec_json.clone(),
+    }
+    try { huiyu_sqlite_ffi.WorkspaceStore.upsert_task(row)? } catch { e => return .Err(ws_db_err_response(e)) }
+    st.active.push(ActiveTaskBinding {
+        task_id: tid.clone(),
+        sd_job_id: sd_resp.job_id,
+        deadline_ms,
+        last_step: -1i32,
+        last_status: "running",
+    })
+    push_task_sse_events(mut st, tid, rev, rec_json, cfg)
+    .Ok(row)
+}
+
+/// Syncs active SD tasks into SQLite, enforces timeout-no-retry, persists completed PNGs,
+/// advances any running `ImageBatchPlan`, and drains queued SSE frames.
+priv fn sync_active_tasks_and_batches(
+    mut st: StudioTaskRuntimeState,
+    cfg: WorkspaceConfig,
+    now_ms: i64,
+) needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, huiyu_sqlite_ffi.WorkspaceStore, SdRenderService, OrtService } {
+    // 1. Poll active SD task bindings
+    let remaining: Vec<ActiveTaskBinding> = []
+    for i in 0u64..st.active.len() {
+        let b = st.active[i]
+        let wire_opt = SdRenderService.get_status(b.sd_job_id)
+        let timed_out = now_ms > b.deadline_ms
+        let next_status = if timed_out {
+            let _ = SdRenderService.cancel(b.sd_job_id)
+            "failed"
+        } else {
+            match wire_opt {
+                .Some(w) => if w.state == "completed" { "succeeded" } else if w.state == "cancelled" { "cancelled" } else if w.state == "failed" { "failed" } else { "running" }
+                .None => b.last_status.clone()
+            }
+        }
+        let cur_step: i32 = match wire_opt { .Some(w) => w.current_step.to_i32(), .None => b.last_step }
+        let changed = next_status != b.last_status || cur_step != b.last_step
+
+        if changed {
+            let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(b.task_id)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None }
+            if row_opt is .Some(row) {
+                let rev = try { huiyu_sqlite_ffi.WorkspaceStore.bump_task_revision()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => row.revision + 1i64 }
+                let settled = next_status == "succeeded" || next_status == "failed" || next_status == "cancelled"
+                let extra_patch = if next_status == "succeeded" {
+                    let bytes_len: u64 = match SdRenderService.get_image(b.sd_job_id) {
+                        .Some(png) => {
+                            let n = png.len()
+                            let _ = persist_task_png(b.task_id, png)
+                            n
+                        }
+                        .None => 0u64
+                    }
+                    "{\"status\":\"succeeded\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"resultState\":\"available\",\"resultRefs\":[{\"alias\":\"task-${b.task_id}-0\",\"sha256\":\"\",\"bytes\":${bytes_len},\"mime\":\"image/png\",\"index\":0}]}"
+                } else if timed_out {
+                    "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":\"TASK_TIMED_OUT\"}"
+                } else if next_status == "failed" {
+                    "{\"status\":\"failed\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms},\"errorCode\":\"GENERATION_FAILED\"}"
+                } else if next_status == "cancelled" {
+                    "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"revision\":${rev},\"updatedAt\":${now_ms}}"
+                } else {
+                    let total_s: i32 = match wire_opt { .Some(w) => w.total_steps.to_i32(), .None => 0i32 }
+                    "{\"status\":\"running\",\"revision\":${rev},\"updatedAt\":${now_ms},\"liveProgress\":{\"step\":${cur_step},\"totalSteps\":${total_s}}}"
+                }
+                let updated_json = huiyu_workspace_core.merge_json_objects(row.record_json, extra_patch, false)
+                let _ = try {
+                    huiyu_sqlite_ffi.WorkspaceStore.upsert_task(huiyu_sqlite_ffi.WsTaskRow {
+                        task_id: row.task_id.clone(),
+                        principal_id: row.principal_id.clone(),
+                        request_key: row.request_key.clone(),
+                        kind: row.kind.clone(),
+                        provider: row.provider.clone(),
+                        upstream_settled: settled,
+                        status: next_status.clone(),
+                        recovery_state: row.recovery_state.clone(),
+                        runtime_epoch: row.runtime_epoch.clone(),
+                        revision: rev,
+                        created_at: row.created_at,
+                        updated_at: now_ms,
+                        record_json: updated_json.clone(),
+                    })?
+                    true
+                } catch {
+                    huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
+                }
+                push_task_sse_events(mut st, b.task_id, rev, updated_json, cfg)
+            }
+        }
+        if next_status == "running" {
+            remaining.push(ActiveTaskBinding {
+                task_id: b.task_id.clone(),
+                sd_job_id: b.sd_job_id.clone(),
+                deadline_ms: b.deadline_ms,
+                last_step: cur_step,
+                last_status: next_status,
+            })
+        }
+    }
+    st.active = remaining
+
+    // 2. Advance active persisted `image_batch_plans` (sync step states & submit next runnable step)
+    let batches = try { huiyu_sqlite_ffi.WorkspaceStore.list_active_image_batches()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => [] }
+    for bi in 0u64..batches.len() {
+        let plan = batches[bi]
+        if plan.state != "running" { continue }
+        let dirty = false
+        for si in 0u64..plan.steps.len() {
+            if plan.steps[si].state == "running" {
+                if plan.steps[si].task_id is .Some(tid) {
+                    let trow = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(tid)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None }
+                    if trow is .Some(r) {
+                        if r.status == "succeeded" || r.status == "failed" || r.status == "cancelled" {
+                            plan.steps[si].state = r.status.clone()
+                            plan.steps[si].error_code = huiyu_workspace_core.extract_str_field(r.record_json, "errorCode")
+                            dirty = true
+                        }
+                    }
+                }
+            }
+        }
+        if huiyu_workspace_core.next_runnable_batch_step(plan) is .Some(next_idx) {
+            let step = plan.steps[next_idx]
+            match submit_native_task_row(
+                mut st, cfg, plan.kind, step.request_key, step.input_json,
+                .Some(plan.id.clone()), .Some(next_idx), .None, now_ms,
+            ) {
+                .Ok(row) => {
+                    plan.steps[next_idx].task_id = .Some(row.task_id.clone())
+                    plan.steps[next_idx].state = row.status.clone()
+                    dirty = true
+                }
+                .Err(_) => {
+                    plan.steps[next_idx].state = "failed"
+                    plan.steps[next_idx].error_code = .Some("STEP_SUBMIT_FAILED")
+                    dirty = true
+                }
+            }
+        }
+        if dirty {
+            plan.revision += 1u64
+            huiyu_workspace_core.recompute_batch_summary(mut plan, now_ms)
+            let _ = try { huiyu_sqlite_ffi.WorkspaceStore.save_image_batch(plan)?; true } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => false }
+            st.pending_events.push(SseDispatch {
+                topic: TASK_LIST_TOPIC,
+                frame: http.SseFrame {
+                    event: "batch-change",
+                    id: "${plan.revision}",
+                    data: std.json.encode(plan),
+                },
+            })
+        }
+    }
+}
+
+pub service StudioTaskService {
+    fn handle_request(route_id: u32, param0: str, param1: str, query: str, session_hdr: Option<str>, body: Vec<u8>) -> http.Response
+    fn submit_companion_draw(session_hdr: Option<str>, body: Vec<u8>) -> http.Response
+    fn poll_and_collect_events() -> Vec<SseDispatch>
+    fn get_task_sse_initial(task_id: str, session_hdr: Option<str>) -> Result<str, http.Response>
+    fn check_tasks_sse_auth(session_hdr: Option<str>) -> Option<http.Response>
+}
+
+priv fn run_sd_upscale_impl(
+    mut st: StudioTaskRuntimeState,
+    body_str: str,
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService } {
+    let req = try {
+        std.json.decode<SdUpscaleRequest>(body_str)?
+    } catch {
+        std.json.Bad { .. } => return http.Response.error_json(400u16, "BAD_JSON", "invalid upscale request json")
+    }
+    if huiyu_contracts.is_retired_upscaler(req.upscaler) {
+        return http.Response.error_json(400u16, "RETIRED_UPSCALER", "Remacri 已不再支持，请升级使用 4xNomos2_hq_mosr")
+    }
+    let models_root = st_models_root()
+    let runner_dir = match resolve_sd_runner_dir_strict(models_root) {
+        .Ok(r) => r
+        .Err(e) => return http.Response.error_json(503u16, "RUNNER_MISSING", e.message)
+    }
+    let .Some((model_file, model_path)) = resolve_upscaler_model(models_root, req.upscaler) else {
+        return http.Response.error_json(404u16, "UPSCALER_MODEL_MISSING", "no upscaler weights found under upscale_models")
+    }
+    let png_bytes: Vec<u8> = if req.init_job_id is .Some(jid) {
+        match SdRenderService.get_image(jid) {
+            .Some(b) => b
+            .None => return http.Response.error_json(404u16, "JOB_IMAGE_NOT_FOUND", "initJobId not found in sd image cache")
+        }
+    } else if req.init_image_path is .Some(p) {
+        try {
+            std.sys.Fs.read(p)?
+        } catch {
+            std.sys.IoError { .. } => return http.Response.error_json(404u16, "IMAGE_READ_FAILED", "cannot read initImagePath")
+        }
+    } else {
+        return http.Response.error_json(400u16, "MISSING_INPUT", "provide initJobId or initImagePath")
+    }
+
+    let decoded = try {
+        huiyu_sd_cpp_ffi.decode_rgb8_png(png_bytes.view_of())?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(400u16, "BAD_PNG", message)
+    }
+
+    let planned = try {
+        huiyu_gpu_ffi.plan_and_acquire_lease(
+            0i32,
+            .Comfy,
+            1073741824u64,
+            huiyu_control.VramResidentState {},
+            huiyu_control.VramDemand {
+                required_free_bytes: 1073741824u64,
+                allow_voice_coexist: true,
+                native_only: true,
+                is_foreground: true,
+            },
+        )?
+    } catch {
+        huiyu_gpu_ffi.GpuError { message, .. } => return http.Response.error_json(503u16, "VRAM_LEASE_FAILED", message)
+    }
+    let (lease, _snap, _plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+    defer huiyu_gpu_ffi.VramLease.release(move lease)
+
+    let up = try {
+        huiyu_sd_cpp_ffi.SdRuntime.open_upscaler(huiyu_sd_cpp_ffi.UpscaleConfig {
+            runtime_dir: runner_dir,
+            backend: req.backend.clone(),
+            model_path,
+            tile_size: if req.tile_size >= 64i32 { req.tile_size } else { 256i32 },
+            conv_direct: true,
+        })?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(503u16, "UPSCALER_OPEN_FAILED", message)
+    }
+    defer huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move up)
+
+    let out = try {
+        huiyu_sd_cpp_ffi.SdRuntime.run_upscaler(up, decoded.rgb.view_of(), decoded.width, decoded.height)?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(500u16, "UPSCALER_RUN_FAILED", message)
+    }
+
+    let t_png0 = std.sys.Clock.now()
+    let out_png = try {
+        huiyu_sd_cpp_ffi.encode_rgb8_png(out.width, out.height, out.rgb.view_of())?
+    } catch {
+        huiyu_sd_cpp_ffi.SdError { message, .. } => return http.Response.error_json(500u16, "PNG_ENCODE_FAILED", message)
+    }
+    let png_ms = (std.sys.Clock.now() - t_png0) / 1_000_000u64
+    let png_len = out_png.len()
+
+    st.next_local_seq += 1u64
+    let up_id = "up-${st.next_local_seq}"
+    st.upscales.insert(up_id.clone(), out_png)
+
+    let resp = SdUpscaleResponse {
+        ok: true,
+        upscale_id: up_id.clone(),
+        upscaler: req.upscaler.clone(),
+        model_file,
+        scale: out.scale,
+        input_width: decoded.width,
+        input_height: decoded.height,
+        width: out.width,
+        height: out.height,
+        upscale_ms: out.elapsed_ms,
+        png_encode_ms: png_ms,
+        png_bytes: png_len,
+        image_url: "/api/sd/upscales/${up_id}.png",
+    }
+    http.Response.json(200u16, resp)
+}
+
+priv fn parse_batch_step_inputs(body_str: str) -> Vec<str> {
+    // Accepts `{items: [{...}, ...]}`, `{steps: [{...}, ...]}`, or `{count: N, input: {...}}`
+    let inputs: Vec<str> = []
+    let arr_raw_opt: Option<str> = match extract_raw_json_field(body_str, "items") {
+        .Some(v) => .Some(v)
+        .None => extract_raw_json_field(body_str, "steps")
+    }
+    if arr_raw_opt is .Some(arr_raw) {
+        let bs = std.bytes.of_str(arr_raw)
+        let i: u64 = 0u64
+        while i < bs.len() {
+            if bs[i] == '{' {
+                let start = i
+                let depth: u64 = 1u64
+                i += 1u64
+                let in_str = false
+                while i < bs.len() && depth > 0u64 {
+                    let c = bs[i]
+                    if in_str {
+                        if c == '\\' { i += 2u64; continue }
+                        if c == '"' { in_str = false }
+                    } else {
+                        if c == '"' { in_str = true }
+                        else if c == '{' { depth += 1u64 }
+                        else if c == '}' { depth -= 1u64 }
+                    }
+                    i += 1u64
+                }
+                if depth == 0u64 {
+                    inputs.push(arr_raw[start..i].clone())
+                }
+            } else {
+                i += 1u64
+            }
+        }
+    }
+    if inputs.is_empty() {
+        let count = extract_json_u64_field(body_str, "count") ?? 1u64
+        let capped = if count == 0u64 { 1u64 } else if count > 50u64 { 50u64 } else { count }
+        let base_in = extract_raw_json_field(body_str, "input") ?? "{}"
+        for _ in 0u64..capped {
+            inputs.push(base_in.clone())
+        }
+    }
+    inputs
+}
+
+priv fn studio_task_dispatch(
+    mut st: StudioTaskRuntimeState,
+    route_id: u32,
+    param0: str,
+    param1: str,
+    query: str,
+    session_hdr: Option<str>,
+    body: Vec<u8>,
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService, MangaJobService } {
+    let cfg = WorkspaceEnv.config()
+    let models_root = st_models_root()
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+
+    if route_id == ROUTE_ANIMA_STATUS || route_id == ROUTE_CREATIVE_STATUS {
+        let loras_root = st_loras_root(models_root)
+        return ws_json_response(200u16, build_anima_status_json(models_root, loras_root))
+    }
+    if route_id == ROUTE_MANGA_STATUS {
+        return ws_json_response(200u16, build_manga_status_json())
+    }
+    if route_id == ROUTE_INTERROGATE_STATUS {
+        return ws_json_response(200u16, build_interrogate_status_json(query))
+    }
+    if route_id == ROUTE_INTERROGATE_WARMUP {
+        let pp = resolve_pixai_model_paths(PixaiPathQuery {})
+        if pp.model_path.is_empty() || !dc_file_exists(pp.model_path) {
+            return http.Response.error_json(503u16, "PIXAI_MODEL_MISSING", "缺少 PixAI 反推模型文件（PixAI/onnx/model.onnx）")
+        }
+        if pp.tags_path.is_empty() || !dc_file_exists(pp.tags_path) {
+            return http.Response.error_json(503u16, "PIXAI_TAGS_MISSING", "缺少 PixAI 标签词表（PixAI/onnx/tags.json）")
+        }
+        let tags_cnt = try {
+            OrtService.load_pixai_tags_cached(pp.tags_path)?.num_classes
+        } catch {
+            huiyu_ort_ffi.OrtError { status, code, message } => return http.Response.error_json(status, code, message)
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"ready\":true,\"warmed\":true,\"tagsCount\":${tags_cnt}}")
+    }
+    if route_id == ROUTE_ANIMA_UPLOAD_RAW || route_id == ROUTE_MANGA_UPLOAD_RAW || route_id == ROUTE_CREATIVE_UPLOAD_RAW || route_id == ROUTE_MOSS_UPLOAD_RAW {
+        st.next_local_seq += 1u64
+        let name = "upload-${st.next_local_seq}.png"
+        st.uploads.insert(name.clone(), body.clone())
+        let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+        let up_dir = std.path.join(root, "uploads")
+        let _ = ws_try_mkdir(up_dir)
+        let _ = ws_try_write_bytes(std.path.join(up_dir, name), body)
+        return ws_json_response(200u16, "{\"ok\":true,\"name\":${std.json.encode(name)}}")
+    }
+    if route_id == ROUTE_SD_UPSCALE {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        return run_sd_upscale_impl(mut st, body_str)
+    }
+    if route_id == ROUTE_SD_UPSCALE_IMG {
+        let clean_id = if param0.ends_with(".png") { param0[0u64..(param0.len() - 4u64)].clone() } else { param0.clone() }
+        match st.upscales.lookup(clean_id) {
+            .Some(png) => return http.Response {
+                status: 200u16,
+                content_type: "image/png",
+                headers: "Cache-Control: private, max-age=3600\r\n",
+                body: http.Body.Bytes(move png),
+            }
+            .None => return http.Response.error_json(404u16, "UPSCALE_NOT_FOUND", "upscaled image not found")
+        }
+    }
+    if route_id == ROUTE_INTERROGATE_RAW {
+        if body.len() == 0u64 {
+            return http.Response.error_json(400u16, "EMPTY_IMAGE", "empty image body")
+        }
+        let thresh_s = ws_query_param(query, "threshold") ?? "0.35"
+        let threshold = try { std.num.parse_f64(thresh_s)? } catch { std.Malformed { .. } => 0.35 }
+        let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+        let tmp_dir = std.path.join(root, "tmp")
+        let _ = ws_try_mkdir(tmp_dir)
+        st.next_local_seq += 1u64
+        let tmp_img = std.path.join(tmp_dir, "interrogate-${st.next_local_seq}.png")
+        let _ = try { std.sys.Fs.write(tmp_img, body)? } catch { std.sys.IoError { .. } => return http.Response.error_json(500u16, "TMP_WRITE_FAILED", "failed to stage interrogate image") }
+        let pp = resolve_pixai_model_paths(PixaiPathQuery {})
+        let tag_res = try {
+            OrtService.run_pixai_tag(OrtPixaiTagRequest {
+                image_path: tmp_img,
+                threshold,
+                runtime_dir: resolve_ort_runtime_dir(""),
+                model_path: pp.model_path,
+                tags_path: pp.tags_path,
+            })?
+        } catch {
+            huiyu_ort_ffi.OrtError { status, message, .. } => return http.Response.error_json(status, "INTERROGATE_FAILED", message)
+        }
+        return ws_json_response(200u16, format_pixai_interrogate_json(tag_res.result, threshold))
+    }
+
+    // Real DirectML MangaLine + pure Blood huiyu-manga-screen async job routes (`/api/manga/*`)
+    if route_id == ROUTE_DIRECT_MANGA_POST {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let req_key = extract_json_str_field(body_str, "requestKey") ?? "manga-${now_ms}"
+        let uploads_dir = std.path.join(huiyu_sqlite_ffi.WorkspaceStore.resolved_dir(), "uploads")
+        match MangaJobService.submit(body_str, uploads_dir, req_key) {
+            .Ok(snap) => return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(req_key)},\"job\":${format_manga_job_json(snap)}}")
+            .Err((status, code, message)) => return ws_json_response(status, "{\"ok\":true,\"requestKey\":${std.json.encode(req_key)},\"job\":null,\"rejected\":{\"status\":${status},\"code\":${std.json.encode(code)},\"message\":${std.json.encode(message)}}}")
+        }
+    }
+    if route_id == ROUTE_DIRECT_MANGA_REQ_GET {
+        match MangaJobService.get_by_key(param0) {
+            .Some(snap) => return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"job\":${format_manga_job_json(snap)}}")
+            .None => return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"job\":null}")
+        }
+    }
+    if route_id == ROUTE_DIRECT_MANGA_REQ_DEL {
+        match MangaJobService.cancel_by_key(param0) {
+            .Some(snap) => return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"cancelRequested\":true,\"job\":${format_manga_job_json(snap)}}")
+            .None => return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"cancelRequested\":true,\"job\":null}")
+        }
+    }
+    if route_id == ROUTE_DIRECT_MANGA_JOB_GET {
+        match MangaJobService.get_by_id(param0) {
+            .Some(snap) => return ws_json_response(200u16, "{\"ok\":true,\"job\":${format_manga_job_json(snap)}}")
+            .None => return http.Response.error_json(404u16, "JOB_NOT_FOUND", "manga job not found")
+        }
+    }
+    if route_id == ROUTE_DIRECT_MANGA_JOB_DEL {
+        match MangaJobService.cancel_by_id(param0) {
+            .Some(snap) => return ws_json_response(200u16, "{\"ok\":true,\"job\":${format_manga_job_json(snap)}}")
+            .None => return http.Response.error_json(404u16, "JOB_NOT_FOUND", "manga job not found")
+        }
+    }
+    if route_id == ROUTE_DIRECT_MANGA_RESULT {
+        match MangaJobService.get_result_png(param0) {
+            .Some(png) => return http.Response {
+                status: 200u16,
+                content_type: "image/png",
+                headers: "Cache-Control: private, max-age=3600\r\n",
+                body: http.Body.Bytes(move png),
+            }
+            .None => return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "manga result not found")
+        }
+    }
+    if route_id == ROUTE_DIRECT_MANGA_LINEART {
+        match MangaJobService.get_lineart_png(param0) {
+            .Some(png) => return http.Response {
+                status: 200u16,
+                content_type: "image/png",
+                headers: "Cache-Control: private, max-age=3600\r\n",
+                body: http.Body.Bytes(move png),
+            }
+            .None => return http.Response.error_json(404u16, "LINEART_NOT_FOUND", "manga lineart result not found")
+        }
+    }
+
+    if route_id == ROUTE_DIRECT_ANIMA_POST || route_id == ROUTE_DIRECT_CREATIVE_POST
+        || route_id == ROUTE_DIRECT_MOSS_POST || route_id == ROUTE_DIRECT_QWEN_POST || route_id == ROUTE_DIRECT_KEYFRAME_POST {
+        let fam = direct_family_for_route(route_id)
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let loras_root = st_loras_root(models_root)
+        let uploads_dir = std.path.join(huiyu_sqlite_ffi.WorkspaceStore.resolved_dir(), "uploads")
+        return handle_direct_job_post(mut st, fam, body_str, DirectJobPaths { models_root, loras_root, uploads_dir }, now_ms)
+    }
+    if route_id == ROUTE_DIRECT_ANIMA_REQ_GET || route_id == ROUTE_DIRECT_CREATIVE_REQ_GET
+        || route_id == ROUTE_DIRECT_MOSS_REQ_GET || route_id == ROUTE_DIRECT_QWEN_REQ_GET || route_id == ROUTE_DIRECT_KEYFRAME_REQ_GET {
+        let fam = direct_family_for_route(route_id)
+        let map_key = "${fam}:${param0}"
+        if st.direct_by_key.lookup(map_key) is .Some(jid) {
+            if format_direct_job_json(fam, jid, st.direct_jobs.lookup(jid)) is .Some(j) {
+                return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"job\":${j}}")
+            }
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"job\":null}")
+    }
+    if route_id == ROUTE_DIRECT_ANIMA_REQ_DEL || route_id == ROUTE_DIRECT_CREATIVE_REQ_DEL
+        || route_id == ROUTE_DIRECT_MOSS_REQ_DEL || route_id == ROUTE_DIRECT_QWEN_REQ_DEL || route_id == ROUTE_DIRECT_KEYFRAME_REQ_DEL {
+        let fam = direct_family_for_route(route_id)
+        let map_key = "${fam}:${param0}"
+        if st.direct_by_key.lookup(map_key) is .Some(jid) {
+            let _ = SdRenderService.cancel(jid)
+            if st.direct_jobs.lookup(jid) is .Some(m) {
+                st.direct_jobs.insert(jid.clone(), DirectJobMeta {
+                    family: m.family, job_id: m.job_id, request_key: m.request_key, seed: m.seed, cancelled: true,
+                })
+            }
+            let j = format_direct_job_json(fam, jid, st.direct_jobs.lookup(jid))
+                ?? "{\"id\":${std.json.encode(jid)},\"status\":\"cancelled\",\"provider\":\"native\",\"resultAvailable\":false,\"resultUrl\":null,\"upstreamSettled\":true,\"unknown\":false}"
+            return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"cancelRequested\":true,\"job\":${j}}")
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"cancelRequested\":true,\"job\":null}")
+    }
+    if route_id == ROUTE_ANIMA_JOB_GET || route_id == ROUTE_DIRECT_CREATIVE_JOB_GET
+        || route_id == ROUTE_DIRECT_MOSS_JOB_GET || route_id == ROUTE_DIRECT_QWEN_JOB_GET || route_id == ROUTE_DIRECT_KEYFRAME_JOB_GET {
+        let fam = direct_family_for_route(route_id)
+        match format_direct_job_json(fam, param0, st.direct_jobs.lookup(param0)) {
+            .Some(j) => return ws_json_response(200u16, "{\"ok\":true,\"job\":${j}}")
+            .None => return http.Response.error_json(404u16, "JOB_NOT_FOUND", "image job not found")
+        }
+    }
+    if route_id == ROUTE_ANIMA_JOB_DEL || route_id == ROUTE_DIRECT_CREATIVE_JOB_DEL
+        || route_id == ROUTE_DIRECT_MOSS_JOB_DEL || route_id == ROUTE_DIRECT_QWEN_JOB_DEL || route_id == ROUTE_DIRECT_KEYFRAME_JOB_DEL {
+        let _ = SdRenderService.cancel(param0)
+        if st.direct_jobs.lookup(param0) is .Some(m) {
+            st.direct_jobs.insert(param0.clone(), DirectJobMeta {
+                family: m.family, job_id: m.job_id, request_key: m.request_key, seed: m.seed, cancelled: true,
+            })
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"job\":{\"id\":${std.json.encode(param0)},\"status\":\"cancelled\",\"provider\":\"native\",\"resultAvailable\":false,\"resultUrl\":null,\"upstreamSettled\":true,\"unknown\":false}}")
+    }
+    if route_id == ROUTE_ANIMA_JOB_RESULT || route_id == ROUTE_DIRECT_CREATIVE_RESULT
+        || route_id == ROUTE_DIRECT_MOSS_RESULT || route_id == ROUTE_DIRECT_QWEN_RESULT || route_id == ROUTE_DIRECT_KEYFRAME_RESULT {
+        match SdRenderService.get_image(param0) {
+            .Some(png) => return http.Response {
+                status: 200u16,
+                content_type: "image/png",
+                headers: "Cache-Control: private, max-age=3600\r\n",
+                body: http.Body.Bytes(move png),
+            }
+            .None => return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "image result not found")
+        }
+    }
+    if route_id == ROUTE_DIRECT_ANIMA_PREVIEW || route_id == ROUTE_DIRECT_CREATIVE_PREVIEW {
+        match SdRenderService.get_preview(param0) {
+            .Some(png) => return http.Response {
+                status: 200u16,
+                content_type: "image/png",
+                headers: "Cache-Control: no-store\r\n",
+                body: http.Body.Bytes(move png),
+            }
+            .None => return http.Response { status: 204u16, content_type: "", headers: "", body: http.Body.Empty }
+        }
+    }
+
+    // `/api/tasks/v1/*` requires workspace session token when configured
+    if !cfg.workspace_token.is_empty() {
+        let authed = match session_hdr {
+            .Some(tok) => tok == cfg.workspace_token
+            .None => false
+        }
+        if !authed {
+            return http.Response.error_json(401u16, "WORKSPACE_SESSION_REQUIRED", "invalid or missing workspace session token")
+        }
+    }
+
+    sync_active_tasks_and_batches(mut st, cfg, now_ms)
+
+    if route_id == ROUTE_TASKS_LEGACY_HIST {
+        return ws_json_response(200u16, "{\"result\":{\"snapshots\":[]},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+
+    if route_id == ROUTE_TASKS_LIST {
+        let after_rev = match ws_query_param(query, "afterRevision") {
+            .Some(v) => std.num.parse_i64(v) catch { std.Malformed { .. } => 0i64, std.Overflow { .. } => 0i64 }
+            .None => 0i64
+        }
+        let lim = match ws_query_param(query, "limit") {
+            .Some(v) => std.num.parse_u64(v) catch { std.Malformed { .. } => 100u64, std.Overflow { .. } => 100u64 }
+            .None => 100u64
+        }
+        let (through_rev, rows) = try { huiyu_sqlite_ffi.WorkspaceStore.list_tasks("atelier", after_rev, lim)? } catch { e => return ws_db_err_response(e) }
+        let out = std.bytes.Bytes.with_capacity(512u64)
+        out.push_str("{\"ok\":true,\"result\":{\"items\":[")
+        for i in 0u64..rows.len() {
+            if i > 0u64 { out.push_byte(',') }
+            out.push_str(rows[i].record_json)
+        }
+        out.push_str("],\"nextCursor\":null,\"throughRevision\":")
+        out.push_i64(through_rev)
+        out.push_str("},\"runtimeEpoch\":")
+        out.push_str(std.json.encode(cfg.runtime_epoch))
+        out.push_str(",\"executionAvailable\":true}")
+        let s = out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"result\":{\"items\":[],\"nextCursor\":null,\"throughRevision\":0}}" }
+        return ws_json_response(200u16, s)
+    }
+
+    if route_id == ROUTE_TASKS_CREATE {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let kind = extract_json_str_field(body_str, "kind") ?? "anima"
+        let req_key = extract_json_str_field(body_str, "requestKey") ?? "key-${now_ms}"
+        let input_raw = extract_raw_json_field(body_str, "input") ?? "{}"
+        match submit_native_task_row(mut st, cfg, kind, req_key, input_raw, .None, .None, .None, now_ms) {
+            .Ok(row) => return ws_json_response(200u16, "{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            .Err(resp) => return resp
+        }
+    }
+
+    if route_id == ROUTE_TASKS_BY_KEY_GET {
+        let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key("atelier", param0)? } catch { e => return ws_db_err_response(e) }
+        match row_opt {
+            .Some(row) => return ws_json_response(200u16, "{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            .None => return ws_json_response(200u16, "{\"ok\":true,\"result\":null,\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+        }
+    }
+
+    if route_id == ROUTE_TASKS_BY_KEY_DEL || route_id == ROUTE_TASKS_DELETE {
+        let row_opt = if route_id == ROUTE_TASKS_BY_KEY_DEL {
+            try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_key("atelier", param0)? } catch { e => return ws_db_err_response(e) }
+        } else {
+            try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(param0)? } catch { e => return ws_db_err_response(e) }
+        }
+        let .Some(row) = row_opt else {
+            return ws_json_response(200u16, "{\"ok\":true,\"result\":null,\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+        }
+        if huiyu_workspace_core.extract_str_field(row.record_json, "upstreamId") is .Some(sd_id) {
+            let _ = SdRenderService.cancel(sd_id)
+        }
+        let rev = try { huiyu_sqlite_ffi.WorkspaceStore.bump_task_revision()? } catch { e => return ws_db_err_response(e) }
+        let updated_json = huiyu_workspace_core.merge_json_objects(
+            row.record_json,
+            "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"cancelRequestedAt\":${now_ms},\"revision\":${rev},\"updatedAt\":${now_ms}}",
+            false,
+        )
+        try {
+            huiyu_sqlite_ffi.WorkspaceStore.upsert_task(huiyu_sqlite_ffi.WsTaskRow {
+                task_id: row.task_id.clone(), principal_id: row.principal_id.clone(), request_key: row.request_key.clone(),
+                kind: row.kind.clone(), provider: row.provider.clone(), upstream_settled: true,
+                status: "cancelled", recovery_state: "normal", runtime_epoch: cfg.runtime_epoch.clone(),
+                revision: rev, created_at: row.created_at, updated_at: now_ms, record_json: updated_json.clone(),
+            })?
+        } catch {
+            e => return ws_db_err_response(e)
+        }
+        push_task_sse_events(mut st, row.task_id, rev, updated_json, cfg)
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":${updated_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+
+    if route_id == ROUTE_TASKS_GET || route_id == ROUTE_TASKS_RECONCILE {
+        let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(param0)? } catch { e => return ws_db_err_response(e) }
+        match row_opt {
+            .Some(row) => return ws_json_response(200u16, "{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"executionAvailable\":true}")
+            .None => return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found")
+        }
+    }
+
+    if route_id == ROUTE_TASKS_RESUME {
+        // Explicit user-driven resume for crash-interrupted tasks (`TASK_AWAITING_RESUME`)
+        let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(param0)? } catch { e => return ws_db_err_response(e) }
+        let .Some(row) = row_opt else { return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found") }
+        if row.recovery_state != "interrupted" {
+            return ws_json_response(200u16, "{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+        }
+        let input_raw = extract_raw_json_field(row.record_json, "input") ?? "{}"
+        let retry_key = "${row.request_key}:resume:${now_ms}"
+        match submit_native_task_row(mut st, cfg, row.kind, retry_key, input_raw, .None, .None, .Some(row.task_id.clone()), now_ms) {
+            .Ok(new_row) => {
+                // Mark old interrupted row settled with pointer to resumed task
+                let rev = try { huiyu_sqlite_ffi.WorkspaceStore.bump_task_revision()? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => row.revision + 1i64 }
+                let old_patched = huiyu_workspace_core.merge_json_objects(
+                    row.record_json,
+                    "{\"status\":\"cancelled\",\"upstreamSettled\":true,\"recoveryState\":\"resumed\",\"retryTaskId\":${std.json.encode(new_row.task_id)},\"revision\":${rev},\"updatedAt\":${now_ms}}",
+                    false,
+                )
+                let _ = try {
+                    huiyu_sqlite_ffi.WorkspaceStore.upsert_task(huiyu_sqlite_ffi.WsTaskRow {
+                        task_id: row.task_id.clone(), principal_id: row.principal_id.clone(), request_key: row.request_key.clone(),
+                        kind: row.kind.clone(), provider: row.provider.clone(), upstream_settled: true,
+                        status: "cancelled", recovery_state: "resumed", runtime_epoch: cfg.runtime_epoch.clone(),
+                        revision: rev, created_at: row.created_at, updated_at: now_ms, record_json: old_patched,
+                    })?
+                    true
+                } catch {
+                    huiyu_sqlite_ffi.WorkspaceDbError { .. } => false
+                }
+                return ws_json_response(200u16, "{\"ok\":true,\"result\":${new_row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            }
+            .Err(resp) => return resp
+        }
+    }
+
+    if route_id == ROUTE_TASKS_RETRY {
+        let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(param0)? } catch { e => return ws_db_err_response(e) }
+        let .Some(row) = row_opt else { return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found") }
+        let input_raw = extract_raw_json_field(row.record_json, "input") ?? "{}"
+        let retry_key = "${row.request_key}:retry:${now_ms}"
+        match submit_native_task_row(mut st, cfg, row.kind, retry_key, input_raw, .None, .None, .Some(row.task_id.clone()), now_ms) {
+            .Ok(new_row) => return ws_json_response(200u16, "{\"ok\":true,\"result\":${new_row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            .Err(resp) => return resp
+        }
+    }
+
+    if route_id == ROUTE_TASKS_DELIVERY {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+        let next_del = extract_json_str_field(body_str, "state") ?? "seen"
+        let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(param0)? } catch { e => return ws_db_err_response(e) }
+        let .Some(row) = row_opt else { return http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found") }
+        let rev = try { huiyu_sqlite_ffi.WorkspaceStore.bump_task_revision()? } catch { e => return ws_db_err_response(e) }
+        let updated_json = huiyu_workspace_core.merge_json_objects(
+            row.record_json,
+            "{\"deliveryState\":${std.json.encode(next_del)},\"revision\":${rev},\"updatedAt\":${now_ms}}",
+            false,
+        )
+        try {
+            huiyu_sqlite_ffi.WorkspaceStore.upsert_task(huiyu_sqlite_ffi.WsTaskRow {
+                task_id: row.task_id.clone(), principal_id: row.principal_id.clone(), request_key: row.request_key.clone(),
+                kind: row.kind.clone(), provider: row.provider.clone(), upstream_settled: row.upstream_settled,
+                status: row.status.clone(), recovery_state: row.recovery_state.clone(), runtime_epoch: row.runtime_epoch.clone(),
+                revision: rev, created_at: row.created_at, updated_at: now_ms, record_json: updated_json.clone(),
+            })?
+        } catch {
+            e => return ws_db_err_response(e)
+        }
+        push_task_sse_events(mut st, row.task_id, rev, updated_json, cfg)
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":${updated_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+
+    if route_id == ROUTE_TASKS_RESULT {
+        let idx = std.num.parse_i64(param1) catch { std.Malformed { .. } => 0i64, std.Overflow { .. } => 0i64 }
+        let rel_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_output_path(param0, idx)? } catch { e => return ws_db_err_response(e) }
+        if rel_opt is .Some(rel) {
+            let abs = std.path.join(huiyu_sqlite_ffi.WorkspaceStore.resolved_dir(), rel)
+            let bytes_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(abs)?) } catch { std.sys.IoError { .. } => .None }
+            if bytes_opt is .Some(png) {
+                return http.Response {
+                    status: 200u16,
+                    content_type: "image/png",
+                    headers: "Cache-Control: private, max-age=3600\r\n",
+                    body: http.Body.Bytes(move png),
+                }
+            }
+        }
+        return http.Response.error_json(404u16, "RESULT_NOT_READY", "task result not ready")
+    }
+
+    // --- Persistent Image Batch Plans (`batchDraw`: create / get / pause / resume / retry / cancel) ---
+    if route_id == ROUTE_BATCH_GET {
+        let plan_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(param0)? } catch { e => return ws_db_err_response(e) }
+        let .Some(plan) = plan_opt else { return http.Response.error_json(404u16, "BATCH_NOT_FOUND", "image batch not found") }
+        let wire_plan = plan.clone()
+        if wire_plan.state == "cancelled" && !query.contains("receipt=2") {
+            wire_plan.state = "failed"
+            wire_plan.outcome = .Some("cancelled")
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":${std.json.encode(wire_plan)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+
+    if route_id == ROUTE_BATCH_CREATE {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+        // Idempotent by batch id
+        let existing_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(param0)? } catch { e => return ws_db_err_response(e) }
+        if existing_opt is .Some(existing) {
+            return ws_json_response(200u16, "{\"ok\":true,\"result\":${std.json.encode(existing)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+        }
+        let kind = extract_json_str_field(body_str, "kind") ?? "anima"
+        let step_inputs = parse_batch_step_inputs(body_str)
+        let steps: Vec<huiyu_workspace_core.BatchStepState> = []
+        for i in 0u64..step_inputs.len() {
+            steps.push(huiyu_workspace_core.BatchStepState {
+                index: i,
+                request_key: "${param0}-step-${i}",
+                input_json: step_inputs[i].clone(),
+            })
+        }
+        let plan = huiyu_workspace_core.ImageBatchPlan {
+            id: param0.clone(),
+            principal: "atelier",
+            kind,
+            state: "running",
+            revision: 1u64,
+            created_at: now_ms,
+            updated_at: now_ms,
+            total_steps: steps.len(),
+            steps,
+        }
+        try { huiyu_sqlite_ffi.WorkspaceStore.save_image_batch(plan)? } catch { e => return ws_db_err_response(e) }
+        // Advance immediately so synchronous/noop or first GPU step begins right away
+        sync_active_tasks_and_batches(mut st, cfg, now_ms)
+        let refreshed = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(param0)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None } ?? plan
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":${std.json.encode(refreshed)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+
+    if route_id == ROUTE_BATCH_PAUSE || route_id == ROUTE_BATCH_RESUME || route_id == ROUTE_BATCH_RETRY || route_id == ROUTE_BATCH_CANCEL {
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => "{}" }
+        let exp_rev = extract_json_u64_field(body_str, "expectedRevision")
+        let plan_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(param0)? } catch { e => return ws_db_err_response(e) }
+        let .Some(plan) = plan_opt else { return http.Response.error_json(404u16, "BATCH_NOT_FOUND", "image batch not found") }
+        let action = if route_id == ROUTE_BATCH_PAUSE { "pause" } else if route_id == ROUTE_BATCH_RESUME { "resume" } else if route_id == ROUTE_BATCH_RETRY { "retry" } else { "cancel" }
+
+        // If cancelling, cancel any currently running child SD task as well
+        if action == "cancel" {
+            for i in 0u64..plan.steps.len() {
+                if plan.steps[i].state == "running" {
+                    if plan.steps[i].task_id is .Some(tid) {
+                        let trow = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(tid)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None }
+                        if trow is .Some(r) {
+                            if huiyu_workspace_core.extract_str_field(r.record_json, "upstreamId") is .Some(sd_id) {
+                                let _ = SdRenderService.cancel(sd_id)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        match huiyu_workspace_core.apply_batch_control(mut plan, action, exp_rev, now_ms) {
+            .Ok(_) => {
+                try { huiyu_sqlite_ffi.WorkspaceStore.save_image_batch(plan)? } catch { e => return ws_db_err_response(e) }
+                if plan.state == "running" {
+                    sync_active_tasks_and_batches(mut st, cfg, now_ms)
+                }
+                let final_plan = try { huiyu_sqlite_ffi.WorkspaceStore.get_image_batch(param0)? } catch { huiyu_sqlite_ffi.WorkspaceDbError { .. } => .None } ?? plan
+                let wire_plan = final_plan.clone()
+                if wire_plan.state == "cancelled" && !query.contains("receipt=2") {
+                    wire_plan.state = "failed"
+                    wire_plan.outcome = .Some("cancelled")
+                }
+                return ws_json_response(200u16, "{\"ok\":true,\"result\":${std.json.encode(wire_plan)},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+            }
+            .Err(code) => return http.Response.error_json(409u16, code, "image batch control rejected: ${code}")
+        }
+    }
+
+    http.Response.error_json(404u16, "NOT_FOUND", "unknown studio image/task route")
+}
+
+pub layer StudioTaskService.Live: StudioTaskService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, SdRenderService, OrtService, MangaJobService } {
+    let store: std.sync.Shared<std.sync.Mutex<StudioTaskRuntimeState>> = new_studio_task_shared()
+    defer release_studio_task_shared(move store)
+
+    fn handle_request(
+        route_id: u32,
+        param0: str,
+        param1: str,
+        query: str,
+        session_hdr: Option<str>,
+        body: Vec<u8>,
+    ) -> http.Response {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            studio_task_dispatch(mut st, route_id, param0, param1, query, session_hdr, body)
+        }
+    }
+
+    fn poll_and_collect_events() -> Vec<SseDispatch> {
+        let cfg = WorkspaceEnv.config()
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(store) { mut st =>
+            if !st.active.is_empty() {
+                sync_active_tasks_and_batches(mut st, cfg, now_ms)
+            }
+            std.mem.take(mut st.pending_events)
+        }
+    }
+
+    fn submit_companion_draw(session_hdr: Option<str>, body: Vec<u8>) -> http.Response {
+        let cfg = WorkspaceEnv.config()
+        if !cfg.workspace_token.is_empty() {
+            let authed = match session_hdr {
+                .Some(tok) => tok == cfg.workspace_token
+                .None => false
+            }
+            if !authed {
+                return http.Response.error_json(401u16, "WORKSPACE_SESSION_REQUIRED", "invalid or missing workspace session token")
+            }
+        }
+        let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
+        let input_raw = extract_raw_json_field(body_str, "input") ?? body_str.clone()
+        let prompt = extract_json_str_field(input_raw, "prompt") ?? extract_json_str_field(body_str, "prompt") ?? ""
+        if prompt.trim().is_empty() {
+            return http.Response.error_json(400u16, "INVALID_COMPANION_DRAW", "companion-draw prompt 不能为空")
+        }
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        let kind = extract_json_str_field(body_str, "kind") ?? "anima"
+        let req_key = extract_json_str_field(body_str, "requestKey") ?? "companion-draw-${now_ms}"
+        std.sync.Shared.with_mutex(store) { mut st =>
+            match submit_native_task_row(mut st, cfg, kind, req_key, input_raw, .None, .None, .None, now_ms) {
+                .Ok(row) => ws_json_response(200u16, "{\"ok\":true,\"taskId\":${std.json.encode(row.task_id)},\"status\":${std.json.encode(row.status)},\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+                .Err(resp) => resp
+            }
+        }
+    }
+
+    fn check_tasks_sse_auth(session_hdr: Option<str>) -> Option<http.Response> {
+        let cfg = WorkspaceEnv.config()
+        if !cfg.workspace_token.is_empty() {
+            let authed = match session_hdr {
+                .Some(tok) => tok == cfg.workspace_token
+                .None => false
+            }
+            if !authed {
+                return .Some(http.Response.error_json(401u16, "WORKSPACE_SESSION_REQUIRED", "invalid or missing workspace session token"))
+            }
+        }
+        Option.None
+    }
+
+    fn get_task_sse_initial(task_id: str, session_hdr: Option<str>) -> Result<str, http.Response> {
+        let cfg = WorkspaceEnv.config()
+        if !cfg.workspace_token.is_empty() {
+            let authed = match session_hdr {
+                .Some(tok) => tok == cfg.workspace_token
+                .None => false
+            }
+            if !authed {
+                return .Err(http.Response.error_json(401u16, "WORKSPACE_SESSION_REQUIRED", "invalid or missing workspace session token"))
+            }
+        }
+        let row_opt = try { huiyu_sqlite_ffi.WorkspaceStore.get_task_by_id(task_id)? } catch { e => return .Err(ws_db_err_response(e)) }
+        let .Some(row) = row_opt else { return .Err(http.Response.error_json(404u16, "TASK_NOT_FOUND", "task not found")) }
+        .Ok("{\"ok\":true,\"result\":${row.record_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)},\"executionAvailable\":true}")
+    }
+}
+
+pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Post, "/api/sd/upscale", ROUTE_SD_UPSCALE)?
+    b.add(.Get, "/api/sd/upscales/{id}", ROUTE_SD_UPSCALE_IMG)?
+    b.add(.Get, "/api/anima/status", ROUTE_ANIMA_STATUS)?
+    b.add(.Get, "/api/creative/status", ROUTE_CREATIVE_STATUS)?
+    b.add(.Post, "/api/anima/images/raw", ROUTE_ANIMA_UPLOAD_RAW)?
+    b.add(.Post, "/api/anima/jobs", ROUTE_DIRECT_ANIMA_POST)?
+    b.add(.Get, "/api/anima/requests/{key}", ROUTE_DIRECT_ANIMA_REQ_GET)?
+    b.add(.Delete, "/api/anima/requests/{key}", ROUTE_DIRECT_ANIMA_REQ_DEL)?
+    b.add(.Get, "/api/anima/jobs/{id}", ROUTE_ANIMA_JOB_GET)?
+    b.add(.Delete, "/api/anima/jobs/{id}", ROUTE_ANIMA_JOB_DEL)?
+    b.add(.Get, "/api/anima/jobs/{id}/result", ROUTE_ANIMA_JOB_RESULT)?
+    b.add(.Get, "/api/anima/jobs/{id}/preview", ROUTE_DIRECT_ANIMA_PREVIEW)?
+    b.add_stream(.Get, "/api/anima/jobs/{id}/events", ROUTE_DIRECT_ANIMA_EVENTS)?
+    b.add(.Post, "/api/creative/images/raw", ROUTE_CREATIVE_UPLOAD_RAW)?
+    b.add(.Post, "/api/creative/jobs", ROUTE_DIRECT_CREATIVE_POST)?
+    b.add(.Get, "/api/creative/requests/{key}", ROUTE_DIRECT_CREATIVE_REQ_GET)?
+    b.add(.Delete, "/api/creative/requests/{key}", ROUTE_DIRECT_CREATIVE_REQ_DEL)?
+    b.add(.Get, "/api/creative/jobs/{id}", ROUTE_DIRECT_CREATIVE_JOB_GET)?
+    b.add(.Delete, "/api/creative/jobs/{id}", ROUTE_DIRECT_CREATIVE_JOB_DEL)?
+    b.add(.Get, "/api/creative/jobs/{id}/result", ROUTE_DIRECT_CREATIVE_RESULT)?
+    b.add(.Get, "/api/creative/jobs/{id}/preview", ROUTE_DIRECT_CREATIVE_PREVIEW)?
+    b.add_stream(.Get, "/api/creative/jobs/{id}/events", ROUTE_DIRECT_CREATIVE_EVENTS)?
+    b.add(.Post, "/api/moss/images/raw", ROUTE_MOSS_UPLOAD_RAW)?
+    b.add(.Post, "/api/moss/jobs", ROUTE_DIRECT_MOSS_POST)?
+    b.add(.Get, "/api/moss/requests/{key}", ROUTE_DIRECT_MOSS_REQ_GET)?
+    b.add(.Delete, "/api/moss/requests/{key}", ROUTE_DIRECT_MOSS_REQ_DEL)?
+    b.add(.Get, "/api/moss/jobs/{id}", ROUTE_DIRECT_MOSS_JOB_GET)?
+    b.add(.Delete, "/api/moss/jobs/{id}", ROUTE_DIRECT_MOSS_JOB_DEL)?
+    b.add(.Get, "/api/moss/jobs/{id}/result", ROUTE_DIRECT_MOSS_RESULT)?
+    b.add_stream(.Get, "/api/moss/jobs/{id}/events", ROUTE_DIRECT_MOSS_EVENTS)?
+    b.add(.Post, "/api/qwen/jobs", ROUTE_DIRECT_QWEN_POST)?
+    b.add(.Get, "/api/qwen/requests/{key}", ROUTE_DIRECT_QWEN_REQ_GET)?
+    b.add(.Delete, "/api/qwen/requests/{key}", ROUTE_DIRECT_QWEN_REQ_DEL)?
+    b.add(.Get, "/api/qwen/jobs/{id}", ROUTE_DIRECT_QWEN_JOB_GET)?
+    b.add(.Delete, "/api/qwen/jobs/{id}", ROUTE_DIRECT_QWEN_JOB_DEL)?
+    b.add(.Get, "/api/qwen/jobs/{id}/result", ROUTE_DIRECT_QWEN_RESULT)?
+    b.add_stream(.Get, "/api/qwen/jobs/{id}/events", ROUTE_DIRECT_QWEN_EVENTS)?
+    b.add(.Post, "/api/keyframe/jobs", ROUTE_DIRECT_KEYFRAME_POST)?
+    b.add(.Get, "/api/keyframe/requests/{key}", ROUTE_DIRECT_KEYFRAME_REQ_GET)?
+    b.add(.Delete, "/api/keyframe/requests/{key}", ROUTE_DIRECT_KEYFRAME_REQ_DEL)?
+    b.add(.Get, "/api/keyframe/jobs/{id}", ROUTE_DIRECT_KEYFRAME_JOB_GET)?
+    b.add(.Delete, "/api/keyframe/jobs/{id}", ROUTE_DIRECT_KEYFRAME_JOB_DEL)?
+    b.add(.Get, "/api/keyframe/jobs/{id}/result", ROUTE_DIRECT_KEYFRAME_RESULT)?
+    b.add_stream(.Get, "/api/keyframe/jobs/{id}/events", ROUTE_DIRECT_KEYFRAME_EVENTS)?
+    b.add(.Post, "/api/manga/jobs", ROUTE_DIRECT_MANGA_POST)?
+    b.add(.Get, "/api/manga/requests/{key}", ROUTE_DIRECT_MANGA_REQ_GET)?
+    b.add(.Delete, "/api/manga/requests/{key}", ROUTE_DIRECT_MANGA_REQ_DEL)?
+    b.add(.Get, "/api/manga/jobs/{id}", ROUTE_DIRECT_MANGA_JOB_GET)?
+    b.add(.Delete, "/api/manga/jobs/{id}", ROUTE_DIRECT_MANGA_JOB_DEL)?
+    b.add(.Get, "/api/manga/jobs/{id}/result", ROUTE_DIRECT_MANGA_RESULT)?
+    b.add(.Get, "/api/manga/jobs/{id}/lineart", ROUTE_DIRECT_MANGA_LINEART)?
+    b.add_stream(.Get, "/api/manga/jobs/{id}/events", ROUTE_DIRECT_MANGA_EVENTS)?
+    b.add(.Get, "/api/manga/status", ROUTE_MANGA_STATUS)?
+    b.add(.Post, "/api/manga/images/raw", ROUTE_MANGA_UPLOAD_RAW)?
+    b.add(.Get, "/api/interrogate/status", ROUTE_INTERROGATE_STATUS)?
+    b.add_with_plan(.Post, "/api/interrogate/raw", ROUTE_INTERROGATE_RAW, http.BodyPlan.Worker {})?
+    b.add_with_plan(.Post, "/api/interrogate/warmup", ROUTE_INTERROGATE_WARMUP, http.BodyPlan.Worker {})?
+    b.add(.Get, "/api/tasks/v1", ROUTE_TASKS_LIST)?
+    b.add(.Post, "/api/tasks/v1", ROUTE_TASKS_CREATE)?
+    b.add_stream(.Get, "/api/tasks/v1/events", ROUTE_TASKS_EVENTS)?
+    b.add(.Get, "/api/tasks/v1/legacy-history", ROUTE_TASKS_LEGACY_HIST)?
+    b.add(.Get, "/api/tasks/v1/by-key/{key}", ROUTE_TASKS_BY_KEY_GET)?
+    b.add(.Delete, "/api/tasks/v1/by-key/{key}", ROUTE_TASKS_BY_KEY_DEL)?
+    b.add(.Get, "/api/tasks/v1/image-batches/{id}", ROUTE_BATCH_GET)?
+    b.add(.Post, "/api/tasks/v1/image-batches/{id}", ROUTE_BATCH_CREATE)?
+    b.add(.Post, "/api/tasks/v1/image-batches/{id}/pause", ROUTE_BATCH_PAUSE)?
+    b.add(.Post, "/api/tasks/v1/image-batches/{id}/resume", ROUTE_BATCH_RESUME)?
+    b.add(.Post, "/api/tasks/v1/image-batches/{id}/retry", ROUTE_BATCH_RETRY)?
+    b.add(.Post, "/api/tasks/v1/image-batches/{id}/cancel", ROUTE_BATCH_CANCEL)?
+    b.add(.Get, "/api/tasks/v1/{id}", ROUTE_TASKS_GET)?
+    b.add(.Delete, "/api/tasks/v1/{id}", ROUTE_TASKS_DELETE)?
+    b.add_stream(.Get, "/api/tasks/v1/{id}/events", ROUTE_TASKS_ONE_EVENTS)?
+    b.add(.Post, "/api/tasks/v1/{id}/reconcile", ROUTE_TASKS_RECONCILE)?
+    b.add(.Post, "/api/tasks/v1/{id}/resume", ROUTE_TASKS_RESUME)?
+    b.add(.Post, "/api/tasks/v1/{id}/retry", ROUTE_TASKS_RETRY)?
+    b.add(.Patch, "/api/tasks/v1/{id}/delivery", ROUTE_TASKS_DELIVERY)?
+    b.add(.Get, "/api/tasks/v1/{id}/results/{index}", ROUTE_TASKS_RESULT)?
+}
+
+pub fn handle_compat_image_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { StudioTaskService, SdRenderService, MangaJobService, http.SseHub } {
+    if meta.route_id < 10701u32 || meta.route_id > 10790u32 {
+        return .None
+    }
+    // Live SSE: 6-family direct job progress streams (`/api/{anima,creative,moss,qwen,keyframe,manga}/jobs/{id}/events`)
+    if meta.route_id == ROUTE_DIRECT_ANIMA_EVENTS
+        || meta.route_id == ROUTE_DIRECT_CREATIVE_EVENTS
+        || meta.route_id == ROUTE_DIRECT_MOSS_EVENTS
+        || meta.route_id == ROUTE_DIRECT_QWEN_EVENTS
+        || meta.route_id == ROUTE_DIRECT_KEYFRAME_EVENTS
+    {
+        let .Some(job_id) = req.param(0u64) else {
+            return .Some(.Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id")))
+        }
+        let .Some(initial_wire) = SdRenderService.get_status(job_id) else {
+            return .Some(.Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "image job not found")))
+        }
+        if !http.SseHub.subscribe(meta.conn_id, sd_job_topic(job_id)) {
+            return .Some(.Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers")))
+        }
+        let _ = http.SseHub.push_to(meta.conn_id, sd_wire_to_sse(initial_wire))
+        return .Some(.Sse {
+            head: http.ResponseHead.sse(),
+            config: http.SseConfig { heartbeat_ms: 15000u64 },
+        })
+    }
+    if meta.route_id == ROUTE_DIRECT_MANGA_EVENTS {
+        let .Some(job_id) = req.param(0u64) else {
+            return .Some(.Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id")))
+        }
+        let .Some(initial_snap) = MangaJobService.get_by_id(job_id) else {
+            return .Some(.Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "manga job not found")))
+        }
+        if !http.SseHub.subscribe(meta.conn_id, manga_job_topic(job_id)) {
+            return .Some(.Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers")))
+        }
+        let _ = http.SseHub.push_to(meta.conn_id, manga_snap_to_sse(initial_snap))
+        return .Some(.Sse {
+            head: http.ResponseHead.sse(),
+            config: http.SseConfig { heartbeat_ms: 15000u64 },
+        })
+    }
+    let session_hdr = req.header("x-aics-workspace-session")
+
+    // Live SSE: Task list events
+    if meta.route_id == ROUTE_TASKS_EVENTS {
+        if StudioTaskService.check_tasks_sse_auth(session_hdr) is .Some(err_resp) {
+            return .Some(.Reply(err_resp))
+        }
+        if !http.SseHub.subscribe(meta.conn_id, TASK_LIST_TOPIC) {
+            return .Some(.Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers")))
+        }
+        let _ = http.SseHub.push_to(meta.conn_id, http.SseFrame {
+            event: "ready",
+            id: "0",
+            data: "{\"ok\":true}",
+        })
+        return .Some(.Sse {
+            head: http.ResponseHead.sse(),
+            config: http.SseConfig { heartbeat_ms: 15000u64 },
+        })
+    }
+
+    // Live SSE: Single task progress & result stream
+    if meta.route_id == ROUTE_TASKS_ONE_EVENTS {
+        let task_id = req.param(0u64) ?? ""
+        match StudioTaskService.get_task_sse_initial(task_id, session_hdr) {
+            .Err(err_resp) => return .Some(.Reply(err_resp))
+            .Ok(initial_data) => {
+                if !http.SseHub.subscribe(meta.conn_id, task_one_topic(task_id)) {
+                    return .Some(.Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers")))
+                }
+                let _ = http.SseHub.push_to(meta.conn_id, http.SseFrame {
+                    event: "task",
+                    id: "0",
+                    data: initial_data,
+                })
+                return .Some(.Sse {
+                    head: http.ResponseHead.sse(),
+                    config: http.SseConfig { heartbeat_ms: 15000u64 },
+                })
+            }
+        }
+    }
+
+    let param0 = req.param(0u64) ?? ""
+    let param1 = req.param(1u64) ?? ""
+    let q_opt: Option<str> = try {
+        .Some(std.text.from_utf8_slice(req.query())?)
+    } catch {
+        std.Malformed { .. } => .None
+    }
+    let query = q_opt ?? ""
+    let body_slice = req.body_bytes()
+    let body: Vec<u8> = Vec.with_capacity(body_slice.len())
+    for i in 0u64..body_slice.len() {
+        body.push(body_slice[i])
+    }
+    .Some(.Reply(StudioTaskService.handle_request(meta.route_id, param0, param1, query, session_hdr, body)))
+}

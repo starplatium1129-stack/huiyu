@@ -1,0 +1,1084 @@
+namespace huiyu_sd_cpp_ffi
+
+// Isolated persistent sd.cpp CUDA worker transport (Windows Named Pipe + Pagefile SHM +
+// Win32 Job Object + PID verification) with compile-time linear resource ownership.
+
+pub const SD_STATUS_OK: i32 = 0i32
+pub const SD_STATUS_CANCELLED: i32 = 10i32
+
+pub extern service SdCppNative {
+    fn shm_create(map_name: std.ffi.CStr, ev_name: std.ffi.CStr, pixel_bytes: u64, @ptr mut out_handle: [u64]) -> i32 = "huiyu_sd_shm_create"
+    fn shm_open(map_name: std.ffi.CStr, ev_name: std.ffi.CStr, pixel_bytes: u64, @ptr mut out_handle: [u64]) -> i32 = "huiyu_sd_shm_open"
+    fn shm_reset_cancel(handle: u64) -> i32 = "huiyu_sd_shm_reset_cancel"
+    fn shm_signal_cancel(handle: u64) -> i32 = "huiyu_sd_shm_signal_cancel"
+    fn shm_is_cancelled(handle: u64) -> i32 = "huiyu_sd_shm_is_cancelled"
+    fn shm_read_pixels(handle: u64, offset: u64, @ptr mut dst: [u8], len: u64) -> i32 = "huiyu_sd_shm_read_pixels"
+    fn shm_write_pixels(handle: u64, offset: u64, @ptr src: [u8], len: u64) -> i32 = "huiyu_sd_shm_write_pixels"
+    fn shm_close(handle: u64) -> i32 = "huiyu_sd_shm_close"
+
+    fn pipe_server_create(pipe_name: std.ffi.CStr, @ptr mut out_pipe: [u64]) -> i32 = "huiyu_sd_pipe_server_create"
+    fn pipe_server_accept(pipe: u64, expected_pid: u32) -> i32 = "huiyu_sd_pipe_server_accept"
+    fn pipe_client_connect(pipe_name: std.ffi.CStr, @ptr mut out_pipe: [u64]) -> i32 = "huiyu_sd_pipe_client_connect"
+    fn pipe_send_frame(pipe: u64, @ptr data: [u8], len: u32) -> i32 = "huiyu_sd_pipe_send_frame"
+    fn pipe_recv_frame(pipe: u64, @ptr mut dst: [u8], cap: u32, @ptr mut out_len: [u32]) -> i32 = "huiyu_sd_pipe_recv_frame"
+    fn pipe_close(pipe: u64) -> i32 = "huiyu_sd_pipe_close"
+
+    fn spawn_self_worker(arg1: std.ffi.CStr, arg2: std.ffi.CStr, @ptr mut out_proc: [u64], @ptr mut out_pid: [u32]) -> i32 = "huiyu_sd_spawn_self_worker"
+    fn child_close(proc_handle: u64, graceful_wait_ms: u32) -> i32 = "huiyu_sd_child_close"
+
+    fn ctx_open(
+        runtime_dir: std.ffi.CStr,
+        sd_dll_dir: std.ffi.CStr,
+        backend: std.ffi.CStr,
+        rng_type: std.ffi.CStr,
+        diffusion_path: std.ffi.CStr,
+        llm_path: std.ffi.CStr,
+        vae_path: std.ffi.CStr,
+        tokenizer_path: std.ffi.CStr,
+        llm_vision_path: std.ffi.CStr,
+        clip_l_path: std.ffi.CStr,
+        t5xxl_path: std.ffi.CStr,
+        linear_type: std.ffi.CStr,
+        wtype: std.ffi.CStr,
+        max_vram: std.ffi.CStr,
+        params_backend: std.ffi.CStr,
+        disable_prefetch: i32,
+        eager_load: i32,
+        cond_cache_size: i32,
+        sage_attn: i32,
+        model_args: std.ffi.CStr,
+        @ptr mut out_ctx: [u64],
+        @ptr mut err_buf: [u8],
+        err_cap: i32,
+    ) -> i32 = "huiyu_sd_ctx_open"
+    fn ctx_close(ctx: u64) -> i32 = "huiyu_sd_ctx_close"
+    fn generate_to_shm(
+        ctx: u64,
+        shm: u64,
+        pipe: u64,
+        width: i32,
+        height: i32,
+        steps: i32,
+        cfg: f64,
+        distilled_guidance: f64,
+        use_flow_shift: i32,
+        flow_shift: f64,
+        strength: f64,
+        seed: i64,
+        prompt: std.ffi.CStr,
+        neg_prompt: std.ffi.CStr,
+        sampler: std.ffi.CStr,
+        scheduler: std.ffi.CStr,
+        @ptr sigmas: [f32],
+        sigmas_len: i32,
+        has_init_image: i32,
+        has_mask: i32,
+        enable_preview: i32,
+        vae_tiling_enabled: i32,
+        vae_tile_w: i32,
+        vae_tile_h: i32,
+        vae_tile_overlap: f64,
+        cache_mode: std.ffi.CStr,
+        tea_cache_thresh: f64,
+        spectrum_warmup: i32,
+        spectrum_window: i32,
+        spectrum_flex: f64,
+        spectrum_stop: f64,
+        loras_spec: std.ffi.CStr,
+        @ptr mut out_metrics_6: [u64],
+        @ptr mut info_buf: [u8],
+        info_cap: i32,
+        @ptr mut out_info_len: [i32],
+    ) -> i32 = "huiyu_sd_generate_to_shm"
+
+    fn async_create(
+        launch_base_json: std.ffi.CStr,
+        shm_bytes: u64,
+        @ptr mut out_handle: [u64],
+    ) -> i32 = "huiyu_sd_async_create"
+    fn async_submit(
+        handle: u64,
+        width: i32,
+        height: i32,
+        steps: i32,
+        is_prewarm: i32,
+        cmd_json: std.ffi.CStr,
+        @ptr init_rgb: [u8],
+        init_rgb_len: u64,
+        @ptr mask_gray: [u8],
+        mask_gray_len: u64,
+        @ptr mut out_seq: [u64],
+    ) -> i32 = "huiyu_sd_async_submit"
+    fn rcas_rgb8(
+        @ptr src: [u8],
+        @ptr mut dst: [u8],
+        width: u32,
+        height: u32,
+        channels: u32,
+        strength: f32,
+    ) -> i32 = "huiyu_sd_rcas_rgb8"
+    fn resize_lanczos3_rgb8(
+        @ptr src: [u8],
+        src_w: u32,
+        src_h: u32,
+        @ptr mut dst: [u8],
+        dst_w: u32,
+        dst_h: u32,
+    ) -> i32 = "huiyu_sd_resize_lanczos3_rgb8"
+    fn resize_lanczos3_gray8(
+        @ptr src: [u8],
+        src_w: u32,
+        src_h: u32,
+        @ptr mut dst: [u8],
+        dst_w: u32,
+        dst_h: u32,
+    ) -> i32 = "huiyu_sd_resize_lanczos3_gray8"
+    fn resize_nearest_gray8(
+        @ptr src: [u8],
+        src_w: u32,
+        src_h: u32,
+        @ptr mut dst: [u8],
+        dst_w: u32,
+        dst_h: u32,
+    ) -> i32 = "huiyu_sd_resize_nearest_gray8"
+    fn fit_canvas_rgb8(
+        @ptr src: [u8],
+        src_w: u32,
+        src_h: u32,
+        @ptr mut dst: [u8],
+        dst_w: u32,
+        dst_h: u32,
+    ) -> i32 = "huiyu_sd_fit_canvas_rgb8"
+    fn dilate_mask_gray8(
+        @ptr src: [u8],
+        @ptr mut dst: [u8],
+        width: u32,
+        height: u32,
+        passes: u32,
+    ) -> i32 = "huiyu_sd_dilate_mask_gray8"
+    fn prepare_manual_mask_gray8(
+        @ptr mask_rgb: [u8],
+        mask_w: u32,
+        mask_h: u32,
+        target_w: u32,
+        target_h: u32,
+        grow: u32,
+        @ptr mut dst_mask: [u8],
+    ) -> i32 = "huiyu_sd_prepare_manual_mask_gray8"
+    fn composite_inpaint_rgb8(
+        @ptr generated_rgb: [u8],
+        @ptr reference_rgb: [u8],
+        @ptr mask_gray: [u8],
+        width: u32,
+        height: u32,
+        @ptr mut dst_rgb: [u8],
+    ) -> i32 = "huiyu_sd_composite_inpaint_rgb8"
+    fn async_cancel(handle: u64, expected_seq: u64) -> i32 = "huiyu_sd_async_cancel"
+    fn async_poll(
+        handle: u64,
+        expected_seq: u64,
+        @ptr mut out13: [u64],
+        @ptr mut msg_buf: [u8],
+        msg_cap: i32,
+        @ptr mut out_msg_len: [i32],
+    ) -> i32 = "huiyu_sd_async_poll"
+    fn async_read_pixels(handle: u64, expected_seq: u64, @ptr mut dst: [u8], len: u64) -> i32 = "huiyu_sd_async_read_pixels"
+    fn async_read_preview(handle: u64, expected_seq: u64, @ptr mut dst: [u8], len: u64) -> i32 = "huiyu_sd_async_read_preview"
+    fn async_wait_done(handle: u64, timeout_ms: u32) -> i32 = "huiyu_sd_async_wait_done"
+    fn async_close(handle: u64) -> i32 = "huiyu_sd_async_close"
+    fn upscaler_open(
+        runtime_dir: std.ffi.CStr,
+        backend: std.ffi.CStr,
+        model_path: std.ffi.CStr,
+        tile_size: i32,
+        conv_direct: i32,
+        @ptr mut out_handle: [u64],
+        @ptr mut out_scale: [i32],
+        @ptr mut err_buf: [u8],
+        err_cap: i32,
+    ) -> i32 = "huiyu_sd_upscaler_open"
+    fn upscaler_run(
+        handle: u64,
+        @ptr rgb_in: [u8],
+        width: u32,
+        height: u32,
+        @ptr mut out_rgb: [u8],
+        out_cap: u64,
+        @ptr mut out_w: [u32],
+        @ptr mut out_h: [u32],
+        @ptr mut out_ms: [u64],
+        @ptr mut err_buf: [u8],
+        err_cap: i32,
+    ) -> i32 = "huiyu_sd_upscaler_run"
+    fn upscaler_close(handle: u64) -> i32 = "huiyu_sd_upscaler_close"
+    fn probe_capabilities(runtime_dir: std.ffi.CStr, @ptr mut out_flags: [u32]) -> i32 = "huiyu_sd_probe_capabilities"
+    fn seedvr2_dgl(
+        runtime_dir: std.ffi.CStr,
+        backend: std.ffi.CStr,
+        dit_path: std.ffi.CStr,
+        vae_path: std.ffi.CStr,
+        input_path: std.ffi.CStr,
+        output_path: std.ffi.CStr,
+        is_video: i32,
+        scale_factor: i32,
+        window_size: i32,
+        fps: i32,
+        seed: i64,
+        check_only: i32,
+        @ptr mut out_ms: [u64],
+        @ptr mut err_buf: [u8],
+        err_cap: i32,
+    ) -> i32 = "huiyu_sd_seedvr2_dgl"
+    fn snapref_run(
+        runtime_dir: std.ffi.CStr,
+        backend: std.ffi.CStr,
+        diffusion_path: std.ffi.CStr,
+        llm_path: std.ffi.CStr,
+        vae_path: std.ffi.CStr,
+        snapref_path: std.ffi.CStr,
+        snapref_mode: std.ffi.CStr,
+        snapref_strength: f64,
+        snapref_mp: f64,
+        prompt: std.ffi.CStr,
+        neg_prompt: std.ffi.CStr,
+        width: i32,
+        height: i32,
+        steps: i32,
+        cfg: f64,
+        flow_shift: f64,
+        seed: i64,
+        @ptr ref1_rgb: [u8],
+        ref1_w: u32,
+        ref1_h: u32,
+        @ptr ref2_rgb: [u8],
+        ref2_w: u32,
+        ref2_h: u32,
+        check_only: i32,
+        @ptr mut out_rgb: [u8],
+        out_cap: u64,
+        @ptr mut out_w: [u32],
+        @ptr mut out_h: [u32],
+        @ptr mut out_ms: [u64],
+        @ptr mut err_buf: [u8],
+        err_cap: i32,
+    ) -> i32 = "huiyu_sd_snapref_run"
+}
+
+@derive(Eq, Show)
+pub struct SdError {
+    pub code: i32
+    pub message: str
+}
+
+pub linear struct ShmSlot {
+    priv raw: u64
+    pub capacity: u64
+}
+
+pub linear struct PipeConn {
+    priv raw: u64
+}
+
+pub linear struct ChildProc {
+    priv raw: u64
+    pub pid: u32
+}
+
+pub linear struct SdModelCtx {
+    priv raw: u64
+}
+
+@derive(std.Json, Eq, Show)
+pub struct WorkerLaunchBase {
+    pub runtime_dir: str
+    pub sd_dll_dir: str = ""
+    pub backend: str = "cuda0"
+    pub rng_type: str = "cpu"
+    pub diffusion_path: str
+    pub llm_path: str = ""
+    pub vae_path: str
+    pub tokenizer_path: str = ""
+    pub llm_vision_path: str = ""
+    pub clip_l_path: str = ""
+    pub t5xxl_path: str = ""
+    pub linear_type: str = ""
+    pub wtype: str = ""
+    pub max_vram: str = ""
+    pub params_backend: str = ""
+    pub disable_prefetch: bool = false
+    pub eager_load: bool = true
+    pub cond_cache_size: i32 = 32i32
+    pub sage_attn: bool = false
+    pub model_args: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+pub struct WorkerLaunchConfig {
+    pub runtime_dir: str
+    pub sd_dll_dir: str = ""
+    pub backend: str = "cuda0"
+    pub rng_type: str = "cpu"
+    pub diffusion_path: str
+    pub llm_path: str = ""
+    pub vae_path: str
+    pub tokenizer_path: str = ""
+    pub llm_vision_path: str = ""
+    pub clip_l_path: str = ""
+    pub t5xxl_path: str = ""
+    pub linear_type: str = ""
+    pub wtype: str = ""
+    pub max_vram: str = ""
+    pub params_backend: str = ""
+    pub disable_prefetch: bool = false
+    pub eager_load: bool = true
+    pub cond_cache_size: i32 = 32i32
+    pub sage_attn: bool = false
+    pub model_args: str = ""
+    pub shm_name: str
+    pub shm_event_name: str
+    pub shm_bytes: u64
+}
+
+@derive(std.Json, Eq, Show)
+pub struct WorkerCommand {
+    pub kind: str
+    pub width: i32 = 832i32
+    pub height: i32 = 1216i32
+    pub steps: i32 = 30i32
+    pub cfg: f64 = 4.5f64
+    pub distilled_guidance: f64 = 0.0f64
+    pub use_flow_shift: bool = false
+    pub flow_shift: f64 = 0.0f64
+    pub strength: f64 = 0.8f64
+    pub seed: i64 = 42i64
+    pub prompt: str = ""
+    pub neg_prompt: str = ""
+    pub sampler: str = "euler"
+    pub scheduler: str = "discrete"
+    pub custom_sigmas: Vec<f32> = []
+    pub has_init_image: bool = false
+    pub has_mask: bool = false
+    pub enable_preview: bool = false
+    pub vae_tiling_enabled: bool = false
+    pub vae_tile_w: i32 = 512i32
+    pub vae_tile_h: i32 = 512i32
+    pub vae_tile_overlap: f64 = 0.25f64
+    pub cache_mode: str = ""
+    pub tea_cache: bool = false
+    pub tea_cache_thresh: f64 = 0.10f64
+    pub spectrum_warmup: i32 = 8i32
+    pub spectrum_window: i32 = 2i32
+    pub spectrum_flex: f64 = 0.0f64
+    pub spectrum_stop: f64 = 0.80f64
+    pub loras_spec: str = ""
+}
+
+@derive(std.Json, Eq, Show)
+pub struct WorkerEvent {
+    pub event: str
+    pub step: u64 = 0u64
+    pub total: u64 = 0u64
+    pub width: u32 = 0u32
+    pub height: u32 = 0u32
+    pub sampling_ms: u64 = 0u64
+    pub vae_decode_ms: u64 = 0u64
+    pub cancel_ack_us: u64 = 0u64
+    pub load_ms: u64 = 0u64
+    pub vram_free_bytes: u64 = 0u64
+    pub info: str = ""
+    pub message: str = ""
+}
+
+@derive(Eq, Show)
+pub struct RenderOutcome {
+    pub cancelled: bool
+    pub width: u32
+    pub height: u32
+    pub sampling_ms: u64
+    pub vae_decode_ms: u64
+    pub cancel_ack_us: u64
+    pub steps_observed: u64
+    pub info: str
+    pub rgb: Vec<u8>
+}
+
+priv fn cstr_len(buf: [u8]) -> u64 {
+    for i in 0u64..buf.len() {
+        if buf[i] == 0u8 {
+            return i
+        }
+    }
+    buf.len()
+}
+
+priv fn decode_cstr_buf(buf: [u8]) -> str {
+    let n = cstr_len(buf)
+    if n == 0u64 {
+        return "unknown"
+    }
+    try {
+        std.text.from_utf8_slice(buf[0u64..n])?
+    } catch {
+        std.Malformed { .. } => "invalid-utf8"
+    }
+}
+
+priv fn decode_len_buf(buf: [u8], len: i32) -> str {
+    if len <= 0i32 {
+        return "none"
+    }
+    let n = len.to_u64()
+    if n > buf.len() {
+        return "none"
+    }
+    try {
+        std.text.from_utf8_slice(buf[0u64..n])?
+    } catch {
+        std.Malformed { .. } => "invalid-utf8"
+    }
+}
+
+// --- Linear ShmSlot ---
+
+pub fn ShmSlot.create(map_name: str, ev_name: str, pixel_bytes: u64) -> ShmSlot needs { SdCppNative } fails { SdError } {
+    let out: [u64; 1] = [0u64]
+    let rc = provide { std.mem.Arena } {
+        let cmap = try { std.ffi.CStr.from_str(map_name)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad shm name" } }
+        let cev = try { std.ffi.CStr.from_str(ev_name)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad ev name" } }
+        SdCppNative.shm_create(cmap, cev, pixel_bytes, mut out)
+    }
+    if rc != 0i32 || out[0] == 0u64 {
+        fail SdError { code: rc, message: "shm_create failed (rc=${rc})" }
+    }
+    ShmSlot { raw: out[0], capacity: pixel_bytes }
+}
+
+pub fn ShmSlot.open(map_name: str, ev_name: str, pixel_bytes: u64) -> ShmSlot needs { SdCppNative } fails { SdError } {
+    let out: [u64; 1] = [0u64]
+    let rc = provide { std.mem.Arena } {
+        let cmap = try { std.ffi.CStr.from_str(map_name)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad shm name" } }
+        let cev = try { std.ffi.CStr.from_str(ev_name)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad ev name" } }
+        SdCppNative.shm_open(cmap, cev, pixel_bytes, mut out)
+    }
+    if rc != 0i32 || out[0] == 0u64 {
+        fail SdError { code: rc, message: "shm_open failed (rc=${rc})" }
+    }
+    ShmSlot { raw: out[0], capacity: pixel_bytes }
+}
+
+pub fn ShmSlot.reset_cancel(s: ShmSlot) needs { SdCppNative } {
+    let _ = SdCppNative.shm_reset_cancel(s.raw)
+}
+
+pub fn ShmSlot.signal_cancel(s: ShmSlot) needs { SdCppNative } {
+    let _ = SdCppNative.shm_signal_cancel(s.raw)
+}
+
+pub fn ShmSlot.is_cancelled(s: ShmSlot) -> bool needs { SdCppNative } {
+    SdCppNative.shm_is_cancelled(s.raw) != 0i32
+}
+
+pub fn ShmSlot.read_pixels(s: ShmSlot, offset: u64, len: u64) -> Vec<u8> needs { SdCppNative } fails { SdError } {
+    if offset > s.capacity || len > s.capacity - offset {
+        fail SdError { code: -2i32, message: "shm read out of bounds" }
+    }
+    let buf = Vec.filled<u8>(len, 0u8)
+    let rc = SdCppNative.shm_read_pixels(s.raw, offset, mut buf.items.slice_mut(0u64, len), len)
+    if rc != 0i32 {
+        fail SdError { code: rc, message: "shm_read_pixels failed (rc=${rc})" }
+    }
+    buf
+}
+
+priv fn shm_write_pixels(s: ShmSlot, offset: u64, src: [u8]) needs { SdCppNative } fails { SdError } {
+    let rc = SdCppNative.shm_write_pixels(s.raw, offset, src, src.len())
+    if rc != 0i32 {
+        fail SdError { code: rc, message: "shm_write_pixels failed (rc=${rc})" }
+    }
+}
+
+pub fn ShmSlot.close(move s: ShmSlot) needs { SdCppNative } {
+    let ShmSlot { raw, capacity: _ } = s
+    let _ = SdCppNative.shm_close(raw)
+}
+
+// --- Linear PipeConn ---
+
+pub fn PipeConn.create_server(pipe_name: str) -> PipeConn needs { SdCppNative } fails { SdError } {
+    let out: [u64; 1] = [0u64]
+    let rc = provide { std.mem.Arena } {
+        let cname = try { std.ffi.CStr.from_str(pipe_name)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad pipe name" } }
+        SdCppNative.pipe_server_create(cname, mut out)
+    }
+    if rc != 0i32 || out[0] == 0u64 {
+        fail SdError { code: rc, message: "pipe_server_create failed (rc=${rc})" }
+    }
+    PipeConn { raw: out[0] }
+}
+
+pub fn PipeConn.accept(p: PipeConn, expected_pid: u32) needs { SdCppNative } fails { SdError } {
+    let rc = SdCppNative.pipe_server_accept(p.raw, expected_pid)
+    if rc != 0i32 {
+        fail SdError { code: rc, message: "pipe_server_accept failed or PID mismatch (rc=${rc})" }
+    }
+}
+
+pub fn PipeConn.connect_client(pipe_name: str) -> PipeConn needs { SdCppNative } fails { SdError } {
+    let out: [u64; 1] = [0u64]
+    let rc = provide { std.mem.Arena } {
+        let cname = try { std.ffi.CStr.from_str(pipe_name)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad pipe name" } }
+        SdCppNative.pipe_client_connect(cname, mut out)
+    }
+    if rc != 0i32 || out[0] == 0u64 {
+        fail SdError { code: rc, message: "pipe_client_connect failed (rc=${rc})" }
+    }
+    PipeConn { raw: out[0] }
+}
+
+pub fn PipeConn.send_text(p: PipeConn, payload: str) needs { SdCppNative } fails { SdError } {
+    let bytes = std.bytes.of_str(payload)
+    let rc = SdCppNative.pipe_send_frame(p.raw, bytes.view_of(), bytes.len().to_u32())
+    if rc != 0i32 {
+        fail SdError { code: rc, message: "pipe_send_frame failed (rc=${rc})" }
+    }
+}
+
+pub fn PipeConn.recv_text(p: PipeConn) -> str needs { SdCppNative } fails { SdError } {
+    let cap: u64 = 65536u64
+    let buf = Vec.filled<u8>(cap, 0u8)
+    let out_len: [u32; 1] = [0u32]
+    let rc = SdCppNative.pipe_recv_frame(p.raw, mut buf.items.slice_mut(0u64, cap), cap.to_u32(), mut out_len)
+    if rc != 0i32 {
+        fail SdError { code: rc, message: "pipe_recv_frame failed (rc=${rc})" }
+    }
+    let n = out_len[0].to_u64()
+    try {
+        std.text.from_utf8_slice(buf.view_of()[0u64..n])?
+    } catch {
+        std.Malformed { .. } => fail SdError { code: -5i32, message: "invalid utf-8 frame on pipe" }
+    }
+}
+
+pub fn PipeConn.close(move p: PipeConn) needs { SdCppNative } {
+    let PipeConn { raw } = p
+    let _ = SdCppNative.pipe_close(raw)
+}
+
+// --- Linear ChildProc ---
+
+pub fn ChildProc.spawn_self_worker(arg1: str, arg2: str) -> ChildProc needs { SdCppNative } fails { SdError } {
+    let out_proc: [u64; 1] = [0u64]
+    let out_pid: [u32; 1] = [0u32]
+    let rc = provide { std.mem.Arena } {
+        let a1 = try { std.ffi.CStr.from_str(arg1)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad arg1" } }
+        let a2 = try { std.ffi.CStr.from_str(arg2)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad arg2" } }
+        SdCppNative.spawn_self_worker(a1, a2, mut out_proc, mut out_pid)
+    }
+    if rc != 0i32 || out_proc[0] == 0u64 {
+        fail SdError { code: rc, message: "spawn_self_worker failed (rc=${rc})" }
+    }
+    ChildProc { raw: out_proc[0], pid: out_pid[0] }
+}
+
+pub fn ChildProc.close(move c: ChildProc, graceful_wait_ms: u32 = 3000u32) needs { SdCppNative } {
+    let ChildProc { raw, pid: _ } = c
+    let _ = SdCppNative.child_close(raw, graceful_wait_ms)
+}
+
+// --- Linear SdModelCtx (child-side CUDA context) ---
+
+pub fn SdModelCtx.open(cfg: WorkerLaunchConfig) -> SdModelCtx needs { SdCppNative } fails { SdError } {
+    let out: [u64; 1] = [0u64]
+    let err_buf: [u8; 512] = [0u8; 512]
+    let eager: i32 = if cfg.eager_load { 1i32 } else { 0i32 }
+    let dis_pre: i32 = if cfg.disable_prefetch { 1i32 } else { 0i32 }
+    let sage: i32 = if cfg.sage_attn { 1i32 } else { 0i32 }
+    let rc = provide { std.mem.Arena } {
+        let c_dir = try { std.ffi.CStr.from_str(cfg.runtime_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad runtime_dir" } }
+        let c_sd_dir = try { std.ffi.CStr.from_str(cfg.sd_dll_dir)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad sd_dll_dir" } }
+        let c_be = try { std.ffi.CStr.from_str(cfg.backend)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad backend" } }
+        let c_rng = try { std.ffi.CStr.from_str(cfg.rng_type)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad rng_type" } }
+        let c_diff = try { std.ffi.CStr.from_str(cfg.diffusion_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad diffusion_path" } }
+        let c_llm = try { std.ffi.CStr.from_str(cfg.llm_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad llm_path" } }
+        let c_vae = try { std.ffi.CStr.from_str(cfg.vae_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad vae_path" } }
+        let c_tok = try { std.ffi.CStr.from_str(cfg.tokenizer_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad tokenizer_path" } }
+        let c_vis = try { std.ffi.CStr.from_str(cfg.llm_vision_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad llm_vision_path" } }
+        let c_clipl = try { std.ffi.CStr.from_str(cfg.clip_l_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad clip_l_path" } }
+        let c_t5 = try { std.ffi.CStr.from_str(cfg.t5xxl_path)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad t5xxl_path" } }
+        let c_lin = try { std.ffi.CStr.from_str(cfg.linear_type)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad linear_type" } }
+        let c_wtype = try { std.ffi.CStr.from_str(cfg.wtype)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad wtype" } }
+        let c_mv = try { std.ffi.CStr.from_str(cfg.max_vram)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad max_vram" } }
+        let c_pb = try { std.ffi.CStr.from_str(cfg.params_backend)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad params_backend" } }
+        let c_margs = try { std.ffi.CStr.from_str(cfg.model_args)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad model_args" } }
+        SdCppNative.ctx_open(
+            c_dir,
+            c_sd_dir,
+            c_be,
+            c_rng,
+            c_diff,
+            c_llm,
+            c_vae,
+            c_tok,
+            c_vis,
+            c_clipl,
+            c_t5,
+            c_lin,
+            c_wtype,
+            c_mv,
+            c_pb,
+            dis_pre,
+            eager,
+            cfg.cond_cache_size,
+            sage,
+            c_margs,
+            mut out,
+            mut err_buf,
+            512i32,
+        )
+    }
+    if rc != 0i32 || out[0] == 0u64 {
+        fail SdError { code: rc, message: decode_cstr_buf(err_buf) }
+    }
+    SdModelCtx { raw: out[0] }
+}
+
+pub fn SdModelCtx.close(move ctx: SdModelCtx) needs { SdCppNative } {
+    let SdModelCtx { raw } = ctx
+    let _ = SdCppNative.ctx_close(raw)
+}
+
+priv fn try_send_best_effort(p: PipeConn, payload: str) -> bool needs { SdCppNative } {
+    try {
+        p.send_text(payload)?
+        true
+    } catch {
+        SdError { .. } => false
+    }
+}
+
+/// Child process entry point (`--sd-worker <pipe_id>`): loads `stable-diffusion.dll` +
+/// `ggml-cuda.dll`, keeps the CUDA model resident in VRAM, and serves Generate commands over Pipe+SHM.
+pub fn run_worker_child(pipe_id: str) needs { std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, SdCppNative } fails { SdError } {
+    let pipe_name = "\\\\.\\pipe\\huiyu-blood-sd-${pipe_id}"
+    let pipe = PipeConn.connect_client(pipe_name)?
+    defer PipeConn.close(move pipe)
+
+    let launch_json = pipe.recv_text()?
+    let cfg = try {
+        std.json.decode<WorkerLaunchConfig>(launch_json)?
+    } catch {
+        std.json.Bad { .. } => {
+            let _ = try_send_best_effort(pipe, std.json.encode(WorkerEvent { event: "error", message: "invalid launch config json" }))
+            fail SdError { code: -1i32, message: "invalid launch config json" }
+        }
+    }
+
+    let shm = try {
+        ShmSlot.open(cfg.shm_name, cfg.shm_event_name, cfg.shm_bytes)?
+    } catch {
+        err => {
+            let _ = try_send_best_effort(pipe, std.json.encode(WorkerEvent { event: "error", message: err.message.clone() }))
+            fail err
+        }
+    }
+    defer ShmSlot.close(move shm)
+
+    let t0 = std.sys.Clock.now()
+    let ctx = try {
+        SdModelCtx.open(cfg)?
+    } catch {
+        err => {
+            let _ = try_send_best_effort(pipe, std.json.encode(WorkerEvent { event: "error", message: err.message.clone() }))
+            fail err
+        }
+    }
+    defer SdModelCtx.close(move ctx)
+    let load_ms = (std.sys.Clock.now() - t0) / 1000000u64
+
+    let vram_free = match huiyu_gpu_ffi.GpuRuntime.cuda_free_vram(0i32) {
+        .Some((_, f)) => f
+        .None => 0u64
+    }
+    pipe.send_text(std.json.encode(WorkerEvent {
+        event: "ready",
+        load_ms,
+        vram_free_bytes: vram_free,
+    }))?
+
+    loop (iter: u64 = 0u64) {
+        let cmd_json = try {
+            pipe.recv_text()?
+        } catch {
+            SdError { .. } => break
+        }
+        let cmd = try {
+            std.json.decode<WorkerCommand>(cmd_json)?
+        } catch {
+            std.json.Bad { .. } => {
+                pipe.send_text(std.json.encode(WorkerEvent { event: "error", message: "invalid command json" }))?
+                continue(iter + 1u64)
+            }
+        }
+        if cmd.kind == "shutdown" {
+            break
+        }
+        if cmd.kind != "generate" {
+            pipe.send_text(std.json.encode(WorkerEvent { event: "error", message: "unknown command: ${cmd.kind}" }))?
+            continue(iter + 1u64)
+        }
+        if shm.is_cancelled() {
+            pipe.send_text(std.json.encode(WorkerEvent { event: "cancelled", cancel_ack_us: 0u64 }))?
+            continue(iter + 1u64)
+        }
+
+        let sigmas_vec = cmd.custom_sigmas
+        let dummy_sigma: [f32; 1] = [0.0f32]
+        let metrics: [u64; 6] = [0u64; 6]
+        let info_buf: [u8; 2048] = [0u8; 2048]
+        let info_len: [i32; 1] = [0i32]
+
+        let has_init: i32 = if cmd.has_init_image { 1i32 } else { 0i32 }
+        let has_mask: i32 = if cmd.has_mask { 1i32 } else { 0i32 }
+        let enable_prev: i32 = if cmd.enable_preview { 1i32 } else { 0i32 }
+        let use_shift: i32 = if cmd.use_flow_shift { 1i32 } else { 0i32 }
+        let vae_tile: i32 = if cmd.vae_tiling_enabled { 1i32 } else { 0i32 }
+        let mapped_sched = if cmd.scheduler == "normal" { "discrete" } else { cmd.scheduler.clone() }
+        let eff_cache_mode = if !cmd.cache_mode.is_empty() {
+            cmd.cache_mode.clone()
+        } else if cmd.tea_cache && !cmd.has_init_image {
+            "easycache"
+        } else {
+            ""
+        }
+        let gen_rc = provide { std.mem.Arena } {
+            let c_prompt = try { std.ffi.CStr.from_str(cmd.prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad prompt" } }
+            let c_neg = try { std.ffi.CStr.from_str(cmd.neg_prompt)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad neg_prompt" } }
+            let c_samp = try { std.ffi.CStr.from_str(cmd.sampler)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad sampler" } }
+            let c_sched = try { std.ffi.CStr.from_str(mapped_sched)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad scheduler" } }
+            let c_cache = try { std.ffi.CStr.from_str(eff_cache_mode)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad cache_mode" } }
+            let c_loras = try { std.ffi.CStr.from_str(cmd.loras_spec)? } catch { std.Malformed { .. } => fail SdError { code: -1i32, message: "bad loras_spec" } }
+            if sigmas_vec.len() > 1u64 {
+                SdCppNative.generate_to_shm(
+                    ctx.raw,
+                    shm.raw,
+                    pipe.raw,
+                    cmd.width,
+                    cmd.height,
+                    cmd.steps,
+                    cmd.cfg,
+                    cmd.distilled_guidance,
+                    use_shift,
+                    cmd.flow_shift,
+                    cmd.strength,
+                    cmd.seed,
+                    c_prompt,
+                    c_neg,
+                    c_samp,
+                    c_sched,
+                    sigmas_vec.view_of(),
+                    sigmas_vec.len().to_i32(),
+                    has_init,
+                    has_mask,
+                    enable_prev,
+                    vae_tile,
+                    cmd.vae_tile_w,
+                    cmd.vae_tile_h,
+                    cmd.vae_tile_overlap,
+                    c_cache,
+                    cmd.tea_cache_thresh,
+                    cmd.spectrum_warmup,
+                    cmd.spectrum_window,
+                    cmd.spectrum_flex,
+                    cmd.spectrum_stop,
+                    c_loras,
+                    mut metrics,
+                    mut info_buf,
+                    2048i32,
+                    mut info_len,
+                )
+            } else {
+                SdCppNative.generate_to_shm(
+                    ctx.raw,
+                    shm.raw,
+                    pipe.raw,
+                    cmd.width,
+                    cmd.height,
+                    cmd.steps,
+                    cmd.cfg,
+                    cmd.distilled_guidance,
+                    use_shift,
+                    cmd.flow_shift,
+                    cmd.strength,
+                    cmd.seed,
+                    c_prompt,
+                    c_neg,
+                    c_samp,
+                    c_sched,
+                    dummy_sigma,
+                    0i32,
+                    has_init,
+                    has_mask,
+                    enable_prev,
+                    vae_tile,
+                    cmd.vae_tile_w,
+                    cmd.vae_tile_h,
+                    cmd.vae_tile_overlap,
+                    c_cache,
+                    cmd.tea_cache_thresh,
+                    cmd.spectrum_warmup,
+                    cmd.spectrum_window,
+                    cmd.spectrum_flex,
+                    cmd.spectrum_stop,
+                    c_loras,
+                    mut metrics,
+                    mut info_buf,
+                    2048i32,
+                    mut info_len,
+                )
+            }
+        }
+
+        if gen_rc == SD_STATUS_CANCELLED {
+            pipe.send_text(std.json.encode(WorkerEvent {
+                event: "cancelled",
+                cancel_ack_us: metrics[5],
+            }))?
+        } else if gen_rc == SD_STATUS_OK {
+            let info_str = decode_len_buf(info_buf, info_len[0])
+            let cur_free = match huiyu_gpu_ffi.GpuRuntime.cuda_free_vram(0i32) {
+                .Some((_, f)) => f
+                .None => 0u64
+            }
+            pipe.send_text(std.json.encode(WorkerEvent {
+                event: "complete",
+                width: metrics[1].to_u32(),
+                height: metrics[2].to_u32(),
+                sampling_ms: metrics[3],
+                vae_decode_ms: metrics[4],
+                vram_free_bytes: cur_free,
+                info: info_str,
+            }))?
+        } else {
+            let err_msg = decode_cstr_buf(info_buf)
+            pipe.send_text(std.json.encode(WorkerEvent {
+                event: "error",
+                message: "sd_generate_image failed (rc=${gen_rc}): ${err_msg}",
+            }))?
+        }
+        continue(iter + 1u64)
+    }
+}
+
+@derive(Eq, Show)
+pub struct SdLaunchParams {
+    pub session_id: str
+    pub runtime_dir: str
+    pub diffusion_path: str
+    pub llm_path: str
+    pub vae_path: str
+    pub shm_pixel_bytes: u64
+    pub reserved_vram_bytes: u64
+}
+
+/// Parent-side persistent worker session combining compile-time linear `VramLease`,
+/// `ShmSlot`, `PipeConn`, and `ChildProc` into a single un-leakable linear handle.
+pub linear struct SdWorkerSession {
+    priv lease: huiyu_gpu_ffi.VramLease
+    priv shm: ShmSlot
+    priv pipe: PipeConn
+    priv child: ChildProc
+    pub load_ms: u64
+    pub vram_free_after_load: u64
+    pub plan_evict_count: u64
+}
+
+pub fn SdWorkerSession.launch(
+    params: SdLaunchParams,
+) -> SdWorkerSession needs { huiyu_gpu_ffi.GpuRuntime, SdCppNative } fails { SdError } {
+    // 1. Live RTX 4070 Ti SUPER VRAM/Host probe -> huiyu_control.plan_reclamation -> linear VramLease
+    let planned = try {
+        huiyu_gpu_ffi.plan_and_acquire_lease(
+            0i32,
+            .Comfy,
+            params.reserved_vram_bytes,
+            huiyu_control.VramResidentState {},
+            huiyu_control.VramDemand {
+                required_free_bytes: params.reserved_vram_bytes,
+                allow_voice_coexist: true,
+                native_only: true,
+                is_foreground: true,
+            },
+        )?
+    } catch {
+        huiyu_gpu_ffi.GpuError { code, message } => fail SdError { code, message }
+    }
+    let (lease, _snap, plan) = huiyu_gpu_ffi.PlannedVramLease.into_parts(move planned)
+    let plan_evict_count = plan.evict.len()
+
+    // 2. Create pagefile SHM + atomic cancel event
+    let shm_name = "Local\\huiyu-blood-sd-${params.session_id}"
+    let ev_name = "Local\\huiyu-blood-sd-ev-${params.session_id}"
+    let shm = try {
+        ShmSlot.create(shm_name, ev_name, params.shm_pixel_bytes)?
+    } catch {
+        err => {
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            fail err
+        }
+    }
+
+    // 3. Create single-instance local Named Pipe
+    let pipe_name = "\\\\.\\pipe\\huiyu-blood-sd-${params.session_id}"
+    let pipe = try {
+        PipeConn.create_server(pipe_name)?
+    } catch {
+        err => {
+            ShmSlot.close(move shm)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            fail err
+        }
+    }
+
+    // 4. Spawn isolated child worker (--sd-worker <session_id>) attached to Kill-On-Close Job
+    let child = try {
+        ChildProc.spawn_self_worker("--sd-worker", params.session_id)?
+    } catch {
+        err => {
+            PipeConn.close(move pipe)
+            ShmSlot.close(move shm)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            fail err
+        }
+    }
+
+    // 5. Accept pipe and verify client PID matches spawned child
+    let accepted = try {
+        pipe.accept(child.pid)?
+        true
+    } catch {
+        err => {
+            PipeConn.close(move pipe)
+            ChildProc.close(move child, 1000u32)
+            ShmSlot.close(move shm)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            fail err
+        }
+    }
+    let _ = accepted
+
+    // 6. Send launch config & await Ready (model loaded into VRAM)
+    let launch_cfg = WorkerLaunchConfig {
+        runtime_dir: params.runtime_dir.clone(),
+        backend: "cuda0",
+        diffusion_path: params.diffusion_path.clone(),
+        llm_path: params.llm_path.clone(),
+        vae_path: params.vae_path.clone(),
+        eager_load: true,
+        cond_cache_size: 4i32,
+        shm_name,
+        shm_event_name: ev_name,
+        shm_bytes: params.shm_pixel_bytes,
+    }
+    let ready_ev = try {
+        pipe.send_text(std.json.encode(launch_cfg))?
+        let raw_ev = pipe.recv_text()?
+        let ev = try {
+            std.json.decode<WorkerEvent>(raw_ev)?
+        } catch {
+            std.json.Bad { .. } => fail SdError { code: -10i32, message: "invalid worker ready json" }
+        }
+        if ev.event != "ready" {
+            fail SdError { code: -11i32, message: "worker startup failed: ${ev.message}" }
+        }
+        ev
+    } catch {
+        err => {
+            PipeConn.close(move pipe)
+            ChildProc.close(move child, 2000u32)
+            ShmSlot.close(move shm)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+            fail err
+        }
+    }
+
+    SdWorkerSession {
+        lease: move lease,
+        shm: move shm,
+        pipe: move pipe,
+        child: move child,
+        load_ms: ready_ev.load_ms,
+        vram_free_after_load: ready_ev.vram_free_bytes,
+        plan_evict_count,
+    }
+}
+
+/// Runs one CUDA render pass on the warm persistent child worker.
+/// `on_progress(step, total)` returns `true` to continue or `false` to trigger
+/// immediate cross-process atomic cancellation via SHM + Win32 CancelEvent!
+pub fn SdWorkerSession.generate_rgb(
+    s: SdWorkerSession,
+    cmd: WorkerCommand,
+    on_progress: |u64, u64| -> bool,
+) -> RenderOutcome needs { SdCppNative } fails { SdError } {
+    s.shm.reset_cancel()
+    s.pipe.send_text(std.json.encode(cmd))?
+
+    let steps_observed = 0u64
+    let cancel_triggered = false
+    loop (frames: u64 = 0u64) {
+        let raw = s.pipe.recv_text()?
+        let ev = try {
+            std.json.decode<WorkerEvent>(raw)?
+        } catch {
+            std.json.Bad { .. } => fail SdError { code: -12i32, message: "invalid worker event json" }
+        }
+        if ev.event == "progress" {
+            steps_observed += 1u64
+            let keep_going = on_progress(ev.step, ev.total)
+            if !keep_going && !cancel_triggered {
+                s.shm.signal_cancel()
+                cancel_triggered = true
+            }
+            continue(frames + 1u64)
+        } else if ev.event == "decoding" {
+            continue(frames + 1u64)
+        } else if ev.event == "cancelled" {
+            return RenderOutcome {
+                cancelled: true,
+                width: 0u32,
+                height: 0u32,
+                sampling_ms: 0u64,
+                vae_decode_ms: 0u64,
+                cancel_ack_us: ev.cancel_ack_us,
+                steps_observed,
+                info: "",
+                rgb: Vec.new<u8>(),
+            }
+        } else if ev.event == "complete" {
+            let byte_len = ev.width.to_u64() * ev.height.to_u64() * 3u64
+            let rgb = s.shm.read_pixels(0u64, byte_len)?
+            return RenderOutcome {
+                cancelled: false,
+                width: ev.width,
+                height: ev.height,
+                sampling_ms: ev.sampling_ms,
+                vae_decode_ms: ev.vae_decode_ms,
+                cancel_ack_us: 0u64,
+                steps_observed,
+                info: ev.info,
+                rgb,
+            }
+        } else {
+            fail SdError { code: -13i32, message: "worker error: ${ev.message}" }
+        }
+    }
+}
+
+pub fn SdWorkerSession.close(move s: SdWorkerSession) needs { huiyu_gpu_ffi.GpuRuntime, SdCppNative } {
+    let SdWorkerSession { lease, shm, pipe, child, load_ms: _, vram_free_after_load: _, plan_evict_count: _ } = s
+    let _ = try_send_best_effort(pipe, std.json.encode(WorkerCommand { kind: "shutdown" }))
+    PipeConn.close(move pipe)
+    ChildProc.close(move child, 5000u32)
+    ShmSlot.close(move shm)
+    huiyu_gpu_ffi.VramLease.release(move lease)
+}

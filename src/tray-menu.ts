@@ -32,7 +32,7 @@ interface TauriInternals {
 }
 
 interface TauriEventModule {
-  listen?: <T = unknown>(event: string, handler: (payload: { payload: T }) => void) => Promise<() => void>
+  listen?: <T = unknown>(event: string, handler: (payload: { payload: T }) => void, options?: { target: string }) => Promise<() => void>
 }
 
 declare global {
@@ -63,9 +63,11 @@ const ICONS: Record<TrayActionId, string> = {
 const BRAND_MARK_SVG =
   '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c1.5 2.7 3.7 4.9 6.4 6.4-2.7 1.5-4.9 3.7-6.4 6.4-1.5-2.7-3.7-4.9-6.4-6.4 2.7-1.5 4.9-3.7 6.4-6.4Z"/><circle cx="18.2" cy="17.8" r="2.1"/></svg>'
 
+import { bloodShellHostApi } from './platform/desktop/bloodShellAdapter.ts'
+
 function invokeHost<T = unknown>(cmd: string, args?: Record<string, unknown>): Promise<T> {
-  const fn = window.__TAURI__?.core?.invoke ?? window.__TAURI_INTERNALS__?.invoke
-  if (!fn) return Promise.reject(new Error('Tauri IPC unavailable'))
+  const fn = window.__TAURI__?.core?.invoke ?? window.__TAURI_INTERNALS__?.invoke ?? bloodShellHostApi()?.core?.invoke
+  if (!fn) return Promise.reject(new Error('Desktop IPC unavailable'))
   return fn<T>(cmd, args)
 }
 
@@ -229,16 +231,16 @@ async function refresh(animate = false) {
 }
 
 void (async () => {
-  const listen = window.__TAURI__?.event?.listen
+  const listen = window.__TAURI__?.event?.listen ?? bloodShellHostApi()?.event?.listen
   if (listen) {
     await listen<TrayMenuSnapshot>('aics:tray-menu-state', (event) => {
       if (event.payload) render(event.payload, false)
-    })
+    }, { target: 'tray-menu' })
     await listen<TrayMenuSnapshot>('aics:tray-menu-open', (event) => {
       activeAction = false
       if (event.payload) render(event.payload, true)
       else if (currentSnapshot) replayOpenAnimation()
-    })
+    }, { target: 'tray-menu' })
   }
   await refresh(false)
 })()

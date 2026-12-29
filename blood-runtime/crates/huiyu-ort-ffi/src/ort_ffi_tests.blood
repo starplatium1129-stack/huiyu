@@ -1,0 +1,64 @@
+namespace huiyu_ort_ffi
+
+test "parse_pixai_tags_json and rank_pixai_logits match production sigmoid thresholds and ordering" {
+    let raw = "{\"num_classes\":10,\"categories\":[{\"name\":\"general\",\"offset\":0,\"count\":3,\"tags\":[\"1girl\",\"solo\",\"blue_eyes\"]},{\"name\":\"character\",\"offset\":3,\"count\":1,\"tags\":[\"ayachi_nene\"]},{\"name\":\"copyright\",\"offset\":4,\"count\":1,\"tags\":[\"sanoba_witch\"]},{\"name\":\"style\",\"offset\":5,\"count\":1,\"tags\":[\"anime\"]},{\"name\":\"meta\",\"offset\":6,\"count\":0,\"tags\":[]},{\"name\":\"rating\",\"offset\":6,\"count\":4,\"tags\":[\"rating:g\",\"rating:s\",\"rating:q\",\"rating:e\"]}]}"
+    let tags = parse_pixai_tags_json(raw)?
+    assert tags.num_classes == 10u64
+
+    // sigmoid(2.0)≈0.8808, sigmoid(-2.0)≈0.1192, sigmoid(4.0)≈0.9820
+    let logits: [f32; 10] = [
+        2.0f32, -2.0f32, 4.0f32,
+        1.5f32, 1.0f32, 0.5f32,
+        3.0f32, -3.0f32, -5.0f32, -8.0f32,
+    ]
+    let res = rank_pixai_logits(tags, logits, 0.35)?
+    assert res.ok && res.engine == "pixai"
+    assert res.tags.len() == 2u64
+    assert res.tags[0u64] == "blue_eyes" && res.tags[1u64] == "1girl"
+    assert res.character_tags.len() == 1u64 && res.character_tags[0u64] == "ayachi_nene"
+    assert res.copyright_tags.len() == 1u64 && res.copyright_tags[0u64] == "sanoba_witch"
+    assert res.style_tags.len() == 1u64 && res.style_tags[0u64] == "anime"
+    assert res.rating.general > 0.94 && res.rating.explicit < 0.01
+
+    // Reject tampered offset
+    let bad_raw = "{\"num_classes\":4,\"categories\":[{\"name\":\"general\",\"offset\":1,\"count\":0,\"tags\":[]}]}"
+    let rejected = try {
+        let _ = parse_pixai_tags_json(bad_raw)?
+        false
+    } catch {
+        OrtError { status, .. } => status == 502u16
+    }
+    assert rejected
+}
+
+test "LeasedOrtSession releases VramLease cleanly when runtime or model path is missing" {
+    provide {
+        huiyu_gpu_ffi.GpuNative,
+        huiyu_gpu_ffi.GpuRuntime.Native,
+        OrtNative,
+        OrtRuntime.Native,
+    } {
+        let before = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+
+        let init_err = try {
+            let _ = OrtRuntime.init("Z:\\nonexistent\\ort_dir")?
+            false
+        } catch {
+            OrtError { status, .. } => status == 503u16
+        }
+        assert init_err
+
+        let open_err = try {
+            let s = OrtRuntime.open_leased("Z:\\nonexistent\\model.onnx", "", .CpuOnly, 134217728u64)?
+            OrtRuntime.close_leased(move s)
+            false
+        } catch {
+            OrtError { status, .. } => status == 503u16
+        }
+        assert open_err
+
+        let after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+        assert after.active_leases == before.active_leases
+        assert after.reserved_bytes == before.reserved_bytes
+    }
+}

@@ -1,0 +1,311 @@
+namespace huiyu_ui_kit
+
+// Pure Blood binary HTTP/1.1 fetcher (PNG/WebP/JPEG/AVIF images & 48kHz WAV audio),
+// SSE event frame parser, and non-trapping JSON array-of-objects slicer.
+// Zero C FFI; uses `std.sys.Net` with linear `std.os.Fd` + `defer` close.
+
+pub struct BytesReply {
+    pub ok: bool
+    pub status: u16
+    pub data: Vec<u8>
+    pub error: str
+}
+
+pub struct SseFrame {
+    pub event: str
+    pub data: str
+}
+
+pub fn parse_http_bytes_response(raw: [u8]) -> BytesReply {
+    let n = raw.len()
+    let split_at: Option<u64> = .None
+    if n >= 4u64 {
+        let i: u64 = 0u64
+        while i + 3u64 < n {
+            if raw[i] == 13u8 && raw[i + 1u64] == 10u8 && raw[i + 2u64] == 13u8 && raw[i + 3u64] == 10u8 {
+                split_at = .Some(i)
+                break
+            }
+            i += 1u64
+        }
+    }
+    let .Some(hdr_end) = split_at else {
+        return BytesReply { ok: false, status: 0u16, data: [], error: "invalid_http_bytes" }
+    }
+    let status: u16 = 0u16
+    let sp: u64 = 0u64
+    while sp < hdr_end && raw[sp] != 32u8 { sp += 1u64 }
+    if sp + 4u64 <= hdr_end {
+        let d0 = raw[sp + 1u64]
+        let d1 = raw[sp + 2u64]
+        let d2 = raw[sp + 3u64]
+        if d0 >= 48u8 && d0 <= 57u8 && d1 >= 48u8 && d1 <= 57u8 && d2 >= 48u8 && d2 <= 57u8 {
+            status = ((d0 - 48u8).to_u16() * 100u16) + ((d1 - 48u8).to_u16() * 10u16) + (d2 - 48u8).to_u16()
+        }
+    }
+    let body_start = hdr_end + 4u64
+    let body_len = if body_start <= n { n - body_start } else { 0u64 }
+    let out: Vec<u8> = Vec.with_capacity(body_len)
+    let k = body_start
+    while k < n {
+        out.push(raw[k])
+        k += 1u64
+    }
+    BytesReply {
+        ok: status >= 200u16 && status < 300u16,
+        status,
+        data: out,
+        error: if status >= 200u16 && status < 300u16 { "" } else { "http_${status}" },
+    }
+}
+
+pub fn http_send_bytes(spec: HttpReqSpec) -> BytesReply needs { std.sys.Net } {
+    let port = spec.port
+    let method = spec.method
+    let path = spec.path
+    let json_body = spec.body
+    let session_token = spec.session_token
+    let timeout_ms = spec.timeout_ms
+    let addr = std.sys.SocketAddr.V4 { ip: std.sys.Ipv4Addr { addr: 0x7f00_0001u32 }, port }
+    let timeout = std.os.Timespec {
+        sec: (timeout_ms / 1000u64).to_i64(),
+        nsec: ((timeout_ms % 1000u64) * 1000000u64).to_i64(),
+    }
+    let fd_res: std.Option<std.os.Fd> = try {
+        let f = std.sys.Net.connect(addr, .Some(timeout))?
+        .Some(move f)
+    } catch {
+        std.sys.IoError { .. } => .None
+    }
+    let .Some(fd) = fd_res else {
+        return BytesReply { ok: false, status: 0u16, data: [], error: "connect_failed" }
+    }
+    defer {
+        let _closed = try {
+            std.sys.Net.close(move fd)?
+            true
+        } catch {
+            std.sys.IoError { .. } => false
+        }
+    }
+
+    let auth_hdr = if !session_token.is_empty() {
+        "x-aics-workspace-session: ${session_token}\r\n"
+    } else {
+        ""
+    }
+    let body_len = std.bytes.of_str(json_body).len()
+    let req = if body_len > 0u64 {
+        "${method} ${path} HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\n${auth_hdr}Content-Type: application/json\r\nContent-Length: ${body_len}\r\nConnection: close\r\n\r\n${json_body}"
+    } else {
+        "${method} ${path} HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\n${auth_hdr}Connection: close\r\n\r\n"
+    }
+    let send_ok = try {
+        std.sys.Net.send(fd, std.bytes.of_str(req))?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+    if !send_ok {
+        return BytesReply { ok: false, status: 0u16, data: [], error: "send_failed" }
+    }
+
+    let acc = std.bytes.Bytes.with_capacity(16384u64)
+    let chunk = std.bytes.Bytes.with_capacity(8192u64)
+    let loops: u64 = 0u64
+    while loops < 2048u64 {
+        loops += 1u64
+        chunk.clear()
+        let got = try {
+            std.sys.Net.recv_upto(fd, mut chunk, 8192u64)?
+        } catch {
+            std.sys.IoError { .. } => 0u64
+        }
+        if got == 0u64 { break }
+        acc.push_bytes(chunk.view_of())
+        if acc.len() >= 16_777_216u64 { break }
+    }
+    parse_http_bytes_response(acc.view_of())
+}
+
+pub fn http_get_bytes(port: u16, path: str, timeout_ms: u64) -> BytesReply needs { std.sys.Net } {
+    http_send_bytes(HttpReqSpec { port, method: "GET", path: path.clone(), timeout_ms })
+}
+
+pub fn http_get_bytes_auth(port: u16, path: str, session_token: str, timeout_ms: u64) -> BytesReply needs { std.sys.Net } {
+    http_send_bytes(HttpReqSpec { port, method: "GET", path: path.clone(), session_token: session_token.clone(), timeout_ms })
+}
+
+pub fn http_post_json_bytes_auth(port: u16, path: str, json_body: str, session_token: str, timeout_ms: u64) -> BytesReply needs { std.sys.Net } {
+    http_send_bytes(HttpReqSpec { port, method: "POST", path: path.clone(), body: json_body.clone(), session_token: session_token.clone(), timeout_ms })
+}
+
+pub fn parse_sse_frames(body: str, max_frames: u64) -> Vec<SseFrame> {
+    let frames: Vec<SseFrame> = []
+    let bytes = std.bytes.of_str(body)
+    let n = bytes.len()
+    let cur_event = "message"
+    let line_start: u64 = 0u64
+    let i: u64 = 0u64
+    while i <= n && frames.len() < max_frames {
+        if i == n || bytes[i] == 10u8 {
+            let line_end = if i > line_start && bytes[i - 1u64] == 13u8 { i - 1u64 } else { i }
+            if line_end > line_start {
+                let lb = std.bytes.Bytes.with_capacity(line_end - line_start)
+                let k = line_start
+                while k < line_end {
+                    lb.push_byte(bytes[k])
+                    k += 1u64
+                }
+                let line_opt: std.Option<str> = try { .Some(lb.to_str()?) } catch { std.Malformed { .. } => .None }
+                if line_opt is .Some(line) {
+                    if line.starts_with("event:") {
+                        cur_event = line[6u64..line.len()].trim()
+                    } else if line.starts_with("data:") {
+                        let d = line[5u64..line.len()].trim()
+                        if !d.is_empty() && d != "[DONE]" {
+                            frames.push(SseFrame { event: cur_event.clone(), data: d })
+                        }
+                    }
+                }
+            } else {
+                cur_event = "message"
+            }
+            line_start = i + 1u64
+        }
+        i += 1u64
+    }
+    frames
+}
+
+pub fn sse_poll_events(port: u16, path: str, max_frames: u64, timeout_ms: u64) -> Vec<SseFrame> needs { std.sys.Net } {
+    let rep = http_request(port, "GET", path, "", timeout_ms)
+    if !rep.ok {
+        return []
+    }
+    parse_sse_frames(rep.body, max_frames)
+}
+
+// Extracts top-level `{ ... }` objects from a JSON array (optionally anchored after `"array_key":`).
+pub fn json_extract_objects(json: str, array_key: str, max_items: u64) -> Vec<str> {
+    let out: Vec<str> = []
+    let b = std.bytes.of_str(json)
+    let n = b.len()
+    let start_pos: u64 = 0u64
+    if !array_key.is_empty() {
+        let needle = "\"${array_key}\":"
+        let nb = std.bytes.of_str(needle)
+        let nn = nb.len()
+        if nn > 0u64 && n >= nn {
+            let p: u64 = 0u64
+            while p + nn <= n {
+                let matched = for j in 0..nn {
+                    if b[p + j] != nb[j] { break false }
+                } else {
+                    true
+                }
+                if matched {
+                    start_pos = p + nn
+                    break
+                }
+                p += 1u64
+            }
+        }
+    }
+    while start_pos < n && b[start_pos] != 91u8 { start_pos += 1u64 }
+    if start_pos >= n { return out }
+    let i = start_pos + 1u64
+    let in_str = false
+    let esc = false
+    let depth: u64 = 0u64
+    let obj_start: u64 = 0u64
+    while i < n && out.len() < max_items {
+        let ch = b[i]
+        if in_str {
+            if esc {
+                esc = false
+            } else if ch == 92u8 {
+                esc = true
+            } else if ch == 34u8 {
+                in_str = false
+            }
+        } else {
+            if ch == 34u8 {
+                in_str = true
+            } else if ch == 123u8 {
+                if depth == 0u64 { obj_start = i }
+                depth += 1u64
+            } else if ch == 125u8 {
+                if depth > 0u64 {
+                    depth -= 1u64
+                    if depth == 0u64 {
+                        let slice = std.bytes.Bytes.with_capacity(i - obj_start + 1u64)
+                        let k = obj_start
+                        while k <= i {
+                            slice.push_byte(b[k])
+                            k += 1u64
+                        }
+                        let dec: std.Option<str> = try { .Some(slice.to_str()?) } catch { std.Malformed { .. } => .None }
+                        if dec is .Some(obj_str) {
+                            out.push(obj_str)
+                        }
+                    }
+                }
+            } else if ch == 93u8 && depth == 0u64 {
+                break
+            }
+        }
+        i += 1u64
+    }
+    out
+}
+
+// Extracts top-level string values from a JSON string array (e.g. `"tags":["1girl","solo"]`).
+pub fn json_extract_string_array(json: str, array_key: str, max_items: u64) -> Vec<str> {
+    let out: Vec<str> = []
+    let b = std.bytes.of_str(json)
+    let n = b.len()
+    let start_pos: u64 = 0u64
+    if !array_key.is_empty() {
+        let needle = "\"${array_key}\":"
+        let nb = std.bytes.of_str(needle)
+        let nn = nb.len()
+        if nn > 0u64 && n >= nn {
+            let p: u64 = 0u64
+            while p + nn <= n {
+                let matched = for j in 0..nn {
+                    if b[p + j] != nb[j] { break false }
+                } else {
+                    true
+                }
+                if matched {
+                    start_pos = p + nn
+                    break
+                }
+                p += 1u64
+            }
+        }
+    }
+    while start_pos < n && b[start_pos] != 91u8 { start_pos += 1u64 }
+    if start_pos >= n { return out }
+    let i = start_pos + 1u64
+    while i < n && out.len() < max_items {
+        let ch = b[i]
+        if ch == 93u8 { break }
+        if ch == 34u8 {
+            i += 1u64
+            let acc = std.bytes.Bytes.with_capacity(32u64)
+            while i < n && b[i] != 34u8 {
+                if b[i] == 92u8 && i + 1u64 < n { i += 1u64 }
+                acc.push_byte(b[i])
+                i += 1u64
+            }
+            let dec: std.Option<str> = try { .Some(acc.to_str()?) } catch { std.Malformed { .. } => .None }
+            if dec is .Some(s) {
+                out.push(s)
+            }
+        }
+        i += 1u64
+    }
+    out
+}

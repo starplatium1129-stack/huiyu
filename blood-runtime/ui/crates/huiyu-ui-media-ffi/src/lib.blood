@@ -1,0 +1,99 @@
+namespace huiyu_ui_media_ffi
+
+// Thin Windows-native WIC image decoder (PNG/JPEG/WebP/GIF/BMP/AVIF -> RGBA)
+// and winmm async WAV audio player for Huiyu Endgame B native UI.
+
+pub extern service MediaNative {
+    fn decode_rgba(
+        @ptr src: [u8],
+        src_len: u64,
+        max_w: u32,
+        max_h: u32,
+        @ptr mut dst: [u8],
+        dst_cap: u64,
+        @ptr mut out_w: [u32],
+        @ptr mut out_h: [u32],
+    ) -> i32 = "huiyu_media_decode_rgba"
+
+    fn play_wav(@ptr wav: [u8], len: u64) -> i32 = "huiyu_media_play_wav"
+    fn stop_wav() = "huiyu_media_stop_wav"
+}
+
+pub struct DecodedImage {
+    pub width: u32
+    pub height: u32
+    pub rgba: Vec<u8>
+}
+
+pub fn decode_image_rgba(src: [u8], max_w: u32, max_h: u32) -> Option<DecodedImage> needs { MediaNative } {
+    if src.is_empty() || max_w == 0u32 || max_h == 0u32 {
+        return .None
+    }
+    let cap = max_w.to_u64() * max_h.to_u64() * 4u64
+    if cap == 0u64 || cap > 67_108_864u64 {
+        return .None
+    }
+    let buf: Vec<u8> = Vec.with_capacity(cap)
+    for _ in 0u64..cap {
+        buf.push(0u8)
+    }
+    let out_w: [u32; 1] = [0u32]
+    let out_h: [u32; 1] = [0u32]
+    let rc = MediaNative.decode_rgba(
+        src,
+        src.len(),
+        max_w,
+        max_h,
+        mut buf,
+        cap,
+        mut out_w,
+        mut out_h,
+    )
+    if rc != 0i32 || out_w[0u64] == 0u32 || out_h[0u64] == 0u32 {
+        return .None
+    }
+    let w = out_w[0u64]
+    let h = out_h[0u64]
+    let used = w.to_u64() * h.to_u64() * 4u64
+    let trimmed: Vec<u8> = Vec.with_capacity(used)
+    for i in 0u64..used {
+        trimmed.push(buf[i])
+    }
+    .Some(DecodedImage { width: w, height: h, rgba: trimmed })
+}
+
+pub fn play_wav_bytes(wav: [u8]) -> bool needs { MediaNative } {
+    if wav.len() < 44u64 {
+        return false
+    }
+    MediaNative.play_wav(wav, wav.len()) == 0i32
+}
+
+pub fn stop_audio() needs { MediaNative } {
+    MediaNative.stop_wav()
+}
+
+test "WIC decodes a valid 1x1 red PNG into 4 RGBA bytes on Windows" {
+    // 1x1 solid red PNG (#FF0000FF)
+    let png: Vec<u8> = [
+        0x89u8, 0x50u8, 0x4Eu8, 0x47u8, 0x0Du8, 0x0Au8, 0x1Au8, 0x0Au8,
+        0x00u8, 0x00u8, 0x00u8, 0x0Du8, 0x49u8, 0x48u8, 0x44u8, 0x52u8,
+        0x00u8, 0x00u8, 0x00u8, 0x01u8, 0x00u8, 0x00u8, 0x00u8, 0x01u8,
+        0x08u8, 0x02u8, 0x00u8, 0x00u8, 0x00u8, 0x90u8, 0x77u8, 0x53u8,
+        0xDEu8, 0x00u8, 0x00u8, 0x00u8, 0x0Cu8, 0x49u8, 0x44u8, 0x41u8,
+        0x54u8, 0x08u8, 0xD7u8, 0x63u8, 0xF8u8, 0xCFu8, 0xC0u8, 0x00u8,
+        0x00u8, 0x03u8, 0x01u8, 0x01u8, 0x00u8, 0x18u8, 0xDDu8, 0x8Du8,
+        0xB0u8, 0x00u8, 0x00u8, 0x00u8, 0x00u8, 0x49u8, 0x45u8, 0x4Eu8,
+        0x44u8, 0xAEu8, 0x42u8, 0x60u8, 0x82u8,
+    ]
+    provide { MediaNative } {
+        let dec = decode_image_rgba(png.view_of(), 64u32, 64u32)
+        assert dec is .Some(_)
+        if dec is .Some(img) {
+            assert img.width == 1u32 && img.height == 1u32
+            assert img.rgba.len() == 4u64
+            assert img.rgba[0u64] == 255u8 && img.rgba[1u64] == 0u8 && img.rgba[2u64] == 0u8 && img.rgba[3u64] == 255u8
+        }
+        stop_audio()
+    }
+}

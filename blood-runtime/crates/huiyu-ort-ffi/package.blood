@@ -1,0 +1,15 @@
+Package {
+    name: "huiyu_ort_ffi"
+    version: "0.1.0"
+    caps: [.Clock, .Env, .Fs, .Stdio]
+    deps: [
+        Dep { name: "huiyu_control", caps: [] }
+        Dep { name: "huiyu_gpu_ffi", caps: [.Clock, .Env, .Fs, .Stdio], allow_ffi: true }
+    ]
+    ffi: Ffi {
+        symbols: ["huiyu_ort_*"]
+        windows: Link {
+            c_sources: ["src/ort_shim.c"]
+        }
+    }
+}

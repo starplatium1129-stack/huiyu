@@ -1,0 +1,17 @@
+Package {
+    name: "huiyu_sd_cpp_ffi"
+    version: "0.1.0"
+    entry: "huiyu_sd_cpp_ffi.main"
+    caps: [.Clock, .Env, .Fs, .Stdio]
+    deps: [
+        Dep { name: "huiyu_control", caps: [] }
+        Dep { name: "huiyu_gpu_ffi", caps: [.Clock, .Env, .Stdio], allow_ffi: true }
+    ]
+    ffi: Ffi {
+        symbols: ["huiyu_sd_*"]
+        windows: Link {
+            c_sources: ["src/sd_cpp_shim.c"]
+            libs: ["kernel32"]
+        }
+    }
+}

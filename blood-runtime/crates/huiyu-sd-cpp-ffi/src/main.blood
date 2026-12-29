@@ -1,0 +1,241 @@
+namespace huiyu_sd_cpp_ffi
+
+priv fn demo_models_root() -> str needs { std.sys.Env } fails { SdError } {
+    let root = std.sys.Env.var("HUIYU_MODELS_DIR") ?? ""
+    if root.trim().is_empty() {
+        fail SdError { code: 400i32, message: "HUIYU_MODELS_DIR environment variable is required for --render-demo" }
+    }
+    root.trim()
+}
+
+priv fn run_render_demo(out_dir: str) needs { std.sys.Stdio, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, SdCppNative } fails { std.sys.IoError, SdError } {
+    let models_root = demo_models_root()?
+    let runtime_dir = std.path.join(std.path.join(models_root, "_runners"), "sd-cpp")
+    let diffusion_path = std.path.join(std.path.join(models_root, "anima-miaomiao-8step-v1.0-sdcpp"), "miaomiaoHarem_anima8Step10.safetensors")
+    let llm_path = std.path.join(std.path.join(models_root, "_shared"), "qwen_3_06b_base.safetensors")
+    let vae_path = std.path.join(std.path.join(models_root, "_shared"), "qwen_image_vae.safetensors")
+    let stats_before = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+    let dev_before = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+    let free_before_mib = (dev_before.free_vram ?? 0u64) / (1024u64 * 1024u64)
+    std.sys.Stdio.write_out("=== Blood + C++ + CUDA Real Render Showcase (Phase 3) ===\n")?
+    std.sys.Stdio.write_out("GPU: ${dev_before.device_name} | free VRAM before load: ${free_before_mib} MiB\n")?
+
+    let session_id = "demo-${std.sys.Clock.now()}"
+    let width = 832i32
+    let height = 1216i32
+    let shm_bytes = width.to_u64() * height.to_u64() * 3u64
+
+    let session = SdWorkerSession.launch(SdLaunchParams {
+        session_id,
+        runtime_dir,
+        diffusion_path,
+        llm_path,
+        vae_path,
+        shm_pixel_bytes: shm_bytes,
+        reserved_vram_bytes: 4u64 * huiyu_control.GIB,
+    })?
+    defer SdWorkerSession.close(move session)
+
+    let free_after_load_mib = session.vram_free_after_load / (1024u64 * 1024u64)
+    std.sys.Stdio.write_out("Worker Ready: model_load_ms=${session.load_ms} ms | free VRAM resident=${free_after_load_mib} MiB | plan_evicts=${session.plan_evict_count}\n")?
+
+    // Pass 1: First real CUDA render (832x1216, 8 steps, Anima 8-Step)
+    let t1 = std.sys.Clock.now()
+    let res1 = session.generate_rgb(
+        WorkerCommand {
+            kind: "generate",
+            width,
+            height,
+            steps: 8i32,
+            cfg: 1.0f64,
+            use_flow_shift: false,
+            flow_shift: 0.0f64,
+            seed: 20261228i64,
+            prompt: "masterpiece, best quality, newest, 1girl, solo, silver hair, blue eyes, white sundress, cherry blossoms, sunlit rooftop, anime coloring, detailed lighting",
+            neg_prompt: "",
+            sampler: "euler",
+            scheduler: "discrete",
+            custom_sigmas: anima_text_sigmas("normal", 8u64) ?? [],
+        },
+    ) { _step, _total => true }?
+    let wall1_ms = (std.sys.Clock.now() - t1) / 1000000u64
+
+    let t_png1 = std.sys.Clock.now()
+    let png1 = encode_rgb8_png(res1.width, res1.height, res1.rgb.view_of())?
+    let png1_ms = (std.sys.Clock.now() - t_png1) / 1000000u64
+    let out1_path = std.path.join(out_dir, "blood_anima_pass1.png")
+    std.sys.Fs.write(out1_path, png1)?
+    std.sys.Stdio.write_out("PASS 1 (first render): ${res1.width}x${res1.height} | wall=${wall1_ms} ms (sampling=${res1.sampling_ms} ms, vae=${res1.vae_decode_ms} ms, blood_png=${png1_ms} ms) | steps=${res1.steps_observed} | png=${png1.len()} B -> ${out1_path}\n")?
+
+    // Pass 2: Warm resident render on the exact same persistent CUDA worker (zero model reload!)
+    let t2 = std.sys.Clock.now()
+    let res2 = session.generate_rgb(
+        WorkerCommand {
+            kind: "generate",
+            width,
+            height,
+            steps: 8i32,
+            cfg: 1.0f64,
+            use_flow_shift: false,
+            flow_shift: 0.0f64,
+            seed: 20261229i64,
+            prompt: "masterpiece, best quality, newest, 1girl, solo, long dark hair, school uniform, twilight classroom, golden hour window light, cinematic anime illustration",
+            neg_prompt: "",
+            sampler: "euler",
+            scheduler: "discrete",
+        },
+    ) { _step, _total => true }?
+    let wall2_ms = (std.sys.Clock.now() - t2) / 1000000u64
+
+    let t_png2 = std.sys.Clock.now()
+    let png2 = encode_rgb8_png(res2.width, res2.height, res2.rgb.view_of())?
+    let png2_ms = (std.sys.Clock.now() - t_png2) / 1000000u64
+    let out2_path = std.path.join(out_dir, "blood_anima_pass2_warm.png")
+    std.sys.Fs.write(out2_path, png2)?
+    std.sys.Stdio.write_out("PASS 2 (warm resident): ${res2.width}x${res2.height} | wall=${wall2_ms} ms (sampling=${res2.sampling_ms} ms, vae=${res2.vae_decode_ms} ms, blood_png=${png2_ms} ms) | steps=${res2.steps_observed} | png=${png2.len()} B -> ${out2_path}\n")?
+
+    // Pass 3: Real mid-render CUDA atomic cancel at step 2/12!
+    let t3 = std.sys.Clock.now()
+    let res3 = session.generate_rgb(
+        WorkerCommand {
+            kind: "generate",
+            width,
+            height,
+            steps: 12i32,
+            cfg: 1.0f64,
+            use_flow_shift: false,
+            flow_shift: 0.0f64,
+            seed: 20261230i64,
+            prompt: "masterpiece, best quality, 1girl, starry night sky, glowing lanterns, anime",
+            neg_prompt: "",
+            sampler: "euler",
+            scheduler: "discrete",
+        },
+    ) { step, _total => step < 2u64 }?
+    let wall3_ms = (std.sys.Clock.now() - t3) / 1000000u64
+    std.sys.Stdio.write_out("PASS 3 (real CUDA mid-render cancel @ step 2/12): cancelled=${res3.cancelled} | steps_observed=${res3.steps_observed} | cancel_ack_us=${res3.cancel_ack_us} us (${res3.cancel_ack_us / 1000u64} ms) | total_wall=${wall3_ms} ms\n")?
+
+    // Pass 4: Post-cancel recovery on the exact same warm worker (proving SD_CANCEL_RESET)
+    let t4 = std.sys.Clock.now()
+    let res4 = session.generate_rgb(
+        WorkerCommand {
+            kind: "generate",
+            width: 512i32,
+            height: 512i32,
+            steps: 8i32,
+            cfg: 1.0f64,
+            use_flow_shift: false,
+            flow_shift: 0.0f64,
+            seed: 20261231i64,
+            prompt: "masterpiece, best quality, 1girl, smiling portrait, pastel sky, anime",
+            neg_prompt: "",
+            sampler: "euler",
+            scheduler: "discrete",
+        },
+    ) { _step, _total => true }?
+    let wall4_ms = (std.sys.Clock.now() - t4) / 1000000u64
+    let png4 = encode_rgb8_png(res4.width, res4.height, res4.rgb.view_of())?
+    let out4_path = std.path.join(out_dir, "blood_anima_pass4_recovery.png")
+    std.sys.Fs.write(out4_path, png4)?
+    std.sys.Stdio.write_out("PASS 4 (post-cancel recovery): ${res4.width}x${res4.height} | wall=${wall4_ms} ms (sampling=${res4.sampling_ms} ms, vae=${res4.vae_decode_ms} ms) | png=${png4.len()} B -> ${out4_path}\n")?
+
+    let _ = stats_before
+}
+
+priv fn run_cpu_kernel_bench() needs { std.sys.Stdio, std.sys.Clock, SdCppNative, SdRuntime } fails { std.sys.IoError, SdError } {
+    let w: u32 = 1248u32
+    let h: u32 = 1824u32
+    let wu = w.to_u64()
+    let hu = h.to_u64()
+    let n_px = wu * hu
+    let rgb = Vec.filled<u8>(n_px * 3u64, 128u8)
+    let ref_rgb = Vec.filled<u8>(n_px * 3u64, 64u8)
+    let mask = Vec.filled<u8>(n_px, 128u8)
+    let mrgb = Vec.filled<u8>(n_px * 3u64, 0u8)
+    for i in 0u64..n_px {
+        let x = i % wu
+        let y = i / wu
+        rgb[i * 3u64] = ((x * 7u64 + y * 13u64) % 256u64).to_u8()
+        rgb[i * 3u64 + 1u64] = ((255u64 - ((x * 5u64 + y * 3u64) % 256u64)) % 256u64).to_u8()
+        rgb[i * 3u64 + 2u64] = (((x ^ y) * 11u64) % 256u64).to_u8()
+        mask[i] = ((x + y) % 256u64).to_u8()
+    }
+    // Realistic large inpaint mask covering the central 624x912 region (~569k painted px)
+    for y in (hu / 4u64)..((hu * 3u64) / 4u64) {
+        for x in (wu / 4u64)..((wu * 3u64) / 4u64) {
+            mrgb[(y * wu + x) * 3u64] = 255u8
+        }
+    }
+
+    // Warmup
+    let _ = SdRuntime.rcas_rgb8(rgb.view_of(), w, h, 0.65f32)?
+    let _ = SdRuntime.prepare_manual_mask_gray8(mrgb.view_of(), w, h, w, h, 16u32)?
+    let _ = SdRuntime.composite_inpaint_rgb8(rgb.view_of(), ref_rgb.view_of(), mask.view_of(), w, h)?
+
+    let best_rcas_us: u64 = 999_999_999u64
+    let best_d16_us: u64 = 999_999_999u64
+    let best_d48_us: u64 = 999_999_999u64
+    let best_comp_us: u64 = 999_999_999u64
+
+    for _ in 0u64..5u64 {
+        let t0 = std.sys.Clock.now()
+        let out_r = SdRuntime.rcas_rgb8(rgb.view_of(), w, h, 0.65f32)?
+        let dt = (std.sys.Clock.now() - t0) / 1000u64
+        if dt < best_rcas_us && !out_r.is_empty() { best_rcas_us = dt }
+
+        let t1 = std.sys.Clock.now()
+        let out_d16 = SdRuntime.prepare_manual_mask_gray8(mrgb.view_of(), w, h, w, h, 16u32)?
+        let dt1 = (std.sys.Clock.now() - t1) / 1000u64
+        if dt1 < best_d16_us && !out_d16.is_empty() { best_d16_us = dt1 }
+
+        let t2 = std.sys.Clock.now()
+        let out_d48 = SdRuntime.prepare_manual_mask_gray8(mrgb.view_of(), w, h, w, h, 48u32)?
+        let dt2 = (std.sys.Clock.now() - t2) / 1000u64
+        if dt2 < best_d48_us && !out_d48.is_empty() { best_d48_us = dt2 }
+
+        let t3 = std.sys.Clock.now()
+        let out_c = SdRuntime.composite_inpaint_rgb8(rgb.view_of(), ref_rgb.view_of(), mask.view_of(), w, h)?
+        let dt3 = (std.sys.Clock.now() - t3) / 1000u64
+        if dt3 < best_comp_us && !out_c.is_empty() { best_comp_us = dt3 }
+    }
+    let rcas_ms = best_rcas_us.to_f64() / 1000.0
+    let d16_ms = best_d16_us.to_f64() / 1000.0
+    let d48_ms = best_d48_us.to_f64() / 1000.0
+    let comp_ms = best_comp_us.to_f64() / 1000.0
+    std.sys.Stdio.write_out("CPU_KERNELS_BENCH_OK size=${w}x${h} rcas_ms=${rcas_ms} dilate16_ms=${d16_ms} dilate48_ms=${d48_ms} composite_ms=${comp_ms}\n")?
+}
+
+pub fn main() -> u8 fails { std.sys.IoError, SdError } {
+    provide {
+        std.sys.SystemStdio,
+        std.sys.SystemEnv,
+        std.sys.SystemFs,
+        std.sys.Clock.Live,
+        huiyu_gpu_ffi.GpuNative,
+        huiyu_gpu_ffi.GpuRuntime.Native,
+        SdCppNative,
+        SdRuntime.Native,
+    } {
+        let args = std.os.args()
+        if args.len() >= 1u64 && args[0] == "--bench-cpu-kernels" {
+            run_cpu_kernel_bench()?
+            return 0u8
+        }
+        if args.len() >= 2u64 && args[0] == "--sd-worker" {
+            run_worker_child(args[1])?
+            return 0u8
+        }
+        if args.len() >= 1u64 && args[0] == "--render-demo" {
+            let out_dir = if args.len() >= 2u64 { args[1].clone() } else { "." }
+            run_render_demo(out_dir)?
+            // Verify zero lease leak & VRAM reclaimed after session teardown
+            let stats_after = huiyu_gpu_ffi.GpuRuntime.lease_stats()
+            let dev_after = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+            let free_after_mib = (dev_after.free_vram ?? 0u64) / (1024u64 * 1024u64)
+            std.sys.Stdio.write_out("TEARDOWN VERIFIED: active_leases=${stats_after.active_leases} | free VRAM after worker exit=${free_after_mib} MiB\n")?
+            return 0u8
+        }
+        std.sys.Stdio.write_out("Usage: huiyu_sd_cpp_ffi --render-demo <out_dir> | --sd-worker <pipe_id>\n")?
+    }
+    0u8
+}

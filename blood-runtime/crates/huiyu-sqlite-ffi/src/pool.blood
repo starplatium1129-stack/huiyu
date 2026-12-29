@@ -1,0 +1,802 @@
+namespace huiyu_sqlite_ffi
+
+/// Persistent read-only SQLite connection + fixed-slot prepared statement cache.
+/// Every `SqliteDb` and `SqliteStmt` handle is a Blood `linear struct`, so the compiler
+/// statically guarantees every prepared statement is finalized before closing the DB
+/// across reopens, file replacements, and layer teardown (`Shared.release_mutex_with`).
+const SQL_KIND_COUNTS: str =
+    "SELECT kind, deleted, COUNT(*) FROM content_records GROUP BY kind, deleted ORDER BY kind, deleted"
+const SQL_RECORD_BY_PK: str =
+    "SELECT id, title, category, rating, revision, length(payload) FROM content_records WHERE kind = ? AND id = ?"
+const SQL_CHARACTER_PAGE: str =
+    "SELECT id, title, category, rating, revision, length(payload) FROM content_records WHERE kind = ? AND deleted = 0 ORDER BY sort_order, id LIMIT ? OFFSET ?"
+const SQL_FTS_SEARCH: str =
+    "SELECT cr.kind, cr.id, cr.title FROM catalog_search JOIN content_records cr ON cr.rowid = catalog_search.rowid WHERE catalog_search MATCH ? AND cr.deleted = 0 AND instr(cr.search_text, ?) > 0 ORDER BY cr.sort_order, cr.id LIMIT ?"
+const SQL_INSTR_SEARCH: str =
+    "SELECT kind, id, title FROM content_records WHERE deleted = 0 AND instr(search_text, ?) > 0 ORDER BY sort_order, id LIMIT ?"
+const SQL_BROWSE_COUNT_KIND: str =
+    "SELECT count(*) FROM content_records WHERE kind = ? AND deleted = 0"
+const SQL_BROWSE_PAGE_ORDER: str =
+    "SELECT kind, id, revision, sort_order, created_at, updated_at, title, character_id, category, rating FROM content_records WHERE kind = ? AND deleted = 0 ORDER BY sort_order, id LIMIT ? OFFSET ?"
+const SQL_BROWSE_PAGE_NEWEST: str =
+    "SELECT kind, id, revision, sort_order, created_at, updated_at, title, character_id, category, rating FROM content_records WHERE kind = ? AND deleted = 0 ORDER BY created_at DESC, sort_order, id LIMIT ? OFFSET ?"
+const SQL_BROWSE_PAGE_UPDATED: str =
+    "SELECT kind, id, revision, sort_order, created_at, updated_at, title, character_id, category, rating FROM content_records WHERE kind = ? AND deleted = 0 ORDER BY updated_at DESC, sort_order, id LIMIT ? OFFSET ?"
+const SQL_BROWSE_PAGE_TITLE: str =
+    "SELECT kind, id, revision, sort_order, created_at, updated_at, title, character_id, category, rating FROM content_records WHERE kind = ? AND deleted = 0 ORDER BY title COLLATE NOCASE, sort_order, id LIMIT ? OFFSET ?"
+
+priv linear struct StmtCache {
+    pub kind_counts: Option<SqliteStmt>
+    pub record_by_pk: Option<SqliteStmt>
+    pub character_page: Option<SqliteStmt>
+    pub fts_search: Option<SqliteStmt>
+    pub instr_search: Option<SqliteStmt>
+    pub version: Option<SqliteStmt>
+    pub record_full: Option<SqliteStmt>
+    pub relations_self: Option<SqliteStmt>
+    pub relations_scan: Option<SqliteStmt>
+    pub blueprints: Option<SqliteStmt>
+    pub browse_count_kind: Option<SqliteStmt>
+    pub browse_page_order: Option<SqliteStmt>
+    pub browse_page_newest: Option<SqliteStmt>
+    pub browse_page_updated: Option<SqliteStmt>
+    pub browse_page_title: Option<SqliteStmt>
+    pub char_payload: Option<SqliteStmt>
+    pub outfits_by_char: Option<SqliteStmt>
+    pub doc_payload: Option<SqliteStmt>
+    pub proj_chat_dir: Option<SqliteStmt>
+    pub proj_char_archive: Option<SqliteStmt>
+    pub proj_popular_dir: Option<SqliteStmt>
+    pub proj_scene_blueprints: Option<SqliteStmt>
+    pub history_list: Option<SqliteStmt>
+    pub history_rev: Option<SqliteStmt>
+}
+
+priv fn StmtCache.empty() -> StmtCache {
+    StmtCache {
+        kind_counts: .None,
+        record_by_pk: .None,
+        character_page: .None,
+        fts_search: .None,
+        instr_search: .None,
+        version: .None,
+        record_full: .None,
+        relations_self: .None,
+        relations_scan: .None,
+        blueprints: .None,
+        browse_count_kind: .None,
+        browse_page_order: .None,
+        browse_page_newest: .None,
+        browse_page_updated: .None,
+        browse_page_title: .None,
+        char_payload: .None,
+        outfits_by_char: .None,
+        doc_payload: .None,
+        proj_chat_dir: .None,
+        proj_char_archive: .None,
+        proj_popular_dir: .None,
+        proj_scene_blueprints: .None,
+        history_list: .None,
+        history_rev: .None,
+    }
+}
+
+priv fn finalize_opt(move s: Option<SqliteStmt>) needs { Sqlite3Native } {
+    match move s {
+        .Some(stmt) => SqliteStmt.finalize(move stmt)
+        .None => ()
+    }
+}
+
+priv fn StmtCache.finalize_all(move cache: StmtCache) needs { Sqlite3Native } {
+    let StmtCache {
+        kind_counts,
+        record_by_pk,
+        character_page,
+        fts_search,
+        instr_search,
+        version,
+        record_full,
+        relations_self,
+        relations_scan,
+        blueprints,
+        browse_count_kind,
+        browse_page_order,
+        browse_page_newest,
+        browse_page_updated,
+        browse_page_title,
+        char_payload,
+        outfits_by_char,
+        doc_payload,
+        proj_chat_dir,
+        proj_char_archive,
+        proj_popular_dir,
+        proj_scene_blueprints,
+        history_list,
+        history_rev,
+    } = cache
+    finalize_opt(move kind_counts)
+    finalize_opt(move record_by_pk)
+    finalize_opt(move character_page)
+    finalize_opt(move fts_search)
+    finalize_opt(move instr_search)
+    finalize_opt(move version)
+    finalize_opt(move record_full)
+    finalize_opt(move relations_self)
+    finalize_opt(move relations_scan)
+    finalize_opt(move blueprints)
+    finalize_opt(move browse_count_kind)
+    finalize_opt(move browse_page_order)
+    finalize_opt(move browse_page_newest)
+    finalize_opt(move browse_page_updated)
+    finalize_opt(move browse_page_title)
+    finalize_opt(move char_payload)
+    finalize_opt(move outfits_by_char)
+    finalize_opt(move doc_payload)
+    finalize_opt(move proj_chat_dir)
+    finalize_opt(move proj_char_archive)
+    finalize_opt(move proj_popular_dir)
+    finalize_opt(move proj_scene_blueprints)
+    finalize_opt(move history_list)
+    finalize_opt(move history_rev)
+}
+
+priv linear struct PooledSqlite {
+    pub db_path: str
+    pub db: Option<SqliteDb>
+    pub stmts: StmtCache
+    pub stat_mtime: u64
+    pub stat_size: u64
+    pub file_vol: u64
+    pub file_idx: u64
+    pub opens: u64
+    pub reopens: u64
+    pub queries: u64
+    pub stmt_cache_hits: u64
+    pub stmt_cache_misses: u64
+}
+
+priv fn PooledSqlite.new(move db_path: str) -> PooledSqlite {
+    PooledSqlite {
+        db_path,
+        db: .None,
+        stmts: StmtCache.empty(),
+        stat_mtime: 0u64,
+        stat_size: 0u64,
+        file_vol: 0u64,
+        file_idx: 0u64,
+        opens: 0u64,
+        reopens: 0u64,
+        queries: 0u64,
+        stmt_cache_hits: 0u64,
+        stmt_cache_misses: 0u64,
+    }
+}
+
+priv fn close_db_opt(move d: Option<SqliteDb>) needs { Sqlite3Native } {
+    match move d {
+        .Some(conn) => SqliteDb.close(move conn)
+        .None => ()
+    }
+}
+
+priv fn put_db(mut slot: Option<SqliteDb>, move conn: SqliteDb) needs { Sqlite3Native } {
+    let old = std.mem.replace(mut slot, .Some(move conn))
+    close_db_opt(move old)
+}
+
+priv fn put_stmt(mut slot: Option<SqliteStmt>, move stmt: SqliteStmt) needs { Sqlite3Native } {
+    let old = std.mem.replace(mut slot, .Some(move stmt))
+    finalize_opt(move old)
+}
+
+priv fn PooledSqlite.close_conn(mut p: PooledSqlite) needs { Sqlite3Native } {
+    let old_stmts = std.mem.replace(mut p.stmts, StmtCache.empty())
+    StmtCache.finalize_all(move old_stmts)
+    let old_db = std.mem.replace(mut p.db, .None)
+    close_db_opt(move old_db)
+}
+
+priv fn PooledSqlite.dispose(move p: PooledSqlite) needs { Sqlite3Native } {
+    let PooledSqlite { db, stmts, .. } = p
+    StmtCache.finalize_all(move stmts)
+    close_db_opt(move db)
+}
+
+priv fn new_pooled_shared(move db_path: str) -> std.sync.Shared<std.sync.Mutex<PooledSqlite>> {
+    std.sync.Shared.new_mutex<PooledSqlite>(PooledSqlite.new(move db_path))
+}
+
+priv fn new_pooled_shared_borrow(db_path: str) -> std.sync.Shared<std.sync.Mutex<PooledSqlite>> {
+    std.sync.Shared.new_mutex<PooledSqlite>(PooledSqlite.new(db_path.clone()))
+}
+
+priv fn release_pooled_sqlite(move shared: std.sync.Shared<std.sync.Mutex<PooledSqlite>>) needs { Sqlite3Native } {
+    std.sync.Shared.release_mutex_with(move shared) { move state =>
+        PooledSqlite.dispose(move state)
+    }
+}
+
+priv fn new_writer_shared(move db_path: str) -> std.sync.Shared<std.sync.Mutex<PooledWriter>> {
+    std.sync.Shared.new_mutex<PooledWriter>(PooledWriter.new(move db_path))
+}
+
+priv fn release_pooled_writer(move shared: std.sync.Shared<std.sync.Mutex<PooledWriter>>) needs { Sqlite3Native } {
+    std.sync.Shared.release_mutex_with(move shared) { move state =>
+        PooledWriter.dispose(move state)
+    }
+}
+
+/// Ensures the cached read-only connection is open and still points to the current file on disk.
+/// Fast steady-state path uses metadata-only `GetFileAttributesExW` (zero handle open/close);
+/// only falls back to `GetFileInformationByHandle` when mtime or size changes (e.g., checkpoint vs swap).
+priv fn PooledSqlite.ensure_open(mut p: PooledSqlite) needs { Sqlite3Native } fails { SqliteError } {
+    let .Some((mtime, size)) = file_stat(p.db_path) else {
+        p.close_conn()
+        fail SqliteError { code: 14i32, message: "catalog database unavailable: ${p.db_path}" }
+    }
+    if p.db.is_some() {
+        if mtime == p.stat_mtime && size == p.stat_size {
+            return
+        }
+        if file_id(p.db_path) is .Some((vol, idx)) {
+            if vol == p.file_vol && idx == p.file_idx {
+                // Same underlying file (e.g. WAL checkpoint); keep page cache & prepared statements warm!
+                p.stat_mtime = mtime
+                p.stat_size = size
+                return
+            }
+            p.close_conn()
+            p.reopens += 1u64
+            let conn = SqliteDb.open_ro(p.db_path)?
+            put_db(mut p.db, move conn)
+            p.stat_mtime = mtime
+            p.stat_size = size
+            p.file_vol = vol
+            p.file_idx = idx
+            return
+        }
+        p.close_conn()
+        fail SqliteError { code: 14i32, message: "catalog database disappeared during refresh: ${p.db_path}" }
+    }
+    let (vol, idx) = file_id(p.db_path) ?? (0u64, 0u64)
+    let conn = SqliteDb.open_ro(p.db_path)?
+    put_db(mut p.db, move conn)
+    p.stat_mtime = mtime
+    p.stat_size = size
+    p.file_vol = vol
+    p.file_idx = idx
+    if p.opens == 0u64 {
+        p.opens = 1u64
+    } else {
+        p.reopens += 1u64
+    }
+}
+
+priv fn take_or_prepare(
+    mut db: SqliteDb,
+    mut slot: Option<SqliteStmt>,
+    sql: str,
+    mut hits: u64,
+    mut misses: u64,
+) -> SqliteStmt needs { Sqlite3Native } fails { SqliteError } {
+    let cur = std.mem.replace(mut slot, .None)
+    match move cur {
+        .Some(stmt) => {
+            hits += 1u64
+            stmt
+        }
+        .None => {
+            misses += 1u64
+            db.prepare(sql)?
+        }
+    }
+}
+
+priv fn PooledSqlite.run_kind_counts(mut p: PooledSqlite) -> Vec<KindCount> needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    let stmt = take_or_prepare(mut conn, mut p.stmts.kind_counts, SQL_KIND_COUNTS, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.kind_counts, move stmt)
+    exec_kind_counts_stmt(mut stmt)?
+}
+
+priv fn PooledSqlite.run_record_by_pk(mut p: PooledSqlite, kind: str, id: str) -> Option<RecordHeader> needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    let stmt = take_or_prepare(mut conn, mut p.stmts.record_by_pk, SQL_RECORD_BY_PK, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.record_by_pk, move stmt)
+    exec_record_by_pk_stmt(mut stmt, kind, id)?
+}
+
+priv fn PooledSqlite.run_character_page(mut p: PooledSqlite, limit: i64, offset: i64) -> Vec<RecordHeader> needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    let stmt = take_or_prepare(mut conn, mut p.stmts.character_page, SQL_CHARACTER_PAGE, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.character_page, move stmt)
+    exec_character_page_stmt(mut stmt, limit, offset)?
+}
+
+priv fn PooledSqlite.run_search_fts(mut p: PooledSqlite, term: str, limit: i64) -> Vec<FtsMatch> needs { Sqlite3Native } fails { SqliteError } {
+    let trimmed = term.trim()
+    if trimmed.is_empty() {
+        return Vec.new<FtsMatch>()
+    }
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    if fts5_trigram_clause(trimmed) is .Some(clause) {
+        let stmt = take_or_prepare(mut conn, mut p.stmts.fts_search, SQL_FTS_SEARCH, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+        defer put_stmt(mut p.stmts.fts_search, move stmt)
+        return exec_fts_search_stmt(mut stmt, clause, trimmed, limit)?
+    }
+    let stmt = take_or_prepare(mut conn, mut p.stmts.instr_search, SQL_INSTR_SEARCH, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.instr_search, move stmt)
+    exec_instr_search_stmt(mut stmt, trimmed, limit)?
+}
+
+priv fn PooledSqlite.run_record_full(mut p: PooledSqlite, kind: str, id: str) -> Option<FullRecord> needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    let stmt = take_or_prepare(mut conn, mut p.stmts.record_full, SQL_RECORD_FULL, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.record_full, move stmt)
+    exec_record_full_stmt(mut stmt, kind, id)?
+}
+
+priv fn PooledSqlite.run_character_blueprints(mut p: PooledSqlite, id: str) -> BlueprintsResult needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    conn.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try conn.exec("ROLLBACK")
+        }
+    }
+    let ver_stmt = take_or_prepare(mut conn, mut p.stmts.version, SQL_VERSION, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.version, move ver_stmt)
+    let version = exec_version_stmt(mut ver_stmt)?
+
+    let bp_stmt = take_or_prepare(mut conn, mut p.stmts.blueprints, SQL_BLUEPRINTS_BY_CHAR, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.blueprints, move bp_stmt)
+    let blueprints_json = exec_blueprints_stmt(mut bp_stmt, id)?
+
+    conn.exec("COMMIT")?
+    committed = true
+    BlueprintsResult { version, blueprints_json }
+}
+
+priv fn PooledSqlite.run_character_relations(mut p: PooledSqlite, id: str) -> Option<RelationsResult> needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    conn.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try conn.exec("ROLLBACK")
+        }
+    }
+    let ver_stmt = take_or_prepare(mut conn, mut p.stmts.version, SQL_VERSION, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.version, move ver_stmt)
+    let version = exec_version_stmt(mut ver_stmt)?
+
+    let self_stmt = take_or_prepare(mut conn, mut p.stmts.relations_self, SQL_RELATIONS_SELF, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.relations_self, move self_stmt)
+    let scan_stmt = take_or_prepare(mut conn, mut p.stmts.relations_scan, SQL_RELATIONS_SCAN, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.relations_scan, move scan_stmt)
+
+    let res = exec_character_relations_stmts(version, mut self_stmt, mut scan_stmt, id)?
+    conn.exec("COMMIT")?
+    committed = true
+    res
+}
+
+priv fn PooledSqlite.run_query_catalog(mut p: PooledSqlite, filter: CatalogFilter) -> CatalogPageResult needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    conn.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try conn.exec("ROLLBACK")
+        }
+    }
+    let ver_stmt = take_or_prepare(mut conn, mut p.stmts.version, SQL_VERSION, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.version, move ver_stmt)
+    let version = exec_version_stmt(mut ver_stmt)?
+
+    // Hot cached-statement path for unfiltered single-kind catalog browsing (the dominant UI path).
+    let unfiltered = filter.kind != "media"
+        && filter.search.trim().is_empty()
+        && filter.character.is_empty()
+        && filter.category.is_empty()
+        && filter.rating.is_empty()
+    if unfiltered && (filter.sort == "" || filter.sort == "order" || filter.sort == "newest" || filter.sort == "updated" || filter.sort == "title") {
+        let page = if filter.page < 1i64 { 1i64 } else { filter.page }
+        let size = if filter.page_size < 1i64 { 1i64 } else if filter.page_size > 100i64 { 100i64 } else { filter.page_size }
+        let cnt_stmt = take_or_prepare(mut conn, mut p.stmts.browse_count_kind, SQL_BROWSE_COUNT_KIND, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+        defer put_stmt(mut p.stmts.browse_count_kind, move cnt_stmt)
+        let total = exec_browse_count_kind_stmt(mut cnt_stmt, filter.kind)?
+        let selected_page = page_for_total(page, size, total)
+        let offset = (selected_page - 1i64) * size
+        let items = if filter.sort == "newest" {
+            let ps = take_or_prepare(mut conn, mut p.stmts.browse_page_newest, SQL_BROWSE_PAGE_NEWEST, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+            defer put_stmt(mut p.stmts.browse_page_newest, move ps)
+            exec_browse_page_kind_stmt(mut ps, filter.kind, size, offset)?
+        } else if filter.sort == "updated" {
+            let ps = take_or_prepare(mut conn, mut p.stmts.browse_page_updated, SQL_BROWSE_PAGE_UPDATED, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+            defer put_stmt(mut p.stmts.browse_page_updated, move ps)
+            exec_browse_page_kind_stmt(mut ps, filter.kind, size, offset)?
+        } else if filter.sort == "title" {
+            let ps = take_or_prepare(mut conn, mut p.stmts.browse_page_title, SQL_BROWSE_PAGE_TITLE, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+            defer put_stmt(mut p.stmts.browse_page_title, move ps)
+            exec_browse_page_kind_stmt(mut ps, filter.kind, size, offset)?
+        } else {
+            let ps = take_or_prepare(mut conn, mut p.stmts.browse_page_order, SQL_BROWSE_PAGE_ORDER, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+            defer put_stmt(mut p.stmts.browse_page_order, move ps)
+            exec_browse_page_kind_stmt(mut ps, filter.kind, size, offset)?
+        }
+        conn.exec("COMMIT")?
+        committed = true
+        return CatalogPageResult {
+            version,
+            items,
+            total,
+            page: selected_page,
+            page_size: size,
+        }
+    }
+
+    p.stmt_cache_misses += 1u64
+    let res = query_catalog_filtered_with_version(mut conn, version, filter)?
+    conn.exec("COMMIT")?
+    committed = true
+    res
+}
+
+priv fn PooledSqlite.run_character_bundle(mut p: PooledSqlite, id: str) -> Option<CharacterBundleResult> needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    conn.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try conn.exec("ROLLBACK")
+        }
+    }
+    let ver_stmt = take_or_prepare(mut conn, mut p.stmts.version, SQL_VERSION, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.version, move ver_stmt)
+    let version = exec_version_stmt(mut ver_stmt)?
+
+    let char_stmt = take_or_prepare(mut conn, mut p.stmts.char_payload, SQL_CHAR_PAYLOAD, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.char_payload, move char_stmt)
+    let outfit_stmt = take_or_prepare(mut conn, mut p.stmts.outfits_by_char, SQL_OUTFITS_BY_CHAR, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.outfits_by_char, move outfit_stmt)
+    let bp_stmt = take_or_prepare(mut conn, mut p.stmts.blueprints, SQL_BLUEPRINTS_BY_CHAR, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.blueprints, move bp_stmt)
+
+    let res = exec_character_bundle_stmts(version, mut char_stmt, mut outfit_stmt, mut bp_stmt, id)?
+    conn.exec("COMMIT")?
+    committed = true
+    res
+}
+
+priv fn PooledSqlite.run_projection_json(mut p: PooledSqlite, name: str) -> Option<str> needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    conn.exec("BEGIN DEFERRED")?
+    let committed = false
+    defer {
+        if !committed {
+            let _ = try conn.exec("ROLLBACK")
+        }
+    }
+    let res: Option<str> = if name == "character-chat-directory.json" {
+        let s = take_or_prepare(mut conn, mut p.stmts.proj_chat_dir, SQL_PROJ_CHAT_DIR, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+        defer put_stmt(mut p.stmts.proj_chat_dir, move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 65536u64)?)
+    } else if name == "character-archive.json" {
+        let s = take_or_prepare(mut conn, mut p.stmts.proj_char_archive, SQL_PROJ_CHAR_ARCHIVE, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+        defer put_stmt(mut p.stmts.proj_char_archive, move s)
+        .Some(exec_char_archive_stmt(mut s)?)
+    } else if name == "popular-directory.json" {
+        let s = take_or_prepare(mut conn, mut p.stmts.proj_popular_dir, SQL_PROJ_POPULAR_DIR, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+        defer put_stmt(mut p.stmts.proj_popular_dir, move s)
+        .Some(exec_join_json_array_stmt(mut s, "[", "]", 131072u64)?)
+    } else if name == "scene-blueprints.json" {
+        let s = take_or_prepare(mut conn, mut p.stmts.proj_scene_blueprints, SQL_PROJ_SCENE_BLUEPRINTS, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+        defer put_stmt(mut p.stmts.proj_scene_blueprints, move s)
+        .Some(exec_join_json_array_stmt(mut s, "{\"version\":2,\"blueprints\":[", "]}", 262144u64)?)
+    } else if name == "curation.json" || name == "tags.json" || name == "loras.json" || name == "prompt-pinned-scenes.json" || name == "retired-scenes.json" {
+        let doc_id = name[0u64..(name.len() - 5u64)].clone()
+        let s = take_or_prepare(mut conn, mut p.stmts.doc_payload, SQL_DOCUMENT_PAYLOAD, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+        defer put_stmt(mut p.stmts.doc_payload, move s)
+        exec_document_payload_stmt(mut s, doc_id)?
+    } else {
+        p.stmt_cache_misses += 1u64
+        conn.exec("COMMIT")?
+        committed = true
+        return query_projection_json(mut conn, name)?
+    }
+    conn.exec("COMMIT")?
+    committed = true
+    res
+}
+
+priv fn PooledSqlite.run_record_history(mut p: PooledSqlite, kind: str, id: str) -> CatalogHistoryResult needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    let stmt = take_or_prepare(mut conn, mut p.stmts.history_list, SQL_HISTORY_LIST, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.history_list, move stmt)
+    exec_history_list_stmt(mut stmt, kind, id)?
+}
+
+priv fn PooledSqlite.run_record_historical(mut p: PooledSqlite, kind: str, id: str, revision: i64) -> Option<FullRecord> needs { Sqlite3Native } fails { SqliteError } {
+    p.ensure_open()?
+    p.queries += 1u64
+    let .Some(conn) = std.mem.replace(mut p.db, .None) else {
+        fail SqliteError { code: -1i32, message: "connection missing" }
+    }
+    defer put_db(mut p.db, move conn)
+    let stmt = take_or_prepare(mut conn, mut p.stmts.history_rev, SQL_HISTORY_REV, mut p.stmt_cache_hits, mut p.stmt_cache_misses)?
+    defer put_stmt(mut p.stmts.history_rev, move stmt)
+    exec_history_rev_stmt(mut stmt, kind, id, revision)?
+}
+
+/// Persistent pooled `SqliteCatalog.Native` layer: keeps a warm RO SQLite connection + 16 MiB
+/// page cache + 15 cached prepared statements across requests, automatically detecting file
+/// deletion/replacement while avoiding per-request `CreateFileW`/`open_ro`/schema reload.
+pub layer SqliteCatalog.Native(move db_path: str): SqliteCatalog needs { Sqlite3Native } {
+    let shared: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared(move db_path)
+    defer release_pooled_sqlite(move shared)
+
+    fn kind_counts() -> Vec<KindCount> fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_kind_counts()?
+        }
+    }
+
+    fn record_by_pk(kind: str, id: str) -> Option<RecordHeader> fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_record_by_pk(kind, id)?
+        }
+    }
+
+    fn character_page(limit: i64, offset: i64) -> Vec<RecordHeader> fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_character_page(limit, offset)?
+        }
+    }
+
+    fn search_fts(term: str, limit: i64) -> Vec<FtsMatch> fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_search_fts(term, limit)?
+        }
+    }
+
+    fn record_full(kind: str, id: str) -> Option<FullRecord> fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_record_full(kind, id)?
+        }
+    }
+
+    fn query_catalog(filter: CatalogFilter) -> CatalogPageResult fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_query_catalog(filter)?
+        }
+    }
+
+    fn character_relations(id: str) -> Option<RelationsResult> fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_character_relations(id)?
+        }
+    }
+
+    fn character_blueprints(id: str) -> BlueprintsResult fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_character_blueprints(id)?
+        }
+    }
+
+    fn character_bundle(id: str) -> Option<CharacterBundleResult> fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_character_bundle(id)?
+        }
+    }
+
+    fn projection_json(name: str) -> Option<str> fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_projection_json(name)?
+        }
+    }
+
+    fn record_history(kind: str, id: str) -> CatalogHistoryResult fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_record_history(kind, id)?
+        }
+    }
+
+    fn record_historical(kind: str, id: str, revision: i64) -> Option<FullRecord> fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.run_record_historical(kind, id, revision)?
+        }
+    }
+
+    fn apply_changes(_changes: Vec<CatalogChange>, _preview: bool) -> ApplyChangesResult fails { CatalogWriteError } {
+        fail CatalogWriteError.read_only()
+    }
+
+    fn pool_stats() -> PoolStats fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            PoolStats {
+                rss_bytes: std.perf.rss_bytes() ?? 0u64,
+                peak_rss_bytes: std.perf.peak_rss_bytes() ?? 0u64,
+                opens: state.opens,
+                reopens: state.reopens,
+                queries: state.queries,
+                stmt_cache_hits: state.stmt_cache_hits,
+                stmt_cache_misses: state.stmt_cache_misses,
+            }
+        }
+    }
+
+    fn evict_connection() fails { SqliteError } {
+        std.sync.Shared.with_mutex(shared) { mut state =>
+            state.close_conn()
+        }
+    }
+}
+
+/// Dual-pool RW `SqliteCatalog.NativeRw` layer: keeps the warm RO WAL pool on its own mutex
+/// (reads never block behind write fsync!) and pairs it with a lazy-opened, serialized
+/// `BEGIN IMMEDIATE` RW writer connection + cached write statements.
+pub layer SqliteCatalog.NativeRw(move db_path: str): SqliteCatalog needs { Sqlite3Native, std.sys.Clock, std.sys.Random } {
+    let reader: std.sync.Shared<std.sync.Mutex<PooledSqlite>> = new_pooled_shared_borrow(db_path)
+    defer release_pooled_sqlite(move reader)
+    let writer: std.sync.Shared<std.sync.Mutex<PooledWriter>> = new_writer_shared(move db_path)
+    defer release_pooled_writer(move writer)
+
+    fn kind_counts() -> Vec<KindCount> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_kind_counts()?
+        }
+    }
+
+    fn record_by_pk(kind: str, id: str) -> Option<RecordHeader> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_record_by_pk(kind, id)?
+        }
+    }
+
+    fn character_page(limit: i64, offset: i64) -> Vec<RecordHeader> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_character_page(limit, offset)?
+        }
+    }
+
+    fn search_fts(term: str, limit: i64) -> Vec<FtsMatch> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_search_fts(term, limit)?
+        }
+    }
+
+    fn record_full(kind: str, id: str) -> Option<FullRecord> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_record_full(kind, id)?
+        }
+    }
+
+    fn query_catalog(filter: CatalogFilter) -> CatalogPageResult fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_query_catalog(filter)?
+        }
+    }
+
+    fn character_relations(id: str) -> Option<RelationsResult> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_character_relations(id)?
+        }
+    }
+
+    fn character_blueprints(id: str) -> BlueprintsResult fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_character_blueprints(id)?
+        }
+    }
+
+    fn character_bundle(id: str) -> Option<CharacterBundleResult> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_character_bundle(id)?
+        }
+    }
+
+    fn projection_json(name: str) -> Option<str> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_projection_json(name)?
+        }
+    }
+
+    fn record_history(kind: str, id: str) -> CatalogHistoryResult fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_record_history(kind, id)?
+        }
+    }
+
+    fn record_historical(kind: str, id: str, revision: i64) -> Option<FullRecord> fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.run_record_historical(kind, id, revision)?
+        }
+    }
+
+    fn apply_changes(changes: Vec<CatalogChange>, preview: bool) -> ApplyChangesResult fails { CatalogWriteError } {
+        std.sync.Shared.with_mutex(writer) { mut state =>
+            state.run_apply_changes(changes, preview)?
+        }
+    }
+
+    fn pool_stats() -> PoolStats fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            PoolStats {
+                rss_bytes: std.perf.rss_bytes() ?? 0u64,
+                peak_rss_bytes: std.perf.peak_rss_bytes() ?? 0u64,
+                opens: state.opens,
+                reopens: state.reopens,
+                queries: state.queries,
+                stmt_cache_hits: state.stmt_cache_hits,
+                stmt_cache_misses: state.stmt_cache_misses,
+            }
+        }
+    }
+
+    fn evict_connection() fails { SqliteError } {
+        std.sync.Shared.with_mutex(reader) { mut state =>
+            state.close_conn()
+        }
+        std.sync.Shared.with_mutex(writer) { mut wstate =>
+            wstate.close_conn()
+        }
+    }
+}

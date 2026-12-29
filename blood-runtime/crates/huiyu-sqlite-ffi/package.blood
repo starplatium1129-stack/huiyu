@@ -1,0 +1,18 @@
+Package {
+    name: "huiyu_sqlite_ffi"
+    version: "0.1.0"
+    entry: "huiyu_sqlite_ffi.main"
+    caps: [.Clock, .Env, .Fs, .Random, .Stdio]
+    deps: [
+        Dep { name: "huiyu_contracts", caps: [] }
+        Dep { name: "huiyu_workspace_core", caps: [] }
+    ]
+    ffi: Ffi {
+        symbols: ["huiyu_sqlite_*"]
+        windows: Link {
+            c_sources: ["src/sqlite3_shim.c"]
+            lib_dirs: ["vendor/lib"]
+            libs: ["sqlite3"]
+        }
+    }
+}

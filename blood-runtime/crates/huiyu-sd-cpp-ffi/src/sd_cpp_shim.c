@@ -1,0 +1,4211 @@
+// Windows isolated sd.cpp worker transport (Named Pipe + Pagefile SHM + Win32 Job Object)
+// and pinned stable-diffusion.dll C ABI bridge (zero C->Blood callbacks).
+
+#pragma STDC FP_CONTRACT OFF
+
+#include <math.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#if defined(_M_X64) || defined(__x86_64__)
+#include <immintrin.h>
+#include <intrin.h>
+#if defined(__clang__) || defined(__GNUC__)
+#define HUIYU_TARGET_AVX2 __attribute__((target("avx2")))
+#else
+#define HUIYU_TARGET_AVX2
+#endif
+static int huiyu_cpu_has_avx2(void) {
+    static int cached = -1;
+    if (cached >= 0) return cached;
+    int regs[4] = { 0, 0, 0, 0 };
+    __cpuid(regs, 0);
+    if (regs[0] < 7) { cached = 0; return 0; }
+    __cpuid(regs, 1);
+    int osxsave = (regs[2] & (1 << 27)) != 0;
+    int avx = (regs[2] & (1 << 28)) != 0;
+    if (!osxsave || !avx) { cached = 0; return 0; }
+    unsigned long long xcr0 = _xgetbv(0);
+    if ((xcr0 & 6ULL) != 6ULL) { cached = 0; return 0; }
+    __cpuidex(regs, 7, 0);
+    cached = ((regs[1] & (1 << 5)) != 0) ? 1 : 0;
+    return cached;
+}
+#else
+#define HUIYU_TARGET_AVX2
+static int huiyu_cpu_has_avx2(void) { return 0; }
+#endif
+
+#ifndef LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR
+#define LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR 0x00000100
+#endif
+#ifndef LOAD_LIBRARY_SEARCH_USER_DIRS
+#define LOAD_LIBRARY_SEARCH_USER_DIRS 0x00000400
+#endif
+#ifndef LOAD_LIBRARY_SEARCH_SYSTEM32
+#define LOAD_LIBRARY_SEARCH_SYSTEM32 0x00000800
+#endif
+#ifndef PIPE_REJECT_REMOTE_CLIENTS
+#define PIPE_REJECT_REMOTE_CLIENTS 0x00000008
+#endif
+
+#define MAX_CONTROL_FRAME (4u * 1024u * 1024u)
+#define SHM_HEADER_BYTES 16u
+#define SHM_PREVIEW_CAP (512u * 1024u)
+#define MAX_REGISTERED_LORAS 8
+#define SD_STATUS_OK 0
+#define SD_STATUS_CANCELLED 10
+#define SD_CANCEL_ALL 0
+#define SD_CANCEL_RESET 2
+#define ACTIVE_CANCEL_RETRY_MS 12u
+
+static void copy_err(const char *msg, uint8_t *dst, int32_t cap) {
+    if (dst == NULL || cap <= 0 || msg == NULL) {
+        return;
+    }
+    size_t n = strlen(msg);
+    if (n >= (size_t)cap) {
+        n = (size_t)cap - 1;
+    }
+    memcpy(dst, msg, n);
+    dst[n] = '\0';
+}
+
+static void normalize_slashes(char *buf) {
+    for (char *p = buf; *p != '\0'; ++p) {
+        if (*p == '/') {
+            *p = '\\';
+        }
+    }
+}
+
+// --- Pagefile-backed Shared Memory + Atomic Cancel Word + Cross-Process QPC Header ---
+
+typedef struct {
+    volatile LONG cancel_flag;
+    LONG _pad;
+    volatile LONG64 cancel_req_qpc;
+} ShmHeader;
+
+typedef struct {
+    HANDLE mapping;
+    HANDLE cancel_event;
+    void *view;
+    uint64_t pixel_capacity;
+    uint64_t total_size;
+} HuiyuShmSlot;
+
+int32_t huiyu_sd_shm_create(
+    const char *map_name,
+    const char *ev_name,
+    uint64_t pixel_bytes,
+    uint64_t *out_handle
+) {
+    if (map_name == NULL || ev_name == NULL || out_handle == NULL || pixel_bytes == 0) {
+        return -1;
+    }
+    *out_handle = 0;
+    uint64_t total = pixel_bytes + (uint64_t)SHM_HEADER_BYTES + (uint64_t)SHM_PREVIEW_CAP;
+    DWORD hi = (DWORD)(total >> 32);
+    DWORD lo = (DWORD)(total & 0xFFFFFFFFULL);
+
+    HANDLE map = CreateFileMappingA(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, hi, lo, map_name);
+    if (map == NULL) {
+        return -2;
+    }
+    if (GetLastError() == ERROR_ALREADY_EXISTS) {
+        CloseHandle(map);
+        return -3;
+    }
+
+    void *view = MapViewOfFile(map, FILE_MAP_ALL_ACCESS, 0, 0, (SIZE_T)total);
+    if (view == NULL) {
+        CloseHandle(map);
+        return -4;
+    }
+
+    HANDLE ev = CreateEventA(NULL, TRUE, FALSE, ev_name);
+    if (ev == NULL) {
+        UnmapViewOfFile(view);
+        CloseHandle(map);
+        return -5;
+    }
+    if (GetLastError() == ERROR_ALREADY_EXISTS) {
+        CloseHandle(ev);
+        UnmapViewOfFile(view);
+        CloseHandle(map);
+        return -6;
+    }
+
+    ShmHeader *hdr = (ShmHeader *)view;
+    hdr->cancel_flag = 0;
+    hdr->_pad = 0;
+    hdr->cancel_req_qpc = 0;
+
+    HuiyuShmSlot *slot = (HuiyuShmSlot *)calloc(1, sizeof(HuiyuShmSlot));
+    if (slot == NULL) {
+        CloseHandle(ev);
+        UnmapViewOfFile(view);
+        CloseHandle(map);
+        return -7;
+    }
+    slot->mapping = map;
+    slot->cancel_event = ev;
+    slot->view = view;
+    slot->pixel_capacity = pixel_bytes;
+    slot->total_size = total;
+    *out_handle = (uint64_t)(uintptr_t)slot;
+    return 0;
+}
+
+int32_t huiyu_sd_shm_open(
+    const char *map_name,
+    const char *ev_name,
+    uint64_t pixel_bytes,
+    uint64_t *out_handle
+) {
+    if (map_name == NULL || ev_name == NULL || out_handle == NULL || pixel_bytes == 0) {
+        return -1;
+    }
+    *out_handle = 0;
+    uint64_t total = pixel_bytes + (uint64_t)SHM_HEADER_BYTES + (uint64_t)SHM_PREVIEW_CAP;
+
+    HANDLE map = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, map_name);
+    if (map == NULL) {
+        return -2;
+    }
+    void *view = MapViewOfFile(map, FILE_MAP_ALL_ACCESS, 0, 0, (SIZE_T)total);
+    if (view == NULL) {
+        CloseHandle(map);
+        return -3;
+    }
+    HANDLE ev = OpenEventA(EVENT_MODIFY_STATE | SYNCHRONIZE, FALSE, ev_name);
+    if (ev == NULL) {
+        UnmapViewOfFile(view);
+        CloseHandle(map);
+        return -4;
+    }
+    HuiyuShmSlot *slot = (HuiyuShmSlot *)calloc(1, sizeof(HuiyuShmSlot));
+    if (slot == NULL) {
+        CloseHandle(ev);
+        UnmapViewOfFile(view);
+        CloseHandle(map);
+        return -5;
+    }
+    slot->mapping = map;
+    slot->cancel_event = ev;
+    slot->view = view;
+    slot->pixel_capacity = pixel_bytes;
+    slot->total_size = total;
+    *out_handle = (uint64_t)(uintptr_t)slot;
+    return 0;
+}
+
+int32_t huiyu_sd_shm_reset_cancel(uint64_t handle) {
+    if (handle == 0) {
+        return -1;
+    }
+    HuiyuShmSlot *slot = (HuiyuShmSlot *)(uintptr_t)handle;
+    ShmHeader *hdr = (ShmHeader *)slot->view;
+    InterlockedExchange(&hdr->cancel_flag, 0);
+    InterlockedExchange64(&hdr->cancel_req_qpc, 0);
+    ResetEvent(slot->cancel_event);
+    return 0;
+}
+
+int32_t huiyu_sd_shm_signal_cancel(uint64_t handle) {
+    if (handle == 0) {
+        return -1;
+    }
+    HuiyuShmSlot *slot = (HuiyuShmSlot *)(uintptr_t)handle;
+    ShmHeader *hdr = (ShmHeader *)slot->view;
+    LARGE_INTEGER now;
+    QueryPerformanceCounter(&now);
+    InterlockedCompareExchange64(&hdr->cancel_req_qpc, now.QuadPart, 0);
+    InterlockedExchange(&hdr->cancel_flag, 1);
+    SetEvent(slot->cancel_event);
+    return 0;
+}
+
+int32_t huiyu_sd_shm_is_cancelled(uint64_t handle) {
+    if (handle == 0) {
+        return 0;
+    }
+    HuiyuShmSlot *slot = (HuiyuShmSlot *)(uintptr_t)handle;
+    ShmHeader *hdr = (ShmHeader *)slot->view;
+    return InterlockedCompareExchange(&hdr->cancel_flag, 0, 0) != 0 ? 1 : 0;
+}
+
+int32_t huiyu_sd_shm_read_pixels(uint64_t handle, uint64_t offset, uint8_t *dst, uint64_t len) {
+    if (handle == 0 || dst == NULL) {
+        return -1;
+    }
+    HuiyuShmSlot *slot = (HuiyuShmSlot *)(uintptr_t)handle;
+    if (offset > slot->pixel_capacity || len > slot->pixel_capacity - offset) {
+        return -2;
+    }
+    if (len > 0) {
+        const uint8_t *src = ((const uint8_t *)slot->view) + SHM_HEADER_BYTES + offset;
+        memcpy(dst, src, (size_t)len);
+    }
+    return 0;
+}
+
+int32_t huiyu_sd_shm_write_pixels(uint64_t handle, uint64_t offset, const uint8_t *src, uint64_t len) {
+    if (handle == 0 || src == NULL) {
+        return -1;
+    }
+    HuiyuShmSlot *slot = (HuiyuShmSlot *)(uintptr_t)handle;
+    if (offset > slot->pixel_capacity || len > slot->pixel_capacity - offset) {
+        return -2;
+    }
+    if (len > 0) {
+        uint8_t *dst = ((uint8_t *)slot->view) + SHM_HEADER_BYTES + offset;
+        memcpy(dst, src, (size_t)len);
+    }
+    return 0;
+}
+
+static int32_t shm_write_preview(HuiyuShmSlot *slot, const uint8_t *src, uint64_t len) {
+    if (slot == NULL || src == NULL || len == 0 || len > (uint64_t)SHM_PREVIEW_CAP) {
+        return -1;
+    }
+    uint8_t *dst = ((uint8_t *)slot->view) + SHM_HEADER_BYTES + slot->pixel_capacity;
+    memcpy(dst, src, (size_t)len);
+    return 0;
+}
+
+static int32_t shm_read_preview(HuiyuShmSlot *slot, uint8_t *dst, uint64_t len) {
+    if (slot == NULL || dst == NULL || len == 0 || len > (uint64_t)SHM_PREVIEW_CAP) {
+        return -1;
+    }
+    const uint8_t *src = ((const uint8_t *)slot->view) + SHM_HEADER_BYTES + slot->pixel_capacity;
+    memcpy(dst, src, (size_t)len);
+    return 0;
+}
+
+int32_t huiyu_sd_shm_close(uint64_t handle) {
+    if (handle == 0) {
+        return 0;
+    }
+    HuiyuShmSlot *slot = (HuiyuShmSlot *)(uintptr_t)handle;
+    if (slot->cancel_event != NULL) {
+        CloseHandle(slot->cancel_event);
+    }
+    if (slot->view != NULL) {
+        UnmapViewOfFile(slot->view);
+    }
+    if (slot->mapping != NULL) {
+        CloseHandle(slot->mapping);
+    }
+    free(slot);
+    return 0;
+}
+
+// --- Windows Named Pipe Transport (PID-verified) + Child Process with Kill-On-Close Job ---
+
+typedef struct {
+    HANDLE handle;
+    CRITICAL_SECTION write_lock;
+} HuiyuPipe;
+
+static int write_exact(HANDLE h, const uint8_t *buf, uint32_t len) {
+    uint32_t done = 0;
+    while (done < len) {
+        DWORD wrote = 0;
+        if (!WriteFile(h, buf + done, (DWORD)(len - done), &wrote, NULL) || wrote == 0) {
+            return -1;
+        }
+        done += (uint32_t)wrote;
+    }
+    return 0;
+}
+
+static int read_exact(HANDLE h, uint8_t *buf, uint32_t len) {
+    uint32_t done = 0;
+    while (done < len) {
+        DWORD got = 0;
+        if (!ReadFile(h, buf + done, (DWORD)(len - done), &got, NULL) || got == 0) {
+            return -1;
+        }
+        done += (uint32_t)got;
+    }
+    return 0;
+}
+
+int32_t huiyu_sd_pipe_server_create(const char *pipe_name, uint64_t *out_pipe) {
+    if (pipe_name == NULL || out_pipe == NULL) {
+        return -1;
+    }
+    *out_pipe = 0;
+    HANDLE h = CreateNamedPipeA(
+        pipe_name,
+        PIPE_ACCESS_DUPLEX | FILE_FLAG_FIRST_PIPE_INSTANCE,
+        PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT | PIPE_REJECT_REMOTE_CLIENTS,
+        1,
+        65536,
+        65536,
+        0,
+        NULL
+    );
+    if (h == INVALID_HANDLE_VALUE) {
+        return -2;
+    }
+    HuiyuPipe *p = (HuiyuPipe *)calloc(1, sizeof(HuiyuPipe));
+    if (p == NULL) {
+        CloseHandle(h);
+        return -3;
+    }
+    p->handle = h;
+    InitializeCriticalSection(&p->write_lock);
+    *out_pipe = (uint64_t)(uintptr_t)p;
+    return 0;
+}
+
+int32_t huiyu_sd_pipe_server_accept(uint64_t pipe_handle, uint32_t expected_pid) {
+    if (pipe_handle == 0) {
+        return -1;
+    }
+    HuiyuPipe *p = (HuiyuPipe *)(uintptr_t)pipe_handle;
+    BOOL ok = ConnectNamedPipe(p->handle, NULL);
+    if (!ok && GetLastError() != ERROR_PIPE_CONNECTED) {
+        return -2;
+    }
+    if (expected_pid != 0) {
+        ULONG client_pid = 0;
+        if (!GetNamedPipeClientProcessId(p->handle, &client_pid) || client_pid != (ULONG)expected_pid) {
+            DisconnectNamedPipe(p->handle);
+            return -3;
+        }
+    }
+    return 0;
+}
+
+int32_t huiyu_sd_pipe_client_connect(const char *pipe_name, uint64_t *out_pipe) {
+    if (pipe_name == NULL || out_pipe == NULL) {
+        return -1;
+    }
+    *out_pipe = 0;
+    for (int attempt = 0; attempt < 60; ++attempt) {
+        HANDLE h = CreateFileA(
+            pipe_name,
+            GENERIC_READ | GENERIC_WRITE,
+            0,
+            NULL,
+            OPEN_EXISTING,
+            0,
+            NULL
+        );
+        if (h != INVALID_HANDLE_VALUE) {
+            HuiyuPipe *p = (HuiyuPipe *)calloc(1, sizeof(HuiyuPipe));
+            if (p == NULL) {
+                CloseHandle(h);
+                return -3;
+            }
+            p->handle = h;
+            InitializeCriticalSection(&p->write_lock);
+            *out_pipe = (uint64_t)(uintptr_t)p;
+            return 0;
+        }
+        if (GetLastError() == ERROR_PIPE_BUSY) {
+            WaitNamedPipeA(pipe_name, 50);
+        } else {
+            Sleep(25);
+        }
+    }
+    return -2;
+}
+
+int32_t huiyu_sd_pipe_send_frame(uint64_t pipe_handle, const uint8_t *data, uint32_t len) {
+    if (pipe_handle == 0 || len == 0 || len > MAX_CONTROL_FRAME || data == NULL) {
+        return -1;
+    }
+    HuiyuPipe *p = (HuiyuPipe *)(uintptr_t)pipe_handle;
+    uint8_t hdr[4];
+    hdr[0] = (uint8_t)(len & 0xFFu);
+    hdr[1] = (uint8_t)((len >> 8) & 0xFFu);
+    hdr[2] = (uint8_t)((len >> 16) & 0xFFu);
+    hdr[3] = (uint8_t)((len >> 24) & 0xFFu);
+
+    EnterCriticalSection(&p->write_lock);
+    int rc = write_exact(p->handle, hdr, 4);
+    if (rc == 0) {
+        rc = write_exact(p->handle, data, len);
+    }
+    LeaveCriticalSection(&p->write_lock);
+    return rc == 0 ? 0 : -2;
+}
+
+int32_t huiyu_sd_pipe_recv_frame(uint64_t pipe_handle, uint8_t *dst, uint32_t cap, uint32_t *out_len) {
+    if (pipe_handle == 0 || dst == NULL || out_len == NULL) {
+        return -1;
+    }
+    *out_len = 0;
+    HuiyuPipe *p = (HuiyuPipe *)(uintptr_t)pipe_handle;
+    uint8_t hdr[4];
+    if (read_exact(p->handle, hdr, 4) != 0) {
+        return -2;
+    }
+    uint32_t len = (uint32_t)hdr[0]
+        | ((uint32_t)hdr[1] << 8)
+        | ((uint32_t)hdr[2] << 16)
+        | ((uint32_t)hdr[3] << 24);
+    if (len == 0 || len > MAX_CONTROL_FRAME || len > cap) {
+        return -3;
+    }
+    if (read_exact(p->handle, dst, len) != 0) {
+        return -4;
+    }
+    *out_len = len;
+    return 0;
+}
+
+int32_t huiyu_sd_pipe_close(uint64_t pipe_handle) {
+    if (pipe_handle == 0) {
+        return 0;
+    }
+    HuiyuPipe *p = (HuiyuPipe *)(uintptr_t)pipe_handle;
+    if (p->handle != NULL && p->handle != INVALID_HANDLE_VALUE) {
+        CloseHandle(p->handle);
+    }
+    DeleteCriticalSection(&p->write_lock);
+    free(p);
+    return 0;
+}
+
+typedef struct {
+    HANDLE process;
+    HANDLE job;
+    DWORD pid;
+} HuiyuChildProc;
+
+int32_t huiyu_sd_spawn_self_worker(
+    const char *arg1,
+    const char *arg2,
+    uint64_t *out_proc,
+    uint32_t *out_pid
+) {
+    if (arg1 == NULL || arg2 == NULL || out_proc == NULL || out_pid == NULL) {
+        return -1;
+    }
+    *out_proc = 0;
+    *out_pid = 0;
+
+    char exe_path[MAX_PATH];
+    DWORD n = GetModuleFileNameA(NULL, exe_path, MAX_PATH);
+    if (n == 0 || n >= MAX_PATH) {
+        return -2;
+    }
+
+    char cmdline[1024];
+    int written = snprintf(cmdline, sizeof(cmdline), "\"%s\" %s %s", exe_path, arg1, arg2);
+    if (written <= 0 || (size_t)written >= sizeof(cmdline)) {
+        return -3;
+    }
+
+    // Clear GGML_BACKEND_PATH before creating child so ggml only loads pinned backends.
+    SetEnvironmentVariableA("GGML_BACKEND_PATH", NULL);
+
+    HANDLE job = CreateJobObjectA(NULL, NULL);
+    if (job != NULL) {
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION jeli;
+        memset(&jeli, 0, sizeof(jeli));
+        jeli.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        SetInformationJobObject(job, JobObjectExtendedLimitInformation, &jeli, sizeof(jeli));
+    }
+
+    STARTUPINFOA si;
+    PROCESS_INFORMATION pi;
+    memset(&si, 0, sizeof(si));
+    memset(&pi, 0, sizeof(pi));
+    si.cb = sizeof(si);
+
+    BOOL ok = CreateProcessA(
+        exe_path,
+        cmdline,
+        NULL,
+        NULL,
+        FALSE,
+        CREATE_SUSPENDED,
+        NULL,
+        NULL,
+        &si,
+        &pi
+    );
+    if (!ok) {
+        if (job != NULL) {
+            CloseHandle(job);
+        }
+        return -4;
+    }
+
+    if (job != NULL) {
+        AssignProcessToJobObject(job, pi.hProcess);
+    }
+    ResumeThread(pi.hThread);
+    CloseHandle(pi.hThread);
+
+    HuiyuChildProc *cp = (HuiyuChildProc *)calloc(1, sizeof(HuiyuChildProc));
+    if (cp == NULL) {
+        TerminateProcess(pi.hProcess, 1);
+        CloseHandle(pi.hProcess);
+        if (job != NULL) {
+            CloseHandle(job);
+        }
+        return -5;
+    }
+    cp->process = pi.hProcess;
+    cp->job = job;
+    cp->pid = pi.dwProcessId;
+    *out_proc = (uint64_t)(uintptr_t)cp;
+    *out_pid = (uint32_t)pi.dwProcessId;
+    return 0;
+}
+
+int32_t huiyu_sd_child_close(uint64_t proc_handle, uint32_t graceful_wait_ms) {
+    if (proc_handle == 0) {
+        return 0;
+    }
+    HuiyuChildProc *cp = (HuiyuChildProc *)(uintptr_t)proc_handle;
+    if (cp->process != NULL) {
+        DWORD w = WaitForSingleObject(cp->process, (DWORD)graceful_wait_ms);
+        if (w != WAIT_OBJECT_0) {
+            TerminateProcess(cp->process, 0);
+            WaitForSingleObject(cp->process, 3000);
+        }
+        CloseHandle(cp->process);
+    }
+    if (cp->job != NULL) {
+        CloseHandle(cp->job);
+    }
+    free(cp);
+    return 0;
+}
+
+// --- Pinned stable-diffusion.dll C ABI (loaded strictly inside isolated worker child) ---
+
+typedef struct {
+    const char *stage;
+    const char *detail;
+    const char *unit;
+    int64_t completed;
+    int64_t total;
+    const void *data;
+} SdProgress;
+
+typedef struct {
+    const char *mode;
+    int32_t interval;
+    bool denoised;
+    bool noisy;
+} SdPreview;
+
+typedef struct {
+    int32_t count;
+    const void *const *frames;
+} SdFrames;
+
+typedef struct {
+    int32_t pass;
+    float seconds;
+    SdFrames denoised;
+    SdFrames noisy;
+} SdSampling;
+
+typedef struct {
+    bool high_noise;
+    float multiplier;
+    const char *path;
+} SdLora;
+
+typedef struct {
+    bool console;
+    SdPreview preview;
+} SdProgressOptions;
+
+typedef void (*sd_progress_cb_fn)(const SdProgress *, void *);
+typedef bool (*sd_file_access_cb_fn)(const char *, int32_t, void *);
+typedef void *(*ggml_backend_load_fn)(const char *);
+
+typedef struct {
+    const char *(*sd_get_last_error)(void);
+    void *(*sd_ctx_opt_create)(void);
+    void *(*sd_img_gen_opt_create)(void);
+    void (*sd_opt_free)(void *);
+    int32_t (*sd_opt_set_string)(void *, const char *, const char *);
+    int32_t (*sd_opt_set_bool)(void *, const char *, bool);
+    int32_t (*sd_opt_set_int)(void *, const char *, int64_t);
+    int32_t (*sd_opt_set_float)(void *, const char *, double);
+    int32_t (*sd_opt_set_floats)(void *, const char *, const float *, size_t);
+    int32_t (*sd_opt_set_loras)(void *, const char *, const SdLora *, size_t);
+    int32_t (*sd_opt_set_tensor)(void *, const char *, const void *);
+    int32_t (*sd_opt_set_tensors)(void *, const char *, const void *const *, size_t);
+    void *(*sd_tensor_create)(int32_t, size_t, const int64_t *, const void *, size_t);
+    void (*sd_tensor_free)(void *);
+    int32_t (*sd_ctx_create)(const void *, void **);
+    int32_t (*sd_ctx_set_file_access_callback)(void *, sd_file_access_cb_fn, void *);
+    int32_t (*sd_ctx_set_progress_callback)(void *, sd_progress_cb_fn, void *, const SdProgressOptions *);
+    void (*sd_ctx_free)(void *);
+    int32_t (*sd_generate_image)(void *, const void *, void **);
+    void (*sd_cancel_generation)(void *, int32_t);
+    size_t (*sd_result_get_image_count)(const void *);
+    const void *(*sd_result_get_image)(const void *, size_t);
+    const char *(*sd_result_get_generation_info)(const void *, size_t);
+    void (*sd_result_free)(void *);
+    int32_t (*sd_tensor_type)(const void *);
+    size_t (*sd_tensor_rank)(const void *);
+    int64_t (*sd_tensor_dim)(const void *, size_t);
+    size_t (*sd_tensor_byte_size)(const void *);
+    const void *(*sd_tensor_data)(const void *);
+    void *(*sd_upscaler_opt_create)(void);
+    void *(*sd_upscale_opt_create)(void);
+    int32_t (*sd_upscaler_create)(const void *, void **);
+    void (*sd_upscaler_free)(void *);
+    int32_t (*sd_upscale)(void *, const void *, void **);
+    int32_t (*sd_upscaler_get_scale)(const void *);
+    void *(*sd_dgl_ctx_create_once)(void);
+    void (*sd_dgl_ctx_free)(void *);
+    bool (*sd_dgl_ctx_set)(void *, const char *, const char *);
+    int32_t (*sd_dgl_ctx_set_file_access_callback)(void *, sd_file_access_cb_fn, void *);
+    int32_t (*sd_dgl_check)(const char *, bool);
+    int32_t (*sd_dgl_run)(void *, const char *, const void *, size_t, void **);
+    int32_t (*sd_dgl_ctx_cancel)(void *);
+    const char *(*sd_dgl_error)(void);
+    void (*sd_dgl_result_free)(void *);
+} SdApi;
+
+#define MAX_ALLOWED_MODEL_PATHS 8
+
+typedef struct {
+    HMODULE ggml_dll;
+    HMODULE cpu_dll;
+    HMODULE accel_dll;
+    HMODULE sd_dll;
+    SdApi api;
+    void *ctx;
+    SRWLOCK allow_lock;
+    char allowed_paths[MAX_ALLOWED_MODEL_PATHS][MAX_PATH];
+    char allowed_loras[MAX_REGISTERED_LORAS][MAX_PATH];
+    int32_t allowed_lora_count;
+} HuiyuSdCtx;
+
+static void normalize_allow_path(const char *src, char *dst, size_t cap) {
+    if (src == NULL || dst == NULL || cap == 0) {
+        return;
+    }
+    if (strncmp(src, "\\\\?\\", 4) == 0) {
+        src += 4;
+    }
+    size_t i = 0;
+    while (src[i] != '\0' && i + 1 < cap) {
+        char c = src[i];
+        if (c == '/') {
+            c = '\\';
+        } else if (c >= 'A' && c <= 'Z') {
+            c = (char)(c - 'A' + 'a');
+        }
+        dst[i] = c;
+        ++i;
+    }
+    dst[i] = '\0';
+}
+
+static const char *path_basename_ptr(const char *norm_path) {
+    const char *slash = strrchr(norm_path, '\\');
+    return slash != NULL ? slash + 1 : norm_path;
+}
+
+static int register_lora_allowlist(HuiyuSdCtx *wrap, const char *raw_path) {
+    char norm[MAX_PATH];
+    normalize_allow_path(raw_path, norm, sizeof(norm));
+    if (norm[0] == '\0') {
+        return -1;
+    }
+    const char *base = path_basename_ptr(norm);
+    AcquireSRWLockExclusive(&wrap->allow_lock);
+    for (int i = 0; i < wrap->allowed_lora_count; ++i) {
+        if (strcmp(wrap->allowed_loras[i], norm) == 0) {
+            ReleaseSRWLockExclusive(&wrap->allow_lock);
+            return 0;
+        }
+        if (strcmp(path_basename_ptr(wrap->allowed_loras[i]), base) == 0) {
+            // Forbid rebinding an existing LoRA filename to a different directory (matches runtime-rs).
+            ReleaseSRWLockExclusive(&wrap->allow_lock);
+            return -2;
+        }
+    }
+    if (wrap->allowed_lora_count >= MAX_REGISTERED_LORAS) {
+        ReleaseSRWLockExclusive(&wrap->allow_lock);
+        return -3;
+    }
+    snprintf(wrap->allowed_loras[wrap->allowed_lora_count], MAX_PATH, "%s", norm);
+    wrap->allowed_lora_count += 1;
+    ReleaseSRWLockExclusive(&wrap->allow_lock);
+    return 0;
+}
+
+static bool c_allow_file_access(const char *path, int32_t action, void *user_data) {
+    if (path == NULL || user_data == NULL || (action != 0 && action != 1)) {
+        return false;
+    }
+    HuiyuSdCtx *wrap = (HuiyuSdCtx *)user_data;
+    char cand[MAX_PATH];
+    normalize_allow_path(path, cand, sizeof(cand));
+    for (int k = 0; k < MAX_ALLOWED_MODEL_PATHS; ++k) {
+        if (wrap->allowed_paths[k][0] != '\0' && strcmp(cand, wrap->allowed_paths[k]) == 0) {
+            return true;
+        }
+    }
+    AcquireSRWLockShared(&wrap->allow_lock);
+    bool allowed = false;
+    for (int i = 0; i < wrap->allowed_lora_count; ++i) {
+        if (strcmp(cand, wrap->allowed_loras[i]) == 0) {
+            allowed = true;
+            break;
+        }
+    }
+    ReleaseSRWLockShared(&wrap->allow_lock);
+    return allowed;
+}
+
+static HMODULE load_pinned_dll(const char *path) {
+    char norm[MAX_PATH];
+    snprintf(norm, sizeof(norm), "%s", path);
+    normalize_slashes(norm);
+    return LoadLibraryExA(norm, NULL, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_SYSTEM32);
+}
+
+static HMODULE load_sd_dll_with_base(const char *sd_dll_path, const char *base_runtime_dir) {
+    char norm_sd[MAX_PATH];
+    snprintf(norm_sd, sizeof(norm_sd), "%s", sd_dll_path);
+    normalize_slashes(norm_sd);
+    if (base_runtime_dir != NULL && base_runtime_dir[0] != '\0') {
+        char norm_base[MAX_PATH];
+        snprintf(norm_base, sizeof(norm_base), "%s", base_runtime_dir);
+        normalize_slashes(norm_base);
+        wchar_t wbase[MAX_PATH];
+        int wn = MultiByteToWideChar(CP_UTF8, 0, norm_base, -1, wbase, MAX_PATH);
+        if (wn > 0) {
+            AddDllDirectory(wbase);
+        }
+        HMODULE h = LoadLibraryExA(
+            norm_sd,
+            NULL,
+            LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_USER_DIRS | LOAD_LIBRARY_SEARCH_SYSTEM32
+        );
+        if (h != NULL) {
+            return h;
+        }
+    }
+    return load_pinned_dll(norm_sd);
+}
+
+static int file_exists_a(const char *path) {
+    DWORD attr = GetFileAttributesA(path);
+    return attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY) == 0;
+}
+
+#define LOAD_SYM(dst, lib, name) \
+    do { \
+        *(void **)(&(dst)) = (void *)GetProcAddress((lib), (name)); \
+        if ((dst) == NULL) { \
+            copy_err("missing symbol: " name, err_buf, err_cap); \
+            return -10; \
+        } \
+    } while (0)
+
+static int load_sd_api(HMODULE lib, SdApi *api, uint8_t *err_buf, int32_t err_cap) {
+    LOAD_SYM(api->sd_get_last_error, lib, "sd_get_last_error");
+    LOAD_SYM(api->sd_ctx_opt_create, lib, "sd_ctx_opt_create");
+    LOAD_SYM(api->sd_img_gen_opt_create, lib, "sd_img_gen_opt_create");
+    LOAD_SYM(api->sd_opt_free, lib, "sd_opt_free");
+    LOAD_SYM(api->sd_opt_set_string, lib, "sd_opt_set_string");
+    LOAD_SYM(api->sd_opt_set_bool, lib, "sd_opt_set_bool");
+    LOAD_SYM(api->sd_opt_set_int, lib, "sd_opt_set_int");
+    LOAD_SYM(api->sd_opt_set_float, lib, "sd_opt_set_float");
+    LOAD_SYM(api->sd_opt_set_floats, lib, "sd_opt_set_floats");
+    LOAD_SYM(api->sd_opt_set_loras, lib, "sd_opt_set_loras");
+    LOAD_SYM(api->sd_opt_set_tensor, lib, "sd_opt_set_tensor");
+    LOAD_SYM(api->sd_tensor_create, lib, "sd_tensor_create");
+    LOAD_SYM(api->sd_tensor_free, lib, "sd_tensor_free");
+    LOAD_SYM(api->sd_ctx_create, lib, "sd_ctx_create");
+    LOAD_SYM(api->sd_ctx_set_file_access_callback, lib, "sd_ctx_set_file_access_callback");
+    LOAD_SYM(api->sd_ctx_set_progress_callback, lib, "sd_ctx_set_progress_callback");
+    LOAD_SYM(api->sd_ctx_free, lib, "sd_ctx_free");
+    LOAD_SYM(api->sd_generate_image, lib, "sd_generate_image");
+    LOAD_SYM(api->sd_cancel_generation, lib, "sd_cancel_generation");
+    LOAD_SYM(api->sd_result_get_image_count, lib, "sd_result_get_image_count");
+    LOAD_SYM(api->sd_result_get_image, lib, "sd_result_get_image");
+    LOAD_SYM(api->sd_result_get_generation_info, lib, "sd_result_get_generation_info");
+    LOAD_SYM(api->sd_result_free, lib, "sd_result_free");
+    LOAD_SYM(api->sd_tensor_type, lib, "sd_tensor_type");
+    LOAD_SYM(api->sd_tensor_rank, lib, "sd_tensor_rank");
+    LOAD_SYM(api->sd_tensor_dim, lib, "sd_tensor_dim");
+    LOAD_SYM(api->sd_tensor_byte_size, lib, "sd_tensor_byte_size");
+    LOAD_SYM(api->sd_tensor_data, lib, "sd_tensor_data");
+    api->sd_upscaler_opt_create = (void *(*)(void))(void *)GetProcAddress(lib, "sd_upscaler_opt_create");
+    api->sd_upscale_opt_create = (void *(*)(void))(void *)GetProcAddress(lib, "sd_upscale_opt_create");
+    api->sd_upscaler_create = (int32_t (*)(const void *, void **))(void *)GetProcAddress(lib, "sd_upscaler_create");
+    api->sd_upscaler_free = (void (*)(void *))(void *)GetProcAddress(lib, "sd_upscaler_free");
+    api->sd_upscale = (int32_t (*)(void *, const void *, void **))(void *)GetProcAddress(lib, "sd_upscale");
+    api->sd_upscaler_get_scale = (int32_t (*)(const void *))(void *)GetProcAddress(lib, "sd_upscaler_get_scale");
+    api->sd_opt_set_tensors = (int32_t (*)(void *, const char *, const void *const *, size_t))(void *)GetProcAddress(lib, "sd_opt_set_tensors");
+    api->sd_dgl_ctx_create_once = (void *(*)(void))(void *)GetProcAddress(lib, "sd_dgl_ctx_create_once");
+    api->sd_dgl_ctx_free = (void (*)(void *))(void *)GetProcAddress(lib, "sd_dgl_ctx_free");
+    api->sd_dgl_ctx_set = (bool (*)(void *, const char *, const char *))(void *)GetProcAddress(lib, "sd_dgl_ctx_set");
+    api->sd_dgl_ctx_set_file_access_callback = (int32_t (*)(void *, sd_file_access_cb_fn, void *))(void *)GetProcAddress(lib, "sd_dgl_ctx_set_file_access_callback");
+    api->sd_dgl_check = (int32_t (*)(const char *, bool))(void *)GetProcAddress(lib, "sd_dgl_check");
+    api->sd_dgl_run = (int32_t (*)(void *, const char *, const void *, size_t, void **))(void *)GetProcAddress(lib, "sd_dgl_run");
+    api->sd_dgl_ctx_cancel = (int32_t (*)(void *))(void *)GetProcAddress(lib, "sd_dgl_ctx_cancel");
+    api->sd_dgl_error = (const char *(*)(void))(void *)GetProcAddress(lib, "sd_dgl_error");
+    api->sd_dgl_result_free = (void (*)(void *))(void *)GetProcAddress(lib, "sd_dgl_result_free");
+    return 0;
+}
+
+int32_t huiyu_sd_ctx_open(
+    const char *runtime_dir,
+    const char *sd_dll_dir,
+    const char *backend,
+    const char *rng_type,
+    const char *diffusion_path,
+    const char *llm_path,
+    const char *vae_path,
+    const char *tokenizer_path,
+    const char *llm_vision_path,
+    const char *clip_l_path,
+    const char *t5xxl_path,
+    const char *linear_type,
+    const char *wtype,
+    const char *max_vram,
+    const char *params_backend,
+    int32_t disable_prefetch,
+    int32_t eager_load,
+    int32_t cond_cache_size,
+    int32_t sage_attn,
+    const char *model_args,
+    uint64_t *out_ctx,
+    uint8_t *err_buf,
+    int32_t err_cap
+) {
+    if (runtime_dir == NULL || backend == NULL || diffusion_path == NULL ||
+        vae_path == NULL || out_ctx == NULL) {
+        copy_err("null argument to huiyu_sd_ctx_open", err_buf, err_cap);
+        return -1;
+    }
+    *out_ctx = 0;
+
+    if (strncmp(backend, "cuda", 4) == 0 && (linear_type == NULL || linear_type[0] == '\0')) {
+        SetEnvironmentVariableA("GGML_CUDA_CUBLAS_COMPUTE_TYPE", "bf16");
+    }
+
+    char path_ggml[MAX_PATH];
+    char path_cpu[MAX_PATH];
+    char path_accel[MAX_PATH];
+    char path_sd[MAX_PATH];
+
+    snprintf(path_ggml, sizeof(path_ggml), "%s\\ggml.dll", runtime_dir);
+    normalize_slashes(path_ggml);
+    snprintf(path_cpu, sizeof(path_cpu), "%s\\ggml-cpu-haswell.dll", runtime_dir);
+    normalize_slashes(path_cpu);
+    if (!file_exists_a(path_cpu)) {
+        snprintf(path_cpu, sizeof(path_cpu), "%s\\ggml-cpu-x64.dll", runtime_dir);
+        normalize_slashes(path_cpu);
+    }
+    if (!file_exists_a(path_cpu)) {
+        snprintf(path_cpu, sizeof(path_cpu), "%s\\ggml-cpu.dll", runtime_dir);
+        normalize_slashes(path_cpu);
+    }
+    const char *accel_name = strncmp(backend, "vulkan", 6) == 0 ? "ggml-vulkan.dll" : "ggml-cuda.dll";
+    snprintf(path_accel, sizeof(path_accel), "%s\\%s", runtime_dir, accel_name);
+    normalize_slashes(path_accel);
+
+    int use_overlay_sd = 0;
+    if (sd_dll_dir != NULL && sd_dll_dir[0] != '\0') {
+        snprintf(path_sd, sizeof(path_sd), "%s\\stable-diffusion.dll", sd_dll_dir);
+        normalize_slashes(path_sd);
+        if (file_exists_a(path_sd)) {
+            use_overlay_sd = 1;
+        }
+    }
+    if (!use_overlay_sd) {
+        snprintf(path_sd, sizeof(path_sd), "%s\\stable-diffusion.dll", runtime_dir);
+        normalize_slashes(path_sd);
+    }
+
+    HMODULE ggml = load_pinned_dll(path_ggml);
+    if (ggml == NULL) {
+        copy_err("failed to load ggml.dll", err_buf, err_cap);
+        return -2;
+    }
+    ggml_backend_load_fn backend_load = (ggml_backend_load_fn)(void *)GetProcAddress(ggml, "ggml_backend_load");
+    if (backend_load == NULL) {
+        copy_err("missing ggml_backend_load", err_buf, err_cap);
+        return -3;
+    }
+
+    HMODULE cpu_lib = load_pinned_dll(path_cpu);
+    if (cpu_lib == NULL || backend_load(path_cpu) == NULL) {
+        copy_err("failed to load/register ggml-cpu backend", err_buf, err_cap);
+        return -4;
+    }
+    HMODULE accel_lib = load_pinned_dll(path_accel);
+    if (accel_lib == NULL || backend_load(path_accel) == NULL) {
+        copy_err("failed to load/register ggml-cuda backend", err_buf, err_cap);
+        return -5;
+    }
+
+    HMODULE sd_lib = use_overlay_sd
+        ? load_sd_dll_with_base(path_sd, runtime_dir)
+        : load_pinned_dll(path_sd);
+    if (sd_lib == NULL && use_overlay_sd) {
+        DWORD ov_err = GetLastError();
+        fprintf(stderr, "[huiyu-sd] overlay load failed (err=%lu) path=%s; falling back to stock\n", (unsigned long)ov_err, path_sd);
+        snprintf(path_sd, sizeof(path_sd), "%s\\stable-diffusion.dll", runtime_dir);
+        normalize_slashes(path_sd);
+        sd_lib = load_pinned_dll(path_sd);
+    }
+    if (sd_lib == NULL) {
+        copy_err("failed to load stable-diffusion.dll", err_buf, err_cap);
+        return -6;
+    }
+
+    HuiyuSdCtx *wrap = (HuiyuSdCtx *)calloc(1, sizeof(HuiyuSdCtx));
+    if (wrap == NULL) {
+        return -7;
+    }
+    wrap->ggml_dll = ggml;
+    wrap->cpu_dll = cpu_lib;
+    wrap->accel_dll = accel_lib;
+    wrap->sd_dll = sd_lib;
+
+    if (load_sd_api(sd_lib, &wrap->api, err_buf, err_cap) != 0) {
+        free(wrap);
+        return -8;
+    }
+
+    void *opt = wrap->api.sd_ctx_opt_create();
+    if (opt == NULL) {
+        copy_err("sd_ctx_opt_create returned NULL", err_buf, err_cap);
+        free(wrap);
+        return -9;
+    }
+
+    const char *eff_rng = (rng_type != NULL && rng_type[0] != '\0') ? rng_type : "cpu";
+    int32_t eff_cache = cond_cache_size > 0 ? cond_cache_size : 32;
+    int32_t st = 0;
+    if (st == 0) st = wrap->api.sd_opt_set_string(opt, "backend", backend);
+    if (st == 0) st = wrap->api.sd_opt_set_string(opt, "rng_type", eff_rng);
+    if (st == 0) st = wrap->api.sd_opt_set_string(opt, "flash_attn_mode", "on");
+    if (st == 0) st = wrap->api.sd_opt_set_bool(opt, "enable_mmap", true);
+    if (st == 0 && eager_load != 0) st = wrap->api.sd_opt_set_bool(opt, "eager_load", true);
+    if (st == 0 && max_vram != NULL && max_vram[0] != '\0') {
+        st = wrap->api.sd_opt_set_string(opt, "max_vram", max_vram);
+    }
+    if (st == 0 && params_backend != NULL && params_backend[0] != '\0') {
+        st = wrap->api.sd_opt_set_string(opt, "params_backend", params_backend);
+    }
+    if (st == 0 && disable_prefetch != 0) {
+        st = wrap->api.sd_opt_set_bool(opt, "disable_prefetch", true);
+    }
+    if (st == 0) st = wrap->api.sd_opt_set_int(opt, "conditioning_cache_size", (int64_t)eff_cache);
+    if (st == 0 && wtype != NULL && wtype[0] != '\0') {
+        st = wrap->api.sd_opt_set_string(opt, "wtype", wtype);
+    }
+    if (st == 0 && linear_type != NULL && linear_type[0] != '\0') {
+        st = wrap->api.sd_opt_set_string(opt, "linear_type", linear_type);
+    }
+    if (st == 0 && sage_attn != 0) {
+        st = wrap->api.sd_opt_set_bool(opt, "sage_attn", true);
+    }
+    if (st == 0 && model_args != NULL && model_args[0] != '\0') {
+        st = wrap->api.sd_opt_set_string(opt, "model_args", model_args);
+    }
+    if (st == 0) st = wrap->api.sd_opt_set_string(opt, "diffusion_model_path", diffusion_path);
+    if (st == 0 && llm_path != NULL && llm_path[0] != '\0') {
+        st = wrap->api.sd_opt_set_string(opt, "llm_path", llm_path);
+    }
+    if (st == 0) st = wrap->api.sd_opt_set_string(opt, "vae_path", vae_path);
+    if (st == 0 && tokenizer_path != NULL && tokenizer_path[0] != '\0') {
+        st = wrap->api.sd_opt_set_string(opt, "tokenizer", tokenizer_path);
+    }
+    if (st == 0 && llm_vision_path != NULL && llm_vision_path[0] != '\0') {
+        st = wrap->api.sd_opt_set_string(opt, "llm_vision_path", llm_vision_path);
+    }
+    if (st == 0 && clip_l_path != NULL && clip_l_path[0] != '\0') {
+        st = wrap->api.sd_opt_set_string(opt, "clip_l_path", clip_l_path);
+    }
+    if (st == 0 && t5xxl_path != NULL && t5xxl_path[0] != '\0') {
+        st = wrap->api.sd_opt_set_string(opt, "t5xxl_path", t5xxl_path);
+    }
+
+    if (st != 0) {
+        const char *msg = wrap->api.sd_get_last_error();
+        copy_err(msg != NULL ? msg : "sd_opt_set failed", err_buf, err_cap);
+        wrap->api.sd_opt_free(opt);
+        free(wrap);
+        return st;
+    }
+
+    void *ctx = NULL;
+    st = wrap->api.sd_ctx_create(opt, &ctx);
+    wrap->api.sd_opt_free(opt);
+    if (st != 0 || ctx == NULL) {
+        const char *msg = wrap->api.sd_get_last_error();
+        copy_err(msg != NULL ? msg : "sd_ctx_create failed", err_buf, err_cap);
+        free(wrap);
+        return st != 0 ? st : -11;
+    }
+
+    wrap->ctx = ctx;
+    InitializeSRWLock(&wrap->allow_lock);
+    int slot = 0;
+    const char *model_paths[7] = {
+        diffusion_path, llm_path, vae_path, tokenizer_path, llm_vision_path, clip_l_path, t5xxl_path
+    };
+    for (int i = 0; i < 7 && slot < MAX_ALLOWED_MODEL_PATHS; ++i) {
+        if (model_paths[i] != NULL && model_paths[i][0] != '\0') {
+            normalize_allow_path(model_paths[i], wrap->allowed_paths[slot++], MAX_PATH);
+        }
+    }
+    st = wrap->api.sd_ctx_set_file_access_callback(ctx, c_allow_file_access, wrap);
+    if (st != 0) {
+        const char *msg = wrap->api.sd_get_last_error();
+        copy_err(msg != NULL ? msg : "sd_ctx_set_file_access_callback failed", err_buf, err_cap);
+        wrap->api.sd_ctx_free(ctx);
+        free(wrap);
+        return st;
+    }
+    *out_ctx = (uint64_t)(uintptr_t)wrap;
+    return 0;
+}
+
+int32_t huiyu_sd_ctx_close(uint64_t ctx_handle) {
+    if (ctx_handle == 0) {
+        return 0;
+    }
+    HuiyuSdCtx *wrap = (HuiyuSdCtx *)(uintptr_t)ctx_handle;
+    if (wrap->ctx != NULL && wrap->api.sd_ctx_free != NULL) {
+        wrap->api.sd_ctx_free(wrap->ctx);
+        wrap->ctx = NULL;
+    }
+    // Keep CUDA/ggml DLLs pinned until child process exit to avoid DllMain teardown deadlocks.
+    free(wrap);
+    return 0;
+}
+
+typedef struct {
+    HuiyuSdCtx *wrap;
+    HuiyuShmSlot *shm;
+    HANDLE done_event;
+} CancelWatcherCtx;
+
+static DWORD WINAPI cancel_watcher_proc(LPVOID arg) {
+    CancelWatcherCtx *w = (CancelWatcherCtx *)arg;
+    HANDLE handles[2] = { w->shm->cancel_event, w->done_event };
+    DWORD rc = WaitForMultipleObjects(2, handles, FALSE, INFINITE);
+    if (rc == WAIT_OBJECT_0) {
+        // Retry every 12 ms until done_event signals, matching runtime-rs deliver_cancel.
+        while (WaitForSingleObject(w->done_event, 0) != WAIT_OBJECT_0) {
+            w->wrap->api.sd_cancel_generation(w->wrap->ctx, SD_CANCEL_ALL);
+            if (WaitForSingleObject(w->done_event, ACTIVE_CANCEL_RETRY_MS) == WAIT_OBJECT_0) {
+                break;
+            }
+        }
+    }
+    return 0;
+}
+
+typedef struct {
+    HuiyuSdCtx *wrap;
+    HuiyuShmSlot *shm;
+    uint64_t pipe_handle;
+    int32_t enable_preview;
+    uint64_t preview_seq;
+    LARGE_INTEGER sampling_start_qpc;
+    LARGE_INTEGER sampling_end_qpc;
+    int32_t saw_sampling_start;
+    int32_t sent_decoding;
+} ProgressEmitter;
+
+static void c_progress_callback(const SdProgress *p, void *user_data) {
+    if (p == NULL || p->stage == NULL || user_data == NULL) {
+        return;
+    }
+    ProgressEmitter *em = (ProgressEmitter *)user_data;
+    if (strcmp(p->stage, "sampling") == 0 && p->total > 0 && p->completed >= 0) {
+        LARGE_INTEGER now;
+        QueryPerformanceCounter(&now);
+        if (!em->saw_sampling_start) {
+            em->sampling_start_qpc = now;
+            em->saw_sampling_start = 1;
+        }
+
+        uint32_t pw = 0;
+        uint32_t ph = 0;
+        uint64_t pseq = 0;
+        if (em->enable_preview && em->wrap != NULL && em->shm != NULL && p->data != NULL && p->completed > 0) {
+            const SdSampling *samp = (const SdSampling *)p->data;
+            if (samp->denoised.count >= 1 && samp->denoised.frames != NULL) {
+                const void *t = samp->denoised.frames[0];
+                if (t != NULL &&
+                    em->wrap->api.sd_tensor_type(t) == 1 &&
+                    em->wrap->api.sd_tensor_rank(t) == 3 &&
+                    em->wrap->api.sd_tensor_dim(t, 0) == 3) {
+                    int64_t tw = em->wrap->api.sd_tensor_dim(t, 1);
+                    int64_t th = em->wrap->api.sd_tensor_dim(t, 2);
+                    uint64_t tb = (uint64_t)em->wrap->api.sd_tensor_byte_size(t);
+                    const void *td = em->wrap->api.sd_tensor_data(t);
+                    if (td != NULL && tw > 0 && th > 0 && tb == (uint64_t)tw * (uint64_t)th * 3ULL && tb <= (uint64_t)SHM_PREVIEW_CAP) {
+                        if (shm_write_preview(em->shm, (const uint8_t *)td, tb) == 0) {
+                            em->preview_seq += 1ULL;
+                            pw = (uint32_t)tw;
+                            ph = (uint32_t)th;
+                            pseq = em->preview_seq;
+                        }
+                    }
+                }
+            }
+        }
+
+        if (em->pipe_handle != 0) {
+            char json[256];
+            int n = snprintf(
+                json,
+                sizeof(json),
+                "{\"event\":\"progress\",\"step\":%lld,\"total\":%lld,\"preview_w\":%u,\"preview_h\":%u,\"preview_seq\":%llu}",
+                (long long)p->completed,
+                (long long)p->total,
+                pw,
+                ph,
+                (unsigned long long)pseq
+            );
+            if (n > 0) {
+                huiyu_sd_pipe_send_frame(em->pipe_handle, (const uint8_t *)json, (uint32_t)n);
+            }
+        }
+        if (p->completed >= p->total && !em->sent_decoding) {
+            em->sampling_end_qpc = now;
+            em->sent_decoding = 1;
+            if (em->pipe_handle != 0) {
+                const char *dec = "{\"event\":\"decoding\"}";
+                huiyu_sd_pipe_send_frame(em->pipe_handle, (const uint8_t *)dec, (uint32_t)strlen(dec));
+            }
+        }
+    } else if (strcmp(p->stage, "decoding") == 0 && !em->sent_decoding) {
+        QueryPerformanceCounter(&em->sampling_end_qpc);
+        em->sent_decoding = 1;
+        if (em->pipe_handle != 0) {
+            const char *dec = "{\"event\":\"decoding\"}";
+            huiyu_sd_pipe_send_frame(em->pipe_handle, (const uint8_t *)dec, (uint32_t)strlen(dec));
+        }
+    }
+}
+
+// Writes out_metrics_6:
+//   [0] status (0=OK, 10=Cancelled, other=Error)
+//   [1] width
+//   [2] height
+//   [3] sampling_ms
+//   [4] vae_decode_ms
+//   [5] cancel_ack_us (measured from parent's cross-process QPC cancel_req_qpc to worker return)
+int32_t huiyu_sd_generate_to_shm(
+    uint64_t ctx_handle,
+    uint64_t shm_handle,
+    uint64_t pipe_handle,
+    int32_t width,
+    int32_t height,
+    int32_t steps,
+    double cfg,
+    double distilled_guidance,
+    int32_t use_flow_shift,
+    double flow_shift,
+    double strength,
+    int64_t seed,
+    const char *prompt,
+    const char *neg_prompt,
+    const char *sampler,
+    const char *scheduler,
+    const float *sigmas,
+    int32_t sigmas_len,
+    int32_t has_init_image,
+    int32_t has_mask,
+    int32_t enable_preview,
+    int32_t vae_tiling_enabled,
+    int32_t vae_tile_w,
+    int32_t vae_tile_h,
+    double vae_tile_overlap,
+    const char *cache_mode,
+    double tea_cache_thresh,
+    int32_t spectrum_warmup,
+    int32_t spectrum_window,
+    double spectrum_flex,
+    double spectrum_stop,
+    const char *loras_spec,
+    uint64_t *out_metrics_6,
+    uint8_t *info_buf,
+    int32_t info_cap,
+    int32_t *out_info_len
+) {
+    if (ctx_handle == 0 || shm_handle == 0 || out_metrics_6 == NULL || out_info_len == NULL) {
+        return -1;
+    }
+    memset(out_metrics_6, 0, sizeof(uint64_t) * 6);
+    *out_info_len = 0;
+
+    HuiyuSdCtx *wrap = (HuiyuSdCtx *)(uintptr_t)ctx_handle;
+    HuiyuShmSlot *shm = (HuiyuShmSlot *)(uintptr_t)shm_handle;
+    ShmHeader *hdr = (ShmHeader *)shm->view;
+
+    LARGE_INTEGER freq;
+    QueryPerformanceFrequency(&freq);
+    uint64_t qpc_freq = freq.QuadPart > 0 ? (uint64_t)freq.QuadPart : 1ULL;
+
+    wrap->api.sd_cancel_generation(wrap->ctx, SD_CANCEL_RESET);
+    if (InterlockedCompareExchange(&hdr->cancel_flag, 0, 0) != 0) {
+        out_metrics_6[0] = (uint64_t)SD_STATUS_CANCELLED;
+        return SD_STATUS_CANCELLED;
+    }
+
+    void *opt = wrap->api.sd_img_gen_opt_create();
+    if (opt == NULL) {
+        copy_err("sd_img_gen_opt_create returned NULL", info_buf, info_cap);
+        return -2;
+    }
+
+    const char *eff_sched = (scheduler != NULL && scheduler[0] != '\0') ? scheduler : "discrete";
+    if (strcmp(eff_sched, "normal") == 0) {
+        eff_sched = "discrete";
+    }
+
+    int32_t st = 0;
+    if (st == 0) st = wrap->api.sd_opt_set_int(opt, "width", (int64_t)width);
+    if (st == 0) st = wrap->api.sd_opt_set_int(opt, "height", (int64_t)height);
+    if (st == 0) st = wrap->api.sd_opt_set_string(opt, "prompt", prompt != NULL ? prompt : "");
+    if (st == 0) st = wrap->api.sd_opt_set_string(opt, "negative_prompt", neg_prompt != NULL ? neg_prompt : "");
+    if (st == 0) st = wrap->api.sd_opt_set_int(opt, "seed", seed);
+    if (st == 0) st = wrap->api.sd_opt_set_int(opt, "batch_count", 1);
+    if (st == 0) st = wrap->api.sd_opt_set_int(opt, "sample.steps", (int64_t)steps);
+    if (st == 0) st = wrap->api.sd_opt_set_string(opt, "sample.method", sampler != NULL && sampler[0] != '\0' ? sampler : "euler");
+    if (st == 0) st = wrap->api.sd_opt_set_string(opt, "sample.scheduler", eff_sched);
+    if (st == 0 && use_flow_shift != 0) {
+        st = wrap->api.sd_opt_set_float(opt, "sample.flow_shift", flow_shift);
+    }
+    if (st == 0) st = wrap->api.sd_opt_set_float(opt, "sample.guidance.txt_cfg", cfg);
+    if (st == 0 && distilled_guidance > 0.0) {
+        st = wrap->api.sd_opt_set_float(opt, "sample.guidance.distilled_guidance", distilled_guidance);
+    }
+
+    // Dynamic VAE tiling matching Rust payload.rs::set_image_vae_tiling & MOSS 512x512@0.25
+    if (st == 0) st = wrap->api.sd_opt_set_bool(opt, "vae_tiling.enabled", vae_tiling_enabled != 0);
+    if (st == 0 && vae_tiling_enabled != 0) {
+        int32_t tw = vae_tile_w > 0 ? vae_tile_w : 512;
+        int32_t th = vae_tile_h > 0 ? vae_tile_h : 512;
+        double ov = (vae_tile_overlap >= 0.05 && vae_tile_overlap <= 0.75) ? vae_tile_overlap : 0.25;
+        st = wrap->api.sd_opt_set_int(opt, "vae_tiling.tile_size_w", (int64_t)tw);
+        if (st == 0) st = wrap->api.sd_opt_set_int(opt, "vae_tiling.tile_size_h", (int64_t)th);
+        if (st == 0) st = wrap->api.sd_opt_set_float(opt, "vae_tiling.target_overlap", ov);
+    }
+
+    // Cache acceleration: EasyCache (Anima) or Spectrum (MOSS) matching Rust ffi.rs:795-849
+    if (st == 0 && cache_mode != NULL && strcmp(cache_mode, "easycache") == 0) {
+        double thresh = tea_cache_thresh;
+        if (!(thresh >= 0.0 && thresh <= 1.0)) {
+            thresh = 0.10;
+        }
+        double start_pct = (thresh >= 0.18) ? 0.10 : 0.12;
+        double end_pct = 0.95;
+        st = wrap->api.sd_opt_set_string(opt, "cache.mode", "easycache");
+        if (st == 0) st = wrap->api.sd_opt_set_float(opt, "cache.reuse_threshold", thresh);
+        if (st == 0) st = wrap->api.sd_opt_set_float(opt, "cache.start_percent", start_pct);
+        if (st == 0) st = wrap->api.sd_opt_set_float(opt, "cache.end_percent", end_pct);
+    } else if (st == 0 && cache_mode != NULL && strcmp(cache_mode, "spectrum") == 0) {
+        int32_t wu = spectrum_warmup > 0 ? spectrum_warmup : (steps >= 26 ? 8 : 4);
+        int32_t win = spectrum_window > 0 ? spectrum_window : 2;
+        double flex = (spectrum_flex >= 0.0 && spectrum_flex <= 2.0) ? spectrum_flex : 0.0;
+        double stop = (spectrum_stop > 0.0 && spectrum_stop <= 1.0) ? spectrum_stop : 0.80;
+        st = wrap->api.sd_opt_set_string(opt, "cache.mode", "spectrum");
+        if (st == 0) st = wrap->api.sd_opt_set_int(opt, "cache.spectrum_warmup_steps", (int64_t)wu);
+        if (st == 0) st = wrap->api.sd_opt_set_int(opt, "cache.spectrum_window_size", (int64_t)win);
+        if (st == 0) st = wrap->api.sd_opt_set_float(opt, "cache.spectrum_flex_window", flex);
+        if (st == 0) st = wrap->api.sd_opt_set_float(opt, "cache.spectrum_stop_percent", stop);
+    }
+
+    // Apply custom sigmas when explicitly provided by model-family schedule (Anima/MOSS/H3/Qwen).
+    if (st == 0 && sigmas != NULL && sigmas_len > 1) {
+        st = wrap->api.sd_opt_set_floats(opt, "sample.sigmas", sigmas, (size_t)sigmas_len);
+    }
+
+    // Parse and whitelist LoRAs ("path1|0.8;path2|0.5")
+    char lora_paths_buf[MAX_REGISTERED_LORAS][MAX_PATH];
+    SdLora lora_items[MAX_REGISTERED_LORAS];
+    size_t lora_count = 0;
+    if (st == 0 && loras_spec != NULL && loras_spec[0] != '\0') {
+        const char *cursor = loras_spec;
+        while (*cursor != '\0') {
+            if (lora_count >= (size_t)MAX_REGISTERED_LORAS) {
+                copy_err("too many LoRAs (max 8)", info_buf, info_cap);
+                st = -20;
+                break;
+            }
+            const char *semi = strchr(cursor, ';');
+            size_t seg_len = semi != NULL ? (size_t)(semi - cursor) : strlen(cursor);
+            if (seg_len > 0) {
+                const char *bar = (const char *)memchr(cursor, '|', seg_len);
+                if (bar == NULL || bar == cursor) {
+                    copy_err("invalid lora spec entry", info_buf, info_cap);
+                    st = -21;
+                    break;
+                }
+                size_t plen = (size_t)(bar - cursor);
+                if (plen >= MAX_PATH) {
+                    copy_err("lora path too long", info_buf, info_cap);
+                    st = -22;
+                    break;
+                }
+                memcpy(lora_paths_buf[lora_count], cursor, plen);
+                lora_paths_buf[lora_count][plen] = '\0';
+                normalize_slashes(lora_paths_buf[lora_count]);
+                double mult = strtod(bar + 1, NULL);
+                if (register_lora_allowlist(wrap, lora_paths_buf[lora_count]) != 0) {
+                    copy_err("lora allowlist registration rejected", info_buf, info_cap);
+                    st = -23;
+                    break;
+                }
+                lora_items[lora_count].high_noise = false;
+                lora_items[lora_count].multiplier = (float)mult;
+                lora_items[lora_count].path = lora_paths_buf[lora_count];
+                lora_count += 1;
+            }
+            if (semi == NULL) {
+                break;
+            }
+            cursor = semi + 1;
+        }
+        if (st == 0 && lora_count > 0) {
+            st = wrap->api.sd_opt_set_loras(opt, "loras", lora_items, lora_count);
+        }
+    } else if (st == 0 && wrap->allowed_lora_count > 0) {
+        // Explicitly clear previously attached LoRAs on a warm resident worker (matches Rust pipeline.rs:418).
+        st = wrap->api.sd_opt_set_loras(opt, "loras", lora_items, 0);
+    }
+
+    // Optional SHM img2img / inpaint input tensors
+    if (st == 0 && has_init_image != 0) {
+        uint64_t px_count = (uint64_t)width * (uint64_t)height;
+        uint64_t rgb_bytes = px_count * 3ULL;
+        uint64_t needed = has_mask != 0 ? (rgb_bytes + px_count) : rgb_bytes;
+        if (needed > shm->pixel_capacity) {
+            copy_err("img2img/mask input exceeds SHM capacity", info_buf, info_cap);
+            st = -24;
+        } else {
+            st = wrap->api.sd_opt_set_float(opt, "strength", strength);
+            if (st == 0) {
+                int64_t shape_rgb[3] = { 3, (int64_t)width, (int64_t)height };
+                const uint8_t *init_ptr = ((const uint8_t *)shm->view) + SHM_HEADER_BYTES;
+                void *t_init = wrap->api.sd_tensor_create(1, 3, shape_rgb, init_ptr, (size_t)rgb_bytes);
+                if (t_init == NULL) {
+                    copy_err("sd_tensor_create(init_image) failed", info_buf, info_cap);
+                    st = -25;
+                } else {
+                    st = wrap->api.sd_opt_set_tensor(opt, "init_image", t_init);
+                    wrap->api.sd_tensor_free(t_init);
+                }
+            }
+            if (st == 0 && has_mask != 0) {
+                int64_t shape_mask[3] = { 1, (int64_t)width, (int64_t)height };
+                const uint8_t *mask_ptr = ((const uint8_t *)shm->view) + SHM_HEADER_BYTES + rgb_bytes;
+                void *t_mask = wrap->api.sd_tensor_create(1, 3, shape_mask, mask_ptr, (size_t)px_count);
+                if (t_mask == NULL) {
+                    copy_err("sd_tensor_create(mask_image) failed", info_buf, info_cap);
+                    st = -26;
+                } else {
+                    st = wrap->api.sd_opt_set_tensor(opt, "mask_image", t_mask);
+                    wrap->api.sd_tensor_free(t_mask);
+                }
+            }
+        }
+    }
+
+    if (st != 0) {
+        const char *msg = wrap->api.sd_get_last_error();
+        if (info_buf != NULL && info_cap > 0 && info_buf[0] == '\0') {
+            copy_err(msg != NULL ? msg : "sd_img_gen_opt_set failed", info_buf, info_cap);
+        }
+        wrap->api.sd_opt_free(opt);
+        out_metrics_6[0] = (uint64_t)(st > 0 ? st : 1);
+        return st;
+    }
+
+    HANDLE done_event = CreateEventA(NULL, TRUE, FALSE, NULL);
+    CancelWatcherCtx wctx;
+    wctx.wrap = wrap;
+    wctx.shm = shm;
+    wctx.done_event = done_event;
+    HANDLE watcher = CreateThread(NULL, 0, cancel_watcher_proc, &wctx, 0, NULL);
+
+    ProgressEmitter emitter;
+    memset(&emitter, 0, sizeof(emitter));
+    emitter.wrap = wrap;
+    emitter.shm = shm;
+    emitter.pipe_handle = pipe_handle;
+    emitter.enable_preview = enable_preview;
+
+    SdProgressOptions prog_opts;
+    memset(&prog_opts, 0, sizeof(prog_opts));
+    prog_opts.console = false;
+    prog_opts.preview.mode = enable_preview ? "proj" : NULL;
+    prog_opts.preview.interval = enable_preview ? 2 : 0;
+    prog_opts.preview.denoised = enable_preview ? true : false;
+    prog_opts.preview.noisy = false;
+
+    wrap->api.sd_ctx_set_progress_callback(wrap->ctx, c_progress_callback, &emitter, &prog_opts);
+
+    LARGE_INTEGER t_start;
+    QueryPerformanceCounter(&t_start);
+
+    void *result = NULL;
+    int32_t gen_status = wrap->api.sd_generate_image(wrap->ctx, opt, &result);
+
+    LARGE_INTEGER t_end;
+    QueryPerformanceCounter(&t_end);
+
+    wrap->api.sd_ctx_set_progress_callback(wrap->ctx, NULL, NULL, NULL);
+    SetEvent(done_event);
+    if (watcher != NULL) {
+        WaitForSingleObject(watcher, INFINITE);
+        CloseHandle(watcher);
+    }
+    CloseHandle(done_event);
+    wrap->api.sd_opt_free(opt);
+
+    int32_t was_cancelled = (gen_status == SD_STATUS_CANCELLED)
+        || (InterlockedCompareExchange(&hdr->cancel_flag, 0, 0) != 0);
+
+    if (was_cancelled) {
+        if (result != NULL) {
+            wrap->api.sd_result_free(result);
+        }
+        wrap->api.sd_cancel_generation(wrap->ctx, SD_CANCEL_RESET);
+        LONG64 req_qpc = InterlockedCompareExchange64(&hdr->cancel_req_qpc, 0, 0);
+        uint64_t cancel_us = 0;
+        if (req_qpc > 0 && t_end.QuadPart >= req_qpc) {
+            cancel_us = ((uint64_t)(t_end.QuadPart - req_qpc) * 1000000ULL) / qpc_freq;
+        }
+        out_metrics_6[0] = (uint64_t)SD_STATUS_CANCELLED;
+        out_metrics_6[5] = cancel_us;
+        return SD_STATUS_CANCELLED;
+    }
+
+    if (gen_status != SD_STATUS_OK || result == NULL) {
+        if (result != NULL) {
+            wrap->api.sd_result_free(result);
+        }
+        const char *msg = wrap->api.sd_get_last_error();
+        char oom_buf[512];
+        if (gen_status == 6) {
+            snprintf(oom_buf, sizeof(oom_buf), "out of memory (6): %s", msg != NULL ? msg : "CUDA/VRAM allocation failed");
+            copy_err(oom_buf, info_buf, info_cap);
+        } else {
+            copy_err(msg != NULL ? msg : "sd_generate_image failed", info_buf, info_cap);
+        }
+        out_metrics_6[0] = (uint64_t)(gen_status > 0 ? gen_status : 1);
+        return gen_status != 0 ? gen_status : -3;
+    }
+
+    if (wrap->api.sd_result_get_image_count(result) != 1) {
+        wrap->api.sd_result_free(result);
+        copy_err("unexpected image count", info_buf, info_cap);
+        return -4;
+    }
+
+    const void *tensor = wrap->api.sd_result_get_image(result, 0);
+    if (tensor == NULL ||
+        wrap->api.sd_tensor_type(tensor) != 1 ||
+        wrap->api.sd_tensor_rank(tensor) != 3 ||
+        wrap->api.sd_tensor_dim(tensor, 0) != 3) {
+        wrap->api.sd_result_free(result);
+        copy_err("invalid output rgb tensor shape", info_buf, info_cap);
+        return -5;
+    }
+
+    int64_t out_w = wrap->api.sd_tensor_dim(tensor, 1);
+    int64_t out_h = wrap->api.sd_tensor_dim(tensor, 2);
+    uint64_t byte_size = (uint64_t)wrap->api.sd_tensor_byte_size(tensor);
+    const void *px = wrap->api.sd_tensor_data(tensor);
+    if (px == NULL || out_w <= 0 || out_h <= 0 || byte_size != (uint64_t)out_w * (uint64_t)out_h * 3ULL ||
+        byte_size > shm->pixel_capacity) {
+        wrap->api.sd_result_free(result);
+        copy_err("output tensor exceeds shm capacity or size mismatch", info_buf, info_cap);
+        return -6;
+    }
+
+    // Zero-intermediate-copy straight into pagefile SHM.
+    memcpy(((uint8_t *)shm->view) + SHM_HEADER_BYTES, px, (size_t)byte_size);
+
+    const char *info = wrap->api.sd_result_get_generation_info(result, 0);
+    if (info != NULL && info_buf != NULL && info_cap > 0) {
+        size_t n = strlen(info);
+        if (n > (size_t)info_cap) {
+            n = (size_t)info_cap;
+        }
+        memcpy(info_buf, info, n);
+        *out_info_len = (int32_t)n;
+    }
+
+    wrap->api.sd_result_free(result);
+
+    uint64_t sampling_ms = 0;
+    uint64_t vae_ms = 0;
+    if (emitter.saw_sampling_start && emitter.sent_decoding) {
+        if (emitter.sampling_end_qpc.QuadPart >= emitter.sampling_start_qpc.QuadPart) {
+            sampling_ms = ((uint64_t)(emitter.sampling_end_qpc.QuadPart - emitter.sampling_start_qpc.QuadPart) * 1000ULL) / qpc_freq;
+        }
+        if (t_end.QuadPart >= emitter.sampling_end_qpc.QuadPart) {
+            vae_ms = ((uint64_t)(t_end.QuadPart - emitter.sampling_end_qpc.QuadPart) * 1000ULL) / qpc_freq;
+        }
+    } else if (t_end.QuadPart >= t_start.QuadPart) {
+        sampling_ms = ((uint64_t)(t_end.QuadPart - t_start.QuadPart) * 1000ULL) / qpc_freq;
+    }
+
+    out_metrics_6[0] = (uint64_t)SD_STATUS_OK;
+    out_metrics_6[1] = (uint64_t)out_w;
+    out_metrics_6[2] = (uint64_t)out_h;
+    out_metrics_6[3] = sampling_ms;
+    out_metrics_6[4] = vae_ms;
+    out_metrics_6[5] = 0ULL;
+    return SD_STATUS_OK;
+}
+
+// --- Non-blocking Async Resident Worker Session (keeps HTTP WSAPoll 100% non-blocking) ---
+
+#define ASYNC_IDLE 0
+#define ASYNC_QUEUED 1
+#define ASYNC_LOADING 2
+#define ASYNC_RUNNING 3
+#define ASYNC_DECODING 4
+#define ASYNC_COMPLETED 5
+#define ASYNC_CANCELLED 6
+#define ASYNC_FAILED 7
+
+typedef struct {
+    char *launch_base_json;
+    uint64_t shm_bytes;
+
+    uint64_t shm_handle;
+    uint64_t pipe_handle;
+    uint64_t child_handle;
+    int32_t worker_ready;
+
+    CRITICAL_SECTION lock;
+    HANDLE wake_event;
+    HANDLE job_done_event;
+    HANDLE thread_handle;
+    volatile LONG shutdown_flag;
+
+    volatile LONG job_state;
+    volatile LONG64 active_seq;
+    volatile LONG current_step;
+    volatile LONG total_steps;
+    volatile LONG cancel_requested;
+    uint32_t out_width;
+    uint32_t out_height;
+    uint64_t sampling_ms;
+    uint64_t vae_decode_ms;
+    uint64_t cancel_ack_us;
+    uint64_t load_ms;
+    uint32_t preview_width;
+    uint32_t preview_height;
+    uint64_t preview_seq;
+    char msg_buf[512];
+
+    // Pending/active request parameters (JSON-encoded cleanly in Blood)
+    int32_t req_has_init;
+    int32_t req_has_mask;
+    int32_t req_is_prewarm;
+    char *req_cmd_json;
+    uint8_t *req_init_buf;
+    uint64_t req_init_len;
+    uint8_t *req_mask_buf;
+    uint64_t req_mask_len;
+} HuiyuSdAsyncSession;
+
+static size_t json_escape_into(const char *src, char *dst, size_t cap) {
+    size_t out = 0;
+    if (src == NULL) {
+        return 0;
+    }
+    for (size_t i = 0; src[i] != '\0' && out + 6 < cap; ++i) {
+        unsigned char c = (unsigned char)src[i];
+        if (c == '"' || c == '\\') {
+            dst[out++] = '\\';
+            dst[out++] = (char)c;
+        } else if (c == '\n') {
+            dst[out++] = '\\';
+            dst[out++] = 'n';
+        } else if (c == '\r') {
+            dst[out++] = '\\';
+            dst[out++] = 'r';
+        } else if (c == '\t') {
+            dst[out++] = '\\';
+            dst[out++] = 't';
+        } else if (c >= 0x20) {
+            dst[out++] = (char)c;
+        }
+    }
+    if (out < cap) {
+        dst[out] = '\0';
+    }
+    return out;
+}
+
+static uint64_t json_find_u64(const char *json, const char *key) {
+    const char *p = strstr(json, key);
+    if (p == NULL) {
+        return 0ULL;
+    }
+    p += strlen(key);
+    while (*p == ' ' || *p == '\t') {
+        ++p;
+    }
+    uint64_t val = 0;
+    while (*p >= '0' && *p <= '9') {
+        val = val * 10ULL + (uint64_t)(*p - '0');
+        ++p;
+    }
+    return val;
+}
+
+static int json_find_str(const char *json, const char *key, char *dst, size_t cap) {
+    if (dst != NULL && cap > 0) {
+        dst[0] = '\0';
+    }
+    const char *p = strstr(json, key);
+    if (p == NULL || dst == NULL || cap == 0) {
+        return 0;
+    }
+    p += strlen(key);
+    size_t i = 0;
+    while (*p != '\0' && *p != '"' && i + 1 < cap) {
+        if (*p == '\\' && p[1] != '\0') {
+            ++p;
+        }
+        dst[i++] = *p++;
+    }
+    dst[i] = '\0';
+    return 1;
+}
+
+static void async_teardown_worker(HuiyuSdAsyncSession *s) {
+    uint64_t pipe = 0;
+    uint64_t child = 0;
+    uint64_t shm = 0;
+    EnterCriticalSection(&s->lock);
+    pipe = s->pipe_handle;
+    child = s->child_handle;
+    shm = s->shm_handle;
+    s->pipe_handle = 0;
+    s->child_handle = 0;
+    s->shm_handle = 0;
+    s->worker_ready = 0;
+    LeaveCriticalSection(&s->lock);
+
+    if (pipe != 0) {
+        const char *shut = "{\"kind\":\"shutdown\"}";
+        huiyu_sd_pipe_send_frame(pipe, (const uint8_t *)shut, (uint32_t)strlen(shut));
+        huiyu_sd_pipe_close(pipe);
+    }
+    if (child != 0) {
+        huiyu_sd_child_close(child, 3000);
+    }
+    if (shm != 0) {
+        huiyu_sd_shm_close(shm);
+    }
+}
+
+static int async_ensure_worker(HuiyuSdAsyncSession *s, char *err_out, size_t err_cap) {
+    if (s->worker_ready && s->pipe_handle != 0 && s->shm_handle != 0) {
+        return 0;
+    }
+    async_teardown_worker(s);
+
+    LARGE_INTEGER qpc;
+    QueryPerformanceCounter(&qpc);
+    char session_id[64];
+    char shm_name[128];
+    char ev_name[128];
+    char pipe_name[128];
+    snprintf(session_id, sizeof(session_id), "http-%llu-%lu", (unsigned long long)qpc.QuadPart, (unsigned long)GetCurrentProcessId());
+    snprintf(shm_name, sizeof(shm_name), "Local\\huiyu-blood-sd-%s", session_id);
+    snprintf(ev_name, sizeof(ev_name), "Local\\huiyu-blood-sd-ev-%s", session_id);
+    snprintf(pipe_name, sizeof(pipe_name), "\\\\.\\pipe\\huiyu-blood-sd-%s", session_id);
+
+    uint64_t shm = 0;
+    uint64_t pipe = 0;
+    uint64_t child = 0;
+    uint32_t pid = 0;
+
+    if (huiyu_sd_shm_create(shm_name, ev_name, s->shm_bytes, &shm) != 0) {
+        snprintf(err_out, err_cap, "failed to create SHM slot");
+        return -1;
+    }
+    if (huiyu_sd_pipe_server_create(pipe_name, &pipe) != 0) {
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "failed to create named pipe server");
+        return -2;
+    }
+    if (huiyu_sd_spawn_self_worker("--sd-worker", session_id, &child, &pid) != 0) {
+        huiyu_sd_pipe_close(pipe);
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "failed to spawn --sd-worker child");
+        return -3;
+    }
+    if (huiyu_sd_pipe_server_accept(pipe, pid) != 0) {
+        huiyu_sd_pipe_close(pipe);
+        huiyu_sd_child_close(child, 1000);
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "worker pipe accept/PID check failed");
+        return -4;
+    }
+
+    char esc_shm[256];
+    char esc_ev[256];
+    json_escape_into(shm_name, esc_shm, sizeof(esc_shm));
+    json_escape_into(ev_name, esc_ev, sizeof(esc_ev));
+
+    size_t base_len = s->launch_base_json != NULL ? strlen(s->launch_base_json) : 0;
+    if (base_len < 2 || s->launch_base_json[0] != '{' || s->launch_base_json[base_len - 1] != '}') {
+        huiyu_sd_pipe_close(pipe);
+        huiyu_sd_child_close(child, 1000);
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "invalid launch_base_json");
+        return -5;
+    }
+    size_t launch_cap = base_len + 768;
+    char *launch_json = (char *)malloc(launch_cap);
+    if (launch_json == NULL) {
+        huiyu_sd_pipe_close(pipe);
+        huiyu_sd_child_close(child, 1000);
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "oom allocating launch json");
+        return -5;
+    }
+    memcpy(launch_json, s->launch_base_json, base_len - 1);
+    int tail_n = snprintf(
+        launch_json + (base_len - 1),
+        launch_cap - (base_len - 1),
+        ",\"shm_name\":\"%s\",\"shm_event_name\":\"%s\",\"shm_bytes\":%llu}",
+        esc_shm, esc_ev, (unsigned long long)s->shm_bytes
+    );
+    int total_n = (tail_n > 0) ? (int)(base_len - 1) + tail_n : -1;
+    int lsend_rc = (total_n <= 0 || (size_t)total_n >= launch_cap)
+        ? -1
+        : huiyu_sd_pipe_send_frame(pipe, (const uint8_t *)launch_json, (uint32_t)total_n);
+    free(launch_json);
+    if (lsend_rc != 0) {
+        huiyu_sd_pipe_close(pipe);
+        huiyu_sd_child_close(child, 1000);
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "failed to send launch config");
+        return -5;
+    }
+
+    char resp[4096];
+    uint32_t rlen = 0;
+    if (huiyu_sd_pipe_recv_frame(pipe, (uint8_t *)resp, (uint32_t)(sizeof(resp) - 1), &rlen) != 0) {
+        huiyu_sd_pipe_close(pipe);
+        huiyu_sd_child_close(child, 1000);
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "failed to receive worker ready event");
+        return -6;
+    }
+    resp[rlen] = '\0';
+
+    char ev_kind[64];
+    json_find_str(resp, "\"event\":\"", ev_kind, sizeof(ev_kind));
+    if (strcmp(ev_kind, "ready") != 0) {
+        char msg[256];
+        json_find_str(resp, "\"message\":\"", msg, sizeof(msg));
+        huiyu_sd_pipe_close(pipe);
+        huiyu_sd_child_close(child, 1000);
+        huiyu_sd_shm_close(shm);
+        snprintf(err_out, err_cap, "worker init error: %s", msg[0] ? msg : "unknown");
+        return -7;
+    }
+
+    uint64_t load_ms = json_find_u64(resp, "\"load_ms\":");
+    EnterCriticalSection(&s->lock);
+    s->shm_handle = shm;
+    s->pipe_handle = pipe;
+    s->child_handle = child;
+    s->worker_ready = 1;
+    s->load_ms = load_ms;
+    LeaveCriticalSection(&s->lock);
+    return 0;
+}
+
+static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)arg;
+    char *frame_buf = (char *)malloc(65536);
+    if (frame_buf == NULL) {
+        return 1;
+    }
+
+    while (InterlockedCompareExchange(&s->shutdown_flag, 0, 0) == 0) {
+        WaitForSingleObject(s->wake_event, 200);
+        if (InterlockedCompareExchange(&s->shutdown_flag, 0, 0) != 0) {
+            break;
+        }
+
+        EnterCriticalSection(&s->lock);
+        LONG st = s->job_state;
+        if (st != ASYNC_QUEUED) {
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+        int32_t has_init = s->req_has_init;
+        int32_t has_mask = s->req_has_mask;
+        int32_t is_prewarm = s->req_is_prewarm;
+        char *cmd_json = NULL;
+        if (s->req_cmd_json != NULL) {
+            size_t clen = strlen(s->req_cmd_json);
+            cmd_json = (char *)malloc(clen + 1);
+            if (cmd_json != NULL) {
+                memcpy(cmd_json, s->req_cmd_json, clen + 1);
+            }
+        }
+        int32_t was_cancelled_early = (s->cancel_requested != 0);
+        s->job_state = s->worker_ready ? ASYNC_RUNNING : ASYNC_LOADING;
+        LeaveCriticalSection(&s->lock);
+
+        if (!is_prewarm && cmd_json == NULL) {
+            EnterCriticalSection(&s->lock);
+            snprintf(s->msg_buf, sizeof(s->msg_buf), "missing or oom allocating command buffer");
+            s->job_state = ASYNC_FAILED;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+
+        if (was_cancelled_early) {
+            if (cmd_json) free(cmd_json);
+            EnterCriticalSection(&s->lock);
+            s->job_state = ASYNC_CANCELLED;
+            s->cancel_ack_us = 0;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+
+        char err_buf[256] = {0};
+        if (async_ensure_worker(s, err_buf, sizeof(err_buf)) != 0) {
+            if (cmd_json) free(cmd_json);
+            EnterCriticalSection(&s->lock);
+            snprintf(s->msg_buf, sizeof(s->msg_buf), "%s", err_buf);
+            s->job_state = ASYNC_FAILED;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+
+        if (is_prewarm) {
+            if (cmd_json) free(cmd_json);
+            EnterCriticalSection(&s->lock);
+            s->msg_buf[0] = '\0';
+            s->job_state = ASYNC_COMPLETED;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+
+        EnterCriticalSection(&s->lock);
+        uint64_t shm = s->shm_handle;
+        uint64_t pipe = s->pipe_handle;
+        int32_t cancelled_after_load = (s->cancel_requested != 0);
+        int32_t shm_write_err = 0;
+        if (!cancelled_after_load) {
+            huiyu_sd_shm_reset_cancel(shm);
+            if (has_init && s->req_init_buf != NULL && s->req_init_len > 0) {
+                if (huiyu_sd_shm_write_pixels(shm, 0, s->req_init_buf, s->req_init_len) != 0) {
+                    shm_write_err = 1;
+                }
+                if (!shm_write_err && has_mask && s->req_mask_buf != NULL && s->req_mask_len > 0) {
+                    if (huiyu_sd_shm_write_pixels(shm, s->req_init_len, s->req_mask_buf, s->req_mask_len) != 0) {
+                        shm_write_err = 1;
+                    }
+                }
+            }
+            if (!shm_write_err) {
+                s->job_state = ASYNC_RUNNING;
+            }
+        }
+        LeaveCriticalSection(&s->lock);
+
+        if (cancelled_after_load) {
+            free(cmd_json);
+            EnterCriticalSection(&s->lock);
+            s->job_state = ASYNC_CANCELLED;
+            s->cancel_ack_us = 0;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+        if (shm_write_err) {
+            free(cmd_json);
+            EnterCriticalSection(&s->lock);
+            snprintf(s->msg_buf, sizeof(s->msg_buf), "failed to stage img2img/mask pixels into SHM");
+            s->job_state = ASYNC_FAILED;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+
+        size_t cmd_len = strlen(cmd_json);
+        int send_rc = (cmd_len == 0 || cmd_len > (size_t)MAX_CONTROL_FRAME)
+            ? -1
+            : huiyu_sd_pipe_send_frame(pipe, (const uint8_t *)cmd_json, (uint32_t)cmd_len);
+        free(cmd_json);
+        if (send_rc != 0) {
+            async_teardown_worker(s);
+            EnterCriticalSection(&s->lock);
+            snprintf(s->msg_buf, sizeof(s->msg_buf), "failed to send generate command to worker");
+            s->job_state = ASYNC_FAILED;
+            SetEvent(s->job_done_event);
+            LeaveCriticalSection(&s->lock);
+            continue;
+        }
+
+        for (;;) {
+            uint32_t flen = 0;
+            if (huiyu_sd_pipe_recv_frame(pipe, (uint8_t *)frame_buf, 65535u, &flen) != 0) {
+                async_teardown_worker(s);
+                EnterCriticalSection(&s->lock);
+                snprintf(s->msg_buf, sizeof(s->msg_buf), "worker pipe disconnected mid-render");
+                s->job_state = ASYNC_FAILED;
+                SetEvent(s->job_done_event);
+                LeaveCriticalSection(&s->lock);
+                break;
+            }
+            frame_buf[flen] = '\0';
+            char ev[64];
+            json_find_str(frame_buf, "\"event\":\"", ev, sizeof(ev));
+
+            if (strcmp(ev, "progress") == 0) {
+                uint64_t step = json_find_u64(frame_buf, "\"step\":");
+                uint64_t tot = json_find_u64(frame_buf, "\"total\":");
+                uint32_t pw = (uint32_t)json_find_u64(frame_buf, "\"preview_w\":");
+                uint32_t ph = (uint32_t)json_find_u64(frame_buf, "\"preview_h\":");
+                uint64_t pseq = json_find_u64(frame_buf, "\"preview_seq\":");
+                EnterCriticalSection(&s->lock);
+                s->current_step = (LONG)step;
+                if (tot > 0) {
+                    s->total_steps = (LONG)tot;
+                }
+                if (pseq > 0 && pw > 0 && ph > 0) {
+                    s->preview_width = pw;
+                    s->preview_height = ph;
+                    s->preview_seq = pseq;
+                }
+                LeaveCriticalSection(&s->lock);
+            } else if (strcmp(ev, "decoding") == 0) {
+                InterlockedExchange(&s->job_state, ASYNC_DECODING);
+            } else if (strcmp(ev, "complete") == 0) {
+                uint32_t ow = (uint32_t)json_find_u64(frame_buf, "\"width\":");
+                uint32_t oh = (uint32_t)json_find_u64(frame_buf, "\"height\":");
+                uint64_t sms = json_find_u64(frame_buf, "\"sampling_ms\":");
+                uint64_t vms = json_find_u64(frame_buf, "\"vae_decode_ms\":");
+                EnterCriticalSection(&s->lock);
+                s->out_width = ow;
+                s->out_height = oh;
+                s->sampling_ms = sms;
+                s->vae_decode_ms = vms;
+                s->msg_buf[0] = '\0';
+                s->job_state = ASYNC_COMPLETED;
+                SetEvent(s->job_done_event);
+                LeaveCriticalSection(&s->lock);
+                break;
+            } else if (strcmp(ev, "cancelled") == 0) {
+                uint64_t ack_us = json_find_u64(frame_buf, "\"cancel_ack_us\":");
+                EnterCriticalSection(&s->lock);
+                s->cancel_ack_us = ack_us;
+                s->job_state = ASYNC_CANCELLED;
+                SetEvent(s->job_done_event);
+                LeaveCriticalSection(&s->lock);
+                break;
+            } else {
+                char msg[384];
+                json_find_str(frame_buf, "\"message\":\"", msg, sizeof(msg));
+                EnterCriticalSection(&s->lock);
+                snprintf(s->msg_buf, sizeof(s->msg_buf), "%s", msg[0] ? msg : "worker error");
+                s->job_state = ASYNC_FAILED;
+                SetEvent(s->job_done_event);
+                LeaveCriticalSection(&s->lock);
+                break;
+            }
+        }
+    }
+
+    async_teardown_worker(s);
+    free(frame_buf);
+    return 0;
+}
+
+int32_t huiyu_sd_async_create(
+    const char *launch_base_json,
+    uint64_t shm_bytes,
+    uint64_t *out_handle
+) {
+    if (launch_base_json == NULL || launch_base_json[0] != '{' || out_handle == NULL || shm_bytes == 0) {
+        return -1;
+    }
+    *out_handle = 0;
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)calloc(1, sizeof(HuiyuSdAsyncSession));
+    if (s == NULL) {
+        return -2;
+    }
+    size_t blen = strlen(launch_base_json);
+    s->launch_base_json = (char *)malloc(blen + 1);
+    if (s->launch_base_json == NULL) {
+        free(s);
+        return -2;
+    }
+    memcpy(s->launch_base_json, launch_base_json, blen + 1);
+    s->shm_bytes = shm_bytes;
+    InitializeCriticalSection(&s->lock);
+    s->wake_event = CreateEventA(NULL, FALSE, FALSE, NULL);
+    s->job_done_event = CreateEventA(NULL, TRUE, TRUE, NULL);
+    if (s->wake_event == NULL || s->job_done_event == NULL) {
+        if (s->wake_event) CloseHandle(s->wake_event);
+        if (s->job_done_event) CloseHandle(s->job_done_event);
+        DeleteCriticalSection(&s->lock);
+        free(s->launch_base_json);
+        free(s);
+        return -3;
+    }
+    s->thread_handle = CreateThread(NULL, 0, sd_async_thread_proc, s, 0, NULL);
+    if (s->thread_handle == NULL) {
+        CloseHandle(s->wake_event);
+        CloseHandle(s->job_done_event);
+        DeleteCriticalSection(&s->lock);
+        free(s->launch_base_json);
+        free(s);
+        return -4;
+    }
+    *out_handle = (uint64_t)(uintptr_t)s;
+    return 0;
+}
+
+int32_t huiyu_sd_async_submit(
+    uint64_t handle,
+    int32_t width,
+    int32_t height,
+    int32_t steps,
+    int32_t is_prewarm,
+    const char *cmd_json,
+    const uint8_t *init_rgb,
+    uint64_t init_rgb_len,
+    const uint8_t *mask_gray,
+    uint64_t mask_gray_len,
+    uint64_t *out_seq
+) {
+    if (handle == 0 || out_seq == NULL || (!is_prewarm && cmd_json == NULL)) {
+        return -1;
+    }
+    *out_seq = 0;
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    EnterCriticalSection(&s->lock);
+    LONG st = s->job_state;
+    if (st == ASYNC_QUEUED || st == ASYNC_LOADING || st == ASYNC_RUNNING || st == ASYNC_DECODING) {
+        LeaveCriticalSection(&s->lock);
+        return -10;
+    }
+    if (!is_prewarm) {
+        uint64_t px_count = (uint64_t)width * (uint64_t)height;
+        uint64_t pixel_bytes = px_count * 3ULL;
+        uint64_t needed = (mask_gray_len > 0) ? (pixel_bytes + px_count) : pixel_bytes;
+        if (width < 64 || height < 64 || needed > s->shm_bytes) {
+            LeaveCriticalSection(&s->lock);
+            return -11;
+        }
+        if (init_rgb_len > 0 && (init_rgb == NULL || init_rgb_len != pixel_bytes)) {
+            LeaveCriticalSection(&s->lock);
+            return -12;
+        }
+        if (mask_gray_len > 0 && (mask_gray == NULL || init_rgb_len == 0 || mask_gray_len != px_count)) {
+            LeaveCriticalSection(&s->lock);
+            return -13;
+        }
+    }
+
+    if (s->req_init_buf != NULL) {
+        free(s->req_init_buf);
+        s->req_init_buf = NULL;
+        s->req_init_len = 0;
+    }
+    if (s->req_mask_buf != NULL) {
+        free(s->req_mask_buf);
+        s->req_mask_buf = NULL;
+        s->req_mask_len = 0;
+    }
+    if (s->req_cmd_json != NULL) {
+        free(s->req_cmd_json);
+        s->req_cmd_json = NULL;
+    }
+    if (cmd_json != NULL && cmd_json[0] != '\0') {
+        size_t clen = strlen(cmd_json);
+        s->req_cmd_json = (char *)malloc(clen + 1);
+        if (s->req_cmd_json == NULL) {
+            LeaveCriticalSection(&s->lock);
+            return -14;
+        }
+        memcpy(s->req_cmd_json, cmd_json, clen + 1);
+    }
+    if (!is_prewarm && init_rgb_len > 0) {
+        s->req_init_buf = (uint8_t *)malloc((size_t)init_rgb_len);
+        if (s->req_init_buf == NULL) {
+            LeaveCriticalSection(&s->lock);
+            return -14;
+        }
+        memcpy(s->req_init_buf, init_rgb, (size_t)init_rgb_len);
+        s->req_init_len = init_rgb_len;
+    }
+    if (!is_prewarm && mask_gray_len > 0) {
+        s->req_mask_buf = (uint8_t *)malloc((size_t)mask_gray_len);
+        if (s->req_mask_buf == NULL) {
+            free(s->req_init_buf);
+            s->req_init_buf = NULL;
+            s->req_init_len = 0;
+            LeaveCriticalSection(&s->lock);
+            return -14;
+        }
+        memcpy(s->req_mask_buf, mask_gray, (size_t)mask_gray_len);
+        s->req_mask_len = mask_gray_len;
+    }
+
+    LONG64 seq = s->active_seq + 1;
+    s->active_seq = seq;
+    s->job_state = ASYNC_QUEUED;
+    s->current_step = 0;
+    s->total_steps = steps;
+    s->cancel_requested = 0;
+    s->out_width = 0;
+    s->out_height = 0;
+    s->sampling_ms = 0;
+    s->vae_decode_ms = 0;
+    s->cancel_ack_us = 0;
+    s->preview_width = 0;
+    s->preview_height = 0;
+    s->preview_seq = 0;
+    s->msg_buf[0] = '\0';
+    s->req_has_init = (!is_prewarm && init_rgb_len > 0) ? 1 : 0;
+    s->req_has_mask = (!is_prewarm && mask_gray_len > 0) ? 1 : 0;
+    s->req_is_prewarm = is_prewarm != 0 ? 1 : 0;
+    ResetEvent(s->job_done_event);
+    SetEvent(s->wake_event);
+    LeaveCriticalSection(&s->lock);
+    *out_seq = (uint64_t)seq;
+    return 0;
+}
+
+int32_t huiyu_sd_async_cancel(uint64_t handle, uint64_t expected_seq) {
+    if (handle == 0) {
+        return -1;
+    }
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    EnterCriticalSection(&s->lock);
+    if ((uint64_t)s->active_seq != expected_seq) {
+        LeaveCriticalSection(&s->lock);
+        return -2;
+    }
+    LONG st = s->job_state;
+    if (st != ASYNC_QUEUED && st != ASYNC_LOADING && st != ASYNC_RUNNING && st != ASYNC_DECODING) {
+        LeaveCriticalSection(&s->lock);
+        return 1;
+    }
+    s->cancel_requested = 1;
+    uint64_t shm = s->shm_handle;
+    if (shm != 0) {
+        huiyu_sd_shm_signal_cancel(shm);
+    }
+    LeaveCriticalSection(&s->lock);
+    return 0;
+}
+
+// Writes out13:
+//  [0] state, [1] current_step, [2] total_steps, [3] out_width, [4] out_height,
+//  [5] sampling_ms, [6] vae_decode_ms, [7] cancel_ack_us, [8] load_ms, [9] cancel_requested,
+//  [10] preview_width, [11] preview_height, [12] preview_seq
+int32_t huiyu_sd_async_poll(
+    uint64_t handle,
+    uint64_t expected_seq,
+    uint64_t *out13,
+    uint8_t *msg_buf,
+    int32_t msg_cap,
+    int32_t *out_msg_len
+) {
+    if (handle == 0 || out13 == NULL || out_msg_len == NULL) {
+        return -1;
+    }
+    memset(out13, 0, sizeof(uint64_t) * 13);
+    *out_msg_len = 0;
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    EnterCriticalSection(&s->lock);
+    if ((uint64_t)s->active_seq != expected_seq) {
+        LeaveCriticalSection(&s->lock);
+        return -2;
+    }
+    out13[0] = (uint64_t)s->job_state;
+    out13[1] = (uint64_t)(s->current_step > 0 ? s->current_step : 0);
+    out13[2] = (uint64_t)(s->total_steps > 0 ? s->total_steps : 0);
+    out13[3] = (uint64_t)s->out_width;
+    out13[4] = (uint64_t)s->out_height;
+    out13[5] = s->sampling_ms;
+    out13[6] = s->vae_decode_ms;
+    out13[7] = s->cancel_ack_us;
+    out13[8] = s->load_ms;
+    out13[9] = (uint64_t)(s->cancel_requested != 0 ? 1 : 0);
+    out13[10] = (uint64_t)s->preview_width;
+    out13[11] = (uint64_t)s->preview_height;
+    out13[12] = s->preview_seq;
+    if (s->msg_buf[0] != '\0' && msg_buf != NULL && msg_cap > 0) {
+        size_t n = strlen(s->msg_buf);
+        if (n > (size_t)msg_cap) {
+            n = (size_t)msg_cap;
+        }
+        memcpy(msg_buf, s->msg_buf, n);
+        *out_msg_len = (int32_t)n;
+    }
+    LeaveCriticalSection(&s->lock);
+    return 0;
+}
+
+int32_t huiyu_sd_async_read_preview(uint64_t handle, uint64_t expected_seq, uint8_t *dst, uint64_t len) {
+    if (handle == 0 || dst == NULL || len == 0) {
+        return -1;
+    }
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    EnterCriticalSection(&s->lock);
+    if ((uint64_t)s->active_seq != expected_seq || s->shm_handle == 0) {
+        LeaveCriticalSection(&s->lock);
+        return -2;
+    }
+    HuiyuShmSlot *slot = (HuiyuShmSlot *)(uintptr_t)s->shm_handle;
+    int32_t rc = shm_read_preview(slot, dst, len);
+    LeaveCriticalSection(&s->lock);
+    return rc;
+}
+
+int32_t huiyu_sd_async_read_pixels(uint64_t handle, uint64_t expected_seq, uint8_t *dst, uint64_t len) {
+    if (handle == 0 || dst == NULL) {
+        return -1;
+    }
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    EnterCriticalSection(&s->lock);
+    if ((uint64_t)s->active_seq != expected_seq || s->job_state != ASYNC_COMPLETED || s->shm_handle == 0) {
+        LeaveCriticalSection(&s->lock);
+        return -2;
+    }
+    int32_t rc = huiyu_sd_shm_read_pixels(s->shm_handle, 0, dst, len);
+    LeaveCriticalSection(&s->lock);
+    return rc;
+}
+
+int32_t huiyu_sd_async_wait_done(uint64_t handle, uint32_t timeout_ms) {
+    if (handle == 0) {
+        return -1;
+    }
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    DWORD rc = WaitForSingleObject(s->job_done_event, (DWORD)timeout_ms);
+    if (rc == WAIT_OBJECT_0) {
+        return 0;
+    }
+    if (rc == WAIT_TIMEOUT) {
+        return 1;
+    }
+    return -1;
+}
+
+int32_t huiyu_sd_async_close(uint64_t handle) {
+    if (handle == 0) {
+        return 0;
+    }
+    HuiyuSdAsyncSession *s = (HuiyuSdAsyncSession *)(uintptr_t)handle;
+    InterlockedExchange(&s->shutdown_flag, 1);
+    EnterCriticalSection(&s->lock);
+    s->cancel_requested = 1;
+    if (s->shm_handle != 0) {
+        huiyu_sd_shm_signal_cancel(s->shm_handle);
+    }
+    LeaveCriticalSection(&s->lock);
+    if (s->wake_event != NULL) {
+        SetEvent(s->wake_event);
+    }
+    if (s->thread_handle != NULL) {
+        WaitForSingleObject(s->thread_handle, 8000);
+        CloseHandle(s->thread_handle);
+    }
+    if (s->wake_event != NULL) {
+        CloseHandle(s->wake_event);
+    }
+    if (s->job_done_event != NULL) {
+        CloseHandle(s->job_done_event);
+    }
+    if (s->req_init_buf != NULL) {
+        free(s->req_init_buf);
+    }
+    if (s->req_mask_buf != NULL) {
+        free(s->req_mask_buf);
+    }
+    if (s->req_cmd_json != NULL) {
+        free(s->req_cmd_json);
+    }
+    if (s->launch_base_json != NULL) {
+        free(s->launch_base_json);
+    }
+    DeleteCriticalSection(&s->lock);
+    free(s);
+    return 0;
+}
+
+// --- Bit-exact AMD 5-point RCAS (matches Rust `anima_rcas.rs`, non-FMA FP32) ---
+
+static void rcas_sharpen_band(
+    const uint8_t *src,
+    uint8_t *dst,
+    uint32_t width,
+    uint32_t height,
+    uint32_t channels,
+    float strength,
+    uint32_t y_start,
+    uint32_t y_end,
+    const float rgb_unit[256]
+) {
+    size_t stride = (size_t)width * (size_t)channels;
+    for (uint32_t y = y_start; y < y_end; ++y) {
+        uint32_t north = (y == 0u) ? (height > 1u ? 1u : 0u) : (y - 1u);
+        uint32_t south = (y + 1u == height) ? (height > 1u ? y - 1u : 0u) : (y + 1u);
+        const uint8_t *center_row = src + (size_t)y * stride;
+        const uint8_t *north_row = src + (size_t)north * stride;
+        const uint8_t *south_row = src + (size_t)south * stride;
+        uint8_t *out_row = dst + (size_t)y * stride;
+        for (uint32_t x = 0u; x < width; ++x) {
+            uint32_t west = (x == 0u) ? (width > 1u ? 1u : 0u) : (x - 1u);
+            uint32_t east = (x + 1u == width) ? (width > 1u ? x - 1u : 0u) : (x + 1u);
+            size_t o = (size_t)x * (size_t)channels;
+            size_t wo = (size_t)west * (size_t)channels;
+            size_t eo = (size_t)east * (size_t)channels;
+            float lobe = 0.0f;
+            for (size_t i = 0; i < 3; ++i) {
+                uint8_t c = center_row[o + i];
+                uint8_t n = north_row[o + i];
+                uint8_t s = south_row[o + i];
+                uint8_t e = center_row[eo + i];
+                uint8_t w = center_row[wo + i];
+                uint8_t lo_u = c;
+                if (n < lo_u) lo_u = n;
+                if (s < lo_u) lo_u = s;
+                if (e < lo_u) lo_u = e;
+                if (w < lo_u) lo_u = w;
+                uint8_t hi_u = c;
+                if (n > hi_u) hi_u = n;
+                if (s > hi_u) hi_u = s;
+                if (e > hi_u) hi_u = e;
+                if (w > hi_u) hi_u = w;
+                float low = rgb_unit[lo_u];
+                float high = rgb_unit[hi_u];
+                float four_hi = 4.0f * high;
+                float dark = (-low) / (four_hi + 1e-6f);
+                float one_m_hi = 1.0f - high;
+                float one_m_lo = 1.0f - low;
+                float four_oml = 4.0f * one_m_lo;
+                float light = (-one_m_hi) / (four_oml + 1e-6f);
+                float ch_lobe = (dark > light) ? dark : light;
+                if (ch_lobe < lobe) lobe = ch_lobe;
+            }
+            float scaled_lobe = lobe * strength;
+            if (scaled_lobe < -0.1875f) scaled_lobe = -0.1875f;
+            if (scaled_lobe > 0.0f) scaled_lobe = 0.0f;
+            float four_lobe = 4.0f * scaled_lobe;
+            float normalize = 1.0f / (1.0f + four_lobe);
+            for (size_t i = 0; i < 3; ++i) {
+                float ns = rgb_unit[north_row[o + i]] + rgb_unit[south_row[o + i]];
+                float nse = ns + rgb_unit[center_row[eo + i]];
+                float neighbors = nse + rgb_unit[center_row[wo + i]];
+                float weighted = neighbors * scaled_lobe;
+                float sum = rgb_unit[center_row[o + i]] + weighted;
+                float value = sum * normalize;
+                if (value < 0.0f) value = 0.0f;
+                if (value > 1.0f) value = 1.0f;
+                float scaled = value * 255.0f;
+                uint8_t truncated = (uint8_t)scaled;
+                uint8_t carry = ((scaled - (float)truncated) >= 0.5f) ? 1u : 0u;
+                out_row[o + i] = (uint8_t)(truncated + carry);
+            }
+            if (channels == 4u) {
+                out_row[o + 3] = center_row[o + 3];
+            }
+        }
+    }
+}
+
+typedef struct {
+    const uint8_t *src;
+    uint8_t *dst;
+    uint32_t width;
+    uint32_t height;
+    uint32_t channels;
+    float strength;
+    uint32_t y_start;
+    uint32_t y_end;
+    const float *rgb_unit;
+} RcasThreadJob;
+
+#if defined(_M_X64) || defined(__x86_64__)
+HUIYU_TARGET_AVX2
+static void rcas_sharpen_band_avx2(
+    const uint8_t *src,
+    uint8_t *dst,
+    uint32_t width,
+    uint32_t height,
+    uint32_t channels,
+    float strength,
+    uint32_t y_start,
+    uint32_t y_end,
+    const float rgb_unit[256]
+) {
+    size_t stride = (size_t)width * (size_t)channels;
+    const __m256 v_inv255_div = _mm256_set1_ps(255.0f);
+    const __m256 v_zero = _mm256_setzero_ps();
+    const __m256 v_one = _mm256_set1_ps(1.0f);
+    const __m256 v_four = _mm256_set1_ps(4.0f);
+    const __m256 v_eps = _mm256_set1_ps(1e-6f);
+    const __m256 v_str = _mm256_set1_ps(strength);
+    const __m256 v_min_lobe = _mm256_set1_ps(-0.1875f);
+    const __m256 v_half = _mm256_set1_ps(0.5f);
+
+    for (uint32_t y = y_start; y < y_end; ++y) {
+        uint32_t north = (y == 0u) ? (height > 1u ? 1u : 0u) : (y - 1u);
+        uint32_t south = (y + 1u == height) ? (height > 1u ? y - 1u : 0u) : (y + 1u);
+        const uint8_t *center_row = src + (size_t)y * stride;
+        const uint8_t *north_row = src + (size_t)north * stride;
+        const uint8_t *south_row = src + (size_t)south * stride;
+        uint8_t *out_row = dst + (size_t)y * stride;
+
+        uint32_t x = 0u;
+        // Left border pixel x = 0 (scalar)
+        for (; x < width && x < 1u; ++x) {
+            uint32_t west = (width > 1u) ? 1u : 0u;
+            uint32_t east = (width > 1u) ? 1u : 0u;
+            size_t o = 0u, wo = (size_t)west * channels, eo = (size_t)east * channels;
+            float lobe = 0.0f;
+            for (size_t i = 0; i < 3; ++i) {
+                uint8_t c = center_row[o + i], n = north_row[o + i], s = south_row[o + i], e = center_row[eo + i], w = center_row[wo + i];
+                uint8_t lo_u = c; if (n < lo_u) lo_u = n; if (s < lo_u) lo_u = s; if (e < lo_u) lo_u = e; if (w < lo_u) lo_u = w;
+                uint8_t hi_u = c; if (n > hi_u) hi_u = n; if (s > hi_u) hi_u = s; if (e > hi_u) hi_u = e; if (w > hi_u) hi_u = w;
+                float low = rgb_unit[lo_u], high = rgb_unit[hi_u];
+                float dark = (-low) / (4.0f * high + 1e-6f);
+                float light = (-(1.0f - high)) / (4.0f * (1.0f - low) + 1e-6f);
+                float ch_lobe = (dark > light) ? dark : light;
+                if (ch_lobe < lobe) lobe = ch_lobe;
+            }
+            float sl = lobe * strength; if (sl < -0.1875f) sl = -0.1875f; if (sl > 0.0f) sl = 0.0f;
+            float norm = 1.0f / (1.0f + 4.0f * sl);
+            for (size_t i = 0; i < 3; ++i) {
+                float nb = ((rgb_unit[north_row[o + i]] + rgb_unit[south_row[o + i]]) + rgb_unit[center_row[eo + i]]) + rgb_unit[center_row[wo + i]];
+                float val = (rgb_unit[center_row[o + i]] + nb * sl) * norm;
+                if (val < 0.0f) val = 0.0f; if (val > 1.0f) val = 1.0f;
+                float sc = val * 255.0f; uint8_t tr = (uint8_t)sc;
+                out_row[o + i] = (uint8_t)(tr + (((sc - (float)tr) >= 0.5f) ? 1u : 0u));
+            }
+            if (channels == 4u) out_row[o + 3] = center_row[o + 3];
+        }
+
+        // Interior 8-pixel AVX2 SIMD loop (exact non-FMA IEEE-754 float ops)
+        for (; x + 8u < width; x += 8u) {
+            __m256 vc[3], vn[3], vs[3], vw[3], ve[3];
+            __m256 lobe = v_zero;
+            for (int i = 0; i < 3; ++i) {
+                int ic[8], in_[8], is_[8], iw[8], ie[8];
+                for (int k = 0; k < 8; ++k) {
+                    size_t o = (size_t)(x + (uint32_t)k) * (size_t)channels + (size_t)i;
+                    ic[k] = center_row[o];
+                    in_[k] = north_row[o];
+                    is_[k] = south_row[o];
+                    iw[k] = center_row[o - (size_t)channels];
+                    ie[k] = center_row[o + (size_t)channels];
+                }
+                __m256i mic = _mm256_loadu_si256((const __m256i *)ic);
+                __m256i min_ = _mm256_loadu_si256((const __m256i *)in_);
+                __m256i mis_ = _mm256_loadu_si256((const __m256i *)is_);
+                __m256i miw = _mm256_loadu_si256((const __m256i *)iw);
+                __m256i mie = _mm256_loadu_si256((const __m256i *)ie);
+
+                __m256i mlo = _mm256_min_epi32(_mm256_min_epi32(mic, _mm256_min_epi32(min_, mis_)), _mm256_min_epi32(miw, mie));
+                __m256i mhi = _mm256_max_epi32(_mm256_max_epi32(mic, _mm256_max_epi32(min_, mis_)), _mm256_max_epi32(miw, mie));
+
+                vc[i] = _mm256_div_ps(_mm256_cvtepi32_ps(mic), v_inv255_div);
+                vn[i] = _mm256_div_ps(_mm256_cvtepi32_ps(min_), v_inv255_div);
+                vs[i] = _mm256_div_ps(_mm256_cvtepi32_ps(mis_), v_inv255_div);
+                vw[i] = _mm256_div_ps(_mm256_cvtepi32_ps(miw), v_inv255_div);
+                ve[i] = _mm256_div_ps(_mm256_cvtepi32_ps(mie), v_inv255_div);
+
+                __m256 low = _mm256_div_ps(_mm256_cvtepi32_ps(mlo), v_inv255_div);
+                __m256 high = _mm256_div_ps(_mm256_cvtepi32_ps(mhi), v_inv255_div);
+                __m256 dark = _mm256_div_ps(_mm256_sub_ps(v_zero, low), _mm256_add_ps(_mm256_mul_ps(v_four, high), v_eps));
+                __m256 light = _mm256_div_ps(_mm256_sub_ps(high, v_one), _mm256_add_ps(_mm256_mul_ps(v_four, _mm256_sub_ps(v_one, low)), v_eps));
+                __m256 ch_lobe = _mm256_max_ps(dark, light);
+                lobe = _mm256_min_ps(lobe, ch_lobe);
+            }
+            __m256 sl = _mm256_min_ps(v_zero, _mm256_max_ps(v_min_lobe, _mm256_mul_ps(lobe, v_str)));
+            __m256 norm = _mm256_div_ps(v_one, _mm256_add_ps(v_one, _mm256_mul_ps(v_four, sl)));
+            for (int i = 0; i < 3; ++i) {
+                __m256 nb = _mm256_add_ps(_mm256_add_ps(_mm256_add_ps(vn[i], vs[i]), ve[i]), vw[i]);
+                __m256 val = _mm256_mul_ps(_mm256_add_ps(vc[i], _mm256_mul_ps(nb, sl)), norm);
+                val = _mm256_min_ps(v_one, _mm256_max_ps(v_zero, val));
+                __m256 sc = _mm256_mul_ps(val, v_inv255_div);
+                __m256i res = _mm256_cvttps_epi32(_mm256_add_ps(sc, v_half));
+                int out_i[8];
+                _mm256_storeu_si256((__m256i *)out_i, res);
+                for (int k = 0; k < 8; ++k) {
+                    out_row[(size_t)(x + (uint32_t)k) * (size_t)channels + (size_t)i] = (uint8_t)out_i[k];
+                }
+            }
+            if (channels == 4u) {
+                for (int k = 0; k < 8; ++k) {
+                    size_t o = (size_t)(x + (uint32_t)k) * 4u + 3u;
+                    out_row[o] = center_row[o];
+                }
+            }
+        }
+
+        // Right tail pixels (scalar)
+        for (; x < width; ++x) {
+            uint32_t west = (x == 0u) ? (width > 1u ? 1u : 0u) : (x - 1u);
+            uint32_t east = (x + 1u == width) ? (width > 1u ? x - 1u : 0u) : (x + 1u);
+            size_t o = (size_t)x * (size_t)channels;
+            size_t wo = (size_t)west * (size_t)channels;
+            size_t eo = (size_t)east * (size_t)channels;
+            float lobe = 0.0f;
+            for (size_t i = 0; i < 3; ++i) {
+                uint8_t c = center_row[o + i], n = north_row[o + i], s = south_row[o + i], e = center_row[eo + i], w = center_row[wo + i];
+                uint8_t lo_u = c; if (n < lo_u) lo_u = n; if (s < lo_u) lo_u = s; if (e < lo_u) lo_u = e; if (w < lo_u) lo_u = w;
+                uint8_t hi_u = c; if (n > hi_u) hi_u = n; if (s > hi_u) hi_u = s; if (e > hi_u) hi_u = e; if (w > hi_u) hi_u = w;
+                float low = rgb_unit[lo_u], high = rgb_unit[hi_u];
+                float dark = (-low) / (4.0f * high + 1e-6f);
+                float light = (-(1.0f - high)) / (4.0f * (1.0f - low) + 1e-6f);
+                float ch_lobe = (dark > light) ? dark : light;
+                if (ch_lobe < lobe) lobe = ch_lobe;
+            }
+            float sl = lobe * strength; if (sl < -0.1875f) sl = -0.1875f; if (sl > 0.0f) sl = 0.0f;
+            float norm = 1.0f / (1.0f + 4.0f * sl);
+            for (size_t i = 0; i < 3; ++i) {
+                float nb = ((rgb_unit[north_row[o + i]] + rgb_unit[south_row[o + i]]) + rgb_unit[center_row[eo + i]]) + rgb_unit[center_row[wo + i]];
+                float val = (rgb_unit[center_row[o + i]] + nb * sl) * norm;
+                if (val < 0.0f) val = 0.0f; if (val > 1.0f) val = 1.0f;
+                float sc = val * 255.0f; uint8_t tr = (uint8_t)sc;
+                out_row[o + i] = (uint8_t)(tr + (((sc - (float)tr) >= 0.5f) ? 1u : 0u));
+            }
+            if (channels == 4u) out_row[o + 3] = center_row[o + 3];
+        }
+    }
+}
+#endif
+
+static DWORD WINAPI rcas_worker_proc(LPVOID arg) {
+    RcasThreadJob *j = (RcasThreadJob *)arg;
+#if defined(_M_X64) || defined(__x86_64__)
+    if (huiyu_cpu_has_avx2() && j->width >= 16u) {
+        rcas_sharpen_band_avx2(j->src, j->dst, j->width, j->height, j->channels, j->strength, j->y_start, j->y_end, j->rgb_unit);
+        return 0;
+    }
+#endif
+    rcas_sharpen_band(j->src, j->dst, j->width, j->height, j->channels, j->strength, j->y_start, j->y_end, j->rgb_unit);
+    return 0;
+}
+
+int32_t huiyu_sd_rcas_rgb8(
+    const uint8_t *src,
+    uint8_t *dst,
+    uint32_t width,
+    uint32_t height,
+    uint32_t channels,
+    float strength
+) {
+    if (src == NULL || dst == NULL || width == 0u || height == 0u || (channels != 3u && channels != 4u)) {
+        return -1;
+    }
+    if (!(strength > 0.0f)) {
+        memcpy(dst, src, (size_t)width * (size_t)height * (size_t)channels);
+        return 0;
+    }
+    float rgb_unit[256];
+    for (int i = 0; i < 256; ++i) {
+        rgb_unit[i] = (float)i / 255.0f;
+    }
+    uint32_t workers = 1u;
+    if (height >= 256u) {
+        workers = height / 128u;
+        if (workers > 8u) workers = 8u;
+        if (workers < 1u) workers = 1u;
+    }
+    if (workers <= 1u) {
+        rcas_sharpen_band(src, dst, width, height, channels, strength, 0u, height, rgb_unit);
+        return 0;
+    }
+    RcasThreadJob jobs[8];
+    HANDLE threads[7];
+    uint32_t spawned = 0u;
+    for (uint32_t t = 0u; t < workers; ++t) {
+        uint32_t y0 = (uint32_t)(((uint64_t)height * (uint64_t)t) / (uint64_t)workers);
+        uint32_t y1 = (uint32_t)(((uint64_t)height * (uint64_t)(t + 1u)) / (uint64_t)workers);
+        jobs[t].src = src;
+        jobs[t].dst = dst;
+        jobs[t].width = width;
+        jobs[t].height = height;
+        jobs[t].channels = channels;
+        jobs[t].strength = strength;
+        jobs[t].y_start = y0;
+        jobs[t].y_end = y1;
+        jobs[t].rgb_unit = rgb_unit;
+        if (t > 0u) {
+            HANDLE h = CreateThread(NULL, 0, rcas_worker_proc, &jobs[t], 0, NULL);
+            if (h != NULL) {
+                threads[spawned++] = h;
+            } else {
+                rcas_sharpen_band(src, dst, width, height, channels, strength, y0, y1, rgb_unit);
+            }
+        }
+    }
+    rcas_worker_proc(&jobs[0]);
+    if (spawned > 0u) {
+        WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
+        for (uint32_t i = 0u; i < spawned; ++i) {
+            CloseHandle(threads[i]);
+        }
+    }
+    return 0;
+}
+
+// --- Separable Lanczos3 RGB8 Resizer (matches Rust `huiyu-core/src/image_resize.rs`) ---
+
+typedef struct {
+    uint32_t *starts;
+    uint32_t *offsets;
+    float *weights;
+    uint32_t dst_len;
+} LanczosSpans;
+
+static float lanczos_sinc(float x) {
+    if (x == 0.0f) return 1.0f;
+    float angle = 3.14159265358979323846f * x;
+    return sinf(angle) / angle;
+}
+
+static int build_lanczos3_spans(uint32_t src_len, uint32_t dst_len, LanczosSpans *out) {
+    memset(out, 0, sizeof(*out));
+    float ratio = (float)src_len / (float)dst_len;
+    float scale = ratio > 1.0f ? ratio : 1.0f;
+    float radius = 3.0f;
+    float support = radius * scale;
+    size_t max_taps = (size_t)ceilf(support * 2.0f) + 4u;
+    out->starts = (uint32_t *)malloc((size_t)dst_len * sizeof(uint32_t));
+    out->offsets = (uint32_t *)malloc(((size_t)dst_len + 1u) * sizeof(uint32_t));
+    out->weights = (float *)malloc((size_t)dst_len * max_taps * sizeof(float));
+    if (out->starts == NULL || out->offsets == NULL || out->weights == NULL) {
+        free(out->starts);
+        free(out->offsets);
+        free(out->weights);
+        memset(out, 0, sizeof(*out));
+        return -1;
+    }
+    out->dst_len = dst_len;
+    uint32_t wpos = 0u;
+    out->offsets[0] = 0u;
+    for (uint32_t index = 0u; index < dst_len; ++index) {
+        float center = ((float)index + 0.5f) * ratio;
+        float s_f = floorf(center - support);
+        uint32_t start = (s_f <= 0.0f) ? 0u : (uint32_t)s_f;
+        if (start >= src_len) start = src_len - 1u;
+        float e_f = ceilf(center + support);
+        uint32_t end = (e_f <= (float)(start + 1u)) ? (start + 1u) : (uint32_t)e_f;
+        if (end > src_len) end = src_len;
+        uint32_t w_start = wpos;
+        float sum = 0.0f;
+        for (uint32_t i = start; i < end; ++i) {
+            float x = ((float)i - (center - 0.5f)) / scale;
+            float ax = fabsf(x);
+            float w = (ax >= radius) ? 0.0f : (lanczos_sinc(x) * lanczos_sinc(x / 3.0f));
+            out->weights[wpos++] = w;
+            sum += w;
+        }
+        if (sum != 0.0f) {
+            for (uint32_t k = w_start; k < wpos; ++k) {
+                out->weights[k] /= sum;
+            }
+        }
+        out->starts[index] = start;
+        out->offsets[index + 1u] = wpos;
+    }
+    return 0;
+}
+
+static void free_lanczos3_spans(LanczosSpans *sp) {
+    free(sp->starts);
+    free(sp->offsets);
+    free(sp->weights);
+    memset(sp, 0, sizeof(*sp));
+}
+
+static uint8_t lanczos_round_clamp_u8(float c) {
+    union { uint32_t u; float f; } nb;
+    nb.u = 0x3effFFFFu;
+    if (c < 0.0f) c = 0.0f;
+    if (c > 255.0f) c = 255.0f;
+    return (uint8_t)(c + nb.f);
+}
+
+static void lanczos3_resize_band(
+    const uint8_t *src,
+    uint32_t src_w,
+    uint8_t *dst,
+    uint32_t dst_w,
+    const LanczosSpans *rows,
+    const LanczosSpans *cols,
+    uint32_t y_start,
+    uint32_t y_end
+) {
+    size_t src_stride = (size_t)src_w * 3u;
+    size_t dst_stride = (size_t)dst_w * 3u;
+    float *scratch = (float *)malloc(src_stride * sizeof(float));
+    if (scratch == NULL) return;
+    for (uint32_t y = y_start; y < y_end; ++y) {
+        uint32_t rstart = rows->starts[y];
+        uint32_t rw0 = rows->offsets[y];
+        uint32_t rw1 = rows->offsets[y + 1u];
+        if (rw0 < rw1) {
+            float w0 = rows->weights[rw0];
+            const uint8_t *first = src + (size_t)rstart * src_stride;
+            for (size_t i = 0; i < src_stride; ++i) {
+                scratch[i] = (float)first[i] * w0;
+            }
+            for (uint32_t k = rw0 + 1u; k < rw1; ++k) {
+                float wk = rows->weights[k];
+                const uint8_t *line = src + (size_t)(rstart + (k - rw0)) * src_stride;
+                for (size_t i = 0; i < src_stride; ++i) {
+                    float prod = (float)line[i] * wk;
+                    scratch[i] = scratch[i] + prod;
+                }
+            }
+        } else {
+            memset(scratch, 0, src_stride * sizeof(float));
+        }
+        uint8_t *out_row = dst + (size_t)y * dst_stride;
+        for (uint32_t x = 0u; x < dst_w; ++x) {
+            uint32_t cstart = cols->starts[x];
+            uint32_t cw0 = cols->offsets[x];
+            uint32_t cw1 = cols->offsets[x + 1u];
+            float c0 = 0.0f, c1 = 0.0f, c2 = 0.0f;
+            for (uint32_t k = cw0; k < cw1; ++k) {
+                float wk = cols->weights[k];
+                const float *sp = scratch + (size_t)(cstart + (k - cw0)) * 3u;
+                float p0 = sp[0] * wk;
+                float p1 = sp[1] * wk;
+                float p2 = sp[2] * wk;
+                c0 = c0 + p0;
+                c1 = c1 + p1;
+                c2 = c2 + p2;
+            }
+            out_row[(size_t)x * 3u + 0u] = lanczos_round_clamp_u8(c0);
+            out_row[(size_t)x * 3u + 1u] = lanczos_round_clamp_u8(c1);
+            out_row[(size_t)x * 3u + 2u] = lanczos_round_clamp_u8(c2);
+        }
+    }
+    free(scratch);
+}
+
+typedef struct {
+    const uint8_t *src;
+    uint32_t src_w;
+    uint8_t *dst;
+    uint32_t dst_w;
+    const LanczosSpans *rows;
+    const LanczosSpans *cols;
+    uint32_t y_start;
+    uint32_t y_end;
+} LanczosThreadJob;
+
+static DWORD WINAPI lanczos_worker_proc(LPVOID arg) {
+    LanczosThreadJob *j = (LanczosThreadJob *)arg;
+    lanczos3_resize_band(j->src, j->src_w, j->dst, j->dst_w, j->rows, j->cols, j->y_start, j->y_end);
+    return 0;
+}
+
+int32_t huiyu_sd_resize_lanczos3_rgb8(
+    const uint8_t *src,
+    uint32_t src_w,
+    uint32_t src_h,
+    uint8_t *dst,
+    uint32_t dst_w,
+    uint32_t dst_h
+) {
+    if (src == NULL || dst == NULL || src_w == 0u || src_h == 0u || dst_w == 0u || dst_h == 0u) {
+        return -1;
+    }
+    if (src_w == dst_w && src_h == dst_h) {
+        memcpy(dst, src, (size_t)src_w * (size_t)src_h * 3u);
+        return 0;
+    }
+    LanczosSpans rows, cols;
+    if (build_lanczos3_spans(src_h, dst_h, &rows) != 0) {
+        return -2;
+    }
+    if (build_lanczos3_spans(src_w, dst_w, &cols) != 0) {
+        free_lanczos3_spans(&rows);
+        return -2;
+    }
+    uint32_t workers = 1u;
+    if (dst_h >= 256u) {
+        workers = dst_h / 128u;
+        if (workers > 8u) workers = 8u;
+        if (workers < 1u) workers = 1u;
+    }
+    if (workers <= 1u) {
+        lanczos3_resize_band(src, src_w, dst, dst_w, &rows, &cols, 0u, dst_h);
+    } else {
+        LanczosThreadJob jobs[8];
+        HANDLE threads[7];
+        uint32_t spawned = 0u;
+        for (uint32_t t = 0u; t < workers; ++t) {
+            uint32_t y0 = (uint32_t)(((uint64_t)dst_h * (uint64_t)t) / (uint64_t)workers);
+            uint32_t y1 = (uint32_t)(((uint64_t)dst_h * (uint64_t)(t + 1u)) / (uint64_t)workers);
+            jobs[t].src = src;
+            jobs[t].src_w = src_w;
+            jobs[t].dst = dst;
+            jobs[t].dst_w = dst_w;
+            jobs[t].rows = &rows;
+            jobs[t].cols = &cols;
+            jobs[t].y_start = y0;
+            jobs[t].y_end = y1;
+            if (t > 0u) {
+                HANDLE h = CreateThread(NULL, 0, lanczos_worker_proc, &jobs[t], 0, NULL);
+                if (h != NULL) {
+                    threads[spawned++] = h;
+                } else {
+                    lanczos3_resize_band(src, src_w, dst, dst_w, &rows, &cols, y0, y1);
+                }
+            }
+        }
+        lanczos3_resize_band(src, src_w, dst, dst_w, &rows, &cols, jobs[0].y_start, jobs[0].y_end);
+        if (spawned > 0u) {
+            WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
+            for (uint32_t i = 0u; i < spawned; ++i) {
+                CloseHandle(threads[i]);
+            }
+        }
+    }
+    free_lanczos3_spans(&cols);
+    free_lanczos3_spans(&rows);
+    return 0;
+}
+
+// --- Native Anima Inpaint Kernels (1:1 bit-exact with runtime-rs anima_inpaint.rs) ---
+
+static void lanczos3_resize_gray8_band(
+    const uint8_t *src,
+    uint32_t src_w,
+    uint8_t *dst,
+    uint32_t dst_w,
+    const LanczosSpans *rows,
+    const LanczosSpans *cols,
+    uint32_t y_start,
+    uint32_t y_end
+) {
+    float *scratch = (float *)malloc((size_t)src_w * sizeof(float));
+    if (scratch == NULL) return;
+    for (uint32_t y = y_start; y < y_end; ++y) {
+        uint32_t rstart = rows->starts[y];
+        uint32_t rw0 = rows->offsets[y];
+        uint32_t rw1 = rows->offsets[y + 1u];
+        if (rw0 < rw1) {
+            float w0 = rows->weights[rw0];
+            const uint8_t *first = src + (size_t)rstart * (size_t)src_w;
+            for (uint32_t i = 0u; i < src_w; ++i) {
+                scratch[i] = (float)first[i] * w0;
+            }
+            for (uint32_t k = rw0 + 1u; k < rw1; ++k) {
+                float wk = rows->weights[k];
+                const uint8_t *line = src + (size_t)(rstart + (k - rw0)) * (size_t)src_w;
+                for (uint32_t i = 0u; i < src_w; ++i) {
+                    float prod = (float)line[i] * wk;
+                    scratch[i] = scratch[i] + prod;
+                }
+            }
+        } else {
+            memset(scratch, 0, (size_t)src_w * sizeof(float));
+        }
+        uint8_t *out_row = dst + (size_t)y * (size_t)dst_w;
+        for (uint32_t x = 0u; x < dst_w; ++x) {
+            uint32_t cstart = cols->starts[x];
+            uint32_t cw0 = cols->offsets[x];
+            uint32_t cw1 = cols->offsets[x + 1u];
+            float acc = 0.0f;
+            for (uint32_t k = cw0; k < cw1; ++k) {
+                float prod = scratch[cstart + (k - cw0)] * cols->weights[k];
+                acc = acc + prod;
+            }
+            out_row[x] = lanczos_round_clamp_u8(acc);
+        }
+    }
+    free(scratch);
+}
+
+static DWORD WINAPI lanczos_gray8_worker_proc(LPVOID arg) {
+    LanczosThreadJob *j = (LanczosThreadJob *)arg;
+    lanczos3_resize_gray8_band(j->src, j->src_w, j->dst, j->dst_w, j->rows, j->cols, j->y_start, j->y_end);
+    return 0;
+}
+
+int32_t huiyu_sd_resize_lanczos3_gray8(
+    const uint8_t *src,
+    uint32_t src_w,
+    uint32_t src_h,
+    uint8_t *dst,
+    uint32_t dst_w,
+    uint32_t dst_h
+) {
+    if (src == NULL || dst == NULL || src_w == 0u || src_h == 0u || dst_w == 0u || dst_h == 0u) {
+        return -1;
+    }
+    if (src_w == dst_w && src_h == dst_h) {
+        memcpy(dst, src, (size_t)src_w * (size_t)src_h);
+        return 0;
+    }
+    LanczosSpans rows, cols;
+    if (build_lanczos3_spans(src_h, dst_h, &rows) != 0) return -2;
+    if (build_lanczos3_spans(src_w, dst_w, &cols) != 0) {
+        free_lanczos3_spans(&rows);
+        return -2;
+    }
+    uint32_t workers = 1u;
+    if (dst_h >= 256u) {
+        workers = dst_h / 128u;
+        if (workers > 8u) workers = 8u;
+        if (workers < 1u) workers = 1u;
+    }
+    if (workers <= 1u) {
+        lanczos3_resize_gray8_band(src, src_w, dst, dst_w, &rows, &cols, 0u, dst_h);
+    } else {
+        LanczosThreadJob jobs[8];
+        HANDLE threads[7];
+        uint32_t spawned = 0u;
+        for (uint32_t t = 0u; t < workers; ++t) {
+            uint32_t y0 = (uint32_t)(((uint64_t)dst_h * (uint64_t)t) / (uint64_t)workers);
+            uint32_t y1 = (uint32_t)(((uint64_t)dst_h * (uint64_t)(t + 1u)) / (uint64_t)workers);
+            jobs[t].src = src;
+            jobs[t].src_w = src_w;
+            jobs[t].dst = dst;
+            jobs[t].dst_w = dst_w;
+            jobs[t].rows = &rows;
+            jobs[t].cols = &cols;
+            jobs[t].y_start = y0;
+            jobs[t].y_end = y1;
+            if (t > 0u) {
+                HANDLE h = CreateThread(NULL, 0, lanczos_gray8_worker_proc, &jobs[t], 0, NULL);
+                if (h != NULL) {
+                    threads[spawned++] = h;
+                } else {
+                    lanczos3_resize_gray8_band(src, src_w, dst, dst_w, &rows, &cols, y0, y1);
+                }
+            }
+        }
+        lanczos3_resize_gray8_band(src, src_w, dst, dst_w, &rows, &cols, jobs[0].y_start, jobs[0].y_end);
+        if (spawned > 0u) {
+            WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
+            for (uint32_t i = 0u; i < spawned; ++i) CloseHandle(threads[i]);
+        }
+    }
+    free_lanczos3_spans(&cols);
+    free_lanczos3_spans(&rows);
+    return 0;
+}
+
+int32_t huiyu_sd_resize_nearest_gray8(
+    const uint8_t *src,
+    uint32_t src_w,
+    uint32_t src_h,
+    uint8_t *dst,
+    uint32_t dst_w,
+    uint32_t dst_h
+) {
+    if (src == NULL || dst == NULL || src_w == 0u || src_h == 0u || dst_w == 0u || dst_h == 0u) {
+        return -1;
+    }
+    if (src_w == dst_w && src_h == dst_h) {
+        memcpy(dst, src, (size_t)src_w * (size_t)src_h);
+        return 0;
+    }
+    for (uint32_t y = 0u; y < dst_h; ++y) {
+        uint32_t sy = (uint32_t)(((uint64_t)y * (uint64_t)src_h) / (uint64_t)dst_h);
+        const uint8_t *srow = src + (size_t)sy * (size_t)src_w;
+        uint8_t *drow = dst + (size_t)y * (size_t)dst_w;
+        for (uint32_t x = 0u; x < dst_w; ++x) {
+            uint32_t sx = (uint32_t)(((uint64_t)x * (uint64_t)src_w) / (uint64_t)dst_w);
+            drow[x] = srow[sx];
+        }
+    }
+    return 0;
+}
+
+static void compute_fit_dims(uint32_t src_w, uint32_t src_h, uint32_t dst_w, uint32_t dst_h, uint32_t *out_fw, uint32_t *out_fh) {
+    double sx = (double)dst_w / (double)src_w;
+    double sy = (double)dst_h / (double)src_h;
+    double scale = sx < sy ? sx : sy;
+    double fw = round((double)src_w * scale);
+    double fh = round((double)src_h * scale);
+    if (fw < 1.0) fw = 1.0;
+    if (fw > (double)dst_w) fw = (double)dst_w;
+    if (fh < 1.0) fh = 1.0;
+    if (fh > (double)dst_h) fh = (double)dst_h;
+    *out_fw = (uint32_t)fw;
+    *out_fh = (uint32_t)fh;
+}
+
+int32_t huiyu_sd_fit_canvas_rgb8(
+    const uint8_t *src,
+    uint32_t src_w,
+    uint32_t src_h,
+    uint8_t *dst,
+    uint32_t dst_w,
+    uint32_t dst_h
+) {
+    if (src == NULL || dst == NULL || src_w == 0u || src_h == 0u || dst_w == 0u || dst_h == 0u) {
+        return -1;
+    }
+    if (src_w == dst_w && src_h == dst_h) {
+        memcpy(dst, src, (size_t)src_w * (size_t)src_h * 3u);
+        return 0;
+    }
+    uint32_t fw = 0u, fh = 0u;
+    compute_fit_dims(src_w, src_h, dst_w, dst_h, &fw, &fh);
+    if (fw == dst_w && fh == dst_h) {
+        return huiyu_sd_resize_lanczos3_rgb8(src, src_w, src_h, dst, dst_w, dst_h);
+    }
+    uint8_t *fitted = (uint8_t *)malloc((size_t)fw * (size_t)fh * 3u);
+    if (fitted == NULL) return -2;
+    int32_t rc = huiyu_sd_resize_lanczos3_rgb8(src, src_w, src_h, fitted, fw, fh);
+    if (rc != 0) {
+        free(fitted);
+        return rc;
+    }
+    memset(dst, 0, (size_t)dst_w * (size_t)dst_h * 3u);
+    uint32_t left = (dst_w - fw) / 2u;
+    uint32_t top = (dst_h - fh) / 2u;
+    for (uint32_t y = 0u; y < fh; ++y) {
+        memcpy(
+            dst + ((size_t)(top + y) * (size_t)dst_w + (size_t)left) * 3u,
+            fitted + (size_t)y * (size_t)fw * 3u,
+            (size_t)fw * 3u
+        );
+    }
+    free(fitted);
+    return 0;
+}
+
+#if defined(_M_X64) || defined(__x86_64__)
+HUIYU_TARGET_AVX2
+static void dilate_band_avx2(
+    const uint8_t *cur, uint8_t *nxt,
+    uint32_t width, uint32_t height,
+    uint32_t min_x, uint32_t max_x,
+    uint32_t y_start, uint32_t y_end
+) {
+    for (uint32_t y = y_start; y <= y_end; ++y) {
+        const uint8_t *row = cur + (size_t)y * (size_t)width;
+        const uint8_t *up = y > 0u ? (cur + (size_t)(y - 1u) * (size_t)width) : row;
+        const uint8_t *dn = (y + 1u < height) ? (cur + (size_t)(y + 1u) * (size_t)width) : row;
+        uint8_t *out = nxt + (size_t)y * (size_t)width;
+        uint32_t x = min_x;
+        if (x == 0u) {
+            uint8_t v = row[0];
+            if (width > 1u && row[1] > v) v = row[1];
+            if (up[0] > v) v = up[0];
+            if (dn[0] > v) v = dn[0];
+            out[0] = v;
+            x = 1u;
+        }
+        uint32_t vec_limit = (max_x + 1u < width) ? (max_x + 1u) : (width > 0u ? width - 1u : 0u);
+        while (x + 32u <= vec_limit) {
+            __m256i vc = _mm256_loadu_si256((const __m256i *)(row + x));
+            __m256i vl = _mm256_loadu_si256((const __m256i *)(row + x - 1u));
+            __m256i vr = _mm256_loadu_si256((const __m256i *)(row + x + 1u));
+            __m256i vu = _mm256_loadu_si256((const __m256i *)(up + x));
+            __m256i vd = _mm256_loadu_si256((const __m256i *)(dn + x));
+            __m256i m = _mm256_max_epu8(_mm256_max_epu8(vc, _mm256_max_epu8(vl, vr)), _mm256_max_epu8(vu, vd));
+            _mm256_storeu_si256((__m256i *)(out + x), m);
+            x += 32u;
+        }
+        for (; x <= max_x; ++x) {
+            uint8_t v = row[x];
+            if (x > 0u && row[x - 1u] > v) v = row[x - 1u];
+            if (x + 1u < width && row[x + 1u] > v) v = row[x + 1u];
+            if (up[x] > v) v = up[x];
+            if (dn[x] > v) v = dn[x];
+            out[x] = v;
+        }
+    }
+}
+#endif
+
+static void dilate_band_scalar(
+    const uint8_t *cur, uint8_t *nxt,
+    uint32_t width, uint32_t height,
+    uint32_t min_x, uint32_t max_x,
+    uint32_t y_start, uint32_t y_end
+) {
+    for (uint32_t y = y_start; y <= y_end; ++y) {
+        const uint8_t *row = cur + (size_t)y * (size_t)width;
+        const uint8_t *up = y > 0u ? (cur + (size_t)(y - 1u) * (size_t)width) : row;
+        const uint8_t *dn = (y + 1u < height) ? (cur + (size_t)(y + 1u) * (size_t)width) : row;
+        uint8_t *out = nxt + (size_t)y * (size_t)width;
+        for (uint32_t x = min_x; x <= max_x; ++x) {
+            uint8_t v = row[x];
+            if (x > 0u && row[x - 1u] > v) v = row[x - 1u];
+            if (x + 1u < width && row[x + 1u] > v) v = row[x + 1u];
+            if (up[x] > v) v = up[x];
+            if (dn[x] > v) v = dn[x];
+            out[x] = v;
+        }
+    }
+}
+
+typedef struct {
+    const uint8_t *cur;
+    uint8_t *nxt;
+    uint32_t width, height, min_x, max_x, y_start, y_end;
+    int use_avx2;
+} DilateBandJob;
+
+static DWORD WINAPI dilate_band_worker(LPVOID arg) {
+    DilateBandJob *j = (DilateBandJob *)arg;
+#if defined(_M_X64) || defined(__x86_64__)
+    if (j->use_avx2) {
+        dilate_band_avx2(j->cur, j->nxt, j->width, j->height, j->min_x, j->max_x, j->y_start, j->y_end);
+        return 0;
+    }
+#endif
+    dilate_band_scalar(j->cur, j->nxt, j->width, j->height, j->min_x, j->max_x, j->y_start, j->y_end);
+    return 0;
+}
+
+int32_t huiyu_sd_dilate_mask_gray8(
+    const uint8_t *src,
+    uint8_t *dst,
+    uint32_t width,
+    uint32_t height,
+    uint32_t passes
+) {
+    if (src == NULL || dst == NULL || width == 0u || height == 0u) return -1;
+    size_t n = (size_t)width * (size_t)height;
+    if (passes == 0u) {
+        if (dst != src) memcpy(dst, src, n);
+        return 0;
+    }
+    uint32_t min_x = width, max_x = 0u, min_y = height, max_y = 0u;
+    for (uint32_t y = 0u; y < height; ++y) {
+        const uint8_t *row = src + (size_t)y * (size_t)width;
+        for (uint32_t x = 0u; x < width; ++x) {
+            if (row[x] != 0u) {
+                if (x < min_x) min_x = x;
+                if (x > max_x) max_x = x;
+                if (y < min_y) min_y = y;
+                if (y > max_y) max_y = y;
+            }
+        }
+    }
+    if (min_x > max_x) {
+        memset(dst, 0, n);
+        return 0;
+    }
+    uint8_t *cur = (uint8_t *)malloc(n);
+    uint8_t *nxt = (uint8_t *)malloc(n);
+    if (cur == NULL || nxt == NULL) {
+        free(cur);
+        free(nxt);
+        return -2;
+    }
+    memcpy(cur, src, n);
+    memset(nxt, 0, n);
+    int use_avx2 = huiyu_cpu_has_avx2();
+    for (uint32_t p = 0u; p < passes; ++p) {
+        if (min_x > 0u) min_x -= 1u;
+        if (min_y > 0u) min_y -= 1u;
+        if (max_x + 1u < width) max_x += 1u;
+        if (max_y + 1u < height) max_y += 1u;
+        uint32_t span_h = max_y - min_y + 1u;
+        uint32_t span_w = max_x - min_x + 1u;
+        uint32_t workers = ((uint64_t)span_h * (uint64_t)span_w >= 262144ULL && span_h >= 128u) ? 4u : 1u;
+        if (workers <= 1u) {
+            DilateBandJob j = { cur, nxt, width, height, min_x, max_x, min_y, max_y, use_avx2 };
+            dilate_band_worker(&j);
+        } else {
+            DilateBandJob jobs[4];
+            HANDLE threads[3];
+            uint32_t spawned = 0u;
+            for (uint32_t t = 0u; t < workers; ++t) {
+                uint32_t y0 = min_y + (uint32_t)(((uint64_t)span_h * t) / workers);
+                uint32_t y1 = min_y + (uint32_t)(((uint64_t)span_h * (t + 1u)) / workers) - 1u;
+                jobs[t] = (DilateBandJob){ cur, nxt, width, height, min_x, max_x, y0, y1, use_avx2 };
+                if (t > 0u) {
+                    HANDLE h = CreateThread(NULL, 0, dilate_band_worker, &jobs[t], 0, NULL);
+                    if (h) threads[spawned++] = h;
+                    else dilate_band_worker(&jobs[t]);
+                }
+            }
+            dilate_band_worker(&jobs[0]);
+            if (spawned > 0u) {
+                WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
+                for (uint32_t i = 0u; i < spawned; ++i) CloseHandle(threads[i]);
+            }
+        }
+        uint8_t *tmp = cur;
+        cur = nxt;
+        nxt = tmp;
+    }
+    memcpy(dst, cur, n);
+    free(cur);
+    free(nxt);
+    return 0;
+}
+
+int32_t huiyu_sd_prepare_manual_mask_gray8(
+    const uint8_t *mask_rgb,
+    uint32_t mask_w,
+    uint32_t mask_h,
+    uint32_t target_w,
+    uint32_t target_h,
+    uint32_t grow,
+    uint8_t *dst_mask
+) {
+    if (mask_rgb == NULL || dst_mask == NULL || mask_w == 0u || mask_h == 0u || target_w == 0u || target_h == 0u) {
+        return -1;
+    }
+    size_t src_n = (size_t)mask_w * (size_t)mask_h;
+    uint8_t *red = (uint8_t *)malloc(src_n);
+    if (red == NULL) return -2;
+    for (size_t i = 0; i < src_n; ++i) {
+        red[i] = mask_rgb[i * 3u];
+    }
+    size_t dst_n = (size_t)target_w * (size_t)target_h;
+    uint8_t *fitted_canvas = (uint8_t *)malloc(dst_n);
+    if (fitted_canvas == NULL) {
+        free(red);
+        return -2;
+    }
+    if (mask_w == target_w && mask_h == target_h) {
+        memcpy(fitted_canvas, red, dst_n);
+    } else {
+        uint32_t fw = 0u, fh = 0u;
+        compute_fit_dims(mask_w, mask_h, target_w, target_h, &fw, &fh);
+        if (fw == target_w && fh == target_h) {
+            int32_t rc = huiyu_sd_resize_lanczos3_gray8(red, mask_w, mask_h, fitted_canvas, target_w, target_h);
+            if (rc != 0) {
+                free(red);
+                free(fitted_canvas);
+                return rc;
+            }
+        } else {
+            uint8_t *small = (uint8_t *)malloc((size_t)fw * (size_t)fh);
+            if (small == NULL) {
+                free(red);
+                free(fitted_canvas);
+                return -2;
+            }
+            int32_t rc = huiyu_sd_resize_lanczos3_gray8(red, mask_w, mask_h, small, fw, fh);
+            if (rc != 0) {
+                free(small);
+                free(red);
+                free(fitted_canvas);
+                return rc;
+            }
+            memset(fitted_canvas, 0, dst_n);
+            uint32_t left = (target_w - fw) / 2u;
+            uint32_t top = (target_h - fh) / 2u;
+            for (uint32_t y = 0u; y < fh; ++y) {
+                memcpy(
+                    fitted_canvas + (size_t)(top + y) * (size_t)target_w + (size_t)left,
+                    small + (size_t)y * (size_t)fw,
+                    (size_t)fw
+                );
+            }
+            free(small);
+        }
+    }
+    free(red);
+    int32_t rc = huiyu_sd_dilate_mask_gray8(fitted_canvas, dst_mask, target_w, target_h, grow);
+    free(fitted_canvas);
+    return rc;
+}
+
+typedef struct {
+    const uint8_t *gen;
+    const uint8_t *ref;
+    const uint8_t *mask;
+    uint8_t *dst;
+    uint32_t width, y_start, y_end;
+} CompositeBandJob;
+
+static DWORD WINAPI composite_inpaint_worker(LPVOID arg) {
+    CompositeBandJob *j = (CompositeBandJob *)arg;
+    size_t row_bytes = (size_t)j->width * 3u;
+    for (uint32_t y = j->y_start; y < j->y_end; ++y) {
+        const uint8_t *mrow = j->mask + (size_t)y * (size_t)j->width;
+        const uint8_t *grow_p = j->gen + (size_t)y * row_bytes;
+        const uint8_t *rrow = j->ref + (size_t)y * row_bytes;
+        uint8_t *drow = j->dst + (size_t)y * row_bytes;
+        int all_zero = 1;
+        int all_full = 1;
+        for (uint32_t x = 0u; x < j->width; ++x) {
+            uint8_t a = mrow[x];
+            if (a != 0u) all_zero = 0;
+            if (a != 255u) all_full = 0;
+            if (!all_zero && !all_full) break;
+        }
+        if (all_zero) {
+            if (drow != rrow) memcpy(drow, rrow, row_bytes);
+            continue;
+        }
+        if (all_full) {
+            if (drow != grow_p) memcpy(drow, grow_p, row_bytes);
+            continue;
+        }
+        for (uint32_t x = 0u; x < j->width; ++x) {
+            uint32_t a = (uint32_t)mrow[x];
+            size_t off = (size_t)x * 3u;
+            if (a == 0u) {
+                drow[off + 0u] = rrow[off + 0u];
+                drow[off + 1u] = rrow[off + 1u];
+                drow[off + 2u] = rrow[off + 2u];
+            } else if (a == 255u) {
+                drow[off + 0u] = grow_p[off + 0u];
+                drow[off + 1u] = grow_p[off + 1u];
+                drow[off + 2u] = grow_p[off + 2u];
+            } else {
+                uint32_t inv = 255u - a;
+                // Exact `/255` identity for 0..65534 eliminating hardware integer division: (x + 1 + (x >> 8)) >> 8
+                uint32_t t0 = (uint32_t)grow_p[off + 0u] * a + (uint32_t)rrow[off + 0u] * inv + 127u;
+                uint32_t t1 = (uint32_t)grow_p[off + 1u] * a + (uint32_t)rrow[off + 1u] * inv + 127u;
+                uint32_t t2 = (uint32_t)grow_p[off + 2u] * a + (uint32_t)rrow[off + 2u] * inv + 127u;
+                drow[off + 0u] = (uint8_t)((t0 + 1u + (t0 >> 8u)) >> 8u);
+                drow[off + 1u] = (uint8_t)((t1 + 1u + (t1 >> 8u)) >> 8u);
+                drow[off + 2u] = (uint8_t)((t2 + 1u + (t2 >> 8u)) >> 8u);
+            }
+        }
+    }
+    return 0;
+}
+
+int32_t huiyu_sd_composite_inpaint_rgb8(
+    const uint8_t *generated_rgb,
+    const uint8_t *reference_rgb,
+    const uint8_t *mask_gray,
+    uint32_t width,
+    uint32_t height,
+    uint8_t *dst_rgb
+) {
+    if (generated_rgb == NULL || reference_rgb == NULL || mask_gray == NULL || dst_rgb == NULL || width == 0u || height == 0u) {
+        return -1;
+    }
+    uint32_t workers = (height >= 256u && (uint64_t)width * (uint64_t)height >= 262144ULL) ? 4u : 1u;
+    if (workers <= 1u) {
+        CompositeBandJob j = { generated_rgb, reference_rgb, mask_gray, dst_rgb, width, 0u, height };
+        composite_inpaint_worker(&j);
+        return 0;
+    }
+    CompositeBandJob jobs[4];
+    HANDLE threads[3];
+    uint32_t spawned = 0u;
+    for (uint32_t t = 0u; t < workers; ++t) {
+        uint32_t y0 = (uint32_t)(((uint64_t)height * t) / workers);
+        uint32_t y1 = (uint32_t)(((uint64_t)height * (t + 1u)) / workers);
+        jobs[t] = (CompositeBandJob){ generated_rgb, reference_rgb, mask_gray, dst_rgb, width, y0, y1 };
+        if (t > 0u) {
+            HANDLE h = CreateThread(NULL, 0, composite_inpaint_worker, &jobs[t], 0, NULL);
+            if (h) threads[spawned++] = h;
+            else composite_inpaint_worker(&jobs[t]);
+        }
+    }
+    composite_inpaint_worker(&jobs[0]);
+    if (spawned > 0u) {
+        WaitForMultipleObjects(spawned, threads, TRUE, INFINITE);
+        for (uint32_t i = 0u; i < spawned; ++i) CloseHandle(threads[i]);
+    }
+    return 0;
+}
+
+// --- Native GPU/CPU Pixel Upscaler (MoSR 2x/4x & ESRGAN 4x via sd_upscaler_create) ---
+
+typedef struct {
+    SdApi api;
+    void *upscaler;
+    int32_t scale;
+} HuiyuSdUpscaler;
+
+static INIT_ONCE g_upscaler_dll_once = INIT_ONCE_STATIC_INIT;
+static HMODULE g_upscaler_sd_dll = NULL;
+static SdApi g_upscaler_api;
+static int g_upscaler_loaded_backends = 0;
+static char g_upscaler_loaded_dir[MAX_PATH] = "";
+
+static int ensure_upscaler_dll(const char *runtime_dir, const char *backend, uint8_t *err_buf, int32_t err_cap) {
+    if (g_upscaler_sd_dll == NULL) {
+        char path_ggml[MAX_PATH];
+        char path_cpu[MAX_PATH];
+        char path_accel[MAX_PATH];
+        char path_sd[MAX_PATH];
+
+        snprintf(path_ggml, sizeof(path_ggml), "%s\\ggml.dll", runtime_dir);
+        normalize_slashes(path_ggml);
+        snprintf(path_cpu, sizeof(path_cpu), "%s\\ggml-cpu-haswell.dll", runtime_dir);
+        normalize_slashes(path_cpu);
+        if (!file_exists_a(path_cpu)) {
+            snprintf(path_cpu, sizeof(path_cpu), "%s\\ggml-cpu-x64.dll", runtime_dir);
+            normalize_slashes(path_cpu);
+        }
+        if (!file_exists_a(path_cpu)) {
+            snprintf(path_cpu, sizeof(path_cpu), "%s\\ggml-cpu.dll", runtime_dir);
+            normalize_slashes(path_cpu);
+        }
+        const char *accel_name = (strncmp(backend, "vulkan", 6) == 0) ? "ggml-vulkan.dll" : "ggml-cuda.dll";
+        snprintf(path_accel, sizeof(path_accel), "%s\\%s", runtime_dir, accel_name);
+        normalize_slashes(path_accel);
+        snprintf(path_sd, sizeof(path_sd), "%s\\stable-diffusion.dll", runtime_dir);
+        normalize_slashes(path_sd);
+
+        HMODULE ggml = load_pinned_dll(path_ggml);
+        if (ggml == NULL) { copy_err("failed to load ggml.dll for upscaler", err_buf, err_cap); return -2; }
+        typedef void *(*ggml_backend_load_fn)(const char *);
+        ggml_backend_load_fn backend_load = (ggml_backend_load_fn)(void *)GetProcAddress(ggml, "ggml_backend_load");
+        if (backend_load != NULL && !g_upscaler_loaded_backends) {
+            if (file_exists_a(path_cpu)) { load_pinned_dll(path_cpu); backend_load(path_cpu); }
+            if (file_exists_a(path_accel)) { load_pinned_dll(path_accel); backend_load(path_accel); }
+            g_upscaler_loaded_backends = 1;
+        }
+        HMODULE sd = load_pinned_dll(path_sd);
+        if (sd == NULL) { copy_err("failed to load stable-diffusion.dll for upscaler", err_buf, err_cap); return -3; }
+        memset(&g_upscaler_api, 0, sizeof(g_upscaler_api));
+        if (load_sd_api(sd, &g_upscaler_api, err_buf, err_cap) != 0) {
+            return -4;
+        }
+        g_upscaler_sd_dll = sd;
+        snprintf(g_upscaler_loaded_dir, sizeof(g_upscaler_loaded_dir), "%s", runtime_dir);
+    }
+    if (g_upscaler_api.sd_upscaler_create == NULL || g_upscaler_api.sd_upscale == NULL ||
+        g_upscaler_api.sd_upscaler_opt_create == NULL || g_upscaler_api.sd_upscale_opt_create == NULL ||
+        g_upscaler_api.sd_upscaler_get_scale == NULL || g_upscaler_api.sd_upscaler_free == NULL) {
+        copy_err("stable-diffusion.dll missing sd_upscaler_* C ABI symbols", err_buf, err_cap);
+        return -5;
+    }
+    return 0;
+}
+
+int32_t huiyu_sd_upscaler_open(
+    const char *runtime_dir,
+    const char *backend,
+    const char *model_path,
+    int32_t tile_size,
+    int32_t conv_direct,
+    uint64_t *out_handle,
+    int32_t *out_scale,
+    uint8_t *err_buf,
+    int32_t err_cap
+) {
+    if (runtime_dir == NULL || backend == NULL || model_path == NULL || out_handle == NULL || out_scale == NULL) {
+        copy_err("null argument to huiyu_sd_upscaler_open", err_buf, err_cap);
+        return -1;
+    }
+    *out_handle = 0;
+    *out_scale = 0;
+    int rc = ensure_upscaler_dll(runtime_dir, backend, err_buf, err_cap);
+    if (rc != 0) return rc;
+
+    void *opt = g_upscaler_api.sd_upscaler_opt_create();
+    if (opt == NULL) { copy_err("sd_upscaler_opt_create failed", err_buf, err_cap); return -6; }
+    char norm_model[MAX_PATH];
+    snprintf(norm_model, sizeof(norm_model), "%s", model_path);
+    normalize_slashes(norm_model);
+
+    int32_t st = g_upscaler_api.sd_opt_set_string(opt, "model_path", norm_model);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "backend", backend);
+    if (st == SD_STATUS_OK && tile_size > 0) st = g_upscaler_api.sd_opt_set_int(opt, "tile_size", (int64_t)tile_size);
+    if (st == SD_STATUS_OK && conv_direct != 0) st = g_upscaler_api.sd_opt_set_bool(opt, "conv_direct", true);
+    if (st != SD_STATUS_OK) {
+        const char *m = g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "sd_upscaler opt setup failed", err_buf, err_cap);
+        g_upscaler_api.sd_opt_free(opt);
+        return -7;
+    }
+    void *up = NULL;
+    st = g_upscaler_api.sd_upscaler_create(opt, &up);
+    g_upscaler_api.sd_opt_free(opt);
+    if (st != SD_STATUS_OK || up == NULL) {
+        const char *m = g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "sd_upscaler_create failed", err_buf, err_cap);
+        return -8;
+    }
+    int32_t scale = g_upscaler_api.sd_upscaler_get_scale(up);
+    if (scale != 2 && scale != 4) {
+        g_upscaler_api.sd_upscaler_free(up);
+        copy_err("unsupported upscaler scale (expected 2x or 4x)", err_buf, err_cap);
+        return -9;
+    }
+    HuiyuSdUpscaler *wrap = (HuiyuSdUpscaler *)calloc(1, sizeof(HuiyuSdUpscaler));
+    if (wrap == NULL) {
+        g_upscaler_api.sd_upscaler_free(up);
+        copy_err("oom allocating upscaler wrapper", err_buf, err_cap);
+        return -10;
+    }
+    wrap->api = g_upscaler_api;
+    wrap->upscaler = up;
+    wrap->scale = scale;
+    *out_handle = (uint64_t)(uintptr_t)wrap;
+    *out_scale = scale;
+    return 0;
+}
+
+int32_t huiyu_sd_upscaler_run(
+    uint64_t handle,
+    const uint8_t *rgb_in,
+    uint32_t width,
+    uint32_t height,
+    uint8_t *out_rgb,
+    uint64_t out_cap,
+    uint32_t *out_w,
+    uint32_t *out_h,
+    uint64_t *out_ms,
+    uint8_t *err_buf,
+    int32_t err_cap
+) {
+    if (handle == 0 || rgb_in == NULL || out_rgb == NULL || out_w == NULL || out_h == NULL || width == 0 || height == 0) {
+        copy_err("invalid argument to huiyu_sd_upscaler_run", err_buf, err_cap);
+        return -1;
+    }
+    HuiyuSdUpscaler *wrap = (HuiyuSdUpscaler *)(uintptr_t)handle;
+    LARGE_INTEGER freq, t0, t1;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&t0);
+
+    int64_t shape[3] = { 3, (int64_t)width, (int64_t)height };
+    size_t in_bytes = (size_t)width * (size_t)height * 3u;
+    void *tensor = wrap->api.sd_tensor_create(1, 3, shape, rgb_in, in_bytes);
+    if (tensor == NULL) { copy_err("sd_tensor_create failed", err_buf, err_cap); return -2; }
+
+    void *opt = wrap->api.sd_upscale_opt_create();
+    if (opt == NULL) { wrap->api.sd_tensor_free(tensor); copy_err("sd_upscale_opt_create failed", err_buf, err_cap); return -3; }
+
+    int32_t st = wrap->api.sd_opt_set_tensor(opt, "image", tensor);
+    wrap->api.sd_tensor_free(tensor);
+    if (st != SD_STATUS_OK) {
+        wrap->api.sd_opt_free(opt);
+        copy_err("sd_opt_set_tensor(image) failed", err_buf, err_cap);
+        return -4;
+    }
+    void *result = NULL;
+    st = wrap->api.sd_upscale(wrap->upscaler, opt, &result);
+    wrap->api.sd_opt_free(opt);
+    if (st != SD_STATUS_OK || result == NULL) {
+        const char *m = wrap->api.sd_get_last_error();
+        copy_err(m ? m : "sd_upscale failed", err_buf, err_cap);
+        if (result != NULL) wrap->api.sd_result_free(result);
+        return -5;
+    }
+    if (wrap->api.sd_result_get_image_count(result) < 1) {
+        wrap->api.sd_result_free(result);
+        copy_err("sd_upscale returned 0 images", err_buf, err_cap);
+        return -6;
+    }
+    const void *img = wrap->api.sd_result_get_image(result, 0);
+    if (img == NULL || wrap->api.sd_tensor_rank(img) != 3) {
+        wrap->api.sd_result_free(result);
+        copy_err("sd_upscale returned invalid tensor rank", err_buf, err_cap);
+        return -7;
+    }
+    uint32_t rw = (uint32_t)wrap->api.sd_tensor_dim(img, 1);
+    uint32_t rh = (uint32_t)wrap->api.sd_tensor_dim(img, 2);
+    size_t rbytes = wrap->api.sd_tensor_byte_size(img);
+    const void *rdata = wrap->api.sd_tensor_data(img);
+    if (rdata == NULL || rbytes != (size_t)rw * (size_t)rh * 3u || (uint64_t)rbytes > out_cap) {
+        wrap->api.sd_result_free(result);
+        copy_err("sd_upscale output buffer mismatch", err_buf, err_cap);
+        return -8;
+    }
+    memcpy(out_rgb, rdata, rbytes);
+    wrap->api.sd_result_free(result);
+
+    QueryPerformanceCounter(&t1);
+    *out_w = rw;
+    *out_h = rh;
+    if (out_ms != NULL && freq.QuadPart > 0) {
+        *out_ms = (uint64_t)(((t1.QuadPart - t0.QuadPart) * 1000LL) / freq.QuadPart);
+    }
+    return 0;
+}
+
+int32_t huiyu_sd_upscaler_close(uint64_t handle) {
+    if (handle == 0) return 0;
+    HuiyuSdUpscaler *wrap = (HuiyuSdUpscaler *)(uintptr_t)handle;
+    if (wrap->upscaler != NULL && wrap->api.sd_upscaler_free != NULL) {
+        wrap->api.sd_upscaler_free(wrap->upscaler);
+    }
+    free(wrap);
+    return 0;
+}
+
+int32_t huiyu_sd_probe_capabilities(const char *runtime_dir, uint32_t *out_flags) {
+    if (runtime_dir == NULL || out_flags == NULL) return -1;
+    uint32_t flags = 0u;
+    char buf[MAX_PATH];
+    snprintf(buf, sizeof(buf), "%s\\ggml-cuda.dll", runtime_dir);
+    normalize_slashes(buf);
+    if (file_exists_a(buf)) flags |= 0x01u;
+
+    snprintf(buf, sizeof(buf), "%s\\ggml-vulkan.dll", runtime_dir);
+    normalize_slashes(buf);
+    if (file_exists_a(buf)) flags |= 0x02u;
+
+    snprintf(buf, sizeof(buf), "%s\\stable-diffusion.dll", runtime_dir);
+    normalize_slashes(buf);
+    if (file_exists_a(buf)) {
+        flags |= 0x04u;
+        HMODULE lib = LoadLibraryExA(buf, NULL, DONT_RESOLVE_DLL_REFERENCES);
+        if (lib != NULL) {
+            if (GetProcAddress(lib, "sd_upscaler_create") != NULL) flags |= 0x08u;
+            if (GetProcAddress(lib, "sd_opt_set_tensors") != NULL) flags |= 0x10u;
+            if (GetProcAddress(lib, "sd_generate_video") != NULL) flags |= 0x20u;
+            if (GetProcAddress(lib, "sd_dgl_run") != NULL) flags |= 0x40u;
+            if (GetProcAddress(lib, "sd_dgl_check") != NULL) flags |= 0x80u;
+            FreeLibrary(lib);
+        }
+    }
+    *out_flags = flags;
+    return 0;
+}
+
+// --- SeedVR2 7B INT8 Native DGL Image & Video Super-Resolution (zero Python) ---
+
+typedef struct {
+    char paths[4][MAX_PATH];
+} SeedVr2AllowCtx;
+
+static bool c_seedvr2_allow_file(const char *path, int32_t action, void *user_data) {
+    if (path == NULL || user_data == NULL || (action != 0 && action != 1 && action != 2)) {
+        return false;
+    }
+    SeedVr2AllowCtx *ctx = (SeedVr2AllowCtx *)user_data;
+    char cand[MAX_PATH];
+    normalize_allow_path(path, cand, sizeof(cand));
+    for (int i = 0; i < 4; ++i) {
+        if (ctx->paths[i][0] != '\0' && strcmp(cand, ctx->paths[i]) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+static void dgl_escape_str(const char *src, char *dst, size_t cap) {
+    size_t out = 0;
+    if (src == NULL || dst == NULL || cap == 0) return;
+    for (size_t i = 0; src[i] != '\0' && out + 3 < cap; ++i) {
+        char c = src[i];
+        if (c == '\\') {
+            dst[out++] = '/';
+        } else if (c == '"') {
+            dst[out++] = '\\';
+            dst[out++] = '"';
+        } else if ((unsigned char)c >= 0x20) {
+            dst[out++] = c;
+        }
+    }
+    dst[out] = '\0';
+}
+
+int32_t huiyu_sd_seedvr2_dgl(
+    const char *runtime_dir,
+    const char *backend,
+    const char *dit_path,
+    const char *vae_path,
+    const char *input_path,
+    const char *output_path,
+    int32_t is_video,
+    int32_t scale_factor,
+    int32_t window_size,
+    int32_t fps,
+    int64_t seed,
+    int32_t check_only,
+    uint64_t *out_ms,
+    uint8_t *err_buf,
+    int32_t err_cap
+) {
+    if (out_ms) *out_ms = 0;
+    if (runtime_dir == NULL || backend == NULL || dit_path == NULL || vae_path == NULL ||
+        input_path == NULL || output_path == NULL) {
+        copy_err("null argument to huiyu_sd_seedvr2_dgl", err_buf, err_cap);
+        return -1;
+    }
+    int rc = ensure_upscaler_dll(runtime_dir, backend, err_buf, err_cap);
+    if (rc != 0) return rc;
+    if (g_upscaler_api.sd_dgl_check == NULL || g_upscaler_api.sd_dgl_run == NULL ||
+        g_upscaler_api.sd_dgl_ctx_create_once == NULL || g_upscaler_api.sd_dgl_ctx_free == NULL) {
+        copy_err("stable-diffusion.dll lacks sd_dgl_* SeedVR2 API symbols", err_buf, err_cap);
+        return -20;
+    }
+
+    int factor = (scale_factor == 4) ? 4 : 2;
+    int win = (window_size >= 1 && window_size <= 33) ? window_size : (is_video ? 1 : 5);
+    int vid_fps = (fps >= 1 && fps <= 120) ? fps : 24;
+    const char *rng_kind = (strncmp(backend, "vulkan", 6) == 0) ? "std_default" : "cuda";
+
+    char e_dit[MAX_PATH * 2], e_vae[MAX_PATH * 2], e_in[MAX_PATH * 2], e_out[MAX_PATH * 2];
+    dgl_escape_str(dit_path, e_dit, sizeof(e_dit));
+    dgl_escape_str(vae_path, e_vae, sizeof(e_vae));
+    dgl_escape_str(input_path, e_in, sizeof(e_in));
+    dgl_escape_str(output_path, e_out, sizeof(e_out));
+
+    char dgl[8192];
+    int n = 0;
+    if (is_video) {
+        n = snprintf(
+            dgl, sizeof(dgl),
+            "# version: 0.0.0\n"
+            "var {\n"
+            "    dit_path = \"%s\"\n"
+            "    vae_path = \"%s\"\n"
+            "    input_path = \"%s\"\n"
+            "    output_path = \"%s\"\n"
+            "    seed = %lld\n"
+            "    fps = %d\n"
+            "    window_size = %d\n"
+            "    factor = %d\n"
+            "}\n"
+            "fn prepare_seedvr2_frames(frames, width, height, count) {\n"
+            "    aligned_width = math::ceil_div(width, 16) * 16\n"
+            "    aligned_height = math::ceil_div(height, 16) * 16\n"
+            "    padded_count = math::ceil_div(count - 1, 4) * 4 + 1\n"
+            "    planar = tensor::permute(tensor::cast(frames, \"f32\"), axes = [1, 2, 3, 0])\n"
+            "    pixels = tensor::div(planar, 255.0)\n"
+            "    scaled = tensor::clamp(tensor::interpolate(pixels, [width, height], mode = \"bicubic\"), min = 0, max = 1)\n"
+            "    padded = tensor::pad(scaled, [0, aligned_width - width, 0, aligned_height - height])\n"
+            "    tail = tensor::full([padded_count - count], count - 1, dtype = \"i64\")\n"
+            "    indices = tensor::concat([tensor::arange(0, count), tail], axis = 0)\n"
+            "    extended = tensor::index_select(padded, axis = 2, indices = indices)\n"
+            "    return tensor::reshape(extended, [aligned_width, aligned_height, padded_count, 3, 1])\n"
+            "}\n"
+            "fn upscale_window(frames, dit, vae, embedding, factor, rng) {\n"
+            "    shape = tensor::shape(frames)\n"
+            "    width = shape[1] * factor\n"
+            "    height = shape[2] * factor\n"
+            "    count = shape[3]\n"
+            "    pixels = prepare_seedvr2_frames(frames, width, height, count)\n"
+            "    encoded = vae_encode(vae, pixels, rng = rng, posterior = \"mode\")\n"
+            "    condition_latent = vae_to_dit_latents(vae, encoded)\n"
+            "    encoded_shape = tensor::shape(encoded)\n"
+            "    mask_shape = [encoded_shape[0], encoded_shape[1], encoded_shape[2], 1, encoded_shape[4]]\n"
+            "    mask = tensor::full(mask_shape, 1)\n"
+            "    condition = { crossattn = embedding, concat = tensor::concat([condition_latent, mask], axis = 3) }\n"
+            "    noise = tensor::randn_like(condition_latent, rng = rng)\n"
+            "    sigmas = tensor::vector([1.0, 0.0])\n"
+            "    sampling_predictor = predictor(dit, condition)\n"
+            "    latent = sample(noise, sigmas, predict = sampling_predictor, method = \"euler\", rng = rng)\n"
+            "    decoded = vae_decode(vae, dit_to_vae_latents(vae, latent), dtype = \"f32\")\n"
+            "    cropped = tensor::crop(decoded, axes = [0, 1, 2], start = [0, 0, 0], size = [width, height, count])\n"
+            "    planar = tensor::reshape(cropped, [width, height, count, 3])\n"
+            "    output = tensor::cast(tensor::mul(tensor::permute(planar, axes = [3, 0, 1, 2]), 255.0), \"u8\")\n"
+            "    return output\n"
+            "}\n"
+            "fn main() {\n"
+            "    dit = load_dit(dit_path)\n"
+            "    vae = load_vae(vae_path)\n"
+            "    clip = video::load(input_path, fps_num = fps)\n"
+            "    rng = make_rng(\"%s\", seed = seed)\n"
+            "    embedding = seedvr2::positive_embedding(dit)\n"
+            "    windows = video::split_windows(clip.video.frames, size = window_size)\n"
+            "    upscaled = map(windows, process = upscale_window, dit = dit, vae = vae, embedding = embedding, factor = factor, rng = rng)\n"
+            "    output = video::join_windows(upscaled)\n"
+            "    video::save(output_path, {frames = output, fps_num = clip.video.fps_num, fps_den = clip.video.fps_den}, audio = clip.audio)\n"
+            "    return {output_path = output_path}\n"
+            "}\n",
+            e_dit, e_vae, e_in, e_out, (long long)seed, vid_fps, win, factor, rng_kind
+        );
+    } else {
+        n = snprintf(
+            dgl, sizeof(dgl),
+            "# version: 0.0.0\n"
+            "var {\n"
+            "    dit_path = \"%s\"\n"
+            "    vae_path = \"%s\"\n"
+            "    input_path = \"%s\"\n"
+            "    output_path = \"%s\"\n"
+            "    seed = %lld\n"
+            "    window_size = %d\n"
+            "    factor = %d\n"
+            "}\n"
+            "fn prepare_seedvr2_frames(frames, width, height, count) {\n"
+            "    aligned_width = math::ceil_div(width, 16) * 16\n"
+            "    aligned_height = math::ceil_div(height, 16) * 16\n"
+            "    padded_count = math::ceil_div(count - 1, 4) * 4 + 1\n"
+            "    planar = tensor::permute(tensor::cast(frames, \"f32\"), axes = [1, 2, 3, 0])\n"
+            "    pixels = tensor::div(planar, 255.0)\n"
+            "    scaled = tensor::clamp(tensor::interpolate(pixels, [width, height], mode = \"bicubic\"), min = 0, max = 1)\n"
+            "    padded = tensor::pad(scaled, [0, aligned_width - width, 0, aligned_height - height])\n"
+            "    tail = tensor::full([padded_count - count], count - 1, dtype = \"i64\")\n"
+            "    indices = tensor::concat([tensor::arange(0, count), tail], axis = 0)\n"
+            "    extended = tensor::index_select(padded, axis = 2, indices = indices)\n"
+            "    return tensor::reshape(extended, [aligned_width, aligned_height, padded_count, 3, 1])\n"
+            "}\n"
+            "fn upscale_window(frames, dit, vae, embedding, factor, rng) {\n"
+            "    shape = tensor::shape(frames)\n"
+            "    width = shape[1] * factor\n"
+            "    height = shape[2] * factor\n"
+            "    count = shape[3]\n"
+            "    pixels = prepare_seedvr2_frames(frames, width, height, count)\n"
+            "    encoded = vae_encode(vae, pixels, rng = rng, posterior = \"mode\")\n"
+            "    condition_latent = vae_to_dit_latents(vae, encoded)\n"
+            "    encoded_shape = tensor::shape(encoded)\n"
+            "    mask_shape = [encoded_shape[0], encoded_shape[1], encoded_shape[2], 1, encoded_shape[4]]\n"
+            "    mask = tensor::full(mask_shape, 1)\n"
+            "    condition = { crossattn = embedding, concat = tensor::concat([condition_latent, mask], axis = 3) }\n"
+            "    noise = tensor::randn_like(condition_latent, rng = rng)\n"
+            "    sigmas = tensor::vector([1.0, 0.0])\n"
+            "    sampling_predictor = predictor(dit, condition)\n"
+            "    latent = sample(noise, sigmas, predict = sampling_predictor, method = \"euler\", rng = rng)\n"
+            "    decoded = vae_decode(vae, dit_to_vae_latents(vae, latent), dtype = \"f32\")\n"
+            "    cropped = tensor::crop(decoded, axes = [0, 1, 2], start = [0, 0, 0], size = [width, height, count])\n"
+            "    planar = tensor::reshape(cropped, [width, height, count, 3])\n"
+            "    output = tensor::cast(tensor::mul(tensor::permute(planar, axes = [3, 0, 1, 2]), 255.0), \"u8\")\n"
+            "    return output\n"
+            "}\n"
+            "fn main() {\n"
+            "    dit = load_dit(dit_path)\n"
+            "    vae = load_vae(vae_path)\n"
+            "    image = image::load(input_path, channels = 3)\n"
+            "    source_frames = tensor::unsqueeze(image, axis = 3)\n"
+            "    rng = make_rng(\"%s\", seed = seed)\n"
+            "    embedding = seedvr2::positive_embedding(dit)\n"
+            "    windows = video::split_windows(source_frames, size = window_size)\n"
+            "    upscaled = map(windows, process = upscale_window, dit = dit, vae = vae, embedding = embedding, factor = factor, rng = rng)\n"
+            "    output = video::join_windows(upscaled)\n"
+            "    image::save(output_path, output[:, :, :, 0])\n"
+            "    return {output_path = output_path}\n"
+            "}\n",
+            e_dit, e_vae, e_in, e_out, (long long)seed, win, factor, rng_kind
+        );
+    }
+    if (n <= 0 || n >= (int)sizeof(dgl)) {
+        copy_err("seedvr2 dgl program overflow", err_buf, err_cap);
+        return -21;
+    }
+
+    LARGE_INTEGER freq, t0, t1;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&t0);
+
+    int32_t chk = g_upscaler_api.sd_dgl_check(dgl, false);
+    if (chk != SD_STATUS_OK) {
+        const char *m = g_upscaler_api.sd_dgl_error ? g_upscaler_api.sd_dgl_error() : g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "sd_dgl_check failed for SeedVR2", err_buf, err_cap);
+        return -22;
+    }
+    if (check_only != 0) {
+        QueryPerformanceCounter(&t1);
+        if (out_ms && freq.QuadPart > 0) {
+            *out_ms = (uint64_t)(((t1.QuadPart - t0.QuadPart) * 1000LL) / freq.QuadPart);
+        }
+        return 0;
+    }
+
+    void *dgl_ctx = g_upscaler_api.sd_dgl_ctx_create_once();
+    if (dgl_ctx == NULL) {
+        copy_err("sd_dgl_ctx_create_once failed", err_buf, err_cap);
+        return -23;
+    }
+    if (g_upscaler_api.sd_dgl_ctx_set != NULL) {
+        g_upscaler_api.sd_dgl_ctx_set(dgl_ctx, "enable_mmap", "true");
+    }
+    SeedVr2AllowCtx allow;
+    memset(&allow, 0, sizeof(allow));
+    normalize_allow_path(dit_path, allow.paths[0], MAX_PATH);
+    normalize_allow_path(vae_path, allow.paths[1], MAX_PATH);
+    normalize_allow_path(input_path, allow.paths[2], MAX_PATH);
+    normalize_allow_path(output_path, allow.paths[3], MAX_PATH);
+    if (g_upscaler_api.sd_dgl_ctx_set_file_access_callback != NULL) {
+        g_upscaler_api.sd_dgl_ctx_set_file_access_callback(dgl_ctx, c_seedvr2_allow_file, &allow);
+    }
+
+    void *res = NULL;
+    int32_t st = g_upscaler_api.sd_dgl_run(dgl_ctx, dgl, NULL, 0, &res);
+    if (res != NULL && g_upscaler_api.sd_dgl_result_free != NULL) {
+        g_upscaler_api.sd_dgl_result_free(res);
+    }
+    g_upscaler_api.sd_dgl_ctx_free(dgl_ctx);
+
+    if (st != SD_STATUS_OK) {
+        const char *m = g_upscaler_api.sd_dgl_error ? g_upscaler_api.sd_dgl_error() : g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "sd_dgl_run SeedVR2 failed", err_buf, err_cap);
+        return st != 0 ? st : -24;
+    }
+    QueryPerformanceCounter(&t1);
+    if (out_ms && freq.QuadPart > 0) {
+        *out_ms = (uint64_t)(((t1.QuadPart - t0.QuadPart) * 1000LL) / freq.QuadPart);
+    }
+    return 0;
+}
+
+// --- Anima SnapRef v3 Native C ABI Bridge (Anima v3 only, verified option probe + render) ---
+
+int32_t huiyu_sd_snapref_run(
+    const char *runtime_dir,
+    const char *backend,
+    const char *diffusion_path,
+    const char *llm_path,
+    const char *vae_path,
+    const char *snapref_path,
+    const char *snapref_mode,
+    double snapref_strength,
+    double snapref_mp,
+    const char *prompt,
+    const char *neg_prompt,
+    int32_t width,
+    int32_t height,
+    int32_t steps,
+    double cfg,
+    double flow_shift,
+    int64_t seed,
+    const uint8_t *ref1_rgb,
+    uint32_t ref1_w,
+    uint32_t ref1_h,
+    const uint8_t *ref2_rgb,
+    uint32_t ref2_w,
+    uint32_t ref2_h,
+    int32_t check_only,
+    uint8_t *out_rgb,
+    uint64_t out_cap,
+    uint32_t *out_w,
+    uint32_t *out_h,
+    uint64_t *out_ms,
+    uint8_t *err_buf,
+    int32_t err_cap
+) {
+    if (out_w) *out_w = 0;
+    if (out_h) *out_h = 0;
+    if (out_ms) *out_ms = 0;
+    if (runtime_dir == NULL || backend == NULL || snapref_path == NULL) {
+        copy_err("null argument to huiyu_sd_snapref_run", err_buf, err_cap);
+        return -1;
+    }
+    int rc = ensure_upscaler_dll(runtime_dir, backend, err_buf, err_cap);
+    if (rc != 0) return rc;
+    if (g_upscaler_api.sd_opt_set_tensors == NULL) {
+        copy_err("stable-diffusion.dll lacks sd_opt_set_tensors ABI", err_buf, err_cap);
+        return -30;
+    }
+
+    LARGE_INTEGER freq, t0, t1;
+    QueryPerformanceFrequency(&freq);
+    QueryPerformanceCounter(&t0);
+
+    void *opt = g_upscaler_api.sd_img_gen_opt_create();
+    if (opt == NULL) {
+        copy_err("sd_img_gen_opt_create failed", err_buf, err_cap);
+        return -31;
+    }
+    const char *mode_val = (snapref_mode != NULL && snapref_mode[0] != '\0') ? snapref_mode : "cs";
+    double strength_val = (snapref_strength >= 0.05 && snapref_strength <= 2.0) ? snapref_strength : 1.0;
+    double mp_val = (snapref_mp >= 0.05 && snapref_mp <= 4.0) ? snapref_mp : 0.25;
+
+    int32_t st = SD_STATUS_OK;
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "snapref_path", snapref_path);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "snapref_mode", mode_val);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "snapref_lora_type", "q8_0");
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_float(opt, "snapref_strength", strength_val);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_float(opt, "snapref_megapixels", mp_val);
+
+    void *t1_ref = NULL;
+    void *t2_ref = NULL;
+    const void *refs[2] = { NULL, NULL };
+    size_t ref_count = 0;
+
+    if (st == SD_STATUS_OK && ref1_rgb != NULL && ref1_w > 0 && ref1_h > 0) {
+        int64_t sh1[3] = { 3, (int64_t)ref1_w, (int64_t)ref1_h };
+        t1_ref = g_upscaler_api.sd_tensor_create(1, 3, sh1, ref1_rgb, (size_t)ref1_w * (size_t)ref1_h * 3u);
+        if (t1_ref == NULL) st = -32;
+        else refs[ref_count++] = t1_ref;
+    }
+    if (st == SD_STATUS_OK && ref2_rgb != NULL && ref2_w > 0 && ref2_h > 0) {
+        int64_t sh2[3] = { 3, (int64_t)ref2_w, (int64_t)ref2_h };
+        t2_ref = g_upscaler_api.sd_tensor_create(1, 3, sh2, ref2_rgb, (size_t)ref2_w * (size_t)ref2_h * 3u);
+        if (t2_ref == NULL) st = -33;
+        else refs[ref_count++] = t2_ref;
+    }
+    if (st == SD_STATUS_OK && ref_count > 0) {
+        st = g_upscaler_api.sd_opt_set_tensors(opt, "ref_images", refs, ref_count);
+    }
+    if (t1_ref != NULL) g_upscaler_api.sd_tensor_free(t1_ref);
+    if (t2_ref != NULL) g_upscaler_api.sd_tensor_free(t2_ref);
+
+    if (st != SD_STATUS_OK) {
+        const char *m = g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "SnapRef v3 option binding failed (upgrade stable-diffusion.dll)", err_buf, err_cap);
+        g_upscaler_api.sd_opt_free(opt);
+        return st != 0 ? st : -34;
+    }
+
+    if (check_only != 0) {
+        g_upscaler_api.sd_opt_free(opt);
+        QueryPerformanceCounter(&t1);
+        if (out_ms && freq.QuadPart > 0) {
+            *out_ms = (uint64_t)(((t1.QuadPart - t0.QuadPart) * 1000LL) / freq.QuadPart);
+        }
+        return 0;
+    }
+
+    if (diffusion_path == NULL || llm_path == NULL || vae_path == NULL || out_rgb == NULL || ref_count == 0) {
+        g_upscaler_api.sd_opt_free(opt);
+        copy_err("missing model paths, ref image, or output buffer for SnapRef render", err_buf, err_cap);
+        return -35;
+    }
+
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_int(opt, "width", (int64_t)width);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_int(opt, "height", (int64_t)height);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "prompt", prompt ? prompt : "");
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "negative_prompt", neg_prompt ? neg_prompt : "");
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_int(opt, "seed", seed);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_int(opt, "batch_count", 1);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_int(opt, "sample.steps", (int64_t)steps);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "sample.method", "euler");
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_string(opt, "sample.scheduler", "discrete");
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_float(opt, "sample.flow_shift", flow_shift);
+    if (st == SD_STATUS_OK) st = g_upscaler_api.sd_opt_set_float(opt, "sample.guidance.txt_cfg", cfg);
+
+    void *copt = g_upscaler_api.sd_ctx_opt_create();
+    if (st != SD_STATUS_OK || copt == NULL) {
+        if (copt) g_upscaler_api.sd_opt_free(copt);
+        g_upscaler_api.sd_opt_free(opt);
+        copy_err("sd_ctx_opt_create failed for SnapRef", err_buf, err_cap);
+        return -36;
+    }
+    g_upscaler_api.sd_opt_set_string(copt, "backend", backend);
+    g_upscaler_api.sd_opt_set_string(copt, "rng_type", "cpu");
+    g_upscaler_api.sd_opt_set_string(copt, "flash_attn_mode", "on");
+    g_upscaler_api.sd_opt_set_bool(copt, "enable_mmap", true);
+    g_upscaler_api.sd_opt_set_bool(copt, "run_once", true);
+    g_upscaler_api.sd_opt_set_string(copt, "diffusion_model_path", diffusion_path);
+    g_upscaler_api.sd_opt_set_string(copt, "llm_path", llm_path);
+    g_upscaler_api.sd_opt_set_string(copt, "vae_path", vae_path);
+
+    void *sd_ctx = NULL;
+    st = g_upscaler_api.sd_ctx_create(copt, &sd_ctx);
+    g_upscaler_api.sd_opt_free(copt);
+    if (st != SD_STATUS_OK || sd_ctx == NULL) {
+        const char *m = g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "sd_ctx_create failed for SnapRef", err_buf, err_cap);
+        g_upscaler_api.sd_opt_free(opt);
+        return st != 0 ? st : -37;
+    }
+
+    SeedVr2AllowCtx allow;
+    memset(&allow, 0, sizeof(allow));
+    normalize_allow_path(diffusion_path, allow.paths[0], MAX_PATH);
+    normalize_allow_path(llm_path, allow.paths[1], MAX_PATH);
+    normalize_allow_path(vae_path, allow.paths[2], MAX_PATH);
+    normalize_allow_path(snapref_path, allow.paths[3], MAX_PATH);
+    g_upscaler_api.sd_ctx_set_file_access_callback(sd_ctx, c_seedvr2_allow_file, &allow);
+
+    void *result = NULL;
+    st = g_upscaler_api.sd_generate_image(sd_ctx, opt, &result);
+    g_upscaler_api.sd_opt_free(opt);
+    g_upscaler_api.sd_ctx_free(sd_ctx);
+
+    if (st != SD_STATUS_OK || result == NULL) {
+        if (result) g_upscaler_api.sd_result_free(result);
+        const char *m = g_upscaler_api.sd_get_last_error();
+        copy_err(m ? m : "sd_generate_image SnapRef failed", err_buf, err_cap);
+        return st != 0 ? st : -38;
+    }
+    if (g_upscaler_api.sd_result_get_image_count(result) < 1) {
+        g_upscaler_api.sd_result_free(result);
+        copy_err("SnapRef returned 0 images", err_buf, err_cap);
+        return -39;
+    }
+    const void *img = g_upscaler_api.sd_result_get_image(result, 0);
+    uint32_t rw = (uint32_t)g_upscaler_api.sd_tensor_dim(img, 1);
+    uint32_t rh = (uint32_t)g_upscaler_api.sd_tensor_dim(img, 2);
+    size_t rbytes = g_upscaler_api.sd_tensor_byte_size(img);
+    const void *rdata = g_upscaler_api.sd_tensor_data(img);
+    if (rdata == NULL || rbytes != (size_t)rw * (size_t)rh * 3u || (uint64_t)rbytes > out_cap) {
+        g_upscaler_api.sd_result_free(result);
+        copy_err("SnapRef output buffer mismatch", err_buf, err_cap);
+        return -40;
+    }
+    memcpy(out_rgb, rdata, rbytes);
+    g_upscaler_api.sd_result_free(result);
+
+    QueryPerformanceCounter(&t1);
+    if (out_w) *out_w = rw;
+    if (out_h) *out_h = rh;
+    if (out_ms && freq.QuadPart > 0) {
+        *out_ms = (uint64_t)(((t1.QuadPart - t0.QuadPart) * 1000LL) / freq.QuadPart);
+    }
+    return 0;
+}
+
+#else
+
+int32_t huiyu_sd_probe_capabilities(const char *a, uint32_t *b) { (void)a; if (b) *b = 0; return 0; }
+int32_t huiyu_sd_seedvr2_dgl(const char *a, const char *b, const char *c, const char *d, const char *e, const char *f, int32_t g, int32_t h, int32_t i, int32_t j, int64_t k, int32_t l, uint64_t *m, uint8_t *n, int32_t o) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)k;(void)l;(void)n;(void)o; if(m)*m=0; return -1; }
+int32_t huiyu_sd_snapref_run(const char *a, const char *b, const char *c, const char *d, const char *e, const char *f, const char *g, double h, double i, const char *j, const char *k, int32_t l, int32_t m, int32_t n, double o, double p, int64_t q, const uint8_t *r, uint32_t s, uint32_t t, const uint8_t *u, uint32_t v, uint32_t w, int32_t x, uint8_t *y, uint64_t z, uint32_t *aa, uint32_t *ab, uint64_t *ac, uint8_t *ad, int32_t ae) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)k;(void)l;(void)m;(void)n;(void)o;(void)p;(void)q;(void)r;(void)s;(void)t;(void)u;(void)v;(void)w;(void)x;(void)y;(void)z;(void)ad;(void)ae; if(aa)*aa=0; if(ab)*ab=0; if(ac)*ac=0; return -1; }
+
+int32_t huiyu_sd_upscaler_open(const char *a, const char *b, const char *c, int32_t d, int32_t e, uint64_t *f, int32_t *g, uint8_t *h, int32_t i) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)h;(void)i; if(f)*f=0; if(g)*g=0; return -1; }
+int32_t huiyu_sd_upscaler_run(uint64_t a, const uint8_t *b, uint32_t c, uint32_t d, uint8_t *e, uint64_t f, uint32_t *g, uint32_t *h, uint64_t *i, uint8_t *j, int32_t k) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)j;(void)k; if(g)*g=0; if(h)*h=0; if(i)*i=0; return -1; }
+int32_t huiyu_sd_upscaler_close(uint64_t a) { (void)a; return 0; }
+
+int32_t huiyu_sd_shm_create(const char *a, const char *b, uint64_t c, uint64_t *d) { (void)a;(void)b;(void)c; if(d)*d=0; return -1; }
+int32_t huiyu_sd_shm_open(const char *a, const char *b, uint64_t c, uint64_t *d) { (void)a;(void)b;(void)c; if(d)*d=0; return -1; }
+int32_t huiyu_sd_shm_reset_cancel(uint64_t a) { (void)a; return -1; }
+int32_t huiyu_sd_shm_signal_cancel(uint64_t a) { (void)a; return -1; }
+int32_t huiyu_sd_shm_is_cancelled(uint64_t a) { (void)a; return 0; }
+int32_t huiyu_sd_shm_read_pixels(uint64_t a, uint64_t b, uint8_t *c, uint64_t d) { (void)a;(void)b;(void)c;(void)d; return -1; }
+int32_t huiyu_sd_shm_write_pixels(uint64_t a, uint64_t b, const uint8_t *c, uint64_t d) { (void)a;(void)b;(void)c;(void)d; return -1; }
+int32_t huiyu_sd_shm_close(uint64_t a) { (void)a; return 0; }
+int32_t huiyu_sd_pipe_server_create(const char *a, uint64_t *b) { (void)a; if(b)*b=0; return -1; }
+int32_t huiyu_sd_pipe_server_accept(uint64_t a, uint32_t b) { (void)a;(void)b; return -1; }
+int32_t huiyu_sd_pipe_client_connect(const char *a, uint64_t *b) { (void)a; if(b)*b=0; return -1; }
+int32_t huiyu_sd_pipe_send_frame(uint64_t a, const uint8_t *b, uint32_t c) { (void)a;(void)b;(void)c; return -1; }
+int32_t huiyu_sd_pipe_recv_frame(uint64_t a, uint8_t *b, uint32_t c, uint32_t *d) { (void)a;(void)b;(void)c; if(d)*d=0; return -1; }
+int32_t huiyu_sd_pipe_close(uint64_t a) { (void)a; return 0; }
+int32_t huiyu_sd_spawn_self_worker(const char *a, const char *b, uint64_t *c, uint32_t *d) { (void)a;(void)b; if(c)*c=0; if(d)*d=0; return -1; }
+int32_t huiyu_sd_child_close(uint64_t a, uint32_t b) { (void)a;(void)b; return 0; }
+int32_t huiyu_sd_ctx_open(const char *a, const char *b, const char *c, const char *d, const char *e, const char *f, const char *g, const char *h, const char *i, const char *j, const char *k, const char *l, const char *m, const char *n, const char *o, int32_t p, int32_t q, int32_t r, int32_t s, const char *t, uint64_t *u, uint8_t *v, int32_t w) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j;(void)k;(void)l;(void)m;(void)n;(void)o;(void)p;(void)q;(void)r;(void)s;(void)t;(void)v;(void)w; if(u)*u=0; return -1; }
+int32_t huiyu_sd_ctx_close(uint64_t a) { (void)a; return 0; }
+int32_t huiyu_sd_generate_to_shm(uint64_t a, uint64_t b, uint64_t c, int32_t d, int32_t e, int32_t f, double g, double g2, int32_t h0, double h, double h2, int64_t i, const char *j, const char *k, const char *l, const char *m, const float *n, int32_t o, int32_t o1, int32_t o2, int32_t o3, int32_t v0, int32_t v1, int32_t v2, double v3, const char *c0, double c1, int32_t c2, int32_t c3, double c4, double c5, const char *o4, uint64_t *p, uint8_t *q, int32_t r, int32_t *s) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)g2;(void)h0;(void)h;(void)h2;(void)i;(void)j;(void)k;(void)l;(void)m;(void)n;(void)o;(void)o1;(void)o2;(void)o3;(void)v0;(void)v1;(void)v2;(void)v3;(void)c0;(void)c1;(void)c2;(void)c3;(void)c4;(void)c5;(void)o4;(void)q;(void)r; if(p)memset(p,0,48); if(s)*s=0; return -1; }
+int32_t huiyu_sd_async_create(const char *a, uint64_t b, uint64_t *c) { (void)a;(void)b; if(c)*c=0; return -1; }
+int32_t huiyu_sd_async_submit(uint64_t a, int32_t b, int32_t c, int32_t d, int32_t e, const char *f, const uint8_t *g, uint64_t h, const uint8_t *i, uint64_t j, uint64_t *k) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g;(void)h;(void)i;(void)j; if(k)*k=0; return -1; }
+int32_t huiyu_sd_async_cancel(uint64_t a, uint64_t b) { (void)a;(void)b; return -1; }
+int32_t huiyu_sd_async_poll(uint64_t a, uint64_t b, uint64_t *c, uint8_t *d, int32_t e, int32_t *f) { (void)a;(void)b;(void)d;(void)e; if(c)memset(c,0,104); if(f)*f=0; return -1; }
+int32_t huiyu_sd_async_read_pixels(uint64_t a, uint64_t b, uint8_t *c, uint64_t d) { (void)a;(void)b;(void)c;(void)d; return -1; }
+int32_t huiyu_sd_async_read_preview(uint64_t a, uint64_t b, uint8_t *c, uint64_t d) { (void)a;(void)b;(void)c;(void)d; return -1; }
+int32_t huiyu_sd_async_wait_done(uint64_t a, uint32_t b) { (void)a;(void)b; return -1; }
+int32_t huiyu_sd_async_close(uint64_t a) { (void)a; return 0; }
+int32_t huiyu_sd_rcas_rgb8(const uint8_t *a, uint8_t *b, uint32_t c, uint32_t d, uint32_t e, float f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
+int32_t huiyu_sd_resize_lanczos3_rgb8(const uint8_t *a, uint32_t b, uint32_t c, uint8_t *d, uint32_t e, uint32_t f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
+int32_t huiyu_sd_resize_lanczos3_gray8(const uint8_t *a, uint32_t b, uint32_t c, uint8_t *d, uint32_t e, uint32_t f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
+int32_t huiyu_sd_resize_nearest_gray8(const uint8_t *a, uint32_t b, uint32_t c, uint8_t *d, uint32_t e, uint32_t f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
+int32_t huiyu_sd_fit_canvas_rgb8(const uint8_t *a, uint32_t b, uint32_t c, uint8_t *d, uint32_t e, uint32_t f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
+int32_t huiyu_sd_dilate_mask_gray8(const uint8_t *a, uint8_t *b, uint32_t c, uint32_t d, uint32_t e) { (void)a;(void)b;(void)c;(void)d;(void)e; return -1; }
+int32_t huiyu_sd_prepare_manual_mask_gray8(const uint8_t *a, uint32_t b, uint32_t c, uint32_t d, uint32_t e, uint32_t f, uint8_t *g) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f;(void)g; return -1; }
+int32_t huiyu_sd_composite_inpaint_rgb8(const uint8_t *a, const uint8_t *b, const uint8_t *c, uint32_t d, uint32_t e, uint8_t *f) { (void)a;(void)b;(void)c;(void)d;(void)e;(void)f; return -1; }
+
+#endif

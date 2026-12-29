@@ -1,4 +1,4 @@
-import { isNativeDesktopOrigin } from '../platform/desktop/hostApi.ts'
+import { hostApi, isNativeDesktopOrigin } from '../platform/desktop/hostApi.ts'
 
 const LIVE2D_PATHS = new Set(['/chat', '/companion'])
 
@@ -17,7 +17,7 @@ export function hasUnifiedDocumentPolicy(): boolean {
   if (import.meta.env.MODE === 'desktop') return true
   if (typeof window === 'undefined') return false
   const host = window as Window & { __TAURI__?: unknown; __TAURI_INTERNALS__?: unknown }
-  return Boolean(host.__TAURI_INTERNALS__ || host.__TAURI__) || isNativeDesktopOrigin(window.location.origin)
+  return Boolean(host.__TAURI_INTERNALS__ || host.__TAURI__ || hostApi()) || isNativeDesktopOrigin(window.location.origin)
 }
 
 /** CSP and microphone policy belong to the document, not sessionStorage or the SPA URL. */

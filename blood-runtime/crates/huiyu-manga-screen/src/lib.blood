@@ -1,0 +1,407 @@
+namespace huiyu_manga_screen
+
+@derive(Copy, Eq, Show)
+pub struct Size {
+    pub w: u64
+    pub h: u64
+}
+
+pub fn Size.len(s: Size) -> u64 {
+    s.w * s.h
+}
+
+pub fn Size.scale(s: Size) -> f64 {
+    s.w.to_f64() / 1024.0
+}
+
+@derive(Copy)
+pub struct FinishOptions {
+    pub white_point: f64 = 0.8
+    pub black_point: f64 = 0.3
+    pub light_tone: f32 = 0.18
+    pub dark_tone: f32 = 0.42
+    pub gradation: f32 = 1.0
+    pub white_lines: f64 = 0.4
+    pub pen_threshold: f32 = 0.3
+    pub screen_lines: f64 = 250.0
+}
+
+pub fn FinishOptions.default() -> FinishOptions {
+    FinishOptions {}
+}
+
+@inline
+pub fn sat_sub(a: u64, b: u64) -> u64 {
+    if a > b { a - b } else { 0 }
+}
+
+@inline
+pub fn min_u64(a: u64, b: u64) -> u64 {
+    if a < b { a } else { b }
+}
+
+@inline
+pub fn max_u64(a: u64, b: u64) -> u64 {
+    if a > b { a } else { b }
+}
+
+@inline
+pub fn min_u32(a: u32, b: u32) -> u32 {
+    if a < b { a } else { b }
+}
+
+@inline
+pub fn max_u32(a: u32, b: u32) -> u32 {
+    if a > b { a } else { b }
+}
+
+@inline
+pub fn div_ceil(a: u64, b: u64) -> u64 {
+    if a == 0 { 0 } else { (a - 1) / b + 1 }
+}
+
+pub fn odd_radius(scale: f64, diameter: f64) -> u64 {
+    (diameter * scale).to_u64() / 2
+}
+
+pub fn reflect101(index: i64, length: u64) -> u64 {
+    if length <= 1 {
+        return 0
+    }
+    let edge = (length - 1).to_i64()
+    let period = edge * 2
+    let rem = index % period
+    let offset = if rem < 0 { rem + period } else { rem }
+    let mirror = period - offset
+    if offset < mirror { offset.to_u64() } else { mirror.to_u64() }
+}
+
+pub fn reflected(length: u64, radius: u64) -> Vec<u64> {
+    let total = length + 2 * radius
+    let out = Vec.with_capacity<u64>(total)
+    let r_i = radius.to_i64()
+    for i in 0..total {
+        out.push(reflect101(i.to_i64() - r_i, length))
+    }
+    out
+}
+
+pub fn choose_band(h: u64, total_pixels: u64) -> u64 needs { std.tasks.Tasks } {
+    if total_pixels < 32_768 || h <= 1 {
+        return h
+    }
+    let threads = std.tasks.Tasks.width()
+    let clamped = if threads < 1 { 1 } else if threads > 16 { 16 } else { threads }
+    let band = div_ceil(h, clamped * 2)
+    if band < 1 { 1 } else { band }
+}
+
+/// Exact integer-rounded BT.601 luma matching `manga_screen_rs.rs` / OpenCV `cvtColor`.
+@overflow(wrap)
+pub fn luma_bt601(rgb: [u8], size: Size) -> Vec<f32> needs { std.tasks.Tasks } {
+    let n = size.len()
+    let out = Vec.filled<f32>(n, 0.0f32)
+    if n < 32_768 || size.h <= 1 {
+        for i in 0..n {
+            let p = i * 3
+            let r = rgb[p].to_u32()
+            let g = rgb[p + 1].to_u32()
+            let b = rgb[p + 2].to_u32()
+            let y8 = (9798u32 * r + 19235u32 * g + 3735u32 * b + 16384u32) >> 15
+            out[i] = y8.to_f32() / 255.0f32
+        }
+        return out
+    }
+    let w = size.w
+    let band = choose_band(size.h, n)
+    std.tasks.par_for_chunks_mut(mut out, band * w) { chunk_idx, mut dst =>
+        let base_px = chunk_idx * band * w
+        let count = dst.len()
+        for i in 0..count {
+            let p = (base_px + i) * 3
+            let r = rgb[p].to_u32()
+            let g = rgb[p + 1].to_u32()
+            let b = rgb[p + 2].to_u32()
+            let y8 = (9798u32 * r + 19235u32 * g + 3735u32 * b + 16384u32) >> 15
+            dst[i] = y8.to_f32() / 255.0f32
+        }
+    }
+    out
+}
+
+/// Deterministic synthetic anime-like RGB fixture with dark ink lines, midtone gradients,
+/// solid shadows, white highlights, and fine hatching so Blood and Rust test identical pixels.
+@overflow(wrap)
+pub fn synthetic_manga_rgb(size: Size) -> Vec<u8> {
+    let w = size.w
+    let h = size.h
+    let rgb = Vec.filled<u8>(w * h * 3, 0u8)
+    for y in 0..h {
+        let row_off = y * w * 3
+        let fy = y * 255 / max_u64(h, 1)
+        for x in 0..w {
+            let fx = x * 255 / max_u64(w, 1)
+            // Base smooth lighting gradient with subtle high-frequency texture
+            let hash = ((x * 73856093) ^ (y * 19349663)) & 31
+            let base = ((fx * 3 + fy * 5) / 8 + (hash / 2))
+            let val = if base > 245 { 245 } else { base }
+
+            // Dark ink grid lines & diagonal strokes
+            let on_line = ((x + y * 2) % 97 < 3) || ((x * 3 + y) % 131 < 2)
+            // Solid dark hair-like shadow ellipse
+            let dx = if x > w / 3 { x - w / 3 } else { w / 3 - x }
+            let dy = if y > h / 4 { y - h / 4 } else { h / 4 - y }
+            let in_shadow = (dx * dx * 4 + dy * dy * 3) < (w * w / 20)
+            // Bright highlight band
+            let in_highlight = (x > w * 2 / 3) && (y > h / 3) && (y < h * 2 / 3)
+
+            let lum = if on_line {
+                18u64
+            } else if in_shadow {
+                30u64 + (hash % 12)
+            } else if in_highlight {
+                235u64 + (hash % 20)
+            } else {
+                val
+            }
+            let r = min_u64(lum + (hash % 7), 255).to_u8()
+            let g = min_u64(lum, 255).to_u8()
+            let b = min_u64(sat_sub(lum, hash % 5), 255).to_u8()
+            let p = row_off + x * 3
+            rgb[p] = r
+            rgb[p + 1] = g
+            rgb[p + 2] = b
+        }
+    }
+    rgb
+}
+
+@overflow(wrap)
+pub fn fnv1a64_u8(data: [u8]) -> u64 {
+    let h: u64 = 14695981039346656037u64
+    let n = data.len()
+    for i in 0..n {
+        h = (h ^ data[i].to_u64()) * 1099511628211u64
+    }
+    h
+}
+
+@overflow(wrap)
+pub fn fnv1a64_f32(data: [f32]) -> u64 {
+    let h: u64 = 14695981039346656037u64
+    let n = data.len()
+    for i in 0..n {
+        let bits = std.f32.to_bits(data[i]).to_u64()
+        h = (h ^ (bits & 255u64)) * 1099511628211u64
+        h = (h ^ ((bits >> 8) & 255u64)) * 1099511628211u64
+        h = (h ^ ((bits >> 16) & 255u64)) * 1099511628211u64
+        h = (h ^ ((bits >> 24) & 255u64)) * 1099511628211u64
+    }
+    h
+}
+
+/// 1:1 faithful MangaScreen `finish()` pipeline matching `manga_screen_rs.rs`.
+/// Returns `Vec<u8>` where `1` = white paper, `0` = black ink/screentone (matching Rust `Vec<bool>`).
+@overflow(wrap)
+pub fn finish(rgb: [u8], size: Size, options: FinishOptions, pen: Option<[f32]>) -> Vec<u8> needs { std.tasks.Tasks } {
+    let n = size.len()
+    let k = size.scale()
+    let white = options.white_point
+    let black = options.black_point
+    let gradation = options.gradation
+    let white_lines = options.white_lines
+    let pen_threshold = options.pen_threshold
+
+    let luma = luma_bt601(rgb, size)
+    let blurred_solid = gaussian(luma, size, 1.5 * k)
+    let solid = Vec.filled<u8>(n, 0u8)
+    for i in 0..n {
+        if blurred_solid[i] < 0.22f32 {
+            solid[i] = 1u8
+        }
+    }
+    let ink = ink_layer(luma, size, k, solid)
+    let strokes = Vec.filled<u8>(n, 0u8)
+    match pen {
+        .Some(pen_slice) => {
+            for i in 0..n {
+                if (ink[i] != 0u8 && solid[i] == 0u8) || pen_slice[i] > pen_threshold {
+                    strokes[i] = 1u8
+                }
+            }
+        }
+        .None => {
+            for i in 0..n {
+                if ink[i] != 0u8 && solid[i] == 0u8 {
+                    strokes[i] = 1u8
+                }
+            }
+        }
+    }
+    let value = value_map(luma, ink, size, k)
+    let level = tone_plan(value, size, k, white, (white + black) / 2.0, black, 600.0)
+    let areas: [f32; 4] = [0.0f32, options.light_tone, options.dark_tone, 1.0f32]
+    let cover = Vec.filled<f32>(n, 0.0f32)
+    for i in 0..n {
+        cover[i] = areas[level[i].to_u64()]
+    }
+    if gradation > 0.0f32 {
+        let smooth = gaussian(value, size, 3.0 * k)
+        let spread = region_spread(level, smooth, size)
+        let blend_raw = Vec.filled<f32>(n, 0.0f32)
+        for i in 0..n {
+            let t = std.f32.clamp((spread[i] - 0.03f32) / 0.05f32, 0.0f32, 1.0f32) * gradation
+            blend_raw[i] = t
+        }
+        let blend = gaussian(blend_raw, size, 4.0 * k)
+        let range = (white - black).to_f32()
+        let white_f = white.to_f32()
+        for i in 0..n {
+            let b = blend[i]
+            let grad_val = std.f32.clamp((white_f - smooth[i]) / range, 0.0f32, 1.0f32)
+            cover[i] = cover[i] * (1.0f32 - b) + grad_val * b
+        }
+    }
+    let page = print_screen(cover, size, size.w.to_f64() / options.screen_lines)
+    for i in 0..n {
+        if ink[i] != 0u8 || strokes[i] != 0u8 {
+            page[i] = 1u8
+        }
+    }
+    if white_lines > 0.0 {
+        let beta = Vec.filled<u8>(n, 0u8)
+        for i in 0..n {
+            if level[i] == 3u8 {
+                beta[i] = 1u8
+            }
+        }
+        let beta_eroded = erode(beta, size, 2 * odd_radius(k, 3.0) + 1)
+        let candidates = match pen {
+            .Some(pen_slice) => {
+                let c = Vec.filled<u8>(n, 0u8)
+                let thresh = (1.0 - white_lines).to_f32()
+                for i in 0..n {
+                    if pen_slice[i] > thresh {
+                        c[i] = 1u8
+                    }
+                }
+                c
+            }
+            .None => strokes
+        }
+        let cut = white_cut(candidates, size, k)
+        for i in 0..n {
+            let is_black = (page[i] != 0u8 || beta_eroded[i] != 0u8) && !(beta_eroded[i] != 0u8 && cut[i] != 0u8)
+            page[i] = if is_black { 1u8 } else { 0u8 }
+        }
+    }
+    for i in 0..n {
+        page[i] = if page[i] == 0u8 { 1u8 } else { 0u8 }
+    }
+    page
+}
+
+/// Optimized MangaScreen `finish()` pipeline incorporating bottlenecks uncovered during
+/// the Blood rewrite:
+/// 1) Parallel column-striped `box_blur_par` in `ink_layer`
+/// 2) Fused dual-channel `gaussian_pair` + reused `BilateralScratch` + precomputed X-LUT in `value_map_fast`
+/// 3) Scanline RLE Union-Find `region_spread_rle` replacing 3.15M-pixel BFS
+/// 4) Simplified 3x grid weights in `print_screen_fast`
+@overflow(wrap)
+pub fn finish_fast(rgb: [u8], size: Size, options: FinishOptions, pen: Option<[f32]>) -> Vec<u8> needs { std.tasks.Tasks } {
+    let n = size.len()
+    let k = size.scale()
+    let white = options.white_point
+    let black = options.black_point
+    let gradation = options.gradation
+    let white_lines = options.white_lines
+    let pen_threshold = options.pen_threshold
+
+    let luma = luma_bt601(rgb, size)
+    let blurred_solid = gaussian(luma, size, 1.5 * k)
+    let solid = Vec.filled<u8>(n, 0u8)
+    for i in 0..n {
+        if blurred_solid[i] < 0.22f32 {
+            solid[i] = 1u8
+        }
+    }
+    let ink = ink_layer_fast(luma, size, k, solid)
+    let strokes = Vec.filled<u8>(n, 0u8)
+    match pen {
+        .Some(pen_slice) => {
+            for i in 0..n {
+                if (ink[i] != 0u8 && solid[i] == 0u8) || pen_slice[i] > pen_threshold {
+                    strokes[i] = 1u8
+                }
+            }
+        }
+        .None => {
+            for i in 0..n {
+                if ink[i] != 0u8 && solid[i] == 0u8 {
+                    strokes[i] = 1u8
+                }
+            }
+        }
+    }
+    let value = value_map_fast(luma, ink, size, k)
+    let level = tone_plan(value, size, k, white, (white + black) / 2.0, black, 600.0)
+    let areas: [f32; 4] = [0.0f32, options.light_tone, options.dark_tone, 1.0f32]
+    let cover = Vec.filled<f32>(n, 0.0f32)
+    for i in 0..n {
+        cover[i] = areas[level[i].to_u64()]
+    }
+    if gradation > 0.0f32 {
+        let smooth = gaussian(value, size, 3.0 * k)
+        let spread = region_spread_rle(level, smooth, size)
+        let blend_raw = Vec.filled<f32>(n, 0.0f32)
+        for i in 0..n {
+            let t = std.f32.clamp((spread[i] - 0.03f32) / 0.05f32, 0.0f32, 1.0f32) * gradation
+            blend_raw[i] = t
+        }
+        let blend = gaussian(blend_raw, size, 4.0 * k)
+        let range = (white - black).to_f32()
+        let white_f = white.to_f32()
+        for i in 0..n {
+            let b = blend[i]
+            let grad_val = std.f32.clamp((white_f - smooth[i]) / range, 0.0f32, 1.0f32)
+            cover[i] = cover[i] * (1.0f32 - b) + grad_val * b
+        }
+    }
+    let page = print_screen_fast(cover, size, size.w.to_f64() / options.screen_lines)
+    for i in 0..n {
+        if ink[i] != 0u8 || strokes[i] != 0u8 {
+            page[i] = 1u8
+        }
+    }
+    if white_lines > 0.0 {
+        let beta = Vec.filled<u8>(n, 0u8)
+        for i in 0..n {
+            if level[i] == 3u8 {
+                beta[i] = 1u8
+            }
+        }
+        let beta_eroded = erode(beta, size, 2 * odd_radius(k, 3.0) + 1)
+        let candidates = match pen {
+            .Some(pen_slice) => {
+                let c = Vec.filled<u8>(n, 0u8)
+                let thresh = (1.0 - white_lines).to_f32()
+                for i in 0..n {
+                    if pen_slice[i] > thresh {
+                        c[i] = 1u8
+                    }
+                }
+                c
+            }
+            .None => strokes
+        }
+        let cut = white_cut(candidates, size, k)
+        for i in 0..n {
+            let is_black = (page[i] != 0u8 || beta_eroded[i] != 0u8) && !(beta_eroded[i] != 0u8 && cut[i] != 0u8)
+            page[i] = if is_black { 1u8 } else { 0u8 }
+        }
+    }
+    for i in 0..n {
+        page[i] = if page[i] == 0u8 { 1u8 } else { 0u8 }
+    }
+    page
+}

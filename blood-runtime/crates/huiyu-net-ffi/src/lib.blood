@@ -1,0 +1,1127 @@
+namespace huiyu_net_ffi
+
+// Safe Blood FFI boundary over Windows native WinHTTP (Schannel TLS 1.2/1.3) + CNG SHA-256 (`bcrypt.dll`).
+// - Zero unaudited TLS/crypto: all TLS handshakes use OS Schannel + Windows Cert Store.
+// - Compile-time resource safety: `linear struct NetStream` & `linear struct DownloadJob` enforce cleanup.
+// - Consumer crates (like `huiyu_http_slice`) only depend on `NetRuntime` and never declare `ffi`.
+
+pub const WINHTTP_ERR_TIMEOUT: i32 = -12002i32
+pub const WINHTTP_ERR_CANCELLED: i32 = -12017i32
+
+pub extern service NetNative {
+    fn sha256_bytes(@ptr data: [u8], len: u64, @ptr mut out_hex64: [u8]) -> i32 = "huiyu_net_sha256_bytes"
+    fn resolve_host(@ptr host_ptr: [u8], host_len: i32, @ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_net_resolve_host"
+    fn stream_open(
+        @ptr method_ptr: [u8], method_len: i32,
+        @ptr host_ptr: [u8], host_len: i32,
+        port: u16,
+        @ptr path_ptr: [u8], path_len: i32,
+        @ptr headers_ptr: [u8], headers_len: i32,
+        @ptr body_ptr: [u8], body_len: i32,
+        connect_ms: i32, recv_ms: i32,
+        flags: u32,
+        @ptr mut out_handle: [u64],
+        @ptr mut out_meta2: [u64],
+    ) -> i32 = "huiyu_net_stream_open"
+    fn stream_content_type(handle: u64, @ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_net_stream_content_type"
+    fn stream_read(handle: u64, @ptr mut dst: [u8], cap: i32) -> i32 = "huiyu_net_stream_read"
+    fn stream_cancel(handle: u64) -> i32 = "huiyu_net_stream_cancel"
+    fn stream_close(handle: u64) = "huiyu_net_stream_close"
+    fn download_start(
+        @ptr host_ptr: [u8], host_len: i32,
+        port: u16,
+        @ptr path_ptr: [u8], path_len: i32,
+        @ptr dest_ptr: [u8], dest_len: i32,
+        @ptr part_ptr: [u8], part_len: i32,
+        @ptr sha_ptr: [u8], sha_len: i32,
+        expected_bytes: u64,
+        connect_ms: i32, recv_ms: i32,
+        flags: u32,
+        @ptr mut out_handle: [u64],
+    ) -> i32 = "huiyu_net_download_start"
+    fn download_poll(
+        handle: u64,
+        @ptr mut out_u64_7: [u64],
+        @ptr mut out_sha64: [u8],
+        @ptr mut out_err: [u8], err_cap: i32,
+    ) -> i32 = "huiyu_net_download_poll"
+    fn download_cancel(handle: u64) -> i32 = "huiyu_net_download_cancel"
+    fn download_wait(handle: u64, timeout_ms: u32) -> i32 = "huiyu_net_download_wait"
+    fn download_close(handle: u64) = "huiyu_net_download_close"
+    fn dpapi_protect(@ptr plain: [u8], plain_len: i32, @ptr mut out_hex: [u8], out_cap: i32) -> i32 = "huiyu_net_dpapi_protect"
+    fn dpapi_unprotect(@ptr hex_in: [u8], hex_len: i32, @ptr mut out_plain: [u8], out_cap: i32) -> i32 = "huiyu_net_dpapi_unprotect"
+    fn blake2b512(@ptr data: [u8], len: u64, @ptr mut out64: [u8]) -> i32 = "huiyu_net_blake2b512"
+    fn ed25519_verify(@ptr sig64: [u8], @ptr msg: [u8], msg_len: u64, @ptr pk32: [u8]) -> i32 = "huiyu_net_ed25519_verify"
+    fn ed25519_sign_seed(@ptr seed32: [u8], @ptr msg: [u8], msg_len: u64, @ptr mut out_pk32: [u8], @ptr mut out_sig64: [u8]) -> i32 = "huiyu_net_ed25519_sign_seed"
+    fn sha256_file(@ptr path_ptr: [u8], path_len: i32, @ptr mut out_hex64: [u8], @ptr mut out_bytes: [u64]) -> i32 = "huiyu_net_sha256_file"
+    fn read_file_head(@ptr path_ptr: [u8], path_len: i32, @ptr mut out_buf: [u8], cap: i32, @ptr mut out_total: [u64]) -> i32 = "huiyu_net_read_file_head"
+    fn exec_start(@ptr cmd_ptr: [u8], cmd_len: i32, @ptr dir_ptr: [u8], dir_len: i32, timeout_ms: u32, @ptr mut out_handle: [u64]) -> i32 = "huiyu_net_exec_start"
+    fn exec_poll(handle: u64, @ptr mut out_u64_3: [u64], @ptr mut out_text: [u8], text_cap: i32) -> i32 = "huiyu_net_exec_poll"
+    fn exec_cancel(handle: u64) -> i32 = "huiyu_net_exec_cancel"
+    fn exec_wait(handle: u64, timeout_ms: u32) -> i32 = "huiyu_net_exec_wait"
+    fn exec_close(handle: u64) = "huiyu_net_exec_close"
+    fn async_stream_start(
+        @ptr method_ptr: [u8], method_len: i32,
+        @ptr host_ptr: [u8], host_len: i32,
+        port: u16,
+        @ptr path_ptr: [u8], path_len: i32,
+        @ptr headers_ptr: [u8], headers_len: i32,
+        @ptr body_ptr: [u8], body_len: i32,
+        connect_ms: i32, recv_ms: i32,
+        flags: u32,
+        @ptr mut out_handle: [u64],
+    ) -> i32 = "huiyu_net_async_stream_start"
+    fn async_stream_pull(handle: u64, @ptr mut dst: [u8], cap: i32, @ptr mut out_u64_2: [u64]) -> i32 = "huiyu_net_async_stream_pull"
+    fn async_stream_cancel(handle: u64) -> i32 = "huiyu_net_async_stream_cancel"
+    fn async_stream_close(handle: u64) = "huiyu_net_async_stream_close"
+    fn random_bytes(@ptr mut out: [u8], len: i32) -> i32 = "huiyu_net_random_bytes"
+    fn append_file(@ptr path_ptr: [u8], path_len: i32, @ptr data: [u8], data_len: i32, @ptr mut out_sz: [u64]) -> i32 = "huiyu_net_append_file"
+    fn file_stat_mtime(@ptr path_ptr: [u8], path_len: i32, @ptr mut out_size: [u64], @ptr mut out_mtime: [u64]) -> i32 = "huiyu_net_file_stat_mtime"
+    fn read_file_range(
+        @ptr path_ptr: [u8], path_len: i32,
+        offset: u64, req_len: u64,
+        @ptr mut out_buf: [u8], out_cap: i32,
+        @ptr mut out_total: [u64],
+    ) -> i32 = "huiyu_net_read_file_range"
+}
+
+/// Linear WinHTTP stream handle: callers MUST release it via `NetStream.close(move s)` (e.g. `defer`).
+pub linear struct NetStream {
+    priv raw: u64
+    pub http_status: u16
+    pub content_length: u64
+}
+
+/// Linear async verified download job handle: callers MUST release via `DownloadJob.close(move j)`.
+pub linear struct DownloadJob {
+    priv raw: u64
+}
+
+@derive(Eq, Show)
+pub struct StreamRequest {
+    pub method: str = "GET"
+    pub url: str
+    pub headers: str = ""
+    pub body: str = ""
+    pub connect_timeout_ms: i32 = 15000i32
+    pub recv_timeout_ms: i32 = 60000i32
+    pub allow_loopback_http: bool = false
+    pub disallow_redirects: bool = false
+}
+
+@derive(Eq, Show)
+pub struct DownloadSpec {
+    pub url: str
+    pub dest_path: str
+    pub part_path: str
+    pub expected_sha256: str = ""
+    pub expected_bytes: u64 = 0u64
+    pub connect_timeout_ms: i32 = 15000i32
+    pub recv_timeout_ms: i32 = 60000i32
+    pub allow_loopback_http: bool = false
+}
+
+@derive(Copy, Eq, Show)
+pub enum DownloadState {
+    Pending
+    Connecting
+    Downloading
+    Verifying
+    Completed
+    Cancelled
+    Failed
+}
+
+@derive(Eq, Show)
+pub struct DownloadSnapshot {
+    pub state: DownloadState
+    pub http_status: u16
+    pub bytes_read: u64
+    pub expected_bytes: u64
+    pub cancel_requested: bool
+    pub error_code: u16
+    pub elapsed_us: u64
+    pub actual_sha256: str
+    pub error_message: str
+}
+
+@derive(Eq, Show)
+pub struct ResponsesStreamSummary {
+    pub http_status: u16
+    pub completed: bool
+    pub display_text: str
+    pub reasoning_text: str
+    pub speech_chunks: Vec<str>
+    pub full_speech: str
+    pub emotions: Vec<str>
+    pub tool_calls: Vec<huiyu_chat.ToolCallEvent>
+    pub frames_read: u64
+}
+
+@derive(Eq, Show)
+pub struct ExecPollSnapshot {
+    pub state: u64      // 0=running, 1=completed, 2=failed, 3=cancelled, 4=timeout
+    pub exit_code: i32
+    pub elapsed_ms: u64
+    pub output: str
+}
+
+@derive(Copy, Eq, Show)
+pub struct AsyncStreamPullResult {
+    pub bytes_read: u64
+    pub state: u64      // 0=running, 1=done, 2=failed, 3=cancelled
+    pub http_status: u16
+}
+
+pub fn ExecPollSnapshot.is_terminal(snap: ExecPollSnapshot) -> bool {
+    snap.state != 0u64
+}
+
+@derive(Eq, Show)
+pub struct ModelHeadInspection {
+    pub format: str
+    pub family: str
+    pub role: str
+    pub compatible: bool
+    pub header_bytes: u64
+    pub tensor_count: u64
+    pub gguf_version: u32
+    pub reason: str
+}
+
+priv fn read_u32_le(bs: [u8], off: u64) -> u32 {
+    (bs[off].to_u32())
+        | (bs[off + 1u64].to_u32() << 8u32)
+        | (bs[off + 2u64].to_u32() << 16u32)
+        | (bs[off + 3u64].to_u32() << 24u32)
+}
+
+priv fn read_u64_le(bs: [u8], off: u64) -> u64 {
+    (read_u32_le(bs, off).to_u64()) | (read_u32_le(bs, off + 4u64).to_u64() << 32u64)
+}
+
+priv fn count_substr_occurrences(haystack: str, needle: str) -> u64 {
+    if needle.is_empty() || haystack.len() < needle.len() { return 0u64 }
+    let hb = std.bytes.of_str(haystack)
+    let nb = std.bytes.of_str(needle)
+    let nlen = nb.len()
+    let limit = hb.len() - nlen
+    let count: u64 = 0u64
+    let i: u64 = 0u64
+    while i <= limit {
+        let matched = for j in 0u64..nlen {
+            if hb[i + j] != nb[j] {
+                break false
+            }
+        } else {
+            true
+        }
+        if matched {
+            count += 1u64
+            i += nlen
+        } else {
+            i += 1u64
+        }
+    }
+    count
+}
+
+/// Pure-Blood binary header parser for `.safetensors` (8-byte LE header length + JSON metadata)
+/// and `.gguf` (magic `GGUF` + version + tensor_count + kv_count). Never reads the full weight file.
+pub fn inspect_model_head_bytes(path_hint: str, head: [u8], total_bytes: u64) -> ModelHeadInspection {
+    let low_hint = path_hint.replace("\\", "/")
+    // 1. GGUF binary magic check: "GGUF" (0x47 0x47 0x55 0x46)
+    if head.len() >= 24u64 && head[0] == 0x47u8 && head[1] == 0x47u8 && head[2] == 0x55u8 && head[3] == 0x46u8 {
+        let ver = read_u32_le(head, 4u64)
+        let tensors = read_u64_le(head, 8u64)
+        if ver < 2u32 || ver > 4u32 || tensors == 0u64 {
+            return ModelHeadInspection {
+                format: "gguf",
+                family: "unknown",
+                role: "unknown",
+                compatible: false,
+                header_bytes: 24u64,
+                tensor_count: tensors,
+                gguf_version: ver,
+                reason: "invalid GGUF version (${ver}) or empty tensor table",
+            }
+        }
+        let ascii_probe = std.bytes.Bytes.with_capacity(head.len())
+        for i in 0u64..head.len() {
+            let b = head[i]
+            if b >= 32u8 && b <= 126u8 { ascii_probe.push_byte(b) } else { ascii_probe.push_byte(' ') }
+        }
+        let probe = ascii_probe.to_str() ?? ""
+        let fam = if probe.contains("qwen") || probe.contains("Qwen") || low_hint.contains("qwen") {
+            "qwen"
+        } else if probe.contains("flux") || probe.contains("FLUX") || low_hint.contains("flux") {
+            "flux"
+        } else if probe.contains("moss") || probe.contains("MOSS") || low_hint.contains("moss") {
+            "moss"
+        } else if probe.contains("kandinsky") || low_hint.contains("kandinsky") {
+            "kandinsky"
+        } else if probe.contains("wan") || low_hint.contains("wan") {
+            "wan"
+        } else if probe.contains("seedvr") || low_hint.contains("seedvr") {
+            "seedvr2"
+        } else if probe.contains("anima") || probe.contains("cosmos") || low_hint.contains("anima") {
+            "anima"
+        } else {
+            "gguf-generic"
+        }
+        return ModelHeadInspection {
+            format: "gguf",
+            family: fam,
+            role: "diffusion-model",
+            compatible: true,
+            header_bytes: 24u64,
+            tensor_count: tensors,
+            gguf_version: ver,
+            reason: "",
+        }
+    }
+
+    // 2. Safetensors binary check: 8-byte LE header_len followed by UTF-8 JSON object '{...}'
+    if head.len() >= 10u64 {
+        let hdr_len = read_u64_le(head, 0u64)
+        if hdr_len >= 2u64 && hdr_len <= 104_857_600u64 && (total_bytes == 0u64 || hdr_len + 8u64 <= total_bytes) && head[8] == '{' {
+            let avail = head.len() - 8u64
+            let slice_len = if hdr_len < avail { hdr_len } else { avail }
+            let hdr_text_opt: Option<str> = try {
+                .Some(std.text.from_utf8_slice(head[8u64..(8u64 + slice_len)])?)
+            } catch {
+                std.Malformed { .. } => .None
+            }
+            if hdr_text_opt is .Some(hdr_text) && !hdr_text.is_empty() {
+                let tensor_cnt = count_substr_occurrences(hdr_text, "\"dtype\"")
+                let is_lora = hdr_text.contains("lora_up") || hdr_text.contains("lora_down") || hdr_text.contains("lora_A") || hdr_text.contains("lora_B") || hdr_text.contains("lokr_") || hdr_text.contains("loha_")
+                let is_upscaler = hdr_text.contains("body.0.weight") || hdr_text.contains("conv_first.weight") || hdr_text.contains("gblocks.") || hdr_text.contains("upsample.")
+                let is_vae = hdr_text.contains("decoder.conv_in") || hdr_text.contains("encoder.conv_in") || hdr_text.contains("first_stage_model.")
+                let is_text_enc = hdr_text.contains("model.layers.0.self_attn") || hdr_text.contains("text_model.encoder") || hdr_text.contains("transformer.text_model")
+                let is_moss = hdr_text.contains("moss") || hdr_text.contains("img_in.weight") && hdr_text.contains("double_blocks.") && low_hint.contains("moss")
+                let is_flux = hdr_text.contains("double_blocks.0.img_attn") || hdr_text.contains("single_blocks.0.linear1")
+                let is_anima = hdr_text.contains("llm_adapter.") || hdr_text.contains("x_embedder.proj") || hdr_text.contains("blocks.0.self_attn.q_proj") || hdr_text.contains("net.blocks.0")
+                let is_qwen = hdr_text.contains("transformer_blocks.0.attn") && (hdr_text.contains("txt_mlp") || low_hint.contains("qwen"))
+                let is_sdxl = hdr_text.contains("model.diffusion_model.input_blocks") || hdr_text.contains("conditioner.embedders.1")
+
+                let role = if is_lora {
+                    "lora"
+                } else if is_upscaler {
+                    "upscaler"
+                } else if is_vae {
+                    "vae"
+                } else if is_text_enc {
+                    "text-encoder"
+                } else {
+                    "diffusion-model"
+                }
+                let fam = if is_moss || low_hint.contains("moss") || low_hint.contains("MOSS") {
+                    "moss"
+                } else if is_anima || low_hint.contains("anima") || low_hint.contains("Anima") {
+                    "anima"
+                } else if is_qwen || low_hint.contains("qwen") || low_hint.contains("Qwen") {
+                    "qwen"
+                } else if is_flux || low_hint.contains("flux") || low_hint.contains("FLUX") {
+                    "flux"
+                } else if is_upscaler {
+                    if low_hint.contains("mosr") || low_hint.contains("MoSR") { "mosr" } else { "upscaler" }
+                } else if is_sdxl {
+                    "sdxl"
+                } else {
+                    "safetensors"
+                }
+                return ModelHeadInspection {
+                    format: "safetensors",
+                    family: fam,
+                    role,
+                    compatible: true,
+                    header_bytes: hdr_len,
+                    tensor_count: tensor_cnt,
+                    gguf_version: 0u32,
+                    reason: "",
+                }
+            }
+        }
+    }
+
+    // 3. PyTorch ZIP checkpoint (.pth / .pt / .ckpt): PK\x03\x04
+    if head.len() >= 4u64 && head[0] == 0x50u8 && head[1] == 0x4Bu8 && head[2] == 0x03u8 && head[3] == 0x04u8 {
+        let is_up = low_hint.contains("UltraSharp") || low_hint.contains("upscale") || low_hint.contains("mosr") || low_hint.contains(".pth")
+        return ModelHeadInspection {
+            format: "pytorch-zip",
+            family: if is_up { "upscaler" } else { "pytorch" },
+            role: if is_up { "upscaler" } else { "checkpoint" },
+            compatible: is_up,
+            header_bytes: 4u64,
+            tensor_count: 0u64,
+            gguf_version: 0u32,
+            reason: if is_up { "" } else { "legacy pickle/pytorch checkpoint requires safetensors or GGUF conversion" },
+        }
+    }
+
+    // 4. ONNX protobuf check
+    if low_hint.ends_with(".onnx") && head.len() >= 4u64 && head[0] == 0x08u8 {
+        return ModelHeadInspection {
+            format: "onnx",
+            family: "onnx",
+            role: "onnx-model",
+            compatible: true,
+            header_bytes: head.len(),
+            tensor_count: 0u64,
+            gguf_version: 0u32,
+            reason: "",
+        }
+    }
+
+    ModelHeadInspection {
+        format: "unknown",
+        family: "unknown",
+        role: "unknown",
+        compatible: false,
+        header_bytes: 0u64,
+        tensor_count: 0u64,
+        gguf_version: 0u32,
+        reason: "unrecognized binary model header (expected safetensors, GGUF, ONNX, or upscaler .pth)",
+    }
+}
+
+pub fn DownloadState.as_str(st: DownloadState) -> str {
+    match st {
+        .Pending => "pending"
+        .Connecting => "connecting"
+        .Downloading => "downloading"
+        .Verifying => "verifying"
+        .Completed => "completed"
+        .Cancelled => "cancelled"
+        .Failed => "failed"
+    }
+}
+
+pub fn DownloadState.is_terminal(st: DownloadState) -> bool {
+    st == .Completed || st == .Cancelled || st == .Failed
+}
+
+priv fn decode_download_state(v: u64) -> DownloadState {
+    if v == 1u64 { .Connecting }
+    else if v == 2u64 { .Downloading }
+    else if v == 3u64 { .Verifying }
+    else if v == 4u64 { .Completed }
+    else if v == 5u64 { .Cancelled }
+    else if v == 6u64 { .Failed }
+    else { .Pending }
+}
+
+priv fn validate_sha256_hex_opt(s: str) fails { NetError } {
+    if s.is_empty() {
+        return
+    }
+    if s.len() != 64u64 {
+        fail NetError.invalid("expectedSha256 必须为 64 位十六进制")
+    }
+    let bs = std.bytes.of_str(s)
+    for i in 0u64..64u64 {
+        let b = bs[i]
+        let ok = (b >= '0' && b <= '9') || (b >= 'a' && b <= 'f') || (b >= 'A' && b <= 'F')
+        if !ok {
+            fail NetError.invalid("expectedSha256 含非法十六进制字符")
+        }
+    }
+}
+
+priv fn verify_dns_public_if_remote(parsed: OutboundUrl) needs { NetNative } fails { NetError } {
+    if parsed.is_loopback {
+        return
+    }
+    let host_bytes = std.bytes.of_str(parsed.host)
+    let buf: [u8; 2048] = [0u8; 2048]
+    let n = NetNative.resolve_host(host_bytes.view_of(), host_bytes.len().to_i32(), mut buf, 2048i32)
+    if n <= 0i32 {
+        fail NetError.upstream("DNS_FAILED", "DNS 解析失败：${parsed.host}")
+    }
+    let text = try {
+        std.text.from_utf8_slice(buf[0u64..n.to_u64()])?
+    } catch {
+        std.Malformed { .. } => fail NetError.upstream("DNS_FAILED", "DNS 返回非 UTF-8")
+    }
+    let ips = text.split("\n")
+    if ips.is_empty() {
+        fail NetError.upstream("DNS_FAILED", "未解析到有效 IP：${parsed.host}")
+    }
+    for ip in ips {
+        if !is_public_ip_str(ip) {
+            fail NetError.blocked("SSRF 拦截：远程主机 ${parsed.host} 解析到非公网地址 ${ip}")
+        }
+    }
+}
+
+priv fn map_winhttp_err(rc: i32) -> NetError {
+    if rc == WINHTTP_ERR_CANCELLED {
+        return NetError.cancelled()
+    }
+    if rc == WINHTTP_ERR_TIMEOUT {
+        return NetError.timeout("上游响应超时（遵循超时不自动重发策略）")
+    }
+    NetError.upstream("WINHTTP_ERROR", "WinHTTP 请求失败（err=${rc}）")
+}
+
+pub fn cng_sha256_hex(data: [u8]) -> str needs { NetNative } fails { NetError } {
+    let out: [u8; 64] = [0u8; 64]
+    let dummy: [u8; 1] = [0u8]
+    let rc = if data.len() == 0u64 {
+        NetNative.sha256_bytes(dummy, 0u64, mut out)
+    } else {
+        NetNative.sha256_bytes(data, data.len(), mut out)
+    }
+    if rc != 0i32 {
+        fail NetError.upstream("CNG_SHA256_ERROR", "CNG SHA-256 计算失败 (rc=${rc})")
+    }
+    try {
+        std.text.from_utf8_slice(out)?
+    } catch {
+        std.Malformed { .. } => fail NetError.upstream("CNG_SHA256_ERROR", "CNG SHA-256 输出异常")
+    }
+}
+
+pub fn NetStream.open(req: StreamRequest) -> NetStream needs { NetNative } fails { NetError } {
+    let parsed = parse_outbound_url(req.url, req.allow_loopback_http)?
+    verify_dns_public_if_remote(parsed)?
+    let method_b = std.bytes.of_str(req.method)
+    let host_b = std.bytes.of_str(parsed.host)
+    let path_b = std.bytes.of_str(parsed.path_and_query)
+    let hdr_b = std.bytes.of_str(req.headers)
+    let body_b = std.bytes.of_str(req.body)
+    let dummy: [u8; 1] = [0u8]
+    let flags: u32 = (if parsed.is_https { 1u32 } else { 0u32 })
+        | (if req.disallow_redirects { 2u32 } else { 0u32 })
+    let out_h: [u64; 1] = [0u64]
+    let out_m: [u64; 2] = [0u64; 2]
+    let rc = NetNative.stream_open(
+        method_b.view_of(), method_b.len().to_i32(),
+        host_b.view_of(), host_b.len().to_i32(),
+        parsed.port,
+        path_b.view_of(), path_b.len().to_i32(),
+        if hdr_b.is_empty() { dummy[0u64..1u64] } else { hdr_b.view_of() }, hdr_b.len().to_i32(),
+        if body_b.is_empty() { dummy[0u64..1u64] } else { body_b.view_of() }, body_b.len().to_i32(),
+        req.connect_timeout_ms, req.recv_timeout_ms,
+        flags,
+        mut out_h,
+        mut out_m,
+    )
+    if rc != 0i32 || out_h[0u64] == 0u64 {
+        fail map_winhttp_err(rc)
+    }
+    NetStream {
+        raw: out_h[0u64],
+        http_status: out_m[0u64].to_u16(),
+        content_length: out_m[1u64],
+    }
+}
+
+pub fn NetStream.content_type(s: NetStream) -> str needs { NetNative } {
+    let buf: [u8; 128] = [0u8; 128]
+    let n = NetNative.stream_content_type(s.raw, mut buf, 128i32)
+    if n <= 0i32 { return "" }
+    std.text.from_utf8_slice(buf[0u64..n.to_u64()]) ?? ""
+}
+
+pub fn NetStream.read_chunk(s: NetStream, mut dst: [u8]) -> u64 needs { NetNative } fails { NetError } {
+    let rc = NetNative.stream_read(s.raw, mut dst, dst.len().to_i32())
+    if rc < 0i32 {
+        fail map_winhttp_err(rc)
+    }
+    rc.to_u64()
+}
+
+pub fn NetStream.cancel(s: NetStream) -> bool needs { NetNative } {
+    NetNative.stream_cancel(s.raw) != 0i32
+}
+
+pub fn NetStream.close(move s: NetStream) needs { NetNative } {
+    let NetStream { raw, .. } = s
+    NetNative.stream_close(raw)
+}
+
+pub fn DownloadJob.start(spec: DownloadSpec) -> DownloadJob needs { NetNative } fails { NetError } {
+    validate_sha256_hex_opt(spec.expected_sha256)?
+    if spec.dest_path.trim().is_empty() || spec.part_path.trim().is_empty() {
+        fail NetError.invalid("destPath 与 partPath 不能为空")
+    }
+    let parsed = parse_outbound_url(spec.url, spec.allow_loopback_http)?
+    verify_dns_public_if_remote(parsed)?
+    let host_b = std.bytes.of_str(parsed.host)
+    let path_b = std.bytes.of_str(parsed.path_and_query)
+    let dest_b = std.bytes.of_str(spec.dest_path)
+    let part_b = std.bytes.of_str(spec.part_path)
+    let sha_b = std.bytes.of_str(spec.expected_sha256)
+    let dummy: [u8; 1] = [0u8]
+    let flags: u32 = if parsed.is_https { 1u32 } else { 0u32 }
+    let out_h: [u64; 1] = [0u64]
+    let rc = NetNative.download_start(
+        host_b.view_of(), host_b.len().to_i32(),
+        parsed.port,
+        path_b.view_of(), path_b.len().to_i32(),
+        dest_b.view_of(), dest_b.len().to_i32(),
+        part_b.view_of(), part_b.len().to_i32(),
+        if sha_b.is_empty() { dummy[0u64..1u64] } else { sha_b.view_of() }, sha_b.len().to_i32(),
+        spec.expected_bytes,
+        spec.connect_timeout_ms, spec.recv_timeout_ms,
+        flags,
+        mut out_h,
+    )
+    if rc != 0i32 || out_h[0u64] == 0u64 {
+        fail NetError.upstream("DOWNLOAD_START_FAILED", "启动下载线程失败 (rc=${rc})")
+    }
+    DownloadJob { raw: out_h[0u64] }
+}
+
+pub fn DownloadJob.poll(j: DownloadJob) -> DownloadSnapshot needs { NetNative } {
+    let vals: [u64; 7] = [0u64; 7]
+    let sha_buf: [u8; 64] = [0u8; 64]
+    let err_buf: [u8; 256] = [0u8; 256]
+    let err_len = NetNative.download_poll(j.raw, mut vals, mut sha_buf, mut err_buf, 256i32)
+    let actual_sha = if sha_buf[0u64] != 0u8 {
+        std.text.from_utf8_slice(sha_buf) ?? ""
+    } else {
+        ""
+    }
+    let err_msg = if err_len > 0i32 {
+        std.text.from_utf8_slice(err_buf[0u64..err_len.to_u64()]) ?? ""
+    } else {
+        ""
+    }
+    DownloadSnapshot {
+        state: decode_download_state(vals[0u64]),
+        http_status: vals[1u64].to_u16(),
+        bytes_read: vals[2u64],
+        expected_bytes: vals[3u64],
+        cancel_requested: vals[4u64] != 0u64,
+        error_code: vals[5u64].to_u16(),
+        elapsed_us: vals[6u64],
+        actual_sha256: actual_sha,
+        error_message: err_msg,
+    }
+}
+
+pub fn DownloadJob.cancel(j: DownloadJob) -> bool needs { NetNative } {
+    NetNative.download_cancel(j.raw) != 0i32
+}
+
+pub fn DownloadJob.wait(j: DownloadJob, timeout_ms: u32) -> bool needs { NetNative } {
+    NetNative.download_wait(j.raw, timeout_ms) != 0i32
+}
+
+pub fn DownloadJob.close(move j: DownloadJob) needs { NetNative } {
+    let DownloadJob { raw } = j
+    NetNative.download_close(raw)
+}
+
+/// Safe, FFI-encapsulated Blood service boundary for outbound WinHTTP TLS, CNG SHA-256,
+/// streaming OpenAI Responses SSE decoding, and async verified file downloads.
+pub service NetRuntime {
+    fn sha256_hex(data: [u8]) -> str fails { NetError }
+    fn verify_minisign(pubkey_b64: str, minisig_text: str, payload: [u8]) -> MinisignVerified fails { NetError }
+    fn dpapi_protect(plaintext: str) -> str fails { NetError }
+    fn dpapi_unprotect(hex_blob: str) -> str fails { NetError }
+    fn http_get_text(url: str, max_bytes: u64, allow_loopback_http: bool, timeout_ms: i32) -> (u16, str) fails { NetError }
+    fn http_request_text(req: StreamRequest, max_bytes: u64) -> (u16, str) fails { NetError }
+    fn stream_openai_responses(req: StreamRequest, speak_japanese: bool) -> ResponsesStreamSummary fails { NetError }
+    fn start_download(spec: DownloadSpec) -> DownloadJob fails { NetError }
+    fn poll_download(j: DownloadJob) -> DownloadSnapshot
+    fn cancel_download(j: DownloadJob) -> bool
+    fn wait_download(j: DownloadJob, timeout_ms: u32) -> bool
+    fn close_download(move j: DownloadJob)
+    fn sha256_file(path: str) -> (str, u64) fails { NetError }
+    fn read_file_head(path: str, max_bytes: u64) -> (Vec<u8>, u64) fails { NetError }
+    fn exec_start(cmd_line: str, work_dir: str, timeout_ms: u32) -> u64 fails { NetError }
+    fn exec_poll(handle: u64) -> ExecPollSnapshot
+    fn exec_cancel(handle: u64) -> bool
+    fn exec_wait(handle: u64, timeout_ms: u32) -> bool
+    fn exec_close(handle: u64)
+    fn async_stream_start(req: StreamRequest) -> u64 fails { NetError }
+    fn async_stream_pull(handle: u64, mut dst: [u8]) -> AsyncStreamPullResult
+    fn async_stream_cancel(handle: u64) -> bool
+    fn async_stream_close(handle: u64)
+    fn random_bytes(len: u64) -> Vec<u8> fails { NetError }
+    fn append_file(path: str, data: [u8]) -> u64 fails { NetError }
+    fn file_stat_mtime(path: str) -> Option<(u64, u64)>
+    fn read_file_range(path: str, offset: u64, max_len: u64) -> (Vec<u8>, u64) fails { NetError }
+}
+
+priv fn process_sse_line(
+    line: str,
+    mut framer: huiyu_chat.SseFrameParser,
+    mut dec: huiyu_chat.ResponsesDecoder,
+    mut splitter: huiyu_chat.JapaneseVoiceSplitter,
+    speak_japanese: bool,
+    mut frames_read: u64,
+    mut saw_done: bool,
+    mut reasoning_text: str,
+    mut voice_evs: Vec<huiyu_chat.StreamEvent>,
+    mut tool_calls: Vec<huiyu_chat.ToolCallEvent>,
+) fails { NetError } {
+    let frame = try {
+        framer.push(line)?
+    } catch {
+        huiyu_chat.ChatError { code, message } => fail NetError.upstream(code, message)
+    }
+    match frame {
+        .Some(.Done) => {
+            saw_done = true
+        }
+        .Some(.Event { raw_json }) => {
+            frames_read += 1u64
+            let evs = try {
+                dec.decode(raw_json)?
+            } catch {
+                huiyu_chat.ChatError { code, message } => fail NetError.upstream(code, message)
+            }
+            for ev in move evs {
+                match ev {
+                    .Token { content } => splitter.push(content, speak_japanese, mut voice_evs)
+                    .Reasoning { content } => reasoning_text.push(content)
+                    .ToolCall { call } => tool_calls.push(call)
+                    .Done => { saw_done = true }
+                    _ => ()
+                }
+            }
+        }
+        .None => ()
+    }
+}
+
+pub layer NetRuntime.Native: NetRuntime needs { NetNative } {
+    fn sha256_hex(data: [u8]) -> str fails { NetError } {
+        cng_sha256_hex(data)?
+    }
+
+    fn verify_minisign(pubkey_b64: str, minisig_text: str, payload: [u8]) -> MinisignVerified fails { NetError } {
+        verify_minisign_v1(pubkey_b64, minisig_text, payload)?
+    }
+
+    fn dpapi_protect(plaintext: str) -> str fails { NetError } {
+        if plaintext.is_empty() { return "" }
+        let bs = std.bytes.of_str(plaintext)
+        let cap: u64 = bs.len() * 4u64 + 1024u64
+        let out = Vec.filled<u8>(cap, 0u8)
+        let n = NetNative.dpapi_protect(bs.view_of(), bs.len().to_i32(), mut out.items.slice_mut(0u64, cap), cap.to_i32())
+        if n < 0i32 {
+            fail NetError.upstream("DPAPI_PROTECT_FAILED", "Windows DPAPI 加密失败 (${n})")
+        }
+        try {
+            std.text.from_utf8_slice(out.view_of()[0u64..n.to_u64()])?
+        } catch {
+            std.Malformed { .. } => fail NetError.upstream("DPAPI_BAD_HEX", "DPAPI 密文编码异常")
+        }
+    }
+
+    fn dpapi_unprotect(hex_blob: str) -> str fails { NetError } {
+        if hex_blob.is_empty() { return "" }
+        let bs = std.bytes.of_str(hex_blob)
+        let cap: u64 = bs.len() + 256u64
+        let out = Vec.filled<u8>(cap, 0u8)
+        let n = NetNative.dpapi_unprotect(bs.view_of(), bs.len().to_i32(), mut out.items.slice_mut(0u64, cap), cap.to_i32())
+        if n < 0i32 {
+            fail NetError.upstream("DPAPI_UNPROTECT_FAILED", "Windows DPAPI 解密失败 (${n})")
+        }
+        try {
+            std.text.from_utf8_slice(out.view_of()[0u64..n.to_u64()])?
+        } catch {
+            std.Malformed { .. } => fail NetError.upstream("DPAPI_BAD_UTF8", "DPAPI 明文 UTF-8 异常")
+        }
+    }
+
+    fn http_get_text(url: str, max_bytes: u64, allow_loopback_http: bool, timeout_ms: i32) -> (u16, str) fails { NetError } {
+        let stream = NetStream.open(StreamRequest {
+            method: "GET",
+            url: url.clone(),
+            connect_timeout_ms: timeout_ms,
+            recv_timeout_ms: timeout_ms,
+            allow_loopback_http,
+        })?
+        defer NetStream.close(move stream)
+        let status = stream.http_status
+        let out = std.bytes.Bytes.new()
+        let chunk: [u8; 8192] = [0u8; 8192]
+        while true {
+            let n = stream.read_chunk(mut chunk)?
+            if n == 0u64 {
+                break
+            }
+            if out.len() + n > max_bytes {
+                fail NetError.upstream("RESPONSE_TOO_LARGE", "响应体超过最大限制")
+            }
+            out.push_bytes(chunk[0u64..n])
+        }
+        let body = try {
+            out.to_str()?
+        } catch {
+            std.Malformed { .. } => fail NetError.upstream("BAD_UTF8", "响应体非有效 UTF-8")
+        }
+        (status, body)
+    }
+
+    fn http_request_text(req: StreamRequest, max_bytes: u64) -> (u16, str) fails { NetError } {
+        let stream = NetStream.open(req)?
+        defer NetStream.close(move stream)
+        let status = stream.http_status
+        let out = std.bytes.Bytes.new()
+        let chunk: [u8; 8192] = [0u8; 8192]
+        while true {
+            let n = stream.read_chunk(mut chunk)?
+            if n == 0u64 {
+                break
+            }
+            if out.len() + n > max_bytes {
+                fail NetError.upstream("RESPONSE_TOO_LARGE", "响应体超过最大限制")
+            }
+            out.push_bytes(chunk[0u64..n])
+        }
+        let body = try {
+            out.to_str()?
+        } catch {
+            std.Malformed { .. } => fail NetError.upstream("BAD_UTF8", "响应体非有效 UTF-8")
+        }
+        (status, body)
+    }
+
+    fn stream_openai_responses(req: StreamRequest, speak_japanese: bool) -> ResponsesStreamSummary fails { NetError } {
+        let stream = NetStream.open(req)?
+        defer NetStream.close(move stream)
+        let status = stream.http_status
+        if status < 200u16 || status >= 300u16 {
+            fail NetError.upstream("UPSTREAM_HTTP", "上游返回非 2xx 状态码 (${status})")
+        }
+        let framer = huiyu_chat.SseFrameParser.new()
+        let dec = huiyu_chat.ResponsesDecoder.new()
+        let splitter = huiyu_chat.JapaneseVoiceSplitter.new()
+        let voice_evs = Vec.new<huiyu_chat.StreamEvent>()
+        let tool_calls = Vec.new<huiyu_chat.ToolCallEvent>()
+        let reasoning_text = ""
+        let frames_read: u64 = 0u64
+        let saw_done = false
+
+        let line_buf = std.bytes.Bytes.new()
+        let raw_chunk: [u8; 8192] = [0u8; 8192]
+        while true {
+            let n = stream.read_chunk(mut raw_chunk)?
+            if n == 0u64 {
+                break
+            }
+            let start: u64 = 0u64
+            for i in 0u64..n {
+                if raw_chunk[i] == '\n' {
+                    if i > start {
+                        line_buf.push_bytes(raw_chunk[start..i])
+                    }
+                    let line = try {
+                        line_buf.to_str()?
+                    } catch {
+                        std.Malformed { .. } => fail NetError.upstream("INVALID_SSE", "SSE 行含非法 UTF-8")
+                    }
+                    line_buf.clear()
+                    process_sse_line(
+                        line,
+                        mut framer,
+                        mut dec,
+                        mut splitter,
+                        speak_japanese,
+                        mut frames_read,
+                        mut saw_done,
+                        mut reasoning_text,
+                        mut voice_evs,
+                        mut tool_calls,
+                    )?
+                    start = i + 1u64
+                }
+            }
+            if start < n {
+                line_buf.push_bytes(raw_chunk[start..n])
+            }
+            if line_buf.len() > huiyu_chat.SSE_FRAME_LIMIT {
+                fail NetError.upstream("STREAM_BUDGET", "单行 SSE 超出预算")
+            }
+        }
+        if !line_buf.is_empty() {
+            let tail = try { line_buf.to_str()? } catch { std.Malformed { .. } => fail NetError.upstream("INVALID_SSE", "SSE 尾行含非法 UTF-8") }
+            process_sse_line(
+                tail,
+                mut framer,
+                mut dec,
+                mut splitter,
+                speak_japanese,
+                mut frames_read,
+                mut saw_done,
+                mut reasoning_text,
+                mut voice_evs,
+                mut tool_calls,
+            )?
+        }
+        try {
+            framer.end(saw_done || dec.completed)?
+        } catch {
+            huiyu_chat.ChatError { code, message } => fail NetError.upstream(code, message)
+        }
+        splitter.finish(speak_japanese, mut voice_evs)
+
+        let display_text = ""
+        let speech_chunks = Vec.new<str>()
+        let full_speech = ""
+        let emotions = Vec.new<str>()
+        for ev in move voice_evs {
+            match ev {
+                .Token { content } => display_text.push(content)
+                .JapaneseSpeechChunk { content } => {
+                    if !content.is_empty() {
+                        if huiyu_chat.infer_irodori_cue_emotion(content) is .Some(emo) {
+                            emotions.push(emo)
+                        }
+                        speech_chunks.push(content)
+                    }
+                }
+                .JapaneseSpeech { content } => full_speech = content
+                _ => ()
+            }
+        }
+        ResponsesStreamSummary {
+            http_status: status,
+            completed: dec.completed || saw_done,
+            display_text,
+            reasoning_text,
+            speech_chunks,
+            full_speech,
+            emotions,
+            tool_calls,
+            frames_read,
+        }
+    }
+
+    fn start_download(spec: DownloadSpec) -> DownloadJob fails { NetError } {
+        DownloadJob.start(spec)?
+    }
+
+    fn poll_download(j: DownloadJob) -> DownloadSnapshot {
+        j.poll()
+    }
+
+    fn cancel_download(j: DownloadJob) -> bool {
+        j.cancel()
+    }
+
+    fn wait_download(j: DownloadJob, timeout_ms: u32) -> bool {
+        j.wait(timeout_ms)
+    }
+
+    fn close_download(move j: DownloadJob) {
+        DownloadJob.close(move j)
+    }
+
+    fn sha256_file(path: str) -> (str, u64) fails { NetError } {
+        if path.trim().is_empty() {
+            fail NetError.invalid("sha256_file: path 不能为空")
+        }
+        let pb = std.bytes.of_str(path)
+        let out_hex: [u8; 64] = [0u8; 64]
+        let out_sz: [u64; 1] = [0u64]
+        let rc = NetNative.sha256_file(pb.view_of(), pb.len().to_i32(), mut out_hex, mut out_sz)
+        if rc == -3i32 {
+            fail NetError { status: 404u16, code: "FILE_NOT_FOUND", message: "文件不存在：${path}" }
+        }
+        if rc == -4i32 {
+            fail NetError.invalid("路径是目录而非文件：${path}")
+        }
+        if rc != 0i32 {
+            fail NetError.upstream("SHA256_FILE_FAILED", "流式 SHA-256 计算失败 (rc=${rc})")
+        }
+        let hex = try {
+            std.text.from_utf8_slice(out_hex)?
+        } catch {
+            std.Malformed { .. } => fail NetError.upstream("SHA256_FILE_FAILED", "SHA-256 输出非 UTF-8")
+        }
+        (hex, out_sz[0u64])
+    }
+
+    fn read_file_head(path: str, max_bytes: u64) -> (Vec<u8>, u64) fails { NetError } {
+        if path.trim().is_empty() {
+            fail NetError.invalid("read_file_head: path 不能为空")
+        }
+        let cap = if max_bytes == 0u64 { 65536u64 } else if max_bytes > 1048576u64 { 1048576u64 } else { max_bytes }
+        let pb = std.bytes.of_str(path)
+        let buf = Vec.filled<u8>(cap, 0u8)
+        let total_arr: [u64; 1] = [0u64]
+        let n = NetNative.read_file_head(pb.view_of(), pb.len().to_i32(), mut buf.items.slice_mut(0u64, cap), cap.to_i32(), mut total_arr)
+        if n == -3i32 {
+            fail NetError { status: 404u16, code: "FILE_NOT_FOUND", message: "文件不存在：${path}" }
+        }
+        if n == -4i32 {
+            fail NetError.invalid("路径是目录而非文件：${path}")
+        }
+        if n < 0i32 {
+            fail NetError.upstream("READ_HEAD_FAILED", "读取文件头失败 (rc=${n})")
+        }
+        let out = Vec.with_capacity<u8>(n.to_u64())
+        for i in 0u64..n.to_u64() {
+            out.push(buf[i])
+        }
+        (out, total_arr[0u64])
+    }
+
+    fn exec_start(cmd_line: str, work_dir: str, timeout_ms: u32) -> u64 fails { NetError } {
+        if cmd_line.trim().is_empty() {
+            fail NetError.invalid("exec_start: cmd_line 不能为空")
+        }
+        let cb = std.bytes.of_str(cmd_line)
+        let db = std.bytes.of_str(work_dir)
+        let dummy: [u8; 1] = [0u8]
+        let out_h: [u64; 1] = [0u64]
+        let rc = NetNative.exec_start(
+            cb.view_of(), cb.len().to_i32(),
+            if db.is_empty() { dummy[0u64..1u64] } else { db.view_of() }, db.len().to_i32(),
+            timeout_ms,
+            mut out_h,
+        )
+        if rc != 0i32 || out_h[0u64] == 0u64 {
+            fail NetError.upstream("EXEC_START_FAILED", "启动后台命令失败 (rc=${rc})")
+        }
+        out_h[0u64]
+    }
+
+    fn exec_poll(handle: u64) -> ExecPollSnapshot {
+        let u3: [u64; 3] = [0u64; 3]
+        let txt = Vec.filled<u8>(16384u64, 0u8)
+        let n = NetNative.exec_poll(handle, mut u3, mut txt.items.slice_mut(0u64, 16384u64), 16384i32)
+        let output = if n > 0i32 {
+            std.text.from_utf8_slice(txt.view_of()[0u64..n.to_u64()]) ?? ""
+        } else {
+            ""
+        }
+        ExecPollSnapshot {
+            state: u3[0u64],
+            exit_code: u3[1u64].to_i32(),
+            elapsed_ms: u3[2u64],
+            output,
+        }
+    }
+
+    fn exec_cancel(handle: u64) -> bool {
+        NetNative.exec_cancel(handle) != 0i32
+    }
+
+    fn exec_wait(handle: u64, timeout_ms: u32) -> bool {
+        NetNative.exec_wait(handle, timeout_ms) != 0i32
+    }
+
+    fn exec_close(handle: u64) {
+        NetNative.exec_close(handle)
+    }
+
+    fn async_stream_start(req: StreamRequest) -> u64 fails { NetError } {
+        let parsed = parse_outbound_url(req.url, req.allow_loopback_http)?
+        verify_dns_public_if_remote(parsed)?
+        let method_b = std.bytes.of_str(req.method)
+        let host_b = std.bytes.of_str(parsed.host)
+        let path_b = std.bytes.of_str(parsed.path_and_query)
+        let hdr_b = std.bytes.of_str(req.headers)
+        let body_b = std.bytes.of_str(req.body)
+        let dummy: [u8; 1] = [0u8]
+        let flags: u32 = (if parsed.is_https { 1u32 } else { 0u32 })
+            | (if req.disallow_redirects { 2u32 } else { 0u32 })
+        let out_h: [u64; 1] = [0u64]
+        let rc = NetNative.async_stream_start(
+            method_b.view_of(), method_b.len().to_i32(),
+            host_b.view_of(), host_b.len().to_i32(),
+            parsed.port,
+            path_b.view_of(), path_b.len().to_i32(),
+            if hdr_b.is_empty() { dummy[0u64..1u64] } else { hdr_b.view_of() }, hdr_b.len().to_i32(),
+            if body_b.is_empty() { dummy[0u64..1u64] } else { body_b.view_of() }, body_b.len().to_i32(),
+            req.connect_timeout_ms, req.recv_timeout_ms,
+            flags,
+            mut out_h,
+        )
+        if rc != 0i32 || out_h[0u64] == 0u64 {
+            fail NetError.upstream("ASYNC_STREAM_START_FAILED", "启动异步 WinHTTP 流失败 (rc=${rc})")
+        }
+        out_h[0u64]
+    }
+
+    fn async_stream_pull(handle: u64, mut dst: [u8]) -> AsyncStreamPullResult {
+        let u2: [u64; 2] = [0u64; 2]
+        let n = NetNative.async_stream_pull(handle, mut dst, dst.len().to_i32(), mut u2)
+        AsyncStreamPullResult {
+            bytes_read: if n > 0i32 { n.to_u64() } else { 0u64 },
+            state: u2[0u64],
+            http_status: u2[1u64].to_u16(),
+        }
+    }
+
+    fn async_stream_cancel(handle: u64) -> bool {
+        NetNative.async_stream_cancel(handle) != 0i32
+    }
+
+    fn async_stream_close(handle: u64) {
+        NetNative.async_stream_close(handle)
+    }
+
+    fn random_bytes(len: u64) -> Vec<u8> fails { NetError } {
+        if len == 0u64 || len > 4096u64 {
+            fail NetError.invalid("random_bytes 长度必须在 1..=4096 之间")
+        }
+        let buf = Vec.filled<u8>(len, 0u8)
+        let rc = NetNative.random_bytes(mut buf.items.slice_mut(0u64, len), len.to_i32())
+        if rc != 0i32 {
+            fail NetError.upstream("CSPRNG_FAILED", "Windows CNG 随机数生成失败 (rc=${rc})")
+        }
+        buf
+    }
+
+    fn append_file(path: str, data: [u8]) -> u64 fails { NetError } {
+        if path.trim().is_empty() {
+            fail NetError.invalid("append_file: path 不能为空")
+        }
+        let pb = std.bytes.of_str(path)
+        let dummy: [u8; 1] = [0u8]
+        let out_sz: [u64; 1] = [0u64]
+        let rc = NetNative.append_file(
+            pb.view_of(), pb.len().to_i32(),
+            if data.is_empty() { dummy[0u64..1u64] } else { data }, data.len().to_i32(),
+            mut out_sz,
+        )
+        if rc != 0i32 {
+            fail NetError.upstream("APPEND_FILE_FAILED", "追加文件块失败 (rc=${rc})")
+        }
+        out_sz[0u64]
+    }
+
+    fn file_stat_mtime(path: str) -> Option<(u64, u64)> {
+        if path.trim().is_empty() { return .None }
+        let pb = std.bytes.of_str(path)
+        let sz: [u64; 1] = [0u64]
+        let mt: [u64; 1] = [0u64]
+        if NetNative.file_stat_mtime(pb.view_of(), pb.len().to_i32(), mut sz, mut mt) != 0i32 {
+            return .None
+        }
+        .Some((sz[0u64], mt[0u64]))
+    }
+
+    fn read_file_range(path: str, offset: u64, max_len: u64) -> (Vec<u8>, u64) fails { NetError } {
+        if path.trim().is_empty() {
+            fail NetError.invalid("read_file_range: path 不能为空")
+        }
+        let capped = if max_len == 0u64 { 1u64 } else if max_len > 16777216u64 { 16777216u64 } else { max_len }
+        let pb = std.bytes.of_str(path)
+        let buf = Vec.filled<u8>(capped, 0u8)
+        let total: [u64; 1] = [0u64]
+        let got = NetNative.read_file_range(
+            pb.view_of(), pb.len().to_i32(),
+            offset, capped,
+            mut buf.items.slice_mut(0u64, capped), capped.to_i32(),
+            mut total,
+        )
+        if got < 0i32 {
+            fail NetError.upstream("READ_RANGE_FAILED", "读取文件字节范围失败 (rc=${got})")
+        }
+        let n = got.to_u64()
+        let out = Vec.with_capacity<u8>(n)
+        for i in 0u64..n { out.push(buf[i]) }
+        (out, total[0u64])
+    }
+}

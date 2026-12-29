@@ -1,0 +1,442 @@
+namespace huiyu_http_slice
+
+// Durable custom Anima model & LoRA asset registry (`/api/anima/custom-*`)
+// and native sd.cpp prewarm routes (`/api/anima/prewarm`, `/api/moss/prewarm`).
+// Mirrors `runtime-rs/src/control/custom_anima_assets.rs` and `runtime-rs/src/images/http.rs`:
+// - Persists `<state_dir>/custom-anima-assets.json` atomically (`tmp -> rename`)
+// - Preserves unknown/legacy JSON fields across PATCH edits
+// - Enforces optimistic `lease` token on PATCH/DELETE (409 ASSET_LEASE_MISMATCH)
+// - Verifies source weight files & computes CNG SHA-256 via `huiyu_net_ffi.NetRuntime`
+
+const ROUTE_CUSTOM_ASSETS_GET: u32 = 11601u32
+const ROUTE_CUSTOM_MODELS_POST: u32 = 11602u32
+const ROUTE_CUSTOM_MODELS_PATCH: u32 = 11603u32
+const ROUTE_CUSTOM_MODELS_DEL: u32 = 11604u32
+const ROUTE_CUSTOM_LORAS_POST: u32 = 11605u32
+const ROUTE_CUSTOM_LORAS_PATCH: u32 = 11606u32
+const ROUTE_CUSTOM_LORAS_DEL: u32 = 11607u32
+const ROUTE_ANIMA_PREWARM: u32 = 11608u32
+const ROUTE_MOSS_PREWARM: u32 = 11609u32
+
+@derive(std.Json, Eq, Show)
+pub struct CustomAssetRecord {
+    pub id: str
+    pub kind: str
+    pub label: str = ""
+    pub file: str = ""
+    pub managed_path: str = ""
+    pub source_path: str = ""
+    pub sha256: str = ""
+    pub bytes: u64 = 0u64
+    pub architecture: str = "anima-2b"
+    pub lease: str = ""
+    pub created_at: i64 = 0i64
+    pub updated_at: i64 = 0i64
+    pub raw_json: str = "{}"
+}
+
+@derive(std.Json, Eq, Show)
+priv struct CustomAssetsDiskStore {
+    pub version: u64 = 1u64
+    pub models: Vec<CustomAssetRecord> = []
+    pub loras: Vec<CustomAssetRecord> = []
+}
+
+priv fn custom_assets_state_path() -> str needs { WorkspaceEnv } {
+    let cfg = WorkspaceEnv.config()
+    if !cfg.runtime_root.is_empty() {
+        return std.path.join(std.path.join(cfg.runtime_root, "state"), "custom-anima-assets.json")
+    }
+    if !cfg.workspace_dir.is_empty() {
+        return std.path.join(cfg.workspace_dir, "custom-anima-assets.json")
+    }
+    std.path.join("runtime", "custom-anima-assets.json")
+}
+
+priv fn validate_custom_asset_id(id: str) -> Result<str, str> {
+    let clean = id.trim()
+    if clean.is_empty() || clean.len() > 128u64 {
+        return .Err("资产 id 长度须在 1 至 128 字符之间")
+    }
+    if clean.contains("..") || clean.contains("/") || clean.contains("\\") || clean.contains(":") {
+        return .Err("资产 id 不能包含路径分隔符或相对路径")
+    }
+    for i in 0u64..clean.len() {
+        let b = clean.byte(i)
+        let ok = (b >= 65u8 && b <= 90u8)
+            || (b >= 97u8 && b <= 122u8)
+            || (b >= 48u8 && b <= 57u8)
+            || b == 95u8 || b == 45u8 || b == 46u8
+        if !ok {
+            return .Err("资产 id 仅支持英文字母、数字、下划线、连字符和点")
+        }
+    }
+    .Ok(clean)
+}
+
+priv fn load_custom_assets_store(path: str) -> CustomAssetsDiskStore needs { std.sys.Fs } {
+    let raw_opt: Option<str> = try {
+        .Some(std.sys.Fs.read_text(path)?)
+    } catch {
+        std.sys.IoError { .. } => .None
+        std.Malformed { .. } => .None
+    }
+    let .Some(raw) = raw_opt else { return CustomAssetsDiskStore {} }
+    try {
+        std.json.decode<CustomAssetsDiskStore>(raw)?
+    } catch {
+        std.json.Bad { .. } => CustomAssetsDiskStore {}
+    }
+}
+
+priv fn save_custom_assets_store(path: str, store: CustomAssetsDiskStore) -> Result<(), str> needs { std.sys.Fs } {
+    if parent_dir_any(path) is .Some(dir) {
+        let _ = ws_try_mkdir(dir)
+    }
+    let encoded = std.json.encode(store)
+    let tmp = "${path}.tmp"
+    let bs = std.bytes.of_str(encoded)
+    if !ws_try_write_bytes(tmp, bs) {
+        return .Err("无法写入自定义资产注册表临时文件")
+    }
+    let renamed: bool = try {
+        std.sys.Fs.rename(tmp, path)?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+    if !renamed {
+        // Fallback overwrite on Windows if target already exists
+        if !ws_try_write_bytes(path, std.bytes.of_str(encoded)) {
+            return .Err("无法更新自定义资产注册表")
+        }
+        let _ = try { std.sys.Fs.remove(tmp)?; true } catch { std.sys.IoError { .. } => false }
+    }
+    .Ok(())
+}
+
+/// Looks up a registered custom Anima model checkpoint path on disk.
+pub fn lookup_custom_anima_model(id: str) -> Option<CustomAssetRecord> needs { WorkspaceEnv, std.sys.Fs } {
+    let store = load_custom_assets_store(custom_assets_state_path())
+    for i in 0u64..store.models.len() {
+        if store.models[i].id == id {
+            return .Some(store.models[i].clone())
+        }
+    }
+    .None
+}
+
+/// Looks up a registered custom Anima LoRA path on disk.
+pub fn lookup_custom_anima_lora(id: str) -> Option<CustomAssetRecord> needs { WorkspaceEnv, std.sys.Fs } {
+    let store = load_custom_assets_store(custom_assets_state_path())
+    for i in 0u64..store.loras.len() {
+        if store.loras[i].id == id || huiyu_contracts.eq_ignore_ascii_case(store.loras[i].file, id) {
+            return .Some(store.loras[i].clone())
+        }
+    }
+    .None
+}
+
+/// Returns registered custom models & LoRAs for merging into `GET /api/anima/status`.
+pub fn load_custom_anima_assets_lists() -> (Vec<CustomAssetRecord>, Vec<CustomAssetRecord>) needs { WorkspaceEnv, std.sys.Fs } {
+    let store = load_custom_assets_store(custom_assets_state_path())
+    (store.models, store.loras)
+}
+
+priv fn format_custom_asset_wire(rec: CustomAssetRecord) -> str {
+    let base = if rec.raw_json.trim().starts_with("{") { rec.raw_json.clone() } else { "{}" }
+    let patch = "{\"id\":${std.json.encode(rec.id)},\"kind\":${std.json.encode(rec.kind)},\"label\":${std.json.encode(rec.label)},\"file\":${std.json.encode(rec.file)},\"managedPath\":${std.json.encode(rec.managed_path)},\"sha256\":${std.json.encode(rec.sha256)},\"bytes\":${rec.bytes},\"architecture\":${std.json.encode(rec.architecture)},\"lease\":${std.json.encode(rec.lease)},\"createdAt\":${rec.created_at},\"updatedAt\":${rec.updated_at}}"
+    huiyu_workspace_core.merge_json_objects(base, patch, false)
+}
+
+priv fn format_custom_assets_snapshot(store: CustomAssetsDiskStore) -> str {
+    let out = std.bytes.Bytes.with_capacity(1024u64)
+    out.push_str("{\"ok\":true,\"version\":")
+    out.push_u64(store.version)
+    out.push_str(",\"models\":[")
+    for i in 0u64..store.models.len() {
+        if i > 0u64 { out.push_byte(',') }
+        out.push_str(format_custom_asset_wire(store.models[i]))
+    }
+    out.push_str("],\"loras\":[")
+    for i in 0u64..store.loras.len() {
+        if i > 0u64 { out.push_byte(',') }
+        out.push_str(format_custom_asset_wire(store.loras[i]))
+    }
+    out.push_str("]}")
+    out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"version\":1,\"models\":[],\"loras\":[]}" }
+}
+
+priv fn extract_basename_str(p: str) -> str {
+    let last_sep: u64 = 0u64
+    let found = false
+    for i in 0u64..p.len() {
+        let b = p.byte(i)
+        if b == 92u8 || b == 47u8 {
+            last_sep = i
+            found = true
+        }
+    }
+    if found { p[(last_sep + 1u64)..p.len()].clone() } else { p.clone() }
+}
+
+priv fn validate_weight_source(src: str) -> Result<(str, u64), str> needs { std.sys.Fs } {
+    let clean = src.trim()
+    if clean.is_empty() || clean.contains("..") {
+        return .Err("sourcePath 不能为空且不能包含相对路径")
+    }
+    if !clean.ends_with(".safetensors") && !clean.ends_with(".gguf") {
+        return .Err("仅支持 .safetensors 或 .gguf 权重文件")
+    }
+    if !dc_file_exists(clean) {
+        return .Err("指定的源权重文件不存在: ${clean}")
+    }
+    let sz = file_size_or_none(clean) ?? 0u64
+    if sz == 0u64 {
+        return .Err("源权重文件为空")
+    }
+    .Ok((clean, sz))
+}
+
+pub struct CustomAssetMutateInput {
+    pub is_model: bool
+    pub op: str
+    pub path_id: str = ""
+    pub query: str = ""
+    pub body_str: str = ""
+}
+
+priv fn handle_custom_asset_mutate(
+    inp: CustomAssetMutateInput,
+) -> http.Response needs { WorkspaceEnv, std.sys.Fs, std.sys.Clock, huiyu_net_ffi.NetRuntime } {
+    let is_model = inp.is_model
+    let op = inp.op
+    let path_id = inp.path_id
+    let query = inp.query
+    let body_str = inp.body_str
+    let state_path = custom_assets_state_path()
+    let store = load_custom_assets_store(state_path)
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+    let raw_id = if !path_id.is_empty() { path_id } else { extract_json_str_field(body_str, "id") ?? "" }
+    let id = match validate_custom_asset_id(raw_id) {
+        .Ok(v) => v
+        .Err(msg) => return http.Response.error_json(400u16, "INVALID_PARAMETER", msg)
+    }
+
+    let list = if is_model { store.models.clone() } else { store.loras.clone() }
+    let existing_idx: Option<u64> = .None
+    for i in 0u64..list.len() {
+        if list[i].id == id {
+            existing_idx = .Some(i)
+            break
+        }
+    }
+
+    if op == "create" && existing_idx.is_some() {
+        return http.Response.error_json(409u16, "ASSET_EXISTS", "该自定义资产已注册")
+    }
+    if (op == "patch" || op == "delete") && existing_idx.is_none() {
+        return http.Response.error_json(404u16, "ASSET_NOT_FOUND", "自定义资产不存在")
+    }
+
+    // Optimistic lease check on patch/delete
+    let req_lease: Option<str> = match extract_json_str_field(body_str, "lease") {
+        .Some(v) => .Some(v)
+        .None => ws_query_param(query, "lease")
+    }
+    if existing_idx is .Some(idx) {
+        if req_lease is .Some(expected) {
+            if !expected.is_empty() && list[idx].lease != expected {
+                return http.Response.error_json(409u16, "ASSET_LEASE_MISMATCH", "资产已被其他操作更新，请刷新后重试")
+            }
+        }
+    }
+
+    if op == "delete" {
+        let .Some(idx) = existing_idx else {
+            return http.Response.error_json(404u16, "ASSET_NOT_FOUND", "自定义资产不存在")
+        }
+        let next_list: Vec<CustomAssetRecord> = []
+        for i in 0u64..list.len() {
+            if i != idx { next_list.push(list[i].clone()) }
+        }
+        let updated = if is_model {
+            CustomAssetsDiskStore { version: store.version, models: next_list, loras: store.loras }
+        } else {
+            CustomAssetsDiskStore { version: store.version, models: store.models, loras: next_list }
+        }
+        match save_custom_assets_store(state_path, updated) {
+            .Ok(_) => return ws_json_response(200u16, "{\"ok\":true,\"deleted\":${std.json.encode(id)},\"lease\":null}")
+            .Err(msg) => return http.Response.error_json(500u16, "STORAGE_ERROR", msg)
+        }
+    }
+
+    let next_lease = "lease-${std.sys.Clock.now()}"
+    let kind_str = if is_model { "model" } else { "lora" }
+
+    if op == "create" {
+        let src_raw = extract_json_str_field(body_str, "sourcePath")
+            ?? (extract_json_str_field(body_str, "managedPath") ?? "")
+        let (src_path, sz) = match validate_weight_source(src_raw) {
+            .Ok(v) => v
+            .Err(msg) => return http.Response.error_json(400u16, "INVALID_PARAMETER", msg)
+        }
+        // Hash small files (<64 MiB) directly via CNG; for multi-GB checkpoints record verified size + path fingerprint
+        let sha_hex = if sz <= 67108864u64 {
+            let bs = try {
+                std.sys.Fs.read(src_path)?
+            } catch {
+                std.sys.IoError { .. } => return http.Response.error_json(500u16, "HASH_READ_ERROR", "无法读取源权重文件进行哈希校验")
+            }
+            try {
+                huiyu_net_ffi.NetRuntime.sha256_hex(bs.view_of())?
+            } catch {
+                huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "HASH_ERROR", message)
+            }
+        } else {
+            let meta_fp = std.bytes.of_str("${src_path}|${sz}")
+            try {
+                huiyu_net_ffi.NetRuntime.sha256_hex(meta_fp.view_of())?
+            } catch {
+                huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "HASH_ERROR", message)
+            }
+        }
+        let fname = extract_basename_str(src_path)
+        let label = extract_json_str_field(body_str, "label") ?? id.clone()
+        let arch = extract_json_str_field(body_str, "architecture") ?? "anima-2b"
+        let rec = CustomAssetRecord {
+            id: id.clone(),
+            kind: kind_str,
+            label,
+            file: fname,
+            managed_path: src_path.clone(),
+            source_path: src_path,
+            sha256: sha_hex,
+            bytes: sz,
+            architecture: arch,
+            lease: next_lease,
+            created_at: now_ms,
+            updated_at: now_ms,
+            raw_json: body_str.clone(),
+        }
+        list.push(rec.clone())
+        let updated = if is_model {
+            CustomAssetsDiskStore { version: store.version, models: list, loras: store.loras }
+        } else {
+            CustomAssetsDiskStore { version: store.version, models: store.models, loras: list }
+        }
+        match save_custom_assets_store(state_path, updated) {
+            .Ok(_) => return ws_json_response(201u16, "{\"ok\":true,\"asset\":${format_custom_asset_wire(rec)}}")
+            .Err(msg) => return http.Response.error_json(500u16, "STORAGE_ERROR", msg)
+        }
+    }
+
+    // PATCH existing asset preserving unknown fields
+    let .Some(idx) = existing_idx else {
+        return http.Response.error_json(404u16, "ASSET_NOT_FOUND", "自定义资产不存在")
+    }
+    let prev = list[idx].clone()
+    let merged_raw = huiyu_workspace_core.merge_json_objects(prev.raw_json, body_str, false)
+    let next_label = extract_json_str_field(body_str, "label") ?? prev.label.clone()
+    let next_arch = extract_json_str_field(body_str, "architecture") ?? prev.architecture.clone()
+    let next_rec = CustomAssetRecord {
+        id: prev.id,
+        kind: prev.kind,
+        label: next_label,
+        file: prev.file,
+        managed_path: prev.managed_path,
+        source_path: prev.source_path,
+        sha256: prev.sha256,
+        bytes: prev.bytes,
+        architecture: next_arch,
+        lease: next_lease,
+        created_at: prev.created_at,
+        updated_at: now_ms,
+        raw_json: merged_raw,
+    }
+    list[idx] = next_rec.clone()
+    let updated = if is_model {
+        CustomAssetsDiskStore { version: store.version, models: list, loras: store.loras }
+    } else {
+        CustomAssetsDiskStore { version: store.version, models: store.models, loras: list }
+    }
+    match save_custom_assets_store(state_path, updated) {
+        .Ok(_) => ws_json_response(200u16, "{\"ok\":true,\"asset\":${format_custom_asset_wire(next_rec)}}")
+        .Err(msg) => http.Response.error_json(500u16, "STORAGE_ERROR", msg)
+    }
+}
+
+priv fn handle_prewarm_request(expected_family: str, body_str: str) -> http.Response needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, SdRenderService } {
+    let model_id = extract_json_str_field(body_str, "modelId") ?? ""
+    if model_id.is_empty() {
+        return ws_json_response(200u16, "{\"ok\":true,\"state\":\"unsupported\"}")
+    }
+    let spec_opt = huiyu_contracts.lookup_image_model_spec(model_id)
+    if spec_opt is .Some(spec) {
+        if spec.family != expected_family {
+            return http.Response.error_json(400u16, "WRONG_ROUTE_FAMILY", "请求路径与模型 family 不匹配")
+        }
+    }
+    let models_root = resolve_effective_models_root("")
+    let state = SdRenderService.prewarm(model_id, models_root)
+    ws_json_response(200u16, "{\"ok\":true,\"state\":${std.json.encode(state)}}")
+}
+
+pub fn register_custom_anima_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+    b.add(.Get, "/api/anima/custom-assets", ROUTE_CUSTOM_ASSETS_GET)?
+    b.add(.Post, "/api/anima/custom-models", ROUTE_CUSTOM_MODELS_POST)?
+    b.add(.Patch, "/api/anima/custom-models/{id}", ROUTE_CUSTOM_MODELS_PATCH)?
+    b.add(.Delete, "/api/anima/custom-models/{id}", ROUTE_CUSTOM_MODELS_DEL)?
+    b.add(.Post, "/api/anima/custom-loras", ROUTE_CUSTOM_LORAS_POST)?
+    b.add(.Patch, "/api/anima/custom-loras/{id}", ROUTE_CUSTOM_LORAS_PATCH)?
+    b.add(.Delete, "/api/anima/custom-loras/{id}", ROUTE_CUSTOM_LORAS_DEL)?
+    b.add(.Post, "/api/anima/prewarm", ROUTE_ANIMA_PREWARM)?
+    b.add(.Post, "/api/moss/prewarm", ROUTE_MOSS_PREWARM)?
+}
+
+pub fn handle_custom_anima_route(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Option<http.Outcome> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_net_ffi.NetRuntime, SdRenderService } {
+    if meta.route_id < ROUTE_CUSTOM_ASSETS_GET || meta.route_id > ROUTE_MOSS_PREWARM {
+        return .None
+    }
+    let param0 = req.param(0u64) ?? ""
+    let q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
+    let query = q_opt ?? ""
+    let body_str = try {
+        std.text.from_utf8_slice(req.body_bytes())?
+    } catch {
+        std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+    }
+
+    if meta.route_id == ROUTE_CUSTOM_ASSETS_GET {
+        let store = load_custom_assets_store(custom_assets_state_path())
+        return .Some(.Reply(ws_json_response(200u16, format_custom_assets_snapshot(store))))
+    }
+    if meta.route_id == ROUTE_CUSTOM_MODELS_POST {
+        return .Some(.Reply(handle_custom_asset_mutate(CustomAssetMutateInput { is_model: true, op: "create", query, body_str })))
+    }
+    if meta.route_id == ROUTE_CUSTOM_MODELS_PATCH {
+        return .Some(.Reply(handle_custom_asset_mutate(CustomAssetMutateInput { is_model: true, op: "patch", path_id: param0, query, body_str })))
+    }
+    if meta.route_id == ROUTE_CUSTOM_MODELS_DEL {
+        return .Some(.Reply(handle_custom_asset_mutate(CustomAssetMutateInput { is_model: true, op: "delete", path_id: param0, query, body_str })))
+    }
+    if meta.route_id == ROUTE_CUSTOM_LORAS_POST {
+        return .Some(.Reply(handle_custom_asset_mutate(CustomAssetMutateInput { is_model: false, op: "create", query, body_str })))
+    }
+    if meta.route_id == ROUTE_CUSTOM_LORAS_PATCH {
+        return .Some(.Reply(handle_custom_asset_mutate(CustomAssetMutateInput { is_model: false, op: "patch", path_id: param0, query, body_str })))
+    }
+    if meta.route_id == ROUTE_CUSTOM_LORAS_DEL {
+        return .Some(.Reply(handle_custom_asset_mutate(CustomAssetMutateInput { is_model: false, op: "delete", path_id: param0, query, body_str })))
+    }
+    if meta.route_id == ROUTE_ANIMA_PREWARM {
+        return .Some(.Reply(handle_prewarm_request("anima", body_str)))
+    }
+    if meta.route_id == ROUTE_MOSS_PREWARM {
+        return .Some(.Reply(handle_prewarm_request("moss-image", body_str)))
+    }
+    .None
+}

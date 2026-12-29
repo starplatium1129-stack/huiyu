@@ -12,9 +12,9 @@ export function studioBrowserCatalogs(): Plugin {
     name: 'studio-browser-catalogs',
     enforce: 'pre',
     transform: {
-      filter: { id: /\/video\/prompt-library\.json\?slot-modes$/ },
+      filter: { id: /\/(?:video\/prompt-library|contracts\/video-prompts)\.json\?slot-modes$/ },
       handler(source, id) {
-        if (!id.endsWith('prompt-library.json?slot-modes')) return
+        if (!id.endsWith('prompt-library.json?slot-modes') && !id.endsWith('video-prompts.json?slot-modes')) return
         const { slots } = JSON.parse(source) as { slots: Record<string, PromptModeScope & { options: Record<string, PromptModeScope> }> }
         const masks = Object.fromEntries(Object.entries(slots).map(([name, slot]) => [name,
           Object.fromEntries(Object.entries(slot.options).map(([key, option]) => [key,
@@ -26,11 +26,11 @@ export function studioBrowserCatalogs(): Plugin {
       },
     },
     load: {
-      filter: { id: /\/(?:control\/setup-models|video\/prompt-library|data\/popular-onboarding)\.json$/ },
+      filter: { id: /\/(?:control\/setup-models|contracts\/setup-models|video\/prompt-library|contracts\/video-prompts|data\/popular-onboarding)\.json$/ },
       handler(id) {
         this.addWatchFile(id)
         const raw = readFileSync(id, 'utf8')
-        if (id.endsWith('/control/setup-models.json')) {
+        if (id.endsWith('/control/setup-models.json') || id.endsWith('/contracts/setup-models.json')) {
           const { files } = JSON.parse(raw) as { files: { id: string; kind: string; label?: string }[] }
           return JSON.stringify({ files: files.map(({ id, kind, label }) => ({ id, kind, label })) })
         }

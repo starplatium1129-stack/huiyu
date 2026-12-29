@@ -1,0 +1,131 @@
+namespace huiyu_control
+
+priv fn host_32g() -> Option<HostMemorySnapshot> {
+    .Some(HostMemorySnapshot {
+        total_phys: 32u64 * GIB,
+        avail_phys: 16u64 * GIB,
+        avail_commit: 20u64 * GIB,
+    })
+}
+
+test "voice_budget enforces 16 GiB / 24 GiB VRAM and host memory coexistence floors" {
+    assert voice_host_headroom(host_32g())
+    assert !voice_host_headroom(.None)
+
+    let snap_16g = InferenceMemorySnapshot {
+        total_vram: .Some(16u64 * GIB),
+        free_vram: .Some(4u64 * GIB),
+        host: host_32g(),
+    }
+    assert voice_coexist_launch_ok(.GptSoVits, snap_16g, false)
+    assert voice_coexist_launch_ok(.VoxCpm2Compact, snap_16g, false)
+    assert voice_coexist_launch_ok(.Irodori, snap_16g, false)
+    assert !voice_coexist_launch_ok(.VoxCpm2, snap_16g, false)
+    assert voice_coexist_keep_ok(.Irodori, snap_16g, 4u64 * GIB)
+    assert !voice_coexist_keep_ok(.Irodori, snap_16g, 5u64 * GIB)
+
+    let snap_24g = InferenceMemorySnapshot {
+        total_vram: .Some(24u64 * GIB),
+        free_vram: .Some(8u64 * GIB),
+        host: host_32g(),
+    }
+    assert voice_coexist_launch_ok(.VoxCpm2, snap_24g, false)
+}
+
+test "vram_scheduler matches Rust reclamation order across 16G low-headroom, keep-voice, and background prewarm" {
+    // Case 1: 16 GiB card with 2.5 GiB free vs 4 GiB demand -> evict P2 then Voice
+    let low_snap = InferenceMemorySnapshot {
+        total_vram: .Some(16u64 * GIB),
+        free_vram: .Some(2560u64 * (1u64 << 20u64)),
+        host: host_32g(),
+    }
+    let residents = VramResidentState {
+        upscaler_resident: true,
+        standby_worker_resident: false,
+        interrogate_gpu_resident: true,
+        voice_resident: .Some(.Irodori),
+        llama_active: false,
+        comfy_active: false,
+    }
+    let demand = VramDemand {
+        required_free_bytes: 4u64 * GIB,
+        allow_voice_coexist: true,
+        native_only: true,
+        is_foreground: true,
+    }
+    let plan1 = plan_reclamation(low_snap, residents, demand)
+    assert !plan1.allow_background
+    assert plan1.evict.len() == 4u64
+    assert plan1.evict[0] == .SpeculativePrewarm
+    assert plan1.evict[1] == .Upscaler
+    assert plan1.evict[2] == .Interrogate
+    assert plan1.evict[3] == .Voice(.Irodori)
+
+    // Case 2: 4.5 GiB free >= 4 GiB -> keeps Irodori and P2 residents
+    let ok_snap = InferenceMemorySnapshot {
+        total_vram: .Some(16u64 * GIB),
+        free_vram: .Some(4608u64 * (1u64 << 20u64)),
+        host: host_32g(),
+    }
+    let plan2 = plan_reclamation(ok_snap, residents, demand)
+    assert plan2.evict.len() == 1u64 && plan2.evict[0] == .SpeculativePrewarm
+
+    // Case 3: background prewarm never evicts active residents
+    let bg_demand = VramDemand {
+        required_free_bytes: 4u64 * GIB,
+        allow_voice_coexist: true,
+        native_only: true,
+        is_foreground: false,
+    }
+    let plan3 = plan_reclamation(low_snap, residents, bg_demand)
+    assert plan3.evict.is_empty() && !plan3.allow_background
+    let plan4 = plan_reclamation(ok_snap, residents, bg_demand)
+    assert plan4.evict.is_empty() && plan4.allow_background
+}
+
+test "redact matches Rust logs::redact across all 5 sensitive patterns and explicit secrets" {
+    let empty_secrets: [str; 0] = []
+    assert redact("clean gateway line: status=200 latency=12ms", empty_secrets) == "clean gateway line: status=200 latency=12ms"
+    assert redact("tunnel ready at https://abc-123.trycloudflare.com/share?x=1 ok", empty_secrets) == "tunnel ready at [redacted] ok"
+    assert redact("proxy http://alice:superpass@127.0.0.1:7890/api", empty_secrets) == "proxy [redacted]127.0.0.1:7890/api"
+    assert redact("Authorization: Bearer eyJhbGciOi.payload.sig, next=1", empty_secrets) == "[redacted] eyJhbGciOi.payload.sig, next=1"
+    assert redact("header Bearer eyJhbGciOi.payload.sig, next=1", empty_secrets) == "header [redacted], next=1"
+    assert redact("req aics_token=\"my secret val\" api-key=abc123&ok=1", empty_secrets) == "req [redacted] [redacted]&ok=1"
+    assert redact("digest 0123456789abcdef0123456789abcdef done", empty_secrets) == "digest [redacted] done"
+    assert redact("short hex 0123456789abcdef0123456789abcde ok", empty_secrets) == "short hex 0123456789abcdef0123456789abcde ok"
+    let explicit: [str; 1] = ["my-custom-secret"]
+    assert redact("hello my-custom-secret world", explicit) == "hello [redacted] world"
+}
+
+test "operations state machine validates UUIDs, transitions, and preserves unknown fields on interrupt" {
+    let uid = normalize_uuid("550E8400-E29B-41D4-A716-446655440000")?
+    assert uid == "550e8400-e29b-41d4-a716-446655440000"
+    assert (try normalize_uuid("not-a-uuid")).is_err()
+
+    let stages: Vec<str> = ["check", "download", "verify"]
+    let op = begin_operation("E:/ws", "anima-setup", move stages, .Some(uid.clone()), uid, 1000u64)?
+    assert op.status == .Running && op.message == "check" && op.started_at == 1000u64
+
+    advance_stage(mut op, uid, 1u64)
+    assert op.stage_index == 1u64 && op.message == "download" && op.work_done == .Some(0u64)
+
+    update_progress(mut op, uid, 150u64, 100u64, "100%")
+    assert op.work_done == .Some(100u64) && op.work_total == .Some(100u64) && op.message == "100%"
+
+    finish_operation(mut op, uid, false, .None, 2500u64)
+    assert op.status == .Completed && op.finished_at == 2500u64 && op.message == "操作完成"
+
+    // Validate & interrupt raw JSON while preserving unrecognized fields (`customTag`, `legacyMeta`)
+    let raw = "{\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"kind\":\"setup\",\"status\":\"running\",\"startedAt\":1000,\"customTag\":\"keep-me\",\"legacyMeta\":{\"v\":2}}"
+    validate_operation_json(raw)?
+    let recovered = interrupt_running_json(raw, 9999u64)?
+    assert recovered.contains("\"customTag\":\"keep-me\"")
+    assert recovered.contains("\"legacyMeta\":{\"v\":2}")
+    assert recovered.contains("\"status\":\"failed\"")
+    assert recovered.contains("\"interrupted\":true")
+    assert recovered.contains("\"finishedAt\":9999")
+    validate_operation_json(recovered)?
+
+    let bad = "{\"id\":\"\",\"kind\":\"setup\",\"status\":\"running\",\"startedAt\":1000}"
+    assert (try validate_operation_json(bad)).is_err()
+}

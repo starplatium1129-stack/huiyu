@@ -1,0 +1,235 @@
+namespace huiyu_ort_ffi
+
+// Pure Blood parser & top-K sigmoid ranker for PixAI Tagger v1.0 (`tags.json`, 30,877 classes).
+// Matches `runtime-rs/src/interrogate/pixai_onnx.rs:74-165` 1:1 with zero DOM overhead (`std.json.Doc`).
+
+pub const PIXAI_CLASSES: u64 = 30877u64
+pub const PIXAI_MODEL_ID: str = "pixai-tagger-v1.0"
+const PIXAI_MAX_TAGS_PER_CAT: u64 = 100u64
+
+@derive(Eq, Show)
+pub struct PixaiCategory {
+    pub name: str
+    pub offset: u64
+    pub count: u64
+    pub tags: Vec<str>
+}
+
+@derive(Eq, Show)
+pub struct PixaiTags {
+    pub num_classes: u64
+    pub categories: Vec<PixaiCategory>
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct PixaiScoredTag {
+    pub tag: str
+    pub score: f64
+}
+
+@derive(Copy, std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct PixaiRatings {
+    pub general: f64
+    pub sensitive: f64
+    pub questionable: f64
+    pub explicit: f64
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct PixaiRankResult {
+    pub ok: bool
+    pub engine: str
+    pub model: str
+    pub tags: Vec<str>
+    pub scored_tags: Vec<PixaiScoredTag>
+    pub character_tags: Vec<str>
+    pub copyright_tags: Vec<str>
+    pub style_tags: Vec<str>
+    pub rating: PixaiRatings
+}
+
+priv fn expected_category_name(idx: u64) -> str {
+    if idx == 0u64 { "general" }
+    else if idx == 1u64 { "character" }
+    else if idx == 2u64 { "copyright" }
+    else if idx == 3u64 { "style" }
+    else if idx == 4u64 { "meta" }
+    else { "rating" }
+}
+
+priv fn sigmoid_f32(logit: f32) -> f64 {
+    1.0 / (1.0 + std.f64.exp(0.0 - logit.to_f64()))
+}
+
+/// Parses and validates PixAI `tags.json` using zero-DOM tape parsing.
+pub fn parse_pixai_tags_json(raw: str) -> PixaiTags fails { OrtError } {
+    let doc = try {
+        std.json.Doc.parse(raw)?
+    } catch {
+        std.json.Bad { .. } => fail OrtError.bad_output("PixAI tags.json 解析失败")
+    }
+    let root = doc.root()
+    let num_classes: u64 = match root.get("num_classes") {
+        .Some(v) => match v.as_u64() {
+            .Some(n) => n
+            .None => fail OrtError.bad_output("PixAI tags.json 缺少合法 num_classes")
+        }
+        .None => fail OrtError.bad_output("PixAI tags.json 缺少 num_classes")
+    }
+    let cats_node = match root.get("categories") {
+        .Some(v) => v
+        .None => fail OrtError.bad_output("PixAI tags.json 缺少 categories")
+    }
+    if cats_node.len() != 6u64 {
+        fail OrtError.bad_output("PixAI tags.json 类别数量必须为 6")
+    }
+
+    let categories = Vec.with_capacity<PixaiCategory>(6u64)
+    let running_offset: u64 = 0u64
+    for i in 0u64..6u64 {
+        let .Some(c) = cats_node.at(i) else {
+            fail OrtError.bad_output("PixAI categories 索引越界")
+        }
+        let name = match c.get("name") {
+            .Some(v) => match v.as_str() {
+                .Some(s) => s.clone()
+                .None => fail OrtError.bad_output("PixAI category.name 非字符串")
+            }
+            .None => fail OrtError.bad_output("PixAI category 缺少 name")
+        }
+        let offset = match c.get("offset") {
+            .Some(v) => match v.as_u64() {
+                .Some(n) => n
+                .None => fail OrtError.bad_output("PixAI category.offset 非整数")
+            }
+            .None => fail OrtError.bad_output("PixAI category 缺少 offset")
+        }
+        let count = match c.get("count") {
+            .Some(v) => match v.as_u64() {
+                .Some(n) => n
+                .None => fail OrtError.bad_output("PixAI category.count 非整数")
+            }
+            .None => fail OrtError.bad_output("PixAI category 缺少 count")
+        }
+        if name != expected_category_name(i) || offset != running_offset {
+            fail OrtError.bad_output("PixAI category 顺序或偏移校验失败")
+        }
+        let tags_arr = match c.get("tags") {
+            .Some(v) => v
+            .None => fail OrtError.bad_output("PixAI category 缺少 tags")
+        }
+        if tags_arr.len() != count {
+            fail OrtError.bad_output("PixAI category.count 与 tags 长度不一致")
+        }
+        let tags = Vec.with_capacity<str>(count)
+        for j in 0u64..count {
+            let .Some(t) = tags_arr.at(j) else {
+                fail OrtError.bad_output("PixAI tag 索引越界")
+            }
+            let .Some(ts) = t.as_str() else {
+                fail OrtError.bad_output("PixAI tag 非字符串")
+            }
+            tags.push(ts.clone())
+        }
+        categories.push(PixaiCategory { name, offset, count, tags })
+        running_offset += count
+    }
+    if running_offset != num_classes {
+        fail OrtError.bad_output("PixAI 各类别总数与 num_classes 不一致")
+    }
+    PixaiTags { num_classes, categories }
+}
+
+/// Inserts `(tag, score)` into a descending top-K buffer capped at `PIXAI_MAX_TAGS_PER_CAT`.
+priv fn insert_top_k(mut buf: Vec<PixaiScoredTag>, tag: str, score: f64) {
+    let n = buf.len()
+    if n >= PIXAI_MAX_TAGS_PER_CAT && score <= buf[n - 1u64].score {
+        return
+    }
+    let pos: u64 = n
+    for i in 0u64..n {
+        if score > buf[i].score {
+            pos = i
+            break
+        }
+    }
+    if n < PIXAI_MAX_TAGS_PER_CAT {
+        buf.push(PixaiScoredTag { tag: "", score: 0.0 })
+    }
+    let last = buf.len() - 1u64
+    let cur = last
+    while cur > pos {
+        let prev = buf[cur - 1u64].clone()
+        buf[cur] = prev
+        cur -= 1u64
+    }
+    buf[pos] = PixaiScoredTag { tag: tag.clone(), score }
+}
+
+priv fn rank_category(cat: PixaiCategory, logits: [f32], limit: f64) -> Vec<PixaiScoredTag> {
+    let out = Vec.with_capacity<PixaiScoredTag>(32u64)
+    for i in 0u64..cat.count {
+        let sc = sigmoid_f32(logits[cat.offset + i])
+        if sc > limit {
+            insert_top_k(mut out, cat.tags[i].clone(), sc)
+        }
+    }
+    out
+}
+
+priv fn only_names(items: [PixaiScoredTag]) -> Vec<str> {
+    let out = Vec.with_capacity<str>(items.len())
+    for i in 0u64..items.len() {
+        out.push(items[i].tag.clone())
+    }
+    out
+}
+
+/// Converts raw PixAI logits (`[num_classes]`) into 1:1 production-equivalent tag predictions.
+pub fn rank_pixai_logits(tags: PixaiTags, logits: [f32], threshold: f64) -> PixaiRankResult fails { OrtError } {
+    if logits.len() != tags.num_classes {
+        fail OrtError.bad_output("PixAI logits 长度与标签表不匹配")
+    }
+    let general = rank_category(tags.categories[0u64], logits, threshold)
+    let character = rank_category(tags.categories[1u64], logits, 0.27)
+    let copyright = rank_category(tags.categories[2u64], logits, 0.24)
+    let style = rank_category(tags.categories[3u64], logits, 0.15)
+
+    let rating_cat = tags.categories[5u64]
+    let r_gen: f64 = -1.0
+    let r_sen: f64 = -1.0
+    let r_que: f64 = -1.0
+    let r_exp: f64 = -1.0
+    for i in 0u64..rating_cat.count {
+        let sc = sigmoid_f32(logits[rating_cat.offset + i])
+        let nm = rating_cat.tags[i]
+        if nm == "rating:g" { r_gen = sc }
+        else if nm == "rating:s" { r_sen = sc }
+        else if nm == "rating:q" { r_que = sc }
+        else if nm == "rating:e" { r_exp = sc }
+        else { fail OrtError.bad_output("PixAI 存在未知 rating 标签：${nm}") }
+    }
+    if r_gen < 0.0 || r_sen < 0.0 || r_que < 0.0 || r_exp < 0.0 {
+        fail OrtError.bad_output("PixAI rating 标签不完整")
+    }
+
+    PixaiRankResult {
+        ok: true,
+        engine: "pixai",
+        model: PIXAI_MODEL_ID,
+        tags: only_names(general.view_of()),
+        scored_tags: general,
+        character_tags: only_names(character.view_of()),
+        copyright_tags: only_names(copyright.view_of()),
+        style_tags: only_names(style.view_of()),
+        rating: PixaiRatings {
+            general: r_gen,
+            sensitive: r_sen,
+            questionable: r_que,
+            explicit: r_exp,
+        },
+    }
+}
