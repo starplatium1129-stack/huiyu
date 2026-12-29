@@ -30,7 +30,7 @@ $StageDir = Join-Path $RepoRoot "runtime\blood-desktop-stage"
 $BackupDir = Join-Path $InstallDir "_rust_backup"
 
 function Stop-HuiyuProcesses {
-    foreach ($name in @("Huiyu", "HUIYU-Blood", "huiyu-runtime", "huiyu_http_slice")) {
+    foreach ($name in @("Huiyu", "HUIYU-Blood", "huiyu-runtime", "huiyu_http_slice", "huiyu-live2d-renderer")) {
         $procs = Get-Process -Name $name -ErrorAction SilentlyContinue
         if ($procs) {
             Write-Host "[Switch] Stopping $name ($($procs.Id -join ', '))..." -ForegroundColor Yellow
@@ -101,6 +101,9 @@ Write-Host "[Switch] Deploying zero-Rust Blood binaries into $InstallDir..." -Fo
 Copy-Item (Join-Path $StageDir "Huiyu.exe") (Join-Path $InstallDir "Huiyu.exe") -Force
 New-Item -ItemType Directory -Force -Path (Join-Path $InstallDir "Engine") | Out-Null
 Copy-Item (Join-Path $StageDir "Engine\huiyu-runtime.exe") (Join-Path $InstallDir "Engine\huiyu-runtime.exe") -Force
+if (Test-Path (Join-Path $StageDir "Engine\huiyu-live2d-renderer.exe")) {
+    Copy-Item (Join-Path $StageDir "Engine\huiyu-live2d-renderer.exe") (Join-Path $InstallDir "Engine\huiyu-live2d-renderer.exe") -Force
+}
 if (Test-Path (Join-Path $StageDir "Engine\huiyu-ui-app.exe")) {
     Copy-Item (Join-Path $StageDir "Engine\huiyu-ui-app.exe") (Join-Path $InstallDir "Engine\huiyu-ui-app.exe") -Force
 }
