@@ -72,6 +72,20 @@ const ROUTE_DIRECT_MANGA_JOB_GET: u32 = 10766u32
 const ROUTE_DIRECT_MANGA_JOB_DEL: u32 = 10767u32
 const ROUTE_DIRECT_MANGA_RESULT: u32 = 10768u32
 const ROUTE_DIRECT_MANGA_LINEART: u32 = 10769u32
+const ROUTE_CREATIVE_UPLOAD_RAW: u32 = 10770u32
+const ROUTE_MOSS_UPLOAD_RAW: u32 = 10771u32
+const ROUTE_DIRECT_KEYFRAME_POST: u32 = 10772u32
+const ROUTE_DIRECT_KEYFRAME_REQ_GET: u32 = 10773u32
+const ROUTE_DIRECT_KEYFRAME_REQ_DEL: u32 = 10774u32
+const ROUTE_DIRECT_KEYFRAME_JOB_GET: u32 = 10775u32
+const ROUTE_DIRECT_KEYFRAME_JOB_DEL: u32 = 10776u32
+const ROUTE_DIRECT_KEYFRAME_RESULT: u32 = 10777u32
+const ROUTE_DIRECT_ANIMA_EVENTS: u32 = 10778u32
+const ROUTE_DIRECT_CREATIVE_EVENTS: u32 = 10779u32
+const ROUTE_DIRECT_MOSS_EVENTS: u32 = 10780u32
+const ROUTE_DIRECT_QWEN_EVENTS: u32 = 10781u32
+const ROUTE_DIRECT_KEYFRAME_EVENTS: u32 = 10782u32
+const ROUTE_DIRECT_MANGA_EVENTS: u32 = 10783u32
 
 const TASK_LIST_TOPIC: str = "tasks:list"
 
@@ -571,6 +585,7 @@ priv fn direct_family_for_route(route_id: u32) -> str {
     else if route_id >= ROUTE_DIRECT_MOSS_POST && route_id <= ROUTE_DIRECT_MOSS_RESULT { "moss" }
     else if route_id >= ROUTE_DIRECT_QWEN_POST && route_id <= ROUTE_DIRECT_QWEN_RESULT { "qwen" }
     else if route_id >= ROUTE_DIRECT_MANGA_POST && route_id <= ROUTE_DIRECT_MANGA_LINEART { "manga" }
+    else if route_id >= ROUTE_DIRECT_KEYFRAME_POST && route_id <= ROUTE_DIRECT_KEYFRAME_RESULT { "keyframe" }
     else { "anima" }
 }
 
@@ -1563,9 +1578,21 @@ priv fn studio_task_dispatch(
         return ws_json_response(200u16, build_interrogate_status_json(query))
     }
     if route_id == ROUTE_INTERROGATE_WARMUP {
-        return ws_json_response(200u16, "{\"ok\":true,\"ready\":true}")
+        let pp = resolve_pixai_model_paths(PixaiPathQuery {})
+        if pp.model_path.is_empty() || !dc_file_exists(pp.model_path) {
+            return http.Response.error_json(503u16, "PIXAI_MODEL_MISSING", "缺少 PixAI 反推模型文件（PixAI/onnx/model.onnx）")
+        }
+        if pp.tags_path.is_empty() || !dc_file_exists(pp.tags_path) {
+            return http.Response.error_json(503u16, "PIXAI_TAGS_MISSING", "缺少 PixAI 标签词表（PixAI/onnx/tags.json）")
+        }
+        let tags_cnt = try {
+            OrtService.load_pixai_tags_cached(pp.tags_path)?.num_classes
+        } catch {
+            huiyu_ort_ffi.OrtError { status, code, message } => return http.Response.error_json(status, code, message)
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"ready\":true,\"warmed\":true,\"tagsCount\":${tags_cnt}}")
     }
-    if route_id == ROUTE_ANIMA_UPLOAD_RAW || route_id == ROUTE_MANGA_UPLOAD_RAW {
+    if route_id == ROUTE_ANIMA_UPLOAD_RAW || route_id == ROUTE_MANGA_UPLOAD_RAW || route_id == ROUTE_CREATIVE_UPLOAD_RAW || route_id == ROUTE_MOSS_UPLOAD_RAW {
         st.next_local_seq += 1u64
         let name = "upload-${st.next_local_seq}.png"
         st.uploads.insert(name.clone(), body.clone())
@@ -1676,7 +1703,7 @@ priv fn studio_task_dispatch(
     }
 
     if route_id == ROUTE_DIRECT_ANIMA_POST || route_id == ROUTE_DIRECT_CREATIVE_POST
-        || route_id == ROUTE_DIRECT_MOSS_POST || route_id == ROUTE_DIRECT_QWEN_POST {
+        || route_id == ROUTE_DIRECT_MOSS_POST || route_id == ROUTE_DIRECT_QWEN_POST || route_id == ROUTE_DIRECT_KEYFRAME_POST {
         let fam = direct_family_for_route(route_id)
         let body_str = try { std.text.from_utf8_slice(body.view_of())? } catch { std.Malformed { .. } => return http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8") }
         let loras_root = st_loras_root(models_root)
@@ -1684,7 +1711,7 @@ priv fn studio_task_dispatch(
         return handle_direct_job_post(mut st, fam, body_str, DirectJobPaths { models_root, loras_root, uploads_dir }, now_ms)
     }
     if route_id == ROUTE_DIRECT_ANIMA_REQ_GET || route_id == ROUTE_DIRECT_CREATIVE_REQ_GET
-        || route_id == ROUTE_DIRECT_MOSS_REQ_GET || route_id == ROUTE_DIRECT_QWEN_REQ_GET {
+        || route_id == ROUTE_DIRECT_MOSS_REQ_GET || route_id == ROUTE_DIRECT_QWEN_REQ_GET || route_id == ROUTE_DIRECT_KEYFRAME_REQ_GET {
         let fam = direct_family_for_route(route_id)
         let map_key = "${fam}:${param0}"
         if st.direct_by_key.lookup(map_key) is .Some(jid) {
@@ -1695,7 +1722,7 @@ priv fn studio_task_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"job\":null}")
     }
     if route_id == ROUTE_DIRECT_ANIMA_REQ_DEL || route_id == ROUTE_DIRECT_CREATIVE_REQ_DEL
-        || route_id == ROUTE_DIRECT_MOSS_REQ_DEL || route_id == ROUTE_DIRECT_QWEN_REQ_DEL {
+        || route_id == ROUTE_DIRECT_MOSS_REQ_DEL || route_id == ROUTE_DIRECT_QWEN_REQ_DEL || route_id == ROUTE_DIRECT_KEYFRAME_REQ_DEL {
         let fam = direct_family_for_route(route_id)
         let map_key = "${fam}:${param0}"
         if st.direct_by_key.lookup(map_key) is .Some(jid) {
@@ -1712,7 +1739,7 @@ priv fn studio_task_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"requestKey\":${std.json.encode(param0)},\"cancelRequested\":true,\"job\":null}")
     }
     if route_id == ROUTE_ANIMA_JOB_GET || route_id == ROUTE_DIRECT_CREATIVE_JOB_GET
-        || route_id == ROUTE_DIRECT_MOSS_JOB_GET || route_id == ROUTE_DIRECT_QWEN_JOB_GET {
+        || route_id == ROUTE_DIRECT_MOSS_JOB_GET || route_id == ROUTE_DIRECT_QWEN_JOB_GET || route_id == ROUTE_DIRECT_KEYFRAME_JOB_GET {
         let fam = direct_family_for_route(route_id)
         match format_direct_job_json(fam, param0, st.direct_jobs.lookup(param0)) {
             .Some(j) => return ws_json_response(200u16, "{\"ok\":true,\"job\":${j}}")
@@ -1720,7 +1747,7 @@ priv fn studio_task_dispatch(
         }
     }
     if route_id == ROUTE_ANIMA_JOB_DEL || route_id == ROUTE_DIRECT_CREATIVE_JOB_DEL
-        || route_id == ROUTE_DIRECT_MOSS_JOB_DEL || route_id == ROUTE_DIRECT_QWEN_JOB_DEL {
+        || route_id == ROUTE_DIRECT_MOSS_JOB_DEL || route_id == ROUTE_DIRECT_QWEN_JOB_DEL || route_id == ROUTE_DIRECT_KEYFRAME_JOB_DEL {
         let _ = SdRenderService.cancel(param0)
         if st.direct_jobs.lookup(param0) is .Some(m) {
             st.direct_jobs.insert(param0.clone(), DirectJobMeta {
@@ -1730,7 +1757,7 @@ priv fn studio_task_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"job\":{\"id\":${std.json.encode(param0)},\"status\":\"cancelled\",\"provider\":\"native\",\"resultAvailable\":false,\"resultUrl\":null,\"upstreamSettled\":true,\"unknown\":false}}")
     }
     if route_id == ROUTE_ANIMA_JOB_RESULT || route_id == ROUTE_DIRECT_CREATIVE_RESULT
-        || route_id == ROUTE_DIRECT_MOSS_RESULT || route_id == ROUTE_DIRECT_QWEN_RESULT {
+        || route_id == ROUTE_DIRECT_MOSS_RESULT || route_id == ROUTE_DIRECT_QWEN_RESULT || route_id == ROUTE_DIRECT_KEYFRAME_RESULT {
         match SdRenderService.get_image(param0) {
             .Some(png) => return http.Response {
                 status: 200u16,
@@ -2106,6 +2133,8 @@ pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Delete, "/api/anima/jobs/{id}", ROUTE_ANIMA_JOB_DEL)?
     b.add(.Get, "/api/anima/jobs/{id}/result", ROUTE_ANIMA_JOB_RESULT)?
     b.add(.Get, "/api/anima/jobs/{id}/preview", ROUTE_DIRECT_ANIMA_PREVIEW)?
+    b.add_stream(.Get, "/api/anima/jobs/{id}/events", ROUTE_DIRECT_ANIMA_EVENTS)?
+    b.add(.Post, "/api/creative/images/raw", ROUTE_CREATIVE_UPLOAD_RAW)?
     b.add(.Post, "/api/creative/jobs", ROUTE_DIRECT_CREATIVE_POST)?
     b.add(.Get, "/api/creative/requests/{key}", ROUTE_DIRECT_CREATIVE_REQ_GET)?
     b.add(.Delete, "/api/creative/requests/{key}", ROUTE_DIRECT_CREATIVE_REQ_DEL)?
@@ -2113,18 +2142,29 @@ pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Delete, "/api/creative/jobs/{id}", ROUTE_DIRECT_CREATIVE_JOB_DEL)?
     b.add(.Get, "/api/creative/jobs/{id}/result", ROUTE_DIRECT_CREATIVE_RESULT)?
     b.add(.Get, "/api/creative/jobs/{id}/preview", ROUTE_DIRECT_CREATIVE_PREVIEW)?
+    b.add_stream(.Get, "/api/creative/jobs/{id}/events", ROUTE_DIRECT_CREATIVE_EVENTS)?
+    b.add(.Post, "/api/moss/images/raw", ROUTE_MOSS_UPLOAD_RAW)?
     b.add(.Post, "/api/moss/jobs", ROUTE_DIRECT_MOSS_POST)?
     b.add(.Get, "/api/moss/requests/{key}", ROUTE_DIRECT_MOSS_REQ_GET)?
     b.add(.Delete, "/api/moss/requests/{key}", ROUTE_DIRECT_MOSS_REQ_DEL)?
     b.add(.Get, "/api/moss/jobs/{id}", ROUTE_DIRECT_MOSS_JOB_GET)?
     b.add(.Delete, "/api/moss/jobs/{id}", ROUTE_DIRECT_MOSS_JOB_DEL)?
     b.add(.Get, "/api/moss/jobs/{id}/result", ROUTE_DIRECT_MOSS_RESULT)?
+    b.add_stream(.Get, "/api/moss/jobs/{id}/events", ROUTE_DIRECT_MOSS_EVENTS)?
     b.add(.Post, "/api/qwen/jobs", ROUTE_DIRECT_QWEN_POST)?
     b.add(.Get, "/api/qwen/requests/{key}", ROUTE_DIRECT_QWEN_REQ_GET)?
     b.add(.Delete, "/api/qwen/requests/{key}", ROUTE_DIRECT_QWEN_REQ_DEL)?
     b.add(.Get, "/api/qwen/jobs/{id}", ROUTE_DIRECT_QWEN_JOB_GET)?
     b.add(.Delete, "/api/qwen/jobs/{id}", ROUTE_DIRECT_QWEN_JOB_DEL)?
     b.add(.Get, "/api/qwen/jobs/{id}/result", ROUTE_DIRECT_QWEN_RESULT)?
+    b.add_stream(.Get, "/api/qwen/jobs/{id}/events", ROUTE_DIRECT_QWEN_EVENTS)?
+    b.add(.Post, "/api/keyframe/jobs", ROUTE_DIRECT_KEYFRAME_POST)?
+    b.add(.Get, "/api/keyframe/requests/{key}", ROUTE_DIRECT_KEYFRAME_REQ_GET)?
+    b.add(.Delete, "/api/keyframe/requests/{key}", ROUTE_DIRECT_KEYFRAME_REQ_DEL)?
+    b.add(.Get, "/api/keyframe/jobs/{id}", ROUTE_DIRECT_KEYFRAME_JOB_GET)?
+    b.add(.Delete, "/api/keyframe/jobs/{id}", ROUTE_DIRECT_KEYFRAME_JOB_DEL)?
+    b.add(.Get, "/api/keyframe/jobs/{id}/result", ROUTE_DIRECT_KEYFRAME_RESULT)?
+    b.add_stream(.Get, "/api/keyframe/jobs/{id}/events", ROUTE_DIRECT_KEYFRAME_EVENTS)?
     b.add(.Post, "/api/manga/jobs", ROUTE_DIRECT_MANGA_POST)?
     b.add(.Get, "/api/manga/requests/{key}", ROUTE_DIRECT_MANGA_REQ_GET)?
     b.add(.Delete, "/api/manga/requests/{key}", ROUTE_DIRECT_MANGA_REQ_DEL)?
@@ -2132,11 +2172,12 @@ pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Delete, "/api/manga/jobs/{id}", ROUTE_DIRECT_MANGA_JOB_DEL)?
     b.add(.Get, "/api/manga/jobs/{id}/result", ROUTE_DIRECT_MANGA_RESULT)?
     b.add(.Get, "/api/manga/jobs/{id}/lineart", ROUTE_DIRECT_MANGA_LINEART)?
+    b.add_stream(.Get, "/api/manga/jobs/{id}/events", ROUTE_DIRECT_MANGA_EVENTS)?
     b.add(.Get, "/api/manga/status", ROUTE_MANGA_STATUS)?
     b.add(.Post, "/api/manga/images/raw", ROUTE_MANGA_UPLOAD_RAW)?
     b.add(.Get, "/api/interrogate/status", ROUTE_INTERROGATE_STATUS)?
     b.add_with_plan(.Post, "/api/interrogate/raw", ROUTE_INTERROGATE_RAW, http.BodyPlan.Worker {})?
-    b.add(.Post, "/api/interrogate/warmup", ROUTE_INTERROGATE_WARMUP)?
+    b.add_with_plan(.Post, "/api/interrogate/warmup", ROUTE_INTERROGATE_WARMUP, http.BodyPlan.Worker {})?
     b.add(.Get, "/api/tasks/v1", ROUTE_TASKS_LIST)?
     b.add(.Post, "/api/tasks/v1", ROUTE_TASKS_CREATE)?
     b.add_stream(.Get, "/api/tasks/v1/events", ROUTE_TASKS_EVENTS)?
@@ -2162,9 +2203,47 @@ pub fn register_compat_image_routes(mut b: http.RouterBuilder) fails { http.Rout
 pub fn handle_compat_image_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { StudioTaskService, http.SseHub } {
-    if meta.route_id < 10701u32 || meta.route_id > 10770u32 {
+) -> Option<http.Outcome> needs { StudioTaskService, SdRenderService, MangaJobService, http.SseHub } {
+    if meta.route_id < 10701u32 || meta.route_id > 10790u32 {
         return .None
+    }
+    // Live SSE: 6-family direct job progress streams (`/api/{anima,creative,moss,qwen,keyframe,manga}/jobs/{id}/events`)
+    if meta.route_id == ROUTE_DIRECT_ANIMA_EVENTS
+        || meta.route_id == ROUTE_DIRECT_CREATIVE_EVENTS
+        || meta.route_id == ROUTE_DIRECT_MOSS_EVENTS
+        || meta.route_id == ROUTE_DIRECT_QWEN_EVENTS
+        || meta.route_id == ROUTE_DIRECT_KEYFRAME_EVENTS
+    {
+        let .Some(job_id) = req.param(0u64) else {
+            return .Some(.Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id")))
+        }
+        let .Some(initial_wire) = SdRenderService.get_status(job_id) else {
+            return .Some(.Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "image job not found")))
+        }
+        if !http.SseHub.subscribe(meta.conn_id, sd_job_topic(job_id)) {
+            return .Some(.Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers")))
+        }
+        let _ = http.SseHub.push_to(meta.conn_id, sd_wire_to_sse(initial_wire))
+        return .Some(.Sse {
+            head: http.ResponseHead.sse(),
+            config: http.SseConfig { heartbeat_ms: 15000u64 },
+        })
+    }
+    if meta.route_id == ROUTE_DIRECT_MANGA_EVENTS {
+        let .Some(job_id) = req.param(0u64) else {
+            return .Some(.Reply(http.Response.error_json(400u16, "MISSING_ID", "missing job id")))
+        }
+        let .Some(initial_snap) = MangaJobService.get_by_id(job_id) else {
+            return .Some(.Reply(http.Response.error_json(404u16, "JOB_NOT_FOUND", "manga job not found")))
+        }
+        if !http.SseHub.subscribe(meta.conn_id, manga_job_topic(job_id)) {
+            return .Some(.Reply(http.Response.error_json(503u16, "SSE_HUB_FULL", "too many sse subscribers")))
+        }
+        let _ = http.SseHub.push_to(meta.conn_id, manga_snap_to_sse(initial_snap))
+        return .Some(.Sse {
+            head: http.ResponseHead.sse(),
+            config: http.SseConfig { heartbeat_ms: 15000u64 },
+        })
     }
     let session_hdr = req.header("x-aics-workspace-session")
 

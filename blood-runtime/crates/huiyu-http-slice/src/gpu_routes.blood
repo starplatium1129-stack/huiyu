@@ -549,7 +549,7 @@ pub fn build_vram_scheduler_response(query: str) -> VramSchedulerResponse needs 
 /// Unified HTTP Exchange: serves all existing `CatalogApi.Http.App` routes plus live GPU/VRAM
 /// scheduler telemetry, linear `VramLease` jobs, non-blocking SSE streams, atomic cancellation,
 /// and real `sd.cpp` CUDA image rendering (`/api/sd/*`).
-pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, WorkspaceService, StudioTaskService, ChatHostService, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, StaticDist } {
+pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, MangaJobService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, WorkspaceService, StudioTaskService, ChatHostService, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, StaticDist } {
     fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
         http.App.routes(mut b)?
         b.add(.Get, "/api/control/vram-scheduler", ROUTE_VRAM_SCHEDULER)?
@@ -736,6 +736,14 @@ pub layer GpuJobTicker: http.Ticker needs { GpuJobService, SdRenderService, NetD
     fn on_tick(_now_ms: u64) -> http.TickAction {
         OrtOffloadService.tick_poll()
         tick_manga_jobs_parallel()
+        let manga_events = MangaJobService.poll_and_collect_events()
+        for mi in 0u64..manga_events.len() {
+            let _ = http.SseHub.publish(manga_events[mi].topic.clone(), http.SseFrame {
+                event: manga_events[mi].frame.event.clone(),
+                id: manga_events[mi].frame.id.clone(),
+                data: manga_events[mi].frame.data.clone(),
+            })
+        }
         let events = GpuJobService.poll_and_collect_events()
         for i in 0u64..events.len() {
             let _ = http.SseHub.publish(events[i].topic.clone(), http.SseFrame {

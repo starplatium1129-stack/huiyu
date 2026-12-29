@@ -1489,7 +1489,7 @@ pub fn register_daily_compat_routes(mut b: http.RouterBuilder) fails { http.Rout
 pub fn handle_daily_compat_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { DailyCompatService, VoiceService, WorkspaceEnv, std.sys.Fs } {
+) -> Option<http.Outcome> needs { DailyCompatService, VoiceService, SdRenderService, WorkspaceEnv, std.sys.Fs } {
     if meta.route_id < 11401u32 || meta.route_id > 11434u32 {
         return .None
     }
@@ -1526,7 +1526,9 @@ pub fn handle_daily_compat_route(
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.gpu_queue_set(body.paused))))
     }
     if meta.route_id == ROUTE_SPECULATIVE_CANCEL {
-        return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "speculative cancelled" })))
+        let did_cancel = SdRenderService.cancel_prewarm()
+        let msg = if did_cancel { "speculative prewarm cancelled" } else { "no active speculative prewarm" }
+        return .Some(.Reply(ws_json_response(200u16, "{\"ok\":true,\"cancelled\":${did_cancel},\"message\":${std.json.encode(msg)}}")))
     }
     if meta.route_id == ROUTE_MOSS_STATUS {
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.moss_status())))

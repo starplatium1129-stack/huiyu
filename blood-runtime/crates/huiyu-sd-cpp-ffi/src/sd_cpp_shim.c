@@ -3510,8 +3510,8 @@ int32_t huiyu_sd_seedvr2_dgl(
             "    windows = video::split_windows(clip.video.frames, size = window_size)\n"
             "    upscaled = map(windows, process = upscale_window, dit = dit, vae = vae, embedding = embedding, factor = factor, rng = rng)\n"
             "    output = video::join_windows(upscaled)\n"
-            "    saved_path = video::save(output_path, {frames = output, fps_num = clip.video.fps_num, fps_den = clip.video.fps_den}, audio = clip.audio)\n"
-            "    return {output_path = saved_path}\n"
+            "    video::save(output_path, {frames = output, fps_num = clip.video.fps_num, fps_den = clip.video.fps_den}, audio = clip.audio)\n"
+            "    return {output_path = output_path}\n"
             "}\n",
             e_dit, e_vae, e_in, e_out, (long long)seed, vid_fps, win, factor, rng_kind
         );
@@ -3573,8 +3573,8 @@ int32_t huiyu_sd_seedvr2_dgl(
             "    windows = video::split_windows(source_frames, size = window_size)\n"
             "    upscaled = map(windows, process = upscale_window, dit = dit, vae = vae, embedding = embedding, factor = factor, rng = rng)\n"
             "    output = video::join_windows(upscaled)\n"
-            "    saved_path = image::save(output_path, output[:, :, :, 0])\n"
-            "    return {output_path = saved_path}\n"
+            "    image::save(output_path, output[:, :, :, 0])\n"
+            "    return {output_path = output_path}\n"
             "}\n",
             e_dit, e_vae, e_in, e_out, (long long)seed, win, factor, rng_kind
         );

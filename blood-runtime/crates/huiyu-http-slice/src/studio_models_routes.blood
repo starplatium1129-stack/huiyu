@@ -197,7 +197,7 @@ priv fn multi_model_dispatch(
     mut st: MultiModelState,
     route_id: u32,
     body: Vec<u8>,
-) -> http.Response needs { std.sys.Fs, std.sys.Env, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService } {
+) -> http.Response needs { std.sys.Fs, std.sys.Env, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, SdRenderService } {
     let models_root = resolve_effective_models_root("")
     let active_runner_dir = resolve_active_sd_runner_dir(models_root)
     let upgraded_runner = active_runner_dir.ends_with("sd-cpp-blood-next")
@@ -471,11 +471,21 @@ priv fn multi_model_dispatch(
                 evicted_ort = true
             }
         }
+        let evicted_sd = if target_id != st.active_model_id || dc_extract_bool_or(body_str, "evict", false) {
+            SdRenderService.unload_session()
+        } else {
+            false
+        }
+        let prewarm_state = if dc_extract_bool_or(body_str, "prewarm", false) {
+            SdRenderService.prewarm(target_id, models_root)
+        } else {
+            "skipped"
+        }
         st.active_model_id = target_id.clone()
         st.active_family = fam.as_str()
         st.switch_count += 1u64
         let snapref_ok = fam == .AnimaV3
-        return ws_json_response(200u16, "{\"ok\":true,\"activeModelId\":${std.json.encode(st.active_model_id)},\"family\":${std.json.encode(st.active_family)},\"snapRefV3Supported\":${snapref_ok},\"evictedOrt\":${evicted_ort},\"switchCount\":${st.switch_count}}")
+        return ws_json_response(200u16, "{\"ok\":true,\"activeModelId\":${std.json.encode(st.active_model_id)},\"family\":${std.json.encode(st.active_family)},\"snapRefV3Supported\":${snapref_ok},\"evictedOrt\":${evicted_ort},\"evictedSdSession\":${evicted_sd},\"prewarmState\":${std.json.encode(prewarm_state)},\"switchCount\":${st.switch_count}}")
     }
 
     if route_id == ROUTE_SNAPREF_VALIDATE {
@@ -620,7 +630,7 @@ pub fn handle_manga_screen_request(body: Vec<u8>) -> http.Response needs { std.s
     }
 }
 
-pub layer MultiModelService.Live: MultiModelService needs { std.sys.Fs, std.sys.Env, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService } {
+pub layer MultiModelService.Live: MultiModelService needs { std.sys.Fs, std.sys.Env, WorkspaceEnv, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, SdRenderService } {
     let store: std.sync.Shared<std.sync.Mutex<MultiModelState>> = new_multi_model_shared()
     defer release_multi_model_shared(move store)
 

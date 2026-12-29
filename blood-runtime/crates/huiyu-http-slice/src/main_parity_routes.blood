@@ -280,7 +280,7 @@ priv fn mp_handle_character_art_asset(runtime_root: str, req: ParityReq) -> http
 priv fn mp_dispatch(
     mut st: ParityState,
     req: ParityReq,
-) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, VideoService } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, VideoService, SdRenderService, MangaJobService } {
     let cfg = WorkspaceEnv.config()
     let rid = req.route_id
     let now_ms = std.time.wall_ns() / 1_000_000i64
@@ -317,10 +317,25 @@ priv fn mp_dispatch(
         return ws_json_response(200u16, "{\"ok\":true,\"connected\":false,\"enabled\":false,\"status\":\"idle\",\"peers\":[]}")
     }
     if rid == ROUTE_MP_GEN_JOB_GET {
+        if SdRenderService.get_status(req.p0) is .Some(wire) {
+            return http.Response.json(200u16, wire)
+        }
+        if MangaJobService.get_by_id(req.p0) is .Some(snap) {
+            return ws_json_response(200u16, "{\"ok\":true,\"job\":${format_manga_job_json(snap)}}")
+        }
         return http.Response.error_json(404u16, "GENERATION_JOB_NOT_FOUND", "generation job not found: ${req.p0}")
     }
     if rid == ROUTE_MP_GEN_JOB_DEL {
-        return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":true}")
+        if SdRenderService.cancel(req.p0) {
+            return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":true,\"kind\":\"sd\"}")
+        }
+        if SdRenderService.get_status(req.p0) is .Some(_) {
+            return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":false,\"kind\":\"sd\"}")
+        }
+        if MangaJobService.cancel_by_id(req.p0) is .Some(snap) {
+            return ws_json_response(200u16, "{\"ok\":true,\"id\":${std.json.encode(req.p0)},\"cancelled\":true,\"kind\":\"manga\",\"job\":${format_manga_job_json(snap)}}")
+        }
+        return http.Response.error_json(404u16, "GENERATION_JOB_NOT_FOUND", "generation job not found: ${req.p0}")
     }
     if rid == ROUTE_MP_COMPANION_DRAW {
         let seq = st.seq
@@ -731,7 +746,7 @@ pub service MainParityService {
     fn handle(req: ParityReq) -> http.Response
 }
 
-pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, VideoService } {
+pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, VideoService, SdRenderService, MangaJobService } {
     let shared: std.sync.Shared<std.sync.Mutex<ParityState>> = new_parity_shared()
     defer release_parity_shared(move shared)
 

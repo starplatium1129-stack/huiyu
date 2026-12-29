@@ -246,11 +246,11 @@ priv linear struct SdRenderStore {
     pub next_seq: u64
 }
 
-priv fn sd_job_topic(job_id: str) -> str {
+pub fn sd_job_topic(job_id: str) -> str {
     "sd-job:${job_id}"
 }
 
-priv fn sd_wire_to_sse(wire: SdJobWire) -> http.SseFrame {
+pub fn sd_wire_to_sse(wire: SdJobWire) -> http.SseFrame {
     let event = if wire.state == "completed" {
         "done"
     } else if wire.state == "cancelled" {
@@ -1122,6 +1122,8 @@ pub service SdRenderService {
     fn queue_snapshot() -> LiveGpuQueueSnapshot
     fn set_queue_paused(paused: bool) -> LiveGpuQueueSnapshot
     fn prewarm(model_id: str, models_root: str) -> str
+    fn cancel_prewarm() -> bool
+    fn unload_session() -> bool
 }
 
 pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.Env, std.sys.Clock, std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService } {
@@ -1960,6 +1962,50 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                     "busy"
                 }
             }
+        }
+    }
+
+    fn cancel_prewarm() -> bool {
+        std.sync.Shared.with_mutex(state) { st =>
+            match st.active {
+                .Some(a) => {
+                    if !a.is_prewarm {
+                        return false
+                    }
+                    match st.session {
+                        .Some(sess) => huiyu_sd_cpp_ffi.SdRuntime.cancel_async(sess, a.seq)
+                        .None => false
+                    }
+                }
+                .None => false
+            }
+        }
+    }
+
+    fn unload_session() -> bool {
+        std.sync.Shared.with_mutex(state) { mut st =>
+            if st.active.is_some() || !st.pending_queue.is_empty() {
+                return false
+            }
+            let unloaded = false
+            match std.mem.replace(mut st.session, .None) {
+                .Some(old_s) => {
+                    huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)
+                    unloaded = true
+                }
+                .None => {}
+            }
+            match std.mem.replace(mut st.upscaler, .None) {
+                .Some(old_u) => {
+                    huiyu_sd_cpp_ffi.SdRuntime.close_upscaler(move old_u)
+                    unloaded = true
+                }
+                .None => {}
+            }
+            st.loaded_model_key = ""
+            st.resident_model_id = .None
+            st.loaded_upscaler_path = ""
+            unloaded
         }
     }
 

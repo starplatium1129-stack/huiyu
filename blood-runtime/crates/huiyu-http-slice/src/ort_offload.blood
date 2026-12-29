@@ -15,6 +15,7 @@ priv enum OffloadOrtKind {
     OrtMangaLine
     OrtPixaiTag
     InterrogateRaw
+    InterrogateWarmup
     WorkspaceInterrogate
     ClipsegMask
 }
@@ -75,6 +76,7 @@ priv fn is_offload_ort_route(route_id: u32, body_bytes: [u8]) -> bool {
     if route_id == ROUTE_ORT_MANGA_LINE
         || route_id == ROUTE_ORT_PIXAI_TAG
         || route_id == ROUTE_INTERROGATE_RAW
+        || route_id == ROUTE_INTERROGATE_WARMUP
         || route_id == ROUTE_WS_INTERROGATE
     {
         return true
@@ -206,6 +208,10 @@ priv fn build_completed_offload_reply(
                 huiyu_ort_ffi.OrtError { status, message, .. } => return http.Response.error_json(status, "INTERROGATE_FAILED", message)
             }
             ws_json_response(200u16, format_pixai_interrogate_json(ranked, threshold))
+        }
+        .InterrogateWarmup => {
+            huiyu_ort_ffi.OrtRuntime.discard_async(ort_job_id)
+            ws_json_response(200u16, "{\"ok\":true,\"ready\":true,\"warmed\":true,\"device\":${std.json.encode(dev_str)},\"loadMs\":${poll.load_ms},\"inferMs\":${poll.infer_ms},\"tagsCount\":${vocab_size},\"activeLeases\":${stats.active_leases}}")
         }
         .WorkspaceInterrogate => {
             let logits = try {
@@ -498,6 +504,62 @@ priv fn submit_offload_ort_route(
             tags_path: pp.tags_path,
             phrases: [],
             vocab_size: 0u64,
+            onnx_model_path: "",
+        })
+    }
+
+    if meta.route_id == ROUTE_INTERROGATE_WARMUP {
+        let pp = resolve_pixai_model_paths(PixaiPathQuery {})
+        if pp.model_path.is_empty() || !dc_file_exists(pp.model_path) {
+            return .Err(http.Response.error_json(503u16, "PIXAI_MODEL_MISSING", "缺少 PixAI 反推模型文件（PixAI/onnx/model.onnx）"))
+        }
+        if pp.tags_path.is_empty() || !dc_file_exists(pp.tags_path) {
+            return .Err(http.Response.error_json(503u16, "PIXAI_TAGS_MISSING", "缺少 PixAI 标签词表（PixAI/onnx/tags.json）"))
+        }
+        let tags = try {
+            OrtService.load_pixai_tags_cached(pp.tags_path)?
+        } catch {
+            huiyu_ort_ffi.OrtError { status, code, message } => return .Err(http.Response.error_json(status, code, message))
+        }
+        let tags_cnt = tags.num_classes
+        let rt_dir = resolve_ort_runtime_dir("")
+        let lease = try {
+            huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Interrogate, 1073741824u64)?
+        } catch {
+            huiyu_gpu_ffi.GpuError { message, .. } => return .Err(http.Response.error_json(503u16, "VRAM_LEASE_FAILED", message))
+        }
+        let probe_w: u32 = 64u32
+        let probe_h: u32 = 64u32
+        let probe_rgb = Vec.filled<u8>(probe_w.to_u64() * probe_h.to_u64() * 3u64, 128u8)
+        let jid = try {
+            huiyu_ort_ffi.OrtRuntime.submit_pixai_async(
+                huiyu_ort_ffi.OrtAsyncJobSpec {
+                    runtime_dir: rt_dir,
+                    model_path: pp.model_path,
+                    pref: .WebGpuThenCpu,
+                    width: probe_w,
+                    height: probe_h,
+                },
+                probe_rgb.view_of(),
+            )?
+        } catch {
+            huiyu_ort_ffi.OrtError { status, code, message } => {
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                return .Err(http.Response.error_json(status, code, message))
+            }
+        }
+        return .Ok(PendingOrtOffload {
+            conn,
+            kind: .InterrogateWarmup,
+            ort_job_id: jid,
+            lease: move lease,
+            width: probe_w,
+            height: probe_h,
+            threshold: 0.35,
+            out_png_path: "",
+            tags_path: pp.tags_path,
+            phrases: [],
+            vocab_size: tags_cnt,
             onnx_model_path: "",
         })
     }

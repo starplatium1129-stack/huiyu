@@ -359,6 +359,12 @@ test "B1-1/B1-2 custom Anima assets CRUD, lease conflict, unknown fields, prompt
                 let can_opt = MangaJobService.cancel_by_id(s2.job_id)
                 let .Some(can_s) = can_opt else { assert false; return }
                 assert can_s.status == "cancelled" && MangaJobService.pending_count() == 0u64
+
+                // B1-4: real prewarm cancel / unload when idle + MangaJobService SSE events collected
+                assert !SdRenderService.cancel_prewarm()
+                assert !SdRenderService.unload_session()
+                let manga_evts = MangaJobService.poll_and_collect_events()
+                assert manga_evts.len() >= 2u64
             }
         }
     }

@@ -78,6 +78,36 @@ priv linear struct MangaJobStore {
     pub results: Map<str, Vec<u8>>
     pub linearts: Map<str, Vec<u8>>
     pub result_order: Vec<str>
+    pub pending_events: Vec<SseDispatch>
+}
+
+pub fn manga_job_topic(job_id: str) -> str {
+    "manga-job:${job_id}"
+}
+
+pub fn manga_snap_to_sse(s: MangaJobSnapshot) -> http.SseFrame {
+    let event = if s.status == "succeeded" {
+        "done"
+    } else if s.status == "cancelled" {
+        "cancelled"
+    } else if s.status == "failed" {
+        "error"
+    } else {
+        "progress"
+    }
+    http.SseFrame {
+        event,
+        id: "${s.job_id}-${s.status}-${s.elapsed_ms}",
+        data: format_manga_job_json(s),
+    }
+}
+
+priv fn push_manga_sse_locked(mut st: MangaJobStore, snap: MangaJobSnapshot) {
+    let topic = manga_job_topic(snap.job_id)
+    st.pending_events.push(SseDispatch {
+        topic,
+        frame: manga_snap_to_sse(snap),
+    })
 }
 
 priv fn new_manga_job_shared() -> std.sync.Shared<std.sync.Mutex<MangaJobStore>> {
@@ -89,6 +119,7 @@ priv fn new_manga_job_shared() -> std.sync.Shared<std.sync.Mutex<MangaJobStore>>
         results: Map.new<str, Vec<u8>>(),
         linearts: Map.new<str, Vec<u8>>(),
         result_order: [],
+        pending_events: [],
     })
 }
 
@@ -436,6 +467,7 @@ pub service MangaJobService {
     fn pending_count() -> u64
     fn poll_next_cpu_work() -> Option<MangaCpuWork>
     fn commit_cpu_result(move res: MangaCpuResult)
+    fn poll_and_collect_events() -> Vec<SseDispatch>
 }
 
 priv fn drop_active_manga_vec(move v: Vec<ActiveMangaJob>) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime } {
@@ -470,8 +502,8 @@ priv fn cancel_manga_job_by_id_locked(
                 .None => {}
             }
             let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
-            st.snapshots.insert(jid.clone(), MangaJobSnapshot {
-                job_id: jid,
+            let snap = MangaJobSnapshot {
+                job_id: jid.clone(),
                 request_key,
                 operation: spec.operation,
                 status: "cancelled",
@@ -486,7 +518,9 @@ priv fn cancel_manga_job_by_id_locked(
                 result_available: false,
                 lineart_available: false,
                 error: "",
-            })
+            }
+            st.snapshots.insert(jid, snap.clone())
+            push_manga_sse_locked(mut st, snap)
         } else {
             kept.push_linear(move j)
         }
@@ -741,12 +775,14 @@ pub layer MangaJobService.Live: MangaJobService needs {
                     let st_str = if p.state == .Cancelled { "cancelled" } else { "failed" }
                     let err_m = if p.state == .Cancelled { "" } else if p.error.is_empty() { "MangaLine 推理失败" } else { p.error.clone() }
                     std.sync.Shared.with_mutex(store) { mut st =>
-                        st.snapshots.insert(job_id.clone(), MangaJobSnapshot {
-                            job_id, request_key, operation: spec.operation, status: st_str.clone(),
+                        let snap = MangaJobSnapshot {
+                            job_id: job_id.clone(), request_key, operation: spec.operation, status: st_str.clone(),
                             progress: 0.0, current_node: st_str, device: device_str,
                             width: src_w, height: src_h, elapsed_ms: elapsed,
                             lineart_ms, screen_ms: 0u64, result_available: false, lineart_available: false, error: err_m,
-                        })
+                        }
+                        st.snapshots.insert(job_id, snap.clone())
+                        push_manga_sse_locked(mut st, snap)
                     }
                     return
                 }
@@ -759,13 +795,15 @@ pub layer MangaJobService.Live: MangaJobService needs {
                 let .Ok(gray) = gray_res else {
                     let elapsed = (std.sys.Clock.now() - started_ns) / 1_000_000u64
                     std.sync.Shared.with_mutex(store) { mut st =>
-                        st.snapshots.insert(job_id.clone(), MangaJobSnapshot {
-                            job_id, request_key, operation: spec.operation, status: "failed",
+                        let snap = MangaJobSnapshot {
+                            job_id: job_id.clone(), request_key, operation: spec.operation, status: "failed",
                             progress: 0.0, current_node: "failed", device: device_str,
                             width: src_w, height: src_h, elapsed_ms: elapsed,
                             lineart_ms, screen_ms: 0u64, result_available: false, lineart_available: false,
                             error: "读取 MangaLine 输出失败",
-                        })
+                        }
+                        st.snapshots.insert(job_id, snap.clone())
+                        push_manga_sse_locked(mut st, snap)
                     }
                     return
                 }
@@ -803,23 +841,27 @@ pub layer MangaJobService.Live: MangaJobService needs {
                         std.sync.Shared.with_mutex(store) { mut st =>
                             cache_manga_png(mut st, job_id.clone(), move lcopy, true)
                             cache_manga_png(mut st, job_id.clone(), move lpng, false)
-                            st.snapshots.insert(job_id.clone(), MangaJobSnapshot {
-                                job_id, request_key, operation: spec.operation, status: "succeeded",
+                            let snap = MangaJobSnapshot {
+                                job_id: job_id.clone(), request_key, operation: spec.operation, status: "succeeded",
                                 progress: 1.0, current_node: "presenting", device: device_str,
                                 width: src_w, height: src_h, elapsed_ms: elapsed,
                                 lineart_ms, screen_ms: 0u64, result_available: true, lineart_available: true, error: "",
-                            })
+                            }
+                            st.snapshots.insert(job_id, snap.clone())
+                            push_manga_sse_locked(mut st, snap)
                         }
                     }
                     .None => {
                         std.sync.Shared.with_mutex(store) { mut st =>
-                            st.snapshots.insert(job_id.clone(), MangaJobSnapshot {
-                                job_id, request_key, operation: spec.operation, status: "failed",
+                            let snap = MangaJobSnapshot {
+                                job_id: job_id.clone(), request_key, operation: spec.operation, status: "failed",
                                 progress: 0.0, current_node: "failed", device: device_str,
                                 width: src_w, height: src_h, elapsed_ms: elapsed,
                                 lineart_ms, screen_ms: 0u64, result_available: false, lineart_available: false,
                                 error: "线稿 PNG 编码失败",
-                            })
+                            }
+                            st.snapshots.insert(job_id, snap.clone())
+                            push_manga_sse_locked(mut st, snap)
                         }
                     }
                 }
@@ -862,8 +904,8 @@ pub layer MangaJobService.Live: MangaJobService needs {
                         .None => {}
                     }
                     cache_manga_png(mut st, job_id.clone(), move out_png, false)
-                    st.snapshots.insert(job_id.clone(), MangaJobSnapshot {
-                        job_id,
+                    let snap = MangaJobSnapshot {
+                        job_id: job_id.clone(),
                         request_key,
                         operation,
                         status: "succeeded",
@@ -878,13 +920,15 @@ pub layer MangaJobService.Live: MangaJobService needs {
                         result_available: true,
                         lineart_available: has_la,
                         error: "",
-                    })
+                    }
+                    st.snapshots.insert(job_id, snap.clone())
+                    push_manga_sse_locked(mut st, snap)
                 }
             }
             .Err(err_msg) => {
                 std.sync.Shared.with_mutex(store) { mut st =>
-                    st.snapshots.insert(job_id.clone(), MangaJobSnapshot {
-                        job_id,
+                    let snap = MangaJobSnapshot {
+                        job_id: job_id.clone(),
                         request_key,
                         operation,
                         status: "failed",
@@ -899,9 +943,17 @@ pub layer MangaJobService.Live: MangaJobService needs {
                         result_available: false,
                         lineart_available: false,
                         error: err_msg,
-                    })
+                    }
+                    st.snapshots.insert(job_id, snap.clone())
+                    push_manga_sse_locked(mut st, snap)
                 }
             }
+        }
+    }
+
+    fn poll_and_collect_events() -> Vec<SseDispatch> {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            std.mem.take(mut st.pending_events)
         }
     }
 }

@@ -24,7 +24,7 @@ test "MultiModelService discovers all families & LoRAs, enforces SnapRef v3 gate
             workspace_token: "",
             port: 18830u16,
         }
-        provide { WorkspaceEnv.Fixed(cfg), MultiModelService.Live } {
+        provide { WorkspaceEnv.Fixed(cfg), SdRenderService.Live, MultiModelService.Live } {
             // 1. Multi-model catalog & LoRA scan against real local models directory
             let cat = resp_body_str(MultiModelService.handle_request(ROUTE_MODELS_CATALOG, []))
             assert cat.contains("\"anima-v1\"") && cat.contains("\"moss-v4\"") && cat.contains("\"seedvr2-7b-int8\"")
