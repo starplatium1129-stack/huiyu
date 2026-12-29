@@ -53,6 +53,13 @@ pub extern service NetNative {
     fn blake2b512(@ptr data: [u8], len: u64, @ptr mut out64: [u8]) -> i32 = "huiyu_net_blake2b512"
     fn ed25519_verify(@ptr sig64: [u8], @ptr msg: [u8], msg_len: u64, @ptr pk32: [u8]) -> i32 = "huiyu_net_ed25519_verify"
     fn ed25519_sign_seed(@ptr seed32: [u8], @ptr msg: [u8], msg_len: u64, @ptr mut out_pk32: [u8], @ptr mut out_sig64: [u8]) -> i32 = "huiyu_net_ed25519_sign_seed"
+    fn sha256_file(@ptr path_ptr: [u8], path_len: i32, @ptr mut out_hex64: [u8], @ptr mut out_bytes: [u64]) -> i32 = "huiyu_net_sha256_file"
+    fn read_file_head(@ptr path_ptr: [u8], path_len: i32, @ptr mut out_buf: [u8], cap: i32, @ptr mut out_total: [u64]) -> i32 = "huiyu_net_read_file_head"
+    fn exec_start(@ptr cmd_ptr: [u8], cmd_len: i32, @ptr dir_ptr: [u8], dir_len: i32, timeout_ms: u32, @ptr mut out_handle: [u64]) -> i32 = "huiyu_net_exec_start"
+    fn exec_poll(handle: u64, @ptr mut out_u64_3: [u64], @ptr mut out_text: [u8], text_cap: i32) -> i32 = "huiyu_net_exec_poll"
+    fn exec_cancel(handle: u64) -> i32 = "huiyu_net_exec_cancel"
+    fn exec_wait(handle: u64, timeout_ms: u32) -> i32 = "huiyu_net_exec_wait"
+    fn exec_close(handle: u64) = "huiyu_net_exec_close"
 }
 
 /// Linear WinHTTP stream handle: callers MUST release it via `NetStream.close(move s)` (e.g. `defer`).
@@ -126,6 +133,226 @@ pub struct ResponsesStreamSummary {
     pub emotions: Vec<str>
     pub tool_calls: Vec<huiyu_chat.ToolCallEvent>
     pub frames_read: u64
+}
+
+@derive(Eq, Show)
+pub struct ExecPollSnapshot {
+    pub state: u64      // 0=running, 1=completed, 2=failed, 3=cancelled, 4=timeout
+    pub exit_code: i32
+    pub elapsed_ms: u64
+    pub output: str
+}
+
+pub fn ExecPollSnapshot.is_terminal(snap: ExecPollSnapshot) -> bool {
+    snap.state != 0u64
+}
+
+@derive(Eq, Show)
+pub struct ModelHeadInspection {
+    pub format: str
+    pub family: str
+    pub role: str
+    pub compatible: bool
+    pub header_bytes: u64
+    pub tensor_count: u64
+    pub gguf_version: u32
+    pub reason: str
+}
+
+priv fn read_u32_le(bs: [u8], off: u64) -> u32 {
+    (bs[off].to_u32())
+        | (bs[off + 1u64].to_u32() << 8u32)
+        | (bs[off + 2u64].to_u32() << 16u32)
+        | (bs[off + 3u64].to_u32() << 24u32)
+}
+
+priv fn read_u64_le(bs: [u8], off: u64) -> u64 {
+    (read_u32_le(bs, off).to_u64()) | (read_u32_le(bs, off + 4u64).to_u64() << 32u64)
+}
+
+priv fn count_substr_occurrences(haystack: str, needle: str) -> u64 {
+    if needle.is_empty() || haystack.len() < needle.len() { return 0u64 }
+    let hb = std.bytes.of_str(haystack)
+    let nb = std.bytes.of_str(needle)
+    let nlen = nb.len()
+    let limit = hb.len() - nlen
+    let count: u64 = 0u64
+    let i: u64 = 0u64
+    while i <= limit {
+        let matched = for j in 0u64..nlen {
+            if hb[i + j] != nb[j] {
+                break false
+            }
+        } else {
+            true
+        }
+        if matched {
+            count += 1u64
+            i += nlen
+        } else {
+            i += 1u64
+        }
+    }
+    count
+}
+
+/// Pure-Blood binary header parser for `.safetensors` (8-byte LE header length + JSON metadata)
+/// and `.gguf` (magic `GGUF` + version + tensor_count + kv_count). Never reads the full weight file.
+pub fn inspect_model_head_bytes(path_hint: str, head: [u8], total_bytes: u64) -> ModelHeadInspection {
+    let low_hint = path_hint.replace("\\", "/")
+    // 1. GGUF binary magic check: "GGUF" (0x47 0x47 0x55 0x46)
+    if head.len() >= 24u64 && head[0] == 0x47u8 && head[1] == 0x47u8 && head[2] == 0x55u8 && head[3] == 0x46u8 {
+        let ver = read_u32_le(head, 4u64)
+        let tensors = read_u64_le(head, 8u64)
+        if ver < 2u32 || ver > 4u32 || tensors == 0u64 {
+            return ModelHeadInspection {
+                format: "gguf",
+                family: "unknown",
+                role: "unknown",
+                compatible: false,
+                header_bytes: 24u64,
+                tensor_count: tensors,
+                gguf_version: ver,
+                reason: "invalid GGUF version (${ver}) or empty tensor table",
+            }
+        }
+        let ascii_probe = std.bytes.Bytes.with_capacity(head.len())
+        for i in 0u64..head.len() {
+            let b = head[i]
+            if b >= 32u8 && b <= 126u8 { ascii_probe.push_byte(b) } else { ascii_probe.push_byte(' ') }
+        }
+        let probe = ascii_probe.to_str() ?? ""
+        let fam = if probe.contains("qwen") || probe.contains("Qwen") || low_hint.contains("qwen") {
+            "qwen"
+        } else if probe.contains("flux") || probe.contains("FLUX") || low_hint.contains("flux") {
+            "flux"
+        } else if probe.contains("moss") || probe.contains("MOSS") || low_hint.contains("moss") {
+            "moss"
+        } else if probe.contains("kandinsky") || low_hint.contains("kandinsky") {
+            "kandinsky"
+        } else if probe.contains("wan") || low_hint.contains("wan") {
+            "wan"
+        } else if probe.contains("seedvr") || low_hint.contains("seedvr") {
+            "seedvr2"
+        } else if probe.contains("anima") || probe.contains("cosmos") || low_hint.contains("anima") {
+            "anima"
+        } else {
+            "gguf-generic"
+        }
+        return ModelHeadInspection {
+            format: "gguf",
+            family: fam,
+            role: "diffusion-model",
+            compatible: true,
+            header_bytes: 24u64,
+            tensor_count: tensors,
+            gguf_version: ver,
+            reason: "",
+        }
+    }
+
+    // 2. Safetensors binary check: 8-byte LE header_len followed by UTF-8 JSON object '{...}'
+    if head.len() >= 10u64 {
+        let hdr_len = read_u64_le(head, 0u64)
+        if hdr_len >= 2u64 && hdr_len <= 104_857_600u64 && (total_bytes == 0u64 || hdr_len + 8u64 <= total_bytes) && head[8] == '{' {
+            let avail = head.len() - 8u64
+            let slice_len = if hdr_len < avail { hdr_len } else { avail }
+            let hdr_text_opt: Option<str> = try {
+                .Some(std.text.from_utf8_slice(head[8u64..(8u64 + slice_len)])?)
+            } catch {
+                std.Malformed { .. } => .None
+            }
+            if hdr_text_opt is .Some(hdr_text) && !hdr_text.is_empty() {
+                let tensor_cnt = count_substr_occurrences(hdr_text, "\"dtype\"")
+                let is_lora = hdr_text.contains("lora_up") || hdr_text.contains("lora_down") || hdr_text.contains("lora_A") || hdr_text.contains("lora_B") || hdr_text.contains("lokr_") || hdr_text.contains("loha_")
+                let is_upscaler = hdr_text.contains("body.0.weight") || hdr_text.contains("conv_first.weight") || hdr_text.contains("gblocks.") || hdr_text.contains("upsample.")
+                let is_vae = hdr_text.contains("decoder.conv_in") || hdr_text.contains("encoder.conv_in") || hdr_text.contains("first_stage_model.")
+                let is_text_enc = hdr_text.contains("model.layers.0.self_attn") || hdr_text.contains("text_model.encoder") || hdr_text.contains("transformer.text_model")
+                let is_moss = hdr_text.contains("moss") || hdr_text.contains("img_in.weight") && hdr_text.contains("double_blocks.") && low_hint.contains("moss")
+                let is_flux = hdr_text.contains("double_blocks.0.img_attn") || hdr_text.contains("single_blocks.0.linear1")
+                let is_anima = hdr_text.contains("llm_adapter.") || hdr_text.contains("x_embedder.proj") || hdr_text.contains("blocks.0.self_attn.q_proj") || hdr_text.contains("net.blocks.0")
+                let is_qwen = hdr_text.contains("transformer_blocks.0.attn") && (hdr_text.contains("txt_mlp") || low_hint.contains("qwen"))
+                let is_sdxl = hdr_text.contains("model.diffusion_model.input_blocks") || hdr_text.contains("conditioner.embedders.1")
+
+                let role = if is_lora {
+                    "lora"
+                } else if is_upscaler {
+                    "upscaler"
+                } else if is_vae {
+                    "vae"
+                } else if is_text_enc {
+                    "text-encoder"
+                } else {
+                    "diffusion-model"
+                }
+                let fam = if is_moss || low_hint.contains("moss") || low_hint.contains("MOSS") {
+                    "moss"
+                } else if is_anima || low_hint.contains("anima") || low_hint.contains("Anima") {
+                    "anima"
+                } else if is_qwen || low_hint.contains("qwen") || low_hint.contains("Qwen") {
+                    "qwen"
+                } else if is_flux || low_hint.contains("flux") || low_hint.contains("FLUX") {
+                    "flux"
+                } else if is_upscaler {
+                    if low_hint.contains("mosr") || low_hint.contains("MoSR") { "mosr" } else { "upscaler" }
+                } else if is_sdxl {
+                    "sdxl"
+                } else {
+                    "safetensors"
+                }
+                return ModelHeadInspection {
+                    format: "safetensors",
+                    family: fam,
+                    role,
+                    compatible: true,
+                    header_bytes: hdr_len,
+                    tensor_count: tensor_cnt,
+                    gguf_version: 0u32,
+                    reason: "",
+                }
+            }
+        }
+    }
+
+    // 3. PyTorch ZIP checkpoint (.pth / .pt / .ckpt): PK\x03\x04
+    if head.len() >= 4u64 && head[0] == 0x50u8 && head[1] == 0x4Bu8 && head[2] == 0x03u8 && head[3] == 0x04u8 {
+        let is_up = low_hint.contains("UltraSharp") || low_hint.contains("upscale") || low_hint.contains("mosr") || low_hint.contains(".pth")
+        return ModelHeadInspection {
+            format: "pytorch-zip",
+            family: if is_up { "upscaler" } else { "pytorch" },
+            role: if is_up { "upscaler" } else { "checkpoint" },
+            compatible: is_up,
+            header_bytes: 4u64,
+            tensor_count: 0u64,
+            gguf_version: 0u32,
+            reason: if is_up { "" } else { "legacy pickle/pytorch checkpoint requires safetensors or GGUF conversion" },
+        }
+    }
+
+    // 4. ONNX protobuf check
+    if low_hint.ends_with(".onnx") && head.len() >= 4u64 && head[0] == 0x08u8 {
+        return ModelHeadInspection {
+            format: "onnx",
+            family: "onnx",
+            role: "onnx-model",
+            compatible: true,
+            header_bytes: head.len(),
+            tensor_count: 0u64,
+            gguf_version: 0u32,
+            reason: "",
+        }
+    }
+
+    ModelHeadInspection {
+        format: "unknown",
+        family: "unknown",
+        role: "unknown",
+        compatible: false,
+        header_bytes: 0u64,
+        tensor_count: 0u64,
+        gguf_version: 0u32,
+        reason: "unrecognized binary model header (expected safetensors, GGUF, ONNX, or upscaler .pth)",
+    }
 }
 
 pub fn DownloadState.as_str(st: DownloadState) -> str {
@@ -373,6 +600,13 @@ pub service NetRuntime {
     fn cancel_download(j: DownloadJob) -> bool
     fn wait_download(j: DownloadJob, timeout_ms: u32) -> bool
     fn close_download(move j: DownloadJob)
+    fn sha256_file(path: str) -> (str, u64) fails { NetError }
+    fn read_file_head(path: str, max_bytes: u64) -> (Vec<u8>, u64) fails { NetError }
+    fn exec_start(cmd_line: str, work_dir: str, timeout_ms: u32) -> u64 fails { NetError }
+    fn exec_poll(handle: u64) -> ExecPollSnapshot
+    fn exec_cancel(handle: u64) -> bool
+    fn exec_wait(handle: u64, timeout_ms: u32) -> bool
+    fn exec_close(handle: u64)
 }
 
 priv fn process_sse_line(
@@ -641,5 +875,104 @@ pub layer NetRuntime.Native: NetRuntime needs { NetNative } {
 
     fn close_download(move j: DownloadJob) {
         DownloadJob.close(move j)
+    }
+
+    fn sha256_file(path: str) -> (str, u64) fails { NetError } {
+        if path.trim().is_empty() {
+            fail NetError.invalid("sha256_file: path 不能为空")
+        }
+        let pb = std.bytes.of_str(path)
+        let out_hex: [u8; 64] = [0u8; 64]
+        let out_sz: [u64; 1] = [0u64]
+        let rc = NetNative.sha256_file(pb.view_of(), pb.len().to_i32(), mut out_hex, mut out_sz)
+        if rc == -3i32 {
+            fail NetError { status: 404u16, code: "FILE_NOT_FOUND", message: "文件不存在：${path}" }
+        }
+        if rc == -4i32 {
+            fail NetError.invalid("路径是目录而非文件：${path}")
+        }
+        if rc != 0i32 {
+            fail NetError.upstream("SHA256_FILE_FAILED", "流式 SHA-256 计算失败 (rc=${rc})")
+        }
+        let hex = try {
+            std.text.from_utf8_slice(out_hex)?
+        } catch {
+            std.Malformed { .. } => fail NetError.upstream("SHA256_FILE_FAILED", "SHA-256 输出非 UTF-8")
+        }
+        (hex, out_sz[0u64])
+    }
+
+    fn read_file_head(path: str, max_bytes: u64) -> (Vec<u8>, u64) fails { NetError } {
+        if path.trim().is_empty() {
+            fail NetError.invalid("read_file_head: path 不能为空")
+        }
+        let cap = if max_bytes == 0u64 { 65536u64 } else if max_bytes > 1048576u64 { 1048576u64 } else { max_bytes }
+        let pb = std.bytes.of_str(path)
+        let buf = Vec.filled<u8>(cap, 0u8)
+        let total_arr: [u64; 1] = [0u64]
+        let n = NetNative.read_file_head(pb.view_of(), pb.len().to_i32(), mut buf.items.slice_mut(0u64, cap), cap.to_i32(), mut total_arr)
+        if n == -3i32 {
+            fail NetError { status: 404u16, code: "FILE_NOT_FOUND", message: "文件不存在：${path}" }
+        }
+        if n == -4i32 {
+            fail NetError.invalid("路径是目录而非文件：${path}")
+        }
+        if n < 0i32 {
+            fail NetError.upstream("READ_HEAD_FAILED", "读取文件头失败 (rc=${n})")
+        }
+        let out = Vec.with_capacity<u8>(n.to_u64())
+        for i in 0u64..n.to_u64() {
+            out.push(buf[i])
+        }
+        (out, total_arr[0u64])
+    }
+
+    fn exec_start(cmd_line: str, work_dir: str, timeout_ms: u32) -> u64 fails { NetError } {
+        if cmd_line.trim().is_empty() {
+            fail NetError.invalid("exec_start: cmd_line 不能为空")
+        }
+        let cb = std.bytes.of_str(cmd_line)
+        let db = std.bytes.of_str(work_dir)
+        let dummy: [u8; 1] = [0u8]
+        let out_h: [u64; 1] = [0u64]
+        let rc = NetNative.exec_start(
+            cb.view_of(), cb.len().to_i32(),
+            if db.is_empty() { dummy[0u64..1u64] } else { db.view_of() }, db.len().to_i32(),
+            timeout_ms,
+            mut out_h,
+        )
+        if rc != 0i32 || out_h[0u64] == 0u64 {
+            fail NetError.upstream("EXEC_START_FAILED", "启动后台命令失败 (rc=${rc})")
+        }
+        out_h[0u64]
+    }
+
+    fn exec_poll(handle: u64) -> ExecPollSnapshot {
+        let u3: [u64; 3] = [0u64; 3]
+        let txt = Vec.filled<u8>(16384u64, 0u8)
+        let n = NetNative.exec_poll(handle, mut u3, mut txt.items.slice_mut(0u64, 16384u64), 16384i32)
+        let output = if n > 0i32 {
+            std.text.from_utf8_slice(txt.view_of()[0u64..n.to_u64()]) ?? ""
+        } else {
+            ""
+        }
+        ExecPollSnapshot {
+            state: u3[0u64],
+            exit_code: u3[1u64].to_i32(),
+            elapsed_ms: u3[2u64],
+            output,
+        }
+    }
+
+    fn exec_cancel(handle: u64) -> bool {
+        NetNative.exec_cancel(handle) != 0i32
+    }
+
+    fn exec_wait(handle: u64, timeout_ms: u32) -> bool {
+        NetNative.exec_wait(handle, timeout_ms) != 0i32
+    }
+
+    fn exec_close(handle: u64) {
+        NetNative.exec_close(handle)
     }
 }

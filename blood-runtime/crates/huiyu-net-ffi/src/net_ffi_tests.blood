@@ -39,3 +39,60 @@ test "CNG SHA-256 matches NIST test vectors and SSRF public-IP filter matches Ru
     assert((try parse_outbound_url("https://user:pass@api.openai.com/v1", false)).is_err())
     assert((try parse_outbound_url("https://api.openai.com/v1#frag", false)).is_err())
 }
+
+test "Streaming SHA-256, safetensors/GGUF binary header parser, and async exec runner" {
+    // 1. Safetensors binary header parser (Anima vs LoRA vs corrupted)
+    let hdr_json = "{\"llm_adapter.proj.weight\":{\"dtype\":\"BF16\",\"shape\":[16,16],\"data_offsets\":[0,512]}}"
+    let hdr_bytes = std.bytes.of_str(hdr_json)
+    let st_buf = Vec.new<u8>()
+    let hlen = hdr_bytes.len()
+    for shift in 0u64..8u64 {
+        st_buf.push(((hlen >> (shift * 8u64)) & 255u64).to_u8())
+    }
+    for i in 0u64..hdr_bytes.len() { st_buf.push(hdr_bytes[i]) }
+    let insp = inspect_model_head_bytes("demo/unknown.safetensors", st_buf.view_of(), hlen + 8u64 + 512u64)
+    assert(insp.compatible)
+    assert(insp.format == "safetensors")
+    assert(insp.family == "anima")
+    assert(insp.role == "diffusion-model")
+    assert(insp.tensor_count == 1u64)
+
+    // 2. GGUF header parser
+    let gguf: [u8; 28] = [
+        0x47u8, 0x47u8, 0x55u8, 0x46u8, // "GGUF"
+        3u8, 0u8, 0u8, 0u8,             // version 3
+        12u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, // 12 tensors
+        1u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8,  // 1 kv
+        'f', 'l', 'u', 'x',
+    ]
+    let ginsp = inspect_model_head_bytes("model.gguf", gguf, 4096u64)
+    assert(ginsp.compatible && ginsp.format == "gguf" && ginsp.gguf_version == 3u32 && ginsp.tensor_count == 12u64 && ginsp.family == "flux")
+
+    // 3. Garbage bytes rejected honestly
+    let bad: [u8; 16] = [1u8; 16]
+    let binsp = inspect_model_head_bytes("fake.safetensors", bad, 16u64)
+    assert(!binsp.compatible && binsp.format == "unknown")
+
+    // 4. Streaming file SHA-256 & async background exec
+    provide { std.sys.SystemFs, std.sys.SystemEnv, NetNative, NetRuntime.Native } {
+        let tmp = std.sys.Env.var("TEMP") ?? "."
+        let fpath = std.path.join(tmp, "huiyu_stream_sha_test.bin")
+        let _ = std.sys.write_text(fpath, "abc")?
+        defer {
+            let _ = try { std.sys.Fs.remove(fpath)?; true } catch { std.sys.IoError { .. } => false }
+        }
+        let (hex, sz) = NetRuntime.sha256_file(fpath)?
+        assert(sz == 3u64)
+        assert(hex == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+
+        let (head, total) = NetRuntime.read_file_head(fpath, 2u64)?
+        assert(total == 3u64 && head.len() == 2u64 && head[0] == 'a' && head[1] == 'b')
+
+        let h = NetRuntime.exec_start("cmd.exe /c echo blood-exec-ok", "", 5000u32)?
+        defer NetRuntime.exec_close(h)
+        assert(NetRuntime.exec_wait(h, 5000u32))
+        let snap = NetRuntime.exec_poll(h)
+        assert(snap.is_terminal() && snap.state == 1u64 && snap.exit_code == 0i32)
+        assert(snap.output.contains("blood-exec-ok"))
+    }
+}

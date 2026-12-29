@@ -135,8 +135,24 @@ priv fn build_chat_endpoint_url(base_url: str) -> str {
     }
 }
 
+@derive(Eq, Show)
+pub struct ChatHostSummary {
+    pub configured: bool
+    pub api_url: str
+    pub model: str
+    pub provider_type: str
+}
+
 pub service ChatHostService {
     fn handle_request(route_id: u32, param0: str, body: Vec<u8>) -> http.Response
+    fn status_summary() -> ChatHostSummary
+    fn complete_chat_text(
+        messages_json: str,
+        override_api_url: str,
+        override_model: str,
+        override_key: str,
+        timeout_ms: i32,
+    ) -> Result<(str, str, str), (u16, str, str)>
 }
 
 priv fn chat_host_dispatch(
@@ -348,6 +364,67 @@ priv fn chat_host_dispatch(
     http.Response.error_json(404u16, "NOT_FOUND", "unknown chat route")
 }
 
+priv fn strip_think_tags(raw: str) -> str {
+    let s = raw.clone()
+    loop {
+        let open_opt: Option<u64> = try { .Some(s.find("<think>")?) } catch { NotFound { .. } => .None }
+        let .Some(open_idx) = open_opt else { break }
+        let close_opt: Option<u64> = try { .Some(s.find("</think>")?) } catch { NotFound { .. } => .None }
+        match close_opt {
+            .Some(close_idx) => {
+                if close_idx > open_idx {
+                    let before = s[0u64..open_idx]
+                    let after = s[(close_idx + 8u64)..s.len()]
+                    s = "${before}${after}"
+                } else {
+                    break
+                }
+            }
+            .None => {
+                s = s[0u64..open_idx].clone()
+                break
+            }
+        }
+    }
+    s.trim()
+}
+
+@derive(std.Json, Eq, Show)
+priv struct OpenAiMsgWire {
+    pub content: Option<str> = .None
+}
+
+@derive(std.Json, Eq, Show)
+priv struct OpenAiChoiceWire {
+    pub message: Option<OpenAiMsgWire> = .None
+    pub text: Option<str> = .None
+}
+
+@derive(std.Json, Eq, Show)
+priv struct OpenAiChatRespWire {
+    pub choices: Vec<OpenAiChoiceWire> = []
+}
+
+priv fn extract_openai_assistant_content(upstream_json: str) -> Option<str> {
+    let dec: Option<OpenAiChatRespWire> = try {
+        .Some(std.json.decode<OpenAiChatRespWire>(upstream_json)?)
+    } catch {
+        std.json.Bad { .. } => .None
+    }
+    if dec is .Some(resp) && !resp.choices.is_empty() {
+        let c0 = resp.choices[0]
+        if c0.message is .Some(m) {
+            if m.content is .Some(txt) {
+                return .Some(strip_think_tags(txt))
+            }
+        }
+        if c0.text is .Some(txt) {
+            return .Some(strip_think_tags(txt))
+        }
+    }
+    .None
+}
+
 pub layer ChatHostService.Live: ChatHostService needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_sqlite_ffi.ChatCardsStore } {
     let store: std.sync.Shared<std.sync.Mutex<ChatHostState>> = new_chat_host_shared()
     defer release_chat_host_shared(move store)
@@ -355,6 +432,76 @@ pub layer ChatHostService.Live: ChatHostService needs { std.sys.Fs, std.sys.Cloc
     fn handle_request(route_id: u32, param0: str, body: Vec<u8>) -> http.Response {
         std.sync.Shared.with_mutex(store) { mut st =>
             chat_host_dispatch(mut st, route_id, param0, body)
+        }
+    }
+
+    fn status_summary() -> ChatHostSummary {
+        std.sync.Shared.with_mutex(store) { mut st =>
+            chat_ensure_loaded(mut st)
+            ChatHostSummary {
+                configured: st.configured,
+                api_url: st.saved.api_url.clone(),
+                model: st.saved.model.clone(),
+                provider_type: st.saved.provider_type.clone(),
+            }
+        }
+    }
+
+    fn complete_chat_text(
+        messages_json: str,
+        override_api_url: str,
+        override_model: str,
+        override_key: str,
+        timeout_ms: i32,
+    ) -> Result<(str, str, str), (u16, str, str)> {
+        let (api_url, model, key, source_name) = std.sync.Shared.with_mutex(store) { mut st =>
+            chat_ensure_loaded(mut st)
+            let eff_url = if !override_api_url.trim().is_empty() { override_api_url.trim() } else { st.saved.api_url.trim() }
+            let eff_model = if !override_model.trim().is_empty() { override_model.trim() } else { st.saved.model.trim() }
+            let eff_key = if !override_key.trim().is_empty() {
+                override_key.trim()
+            } else {
+                chat_decrypt_key(st.saved.api_key_dpapi_hex)
+            }
+            let src = if !st.saved.provider_type.is_empty() { st.saved.provider_type.clone() } else { "api" }
+            (eff_url, eff_model, eff_key, src)
+        }
+        if api_url.is_empty() || model.is_empty() {
+            return .Err((409u16, "AI_LLM_UNAVAILABLE", "AI 云端接口暂不可用：请先在聊天设置中配置云端 API 地址、模型与密钥"))
+        }
+        let target_url = build_chat_endpoint_url(api_url)
+        let auth_hdr = if !key.is_empty() {
+            "Content-Type: application/json\r\nAuthorization: Bearer ${key}\r\n"
+        } else {
+            "Content-Type: application/json\r\n"
+        }
+        let req_body = "{\"model\":${std.json.encode(model)},\"messages\":${messages_json},\"temperature\":0.3,\"stream\":false}"
+        let allow_local = target_url.starts_with("http://127.0.0.1") || target_url.starts_with("http://localhost")
+        let r_ms = if timeout_ms > 0i32 { timeout_ms } else { 30000i32 }
+        let res_pair: Result<(u16, str), huiyu_net_ffi.NetError> = try {
+            Result.Ok(huiyu_net_ffi.NetRuntime.http_request_text(huiyu_net_ffi.StreamRequest {
+                method: "POST",
+                url: target_url,
+                headers: auth_hdr,
+                body: req_body,
+                connect_timeout_ms: 10000i32,
+                recv_timeout_ms: r_ms,
+                allow_loopback_http: allow_local,
+            }, 2097152u64)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        match res_pair {
+            .Err(err) => .Err((err.status, err.code, err.message))
+            .Ok((status, upstream_text)) => {
+                if status < 200u16 || status >= 300u16 {
+                    return .Err((502u16, "CHAT_UPSTREAM_ERROR", "上游 AI 接口返回 HTTP ${status}"))
+                }
+                match extract_openai_assistant_content(upstream_text) {
+                    .Some(content) => .Ok((content, source_name, model))
+                    .None => .Err((502u16, "CHAT_UPSTREAM_INVALID", "上游 AI 响应缺少 choices[0].message.content"))
+                }
+            }
         }
     }
 }

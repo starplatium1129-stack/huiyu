@@ -112,6 +112,10 @@ pub service WorkspaceStore {
     fn save_image_batch(plan: huiyu_workspace_core.ImageBatchPlan) fails { WorkspaceDbError }
     fn get_image_batch(batch_id: str) -> Option<huiyu_workspace_core.ImageBatchPlan> fails { WorkspaceDbError }
     fn list_active_image_batches() -> Vec<huiyu_workspace_core.ImageBatchPlan> fails { WorkspaceDbError }
+    fn put_video_record(kind: str, id: str, body_json: str, now_ms: i64) fails { WorkspaceDbError }
+    fn get_video_record(kind: str, id: str) -> Option<str> fails { WorkspaceDbError }
+    fn list_video_records(kind: str) -> Vec<(str, str)> fails { WorkspaceDbError }
+    fn delete_video_record(kind: str, id: str) -> bool fails { WorkspaceDbError }
 }
 
 pub layer WorkspaceStore.Native(
@@ -538,6 +542,45 @@ pub layer WorkspaceStore.Native(
         std.sync.Shared.with_mutex(slot_shared) { mut slot =>
             let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
             let res: Result<Vec<huiyu_workspace_core.ImageBatchPlan>, WorkspaceDbError> = try { Result.Ok(wdb.list_active_image_batches()?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn put_video_record(kind: str, id: str, body_json: str, now_ms: i64) fails { WorkspaceDbError } {
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<bool, WorkspaceDbError> = try { wdb.put_video_record(kind, id, body_json, now_ms)?; Result.Ok(true) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(_) => (), .Err(e) => fail e }
+        }
+    }
+
+    fn get_video_record(kind: str, id: str) -> Option<str> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Option<str>, WorkspaceDbError> = try { Result.Ok(wdb.get_video_record(kind, id)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn list_video_records(kind: str) -> Vec<(str, str)> fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<Vec<(str, str)>, WorkspaceDbError> = try { Result.Ok(wdb.list_video_records(kind)?) } catch { e => Result.Err(e) }
+            put_ws_db(mut slot, move wdb)
+            match res { .Ok(v) => v, .Err(e) => fail e }
+        }
+    }
+
+    fn delete_video_record(kind: str, id: str) -> bool fails { WorkspaceDbError } {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(slot_shared) { mut slot =>
+            let wdb = take_ws_db(mut slot, workspace_dir, workspace_id, runtime_epoch, now_ms)?
+            let res: Result<bool, WorkspaceDbError> = try { Result.Ok(wdb.delete_video_record(kind, id)?) } catch { e => Result.Err(e) }
             put_ws_db(mut slot, move wdb)
             match res { .Ok(v) => v, .Err(e) => fail e }
         }

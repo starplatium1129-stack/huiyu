@@ -305,8 +305,61 @@ priv fn build_local_setup_json(cfg: WorkspaceConfig, models_root: str, now_ms: i
     "{\"ok\":true,\"checkedAt\":${now_ms},\"workspace\":{\"path\":${std.json.encode(ws_dir)},\"state\":${std.json.encode(ws_state)}},\"comfy\":{\"path\":${std.json.encode(models_root)},\"installation\":${std.json.encode(runner_state)},\"layout\":\"portable\",\"host\":\"native://blood-sd-cpp\",\"connection\":\"online\"},\"runners\":{\"sdCpp\":${ws_path_exists(runner_sd)},\"onnxruntime\":${ws_path_exists(runner_ort)}},\"models\":${models_json},\"nodes\":{\"state\":\"checked\",\"required\":[],\"missing\":[]},\"hardware\":{\"state\":\"reported\",\"ramBytes\":${ram_bytes},\"devices\":${devices_json}}}"
 }
 
+priv fn scan_runner_releases_json(models_root: str) -> (str, str, bool) needs { std.sys.Fs } {
+    let runners_dir = std.path.join(models_root, "_runners")
+    let entries = dc_list_dir(runners_dir)
+    let out = std.bytes.Bytes.with_capacity(512u64)
+    out.push_byte('[')
+    let cnt: u64 = 0u64
+    let current_id = ""
+    for i in 0u64..entries.len() {
+        let name = entries[i].name.clone()
+        if name.starts_with(".") { continue }
+        let full = std.path.join(runners_dir, name)
+        if !dc_dir_exists(full) { continue }
+        let files = dc_list_dir(full)
+        let bytes: u64 = 0u64
+        for fi in 0u64..files.len() {
+            let fsz = file_size_or_none(std.path.join(full, files[fi].name)) ?? 0u64
+            bytes += fsz
+        }
+        if name == "sd-cpp-blood-next" || (name == "sd-cpp" && current_id.is_empty()) {
+            current_id = name.clone()
+        }
+        if cnt > 0u64 { out.push_byte(',') }
+        out.push_str("{\"id\":${std.json.encode(name)},\"path\":${std.json.encode(full)},\"files\":${files.len()},\"bytes\":${bytes},\"installed\":true}")
+        cnt += 1u64
+    }
+    out.push_byte(']')
+    let releases_json = out.to_str() catch { std.Malformed { .. } => "[]" }
+    let current_json = if current_id.is_empty() {
+        "null"
+    } else {
+        "{\"id\":${std.json.encode(current_id)},\"path\":${std.json.encode(std.path.join(runners_dir, current_id))}}"
+    }
+    let rb_dir = std.path.join(runners_dir, ".rollback")
+    let can_rb = dc_dir_exists(rb_dir) && !dc_list_dir(rb_dir).is_empty()
+    (releases_json, current_json, can_rb)
+}
+
+priv fn is_direct_artifact_url(url: str) -> bool {
+    let low = huiyu_workspace_core.ascii_to_lower(url)
+    low.ends_with(".safetensors")
+        || low.ends_with(".gguf")
+        || low.ends_with(".onnx")
+        || low.ends_with(".pth")
+        || low.ends_with(".zip")
+        || low.ends_with(".7z")
+        || low.ends_with(".bin")
+        || low.ends_with(".json")
+}
+
 pub service ResourceSetupService {
     fn handle_request(route_id: u32, param0: str, query: str, body: Vec<u8>) -> http.Response
+    fn latest_operation_json() -> str
+    fn dismiss_operation(op_id: Option<str>) -> bool
+    fn start_catalog_download(resource_id: str, url_override: Option<str>, dest_override: Option<str>, expected_sha: str, expected_bytes: u64, allow_loopback: bool) -> http.Response
+    fn record_operation(kind: str, target: str, status: str, phase: str, message: str, err_code: Option<str>, err_msg: Option<str>) -> str
 }
 
 priv fn resource_setup_dispatch(
@@ -336,7 +389,9 @@ priv fn resource_setup_dispatch(
             .Some(t) => format_resource_task_json(t)
             .None => "null"
         }
-        let json = "{\"ok\":true,\"configured\":true,\"managementEnabled\":true,\"busy\":${busy},\"mounted\":true,\"canRollback\":false,\"recoveryRequired\":false,\"directoryRoot\":${std.json.encode(models_root)},\"current\":null,\"issue\":null,\"task\":${task_json},\"releases\":[]}"
+        let (releases_json, current_json, can_rb) = scan_runner_releases_json(models_root)
+        let configured = dc_dir_exists(models_root)
+        let json = "{\"ok\":true,\"configured\":${configured},\"managementEnabled\":true,\"busy\":${busy},\"mounted\":${configured},\"canRollback\":${can_rb},\"recoveryRequired\":false,\"directoryRoot\":${std.json.encode(models_root)},\"current\":${current_json},\"issue\":null,\"task\":${task_json},\"releases\":${releases_json}}"
         return ws_json_response(200u16, json)
     }
 
@@ -374,13 +429,7 @@ priv fn resource_setup_dispatch(
         }
 
         if target_url.is_empty() {
-            let done_t = ResourceTaskState {
-                id: tid.clone(), action: action.clone(), release_id: rel_id.clone(), net_job_id: .None,
-                state: "completed", phase: "completed", bytes: 0u64, total: 0u64,
-                started_at: now_ms, finished_at: now_ms, error_code: .None, error_msg: .None,
-            }
-            st.current_task = .Some(done_t.clone())
-            return ws_json_response(200u16, "{\"ok\":true,\"task\":${format_resource_task_json(done_t)}}")
+            return http.Response.error_json(404u16, "UNKNOWN_RESOURCE", "未找到对应的资源或下载 URL")
         }
 
         let part_path = "${target_dest}.part"
@@ -518,44 +567,81 @@ priv fn resource_setup_dispatch(
     if route_id == ROUTE_LOCAL_SETUP_ENV_POST {
         st.next_seq += 1u64
         let op_id = "env-${st.next_seq}"
+        let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        let has_sd = dc_file_exists(std.path.join(models_root, "_runners/sd-cpp/stable-diffusion.dll"))
+            || dc_file_exists(std.path.join(models_root, "_runners/sd-cpp-blood-next/stable-diffusion.dll"))
+        let has_ort = dc_file_exists(std.path.join(models_root, "_runners/onnxruntime/onnxruntime.dll"))
+        let missing: Vec<str> = []
+        if dev.total_vram.is_none() { missing.push("cuda-gpu") }
+        if !has_sd { missing.push("runner-sd-cpp") }
+        if !has_ort { missing.push("runner-onnxruntime") }
+        let ready = missing.is_empty()
         let entry = huiyu_resources_core.OperationJournalEntry {
             id: op_id.clone(),
             kind: "prepare-environment",
             target: param0.clone(),
-            status: "completed",
-            phase: "verified",
-            message: "Native Blood + CUDA/DirectML/WebGPU runtime environment ready",
+            status: if ready { "completed" } else { "failed" },
+            phase: if ready { "verified" } else { "missing-components" },
+            message: if ready {
+                "Native Blood CUDA + sd.cpp + ONNX Runtime environment verified"
+            } else {
+                "Missing native runtime components: ${std.json.encode(missing)}"
+            },
             started_at: now_ms,
             updated_at: now_ms,
             finished_at: now_ms,
+            error_code: if ready { .None } else { .Some("RUNTIME_COMPONENTS_MISSING") },
+            error_message: if ready { .None } else { .Some("missing components: ${std.json.encode(missing)}") },
         }
         st.operations.push(entry.clone())
-        return ws_json_response(200u16, "{\"ok\":true,\"operation\":${std.json.encode(entry)}}")
+        let status_code: u16 = if ready { 200u16 } else { 424u16 }
+        return ws_json_response(status_code, "{\"ok\":${ready},\"missing\":${std.json.encode(missing)},\"operation\":${std.json.encode(entry)}}")
     }
 
     if route_id == ROUTE_LOCAL_SETUP_ENV_CANCEL {
-        return ws_json_response(200u16, "{\"ok\":true,\"cancelled\":true}")
+        let did_cancel = false
+        let cur_opt = std.mem.replace(mut st.current_task, Option.None)
+        if cur_opt is .Some(t) {
+            if t.state == "running" {
+                if t.net_job_id is .Some(jid) {
+                    let _ = NetDownloadService.cancel(jid)
+                }
+                t.state = "cancelled"
+                t.phase = "cancelled"
+                t.finished_at = now_ms
+                did_cancel = true
+            }
+            st.current_task = .Some(t)
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"cancelled\":${did_cancel}}")
     }
 
     if route_id == ROUTE_LOCAL_SETUP_VERIFY {
-        // Streams `application/x-ndjson` matching `localSetupApi.ts` `verifyLocalSetupModel` contract
+        // Streams `application/x-ndjson` using constant-memory (1 MiB) streaming CNG SHA-256 (zero OOM on multi-GB weights)
         let target_path = match huiyu_resources_core.find_resource_by_id(param0) {
             .Some(art) => std.path.join(models_root, art.relative_path)
             .None => std.path.join(models_root, param0)
         }
         let ndjson = if !ws_path_exists(target_path) {
             "{\"type\":\"result\",\"modelId\":${std.json.encode(param0)},\"path\":${std.json.encode(target_path)},\"state\":\"missing\",\"bytes\":0,\"sha256\":null,\"checkedAt\":${now_ms},\"message\":\"file missing\"}\n"
+        } else if dc_dir_exists(target_path) {
+            let entries = dc_list_dir(target_path)
+            let state_str = if dc_dir_has_model_weights(target_path) { "present" } else { "incomplete" }
+            "{\"type\":\"result\",\"modelId\":${std.json.encode(param0)},\"path\":${std.json.encode(target_path)},\"state\":${std.json.encode(state_str)},\"bytes\":0,\"fileCount\":${entries.len()},\"sha256\":null,\"checkedAt\":${now_ms},\"message\":\"model directory checked\"}\n"
         } else {
-            let read_res: Result<Vec<u8>, str> = try { Result.Ok(std.sys.Fs.read(target_path)?) } catch { std.sys.IoError { .. } => Result.Err("read failed") }
-            match read_res {
-                .Ok(bs) => {
-                    let sha = try { huiyu_net_ffi.NetRuntime.sha256_hex(bs.view_of())? } catch { huiyu_net_ffi.NetError { .. } => "0000000000000000000000000000000000000000000000000000000000000000" }
+            let hash_res: Result<(str, u64), str> = try {
+                Result.Ok(huiyu_net_ffi.NetRuntime.sha256_file(target_path)?)
+            } catch {
+                huiyu_net_ffi.NetError { message, .. } => Result.Err(message)
+            }
+            match hash_res {
+                .Ok((sha, fbytes)) => {
                     let expected = match huiyu_resources_core.find_resource_by_id(param0) {
                         .Some(art) => art.sha256
                         .None => ""
                     }
                     let state_str = if expected.is_empty() || expected == sha { "sha256-match" } else { "hash-mismatch" }
-                    "{\"type\":\"progress\",\"modelId\":${std.json.encode(param0)},\"bytesRead\":${bs.len()},\"expectedBytes\":${if bs.len() > 0u64 { bs.len() } else { 1u64 }}}\n{\"type\":\"result\",\"modelId\":${std.json.encode(param0)},\"path\":${std.json.encode(target_path)},\"state\":${std.json.encode(state_str)},\"bytes\":${bs.len()},\"sha256\":${std.json.encode(sha)},\"checkedAt\":${now_ms},\"message\":\"verified via CNG SHA-256\"}\n"
+                    "{\"type\":\"progress\",\"modelId\":${std.json.encode(param0)},\"bytesRead\":${fbytes},\"expectedBytes\":${if fbytes > 0u64 { fbytes } else { 1u64 }}}\n{\"type\":\"result\",\"modelId\":${std.json.encode(param0)},\"path\":${std.json.encode(target_path)},\"state\":${std.json.encode(state_str)},\"bytes\":${fbytes},\"sha256\":${std.json.encode(sha)},\"checkedAt\":${now_ms},\"message\":\"verified via streaming CNG SHA-256\"}\n"
                 }
                 .Err(msg) => "{\"type\":\"result\",\"modelId\":${std.json.encode(param0)},\"path\":${std.json.encode(target_path)},\"state\":\"unknown\",\"bytes\":0,\"sha256\":null,\"checkedAt\":${now_ms},\"message\":${std.json.encode(msg)}}\n"
             }
@@ -578,20 +664,66 @@ priv fn resource_setup_dispatch(
         let out = std.bytes.Bytes.with_capacity(512u64)
         for i in 0u64..ids.len() {
             let mid = ids[i]
-            let target_path = match huiyu_resources_core.find_resource_by_id(mid) {
+            let art_opt = huiyu_resources_core.find_resource_by_id(mid)
+            let target_path = match art_opt {
                 .Some(art) => std.path.join(models_root, art.relative_path)
                 .None => std.path.join(models_root, mid)
             }
             if ws_path_exists(target_path) {
-                let sz = file_size_or_none(target_path) ?? 1u64
-                let read_res: Result<Vec<u8>, str> = try { Result.Ok(std.sys.Fs.read(target_path)?) } catch { std.sys.IoError { .. } => Result.Err("dir") }
-                let sha = match read_res {
-                    .Ok(bs) => try { huiyu_net_ffi.NetRuntime.sha256_hex(bs.view_of())? } catch { huiyu_net_ffi.NetError { .. } => "0000000000000000000000000000000000000000000000000000000000000000" }
-                    .Err(_) => "0000000000000000000000000000000000000000000000000000000000000000"
+                if dc_dir_exists(target_path) {
+                    out.push_str("{\"type\":\"result\",\"modelId\":${std.json.encode(mid)},\"path\":${std.json.encode(target_path)},\"state\":\"already-present\",\"bytes\":0,\"sha256\":null,\"code\":null,\"checkedAt\":${now_ms},\"message\":\"directory already installed\"}\n")
+                } else {
+                    let hash_res: Result<(str, u64), str> = try {
+                        Result.Ok(huiyu_net_ffi.NetRuntime.sha256_file(target_path)?)
+                    } catch {
+                        huiyu_net_ffi.NetError { message, .. } => Result.Err(message)
+                    }
+                    let (sha, sz) = match hash_res {
+                        .Ok(p) => p
+                        .Err(_) => ("", file_size_or_none(target_path) ?? 0u64)
+                    }
+                    let sha_json = if sha.is_empty() { "null" } else { std.json.encode(sha) }
+                    out.push_str("{\"type\":\"result\",\"modelId\":${std.json.encode(mid)},\"path\":${std.json.encode(target_path)},\"state\":\"already-present\",\"bytes\":${if sz > 0u64 { sz } else { 1u64 }},\"sha256\":${sha_json},\"code\":null,\"checkedAt\":${now_ms},\"message\":\"already installed (verified streaming SHA-256)\"}\n")
                 }
-                out.push_str("{\"type\":\"result\",\"modelId\":${std.json.encode(mid)},\"path\":${std.json.encode(target_path)},\"state\":\"already-present\",\"bytes\":${if sz > 0u64 { sz } else { 1u64 }},\"sha256\":${std.json.encode(sha)},\"code\":null,\"checkedAt\":${now_ms},\"message\":\"already installed\"}\n")
+            } else if art_opt is .Some(art) && is_direct_artifact_url(art.url) {
+                let dl_res: Result<StartDownloadResponse, huiyu_net_ffi.NetError> = try {
+                    Result.Ok(NetDownloadService.start(StartDownloadRequest {
+                        url: art.url.clone(),
+                        dest_path: target_path.clone(),
+                        part_path: "${target_path}.part",
+                        expected_sha256: art.sha256.clone(),
+                        expected_bytes: art.expected_bytes,
+                        allow_loopback_http: false,
+                    })?)
+                } catch {
+                    e => Result.Err(e)
+                }
+                match dl_res {
+                    .Ok(dl) => {
+                        st.next_seq += 1u64
+                        let tid = make_uuid_v4_like(st.next_seq, now_ms)
+                        st.current_task = .Some(ResourceTaskState {
+                            id: tid.clone(),
+                            action: "download",
+                            release_id: .Some(mid.clone()),
+                            net_job_id: .Some(dl.job_id.clone()),
+                            state: "running",
+                            phase: "downloading",
+                            bytes: 0u64,
+                            total: art.expected_bytes,
+                            started_at: now_ms,
+                            finished_at: 0i64,
+                            error_code: .None,
+                            error_msg: .None,
+                        })
+                        out.push_str("{\"type\":\"result\",\"modelId\":${std.json.encode(mid)},\"path\":${std.json.encode(target_path)},\"state\":\"queued\",\"taskId\":${std.json.encode(tid)},\"netJobId\":${std.json.encode(dl.job_id)},\"eventsUrl\":${std.json.encode(dl.events_url)},\"checkedAt\":${now_ms},\"message\":\"resumable WinHTTP download started\"}\n")
+                    }
+                    .Err(e) => {
+                        out.push_str("{\"type\":\"result\",\"modelId\":${std.json.encode(mid)},\"path\":${std.json.encode(target_path)},\"state\":\"failed\",\"bytes\":null,\"sha256\":null,\"code\":${std.json.encode(e.code)},\"checkedAt\":${now_ms},\"message\":${std.json.encode(e.message)}}\n")
+                    }
+                }
             } else {
-                out.push_str("{\"type\":\"result\",\"modelId\":${std.json.encode(mid)},\"path\":${std.json.encode(target_path)},\"state\":\"failed\",\"bytes\":null,\"sha256\":null,\"code\":\"USE_RESOURCES_TASKS_FOR_ASYNC_DOWNLOAD\",\"checkedAt\":${now_ms},\"message\":\"use /api/resources/tasks for resumable async download\"}\n")
+                out.push_str("{\"type\":\"result\",\"modelId\":${std.json.encode(mid)},\"path\":${std.json.encode(target_path)},\"state\":\"failed\",\"bytes\":null,\"sha256\":null,\"code\":\"DOWNLOAD_SOURCE_UNAVAILABLE\",\"checkedAt\":${now_ms},\"message\":\"resource has no direct artifact download URL in manifest\"}\n")
             }
         }
         if route_id == ROUTE_LOCAL_SETUP_DOWNLOAD_BATCH {
@@ -618,6 +750,104 @@ pub layer ResourceSetupService.Live: ResourceSetupService needs { std.sys.Env, s
             resource_setup_dispatch(mut st, route_id, param0, query, body)
         }
     }
+
+    fn latest_operation_json() -> str {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(store) { mut st =>
+            sync_resource_task(mut st, now_ms)
+            if st.operations.is_empty() {
+                "null"
+            } else {
+                std.json.encode(st.operations[st.operations.len() - 1u64])
+            }
+        }
+    }
+
+    fn dismiss_operation(op_id: Option<str>) -> bool {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(store) { mut st =>
+            sync_resource_task(mut st, now_ms)
+            if st.operations.is_empty() {
+                return false
+            }
+            let last_idx = st.operations.len() - 1u64
+            let last_id = st.operations[last_idx].id.clone()
+            let last_status = st.operations[last_idx].status.clone()
+            if last_status == "running" {
+                return false
+            }
+            if op_id is .Some(want) {
+                if !want.is_empty() && last_id != want {
+                    return false
+                }
+            }
+            let kept = Vec.with_capacity<huiyu_resources_core.OperationJournalEntry>(last_idx)
+            for i in 0u64..last_idx {
+                kept.push(st.operations[i].clone())
+            }
+            st.operations = kept
+            if st.current_task is .Some(t) {
+                if t.id == last_id {
+                    st.current_task = .None
+                }
+            }
+            true
+        }
+    }
+
+    fn start_catalog_download(
+        resource_id: str,
+        url_override: Option<str>,
+        dest_override: Option<str>,
+        expected_sha: str,
+        expected_bytes: u64,
+        allow_loopback: bool,
+    ) -> http.Response {
+        let url_field = match url_override {
+            .Some(u) => ",\"url\":${std.json.encode(u)}"
+            .None => ""
+        }
+        let dest_field = match dest_override {
+            .Some(d) => ",\"destPath\":${std.json.encode(d)}"
+            .None => ""
+        }
+        let payload = "{\"action\":\"download\",\"resourceId\":${std.json.encode(resource_id)},\"sha256\":${std.json.encode(expected_sha)},\"expectedBytes\":${expected_bytes},\"allowLoopbackHttp\":${allow_loopback}${url_field}${dest_field}}"
+        std.sync.Shared.with_mutex(store) { mut st =>
+            resource_setup_dispatch(mut st, ROUTE_RES_TASKS_POST, "", "", std.bytes.of_str(payload))
+        }
+    }
+
+    fn record_operation(
+        kind: str,
+        target: str,
+        status: str,
+        phase: str,
+        message: str,
+        err_code: Option<str>,
+        err_msg: Option<str>,
+    ) -> str {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        std.sync.Shared.with_mutex(store) { mut st =>
+            st.next_seq += 1u64
+            let id = make_uuid_v4_like(st.next_seq, now_ms)
+            let finished = if status == "running" { 0i64 } else { now_ms }
+            let entry = huiyu_resources_core.OperationJournalEntry {
+                id: id.clone(),
+                kind: kind.clone(),
+                target: target.clone(),
+                status: status.clone(),
+                phase: phase.clone(),
+                message: message.clone(),
+                started_at: now_ms,
+                updated_at: now_ms,
+                finished_at: finished,
+                error_code: err_code.clone(),
+                error_message: err_msg.clone(),
+            }
+            st.operations.push(entry.clone())
+            std.json.encode(entry)
+        }
+    }
 }
 
 pub fn register_resource_setup_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
@@ -627,7 +857,7 @@ pub fn register_resource_setup_routes(mut b: http.RouterBuilder) fails { http.Ro
     b.add(.Post, "/api/resources/tasks/{id}/cancel", ROUTE_RES_TASK_CANCEL)?
     b.add_stream(.Get, "/api/resources/tasks/{id}/events", ROUTE_RES_TASK_EVENTS)?
     b.add(.Post, "/api/resources/verify-minisign", ROUTE_RES_VERIFY_MINISIGN)?
-    b.add(.Post, "/api/resources/extract-7z", ROUTE_RES_EXTRACT_7Z)?
+    b.add_with_plan(.Post, "/api/resources/extract-7z", ROUTE_RES_EXTRACT_7Z, http.BodyPlan.Worker {})?
     b.add(.Get, "/api/first-run/plan", ROUTE_FIRSTRUN_PLAN)?
     b.add(.Post, "/api/first-run/media-index", ROUTE_FIRSTRUN_MEDIA_INDEX)?
     b.add(.Get, "/api/first-run/queue", ROUTE_FIRSTRUN_QUEUE_GET)?

@@ -1395,11 +1395,9 @@ pub fn register_workspace_routes(mut b: http.RouterBuilder) fails { http.RouteCo
     b.add(.Get, "/api/workspace/storage-diagnostics/duplicates", ROUTE_WS_DUP_SCAN_GET)?
     b.add(.Post, "/api/workspace/storage-diagnostics/duplicates", ROUTE_WS_DUP_SCAN_POST)?
     b.add(.Get, "/api/maintenance/character-art", ROUTE_STUDIO_CHAR_ART)?
-    b.add(.Get, "/api/status", ROUTE_STUDIO_CONTROL_STATUS)?
     b.add(.Get, "/api/live2d-status", ROUTE_STUDIO_LIVE2D_STATUS)?
     b.add(.Get, "/api/sd-status", ROUTE_STUDIO_SD_STATUS)?
     b.add(.Get, "/api/generation/status", ROUTE_STUDIO_GEN_STATUS)?
-    b.add(.Get, "/api/logs", ROUTE_STUDIO_LOGS)?
     b.add(.Get, "/api/control/config", ROUTE_STUDIO_CONTROL_CONFIG)?
 }
 

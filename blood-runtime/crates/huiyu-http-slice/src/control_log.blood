@@ -1,0 +1,113 @@
+namespace huiyu_http_slice
+
+// Structured in-memory ring-buffer control log service backing `GET /api/logs`.
+// Capacity capped at 500 entries so long-running sessions never grow unboundedly.
+
+const CONTROL_LOG_CAPACITY: u64 = 500u64
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+pub struct ControlLogEntry {
+    pub seq: u64
+    pub ts: i64
+    pub level: str
+    pub source: str
+    pub message: str
+}
+
+priv struct ControlLogStore {
+    pub next_seq: u64
+    pub entries: Vec<ControlLogEntry>
+}
+
+priv fn new_control_log_shared() -> std.sync.Shared<std.sync.Mutex<ControlLogStore>> needs { std.sys.Clock } {
+    let now_ms = std.time.wall_ns() / 1_000_000i64
+    let init: Vec<ControlLogEntry> = [
+        ControlLogEntry {
+            seq: 1u64,
+            ts: now_ms,
+            level: "info",
+            source: "runtime",
+            message: "Blood native runtime initialized",
+        },
+    ]
+    std.sync.Shared.new_mutex(ControlLogStore {
+        next_seq: 2u64,
+        entries: init,
+    })
+}
+
+priv fn release_control_log_shared(move shared: std.sync.Shared<std.sync.Mutex<ControlLogStore>>) {
+    std.sync.Shared.release_mutex(move shared)
+}
+
+pub service ControlLogService {
+    fn push(level: str, source: str, message: str)
+    fn snapshot_json(limit: u64, level_filter: Option<str>, since_seq: u64, op_json: str) -> str
+    fn total_count() -> u64
+}
+
+pub layer ControlLogService.Live: ControlLogService needs { std.sys.Clock } {
+    let store: std.sync.Shared<std.sync.Mutex<ControlLogStore>> = new_control_log_shared()
+    defer release_control_log_shared(move store)
+
+    fn push(level: str, source: str, message: str) {
+        let now_ms = std.time.wall_ns() / 1_000_000i64
+        let clean_lvl = if level == "error" || level == "warn" || level == "debug" { level.clone() } else { "info" }
+        std.sync.Shared.with_mutex(store) { mut st =>
+            let seq = st.next_seq
+            st.next_seq = seq + 1u64
+            st.entries.push(ControlLogEntry {
+                seq,
+                ts: now_ms,
+                level: clean_lvl,
+                source: source.clone(),
+                message: message.clone(),
+            })
+            if st.entries.len() > CONTROL_LOG_CAPACITY {
+                let drop_n = st.entries.len() - CONTROL_LOG_CAPACITY
+                let trimmed = Vec.with_capacity<ControlLogEntry>(CONTROL_LOG_CAPACITY)
+                for i in drop_n..st.entries.len() {
+                    trimmed.push(st.entries[i].clone())
+                }
+                st.entries = trimmed
+            }
+        }
+    }
+
+    fn snapshot_json(limit: u64, level_filter: Option<str>, since_seq: u64, op_json: str) -> str {
+        let lim = if limit == 0u64 { 200u64 } else if limit > CONTROL_LOG_CAPACITY { CONTROL_LOG_CAPACITY } else { limit }
+        std.sync.Shared.with_mutex(store) { st =>
+            let matched = Vec.new<ControlLogEntry>()
+            for i in 0u64..st.entries.len() {
+                let e = st.entries[i]
+                if e.seq <= since_seq { continue }
+                if level_filter is .Some(lf) {
+                    if !lf.is_empty() && e.level != lf { continue }
+                }
+                matched.push(e.clone())
+            }
+            let total = st.entries.len()
+            let start = if matched.len() > lim { matched.len() - lim } else { 0u64 }
+            let out = std.bytes.Bytes.with_capacity(512u64)
+            out.push_str("{\"ok\":true,\"logs\":[")
+            let emitted: u64 = 0u64
+            for i in start..matched.len() {
+                if emitted > 0u64 { out.push_byte(',') }
+                out.push_str(std.json.encode(matched[i]))
+                emitted += 1u64
+            }
+            let op_part = if op_json.trim().is_empty() { "null" } else { op_json }
+            out.push_str("],\"total\":")
+            out.push_u64(total)
+            out.push_str(",\"operation\":")
+            out.push_str(op_part)
+            out.push_byte('}')
+            out.to_str() catch { std.Malformed { .. } => "{\"ok\":true,\"logs\":[],\"total\":0,\"operation\":null}" }
+        }
+    }
+
+    fn total_count() -> u64 {
+        std.sync.Shared.with_mutex(store) { st => st.entries.len() }
+    }
+}

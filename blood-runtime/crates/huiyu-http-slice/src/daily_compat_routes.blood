@@ -40,6 +40,13 @@ const ROUTE_WS_VIDEO_IMAGES: u32 = 11431u32
 const ROUTE_WS_STORAGE_DIAG_SUMMARY: u32 = 11432u32
 const ROUTE_WS_INTERROGATE: u32 = 11433u32
 const ROUTE_MEDIA_PACKS_SETTINGS: u32 = 11434u32
+const ROUTE_MEDIA_PACKS_INSTALL: u32 = 11435u32
+const ROUTE_MEDIA_PACKS_CANCEL: u32 = 11436u32
+const ROUTE_MEDIA_PACKS_UNINSTALL: u32 = 11437u32
+const ROUTE_CONTROL_STATUS_LIVE: u32 = 11438u32
+const ROUTE_CONTROL_STATUS_ALIAS: u32 = 11439u32
+const ROUTE_CONTROL_LOGS_LIVE: u32 = 11440u32
+const ROUTE_CONTROL_SERVICE_BODY: u32 = 11441u32
 
 const DEFAULT_MEDIA_PACKS_MANIFEST_URL: str = "https://github.com/starplatium1129-stack/huiyu/releases/download/huiyu-assets/media-packs.json"
 
@@ -515,6 +522,10 @@ pub struct InterrogateSetupPlanResp {
     pub model: str
     pub backend: str
     pub model_dir: str
+    pub model_exists: bool
+    pub tags_exists: bool
+    pub ort_ready: bool
+    pub missing: Vec<str>
 }
 
 @derive(std.Json, Eq, Show)
@@ -551,6 +562,11 @@ pub struct DailyCompatState {
     pub models_root_override: str
     pub loras_root_override: str
     pub sd_cpp_loads: u64
+    pub config_loaded: bool
+    pub media_pack_task_id: Option<str>
+    pub media_pack_net_job: Option<str>
+    pub media_pack_target: Option<str>
+    pub media_pack_state: str
 }
 
 priv fn new_daily_compat_state() -> std.sync.Shared<std.sync.Mutex<DailyCompatState>> needs { std.sys.Clock } {
@@ -566,7 +582,58 @@ priv fn new_daily_compat_state() -> std.sync.Shared<std.sync.Mutex<DailyCompatSt
         models_root_override: "",
         loras_root_override: "",
         sd_cpp_loads: 0u64,
+        config_loaded: false,
+        media_pack_task_id: .None,
+        media_pack_net_job: .None,
+        media_pack_target: .None,
+        media_pack_state: "idle",
     })
+}
+
+priv fn dc_ensure_config_loaded(
+    state: view std.sync.Shared<std.sync.Mutex<DailyCompatState>>,
+) needs { WorkspaceEnv, std.sys.Fs } {
+    let already = std.sync.Shared.with_mutex(state) { s => s.config_loaded }
+    if already { return }
+    let cfg = WorkspaceEnv.config()
+    let gw_raw = if !cfg.runtime_root.is_empty() { mp_read_gateway_config_text(cfg.runtime_root) } else { "{}" }
+    let inf_raw = extract_raw_json_field(gw_raw, "inference") ?? "{}"
+    let saved_mode = extract_json_str_field(gw_raw, "mode") ?? "draw"
+    let saved_voice = dc_extract_bool_or(gw_raw, "autoStartVoice", false)
+    let saved_acc = extract_json_str_field(inf_raw, "acceleration") ?? "auto"
+    let saved_mp = extract_json_str_field(inf_raw, "memoryPolicy") ?? "auto"
+    let saved_amp = extract_json_str_field(inf_raw, "adapterMemoryPolicy") ?? "offload"
+    let saved_mr = extract_json_str_field(inf_raw, "modelsRoot") ?? ""
+    let saved_lr = extract_json_str_field(inf_raw, "lorasRoot") ?? ""
+    std.sync.Shared.with_mutex(state) { mut s =>
+        if !s.config_loaded {
+            s.config_loaded = true
+            s.active_mode = if saved_mode == "chat" { "chat" } else { "draw" }
+            s.auto_start_voice = saved_voice
+            if !saved_acc.is_empty() { s.acceleration = saved_acc }
+            if !saved_mp.is_empty() { s.memory_policy = saved_mp }
+            if !saved_amp.is_empty() { s.adapter_memory_policy = saved_amp }
+            if !saved_mr.is_empty() { s.models_root_override = saved_mr }
+            if !saved_lr.is_empty() { s.loras_root_override = saved_lr }
+        }
+    }
+}
+
+priv fn dc_remove_tree(path: str) -> bool needs { std.sys.Fs } {
+    if path.is_empty() || !ws_path_exists(path) { return true }
+    if dc_dir_exists(path) {
+        let entries = dc_list_dir(path)
+        for i in 0u64..entries.len() {
+            let child = std.path.join(path, entries[i].name)
+            let _ = dc_remove_tree(child)
+        }
+    }
+    try {
+        std.sys.Fs.remove(path)?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
 }
 
 priv fn release_daily_compat_state(move s: std.sync.Shared<std.sync.Mutex<DailyCompatState>>) {
@@ -863,14 +930,19 @@ pub service DailyCompatService {
     fn keyframe_status() -> KeyframeStatusWireResp
     fn upload_controlled_image(subdir: str, prefix: str, raw: [u8]) -> Result<ImageRawUploadWire, str>
     fn control_diagnostics() -> ControlDiagnosticsWire
+    fn control_status_json() -> str
+    fn control_logs_json(query: str) -> str
     fn set_preference(auto_start_voice: bool) -> ControlPrefRespWire
-    fn set_mode(mode: str) -> ControlActionOkWire
-    fn service_action(service: str, action: str) -> ControlActionOkWire
+    fn set_mode(mode: str) -> Result<ControlActionOkWire, (u16, str, str)>
+    fn service_action(service: str, action: str) -> Result<ControlActionOkWire, (u16, str, str)>
     fn existing_voice_profiles() -> VoiceProfilesMapResp
     fn speech_input_probe(req: SpeechProbeReqWire) -> SpeechProbeRespWire
     fn interrogate_setup_plan() -> InterrogateSetupPlanResp
     fn media_packs_status() -> MediaPacksStatusResp
     fn media_packs_update_settings(raw_body: str) -> MediaPacksSettingsSaveResp
+    fn media_packs_install(raw_body: str) -> http.Response
+    fn media_packs_cancel() -> http.Response
+    fn media_packs_uninstall(raw_body: str) -> http.Response
     fn media_capability(alias: str) -> MediaCapabilityRespWire
     fn import_workspace_video_image(alias: str) -> Result<ImageRawUploadWire, str>
     fn storage_diag_summary() -> StorageDiagSummaryResp
@@ -878,12 +950,13 @@ pub service DailyCompatService {
 }
 
 pub layer DailyCompatService.Live: DailyCompatService
-    needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, SdRenderService, VoiceService, OrtService }
+    needs { WorkspaceEnv, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, NetDownloadService, SdRenderService, VoiceService, OrtService }
 {
     let state: std.sync.Shared<std.sync.Mutex<DailyCompatState>> = new_daily_compat_state()
     defer release_daily_compat_state(move state)
 
     fn inference_status() -> InferenceStatusWireResp {
+        dc_ensure_config_loaded(state)
         let settings = build_inference_settings(state)
         let models_ok = dc_dir_exists(settings.models_root)
         let loras_ok = dc_dir_exists(settings.loras_root)
@@ -927,6 +1000,7 @@ pub layer DailyCompatService.Live: DailyCompatService
     }
 
     fn inference_save_settings(patch: InferenceSettingsPatchInput) -> InferenceSettingsSaveResp {
+        dc_ensure_config_loaded(state)
         std.sync.Shared.with_mutex(state) { mut s =>
             if patch.acceleration == "auto" || patch.acceleration == "native" || patch.acceleration == "compiled-fused" || patch.acceleration == "sage" {
                 s.acceleration = patch.acceleration.clone()
@@ -945,6 +1019,13 @@ pub layer DailyCompatService.Live: DailyCompatService
             }
         }
         let settings = build_inference_settings(state)
+        let cfg = WorkspaceEnv.config()
+        let persist_root = if !cfg.runtime_root.is_empty() { cfg.runtime_root.clone() } else { cfg.workspace_dir.clone() }
+        if !persist_root.is_empty() {
+            let patch_json = "{\"inference\":{\"engine\":${std.json.encode(settings.engine)},\"videoEngine\":${std.json.encode(settings.video_engine)},\"acceleration\":${std.json.encode(settings.acceleration)},\"memoryPolicy\":${std.json.encode(settings.memory_policy)},\"adapterMemoryPolicy\":${std.json.encode(settings.adapter_memory_policy)},\"modelsRoot\":${std.json.encode(settings.models_root)},\"lorasRoot\":${std.json.encode(settings.loras_root)}}}"
+            let _ = mp_merge_gateway_config(persist_root, patch_json)
+        }
+        ControlLogService.push("info", "control", "Inference settings saved (memoryPolicy=${settings.memory_policy}, acceleration=${settings.acceleration})")
         InferenceSettingsSaveResp {
             ok: true,
             restart_required: false,
@@ -1119,27 +1200,111 @@ pub layer DailyCompatService.Live: DailyCompatService
         }
     }
 
+    fn control_status_json() -> str {
+        dc_ensure_config_loaded(state)
+        let cfg = WorkspaceEnv.config()
+        let (started, cur_mode, auto_voice) = std.sync.Shared.with_mutex(state) { s =>
+            (s.started_ns, s.active_mode.clone(), s.auto_start_voice)
+        }
+        let uptime_s = (std.sys.Clock.now() - started) / 1_000_000_000u64
+        let (mroot, _) = resolve_effective_roots(state)
+        let has_models = dc_dir_exists(mroot) && st_sd_cpp_ready(mroot)
+        let qsnap = SdRenderService.queue_snapshot()
+        let tts_st = VoiceService.get_status()
+        let op_json = ResourceSetupService.latest_operation_json()
+        let persist_root = if !cfg.runtime_root.is_empty() { cfg.runtime_root.clone() } else { cfg.workspace_dir.clone() }
+        let voices_raw = if !persist_root.is_empty() {
+            let gw = mp_read_gateway_config_text(persist_root)
+            extract_raw_json_field(gw, "irodoriVoices")
+                ?? (extract_raw_json_field(gw, "voices") ?? "{}")
+        } else {
+            "{}"
+        }
+        let port_u64 = cfg.port.to_u64()
+        let mode_busy = qsnap.active_model.is_some() || qsnap.prewarming
+        "{\"ok\":true,\"running\":true,\"runtime\":\"blood-native\",\"mode\":${std.json.encode(cur_mode)},\"autoStartVoice\":${auto_voice},\"sdOnline\":${has_models},\"comfyOnline\":false,\"imageProvider\":\"native\",\"nativeRuntimeFilesReady\":${has_models},\"ttsOnline\":${tts_st.online},\"ollamaOnline\":false,\"llama\":{\"online\":false,\"managed\":false,\"host\":\"\"},\"ollamaModels\":[],\"ollamaVram\":0,\"webuiManaged\":false,\"comfyManaged\":false,\"modeBusy\":${mode_busy},\"gpuWaiting\":${qsnap.waiting},\"operation\":${op_json},\"sdHost\":\"\",\"comfyHost\":\"\",\"ttsHost\":\"\",\"ollamaHost\":\"\",\"localLink\":\"http://127.0.0.1:${port_u64}\",\"shareLinkAvailable\":false,\"tunnelStatus\":\"disabled\",\"tunnelManaged\":false,\"tunnelAvailable\":false,\"uptime\":${uptime_s},\"voices\":${voices_raw},\"scripts\":{\"voiceStart\":false,\"voiceStop\":false,\"webui\":false,\"comfy\":false}}"
+    }
+
+    fn control_logs_json(query: str) -> str {
+        let lim = match ws_query_param(query, "limit") {
+            .Some(v) => std.num.parse_u64(v) catch { std.Malformed { .. } => 200u64, std.Overflow { .. } => 200u64 }
+            .None => 200u64
+        }
+        let since = match ws_query_param(query, "since") {
+            .Some(v) => std.num.parse_u64(v) catch { std.Malformed { .. } => 0u64, std.Overflow { .. } => 0u64 }
+            .None => 0u64
+        }
+        let lvl = ws_query_param(query, "level")
+        let op_json = ResourceSetupService.latest_operation_json()
+        ControlLogService.snapshot_json(lim, lvl, since, op_json)
+    }
+
     fn set_preference(auto_start_voice: bool) -> ControlPrefRespWire {
+        dc_ensure_config_loaded(state)
         std.sync.Shared.with_mutex(state) { mut s =>
             s.auto_start_voice = auto_start_voice
         }
+        let cfg = WorkspaceEnv.config()
+        let persist_root = if !cfg.runtime_root.is_empty() { cfg.runtime_root.clone() } else { cfg.workspace_dir.clone() }
+        if !persist_root.is_empty() {
+            let _ = mp_merge_gateway_config(persist_root, "{\"autoStartVoice\":${auto_start_voice}}")
+        }
+        ControlLogService.push("info", "control", "Preference updated: autoStartVoice=${auto_start_voice}")
         ControlPrefRespWire { ok: true, auto_start_voice }
     }
 
-    fn set_mode(mode: str) -> ControlActionOkWire {
-        let clean = if mode == "chat" { "chat" } else { "draw" }
-        std.sync.Shared.with_mutex(state) { mut s =>
-            s.active_mode = clean.clone()
+    fn set_mode(mode: str) -> Result<ControlActionOkWire, (u16, str, str)> {
+        dc_ensure_config_loaded(state)
+        if mode != "draw" && mode != "chat" {
+            return .Err((400u16, "INVALID_MODE", "mode 必须是 draw 或 chat"))
         }
-        ControlActionOkWire { ok: true, message: "mode switched to ${clean}" }
+        std.sync.Shared.with_mutex(state) { mut s =>
+            s.active_mode = mode.clone()
+        }
+        let cfg = WorkspaceEnv.config()
+        let persist_root = if !cfg.runtime_root.is_empty() { cfg.runtime_root.clone() } else { cfg.workspace_dir.clone() }
+        if !persist_root.is_empty() {
+            let _ = mp_merge_gateway_config(persist_root, "{\"mode\":${std.json.encode(mode)}}")
+        }
+        ControlLogService.push("info", "control", "Mode switched to ${mode}")
+        .Ok(ControlActionOkWire { ok: true, message: "mode switched to ${mode}" })
     }
 
-    fn service_action(service: str, action: str) -> ControlActionOkWire {
-        if service == "voice" && (action == "unload" || action == "stop") {
-            let _ = VoiceService.unload()
-            return ControlActionOkWire { ok: true, message: "voice unloaded" }
+    fn service_action(service: str, action: str) -> Result<ControlActionOkWire, (u16, str, str)> {
+        if service == "webui" {
+            return .Err((410u16, "WEBUI_RETIRED", "SD WebUI 托管已退役，请使用原生推理"))
         }
-        ControlActionOkWire { ok: true, message: "service ${service} action ${action} acknowledged (blood-native)" }
+        if service == "llama" || service == "ollama" {
+            return .Err((410u16, "LOCAL_CHAT_RETIRED", "本地聊天模型托管（Llama/Ollama）已退役，聊天统一使用云端 API 体系"))
+        }
+        if service == "comfy" {
+            return .Err((410u16, "COMFY_RETIRED", "旧 ComfyUI 托管已退役，请使用原生 Blood CUDA 推理"))
+        }
+        if service == "voice" {
+            if action == "unload" || action == "stop" {
+                let _ = VoiceService.unload()
+                ControlLogService.push("info", "voice", "Voice engine unloaded via control service")
+                return .Ok(ControlActionOkWire { ok: true, message: "voice unloaded" })
+            }
+            if action == "start" || action == "status" {
+                let vs = VoiceService.get_status()
+                if !vs.available {
+                    return .Err((424u16, "VOICE_NOT_READY", "语音运行库或权重未就绪（phase=${vs.irodori.phase}）"))
+                }
+                ControlLogService.push("info", "voice", "Voice engine verified ready (irodori=${vs.irodori.version})")
+                return .Ok(ControlActionOkWire { ok: true, message: "voice ready (irodori-${vs.irodori.version})" })
+            }
+            return .Err((400u16, "UNSUPPORTED_SERVICE_ACTION", "voice 仅支持 start / stop / unload / status"))
+        }
+        if service == "sd" || service == "inference" {
+            if action == "unload" || action == "stop" {
+                let _ = SdRenderService.unload_session()
+                ControlLogService.push("info", "inference", "SD render session unloaded via control service")
+                return .Ok(ControlActionOkWire { ok: true, message: "inference session unloaded" })
+            }
+            return .Err((400u16, "UNSUPPORTED_SERVICE_ACTION", "inference 仅支持 stop / unload"))
+        }
+        .Err((400u16, "UNSUPPORTED_SERVICE_ACTION", "不支持的服务操作：${service}/${action}"))
     }
 
     fn existing_voice_profiles() -> VoiceProfilesMapResp {
@@ -1174,21 +1339,30 @@ pub layer DailyCompatService.Live: DailyCompatService
     }
 
     fn interrogate_setup_plan() -> InterrogateSetupPlanResp {
-        let (models_root, _) = resolve_effective_roots(state)
-        let pixai_dir = match parent_dir_any(models_root) {
-            .Some(inf_dir) => match parent_dir_any(inf_dir) {
-                .Some(ai_dir) => std.path.join(std.path.join(ai_dir, "PixAI"), "onnx")
-                .None => ""
-            }
-            .None => ""
+        let ppaths = resolve_pixai_model_paths(PixaiPathQuery {})
+        let ort_dir = resolve_ort_runtime_dir("")
+        let model_exists = !ppaths.model_path.is_empty() && dc_file_exists(ppaths.model_path)
+        let tags_exists = !ppaths.tags_path.is_empty() && dc_file_exists(ppaths.tags_path)
+        let ort_ready = !ort_dir.is_empty() && dc_file_exists(std.path.join(ort_dir, "onnxruntime.dll"))
+        let model_dir = if !ppaths.model_path.is_empty() {
+            parent_dir_any(ppaths.model_path) ?? ""
+        } else {
+            ""
         }
-        let ready = !pixai_dir.is_empty() && dc_file_exists(std.path.join(pixai_dir, "model.onnx"))
+        let missing: Vec<str> = []
+        if !model_exists { missing.push("PixAI/onnx/model.onnx") }
+        if !tags_exists { missing.push("PixAI/onnx/tags.json") }
+        if !ort_ready { missing.push("_runners/onnxruntime/onnxruntime.dll") }
         InterrogateSetupPlanResp {
             ok: true,
-            ready,
+            ready: model_exists && tags_exists && ort_ready,
             model: "pixai-tagger-v1.0",
             backend: "webgpu-d3d12",
-            model_dir: pixai_dir,
+            model_dir,
+            model_exists,
+            tags_exists,
+            ort_ready,
+            missing,
         }
     }
 
@@ -1374,6 +1548,130 @@ pub layer DailyCompatService.Live: DailyCompatService
         MediaPacksSettingsSaveResp { ok: true, settings }
     }
 
+    fn media_packs_install(raw_body: str) -> http.Response {
+        let packs = huiyu_workspace_core.extract_str_array_field(raw_body, "packs")
+        if packs.is_empty() {
+            return http.Response.error_json(400u16, "EMPTY_PACKS", "packs 不能为空（支持 portraits / showcase）")
+        }
+        for i in 0u64..packs.len() {
+            if packs[i] != "portraits" && packs[i] != "showcase" {
+                return http.Response.error_json(400u16, "INVALID_PACK_ID", "不支持的媒体包：${packs[i]}")
+            }
+        }
+        let is_busy = std.sync.Shared.with_mutex(state) { mut s =>
+            if s.media_pack_net_job is .Some(jid) {
+                if NetDownloadService.get_status(jid) is .Some(w) {
+                    if w.state == "completed" || w.state == "cancelled" || w.state == "failed" {
+                        s.media_pack_state = w.state.clone()
+                        s.media_pack_net_job = .None
+                        false
+                    } else {
+                        true
+                    }
+                } else {
+                    s.media_pack_net_job = .None
+                    false
+                }
+            } else {
+                false
+            }
+        }
+        if is_busy {
+            return http.Response.error_json(409u16, "BUSY", "已有媒体资源包任务正在执行")
+        }
+        let cfg = WorkspaceEnv.config()
+        let mp_root = resolve_media_packs_root(cfg.runtime_root)
+        let _ = ws_try_mkdir(mp_root)
+        let pack_id = packs[0].clone()
+        let custom_url = extract_json_str_field(raw_body, "url") ?? ""
+        let allow_loopback = dc_extract_bool_or(raw_body, "allowLoopbackHttp", false)
+        let sha = extract_json_str_field(raw_body, "sha256") ?? ""
+        let target_url = if !custom_url.is_empty() {
+            custom_url
+        } else {
+            let settings_path = std.path.join(mp_root, "settings.json")
+            let settings_raw = try { std.sys.Fs.read_text(settings_path)? } catch { std.sys.IoError { .. } => "{}", std.Malformed { .. } => "{}" }
+            let murl = extract_json_str_field(settings_raw, "manifestUrl") ?? ""
+            if !murl.is_empty() { murl } else { "" }
+        }
+        if target_url.is_empty() {
+            return http.Response.error_json(424u16, "MEDIA_PACK_MANIFEST_UNAVAILABLE", "未提供离线/远端资源包下载地址（请在 settings 中配置 manifestUrl 或传入 url）")
+        }
+        let dest_dir = std.path.join(mp_root, pack_id)
+        let _ = ws_try_mkdir(dest_dir)
+        let dest_file = std.path.join(dest_dir, "${pack_id}.pack")
+        let dl_res: Result<StartDownloadResponse, huiyu_net_ffi.NetError> = try {
+            Result.Ok(NetDownloadService.start(StartDownloadRequest {
+                url: target_url.clone(),
+                dest_path: dest_file.clone(),
+                part_path: "${dest_file}.part",
+                expected_sha256: sha,
+                expected_bytes: 0u64,
+                allow_loopback_http: allow_loopback,
+            })?)
+        } catch {
+            e => Result.Err(e)
+        }
+        match dl_res {
+            .Ok(dl) => {
+                let tid = "mp-${pack_id}-${std.sys.Clock.now()}"
+                std.sync.Shared.with_mutex(state) { mut s =>
+                    s.media_pack_task_id = .Some(tid.clone())
+                    s.media_pack_net_job = .Some(dl.job_id.clone())
+                    s.media_pack_target = .Some(pack_id.clone())
+                    s.media_pack_state = "running"
+                }
+                ControlLogService.push("info", "media-packs", "Started install download for pack=${pack_id} (job=${dl.job_id})")
+                ws_json_response(202u16, "{\"ok\":true,\"task\":{\"id\":${std.json.encode(tid)},\"packId\":${std.json.encode(pack_id)},\"state\":\"running\",\"netJobId\":${std.json.encode(dl.job_id)},\"eventsUrl\":${std.json.encode(dl.events_url)}}}")
+            }
+            .Err(err) => http.Response.error_json(err.status, err.code, err.message)
+        }
+    }
+
+    fn media_packs_cancel() -> http.Response {
+        let (cancelled, tid_opt) = std.sync.Shared.with_mutex(state) { mut s =>
+            let did = match s.media_pack_net_job {
+                .Some(jid) => NetDownloadService.cancel(jid)
+                .None => false
+            }
+            s.media_pack_net_job = .None
+            if did { s.media_pack_state = "cancelled" }
+            (did, s.media_pack_task_id.clone())
+        }
+        if cancelled {
+            ControlLogService.push("info", "media-packs", "Cancelled active media pack task")
+        }
+        let task_json = match tid_opt {
+            .Some(t) => "{\"id\":${std.json.encode(t)},\"state\":\"cancelled\"}"
+            .None => "null"
+        }
+        ws_json_response(200u16, "{\"ok\":true,\"cancelled\":${cancelled},\"task\":${task_json}}")
+    }
+
+    fn media_packs_uninstall(raw_body: str) -> http.Response {
+        let pack_id = extract_json_str_field(raw_body, "packId") ?? ""
+        if pack_id != "portraits" && pack_id != "showcase" {
+            return http.Response.error_json(400u16, "INVALID_PACK_ID", "仅支持卸载 portraits 或 showcase")
+        }
+        let busy = std.sync.Shared.with_mutex(state) { s => s.media_pack_net_job.is_some() && s.media_pack_state == "running" }
+        if busy {
+            return http.Response.error_json(409u16, "BUSY", "媒体包任务进行中，请先取消")
+        }
+        let cfg = WorkspaceEnv.config()
+        let mp_root = resolve_media_packs_root(cfg.runtime_root)
+        let pack_dir = std.path.join(mp_root, pack_id)
+        let inst_file = std.path.join(pack_dir, "installed.json")
+        if !dc_dir_exists(pack_dir) && !dc_file_exists(inst_file) {
+            return http.Response.error_json(400u16, "PACK_NOT_UNINSTALLABLE", "该媒体包不是可卸载的已下载资源包")
+        }
+        let ok_rm = dc_remove_tree(pack_dir)
+        if !ok_rm {
+            return http.Response.error_json(500u16, "UNINSTALL_FAILED", "删除媒体包目录失败：${pack_dir}")
+        }
+        ControlLogService.push("info", "media-packs", "Uninstalled downloaded media pack: ${pack_id}")
+        ws_json_response(200u16, "{\"ok\":true,\"packId\":${std.json.encode(pack_id)},\"uninstalled\":true}")
+    }
+
     fn media_capability(alias: str) -> MediaCapabilityRespWire {
         let wall = std.sys.Clock.wall()
         let wall_ms: u64 = if wall.ns > 0i64 { (wall.ns / 1_000_000i64).to_u64() } else { 0u64 }
@@ -1470,6 +1768,10 @@ pub fn register_daily_compat_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Post, "/api/control/operation/dismiss", ROUTE_CONTROL_DISMISS_OP)?
     b.add(.Post, "/api/mode", ROUTE_CONTROL_MODE)?
     b.add(.Post, "/api/service/{service}", ROUTE_CONTROL_SERVICE)?
+    b.add(.Post, "/api/control/service", ROUTE_CONTROL_SERVICE_BODY)?
+    b.add(.Get, "/api/status", ROUTE_CONTROL_STATUS_LIVE)?
+    b.add(.Get, "/api/control/status", ROUTE_CONTROL_STATUS_ALIAS)?
+    b.add(.Get, "/api/logs", ROUTE_CONTROL_LOGS_LIVE)?
     b.add(.Post, "/api/start", ROUTE_CONTROL_START)?
     b.add(.Post, "/api/stop", ROUTE_CONTROL_STOP)?
     b.add(.Get, "/api/voice/existing-profiles", ROUTE_VOICE_EXISTING_PROFILES)?
@@ -1480,6 +1782,9 @@ pub fn register_daily_compat_routes(mut b: http.RouterBuilder) fails { http.Rout
     b.add(.Get, "/api/interrogate/setup/plan", ROUTE_INTERROGATE_SETUP_PLAN)?
     b.add(.Get, "/api/media-packs/status", ROUTE_MEDIA_PACKS_STATUS)?
     b.add(.Post, "/api/media-packs/settings", ROUTE_MEDIA_PACKS_SETTINGS)?
+    b.add(.Post, "/api/media-packs/install", ROUTE_MEDIA_PACKS_INSTALL)?
+    b.add(.Post, "/api/media-packs/cancel", ROUTE_MEDIA_PACKS_CANCEL)?
+    b.add(.Post, "/api/media-packs/uninstall", ROUTE_MEDIA_PACKS_UNINSTALL)?
     b.add(.Post, "/api/workspace/media-capabilities", ROUTE_WS_MEDIA_CAPS)?
     b.add(.Post, "/api/workspace/video-images", ROUTE_WS_VIDEO_IMAGES)?
     b.add(.Get, "/api/workspace/storage-diagnostics/summary", ROUTE_WS_STORAGE_DIAG_SUMMARY)?
@@ -1489,8 +1794,8 @@ pub fn register_daily_compat_routes(mut b: http.RouterBuilder) fails { http.Rout
 pub fn handle_daily_compat_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { DailyCompatService, VoiceService, SdRenderService, WorkspaceEnv, std.sys.Fs } {
-    if meta.route_id < 11401u32 || meta.route_id > 11434u32 {
+) -> Option<http.Outcome> needs { DailyCompatService, ResourceSetupService, ControlLogService, VoiceService, SdRenderService, WorkspaceEnv, std.sys.Fs } {
+    if meta.route_id < 11401u32 || meta.route_id > 11442u32 {
         return .None
     }
     if meta.route_id == ROUTE_INF_STATUS || meta.route_id == ROUTE_INF_SETUP_PLAN {
@@ -1557,10 +1862,20 @@ pub fn handle_daily_compat_route(
     if meta.route_id == ROUTE_DIAGNOSTICS {
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.control_diagnostics())))
     }
+    if meta.route_id == ROUTE_CONTROL_STATUS_LIVE || meta.route_id == ROUTE_CONTROL_STATUS_ALIAS {
+        return .Some(.Reply(ws_json_response(200u16, DailyCompatService.control_status_json())))
+    }
+    if meta.route_id == ROUTE_CONTROL_LOGS_LIVE {
+        let q_opt: Option<str> = try { .Some(std.text.from_utf8_slice(req.query())?) } catch { std.Malformed { .. } => .None }
+        let q = q_opt ?? ""
+        return .Some(.Reply(ws_json_response(200u16, DailyCompatService.control_logs_json(q))))
+    }
     if meta.route_id == ROUTE_CONTROL_CONFIG_POST {
         let cfg = WorkspaceEnv.config()
+        let persist_root = if !cfg.runtime_root.is_empty() { cfg.runtime_root.clone() } else { cfg.workspace_dir.clone() }
         let body_str = try { std.text.from_utf8_slice(req.body_bytes())? } catch { std.Malformed { .. } => "{}" }
-        let _ = mp_merge_gateway_config(cfg.runtime_root, body_str)
+        let _ = mp_merge_gateway_config(persist_root, body_str)
+        ControlLogService.push("info", "control", "Gateway config merged to disk")
         return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "config saved" })))
     }
     if meta.route_id == ROUTE_CONTROL_PREF {
@@ -1574,7 +1889,10 @@ pub fn handle_daily_compat_route(
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.set_preference(body.auto_start_voice))))
     }
     if meta.route_id == ROUTE_CONTROL_DISMISS_OP {
-        return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "operation dismissed" })))
+        let body_str = try { std.text.from_utf8_slice(req.body_bytes())? } catch { std.Malformed { .. } => "{}" }
+        let op_id = extract_json_str_field(body_str, "id")
+        let dismissed = ResourceSetupService.dismiss_operation(op_id)
+        return .Some(.Reply(ws_json_response(200u16, "{\"ok\":true,\"dismissed\":${dismissed},\"operation\":null}")))
     }
     if meta.route_id == ROUTE_CONTROL_MODE {
         let body = try {
@@ -1582,26 +1900,35 @@ pub fn handle_daily_compat_route(
             std.json.decode<ControlModeReqWire>(s)?
         } catch {
             std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
-            std.json.Bad { .. } => ControlModeReqWire {}
+            std.json.Bad { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_JSON", "invalid mode json")))
         }
-        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.set_mode(body.mode))))
+        match DailyCompatService.set_mode(body.mode) {
+            .Ok(resp) => return .Some(.Reply(http.Response.json(200u16, resp)))
+            .Err((st, code, msg)) => return .Some(.Reply(http.Response.error_json(st, code, msg)))
+        }
     }
-    if meta.route_id == ROUTE_CONTROL_SERVICE {
-        let svc = req.param(0u64) ?? "unknown"
-        let body = try {
-            let s = std.text.from_utf8_slice(req.body_bytes())?
-            std.json.decode<ControlServiceReqWire>(s)?
-        } catch {
-            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
-            std.json.Bad { .. } => ControlServiceReqWire {}
+    if meta.route_id == ROUTE_CONTROL_SERVICE || meta.route_id == ROUTE_CONTROL_SERVICE_BODY {
+        let body_str = try { std.text.from_utf8_slice(req.body_bytes())? } catch { std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body"))) }
+        let svc = if meta.route_id == ROUTE_CONTROL_SERVICE {
+            req.param(0u64) ?? "unknown"
+        } else {
+            extract_json_str_field(body_str, "service") ?? "unknown"
         }
-        return .Some(.Reply(http.Response.json(200u16, DailyCompatService.service_action(svc, body.action))))
+        let act = extract_json_str_field(body_str, "action") ?? ""
+        match DailyCompatService.service_action(svc, act) {
+            .Ok(resp) => return .Some(.Reply(http.Response.json(200u16, resp)))
+            .Err((st, code, msg)) => return .Some(.Reply(http.Response.error_json(st, code, msg)))
+        }
     }
     if meta.route_id == ROUTE_CONTROL_START {
-        return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "blood runtime active" })))
+        let body_str = try { std.text.from_utf8_slice(req.body_bytes())? } catch { std.Malformed { .. } => "{}" }
+        if !dc_extract_bool_or(body_str, "enableTunnel", true) {
+            return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "公网分享保持关闭" })))
+        }
+        return .Some(.Reply(http.Response.error_json(409u16, "TUNNEL_NOT_CONFIGURED", "尚未配置远程分享隧道（Remote Relay）")))
     }
     if meta.route_id == ROUTE_CONTROL_STOP {
-        return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "stop acknowledged" })))
+        return .Some(.Reply(http.Response.json(200u16, ControlActionOkWire { ok: true, message: "公网分享通道已保持停止" })))
     }
     if meta.route_id == ROUTE_VOICE_EXISTING_PROFILES || meta.route_id == ROUTE_VOICE_PROFILES_LIST {
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.existing_voice_profiles())))
@@ -1664,6 +1991,25 @@ pub fn handle_daily_compat_route(
             std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
         }
         return .Some(.Reply(http.Response.json(200u16, DailyCompatService.media_packs_update_settings(body_str))))
+    }
+    if meta.route_id == ROUTE_MEDIA_PACKS_INSTALL {
+        let body_str = try {
+            std.text.from_utf8_slice(req.body_bytes())?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+        }
+        return .Some(.Reply(DailyCompatService.media_packs_install(body_str)))
+    }
+    if meta.route_id == ROUTE_MEDIA_PACKS_CANCEL {
+        return .Some(.Reply(DailyCompatService.media_packs_cancel()))
+    }
+    if meta.route_id == ROUTE_MEDIA_PACKS_UNINSTALL {
+        let body_str = try {
+            std.text.from_utf8_slice(req.body_bytes())?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8 body")))
+        }
+        return .Some(.Reply(DailyCompatService.media_packs_uninstall(body_str)))
     }
     if meta.route_id == ROUTE_WS_MEDIA_CAPS {
         let body = try {

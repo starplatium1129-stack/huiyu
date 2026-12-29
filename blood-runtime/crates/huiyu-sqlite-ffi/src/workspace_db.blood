@@ -165,6 +165,14 @@ CREATE TABLE IF NOT EXISTS workspace_backups(
   artwork_count INTEGER NOT NULL,
   media_count INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS video_records(
+  kind TEXT NOT NULL,
+  id TEXT NOT NULL,
+  body_json TEXT NOT NULL,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY(kind, id)
+);
 "
 
 @derive(Eq, Show)
@@ -411,7 +419,7 @@ pub fn WorkspaceDb.open(
 
     if is_legacy_v9 {
         ensure_dir_ok(std.path.join(std.path.join(root_dir, "media"), "objects"))?
-        db.exec("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA mmap_size=0; PRAGMA temp_store=MEMORY; CREATE TABLE IF NOT EXISTS workspace_backups(backup_id TEXT PRIMARY KEY, created_at INTEGER NOT NULL, revision INTEGER NOT NULL, path TEXT NOT NULL, artwork_count INTEGER NOT NULL, media_count INTEGER NOT NULL);") catch { e => fail map_sql_err(e) }
+        db.exec("PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA mmap_size=0; PRAGMA temp_store=MEMORY; CREATE TABLE IF NOT EXISTS workspace_backups(backup_id TEXT PRIMARY KEY, created_at INTEGER NOT NULL, revision INTEGER NOT NULL, path TEXT NOT NULL, artwork_count INTEGER NOT NULL, media_count INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS video_records(kind TEXT NOT NULL, id TEXT NOT NULL, body_json TEXT NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY(kind, id));") catch { e => fail map_sql_err(e) }
     } else {
         db.exec(WS_INIT_DDL) catch { e => fail map_sql_err(e) }
     }
@@ -2368,4 +2376,75 @@ pub fn WorkspaceDb.list_active_image_batches(
         }
     }
     out
+}
+
+// --- Persistent Video Studio Records (`video_jobs`, `video_requests`, `video_batches`, `video_drivers`, `studio_projects`) ---
+
+pub fn WorkspaceDb.put_video_record(
+    mut ws: WorkspaceDb,
+    kind: str,
+    id: str,
+    body_json: str,
+    now_ms: i64,
+) needs { Sqlite3Native } fails { WorkspaceDbError } {
+    begin_immediate(mut ws.db)?
+    let committed = false
+    defer if !committed { rollback_quiet(mut ws.db) }
+    let up = ws.db.prepare("INSERT INTO video_records(kind, id, body_json, updated_at) VALUES(?1, ?2, ?3, ?4) ON CONFLICT(kind, id) DO UPDATE SET body_json=excluded.body_json, updated_at=excluded.updated_at") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move up)
+    up.bind_text(1i32, kind) catch { e => fail map_sql_err(e) }
+    up.bind_text(2i32, id) catch { e => fail map_sql_err(e) }
+    up.bind_text(3i32, body_json) catch { e => fail map_sql_err(e) }
+    up.bind_i64(4i32, now_ms) catch { e => fail map_sql_err(e) }
+    let _ = up.step() catch { e => fail map_sql_err(e) }
+    commit_tx(mut ws.db)?
+    committed = true
+}
+
+pub fn WorkspaceDb.get_video_record(
+    mut ws: WorkspaceDb,
+    kind: str,
+    id: str,
+) -> Option<str> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    let s = ws.db.prepare("SELECT body_json FROM video_records WHERE kind = ?1 AND id = ?2") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move s)
+    s.bind_text(1i32, kind) catch { e => fail map_sql_err(e) }
+    s.bind_text(2i32, id) catch { e => fail map_sql_err(e) }
+    if (s.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { return .None }
+    .Some(s.col_text(0i32) catch { e => fail map_sql_err(e) })
+}
+
+pub fn WorkspaceDb.list_video_records(
+    mut ws: WorkspaceDb,
+    kind: str,
+) -> Vec<(str, str)> needs { Sqlite3Native } fails { WorkspaceDbError } {
+    let s = ws.db.prepare("SELECT id, body_json FROM video_records WHERE kind = ?1 ORDER BY updated_at DESC") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move s)
+    s.bind_text(1i32, kind) catch { e => fail map_sql_err(e) }
+    let out: Vec<(str, str)> = []
+    loop {
+        if (s.step() catch { e => fail map_sql_err(e) }) != SQLITE_ROW { break }
+        let id = s.col_text(0i32) catch { e => fail map_sql_err(e) }
+        let body = s.col_text(1i32) catch { e => fail map_sql_err(e) }
+        out.push((id, body))
+    }
+    out
+}
+
+pub fn WorkspaceDb.delete_video_record(
+    mut ws: WorkspaceDb,
+    kind: str,
+    id: str,
+) -> bool needs { Sqlite3Native } fails { WorkspaceDbError } {
+    begin_immediate(mut ws.db)?
+    let committed = false
+    defer if !committed { rollback_quiet(mut ws.db) }
+    let d = ws.db.prepare("DELETE FROM video_records WHERE kind = ?1 AND id = ?2") catch { e => fail map_sql_err(e) }
+    defer SqliteStmt.finalize(move d)
+    d.bind_text(1i32, kind) catch { e => fail map_sql_err(e) }
+    d.bind_text(2i32, id) catch { e => fail map_sql_err(e) }
+    let _ = d.step() catch { e => fail map_sql_err(e) }
+    commit_tx(mut ws.db)?
+    committed = true
+    true
 }

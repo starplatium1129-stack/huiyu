@@ -1029,3 +1029,420 @@ int32_t huiyu_net_dpapi_unprotect(
     LocalFree(out_blob.pbData);
     return written;
 }
+
+// ---------------------------------------------------------------------------
+// 6. Streaming File SHA-256 & Bounded Header Reader (Zero-OOM on Multi-GB Weights)
+// ---------------------------------------------------------------------------
+
+int32_t huiyu_net_sha256_file(
+    const uint8_t *path_ptr, int32_t path_len,
+    uint8_t *out_hex64,
+    uint64_t *out_bytes
+) {
+    if (!path_ptr || path_len <= 0 || !out_hex64) return -1;
+    if (out_bytes) *out_bytes = 0;
+    wchar_t *wpath = utf8_to_wide_alloc((const char *)path_ptr, (size_t)path_len);
+    if (!wpath) return -2;
+
+    DWORD attrs = GetFileAttributesW(wpath);
+    if (attrs == INVALID_FILE_ATTRIBUTES) {
+        free(wpath);
+        return -3; // NOT_FOUND
+    }
+    if ((attrs & FILE_ATTRIBUTE_DIRECTORY) != 0) {
+        free(wpath);
+        return -4; // IS_DIRECTORY
+    }
+
+    HANDLE h = CreateFileW(
+        wpath,
+        GENERIC_READ,
+        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+        NULL,
+        OPEN_EXISTING,
+        FILE_FLAG_SEQUENTIAL_SCAN,
+        NULL
+    );
+    free(wpath);
+    if (h == INVALID_HANDLE_VALUE) {
+        return -5;
+    }
+
+    Sha256Ctx ctx;
+    if (sha256_init(&ctx) != 0) {
+        CloseHandle(h);
+        return -6;
+    }
+
+    const size_t BUF_SZ = 1024 * 1024; // 1 MiB constant memory footprint
+    uint8_t *buf = (uint8_t *)malloc(BUF_SZ);
+    if (!buf) {
+        sha256_abort(&ctx);
+        CloseHandle(h);
+        return -7;
+    }
+
+    uint64_t total = 0;
+    DWORD got = 0;
+    int32_t rc = 0;
+    for (;;) {
+        if (!ReadFile(h, buf, (DWORD)BUF_SZ, &got, NULL)) {
+            rc = -8;
+            break;
+        }
+        if (got == 0) break;
+        if (sha256_update(&ctx, buf, (size_t)got) != 0) {
+            rc = -8;
+            break;
+        }
+        total += (uint64_t)got;
+    }
+    free(buf);
+    CloseHandle(h);
+
+    if (rc != 0) {
+        sha256_abort(&ctx);
+        return rc;
+    }
+
+    char hex[65];
+    if (sha256_finish_hex(&ctx, hex) != 0) return -9;
+    memcpy(out_hex64, hex, 64);
+    if (out_bytes) *out_bytes = total;
+    return 0;
+}
+
+int32_t huiyu_net_read_file_head(
+    const uint8_t *path_ptr, int32_t path_len,
+    uint8_t *out_buf, int32_t cap,
+    uint64_t *out_total_bytes
+) {
+    if (!path_ptr || path_len <= 0 || !out_buf || cap <= 0) return -1;
+    if (out_total_bytes) *out_total_bytes = 0;
+    wchar_t *wpath = utf8_to_wide_alloc((const char *)path_ptr, (size_t)path_len);
+    if (!wpath) return -2;
+
+    DWORD attrs = GetFileAttributesW(wpath);
+    if (attrs == INVALID_FILE_ATTRIBUTES) {
+        free(wpath);
+        return -3; // NOT_FOUND
+    }
+    if ((attrs & FILE_ATTRIBUTE_DIRECTORY) != 0) {
+        free(wpath);
+        return -4; // IS_DIRECTORY
+    }
+
+    HANDLE h = CreateFileW(
+        wpath,
+        GENERIC_READ,
+        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+        NULL,
+        OPEN_EXISTING,
+        FILE_ATTRIBUTE_NORMAL,
+        NULL
+    );
+    free(wpath);
+    if (h == INVALID_HANDLE_VALUE) {
+        return -5;
+    }
+
+    LARGE_INTEGER fsz;
+    if (GetFileSizeEx(h, &fsz) && fsz.QuadPart >= 0) {
+        if (out_total_bytes) *out_total_bytes = (uint64_t)fsz.QuadPart;
+    }
+
+    int32_t total_read = 0;
+    while (total_read < cap) {
+        DWORD want = (DWORD)(cap - total_read);
+        DWORD got = 0;
+        if (!ReadFile(h, out_buf + total_read, want, &got, NULL)) {
+            CloseHandle(h);
+            return -6;
+        }
+        if (got == 0) break;
+        total_read += (int32_t)got;
+    }
+    CloseHandle(h);
+    return total_read;
+}
+
+// ---------------------------------------------------------------------------
+// 7. Non-Blocking Background Subprocess Runner (Kill-On-Close Job, Zero Reactor Block)
+// ---------------------------------------------------------------------------
+
+typedef struct HuiyuExecJob {
+    SRWLOCK lock;
+    HANDLE thread;
+    HANDLE h_job;
+    HANDLE h_proc;
+    HANDLE h_pipe_read;
+    wchar_t *cmd_line;
+    wchar_t *work_dir;
+    uint32_t timeout_ms;
+    uint64_t start_qpc;
+    volatile LONG64 end_qpc;
+    volatile LONG state;      // 0=running, 1=completed(rc==0), 2=failed, 3=cancelled, 4=timeout
+    volatile LONG exit_code;
+    volatile LONG cancelled;
+    char output_buf[16384];
+    size_t output_len;
+} HuiyuExecJob;
+
+static void exec_append_output(HuiyuExecJob *j, const char *data, size_t len) {
+    if (!data || len == 0) return;
+    AcquireSRWLockExclusive(&j->lock);
+    size_t cap = sizeof(j->output_buf) - 1;
+    if (j->output_len < cap) {
+        size_t avail = cap - j->output_len;
+        size_t take = len < avail ? len : avail;
+        memcpy(j->output_buf + j->output_len, data, take);
+        j->output_len += take;
+        j->output_buf[j->output_len] = '\0';
+    }
+    ReleaseSRWLockExclusive(&j->lock);
+}
+
+static DWORD WINAPI exec_worker_proc(LPVOID param) {
+    HuiyuExecJob *j = (HuiyuExecJob *)param;
+
+    SECURITY_ATTRIBUTES sa;
+    memset(&sa, 0, sizeof(sa));
+    sa.nLength = sizeof(sa);
+    sa.bInheritHandle = TRUE;
+
+    HANDLE r_pipe = NULL;
+    HANDLE w_pipe = NULL;
+    if (!CreatePipe(&r_pipe, &w_pipe, &sa, 0)) {
+        exec_append_output(j, "CreatePipe failed", 17);
+        InterlockedExchange(&j->exit_code, -1);
+        InterlockedExchange(&j->state, 2);
+        InterlockedExchange64(&j->end_qpc, (LONG64)qpc_now());
+        return 0;
+    }
+    SetHandleInformation(r_pipe, HANDLE_FLAG_INHERIT, 0);
+
+    HANDLE h_job = CreateJobObjectW(NULL, NULL);
+    if (h_job) {
+        JOBOBJECT_EXTENDED_LIMIT_INFORMATION jeli;
+        memset(&jeli, 0, sizeof(jeli));
+        jeli.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        SetInformationJobObject(h_job, JobObjectExtendedLimitInformation, &jeli, sizeof(jeli));
+    }
+
+    STARTUPINFOW si;
+    PROCESS_INFORMATION pi;
+    memset(&si, 0, sizeof(si));
+    memset(&pi, 0, sizeof(pi));
+    si.cb = sizeof(si);
+    si.dwFlags = STARTF_USESTDHANDLES | STARTF_USESHOWWINDOW;
+    si.wShowWindow = SW_HIDE;
+    si.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
+    si.hStdOutput = w_pipe;
+    si.hStdError = w_pipe;
+
+    BOOL created = CreateProcessW(
+        NULL,
+        j->cmd_line,
+        NULL,
+        NULL,
+        TRUE,
+        CREATE_NO_WINDOW | CREATE_SUSPENDED,
+        NULL,
+        (j->work_dir && j->work_dir[0] != L'\0') ? j->work_dir : NULL,
+        &si,
+        &pi
+    );
+    CloseHandle(w_pipe);
+
+    if (!created) {
+        CloseHandle(r_pipe);
+        if (h_job) CloseHandle(h_job);
+        char msg[128];
+        int n = snprintf(msg, sizeof(msg), "CreateProcessW failed (err=%lu)", (unsigned long)GetLastError());
+        exec_append_output(j, msg, n > 0 ? (size_t)n : 0);
+        InterlockedExchange(&j->exit_code, -2);
+        InterlockedExchange(&j->state, 2);
+        InterlockedExchange64(&j->end_qpc, (LONG64)qpc_now());
+        return 0;
+    }
+
+    if (h_job) {
+        AssignProcessToJobObject(h_job, pi.hProcess);
+    }
+
+    AcquireSRWLockExclusive(&j->lock);
+    j->h_job = h_job;
+    j->h_proc = pi.hProcess;
+    j->h_pipe_read = r_pipe;
+    ReleaseSRWLockExclusive(&j->lock);
+
+    ResumeThread(pi.hThread);
+    CloseHandle(pi.hThread);
+
+    uint64_t deadline_us = j->timeout_ms > 0 ? ((uint64_t)j->timeout_ms * 1000ULL) : 0ULL;
+    int timed_out = 0;
+    char rbuf[4096];
+
+    for (;;) {
+        if (InterlockedCompareExchange(&j->cancelled, 0, 0) != 0) {
+            if (h_job) TerminateJobObject(h_job, 1);
+            else TerminateProcess(pi.hProcess, 1);
+            break;
+        }
+        if (deadline_us > 0 && qpc_diff_us(j->start_qpc, qpc_now()) >= deadline_us) {
+            timed_out = 1;
+            if (h_job) TerminateJobObject(h_job, 1);
+            else TerminateProcess(pi.hProcess, 1);
+            break;
+        }
+
+        DWORD avail = 0;
+        if (PeekNamedPipe(r_pipe, NULL, 0, NULL, &avail, NULL) && avail > 0) {
+            DWORD want = avail < sizeof(rbuf) ? avail : (DWORD)sizeof(rbuf);
+            DWORD got = 0;
+            if (ReadFile(r_pipe, rbuf, want, &got, NULL) && got > 0) {
+                exec_append_output(j, rbuf, (size_t)got);
+            }
+            continue;
+        }
+
+        DWORD wr = WaitForSingleObject(pi.hProcess, 20);
+        if (wr == WAIT_OBJECT_0) {
+            // Drain remaining buffered pipe output
+            for (;;) {
+                DWORD rem = 0;
+                if (!PeekNamedPipe(r_pipe, NULL, 0, NULL, &rem, NULL) || rem == 0) break;
+                DWORD want = rem < sizeof(rbuf) ? rem : (DWORD)sizeof(rbuf);
+                DWORD got = 0;
+                if (!ReadFile(r_pipe, rbuf, want, &got, NULL) || got == 0) break;
+                exec_append_output(j, rbuf, (size_t)got);
+            }
+            break;
+        }
+    }
+
+    DWORD code = 1;
+    GetExitCodeProcess(pi.hProcess, &code);
+    InterlockedExchange(&j->exit_code, (LONG)code);
+
+    AcquireSRWLockExclusive(&j->lock);
+    j->h_proc = NULL;
+    j->h_job = NULL;
+    j->h_pipe_read = NULL;
+    ReleaseSRWLockExclusive(&j->lock);
+
+    CloseHandle(r_pipe);
+    CloseHandle(pi.hProcess);
+    if (h_job) CloseHandle(h_job);
+
+    if (InterlockedCompareExchange(&j->cancelled, 0, 0) != 0) {
+        InterlockedExchange(&j->state, 3);
+    } else if (timed_out) {
+        exec_append_output(j, "\n[timeout]", 10);
+        InterlockedExchange(&j->state, 4);
+    } else if (code == 0) {
+        InterlockedExchange(&j->state, 1);
+    } else {
+        InterlockedExchange(&j->state, 2);
+    }
+    InterlockedExchange64(&j->end_qpc, (LONG64)qpc_now());
+    return 0;
+}
+
+int32_t huiyu_net_exec_start(
+    const uint8_t *cmd_ptr, int32_t cmd_len,
+    const uint8_t *dir_ptr, int32_t dir_len,
+    uint32_t timeout_ms,
+    uint64_t *out_handle
+) {
+    if (!cmd_ptr || cmd_len <= 0 || !out_handle) return -1;
+    *out_handle = 0;
+
+    HuiyuExecJob *j = (HuiyuExecJob *)calloc(1, sizeof(HuiyuExecJob));
+    if (!j) return -2;
+    InitializeSRWLock(&j->lock);
+    j->cmd_line = utf8_to_wide_alloc((const char *)cmd_ptr, (size_t)cmd_len);
+    j->work_dir = (dir_ptr && dir_len > 0) ? utf8_to_wide_alloc((const char *)dir_ptr, (size_t)dir_len) : NULL;
+    if (!j->cmd_line) {
+        free(j->work_dir);
+        free(j);
+        return -3;
+    }
+    j->timeout_ms = timeout_ms;
+    j->start_qpc = qpc_now();
+    j->state = 0;
+
+    j->thread = CreateThread(NULL, 0, exec_worker_proc, j, 0, NULL);
+    if (!j->thread) {
+        free(j->cmd_line);
+        free(j->work_dir);
+        free(j);
+        return -4;
+    }
+    *out_handle = (uint64_t)(uintptr_t)j;
+    return 0;
+}
+
+int32_t huiyu_net_exec_poll(
+    uint64_t handle,
+    uint64_t *out_u64_3,
+    uint8_t *out_text, int32_t text_cap
+) {
+    if (!handle || !out_u64_3) return -1;
+    HuiyuExecJob *j = (HuiyuExecJob *)(uintptr_t)handle;
+    LONG st = InterlockedCompareExchange(&j->state, 0, 0);
+    LONG code = InterlockedCompareExchange(&j->exit_code, 0, 0);
+    LONG64 eq = InterlockedCompareExchange64(&j->end_qpc, 0, 0);
+    uint64_t end_qpc = eq > 0 ? (uint64_t)eq : qpc_now();
+
+    out_u64_3[0] = (uint64_t)st;
+    out_u64_3[1] = (uint64_t)(uint32_t)code;
+    out_u64_3[2] = qpc_diff_us(j->start_qpc, end_qpc) / 1000ULL;
+
+    int32_t written = 0;
+    if (out_text && text_cap > 0) {
+        AcquireSRWLockShared(&j->lock);
+        size_t n = j->output_len;
+        if (n > (size_t)text_cap) n = (size_t)text_cap;
+        if (n > 0) memcpy(out_text, j->output_buf, n);
+        written = (int32_t)n;
+        ReleaseSRWLockShared(&j->lock);
+    }
+    return written;
+}
+
+int32_t huiyu_net_exec_cancel(uint64_t handle) {
+    if (!handle) return 0;
+    HuiyuExecJob *j = (HuiyuExecJob *)(uintptr_t)handle;
+    InterlockedExchange(&j->cancelled, 1);
+    AcquireSRWLockShared(&j->lock);
+    if (j->h_job) {
+        TerminateJobObject(j->h_job, 1);
+    } else if (j->h_proc) {
+        TerminateProcess(j->h_proc, 1);
+    }
+    ReleaseSRWLockShared(&j->lock);
+    return 1;
+}
+
+int32_t huiyu_net_exec_wait(uint64_t handle, uint32_t timeout_ms) {
+    if (!handle) return 1;
+    HuiyuExecJob *j = (HuiyuExecJob *)(uintptr_t)handle;
+    if (!j->thread) return 1;
+    DWORD r = WaitForSingleObject(j->thread, timeout_ms);
+    return r == WAIT_OBJECT_0 ? 1 : 0;
+}
+
+void huiyu_net_exec_close(uint64_t handle) {
+    if (!handle) return;
+    HuiyuExecJob *j = (HuiyuExecJob *)(uintptr_t)handle;
+    huiyu_net_exec_cancel(handle);
+    if (j->thread) {
+        WaitForSingleObject(j->thread, 5000);
+        CloseHandle(j->thread);
+        j->thread = NULL;
+    }
+    free(j->cmd_line);
+    free(j->work_dir);
+    free(j);
+}

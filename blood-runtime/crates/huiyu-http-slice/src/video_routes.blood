@@ -843,8 +843,8 @@ pub layer VideoService.Live: VideoService
 pub fn register_video_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
     b.add(.Get, "/api/video/status", ROUTE_VIDEO_STATUS)?
     b.add(.Post, "/api/video/probe", ROUTE_VIDEO_PROBE)?
-    b.add(.Post, "/api/video/export", ROUTE_VIDEO_EXPORT)?
-    b.add(.Post, "/api/video/concat", ROUTE_VIDEO_CONCAT)?
+    b.add_with_plan(.Post, "/api/video/export", ROUTE_VIDEO_EXPORT, http.BodyPlan.Worker {})?
+    b.add_with_plan(.Post, "/api/video/concat", ROUTE_VIDEO_CONCAT, http.BodyPlan.Worker {})?
     b.add(.Post, "/api/video/last-frame", ROUTE_VIDEO_LAST_FRAME)?
     b.add(.Post, "/api/video/prompt/preview", ROUTE_VIDEO_PROMPT_PREVIEW)?
     b.add(.Post, "/api/video/images/raw", ROUTE_VIDEO_UPLOAD_RAW)?

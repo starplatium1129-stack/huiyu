@@ -35,9 +35,29 @@ priv linear struct PendingOrtOffload {
     pub onnx_model_path: str
 }
 
+@derive(Copy)
+priv enum OffloadExecKind {
+    Extract7z
+    VideoExport
+}
+
+priv linear struct PendingExecOffload {
+    pub conn: http.ConnId
+    pub kind: OffloadExecKind
+    pub exec_handle: u64
+    pub lease: Option<huiyu_gpu_ffi.VramLease>
+    pub dest_dir: str
+    pub entries: Vec<str>
+    pub out_path: str
+    pub tmp_list_path: str
+    pub encoder_name: str
+    pub fast_copy: bool
+}
+
 priv linear struct OrtOffloadStore {
     pub wake: Option<http.OffloadWake>
     pub pending: Vec<PendingOrtOffload>
+    pub pending_exec: Vec<PendingExecOffload>
     pub ready: Vec<http.OffloadResult<http.Outcome>>
 }
 
@@ -45,15 +65,16 @@ priv fn new_ort_offload_shared() -> std.sync.Shared<std.sync.Mutex<OrtOffloadSto
     std.sync.Shared.new_mutex<OrtOffloadStore>(OrtOffloadStore {
         wake: .None,
         pending: Vec.new_linear<PendingOrtOffload>(),
+        pending_exec: Vec.new_linear<PendingExecOffload>(),
         ready: [],
     })
 }
 
 priv fn release_ort_offload_shared(
     move shared: std.sync.Shared<std.sync.Mutex<OrtOffloadStore>>,
-) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime } {
+) needs { huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime } {
     std.sync.Shared.release_mutex_with(move shared) { move st =>
-        let OrtOffloadStore { wake, pending, ready: _ } = st
+        let OrtOffloadStore { wake, pending, pending_exec, ready: _ } = st
         match wake {
             .Some(w) => http.OffloadWake.release(move w)
             .None => {}
@@ -62,6 +83,14 @@ priv fn release_ort_offload_shared(
             let PendingOrtOffload { ort_job_id, lease, .. } = p
             let _ = huiyu_ort_ffi.OrtRuntime.cancel_async(ort_job_id)
             huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+        Vec.drain_with(move pending_exec) { move pe =>
+            let PendingExecOffload { exec_handle, lease, .. } = pe
+            huiyu_net_ffi.NetRuntime.exec_close(exec_handle)
+            match lease {
+                .Some(l) => huiyu_gpu_ffi.VramLease.release(move l)
+                .None => {}
+            }
         }
     }
 }
@@ -672,38 +701,332 @@ pub service OrtOffloadService {
     fn tick_poll()
 }
 
-priv fn poll_pending_offloads_locked(
-    mut st: OrtOffloadStore,
-) -> bool needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, OrtService } {
-    if st.pending.len() == 0u64 {
-        return false
+priv fn is_offload_exec_route(route_id: u32) -> bool {
+    route_id == ROUTE_RES_EXTRACT_7Z || route_id == ROUTE_VIDEO_EXPORT || route_id == ROUTE_VIDEO_CONCAT
+}
+
+priv fn quote_win_arg(s: str) -> str {
+    let escaped = s.replace("\"", "\\\"")
+    "\"${escaped}\""
+}
+
+priv fn submit_offload_exec_route(
+    conn: http.ConnId,
+    meta: http.RequestMeta,
+    mut req: http.Request,
+) -> Result<PendingExecOffload, http.Response> needs {
+    WorkspaceEnv,
+    std.sys.Fs,
+    std.sys.Process,
+    std.sys.Clock,
+    huiyu_gpu_ffi.GpuRuntime,
+    huiyu_net_ffi.NetRuntime,
+    VideoService,
+} {
+    let body_str = try {
+        std.text.from_utf8_slice(req.body_bytes())?
+    } catch {
+        std.Malformed { .. } => return .Err(http.Response.error_json(400u16, "BAD_UTF8", "invalid utf-8"))
     }
-    let old = std.mem.replace(mut st.pending, Vec.new_linear<PendingOrtOffload>())
-    let kept = Vec.new_linear<PendingOrtOffload>()
-    let completed_any = false
-    Vec.drain_with(move old) { move item =>
-        let poll = huiyu_ort_ffi.OrtRuntime.poll_async(item.ort_job_id)
-        if poll.state.is_terminal() {
-            let PendingOrtOffload {
-                conn, kind, ort_job_id, lease, width, height, threshold,
-                out_png_path, tags_path, phrases, vocab_size, onnx_model_path,
-            } = item
-            huiyu_gpu_ffi.VramLease.release(move lease)
-            let resp = build_completed_offload_reply(
-                kind, ort_job_id, poll, width, height, threshold,
-                out_png_path, tags_path, phrases, vocab_size, onnx_model_path,
-            )
-            st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
-            completed_any = true
+    if meta.route_id == ROUTE_RES_EXTRACT_7Z {
+        let .Some(archive_path) = extract_json_str_field(body_str, "archivePath") else {
+            return .Err(http.Response.error_json(400u16, "MISSING_ARCHIVE_PATH", "missing archivePath"))
+        }
+        let .Some(dest_dir) = extract_json_str_field(body_str, "destDir") else {
+            return .Err(http.Response.error_json(400u16, "MISSING_DEST_DIR", "missing destDir"))
+        }
+        if !ws_path_exists(archive_path) {
+            return .Err(http.Response.error_json(400u16, "ARCHIVE_NOT_FOUND", "archive extraction rejected: ARCHIVE_NOT_FOUND"))
+        }
+        // Phase 1: fast tar -tf listing + ZipSlip/7zSlip security audit before launching async extract
+        let list_cmd = std.sys.command("tar")
+        list_cmd.args.push("-tf")
+        list_cmd.args.push(archive_path.clone())
+        let list_out = try {
+            std.sys.Process.run(list_cmd)?
+        } catch {
+            std.sys.IoError { .. } => return .Err(http.Response.error_json(400u16, "ARCHIVE_LIST_IO_ERROR", "archive listing io error"))
+            std.sys.Nonzero { .. } => return .Err(http.Response.error_json(400u16, "ARCHIVE_LIST_FAILED", "archive listing failed"))
+        }
+        let lines = list_out.stdout.lines()
+        let entries = match huiyu_resources_core.audit_archive_listing(lines.view_of(), 4096u64) {
+            .Ok(e) => e
+            .Err(code) => return .Err(http.Response.error_json(400u16, code, "archive extraction rejected: ${code}"))
+        }
+        let _ = ws_try_mkdir(dest_dir)
+        let cmd_line = "tar -xf ${quote_win_arg(archive_path)} -C ${quote_win_arg(dest_dir)}"
+        let h = try {
+            huiyu_net_ffi.NetRuntime.exec_start(cmd_line, "", 300000u32)?
+        } catch {
+            huiyu_net_ffi.NetError { message, .. } => return .Err(http.Response.error_json(503u16, "ARCHIVE_EXTRACT_START_FAILED", message))
+        }
+        return .Ok(PendingExecOffload {
+            conn,
+            kind: .Extract7z,
+            exec_handle: h,
+            lease: .None,
+            dest_dir,
+            entries,
+            out_path: "",
+            tmp_list_path: "",
+            encoder_name: "",
+            fast_copy: false,
+        })
+    }
+
+    // Async non-blocking FFmpeg NVENC / stream-copy export & concat (`POST /api/video/{export,concat}`)
+    let parsed = try {
+        std.json.decode<VideoExportRequestWire>(body_str)?
+    } catch {
+        std.json.Bad { .. } => return .Err(http.Response.error_json(400u16, "BAD_JSON", "invalid export json"))
+    }
+    let st = VideoService.get_status()
+    if !st.ffmpeg_available {
+        return .Err(http.Response.error_json(400u16, "VIDEO_EXPORT_FAILED", "FFMPEG_NOT_FOUND: ffmpeg executable not available in PATH"))
+    }
+    let cfg = WorkspaceEnv.config()
+    let now_ns = std.sys.Clock.now()
+    let out_dir = if !cfg.workspace_dir.is_empty() {
+        std.path.join(cfg.workspace_dir, "exports")
+    } else {
+        "runtime\\tmp"
+    }
+    let _ = ws_try_mkdir(out_dir)
+    let out_path = if !parsed.output_path.trim().is_empty() {
+        parsed.output_path.trim()
+    } else {
+        std.path.join(out_dir, "blood-export-${now_ns}.mp4")
+    }
+    let use_nvenc = parsed.prefer_nvenc && st.nvenc_available
+    let encoder_name = if use_nvenc { "h264_nvenc" } else { "libx264" }
+    let fast_copy = false
+    let tmp_list_path = ""
+    let cmd_line = ""
+
+    if !parsed.clip_paths.is_empty() {
+        let sigs = Vec.new<huiyu_media_core.Mp4Sig>()
+        let all_probed = true
+        for i in 0u64..parsed.clip_paths.len() {
+            let p = parsed.clip_paths[i].clone()
+            if !dc_file_exists(p) {
+                return .Err(http.Response.error_json(400u16, "VIDEO_EXPORT_FAILED", "CLIP_NOT_FOUND: ${p}"))
+            }
+            let b_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(p)?) } catch { std.sys.IoError { .. } => .None }
+            match b_opt {
+                .Some(bs) => match huiyu_media_core.probe_mp4_bytes(bs.view_of()) {
+                    .Some(sig) => sigs.push(sig)
+                    .None => { all_probed = false }
+                }
+                .None => { all_probed = false }
+            }
+        }
+        fast_copy = all_probed && clips_match_for_fast_copy(sigs.view_of())
+        tmp_list_path = std.path.join(out_dir, "concat-${now_ns}.txt")
+        let list_buf = std.bytes.Bytes.new()
+        for i in 0u64..parsed.clip_paths.len() {
+            let escaped = parsed.clip_paths[i].replace("'", "'\\''")
+            list_buf.push_str("file '${escaped}'\n")
+        }
+        let list_txt = list_buf.to_str() ?? ""
+        let wrote = try { std.sys.write_text(tmp_list_path, list_txt)?; true } catch { std.sys.IoError { .. } => false }
+        if !wrote {
+            return .Err(http.Response.error_json(400u16, "VIDEO_EXPORT_FAILED", "CONCAT_LIST_WRITE_FAILED"))
+        }
+        let codec_flags = if fast_copy {
+            encoder_name = "copy"
+            "-c copy"
+        } else if use_nvenc {
+            "-c:v h264_nvenc -preset p6 -cq 24 -bf 0 -pix_fmt yuv420p"
         } else {
-            kept.push_linear(move item)
+            "-c:v libx264 -preset veryfast -crf 22 -bf 0 -pix_fmt yuv420p"
+        }
+        cmd_line = "ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i ${quote_win_arg(tmp_list_path)} ${codec_flags} -use_editlist 0 -movflags +faststart ${quote_win_arg(out_path)}"
+    } else {
+        let w = if parsed.width < 64u64 { 640u64 } else if parsed.width > 3840u64 { 3840u64 } else { (parsed.width / 2u64) * 2u64 }
+        let h = if parsed.height < 64u64 { 360u64 } else if parsed.height > 2160u64 { 2160u64 } else { (parsed.height / 2u64) * 2u64 }
+        let fps = if parsed.fps == 0u64 { 24u64 } else if parsed.fps > 120u64 { 120u64 } else { parsed.fps }
+        let dur = if parsed.duration_sec == 0u64 { 2u64 } else if parsed.duration_sec > 60u64 { 60u64 } else { parsed.duration_sec }
+        let input_flags = if !parsed.image_path.trim().is_empty() && dc_file_exists(parsed.image_path.trim()) {
+            "-loop 1 -i ${quote_win_arg(parsed.image_path.trim())} -t ${dur} -r ${fps} -vf ${quote_win_arg("scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2,format=yuv420p")}"
+        } else if parsed.test_pattern {
+            "-f lavfi -i ${quote_win_arg("testsrc2=size=${w}x${h}:rate=${fps}:duration=${dur}")}"
+        } else {
+            return .Err(http.Response.error_json(400u16, "VIDEO_EXPORT_FAILED", "VIDEO_EXPORT_INPUT_MISSING: provide clipPaths, imagePath, or testPattern=true"))
+        }
+        let codec_flags = if use_nvenc {
+            "-c:v h264_nvenc -preset p6 -cq 24 -bf 0 -pix_fmt yuv420p"
+        } else {
+            "-c:v libx264 -preset veryfast -crf 22 -bf 0 -pix_fmt yuv420p"
+        }
+        cmd_line = "ffmpeg -y -hide_banner -loglevel error ${input_flags} ${codec_flags} -use_editlist 0 -movflags +faststart ${quote_win_arg(out_path)}"
+    }
+
+    let need_lease = !fast_copy && use_nvenc
+    let lease_opt: Option<huiyu_gpu_ffi.VramLease> = if need_lease {
+        let l = try {
+            huiyu_gpu_ffi.GpuRuntime.acquire_lease(.Upscaler, NVENC_VRAM_RESERVE_BYTES)?
+        } catch {
+            huiyu_gpu_ffi.GpuError { message, .. } => {
+                if !tmp_list_path.is_empty() { let _ = try { std.sys.Fs.remove(tmp_list_path)?; true } catch { std.sys.IoError { .. } => false } }
+                return .Err(http.Response.error_json(400u16, "VIDEO_EXPORT_FAILED", "NVENC_VRAM_LEASE_FAILED: ${message}"))
+            }
+        }
+        .Some(move l)
+    } else {
+        .None
+    }
+    let h = try {
+        huiyu_net_ffi.NetRuntime.exec_start(cmd_line, "", 300000u32)?
+    } catch {
+        huiyu_net_ffi.NetError { message, .. } => {
+            match move lease_opt {
+                .Some(l) => huiyu_gpu_ffi.VramLease.release(move l)
+                .None => {}
+            }
+            if !tmp_list_path.is_empty() { let _ = try { std.sys.Fs.remove(tmp_list_path)?; true } catch { std.sys.IoError { .. } => false } }
+            return .Err(http.Response.error_json(500u16, "VIDEO_EXPORT_FAILED", message))
         }
     }
-    let prev_empty = std.mem.replace(mut st.pending, move kept)
-    Vec.drain_with(move prev_empty) { move p =>
-        let PendingOrtOffload { ort_job_id, lease, .. } = p
-        let _ = huiyu_ort_ffi.OrtRuntime.cancel_async(ort_job_id)
-        huiyu_gpu_ffi.VramLease.release(move lease)
+    .Ok(PendingExecOffload {
+        conn,
+        kind: .VideoExport,
+        exec_handle: h,
+        lease: move lease_opt,
+        dest_dir: "",
+        entries: [],
+        out_path,
+        tmp_list_path,
+        encoder_name,
+        fast_copy,
+    })
+}
+
+priv fn build_completed_exec_reply(
+    kind: OffloadExecKind,
+    snap: huiyu_net_ffi.ExecPollSnapshot,
+    dest_dir: str,
+    entries: Vec<str>,
+    out_path: str,
+    tmp_list_path: str,
+    encoder_name: str,
+    fast_copy: bool,
+) -> http.Response needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime } {
+    if !tmp_list_path.is_empty() {
+        let _ = try { std.sys.Fs.remove(tmp_list_path)?; true } catch { std.sys.IoError { .. } => false }
+    }
+    match kind {
+        .Extract7z => {
+            if snap.state != 1u64 {
+                return http.Response.error_json(400u16, "ARCHIVE_EXTRACT_FAILED", "archive extraction failed (state=${snap.state}, rc=${snap.exit_code}): ${snap.output}")
+            }
+            for i in 0u64..entries.len() {
+                let full = std.path.join(dest_dir, entries[i])
+                let st_opt: Option<std.sys.Stat> = try { .Some(std.sys.Fs.lstat(full)?) } catch { std.sys.IoError { .. } => .None }
+                if st_opt is .Some(st) {
+                    if st.kind == .Symlink {
+                        let _ = try { std.sys.Fs.remove(full)?; true } catch { std.sys.IoError { .. } => false }
+                        return http.Response.error_json(400u16, "ARCHIVE_SYMLINK_REJECTED", "archive extraction rejected: ARCHIVE_SYMLINK_REJECTED")
+                    }
+                }
+            }
+            ws_json_response(200u16, "{\"ok\":true,\"extractedEntries\":${entries.len()},\"destDir\":${std.json.encode(dest_dir)},\"elapsedMs\":${snap.elapsed_ms}}")
+        }
+        .VideoExport => {
+            if snap.state != 1u64 {
+                return http.Response.error_json(400u16, "VIDEO_EXPORT_FAILED", "ffmpeg failed (state=${snap.state}, rc=${snap.exit_code}): ${snap.output}")
+            }
+            let out_bytes_opt: Option<Vec<u8>> = try { .Some(std.sys.Fs.read(out_path)?) } catch { std.sys.IoError { .. } => .None }
+            let .Some(out_bytes) = out_bytes_opt else {
+                return http.Response.error_json(400u16, "VIDEO_EXPORT_FAILED", "VIDEO_OUTPUT_MISSING")
+            }
+            let probed = huiyu_media_core.probe_mp4_bytes(out_bytes.view_of())
+            let (probe_valid, pw, ph, pfps) = match probed {
+                .Some(sig) => (true, sig.video.width, sig.video.height, mp4_sig_fps(sig.video))
+                .None => (false, 0u32, 0u32, 0u64)
+            }
+            let active_after = huiyu_gpu_ffi.GpuRuntime.lease_stats().active_leases
+            http.Response.json(200u16, VideoExportResponseWire {
+                ok: true,
+                output_path: out_path.clone(),
+                bytes: out_bytes.len(),
+                encoder: encoder_name.clone(),
+                fast_copy,
+                width: pw,
+                height: ph,
+                fps: pfps,
+                elapsed_ms: snap.elapsed_ms,
+                probe_valid,
+                active_leases_after: active_after,
+            })
+        }
+    }
+}
+
+priv fn poll_pending_offloads_locked(
+    mut st: OrtOffloadStore,
+) -> bool needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_ort_ffi.OrtRuntime, huiyu_net_ffi.NetRuntime, OrtService } {
+    let completed_any = false
+    if st.pending.len() > 0u64 {
+        let old = std.mem.replace(mut st.pending, Vec.new_linear<PendingOrtOffload>())
+        let kept = Vec.new_linear<PendingOrtOffload>()
+        Vec.drain_with(move old) { move item =>
+            let poll = huiyu_ort_ffi.OrtRuntime.poll_async(item.ort_job_id)
+            if poll.state.is_terminal() {
+                let PendingOrtOffload {
+                    conn, kind, ort_job_id, lease, width, height, threshold,
+                    out_png_path, tags_path, phrases, vocab_size, onnx_model_path,
+                } = item
+                huiyu_gpu_ffi.VramLease.release(move lease)
+                let resp = build_completed_offload_reply(
+                    kind, ort_job_id, poll, width, height, threshold,
+                    out_png_path, tags_path, phrases, vocab_size, onnx_model_path,
+                )
+                st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
+                completed_any = true
+            } else {
+                kept.push_linear(move item)
+            }
+        }
+        let prev_empty = std.mem.replace(mut st.pending, move kept)
+        Vec.drain_with(move prev_empty) { move p =>
+            let PendingOrtOffload { ort_job_id, lease, .. } = p
+            let _ = huiyu_ort_ffi.OrtRuntime.cancel_async(ort_job_id)
+            huiyu_gpu_ffi.VramLease.release(move lease)
+        }
+    }
+    if st.pending_exec.len() > 0u64 {
+        let old_e = std.mem.replace(mut st.pending_exec, Vec.new_linear<PendingExecOffload>())
+        let kept_e = Vec.new_linear<PendingExecOffload>()
+        Vec.drain_with(move old_e) { move item =>
+            let snap = huiyu_net_ffi.NetRuntime.exec_poll(item.exec_handle)
+            if snap.is_terminal() {
+                let PendingExecOffload {
+                    conn, kind, exec_handle, lease, dest_dir, entries,
+                    out_path, tmp_list_path, encoder_name, fast_copy,
+                } = item
+                huiyu_net_ffi.NetRuntime.exec_close(exec_handle)
+                match lease {
+                    .Some(l) => huiyu_gpu_ffi.VramLease.release(move l)
+                    .None => {}
+                }
+                let resp = build_completed_exec_reply(
+                    kind, snap, dest_dir, entries, out_path, tmp_list_path, encoder_name, fast_copy,
+                )
+                st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(resp) })
+                completed_any = true
+            } else {
+                kept_e.push_linear(move item)
+            }
+        }
+        let prev_empty_e = std.mem.replace(mut st.pending_exec, move kept_e)
+        Vec.drain_with(move prev_empty_e) { move pe =>
+            let PendingExecOffload { exec_handle, lease, .. } = pe
+            huiyu_net_ffi.NetRuntime.exec_close(exec_handle)
+            match lease {
+                .Some(l) => huiyu_gpu_ffi.VramLease.release(move l)
+                .None => {}
+            }
+        }
     }
     completed_any
 }
@@ -713,10 +1036,14 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
     WorkspaceEnv,
     std.sys.Env,
     std.sys.Fs,
+    std.sys.Process,
+    std.sys.Clock,
     huiyu_sqlite_ffi.WorkspaceStore,
     huiyu_gpu_ffi.GpuRuntime,
     huiyu_ort_ffi.OrtRuntime,
+    huiyu_net_ffi.NetRuntime,
     OrtService,
+    VideoService,
 } {
     let store: std.sync.Shared<std.sync.Mutex<OrtOffloadStore>> = new_ort_offload_shared()
     defer release_ort_offload_shared(move store)
@@ -765,6 +1092,23 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
                 }
             }
         }
+        if is_offload_exec_route(meta.route_id) {
+            match submit_offload_exec_route(conn, meta, mut r) {
+                .Ok(pending_job) => {
+                    std.sync.Shared.with_mutex(store) { mut st =>
+                        st.pending_exec.push_linear(move pending_job)
+                    }
+                    return .Ok(())
+                }
+                .Err(err_resp) => {
+                    std.sync.Shared.with_mutex(store) { mut st =>
+                        st.ready.push(http.OffloadResult { conn, value: http.Outcome.Reply(err_resp) })
+                        signal_wake_locked(st)
+                    }
+                    return .Ok(())
+                }
+            }
+        }
         // Fast-path non-ORT routes run immediately with zero extra thread hop
         let outcome = http.Exchange.handle(meta, mut r, body)
         std.sync.Shared.with_mutex(store) { mut st =>
@@ -790,7 +1134,7 @@ pub layer OrtOffloadService.Live: OrtOffloadService needs {
 
     fn in_flight() -> u64 {
         std.sync.Shared.with_mutex(store) { st =>
-            st.pending.len() + st.ready.len()
+            st.pending.len() + st.pending_exec.len() + st.ready.len()
         }
     }
 
