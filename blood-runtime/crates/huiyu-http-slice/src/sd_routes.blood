@@ -422,6 +422,41 @@ priv fn is_oom_error(msg: str) -> bool {
         || low.contains("out of memory (6)")
 }
 
+priv fn is_recoverable_worker_crash(msg: str) -> bool {
+    let low = huiyu_workspace_core.ascii_to_lower(msg)
+    is_oom_error(msg) || low.contains("worker pipe disconnected mid-render")
+}
+
+priv fn anima_minimum_vram_bytes(model_id: str, arch: str, diff_bytes: u64, int8_fused: bool) -> u64 {
+    let large = arch == "anima-2.9b" || model_id.contains("2.9b") || diff_bytes > 5_000_000_000u64
+    let min_gib: u64 = if int8_fused {
+        if large { 12u64 } else { 10u64 }
+    } else {
+        if large { 14u64 } else { 12u64 }
+    }
+    min_gib * huiyu_control.GIB
+}
+
+priv fn anima_activation_reserve_bytes(w: u32, h: u32, hires_fix: bool, hires_scale: f64) -> u64 {
+    let max_side = if w >= h { w.to_f64() } else { h.to_f64() }
+    let eff_side = if hires_fix && hires_scale > 1.0f64 { max_side * hires_scale } else { max_side }
+    if eff_side > 1536.0f64 || (w.to_u64() * h.to_u64()) >= (1152u64 * 1536u64) {
+        2u64 * huiyu_control.GIB
+    } else {
+        huiyu_control.GIB
+    }
+}
+
+priv fn sd_file_size_or_zero(p: str) -> u64 needs { std.sys.Fs } {
+    if p.is_empty() { return 0u64 }
+    try {
+        let st = std.sys.Fs.lstat(p)?
+        st.len
+    } catch {
+        std.sys.IoError { .. } => 0u64
+    }
+}
+
 /// Resolves models root dynamically without hardcoded developer machine paths:
 /// explicit arg -> WorkspaceEnv.models_dir -> <runtime_root>/config.json -> ai_workspace_dir -> HUIYU_MODELS_DIR env.
 pub fn resolve_effective_models_root(explicit: str) -> str needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
@@ -670,6 +705,8 @@ priv fn resolve_session_config_strict(
     has_loras: bool,
     moss_memory_mode: str,
     total_vram_bytes: Option<u64>,
+    available_vram_bytes: Option<u64>,
+    reserve_bytes: u64,
 ) -> Result<(huiyu_sd_cpp_ffi.AsyncSessionConfig, huiyu_contracts.ImageModelSpec), huiyu_sd_cpp_ffi.SdError> needs { WorkspaceEnv, std.sys.Env, std.sys.Fs } {
     if model_id.is_empty() {
         return .Err(huiyu_sd_cpp_ffi.SdError { code: 400i32, message: "缺少模型 ID（modelId）" })
@@ -821,21 +858,28 @@ priv fn resolve_session_config_strict(
         return .Err(huiyu_sd_cpp_ffi.SdError { code: 503i32, message: "缺少 T5-XXL 权重: ${spec.t5xxl_rel}" })
     }
 
-    // Placement policy matching Rust `server.rs` (`AnimaResident` vs `MossStaged`/`MossResident`/`Disk`)
-    let vram_gib = (total_vram_bytes ?? 0u64) / huiyu_control.GIB
+    // Placement policy matching Rust `server.rs` (`AnimaResident` + `fit_anima_budget` vs `MossStaged`/`Disk`)
+    let total_vram = total_vram_bytes ?? 0u64
+    let avail_vram = available_vram_bytes ?? total_vram
+    let vram_gib = total_vram / huiyu_control.GIB
     let eager_load = false
     let max_vram = ""
     let params_backend = ""
     let disable_prefetch = false
 
     if spec.family == "anima" {
-        let min_gib: u64 = if spec.architecture == "anima-2.9b" { 12u64 } else { 10u64 }
-        if vram_gib >= min_gib {
+        let diff_bytes = sd_file_size_or_zero(diff_path)
+        let int8_fused = linear_type == "dit=i8"
+        let min_bytes = anima_minimum_vram_bytes(spec.id, spec.architecture, diff_bytes, int8_fused)
+        let needed_bytes = min_bytes + reserve_bytes
+        if total_vram >= min_bytes && avail_vram >= needed_bytes {
             eager_load = true
         } else {
             params_backend = "disk"
             disable_prefetch = true
-            max_vram = "cuda0=${spec.vram_budget_gib}"
+            let avail_after = if avail_vram > reserve_bytes { (avail_vram - reserve_bytes) / huiyu_control.GIB } else { 1u64 }
+            let clamped = if avail_after < 1u64 { 1u64 } else if avail_after < spec.vram_budget_gib { avail_after } else { spec.vram_budget_gib }
+            max_vram = "cuda0=${clamped}"
         }
     } else if spec.family == "moss-image" {
         if moss_memory_mode == "max" && vram_gib >= 16u64 {
@@ -965,7 +1009,7 @@ priv fn start_queued_job_locked(
     mut st: SdRenderStore,
     move job: QueuedSdJob,
     now_ns: u64,
-) -> Option<SseDispatch> needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
+) -> Option<SseDispatch> needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
     let wait_ms = if now_ns >= job.enqueued_ns { (now_ns - job.enqueued_ns) / 1_000_000u64 } else { 0u64 }
     st.last_wait_ms = .Some(wait_ms)
     st.last_used_ns = now_ns
@@ -1041,7 +1085,8 @@ priv fn start_queued_job_locked(
     execute_reclamation_plan_locked(mut st, plan)
     let lease_id = lease.id()
 
-    if st.loaded_model_key != job.model_key {
+    let switched_model = st.loaded_model_key != job.model_key
+    if switched_model {
         match std.mem.replace(mut st.session, .None) {
             .Some(old_sess) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_sess)
             .None => {}
@@ -1051,14 +1096,52 @@ priv fn start_queued_job_locked(
         st.resident_reclaimable_bytes = 0u64
         st.resident_idle_ttl_ns = 0u64
     }
+    // Live post-eviction VRAM re-check before launching a new Anima session (prevents
+    // MOSS -> Anima or cold large-canvas OOM aborts when desktop/Live2D occupies 2-3+ GiB).
+    let eff_sess_cfg = job.sess_cfg.clone()
+    let eff_cmd = job.cmd.clone()
+    let eff_model_key = job.model_key.clone()
+    if st.session.is_none() && job.family == "anima" {
+        let live_dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
+        if live_dev.free_vram is .Some(free_now) {
+            let diff_b = sd_file_size_or_zero(eff_sess_cfg.diffusion_path)
+            let is_int8 = eff_sess_cfg.linear_type == "dit=i8"
+            let min_b = anima_minimum_vram_bytes(job.model_id, "", diff_b, is_int8)
+            let has_hf = job.hires_plan.is_some()
+            let hf_sc = match job.hires_plan { .Some(hp) => hp.scale, .None => 1.0f64 }
+            let res_b = anima_activation_reserve_bytes(eff_cmd.width.to_u32(), eff_cmd.height.to_u32(), has_hf, hf_sc)
+            if eff_sess_cfg.eager_load && free_now < (min_b + res_b) {
+                let budget_g = if free_now > res_b { (free_now - res_b) / huiyu_control.GIB } else { 6u64 }
+                let clamped_g = if budget_g < 4u64 { 4u64 } else if budget_g > 10u64 { 10u64 } else { budget_g }
+                eff_sess_cfg.eager_load = false
+                eff_sess_cfg.params_backend = "disk"
+                eff_sess_cfg.disable_prefetch = true
+                eff_sess_cfg.max_vram = "cuda0=${clamped_g}"
+                eff_cmd.vae_tiling_enabled = true
+                eff_cmd.vae_tile_w = 512i32
+                eff_cmd.vae_tile_h = 512i32
+                eff_cmd.vae_tile_overlap = 0.25f64
+                eff_model_key = session_model_key(eff_sess_cfg)
+            } else if !eff_cmd.vae_tiling_enabled
+                && (eff_cmd.width.to_u64() * eff_cmd.height.to_u64()) > (1024u64 * 1024u64)
+                && free_now < (5u64 * huiyu_control.GIB + min_b)
+            {
+                // Large canvas with tight headroom: enable 512x512 VAE tiling to save ~1.5-1.85 GiB peak VRAM.
+                eff_cmd.vae_tiling_enabled = true
+                eff_cmd.vae_tile_w = 512i32
+                eff_cmd.vae_tile_h = 512i32
+                eff_cmd.vae_tile_overlap = 0.25f64
+            }
+        }
+    }
     let sess_opt = std.mem.replace(mut st.session, .None)
     let sess_res: Result<huiyu_sd_cpp_ffi.SdAsyncSession, huiyu_sd_cpp_ffi.SdError> = match sess_opt {
         .Some(existing) => .Ok(move existing)
         .None => {
             try {
-                let opened = huiyu_sd_cpp_ffi.SdRuntime.open_async(job.sess_cfg)?
-                let (reclaim_b, ttl_ns) = compute_resident_vram_policy(job.model_id, job.sess_cfg)
-                st.loaded_model_key = job.model_key.clone()
+                let opened = huiyu_sd_cpp_ffi.SdRuntime.open_async(eff_sess_cfg)?
+                let (reclaim_b, ttl_ns) = compute_resident_vram_policy(job.model_id, eff_sess_cfg)
+                st.loaded_model_key = eff_model_key.clone()
                 st.resident_model_id = .Some(job.model_id.clone())
                 st.resident_reclaimable_bytes = reclaim_b
                 st.resident_idle_ttl_ns = ttl_ns
@@ -1110,7 +1193,7 @@ priv fn start_queued_job_locked(
     }
 
     let seq_res: Result<u64, huiyu_sd_cpp_ffi.SdError> = try {
-        .Ok(huiyu_sd_cpp_ffi.SdRuntime.submit_async(sess, job.cmd, job.init_rgb.view_of(), job.mask_gray.view_of())?)
+        .Ok(huiyu_sd_cpp_ffi.SdRuntime.submit_async(sess, eff_cmd, job.init_rgb.view_of(), job.mask_gray.view_of())?)
     } catch {
         err => .Err(err)
     }
@@ -1135,8 +1218,8 @@ priv fn start_queued_job_locked(
                 is_prewarm: false,
                 oom_retried: false,
                 started_ns: now_ns,
-                sess_cfg: job.sess_cfg,
-                cmd: job.cmd,
+                sess_cfg: eff_sess_cfg,
+                cmd: eff_cmd,
                 init_rgb: job.init_rgb,
                 mask_gray: job.mask_gray,
                 composite_ref: job.composite_ref,
@@ -1186,7 +1269,7 @@ priv fn start_queued_job_locked(
 priv fn dispatch_next_queued_locked(
     mut st: SdRenderStore,
     now_ns: u64,
-) -> Option<SseDispatch> needs { huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
+) -> Option<SseDispatch> needs { std.sys.Fs, huiyu_gpu_ffi.GpuRuntime, huiyu_sd_cpp_ffi.SdRuntime, OrtService, VoiceService } {
     if st.active.is_some() || st.queue_paused || st.pending_queue.is_empty() {
         return .None
     }
@@ -1550,12 +1633,32 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
         }
 
         // Strict ModelSpec & weight resolution (ZERO silent fallback to default_anima_8step!)
+        let reclaimable_now = std.sync.Shared.with_mutex(state) { st =>
+            match st.resident_model_id {
+                .Some(rid) => if rid != req.model_id { st.resident_reclaimable_bytes } else { 0u64 }
+                .None => 0u64
+            }
+        }
+        let avail_vram_opt: Option<u64> = match dev.free_vram {
+            .Some(f) => {
+                let sum = f + reclaimable_now
+                let capped = match dev.total_vram {
+                    .Some(t) => if sum > t { t } else { sum }
+                    .None => sum
+                }
+                .Some(capped)
+            }
+            .None => dev.total_vram
+        }
+        let anima_reserve = anima_activation_reserve_bytes(eff_width.to_u32(), eff_height.to_u32(), req.hires_fix, req.hires_scale)
         let (sess_cfg, spec) = match resolve_session_config_strict(
             eff_models_root,
             req.model_id,
             lora_count > 0u64,
             req.moss_memory_mode,
             dev.total_vram,
+            avail_vram_opt,
+            anima_reserve,
         ) {
             .Ok(pair) => pair
             .Err(e) => fail e
@@ -2033,7 +2136,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
 
     fn prewarm(model_id: str, models_root: str) -> str {
         let dev = huiyu_gpu_ffi.GpuRuntime.cuda_probe(0i32)
-        let (sess_cfg, spec) = match resolve_session_config_strict(models_root, model_id, false, "auto", dev.total_vram) {
+        let (sess_cfg, spec) = match resolve_session_config_strict(models_root, model_id, false, "auto", dev.total_vram, dev.free_vram, huiyu_control.GIB) {
             .Ok(pair) => pair
             .Err(_) => return "unsupported"
         }
@@ -2328,8 +2431,9 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
             }
 
             if p.state.is_terminal() {
-                // OOM conservative fallback retry (once per job, switches to Disk offload + forced 512x512@0.25 VAE tiling)
-                if p.state == .Failed && !oom_retried && is_oom_error(p.message) {
+                // OOM / native CUDA abort conservative fallback retry (once per job: switches to Disk offload,
+                // forced 512x512@0.25 VAE tiling, and disables preview to minimize peak VRAM; never retries user cancel).
+                if p.state == .Failed && !oom_retried && is_recoverable_worker_crash(p.message) {
                     let fb_cfg = huiyu_sd_cpp_ffi.AsyncSessionConfig {
                         runtime_dir: sess_cfg.runtime_dir.clone(),
                         sd_dll_dir: sess_cfg.sd_dll_dir.clone(),
@@ -2344,7 +2448,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                         t5xxl_path: sess_cfg.t5xxl_path.clone(),
                         linear_type: sess_cfg.linear_type.clone(),
                         wtype: sess_cfg.wtype.clone(),
-                        max_vram: "cuda0=6",
+                        max_vram: "cuda0=8",
                         params_backend: "disk",
                         disable_prefetch: true,
                         eager_load: false,
@@ -2358,6 +2462,7 @@ pub layer SdRenderService.Live: SdRenderService needs { WorkspaceEnv, std.sys.En
                     fb_cmd.vae_tile_w = 512i32
                     fb_cmd.vae_tile_h = 512i32
                     fb_cmd.vae_tile_overlap = 0.25f64
+                    fb_cmd.enable_preview = false
 
                     match std.mem.replace(mut st.session, .None) {
                         .Some(old_s) => huiyu_sd_cpp_ffi.SdRuntime.close_async(move old_s)

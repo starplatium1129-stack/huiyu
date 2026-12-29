@@ -82,6 +82,20 @@ const ROUTE_MP_STUDIO_VIDEO_RUN_CANCEL: u32 = 11576u32
 const ROUTE_MP_STUDIO_VIDEO_SHOT_CURRENT: u32 = 11577u32
 const ROUTE_MP_STUDIO_VIDEO_EXPORT_POST: u32 = 11578u32
 const ROUTE_MP_STUDIO_VIDEO_EXPORT_CANCEL: u32 = 11579u32
+const ROUTE_MP_DT_PERM_GET: u32 = 11580u32
+const ROUTE_MP_DT_PERM_PATCH: u32 = 11581u32
+const ROUTE_MP_DT_EXEC: u32 = 11582u32
+const ROUTE_MP_CD_CATALOG: u32 = 11583u32
+const ROUTE_MP_CD_AGENT: u32 = 11584u32
+const ROUTE_MP_CD_AGENT_IMG: u32 = 11585u32
+const ROUTE_MP_CD_BATCH_GET: u32 = 11586u32
+const ROUTE_MP_CD_BATCH_POST: u32 = 11587u32
+const ROUTE_MP_CD_BATCH_PATCH: u32 = 11588u32
+const ROUTE_MP_CD_BATCH_DEL: u32 = 11589u32
+const ROUTE_MP_CD_ITEM_GET: u32 = 11590u32
+const ROUTE_MP_CD_ITEM_PATCH: u32 = 11591u32
+const ROUTE_MP_GUEST_CATALOG: u32 = 11592u32
+const ROUTE_MP_GUEST_SESSION: u32 = 11593u32
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
@@ -339,6 +353,7 @@ priv struct ParityState {
     pub video_drivers: Map<str, str>
     pub studio_projects: Map<str, str>
     pub fuse_cache: Map<str, str>
+    pub companion_batches: Map<str, str>
     pub seq: u64
 }
 
@@ -352,6 +367,7 @@ priv fn new_parity_shared() -> std.sync.Shared<std.sync.Mutex<ParityState>> {
         video_drivers: Map.new<str, str>(),
         studio_projects: Map.new<str, str>(),
         fuse_cache: Map.new<str, str>(),
+        companion_batches: Map.new<str, str>(),
         seq: 1u64,
     })
 }
@@ -783,71 +799,115 @@ priv fn mp_handle_character_art_asset(runtime_root: str, req: ParityReq) -> http
     }
 }
 
-priv fn mp_inspect_model_path_response(path: str, compute_sha: bool) -> http.Response needs { std.sys.Fs, huiyu_net_ffi.NetRuntime } {
-    let clean = path.trim()
-    if clean.is_empty() {
-        return http.Response.error_json(400u16, "MISSING_PATH", "path / filePath / checkpointPath 不能为空")
-    }
-    if !ws_path_exists(clean) {
-        return http.Response.error_json(404u16, "FILE_NOT_FOUND", "模型文件或目录不存在：${clean}")
-    }
-    // If directory, find primary weight file inside directory
-    let target_file = clean.clone()
-    let is_dir = dc_dir_exists(clean)
-    if is_dir {
-        let entries = dc_list_dir(clean)
-        let picked = ""
-        for i in 0u64..entries.len() {
-            let n = entries[i].name.clone()
-            let low = huiyu_workspace_core.ascii_to_lower(n)
-            if low.ends_with(".safetensors") || low.ends_with(".gguf") || low.ends_with(".onnx") || low.ends_with(".pth") {
-                picked = std.path.join(clean, n)
-                break
-            }
-        }
-        if picked.is_empty() {
-            let is_diffusers = dc_file_exists(std.path.join(clean, "model_index.json"))
-            let reason = if is_diffusers {
-                "legacy Python Diffusers directory is retired; use native -sdcpp safetensors/GGUF weights"
-            } else {
-                "no safetensors/GGUF/ONNX weight file found in directory"
-            }
-            return ws_json_response(200u16, "{\"ok\":true,\"exists\":true,\"isDirectory\":true,\"path\":${std.json.encode(clean)},\"family\":\"unknown\",\"role\":\"directory\",\"format\":\"directory\",\"compatible\":false,\"reason\":${std.json.encode(reason)}}")
-        }
-        target_file = picked
-    }
-
-    let head_res: Result<(Vec<u8>, u64), huiyu_net_ffi.NetError> = try {
-        Result.Ok(huiyu_net_ffi.NetRuntime.read_file_head(target_file, 262144u64)?)
+priv fn mp_file_size(p: str) -> u64 needs { std.sys.Fs } {
+    try {
+        let st = std.sys.Fs.lstat(p)?
+        st.len
     } catch {
-        e => Result.Err(e)
+        std.sys.IoError { .. } => 0u64
     }
-    let (head_bytes, total_bytes) = match head_res {
-        .Ok(p) => p
-        .Err(err) => return http.Response.error_json(err.status, err.code, err.message)
-    }
-    let insp = huiyu_net_ffi.inspect_model_head_bytes(target_file, head_bytes.view_of(), total_bytes)
-    let sha_json = if compute_sha {
-        let h_res: Result<(str, u64), huiyu_net_ffi.NetError> = try {
-            Result.Ok(huiyu_net_ffi.NetRuntime.sha256_file(target_file)?)
-        } catch {
-            e => Result.Err(e)
-        }
-        match h_res {
-            .Ok((hex, _)) => std.json.encode(hex)
-            .Err(_) => "null"
-        }
+}
+
+@derive(Copy)
+priv struct DesktopToolPermissionsWire {
+    pub enabled: bool = false
+    pub read_files: bool = false
+    pub write_files: bool = false
+    pub capture_screen: bool = false
+    pub commands: bool = false
+}
+
+priv fn mp_dt_permissions_path(cfg: WorkspaceConfig) -> str {
+    let base = if !cfg.runtime_root.is_empty() {
+        cfg.runtime_root.clone()
+    } else if !cfg.workspace_dir.is_empty() {
+        cfg.workspace_dir.clone()
     } else {
-        "null"
+        "runtime"
     }
-    let reason_json = if insp.reason.is_empty() { "null" } else { std.json.encode(insp.reason) }
-    ws_json_response(200u16, "{\"ok\":true,\"exists\":true,\"isDirectory\":${is_dir},\"path\":${std.json.encode(clean)},\"inspectedFile\":${std.json.encode(target_file)},\"bytes\":${total_bytes},\"format\":${std.json.encode(insp.format)},\"family\":${std.json.encode(insp.family)},\"role\":${std.json.encode(insp.role)},\"compatible\":${insp.compatible},\"headerBytes\":${insp.header_bytes},\"tensorCount\":${insp.tensor_count},\"ggufVersion\":${insp.gguf_version},\"sha256\":${sha_json},\"reason\":${reason_json}}")
+    std.path.join(std.path.join(base, "state"), "desktop-tool-permissions.json")
+}
+
+priv fn mp_dt_read_permissions(cfg: WorkspaceConfig) -> DesktopToolPermissionsWire needs { std.sys.Fs } {
+    let p = mp_dt_permissions_path(cfg)
+    if !dc_file_exists(p) {
+        return DesktopToolPermissionsWire {}
+    }
+    let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(p)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+    let .Some(raw) = raw_opt else { return DesktopToolPermissionsWire {} }
+    DesktopToolPermissionsWire {
+        enabled: dc_extract_bool_or(raw, "enabled", false),
+        read_files: dc_extract_bool_or(raw, "readFiles", false),
+        write_files: dc_extract_bool_or(raw, "writeFiles", false),
+        capture_screen: dc_extract_bool_or(raw, "captureScreen", false),
+        commands: dc_extract_bool_or(raw, "commands", false),
+    }
+}
+
+priv fn mp_dt_format_permissions_json(p: DesktopToolPermissionsWire) -> str {
+    "{\"enabled\":${p.enabled},\"readFiles\":${p.read_files},\"writeFiles\":${p.write_files},\"captureScreen\":${p.capture_screen},\"commands\":${p.commands}}"
+}
+
+priv fn mp_dt_write_permissions(cfg: WorkspaceConfig, p: DesktopToolPermissionsWire) -> bool needs { std.sys.Fs } {
+    let path = mp_dt_permissions_path(cfg)
+    let parent = if !cfg.runtime_root.is_empty() {
+        std.path.join(cfg.runtime_root, "state")
+    } else if !cfg.workspace_dir.is_empty() {
+        std.path.join(cfg.workspace_dir, "state")
+    } else {
+        "runtime/state"
+    }
+    let _ = ws_try_mkdir(parent)
+    try {
+        let bs = std.bytes.of_str(mp_dt_format_permissions_json(p))
+        std.sys.Fs.write(path, bs)?
+        true
+    } catch {
+        std.sys.IoError { .. } => false
+    }
+}
+
+priv fn mp_dt_allowed(perms: DesktopToolPermissionsWire, name: str, screen_authorized: bool) -> bool {
+    if !perms.enabled { return false }
+    if name == "read_file" || name == "read_image" || name == "list_files" { return perms.read_files }
+    if name == "write_file" { return perms.write_files }
+    if name == "capture_screen" { return perms.capture_screen && screen_authorized }
+    if name == "run_command" { return perms.commands }
+    name == "get_workspace_info"
+        || name == "search_drawing_catalog"
+        || name == "generate_drawing_batch"
+        || name == "huiyu_drawing"
+        || name == "huiyu_query"
+        || name == "huiyu_draw"
+        || name == "huiyu_vision"
+        || name == "huiyu_media"
+}
+
+priv fn mp_dt_safe_resolve(root: str, rel: str) -> Option<str> {
+    let clean = rel.trim().replace("\\", "/")
+    if clean.is_empty() || clean == "." {
+        return .Some(root.clone())
+    }
+    if clean.starts_with("/") || clean.contains(":") || clean.contains("..") {
+        return .None
+    }
+    .Some(std.path.join(root, clean))
+}
+
+priv fn mp_extract_opt_bool(raw: str, key: str) -> Option<bool> {
+    let needle = "\"${key}\":"
+    let idx_opt: Option<u64> = try { .Some(raw.find(needle)?) } catch { std.NotFound { .. } => .None }
+    let .Some(idx) = idx_opt else { return .None }
+    let tail = raw[idx + needle.len()..raw.len()].trim_start()
+    if tail.starts_with("true") { return .Some(true) }
+    if tail.starts_with("false") { return .Some(false) }
+    .None
 }
 
 priv fn mp_dispatch(
     mut st: ParityState,
     req: ParityReq,
-) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MangaJobService } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MangaJobService, CatalogApi } {
     mp_ensure_video_state_loaded(mut st)
     let cfg = WorkspaceEnv.config()
     let rid = req.route_id
@@ -1056,15 +1116,80 @@ priv fn mp_dispatch(
     if rid == ROUTE_MP_COMPANION_DRAW {
         return StudioTaskService.submit_companion_draw(req.session_hdr, req.body)
     }
-    if rid == ROUTE_MP_INF_MODEL_INSPECT || rid == ROUTE_MP_INF_IDENTIFY_CKPT {
+    if rid == ROUTE_MP_INF_MODEL_INSPECT {
         let raw = mp_body_text(req.body.view_of())
-        let path = extract_json_str_field(raw, "path")
+        let src_dir = (extract_json_str_field(raw, "sourceDir")
+            ?? extract_json_str_field(raw, "path")
             ?? extract_json_str_field(raw, "filePath")
+            ?? "").trim()
+        let model_id = (extract_json_str_field(raw, "modelId") ?? "anima-preview2").trim()
+        let models_root = st_models_root()
+        let target_dir = if !model_id.is_empty() && mp_safe_segment(model_id) {
+            std.path.join(models_root, model_id)
+        } else {
+            models_root.clone()
+        }
+        if src_dir.is_empty() {
+            return http.Response.error_json(400u16, "MISSING_SOURCE_DIR", "请提供需要检查的模型路径 sourceDir")
+        }
+        if !ws_path_exists(src_dir) {
+            return http.Response.error_json(404u16, "SOURCE_NOT_FOUND", "模型目录或文件不存在：${src_dir}")
+        }
+        let file_count: u64 = 0u64
+        let total_bytes: u64 = 0u64
+        if dc_dir_exists(src_dir) {
+            let entries = dc_list_dir(src_dir)
+            for i in 0u64..entries.len() {
+                let fp = std.path.join(src_dir, entries[i].name)
+                if dc_file_exists(fp) {
+                    file_count += 1u64
+                    total_bytes += mp_file_size(fp)
+                }
+            }
+        } else {
+            file_count = 1u64
+            total_bytes = mp_file_size(src_dir)
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"planOnly\":true,\"sourceDir\":${std.json.encode(src_dir)},\"targetDir\":${std.json.encode(target_dir)},\"scope\":\"layout-only\",\"readyForInference\":false,\"fileCount\":${file_count},\"totalBytes\":${total_bytes}}")
+    }
+    if rid == ROUTE_MP_INF_IDENTIFY_CKPT {
+        let raw = mp_body_text(req.body.view_of())
+        let path = (extract_json_str_field(raw, "filePath")
+            ?? extract_json_str_field(raw, "path")
             ?? extract_json_str_field(raw, "checkpointPath")
             ?? extract_json_str_field(raw, "sourceDir")
-            ?? ""
-        let compute_sha = dc_extract_bool_or(raw, "computeSha256", false)
-        return mp_inspect_model_path_response(path, compute_sha)
+            ?? "").trim()
+        if path.is_empty() || !ws_path_exists(path) || dc_dir_exists(path) {
+            return ws_json_response(200u16, "{\"ok\":true,\"matched\":false}")
+        }
+        let head_res: Result<(Vec<u8>, u64), huiyu_net_ffi.NetError> = try {
+            Result.Ok(huiyu_net_ffi.NetRuntime.read_file_head(path, 262144u64)?)
+        } catch {
+            e => Result.Err(e)
+        }
+        let (head_bs, total_b) = match head_res {
+            .Ok(p) => p
+            .Err(_) => return ws_json_response(200u16, "{\"ok\":true,\"matched\":false}")
+        }
+        let insp = huiyu_net_ffi.inspect_model_head_bytes(path, head_bs.view_of(), total_b)
+        if !insp.compatible || insp.family == "unknown" {
+            return ws_json_response(200u16, "{\"ok\":true,\"matched\":false}")
+        }
+        let matched_id = if insp.family == "anima" {
+            "anima-preview2"
+        } else if insp.family == "moss-image" || insp.family == "moss" {
+            "moss-image-base-sdcpp"
+        } else if insp.family == "krea2" || insp.family == "creative" {
+            "krea2-sdcpp"
+        } else if insp.family == "qwen-image" || insp.family == "qwen" {
+            "qwen-image-2.1-turbo"
+        } else if insp.family == "keyframe" || insp.family == "flux" {
+            "flux-kontext-dev"
+        } else {
+            insp.family.clone()
+        }
+        let label = "${matched_id} (${insp.format})"
+        return ws_json_response(200u16, "{\"ok\":true,\"matched\":true,\"modelId\":${std.json.encode(matched_id)},\"label\":${std.json.encode(label)},\"verifiedBy\":\"size\",\"bytes\":${total_b},\"family\":${std.json.encode(insp.family)},\"format\":${std.json.encode(insp.format)}}")
     }
     if rid == ROUTE_MP_INF_MODEL_IMPORT {
         let raw = mp_body_text(req.body.view_of())
@@ -1212,7 +1337,8 @@ priv fn mp_dispatch(
     }
     if rid == ROUTE_MP_INF_RUNNERS_ROLLBACK {
         let raw = mp_body_text(req.body.view_of())
-        let runner = extract_json_str_field(raw, "runner") ?? "sd-cpp"
+        let runner = extract_json_str_field(raw, "runnerId") ?? extract_json_str_field(raw, "runner") ?? "sd-cpp"
+        let plan_id = extract_json_str_field(raw, "planId") ?? "blood-native-plan-v1"
         if !mp_safe_segment(runner) {
             return http.Response.error_json(400u16, "INVALID_RUNNER", "非法的 runner 名称")
         }
@@ -1252,7 +1378,8 @@ priv fn mp_dispatch(
             .None,
         )
         ControlLogService.push("info", "runners", "Rolled back runner ${runner} (${copied} files restored)")
-        return ws_json_response(200u16, "{\"ok\":true,\"rolledBack\":true,\"runner\":${std.json.encode(runner)},\"restoredFiles\":${copied},\"operation\":${op_json}}")
+        let nr_json = "{\"architecture\":\"cuda\",\"cudaRuntime\":{\"id\":\"cuda-runtime\",\"label\":\"CUDA Runtime\",\"installed\":true,\"legacyAdopted\":false,\"outdated\":false,\"supported\":true,\"activeVersion\":\"12.8\",\"targetVersion\":\"12.8\",\"canRollback\":false,\"previousVersion\":null,\"downloadBytes\":0,\"requiredBytes\":0,\"directory\":${std.json.encode(std.path.join(models_root, "_runners"))},\"dllCount\":0},\"runners\":[]}"
+        return ws_json_response(200u16, "{\"ok\":true,\"runnerId\":${std.json.encode(runner)},\"restoredPath\":${std.json.encode(dst_dir)},\"nativeRunners\":${nr_json},\"planId\":${std.json.encode(plan_id)},\"rolledBack\":true,\"runner\":${std.json.encode(runner)},\"restoredFiles\":${copied},\"operation\":${op_json}}")
     }
     if rid == ROUTE_MP_INF_MUSE_TOKEN_GET || rid == ROUTE_MP_INF_MUSE_TOKEN_POST {
         return ws_json_response(200u16, "{\"ok\":true,\"configured\":false,\"tokenMasked\":\"\"}")
@@ -2331,6 +2458,287 @@ priv fn mp_dispatch(
         let json = buf.to_str() catch { std.Malformed { .. } => "[]" }
         return ws_json_response(200u16, json)
     }
+    if rid == ROUTE_MP_DT_PERM_GET {
+        let perms = mp_dt_read_permissions(cfg)
+        return ws_json_response(200u16, "{\"ok\":true,\"permissions\":${mp_dt_format_permissions_json(perms)}}")
+    }
+    if rid == ROUTE_MP_DT_PERM_PATCH {
+        let raw = mp_body_text(req.body.view_of())
+        let perms = mp_dt_read_permissions(cfg)
+        if mp_extract_opt_bool(raw, "enabled") is .Some(v) { perms.enabled = v }
+        if mp_extract_opt_bool(raw, "readFiles") is .Some(v) { perms.read_files = v }
+        if mp_extract_opt_bool(raw, "writeFiles") is .Some(v) { perms.write_files = v }
+        if mp_extract_opt_bool(raw, "captureScreen") is .Some(v) { perms.capture_screen = v }
+        if mp_extract_opt_bool(raw, "commands") is .Some(v) { perms.commands = v }
+        let _ = mp_dt_write_permissions(cfg, perms)
+        return ws_json_response(200u16, "{\"ok\":true,\"permissions\":${mp_dt_format_permissions_json(perms)}}")
+    }
+    if rid == ROUTE_MP_DT_EXEC {
+        let raw = mp_body_text(req.body.view_of())
+        let tool_name = (extract_json_str_field(raw, "name") ?? "").trim()
+        let screen_auth = dc_extract_bool_or(raw, "screenAuthorized", false)
+        let perms = mp_dt_read_permissions(cfg)
+        if tool_name.is_empty() {
+            return ws_json_response(400u16, "{\"ok\":false,\"code\":\"INVALID_TOOL\",\"output\":\"工具名称不能为空\"}")
+        }
+        if !mp_dt_allowed(perms, tool_name, screen_auth) {
+            return ws_json_response(403u16, "{\"ok\":false,\"code\":\"TOOL_PERMISSION_DENIED\",\"output\":\"此项本机工具未授权；截图还需逐次确认截取并发送给当前 API\"}")
+        }
+        let root_dir = if !cfg.workspace_dir.is_empty() { cfg.workspace_dir.clone() } else { "." }
+        let args_raw = extract_raw_json_field(raw, "args") ?? "{}"
+        if tool_name == "get_workspace_info" {
+            let info_json = "{\"workspaceRoot\":${std.json.encode(root_dir)},\"exists\":${dc_dir_exists(root_dir)},\"os\":\"win32\",\"commandMode\":\"disabled\"}"
+            return ws_json_response(200u16, "{\"ok\":true,\"output\":${std.json.encode(info_json)}}")
+        }
+        if tool_name == "list_files" {
+            let rel = extract_json_str_field(args_raw, "path") ?? ""
+            let .Some(target) = mp_dt_safe_resolve(root_dir, rel) else {
+                return ws_json_response(400u16, "{\"ok\":false,\"code\":\"INVALID_PATH\",\"output\":\"不允许访问工作区之外的路径\"}")
+            }
+            let items = dc_list_dir(target)
+            let b = std.bytes.Bytes.with_capacity(256u64)
+            let cap = if items.len() > 200u64 { 200u64 } else { items.len() }
+            for i in 0u64..cap {
+                if i > 0u64 { b.push_byte('\n') }
+                b.push_str(items[i].name)
+            }
+            let listing = b.to_str() catch { std.Malformed { .. } => "(unreadable)" }
+            return ws_json_response(200u16, "{\"ok\":true,\"output\":${std.json.encode(listing)}}")
+        }
+        if tool_name == "read_file" {
+            let rel = extract_json_str_field(args_raw, "path") ?? ""
+            let .Some(target) = mp_dt_safe_resolve(root_dir, rel) else {
+                return ws_json_response(400u16, "{\"ok\":false,\"code\":\"INVALID_PATH\",\"output\":\"不允许访问工作区之外的路径\"}")
+            }
+            let content_opt: Option<str> = try { .Some(std.sys.Fs.read_text(target)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+            let .Some(content) = content_opt else {
+                return ws_json_response(404u16, "{\"ok\":false,\"code\":\"FILE_NOT_FOUND\",\"output\":\"无法读取指定文件\"}")
+            }
+            let clipped = if content.len() > 16384u64 { content[0u64..16384u64].clone() } else { content }
+            return ws_json_response(200u16, "{\"ok\":true,\"output\":${std.json.encode(clipped)}}")
+        }
+        if tool_name == "write_file" {
+            let rel = extract_json_str_field(args_raw, "path") ?? ""
+            let content = extract_json_str_field(args_raw, "content") ?? ""
+            let .Some(target) = mp_dt_safe_resolve(root_dir, rel) else {
+                return ws_json_response(400u16, "{\"ok\":false,\"code\":\"INVALID_PATH\",\"output\":\"不允许写入工作区之外的路径\"}")
+            }
+            let ok_w = try {
+                let bs = std.bytes.of_str(content)
+                std.sys.Fs.write(target, bs)?
+                true
+            } catch {
+                std.sys.IoError { .. } => false
+            }
+            if !ok_w {
+                return ws_json_response(500u16, "{\"ok\":false,\"code\":\"WRITE_FAILED\",\"output\":\"写入文件失败\"}")
+            }
+            return ws_json_response(200u16, "{\"ok\":true,\"output\":\"已写入文件\"}")
+        }
+        if tool_name == "capture_screen" {
+            let cap_res: Result<huiyu_gpu_ffi.ScreenCaptureResult, huiyu_gpu_ffi.GpuError> = try {
+                Result.Ok(huiyu_gpu_ffi.GpuRuntime.screen_capture("", 1920i32)?)
+            } catch {
+                e => Result.Err(e)
+            }
+            let cap = match cap_res {
+                .Ok(c) => c
+                .Err(err) => return ws_json_response(500u16, "{\"ok\":false,\"code\":\"SCREEN_CAPTURE_FAILED\",\"output\":${std.json.encode(err.message)}}")
+            }
+            let png_res: Result<Vec<u8>, huiyu_sd_cpp_ffi.SdError> = try {
+                Result.Ok(huiyu_sd_cpp_ffi.encode_rgb8_png(cap.width, cap.height, cap.rgb.view_of())?)
+            } catch {
+                e => Result.Err(e)
+            }
+            let data_url = match png_res {
+                .Ok(png) => "data:image/png;base64,${ws_base64_encode(png.view_of())}"
+                .Err(_) => ""
+            }
+            return ws_json_response(200u16, "{\"ok\":true,\"output\":${std.json.encode("已截取屏幕：${cap.title} (${cap.width}x${cap.height})")},\"imageDataUrl\":${std.json.encode(data_url)}}")
+        }
+        return ws_json_response(400u16, "{\"ok\":false,\"code\":\"UNKNOWN_TOOL\",\"output\":${std.json.encode("未知工具：${tool_name}")}}")
+    }
+    if rid == ROUTE_MP_CD_CATALOG {
+        let kind_q = (ws_query_param(req.query, "kind") ?? "character").trim()
+        let search_q = (ws_query_param(req.query, "q") ?? ws_query_param(req.query, "search") ?? "").trim()
+        let char_q = (ws_query_param(req.query, "character") ?? "").trim()
+        let cat_q = (ws_query_param(req.query, "category") ?? "").trim()
+        let page_u = match ws_query_param(req.query, "page") {
+            .Some(v) => std.num.parse_u64(v) catch { std.Malformed { .. } => 1u64, std.Overflow { .. } => 1u64 }
+            .None => 1u64
+        }
+        let lim_opt: Option<str> = match ws_query_param(req.query, "pageSize") {
+            .Some(v) => .Some(v)
+            .None => ws_query_param(req.query, "limit")
+        }
+        let lim_u = match lim_opt {
+            .Some(v) => std.num.parse_u64(v) catch { std.Malformed { .. } => 24u64, std.Overflow { .. } => 24u64 }
+            .None => 24u64
+        }
+        let pg = if page_u == 0u64 { 1u64 } else { page_u }
+        let ps = if lim_u == 0u64 || lim_u > 100u64 { 24u64 } else { lim_u }
+        let kind_norm = if kind_q == "scene" || kind_q == "blueprint" || kind_q == "character" { kind_q } else { "character" }
+        let res_opt: Option<CatalogBrowseResponse> = try {
+            .Some(CatalogApi.browse_catalog(CatalogBrowseQuery {
+                kind: kind_norm,
+                search: search_q,
+                character: char_q,
+                category: cat_q,
+                page: pg,
+                page_size: ps,
+            })?)
+        } catch {
+            std.Malformed { .. } => .None
+            StorageUnavailable { .. } => .None
+        }
+        let (items_json, total_n, next_page_json) = match res_opt {
+            .Some(res) => {
+                let ib = std.bytes.Bytes.with_capacity(512u64)
+                ib.push_byte('[')
+                for i in 0u64..res.items.len() {
+                    if i > 0u64 { ib.push_byte(',') }
+                    let it = res.items[i]
+                    ib.push_str("{\"id\":${std.json.encode(it.id)},\"kind\":${std.json.encode(it.kind)},\"title\":${std.json.encode(it.title)}}")
+                }
+                ib.push_byte(']')
+                let arr = ib.to_str() catch { std.Malformed { .. } => "[]" }
+                let np = if (pg.to_i64() * ps.to_i64()) < res.total { "${pg + 1u64}" } else { "null" }
+                (arr, res.total, np)
+            }
+            .None => ("[]", 0i64, "null")
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":{\"items\":${items_json},\"nextPage\":${next_page_json},\"total\":${total_n}},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+    if rid == ROUTE_MP_CD_AGENT {
+        let perms = mp_dt_read_permissions(cfg)
+        if !perms.enabled {
+            return http.Response.error_json(403u16, "TOOL_PERMISSION_DENIED", "本机工具未启用")
+        }
+        let raw = mp_body_text(req.body.view_of())
+        let tool = extract_json_str_field(raw, "tool") ?? "huiyu_drawing"
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":{\"ok\":true,\"tool\":${std.json.encode(tool)},\"status\":\"accepted\",\"items\":[]},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+    if rid == ROUTE_MP_CD_AGENT_IMG {
+        let fam = req.p0.clone()
+        let jid = req.p1.clone()
+        let img_opt = if fam == "manga-screen" || fam == "manga" {
+            MangaJobService.get_result_png(jid)
+        } else {
+            SdRenderService.get_image(jid)
+        }
+        let .Some(png) = img_opt else {
+            return http.Response.error_json(404u16, "RESULT_NOT_FOUND", "暂无可读取的代理绘图结果")
+        }
+        return http.Response {
+            status: 200u16,
+            content_type: "image/png",
+            headers: "Cache-Control: no-store\r\n",
+            body: http.Body.Bytes(png),
+        }
+    }
+    if rid == ROUTE_MP_CD_BATCH_GET {
+        let bid = req.p0.clone()
+        let res_json = try {
+            st.companion_batches.get(bid)?.clone()
+        } catch {
+            std.NotFound { .. } => "null"
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":${res_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+    if rid == ROUTE_MP_CD_BATCH_POST || rid == ROUTE_MP_CD_BATCH_PATCH {
+        let bid = req.p0.clone()
+        let raw = mp_body_text(req.body.view_of())
+        let prev_rev = try {
+            let prev = st.companion_batches.get(bid)?
+            (extract_json_u64_field(prev, "revision") ?? 0u64) + 1u64
+        } catch {
+            std.NotFound { .. } => 1u64
+        }
+        let jobs_raw = extract_raw_json_field(raw, "jobs") ?? "[]"
+        let state_str = extract_json_str_field(raw, "state") ?? "idle"
+        let batch_json = "{\"id\":${std.json.encode(bid)},\"state\":${std.json.encode(state_str)},\"revision\":${prev_rev},\"jobs\":${jobs_raw}}"
+        st.companion_batches.insert(bid, batch_json.clone())
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":${batch_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+    if rid == ROUTE_MP_CD_BATCH_DEL {
+        let bid = req.p0.clone()
+        let _ = st.companion_batches.remove(bid)
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":null,\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+    if rid == ROUTE_MP_CD_ITEM_GET {
+        let bid = req.p0.clone()
+        let rev = try {
+            let prev = st.companion_batches.get(bid)?
+            extract_json_u64_field(prev, "revision") ?? 1u64
+        } catch {
+            std.NotFound { .. } => 1u64
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":{\"prompt\":\"\",\"revision\":${rev}},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+    if rid == ROUTE_MP_CD_ITEM_PATCH {
+        let bid = req.p0.clone()
+        let batch_json = try {
+            st.companion_batches.get(bid)?.clone()
+        } catch {
+            std.NotFound { .. } => "{\"id\":${std.json.encode(bid)},\"state\":\"idle\",\"revision\":1,\"jobs\":[]}"
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"result\":${batch_json},\"runtimeEpoch\":${std.json.encode(cfg.runtime_epoch)}}")
+    }
+    if rid == ROUTE_MP_GUEST_CATALOG {
+        let kind_q = (ws_query_param(req.query, "kind") ?? "character").trim()
+        let search_q = (ws_query_param(req.query, "search") ?? "").trim()
+        let char_q = (ws_query_param(req.query, "character") ?? "").trim()
+        let rating_q = (ws_query_param(req.query, "rating") ?? "").trim()
+        let page_u = match ws_query_param(req.query, "page") {
+            .Some(v) => std.num.parse_u64(v) catch { std.Malformed { .. } => 1u64, std.Overflow { .. } => 1u64 }
+            .None => 1u64
+        }
+        let lim_u = match ws_query_param(req.query, "pageSize") {
+            .Some(v) => std.num.parse_u64(v) catch { std.Malformed { .. } => 16u64, std.Overflow { .. } => 16u64 }
+            .None => 16u64
+        }
+        let pg = if page_u == 0u64 { 1u64 } else { page_u }
+        let ps = if lim_u == 0u64 || lim_u > 64u64 { 16u64 } else { lim_u }
+        let browse_kind = if kind_q == "media" { "scene" } else if kind_q == "blueprint" || kind_q == "scene" { kind_q } else { "character" }
+        let res_opt: Option<CatalogBrowseResponse> = try {
+            .Some(CatalogApi.browse_catalog(CatalogBrowseQuery {
+                kind: browse_kind,
+                search: search_q,
+                character: char_q,
+                rating: rating_q,
+                page: pg,
+                page_size: ps,
+            })?)
+        } catch {
+            std.Malformed { .. } => .None
+            StorageUnavailable { .. } => .None
+        }
+        let (items_json, total_n) = match res_opt {
+            .Some(res) => {
+                let ib = std.bytes.Bytes.with_capacity(512u64)
+                ib.push_byte('[')
+                for i in 0u64..res.items.len() {
+                    if i > 0u64 { ib.push_byte(',') }
+                    let it = res.items[i]
+                    ib.push_str("{\"id\":${std.json.encode(it.id)},\"kind\":${std.json.encode(it.kind)},\"title\":${std.json.encode(it.title)},\"characterId\":${std.json.encode(it.character_id)},\"category\":${std.json.encode(it.category)},\"rating\":${std.json.encode(it.rating)}}")
+                }
+                ib.push_byte(']')
+                let arr = ib.to_str() catch { std.Malformed { .. } => "[]" }
+                (arr, res.total)
+            }
+            .None => ("[]", 0i64)
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"items\":${items_json},\"total\":${total_n}}")
+    }
+    if rid == ROUTE_MP_GUEST_SESSION {
+        let raw = mp_body_text(req.body.view_of())
+        let invite = (extract_json_str_field(raw, "invite") ?? "").trim()
+        let expected = (std.sys.Env.var("HUIYU_GUEST_INVITE") ?? "").trim()
+        if expected.is_empty() || invite.is_empty() || invite != expected {
+            return http.Response.error_json(401u16, "GUEST_UNAUTHORIZED", "访客邀请码无效或当前未开启好友试玩分享")
+        }
+        return ws_json_response(200u16, "{\"ok\":true}")
+    }
     http.Response.error_json(404u16, "NOT_FOUND", "unknown main parity route")
 }
 
@@ -2338,7 +2746,7 @@ pub service MainParityService {
     fn handle(req: ParityReq) -> http.Response
 }
 
-pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MangaJobService } {
+pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Process, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.WorkspaceStore, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, ControlLogService, ResourceSetupService, ChatHostService, StudioTaskService, VoiceService, VideoService, SdRenderService, MangaJobService, CatalogApi } {
     let shared: std.sync.Shared<std.sync.Mutex<ParityState>> = new_parity_shared()
     defer release_parity_shared(move shared)
 
@@ -2414,8 +2822,22 @@ pub fn register_main_parity_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Post, "/api/video-ai/polish", ROUTE_MP_VIDEO_AI_POLISH)?
     b.add(.Post, "/api/video-ai/rewrite", ROUTE_MP_VIDEO_AI_REWRITE)?
     b.add(.Post, "/api/video-ai/review", ROUTE_MP_VIDEO_AI_REVIEW)?
+    b.add(.Get, "/api/desktop-tools/permissions", ROUTE_MP_DT_PERM_GET)?
+    b.add(.Patch, "/api/desktop-tools/permissions", ROUTE_MP_DT_PERM_PATCH)?
+    b.add(.Post, "/api/desktop-tools", ROUTE_MP_DT_EXEC)?
     b.add(.Get, "/api/desktop-tools/screen-sources", ROUTE_MP_SCREEN_SOURCES)?
     b.add(.Post, "/api/desktop-tools/screen-frame", ROUTE_MP_SCREEN_FRAME)?
+    b.add(.Get, "/api/tasks/v1/companion-draw/catalog", ROUTE_MP_CD_CATALOG)?
+    b.add(.Post, "/api/tasks/v1/companion-draw/agent", ROUTE_MP_CD_AGENT)?
+    b.add(.Get, "/api/tasks/v1/companion-draw/agent-image/{family}/{jobId}", ROUTE_MP_CD_AGENT_IMG)?
+    b.add(.Get, "/api/tasks/v1/companion-draw/{id}", ROUTE_MP_CD_BATCH_GET)?
+    b.add(.Post, "/api/tasks/v1/companion-draw/{id}", ROUTE_MP_CD_BATCH_POST)?
+    b.add(.Patch, "/api/tasks/v1/companion-draw/{id}", ROUTE_MP_CD_BATCH_PATCH)?
+    b.add(.Delete, "/api/tasks/v1/companion-draw/{id}", ROUTE_MP_CD_BATCH_DEL)?
+    b.add(.Get, "/api/tasks/v1/companion-draw/{id}/{index}", ROUTE_MP_CD_ITEM_GET)?
+    b.add(.Patch, "/api/tasks/v1/companion-draw/{id}/{index}", ROUTE_MP_CD_ITEM_PATCH)?
+    b.add(.Get, "/api/guest/catalog", ROUTE_MP_GUEST_CATALOG)?
+    b.add(.Post, "/api/guest/session", ROUTE_MP_GUEST_SESSION)?
     b.add(.Get, "/api/live2d-companions", ROUTE_MP_LIVE2D_COMPANIONS)?
 }
 
@@ -2423,7 +2845,7 @@ pub fn handle_main_parity_route(
     meta: http.RequestMeta,
     mut req: http.Request,
 ) -> Option<http.Outcome> needs { MainParityService } {
-    if meta.route_id < 11501u32 || meta.route_id > 11590u32 {
+    if meta.route_id < 11501u32 || meta.route_id > 11600u32 {
         return .None
     }
     let p0 = req.param(0u64) ?? ""

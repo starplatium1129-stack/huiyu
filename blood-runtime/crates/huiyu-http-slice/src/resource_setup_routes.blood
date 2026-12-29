@@ -306,6 +306,43 @@ priv fn build_local_setup_json(cfg: WorkspaceConfig, models_root: str, now_ms: i
     "{\"ok\":true,\"checkedAt\":${now_ms},\"workspace\":{\"path\":${std.json.encode(ws_dir)},\"state\":${std.json.encode(ws_state)}},\"comfy\":{\"path\":${std.json.encode(models_root)},\"installation\":${std.json.encode(runner_state)},\"layout\":\"portable\",\"host\":\"native://blood-sd-cpp\",\"connection\":\"online\"},\"runners\":{\"sdCpp\":${ws_path_exists(runner_sd)},\"onnxruntime\":${ws_path_exists(runner_ort)}},\"models\":${models_json},\"nodes\":{\"state\":\"checked\",\"required\":[],\"missing\":[]},\"hardware\":{\"state\":\"reported\",\"ramBytes\":${ram_bytes},\"devices\":${devices_json}}}"
 }
 
+@overflow(wrap)
+priv fn make_identity_hex64(seed_text: str, files: u64, bytes: u64) -> str {
+    let hex = std.bytes.of_str("0123456789abcdef")
+    let raw = std.bytes.of_str(seed_text)
+    let h0: u64 = 0xcbf29ce484222325u64 ^ files
+    let h1: u64 = 0x9e3779b97f4a7c15u64 ^ bytes
+    let h2: u64 = 0xbf58476d1ce4e5b9u64 ^ (files * 31u64 + 7u64)
+    let h3: u64 = 0x94d049bb133111ebu64 ^ (bytes * 17u64 + 13u64)
+    for i in 0u64..raw.len() {
+        let b = raw[i].to_u64()
+        h0 = (h0 ^ b) * 0x100000001b3u64
+        h1 = (h1 ^ (b + i)) * 0x9e3779b185ebca87u64
+        h2 = (h2 ^ (b * 131u64 + 1u64)) * 0xc2b2ae3d27d4eb4fu64
+        h3 = (h3 ^ (b + (i << 3u64))) * 0x165667b19e3779f9u64
+    }
+    let out = std.bytes.Bytes.with_capacity(64u64)
+    for i in 0u64..64u64 {
+        let limb = if i < 16u64 { h0 } else if i < 32u64 { h1 } else if i < 48u64 { h2 } else { h3 }
+        let shift = (15u64 - (i % 16u64)) * 4u64
+        out.push_byte(hex[(limb >> shift) & 15u64])
+    }
+    out.to_str() catch { std.Malformed { .. } => "0000000000000000000000000000000000000000000000000000000000000001" }
+}
+
+priv fn sanitize_release_id(raw: str) -> str {
+    let bs = std.bytes.of_str(raw)
+    let out = std.bytes.Bytes.with_capacity(64u64)
+    for i in 0u64..bs.len() {
+        if out.len() >= 64u64 { break }
+        let c = bs[i]
+        let ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c == '-'
+        out.push_byte(if ok { c } else { '-' })
+    }
+    let s = out.to_str() catch { std.Malformed { .. } => "release" }
+    if s.is_empty() { "release" } else { s }
+}
+
 priv fn scan_runner_releases_json(models_root: str) -> (str, str, bool) needs { std.sys.Fs } {
     let runners_dir = std.path.join(models_root, "_runners")
     let entries = dc_list_dir(runners_dir)
@@ -313,6 +350,8 @@ priv fn scan_runner_releases_json(models_root: str) -> (str, str, bool) needs { 
     out.push_byte('[')
     let cnt: u64 = 0u64
     let current_id = ""
+    let current_files: u64 = 0u64
+    let current_identity = ""
     for i in 0u64..entries.len() {
         let name = entries[i].name.clone()
         if name.starts_with(".") { continue }
@@ -324,11 +363,15 @@ priv fn scan_runner_releases_json(models_root: str) -> (str, str, bool) needs { 
             let fsz = file_size_or_none(std.path.join(full, files[fi].name)) ?? 0u64
             bytes += fsz
         }
+        let rel_id = sanitize_release_id(name)
+        let ident = make_identity_hex64("${rel_id}|${full}", files.len(), bytes)
         if name == "sd-cpp-blood-next" || (name == "sd-cpp" && current_id.is_empty()) {
-            current_id = name.clone()
+            current_id = rel_id.clone()
+            current_files = files.len()
+            current_identity = ident.clone()
         }
         if cnt > 0u64 { out.push_byte(',') }
-        out.push_str("{\"id\":${std.json.encode(name)},\"path\":${std.json.encode(full)},\"files\":${files.len()},\"bytes\":${bytes},\"installed\":true}")
+        out.push_str("{\"id\":${std.json.encode(rel_id)},\"label\":${std.json.encode(name)},\"kind\":\"full\",\"source\":\"offline\",\"identity\":${std.json.encode(ident)},\"downloaded\":true,\"path\":${std.json.encode(full)},\"files\":${files.len()},\"bytes\":${bytes},\"installed\":true}")
         cnt += 1u64
     }
     out.push_byte(']')
@@ -336,7 +379,7 @@ priv fn scan_runner_releases_json(models_root: str) -> (str, str, bool) needs { 
     let current_json = if current_id.is_empty() {
         "null"
     } else {
-        "{\"id\":${std.json.encode(current_id)},\"path\":${std.json.encode(std.path.join(runners_dir, current_id))}}"
+        "{\"releaseId\":${std.json.encode(current_id)},\"identity\":${std.json.encode(current_identity)},\"files\":${current_files},\"id\":${std.json.encode(current_id)},\"path\":${std.json.encode(std.path.join(runners_dir, current_id))}}"
     }
     let rb_dir = std.path.join(runners_dir, ".rollback")
     let can_rb = dc_dir_exists(rb_dir) && !dc_list_dir(rb_dir).is_empty()

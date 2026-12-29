@@ -984,6 +984,11 @@ int32_t huiyu_sd_ctx_open(
     wrap->accel_dll = accel_lib;
     wrap->sd_dll = sd_lib;
 
+    if (params_backend != NULL && strcmp(params_backend, "disk") == 0) {
+        if (GetEnvironmentVariableA("GGML_CUDA_DISABLE_GRAPHS", NULL, 0) == 0) {
+            SetEnvironmentVariableA("GGML_CUDA_DISABLE_GRAPHS", "1");
+        }
+    }
     if (load_sd_api(sd_lib, &wrap->api, err_buf, err_cap) != 0) {
         free(wrap);
         return -8;
@@ -1983,10 +1988,41 @@ static DWORD WINAPI sd_async_thread_proc(LPVOID arg) {
         for (;;) {
             uint32_t flen = 0;
             if (huiyu_sd_pipe_recv_frame(pipe, (uint8_t *)frame_buf, 65535u, &flen) != 0) {
+                DWORD exit_code = 0;
+                int has_exit_code = 0;
+                int32_t was_cancelling = 0;
+                EnterCriticalSection(&s->lock);
+                was_cancelling = (s->cancel_requested != 0);
+                uint64_t ch = s->child_handle;
+                if (ch != 0) {
+                    HuiyuChildProc *cp = (HuiyuChildProc *)(uintptr_t)ch;
+                    if (cp->process != NULL) {
+                        WaitForSingleObject(cp->process, 500);
+                        if (GetExitCodeProcess(cp->process, &exit_code)) {
+                            has_exit_code = 1;
+                        }
+                    }
+                }
+                LeaveCriticalSection(&s->lock);
+
                 async_teardown_worker(s);
                 EnterCriticalSection(&s->lock);
-                snprintf(s->msg_buf, sizeof(s->msg_buf), "worker pipe disconnected mid-render");
-                s->job_state = ASYNC_FAILED;
+                if (was_cancelling) {
+                    s->msg_buf[0] = '\0';
+                    s->job_state = ASYNC_CANCELLED;
+                } else {
+                    if (has_exit_code) {
+                        snprintf(
+                            s->msg_buf,
+                            sizeof(s->msg_buf),
+                            "worker pipe disconnected mid-render (exit_code=0x%08lX)",
+                            (unsigned long)exit_code
+                        );
+                    } else {
+                        snprintf(s->msg_buf, sizeof(s->msg_buf), "worker pipe disconnected mid-render");
+                    }
+                    s->job_state = ASYNC_FAILED;
+                }
                 SetEvent(s->job_done_event);
                 LeaveCriticalSection(&s->lock);
                 break;
