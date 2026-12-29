@@ -42,8 +42,6 @@ test "DPAPI chat host config encrypts API keys on disk and serves status/config 
 
             let st_resp = ChatHostService.handle_request(ROUTE_CHAT_STATUS, "", [])
             assert resp_body_str(st_resp).contains("\"online\":true")
-            let strata_resp = ChatHostService.handle_request(ROUTE_CHAT_STRATA_STATUS, "", [])
-            assert resp_body_str(strata_resp).contains("\"profiles\":[]")
         }
 
         // Reload in a fresh service instance: verify DPAPI decrypts cleanly for current Windows user

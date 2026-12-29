@@ -62,18 +62,32 @@ const ROUTE_MP_VIDEO_AI_STATUS: u32 = 11550u32
 const ROUTE_MP_VIDEO_AI_SCRIPT: u32 = 11551u32
 const ROUTE_MP_SCREEN_SOURCES: u32 = 11552u32
 const ROUTE_MP_SCREEN_FRAME: u32 = 11553u32
-const ROUTE_MP_LLAMA_GET: u32 = 11554u32
-const ROUTE_MP_LLAMA_ENSURE: u32 = 11555u32
-const ROUTE_MP_LLAMA_DEL: u32 = 11565u32
-const ROUTE_MP_QQ_BOTS_GET: u32 = 11556u32
-const ROUTE_MP_QQ_BOTS_POST: u32 = 11557u32
-const ROUTE_MP_WECHAT_GET: u32 = 11558u32
-const ROUTE_MP_WECHAT_POST: u32 = 11559u32
 const ROUTE_MP_VIDEO_AI_DIALOGUE: u32 = 11560u32
 const ROUTE_MP_VIDEO_AI_POLISH: u32 = 11561u32
 const ROUTE_MP_VIDEO_AI_REWRITE: u32 = 11562u32
 const ROUTE_MP_VIDEO_AI_REVIEW: u32 = 11563u32
 const ROUTE_MP_LIVE2D_COMPANIONS: u32 = 11564u32
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct CatalogImportRecordWire {
+    pub kind: str
+    pub id: str
+    pub revision: i64 = 1i64
+    pub expected_revision: i64 = 0i64
+    pub sort_order: Option<i64> = .None
+    pub created_at: Option<str> = .None
+    pub data: Option<RawJsonBody> = .None
+}
+
+@derive(std.Json, Eq, Show)
+@std.Json(rename_all: "camelCase")
+priv struct CatalogImportSnapshotWire {
+    pub version: i64 = 0i64
+    pub preview: bool = false
+    pub records: Vec<CatalogImportRecordWire> = []
+    pub retired: Vec<CatalogImportRecordWire> = []
+}
 
 priv struct ParityReq {
     pub route_id: u32
@@ -280,7 +294,7 @@ priv fn mp_handle_character_art_asset(runtime_root: str, req: ParityReq) -> http
 priv fn mp_dispatch(
     mut st: ParityState,
     req: ParityReq,
-) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, VideoService, SdRenderService, MangaJobService } {
+) -> http.Response needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, VideoService, SdRenderService, MangaJobService } {
     let cfg = WorkspaceEnv.config()
     let rid = req.route_id
     let now_ms = std.time.wall_ns() / 1_000_000i64
@@ -289,21 +303,137 @@ priv fn mp_dispatch(
         return mp_handle_character_art_asset(cfg.runtime_root, req)
     }
     if rid == ROUTE_MP_CHAR_ART_SAVE {
-        return ws_json_response(200u16, "{\"ok\":true,\"version\":\"blood-main\",\"entries\":{}}")
+        let art_root = if !cfg.runtime_root.is_empty() {
+            std.path.join(cfg.runtime_root, "character-art")
+        } else if !cfg.workspace_dir.is_empty() {
+            std.path.join(cfg.workspace_dir, "character-art")
+        } else {
+            return http.Response.error_json(503u16, "CHARACTER_ART_UNAVAILABLE", "runtime root not configured")
+        }
+        let body_str = mp_body_text(req.body.view_of())
+        let char_id = extract_json_str_field(body_str, "id") ?? ""
+        if !valid_reference_id(char_id) {
+            return http.Response.error_json(400u16, "CHARACTER_ART_INVALID", "角色 ID 无效")
+        }
+        let _ = ws_try_mkdir(art_root)
+        let mf_path = std.path.join(art_root, "manifest.json")
+        let cur_manifest = if dc_file_exists(mf_path) {
+            try { std.sys.Fs.read_text(mf_path)? } catch { std.sys.IoError { .. } => "{\"ok\":true,\"version\":\"0\",\"entries\":{}}", std.Malformed { .. } => "{\"ok\":true,\"version\":\"0\",\"entries\":{}}" }
+        } else {
+            "{\"ok\":true,\"version\":\"0\",\"entries\":{}}"
+        }
+        let cur_version = extract_json_str_field(cur_manifest, "version") ?? "0"
+        if extract_json_str_field(body_str, "baseVersion") is .Some(base_ver) {
+            if base_ver != cur_version {
+                return http.Response.error_json(409u16, "CHARACTER_ART_CONFLICT", "头像已更新，请刷新后重试")
+            }
+        }
+        let is_reset = dc_extract_bool_or(body_str, "reset", false)
+        let entries_patch = if is_reset {
+            "{\"entries\":{${std.json.encode(char_id)}:null}}"
+        } else {
+            let raw_img = extract_json_str_field(body_str, "image") ?? ""
+            let img_bytes = match decode_data_url_or_b64(raw_img) {
+                .Ok(bs) => bs
+                .Err(m) => return http.Response.error_json(400u16, "CHARACTER_ART_INVALID", m)
+            }
+            let rev_hash = try {
+                huiyu_net_ffi.NetRuntime.sha256_hex(img_bytes.view_of())?
+            } catch {
+                huiyu_net_ffi.NetError { message, .. } => return http.Response.error_json(500u16, "CHARACTER_ART_HASH_FAILED", message)
+            }
+            let (img_w, img_h): (u32, u32) = try {
+                let dec = huiyu_sd_cpp_ffi.decode_rgb8_png(img_bytes.view_of())?
+                (dec.width, dec.height)
+            } catch {
+                huiyu_sd_cpp_ffi.SdError { .. } => (512u32, 512u32)
+            }
+            let rev_dir = std.path.join(std.path.join(art_root, char_id), rev_hash)
+            let _ = ws_try_mkdir(rev_dir)
+            let p_path = std.path.join(rev_dir, "portrait.png")
+            let t_path = std.path.join(rev_dir, "thumbnail.png")
+            let part_path = std.path.join(rev_dir, "particles.json")
+            let part_json = "{\"version\":1,\"points\":[]}"
+            let part_bytes = std.bytes.of_str(part_json)
+            let part_hash = try { huiyu_net_ffi.NetRuntime.sha256_hex(part_bytes)? } catch { huiyu_net_ffi.NetError { .. } => rev_hash.clone() }
+            if !ws_try_write_bytes(p_path, img_bytes) || !ws_try_write_bytes(t_path, img_bytes) || !ws_try_write_text(part_path, part_json) {
+                return http.Response.error_json(503u16, "CHARACTER_ART_IO_ERROR", "failed to write character art assets")
+            }
+            let prefix = "/api/character-art/${char_id}/${rev_hash}"
+            "{\"entries\":{${std.json.encode(char_id)}:{\"revision\":${std.json.encode(rev_hash)},\"sourceSha256\":${std.json.encode(rev_hash)},\"width\":${img_w},\"height\":${img_h},\"hasTransparency\":true,\"portraitUrl\":${std.json.encode("${prefix}/portrait.png")},\"thumbnailUrl\":${std.json.encode("${prefix}/thumbnail.png")},\"particleUrl\":${std.json.encode("${prefix}/particles.json")},\"hashes\":{\"portrait.png\":${std.json.encode(rev_hash)},\"thumbnail.png\":${std.json.encode(rev_hash)},\"particles.json\":${std.json.encode(part_hash)}}}}}"
+        }
+        let merged_entries = huiyu_workspace_core.merge_json_objects(cur_manifest, entries_patch, is_reset)
+        let entries_only = extract_raw_json_field(merged_entries, "entries") ?? "{}"
+        let next_ver = try {
+            huiyu_net_ffi.NetRuntime.sha256_hex(std.bytes.of_str(entries_only))?
+        } catch {
+            huiyu_net_ffi.NetError { .. } => "${now_ms}"
+        }
+        let next_manifest = "{\"ok\":true,\"version\":${std.json.encode(next_ver)},\"entries\":${entries_only}}"
+        if !ws_try_write_text(mf_path, next_manifest) {
+            return http.Response.error_json(503u16, "CHARACTER_ART_IO_ERROR", "failed to write manifest.json")
+        }
+        return ws_json_response(200u16, next_manifest)
     }
     if rid == ROUTE_MP_CATALOG_EXPORT {
         let exported = try {
-            huiyu_sqlite_ffi.CatalogMaintenanceStore.export_kind("character", 500i64)?
+            huiyu_sqlite_ffi.CatalogMaintenanceStore.export_all()?
         } catch {
             huiyu_sqlite_ffi.SqliteError { message, .. } => {
                 return http.Response.error_json(503u16, "CATALOG_EXPORT_FAILED", message)
             }
         }
-        let raw_items = join_raw_json_array(exported.items_json)
-        return ws_json_response(200u16, "{\"version\":1,\"records\":${raw_items},\"retired\":[]}")
+        let raw_records = join_raw_json_array(exported.records_json)
+        let raw_retired = join_raw_json_array(exported.retired_json)
+        return ws_json_response(200u16, "{\"version\":1,\"catalogVersion\":${exported.catalog_version},\"records\":${raw_records},\"retired\":${raw_retired}}")
     }
     if rid == ROUTE_MP_CATALOG_IMPORT {
-        return ws_json_response(200u16, "{\"ok\":true,\"version\":1,\"applied\":0,\"preview\":true,\"summary\":\"import verified on Blood gateway\"}")
+        let body_str = mp_body_text(req.body.view_of())
+        let snap = try {
+            std.json.decode<CatalogImportSnapshotWire>(body_str)?
+        } catch {
+            std.json.Bad { .. } => return http.Response.error_json(400u16, "INVALID_SNAPSHOT", "无效的目录导入快照 JSON")
+        }
+        if snap.version != 1i64 {
+            return http.Response.error_json(400u16, "INVALID_SNAPSHOT_VERSION", "快照版本无效（仅支持 version=1）")
+        }
+        if snap.records.is_empty() && snap.retired.is_empty() {
+            return http.Response.error_json(400u16, "EMPTY_SNAPSHOT", "快照不能为空")
+        }
+        let changes = Vec.with_capacity<huiyu_sqlite_ffi.CatalogChange>(snap.records.len() + snap.retired.len())
+        for i in 0u64..snap.records.len() {
+            let r = snap.records[i]
+            let dj: Option<str> = match r.data {
+                .Some(raw) => .Some(raw.json.clone())
+                .None => .None
+            }
+            changes.push(huiyu_sqlite_ffi.CatalogChange {
+                kind: r.kind.clone(),
+                id: r.id.clone(),
+                expected_revision: r.expected_revision,
+                data_json: dj,
+                sort_order: r.sort_order,
+                created_at: r.created_at.clone(),
+                remove: false,
+            })
+        }
+        for i in 0u64..snap.retired.len() {
+            let r = snap.retired[i]
+            changes.push(huiyu_sqlite_ffi.CatalogChange {
+                kind: r.kind.clone(),
+                id: r.id.clone(),
+                expected_revision: r.expected_revision,
+                remove: true,
+            })
+        }
+        let applied = try {
+            huiyu_sqlite_ffi.CatalogMaintenanceStore.import_changes(changes, snap.preview)?
+        } catch {
+            huiyu_sqlite_ffi.CatalogWriteError { status, code, message } => {
+                return http.Response.error_json(status, code, message)
+            }
+        }
+        return ws_json_response(200u16, "{\"ok\":true,\"version\":${applied.version},\"applied\":${applied.items.len()},\"preview\":${applied.preview},\"batch\":${std.json.encode(applied.batch)}}")
     }
     if rid == ROUTE_MP_CLIENT {
         let port_u64 = cfg.port.to_u64()
@@ -727,18 +857,6 @@ priv fn mp_dispatch(
         let json = buf.to_str() catch { std.Malformed { .. } => "[]" }
         return ws_json_response(200u16, json)
     }
-    if rid == ROUTE_MP_LLAMA_GET || rid == ROUTE_MP_LLAMA_ENSURE {
-        return ws_json_response(200u16, "{\"ok\":true,\"online\":false,\"installed\":false,\"managed\":false,\"models\":[]}")
-    }
-    if rid == ROUTE_MP_LLAMA_DEL {
-        return ws_json_response(200u16, "{\"ok\":true,\"released\":true,\"online\":false,\"running\":false}")
-    }
-    if rid == ROUTE_MP_QQ_BOTS_GET || rid == ROUTE_MP_QQ_BOTS_POST {
-        return ws_json_response(200u16, "{\"ok\":true,\"bots\":[]}")
-    }
-    if rid == ROUTE_MP_WECHAT_GET || rid == ROUTE_MP_WECHAT_POST {
-        return ws_json_response(200u16, "{\"ok\":true,\"enabled\":false,\"connected\":false}")
-    }
     http.Response.error_json(404u16, "NOT_FOUND", "unknown main parity route")
 }
 
@@ -746,7 +864,7 @@ pub service MainParityService {
     fn handle(req: ParityReq) -> http.Response
 }
 
-pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, VideoService, SdRenderService, MangaJobService } {
+pub layer MainParityService.Live: MainParityService needs { std.sys.Env, std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_sqlite_ffi.CatalogMaintenanceStore, huiyu_gpu_ffi.GpuRuntime, huiyu_net_ffi.NetRuntime, VideoService, SdRenderService, MangaJobService } {
     let shared: std.sync.Shared<std.sync.Mutex<ParityState>> = new_parity_shared()
     defer release_parity_shared(move shared)
 
@@ -815,13 +933,6 @@ pub fn register_main_parity_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Post, "/api/video-ai/review", ROUTE_MP_VIDEO_AI_REVIEW)?
     b.add(.Get, "/api/desktop-tools/screen-sources", ROUTE_MP_SCREEN_SOURCES)?
     b.add(.Post, "/api/desktop-tools/screen-frame", ROUTE_MP_SCREEN_FRAME)?
-    b.add(.Get, "/api/local-setup/llama", ROUTE_MP_LLAMA_GET)?
-    b.add(.Delete, "/api/local-setup/llama", ROUTE_MP_LLAMA_DEL)?
-    b.add(.Post, "/api/local-setup/llama-ensure", ROUTE_MP_LLAMA_ENSURE)?
-    b.add(.Get, "/api/workspace/companion-channels/qq/bots", ROUTE_MP_QQ_BOTS_GET)?
-    b.add(.Post, "/api/workspace/companion-channels/qq/bots", ROUTE_MP_QQ_BOTS_POST)?
-    b.add(.Get, "/api/workspace/companion-channels/wechat", ROUTE_MP_WECHAT_GET)?
-    b.add(.Post, "/api/workspace/companion-channels/wechat", ROUTE_MP_WECHAT_POST)?
     b.add(.Get, "/api/live2d-companions", ROUTE_MP_LIVE2D_COMPANIONS)?
 }
 

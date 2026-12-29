@@ -72,6 +72,14 @@ pub struct CatalogExportResult {
     pub items_json: Vec<str>
 }
 
+@derive(Eq, Show)
+pub struct CatalogFullSnapshotExport {
+    pub ok: bool
+    pub catalog_version: i64
+    pub records_json: Vec<str>
+    pub retired_json: Vec<str>
+}
+
 pub fn check_payload_prompt_guard(kind: str, id: str, payload_json: str) fails { CatalogWriteError } {
     let report = huiyu_contracts.check_prompt_guard_record(kind, id, payload_json)
     if !report.ok && !report.issues.is_empty() {
@@ -390,6 +398,77 @@ pub fn run_catalog_export_kind(
     }
 }
 
+pub fn run_catalog_export_all(
+    db_path: str,
+) -> CatalogFullSnapshotExport needs { Sqlite3Native } fails { SqliteError } {
+    let conn = SqliteDb.open_ro(db_path)?
+    defer SqliteDb.close(move conn)
+    let version = maint_query_i64(mut conn, "SELECT CAST(value AS INTEGER) FROM catalog_meta WHERE key = 'version'")?
+    let stmt = conn.prepare(
+        "SELECT kind, id, revision, sort_order, COALESCE(created_at,''), COALESCE(updated_at,''), payload, deleted FROM content_records ORDER BY deleted, kind, sort_order, id"
+    )?
+    defer SqliteStmt.finalize(move stmt)
+    let records = Vec.new<str>()
+    let retired = Vec.new<str>()
+    loop {
+        let rc = stmt.step()?
+        if rc != SQLITE_ROW { break }
+        let kind = stmt.col_text(0i32)?
+        let rid = stmt.col_text(1i32)?
+        let rev = stmt.col_i64(2i32)
+        let sort_ord = stmt.col_i64(3i32)
+        let created_at = stmt.col_text(4i32)?
+        let updated_at = stmt.col_text(5i32)?
+        let payload = stmt.col_text(6i32)?
+        let deleted = stmt.col_i64(7i32)
+        let buf = std.bytes.Bytes.with_capacity(payload.len() + 128u64)
+        buf.push_str("{\"kind\":")
+        buf.push_str(std.json.encode(kind))
+        buf.push_str(",\"id\":")
+        buf.push_str(std.json.encode(rid))
+        buf.push_str(",\"revision\":")
+        buf.push_i64(rev)
+        buf.push_str(",\"sortOrder\":")
+        buf.push_i64(sort_ord)
+        if !created_at.is_empty() {
+            buf.push_str(",\"createdAt\":")
+            buf.push_str(std.json.encode(created_at))
+        }
+        if !updated_at.is_empty() {
+            buf.push_str(",\"updatedAt\":")
+            buf.push_str(std.json.encode(updated_at))
+        }
+        buf.push_str(",\"data\":")
+        buf.push_str(payload)
+        buf.push_byte('}')
+        let row_json = buf.to_str() ?? "{}"
+        if deleted == 0i64 {
+            records.push(row_json)
+        } else {
+            retired.push(row_json)
+        }
+    }
+    CatalogFullSnapshotExport {
+        ok: true,
+        catalog_version: version,
+        records_json: records,
+        retired_json: retired,
+    }
+}
+
+pub fn run_catalog_import_changes(
+    db_path: str,
+    changes: Vec<CatalogChange>,
+    preview: bool,
+) -> ApplyChangesResult needs { Sqlite3Native, std.sys.Clock, std.sys.Random } fails { CatalogWriteError } {
+    if db_path.is_empty() {
+        fail CatalogWriteError.read_only()
+    }
+    let w = PooledWriter.new(db_path.clone())
+    defer PooledWriter.dispose(move w)
+    PooledWriter.run_apply_changes(mut w, changes, preview)?
+}
+
 pub service CatalogMaintenanceStore {
     fn configured() -> bool
     fn check_catalog() -> CatalogCheckReport fails { SqliteError }
@@ -397,10 +476,12 @@ pub service CatalogMaintenanceStore {
     fn list_backups() -> Vec<CatalogBackupEntry>
     fn create_backup(label: str) -> CatalogBackupEntry fails { SqliteError }
     fn export_kind(kind: str, limit: i64) -> CatalogExportResult fails { SqliteError }
+    fn export_all() -> CatalogFullSnapshotExport fails { SqliteError }
+    fn import_changes(changes: Vec<CatalogChange>, preview: bool) -> ApplyChangesResult fails { CatalogWriteError }
 }
 
 pub layer CatalogMaintenanceStore.Native(move db_path: str, move backup_dir: str): CatalogMaintenanceStore
-    needs { Sqlite3Native, std.sys.Fs, std.sys.Clock }
+    needs { Sqlite3Native, std.sys.Fs, std.sys.Clock, std.sys.Random }
 {
     fn configured() -> bool {
         !db_path.is_empty()
@@ -436,5 +517,16 @@ pub layer CatalogMaintenanceStore.Native(move db_path: str, move backup_dir: str
             fail SqliteError { code: 14i32, message: "live catalog database not mounted" }
         }
         run_catalog_export_kind(db_path, kind, limit)?
+    }
+
+    fn export_all() -> CatalogFullSnapshotExport fails { SqliteError } {
+        if db_path.is_empty() {
+            fail SqliteError { code: 14i32, message: "live catalog database not mounted" }
+        }
+        run_catalog_export_all(db_path)?
+    }
+
+    fn import_changes(changes: Vec<CatalogChange>, preview: bool) -> ApplyChangesResult fails { CatalogWriteError } {
+        run_catalog_import_changes(db_path, changes, preview)?
     }
 }

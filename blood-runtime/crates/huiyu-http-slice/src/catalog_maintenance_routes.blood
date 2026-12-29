@@ -18,6 +18,10 @@ const ROUTE_MAINT_BACKUPS_ALIAS: u32 = 11105u32
 const ROUTE_CAT_MAINT_BACKUP_CREATE: u32 = 11106u32
 const ROUTE_CAT_MAINT_EXPORT: u32 = 11107u32
 const ROUTE_MAINT_HOME_HERO: u32 = 11108u32
+const ROUTE_CAT_CHECK_ALIAS: u32 = 11109u32
+const ROUTE_MAINT_RECOVERY_STATUS: u32 = 11110u32
+const ROUTE_MAINT_HOME_HERO_POST: u32 = 11111u32
+const ROUTE_CHAR_REF_PROFILE: u32 = 11112u32
 
 @derive(std.Json, Eq, Show)
 @std.Json(rename_all: "camelCase")
@@ -83,6 +87,7 @@ pub struct HomeHeroManifestWire {
 
 pub fn register_catalog_maintenance_routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
     b.add(.Get, "/api/catalog/maintenance/check", ROUTE_CAT_MAINT_CHECK)?
+    b.add(.Get, "/api/catalog/check", ROUTE_CAT_CHECK_ALIAS)?
     b.add(.Get, "/api/catalog/maintenance/dependencies", ROUTE_CAT_MAINT_DEPS)?
     b.add(.Post, "/api/catalog/maintenance/prompt-guard", ROUTE_CAT_MAINT_GUARD)?
     b.add(.Get, "/api/catalog/maintenance/backups", ROUTE_CAT_MAINT_BACKUPS)?
@@ -90,13 +95,48 @@ pub fn register_catalog_maintenance_routes(mut b: http.RouterBuilder) fails { ht
     b.add(.Post, "/api/catalog/maintenance/backups/create", ROUTE_CAT_MAINT_BACKUP_CREATE)?
     b.add(.Get, "/api/catalog/maintenance/export", ROUTE_CAT_MAINT_EXPORT)?
     b.add(.Get, "/api/maintenance/home-hero", ROUTE_MAINT_HOME_HERO)?
+    b.add(.Post, "/api/maintenance/home-hero", ROUTE_MAINT_HOME_HERO_POST)?
+    b.add(.Get, "/api/maintenance/recovery-status", ROUTE_MAINT_RECOVERY_STATUS)?
+    b.add(.Get, "/api/character-reference-profile/{id}", ROUTE_CHAR_REF_PROFILE)?
+}
+
+priv fn decode_data_url_or_b64(raw: str) -> Result<Vec<u8>, str> {
+    let trimmed = raw.trim()
+    if trimmed.is_empty() {
+        return .Err("empty image payload")
+    }
+    let payload = if trimmed.starts_with("data:") {
+        let comma_opt: Option<u64> = try { .Some(trimmed.find(",")?) } catch { NotFound { .. } => .None }
+        let .Some(pos) = comma_opt else { return .Err("invalid data URL") }
+        trimmed[(pos + 1u64)..trimmed.len()].clone()
+    } else {
+        trimmed
+    }
+    match huiyu_net_ffi.base64_decode_strict(payload) {
+        .Ok(bs) => if bs.is_empty() { .Err("decoded image is empty") } else { .Ok(bs) }
+        .Err(m) => .Err(m)
+    }
+}
+
+priv fn valid_reference_id(id: str) -> bool {
+    if id.is_empty() || id.len() > 96u64 { return false }
+    let bs = std.bytes.of_str(id)
+    let first = bs[0u64]
+    let first_ok = (first >= 'a' && first <= 'z') || (first >= 'A' && first <= 'Z') || (first >= '0' && first <= '9')
+    if !first_ok { return false }
+    for i in 0u64..bs.len() {
+        let c = bs[i]
+        let ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c == '-'
+        if !ok { return false }
+    }
+    true
 }
 
 pub fn handle_catalog_maintenance_route(
     meta: http.RequestMeta,
     mut req: http.Request,
-) -> Option<http.Outcome> needs { huiyu_sqlite_ffi.CatalogMaintenanceStore, WorkspaceEnv, std.sys.Fs } {
-    if meta.route_id == ROUTE_CAT_MAINT_CHECK {
+) -> Option<http.Outcome> needs { huiyu_sqlite_ffi.CatalogMaintenanceStore, WorkspaceEnv, std.sys.Fs, std.sys.Clock } {
+    if meta.route_id == ROUTE_CAT_MAINT_CHECK || meta.route_id == ROUTE_CAT_CHECK_ALIAS {
         let report = try {
             huiyu_sqlite_ffi.CatalogMaintenanceStore.check_catalog()?
         } catch {
@@ -252,6 +292,122 @@ pub fn handle_catalog_maintenance_route(
             "{}"
         }
         return .Some(.Reply(ws_json_response(200u16, "{\"ok\":true,\"version\":${version_raw},\"entries\":${body_entries}}")))
+    }
+
+    if meta.route_id == ROUTE_MAINT_HOME_HERO_POST {
+        let cfg = WorkspaceEnv.config()
+        let root = if !cfg.showcase_dir.is_empty() {
+            cfg.showcase_dir.clone()
+        } else if !cfg.runtime_root.is_empty() {
+            std.path.join(cfg.runtime_root, "showcase")
+        } else {
+            return .Some(.Reply(http.Response.error_json(503u16, "MAINTENANCE_UNAVAILABLE", "showcase directory not configured")))
+        }
+        let body_str = try {
+            std.text.from_utf8_slice(req.body_bytes())?
+        } catch {
+            std.Malformed { .. } => return .Some(.Reply(http.Response.error_json(400u16, "MAINTENANCE_ARGUMENT", "invalid utf-8 body")))
+        }
+        let char_id = extract_json_str_field(body_str, "character")
+            ?? (extract_json_str_field(body_str, "slot") ?? (extract_json_str_field(body_str, "id") ?? ""))
+        if char_id != "nene" && char_id != "natsume" {
+            return .Some(.Reply(http.Response.error_json(400u16, "MAINTENANCE_ARGUMENT", "home-hero character must be nene or natsume")))
+        }
+        let is_reset = dc_extract_bool_or(body_str, "reset", false)
+        let hero_path = std.path.join(root, "home-hero.json")
+        let home_dir = std.path.join(root, "home")
+        let img_path = std.path.join(home_dir, "${char_id}.jpg")
+        let existing_raw = try { std.sys.Fs.read_text(hero_path)? } catch { std.sys.IoError { .. } => "{}", std.Malformed { .. } => "{}" }
+        let cur_ver = extract_json_u64_field(existing_raw, "version") ?? 1u64
+        let next_ver = cur_ver + 1u64
+        let now_rfc = std.time.format_rfc3339(std.sys.Clock.wall())
+        let _ = ws_try_mkdir(home_dir)
+        let entry_patch = if is_reset {
+            let _ = try { std.sys.Fs.remove(img_path)?; true } catch { std.sys.IoError { .. } => false }
+            "{\"version\":${next_ver},\"entries\":{${std.json.encode(char_id)}:null}}"
+        } else {
+            let raw_img = extract_json_str_field(body_str, "image")
+                ?? (extract_json_str_field(body_str, "imageDataUrl") ?? "")
+            let bytes = match decode_data_url_or_b64(raw_img) {
+                .Ok(bs) => bs
+                .Err(m) => return .Some(.Reply(http.Response.error_json(400u16, "MAINTENANCE_ARGUMENT", m)))
+            }
+            if !ws_try_write_bytes(img_path, bytes) {
+                return .Some(.Reply(http.Response.error_json(503u16, "MAINTENANCE_IO_ERROR", "failed to write home hero image")))
+            }
+            "{\"version\":${next_ver},\"entries\":{${std.json.encode(char_id)}:{\"source\":\"upload\",\"image\":\"home/${char_id}.jpg\",\"updatedAt\":${std.json.encode(now_rfc)}}}}"
+        }
+        let merged = huiyu_workspace_core.merge_json_objects(existing_raw, entry_patch, is_reset)
+        if !ws_try_write_text(hero_path, merged) {
+            return .Some(.Reply(http.Response.error_json(503u16, "MAINTENANCE_IO_ERROR", "failed to write home-hero.json")))
+        }
+        return .Some(.Reply(ws_json_response(200u16, "{\"ok\":true,\"version\":${next_ver},\"character\":${std.json.encode(char_id)},\"reset\":${is_reset},\"updatedAt\":${std.json.encode(now_rfc)}}")))
+    }
+
+    if meta.route_id == ROUTE_MAINT_RECOVERY_STATUS {
+        let cfg = WorkspaceEnv.config()
+        let journal_path = if !cfg.runtime_root.is_empty() {
+            std.path.join(cfg.runtime_root, "maintenance-journal.json")
+        } else {
+            ""
+        }
+        if !journal_path.is_empty() && dc_file_exists(journal_path) {
+            let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(journal_path)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+            if raw_opt is .Some(raw) {
+                let status = extract_json_str_field(raw, "status") ?? "recovery_required"
+                let req_rec = status != "free"
+                let phase = extract_raw_json_field(raw, "phase") ?? "null"
+                let nonce = extract_raw_json_field(raw, "nonce") ?? "null"
+                let code = extract_raw_json_field(raw, "code") ?? "null"
+                let bkp = extract_raw_json_field(raw, "backup") ?? "null"
+                return .Some(.Reply(ws_json_response(200u16, "{\"ok\":${!req_rec},\"status\":${std.json.encode(status)},\"recoveryRequired\":${req_rec},\"code\":${code},\"transactionId\":${nonce},\"phase\":${phase},\"backup\":${bkp}}")))
+            }
+        }
+        return .Some(.Reply(ws_json_response(200u16, "{\"ok\":true,\"status\":\"free\",\"recoveryRequired\":false,\"code\":null,\"transactionId\":null,\"phase\":null,\"backup\":null}")))
+    }
+
+    if meta.route_id == ROUTE_CHAR_REF_PROFILE {
+        let char_id = req.param(0u64) ?? ""
+        if !valid_reference_id(char_id) {
+            return .Some(.Reply(http.Response.error_json(400u16, "REFERENCE_ID", "角色 ID 无效")))
+        }
+        let cfg = WorkspaceEnv.config()
+        let candidates: Vec<str> = []
+        if !cfg.ai_workspace_dir.is_empty() {
+            let cref = std.path.join(cfg.ai_workspace_dir, "CharacterReferences")
+            candidates.push(std.path.join(std.path.join(cref, "profiles"), "${char_id}.json"))
+            candidates.push(std.path.join(std.path.join(cref, char_id), "profile.json"))
+        }
+        if !cfg.runtime_root.is_empty() {
+            let cdata = std.path.join(std.path.join(cfg.runtime_root, "content"), "data")
+            candidates.push(std.path.join(std.path.join(cdata, "character-references"), "${char_id}.json"))
+        }
+        for i in 0u64..candidates.len() {
+            if dc_file_exists(candidates[i]) {
+                let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(candidates[i])?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+                if raw_opt is .Some(raw) {
+                    return .Some(.Reply(ws_json_response(200u16, raw)))
+                }
+            }
+        }
+        // Fallback: look up character record inside `<content_data>/character-reference-view.json` if present
+        if !cfg.runtime_root.is_empty() {
+            let view_path = std.path.join(std.path.join(std.path.join(cfg.runtime_root, "content"), "data"), "character-reference-view.json")
+            if dc_file_exists(view_path) {
+                let raw_opt: Option<str> = try { .Some(std.sys.Fs.read_text(view_path)?) } catch { std.sys.IoError { .. } => .None, std.Malformed { .. } => .None }
+                if raw_opt is .Some(view_raw) {
+                    if extract_raw_json_field(view_raw, "profiles") is .Some(profs) {
+                        if extract_raw_json_field(profs, char_id) is .Some(entry) {
+                            return .Some(.Reply(ws_json_response(200u16, entry)))
+                        }
+                    }
+                    if extract_raw_json_field(view_raw, char_id) is .Some(entry) {
+                        return .Some(.Reply(ws_json_response(200u16, entry)))
+                    }
+                }
+            }
+        }
+        return .Some(.Reply(http.Response.error_json(404u16, "REFERENCE_NOT_FOUND", "角色参考档案尚未登记")))
     }
 
     .None

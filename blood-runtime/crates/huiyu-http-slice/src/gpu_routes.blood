@@ -576,7 +576,41 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.s
         register_static_routes(mut b)?
     }
 
-    fn handle(meta: http.RequestMeta, mut req: http.Request, _body: http.CompletedBody) -> http.Outcome {
+    fn handle(meta: http.RequestMeta, mut req: http.Request, body: http.CompletedBody) -> http.Outcome {
+        let pass = match security_guard_request(req) {
+            .Ok(p) => p
+            .Err(err_resp) => {
+                return .Reply(security_apply_headers(
+                    move err_resp,
+                    SecurityCheckPass { cors_origin: .None, desktop_secret_present: false },
+                    false,
+                ))
+            }
+        }
+        let outcome = dispatch_catalog_exchange_inner(meta, mut req, body)
+        match outcome {
+            .Reply(resp) => {
+                let checked_resp = if meta.route_id == 0u32 && req.header("x-aics-desktop-challenge").is_some() {
+                    security_build_health_proof_response(req, move resp)
+                } else {
+                    move resp
+                }
+                .Reply(security_apply_headers(move checked_resp, pass, false))
+            }
+            other => other
+        }
+    }
+
+    fn on_close(meta: http.RequestMeta, _reason: http.StreamCloseReason) {
+        http.SseHub.unsubscribe_all(meta.conn_id)
+    }
+}
+
+priv fn dispatch_catalog_exchange_inner(
+    meta: http.RequestMeta,
+    mut req: http.Request,
+    _body: http.CompletedBody,
+) -> http.Outcome needs { http.App, http.SseHub, std.sys.Env, std.sys.Fs, std.sys.Clock, huiyu_gpu_ffi.GpuRuntime, GpuJobService, SdRenderService, MangaJobService, huiyu_net_ffi.NetRuntime, NetDownloadService, OrtService, WorkspaceEnv, WorkspaceService, StudioTaskService, ChatHostService, ResourceSetupService, MultiModelService, huiyu_sqlite_ffi.CatalogMaintenanceStore, VoiceService, VideoService, DailyCompatService, MainParityService, StaticDist } {
         if handle_sd_route(meta, mut req) is .Some(sd_outcome) {
             return sd_outcome
         }
@@ -723,11 +757,6 @@ pub layer GpuCatalogExchange: http.Exchange needs { http.App, http.SseHub, std.s
         }
 
         .Reply(http.App.handle(mut req))
-    }
-
-    fn on_close(meta: http.RequestMeta, _reason: http.StreamCloseReason) {
-        http.SseHub.unsubscribe_all(meta.conn_id)
-    }
 }
 
 /// Reactor tick driver: polls active C/CUDA workers lock-free, releases linear `VramLease`

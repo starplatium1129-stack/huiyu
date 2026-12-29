@@ -1,0 +1,311 @@
+namespace huiyu_http_slice
+
+// Gateway security middleware & desktop challenge proof (Phase B2-1):
+// Mirrors `runtime-rs/src/security.rs`, `huiyu-core/src/local_request.rs`,
+// and `huiyu-desktop-protocol/src/gateway.rs`:
+// - Strict loopback `Host` header validation (DNS rebinding protection -> 421 HOST_REJECTED)
+// - Direct-local enforcement (blocks proxy headers, cross-site & foreign origins -> 403 LOCAL_ONLY)
+// - Standard security response headers (nosniff, no-referrer, DENY, CSP, Permissions-Policy, no-store)
+// - Trusted native desktop shell CORS (`tauri://localhost`, `http(s)://tauri.localhost`, `https://huiyu.localhost`)
+// - Exact RFC 2104 HMAC-SHA256 via Windows CNG (`NetRuntime.sha256_hex`) for `X-AICS-Desktop-Challenge` proof
+
+const CSP_STRICT: str = "default-src 'self'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' data: blob: https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+const CSP_DESKTOP_OR_CHAT: str = "default-src 'self'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' data: blob: https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+const PERMISSIONS_STRICT: str = "camera=(), microphone=(), geolocation=()"
+const PERMISSIONS_VOICE: str = "camera=(), microphone=(self), geolocation=()"
+
+priv fn is_valid_port_suffix(port: str) -> bool {
+    if port.is_empty() { return true }
+    if !port.starts_with(":") { return false }
+    let digits = port[1u64..port.len()].clone()
+    if digits.is_empty() || digits.len() > 5u64 { return false }
+    let bs = std.bytes.of_str(digits)
+    for i in 0u64..bs.len() {
+        if bs[i] < '0' || bs[i] > '9' { return false }
+    }
+    let parsed = try { std.num.parse_u64(digits)? } catch { std.Malformed { .. } => 0u64, std.Overflow { .. } => 0u64 }
+    parsed >= 1u64 && parsed <= 65535u64
+}
+
+/// Exact match to `huiyu-core/src/local_request.rs::host_allowed`.
+pub fn security_host_allowed(raw_host: str) -> bool {
+    let host = huiyu_workspace_core.ascii_to_lower(raw_host.trim())
+    if host.is_empty() { return false }
+    if host == "::1" { return true }
+    if host.starts_with("[::1]") {
+        return is_valid_port_suffix(host[5u64..host.len()].clone())
+    }
+    if host.starts_with("127.0.0.1") {
+        return is_valid_port_suffix(host[9u64..host.len()].clone())
+    }
+    if host.starts_with("localhost") {
+        return is_valid_port_suffix(host[9u64..host.len()].clone())
+    }
+    false
+}
+
+/// Exact match to `huiyu-core/src/local_request.rs::local_origin`.
+pub fn security_is_local_origin(raw_origin: str) -> bool {
+    let origin = raw_origin.trim()
+    if origin == "tauri://localhost"
+        || origin == "http://tauri.localhost"
+        || origin == "https://tauri.localhost"
+        || origin == "https://huiyu.localhost"
+    {
+        return true
+    }
+    let rest = if origin.starts_with("http://") {
+        origin[7u64..origin.len()].clone()
+    } else if origin.starts_with("https://") {
+        origin[8u64..origin.len()].clone()
+    } else {
+        return false
+    }
+    let clean = if rest.ends_with("/") { rest[0u64..(rest.len() - 1u64)].clone() } else { rest }
+    if clean.contains("/") || clean.contains("@") || clean.contains("?") || clean.contains("#") {
+        return false
+    }
+    security_host_allowed(clean)
+}
+
+pub fn security_is_trusted_native_origin(raw_origin: str) -> bool {
+    let origin = raw_origin.trim()
+    origin == "tauri://localhost"
+        || origin == "http://tauri.localhost"
+        || origin == "https://tauri.localhost"
+        || origin == "https://huiyu.localhost"
+}
+
+pub fn security_is_lower_hex_32(value: str) -> bool {
+    let bs = std.bytes.of_str(value)
+    if bs.len() != 64u64 { return false }
+    for i in 0u64..64u64 {
+        let b = bs[i]
+        let ok = (b >= '0' && b <= '9') || (b >= 'a' && b <= 'f')
+        if !ok { return false }
+    }
+    true
+}
+
+priv fn hex_nibble_u8(b: u8) -> i32 {
+    if b >= '0' && b <= '9' { (b - '0').to_i32() }
+    else if b >= 'a' && b <= 'f' { (b - 'a').to_i32() + 10i32 }
+    else if b >= 'A' && b <= 'F' { (b - 'A').to_i32() + 10i32 }
+    else { -1i32 }
+}
+
+priv fn decode_hex_bytes(hex_str: str) -> Option<Vec<u8>> {
+    let bs = std.bytes.of_str(hex_str)
+    if bs.len() % 2u64 != 0u64 { return .None }
+    let out = Vec.with_capacity<u8>(bs.len() / 2u64)
+    let i: u64 = 0u64
+    while i < bs.len() {
+        let hi = hex_nibble_u8(bs[i])
+        let lo = hex_nibble_u8(bs[i + 1u64])
+        if hi < 0i32 || lo < 0i32 { return .None }
+        out.push(((hi << 4i32) | lo).to_u8())
+        i += 2u64
+    }
+    .Some(out)
+}
+
+/// Exact RFC 2104 HMAC-SHA256 using Windows CNG SHA-256 (`huiyu_net_ffi.NetRuntime.sha256_hex`).
+pub fn security_hmac_sha256_hex(
+    secret: str,
+    domain: [u8],
+    payload: [u8],
+) -> Result<str, str> needs { huiyu_net_ffi.NetRuntime } {
+    let raw_key = std.bytes.of_str(secret)
+    let key_bytes: Vec<u8> = if raw_key.len() > 64u64 {
+        let kh = try {
+            huiyu_net_ffi.NetRuntime.sha256_hex(raw_key)?
+        } catch {
+            huiyu_net_ffi.NetError { message, .. } => return .Err(message)
+        }
+        match decode_hex_bytes(kh) {
+            .Some(v) => v
+            .None => return .Err("invalid sha256 hex")
+        }
+    } else {
+        let v = Vec.with_capacity<u8>(raw_key.len())
+        for i in 0u64..raw_key.len() { v.push(raw_key[i]) }
+        v
+    }
+
+    let inner = Vec.with_capacity<u8>(64u64 + domain.len() + payload.len())
+    for i in 0u64..64u64 {
+        let kb: u8 = if i < key_bytes.len() { key_bytes[i] } else { 0u8 }
+        inner.push(kb ^ 0x36u8)
+    }
+    for i in 0u64..domain.len() { inner.push(domain[i]) }
+    for i in 0u64..payload.len() { inner.push(payload[i]) }
+
+    let inner_hex = try {
+        huiyu_net_ffi.NetRuntime.sha256_hex(inner.view_of())?
+    } catch {
+        huiyu_net_ffi.NetError { message, .. } => return .Err(message)
+    }
+    let .Some(inner_digest) = decode_hex_bytes(inner_hex) else {
+        return .Err("invalid inner sha256 digest")
+    }
+
+    let outer = Vec.with_capacity<u8>(64u64 + inner_digest.len())
+    for i in 0u64..64u64 {
+        let kb: u8 = if i < key_bytes.len() { key_bytes[i] } else { 0u8 }
+        outer.push(kb ^ 0x5cu8)
+    }
+    for i in 0u64..inner_digest.len() { outer.push(inner_digest[i]) }
+
+    try {
+        .Ok(huiyu_net_ffi.NetRuntime.sha256_hex(outer.view_of())?)
+    } catch {
+        huiyu_net_ffi.NetError { message, .. } => .Err(message)
+    }
+}
+
+/// Exact match to `huiyu-desktop-protocol/src/gateway.rs::health_proof`.
+pub fn security_compute_health_proof(
+    secret: str,
+    challenge: str,
+) -> Option<str> needs { huiyu_net_ffi.NetRuntime } {
+    if secret.is_empty() || !security_is_lower_hex_32(challenge) {
+        return .None
+    }
+    match security_hmac_sha256_hex(secret, [], std.bytes.of_str(challenge)) {
+        .Ok(mac) => .Some(mac)
+        .Err(_) => .None
+    }
+}
+
+pub fn security_has_proxy_headers(req: http.Request) -> bool {
+    req.header("cf-connecting-ip").is_some()
+        || req.header("x-forwarded-for").is_some()
+        || req.header("forwarded").is_some()
+        || req.header("x-forwarded-host").is_some()
+        || req.header("x-forwarded-proto").is_some()
+        || req.header("x-real-ip").is_some()
+}
+
+pub fn security_is_direct_local(req: http.Request) -> bool {
+    if security_has_proxy_headers(req) {
+        return false
+    }
+    if req.header("origin") is .Some(origin) {
+        return security_is_local_origin(origin)
+    }
+    if req.header("sec-fetch-site") is .Some(site) {
+        if huiyu_workspace_core.ascii_to_lower(site.trim()) == "cross-site" {
+            return false
+        }
+    }
+    true
+}
+
+pub struct SecurityCheckPass {
+    pub cors_origin: Option<str>
+    pub desktop_secret_present: bool
+}
+
+/// Runs Host validation & direct-local guard before route dispatch.
+pub fn security_guard_request(
+    req: http.Request,
+) -> Result<SecurityCheckPass, http.Response> needs { std.sys.Env } {
+    let host = req.header("host") ?? ""
+    if !security_host_allowed(host) {
+        return .Err(http.Response.error_json(421u16, "HOST_REJECTED", "Host is not allowed"))
+    }
+    let secret = std.sys.Env.var("AICS_DESKTOP_GATEWAY_TOKEN") ?? ""
+    let has_secret = !secret.is_empty()
+    let cors_origin: Option<str> = match req.header("origin") {
+        .Some(orig) => {
+            if has_secret && security_is_trusted_native_origin(orig) {
+                .Some(orig.trim())
+            } else {
+                .None
+            }
+        }
+        .None => .None
+    }
+    if !security_is_direct_local(req) && cors_origin.is_none() {
+        return .Err(http.Response.error_json(403u16, "LOCAL_ONLY", "This runtime only serves direct local requests"))
+    }
+    .Ok(SecurityCheckPass {
+        cors_origin,
+        desktop_secret_present: has_secret,
+    })
+}
+
+/// Enriches an HTTP response with exact `runtime-rs/src/security.rs` headers without
+/// clobbering existing Cache-Control / ETag headers on static or media responses.
+pub fn security_apply_headers(
+    move resp: http.Response,
+    pass: SecurityCheckPass,
+    allow_voice_mic: bool,
+) -> http.Response {
+    let existing_low = huiyu_workspace_core.ascii_to_lower(resp.headers)
+    let buf = std.bytes.Bytes.with_capacity(resp.headers.len() + 512u64)
+    buf.push_str(resp.headers)
+    if !resp.headers.is_empty() && !resp.headers.ends_with("\r\n") {
+        buf.push_str("\r\n")
+    }
+    if pass.cors_origin is .Some(orig) {
+        if !existing_low.contains("access-control-allow-origin:") {
+            buf.push_str("Access-Control-Allow-Origin: ")
+            buf.push_str(orig)
+            buf.push_str("\r\nVary: Origin\r\nCross-Origin-Resource-Policy: cross-origin\r\n")
+        }
+    }
+    if !existing_low.contains("x-content-type-options:") {
+        buf.push_str("X-Content-Type-Options: nosniff\r\n")
+    }
+    if !existing_low.contains("referrer-policy:") {
+        buf.push_str("Referrer-Policy: no-referrer\r\n")
+    }
+    if !existing_low.contains("x-frame-options:") {
+        buf.push_str("X-Frame-Options: DENY\r\n")
+    }
+    if !existing_low.contains("permissions-policy:") {
+        buf.push_str("Permissions-Policy: ")
+        buf.push_str(if allow_voice_mic || pass.desktop_secret_present { PERMISSIONS_VOICE } else { PERMISSIONS_STRICT })
+        buf.push_str("\r\n")
+    }
+    if !existing_low.contains("content-security-policy:") {
+        buf.push_str("Content-Security-Policy: ")
+        buf.push_str(if allow_voice_mic || pass.desktop_secret_present { CSP_DESKTOP_OR_CHAT } else { CSP_STRICT })
+        buf.push_str("\r\n")
+    }
+    if !existing_low.contains("cache-control:") {
+        buf.push_str("Cache-Control: no-store\r\n")
+    }
+    let next_headers = buf.to_str() catch { std.Malformed { .. } => resp.headers.clone() }
+    let http.Response { status, content_type, headers: _, body } = resp
+    http.Response { status, content_type, headers: next_headers, body }
+}
+
+/// Builds a `HealthReply`-compatible JSON response for `GET /api/health` when desktop
+/// challenge header `X-AICS-Desktop-Challenge` is supplied (exact `huiyu-desktop-protocol` v1).
+pub fn security_build_health_proof_response(
+    req: http.Request,
+    move base_resp: http.Response,
+) -> http.Response needs { std.sys.Env, WorkspaceEnv, huiyu_net_ffi.NetRuntime } {
+    let challenge = match req.header("x-aics-desktop-challenge") {
+        .Some(c) => c.trim()
+        .None => return base_resp
+    }
+    let cfg = WorkspaceEnv.config()
+    let secret = std.sys.Env.var("AICS_DESKTOP_GATEWAY_TOKEN") ?? ""
+    let proof_opt: Option<str> = if security_is_direct_local(req) {
+        security_compute_health_proof(secret, challenge)
+    } else {
+        Option.None
+    }
+    let proof_part = match proof_opt {
+        .Some(p) => ",\"desktopProof\":${std.json.encode(p)}"
+        .None => ""
+    }
+    let port_u64 = cfg.port.to_u64()
+    ws_json_response(
+        200u16,
+        "{\"ok\":true,\"app\":\"ai-cg-studio\",\"gateway\":true,\"desktopProtocol\":1,\"port\":${port_u64},\"runtime\":\"blood-0.0.25\",\"capabilities\":{\"chat\":true,\"tts\":true,\"translation\":false,\"live2d\":true}${proof_part}}",
+    )
+}

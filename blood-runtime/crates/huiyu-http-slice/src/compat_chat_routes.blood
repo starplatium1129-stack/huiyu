@@ -14,7 +14,6 @@ const ROUTE_CHAT_HOST_DEL: u32 = 10804u32
 const ROUTE_CHAT_HOST_TEST: u32 = 10805u32
 const ROUTE_CHAT_COMPLETIONS: u32 = 10806u32
 const ROUTE_CHAT_CARDS: u32 = 10807u32
-const ROUTE_CHAT_STRATA_STATUS: u32 = 10808u32
 const ROUTE_CHAT_MUSE_STATUS: u32 = 10809u32
 const ROUTE_CHAT_CHATGPT_STATUS: u32 = 10810u32
 const ROUTE_CHAT_CARD_GET: u32 = 10811u32
@@ -148,9 +147,6 @@ priv fn chat_host_dispatch(
 ) -> http.Response needs { std.sys.Fs, std.sys.Clock, WorkspaceEnv, huiyu_net_ffi.NetRuntime, huiyu_sqlite_ffi.ChatCardsStore } {
     chat_ensure_loaded(mut st)
 
-    if route_id == ROUTE_CHAT_STRATA_STATUS {
-        return ws_json_response(200u16, "{\"ok\":true,\"ready\":false,\"profile\":null,\"model\":\"\",\"context\":0,\"vision\":false,\"running\":false,\"runningProfile\":null,\"runningLabel\":null,\"profiles\":[]}")
-    }
     if route_id == ROUTE_CHAT_MUSE_STATUS {
         return ws_json_response(200u16, "{\"available\":false,\"receiving\":false,\"transport\":null}")
     }
@@ -375,7 +371,6 @@ pub fn register_compat_chat_routes(mut b: http.RouterBuilder) fails { http.Route
     b.add(.Get, "/api/chat/cards/{id}", ROUTE_CHAT_CARD_GET)?
     b.add(.Get, "/api/chat/cards/{id}/avatar", ROUTE_CHAT_CARD_AVATAR)?
     b.add(.Delete, "/api/chat/cards/{id}", ROUTE_CHAT_CARD_DEL)?
-    b.add(.Get, "/api/chat/strata/status", ROUTE_CHAT_STRATA_STATUS)?
     b.add(.Get, "/api/chat/muse/status", ROUTE_CHAT_MUSE_STATUS)?
     b.add(.Get, "/api/chat/chatgpt/status", ROUTE_CHAT_CHATGPT_STATUS)?
     b.add(.Get, "/api/chat/chatgpt/models", ROUTE_CHAT_CHATGPT_MODELS)?

@@ -43,7 +43,6 @@ const ROUTE_WS_MEDIA_THUMB: u32 = 10635u32
 const ROUTE_WS_MEDIA_GET: u32 = 10636u32
 const ROUTE_WS_MEDIA_DELETE: u32 = 10637u32
 const ROUTE_STUDIO_CHAR_ART: u32 = 10640u32
-const ROUTE_STUDIO_CATALOG_CHECK: u32 = 10641u32
 const ROUTE_STUDIO_CONTROL_STATUS: u32 = 10642u32
 const ROUTE_STUDIO_LIVE2D_STATUS: u32 = 10646u32
 const ROUTE_STUDIO_SD_STATUS: u32 = 10647u32
@@ -473,10 +472,7 @@ priv fn ws_dispatch(
                 return ws_json_response(200u16, raw)
             }
         }
-        return ws_json_response(200u16, "{\"ok\":true,\"version\":\"blood-main\",\"entries\":{}}")
-    }
-    if route_id == ROUTE_STUDIO_CATALOG_CHECK {
-        return ws_json_response(200u16, "{\"ok\":true,\"integrity\":\"ok\",\"contracts\":{\"ok\":true},\"scope\":\"blood-p0\"}")
+        return ws_json_response(200u16, "{\"ok\":true,\"version\":\"0\",\"entries\":{}}")
     }
     if route_id == ROUTE_STUDIO_LIVE2D_STATUS {
         let builtins_dir = if !st.cfg.assets_dir.is_empty() {
@@ -1074,7 +1070,59 @@ priv fn ws_dispatch(
     }
 
     if route_id == ROUTE_WS_MEDIA_COLLECT {
-        return ws_json_response(200u16, "{\"result\":{\"kind\":\"collectGarbage\",\"removed\":0}}")
+        let live_rows = try { huiyu_sqlite_ffi.WorkspaceStore.list_media()? } catch { e => return ws_db_err_response(e) }
+        let live_paths = Set.new<str>()
+        for i in 0u64..live_rows.len() {
+            let rel = live_rows[i].rel_path.replace("\\", "/")
+            let _ = live_paths.insert(rel)
+        }
+        let root = huiyu_sqlite_ffi.WorkspaceStore.resolved_dir()
+        let media_dir = std.path.join(root, "media")
+        let scanned: u64 = 0u64
+        let removed: u64 = 0u64
+        let reclaimed: u64 = 0u64
+        let top_entries = dc_list_dir(media_dir)
+        for i in 0u64..top_entries.len() {
+            let name = top_entries[i].name.clone()
+            if name.starts_with(".") { continue }
+            let full = std.path.join(media_dir, name)
+            if name == "objects" && dc_dir_exists(full) {
+                let buckets = dc_list_dir(full)
+                for bi in 0u64..buckets.len() {
+                    let bname = buckets[bi].name.clone()
+                    let bdir = std.path.join(full, bname)
+                    if !dc_dir_exists(bdir) { continue }
+                    let objs = dc_list_dir(bdir)
+                    for oi in 0u64..objs.len() {
+                        let oname = objs[oi].name.clone()
+                        let ofull = std.path.join(bdir, oname)
+                        if !dc_file_exists(ofull) { continue }
+                        scanned += 1u64
+                        let rel = "media/objects/${bname}/${oname}"
+                        if !live_paths.contains(rel) {
+                            let sz = file_size_or_none(ofull) ?? 0u64
+                            let ok_del = try { std.sys.Fs.remove(ofull)?; true } catch { std.sys.IoError { .. } => false }
+                            if ok_del {
+                                removed += 1u64
+                                reclaimed += sz
+                            }
+                        }
+                    }
+                }
+            } else if dc_file_exists(full) {
+                scanned += 1u64
+                let rel = "media/${name}"
+                if !live_paths.contains(rel) {
+                    let sz = file_size_or_none(full) ?? 0u64
+                    let ok_del = try { std.sys.Fs.remove(full)?; true } catch { std.sys.IoError { .. } => false }
+                    if ok_del {
+                        removed += 1u64
+                        reclaimed += sz
+                    }
+                }
+            }
+        }
+        return ws_json_response(200u16, "{\"result\":{\"kind\":\"collectGarbage\",\"scanned\":${scanned},\"removed\":${removed},\"reclaimedBytes\":${reclaimed}}}")
     }
 
     if route_id == ROUTE_WS_BACKUPS_CREATE {
@@ -1347,7 +1395,6 @@ pub fn register_workspace_routes(mut b: http.RouterBuilder) fails { http.RouteCo
     b.add(.Get, "/api/workspace/storage-diagnostics/duplicates", ROUTE_WS_DUP_SCAN_GET)?
     b.add(.Post, "/api/workspace/storage-diagnostics/duplicates", ROUTE_WS_DUP_SCAN_POST)?
     b.add(.Get, "/api/maintenance/character-art", ROUTE_STUDIO_CHAR_ART)?
-    b.add(.Get, "/api/catalog/check", ROUTE_STUDIO_CATALOG_CHECK)?
     b.add(.Get, "/api/status", ROUTE_STUDIO_CONTROL_STATUS)?
     b.add(.Get, "/api/live2d-status", ROUTE_STUDIO_LIVE2D_STATUS)?
     b.add(.Get, "/api/sd-status", ROUTE_STUDIO_SD_STATUS)?
